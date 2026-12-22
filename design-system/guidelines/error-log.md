@@ -1240,3 +1240,26 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
   write a note before the request leaves. An unknown outcome is never asked again in the same run, and asked once more by the next.
   Checkpoints carry their request, run and time. A changed brief gets a new file name; a slide with a new story drops its picture.
 - Check: `engine/test_failure_paths.py`.
+
+## E-119 · 2026-12-23 · A post's usage was missing its largest part, and "one call" was several
+
+**Symptom.** premarket-2026-12-22's scorecard said "13 Codex calls, 13 unread"; its receipts held one Sol call. Builds that Sol
+directed through `planner_studio_run.sh` from the night of 19 Dec said "Codex unavailable" with no tokens, while builds measured on
+the other path used 3–22 million Sol tokens each. Step rows for the plan, creative and review calls carried no tokens or turns. The
+Sonnet review was one invocation but opened its files with the Read tool over several model requests, and could have read the facts
+before its "blind" answer. Fresh test runs read the first ten saved articles, which were an earlier run's.
+**Cause.** `codex_run.sh` measured itself only when `RM_CODEX_USAGE_LOG` was set, and the planner never set it. The role server
+measured its calls but its replies left the numbers out. The reading order was a sentence in a prompt. `fact_pack.sources` only appends.
+**Rule.** Every model call returns its usage with its answer, and an unread meter is reported as unread, never as zero or "ok".
+`python3 engine/post_cost.py <slug>` is the one total for a post (every run, revision, cover pick and recovery; report only). What a
+reviewer must not see yet is not sent yet (`engine/claude_stream.py`). A stage redone fresh rebuilds its list of sources.
+**Checks.** `engine/test_post_cost.py`, `engine/test_inline_review.py`, `engine/test_fresh_sources.py`.
+**Also (reports).** Run 1 of test 11 made 4 DeepSeek requests, and its error text read "502 Flash calls · $0.25": the post's total since
+the morning. The scorecard showed an earlier run's 33,422 Claude tokens. Now a run's report holds that run only, spend is kept beside
+the error (`cost_note`) and never inside it, tests are totalled apart from production, and
+`python3 engine/post_cost.py --finished 2026-12` gives the cost per finished post with the failed ones included.
+
+**Also (too few stories).** Run 3 of test 11 stopped with 2 usable facts while ranked candidates sat unread, and the check counted
+facts, so two facts from one article passed as two stories. `engine/reserve_stories.py` counts different stories, reads the next
+ranked articles in one extra DeepSeek call (new keys, old rows untouched), then allows a 7 or 6 slide pre-market post; post-market stays
+at 8. Checks: `engine/test_reserve_stories.py`, gate "Format slides".

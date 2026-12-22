@@ -175,6 +175,10 @@ def notes_text(d):
 
 
 def slide_count(slug, spec):
+    import reserve_stories
+    short = reserve_stories.slides_of(slug)              # the facts stage found fewer stories than eight slides need
+    if short:
+        return short
     if spec.get("slides"):
         return len(spec["slides"])
     return 8
@@ -706,6 +710,10 @@ def merge(slug, plan, d):
     spec = json.loads(cj.read_text()) if cj.is_file() else {"slug": slug, "slides": []}
     slides = spec.get("slides") or []
     n = len(plan["slides"])
+    if len(slides) > n:                                   # a shorter edition: the last story slides go, the follow slide stays
+        del slides[n - 1:-1]
+    while 1 < len(slides) < n and slides[-1].get("type") == "end":
+        slides.insert(-1, {"type": "statement", "text": ""})
     while len(slides) < n:
         slides.append({"type": "cover"} if not slides else ({"type": "end", "line": ""} if len(slides) == n - 1 else {"type": "statement", "text": ""}))
     for s, p in zip(slides, plan["slides"]):
@@ -793,9 +801,9 @@ def call(text, provider, cfg, log_rows):
             rc = 75 if got.get("retry_at") else (1 if got.get("error") else 0)
             out.write_text(got.get("result") or "")
             error = str(got.get("error") or "")[:400]
-            rows = []                           # the build's own Codex / Claude measurement counts these calls (once)
+            rows = got.get("usage") or []       # for this post's own rows; the account totals come from the build's measurement
         elif provider == "sol":
-            env = {**os.environ, "CODEX_RUN_BARE": "1",
+            env = {**os.environ, "CODEX_RUN_BARE": "1", "RM_CODEX_ROLE": "editorial-coordinator",
                    "RM_CODEX_USAGE_LOG": os.environ.get("RM_CODEX_USAGE_LOG") or str(t / "usage.jsonl")}
             proc = subprocess.run(["bash", "engine/codex_run.sh", str(t / "prompt.md"), str(out), "low"], cwd=ROOT, env=env,
                                   capture_output=True, text=True, timeout=1500)

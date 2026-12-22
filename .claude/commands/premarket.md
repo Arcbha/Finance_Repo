@@ -10,6 +10,9 @@ For market carousels follow engine/SLIDE-REVIEW.md § Market desk and cover opti
 Pre-market post for **$1** (default: today, IST). Editor 2026-11-25: "fetch the news items from ET, Mint and Google News, figure out the top 4–5 things before market start which are useful for a trader/investor." Spec: `studio/schedule/README.md`. Never spends credits. Slug `premarket-<date>`.
 
 ## Format (editor 2026-11-27) — 8 slides, every pre-market post (no summary slide — editor 2026-11-27: "what we are doing of putting one slide of summary towards end is not required")
+**Shorter edition** (editor approved 2026-12-23; switch `12_reserve_stories`, test post only until measured): when the engine counts fewer than five different
+stories even after the reserve articles, `edition-size.json` drops one or two story slides, closing and follow stay last.
+Only `engine/reserve_stories.py` writes that file; nobody shortens a post by hand.
 Editor: "a mix of macro-economic updates that are going to come today in India or the US market (which may impact India), geopolitical things working out, and then some specific stock events." Sources: ET and Mint (their RSS, `engine/morning.py`) for the news; every figure confirmed on a second source (NSE/BSE, RBI, SEBI, company filings, or the other outlet). No buy/sell calls, no targets (SEBI).
 
 | # | slot | job | what goes on it |

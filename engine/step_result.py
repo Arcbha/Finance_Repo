@@ -52,11 +52,54 @@ def redact(text):
     return re.sub(r"[A-Za-z0-9_\-]{32,}", "…", str(text or ""))
 
 
+def usage_rows(detail):
+    """a run_claude `detail` → the usage list that travels back through the role server (2026-12-23: replies carried none, so every
+    production row in steps.jsonl said "calls: 13, tokens: 0" while only the run's total was known)"""
+    detail = detail or {}
+    keep = ("tokens", "turns", "requests", "session_pct", "minutes", "account", "outcome")
+    rows = [{k: a[k] for k in keep if a.get(k) is not None} for a in detail.get("attempts") or []]
+    return [{"attempts": rows, **({"num_turns": detail["num_turns"]} if detail.get("num_turns") else {})}] if rows else []
+
+
+def codex_usage(turn):
+    """a carousel_usage.cli_codex_turn row in the same shape"""
+    d = turn.get("detail") or {}
+    if turn.get("tokens") is None:
+        return []
+    return [{"attempts": [{"tokens": {"total": turn["tokens"], **{k: d.get(k, 0) for k in ("input", "cache_read", "output")}},
+                           "turns": d.get("turns") or 1, "tools": d.get("tool_calls", 0)}]}]
+
+
+def measured(usage):
+    """{tokens, session_pct, turns, requests, detail} summed over a usage list; a value nobody measured is left out"""
+    out, detail = {}, {}
+    rows = [a for u in usage or [] for a in u.get("attempts") or []]
+    for m in [m for u in usage or [] for m in u.get("measurements") or []]:      # a Sol call logged by codex_run.sh
+        if m.get("model") == "codex-account":
+            rows.append({"session_pct": m.get("session_pct")})
+        else:
+            d = m.get("attempt") or {}
+            rows.append({"tokens": {"total": m.get("tokens"), **{k: d.get(k) for k in ("input", "cache_read", "output")}},
+                         "turns": d.get("turns")})
+    for a in rows:
+        t = a.get("tokens") or {}
+        for k in ("input", "cache_read", "cache_write", "output"):
+            if t.get(k):
+                detail[k] = detail.get(k, 0) + int(t[k])
+        for k, v in (("tokens", t.get("total")), ("session_pct", a.get("session_pct")), ("turns", a.get("turns")),
+                     ("requests", a.get("requests"))):
+            if v is not None:
+                out[k] = round(out.get(k, 0) + v, 2)
+    return {**out, **({"detail": detail} if detail else {})}
+
+
 def call(provider, role, *, model="", purpose="production", tokens=None, session_pct=None, usd=None, seconds=None, rc=0,
-         error=""):
-    """one model or paid-API call inside a step. session_pct None = not measured (never 0 for unread)."""
+         error="", turns=None, requests=None, detail=None):
+    """one model or paid-API call inside a step. session_pct None = not measured (never 0 for unread). turns = what the CLI
+    counts (tool results included); requests = model requests really made, where the runner counts them."""
     row = {"provider": provider, "model": model, "role": role, "purpose": purpose, "rc": int(rc or 0)}
-    for k, v in (("tokens", tokens), ("session_pct", session_pct), ("usd", usd), ("seconds", seconds)):
+    for k, v in (("tokens", tokens), ("session_pct", session_pct), ("usd", usd), ("seconds", seconds),
+                 ("turns", turns), ("requests", requests), ("detail", detail)):
         if v is not None:
             row[k] = v
     if error:
@@ -70,15 +113,9 @@ def claude_calls(log_rows, role, purpose="production"):
     for r in log_rows or []:
         if r.get("reused"):                 # a saved reply replayed: no call was made
             continue
-        tok, pct, read = 0, 0.0, False
-        for u in r.get("usage") or []:
-            for a in u.get("attempts") or []:
-                tok += int((a.get("tokens") or {}).get("total") or 0)
-                if a.get("session_pct") is not None:
-                    pct, read = pct + float(a["session_pct"]), True
         prov = "codex" if r.get("provider") == "sol" else "claude"
-        out.append(call(prov, role, model=str(r.get("provider") or ""), purpose=purpose, tokens=tok or None,
-                        session_pct=pct if read else None, seconds=r.get("seconds"), rc=r.get("rc") or 0,
+        out.append(call(prov, role, model=str(r.get("provider") or ""), purpose=purpose, **measured(r.get("usage")),
+                        seconds=r.get("seconds"), rc=r.get("rc") or 0,
                         error=r.get("error") or ""))
     return out
 
@@ -136,11 +173,11 @@ def baseline(slug, step, last=10):
     return out
 
 
-def scorecard(slug):
+def scorecard(slug, run=None):
     """Archit 2026-12-21: first-pass success, calls, tokens, provider usage, retries/fallbacks, elapsed time, quality verdict
-    and cost per post — from the step rows and the post's own verdict files"""
-    import re
-    rs = rows(slug)
+    and cost per post — from the step rows and the post's own verdict files. run = one build request: only its own rows (a
+    test's report showed the first run's 33,422 Claude tokens beside a later run's name)."""
+    rs = [r for r in rows(slug) if run is None or r.get("run") == run]
     d = (ledger(slug) or Path("/nonexistent")).parent
     calls = [c for r in rs for c in r.get("calls") or []]
     by = {}
@@ -164,15 +201,15 @@ def scorecard(slug):
         import desk_verdict
         desk = desk_verdict.verdict((d / "desk.md").read_text(errors="ignore"))[0]
     secs = sum(float(c.get("seconds") or 0) for c in calls)
-    return {"slug": slug, "steps": len(rs), "first_pass": sum(1 for v in first.values() if v in ("done", "skipped")),
+    return {"slug": slug, **({"run": run} if run else {}), "steps": len(rs), "first_pass": sum(1 for v in first.values() if v in ("done", "skipped")),
             "first_steps": len(first), "retries": len(rs) - len(first),
             "fallbacks": sum(len(r.get("fallback") or []) for r in rs),
             "flags": [f for r in rs for f in r.get("flags") or []], "providers": by, "call_seconds": round(secs),
             "audit": "PASS" if audit.startswith("PASS") else (audit.strip() or "—"), "cold_read": cold, "desk": desk or "—",
-            "usd": round(sum(p["usd"] for p in by.values()), 3), "consumption": consumption(slug, calls)}
+            "usd": round(sum(p["usd"] for p in by.values()), 3), "consumption": consumption(slug, calls, whole=run is None)}
 
 
-def consumption(slug, calls):
+def consumption(slug, calls, whole=True):
     """Archit 2026-12-21 (mandatory post-build scorecard): measured, estimated and unavailable kept apart, never blended.
     measured = read from the provider (Claude/Codex session % from the account meter, tokens the provider reported);
     estimated = derived (USD = tokens × list price, the Flash workers' per-post USD); unavailable = a call with no reading."""
@@ -191,8 +228,10 @@ def consumption(slug, calls):
             gone.append(f"{p} {c.get('role') or ''} usage".replace("  ", " "))
     try:
         import edition_budget
-        flash = edition_budget.per_post().get(slug)
-        if flash:
+        flash = edition_budget.per_post().get(slug) if whole else None       # a whole-post figure never goes on one run's card
+        if not whole:
+            gone.append("deepseek flash workers (see cost_note / post_total)")
+        elif flash:
             est["deepseek flash workers USD"] = round(flash, 4)
         else:
             gone.append("deepseek flash workers (no usage ledger row for this post yet)")
@@ -225,12 +264,12 @@ def report(slug):
     return lines
 
 
-def scorecard_lines(slug):
-    sc = scorecard(slug)
+def scorecard_lines(slug, run=None):
+    sc = scorecard(slug, run)
     prov = " · ".join(f"{k} {v['calls']} call(s)" + (f" {v['pct']:.1f} %" if k in ("claude", "codex") else "")
                       + (f" ({v['unread']} unread)" if v["unread"] else "") + (f" ${v['usd']:.3f}" if v["usd"] else "")
                       for k, v in sc["providers"].items())
-    return [f"scorecard {slug}: first pass {sc['first_pass']}/{sc['first_steps']} steps · retries {sc['retries']} · "
+    return [f"scorecard {slug}{' · this run' if run else ' · every run'}: first pass {sc['first_pass']}/{sc['first_steps']} steps · retries {sc['retries']} · "
             f"fallbacks {sc['fallbacks']} · model time {sc['call_seconds']} s · ${sc['usd']:.3f}",
             f"  providers: {prov or '—'}",
             f"  quality: audit {sc['audit']} · fresh read {sc['cold_read'] if sc['cold_read'] is not None else '—'} · desk {sc['desk']}",

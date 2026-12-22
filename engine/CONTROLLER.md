@@ -135,3 +135,12 @@ answer replays it. Pictures and clips keep `*-sent.json` beside the file. `contr
   and writes a `controller:<stage>` ledger row (model modules record their own calls). `routing.controller` is off: opt-in by CLI.
 - **Scorecard** after every build (`build_now.py finish`): measured (session %, provider tokens), estimated (USD) and unavailable
   readings kept apart, in the request record and the run summary.
+- **Whole-post total** (`engine/post_cost.py <slug>`, 2026-12-23): every run, revision, cover pick and recovery of a post under one id,
+  with calls, model requests, turns, tokens (new / cached / written) and session %; runs without a receipt and unread meters are
+  named. Printed after every build and kept as `post_total` in the request. Its targets are for the report only.
+- **Usage travels with the answer**: the role server returns tokens, turns and session % for each plan, creative and review call, and
+  `codex_run.sh` logs Sol's own sessions (`RM_CODEX_USAGE_LOG`), so step rows and receipts carry them.
+- **Inline review** (switch `11_inline_review`, `engine/claude_stream.py`): the slides go full size inside message 1; the last posts, the
+  loop frames and the desk pack go in message 2, sent only after the blind reading is back. No tools: two model requests. All
+  findings by slide → `<post>/review.json`; unchanged slides and facts reuse the saved answer (`paid_calls.py`).
+- **Fresh sources**: a facts stage redone on request rebuilds `sources.json` from today's links; the last-posts and taste sheets are remade.
