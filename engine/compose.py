@@ -110,6 +110,8 @@ def tokens(color, s, n):
     """the slide's colours, all from color.json (iron gate): ground, ink, soft ink, accent, follow accent, hairline"""
     pool = approved(color)
     plan = ((color.get("slides") or {}).get(str(n)) or {})
+    if isinstance(plan.get("palette"), dict):   # the colorist's slides plan as {"palette": {ground, accent}} (test 7 of
+        plan = {**plan, **plan["palette"]}      # premarket-2026-12-22: "Colour plan followed" — the plan's accent was never read)
     pal = s.get("palette") or {}
     ground = first(pal.get("ground"), plan.get("ground"), color.get("base"), color.get("ground")) or "#FFFFFF"
     ink = ink_for(ground, [first(plan.get("type")), first(color.get("type"))], pool, 4.5)
