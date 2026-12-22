@@ -67,6 +67,11 @@ def crashed(slug, rc):
 
 
 def draft(slug):
+    # a freshness verdict from an earlier render (or a worker that could not see the pictures) is not this render's: it would
+    # print ✗ Sameness review, and the review that replaces it never runs while a ✗ stands (repair thread, 2026-12-22 night)
+    old = folder(slug) / "sameness.md"
+    if old.is_file():
+        old.replace(folder(slug) / "sameness.prev.md")
     rc, tail = render(slug)
     bad = failing(slug, since=render.started) + crashed(slug, rc)
     if bad:

@@ -73,6 +73,8 @@ class Coordinator(unittest.TestCase):
             self.assertIn("25,728.55", spec["slides"][1]["fact"])          # the cited notes line becomes the fact
             self.assertEqual(spec["slides"][2]["follow"], "Follow The Rupee Magazine for Monday's open")
             self.assertEqual(spec["slides"][-1]["line"], "See Monday's open with us")
+            self.assertEqual(spec["slides"][1]["bullets"], ["a", "b", "c"])     # a bullets slide reads `bullets`, not `items`
+            self.assertNotIn("items", spec["slides"][1])
             notes = (d / "notes.md").read_text()
             self.assertNotIn("HOOK: old", notes)
             self.assertIn("LOCK-IN (proof): Nifty 50 rose 0.27%", notes)
