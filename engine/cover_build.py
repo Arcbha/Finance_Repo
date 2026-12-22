@@ -603,6 +603,15 @@ def finish(slug, pick=None):
                 s1["sub"] = s1["dek"]
         if cs.get("slides") and json.dumps(s1, sort_keys=True) != before:
             cj.write_text(json.dumps(cs, indent=2, ensure_ascii=False) + "\n")
+            # the structure map's HOOK is the cover's sentence, read word for word by script_check (test 8: it still held the
+            # plan's "India's foreign exchange reserves rise" after the cover printed its own words)
+            nm = cj.parent / "notes.md"
+            if nm.is_file() and s1.get("title"):
+                t = nm.read_text()
+                t2 = re.sub(r"^(## Structure\s*\n(?:(?!^## ).*\n)*?)HOOK:[^\n]*", lambda m: m.group(1) + "HOOK: " + s1["title"], t,
+                            count=1, flags=re.M)
+                if t2 != t:
+                    nm.write_text(t2)
     for n in notes:
         print("·", n)
     r = subprocess.run([sys.executable, str(ROOT / "engine/poster.py"), "render", d.name], cwd=ROOT)

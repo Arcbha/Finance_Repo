@@ -23,3 +23,13 @@ def test_slide3_follow_line_counts_when_the_slide_has_copy():
                "follow": "Follow The Rupee Magazine for gold's link to lending stocks"},
               {"type": "statement"}, {"type": "statement"}, {"type": "end", "follow": True}]
     assert not [p for p in carousel.follow3_problems("premarket-2026-12-23", slides) if "on slide 3" in p]
+
+
+def test_compose_reads_the_colorists_slide_palette():
+    import compose
+    color = {"chosen_by": "colorist", "base": "#FBFAFD", "type": "#24122E", "type_soft": "#5A4766", "accent_text": "#8E1F7A",
+             "approved": ["#24122E", "#5A4766", "#8E1F7A", "#0B6B4F", "#B3261E", "#FBFAFD", "#F1E6F7"],
+             "slides": {"3": {"palette": {"ground": "#F1E6F7", "accent": "#B3261E"}}}}
+    t = compose.tokens(color, {}, 3)
+    assert (t["ground"], t["accent"]) == ("#F1E6F7", "#B3261E")
+    assert t["follow"] not in (t["ink"], t["soft"], t["accent"])
