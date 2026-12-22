@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import gift_nifty  # noqa: E402
 import produce  # noqa: E402
+import produce_end  # noqa: E402
 import slide_build  # noqa: E402
 
 SLUG = "premarket-2099-01-01"
@@ -50,13 +51,14 @@ def runner(root, log, fail=""):
             return subprocess.run(argv, cwd=root, capture_output=True, text=True)
         if st.name == fail:
             return subprocess.CompletedProcess(argv, 1, "boom", "")
+        cover = (d / ".cover-pick").read_text().strip() if (d / ".cover-pick").is_file() else ""
         for o in st.outputs:
             f = (d / produce.fill(o, SLUG)).resolve()
             f.parent.mkdir(parents=True, exist_ok=True)
             if f.name == "carousel.json":
-                f.write_text(json.dumps({"slides": [{"poster": f"{SLUG}-cover"}], "by": st.name}))
+                f.write_text(json.dumps({"slides": [{"poster": f"{SLUG}-cover"}], "by": st.name + cover}))
             elif f.parent.name != "jobs":
-                f.write_text(json.dumps({"by": st.name, "options": OPTIONS, "chosen": "c"}))
+                f.write_text(json.dumps({"by": st.name + cover, "options": OPTIONS, "chosen": "c"}))
         if st.name == "options":
             for o in OPTIONS:
                 (p / "concepts" / f"{o['id']}.jpg").write_bytes(b"jpg")
@@ -97,6 +99,54 @@ def test_live_post_waits_then_finishes_the_tapped_cover_only(root, monkeypatch):
     monkeypatch.setenv("GITHUB_RUN_ID", "3")
     assert produce.run(SLUG, runner(root, log))[-1].step == "done"
     assert log == ["readiness", "market", "render", "loop", "review", "certify", "done"]
+
+
+def ask(root, name, note, at, **more):
+    (root / "studio/schedule/build" / f"{name}.json").write_text(json.dumps(
+        {"slug": SLUG, "kind": "revise", "note": note, "added": f"2099-01-01T{at}+05:30", "status": "pending", **more}))
+
+
+def test_late_duplicate_and_changed_picks(root, monkeypatch):
+    """after the 60-minute studio pick finished the post: the same option again buys nothing; another option redoes the cover's own
+    stages and never the facts, words, Opus call or options"""
+    log, d = [], root / "studio/carousels" / SLUG
+    poster = root / "studio/posters" / f"{SLUG}-cover"
+    produce.ensure_job(SLUG)
+    produce.run(SLUG, runner(root, log))
+    monkeypatch.setenv("RM_COVER_PICK", "c")
+    assert produce.run(SLUG, runner(root, log))[-1].status == "done"
+    post = json.loads((d / "carousel.json").read_text())
+    post["slides"][0]["clip"] = {"src": "loop.mp4"}
+    (d / "carousel.json").write_text(json.dumps(post))
+    (poster / "poster.json").write_text(json.dumps({"motion": {"action": "c moves"}, "size": [1080, 1350]}))
+    log.clear()
+    produce.run(SLUG, runner(root, log))                                          # the same pick again
+    assert log == ["readiness", "market"] and (poster / "loop.mp4").exists()
+    log.clear()
+    monkeypatch.setenv("RM_COVER_PICK", "a")                                      # late and different
+    assert produce.run(SLUG, runner(root, log, fail="art"))[-1].status == "failed"
+    assert log == ["readiness", "market", "pick", "art"] and (d / ".cover-pick").read_text() == "a\n"
+    assert not (poster / "loop.mp4").exists() and "clip" not in json.loads((d / "carousel.json").read_text())["slides"][0]
+    assert json.loads((poster / "poster.json").read_text()) == {"size": [1080, 1350]}
+    log.clear()
+    monkeypatch.setenv("REQ", "b2")                                               # Retry is a new request
+    assert produce.run(SLUG, runner(root, log))[-1].status == "done"
+    assert log == ["readiness", "market", "art", "render", "loop", "review", "certify", "done"]
+
+
+def test_the_latest_tap_wins_whichever_request_runs(root, monkeypatch):
+    monkeypatch.setattr(produce_end, "ROOT", root)
+    ask(root, "b1", "Cover option c", "08:20:00", by="auto-pick")
+    assert produce_end.wanted_pick("b1") == "c"
+    ask(root, "b2", "Cover option a", "08:25:00")
+    assert produce_end.wanted_pick("b1") == produce_end.wanted_pick("b2") == "a"
+    ask(root, "b3", "Cover option c", "08:30:00", status="superseded")
+    ask(root, "b4", "Fix slide 3", "08:31:00")
+    ask(root, "b5", "Cover option c", "08:32:00", slug="premarket-2099-01-02")
+    assert produce_end.wanted_pick("b1") == "a" and produce_end.wanted_pick("b4") == produce_end.wanted_pick("none") == ""
+    r = subprocess.run([sys.executable, "engine/produce_end.py", "wanted", "b1"], cwd=root, capture_output=True, text=True)
+    assert r.stdout == "a\n"
+    assert 'produce_end.py wanted "$REQ"' in (ENGINE / "planner_studio_run.sh").read_text()
 
 
 def test_pick_is_not_parked_when_nobody_could_be_asked(root):

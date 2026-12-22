@@ -180,9 +180,10 @@ STAGES = (
                        " && python3 engine/slide_build.py art {slug} && python3 engine/compose.py {slug}"), paid=True),
     # render passes when only the end stage's gates are open; the loop, the one Sonnet review (reader + freshness + desk + the
     # loop's motion review) and a last audit are stages of their own (tests 9-10: the planner's Flash workers spent ~80 calls on
-    # them and could not see the pictures)
+    # them and could not see the pictures). The loop writes carousel.json (the clip on slide 1): unlisted, any later run saw a
+    # changed input and rendered, animated and reviewed the finished post again (E-121)
     Stage("render", "none", ("carousel.json",), ("audit.txt",), ("python3", "engine/produce_end.py", "draft", "{slug}")),
-    Stage("loop", "seedance", ("carousel.json",), ("../../posters/{slug}-cover/loop.mp4", "audit.txt"),
+    Stage("loop", "seedance", ("carousel.json",), ("../../posters/{slug}-cover/loop.mp4", "audit.txt", "carousel.json"),
           ("python3", "engine/produce_end.py", "loop", "{slug}"), paid=True),
     Stage("review", "claude-sonnet", ("audit.txt",), ("desk.md", "cold-read.json"), ("python3", "engine/cold_read.py", "run", "{slug}")),
     Stage("certify", "none", ("cold-read.json",), ("audit.txt",), ("python3", "engine/produce_end.py", "certify", "{slug}")),
@@ -305,11 +306,15 @@ def adopt(slug, d=None):
     return got
 
 
-def state_of(d, name):
+def saved(path):
     try:
-        return json.loads((d / f".produce-{name}.json").read_text())
+        return json.loads(path.read_text())
     except (OSError, ValueError):
         return {}
+
+
+def state_of(d, name):
+    return saved(d / f".produce-{name}.json")
 
 
 def redone(d, name):
@@ -335,6 +340,18 @@ def new_pick(d):
     have = d / ".cover-pick"
     if want and have.is_file() and have.read_text().strip() != want:
         (d / ".produce-pick.json").unlink(missing_ok=True)
+        # the old cover's loop belongs to the old picture: slide 1 would render it under the new cover, and an option with no action
+        # of its own would inherit the old one's
+        post = saved(d / "carousel.json")
+        s1 = (post.get("slides") or [{}])[0]
+        cover = ROOT / "studio/posters" / str(s1.get("poster") or f"{d.name}-cover")
+        if s1.pop("clip", None):
+            atomic(d / "carousel.json", post)
+        for name in ("loop.mp4", "loop.json", "loop-strip.jpg"):
+            (cover / name).unlink(missing_ok=True)
+        art = saved(cover / "poster.json")
+        if art.pop("motion", None):
+            atomic(cover / "poster.json", art)
 
 
 def ensure_job(slug):

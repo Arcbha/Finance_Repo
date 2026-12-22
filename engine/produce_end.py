@@ -8,6 +8,7 @@ pictures: ~80 calls, still FAIL. Here they are stages of their own, with one Son
   python3 engine/produce_end.py draft <slug>     carousel.py render + audit; passes when the only open gates are end-stage ones (◌)
   python3 engine/produce_end.py pick <slug>      the cover pick: the editor's (RM_COVER_PICK), the studio's on a test build or
                                                  after the wait (build-now's auto-pick), else options to RM Inbox + park (exit 75)
+  python3 engine/produce_end.py wanted <request>  the option this build request should build: the latest tap for its post
   python3 engine/produce_end.py loop <slug>      the cover loop (poster.py loop), slide 1 plays it, re-render; ✗ rows fail it
   python3 engine/produce_end.py certify <slug>   the audit once more after the review: PASS or the failing rows (exit 1)
 """
@@ -17,6 +18,8 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+
+import jobs
 
 ROOT = Path(__file__).resolve().parents[1]
 PARKED = 75
@@ -87,6 +90,33 @@ def cover_slug(slug):
     return s1.get("poster") or f"{slug}-cover"
 
 
+def wanted_pick(req):
+    """the option this build request should build ("" = none asked). A later tap for the same post wins, whichever request runs first:
+    two taps, or a tap after the 60-minute studio pick was queued, used to build (and animate and review) the losing cover too, and a
+    retry of the older request put the old cover back."""
+    folder_ = ROOT / "studio/schedule/build"
+
+    def option(r):
+        m = re.match(r"Cover option (\w)\b", str(r.get("note") or ""))
+        return m[1].lower() if m and r.get("kind") == "revise" else ""
+    try:
+        mine = json.loads((folder_ / f"{req}.json").read_text())
+    except (OSError, ValueError):
+        return ""
+    if not option(mine):
+        return ""
+    when = lambda r: jobs.ts(r.get("added") or "")
+    best = mine
+    for p in folder_.glob("*.json"):
+        try:
+            r = json.loads(p.read_text())
+            if r.get("slug") == mine.get("slug") and option(r) and r.get("status") not in ("cancelled", "superseded") and when(r) > when(best):
+                best = r
+        except (OSError, ValueError, AttributeError, TypeError):
+            continue
+    return option(best)
+
+
 def pick(slug):
     """the cover pick before any art is finished. A live post waits for the editor (COVER-PLAYBOOK §11); a test build takes the
     studio's pick (Archit 2026-12-22: tests never wait)."""
@@ -150,6 +180,9 @@ def certify(slug):
 
 
 def main(argv):
+    if len(argv) == 3 and argv[1] == "wanted":
+        print(wanted_pick(argv[2]))
+        return 0
     if len(argv) < 3 or argv[1] not in ("draft", "pick", "loop", "certify"):
         print(__doc__)
         return 2
