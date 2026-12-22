@@ -1285,6 +1285,20 @@ facts, so two facts from one article passed as two stories. `engine/reserve_stor
 ranked articles in one extra DeepSeek call (new keys, old rows untouched), then allows a 7 or 6 slide pre-market post; post-market stays
 at 8. Checks: `engine/test_reserve_stories.py`, gate "Format slides".
 
+## E-124 · 2026-12-23 · A new post on the controller could not wait for the editor's cover, and the tap bought the cover call again
+- **Symptom** (offline rehearsal of premarket-2026-12-23, before any live run): the cover options showed, but the request ended "failed"
+  and the 60-minute studio pick never fired. A tap then re-ran the Opus cover call and the options; a Retry after a failed render too.
+- **Cause:** the planner used to start the job record, so a brand-new post had none and `jobs.py block` refused, unread. `same_inputs`
+  compared notes.md and cover-spec.json, which later steps rewrite (GIFT Nifty read again at the tap, the cover's HOOK, type fitting).
+  Tests on premarket-2026-12-22 could not show it: that post has a job record and takes the studio's pick.
+- **Also:** slide 2's words were checked before the GIFT Nifty sentence went on (test 13: 54 of 50 words after a "valid" answer).
+- **Late, repeated or changed pick:** the loop stage wrote the clip into carousel.json without listing it, so a second tap (or any later
+  run) rendered, animated and reviewed the finished post again. Two different taps each built a whole post, and a retry of the older one
+  put its cover back. A changed cover kept the old cover's clip, and "Cover moves" passed on it. Now the latest tap wins
+  (`produce_end.wanted_pick`), the same tap again runs no paid stage, and a changed one redoes the cover, render, one clip and the review.
+- **Rule:** the controller starts the job record itself and a pick that cannot ask the editor fails; a file several steps write is never
+  a reason to re-buy an earlier step; a slide's words are counted as they will be printed. Checks: `engine/test_live_pick.py`.
+
 ## E-121 · 2026-12-23 · Midday and evening still ran as agent loops; one failure after the cover pick re-read the whole post
 - Symptom: midday-2026-12-21 made 835 DeepSeek requests (386 for facts, plan and copy). evening-2026-12-21's step after the cover pick
   used 22.4M Sol tokens in 81 tool calls. A post-market post on the controller would have read the morning's stories.

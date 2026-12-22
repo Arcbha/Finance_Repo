@@ -106,9 +106,9 @@ def one_run(receipt):
 
 
 def is_test(run):
-    """a build request marked as a test (controller_test, or "TEST BUILD …" as its reason)"""
+    """a build request marked as a test (controller_test, or "TEST BUILD …" / "REHEARSAL …" as its reason)"""
     r = rj(ROOT / "studio/schedule/build" / f"{run.rsplit(':', 1)[0]}.json", {})
-    return r.get("controller_test") is True or str(r.get("why", "")).strip().upper().startswith("TEST BUILD")
+    return r.get("controller_test") is True or str(r.get("why", "")).strip().upper().startswith(("TEST BUILD", "REHEARSAL"))
 
 
 def finished(slug):

@@ -34,6 +34,12 @@ STOP = set("a an the to of in on for and or is are as at by with after from its 
            "stock stocks share shares market markets india indian".split())
 
 
+def slug_day(slug):
+    """the post's date: premarket-2026-12-23 and its rehearsal or rebuild premarket-2026-12-23-v9 are the same day ("" = no date)"""
+    m = re.search(r"(\d{4}-\d{2}-\d{2})(?:-v\d+)?$", str(slug or ""))
+    return m[1] if m else ""
+
+
 def fetch(url):
     """polite: Google News answers 429 to a burst, so its searches are spaced and retried once"""
     google = "news.google." in url

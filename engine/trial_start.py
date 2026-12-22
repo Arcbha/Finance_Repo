@@ -79,7 +79,7 @@ def fetched_note(slug):
 
 def prepare(slug, now):
     day = now.date()
-    if slug != f"premarket-{day}":
+    if morning.slug_day(slug) != str(day) or not slug.startswith("premarket-"):
         raise ValueError("Pre-market request date differs from today's session")
     folder = morning.OUT / str(day)
     path = folder / "candidates.json"
@@ -113,7 +113,7 @@ def leads(slug, brief, now=None):
     """Skip a discovery round on the initial facts stage. Never replay old leads on resume."""
     now = now or datetime.now(morning.IST)
     day = str(now.date())
-    if slug != "premarket-" + day or (morning.ROOT / "studio/carousels" / slug / "notes.md").exists():
+    if morning.slug_day(slug) != day or not slug.startswith("premarket-") or (morning.ROOT / "studio/carousels" / slug / "notes.md").exists():
         return ""
     return _leads(slug, brief, now, day) + fetched_note(slug)
 

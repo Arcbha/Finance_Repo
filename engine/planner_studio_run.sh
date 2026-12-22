@@ -131,8 +131,11 @@ fi
 # controller made the same paid call again.
 controller=$isolated
 python3 -c 'import sys;sys.path.insert(0,"engine");import produce;sys.exit(0 if produce.controller_on(sys.argv[1]) else 1)' "${SLUG:-}" && controller=1
+# 2026-12-23: the same holds for a post whose words come from code before the planner (produce.words_first, switch 2_slide_build)
+words=0
+[ "$controller" = 1 ] || { python3 -c 'import sys;sys.path.insert(0,"engine");import produce;sys.exit(0 if produce.words_first(sys.argv[1]) else 1)' "${SLUG:-}" && words=1; }
 facts_note="$tmp/facts-note.txt"; rm -f "$facts_note"
-[ "$controller" = 1 ] || python3 engine/trial_facts.py "${SLUG:-}" "$facts_note" || echo "Fact pack crashed — the planner runs the facts stage." | tee "$facts_note"
+[ "$controller$words" != 00 ] || python3 engine/trial_facts.py "${SLUG:-}" "$facts_note" || echo "Fact pack crashed — the planner runs the facts stage." | tee "$facts_note"
 # 2026-12-22: pre-market slide 2 needs GIFT Nifty from market data (no article had it): NSE's feed → notes.md `F90`, zero model calls
 if [[ "${SLUG:-}" == premarket-* ]] && [ -s "studio/carousels/$SLUG/notes.md" ]; then
   python3 engine/gift_nifty.py notes "$SLUG" || echo "::warning::GIFT Nifty not read from NSE market data"
@@ -166,14 +169,14 @@ if [ "${KIND:-}" = menu ]; then
 fi
 # 2026-12-22 (test 3 of premarket-2026-12-22: the slide-assets and cover stages were Flash tool loops, 40 calls each): a post named
 # in controller.trial_slugs runs the code controller (engine/produce.py) — saved facts / plan / creative adopted from disk, slide
-# words from ONE DeepSeek call, layout checks in Python, art, compose, render, one Sonnet review. Anything it can't finish goes
-# to the planner below with the controller's report, so the post still ends (never parked waiting for the controller).
-if [ "$isolated" = 1 ] || python3 -c 'import sys;sys.path.insert(0,"engine");import produce;sys.exit(0 if produce.controller_on(sys.argv[1]) else 1)' "${SLUG:-}"; then
+# words from ONE DeepSeek call, layout checks in Python, art, compose, render, one Sonnet review. A stage it can't finish stops the
+# run with the reason. The editor's own change request ("Fix slide 3 …") is no stage of it, so that one goes to the planner.
+if [ "$isolated" = 1 ] || python3 engine/produce_end.py takes "${SLUG:-}" "$REQ"; then
   # a test replay names stages to redo / keep in its request (controller_redo, controller_keep: "plan,slides" …)
   cargs=$(python3 -c 'import json,sys;r=json.load(open(sys.argv[1]));print(" ".join(f"--{k}={r["controller_"+k]}" for k in ("redo","keep") if r.get("controller_"+k)))' "studio/schedule/build/$REQ.json" 2>/dev/null)
   # the cover pick (produce_end.py pick): the editor's tap arrives as a revise "Cover option <id>" (build-now's auto-pick after the
   # wait sends the studio's the same way); a marked test build takes the studio's pick and never waits
-  RM_COVER_PICK=$(python3 -c 'import json,re,sys;r=json.load(open(sys.argv[1]));m=re.match(r"Cover option (\w)\b",str(r.get("note","")));print(m.group(1).lower() if m and r.get("kind")=="revise" else "")' "studio/schedule/build/$REQ.json" 2>/dev/null)
+  RM_COVER_PICK=$(python3 engine/produce_end.py wanted "$REQ" 2>/dev/null)
   RM_CONTROLLER_TEST=0; [ "$isolated" = 1 ] && RM_CONTROLLER_TEST=1
   export RM_COVER_PICK RM_CONTROLLER_TEST
   # a provider outage inside a paid stage: the request waits and only that stage runs again (engine/produce.py, status "waiting").
@@ -207,17 +210,27 @@ if [ "$isolated" = 1 ] || python3 -c 'import sys;sys.path.insert(0,"engine");imp
     cat "$tmp/controller.txt"; rc=0; who=controller; order=
   elif park_controller "$tmp/controller.txt"; then
     cat "$tmp/controller.txt"
-  elif python3 engine/edition_flow.py after-pick "${SLUG:-}"; then
-    # the cover is picked, so only code-run stages are left: a planner started here re-read the whole post (evening-2026-12-21:
-    # 22.4M Sol tokens, 81 tool calls). The run ends with the failed stage named; Retry continues from that stage (E-121).
-    tee "$tmp/result.txt" < "$tmp/controller.txt"; rc=1; who=controller; order=
   else
-    cat "$tmp/controller.txt"
-    printf '\n\nCONTROLLER REPORT (code already ran these stages; continue from the first one not done, never redo a done one):\n%s\n' \
-      "$(tail -n 20 "$tmp/controller.txt")" >> "$tmp/prompt.md"
-    [ -s "studio/carousels/$SLUG/notes.md" ] || [ ! -s "studio/carousels/$SLUG/facts.md" ] ||
-      printf 'The one paid fact extraction is in studio/carousels/%s/facts.md: use its rows and the saved sources, never extract again.\n' "$SLUG" >> "$tmp/prompt.md"
+    # a stage failed: the run stops here with its reason, and Retry goes on from that stage. No planner takes over (coordinator,
+    # 2026-12-23, after Archit's audit): one started here re-read the whole post (evening-2026-12-21: 22.4M Sol tokens, 81 tool calls; E-121)
+    { cat "$tmp/controller.txt"
+      printf '\nCONTROLLER STOPPED: %s. Finished stages are saved; Retry goes on from here.\n' \
+        "$(grep -E '^[a-z]+[[:space:]]+(failed|blocked|waiting)' "$tmp/controller.txt" | tail -n 1 | tr -s ' ' | cut -c1-220)"
+    } | tee "$tmp/result.txt"
+    rc=1; who=controller; order=
   fi
+elif [ "$words" = 1 ]; then
+  # 2026-12-23: the planner keeps the cover, art and render, but facts, plan and slide words come first from the controller's own
+  # stages (1-3 DeepSeek calls instead of a ~40-call copy loop). What does not pass goes to the planner as before.
+  if python3 engine/produce.py run "$SLUG" copy > "$tmp/words.txt" 2>&1; then
+    said='WORDS DONE BY CODE: facts, plan and every slide body are in notes.md and carousel.json and passed the copy checks. Do not run the editorial coordinator again and never brief a facts, plan, copy or slide-words stage; continue from the first unfinished stage after the words (the creative call on a new post).'
+  else
+    said='CODE STOPPED BEFORE THE WORDS WERE DONE: continue from the first stage not done, never redo a done one.'
+  fi
+  cat "$tmp/words.txt"
+  printf '\n\n%s\n%s\n' "$said" "$(tail -n 12 "$tmp/words.txt")" >> "$tmp/prompt.md"
+  [ -s "studio/carousels/$SLUG/notes.md" ] || [ ! -s "studio/carousels/$SLUG/facts.md" ] ||
+    printf 'The one paid fact extraction is in studio/carousels/%s/facts.md: use its rows and the saved sources, never extract again.\n' "$SLUG" >> "$tmp/prompt.md"
 fi
 for planner in $order; do
   left=$(( started + 125*60 - $(date +%s) )); [ "$left" -lt 900 ] && { echo "Too little time left for another planner."; break; }

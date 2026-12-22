@@ -22,6 +22,8 @@ reset=/tmp/codex_studio_reset
 if [ ! -f "$reset" ]; then echo "Sol did not hit a usage limit — no fallback needed."; out used=false; exit 0; fi
 # the planner run already tried Claude Sonnet and Sol and parked the build (engine/planner_studio_run.sh): nothing to retry here
 if [ -f /tmp/planner_parked ]; then echo "Planners are parked until $(cat "$reset") — no fallback."; out used=false; exit 0; fi
+# a post on the code controller waits for Sol too: only its own stage runs again (2026-12-23), no coordinator takes the post over
+if python3 engine/produce_end.py takes "${SLUG:-}" "${REQ:-}"; then echo "Controller post: parked until $(cat "$reset") — no fallback."; out used=false; exit 0; fi
 out used=true
 sol_reset=$(cat "$reset")
 # editor 2026-12-17 (option 3: "never fall back to the Claude coordinator when DeepSeek has no balance"): the 17 Dec premarket took
