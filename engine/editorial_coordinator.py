@@ -175,6 +175,10 @@ def notes_text(d):
 
 
 def slide_count(slug, spec):
+    import reserve_stories
+    short = reserve_stories.slides_of(slug)              # the facts stage found fewer stories than eight slides need
+    if short:
+        return short
     if spec.get("slides"):
         return len(spec["slides"])
     return 8
@@ -682,6 +686,10 @@ def merge(slug, plan, d):
     spec = json.loads(cj.read_text()) if cj.is_file() else {"slug": slug, "slides": []}
     slides = spec.get("slides") or []
     n = len(plan["slides"])
+    if len(slides) > n:                                   # a shorter edition: the last story slides go, the follow slide stays
+        del slides[n - 1:-1]
+    while 1 < len(slides) < n and slides[-1].get("type") == "end":
+        slides.insert(-1, {"type": "statement", "text": ""})
     while len(slides) < n:
         slides.append({"type": "cover"} if not slides else ({"type": "end", "line": ""} if len(slides) == n - 1 else {"type": "statement", "text": ""}))
     for s, p in zip(slides, plan["slides"]):

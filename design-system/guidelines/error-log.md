@@ -1258,3 +1258,8 @@ reviewer must not see yet is not sent yet (`engine/claude_stream.py`). A stage r
 the morning. The scorecard showed an earlier run's 33,422 Claude tokens. Now a run's report holds that run only, spend is kept beside
 the error (`cost_note`) and never inside it, tests are totalled apart from production, and
 `python3 engine/post_cost.py --finished 2026-12` gives the cost per finished post with the failed ones included.
+
+**Also (too few stories).** Run 3 of test 11 stopped with 2 usable facts while ranked candidates sat unread, and the check counted
+facts, so two facts from one article passed as two stories. `engine/reserve_stories.py` counts different stories, reads the next
+ranked articles in one extra DeepSeek call (new keys, old rows untouched), then allows a 7 or 6 slide pre-market post; post-market stays
+at 8. Checks: `engine/test_reserve_stories.py`, gate "Format slides".

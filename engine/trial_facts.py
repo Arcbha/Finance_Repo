@@ -41,9 +41,16 @@ def run(slug: str, fresh: bool = False) -> str:
         rows = fact_pack.draft(slug, single_source=article) if article else fact_pack.draft(slug)
     except SystemExit as exc:                 # fewer than two sources fetched
         return f"Fact pack could not draft ({exc}); run one capped facts stage."
+    reserve, enough = post_budget.phase_on("12_reserve_stories", slug), None
+    if reserve:
+        import reserve_stories
+        rows, count, enough = reserve_stories.fill(slug, rows, article)
     ok = [r for r in rows if r.get("status") == "OK"]
     rule = "printed in a fetched article (used as printed, attributed to it)" if article else "confirmed by two sources"
-    if len(ok) < MIN_OK:
+    if reserve and not enough:
+        return (f"Fact pack: only {count} different stories qualified, reserve articles included (studio/carousels/{slug}/facts.md); a "
+                "post needs more. Nothing further was called.")
+    if not reserve and len(ok) < MIN_OK:
         return (f"Fact pack drafted {len(rows)} rows but only {len(ok)} are {rule} (studio/carousels/{slug}/facts.md). Run ONE "
                 f"facts stage of at most {LOOKUPS} calls that fills the gap from those articles and writes notes.md; then use the "
                 "article's figure or a reserve story, never a longer search.")
