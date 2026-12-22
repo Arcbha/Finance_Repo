@@ -4,29 +4,32 @@
 
 | key | fact (as it goes on screen) | who | source 1 | source 2 | status |
 |---|---|---|---|---|---|
-| F01 | AGI Infra shares were locked at a 20% lower circuit of ₹306.40 on the BSE on Tuesday, December 22, after reports of Enforcement Directorate raids at multiple locations in Punjab, including the premises of managing director Sukhdev Singh Khinda. | AGI Infra shareholders and retail investors tracking mid-cap real estate stocks | S07 | — | OK |
-| F03 | Acko Technology & Services filed a draft red herring prospectus (DRHP) with Sebi for an IPO comprising a fresh issue of shares worth Rs 1,250 crore and an offer for sale of up to 1.9 crore shares. | Investors tracking new-age insurance IPOs | S09 | — | OK |
-| F05 | Vedanta Aluminium closed 0.39% lower at ₹343.75 per share on Tuesday, December 22; the ₹425 buyback price represents a 23.6% premium to the closing price. | Vedanta Aluminium shareholders evaluating the buyback premium | S13 | S14 | OK |
-| F07 | Nasdaq 100 futures fell 1% on Tuesday, December 22, while an exchange-traded fund tracking major chip stocks dropped 3.9% in overnight trading, after the US House approved legislation tightening chip export restrictions to China. | Indian investors gauging overnight US market direction | S12 | — | OK |
-| F10 | Religare Broking assigned 'Buy' ratings to its top 10 stock picks for 2027, including Mahindra & Mahindra with a target price of ₹4,387 (26% upside), Hindustan Aeronautics with ₹6,671 (16% upside), and Punjab National Bank with ₹175 (23.3% upside). | Retail investors looking for 2027 stock ideas | S17 | — | OK |
-| F12 | Sebi mandated the appointment of a monitoring agency for all issuances, irrespective of issue size; previously, monitoring agencies were required only when fund raises via IPO, QIP or preferential issue exceeded ₹100 crore. | Companies planning fund raises and their shareholders | S19 | — | OK |
-| F90 | GIFT Nifty was at 25,543.50 at 22-Dec-2026 23:40 IST, +0.22% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) | traders before the open | Groww market data | — | OK |
+| F01 | Vedanta Aluminium approved a ₹3,400 crore share buyback at ₹425 per share on Tue 22 Dec 2026. | Vedanta Aluminium shareholders and Indian retail investors | S14 | — | OK |
+| F02 | Vedanta Aluminium set a record date of Tue 29 Dec 2026 for its ₹3,400 crore buyback of up to 8 crore shares. | Vedanta Aluminium shareholders | S14 | — | OK |
+| F04 | Vedanta Aluminium shares closed 0.39% lower at ₹343.75 on Tue 22 Dec 2026. | Vedanta Aluminium shareholders | S13 | S14 | OK |
+| F06 | Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the chip export-curb selloff. | Global equity investors | S10 | — | OK |
+| F07 | Broadcom shares shed 5.2% on Tue 22 Dec 2026 amid the semiconductor selloff. | Global equity investors | S10 | — | OK |
+| F08 | South Korea's Kospi declined 2.2% to 5,173.41 on Tue 22 Dec 2026 as chip stocks came under pressure. | Asian equity investors | S12 | — | OK |
+| F09 | Japan's Nikkei 225 fell 0.7% to 61,013.60 on Tue 22 Dec 2026. | Asian equity investors | S12 | — | OK |
+| F10 | Nasdaq 100 futures fell 1% on Tue 22 Dec 2026 as chip stocks slid on China curbs. | Global equity investors | S12 | — | OK |
+| F11 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions. | Indian retail investors and importers | S12 | — | OK |
+| F12 | About 53% of India's exports to the US may face an extra 17% duty under the proposed Section 301 tariff measures, per a report cited on Tue 22 Dec 2026. | Indian exporters and retail investors | S20 | — | OK |
+| F13 | About 40% of India's exports to the US are expected to be exempted from additional tariffs under the proposed interim trade deal, per a report cited on Tue 22 Dec 2026. | Indian exporters and retail investors | S20 | — | OK |
+| F90 | GIFT Nifty was at 25,560.00 at 23-Dec-2026 00:46 IST, +0.28% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) | traders before the open | Groww market data | — | OK |
 
-- S07 — https://www.livemint.com/market/stock-market-news/agi-infra-share-price-crashes-20-to-lower-circuit-biggest-fall-since-mainboard-listing-heres-why-11797928486584.html
-- S09 — https://economictimes.indiatimes.com/markets/ipos/fpos/acko-files-drhp-for-rs-3000-crore-ipo-with-sebi-what-the-draft-papers-reveal/articleshow/136940837.cms
+- S10 — https://www.livemint.com/market/stock-market-news/us-markets-today-nvidia-falls-5-amd-drops-8-as-chip-export-curbs-trigger-ai-stock-selloff-nasdaq-100-sinks-2-11797954495485.html
 - S12 — https://www.livemint.com/market/stock-market-news/us-markets-today-nasdaq-futures-fall-1-as-chip-stocks-slide-on-china-curbs-crude-oil-fuels-inflation-worries-11797936098448.html
 - S13 — https://www.livemint.com/market/stock-market-news/vedanta-aluminium-share-buyback-stock-repurchase-plan-size-per-share-price-and-record-date-full-details-11797955024073.html
 - S14 — https://www.livemint.com/market/stock-market-news/vedanta-aluminium-share-buyback-anil-agarwal-s-firm-approves-rs-3-400-crore-plan-at-rs-425-apiece-check-record-date-11797936037138.html
-- S17 — https://www.livemint.com/market/stock-market-news/religares-10-stock-picks-for-2027-m-m-hal-pnb-among-stocks-with-up-to-31-upside-right-time-to-invest-11797950041318.html
-- S19 — https://www.livemint.com/market/sebi-board-fpi-disclosure-mii-governance-sme-ipo-aif-norms-11797856103506.html
+- S20 — https://www.livemint.com/news/world/why-us-trade-deal-may-offer-limited-relief-to-indian-exporters-know-section-301-duties-and-why-53-of-exports-face-them-11797959382911.html
 
 ## Structure
 
-HOOK: US House backs tighter chip export curbs
-LOCK-IN (contrast): Vedanta Aluminium's buyback price is ₹425 against a closing price of ₹343.75.
-BODY 1 — slides 3 — insight: Overnight selling in American chip stocks could influence how investors value Indian technology companies.
-REHOOK 1: US chip curbs could matter to Indian tech investors.
-BODY 2 — slides 4, 5, 6 — insight: Domestic company news and fundraising rules can move individual shares independently of global markets.
-CLOSING: The chip sell-off shows how government decisions can move share prices.
-CTA: Follow The Rupee Magazine for what moves Indian shares next
+HOOK: Chip selloff reaches Asia before India opens
+LOCK-IN (proof): Global equity investors saw chip export curbs spark a selloff.
+BODY 1 — slides 3 — insight: Falling South Korean stocks show how semiconductor worries travel between markets.
+REHOOK 1: The chip selloff has travelled beyond the US.
+BODY 2 — slides 4, 5, 6 — insight: Indian companies face separate pressures from imported oil, proposed tariffs and company-specific developments.
+CLOSING: Indian investors could see higher oil costs squeeze company profits.
+CTA: Follow The Rupee Magazine for India's next market cues
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓

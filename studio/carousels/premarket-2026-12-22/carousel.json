@@ -4,18 +4,18 @@
     {
       "type": "cover",
       "component": "HOOK",
-      "cite": "S12",
+      "cite": "F08",
       "who": "Indian investors",
-      "dek": "Indian investors have an overnight market cue as American chip stocks slide.",
+      "dek": "Indian investors have fresh global market moves to make sense of this morning.",
       "block": "para",
       "picture": {
-        "subject": "Semiconductor manufacturing equipment and silicon wafers",
-        "kind": "literal",
-        "why": "Shows the technology affected by the export restrictions."
+        "subject": "South Korean stock exchange trading screens",
+        "kind": "market",
+        "why": "Places the overnight semiconductor selloff in an actual Asian market."
       },
-      "title": "US House backs tighter chip export curbs",
-      "sub": "Indian investors have an overnight market cue as American chip stocks slide.",
-      "fact": "S12 — https://www.livemint.com/market/stock-market-news/us-markets-today-nasdaq-futures-fall-1-as-chip-stocks-slide-on-china-curbs-crude-oil-fuels-inflation-worries-11797936098448.html · values -1 -11797936098448 1 11797936098448 12 −1 −11797936098448",
+      "title": "Chip selloff reaches Asia before India opens",
+      "sub": "Indian investors have fresh global market moves to make sense of this morning.",
+      "fact": "F08 | South Korea's Kospi declined 2.2% to 5,173.41 on Tue 22 Dec 2026 as chip stocks came under pressure. | Asian equity investors | S12 | — | OK · values -2.2% 08 12 2.2% 2026 22 5,173.41 −2.2%",
       "layout": "full-bleed-caption",
       "medium": "photo",
       "palette": {
@@ -58,23 +58,24 @@
         "src": "studio/posters/premarket-2026-12-22-cover/loop.mp4"
       },
       "copy": [
-        "The vote concerns chip exports to China."
+        "Chip stocks, crude oil and trade."
       ]
     },
     {
       "type": "clip",
       "component": "LOCK-IN",
-      "cite": "F05",
-      "who": "Vedanta Aluminium shareholders",
-      "dek": "You could receive more per share.",
+      "cite": "F06",
+      "who": "Global equity investors",
+      "dek": "Global equity investors saw chip export curbs spark a selloff.",
       "block": "para",
       "picture": {
-        "subject": "Vedanta Aluminium manufacturing plant",
-        "kind": "place",
-        "why": "Connects the buyback announcement to the underlying business."
+        "subject": "AMD semiconductor chip",
+        "kind": "literal",
+        "why": "Shows the chip at the centre of the export-curb selloff.",
+        "medium": "photo-real editorial still"
       },
-      "heading": "Vedanta Aluminium shareholders get a premium offer",
-      "fact": "F05 | Vedanta Aluminium closed 0.39% lower at ₹343.75 per share on Tuesday, December 22; the ₹425 buyback price represents a 23.6% premium to the closing price. | Vedanta Aluminium shareholders evaluating the buyback premium | S13 | S14 | OK · values -0.39% 0.39% 05 13 14 22 23.6% ₹343.75 ₹425 −0.39% · `F90` | GIFT Nifty was at 25,543.50 at 22-Dec-2026 23:40 IST, +0.22% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25543.50 25488.00 +0.22% 25,543.50 25,488.00",
+      "heading": "Amd shares sink 8% vs previous close",
+      "fact": "F06 | Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the chip export-curb selloff. | Global equity investors | S10 | — | OK · values -8% 06 10 2026 22 8% −8% · `F90` | GIFT Nifty was at 25,560.00 at 23-Dec-2026 00:46 IST, +0.28% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25560.00 25488.00 +0.28% 25,560.00 25,488.00",
       "layout": "diagonal",
       "medium": "photo",
       "palette": {
@@ -82,8 +83,8 @@
         "accent": "#0B6B4F"
       },
       "lockedCopy": {
-        "heading": "US technology shares take a hit",
-        "dek": "The Nasdaq 100 fell 2% vs previous close during trading."
+        "heading": "Amd shares sink 8% vs previous close",
+        "dek": "Global equity investors saw chip export curbs spark a selloff."
       },
       "blockFixed": true,
       "kicker": "US tech slump",
@@ -104,29 +105,32 @@
         "GIFT Nifty": {
           "cite": "F90",
           "previousClose": "25488.00",
-          "value": "25543.50"
+          "value": "25560.00"
         }
       },
       "copy": [
-        "Vedanta Aluminium's buyback price is ₹425 against a closing price of ₹343.75.",
-        "GIFT Nifty was at 25,543.50, +0.22% vs previous close of 25,488.00."
-      ]
+        "Chip makers outside the US could also slip.",
+        "Watch the market open for early direction.",
+        "GIFT Nifty was at 25,560.00, +0.28% vs previous close of 25,488.00."
+      ],
+      "art": "A single semiconductor chip in macro focus, angled across a dark teal ground, cool rim light from the left, shallow depth of field, no text."
     },
     {
       "type": "clip",
       "component": "BODY 1",
-      "cite": "S12",
-      "who": "Indian tech investors",
-      "dek": "US chip curbs could matter to Indian tech investors.",
+      "cite": "F08",
+      "who": "Asian equity investors",
+      "dek": "Asian equity investors felt the pressure as chip stocks weakened.",
       "block": "para",
       "picture": {
-        "subject": "Silicon chips arranged as falling dominoes",
-        "kind": "metaphor",
-        "why": "Illustrates how a global market movement can travel across countries."
+        "subject": "South Korean semiconductor manufacturing facility",
+        "kind": "literal",
+        "why": "Links the Kospi fall to Korea's chip industry.",
+        "medium": "photo-real editorial still"
       },
-      "heading": "American chip stocks slide after export vote",
-      "fact": "S12 — https://www.livemint.com/market/stock-market-news/us-markets-today-nasdaq-futures-fall-1-as-chip-stocks-slide-on-china-curbs-crude-oil-fuels-inflation-worries-11797936098448.html · values -1 -11797936098448 1 11797936098448 12 −1 −11797936098448",
-      "follow": "Follow The Rupee Magazine for more overnight market cues",
+      "heading": "South Korea's Kospi falls 2.2% vs previous close",
+      "fact": "F08 | South Korea's Kospi declined 2.2% to 5,173.41 on Tue 22 Dec 2026 as chip stocks came under pressure. | Asian equity investors | S12 | — | OK · values -2.2% 08 12 2.2% 2026 22 5,173.41 −2.2%",
+      "follow": "Follow The Rupee Magazine for overnight moves that reach India",
       "slot": "signature-follow",
       "layout": "split-vertical",
       "medium": "photo",
@@ -144,8 +148,8 @@
         "accent": "#B3261E"
       },
       "lockedCopy": {
-        "heading": "Brent crude climbs above $91 a barrel",
-        "dek": "Middle East tensions push up crude prices, raising potential costs for Indian businesses."
+        "heading": "South Korea's Kospi falls 2.2% vs previous close",
+        "dek": "Asian equity investors felt the pressure as chip stocks weakened."
       },
       "blockFixed": true,
       "src": "studio/carousels/premarket-2026-12-22/build/slide-3.png",
@@ -162,24 +166,27 @@
       "motif": "oil barrel at dawn",
       "builtBy": "slide_build",
       "copy": [
-        "Selling abroad can affect how investors value technology companies here."
+        "Asian chip investors watched stocks slide together.",
+        "Oil also rose, so costs may rise too."
       ],
-      "line": "Follow The Rupee Magazine"
+      "line": "Follow The Rupee Magazine",
+      "art": "A clean-room wafer line inside an East Asian chip plant, overhead strip lighting, blue-white glow, workers in suits blurred in the background, no text."
     },
     {
       "type": "clip",
       "component": "BODY 2",
       "cite": "F01",
-      "who": "AGI Infra shareholders",
-      "dek": "Agi Infra shareholders saw shares hit ₹306.40 after reports of raids in Punjab.",
+      "who": "Vedanta Aluminium shareholders",
+      "dek": "Vedanta Aluminium shareholders could sell eligible shares back to the company.",
       "block": "para",
       "picture": {
-        "subject": "AGI Infra property development in Punjab",
-        "kind": "place",
-        "why": "Identifies the real estate business affected by reports of raids."
+        "subject": "Vedanta Aluminium share buyback announcement",
+        "kind": "literal",
+        "why": "Shows the approved buyback terms being released.",
+        "medium": "photo-real editorial still"
       },
-      "heading": "Agi Infra shares hit lower trading limit",
-      "fact": "F01 | AGI Infra shares were locked at a 20% lower circuit of ₹306.40 on the BSE on Tuesday, December 22, after reports of Enforcement Directorate raids at multiple locations in Punjab, including the premises of managing director Sukhdev Singh Khinda. | AGI Infra shareholders and retail investors tracking mid-cap real estate stocks | S07 | — | OK · values -20% 01 07 20% 22 ₹306.40 −20%",
+      "heading": "Vedanta Aluminium approves ₹3,400 crore buyback",
+      "fact": "F01 | Vedanta Aluminium approved a ₹3,400 crore share buyback at ₹425 per share on Tue 22 Dec 2026. | Vedanta Aluminium shareholders and Indian retail investors | S14 | — | OK · values 01 14 2026 22 ₹3,400 ₹425",
       "layout": "centered-poster",
       "medium": "photo",
       "palette": {
@@ -187,8 +194,8 @@
         "accent": "#8E1F7A"
       },
       "lockedCopy": {
-        "heading": "Agi Infra shares hit lower circuit",
-        "dek": "Agi Infra shareholders saw shares hit their daily fall limit after reports of searches in Punjab."
+        "heading": "Vedanta Aluminium approves ₹3,400 crore buyback",
+        "dek": "Vedanta Aluminium shareholders could sell eligible shares back to the company."
       },
       "blockFixed": true,
       "kicker": "Lower circuit",
@@ -205,23 +212,26 @@
       },
       "chromeBy": "engine-pixels",
       "copy": [
-        "A lower circuit stops trades below a set price for the session."
-      ]
+        "A buyback is the company buying its own shares from investors.",
+        "The price offered is ₹425 per share."
+      ],
+      "art": "An aluminium ingot stack in a smelter hall, warm orange glow from a furnace door behind, cool steel in front, no text."
     },
     {
       "type": "clip",
       "component": "BODY 2",
-      "cite": "F03",
-      "who": "IPO investors",
-      "dek": "IPO investors saw Acko propose raising Rs 1,250 crore through new shares.",
+      "cite": "F12",
+      "who": "Indian exporters",
+      "dek": "About 53% of India's exports to the US may face an extra 17% duty. Indian exporters could face tougher competition.",
       "block": "para",
       "picture": {
-        "subject": "Acko digital insurance application",
-        "kind": "product",
-        "why": "Shows the insurance business preparing to enter the public market."
+        "subject": "Shipping containers carrying exports at an Indian port",
+        "kind": "literal",
+        "why": "Makes the tariff exposure visible through exported goods.",
+        "medium": "photo-real editorial still"
       },
-      "heading": "Acko files papers to list shares",
-      "fact": "F03 | Acko Technology & Services filed a draft red herring prospectus (DRHP) with Sebi for an IPO comprising a fresh issue of shares worth Rs 1,250 crore and an offer for sale of up to 1.9 crore shares. | Investors tracking new-age insurance IPOs | S09 | — | OK · values 03 09 1,250 1.9",
+      "heading": "US tariff proposal puts Indian exports at risk",
+      "fact": "F12 | About 53% of India's exports to the US may face an extra 17% duty under the proposed Section 301 tariff measures, per a report cited on Tue 22 Dec 2026. | Indian exporters and retail investors | S20 | — | OK · values 12 17% 20 2026 22 301 53%",
       "layout": "frame-in-frame",
       "medium": "3d",
       "palette": {
@@ -229,8 +239,8 @@
         "accent": "#8E1F7A"
       },
       "lockedCopy": {
-        "heading": "Acko files papers for stock market listing",
-        "dek": "Company-specific developments matter for Indian investors too."
+        "heading": "US tariff proposal puts Indian exports at risk",
+        "dek": "About 53% of India's exports to the US may face an extra 17% duty. Indian exporters could face tougher competition."
       },
       "blockFixed": true,
       "kicker": "Acko IPO",
@@ -247,23 +257,25 @@
       },
       "chromeBy": "engine-pixels",
       "copy": [
-        "Existing shareholders also plan to sell shares through the IPO."
-      ]
+        "Higher duty could make Indian goods costlier in America."
+      ],
+      "art": "Stacked export containers at an Indian port seen through a doorway frame, early morning haze, cranes behind, no text."
     },
     {
       "type": "clip",
       "component": "BODY 2",
-      "cite": "F12",
-      "who": "shareholders",
-      "dek": "For shareholders, money raised through share issues will face monitoring regardless of issue size.",
+      "cite": "F04",
+      "who": "Vedanta Aluminium shareholders",
+      "dek": "Vedanta Aluminium shareholders saw the stock close at ₹343.75.",
       "block": "para",
       "picture": {
-        "subject": "SEBI headquarters in Mumbai",
-        "kind": "place",
-        "why": "Shows the regulator responsible for the expanded fundraising rules."
+        "subject": "Vedanta Aluminium manufacturing plant",
+        "kind": "literal",
+        "why": "Identifies the Indian business behind the price move.",
+        "medium": "photo-real editorial still"
       },
-      "heading": "SEBI expands monitoring of company fundraising",
-      "fact": "F12 | Sebi mandated the appointment of a monitoring agency for all issuances, irrespective of issue size; previously, monitoring agencies were required only when fund raises via IPO, QIP or preferential issue exceeded ₹100 crore. | Companies planning fund raises and their shareholders | S19 | — | OK · values 12 19 ₹100",
+      "heading": "Vedanta Aluminium shares slip 0.39% vs previous close",
+      "fact": "F04 | Vedanta Aluminium shares closed 0.39% lower at ₹343.75 on Tue 22 Dec 2026. | Vedanta Aluminium shareholders | S13 | S14 | OK · values -0.39% 0.39% 04 13 14 2026 22 ₹343.75 −0.39%",
       "layout": "diagonal",
       "medium": "document",
       "palette": {
@@ -271,8 +283,8 @@
         "accent": "#8E1F7A"
       },
       "lockedCopy": {
-        "heading": "Vedanta Aluminium Metal sets buyback record date",
-        "dek": "Vedanta Aluminium Metal shareholders need to know when buyback eligibility will be determined."
+        "heading": "Vedanta Aluminium shares slip 0.39% vs previous close",
+        "dek": "Vedanta Aluminium shareholders saw the stock close at ₹343.75."
       },
       "blockFixed": true,
       "kicker": "Buyback date",
@@ -289,23 +301,26 @@
       },
       "chromeBy": "engine-pixels",
       "copy": [
-        "Earlier, certain share issues required monitoring only above ₹100 crore."
-      ]
+        "The buyback plan was approved this week.",
+        "Shareholders should read the full terms before deciding."
+      ],
+      "art": "An aluminium smelter at night, orange glow spilling from the pot room windows, dark sky, wide shot, no text."
     },
     {
       "type": "clip",
       "component": "CLOSING",
-      "cite": "S12",
-      "who": "Indian tech investors",
-      "dek": "The chip sell-off shows how government decisions can move share prices.",
+      "cite": "F11",
+      "who": "Indian investors",
+      "dek": "Indian investors could see higher oil costs squeeze company profits.",
       "block": "bullets",
       "picture": {
-        "subject": "Indian technology stocks on a market trading screen",
-        "kind": "market",
-        "why": "Connects the overnight developments to the Indian trading session."
+        "subject": "Crude oil storage tanks at an Indian refinery",
+        "kind": "literal",
+        "why": "Ties overnight oil prices to domestic costs.",
+        "medium": "photo-real editorial still"
       },
-      "heading": "US chip stocks give Indian tech investors another cue",
-      "fact": "S12 — https://www.livemint.com/market/stock-market-news/us-markets-today-nasdaq-futures-fall-1-as-chip-stocks-slide-on-china-curbs-crude-oil-fuels-inflation-worries-11797936098448.html · values -1 -11797936098448 1 11797936098448 12 −1 −11797936098448",
+      "heading": "Brent crude puts India's import bill in focus",
+      "fact": "F11 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions. | Indian retail investors and importers | S12 | — | OK · values 11 12 2026 22 91",
       "layout": "stack-top-left",
       "medium": "engraving",
       "palette": {
@@ -313,8 +328,8 @@
         "accent": "#0B6B4F"
       },
       "lockedCopy": {
-        "heading": "Brent crude extends its climb",
-        "dek": "Costlier crude could squeeze profits for Indian businesses."
+        "heading": "Brent crude puts India's import bill in focus",
+        "dek": "Indian investors could see higher oil costs squeeze company profits."
       },
       "blockFixed": true,
       "kicker": "What to watch",
@@ -331,25 +346,27 @@
       },
       "chromeBy": "engine-pixels",
       "bullets": [
-        "American chip stock movements",
-        "Indian technology share prices"
-      ]
+        "Brent crude holds above $91",
+        "Chip shares across Asia",
+        "US tariff proposal"
+      ],
+      "art": "Oil storage tanks at an Indian refinery at dusk, purple-orange sky, pump silhouettes in the foreground, no text."
     },
     {
       "type": "end",
-      "line": "Follow The Rupee Magazine for what moves Indian shares next",
+      "line": "Follow The Rupee Magazine for India's next market cues",
       "cta": "Gold moves in dollars, loans move in rupees",
       "component": "CTA",
-      "cite": "S12",
-      "who": "you",
-      "dek": "If you track Indian shares, get your next market update here.",
+      "cite": "F08",
+      "who": "Indian investors",
+      "dek": "Indian investors get the overnight market stories explained in everyday words.",
       "picture": {
-        "subject": "Indian equity market trading terminal",
+        "subject": "Indian stock market trading screen",
         "kind": "market",
-        "why": "Reinforces the daily Indian markets readership promise."
+        "why": "Connects the follow invitation to the reader's next market session."
       },
-      "heading": "Follow The Rupee Magazine for what moves Indian shares next",
-      "fact": "S12 — https://www.livemint.com/market/stock-market-news/us-markets-today-nasdaq-futures-fall-1-as-chip-stocks-slide-on-china-curbs-crude-oil-fuels-inflation-worries-11797936098448.html · values -1 -11797936098448 1 11797936098448 12 −1 −11797936098448",
+      "heading": "Follow The Rupee Magazine for India's next market cues",
+      "fact": "F08 | South Korea's Kospi declined 2.2% to 5,173.41 on Tue 22 Dec 2026 as chip stocks came under pressure. | Asian equity investors | S12 | — | OK · values -2.2% 08 12 2.2% 2026 22 5,173.41 −2.2%",
       "layout": "stack-bottom",
       "medium": "collage",
       "palette": {
@@ -384,27 +401,27 @@
     "CLOSING": 7,
     "CTA": 8
   },
-  "caption": "American chip stocks fell overnight, while an Indian aluminium company put a fresh price on its own shares.",
+  "caption": "The chip selloff has reached Asia, and rising oil prices bring another set of worries closer to India.",
   "picks": [
     {
-      "key": "S12",
-      "why": "Overnight chip stock weakness could affect Indian technology shares."
+      "key": "F06",
+      "why": "Shows how chip export restrictions are affecting global technology stocks."
     },
     {
-      "key": "F05",
-      "why": "The buyback price gives shareholders a fresh reference for their investment."
+      "key": "F08",
+      "why": "Shows the semiconductor selloff spreading into Asian markets."
     },
     {
-      "key": "F01",
-      "why": "Reported raids add uncertainty around AGI Infra shares."
-    },
-    {
-      "key": "F03",
-      "why": "Acko's proposed IPO brings a digital insurer closer to the public market."
+      "key": "F11",
+      "why": "Rising crude prices could increase India's import costs."
     },
     {
       "key": "F12",
-      "why": "Expanded monitoring rules affect companies raising money through shares."
+      "why": "Proposed tariffs could affect Indian exporters' competitiveness."
+    },
+    {
+      "key": "F04",
+      "why": "Highlights Vedanta Aluminium's share price reaction on buyback announcement day."
     }
   ],
   "plannedBy": "editorial-coordinator",

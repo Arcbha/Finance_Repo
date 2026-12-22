@@ -3,116 +3,45 @@
   {
    "id": "a",
    "kind": "same-art",
-   "title": "The stepwell refills",
-   "idea": "India's reserves are water in a stepwell. The water is climbing the steps again, but a pale old waterline higher up shows how full it once was.",
-   "beats": "Read the claim in clear air, drop to the brass pot riding the water, then notice the dry steps and the old waterline above it.",
-   "alt": "Illustration of a coral stone stepwell partly filled with turquoise water. A small brass pot floats near the steps, below a pale old waterline, under a wide flat aqua background.",
+   "title": "The wave at the shutter",
+   "idea": "A tall wave made of black microchips curls towards a small Indian shop whose shutter is only half up. The shopkeeper peers out: the selloff has arrived before opening time.",
+   "beats": "See the wave, notice it is made of chips, find the shopkeeper under the half-open shutter, then read that Asia has already been hit.",
+   "alt": "Illustration of a wave of black microchips curling towards a small Indian shop as its shopkeeper looks out from under a half-open orange shutter.",
    "art": {
-    "prompt": "Vertical 4:5 contemporary editorial illustration. The top 54 percent of the picture is completely flat, empty pale aqua with no clouds, objects or texture changes. In the bottom 44 percent, spanning the full width, an Indian stepwell seen from a slightly raised front view: crisp geometric zigzag flights of coral stone steps descending from both sides toward a broad pool of clear turquoise water in the lower centre. The water has covered the lowest steps. Several dry steps above it, one thin pale horizontal mineral stain runs along the stone, the mark of an older, higher waterline. One small round worn brass water pot floats upright on the pool, slightly right of centre, with gentle ripple rings. Simple rounded shapes, confident clean contours, flat gouache colour, one soft plum shadow tone, fine paper grain, even morning light. Use the reference only for its simplicity and generous empty space; do not copy its hand or flowers. No arches, no pillars, no sun, no people, no text, no letters, no logos, no numbers, no flags.",
+    "prompt": "Contemporary editorial illustration, portrait 4:5. In the upper half, a towering ocean-like wave built entirely from hundreds of unmarked black square microchips with pale metal pins rises from the left and curls towards a tiny Indian neighbourhood shop at the right. The shop has a tangerine rolling metal shutter raised only halfway; a middle-aged Indian shopkeeper in a simple rose shirt leans out beneath it, wide-eyed, looking up at the wave. A few loose chips tumble from the crest. Clean confident dark ink contours, flat colour, one soft shadow tone, subtle print grain, clear morning light. The whole scene sits between 11 percent and 52 percent of the image height. The top 10 percent is completely plain flat lilac. The entire lower 46 percent is completely plain flat lilac, empty, with no objects, shadows or texture. No text, no letters, no numbers, no logos, no signs, no flags, no border.",
     "ref": [
-     "studio/artwork/bm-20261130-173110-shots-13/01.jpg"
+     "studio/artwork/bm-20261128-191440-shots-43/01.jpg"
     ],
-    "size": "1280x1600",
-    "position": "50% 100%"
-   },
-   "label": {
-    "text": "22 December · Open",
-    "x": 60,
-    "y": 150,
-    "size": 28,
-    "ink": "black"
-   },
-   "claim": {
-    "lines": [
-     "India's currency",
-     "buffer is",
-     "*filling* again"
-    ],
-    "x": 60,
-    "y": 222,
-    "w": 960,
-    "size": 96,
-    "ink": "type",
-    "emph": "accent_text",
-    "plate": "base"
-   },
-   "dek": {
-    "lines": [
-     "Reserves are up to $702.04 billion,",
-     "over $80 billion below their record."
-    ],
-    "x": 60,
-    "y": 548,
-    "w": 960,
-    "size": 44,
-    "ink": "type",
-    "plate": "base"
-   },
-   "coverTest": {
-    "mode": "own",
-    "language": {
-     "medium": "flat gouache editorial illustration",
-     "kept": "simple rounded shapes, one clear subject and generous empty ground",
-     "fresh": "a stepwell with a rising waterline, an old high-water mark and a floating brass pot; new aqua, coral and turquoise colours"
-    },
-    "artwork": {
-     "offered": [
-      "20261130-173110-shots-13",
-      "20261130-173110-shots-25",
-      "20261130-173110-shots-03",
-      "20261128-191440-shots-42"
-     ],
-     "chose": null,
-     "why": "None of the offered pictures shows a store filling up while still short of its old high, which is the whole news. The bouquet picture serves as taste only.",
-     "taste": {
-      "from": "20261130-173110-shots-13",
-      "took": "the simple rounded drawing, single subject and wide empty ground"
-     }
-    }
-   },
-   "motion": {
-    "action": "The turquoise water gently rises up the edge of one stone step and eases back in a slow, steady cycle while the brass pot bobs and ripple rings spread around it.",
-    "still": "The aqua air, all text fields, the stone steps, the old waterline and the camera stay still."
-   }
-  },
-  {
-   "id": "c",
-   "kind": "wild",
-   "title": "The cushion gets fatter",
-   "idea": "A buffer is a cushion. A real air cushion swells under a heavy brass pot, so the thing that softens a knock is visibly thicker.",
-   "beats": "See the absurdly plump cushion holding the heavy pot, read the short claim beneath it, then get the figure in the dek.",
-   "alt": "Studio photograph of a plump coral air cushion with a turquoise hose, holding up a worn brass pot against a plain pale orchid background.",
-   "art": {
-    "prompt": "Vertical 4:5 real studio still-life photograph on a seamless pale orchid backdrop and matching tabletop. In the upper half, centred between 16 and 54 percent of the picture height, one very plump square coral fabric air cushion with taut seams and small natural wrinkles, swollen with air, carries one heavy round worn brass water pot that sinks slightly into its top. A short turquoise rubber air hose leaves the cushion's right side and curls close beside it. The top 14 percent is plain empty backdrop. The bottom 43 percent is completely plain, smooth, evenly lit pale orchid surface with no objects and no shadows. Broad soft key light from the upper left, crisp small contact shadow directly beneath the cushion, 85 mm lens at table height, true fabric and metal texture, fine film grain. No people, no hands, no text, no letters, no logos, no numbers, no coins, no flags.",
-    "ref": [],
     "size": "1280x1600",
     "position": "50% 50%"
    },
    "label": {
     "text": "22 December · Open",
     "x": 60,
-    "y": 150,
-    "size": 28
+    "y": 760,
+    "size": 28,
+    "plate": "base"
    },
    "claim": {
     "lines": [
-     "India's cushion",
-     "gets *fatter*"
+     "Chip *selloff*",
+     "reaches Asia before",
+     "India opens"
     ],
     "x": 60,
-    "y": 800,
+    "y": 828,
     "w": 960,
-    "size": 118,
+    "size": 96,
     "ink": "type",
     "emph": "accent_text"
    },
    "dek": {
     "lines": [
-     "India's foreign currency savings rose",
-     "by $3.45 billion to $702.04 billion."
+     "US chipmaker AMD sank 8%. South Korea's",
+     "Kospi fell 2.2%. India opens next."
     ],
     "x": 60,
-    "y": 1080,
+    "y": 1150,
     "w": 960,
     "size": 44,
     "ink": "type"
@@ -120,31 +49,104 @@
    "coverTest": {
     "mode": "own",
     "language": {
-     "medium": "studio still-life photograph",
-     "kept": "one bold object on a plain coloured field, as in the taste sheet's single-subject posters",
-     "fresh": "an air cushion as the currency buffer, swelling under a brass pot"
+     "medium": "Contemporary editorial illustration with ink contours and flat colour",
+     "kept": "The bookmark's ordinary person meeting the day's news, its clean outlines and flat colour",
+     "fresh": "A microchip wave, a half-open shop shutter, a lilac field and a new composition"
     },
     "artwork": {
      "offered": [
-      "20261130-173110-shots-13",
-      "20261130-173110-shots-25",
-      "20261130-173110-shots-03",
-      "20261128-191440-shots-42"
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43"
      ],
      "chose": null,
-     "why": "The wild option needs a physical cushion, and no offered picture shows one.",
+     "why": "None of the offered pictures shows chips or a shock arriving before opening time, and the closest ones fill the frame where the claim and dek must sit. The newspaper reader is used as taste only.",
      "taste": {
-      "from": "20261130-173110-shots-03",
-      "took": "one main subject with plenty of quiet space around it"
+      "from": "20261128-191440-shots-43",
+      "took": "An everyday character caught reacting to the news, drawn with clean contours and flat colour"
      }
     }
    },
    "motion": {
-    "action": "The coral cushion slowly swells with air and settles back in a steady breathing cycle, lifting and lowering the brass pot while the hose flexes slightly.",
-    "still": "The orchid backdrop, tabletop, all text fields and the camera stay still."
+    "action": "Loose microchips roll up the face of the wave, tip over its crest and tumble down the curl in a steady repeating cycle.",
+    "still": "The shop, the shopkeeper, the plain lilac ground and all text fields stay still."
+   }
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "A chip in the morning chai",
+   "idea": "A black microchip plunges into a glass of Indian cutting chai and throws up a splash. A faraway chip fall has landed in India's morning.",
+   "beats": "Read the selloff line, follow the space down to the splash, spot the microchip, then recognise the chai glass as India's morning.",
+   "alt": "Studio photograph of a black microchip plunging into a small ribbed glass of Indian chai, sending up an amber splash against a lilac background.",
+   "art": {
+    "prompt": "Real high-speed studio photograph, portrait 4:5. One small ribbed Indian cutting-chai glass filled with milky tangerine-amber tea stands centred on a seamless lilac tabletop. One unmarked black square microchip with fine silver pins is plunging corner-first into the tea, half submerged, throwing up a crisp crown of chai with a few suspended droplets. The glass, microchip, splash and every droplet stay entirely within the lower 44 percent of the image, with the base of the glass at 93 percent of the image height. The upper 54 percent is a completely plain, evenly lit, empty lilac backdrop with no droplets, shadows or texture. Seamless matching lilac table, soft contact shadow, key light from upper left, 85 mm lens at table height, sharp liquid detail, realistic glass reflections, fine film grain. No text, no letters, no numbers, no logos, no markings on the chip, no people, no hands, no other props.",
+    "ref": [],
+    "size": "1280x1600",
+    "position": "50% 50%"
+   },
+   "label": {
+    "text": "22 December · Open",
+    "x": 60,
+    "y": 144,
+    "size": 28,
+    "ink": "black"
+   },
+   "claim": {
+    "lines": [
+     "Chip *selloff*",
+     "reaches Asia before",
+     "India opens"
+    ],
+    "x": 60,
+    "y": 212,
+    "w": 960,
+    "size": 96,
+    "ink": "type",
+    "emph": "black"
+   },
+   "dek": {
+    "lines": [
+     "US chipmaker AMD sank 8%. South Korea's",
+     "Kospi fell 2.2%. India opens next."
+    ],
+    "x": 60,
+    "y": 536,
+    "w": 960,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "High-speed studio still-life photograph",
+     "kept": "The taste sheet's single bold object on a clean colour field",
+     "fresh": "A microchip splashing into cutting chai, on lilac"
+    },
+    "artwork": {
+     "offered": [
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43"
+     ],
+     "chose": null,
+     "why": "This is the wild option, so it uses its own photographic picture; no editor artwork is its base or reference.",
+     "taste": {
+      "from": "20261127-122411-shots",
+      "took": "One instantly readable subject isolated on a plain, saturated field"
+     }
+    }
+   },
+   "motion": {
+    "action": "The microchip bobs in the chai while the splash crown rises, falls back and sends ripples to the rim in a steady repeating cycle.",
+    "still": "The glass, the table, the plain lilac backdrop and all text fields stay still."
    }
   }
  ],
- "chosen": "a",
- "why": "The stepwell tells both halves of the news in one picture: the water is rising, and the old mark is still above it. It is also distinctly Indian, gives the type clean space and has a natural loop. The cushion is quicker to grasp but cannot show the gap to the record."
+ "chosen": "c",
+ "why": "One object tells the story at thumbnail size: a chip drops into India's morning chai. It joins the global selloff to the Indian reader without a chart, leaves a clean field for the type, and gives the loop a natural physical action. Option a tells the same story well but needs a second look to find the shopkeeper."
 }

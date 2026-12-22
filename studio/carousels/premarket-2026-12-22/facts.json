@@ -1,104 +1,86 @@
 {
  "slug": "premarket-2026-12-22",
- "at": "2026-12-22T23:44:02",
+ "at": "2026-12-23T00:52:53",
  "facts": [
   {
    "id": "F01",
-   "text": "AGI Infra shares were locked at a 20% lower circuit of ₹306.40 on the BSE on Tuesday, December 22, after reports of Enforcement Directorate raids at multiple locations in Punjab, including the premises of managing director Sukhdev Singh Khinda.",
-   "who": "AGI Infra shareholders and retail investors tracking mid-cap real estate stocks",
+   "text": "Vedanta Aluminium approved a ₹3,400 crore share buyback at ₹425 per share on Tue 22 Dec 2026.",
+   "who": "Vedanta Aluminium shareholders and Indian retail investors",
    "sources": [
-    "S07"
+    "S13",
+    "S14",
+    "S15"
    ],
    "figures": [
-    "20%",
-    "306.40"
+    "3400cr",
+    "425"
    ],
    "verified_in": [
-    "S07"
+    "S14"
    ],
    "cited": [
-    "S07"
+    "S13",
+    "S14",
+    "S15"
    ],
    "status": "OK",
    "reason": "article"
   },
   {
    "id": "F02",
-   "text": "AGI Infra raised ₹275 crore through a qualified institutional placement (QIP) by allotting 1.03 crore equity shares at ₹265 apiece, with promoters' shareholding declining to 65.83% from 71.29%.",
-   "who": "AGI Infra shareholders and investors assessing dilution",
+   "text": "Vedanta Aluminium set a record date of Tue 29 Dec 2026 for its ₹3,400 crore buyback of up to 8 crore shares.",
+   "who": "Vedanta Aluminium shareholders",
    "sources": [
-    "S07"
+    "S13",
+    "S14",
+    "S15"
    ],
    "figures": [
-    "1.03cr",
-    "265",
-    "275cr",
-    "65.83%",
-    "71.29%"
-   ],
-   "verified_in": [],
-   "cited": [
-    "S07"
-   ],
-   "status": "DROPPED",
-   "reason": "no_match"
-  },
-  {
-   "id": "F03",
-   "text": "Acko Technology & Services filed a draft red herring prospectus (DRHP) with Sebi for an IPO comprising a fresh issue of shares worth Rs 1,250 crore and an offer for sale of up to 1.9 crore shares.",
-   "who": "Investors tracking new-age insurance IPOs",
-   "sources": [
-    "S09"
-   ],
-   "figures": [
-    "1.9cr",
-    "1250cr"
+    "3400cr",
+    "8cr"
    ],
    "verified_in": [
-    "S09"
+    "S14"
    ],
    "cited": [
-    "S09"
+    "S13",
+    "S14",
+    "S15"
    ],
    "status": "OK",
    "reason": "article"
   },
   {
-   "id": "F04",
-   "text": "Vedanta Aluminium Metal's board approved a ₹3,400-crore share buyback at ₹425 per share, covering up to 8 crore fully paid-up equity shares, with a record date of Tuesday, December 29, 2026.",
-   "who": "Vedanta Aluminium shareholders deciding whether to tender shares",
+   "id": "F03",
+   "text": "Vedanta Aluminium's ₹425 buyback price is a 23.6% premium to the stock's closing price on Tue 22 Dec 2026.",
+   "who": "Vedanta Aluminium shareholders",
    "sources": [
     "S13",
-    "S14",
-    "S15"
+    "S14"
    ],
    "figures": [
-    "3400",
-    "425",
-    "8cr"
+    "23.6%",
+    "425"
    ],
    "verified_in": [],
    "cited": [
     "S13",
-    "S14",
-    "S15"
+    "S14"
    ],
    "status": "DROPPED",
    "reason": "no_match"
   },
   {
-   "id": "F05",
-   "text": "Vedanta Aluminium closed 0.39% lower at ₹343.75 per share on Tuesday, December 22; the ₹425 buyback price represents a 23.6% premium to the closing price.",
-   "who": "Vedanta Aluminium shareholders evaluating the buyback premium",
+   "id": "F04",
+   "text": "Vedanta Aluminium shares closed 0.39% lower at ₹343.75 on Tue 22 Dec 2026.",
+   "who": "Vedanta Aluminium shareholders",
    "sources": [
     "S13",
     "S14"
    ],
    "figures": [
     "0.39%",
-    "23.6%",
-    "343.75",
-    "425"
+    "343.75"
    ],
    "verified_in": [
     "S13",
@@ -112,17 +94,14 @@
    "reason": "corroborated"
   },
   {
-   "id": "F06",
-   "text": "Nvidia fell 5.3%, AMD plunged 8%, Broadcom shed 5.2%, and Intel and Marvell Technology lost as much as 9% in Tuesday's US trade on December 22, as chip export curbs triggered an AI stock selloff.",
-   "who": "Indian investors tracking global semiconductor and AI-linked stocks",
+   "id": "F05",
+   "text": "Nvidia shares fell 5.3% on Tue 22 Dec 2026 as chip stocks sold off on proposed US chip export curbs to China.",
+   "who": "Global equity investors and Indian retail investors tracking AI stocks",
    "sources": [
     "S10"
    ],
    "figures": [
-    "5.2%",
-    "5.3%",
-    "8%",
-    "9%"
+    "5.3%"
    ],
    "verified_in": [],
    "cited": [
@@ -132,119 +111,189 @@
    "reason": "no_match"
   },
   {
-   "id": "F07",
-   "text": "Nasdaq 100 futures fell 1% on Tuesday, December 22, while an exchange-traded fund tracking major chip stocks dropped 3.9% in overnight trading, after the US House approved legislation tightening chip export restrictions to China.",
-   "who": "Indian investors gauging overnight US market direction",
+   "id": "F06",
+   "text": "Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the chip export-curb selloff.",
+   "who": "Global equity investors",
    "sources": [
-    "S10",
-    "S12"
+    "S10"
    ],
    "figures": [
-    "1%",
-    "100",
-    "3.9%"
+    "8%"
    ],
    "verified_in": [
-    "S12"
+    "S10"
    ],
    "cited": [
-    "S10",
-    "S12"
+    "S10"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F07",
+   "text": "Broadcom shares shed 5.2% on Tue 22 Dec 2026 amid the semiconductor selloff.",
+   "who": "Global equity investors",
+   "sources": [
+    "S10"
+   ],
+   "figures": [
+    "5.2%"
+   ],
+   "verified_in": [
+    "S10"
+   ],
+   "cited": [
+    "S10"
    ],
    "status": "OK",
    "reason": "article"
   },
   {
    "id": "F08",
-   "text": "Nifty 50 closed at 25562.55 on Mon, December 21.",
-   "who": "Indian retail investors tracking benchmark index levels",
-   "sources": [],
-   "figures": [
-    "25562.55"
+   "text": "South Korea's Kospi declined 2.2% to 5,173.41 on Tue 22 Dec 2026 as chip stocks came under pressure.",
+   "who": "Asian equity investors",
+   "sources": [
+    "S12"
    ],
-   "verified_in": [],
-   "cited": [],
-   "status": "DROPPED",
-   "reason": "no_match"
+   "figures": [
+    "2%",
+    "5173.41"
+   ],
+   "verified_in": [
+    "S12"
+   ],
+   "cited": [
+    "S12"
+   ],
+   "status": "OK",
+   "reason": "article"
   },
   {
    "id": "F09",
-   "text": "Sensex closed at 83277.82 on Mon, December 21.",
-   "who": "Indian retail investors tracking benchmark index levels",
-   "sources": [],
-   "figures": [
-    "83277.82"
+   "text": "Japan's Nikkei 225 fell 0.7% to 61,013.60 on Tue 22 Dec 2026.",
+   "who": "Asian equity investors",
+   "sources": [
+    "S12"
    ],
-   "verified_in": [],
-   "cited": [],
-   "status": "DROPPED",
-   "reason": "no_match"
+   "figures": [
+    "0.7%",
+    "61013.60"
+   ],
+   "verified_in": [
+    "S12"
+   ],
+   "cited": [
+    "S12"
+   ],
+   "status": "OK",
+   "reason": "article"
   },
   {
    "id": "F10",
-   "text": "Religare Broking assigned 'Buy' ratings to its top 10 stock picks for 2027, including Mahindra & Mahindra with a target price of ₹4,387 (26% upside), Hindustan Aeronautics with ₹6,671 (16% upside), and Punjab National Bank with ₹175 (23.3% upside).",
-   "who": "Retail investors looking for 2027 stock ideas",
+   "text": "Nasdaq 100 futures fell 1% on Tue 22 Dec 2026 as chip stocks slid on China curbs.",
+   "who": "Global equity investors",
    "sources": [
-    "S17"
+    "S12"
    ],
    "figures": [
-    "10",
-    "16%",
-    "175",
-    "23.3%",
-    "26%",
-    "4387",
-    "6671"
+    "1%",
+    "100"
    ],
    "verified_in": [
-    "S17"
+    "S12"
    ],
    "cited": [
-    "S17"
+    "S12"
    ],
    "status": "OK",
    "reason": "article"
   },
   {
    "id": "F11",
-   "text": "Sebi removed the additional disclosure framework (ADF) in its entirety, including disclosure requirements for subscribers of offshore derivative instruments and segregated portfolios maintained by FPIs.",
-   "who": "FPIs and Indian issuers monitoring regulatory changes",
+   "text": "Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions.",
+   "who": "Indian retail investors and importers",
    "sources": [
-    "S19"
+    "S12"
+   ],
+   "figures": [
+    "91"
+   ],
+   "verified_in": [
+    "S12"
+   ],
+   "cited": [
+    "S12"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F12",
+   "text": "About 53% of India's exports to the US may face an extra 17% duty under the proposed Section 301 tariff measures, per a report cited on Tue 22 Dec 2026.",
+   "who": "Indian exporters and retail investors",
+   "sources": [
+    "S20",
+    "S21"
+   ],
+   "figures": [
+    "17%",
+    "301",
+    "53%"
+   ],
+   "verified_in": [
+    "S20"
+   ],
+   "cited": [
+    "S20",
+    "S21"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F13",
+   "text": "About 40% of India's exports to the US are expected to be exempted from additional tariffs under the proposed interim trade deal, per a report cited on Tue 22 Dec 2026.",
+   "who": "Indian exporters and retail investors",
+   "sources": [
+    "S20",
+    "S21"
+   ],
+   "figures": [
+    "40%"
+   ],
+   "verified_in": [
+    "S20"
+   ],
+   "cited": [
+    "S20",
+    "S21"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F14",
+   "text": "India and the US announced the substantial conclusion of negotiations for an interim Bilateral Trade Agreement on 14 Dec 2026.",
+   "who": "Indian exporters and retail investors",
+   "sources": [
+    "S20",
+    "S21"
    ],
    "figures": [],
    "verified_in": [],
    "cited": [
-    "S19"
+    "S20",
+    "S21"
    ],
    "status": "HOLD",
    "reason": "no_checkable_figure"
-  },
-  {
-   "id": "F12",
-   "text": "Sebi mandated the appointment of a monitoring agency for all issuances, irrespective of issue size; previously, monitoring agencies were required only when fund raises via IPO, QIP or preferential issue exceeded ₹100 crore.",
-   "who": "Companies planning fund raises and their shareholders",
-   "sources": [
-    "S19"
-   ],
-   "figures": [
-    "100cr"
-   ],
-   "verified_in": [
-    "S19"
-   ],
-   "cited": [
-    "S19"
-   ],
-   "status": "OK",
-   "reason": "article"
   }
  ],
  "usage": {
-  "input_tokens": 233,
+  "input_tokens": 4877,
   "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 4864,
-  "output_tokens": 1054,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 997,
   "service_tier": "standard",
   "output_tokens_details": {
    "thinking_tokens": 0,
