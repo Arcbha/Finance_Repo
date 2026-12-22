@@ -115,15 +115,14 @@ def test_resume_after_the_cover_pick_pays_for_nothing_twice(tmp_path, monkeypatc
     assert [x for x in log if x in paid][0] == "art" and log[-1] == "done"
 
 
-def controller_branch(tmp_path, slug, picked, on=True):
+def controller_branch(tmp_path, slug, picked):
     """the controller part of planner_studio_run.sh with a controller that fails → the planners it would start, and rc"""
     text = (REPO / "engine/planner_studio_run.sh").read_text()
     a = text.index('  elif python3 engine/produce.py run "${SLUG:-}"')
-    part = "if false; then :\n" + text[a:text.index("for planner in $order", a)].rsplit("fi", 1)[0]
+    part = "park_controller() { false; }\nif false; then :\n" + text[a:text.index('elif [ "$words" = 1 ]', a)]
     (tmp_path / "engine").mkdir()
     (tmp_path / "engine/produce.py").write_text("print('render  failed  contrast')\nraise SystemExit(1)\n")
-    (tmp_path / "engine/edition_flow.py").write_text((REPO / "engine/edition_flow.py").read_text())
-    ef.write(tmp_path / "studio/model-routing.json", {"controller": {"editions": ["evening"] if on else []}})
+    ef.write(tmp_path / "studio/model-routing.json", {"controller": {"editions": ["evening"]}})
     (tmp_path / "studio/carousels" / slug).mkdir(parents=True)
     if picked:
         (tmp_path / "studio/carousels" / slug / ".cover-pick").write_text("a")
@@ -133,14 +132,10 @@ def controller_branch(tmp_path, slug, picked, on=True):
     return out.stdout.strip().splitlines()[-1]
 
 
-def test_a_failure_after_the_pick_never_starts_a_planner(tmp_path):
-    assert controller_branch(tmp_path, EVE, picked=True) == "END order= rc=1"
-    assert "render  failed" in (tmp_path / "result.txt").read_text()
-
-
-@pytest.mark.parametrize("slug,picked,on", [(EVE, False, True), (EVE, True, False), (PRE, True, True)])
-def test_every_other_failure_still_has_the_planner(tmp_path, slug, picked, on):
-    assert controller_branch(tmp_path, slug, picked, on) == "END order=sol claude-sonnet rc=1"
+@pytest.mark.parametrize("slug,picked", [(EVE, True), (EVE, False), (PRE, True), (PRE, False)])
+def test_a_controller_failure_never_starts_a_planner(tmp_path, slug, picked):
+    assert controller_branch(tmp_path, slug, picked) == "END order= rc=1"
+    assert "CONTROLLER STOPPED: render failed contrast." in (tmp_path / "result.txt").read_text()
 
 
 # ---------------------------------------------------------------- market

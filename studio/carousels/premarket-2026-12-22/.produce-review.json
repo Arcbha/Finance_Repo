@@ -1,0 +1,34 @@
+{
+  "step": "review",
+  "status": "failed",
+  "problems": [
+    "copy: slide 2: reader: “Global equity investors saw chip export curbs spark a selloff.” — The curbs are never explained: who imposed them, on which chips or countries, and why they hurt AMD. [repair refused: changed the number of entries]",
+    "copy: slide 2: reader: “GIFT Nifty was at 25,547.00, +0.23% vs previous close of 25,488.00.” — GIFT Nifty is never explained. It is also up right after a warning that chip makers could slip, and the slide does not say what that means for India's open. [repair refused: changed the number of entries]",
+    "copy: slide 2: desk: Change the headline to 'Advanced Micro Devices (AMD) shares sink 8%'. Replace the body with 'The selloff came amid chip export curbs linked to China. GIFT Nifty, a Nifty futures contract traded at GIFT City, was at 25,547.00, up 0.23%, at 2:18 am IST on 23 December.' [repair refused: changed the number of entries]",
+    "copy: slide 4: reader: “Vedanta Aluminium approves ₹3,400 crore buyback” — The story switches from chips to an unrelated company with nothing to set it up. [repair refused: new figure(s) ['29', '8'] not in the slide or its fact]",
+    "copy: slide 4: reader: “Vedanta Aluminium shareholders could sell eligible shares back to the company.” — It does not say what makes a share eligible. [repair refused: new figure(s) ['29', '8'] not in the slide or its fact]",
+    "copy: slide 4: reader: “₹ THE RUPEE MAGAZINE” — Where a picture might be expected there is only a small logo, with tiny text and a large blank lower half. It looks like a missing image. [repair refused: new figure(s) ['29', '8'] not in the slide or its fact]",
+    "copy: slide 4: desk: Replace the dek 'Vedanta Aluminium shareholders could sell eligible shares back to the company.' with 'The record date, which decides who can take part, is 29 December. The company may buy back up to 8 crore shares.' [repair refused: new figure(s) ['29', '8'] not in the slide or its fact]",
+    "copy: slide 5: reader: “About 53% of India's exports to the US may face an extra 17% duty.” — It does not say why the duty is proposed, which goods it covers or when it might apply. [repair refused: adds: dek # sentence(s) / # words (≤ # / ≤ # ≤ # a sentence)]",
+    "copy: slide 6: reader: “Vedanta Aluminium shareholders saw the stock close at ₹343.75.” — The slide does not connect this price to the ₹425 buyback price on slide 4, so I had to work out why it matters. [repair refused: changed the number of entries]",
+    "copy: slide 6: Buyback approval is told twice (slides [4, 6]): remove it here and say something new from the slide's facts [repair refused: changed the number of entries]",
+    "animation: slide 1: cover loop: fail: the chip pile shifts down the ramp, but chips smear into a dark, half-transparent patch over the shutter, leaving ghosted half-objects instead of clean slides and knocks against its foot. [no new clip: other findings are open]"
+  ],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 52.0,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/audit.txt": "38ae3e7e654dba2e3164d2b4b347dc295d590d0209eb2e9acfe5fcb3b9e8eaeb"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/desk.md": "0edba026abfe8dbefb04739e981c6bb48e9027c5f632a944dc643a475e4d961f",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/cold-read.json": "5e357e5dfa55903869bf7ec0674207c97a805154dc2fa84cc0d63eefe57d5434"
+  },
+  "at": "2026-12-22T20:56:00+00:00",
+  "req": "build-20261223-021256-premarket-2026-12-22",
+  "attempt": "51165990340.1"
+}

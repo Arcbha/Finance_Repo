@@ -62,7 +62,7 @@ def deep_plan():
               "chart", open_line="What did owners lose?"),
         slide(6, "BODY 3", "F05", "A ₹10,000 holding lost ₹620", "That is one day in Belrise Industries.", "versus"),
         slide(7, "CLOSING", "F06", "Results land on 5 February 2027", "Belrise Industries then shows if parts demand held up.", "sentence"),
-        {"n": 8, "component": "CTA"}],
+        {"n": 8, "component": "CTA", "dek": "Follow The Rupee Magazine to learn who takes the other side in Belrise Industries."}],
         "structure": {"HOOK": "Belrise Industries fell 6.2% in a day",
                       "LOCK-IN": {"type": ec.LOCKIN[0], "text": "Belrise Industries fell 6.2% to ₹142"},
                       "BODY 1": {"slides": [3], "insight": "The seller left, the business did not change"},

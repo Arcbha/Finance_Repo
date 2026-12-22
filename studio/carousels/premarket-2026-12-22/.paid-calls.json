@@ -389,5 +389,135 @@
   "req": "build-20261223-012130-premarket-2026-12-22",
   "attempt": "51154204235.1",
   "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A chip-led fall: AMD -8%, Broadcom -5.2%, Kospi -2.2%, Nikkei -0.7%, while GIFT Nifty is up 0.33%. The mood is alert, not doom.\",\"news\":\"Premarket 22 Dec: the chip selloff reaches Asia, Vedanta Aluminium approves a ₹3,400 crore buyback, a US tariff proposal threatens exports and Brent is above $91.\",\"brand\":\"The taste sheet's saturated violet, orchid and orange pictures, plus the editor's ribbon dancer (20261128-191440-shots-42).\",\"sector\":\"Aubergine is the chips and tangerine is the Indian shutter. Both are object paint, never small text.\",\"moment\":\"First light before the open: a clear lilac dawn, bright enough to read on a phone.\",\"hook_word\":\"'selloff' sits in raspberry on dawn lilac, about 5.2:1. The rest of the claim is aubergine ink, about 12:1.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0461\",\"p0562\"],\"how\":\"p0461: the navy-violet 15173D is warmed to aubergine 24123F for ink, and the orchid E491C9 is thinned to the pale slide ground F9E4F0. p0562: the orange FB5607 is softened to tangerine F47A3C for objects, and the violet 8338EC is bleached to the dawn lilac E3D5F5. No seed is copied.\"},\"theme\":\"lilac-dawn-tangerine-shutter\",\"accent\":\"#F47A3C\",\"accent_text\":\"#A81750\",\"accent_hi\":\"#D42A6B\",\"counter\":\"#0A6350\",\"counter_text\":\"#0A6350\",\"counter_hi\":\"#12806A\",\"gain\":\"#0A6350\",\"loss\":\"#A81750\",\"ground\":[\"#F8F5FC\",\"#E9DFF7\",\"#F9E4F0\"],\"base\":\"#F8F5FC\",\"type\":\"#24123F\",\"type_soft\":\"#5B4A73\",\"scrim\":\"rgba(248,245,252,0.92)\",\"hairline\":\"rgba(36,18,63,0.16)\",\"roles\":{\"dawn_lilac\":{\"hex\":\"#E3D5F5\",\"role\":\"The cover field: the bare wall or sky behind the type on both options.\"},\"tangerine\":{\"hex\":\"#F47A3C\",\"role\":\"OBJECT paint only: the shutter, the investor's shirt, one prop per slide. Never small text.\"},\"raspberry\":{\"hex\":\"#A81750\",\"role\":\"Every fall as text (AMD -8%, Kospi -2.2%, Vedanta Aluminium -0.39%) and the claim's tension word.\"},\"pine\":{\"hex\":\"#0A6350\",\"role\":\"Rises and shareholder-positive figures only: GIFT Nifty +0.33% and the ₹425 buyback price.\"},\"aubergine\":{\"hex\":\"#24123F\",\"role\":\"All main type, and the bodies of the microchips.\"}},\"chromeColors\":{\"swipe\":\"#24123F\",\"wordmark\":\"#24123F\",\"date\":\"#24123F\",\"note\":\"Aubergine chrome on every slide, with no box behind Swipe. The top band of each picture stays plain so the wordmark reads.\"},\"explainer\":{\"ground\":[\"#F8F5FC\",\"#E9DFF7\"],\"type\":\"#24123F\",\"type_soft\":\"#5B4A73\",\"accent_role\":\"A81750 for falls\",\"counter_role\":\"0A6350 for rises\",\"hairline\":\"rgba(36,18,63,0.16)\"},\"seedream\":\"Flat contemporary editorial illustration, rounded elongated figures, smooth confident shapes with fine grain shading, sweeping ribbon curves, plain pale lilac ground, tangerine, raspberry, orchid and deep aubergine paint, generous empty space, no text, no letters, no logos\",\"seedream_c\":\"Photograph of a handmade miniature set, matte clay and painted metal, soft low dawn side light, plain pale lilac plaster wall, tangerine and deep aubergine objects, crisp tactile detail, gentle shadows, generous empty wall, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#E3D5F5\",\"accent\":\"#F47A3C\"},\"note\":\"Both covers: dawn-lilac field, aubergine type, raspberry tension word, tangerine object.\"},\"2\":{\"palette\":{\"ground\":\"#F8F5FC\",\"accent\":\"#A81750\"}},\"3\":{\"palette\":{\"ground\":\"#E9DFF7\",\"accent\":\"#A81750\"}},\"4\":{\"palette\":{\"ground\":\"#F9E4F0\",\"accent\":\"#0A6350\"}},\"5\":{\"palette\":{\"ground\":\"#E9DFF7\",\"accent\":\"#A81750\"}},\"6\":{\"palette\":{\"ground\":\"#F8F5FC\",\"accent\":\"#A81750\"}},\"7\":{\"palette\":{\"ground\":\"#F9E4F0\",\"accent\":\"#F47A3C\"}},\"8\":{\"palette\":{\"ground\":\"#E9DFF7\",\"accent\":\"#F47A3C\"}}},\"rhythm\":\"1 dawn lilac · 2 pearl · 3 lilac · 4 orchid · 5 lilac · 6 pearl · 7 orchid · 8 lilac\",\"rejected\":\"Resting from the recent sheet: teal with mustard (9 Dec), pale leaf green (10 Dec), navy with red and gold, and butter yellow (11 Dec), cobalt with peach (16 Dec). Cream, tan and near-black brown are barred by the house rules.\",\"approved\":[\"#24123F\",\"#5B4A73\",\"#E3D5F5\",\"#F8F5FC\",\"#E9DFF7\",\"#F9E4F0\",\"#F47A3C\",\"#A81750\",\"#0A6350\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The ribbon dance\",\"idea\":\"An ordinary Indian investor is spun on one leg by a long ribbon studded with microchips that sweeps in from abroad. It takes up the editor's note on the dancer bookmark: is your portfolio dancing to the news?\",\"beats\":\"Read the question, follow the ribbon in from the right edge, find the investor caught in its loops.\",\"alt\":\"Illustration of an Indian man in a tangerine shirt balancing on one leg while a long raspberry ribbon dotted with dark microchips loops around him on a pale lilac ground.\",\"art\":{\"prompt\":\"Flat contemporary editorial illustration, vertical 4:5. The upper 58 percent of the frame is completely empty, smooth pale lilac #E3D5F5 with no objects. In the lower 40 percent, an invented Indian office worker with rounded elongated limbs, tangerine shirt and deep aubergine trousers, balances on one bent leg, arms flung wide, startled but comic. One long raspberry ribbon enters from the right edge low in the frame, loops around his waist and arm and trails off to the lower left. Small square dark aubergine microchips with short silver pins are fixed along the ribbon like beads. Fine grain shading, clean curves, soft orchid shadow under his foot. The ribbon and hands stay entirely in the lower 40 percent. No text, no letters, no logos, no numbers.\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-42/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"22 December · Open\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Is your money\",\"*dancing* to the\",\"chip selloff?\"],\"x\":60,\"y\":222,\"w\":960,\"size\":118,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"AMD fell 8%. Korea's Kospi fell 2.2%.\",\"India trades next.\"],\"x\":60,\"y\":612,\"w\":960,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"flat editorial illustration with grain shading\",\"kept\":\"the looping ribbon, the bending rounded figure and the pale open ground\",\"fresh\":\"an Indian investor instead of a dancer, microchips along the ribbon, a lilac dawn field and a clear upper half for type\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"The ribbon dancer is the closest fit by idea and by the editor's note, but its figure and ribbons fill the frame, so our claim would sit over busy art. It also shows nothing about chips. It serves as taste instead.\",\"taste\":{\"from\":\"20261128-191440-shots-42\",\"took\":\"the swirling ribbon as the force that moves the body, and the bright figure on a pale ground\"}}},\"motion\":{\"action\":\"The chip-studded ribbon ripples in a steady wave from the right edge around the investor's waist to its tail, and his raised leg bobs gently with each pass before the cycle repeats.\",\"still\":\"The empty lilac upper field, the label, claim and dek, and his standing foot stay still.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"Chips at the shutter\",\"idea\":\"India's market is a shop that has not opened yet. A tide of microchips has already slid down the street to its tangerine shutter, and the shopkeeper stands there with the key in his hand.\",\"beats\":\"Read the claim, see the bright shutter still down, then notice that the rubble at its foot is microchips.\",\"alt\":\"Miniature set of a small clay shopkeeper holding a key beside a half-lowered tangerine shutter as a pile of dark microchips slides towards it, under a plain lilac wall.\",\"art\":{\"prompt\":\"Photograph of a handmade miniature street set, vertical 4:5, straight-on eye-level view. The upper 54 percent of the frame is a completely bare, evenly lit pale lilac #E3D5F5 plaster wall with no objects, fixtures or strong shadows. In the lower 44 percent, left of centre, a small Indian shopfront with a ribbed tangerine metal rolling shutter lowered almost to the ground, a thin line of warm light glowing under it. Beside it stands an invented clay shopkeeper figure with a moustache, plain white kurta and orchid waistcoat, holding one large brass key and looking down in surprise. From the right edge, a sloping tide of dozens of oversized square aubergine-black microchips with short silver pins slides down a smooth lilac ramp and piles against the foot of the shutter. Soft low dawn side light, matte clay and painted metal textures, crisp focus. Chip surfaces blank. No text, no letters, no logos, no numbers, no signboard.\",\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"22 December · Open\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Chip *selloff*\",\"reaches Asia\",\"before India opens\"],\"x\":60,\"y\":222,\"w\":960,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"AMD fell 8%. South Korea's Kospi fell 2.2%.\",\"India's market has yet to answer.\"],\"x\":60,\"y\":548,\"w\":960,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"photograph of a handmade clay and metal miniature set\",\"kept\":\"the taste sheet's tactile 3D characters, single bright object colour and plain backdrop\",\"fresh\":\"a shop shutter as the market open and microchips as the thing arriving at the door, neither of which is on the recent sheet\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"No offered picture shows chips arriving at a market that is still shut, so the wild option builds that scene and borrows only the tactile 3D character feel.\",\"taste\":{\"from\":\"20261130-173110-shots-30\",\"took\":\"the rounded handmade 3D character with a comic expression, lit softly against a plain backdrop\"}}},\"motion\":{\"action\":\"Microchips slide one after another down the ramp from the right edge and knock against the foot of the shutter, which rattles slightly with each tap, in an even repeating cycle.\",\"still\":\"The bare lilac wall, the label, claim and dek, the shopfront frame and the shopkeeper's feet stay still.\"}}],\"chosen\":\"c\",\"why\":\"Option c tells the whole headline in one picture: chips are the cause, the slide is the selloff and the closed shutter is India before the open. Its plain wall gives the type a clean field. Option a is livelier but needs the words to explain where the ribbon came from.\"},\"strategy\":\"## Idea\\nIndia's market is a shop that has not opened, and the chip selloff is already at the shutter.\\n\\n## Why this picture tells the news\\n- Microchips name the cause, their slide shows the fall and the lowered shutter shows the time of day.\\n- The shopkeeper is surprised, not ruined. GIFT Nifty was up 0.33%, so the cover must not promise an Indian fall.\\n\\n## Leader face\\n- Anil Agarwal (Vedanta), one real photo, on slide 4 with the buyback. Never AI-rendered.\\n- He stays off the cover because the lead news is the chip selloff, and his face there would suggest Vedanta caused it.\\n- Record him in carousel.json leaderFace.\\n\\n## Palette story\\n- Lilac is first light, tangerine is India's shutter and aubergine is the chips and the ink.\\n- Raspberry marks falls only and pine marks rises only. Tangerine is never small text.\\n- Teal, leaf green, butter yellow, navy with red, and cobalt rest after the last five posts.\\n\\n## The series\\n- 2: one cracked aubergine chip on pearl, with AMD -8% in raspberry. Broadcom -5.2% can support it.\\n- 3: character echo. The same clay shopkeeper, key in pocket, braces both hands against a leaning stack of chips. Kospi -2.2% to 5,173.41.\\n- 4: Agarwal's photo on orchid, with ₹3,400 crore and ₹425 per share. Add the 29 December record date.\\n- 5: tangerine parcels waiting at a half-lowered shutter. Say 'about 53%' and 'may face', because the duty is only proposed.\\n- 6: a quiet pearl slide with one aluminium ingot, ₹343.75 and -0.39% in raspberry.\\n- 7: a tangerine oil drum on the same ramp. Brent above $91, fifth session of gains.\\n- 8: the shutter fully raised, warm light and the shopkeeper at his open door.\\n\\n## Check before publishing\\n- Date: the label follows the post date, 22 December, but the facts include 22 December closes and a GIFT Nifty reading from 23 December, 01:23 IST. If this runs before the 23 December open, change both labels to '23 December · Open'.\\n- Picture: the top 54% of cover c must come back as bare wall. Reject any render with chips or a signboard behind the type.\\n- Chips: reject any render with marks that look like letters or a brand.\"}"
+ },
+ "review-1807b80648c9f9ba568c": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-22T20:55:17+00:00",
+  "req": "build-20261223-021256-premarket-2026-12-22",
+  "attempt": "51165990340.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\n  \"what\": \"AMD shares fell 8% and South Korea's Kospi fell 2.2% in a chip stock selloff before India opened, alongside news of a Vedanta Aluminium buyback, a US tariff proposal and Brent crude above $91.\",\n  \"why\": \"The slides say chip export curbs sparked the selloff, but not who imposed them or on what, and they give no reason for the tariff proposal or the oil price.\",\n  \"soWhat\": \"As an Indian investor I should watch the market open, since chip weakness, costlier oil and a possible US duty could hurt Indian shares and exporters, and Vedanta Aluminium holders should read the buyback terms.\",\n  \"confusions\": [\n    {\"slide\": 1, \"line\": \"India's market has yet to answer.\", \"why\": \"A metaphor I had to decode. I take it to mean Indian markets had not opened or reacted yet.\"},\n    {\"slide\": 2, \"line\": \"Global equity investors saw chip export curbs spark a selloff.\", \"why\": \"The curbs are never explained: who imposed them, on which chips or countries, and why they hurt AMD.\"},\n    {\"slide\": 2, \"line\": \"GIFT Nifty was at 25,547.00, +0.23% vs previous close of 25,488.00.\", \"why\": \"GIFT Nifty is never explained. It is also up right after a warning that chip makers could slip, and the slide does not say what that means for India's open.\"},\n    {\"slide\": 3, \"line\": \"Oil also rose, so costs may rise too.\", \"why\": \"A sudden jump from chip stocks to oil. No oil price or cause has been given yet, and it does not say whose costs.\"},\n    {\"slide\": 4, \"line\": \"Vedanta Aluminium approves ₹3,400 crore buyback\", \"why\": \"The story switches from chips to an unrelated company with nothing to set it up.\"},\n    {\"slide\": 4, \"line\": \"Vedanta Aluminium shareholders could sell eligible shares back to the company.\", \"why\": \"It does not say what makes a share eligible.\"},\n    {\"slide\": 4, \"line\": \"₹ THE RUPEE MAGAZINE\", \"why\": \"Where a picture might be expected there is only a small logo, with tiny text and a large blank lower half. It looks like a missing image.\"},\n    {\"slide\": 5, \"line\": \"About 53% of India's exports to the US may face an extra 17% duty.\", \"why\": \"It does not say why the duty is proposed, which goods it covers or when it might apply.\"},\n    {\"slide\": 6, \"line\": \"Vedanta Aluminium shareholders saw the stock close at ₹343.75.\", \"why\": \"The slide does not connect this price to the ₹425 buyback price on slide 4, so I had to work out why it matters.\"},\n    {\"slide\": 7, \"line\": \"Chip shares across Asia\", \"why\": \"This bullet and 'US tariff proposal' sit under an oil headline with no label. I had to guess they are things to watch.\"}\n  ],\n  \"repeats\": [\n    {\"slides\": [4, 6], \"figure\": \"Buyback approval\", \"why\": \"Slide 6 says again that the buyback plan was approved.\"},\n    {\"slides\": [3, 8], \"figure\": \"Follow The Rupee Magazine\", \"why\": \"The same follow request appears mid-story and again at the end.\"},\n    {\"slides\": [5, 7], \"figure\": \"US tariff proposal\", \"why\": \"Slide 7 lists it again with nothing new.\"}\n  ],\n  \"score\": 3\n}",
+    "{\"freshness\": {\"elements\": [\"looping video cover of a miniature clay-model street scene\", \"shuttered miniature shopfront in the middle of the cover\", \"clay shopkeeper figure holding a key at the left of the shutter\", \"wedge ramp spilling a pile of microchips from the right edge\", \"kicker line above a three-line headline in the upper left\", \"headline and body over a photo band at the foot (slides 2, 6 and 7)\", \"single microchip close-up on a dark surface\", \"photo band across the upper half with headline and body below (slides 3 and 5)\", \"chip clean-room aisle with two suited workers\", \"small follow line under the body on slide 3\", \"centred text stack over a bare lower half (slide 4)\", \"round logo medallion under the body on slide 4\", \"container stacks and cranes framed by a dark doorway\", \"long smelter shed with lit windows at night\", \"hairline rules over a three-row bulleted list\", \"storage tanks silhouetted against a sunset sky\"], \"resting_hits\": [], \"verdict\": \"PASS\", \"why\": \"Nothing is listed as resting, and the clay-model cover with plain photo-band inner slides does not read as a repeat of any recent post.\"}, \"desk\": {\"figures\": [], \"fixes\": [{\"slide\": 1, \"change\": \"Change the label to '23 December · Open', the headline to 'Chip selloff hits AMD after Asia's fall', and the dek to 'AMD fell 8% overnight. South Korea's Kospi had fallen 2.2% on Tuesday.' India already traded on 22 December, the day of the Kospi fall.\"}, {\"slide\": 2, \"change\": \"Change the headline to 'Advanced Micro Devices (AMD) shares sink 8%'. Replace the body with 'The selloff came amid chip export curbs linked to China. GIFT Nifty, a Nifty futures contract traded at GIFT City, was at 25,547.00, up 0.23%, at 2:18 am IST on 23 December.'\"}, {\"slide\": 4, \"change\": \"Replace the dek 'Vedanta Aluminium shareholders could sell eligible shares back to the company.' with 'The record date, which decides who can take part, is 29 December. The company may buy back up to 8 crore shares.'\"}], \"slide3\": \"Slide 3 shows a chip clean-room aisle with two suited workers across the upper half, which supports the chip theme though not South Korea or the fall itself, and every line below it, including the follow footer, reads in full.\", \"rule\": \"I checked staleness hardest, and slide 1 breaks it by labelling the edition '22 December · Open' and saying India has yet to answer when the pack shows 22 December closes and a GIFT Nifty reading from 23 December.\", \"voice\": \"PASS\", \"verdict\": \"FIX\", \"why\": \"The figures hold, but the cover is dated to a session that has already happened, and slides 2 and 4 leave a first-time investor without key context.\"}, \"motion\": {\"review\": \"fail: the chip pile shifts down the ramp, but chips smear into a dark, half-transparent patch over the shutter, leaving ghosted half-objects instead of clean slides and knocks against its foot.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 6,
+        "output": 5292,
+        "cache_read": 16787,
+        "cache_write": 26781,
+        "total": 48866
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.6,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "repair-round-615c4a6bd855be7fc4c4": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-22T20:56:00+00:00",
+  "req": "build-20261223-021256-premarket-2026-12-22",
+  "attempt": "51165990340.1",
+  "reply": [
+   {
+    "1": {
+     "set": {
+      "claim": [
+       "Chip *selloff*",
+       "reaches Asia",
+       "as markets react"
+      ],
+      "dek": [
+       "AMD fell 8%. South Korea's Kospi fell 2.2%.",
+       "Asia traded on Tuesday."
+      ]
+     },
+     "why": "Removes the metaphor and says when Asia reacted, staying within line limits."
+    },
+    "2": {
+     "set": {
+      "heading": "Advanced Micro Devices (AMD) shares sink 8%",
+      "dek": "The selloff came amid chip export curbs linked to China.",
+      "copy": [
+       "GIFT Nifty, a Nifty futures contract traded at GIFT City, was at 25,547.00, up 0.23%, at 2:18 am IST on 23 December."
+      ]
+     },
+     "why": "Explains the curbs and GIFT Nifty, drops the advice line and stays within the word limit."
+    },
+    "3": {
+     "set": {
+      "copy": [
+       "South Korea's Kospi closed at 5,173.41 on Tue 22 Dec 2026.",
+       "Chip stocks across Asia came under pressure."
+      ]
+     },
+     "why": "Replaces the unexplained oil line and the repeated follow line with the Kospi's closing level."
+    },
+    "4": {
+     "set": {
+      "dek": "The record date, which decides who can take part, is 29 December. The company may buy back up to 8 crore shares.",
+      "copy": [
+       "A buyback is the company buying its own shares from investors.",
+       "The price offered is ₹425 per share."
+      ]
+     },
+     "why": "Desk wording explains the record date and buyback size without adding a figure."
+    },
+    "5": {
+     "set": {
+      "dek": "Under proposed Section 301 tariff measures, about 53% of India's exports to the US may face an extra 17% duty.",
+      "copy": [
+       "Higher duty could make Indian goods costlier in America."
+      ]
+     },
+     "why": "Names the proposed measures behind the duty so the reason is clear."
+    },
+    "6": {
+     "set": {
+      "copy": [
+       "That closing price is ₹81.25 below the ₹425 buyback price."
+      ]
+     },
+     "why": "Replaces the repeated approval line and links the close to the buyback price."
+    },
+    "7": {
+     "set": {
+      "bullets": [
+       "Brent crude holds above $91",
+       "Chip shares across Asia",
+       "Middle East tensions lift crude"
+      ]
+     },
+     "why": "Drops the repeated tariff item and gives the oil cause without new numbers."
+    }
+   },
+   {
+    "input_tokens": 2414,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 491,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
  }
 }

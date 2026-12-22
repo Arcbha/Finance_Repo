@@ -1,0 +1,135 @@
+{
+  "export": "6760e7519ffe76ccdedcd131d967f09e33687c62f5a75fe5f933c5706bb0ba6b",
+  "reader": "sonnet",
+  "at": "2026-12-22T20:55:57+00:00",
+  "what": "AMD shares fell 8% and South Korea's Kospi fell 2.2% in a chip stock selloff before India opened, alongside news of a Vedanta Aluminium buyback, a US tariff proposal and Brent crude above $91.",
+  "why": "The slides say chip export curbs sparked the selloff, but not who imposed them or on what, and they give no reason for the tariff proposal or the oil price.",
+  "soWhat": "As an Indian investor I should watch the market open, since chip weakness, costlier oil and a possible US duty could hurt Indian shares and exporters, and Vedanta Aluminium holders should read the buyback terms.",
+  "confusions": [
+    {
+      "slide": 1,
+      "line": "India's market has yet to answer.",
+      "why": "A metaphor I had to decode. I take it to mean Indian markets had not opened or reacted yet."
+    },
+    {
+      "slide": 2,
+      "line": "Global equity investors saw chip export curbs spark a selloff.",
+      "why": "The curbs are never explained: who imposed them, on which chips or countries, and why they hurt AMD."
+    },
+    {
+      "slide": 2,
+      "line": "GIFT Nifty was at 25,547.00, +0.23% vs previous close of 25,488.00.",
+      "why": "GIFT Nifty is never explained. It is also up right after a warning that chip makers could slip, and the slide does not say what that means for India's open."
+    },
+    {
+      "slide": 3,
+      "line": "Oil also rose, so costs may rise too.",
+      "why": "A sudden jump from chip stocks to oil. No oil price or cause has been given yet, and it does not say whose costs."
+    },
+    {
+      "slide": 4,
+      "line": "Vedanta Aluminium approves ₹3,400 crore buyback",
+      "why": "The story switches from chips to an unrelated company with nothing to set it up."
+    },
+    {
+      "slide": 4,
+      "line": "Vedanta Aluminium shareholders could sell eligible shares back to the company.",
+      "why": "It does not say what makes a share eligible."
+    },
+    {
+      "slide": 4,
+      "line": "₹ THE RUPEE MAGAZINE",
+      "why": "Where a picture might be expected there is only a small logo, with tiny text and a large blank lower half. It looks like a missing image."
+    },
+    {
+      "slide": 5,
+      "line": "About 53% of India's exports to the US may face an extra 17% duty.",
+      "why": "It does not say why the duty is proposed, which goods it covers or when it might apply."
+    },
+    {
+      "slide": 6,
+      "line": "Vedanta Aluminium shareholders saw the stock close at ₹343.75.",
+      "why": "The slide does not connect this price to the ₹425 buyback price on slide 4, so I had to work out why it matters."
+    },
+    {
+      "slide": 7,
+      "line": "Chip shares across Asia",
+      "why": "This bullet and 'US tariff proposal' sit under an oil headline with no label. I had to guess they are things to watch."
+    }
+  ],
+  "repeats": [
+    {
+      "slides": [
+        4,
+        6
+      ],
+      "figure": "Buyback approval",
+      "why": "Slide 6 says again that the buyback plan was approved."
+    },
+    {
+      "slides": [
+        3,
+        8
+      ],
+      "figure": "Follow The Rupee Magazine",
+      "why": "The same follow request appears mid-story and again at the end."
+    },
+    {
+      "slides": [
+        5,
+        7
+      ],
+      "figure": "US tariff proposal",
+      "why": "Slide 7 lists it again with nothing new."
+    }
+  ],
+  "score": 3,
+  "freshness": {
+    "elements": [
+      "looping video cover of a miniature clay-model street scene",
+      "shuttered miniature shopfront in the middle of the cover",
+      "clay shopkeeper figure holding a key at the left of the shutter",
+      "wedge ramp spilling a pile of microchips from the right edge",
+      "kicker line above a three-line headline in the upper left",
+      "headline and body over a photo band at the foot (slides 2, 6 and 7)",
+      "single microchip close-up on a dark surface",
+      "photo band across the upper half with headline and body below (slides 3 and 5)",
+      "chip clean-room aisle with two suited workers",
+      "small follow line under the body on slide 3",
+      "centred text stack over a bare lower half (slide 4)",
+      "round logo medallion under the body on slide 4",
+      "container stacks and cranes framed by a dark doorway",
+      "long smelter shed with lit windows at night",
+      "hairline rules over a three-row bulleted list",
+      "storage tanks silhouetted against a sunset sky"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "Nothing is listed as resting, and the clay-model cover with plain photo-band inner slides does not read as a repeat of any recent post."
+  },
+  "desk": {
+    "figures": [],
+    "fixes": [
+      {
+        "slide": 1,
+        "change": "Change the label to '23 December · Open', the headline to 'Chip selloff hits AMD after Asia's fall', and the dek to 'AMD fell 8% overnight. South Korea's Kospi had fallen 2.2% on Tuesday.' India already traded on 22 December, the day of the Kospi fall."
+      },
+      {
+        "slide": 2,
+        "change": "Change the headline to 'Advanced Micro Devices (AMD) shares sink 8%'. Replace the body with 'The selloff came amid chip export curbs linked to China. GIFT Nifty, a Nifty futures contract traded at GIFT City, was at 25,547.00, up 0.23%, at 2:18 am IST on 23 December.'"
+      },
+      {
+        "slide": 4,
+        "change": "Replace the dek 'Vedanta Aluminium shareholders could sell eligible shares back to the company.' with 'The record date, which decides who can take part, is 29 December. The company may buy back up to 8 crore shares.'"
+      }
+    ],
+    "slide3": "Slide 3 shows a chip clean-room aisle with two suited workers across the upper half, which supports the chip theme though not South Korea or the fall itself, and every line below it, including the follow footer, reads in full.",
+    "rule": "I checked staleness hardest, and slide 1 breaks it by labelling the edition '22 December · Open' and saying India has yet to answer when the pack shows 22 December closes and a GIFT Nifty reading from 23 December.",
+    "voice": "PASS",
+    "verdict": "FIX",
+    "why": "The figures hold, but the cover is dated to a session that has already happened, and slides 2 and 4 leave a first-time investor without key context."
+  },
+  "motion": {
+    "review": "fail: the chip pile shifts down the ramp, but chips smear into a dark, half-transparent patch over the shutter, leaving ghosted half-objects instead of clean slides and knocks against its foot."
+  }
+}

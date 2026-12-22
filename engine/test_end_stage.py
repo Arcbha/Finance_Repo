@@ -33,7 +33,7 @@ def test_pick_waits_for_the_editor_unless_a_test(tmp_path, monkeypatch):
     (tmp_path / "studio/posters/x-cover").mkdir(parents=True)
     (tmp_path / "studio/posters/x-cover/cover-spec.json").write_text(json.dumps({"options": [{"id": "a"}, {"id": "c"}], "chosen": "c"}))
     calls = []
-    monkeypatch.setattr(produce_end.subprocess, "run", lambda a, **k: calls.append(a))
+    monkeypatch.setattr(produce_end.subprocess, "run", lambda a, **k: calls.append(a) or produce_end.subprocess.CompletedProcess(a, 0, "", ""))
     monkeypatch.delenv("RM_COVER_PICK", raising=False)
     monkeypatch.setenv("RM_CONTROLLER_TEST", "0")
     assert produce_end.pick("x") == produce_end.PARKED and any("block" in c for c in calls)
