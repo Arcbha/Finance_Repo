@@ -12,6 +12,7 @@ bought, pushed or published. A stage that fails is reported and worked round, so
                                                        words write is kept, everything an earlier planner left behind is dropped
       --review pass|fail     the stand-in review (default pass; fail = two findings, the build must stop at review)
       --fault leader         the creative answer never names the leader: no picture may be bought
+      --fault photo          no photo of the leader is found: the art stage must stop before a slide picture is bought
       --fault image          Seedream refuses every slide picture: the art stage must not pass
       --until <stage>        stop after this stage
       --keep <dir>           leave the scratch copy there to look at (else it is removed)
@@ -55,7 +56,7 @@ def git(*a, cwd=ROOT, **k):
     return subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True, **k)
 
 
-def scratch(slug, keep=None):
+def scratch(slug, keep=None, photo=True):
     """a worktree without the old posts' pictures, plus this checkout's uncommitted engine changes (3 s instead of minutes)"""
     sb = Path(keep) if keep else Path(tempfile.mkdtemp(prefix="rehearse-")) / "repo"
     if sb.exists():
@@ -83,6 +84,11 @@ def scratch(slug, keep=None):
                 shutil.copy(ROOT / f, sb / f)
     up = sb / "engine/upscale.py"                    # the AI upscaler takes minutes a picture without a GPU; the size is what counts
     up.write_text(up.read_text().replace("elif not lanczos and setup(", "elif False and setup("))
+    face = next((p for p in sorted((sb / "studio/carousels").glob("*/assets/leaders/*")) if p.suffix in (".jpg", ".png")), None) \
+        or next((sb / "studio/posters").glob("*/assets/seedream/*.png"), None)
+    who = sb / "engine/leaders.py"                   # the photo search needs the open web: a saved picture answers it
+    found = (face.resolve().as_uri(), "https://example.invalid/stand-in-photo") if photo and face else (None, None)
+    who.write_text(who.read_text().replace("def record(slug, fetch=wiki_photo):", f"def record(slug, fetch=lambda *a: {found!r}):"))
     return sb
 
 
@@ -149,7 +155,7 @@ def creative_answer(sb, slug, leader=True, source=None):
     else the newest saved cover plan; relabelled for this post, with the lines today's brief asks for"""
     answer = whole_answer(sb / "studio/carousels" / (source or slug))
     if answer:
-        return relabel(answer["cover_spec"], answer["color"], answer["strategy"], slug, leader)
+        return relabel(answer["cover_spec"], answer["color"], answer["strategy"], slug, leader, sb / "studio/carousels" / slug)
     plans = [p for p in (sb / "studio/posters").glob("*-cover/cover-spec.json")
              if (sb / "studio/carousels" / p.parent.name.removesuffix("-cover") / "color.json").is_file()]
     if not plans:
@@ -159,10 +165,11 @@ def creative_answer(sb, slug, leader=True, source=None):
     post = sb / "studio/carousels" / p.parent.name.removesuffix("-cover")
     spec, color = json.loads(p.read_text()), json.loads((post / "color.json").read_text())
     plan = (post / "cover-strategy.md").read_text() if (post / "cover-strategy.md").is_file() else "Stand-in strategy."
-    return relabel(spec, color, plan, slug, leader)
+    return relabel(spec, color, plan, slug, leader, sb / "studio/carousels" / slug)
 
 
-def relabel(spec, color, plan, slug, leader):
+def relabel(spec, color, plan, slug, leader, post):
+    import leaders
     color.pop("madeBy", None)
     day = re.search(r"(\d{4})-(\d{2})-(\d{2})$", slug)
     for o in spec["options"]:
@@ -171,10 +178,9 @@ def relabel(spec, color, plan, slug, leader):
             label["text"] = re.sub(r"^\d{1,2} \w+", f"{int(day[3])} {MONTHS[int(day[2]) - 1]}", label["text"])
         o.setdefault("echo", {"element": o.get("title") or "the cover's object",
                               "s3": "tipped over on a plain table, seen from above, its shadow long and still"})
-    plan = re.sub(r"(?im)^.*no leader face:.*$", "", plan)
     if not leader:
         plan = "One picture carries the overnight fall. The slides follow in the same style."     # the saved plan names one
-    else:
+    elif not leaders.strategy(post, plan)[0]:             # a leader the saved plan names stays: their photo is fetched like a real run's
         plan += "\n\nNo leader face: this roundup tells several separate stories, so no single company leads it\n"
     return {"color": color, "cover_spec": spec, "strategy": plan}
 
@@ -342,7 +348,7 @@ def work_round(sb, slug, stage, answer):
 
 
 def run(slug, new=False, review="pass", fault=None, until=None, keep=None):
-    sb = scratch(slug, keep)
+    sb = scratch(slug, keep, photo=fault != "photo")
     studio = None
     report = {"slug": slug, "fresh": new, "review": review, "fault": fault, "stages": []}
     try:
@@ -380,7 +386,7 @@ def run(slug, new=False, review="pass", fault=None, until=None, keep=None):
             if st.name == until:
                 break
             if r.returncode:
-                if (fault == "leader" and st.name == "creative") or (fault == "image" and st.name == "art") \
+                if (fault == "leader" and st.name == "creative") or (fault in ("photo", "image") and st.name == "art") \
                         or (review == "fail" and st.name == "review"):
                     break                                                # the stop this rehearsal wants
                 work_round(sb, slug, st.name, answer)
@@ -399,8 +405,9 @@ def run(slug, new=False, review="pass", fault=None, until=None, keep=None):
 
 def verdict(report):
     stopped = [s["stage"] for s in report["stages"] if not s["ok"]]
-    want = {"leader": ["creative"], "image": ["art"]}.get(report["fault"]) or (["review"] if report["review"] == "fail" else [])
-    return stopped == want and not (report["fault"] == "leader" and report["paid_pictures"])
+    want = {"leader": ["creative"], "photo": ["art"], "image": ["art"]}.get(report["fault"]) or (["review"] if report["review"] == "fail" else [])
+    most = {"leader": 0, "photo": 2}.get(report["fault"], 99)        # photo: the two covers were bought before the pick
+    return stopped == want and report["paid_pictures"] <= most
 
 
 def main():
@@ -408,7 +415,7 @@ def main():
     ap.add_argument("slug")
     ap.add_argument("--fresh", action="store_true")
     ap.add_argument("--review", choices=("pass", "fail"), default="pass")
-    ap.add_argument("--fault", choices=("leader", "image"))
+    ap.add_argument("--fault", choices=("leader", "photo", "image"))
     ap.add_argument("--until")
     ap.add_argument("--keep")
     ap.add_argument("--json")
