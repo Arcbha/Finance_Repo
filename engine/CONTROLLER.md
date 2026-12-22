@@ -138,7 +138,7 @@ and slide words come from `produce.py run <slug> copy` before the planner starts
 - **Readiness report** (`engine/readiness.py`, `.github/workflows/readiness.yml` at 06:45 IST): commit, switches, routing and
   permitted fallbacks, providers, market data, limits, legacy paths, and "optimised" vs "partial optimisation trial".
 - **Repair round** (`engine/repair_round.py`, 2026-12-23): when render, loop or review fails, code fixes run first (autofix, a currency
-  sign from the slide's fact, unprinted row notes), then one DeepSeek call covers every slide whose words still fail, once per build
+  sign from the slide's fact, unprinted row notes), then one DeepSeek call covers every slide whose words still fail (a refused answer gets one more try, told why), once per build
   request. Figures stay locked; Sol's headline and dek open only when a finding names, quotes or counts them. Changed slides are
   recomposed, the stage runs once more, and a repair that opens a gate is taken back. The cover's claim and dek ride in the same
   call (figures and picture unchanged, no longer than before): `cover_build.py finish` sets them and the saved clip is laid under

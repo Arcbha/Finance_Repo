@@ -217,6 +217,14 @@ def wiki_photo(person, business=""):
     return None, None
 
 
+def photo_type(url):
+    """the file ending from the address's path, never its query (test 18, 2026-12-23: Commons' "….jpg?utm_source=…org&utm_campaign=…"
+    was saved as "leader-anil-agarwal.org&utm_…", which no page builder takes for a picture: slide 4 printed blank)"""
+    from urllib.parse import urlparse
+    end = Path(urlparse(url).path).suffix.lower()
+    return end if end in (".jpg", ".jpeg", ".png", ".webp") else ".jpg"
+
+
 def record(slug, fetch=wiki_photo):
     """the controller's face step (art stage, before Seedream): what the strategy decided becomes carousel.json leaderFace.
     A named leader → their real photo (Wikipedia's lead picture, upscaled when small) on the story slide that names the
@@ -255,7 +263,7 @@ def record(slug, fetch=wiki_photo):
             continue
         import subprocess
         import urllib.request
-        rel = f"assets/leader-{re.sub(r'[^a-z0-9]+', '-', bare(person).lower()).strip('-')}{Path(img).suffix.lower() or '.jpg'}"
+        rel = f"assets/leader-{re.sub(r'[^a-z0-9]+', '-', bare(person).lower()).strip('-')}{photo_type(img)}"
         (d / "assets").mkdir(exist_ok=True)
         try:
             (d / rel).write_bytes(urllib.request.urlopen(urllib.request.Request(img, headers=UA), timeout=30).read())
