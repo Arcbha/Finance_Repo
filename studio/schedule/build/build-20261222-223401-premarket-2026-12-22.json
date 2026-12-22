@@ -3,9 +3,12 @@
   "kind": "revise",
   "note": "Cover option c",
   "added": "2026-12-22T22:34:01+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
   "controller_redo": "selection,facts,plan,creative,slides,layout,options,pick,art,render,loop,review,certify,done",
-  "why": "TEST BUILD 11 (Archit 2026-12-22, not for publishing): fresh from scratch, nothing reused — news gathered again, one-call facts, Sol plan, Opus creative, one-call slide words, layout, cover options, the studio's pick, art, render, the cover loop, ONE Sonnet review (reader + freshness + desk + loop), last audit. Controller only, no planner."
+  "why": "TEST BUILD 11 (Archit 2026-12-22, not for publishing): fresh from scratch, nothing reused — news gathered again, one-call facts, Sol plan, Opus creative, one-call slide words, layout, cover options, the studio's pick, art, render, the cover loop, ONE Sonnet review (reader + freshness + desk + loop), last audit. Controller only, no planner.",
+  "started": "2026-12-22T22:37:14+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
