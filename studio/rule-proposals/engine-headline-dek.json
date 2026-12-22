@@ -2,14 +2,13 @@
  "id": "engine-headline-dek",
  "kind": "engine",
  "gate": "Headline + dek",
- "why": "'Headline + dek' kept failing after 3+ fix rounds on 3 posts (evening-2026-12-18, midday-2026-12-21, premarket-2026-12-22): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 1: the dek “For rupee watchers, India's currency buf” is not on the slide",
+ "why": "'Headline + dek' kept failing after 3+ fix rounds on 2 posts (evening-2026-12-18, midday-2026-12-21): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 1: the dek “For rupee watchers, India's currency buf” is not on the slide",
  "posts": [
   "evening-2026-12-18",
-  "midday-2026-12-21",
-  "premarket-2026-12-22"
+  "midday-2026-12-21"
  ],
  "status": "pending",
  "created": "2026-12-19T09:00:25Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-22T15:23:14Z"
+ "updated": "2026-12-22T15:45:55Z"
 }

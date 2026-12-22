@@ -12,3 +12,5 @@
 {"at": "2026-12-22T15:17:24+00:00", "stage": "color-reconcile", "corrective": false, "slide": null, "slides": [], "brief": "1d01d5ecb4a16e05"}
 {"at": "2026-12-22T15:18:04+00:00", "stage": "chrome-reconcile", "corrective": false, "slide": null, "slides": [], "brief": "a812556c989b3624"}
 {"at": "2026-12-22T15:22:00+00:00", "stage": "editorial-reconcile", "corrective": false, "slide": null, "slides": [], "brief": "0e2ae0915d576b95"}
+{"at": "2026-12-22T15:36:37+00:00", "stage": "preflight-reconcile", "corrective": false, "slide": null, "slides": [], "brief": "c51ad89a890faf17"}
+{"at": "2026-12-22T15:43:17+00:00", "stage": "layout-fix", "corrective": true, "slide": null, "slides": [2, 3, 4], "brief": "0c732e7a2b55c86c"}

@@ -782,74 +782,6 @@
   {
    "post": "premarket-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-17T05:54:55Z",
-   "changed": 16,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "GIFT"
-    },
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#F6F7F2"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#F6F7F2"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#F6F7F2"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "GIFT Nifty 25,684 is −0.18% vs previous close, so India’s open points lower.",
-     "to": "GIFT Nifty 25,684 is −0.18% vs previous close: a fall of that size points to a l"
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "The Sensex closed at 83,537.32, down 1.09% on the day.",
-     "to": "The Sensex closed at 83,537.32, a fall of 1.09% on the day."
-    },
-    {
-     "path": "slides[1].copy[2]",
-     "from": "The Nifty 50 closed at 25,666.70, down 0.90%.",
-     "to": "The Nifty 50 closed at 25,666.70, a fall of 0.90%."
-    },
-    {
-     "path": "slides[1].copy[3]",
-     "from": "The S&P 500 closed at 6,974.08, up 1.17%.",
-     "to": "The S&P 500 closed at 6,974.08, a gain of 1.17%."
-    },
-    {
-     "path": "slides[1].copy[4]",
-     "from": "The Nasdaq closed at 23,448.50, up 1.48%.",
-     "to": "The Nasdaq closed at 23,448.50, a gain of 1.48%."
-    },
-    {
-     "path": "slides[1].dek",
-     "from": "Wall Street's chipmakers rallied. Indian investors face a lower open: the Sensex",
-     "to": "Wall Street's chipmakers rallied. Indian investors face a lower open. The Sensex"
-    },
-    {
-     "path": "slides[1].fact",
-     "from": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 (−1.0",
-     "to": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 fell "
-    },
-    {
-     "path": "slides[2].bullets[1]",
-     "from": "The US 10-year bond yield, the return on US government debt, is about 4.9%, up 0",
-     "to": "The 10-year US bond yield, the return on government debt, is about 4.9%."
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-17",
-   "kind": "carousel",
    "at": "2026-12-17T06:13:51Z",
    "changed": 6,
    "changes": [
@@ -991,6 +923,74 @@
      "path": "slides[5].copy[1]",
      "from": "The 35% is the fall from the 52-week high to Friday's close.",
      "to": "The 35% is the fall from the 52-week high of ₹537 to Friday's close."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T15:37:44Z",
+   "changed": 95,
+   "changes": [
+    {
+     "path": "caption",
+     "from": "What connects cheaper gold, a lending company and your morning market watch? Ind",
+     "to": "India has added to its foreign exchange reserves, while gold is trading near rec"
+    },
+    {
+     "path": "picks[0].why",
+     "from": "Foreign currency reserves matter for the rupee and companies buying goods from a",
+     "to": "India's foreign exchange reserves indicate how much support is available for the"
+    },
+    {
+     "path": "picks[1].why",
+     "from": "Weak global gold prices could affect domestic gold prices and gold-backed loans.",
+     "to": "Global gold prices matter to Indian gold buyers and gold-backed lenders."
+    },
+    {
+     "path": "picks[2].why",
+     "from": "Capri's gold loan exposure connects commodity prices with lending stocks.",
+     "to": "Capri's exposure to gold loans makes gold prices relevant to its lending busines"
+    },
+    {
+     "path": "picks[3].why",
+     "from": "Capri's fundraising changes its available capital and existing shareholders' own",
+     "to": "Fresh capital gives Capri room to expand its lending business."
+    },
+    {
+     "path": "picks[4].why",
+     "from": "Acko's filing reveals how its proposed IPO could be structured.",
+     "to": "Acko's draft IPO filing reveals how its proposed share sale is structured."
+    },
+    {
+     "path": "slides[0].copy[0]",
+     "from": "The morning market briefing.",
+     "to": "A look at the money behind India's currency."
+    },
+    {
+     "path": "slides[0].dek",
+     "from": "For rupee watchers, India's currency buffer has grown. Here's what else matters ",
+     "to": "Reserves are up to $702.04 billion, over $80 billion below their record."
+    },
+    {
+     "path": "slides[0].picture.subject",
+     "from": "Indian rupee and US dollar banknotes",
+     "to": "Indian rupee notes alongside US dollar notes"
+    },
+    {
+     "path": "slides[0].picture.why",
+     "from": "Connects India's foreign currency holdings to the rupee.",
+     "to": "Shows the currencies at the centre of India's foreign exchange story."
+    },
+    {
+     "path": "slides[0].sub",
+     "from": "For rupee watchers, India's currency buffer has grown. Here's what else matters ",
+     "to": "Reserves are up to $702.04 billion, over $80 billion below their record."
+    },
+    {
+     "path": "slides[0].title",
+     "from": "India's foreign currency reserves rise again",
+     "to": "India's currency buffer is filling again"
     }
    ]
   }
@@ -1221,122 +1221,6 @@
  ],
  "Jargon explained": [
   {
-   "post": "premarket-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T09:34:06Z",
-   "changed": 8,
-   "changes": [
-    {
-     "path": "slides[0].swipe",
-     "from": null,
-     "to": "False"
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "The Dow fell 3.13% on the day, to 49,148.59.",
-     "to": "The Dow lost 3.13% of its value on the day, to 49,148.59."
-    },
-    {
-     "path": "slides[1].copy[2]",
-     "from": "The S&P 500 fell 2.91% on the day, to 7,046.57.",
-     "to": "The S&P 500 lost 2.91% of its value, to 7,046.57."
-    },
-    {
-     "path": "slides[1].copy[3]",
-     "from": "The Nasdaq fell 3.03% on the day, to 23,334.34.",
-     "to": "The Nasdaq lost 3.03% of its value, to 23,334.34."
-    },
-    {
-     "path": "slides[1].copy[4]",
-     "from": "Nifty 50 fell 0.94% on Thursday, to 25,719.45.",
-     "to": "Nifty 50 lost 0.94% of its value on Thursday, to 25,719.45."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "Gold fell about 4% in a day, near $3,683 an ounce.",
-     "to": "Gold lost about 4% of its price, near $3,683 an ounce."
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "The dollar index rose 0.9% in a day.",
-     "to": "The dollar index gained 0.9% of its value."
-    },
-    {
-     "path": "slides[6].copy[1]",
-     "from": "If the Tata deadline passes without a listing plan, group stocks reprice at 09:1",
-     "to": "If the Tata deadline passes without a listing plan, group stocks reprice at 09:1"
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T16:04:22Z",
-   "changed": 14,
-   "changes": [
-    {
-     "path": "slides[2].bullets[0]",
-     "from": "The bill was about ₹46 crore.",
-     "to": "The bill: about ₹46 crore."
-    },
-    {
-     "path": "slides[2].bullets[1]",
-     "from": "About ₹30 crore was temporary air freight.",
-     "to": "About ₹30 crore was temporary."
-    },
-    {
-     "path": "slides[2].bullets[2]",
-     "from": "Carmakers cannot wait, so parts fly.",
-     "to": "Carmakers cannot wait; parts fly."
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks.",
-     "to": "Rico Auto Industries Ltd flew parts as ocean transit stretched."
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "The bill was about ₹46 crore.",
-     "to": "The bill: about ₹46 crore."
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "About ₹30 crore was temporary air freight.",
-     "to": "About ₹30 crore was temporary."
-    },
-    {
-     "path": "slides[2].copy[4]",
-     "from": "Carmakers cannot wait, so parts fly.",
-     "to": "Carmakers cannot wait; parts fly."
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "Rico Auto Industries Ltd flew parts as ocean transit stretched to ten weeks.",
-     "to": "Rico Auto Industries Ltd flew parts as ocean transit stretched."
-    },
-    {
-     "path": "slides[3].copy[0]",
-     "from": "Rico Auto Industries paid for air freight. Its margin paid the bill.",
-     "to": "Rico Auto Industries paid for air freight. Its profit paid the bill."
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and",
-     "to": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit "
-    },
-    {
-     "path": "slides[3].dek",
-     "from": "The ₹46 crore landed in operating cost. EBITDA — profit before interest, tax and",
-     "to": "At Rico Auto Industries the ₹46 crore landed in operating cost. EBITDA — profit "
-    },
-    {
-     "path": "slides[3].heading",
-     "from": "Rico Auto Industries paid for air freight. Its margin paid the bill.",
-     "to": "Rico Auto Industries paid for air freight. Its profit paid the bill."
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T19:01:30Z",
@@ -1537,6 +1421,52 @@
      "path": "slides[1].motif",
      "from": null,
      "to": "Gold bar on two currency notes"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T15:42:11Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Gold loans account for approximately 46–48% of Capri's total loan book.",
+     "to": "Gold loans are loans where customers pledge gold as security, and they account f"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T15:44:59Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": "#B3261E",
+     "to": "#0B6B4F"
+    },
+    {
+     "path": "slides[1].palette.accent",
+     "from": "#B3261E",
+     "to": "#0B6B4F"
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Gold loans account for approximately 46–48% of Capri's total loan book.",
+     "to": "Loans backed by gold account for approximately 46–48% of Capri's total loan book"
+    },
+    {
+     "path": "slides[6].chromeColors.brand",
+     "from": "#8E1F7A",
+     "to": "#0B6B4F"
+    },
+    {
+     "path": "slides[6].palette.accent",
+     "from": "#8E1F7A",
+     "to": "#0B6B4F"
     }
    ]
   }
@@ -5323,74 +5253,6 @@
  ],
  "Colour plan followed": [
   {
-   "post": "midday-2026-12-18",
-   "kind": "carousel",
-   "at": "2026-12-18T21:16:08Z",
-   "changed": 28,
-   "changes": [
-    {
-     "path": "slides[1].palette.accent",
-     "from": null,
-     "to": "#B83A0E"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": null,
-     "to": "#F2F1EC"
-    },
-    {
-     "path": "slides[2].chromeColors.brand",
-     "from": "#B83A0E",
-     "to": "#1A3FB0"
-    },
-    {
-     "path": "slides[2].chromeColors.swipeBg",
-     "from": "#F2F1EC",
-     "to": "#DCE6FA"
-    },
-    {
-     "path": "slides[2].chromeColors.wmBg",
-     "from": "#F2F1EC",
-     "to": "#DCE6FA"
-    },
-    {
-     "path": "slides[2].follow3",
-     "from": null,
-     "to": "Follow The Rupee Magazine — what RBI set as a limit, and the date it runs out."
-    },
-    {
-     "path": "slides[2].palette.accent",
-     "from": null,
-     "to": "#1A3FB0"
-    },
-    {
-     "path": "slides[2].palette.ground",
-     "from": null,
-     "to": "#DCE6FA"
-    },
-    {
-     "path": "slides[2].textOn",
-     "from": null,
-     "to": "plate"
-    },
-    {
-     "path": "slides[3].chromeColors.swipeBg",
-     "from": "#F2F1EC",
-     "to": "#FBE3D2"
-    },
-    {
-     "path": "slides[3].chromeColors.wmBg",
-     "from": "#F2F1EC",
-     "to": "#FBE3D2"
-    },
-    {
-     "path": "slides[3].palette.accent",
-     "from": null,
-     "to": "#B83A0E"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-18",
    "kind": "carousel",
    "at": "2026-12-19T00:48:25Z",
@@ -5659,6 +5521,39 @@
      "path": "slides[4].picture.why",
      "from": "Brent climbs and fuel buyers carry the cost",
      "to": "Brent climbs and fuel carriers shoulder the higher cost"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T15:44:59Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[1].chromeColors.brand",
+     "from": "#B3261E",
+     "to": "#0B6B4F"
+    },
+    {
+     "path": "slides[1].palette.accent",
+     "from": "#B3261E",
+     "to": "#0B6B4F"
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Gold loans account for approximately 46–48% of Capri's total loan book.",
+     "to": "Loans backed by gold account for approximately 46–48% of Capri's total loan book"
+    },
+    {
+     "path": "slides[6].chromeColors.brand",
+     "from": "#8E1F7A",
+     "to": "#0B6B4F"
+    },
+    {
+     "path": "slides[6].palette.accent",
+     "from": "#8E1F7A",
+     "to": "#0B6B4F"
     }
    ]
   }
@@ -8294,44 +8189,6 @@
  ],
  "Headline + dek": [
   {
-   "post": "midday-2026-12-19",
-   "kind": "carousel",
-   "at": "2026-12-19T09:11:52Z",
-   "changed": 6,
-   "changes": [
-    {
-     "path": "slides[0].dek",
-     "from": "FTSE Russell is adding it to a global index. Nuvama estimates about $320 million",
-     "to": "Index-fund weight is not a view on price. Nuvama sees $320 million of buying."
-    },
-    {
-     "path": "slides[1].dek",
-     "from": "Vedanta Aluminium shares fell 33% in 2026, measured across three windows back fr",
-     "to": "It listed on 15 June; the fall is measured from a 31 December 2025 reference pri"
-    },
-    {
-     "path": "slides[4].bullets[2]",
-     "from": "The $320 million is Nuvama's estimate of that weight-buying. The 22 December buy",
-     "to": "Vedanta's own buyback, with its board meeting on 22 December, is a separate even"
-    },
-    {
-     "path": "slides[6].copy[2]",
-     "from": "The FTSE Russell inclusion date is not confirmed in the filings.",
-     "to": "Also ahead: the FTSE Russell inclusion date."
-    },
-    {
-     "path": "slides[7].heading",
-     "from": "Vedanta Aluminium joins a FTSE Russell index, buying by weight.",
-     "to": "Vedanta Aluminium joins a FTSE Russell index, and index funds follow."
-    },
-    {
-     "path": "slides[7].line",
-     "from": "Vedanta Aluminium joins a FTSE Russell index, buying by weight.",
-     "to": "Vedanta Aluminium joins a FTSE Russell index, and index funds follow."
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-19",
    "kind": "carousel",
    "at": "2026-12-19T18:41:03Z",
@@ -8475,6 +8332,74 @@
      "path": "slides[1].chromeColors.wmBg",
      "from": "#FCFAFD",
      "to": "#F7FBFC"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T15:37:44Z",
+   "changed": 95,
+   "changes": [
+    {
+     "path": "caption",
+     "from": "What connects cheaper gold, a lending company and your morning market watch? Ind",
+     "to": "India has added to its foreign exchange reserves, while gold is trading near rec"
+    },
+    {
+     "path": "picks[0].why",
+     "from": "Foreign currency reserves matter for the rupee and companies buying goods from a",
+     "to": "India's foreign exchange reserves indicate how much support is available for the"
+    },
+    {
+     "path": "picks[1].why",
+     "from": "Weak global gold prices could affect domestic gold prices and gold-backed loans.",
+     "to": "Global gold prices matter to Indian gold buyers and gold-backed lenders."
+    },
+    {
+     "path": "picks[2].why",
+     "from": "Capri's gold loan exposure connects commodity prices with lending stocks.",
+     "to": "Capri's exposure to gold loans makes gold prices relevant to its lending busines"
+    },
+    {
+     "path": "picks[3].why",
+     "from": "Capri's fundraising changes its available capital and existing shareholders' own",
+     "to": "Fresh capital gives Capri room to expand its lending business."
+    },
+    {
+     "path": "picks[4].why",
+     "from": "Acko's filing reveals how its proposed IPO could be structured.",
+     "to": "Acko's draft IPO filing reveals how its proposed share sale is structured."
+    },
+    {
+     "path": "slides[0].copy[0]",
+     "from": "The morning market briefing.",
+     "to": "A look at the money behind India's currency."
+    },
+    {
+     "path": "slides[0].dek",
+     "from": "For rupee watchers, India's currency buffer has grown. Here's what else matters ",
+     "to": "Reserves are up to $702.04 billion, over $80 billion below their record."
+    },
+    {
+     "path": "slides[0].picture.subject",
+     "from": "Indian rupee and US dollar banknotes",
+     "to": "Indian rupee notes alongside US dollar notes"
+    },
+    {
+     "path": "slides[0].picture.why",
+     "from": "Connects India's foreign currency holdings to the rupee.",
+     "to": "Shows the currencies at the centre of India's foreign exchange story."
+    },
+    {
+     "path": "slides[0].sub",
+     "from": "For rupee watchers, India's currency buffer has grown. Here's what else matters ",
+     "to": "Reserves are up to $702.04 billion, over $80 billion below their record."
+    },
+    {
+     "path": "slides[0].title",
+     "from": "India's foreign currency reserves rise again",
+     "to": "India's currency buffer is filling again"
     }
    ]
   }
@@ -8873,29 +8798,6 @@
  ],
  "Edition copy": [
   {
-   "post": "premarket-2026-12-18",
-   "kind": "carousel",
-   "at": "2026-12-18T04:20:39Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[0].clip.src",
-     "from": null,
-     "to": "studio/posters/premarket-2026-12-18-cover/loop.mp4"
-    },
-    {
-     "path": "slides[3].dek",
-     "from": "For holders of memory-chip stocks and Indian tech investors, Micron's weak outlo",
-     "to": "For memory-chip stock holders, Micron's weak outlook cooled the rally after the "
-    },
-    {
-     "path": "slides[6].fact",
-     "from": "Rupee near 92.3 per US dollar on 17 Dec; India-EU FTA signed 16 Dec.",
-     "to": "Rupee near 92.3 per US dollar on 17 Dec; India-EU FTA signed 16 Dec. Rupee 0.2% "
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-19",
    "kind": "carousel",
    "at": "2026-12-19T18:41:03Z",
@@ -9041,6 +8943,74 @@
      "to": "#F7FBFC"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T15:37:44Z",
+   "changed": 95,
+   "changes": [
+    {
+     "path": "caption",
+     "from": "What connects cheaper gold, a lending company and your morning market watch? Ind",
+     "to": "India has added to its foreign exchange reserves, while gold is trading near rec"
+    },
+    {
+     "path": "picks[0].why",
+     "from": "Foreign currency reserves matter for the rupee and companies buying goods from a",
+     "to": "India's foreign exchange reserves indicate how much support is available for the"
+    },
+    {
+     "path": "picks[1].why",
+     "from": "Weak global gold prices could affect domestic gold prices and gold-backed loans.",
+     "to": "Global gold prices matter to Indian gold buyers and gold-backed lenders."
+    },
+    {
+     "path": "picks[2].why",
+     "from": "Capri's gold loan exposure connects commodity prices with lending stocks.",
+     "to": "Capri's exposure to gold loans makes gold prices relevant to its lending busines"
+    },
+    {
+     "path": "picks[3].why",
+     "from": "Capri's fundraising changes its available capital and existing shareholders' own",
+     "to": "Fresh capital gives Capri room to expand its lending business."
+    },
+    {
+     "path": "picks[4].why",
+     "from": "Acko's filing reveals how its proposed IPO could be structured.",
+     "to": "Acko's draft IPO filing reveals how its proposed share sale is structured."
+    },
+    {
+     "path": "slides[0].copy[0]",
+     "from": "The morning market briefing.",
+     "to": "A look at the money behind India's currency."
+    },
+    {
+     "path": "slides[0].dek",
+     "from": "For rupee watchers, India's currency buffer has grown. Here's what else matters ",
+     "to": "Reserves are up to $702.04 billion, over $80 billion below their record."
+    },
+    {
+     "path": "slides[0].picture.subject",
+     "from": "Indian rupee and US dollar banknotes",
+     "to": "Indian rupee notes alongside US dollar notes"
+    },
+    {
+     "path": "slides[0].picture.why",
+     "from": "Connects India's foreign currency holdings to the rupee.",
+     "to": "Shows the currencies at the centre of India's foreign exchange story."
+    },
+    {
+     "path": "slides[0].sub",
+     "from": "For rupee watchers, India's currency buffer has grown. Here's what else matters ",
+     "to": "Reserves are up to $702.04 billion, over $80 billion below their record."
+    },
+    {
+     "path": "slides[0].title",
+     "from": "India's foreign currency reserves rise again",
+     "to": "India's currency buffer is filling again"
+    }
+   ]
   }
  ],
  "Script words only": [
@@ -9175,54 +9145,6 @@
   }
  ],
  "Body block": [
-  {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T16:23:09Z",
-   "changed": 8,
-   "changes": [
-    {
-     "path": "slides[3].copy[0]",
-     "from": "Rico Auto Industries paid for air freight. Its profit paid the bill.",
-     "to": "Rico Auto Industries Ltd paid for air freight. Its profit paid the bill."
-    },
-    {
-     "path": "slides[3].copy[1]",
-     "from": "At Rico Auto Industries Ltd the ₹46 crore landed in operating cost. EBITDA — pro",
-     "to": "At the company the ₹46 crore landed in operating cost. EBITDA — profit before in"
-    },
-    {
-     "path": "slides[3].dek",
-     "from": "At Rico Auto Industries Ltd the ₹46 crore landed in operating cost. EBITDA — pro",
-     "to": "At the company the ₹46 crore landed in operating cost. EBITDA — profit before in"
-    },
-    {
-     "path": "slides[3].heading",
-     "from": "Rico Auto Industries paid for air freight. Its profit paid the bill.",
-     "to": "Rico Auto Industries Ltd paid for air freight. Its profit paid the bill."
-    },
-    {
-     "path": "slides[5].bullets[1]",
-     "from": "Profitability is guided to improve from Q3.",
-     "to": "Profitability improves from Q3, the company guides."
-    },
-    {
-     "path": "slides[5].bullets[2]",
-     "from": null,
-     "to": "Sea freight returns."
-    },
-    {
-     "path": "slides[5].copy[3]",
-     "from": "Profitability is guided to improve from Q3.",
-     "to": "Profitability improves from Q3, the company guides."
-    },
-    {
-     "path": "slides[5].copy[4]",
-     "from": null,
-     "to": "Sea freight returns."
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-16",
    "kind": "carousel",
@@ -9377,6 +9299,74 @@
      "path": "slides[3].seedreamRef",
      "from": null,
      "to": "studio/posters/midday-2026-12-21-cover/poster.png"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T15:37:44Z",
+   "changed": 95,
+   "changes": [
+    {
+     "path": "caption",
+     "from": "What connects cheaper gold, a lending company and your morning market watch? Ind",
+     "to": "India has added to its foreign exchange reserves, while gold is trading near rec"
+    },
+    {
+     "path": "picks[0].why",
+     "from": "Foreign currency reserves matter for the rupee and companies buying goods from a",
+     "to": "India's foreign exchange reserves indicate how much support is available for the"
+    },
+    {
+     "path": "picks[1].why",
+     "from": "Weak global gold prices could affect domestic gold prices and gold-backed loans.",
+     "to": "Global gold prices matter to Indian gold buyers and gold-backed lenders."
+    },
+    {
+     "path": "picks[2].why",
+     "from": "Capri's gold loan exposure connects commodity prices with lending stocks.",
+     "to": "Capri's exposure to gold loans makes gold prices relevant to its lending busines"
+    },
+    {
+     "path": "picks[3].why",
+     "from": "Capri's fundraising changes its available capital and existing shareholders' own",
+     "to": "Fresh capital gives Capri room to expand its lending business."
+    },
+    {
+     "path": "picks[4].why",
+     "from": "Acko's filing reveals how its proposed IPO could be structured.",
+     "to": "Acko's draft IPO filing reveals how its proposed share sale is structured."
+    },
+    {
+     "path": "slides[0].copy[0]",
+     "from": "The morning market briefing.",
+     "to": "A look at the money behind India's currency."
+    },
+    {
+     "path": "slides[0].dek",
+     "from": "For rupee watchers, India's currency buffer has grown. Here's what else matters ",
+     "to": "Reserves are up to $702.04 billion, over $80 billion below their record."
+    },
+    {
+     "path": "slides[0].picture.subject",
+     "from": "Indian rupee and US dollar banknotes",
+     "to": "Indian rupee notes alongside US dollar notes"
+    },
+    {
+     "path": "slides[0].picture.why",
+     "from": "Connects India's foreign currency holdings to the rupee.",
+     "to": "Shows the currencies at the centre of India's foreign exchange story."
+    },
+    {
+     "path": "slides[0].sub",
+     "from": "For rupee watchers, India's currency buffer has grown. Here's what else matters ",
+     "to": "Reserves are up to $702.04 billion, over $80 billion below their record."
+    },
+    {
+     "path": "slides[0].title",
+     "from": "India's foreign currency reserves rise again",
+     "to": "India's currency buffer is filling again"
     }
    ]
   }
@@ -10900,24 +10890,6 @@
   {
    "post": "midday-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-17T18:00:10Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[1].dek",
-     "from": "Gold loans are 92% of Muthoot's loan book and 53% of IIFL's.",
-     "to": "Gold-loan borrowers depend on gold's price. Gold is 92% of Muthoot's loan book a"
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "RBI caps a gold loan at a share of the gold's value, and the share is lower for ",
-     "to": "Gold-loan borrowers get a lower cap as the loan grows. RBI caps the loan at a sh"
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-17",
-   "kind": "carousel",
    "at": "2026-12-17T18:11:12Z",
    "changed": 5,
    "changes": [
@@ -11059,6 +11031,19 @@
      "path": "slides[0].chromeColors.swipeBg",
      "from": "#BDEBF2",
      "to": "#BFEAE6"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T15:43:02Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Gold loans are loans where customers pledge gold as security, and they account f",
+     "to": "Gold loans account for approximately 46–48% of Capri's total loan book."
     }
    ]
   }

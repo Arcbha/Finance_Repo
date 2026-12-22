@@ -2,20 +2,19 @@
   "step": "render",
   "status": "failed",
   "problems": [
-    "· preflight fixed slide 2: 'GIFT Nifty was at 25,494.00, +' → 'Gift Nifty was at 25,494.00, +'",
-    "✗ preflight (copy): Follow on slide 3: no \"Follow The Rupee Magazine\" on slide 3 — fix these words in carousel.json / notes.md (python3 engine/preflight.py premarket-2026-12-22 lists them), then render; nothing was rendered"
+    "✗ preflight (copy): Script rulebook: rulebook: the `HOOK` sentence isn't in the narration word for word: “India's foreign exchange reserves rise” — fix these words in carousel.json / notes.md (python3 engine/preflight.py premarket-2026-12-22 lists them), then render; nothing was rendered"
   ],
   "calls": [
     {
       "model": "none",
-      "seconds": 0.1,
+      "seconds": 0.2,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "af0260821306518c9035629079c131702a96a7b35ed3c63ad7b594688cf52513"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "6c08ef54c3c14cfcdd8819fee71584c0f0aade9a9b589d006de19d2d315cc988"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/audit.txt": "dedf9917e39b96b0f164231ff812569f616e058dce4676a4a6e69d8de6e6d9e0"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/audit.txt": "353c323af0b83da8732569ed15eedbf07776b5c31e373c622b81213ce7795e69"
   }
 }

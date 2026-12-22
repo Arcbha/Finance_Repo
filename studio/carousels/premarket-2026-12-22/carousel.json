@@ -6,15 +6,15 @@
    "component": "HOOK",
    "cite": "F11",
    "who": "rupee watchers",
-   "dek": "For rupee watchers, India's currency buffer has grown. Here's what else matters before the open.",
+   "dek": "Reserves are up to $702.04 billion, over $80 billion below their record.",
    "block": "para",
    "picture": {
-    "subject": "Indian rupee and US dollar banknotes",
+    "subject": "Indian rupee notes alongside US dollar notes",
     "kind": "literal",
-    "why": "Connects India's foreign currency holdings to the rupee."
+    "why": "Shows the currencies at the centre of India's foreign exchange story."
    },
-   "title": "India's foreign currency reserves rise again",
-   "sub": "For rupee watchers, India's currency buffer has grown. Here's what else matters before the open.",
+   "title": "India's currency buffer is filling again",
+   "sub": "Reserves are up to $702.04 billion, over $80 billion below their record.",
    "fact": "`F11` | India's FX reserves rose by $3.45 billion to $702.04 billion, according to the RBI discussion reported on Dec 22, 2026; reserves have fallen by more than $80 billion from their record high of $785.7 billion in September. | Retail investors tracking the rupee and macro indicators | S06 | — | OK · values 06 11 2026 22 3.45 702.04 785.7 80",
    "layout": "full-bleed-caption",
    "medium": "photo",
@@ -55,28 +55,28 @@
     "base": "studio/posters/premarket-2026-12-22-cover/assets/seedream/option-a-x2160.png"
    },
    "copy": [
-    "The morning market briefing."
+    "A look at the money behind India's currency."
    ]
   },
   {
    "type": "clip",
    "component": "LOCK-IN",
    "cite": "F11",
-   "who": "importers",
-   "dek": "India's foreign currency reserves climbed to $702.04 billion. For importers, the rupee's stability matters when paying overseas suppliers.",
-   "block": "para",
+   "who": "rupee watchers",
+   "dek": "Rupee watchers saw India's reserves rise, while holdings stayed below September's peak.",
+   "block": "rows",
    "picture": {
     "subject": "Reserve Bank of India headquarters in Mumbai",
     "kind": "place",
-    "why": "Shows the institution responsible for managing India's foreign currency reserves."
+    "why": "Shows the institution responsible for managing India's foreign exchange reserves."
    },
-   "heading": "India rebuilds its currency buffer",
-   "fact": "`F11` | India's FX reserves rose by $3.45 billion to $702.04 billion, according to the RBI discussion reported on Dec 22, 2026; reserves have fallen by more than $80 billion from their record high of $785.7 billion in September. | Retail investors tracking the rupee and macro indicators | S06 | — | OK · values 06 11 2026 22 3.45 702.04 785.7 80 · `F90` | GIFT Nifty was at 25,494.00 at 22-Dec-2026 20:34 IST, +0.02% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25494.00 25488.00 +0.02% 25,494.00 25,488.00",
+   "heading": "India's reserves recover some lost ground",
+   "fact": "`F11` | India's FX reserves rose by $3.45 billion to $702.04 billion, according to the RBI discussion reported on Dec 22, 2026; reserves have fallen by more than $80 billion from their record high of $785.7 billion in September. | Retail investors tracking the rupee and macro indicators | S06 | — | OK · values 06 11 2026 22 3.45 702.04 785.7 80 · `F90` | GIFT Nifty was at 25,525.00 at 22-Dec-2026 20:59 IST, +0.15% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25525.00 25488.00 +0.15% 25,525.00 25,488.00",
    "layout": "split-vertical",
    "medium": "photo",
    "palette": {
     "ground": "#FBFAFD",
-    "accent": "#B3261E"
+    "accent": "#0B6B4F"
    },
    "lockedCopy": {
     "heading": "India rebuilds its currency buffer",
@@ -94,41 +94,51 @@
    "frame": 0,
    "chromeColors": {
     "wm": "#24122E",
-    "brand": "#B3261E",
+    "brand": "#0B6B4F",
     "swipe": "#5A4766",
     "wmBg": "#FBFAFD",
     "swipeBg": "#FBFAFD"
    },
    "chromeBy": "engine-pixels",
    "slot": "data",
-   "copy": [
-    "Reserves remain below their September record.",
-    "Gift Nifty was at 25,494.00, +0.02% vs previous close.",
-    "Gift Nifty was at 25,494.00, +0.02% vs previous close."
-   ],
    "marketMoves": {
     "GIFT Nifty": {
      "cite": "F90",
      "previousClose": "25488.00",
-     "value": "25494.00"
+     "value": "25525.00"
     }
-   }
+   },
+   "rows": [
+    {
+     "name": "Latest reserves",
+     "value": "$702.04 billion",
+     "note": "Reserves have risen"
+    },
+    {
+     "name": "September record",
+     "value": "$785.7 billion",
+     "note": "Previous peak"
+    }
+   ],
+   "copy": [
+    "GIFT Nifty was at 25,525.00, +0.15% vs previous close of 25,488.00."
+   ]
   },
   {
    "type": "clip",
-   "component": "BODY 1",
+   "component": "REHOOK 1",
    "cite": "F12",
-   "who": "gold savers",
-   "dek": "For gold savers, the overseas price stood at $3,614.83 per ounce.",
+   "who": "gold investors",
+   "dek": "Gold investors face a different question as global gold trades near recent lows.",
    "block": "para",
    "picture": {
-    "subject": "A gold bar casting the shadow of a bank building",
-    "kind": "metaphor",
-    "why": "Introduces the connection between gold prices and lending businesses."
+    "subject": "Physical gold bars on a bullion dealer's weighing scale",
+    "kind": "product",
+    "why": "Makes the globally traded precious metal tangible."
    },
    "heading": "Global gold trades near recent lows",
    "fact": "`F12` | Spot gold was down 0.1% at $3,614.83 per ounce as of 0150 GMT on Tuesday, Dec 22, 2026, trading near its weakest level in nearly three weeks. | Gold investors and retail savers | S01 | — | OK · values -0.1% 0.1% 01 0150 12 2026 22 3,614.83 −0.1%",
-   "follow": "Follow The Rupee Magazine for gold's link to lending stocks",
+   "follow": "Follow The Rupee Magazine for gold's links to Indian stocks",
    "slot": "signature-follow",
    "layout": "centered-poster",
    "medium": "photo",
@@ -165,25 +175,23 @@
    },
    "chromeBy": "engine-pixels",
    "copy": [
-    "Gold prices matter even when you own lending stocks.",
-    "Follow The Rupee Magazine for gold's link to lending stocks."
+    "Spot gold traded at $3,614.83 per ounce."
    ],
-   "line": "Follow The Rupee Magazine for gold's link to lending stocks."
+   "line": "Follow The Rupee Magazine"
   },
   {
    "type": "clip",
-   "component": "REHOOK 1",
+   "component": "BODY 2",
    "cite": "F06",
    "who": "Capri shareholders",
-   "dek": "For Capri shareholders, gold loans account for roughly 46–48% of the company's total loans.",
-   "block": "bullets",
+   "dek": "For Capri shareholders, gold prices matter because customers pledge gold when borrowing money.",
+   "block": "para",
    "picture": {
-    "subject": "People weighing and pledging gold jewellery at a gold-loan counter in a branch of Capri Global Capital",
+    "subject": "Gold bangles being assessed at a gold loan branch",
     "kind": "literal",
-    "why": "Body slides show the real thing: the gold-loan counter where jewellery is weighed and pledged as security is what backstops nearly half the loan book.",
-    "medium": "clean editorial illustration"
+    "why": "Shows how gold jewellery becomes security for a loan."
    },
-   "heading": "Gold backs nearly half of Capri Global Capital's loans",
+   "heading": "Capri Global Capital leans on gold loans",
    "fact": "`F06` | Gold loans accounted for approximately 46–48% of Capri Global Capital's total loan book in December 2026. | Investors in gold-loan NBFCs | S04 | — | OK · values 04 06 2026 46 48%",
    "layout": "split-vertical",
    "medium": "photo",
@@ -213,29 +221,23 @@
     "swipeBg": "#E0F5F2"
    },
    "chromeBy": "engine-pixels",
-   "items": [
-    "Borrowers pledge gold to receive money.",
-    "Cheaper gold can reduce the value of that security."
-   ],
-   "bullets": [
-    "Gold loans: 46–48% of Capri's book",
-    "Watch the gold price."
+   "copy": [
+    "Loans backed by gold account for approximately 46–48% of Capri's total loan book."
    ]
   },
   {
    "type": "clip",
    "component": "BODY 2",
    "cite": "F04",
-   "who": "existing Capri shareholders",
-   "dek": "For existing Capri shareholders, the fundraising changes their slice of the company.",
-   "block": "bullets",
+   "who": "Capri shareholders",
+   "dek": "Capri shareholders now own part of a company with more capital and more shares.",
+   "block": "rows",
    "picture": {
-    "subject": "Large investors signing placement paperwork at a boardroom table at Capri Global Capital's office",
-    "kind": "literal",
-    "why": "Body slides show the real thing: the qualified institutional placement is where large investors bought the new shares that thin existing holders' slice.",
-    "medium": "clean editorial illustration"
+    "subject": "Capri Global Capital office signage",
+    "kind": "place",
+    "why": "Identifies the lender raising capital from institutional investors."
    },
-   "heading": "Capri Global Capital raises ₹3,500 crore",
+   "heading": "Capri Global Capital raises fresh equity",
    "fact": "`F04` | Capri Global Capital raised ₹3,500 crore through a qualified institutional placement, allotting approximately 159.1 million equity shares at ₹220 apiece; the issue opened on December 14 and closed on December 21, 2026. | Capri Global Capital shareholders | S04 | — | OK · values 04 14 159.1 2026 21 ₹220 ₹3,500",
    "layout": "diagonal",
    "medium": "3d",
@@ -265,29 +267,32 @@
     "swipeBg": "#FBFAFD"
    },
    "chromeBy": "engine-pixels",
-   "items": [
-    "Large investors received newly issued shares.",
-    "The lender gets fresh funds."
-   ],
-   "bullets": [
-    "New shares at ₹220 each.",
-    "About 159.1 million shares.",
-    "More shares means a thinner slice."
+   "rows": [
+    {
+     "name": "Money raised",
+     "value": "₹3,500 crore",
+     "note": "Fresh capital"
+    },
+    {
+     "name": "Issue price",
+     "value": "₹220",
+     "note": "Per new share"
+    }
    ]
   },
   {
    "type": "clip",
    "component": "BODY 2",
    "cite": "F10",
-   "who": "IPO watchers",
-   "dek": "For IPO watchers, Acko's proposed share sale includes fresh shares and shares from existing owners.",
+   "who": "retail investors",
+   "dek": "For retail investors, Acko's proposed share sale includes fresh shares and shares from existing owners.",
    "block": "rows",
    "picture": {
     "subject": "Acko Technology & Services draft IPO prospectus",
     "kind": "document",
-    "why": "Shows the filing that outlines the proposed public share sale."
+    "why": "Shows the filing behind the proposed public share sale."
    },
-   "heading": "Acko files papers for its IPO",
+   "heading": "Acko files draft papers for its IPO",
    "fact": "`F10` | Acko Technology & Services filed its DRHP with Sebi for an IPO comprising a fresh issue of Rs 1,250 crore and an offer for sale of up to 1.9 crore shares, as reported on Dec 22, 2026. | Retail investors awaiting the Acko IPO | S09 | — | OK · values 09 1,250 1.9 10 2026 22",
    "layout": "frame-in-frame",
    "medium": "document",
@@ -319,14 +324,14 @@
    "chromeBy": "engine-pixels",
    "rows": [
     {
-     "name": "Fresh issue",
+     "name": "Fresh share issue",
      "value": "Rs 1,250 crore",
-     "note": "Money goes to the company."
+     "note": "Money for Acko"
     },
     {
-     "name": "Existing shares",
+     "name": "Existing share sale",
      "value": "Up to 1.9 crore shares",
-     "note": "Money goes to selling shareholders."
+     "note": "Money for selling shareholders"
     }
    ]
   },
@@ -335,20 +340,20 @@
    "component": "CLOSING",
    "cite": "F11",
    "who": "rupee watchers",
-   "dek": "For rupee watchers, the direction of India's currency reserves remains worth tracking.",
+   "dek": "For rupee watchers, today's question is how the currency responds as trading begins.",
    "block": "para",
    "picture": {
-    "subject": "A currency exchange counter displaying rupee and dollar rates",
-    "kind": "literal",
-    "why": "Shows where changes in currency values become visible."
+    "subject": "An Indian currency trading desk displaying rupee and dollar exchange rates",
+    "kind": "market",
+    "why": "Connects India's reserve position to currency trading."
    },
-   "heading": "India adds to its currency reserves",
+   "heading": "India's reserves matter when the rupee moves",
    "fact": "`F11` | India's FX reserves rose by $3.45 billion to $702.04 billion, according to the RBI discussion reported on Dec 22, 2026; reserves have fallen by more than $80 billion from their record high of $785.7 billion in September. | Retail investors tracking the rupee and macro indicators | S06 | — | OK · values 06 11 2026 22 3.45 702.04 785.7 80",
    "layout": "centered-poster",
    "medium": "engraving",
    "palette": {
     "ground": "#E0F5F2",
-    "accent": "#8E1F7A"
+    "accent": "#0B6B4F"
    },
    "lockedCopy": {
     "heading": "India adds to its currency reserves",
@@ -366,30 +371,30 @@
    "frame": 0,
    "chromeColors": {
     "wm": "#24122E",
-    "brand": "#8E1F7A",
+    "brand": "#0B6B4F",
     "swipe": "#5A4766",
     "wmBg": "#E0F5F2",
     "swipeBg": "#E0F5F2"
    },
    "chromeBy": "engine-pixels",
    "copy": [
-    "The currency buffer can help India manage pressure on the rupee."
+    "India can use foreign exchange reserves to ease pressure on the rupee."
    ]
   },
   {
    "type": "end",
-   "line": "Follow The Rupee Magazine for tomorrow's market cues",
+   "line": "Follow The Rupee Magazine for India's rupee and market moves",
    "cta": "Gold moves in dollars, loans move in rupees",
    "component": "CTA",
    "cite": "F11",
    "who": "rupee watchers",
-   "dek": "Rupee watchers get another morning of market news and what it means for them.",
+   "dek": "For rupee watchers, you'll get the story behind each market move.",
    "picture": {
-    "subject": "A smartphone displaying Indian currency market charts",
-    "kind": "market",
-    "why": "Connects the follow prompt to the next morning's market developments."
+    "subject": "Mumbai's financial district in the early morning",
+    "kind": "place",
+    "why": "Connects the next market update to India's financial centre."
    },
-   "heading": "Follow The Rupee Magazine for tomorrow's market cues",
+   "heading": "Follow The Rupee Magazine for India's rupee and market moves",
    "fact": "`F11` | India's FX reserves rose by $3.45 billion to $702.04 billion, according to the RBI discussion reported on Dec 22, 2026; reserves have fallen by more than $80 billion from their record high of $785.7 billion in September. | Retail investors tracking the rupee and macro indicators | S06 | — | OK · values 06 11 2026 22 3.45 702.04 785.7 80",
    "layout": "stack-bottom",
    "medium": "collage",
@@ -414,37 +419,39 @@
   "HOOK": 1,
   "LOCK-IN": 2,
   "BODY 1": [
+   2,
    3
   ],
-  "REHOOK 1": 4,
+  "REHOOK 1": 3,
   "BODY 2": [
+   4,
    5,
    6
   ],
   "CLOSING": 7,
   "CTA": 8
  },
- "caption": "What connects cheaper gold, a lending company and your morning market watch? India's currency reserves are growing, Capri has raised fresh money, and Acko has filed its IPO papers. Here's the morning briefing.",
+ "caption": "India has added to its foreign exchange reserves, while gold is trading near recent lows. Here's how these stories reach Indian markets, alongside fresh share sales from Capri and Acko.",
  "picks": [
   {
    "key": "F11",
-   "why": "Foreign currency reserves matter for the rupee and companies buying goods from abroad."
+   "why": "India's foreign exchange reserves indicate how much support is available for the rupee."
   },
   {
    "key": "F12",
-   "why": "Weak global gold prices could affect domestic gold prices and gold-backed loans."
+   "why": "Global gold prices matter to Indian gold buyers and gold-backed lenders."
   },
   {
    "key": "F06",
-   "why": "Capri's gold loan exposure connects commodity prices with lending stocks."
+   "why": "Capri's exposure to gold loans makes gold prices relevant to its lending business."
   },
   {
    "key": "F04",
-   "why": "Capri's fundraising changes its available capital and existing shareholders' ownership."
+   "why": "Fresh capital gives Capri room to expand its lending business."
   },
   {
    "key": "F10",
-   "why": "Acko's filing reveals how its proposed IPO could be structured."
+   "why": "Acko's draft IPO filing reveals how its proposed share sale is structured."
   }
  ],
  "plannedBy": "editorial-coordinator",

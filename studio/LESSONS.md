@@ -8,8 +8,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Edition copy — failed in 10 of the last 10 posts
 - **Needs:** studio/SLIDE-GRAMMAR.md
 - **Last seen:** premarket-2026-12-22 — slide 1: missing explanation on render
-- **Cleared before** on premarket-2026-12-22 by changing: `slides[0].dek` → Down 0.1% at $3,614.83 an ounce, near its lowest in nearly three weeks.
 - **Cleared before** on premarket-2026-12-22 by changing: `slides[0].chromeColors.brand` → #10242B; `slides[0].chromeColors.swipe` → #10242B; `slides[0].chromeColors.swipeBg` → #BDEBF2; `slides[0].chromeColors.wm` → #10242B
+- **Cleared before** on premarket-2026-12-22 by changing: `caption` → India has added to its foreign exchange reserves, while gold is trading near rec; `picks[0].why` → India's foreign exchange reserves indicate how much support is available for the; `picks[1].why` → Global gold prices matter to Indian gold buyers and gold-backed lenders.; `picks[2].why` → Capri's exposure to gold loans makes gold prices relevant to its lending busines
 
 ## Type ladder — failed in 9 of the last 10 posts
 - **Last seen:** premarket-2026-12-22 — 80px 'Gold slips'; 80px 'abroad,'; 80px 'rupee matters'; 80px 'at home'  → only 28 / 44 / 96 px and ONE hero size ≥ 118 on the cover (the carousel audit fails slide 1 otherwise)
@@ -29,7 +29,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Follow accent — failed in 9 of the last 10 posts
 - **Needs:** "Follow The Rupee Magazine" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27)
-- **Last seen:** premarket-2026-12-22 — slide 3: the follow line sits at y 864 — put it in the footer (bottom quarter of the slide); slide 3: "Follow The Rupee Magazine" is in the body colour (ink (42, 37, 52) vs body (55, 31, 58), ΔE 12 < 25) — set it in the post's contrasting a
+- **Last seen:** premarket-2026-12-22 — slide 3: "Follow The Rupee Magazine" is in the body colour (ink (142, 31, 122) vs body (90, 31, 102), ΔE 20 < 25) — set it in the post's contrasting accent
 - **Cleared before** on postmarket-2026-12-18 by changing: `slides[3].chromeColors.brand` → #0F6E5C; `slides[3].chromeColors.swipeBg` → #E2F2EE; `slides[3].chromeColors.wmBg` → #E2F2EE; `slides[4].chromeColors.brand` → #0F6E5C
 - **Cleared before** on midday-2026-12-19 by changing: `slides[0].chromeColors.swipe` → #EEF0F1; `slides[2].follow3` → Follow The Rupee Magazine for how index changes move real stocks.
 
@@ -60,14 +60,14 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Colour plan followed — failed in 8 of the last 10 posts
 - **Needs:** build exactly the colorist's color.json slides plan; a change goes back to the colorist (approve), never straight into the slide
 - **Last seen:** premarket-2026-12-22 — slide 2 accent #B3261E ≠ plan #0B6B4F; slide 7 accent #8E1F7A ≠ plan #0B6B4F
-- **Cleared before** on evening-2026-12-19 by changing: `slides[0].palette.accent` → #9E2F22; `slides[0].palette.ground` → #DDE7E9; `slides[1].textOn`; `slides[2].textOn`
 - **Cleared before** on premarket-2026-12-21 by changing: `slides[1].dek` → For Nifty investors, technology shares outpaced the broad index.; `slides[1].palette.ground` → #EAF0F2; `slides[1].palette.type` → #0E2433; `slides[2].follow3[0]` → Follow The Rupee Magazine for the next US close and the open it sets.
+- **Cleared before** on premarket-2026-12-22 by changing: `slides[1].chromeColors.brand` → #0B6B4F; `slides[1].palette.accent` → #0B6B4F; `slides[3].copy[0]` → Loans backed by gold account for approximately 46–48% of Capri's total loan book; `slides[6].chromeColors.brand` → #0B6B4F
 
 ## Headline + dek — failed in 8 of the last 10 posts
 - **Needs:** every headline followed by its dek: 1–2 sentences, ≤ 26 words, ≤ 16 a sentence, a child could repeat it (§2)
 - **Last seen:** premarket-2026-12-22 — slide 1: the dek “For rupee watchers, India's currency buf” is not on the slide
-- **Cleared before** on premarket-2026-12-22 by changing: `slides[0].dek` → Down 0.1% at $3,614.83 an ounce, near its lowest in nearly three weeks.
 - **Cleared before** on premarket-2026-12-22 by changing: `slides[0].chromeColors.brand` → #10242B; `slides[0].chromeColors.swipe` → #10242B; `slides[0].chromeColors.swipeBg` → #BDEBF2; `slides[0].chromeColors.wm` → #10242B
+- **Cleared before** on premarket-2026-12-22 by changing: `caption` → India has added to its foreign exchange reserves, while gold is trading near rec; `picks[0].why` → India's foreign exchange reserves indicate how much support is available for the; `picks[1].why` → Global gold prices matter to Indian gold buyers and gold-backed lenders.; `picks[2].why` → Capri's exposure to gold loans makes gold prices relevant to its lending busines
 
 ## Script rulebook — failed in 7 of the last 10 posts
 - **Needs:** studio/SCRIPT-RULEBOOK.md structure
@@ -89,8 +89,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Body block — failed in 6 of the last 10 posts
 - **Needs:** each body slide declares one block (rows · numbered · bullets · para) with its items; data slides with ≥ 2 figures use rows (§3)
 - **Last seen:** premarket-2026-12-22 — slide 4: bullets with 2 items (3–5)
-- **Cleared before** on midday-2026-12-19 by changing: `slides[0].chromeColors.swipe` → #111214; `slides[2].bullets[2]` → **Since listing:** the stock is down, and an index fund must still buy it.; `slides[5].copy[1]` → The 35% is the fall from the 52-week high of ₹537 to Friday's close.
 - **Cleared before** on midday-2026-12-21 by changing: `slides[1].seedreamAssets[0]` → studio/carousels/midday-2026-12-21/assets/seedream/slide-2.png; `slides[1].seedreamModel` → dola-seedream-5-5-261028; `slides[1].seedreamReceipt` → studio/carousels/midday-2026-12-21/assets/seedream/slide-2.seedream.json; `slides[1].seedreamRef` → studio/posters/midday-2026-12-21-cover/poster.png
+- **Cleared before** on premarket-2026-12-22 by changing: `caption` → India has added to its foreign exchange reserves, while gold is trading near rec; `picks[0].why` → India's foreign exchange reserves indicate how much support is available for the; `picks[1].why` → Global gold prices matter to Indian gold buyers and gold-backed lenders.; `picks[2].why` → Capri's exposure to gold loans makes gold prices relevant to its lending busines
 
 ## Words per slide — failed in 5 of the last 10 posts
 - **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
@@ -106,9 +106,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Writing — failed in 5 of the last 10 posts
 - **Needs:** every headline holds a name or a number (no mood metaphors), a figure lives on one slide, 'this/that' points at a named thing, a term is explained by what it did here, never as an '<X> is the …' sentence (editor 2026-12-16, studio/COPY-LESSONS.md, E-105)
-- **Last seen:** premarket-2026-12-22 — named, one home, no gloss · slide 1: the headline names nothing a reader can check — say who did what, with the name or the number (‘Gold slips abroad, rupee matters at home’)
-- **Cleared before** on postmarket-2026-12-18 by changing: `slides[2].dek` → If you hold IT stocks: the sector ended a six-day slide and lifted the Nifty 50.; `slides[2].heading` → Nifty IT stocks rose for the first time in seven sessions; `slides[4].dek` → Investors who bought at the ₹127 IPO price saw ₹178.07 at day one's close.
+- **Last seen:** premarket-2026-12-22 — named, one home, no gloss · slide 4: ‘Gold loans are loans where customers pledge gold as sec’ is a standalone definition — explain gold loan by what it did in this story, or write the plain words instead
 - **Cleared before** on premarket-2026-12-22 by changing: `caption` → What connects cheaper gold, a lending company and your morning market watch? Ind; `picks[0].key` → F11; `picks[0].why` → Foreign currency reserves matter for the rupee and companies buying goods from a; `picks[1].key` → F12
+- **Cleared before** on premarket-2026-12-22 by changing: `slides[3].copy[0]` → Gold loans account for approximately 46–48% of Capri's total loan book.
 
 ## Say what happened — failed in 5 of the last 10 posts
 - **Needs:** headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
@@ -141,8 +141,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Plain English — failed in 4 of the last 10 posts
 - **Needs:** explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 - **Last seen:** premarket-2026-12-22 — slide 2: % of what? 'Gift Nifty was at 25,494.00, +0.02% vs p'
-- **Cleared before** on premarket-2026-12-18 by changing: `slides[2].copy[1]` → Follow The Rupee Magazine for the morning read before the bell.; `slides[7].fact`
 - **Cleared before** on midday-2026-12-19 by changing: `slides[0].chromeColors.swipe` → #111214; `slides[2].bullets[2]` → **Since listing:** the stock is down, and an index fund must still buy it.; `slides[5].copy[1]` → The 35% is the fall from the 52-week high of ₹537 to Friday's close.
+- **Cleared before** on premarket-2026-12-22 by changing: `caption` → India has added to its foreign exchange reserves, while gold is trading near rec; `picks[0].why` → India's foreign exchange reserves indicate how much support is available for the; `picks[1].why` → Global gold prices matter to Indian gold buyers and gold-backed lenders.; `picks[2].why` → Capri's exposure to gold loans makes gold prices relevant to its lending busines
 
 ## Poster cover — failed in 4 of the last 10 posts
 - **Needs:** python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
