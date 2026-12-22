@@ -39,6 +39,39 @@ options or building any slide. Sol generates every new artwork with Seedream and
 """
 
 
+
+def codex_login(env):
+    """the newest Codex login this job holds, for the Sol coordinator call (its refresh token is dropped by the caller).
+    2026-12-22 test build: the role server starts before the planner, so CODEX_HOME was unset and every Sol plan call fell to
+    Sonnet. Order: CODEX_HOME, the planner's live home (engine/codex_run.sh writes its path), a login refreshed earlier in the
+    job, the CODEX_AUTH_JSON secret."""
+    tmp = Path(env.get("RUNNER_TEMP") or os.environ.get("RUNNER_TEMP") or "/tmp")
+    cands = []
+    if env.get("CODEX_HOME"):
+        cands.append(Path(env["CODEX_HOME"]) / "auth.json")
+    try:
+        cands.append(Path((tmp / "codex-live-home").read_text().strip()) / "auth.json")
+    except OSError:
+        pass
+    cands.append(tmp / "codex-auth-out.json")
+    texts = []
+    for p in cands:
+        try:
+            texts.append(p.read_text())
+        except OSError:
+            pass
+    secret = env.get("CODEX_AUTH_JSON") or os.environ.get("CODEX_AUTH_JSON")
+    if secret:
+        texts.append(secret)
+    for t in texts:
+        try:
+            auth = json.loads(t)
+        except ValueError:
+            continue
+        if isinstance(auth, dict) and (auth.get("tokens") or {}).get("access_token"):
+            return auth
+    return None
+
 class RoleFailure(Exception):
     def __init__(self, message, retry_at=None, provider=None):
         super().__init__(message)
@@ -305,12 +338,8 @@ class RoleServer(socketserver.UnixStreamServer):
             # planner's own Codex turn is live on the same CODEX_HOME (its session files, state database and token refresh). The
             # call gets its own home with the planner's current access token and NO refresh token, so it can never rotate the login.
             home = Path(work) / "codex-home"
-            live = Path(self.env.get("CODEX_HOME") or "") / "auth.json"
-            try:
-                auth = json.loads(live.read_text())
-                if not (auth.get("tokens") or {}).get("access_token"):
-                    raise ValueError
-            except (OSError, ValueError, AttributeError):
+            auth = codex_login(self.env)
+            if not auth:
                 return {"error": f"Sol coordinator call has no Codex login to use (CODEX_HOME {'set' if self.env.get('CODEX_HOME') else 'unset'})."}
             auth["tokens"]["refresh_token"] = ""
             home.mkdir(mode=0o700)

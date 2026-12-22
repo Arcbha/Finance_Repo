@@ -1,6 +1,6 @@
 # Notes · premarket-2026-12-22
 
-## Facts (one-call fact pack, engine/fact_pack.py: a figure printed in a fetched article, attributed to that article; held and dropped rows are left out)
+## Facts (one-call fact pack, engine/fact_pack.py: a figure printed in a fetched article, attributed to that article; only usable rows are listed)
 
 | key | fact (as it goes on screen) | who | source 1 | source 2 | status |
 |---|---|---|---|---|---|

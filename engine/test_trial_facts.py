@@ -69,3 +69,26 @@ def test_check_single_source_rule():
 def test_trial_facts_cap_is_ten():
     import flash_contain
     assert flash_contain.DEFAULTS["kind_limits"]["facts"] == 10
+
+
+def test_notes_table_is_citable_by_the_coordinator(tmp_path, monkeypatch):
+    """22 Dec test build: the header said 'dropped', so editorial_coordinator.fact_index skipped the whole section"""
+    import editorial_coordinator
+    monkeypatch.setattr(trial_facts, "ROOT", tmp_path)
+    rows = [{"id": "F04", "text": "Capri raised ₹3,500 crore", "status": "OK", "verified_in": ["S04"]},
+            {"id": "F07", "text": "Kross rose 19%", "status": "OK", "verified_in": ["S05"]}]
+    for article in (True, False):
+        idx = editorial_coordinator.fact_index(trial_facts.notes_table("p", rows, article))
+        assert {"F04", "F07"} <= set(idx), (article, idx)
+
+
+def test_codex_login_falls_back_to_the_planner_home_and_secret(tmp_path):
+    import json
+    import studio_role
+    home = tmp_path / "h"; home.mkdir()
+    (home / "auth.json").write_text(json.dumps({"tokens": {"access_token": "live"}}))
+    (tmp_path / "codex-live-home").write_text(str(home))
+    assert studio_role.codex_login({"RUNNER_TEMP": str(tmp_path)})["tokens"]["access_token"] == "live"
+    (tmp_path / "codex-live-home").unlink()
+    got = studio_role.codex_login({"RUNNER_TEMP": str(tmp_path), "CODEX_AUTH_JSON": json.dumps({"tokens": {"access_token": "s"}})})
+    assert got["tokens"]["access_token"] == "s"

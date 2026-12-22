@@ -60,7 +60,7 @@ def notes_table(slug, ok, article):
     lines = [f"# Notes · {slug}", "",
              "## Facts (one-call fact pack, engine/fact_pack.py: " +
              ("a figure printed in a fetched article, attributed to that article" if article else "two sources per figure") +
-             "; held and dropped rows are left out)", "",
+             "; only usable rows are listed)", "",   # never "dropped"/"single source" here: those words make the section uncitable
              "| key | fact (as it goes on screen) | who | source 1 | source 2 | status |", "|---|---|---|---|---|---|"]
     used = set()
     for r in ok:

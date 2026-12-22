@@ -9,11 +9,13 @@ model=$(python3 -c 'import json;print(json.load(open("studio/model-routing.json"
 home=$(mktemp -d "${RUNNER_TEMP:-/tmp}/rm-codex.XXXXXX")
 work=
 source engine/codex_auth.sh
-trap 'codex_auth_keep "$home"; rm -rf -- "$home"; if [ -n "$work" ]; then rm -rf -- "$work"; fi' EXIT
+trap 'codex_auth_keep "$home"; rm -f -- "${RUNNER_TEMP:-/tmp}/codex-live-home"; rm -rf -- "$home"; if [ -n "$work" ]; then rm -rf -- "$work"; fi' EXIT
 umask 077
 codex_auth_write "$home"            # a login refreshed earlier in this job, else the secret (engine/codex_auth.sh)
 printf '%s\n' 'cli_auth_credentials_store = "file"' > "$home/config.toml"
 export CODEX_HOME="$home"
+# 2026-12-22: the role server (started before the planner) finds the live login here for the Sol coordinator call
+printf '%s\n' "$home" > "${RUNNER_TEMP:-/tmp}/codex-live-home"
 unset CODEX_AUTH_JSON OAUTH_SECRET KEY_SECRET CLAUDE_TOKEN_A CLAUDE_TOKEN_B
 command -v codex >/dev/null || npm install --global @openai/codex >/dev/null
 if [ "${RUNNER_ENVIRONMENT:-}" = github-hosted ]; then      # the hosted runner can block the user namespaces Codex's sandbox needs
