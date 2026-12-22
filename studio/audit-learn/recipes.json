@@ -11030,5 +11030,75 @@
     }
    ]
   }
+ ],
+ "Cover motion reviewed": [
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T20:40:32Z",
+   "changed": 277,
+   "changes": [
+    {
+     "path": "caption",
+     "from": "India has added to its foreign exchange reserves, while gold is trading near rec",
+     "to": "The chip selloff has reached Asia, and rising oil prices bring another set of wo"
+    },
+    {
+     "path": "picks[0].key",
+     "from": "F11",
+     "to": "F06"
+    },
+    {
+     "path": "picks[0].why",
+     "from": "India's foreign exchange reserves indicate how much support is available for the",
+     "to": "Shows how chip export restrictions are affecting global technology stocks."
+    },
+    {
+     "path": "picks[1].key",
+     "from": "F12",
+     "to": "F08"
+    },
+    {
+     "path": "picks[1].why",
+     "from": "Global gold prices matter to Indian gold buyers and gold-backed lenders.",
+     "to": "Shows the semiconductor selloff spreading into Asian markets."
+    },
+    {
+     "path": "picks[2].key",
+     "from": "F06",
+     "to": "F11"
+    },
+    {
+     "path": "picks[2].why",
+     "from": "Capri's exposure to gold loans makes gold prices relevant to its lending busines",
+     "to": "Rising crude prices could increase India's import costs."
+    },
+    {
+     "path": "picks[3].key",
+     "from": "F04",
+     "to": "F12"
+    },
+    {
+     "path": "picks[3].why",
+     "from": "Fresh capital gives Capri room to expand its lending business.",
+     "to": "Proposed tariffs could affect Indian exporters' competitiveness."
+    },
+    {
+     "path": "picks[4].key",
+     "from": "F10",
+     "to": "F04"
+    },
+    {
+     "path": "picks[4].why",
+     "from": "Acko's draft IPO filing reveals how its proposed share sale is structured.",
+     "to": "Highlights Vedanta Aluminium's share price reaction on buyback announcement day."
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#24122E",
+     "to": "#24123F"
+    }
+   ]
+  }
  ]
 }
