@@ -64,11 +64,22 @@ def session_for(kind: str, now: datetime, hol: set[str] | None = None) -> date:
 
 
 def fetch_closes(day: date, names=NEED) -> dict:
+    """one read per index; a failed read raises with its reason (the 22 Dec report showed only 'missing', no cause)"""
     import second_source
     when = datetime.combine(day, time(15, 30), IST)
-    got = {}
-    for q in second_source.session_quotes(when, set(names)):
-        got[q["name"]] = q
+    got, errors = {}, []
+    for name in names:
+        try:
+            q = second_source.closes(name, second_source.INDICES[name], when)
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"{name}: {type(exc).__name__} {str(exc)[:120]}")
+            continue
+        if q:
+            got[name] = q
+        else:
+            errors.append(f"{name}: no {day:%d %b} row in the chart data")
+    if errors and not got:
+        raise RuntimeError("; ".join(errors))
     return got
 
 

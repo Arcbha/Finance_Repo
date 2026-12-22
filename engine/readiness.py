@@ -141,7 +141,7 @@ def markdown(r: dict) -> str:
     m = r["market"]
     L += ["", "## Market data", f"- session {m.get('session', '—')} · mode {m.get('mode', '—')} · "
           + ("in: " + ", ".join(f"{k} {v['close']} ({v['change']})" for k, v in (m.get("closes") or {}).items())
-             if m.get("ok") else f"missing: {m.get('why')}")]
+             if m.get("ok") else f"missing: {m.get('why')}" + (f" (read failed: {m['error']})" if m.get("error") else ""))]
     L += ["", "## Limits"] + [f"- {k}: {v['providers']} ≤ {v['max_calls']} calls, ≤ {v['max_turns']} turns"
                                for k, v in r["limits"]["calls"].items()]
     tc = r["limits"]["trial_containment"]
