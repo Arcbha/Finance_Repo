@@ -1,0 +1,40 @@
+{
+ "at": "2026-12-22T20:40:35+00:00",
+ "req": "build-20261223-020351-premarket-2026-12-22",
+ "attempt": "51163210743.1",
+ "asked": false,
+ "stages": {
+  "render": {
+   "status": "done",
+   "fixed": [],
+   "left": [
+    {
+     "owner": "art or engine",
+     "slide": null,
+     "what": "Business face · Vedanta: leaderFace {person, slide, photo (file in the post's assets/), source URL} — or a list / {people: [...]} for several faces — missing",
+     "drop": []
+    },
+    {
+     "owner": "art or engine",
+     "slide": null,
+     "what": "Sameness review · no sameness.md (freshness agent: review <slug>); measured close to evening-2026-12-11 (top-3 0.754) but the review names nothing they share — look again at slide 03 vs evening-2026-12-11 06",
+     "drop": []
+    }
+   ],
+   "asked": false,
+   "retry": false,
+   "seen": {
+    "01.mp4": "3cddf82fb0ccf187905a6e36a10666c2faf3a92c2c440a3e8868fab02b12f031",
+    "02.png": "3705686386c6b94996c2852e848dea0dd57c342bc2dff718145aaa3ec5ccc210",
+    "03.png": "40c855e3932b25692df07748f649ba5282b2fd320a9b44709c84873b193223e5",
+    "04.png": "7bef2e4cdf0eb5dd19923687659e02866f821ebea790c014d93f3a7ba9564e94",
+    "05.png": "00db26d5160d5db5e79a3471b26f16636fd3eab7987be9a86712d04cd9d4821f",
+    "06.png": "621c952ec6e394d7c466f1eaa3cea4df575a8f31a697c3201cac3da6219082ca",
+    "07.png": "f9f6295cdbed4b787d690e117368be55dc92a43a7b57739f3b2610c5e21def15",
+    "08.png": "7c3bd69d4d8391b5e872dbf928b1358ac5500849db82accbaa2b45b313ab7a13"
+   },
+   "pictures": []
+  }
+ },
+ "bought": []
+}
