@@ -1221,39 +1221,6 @@
  ],
  "Jargon explained": [
   {
-   "post": "evening-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T07:54:50Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "slides[0].clip.from",
-     "from": null,
-     "to": "0"
-    },
-    {
-     "path": "slides[0].clip.src",
-     "from": null,
-     "to": "studio/posters/evening-2026-12-11-cover/loop.mp4"
-    },
-    {
-     "path": "slides[0].clip.to",
-     "from": null,
-     "to": "4"
-    },
-    {
-     "path": "slides[0].swipe",
-     "from": null,
-     "to": "False"
-    },
-    {
-     "path": "slides[4].copy[0]",
-     "from": "RBI repo rate 6.00% after a 50 basis point hike",
-     "to": "RBI repo rate (what it charges banks) 6.00% after a 50 basis point hike"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-11",
    "kind": "carousel",
    "at": "2026-12-13T09:34:06Z",
@@ -1502,6 +1469,74 @@
      "path": "slides[2].copy[0]",
      "from": "\"...not only continuing the policy tightening initiated in the last policy meeti",
      "to": "\"...for a sharper tightening,\" Governor Sanjay Malhotra wrote, urging the commit"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T12:20:18Z",
+   "changed": 106,
+   "changes": [
+    {
+     "path": "slides[1].art",
+     "from": null,
+     "to": "A single gold bar resting on two paper currency notes, one crisp and flat, one g"
+    },
+    {
+     "path": "slides[1].blockFixed",
+     "from": null,
+     "to": "True"
+    },
+    {
+     "path": "slides[1].builtBy",
+     "from": null,
+     "to": "slide_build"
+    },
+    {
+     "path": "slides[1].chromeBy",
+     "from": "engine-ground",
+     "to": "engine-pixels"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "A weaker rupee can make the same dollar price cost more in India.",
+     "to": "Dollar price sets gold's base; rupee adds the rest."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": null,
+     "to": "A weaker rupee means pricier gold here."
+    },
+    {
+     "path": "slides[1].frame",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[1].kicker",
+     "from": null,
+     "to": "Gold and dollars"
+    },
+    {
+     "path": "slides[1].layout",
+     "from": "annotated-object",
+     "to": "split-vertical"
+    },
+    {
+     "path": "slides[1].lockedCopy.dek",
+     "from": null,
+     "to": "Gold buyers in India pay in rupees for a metal priced globally in dollars."
+    },
+    {
+     "path": "slides[1].lockedCopy.heading",
+     "from": null,
+     "to": "Indian gold buyers face dollar-linked prices"
+    },
+    {
+     "path": "slides[1].motif",
+     "from": null,
+     "to": "Gold bar on two currency notes"
     }
    ]
   }
@@ -2329,62 +2364,6 @@
  ],
  "Words per slide": [
   {
-   "post": "postmarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T12:40:56Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[2].fact",
-     "from": "November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t",
-     "to": "November CPI inflation was 6.17%, above the RBI's 6% upper tolerance and the 13t"
-    },
-    {
-     "path": "slides[7].follow",
-     "from": "Follow The Rupee Magazine for the rupee and the RBI's next move on prices.",
-     "to": "Follow The Rupee Magazine for the rupee and the next inflation print."
-    },
-    {
-     "path": "slides[7].line",
-     "from": "Follow The Rupee Magazine for the rupee and the RBI's next move on prices.",
-     "to": "Follow The Rupee Magazine for the rupee and the next inflation print."
-    }
-   ]
-  },
-  {
-   "post": "postmarket-2026-12-18",
-   "kind": "carousel",
-   "at": "2026-12-18T23:45:58Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "slides[1].dek",
-     "from": "If you hold Indian stocks, Friday's gain left the week lower and the fear gauge ",
-     "to": "For Indian stock investors, Friday's gains still left the week lower and the fea"
-    },
-    {
-     "path": "slides[1].heading",
-     "from": "Nifty rose 0.27% Friday, yet lost 0.75% on the week",
-     "to": "Nifty 50 rose 0.27% Friday, yet lost 0.75% on the week"
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "If you hold IT stocks: Nifty IT gained 1.35%, its first rise in seven sessions.",
-     "to": "If you hold IT stocks, this matters: the Nifty IT index ended a six-day slide an"
-    },
-    {
-     "path": "slides[3].dek",
-     "from": "If you follow sectors, Nifty PSU Bank rose 3.13% while Nifty Realty fell 1.83%.",
-     "to": "Nifty PSU Bank rose 3.13% and Nifty Realty fell 1.83%. Nifty Pharma gained 1.48%"
-    },
-    {
-     "path": "slides[7].line",
-     "from": "Follow The Rupee Magazine for the week Nifty lost and PSU banks won.",
-     "to": "Follow The Rupee Magazine for next week's market cards."
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-18",
    "kind": "carousel",
    "at": "2026-12-19T00:53:55Z",
@@ -2480,6 +2459,32 @@
      "path": "slides[3].text",
      "from": "Eastern and Western goods-only lines meet here, so goods from both regions reach",
      "to": "Two freight rail corridors meet at the hub."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T12:22:04Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[2].line",
+     "from": "Follow The Rupee Magazine to understand how global gold prices reach Indian mark",
+     "to": "Follow The Rupee Magazine for how global gold prices reach India."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T12:24:45Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[2].line",
+     "from": "Follow The Rupee Magazine to understand how global gold prices reach Indian mark",
+     "to": "Follow The Rupee Magazine for more on gold prices."
     }
    ]
   }
@@ -5617,74 +5622,6 @@
  ],
  "Audit read every slide": [
   {
-   "post": "premarket-2026-12-11",
-   "kind": "carousel",
-   "at": "2026-12-13T09:31:50Z",
-   "changed": 73,
-   "changes": [
-    {
-     "path": "slides[1].component",
-     "from": "lock",
-     "to": "data"
-    },
-    {
-     "path": "slides[1].copy[5]",
-     "from": "GIFT Nifty points lower.",
-     "to": "GIFT Nifty, the pre-open signal for Nifty, points lower."
-    },
-    {
-     "path": "slides[1].layout",
-     "from": "split-vertical",
-     "to": "centered-poster"
-    },
-    {
-     "path": "slides[1].medium",
-     "from": "photograph of matte-black stone slabs frozen into an ice sheet",
-     "to": "photo"
-    },
-    {
-     "path": "slides[1].palette.accent",
-     "from": "#E23A2E",
-     "to": "#B3261E"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": "#FAF6C8",
-     "to": "#E3F0F5"
-    },
-    {
-     "path": "slides[1].slot",
-     "from": "lock-in",
-     "to": "data"
-    },
-    {
-     "path": "slides[2].copy[2]",
-     "from": "Gold about −4%, near $3,683 an ounce.",
-     "to": "Gold fell about 4%, to near $3,683 an ounce."
-    },
-    {
-     "path": "slides[2].copy[3]",
-     "from": "Dollar index +0.9%.",
-     "to": "The dollar index rose 0.9% on the day."
-    },
-    {
-     "path": "slides[2].medium",
-     "from": "photograph: a figure in a visor, in profile, head bowed over a small gold bar",
-     "to": "photo"
-    },
-    {
-     "path": "slides[2].palette.accent",
-     "from": "#E23A2E",
-     "to": "#155E87"
-    },
-    {
-     "path": "slides[2].palette.ground",
-     "from": "#F3EC7A",
-     "to": "#FAF6C8"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-16",
    "kind": "carousel",
    "at": "2026-12-16T13:40:00Z",
@@ -5928,6 +5865,74 @@
      "path": "slides[2].followCarrier",
      "from": "the date-book page where the expiry clause is underlined",
      "to": "the expiry clause stamped on the certificate's back, pointing to the Follow butt"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T12:20:18Z",
+   "changed": 106,
+   "changes": [
+    {
+     "path": "slides[1].art",
+     "from": null,
+     "to": "A single gold bar resting on two paper currency notes, one crisp and flat, one g"
+    },
+    {
+     "path": "slides[1].blockFixed",
+     "from": null,
+     "to": "True"
+    },
+    {
+     "path": "slides[1].builtBy",
+     "from": null,
+     "to": "slide_build"
+    },
+    {
+     "path": "slides[1].chromeBy",
+     "from": "engine-ground",
+     "to": "engine-pixels"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "A weaker rupee can make the same dollar price cost more in India.",
+     "to": "Dollar price sets gold's base; rupee adds the rest."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": null,
+     "to": "A weaker rupee means pricier gold here."
+    },
+    {
+     "path": "slides[1].frame",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[1].kicker",
+     "from": null,
+     "to": "Gold and dollars"
+    },
+    {
+     "path": "slides[1].layout",
+     "from": "annotated-object",
+     "to": "split-vertical"
+    },
+    {
+     "path": "slides[1].lockedCopy.dek",
+     "from": null,
+     "to": "Gold buyers in India pay in rupees for a metal priced globally in dollars."
+    },
+    {
+     "path": "slides[1].lockedCopy.heading",
+     "from": null,
+     "to": "Indian gold buyers face dollar-linked prices"
+    },
+    {
+     "path": "slides[1].motif",
+     "from": null,
+     "to": "Gold bar on two currency notes"
     }
    ]
   }
@@ -6723,74 +6728,6 @@
  ],
  "Follow visible": [
   {
-   "post": "midday-2026-12-18",
-   "kind": "carousel",
-   "at": "2026-12-18T21:16:08Z",
-   "changed": 28,
-   "changes": [
-    {
-     "path": "slides[1].palette.accent",
-     "from": null,
-     "to": "#B83A0E"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": null,
-     "to": "#F2F1EC"
-    },
-    {
-     "path": "slides[2].chromeColors.brand",
-     "from": "#B83A0E",
-     "to": "#1A3FB0"
-    },
-    {
-     "path": "slides[2].chromeColors.swipeBg",
-     "from": "#F2F1EC",
-     "to": "#DCE6FA"
-    },
-    {
-     "path": "slides[2].chromeColors.wmBg",
-     "from": "#F2F1EC",
-     "to": "#DCE6FA"
-    },
-    {
-     "path": "slides[2].follow3",
-     "from": null,
-     "to": "Follow The Rupee Magazine — what RBI set as a limit, and the date it runs out."
-    },
-    {
-     "path": "slides[2].palette.accent",
-     "from": null,
-     "to": "#1A3FB0"
-    },
-    {
-     "path": "slides[2].palette.ground",
-     "from": null,
-     "to": "#DCE6FA"
-    },
-    {
-     "path": "slides[2].textOn",
-     "from": null,
-     "to": "plate"
-    },
-    {
-     "path": "slides[3].chromeColors.swipeBg",
-     "from": "#F2F1EC",
-     "to": "#FBE3D2"
-    },
-    {
-     "path": "slides[3].chromeColors.wmBg",
-     "from": "#F2F1EC",
-     "to": "#FBE3D2"
-    },
-    {
-     "path": "slides[3].palette.accent",
-     "from": null,
-     "to": "#B83A0E"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-18",
    "kind": "carousel",
    "at": "2026-12-19T00:50:58Z",
@@ -6942,6 +6879,74 @@
      "path": "slides[4].picture.why",
      "from": "Brent climbs and fuel buyers carry the cost",
      "to": "Brent climbs and fuel carriers shoulder the higher cost"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T12:20:18Z",
+   "changed": 106,
+   "changes": [
+    {
+     "path": "slides[1].art",
+     "from": null,
+     "to": "A single gold bar resting on two paper currency notes, one crisp and flat, one g"
+    },
+    {
+     "path": "slides[1].blockFixed",
+     "from": null,
+     "to": "True"
+    },
+    {
+     "path": "slides[1].builtBy",
+     "from": null,
+     "to": "slide_build"
+    },
+    {
+     "path": "slides[1].chromeBy",
+     "from": "engine-ground",
+     "to": "engine-pixels"
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "A weaker rupee can make the same dollar price cost more in India.",
+     "to": "Dollar price sets gold's base; rupee adds the rest."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": null,
+     "to": "A weaker rupee means pricier gold here."
+    },
+    {
+     "path": "slides[1].frame",
+     "from": null,
+     "to": "0"
+    },
+    {
+     "path": "slides[1].kicker",
+     "from": null,
+     "to": "Gold and dollars"
+    },
+    {
+     "path": "slides[1].layout",
+     "from": "annotated-object",
+     "to": "split-vertical"
+    },
+    {
+     "path": "slides[1].lockedCopy.dek",
+     "from": null,
+     "to": "Gold buyers in India pay in rupees for a metal priced globally in dollars."
+    },
+    {
+     "path": "slides[1].lockedCopy.heading",
+     "from": null,
+     "to": "Indian gold buyers face dollar-linked prices"
+    },
+    {
+     "path": "slides[1].motif",
+     "from": null,
+     "to": "Gold bar on two currency notes"
     }
    ]
   }

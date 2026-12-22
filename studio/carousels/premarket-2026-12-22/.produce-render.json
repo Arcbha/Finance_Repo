@@ -1,0 +1,20 @@
+{
+  "step": "render",
+  "status": "failed",
+  "problems": [
+    "✗ preflight (financial): slide 6: numbers outside fact ['3,500'] — fix the copy or the facts; nothing was rendered"
+  ],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 0.1,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "8c0f78827ff56c51a024cb39b065e95f3b58e989bce50fce14bc5ee61814eacf"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/audit.txt": "837ba013f53762335270fcad914e7ad20c0b9f521c4f7a0b8d5e7c4e4de3cb99"
+  }
+}

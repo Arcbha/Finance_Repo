@@ -1,0 +1,16 @@
+{
+  "step": "readiness",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 0.4,
+      "rc": 0
+    }
+  ],
+  "inputs": {},
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/readiness/premarket-2026-12-22.json": "8f993bce5fdd1de97505788d19876f1c59ad6a206464bcfceb0cc13f9b3008a2"
+  }
+}

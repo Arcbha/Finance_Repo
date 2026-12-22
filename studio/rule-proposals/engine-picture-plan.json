@@ -2,7 +2,7 @@
  "id": "engine-picture-plan",
  "kind": "engine",
  "gate": "Picture plan",
- "why": "'Picture plan' kept failing after 3+ fix rounds on 2 posts (evening-2026-12-18, premarket-2026-12-22): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 2: `picture` {subject, kind (document|leader|literal|market|metaphor|place|product), why} missing; slide 3: `picture` {subject, kind (document|leader|lite",
+ "why": "'Picture plan' kept failing after 3+ fix rounds on 2 posts (evening-2026-12-18, premarket-2026-12-22): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 3: `picture` {subject, kind (document|leader|literal|market|metaphor|place|product), why} missing; slide 5: a metaphor picture on a body slide — body slid",
  "posts": [
   "evening-2026-12-18",
   "premarket-2026-12-22"
@@ -10,5 +10,5 @@
  "status": "pending",
  "created": "2026-12-21T02:13:55Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-22T12:07:34Z"
+ "updated": "2026-12-22T12:26:18Z"
 }

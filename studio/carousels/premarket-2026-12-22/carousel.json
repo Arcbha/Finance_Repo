@@ -60,29 +60,44 @@
    }
   },
   {
-   "type": "statement",
-   "text": "",
+   "type": "clip",
    "component": "LOCK-IN",
    "cite": "F12",
    "who": "Gold buyers in India",
    "dek": "Gold buyers in India pay in rupees for a metal priced globally in dollars.",
    "block": "para",
    "copy": [
-    "A weaker rupee can make the same dollar price cost more in India."
+    "Dollar price sets gold's base; rupee adds the rest.",
+    "A weaker rupee means pricier gold here."
    ],
    "picture": {
-    "subject": "Gold bar beside Indian rupee and US dollar notes",
-    "kind": "object",
-    "why": "Connects international gold pricing with the currency used by Indian buyers."
+    "subject": "A gold bar balanced on a pair of currency notes, one stiff and one curling",
+    "kind": "literal",
+    "why": "Shows gold priced in dollars, converted into rupees, which is what Indian buyers pay",
+    "medium": "clean editorial photograph"
    },
    "heading": "Indian gold buyers face dollar-linked prices",
    "fact": "`F12` | Spot gold was down 0.1% at $3,614.83 per ounce as of 0150 GMT on Tuesday, Dec 22, 2026, trading near its weakest level in nearly three weeks. | Gold investors and retail savers | S01 | — | OK · values -0.1% 0.1% 01 0150 12 2026 22 3,614.83 −0.1%",
-   "layout": "annotated-object",
+   "layout": "split-vertical",
    "medium": "photo",
    "palette": {
     "ground": "#FCFAFD",
     "accent": "#A3163F"
    },
+   "lockedCopy": {
+    "heading": "Indian gold buyers face dollar-linked prices",
+    "dek": "Gold buyers in India pay in rupees for a metal priced globally in dollars."
+   },
+   "blockFixed": true,
+   "kicker": "Gold and dollars",
+   "art": "A single gold bar resting on two paper currency notes, one crisp and flat, one gently curling, macro close-up, soft side light from the left, glossy tabletop reflection",
+   "motif": "Gold bar on two currency notes",
+   "builtBy": "slide_build",
+   "seedreamAssets": [
+    "studio/carousels/premarket-2026-12-22/assets/seedream/premarket-2026-12-22-s2.png"
+   ],
+   "src": "studio/carousels/premarket-2026-12-22/build/slide-2.png",
+   "frame": 0,
    "chromeColors": {
     "wm": "#2B1433",
     "brand": "#A3163F",
@@ -90,11 +105,10 @@
     "wmBg": "#FCFAFD",
     "swipeBg": "#FCFAFD"
    },
-   "chromeBy": "engine-ground"
+   "chromeBy": "engine-pixels"
   },
   {
-   "type": "statement",
-   "text": "",
+   "type": "clip",
    "component": "BODY 1",
    "cite": "F11",
    "who": "rupee watchers",
@@ -131,39 +145,63 @@
     "ground": "#E8F4DC",
     "accent": "#0B6148"
    },
+   "lockedCopy": {
+    "heading": "India's foreign currency reserves rise",
+    "dek": "For rupee watchers, India's foreign exchange reserves have risen to $702.04 billion."
+   },
+   "blockFixed": true,
+   "seedreamAssets": [
+    "studio/carousels/premarket-2026-12-22/assets/seedream/premarket-2026-12-22-s3.png"
+   ],
+   "src": "studio/carousels/premarket-2026-12-22/build/slide-3.png",
+   "frame": 0,
    "chromeColors": {
     "wm": "#2B1433",
     "brand": "#0B6148",
-    "swipe": "#2B1433",
+    "swipe": "#5E4766",
     "wmBg": "#E8F4DC",
     "swipeBg": "#E8F4DC"
    },
-   "chromeBy": "engine-ground"
+   "chromeBy": "engine-pixels"
   },
   {
-   "type": "statement",
-   "text": "",
+   "type": "clip",
    "component": "REHOOK 1",
    "cite": "F06",
    "who": "gold loan borrowers",
    "dek": "For gold loan borrowers, jewellery serves as security for the money they borrow.",
    "block": "para",
    "copy": [
-    "Falling gold prices can reduce the value of the jewellery held by lenders."
+    "Pledged jewellery backs much of Capri's loan book."
    ],
    "picture": {
-    "subject": "Gold bangles on a jeweller's weighing scale",
-    "kind": "object",
-    "why": "Illustrates how pledged jewellery has a value linked to gold prices."
+    "subject": "A gold bangle on a jeweller's scale, with a signed paper slip beside it",
+    "kind": "literal",
+    "why": "Shows jewellery being weighed and pledged as security for a loan",
+    "medium": "clean editorial photograph"
    },
    "heading": "Capri lends against gold",
-   "fact": "`F06` | Gold loans accounted for approximately 46–48% of Capri Global Capital's total loan book in December 2026. | Investors in gold-loan NBFCs | S04 | — | OK · values 04 06 2026 46 48%",
+   "fact": "`F06` | Pledged jewellery backs much of Capri Global Capital's loan book (source figures it at about 46-48% in Dec 2026). | Investors in gold-loan NBFCs | S04 | — | qualitative, figure single-sourced",
    "layout": "annotated-object",
    "medium": "photo",
    "palette": {
     "ground": "#E3E8FA",
     "accent": "#E3A92B"
    },
+   "lockedCopy": {
+    "heading": "Capri lends against gold",
+    "dek": "For gold loan borrowers, jewellery serves as security for the money they borrow."
+   },
+   "blockFixed": true,
+   "kicker": "Jewellery as security",
+   "art": "A gold bangle on a small brass weighing scale, a plain paper slip and pen beside it, warm counter light, close crop, no readable writing",
+   "motif": "Gold bar on two currency notes",
+   "builtBy": "slide_build",
+   "seedreamAssets": [
+    "studio/carousels/premarket-2026-12-22/assets/seedream/premarket-2026-12-22-s4.png"
+   ],
+   "src": "studio/carousels/premarket-2026-12-22/build/slide-4.png",
+   "frame": 0,
    "chromeColors": {
     "wm": "#2B1433",
     "brand": "#2B1433",
@@ -171,32 +209,46 @@
     "wmBg": "#E3E8FA",
     "swipeBg": "#E3E8FA"
    },
-   "chromeBy": "engine-ground"
+   "chromeBy": "engine-pixels"
   },
   {
-   "type": "statement",
-   "text": "",
+   "type": "clip",
    "component": "BODY 2",
    "cite": "F06",
    "who": "Capri shareholders",
    "dek": "For Capri shareholders, gold prices matter because of the company's lending business.",
    "block": "para",
    "copy": [
-    "Gold loans account for approximately 46–48% of Capri's total loans."
+    "So gold prices matter to its shareholders. If gold falls, the security backing those loans is worth less."
    ],
    "picture": {
-    "subject": "Gold jewellery stored in a lender's secure locker",
-    "kind": "object",
-    "why": "Represents the assets securing a substantial share of Capri's loans."
+    "subject": "A row of small gold bangles on a scale, one stack sitting lower than the others",
+    "kind": "metaphor",
+    "why": "Shows the pledged gold that backs nearly half of Capri's lending, and how its value can slip",
+    "medium": "clean editorial photograph"
    },
    "heading": "Gold loans account for much of Capri's lending",
    "fact": "`F06` | Gold loans accounted for approximately 46–48% of Capri Global Capital's total loan book in December 2026. | Investors in gold-loan NBFCs | S04 | — | OK · values 04 06 2026 46 48%",
-   "layout": "centered-poster",
+   "layout": "split-horizontal",
    "medium": "3d",
    "palette": {
     "ground": "#FCFAFD",
     "accent": "#E3A92B"
    },
+   "lockedCopy": {
+    "heading": "Gold loans account for much of Capri's lending",
+    "dek": "For Capri shareholders, gold prices matter because of the company's lending business."
+   },
+   "blockFixed": true,
+   "kicker": "Shareholder view",
+   "art": "A row of small gold bangles on a brass scale tray, one stack sitting lower than the rest, soft overhead light, dark wood table, shallow depth of field",
+   "motif": "Gold bar on two currency notes",
+   "builtBy": "slide_build",
+   "seedreamAssets": [
+    "studio/carousels/premarket-2026-12-22/assets/seedream/premarket-2026-12-22-s5.png"
+   ],
+   "src": "studio/carousels/premarket-2026-12-22/build/slide-5.png",
+   "frame": 0,
    "chromeColors": {
     "wm": "#2B1433",
     "brand": "#2B1433",
@@ -204,32 +256,46 @@
     "wmBg": "#FCFAFD",
     "swipeBg": "#FCFAFD"
    },
-   "chromeBy": "engine-ground"
+   "chromeBy": "engine-pixels"
   },
   {
-   "type": "statement",
-   "text": "",
+   "type": "clip",
    "component": "BODY 2",
    "cite": "F04",
    "who": "Capri shareholders",
    "dek": "Capri shareholders now have more company shares in circulation. The share sale closed on Monday.",
    "block": "para",
    "copy": [
-    "Capri raised ₹3,500 crore by selling new shares to large investors."
+    "Capri Global Capital raised fresh equity by selling new shares to institutional buyers. That dilutes existing holders slightly, but brings in cash to lend."
    ],
    "picture": {
-    "subject": "Capri Global Capital share allotment document",
-    "kind": "document",
-    "why": "Represents the completed fundraising through the issue of new shares."
+    "subject": "A stack of new share certificates beside a growing pile of coins",
+    "kind": "metaphor",
+    "why": "Shows new shares being issued and the cash that comes in to lend",
+    "medium": "clean editorial photograph"
    },
    "heading": "Capri Global Capital raises fresh equity",
    "fact": "`F04` | Capri Global Capital raised ₹3,500 crore through a qualified institutional placement, allotting approximately 159.1 million equity shares at ₹220 apiece; the issue opened on December 14 and closed on December 21, 2026. | Capri Global Capital shareholders | S04 | — | OK · values 04 14 159.1 2026 21 ₹220 ₹3,500",
-   "layout": "frame-in-frame",
+   "layout": "cards-grid",
    "medium": "document",
    "palette": {
     "ground": "#E8F4DC",
     "accent": "#0B6148"
    },
+   "lockedCopy": {
+    "heading": "Capri Global Capital raises fresh equity",
+    "dek": "Capri shareholders now have more company shares in circulation. The share sale closed on Monday."
+   },
+   "blockFixed": true,
+   "kicker": "Fresh shares",
+   "art": "A neat stack of blank share certificates beside a growing pile of coins, small brass scale, soft morning light from a window, plain wooden desk",
+   "motif": "Gold bar on two currency notes",
+   "builtBy": "slide_build",
+   "seedreamAssets": [
+    "studio/carousels/premarket-2026-12-22/assets/seedream/premarket-2026-12-22-s6.png"
+   ],
+   "src": "studio/carousels/premarket-2026-12-22/build/slide-6.png",
+   "frame": 0,
    "chromeColors": {
     "wm": "#2B1433",
     "brand": "#0B6148",
@@ -237,34 +303,48 @@
     "wmBg": "#E8F4DC",
     "swipeBg": "#E8F4DC"
    },
-   "chromeBy": "engine-ground"
+   "chromeBy": "engine-pixels"
   },
   {
-   "type": "statement",
-   "text": "",
+   "type": "clip",
    "component": "CLOSING",
    "cite": "F06",
    "who": "gold loan investors",
    "dek": "For gold loan investors, the local gold price matters to the value of pledged jewellery.",
    "block": "para",
    "copy": [
-    "Today's watchpoints are global gold prices and the rupee's value against the dollar."
+    "Watch gold prices and jewellery values."
    ],
    "picture": {
-    "subject": "Gold necklace beside Indian currency notes",
-    "kind": "object",
-    "why": "Connects the value of gold held by lenders with its domestic price."
+    "subject": "A gold bangle on a scale, one side dipping",
+    "kind": "metaphor",
+    "why": "Shows pledged gold losing value when prices fall, the risk for gold loan investors",
+    "medium": "clean editorial photograph"
    },
    "heading": "Capri faces risk if pledged gold loses value",
    "line": "Follow The Rupee Magazine for gold, rupee and lending updates",
    "cta": "Follow The Rupee Magazine",
    "fact": "`F06` | Gold loans accounted for approximately 46–48% of Capri Global Capital's total loan book in December 2026. | Investors in gold-loan NBFCs | S04 | — | OK · values 04 06 2026 46 48%",
-   "layout": "inset-zoom",
+   "layout": "centered-poster",
    "medium": "engraving",
    "palette": {
     "ground": "#E3E8FA",
     "accent": "#A3163F"
    },
+   "lockedCopy": {
+    "heading": "Capri faces risk if pledged gold loses value",
+    "dek": "For gold loan investors, the local gold price matters to the value of pledged jewellery."
+   },
+   "blockFixed": true,
+   "kicker": "What to watch",
+   "art": "A single gold bangle on a brass balance scale, one side dipping, soft low light, dark background, tight framing",
+   "motif": "Gold bar on two currency notes",
+   "builtBy": "slide_build",
+   "seedreamAssets": [
+    "studio/carousels/premarket-2026-12-22/assets/seedream/premarket-2026-12-22-s7.png"
+   ],
+   "src": "studio/carousels/premarket-2026-12-22/build/slide-7.png",
+   "frame": 0,
    "chromeColors": {
     "wm": "#2B1433",
     "brand": "#A3163F",
@@ -272,7 +352,7 @@
     "wmBg": "#E3E8FA",
     "swipeBg": "#E3E8FA"
    },
-   "chromeBy": "engine-ground"
+   "chromeBy": "engine-pixels"
   },
   {
    "type": "end",
@@ -300,7 +380,7 @@
    "chromeColors": {
     "wm": "#2B1433",
     "brand": "#A3163F",
-    "swipe": "#2B1433",
+    "swipe": "#5E4766",
     "wmBg": "#FCFAFD",
     "swipeBg": "#FCFAFD"
    },

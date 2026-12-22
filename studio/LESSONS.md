@@ -19,7 +19,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Follow accent — failed in 9 of the last 10 posts
 - **Needs:** "Follow The Rupee Magazine" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27)
-- **Last seen:** premarket-2026-12-22 — slide 3: "Follow The Rupee Magazine" not found on the render
+- **Last seen:** premarket-2026-12-22 — slide 3: "Follow The Rupee Magazine" is in the body colour (ink (48, 41, 56) vs body (43, 34, 56), ΔE 6 < 25) — set it in the post's contrasting accent
 - **Cleared before** on postmarket-2026-12-18 by changing: `slides[3].chromeColors.brand` → #0F6E5C; `slides[3].chromeColors.swipeBg` → #E2F2EE; `slides[3].chromeColors.wmBg` → #E2F2EE; `slides[4].chromeColors.brand` → #0F6E5C
 - **Cleared before** on midday-2026-12-19 by changing: `slides[0].chromeColors.swipe` → #EEF0F1; `slides[2].follow3` → Follow The Rupee Magazine for how index changes move real stocks.
 
@@ -32,8 +32,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Follow visible — failed in 9 of the last 10 posts
 - **Needs:** "Follow The Rupee Magazine" ("Rupee Mechanics" on posts before 2026-11-30) readable on the rendered follow slides (OCR), not only in carousel.json
 - **Last seen:** premarket-2026-12-22 — slide 3: "Follow The Rupee Magazine" not visible on the render
-- **Cleared before** on evening-2026-12-19 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on premarket-2026-12-21 by changing: `slides[1].dek` → For Nifty investors, technology shares outpaced the broad index.; `slides[1].palette.ground` → #EAF0F2; `slides[1].palette.type` → #0E2433; `slides[2].follow3[0]` → Follow The Rupee Magazine for the next US close and the open it sets.
+- **Cleared before** on premarket-2026-12-22 by changing: `slides[1].art` → A single gold bar resting on two paper currency notes, one crisp and flat, one g; `slides[1].blockFixed` → True; `slides[1].builtBy` → slide_build; `slides[1].chromeBy` → engine-pixels
 
 ## Header contrast (pixels) — failed in 8 of the last 10 posts
 - **Needs:** every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
@@ -87,6 +87,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on midday-2026-12-21-cover by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on evening-2026-12-21-cover by changing: `chosenOption` → a; `concepts[0].artworkReference` → studio/editor-assets/evening-2026-12-21/cover-bm-20261207-172447-shots-22-evenin; `concepts[0].beats` → Reimagines the isolated bus in the field as an aircraft fuselage; `concepts[0].coverTest.artMedium` → photo
 
+## Words per slide — failed in 5 of the last 10 posts
+- **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
+- **Last seen:** premarket-2026-12-22 — 3:line 13w · words/limit per slide 1:18/38 2:16/38 3:22/50 4:8/38 5:18/50 6:24/50 7:6/38 8:18/38
+- **Cleared before** on premarket-2026-12-22 by changing: `slides[2].line` → Follow The Rupee Magazine for how global gold prices reach India.
+- **Cleared before** on premarket-2026-12-22 by changing: `slides[2].line` → Follow The Rupee Magazine for more on gold prices.
+
 ## Reader clarity — failed in 5 of the last 10 posts
 - **Needs:** state the event, keep each figure in one place and label the comparison base
 - **Last seen:** premarket-2026-12-22 — slide 2: GIFT Nifty: supply a cited marketMoves row
@@ -114,12 +120,6 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** evening-2026-12-19 — text in the bar/footer zone: Essar Ports gets a l  → the carousel overlays the wordmark (top 124 px) and Swipe → (bottom 92 px): no data-t=chrome, nothing in those bands
 - **Cleared before** on midday-2026-12-19-cover by changing: `dek` → Index-fund weight is not a view on price. Nuvama sees $320 million of buying.; `facts[0].cite` → NSE market data 2026; story notes.md; `facts[0].text` → 33%; `facts[1].cite` → Nuvama estimate; story notes.md
 - **Cleared before** on evening-2026-12-19-cover by changing: `(no spec change: assets, page or engine)`
-
-## Words per slide — failed in 4 of the last 10 posts
-- **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
-- **Last seen:** evening-2026-12-19 — 2:text 16w, 4:text 15w · words/limit per slide 1:38/38 2:16/38 3:15/50 4:15/38 5:0/50 6:0/50 7:0/38 8:20/38
-- **Cleared before** on evening-2026-12-18 by changing: `slides[0].dek` → Five members backed a 50 bps repo hike to 6%. One asked for 25 bps, one kept a n; `slides[0].kind` → cover; `slides[0].title` → Governor Malhotra wanted a sharper hike; one member said stop; `slides[1].chartArea` → 0.58
-- **Cleared before** on evening-2026-12-19 by changing: `slides[1].text` → Essar Ports links the Dadri hub by rail to four ports.; `slides[3].text` → Two freight rail corridors meet at the hub.
 
 ## Text contrast — failed in 4 of the last 10 posts
 - **Needs:** WCAG AA
@@ -194,15 +194,15 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Picture plan — failed in 3 of the last 10 posts
 - **Needs:** every slide 2…n−1 declares picture {subject, kind, why}; metaphors only on the cover, slide 3 and the wild; no subject twice (§5)
-- **Last seen:** premarket-2026-12-22 — slide 2: `picture` {subject, kind (document|leader|literal|market|metaphor|place|product), why} missing; slide 3: `picture` {subject, kind (document|leader|literal|market|metaphor|place|product), why} missing; slide 4: `picture` {subject, k
+- **Last seen:** premarket-2026-12-22 — slide 3: `picture` {subject, kind (document|leader|literal|market|metaphor|place|product), why} missing; slide 5: a metaphor picture on a body slide — body slides show the real thing (the market, the company, the place, the leader); slide 6
 - **Cleared before** on evening-2026-12-17 by changing: `slides[0].chromeInk` → dark; `slides[1].chromeInk` → dark; `slides[1].palette.ground` → #E7F0EA; `slides[2].art` → the bull from the cover looking back over its shoulder at a ringed calendar page
 - **Cleared before** on premarket-2026-12-21 by changing: `slides[1].dek` → For Nifty investors, technology shares outpaced the broad index.; `slides[1].palette.ground` → #EAF0F2; `slides[1].palette.type` → #0E2433; `slides[2].follow3[0]` → Follow The Rupee Magazine for the next US close and the open it sets.
 
 ## Audit read every slide — failed in 3 of the last 10 posts
 - **Needs:** a gate that reads nothing fails instead of passing (E-060)
 - **Last seen:** premarket-2026-12-22 — slide 2: copy[] but no text measured on its page; slide 3: copy[] but no text measured on its page; slide 4: copy[] but no text measured on its page; slide 5: copy[] but no text measured on its page; slide 6: copy[] but no text measured on 
-- **Cleared before** on midday-2026-12-16 by changing: `slides[1].src` → studio/carousels/midday-2026-12-16/build/slide-2.png; `slides[2].src` → studio/carousels/midday-2026-12-16/build/slide-3.png; `slides[3].src` → studio/carousels/midday-2026-12-16/build/slide-4.png; `slides[4].src` → studio/carousels/midday-2026-12-16/build/slide-5.png
 - **Cleared before** on midday-2026-12-21 by changing: `caption` → 3.7 crore shares become eligible for sale today — and no, that is not a sell ord; `slides[0].medium` → editor-art; `slides[2].chromeColors.brand` → #F2A93B; `slides[2].chromeColors.swipe` → #EEF1DE
+- **Cleared before** on premarket-2026-12-22 by changing: `slides[1].art` → A single gold bar resting on two paper currency notes, one crisp and flat, one g; `slides[1].blockFixed` → True; `slides[1].builtBy` → slide_build; `slides[1].chromeBy` → engine-pixels
 
 ## Artwork 60/40 — failed in 3 of the last 10 posts
 - **Needs:** ≥ 60 % of the last 10 posts take the editor's artwork; the rest are our own but inspired by it; coverTest.artwork {offered, chose, why, taste} (COVER-PLAYBOOK §7e)

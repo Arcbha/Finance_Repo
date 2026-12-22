@@ -1,0 +1,14 @@
+{
+  "step": "plan",
+  "status": "done",
+  "problems": [],
+  "calls": [],
+  "adopted": true,
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/facts.json": "93fe3758e5d509db55c9d54f29e82d629b5dd903aa809929abf2b9250fb1ef07"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "5ccf23546bc6406ed043605f215f4e4c3fcbd7ff80df730877aa360ecdf57c6a",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/notes.md": "7d70b131a21314ae82a7c1c27df10da5e67aa1e91576aa7ef8ef0e102dbc7cbd"
+  }
+}

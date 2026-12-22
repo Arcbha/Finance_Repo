@@ -1,0 +1,13 @@
+{
+  "step": "facts",
+  "status": "done",
+  "problems": [],
+  "calls": [],
+  "adopted": true,
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/news/morning/2026-12-22/candidates.json": "7ffcf2c20c0f2f6d5971af00750dbb533345d0e228c51e4eef274cde1c0ef5db"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/facts.json": "93fe3758e5d509db55c9d54f29e82d629b5dd903aa809929abf2b9250fb1ef07"
+  }
+}

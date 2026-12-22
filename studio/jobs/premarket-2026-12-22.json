@@ -44,17 +44,42 @@
    "stage": "blocked",
    "at": "2026-12-22T12:07:42Z",
    "note": "MANDATORY Audit read every slide / Follow visible / Closes on the follow slide: slide-assets worker exhausted 40 calls without completing slide artwork or pages; repair exit 3; cover C recorded and rendered; resume slide production from saved cover."
+  },
+  {
+   "stage": "preflight-financial",
+   "at": "2026-12-22T12:18:41Z"
+  },
+  {
+   "stage": "preflight-financial",
+   "at": "2026-12-22T12:18:46Z"
+  },
+  {
+   "stage": "editorial-preflight",
+   "at": "2026-12-22T12:19:17Z"
+  },
+  {
+   "stage": "editorial-preflight",
+   "at": "2026-12-22T12:19:26Z"
+  },
+  {
+   "stage": "render",
+   "at": "2026-12-22T12:20:23Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-22T12:27:19Z",
+   "note": "MANDATORY Reader clarity: slide 2 lacks a cited GIFT Nifty marketMoves row; repair rejected the finished audit (9 reported, 7 active failures), its fix stage is blocked, and Flash audit diagnosis failed with repeated UnicodeDecodeError."
   }
  ],
  "command": "/premarket 2026-12-22",
  "pipeline": "carousel",
- "status": "open",
- "stage": "cover-selection",
- "next": "slide artwork and composition",
- "updated": "2026-12-22T12:11:34+00:00",
+ "status": "blocked",
+ "stage": "render",
+ "next": "repair audit gates",
+ "updated": "2026-12-22T12:27:19Z",
  "branch": "main",
  "where": "github",
- "agent": "flash",
+ "agent": "engine",
  "progress": "",
  "cost": {
   "session_pct": 0.0,
@@ -84,5 +109,6 @@
   "total_pct": 2.0,
   "runs": 2
  },
- "heartbeat": "2026-12-22T12:02:07Z"
+ "heartbeat": "2026-12-22T12:02:07Z",
+ "blocked": "MANDATORY Reader clarity: slide 2 lacks a cited GIFT Nifty marketMoves row; repair rejected the finished audit (9 reported, 7 active failures), its fix stage is blocked, and Flash audit diagnosis failed with repeated UnicodeDecodeError."
 }
