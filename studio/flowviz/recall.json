@@ -1,0 +1,265 @@
+{
+ "about": "High-recall companies for the daily flow reel (FLOWVIZ §2, editor 2026-12-15: names consumers know). engine/flow_facts.py picks from this list: not used in 30 days, today's headlines first, then the longest rested. name = what the reel calls it; symbol = NSE symbol on Screener; match = words that find it in a headline. Edit freely.",
+ "companies": [
+  {
+   "name": "Reliance Industries",
+   "symbol": "RELIANCE",
+   "match": [
+    "Reliance",
+    "Jio"
+   ]
+  },
+  {
+   "name": "Tata Consumer Products",
+   "symbol": "TATACONSUM",
+   "match": [
+    "Tata Consumer"
+   ]
+  },
+  {
+   "name": "Trent (Westside, Zudio)",
+   "symbol": "TRENT",
+   "match": [
+    "Trent",
+    "Zudio",
+    "Westside"
+   ]
+  },
+  {
+   "name": "Titan Company",
+   "symbol": "TITAN",
+   "match": [
+    "Titan",
+    "Tanishq"
+   ]
+  },
+  {
+   "name": "Adani Enterprises",
+   "symbol": "ADANIENT",
+   "match": [
+    "Adani Enterprises"
+   ]
+  },
+  {
+   "name": "Adani Ports",
+   "symbol": "ADANIPORTS",
+   "match": [
+    "Adani Ports"
+   ]
+  },
+  {
+   "name": "Eternal (Zomato, Blinkit)",
+   "symbol": "ETERNAL",
+   "match": [
+    "Eternal",
+    "Zomato",
+    "Blinkit"
+   ]
+  },
+  {
+   "name": "Swiggy",
+   "symbol": "SWIGGY",
+   "match": [
+    "Swiggy",
+    "Instamart"
+   ]
+  },
+  {
+   "name": "Ather Energy",
+   "symbol": "ATHERENERG",
+   "match": [
+    "Ather"
+   ]
+  },
+  {
+   "name": "IndiGo (InterGlobe Aviation)",
+   "symbol": "INDIGO",
+   "match": [
+    "IndiGo",
+    "InterGlobe"
+   ]
+  },
+  {
+   "name": "Maruti Suzuki",
+   "symbol": "MARUTI",
+   "match": [
+    "Maruti"
+   ]
+  },
+  {
+   "name": "Mahindra & Mahindra",
+   "symbol": "M&M",
+   "match": [
+    "Mahindra"
+   ]
+  },
+  {
+   "name": "Bajaj Auto",
+   "symbol": "BAJAJ-AUTO",
+   "match": [
+    "Bajaj Auto"
+   ]
+  },
+  {
+   "name": "Hero MotoCorp",
+   "symbol": "HEROMOTOCO",
+   "match": [
+    "Hero MotoCorp"
+   ]
+  },
+  {
+   "name": "TVS Motor",
+   "symbol": "TVSMOTOR",
+   "match": [
+    "TVS Motor"
+   ]
+  },
+  {
+   "name": "Ola Electric",
+   "symbol": "OLAELEC",
+   "match": [
+    "Ola Electric"
+   ]
+  },
+  {
+   "name": "Paytm (One 97)",
+   "symbol": "PAYTM",
+   "match": [
+    "Paytm"
+   ]
+  },
+  {
+   "name": "Nykaa (FSN E-Commerce)",
+   "symbol": "NYKAA",
+   "match": [
+    "Nykaa"
+   ]
+  },
+  {
+   "name": "Asian Paints",
+   "symbol": "ASIANPAINT",
+   "match": [
+    "Asian Paints"
+   ]
+  },
+  {
+   "name": "Hindustan Unilever",
+   "symbol": "HINDUNILVR",
+   "match": [
+    "Hindustan Unilever",
+    "HUL"
+   ]
+  },
+  {
+   "name": "Nestlé India",
+   "symbol": "NESTLEIND",
+   "match": [
+    "Nestle",
+    "Nestlé",
+    "Maggi"
+   ]
+  },
+  {
+   "name": "Britannia",
+   "symbol": "BRITANNIA",
+   "match": [
+    "Britannia"
+   ]
+  },
+  {
+   "name": "ITC",
+   "symbol": "ITC",
+   "match": [
+    "ITC"
+   ]
+  },
+  {
+   "name": "Jubilant FoodWorks (Domino's)",
+   "symbol": "JUBLFOOD",
+   "match": [
+    "Jubilant FoodWorks",
+    "Domino"
+   ]
+  },
+  {
+   "name": "DMart (Avenue Supermarts)",
+   "symbol": "DMART",
+   "match": [
+    "DMart",
+    "Avenue Supermarts"
+   ]
+  },
+  {
+   "name": "Bharti Airtel",
+   "symbol": "BHARTIARTL",
+   "match": [
+    "Airtel"
+   ]
+  },
+  {
+   "name": "Vodafone Idea",
+   "symbol": "IDEA",
+   "match": [
+    "Vodafone Idea",
+    "Vi "
+   ]
+  },
+  {
+   "name": "PVR INOX",
+   "symbol": "PVRINOX",
+   "match": [
+    "PVR"
+   ]
+  },
+  {
+   "name": "IRCTC",
+   "symbol": "IRCTC",
+   "match": [
+    "IRCTC"
+   ]
+  },
+  {
+   "name": "Hyundai Motor India",
+   "symbol": "HYUNDAI",
+   "match": [
+    "Hyundai"
+   ]
+  },
+  {
+   "name": "Varun Beverages (Pepsi bottler)",
+   "symbol": "VBL",
+   "match": [
+    "Varun Beverages"
+   ]
+  },
+  {
+   "name": "Bata India",
+   "symbol": "BATAINDIA",
+   "match": [
+    "Bata"
+   ]
+  },
+  {
+   "name": "Pidilite (Fevicol)",
+   "symbol": "PIDILITIND",
+   "match": [
+    "Pidilite",
+    "Fevicol"
+   ]
+  },
+  {
+   "name": "Tata Consultancy Services",
+   "symbol": "TCS",
+   "match": [
+    "TCS"
+   ]
+  },
+  {
+   "name": "Infosys",
+   "symbol": "INFY",
+   "match": [
+    "Infosys"
+   ]
+  }
+ ]
+}
