@@ -18,13 +18,16 @@ LOOKUPS = 10          # editor 2026-12-22: an agent going outside the articles g
 CANDIDATES = 8
 
 
-def run(slug: str) -> str:
+def run(slug: str, fresh: bool = False) -> str:
+    """fresh: the controller's facts stage (engine/produce.py) — today's pack again, whatever notes.md holds (test 11 of
+    premarket-2026-12-22: the stage ran fact_pack.draft without the article rule and never wrote notes.md, so the plan cited
+    yesterday's keys and the slide words the new ones)"""
     import fact_pack
     import post_budget
     if not post_budget.phase_on("3_fact_pack", slug):
         return ""
     d = ROOT / "studio/carousels" / slug
-    if (d / "notes.md").is_file() and (d / "notes.md").read_text().strip():
+    if not fresh and (d / "notes.md").is_file() and (d / "notes.md").read_text().strip():
         return ""
     urls = fact_pack.candidate_urls(slug, CANDIDATES)
     if not urls:
@@ -75,7 +78,12 @@ def notes_table(slug, ok, article):
 if __name__ == "__main__":
     if len(sys.argv) < 3:
         sys.exit(__doc__)
-    note = run(sys.argv[1])
+    fresh = "--fresh" in sys.argv
+    d = ROOT / "studio/carousels" / sys.argv[1]
+    before = (d / "notes.md").stat().st_mtime if (d / "notes.md").is_file() else None
+    note = run(sys.argv[1], fresh)
     if note:
         Path(sys.argv[2]).write_text(note + "\n")
         print(note)
+    if fresh and not note.startswith("FACTS DONE"):
+        sys.exit(3)                     # the controller stops here: no plan on facts it did not make

@@ -141,8 +141,10 @@ STAGES = (
     Stage("market", "none", (), ("market-gate.json",), ("python3", "engine/market_gate.py", "gate", "{kind}", "{slug}")),
     Stage("selection", "none", (), ("../../../news/morning/{date}/{pre}candidates.json",),
           ("python3", "engine/morning.py", "gather", "--date", "{date}", "--session", "{session}")),
-    Stage("facts", "deepseek", ("../../../news/morning/{date}/{pre}candidates.json",), ("facts.json",),
-          ("sh", "-c", "python3 engine/fact_pack.py sources {slug} --candidates 8 && python3 engine/fact_pack.py draft {slug}")),
+    Stage("facts", "deepseek", ("../../../news/morning/{date}/{pre}candidates.json",), ("facts.json", "notes.md"),
+          # the one-call fact pack with the article rule → notes.md (engine/trial_facts.py), then the pre-market GIFT Nifty row
+          ("sh", "-c", "python3 engine/trial_facts.py {slug} /dev/null --fresh && case {slug} in premarket-*) "
+                       "python3 engine/gift_nifty.py notes {slug} || true;; esac")),
     Stage("plan", "sol", ("facts.json",), ("carousel.json", "notes.md"),
           ("python3", "engine/editorial_coordinator.py", "run", "{slug}")),
     Stage("creative", "claude-opus", ("carousel.json", "notes.md"), ("../../posters/{slug}-cover/cover-spec.json", "color.json"),

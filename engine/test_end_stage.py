@@ -50,3 +50,10 @@ def test_gift_reading_must_be_fresh_and_its_percent_right():
     assert gift_nifty.stale(r, datetime(2026, 12, 23, 6, 50, tzinfo=ist)) == ""
     assert "h before now" in gift_nifty.stale(r, datetime(2026, 12, 23, 14, 0, tzinfo=ist))
     assert "is not" in gift_nifty.stale({**r, "pct": "+1.00%"}, datetime(2026, 12, 23, 6, 50, tzinfo=ist))
+
+
+def test_controller_facts_stage_is_the_one_call_pack_with_notes():
+    import produce
+    st = next(s for s in produce.STAGES if s.name == "facts")
+    cmd = " ".join(st.cmd)
+    assert "trial_facts.py {slug} /dev/null --fresh" in cmd and "gift_nifty.py notes" in cmd and "notes.md" in st.outputs
