@@ -201,12 +201,46 @@ def scorecard(slug, run=None):
         import desk_verdict
         desk = desk_verdict.verdict((d / "desk.md").read_text(errors="ignore"))[0]
     secs = sum(float(c.get("seconds") or 0) for c in calls)
+    metered = from_receipt(run) if run else None
+    if metered:                                         # the providers' own readings beat the step rows
+        by = {**by, **metered["providers"]}
     return {"slug": slug, **({"run": run} if run else {}), "steps": len(rs), "first_pass": sum(1 for v in first.values() if v in ("done", "skipped")),
             "first_steps": len(first), "retries": len(rs) - len(first),
             "fallbacks": sum(len(r.get("fallback") or []) for r in rs),
             "flags": [f for r in rs for f in r.get("flags") or []], "providers": by, "call_seconds": round(secs),
             "audit": "PASS" if audit.startswith("PASS") else (audit.strip() or "—"), "cold_read": cold, "desk": desk or "—",
-            "usd": round(sum(p["usd"] for p in by.values()), 3), "consumption": consumption(slug, calls, whole=run is None)}
+            "usd": round(sum(p["usd"] for p in by.values()), 3), "consumption": metered["consumption"] if metered else consumption(slug, calls, whole=run is None),
+            **({"requests": metered["requests"]} if metered else {})}
+
+
+def from_receipt(run):
+    """what the providers reported for one run (build_now writes the receipt just before the scorecard), beside the calls the stages
+    recorded. Test 15's card had no DeepSeek line and "claude 2 unread" while its receipt held 4 requests and 3 %."""
+    import post_cost
+    import run_report
+    name, receipt = run_report.find(ROOT, run)
+    if name != run or not receipt.get("measurements"):
+        return None
+    book = post_cost.one_run(receipt)
+    out, meas, est, gone = {}, {}, {}, []
+    for name in ("deepseek", "claude", "codex", "seedream", "seedance"):
+        p = book.get(name)
+        if not p:
+            continue
+        calls = p["requests"] if name == "deepseek" else p["calls"]
+        if calls:
+            out[name] = {"calls": calls, "tokens": p["tokens"], "pct": p["session_pct"], "usd": round(p["usd"], 4), "unread": p["not_read"]}
+        if p["tokens"]:
+            meas[f"{name} tokens"] = p["tokens"]
+        if name in ("claude", "codex"):
+            if p["not_read"]:
+                gone.append(f"{name} session % ({p['not_read']} reading(s))")
+            if p["session_pct"]:
+                meas[f"{name} session %"] = round(p["session_pct"], 2)
+        elif p["usd"]:
+            est[f"{name} USD"] = round(p["usd"], 4)
+    return {"providers": out, "requests": run_report.reconcile(run, ROOT),
+            "consumption": {"measured": meas, "estimated": est, "unavailable": gone}}
 
 
 def consumption(slug, calls, whole=True):
@@ -276,6 +310,7 @@ def scorecard_lines(slug, run=None):
             "  measured: " + (" · ".join(f"{k} {v}" for k, v in sc["consumption"]["measured"].items()) or "—"),
             "  estimated: " + (" · ".join(f"{k} {v}" for k, v in sc["consumption"]["estimated"].items()) or "—"),
             "  unavailable: " + ("; ".join(sc["consumption"]["unavailable"]) or "—"),
+            *([f"  provider requests against stage records: {sc['requests']}"] if sc.get("requests") else []),
             *[f"  ⚑ {f}" for f in sc["flags"]]]
 
 
