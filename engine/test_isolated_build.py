@@ -31,7 +31,7 @@ def test_scope(tmp_path, request_data, allow, want):
     assert subprocess.check_output(["bash", "-uc", cmd], cwd=tmp_path, text=True).strip() == want
 
 
-@pytest.mark.parametrize("complete,code,expected", [(True, 0, 0), (True, 1, 1), (True, 3, 1), (False, 0, 1)])
+@pytest.mark.parametrize("complete,code,expected", [(True, 0, 0), (True, 1, 1), (True, 3, 1), (False, 0, 0), (False, 1, 1)])
 def test_checkpoint_without_second_planner(tmp_path, complete, code, expected):
     cmd = setup_request(tmp_path, {"why": "TEST BUILD 11", "controller_redo": "render"})
     folder = tmp_path / "studio/carousels" / SLUG
@@ -45,8 +45,8 @@ def test_checkpoint_without_second_planner(tmp_path, complete, code, expected):
     cmd += SELECT + DISPATCH + 'test -z "$order" && test "$who" = controller && echo "rc=$rc"'
     out = subprocess.check_output(["bash", "-uc", cmd], cwd=tmp_path, text=True)
     assert out.endswith(f"rc={expected}\n")
-    assert out.count("controller run") == int(complete)
-    assert ("--redo=render" if complete else "BLOCKED") in (tmp_path / "result.txt").read_text()
+    assert out.count("controller run") == 1             # missing facts are the controller's facts stage: one owner, one run
+    assert "--redo=render" in (tmp_path / "result.txt").read_text()
 
 
 def test_no_inference_probe():

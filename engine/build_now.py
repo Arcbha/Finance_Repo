@@ -117,18 +117,46 @@ def bury(p, r, why):
     print(f"DEAD {p.stem}: {why} — not retried (the editor can queue it again)", file=sys.stderr)
 
 
+VOLATILE = {"added", "status", "by"}
+CHANGES_THE_ASK = ("note", "item", "cover_only", "reference_actions", "prefer", "trial", "controller_redo", "controller_keep")
+
+
+def same_ask(p, r, others):
+    """the earlier request that already asks for exactly this (the page's button pressed twice), or None. Asked again AFTER the
+    first one finished is a new ask; a first one that failed leaves this one to run."""
+    for q, e in others:
+        if q == p or q.name >= p.name or e.get("status") in ("failed", "dead"):
+            continue
+        if any(e.get(k) != v for k, v in r.items() if k not in VOLATILE) or any(e.get(k) and not r.get(k) for k in CHANGES_THE_ASK):
+            continue
+        try:
+            if e.get("status") == "done" and datetime.fromisoformat(e["finished"]) < datetime.fromisoformat(r["added"]):
+                continue
+        except (KeyError, ValueError, TypeError):
+            continue
+        return q, e
+    return None
+
+
 def waiting():
     """requests to run, oldest first: pending, then limited ones whose retry time has passed, then "running" ones whose
     runner died (started > 3 h ago — the job's own limit is 150 min, so nothing can still be working on them).
     A request that must not run again (dead_reason) is marked dead instead."""
     out = []
     t = datetime.now(IST)
+    every = []
     for p in sorted(Q.glob("*.json")):
         try:
-            r = json.loads(p.read_text())
+            every.append((p, json.loads(p.read_text())))
         except ValueError:
             continue
+    for p, r in every:
         st = r.get("status", "pending")
+        twin = same_ask(p, r, every) if st in ("pending", "queued") else None
+        if twin:                             # the same build sent twice runs once: it waits while the first is open
+            if twin[1].get("status") == "done":
+                bury(p, r, f"the same request as {twin[0].stem}, which finished")
+            continue
         if st in ("pending", "queued", "limited", "retry", "running"):
             died = st == "running" and r.get("started") and (t - datetime.fromisoformat(r["started"])).total_seconds() > 3 * 3600
             why = dead_reason(r, attempts_left=not died or r.get("attempts", 1) < 3)

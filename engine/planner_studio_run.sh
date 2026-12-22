@@ -120,8 +120,12 @@ fi
 
 # 2026-12-22: a post with the 3_fact_pack phase on gets its facts from ONE structured DeepSeek call here, through the relay, before
 # the planner (premarket-2026-12-22's Flash facts loop hit its 60-call cap); never blocks — the planner gets a note either way
+# 2026-12-23: a post on the controller has one owner for its facts, the controller's facts stage. When this call came up short the
+# controller made the same paid call again.
+controller=$isolated
+python3 -c 'import sys;sys.path.insert(0,"engine");import produce;sys.exit(0 if produce.controller_on(sys.argv[1]) else 1)' "${SLUG:-}" && controller=1
 facts_note="$tmp/facts-note.txt"; rm -f "$facts_note"
-python3 engine/trial_facts.py "${SLUG:-}" "$facts_note" || echo "Fact pack crashed — the planner runs the facts stage." | tee "$facts_note"
+[ "$controller" = 1 ] || python3 engine/trial_facts.py "${SLUG:-}" "$facts_note" || echo "Fact pack crashed — the planner runs the facts stage." | tee "$facts_note"
 # 2026-12-22: pre-market slide 2 needs GIFT Nifty from market data (no article had it): NSE's feed → notes.md `F90`, zero model calls
 if [[ "${SLUG:-}" == premarket-* ]] && [ -s "studio/carousels/$SLUG/notes.md" ]; then
   python3 engine/gift_nifty.py notes "$SLUG" || echo "::warning::GIFT Nifty not read from NSE market data"
@@ -169,19 +173,16 @@ if [ "$isolated" = 1 ] || python3 -c 'import sys;sys.path.insert(0,"engine");imp
   if [ "$isolated" = 1 ]; then
     order=
     who=controller
-    if [ ! -s "studio/carousels/$SLUG/notes.md" ] || [ ! -s "studio/carousels/$SLUG/facts.json" ]; then
-      echo "BLOCKED: incomplete fact pack. No second extraction or planner retry." | tee "$tmp/result.txt"
-    else
-      # shellcheck disable=SC2086
-      if python3 engine/produce.py run "$SLUG" $cargs > "$tmp/result.txt" 2>&1; then rc=0; fi
-      # A preview or a successful export can be the last log line even on audit FAIL.
-      # Only diagnose the render that just ran. Never mark a visual review passed here.
-      audit="studio/carousels/$SLUG/audit.txt"
-      if [ "$rc" != 0 ] && grep -Eq '^render[[:space:]]+failed' "$tmp/result.txt" && [ -s "$audit" ]; then
-        awk -F ' · ' '/^(✗|◌) / {print $1}' "$audit" >> "$tmp/result.txt"
-      fi
-      cat "$tmp/result.txt"
+    # missing facts are the controller's own facts stage: one extraction, and it stops there when the pack comes up short
+    # shellcheck disable=SC2086
+    if python3 engine/produce.py run "$SLUG" $cargs > "$tmp/result.txt" 2>&1; then rc=0; fi
+    # A preview or a successful export can be the last log line even on audit FAIL.
+    # Only diagnose the render that just ran. Never mark a visual review passed here.
+    audit="studio/carousels/$SLUG/audit.txt"
+    if [ "$rc" != 0 ] && grep -Eq '^render[[:space:]]+failed' "$tmp/result.txt" && [ -s "$audit" ]; then
+      awk -F ' · ' '/^(✗|◌) / {print $1}' "$audit" >> "$tmp/result.txt"
     fi
+    cat "$tmp/result.txt"
   # shellcheck disable=SC2086
   elif python3 engine/produce.py run "${SLUG:-}" $cargs > "$tmp/controller.txt" 2>&1; then
     cat "$tmp/controller.txt"; rc=0; who=controller; order=
@@ -192,6 +193,8 @@ if [ "$isolated" = 1 ] || python3 -c 'import sys;sys.path.insert(0,"engine");imp
     cat "$tmp/controller.txt"
     printf '\n\nCONTROLLER REPORT (code already ran these stages; continue from the first one not done, never redo a done one):\n%s\n' \
       "$(tail -n 20 "$tmp/controller.txt")" >> "$tmp/prompt.md"
+    [ -s "studio/carousels/$SLUG/notes.md" ] || [ ! -s "studio/carousels/$SLUG/facts.md" ] ||
+      printf 'The one paid fact extraction is in studio/carousels/%s/facts.md: use its rows and the saved sources, never extract again.\n' "$SLUG" >> "$tmp/prompt.md"
   fi
 fi
 for planner in $order; do

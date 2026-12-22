@@ -203,11 +203,14 @@ def draft(slug, brief="", quotes=None, single_source=False):
         for q in quotes:
             brief += f"\n{q['name']} close {q['close']} on {q['date']}"
     msg = (f"Edition: {slug}. {brief}\n\n{body}\n\nReturn the JSON object now.")
-    r = flash_agent.call([{"role": "user", "content": msg}], SYSTEM, max_tokens=6000, draft_only=True, think=False)
+    import paid_calls                       # a crash between the answer and notes.md replays the saved answer
+    r, key, _ = paid_calls.ask(folder(slug), "facts", "deepseek", [SYSTEM, msg], lambda: flash_agent.call(
+        [{"role": "user", "content": msg}], SYSTEM, max_tokens=6000, draft_only=True, think=False))
     text = "".join(b.get("text", "") for b in r.get("content") or [] if b.get("type") == "text")
     m = re.search(r"\{.*\}", text, re.S)
     data = json.loads(m.group(0)) if m else {}
     rows = check(data.get("facts") or [], {k: texts[k] for k in ids}, single_source)
+    paid_calls.settle(folder(slug), [key], bool(data.get("facts")))
     d = folder(slug)
     reg = json.loads((d / "sources.json").read_text())
     if quotes:

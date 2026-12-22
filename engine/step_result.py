@@ -68,6 +68,8 @@ def claude_calls(log_rows, role, purpose="production"):
     """creative_director / editorial_coordinator log rows → call rows (tokens and session % from claude_cost attempts)"""
     out = []
     for r in log_rows or []:
+        if r.get("reused"):                 # a saved reply replayed: no call was made
+            continue
         tok, pct, read = 0, 0.0, False
         for u in r.get("usage") or []:
             for a in u.get("attempts") or []:
