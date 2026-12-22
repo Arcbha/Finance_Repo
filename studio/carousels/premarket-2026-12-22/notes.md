@@ -18,3 +18,14 @@
 - S06 — https://economictimes.indiatimes.com/news/economy/finance/indias-rbi-consults-banks-on-rebuilding-fx-reserves-without-hurting-rupee-sources-say/articleshow/136944532.cms
 - S07 — https://www.livemint.com/market/stock-market-news/agi-infra-share-price-crashes-20-to-lower-circuit-biggest-fall-since-mainboard-listing-heres-why-11797928486584.html
 - S09 — https://economictimes.indiatimes.com/markets/ipos/fpos/acko-files-drhp-for-rs-3000-crore-ipo-with-sebi-what-the-draft-papers-reveal/articleshow/136940837.cms
+
+## Structure
+
+HOOK: Gold slips towards a multi-week low
+LOCK-IN (double-down): Gold buyers in India pay in rupees for a metal priced globally in dollars.
+BODY 1 — slides 3 — insight: India's foreign currency reserves provide context for understanding local gold prices.
+REHOOK 1: Gold prices also matter to companies lending against jewellery.
+BODY 2 — slides 5, 6 — insight: Capri's exposure to gold loans and its fresh equity reveal different aspects of its lending business.
+CLOSING: For gold loan investors, the local gold price matters to the value of pledged jewellery.
+CTA: Follow The Rupee Magazine for gold, rupee and lending updates
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓

@@ -3,9 +3,96 @@
   "kind": "premarket",
   "note": "TEST BUILD 2 requested by Archit 2026-12-22: the new facts path (article figures). Not for publishing. Facts and sources are on disk; reuse them.",
   "added": "2026-12-22T16:01:31+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "chat",
   "started": "2026-12-22T16:05:09+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "poster-artist": "opus (creative-director)"
+  },
+  "error": "Record the Seedream artwork path before finishing.",
+  "finished": "2026-12-22T16:13:04+05:30",
+  "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 1.1
+      }
+    },
+    "tokens": {
+      "input": 4,
+      "output": 8252,
+      "cache_read": 13338,
+      "cache_write": 11828,
+      "total": 33422
+    },
+    "minutes": 1.1,
+    "failovers": 0,
+    "finished": "2026-12-22T10:40:30+00:00",
+    "kind": "premarket",
+    "total_pct": 2.0,
+    "runs": 2
+  },
+  "scorecard": {
+    "slug": "premarket-2026-12-22",
+    "steps": 7,
+    "first_pass": 1,
+    "first_steps": 3,
+    "retries": 4,
+    "fallbacks": 2,
+    "flags": [
+      "over-target: plan 3 model call(s) > 2",
+      "over-target: plan 3 model call(s) > 2"
+    ],
+    "providers": {
+      "codex": {
+        "calls": 3,
+        "tokens": 0,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 3
+      },
+      "claude": {
+        "calls": 5,
+        "tokens": 33422,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 4
+      },
+      "seedream": {
+        "calls": 2,
+        "tokens": 0,
+        "pct": 0.0,
+        "usd": 0.04,
+        "unread": 0
+      }
+    },
+    "call_seconds": 255,
+    "audit": "—",
+    "cold_read": null,
+    "desk": "—",
+    "usd": 0.04,
+    "consumption": {
+      "measured": {
+        "claude session %": 0.0,
+        "claude tokens": 33422
+      },
+      "estimated": {
+        "seedream USD": 0.04,
+        "deepseek flash workers USD": 0.0828
+      },
+      "unavailable": [
+        "claude coordinator session %",
+        "codex coordinator session %"
+      ]
+    }
+  }
 }

@@ -1,0 +1,148 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "A very small slip, not a crash: spot gold down 0.1% at $3,614.83. The palette stays light and calm, with one crimson word for the fall.",
+  "news": "Premarket 22 Dec: gold near its weakest level in nearly three weeks; India's FX reserves up $3.45 billion to $702.04 billion; Capri Global Capital raised ₹3,500 crore, with gold loans about 46–48% of its loan book.",
+  "brand": "No editor artwork was offered and taste-sheet.jpg was not in the post folder, so the picture language is original and leans on no bookmark.",
+  "sector": "gold = the metal, as object paint only; fuchsia = the silk of the jewellery counter, object paint only; green = rises (reserves); crimson = falls and risk.",
+  "moment": "Premarket: clean, soft morning studio light, with no sunrise or orange sky.",
+  "hook_word": "'slips' in crimson on petal pink (about 5.5:1); the rest of the claim in plum ink (about 12:1)."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0466",
+   "p0003"
+  ],
+  "how": "p0466: F075AE deepened to silk fuchsia D9488F; F7DB91 pushed to a truer metal gold E3A92B; 9BC264 washed to pistachio E8F4DC as a ground. p0003: FFC8DD cooled and greyed to petal F8D0DE for the cover field; A2D2FF turned towards violet and washed to periwinkle E3E8FA. Paper, plum ink, soft plum, crimson and green are mine. No seed is copied."
+ },
+ "theme": "petal-silk-gold-slip",
+ "accent": "#E3A92B",
+ "accent_text": "#A3163F",
+ "accent_hi": "#D9488F",
+ "counter": "#0B6148",
+ "counter_text": "#0B6148",
+ "counter_hi": "#0B6148",
+ "gain": "#0B6148",
+ "loss": "#A3163F",
+ "ground": [
+  "#FCFAFD",
+  "#E8F4DC",
+  "#E3E8FA"
+ ],
+ "base": "#FCFAFD",
+ "type": "#2B1433",
+ "type_soft": "#5E4766",
+ "scrim": "rgba(252,250,253,0.92)",
+ "hairline": "rgba(43,20,51,0.16)",
+ "roles": {
+  "petal": {
+   "hex": "#F8D0DE",
+   "role": "Cover FIELD only, behind the picture and the type; ink about 12:1, soft about 6:1, crimson about 5.5:1. Not a ground on slides 2–8."
+  },
+  "gold": {
+   "hex": "#E3A92B",
+   "role": "OBJECT paint only: the bangle, jewellery, one small chip under ink. Never small coloured text, never a full ground."
+  },
+  "fuchsia": {
+   "hex": "#D9488F",
+   "role": "OBJECT paint only: silk and cloth. Never text."
+  },
+  "crimson": {
+   "hex": "#A3163F",
+   "role": "Falls and risk as text on the light grounds and on petal."
+  },
+  "green": {
+   "hex": "#0B6148",
+   "role": "Rises as text: the $3.45 billion gain in reserves."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#2B1433",
+  "wordmark": "#2B1433",
+  "date": "#2B1433",
+  "note": "Plum ink chrome on every slide, no box behind Swipe. On both covers the top 124 px and bottom 92 px stay plain and light."
+ },
+ "explainer": {
+  "ground": [
+   "#FCFAFD",
+   "#E3E8FA"
+  ],
+  "type": "#2B1433",
+  "type_soft": "#5E4766",
+  "accent_role": "A3163F for falls and risk",
+  "counter_role": "0B6148 for rises",
+  "hairline": "rgba(43,20,51,0.16)"
+ },
+ "seedream": "Flat gouache and screenprint illustration, broad matte shapes, crisp cut edges, one soft shadow tone per shape, light paper grain; petal pink F8D0DE field, periwinkle E3E8FA stone, one polished gold E3A92B bangle, fuchsia D9488F cloth, plum 2B1433 details; no text, no letters, no numbers, no logos, no flags.",
+ "seedream_c": "Real studio still-life photograph, seamless petal pink F8D0DE backdrop, large soft key light from the upper left with a crisp contact shadow, 85 mm lens, fine film grain; fuchsia D9488F silk and one polished gold E3A92B bangle; no text, no letters, no numbers, no logos, no people, no hands.",
+ "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#F8D0DE",
+    "accent": "#E3A92B"
+   },
+   "note": "Both covers: petal field, plum type, 'slips' in crimson, gold only on the bangle."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FCFAFD",
+    "accent": "#A3163F"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#E8F4DC",
+    "accent": "#0B6148"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#E3E8FA",
+    "accent": "#E3A92B"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FCFAFD",
+    "accent": "#E3A92B"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#E8F4DC",
+    "accent": "#0B6148"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#E3E8FA",
+    "accent": "#A3163F"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#FCFAFD",
+    "accent": "#A3163F"
+   }
+  }
+ },
+ "rhythm": "1 petal · 2 paper · 3 pistachio · 4 periwinkle · 5 paper · 6 pistachio · 7 periwinkle · 8 paper; no ground twice in a row, petal on the cover only, no dark slide.",
+ "rejected": "Navy with bright yellow (p0028, the stock gold-news look), cream, tan and espresso grounds (house rule), gold as text or ground (weak contrast), red-soaked crash colours (the move is only 0.1%).",
+ "approved": [
+  "#2B1433",
+  "#5E4766",
+  "#F8D0DE",
+  "#E3A92B",
+  "#D9488F",
+  "#A3163F",
+  "#0B6148",
+  "#FCFAFD",
+  "#E8F4DC",
+  "#E3E8FA",
+  "rgba(252,250,253,0.92)",
+  "rgba(43,20,51,0.16)"
+ ],
+ "madeBy": "creative-director"
+}
