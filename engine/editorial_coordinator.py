@@ -35,6 +35,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 import paid_calls  # noqa: E402
 import call_limits  # noqa: E402  (PR 4: the plan step's call cap and fallback rule)
+import edition_plan  # noqa: E402  (what a deep dive or post-market plan carries beyond this one; nothing for other editions)
 
 COMPONENTS = ("HOOK", "LOCK-IN", "BODY 1", "REHOOK 1", "BODY 2", "REHOOK 2", "BODY 3", "CLOSING", "CTA")
 BLOCKS = ("rows", "numbered", "bullets", "para")
@@ -142,6 +143,9 @@ def config():
 
 def enabled(slug, spec=None):
     c = config()
+    import edition_flow
+    if edition_flow.on(slug):
+        return True
     if slug in c["trial_slugs"]:          # B4: one named live post with the switch otherwise off (GPT review 2026-12-19)
         return True
     if not c["enabled"]:
@@ -191,11 +195,13 @@ def prompt_for(slug, problems=None, previous=None):
     fmt = edition.FORMATS.get(edition.format_for(slug, spec), "")
     if slug.startswith("postmarket-"):
         fmt += " Slide 6 is block numbered and slide 7 block bullets (post-market, permanent)."
+    fmt += edition_plan.format_note(slug)
     charts = [i for i, sl in enumerate(spec.get("slides") or [], 1) if sl.get("comparison") or sl.get("graphic")]
     if charts:
         fmt += (f" Slide(s) {', '.join(map(str, charts))} carry a bar chart: block rows, 2-4 rows, each value ONE plain number in one "
                 "shared unit (4.19% or ₹495.90 or 9575.10 — no thousands commas, no words in the value), signed only for % moves.")
     text = (RULES + (COPY_RULES if copy_rules_on(slug) else "")).replace("{{N}}", str(n)).replace("{{FORMAT}}", fmt).replace("{{LOCKIN}}", "|".join(LOCKIN))
+    text += edition_plan.rules(slug)
     voice = ROOT / "studio/VOICE.md"
     if voice.is_file():
         text += "\nHouse voice (learn the moves, never copy words):\n" + voice.read_text()[:3000]
@@ -207,8 +213,8 @@ def prompt_for(slug, problems=None, previous=None):
             text += ("\n\nYOUR PLAN (kept as it is):\n" + json.dumps(previous, ensure_ascii=False, separators=(",", ":"))[:9000] +
                      "\n\nThese parts failed the checks:\n- " + "\n- ".join(problems[:20]) +
                      "\nReturn ONLY the parts to replace, as JSON: {\"slides\": [the whole corrected slide objects named above, with "
-                     "their n]} plus \"structure\", \"follow\", \"picks\" or \"caption\" only if a line above names them. Every other "
-                     "decision stays as it is.")
+                     "their n]} plus \"structure\", \"follow\", \"picks\"" + (", \"deep\"" if edition_plan.asks(slug) else "") +
+                     " or \"caption\" only if a line above names them. Every other decision stays as it is.")
         else:
             text += "\n\nYour last reply could not be read (" + problems[0] + "). Return the whole plan as one JSON object."
     return text
@@ -232,7 +238,7 @@ def patch_plan(previous, part):
     plan = json.loads(json.dumps(previous))
     by_n = {s.get("n"): s for s in part.get("slides") or [] if isinstance(s, dict)}
     plan["slides"] = [by_n.get(s.get("n"), s) for s in plan.get("slides") or []]
-    for k in ("structure", "follow", "picks", "caption"):
+    for k in ("structure", "follow", "picks", "caption", "deep"):
         if k in part:
             plan[k] = part[k]
     return plan
@@ -503,7 +509,7 @@ def figure_problems(k, slide, fact, key):
     return list(dict.fromkeys(out))
 
 
-SOFT = re.compile(r"tell the same story|the dek repeats its headline")
+SOFT = re.compile(r"tell the same story|the dek repeats its headline|^house style: ")
 
 
 def validate(plan, n, notes, slug="", skeleton=None):
@@ -656,7 +662,7 @@ def validate(plan, n, notes, slug="", skeleton=None):
         out.append(f"follow: slide3 is {len(f['slide3'].split())} words — 12 at most")
     if n >= 3 and not nums(printed(slides[1])):          # "Carousel framework": slide 2 is the dense payoff (data/proof)
         out.append("slide 2: the dense payoff — print its fact's key figure (slide 2 is the data slide)")
-    return out
+    return edition_plan.check(slug, plan, out)
 
 
 def structure_md(st):
@@ -739,6 +745,7 @@ def merge(slug, plan, d):
     spec["structure"] = {k: v.get("slides") if isinstance(v, dict) and "slides" in v else
                          next((p["n"] for p in plan["slides"] if p.get("component") == k), None)
                          for k, v in (plan.get("structure") or {}).items()}
+    edition_plan.apply(slug, plan, spec)
     if plan.get("caption"):
         spec["caption"] = plan["caption"]
     spec["picks"] = plan.get("picks", [])
@@ -1186,7 +1193,8 @@ def plan_key(slug, folder):
 
 def production_plan(slug, force=False):
     """Avoid paying for an identical successful trial plan on a sequential resume."""
-    if slug not in config()["trial_slugs"]:
+    import edition_flow
+    if slug not in config()["trial_slugs"] and not edition_flow.on(slug):
         return plan_post(slug)[1:3]
     import preflight
     import step_result as sr

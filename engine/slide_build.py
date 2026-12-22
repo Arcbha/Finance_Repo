@@ -333,7 +333,7 @@ def merge(spec, nums, answer):
         s = sl[n - 1]
         fixed = s.get("block") if s.get("blockFixed") else None
         for k in FIELDS:
-            if k not in (s.get("lockedCopy") or {}) and k in a and a[k] not in (None, "", [], {}):
+            if k not in (s.get("lockedCopy") or {}) and k not in (s.get("lockedFields") or ()) and k in a and a[k] not in (None, "", [], {}):
                 s[k] = a[k]
         if fixed:
             s["block"] = fixed

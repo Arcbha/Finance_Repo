@@ -35,7 +35,8 @@ def hold_slugs(r: dict | None = None) -> set[str]:
 
 
 def hold(slug: str) -> bool:
-    return bool(slug) and slug in hold_slugs()
+    import edition_flow
+    return bool(slug) and (slug in hold_slugs() or edition_flow.on(slug))
 
 
 def alert(slug: str, why: str) -> None:

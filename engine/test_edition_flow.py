@@ -1,0 +1,331 @@
+"""midday, evening and post-market on the controller (engine/edition_flow.py). Offline: every fetch and model call is a fake."""
+import json
+import re
+import subprocess
+from datetime import datetime
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+import edition_flow as ef
+import market_gate
+import morning
+import produce
+
+REPO = Path(__file__).resolve().parents[1]
+DAY = "2026-12-21"
+MID, EVE, POST, PRE = (f"{e}-{DAY}" for e in ("midday", "evening", "postmarket", "premarket"))
+
+
+@pytest.fixture
+def root(tmp_path, monkeypatch):
+    """a repository with only the switch in it, every edition on"""
+    import menu_one
+    for mod in (ef, menu_one, market_gate):
+        monkeypatch.setattr(mod, "ROOT", tmp_path)
+    monkeypatch.setattr(morning, "OUT", tmp_path / "news/morning")
+    monkeypatch.setattr(menu_one, "exclusions", lambda day, edition: [])
+    monkeypatch.setattr(menu_one, "request", lambda: {})
+    ef.write(tmp_path / "studio/model-routing.json", {"controller": {"editions": list(ef.EDITIONS)}})
+    return tmp_path
+
+
+def menu(root, slug=MID, **over):
+    cands = [{"id": "c1", "lens": "stock", "subject": "Belrise Industries block deal", "title": "Belrise falls", "angle": "Who sold.",
+              "figures": ["12%"], "sources": [{"url": "https://a/1"}]},
+             {"id": "c2", "lens": "sector", "subject": "Cement prices rise in the south", "title": "Cement", "angle": "Who gains.",
+              "figures": [], "sources": [{"url": "https://a/2"}]}]
+    data = {"status": "ready", "top": "c1", "candidates": cands, **over}
+    ef.write(ef.menu_path(slug), data)
+    return data
+
+
+# ---------------------------------------------------------------- the switch
+
+def test_every_edition_is_off_in_the_repository():
+    for slug in (MID, EVE, POST, PRE, "zomato-results"):
+        assert not ef.on(slug) and ef.stages(PRE, produce.STAGES) is produce.STAGES
+    assert not produce.controller_on(MID) and not produce.controller_on(POST)
+
+
+def test_one_edition_goes_live_alone(root):
+    ef.write(root / "studio/model-routing.json", {"controller": {"editions": ["midday"], "trial_slugs": [POST]}})
+    assert ef.on(MID) and ef.on(MID + "-2") and ef.on(POST)
+    assert not ef.on(EVE) and not ef.on(PRE) and not ef.on("postmarket-2026-12-22")
+
+
+def test_switching_on_turns_on_every_structured_step(root):
+    import creative_director
+    import editorial_coordinator
+    import post_budget
+    import provider_ready
+    assert produce.controller_on(MID)
+    assert all(post_budget.phase_on(p, MID) for p in ef.PHASES)
+    assert creative_director.trial(MID) and editorial_coordinator.enabled(MID) and provider_ready.hold(MID)
+
+
+# ---------------------------------------------------------------- the stages
+
+def test_same_stages_in_the_same_order():
+    for slug in (MID, EVE, POST):
+        got = ef.stages(slug, produce.STAGES)
+        assert [(s.name, s.model, s.paid) for s in got] == [(s.name, s.model, s.paid) for s in produce.STAGES]
+    changed = {slug: {a.name for a, b in zip(ef.stages(slug, produce.STAGES), produce.STAGES) if a != b} for slug in (MID, POST)}
+    assert changed == {MID: {"market", "selection", "facts", "slides", "art", "done"}, POST: {"market", "facts"}}
+
+
+def test_every_command_names_a_real_script_and_command():
+    for slug in (MID, POST):
+        for st in ef.stages(slug, produce.STAGES):
+            line = " ".join(st.cmd)
+            assert all((REPO / x).is_file() for x in re.findall(r"engine/\w+\.py", line)), line
+            for cmd in re.findall(r"edition_flow\.py (\S+)", line):
+                assert f'"{cmd}"' in (REPO / "engine/edition_flow.py").read_text()
+
+
+def runner(d, slug, log, park=None):
+    stages = ef.stages(slug, produce.STAGES)
+
+    def run(argv):
+        st = next(s for s in stages if [produce.fill(x, slug) for x in s.cmd] == argv)
+        log.append(st.name)
+        if st.name == park:
+            return SimpleNamespace(returncode=75, stdout="waiting for the pick", stderr="")
+        for o in st.outputs:
+            p = (d / produce.fill(o, slug)).resolve()
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(json.dumps({"stage": st.name}))
+        return SimpleNamespace(returncode=0, stdout="ok", stderr="")
+    return run
+
+
+def test_resume_after_the_cover_pick_pays_for_nothing_twice(tmp_path, monkeypatch):
+    import step_result
+    monkeypatch.setattr(step_result, "record", lambda *a: None)
+    d = tmp_path / "studio/carousels" / EVE
+    d.mkdir(parents=True)
+    log = []
+    produce.run(EVE, runner(d, EVE, log, park="pick"), d)
+    assert log[-1] == "pick" and "subject.json" in {p.name for p in d.iterdir()}
+    log.clear()
+    produce.run(EVE, runner(d, EVE, log), d)
+    paid = {s.name for s in produce.STAGES if s.model != "none"}
+    assert not {"facts", "plan", "slides", "creative", "options"} & set(log)
+    assert [x for x in log if x in paid][0] == "art" and log[-1] == "done"
+
+
+def controller_branch(tmp_path, slug, picked, on=True):
+    """the controller part of planner_studio_run.sh with a controller that fails → the planners it would start, and rc"""
+    text = (REPO / "engine/planner_studio_run.sh").read_text()
+    a = text.index('  elif python3 engine/produce.py run "${SLUG:-}"')
+    part = "if false; then :\n" + text[a:text.index("for planner in $order", a)].rsplit("fi", 1)[0]
+    (tmp_path / "engine").mkdir()
+    (tmp_path / "engine/produce.py").write_text("print('render  failed  contrast')\nraise SystemExit(1)\n")
+    (tmp_path / "engine/edition_flow.py").write_text((REPO / "engine/edition_flow.py").read_text())
+    ef.write(tmp_path / "studio/model-routing.json", {"controller": {"editions": ["evening"] if on else []}})
+    (tmp_path / "studio/carousels" / slug).mkdir(parents=True)
+    if picked:
+        (tmp_path / "studio/carousels" / slug / ".cover-pick").write_text("a")
+    script = f'SLUG={slug}; tmp={tmp_path}; rc=1; order="sol claude-sonnet"; cargs=\n{part}\necho "END order=$order rc=$rc"'
+    out = subprocess.run(["bash", "-c", script], cwd=tmp_path, capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr
+    return out.stdout.strip().splitlines()[-1]
+
+
+def test_a_failure_after_the_pick_never_starts_a_planner(tmp_path):
+    assert controller_branch(tmp_path, EVE, picked=True) == "END order= rc=1"
+    assert "render  failed" in (tmp_path / "result.txt").read_text()
+
+
+@pytest.mark.parametrize("slug,picked,on", [(EVE, False, True), (EVE, True, False), (PRE, True, True)])
+def test_every_other_failure_still_has_the_planner(tmp_path, slug, picked, on):
+    assert controller_branch(tmp_path, slug, picked, on) == "END order=sol claude-sonnet rc=1"
+
+
+# ---------------------------------------------------------------- market
+
+def chart(o=100.0, c=101.0, day=DAY, live=None):
+    def fetch(url):
+        sym = {"%5ENSEI": "^NSEI", "%5EBSESN": "^BSESN", "%5ENSEBANK": "^NSEBANK"}[re.search(r"chart/([^?]+)", url)[1]]
+        at = int(datetime.fromisoformat(f"{day}T09:15:00+05:30").timestamp())
+        end = int(datetime.fromisoformat(f"{day}T15:30:00+05:30").timestamp())
+        return json.dumps({"chart": {"result": [{"meta": {"symbol": sym, "regularMarketTime": end, "regularMarketPrice": live},
+                                                 "timestamp": [at], "indicators": {"quote": [{"open": [o], "close": [c]}]}}]}})
+    return fetch
+
+
+def test_post_market_after_midnight_reads_its_own_session_once(root, monkeypatch):
+    seen = []
+
+    def gate(kind, slug, now=None):
+        seen.append(now)
+        market_gate.record(slug, {"ok": True, "session": DAY, "closes": {}})
+        return 0
+    monkeypatch.setattr(market_gate, "gate", gate)
+    now = datetime.fromisoformat("2026-12-22T00:40:00+05:30")
+    assert ef.market(POST, now, chart()) == 0
+    assert seen[0].date().isoformat() == DAY
+    assert ef.moves(POST)["Nifty 50"] == {"open": "100.00", "value": "101.00", "pct": "+1.00%"}
+    assert ef.market(POST, now, lambda url: pytest.fail("read twice")) == 0 and len(seen) == 1
+
+
+def test_a_null_close_uses_the_final_price_and_a_missing_one_stops(root, monkeypatch):
+    from datetime import date
+    day = date.fromisoformat(DAY)
+    assert ef.session("Sensex", day, chart(c=None, live=99.0))["value"] == "99.00"
+    with pytest.raises(ValueError):
+        ef.session("Sensex", day, chart(c=None))
+    monkeypatch.setattr(market_gate, "gate", lambda *a: 0)
+    assert ef.market(POST, datetime.fromisoformat(f"{DAY}T16:10:00+05:30"), chart(c=None)) == 1
+
+
+@pytest.mark.parametrize("now,session,live,closed", [
+    ("2026-12-21T12:30:00+05:30", "2026-12-18", True, False), ("2026-12-21T19:30:00+05:30", "2026-12-21", False, False)])
+def test_a_deep_dive_waits_for_no_close(root, now, session, live, closed):
+    assert ef.market(MID, datetime.fromisoformat(now), lambda url: pytest.fail("no fetch")) == 0
+    g = ef.read(ef.folder(MID) / "market-gate.json")
+    assert (g["session"], g["market_open"], g["closed_day"]) == (session, live, closed)
+
+
+def test_a_sunday_deep_dive_says_the_day_is_closed(root):
+    slug = "midday-2026-12-20"
+    ef.market(slug, datetime.fromisoformat("2026-12-20T12:30:00+05:30"))
+    g = ef.read(ef.folder(slug) / "market-gate.json")
+    assert g["closed_day"] and not g["market_open"] and g["session"] == "2026-12-18"
+
+
+def test_closes_become_one_fact_and_slide_two(root):
+    import editorial
+    d = ef.folder(POST)
+    ef.write(d / "session.json", {n: {"open": "25,000.00".replace(",", ""), "value": "25100.00"} for n in ef.INDICES})
+    ef.write(d / "facts.json", {"facts": [{"id": "F01", "text": "x"}]})
+    (d / "notes.md").write_text("| Key | Fact |\n|---|---|\n| F01 | x | w | s | — | OK |\n\nend\n")
+    assert ef.closes(POST) == 0 and ef.closes(POST) == 0          # twice: one row
+    assert (d / "notes.md").read_text().count("| F91 |") == 1
+    assert [f["id"] for f in ef.read(d / "facts.json")["facts"]] == ["F01", "F91"]
+    slides = [{}, {"heading": "h", "bullets": ["x"]}, {}]
+    assert ef.close_rows(POST, slides)
+    assert slides[1]["copy"][0] == "Nifty 50 25,100.00 +0.40% vs open" and "bullets" not in slides[1]
+    assert editorial.market_issues(POST, slides[1], slides[1]["copy"]) == []
+
+
+def test_the_words_call_leaves_the_index_rows_alone():
+    import slide_build
+    mine = {"block": "rows", "rows": [{"name": "Nifty 50"}], "copy": ["Nifty 50 25,100.00"], "lockedFields": ["block", "rows", "copy"]}
+    spec = {"slides": [{}, dict(mine), {}]}
+    slide_build.merge(spec, [2], {"2": {"block": "para", "rows": [{"name": "Oil"}], "copy": ["Oil fell"]}})
+    assert {k: spec["slides"][1][k] for k in mine} == mine
+
+
+def test_post_market_reads_the_sessions_stories_not_the_mornings(tmp_path, monkeypatch):
+    import fact_pack
+    monkeypatch.setattr(fact_pack, "ROOT", tmp_path)
+    for name, url in (("candidates", "https://am/1"), ("post-candidates", "https://pm/1")):
+        ef.write(tmp_path / f"news/morning/{DAY}/{name}.json", {"candidates": [{"headline": "h", "links": [url]}]})
+    assert "https://am/1" not in str(fact_pack.candidate_urls(POST, 3)) and "https://pm/1" in str(fact_pack.candidate_urls(POST, 3))
+    assert "https://am/1" in str(fact_pack.candidate_urls(PRE, 3))
+
+
+# ---------------------------------------------------------------- the subject and its facts
+
+def test_the_menus_top_pick_with_the_rest_in_reserve(root):
+    menu(root)
+    assert ef.subject(MID) == 0
+    s = ef.read(ef.folder(MID) / "subject.json")
+    assert s["id"] == "c1" and not s["editor"] and [r["id"] for r in s["reserve"]] == ["c2"]
+    assert ef.read(ef.menu_path(MID))["status"] == "building"
+
+
+def test_the_editors_pick_and_link_have_no_understudy(root, monkeypatch):
+    import menu_one
+    menu(root, chosen="c2", by="editor")
+    ef.subject(MID)
+    s = ef.read(ef.folder(MID) / "subject.json")
+    assert s["id"] == "c2" and s["editor"] and s["reserve"] == []
+    monkeypatch.setattr(menu_one, "request", lambda: {"note": "Editor's story link: https://x.com/a. Keep it short"})
+    ef.subject(MID)
+    s = ef.read(ef.folder(MID) / "subject.json")
+    assert s["urls"] == ["https://x.com/a"] and s["editor"] and not s["reserve"]
+
+
+def test_no_menu_skipped_or_all_repeats_stops_before_any_spend(root, monkeypatch):
+    import menu_one
+    assert ef.subject(MID) == 1
+    menu(root, status="skipped")
+    assert ef.subject(MID) == 1
+    menu(root)
+    monkeypatch.setattr(menu_one, "exclusions", lambda d, e: [{"subject": "Belrise Industries block deal"}, {"subject": "Cement prices rise south"}])
+    assert ef.subject(MID) == 1
+
+
+@pytest.fixture
+def packs(root, monkeypatch):
+    """trial_facts with an answer per call; returns the calls it got"""
+    import trial_facts
+    calls, answers = [], []
+
+    def run(slug, fresh=False, urls=None, brief="", need=4):
+        calls.append({"urls": urls, "brief": brief, "need": need})
+        return answers.pop(0)
+    monkeypatch.setattr(trial_facts, "run", run)
+    monkeypatch.setattr(ef, "ticker_for", lambda name, fetch=None: "BELRISE")
+    return SimpleNamespace(calls=calls, answers=answers)
+
+
+def test_facts_come_from_one_call_about_the_subject(root, packs):
+    menu(root)
+    ef.write(root / f"news/morning/{DAY}/post-candidates.json", {"candidates": [
+        {"headline": "Belrise Industries shares slide", "links": ["https://b/1"]}, {"headline": "Rupee ends flat", "links": ["https://b/2"]}]})
+    ef.subject(MID)
+    packs.answers.append("FACTS DONE")
+    assert ef.facts(MID) == 0
+    assert packs.calls == [{"urls": ["https://a/1", "https://b/1"], "brief": packs.calls[0]["brief"], "need": ef.MIN_FACTS}]
+    assert "Belrise Industries block deal" in packs.calls[0]["brief"]
+    assert ef.read(ef.folder(MID) / "subject.json")["ticker"] == "BELRISE"
+
+
+def test_a_thin_subject_gives_way_once(root, packs):
+    menu(root)
+    ef.subject(MID)
+    packs.answers += ["too few", "FACTS DONE"]
+    assert ef.facts(MID) == 0 and len(packs.calls) == 2
+    assert ef.read(ef.folder(MID) / "subject.json")["id"] == "c2"
+    packs.answers += ["too few"]
+    assert ef.facts(MID) == 3 and len(packs.calls) == 3          # nothing left in reserve
+
+
+def test_the_editors_thin_pick_is_never_swapped(root, packs):
+    menu(root, chosen="c1", by="editor")
+    ef.subject(MID)
+    packs.answers += ["too few"]
+    assert ef.facts(MID) == 3 and ef.read(ef.folder(MID) / "subject.json")["id"] == "c1"
+
+
+def test_a_famous_business_is_handed_over_before_any_call(root, packs):
+    data = menu(root)
+    data["candidates"][0]["subject"] = "Reliance Industries splits Jio"
+    ef.write(ef.menu_path(MID), data)
+    ef.subject(MID)
+    assert ef.facts(MID) == 3 and packs.calls == []
+
+
+def test_ticker_is_found_never_guessed():
+    quotes = json.dumps({"quotes": [{"symbol": "BEL.NS", "longname": "Bharat Electronics Limited"},
+                                    {"symbol": "BELRISE.NS", "longname": "Belrise Industries Limited"}]})
+    assert ef.ticker_for("Belrise Industries (auto parts)", lambda u: quotes) == "BELRISE"
+    assert ef.ticker_for("Zen Technologies", lambda u: quotes) == ""
+    assert ef.ticker_in(["shares of X (NSE: M&M) rose"]) == "M&M" and ef.ticker_in(["the NSE said"]) == ""
+
+
+def test_shelf_and_tidy(root):
+    d = ef.folder(MID)
+    (root / "bookmarks/marble").mkdir(parents=True)
+    (root / "bookmarks/marble-2").mkdir()
+    ef.write(d / "carousel.json", {"slides": [{"type": "cover"}, {"kicker": "The twist"}, {"kicker": "Belrise Industries"}]})
+    ef.write(root / f"studio/posters/{MID}-cover/poster.json", {"coverTest": {"artwork": {"chose": "bm-marble-2", "why": "the stone"}}})
+    (root / "studio/shapes.json").write_text((REPO / "studio/shapes.json").read_text())
+    assert ef.shelf(MID) == 0 and ef.tidy(MID) == 0
+    spec = ef.read(d / "carousel.json")
+    assert spec["artShelf"] == {"bookmark": "marble-2", "why": "the stone"}
+    assert "kicker" not in spec["slides"][1] and spec["slides"][2]["kicker"] == "Belrise Industries"

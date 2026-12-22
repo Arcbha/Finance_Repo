@@ -204,7 +204,14 @@ def controller_on(slug):
         c = json.loads((ROOT / "studio/model-routing.json").read_text()).get("controller") or {}
     except (OSError, ValueError):
         return False
-    return bool(c.get("enabled")) or slug in (c.get("trial_slugs") or [])
+    import edition_flow
+    return bool(c.get("enabled")) or slug in (c.get("trial_slugs") or []) or edition_flow.on(slug)
+
+
+def stages_for(slug):
+    """the stages of this post's edition: STAGES for pre-market; engine/edition_flow.py swaps what the others need"""
+    import edition_flow
+    return edition_flow.stages(slug, STAGES)
 
 
 def same_inputs(slug, st, ins, outs, old, d):
@@ -212,7 +219,7 @@ def same_inputs(slug, st, ins, outs, old, d):
     changed upstream in another run). Checked for inputs no later stage rewrites (facts.json, the candidates); a shared file such
     as carousel.json is every later stage's output, so its digest says nothing about this stage."""
     later, seen = set(), False
-    for x in STAGES:
+    for x in stages_for(slug):
         if seen:
             later |= {str((d / fill(o, slug)).resolve()) for o in x.outputs}
         seen = seen or x.name == st.name
@@ -271,7 +278,7 @@ def adopt(slug, d=None):
     (2026-12-22, test 3 of premarket-2026-12-22: the facts, Sol plan and Opus cover were saved; the slides were not)."""
     d = d or ROOT / "studio/carousels" / slug
     got = []
-    for st in STAGES:
+    for st in stages_for(slug):
         if st.name in ALWAYS:
             continue
         if st.name not in ADOPTABLE:
@@ -330,7 +337,8 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=()):
     # a redo is done once per build request: when that run dies and is taken up again, the stages it redid stay done
     redo = tuple(x for x in redo if not redone(d, x))
     new_pick(d)
-    for i, st in enumerate(STAGES):
+    stages = stages_for(slug)
+    for i, st in enumerate(stages):
         if st.paid and not layout_ok:
             out.append(StepResult(st.name, "blocked", ["cover and slide layouts have not passed their placeholder checks"]))
             break
@@ -342,7 +350,7 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=()):
         # (2026-12-22: re-plan premarket-2026-12-22 with the new house checks, keep its Opus cover call)
         if st.name in redo:
             (d / f".produce-{st.name}.json").unlink(missing_ok=True)
-        later = () if always else [x.name for x in STAGES[i + 1:] if x.name not in keep]
+        later = () if always else [x.name for x in stages[i + 1:] if x.name not in keep]
         r = run_stage(slug, st, runner, d, reuse=(not upstream_ran or st.name in keep) and not always and st.name not in redo,
                       fresh=st.name in redo, on_dispatch=lambda: outdate(d, later, st.name))
         upstream_ran = upstream_ran or (r.status == "done" and not always)

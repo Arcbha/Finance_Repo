@@ -189,6 +189,10 @@ if [ "$isolated" = 1 ] || python3 -c 'import sys;sys.path.insert(0,"engine");imp
   elif grep -Eq '^pick[[:space:]]+parked' "$tmp/controller.txt"; then
     # waiting for the editor's cover pick (jobs.py block COVER OPTIONS): the run ends here, no planner takes over
     cat "$tmp/controller.txt"; rc=0; who=controller; order=
+  elif python3 engine/edition_flow.py after-pick "${SLUG:-}"; then
+    # the cover is picked, so only code-run stages are left: a planner started here re-read the whole post (evening-2026-12-21:
+    # 22.4M Sol tokens, 81 tool calls). The run ends with the failed stage named; Retry continues from that stage (E-120).
+    tee "$tmp/result.txt" < "$tmp/controller.txt"; rc=1; who=controller; order=
   else
     cat "$tmp/controller.txt"
     printf '\n\nCONTROLLER REPORT (code already ran these stages; continue from the first one not done, never redo a done one):\n%s\n' \

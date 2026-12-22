@@ -59,7 +59,8 @@ def phase_on(name, slug=None):
         return True
     if slug and slug in ((((econ.get("budget") or {}).get("phase_slugs") or {}).get(name)) or []):
         return True                    # one phase for one named post (2026-12-22: the fact pack alone for premarket-2026-12-23)
-    return name in CONTROLLER_PHASES and controller_trial(slug)
+    import edition_flow
+    return (name in CONTROLLER_PHASES and controller_trial(slug)) or (name in edition_flow.PHASES and edition_flow.on(slug))
 
 
 def factor():

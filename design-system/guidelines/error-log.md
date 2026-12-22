@@ -1240,3 +1240,12 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
   write a note before the request leaves. An unknown outcome is never asked again in the same run, and asked once more by the next.
   Checkpoints carry their request, run and time. A changed brief gets a new file name; a slide with a new story drops its picture.
 - Check: `engine/test_failure_paths.py`.
+
+## E-120 · 2026-12-23 · Midday and evening still ran as agent loops; one failure after the cover pick re-read the whole post
+- Symptom: midday-2026-12-21 made 835 DeepSeek requests (386 for facts, plan and copy). evening-2026-12-21's step after the cover pick
+  used 22.4M Sol tokens in 81 tool calls. A post-market post on the controller would have read the morning's stories.
+- Cause: the controller only knew the pre-market's start (candidates.json, a roundup), and anything it could not finish went to a
+  planner, also when only code-run stages were left. `fact_pack.candidate_urls` read `candidates.json` for every edition.
+- Rule: an edition differs in its start, never in a copy of the stages (`engine/edition_flow.py`). After the cover pick a failure on
+  those editions stops with its stage named; Retry continues there. A rule the plan can meet is asked for in the plan call.
+- Check: `engine/test_edition_flow.py`, `engine/test_edition_plan.py`.
