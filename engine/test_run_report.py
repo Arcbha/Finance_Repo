@@ -24,7 +24,7 @@ def make(root, monkeypatch, paid, calls):
              "detail": {"input": 10, "cache_read": 20, "cache_write": 5, "output": 25}, "attempt": {"turns": 6}},
             {"model": "codex-account", "session_pct": None, "reading": "unavailable"}]}}}))
     rows = [{"at": "2099-01-04T01:01:00Z", "run": RUN, "step": "controller:facts", "status": "done"},
-            {"at": "2099-01-04T01:02:00Z", "run": RUN, "step": "plan", "calls": calls},
+            {"at": "2099-01-04T01:02:00Z", "run": RUN, "step": "plan", "status": "done", "calls": calls},
             {"at": "2099-01-04T01:02:30Z", "run": RUN, "step": "controller:plan", "status": "done"},
             {"at": "2099-01-04T00:30:00Z", "run": "older", "step": "controller:render", "status": "failed"}]
     (d / "steps.jsonl").write_text("\n".join(map(json.dumps, rows)))
@@ -61,3 +61,14 @@ def test_unmetered_sol_is_marked_estimated_and_metered_sol_is_not(tmp_path, monk
     assert "6.0 % of a Claude session" in text
     p = make(tmp_path / "b", monkeypatch, {}, sol(tokens=1234))["stages"]["plan"]["models"]["sol"]
     assert p["standing"] == "recorded" and p["input"] == 1234
+
+
+def test_scorecard_uses_the_receipt_and_names_a_mismatch(tmp_path, monkeypatch):
+    import step_result
+    make(tmp_path, monkeypatch, {}, sol())
+    monkeypatch.setattr(step_result, "ROOT", tmp_path)
+    monkeypatch.setattr(step_result, "ledger", lambda slug: tmp_path / "studio/carousels" / slug / "steps.jsonl")
+    card = step_result.scorecard(SLUG, RUN)
+    assert card["providers"]["deepseek"]["calls"] == 3 and card["providers"]["claude"]["pct"] == 6.0
+    assert "deepseek 3 metered, 2 in stage records ✗" in card["requests"] and "sol 1 called, not metered" in card["requests"]
+    assert "requests" not in step_result.scorecard(SLUG, "some-other-run")

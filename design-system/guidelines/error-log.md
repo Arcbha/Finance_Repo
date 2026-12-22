@@ -1271,4 +1271,8 @@ opened its three sheets with the Read tool. Call 2 (14,205 tokens) only took "#C
 **Rule.** What code can settle never costs a call: `creative_director.named_inks` turns palette hexes into token names and drops a hex that
 sits beside its colour word (every post). Switch `13_lean_creative` (test slug only until measured): sheets travel inside the message,
 one request, and a repair returns only the changed parts, laid over the answer and checked again as a whole.
+**Also (what a call is sent).** Every controller call was rebuilt offline: none carries an earlier conversation, repository instructions or
+shell output. The lean cover brief drops repeats (source columns, ids inside paths, long example text): 19,079 → 14,370 characters.
+**Also (one run, one count).** The scorecard of a run reads the provider receipt (test 15: DeepSeek 4 requests, Claude 3 %; the card had
+shown neither), and `run_report.reconcile` sets the metered requests against the stage records, with ✗ where they differ.
 **Check.** `engine/test_lean_creative.py`; `python3 engine/run_report.py <run>` shows requests and tokens per stage.
