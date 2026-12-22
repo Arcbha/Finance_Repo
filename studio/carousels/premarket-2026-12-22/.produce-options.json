@@ -1,0 +1,26 @@
+{
+  "step": "options",
+  "status": "failed",
+  "problems": [
+    "· c claim: emphasis accent_text reads 2.6:1 → black (6.7:1)",
+    "COVER OPTIONS FAILED: poster.py concepts exit 1",
+    "✗ the story names Vedanta — cover-strategy.md must name the leader whose real photo carries the cover or a slide (e.g. Anil Agarwal), or a line `No leader face: <≥ 8-word reason>` (COVER-PLAYBOOK §7h)"
+  ],
+  "calls": [
+    {
+      "model": "seedream",
+      "seconds": 39.7,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "5b48265d7da6a203f11d1c1328fc33dabba3556e1c9e9471df26f2da0b62ec57",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-22-cover/cover-spec.json": "d845e80f1b3ecdf587558aefc491504735f07881a87cfa40ab89bec550e2e31c"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-22-cover/concepts/concepts.json": "70f5041cbceb46e54e66d5d725ed2a266a42a357b377fcb048f41e7c236781b6"
+  },
+  "at": "2026-12-22T19:27:21+00:00",
+  "req": "build-20261223-003553-premarket-2026-12-22",
+  "attempt": "51144471688.1"
+}

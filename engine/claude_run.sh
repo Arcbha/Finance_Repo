@@ -42,9 +42,15 @@ elif [ -n "${CLAUDE_RUN_VISION:-}" ]; then
   # sheets' folder; no settings, no MCP, an empty working folder (no CLAUDE.md / AGENTS.md)
   ALLOW=(--tools Read --allowedTools Read --strict-mcp-config --setting-sources "" --add-dir "$CLAUDE_RUN_VISION")
   CWD="$(mktemp -d "${RT:-/tmp}/claude-vision.XXXXXX")"
+elif [ -n "${CLAUDE_RUN_STREAM:-}" ]; then
+  # 2026-12-23 (engine/claude_stream.py): a fixed list of messages with their pictures inside, no tools: one model request each
+  ALLOW=(--system-prompt "You review finished Instagram slides for an Indian markets page. Answer only with the JSON asked for."
+         --tools "" --strict-mcp-config --setting-sources "")
+  CWD="$(mktemp -d "${RT:-/tmp}/claude-stream.XXXXXX")"
 fi
 # CLAUDE_RUN_MAX_TURNS (engine/call_limits.py, PR 4): a structured call has a hard turn cap, so it can never become an agent loop
 [ -n "${CLAUDE_RUN_MAX_TURNS:-}" ] && ALLOW+=(--max-turns "$CLAUDE_RUN_MAX_TURNS")
+STREAM_PY="$PWD/engine/claude_stream.py"
 declare -A TOK=( [A]="${CLAUDE_TOKEN_A:-}" [B]="${CLAUDE_TOKEN_B:-}" [main]="${OAUTH_SECRET:-${KEY_SECRET:-}}" )
 have=(); for l in main B A; do   # tie order only — accounts.py order puts the most weekly usage left first (editor 2026-11-29)
   t="$(printf '%s' "${TOK[$l]}" | tr -d '[:space:]')"; [ -n "$t" ] && TOK[$l]="$t" && have+=("$l"); done
@@ -74,6 +80,9 @@ try_accounts() {   # one pass, best account first: 0 ok · 1 failed · 75 none c
     if [ -n "${CLAUDE_RUN_TEXT:-}" ]; then
       (cd "$CWD" && "${tmo[@]}" claude -p "$(cat $RT/claude_prompt.md)" --permission-mode acceptEdits "${MODEL_ARGS[@]}" --output-format text "${ALLOW[@]}") > $RT/claude_out.json 2> $RT/claude_err.txt
       rc=$?; cat $RT/claude_out.json $RT/claude_err.txt > $RT/claude_attempt.txt
+    elif [ -n "${CLAUDE_RUN_STREAM:-}" ]; then
+      (cd "$CWD" && "${tmo[@]}" python3 "$STREAM_PY" "$CLAUDE_RUN_STREAM" --permission-mode acceptEdits "${MODEL_ARGS[@]}" "${ALLOW[@]}") > $RT/claude_out.json 2> $RT/claude_err.txt
+      rc=$?; python3 engine/claude_cost.py text $RT/claude_out.json $RT/claude_err.txt > $RT/claude_attempt.txt
     else
       (cd "$CWD" && "${tmo[@]}" claude -p "$(cat $RT/claude_prompt.md)" --permission-mode acceptEdits "${MODEL_ARGS[@]}" --output-format json "${ALLOW[@]}") > $RT/claude_out.json 2> $RT/claude_err.txt
       rc=$?; python3 engine/claude_cost.py text $RT/claude_out.json $RT/claude_err.txt > $RT/claude_attempt.txt

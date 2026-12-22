@@ -415,7 +415,7 @@ def art(slug, nums=None):
     spec = load(slug)
     import compose
     N = len(spec["slides"])
-    made = 0
+    made, missed = 0, []
     pack, allowed = facts(slug), layouts()
     for n, s in enumerate(spec["slides"], 1):
         if (nums and n not in nums) or not compose.composable(s, n, N) or s.get("seedreamAssets") or not s.get("art"):
@@ -441,7 +441,11 @@ def art(slug, nums=None):
                "--prompt", s["art"]] + sum((["--ref", r] for r in refs), [])
         r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
         if r.returncode:
-            print(f"slide {n}: Seedream failed: {(r.stderr or r.stdout).strip()[-200:]}")
+            why = f"slide {n}: Seedream failed: {(r.stderr or r.stdout).strip()[-200:]}"
+            print(why)
+            import provider_ready
+            if provider_ready.outage(why):
+                missed.append(why)
             continue
         result = json.loads(r.stdout.strip().splitlines()[-1])
         path = result.get("path")
@@ -451,7 +455,8 @@ def art(slug, nums=None):
                 image_trial.record(folder(slug), n, "reused" if result.get("reused") else "generated", path, result.get("usage"))
             made += 1
             save(slug, spec)
-    print(f"{made} picture(s) made")
+    print("\n".join([f"{made} picture(s) made", *missed]))
+    art.missed = missed                            # an outage, not a refusal: the art stage waits and buys only these
     return made
 
 
@@ -506,6 +511,7 @@ def main():
         sys.exit(plan(a.slug, nums, a.overwrite))
     if a.cmd == "art":
         art(a.slug, nums)
+        sys.exit(3 if art.missed else 0)
     else:
         sys.exit(run(a.slug))
 

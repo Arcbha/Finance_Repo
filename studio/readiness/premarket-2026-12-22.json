@@ -1,12 +1,12 @@
 {
  "slug": "premarket-2026-12-22",
  "kind": "premarket",
- "at": "2026-12-22T23:31+05:30",
+ "at": "2026-12-23T00:52+05:30",
  "model_calls": 0,
  "commit": {
-  "sha": "ef18dd31",
-  "subject": "build-now: running build-20261222-232637-premarket-2026-12-22",
-  "date": "2026-12-22T23:29:59+05:30"
+  "sha": "5b9242e4",
+  "subject": "build-now: running build-20261223-003553-premarket-2026-12-22",
+  "date": "2026-12-23T00:39:33+05:30"
  },
  "deployed": {
   "PR 4 · execution limits (Sol/Sonnet/Opus)": true,
@@ -57,7 +57,7 @@
  "market": {
   "kind": "premarket",
   "session": "2026-12-21",
-  "checked": "2026-12-22T23:31+05:30",
+  "checked": "2026-12-22T06:45+05:30",
   "mode": "observe",
   "model_calls": 0,
   "closes": {

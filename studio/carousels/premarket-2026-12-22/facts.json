@@ -1,72 +1,11 @@
 {
  "slug": "premarket-2026-12-22",
- "at": "2026-12-22T23:31:25",
+ "at": "2026-12-23T00:52:53",
  "facts": [
   {
    "id": "F01",
-   "text": "AGI Infra shares were locked at a 20 per cent lower circuit at ₹306.40 apiece on the BSE on 22 December 2026, following reports of Enforcement Directorate searches at nine locations in Punjab.",
-   "who": "Investors and shareholders of AGI Infra Ltd",
-   "sources": [
-    "S07"
-   ],
-   "figures": [
-    "20",
-    "306.40"
-   ],
-   "verified_in": [
-    "S07"
-   ],
-   "cited": [
-    "S07"
-   ],
-   "status": "OK",
-   "reason": "article"
-  },
-  {
-   "id": "F02",
-   "text": "AGI Infra raised ₹275 crore through a qualified institutional placement, allotting 1.03 crore equity shares at ₹265 apiece.",
-   "who": "Investors and shareholders of AGI Infra Ltd",
-   "sources": [
-    "S07"
-   ],
-   "figures": [
-    "1.03cr",
-    "265",
-    "275cr"
-   ],
-   "verified_in": [
-    "S07"
-   ],
-   "cited": [
-    "S07"
-   ],
-   "status": "OK",
-   "reason": "article"
-  },
-  {
-   "id": "F03",
-   "text": "Acko Technology & Services filed a draft red herring prospectus with Sebi for an IPO comprising a fresh issue of shares worth Rs 1,250 crore and an offer for sale of up to 1.9 crore shares.",
-   "who": "Investors tracking Acko's public listing",
-   "sources": [
-    "S09"
-   ],
-   "figures": [
-    "1.9cr",
-    "1250cr"
-   ],
-   "verified_in": [
-    "S09"
-   ],
-   "cited": [
-    "S09"
-   ],
-   "status": "OK",
-   "reason": "article"
-  },
-  {
-   "id": "F04",
-   "text": "Vedanta Aluminium Metal approved a share buyback of up to 8 crore fully paid-up shares for ₹3,400 crore at ₹425 per share on 22 December 2026.",
-   "who": "Shareholders of Vedanta Aluminium Metal Limited",
+   "text": "Vedanta Aluminium approved a ₹3,400 crore share buyback at ₹425 per share on Tue 22 Dec 2026.",
+   "who": "Vedanta Aluminium shareholders and Indian retail investors",
    "sources": [
     "S13",
     "S14",
@@ -74,7 +13,30 @@
    ],
    "figures": [
     "3400cr",
-    "425",
+    "425"
+   ],
+   "verified_in": [
+    "S14"
+   ],
+   "cited": [
+    "S13",
+    "S14",
+    "S15"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "Vedanta Aluminium set a record date of Tue 29 Dec 2026 for its ₹3,400 crore buyback of up to 8 crore shares.",
+   "who": "Vedanta Aluminium shareholders",
+   "sources": [
+    "S13",
+    "S14",
+    "S15"
+   ],
+   "figures": [
+    "3400cr",
     "8cr"
    ],
    "verified_in": [
@@ -89,13 +51,32 @@
    "reason": "article"
   },
   {
-   "id": "F05",
-   "text": "Vedanta Aluminium Metal set a record date of 29 December 2026 for its share buyback; shares closed 0.39% lower at ₹343.75 on 22 December 2026.",
-   "who": "Shareholders of Vedanta Aluminium Metal Limited",
+   "id": "F03",
+   "text": "Vedanta Aluminium's ₹425 buyback price is a 23.6% premium to the stock's closing price on Tue 22 Dec 2026.",
+   "who": "Vedanta Aluminium shareholders",
    "sources": [
     "S13",
-    "S14",
-    "S15"
+    "S14"
+   ],
+   "figures": [
+    "23.6%",
+    "425"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S13",
+    "S14"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F04",
+   "text": "Vedanta Aluminium shares closed 0.39% lower at ₹343.75 on Tue 22 Dec 2026.",
+   "who": "Vedanta Aluminium shareholders",
+   "sources": [
+    "S13",
+    "S14"
    ],
    "figures": [
     "0.39%",
@@ -107,46 +88,20 @@
    ],
    "cited": [
     "S13",
-    "S14",
-    "S15"
+    "S14"
    ],
    "status": "OK",
    "reason": "corroborated"
   },
   {
-   "id": "F06",
-   "text": "The Nasdaq 100 fell 2% to an intraday low of 27,376 on 22 December 2026 as chip stocks sold off amid tighter semiconductor export restrictions to China.",
-   "who": "Indian investors tracking US technology stocks",
-   "sources": [
-    "S10",
-    "S12"
-   ],
-   "figures": [
-    "100",
-    "2%",
-    "27376"
-   ],
-   "verified_in": [
-    "S10"
-   ],
-   "cited": [
-    "S10",
-    "S12"
-   ],
-   "status": "OK",
-   "reason": "article"
-  },
-  {
-   "id": "F07",
-   "text": "Nvidia shares fell 5.3% and Advanced Micro Devices plunged 8% on 22 December 2026, while Broadcom shed 5.2%.",
-   "who": "Indian investors holding or tracking US semiconductor stocks",
+   "id": "F05",
+   "text": "Nvidia shares fell 5.3% on Tue 22 Dec 2026 as chip stocks sold off on proposed US chip export curbs to China.",
+   "who": "Global equity investors and Indian retail investors tracking AI stocks",
    "sources": [
     "S10"
    ],
    "figures": [
-    "5.2%",
-    "5.3%",
-    "8%"
+    "5.3%"
    ],
    "verified_in": [],
    "cited": [
@@ -156,35 +111,52 @@
    "reason": "no_match"
   },
   {
-   "id": "F08",
-   "text": "Brent crude prices climbed above $91 a barrel on 22 December 2026, extending gains for the fifth session amid Middle East tensions.",
-   "who": "Indian investors and businesses exposed to crude oil prices",
+   "id": "F06",
+   "text": "Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the chip export-curb selloff.",
+   "who": "Global equity investors",
    "sources": [
-    "S12"
+    "S10"
    ],
    "figures": [
-    "91"
+    "8%"
    ],
    "verified_in": [
-    "S12"
+    "S10"
    ],
    "cited": [
-    "S12"
+    "S10"
    ],
    "status": "OK",
    "reason": "article"
   },
   {
-   "id": "F09",
-   "text": "South Korea's Kospi declined 2.2% to 5,173.41 on 22 December 2026, with SK Hynix down 5.2% and Samsung Electronics down 3.6%.",
-   "who": "Indian investors tracking Asian markets",
+   "id": "F07",
+   "text": "Broadcom shares shed 5.2% on Tue 22 Dec 2026 amid the semiconductor selloff.",
+   "who": "Global equity investors",
+   "sources": [
+    "S10"
+   ],
+   "figures": [
+    "5.2%"
+   ],
+   "verified_in": [
+    "S10"
+   ],
+   "cited": [
+    "S10"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F08",
+   "text": "South Korea's Kospi declined 2.2% to 5,173.41 on Tue 22 Dec 2026 as chip stocks came under pressure.",
+   "who": "Asian equity investors",
    "sources": [
     "S12"
    ],
    "figures": [
     "2%",
-    "3.6%",
-    "5.2%",
     "5173.41"
    ],
    "verified_in": [
@@ -197,9 +169,9 @@
    "reason": "article"
   },
   {
-   "id": "F10",
-   "text": "Japan's Nikkei 225 fell 0.7% to 61,013.60 on 22 December 2026 as investors booked profits after recent gains.",
-   "who": "Indian investors tracking global markets",
+   "id": "F09",
+   "text": "Japan's Nikkei 225 fell 0.7% to 61,013.60 on Tue 22 Dec 2026.",
+   "who": "Asian equity investors",
    "sources": [
     "S12"
    ],
@@ -217,69 +189,111 @@
    "reason": "article"
   },
   {
-   "id": "F11",
-   "text": "Religare Broking assigned a 'Buy' rating to Mahindra & Mahindra with a target price of ₹4,387, implying upside of 26%, as one of its top picks for 2027.",
-   "who": "Retail investors considering Religare's 2027 stock recommendations",
+   "id": "F10",
+   "text": "Nasdaq 100 futures fell 1% on Tue 22 Dec 2026 as chip stocks slid on China curbs.",
+   "who": "Global equity investors",
    "sources": [
-    "S17"
+    "S12"
    ],
    "figures": [
-    "26%",
-    "4387"
+    "1%",
+    "100"
    ],
    "verified_in": [
-    "S17"
+    "S12"
    ],
    "cited": [
-    "S17"
+    "S12"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F11",
+   "text": "Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions.",
+   "who": "Indian retail investors and importers",
+   "sources": [
+    "S12"
+   ],
+   "figures": [
+    "91"
+   ],
+   "verified_in": [
+    "S12"
+   ],
+   "cited": [
+    "S12"
    ],
    "status": "OK",
    "reason": "article"
   },
   {
    "id": "F12",
-   "text": "Religare Broking assigned a 'Buy' rating to Punjab National Bank with a target price of ₹175, implying upside of 23.3%, as one of its top picks for 2027.",
-   "who": "Retail investors considering Religare's 2027 stock recommendations",
+   "text": "About 53% of India's exports to the US may face an extra 17% duty under the proposed Section 301 tariff measures, per a report cited on Tue 22 Dec 2026.",
+   "who": "Indian exporters and retail investors",
    "sources": [
-    "S17"
+    "S20",
+    "S21"
    ],
    "figures": [
-    "175",
-    "23.3%"
+    "17%",
+    "301",
+    "53%"
    ],
    "verified_in": [
-    "S17"
+    "S20"
    ],
    "cited": [
-    "S17"
+    "S20",
+    "S21"
    ],
    "status": "OK",
    "reason": "article"
   },
   {
    "id": "F13",
-   "text": "Nifty 50 closed at 25562.55 on Mon 21 December 2026, after recording its biggest monthly gain in more than six years in November 2026 by rising 13.5%.",
-   "who": "Indian equity investors tracking benchmark indices",
+   "text": "About 40% of India's exports to the US are expected to be exempted from additional tariffs under the proposed interim trade deal, per a report cited on Tue 22 Dec 2026.",
+   "who": "Indian exporters and retail investors",
    "sources": [
-    "S17"
+    "S20",
+    "S21"
    ],
    "figures": [
-    "13.5%",
-    "25562.55"
+    "40%"
    ],
+   "verified_in": [
+    "S20"
+   ],
+   "cited": [
+    "S20",
+    "S21"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F14",
+   "text": "India and the US announced the substantial conclusion of negotiations for an interim Bilateral Trade Agreement on 14 Dec 2026.",
+   "who": "Indian exporters and retail investors",
+   "sources": [
+    "S20",
+    "S21"
+   ],
+   "figures": [],
    "verified_in": [],
    "cited": [
-    "S17"
+    "S20",
+    "S21"
    ],
-   "status": "DROPPED",
-   "reason": "market_mismatch: Nifty 50 21 Dec — 13.5% (close: -0.65%)"
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
   }
  ],
  "usage": {
-  "input_tokens": 233,
+  "input_tokens": 4877,
   "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 4864,
-  "output_tokens": 893,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 997,
   "service_tier": "standard",
   "output_tokens_details": {
    "thinking_tokens": 0,

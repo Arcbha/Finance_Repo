@@ -346,3 +346,18 @@ def test_shelf_and_tidy(root):
     spec = ef.read(d / "carousel.json")
     assert spec["artShelf"] == {"bookmark": "marble-2", "why": "the stone"}
     assert "kicker" not in spec["slides"][1] and spec["slides"][2]["kicker"] == "Belrise Industries"
+
+
+def test_a_deep_dive_is_one_story_and_never_counted_as_a_roundup(tmp_path, monkeypatch):
+    """PR 439's reserve stories need five different stories; a deep dive has one (found when 439 and 444 were tested together)"""
+    import fact_pack
+    import post_budget
+    import reserve_stories
+    import trial_facts
+    monkeypatch.setattr(trial_facts, "ROOT", tmp_path)
+    (tmp_path / "studio/carousels" / "midday-2099-01-05").mkdir(parents=True)
+    monkeypatch.setattr(post_budget, "phase_on", lambda *a: True)
+    monkeypatch.setattr(fact_pack, "sources", lambda *a, **k: None)
+    monkeypatch.setattr(fact_pack, "draft", lambda *a, **k: [{"id": f"F{n:02}", "text": "x", "status": "OK", "cited": ["S1"]} for n in range(6)])
+    monkeypatch.setattr(reserve_stories, "fill", lambda *a: pytest.fail("a deep dive has no reserve stories"))
+    assert trial_facts.run("midday-2099-01-05", True, urls=["https://a.example/1"], brief="one subject", need=5).startswith("FACTS DONE")

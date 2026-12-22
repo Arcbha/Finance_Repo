@@ -37,6 +37,13 @@ cleanup() {
 trap cleanup EXIT
 python3 -c "import yaml" 2>/dev/null || python3 -m pip install --quiet PyYAML
 rm -f /tmp/codex_studio_reset /tmp/codex_auth_failed /tmp/claude.txt /tmp/planner_parked /tmp/flash-stages.jsonl "$RUNNER_TEMP/studio-roles-result.json"
+# 2026-12-23: Sol's own sessions (the planner, the controller's plan calls) were never in the run's receipt: every build from 19 Dec
+# on this path said "Codex unavailable" and no tokens. codex_run.sh appends each one here; carousel_usage.record adds them up.
+rm -f "$RUNNER_TEMP/codex-run-log.jsonl"
+# spend lines go here, never into the run's error text: run 1 of test 11 failed after 4 requests and its error read "502 Flash
+# calls · $0.25", the post's total since the morning (ChatGPT's audit, 2026-12-22)
+rm -f "$RUNNER_TEMP/run-cost-note"
+export RM_CODEX_USAGE_LOG="$RUNNER_TEMP/codex-run-log.jsonl"
 export RM_FLASH_LOG=/tmp/flash-stages.jsonl RM_FLASH_RELAY="http://127.0.0.1:$port"
 
 if [ "$workers" = deepseek ]; then
@@ -169,13 +176,22 @@ if [ "$isolated" = 1 ] || python3 -c 'import sys;sys.path.insert(0,"engine");imp
   RM_COVER_PICK=$(python3 -c 'import json,re,sys;r=json.load(open(sys.argv[1]));m=re.match(r"Cover option (\w)\b",str(r.get("note","")));print(m.group(1).lower() if m and r.get("kind")=="revise" else "")' "studio/schedule/build/$REQ.json" 2>/dev/null)
   RM_CONTROLLER_TEST=0; [ "$isolated" = 1 ] && RM_CONTROLLER_TEST=1
   export RM_COVER_PICK RM_CONTROLLER_TEST
+  # a provider outage inside a paid stage: the request waits and only that stage runs again (engine/produce.py, status "waiting").
+  # No planner takes over: it would do the finished stages' neighbours again with an open-ended worker
+  park_controller() {
+    grep -Eq '^[a-z]+[[:space:]]+waiting' "$1" && [ -s "${RUNNER_TEMP:-/tmp}/controller-waiting" ] || return 1
+    rc=75; order=; who=controller
+    resets=("$(cat "${RUNNER_TEMP:-/tmp}/controller-waiting")")
+    grep -E '^[a-z]+[[:space:]]+waiting' "$1" | tail -n 1 | tr -s ' ' > /tmp/provider_outage
+  }
+  rm -f "${RUNNER_TEMP:-/tmp}/controller-waiting" /tmp/provider_outage
   # Keep the common usage and quality reporting path even on failures.
   if [ "$isolated" = 1 ]; then
     order=
     who=controller
     # missing facts are the controller's own facts stage: one extraction, and it stops there when the pack comes up short
     # shellcheck disable=SC2086
-    if python3 engine/produce.py run "$SLUG" $cargs > "$tmp/result.txt" 2>&1; then rc=0; fi
+    if python3 engine/produce.py run "$SLUG" $cargs > "$tmp/result.txt" 2>&1; then rc=0; else park_controller "$tmp/result.txt" || true; fi
     # A preview or a successful export can be the last log line even on audit FAIL.
     # Only diagnose the render that just ran. Never mark a visual review passed here.
     audit="studio/carousels/$SLUG/audit.txt"
@@ -189,9 +205,11 @@ if [ "$isolated" = 1 ] || python3 -c 'import sys;sys.path.insert(0,"engine");imp
   elif grep -Eq '^pick[[:space:]]+parked' "$tmp/controller.txt"; then
     # waiting for the editor's cover pick (jobs.py block COVER OPTIONS): the run ends here, no planner takes over
     cat "$tmp/controller.txt"; rc=0; who=controller; order=
+  elif park_controller "$tmp/controller.txt"; then
+    cat "$tmp/controller.txt"
   elif python3 engine/edition_flow.py after-pick "${SLUG:-}"; then
     # the cover is picked, so only code-run stages are left: a planner started here re-read the whole post (evening-2026-12-21:
-    # 22.4M Sol tokens, 81 tool calls). The run ends with the failed stage named; Retry continues from that stage (E-120).
+    # 22.4M Sol tokens, 81 tool calls). The run ends with the failed stage named; Retry continues from that stage (E-121).
     tee "$tmp/result.txt" < "$tmp/controller.txt"; rc=1; who=controller; order=
   else
     cat "$tmp/controller.txt"
@@ -242,7 +260,7 @@ PY
       if [ "${#resets[@]}" -gt 0 ] || [ -n "$who" ]; then
         { cat "$tmp/prompt.md"; printf '\n\nNOTE: the Claude planner stopped (usage limit). Its work is on disk: read studio/jobs/%s.json and continue from the last finished stage; never redo a finished stage or a finished Seedream asset.\n' "$SLUG"; } > "$tmp/prompt-sol.md"
       else cp "$tmp/prompt.md" "$tmp/prompt-sol.md"; fi
-      bash engine/codex_run.sh "$tmp/prompt-sol.md" "$tmp/result.txt" medium || rc=$?
+      RM_CODEX_ROLE=planner bash engine/codex_run.sh "$tmp/prompt-sol.md" "$tmp/result.txt" medium || rc=$?
       [ "$rc" -eq 75 ] && resets+=("$(cat /tmp/codex_studio_reset 2>/dev/null)")
       ;;
   esac
@@ -328,11 +346,11 @@ for base in ("studio/carousels", "studio/flowviz"):
         break
 PY
 fi
-[ -n "${SLUG:-}" ] && python3 engine/stage_report.py "$SLUG" --note /tmp/claude.txt 2>/dev/null | tail -12 || true
+[ -n "${SLUG:-}" ] && python3 engine/stage_report.py "$SLUG" --note "$RUNNER_TEMP/run-cost-note" 2>/dev/null | tail -12 || true
 # the post's DeepSeek budget across all its runs (editor 2026-12-18, engine/post_budget.py) + the price factor re-measured from the bills
 if [ -n "${SLUG:-}" ] && [ "$workers" = deepseek ]; then
   python3 engine/post_budget.py calibrate >/dev/null 2>&1 || true
-  python3 engine/post_budget.py status "$SLUG" --live "$tmp/usage.json" 2>/dev/null | tee -a /tmp/claude.txt || true
+  python3 engine/post_budget.py status "$SLUG" --live "$tmp/usage.json" 2>/dev/null | tee -a "$RUNNER_TEMP/run-cost-note" || true
 fi
 
 if [ "$rc" -eq 75 ]; then
@@ -343,7 +361,11 @@ times = [datetime.fromisoformat(x) for x in sys.argv[1:] if x.strip()]
 print(min(times).isoformat() if times else (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat())
 PY
   touch /tmp/planner_parked /tmp/coordinator_limits
-  echo "Every planner (Claude Sonnet and Sol) is at its limit; parked until $(cat /tmp/codex_studio_reset)." | tee /tmp/claude.txt
+  if [ -s /tmp/provider_outage ]; then
+    echo "Provider out: $(cat /tmp/provider_outage). Parked until $(cat /tmp/codex_studio_reset); only this stage runs again." | tee /tmp/claude.txt
+  else
+    echo "Every planner (Claude Sonnet and Sol) is at its limit; parked until $(cat /tmp/codex_studio_reset)." | tee /tmp/claude.txt
+  fi
   exit 75
 fi
 if [ "$rc" -eq 0 ]; then

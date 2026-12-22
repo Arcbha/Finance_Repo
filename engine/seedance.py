@@ -53,12 +53,15 @@ RIGID_LOCK = ("Rigid objects keep their shape and attachments throughout. Never 
             "Only named moving parts may rotate about their actual fixed axes. ")
 
 
-def video_prompt(action, still=""):
-    """the action list + the house locks. `action` is the poster's motion.action (what moves and how); `still` names what must not."""
+def video_prompt(action, still="", avoid=""):
+    """the action list + the house locks. `action` is the poster's motion.action (what moves and how); `still` names what must not;
+    `avoid` is why the last take was refused (engine/repair_round.py)."""
     if not isinstance(action, str) or not action.strip() or len(action) > 1500:
         raise ImageError("Give a motion action of up to 1,500 characters: what moves in the picture and how.")
     keep = f" Everything else stays perfectly still: {still.strip().rstrip('.')}." if still and still.strip() else \
         " Everything else stays perfectly still."
+    if avoid and avoid.strip():
+        keep += f" The last take was refused, this must not happen again: {avoid.strip().rstrip('.')[:300]}."
     return (f"{action.strip().rstrip('.')}.{keep} The ground, the floor, the sky and the background never move or shake. "
             "The camera is locked off: no zoom, no pan, no tilt, no camera shake, no parallax. "
             f"{RIGID_LOCK}"
@@ -159,7 +162,7 @@ def generate(root, directory, key, slug, spec, *, sleep=time.sleep):
     plate_path = (root / str(plate)).resolve()
     if not plate_path.is_relative_to(folder.resolve()) or not plate_path.is_file():
         raise ImageError("The plate must be the poster's own rendered plate.")
-    prompt = video_prompt(spec.get("action"), spec.get("still") or "")
+    prompt = video_prompt(spec.get("action"), spec.get("still") or "", spec.get("avoid") or "")
     content = plate_path.read_bytes()
     with Image.open(BytesIO(content)) as image:
         fmt = {"PNG": "png", "JPEG": "jpeg", "WEBP": "webp"}.get(image.format)

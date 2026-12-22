@@ -34,15 +34,26 @@ def run(slug: str, fresh: bool = False, urls: list | None = None, brief: str = "
     urls = fact_pack.candidate_urls(slug, CANDIDATES) if urls is None else urls
     if not urls:
         return "Fact pack: no candidate links for today; run one capped facts stage."
-    fact_pack.sources(slug, urls)
+    if fresh:
+        fact_pack.sources(slug, urls, fresh=True)
+    else:
+        fact_pack.sources(slug, urls)
     article = post_budget.phase_on("article_figures", slug)
     try:
         rows = fact_pack.draft(slug, single_source=article, **more) if article else fact_pack.draft(slug, **more)
     except SystemExit as exc:                 # fewer than two sources fetched
         return f"Fact pack could not draft ({exc}); run one capped facts stage."
+    # a deep dive brings its own sources and tells one story: counting different stories is for roundups only
+    reserve, enough = more == {} and post_budget.phase_on("12_reserve_stories", slug), None
+    if reserve:
+        import reserve_stories
+        rows, count, enough = reserve_stories.fill(slug, rows, article)
     ok = [r for r in rows if r.get("status") == "OK"]
     rule = "printed in a fetched article (used as printed, attributed to it)" if article else "confirmed by two sources"
-    if len(ok) < need:
+    if reserve and not enough:
+        return (f"Fact pack: only {count} different stories qualified, reserve articles included (studio/carousels/{slug}/facts.md); a "
+                "post needs more. Nothing further was called.")
+    if not reserve and len(ok) < need:
         return (f"Fact pack drafted {len(rows)} rows but only {len(ok)} are {rule} (studio/carousels/{slug}/facts.md). Run ONE "
                 f"facts stage of at most {LOOKUPS} calls that fills the gap from those articles and writes notes.md; then use the "
                 "article's figure or a reserve story, never a longer search.")

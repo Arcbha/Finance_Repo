@@ -121,11 +121,13 @@ def offered_art(slug):
 def sheets_ready(slug, d):
     """the three sheets the creative call must see, made by code when a run skipped them (2026-12-22 test 5: no taste-sheet.jpg in
     the post folder → coverTest.artwork.taste "nothing" → gate "Artwork 60/40"). Zero model calls; a failure only leaves it out."""
+    import os
     import subprocess
     cmds = {"taste-sheet.jpg": ["engine/schedule.py", "art", "taste", slug], "recent.jpg": ["engine/sameness.py", "brief", slug],
             "palette-seeds.jpg": ["engine/palette_seeds.py", "fetch", str(d.relative_to(ROOT))]}
+    redo = ("taste-sheet.jpg", "recent.jpg") if os.environ.get("RM_PAID_FRESH") == "1" else ()    # a fresh run never studies an old sheet
     for name, cmd in cmds.items():
-        if not (d / name).is_file():
+        if name in redo or not (d / name).is_file():
             r = subprocess.run([sys.executable, *cmd], cwd=ROOT, capture_output=True, text=True)
             if r.returncode or not (d / name).is_file():
                 print(f"{name} not made ({' '.join(cmd)} exit {r.returncode}): {(r.stderr or r.stdout).strip()[-160:]}", file=sys.stderr)
@@ -392,7 +394,7 @@ def call(text, sheets, log_rows, model="opus", local_env=None):
     if os.environ.get("RM_STUDIO_ROLE_SOCKET") and local_env is None:
         import studio_role
         got = studio_role.call_role_server("creative-call", json.dumps({"prompt": text, "sheets": sheets}, ensure_ascii=False))
-        rc, reply, rows, error = (75 if got.get("retry_at") else 1 if got.get("error") else 0), got.get("result") or "", [], \
+        rc, reply, rows, error = (75 if got.get("retry_at") else 1 if got.get("error") else 0), got.get("result") or "", got.get("usage") or [], \
             str(got.get("error") or "")[:400]
     else:
         import studio_role

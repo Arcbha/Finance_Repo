@@ -45,6 +45,7 @@ fi
 if [ -n "${RM_CODEX_USAGE_LOG:-}" ]; then
   python3 - "$work" "$home" "$model" "$rc" "$RM_CODEX_USAGE_LOG" <<'PYCODE' || echo 'Could not log model usage.'
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -55,6 +56,10 @@ work, home, model, code, log = sys.argv[1:]
 row = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
        "outcome": "completed" if code == "0" else "failed",
        "measurements": capture_codex(Path(work), Path(home), model)}
+role = os.environ.get("RM_CODEX_ROLE")
+for m in row["measurements"]:
+    if role and m["model"] != "codex-account":
+        m.setdefault("role", role)
 with Path(log).open("a") as stream:
     stream.write(json.dumps(row) + "\n")
 PYCODE

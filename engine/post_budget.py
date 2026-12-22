@@ -269,8 +269,12 @@ def main():
         out = calibrate()
         print(json.dumps(out) if out else "too few billed runs to calibrate")
     elif a.cmd == "status":
-        spent = past(a.arg) + (calibrated(live_usage(a.live)) if a.live else 0)
-        print(f"{a.arg}: DeepSeek ${spent:.3f} of ${config()['ceiling']:.2f} · tier {tier(spent)}")
+        live = live_usage(a.live) if a.live else {}
+        spent = past(a.arg) + (calibrated(live) if live else 0)
+        if live:
+            print(f"This run: {int(live.get('requests') or 0)} DeepSeek request(s) · {edition_budget.total(live):,} tokens · "
+                  f"about ${calibrated(live):.3f}")
+        print(f"Whole post, every run so far — {a.arg}: DeepSeek ${spent:.3f} of ${config()['ceiling']:.2f} · tier {tier(spent)}")
     elif a.cmd == "reconcile":
         reconcile()
     else:

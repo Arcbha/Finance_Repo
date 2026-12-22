@@ -179,6 +179,10 @@ def notes_text(d):
 
 
 def slide_count(slug, spec):
+    import reserve_stories
+    short = reserve_stories.slides_of(slug)              # the facts stage found fewer stories than eight slides need
+    if short:
+        return short
     if spec.get("slides"):
         return len(spec["slides"])
     return 8
@@ -268,6 +272,19 @@ def numbered(notes):
     return re.sub(r"^\|\s*(\d{1,3})\s*\|", r"| R\1 |", notes or "", flags=re.M)
 
 
+MARKET_DROP = re.compile(r"(?i)\bdrop(?:ped|s)?\s+(?:by\s+|of\s+|as much as\s+)?(?:about\s+|nearly\s+|~)?[+−-]?[₹$]?\d")
+
+
+def status_text(line):
+    """the part of a notes line that can mark a fact unusable: in a fact table the key, sources and status cells, never the
+    fact or who column; elsewhere the line with market verbs taken out. Test 14 (2026-12-22): F07's fact "an ETF of chip
+    stocks dropped 3.9%" read as a DROPPED mark, so the night's lead story lost its only fact and the plan cited a source link."""
+    cells = line.split("|")
+    if line.lstrip().startswith("|") and len(cells) >= 7:
+        return " | ".join([cells[1]] + cells[4:])
+    return MARKET_DROP.sub(" ", line)
+
+
 def fact_index(notes):
     """the verified facts a slide may cite → {ID: its notes line(s)}. The ways desks write notes (Batch B, 2026-12-19):
     backticked keys (`n50cl`), an ID in a table's first column (F07, revQ2FY27), numbered rows (R1 after numbered()) and
@@ -279,10 +296,11 @@ def fact_index(notes):
         if line.startswith("#"):
             skip = bool(NOT_VERIFIED.search(line))
             continue
-        for sentence in re.split(r"(?<=[.;])\s+", line):
+        probe = status_text(line)
+        for sentence in re.split(r"(?<=[.;])\s+", probe):
             if re.search(r"(?i)\bdrop(?:ped)?\b", sentence):
                 dropped |= codes_in(sentence)
-        if skip or NOT_VERIFIED.search(line):
+        if skip or NOT_VERIFIED.search(probe):
             continue
         for k in re.findall(r"`([A-Za-z][\w-]{1,30})`", line):
             idx.setdefault(k, line)
@@ -290,6 +308,8 @@ def fact_index(notes):
         if m and m[1].lower() not in HEADER_CELLS:
             idx.setdefault(m[1], line)
         m = re.match(r"^\s*[-*]\s+\**(" + CODE + r")\b", line)
+        if m and re.match(r"^\s*[-*]\s+\**" + CODE + r"\**\s*[—–:-]?\s*<?https?://\S+>?\s*$", line):
+            m = None             # "- S12 — https://…" is a source link, not a fact (test 14: the plan cited S12, slides refused it)
         if m:
             idx[m[1]] = (idx[m[1]] + " " + line) if m[1] in idx else line
     return {k: v for k, v in idx.items() if k not in dropped}
@@ -696,6 +716,10 @@ def merge(slug, plan, d):
     spec = json.loads(cj.read_text()) if cj.is_file() else {"slug": slug, "slides": []}
     slides = spec.get("slides") or []
     n = len(plan["slides"])
+    if len(slides) > n:                                   # a shorter edition: the last story slides go, the follow slide stays
+        del slides[n - 1:-1]
+    while 1 < len(slides) < n and slides[-1].get("type") == "end":
+        slides.insert(-1, {"type": "statement", "text": ""})
     while len(slides) < n:
         slides.append({"type": "cover"} if not slides else ({"type": "end", "line": ""} if len(slides) == n - 1 else {"type": "statement", "text": ""}))
     for s, p in zip(slides, plan["slides"]):
@@ -784,9 +808,9 @@ def call(text, provider, cfg, log_rows):
             rc = 75 if got.get("retry_at") else (1 if got.get("error") else 0)
             out.write_text(got.get("result") or "")
             error = str(got.get("error") or "")[:400]
-            rows = []                           # the build's own Codex / Claude measurement counts these calls (once)
+            rows = got.get("usage") or []       # for this post's own rows; the account totals come from the build's measurement
         elif provider == "sol":
-            env = {**os.environ, "CODEX_RUN_BARE": "1",
+            env = {**os.environ, "CODEX_RUN_BARE": "1", "RM_CODEX_ROLE": "editorial-coordinator",
                    "RM_CODEX_USAGE_LOG": os.environ.get("RM_CODEX_USAGE_LOG") or str(t / "usage.jsonl")}
             proc = subprocess.run(["bash", "engine/codex_run.sh", str(t / "prompt.md"), str(out), "low"], cwd=ROOT, env=env,
                                   capture_output=True, text=True, timeout=1500)

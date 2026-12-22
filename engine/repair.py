@@ -122,14 +122,53 @@ def meaning_problem(s, clean, sources):
     return ""
 
 
-def check_patch(s, patch, sources):
-    """(clean patch, problem) — only word fields, figures locked"""
+LOCKED_GATES = {"Say what happened": {"heading"}, "Words per slide": {"dek"}}      # gates that mean a field without naming it
+
+
+def about(line, n):
+    """the part of a failing line that speaks of slide n (a gate lists several slides on one line)"""
+    gate, dot, said = line.split(" · want ")[0].partition(" · ")
+    parts = re.split(r"(?=\bslides? \d)|\s\|\s", said)
+    mine = [p for p in parts if re.match(rf"slides? (?:\d+, ?)*{n}\b", p)]
+    return gate + dot + (" ".join(mine) if mine else said)
+
+
+def flat(text):
+    return " ".join(re.findall(r"\w+", str(text or "").lower()))
+
+
+def pieces(quote):
+    """a reviewer joins a slide's lines with " / " or "…": each part of three words or more, as flat text"""
+    return [q for q in (flat(x) for x in re.split(r" / |…|\.\.\.|(?<=[.!?]) ", str(quote or ""))) if len(q.split()) >= 3]
+
+
+def unlocked(s, lines):
+    """locked fields (Sol's headline and dek) a failing check names, by field name or by quoting their words. Until 2026-12-23 every
+    answer that touched one was refused, also when the headline itself was the defect: one wasted call, then a worker loop"""
+    out = set()
+    for field in s.get("lockedCopy") or {}:
+        names = {"heading": r"\b(heading|headline|title)\b", "dek": r"\b(dek|sub-?heading|sub-?headline)\b"}.get(field, rf"\b{field}\b")
+        for line in lines:
+            gate, _, said = line.partition(" · ")
+            quotes = [p for q in re.findall(r"[‘“\"]([^”\"]{8,}?)[”\"]|'([^']{8,}?)'", line) for p in pieces(q[0] or q[1])]
+            if field in LOCKED_GATES.get(gate.strip(), ()) or re.search(names, said or gate, re.I) or \
+                    any(q in flat(s.get(field)) or flat(s.get(field)) in q for q in quotes if flat(s.get(field))):
+                out.add(field)
+    return out
+
+
+def check_patch(s, patch, sources, unlock=(), drop=()):
+    """(clean patch, problem) — only word fields, figures locked. unlock: locked fields a failing check names (unlocked());
+    their words may change, their figures may not go, except the ones a finding asks to remove (drop)"""
     if not isinstance(patch, dict) or not patch:
         return None, "empty answer"
     clean = {}
     for k, v in patch.items():
         if k in (s.get("lockedCopy") or {}) and v != s.get(k):
-            return None, f"field {k!r} is locked"
+            if k not in unlock:
+                return None, f"field {k!r} is locked"
+            if numbers(s.get(k)) - numbers(v) - set(drop):
+                return None, f"field {k!r} lost a figure"
         if k == "copy" and (not isinstance(v, list) or not v or len(v) != len(s.get(k) or [])
                             or not all(isinstance(line, str) and line.strip() for line in v)):
             return None, "paragraph repair must preserve nonempty lines"
@@ -156,6 +195,13 @@ def check_patch(s, patch, sources):
     if re.search(r"\b(Economic Times|ET Markets|Mint|Livemint|Moneycontrol|Reuters|Bloomberg)\b", json.dumps(clean)):
         return None, "names a news source"
     return clean, ""
+
+
+def apply(s, patch):
+    s.update(patch)
+    for k in s.get("lockedCopy") or {}:
+        if k in patch:
+            s["lockedCopy"][k] = patch[k]
 
 
 def ask(slide_json, lines):
@@ -284,11 +330,12 @@ def main():
                 continue
             for k in used:
                 used[k] += u[k]
-            patch, problem = check_patch(s, answer.get("set") if isinstance(answer, dict) else None, s.get("fact", ""))
+            patch, problem = check_patch(s, answer.get("set") if isinstance(answer, dict) else None, s.get("fact", ""),
+                                         unlocked(s, [about(x, n) for x in lines]))
             if problem:
                 notes.append(f"slide {n}: answer rejected — {problem}")
                 continue
-            s.update(patch)
+            apply(s, patch)
             changed.append(n)
             notes.append(f"slide {n}: {', '.join(patch)} rewritten — {str(answer.get('why', ''))[:90]}")
         if not changed:

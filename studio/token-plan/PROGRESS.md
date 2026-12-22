@@ -70,5 +70,8 @@ Rules while working:
       in the normal mode. Switch 10_lean_roles, on for premarket-2026-12-24 (keeps 23 Dec's trial clean); `--bare` is
       not usable (it reads only an API key, never the OAuth logins).
 - [ ] S10b after premarket-2026-12-24: compare the artist's tokens a turn with 141k; if lower and the cover passed, on for all
-- [ ] S10c packed role briefs ≤ 8 KB (the artist's playbook sections by stage); per-call token rows for clock, chat,
-      market-now, benches
+- [x] S10c handed over, no duplicate code: per-call token rows and one total per post are draft PR #439 (the editor's
+      project thread: claude_cost.py, post_cost.py, studio_role.py). Packed artist briefs are the creative_director path
+      (one structured Opus call, about 8k tokens a turn; S4) plus S10a's lean mode. Chat and Top 5 have not run since
+      5–8 Dec; the clock is Haiku in a claude.ai session the repo cannot meter. Benches already measure tokens in report.json.
+- [ ] S10d after #439 merges: check that bench reports reach the monthly ledger too (coordinator-bench.yml)

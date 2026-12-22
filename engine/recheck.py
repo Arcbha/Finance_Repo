@@ -1,0 +1,284 @@
+#!/usr/bin/env python3
+"""engine/recheck.py — the second review looks at what changed (2026-12-23, the audit's "changed slides plus relevant context").
+
+After a repair round that settled every finding of the Sonnet review (engine/repair_round.py), the review used to be bought again
+whole: every slide full size, for one rewritten line. Here the reviewer gets the pictures of the slides whose export changed and the
+printed words of the others, and answers the same questions about them. What the first review said about the unchanged slides
+stands. The merged answer is saved exactly where the full review saves it (cold-read.json, sameness.md, desk.md, motion.review), bound
+to the new exports, and judged by the same code.
+
+The full review runs instead when more than half of the slides changed, when there is no first review of the exports the round
+started from, or when the build has no combined review. cold_read.py run asks due() first.
+
+Freshness is asked again only for a new picture: other words in the same layout show the same elements. Of the first review's
+elements the refused ones are dropped, the rest stay recorded for the post.
+"""
+import json
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "engine"))
+import cold_read  # noqa: E402
+import paid_calls  # noqa: E402
+import repair_round  # noqa: E402
+
+READ = """You are a FRESH READER of an Instagram carousel by The Rupee Magazine, an Indian markets page.
+You have never seen this story. It has {total} slides. You see {these}, in order{how}
+The other slides are given only as the words printed on them:
+{others}
+Judge {these}, read in their place between the others.
+
+{after}ONLY this JSON object:
+{{"what": "what happened, in your own words, one sentence",
+  "why": "why it happened, as the slides explain it, one sentence",
+  "soWhat": "what it means for an Indian investor like you, one sentence",
+  "confusions": [{{"slide": 3, "line": "the exact words", "why": "what you could not follow"}}],
+  "repeats": [{{"slides": [2, 7], "figure": "25,900.60", "why": "told twice, nothing new the second time"}}],
+  "score": 1-5}}
+score: 5 = a newcomer follows it at first read; 4 = follows, one small bump; 3 or less = had to guess somewhere.
+Be strict and literal: if you had to guess what a line on {these} meant, it is a confusion. A repeat counts when one of its places is
+on {these}. If you understood everything, leave both lists empty. No readable text or an empty picture is a confusion."""
+
+FRESH = """
+
+The FRESHNESS review of the new picture(s) on slide(s) {pictures}, beside the sheet of recent posts{recent}
+Name each new picture's visual elements in short plain phrases, the defining shape first. Not colours, not the wordmark or the type.
+Use these names when it is the same element: {vocab}
+Resting (never again, not even renamed): {rest}
+Verdict FAIL when a new picture shows a resting element.
+Key: "freshness": {{"elements": ["…"], "resting_hits": [{{"slide": 4, "element": "…", "instead": "one fresh angle"}}],
+"verdict": "PASS or FAIL", "why": "one sentence"}}"""
+
+DESK = """
+
+The DESK FINAL{pack}. You are the desk editor who knows the story. Judge {these} against the pack:
+- every figure printed there matches a CONFIRMED fact (value, unit, date, period); name its fact key, or "none";
+- dates and IST times are right; companies by their full listed name; no hype, no advice; the source outlet is never named;
+- what the last review asked for is done: {asked}
+At most 3 fixes, each naming the slide and the exact change.
+Key: "desk": {{"figures": [{{"slide": 2, "figure": "25,728.55", "fact": "F01 or none", "ok": true}}],
+"fixes": [{{"slide": 4, "change": "…"}}], "voice": "PASS or FAIL", "verdict": "PASS or FIX", "why": "one sentence"}}"""
+
+
+def load(path):
+    try:
+        return json.loads(Path(path).read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def number(name):
+    return int(name[:2])
+
+
+def due(slug):
+    """→ {"changed": [slides], "pictures": [slides], "old": the first review} when a second review may look at the changes only"""
+    d = ROOT / "studio/carousels" / slug
+    row = repair_round.current(d).get("stages", {}).get("review") or {}
+    before, old = row.get("seen") or {}, load(d / "cold-read.json")
+    if not (row.get("status") == "done" and row.get("retry") and before and old.get("export")) or not cold_read.combined(slug):
+        return None
+    if combined_hash(before) != old["export"]:              # not the exports that review saw
+        return None
+    now = repair_round.exported(d)
+    if set(now) != set(before):
+        return None
+    changed = sorted(number(k) for k in now if now[k] != before[k])
+    if not changed or len(changed) > len(now) // 2:
+        return None
+    return {"changed": changed, "pictures": [n for n in row.get("pictures") or [] if n in changed], "old": old}
+
+
+def combined_hash(files):
+    """cold_read.export_hash from the per-file hashes"""
+    import hashlib
+    h = hashlib.sha256()
+    for name in sorted(files):
+        h.update(name.encode())
+        h.update(bytes.fromhex(files[name]))
+    return h.hexdigest()
+
+
+def words(slug, skip):
+    """the printed words of the slides whose picture is not sent"""
+    d = ROOT / "studio/carousels" / slug
+    spec = load(d / "carousel.json")
+    out = []
+    for n, s in enumerate(spec.get("slides") or [], 1):
+        if n in skip:
+            continue
+        if n == 1:
+            cover = repair_round.cover_of(d, spec)
+            said = [repair_round.said(v) for v in repair_round.cover_lines(cover["option"]).values()] if cover else [s.get("title")]
+        else:
+            said = [json.dumps(v, ensure_ascii=False) if not isinstance(v, str) else v for v in repair_round.printed(s).values()]
+            said += [s.get(k) for k in ("followLine", "follow3")]
+        out.append(f"Slide {n}: " + " | ".join(str(x) for x in said if x))
+    return "\n".join(out) or "(none)"
+
+
+def asked_before(old, changed):
+    """the first review's findings on the changed slides, for the desk (which knows the story), never for the blind reader"""
+    out = [f"slide {c.get('slide')}: unclear “{c.get('line')}”" for c in old.get("confusions") or [] if c.get("slide") in changed]
+    out += [f"{r.get('figure')} told twice (slides {r.get('slides')})" for r in old.get("repeats") or []]
+    desk = old.get("desk") if isinstance(old.get("desk"), dict) else {}
+    out += [f"slide {f.get('slide')}: {f.get('change')}" for f in desk.get("fixes") or [] if isinstance(f, dict)]
+    return "; ".join(out)[:1500] or "nothing in words"
+
+
+def parts(slug, job, attached):
+    """(the blind reading, everything after it, [(label, picture)] for each). attached: the pictures travel in the message
+    (cold_read's inline review); else the prompt names the files to Read"""
+    d = ROOT / "studio/carousels" / slug
+    n = job["changed"]
+    frames = {int(f.stem): f for f in cold_read.frames(d)}
+    these = "slide " + str(n[0]) if len(n) == 1 else "slides " + ", ".join(map(str, n))
+
+    def rel(p):
+        return str(Path(p).relative_to(ROOT))
+    how = ", attached above." if attached else " (Read each file, no other until told):\n" + "\n".join(f"- {rel(frames[i])}" for i in n)
+    first = READ.format(total=len(frames), these=these, how=how, others=words(slug, n),
+                        after="Reply with " if attached else "Your answer starts with this reading: ")
+    shown = [(f"Slide {i}", frames[i]) for i in n]
+    rest, more, keys = "", [], ["desk"]
+    if job["pictures"]:
+        import sameness
+        sameness.brief(slug)
+        recent = d / "recent.jpg"
+        L = sameness.ledger()
+        ids = list(dict.fromkeys(e for p in sameness.recent(slug, 10) for e in L["posts"].get(p, {}).get("elements", [])))
+        rest += FRESH.format(pictures=", ".join(map(str, job["pictures"])), recent=", attached." if attached else f": Read {rel(recent)}.",
+                             vocab="; ".join(sameness.name(L, e) for e in ids[:80]) or "(none yet)",
+                             rest="; ".join(sameness.name(L, e) for e in sameness.resting(slug)) or "(none)")
+        more.append(("Recent posts", recent))
+        keys.append("freshness")
+    pack = cold_read.desk_pack(slug)
+    rest += DESK.format(these=these, asked=asked_before(job["old"], n),
+                        pack=": the pack is at the end of this message" if attached else f": now Read {rel(pack)}")
+    if motion_open(slug):
+        strip = d / "cold-read/loop-strip.jpg"
+        text = cold_read.motion_part(slug)[1]
+        rest += text.replace(f"Read {rel(strip)}:", '"Cover loop", attached, shows') if attached else text
+        more.append(("Cover loop", strip))
+        keys.append("motion")
+    rest += "\n\nThen reply with ONLY one JSON object holding the key(s) " + ", ".join(f'"{k}"' for k in keys) + \
+        ("." if attached else " beside the reading's own keys, all in that one object.")
+    if attached:
+        rest += "\n\n=== DESK PACK ===\n" + pack.read_text()
+    return (first, shown), (rest, more)
+
+
+def motion_open(slug):
+    """the loop has no passing look yet: it was refused, or set again under new words"""
+    got = cold_read.motion_part(slug)
+    review = str((load(got[0] / "poster.json").get("motion") or {}).get("review") or "") if got else "pass"
+    return not review.lower().startswith("pass")
+
+
+def merged(old, new, job):
+    """the first review where nothing changed, the new one where something did"""
+    changed = set(job["changed"])
+
+    def kept(rows):
+        return [x for x in rows or [] if isinstance(x, dict) and x.get("slide") not in changed]
+    out = {k: new.get(k) for k in ("what", "why", "soWhat", "score")}
+    out["confusions"] = kept(old.get("confusions")) + list(new.get("confusions") or [])
+    out["repeats"] = [r for r in old.get("repeats") or [] if not changed & set(r.get("slides") or [])] + list(new.get("repeats") or [])
+    was, now = (x.get("desk") if isinstance(x.get("desk"), dict) else {} for x in (old, new))
+    out["desk"] = {**now, "figures": kept(was.get("figures")) + list(now.get("figures") or []),
+                   "fixes": kept(was.get("fixes")) + list(now.get("fixes") or [])} if now else {}
+    was = old.get("freshness") if isinstance(old.get("freshness"), dict) else {}
+    if job["pictures"]:
+        now = new.get("freshness") if isinstance(new.get("freshness"), dict) else {}
+        gone = {str(h.get("element")).lower() for h in was.get("resting_hits") or []}
+        same = [e for e in was.get("elements") or [] if str(e).lower() not in gone]
+        out["freshness"] = {**now, "elements": same + [e for e in now.get("elements") or [] if e not in same]} if now.get("elements") else {}
+    else:
+        out["freshness"] = was
+    if isinstance(new.get("motion"), dict):
+        out["motion"] = new["motion"]
+    return {**out, "recheck": {"slides": sorted(changed), "first": str(old.get("export"))[:16]}}
+
+
+class Refused(RuntimeError):
+    pass
+
+
+def ask(slug, job):
+    """→ (reply, saved-call key, reused): one Sonnet request through the role server, saved before it is read"""
+    import studio_role
+    inline = getattr(cold_read, "inline", None)              # the pictures in the message, when that switch is in this engine and on
+    attached = bool(inline and inline(slug))
+    turns = parts(slug, job, attached)
+    files = [p for _, shown in turns for _, p in shown]
+    if attached:
+        body = {"messages": [{"text": t, "images": [{"label": a, "path": str(p.relative_to(ROOT))} for a, p in shown]} for t, shown in turns]}
+        brief = json.dumps(body, ensure_ascii=False)
+    else:
+        brief = turns[0][0] + "\n\nWhat follows is only for AFTER that reading, which stays as you wrote it." + turns[1][0]
+
+    def send():
+        got = studio_role.call_role_server("cold-reader", brief)
+        if got.get("error"):
+            raise Refused(str(got["error"]))
+        return got
+    return paid_calls.ask(ROOT / "studio/carousels" / slug, "recheck", "claude-sonnet", brief, send, files)
+
+
+def answer(reply):
+    if isinstance(reply.get("results"), list):               # one answer a message: the later one never rewrites the reading
+        return cold_read.merge(reply["results"])
+    return cold_read.parse(reply.get("result", ""))
+
+
+def note(slug, status, reply, reused, **kw):
+    import step_result as sr
+    calls = [] if reused else [sr.call("claude", "cold-reader+recheck", model=str(reply.get("model") or ""),
+                                       **({"rc": 1, "error": kw["error"]} if kw.get("error") else {}))]
+    try:
+        sr.record(slug, sr.StepResult("review", status, calls=calls, **kw))
+    except (OSError, ValueError) as exc:
+        print(f"(step row not written: {exc})", file=sys.stderr)
+
+
+def run(slug, job):
+    """the review's exit codes: 0 PASS · 1 findings · 3 the reviewer could not answer · 4 held"""
+    d = ROOT / "studio/carousels" / slug
+    held = cold_read.audit_gate(d) + cold_read.money_gate(slug)
+    if held:
+        print("Review held (no call): " + "; ".join(held))
+        return 4
+    if not os.environ.get("RM_STUDIO_ROLE_SOCKET"):
+        return cold_read.run(slug)
+    print(f"Second review: slide(s) {', '.join(map(str, job['changed']))} only; the first review stands for the rest")
+    try:
+        reply, key, reused = ask(slug, job)
+    except RuntimeError as exc:                              # the provider said no, or this request already left in this run
+        print(f"The fresh reader could not run: {exc}")
+        note(slug, "failed", {}, isinstance(exc, paid_calls.Unresolved), error=str(exc))
+        return 3
+    try:
+        new = answer(reply)
+    except ValueError:
+        paid_calls.settle(d, [key], False)                   # unreadable: it may be asked again
+        raise
+    paid_calls.settle(d, [key], bool(new.get("desk")))
+    data, reader = merged(job["old"], new, job), reply.get("model", "claude")
+    rec = cold_read.save(slug, data, reader)
+    reader_bad = cold_read.verdict(d, rec)
+    bad = list(reader_bad)
+    seen = cold_read.save_motion(slug, data.get("motion")) if "motion" in data else None
+    if motion_open(slug):
+        bad.append(f"cover loop: {seen or 'not reviewed'}")
+    bad += [got for _, ok, got, _ in cold_read.save_fresh(slug, data["freshness"], reader) if not ok]
+    gates = cold_read.audit_gate(d) + cold_read.money_gate(slug)
+    ok, fixes = cold_read.save_desk(slug, data["desk"], reader_bad, reader, gates)
+    bad += [f"engine: {g}" for g in gates] + [f"desk: slide {f.get('slide')}: {f.get('change')}" for f in fixes]
+    bad += [] if ok or fixes or reader_bad or gates else ["desk: no PASS"]
+    if hasattr(cold_read, "save_defects"):
+        cold_read.save_defects(slug, data, gates)
+    print("\n".join(bad) if bad else f"Second review: PASS (score {rec.get('score')})")
+    note(slug, "failed" if bad else "done", reply, reused, problems=bad, outputs=[f"studio/carousels/{slug}/cold-read.json"])
+    return 1 if bad else 0

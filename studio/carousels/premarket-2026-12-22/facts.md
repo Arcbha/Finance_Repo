@@ -1,18 +1,19 @@
 | key | fact (as it goes on screen) | who | source 1 | source 2 | status |
 |---|---|---|---|---|---|
-| F01 | AGI Infra shares were locked at a 20 per cent lower circuit at ₹306.40 apiece on the BSE on 22 December 2026, following reports of Enforcement Directorate searches at nine locations in Punjab. | Investors and shareholders of AGI Infra Ltd | S07 | — | OK |
-| F02 | AGI Infra raised ₹275 crore through a qualified institutional placement, allotting 1.03 crore equity shares at ₹265 apiece. | Investors and shareholders of AGI Infra Ltd | S07 | — | OK |
-| F03 | Acko Technology & Services filed a draft red herring prospectus with Sebi for an IPO comprising a fresh issue of shares worth Rs 1,250 crore and an offer for sale of up to 1.9 crore shares. | Investors tracking Acko's public listing | S09 | — | OK |
-| F04 | Vedanta Aluminium Metal approved a share buyback of up to 8 crore fully paid-up shares for ₹3,400 crore at ₹425 per share on 22 December 2026. | Shareholders of Vedanta Aluminium Metal Limited | S14 | — | OK |
-| F05 | Vedanta Aluminium Metal set a record date of 29 December 2026 for its share buyback; shares closed 0.39% lower at ₹343.75 on 22 December 2026. | Shareholders of Vedanta Aluminium Metal Limited | S13 | S14 | OK |
-| F06 | The Nasdaq 100 fell 2% to an intraday low of 27,376 on 22 December 2026 as chip stocks sold off amid tighter semiconductor export restrictions to China. | Indian investors tracking US technology stocks | S10 | — | OK |
-| F07 | Nvidia shares fell 5.3% and Advanced Micro Devices plunged 8% on 22 December 2026, while Broadcom shed 5.2%. | Indian investors holding or tracking US semiconductor stocks | S10 | — | DROPPED |
-| F08 | Brent crude prices climbed above $91 a barrel on 22 December 2026, extending gains for the fifth session amid Middle East tensions. | Indian investors and businesses exposed to crude oil prices | S12 | — | OK |
-| F09 | South Korea's Kospi declined 2.2% to 5,173.41 on 22 December 2026, with SK Hynix down 5.2% and Samsung Electronics down 3.6%. | Indian investors tracking Asian markets | S12 | — | OK |
-| F10 | Japan's Nikkei 225 fell 0.7% to 61,013.60 on 22 December 2026 as investors booked profits after recent gains. | Indian investors tracking global markets | S12 | — | OK |
-| F11 | Religare Broking assigned a 'Buy' rating to Mahindra & Mahindra with a target price of ₹4,387, implying upside of 26%, as one of its top picks for 2027. | Retail investors considering Religare's 2027 stock recommendations | S17 | — | OK |
-| F12 | Religare Broking assigned a 'Buy' rating to Punjab National Bank with a target price of ₹175, implying upside of 23.3%, as one of its top picks for 2027. | Retail investors considering Religare's 2027 stock recommendations | S17 | — | OK |
-| F13 | Nifty 50 closed at 25562.55 on Mon 21 December 2026, after recording its biggest monthly gain in more than six years in November 2026 by rising 13.5%. | Indian equity investors tracking benchmark indices | S17 | — | DROPPED |
+| F01 | Vedanta Aluminium approved a ₹3,400 crore share buyback at ₹425 per share on Tue 22 Dec 2026. | Vedanta Aluminium shareholders and Indian retail investors | S14 | — | OK |
+| F02 | Vedanta Aluminium set a record date of Tue 29 Dec 2026 for its ₹3,400 crore buyback of up to 8 crore shares. | Vedanta Aluminium shareholders | S14 | — | OK |
+| F03 | Vedanta Aluminium's ₹425 buyback price is a 23.6% premium to the stock's closing price on Tue 22 Dec 2026. | Vedanta Aluminium shareholders | S13 | S14 | DROPPED |
+| F04 | Vedanta Aluminium shares closed 0.39% lower at ₹343.75 on Tue 22 Dec 2026. | Vedanta Aluminium shareholders | S13 | S14 | OK |
+| F05 | Nvidia shares fell 5.3% on Tue 22 Dec 2026 as chip stocks sold off on proposed US chip export curbs to China. | Global equity investors and Indian retail investors tracking AI stocks | S10 | — | DROPPED |
+| F06 | Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the chip export-curb selloff. | Global equity investors | S10 | — | OK |
+| F07 | Broadcom shares shed 5.2% on Tue 22 Dec 2026 amid the semiconductor selloff. | Global equity investors | S10 | — | OK |
+| F08 | South Korea's Kospi declined 2.2% to 5,173.41 on Tue 22 Dec 2026 as chip stocks came under pressure. | Asian equity investors | S12 | — | OK |
+| F09 | Japan's Nikkei 225 fell 0.7% to 61,013.60 on Tue 22 Dec 2026. | Asian equity investors | S12 | — | OK |
+| F10 | Nasdaq 100 futures fell 1% on Tue 22 Dec 2026 as chip stocks slid on China curbs. | Global equity investors | S12 | — | OK |
+| F11 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions. | Indian retail investors and importers | S12 | — | OK |
+| F12 | About 53% of India's exports to the US may face an extra 17% duty under the proposed Section 301 tariff measures, per a report cited on Tue 22 Dec 2026. | Indian exporters and retail investors | S20 | — | OK |
+| F13 | About 40% of India's exports to the US are expected to be exempted from additional tariffs under the proposed interim trade deal, per a report cited on Tue 22 Dec 2026. | Indian exporters and retail investors | S20 | — | OK |
+| F14 | India and the US announced the substantial conclusion of negotiations for an interim Bilateral Trade Agreement on 14 Dec 2026. | Indian exporters and retail investors | S20 | S21 | HOLD |
 
 - S01 — https://economictimes.indiatimes.com/markets/commodities/news/gold-hits-near-three-week-low-us-inflation-data-in-focus/articleshow/136936763.cms
 - S02 — https://www.livemint.com/market/stock-market-news/bank-stock-under-rs-200-city-union-bank-shares-recover-after-biggest-fall-since-feb-2023-rbi-gold-loan-rules-in-focus-11797916023083.html
@@ -33,6 +34,8 @@
 - S17 — https://www.livemint.com/market/stock-market-news/religares-10-stock-picks-for-2027-m-m-hal-pnb-among-stocks-with-up-to-31-upside-right-time-to-invest-11797950041318.html
 - S18 — https://economictimes.indiatimes.com/markets/stocks/news/religare-picks-hal-among-10-names-for-its-2027-portfolio-do-you-own-any/slideshow/136945098.cms
 - S19 — https://www.livemint.com/market/sebi-board-fpi-disclosure-mii-governance-sme-ipo-aif-norms-11797856103506.html
+- S20 — https://www.livemint.com/news/world/why-us-trade-deal-may-offer-limited-relief-to-indian-exporters-know-section-301-duties-and-why-53-of-exports-face-them-11797959382911.html
+- S21 — https://economictimes.indiatimes.com/news/economy/foreign-trade/india-us-trade-deal-offers-tariff-relief-to-40-of-indian-exports-but-53-face-section-301-duties-gtri/articleshow/136946028.cms
 - M01 — https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&period1=1797328800&period2=1798020000
 - M02 — https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&period1=1797328800&period2=1798020000
 - M03 — https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?interval=1d&period1=1797328800&period2=1798020000

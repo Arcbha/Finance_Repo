@@ -129,6 +129,21 @@ answer replays it. Pictures and clips keep `*-sent.json` beside the file. `contr
   ≤ 2 attempts per slide, an identical repair brief is refused; ledger `studio/carousels/<slug>/flash-ledger.jsonl`.
 - **Readiness report** (`engine/readiness.py`, `.github/workflows/readiness.yml` at 06:45 IST): commit, switches, routing and
   permitted fallbacks, providers, market data, limits, legacy paths, and "optimised" vs "partial optimisation trial".
+- **Repair round** (`engine/repair_round.py`, 2026-12-23): when render, loop or review fails, code fixes run first (autofix, a currency
+  sign from the slide's fact, unprinted row notes), then one DeepSeek call covers every slide whose words still fail, once per build
+  request. Figures stay locked; Sol's headline and dek open only when a finding names, quotes or counts them. Changed slides are
+  recomposed, the stage runs once more, and a repair that opens a gate is taken back. The cover's claim and dek ride in the same
+  call (figures and picture unchanged, no longer than before): `cover_build.py finish` sets them and the saved clip is laid under
+  them; if that clip no longer matches, the cover goes back and nothing is bought. A slide's own refused
+  picture is bought again once, its brief naming what was refused, and a refused loop gets one new take told why
+  (`poster.json` motion.avoid), both only when nothing else is left open. The cover's picture, facts, plan and engine findings
+  start nothing: they are listed by owner in `.repair-round.json` and the run report. A second Sonnet review is bought only when
+  nothing is left; the same request's automatic retry never buys it again.
+- **Second review** (`engine/recheck.py`, 2026-12-23): after a repair round Sonnet gets the pictures of the changed slides and the
+  printed words of the others; the first review stands for what did not change. More than half of the slides changed → the full review.
+- **Provider outage** (`provider_ready.outage`, 2026-12-23): a paid stage the provider never answered is `waiting`, not failed. The
+  request parks until the provider's reset time (or 10, 20, 40, 80, 160 min), then that stage alone runs again; saved answers are
+  reused. After five waits it has failed. No planner takes the post over meanwhile.
 - **Stage controller** (`engine/produce.py run <slug>`, P1): readiness → market → selection → facts → Sol plan → Opus creative →
   slide copy → layout preflight (cover + slides, no model) → art (only after the preflight) → render + audit → Sonnet review → done.
   Each stage lists its inputs, is validated by exit code + outputs, checkpoints, reuses finished work unless an earlier stage re-ran,
@@ -143,3 +158,12 @@ answer replays it. Pictures and clips keep `*-sent.json` beside the file. `contr
   Known limit: it does not fetch a leader's real photo, so a subject in `studio/leaders.json` goes to the planner before any call.
 - **Scorecard** after every build (`build_now.py finish`): measured (session %, provider tokens), estimated (USD) and unavailable
   readings kept apart, in the request record and the run summary.
+- **Whole-post total** (`engine/post_cost.py <slug>`, 2026-12-23): every run, revision, cover pick and recovery of a post under one id,
+  with calls, model requests, turns, tokens (new / cached / written) and session %; runs without a receipt and unread meters are
+  named. Printed after every build and kept as `post_total` in the request. Its targets are for the report only.
+- **Usage travels with the answer**: the role server returns tokens, turns and session % for each plan, creative and review call, and
+  `codex_run.sh` logs Sol's own sessions (`RM_CODEX_USAGE_LOG`), so step rows and receipts carry them.
+- **Inline review** (switch `11_inline_review`, `engine/claude_stream.py`): the slides go full size inside message 1; the last posts, the
+  loop frames and the desk pack go in message 2, sent only after the blind reading is back. No tools: two model requests. All
+  findings by slide → `<post>/review.json`; unchanged slides and facts reuse the saved answer (`paid_calls.py`).
+- **Fresh sources**: a facts stage redone on request rebuilds `sources.json` from today's links; the last-posts and taste sheets are remade.

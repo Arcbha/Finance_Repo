@@ -1860,7 +1860,9 @@ def audit(slug, d, spec, slides, theme, meas):
     check("Slide count", lo <= N <= hi, N, f"{lo}–{hi}")
     fm = FORMAT_SLUG.match(slug)
     if fm and not daily_news and slug not in FORMAT_GRANDFATHERED:   # the written formats were only prose (audit 2026-11-28): now a gate
-        check("Format slides", N == FORMAT_SLIDES, N, f"{FORMAT_SLIDES} — the {fm.group(1)} format (.claude/commands/premarket.md · "
+        from reserve_stories import slides_of
+        want_n = slides_of(slug) or FORMAT_SLIDES        # fewer only when the engine counted too few stories (edition-size.json)
+        check("Format slides", N == want_n, N, f"{want_n} — the {fm.group(1)} format (.claude/commands/premarket.md · "
               "postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)")
     check("Opens on a cover", slides[0]["type"] == "cover", slides[0]["type"], "cover")
     if daily_news:
