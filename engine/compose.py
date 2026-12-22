@@ -86,6 +86,18 @@ def first(*xs):
     return None
 
 
+def delta_e(a, b):
+    """ΔE76 in CIE L*a*b* (D65), the measure the audit's "Follow accent" uses"""
+    def lab(c):
+        v = [x / 255 for x in rgb(c)]
+        v = [x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in v]
+        X, Y, Z = ((.4124 * v[0] + .3576 * v[1] + .1805 * v[2]) / .95047, .2126 * v[0] + .7152 * v[1] + .0722 * v[2],
+                   (.0193 * v[0] + .1192 * v[1] + .9505 * v[2]) / 1.08883)
+        f = lambda t: t ** (1 / 3) if t > .008856 else 7.787 * t + 16 / 116     # noqa: E731
+        return 116 * f(Y) - 16, 500 * (f(X) - f(Y)), 200 * (f(Y) - f(Z))
+    return sum((p - q) ** 2 for p, q in zip(lab(a), lab(b))) ** .5
+
+
 def ink_for(ground, prefer, pool, need):
     """the preferred approved ink if it reads at `need`:1 on the ground, else the approved ink that reads best"""
     for c in prefer:
@@ -105,8 +117,13 @@ def tokens(color, s, n):
     accent_pref = [first(pal.get("accent")), first(plan.get("accent")), first(color.get("accent_text")), first(color.get("accent")),
                    first(color.get("counter"))]
     accent = ink_for(ground, accent_pref, pool, 3.0)           # large figures, bullets: ≥ 3:1
-    follow = ink_for(ground, accent_pref + [first(color.get("counter_hi")), first(color.get("accent_hi"))],
-                     [c for c in pool if c not in ("#000000", "#FFFFFF")] or pool, 4.5)   # a coloured accent, not the ink
+    # the follow footer: a coloured accent that reads (≥ 4.5:1) AND looks like another colour than the slide's text — the audit's
+    # "Follow accent" wants ΔE76 ≥ 25 from the body text, whose median includes accent-coloured row values (test 6 of
+    # premarket-2026-12-22: the follow line took the rows' green, ΔE 19)
+    fpref = [c for c in accent_pref + [first(color.get("counter_hi")), first(color.get("accent_hi"))] if c]
+    fpool = [c for c in pool if c not in ("#000000", "#FFFFFF")] or pool
+    apart = [c for c in dict.fromkeys(fpref + fpool) if contrast(c, ground) >= 4.5 and min(delta_e(c, ink), delta_e(c, soft), delta_e(c, accent)) >= 25]
+    follow = apart[0] if apart else ink_for(ground, fpref, fpool, 4.5)
     r, g, b = rgb(ink)
     return {"ground": ground, "ink": ink, "soft": soft, "accent": accent, "follow": follow, "rule": f"rgba({r},{g},{b},0.18)",
             "gain": first(color.get("gain")), "loss": first(color.get("loss"))}

@@ -537,6 +537,14 @@ def finish(slug, pick=None):
     p.update(provenance(slug, src))
     p["chosenOption"] = pick
     pj.write_text(json.dumps(p, indent=1, ensure_ascii=False) + "\n")
+    # the carousel's slide-1 coverTest is read OVER poster.json by the audit (carousel.artwork_problems): an older run's record
+    # there ("taste-sheet.jpg was not in the post folder") outlived the creative call's own (test 6 of premarket-2026-12-22)
+    cj = ROOT / "studio/carousels" / slug / "carousel.json"
+    if cj.is_file() and o.get("coverTest"):
+        cs = json.loads(cj.read_text())
+        if cs.get("slides") and cs["slides"][0].get("coverTest"):
+            cs["slides"][0]["coverTest"] = json.loads(json.dumps(p["coverTest"]))
+            cj.write_text(json.dumps(cs, indent=2, ensure_ascii=False) + "\n")
     for n in notes:
         print("·", n)
     r = subprocess.run([sys.executable, str(ROOT / "engine/poster.py"), "render", d.name], cwd=ROOT)

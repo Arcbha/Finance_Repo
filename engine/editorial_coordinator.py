@@ -584,6 +584,12 @@ def validate(plan, n, notes, slug="", skeleton=None):
     lt = (st.get("LOCK-IN") or {}).get("type") if isinstance(st.get("LOCK-IN"), dict) else None
     if lt not in LOCKIN:
         out.append(f"structure: LOCK-IN type must be one of {', '.join(LOCKIN)}")
+    try:                         # the audit's "Writing: named" rule on every headline, before any render (test 6: the cover's
+        from editorial import headline_issues                  # "Gold slips abroad, rupee matters at home" named nothing)
+        lines = [printed(x) for x in slides]
+        out += headline_issues([(x["n"], x.get("heading", "")) for x in slides if x["n"] < n], lines)
+    except ImportError:
+        pass
     out += contradictions(plan, notes)
     if copy_rules_on(slug):
         out += told_twice(plan)
