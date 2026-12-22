@@ -610,6 +610,11 @@ def validate(plan, n, notes, slug="", skeleton=None):
         for x in slides[1:n - 1]:
             y = {**x, "bullets": x.get("bullets") or x.get("items")} if x.get("block") == "bullets" else x
             total, cap = _sb.visible_words(y), _c.slide_word_limit(y)
+            if x["n"] == 2 and slug.startswith("premarket-"):     # merge adds the GIFT Nifty line to slide 2 (test 13: 54 of 50)
+                import gift_nifty
+                r = gift_nifty.reading(slug)
+                if r:
+                    total += _c.words(gift_nifty.slide_line(r))
             if total > cap:
                 out.append(f"slide {x['n']}: {total} words on the slide (≤ {cap}) — shorten the dek or the items")
     except ImportError:

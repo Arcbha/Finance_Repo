@@ -31,10 +31,10 @@ def fake(d, fail=None, log=None):
 
 
 def test_order_matches_the_plan():
-    assert [s.name for s in produce.STAGES] == ["readiness", "market", "selection", "facts", "plan", "creative", "slides",
+    assert [s.name for s in produce.STAGES] == ["readiness", "market", "selection", "facts", "plan", "slides", "copy", "creative",
                                                 "layout", "options", "pick", "art", "render", "loop", "review", "certify",
                                                 "done"]
-    assert [s.name for s in produce.STAGES if s.model == "none"] == ["readiness", "market", "selection", "layout", "pick", "render",
+    assert [s.name for s in produce.STAGES if s.model == "none"] == ["readiness", "market", "selection", "copy", "layout", "pick", "render",
                                                                      "certify", "done"]
 
 
