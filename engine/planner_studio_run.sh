@@ -88,7 +88,12 @@ for _ in 1 2 3 4 5; do
 done
 [ -n "$ok" ] || unavailable "DeepSeek Flash did not answer (HTTP ${code:-none})"
 
+# 2026-12-22: a post with the 3_fact_pack phase on gets its facts from ONE structured DeepSeek call here, through the relay, before
+# the planner (premarket-2026-12-22's Flash facts loop hit its 60-call cap); never blocks — the planner gets a note either way
+facts_note="$tmp/facts-note.txt"; rm -f "$facts_note"
+python3 engine/trial_facts.py "${SLUG:-}" "$facts_note" || echo "Fact pack crashed — the planner runs the facts stage." | tee "$facts_note"
 python3 engine/studio_prompt.py "$tmp/prompt.md" /dev/null planner || exit 1
+[ -s "$facts_note" ] && printf '\n\nFACT PACK: %s\n' "$(cat "$facts_note")" >> "$tmp/prompt.md"
 if [ -n "$intake" ]; then
   printf '\n\nCOMPLETED BEFORE DISPATCH: %s\n' "$(cat "$intake")" >> "$tmp/prompt.md"
 fi

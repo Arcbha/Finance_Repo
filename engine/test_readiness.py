@@ -1,5 +1,8 @@
 """P1: the 06:45 readiness report — zero model calls, honest classification."""
 import readiness
+import json as _json
+from pathlib import Path as _Path
+TRIAL = _json.loads((_Path(__file__).resolve().parent.parent / "studio/model-routing.json").read_text())["provider_readiness"]["hold_slugs"][0]
 
 PROV = {"deepseek": {"key": True, "ok": False, "note": "DeepSeek balance $0.00 is empty"}, "claude": {"tokens": ["CLAUDE_TOKEN_A"]},
         "codex": {"login": True}}
@@ -7,7 +10,7 @@ MKT = {"ok": True, "session": "2026-12-21", "mode": "observe", "closes": {"Nifty
 
 
 def test_trial_slug_report_is_partial_while_structured_phases_are_off():
-    r = readiness.report("premarket-2026-12-22", "premarket", providers=PROV, market=MKT)
+    r = readiness.report(TRIAL, "premarket", providers=PROV, market=MKT)
     assert r["model_calls"] == 0
     assert all(r["deployed"].values())
     assert r["switches"]["provider hold (no migration)"] and r["switches"]["DeepSeek containment"]
@@ -32,5 +35,5 @@ def test_provider_presence_and_low_balance(monkeypatch):
     providers = provider_ready.status()
     assert providers["claude"]["tokens"] and providers["codex"]["login"]
     providers["deepseek"] = dict(key=True, ok=True, note="balance low")
-    result = readiness.report("premarket-2026-12-22", "premarket", providers=providers, market=MKT)
+    result = readiness.report(TRIAL, "premarket", providers=providers, market=MKT)
     assert result["warnings"] == ["DeepSeek: balance low"]

@@ -57,6 +57,8 @@ def phase_on(name, slug=None):
     econ = edition_budget.ECON or {}
     if str(((econ.get("budget") or {}).get("phases") or {}).get(name, "")).lower().startswith("on"):
         return True
+    if slug and slug in ((((econ.get("budget") or {}).get("phase_slugs") or {}).get(name)) or []):
+        return True                    # one phase for one named post (2026-12-22: the fact pack alone for premarket-2026-12-23)
     return name in CONTROLLER_PHASES and controller_trial(slug)
 
 

@@ -63,21 +63,59 @@ def session_for(kind: str, now: datetime, hol: set[str] | None = None) -> date:
     return today if kind == "postmarket" else previous_market_day(today, hol)
 
 
+SYMBOLS = {"Nifty 50": "^NSEI", "Sensex": "^BSESN"}
+
+
+def read_close(name: str, day: date, fetch=None) -> dict:
+    """one index's completed session from the Yahoo chart API, or ValueError naming exactly what was wrong.
+    22 Dec 2026: the generic reader said only 'no 21 Dec row'. Known quirk handled: the newest daily row can carry a null close
+    while meta.regularMarketPrice holds it — used only when meta.regularMarketTime is on that day at or after 15:30 IST."""
+    import urllib.parse
+    import morning
+    fetch = fetch or morning.fetch
+    sym = SYMBOLS[name]
+    t0 = int(datetime.combine(day - timedelta(days=7), time(0, 0), IST).timestamp())
+    t1 = int(datetime.combine(day + timedelta(days=2), time(0, 0), IST).timestamp())
+    url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym, safe='')}"
+           f"?interval=1d&period1={t0}&period2={t1}")
+    raw = json.loads(fetch(url))
+    res = ((raw.get("chart") or {}).get("result") or [None])[0]
+    if not res:
+        raise ValueError(f"no chart result ({json.dumps((raw.get('chart') or {}).get('error'))[:100]})")
+    meta = res.get("meta") or {}
+    if meta.get("symbol") != sym:
+        raise ValueError(f"chart answered for {meta.get('symbol')!r}, not {sym}")
+    stamps = res.get("timestamp") or []
+    closes = (((res.get("indicators") or {}).get("quote") or [{}])[0]).get("close") or []
+    rows = {}
+    for t, c in zip(stamps, closes):
+        rows[datetime.fromtimestamp(t, IST).date()] = c
+    prev = [c for d_, c in sorted(rows.items()) if d_ < day and c]
+    close = rows.get(day)
+    how = "daily row"
+    if not close:
+        mt = meta.get("regularMarketTime")
+        mtime = datetime.fromtimestamp(mt, IST) if mt else None
+        if mtime and mtime.date() == day and mtime.time() >= time(15, 30) and meta.get("regularMarketPrice"):
+            close, how = float(meta["regularMarketPrice"]), "meta close (row was null)"
+        else:
+            seen = ", ".join(f"{d_:%d %b}={'null' if c is None else round(c, 2)}" for d_, c in sorted(rows.items())[-3:])
+            raise ValueError(f"no {day:%d %b} close (last rows: {seen or 'none'}; market time "
+                             f"{mtime:%d %b %H:%M} IST)" if mtime else f"no {day:%d %b} close (last rows: {seen or 'none'})")
+    if not prev:
+        raise ValueError("no previous close to compare")
+    return {"url": url, "date": day.isoformat(), "name": name, "close": f"{close:.2f}",
+            "change": f"{100 * (close / prev[-1] - 1):+.2f}%", "how": how}
+
+
 def fetch_closes(day: date, names=NEED) -> dict:
-    """one read per index; a failed read raises with its reason (the 22 Dec report showed only 'missing', no cause)"""
-    import second_source
-    when = datetime.combine(day, time(15, 30), IST)
+    """one read per index; a failed read raises with its reason"""
     got, errors = {}, []
     for name in names:
         try:
-            q = second_source.closes(name, second_source.INDICES[name], when)
+            got[name] = read_close(name, day)
         except Exception as exc:  # noqa: BLE001
-            errors.append(f"{name}: {type(exc).__name__} {str(exc)[:120]}")
-            continue
-        if q:
-            got[name] = q
-        else:
-            errors.append(f"{name}: no {day:%d %b} row in the chart data")
+            errors.append(f"{name}: {type(exc).__name__} {str(exc)[:160]}")
     if errors and not got:
         raise RuntimeError("; ".join(errors))
     return got
