@@ -1,0 +1,31 @@
+"""Test 14 (2026-12-22): a fact that says a price "dropped 3.9%" stays citable, and a source link is never a fact."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import editorial_coordinator as e
+
+NOTES = """## Facts
+| key | fact (as it goes on screen) | who | source 1 | source 2 | status |
+|---|---|---|---|---|---|
+| F07 | Nasdaq 100 futures fell 1%, while a chip-stock fund dropped 3.9% overnight. | traders | S12 | — | OK |
+| F08 | Honasa rose 3%. | investors | S13 | — | dropped |
+
+- F09 Nifty 50 dropped 1.2% on Monday
+- F10 Sensex rose 0.4%. Honasa (F10) DROPPED
+- S12 — https://www.livemint.com/market/x.html
+"""
+
+
+def test_market_drop_is_not_a_drop_mark():
+    keys = e.keys_of(NOTES)
+    assert "F07" in keys and "F09" in keys
+
+
+def test_status_drop_still_removes():
+    keys = e.keys_of(NOTES)
+    assert "F08" not in keys and "F10" not in keys
+
+
+def test_source_link_is_not_a_fact():
+    assert "S12" not in e.keys_of(NOTES)
