@@ -55,3 +55,10 @@ def test_an_ordinary_run_still_fetches_once(post):
     d, read = post
     fact_pack.sources("p", ["old1", "new"])
     assert read == ["new"] and [r["id"] for r in json.loads((d / "sources.json").read_text())][-1] == "S05"
+
+
+def test_the_top_stories_are_the_ones_kept(post):
+    d, read = post
+    reg = fact_pack.sources("p", [f"u{i}" for i in range(fact_pack.MAX_SOURCES + 3)], fresh=True)
+    assert sorted(fact_pack.source_texts("p")) == [f"S{i:02d}" for i in range(1, fact_pack.MAX_SOURCES + 1)]
+    assert [r["id"] for r in reg if r.get("reserve")] == [f"S{fact_pack.MAX_SOURCES + i}" for i in (1, 2, 3)]

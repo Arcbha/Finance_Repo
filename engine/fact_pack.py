@@ -145,8 +145,12 @@ def refreshed(d, urls, have):
                 reg.append({"id": sid, "url": url, "ok": False, "why": str(exc)[:200]})
     for f in sd.glob("S[0-9]*.md"):                       # an id now names another article: no old text may answer for it
         f.unlink()
-    for sid, text in texts.items():
-        (sd / f"{sid}.md").write_text(text)
+    best = list(independent_sources(texts))[:MAX_SOURCES]     # links come best story first; draft() must never trim the top ones
+    for row in reg:
+        if row["id"] in best:
+            (sd / f"{row['id']}.md").write_text(texts[row["id"]])
+        elif row.get("ok"):
+            row["reserve"] = True
     (d / "sources.json").write_text(json.dumps(reg, indent=1, ensure_ascii=False) + "\n")
     cached = sum(1 for r in reg if r.get("cached"))
     print(f"fresh sources: {len(texts)} of {len(reg)} link(s) read" + (f", {cached} from the earlier copy" if cached else ""))
