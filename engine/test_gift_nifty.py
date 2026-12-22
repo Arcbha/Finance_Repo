@@ -66,3 +66,16 @@ class Gift(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_apply_replaces_an_older_reading_in_the_fact(monkeypatch):
+    """test 16 (2026-12-22): the line came from the new reading, the fact kept the old one → numbers outside fact"""
+    import gift_nifty
+    r = {"value": "25571.00", "previousClose": "25488.00", "change": "83.00", "pct": "+0.33%", "at": "23-Dec-2026 01:23",
+         "source": "Groww", "key": "F90"}
+    monkeypatch.setattr(gift_nifty, "reading", lambda slug: r)
+    slides = [{}, {"fact": "F06 | AMD fell 8% · `F90` | GIFT Nifty was at 25,560.00, +0.28% vs previous close of 25,488.00 "
+                           "· values 25560.00 25488.00 +0.28%"}, {}]
+    gift_nifty.apply("premarket-2099-01-02", slides)
+    assert "+0.33%" in slides[1]["fact"] and "+0.28%" not in slides[1]["fact"] and "AMD fell 8%" in slides[1]["fact"]
+    assert slides[1]["fact"].count("`F90`") == 1
