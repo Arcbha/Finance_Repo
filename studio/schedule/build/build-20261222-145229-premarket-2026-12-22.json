@@ -3,9 +3,81 @@
   "kind": "premarket",
   "note": "TEST BUILD requested by Archit 2026-12-22 to measure the new facts path (article figures, one-call fact pack). Not for publishing.",
   "added": "2026-12-22T14:52:29+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "chat",
   "started": "2026-12-22T14:55:56+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {},
+  "error": "The assigned poster-artist stage did not complete.",
+  "finished": "2026-12-22T15:00:48+05:30",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 2.0,
+        "weekly_pct": 1.0,
+        "minutes": 1.9
+      }
+    },
+    "tokens": {
+      "input": 8,
+      "output": 16741,
+      "cache_read": 9793,
+      "cache_write": 25960,
+      "total": 52502
+    },
+    "minutes": 1.9,
+    "failovers": 0,
+    "finished": "2026-12-22T09:30:34+00:00",
+    "kind": "premarket"
+  },
+  "scorecard": {
+    "slug": "premarket-2026-12-22",
+    "steps": 2,
+    "first_pass": 0,
+    "first_steps": 1,
+    "retries": 1,
+    "fallbacks": 2,
+    "flags": [
+      "over-target: plan 3 model call(s) > 2",
+      "over-target: plan 3 model call(s) > 2"
+    ],
+    "providers": {
+      "codex": {
+        "calls": 2,
+        "tokens": 0,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 2
+      },
+      "claude": {
+        "calls": 4,
+        "tokens": 0,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 4
+      }
+    },
+    "call_seconds": 120,
+    "audit": "—",
+    "cold_read": null,
+    "desk": "—",
+    "usd": 0.0,
+    "consumption": {
+      "measured": {},
+      "estimated": {
+        "deepseek flash workers USD": 0.0385
+      },
+      "unavailable": [
+        "claude coordinator session %",
+        "codex coordinator session %"
+      ]
+    }
+  }
 }

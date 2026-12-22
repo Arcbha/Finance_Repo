@@ -1,0 +1,57 @@
+{
+  "id": "premarket-2026-12-22",
+  "started": "2026-12-22T09:27:44Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-22T09:27:44Z",
+      "note": "/premarket 2026-12-22"
+    },
+    {
+      "stage": "fact-pack",
+      "at": "2026-12-22T09:29:28Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-22T09:30:37Z",
+      "note": "plan: coordinator still rejects existing fact-pack IDs after backtick correction and retry; no carousel.json saved"
+    }
+  ],
+  "command": "/premarket 2026-12-22",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "fact-pack",
+  "next": "editorial coordinator retry",
+  "updated": "2026-12-22T09:30:37Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "engine",
+  "progress": "",
+  "blocked": "plan: coordinator still rejects existing fact-pack IDs after backtick correction and retry; no carousel.json saved",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 2.0,
+        "weekly_pct": 1.0,
+        "minutes": 1.9
+      }
+    },
+    "tokens": {
+      "input": 8,
+      "output": 16741,
+      "cache_read": 9793,
+      "cache_write": 25960,
+      "total": 52502
+    },
+    "minutes": 1.9,
+    "failovers": 0,
+    "finished": "2026-12-22T09:30:34+00:00",
+    "kind": "premarket"
+  }
+}
