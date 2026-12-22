@@ -27,20 +27,23 @@ jobs:
         continue-on-error: true
         run: |
           cat > /tmp/probe.py <<'PY'
-          import re, urllib.request
+          import re, json, urllib.request
           UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-          URLS = ["https://www.nseix.com/", "https://www.nseix.com/api/market-data/gift-nifty", "https://live.giftcitynifty.com/",
-                  "https://www.niftytrader.in/gift-nifty", "https://groww.in/indices/global-indices/sgx-nifty",
-                  "https://www.angelone.in/indices/gift-nifty", "https://www.kotaksecurities.com/indices/global-indices/gift-nifty",
-                  "https://www.stockezee.com/gift-nifty-live", "https://www.mnclgroup.com/gift-nifty-live",
-                  "https://www.moneycontrol.com/markets/global-indices/", "https://economictimes.indiatimes.com/markets/gift-nifty",
-                  "https://www.livemint.com/market/gift-nifty"]
-          for u in URLS:
-              try:
-                  b = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA, "Accept": "text/html,application/json"}), timeout=15).read().decode("utf-8", "ignore")
-                  hits = [m.group(0) for m in re.finditer(r"(?i)gift\s*nifty.{0,160}?\d{2},?\d{3}(?:\.\d+)?", b)][:2]
-                  print("OK", u, len(b), [re.sub(r"<[^>]+>|\s+", " ", h)[:200] for h in hits])
-              except Exception as e:
-                  print("ERR", u, type(e).__name__, str(e)[:80])
+          def get(u):
+              return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA, "Accept": "text/html"}), timeout=20).read().decode("utf-8", "ignore")
+          b = get("https://groww.in/indices/global-indices/sgx-nifty")
+          m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', b, re.S)
+          print("groww next_data", bool(m))
+          if m:
+              t = m.group(1)
+              for k in ("dayChange", "prevClose", "close", "value", "ltp", "tsInMillis", "lastPrice", "previousClose", "dayChangePerc"):
+                  for mm in list(re.finditer(r'"%s"\s*:\s*[^,}]{1,40}' % k, t))[:3]:
+                      print("  G", t[max(0, mm.start()-120):mm.end()+40].replace("\n", " "))
+          for u in ["https://www.kotaksecurities.com/indices/global-indices/gift-nifty", "https://www.niftytrader.in/gift-nifty"]:
+              b = get(u)
+              for k in ("prev", "Prev", "change", "Change", "close", "Close"):
+                  for mm in list(re.finditer(k, b))[:2]:
+                      s = re.sub(r"<[^>]+>|\s+", " ", b[mm.start()-80:mm.end()+120])
+                      if re.search(r"\d{2},?\d{3}", s): print("  ", u[12:30], s[:220])
           PY
           python3 /tmp/probe.py
