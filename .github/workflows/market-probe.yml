@@ -23,3 +23,24 @@ jobs:
         run: |
           python3 engine/gift_nifty.py fetch | tee /tmp/gift.txt
           { echo '### GIFT Nifty probe'; echo '```'; cat /tmp/gift.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Other GIFT Nifty sources
+        continue-on-error: true
+        run: |
+          cat > /tmp/probe.py <<'PY'
+          import re, urllib.request
+          UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+          URLS = ["https://www.nseix.com/", "https://www.nseix.com/api/market-data/gift-nifty", "https://live.giftcitynifty.com/",
+                  "https://www.niftytrader.in/gift-nifty", "https://groww.in/indices/global-indices/sgx-nifty",
+                  "https://www.angelone.in/indices/gift-nifty", "https://www.kotaksecurities.com/indices/global-indices/gift-nifty",
+                  "https://www.stockezee.com/gift-nifty-live", "https://www.mnclgroup.com/gift-nifty-live",
+                  "https://www.moneycontrol.com/markets/global-indices/", "https://economictimes.indiatimes.com/markets/gift-nifty",
+                  "https://www.livemint.com/market/gift-nifty"]
+          for u in URLS:
+              try:
+                  b = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA, "Accept": "text/html,application/json"}), timeout=15).read().decode("utf-8", "ignore")
+                  hits = [m.group(0) for m in re.finditer(r"(?i)gift\s*nifty.{0,160}?\d{2},?\d{3}(?:\.\d+)?", b)][:2]
+                  print("OK", u, len(b), [re.sub(r"<[^>]+>|\s+", " ", h)[:200] for h in hits])
+              except Exception as e:
+                  print("ERR", u, type(e).__name__, str(e)[:80])
+          PY
+          python3 /tmp/probe.py
