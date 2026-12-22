@@ -1,0 +1,340 @@
+{
+ "facts-095b18b81e34a05fadb9": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-22T21:15:47+00:00",
+  "req": "build-20261223-022928-premarket-2026-12-23-v9",
+  "attempt": "51170941498.1",
+  "reply": {
+   "id": "b2040f1d-5360-4143-85b4-0abb0ef0bfed",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"facts\": [{\"id\": \"F01\", \"text\": \"Vedanta Aluminium Metal's board approved a ₹3,400 crore share buyback at ₹425 per share on 22 Dec 2026.\", \"who\": \"Vedanta Aluminium shareholders and retail investors tracking buybacks\", \"sources\": [\"S04\", \"S05\", \"S06\"]}, {\"id\": \"F02\", \"text\": \"Vedanta Aluminium's buyback covers up to 8 crore fully paid-up equity shares of face value Re 1, approved on 22 Dec 2026.\", \"who\": \"Vedanta Aluminium shareholders\", \"sources\": [\"S04\", \"S05\", \"S06\"]}, {\"id\": \"F03\", \"text\": \"Vedanta Aluminium set 29 Dec 2026 as the record date for its ₹3,400 crore buyback.\", \"who\": \"Vedanta Aluminium shareholders\", \"sources\": [\"S04\", \"S05\", \"S06\"]}, {\"id\": \"F04\", \"text\": \"Vedanta Aluminium's buyback price of ₹425 per share is a 23.6% premium to the stock's closing price on 22 Dec 2026.\", \"who\": \"Vedanta Aluminium shareholders\", \"sources\": [\"S04\", \"S05\"]}, {\"id\": \"F05\", \"text\": \"Vedanta Aluminium shares closed 0.39% lower at ₹343.75 per share on 22 Dec 2026.\", \"who\": \"Vedanta Aluminium shareholders\", \"sources\": [\"S04\", \"S05\"]}, {\"id\": \"F06\", \"text\": \"Vedanta Aluminium's buyback size equals 9.98% of aggregate paid-up equity capital and free reserves on a standalone basis and 7.56% on a consolidated basis, as of 30 Sep 2026.\", \"who\": \"Vedanta Aluminium shareholders\", \"sources\": [\"S04\", \"S05\", \"S06\"]}, {\"id\": \"F07\", \"text\": \"Nvidia shares fell 5.3% in Tuesday's trade on 22 Dec 2026 as chip export curbs triggered an AI stock selloff.\", \"who\": \"Indian retail investors holding US tech and AI stocks\", \"sources\": [\"S01\"]}, {\"id\": \"F08\", \"text\": \"Advanced Micro Devices shares plunged 8% on 22 Dec 2026 amid the semiconductor selloff.\", \"who\": \"Indian retail investors holding US chip stocks\", \"sources\": [\"S01\"]}, {\"id\": \"F09\", \"text\": \"Broadcom shed 5.2% on 22 Dec 2026 as chip stocks came under selling pressure.\", \"who\": \"Indian retail investors holding US chip stocks\", \"sources\": [\"S01\"]}, {\"id\": \"F10\", \"text\": \"Nasdaq closed at 24745.98 on Tue 22 Dec 2026.\", \"who\": \"Indian retail investors tracking US indices\", \"sources\": [\"S01\", \"S11\"]}, {\"id\": \"F11\", \"text\": \"S&P 500 closed at 7318.07 on Tue 22 Dec 2026.\", \"who\": \"Indian retail investors tracking US indices\", \"sources\": [\"S03\", \"S11\"]}, {\"id\": \"F12\", \"text\": \"Dow Jones closed at 49781.23 on Tue 22 Dec 2026.\", \"who\": \"Indian retail investors tracking US indices\", \"sources\": [\"S03\", \"S11\"]}, {\"id\": \"F13\", \"text\": \"Spot gold was down 0.7% at $3,592.85 per ounce on 22 Dec 2026, its third straight session of declines.\", \"who\": \"Indian retail investors in gold and gold-linked products\", \"sources\": [\"S09\"]}, {\"id\": \"F14\", \"text\": \"Around 53% of India's exports to the US could attract the proposed additional 17% duty, according to a GTRI report cited on 22 Dec 2026.\", \"who\": \"Indian exporters and investors in export-linked sectors\", \"sources\": [\"S10\"]}]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 5017,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 912,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "facts-reserve-8670153331c716187470": {
+  "step": "facts-reserve",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-22T21:15:51+00:00",
+  "req": "build-20261223-022928-premarket-2026-12-23-v9",
+  "attempt": "51170941498.1",
+  "reply": {
+   "id": "a90da56d-2b7f-47e5-bea0-35cdb3d2aa93",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"facts\":[{\"id\":\"F01\",\"text\":\"SEBI approved reducing the minimum application value for SME IPOs from ₹2 lakh per lot to ₹1 lakh per lot on 22 December 2026.\",\"who\":\"Retail investors looking to apply to SME IPOs\",\"sources\":[\"S17\"]},{\"id\":\"F02\",\"text\":\"SEBI approved cutting the minimum trading lot for securities listed on the SME platform to one share on 22 December 2026.\",\"who\":\"Investors trading SME-listed shares on exchanges\",\"sources\":[\"S17\"]},{\"id\":\"F03\",\"text\":\"SEBI raised the minimum number of allottees in an SME IPO from 200 to 500, decided on 22 December 2026.\",\"who\":\"SME IPO issuers and retail investors\",\"sources\":[\"S17\"]},{\"id\":\"F04\",\"text\":\"SEBI is investigating the resignation of SpiceJet's auditors, chairman Tuhin Kanta Pandey said on 22 December 2026; the airline is seeking to raise up to 55 billion rupees.\",\"who\":\"SpiceJet shareholders and creditors\",\"sources\":[\"S13\"]},{\"id\":\"F05\",\"text\":\"BSE suspended trading in SpiceJet shares on 10 December 2026, and the halt remained in place after the Securities Appellate Tribunal rejected the airline's challenge.\",\"who\":\"SpiceJet shareholders and traders\",\"sources\":[\"S13\"]},{\"id\":\"F06\",\"text\":\"Global M&A value rose 16% to $5.1 trillion through 21 December 2026, according to LSEG data.\",\"who\":\"Investors tracking dealmaking and corporate activity\",\"sources\":[\"S16\"]},{\"id\":\"F07\",\"text\":\"India, Canada, the EU and the US together bought about $164 billion of India's merchandise exports in 2025-26.\",\"who\":\"Indian exporters and farm-sector businesses\",\"sources\":[\"S12\"]}]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 2452,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 412,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-07612c15a7a87ea53cef": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-22T21:15:54+00:00",
+  "req": "build-20261223-022928-premarket-2026-12-23-v9",
+  "attempt": "51170941498.1",
+  "reply": "{\n  \"picks\": [\n    {\n      \"key\": \"F08\",\n      \"why\": \"Overnight chip selling could influence technology stocks in India.\"\n    },\n    {\n      \"key\": \"F14\",\n      \"why\": \"Proposed US duties could squeeze earnings at Indian export businesses.\"\n    },\n    {\n      \"key\": \"F15\",\n      \"why\": \"Smaller IPO application amounts could change retail investor participation.\"\n    },\n    {\n      \"key\": \"F02\",\n      \"why\": \"The approved buyback could change demand for Vedanta Aluminium shares.\"\n    },\n    {\n      \"key\": \"F05\",\n      \"why\": \"Yesterday's closing price provides context for today's buyback reaction.\"\n    }\n  ],\n  \"structure\": {\n    \"HOOK\": \"US chip selloff reaches Indian portfolios\",\n    \"LOCK-IN\": {\n      \"type\": \"double-down\",\n      \"text\": \"AMD shares plunge 8% vs previous close\"\n    },\n    \"BODY 1\": {\n      \"slides\": [3],\n      \"insight\": \"Overseas developments can reach Indian investors through company earnings as well as share prices.\"\n    },\n    \"REHOOK 1\": \"SEBI makes small-company IPOs cheaper to enter\",\n    \"BODY 2\": {\n      \"slides\": [5, 6],\n      \"insight\": \"An approved share buyback and a falling market price can coexist.\"\n    },\n    \"CLOSING\": \"Shareholders will be watching how the approved buyback affects demand for the stock.\",\n    \"CTA\": \"Follow The Rupee Magazine for the stories behind market moves\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F08\",\n      \"who\": \"Indian investors\",\n      \"heading\": \"US chip selloff reaches Indian portfolios\",\n      \"dek\": \"Indian investors wake up to falling chip stocks and fresh developments closer to home.\",\n      \"picture\": {\n        \"subject\": \"US semiconductor stocks on a trading screen\",\n        \"kind\": \"market\",\n        \"why\": \"Shows the overseas market movement shaping the morning's context.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F08\",\n      \"who\": \"Indian investors\",\n      \"heading\": \"AMD shares plunge 8% vs previous close\",\n      \"dek\": \"Indian investors holding US chip stocks faced an overnight selloff.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"The selling spread across semiconductor shares.\"\n      ],\n      \"picture\": {\n        \"subject\": \"AMD computer processor\",\n        \"kind\": \"product\",\n        \"why\": \"Makes the affected chip business immediately recognisable.\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F14\",\n      \"who\": \"Indian exporters\",\n      \"heading\": \"Indian exporters face proposed US duties\",\n      \"dek\": \"Around 53% of India's exports to America could face an additional 17% duty.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"Higher import taxes could make Indian goods costlier for American buyers.\"\n      ],\n      \"picture\": {\n        \"subject\": \"Indian export shipment containers at an American port\",\n        \"kind\": \"place\",\n        \"why\": \"Shows how the proposed tax could reach Indian businesses.\"\n      }\n    },\n    {\n      \"n\": 4,\n      \"component\": \"REHOOK 1\",\n      \"cite\": \"F15\",\n      \"who\": \"retail investors\",\n      \"heading\": \"SEBI makes small-company IPOs cheaper to enter\",\n      \"dek\": \"SEBI has approved a smaller minimum application amount for retail investors.\",\n      \"block\": \"rows\",\n      \"rows\": [\n        {\n          \"name\": \"Earlier\",\n          \"value\": \"₹2 lakh\",\n          \"note\": \"Per lot\"\n        },\n        {\n          \"name\": \"Revised\",\n          \"value\": \"₹1 lakh\",\n          \"note\": \"Per lot\"\n        }\n      ],\n      \"picture\": {\n        \"subject\": \"SEBI headquarters in Mumbai\",\n        \"kind\": \"place\",\n        \"why\": \"Identifies the regulator behind the approved change.\"\n      }\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F02\",\n      \"who\": \"Vedanta Aluminium shareholders\",\n      \"heading\": \"Vedanta Aluminium approves buyback of up to 8 crore shares\",\n      \"dek\": \"Vedanta Aluminium shareholders could sell eligible shares back to the company.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"A buyback means a company purchases its own shares.\"\n      ],\n      \"picture\": {\n        \"subject\": \"Vedanta Aluminium manufacturing plant\",\n        \"kind\": \"place\",\n        \"why\": \"Connects the buyback to the actual operating business.\"\n      }\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F05\",\n      \"who\": \"Vedanta Aluminium shareholders\",\n      \"heading\": \"Vedanta Aluminium shares finish lower at ₹343.75\",\n      \"dek\": \"Vedanta Aluminium shareholders saw their stock fall 0.39% vs previous close yesterday.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"Yesterday's closing price gives today's trading a reference point.\"\n      ],\n      \"picture\": {\n        \"subject\": \"Vedanta Aluminium share price on a trading terminal\",\n        \"kind\": \"market\",\n        \"why\": \"Shows the market price investors will compare with today's trading.\"\n      }\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F02\",\n      \"who\": \"Shareholders\",\n      \"heading\": \"Vedanta Aluminium buyback becomes a fresh market checkpoint\",\n      \"dek\": \"Shareholders will be watching how the approved buyback affects demand for the stock.\",\n      \"block\": \"bullets\",\n      \"items\": [\n        \"Overnight chip selling\",\n        \"Exposure to US duties\",\n        \"Smaller IPO entry amounts\",\n        \"Vedanta Aluminium buyback reaction\"\n      ],\n      \"picture\": {\n        \"subject\": \"Indian stock exchange trading floor\",\n        \"kind\": \"market\",\n        \"why\": \"Brings the morning's developments together ahead of domestic trading.\"\n      }\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F08\",\n      \"who\": \"you\",\n      \"heading\": \"Follow The Rupee Magazine for the stories behind market moves\",\n      \"dek\": \"Tomorrow, you get another look at the news shaping Indian stocks.\",\n      \"picture\": {\n        \"subject\": \"Mumbai financial district in the morning\",\n        \"kind\": \"place\",\n        \"why\": \"Connects the daily market update to the Indian financial world.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine to understand what moves Indian stocks\",\n    \"last\": \"Follow The Rupee Magazine for the stories behind market moves\"\n  },\n  \"caption\": \"A chip selloff in America and cheaper IPO applications in India could shape very different market stories today.\"\n}"
+ },
+ "plan-f74f49aa3c91d17a246c": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-22T21:16:57+00:00",
+  "req": "build-20261223-022928-premarket-2026-12-23-v9",
+  "attempt": "51170941498.1",
+  "reply": "{\n  \"slides\": [\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F08\",\n      \"who\": \"Indian investors\",\n      \"heading\": \"AMD shares plunge 8% vs previous close\",\n      \"dek\": \"Indian investors holding US chip stocks faced losses.\",\n      \"block\": \"para\",\n      \"copy\": [\"Other chip shares fell too.\"],\n      \"picture\": {\n        \"subject\": \"AMD computer processor\",\n        \"kind\": \"product\",\n        \"why\": \"Makes the affected chip business immediately recognisable.\"\n      }\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F18\",\n      \"who\": \"SpiceJet shareholders\",\n      \"heading\": \"SEBI investigates SpiceJet auditors' resignation\",\n      \"dek\": \"SpiceJet shareholders face fresh uncertainty as the airline seeks funds.\",\n      \"block\": \"para\",\n      \"copy\": [\"Auditors independently examine a company's financial accounts.\"],\n      \"picture\": {\n        \"subject\": \"SpiceJet passenger aircraft\",\n        \"kind\": \"product\",\n        \"why\": \"Identifies the airline facing regulatory scrutiny.\"\n      }\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F08\",\n      \"who\": \"you\",\n      \"heading\": \"Follow The Rupee Magazine for chip stocks and IPO news\",\n      \"dek\": \"Every morning, you get the market news affecting Indian investors.\",\n      \"picture\": {\n        \"subject\": \"Mumbai financial district in the morning\",\n        \"kind\": \"place\",\n        \"why\": \"Connects the daily market update to the Indian financial world.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine to understand what moves Indian stocks\",\n    \"last\": \"Follow The Rupee Magazine for chip stocks and IPO news\"\n  }\n}"
+ },
+ "slides-e49d3df0f8e3e40ad82a": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-22T21:17:21+00:00",
+  "req": "build-20261223-022928-premarket-2026-12-23-v9",
+  "attempt": "51170941498.1",
+  "reply": [
+   {
+    "2": {
+     "layout": "split-horizontal",
+     "block": "para",
+     "copy": [
+      "US chip stocks slid on 22 Dec 2026.",
+      "That hit Indian investors who hold them."
+     ],
+     "picture": {
+      "subject": "A smartphone showing a falling red line chart on a trading app, held over a desk",
+      "kind": "literal",
+      "why": "Shows the wipeout on US chip stocks that Indian investors felt",
+      "medium": "clean editorial photo-collage"
+     },
+     "art": "Close-up of one hand holding a smartphone with a downward-sloping red line chart, cool blue desk light, soft shadows, blurred trading screen behind, no text or logos visible",
+     "motif": "falling-line-and-rupee-coin"
+    },
+    "3": {
+     "layout": "stack-top-left",
+     "block": "para",
+     "copy": [
+      "A report says this proposed duty could hit around 53% of India's exports to the US.",
+      "It is a proposal, not a rule yet.",
+      "Nothing changes for exporters until it is final."
+     ],
+     "picture": {
+      "subject": "Shipping containers loaded at a port, one container marked only by a plain red tag",
+      "kind": "literal",
+      "why": "The exports under threat travel in containers like these",
+      "medium": "clean editorial photo-collage"
+     },
+     "art": "Port at dawn with stacked shipping containers and a crane, one container tagged with a plain red strip, cool morning light, dust in the air, wide shot, no letters or logos",
+     "motif": "falling-line-and-rupee-coin"
+    },
+    "4": {
+     "layout": "stack-bottom",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "Earlier minimum:",
+       "value": "₹2 lakh per lot",
+       "change": ""
+      },
+      {
+       "name": "Now:",
+       "value": "₹1 lakh per lot",
+       "change": "approved"
+      }
+     ],
+     "picture": {
+      "subject": "A small stack of coins beside an application form on a desk, one coin lifted away",
+      "kind": "metaphor",
+      "why": "One coin lifted off shows the smaller amount now needed to apply",
+      "medium": "clean editorial photo-collage"
+     },
+     "art": "A neat stack of coins on a plain desk next to a blank paper form, one coin lifted slightly above the stack by a fingertip, warm daylight, shallow depth of field, no text or logos",
+     "motif": "falling-line-and-rupee-coin"
+    },
+    "5": {
+     "layout": "annotated-object",
+     "block": "para",
+     "copy": [
+      "A buyback means the company buys back its own shares.",
+      "Up to 8 crore shares of Re 1 face value were approved on 22 Dec 2026."
+     ],
+     "picture": {
+      "subject": "An aluminium ingot on a scale, a share certificate beside it with a curved return arrow",
+      "kind": "metaphor",
+      "why": "The metal and the share show the company buying back shares with its own cash",
+      "medium": "clean editorial photo-collage"
+     },
+     "art": "Silver aluminium ingots stacked on a wooden table, a blank paper certificate beside them with a curved arrow pointing back to the ingots, soft industrial light, cool tones, no text or logos",
+     "motif": "falling-line-and-rupee-coin"
+    },
+    "6": {
+     "layout": "full-bleed-caption",
+     "block": "para",
+     "copy": [
+      "SEBI is investigating why SpiceJet's auditors resigned.",
+      "The airline wants up to 55 billion rupees to keep going."
+     ],
+     "picture": {
+      "subject": "An aircraft on a tarmac at dusk, a lone suitcase and a magnifying glass on a desk in the foreground",
+      "kind": "metaphor",
+      "why": "The plane is the airline; the magnifying glass is the regulator looking into the exit of its auditors",
+      "medium": "clean editorial photo-collage"
+     },
+     "art": "Passenger jet parked on a tarmac at dusk, seen through a window with a magnifying glass on the sill, warm orange sky, long shadows, no airline markings or logos",
+     "motif": "falling-line-and-rupee-coin"
+    },
+    "7": {
+     "layout": "centered-poster",
+     "block": "bullets",
+     "bullets": [
+      "Watch the buyback price.",
+      "Watch how many shares come back."
+     ],
+     "picture": {
+      "subject": "A road checkpoint barrier on a highway, a single aluminium ingot resting on it",
+      "kind": "metaphor",
+      "why": "A checkpoint is what the buyback becomes for the market",
+      "medium": "clean editorial photo-collage"
+     },
+     "art": "Road checkpoint barrier on an empty highway at golden hour, a small silver metal ingot resting on the barrier, low sun flaring, no signs or text",
+     "motif": "falling-line-and-rupee-coin"
+    }
+   },
+   {
+    "input_tokens": 1633,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 512,
+    "output_tokens": 1152,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-ed639ea6aa2057736af1": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-22T21:17:25+00:00",
+  "req": "build-20261223-022928-premarket-2026-12-23-v9",
+  "attempt": "51170941498.1",
+  "reply": [
+   {
+    "3": {
+     "layout": "stack-top-left",
+     "kicker": "US duty plan",
+     "block": "para",
+     "copy": [
+      "A US proposal could add 17% duty on goods India sells to America.",
+      "Around 53% of those exports could be covered.",
+      "No bill yet, so nothing changes today."
+     ],
+     "picture": {
+      "subject": "Shipping containers at an Indian port, cranes loading for US-bound cargo",
+      "kind": "literal",
+      "why": "These are the exports the proposed US duty would hit",
+      "medium": "clean editorial photo-collage"
+     },
+     "art": "Indian port at dawn, stacked shipping containers and cranes loading cargo, cool morning light, light dust haze, wide shot, no letters, numbers or logos",
+     "motif": "falling-line-and-rupee-coin"
+    },
+    "4": {
+     "layout": "stack-bottom",
+     "kicker": "SME IPO entry",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "Earlier minimum",
+       "value": "₹2 lakh per lot",
+       "change": ""
+      },
+      {
+       "name": "Now",
+       "value": "₹1 lakh per lot",
+       "change": "approved"
+      }
+     ],
+     "picture": {
+      "subject": "SEBI's office building in Mumbai with a small-company listing board outside",
+      "kind": "literal",
+      "why": "SEBI's decision is the story; the building is the regulator itself",
+      "medium": "clean editorial photo-collage"
+     },
+     "art": "Mumbai financial district building facade at midday, glass and stone, an outdoor notice board on the plaza, hard sunlight, clean composition, no letters, numbers or logos",
+     "motif": "falling-line-and-rupee-coin"
+    },
+    "5": {
+     "layout": "annotated-object",
+     "kicker": "Share buyback",
+     "block": "para",
+     "copy": [
+      "A buyback is the company buying its own shares back.",
+      "Up to 8 crore shares of Re 1 face value were approved on 22 Dec 2026."
+     ],
+     "picture": {
+      "subject": "Vedanta Aluminium plant with aluminium ingots stacked outside",
+      "kind": "literal",
+      "why": "The company and its metal are the real subject of the buyback",
+      "medium": "clean editorial photo-collage"
+     },
+     "art": "Aluminium smelter plant with silver ingots stacked in the foreground, industrial light, cool tones, wide shot, no text, numbers or logos",
+     "motif": "falling-line-and-rupee-coin"
+    },
+    "6": {
+     "layout": "full-bleed-caption",
+     "kicker": "Auditor exit probe",
+     "block": "para",
+     "copy": [
+      "SEBI is investigating why SpiceJet's auditors resigned.",
+      "The airline wants up to 55 billion rupees to keep going."
+     ],
+     "picture": {
+      "subject": "SpiceJet aircraft parked on an Indian tarmac at dusk",
+      "kind": "literal",
+      "why": "The airline and its planes are the company at the centre of the probe",
+      "medium": "clean editorial photo-collage"
+     },
+     "art": "Passenger jet parked on a tarmac at dusk, warm orange sky, long shadows, no airline markings or logos",
+     "motif": "falling-line-and-rupee-coin"
+    },
+    "7": {
+     "layout": "diagonal",
+     "kicker": "What to watch",
+     "block": "bullets",
+     "bullets": [
+      "Buyback price.",
+      "How many shares use the offer."
+     ],
+     "picture": {
+      "subject": "Vedanta Aluminium share counter on a trading screen",
+      "kind": "literal",
+      "why": "The price and volume are what shareholders will watch next",
+      "medium": "clean editorial photo-collage"
+     },
+     "art": "Close-up of a trading desk screen with a moving stock chart and an aluminium ingot beside the keyboard, screen glow, dark office, no text, numbers or logos",
+     "motif": "falling-line-and-rupee-coin"
+    }
+   },
+   {
+    "input_tokens": 2452,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 768,
+    "output_tokens": 727,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "creative-e444c961ae18af443503": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2026-12-22T21:17:32+00:00",
+  "req": "build-20261223-022928-premarket-2026-12-23-v9",
+  "attempt": "51170941498.1",
+  "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A sharp fall abroad and a calm open at home: AMD down 8% on 22 Dec, while GIFT Nifty was at 25,578.00, +0.35%, at 02:44 IST. The ground stays light and awake; the fall lives in one beetroot ink.\",\"news\":\"Premarket 23 Dec: US chip selloff, proposed 17% US duty, SEBI's smaller SME IPO ticket, Vedanta Aluminium buyback, SpiceJet auditors.\",\"brand\":\"The taste sheet likes one clear subject on one saturated field (the whiskey glass on coral, the ribbon dancer on white). This post takes that single-field habit.\",\"sector\":\"Teal = the chip's circuit-board green-blue. Tangerine = the chai and the warm Indian morning, as object paint only.\",\"moment\":\"Before the open: early pink-violet sky light, clean and bright, no dusk and no dark ground.\",\"hook_word\":\"'fell' (cover c) and 'felt' (cover a) in beetroot on orchid, about 5.8:1; the rest of the claim in aubergine ink, about 11:1.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0467\",\"p0048\"],\"how\":\"p0467: the orchid DDAED3 is lightened and pinked to E6C8E6 for the cover field, and its slate blue moves to a pale aqua mist. p0048: the orange FF7D00 is softened to FF8A1F for the chai, and its teal 15616D is deepened to 0B5A5E for rises. Aubergine ink and beetroot are new, so neither seed is copied.\"},\"theme\":\"orchid-morning-chai\",\"accent\":\"#FF8A1F\",\"accent_text\":\"#8F1157\",\"accent_hi\":\"#C2247A\",\"counter\":\"#0B5A5E\",\"counter_text\":\"#0B5A5E\",\"counter_hi\":\"#12777B\",\"gain\":\"#0B5A5E\",\"loss\":\"#8F1157\",\"ground\":[\"#FBF8FC\",\"#F0DDF0\",\"#D3ECEE\"],\"base\":\"#FBF8FC\",\"type\":\"#1D1838\",\"type_soft\":\"#4A4463\",\"scrim\":\"rgba(251,248,252,0.92)\",\"hairline\":\"rgba(29,24,56,0.16)\",\"roles\":{\"orchid\":{\"hex\":\"#E6C8E6\",\"role\":\"The cover FIELD for both options: one flat morning colour behind the subject and the type.\"},\"tangerine\":{\"hex\":\"#FF8A1F\",\"role\":\"OBJECT paint only: the chai, the dancer's ribbons, small markers. Never text on a light ground.\"},\"beetroot\":{\"hex\":\"#8F1157\",\"role\":\"Every fall as text (AMD, Broadcom, Vedanta Aluminium's close) and the one tension word on the cover.\"},\"teal\":{\"hex\":\"#0B5A5E\",\"role\":\"Rises and relief as text (GIFT Nifty, the lower SME IPO minimum), and the chip's board in the pictures.\"},\"aqua\":{\"hex\":\"#D3ECEE\",\"role\":\"Inner-slide ground that cools the run after orchid.\"}},\"chromeColors\":{\"swipe\":\"#1D1838\",\"wordmark\":\"#1D1838\",\"date\":\"#1D1838\",\"note\":\"Aubergine ink chrome on every slide, with no box behind Swipe. All grounds are light, so the chrome never flips.\"},\"explainer\":{\"ground\":[\"#FBF8FC\",\"#D3ECEE\"],\"type\":\"#1D1838\",\"type_soft\":\"#4A4463\",\"accent_role\":\"8F1157 for falls\",\"counter_role\":\"0B5A5E for rises\",\"hairline\":\"rgba(29,24,56,0.16)\"},\"seedream\":\"Playful contemporary editorial illustration, smooth rounded figure with long exaggerated limbs, flat colour with soft grain shading, sweeping ribbons, plain flat pale orchid background #E6C8E6, tangerine, deep teal and beetroot accents, generous empty space, no text, no letters, no logos\",\"seedream_c\":\"Real high-speed studio still-life photograph, plain seamless pale orchid backdrop #E6C8E6, crisp morning side light, soft short shadow, tangerine-amber chai, deep teal circuit board, sharp droplets, generous empty space, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#E6C8E6\",\"accent\":\"#FF8A1F\"},\"note\":\"Both covers sit on the orchid field with aubergine type and one beetroot word. Tangerine is only in the object.\"},\"2\":{\"palette\":{\"ground\":\"#FBF8FC\",\"accent\":\"#8F1157\"},\"note\":\"AMD −8% is the hero figure in beetroot.\"},\"3\":{\"palette\":{\"ground\":\"#D3ECEE\",\"accent\":\"#8F1157\"},\"note\":\"The echo slide: the cover object returns in tangerine on aqua.\"},\"4\":{\"palette\":{\"ground\":\"#F0DDF0\",\"accent\":\"#0B5A5E\"},\"note\":\"₹2 lakh to ₹1 lakh, with the new figure in teal.\"},\"5\":{\"palette\":{\"ground\":\"#FBF8FC\",\"accent\":\"#0B5A5E\"},\"note\":\"Real photo of Anil Agarwal in natural colour on paper.\"},\"6\":{\"palette\":{\"ground\":\"#D3ECEE\",\"accent\":\"#8F1157\"}},\"7\":{\"palette\":{\"ground\":\"#F0DDF0\",\"accent\":\"#0B5A5E\"}},\"8\":{\"palette\":{\"ground\":\"#FBF8FC\",\"accent\":\"#8F1157\"}}},\"rhythm\":\"1 orchid · 2 paper · 3 aqua · 4 light orchid · 5 paper · 6 aqua · 7 light orchid · 8 paper\",\"rejected\":\"Cobalt with pink and peach (evening 16 Dec), butter yellow with crimson (evening 11 Dec), navy with gold (midday 11 Dec), sage green (postmarket 10 Dec) and dark teal with ochre (premarket 9 Dec) all rest. An all-red alarm palette was dropped because GIFT Nifty was up.\",\"approved\":[\"#1D1838\",\"#4A4463\",\"#E6C8E6\",\"#F0DDF0\",\"#D3ECEE\",\"#FBF8FC\",\"#FF8A1F\",\"#8F1157\",\"#C2247A\",\"#0B5A5E\",\"#12777B\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The ribbon dancer\",\"idea\":\"A dancer holding an investor's portfolio case is pulled off balance by ribbons tied to a falling microchip. The chip drops in America; the tug arrives here.\",\"beats\":\"1 the claim · 2 the falling chip · 3 the ribbons pull the dancer · 4 the case tilts in her hand · 5 the dek names AMD\",\"alt\":\"Illustration of an Indian dancer in a tangerine kurta tipping off balance as ribbons from a falling microchip tug at her arm and portfolio case, on a pale orchid ground.\",\"art\":{\"prompt\":\"Playful contemporary editorial illustration on a completely flat pale orchid background #E6C8E6. In the lower right of the frame, an Indian woman dancer with long exaggerated rounded limbs, wearing a tangerine kurta and deep teal leggings, balances on one toe and tips sideways, holding a small beetroot-coloured portfolio case at arm's length. Long tangerine and teal ribbons loop from her wrist and the case to one large square microchip with gold pins and a blank lid, falling beside her at the right edge. Flat colour, soft grain shading, clean curves. The figure, chip and ribbons stay in the right half and below the middle of the frame. The entire top 45 percent and the lower left corner are empty flat orchid. No text, no letters, no logos.\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-42/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"23 December · Open\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"US chips fell.\",\"Your portfolio\",\"*felt* it.\"],\"x\":60,\"y\":222,\"w\":940,\"size\":120,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"AMD plunged 8% on\",\"Tuesday. Indians\",\"holding US chip\",\"stocks faced losses.\"],\"x\":60,\"y\":1030,\"w\":450,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Flat editorial illustration with soft grain\",\"kept\":\"The long-limbed dancer and the looping ribbons on an open plain ground\",\"fresh\":\"The ribbons now have a cause, a falling microchip, and the dancer carries a portfolio case; the ground turns orchid\"},\"artwork\":{\"offered\":[\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261128-191440-shots-34\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\"],\"chose\":null,\"why\":\"The ribbon dancer fits the editor's own note about a portfolio dancing to news, but the figure fills its frame and shows nothing about chips. Used as the base it would leave little quiet room for type and would not tell this story, so it serves as inspiration only.\",\"taste\":{\"from\":\"20261128-191440-shots-42\",\"took\":\"The off-balance dance pose, the rounded long limbs and the ribbons that carry the movement\"}}},\"motion\":{\"action\":\"The ribbons ripple in a steady wave from the chip to the dancer's wrist while she sways on one toe and the portfolio case rocks back and forth.\",\"still\":\"The orchid ground, the label, the claim and the dek stay still.\"},\"echo\":{\"element\":\"the ribbon dancer\",\"s3\":\"She crouches and strains to lift an export crate while a taut ribbon ties it to the floor.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"Chip in the chai\",\"idea\":\"A microchip drops into a glass of morning chai and the splash leaps out. The US selloff lands in the Indian investor's first sip of the day.\",\"beats\":\"1 the claim · 2 the chip in the glass · 3 the splash · 4 the dek says who feels it\",\"alt\":\"Studio photograph of a square microchip plunging into a ribbed glass of chai, amber droplets flying, on a pale orchid background.\",\"art\":{\"prompt\":\"Real high-speed studio still-life photograph. One small ribbed Indian cutting-chai glass full of tangerine-amber milky tea stands on a seamless pale orchid surface against a plain pale orchid backdrop #E6C8E6, placed in the lower right of the frame. A square computer processor chip with a deep teal circuit board, fine gold contacts and a blank metal lid is plunging corner-first into the tea, half submerged, throwing up a crisp crown splash with a few sharp droplets. Bright early-morning side light, short soft shadow, realistic glass reflections. Glass, chip and splash stay inside the right half and the lower half of the frame. The whole top half and the entire left side are empty smooth orchid backdrop. No people, no text, no letters, no logos.\",\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"23 December · Open\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"US chips *fell*\",\"into your\",\"morning chai\"],\"x\":60,\"y\":222,\"w\":972,\"size\":124,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"AMD fell 8% in a US\",\"chip selloff.\",\"Indians holding\",\"those shares feel\",\"it today.\"],\"x\":60,\"y\":640,\"w\":470,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"High-speed studio still-life photograph\",\"kept\":\"One glass on one flat colour field, with plenty of air\",\"fresh\":\"A processor chip as the thing dropped in the drink, chai in place of liquor, and an orchid morning field\"},\"artwork\":{\"offered\":[\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261128-191440-shots-34\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\"],\"chose\":null,\"why\":\"None of the offered pictures I weighed shows a chip or an Indian morning. A new photograph says both at once and leaves clean ground for the type.\",\"taste\":{\"from\":\"20261128-191440-shots-23\",\"took\":\"A single drinking glass as the hero on a one-colour field\"}}},\"motion\":{\"action\":\"The chip bobs in the chai while the tea sloshes from one side of the glass to the other and small droplets hop at the rim, in a steady cycle.\",\"still\":\"The orchid backdrop, the glass base, the label, the claim and the dek stay still.\"},\"echo\":{\"element\":\"the chai glass\",\"s3\":\"The glass tilts and pours a thin stream of chai into a saucer: the duty's cut.\"}}],\"chosen\":\"c\",\"why\":\"The chip in the chai reads in one glance: chips, falling, an Indian morning. It is a real-looking object with a natural loop, and it leaves the top and left clear for large type. Option a is closer to the editor's bookmark and its note, but it needs a second look to connect the ribbons to the selloff.\"},\"strategy\":\"**Idea.** The US chip selloff lands in the Indian investor's morning. A processor drops into a glass of cutting chai, and the splash is the news.\\n\\n**Why this picture tells the news.** The chip is the falling sector, the chai is the reader at home before the open, and the splash is the effect reaching them. The dek then gives the plain fact: AMD fell 8% on 22 December.\\n\\n**Tone.** GIFT Nifty was up 0.35% at 02:44 IST, so the cover shows a jolt, not a market crash. No slide should claim that Indian indices are falling.\\n\\n**Leader face: Anil Agarwal (Vedanta).** Use a real, credited photo on slide 5, beside the ₹3,400 crore buyback at ₹425 per share. He stays off the cover because the cover story is chips, not Vedanta. Never render him with AI.\\n\\n**Palette story.** Orchid is the early sky and a rest from the recent cobalt, yellow, navy, sage and dark teal. Tangerine is chai and only ever paints objects. Beetroot marks falls, teal marks rises and relief, and aubergine carries all reading text.\\n\\n**The series**\\n- **Slide 2:** paper ground. −8% for AMD is the hero in beetroot; Broadcom's 5.2% fall sits second. A dry chip lies in a small chai puddle.\\n- **Slide 3:** aqua ground. The glass returns, tilted, pouring a thin stream into a saucer to act out the proposed additional 17% duty. Say 'proposed' and 'could', and credit GTRI for the 53%.\\n- **Slide 4:** light orchid. ₹2 lakh becomes ₹1 lakh, with the new figure in teal. Add that minimum allottees rise from 200 to 500.\\n- **Slide 5:** paper. Anil Agarwal's photo, up to 8 crore shares at ₹425, against a ₹343.75 close.\\n- **Slide 6:** aqua. An empty auditor's chair, photographed in the same side light. Say SEBI is investigating; imply no guilt.\\n- **Slide 7:** light orchid. The record date, 29 December 2026, is the one big figure.\\n- **Slide 8:** paper. An empty chai glass, finished, beside the follow line.\\n\\n**Keep from the cover.** One object per slide, one flat ground, the same morning side light, and one beetroot or teal figure at a time.\\n\\n**Do not repeat.** The splash belongs to the cover only, and the glass appears in full only on slides 1, 3 and 8.\"}"
+ }
+}
