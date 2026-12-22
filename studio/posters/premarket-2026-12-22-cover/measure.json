@@ -20,10 +20,10 @@
   },
   {
    "role": "headline",
-   "text": "Gold slips abroad,",
+   "text": "India's currency",
    "px": 96,
-   "l": 72,
-   "r": 1008,
+   "l": 60,
+   "r": 1020,
    "t": 222,
    "b": 318,
    "cite": "",
@@ -38,10 +38,10 @@
   },
   {
    "role": "headline",
-   "text": "rupee matters",
+   "text": "buffer is",
    "px": 96,
-   "l": 72,
-   "r": 1008,
+   "l": 60,
+   "r": 1020,
    "t": 318,
    "b": 414,
    "cite": "",
@@ -56,10 +56,10 @@
   },
   {
    "role": "headline",
-   "text": "at home",
+   "text": "filling again",
    "px": 96,
-   "l": 72,
-   "r": 1008,
+   "l": 60,
+   "r": 1020,
    "t": 414,
    "b": 510,
    "cite": "",
@@ -74,12 +74,12 @@
   },
   {
    "role": "copy",
-   "text": "For gold investors in India, a cheaper",
+   "text": "Reserves are up to $702.04 billion,",
    "px": 44,
    "l": 60,
-   "r": 760,
-   "t": 1020,
-   "b": 1126,
+   "r": 1020,
+   "t": 548,
+   "b": 601,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -92,12 +92,12 @@
   },
   {
    "role": "copy",
-   "text": "global price tells only part of the story.",
+   "text": "over $80 billion below their record.",
    "px": 44,
    "l": 60,
-   "r": 760,
-   "t": 1126,
-   "b": 1232,
+   "r": 1020,
+   "t": 601,
+   "b": 654,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -112,7 +112,7 @@
  "failedFonts": [],
  "imgs": [
   {
-   "src": "option-c-x2160.png",
+   "src": "option-a-x2160.png",
    "nat": [
     2160,
     2700
@@ -127,40 +127,32 @@
  ],
  "title": [
   {
-   "l": 72,
-   "r": 297.609375,
+   "l": 60,
+   "r": 779.921875,
    "t": 212,
    "b": 328,
    "family": "Inter",
    "bridge": 4.5
   },
   {
-   "l": 297.609375,
-   "r": 508.21875,
-   "t": 212,
-   "b": 328,
-   "family": "Inter",
-   "bridge": 4.5
-  },
-  {
-   "l": 508.21875,
-   "r": 871.1875,
-   "t": 212,
-   "b": 328,
-   "family": "Inter",
-   "bridge": 4.5
-  },
-  {
-   "l": 72,
-   "r": 703.5625,
+   "l": 60,
+   "r": 429.09375,
    "t": 308,
    "b": 424,
    "family": "Inter",
    "bridge": 4.5
   },
   {
-   "l": 72,
-   "r": 432.84375,
+   "l": 60,
+   "r": 309.84375,
+   "t": 404,
+   "b": 520,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 309.84375,
+   "r": 574.578125,
    "t": 404,
    "b": 520,
    "family": "Inter",

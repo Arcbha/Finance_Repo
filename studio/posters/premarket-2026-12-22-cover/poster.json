@@ -29,6 +29,14 @@
   {
    "text": "$3,614.83",
    "cite": "notes.md F12"
+  },
+  {
+   "text": "$702.04",
+   "cite": "notes.md F11"
+  },
+  {
+   "text": "$80",
+   "cite": "notes.md F11"
   }
  ],
  "credits": [],
@@ -36,28 +44,31 @@
  "coverTest": {
   "mode": "own",
   "language": {
-   "medium": "studio photograph of one object on a seamless colour field",
-   "kept": "one clear subject on one flat colour, as in the editor's single-subject posters",
-   "fresh": "a gold yo-yo as the falling price and a plum string as the rupee; neither appears on the recent sheet"
+   "medium": "flat gouache editorial illustration",
+   "kept": "simple rounded shapes, one clear subject and generous empty ground",
+   "fresh": "a stepwell with a rising waterline, an old high-water mark and a floating brass pot; new aqua, coral and turquoise colours"
   },
   "artwork": {
    "offered": [
+    "20261130-173110-shots-13",
+    "20261130-173110-shots-25",
+    "20261130-173110-shots-03",
     "20261128-191440-shots-42"
    ],
    "chose": null,
-   "why": "The wild option needs its own real-object photograph; no offered artwork shows gold falling while something at home holds it.",
+   "why": "None of the offered pictures shows a store filling up while still short of its old high, which is the whole news. The bouquet picture serves as taste only.",
    "taste": {
-    "from": "20261127-122411-shots",
-    "took": "the single white hen on a flat blue field: one subject, one colour, plenty of air"
+    "from": "20261130-173110-shots-13",
+    "took": "the simple rounded drawing, single subject and wide empty ground"
    }
   },
-  "base": "studio/posters/premarket-2026-12-22-cover/assets/seedream/option-c-x2160.png"
+  "base": "studio/posters/premarket-2026-12-22-cover/assets/seedream/option-a-x2160.png"
  },
  "motion": {
   "engine": "seedance",
-  "action": "The gold yo-yo spins down to the end of its plum string and climbs partway back up toward the hand, in a steady repeating cycle.",
-  "still": "The label, claim and dek, the aqua backdrop, the sleeve and the camera stay still; the hand gives only a slight wrist flick."
+  "action": "The turquoise water gently rises up the edge of one stone step and eases back in a slow, steady cycle while the brass pot bobs and ripple rings spread around it.",
+  "still": "The aqua air, all text fields, the stone steps, the old waterline and the camera stay still."
  },
- "chosenOption": "c",
- "seedreamAsset": "studio/posters/premarket-2026-12-22-cover/assets/seedream/option-c.png"
+ "chosenOption": "a",
+ "seedreamAsset": "studio/posters/premarket-2026-12-22-cover/assets/seedream/option-a.png"
 }

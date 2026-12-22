@@ -6682,6 +6682,74 @@
      "to": "Essar Ports gets a letter of award from DMIC IITGNL, Greater Noida's developer. "
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T15:18:44Z",
+   "changed": 221,
+   "changes": [
+    {
+     "path": "caption",
+     "from": "Gold gets cheaper abroad, but what happens to the Indian companies lending money",
+     "to": "What connects cheaper gold, a lending company and your morning market watch? Ind"
+    },
+    {
+     "path": "picks[0].key",
+     "from": "F12",
+     "to": "F11"
+    },
+    {
+     "path": "picks[0].why",
+     "from": "Weak global gold prices could affect Indian gold holdings and lenders.",
+     "to": "Foreign currency reserves matter for the rupee and companies buying goods from a"
+    },
+    {
+     "path": "picks[1].key",
+     "from": "F11",
+     "to": "F12"
+    },
+    {
+     "path": "picks[1].why",
+     "from": "Foreign exchange reserves matter for the rupee and domestic gold prices.",
+     "to": "Weak global gold prices could affect domestic gold prices and gold-backed loans."
+    },
+    {
+     "path": "picks[2].why",
+     "from": "Capri Global's gold-loan exposure makes gold prices relevant to its shareholders",
+     "to": "Capri's gold loan exposure connects commodity prices with lending stocks."
+    },
+    {
+     "path": "picks[3].why",
+     "from": "Fresh capital changes Capri Global's funding position and share count.",
+     "to": "Capri's fundraising changes its available capital and existing shareholders' own"
+    },
+    {
+     "path": "picks[4].key",
+     "from": null,
+     "to": "F10"
+    },
+    {
+     "path": "picks[4].why",
+     "from": null,
+     "to": "Acko's filing reveals how its proposed IPO could be structured."
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#10242B",
+     "to": "#24122E"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#10242B",
+     "to": "#24122E"
+    },
+    {
+     "path": "slides[0].chromeColors.swipeBg",
+     "from": "#BDEBF2",
+     "to": "#BFEAE6"
+    }
+   ]
   }
  ],
  "Text fits its box": [
@@ -6770,24 +6838,6 @@
   }
  ],
  "Follow visible": [
-  {
-   "post": "midday-2026-12-19",
-   "kind": "carousel",
-   "at": "2026-12-19T08:49:26Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": "#1D5078",
-     "to": "#EEF0F1"
-    },
-    {
-     "path": "slides[2].follow3",
-     "from": null,
-     "to": "Follow The Rupee Magazine for how index changes move real stocks."
-    }
-   ]
-  },
   {
    "post": "evening-2026-12-19",
    "kind": "carousel",
@@ -7000,6 +7050,17 @@
      "path": "slides[1].chromeColors.wmBg",
      "from": "#FCFAFD",
      "to": "#F7FBFC"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T15:20:06Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -8047,6 +8108,17 @@
      "path": "(no spec change: assets, page or engine)"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T15:20:06Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
   }
  ],
  "Date label": [
@@ -8201,6 +8273,17 @@
    "post": "postmarket-2026-12-18",
    "kind": "carousel",
    "at": "2026-12-19T01:06:23Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T15:20:06Z",
    "changed": 0,
    "changes": [
     {
@@ -10057,6 +10140,74 @@
      "to": null
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T15:18:44Z",
+   "changed": 221,
+   "changes": [
+    {
+     "path": "caption",
+     "from": "Gold gets cheaper abroad, but what happens to the Indian companies lending money",
+     "to": "What connects cheaper gold, a lending company and your morning market watch? Ind"
+    },
+    {
+     "path": "picks[0].key",
+     "from": "F12",
+     "to": "F11"
+    },
+    {
+     "path": "picks[0].why",
+     "from": "Weak global gold prices could affect Indian gold holdings and lenders.",
+     "to": "Foreign currency reserves matter for the rupee and companies buying goods from a"
+    },
+    {
+     "path": "picks[1].key",
+     "from": "F11",
+     "to": "F12"
+    },
+    {
+     "path": "picks[1].why",
+     "from": "Foreign exchange reserves matter for the rupee and domestic gold prices.",
+     "to": "Weak global gold prices could affect domestic gold prices and gold-backed loans."
+    },
+    {
+     "path": "picks[2].why",
+     "from": "Capri Global's gold-loan exposure makes gold prices relevant to its shareholders",
+     "to": "Capri's gold loan exposure connects commodity prices with lending stocks."
+    },
+    {
+     "path": "picks[3].why",
+     "from": "Fresh capital changes Capri Global's funding position and share count.",
+     "to": "Capri's fundraising changes its available capital and existing shareholders' own"
+    },
+    {
+     "path": "picks[4].key",
+     "from": null,
+     "to": "F10"
+    },
+    {
+     "path": "picks[4].why",
+     "from": null,
+     "to": "Acko's filing reveals how its proposed IPO could be structured."
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#10242B",
+     "to": "#24122E"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#10242B",
+     "to": "#24122E"
+    },
+    {
+     "path": "slides[0].chromeColors.swipeBg",
+     "from": "#BDEBF2",
+     "to": "#BFEAE6"
+    }
+   ]
   }
  ],
  "Cover readability": [
@@ -10840,6 +10991,74 @@
      "path": "slides[4].dek",
      "from": "Investors who bought Atomberg shares at ₹127 saw ₹178.07 at the close of its fir",
      "to": "Investors who bought at the ₹127 IPO price saw ₹178.07 at day one's close."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T15:18:44Z",
+   "changed": 221,
+   "changes": [
+    {
+     "path": "caption",
+     "from": "Gold gets cheaper abroad, but what happens to the Indian companies lending money",
+     "to": "What connects cheaper gold, a lending company and your morning market watch? Ind"
+    },
+    {
+     "path": "picks[0].key",
+     "from": "F12",
+     "to": "F11"
+    },
+    {
+     "path": "picks[0].why",
+     "from": "Weak global gold prices could affect Indian gold holdings and lenders.",
+     "to": "Foreign currency reserves matter for the rupee and companies buying goods from a"
+    },
+    {
+     "path": "picks[1].key",
+     "from": "F11",
+     "to": "F12"
+    },
+    {
+     "path": "picks[1].why",
+     "from": "Foreign exchange reserves matter for the rupee and domestic gold prices.",
+     "to": "Weak global gold prices could affect domestic gold prices and gold-backed loans."
+    },
+    {
+     "path": "picks[2].why",
+     "from": "Capri Global's gold-loan exposure makes gold prices relevant to its shareholders",
+     "to": "Capri's gold loan exposure connects commodity prices with lending stocks."
+    },
+    {
+     "path": "picks[3].why",
+     "from": "Fresh capital changes Capri Global's funding position and share count.",
+     "to": "Capri's fundraising changes its available capital and existing shareholders' own"
+    },
+    {
+     "path": "picks[4].key",
+     "from": null,
+     "to": "F10"
+    },
+    {
+     "path": "picks[4].why",
+     "from": null,
+     "to": "Acko's filing reveals how its proposed IPO could be structured."
+    },
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#10242B",
+     "to": "#24122E"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#10242B",
+     "to": "#24122E"
+    },
+    {
+     "path": "slides[0].chromeColors.swipeBg",
+     "from": "#BDEBF2",
+     "to": "#BFEAE6"
     }
    ]
   }

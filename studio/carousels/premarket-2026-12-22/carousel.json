@@ -4,81 +4,83 @@
   {
    "type": "cover",
    "component": "HOOK",
-   "cite": "F12",
-   "who": "gold investors",
-   "dek": "For gold investors in India, a cheaper global price tells only part of the story.",
+   "cite": "F11",
+   "who": "rupee watchers",
+   "dek": "For rupee watchers, India's currency buffer has grown. Here's what else matters before the open.",
    "block": "para",
    "picture": {
-    "subject": "Gold biscuits beside Indian rupee notes",
-    "kind": "product",
-    "why": "Connects the global commodity with the currency used to buy it in India."
+    "subject": "Indian rupee and US dollar banknotes",
+    "kind": "literal",
+    "why": "Connects India's foreign currency holdings to the rupee."
    },
-   "title": "Gold slips abroad, rupee matters at home",
-   "sub": "For gold investors in India, a cheaper global price tells only part of the story.",
-   "fact": "`F12` | Spot gold was down 0.1% at $3,614.83 per ounce as of 0150 GMT on Tuesday, Dec 22, 2026, trading near its weakest level in nearly three weeks. | Gold investors and retail savers | S01 | — | OK · values -0.1% 0.1% 01 0150 12 2026 22 3,614.83 −0.1%",
+   "title": "India's foreign currency reserves rise again",
+   "sub": "For rupee watchers, India's currency buffer has grown. Here's what else matters before the open.",
+   "fact": "`F11` | India's FX reserves rose by $3.45 billion to $702.04 billion, according to the RBI discussion reported on Dec 22, 2026; reserves have fallen by more than $80 billion from their record high of $785.7 billion in September. | Retail investors tracking the rupee and macro indicators | S06 | — | OK · values 06 11 2026 22 3.45 702.04 785.7 80",
    "layout": "full-bleed-caption",
    "medium": "photo",
    "palette": {
-    "ground": "#BDEBF2",
-    "accent": "#F2B51D"
+    "ground": "#BFEAE6",
+    "accent": "#F08A5D"
    },
    "poster": "premarket-2026-12-22-cover",
    "chromeColors": {
-    "wm": "#10242B",
-    "brand": "#10242B",
-    "swipe": "#10242B",
-    "wmBg": "#BDEBF2",
-    "swipeBg": "#BDEBF2"
+    "wm": "#24122E",
+    "brand": "#24122E",
+    "swipe": "#24122E",
+    "wmBg": "#BFEAE6",
+    "swipeBg": "#BFEAE6"
    },
    "chromeBy": "engine-pixels",
    "coverTest": {
-    "options": [
-     "a",
-     "b",
-     "c",
-     "d"
-    ],
-    "chose": "c",
-    "why": "editor picked C (wild): plain gold bangle slipping on a sari step - gold as Indian buyers hold and pledge it",
+    "mode": "own",
+    "language": {
+     "medium": "flat gouache editorial illustration",
+     "kept": "simple rounded shapes, one clear subject and generous empty ground",
+     "fresh": "a stepwell with a rising waterline, an old high-water mark and a floating brass pot; new aqua, coral and turquoise colours"
+    },
     "artwork": {
      "offered": [
-      "a",
-      "b",
-      "c",
-      "d"
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-03",
+      "20261128-191440-shots-42"
      ],
      "chose": null,
-     "why": "editor chose its own wild cover C over the four saved options, so no bookmark art was taken",
+     "why": "None of the offered pictures shows a store filling up while still short of its old high, which is the whole news. The bouquet picture serves as taste only.",
      "taste": {
-      "from": null,
-      "took": "nothing: taste-sheet.jpg was not in the post folder when the cover was drawn"
+      "from": "20261130-173110-shots-13",
+      "took": "the simple rounded drawing, single subject and wide empty ground"
      }
-    }
-   }
+    },
+    "base": "studio/posters/premarket-2026-12-22-cover/assets/seedream/option-a-x2160.png"
+   },
+   "copy": [
+    "The morning market briefing."
+   ]
   },
   {
    "type": "clip",
    "component": "LOCK-IN",
-   "cite": "F12",
-   "who": "Gold investors",
-   "dek": "Gold investors see cheaper gold abroad, but Indian prices also depend on the rupee.",
-   "block": "rows",
+   "cite": "F11",
+   "who": "importers",
+   "dek": "India's foreign currency reserves climbed to $702.04 billion. For importers, the rupee's stability matters when paying overseas suppliers.",
+   "block": "para",
    "picture": {
-    "subject": "Gold bullion on a trading desk",
-    "kind": "product",
-    "why": "Shows the metal whose international price moved."
+    "subject": "Reserve Bank of India headquarters in Mumbai",
+    "kind": "place",
+    "why": "Shows the institution responsible for managing India's foreign currency reserves."
    },
-   "heading": "Global gold prices slip in early trade",
-   "fact": "`F12` | Spot gold was down 0.1% at $3,614.83 per ounce as of 0150 GMT on Tuesday, Dec 22, 2026, trading near its weakest level in nearly three weeks. | Gold investors and retail savers | S01 | — | OK · values -0.1% 0.1% 01 0150 12 2026 22 3,614.83 −0.1%",
+   "heading": "India rebuilds its currency buffer",
+   "fact": "`F11` | India's FX reserves rose by $3.45 billion to $702.04 billion, according to the RBI discussion reported on Dec 22, 2026; reserves have fallen by more than $80 billion from their record high of $785.7 billion in September. | Retail investors tracking the rupee and macro indicators | S06 | — | OK · values 06 11 2026 22 3.45 702.04 785.7 80 · `F90` | GIFT Nifty was at 25,494.00 at 22-Dec-2026 20:34 IST, +0.02% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25494.00 25488.00 +0.02% 25,494.00 25,488.00",
    "layout": "split-vertical",
    "medium": "photo",
    "palette": {
-    "ground": "#F7FBFC",
+    "ground": "#FBFAFD",
     "accent": "#B3261E"
    },
    "lockedCopy": {
-    "heading": "Global gold prices slip in early trade",
-    "dek": "Gold investors see cheaper gold abroad, but Indian prices also depend on the rupee."
+    "heading": "India rebuilds its currency buffer",
+    "dek": "India's foreign currency reserves climbed to $702.04 billion. For importers, the rupee's stability matters when paying overseas suppliers."
    },
    "blockFixed": true,
    "kicker": "Gold and dollars",
@@ -91,42 +93,42 @@
    "src": "studio/carousels/premarket-2026-12-22/build/slide-2.png",
    "frame": 0,
    "chromeColors": {
-    "wm": "#10242B",
+    "wm": "#24122E",
     "brand": "#B3261E",
-    "swipe": "#3D5560",
-    "wmBg": "#F7FBFC",
-    "swipeBg": "#F7FBFC"
+    "swipe": "#5A4766",
+    "wmBg": "#FBFAFD",
+    "swipeBg": "#FBFAFD"
    },
    "chromeBy": "engine-pixels",
-   "rows": [
-    {
-     "name": "Global gold price",
-     "value": "$3,614.83",
-     "note": "Per ounce in Tuesday's early trade"
-    },
-    {
-     "name": "Recent weakness",
-     "value": "Nearly three weeks",
-     "note": "Gold trades near its lowest price over this period"
-    }
+   "slot": "data",
+   "copy": [
+    "Reserves remain below their September record.",
+    "Gift Nifty was at 25,494.00, +0.02% vs previous close.",
+    "Gift Nifty was at 25,494.00, +0.02% vs previous close."
    ],
-   "slot": "data"
+   "marketMoves": {
+    "GIFT Nifty": {
+     "cite": "F90",
+     "previousClose": "25488.00",
+     "value": "25494.00"
+    }
+   }
   },
   {
    "type": "clip",
    "component": "BODY 1",
-   "cite": "F11",
-   "who": "rupee watchers",
-   "dek": "For rupee watchers, India's stock of foreign money has grown. But what could cheaper gold mean for Indian lenders?",
-   "block": "rows",
+   "cite": "F12",
+   "who": "gold savers",
+   "dek": "For gold savers, the overseas price stood at $3,614.83 per ounce.",
+   "block": "para",
    "picture": {
-    "subject": "A cushion supporting an Indian rupee coin",
+    "subject": "A gold bar casting the shadow of a bank building",
     "kind": "metaphor",
-    "why": "Explains how foreign exchange reserves can cushion pressure on the rupee."
+    "why": "Introduces the connection between gold prices and lending businesses."
    },
-   "heading": "India's foreign exchange reserves rise",
-   "fact": "`F11` | India's FX reserves rose by $3.45 billion to $702.04 billion, according to the RBI discussion reported on Dec 22, 2026; reserves have fallen by more than $80 billion from their record high of $785.7 billion in September. | Retail investors tracking the rupee and macro indicators | S06 | — | OK · values 06 11 2026 22 3.45 702.04 785.7 80",
-   "follow": "Follow The Rupee Magazine for the connection between gold and rupees.",
+   "heading": "Global gold trades near recent lows",
+   "fact": "`F12` | Spot gold was down 0.1% at $3,614.83 per ounce as of 0150 GMT on Tuesday, Dec 22, 2026, trading near its weakest level in nearly three weeks. | Gold investors and retail savers | S01 | — | OK · values -0.1% 0.1% 01 0150 12 2026 22 3,614.83 −0.1%",
+   "follow": "Follow The Rupee Magazine for gold's link to lending stocks",
    "slot": "signature-follow",
    "layout": "centered-poster",
    "medium": "photo",
@@ -141,12 +143,12 @@
     "context": "the slide's point that the same metal moving on a global dollar price is the reserve and lending story Indian readers follow"
    },
    "palette": {
-    "ground": "#F0F6CF",
-    "accent": "#0B6B52"
+    "ground": "#F1E6F7",
+    "accent": "#B3261E"
    },
    "lockedCopy": {
-    "heading": "India's foreign exchange reserves rise",
-    "dek": "For rupee watchers, India's stock of foreign money has grown. But what could cheaper gold mean for Indian lenders?"
+    "heading": "Global gold trades near recent lows",
+    "dek": "For gold savers, the overseas price stood at $3,614.83 per ounce."
    },
    "blockFixed": true,
    "seedreamAssets": [
@@ -155,55 +157,48 @@
    "src": "studio/carousels/premarket-2026-12-22/build/slide-3.png",
    "frame": 0,
    "chromeColors": {
-    "wm": "#10242B",
-    "brand": "#0B6B52",
-    "swipe": "#3D5560",
-    "wmBg": "#F0F6CF",
-    "swipeBg": "#F0F6CF"
+    "wm": "#24122E",
+    "brand": "#B3261E",
+    "swipe": "#5A4766",
+    "wmBg": "#F1E6F7",
+    "swipeBg": "#F1E6F7"
    },
    "chromeBy": "engine-pixels",
-   "rows": [
-    {
-     "name": "Foreign exchange reserves",
-     "value": "$702.04 billion",
-     "note": "India's latest reserve balance"
-    },
-    {
-     "name": "Latest increase",
-     "value": "$3.45 billion",
-     "note": "Reserves remain below their September record"
-    }
+   "copy": [
+    "Gold prices matter even when you own lending stocks.",
+    "Follow The Rupee Magazine for gold's link to lending stocks."
    ],
-   "line": "Follow The Rupee Magazine"
+   "line": "Follow The Rupee Magazine for gold's link to lending stocks."
   },
   {
    "type": "clip",
-   "component": "BODY 2",
+   "component": "REHOOK 1",
    "cite": "F06",
-   "who": "Capri Global shareholders",
-   "dek": "Capri Global shareholders have a reason to care about the price of gold.",
-   "block": "rows",
+   "who": "Capri shareholders",
+   "dek": "For Capri shareholders, gold loans account for roughly 46–48% of the company's total loans.",
+   "block": "bullets",
    "picture": {
-    "subject": "A gold-loan branch employee weighing pledged jewellery",
+    "subject": "People weighing and pledging gold jewellery at a gold-loan counter in a branch of Capri Global Capital",
     "kind": "literal",
-    "why": "Shows how gold becomes security for a loan."
+    "why": "Body slides show the real thing: the gold-loan counter where jewellery is weighed and pledged as security is what backstops nearly half the loan book.",
+    "medium": "clean editorial illustration"
    },
-   "heading": "Gold lending forms a large part of Capri Global",
+   "heading": "Gold backs nearly half of Capri Global Capital's loans",
    "fact": "`F06` | Gold loans accounted for approximately 46–48% of Capri Global Capital's total loan book in December 2026. | Investors in gold-loan NBFCs | S04 | — | OK · values 04 06 2026 46 48%",
-   "layout": "annotated-object",
+   "layout": "split-vertical",
    "medium": "photo",
    "palette": {
-    "ground": "#DDF3F6",
-    "accent": "#861F78"
+    "ground": "#E0F5F2",
+    "accent": "#8E1F7A"
    },
    "lockedCopy": {
-    "heading": "Gold lending forms a large part of Capri Global",
-    "dek": "Capri Global shareholders have a reason to care about the price of gold."
+    "heading": "Gold backs nearly half of Capri Global Capital's loans",
+    "dek": "For Capri shareholders, gold loans account for roughly 46–48% of the company's total loans."
    },
    "blockFixed": true,
-   "kicker": "Jewellery as security",
-   "art": "A gold bangle on a small brass weighing scale, a plain paper slip and pen beside it, warm counter light, close crop, no readable writing",
-   "motif": "Gold bar on two currency notes",
+   "kicker": "Gold as security",
+   "art": "A gold-loan counter in a bank branch, a customer handing over a gold necklace that a clerk weighs on a small electronic scale, glass display case, warm indoor light, a few staff and customers in the background, plain walls, simple editorial illustration, no letters, numbers or logos",
+   "motif": "gold jewellery as security",
    "builtBy": "slide_build",
    "seedreamAssets": [
     "studio/carousels/premarket-2026-12-22/assets/seedream/premarket-2026-12-22-s4.png"
@@ -211,55 +206,51 @@
    "src": "studio/carousels/premarket-2026-12-22/build/slide-4.png",
    "frame": 0,
    "chromeColors": {
-    "wm": "#10242B",
-    "brand": "#861F78",
-    "swipe": "#3D5560",
-    "wmBg": "#DDF3F6",
-    "swipeBg": "#DDF3F6"
+    "wm": "#24122E",
+    "brand": "#8E1F7A",
+    "swipe": "#5A4766",
+    "wmBg": "#E0F5F2",
+    "swipeBg": "#E0F5F2"
    },
    "chromeBy": "engine-pixels",
-   "rows": [
-    {
-     "name": "Gold loans",
-     "value": "Approximately 46–48%",
-     "note": "Share of total outstanding loans in December"
-    },
-    {
-     "name": "Loan security",
-     "value": "Pledged gold",
-     "note": "Jewellery backs the money borrowed"
-    }
+   "items": [
+    "Borrowers pledge gold to receive money.",
+    "Cheaper gold can reduce the value of that security."
+   ],
+   "bullets": [
+    "Gold loans: 46–48% of Capri's book",
+    "Watch the gold price."
    ]
   },
   {
    "type": "clip",
    "component": "BODY 2",
    "cite": "F04",
-   "who": "Capri Global shareholders",
-   "dek": "Capri Global shareholders now own part of a company with fresh capital.",
+   "who": "existing Capri shareholders",
+   "dek": "For existing Capri shareholders, the fundraising changes their slice of the company.",
    "block": "bullets",
    "picture": {
-    "subject": "The company's office reception in Mumbai with its name on the wall",
+    "subject": "Large investors signing placement paperwork at a boardroom table at Capri Global Capital's office",
     "kind": "literal",
-    "why": "A body slide should show the real company that raised the money, not a stand-in",
-    "medium": "editorial photo"
+    "why": "Body slides show the real thing: the qualified institutional placement is where large investors bought the new shares that thin existing holders' slice.",
+    "medium": "clean editorial illustration"
    },
-   "heading": "Capri Global raises ₹3,500 crore",
+   "heading": "Capri Global Capital raises ₹3,500 crore",
    "fact": "`F04` | Capri Global Capital raised ₹3,500 crore through a qualified institutional placement, allotting approximately 159.1 million equity shares at ₹220 apiece; the issue opened on December 14 and closed on December 21, 2026. | Capri Global Capital shareholders | S04 | — | OK · values 04 14 159.1 2026 21 ₹220 ₹3,500",
-   "layout": "stack-bottom",
+   "layout": "diagonal",
    "medium": "3d",
    "palette": {
-    "ground": "#F7FBFC",
-    "accent": "#861F78"
+    "ground": "#FBFAFD",
+    "accent": "#8E1F7A"
    },
    "lockedCopy": {
-    "heading": "Capri Global raises ₹3,500 crore",
-    "dek": "Capri Global shareholders now own part of a company with fresh capital."
+    "heading": "Capri Global Capital raises ₹3,500 crore",
+    "dek": "For existing Capri shareholders, the fundraising changes their slice of the company."
    },
    "blockFixed": true,
-   "kicker": "Shareholder view",
-   "art": "Modern office reception of an Indian financial company in Mumbai, glass doors, reception desk, a nameplate on the wall, warm daylight through tall windows, clean neutral ground, no readable text or logos",
-   "motif": "stacked paper shares",
+   "kicker": "Your slice shrinks",
+   "art": "A boardroom at a lending company's office, several large investors in suits signing placement documents across a long polished table, stacks of share certificates and a company conference screen blurred in the background, daylight from tall windows, simple editorial illustration, no letters, numbers or logos",
+   "motif": "gold jewellery as security",
    "builtBy": "slide_build",
    "seedreamAssets": [
     "studio/carousels/premarket-2026-12-22/assets/seedream/premarket-2026-12-22-s5.png"
@@ -267,47 +258,46 @@
    "src": "studio/carousels/premarket-2026-12-22/build/slide-5.png",
    "frame": 0,
    "chromeColors": {
-    "wm": "#10242B",
-    "brand": "#861F78",
-    "swipe": "#3D5560",
-    "wmBg": "#F7FBFC",
-    "swipeBg": "#F7FBFC"
+    "wm": "#24122E",
+    "brand": "#8E1F7A",
+    "swipe": "#5A4766",
+    "wmBg": "#FBFAFD",
+    "swipeBg": "#FBFAFD"
    },
    "chromeBy": "engine-pixels",
    "items": [
-    "Large institutional investors provided the money.",
-    "Capri Global issued fresh shares in return."
+    "Large investors received newly issued shares.",
+    "The lender gets fresh funds."
    ],
    "bullets": [
-    "Big investors put in the money",
-    "Company issued new shares to them",
-    "Your slice of the company is smaller"
+    "New shares at ₹220 each.",
+    "About 159.1 million shares.",
+    "More shares means a thinner slice."
    ]
   },
   {
    "type": "clip",
    "component": "BODY 2",
-   "cite": "F04",
-   "who": "existing shareholders",
-   "dek": "For existing shareholders, fresh shares can change the portion of the company they own.",
-   "block": "bullets",
+   "cite": "F10",
+   "who": "IPO watchers",
+   "dek": "For IPO watchers, Acko's proposed share sale includes fresh shares and shares from existing owners.",
+   "block": "rows",
    "picture": {
-    "subject": "The company's trading desk where the share sale was booked",
-    "kind": "literal",
-    "why": "A body slide shows the real place the share issue happened",
-    "medium": "editorial photo"
+    "subject": "Acko Technology & Services draft IPO prospectus",
+    "kind": "document",
+    "why": "Shows the filing that outlines the proposed public share sale."
    },
-   "heading": "Capri Global issues fresh shares at ₹220",
-   "fact": "`F04` | Capri Global Capital raised ₹3,500 crore through a qualified institutional placement, allotting approximately 159.1 million equity shares at ₹220 apiece; the issue opened on December 14 and closed on December 21, 2026. | Capri Global Capital shareholders | S04 | — | OK · values 04 14 159.1 2026 21 ₹220 ₹3,500",
+   "heading": "Acko files papers for its IPO",
+   "fact": "`F10` | Acko Technology & Services filed its DRHP with Sebi for an IPO comprising a fresh issue of Rs 1,250 crore and an offer for sale of up to 1.9 crore shares, as reported on Dec 22, 2026. | Retail investors awaiting the Acko IPO | S09 | — | OK · values 09 1,250 1.9 10 2026 22",
    "layout": "frame-in-frame",
    "medium": "document",
    "palette": {
-    "ground": "#F0F6CF",
-    "accent": "#861F78"
+    "ground": "#F1E6F7",
+    "accent": "#8E1F7A"
    },
    "lockedCopy": {
-    "heading": "Capri Global issues fresh shares at ₹220",
-    "dek": "For existing shareholders, fresh shares can change the portion of the company they own."
+    "heading": "Acko files papers for its IPO",
+    "dek": "For IPO watchers, Acko's proposed share sale includes fresh shares and shares from existing owners."
    },
    "blockFixed": true,
    "kicker": "Fresh shares",
@@ -320,46 +310,49 @@
    "src": "studio/carousels/premarket-2026-12-22/build/slide-6.png",
    "frame": 0,
    "chromeColors": {
-    "wm": "#10242B",
-    "brand": "#861F78",
-    "swipe": "#3D5560",
-    "wmBg": "#F0F6CF",
-    "swipeBg": "#F0F6CF"
+    "wm": "#24122E",
+    "brand": "#8E1F7A",
+    "swipe": "#5A4766",
+    "wmBg": "#F1E6F7",
+    "swipeBg": "#F1E6F7"
    },
    "chromeBy": "engine-pixels",
-   "items": [
-    "The fundraising opened on December 14.",
-    "The issue closed on December 21."
-   ],
-   "bullets": [
-    "New shares priced at ₹220 each",
-    "Book opened December 14, closed December 21",
-    "More shares out, so each slice is thinner"
+   "rows": [
+    {
+     "name": "Fresh issue",
+     "value": "Rs 1,250 crore",
+     "note": "Money goes to the company."
+    },
+    {
+     "name": "Existing shares",
+     "value": "Up to 1.9 crore shares",
+     "note": "Money goes to selling shareholders."
+    }
    ]
   },
   {
    "type": "clip",
    "component": "CLOSING",
-   "cite": "F06",
-   "who": "gold-loan investors",
-   "dek": "For gold-loan investors, the next question is what happens to the value of pledged jewellery.",
+   "cite": "F11",
+   "who": "rupee watchers",
+   "dek": "For rupee watchers, the direction of India's currency reserves remains worth tracking.",
    "block": "para",
    "picture": {
-    "subject": "Gold jewellery being valued on a jeweller's weighing scale",
+    "subject": "A currency exchange counter displaying rupee and dollar rates",
     "kind": "literal",
-    "why": "Shows the underlying asset whose value matters to gold lenders."
+    "why": "Shows where changes in currency values become visible."
    },
-   "heading": "Gold prices matter to Capri Global's loan book",
-   "fact": "`F06` | Gold loans accounted for approximately 46–48% of Capri Global Capital's total loan book in December 2026. | Investors in gold-loan NBFCs | S04 | — | OK · values 04 06 2026 46 48%",
+   "heading": "India adds to its currency reserves",
+   "fact": "`F11` | India's FX reserves rose by $3.45 billion to $702.04 billion, according to the RBI discussion reported on Dec 22, 2026; reserves have fallen by more than $80 billion from their record high of $785.7 billion in September. | Retail investors tracking the rupee and macro indicators | S06 | — | OK · values 06 11 2026 22 3.45 702.04 785.7 80",
    "layout": "centered-poster",
    "medium": "engraving",
    "palette": {
-    "ground": "#DDF3F6",
-    "accent": "#861F78"
+    "ground": "#E0F5F2",
+    "accent": "#8E1F7A"
    },
    "lockedCopy": {
-    "heading": "Gold prices matter to Capri Global's loan book",
-    "dek": "For gold-loan investors, the next question is what happens to the value of pledged jewellery."
+    "heading": "India adds to its currency reserves",
+    "dek": "For rupee watchers, the direction of India's currency reserves remains worth tracking."
    },
    "blockFixed": true,
    "kicker": "What to watch",
@@ -372,46 +365,46 @@
    "src": "studio/carousels/premarket-2026-12-22/build/slide-7.png",
    "frame": 0,
    "chromeColors": {
-    "wm": "#10242B",
-    "brand": "#861F78",
-    "swipe": "#3D5560",
-    "wmBg": "#DDF3F6",
-    "swipeBg": "#DDF3F6"
+    "wm": "#24122E",
+    "brand": "#8E1F7A",
+    "swipe": "#5A4766",
+    "wmBg": "#E0F5F2",
+    "swipeBg": "#E0F5F2"
    },
    "chromeBy": "engine-pixels",
    "copy": [
-    "The rupee can influence how a global gold price move reaches Indian lenders."
+    "The currency buffer can help India manage pressure on the rupee."
    ]
   },
   {
    "type": "end",
-   "line": "Follow The Rupee Magazine for the market links gold investors need.",
+   "line": "Follow The Rupee Magazine for tomorrow's market cues",
    "cta": "Gold moves in dollars, loans move in rupees",
    "component": "CTA",
-   "cite": "F12",
-   "who": "gold investors",
-   "dek": "Follow The Rupee Magazine for the market links gold investors need.",
+   "cite": "F11",
+   "who": "rupee watchers",
+   "dek": "Rupee watchers get another morning of market news and what it means for them.",
    "picture": {
-    "subject": "Indian gold coins beside rupee notes",
-    "kind": "product",
-    "why": "Brings the story back to Indian investors and their money."
+    "subject": "A smartphone displaying Indian currency market charts",
+    "kind": "market",
+    "why": "Connects the follow prompt to the next morning's market developments."
    },
-   "heading": "Global gold prices reach Indian portfolios",
-   "fact": "`F12` | Spot gold was down 0.1% at $3,614.83 per ounce as of 0150 GMT on Tuesday, Dec 22, 2026, trading near its weakest level in nearly three weeks. | Gold investors and retail savers | S01 | — | OK · values -0.1% 0.1% 01 0150 12 2026 22 3,614.83 −0.1%",
+   "heading": "Follow The Rupee Magazine for tomorrow's market cues",
+   "fact": "`F11` | India's FX reserves rose by $3.45 billion to $702.04 billion, according to the RBI discussion reported on Dec 22, 2026; reserves have fallen by more than $80 billion from their record high of $785.7 billion in September. | Retail investors tracking the rupee and macro indicators | S06 | — | OK · values 06 11 2026 22 3.45 702.04 785.7 80",
    "layout": "stack-bottom",
    "medium": "collage",
    "palette": {
-    "ground": "#F7FBFC",
-    "accent": "#861F78"
+    "ground": "#FBFAFD",
+    "accent": "#8E1F7A"
    },
    "src": "studio/carousels/premarket-2026-12-22/build/slide-8.png",
    "frame": 0,
    "chromeColors": {
-    "wm": "#10242B",
-    "brand": "#861F78",
-    "swipe": "#3D5560",
-    "wmBg": "#F7FBFC",
-    "swipeBg": "#F7FBFC"
+    "wm": "#24122E",
+    "brand": "#8E1F7A",
+    "swipe": "#5A4766",
+    "wmBg": "#FBFAFD",
+    "swipeBg": "#FBFAFD"
    },
    "chromeBy": "engine-pixels",
    "follow": true
@@ -423,32 +416,35 @@
   "BODY 1": [
    3
   ],
-  "REHOOK 1": null,
+  "REHOOK 1": 4,
   "BODY 2": [
-   4,
    5,
    6
   ],
   "CLOSING": 7,
   "CTA": 8
  },
- "caption": "Gold gets cheaper abroad, but what happens to the Indian companies lending money against jewellery?",
+ "caption": "What connects cheaper gold, a lending company and your morning market watch? India's currency reserves are growing, Capri has raised fresh money, and Acko has filed its IPO papers. Here's the morning briefing.",
  "picks": [
   {
-   "key": "F12",
-   "why": "Weak global gold prices could affect Indian gold holdings and lenders."
+   "key": "F11",
+   "why": "Foreign currency reserves matter for the rupee and companies buying goods from abroad."
   },
   {
-   "key": "F11",
-   "why": "Foreign exchange reserves matter for the rupee and domestic gold prices."
+   "key": "F12",
+   "why": "Weak global gold prices could affect domestic gold prices and gold-backed loans."
   },
   {
    "key": "F06",
-   "why": "Capri Global's gold-loan exposure makes gold prices relevant to its shareholders."
+   "why": "Capri's gold loan exposure connects commodity prices with lending stocks."
   },
   {
    "key": "F04",
-   "why": "Fresh capital changes Capri Global's funding position and share count."
+   "why": "Capri's fundraising changes its available capital and existing shareholders' ownership."
+  },
+  {
+   "key": "F10",
+   "why": "Acko's filing reveals how its proposed IPO could be structured."
   }
  ],
  "plannedBy": "editorial-coordinator",

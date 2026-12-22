@@ -11,6 +11,7 @@
 | `F10` | Acko Technology & Services filed its DRHP with Sebi for an IPO comprising a fresh issue of Rs 1,250 crore and an offer for sale of up to 1.9 crore shares, as reported on Dec 22, 2026. | Retail investors awaiting the Acko IPO | S09 | — | OK |
 | `F11` | India's FX reserves rose by $3.45 billion to $702.04 billion, according to the RBI discussion reported on Dec 22, 2026; reserves have fallen by more than $80 billion from their record high of $785.7 billion in September. | Retail investors tracking the rupee and macro indicators | S06 | — | OK |
 | `F12` | Spot gold was down 0.1% at $3,614.83 per ounce as of 0150 GMT on Tuesday, Dec 22, 2026, trading near its weakest level in nearly three weeks. | Gold investors and retail savers | S01 | — | OK |
+| F90 | GIFT Nifty was at 25,494.00 at 22-Dec-2026 20:34 IST, +0.02% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) | traders before the open | Groww market data | — | OK |
 
 - S01 — https://economictimes.indiatimes.com/markets/commodities/news/gold-hits-near-three-week-low-us-inflation-data-in-focus/articleshow/136936763.cms
 - S04 — https://www.livemint.com/market/stock-market-news/capri-global-capital-shares-plunge-15-in-2-sessions-gold-loan-jitters-overshadow-3-500-crore-qip-fundraising-buy-11797920874124.html
@@ -21,11 +22,11 @@
 
 ## Structure
 
-HOOK: Gold slips abroad, rupee matters at home
-LOCK-IN (contrast): Gold investors see cheaper gold abroad, but Indian prices also depend on the rupee.
-BODY 1 — slides 3 — insight: India's foreign exchange reserves provide a cushion against pressure on the rupee.
-REHOOK 1: But what could cheaper gold mean for Indian lenders?
-BODY 2 — slides 4, 5, 6 — insight: Gold prices matter to lenders because pledged jewellery backs their loans, while fresh capital changes their funding position.
-CLOSING: For gold-loan investors, the next question is what happens to the value of pledged jewellery.
-CTA: Follow The Rupee Magazine for the market links gold investors need.
+HOOK: India's foreign currency reserves rise again
+LOCK-IN (double-down): India's foreign currency reserves climbed to $702.04 billion.
+BODY 1 — slides 3 — insight: Global gold prices matter beyond the jewellery market.
+REHOOK 1: Gold prices matter even when you own lending stocks.
+BODY 2 — slides 5, 6 — insight: Companies raising money through shares also change how their ownership is distributed.
+CLOSING: For rupee watchers, the direction of India's currency reserves remains worth tracking.
+CTA: Follow The Rupee Magazine for tomorrow's market cues
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓

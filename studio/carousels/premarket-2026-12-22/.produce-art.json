@@ -1,23 +1,19 @@
 {
   "step": "art",
-  "status": "failed",
-  "problems": [
-    "· c dek: art under the words (spread 0.08, edges 0.000) → base plate",
-    "COVER OPTIONS FAILED: poster.py concepts exit 1",
-    "✗ cover option c · headline occupies over 32% of the cover height; tighten the copy or type block"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "seedream",
-      "seconds": 6.5,
-      "rc": 1
+      "seconds": 372.5,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "448c4ed7d41dba1a4c71c971a72101332e77d809673ea4d6249d05ff55e653e3",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-22-cover/cover-spec.json": "e73ddbb17e1f61f8640582e53ef9bb69a5a535ce84d9178a9287454c838c7d85"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "896529d7efcbd9cd412b602f470853dcb13778579a64a11e3cdc8cfc0fdf57fb",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-22-cover/cover-spec.json": "d06e38e7a0332fd0d56831387a88edbd2e5a143d641321dc7ebcbe18c04cc788"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "448c4ed7d41dba1a4c71c971a72101332e77d809673ea4d6249d05ff55e653e3"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "896529d7efcbd9cd412b602f470853dcb13778579a64a11e3cdc8cfc0fdf57fb"
   }
 }

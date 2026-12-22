@@ -3,11 +3,99 @@
   "kind": "revise",
   "note": "Cover option c",
   "added": "2026-12-22T20:29:30+05:30",
-  "status": "running",
+  "status": "done",
   "by": "chat",
   "controller_redo": "plan,creative,slides,art",
   "why": "TEST BUILD 7 (Archit 2026-12-22, not for publishing): redo the plan under the new roundup rule (one story slide per fact), the creative call, then slides, art with the cover type fitted by code, render and review through the code controller.",
   "started": "2026-12-22T20:34:41+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "verdict": "FAIL — 8 gate(s)",
+  "preview": "studio/carousels/premarket-2026-12-22/contact.jpg",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner sol directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-22T20:53:36+05:30",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 2.0,
+        "weekly_pct": 0.0,
+        "minutes": 1.9
+      }
+    },
+    "tokens": {
+      "input": 8,
+      "output": 14710,
+      "cache_read": 15988,
+      "cache_write": 27430,
+      "total": 58136
+    },
+    "minutes": 1.9,
+    "failovers": 0,
+    "finished": "2026-12-22T15:09:22+00:00",
+    "kind": "revise",
+    "total_pct": 7.0,
+    "runs": 4
+  },
+  "scorecard": {
+    "slug": "premarket-2026-12-22",
+    "steps": 53,
+    "first_pass": 9,
+    "first_steps": 13,
+    "retries": 40,
+    "fallbacks": 2,
+    "flags": [
+      "over-target: plan 3 model call(s) > 2",
+      "over-target: plan 3 model call(s) > 2"
+    ],
+    "providers": {
+      "codex": {
+        "calls": 6,
+        "tokens": 0,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 6
+      },
+      "claude": {
+        "calls": 9,
+        "tokens": 33422,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 8
+      },
+      "seedream": {
+        "calls": 2,
+        "tokens": 0,
+        "pct": 0.0,
+        "usd": 0.04,
+        "unread": 0
+      }
+    },
+    "call_seconds": 660,
+    "audit": "FAIL",
+    "cold_read": null,
+    "desk": "—",
+    "usd": 0.04,
+    "consumption": {
+      "measured": {
+        "claude session %": 0.0,
+        "claude tokens": 33422
+      },
+      "estimated": {
+        "seedream USD": 0.04,
+        "deepseek flash workers USD": 0.2251
+      },
+      "unavailable": [
+        "claude coordinator session %",
+        "claude creative-director session %",
+        "codex coordinator session %"
+      ]
+    }
+  }
 }

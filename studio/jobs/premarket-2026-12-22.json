@@ -91,19 +91,44 @@
       "stage": "done",
       "at": "2026-12-22T14:13:33Z",
       "note": "Editor selected C; cover poster audit PASS, eight slides rendered, color gate PASS, repair found zero mandatory failures. Optional residual gates: Reader clarity (cited GIFT Nifty marketMoves row), Writing (cover headline naming), Follow accent (slide 3 color separation), Artwork 60/40 (taste reference metadata). Cold reader and desk held because carousel audit is not PASS. Flash art stage stopped at 40 calls without edits ($0.020); planner recovered the cover via engine spec typography and reconciled stale chrome with approved slide colors. Test build only, not for publishing."
+    },
+    {
+      "stage": "editorial-preflight",
+      "at": "2026-12-22T15:16:44Z"
+    },
+    {
+      "stage": "render",
+      "at": "2026-12-22T15:16:51Z"
+    },
+    {
+      "stage": "color-reconcile",
+      "at": "2026-12-22T15:17:43Z"
+    },
+    {
+      "stage": "chrome-reconcile",
+      "at": "2026-12-22T15:19:21Z"
+    },
+    {
+      "stage": "render",
+      "at": "2026-12-22T15:20:09Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-22T15:23:26Z",
+      "note": "MANDATORY financial reconciliation: repair rolled back slide 2 because GIFT Nifty 0.02% was outside its approved fact; editorial-reconcile reached 40 calls without edits. Cover C and eight exports retained; preflight passes on restored spec, but repair audit is stale and final desk review held."
     }
   ],
   "command": "/premarket 2026-12-22",
   "pipeline": "carousel",
-  "status": "done",
-  "stage": "done",
-  "updated": "2026-12-22T14:13:33Z",
+  "status": "blocked",
+  "stage": "render",
+  "updated": "2026-12-22T15:23:26Z",
   "branch": "main",
   "where": "github",
   "agent": "engine",
   "progress": "",
   "cost": {
-    "session_pct": 3.0,
+    "session_pct": 2.0,
     "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
@@ -111,24 +136,24 @@
     ],
     "by_account": {
       "main": {
-        "session_pct": 3.0,
+        "session_pct": 2.0,
         "weekly_pct": 0.0,
         "minutes": 1.9
       }
     },
     "tokens": {
       "input": 8,
-      "output": 15303,
-      "cache_read": 15865,
-      "cache_write": 27611,
-      "total": 58787
+      "output": 14710,
+      "cache_read": 15988,
+      "cache_write": 27430,
+      "total": 58136
     },
     "minutes": 1.9,
     "failovers": 0,
-    "finished": "2026-12-22T14:07:20+00:00",
+    "finished": "2026-12-22T15:09:22+00:00",
     "kind": "revise",
-    "total_pct": 5.0,
-    "runs": 3
+    "total_pct": 7.0,
+    "runs": 4
   },
   "heartbeat": "2026-12-22T12:02:07Z",
   "publish": "needs-repair",
@@ -137,5 +162,7 @@
     "desk.md final verdict is MISSING (no ## Final section) — needs an explicit 'Verdict: PASS' (run the desk-editor: final premarket-2026-12-22)",
     "missing or stale slide-review.json — inspect final exports per engine/SLIDE-REVIEW.md",
     "no fresh read — run `python3 engine/cold_read.py run <slug>` after the final render"
-  ]
+  ],
+  "next": "repair",
+  "blocked": "MANDATORY financial reconciliation: repair rolled back slide 2 because GIFT Nifty 0.02% was outside its approved fact; editorial-reconcile reached 40 calls without edits. Cover C and eight exports retained; preflight passes on restored spec, but repair audit is stale and final desk review held."
 }

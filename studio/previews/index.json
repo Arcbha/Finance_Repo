@@ -638,7 +638,7 @@
   {
    "slug": "premarket-2026-12-22",
    "kind": "carousel",
-   "title": "Gold slips abroad, rupee matters at home",
+   "title": "India's foreign currency reserves rise again",
    "theme": "",
    "audit": "FAIL",
    "slides": [
@@ -683,44 +683,37 @@
      "full": "studio/carousels/premarket-2026-12-22/out/08.png"
     }
    ],
-   "caption": "Gold gets cheaper abroad, but what happens to the Indian companies lending money against jewellery?",
-   "rendered": "2026-12-22T13:22:40Z",
+   "caption": "What connects cheaper gold, a lending company and your morning market watch? India's currency reserves are growing, Capri has raised fresh money, and Acko has filed its IPO papers. Here's the morning briefing.",
+   "rendered": "2026-12-22T15:20:06Z",
    "created": "2026-12-22T10:36:45Z",
    "coverOptions": {
     "poster": "premarket-2026-12-22-cover",
-    "chosen": "c",
-    "why": "The picture acts out the claim at a glance, the hero type is large enough for a phone feed, and one object on plain cloth is the more reliable image to generate and animate. The short slide also suits a 0.1% move.",
+    "chosen": "a",
+    "why": "The stepwell tells both halves of the news in one picture: the water is rising, and the old mark is still above it. It is also distinctly Indian, gives the type clean space and has a natural loop. The cushion is quicker to grasp but cannot show the gap to the record.",
     "editor_pick": null,
     "options": [
      {
       "id": "a",
       "kind": "same-art",
-      "title": "One step down",
-      "idea": "A giant gold bangle has slipped a step down a pale stone staircase while a shopper watches from above. The price is lower, but only by a little.",
-      "beats": "Read the claim at upper left, follow the stairs down from the right, meet the tilted bangle, then the shopper looking at it.",
+      "title": "The stepwell refills",
+      "idea": "India's reserves are water in a stepwell. The water is climbing the steps again, but a pale old waterline higher up shows how full it once was.",
+      "beats": "Read the claim in clear air, drop to the brass pot riding the water, then notice the dry steps and the old waterline above it.",
       "src": "studio/posters/premarket-2026-12-22-cover/concepts/a.jpg",
       "slides": []
      },
      {
       "id": "c",
       "kind": "wild",
-      "title": "Slipping on silk",
-      "idea": "A real gold bangle slides down a slope of fuchsia silk, the cloth of an Indian jewellery counter. The picture performs the verb in the claim.",
-      "beats": "The gold ring stops the eye, the silk leads it down to the two-word claim, and the dek gives the price and how low it is.",
+      "title": "The cushion gets fatter",
+      "idea": "A buffer is a cushion. A real air cushion swells under a heavy brass pot, so the thing that softens a knock is visibly thicker.",
+      "beats": "See the absurdly plump cushion holding the heavy pot, read the short claim beneath it, then get the figure in the dek.",
       "src": "studio/posters/premarket-2026-12-22-cover/concepts/c.jpg",
       "slides": []
      }
     ]
    },
-   "state": "needs-repair",
-   "issues": [
-    "audit.txt is not PASS (run python3 engine/carousel.py premarket-2026-12-22)",
-    "desk.md final verdict is MISSING (no ## Final section) — needs an explicit 'Verdict: PASS' (run the desk-editor: final premarket-2026-12-22)",
-    "missing or stale slide-review.json — inspect final exports per engine/SLIDE-REVIEW.md",
-    "no fresh read — run `python3 engine/cold_read.py run <slug>` after the final render"
-   ],
    "cost": {
-    "session_pct": 3.0,
+    "session_pct": 2.0,
     "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
@@ -728,24 +721,24 @@
     ],
     "by_account": {
      "main": {
-      "session_pct": 3.0,
+      "session_pct": 2.0,
       "weekly_pct": 0.0,
       "minutes": 1.9
      }
     },
     "tokens": {
      "input": 8,
-     "output": 15303,
-     "cache_read": 15865,
-     "cache_write": 27611,
-     "total": 58787
+     "output": 14710,
+     "cache_read": 15988,
+     "cache_write": 27430,
+     "total": 58136
     },
     "minutes": 1.9,
     "failovers": 0,
-    "finished": "2026-12-22T14:07:20+00:00",
+    "finished": "2026-12-22T15:09:22+00:00",
     "kind": "revise",
-    "total_pct": 5.0,
-    "runs": 3
+    "total_pct": 7.0,
+    "runs": 4
    }
   },
   {

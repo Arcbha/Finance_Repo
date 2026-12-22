@@ -2,21 +2,20 @@
   "step": "render",
   "status": "failed",
   "problems": [
-    "✓ Photo resolution · all photos and clips ≥ 1000 px short side · want ≥ 1000 px — upscale and use: python3 engine/upscale.py <file> --min-short 1350 (images and clips; studio/UPSCALE.md — never search online for a bigger copy)",
-    "✓ 8 slides → studio/carousels/premarket-2026-12-22/out/ · contact.jpg",
-    "✓ preview → studio/previews/carousels/premarket-2026-12-22/ (8 slides) + studio/previews/index.json"
+    "· preflight fixed slide 2: 'GIFT Nifty was at 25,494.00, +' → 'Gift Nifty was at 25,494.00, +'",
+    "✗ preflight (copy): Follow on slide 3: no \"Follow The Rupee Magazine\" on slide 3 — fix these words in carousel.json / notes.md (python3 engine/preflight.py premarket-2026-12-22 lists them), then render; nothing was rendered"
   ],
   "calls": [
     {
       "model": "none",
-      "seconds": 59.9,
+      "seconds": 0.1,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "448c4ed7d41dba1a4c71c971a72101332e77d809673ea4d6249d05ff55e653e3"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "af0260821306518c9035629079c131702a96a7b35ed3c63ad7b594688cf52513"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/audit.txt": "5908b178cb7633683aecf120c7ea77137dccb818562b5200405e1f71150a5c66"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/audit.txt": "dedf9917e39b96b0f164231ff812569f616e058dce4676a4a6e69d8de6e6d9e0"
   }
 }

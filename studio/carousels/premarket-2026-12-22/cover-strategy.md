@@ -1,30 +1,31 @@
 ## Idea
-Gold is a yo-yo. The world price drops it; the rupee is the string in an Indian hand.
+India's foreign currency reserves are water in a stepwell. The level is **filling again**, but the old waterline sits higher.
 
 ## Why this picture tells the news
-- Spot gold is down 0.1%, a small slip. A yo-yo drops without crashing.
-- The string makes the second half of the claim visible: the dollar price is only part of what an Indian investor sees.
-- The picture does not say which way the rupee moved, because no verified fact gives that.
+- **Rising water:** reserves rose by $3.45 billion to $702.04 billion.
+- **Old waterline:** reserves remain more than $80 billion below their $785.7 billion record.
+- **Brass pot:** the everyday user of the store, lifted as the level rises.
+- The picture is a metaphor, not a scale chart. Do not label the steps with amounts.
 
 ## Palette story
-- Aqua is the calm morning field, kept at full strength for the cover.
-- Gold is always the metal, never a ground or small text.
-- Plum is always the rupee or the Indian holder.
-- Green marks rises and red marks falls, only beside verified figures.
+- Aqua is the clear air before the open and belongs to the cover.
+- Turquoise is what India holds; coral is the room still to fill.
+- Magenta marks the tension word. Green means a rise and red means a fall.
+- Later slides rotate paper, orchid and aqua wash, with no dark slide.
 
 ## What each slide carries
-- 2: the yo-yo low on its string; $3,614.83 per ounce, down 0.1%, in red.
-- 3: the character echo (below); reserves up $3.45 billion to $702.04 billion, in green.
-- 4: the plum string looped around a small pile of pledged jewellery; gold loans about 46–48% of the loan book.
-- 5: a full spool of plum string for fresh capital; ₹3,500 crore as the hero figure.
-- 6: one gold disc cut into more slices, for a changed ownership share; ₹220 a share.
-- 7: the yo-yo beside a jewellery pouch, both on one string; keep the question open and forecast nothing.
-- 8: the yo-yo resting in the open palm, string wound; the follow line in ink.
+- **2, reserves:** a close view of water covering a step, with $702.04 billion as the hero figure.
+- **3, gold:** the pot echo described below, with $3,614.83 per ounce.
+- **4, Capri loans:** a brass pot filled nearly halfway, for the 46–48% gold-loan share.
+- **5, Capri fundraise:** new coral blocks join an existing flight of steps, for ₹3,500 crore of new shares.
+- **6, Acko:** two water channels meet in one pool, for fresh shares and existing owners' shares.
+- **7, reserves watch:** return to the waterline and the old mark above it.
+- **8, follow:** the pot rests on a dry step beside calm water, with plenty of paper ground.
 
 ## Slide-3 character echo
-The same hand and plum sleeve return, now winding a thick reel of plum string: India's stock of foreign money has grown. The yo-yo hangs small and still at the edge, leading to the question about lenders.
+The cover's brass pot returns alone, sitting on a low coral step with a small dip in the water beside it. Keep its shape, dent and plum shadow the same. It suggests gold near a recent low without implying a crash: spot gold was down only 0.1%.
 
 ## Guardrails
-- Same aqua-to-paper light, cord thickness and sleeve on every slide.
-- No coins, bangles in tins, bears, wrestlers or arches: those belong to recent posts.
-- If option a runs instead, the gold and plum ribbons replace the yo-yo and string, with the same colour meanings.
+- Keep the stepwell free of arches, which recent covers have already used.
+- Keep type on flat ground, never across the steps or water.
+- If option c runs, carry the cushion's coral fabric and the same brass pot through the series instead of the water.

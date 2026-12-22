@@ -5,15 +5,15 @@
   "calls": [
     {
       "model": "deepseek",
-      "seconds": 0.1,
+      "seconds": 6.9,
       "rc": 0
     }
   ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/facts.json": "93fe3758e5d509db55c9d54f29e82d629b5dd903aa809929abf2b9250fb1ef07",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "448c4ed7d41dba1a4c71c971a72101332e77d809673ea4d6249d05ff55e653e3"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "4dac6803759639a2edaae0e62157ed493b5a2cd3fe44c435e94328e718adb1d1"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "448c4ed7d41dba1a4c71c971a72101332e77d809673ea4d6249d05ff55e653e3"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "4dac6803759639a2edaae0e62157ed493b5a2cd3fe44c435e94328e718adb1d1"
   }
 }
