@@ -66,7 +66,23 @@ def crashed(slug, rc):
         [f"carousel.py stopped with exit {rc}"] if rc not in (0, 1) else []
 
 
+def words_on_slides(slug):
+    """preflight's repairs go into carousel.json, and the slide pictures already hold the old words: a redo of the render alone
+    would check the new GIFT Nifty reading and publish the old one. Repaired words are set again (free, no picture is bought)."""
+    import preflight
+    fixed = preflight.fix(slug)
+    if any(not x.startswith("notes.md") for x in fixed) and (folder(slug) / "build/slides.html").is_file():
+        r = subprocess.run([sys.executable, str(ROOT / "engine/compose.py"), slug], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode:
+            return [f"compose: {ln}" for ln in (r.stdout + r.stderr).strip().splitlines()[-3:]]
+    print("\n".join(f"· preflight fixed {x}" for x in fixed))
+    return []
+
+
 def draft(slug):
+    if bad := words_on_slides(slug):
+        print("\n".join(bad))
+        return 1
     # a freshness verdict from an earlier render (or a worker that could not see the pictures) is not this render's: it would
     # print ✗ Sameness review, and the review that replaces it never runs while a ✗ stands (repair thread, 2026-12-22 night)
     old = folder(slug) / "sameness.md"
@@ -121,7 +137,8 @@ def loop(slug):
     (ROOT / "studio/posters" / cs / "loop.json").unlink(missing_ok=True)      # a refused take of an earlier run says nothing about this one
     r = subprocess.run([sys.executable, str(ROOT / "engine/poster.py"), "loop", cs], cwd=ROOT, capture_output=True, text=True)
     if r.returncode:
-        print("\n".join((r.stdout + r.stderr).strip().splitlines()[-5:]) or f"poster.py loop exit {r.returncode}")
+        said = (r.stdout + r.stderr).strip().splitlines()      # every failed check, not the last five lines (which were all ✓)
+        print("\n".join([ln for ln in said if ln.lstrip().startswith("✗")] or said[-5:]) or f"poster.py loop exit {r.returncode}")
         return 1
     cj = folder(slug) / "carousel.json"
     spec = json.loads(cj.read_text())

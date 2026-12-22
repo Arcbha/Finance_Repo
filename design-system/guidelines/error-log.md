@@ -1307,6 +1307,21 @@ shell output. The lean cover brief drops repeats (source columns, ids inside pat
 shown neither), and `run_report.reconcile` sets the metered requests against the stage records, with ✗ where they differ.
 **Check.** `engine/test_lean_creative.py`; `python3 engine/run_report.py <run>` shows requests and tokens per stage.
 
+## E-125 · 2026-12-23 · A brand-new post could not finish on the controller, and each stop came after the pictures were paid for
+**Symptom.** Tests 11 to 15 of premarket-2026-12-22 each stopped at a new failure. A rehearsal of every stage after slide copy, with
+stand-ins for the paid answers, found the rest in one pass, on the saved post and on a new one: no poster.json (both covers bought
+first); slide 1 without `poster`; slide 3 without slot, `textOn`, `coverEcho`, `followCarrier`; the end slide without its second line;
+a cover figure ("8%") missing from slide 1's fact, and cited to "8 crore shares"; a three-sentence dek; a fully emphasised cover line
+read as overlapping the next; the plan's rehook gone once the slide words were rewritten; "AMD" printed "Amd"; slide colours of the
+last palette kept after a new creative call; an art stage that passed with a picture missing; and `jobs.py done` asking for a
+slide-review.json that nothing wrote.
+**Cause.** Fields the old planner agent wrote by hand had no stage of their own, and the test post still carried its old ones, so the
+tests never showed it. Checks ran at the render that needed no picture.
+**Rule.** Before a paid test or a controller change goes live, `python3 engine/rehearse.py <slug>` and `… --fresh` reach `done`. What a
+live test still finds goes into the rehearsal's inputs or into `engine/test_fresh_post.py`. A field a gate reads has a stage that
+writes it; a check that needs no picture runs before the purchase.
+**Check.** `engine/rehearse.py`, `engine/test_fresh_post.py`.
+
 ## E-126 · 2026-12-23 · A run after the slide pictures bought the Opus cover call again
 **Symptom.** Offline rehearsal of brand-new midday and post-market posts: every run that started after the `art` stage ran `creative` again.
 **Cause.** `cover_build.finish` writes the cover's sentence into the HOOK line of notes.md. The `creative` stage reads notes.md and `art` did

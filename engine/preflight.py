@@ -100,6 +100,27 @@ def _decap(text, extra):
     return re.sub(r"(?<![A-Za-z])[A-Za-z]+\d*", one, re.sub(r"\b(?:NSE|BSE):\s*[A-Z0-9&-]+", lambda m: m.group(0).replace(" ", "\0"), text)).replace("\0", " ")
 
 
+def notes_acronyms(notes):
+    """the acronyms this post's own facts spell out ("Advanced Micro Devices (AMD)"), beside the house list — in brackets, so a
+    shouted headline word never becomes one (rehearsal 2026-12-23: slide 2 printed "Amd shares sink 8%")"""
+    import carousel
+    rows = [ln for ln in notes.splitlines() if re.match(r"\s*\|?\s*[FS]\d+\b", ln)]
+    return sorted({w for ln in rows for w in re.findall(r"\(([A-Z]{3,6})\)", ln)} - carousel.ACRONYMS)
+
+
+def turn_line(spec, name):
+    """the sentence that turns the reader to the next body block: the last body line of BODY 1's (for REHOOK 2: BODY 2's) last
+    slide, else that slide's dek"""
+    at = (spec.get("structure") or {}).get({"REHOOK 1": "BODY 1", "REHOOK 2": "BODY 2"}[name])
+    at = at if isinstance(at, list) else [at]
+    slides = spec.get("slides") or []
+    if not at or not isinstance(at[-1], int) or not 0 < at[-1] <= len(slides):
+        return ""
+    s = slides[at[-1] - 1]
+    body = [x for x in (s.get("copy") or s.get("bullets") or []) if isinstance(x, str) and len(x.split()) >= 4]
+    return re.sub(r"\*[\^_]?([^*]+?)[\^_]?\*", r"\1", (body or [str(s.get("dek") or "")])[-1]).strip()
+
+
 def fix(slug):
     """the mechanical fixes, in place; returns what changed (one line each)"""
     import difflib
@@ -110,8 +131,17 @@ def fix(slug):
     if not cj.exists():
         return []
     spec = json.loads(cj.read_text())
-    extra = spec.get("acronyms", ())
     done = []
+    own = notes_acronyms((d / "notes.md").read_text()) if (d / "notes.md").is_file() else []
+    if set(own) - set(spec.get("acronyms") or ()):
+        spec["acronyms"] = sorted({*(spec.get("acronyms") or ()), *own})
+        done.append("acronyms from the facts: " + ", ".join(own))
+    extra = spec.get("acronyms", ())
+
+    def recap(text, extra):
+        """…and a fact's acronym an earlier run took down goes back up ("Amd" → "AMD")"""
+        return re.sub(r"\b(" + "|".join(map(re.escape, own)) + r")\b", lambda m: m.group(0).upper(), _decap(text, extra), flags=re.I) \
+            if own else _decap(text, extra)
 
     def walk(x, n, public=False):
         if isinstance(x, dict):
@@ -122,7 +152,7 @@ def fix(slug):
                 elif k in ("textTransform", "text-transform") and "upper" in str(v).lower():
                     x.pop(k); done.append(f"slide {n}: uppercase removed")
                 elif isinstance(v, str) and (k in grammar.PUBLIC or public and k == "text"):
-                    new = _decap(v, extra)
+                    new = recap(v, extra)
                     if new != v:
                         x[k] = new; done.append(f"slide {n}: '{v[:30]}' → '{new[:30]}'")
                 else:
@@ -130,7 +160,7 @@ def fix(slug):
         elif isinstance(x, list):
             for i, v in enumerate(x):
                 if isinstance(v, str) and public:
-                    new = _decap(v, extra)
+                    new = recap(v, extra)
                     if new != v:
                         x[i] = new; done.append(f"slide {n}: '{v[:30]}' → '{new[:30]}'")
                 else:
@@ -138,6 +168,14 @@ def fix(slug):
     for n, sl in enumerate(spec.get("slides") or [], 1):
         if sl.get("type") != "meme":
             walk(sl, n)
+    import gift_nifty                    # a run that redoes only the render still starts with a new GIFT Nifty reading (test 16)
+    was = json.dumps(spec)
+    if gift_nifty.apply(slug, spec.get("slides") or []) and json.dumps(spec) != was:
+        done.append("slide 2: GIFT Nifty is now this run's reading")
+    if spec.get("plannedBy") == "editorial-coordinator" and spec.get("slides"):   # a cover finished before finish() did this (test 16)
+        import cover_build
+        if got := cover_build.hold_facts(spec["slides"][0], slug):
+            done.append("slide 1 fact: now holds " + ", ".join(got))
     if done:
         cj.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
     np_ = d / "notes.md"
@@ -154,6 +192,11 @@ def fix(slug):
             if best and difflib.SequenceMatcher(None, best.lower(), m.group(2).lower()).ratio() >= 0.55:
                 notes = notes[:m.start(2)] + best + notes[m.end(2):]
                 done.append(f"notes.md {k}: now the slide's own sentence “{best[:50]}”")
+            elif k != "HOOK" and spec.get("plannedBy") == "editorial-coordinator" and (own_line := turn_line(spec, k)):
+                # the plan's rehook sentence was on the slide until the slide-words call rewrote that slide (test 15's saved work,
+                # rehearsed 2026-12-23): the map names the line that now stands in its place
+                notes = notes[:m.start(2)] + own_line + notes[m.end(2):]
+                done.append(f"notes.md {k}: now the turn printed on the slides “{own_line[:50]}”")
         if notes != np_.read_text():
             np_.write_text(notes)
     return done

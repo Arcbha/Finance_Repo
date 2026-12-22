@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
 W, H, BAND, FOOT, SIDE = 1080, 1350, 124, 92, 48
-CLAIM_WORDS, CLAIM_MIN_PX, DEK_WORDS = 12, 80, 26
+CLAIM_WORDS, CLAIM_MIN_PX, DEK_WORDS = 9, 80, 26      # 9: the claim becomes slide 1's title (edition.copy_errors)
 KINDS = ("same-art", "wild")
 DATE_LABEL = re.compile(r"^\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December) · (Open|Close)$")
 BUSY = 0.075          # luminance spread (std, 0–1) above which a text box needs a plate: text never over busy art
@@ -56,7 +56,36 @@ def post_slug(slug):
 
 def load(slug):
     d = folder(slug)
-    return d, json.loads((d / "cover-spec.json").read_text()), json.loads((d / "color.json").read_text())
+    spec = json.loads((d / "cover-spec.json").read_text())
+    short_dek(spec)
+    return d, spec, json.loads((d / "color.json").read_text())
+
+
+def short_dek(spec):
+    """a dek of three short sentences becomes two, the last joined with a semicolon: the render refuses more than two (gate
+    "Headline + dek"), and test 15's paid answer had three. No call, no new word. → [option ids changed]"""
+    import grammar
+    done = []
+    for o in (spec or {}).get("options") or []:
+        lines = (o.get("dek") or {}).get("lines") if isinstance(o.get("dek"), dict) else None
+        if not isinstance(lines, list) or not all(isinstance(x, str) for x in lines):
+            continue
+        text = "\n".join(lines)
+        ends = list(re.finditer(r"\.(?=\s+\S)", text))
+        if len(ends) == grammar.DEK_SENTS and not re.search(r"[!?]\s", text):        # exactly one sentence too many
+            i = ends[-1].start()
+            o["dek"]["lines"] = (text[:i] + ";" + text[i + 1:]).split("\n")
+            done.append(o.get("id"))
+    return done
+
+
+def cover_words(o):
+    """what the carousel's own copy gates will say of this option once finish() makes its words slide 1's (the financial check on
+    figures is cite_figures): found before a picture is bought"""
+    import edition
+    said = lambda b: " ".join(str(x) for x in (b or {}).get("lines") or []).replace("*", "").strip()  # noqa: E731
+    claim, dek = said(o.get("claim")), said(o.get("dek"))
+    return [x.replace("slide 1: ", "") for x in edition.copy_errors(1, {"title": claim, "dek": dek, "fact": ""}) if "numbers outside" not in x]
 
 
 def ink(color, name):
@@ -107,6 +136,8 @@ def problems(spec, color, kind_of_post=""):
             out.append(f"{oid}: no claim lines")
         elif words(claim["lines"]) > CLAIM_WORDS:
             out.append(f"{oid}: claim {words(claim['lines'])} words (≤ {CLAIM_WORDS})")
+        else:
+            out += [f"{oid}: {x}" for x in cover_words(o)]
         if int(claim.get("size") or 0) < CLAIM_MIN_PX:
             out.append(f"{oid}: claim {claim.get('size')} px (≥ {CLAIM_MIN_PX}: huge type, COVER-PLAYBOOK)")
         if dek.get("lines") and words(dek["lines"]) > DEK_WORDS:
@@ -260,7 +291,8 @@ def page(o, color, art_src, title):
   .art {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {(o.get('art') or {}).get('position', '50% 50%')}; }}
   .lab, .hl, .dk {{ position: absolute; }}
   .hl div {{ letter-spacing: -.03em; white-space: nowrap; }}
-  em {{ font-style: normal; }}
+  em, .hl b, .dk b {{ font-style: normal; display: inline-block; line-height: inherit; }}  /* an inline box is the font's own height (1.21 × the
+     size), taller than the line: a claim line that is all emphasis read as overlapping the next (Spacing gate, rehearsal 2026-12-23) */
 </style>
 </head>
 <body>
@@ -350,6 +382,10 @@ def preflight(spec, color, slug=None, fit=False):
                                 opt[k["kind"]] = b_
                                 fitted.append(f"{oid} {k['kind']} {size}→{new} px")
                     continue
+                import spacing                       # the carousel's Spacing gate on the same page, before a picture is bought
+                found = pg.evaluate(spacing.JS, None) if blocks else []
+                out += [f"{oid}: " + x.replace("slide 1: ", "") for x in spacing.problems(
+                    [{"slide": 1, "blocks": found, "gaps": spacing.blocks_to_gaps(found), "layout": ""}])]
                 for k in blocks:
                     if k.get("wrapped"):
                         out.append(f"{oid}: {k['kind']} — {k['wrapped']} line(s) wrap in the browser: shorten the line, give it "
@@ -404,13 +440,35 @@ def cite_figures(o, slug):
     cited, missing = {}, []
     for fig in cover_figures(o):
         core = re.search(r"\d[\d,]*(?:\.\d+)?", fig).group(0)
-        pat = re.compile(r"(?<![\d.,])" + re.escape(core) + r"(?![\d,]|\.\d)")
+        # a percentage is only backed by a percentage: "8%" once took "8 crore shares" as its fact (rehearsal 2026-12-23)
+        unit = r"\s?(?:%|per ?cent)" if "%" in fig else r"(?![\d,]|\.\d|\s?%)"
+        pat = re.compile(r"(?<![\d.,])" + re.escape(core) + unit)
         hit = next((k for k, line in facts.items() if pat.search(line)), None)
         if hit:
             cited[fig] = hit
         else:
             missing.append(fig)
     return cited, missing
+
+
+def hold_facts(s1, slug):
+    """slide 1's `fact` holds the facts of every figure it prints: the financial check reads one against the other, and the plan's
+    fact alone stopped test 16 after eight pictures ("numbers outside fact ['8%']", a figure notes.md confirms). Only a confirmed
+    fact is added; a figure with none stays an error. → [fact ids added]"""
+    import editorial_coordinator as ec
+    d = ROOT / "studio/carousels" / post_slug(Path(slug).name)
+    if not (d / "notes.md").is_file():
+        return []
+    cited, _ = cite_figures({"claim": {"lines": [s1.get("title") or ""]}, "dek": {"lines": [s1.get("dek") or ""]}}, slug)
+    held, added = str(s1.get("fact") or ""), []
+    for fid in dict.fromkeys(cited.values()):
+        line = ec.fact_line(d, fid)
+        if line and line not in held:
+            held = f"{held} · {ec.fact_with_values(line)}".strip(" ·")
+            added.append(fid)
+    if added:
+        s1["fact"] = held
+    return added
 
 
 def sharpen(src, scale=2):
@@ -507,6 +565,33 @@ def fit_and_check(d, spec, color, slug):
     return bad
 
 
+def ensure_poster(slug, d):
+    """the cover's poster.json, which poster.py concepts reads and only the old planner wrote (rehearsal 2026-12-23: a brand-new
+    post stopped after both cover pictures were bought). An existing file only gets the keys it lacks. → True when written"""
+    from datetime import date
+    pj, post = d / "poster.json", post_slug(d.name)
+    p = {}
+    if pj.is_file():
+        try:
+            p = json.loads(pj.read_text())
+        except ValueError:
+            p = {}
+    before = json.dumps(p, sort_keys=True)
+    m = re.search(r"\d{4}-\d{2}-\d{2}", post)
+    want = {"slug": d.name, "title": "", "story": post, "mode": "learn", "for": "carousel-cover", "carousel": post,
+            "size": [W, H], "scale": 2, "created": m.group(0) if m else date.today().isoformat(), "references": [], "concepts": [],
+            "moves": [], "newMove": "", "fonts": {"display": "Inter", "body": "Inter"}, "layers": [], "html": "poster.html", "facts": []}
+    for k, v in want.items():
+        p.setdefault(k, v)
+    if p.get("for") != "carousel-cover":             # `poster.py new` alone writes a standalone post
+        p["for"] = "carousel-cover"
+    if json.dumps(p, sort_keys=True) == before:
+        return False
+    d.mkdir(parents=True, exist_ok=True)
+    pj.write_text(json.dumps(p, indent=1, ensure_ascii=False) + "\n")
+    return True
+
+
 def before_purchase(slug, d):
     """every check poster.py concepts makes that needs no picture, run BEFORE the two cover pictures are bought, all reported
     together (test 15, 2026-12-22: two pictures paid, then concepts stopped on the leader rule; a fresh post also stopped on a
@@ -536,6 +621,7 @@ def options(slug):
     d, spec, color = load(slug)
     spec = json.loads(json.dumps(spec))
     bad = problems(spec, color, kind_of(slug)) or fit_and_check(d, spec, color, slug)   # the type set for real, before any purchase
+    ensure_poster(slug, d)
     bad += before_purchase(slug, d)
     if bad:
         print("✗ cover-spec.json:\n  " + "\n  ".join(bad))
@@ -574,6 +660,16 @@ def options(slug):
         print(f"COVER OPTIONS FAILED: poster.py concepts exit {r.returncode}")
         return 1
     return 0
+
+
+def reference_for(src):
+    """the cover's picture as a Seedream reference for slide 3, when Seedream takes it (its own size and folder rules); else ''"""
+    import seedream
+    try:
+        seedream.reference(ROOT, src)
+        return src
+    except (seedream.ImageError, OSError):
+        return ""
 
 
 def finish(slug, pick=None):
@@ -634,7 +730,11 @@ def finish(slug, pick=None):
             s1["dek"] = said(o["dek"])
             if "sub" in s1:
                 s1["sub"] = s1["dek"]
-        if cs.get("slides") and json.dumps(s1, sort_keys=True) != before:
+        hold_facts(s1, d.name)                          # …and so are its facts
+        s1.setdefault("poster", d.name)                  # the audit and the render read slide 1's picture from its poster
+        import slide_fields
+        echoed = slide_fields.cover_echo(cs, o, reference_for(src))
+        if cs.get("slides") and (echoed or json.dumps(s1, sort_keys=True) != before):
             cj.write_text(json.dumps(cs, indent=2, ensure_ascii=False) + "\n")
             # the structure map's HOOK is the cover's sentence, read word for word by script_check (test 8: it still held the
             # plan's "India's foreign exchange reserves rise" after the cover printed its own words)
@@ -645,6 +745,7 @@ def finish(slug, pick=None):
                             count=1, flags=re.M)
                 if t2 != t:
                     nm.write_text(t2)
+        slide_fields.fill(post_slug(d.name))            # a post whose creative stage was reused never had the newer fields filled
     for n in notes:
         print("·", n)
     r = subprocess.run([sys.executable, str(ROOT / "engine/poster.py"), "render", d.name], cwd=ROOT)

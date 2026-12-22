@@ -1,0 +1,423 @@
+#!/usr/bin/env python3
+"""engine/rehearse.py — the controller's stages after slide copy, run offline before a paid build (Archit 2026-12-23: "preempt the
+constraints earlier"; tests 11–15 of premarket-2026-12-22 each stopped, after paying, at a failure the next stage could have shown).
+
+Every stage from `copy` to `done` runs its REAL controller command (produce.stages_for) in a scratch copy of the repository, with
+stand-ins for the four paid answers: Opus (the answer a paid build saved for the post, else the last cover plan), Seedream (saved pictures), Seedance (a saved loop) and
+Sonnet (a passing or a failing review). No key reaches the scratch copy and git may not use the network there, so nothing is
+bought, pushed or published. A stage that fails is reported and worked round, so one run gives the whole list.
+
+  python3 engine/rehearse.py <slug>                    the post as saved (a redo: what was finished before stays)
+  python3 engine/rehearse.py <slug> --fresh            a brand-new post with the same story: only what the plan and the slide
+                                                       words write is kept, everything an earlier planner left behind is dropped
+      --review pass|fail     the stand-in review (default pass; fail = two findings, the build must stop at review)
+      --fault leader         the creative answer never names the leader: no picture may be bought
+      --fault image          Seedream refuses every slide picture: the art stage must not pass
+      --until <stage>        stop after this stage
+      --keep <dir>           leave the scratch copy there to look at (else it is removed)
+      --json <file>          the report as data
+
+Exit 0 = every stage passed (with --review fail / --fault: the build stopped where it must); 1 = the list of what would stop it.
+Any edition: the slug only needs carousel.json with written slide words, notes.md and facts.json.
+"""
+import argparse
+import base64
+import itertools
+import json
+import math
+import os
+import re
+import shutil
+import socketserver
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from datetime import date, timedelta
+from io import BytesIO
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MEDIA = ("png", "jpg", "jpeg", "webp", "mp4", "mov", "gif", "wav", "mp3", "zip")
+HEAVY = ("carousels", "posters", "reels", "flowviz", "previews")     # old posts' pictures stay out of the scratch copy
+RECENT = 14                                                          # …except the last posts', which the audit compares with
+SECRET = re.compile(r"KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL|_AUTH", re.I)
+FROM = "copy"
+# what the plan (editorial_coordinator.merge) and the slide words (slide_build) write: all a brand-new post has at `copy`
+SLIDE_KEYS = ("type", "component", "cite", "who", "heading", "title", "dek", "sub", "text", "block", "copy", "bullets", "rows", "items",
+              "picture", "fact", "follow", "line", "kicker", "art", "motif", "builtBy", "lockedCopy", "blockFixed", "marketMoves", "layout")
+SPEC_KEYS = ("slides", "structure", "caption", "picks", "plannedBy")
+POST_FILES = ("notes.md", "facts.json", "facts.md", "sources.json", "gift-nifty.json", "market-gate.json", "market-evidence.json")
+
+
+def git(*a, cwd=ROOT, **k):
+    return subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True, **k)
+
+
+def scratch(slug, keep=None):
+    """a worktree without the old posts' pictures, plus this checkout's uncommitted engine changes (3 s instead of minutes)"""
+    sb = Path(keep) if keep else Path(tempfile.mkdtemp(prefix="rehearse-")) / "repo"
+    if sb.exists():
+        git("worktree", "remove", "--force", str(sb))
+        shutil.rmtree(sb, ignore_errors=True)
+    git("worktree", "prune")
+    r = git("worktree", "add", "-q", "--detach", "--no-checkout", str(sb), "HEAD")
+    if r.returncode:
+        raise SystemExit("no scratch copy: " + r.stderr.strip()[-300:])
+    posts = [p.split("/")[2] for p in git("ls-files", "studio/carousels/*/carousel.json").stdout.split()]
+    dated = sorted((p for p in posts if re.search(r"\d{4}-\d{2}-\d{2}", p)), key=lambda p: re.search(r"\d{4}-\d{2}-\d{2}", p).group(0))
+    rules = ["/*"] + [f"!/studio/{h}/**/*.{x}" for h in HEAVY for x in MEDIA]
+    rules.append("/studio/carousels/*/contact.jpg")                  # the recent-posts sheet shows the last PUBLISHED posts, whatever their age
+    for p in {*dated[-RECENT:], slug}:
+        rules += [f"/studio/carousels/{p}/**", f"/studio/posters/{p}*/**"]        # "/**": a folder rule loses to the file rules above
+    git("sparse-checkout", "set", "--no-cone", "--stdin", cwd=sb, input="\n".join(rules) + "\n")
+    r = git("checkout", "-q", "HEAD", cwd=sb)
+    if r.returncode:
+        raise SystemExit("no scratch copy: " + r.stderr.strip()[-300:])
+    changed = (git("diff", "--name-only", "HEAD").stdout + git("ls-files", "-o", "--exclude-standard").stdout).splitlines()
+    for f in changed:
+        if f.startswith("engine/") or f == "studio/model-routing.json":
+            if (ROOT / f).is_file():
+                (sb / f).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(ROOT / f, sb / f)
+    up = sb / "engine/upscale.py"                    # the AI upscaler takes minutes a picture without a GPU; the size is what counts
+    up.write_text(up.read_text().replace("elif not lanczos and setup(", "elif False and setup("))
+    return sb
+
+
+def next_slug(slug):
+    m = re.match(r"(.+-)(\d{4}-\d{2}-\d{2})$", slug)
+    return m.group(1) + (date.fromisoformat(m.group(2)) + timedelta(1)).isoformat() if m else slug + "-new"
+
+
+def fresh(sb, slug):
+    """the same story under a new slug, holding only what the stages before `copy` write → the new slug (`replaces`: the post is not
+    judged a copy of the one it was made from)"""
+    new = next_slug(slug)
+    src, dst = sb / "studio/carousels" / slug, sb / "studio/carousels" / new
+    for old in (dst, sb / "studio/posters" / f"{new}-cover"):
+        shutil.rmtree(old, ignore_errors=True)
+    dst.mkdir(parents=True)
+    for f in POST_FILES:
+        if (src / f).is_file():
+            (dst / f).write_text((src / f).read_text().replace(slug, new))
+    spec = json.loads((src / "carousel.json").read_text())
+    slides = [{k: s[k] for k in SLIDE_KEYS if k in s} for s in spec["slides"]]
+    if len(slides) > 1:
+        slides[1]["slot"] = "data"                                   # editorial_coordinator.merge writes this one
+    (dst / "carousel.json").write_text(json.dumps({"slug": new, "replaces": slug, **{k: spec[k] for k in SPEC_KEYS if k in spec}, "slides": slides},
+                                                  indent=2, ensure_ascii=False) + "\n")
+    return new
+
+
+def on_controller(sb, slug):
+    m = sb / "studio/model-routing.json"
+    r = json.loads(m.read_text())
+    c = r.setdefault("controller", {})
+    c["trial_slugs"] = sorted({*(c.get("trial_slugs") or []), slug})
+    m.write_text(json.dumps(r, indent=1, ensure_ascii=False) + "\n")
+
+
+MONTHS = "January February March April May June July August September October November December".split()
+
+
+def saved_answers(post, stage):
+    """the paid answers the post still holds for one stage (engine/paid_calls.py), oldest first"""
+    f = post / ".paid-calls.json"
+    calls = json.loads(f.read_text()) if f.is_file() else {}
+    calls = calls.get("calls", calls)
+    rows = [v for k, v in calls.items() if k.startswith(stage + "-") and v.get("status") == "answered" and v.get("reply")]
+    return [v["reply"] for v in sorted(rows, key=lambda v: str(v.get("at") or ""))]
+
+
+def whole_answer(post):
+    """the last complete creative answer a paid build saved, with its later repair parts laid over it; None when it holds none"""
+    import creative_director as cd
+    got = None
+    for raw in saved_answers(post, "creative"):
+        try:
+            new = cd.extract(raw)
+        except ValueError:
+            continue
+        got = cd.patched(got, new) if got else new
+    return got if got and all(k in got for k in ("color", "cover_spec", "strategy")) else None
+
+
+def creative_answer(sb, slug, leader=True, source=None):
+    """Opus's answer in today's shape: the one a paid build saved for this post (source: the post a --fresh one was made from),
+    else the newest saved cover plan; relabelled for this post, with the lines today's brief asks for"""
+    answer = whole_answer(sb / "studio/carousels" / (source or slug))
+    if answer:
+        return relabel(answer["cover_spec"], answer["color"], answer["strategy"], slug, leader)
+    plans = [p for p in (sb / "studio/posters").glob("*-cover/cover-spec.json")
+             if (sb / "studio/carousels" / p.parent.name.removesuffix("-cover") / "color.json").is_file()]
+    if not plans:
+        raise SystemExit("no saved cover-spec.json to stand in for the creative answer")
+    dated = lambda p: (re.findall(r"\d{4}-\d{2}-\d{2}", p.parent.name) or [""])[0]  # noqa: E731
+    p = max(plans, key=lambda x: (x.parent.name == f"{slug}-cover", dated(x), x.stat().st_mtime))
+    post = sb / "studio/carousels" / p.parent.name.removesuffix("-cover")
+    spec, color = json.loads(p.read_text()), json.loads((post / "color.json").read_text())
+    plan = (post / "cover-strategy.md").read_text() if (post / "cover-strategy.md").is_file() else "Stand-in strategy."
+    return relabel(spec, color, plan, slug, leader)
+
+
+def relabel(spec, color, plan, slug, leader):
+    color.pop("madeBy", None)
+    day = re.search(r"(\d{4})-(\d{2})-(\d{2})$", slug)
+    for o in spec["options"]:
+        label = o.get("label") or {}
+        if day and re.match(r"\d{1,2} \w+", str(label.get("text", ""))):
+            label["text"] = re.sub(r"^\d{1,2} \w+", f"{int(day[3])} {MONTHS[int(day[2]) - 1]}", label["text"])
+        o.setdefault("echo", {"element": o.get("title") or "the cover's object",
+                              "s3": "tipped over on a plain table, seen from above, its shadow long and still"})
+    plan = re.sub(r"(?im)^.*no leader face:.*$", "", plan)
+    if leader:
+        plan += "\n\nNo leader face: this roundup tells several separate stories, so no single company leads it\n"
+    return {"color": color, "cover_spec": spec, "strategy": plan}
+
+
+def review_answer(slug, passing):
+    n = itertools.count(1)
+    base = {"what": "Chip shares fell overnight and the fall reached Asian markets before India opened.",
+            "why": "New limits on selling chips abroad made investors expect lower sales for chip makers.",
+            "soWhat": "Indian technology shares may open under pressure, so watch the first hour of trading.",
+            "confusions": [], "repeats": [], "score": 9}
+    later = {"freshness": {"elements": [f"rehearsal stand-in picture {next(n)} of {slug}" for _ in range(6)], "resting_hits": [],
+                           "verdict": "PASS", "why": "Stand-in review: no element was seen before."},
+             "desk": {"figures": [], "fixes": [], "voice": "PASS", "verdict": "PASS", "why": "Stand-in review: every figure is cited.",
+                      "slide3": "Stand-in review: one object fills the picture beside the words, and every line reads at phone size.",
+                      "rule": "Stand-in review: slide 2 names the company in full and prints its cited figure."},
+             "motion": {"review": "pass: stand-in review, the named object moves through a full steady cycle and the words stay still"}}
+    if not passing:
+        base["confusions"] = [{"slide": 4, "line": "stand-in line", "why": "stand-in finding: the reader does not know this term"}]
+        later["desk"].update(verdict="1 fix", fixes=[{"slide": 5, "change": "stand-in finding: say it in plainer words"}])
+    return [json.dumps(base), json.dumps(later)], json.dumps({**base, **later})
+
+
+class Studio:
+    """the role server's four paid answers, answered from saved work"""
+
+    def __init__(self, sb, slug, answer, review, fail_images=False):
+        sys.path.insert(0, str(sb / "engine"))
+        import seedance
+        import seedream
+        self.sb, self.slug, self.answer, self.review, self.fail_images = sb, slug, answer, review, fail_images
+        self.calls, self.count = [], itertools.count()
+        tracked = git("ls-files", "studio/posters/*/assets/seedream/option-*.png", "studio/carousels/*/assets/seedream/*.png",
+                      "studio/posters/*/assets/seedance/loop.mp4", cwd=sb).stdout.split()
+        have = [sb / f for f in tracked if (sb / f).is_file() and "-x2" not in f]
+        self.covers = [f for f in have if f.name.startswith("option-")]
+        self.slides = [f for f in have if "/carousels/" in f.as_posix() and f.suffix == ".png"]
+        self.loops = [f for f in have if f.suffix == ".mp4"]
+        if not (self.covers and self.slides):
+            raise SystemExit("no saved pictures to stand in for Seedream")
+        self.seedream, self.seedance = seedream, seedance
+        seedream.request_image, seedance.generate = self.image, self.video
+        self.work = Path(tempfile.mkdtemp(prefix="rehearse-roles-"))
+        self.sock = str(self.work / "roles.sock")
+        outer = self
+
+        class Handler(socketserver.StreamRequestHandler):
+            def handle(self):
+                ask = json.loads(self.rfile.readline())
+                try:
+                    got = outer.reply(ask["role"], ask.get("brief") or "")
+                except Exception as exc:  # noqa: BLE001 — a stand-in's failure is an answer, like the real server's
+                    got = {"error": f"{type(exc).__name__}: {exc}"}
+                self.wfile.write(json.dumps(got, ensure_ascii=False).encode() + b"\n")
+        self.server = socketserver.ThreadingUnixStreamServer(self.sock, Handler)
+        self.server.daemon_threads = True
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+
+    def reply(self, role, brief):
+        if role == "ping":
+            return {"ready": True}
+        self.calls.append((role, len(brief)))
+        if role == "creative-call":
+            return {"model": "stand-in", "result": json.dumps(self.answer, ensure_ascii=False)}
+        if role == "seedream-image":
+            ask = json.loads(brief)
+            if self.fail_images and ask.get("target") == "slide":
+                return {"error": "stand-in: Seedream refused the picture"}
+            return self.seedream.generate(self.sb, self.work, "stand-in", self.slug, ask, post_kind=self.slug.split("-")[0])
+        if role == "seedance-video":
+            return self.seedance.generate(self.sb, self.work, "stand-in", self.slug, json.loads(brief))
+        if role == "cold-reader":
+            parts, whole = self.review
+            return {"model": "stand-in", "results": parts, "result": whole}
+        return {"error": f"the rehearsal has no stand-in for {role}: no paid call is expected here"}
+
+    def image(self, key, payload):
+        from PIL import Image
+        n = next(self.count)
+        pool = self.covers if "4:5" in payload["prompt"] else self.slides
+        w, h = (int(x) for x in payload["size"].split("x"))
+        im = Image.open(pool[n % len(pool)]).convert("RGB").resize((w, h))
+        im.putpixel((0, 0), (n % 255, n % 7, 3))                         # never byte-identical to the saved picture
+        b = BytesIO()
+        im.save(b, "PNG")
+        return {"data": [{"b64_json": base64.b64encode(b.getvalue()).decode(), "size": payload["size"]}],
+                "usage": {"generated_images": 1, "output_tokens": 1}}
+
+    def video(self, root, directory, key, slug, spec, **_):
+        """the cover's own plate with one soft disc circling where no words sit: the length, size and path of a real clip, moving
+        as much as the loop's checks ask of the real one"""
+        from PIL import Image, ImageDraw, ImageFilter
+        import cover_build
+        pdir = root / "studio/posters" / spec["poster"]
+        out = pdir / "assets/seedance" / (spec.get("name", "loop") + ".mp4")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        plan = json.loads((pdir / "cover-spec.json").read_text())
+        o = next(x for x in plan["options"] if x["id"] == plan["chosen"])
+        taken = sorted((y, y + h) for k in ("label", "claim", "dek") if o.get(k) for _, y, _, h in [cover_build.box(o[k], k)])
+        edges = [(0, cover_build.BAND)] + taken + [(cover_build.H - cover_build.FOOT, cover_build.H)]
+        top, end = max(((a[1], b[0]) for a, b in zip(edges, edges[1:])), key=lambda g: g[1] - g[0])
+        w, h, frames = 832, 1120, 97
+        s = w / cover_build.W
+        cy, r = (h - cover_build.H * s) / 2 + (top + end) / 2 * s, min(170, (end - top) * s / 3.2)
+        plate = Image.open(root / spec["plate"]).convert("RGB").resize((w, h))
+        disc = Image.new("L", (int(2 * r) + 24,) * 2, 0)
+        ImageDraw.Draw(disc).ellipse((12, 12, 12 + 2 * r, 12 + 2 * r), fill=255)
+        disc = disc.filter(ImageFilter.GaussianBlur(3)).point(lambda v: v * 0.35)   # see-through: the plate stays recognisable
+        dark = sum(plate.resize((1, 1)).getpixel((0, 0))) > 380
+        ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", "24", "-i", "-",
+                               "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
+        for i in range(frames):
+            turn = 2 * math.pi * i / 48
+            at = (round(w / 2 + 1.6 * r * math.cos(turn) - disc.width / 2), round(cy + 0.8 * r * math.sin(turn) - disc.height / 2))
+            im = plate.copy()
+            im.paste((0, 0, 0) if dark else (255, 255, 255), at, disc)
+            ff.stdin.write(im.tobytes())
+        ff.stdin.close()
+        if ff.wait():
+            raise RuntimeError("ffmpeg could not write the stand-in clip")
+        return {"model": "stand-in", "path": out.relative_to(root).as_posix(), "usage": {"spend": 0}, "last_frame": False}
+
+    def bought(self):
+        return sum(r in ("seedream-image", "seedance-video") for r, _ in self.calls)
+
+    def close(self):
+        self.server.shutdown()
+        self.server.server_close()
+        shutil.rmtree(self.work, ignore_errors=True)
+
+
+def clean_env(sock):
+    env = {k: v for k, v in os.environ.items() if not SECRET.search(k)}
+    return {**env, "RM_STUDIO_ROLE_SOCKET": sock, "RM_CONTROLLER_TEST": "1", "GIT_ALLOW_PROTOCOL": "none", "PYTHONWARNINGS": "ignore", "OMP_THREAD_LIMIT": "1",
+            "GIT_AUTHOR_NAME": "rehearsal", "GIT_AUTHOR_EMAIL": "rehearsal@example.invalid",
+            "GIT_COMMITTER_NAME": "rehearsal", "GIT_COMMITTER_EMAIL": "rehearsal@example.invalid"}
+
+
+def lines_of(sb, slug, stage, output):
+    """what stopped the stage: the audit's ✗ rows with what was seen, else the command's own last lines"""
+    audit = sb / "studio/carousels" / slug / "audit.txt"
+    if stage in ("render", "loop", "certify") and audit.is_file():
+        want = ("✗ ",) if stage != "certify" else ("✗ ", "◌ ")
+        rows = [ln for ln in audit.read_text(errors="ignore").splitlines() if ln.startswith(want)]
+        if rows:
+            return rows
+    out = [ln for ln in output.splitlines() if ln.strip() and "Warning" not in ln]
+    marked = [ln for ln in out if not re.match(r"\s*✓", ln) and re.search(r"✗|\b(FAILED|failed|Error|error|not done|held)\b", ln)]
+    return (marked or out)[-14:]
+
+
+def work_round(sb, slug, stage, answer):
+    """after a failure: the least that lets the next stage run, so its own failures show in the same pass"""
+    d = sb / "studio/carousels" / slug
+    if stage == "creative":
+        import creative_director
+        creative_director.save(slug, answer)
+    elif stage == "pick":
+        (d / ".cover-pick").write_text(answer["cover_spec"]["chosen"] + "\n")
+    elif stage in ("render", "loop"):                 # the review is held while the audit fails: open its gates for it
+        a = d / "audit.txt"
+        if a.is_file():
+            t = re.sub(r"(?m)^✗ ", "✓ (rehearsal: open) ", a.read_text(errors="ignore"))
+            a.write_text(re.sub(r"^FAIL", "PASS", t))
+
+
+def run(slug, new=False, review="pass", fault=None, until=None, keep=None):
+    sb = scratch(slug, keep)
+    studio = None
+    report = {"slug": slug, "fresh": new, "review": review, "fault": fault, "stages": []}
+    try:
+        source = slug
+        report["slug"] = slug = fresh(sb, slug) if new else slug
+        on_controller(sb, slug)
+        sys.path.insert(0, str(sb / "engine"))
+        answer = creative_answer(sb, slug, leader=fault != "leader", source=source)
+        studio = Studio(sb, slug, answer, review_answer(slug, review == "pass"), fail_images=fault == "image")
+        import produce                                                   # the scratch copy's own stages
+        if not Path(produce.__file__).is_relative_to(sb):
+            raise SystemExit("the rehearsal loaded the wrong engine")
+        env = clean_env(studio.sock)
+        r = subprocess.run([sys.executable, "engine/jobs.py", "start", slug, "rehearsal", "--pipeline", "carousel"], cwd=sb, env=env, capture_output=True, text=True)
+        if not (sb / f"studio/jobs/{slug}.json").is_file():
+            print("no job record: " + (r.stderr or r.stdout).strip()[-200:])
+        stages = produce.stages_for(slug)
+        for st in stages[[s.name for s in stages].index(FROM):]:
+            t0, before = time.time(), len(studio.calls)
+            cmd = [produce.fill(x, slug) for x in st.cmd]
+            if cmd[0] == "python3":
+                cmd[0] = sys.executable
+            r = subprocess.run(cmd, cwd=sb, env={**env, "PATH": f"{Path(sys.executable).parent}:{env.get('PATH', '')}"},
+                               capture_output=True, text=True)
+            asked = [c[0] for c in studio.calls[before:]]
+            row = {"stage": st.name, "ok": r.returncode == 0, "rc": r.returncode, "seconds": round(time.time() - t0),
+                   "asked": {a: asked.count(a) for a in dict.fromkeys(asked)}}
+            if r.returncode:
+                row["stopped_by"] = lines_of(sb, slug, st.name, r.stdout + r.stderr)
+            report["stages"].append(row)
+            print(f"{'✓' if row['ok'] else '✗'} {st.name} · {row['seconds']} s"
+                  + "".join(f" · {n}× {a}" for a, n in row["asked"].items()), flush=True)
+            for ln in row.get("stopped_by") or []:
+                print("    " + ln.strip()[:420], flush=True)
+            if st.name == until:
+                break
+            if r.returncode:
+                if (fault == "leader" and st.name == "creative") or (fault == "image" and st.name == "art") \
+                        or (review == "fail" and st.name == "review"):
+                    break                                                # the stop this rehearsal wants
+                work_round(sb, slug, st.name, answer)
+        report["paid_pictures"] = studio.bought()
+        report["ok"] = verdict(report)
+        return report
+    finally:
+        if studio:
+            studio.close()
+        if keep:
+            print(f"scratch copy: {sb}")
+        else:
+            git("worktree", "remove", "--force", str(sb))
+            shutil.rmtree(sb.parent, ignore_errors=True)
+
+
+def verdict(report):
+    stopped = [s["stage"] for s in report["stages"] if not s["ok"]]
+    want = {"leader": ["creative"], "image": ["art"]}.get(report["fault"]) or (["review"] if report["review"] == "fail" else [])
+    return stopped == want and not (report["fault"] == "leader" and report["paid_pictures"])
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("slug")
+    ap.add_argument("--fresh", action="store_true")
+    ap.add_argument("--review", choices=("pass", "fail"), default="pass")
+    ap.add_argument("--fault", choices=("leader", "image"))
+    ap.add_argument("--until")
+    ap.add_argument("--keep")
+    ap.add_argument("--json")
+    a = ap.parse_args()
+    rep = run(a.slug, a.fresh, a.review, a.fault, a.until, a.keep)
+    if a.json:
+        Path(a.json).write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n")
+    bad = [s["stage"] for s in rep["stages"] if not s["ok"]]
+    print(f"{'PASS' if rep['ok'] else 'FAIL'} · {rep['slug']} · {len(rep['stages'])} stages · stopped at: {', '.join(bad) or 'none'} · "
+          f"{rep['paid_pictures']} picture/video request(s) answered by stand-ins · 0 paid")
+    sys.exit(0 if rep["ok"] else 1)
+
+
+if __name__ == "__main__":
+    main()
