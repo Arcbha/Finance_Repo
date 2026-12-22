@@ -52,7 +52,7 @@ never name or hint at a news outlet; plain full sentences a 12-year-old could re
 happened; a dek is 1-2 sentences, at most 26 words and 16 words a sentence, and never repeats the heading; respect word_limit over
 heading, dek and body together; sentence case, no emoji, no exclamation, no advice to buy or sell. Lists keep their number of
 entries, but a paragraph (`copy`) may drop a line that says nothing new; for rows only the `name` may change, in the same order.
-A slide with `refused` failed its checks with `your_answer`: answer it again without that fault.
+A line in `stays_as_it_is` is printed below your `copy`: never repeat it. A slide with `refused` failed its checks with `your_answer`: answer it again without that fault.
 Slide 1 is the cover: its `claim` and `dek` are lists of printed lines. Return them as lists with no more lines than now and no
 line longer than its `line_max` characters; the claim is at most 9 words and must be clear with nothing else read; keep the *stars*
 around one stressed word when the claim has them. The picture stays as it is, so the words must still fit it."""
@@ -507,6 +507,19 @@ def fact_rows(s, pack):
     return [pack[c].get("text") for c in dict.fromkeys(ids) if c in pack] + more or [s.get("fact")]
 
 
+def code_line(s):
+    """the sentence code writes again at every render (gift_nifty.apply): never the model's to reword or drop"""
+    return next((x for x in s.get("copy") or [] if isinstance(x, str) and "GIFT Nifty" in x), None) \
+        if isinstance(s.get("marketMoves"), dict) else None
+
+
+def add_fact(s, fid, text):
+    """another confirmed fact on the slide's record, before `F90`: gift_nifty.apply writes everything from there on again"""
+    import editorial_coordinator
+    base, cut, rest = (s.get("fact") or "").partition(" · `F90`")
+    s["fact"] = f"{base} · `{fid}` | {editorial_coordinator.fact_with_values(text)}{cut}{rest}"
+
+
 def named_facts(s, found, pack):
     """other confirmed facts whose figures the findings name and the slide does not have (test 18: the desk's own wording for slide 4
     used the record date of F02, and the rewrite was refused for it) → {id: text}, the best match first, two at most"""
@@ -537,11 +550,15 @@ def request(spec, per_slide, pack, cover=None, again=None):
             if again:
                 rows[-1].update(your_answer=again[n][0], refused=again[n][1])
             continue
-        body = BODY.get(s.get("block"))
+        body, kept, shown = BODY.get(s.get("block")), code_line(s), printed(s)
+        if kept:
+            shown["copy"] = [x for x in shown.get("copy") or [] if x != kept]
         may = [k for k in ("heading", "dek") if s.get(k) and (k not in (s.get("lockedCopy") or {}) or k in opened(s, found))]
         rows.append({"n": n, "findings": what, "may_change": may + ([body] if s.get(body) else []),
                      "word_limit": slide_build.slide_word_limit(s), "words_now": slide_build.visible_words(s), "who": s.get("who"),
-                     "slide": printed(s), "facts": fact_rows(s, pack) + list(named_facts(s, found, pack).values())})
+                     "slide": shown, "facts": fact_rows(s, pack) + list(named_facts(s, found, pack).values())})
+        if kept:
+            rows[-1]["stays_as_it_is"] = kept
         if again:
             rows[-1].update(your_answer=again[n][0], refused=again[n][1])
     return "Slides to fix:\n" + json.dumps(rows, ensure_ascii=False, indent=1) + "\n\nReturn the JSON object now."
@@ -596,7 +613,6 @@ def copy_fixes(d, spec, per_slide, cover=None):
 
 def one_answer(spec, n, found, patch, pack, cover):
     """one slide's answer, checked and put on the slide → (what changed, why it was refused)"""
-    import editorial_coordinator
     import slide_build
     s = spec["slides"][n - 1]
     if n == 1:
@@ -609,7 +625,9 @@ def one_answer(spec, n, found, patch, pack, cover):
             cover["option"][k]["lines"] = v
         return "cover " + "; ".join(f"{k}: “{said(now[k])}” → “{said(v)}”" for k, v in clean.items()), ""
     if isinstance(patch, dict):
-        body = BODY.get(s.get("block"))
+        body, kept = BODY.get(s.get("block")), code_line(s)
+        if kept and isinstance(patch.get("copy"), list):
+            patch = {**patch, "copy": [x for x in patch["copy"] if "GIFT Nifty" not in str(x)] + [kept]}
         patch = {k: v for k, v in patch.items() if v != s.get(k)}
         if set(patch) - {"heading", "dek", body}:
             return "", "changed a field that is not printed"
@@ -628,14 +646,14 @@ def one_answer(spec, n, found, patch, pack, cover):
     repair.apply(s, clean)
     for fid, text in more.items():             # the figure's own fact goes on the slide's record, as gift_nifty.py does with F90
         if new & repair.numbers(text):
-            s["fact"] = (s.get("fact") or "") + f" · `{fid}` | " + editorial_coordinator.fact_with_values(text)
+            add_fact(s, fid, text)
     lost = repair.numbers(printed(old)) - repair.numbers(printed(s)) - drop
     worse = [x for k, x in sorted(complaints(spec, n, pack).items()) if k not in before]
     kept = [f for f in found if f["drop"] and set(f["drop"]) & repair.numbers(printed(s))]
-    why = f"lost figure(s) {sorted(lost)[:3]}" if lost else "adds: " + worse[0] if worse else "the figure is still there" if kept else ""
+    why = f"lost figure(s) {sorted(lost)[:3]}" if lost else "adds: " + "; ".join(worse)[:400] if worse else "the figure is still there" if kept else ""
     if why:
         spec["slides"][n - 1] = old
-        return "", why
+        return "", why + (f" — the group is “{s.get('who')}”, in these words" if "affected group" in why else "")
     return f"{', '.join(clean)} rewritten", ""
 
 

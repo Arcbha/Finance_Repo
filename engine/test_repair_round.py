@@ -682,3 +682,32 @@ def test_a_missing_picture_is_not_sent_to_the_copy_call(post):
     read(post, confusions=[{"slide": 2, "line": "Capri Global raises", "why": "Large blank lower half. It looks like a missing image."}])
     r = rr.after_failure(SLUG, "review")
     assert not post.asked and r["left"][0]["owner"] != "copy"
+
+
+GIFT = "GIFT Nifty, Nifty futures traded overnight at GIFT City, was at 25,547.00, +0.23% vs previous close of 25,488.00."
+
+
+def test_the_gift_nifty_sentence_is_codes_and_survives_a_new_fact(post, monkeypatch):
+    """gift_nifty.apply writes the sentence and everything from `F90` on again before each render"""
+    import gift_nifty
+    two_facts(post)
+    reading = {"value": 25547.0, "previousClose": 25488.0, "pct": "+0.23%", "source": "Groww"}
+    monkeypatch.setattr(gift_nifty, "reading", lambda slug: reading)
+    spec = json.loads((post.d / "carousel.json").read_text())
+    gift_nifty.apply("premarket-2099-01-05", spec["slides"])
+    assert spec["slides"][1]["copy"][-1] == GIFT
+    (post.d / "carousel.json").write_text(json.dumps(spec))
+    desk(post, "Explain GIFT Nifty and add that the record date is 29 December.")
+    tries(post, monkeypatch, {"2": {"set": {"copy": ["The record date is 29 December.", "GIFT Nifty stood at 25,547.00."]}}})
+    assert rr.after_failure(SLUG, "review")["retry"]
+    after = json.loads((post.d / "carousel.json").read_text())["slides"]
+    assert after[1]["copy"] == ["The record date is 29 December.", GIFT] and "stays_as_it_is" in post.asked[0]
+    gift_nifty.apply("premarket-2099-01-05", after)
+    assert "`F06`" in after[1]["fact"] and after[1]["fact"].count("`F90`") == 1
+
+
+def test_a_refusal_quotes_the_group_the_slide_must_name(post, monkeypatch):
+    desk(post, "Change the dek to say when.")
+    tries(post, monkeypatch, *[{"2": {"set": {"dek": "New shares were sold at ₹220 apiece."}}}] * 2)
+    left = rr.after_failure(SLUG, "review")["left"]
+    assert "“Capri shareholders”" in left[0]["what"] and "Capri shareholders”, in these words" in post.asked[1]
