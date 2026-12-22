@@ -3,8 +3,11 @@
   "kind": "revise",
   "note": "Cover option c",
   "added": "2026-12-22T21:18:58+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_redo": "art",
-  "why": "TEST BUILD 9 (Archit 2026-12-22, not for publishing): keep plan, creative, slides and layout; redo art (cover words + structure HOOK synced, colorist's per-slide palette read), render and review through the code controller."
+  "why": "TEST BUILD 9 (Archit 2026-12-22, not for publishing): keep plan, creative, slides and layout; redo art (cover words + structure HOOK synced, colorist's per-slide palette read), render and review through the code controller.",
+  "started": "2026-12-22T21:22:03+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
