@@ -1,0 +1,9 @@
+{
+  "slug": "premarket-2026-12-22",
+  "kind": "revise",
+  "note": "Cover option c",
+  "added": "2026-12-22T17:41:34+05:30",
+  "status": "pending",
+  "by": "chat",
+  "why": "TEST BUILD 4 (Archit 2026-12-22: finish test 3 with the studio pick, not for publishing). Code controller first (engine/produce.py, controller.trial_slugs); the planner continues anything it cannot finish."
+}

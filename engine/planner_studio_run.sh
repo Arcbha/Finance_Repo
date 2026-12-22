@@ -112,6 +112,19 @@ if [ "${KIND:-}" = menu ]; then
     echo "menu_one: $(tail -n 1 "$tmp/result.txt")"
   fi
 fi
+# 2026-12-22 (test 3 of premarket-2026-12-22: the slide-assets and cover stages were Flash tool loops, 40 calls each): a post named
+# in controller.trial_slugs runs the code controller (engine/produce.py) — saved facts / plan / creative adopted from disk, slide
+# words from ONE DeepSeek call, layout checks in Python, art, compose, render, one Sonnet review. Anything it can't finish goes
+# to the planner below with the controller's report, so the post still ends (never parked waiting for the controller).
+if python3 -c 'import sys;sys.path.insert(0,"engine");import produce;sys.exit(0 if produce.controller_on(sys.argv[1]) else 1)' "${SLUG:-}"; then
+  if python3 engine/produce.py run "${SLUG:-}" > "$tmp/controller.txt" 2>&1; then
+    cat "$tmp/controller.txt"; rc=0; who=controller; order=
+  else
+    cat "$tmp/controller.txt"
+    printf '\n\nCONTROLLER REPORT (code already ran these stages; continue from the first one not done, never redo a done one):\n%s\n' \
+      "$(tail -n 20 "$tmp/controller.txt")" >> "$tmp/prompt.md"
+  fi
+fi
 for planner in $order; do
   left=$(( started + 125*60 - $(date +%s) )); [ "$left" -lt 900 ] && { echo "Too little time left for another planner."; break; }
   case "$planner" in
