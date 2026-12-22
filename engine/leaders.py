@@ -92,8 +92,20 @@ def leader_face(d):
     return {}
 
 
+def story_text(d):
+    """what the post tells: carousel.json alone once its slides cite facts (the cited facts ride on each slide's `fact`), so a
+    business named only in an unused fact (test 14: Mahindra in F10, on no slide) asks for no face; notes.md + carousel.json
+    otherwise"""
+    spec = read(d / "carousel.json")
+    try:
+        cited = any(isinstance(s, dict) and s.get("cite") for s in json.loads(spec or "{}").get("slides") or [])
+    except ValueError:
+        cited = False
+    return spec if cited else read(d / "notes.md") + spec
+
+
 def story_hits(d, with_strategy=False):
-    text = read(d / "notes.md") + read(d / "carousel.json")
+    text = story_text(d)
     if with_strategy:
         text += read(d / "cover-strategy.md")
     return hits(text)
@@ -123,7 +135,7 @@ def check(d):
 def strategy(d, plan_text=None):
     """before the cover options: the face is named in the strategy (or recorded), not discovered at the final audit.
     plan_text: a strategy not yet on disk (creative_director checks Opus's answer before anything is written or bought)"""
-    hit = hits(read(d / "notes.md") + read(d / "carousel.json") + (plan_text or "")) if plan_text is not None \
+    hit = hits(story_text(d) + (plan_text or "")) if plan_text is not None \
         else story_hits(d, with_strategy=True)
     if not hit:
         return True, "no listed business in the story"
@@ -154,7 +166,7 @@ def need_line(slug):
     hit = story_hits(d, with_strategy=True)
     if not hit:
         return ""
-    text = read(d / "notes.md") + read(d / "carousel.json")
+    text = story_text(d)
     parts = []
     for g in hit:
         pick, together = suggest(text, g)

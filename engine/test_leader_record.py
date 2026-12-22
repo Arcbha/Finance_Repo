@@ -54,3 +54,23 @@ def test_strategy_naming_nobody_fails_before_options(tmp_path, monkeypatch):
     d = post(tmp_path, monkeypatch, "")
     assert not leaders.strategy(d, "Cover: chip curbs.")[0]
     assert leaders.strategy(d, "Slide 2: Anil Agarwal.")[0]
+
+
+def test_unused_fact_business_needs_no_face(tmp_path, monkeypatch):
+    d = post(tmp_path, monkeypatch, "")
+    (d / "notes.md").write_text("| F10 | Religare picks Mahindra & Mahindra | x | S1 | — | OK |\n")
+    (tmp_path / "studio/leaders.json").write_text(json.dumps({"groups": [
+        {"name": "Mahindra", "match": ["mahindra"], "faces": ["Anand Mahindra"]}]}))
+    spec = json.loads((d / "carousel.json").read_text())
+    spec["slides"][1]["cite"] = "F05"
+    (d / "carousel.json").write_text(json.dumps(spec))
+    assert leaders.strategy(d, "Cover: chip curbs.")[0]
+
+
+def test_missing_leader_buys_no_cover_picture(tmp_path, monkeypatch):
+    """test 15 replayed: the leader check runs before the options buy anything"""
+    import cover_build
+    d = post(tmp_path, monkeypatch, "Cover: chip curbs.")
+    monkeypatch.setattr(cover_build, "ROOT", tmp_path)
+    got = cover_build.before_purchase("premarket-2099-01-02", tmp_path / "studio/posters/premarket-2099-01-02-cover")
+    assert any("must name the leader" in x for x in got) and any("poster.json" in x for x in got)
