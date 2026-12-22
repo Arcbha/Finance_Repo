@@ -41,7 +41,7 @@ def report(slug):
         lines.append(f"{r.get('turns') or 0:>6} {float(r.get('est_usd') or 0):>7.3f}  {r.get('stage')} ({str(r.get('run', '?'))[-6:]})"
                      + ("  ← long stage" if long else ""))
     longs = [r for r in rs if (r.get("turns") or 0) > LONG_CALLS or (r.get("est_usd") or 0) > LONG_USD]
-    summary = (f"Whole post, every run so far: {len(rs)} worker stages · {calls} Flash calls · ${usd:.2f} (yardstick ${target():.2f} a post)"
+    summary = (f"Whole post, every run so far: {len(rs)} worker stages · {calls} Flash calls in them · ${usd:.2f} (yardstick ${target():.2f} a post)"
                + (f" · long: " + ", ".join(f"{r.get('stage')} {r.get('turns')} calls" for r in longs[:4]) if longs else ""))
     lines.append(summary)
     return lines, summary
