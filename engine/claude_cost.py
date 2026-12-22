@@ -147,9 +147,12 @@ def attempt(label, before, after, rc, outcome, secs, out_p=None):
     sp, sr = delta(b, a, "session")
     wp, wr = delta(b, a, "weekly")
     tok, turns = tokens_of(out_p) if out_p else ({}, None)
+    reply = rj(out_p, {}) if out_p else {}          # engine/claude_stream.py counts the model requests really made
+    requests = reply.get("requests") if isinstance(reply, dict) else None
     row = {"account": label, "outcome": outcome, "rc": int(rc), "minutes": round(float(secs) / 60, 1),
            "session_pct": sp, "weekly_pct": wp, **({"window_reset": True} if sr else {}),
            **({"tokens": tok} if tok else {}), **({"turns": turns} if turns else {}),
+           **({"requests": requests} if requests else {}),
            "session_left_after": (a.get("session") or {}).get("left"),
            **({"saturated": True} if sp is None and used((b or {}).get("session")) is not None
               and used((b or {}).get("session")) >= 99.5 else {})}

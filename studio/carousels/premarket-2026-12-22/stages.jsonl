@@ -35,3 +35,4 @@
 {"at": "2026-12-22T17:27:49Z", "stage": "slide-build", "agent": "engine+deepseek", "calls": 3, "input": 3024, "output": 1258, "status": "left", "notes": "slide 4: 40 words on the slide (\u2264 38); slide 5: 51 words on the slide (\u2264 50)"}
 {"at": "2026-12-22T18:04:42Z", "stage": "slide-build", "agent": "engine+deepseek", "calls": 2, "input": 3996, "output": 2299, "status": "ok", "notes": "6 slide(s) written"}
 {"at": "2026-12-22T18:15:50Z", "stage": "slide-build", "agent": "engine+deepseek", "calls": 3, "input": 4977, "output": 2811, "status": "left", "notes": "slide 3: cite ['S12'] is not in the fact table; slide 4: 52 words on the slide (\u2264 50); slide 7: 42 words on the slide (\u2264 38) \u00b7 cite ['S12'] is not in the fact table"}
+{"at": "2026-12-22T19:24:33Z", "stage": "slide-build", "agent": "engine+deepseek", "calls": 3, "input": 4394, "output": 1862, "status": "ok", "notes": "6 slide(s) written"}

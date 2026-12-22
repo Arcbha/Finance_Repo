@@ -1,17 +1,19 @@
 | key | fact (as it goes on screen) | who | source 1 | source 2 | status |
 |---|---|---|---|---|---|
-| F01 | AGI Infra shares were locked at a 20% lower circuit of ₹306.40 on the BSE on Tuesday, December 22, after reports of Enforcement Directorate raids at multiple locations in Punjab, including the premises of managing director Sukhdev Singh Khinda. | AGI Infra shareholders and retail investors tracking mid-cap real estate stocks | S07 | — | OK |
-| F02 | AGI Infra raised ₹275 crore through a qualified institutional placement (QIP) by allotting 1.03 crore equity shares at ₹265 apiece, with promoters' shareholding declining to 65.83% from 71.29%. | AGI Infra shareholders and investors assessing dilution | S07 | — | DROPPED |
-| F03 | Acko Technology & Services filed a draft red herring prospectus (DRHP) with Sebi for an IPO comprising a fresh issue of shares worth Rs 1,250 crore and an offer for sale of up to 1.9 crore shares. | Investors tracking new-age insurance IPOs | S09 | — | OK |
-| F04 | Vedanta Aluminium Metal's board approved a ₹3,400-crore share buyback at ₹425 per share, covering up to 8 crore fully paid-up equity shares, with a record date of Tuesday, December 29, 2026. | Vedanta Aluminium shareholders deciding whether to tender shares | S13 | S14 | DROPPED |
-| F05 | Vedanta Aluminium closed 0.39% lower at ₹343.75 per share on Tuesday, December 22; the ₹425 buyback price represents a 23.6% premium to the closing price. | Vedanta Aluminium shareholders evaluating the buyback premium | S13 | S14 | OK |
-| F06 | Nvidia fell 5.3%, AMD plunged 8%, Broadcom shed 5.2%, and Intel and Marvell Technology lost as much as 9% in Tuesday's US trade on December 22, as chip export curbs triggered an AI stock selloff. | Indian investors tracking global semiconductor and AI-linked stocks | S10 | — | DROPPED |
-| F07 | Nasdaq 100 futures fell 1% on Tuesday, December 22, while an exchange-traded fund tracking major chip stocks dropped 3.9% in overnight trading, after the US House approved legislation tightening chip export restrictions to China. | Indian investors gauging overnight US market direction | S12 | — | OK |
-| F08 | Nifty 50 closed at 25562.55 on Mon, December 21. | Indian retail investors tracking benchmark index levels | — | — | DROPPED |
-| F09 | Sensex closed at 83277.82 on Mon, December 21. | Indian retail investors tracking benchmark index levels | — | — | DROPPED |
-| F10 | Religare Broking assigned 'Buy' ratings to its top 10 stock picks for 2027, including Mahindra & Mahindra with a target price of ₹4,387 (26% upside), Hindustan Aeronautics with ₹6,671 (16% upside), and Punjab National Bank with ₹175 (23.3% upside). | Retail investors looking for 2027 stock ideas | S17 | — | OK |
-| F11 | Sebi removed the additional disclosure framework (ADF) in its entirety, including disclosure requirements for subscribers of offshore derivative instruments and segregated portfolios maintained by FPIs. | FPIs and Indian issuers monitoring regulatory changes | S19 | — | HOLD |
-| F12 | Sebi mandated the appointment of a monitoring agency for all issuances, irrespective of issue size; previously, monitoring agencies were required only when fund raises via IPO, QIP or preferential issue exceeded ₹100 crore. | Companies planning fund raises and their shareholders | S19 | — | OK |
+| F01 | Vedanta Aluminium approved a ₹3,400 crore share buyback at ₹425 per share on Tue 22 Dec 2026. | Vedanta Aluminium shareholders and Indian retail investors | S14 | — | OK |
+| F02 | Vedanta Aluminium set a record date of Tue 29 Dec 2026 for its ₹3,400 crore buyback of up to 8 crore shares. | Vedanta Aluminium shareholders | S14 | — | OK |
+| F03 | Vedanta Aluminium's ₹425 buyback price is a 23.6% premium to the stock's closing price on Tue 22 Dec 2026. | Vedanta Aluminium shareholders | S13 | S14 | DROPPED |
+| F04 | Vedanta Aluminium shares closed 0.39% lower at ₹343.75 on Tue 22 Dec 2026. | Vedanta Aluminium shareholders | S13 | S14 | OK |
+| F05 | Nvidia shares fell 5.3% on Tue 22 Dec 2026 as chip stocks sold off on proposed US chip export curbs to China. | Global equity investors and Indian retail investors tracking AI stocks | S10 | — | DROPPED |
+| F06 | Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the chip export-curb selloff. | Global equity investors | S10 | — | OK |
+| F07 | Broadcom shares shed 5.2% on Tue 22 Dec 2026 amid the semiconductor selloff. | Global equity investors | S10 | — | OK |
+| F08 | South Korea's Kospi declined 2.2% to 5,173.41 on Tue 22 Dec 2026 as chip stocks came under pressure. | Asian equity investors | S12 | — | OK |
+| F09 | Japan's Nikkei 225 fell 0.7% to 61,013.60 on Tue 22 Dec 2026. | Asian equity investors | S12 | — | OK |
+| F10 | Nasdaq 100 futures fell 1% on Tue 22 Dec 2026 as chip stocks slid on China curbs. | Global equity investors | S12 | — | OK |
+| F11 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions. | Indian retail investors and importers | S12 | — | OK |
+| F12 | About 53% of India's exports to the US may face an extra 17% duty under the proposed Section 301 tariff measures, per a report cited on Tue 22 Dec 2026. | Indian exporters and retail investors | S20 | — | OK |
+| F13 | About 40% of India's exports to the US are expected to be exempted from additional tariffs under the proposed interim trade deal, per a report cited on Tue 22 Dec 2026. | Indian exporters and retail investors | S20 | — | OK |
+| F14 | India and the US announced the substantial conclusion of negotiations for an interim Bilateral Trade Agreement on 14 Dec 2026. | Indian exporters and retail investors | S20 | S21 | HOLD |
 
 - S01 — https://economictimes.indiatimes.com/markets/commodities/news/gold-hits-near-three-week-low-us-inflation-data-in-focus/articleshow/136936763.cms
 - S02 — https://www.livemint.com/market/stock-market-news/bank-stock-under-rs-200-city-union-bank-shares-recover-after-biggest-fall-since-feb-2023-rbi-gold-loan-rules-in-focus-11797916023083.html
@@ -32,6 +34,8 @@
 - S17 — https://www.livemint.com/market/stock-market-news/religares-10-stock-picks-for-2027-m-m-hal-pnb-among-stocks-with-up-to-31-upside-right-time-to-invest-11797950041318.html
 - S18 — https://economictimes.indiatimes.com/markets/stocks/news/religare-picks-hal-among-10-names-for-its-2027-portfolio-do-you-own-any/slideshow/136945098.cms
 - S19 — https://www.livemint.com/market/sebi-board-fpi-disclosure-mii-governance-sme-ipo-aif-norms-11797856103506.html
+- S20 — https://www.livemint.com/news/world/why-us-trade-deal-may-offer-limited-relief-to-indian-exporters-know-section-301-duties-and-why-53-of-exports-face-them-11797959382911.html
+- S21 — https://economictimes.indiatimes.com/news/economy/foreign-trade/india-us-trade-deal-offers-tariff-relief-to-40-of-indian-exports-but-53-face-section-301-duties-gtri/articleshow/136946028.cms
 - M01 — https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&period1=1797328800&period2=1798020000
 - M02 — https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&period1=1797328800&period2=1798020000
 - M03 — https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?interval=1d&period1=1797328800&period2=1798020000

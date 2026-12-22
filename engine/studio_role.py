@@ -18,7 +18,7 @@ import seedance
 import seedream
 
 from studio_builder import run_builder
-from carousel_usage import deepseek_measurement, record_codex_turn, token_count
+from carousel_usage import cli_codex_turn, deepseek_measurement, record_codex_turn, token_count
 from provider_usage import usage_snapshot
 from studio_models import CODEX_LIMIT, ROOT, allowed_models, codex_retry_at, role_definitions, role_matrix
 
@@ -211,7 +211,8 @@ def run_claude(directory, name, model, text, env, tools=ROLE_TOOLS, budget=1800,
             raise RoleFailure(f"Claude {model} {name} returned no stage result.")
         if detail is not None:
             detail.update({"usage": reply.get("usage") or {}, "num_turns": reply.get("num_turns"),
-                           "cost_usd": reply.get("total_cost_usd"), "model_usage": used})
+                           "cost_usd": reply.get("total_cost_usd"), "model_usage": used,
+                           **({"results": reply["results"]} if reply.get("results") else {})})
         return reply["result"]
 
 
@@ -346,14 +347,17 @@ class RoleServer(socketserver.UnixStreamServer):
                 raise ValueError
         except (ValueError, TypeError, KeyError):
             return {"error": "Pass a coordinator call: JSON with provider (sol or claude-sonnet) and the prompt."}
+        from step_result import codex_usage, usage_rows
         if provider == "claude-sonnet":
+            detail = {}
             try:
                 import call_limits
-                return {"model": "sonnet", "result": run_claude(self.directory, "editorial-coordinator", "sonnet", text,
-                                                                {**self.env, "CLAUDE_RUN_BARE": "1", **call_limits.call_env("plan")},
-                                                                tools=[], budget=900)}
+                result = run_claude(self.directory, "editorial-coordinator", "sonnet", text,
+                                    {**self.env, "CLAUDE_RUN_BARE": "1", **call_limits.call_env("plan")},
+                                    tools=[], budget=900, detail=detail)
+                return {"model": "sonnet", "result": result, "usage": usage_rows(detail)}
             except RoleFailure as exc:
-                return {"error": str(exc), "retry_at": exc.retry_at, "provider": exc.provider}
+                return {"error": str(exc), "retry_at": exc.retry_at, "provider": exc.provider, "usage": usage_rows(detail)}
         model = json.loads((ROOT / "studio/model-routing.json").read_text())["coordinator"]
         with tempfile.TemporaryDirectory(dir=self.directory, prefix="coord-") as work:
             bare, result = Path(work) / "bare", Path(work) / "reply.txt"
@@ -381,13 +385,15 @@ class RoleServer(socketserver.UnixStreamServer):
             except (OSError, subprocess.SubprocessError) as exc:
                 return {"error": f"Sol coordinator call could not run ({type(exc).__name__})."}
             record_codex_turn(self.directory, proc.stdout, model, "editorial-coordinator")
+            usage = codex_usage(cli_codex_turn(proc.stdout, model))
             if proc.returncode and CODEX_LIMIT.search(proc.stdout + proc.stderr):
-                return {"error": "Sol reached its limit.", "retry_at": codex_retry_at(usage_snapshot("codex")), "provider": "codex"}
+                return {"error": "Sol reached its limit.", "retry_at": codex_retry_at(usage_snapshot("codex")), "provider": "codex",
+                        "usage": usage}
             if proc.returncode or not result.is_file() or not result.stat().st_size:
                 import editorial_coordinator      # 8C: the reason travels to coordinator.jsonl (no credential: redact)
                 tail = editorial_coordinator.redact((proc.stderr or "")[-300:] or _last_codex_error(proc.stdout))
-                return {"error": f"Sol coordinator call failed (exit {proc.returncode}): {tail}"}
-            return {"model": model, "result": result.read_text()}
+                return {"error": f"Sol coordinator call failed (exit {proc.returncode}): {tail}", "usage": usage}
+            return {"model": model, "result": result.read_text(), "usage": usage}
 
     def run_creative_director(self):
         """Phase 8 trial (creative_director.trial_slugs): the poster-artist's work as one structured Opus call. PR 4 (plan of
@@ -432,19 +438,25 @@ class RoleServer(socketserver.UnixStreamServer):
         if any(Path(x).resolve().parent != own or not Path(x).is_file() for x in sheets):
             return {"error": f"Sheets must be this post's own files in studio/carousels/{self.slug}/."}
         import creative_director
+        from step_result import usage_rows
+        detail = {}
         try:
-            return {"model": "opus", "result": creative_director.run_vision(text, sheets, self.env, {}, "opus")}
+            result = creative_director.run_vision(text, sheets, self.env, detail, "opus", inline=job.get("inline") is True)
+            return {"model": "opus", "result": result, "usage": usage_rows(detail)}
         except RoleFailure as exc:
-            return {"error": str(exc), "retry_at": exc.retry_at, "provider": exc.provider}
+            return {"error": str(exc), "retry_at": exc.retry_at, "provider": exc.provider, "usage": usage_rows(detail)}
 
     def run_review(self, brief):
         """PR 4: the review (fresh read + freshness + desk final, engine/cold_read.py) as ONE structured Sonnet call: the Read
         tool only, scoped to this post's folder, a hard turn cap, no fail-retry, no agent role file. Before PR 4 the cold-reader
         ran as a words role with every tool (Write, Bash, web)."""
         import call_limits
+        from step_result import usage_rows
         own = ROOT / "studio/carousels" / self.slug
         if not own.is_dir():
             return {"error": f"No carousel folder for {self.slug}."}
+        if brief.lstrip().startswith('{"messages"'):
+            return self.run_inline_review(own, brief)
         text = brief.replace("studio/carousels/", f"{ROOT}/studio/carousels/")
         detail = {}
         try:
@@ -452,11 +464,45 @@ class RoleServer(socketserver.UnixStreamServer):
                                 {**self.env, "CLAUDE_RUN_VISION": str(own), **call_limits.call_env("review", vision=True)},
                                 tools=["Read"], budget=900, detail=detail)
         except RoleFailure as exc:
-            return {"error": str(exc), "retry_at": exc.retry_at, "provider": exc.provider}
+            return {"error": str(exc), "retry_at": exc.retry_at, "provider": exc.provider, "usage": usage_rows(detail)}
         except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
             return {"error": f"Claude Sonnet review could not finish ({type(exc).__name__})."}
         self.models["cold-reader"] = "sonnet"
-        return {"model": "sonnet", "result": result[-40_000:], "turns": detail.get("num_turns")}
+        return {"model": "sonnet", "result": result[-40_000:], "turns": detail.get("num_turns"), "usage": usage_rows(detail)}
+
+    def run_inline_review(self, own, brief):
+        """2026-12-23 (switch 11_inline_review): the same review with the pictures inside the message and no tools at all
+        (engine/claude_stream.py). Message 2, with the facts, leaves only after message 1's blind reading has come back."""
+        import call_limits
+        from step_result import usage_rows
+        try:
+            messages = json.loads(brief)["messages"]
+            if not 1 <= len(messages) <= 2 or sum(len(m.get("images") or []) for m in messages) > 24:
+                raise ValueError
+            for m in messages:
+                if not m["text"].strip():
+                    raise ValueError
+                for im in m.get("images") or []:
+                    p = (ROOT / im["path"]).resolve()
+                    if not p.is_relative_to(own.resolve()) or not p.is_file():
+                        return {"error": f"Review pictures must be this post's own files in studio/carousels/{self.slug}/."}
+                    im["path"] = str(p)
+        except (ValueError, TypeError, KeyError, AttributeError):
+            return {"error": "Pass an inline review: JSON with one or two messages, each with text and images."}
+        detail = {}
+        with tempfile.TemporaryDirectory(dir=self.directory, prefix="review-") as work:
+            stream = Path(work) / "messages.json"
+            stream.write_text(json.dumps(messages, ensure_ascii=False))
+            try:
+                run_claude(self.directory, "editorial-review", "sonnet", "(the messages are in CLAUDE_RUN_STREAM)",
+                           {**self.env, "CLAUDE_RUN_STREAM": str(stream), **call_limits.call_env("review"),
+                            "CLAUDE_RUN_MAX_TURNS": "1"}, tools=[], budget=900, detail=detail)
+            except RoleFailure as exc:
+                return {"error": str(exc), "retry_at": exc.retry_at, "provider": exc.provider, "usage": usage_rows(detail)}
+            except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+                return {"error": f"Claude Sonnet review could not finish ({type(exc).__name__})."}
+        self.models["cold-reader"] = "sonnet"
+        return {"model": "sonnet", "results": detail.get("results") or [], "usage": usage_rows(detail)}
 
     def run_worker(self, brief):
         try:
@@ -531,6 +577,8 @@ class RoleServer(socketserver.UnixStreamServer):
         config = self.matrix.get(role)
         if not config or config["provider"] == "codex":
             return {"error": "Use the registered Codex agent for that role."}
+        if role == "cold-reader" and isinstance(brief, str) and brief.startswith('{"messages"'):
+            return self.run_review(brief)     # carries the desk pack inside, so it may pass 15,000 characters
         if not isinstance(brief, str) or not brief.strip() or len(brief) > 15_000:
             return {"error": "Pass a stage brief of up to 15,000 characters."}
         if role == "storyteller" and self.carousel_job and not self.carousel_edit and coordinator_planned(self.slug):

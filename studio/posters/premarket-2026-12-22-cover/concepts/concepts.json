@@ -1,32 +1,28 @@
 {
-  "concepts": [
-    {
-      "id": "a",
-      "kind": "same-art",
-      "from": "art",
-      "title": "The stepwell refills",
-      "idea": "India's reserves are water in a stepwell. The water is climbing the steps again, but a pale old waterline higher up shows how full it once was.",
-      "beats": "Read the claim in clear air, drop to the brass pot riding the water, then notice the dry steps and the old waterline above it.",
-      "html": "a.html",
-      "seedreamAsset": "studio/posters/premarket-2026-12-22-cover/assets/seedream/option-a.png",
-      "builtBy": "cover_build",
-      "src": "studio/posters/premarket-2026-12-22-cover/concepts/a.jpg",
-      "slides_src": []
-    },
-    {
-      "id": "c",
-      "kind": "wild",
-      "from": "story",
-      "title": "The cushion gets fatter",
-      "idea": "A buffer is a cushion. A real air cushion swells under a heavy brass pot, so the thing that softens a knock is visibly thicker.",
-      "beats": "See the absurdly plump cushion holding the heavy pot, read the short claim beneath it, then get the figure in the dek.",
-      "html": "c.html",
-      "seedreamAsset": "studio/posters/premarket-2026-12-22-cover/assets/seedream/option-c.png",
-      "builtBy": "cover_build",
-      "src": "studio/posters/premarket-2026-12-22-cover/concepts/c.jpg",
-      "slides_src": []
-    }
-  ],
-  "chosen": "c",
-  "why": "The stepwell tells both halves of the news in one picture: the water is rising, and the old mark is still above it. It is also distinctly Indian, gives the type clean space and has a natural loop. The cushion is quicker to grasp but cannot show the gap to the record."
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The wave at the shutter",
+   "idea": "A tall wave made of black microchips curls towards a small Indian shop whose shutter is only half up. The shopkeeper peers out: the selloff has arrived before opening time.",
+   "beats": "See the wave, notice it is made of chips, find the shopkeeper under the half-open shutter, then read that Asia has already been hit.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/premarket-2026-12-22-cover/assets/seedream/option-a-cfc6ce.png",
+   "builtBy": "cover_build"
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "A chip in the morning chai",
+   "idea": "A black microchip plunges into a glass of Indian cutting chai and throws up a splash. A faraway chip fall has landed in India's morning.",
+   "beats": "Read the selloff line, follow the space down to the splash, spot the microchip, then recognise the chai glass as India's morning.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/premarket-2026-12-22-cover/assets/seedream/option-c-448bfa.png",
+   "builtBy": "cover_build"
+  }
+ ],
+ "chosen": "c",
+ "why": "One object tells the story at thumbnail size: a chip drops into India's morning chai. It joins the global selloff to the Indian reader without a chart, leaves a clean field for the type, and gives the loop a natural physical action. Option a tells the same story well but needs a second look to find the shopkeeper."
 }
