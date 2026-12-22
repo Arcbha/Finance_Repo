@@ -1,0 +1,379 @@
+{
+  "slug": "premarket-2026-12-23-v9",
+  "slides": [
+    {
+      "type": "cover",
+      "component": "HOOK",
+      "cite": "F08",
+      "who": "Indian investors",
+      "dek": "Indian investors wake up to falling chip stocks and fresh developments closer to home.",
+      "picture": {
+        "subject": "US semiconductor stocks on a trading screen",
+        "kind": "market",
+        "why": "Shows the overseas market movement shaping the morning's context."
+      },
+      "title": "US chip selloff reaches Indian portfolios",
+      "sub": "Indian investors wake up to falling chip stocks and fresh developments closer to home.",
+      "fact": "F08 | Advanced Micro Devices shares plunged 8% on 22 Dec 2026 amid the semiconductor selloff. | Indian retail investors holding US chip stocks | S01 | — | OK · values -8% 01 08 2026 22 8% −8%",
+      "layout": "full-bleed-caption",
+      "medium": "chart",
+      "palette": {
+        "ground": "#E6C8E6",
+        "accent": "#FF8A1F"
+      },
+      "chromeColors": {
+        "wm": "#1D1838",
+        "brand": "#1D1838",
+        "swipe": "#1D1838",
+        "wmBg": "#E6C8E6",
+        "swipeBg": "#E6C8E6"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "LOCK-IN",
+      "cite": "F08",
+      "who": "Indian investors",
+      "dek": "Indian investors holding US chip stocks faced losses.",
+      "block": "para",
+      "copy": [
+        "US chip stocks slid on 22 Dec 2026.",
+        "That hit Indian investors who hold them.",
+        "GIFT Nifty, Nifty futures traded overnight at GIFT City, was at 25,578.00, +0.35% vs previous close of 25,488.00."
+      ],
+      "picture": {
+        "subject": "A smartphone showing a falling red line chart on a trading app, held over a desk",
+        "kind": "literal",
+        "why": "Shows the wipeout on US chip stocks that Indian investors felt",
+        "medium": "clean editorial photo-collage"
+      },
+      "heading": "AMD shares plunge 8% vs previous close",
+      "fact": "F08 | Advanced Micro Devices shares plunged 8% on 22 Dec 2026 amid the semiconductor selloff. | Indian retail investors holding US chip stocks | S01 | — | OK · values -8% 01 08 2026 22 8% −8% · `F90` | GIFT Nifty was at 25,578.00 at 23-Dec-2026 02:44 IST, +0.35% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25578.00 25488.00 +0.35% 25,578.00 25,488.00",
+      "slot": "data",
+      "marketMoves": {
+        "GIFT Nifty": {
+          "cite": "F90",
+          "previousClose": "25488.00",
+          "value": "25578.00"
+        }
+      },
+      "layout": "split-horizontal",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "AMD shares plunge 8% vs previous close",
+        "dek": "Indian investors holding US chip stocks faced losses."
+      },
+      "blockFixed": true,
+      "art": "Close-up of one hand holding a smartphone with a downward-sloping red line chart, cool blue desk light, soft shadows, blurred trading screen behind, no text or logos visible",
+      "motif": "falling-line-and-rupee-coin",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FBF8FC",
+        "accent": "#8F1157"
+      },
+      "chromeColors": {
+        "wm": "#1D1838",
+        "brand": "#8F1157",
+        "swipe": "#1D1838",
+        "wmBg": "#FBF8FC",
+        "swipeBg": "#FBF8FC"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 1",
+      "cite": "F14",
+      "who": "Indian exporters",
+      "dek": "Around 53% of India's exports to America could face an additional 17% duty.",
+      "block": "para",
+      "copy": [
+        "A US proposal could add 17% duty on goods India sells to America.",
+        "Around 53% of those exports could be covered.",
+        "No bill yet, so nothing changes today."
+      ],
+      "picture": {
+        "subject": "Shipping containers at an Indian port, cranes loading for US-bound cargo",
+        "kind": "literal",
+        "why": "These are the exports the proposed US duty would hit",
+        "medium": "clean editorial photo-collage"
+      },
+      "heading": "Indian exporters face proposed US duties",
+      "fact": "F14 | Around 53% of India's exports to the US could attract the proposed additional 17% duty, according to a GTRI report cited on 22 Dec 2026. | Indian exporters and investors in export-linked sectors | S10 | — | OK · values 10 14 17% 2026 22 53%",
+      "follow": "Follow The Rupee Magazine to understand what moves Indian stocks",
+      "line": "Follow The Rupee Magazine",
+      "slot": "signature-follow",
+      "textOn": "plate",
+      "layout": "stack-top-left",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Indian exporters face proposed US duties",
+        "dek": "Around 53% of India's exports to America could face an additional 17% duty."
+      },
+      "blockFixed": true,
+      "art": "Indian port at dawn, stacked shipping containers and cranes loading cargo, cool morning light, light dust haze, wide shot, no letters, numbers or logos",
+      "motif": "falling-line-and-rupee-coin",
+      "builtBy": "slide_build",
+      "kicker": "US duty plan",
+      "palette": {
+        "ground": "#D3ECEE",
+        "accent": "#8F1157"
+      },
+      "chromeColors": {
+        "wm": "#1D1838",
+        "brand": "#8F1157",
+        "swipe": "#1D1838",
+        "wmBg": "#D3ECEE",
+        "swipeBg": "#D3ECEE"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "REHOOK 1",
+      "cite": "F15",
+      "who": "retail investors",
+      "dek": "SEBI has approved a smaller minimum application amount for retail investors.",
+      "block": "rows",
+      "rows": [
+        {
+          "name": "Earlier minimum",
+          "value": "₹2 lakh per lot",
+          "change": ""
+        },
+        {
+          "name": "Now",
+          "value": "₹1 lakh per lot",
+          "change": "approved"
+        }
+      ],
+      "picture": {
+        "subject": "SEBI's office building in Mumbai with a small-company listing board outside",
+        "kind": "literal",
+        "why": "SEBI's decision is the story; the building is the regulator itself",
+        "medium": "clean editorial photo-collage"
+      },
+      "heading": "SEBI makes small-company IPOs cheaper to enter",
+      "fact": "F15 | SEBI approved reducing the minimum application value for SME IPOs from ₹2 lakh per lot to ₹1 lakh per lot on 22 December 2026. | Retail investors looking to apply to SME IPOs | S17 | — | OK · values 15 17 2026 22 ₹1 ₹2",
+      "layout": "stack-bottom",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "SEBI makes small-company IPOs cheaper to enter",
+        "dek": "SEBI has approved a smaller minimum application amount for retail investors."
+      },
+      "blockFixed": true,
+      "art": "Mumbai financial district building facade at midday, glass and stone, an outdoor notice board on the plaza, hard sunlight, clean composition, no letters, numbers or logos",
+      "motif": "falling-line-and-rupee-coin",
+      "builtBy": "slide_build",
+      "kicker": "SME IPO entry",
+      "palette": {
+        "ground": "#F0DDF0",
+        "accent": "#0B5A5E"
+      },
+      "chromeColors": {
+        "wm": "#1D1838",
+        "brand": "#0B5A5E",
+        "swipe": "#1D1838",
+        "wmBg": "#F0DDF0",
+        "swipeBg": "#F0DDF0"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F02",
+      "who": "Vedanta Aluminium shareholders",
+      "dek": "Vedanta Aluminium shareholders could sell eligible shares back to the company.",
+      "block": "para",
+      "copy": [
+        "A buyback is the company buying its own shares back.",
+        "Up to 8 crore shares of Re 1 face value were approved on 22 Dec 2026."
+      ],
+      "picture": {
+        "subject": "Vedanta Aluminium plant with aluminium ingots stacked outside",
+        "kind": "literal",
+        "why": "The company and its metal are the real subject of the buyback",
+        "medium": "clean editorial photo-collage"
+      },
+      "heading": "Vedanta Aluminium approves buyback of up to 8 crore shares",
+      "fact": "F02 | Vedanta Aluminium's buyback covers up to 8 crore fully paid-up equity shares of face value Re 1, approved on 22 Dec 2026. | Vedanta Aluminium shareholders | S04 | S05 | OK · values 02 04 05 1 2026 22 8",
+      "layout": "annotated-object",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Vedanta Aluminium approves buyback of up to 8 crore shares",
+        "dek": "Vedanta Aluminium shareholders could sell eligible shares back to the company."
+      },
+      "blockFixed": true,
+      "art": "Aluminium smelter plant with silver ingots stacked in the foreground, industrial light, cool tones, wide shot, no text, numbers or logos",
+      "motif": "falling-line-and-rupee-coin",
+      "builtBy": "slide_build",
+      "kicker": "Share buyback",
+      "palette": {
+        "ground": "#FBF8FC",
+        "accent": "#0B5A5E"
+      },
+      "chromeColors": {
+        "wm": "#1D1838",
+        "brand": "#0B5A5E",
+        "swipe": "#1D1838",
+        "wmBg": "#FBF8FC",
+        "swipeBg": "#FBF8FC"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F18",
+      "who": "SpiceJet shareholders",
+      "dek": "SpiceJet shareholders face fresh uncertainty as the airline seeks funds.",
+      "block": "para",
+      "copy": [
+        "SEBI is investigating why SpiceJet's auditors resigned.",
+        "The airline wants up to 55 billion rupees to keep going."
+      ],
+      "picture": {
+        "subject": "SpiceJet aircraft parked on an Indian tarmac at dusk",
+        "kind": "literal",
+        "why": "The airline and its planes are the company at the centre of the probe",
+        "medium": "clean editorial photo-collage"
+      },
+      "heading": "SEBI investigates SpiceJet auditors' resignation",
+      "fact": "F18 | SEBI is investigating the resignation of SpiceJet's auditors, chairman Tuhin Kanta Pandey said on 22 December 2026; the airline is seeking to raise up to 55 billion rupees. | SpiceJet shareholders and creditors | S13 | — | OK · values 13 18 2026 22 55",
+      "layout": "full-bleed-caption",
+      "medium": "engraving",
+      "lockedCopy": {
+        "heading": "SEBI investigates SpiceJet auditors' resignation",
+        "dek": "SpiceJet shareholders face fresh uncertainty as the airline seeks funds."
+      },
+      "blockFixed": true,
+      "art": "Passenger jet parked on a tarmac at dusk, warm orange sky, long shadows, no airline markings or logos",
+      "motif": "falling-line-and-rupee-coin",
+      "builtBy": "slide_build",
+      "kicker": "Auditor exit probe",
+      "palette": {
+        "ground": "#D3ECEE",
+        "accent": "#8F1157"
+      },
+      "chromeColors": {
+        "wm": "#1D1838",
+        "brand": "#8F1157",
+        "swipe": "#1D1838",
+        "wmBg": "#D3ECEE",
+        "swipeBg": "#D3ECEE"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "CLOSING",
+      "cite": "F02",
+      "who": "Shareholders",
+      "dek": "Shareholders will be watching how the approved buyback affects demand for the stock.",
+      "block": "bullets",
+      "picture": {
+        "subject": "Vedanta Aluminium share counter on a trading screen",
+        "kind": "literal",
+        "why": "The price and volume are what shareholders will watch next",
+        "medium": "clean editorial photo-collage"
+      },
+      "bullets": [
+        "Buyback price.",
+        "How many shares use the offer."
+      ],
+      "heading": "Vedanta Aluminium buyback becomes a fresh market checkpoint",
+      "fact": "F02 | Vedanta Aluminium's buyback covers up to 8 crore fully paid-up equity shares of face value Re 1, approved on 22 Dec 2026. | Vedanta Aluminium shareholders | S04 | S05 | OK · values 02 04 05 1 2026 22 8",
+      "layout": "diagonal",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Vedanta Aluminium buyback becomes a fresh market checkpoint",
+        "dek": "Shareholders will be watching how the approved buyback affects demand for the stock."
+      },
+      "blockFixed": true,
+      "art": "Close-up of a trading desk screen with a moving stock chart and an aluminium ingot beside the keyboard, screen glow, dark office, no text, numbers or logos",
+      "motif": "falling-line-and-rupee-coin",
+      "builtBy": "slide_build",
+      "kicker": "What to watch",
+      "palette": {
+        "ground": "#F0DDF0",
+        "accent": "#0B5A5E"
+      },
+      "chromeColors": {
+        "wm": "#1D1838",
+        "brand": "#0B5A5E",
+        "swipe": "#1D1838",
+        "wmBg": "#F0DDF0",
+        "swipeBg": "#F0DDF0"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "end",
+      "line": "Follow The Rupee Magazine for chip stocks and IPO news",
+      "component": "CTA",
+      "cite": "F08",
+      "who": "you",
+      "dek": "Every morning, you get the market news affecting Indian investors.",
+      "picture": {
+        "subject": "Mumbai financial district in the morning",
+        "kind": "place",
+        "why": "Connects the daily market update to the Indian financial world."
+      },
+      "heading": "Follow The Rupee Magazine for chip stocks and IPO news",
+      "fact": "F08 | Advanced Micro Devices shares plunged 8% on 22 Dec 2026 amid the semiconductor selloff. | Indian retail investors holding US chip stocks | S01 | — | OK · values -8% 01 08 2026 22 8% −8%",
+      "follow": true,
+      "cta": "Every morning, you get the market news affecting Indian investors.",
+      "layout": "centered-poster",
+      "medium": "collage",
+      "palette": {
+        "ground": "#FBF8FC",
+        "accent": "#8F1157"
+      },
+      "chromeColors": {
+        "wm": "#1D1838",
+        "brand": "#8F1157",
+        "swipe": "#1D1838",
+        "wmBg": "#FBF8FC",
+        "swipeBg": "#FBF8FC"
+      },
+      "chromeBy": "engine-ground"
+    }
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      3
+    ],
+    "REHOOK 1": 4,
+    "BODY 2": [
+      5,
+      6
+    ],
+    "CLOSING": 7,
+    "CTA": 8
+  },
+  "caption": "A chip selloff in America and cheaper IPO applications in India could shape very different market stories today.",
+  "picks": [
+    {
+      "key": "F08",
+      "why": "Overnight chip selling could influence technology stocks in India."
+    },
+    {
+      "key": "F14",
+      "why": "Proposed US duties could squeeze earnings at Indian export businesses."
+    },
+    {
+      "key": "F15",
+      "why": "Smaller IPO application amounts could change retail investor participation."
+    },
+    {
+      "key": "F02",
+      "why": "The approved buyback could change demand for Vedanta Aluminium shares."
+    }
+  ],
+  "plannedBy": "editorial-coordinator",
+  "engineFields": true
+}
