@@ -136,7 +136,7 @@ class Coordinator(unittest.TestCase):
     def test_recorded_responses_replay_offline(self):
         # 2026-12-22: the plan now also runs the audit's picture-plan, slide-2 payoff and slide-3 line-length rules (test 4 of
         # premarket-2026-12-22 found them only after the render). A recorded PASS may fail on those new rules alone, nothing else.
-        new_rules = ("`picture` {subject", "metaphor picture", "follow: slide3 is", "the dense payoff", "names nothing a reader can check", "one story slide per fact", "items on a story slide", "tell the same story", "the dek repeats its headline")
+        new_rules = ("`picture` {subject", "metaphor picture", "follow: slide3 is", "the dense payoff", "names nothing a reader can check", "one story slide per fact", "items on a story slide", "tell the same story", "the dek repeats its headline", "words on the slide (≤")
         for run in sorted(ec.BENCH.rglob("responses")):
             for slug, want, got in ec.regression(run.parent):
                 if not (ROOT / "studio/carousels" / slug).is_dir() or got == want:
