@@ -55,6 +55,27 @@ def slide_word_limit(s):
     return LIMITS["explain_words"] if s.get("slot") in ("explainer", "proof", "signature-return", "data", "signature-follow") or str(s.get("component", "")).startswith("BODY") else LIMITS["slide_words"]
 
 
+def short_names(companies, copy_by, caption):
+    """the editor's rule is "Kalyan Jewellers, never Kalyan": a name of ≥ 2 words, not the legal name on every line. "Rico Auto
+    Industries Ltd" everywhere read like a filing (editor 2026-12-16); the legal suffix may appear once. copy_by: (slide, line).
+    One rule for the plan (edition_plan.py, before anything is bought) and the audit's "Full company names"."""
+    bad = []
+    for c in companies:
+        brand = re.sub(r"\s+(?:Ltd\.?|Limited|Pvt\.?|Private|\(India\)|India Ltd\.?)$", "", c, flags=re.I).strip()
+        if len(brand.split()) < 2:
+            continue
+        first, rest = brand.split()[:2]
+        pat = re.compile(rf"\b{re.escape(first)}\b(?!['’]?s?\s+{re.escape(rest)}\b)", re.I)
+        legal = 0
+        for i, t in [*copy_by, ("caption", caption)]:
+            if pat.search(t):
+                bad.append(f"slide {i}: '{first}' alone — write '{first} {rest}' ('{t[:40]}')")
+            legal += len(re.findall(rf"\b{re.escape(brand)}\s+(?:Ltd\.?|Limited)\b", t, re.I)) if brand != c else 0
+        if legal > 1:
+            bad.append(f"'{c}' {legal}× — the legal name once at most, then '{first} {rest}'")
+    return bad
+
+
 def words(s):
     return len(re.findall(r"[\w₹$%.,'’+−-]+", plain(s)))
 
@@ -2237,18 +2258,7 @@ def audit(slug, d, spec, slides, theme, meas):
         new_rules = grammar_post_date(slug, spec) >= WRITING_FROM
         for c in cos:
             if new_rules:
-                # the editor's rule is "Kalyan Jewellers, never Kalyan": a name of ≥ 2 words, not the legal name on every line.
-                # "Rico Auto Industries Ltd" everywhere read like a filing (editor 2026-12-16); the legal suffix may appear once.
-                brand = re.sub(r"\s+(?:Ltd\.?|Limited|Pvt\.?|Private|\(India\)|India Ltd\.?)$", "", c, flags=re.I).strip()
-                first, rest = brand.split()[0], brand.split()[1] if len(brand.split()) > 1 else ""
-                pat = re.compile(rf"\b{re.escape(first)}\b(?!['’]?s?\s+{re.escape(rest)}\b)", re.I) if rest else None
-                legal = 0
-                for i_, t in copy_by + [("caption", cap_txt)]:
-                    if pat and pat.search(t):
-                        fn_bad.append(f"slide {i_}: '{first}' alone — write '{first} {rest}' ('{t[:40]}')")
-                    legal += len(re.findall(rf"\b{re.escape(brand)}\s+(?:Ltd\.?|Limited)\b", t, re.I)) if brand != c else 0
-                if legal > 1:
-                    fn_bad.append(f"'{c}' {legal}× — the legal name once at most, then '{' '.join(brand.split()[:2])}'")
+                fn_bad += short_names([c], copy_by, cap_txt)
                 continue
             first, rest = c.split()[0], " ".join(c.split()[1:])
             pat = re.compile(rf"\b{re.escape(first)}\b(?!['’]?s?\s+{re.escape(rest)})(?!\s+{re.escape(rest)})", re.I)
@@ -2364,13 +2374,15 @@ def audit(slug, d, spec, slides, theme, meas):
         lab = [f"slide {i}: '{t}'" for i in range(1, N_ + 1) for t in lines_of(spec, i) if any(r.search(t.strip()) for r in bk)]
         check("No scaffold labels", not lab, "; ".join(lab[:4]) or "no outline labels on screen",
               "no kicker that names the outline ('The twist', 'The evidence', 'What happened', 'What to watch'): the reader feels the story, never its skeleton (SHAPES §1)")
+        def on_page(i):          # headline and dek too: a slide built from the slide grammar prints its line or its number there
+            return " ".join([*(str(slides[i - 1].get(k) or "").replace("*", "") for k in ("heading", "dek")), *lines_of(spec, i)])
         # 4 · open lines: every slide before the CTA slide ends on a line the next slide pays off
         ob = []
         for i in range(2, N_ - 2):
             ol = str(slides[i - 1].get("openLine") or "")
             if not ol:
                 ob.append(f"slide {i}: no openLine")
-            elif ol.replace("*", "") not in " ".join(lines_of(spec, i)):
+            elif ol.replace("*", "") not in on_page(i):
                 ob.append(f"slide {i}: openLine not on the slide")
             elif not slides[i].get("pays"):
                 ob.append(f"slide {i + 1}: no `pays` (how it answers slide {i}'s open line)")
@@ -2383,9 +2395,9 @@ def audit(slug, d, spec, slides, theme, meas):
         cb = []
         if not ins.get("line") or int(ins.get("slide") or 99) > 3:
             cb.append("insight {line, slide ≤ 3}: the non-obvious point leads, never sits at #2 of a list on slide 4")
-        if not dn.get("text") or not dn.get("cite") or not dn.get("slide") or str(dn.get("text", "")).replace("*", "") not in " ".join(lines_of(spec, int(dn["slide"]))):
+        if not dn.get("text") or not dn.get("cite") or not dn.get("slide") or str(dn.get("text", "")).replace("*", "") not in on_page(int(dn["slide"])):
             cb.append("dinnerNumber {text, slide, cite}: the one fact people repeat, on its slide")
-        if not rm.get("text") or "₹" not in str(rm.get("text")) or not rm.get("slide") or str(rm.get("text")).replace("*", "") not in " ".join(lines_of(spec, int(rm["slide"]))):
+        if not rm.get("text") or "₹" not in str(rm.get("text")) or not rm.get("slide") or str(rm.get("text")).replace("*", "") not in on_page(int(rm["slide"])):
             cb.append("rupeeMaths {text with ₹, slide}: the story turned into a reader's rupees, on its slide")
         check("Insight + money", not cb, "; ".join(cb) or f"insight on slide {ins.get('slide')} · dinner number on {dn.get('slide')} · ₹ maths on {rm.get('slide')}",
               "the insight leads (slide ≤ 3), one dinner-table number, one rupee-maths line (SHAPES §2)")

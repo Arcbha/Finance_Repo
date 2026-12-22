@@ -26,6 +26,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
+import edition_plan  # noqa: E402
+
 SHEETS = ("taste-sheet.jpg", "recent.jpg", "palette-seeds.jpg")
 HEX = re.compile(r"#[0-9A-Fa-f]{6}\b")
 COLOR_KEYS = ("theme", "signals", "seeds", "accent", "accent_text", "counter", "counter_text", "gain", "loss", "ground", "base",
@@ -69,7 +71,8 @@ def trial(slug):
         c = json.loads((ROOT / "studio/model-routing.json").read_text()).get("creative_director") or {}
     except (OSError, ValueError):
         return False
-    return slug in (c.get("trial_slugs") or [])
+    import edition_flow
+    return slug in (c.get("trial_slugs") or []) or edition_flow.on(slug)
 
 
 HANDOFF = """The creative director (Opus, one structured call{calls}) wrote this post's palette and cover plan:
@@ -185,6 +188,7 @@ def brief(slug):
         f"POST: {slug} · edition {m.group(1) if m else spec.get('kind', 'carousel')} · date {m.group(2) if m else spec.get('date', '')}",
         f"COVER LINE (the planner's): {cover.get('heading') or cover.get('title') or ''} — {cover.get('dek') or cover.get('sub') or ''}",
         "THE STORY, slide by slide:", *story,
+        *edition_plan.cover_brief(slug),
         *([f"LEADER FACE PLANNED: {json.dumps(leader, ensure_ascii=False)[:300]}"] if leader else []),
         *([need] if (need := leader_need(slug)) else []),
         "",
@@ -591,7 +595,7 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
             issues = issues if slim and reply else [str(exc)]     # an unreadable patch leaves the answer and its problems standing
             seen.append(issues)
             continue
-        fixed = normalize(got)
+        fixed = normalize(got) + edition_plan.cover_label(slug, got)
         if fixed and log_rows:
             log_rows[-1]["normalized"] = fixed
         found = problems(got, slug)

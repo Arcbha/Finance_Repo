@@ -1,4 +1,4 @@
-"""E-121: a live post on the controller — its first job record, the wait for the editor's cover pick, the tap, and Retry. No network."""
+"""E-124: a live post on the controller — its first job record, the wait for the editor's cover pick, the tap, and Retry. No network."""
 import json
 import os
 import shutil

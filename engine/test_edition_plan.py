@@ -1,0 +1,161 @@
+"""the plan a deep dive or post-market edition gets (engine/edition_plan.py): asked for, checked and saved. Offline."""
+import copy
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+import edition_flow as ef
+import edition_plan as ep
+import editorial_coordinator as ec
+
+REPO = Path(__file__).resolve().parents[1]
+DAY = "2026-12-21"
+MID, POST, PRE = f"midday-{DAY}", f"postmarket-{DAY}", f"premarket-{DAY}"
+FACTS = {
+    "F01": "Belrise Industries fell 6.2% to ₹142 on 21 December after a block deal of 2.1 crore shares",
+    "F02": "Belrise Industries sold 2.1 crore shares worth ₹298 crore in one block deal on 21 December",
+    "F03": "Belrise Industries earns 81% of its revenue from two-wheeler parts",
+    "F04": "Belrise Industries profit rose 18% to ₹112 crore in the September quarter",
+    "F05": "A ₹10,000 holding in Belrise Industries lost ₹620 on 21 December",
+    "F06": "Belrise Industries reports December quarter results on 5 February 2027",
+}
+
+
+def notes(facts):
+    rows = "".join(f"| {k} | {v} | Belrise Industries shareholders | S0{i} | — | OK |\n" for i, (k, v) in enumerate(facts.items(), 1))
+    return "# Notes\n| Key | Fact | Who | Source 1 | Source 2 | Status |\n|---|---|---|---|---|---|\n" + rows
+
+
+@pytest.fixture
+def root(tmp_path, monkeypatch):
+    monkeypatch.setattr(ef, "ROOT", tmp_path)
+    monkeypatch.setattr(ep, "ROOT", tmp_path)
+    ef.write(tmp_path / "studio/model-routing.json", {"controller": {"editions": list(ef.EDITIONS)}})
+    (tmp_path / "studio/shapes.json").write_text((REPO / "studio/shapes.json").read_text())
+    ef.write(ef.folder(MID) / "subject.json", {"slug": MID, "lens": "stock", "subject": "Belrise Industries", "angle": "Who sold.",
+                                               "ticker": "BELRISE", "note": "", "session": {"session": "2026-12-18", "market_open": True}})
+    (ef.folder(MID) / "notes.md").write_text(notes(FACTS))
+    return tmp_path
+
+
+def slide(n, comp, cite, heading, dek, kind, items=None, open_line="", pays="x"):
+    s = {"n": n, "component": comp, "cite": cite, "heading": heading, "dek": dek, "who": "Belrise Industries",
+         "block": "bullets" if items else "para", "kind": kind, "pays": pays,
+         "picture": {"subject": f"a motorcycle frame, view {n}", "kind": "product", "why": "Belrise Industries makes it"}}
+    s["items" if items else "copy"] = items or []
+    return {**s, "openLine": open_line} if open_line else s
+
+
+def deep_plan():
+    pic = {"subject": "a motorcycle chassis", "kind": "product", "why": "the product"}
+    return {"slides": [
+        {"n": 1, "component": "HOOK", "heading": "Belrise Industries fell 6.2% in a day", "dek": "One seller moved it.", "picture": pic},
+        slide(2, "LOCK-IN", "F01", "Belrise Industries fell 6.2% to ₹142", "2.1 crore shares changed hands. Who sold them?", "number",
+              open_line="Who sold them?"),
+        slide(3, "BODY 1", "F02", "One block deal, ₹298 crore", "A big Belrise Industries holder left in one trade. Did the business change?", "quote",
+              open_line="Did the business change?"),
+        slide(4, "REHOOK 1", "F03", "Two-wheeler parts bring 81% of revenue", "Bike sales decide Belrise Industries. Are profits slipping?",
+              "photo", open_line="Are profits slipping?"),
+        slide(5, "BODY 2", "F04", "Quarterly profit rose 18% to ₹112 crore", "Belrise Industries earned more while its price fell. What did owners lose?",
+              "chart", open_line="What did owners lose?"),
+        slide(6, "BODY 3", "F05", "A ₹10,000 holding lost ₹620", "That is one day in Belrise Industries.", "versus"),
+        slide(7, "CLOSING", "F06", "Results land on 5 February 2027", "Belrise Industries then shows if parts demand held up.", "sentence"),
+        {"n": 8, "component": "CTA"}],
+        "structure": {"HOOK": "Belrise Industries fell 6.2% in a day",
+                      "LOCK-IN": {"type": ec.LOCKIN[0], "text": "Belrise Industries fell 6.2% to ₹142"},
+                      "BODY 1": {"slides": [3], "insight": "The seller left, the business did not change"},
+                      "REHOOK 1": "Two-wheeler parts bring 81% of revenue",
+                      "BODY 2": {"slides": [5, 6], "insight": "Profit rose while the price fell"},
+                      "CLOSING": "Results land on 5 February 2027", "CTA": "Next: who buys a block"},
+        "picks": [{"key": k} for k in FACTS], "caption": "Belrise Industries fell 6.2% after a block deal.",
+        "follow": {"slide3": "Follow The Rupee Magazine for the seller's side", "last": "Next: who buys a block"},
+        "deep": {"lens": "stock", "shape": "case-file", "shapeWhy": "a seller to find", "companies": ["Belrise Industries Limited"],
+                 "effect": {"slide": 5, "text": "Quarterly profit rose 18% to ₹112 crore"},
+                 "insight": {"line": "The price fell on a seller, not on the business", "slide": 3},
+                 "dinnerNumber": {"text": "₹298 crore", "slide": 3}, "rupeeMaths": {"text": "A ₹10,000 holding lost ₹620", "slide": 6},
+                 "screenshot": {"slide": 6, "why": "the loss in one line"}}}
+
+
+def test_other_editions_and_the_switch_off_change_nothing(root):
+    assert ep.rules(PRE) == ep.format_note(PRE) == "" and ep.check(PRE, {}, ["a"]) == ["a"] and ep.cover_brief(PRE) == []
+    ef.write(root / "studio/model-routing.json", {})
+    spec = {"slides": [{}, {}]}
+    ep.apply(MID, deep_plan(), spec)
+    assert ep.rules(MID) == "" and ep.check(MID, {}, ["a"]) == ["a"] and spec == {"slides": [{}, {}]}
+
+
+def test_the_prompt_names_the_subject_the_day_and_the_free_shapes(root):
+    text = ep.rules(MID)
+    assert "ONE SUBJECT: Belrise Industries" in text and "still open" in text and "case-file" in text and "{" in text
+    assert not re.search(r"\{[a-z]+\}", text)
+
+
+def test_a_good_plan_passes_the_whole_validation(root):
+    assert ec.validate(deep_plan(), 8, notes(FACTS), MID) == []
+
+
+def test_taste_never_buys_a_call_but_rides_along(root):
+    p = deep_plan()
+    p["deep"]["shape"] = "nope"
+    del p["slides"][2]["openLine"]
+    assert ep.check(MID, p, []) == []
+    got = ep.check(MID, p, ["slide 4: who is missing"])
+    assert got[0] == "slide 4: who is missing" and len(got) == 3 and all(ec.SOFT.search(x) for x in got[1:])
+
+
+@pytest.mark.parametrize("change,say", [
+    (lambda p: p.pop("deep"), "deep-dive part is missing"),
+    (lambda p: p["deep"].update(companies=[]), "full listed name"),
+    (lambda p: p["deep"].update(lens="macro"), "lens must be stock"),
+    (lambda p: p["slides"][3].update(heading="Belrise earns 81% from bikes"), "slide 4: 'Belrise' alone"),
+    (lambda p: p.update(caption="Belrise fell."), "caption: 'Belrise' alone"),
+    (lambda p: p["slides"][5].update(heading="The twist"), "outline label")])
+def test_what_would_block_the_audit_is_sent_back(root, change, say):
+    p = deep_plan()
+    change(p)
+    assert say in " | ".join(ep.check(MID, p, []))
+
+
+def test_a_repair_can_replace_the_deep_part():
+    p = deep_plan()
+    assert ec.patch_plan(p, {"deep": {"lens": "macro"}})["deep"] == {"lens": "macro"}
+
+
+def test_the_shapes_of_the_last_deep_dives_rest(root):
+    for i, shape in enumerate(("case-file", "versus", "zoom", "panorama")):
+        ef.write(ef.folder(f"evening-2026-12-{20 - i}") / "carousel.json", {"shape": shape, "slides": [{"heading": "Three reasons to wait"}]})
+    assert ep.resting(MID) == {"case-file", "versus", "zoom"}
+    p = deep_plan()
+    p["slides"][5]["heading"] = "Two dates to watch"
+    pats = [r["pattern"] for r in ep.shapes()["headlineRest"]]
+    want = any(re.search(x, "Two dates to watch", re.I) and re.search(x, "Three reasons to wait", re.I) for x in pats)
+    assert ("counting headline" in " ".join(ep.check(MID, p, []))) == want
+
+
+def test_the_plan_lands_on_the_carousel_as_the_audit_reads_it(root, monkeypatch):
+    import gift_nifty
+    monkeypatch.setattr(ec, "ROOT", root)
+    monkeypatch.setattr(gift_nifty, "apply", lambda *a: None)
+    d = ef.folder(MID)
+    ec.merge(MID, deep_plan(), d)
+    spec = json.loads((d / "carousel.json").read_text())
+    assert (spec["edition"], spec["lens"], spec["shape"], spec["postDate"]) == ("stock", "stock", "case-file", DAY)
+    assert spec["dinnerNumber"]["cite"] == "F02" and spec["practical"]["effectSlide"] == 5
+    assert spec["slides"][1]["openLine"] == "Who sold them?" and spec["slides"][2]["pays"] == "x"
+    assert all(s["artFact"] for s in spec["slides"][1:-1])
+    assert ep.cover_brief(MID) and "NSE: BELRISE" in ep.cover_brief(MID)[0]
+    reply = {"cover_spec": {"options": [{"id": "a", "label": {"text": "BSE", "x": 5}}, {"id": "c"}]}}
+    assert len(ep.cover_label(MID, reply)) == 2 and ep.cover_label(MID, copy.deepcopy(reply)) == []
+    assert reply["cover_spec"]["options"][0]["label"]["text"] == "NSE: BELRISE"
+
+
+def test_post_market_slide_two_is_the_close(root):
+    ef.write(ef.folder(POST) / "session.json", {n: {"open": "25000.00", "value": "25100.00"} for n in ef.INDICES})
+    assert "cite F91" in ep.rules(POST) and "rows" in ep.format_note(POST)
+    p = {"slides": [{"n": 1}, {"n": 2, "cite": "F01", "heading": "x", "dek": "word " * 40}]}
+    got = ep.check(POST, p, [])
+    assert "cite F91" in got[0] and "at most" in got[1]
+    p["slides"][1].update(cite="F91", dek="Banks led the day")
+    assert ep.check(POST, p, []) == []

@@ -272,7 +272,7 @@ def ask(msg):
 def gift_words(slug, n, s):
     """words of the GIFT Nifty sentence save() adds to a pre-market post's slide 2 when its body is a paragraph. Test 13 of
     premarket-2026-12-22: the call filled slide 2 to its cap, the sentence went on top (54 of 50 words) and the copy check stopped
-    the post (E-121)"""
+    the post (E-124)"""
     if n != 2 or not str(slug or "").startswith("premarket-") or s.get("block") not in (None, "", "para"):
         return 0
     import gift_nifty
@@ -351,7 +351,7 @@ def merge(spec, nums, answer):
         s = sl[n - 1]
         fixed = s.get("block") if s.get("blockFixed") else None
         for k in FIELDS:
-            if k not in (s.get("lockedCopy") or {}) and k in a and a[k] not in (None, "", [], {}):
+            if k not in (s.get("lockedCopy") or {}) and k not in (s.get("lockedFields") or ()) and k in a and a[k] not in (None, "", [], {}):
                 s[k] = a[k]
         if fixed:
             s["block"] = fixed

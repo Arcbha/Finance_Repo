@@ -18,10 +18,11 @@ LOOKUPS = 10          # editor 2026-12-22: an agent going outside the articles g
 CANDIDATES = 8
 
 
-def run(slug: str, fresh: bool = False) -> str:
+def run(slug: str, fresh: bool = False, urls: list | None = None, brief: str = "", need: int = MIN_OK) -> str:
     """fresh: the controller's facts stage (engine/produce.py) — today's pack again, whatever notes.md holds (test 11 of
     premarket-2026-12-22: the stage ran fact_pack.draft without the article rule and never wrote notes.md, so the plan cited
-    yesterday's keys and the slide words the new ones)"""
+    yesterday's keys and the slide words the new ones). urls, brief, need: a deep dive brings its own sources, says what its one
+    subject is and how many facts it takes (engine/edition_flow.py); it may stand on one article"""
     import fact_pack
     import post_budget
     if not post_budget.phase_on("3_fact_pack", slug):
@@ -29,7 +30,8 @@ def run(slug: str, fresh: bool = False) -> str:
     d = ROOT / "studio/carousels" / slug
     if not fresh and (d / "notes.md").is_file() and (d / "notes.md").read_text().strip():
         return ""
-    urls = fact_pack.candidate_urls(slug, CANDIDATES)
+    more = {} if urls is None else {"brief": brief, "least": 1}
+    urls = fact_pack.candidate_urls(slug, CANDIDATES) if urls is None else urls
     if not urls:
         return "Fact pack: no candidate links for today; run one capped facts stage."
     if fresh:
@@ -38,10 +40,11 @@ def run(slug: str, fresh: bool = False) -> str:
         fact_pack.sources(slug, urls)
     article = post_budget.phase_on("article_figures", slug)
     try:
-        rows = fact_pack.draft(slug, single_source=article) if article else fact_pack.draft(slug)
+        rows = fact_pack.draft(slug, single_source=article, **more) if article else fact_pack.draft(slug, **more)
     except SystemExit as exc:                 # fewer than two sources fetched
         return f"Fact pack could not draft ({exc}); run one capped facts stage."
-    reserve, enough = post_budget.phase_on("12_reserve_stories", slug), None
+    # a deep dive brings its own sources and tells one story: counting different stories is for roundups only
+    reserve, enough = more == {} and post_budget.phase_on("12_reserve_stories", slug), None
     if reserve:
         import reserve_stories
         rows, count, enough = reserve_stories.fill(slug, rows, article)
@@ -50,7 +53,7 @@ def run(slug: str, fresh: bool = False) -> str:
     if reserve and not enough:
         return (f"Fact pack: only {count} different stories qualified, reserve articles included (studio/carousels/{slug}/facts.md); a "
                 "post needs more. Nothing further was called.")
-    if not reserve and len(ok) < MIN_OK:
+    if not reserve and len(ok) < need:
         return (f"Fact pack drafted {len(rows)} rows but only {len(ok)} are {rule} (studio/carousels/{slug}/facts.md). Run ONE "
                 f"facts stage of at most {LOOKUPS} calls that fills the gap from those articles and writes notes.md; then use the "
                 "article's figure or a reserve story, never a longer search.")

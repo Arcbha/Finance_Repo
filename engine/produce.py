@@ -193,7 +193,7 @@ STAGES = (
     # render passes when only the end stage's gates are open; the loop, the one Sonnet review (reader + freshness + desk + the
     # loop's motion review) and a last audit are stages of their own (tests 9-10: the planner's Flash workers spent ~80 calls on
     # them and could not see the pictures). The loop writes carousel.json (the clip on slide 1): unlisted, any later run saw a
-    # changed input and rendered, animated and reviewed the finished post again (E-121)
+    # changed input and rendered, animated and reviewed the finished post again (E-124)
     Stage("render", "none", ("carousel.json",), ("audit.txt",), ("python3", "engine/produce_end.py", "draft", "{slug}")),
     Stage("loop", "seedance", ("carousel.json",), ("../../posters/{slug}-cover/loop.mp4", "audit.txt", "carousel.json"),
           ("python3", "engine/produce_end.py", "loop", "{slug}"), paid=True),
@@ -218,7 +218,14 @@ def controller_on(slug):
         c = json.loads((ROOT / "studio/model-routing.json").read_text()).get("controller") or {}
     except (OSError, ValueError):
         return False
-    return bool(c.get("enabled")) or slug in (c.get("trial_slugs") or [])
+    import edition_flow
+    return bool(c.get("enabled")) or slug in (c.get("trial_slugs") or []) or edition_flow.on(slug)
+
+
+def stages_for(slug):
+    """the stages of this post's edition: STAGES for pre-market; engine/edition_flow.py swaps what the others need"""
+    import edition_flow
+    return edition_flow.stages(slug, STAGES)
 
 
 def words_first(slug):
@@ -232,7 +239,7 @@ def words_first(slug):
 # files a later step also rewrites without naming them as its output: the GIFT Nifty row and the cover's HOOK go into notes.md, the
 # type fitting of `options` and `art` into cover-spec.json. Their digest says nothing about the stage that read them, and a real
 # change (new facts, a new creative call) re-runs everything after it anyway. Rehearsal of premarket-2026-12-23: the morning's GIFT
-# reading had moved by the time the editor tapped a cover, so the tap bought the Opus cover call again (E-121).
+# reading had moved by the time the editor tapped a cover, so the tap bought the Opus cover call again (E-124).
 SHARED = ("notes.md", "cover-spec.json")
 
 
@@ -241,7 +248,7 @@ def same_inputs(slug, st, ins, outs, old, d):
     changed upstream in another run). Checked for inputs no later stage rewrites (facts.json, the candidates); a shared file such
     as carousel.json is every later stage's output, so its digest says nothing about this stage."""
     later, seen = set(), False
-    for x in STAGES:
+    for x in stages_for(slug):
         if seen:
             later |= {str((d / fill(o, slug)).resolve()) for o in x.outputs}
         seen = seen or x.name == st.name
@@ -302,7 +309,7 @@ def adopt(slug, d=None):
     (2026-12-22, test 3 of premarket-2026-12-22: the facts, Sol plan and Opus cover were saved; the slides were not)."""
     d = d or ROOT / "studio/carousels" / slug
     got = []
-    for st in STAGES:
+    for st in stages_for(slug):
         if st.name in ALWAYS:
             continue
         if st.name not in ADOPTABLE:
@@ -370,7 +377,7 @@ def new_pick(d):
 
 def ensure_job(slug):
     """the post's job record: a planner used to start it, so a brand-new post on the controller had none, and `jobs.py block`
-    (the cover pick) and `jobs.py done` both refused (E-121). The editor's pick reopens a job blocked on it."""
+    (the cover pick) and `jobs.py done` both refused (E-124). The editor's pick reopens a job blocked on it."""
     import subprocess
     import sys
     try:
@@ -419,7 +426,8 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=Non
     # a redo is done once per build request: when that run dies and is taken up again, the stages it redid stay done
     redo = tuple(x for x in redo if not redone(d, x))
     new_pick(d)
-    for i, st in enumerate(STAGES):
+    stages = stages_for(slug)
+    for i, st in enumerate(stages):
         if st.paid and not layout_ok:
             out.append(StepResult(st.name, "blocked", ["cover and slide layouts have not passed their placeholder checks"]))
             break
@@ -431,7 +439,7 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=Non
         # (2026-12-22: re-plan premarket-2026-12-22 with the new house checks, keep its Opus cover call)
         if st.name in redo:
             (d / f".produce-{st.name}.json").unlink(missing_ok=True)
-        later = () if always else [x.name for x in STAGES[i + 1:] if x.name not in keep]
+        later = () if always else [x.name for x in stages[i + 1:] if x.name not in keep]
         r = run_stage(slug, st, runner, d, reuse=(not upstream_ran or st.name in keep) and not always and st.name not in redo,
                       fresh=st.name in redo, on_dispatch=lambda: outdate(d, later, st.name))
         out.append(r)

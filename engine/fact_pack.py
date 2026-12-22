@@ -67,7 +67,9 @@ def norm_figs(text):
 
 def candidate_urls(slug, n):
     m = re.search(r"(\d{4}-\d{2}-\d{2})", slug)
-    f = ROOT / "news/morning" / (m.group(1) if m else "") / "candidates.json"
+    # the post-market's stories are the session's own list; the morning's list was read for every edition until 2026-12-23
+    name = "post-candidates.json" if slug.startswith("postmarket-") else "candidates.json"
+    f = ROOT / "news/morning" / (m.group(1) if m else "") / name
     if not f.is_file():
         return []
     urls = []
@@ -233,14 +235,14 @@ def table(rows, texts_reg):
     return "\n".join(lines) + "\n"
 
 
-def draft(slug, brief="", quotes=None, single_source=False):
+def draft(slug, brief="", quotes=None, single_source=False, least=2):
     if quotes is None:
         import second_source
         quotes = second_source.saved_quotes(slug)
     import flash_agent
     texts = independent_sources(source_texts(slug))
-    if len(texts) < 2:
-        sys.exit("fewer than two sources fetched — run `fact_pack.py sources` first")
+    if len(texts) < least:
+        sys.exit(f"fewer than {'two sources' if least == 2 else 'one source'} fetched — run `fact_pack.py sources` first")
     # the newest sources first: sources.json only grows, so a re-run took the first run's articles and dropped the stories
     # gathered since (test 11 run 3 of premarket-2026-12-22: 2 usable facts of 8)
     ids = sorted(sorted(texts, key=lambda k: int(re.sub(r"\D", "", k) or 0))[-MAX_SOURCES:])
