@@ -21,6 +21,10 @@ Rules while working:
       whole without --force and without the phase on for everyone. No post listed yet: nothing changes live.
 - [ ] S9a route a controller trial post to `produce.py run` in build-now instead of the planner session
       (Codex track, shared file engine/build_now.py: after CONTROLLER.md's offline bench, then one midday trial)
+- [x] S2-live article texts prefetched in the pre-market intake: premarket-2026-12-22 died at facts (Flash wrote its
+      own curl scrapers for ET/Mint, 60 calls, 913k tokens, no notes.md, no post). trial_start.prepare now fetches the
+      top 8 stories' texts in Python (9/9 in 1 s on 22 Dec's list) into the fact_pack layout, and the facts brief points
+      at the files: no fetching by the model; a second source is one `fact_pack.py sources --urls` command.
 - [ ] S4 creative_director + cover_build on for the whole pre-market edition (switch, not slug), once the
       22 Dec trial lands READY
 - [x] S5a end-stage gates pending, not ✗: "Cover moves" (still cover) and "Sameness review" (no review yet) print
@@ -29,7 +33,7 @@ Rules while working:
 - [x] S5b copy gates stop the full render: measured on the 7 posts from 18–21 Dec, preflight never flagged a copy
       gate the final audit passed (Edition copy 4 both/0 preflight-only, Follow on slide 3 2/0, Script rulebook 3/0),
       so carousel.py now refuses a full render past them as it does past a figure problem; "couldn't be checked"
-      never blocks; CAROUSEL_COPY_GATE=off renders anyway. Merged after premarket-2026-12-22 finished (not mid-trial).
+      never blocks; CAROUSEL_COPY_GATE=off renders anyway. Merged (PR #406) after premarket-2026-12-22 finished (not mid-trial).
 - [ ] S5c Type ladder (94), Spacing (67), Headline + dek (48): set by slide_build/grammar.css at build, not fixed after
 - [ ] S6 deterministic slides/render: slide_build output rendered without a Flash loop
 - [ ] S7 one combined review (cold_read.py) instead of desk-editor + cold-reader + freshness as separate agents

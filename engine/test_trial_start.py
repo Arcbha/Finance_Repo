@@ -140,3 +140,31 @@ def test_quota_handoff(tmp_path, trial, rc, marker, parked):
     assert result.returncode == (75 if parked else 0)
     assert reset.exists() == marker
     assert (tmp_path / "planner_parked").exists() == parked
+
+
+def test_prefetch_saves_texts_and_points_facts_at_them(monkeypatch, tmp_path):
+    """token plan S2: article texts fetched in Python before any model; the facts brief points at the files"""
+    import article
+    monkeypatch.setattr(morning, "ROOT", tmp_path)
+    pages = {"https://a.example/1": {"headline": "Nifty set for flat open", "paragraphs": ["GIFT Nifty 26,050."],
+                                      "domain": "a.example", "published": "2026-12-22", "words": 3}}
+
+    def read(url):
+        if url not in pages:
+            raise RuntimeError("403")
+        return pages[url], "urllib"
+    monkeypatch.setattr(article, "read", read)
+    data = {"candidates": [{"links": ["https://a.example/1", "https://b.example/2"]}]}
+    reg = trial_start.prefetch(SLUG, data)
+    assert [r["ok"] for r in reg] == [True, False]
+    assert (tmp_path / "studio/carousels" / SLUG / "sources/S01.md").read_text().startswith("# Nifty set for flat open")
+    assert len(trial_start.prefetch(SLUG, data)) == 2          # fetched once per edition, never again
+    note = trial_start.fetched_note(SLUG)
+    assert "S01" in note and "Do not curl" in note and "S02" not in note
+
+
+def test_prefetch_never_raises(monkeypatch, tmp_path):
+    monkeypatch.setattr(morning, "ROOT", tmp_path)
+    assert trial_start.prefetch(SLUG, {"candidates": ["news"]}) == []
+    assert trial_start.fetched_note(SLUG) == ""
+    assert not (tmp_path / "studio/carousels" / SLUG / "sources").exists()
