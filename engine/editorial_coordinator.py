@@ -83,6 +83,8 @@ Rules (the engine checks every one; a failure costs a repair call):
 - Headlines: who did what, a name or a number a reader can check; never a mood or metaphor alone. Plain words for jargon,
   explained by what it did in this story. "this/that/it" only after the thing is named on the same slide.
 - block "rows" 2-4 rows (name, value, note); "numbered"/"bullets" 3-5 items ≤14 words (closing slide: 2-4); "para" one copy line ≤18 words.
+- Every slide's words together (heading + dek + body) fit its cap: 50 on a BODY slide, 38 on any other. With 3-5 items, keep
+  each item short (≤ 7 words) and the dek one sentence.
 - Capitals only for real acronyms (NSE, RBI, FTSE…). No emoji, no exclamation marks.
 - Both follow lines are this post's own words (never "Follow X for such insights"); they name what the reader gets next.
 - Picks: the 4-5 notes keys a trader/investor needs today, balanced across the format; drop what is stale or single-source.
@@ -599,6 +601,16 @@ def validate(plan, n, notes, slug="", skeleton=None):
                 if len(ks) > 1:
                     out.append(f"roundup: slides {', '.join(map(str, ks))} tell the same story (source {', '.join(so)}) — one "
                                "story slide per story; cite a fact from another story")
+    try:                                             # the slide's word cap, counted as slide_build counts it (test 11 run 2:
+        import carousel as _c                        # 3 bullets + a long dek = 40 and 51 words; the words call could not
+        import slide_build as _sb                    # shorten them in 3 rounds and the controller stopped)
+        for x in slides[1:n - 1]:
+            y = {**x, "bullets": x.get("bullets") or x.get("items")} if x.get("block") == "bullets" else x
+            total, cap = _sb.visible_words(y), _c.slide_word_limit(y)
+            if total > cap:
+                out.append(f"slide {x['n']}: {total} words on the slide (≤ {cap}) — shorten the dek or the items")
+    except ImportError:
+        pass
     for x in slides[:n - 1]:                         # a dek that only says its headline again (test 10, slide 3: "Global gold
         hw = {w for w in re.findall(r"[a-z]{4,}", str(x.get("heading") or "").lower())}      # trades near recent lows")
         dw = set(re.findall(r"[a-z]{4,}", str(x.get("dek") or "").lower()))
