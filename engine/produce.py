@@ -187,6 +187,7 @@ STAGES = (
           ("python3", "engine/produce_end.py", "pick", "{slug}")),
     Stage("art", "seedream", ("carousel.json", ".cover-pick"), ("carousel.json",),
           ("sh", "-c", "python3 engine/cover_build.py finish {slug} \"$(cat studio/carousels/{slug}/.cover-pick)\""
+                       " && python3 engine/leaders.py record {slug}"
                        " && python3 engine/slide_build.py art {slug} && python3 engine/compose.py {slug}"), paid=True),
     # render passes when only the end stage's gates are open; the loop, the one Sonnet review (reader + freshness + desk + the
     # loop's motion review) and a last audit are stages of their own (tests 9-10: the planner's Flash workers spent ~80 calls on
