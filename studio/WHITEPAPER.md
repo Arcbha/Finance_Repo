@@ -1,5 +1,5 @@
 # The Rupee Magazine — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-12-18 20:35 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-12-22 07:54 UTC · never edited by hand._
 
 ## AI touchpoints and model routing
 This matrix describes the deployed RM Inbox and GitHub Studio workflow. Agent names are role IDs. Model names come from `studio/model-routing.json`.
@@ -252,7 +252,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Cover loops seamlessly |  |
 | Business face | the story names a famous business with public-facing leaders (studio/leaders.json): show a real leader's photo (cover or a slide, from the story's context, any web source, upscaled) — or `leaderFace.none` with a real rea… |
 
-### Audit gates — poster and cover (29)
+### Audit gates — poster and cover (31)
 | gate | wants |
 |---|---|
 | Size |  |
@@ -265,6 +265,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Credit | credits ["Photo: <source>"] in poster.json (any source — licences are held, P12); never in the post caption |
 | Size 4:5 | 1080×1350 portrait 4:5 — every poster, cover and slide the same size (editor 2026-11-27) |
 | One focal point | one data-hero at most |
+| Type ladder | only 28 / 44 / 96 px and ONE hero size ≥ 118 on the cover (the carousel audit fails slide 1 otherwise) |
 | Leading | line-height ≥ 0.9 × size on wrapped mixed-case lines (≥ 0.82 all caps, no descenders) |
 | Cover typography |  |
 | Cover readability |  |
@@ -280,6 +281,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Depth (not flat) | ≤ 55 % one flat colour and cinema ≥ 1.6 (the carousel gate on slide 1) — fix the still before `poster.py loop` |
 | Cover story | studio/COVER-PLAYBOOK.md §8: the cover's picture comes from the news that follows; references lend the treatment only |
 | Cover route | COVER-PLAYBOOK §8b: abstract (metaphor: a unique symbol, the bowing brass peacock) and direct (literal/mix: the story's own character or object, the jeweller holding both stacks) both belong — never three covers in a row… |
+| Spacing | the carousel's Spacing gate on slide 1: no overlaps, tag→heading 28, heading→body 32, hero→body 28, 72 px sides |
 | Editor art kept | COVER-PLAYBOOK §7g: keep (the picture + our words) or reimagine (same medium and language, a fresh angle) — never a photo redrawn flat |
 | No SVG illustration | pictures are pixels: the editor's art upscaled (engine/upscale.py), photos, archive prints, 3D (stage3d) or shaders — no figure, character, prop or scene drawn in SVG or 2D canvas (editor 2026-12-01, BAD-VISUAL-VOCABULAR… |
 | No box behind Swipe | never a plate/box/pill under 'Swipe →': keep the picture's bottom-right calm in the Seedream prompt and pick a legible approved ink (carousel.json slide 1 chromeColors.swipe, colorist token) — COVER-PLAYBOOK §11, E-092 |
