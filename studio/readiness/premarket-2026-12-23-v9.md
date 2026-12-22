@@ -1,0 +1,55 @@
+# Readiness · premarket-2026-12-23-v9 · 2026-12-23T02:45+05:30
+
+**partial optimisation trial** · model calls for this report: 0
+
+Deployed: `5f4141d5` build-now: running build-20261223-022928-premarket-2026-12-23-v9 (2026-12-23T02:44:01+05:30)
+
+## Deployed pieces
+- ✓ PR 4 · execution limits (Sol/Sonnet/Opus)
+- ✓ PR 5 · production quality gates
+- ✓ P0-B · explicit desk verdict
+- ✓ P0-B · provider readiness (no migration)
+- ✓ P0-B · market-data gate
+- ✓ P0-C · DeepSeek containment
+
+## Switches for this slug
+- structured plan (Sol, editorial_coordinator): on
+- one creative call (Opus, creative_director): on
+- combined review (Sonnet, cold_read): on
+- provider hold (no migration): on
+- DeepSeek containment: on
+- 2_slide_build · slide copy through the structured path: off
+- 3_fact_pack · batched facts: off
+- 4_cover_build · cover layout in Python: off
+
+## Routing
+- mode planner · workers deepseek · planner order sol → claude-sonnet
+- permitted fallbacks: plan: sol → claude-sonnet
+- provider missing → waiting-provider (no Sol/Claude coordinator)
+
+## Providers
+- DeepSeek: key on · balance 1.74 USD · DeepSeek balance low: $1.74 left (top up below $5.00 so no build runs out mid-way)
+- Claude tokens: CLAUDE_TOKEN_B
+- Codex: {"login": true}
+
+## Market data
+- session 2026-12-22 · mode observe · in: Nifty 50 25465.20 (-0.38%), Sensex 82756.25 (-0.63%)
+
+## Limits
+- plan: ['sol', 'claude-sonnet'] ≤ 3 calls, ≤ 1 turns
+- creative: ['claude-opus'] ≤ 2 calls, ≤ 6 turns
+- review: ['claude-sonnet'] ≤ 1 calls, ≤ 16 turns
+- DeepSeek on this post: kind limits enforced, ≤ 5 repairs per edition, ≤ 2 attempts per slide, identical repairs refused
+
+## Legacy paths still enabled
+- Flash agent loop for slide copy through the structured path (2_slide_build off)
+- Flash agent loop for batched facts (3_fact_pack off)
+- Flash agent loop for cover layout in Python (4_cover_build off)
+
+## Not active (why this is partial)
+- 2_slide_build · slide copy through the structured path
+- 3_fact_pack · batched facts
+- 4_cover_build · cover layout in Python
+
+## Warnings
+- DeepSeek: DeepSeek balance low: $1.74 left (top up below $5.00 so no build runs out mid-way)
