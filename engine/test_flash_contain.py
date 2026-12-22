@@ -1,5 +1,8 @@
 """P0-C: trial posts — capped repairs per edition, two attempts per slide, no identical repair, enforced kind limits."""
 import flash_contain as fc
+import json as _json
+from pathlib import Path as _Path
+TRIAL = _json.loads((_Path(__file__).resolve().parent.parent / "studio/model-routing.json").read_text())["provider_readiness"]["hold_slugs"][0]
 
 CFG = {"repairs_per_edition": 5, "attempts_per_slide": 2}
 
@@ -33,7 +36,7 @@ def test_slide_parse():
 
 
 def test_only_trial_posts(monkeypatch):
-    assert fc.applies("premarket-2026-12-22")
+    assert fc.applies(TRIAL)
     assert not fc.applies("midday-2026-12-22")
 
 

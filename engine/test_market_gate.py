@@ -58,11 +58,44 @@ def test_fetch_errors_are_a_miss_not_a_crash():
     assert not r["ok"] and "refused" in r["error"]
 
 
-def test_fetch_errors_name_their_cause(monkeypatch):
-    import second_source
+def chart(rows, meta_extra=None, sym="^NSEI"):
+    import json as j
+    ts = [int(datetime.combine(date.fromisoformat(d), time(9, 15), IST).timestamp()) for d, _ in rows]
+    return j.dumps({"chart": {"result": [{"meta": {"symbol": sym, **(meta_extra or {})}, "timestamp": ts,
+                                          "indicators": {"quote": [{"close": [c for _, c in rows]}]}}]}})
 
-    def closes(name, symbol, day, fetch=None):
+
+def test_read_close_daily_row():
+    q = mg.read_close("Nifty 50", date(2026, 12, 21), fetch=lambda u: chart([("2026-12-18", 100.0), ("2026-12-21", 101.0)]))
+    assert q["close"] == "101.00" and q["change"] == "+1.00%" and q["how"] == "daily row"
+
+
+def test_read_close_null_row_uses_meta_only_after_the_close():
+    t = int(datetime.combine(date(2026, 12, 21), time(15, 31), IST).timestamp())
+    rows = [("2026-12-18", 100.0), ("2026-12-21", None)]
+    q = mg.read_close("Nifty 50", date(2026, 12, 21),
+                      fetch=lambda u: chart(rows, {"regularMarketTime": t, "regularMarketPrice": 102.0}))
+    assert q["close"] == "102.00" and "meta" in q["how"]
+    early = int(datetime.combine(date(2026, 12, 21), time(11, 0), IST).timestamp())
+    try:
+        mg.read_close("Nifty 50", date(2026, 12, 21), fetch=lambda u: chart(rows, {"regularMarketTime": early,
+                                                                                   "regularMarketPrice": 99.0}))
+        assert False
+    except ValueError as exc:
+        assert "21 Dec=null" in str(exc)
+
+
+def test_read_close_names_a_wrong_symbol():
+    try:
+        mg.read_close("Nifty 50", date(2026, 12, 21), fetch=lambda u: chart([("2026-12-21", 1.0)], sym="NSEI"))
+        assert False
+    except ValueError as exc:
+        assert "not ^NSEI" in str(exc)
+
+
+def test_fetch_errors_name_their_cause(monkeypatch):
+    def boom(name, day, fetch=None):
         raise OSError("HTTP Error 429: Too Many Requests")
-    monkeypatch.setattr(second_source, "closes", closes)
+    monkeypatch.setattr(mg, "read_close", boom)
     r = mg.check("premarket", at("2026-12-22", 6, 45), hol=set())
     assert not r["ok"] and "429" in r["error"]
