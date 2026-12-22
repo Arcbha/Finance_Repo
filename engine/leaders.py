@@ -255,7 +255,10 @@ def record(slug, fetch=wiki_photo):
             continue
         import subprocess
         import urllib.request
-        rel = f"assets/leader-{re.sub(r'[^a-z0-9]+', '-', bare(person).lower()).strip('-')}{Path(img).suffix.lower() or '.jpg'}"
+        import urllib.parse                          # the suffix of the URL's path, never its query (test 18: ".org&utm_…")
+        ext = Path(urllib.parse.urlparse(img).path).suffix.lower()
+        ext = ext if ext in (".jpg", ".jpeg", ".png", ".webp") else ".jpg"
+        rel = f"assets/leader-{re.sub(r'[^a-z0-9]+', '-', bare(person).lower()).strip('-')}{ext}"
         (d / "assets").mkdir(exist_ok=True)
         try:
             (d / rel).write_bytes(urllib.request.urlopen(urllib.request.Request(img, headers=UA), timeout=30).read())
