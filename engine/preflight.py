@@ -103,9 +103,8 @@ def _decap(text, extra):
 def notes_acronyms(notes):
     """the acronyms this post's own facts spell out ("Advanced Micro Devices (AMD)"), beside the house list — in brackets, so a
     shouted headline word never becomes one (rehearsal 2026-12-23: slide 2 printed "Amd shares sink 8%")"""
-    import carousel
     rows = [ln for ln in notes.splitlines() if re.match(r"\s*\|?\s*[FS]\d+\b", ln)]
-    return sorted({w for ln in rows for w in re.findall(r"\(([A-Z]{3,6})\)", ln)} - carousel.ACRONYMS)
+    return sorted({w for ln in rows for w in re.findall(r"\(([A-Z]{3,6})\)", ln)})
 
 
 def turn_line(spec, name):
@@ -133,9 +132,10 @@ def fix(slug):
     spec = json.loads(cj.read_text())
     done = []
     own = notes_acronyms((d / "notes.md").read_text()) if (d / "notes.md").is_file() else []
-    if set(own) - set(spec.get("acronyms") or ()):
-        spec["acronyms"] = sorted({*(spec.get("acronyms") or ()), *own})
-        done.append("acronyms from the facts: " + ", ".join(own))
+    import carousel
+    if new := sorted(set(own) - set(spec.get("acronyms") or ()) - carousel.ACRONYMS):
+        spec["acronyms"] = sorted({*(spec.get("acronyms") or ()), *new})
+        done.append("acronyms from the facts: " + ", ".join(new))
     extra = spec.get("acronyms", ())
 
     def recap(text, extra):

@@ -113,3 +113,16 @@ def test_repaired_words_are_set_on_the_slides_again(tmp_path, monkeypatch):
     assert produce_end.words_on_slides(SLUG) == [] and "compose.py" in ran[0][1]
     s2 = json.loads((d / "carousel.json").read_text())["slides"][1]
     assert "+0.33%" in s2["fact"] and "+0.28%" not in s2["fact"] and "+0.33%" in s2["copy"][-1]
+
+
+def test_a_house_acronym_goes_back_to_capitals_on_the_slide(tmp_path, monkeypatch):
+    """AMD joined the house list, and the repair then skipped it: the slide still printed "Amd shares sink 8%" """
+    for m in (preflight, cover_build):
+        monkeypatch.setattr(m, "ROOT", tmp_path)
+    d = tmp_path / "studio/carousels" / SLUG
+    d.mkdir(parents=True)
+    (d / "notes.md").write_text("| F06 | Advanced Micro Devices (AMD) shares fell 8%. | x | S1 | — | OK |\n")
+    (d / "carousel.json").write_text(json.dumps({"slides": [{"type": "cover"}, {"type": "clip", "heading": "Amd shares sink 8%"}]}))
+    preflight.fix(SLUG)
+    spec = json.loads((d / "carousel.json").read_text())
+    assert spec["slides"][1]["heading"] == "AMD shares sink 8%" and "acronyms" not in spec

@@ -104,7 +104,7 @@ def test_a_picture_out_of_reach_is_told_apart_from_a_refused_one(monkeypatch, tm
     for text, missed in (("Seedream returned HTTP 503.", 1), ("Seedream returned HTTP 400.", 0)):
         monkeypatch.setattr(slide_build.subprocess, "run", lambda *a, **k: SimpleNamespace(returncode=1, stdout="", stderr=text))
         slide_build.art(SLUG)
-        assert len(slide_build.art.missed) == missed
+        assert (len(slide_build.art.missed), len(slide_build.art.refused)) == (missed, 1 - missed)   # a refusal fails the stage
 
 
 @pytest.mark.parametrize("line,parked", [("creative   waiting  RuntimeError: limit", True), ("creative   failed   no", False)])

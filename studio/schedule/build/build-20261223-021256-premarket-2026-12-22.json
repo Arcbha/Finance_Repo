@@ -3,12 +3,167 @@
   "kind": "revise",
   "note": "Cover option c",
   "added": "2026-12-23T02:12:56+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "chat",
   "controller_test": true,
   "controller_redo": "art,render,loop,review,certify,done",
   "why": "TEST BUILD 18 (Archit 2026-12-22, not for publishing): test 17's post; redo from art (pictures reused) with the leader photo search and the review-pending sameness echo. Controller only, no planner.",
   "started": "2026-12-23T02:20:50+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "d twice (slides [4, 6]): remove it here and say something new from the slide's facts [repair refused: changed the number of entries] animation: slide 1: cover loop: fail: the chip pile shifts down the ramp, but chips smear into a dark, half-transparent patch over the shutter, leaving ghosted half-objects instead of clean slides and knocks against its foot. [no new clip: other findings are open] DeepSeek balance low: $1.74 left (top up below $5.00 so no build runs out mid-way)",
+  "finished": "2026-12-23T02:27:45+05:30",
+  "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 1.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.6
+      }
+    },
+    "tokens": {
+      "input": 6,
+      "output": 5292,
+      "cache_read": 16787,
+      "cache_write": 26781,
+      "total": 48866
+    },
+    "minutes": 0.6,
+    "failovers": 0,
+    "finished": "2026-12-22T20:55:57+00:00",
+    "kind": "revise",
+    "total_pct": 27.0,
+    "runs": 10
+  },
+  "cost_note": [
+    "Whole post, every run so far: 39 worker stages · 502 Flash calls in them · $0.25 (yardstick $0.20 a post)",
+    "This run: 1 DeepSeek request(s) · 2,905 tokens · about $0.001",
+    "Whole post, every run so far — premarket-2026-12-22: DeepSeek $0.121 of $0.20 · tier watch"
+  ],
+  "scorecard": {
+    "slug": "premarket-2026-12-22",
+    "run": "build-20261223-021256-premarket-2026-12-22",
+    "steps": 9,
+    "first_pass": 6,
+    "first_steps": 8,
+    "retries": 1,
+    "fallbacks": 0,
+    "flags": [],
+    "providers": {
+      "claude": {
+        "calls": 1,
+        "tokens": 48866,
+        "pct": 1.0,
+        "usd": 0.0,
+        "unread": 0
+      },
+      "deepseek": {
+        "calls": 1,
+        "tokens": 2905,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 0
+      },
+      "seedance": {
+        "calls": 1,
+        "tokens": 88270,
+        "pct": 0.0,
+        "usd": 0.0883,
+        "unread": 0
+      }
+    },
+    "call_seconds": 0,
+    "audit": "FAIL",
+    "cold_read": 3,
+    "desk": "FIX",
+    "usd": 0.088,
+    "consumption": {
+      "measured": {
+        "deepseek tokens": 2905,
+        "claude tokens": 48866,
+        "claude session %": 1.0,
+        "seedance tokens": 88270
+      },
+      "estimated": {
+        "seedance USD": 0.0883
+      },
+      "unavailable": [
+        "codex session % (1 reading(s))"
+      ]
+    },
+    "requests": "deepseek 1 metered, 0 in stage records ✗ · seedance 1 metered, 0 in stage records ✗ · sonnet 1 = 1"
+  },
+  "post_total": {
+    "runs": 21,
+    "test_runs": 18,
+    "finished": false,
+    "phases": {
+      "first-build": 3,
+      "cover-selection": 18
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "deepseek": {
+        "requests": 607,
+        "tokens": 8171924,
+        "usd": 0.12
+      },
+      "codex": {
+        "calls": 1,
+        "turns": 1,
+        "tokens": 16877,
+        "not_read": 21
+      },
+      "sonnet": {
+        "calls": 5,
+        "requests": 2,
+        "turns": 6,
+        "tokens": 101368,
+        "session_pct": 3.0
+      },
+      "claude": {
+        "calls": 17,
+        "requests": 3,
+        "turns": 51,
+        "tokens": 488315,
+        "session_pct": 27.0
+      },
+      "opus": {
+        "calls": 12,
+        "requests": 1,
+        "turns": 45,
+        "tokens": 386947,
+        "session_pct": 24.0
+      },
+      "sol": {
+        "calls": 1,
+        "turns": 1,
+        "tokens": 16877
+      },
+      "seedream": {
+        "calls": 18,
+        "tokens": 144000,
+        "usd": 0.34
+      },
+      "seedance": {
+        "calls": 2,
+        "tokens": 176540,
+        "usd": 0.1766
+      }
+    },
+    "over_target": [
+      "DeepSeek requests",
+      "DeepSeek tokens",
+      "Sol calls",
+      "Opus calls",
+      "Claude session %",
+      "tool calls by DeepSeek agents"
+    ]
+  }
 }

@@ -126,7 +126,9 @@
     "red vertical speed streaks down the frame",
     "chalk doodle runner leaping off three real green ridges with neon lime marker trail zigzag",
     "unbranded memory stick and unbranded running shoe on a flat trail rock with doodle droop lines",
-    "real wooden trail signpost on a ridge with blank boards and lime trail"
+    "real wooden trail signpost on a ridge with blank boards and lime trail",
+    "headline and body over a photo band at the foot (slides 2, 6 and 7)",
+    "photo band across the upper half with headline and body below (slides 3 and 5)"
    ],
    "concepts": [
     "frame",
@@ -157,7 +159,8 @@
     "gold bar on a ledger at the foot (slide 5)",
     "gold bar on a ledger at the foot",
     "gold bar on ledger",
-    "real rupee coin on a gravel mountain path with chalk roll line"
+    "real rupee coin on a gravel mountain path with chalk roll line",
+    "round logo medallion under the body on slide 4"
    ],
    "concepts": [
     "coin",
@@ -175,7 +178,8 @@
     "sunburst rays behind headline",
     "red circular postmark ring over a stamp",
     "red circular postmark ring over a stamp on slides 2, 3 and 6",
-    "red circular postmark over a stamp"
+    "red circular postmark over a stamp",
+    "storage tanks silhouetted against a sunset sky"
    ],
    "concepts": [
     "disc",
@@ -3323,7 +3327,8 @@
     "looping cover video",
     "box rocking side to side in a loop (video cover)",
     "looping video cover rocking a photograph",
-    "looping cover video over a photograph"
+    "looping cover video over a photograph",
+    "looping video cover of a miniature clay-model street scene"
    ],
    "concepts": [
     "cover",
@@ -3923,7 +3928,9 @@
   },
   "E512": {
    "name": "dark night harbour with distant lit windows and a lone boom (slide 5)",
-   "aliases": [],
+   "aliases": [
+    "long smelter shed with lit windows at night"
+   ],
    "concepts": [
     "boom",
     "dark",
@@ -4542,7 +4549,9 @@
   },
   "E573": {
    "name": "kicker line above a two-line headline in the upper left",
-   "aliases": [],
+   "aliases": [
+    "kicker line above a three-line headline in the upper left"
+   ],
    "concepts": [
     "above",
     "headline",
@@ -6114,7 +6123,9 @@
   },
   "E756": {
    "name": "bullet list with rules",
-   "aliases": [],
+   "aliases": [
+    "hairline rules over a three-row bulleted list"
+   ],
    "concepts": [
     "bullet",
     "list",
@@ -8693,6 +8704,94 @@
     "photo",
     "skyline"
    ]
+  },
+  "E982": {
+   "name": "shuttered miniature shopfront in the middle of the cover",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "middle",
+    "miniature",
+    "shopfront",
+    "shutter"
+   ]
+  },
+  "E983": {
+   "name": "clay shopkeeper figure holding a key at the left of the shutter",
+   "aliases": [],
+   "concepts": [
+    "clay",
+    "figure",
+    "hold",
+    "key",
+    "shopkeeper",
+    "shutter"
+   ]
+  },
+  "E984": {
+   "name": "wedge ramp spilling a pile of microchips from the right edge",
+   "aliases": [],
+   "concepts": [
+    "edge",
+    "microchip",
+    "pile",
+    "ramp",
+    "spill",
+    "wedge"
+   ]
+  },
+  "E985": {
+   "name": "single microchip close-up on a dark surface",
+   "aliases": [],
+   "concepts": [
+    "close-up",
+    "dark",
+    "microchip",
+    "single",
+    "surface"
+   ]
+  },
+  "E986": {
+   "name": "chip clean-room aisle with two suited workers",
+   "aliases": [],
+   "concepts": [
+    "aisle",
+    "chip",
+    "clean-room",
+    "suit",
+    "worker"
+   ]
+  },
+  "E987": {
+   "name": "small follow line under the body on slide 3",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "follow",
+    "line"
+   ]
+  },
+  "E988": {
+   "name": "centred text stack over a bare lower half (slide 4)",
+   "aliases": [],
+   "concepts": [
+    "bare",
+    "centr",
+    "stack",
+    "text"
+   ]
+  },
+  "E989": {
+   "name": "container stacks and cranes framed by a dark doorway",
+   "aliases": [],
+   "concepts": [
+    "container",
+    "cran",
+    "dark",
+    "doorway",
+    "frame",
+    "stack"
+   ]
   }
  },
  "posts": {
@@ -10097,14 +10196,6 @@
     "headline over broad factory photograph",
     "macro aircraft seam with rivets",
     "split height proof bars above full width workshop photo"
-   ]
-  },
-  "premarket-2026-12-22": {
-   "elements": [
-    "E981"
-   ],
-   "phrases": [
-    "early-morning financial district skyline photo across the cover"
    ]
   }
  }

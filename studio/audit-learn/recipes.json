@@ -3337,17 +3337,6 @@
   {
    "post": "midday-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-17T18:15:36Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-17",
-   "kind": "carousel",
    "at": "2026-12-17T18:24:11Z",
    "changed": 0,
    "changes": [
@@ -3490,6 +3479,54 @@
      "path": "slides[7].cta",
      "from": "Follow The Rupee Magazine for the next chapter in Indian aerospace.",
      "to": "Follow The Rupee Magazine for updates on the Belrise acquisition."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T20:53:16Z",
+   "changed": 8,
+   "changes": [
+    {
+     "path": "leaderFace.person",
+     "from": null,
+     "to": "Anil Agarwal"
+    },
+    {
+     "path": "leaderFace.photo",
+     "from": null,
+     "to": "assets/leader-anil-agarwal.org&utm_campaign=api&utm_content=original"
+    },
+    {
+     "path": "leaderFace.slide",
+     "from": null,
+     "to": "4"
+    },
+    {
+     "path": "leaderFace.source",
+     "from": null,
+     "to": "https://en.wikipedia.org/wiki/Anil_Agarwal_(industrialist)"
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": "GIFT Nifty was at 25,556.00, +0.27% vs previous close of 25,488.00.",
+     "to": "GIFT Nifty was at 25,547.00, +0.23% vs previous close of 25,488.00."
+    },
+    {
+     "path": "slides[1].fact",
+     "from": "F06 | Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the",
+     "to": "F06 | Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the"
+    },
+    {
+     "path": "slides[1].marketMoves.GIFT Nifty.value",
+     "from": "25556.00",
+     "to": "25547.00"
+    },
+    {
+     "path": "slides[3].seedreamAssets[0]",
+     "from": "studio/carousels/premarket-2026-12-22/assets/seedream/premarket-2026-12-22-s4-be",
+     "to": "studio/carousels/premarket-2026-12-22/assets/leader-anil-agarwal.org&utm_campaig"
     }
    ]
   }
@@ -7587,6 +7624,54 @@
      "path": "slides[5].medium",
      "from": "collage",
      "to": "editor-art"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T20:53:16Z",
+   "changed": 8,
+   "changes": [
+    {
+     "path": "leaderFace.person",
+     "from": null,
+     "to": "Anil Agarwal"
+    },
+    {
+     "path": "leaderFace.photo",
+     "from": null,
+     "to": "assets/leader-anil-agarwal.org&utm_campaign=api&utm_content=original"
+    },
+    {
+     "path": "leaderFace.slide",
+     "from": null,
+     "to": "4"
+    },
+    {
+     "path": "leaderFace.source",
+     "from": null,
+     "to": "https://en.wikipedia.org/wiki/Anil_Agarwal_(industrialist)"
+    },
+    {
+     "path": "slides[1].copy[2]",
+     "from": "GIFT Nifty was at 25,556.00, +0.27% vs previous close of 25,488.00.",
+     "to": "GIFT Nifty was at 25,547.00, +0.23% vs previous close of 25,488.00."
+    },
+    {
+     "path": "slides[1].fact",
+     "from": "F06 | Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the",
+     "to": "F06 | Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the"
+    },
+    {
+     "path": "slides[1].marketMoves.GIFT Nifty.value",
+     "from": "25556.00",
+     "to": "25547.00"
+    },
+    {
+     "path": "slides[3].seedreamAssets[0]",
+     "from": "studio/carousels/premarket-2026-12-22/assets/seedream/premarket-2026-12-22-s4-be",
+     "to": "studio/carousels/premarket-2026-12-22/assets/leader-anil-agarwal.org&utm_campaig"
     }
    ]
   }

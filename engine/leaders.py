@@ -255,7 +255,10 @@ def record(slug, fetch=wiki_photo):
             continue
         import subprocess
         import urllib.request
-        rel = f"assets/leader-{re.sub(r'[^a-z0-9]+', '-', bare(person).lower()).strip('-')}{Path(img).suffix.lower() or '.jpg'}"
+        import urllib.parse                          # the suffix of the URL's path, never its query (test 18: ".org&utm_…")
+        ext = Path(urllib.parse.urlparse(img).path).suffix.lower()
+        ext = ext if ext in (".jpg", ".jpeg", ".png", ".webp") else ".jpg"
+        rel = f"assets/leader-{re.sub(r'[^a-z0-9]+', '-', bare(person).lower()).strip('-')}{ext}"
         (d / "assets").mkdir(exist_ok=True)
         try:
             (d / rel).write_bytes(urllib.request.urlopen(urllib.request.Request(img, headers=UA), timeout=30).read())
@@ -282,6 +285,12 @@ def record(slug, fetch=wiki_photo):
 def main(argv):
     if len(argv) == 3 and argv[1] == "record":
         print(record(argv[2]))
+        d = post_dir(argv[2])
+        if d and applies(argv[2]):
+            _, ok, seen = check(d)
+            if not ok:                                   # the art stage buys the slide pictures next; the render would refuse the post
+                print(f"✗ Business face: {seen}")
+                return 1
         return 0
     if len(argv) != 3 or argv[1] not in ("need", "strategy", "check"):
         sys.exit(__doc__)

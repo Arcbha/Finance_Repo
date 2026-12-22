@@ -1328,7 +1328,8 @@ first); slide 1 without `poster`; slide 3 without slot, `textOn`, `coverEcho`, `
 a cover figure ("8%") missing from slide 1's fact, and cited to "8 crore shares"; a three-sentence dek; a fully emphasised cover line
 read as overlapping the next; the plan's rehook gone once the slide words were rewritten; "AMD" printed "Amd"; slide colours of the
 last palette kept after a new creative call; an art stage that passed with a picture missing; and `jobs.py done` asking for a
-slide-review.json that nothing wrote.
+slide-review.json that nothing wrote. Refused slide
+pictures passed too: the art stage said done, and the render's gates passed eight slides with no picture on them.
 **Cause.** Fields the old planner agent wrote by hand had no stage of their own, and the test post still carried its old ones, so the
 tests never showed it. Checks ran at the render that needed no picture.
 **Rule.** Before a paid test or a controller change goes live, `python3 engine/rehearse.py <slug>` and `… --fresh` reach `done`. What a
@@ -1364,7 +1365,7 @@ asked only for "this post's own line" and `validate` checked only that one exist
 **Also.** The gate's "tied to this post" test read a slide's heading and dek only when it had no body copy; it now reads all three.
 **Check.** `test_editorial_coordinator.py::test_validate_names_shape_problems`.
 
-## E-129 · 2026-12-23 · Enlarging one bought cover picture took 12 of the art stage's 14 minutes
+## E-130 · 2026-12-23 · Enlarging one bought cover picture took 12 of the art stage's 14 minutes
 Symptom: test 16's art stage ran 14 minutes; its cover step was silent for 12 min 20 s, and test 17, which reused the enlarged copy,
 did the same step in 18 s. Cause: Real-ESRGAN on a runner with no GPU makes a ×4 copy of a 1280×1600 picture (208 tiles) that is then
 shrunk to ×1.69. Buying the slide pictures alongside would save 99 s at most. Rule: switch `14_fast_cover_upscale` (test slug only until

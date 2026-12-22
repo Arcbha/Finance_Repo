@@ -434,14 +434,14 @@ def art(slug, nums=None):
     spec = load(slug)
     import compose
     N = len(spec["slides"])
-    made, missed, bought = 0, [], []
+    made, missed, refused, bought = 0, [], [], []
     pack, allowed = facts(slug), layouts()
     for n, s in enumerate(spec["slides"], 1):
         if (nums and n not in nums) or not compose.composable(s, n, N) or s.get("seedreamAssets") or not s.get("art"):
             continue
         bad = problems(n, s, spec["slides"][n - 2] if n > 1 else None, spec["slides"][n] if n < N else None, pack, allowed)
         if bad:                                     # never pay for a picture of words that still fail (2026-12-18 review)
-            print(f"slide {n}: no picture while its words fail — {bad[0]}")
+            refused.append(f"slide {n}: no picture while its words fail — {bad[0]}")
             continue
         trial = post_budget.phase_on("6_image_trial")
         if trial:
@@ -463,8 +463,7 @@ def art(slug, nums=None):
             why = f"slide {n}: Seedream failed: {(r.stderr or r.stdout).strip()[-200:]}"
             print(why)
             import provider_ready
-            if provider_ready.outage(why):
-                missed.append(why)
+            (missed if provider_ready.outage(why) else refused).append(why)
             continue
         result = json.loads(r.stdout.strip().splitlines()[-1])
         path = result.get("path")
@@ -480,11 +479,12 @@ def art(slug, nums=None):
     if bought:                                       # test 16: 6 slide pictures billed, none in the step rows
         import step_result as sr
         try:
-            sr.record(slug, sr.StepResult("slide-art", "failed" if missed else "done", calls=bought, problems=list(missed)))
+            sr.record(slug, sr.StepResult("slide-art", "failed" if missed or refused else "done", calls=bought, problems=[*refused, *missed]))
         except (OSError, ValueError) as exc:
             print(f"(step row not written: {exc})", file=sys.stderr)
-    print("\n".join([f"{made} picture(s) made", *missed]))
+    print("\n".join([f"{made} picture(s) made", *refused, *missed]))
     art.missed = missed                            # an outage, not a refusal: the art stage waits and buys only these
+    art.refused = refused                          # the render's gates pass a slide without its picture: this stage must not
     return made
 
 
@@ -543,7 +543,7 @@ def main():
         sys.exit(plan(a.slug, nums, a.overwrite))
     if a.cmd == "art":
         art(a.slug, nums)
-        sys.exit(3 if art.missed else 0)
+        sys.exit(3 if art.missed else 4 if art.refused else 0)
     else:
         sys.exit(run(a.slug))
 

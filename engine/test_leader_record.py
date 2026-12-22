@@ -74,3 +74,13 @@ def test_missing_leader_buys_no_cover_picture(tmp_path, monkeypatch):
     monkeypatch.setattr(cover_build, "ROOT", tmp_path)
     got = cover_build.before_purchase("premarket-2099-01-02", tmp_path / "studio/posters/premarket-2099-01-02-cover")
     assert any("must name the leader" in x for x in got) and any("poster.json" in x for x in got)
+
+
+def test_no_photo_stops_the_art_stage_before_the_slide_pictures(tmp_path, monkeypatch, capsys):
+    """test 17 (2026-12-22): no photo was found, the stage said done, and the render refused the post"""
+    monkeypatch.setattr(leaders, "post_dir", lambda slug: tmp_path)
+    monkeypatch.setattr(leaders, "record", lambda slug: "no photo found")
+    monkeypatch.setattr(leaders, "check", lambda d: (True, False, "Vedanta: leaderFace missing"))
+    assert leaders.main(["", "record", "premarket-2099-01-02"]) == 1 and "Business face" in capsys.readouterr().out
+    monkeypatch.setattr(leaders, "check", lambda d: (True, True, "fine"))
+    assert leaders.main(["", "record", "premarket-2099-01-02"]) == 0
