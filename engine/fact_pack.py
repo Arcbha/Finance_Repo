@@ -149,7 +149,7 @@ def independent_sources(texts):
     return {sid: texts[sid] for sid in kept}
 
 
-def check(facts, texts):
+def check(facts, texts, single_source=False):
     """each fact's figures against the fetched texts: sources that print every figure of the row"""
     texts = independent_sources(texts)
     out = []
@@ -164,6 +164,10 @@ def check(facts, texts):
             status, reason = ("HOLD" if cited else "DROPPED"), "no_checkable_figure"
         elif len(backing) >= 2:
             status, reason = "OK", "corroborated"
+        elif backing and single_source:
+            # editor 2026-12-22: "keep things we use the same number": a figure printed in the article is used as printed,
+            # attributed to that article (its source id stays on the row); index closes still come from market data
+            status, reason = "OK", "article"
         elif backing:
             status, reason = "HOLD", "single_match"
         else:
@@ -184,7 +188,7 @@ def table(rows, texts_reg):
     return "\n".join(lines) + "\n"
 
 
-def draft(slug, brief="", quotes=None):
+def draft(slug, brief="", quotes=None, single_source=False):
     if quotes is None:
         import second_source
         quotes = second_source.saved_quotes(slug)
@@ -203,7 +207,7 @@ def draft(slug, brief="", quotes=None):
     text = "".join(b.get("text", "") for b in r.get("content") or [] if b.get("type") == "text")
     m = re.search(r"\{.*\}", text, re.S)
     data = json.loads(m.group(0)) if m else {}
-    rows = check(data.get("facts") or [], {k: texts[k] for k in ids})
+    rows = check(data.get("facts") or [], {k: texts[k] for k in ids}, single_source)
     d = folder(slug)
     reg = json.loads((d / "sources.json").read_text())
     if quotes:

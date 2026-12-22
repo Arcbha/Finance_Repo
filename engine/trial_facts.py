@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 MIN_OK = 4
+LOOKUPS = 10          # editor 2026-12-22: an agent going outside the articles gets 5–10 calls, then the article's figure
 CANDIDATES = 8
 
 
@@ -29,20 +30,46 @@ def run(slug: str) -> str:
     if not urls:
         return "Fact pack: no candidate links for today; run one capped facts stage."
     fact_pack.sources(slug, urls)
+    article = post_budget.phase_on("article_figures", slug)
     try:
-        rows = fact_pack.draft(slug)
+        rows = fact_pack.draft(slug, single_source=article) if article else fact_pack.draft(slug)
     except SystemExit as exc:                 # fewer than two sources fetched
         return f"Fact pack could not draft ({exc}); run one capped facts stage."
     ok = [r for r in rows if r.get("status") == "OK"]
-    table = (d / "facts.md").read_text() if (d / "facts.md").is_file() else ""
+    rule = "printed in a fetched article (used as printed, attributed to it)" if article else "confirmed by two sources"
     if len(ok) < MIN_OK:
-        return (f"Fact pack drafted {len(rows)} rows but only {len(ok)} are confirmed by two sources (studio/carousels/{slug}/"
-                "facts.md). Run ONE facts stage that confirms the missing figures from those leads and writes notes.md.")
-    (d / "notes.md").write_text(f"# Notes · {slug}\n\n## Facts (one-call fact pack, engine/fact_pack.py; OK = two sources, "
-                                "HOLD and DROPPED never go on screen)\n\n" + table)
-    return (f"FACTS DONE by the one-call fact pack: notes.md holds {len(ok)} two-source rows (sources in sources.json). Do not "
-            "commission a Flash facts or research stage; go straight to the editorial coordinator. A figure the plan needs that is "
-            "not OK in notes.md is left out, not researched.")
+        return (f"Fact pack drafted {len(rows)} rows but only {len(ok)} are {rule} (studio/carousels/{slug}/facts.md). Run ONE "
+                f"facts stage of at most {LOOKUPS} calls that fills the gap from those articles and writes notes.md; then use the "
+                "article's figure or a reserve story, never a longer search.")
+    (d / "notes.md").write_text(notes_table(slug, ok, article))
+    return (f"FACTS DONE by the one-call fact pack: notes.md holds {len(ok)} rows {rule} (sources in sources.json; the other "
+            "candidates are the reserve stories). Do not commission a Flash facts or research stage; go straight to the editorial "
+            "coordinator. A figure the plan needs that is not in notes.md is left out or its story swapped for a reserve one. "
+            f"Only an angle the editor adds may be looked up outside the articles: one stage, at most {LOOKUPS} calls for the whole "
+            "post, then the article's own figure.")
+
+
+def notes_table(slug, ok, article):
+    """only usable rows go into notes.md: the editorial coordinator treats every notes.md key as confirmed"""
+    import json
+    d = ROOT / "studio/carousels" / slug
+    try:
+        reg = {r["id"]: r.get("url", "") for r in json.loads((d / "sources.json").read_text())}
+    except (OSError, ValueError, KeyError):
+        reg = {}
+    lines = [f"# Notes · {slug}", "",
+             "## Facts (one-call fact pack, engine/fact_pack.py: " +
+             ("a figure printed in a fetched article, attributed to that article" if article else "two sources per figure") +
+             "; held and dropped rows are left out)", "",
+             "| key | fact (as it goes on screen) | who | source 1 | source 2 | status |", "|---|---|---|---|---|---|"]
+    used = set()
+    for r in ok:
+        src = (r.get("verified_in") or r.get("cited") or []) + ["—", "—"]
+        used.update(x for x in src[:2] if x != "—")
+        lines.append(f"| {r.get('id', '?')} | {r.get('text', '')} | {r.get('who', '')} | {src[0]} | {src[1]} | OK |")
+    lines.append("")
+    lines += [f"- {sid} — {reg[sid]}" for sid in sorted(used) if reg.get(sid)]
+    return "\n".join(lines) + "\n"
 
 
 if __name__ == "__main__":
