@@ -3,12 +3,72 @@
   "kind": "revise",
   "note": "Cover option c",
   "added": "2026-12-22T23:37:42+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "chat",
   "controller_test": true,
   "controller_redo": "selection,facts,plan,slides,copy,creative,layout,options,pick,art,render,loop,review,certify,done",
   "why": "TEST BUILD 14 (Archit 2026-12-22, not for publishing): fresh from scratch on current main. Words written and checked before the Opus cover call; slide 2's cap counts the GIFT line. Controller only, no planner.",
   "started": "2026-12-22T23:42:40+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "ide(s) asked, 3/6 valid; 3 DeepSeek call(s), 4977 in / 2811 out → carousel.json; STILL FAILING (repair.py / a fix stage takes these): slide 3: cite ['S12'] is not in the fact table; slide DeepSeek balance low: $1.75 left (top up below $5.00 so no build runs out mid-way) Stages so far: 37 · 502 Flash calls · $0.25 (yardstick $0.20 a post) premarket-2026-12-22: DeepSeek $0.112 of $0.20 · tier normal",
+  "finished": "2026-12-22T23:45:56+05:30",
+  "scorecard": {
+    "slug": "premarket-2026-12-22",
+    "steps": 118,
+    "first_pass": 11,
+    "first_steps": 15,
+    "retries": 103,
+    "fallbacks": 2,
+    "flags": [
+      "over-target: plan 3 model call(s) > 2",
+      "over-target: plan 3 model call(s) > 2",
+      "over-target: plan 3 model call(s) > 2",
+      "over-target: plan 3 model call(s) > 2",
+      "over-target: plan 3 model call(s) > 2"
+    ],
+    "providers": {
+      "codex": {
+        "calls": 21,
+        "tokens": 0,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 21
+      },
+      "claude": {
+        "calls": 13,
+        "tokens": 33422,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 12
+      },
+      "seedream": {
+        "calls": 2,
+        "tokens": 0,
+        "pct": 0.0,
+        "usd": 0.04,
+        "unread": 0
+      }
+    },
+    "call_seconds": 1509,
+    "audit": "FAIL",
+    "cold_read": null,
+    "desk": "—",
+    "usd": 0.04,
+    "consumption": {
+      "measured": {
+        "claude session %": 0.0,
+        "claude tokens": 33422
+      },
+      "estimated": {
+        "seedream USD": 0.04,
+        "deepseek flash workers USD": 0.3
+      },
+      "unavailable": [
+        "claude coordinator session %",
+        "claude creative-director session %",
+        "codex coordinator session %"
+      ]
+    }
+  }
 }

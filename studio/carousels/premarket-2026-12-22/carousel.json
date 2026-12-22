@@ -4,18 +4,18 @@
     {
       "type": "cover",
       "component": "HOOK",
-      "cite": "F06",
+      "cite": "S12",
       "who": "Indian investors",
-      "dek": "Indian investors tracking technology shares have a fresh global cue.",
+      "dek": "Indian investors have an overnight market cue as American chip stocks slide.",
       "block": "para",
       "picture": {
-        "subject": "US semiconductor shares on a falling stock market display",
-        "kind": "market",
-        "why": "Shows the technology sell-off behind the morning's global cues."
+        "subject": "Semiconductor manufacturing equipment and silicon wafers",
+        "kind": "literal",
+        "why": "Shows the technology affected by the export restrictions."
       },
-      "title": "US chip stocks slide as export curbs tighten",
-      "sub": "Indian investors tracking technology shares have a fresh global cue.",
-      "fact": "F06 | The Nasdaq 100 fell 2% to an intraday low of 27,376 on 22 December 2026 as chip stocks sold off amid tighter semiconductor export restrictions to China. | Indian investors tracking US technology stocks | S10 | — | OK · values -2% 06 10 100 2% 2026 22 27,376 −2%",
+      "title": "US House backs tighter chip export curbs",
+      "sub": "Indian investors have an overnight market cue as American chip stocks slide.",
+      "fact": "S12 — https://www.livemint.com/market/stock-market-news/us-markets-today-nasdaq-futures-fall-1-as-chip-stocks-slide-on-china-curbs-crude-oil-fuels-inflation-worries-11797936098448.html · values -1 -11797936098448 1 11797936098448 12 −1 −11797936098448",
       "layout": "full-bleed-caption",
       "medium": "photo",
       "palette": {
@@ -58,24 +58,23 @@
         "src": "studio/posters/premarket-2026-12-22-cover/loop.mp4"
       },
       "copy": [
-        "What could reach your portfolio from overseas?"
+        "The vote concerns chip exports to China."
       ]
     },
     {
       "type": "clip",
       "component": "LOCK-IN",
-      "cite": "F06",
-      "who": "Indian IT investors",
-      "dek": "The Nasdaq 100 fell 2% vs previous close during trading.",
+      "cite": "F05",
+      "who": "Vedanta Aluminium shareholders",
+      "dek": "You could receive more per share.",
       "block": "para",
       "picture": {
-        "subject": "A row of microchips cooling in dim light",
-        "kind": "literal",
-        "why": "Shows the chip sell-off that pulled US tech shares down.",
-        "medium": "editorial photo collage with muted teal and warm amber tones"
+        "subject": "Vedanta Aluminium manufacturing plant",
+        "kind": "place",
+        "why": "Connects the buyback announcement to the underlying business."
       },
-      "heading": "US technology shares take a hit",
-      "fact": "F06 | The Nasdaq 100 fell 2% to an intraday low of 27,376 on 22 December 2026 as chip stocks sold off amid tighter semiconductor export restrictions to China. | Indian investors tracking US technology stocks | S10 | — | OK · values -2% 06 10 100 2% 2026 22 27,376 −2% · `F90` | GIFT Nifty was at 25,538.50 at 22-Dec-2026 23:25 IST, +0.20% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25538.50 25488.00 +0.20% 25,538.50 25,488.00",
+      "heading": "Vedanta Aluminium shareholders get a premium offer",
+      "fact": "F05 | Vedanta Aluminium closed 0.39% lower at ₹343.75 per share on Tuesday, December 22; the ₹425 buyback price represents a 23.6% premium to the closing price. | Vedanta Aluminium shareholders evaluating the buyback premium | S13 | S14 | OK · values -0.39% 0.39% 05 13 14 22 23.6% ₹343.75 ₹425 −0.39% · `F90` | GIFT Nifty was at 25,543.50 at 22-Dec-2026 23:40 IST, +0.22% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25543.50 25488.00 +0.22% 25,543.50 25,488.00",
       "layout": "diagonal",
       "medium": "photo",
       "palette": {
@@ -105,33 +104,29 @@
         "GIFT Nifty": {
           "cite": "F90",
           "previousClose": "25488.00",
-          "value": "25538.50"
+          "value": "25543.50"
         }
       },
       "copy": [
-        "Chip stocks sold off worldwide as export rules to China tightened.",
-        "Check how your screen shows the open today.",
-        "Indian IT investors watch US tech for cues.",
-        "GIFT Nifty was at 25,538.50, +0.20% vs previous close of 25,488.00."
-      ],
-      "art": "Close-up of a row of square computer microchips on a dark circuit board, one chip glowing dim amber while others sit cold in soft shadows, diagonal composition, low side light, dark ground; no letters, numbers or logos."
+        "Vedanta Aluminium's buyback price is ₹425 against a closing price of ₹343.75.",
+        "GIFT Nifty was at 25,543.50, +0.22% vs previous close of 25,488.00."
+      ]
     },
     {
       "type": "clip",
       "component": "BODY 1",
-      "cite": "F08",
-      "who": "Indian businesses",
-      "dek": "Middle East tensions push up crude prices, raising potential costs for Indian businesses.",
+      "cite": "S12",
+      "who": "Indian tech investors",
+      "dek": "US chip curbs could matter to Indian tech investors.",
       "block": "para",
       "picture": {
-        "subject": "Brent crude oil at a terminal",
-        "kind": "literal",
-        "why": "Shows the real crude market behind the price rise.",
-        "medium": "editorial photo collage with warm rust and deep blue tones"
+        "subject": "Silicon chips arranged as falling dominoes",
+        "kind": "metaphor",
+        "why": "Illustrates how a global market movement can travel across countries."
       },
-      "heading": "Brent crude climbs above $91 a barrel",
-      "fact": "F08 | Brent crude prices climbed above $91 a barrel on 22 December 2026, extending gains for the fifth session amid Middle East tensions. | Indian investors and businesses exposed to crude oil prices | S12 | — | OK · values 08 12 2026 22 91",
-      "follow": "Follow The Rupee Magazine to understand what moves your portfolio",
+      "heading": "American chip stocks slide after export vote",
+      "fact": "S12 — https://www.livemint.com/market/stock-market-news/us-markets-today-nasdaq-futures-fall-1-as-chip-stocks-slide-on-china-curbs-crude-oil-fuels-inflation-worries-11797936098448.html · values -1 -11797936098448 1 11797936098448 12 −1 −11797936098448",
+      "follow": "Follow The Rupee Magazine for more overnight market cues",
       "slot": "signature-follow",
       "layout": "split-vertical",
       "medium": "photo",
@@ -163,32 +158,28 @@
         "swipeBg": "#F1E6F7"
       },
       "chromeBy": "engine-pixels",
-      "copy": [
-        "Brent crude gained a fifth day running.",
-        "Higher crude oil lifts transport and fuel bills for Indian businesses.",
-        "Expect raised fuel charges on deliveries soon."
-      ],
-      "line": "Follow The Rupee Magazine",
       "kicker": "Crude climbs",
-      "art": "Oil barrels stacked at a port terminal at dawn, crane silhouette and warm orange light on wet concrete, vertical split composition, cool blue shadows, industrial ground; no letters, numbers or logos.",
       "motif": "oil barrel at dawn",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "copy": [
+        "Selling abroad can affect how investors value technology companies here."
+      ],
+      "line": "Follow The Rupee Magazine"
     },
     {
       "type": "clip",
       "component": "BODY 2",
       "cite": "F01",
       "who": "AGI Infra shareholders",
-      "dek": "Agi Infra shareholders saw shares hit their daily fall limit after reports of searches in Punjab.",
-      "block": "rows",
+      "dek": "Agi Infra shareholders saw shares hit ₹306.40 after reports of raids in Punjab.",
+      "block": "para",
       "picture": {
-        "subject": "AGI Infra listing board at the BSE",
-        "kind": "literal",
-        "why": "Shows the real stock at the moment it hit its daily fall limit.",
-        "medium": "editorial photo collage with graphite grey and pale blue tones"
+        "subject": "AGI Infra property development in Punjab",
+        "kind": "place",
+        "why": "Identifies the real estate business affected by reports of raids."
       },
-      "heading": "Agi Infra shares hit lower circuit",
-      "fact": "F01 | AGI Infra shares were locked at a 20 per cent lower circuit at ₹306.40 apiece on the BSE on 22 December 2026, following reports of Enforcement Directorate searches at nine locations in Punjab. | Investors and shareholders of AGI Infra Ltd | S07 | — | OK · values 01 07 20 2026 22 ₹306.40",
+      "heading": "Agi Infra shares hit lower trading limit",
+      "fact": "F01 | AGI Infra shares were locked at a 20% lower circuit of ₹306.40 on the BSE on Tuesday, December 22, after reports of Enforcement Directorate raids at multiple locations in Punjab, including the premises of managing director Sukhdev Singh Khinda. | AGI Infra shareholders and retail investors tracking mid-cap real estate stocks | S07 | — | OK · values -20% 01 07 20% 22 ₹306.40 −20%",
       "layout": "centered-poster",
       "medium": "photo",
       "palette": {
@@ -213,30 +204,24 @@
         "swipeBg": "#E0F5F2"
       },
       "chromeBy": "engine-pixels",
-      "rows": [
-        {
-          "name": "AGI Infra share price",
-          "value": "₹306.40",
-          "change": "20 per cent lower circuit"
-        }
-      ],
-      "art": "A Mumbai stock exchange display board showing a falling stock row, people in silhouette looking up, cold window light, centered poster composition, plain graphite ground; no letters, numbers or logos."
+      "copy": [
+        "A lower circuit stops trades below a set price for the session."
+      ]
     },
     {
       "type": "clip",
-      "component": "BODY 3",
+      "component": "BODY 2",
       "cite": "F03",
-      "who": "Indian investors",
-      "dek": "Company-specific developments matter for Indian investors too.",
-      "block": "rows",
+      "who": "IPO investors",
+      "dek": "IPO investors saw Acko propose raising Rs 1,250 crore through new shares.",
+      "block": "para",
       "picture": {
-        "subject": "Acko office building entrance",
-        "kind": "literal",
-        "why": "Shows the company whose listing papers are now public.",
-        "medium": "editorial photo collage with cream and slate grey tones"
+        "subject": "Acko digital insurance application",
+        "kind": "product",
+        "why": "Shows the insurance business preparing to enter the public market."
       },
-      "heading": "Acko files papers for stock market listing",
-      "fact": "F03 | Acko Technology & Services filed a draft red herring prospectus with Sebi for an IPO comprising a fresh issue of shares worth Rs 1,250 crore and an offer for sale of up to 1.9 crore shares. | Investors tracking Acko's public listing | S09 | — | OK · values 03 09 1,250 1.9",
+      "heading": "Acko files papers to list shares",
+      "fact": "F03 | Acko Technology & Services filed a draft red herring prospectus (DRHP) with Sebi for an IPO comprising a fresh issue of shares worth Rs 1,250 crore and an offer for sale of up to 1.9 crore shares. | Investors tracking new-age insurance IPOs | S09 | — | OK · values 03 09 1,250 1.9",
       "layout": "frame-in-frame",
       "medium": "3d",
       "palette": {
@@ -261,35 +246,24 @@
         "swipeBg": "#FBFAFD"
       },
       "chromeBy": "engine-pixels",
-      "rows": [
-        {
-          "name": "New shares company issues",
-          "value": "Rs 1,250 crore",
-          "change": "Cash goes to the company"
-        },
-        {
-          "name": "Shares existing owners sell",
-          "value": "up to 1.9 crore shares",
-          "change": "Cash goes to them"
-        }
-      ],
-      "art": "Modern insurance company office entrance with glass doors seen through a rectangular cut-out in another sheet of paper, soft daylight, shallow depth of field, frame-in-frame composition, pale cream ground; no letters, numbers or logos."
+      "copy": [
+        "Existing shareholders also plan to sell shares through the IPO."
+      ]
     },
     {
       "type": "clip",
-      "component": "BODY 3",
-      "cite": "F05",
-      "who": "Vedanta Aluminium Metal shareholders",
-      "dek": "Vedanta Aluminium Metal shareholders need to know when buyback eligibility will be determined.",
-      "block": "rows",
+      "component": "BODY 2",
+      "cite": "F12",
+      "who": "shareholders",
+      "dek": "For shareholders, money raised through share issues will face monitoring regardless of issue size.",
+      "block": "para",
       "picture": {
-        "subject": "Vedanta Aluminium' metal smelter floor",
-        "kind": "literal",
-        "why": "Shows the real aluminium plant whose shares are being bought back.",
-        "medium": "editorial photo collage with soft red and cream tones"
+        "subject": "SEBI headquarters in Mumbai",
+        "kind": "place",
+        "why": "Shows the regulator responsible for the expanded fundraising rules."
       },
-      "heading": "Vedanta Aluminium Metal sets buyback record date",
-      "fact": "F05 | Vedanta Aluminium Metal set a record date of 29 December 2026 for its share buyback; shares closed 0.39% lower at ₹343.75 on 22 December 2026. | Shareholders of Vedanta Aluminium Metal Limited | S13 | S14 | OK · values -0.39% 0.39% 05 13 14 2026 22 29 ₹343.75 −0.39%",
+      "heading": "SEBI expands monitoring of company fundraising",
+      "fact": "F12 | Sebi mandated the appointment of a monitoring agency for all issuances, irrespective of issue size; previously, monitoring agencies were required only when fund raises via IPO, QIP or preferential issue exceeded ₹100 crore. | Companies planning fund raises and their shareholders | S19 | — | OK · values 12 19 ₹100",
       "layout": "diagonal",
       "medium": "document",
       "palette": {
@@ -314,35 +288,24 @@
         "swipeBg": "#F1E6F7"
       },
       "chromeBy": "engine-pixels",
-      "rows": [
-        {
-          "name": "Record date for the buyback",
-          "value": "29 December 2026",
-          "change": "Shares held then count"
-        },
-        {
-          "name": "Share price at close",
-          "value": "₹343.75",
-          "change": "0.39% lower"
-        }
-      ],
-      "art": "A molten aluminium smelter line inside a plant, glowing metal and workers in protective gear, diagonal composition, warm furnace light, cement ground; no letters, numbers or logos."
+      "copy": [
+        "Earlier, certain share issues required monitoring only above ₹100 crore."
+      ]
     },
     {
       "type": "clip",
       "component": "CLOSING",
-      "cite": "F08",
-      "who": "Indian businesses",
-      "dek": "Costlier crude could squeeze profits for Indian businesses.",
+      "cite": "S12",
+      "who": "Indian tech investors",
+      "dek": "The chip sell-off shows how government decisions can move share prices.",
       "block": "bullets",
       "picture": {
-        "subject": "Fuel pump at an Indian petrol station",
-        "kind": "literal",
-        "why": "Shows the real fuel costs that will move this week.",
-        "medium": "editorial photo collage with amber and charcoal tones"
+        "subject": "Indian technology stocks on a market trading screen",
+        "kind": "market",
+        "why": "Connects the overnight developments to the Indian trading session."
       },
-      "heading": "Brent crude extends its climb",
-      "fact": "F08 | Brent crude prices climbed above $91 a barrel on 22 December 2026, extending gains for the fifth session amid Middle East tensions. | Indian investors and businesses exposed to crude oil prices | S12 | — | OK · values 08 12 2026 22 91",
+      "heading": "US chip stocks give Indian tech investors another cue",
+      "fact": "S12 — https://www.livemint.com/market/stock-market-news/us-markets-today-nasdaq-futures-fall-1-as-chip-stocks-slide-on-china-curbs-crude-oil-fuels-inflation-worries-11797936098448.html · values -1 -11797936098448 1 11797936098448 12 −1 −11797936098448",
       "layout": "stack-top-left",
       "medium": "engraving",
       "palette": {
@@ -368,27 +331,25 @@
       },
       "chromeBy": "engine-pixels",
       "bullets": [
-        "Brent crude above $91 a barrel",
-        "Middle East tensions easing or worsening",
-        "Your suppliers' fuel and transport bills"
-      ],
-      "art": "A fuel pump nozzle at an Indian petrol station at dusk, amber light on the handle and hose, blurred street in the background, stack-top-left composition, dark charcoal ground; no letters, numbers or logos."
+        "American chip stock movements",
+        "Indian technology share prices"
+      ]
     },
     {
       "type": "end",
-      "line": "Follow The Rupee Magazine for tomorrow's market cues",
+      "line": "Follow The Rupee Magazine for what moves Indian shares next",
       "cta": "Gold moves in dollars, loans move in rupees",
       "component": "CTA",
-      "cite": "F06",
-      "who": "Indian investors",
-      "dek": "Daily global market moves explained for Indian investors.",
+      "cite": "S12",
+      "who": "you",
+      "dek": "If you track Indian shares, get your next market update here.",
       "picture": {
-        "subject": "Indian stock market trading screens",
+        "subject": "Indian equity market trading terminal",
         "kind": "market",
-        "why": "Returns the reader to the Indian market context."
+        "why": "Reinforces the daily Indian markets readership promise."
       },
-      "heading": "Follow The Rupee Magazine for tomorrow's market cues",
-      "fact": "F06 | The Nasdaq 100 fell 2% to an intraday low of 27,376 on 22 December 2026 as chip stocks sold off amid tighter semiconductor export restrictions to China. | Indian investors tracking US technology stocks | S10 | — | OK · values -2% 06 10 100 2% 2026 22 27,376 −2%",
+      "heading": "Follow The Rupee Magazine for what moves Indian shares next",
+      "fact": "S12 — https://www.livemint.com/market/stock-market-news/us-markets-today-nasdaq-futures-fall-1-as-chip-stocks-slide-on-china-curbs-crude-oil-fuels-inflation-worries-11797936098448.html · values -1 -11797936098448 1 11797936098448 12 −1 −11797936098448",
       "layout": "stack-bottom",
       "medium": "collage",
       "palette": {
@@ -416,37 +377,34 @@
     ],
     "REHOOK 1": null,
     "BODY 2": [
-      4
-    ],
-    "BODY 3": [
+      4,
       5,
       6
     ],
-    "REHOOK 2": null,
     "CLOSING": 7,
     "CTA": 8
   },
-  "caption": "Chip stocks are falling abroad and crude is getting costlier. Here's how these moves could reach your portfolio.",
+  "caption": "American chip stocks fell overnight, while an Indian aluminium company put a fresh price on its own shares.",
   "picks": [
     {
-      "key": "F06",
-      "why": "US technology weakness could influence sentiment towards Indian technology shares."
-    },
-    {
-      "key": "F08",
-      "why": "Costlier crude could increase expenses for Indian businesses."
-    },
-    {
-      "key": "F01",
-      "why": "Reported searches and the daily fall limit matter to AGI Infra shareholders."
-    },
-    {
-      "key": "F03",
-      "why": "Acko's proposed listing could offer investors another route into the insurance sector."
+      "key": "S12",
+      "why": "Overnight chip stock weakness could affect Indian technology shares."
     },
     {
       "key": "F05",
-      "why": "The buyback record date matters for shareholder eligibility."
+      "why": "The buyback price gives shareholders a fresh reference for their investment."
+    },
+    {
+      "key": "F01",
+      "why": "Reported raids add uncertainty around AGI Infra shares."
+    },
+    {
+      "key": "F03",
+      "why": "Acko's proposed IPO brings a digital insurer closer to the public market."
+    },
+    {
+      "key": "F12",
+      "why": "Expanded monitoring rules affect companies raising money through shares."
     }
   ],
   "plannedBy": "editorial-coordinator",
