@@ -172,7 +172,9 @@ def relabel(spec, color, plan, slug, leader):
         o.setdefault("echo", {"element": o.get("title") or "the cover's object",
                               "s3": "tipped over on a plain table, seen from above, its shadow long and still"})
     plan = re.sub(r"(?im)^.*no leader face:.*$", "", plan)
-    if leader:
+    if not leader:
+        plan = "One picture carries the overnight fall. The slides follow in the same style."     # the saved plan names one
+    else:
         plan += "\n\nNo leader face: this roundup tells several separate stories, so no single company leads it\n"
     return {"color": color, "cover_spec": spec, "strategy": plan}
 
@@ -279,7 +281,7 @@ class Studio:
         plate = Image.open(root / spec["plate"]).convert("RGB").resize((w, h))
         disc = Image.new("L", (int(2 * r) + 24,) * 2, 0)
         ImageDraw.Draw(disc).ellipse((12, 12, 12 + 2 * r, 12 + 2 * r), fill=255)
-        disc = disc.filter(ImageFilter.GaussianBlur(3)).point(lambda v: v * 0.35)   # see-through: the plate stays recognisable
+        disc = disc.filter(ImageFilter.GaussianBlur(3))
         dark = sum(plate.resize((1, 1)).getpixel((0, 0))) > 380
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", "24", "-i", "-",
                                "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
@@ -287,7 +289,8 @@ class Studio:
             turn = 2 * math.pi * i / 48
             at = (round(w / 2 + 1.6 * r * math.cos(turn) - disc.width / 2), round(cy + 0.8 * r * math.sin(turn) - disc.height / 2))
             im = plate.copy()
-            im.paste((0, 0, 0) if dark else (255, 255, 255), at, disc)
+            seen = 0.45 * min(1, 1.5 * abs(math.sin(turn / 2)))      # gone at the cycle's ends: the clip opens on the plate itself
+            im.paste((0, 0, 0) if dark else (255, 255, 255), at, disc.point(lambda v: v * seen))
             ff.stdin.write(im.tobytes())
         ff.stdin.close()
         if ff.wait():

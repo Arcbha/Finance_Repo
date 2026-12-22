@@ -1314,7 +1314,8 @@ first); slide 1 without `poster`; slide 3 without slot, `textOn`, `coverEcho`, `
 a cover figure ("8%") missing from slide 1's fact, and cited to "8 crore shares"; a three-sentence dek; a fully emphasised cover line
 read as overlapping the next; the plan's rehook gone once the slide words were rewritten; "AMD" printed "Amd"; slide colours of the
 last palette kept after a new creative call; an art stage that passed with a picture missing; and `jobs.py done` asking for a
-slide-review.json that nothing wrote.
+slide-review.json that nothing wrote. Refused slide
+pictures passed too: the art stage said done, and the render's gates passed eight slides with no picture on them.
 **Cause.** Fields the old planner agent wrote by hand had no stage of their own, and the test post still carried its old ones, so the
 tests never showed it. Checks ran at the render that needed no picture.
 **Rule.** Before a paid test or a controller change goes live, `python3 engine/rehearse.py <slug>` and `… --fresh` reach `done`. What a
