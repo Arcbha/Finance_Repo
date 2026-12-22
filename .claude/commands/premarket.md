@@ -11,7 +11,7 @@ Pre-market post for **$1** (default: today, IST). Editor 2026-11-25: "fetch the 
 
 ## Format (editor 2026-11-27) — 8 slides, every pre-market post (no summary slide — editor 2026-11-27: "what we are doing of putting one slide of summary towards end is not required")
 **Shorter edition** (2026-12-23, switch `12_reserve_stories`, test post only until measured): when the engine counts fewer than five different
-stories even after the reserve articles, `edition-size.json` says 7 or 6 slides; the middle story slides go, closing and follow stay last.
+stories even after the reserve articles, `edition-size.json` drops one or two story slides, closing and follow stay last.
 Only `engine/reserve_stories.py` writes that file; nobody shortens a post by hand.
 Editor: "a mix of macro-economic updates that are going to come today in India or the US market (which may impact India), geopolitical things working out, and then some specific stock events." Sources: ET and Mint (their RSS, `engine/morning.py`) for the news; every figure confirmed on a second source (NSE/BSE, RBI, SEBI, company filings, or the other outlet). No buy/sell calls, no targets (SEBI).
 
