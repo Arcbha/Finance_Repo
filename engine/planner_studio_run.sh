@@ -176,13 +176,22 @@ if [ "$isolated" = 1 ] || python3 -c 'import sys;sys.path.insert(0,"engine");imp
   RM_COVER_PICK=$(python3 -c 'import json,re,sys;r=json.load(open(sys.argv[1]));m=re.match(r"Cover option (\w)\b",str(r.get("note","")));print(m.group(1).lower() if m and r.get("kind")=="revise" else "")' "studio/schedule/build/$REQ.json" 2>/dev/null)
   RM_CONTROLLER_TEST=0; [ "$isolated" = 1 ] && RM_CONTROLLER_TEST=1
   export RM_COVER_PICK RM_CONTROLLER_TEST
+  # a provider outage inside a paid stage: the request waits and only that stage runs again (engine/produce.py, status "waiting").
+  # No planner takes over: it would do the finished stages' neighbours again with an open-ended worker
+  park_controller() {
+    grep -Eq '^[a-z]+[[:space:]]+waiting' "$1" && [ -s "${RUNNER_TEMP:-/tmp}/controller-waiting" ] || return 1
+    rc=75; order=; who=controller
+    resets=("$(cat "${RUNNER_TEMP:-/tmp}/controller-waiting")")
+    grep -E '^[a-z]+[[:space:]]+waiting' "$1" | tail -n 1 | tr -s ' ' > /tmp/provider_outage
+  }
+  rm -f "${RUNNER_TEMP:-/tmp}/controller-waiting" /tmp/provider_outage
   # Keep the common usage and quality reporting path even on failures.
   if [ "$isolated" = 1 ]; then
     order=
     who=controller
     # missing facts are the controller's own facts stage: one extraction, and it stops there when the pack comes up short
     # shellcheck disable=SC2086
-    if python3 engine/produce.py run "$SLUG" $cargs > "$tmp/result.txt" 2>&1; then rc=0; fi
+    if python3 engine/produce.py run "$SLUG" $cargs > "$tmp/result.txt" 2>&1; then rc=0; else park_controller "$tmp/result.txt" || true; fi
     # A preview or a successful export can be the last log line even on audit FAIL.
     # Only diagnose the render that just ran. Never mark a visual review passed here.
     audit="studio/carousels/$SLUG/audit.txt"
@@ -196,6 +205,8 @@ if [ "$isolated" = 1 ] || python3 -c 'import sys;sys.path.insert(0,"engine");imp
   elif grep -Eq '^pick[[:space:]]+parked' "$tmp/controller.txt"; then
     # waiting for the editor's cover pick (jobs.py block COVER OPTIONS): the run ends here, no planner takes over
     cat "$tmp/controller.txt"; rc=0; who=controller; order=
+  elif park_controller "$tmp/controller.txt"; then
+    cat "$tmp/controller.txt"
   else
     cat "$tmp/controller.txt"
     printf '\n\nCONTROLLER REPORT (code already ran these stages; continue from the first one not done, never redo a done one):\n%s\n' \
@@ -346,7 +357,11 @@ times = [datetime.fromisoformat(x) for x in sys.argv[1:] if x.strip()]
 print(min(times).isoformat() if times else (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat())
 PY
   touch /tmp/planner_parked /tmp/coordinator_limits
-  echo "Every planner (Claude Sonnet and Sol) is at its limit; parked until $(cat /tmp/codex_studio_reset)." | tee /tmp/claude.txt
+  if [ -s /tmp/provider_outage ]; then
+    echo "Provider out: $(cat /tmp/provider_outage). Parked until $(cat /tmp/codex_studio_reset); only this stage runs again." | tee /tmp/claude.txt
+  else
+    echo "Every planner (Claude Sonnet and Sol) is at its limit; parked until $(cat /tmp/codex_studio_reset)." | tee /tmp/claude.txt
+  fi
   exit 75
 fi
 if [ "$rc" -eq 0 ]; then

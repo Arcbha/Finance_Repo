@@ -602,7 +602,9 @@ def finish(slug, pick=None):
     ct = p.setdefault("coverTest", {})
     ct["base"] = shown
     if (o.get("motion") or {}).get("action"):              # the cover loop (poster.py loop, Seedance, E-090) from the creative call
-        p["motion"] = {"engine": "seedance", **{k: v for k, v in o["motion"].items() if k in ("action", "still", "loop")}}
+        was = p.get("motion") or {}                        # a second take was told why the first was refused: the same brief again
+        told = {"avoid": was["avoid"]} if was.get("avoid") and was.get("action") == o["motion"]["action"] else {}
+        p["motion"] = {"engine": "seedance", **{k: v for k, v in o["motion"].items() if k in ("action", "still", "loop")}, **told}
     cited, _ = cite_figures(o, slug)
     if cited:                                             # gate "Figures cited": the cover's figures point at notes.md facts
         keep = [f for f in p.get("facts") or [] if f.get("text") not in cited]

@@ -118,6 +118,7 @@ def chosen(slug):
 
 def loop(slug):
     cs = cover_slug(slug)
+    (ROOT / "studio/posters" / cs / "loop.json").unlink(missing_ok=True)      # a refused take of an earlier run says nothing about this one
     r = subprocess.run([sys.executable, str(ROOT / "engine/poster.py"), "loop", cs], cwd=ROOT, capture_output=True, text=True)
     if r.returncode:
         print("\n".join((r.stdout + r.stderr).strip().splitlines()[-5:]) or f"poster.py loop exit {r.returncode}")

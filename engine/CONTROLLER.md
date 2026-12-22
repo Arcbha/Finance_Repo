@@ -129,6 +129,21 @@ answer replays it. Pictures and clips keep `*-sent.json` beside the file. `contr
   ≤ 2 attempts per slide, an identical repair brief is refused; ledger `studio/carousels/<slug>/flash-ledger.jsonl`.
 - **Readiness report** (`engine/readiness.py`, `.github/workflows/readiness.yml` at 06:45 IST): commit, switches, routing and
   permitted fallbacks, providers, market data, limits, legacy paths, and "optimised" vs "partial optimisation trial".
+- **Repair round** (`engine/repair_round.py`, 2026-12-23): when render, loop or review fails, code fixes run first (autofix, a currency
+  sign from the slide's fact, unprinted row notes), then one DeepSeek call covers every slide whose words still fail, once per build
+  request. Figures stay locked; Sol's headline and dek open only when a finding names, quotes or counts them. Changed slides are
+  recomposed, the stage runs once more, and a repair that opens a gate is taken back. The cover's claim and dek ride in the same
+  call (figures and picture unchanged, no longer than before): `cover_build.py finish` sets them and the saved clip is laid under
+  them; if that clip no longer matches, the cover goes back and nothing is bought. A slide's own refused
+  picture is bought again once, its brief naming what was refused, and a refused loop gets one new take told why
+  (`poster.json` motion.avoid), both only when nothing else is left open. The cover's picture, facts, plan and engine findings
+  start nothing: they are listed by owner in `.repair-round.json` and the run report. A second Sonnet review is bought only when
+  nothing is left; the same request's automatic retry never buys it again.
+- **Second review** (`engine/recheck.py`, 2026-12-23): after a repair round Sonnet gets the pictures of the changed slides and the
+  printed words of the others; the first review stands for what did not change. More than half of the slides changed → the full review.
+- **Provider outage** (`provider_ready.outage`, 2026-12-23): a paid stage the provider never answered is `waiting`, not failed. The
+  request parks until the provider's reset time (or 10, 20, 40, 80, 160 min), then that stage alone runs again; saved answers are
+  reused. After five waits it has failed. No planner takes the post over meanwhile.
 - **Stage controller** (`engine/produce.py run <slug>`, P1): readiness → market → selection → facts → Sol plan → Opus creative →
   slide copy → layout preflight (cover + slides, no model) → art (only after the preflight) → render + audit → Sonnet review → done.
   Each stage lists its inputs, is validated by exit code + outputs, checkpoints, reuses finished work unless an earlier stage re-ran,

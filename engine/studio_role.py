@@ -670,6 +670,12 @@ class RoleHandler(socketserver.StreamRequestHandler):
             pending = marker.with_suffix(".tmp")
             pending.write_text(json.dumps({"models": self.server.models, "failures": failures, **failure}))
             pending.replace(marker)
+        # when the provider named its reset time, a waiting controller stage uses it (engine/provider_ready.py wait_until)
+        reset = self.server.directory / "provider-reset"
+        if response.get("retry_at"):
+            reset.write_text(str(response["retry_at"]) + "\n")
+        else:
+            reset.unlink(missing_ok=True)
         self.wfile.write(json.dumps(response, ensure_ascii=False).encode() + b"\n")
 
 
