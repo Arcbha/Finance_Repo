@@ -56,6 +56,20 @@ fi
 
 trial=0
 if python3 engine/provider_ready.py hold "${SLUG:-}"; then trial=1; fi
+# Only marked pre-market tests on the controller allowlist. A production request on the same slug is unchanged.
+isolated=0
+if [ "$trial" = 1 ] && [[ "${SLUG:-}" == premarket-* ]]; then
+  isolated=$(python3 - "$SLUG" "studio/schedule/build/$REQ.json" <<'PYTEST'
+import json, sys
+from pathlib import Path
+slug = sys.argv[1]
+request = json.loads(Path(sys.argv[2]).read_text())
+controller = json.loads(Path("studio/model-routing.json").read_text()).get("controller") or {}
+marked = request.get("controller_test") is True or str(request.get("why", "")).strip().upper().startswith("TEST BUILD")
+print(int(marked and request.get("slug") == slug and slug in (controller.get("trial_slugs") or [])))
+PYTEST
+  ) || exit 1
+fi
 intake=
 if [ "$trial" = 1 ] && [[ "${SLUG:-}" == premarket-* ]] && [ ! -s "studio/carousels/$SLUG/notes.md" ]; then
   intake="$tmp/intake.txt"
@@ -76,6 +90,20 @@ fi
 unset DEEPSEEK_API_KEY SEEDANCE_API_KEYS
 for _ in $(seq 1 30); do [ -S "$RM_STUDIO_ROLE_SOCKET" ] && break; sleep 0.2; done
 [ -S "$RM_STUDIO_ROLE_SOCKET" ] || unavailable 'Role server could not start.'
+# No paid hello on isolated tests. Balance was checked above. Verify local relay readiness only.
+if [ "$isolated" = 1 ] && [ "$workers" = deepseek ]; then
+  python3 - "$port" <<'PYPORT' || unavailable "Flash relay did not start"
+import socket, sys, time
+for _ in range(30):
+    try:
+        with socket.create_connection(("127.0.0.1", int(sys.argv[1])), timeout=.2):
+            break
+    except OSError:
+        time.sleep(.2)
+else:
+    sys.exit(1)
+PYPORT
+else
 ok=; [ "$workers" = claude ] && ok=1     # Haiku runs through the role server's Claude accounts: no relay to check
 for _ in 1 2 3 4 5; do
   [ -n "$ok" ] && break
@@ -87,6 +115,8 @@ for _ in 1 2 3 4 5; do
   sleep 2
 done
 [ -n "$ok" ] || unavailable "DeepSeek Flash did not answer (HTTP ${code:-none})"
+
+fi
 
 # 2026-12-22: a post with the 3_fact_pack phase on gets its facts from ONE structured DeepSeek call here, through the relay, before
 # the planner (premarket-2026-12-22's Flash facts loop hit its 60-call cap); never blocks — the planner gets a note either way
@@ -100,11 +130,13 @@ fi
 # the facts stage then only confirms them against the filing (flow-2026-12-22 failed after 167 Flash calls in its facts stage)
 flow_note="$tmp/flow-note.txt"; rm -f "$flow_note"
 [ "${KIND:-}" = flowviz ] && { python3 engine/flow_facts.py run "${SLUG:-}" "$flow_note" || true; }
+if [ "$isolated" != 1 ]; then
 python3 engine/studio_prompt.py "$tmp/prompt.md" /dev/null planner || exit 1
 [ -s "$facts_note" ] && printf '\n\nFACT PACK: %s\n' "$(cat "$facts_note")" >> "$tmp/prompt.md"
 [ -s "$flow_note" ] && printf '\n\n%s\n' "$(cat "$flow_note")" >> "$tmp/prompt.md"
 if [ -n "$intake" ]; then
   printf '\n\nCOMPLETED BEFORE DISPATCH: %s\n' "$(cat "$intake")" >> "$tmp/prompt.md"
+fi
 fi
 ( while sleep 40; do bash engine/live_push.sh "$REQ"; done ) &
 live=$!
@@ -125,11 +157,28 @@ fi
 # in controller.trial_slugs runs the code controller (engine/produce.py) — saved facts / plan / creative adopted from disk, slide
 # words from ONE DeepSeek call, layout checks in Python, art, compose, render, one Sonnet review. Anything it can't finish goes
 # to the planner below with the controller's report, so the post still ends (never parked waiting for the controller).
-if python3 -c 'import sys;sys.path.insert(0,"engine");import produce;sys.exit(0 if produce.controller_on(sys.argv[1]) else 1)' "${SLUG:-}"; then
+if [ "$isolated" = 1 ] || python3 -c 'import sys;sys.path.insert(0,"engine");import produce;sys.exit(0 if produce.controller_on(sys.argv[1]) else 1)' "${SLUG:-}"; then
   # a test replay names stages to redo / keep in its request (controller_redo, controller_keep: "plan,slides" …)
   cargs=$(python3 -c 'import json,sys;r=json.load(open(sys.argv[1]));print(" ".join(f"--{k}={r["controller_"+k]}" for k in ("redo","keep") if r.get("controller_"+k)))' "studio/schedule/build/$REQ.json" 2>/dev/null)
+  # Keep the common usage and quality reporting path even on failures.
+  if [ "$isolated" = 1 ]; then
+    order=
+    who=controller
+    if [ ! -s "studio/carousels/$SLUG/notes.md" ] || [ ! -s "studio/carousels/$SLUG/facts.json" ]; then
+      echo "BLOCKED: incomplete fact pack. No second extraction or planner retry." | tee "$tmp/result.txt"
+    else
+      # shellcheck disable=SC2086
+      if python3 engine/produce.py run "$SLUG" $cargs > "$tmp/result.txt" 2>&1; then rc=0; fi
+      # A preview or a successful export can be the last log line even on audit FAIL.
+      # Only diagnose the render that just ran. Never mark a visual review passed here.
+      audit="studio/carousels/$SLUG/audit.txt"
+      if [ "$rc" != 0 ] && grep -Eq '^render[[:space:]]+failed' "$tmp/result.txt" && [ -s "$audit" ]; then
+        awk -F ' · ' '/^(✗|◌) / {print $1}' "$audit" >> "$tmp/result.txt"
+      fi
+      cat "$tmp/result.txt"
+    fi
   # shellcheck disable=SC2086
-  if python3 engine/produce.py run "${SLUG:-}" $cargs > "$tmp/controller.txt" 2>&1; then
+  elif python3 engine/produce.py run "${SLUG:-}" $cargs > "$tmp/controller.txt" 2>&1; then
     cat "$tmp/controller.txt"; rc=0; who=controller; order=
   else
     cat "$tmp/controller.txt"
