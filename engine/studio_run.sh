@@ -10,6 +10,11 @@
 set -uo pipefail
 # P0-B (2026-12-21): market data before any model — exit 75 parks the request until the next rung (16:00/16:30/17:30/19:00 IST
 # for post-market), exit 1 blocks it; zero model calls either way (engine/market_gate.py)
+# 2026-12-22: the 06:45 readiness cron fired at 13:00 IST (GitHub delayed it 6 h), after the post — the report is also written here,
+# before any model, so every pre/post-market build has its own (zero model calls; never stops the build)
+case "${KIND:-}" in premarket|postmarket)
+  python3 engine/readiness.py --slug "$SLUG" --kind "$KIND" --write > /dev/null 2>&1 || echo "::warning::readiness report not written";;
+esac
 grc=0; python3 engine/market_gate.py gate "${KIND:-}" "${SLUG:-}" || grc=$?
 [ "$grc" -eq 0 ] || exit 1
 mode=$(python3 -c 'import json;print((json.load(open("studio/model-routing.json")).get("primary") or {}).get("mode",""))')
