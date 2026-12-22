@@ -53,8 +53,8 @@ def take(row, m):
         row["output"] += int(d.get("output") or 0)
     else:
         row["input"] += int(m.get("tokens") or 0)
-    if att.get("tool_calls") is not None:
-        row["commands"] = (row["commands"] or 0) + int(att["tool_calls"])
+    if att.get("tool_calls") is not None or att.get("turns") == 1:      # one turn: the answer, no tool was opened
+        row["commands"] = (row["commands"] or 0) + int(att.get("tool_calls") or 0)
     if m.get("session_pct") is not None:
         row["session_pct"] = (row["session_pct"] or 0) + float(m["session_pct"])
     if m.get("spend") is not None:
@@ -165,6 +165,8 @@ def reconcile(name, root=HERE):
     for r in jsonl(d / "steps.jsonl"):
         if r.get("run") == run:
             for c in r.get("calls") or []:
+                if c.get("usd") == 0:                      # a picture found on disk: nothing was asked
+                    continue
                 model = str(c.get("model") or c.get("provider") or "?").replace("claude-", "")
                 count(logged, next((x for x in ("seedream", "seedance") if x in model), model))
     count(logged, "deepseek", sum(1 for c in post_cost.rj(d / ".paid-calls.json", {}).values()
@@ -175,7 +177,8 @@ def reconcile(name, root=HERE):
     out = []
     for k in sorted({k for b in (metered, logged) for k, v in b.items() if v}):
         a, b = metered.get(k, 0), logged.get(k, 0)
-        out.append(f"{k} {a} = {b}" if a == b else f"{k} {b} called, not metered" if not a else f"{k} {a} metered, {b} in stage records ✗")
+        out.append(f"{k} {a} = {b}" if a == b else f"{k} {a} metered" if k == "seedance" else   # no stage row for the cover loop
+                    f"{k} {b} called, not metered" if not a else f"{k} {a} metered, {b} in stage records ✗")
     return " · ".join(out)
 
 

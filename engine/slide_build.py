@@ -415,7 +415,7 @@ def art(slug, nums=None):
     spec = load(slug)
     import compose
     N = len(spec["slides"])
-    made, missed = 0, []
+    made, missed, bought = 0, [], []
     pack, allowed = facts(slug), layouts()
     for n, s in enumerate(spec["slides"], 1):
         if (nums and n not in nums) or not compose.composable(s, n, N) or s.get("seedreamAssets") or not s.get("art"):
@@ -455,6 +455,15 @@ def art(slug, nums=None):
                 image_trial.record(folder(slug), n, "reused" if result.get("reused") else "generated", path, result.get("usage"))
             made += 1
             save(slug, spec)
+            if not result.get("reused"):            # a picture found on disk is no purchase
+                import step_result as sr
+                bought.append(sr.call("seedream", f"slide {n}", model=str(result.get("model") or "seedream")))
+    if bought:                                       # test 16: 6 slide pictures billed, none in the step rows
+        import step_result as sr
+        try:
+            sr.record(slug, sr.StepResult("slide-art", "failed" if missed else "done", calls=bought, problems=list(missed)))
+        except (OSError, ValueError) as exc:
+            print(f"(step row not written: {exc})", file=sys.stderr)
     print("\n".join([f"{made} picture(s) made", *missed]))
     art.missed = missed                            # an outage, not a refusal: the art stage waits and buys only these
     return made
