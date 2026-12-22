@@ -3,9 +3,12 @@
   "kind": "revise",
   "note": "Cover option c",
   "added": "2026-12-22T18:45:42+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_redo": "plan,slides,art",
   "controller_keep": "creative",
-  "why": "TEST BUILD 5 (Archit 2026-12-22, not for publishing): re-plan with the house-rule checks now on the plan, the render's figure check in the slide words call, then the code controller to the end; the planner continues anything it cannot finish."
+  "why": "TEST BUILD 5 (Archit 2026-12-22, not for publishing): re-plan with the house-rule checks now on the plan, the render's figure check in the slide words call, then the code controller to the end; the planner continues anything it cannot finish.",
+  "started": "2026-12-22T18:48:40+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
