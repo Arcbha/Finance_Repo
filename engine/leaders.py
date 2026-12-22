@@ -5,6 +5,7 @@ One matcher for every place that asks "does this story need a leader's face?":
   python3 engine/leaders.py need <slug>       which groups the story names, with example faces (exit 0 either way)
   python3 engine/leaders.py strategy <slug>   BEFORE cover options: cover-strategy.md (or carousel.json/poster.json leaderFace)
                                               must name the face or a reasoned `leaderFace none` — exit 1 otherwise
+  python3 engine/leaders.py record <slug>     the controller's art stage: the strategy's face → carousel.json leaderFace + photo
   python3 engine/leaders.py check <slug>      the publish gate "Business face" (also called by carousel.py)
 The story text is the post's notes.md + carousel.json (+ cover-strategy.md for `need`/`strategy`); studio/leaders.json is the list.
 """
@@ -91,8 +92,20 @@ def leader_face(d):
     return {}
 
 
+def story_text(d):
+    """what the post tells: carousel.json alone once its slides cite facts (the cited facts ride on each slide's `fact`), so a
+    business named only in an unused fact (test 14: Mahindra in F10, on no slide) asks for no face; notes.md + carousel.json
+    otherwise"""
+    spec = read(d / "carousel.json")
+    try:
+        cited = any(isinstance(s, dict) and s.get("cite") for s in json.loads(spec or "{}").get("slides") or [])
+    except ValueError:
+        cited = False
+    return spec if cited else read(d / "notes.md") + spec
+
+
 def story_hits(d, with_strategy=False):
-    text = read(d / "notes.md") + read(d / "carousel.json")
+    text = story_text(d)
     if with_strategy:
         text += read(d / "cover-strategy.md")
     return hits(text)
@@ -119,9 +132,11 @@ def check(d):
                                         "{people: [...]} for several faces — missing")
 
 
-def strategy(d):
-    """before the cover options: the face is named in the strategy (or recorded), not discovered at the final audit"""
-    hit = story_hits(d, with_strategy=True)
+def strategy(d, plan_text=None):
+    """before the cover options: the face is named in the strategy (or recorded), not discovered at the final audit.
+    plan_text: a strategy not yet on disk (creative_director checks Opus's answer before anything is written or bought)"""
+    hit = hits(story_text(d) + (plan_text or "")) if plan_text is not None \
+        else story_hits(d, with_strategy=True)
     if not hit:
         return True, "no listed business in the story"
     lf = leader_face(d)
@@ -130,7 +145,7 @@ def strategy(d):
     people = [e.get("person") for e in entries(lf) if isinstance(e, dict) and e.get("person")]
     if people:
         return True, f"leaderFace {' + '.join(people)}"
-    plan = read(d / "cover-strategy.md").lower()
+    plan = (plan_text if plan_text is not None else read(d / "cover-strategy.md")).lower()
     faces = [face_name(f) for g in hit for f in g["faces"]]
     named = [f for f in faces if bare(f).lower() in plan]
     if named:
@@ -151,7 +166,7 @@ def need_line(slug):
     hit = story_hits(d, with_strategy=True)
     if not hit:
         return ""
-    text = read(d / "notes.md") + read(d / "carousel.json")
+    text = story_text(d)
     parts = []
     for g in hit:
         pick, together = suggest(text, g)
@@ -168,7 +183,85 @@ def need_line(slug):
               "together (succession, heirs, a split). carousel.json leaderFace (a list for several)" + got)
 
 
+UA = {"User-Agent": "rm-studio/1.0 (carousel engine)"}
+
+
+def wiki_photo(person):
+    """(image URL, page URL) of the person's lead picture on Wikipedia, or (None, None) — no model call, no key"""
+    import urllib.parse
+    import urllib.request
+    t = urllib.parse.quote(bare(person).replace(" ", "_"))
+    try:
+        req = urllib.request.Request(f"https://en.wikipedia.org/api/rest_v1/page/summary/{t}", headers=UA)
+        j = json.loads(urllib.request.urlopen(req, timeout=20).read())
+    except Exception:                                    # noqa: BLE001 — the caller records "none" with the reason
+        return None, None
+    img = (j.get("originalimage") or j.get("thumbnail") or {}).get("source")
+    return img, (j.get("content_urls") or {}).get("desktop", {}).get("page")
+
+
+def record(slug, fetch=wiki_photo):
+    """the controller's face step (art stage, before Seedream): what the strategy decided becomes carousel.json leaderFace.
+    A named leader → their real photo (Wikipedia's lead picture, upscaled when small) on the story slide that names the
+    business, which then needs no Seedream picture; `No leader face: <reason>` → leaderFace.none. Test 15 (2026-12-22): the
+    options stopped on the leader check after Opus had answered, and nothing in the controller fetched the face."""
+    d = post_dir(slug)
+    if not d or not applies(slug) or leader_face(d):
+        return "nothing to do"
+    hit = story_hits(d)
+    if not hit:
+        return "no listed business in the story"
+    spec = json.loads(read(d / "carousel.json"))
+    slides = spec.get("slides") or []
+    plan = read(d / "cover-strategy.md")
+    m = re.search(r"(?i)no leader face:\s*(.+)", plan)
+    if m and len(m.group(1).split()) >= NONE_WORDS:
+        spec["leaderFace"] = {"none": m.group(1).strip()}
+        (d / "carousel.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
+        return "leaderFace none: " + m.group(1).strip()[:80]
+    out = []
+    for g in hit:
+        words = [k.strip().lower() for k in g["match"]]
+        n = next((i for i, s in enumerate(slides[1:-1], 2) if any(re.search(r"\b" + re.escape(w) + r"\b", json.dumps(
+            {k: s.get(k) for k in ("heading", "title", "dek", "sub", "fact", "copy", "who")}, ensure_ascii=False).lower())
+            for w in words)), None)
+        if not n:
+            continue                                     # named only in the notes (a fact no slide uses)
+        named = [face_name(f) for f in g["faces"] if bare(face_name(f)).lower() in plan.lower()]
+        person = (named or suggest(read(d / "notes.md") + json.dumps(slides[n - 1]), g)[0])[0]
+        img, page = fetch(person)
+        if not img:
+            continue
+        import subprocess
+        import urllib.request
+        rel = f"assets/leader-{re.sub(r'[^a-z0-9]+', '-', bare(person).lower()).strip('-')}{Path(img).suffix.lower() or '.jpg'}"
+        (d / "assets").mkdir(exist_ok=True)
+        try:
+            (d / rel).write_bytes(urllib.request.urlopen(urllib.request.Request(img, headers=UA), timeout=30).read())
+        except Exception:                                # noqa: BLE001
+            continue
+        try:
+            from PIL import Image
+            if min(Image.open(d / rel).size) < 1080:
+                subprocess.run([sys.executable, str(ROOT / "engine/upscale.py"), str(d / rel), "-o", str(d / rel),
+                                "--min-short", "1350"], cwd=ROOT, capture_output=True, timeout=900)
+        except Exception:                                # noqa: BLE001 — a small picture is caught by "Photo resolution"
+            pass
+        s = slides[n - 1]
+        s["seedreamAssets"] = [str((d / rel).relative_to(ROOT))]
+        s["medium"] = "photo"
+        out.append({"person": bare(person), "slide": n, "photo": rel, "source": page or img})
+    if not out:
+        return "no story slide names the business, or no photo found — the Business face gate decides"
+    spec["leaderFace"] = out[0] if len(out) == 1 else out
+    (d / "carousel.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
+    return " + ".join(f"{e['person']} · slide {e['slide']}" for e in out)
+
+
 def main(argv):
+    if len(argv) == 3 and argv[1] == "record":
+        print(record(argv[2]))
+        return 0
     if len(argv) != 3 or argv[1] not in ("need", "strategy", "check"):
         sys.exit(__doc__)
     cmd, slug = argv[1], argv[2]
