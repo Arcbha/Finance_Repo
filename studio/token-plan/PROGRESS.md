@@ -45,7 +45,10 @@ Rules while working:
       found only after a full render. preflight now runs grammar.dek_problems (the audit's own check, without the
       rendered words) on the same slides, and it is a copy gate: the full render stops until the deks fit (S5b).
 - [ ] S6 deterministic slides/render: slide_build output rendered without a Flash loop
-- [ ] S7 one combined review (cold_read.py) instead of desk-editor + cold-reader + freshness as separate agents
+- [x] S7a combined review widened: cold_read.combined() now honours phase_slugs; 7_blind_review on for evening-2026-12-22
+      and all of 23 Dec (premarket via trial_slugs). build-now.md: a combined review replaces the freshness agent and the
+      desk-editor final; "Review held" = audit not PASS → no review of any kind before it passes.
+- [ ] S7b after 23 Dec: if the combined desk.md finals pass jobs.py done, 7_blind_review on for every post
 - [x] S8a deep-dive menu from one DeepSeek call: engine/menu_one.py (Python gathers, excludes, fetches 10 texts in 4 s,
       one tool-free call ~4k tokens, validates figures/sources/lenses) replaces a Sonnet storyteller + Sol desk-editor
       (menu-evening-2026-12-21: 3.8M tokens, 7 % of a Claude session). Switch 8_menu_one, on for menu-evening-2026-12-22
