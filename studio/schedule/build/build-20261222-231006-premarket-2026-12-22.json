@@ -3,9 +3,12 @@
   "kind": "revise",
   "note": "Cover option c",
   "added": "2026-12-22T23:10:06+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
   "controller_redo": "selection,facts,plan,creative,slides,layout,options,pick,art,render,loop,review,certify,done",
-  "why": "TEST BUILD 12 (Archit 2026-12-22, not for publishing): fresh from scratch on current main (PR 437's new pictures per story, bullets under bullets, the newest sources for the fact pack, no stale freshness verdict). Controller only, no planner."
+  "why": "TEST BUILD 12 (Archit 2026-12-22, not for publishing): fresh from scratch on current main (PR 437's new pictures per story, bullets under bullets, the newest sources for the fact pack, no stale freshness verdict). Controller only, no planner.",
+  "started": "2026-12-22T23:16:41+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
