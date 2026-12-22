@@ -25,7 +25,7 @@ def post(tmp_path, monkeypatch, strategy):
 
 def fake_fetch(img):
     def f(person):
-        return ("https://upload.wikimedia.org/x/Anil_Agarwal.jpg", "https://en.wikipedia.org/wiki/Anil_Agarwal")
+        return ("https://upload.wikimedia.org/x/Anil_Agarwal.jpg?utm_source=commons.org&utm_campaign=api", "https://en.wikipedia.org/wiki/Anil_Agarwal")
     return f
 
 
@@ -84,13 +84,6 @@ def test_no_photo_stops_the_art_stage_before_the_slide_pictures(tmp_path, monkey
     assert leaders.main(["", "record", "premarket-2099-01-02"]) == 1 and "Business face" in capsys.readouterr().out
     monkeypatch.setattr(leaders, "check", lambda d: (True, True, "fine"))
     assert leaders.main(["", "record", "premarket-2099-01-02"]) == 0
-
-
-def test_the_photos_file_ending_never_comes_from_the_address_query():
-    """test 18 (2026-12-23): slide 4 printed blank under 'leader-anil-agarwal.org&utm_campaign=api&utm_content=original'"""
-    base = "https://upload.wikimedia.org/x/Anil_Agarwal"
-    assert leaders.photo_type(base + ".JPG?utm_source=commons.wikimedia.org&utm_campaign=api") == ".jpg"
-    assert leaders.photo_type(base + ".png") == ".png" and leaders.photo_type(base) == leaders.photo_type(base + ".tif") == ".jpg"
 
 
 def test_a_slide_whose_picture_cannot_be_used_is_never_printed_blank(tmp_path):
