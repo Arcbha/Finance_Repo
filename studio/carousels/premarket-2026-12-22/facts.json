@@ -1,286 +1,299 @@
 {
  "slug": "premarket-2026-12-22",
- "at": "2026-12-22T22:53:48",
+ "at": "2026-12-23T00:52:53",
  "facts": [
   {
    "id": "F01",
-   "text": "Spot gold fell 0.1% to $3,614.83 per ounce on Tuesday, 22 December, after touching its lowest since 2 December earlier in the session.",
-   "who": "Indian retail gold investors",
+   "text": "Vedanta Aluminium approved a ₹3,400 crore share buyback at ₹425 per share on Tue 22 Dec 2026.",
+   "who": "Vedanta Aluminium shareholders and Indian retail investors",
    "sources": [
-    "S01"
+    "S13",
+    "S14",
+    "S15"
    ],
    "figures": [
-    "0.1%",
-    "3614.83"
+    "3400cr",
+    "425"
    ],
    "verified_in": [
-    "S01"
+    "S14"
    ],
    "cited": [
-    "S01"
+    "S13",
+    "S14",
+    "S15"
    ],
    "status": "OK",
    "reason": "article"
   },
   {
    "id": "F02",
-   "text": "Gold lost over 16% so far in 2026, putting bullion on track for its biggest annual decline since 2013.",
-   "who": "Indian retail gold investors",
+   "text": "Vedanta Aluminium set a record date of Tue 29 Dec 2026 for its ₹3,400 crore buyback of up to 8 crore shares.",
+   "who": "Vedanta Aluminium shareholders",
    "sources": [
-    "S01"
+    "S13",
+    "S14",
+    "S15"
    ],
    "figures": [
-    "16%"
+    "3400cr",
+    "8cr"
    ],
-   "verified_in": [],
+   "verified_in": [
+    "S14"
+   ],
    "cited": [
-    "S01"
+    "S13",
+    "S14",
+    "S15"
    ],
-   "status": "DROPPED",
-   "reason": "no_match"
+   "status": "OK",
+   "reason": "article"
   },
   {
    "id": "F03",
-   "text": "The Fed last raised rates by a quarter of a percentage point to the 4.00%-4.25% range on 9 December; traders see an 85% chance of a January hike.",
-   "who": "Investors tracking US interest rates",
+   "text": "Vedanta Aluminium's ₹425 buyback price is a 23.6% premium to the stock's closing price on Tue 22 Dec 2026.",
+   "who": "Vedanta Aluminium shareholders",
    "sources": [
-    "S01"
+    "S13",
+    "S14"
    ],
    "figures": [
-    "4.00%",
-    "4.25%",
-    "85%"
+    "23.6%",
+    "425"
    ],
-   "verified_in": [
-    "S01"
-   ],
+   "verified_in": [],
    "cited": [
-    "S01"
+    "S13",
+    "S14"
    ],
-   "status": "OK",
-   "reason": "article"
+   "status": "DROPPED",
+   "reason": "no_match"
   },
   {
    "id": "F04",
-   "text": "City Union Bank shares rose about 4% on 22 December after a 7.66% plunge on Monday, their biggest fall since February 2023; the stock is down 23% over one month.",
-   "who": "Banking sector investors",
+   "text": "Vedanta Aluminium shares closed 0.39% lower at ₹343.75 on Tue 22 Dec 2026.",
+   "who": "Vedanta Aluminium shareholders",
    "sources": [
-    "S02"
+    "S13",
+    "S14"
    ],
    "figures": [
-    "23%",
-    "4%",
-    "7.66%"
+    "0.39%",
+    "343.75"
+   ],
+   "verified_in": [
+    "S13",
+    "S14"
+   ],
+   "cited": [
+    "S13",
+    "S14"
+   ],
+   "status": "OK",
+   "reason": "corroborated"
+  },
+  {
+   "id": "F05",
+   "text": "Nvidia shares fell 5.3% on Tue 22 Dec 2026 as chip stocks sold off on proposed US chip export curbs to China.",
+   "who": "Global equity investors and Indian retail investors tracking AI stocks",
+   "sources": [
+    "S10"
+   ],
+   "figures": [
+    "5.3%"
    ],
    "verified_in": [],
    "cited": [
-    "S02"
+    "S10"
    ],
    "status": "DROPPED",
    "reason": "no_match"
   },
   {
-   "id": "F05",
-   "text": "Capri Global Capital raised ₹3,500 crore through a QIP, allotting approximately 159.1 million equity shares at ₹220 apiece; the issue closed on 21 December 2026.",
-   "who": "Capri Global shareholders and NBFC investors",
+   "id": "F06",
+   "text": "Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the chip export-curb selloff.",
+   "who": "Global equity investors",
    "sources": [
-    "S04"
+    "S10"
    ],
    "figures": [
-    "159.1million",
-    "220",
-    "3500cr"
+    "8%"
    ],
    "verified_in": [
-    "S04"
+    "S10"
    ],
    "cited": [
-    "S04"
+    "S10"
    ],
    "status": "OK",
    "reason": "article"
   },
   {
-   "id": "F06",
-   "text": "Capri Global Capital shares fell 8.5% on 22 December, extending losses to 15.4% over two trading sessions; gold loans account for approximately 46–48% of its total loan book.",
-   "who": "Capri Global shareholders and gold-loan sector investors",
-   "sources": [
-    "S04"
-   ],
-   "figures": [
-    "15.4%",
-    "46",
-    "48%",
-    "8.5%"
-   ],
-   "verified_in": [],
-   "cited": [
-    "S04"
-   ],
-   "status": "DROPPED",
-   "reason": "no_match"
-  },
-  {
    "id": "F07",
-   "text": "Kross shares rose 19% to a day's high of ₹284.30 on 22 December, their biggest intraday gain since listing in September 2024, with 12.2 million shares traded as of 1:45 PM.",
-   "who": "Small-cap retail investors",
+   "text": "Broadcom shares shed 5.2% on Tue 22 Dec 2026 amid the semiconductor selloff.",
+   "who": "Global equity investors",
    "sources": [
-    "S05"
+    "S10"
    ],
    "figures": [
-    "12.2million",
-    "19%",
-    "284.30"
+    "5.2%"
    ],
-   "verified_in": [],
+   "verified_in": [
+    "S10"
+   ],
    "cited": [
-    "S05"
+    "S10"
    ],
-   "status": "DROPPED",
-   "reason": "no_match"
+   "status": "OK",
+   "reason": "article"
   },
   {
    "id": "F08",
-   "text": "Kross reported Q2FY27 profit after tax of ₹19.69 crore, up 143.5% year-on-year from ₹8.08 crore, with revenue up 79% to ₹235 crore.",
-   "who": "Kross shareholders",
+   "text": "South Korea's Kospi declined 2.2% to 5,173.41 on Tue 22 Dec 2026 as chip stocks came under pressure.",
+   "who": "Asian equity investors",
    "sources": [
-    "S05"
+    "S12"
    ],
    "figures": [
-    "143.5%",
-    "19.69cr",
-    "235cr",
-    "27",
-    "79%",
-    "8.08cr"
+    "2%",
+    "5173.41"
    ],
-   "verified_in": [],
+   "verified_in": [
+    "S12"
+   ],
    "cited": [
-    "S05"
+    "S12"
    ],
-   "status": "DROPPED",
-   "reason": "no_match"
+   "status": "OK",
+   "reason": "article"
   },
   {
    "id": "F09",
-   "text": "AGI Infra shares were locked in a 20% lower circuit at ₹306.40 on the BSE as of 2:00 PM on 22 December, following reports of Enforcement Directorate raids in Punjab.",
-   "who": "Small-cap retail investors",
+   "text": "Japan's Nikkei 225 fell 0.7% to 61,013.60 on Tue 22 Dec 2026.",
+   "who": "Asian equity investors",
    "sources": [
-    "S07"
+    "S12"
    ],
    "figures": [
-    "20%",
-    "306.40"
+    "0.7%",
+    "61013.60"
    ],
    "verified_in": [
-    "S07"
+    "S12"
    ],
    "cited": [
-    "S07"
+    "S12"
    ],
    "status": "OK",
    "reason": "article"
   },
   {
    "id": "F10",
-   "text": "AGI Infra raised ₹275 crore through a QIP, allotting 1.03 crore equity shares at ₹265 apiece; promoters' shareholding declined to 65.83% from 71.29%.",
-   "who": "AGI Infra shareholders",
+   "text": "Nasdaq 100 futures fell 1% on Tue 22 Dec 2026 as chip stocks slid on China curbs.",
+   "who": "Global equity investors",
    "sources": [
-    "S07"
+    "S12"
    ],
    "figures": [
-    "1.03cr",
-    "265",
-    "275cr",
-    "65.83%",
-    "71.29%"
+    "1%",
+    "100"
    ],
-   "verified_in": [],
+   "verified_in": [
+    "S12"
+   ],
    "cited": [
-    "S07"
+    "S12"
    ],
-   "status": "DROPPED",
-   "reason": "no_match"
+   "status": "OK",
+   "reason": "article"
   },
   {
    "id": "F11",
-   "text": "Acko Technology & Services filed a DRHP with Sebi for an IPO comprising a fresh issue of Rs 1,250 crore and an offer for sale of up to 1.9 crore shares.",
-   "who": "IPO and retail investors",
+   "text": "Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions.",
+   "who": "Indian retail investors and importers",
    "sources": [
-    "S09"
+    "S12"
    ],
    "figures": [
-    "1.9cr",
-    "1250cr"
+    "91"
    ],
    "verified_in": [
-    "S09"
+    "S12"
    ],
    "cited": [
-    "S09"
+    "S12"
    ],
    "status": "OK",
    "reason": "article"
   },
   {
    "id": "F12",
-   "text": "Nvidia shares fell 5.3% on 22 December, Broadcom shed 5.2% and AMD plunged 8% as chip export curbs triggered an AI stock selloff.",
-   "who": "Indians invested in US tech stocks and AI theme funds",
+   "text": "About 53% of India's exports to the US may face an extra 17% duty under the proposed Section 301 tariff measures, per a report cited on Tue 22 Dec 2026.",
+   "who": "Indian exporters and retail investors",
    "sources": [
-    "S10"
+    "S20",
+    "S21"
    ],
    "figures": [
-    "5.2%",
-    "5.3%",
-    "8%"
+    "17%",
+    "301",
+    "53%"
    ],
-   "verified_in": [],
+   "verified_in": [
+    "S20"
+   ],
    "cited": [
-    "S10"
+    "S20",
+    "S21"
    ],
-   "status": "DROPPED",
-   "reason": "no_match"
+   "status": "OK",
+   "reason": "article"
   },
   {
    "id": "F13",
-   "text": "X",
-   "who": "Investors tracking global markets",
+   "text": "About 40% of India's exports to the US are expected to be exempted from additional tariffs under the proposed interim trade deal, per a report cited on Tue 22 Dec 2026.",
+   "who": "Indian exporters and retail investors",
    "sources": [
-    "S03"
+    "S20",
+    "S21"
+   ],
+   "figures": [
+    "40%"
+   ],
+   "verified_in": [
+    "S20"
+   ],
+   "cited": [
+    "S20",
+    "S21"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F14",
+   "text": "India and the US announced the substantial conclusion of negotiations for an interim Bilateral Trade Agreement on 14 Dec 2026.",
+   "who": "Indian exporters and retail investors",
+   "sources": [
+    "S20",
+    "S21"
    ],
    "figures": [],
    "verified_in": [],
    "cited": [
-    "S03"
+    "S20",
+    "S21"
    ],
    "status": "HOLD",
    "reason": "no_checkable_figure"
-  },
-  {
-   "id": "F14",
-   "text": "Nifty 50 closed at 25562.55 on Monday, 21 December.",
-   "who": "Indian equity investors",
-   "sources": [
-    "S07"
-   ],
-   "figures": [
-    "25562.55"
-   ],
-   "verified_in": [
-    "M04"
-   ],
-   "cited": [
-    "S07"
-   ],
-   "status": "DROPPED",
-   "reason": "no_match"
   }
  ],
  "usage": {
-  "input_tokens": 211,
+  "input_tokens": 4877,
   "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 4864,
-  "output_tokens": 1057,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 997,
   "service_tier": "standard",
   "output_tokens_details": {
    "thinking_tokens": 0,

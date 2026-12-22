@@ -196,7 +196,9 @@ def draft(slug, brief="", quotes=None, single_source=False):
     texts = independent_sources(source_texts(slug))
     if len(texts) < 2:
         sys.exit("fewer than two sources fetched — run `fact_pack.py sources` first")
-    ids = sorted(texts)[:MAX_SOURCES]
+    # the newest sources first: sources.json only grows, so a re-run took the first run's articles and dropped the stories
+    # gathered since (test 11 run 3 of premarket-2026-12-22: 2 usable facts of 8)
+    ids = sorted(sorted(texts, key=lambda k: int(re.sub(r"\D", "", k) or 0))[-MAX_SOURCES:])
     body = "\n\n".join(f"=== {sid} ===\n{digest(texts[sid])}" for sid in ids)
     if quotes:
         brief += "\nFor indices discussed in the articles, use the dated exchange-session close below. Never label an intraday figure as the close. Do not invent a news citation. Write '[index] closed at [value] on [day Mon]'."

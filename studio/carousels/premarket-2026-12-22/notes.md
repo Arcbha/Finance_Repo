@@ -4,25 +4,32 @@
 
 | key | fact (as it goes on screen) | who | source 1 | source 2 | status |
 |---|---|---|---|---|---|
-| F01 | Spot gold fell 0.1% to $3,614.83 per ounce on Tuesday, 22 December, after touching its lowest since 2 December earlier in the session. | Indian retail gold investors | S01 | — | OK |
-| F03 | The Fed last raised rates by a quarter of a percentage point to the 4.00%-4.25% range on 9 December; traders see an 85% chance of a January hike. | Investors tracking US interest rates | S01 | — | OK |
-| F05 | Capri Global Capital raised ₹3,500 crore through a QIP, allotting approximately 159.1 million equity shares at ₹220 apiece; the issue closed on 21 December 2026. | Capri Global shareholders and NBFC investors | S04 | — | OK |
-| F09 | AGI Infra shares were locked in a 20% lower circuit at ₹306.40 on the BSE as of 2:00 PM on 22 December, following reports of Enforcement Directorate raids in Punjab. | Small-cap retail investors | S07 | — | OK |
-| F11 | Acko Technology & Services filed a DRHP with Sebi for an IPO comprising a fresh issue of Rs 1,250 crore and an offer for sale of up to 1.9 crore shares. | IPO and retail investors | S09 | — | OK |
-| F90 | GIFT Nifty was at 25,530.50 at 22-Dec-2026 22:49 IST, +0.17% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) | traders before the open | Groww market data | — | OK |
+| F01 | Vedanta Aluminium approved a ₹3,400 crore share buyback at ₹425 per share on Tue 22 Dec 2026. | Vedanta Aluminium shareholders and Indian retail investors | S14 | — | OK |
+| F02 | Vedanta Aluminium set a record date of Tue 29 Dec 2026 for its ₹3,400 crore buyback of up to 8 crore shares. | Vedanta Aluminium shareholders | S14 | — | OK |
+| F04 | Vedanta Aluminium shares closed 0.39% lower at ₹343.75 on Tue 22 Dec 2026. | Vedanta Aluminium shareholders | S13 | S14 | OK |
+| F06 | Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the chip export-curb selloff. | Global equity investors | S10 | — | OK |
+| F07 | Broadcom shares shed 5.2% on Tue 22 Dec 2026 amid the semiconductor selloff. | Global equity investors | S10 | — | OK |
+| F08 | South Korea's Kospi declined 2.2% to 5,173.41 on Tue 22 Dec 2026 as chip stocks came under pressure. | Asian equity investors | S12 | — | OK |
+| F09 | Japan's Nikkei 225 fell 0.7% to 61,013.60 on Tue 22 Dec 2026. | Asian equity investors | S12 | — | OK |
+| F10 | Nasdaq 100 futures fell 1% on Tue 22 Dec 2026 as chip stocks slid on China curbs. | Global equity investors | S12 | — | OK |
+| F11 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions. | Indian retail investors and importers | S12 | — | OK |
+| F12 | About 53% of India's exports to the US may face an extra 17% duty under the proposed Section 301 tariff measures, per a report cited on Tue 22 Dec 2026. | Indian exporters and retail investors | S20 | — | OK |
+| F13 | About 40% of India's exports to the US are expected to be exempted from additional tariffs under the proposed interim trade deal, per a report cited on Tue 22 Dec 2026. | Indian exporters and retail investors | S20 | — | OK |
+| F90 | GIFT Nifty was at 25,560.00 at 23-Dec-2026 00:46 IST, +0.28% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) | traders before the open | Groww market data | — | OK |
 
-- S01 — https://economictimes.indiatimes.com/markets/commodities/news/gold-hits-near-three-week-low-us-inflation-data-in-focus/articleshow/136936763.cms
-- S04 — https://www.livemint.com/market/stock-market-news/capri-global-capital-shares-plunge-15-in-2-sessions-gold-loan-jitters-overshadow-3-500-crore-qip-fundraising-buy-11797920874124.html
-- S07 — https://www.livemint.com/market/stock-market-news/agi-infra-share-price-crashes-20-to-lower-circuit-biggest-fall-since-mainboard-listing-heres-why-11797928486584.html
-- S09 — https://economictimes.indiatimes.com/markets/ipos/fpos/acko-files-drhp-for-rs-3000-crore-ipo-with-sebi-what-the-draft-papers-reveal/articleshow/136940837.cms
+- S10 — https://www.livemint.com/market/stock-market-news/us-markets-today-nvidia-falls-5-amd-drops-8-as-chip-export-curbs-trigger-ai-stock-selloff-nasdaq-100-sinks-2-11797954495485.html
+- S12 — https://www.livemint.com/market/stock-market-news/us-markets-today-nasdaq-futures-fall-1-as-chip-stocks-slide-on-china-curbs-crude-oil-fuels-inflation-worries-11797936098448.html
+- S13 — https://www.livemint.com/market/stock-market-news/vedanta-aluminium-share-buyback-stock-repurchase-plan-size-per-share-price-and-record-date-full-details-11797955024073.html
+- S14 — https://www.livemint.com/market/stock-market-news/vedanta-aluminium-share-buyback-anil-agarwal-s-firm-approves-rs-3-400-crore-plan-at-rs-425-apiece-check-record-date-11797936037138.html
+- S20 — https://www.livemint.com/news/world/why-us-trade-deal-may-offer-limited-relief-to-indian-exporters-know-section-301-duties-and-why-53-of-exports-face-them-11797959382911.html
 
 ## Structure
 
-HOOK: US rate bets reach Indian investors
-LOCK-IN (proof): US traders expect a January rate hike
-BODY 1 — slides 3 — insight: Interest rate expectations can affect Indian investors through global gold prices and currency movements.
-REHOOK 1: Capri Global raises money by issuing shares
-BODY 2 — slides 5, 6 — insight: Company investigations and new share offerings affect investors through different mechanisms, from liquidity to ownership.
-CLOSING: For Indian investors, US rate expectations can influence where global money flows.
-CTA: Follow The Rupee Magazine for tomorrow's market picture
+HOOK: Chip selloff reaches Asia before India opens
+LOCK-IN (proof): Global equity investors saw chip export curbs spark a selloff.
+BODY 1 — slides 3 — insight: Falling South Korean stocks show how semiconductor worries travel between markets.
+REHOOK 1: The chip selloff has travelled beyond the US.
+BODY 2 — slides 4, 5, 6 — insight: Indian companies face separate pressures from imported oil, proposed tariffs and company-specific developments.
+CLOSING: Indian investors could see higher oil costs squeeze company profits.
+CTA: Follow The Rupee Magazine for India's next market cues
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓

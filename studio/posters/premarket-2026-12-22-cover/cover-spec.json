@@ -3,14 +3,14 @@
   {
    "id": "a",
    "kind": "same-art",
-   "title": "The long ribbon",
-   "idea": "A ribbon flows out of a far-off American-style domed building and wraps an Indian investor, who has to move with it. US rate bets become a pull you can see.",
-   "beats": "See the dancer in marigold, follow the ribbon back to the white dome, then read that US rate bets reach Indian investors.",
-   "alt": "Illustration of an Indian investor in a marigold kurta, spun by long ribbons streaming from a small white domed building, on a plain cyan ground.",
+   "title": "The wave at the shutter",
+   "idea": "A tall wave made of black microchips curls towards a small Indian shop whose shutter is only half up. The shopkeeper peers out: the selloff has arrived before opening time.",
+   "beats": "See the wave, notice it is made of chips, find the shopkeeper under the half-open shutter, then read that Asia has already been hit.",
+   "alt": "Illustration of a wave of black microchips curling towards a small Indian shop as its shopkeeper looks out from under a half-open orange shutter.",
    "art": {
-    "prompt": "Contemporary editorial illustration, vertical 4:5. In the upper part of the frame, between 12% and 56% of the height, an Indian man in a marigold orange kurta and white trousers is caught mid-spin on one foot, arms wide, his expression surprised but steady. Long flowing ribbons in orchid pink, deep blue and white stream out of the doorway of a small white neoclassical domed government building at the upper right and loop once around his waist and arm. Smooth simplified shapes, confident tapering curves, flat colour with soft grain shading. The whole ground is one flat, even cyan, hex 8FDCEB. The top 11% of the frame is empty flat cyan. The entire lower 42% of the frame is empty flat cyan with no ribbon, no shadow and no object. No text, no letters, no numbers, no logos, no flags.",
+    "prompt": "Contemporary editorial illustration, portrait 4:5. In the upper half, a towering ocean-like wave built entirely from hundreds of unmarked black square microchips with pale metal pins rises from the left and curls towards a tiny Indian neighbourhood shop at the right. The shop has a tangerine rolling metal shutter raised only halfway; a middle-aged Indian shopkeeper in a simple rose shirt leans out beneath it, wide-eyed, looking up at the wave. A few loose chips tumble from the crest. Clean confident dark ink contours, flat colour, one soft shadow tone, subtle print grain, clear morning light. The whole scene sits between 11 percent and 52 percent of the image height. The top 10 percent is completely plain flat lilac. The entire lower 46 percent is completely plain flat lilac, empty, with no objects, shadows or texture. No text, no letters, no numbers, no logos, no signs, no flags, no border.",
     "ref": [
-     "studio/artwork/bm-20261128-191440-shots-42/01.jpg"
+     "studio/artwork/bm-20261128-191440-shots-43/01.jpg"
     ],
     "size": "1280x1600",
     "position": "50% 50%"
@@ -18,16 +18,17 @@
    "label": {
     "text": "22 December · Open",
     "x": 60,
-    "y": 836,
+    "y": 760,
     "size": 28
    },
    "claim": {
     "lines": [
-     "US rate bets *reach*",
-     "Indian investors"
+     "Chip *selloff*",
+     "reaches Asia before",
+     "India opens"
     ],
     "x": 60,
-    "y": 904,
+    "y": 828,
     "w": 960,
     "size": 96,
     "ink": "type",
@@ -35,11 +36,11 @@
    },
    "dek": {
     "lines": [
-     "Traders see an 85% chance of a US rate",
-     "hike in January. Global money could follow."
+     "US chipmaker AMD sank 8%. South Korea's",
+     "Kospi fell 2.2%. India opens next."
     ],
     "x": 60,
-    "y": 1132,
+    "y": 1150,
     "w": 960,
     "size": 44,
     "ink": "type"
@@ -47,75 +48,40 @@
    "coverTest": {
     "mode": "own",
     "language": {
-     "medium": "Flat editorial illustration with soft grain shading",
-     "kept": "The dancing figure, the looping ribbons and the open pale space of the bookmark",
-     "fresh": "An Indian investor in marigold, a domed building as the ribbon's source, and a cyan ground with a clear type field"
+     "medium": "Contemporary editorial illustration with ink contours and flat colour",
+     "kept": "The bookmark's ordinary person meeting the day's news, its clean outlines and flat colour",
+     "fresh": "A microchip wave, a half-open shop shutter, a lilac field and a new composition"
     },
     "artwork": {
      "offered": [
-      "20261126-214040-shots",
-      "20261128-191440-shots-03",
-      "20261128-191440-shots-05",
-      "20261128-191440-shots-09",
-      "20261128-191440-shots-10",
-      "20261128-191440-shots-11",
       "20261128-191440-shots-14",
-      "20261128-191440-shots-17",
       "20261128-191440-shots-21",
-      "20261128-191440-shots-22",
-      "20261128-191440-shots-26",
-      "20261128-191440-shots-27",
       "20261128-191440-shots-29",
-      "20261128-191440-shots-31",
-      "20261128-191440-shots-33",
-      "20261128-191440-shots-34",
-      "20261128-191440-shots-38",
       "20261128-191440-shots-42",
-      "20261128-191440-shots-43",
-      "20261128-191440-shots-47",
-      "20261130-173110-shots-01",
-      "20261130-173110-shots-03",
-      "20261130-173110-shots-04",
-      "20261130-173110-shots-05",
-      "20261130-173110-shots-06",
-      "20261130-173110-shots-07",
-      "20261130-173110-shots-08",
-      "20261130-173110-shots-10",
-      "20261130-173110-shots-11",
-      "20261130-173110-shots-12",
-      "20261130-173110-shots-13",
-      "20261130-173110-shots-14",
-      "20261130-173110-shots-16",
-      "20261130-173110-shots-17",
-      "20261130-173110-shots-18",
-      "20261130-173110-shots-22",
-      "20261130-173110-shots-24",
-      "20261130-173110-shots-25",
-      "20261130-173110-shots-26",
-      "20261130-173110-shots-27"
+      "20261128-191440-shots-43"
      ],
      "chose": null,
-     "why": "Shots-42 is the closest fit, and the editor's note on it asks if your portfolio is dancing to the news. Its figure and ribbons fill the frame, though, leaving no quiet field for the claim, and nothing in it points to US rates. It serves as taste, not as the base.",
+     "why": "None of the offered pictures shows chips or a shock arriving before opening time, and the closest ones fill the frame where the claim and dek must sit. The newspaper reader is used as taste only.",
      "taste": {
-      "from": "20261128-191440-shots-42",
-      "took": "The dancer-and-ribbon idea and its loose, looping movement"
+      "from": "20261128-191440-shots-43",
+      "took": "An everyday character caught reacting to the news, drawn with clean contours and flat colour"
      }
     }
    },
    "motion": {
-    "action": "The ribbons ripple in a steady wave from the dome's doorway to the dancer, whose raised arm and kurta hem sway with each pass and return to the start.",
-    "still": "The domed building, the flat cyan ground and all text fields stay still."
+    "action": "Loose microchips roll up the face of the wave, tip over its crest and tumble down the curl in a steady repeating cycle.",
+    "still": "The shop, the shopkeeper, the plain lilac ground and all text fields stay still."
    }
   },
   {
    "id": "c",
    "kind": "wild",
-   "title": "The knock-on",
-   "idea": "A Newton's cradle: a globe ball showing North America strikes at one end, and a marigold flower ball swings out at the other. A move in America is felt in India without anyone touching it.",
-   "beats": "Read the claim, see the American globe at the left, follow the steel balls across, and land on the marigold swinging out at the right.",
-   "alt": "Photograph of a Newton's cradle on a cyan backdrop, with a blue globe ball showing North America at the left and an orange marigold flower ball swinging out at the right.",
+   "title": "A chip in the morning chai",
+   "idea": "A black microchip plunges into a glass of Indian cutting chai and throws up a splash. A faraway chip fall has landed in India's morning.",
+   "beats": "Read the selloff line, follow the space down to the splash, spot the microchip, then recognise the chai glass as India's morning.",
+   "alt": "Studio photograph of a black microchip plunging into a small ribbed glass of Indian chai, sending up an amber splash against a lilac background.",
    "art": {
-    "prompt": "Real studio still-life photograph, vertical 4:5. A large polished steel Newton's cradle stands on a seamless cyan paper backdrop, hex 8FDCEB, seen straight on at table height. The whole cradle, frame included, sits in the lower part of the picture, between 59% and 92% of the height, and spans about 78% of the width. Five equal balls hang from thin wires. The leftmost ball is a small deep blue globe with North America in pale relief facing the camera, resting against its neighbour. The three middle balls are plain mirror-polished steel, hanging still and touching. The rightmost ball is a dense round marigold flower head in vivid orange, swung outward to the right on taut wires, still inside the frame. Two small loose orange petals lie on the surface below it. Soft top-left key light, crisp contact shadow, 85 mm lens, fine film grain. The entire upper 56% of the picture is empty, smooth, evenly lit cyan backdrop. No text, no letters, no numbers, no logos, no flags, no people, no hands.",
+    "prompt": "Real high-speed studio photograph, portrait 4:5. One small ribbed Indian cutting-chai glass filled with milky tangerine-amber tea stands centred on a seamless lilac tabletop. One unmarked black square microchip with fine silver pins is plunging corner-first into the tea, half submerged, throwing up a crisp crown of chai with a few suspended droplets. The glass, microchip, splash and every droplet stay entirely within the lower 44 percent of the image, with the base of the glass at 93 percent of the image height. The upper 54 percent is a completely plain, evenly lit, empty lilac backdrop with no droplets, shadows or texture. Seamless matching lilac table, soft contact shadow, key light from upper left, 85 mm lens at table height, sharp liquid detail, realistic glass reflections, fine film grain. No text, no letters, no numbers, no logos, no markings on the chip, no people, no hands, no other props.",
     "ref": [],
     "size": "1280x1600",
     "position": "50% 50%"
@@ -123,29 +89,29 @@
    "label": {
     "text": "22 December · Open",
     "x": 60,
-    "y": 150,
+    "y": 144,
     "size": 28
    },
    "claim": {
     "lines": [
-     "US rate bets",
-     "*reach* Indian",
-     "investors"
+     "Chip *selloff*",
+     "reaches Asia before",
+     "India opens"
     ],
     "x": 60,
-    "y": 222,
+    "y": 212,
     "w": 960,
-    "size": 120,
+    "size": 96,
     "ink": "type",
     "emph": "accent_text"
    },
    "dek": {
     "lines": [
-     "Traders see an 85% chance of a US rate",
-     "hike in January. Global money could follow."
+     "US chipmaker AMD sank 8%. South Korea's",
+     "Kospi fell 2.2%. India opens next."
     ],
     "x": 60,
-    "y": 620,
+    "y": 536,
     "w": 960,
     "size": 44,
     "ink": "type"
@@ -153,67 +119,32 @@
    "coverTest": {
     "mode": "own",
     "language": {
-     "medium": "Studio still-life photograph",
-     "kept": "One clear object on a flat, bright colour, as in the bookmark",
-     "fresh": "A Newton's cradle with a globe at one end and a marigold at the other; neither prop appears on the recent sheet"
+     "medium": "High-speed studio still-life photograph",
+     "kept": "The taste sheet's single bold object on a clean colour field",
+     "fresh": "A microchip splashing into cutting chai, on lilac"
     },
     "artwork": {
      "offered": [
-      "20261126-214040-shots",
-      "20261128-191440-shots-03",
-      "20261128-191440-shots-05",
-      "20261128-191440-shots-09",
-      "20261128-191440-shots-10",
-      "20261128-191440-shots-11",
       "20261128-191440-shots-14",
-      "20261128-191440-shots-17",
       "20261128-191440-shots-21",
-      "20261128-191440-shots-22",
-      "20261128-191440-shots-26",
-      "20261128-191440-shots-27",
       "20261128-191440-shots-29",
-      "20261128-191440-shots-31",
-      "20261128-191440-shots-33",
-      "20261128-191440-shots-34",
-      "20261128-191440-shots-38",
       "20261128-191440-shots-42",
-      "20261128-191440-shots-43",
-      "20261128-191440-shots-47",
-      "20261130-173110-shots-01",
-      "20261130-173110-shots-03",
-      "20261130-173110-shots-04",
-      "20261130-173110-shots-05",
-      "20261130-173110-shots-06",
-      "20261130-173110-shots-07",
-      "20261130-173110-shots-08",
-      "20261130-173110-shots-10",
-      "20261130-173110-shots-11",
-      "20261130-173110-shots-12",
-      "20261130-173110-shots-13",
-      "20261130-173110-shots-14",
-      "20261130-173110-shots-16",
-      "20261130-173110-shots-17",
-      "20261130-173110-shots-18",
-      "20261130-173110-shots-22",
-      "20261130-173110-shots-24",
-      "20261130-173110-shots-25",
-      "20261130-173110-shots-26",
-      "20261130-173110-shots-27"
+      "20261128-191440-shots-43"
      ],
      "chose": null,
-     "why": "No offered picture shows a move in one place being felt in another, which is the whole story here, so the wild option builds that object from scratch.",
+     "why": "This is the wild option, so it uses its own photographic picture; no editor artwork is its base or reference.",
      "taste": {
-      "from": "20261128-191440-shots-54",
-      "took": "A single appetising object, photographed large on one flat candy colour"
+      "from": "20261127-122411-shots",
+      "took": "One instantly readable subject isolated on a plain, saturated field"
      }
     }
    },
    "motion": {
-    "action": "The marigold ball swings in and taps the row, the globe ball swings out at the left and falls back, and the marigold swings out again, in a steady repeating cycle.",
-    "still": "The three middle steel balls, the cradle frame, the cyan backdrop and all text fields stay still."
+    "action": "The microchip bobs in the chai while the splash crown rises, falls back and sends ripples to the rim in a steady repeating cycle.",
+    "still": "The glass, the table, the plain lilac backdrop and all text fields stay still."
    }
   }
  ],
  "chosen": "c",
- "why": "The cradle explains the headline in one glance: a knock at the American end moves the Indian end. It holds the larger claim on a clean field, loops naturally, and is a photograph after several illustrated covers."
+ "why": "One object tells the story at thumbnail size: a chip drops into India's morning chai. It joins the global selloff to the Indian reader without a chart, leaves a clean field for the type, and gives the loop a natural physical action. Option a tells the same story well but needs a second look to find the shopkeeper."
 }

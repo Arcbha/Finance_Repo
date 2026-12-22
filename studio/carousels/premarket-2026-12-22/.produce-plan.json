@@ -5,15 +5,18 @@
   "calls": [
     {
       "model": "sol",
-      "seconds": 86.0,
+      "seconds": 90.5,
       "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/facts.json": "aeea0f4b6afdf86c13b8423e0f0eef6ba1a6a9ef4f038148d2ef6fcac5b5a356"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/facts.json": "3ce51cb6bf62c1ef326e8df8791edecee49d566e0d9c5781b3b4978f064ef00b"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "ab9c4aa7d09385eae872f262e4dbcc7f7f3e619ef4974a1c15abc9c0f2e29df5",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/notes.md": "d68135acc32e39e3c14885a7e6464f36ee885ea16cf25c2e68fb7a55e77fce57"
-  }
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "d0c049c9aa4caf7df714fdcd36715d1a794176585881b0d90f89a71eae319db5",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/notes.md": "99363ec77a845138d17c16bb9a630622671af045b38d7b6a0ca492fb96370f27"
+  },
+  "at": "2026-12-22T19:24:24+00:00",
+  "req": "build-20261223-003553-premarket-2026-12-22",
+  "attempt": "51144471688.1"
 }

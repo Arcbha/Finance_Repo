@@ -1,28 +1,28 @@
 ## Idea
-A move in America is felt in India. The Newton's cradle shows it without a chart: the globe ball knocks, the marigold ball swings.
+A chip has fallen into India's morning chai. The selloff began elsewhere, but it is on the table before the market opens.
 
 ## Why this picture tells the news
-- The left ball is the US rate bet: an 85% chance of a January hike (F03).
-- The right ball is the Indian investor, shown as a marigold and not a flag or map.
-- The dek says money *could* follow, because the flow effect is a possibility and not a reported fact.
+- The microchip is the literal subject: AMD fell 8% and chip stocks weakened.
+- The splash is the shock spreading: South Korea's Kospi fell 2.2%.
+- The cutting-chai glass is the Indian reader's morning.
+- The picture does not predict a fall in India. GIFT Nifty was up 0.28% at 00:46 IST on 23 December, so later copy should stay open about direction.
 
 ## Palette story
-- Cyan is the clear air between the two markets, and full strength belongs to the cover only.
-- Marigold is always the Indian side, as object paint. Blue is always the US side.
-- Plum marks one word per headline. Red is only for falls, green only for rises.
+- Lilac is the calm morning; tangerine chai is the warm point of impact.
+- Crimson means a fall. Green means a rise or the buyback.
+- Full lilac belongs to the cover. Inner slides rotate paper, lavender and lime.
 
-## The series
-- **2, January hike:** the globe ball pulled back, about to drop. 85% in blue.
-- **3, gold:** the character echo. The marigold ball returns, hanging beside a gold ball that sits slightly lower. $3,614.83 in ink, 0.1% fall in red.
-- **4, Capri Global:** steel balls being added to a row, for new shares. ₹3,500 crore, at ₹220 apiece.
-- **5, AGI Infra:** one ball stopped at the bottom of its wire. 20% lower circuit at ₹306.40 in red. Say "following reports of raids" and show no police or arrest imagery.
-- **6, Acko:** a new ball being hung on the frame. Fresh issue of ₹1,250 crore, plus an offer for sale of up to 1.9 crore shares.
-- **7, December hike:** the globe ball at rest after its knock. 4.00%-4.25% in blue.
-- **8, follow:** the marigold alone on aqua, still gently swinging.
+## What each slide carries from the cover
+- **2, AMD:** the same unmarked black chip, falling alone; 8% in crimson.
+- **3, Kospi:** the character echo below; 2.2% in crimson.
+- **4, buyback:** the chai glass beside a neat stack of blank share slips; ₹3,400 crore in green.
+- **5, US tariffs:** export cartons on the same tabletop, one held back by a tangerine strap; 53% and 17% stay in ink.
+- **6, Vedanta Aluminium:** a plain aluminium tumbler with one small ripple; 0.39% in crimson.
+- **7, Brent:** a dark oil drop above the same ribbed glass; say 'above $91 a barrel'.
+- **8, follow:** the glass upright, the surface calm, the chip resting on the saucer.
 
-## Craft notes
-- Keep one light direction (top left) and one backdrop family across all pictures.
-- Use the cradle in full on the cover only; later slides take one part of it.
+## Slide-3 character echo
+An everyday chai drinker holds the ribbed glass and looks down as ripples cross it. Keep them anonymous, with the same lilac light and tangerine tea. If option a is chosen, use its shopkeeper instead, watching the first chips land at the shutter.
 
-## Check before publishing
-- The label says "Open", but F09 is stamped 2:00 PM and F90 (GIFT Nifty) 22:49 IST, both on 22 December. Confirm the edition date; if this is for the next morning's open, the label should read 23 December.
+## Date check
+The label follows the post date, 22 December. The facts include 22 December closes and a 23 December GIFT Nifty reading, so if this publishes for the 23 December open, change the label to '23 December · Open'.

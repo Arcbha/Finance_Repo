@@ -170,12 +170,15 @@ STAGES = (
                        "python3 engine/gift_nifty.py notes {slug} || true;; esac")),
     Stage("plan", "sol", ("facts.json",), ("carousel.json", "notes.md"),
           ("python3", "engine/editorial_coordinator.py", "run", "{slug}")),
-    Stage("creative", "claude-opus", ("carousel.json", "notes.md"), ("../../posters/{slug}-cover/cover-spec.json", "color.json"),
-          ("python3", "engine/creative_director.py", "run", "{slug}")),
+    # the words are written and checked BEFORE the Opus cover call (ChatGPT audit, 2026-12-22 night: >105K Opus tokens on two
+    # runs that then failed at copy). Neither slide_build step reads the cover or colours.
     Stage("slides", "deepseek", ("facts.json", "carousel.json"), ("carousel.json",),
           ("python3", "engine/slide_build.py", "plan", "{slug}")),
+    Stage("copy", "none", ("carousel.json",), ("carousel.json",), ("python3", "engine/slide_build.py", "check", "{slug}")),
+    Stage("creative", "claude-opus", ("carousel.json", "notes.md"), ("../../posters/{slug}-cover/cover-spec.json", "color.json"),
+          ("python3", "engine/creative_director.py", "run", "{slug}")),
     Stage("layout", "none", ("carousel.json", "../../posters/{slug}-cover/cover-spec.json", "color.json"), ("carousel.json",),
-          ("sh", "-c", "python3 engine/cover_build.py preflight {slug} && python3 engine/slide_build.py check {slug}")),
+          ("python3", "engine/cover_build.py", "preflight", "{slug}")),
     Stage("options", "seedream", ("carousel.json", "../../posters/{slug}-cover/cover-spec.json"),
           ("../../posters/{slug}-cover/concepts/concepts.json",), ("python3", "engine/cover_build.py", "options", "{slug}"), paid=True),
     # the cover pick (2026-12-22 night): a live post waits for the editor's tap (parked, COVER-PLAYBOOK §11) — the controller

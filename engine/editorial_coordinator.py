@@ -262,6 +262,19 @@ def numbered(notes):
     return re.sub(r"^\|\s*(\d{1,3})\s*\|", r"| R\1 |", notes or "", flags=re.M)
 
 
+MARKET_DROP = re.compile(r"(?i)\bdrop(?:ped|s)?\s+(?:by\s+|of\s+|as much as\s+)?(?:about\s+|nearly\s+|~)?[+−-]?[₹$]?\d")
+
+
+def status_text(line):
+    """the part of a notes line that can mark a fact unusable: in a fact table the key, sources and status cells, never the
+    fact or who column; elsewhere the line with market verbs taken out. Test 14 (2026-12-22): F07's fact "an ETF of chip
+    stocks dropped 3.9%" read as a DROPPED mark, so the night's lead story lost its only fact and the plan cited a source link."""
+    cells = line.split("|")
+    if line.lstrip().startswith("|") and len(cells) >= 7:
+        return " | ".join([cells[1]] + cells[4:])
+    return MARKET_DROP.sub(" ", line)
+
+
 def fact_index(notes):
     """the verified facts a slide may cite → {ID: its notes line(s)}. The ways desks write notes (Batch B, 2026-12-19):
     backticked keys (`n50cl`), an ID in a table's first column (F07, revQ2FY27), numbered rows (R1 after numbered()) and
@@ -273,10 +286,11 @@ def fact_index(notes):
         if line.startswith("#"):
             skip = bool(NOT_VERIFIED.search(line))
             continue
-        for sentence in re.split(r"(?<=[.;])\s+", line):
+        probe = status_text(line)
+        for sentence in re.split(r"(?<=[.;])\s+", probe):
             if re.search(r"(?i)\bdrop(?:ped)?\b", sentence):
                 dropped |= codes_in(sentence)
-        if skip or NOT_VERIFIED.search(line):
+        if skip or NOT_VERIFIED.search(probe):
             continue
         for k in re.findall(r"`([A-Za-z][\w-]{1,30})`", line):
             idx.setdefault(k, line)
@@ -284,6 +298,8 @@ def fact_index(notes):
         if m and m[1].lower() not in HEADER_CELLS:
             idx.setdefault(m[1], line)
         m = re.match(r"^\s*[-*]\s+\**(" + CODE + r")\b", line)
+        if m and re.match(r"^\s*[-*]\s+\**" + CODE + r"\**\s*[—–:-]?\s*<?https?://\S+>?\s*$", line):
+            m = None             # "- S12 — https://…" is a source link, not a fact (test 14: the plan cited S12, slides refused it)
         if m:
             idx[m[1]] = (idx[m[1]] + " " + line) if m[1] in idx else line
     return {k: v for k, v in idx.items() if k not in dropped}
@@ -503,6 +519,9 @@ def figure_problems(k, slide, fact, key):
     return list(dict.fromkeys(out))
 
 
+SOFT = re.compile(r"tell the same story|the dek repeats its headline")
+
+
 def validate(plan, n, notes, slug="", skeleton=None):
     """the plan's problems, each tagged with where it is ("slide 4: …", "structure: …", "follow: …", "picks: …") so a repair asks
     for those fields only. Content checks the engine can make without a render: exact fact IDs, every printed number in its
@@ -607,6 +626,11 @@ def validate(plan, n, notes, slug="", skeleton=None):
         for x in slides[1:n - 1]:
             y = {**x, "bullets": x.get("bullets") or x.get("items")} if x.get("block") == "bullets" else x
             total, cap = _sb.visible_words(y), _c.slide_word_limit(y)
+            if x["n"] == 2 and slug.startswith("premarket-"):     # merge adds the GIFT Nifty line to slide 2 (test 13: 54 of 50)
+                import gift_nifty
+                r = gift_nifty.reading(slug)
+                if r:
+                    total += _c.words(gift_nifty.slide_line(r))
             if total > cap:
                 out.append(f"slide {x['n']}: {total} words on the slide (≤ {cap}) — shorten the dek or the items")
     except ImportError:
@@ -696,6 +720,10 @@ def merge(slug, plan, d):
         for k in EDITORIAL:
             if k in p and p[k] not in (None, "", []):
                 s[k] = p[k]
+        # the plan writes a list as `items`; a bullets slide is read from `bullets` (slide_build.missing_body, compose.block,
+        # grammar "Body block"): test 11 run 2's finished bullets on slides 4-5 looked empty and the words call rewrote them
+        if s.get("block") == "bullets" and not s.get("bullets") and s.get("items"):
+            s["bullets"] = s.pop("items")
         if p["n"] == 1:
             s["title"] = p.get("heading", s.get("title", ""))
             if p.get("dek"):
@@ -879,6 +907,12 @@ def plan_post(slug, *, write=True, context="production", replies=None):
         problems = validate(plan, n, notes, slug, spec.get("slides"))
         plan, problems = local_repairs(plan, problems, n, notes, slug, spec.get("slides"))
         previous = plan
+        if problems and calls >= guard.max_calls and all(SOFT.search(x) for x in problems):
+            # the last call's only problems are taste rules (2026-12-22 night: story variety, a dek echoing its headline):
+            # they are reported, never a reason for the post to stop (test 11 run 3 stopped at the plan on them)
+            for x in problems:
+                print(f"· plan note (not blocking): {x}")
+            problems = []
         if problems:
             continue
         if not write:

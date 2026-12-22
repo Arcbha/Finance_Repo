@@ -1,19 +1,19 @@
 | key | fact (as it goes on screen) | who | source 1 | source 2 | status |
 |---|---|---|---|---|---|
-| F01 | Spot gold fell 0.1% to $3,614.83 per ounce on Tuesday, 22 December, after touching its lowest since 2 December earlier in the session. | Indian retail gold investors | S01 | — | OK |
-| F02 | Gold lost over 16% so far in 2026, putting bullion on track for its biggest annual decline since 2013. | Indian retail gold investors | S01 | — | DROPPED |
-| F03 | The Fed last raised rates by a quarter of a percentage point to the 4.00%-4.25% range on 9 December; traders see an 85% chance of a January hike. | Investors tracking US interest rates | S01 | — | OK |
-| F04 | City Union Bank shares rose about 4% on 22 December after a 7.66% plunge on Monday, their biggest fall since February 2023; the stock is down 23% over one month. | Banking sector investors | S02 | — | DROPPED |
-| F05 | Capri Global Capital raised ₹3,500 crore through a QIP, allotting approximately 159.1 million equity shares at ₹220 apiece; the issue closed on 21 December 2026. | Capri Global shareholders and NBFC investors | S04 | — | OK |
-| F06 | Capri Global Capital shares fell 8.5% on 22 December, extending losses to 15.4% over two trading sessions; gold loans account for approximately 46–48% of its total loan book. | Capri Global shareholders and gold-loan sector investors | S04 | — | DROPPED |
-| F07 | Kross shares rose 19% to a day's high of ₹284.30 on 22 December, their biggest intraday gain since listing in September 2024, with 12.2 million shares traded as of 1:45 PM. | Small-cap retail investors | S05 | — | DROPPED |
-| F08 | Kross reported Q2FY27 profit after tax of ₹19.69 crore, up 143.5% year-on-year from ₹8.08 crore, with revenue up 79% to ₹235 crore. | Kross shareholders | S05 | — | DROPPED |
-| F09 | AGI Infra shares were locked in a 20% lower circuit at ₹306.40 on the BSE as of 2:00 PM on 22 December, following reports of Enforcement Directorate raids in Punjab. | Small-cap retail investors | S07 | — | OK |
-| F10 | AGI Infra raised ₹275 crore through a QIP, allotting 1.03 crore equity shares at ₹265 apiece; promoters' shareholding declined to 65.83% from 71.29%. | AGI Infra shareholders | S07 | — | DROPPED |
-| F11 | Acko Technology & Services filed a DRHP with Sebi for an IPO comprising a fresh issue of Rs 1,250 crore and an offer for sale of up to 1.9 crore shares. | IPO and retail investors | S09 | — | OK |
-| F12 | Nvidia shares fell 5.3% on 22 December, Broadcom shed 5.2% and AMD plunged 8% as chip export curbs triggered an AI stock selloff. | Indians invested in US tech stocks and AI theme funds | S10 | — | DROPPED |
-| F13 | X | Investors tracking global markets | S03 | — | HOLD |
-| F14 | Nifty 50 closed at 25562.55 on Monday, 21 December. | Indian equity investors | M04 | — | DROPPED |
+| F01 | Vedanta Aluminium approved a ₹3,400 crore share buyback at ₹425 per share on Tue 22 Dec 2026. | Vedanta Aluminium shareholders and Indian retail investors | S14 | — | OK |
+| F02 | Vedanta Aluminium set a record date of Tue 29 Dec 2026 for its ₹3,400 crore buyback of up to 8 crore shares. | Vedanta Aluminium shareholders | S14 | — | OK |
+| F03 | Vedanta Aluminium's ₹425 buyback price is a 23.6% premium to the stock's closing price on Tue 22 Dec 2026. | Vedanta Aluminium shareholders | S13 | S14 | DROPPED |
+| F04 | Vedanta Aluminium shares closed 0.39% lower at ₹343.75 on Tue 22 Dec 2026. | Vedanta Aluminium shareholders | S13 | S14 | OK |
+| F05 | Nvidia shares fell 5.3% on Tue 22 Dec 2026 as chip stocks sold off on proposed US chip export curbs to China. | Global equity investors and Indian retail investors tracking AI stocks | S10 | — | DROPPED |
+| F06 | Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the chip export-curb selloff. | Global equity investors | S10 | — | OK |
+| F07 | Broadcom shares shed 5.2% on Tue 22 Dec 2026 amid the semiconductor selloff. | Global equity investors | S10 | — | OK |
+| F08 | South Korea's Kospi declined 2.2% to 5,173.41 on Tue 22 Dec 2026 as chip stocks came under pressure. | Asian equity investors | S12 | — | OK |
+| F09 | Japan's Nikkei 225 fell 0.7% to 61,013.60 on Tue 22 Dec 2026. | Asian equity investors | S12 | — | OK |
+| F10 | Nasdaq 100 futures fell 1% on Tue 22 Dec 2026 as chip stocks slid on China curbs. | Global equity investors | S12 | — | OK |
+| F11 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions. | Indian retail investors and importers | S12 | — | OK |
+| F12 | About 53% of India's exports to the US may face an extra 17% duty under the proposed Section 301 tariff measures, per a report cited on Tue 22 Dec 2026. | Indian exporters and retail investors | S20 | — | OK |
+| F13 | About 40% of India's exports to the US are expected to be exempted from additional tariffs under the proposed interim trade deal, per a report cited on Tue 22 Dec 2026. | Indian exporters and retail investors | S20 | — | OK |
+| F14 | India and the US announced the substantial conclusion of negotiations for an interim Bilateral Trade Agreement on 14 Dec 2026. | Indian exporters and retail investors | S20 | S21 | HOLD |
 
 - S01 — https://economictimes.indiatimes.com/markets/commodities/news/gold-hits-near-three-week-low-us-inflation-data-in-focus/articleshow/136936763.cms
 - S02 — https://www.livemint.com/market/stock-market-news/bank-stock-under-rs-200-city-union-bank-shares-recover-after-biggest-fall-since-feb-2023-rbi-gold-loan-rules-in-focus-11797916023083.html
@@ -34,6 +34,8 @@
 - S17 — https://www.livemint.com/market/stock-market-news/religares-10-stock-picks-for-2027-m-m-hal-pnb-among-stocks-with-up-to-31-upside-right-time-to-invest-11797950041318.html
 - S18 — https://economictimes.indiatimes.com/markets/stocks/news/religare-picks-hal-among-10-names-for-its-2027-portfolio-do-you-own-any/slideshow/136945098.cms
 - S19 — https://www.livemint.com/market/sebi-board-fpi-disclosure-mii-governance-sme-ipo-aif-norms-11797856103506.html
+- S20 — https://www.livemint.com/news/world/why-us-trade-deal-may-offer-limited-relief-to-indian-exporters-know-section-301-duties-and-why-53-of-exports-face-them-11797959382911.html
+- S21 — https://economictimes.indiatimes.com/news/economy/foreign-trade/india-us-trade-deal-offers-tariff-relief-to-40-of-indian-exports-but-53-face-section-301-duties-gtri/articleshow/136946028.cms
 - M01 — https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&period1=1797328800&period2=1798020000
 - M02 — https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&period1=1797328800&period2=1798020000
 - M03 — https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?interval=1d&period1=1797328800&period2=1798020000
