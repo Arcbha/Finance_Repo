@@ -3,10 +3,67 @@
   "kind": "revise",
   "note": "Cover option c",
   "added": "2026-12-22T17:14:10+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "chat",
   "why": "TEST BUILD 3 requested by Archit 2026-12-22, not for publishing: the cover options now pass (cover_build settle fix); continue from the chosen cover through slides, audit and desk.",
   "started": "2026-12-22T17:17:45+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {},
+  "error": "Slide 3 needs its Seedream artwork sources in seedreamAssets.",
+  "finished": "2026-12-22T17:37:55+05:30",
+  "scorecard": {
+    "slug": "premarket-2026-12-22",
+    "steps": 9,
+    "first_pass": 2,
+    "first_steps": 4,
+    "retries": 5,
+    "fallbacks": 2,
+    "flags": [
+      "over-target: plan 3 model call(s) > 2",
+      "over-target: plan 3 model call(s) > 2"
+    ],
+    "providers": {
+      "codex": {
+        "calls": 3,
+        "tokens": 0,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 3
+      },
+      "claude": {
+        "calls": 5,
+        "tokens": 33422,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 4
+      },
+      "seedream": {
+        "calls": 2,
+        "tokens": 0,
+        "pct": 0.0,
+        "usd": 0.04,
+        "unread": 0
+      }
+    },
+    "call_seconds": 255,
+    "audit": "FAIL",
+    "cold_read": null,
+    "desk": "—",
+    "usd": 0.04,
+    "consumption": {
+      "measured": {
+        "claude session %": 0.0,
+        "claude tokens": 33422
+      },
+      "estimated": {
+        "seedream USD": 0.04,
+        "deepseek flash workers USD": 0.1255
+      },
+      "unavailable": [
+        "claude coordinator session %",
+        "codex coordinator session %"
+      ]
+    }
+  }
 }

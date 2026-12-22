@@ -3050,5 +3050,27 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "premarket-2026-12-22-cover": {
+  "date": "2026-12-22",
+  "title": "",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "premarket-2026-12-22",
+  "story": "premarket-2026-12-22",
+  "recipe": null,
+  "recipes": [],
+  "moves": [],
+  "newMove": "",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "",
+   "body": "Inter"
+  },
+  "references": [],
+  "file": "studio/posters/premarket-2026-12-22-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

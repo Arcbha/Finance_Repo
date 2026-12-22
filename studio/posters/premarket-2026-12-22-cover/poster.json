@@ -21,25 +21,41 @@
  },
  "layers": [],
  "html": "poster.html",
- "facts": [],
+ "facts": [
+  {
+   "text": "0.1%",
+   "cite": "notes.md F12"
+  },
+  {
+   "text": "$3,614.83",
+   "cite": "notes.md F12"
+  }
+ ],
  "credits": [],
  "caption": "",
  "coverTest": {
-  "claim": "",
-  "tension": "",
-  "focal": "",
-  "oneThing": "",
-  "gap": "",
-  "typePx": 0,
-  "contrast": 0,
-  "score": 0,
-  "style": "",
-  "story": {
-   "news": "",
-   "shows": "",
-   "mode": "",
-   "why": ""
+  "mode": "own",
+  "language": {
+   "medium": "studio still-life photograph",
+   "kept": "nothing borrowed: no editor artwork was offered and the taste sheet was missing",
+   "fresh": "gold shown as worn jewellery in motion on silk, in place of bars, coins or a price chart"
   },
-  "inspiration": []
- }
+  "artwork": {
+   "offered": [],
+   "chose": null,
+   "why": "No editor artwork was offered, so this is an original photographic scene.",
+   "taste": {
+    "from": null,
+    "took": "nothing: taste-sheet.jpg was not in the post folder"
+   }
+  },
+  "base": "studio/posters/premarket-2026-12-22-cover/assets/seedream/option-c-x2160.png"
+ },
+ "motion": {
+  "engine": "seedance",
+  "action": "The gold bangle slides a short way down the silk, slows in a fold and eases back to its start as the cloth ripples beneath it, in a steady repeating cycle.",
+  "still": "The pink backdrop, the lower half of the frame and all text stay still."
+ },
+ "chosenOption": "c",
+ "seedreamAsset": "studio/posters/premarket-2026-12-22-cover/assets/seedream/option-c.png"
 }

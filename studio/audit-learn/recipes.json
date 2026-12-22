@@ -8087,69 +8087,6 @@
   {
    "post": "postmarket-2026-12-18",
    "kind": "carousel",
-   "at": "2026-12-18T23:47:06Z",
-   "changed": 11,
-   "changes": [
-    {
-     "path": "slides[1].dek",
-     "from": "For Indian stock investors, Friday's gains still left the week lower and the fea",
-     "to": "For Indian stock investors, Friday's gains still left the week lower. The fear g"
-    },
-    {
-     "path": "slides[1].heading",
-     "from": "Nifty 50 rose 0.27% Friday, yet lost 0.75% on the week",
-     "to": "Indian stock investors: Nifty 50 rose 0.27% Friday, lost 0.75% for the week"
-    },
-    {
-     "path": "slides[2].bullets[0]",
-     "from": null,
-     "to": "**Nifty IT:** the first rise in seven sessions, after six straight falls"
-    },
-    {
-     "path": "slides[2].bullets[0].text",
-     "from": "**Nifty IT:** up 1.35% to 32,692.70, after six straight falls",
-     "to": null
-    },
-    {
-     "path": "slides[2].bullets[1]",
-     "from": null,
-     "to": "**Index:** its bounce helped the Nifty 50 end Friday higher"
-    },
-    {
-     "path": "slides[2].bullets[1].text",
-     "from": "**Index:** its bounce helped the Nifty 50 end Friday higher",
-     "to": null
-    },
-    {
-     "path": "slides[2].bullets[2]",
-     "from": null,
-     "to": "**Who it affects:** people who hold IT stocks"
-    },
-    {
-     "path": "slides[2].bullets[2].text",
-     "from": "**Streak:** the first rise in seven sessions",
-     "to": null
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "If you hold IT stocks, this matters: the Nifty IT index ended a six-day slide an",
-     "to": "If you hold IT stocks, this matters: the Nifty IT index ended a six-day slide. I"
-    },
-    {
-     "path": "slides[3].dek",
-     "from": "Nifty PSU Bank rose 3.13% and Nifty Realty fell 1.83%. Nifty Pharma gained 1.48%",
-     "to": "Nifty PSU Bank rose 3.13% and Nifty Realty fell 1.83%, the biggest moves among s"
-    },
-    {
-     "path": "slides[3].heading",
-     "from": "PSU banks and pharma led; realty and private banks lagged",
-     "to": "Sector indices: PSU banks and pharma rose, realty and private banks fell"
-    }
-   ]
-  },
-  {
-   "post": "postmarket-2026-12-18",
-   "kind": "carousel",
    "at": "2026-12-19T01:11:45Z",
    "changed": 3,
    "changes": [
@@ -8271,6 +8208,19 @@
      "path": "slides[1].dek",
      "from": "On Friday, technology shares led the Nifty's gains, with Nifty IT up 1.35% again",
      "to": "For Nifty investors, technology shares accounted for much of Friday's gains."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T12:04:50Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[0].dek",
+     "from": "For gold buyers, Tuesday began with a softer global gold price.",
+     "to": "Down 0.1% at $3,614.83 an ounce, near its lowest in nearly three weeks."
     }
    ]
   }
@@ -8603,19 +8553,6 @@
   {
    "post": "midday-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-17T18:12:05Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[5].dek",
-     "from": "Gold-loan books, the loans each lender holds against gold, grew fast to 30 Septe",
-     "to": "Lenders grew their gold-loan books fast, to 30 September 2026. More loans means "
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-17",
-   "kind": "carousel",
    "at": "2026-12-17T18:21:35Z",
    "changed": 1,
    "changes": [
@@ -8712,6 +8649,19 @@
      "path": "slides[1].dek",
      "from": "On Friday, technology shares led the Nifty's gains, with Nifty IT up 1.35% again",
      "to": "For Nifty investors, technology shares accounted for much of Friday's gains."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T12:04:50Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[0].dek",
+     "from": "For gold buyers, Tuesday began with a softer global gold price.",
+     "to": "Down 0.1% at $3,614.83 an ounce, near its lowest in nearly three weeks."
     }
    ]
   }

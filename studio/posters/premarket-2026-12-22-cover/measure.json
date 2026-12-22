@@ -1,0 +1,111 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "22 December · Open",
+   "px": 28,
+   "l": 60,
+   "r": 352,
+   "t": 790,
+   "b": 824,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.214,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Gold slips",
+   "px": 160,
+   "l": 60,
+   "r": 1020,
+   "t": 858,
+   "b": 1018,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Down 0.1% at $3,614.83 an ounce, near",
+   "px": 44,
+   "l": 60,
+   "r": 960,
+   "t": 1056,
+   "b": 1109,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "its lowest in nearly three weeks.",
+   "px": 44,
+   "l": 60,
+   "r": 960,
+   "t": 1109,
+   "b": 1162,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-c-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 60,
+   "r": 437.015625,
+   "t": 841,
+   "b": 1035,
+   "family": "Inter",
+   "bridge": 7.49
+  },
+  {
+   "l": 437.015625,
+   "r": 789.03125,
+   "t": 841,
+   "b": 1035,
+   "family": "Inter",
+   "bridge": 7.49
+  }
+ ],
+ "readerIssues": []
+}

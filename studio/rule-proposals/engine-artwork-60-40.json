@@ -2,13 +2,13 @@
  "id": "engine-artwork-60-40",
  "kind": "engine",
  "gate": "Artwork 60/40",
- "why": "'Artwork 60/40' kept failing after 3+ fix rounds on 2 posts (evening-2026-12-18, evening-2026-12-19): the agents can't clear it, so the engine or the check likely needs a fix. Last: no coverTest.artwork {offered, chose, why, taste} on the cover",
+ "why": "'Artwork 60/40' kept failing after 3+ fix rounds on 2 posts (evening-2026-12-18, premarket-2026-12-22): the agents can't clear it, so the engine or the check likely needs a fix. Last: our own cover must still draw on the editor's taste: coverTest.artwork.taste {from: [1–3 bookmark ids], took: what you took}",
  "posts": [
   "evening-2026-12-18",
-  "evening-2026-12-19"
+  "premarket-2026-12-22"
  ],
  "status": "pending",
  "created": "2026-12-19T18:29:15Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-19T18:40:06Z"
+ "updated": "2026-12-22T12:07:34Z"
 }

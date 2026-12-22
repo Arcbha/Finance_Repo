@@ -31,17 +31,30 @@
    "stage": "blocked",
    "at": "2026-12-22T10:42:53Z",
    "note": "MANDATORY cover options: poster.py concepts rejects the two approved same-art/wild covers, requiring obsolete third concept and slide previews; recovery worker found no metadata correction"
+  },
+  {
+   "stage": "cover-selection",
+   "at": "2026-12-22T11:49:08Z"
+  },
+  {
+   "stage": "cover-selection",
+   "at": "2026-12-22T12:05:24Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-22T12:07:42Z",
+   "note": "MANDATORY Audit read every slide / Follow visible / Closes on the follow slide: slide-assets worker exhausted 40 calls without completing slide artwork or pages; repair exit 3; cover C recorded and rendered; resume slide production from saved cover."
   }
  ],
  "command": "/premarket 2026-12-22",
  "pipeline": "carousel",
- "status": "open",
- "stage": "cover-strategy",
- "next": "cover options",
- "updated": "2026-12-22T11:44:10+00:00",
+ "status": "blocked",
+ "stage": "cover-selection",
+ "next": "slide artwork and composition",
+ "updated": "2026-12-22T12:07:42Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist",
+ "agent": "flash",
  "progress": "",
  "cost": {
   "session_pct": 0.0,
@@ -70,5 +83,7 @@
   "kind": "premarket",
   "total_pct": 2.0,
   "runs": 2
- }
+ },
+ "heartbeat": "2026-12-22T12:02:07Z",
+ "blocked": "MANDATORY Audit read every slide / Follow visible / Closes on the follow slide: slide-assets worker exhausted 40 calls without completing slide artwork or pages; repair exit 3; cover C recorded and rendered; resume slide production from saved cover."
 }
