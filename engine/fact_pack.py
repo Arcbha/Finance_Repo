@@ -196,8 +196,23 @@ def independent_sources(texts):
     return {sid: texts[sid] for sid in kept}
 
 
-def check(facts, texts, single_source=False):
-    """each fact's figures against the fetched texts: sources that print every figure of the row"""
+DATE = re.compile(r"\b(?:(\d{1,2})(?:st|nd|rd|th)?\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*|"
+                  r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?)\b", re.I)
+
+
+def dated(text, source):
+    """a fact whose only number is a date ("results on 5 February 2027"): one sentence of the source prints every date and at least
+    half of the fact's other words"""
+    dates = lambda t: {(int(a or d), (b or c).lower()) for a, b, c, d in DATE.findall(t)}  # noqa: E731
+    words = lambda t: set(re.findall(r"[a-z]{4,}", DATE.sub(" ", t).lower()))  # noqa: E731
+    want, said = dates(text), words(text)
+    return bool(want and said) and any(want <= dates(s) and len(said & words(s)) >= len(said) / 2
+                                       for s in re.split(r"(?<=[.!?])\s+|\n+", source))
+
+
+def check(facts, texts, single_source=False, dates=False):
+    """each fact's figures against the fetched texts: sources that print every figure of the row. dates: a deep dive also stands on
+    what comes next and when, so a fact with a date and no figure counts once a source prints it (rehearsal of 2026-12-23)"""
     texts = independent_sources(texts)
     out = []
     for f in facts:
@@ -207,7 +222,10 @@ def check(facts, texts, single_source=False):
         backing = [sid for sid, t in texts.items() if figs and fig_meaning.backs(f.get("text", ""), t, NOT_FIGURES)]
         cited = list(dict.fromkeys(s for s in f.get("sources") or [] if s in texts))
         # Two supplied IDs alone cannot verify prose. Keep it for editorial review.
-        if not figs:
+        if not figs and dates and any(dated(f.get("text", ""), texts[s]) for s in cited):
+            backing = [s for s in cited if dated(f.get("text", ""), texts[s])]
+            status, reason = "OK", "dated"
+        elif not figs:
             status, reason = ("HOLD" if cited else "DROPPED"), "no_checkable_figure"
         elif len(backing) >= 2:
             status, reason = "OK", "corroborated"
@@ -258,7 +276,7 @@ def draft(slug, brief="", quotes=None, single_source=False, least=2):
     text = "".join(b.get("text", "") for b in r.get("content") or [] if b.get("type") == "text")
     m = re.search(r"\{.*\}", text, re.S)
     data = json.loads(m.group(0)) if m else {}
-    rows = check(data.get("facts") or [], {k: texts[k] for k in ids}, single_source)
+    rows = check(data.get("facts") or [], {k: texts[k] for k in ids}, single_source, dates=least == 1)
     paid_calls.settle(folder(slug), [key], bool(data.get("facts")))
     d = folder(slug)
     reg = json.loads((d / "sources.json").read_text())
