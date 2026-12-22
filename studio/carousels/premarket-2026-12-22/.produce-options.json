@@ -1,22 +1,22 @@
 {
-  "step": "options",
-  "status": "done",
-  "problems": [],
-  "calls": [
-    {
-      "model": "seedream",
-      "seconds": 51.2,
-      "rc": 0
-    }
-  ],
-  "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "5b48265d7da6a203f11d1c1328fc33dabba3556e1c9e9471df26f2da0b62ec57",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-22-cover/cover-spec.json": "0b239c9720260ce4b80c3aacfb6c97803d726ab9df7d52636077fb97548d78bf"
-  },
-  "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-22-cover/concepts/concepts.json": "83ac3606d91e8ed3953a63b6a954da03d3eadbd4e609065b112ad1360cb0c6b3"
-  },
-  "at": "2026-12-22T19:58:36+00:00",
-  "req": "build-20261223-012130-premarket-2026-12-22",
-  "attempt": "51154204235.1"
+ "step": "options",
+ "status": "done",
+ "problems": [],
+ "calls": [
+  {
+   "model": "seedream",
+   "seconds": 51.2,
+   "rc": 0
+  }
+ ],
+ "inputs": {
+  "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/carousel.json": "5b48265d7da6a203f11d1c1328fc33dabba3556e1c9e9471df26f2da0b62ec57",
+  "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-22-cover/cover-spec.json": "8912ec6181b677565715d28a44183c234d154454f9b0db51ba5bd8b75356c94a"
+ },
+ "outputs": {
+  "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-22-cover/concepts/concepts.json": "83ac3606d91e8ed3953a63b6a954da03d3eadbd4e609065b112ad1360cb0c6b3"
+ },
+ "at": "2026-12-22T19:58:36+00:00",
+ "req": "build-20261223-012130-premarket-2026-12-22",
+ "attempt": "51154204235.1"
 }

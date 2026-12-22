@@ -6,15 +6,15 @@
       "component": "HOOK",
       "cite": "F08",
       "who": "Indian investors",
-      "dek": "AMD fell 8%. South Korea's Kospi fell 2.2%; India's market has yet to answer.",
+      "dek": "AMD fell 8%. South Korea's Kospi fell 2.2%; Asia traded on Tuesday.",
       "block": "para",
       "picture": {
         "subject": "South Korean stock exchange trading screens",
         "kind": "market",
         "why": "Places the overnight semiconductor selloff in an actual Asian market."
       },
-      "title": "Chip selloff reaches Asia before India opens",
-      "sub": "AMD fell 8%. South Korea's Kospi fell 2.2%; India's market has yet to answer.",
+      "title": "Chip selloff reaches Asia as markets react",
+      "sub": "AMD fell 8%. South Korea's Kospi fell 2.2%; Asia traded on Tuesday.",
       "fact": "F08 | South Korea's Kospi declined 2.2% to 5,173.41 on Tue 22 Dec 2026 as chip stocks came under pressure. | Asian equity investors | S12 | — | OK · values -2.2% 08 12 2.2% 2026 22 5,173.41 −2.2% · F06 | Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the chip export-curb selloff. | Global equity investors | S10 | — | OK · values -8% 06 10 2026 22 8% −8%",
       "layout": "full-bleed-caption",
       "medium": "photo",
@@ -107,7 +107,7 @@
         "medium": "photo-real editorial still"
       },
       "heading": "Amd shares sink 8% vs previous close",
-      "fact": "F06 | Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the chip export-curb selloff. | Global equity investors | S10 | — | OK · values -8% 06 10 2026 22 8% −8% · `F90` | GIFT Nifty was at 25,556.00 at 23-Dec-2026 02:02 IST, +0.27% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25556.00 25488.00 +0.27% 25,556.00 25,488.00",
+      "fact": "F06 | Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the chip export-curb selloff. | Global equity investors | S10 | — | OK · values -8% 06 10 2026 22 8% −8% · `F90` | GIFT Nifty was at 25,547.00 at 23-Dec-2026 02:18 IST, +0.23% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25547.00 25488.00 +0.23% 25,547.00 25,488.00",
       "layout": "diagonal",
       "medium": "photo",
       "lockedCopy": {
@@ -125,13 +125,13 @@
         "GIFT Nifty": {
           "cite": "F90",
           "previousClose": "25488.00",
-          "value": "25556.00"
+          "value": "25547.00"
         }
       },
       "copy": [
         "Chip makers outside the US could also slip.",
         "Watch the market open for early direction.",
-        "GIFT Nifty was at 25,556.00, +0.27% vs previous close of 25,488.00."
+        "GIFT Nifty was at 25,547.00, +0.23% vs previous close of 25,488.00."
       ],
       "art": "A single semiconductor chip in macro focus, angled across a dark teal ground, cool rim light from the left, shallow depth of field, no text.",
       "seedreamAssets": [
@@ -188,8 +188,8 @@
       "motif": "oil barrel at dawn",
       "builtBy": "slide_build",
       "copy": [
-        "Asian chip investors watched stocks slide together.",
-        "Oil also rose, so costs may rise too."
+        "South Korea's Kospi closed at 5,173.41 on Tue 22 Dec 2026.",
+        "Chip stocks across Asia came under pressure."
       ],
       "line": "Follow The Rupee Magazine",
       "art": "A clean-room wafer line inside an East Asian chip plant, overhead strip lighting, blue-white glow, workers in suits blurred in the background, no text. The picture's main subject is Chips at the shutter: seen close up from a low side angle, still and alone, for the slide's point: South Korea's Kospi falls 2.2% vs previous close. No text, no letters, no logos.",
@@ -245,7 +245,7 @@
       ],
       "art": "An aluminium ingot stack in a smelter hall, warm orange glow from a furnace door behind, cool steel in front, no text.",
       "seedreamAssets": [
-        "studio/carousels/premarket-2026-12-22/assets/seedream/premarket-2026-12-22-s4-beead9.png"
+        "studio/carousels/premarket-2026-12-22/assets/leader-anil-agarwal.org&utm_campaign=api&utm_content=original"
       ],
       "palette": {
         "ground": "#F9E4F0",
@@ -385,7 +385,7 @@
       "bullets": [
         "Brent crude holds above $91",
         "Chip shares across Asia",
-        "US tariff proposal"
+        "Middle East tensions lift crude"
       ],
       "art": "Oil storage tanks at an Indian refinery at dusk, purple-orange sky, pump silhouettes in the foreground, no text.",
       "seedreamAssets": [
@@ -477,5 +477,11 @@
     }
   ],
   "plannedBy": "editorial-coordinator",
-  "engineFields": true
+  "engineFields": true,
+  "leaderFace": {
+    "person": "Anil Agarwal",
+    "slide": 4,
+    "photo": "assets/leader-anil-agarwal.org&utm_campaign=api&utm_content=original",
+    "source": "https://en.wikipedia.org/wiki/Anil_Agarwal_(industrialist)"
+  }
 }

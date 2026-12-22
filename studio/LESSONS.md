@@ -14,8 +14,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Sameness review — failed in 10 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 - **Last seen:** premarket-2026-12-22 — no sameness.md (freshness agent: review <slug>); measured close to evening-2026-12-11 (top-3 0.754) but the review names nothing they share — look again at slide 03 vs evening-2026-12-11 06
-- **Cleared before** on premarket-2026-12-21 by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on evening-2026-12-21 by changing: `slides[1].copy[0]` → Aercal’s annual sales rose 21.5% in 2025 compared with 2024.; `slides[1].dek` → Aercal’s annual sales rose 21.5% in 2025 compared with 2024.; `slides[1].fact` → 2024 €25.74m and 2025 €31.27m turnover; 21.5% year-on-year growth; `slides[2].copy[0]` → Belrise shares rose against the previous close on 21 December after the deal ann
+- **Cleared before** on premarket-2026-12-22 by changing: `leaderFace.person` → Anil Agarwal; `leaderFace.photo` → assets/leader-anil-agarwal.org&utm_campaign=api&utm_content=original; `leaderFace.slide` → 4; `leaderFace.source` → https://en.wikipedia.org/wiki/Anil_Agarwal_(industrialist)
 
 ## Type ladder — failed in 9 of the last 10 posts
 - **Last seen:** premarket-2026-12-22 — 80px 'Gold slips'; 80px 'abroad,'; 80px 'rupee matters'; 80px 'at home'  → only 28 / 44 / 96 px and ONE hero size ≥ 118 on the cover (the carousel audit fails slide 1 otherwise)
@@ -194,8 +194,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Business face — failed in 3 of the last 10 posts
 - **Needs:** the story names a famous business with public-facing leaders (studio/leaders.json): show a real leader's photo (cover or a slide, from the story's context, any web source, upscaled) — or `leaderFace.none` with a real reason. Never a stand-in scene (cows, a garden keeper) for a story whose leaders are the face (editor 2026-12-11)
 - **Last seen:** premarket-2026-12-22 — Vedanta: leaderFace {person, slide, photo (file in the post's assets/), source URL} — or a list / {people: [...]} for several faces — missing
-- **Cleared before** on postmarket-2026-12-17 by changing: `leaderFace.photo` → assets/leaders/ramdev-x4.png; `slides[0].chromeColors.swipeBg` → #F4BC1C; `slides[0].chromeColors.wmBg` → #F4BC1C; `slides[1].chromeColors.swipeBg` → #FAF1DE
 - **Cleared before** on postmarket-2026-12-18 by changing: `leaderFace.none` → Market wrap: the story is Friday's close across Nifty, Sensex and Bank Nifty, no; `slides[1].medium` → editor-art; `slides[3].medium` → editor-art; `slides[4].medium` → editor-art
+- **Cleared before** on premarket-2026-12-22 by changing: `leaderFace.person` → Anil Agarwal; `leaderFace.photo` → assets/leader-anil-agarwal.org&utm_campaign=api&utm_content=original; `leaderFace.slide` → 4; `leaderFace.source` → https://en.wikipedia.org/wiki/Anil_Agarwal_(industrialist)
 
 ## No earth / noir — failed in 3 of the last 10 posts
 - **Needs:** no earth ground (warm black, espresso, brown, umber, tan, stone) and no noir ground (black, graphite, charcoal) on any slide — editor 2026-12-01: 'remove Earthy Noir bullshit from everywhere'
