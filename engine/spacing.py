@@ -143,6 +143,31 @@ def measure(slug):
     return res
 
 
+def page_problems(html, color=None, slide=1):
+    """the carousel "Spacing" gate on ONE page (a carousel cover's poster.html), labelled as the slide it becomes: the same JS,
+    gaps and problems() the carousel audit runs, without the cross-slide consistency a single page has no peers for
+    (token plan S5d, 2026-12-22)"""
+    from playwright.sync_api import sync_playwright
+    html = Path(html)
+    srv = serve(); base = f"http://127.0.0.1:{srv.server_address[1]}/"
+    try:
+        with sync_playwright() as p:
+            try:
+                b = p.chromium.launch()
+            except Exception:
+                import glob
+                b = p.chromium.launch(executable_path=sorted(glob.glob("/opt/pw-browsers/chromium-*/chrome-linux*/chrome"))[0], args=["--no-sandbox"])
+            pg = b.new_page(viewport={"width": 1080, "height": 1350})
+            pg.add_init_script(f"window.C={json.dumps(color or {})};")
+            pg.goto(base + str(html.resolve().relative_to(ROOT)))
+            pg.evaluate("async () => { await document.fonts.ready; if (window.posterReady) await window.posterReady(); }")
+            bl = pg.evaluate(JS, None)
+            b.close()
+    finally:
+        srv.shutdown()
+    return problems([{"slide": slide, "blocks": bl, "gaps": blocks_to_gaps(bl), "layout": ""}])
+
+
 EDGE = 72                                                # CAROUSEL.md safe area: 72 px sides at 1080 wide
 
 

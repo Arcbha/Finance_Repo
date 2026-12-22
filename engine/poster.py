@@ -1045,6 +1045,18 @@ def audit(slug, d, spec, m, png):
     if ladder is not None:
         check("Type ladder", not ladder, "; ".join(ladder[:4]) or "tag 28 · body 44 · heading 96 · one hero ≥ 118",
               "only 28 / 44 / 96 px and ONE hero size ≥ 118 on the cover (the carousel audit fails slide 1 otherwise)")
+        # token plan S5d: 66 of the 67 carousel "Spacing" fails from 19 Dec were slide 1-only, the cover (lines overlapping,
+        # tag→heading 22 px, text past the safe area): measured here with the carousel's own spacing check
+        page = d / "poster.html"
+        if page.exists():
+            try:
+                import spacing
+                col = json.loads((d / "color.json").read_text()) if (d / "color.json").exists() else {}
+                spp = spacing.page_problems(page, col)
+                check("Spacing", not spp, "; ".join(spp[:4]) or "every gap on the house scale, nothing overlaps, inside the safe area",
+                      "the carousel's Spacing gate on slide 1: no overlaps, tag→heading 28, heading→body 32, hero→body 28, 72 px sides")
+            except Exception as e:  # noqa: BLE001 — a measurement error is reported, the carousel audit still measures slide 1
+                rows.append(f"◦ Spacing: couldn't be measured here ({type(e).__name__} {str(e)[:80]}) — the carousel audit measures slide 1")
     # type style (editor 2026-11-26 "do font style audit", E-052): no faux-condensed type (a scaleX squeeze distorts the strokes and reads
     # cheap — use a true condensed cut, e.g. Archivo at font-stretch 62 %), and ≤ 2 families + the Devanagari pairing (CAROUSEL.md type system)
     DEVA = {"Mukta", "Tiro Devanagari Hindi"}
