@@ -91,7 +91,7 @@ def report(name, root=HERE):
     def cell(stage, model):
         return out.setdefault(stage, {"status": "", "seconds": None, "models": {}})["models"].setdefault(model, blank(model))
 
-    before = req.get("started")
+    before = req.get("started")                          # the first stage's clock includes GitHub installing the tools
     for r in steps:
         if r["step"].startswith("controller:"):
             s = out.setdefault(r["step"].split(":", 1)[1], {"status": "", "seconds": None, "models": {}})
@@ -121,7 +121,7 @@ def report(name, root=HERE):
         if not r["step"].startswith("controller:"):
             for c in r.get("calls") or []:
                 model = str(c.get("model") or c.get("provider") or "?").replace("claude-", "")
-                if model not in ("deepseek", "seedream", "seedance"):
+                if model != "deepseek" and not any(x in model for x in ("seedream", "seedance")):
                     made.setdefault((ROLES.get(c.get("role"), r["step"]), model), []).append(c)
     for (stage, model), calls in made.items():
         if (stage, model) in metered:
@@ -199,7 +199,8 @@ def lines(got):
         if not s["status"] and not s["models"]:
             continue
         t = f"{s['seconds'] // 60}m {s['seconds'] % 60:02d}s" if s["seconds"] is not None else "—"
-        head = f"| {name} | {s['status'] or '—'} | {t} |"
+        label = f"tool set-up + {name}" if name == STAGES[0] else name
+        head = f"| {label} | {s['status'] or '—'} | {t} |"
         if not s["models"]:
             out.append(f"{head} code only | 0 | 0 | 0 | 0 | 0 | 0 | none |")
         for r in s["models"].values():

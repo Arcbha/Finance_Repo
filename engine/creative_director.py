@@ -151,7 +151,8 @@ def brief(slug):
         "You are the poster-artist and the colorist of The Rupee Magazine (Instagram carousels on Indian markets, 4:5, 1080×1350).",
         "Make this post's palette and its two cover options as DATA. The engine buys the pictures, sets the type and renders.",
         "",
-        "FIRST, in ONE turn, Read these sheets together (three Read calls in the same reply): " + ", ".join(sheets) + ".",
+        ("FIRST look at the sheets above, each under its file name: " + ", ".join(Path(s).name for s in sheets) + "." if lean(slug) else
+         "FIRST, in ONE turn, Read these sheets together (three Read calls in the same reply): " + ", ".join(sheets) + "."),
         "  taste-sheet.jpg = the editor's taste (every bookmark picture; ≥ 60 % of posts take one as the cover's base),",
         "  recent.jpg = the last posts (what rests), palette-seeds.jpg = today's palette library (ids on the swatches).",
         "THEN answer with ONE JSON object and nothing else: no prose before or after, no code fence, keys exactly color,",
@@ -230,6 +231,7 @@ def normalize(reply):
         if isinstance(ct, dict) and isinstance(ct.get("motion"), dict) and not o.get("motion"):
             o["motion"] = ct.pop("motion")              # the loop's motion belongs to the option, not its coverTest (C4)
             done.append(f"{o.get('id')}: motion moved out of coverTest")
+    done += named_inks(reply)
     editor = re.compile(r"^studio/(artwork|editor-assets)/")
     for o in ((reply or {}).get("cover_spec") or {}).get("options") or []:
         src = (o.get("art") or {}).get("src")
@@ -248,6 +250,36 @@ def normalize(reply):
             # "reimagine" only when the answer described the same medium kept with a fresh angle; otherwise the pixels as they are
             ct["mode"] = "reimagine" if all(str(lang.get(k, "")).strip() for k in ("medium", "kept", "fresh")) else "keep"
             done.append(f"{o.get('id')}: mode {ct['mode']} (an editor picture as art.src)")
+    return done
+
+
+def named_inks(reply):
+    """hexes in the cover spec, settled without a call: an ink that is one of the palette's own values becomes that token's name; a
+    hex inside a sentence goes, the colour word beside it stays. Test 15 (2026-12-23): a whole second Opus answer, 14,205 tokens,
+    only took "#C9C0F7" out of "plain flat lilac #C9C0F7". An ink outside the palette stays for the check."""
+    reply = reply if isinstance(reply, dict) else {}
+    color = reply.get("color") if isinstance(reply.get("color"), dict) else {}
+    names = {}
+    for k in (*TOKENS, *color):
+        if isinstance(color.get(k), str) and HEX.fullmatch(color[k].strip()):
+            names.setdefault(color[k].strip().upper(), k)
+    done = []
+
+    def walk(v, where):
+        if isinstance(v, (dict, list)):                  # in place: the caller keeps its own references
+            for k, x in (v.items() if isinstance(v, dict) else enumerate(v)):
+                v[k] = walk(x, where if isinstance(v, list) else f"{where}.{k}" if where else str(k))
+            return v
+        if not isinstance(v, str) or not HEX.search(v):
+            return v
+        if HEX.fullmatch(v.strip()):
+            new = names.get(v.strip().upper(), v)
+        else:
+            new = re.sub(r"\s*\(\s*#[0-9A-Fa-f]{6}\s*\)|\s*#[0-9A-Fa-f]{6}\b", "", v)
+        if new != v:
+            done.append(f"{where}: hex → {'token ' + new if HEX.fullmatch(v.strip()) else 'the colour word beside it'}")
+        return new
+    walk(reply.get("cover_spec"), "")
     return done
 
 
@@ -386,21 +418,69 @@ def repair_prompt(reply, issues, raw=""):
             + "\n".join(f"- {p}" for p in issues) + "\n\nYOUR ANSWER:\n" + body)
 
 
-def call(text, sheets, log_rows, model="opus", local_env=None):
+def patch_prompt(reply, issues):
+    """13_lean_creative: the repair writes only what the checks name (test 15: a full rewrite, 5,572 tokens out, for two phrases)"""
+    return ("Your answer below fails these engine checks. Return ONE JSON object holding ONLY the parts to change, nested exactly as "
+            'in your answer: e.g. {"cover_spec": {"options": [{"id": "c", "claim": {"size": 88}}]}}. Name an option by its id. A list '
+            "other than options is replaced whole; null removes a key. Everything you leave out stays as it is. No prose.\n"
+            + "\n".join(f"- {p}" for p in issues) + "\n\nYOUR ANSWER:\n"
+            + json.dumps(reply, ensure_ascii=False, separators=(",", ":")))
+
+
+def patched(old, new):
+    """the earlier answer with the repair's parts laid over it; a whole answer replaces it"""
+    if all(k in new for k in ("color", "cover_spec", "strategy")):
+        return new
+
+    def lay(a, b):
+        if not isinstance(a, dict) or not isinstance(b, dict):
+            return b
+        out = dict(a)
+        for k, v in b.items():
+            if v is None:
+                out.pop(k, None)
+            elif k == "options" and isinstance(v, list) and isinstance(a.get(k), list):
+                fix = {o["id"]: o for o in v if isinstance(o, dict) and o.get("id")}
+                out[k] = [lay(o, fix[o["id"]]) if isinstance(o, dict) and o.get("id") in fix else o for o in a[k]]
+            else:
+                out[k] = lay(a.get(k), v)
+        return out
+    return lay(json.loads(json.dumps(old)), new)
+
+
+def read_patch(raw):
+    try:
+        return extract(raw)
+    except ValueError:
+        got = mend(raw or "")
+        if isinstance(got, dict) and isinstance(got.get("strategy"), str):
+            return {"strategy": got["strategy"]}
+        raise
+
+
+def lean(slug):
+    """2026-12-23, switch 13_lean_creative: sheets inside the message (one request, no Read turns) and repairs that return only
+    the changed parts"""
+    import post_budget
+    return post_budget.phase_on("13_lean_creative", slug)
+
+
+def call(text, sheets, log_rows, model="opus", local_env=None, inline=False):
     """one Opus call: Read only, scoped to the sheets' folder (inside a build, through the role server, which holds the keys;
     local_env: the role server itself, which calls Claude directly with its own environment)"""
     import os
     t0 = time.time()
     if os.environ.get("RM_STUDIO_ROLE_SOCKET") and local_env is None:
         import studio_role
-        got = studio_role.call_role_server("creative-call", json.dumps({"prompt": text, "sheets": sheets}, ensure_ascii=False))
+        got = studio_role.call_role_server("creative-call", json.dumps(
+            {"prompt": text, "sheets": sheets, "inline": inline}, ensure_ascii=False))
         rc, reply, rows, error = (75 if got.get("retry_at") else 1 if got.get("error") else 0), got.get("result") or "", got.get("usage") or [], \
             str(got.get("error") or "")[:400]
     else:
         import studio_role
         det, rc, reply, error = {}, 0, "", ""
         try:
-            reply = run_vision(text, sheets, local_env if local_env is not None else os.environ, det, model)
+            reply = run_vision(text, sheets, local_env if local_env is not None else os.environ, det, model, inline)
         except studio_role.RoleFailure as exc:
             rc, error = (75 if exc.retry_at else 1), str(exc)[:400]
         rows = [det] if det else []
@@ -411,7 +491,7 @@ def call(text, sheets, log_rows, model="opus", local_env=None):
     return reply
 
 
-def run_vision(text, sheets, env, detail, model="opus"):
+def run_vision(text, sheets, env, detail, model="opus", inline=False):
     """Claude with the Read tool only, run from the sheets' folder (no CLAUDE.md, no settings, no MCP); a text-only repair passes
     no sheets and runs bare"""
     import studio_role
@@ -421,6 +501,15 @@ def run_vision(text, sheets, env, detail, model="opus"):
         return studio_role.run_claude(folder, "creative-director", model, text,
                                       {**env, "CLAUDE_RUN_BARE": "1", **call_limits.call_env("creative", vision=False)},
                                       tools=[], budget=900, detail=detail)
+    if inline:
+        import tempfile
+        with tempfile.TemporaryDirectory(prefix="creative-") as work:
+            stream = Path(work) / "messages.json"
+            stream.write_text(json.dumps([{"text": text, "images": [{"label": Path(s).name, "path": str(Path(s).resolve())}
+                                                                    for s in sheets]}], ensure_ascii=False))
+            return studio_role.run_claude(folder, "creative-director", model, "(the message is in CLAUDE_RUN_STREAM)",
+                                          {**env, "CLAUDE_RUN_STREAM": str(stream), **call_limits.call_env("creative", vision=True),
+                                           "CLAUDE_RUN_MAX_TURNS": "1"}, tools=[], budget=900, detail=detail)
     return studio_role.run_claude(folder, "creative-director", model, text,
                                   {**env, "CLAUDE_RUN_VISION": str(folder), **call_limits.call_env("creative", vision=True)},
                                   tools=["Read"], budget=900, detail=detail)
@@ -433,6 +522,7 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
         sheets_ready(slug, ROOT / "studio/carousels" / slug)
     text, sheets = brief(slug)
     guard = call_limits.Guard(slug, "creative")      # PR 4: one call + at most one text-only repair, enforced here
+    slim = lean(slug)
     log_rows, reply, issues, calls, raw, raws, seen, keys = [], None, None, 0, "", [], [], []
     while calls < guard.max_calls:
         if replies is not None:
@@ -441,11 +531,12 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
             raw = replies.pop(0)
         else:
             first = calls == 0
-            ask, pics = text if first else repair_prompt(reply, issues, raw), sheets if first else []
+            ask = text if first else patch_prompt(reply, issues) if slim and reply else repair_prompt(reply, issues, raw)
+            pics = sheets if first else []
 
             def send():
                 guard.before_call("claude-opus")
-                return call(ask, pics, log_rows, local_env=local_env)
+                return call(ask, pics, log_rows, local_env=local_env, **({"inline": True} if slim and pics else {}))
             if context == "production":         # a crash after Opus answered replays the saved answer (engine/paid_calls.py)
                 import paid_calls
                 raw, key, reused = paid_calls.ask(ROOT / "studio/carousels" / slug, "creative", "claude-opus", ask, send, pics)
@@ -465,9 +556,9 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
             seen.append(issues)
             break
         try:
-            got = extract(raw)
+            got = patched(reply, read_patch(raw)) if slim and reply else extract(raw)
         except ValueError as exc:
-            issues = [str(exc)]
+            issues = issues if slim and reply else [str(exc)]     # an unreadable patch leaves the answer and its problems standing
             seen.append(issues)
             continue
         fixed = normalize(got) + edition_plan.cover_label(slug, got)
