@@ -158,17 +158,34 @@
    "stage": "done",
    "at": "2026-12-22T15:58:25Z",
    "note": "Cover option C retained; eight exports. Repair exit 0, zero mandatory failures and zero new DeepSeek calls. Optional Follow accent remains on slide 3 (Delta E 20; threshold 25). Final cold read and desk review held by audit FAIL. Test build, not ready to publish."
+  },
+  {
+   "stage": "audit-diagnose",
+   "at": "2026-12-22T16:15:16Z"
+  },
+  {
+   "stage": "audit-diagnose",
+   "at": "2026-12-22T16:15:23Z"
+  },
+  {
+   "stage": "cover-loop",
+   "at": "2026-12-22T16:21:09Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-22T16:22:19Z",
+   "note": "Cover C selected and exported (8 slides, animated cover peak 26%, mean 12.6%). Audit FAIL: Cover motion reviewed and Sameness review require a vision-capable reader; Flash cannot access images. Cold read and desk final remain held. Flash $0.053 this resume; Seedance ~$0.09."
   }
  ],
  "command": "/premarket 2026-12-22",
  "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-22T15:58:25Z",
+ "status": "blocked",
+ "stage": "cover-loop",
+ "updated": "2026-12-22T16:22:19Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
- "progress": "8/8",
+ "progress": "",
  "cost": {
   "session_pct": 2.0,
   "weekly_pct": 0.0,
@@ -204,5 +221,7 @@
   "desk.md final verdict is MISSING (no ## Final section) — needs an explicit 'Verdict: PASS' (run the desk-editor: final premarket-2026-12-22)",
   "missing or stale slide-review.json — inspect final exports per engine/SLIDE-REVIEW.md",
   "no fresh read — run `python3 engine/cold_read.py run <slug>` after the final render"
- ]
+ ],
+ "next": "Final export with verified motion metrics; visual reader blocked",
+ "blocked": "Cover C selected and exported (8 slides, animated cover peak 26%, mean 12.6%). Audit FAIL: Cover motion reviewed and Sameness review require a vision-capable reader; Flash cannot access images. Cold read and desk final remain held. Flash $0.053 this resume; Seedance ~$0.09."
 }

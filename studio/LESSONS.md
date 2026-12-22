@@ -11,6 +11,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on premarket-2026-12-22 by changing: `slides[0].chromeColors.brand` → #10242B; `slides[0].chromeColors.swipe` → #10242B; `slides[0].chromeColors.swipeBg` → #BDEBF2; `slides[0].chromeColors.wm` → #10242B
 - **Cleared before** on premarket-2026-12-22 by changing: `caption` → India has added to its foreign exchange reserves, while gold is trading near rec; `picks[0].why` → India's foreign exchange reserves indicate how much support is available for the; `picks[1].why` → Global gold prices matter to Indian gold buyers and gold-backed lenders.; `picks[2].why` → Capri's exposure to gold loans makes gold prices relevant to its lending busines
 
+## Sameness review — failed in 10 of the last 10 posts
+- **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
+- **Last seen:** premarket-2026-12-22 — review verdict is not PASS
+- **Cleared before** on premarket-2026-12-21 by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on evening-2026-12-21 by changing: `slides[1].copy[0]` → Aercal’s annual sales rose 21.5% in 2025 compared with 2024.; `slides[1].dek` → Aercal’s annual sales rose 21.5% in 2025 compared with 2024.; `slides[1].fact` → 2024 €25.74m and 2025 €31.27m turnover; 21.5% year-on-year growth; `slides[2].copy[0]` → Belrise shares rose against the previous close on 21 December after the deal ann
+
 ## Type ladder — failed in 9 of the last 10 posts
 - **Last seen:** premarket-2026-12-22 — 80px 'Gold slips'; 80px 'abroad,'; 80px 'rupee matters'; 80px 'at home'  → only 28 / 44 / 96 px and ONE hero size ≥ 118 on the cover (the carousel audit fails slide 1 otherwise)
 - **Cleared before** on evening-2026-12-21 by changing: `artShelf.bookmark` → 20261207-172447-shots-22; `artShelf.why` → The saved lone-object storm-field photograph anchors the selected reimagined air; `slides[0].chromeColors.brand` → #FF8A4C; `slides[0].chromeColors.swipe` → #F4F2EE
@@ -30,14 +36,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Follow accent — failed in 9 of the last 10 posts
 - **Needs:** "Follow The Rupee Magazine" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27)
 - **Last seen:** premarket-2026-12-22 — slide 3: "Follow The Rupee Magazine" is in the body colour (ink (142, 31, 122) vs body (90, 31, 102), ΔE 20 < 25) — set it in the post's contrasting accent
-- **Cleared before** on postmarket-2026-12-18 by changing: `slides[3].chromeColors.brand` → #0F6E5C; `slides[3].chromeColors.swipeBg` → #E2F2EE; `slides[3].chromeColors.wmBg` → #E2F2EE; `slides[4].chromeColors.brand` → #0F6E5C
 - **Cleared before** on midday-2026-12-19 by changing: `slides[0].chromeColors.swipe` → #EEF0F1; `slides[2].follow3` → Follow The Rupee Magazine for how index changes move real stocks.
-
-## Sameness review — failed in 9 of the last 10 posts
-- **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
-- **Last seen:** evening-2026-12-21 — review is older than the latest render — review again
-- **Cleared before** on premarket-2026-12-21 by changing: `(no spec change: assets, page or engine)`
-- **Cleared before** on evening-2026-12-21 by changing: `slides[1].copy[0]` → Aercal’s annual sales rose 21.5% in 2025 compared with 2024.; `slides[1].dek` → Aercal’s annual sales rose 21.5% in 2025 compared with 2024.; `slides[1].fact` → 2024 €25.74m and 2025 €31.27m turnover; 21.5% year-on-year growth; `slides[2].copy[0]` → Belrise shares rose against the previous close on 21 December after the deal ann
+- **Cleared before** on premarket-2026-12-22 by changing: `(no spec change: assets, page or engine)`
 
 ## Follow visible — failed in 9 of the last 10 posts
 - **Needs:** "Follow The Rupee Magazine" ("Rupee Mechanics" on posts before 2026-11-30) readable on the rendered follow slides (OCR), not only in carousel.json

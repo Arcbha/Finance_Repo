@@ -4683,74 +4683,6 @@
  ],
  "Follow accent": [
   {
-   "post": "evening-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T16:35:07Z",
-   "changed": 14,
-   "changes": [
-    {
-     "path": "slides[1].palette.accent",
-     "from": null,
-     "to": "#A8401F"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": null,
-     "to": "#F5F1E4"
-    },
-    {
-     "path": "slides[2].palette.accent",
-     "from": null,
-     "to": "#A8401F"
-    },
-    {
-     "path": "slides[2].palette.ground",
-     "from": null,
-     "to": "#F3E8F0"
-    },
-    {
-     "path": "slides[3].palette.accent",
-     "from": null,
-     "to": "#6E1F74"
-    },
-    {
-     "path": "slides[3].palette.ground",
-     "from": null,
-     "to": "#F5F1E4"
-    },
-    {
-     "path": "slides[4].palette.accent",
-     "from": null,
-     "to": "#2C6B52"
-    },
-    {
-     "path": "slides[4].palette.ground",
-     "from": null,
-     "to": "#E7F0EA"
-    },
-    {
-     "path": "slides[5].palette.accent",
-     "from": null,
-     "to": "#2C6B52"
-    },
-    {
-     "path": "slides[5].palette.ground",
-     "from": null,
-     "to": "#F5F1E4"
-    },
-    {
-     "path": "slides[6].palette.accent",
-     "from": null,
-     "to": "#6E1F74"
-    },
-    {
-     "path": "slides[6].palette.ground",
-     "from": null,
-     "to": "#F3E8F0"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-18",
    "kind": "carousel",
    "at": "2026-12-18T03:53:22Z",
@@ -4959,6 +4891,17 @@
      "path": "slides[2].follow3",
      "from": null,
      "to": "Follow The Rupee Magazine for how index changes move real stocks."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-22",
+   "kind": "carousel",
+   "at": "2026-12-22T16:09:10Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }

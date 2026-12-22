@@ -194,7 +194,8 @@
     "full-bleed painted harbour panorama of quay buildings and crane rigging over kelp water (cover)",
     "painted harbour quay scene full-bleed",
     "painted gouache harbour scene as full-bleed background",
-    "harbour crane on a quay"
+    "harbour crane on a quay",
+    "early-morning financial district skyline"
    ],
    "concepts": [
     "bars",
@@ -6333,7 +6334,9 @@
   },
   "E777": {
    "name": "rows of labelled figures",
-   "aliases": [],
+   "aliases": [
+    "rows of two labelled figures with a note"
+   ],
    "concepts": [
     "figure",
     "labell",
@@ -6904,7 +6907,8 @@
    "aliases": [
     "balance scale with gold heap and banknote pile",
     "balance scale with gold and notes picture at the foot (slide 4)",
-    "balance scale picture"
+    "balance scale picture",
+    "gold bangle on a brass balance scale"
    ],
    "concepts": [
     "balance",
@@ -7488,7 +7492,9 @@
   },
   "E887": {
    "name": "split-horizontal photo beside text rows (slide 2)",
-   "aliases": [],
+   "aliases": [
+    "split-vertical photo beside text rows"
+   ],
    "concepts": [
     "photo",
     "rows",
@@ -8577,6 +8583,115 @@
     "split",
     "width",
     "workshop"
+   ]
+  },
+  "E973": {
+   "name": "flat gouache editorial illustration cover of a stepwell with a rising waterline and a floating brass pot",
+   "aliases": [],
+   "concepts": [
+    "bras",
+    "cover",
+    "editorial",
+    "flat",
+    "float",
+    "gouache",
+    "horizon",
+    "illustration",
+    "pot",
+    "ris",
+    "stepwell"
+   ]
+  },
+  "E974": {
+   "name": "single product still of a gold bar on paper currency notes",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "currency",
+    "document",
+    "gold",
+    "not",
+    "product",
+    "single",
+    "still"
+   ]
+  },
+  "E975": {
+   "name": "gold bars half-sunk in a rising pool of dollar notes",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "dollar",
+    "gold",
+    "half-sunk",
+    "not",
+    "pool",
+    "ris"
+   ]
+  },
+  "E976": {
+   "name": "gold-loan counter with a clerk weighing a necklace",
+   "aliases": [],
+   "concepts": [
+    "clerk",
+    "counter",
+    "gold-loan",
+    "necklace",
+    "weigh"
+   ]
+  },
+  "E977": {
+   "name": "boardroom signing table with share certificates",
+   "aliases": [],
+   "concepts": [
+    "boardroom",
+    "certificat",
+    "share",
+    "sign",
+    "table"
+   ]
+  },
+  "E978": {
+   "name": "trading desk with computer screens showing charts",
+   "aliases": [],
+   "concepts": [
+    "chart",
+    "computer",
+    "desk",
+    "screen",
+    "show",
+    "trad"
+   ]
+  },
+  "E979": {
+   "name": "diagonal split composition",
+   "aliases": [],
+   "concepts": [
+    "composition",
+    "diagonal",
+    "split"
+   ]
+  },
+  "E980": {
+   "name": "frame-in-frame nested photo panel",
+   "aliases": [],
+   "concepts": [
+    "frame-in-frame",
+    "nest",
+    "panel",
+    "photo"
+   ]
+  },
+  "E981": {
+   "name": "early-morning financial district skyline photo across the cover",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "district",
+    "early-morn",
+    "financial",
+    "photo",
+    "skyline"
    ]
   }
  },
@@ -9982,6 +10097,14 @@
     "headline over broad factory photograph",
     "macro aircraft seam with rivets",
     "split height proof bars above full width workshop photo"
+   ]
+  },
+  "premarket-2026-12-22": {
+   "elements": [
+    "E981"
+   ],
+   "phrases": [
+    "early-morning financial district skyline photo across the cover"
    ]
   }
  }
