@@ -56,3 +56,13 @@ def test_fetch_errors_are_a_miss_not_a_crash():
         raise OSError("refused")
     r = mg.check("postmarket", at("2026-12-22", 16, 0), fetch=boom, hol=set())
     assert not r["ok"] and "refused" in r["error"]
+
+
+def test_fetch_errors_name_their_cause(monkeypatch):
+    import second_source
+
+    def closes(name, symbol, day, fetch=None):
+        raise OSError("HTTP Error 429: Too Many Requests")
+    monkeypatch.setattr(second_source, "closes", closes)
+    r = mg.check("premarket", at("2026-12-22", 6, 45), hol=set())
+    assert not r["ok"] and "429" in r["error"]
