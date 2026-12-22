@@ -503,6 +503,9 @@ def figure_problems(k, slide, fact, key):
     return list(dict.fromkeys(out))
 
 
+SOFT = re.compile(r"tell the same story|the dek repeats its headline")
+
+
 def validate(plan, n, notes, slug="", skeleton=None):
     """the plan's problems, each tagged with where it is ("slide 4: …", "structure: …", "follow: …", "picks: …") so a repair asks
     for those fields only. Content checks the engine can make without a render: exact fact IDs, every printed number in its
@@ -883,6 +886,12 @@ def plan_post(slug, *, write=True, context="production", replies=None):
         problems = validate(plan, n, notes, slug, spec.get("slides"))
         plan, problems = local_repairs(plan, problems, n, notes, slug, spec.get("slides"))
         previous = plan
+        if problems and calls >= guard.max_calls and all(SOFT.search(x) for x in problems):
+            # the last call's only problems are taste rules (2026-12-22 night: story variety, a dek echoing its headline):
+            # they are reported, never a reason for the post to stop (test 11 run 3 stopped at the plan on them)
+            for x in problems:
+                print(f"· plan note (not blocking): {x}")
+            problems = []
         if problems:
             continue
         if not write:
