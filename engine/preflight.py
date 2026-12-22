@@ -8,6 +8,7 @@ Checks (the same functions the final audit uses, so preflight PASS never contrad
   · Follow on slide 3   slot, carrier, the post's own follow line (carousel.follow3_problems)
   · Script rulebook     the notes' ## Structure sentences really are on the slides (script_check.rulebook)
   · Type case           no ALL-CAPS words beyond real acronyms, no letterSpacing / textTransform in the spec
+  · Headline + dek      every dek there, ≤ its sentence and word limits (grammar.dek_problems, the audit's own check)
 --visual adds the free draft render: the cover and slide pages measured with placeholder art (spacing, safe area, type
 ladder) — run it once the pages are written and before any Seedream image is bought.
 --fix corrects the mechanical ones in place first (type case: capitals that are not acronyms, letter-spacing / uppercase in the
@@ -47,6 +48,17 @@ def check(slug):
             out["Edition copy"] = edition.problems(slug, spec, notes)
         except Exception as e:  # noqa: BLE001
             out["Edition copy"] = [f"couldn't be checked: {type(e).__name__} {str(e)[:100]}"]
+    if not daily_news and grammar.applies(slug, spec):
+        # token plan S5e (2026-12-22): the dek's length is in the spec, not the render. "Headline + dek" failed in 48 audit
+        # runs from 19 Dec, 66 of its lines a dek sentence over the child-length limit, each found only after a full render.
+        # The same grammar.dek_problems on the same slides the audit checks, without the rendered words (that part stays
+        # in the audit).
+        N = len(slides)
+        dk = []
+        for n, s in enumerate(slides, 1):
+            if n < N - 1 and s.get("type") != "end":
+                dk += grammar.dek_problems(n, s, None)
+        out["Headline + dek"] = dk
     import carousel
     if not daily_news and slug not in carousel.FOLLOW3_GRANDFATHERED and len(slides) > 2:
         try:
@@ -166,7 +178,7 @@ def visual(slug):
     return {k: v for k, v in {"Spacing": sp, "Type ladder": ladder}.items() if v}
 
 
-COPY_GATES = ("Edition copy", "Follow on slide 3", "Script rulebook", "Type case")
+COPY_GATES = ("Edition copy", "Follow on slide 3", "Script rulebook", "Type case", "Headline + dek")
 
 
 def copy_blockers(problems):

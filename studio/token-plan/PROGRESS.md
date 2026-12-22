@@ -41,8 +41,9 @@ Rules while working:
 - [x] S5d cover Spacing: 66 of the 67 carousel "Spacing" fails from 19 Dec were slide 1-only. poster.py's audit now
       runs the carousel's own spacing check on a new carousel cover's page (spacing.page_problems); on the last 8 covers
       it reproduces the carousel's slide-1 fails on 6 (overlaps, tag→heading 22 px, text past the safe area).
-- [ ] S5e Headline + dek (48, 35 of them on slides 2+): dek sentences over the child-length limit and decks missing
-      from the slide; slide_build/the planner should write them to the limit, not the audit catch them
+- [x] S5e Headline + dek: 66 of its lines from 19 Dec were a dek sentence over the child-length limit, a spec fact
+      found only after a full render. preflight now runs grammar.dek_problems (the audit's own check, without the
+      rendered words) on the same slides, and it is a copy gate: the full render stops until the deks fit (S5b).
 - [ ] S6 deterministic slides/render: slide_build output rendered without a Flash loop
 - [ ] S7 one combined review (cold_read.py) instead of desk-editor + cold-reader + freshness as separate agents
 - [ ] S8 menus and the flow reel structured (one fetch in Python, one model call), no Flash shell loop
