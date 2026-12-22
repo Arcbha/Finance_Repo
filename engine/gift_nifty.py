@@ -6,9 +6,11 @@ previous close, the % printed as "vs previous close"). On 2026-12-22 none of the
 row could never be written. The editor's facts rule (2026-12-22): index levels come from market data.
 
 Source: NSE's own market-status feed (www.nseindia.com/api/marketStatus → `giftnifty`: LASTPRICE, DAYCHANGE, TIMESTMP), read after
-the home page sets its cookies. Zero model calls. Any failure returns None with the reason; nothing is invented.
+the home page sets its cookies; NSE refuses GitHub's servers (403, market-probe 2026-12-22), so Groww's GIFT Nifty page
+(__NEXT_DATA__ priceData: value, close = previous close) is the fallback. Zero model calls. Any failure returns None with the
+reason; nothing is invented.
 
-  python3 engine/gift_nifty.py fetch                 print the reading (JSON)
+  python3 engine/gift_nifty.py fetch                 print the reading (JSON); .github/workflows/market-probe.yml runs it on GitHub
   python3 engine/gift_nifty.py notes <slug>          add the reading as fact `F90` to the post's notes.md (pre-market only)
 
 The editorial coordinator (merge) then puts the marketMoves row, the slide-2 line and the fact text on slide 2 by code.
@@ -48,7 +50,38 @@ def parse(data):
             "pct": f"{pct:+.2f}%", "at": str(g.get("TIMESTMP") or ""), "expiry": str(g.get("EXPIRYDATE") or "")}
 
 
+GROWW = "https://groww.in/indices/global-indices/sgx-nifty"
+
+
+def parse_groww(page):
+    """Groww's GIFT Nifty page → the same reading. Its __NEXT_DATA__ carries priceData {value, close = previous close, dayChange,
+    tsInMillis (seconds)}; the market-probe workflow showed it answers GitHub's servers when NSE refuses them (2026-12-22, 403)."""
+    m = re.search(r'"priceData"\s*:\s*(\{[^{}]*\})', page)
+    if not m:
+        raise ValueError("no priceData on the Groww page")
+    p = json.loads(m.group(1))
+    from datetime import datetime, timedelta, timezone
+    ts = int(p.get("tsInMillis") or 0)
+    ts = ts / 1000 if ts > 10**11 else ts
+    at = datetime.fromtimestamp(ts, timezone(timedelta(hours=5, minutes=30))).strftime("%d-%b-%Y %H:%M") if ts else ""
+    value, prev = num(p.get("value")), num(p.get("close"))
+    return parse({"giftnifty": {"LASTPRICE": value, "DAYCHANGE": value - prev, "TIMESTMP": at}})
+
+
 def fetch(timeout=15):
+    """(reading, None) or (None, why): NSE's feed first, then Groww's page"""
+    r, why = fetch_nse(timeout)
+    if r:
+        return {**r, "source": "NSE"}, None
+    try:
+        page = urllib.request.urlopen(urllib.request.Request(GROWW, headers={"User-Agent": UA, "Accept": "text/html"}),
+                                      timeout=timeout).read().decode("utf-8", "ignore")
+        return {**parse_groww(page), "source": "Groww"}, None
+    except Exception as exc:  # noqa: BLE001
+        return None, f"NSE {why}; Groww {type(exc).__name__}: {str(exc)[:120]}"
+
+
+def fetch_nse(timeout=15):
     """(reading, None) or (None, why)"""
     jar = CookieJar()
     op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
@@ -71,7 +104,7 @@ def fmt(x):
 def fact_text(r):
     when = f" at {r['at']} IST" if r.get("at") else ""
     return (f"GIFT Nifty was at {fmt(r['value'])}{when}, {r['pct']} vs previous close of {fmt(r['previousClose'])} "
-            f"(NSE IX, from NSE market data)")
+            f"(NSE IX contract, from {r.get('source', 'NSE')} market data)")
 
 
 def slide_line(r):
@@ -82,11 +115,11 @@ def slide_line(r):
 def add_to_notes(slug, r):
     """`F90` as a row of the notes table (cited like any fact) + the reading in gift-nifty.json"""
     d = ROOT / "studio/carousels" / slug
-    (d / "gift-nifty.json").write_text(json.dumps({**r, "key": KEY, "source": API}, indent=2) + "\n")
+    (d / "gift-nifty.json").write_text(json.dumps({**r, "key": KEY, "url": API if r.get("source") == "NSE" else GROWW}, indent=2) + "\n")
     p = d / "notes.md"
     notes = p.read_text() if p.is_file() else ""
     notes = re.sub(rf"^\| {KEY} \|.*\n", "", notes, flags=re.M)
-    row = f"| {KEY} | {fact_text(r)} | traders before the open | NSE market data | — | OK |\n"
+    row = f"| {KEY} | {fact_text(r)} | traders before the open | {r.get('source', 'NSE')} market data | — | OK |\n"
     lines = notes.splitlines(keepends=True)
     at = max((i for i, ln in enumerate(lines) if re.match(r"\| `?F\d+`? \|", ln)), default=None)
     if at is None:

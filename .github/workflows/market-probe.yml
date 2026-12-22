@@ -1,0 +1,25 @@
+# Market-data probe (2026-12-22): reads the pre-market GIFT Nifty from NSE's feed on GitHub's own servers, with zero model calls,
+# whenever engine/gift_nifty.py changes or by hand. It never fails the PR: the result is in the log and the job summary.
+name: market-probe
+on:
+  pull_request:
+    branches: [main]
+    paths: ["engine/gift_nifty.py", ".github/workflows/market-probe.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gift-nifty:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          sparse-checkout: engine/gift_nifty.py
+          sparse-checkout-cone-mode: false
+      - name: GIFT Nifty from NSE
+        continue-on-error: true
+        run: |
+          python3 engine/gift_nifty.py fetch | tee /tmp/gift.txt
+          { echo '### GIFT Nifty probe'; echo '```'; cat /tmp/gift.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
