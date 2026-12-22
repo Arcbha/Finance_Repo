@@ -59,8 +59,8 @@ def folder(slug):
 
 
 def parse(slug):
-    """(edition, day) of a midday, evening or post-market slug; "-2" is a second deep dive that day"""
-    m = re.fullmatch(r"(midday|evening|postmarket)-(\d{4}-\d{2}-\d{2})(?:-\d+)?", slug or "")
+    """(edition, day) of a midday, evening or post-market slug; "-2" is a second deep dive that day, "-v2" a redo"""
+    m = re.fullmatch(r"(midday|evening|postmarket)-(\d{4}-\d{2}-\d{2})(?:-v?\d+)?", slug or "")
     return (m[1], date.fromisoformat(m[2])) if m else (None, None)
 
 
@@ -277,6 +277,13 @@ def candidates(slug, note=""):
     return fresh, False
 
 
+def mark(slug, state):
+    """the menu's state in RM Inbox; a test build never touches it"""
+    menu = read(menu_path(slug))
+    if menu and os.environ.get("RM_CONTROLLER_TEST") != "1":
+        write(menu_path(slug), {**menu, **state})
+
+
 def adopt(slug, cand, reserve, editor, note=""):
     """this candidate is the post's subject: subject.json, the inbox story and the menu's status"""
     edition, day = parse(slug)
@@ -292,9 +299,7 @@ def adopt(slug, cand, reserve, editor, note=""):
     inbox = ROOT / "news/inbox" / slug / "meta.json"
     write(inbox, {**read(inbox), "kind": "carousel", "url": urls[0] if urls else "",
                   "story": f"{edition.capitalize()} deep dive, {day}: {sub['subject']} — {sub['angle']}".rstrip(" —"), "notes": note})
-    menu = read(menu_path(slug))
-    if menu:
-        write(menu_path(slug), {**menu, "status": "building", "chosen": cand.get("id")})
+    mark(slug, {"status": "building", "chosen": cand.get("id")})
     return sub
 
 
@@ -319,7 +324,9 @@ def subject(slug):
 def related(sub, day, have):
     """feed stories about the same subject, by the rule second_source.related uses: two shared words, one of them long"""
     import morning
-    mine = morning.tokens(sub["subject"] + " " + sub["title"])
+    # the subject's name and its title, not the sentence a menu writes after them: "shares" and "IPO" from that sentence matched
+    # five unrelated IPO stories for the lock-in post of 2026-12-21
+    mine = morning.tokens(re.split(r"\s*(?::|—|–|\()", sub["subject"])[0] + " " + sub["title"])
     scored = []
     for name in ("post-candidates.json", "candidates.json"):
         for c in read(morning.OUT / day.isoformat() / name).get("candidates") or []:
@@ -441,9 +448,7 @@ def shelf(slug):
 
 
 def built(slug):
-    menu = read(menu_path(slug))
-    if menu:
-        write(menu_path(slug), {**menu, "status": "built", "slug": slug})
+    mark(slug, {"status": "built", "slug": slug})
     return 0
 
 

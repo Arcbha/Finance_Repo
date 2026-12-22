@@ -56,9 +56,9 @@ fi
 
 trial=0
 if python3 engine/provider_ready.py hold "${SLUG:-}"; then trial=1; fi
-# Only marked pre-market tests on the controller allowlist. A production request on the same slug is unchanged.
+# Only marked tests on the controller allowlist, any edition. A production request on the same slug is unchanged.
 isolated=0
-if [ "$trial" = 1 ] && [[ "${SLUG:-}" == premarket-* ]]; then
+if [ "$trial" = 1 ]; then
   isolated=$(python3 - "$SLUG" "studio/schedule/build/$REQ.json" <<'PYTEST'
 import json, sys
 from pathlib import Path

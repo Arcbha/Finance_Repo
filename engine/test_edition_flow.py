@@ -237,6 +237,14 @@ def test_the_menus_top_pick_with_the_rest_in_reserve(root):
     assert ef.read(ef.menu_path(MID))["status"] == "building"
 
 
+def test_a_test_build_leaves_the_menu_alone(root, monkeypatch):
+    monkeypatch.setenv("RM_CONTROLLER_TEST", "1")
+    data = menu(root)
+    redo = MID + "-v2"
+    assert ef.parse(redo) == ef.parse(MID) and ef.subject(redo) == 0 and ef.built(redo) == 0
+    assert ef.read(ef.menu_path(MID)) == data and ef.read(ef.folder(redo) / "subject.json")["id"] == "c1"
+
+
 def test_the_editors_pick_and_link_have_no_understudy(root, monkeypatch):
     import menu_one
     menu(root, chosen="c2", by="editor")
@@ -283,6 +291,15 @@ def test_facts_come_from_one_call_about_the_subject(root, packs):
     assert packs.calls == [{"urls": ["https://a/1", "https://b/1"], "brief": packs.calls[0]["brief"], "need": ef.MIN_FACTS}]
     assert "Belrise Industries block deal" in packs.calls[0]["brief"]
     assert ef.read(ef.folder(MID) / "subject.json")["ticker"] == "BELRISE"
+
+
+def test_a_long_subject_line_does_not_pull_in_strangers(root):
+    from datetime import date
+    sub = {"subject": "IPO lock-in expiry wall: $103 bn of pre-listing shares in 142 companies; NSE equity alone", "title": "IPO lock-ins open by March"}
+    ef.write(root / f"news/morning/{DAY}/candidates.json", {"candidates": [
+        {"headline": "NSE SME stock with split history jumps", "summary": "The shares rose; equity investors", "links": ["https://no"]},
+        {"headline": "IPO expiry dates every holder should know", "links": ["https://yes"]}]})
+    assert ef.related(sub, date.fromisoformat(DAY), []) == ["https://yes"]
 
 
 def test_a_thin_subject_gives_way_once(root, packs):
