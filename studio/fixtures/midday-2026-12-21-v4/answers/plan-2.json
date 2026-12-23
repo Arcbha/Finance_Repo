@@ -1,0 +1,99 @@
+{
+ "slides": [
+  {
+   "n": 1,
+   "component": "HOOK",
+   "cite": "F01",
+   "who": "Early shareholders",
+   "heading": "India's IPO selling restrictions start expiring today",
+   "dek": "How much stock becomes eligible for sale? Early shareholders are getting back the freedom to sell.",
+   "block": "para",
+   "copy": [
+    "A busy calendar of share unlocks begins today."
+   ],
+   "picture": {
+    "subject": "Indian stock market trading screens displaying recently listed shares",
+    "kind": "market",
+    "why": "Places the upcoming share unlocks in the market where selling could occur."
+   }
+  },
+  {
+   "n": 3,
+   "component": "BODY 1",
+   "cite": "F02",
+   "who": "exchange shareholders",
+   "heading": "National Stock Exchange of India unlocks 222.04 crore shares",
+   "dek": "For exchange shareholders, about 90% of equity becomes sellable. Worked example (₹) uses the 17 December price of Rs 2,629.",
+   "block": "para",
+   "copy": [
+    "Eligible shares are worth about Rs 5.84 lakh crore. An earlier unlock is much smaller."
+   ],
+   "picture": {
+    "subject": "National Stock Exchange of India headquarters in Mumbai",
+    "kind": "place",
+    "why": "Identifies the exchange behind the largest scheduled unlock."
+   },
+   "kind": "data-art",
+   "openLine": "An earlier unlock is much smaller.",
+   "pays": "Identifies the biggest unlock and explains its rupee valuation."
+  },
+  {
+   "n": 5,
+   "component": "BODY 2",
+   "cite": "F06",
+   "who": "IPO buyers",
+   "heading": "SBI Funds Management traded below its IPO price",
+   "dek": "IPO buyers faced a paper loss of 7% against the IPO price of Rs 574. Shares traded at Rs 532 on 17 December.",
+   "block": "para",
+   "copy": [
+    "Other early shareholders have large paper gains."
+   ],
+   "picture": {
+    "subject": "SBI Funds Management headquarters and company signage",
+    "kind": "place",
+    "why": "Identifies a company trading below its IPO price."
+   },
+   "kind": "versus",
+   "openLine": "Other early shareholders have large paper gains.",
+   "pays": "Shows why an unlock can arrive alongside a loss relative to the issue price."
+  },
+  {
+   "n": 6,
+   "component": "BODY 2",
+   "cite": "F08",
+   "who": "Early shareholders",
+   "heading": "Aditya Infotech gained 552% over its IPO price",
+   "dek": "Early shareholders who bought near the IPO price could turn large paper gains into cash.",
+   "block": "para",
+   "copy": [
+    "Selling restrictions on 20% of outstanding equity expire on 4 February 2027."
+   ],
+   "picture": {
+    "subject": "Aditya Infotech's CP Plus security cameras",
+    "kind": "product",
+    "why": "Connects the large share-price gain to a recognisable business and its products."
+   },
+   "kind": "chart",
+   "pays": "Quantifies the large gains that could encourage shareholders to sell."
+  },
+  {
+   "n": 7,
+   "component": "CLOSING",
+   "cite": "F02",
+   "who": "Exchange shareholders",
+   "heading": "National Stock Exchange of India faces March supply test",
+   "dek": "Exchange shareholders regain selling rights on the larger batch of shares on 24 March 2027.",
+   "block": "para",
+   "copy": [
+    "Selling pressure depends on how many shares their owners offer for sale."
+   ],
+   "picture": {
+    "subject": "National Stock Exchange of India building entrance",
+    "kind": "place",
+    "why": "Returns to the company at the centre of the upcoming supply event."
+   },
+   "kind": "sentence",
+   "pays": "Connects the largest expiry date with the actual volume of shares offered for sale."
+  }
+ ]
+}

@@ -581,7 +581,7 @@ def short_of(name):
 
 def full_name(spec, name):
     """the full name the desk gave, on every inner slide that shortens it → the slides changed. Its finding names one slide: run 13 of
-    premarket-2026-12-23 put slide 6 right and was refused on slide 5's headline (E-180). A slide it breaks a rule on stays as it was"""
+    premarket-2026-12-23 put slide 6 right and was refused on slide 5's headline (E-181). A slide it breaks a rule on stays as it was"""
     import slide_build
     pack = slide_build.facts(spec["slug"]) if spec.get("slug") else {}
     short, done = short_of(name), []

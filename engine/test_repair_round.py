@@ -1019,7 +1019,7 @@ def test_a_refused_dek_the_desk_asked_for_is_asked_once_more_and_never_called_re
     assert words(post)[1]["dek"] == "For Capri shareholders, the shares went at ₹220 apiece."
 
 
-# ---- run 13 of premarket-2026-12-23: the second review asked again for what our own rules refuse (E-180)
+# ---- run 13 of premarket-2026-12-23: the second review asked again for what our own rules refuse (E-181)
 
 def test_a_full_name_the_desk_gives_goes_on_every_slide_that_shortens_it(post):
     spec = {"slides": [{"type": "cover"}, slide(heading="Capri Global raises ₹3,500 crore", who="Capri Global shareholders", dek="Capri Global shareholders own a smaller part.",

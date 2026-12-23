@@ -6,41 +6,36 @@
       "component": "HOOK",
       "cite": "F01",
       "who": "Indian investors",
-      "dek": "Indian investors wake up to renewed buying in American chip shares.",
+      "dek": "Indian investors have overseas tech moves to digest before trading begins.",
       "block": "para",
-      "copy": [
-        "Your Friday pre-market briefing"
-      ],
       "picture": {
-        "subject": "US technology stock trading screens",
+        "subject": "Nasdaq market screens displaying semiconductor company shares",
         "kind": "market",
-        "why": "Shows the overnight market driving the headline."
+        "why": "Shows where the overnight technology rally happened."
       },
-      "title": "US tech stocks rally before India opens",
-      "sub": "Indian investors wake up to renewed buying in American chip shares.",
-      "fact": "F01 | Nasdaq Composite closed at 24420.18 on Thu 17 Dec 2026. | Indian retail investors tracking US tech cues | S04 | M01 | OK · values 01 04 17 2026 24420.18",
+      "title": "Nasdaq chipmakers rally before India's Friday open",
+      "sub": "Indian investors have overseas tech moves to digest before trading begins.",
+      "fact": "F01 | The Nasdaq Composite closed at 24420.18 on Thu 17 Dec 2026, with chipmakers rallying for a second session. | Indian retail investors tracking global tech cues | S04 | M01 | OK · values 01 04 17 2026 24420.18",
       "layout": "full-bleed-caption",
-      "medium": "chart"
+      "medium": "chart",
+      "copy": [
+        "Here's what changed before the opening bell."
+      ]
     },
     {
       "type": "clip",
       "component": "LOCK-IN",
       "cite": "F01",
-      "who": "Indian IT investors",
-      "dek": "Indian IT investors saw buyers return to beaten-down American technology shares.",
+      "who": "Indian tech investors",
+      "dek": "Indian tech investors saw buying return to shares battered by a prolonged selloff.",
       "block": "para",
-      "copy": [
-        "Buyers returned for a second day to beaten-down American tech and chip stocks.",
-        "GIFT Nifty (overnight Nifty futures) was at 25,781.00, +0.29% vs previous close of 25,706.50."
-      ],
       "picture": {
-        "subject": "A Nasdaq-listed chipmaker's trading floor screens showing the Nasdaq Composite index board",
+        "subject": "Electronic share price boards at Nasdaq MarketSite",
         "kind": "market",
-        "why": "The reason here is chip and tech buying in US markets, which the Nasdaq index board shows directly.",
-        "medium": "clean editorial illustration, bold flat shapes, newsprint texture"
+        "why": "Connects the benchmark's closing level with the overnight session."
       },
       "heading": "Nasdaq closes Thursday at 24420.18",
-      "fact": "F01 | Nasdaq Composite closed at 24420.18 on Thu 17 Dec 2026. | Indian retail investors tracking US tech cues | S04 | M01 | OK · values 01 04 17 2026 24420.18 · `F90` | GIFT Nifty was at 25,781.00 at 18-Dec-2026 06:33 IST, +0.29% vs previous close of 25,706.50 (NSE IX contract, from NSE market data) · values 25781.00 25706.50 +0.29% 25,781.00 25,706.50",
+      "fact": "F01 | The Nasdaq Composite closed at 24420.18 on Thu 17 Dec 2026, with chipmakers rallying for a second session. | Indian retail investors tracking global tech cues | S04 | M01 | OK · values 01 04 17 2026 24420.18 · `F02` | The S&P 500 closed at 7196.60 on Thu 17 Dec 2026, its best day since 23 Nov. · values 17 2026 23 500 7196.60 · `F90` | GIFT Nifty was at 25,781.00 at 18-Dec-2026 06:33 IST, +0.29% vs previous close of 25,706.50 (NSE IX contract, from NSE market data) · values 25781.00 25706.50 +0.29% 25,781.00 25,706.50",
       "slot": "data",
       "marketMoves": {
         "GIFT Nifty": {
@@ -53,183 +48,229 @@
       "medium": "chart",
       "lockedCopy": {
         "heading": "Nasdaq closes Thursday at 24420.18",
-        "dek": "Indian IT investors saw buyers return to beaten-down American technology shares."
+        "dek": "Indian tech investors saw buying return to shares battered by a prolonged selloff."
       },
       "blockFixed": true,
       "kicker": "US tech rebound",
       "art": "Trading floor screens glowing with a rising index board over a chip-stock desk, buyers' silhouettes walking, cool blue light, flat matte illustration",
       "motif": "market screens and index boards",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "copy": [
+        "US chipmakers rallied for a second session.",
+        "GIFT Nifty (overnight Nifty futures) was at 25,781.00, +0.29% vs previous close of 25,706.50 in futures."
+      ],
+      "allocation": {
+        "story": 1,
+        "primary": "F01",
+        "support": [
+          "F02"
+        ],
+        "purpose": "the opening set-up: the strongest overnight fact and what it changes before 9:15"
+      }
     },
     {
       "type": "clip",
       "component": "BODY 1",
-      "cite": "F90",
-      "who": "Indian traders",
-      "dek": "But how does the overnight mood reach Indian traders?",
+      "cite": "F08",
+      "who": "Indian IT stock holders",
+      "dek": "Indian IT stock holders have a fresh clue about demand for consulting.",
       "block": "para",
-      "copy": [
-        "GIFT Nifty provides a market signal before regular Indian trading begins."
-      ],
       "picture": {
-        "subject": "Trading terminals at GIFT City",
+        "subject": "A corporate consulting office at Accenture",
         "kind": "place",
-        "why": "Shows where the early market signal comes from."
+        "why": "The consulting office is the source of Accenture's reported growth.",
+        "medium": "photo"
       },
-      "heading": "GIFT Nifty moves above its previous close",
-      "fact": "F90 | GIFT Nifty was at 25,781.00 at 18-Dec-2026 06:33 IST, +0.29% vs previous close of 25,706.50 (NSE IX contract, from NSE market data) | traders before the open | NSE market data | — | OK · values +0.29% -2026 0.29% 06 18 2026 25,706.50 25,781.00 33 90 −2026",
+      "heading": "Accenture's consulting revenue reaches $9.82 billion",
+      "fact": "F08 | Accenture's consulting revenue rose 5% to $9.82 billion in the first quarter ended 30 Nov 2026, topping analysts' average estimate of $9.63 billion. | Indian investors in IT and consulting stocks | S05 | S06 | OK · values +5% 05 06 08 2026 30 5% 9.63 9.82 · `F07` | Accenture reported first-quarter revenue of $19.44 billion for the quarter ended 30 Nov 2026, beating analysts' average estimate of $19.33 billion. · values 19.33 19.44 2026 30",
       "slot": "signature-follow",
-      "follow": "Follow The Rupee Magazine to connect overnight and Indian market moves",
-      "line": "Follow The Rupee Magazine",
+      "follow": "Follow The Rupee Magazine for more clues on IT demand.",
       "textOn": "plate",
       "layout": "full-bleed-caption",
       "medium": "photo",
       "lockedCopy": {
-        "heading": "GIFT Nifty moves above its previous close",
-        "dek": "But how does the overnight mood reach Indian traders?"
-      },
-      "blockFixed": true
-    },
-    {
-      "type": "clip",
-      "component": "BODY 2",
-      "cite": "F02",
-      "who": "Indian stock investors",
-      "dek": "Indian stock investors also had a wider US market reading on Thursday.",
-      "block": "para",
-      "copy": [
-        "Semiconductor shares rallied for a second session on bullishness about artificial intelligence.",
-        "The index has fallen for four months in a row."
-      ],
-      "picture": {
-        "subject": "The S&P 500 index board at a US exchange",
-        "kind": "market",
-        "why": "The board shows the wider US market close directly.",
-        "medium": "clean editorial illustration, bold flat shapes, newsprint texture"
-      },
-      "heading": "S&P 500 closes at 7196.60",
-      "fact": "F02 | S&P 500 closed at 7196.60 on Thu 17 Dec 2026. | Indian retail investors tracking global risk appetite | S04 | M02 | OK · values 02 04 17 2026 500 7196.60",
-      "layout": "stack-top-left",
-      "medium": "photo",
-      "lockedCopy": {
-        "heading": "S&P 500 closes at 7196.60",
-        "dek": "Indian stock investors also had a wider US market reading on Thursday."
+        "heading": "Accenture's consulting revenue reaches $9.82 billion",
+        "dek": "Indian IT stock holders have a fresh clue about demand for consulting."
       },
       "blockFixed": true,
-      "kicker": "Wider US market",
-      "art": "Large exchange wall board with 500 listed names scrolling past, visitors looking up, warm overhead light, matte flat illustration",
-      "motif": "market screens and index boards",
+      "copy": [
+        "Consulting revenue rose 5% from a year ago, topping analysts' estimate of $9.63 billion. Demand for consulting services drove the beat."
+      ],
+      "allocation": {
+        "story": 4,
+        "primary": "F08",
+        "support": [
+          "F07"
+        ],
+        "purpose": "the most important separate development"
+      },
+      "line": "Follow The Rupee Magazine",
+      "kicker": "Consulting Demand",
+      "art": "A modern consulting office with people working at desks. Natural light through large windows. Clean, professional atmosphere. Photographic style.",
+      "motif": "Consulting office",
       "builtBy": "slide_build"
     },
     {
       "type": "clip",
       "component": "BODY 2",
-      "cite": "F03",
-      "who": "Indian traders",
-      "dek": "Indian traders tracking US index futures have a fresh closing reference.",
+      "cite": "F04",
+      "who": "Indian retail investors",
+      "dek": "Indian retail investors saw buying in healthcare and banking offset losses in IT.",
       "block": "para",
-      "copy": [
-        "The Dow tracks large American companies that traders watch as a mood gauge.",
-        "Overnight futures use that closing level as their starting point."
-      ],
       "picture": {
-        "subject": "The Dow Jones Industrial Average display board on the New York Stock Exchange floor",
+        "subject": "Nifty 50 trading screen showing the close at 25660.25",
         "kind": "market",
-        "why": "The blue-chip board carries the closing reference Indian traders follow overnight.",
-        "medium": "clean editorial illustration, bold flat shapes, newsprint texture"
+        "why": "The trading screen shows the actual index level at Thursday's close.",
+        "medium": "photo"
       },
-      "heading": "Dow finishes Thursday at 48973.79",
-      "fact": "F03 | Dow Jones Industrial Average closed at 48973.79 on Thu 17 Dec 2026. | Indian retail investors watching US index futures | S04 | M03 | OK · values 03 04 17 2026 48973.79",
+      "heading": "Nifty ends a volatile Thursday largely flat",
+      "fact": "F04 | The Nifty 50 closed at 25660.25 on Thu 17 Dec 2026, ending largely flat in a volatile session. | Indian retail investors | S04 | M04 | OK · values 04 17 2026 25660.25 50 · `F05` | The Sensex closed at 83586.55 on Thu 17 Dec 2026, ending largely flat in a volatile session. · values 17 2026 83586.55",
+      "layout": "statement",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Nifty ends a volatile Thursday largely flat",
+        "dek": "Indian retail investors saw buying in healthcare and banking offset losses in IT."
+      },
+      "blockFixed": true,
+      "motif": "Trading screen",
+      "builtBy": "slide_build",
+      "copy": [
+        "The Nifty 50 closed at 25660.25, marking a largely flat end to Thursday's session. Gains in healthcare and banking shares balanced declines in IT stocks."
+      ],
+      "allocation": {
+        "story": 2,
+        "primary": "F04",
+        "support": [
+          "F05"
+        ],
+        "purpose": "a separate development, told once"
+      },
+      "kicker": "Nifty Wrap",
+      "art": "A stock market trading screen displaying the Nifty 50 index level with surrounding trading activity. Glowing numbers on dark background. Dramatic lighting. Photographic style."
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F12",
+      "who": "Gold holders",
+      "dek": "Gold holders saw a weaker dollar support prices, while possible US rate hikes limited gains.",
+      "block": "para",
+      "picture": {
+        "subject": "Physical gold bullion bars at a precious metals trading desk",
+        "kind": "product",
+        "why": "Makes the internationally traded asset immediately recognisable."
+      },
+      "heading": "Spot gold climbs to $3,706.70 per ounce",
+      "fact": "F12 | Spot gold was up 1.3% to $3,706.70 per ounce at 2:02 p.m. ET on Thursday, 17 December 2026. | Indian retail investors holding gold | S12 | — | OK · values +1.3% 02 1.3% 12 17 2 2026 3,706.70",
       "layout": "split-horizontal",
       "medium": "chart",
       "lockedCopy": {
-        "heading": "Dow finishes Thursday at 48973.79",
-        "dek": "Indian traders tracking US index futures have a fresh closing reference."
+        "heading": "Spot gold climbs to $3,706.70 per ounce",
+        "dek": "Gold holders saw a weaker dollar support prices, while possible US rate hikes limited gains."
       },
       "blockFixed": true,
-      "kicker": "US blue chips",
-      "art": "Old brick exchange facade with an electronic index board glowing through a tall window, dusk light, matte flat illustration",
       "motif": "market screens and index boards",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "copy": [
+        "Traders also bought gold to close bets on falling prices."
+      ],
+      "allocation": {
+        "story": 7,
+        "primary": "F12",
+        "support": [],
+        "purpose": "a separate development, told once"
+      }
     },
     {
       "type": "clip",
       "component": "BODY 2",
-      "cite": "F05",
-      "who": "Indian equity investors",
-      "dek": "Indian equity investors saw healthcare and banking gains offset losses in IT shares.",
+      "cite": "F14",
+      "who": "Voltamp shareholders",
+      "dek": "Voltamp shareholders have a potential supply project from Gujarat's power transmission utility.",
       "block": "para",
-      "copy": [
-        "The Sensex is the benchmark index of large Indian companies on the BSE.",
-        "The session swung through the day as those sector moves pulled against each other."
-      ],
       "picture": {
-        "subject": "A trading terminal at BSE showing the Sensex index with bank and healthcare stocks on screen",
-        "kind": "market",
-        "why": "The BSE terminal shows the home market and the sectors that decided the close.",
-        "medium": "clean editorial illustration, bold flat shapes, newsprint texture"
+        "subject": "Power transformers being manufactured at a Voltamp plant",
+        "kind": "product",
+        "why": "The power transformers are the actual product named in the order.",
+        "medium": "photo"
       },
-      "heading": "Sensex ends Thursday at 83586.55",
-      "fact": "F05 | Sensex closed at 83586.55 on Thu 17 Dec 2026. | Indian equity investors and traders | S04 | M05 | OK · values 04 05 17 2026 83586.55",
-      "layout": "magazine-columns",
+      "heading": "Voltamp Transformers gets ₹341.5 crore letter of intent",
+      "fact": "F14 | Voltamp Transformers received a ₹341.5 crore Letter of Intent from Gujarat Energy Transmission Corporation Limited (GETCO) for supplying power transformers of various ratings, to be executed within 16 months from the commencement date. | Voltamp Transformers shareholders | S13 | — | OK · values 13 14 16 ₹341.5 · `F15` | Voltamp Transformers reported an EBITDA margin of around 15% in the second quarter of FY2026-27, down from 19% in the same period last year, while revenue rose 41% year-on-year to ₹684 crore. · values +41% -27 15% 19% 2026 27 41% ₹684 −27",
+      "layout": "split-horizontal",
       "medium": "chart",
       "lockedCopy": {
-        "heading": "Sensex ends Thursday at 83586.55",
-        "dek": "Indian equity investors saw healthcare and banking gains offset losses in IT shares."
+        "heading": "Voltamp Transformers gets ₹341.5 crore letter of intent",
+        "dek": "Voltamp shareholders have a potential supply project from Gujarat's power transmission utility."
       },
       "blockFixed": true,
-      "kicker": "Home market close",
-      "art": "Close-up of a trading monitor with an Indian index board and sector blocks, a broker's hand on the mouse, bright office light, matte flat illustration",
-      "motif": "market screens and index boards",
-      "builtBy": "slide_build"
+      "motif": "Power transformers",
+      "builtBy": "slide_build",
+      "copy": [
+        "GETCO (Gujarat Energy Transmission Corporation) awarded the letter of intent (a formal offer to supply) for power transformers. Voltamp will execute the order within 16 months from the commencement date."
+      ],
+      "allocation": {
+        "story": 8,
+        "primary": "F14",
+        "support": [
+          "F15"
+        ],
+        "purpose": "a separate development, told once"
+      },
+      "kicker": "Voltamp Order",
+      "art": "Heavy power transformers under assembly in an industrial plant. Workers inspecting large electrical equipment. Warm factory lighting. Photographic style."
     },
     {
       "type": "clip",
       "component": "CLOSING",
-      "cite": "F05",
-      "who": "Indian IT shares",
-      "dek": "Friday's sector moves could reveal how widely buying is spread across India's market.",
-      "block": "bullets",
+      "cite": "F16",
+      "who": "Indian investors tracking global rates",
+      "dek": "Indian investors tracking global rates can watch UK inflation for clues about future rate decisions.",
+      "block": "para",
       "picture": {
-        "subject": "An Indian stock exchange trading floor on a weekday morning with sector boards overhead",
+        "subject": "The Bank of England building exterior",
         "kind": "place",
-        "why": "The place is where Friday's sector moves will be seen.",
-        "medium": "clean editorial illustration, bold flat shapes, newsprint texture"
+        "why": "The Bank of England building is where the 4% decision was made.",
+        "medium": "photo"
       },
-      "bullets": [
-        "IT shares: do Thursday's losses reverse?",
-        "Banking and healthcare: do the gains hold?"
-      ],
-      "heading": "Watch whether Indian IT shares join the banks.",
-      "fact": "F05 | Sensex closed at 83586.55 on Thu 17 Dec 2026. | Indian equity investors and traders | S04 | M05 | OK · values 04 05 17 2026 83586.55",
-      "layout": "stack-top-left",
+      "heading": "Bank of England holds interest rate at 4%",
+      "fact": "F16 | The Bank of England kept its main interest rate on hold at 4% on Thursday, 17 December 2026 (compare: an expected second consecutive quarter-point rise to 4.25%). | Indian investors tracking global rates | S15 | — | OK · values 15 16 17 2026 4% 4.25%",
+      "layout": "split-vertical",
       "medium": "engraving",
       "lockedCopy": {
-        "heading": "Watch whether Indian IT shares join the banks.",
-        "dek": "Friday's sector moves could reveal how widely buying is spread across India's market."
+        "heading": "Bank of England holds interest rate at 4%",
+        "dek": "Indian investors tracking global rates can watch UK inflation for clues about future rate decisions."
       },
       "blockFixed": true,
-      "kicker": "Friday watchlist",
-      "art": "Stock exchange hall with wide overhead boards showing sectors, traders at desks, morning light through high windows, matte flat illustration",
-      "motif": "market screens and index boards",
-      "builtBy": "slide_build"
+      "motif": "Bank of England",
+      "builtBy": "slide_build",
+      "copy": [
+        "Economists had expected 4.25%. Cheaper energy eased UK inflation worries."
+      ],
+      "allocation": {
+        "story": 9,
+        "primary": "F16",
+        "support": [],
+        "purpose": "what to watch next in a story no other slide has told"
+      },
+      "kicker": "UK Rates on Hold",
+      "art": "Classic stone facade with columns of a central bank building on a London street, soft morning daylight, low angle, pavement ground in front, no text or logos, photographic style."
     },
     {
       "type": "end",
-      "line": "Follow The Rupee Magazine for tomorrow's market cues",
+      "line": "Follow The Rupee Magazine for more global market cues.",
       "component": "CTA",
-      "cite": "F05",
+      "cite": "F90",
       "who": "Indian investors",
-      "dek": "A daily market briefing for curious Indian investors.",
+      "dek": "Tomorrow brings Indian investors another look at chip stocks, gold and global rates.",
       "picture": {
-        "subject": "Indian equity market trading screen",
+        "subject": "Indian stock exchange trading screens before the opening session",
         "kind": "market",
-        "why": "Connects the follow invitation to the daily briefing."
+        "why": "Connects the next market update with the reader's morning routine."
       },
-      "heading": "Follow The Rupee Magazine for tomorrow's market cues",
-      "fact": "F05 | Sensex closed at 83586.55 on Thu 17 Dec 2026. | Indian equity investors and traders | S04 | M05 | OK · values 04 05 17 2026 83586.55",
+      "heading": "Follow The Rupee Magazine for more global market cues.",
+      "fact": "F90 | GIFT Nifty was at 25,781.00 at 18-Dec-2026 06:33 IST, +0.29% vs previous close of 25,706.50 (NSE IX contract, from NSE market data) | traders before the open | NSE market data | — | OK · values +0.29% -2026 0.29% 06 18 2026 25,706.50 25,781.00 33 90 −2026",
       "follow": true,
-      "cta": "A daily market briefing for curious Indian investors.",
+      "cta": "Tomorrow brings Indian investors another look at chip stocks, gold and global rates.",
       "layout": "centered-poster",
       "medium": "collage"
     }
@@ -249,29 +290,28 @@
     "CLOSING": 7,
     "CTA": 8
   },
-  "caption": "American chip shares found buyers again, but what does Friday's Indian market have to work with?",
+  "caption": "US chip stocks rallied overnight, and there's more for you to know before India's opening bell.",
   "picks": [
     {
       "key": "F01",
-      "why": "US technology shares provide an overnight cue for Indian IT stocks."
+      "why": "The US chip rally gives Indian technology investors a fresh overseas cue."
     },
     {
-      "key": "F02",
-      "why": "Shows whether overnight buying extended across the wider US market."
+      "key": "F08",
+      "why": "Accenture's consulting performance offers clues about demand for Indian IT services."
     },
     {
-      "key": "F03",
-      "why": "Provides another US market reference before Indian trading begins."
-    },
-    {
-      "key": "F05",
-      "why": "Reveals how different Indian sectors shaped Thursday's market."
+      "key": "F04",
+      "why": "Sector movements explain Thursday's largely unchanged Indian benchmark."
     },
     {
       "key": "F90",
-      "why": "Provides an early market signal before Indian exchanges open."
+      "why": "Provides an early indication of market sentiment before Indian trading begins."
     }
   ],
   "plannedBy": "editorial-coordinator",
-  "engineFields": true
+  "engineFields": true,
+  "acronyms": [
+    "GETCO"
+  ]
 }

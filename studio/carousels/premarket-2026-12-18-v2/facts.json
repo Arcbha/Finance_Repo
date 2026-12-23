@@ -1,17 +1,18 @@
 {
  "slug": "premarket-2026-12-18-v2",
- "at": "2026-12-24T01:43:43",
+ "at": "2026-12-24T02:39:21",
  "facts": [
   {
    "id": "F01",
-   "text": "Nasdaq Composite closed at 24420.18 on Thu 17 Dec 2026.",
-   "who": "Indian retail investors tracking US tech cues",
+   "text": "The Nasdaq Composite closed at 24420.18 on Thu 17 Dec 2026, with chipmakers rallying for a second session.",
+   "who": "Indian retail investors tracking global tech cues",
    "sources": [
     "S01",
-    "S04"
+    "S02",
+    "S04",
+    "S09"
    ],
-   "why": "Investors bought beaten-down tech and chip stocks for a second session.",
-   "compare": "Prior close and October record high",
+   "why": "Investors bought beaten-down technology and semiconductor stocks after a two-month selloff.",
    "figures": [
     "24420.18"
    ],
@@ -21,87 +22,91 @@
    ],
    "cited": [
     "S01",
-    "S04"
+    "S02",
+    "S04",
+    "S09"
    ],
    "status": "OK",
    "reason": "article"
   },
   {
    "id": "F02",
-   "text": "S&P 500 closed at 7196.60 on Thu 17 Dec 2026.",
-   "who": "Indian retail investors tracking global risk appetite",
+   "text": "The S&P 500 closed at 7196.60 on Thu 17 Dec 2026, its best day since 23 Nov.",
+   "who": "Indian retail investors watching global market direction",
    "sources": [
     "S01",
-    "S04"
+    "S02",
+    "S04",
+    "S09"
    ],
-   "why": "Semiconductor shares rallied for a second consecutive session on AI optimism.",
-   "compare": "Down for a fourth straight month",
+   "why": "Investors snapped up stocks beaten down during a two-month selloff.",
+   "compare": "Best single-day gain since 23 Nov.",
    "figures": [
     "7196.60"
    ],
    "verified_in": [
-    "S04",
-    "M02"
+    "S04"
    ],
    "cited": [
     "S01",
-    "S04"
+    "S02",
+    "S04",
+    "S09"
    ],
    "status": "OK",
    "reason": "article"
   },
   {
    "id": "F03",
-   "text": "Dow Jones Industrial Average closed at 48973.79 on Thu 17 Dec 2026.",
-   "who": "Indian retail investors watching US index futures",
+   "text": "The Dow Jones closed at 48973.79 on Thu 17 Dec 2026, gaining 1.92%.",
+   "who": "Indian investors tracking US index sentiment",
    "sources": [
     "S01",
     "S04"
    ],
+   "why": "Technology and semiconductor stocks led a broad US market rally.",
    "figures": [
+    "1.92%",
     "48973.79"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01",
+    "S04"
+   ],
+   "status": "DROPPED",
+   "reason": "market_mismatch: Dow Jones 17 Dec — 1.92% (close: +2.21%)"
+  },
+  {
+   "id": "F04",
+   "text": "The Nifty 50 closed at 25660.25 on Thu 17 Dec 2026, ending largely flat in a volatile session.",
+   "who": "Indian retail investors",
+   "sources": [
+    "S04"
+   ],
+   "why": "Buying in healthcare and banking stocks offset losses in IT shares.",
+   "figures": [
+    "25660.25"
    ],
    "verified_in": [
     "S04",
-    "M03"
+    "M04"
    ],
    "cited": [
-    "S01",
     "S04"
    ],
    "status": "OK",
    "reason": "article"
   },
   {
-   "id": "F04",
-   "text": "Nifty 50 closed at 25660.25 on Thu 17 Dec 2026 (compare: Within a 25,500–26,000 range).",
-   "who": "Indian equity investors and traders",
+   "id": "F05",
+   "text": "The Sensex closed at 83586.55 on Thu 17 Dec 2026, ending largely flat in a volatile session.",
+   "who": "Indian retail investors",
    "sources": [
     "S04"
    ],
    "why": "Buying in healthcare and banking stocks offset losses in IT shares.",
-   "compare": "Within a 25,500–26,000 range",
-   "figures": [
-    "25660.25"
-   ],
-   "verified_in": [
-    "S04"
-   ],
-   "cited": [
-    "S04"
-   ],
-   "status": "DROPPED",
-   "reason": "market_mismatch: Nifty 50 17 Dec — 25500 (close: 25660.25); 26000 (close: 25660.25)"
-  },
-  {
-   "id": "F05",
-   "text": "Sensex closed at 83586.55 on Thu 17 Dec 2026.",
-   "who": "Indian equity investors and traders",
-   "sources": [
-    "S04"
-   ],
-   "why": "Healthcare and banking gains offset IT share losses in a volatile session.",
-   "background": "The Sensex is the BSE's 30-stock benchmark index of large Indian companies.",
+   "background": "The Sensex is the BSE's benchmark of 30 large Indian companies.",
    "figures": [
     "83586.55"
    ],
@@ -117,54 +122,270 @@
   },
   {
    "id": "F06",
-   "text": "Accenture reported first-quarter fiscal 2027 revenue of $19.44 billion, beating analysts' average estimate of $19.33 billion.",
-   "who": "Investors in Accenture and Indian IT services peers",
+   "text": "Nvidia shares jumped more than 11% on Thu 17 Dec 2026, after ending Tuesday's session nearly 50% below their October record close.",
+   "who": "Indian investors tracking AI and chip stocks",
+   "sources": [
+    "S01",
+    "S02",
+    "S09"
+   ],
+   "why": "Commerce Secretary Howard Lutnick defended the department's handling of chip diversion to China.",
+   "compare": "Nearly 50% below its October record closing level.",
+   "figures": [
+    "11%",
+    "50%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01",
+    "S02",
+    "S09"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F07",
+   "text": "Accenture reported first-quarter revenue of $19.44 billion for the quarter ended 30 Nov 2026, beating analysts' average estimate of $19.33 billion.",
+   "who": "Indian investors in IT and consulting stocks",
    "sources": [
     "S05",
     "S06"
    ],
    "why": "Corporate clients sought partners to overhaul legacy systems and deploy AI tools.",
-   "background": "Accenture is a Dublin-headquartered global consulting and technology services company.",
    "figures": [
     "19.33billion",
     "19.44billion"
    ],
-   "verified_in": [],
+   "verified_in": [
+    "S06"
+   ],
    "cited": [
     "S05",
     "S06"
    ],
-   "status": "DROPPED",
-   "reason": "no_match"
+   "status": "OK",
+   "reason": "article"
   },
   {
-   "id": "F07",
-   "text": "Accenture's consulting revenue rose 5% to $9.82 billion in the first quarter of fiscal 2027, topping the $9.63 billion analyst estimate.",
-   "who": "Investors comparing Accenture with Indian IT services firms",
+   "id": "F08",
+   "text": "Accenture's consulting revenue rose 5% to $9.82 billion in the first quarter ended 30 Nov 2026, topping analysts' average estimate of $9.63 billion.",
+   "who": "Indian investors in IT and consulting stocks",
    "sources": [
     "S05",
-    "S06"
+    "06"
    ],
-   "compare": "Analysts' average estimate of $9.63 billion",
+   "why": "Demand for consulting services drove the quarter's better-than-expected performance.",
+   "background": "Consulting is Accenture's largest segment; the quarter ended 30 Nov 2026.",
    "figures": [
     "5%",
     "9.63billion",
     "9.82billion"
    ],
-   "verified_in": [],
-   "cited": [
+   "verified_in": [
     "S05",
     "S06"
    ],
+   "cited": [
+    "S05"
+   ],
+   "status": "OK",
+   "reason": "corroborated"
+  },
+  {
+   "id": "F09",
+   "text": "Moderna shares jumped 16% on Thu 17 Dec 2026 after its experimental cancer vaccine, developed with Merck's Keytruda, improved disease-free survival in a mid-stage bladder cancer trial.",
+   "who": "Indian investors tracking pharma and biotech",
+   "sources": [
+    "S02"
+   ],
+   "why": "Trial data showed improved disease-free survival in a mid-stage bladder cancer trial.",
+   "background": "Moderna makes mRNA vaccines; the vaccine is being developed with Merck's Keytruda.",
+   "figures": [
+    "16%"
+   ],
+   "verified_in": [
+    "S02"
+   ],
+   "cited": [
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F10",
+   "text": "Sobhagya Mercantile fixed Friday, 18 December 2026 as the record date for its 10:1 bonus issue, allotting 10,39,90,000 fully paid-up bonus equity shares of Rs. 10 each on a deemed date of 21 December 2026.",
+   "who": "Sobhagya Mercantile shareholders",
+   "sources": [
+    "S11"
+   ],
+   "why": "the company's board approved bonus shares in the 10:1 ratio",
+   "compare": "every one equity share of Rs. 10 held on the record date",
+   "figures": [
+    "10",
+    "103990000"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S11"
+   ],
    "status": "DROPPED",
    "reason": "no_match"
+  },
+  {
+   "id": "F11",
+   "text": "Sobhagya Mercantile shares closed 5% higher at ₹1949.75 per share on BSE on Thursday, 17 December 2026, with a market capitalisation of ₹2,027.55 crore (compare: its 52-week high of ₹2,033.95 on 25 November 2026).",
+   "who": "Indian retail investors",
+   "sources": [
+    "S11"
+   ],
+   "background": "Sobhagya Mercantile is a smallcap company; the stock hit back-to-back upper circuits over three sessions",
+   "compare": "its 52-week high of ₹2,033.95 on 25 November 2026",
+   "figures": [
+    "2027.55cr",
+    "5%",
+    "75"
+   ],
+   "verified_in": [
+    "S11"
+   ],
+   "cited": [
+    "S11"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F12",
+   "text": "Spot gold was up 1.3% to $3,706.70 per ounce at 2:02 p.m. ET on Thursday, 17 December 2026.",
+   "who": "Indian retail investors holding gold",
+   "sources": [
+    "S12"
+   ],
+   "why": "a weaker dollar and short-covering lifted metals, with Fed hike prospects capping gains",
+   "background": "Spot gold trades in US dollars per ounce and is weighed down by rising interest rates",
+   "figures": [
+    "02",
+    "1.3%",
+    "3706.70"
+   ],
+   "verified_in": [
+    "S12"
+   ],
+   "cited": [
+    "S12"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F13",
+   "text": "Swiss gold exports rose 16% in November 2026 from the previous month to 125.8 metric tons, with shipments to India at their highest level in 13 months.",
+   "who": "Indian gold buyers and importers",
+   "sources": [
+    "S12"
+   ],
+   "why": "shipments to India jumped, per Swiss customs data",
+   "figures": [
+    "125.8",
+    "13",
+    "16%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S12"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F14",
+   "text": "Voltamp Transformers received a ₹341.5 crore Letter of Intent from Gujarat Energy Transmission Corporation Limited (GETCO) for supplying power transformers of various ratings, to be executed within 16 months from the commencement date.",
+   "who": "Voltamp Transformers shareholders",
+   "sources": [
+    "S13"
+   ],
+   "why": "GETCO awarded the LoI for designing, manufacturing, testing and supplying power transformers",
+   "background": "Voltamp Transformers is an Indian maker of power transformers; GETCO is a Gujarat transmission utility",
+   "figures": [
+    "16",
+    "341.5cr"
+   ],
+   "verified_in": [
+    "S13"
+   ],
+   "cited": [
+    "S13"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F15",
+   "text": "Voltamp Transformers reported an EBITDA margin of around 15% in the second quarter of FY2026-27, down from 19% in the same period last year, while revenue rose 41% year-on-year to ₹684 crore.",
+   "who": "Voltamp Transformers shareholders",
+   "sources": [
+    "S13"
+   ],
+   "why": "margins were pressured by energy costs, competition, commodity prices and currency depreciation",
+   "figures": [
+    "15%",
+    "19%",
+    "27",
+    "41%",
+    "684cr"
+   ],
+   "verified_in": [
+    "S13"
+   ],
+   "cited": [
+    "S13"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F16",
+   "text": "The Bank of England kept its main interest rate on hold at 4% on Thursday, 17 December 2026 (compare: an expected second consecutive quarter-point rise to 4.25%).",
+   "who": "Indian investors tracking global rates",
+   "sources": [
+    "S15"
+   ],
+   "why": "falling energy prices eased some inflation concerns",
+   "background": "The Bank of England sets the UK base rate; economists expected a rise to 4.25%",
+   "compare": "an expected second consecutive quarter-point rise to 4.25%",
+   "figures": [
+    "4%"
+   ],
+   "verified_in": [
+    "S15"
+   ],
+   "cited": [
+    "S15"
+   ],
+   "status": "OK",
+   "reason": "article"
   }
  ],
  "usage": {
-  "input_tokens": 5434,
+  "input_tokens": 186,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 5248,
+  "output_tokens": 1218,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ },
+ "usage_reserve": {
+  "input_tokens": 2469,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
-  "output_tokens": 861,
+  "output_tokens": 944,
   "service_tier": "standard",
   "output_tokens_details": {
    "thinking_tokens": 0,

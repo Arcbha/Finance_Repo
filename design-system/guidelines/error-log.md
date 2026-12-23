@@ -1851,7 +1851,17 @@ A slide whose body passed but whose asked-for headline or dek was refused is ask
 had been called repaired with "must hold the shares by Tuesday, 29 December" still in its dek. The round also applies the event wording rules by code.
 **Check.** `engine/test_repair_round.py` (last four).
 
-## E-180 · 2026-12-24 · The second review asked again for what our own rules refuse
+## E-180 · 2026-12-24 · Four calls could not bring one slide under its word limit, and the post stopped
+
+- **Symptom:** the second paid midday test passed the facts and the plan, then stopped at the slide words: slide 6 had 55 words of 50 after
+  four calls. Slide 3 read "Worked example (₹) uses the 17 December price of Rs 2,629".
+- **Cause:** (1) a model does not count words, and code only removed repeated lines; (2) facts kept the article's "Rs", the plan must print ₹,
+  and "₹2,629" was refused as a number the fact does not hold, so the plan wrote around it.
+- **Rule:** from the first correction on, `slide_build.shorten` drops a bracketed aside or a whole sentence from the end, never one that limits a
+  claim, and keeps the result only when every check passes. Facts, plan and words all write ₹ (`fig_meaning.rupees`).
+- **Check:** `engine/test_slide_build.py`; the case `midday-2026-12-21-v4` now holds the facts and both plan answers that test paid for.
+
+## E-181 · 2026-12-24 · The second review asked again for what our own rules refuse
 **Symptom.** Run 13 of premarket-2026-12-23 repaired every slide, and the second review still stopped it: delete the GIFT Nifty sentence (every pre-market
 post must have it), use a headline code had refused for naming nothing, and write a company's full name on a slide next to the one repaired.
 **Cause.** The first review's prompt states the rules a proposed wording has to meet; the second review's did not, and was told to check that its
