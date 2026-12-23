@@ -1606,3 +1606,11 @@ value; when a name wraps to two lines its box fills the row and the next name's 
 **Rule.** Cells inside `.g-rows` are measured by their lines of text (the Range box); every other block keeps its element box.
 premarket-2026-12-18, -21, -22 and -23 measure the same verdicts as before.
 **Check.** `test_spacing_rows.py`.
+
+## E-156 · 2026-12-23 · A run resumed from render lost the GIFT Nifty row again
+**Symptom.** The free rehearsal of test 20 from render, on code with E-154, still failed "Two real sources · F90".
+**Cause.** Only the facts stage writes the F90 row (`gift_nifty.py notes`). A resume from render skips that stage, and the notes
+saved by the earlier run no longer held the row.
+**Rule.** `produce_end.py draft` calls `gift_nifty.keep()` before every render: a pre-market post with a saved reading gets its row
+back in notes.md, with no new fetch (the slides already print that reading).
+**Check.** `test_gift_after_open.py::test_a_render_puts_the_saved_reading_back_without_fetching`.

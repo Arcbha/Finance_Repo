@@ -20,3 +20,20 @@ def test_a_reading_that_stays_is_written_back_into_the_notes(tmp_path, monkeypat
         monkeypatch.setattr(gift_nifty, "fetch", lambda f=fetched: f)
         assert gift_nifty.notes(slug) == 0
         assert "25,478.00" in (d / "notes.md").read_text() and gift_nifty.reading(slug)["at"].endswith("07:38")
+
+
+def test_a_render_puts_the_saved_reading_back_without_fetching(tmp_path, monkeypatch):
+    """test 20 resumed from render: the facts stage did not run again and notes.md had lost the F90 row (E-156)"""
+    slug = "premarket-2026-12-23-v9"
+    d = tmp_path / "studio/carousels" / slug
+    d.mkdir(parents=True)
+    monkeypatch.setattr(gift_nifty, "ROOT", tmp_path)
+    monkeypatch.setattr(gift_nifty, "fetch", lambda: (_ for _ in ()).throw(AssertionError("no fetch at render")))
+    r = {"value": "25560.50", "previousClose": "25488.00", "change": "72.50", "pct": "+0.28%", "at": "23-Dec-2026 02:44",
+         "source": "Groww"}
+    gift_nifty.add_to_notes(slug, r)
+    (d / "notes.md").write_text("| F01 | Oil climbed. | you | a | b | OK |\n")
+    assert gift_nifty.keep(slug) and "25,560.50" in (d / "notes.md").read_text()
+    assert not gift_nifty.keep(slug)                                  # already there: untouched
+    assert (d / "notes.md").read_text().count("| F90 |") == 1
+    assert not gift_nifty.keep("postmarket-2026-12-23")

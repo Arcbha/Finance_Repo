@@ -92,6 +92,9 @@ def draft(slug):
     old = folder(slug) / "sameness.md"
     if old.is_file():
         old.replace(folder(slug) / "sameness.prev.md")
+    import gift_nifty
+    if gift_nifty.keep(slug):
+        print(f"GIFT Nifty: the saved reading's `{gift_nifty.KEY}` row written back into notes.md")
     rc, tail = render(slug)
     bad = failing(slug, since=render.started) + crashed(slug, rc)
     if bad:
