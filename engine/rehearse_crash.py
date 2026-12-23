@@ -145,7 +145,7 @@ class Providers(rehearse.Studio):
         seedance.generate, seedance._call, seedance.download = generate, self.task, self.clip
         seedance.POLL_S = 0
         self.answers = {k: list(v) for k, v in answers.items()}
-        self.log, self.findings, self.die, self.build, self.arrived = log, 0, "", None, Counter()
+        self.log, self.findings, self.die, self.build, self.arrived = log, 0, "", None, {}
         self.seen, self.asked, self.tasks, self.lock = {}, [], {}, threading.RLock()
         self.server.handle_error = lambda *_: None                       # a killed build leaves its socket open
         outer = self
@@ -221,8 +221,10 @@ class Providers(rehearse.Studio):
         got = super().reply(role, brief)                                   # the picture or clip is on disk now
         if role in ("seedream-image", "seedance-video") and not got.get("error") and not got.get("reused"):
             who = role.split("-")[0]
-            self.arrived[who] += 1
-            self.at(f"arrived:{who}#{self.arrived[who]}")
+            names = self.arrived.setdefault(who, [])
+            if got["path"] not in names:                                   # one lost with its machine arrives again under the same number
+                names.append(got["path"])
+            self.at(f"arrived:{who}#{names.index(got['path']) + 1}")
         return got
 
     def reading(self):
