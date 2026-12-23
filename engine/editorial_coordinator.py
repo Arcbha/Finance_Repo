@@ -33,6 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
+import clear_copy  # noqa: E402  (first drafts a newcomer can follow; its switch is off unless the post is listed)
 import paid_calls  # noqa: E402
 import call_limits  # noqa: E402  (PR 4: the plan step's call cap and fallback rule)
 import edition_plan  # noqa: E402  (what a deep dive or post-market plan carries beyond this one; nothing for other editions)
@@ -208,6 +209,8 @@ def prompt_for(slug, problems=None, previous=None):
                 "shared unit (4.19% or ₹495.90 or 9575.10 — no thousands commas, no words in the value), signed only for % moves.")
     text = (RULES + (COPY_RULES if copy_rules_on(slug) else "")).replace("{{N}}", str(n)).replace("{{FORMAT}}", fmt).replace("{{LOCKIN}}", "|".join(LOCKIN))
     text += edition_plan.rules(slug)
+    if clear_copy.on(slug):
+        text += clear_copy.plan_text(slug)
     voice = ROOT / "studio/VOICE.md"
     if voice.is_file():
         text += "\nHouse voice (learn the moves, never copy words):\n" + voice.read_text()[:3000]
@@ -533,7 +536,7 @@ def figure_problems(k, slide, fact, key):
 
 # "tell the same story" is hard again (test 18, 2026-12-22: the soft pass let slides 4 and 6 both tell the Vedanta buyback, and
 # the Sonnet review then failed the post after every picture was bought)
-SOFT = re.compile(r"the dek repeats its headline|^house style: ")
+SOFT = re.compile(r"the dek repeats its headline|^house style: |^clarity: ")
 
 
 def validate(plan, n, notes, slug="", skeleton=None):
@@ -678,6 +681,8 @@ def validate(plan, n, notes, slug="", skeleton=None):
     out += contradictions(plan, notes)
     if copy_rules_on(slug):
         out += told_twice(plan)
+    if clear_copy.on(slug):
+        out += clear_copy.plan_problems(plan, slug)
     f = plan.get("follow") or {}
     if not (f.get("slide3") and f.get("last")):
         out.append("follow: both lines (slide3, last) are required")
@@ -752,7 +757,7 @@ def merge(slug, plan, d):
         # gold-loan counter" under "Capri Global raises money"); the same story reworded keeps the picture already paid for
         fact = fact_with_values(fact_line(d, p["cite"])) if p.get("cite") and fact_line(d, p["cite"]) else ""
         if s.get("heading") and p["n"] > 1 and s["heading"] != p.get("heading") and not (fact and s.get("fact") == fact):
-            for k in ("art", "artRefs", "seedreamAssets"):
+            for k in ("art", "artRefs", "seedreamAssets", "kicker"):       # the label too: "Acko IPO" stood over a tariff story
                 s.pop(k, None)
         for k in ("rows", "items", "bullets", "copy"):
             s.pop(k, None)
@@ -947,6 +952,10 @@ def plan_post(slug, *, write=True, context="production", replies=None):
         problems = validate(plan, n, notes, slug, spec.get("slides"))
         plan, problems = local_repairs(plan, problems, n, notes, slug, spec.get("slides"))
         previous = plan
+        if problems and all(x.startswith("clarity: ") for x in problems):     # a repeated line rides along with a repair the plan
+            for x in problems:                                                 # needs anyway; it never buys a planner call alone
+                print(f"· plan note (not blocking): {x}")
+            problems = []
         if problems and calls >= guard.max_calls and all(SOFT.search(x) for x in problems):
             # the last call's only problems are taste rules (2026-12-22 night: story variety, a dek echoing its headline):
             # they are reported, never a reason for the post to stop (test 11 run 3 stopped at the plan on them)

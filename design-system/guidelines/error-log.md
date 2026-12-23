@@ -1463,6 +1463,17 @@ stale audit and a figure told twice still block. `engine/reader_accept.py`, read
 and jobs.py done; the marker is bound to the exports.
 **Check.** `engine/test_reader_accept.py`.
 
+## E-139 · 2026-12-23 · No saved post could be followed by a fresh reader; the lead story's fact was thrown away
+**Symptom.** The fresh reader passed none of 12 saved posts: terms nobody explained, moves with no cause, figures with nothing to size
+them, repeated lines. "Nvidia fell 5.3%", the night's lead, was marked DROPPED on all three pre-market posts of 22 and 23 December.
+**Cause.** The fact call returned bare figures, and read only paragraphs with a number, so the sentence that says why never reached any
+writer. `fig_meaning.names` read "(AI)" as the owner of Nvidia's 5.3% ("Nvidia was one of the biggest drags, with shares of the
+artificial intelligence (AI) chipmaker falling 5.3%"), and "Tuesday's" as a company.
+**Rule.** The calls already made carry each story's cause, background and comparison, kept only when an article says so; code reads the
+draft for repeats, unexplained terms and moves with no period (`engine/clear_copy.py`, switch `15_clear_copy`, test posts first). A slide
+that starts another story drops the old story's label with its picture.
+**Check.** `test_clear_copy.py`; `python3 engine/clear_copy.py <slug>` on any saved post.
+
 ## E-140 · 2026-12-23 · The next morning's post was one switch list short of the code path, and no report said so
 **Symptom.** premarket-2026-12-24 was named in `10_lean_roles` only: all 17 stages would have run in the old planner loops.
 **Cause.** Posts are switched on in seven lists by hand, and `readiness.py` read the phases without the post's name.

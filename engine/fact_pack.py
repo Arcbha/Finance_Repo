@@ -27,6 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
+import clear_copy  # noqa: E402
 import fig_meaning  # noqa: E402
 
 FIG = re.compile(r"([+\-−–]?)\s?([₹$]?)\s?(\d[\d,]*(?:\.\d+)?)\s?(%|bps|cr\b|crore|lakh|bn\b|billion|mn\b|million|pts|points|tn\b)?", re.I)
@@ -264,12 +265,14 @@ def draft(slug, brief="", quotes=None, single_source=False, least=2):
     # the newest sources first: sources.json only grows, so a re-run took the first run's articles and dropped the stories
     # gathered since (test 11 run 3 of premarket-2026-12-22: 2 usable facts of 8)
     ids = sorted(sorted(texts, key=lambda k: int(re.sub(r"\D", "", k) or 0))[-MAX_SOURCES:])
-    body = "\n\n".join(f"=== {sid} ===\n{digest(texts[sid])}" for sid in ids)
+    clear = clear_copy.on(slug)             # the same call also brings each fact's cause, background and comparison
+    cut = (lambda t: clear_copy.digest(t, SOURCE_PARA_CHARS)) if clear else digest
+    body = "\n\n".join(f"=== {sid} ===\n{cut(texts[sid])}" for sid in ids)
     if quotes:
         brief += "\nFor indices discussed in the articles, use the dated exchange-session close below. Never label an intraday figure as the close. Do not invent a news citation. Write '[index] closed at [value] on [day Mon]'."
         for q in quotes:
             brief += f"\n{q['name']} close {q['close']} on {q['date']}"
-    msg = (f"Edition: {slug}. {brief}\n\n{body}\n\nReturn the JSON object now.")
+    msg = (f"Edition: {slug}. {brief}{clear_copy.FACT_RULES if clear else ''}\n\n{body}\n\nReturn the JSON object now.")
     import paid_calls                       # a crash between the answer and notes.md replays the saved answer
     r, key, _ = paid_calls.ask(folder(slug), "facts", "deepseek", [SYSTEM, msg], lambda: flash_agent.call(
         [{"role": "user", "content": msg}], SYSTEM, max_tokens=6000, draft_only=True, think=False))
@@ -277,6 +280,8 @@ def draft(slug, brief="", quotes=None, single_source=False, least=2):
     m = re.search(r"\{.*\}", text, re.S)
     data = json.loads(m.group(0)) if m else {}
     rows = check(data.get("facts") or [], {k: texts[k] for k in ids}, single_source, dates=least == 1)
+    if clear:
+        clear_copy.carry(rows, texts)
     paid_calls.settle(folder(slug), [key], bool(data.get("facts")))
     d = folder(slug)
     reg = json.loads((d / "sources.json").read_text())
@@ -317,8 +322,10 @@ def supplement(slug, links, rows, single_source):
         print("no reserve article could be read")
         return rows
     known = "; ".join(r["text"][:90] for r in rows if r.get("status") == "OK")
+    clear = clear_copy.on(slug)
+    cut = (lambda t: clear_copy.digest(t, SOURCE_PARA_CHARS)) if clear else digest
     msg = (f"Edition: {slug}. These stories are already covered, do not repeat them: {known or 'none'}. Give one or two facts for each "
-           "article below, each a different story.\n\n" + "\n\n".join(f"=== {k} ===\n{digest(t)}" for k, t in new.items())
+           "article below, each a different story." + (clear_copy.FACT_RULES if clear else "") + "\n\n" + "\n\n".join(f"=== {k} ===\n{cut(t)}" for k, t in new.items())
            + "\n\nReturn the JSON object now.")
     r, key, _ = paid_calls.ask(d, "facts-reserve", "deepseek", [SYSTEM, msg], lambda: flash_agent.call(
         [{"role": "user", "content": msg}], SYSTEM, max_tokens=3000, draft_only=True, think=False))
@@ -330,6 +337,8 @@ def supplement(slug, links, rows, single_source):
     paid_calls.settle(d, [key], bool(got))
     top = max([int(re.sub(r"\D", "", x["id"]) or 0) for x in rows], default=0)
     extra = check([{**f, "id": f"F{top + i:02d}"} for i, f in enumerate((f for f in got if isinstance(f, dict)), 1)], new, single_source)
+    if clear:
+        clear_copy.carry(extra, new)
     rows = [*rows, *extra]
     pack = json.loads((d / "facts.json").read_text())
     pack.update(facts=rows, usage_reserve=r.get("usage"))
