@@ -1636,3 +1636,13 @@ saved take, and the one new take was refused as well.
 **Rule.** A take is used up to the frame where its subject reaches a word, played forward and back; every motion gate judges that part.
 Only a take with no usable start is refused.
 **Check.** `engine/test_loop_ghost.py`.
+
+## E-160 · 2026-12-23 · A resume from render kept the pages an older page builder set
+**Symptom.** Test 20 (premarket-2026-12-23-v9) resumed from render on GitHub after the "None" fix (E-154) and still stopped on
+"Script words only · slide 2: None" and Spacing. The free rehearsal from `copy` had passed.
+**Cause.** The art stage sets build/slides.html with compose.py. A resume from render skips art, so it rendered the pages the
+19:13 build had set with the old compose.py. The rehearsal starts at `copy`, runs art again, and so set fresh pages.
+**Rule.** compose.py stamps build/.builder with a hash of compose.py + grammar.css after setting every page; `produce_end.py draft`
+sets the pages again when the stamp is missing or differs (free: no picture is bought). `rehearse.py --from render` starts on the
+saved pages as a resume does; it reproduced the GitHub failure without the fix and passes with it.
+**Check.** `test_fresh_post.py::test_pages_set_by_an_older_page_builder_are_set_again`.
