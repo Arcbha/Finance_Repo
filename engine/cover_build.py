@@ -394,7 +394,7 @@ def preflight(spec, color, slug=None, fit=False):
                         size = int(b_.get("size") or (28 if k["kind"] == "label" else 44))
                         scale = min(1.0, k["inner"] / k["widest"]) if k["widest"] > k["inner"] + 1 else 1.0
                         if k["kind"] == "claim":
-                            scale = min(scale, H * CLAIM_SHARE / max(1, k["nlines"] * size))
+                            scale = min(scale, H * CLAIM_SHARE / max(1, k["nlines"] * size, k["h"]))      # as it sets: line height and plate too
                         if scale < 0.999 and opt is not None:
                             new = max(MIN_SIZE[k["kind"]], int(size * scale * 0.98))
                             if new < size:
@@ -431,7 +431,8 @@ def preflight(spec, color, slug=None, fit=False):
     if fit:
         for f in fitted:
             print(f"· fitted {f}")
-        return preflight(spec, color, slug)     # measured again as fitted
+        again = fit is True and fitted              # a plate's padding does not shrink with the type: one more pass at most
+        return preflight(spec, color, slug, fit="last") if again else preflight(spec, color, slug)     # measured as fitted
     return out
 
 
@@ -628,6 +629,59 @@ def provenance(slug, src):
     if (ROOT / src).resolve().is_relative_to((folder(slug) / "assets/seedream").resolve()):
         return {"seedreamAsset": src}
     return {"artworkReference": src}
+
+
+CLAIM_SETS = ((140, 3), (128, 3), (118, 3), (140, 2), (128, 2), (118, 2), (96, 4), (96, 3))      # sizes the type ladder allows: a hero ≥ 118, or 96
+
+
+def broken(lines, n):
+    """the same words, in the same order, on n lines as even as they go (each word of a marked phrase keeps its mark)"""
+    from itertools import combinations
+    words = re.sub(r"\*([^*]+)\*", lambda m: " ".join(f"*{w}*" for w in m[1].split()), " ".join(lines)).split()
+    if len(words) < n:
+        return None
+    rows = lambda cuts: [" ".join(words[a:b]) for a, b in zip((0, *cuts), (*cuts, len(words)))]      # noqa: E731
+    best = min((rows(c) for c in combinations(range(1, len(words)), n - 1)), key=lambda r: max(len(x.replace("*", "")) for x in r))
+    return [x.replace("* *", " ") for x in best]
+
+
+def fit_type(spec, color, slug, check):
+    """the creative answer's type set by code before it is judged: first smaller sizes, then the claim's own words on fewer lines at a
+    size the ladder allows, in its block or, failing that, across the free width. premarket-2026-12-23 (live, 07:13) died on "claim
+    sets 620 px tall": five lines at 124 px. A setting counts only when the browser and `check` both pass it; otherwise the spec
+    stays as it was. → the problems left"""
+    bad = preflight(spec, color, slug)
+    if not bad:
+        return []
+    trial = json.loads(json.dumps(spec))
+    if not preflight(trial, color, slug, fit=True) and not check(trial):
+        spec["options"] = trial["options"]
+        return []
+    trial = json.loads(json.dumps(spec))
+    for i, o in enumerate(trial["options"]):
+        if not any(b.startswith(f"{o.get('id')}: claim") for b in bad) or not (o.get("claim") or {}).get("lines"):
+            continue
+        claim = dict(o["claim"])
+        for w in dict.fromkeys((claim.get("w"), W - SIDE - int(claim.get("x") or SIDE))):
+            for size, n in CLAIM_SETS:
+                lines = broken(claim["lines"], n)
+                if not lines:
+                    continue
+                o["claim"] = {**claim, "lines": lines, "size": size, **({"w": w} if w else {})}
+                one = json.loads(json.dumps({**trial, "options": [o]}))
+                if not [x for x in check(one) if x.startswith(f"{o.get('id')}:")] and not preflight(one, color, slug):
+                    o = trial["options"][i] = one["options"][0]
+                    print(f"· {o.get('id')} claim set again: {len(claim['lines'])} lines at {claim.get('size')} px → {n} at {o['claim']['size']} px")
+                    break
+            else:
+                o["claim"] = claim
+                continue
+            break
+    left = preflight(trial, color, slug)
+    if not left and not check(trial):
+        spec["options"] = trial["options"]
+        return []
+    return bad
 
 
 def fit_and_check(d, spec, color, slug):

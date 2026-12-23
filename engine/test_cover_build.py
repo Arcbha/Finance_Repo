@@ -136,6 +136,29 @@ class CoverBuild(unittest.TestCase):
         self.assertLess(spec["options"][0]["dek"]["size"], 44)
         self.assertGreaterEqual(spec["options"][0]["dek"]["size"], cover_build.MIN_SIZE["dek"])
 
+    def test_a_claim_too_tall_is_set_again_by_code(self):
+        """premarket-2026-12-23, live: five lines at 124 px (620 px) stopped the 7:00 post after two Opus calls (E-136)"""
+        spec = {"options": [option("c", "wild")]}
+        spec["options"][0]["claim"].update(lines=["US chips", "fell.", "Your", "portfolio", "*felt it.*"], x=60, y=222, w=600, size=124)
+        spec["options"][0]["dek"] = {"lines": ["AMD fell 8%."], "x": 60, "y": 1000, "w": 600, "size": 44}
+        before = json.loads(json.dumps(spec))
+        bad = cover_build.preflight(spec, COLOR)
+        if not bad:
+            self.skipTest("no browser here")
+        self.assertIn("620 px tall", " ".join(bad))
+        ladder = lambda s: [] if s["options"][0]["claim"]["size"] in (96, 118, 128, 140) else ["c: off the ladder"]      # noqa: E731
+        self.assertEqual(cover_build.fit_type(spec, COLOR, None, ladder), [])
+        words = lambda s: " ".join(s["options"][0]["claim"]["lines"]).replace("*", "")      # noqa: E731
+        self.assertEqual(words(spec), words(before))
+        self.assertLessEqual(len(spec["options"][0]["claim"]["lines"]), 4)
+        refused = json.loads(json.dumps(before))
+        self.assertEqual(cover_build.fit_type(refused, COLOR, None, lambda s: ["c: no"]), bad)
+        self.assertEqual(refused, before)                      # nothing passed: the answer stays as Opus gave it
+
+    def test_broken_lines_keep_words_order_and_marks(self):
+        self.assertEqual(cover_build.broken(["Oil *fell", "again* today"], 2), ["Oil *fell*", "*again* today"])
+        self.assertIsNone(cover_build.broken(["One", "two"], 3))
+
 
 if __name__ == "__main__":
     unittest.main()
