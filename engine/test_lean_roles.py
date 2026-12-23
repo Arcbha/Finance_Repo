@@ -1,5 +1,6 @@
 """token plan S10a: Opus roles run lean (no CLAUDE.md/AGENTS.md, no hooks) behind 10_lean_roles, with a normal-mode fallback"""
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -58,7 +59,8 @@ def test_account_limits_are_not_retried(monkeypatch):
 def test_switch_is_one_post():
     r = json.loads((studio_role.ROOT / "studio/model-routing.json").read_text())
     b = r["primary"]["economics"]["budget"]
-    assert b["phases"]["10_lean_roles"].startswith("off") and b["phase_slugs"]["10_lean_roles"] == ["premarket-2026-12-24"]
+    live = [x for x in b["phase_slugs"]["10_lean_roles"] if not re.search(r"-v\d+$", x)]     # unpublished test builds (-vN) may join it
+    assert b["phases"]["10_lean_roles"].startswith("off") and live == ["premarket-2026-12-24"]
     assert studio_role.lean("premarket-2026-12-24") and not studio_role.lean("premarket-2026-12-23")
 
 
