@@ -1725,3 +1725,13 @@ mixed dates. premarket-2026-12-23 wrote "today's close" before that day had open
 replay or live. The market check stands at that hour, an article published after the cutoff is no source, a GIFT Nifty reading from after the
 open is never saved, and "today's close" is refused before that close exists. The facts, plan and slide words calls get the dates as one line.
 **Check.** `engine/test_edition_clock.py`.
+
+## E-167 · 2026-12-23 · A test post of an earlier day was refused, and would have read tonight's news
+**Symptom.** Test 21 (premarket-2026-12-18-v2, a fresh pre-market post from 18 Dec's articles, run on 23 Dec) stopped before any
+call: "Pre-market intake unavailable: Pre-market request date differs from today's session".
+**Cause.** trial_start.prepare allowed only today's slug, and would otherwise have gathered tonight's feeds. Behind it was one more
+leak of later data: the facts stage fetched live blogs, which read tonight carry that day's session and the days after. (The market
+session and the article cutoff of an earlier day: engine/edition_clock.py, PR 508.)
+**Rule.** An earlier day's pre-market post reads that day's saved shortlist frozen (no gather; refused when none is saved), and
+candidate_urls leaves live blogs out of it. A later day is still refused.
+**Check.** `test_trial_start.py`, `test_market_gate.py::test_an_earlier_days_post_leaves_out_live_blogs`, `test_live_pick.py`.
