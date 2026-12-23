@@ -1,0 +1,83 @@
+"""Wording of market events (Archit's audit of 2026-12-23, cases R03, R05, R07): the three sentences that misled in premarket-2026-12-23 are put
+right by code from the facts, the other events steer a rewrite, and correct copy from the saved posts stays as it is."""
+import copy
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import event_words as e  # noqa: E402
+
+PRE = "premarket-2026-12-23"
+BUYBACK = ["Vedanta Aluminium fixed Tue 29 Dec 2026 as the record date for its ₹3,400 crore share buyback."]
+OIL = ["Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions."]
+
+
+@pytest.mark.parametrize("was, now, facts", [
+    ("The board approved purchases worth ₹3,400 crore; shareholders must hold the shares by Tuesday, 29 December.",      # R07
+     "The board approved purchases worth ₹3,400 crore; the record date is Tuesday, 29 December.", BUYBACK),
+    ("You need to buy shares by 29 December.", "The record date is 29 December.", BUYBACK),
+    ("The buyback price is higher than today's close.", "The buyback price is higher than Tuesday's close.", BUYBACK),    # R05
+    ("Nifty closed lower today.", "Nifty closed lower on Tuesday.", OIL),
+    ("Brent above $91 lifts fuel costs", "Brent above $91 could lift fuel costs", OIL)])                                # R03
+def test_code_puts_the_failed_sentences_right(was, now, facts):
+    assert e.fix(was, PRE, facts) == now
+    assert e.check([was], PRE, facts) and not e.check([now], PRE, facts)
+
+
+@pytest.mark.parametrize("text, slug, facts", [
+    ("Vedanta Aluminium shareholders on the 29 December record date could qualify.", PRE, BUYBACK),
+    ("The last day to buy is 28 December.", PRE, BUYBACK),
+    ("Investors must buy the shares by 28 December.", PRE, BUYBACK),                       # not the record date: a fact may give it
+    ("Nifty fell below today's close.", "postmarket-2026-12-23", OIL),
+    ("Watch today's close.", PRE, OIL), ("Shares unlock after today's close.", "midday-2026-12-21", OIL),
+    ("Middle East tensions lift crude", PRE, OIL), ("Costlier crude can raise paint makers' costs.", PRE, OIL),
+    ("Brent climbs, puts India's import bill in focus", PRE, OIL),
+    ("Dearer crude lifts prices, weakens the rupee and raises borrowing costs.", PRE, OIL),
+    ("Crude raises fuel costs", PRE, ["Airlines said fuel costs rose 9% as crude climbed."]),    # the source says it
+    ("Indian exporters now face a 17% tariff.", PRE, ["The US imposed a 17% tariff on 15 December; more duties are proposed."]),
+    ("Acme raised ₹500 crore.", PRE, ["Acme raised ₹500 crore and plans more."]),
+    ("GAIL declared an FY27 interim dividend.", PRE, ["GAIL declared an interim dividend of ₹5."])])
+def test_correct_copy_is_left_alone(text, slug, facts):
+    assert e.fix(text, slug, facts) == text and not e.check([text], slug, facts)
+
+
+@pytest.mark.parametrize("text, fact, word", [
+    ("GAIL paid a dividend of ₹5.", "GAIL declared an interim dividend of ₹5 a share.", "declared"),
+    ("Acme listed at ₹210.", "Acme's IPO price band is ₹200 to ₹210.", "issue price"),
+    ("Profit rose 12% from the previous quarter.", "Profit rose 12% year-on-year.", "year ago"),
+    ("Acme raises ₹500 crore.", "Acme's board approved a plan to raise ₹500 crore.", "not raised yet"),
+    ("Indian exporters now face a 17% duty.", "Indian goods could face a 17% duty under the proposed measures.", "proposed")])
+def test_the_other_events_steer_a_rewrite(text, fact, word):
+    assert any(word in x for x in e.check([text], PRE, [fact]))
+    assert e.fix(text, PRE, [fact]) == text
+
+
+def test_prompt_lines_only_for_the_events_in_the_facts():
+    got = e.rules(PRE, BUYBACK)
+    assert "record date" in got and "Tuesday's close" in got and "Oil" not in got and "IPO" not in got
+    assert e.rules("postmarket-2026-12-23", ["Nifty rose."]) == ""
+
+
+def test_slides_keep_figures_and_locks_in_step():
+    pack = {"F1": {"text": OIL[0]}, "F3": {"text": BUYBACK[0]}}
+    slides = [{}, {"heading": "Brent above $91 lifts fuel costs", "lockedCopy": {"heading": "Brent above $91 lifts fuel costs"}, "cite": ["F1"],
+                   "bullets": ["Watch transport costs."]},
+              {"dek": "Shareholders must hold the shares by 29 December.", "cite": ["F9"], "rows": [{"name": "Close", "value": "₹343.75"}]}]
+    was = copy.deepcopy(slides)
+    assert len(e.apply(slides, PRE, pack)) == 2
+    assert slides[1]["heading"] == slides[1]["lockedCopy"]["heading"] == "Brent above $91 could lift fuel costs"
+    assert slides[2]["dek"] == "The record date is 29 December." and slides[2]["rows"] == was[2]["rows"]      # the date's fact sits on another slide
+    assert slides[1]["bullets"] == was[1]["bullets"] and not e.read(slides, PRE, pack)
+
+
+def test_a_repair_answer_is_put_right_before_it_is_judged(monkeypatch):
+    import repair_round as rr
+    spec = {"slug": PRE, "slides": [{}, {"block": "para", "heading": "Vedanta Aluminium shares closed at ₹343.75", "dek": "Holders saw a small fall.",
+                                         "copy": ["The buyback covers part of the shares."], "cite": ["F1"]}, {}]}
+    monkeypatch.setattr(rr, "complaints", lambda *_: {})
+    monkeypatch.setattr(rr, "writing", lambda *_: {})
+    note, why = rr.one_answer(spec, 2, [rr.finding("copy", "the line says nothing new", 2)], {"copy": ["The offer price is higher than today's close."]},
+                              {"F1": {"text": "The offer price is above the close.", "status": "OK"}}, None)
+    assert not why and spec["slides"][1]["copy"] == ["The offer price is higher than Tuesday's close."]

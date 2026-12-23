@@ -121,6 +121,12 @@ def motion_part(slug):
         return None
     if not (pdir / "loop-strip.jpg").is_file() or not mo.get("action"):
         return None
+    try:
+        made = json.loads((pdir / "loop.json").read_text())
+    except (OSError, ValueError):
+        made = {}
+    if made.get("model") == "soft-motion" and made.get("action"):       # judged on what the free loop shows (engine/soft_motion.py)
+        mo = {**mo, "action": made["action"], "still": "everything but the named subject"}
     own = folder(slug) / "cold-read"            # the reviewer reads only inside the post's own folder (studio_role.run_review)
     own.mkdir(exist_ok=True)
     (own / "loop-strip.jpg").write_bytes((pdir / "loop-strip.jpg").read_bytes())

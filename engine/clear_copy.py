@@ -310,13 +310,16 @@ def one(n, s, pack):
     return out
 
 
-def read(slides, pack=None, nums=None):
+def read(slides, pack=None, nums=None, slug=""):
     """everything the checks find on the story slides → {n: [problem]}; the last slide is the follow slide"""
     pack, last = pack or {}, len(slides)
     out = {}
     for found in (repeats(slides[:-1]), unexplained(slides[:-1])):
         for n, p in found.items():
             out.setdefault(n, []).extend(p)
+    import event_words                             # wording of a buyback date, a close, a cost …; code has put right what it can by now
+    for n, p in event_words.read(slides[:-1], slug, pack).items() if slug else ():
+        out.setdefault(n, []).extend(p)
     labelled = any(s.get("kicker") for s in slides[1:-1])
     for n in range(2, last):
         if labelled and not slides[n - 1].get("kicker"):
@@ -353,7 +356,7 @@ def answers(reply, nums, spec):
 def main(slugs):
     for slug in slugs:
         d = ROOT / "studio/carousels" / slug
-        found = read(json.loads((d / "carousel.json").read_text())["slides"], {r["id"]: r for r in pack_rows(slug)})
+        found = read(json.loads((d / "carousel.json").read_text())["slides"], {r["id"]: r for r in pack_rows(slug)}, slug=slug)
         print(f"{slug}: {sum(map(len, found.values()))} line(s)")
         for n, ps in found.items():
             for p in ps:
