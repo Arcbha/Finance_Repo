@@ -711,3 +711,20 @@ def test_a_refusal_quotes_the_group_the_slide_must_name(post, monkeypatch):
     tries(post, monkeypatch, *[{"2": {"set": {"dek": "New shares were sold at ₹220 apiece."}}}] * 2)
     left = rr.after_failure(SLUG, "review")["left"]
     assert "“Capri shareholders”" in left[0]["what"] and "Capri shareholders”, in these words" in post.asked[1]
+
+
+def test_the_repair_calls_are_in_the_step_ledger_and_a_replayed_reply_is_not(post, monkeypatch):
+    """test 18's card read "deepseek 1 metered, 0 in stage records": the repair call was billed and recorded nowhere"""
+    import step_result
+    monkeypatch.setattr(step_result, "ledger", lambda slug: post.d / "steps.jsonl")
+    desk(post, "Change the dek to say when.")
+    left = [{"2": {"set": {"dek": "New shares were sold at ₹220 apiece."}}}] * 2
+    monkeypatch.setattr(rr, "send", lambda m: [left.pop(0), {"input_tokens": 700, "output_tokens": 90}])
+    spec = json.loads((post.d / "carousel.json").read_text())
+    found = {2: [{"what": "Change the dek to say when.", "drop": []}]}
+    rr.copy_fixes(post.d, spec, found)
+    rows = [json.loads(x) for x in (post.d / "steps.jsonl").read_text().splitlines()]
+    assert [r["step"] for r in rows] == ["repair-round", "repair-round-again"] and rows[0]["calls"][0]["tokens"] == 790
+    monkeypatch.setattr(rr.paid_calls, "ask", lambda *a: ([{}, {}], "k", True))
+    rr.copy_fixes(post.d, spec, found)
+    assert len((post.d / "steps.jsonl").read_text().splitlines()) == 2
