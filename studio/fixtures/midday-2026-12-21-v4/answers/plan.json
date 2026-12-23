@@ -2,237 +2,219 @@
  "picks": [
   {
    "key": "F01",
-   "why": "Shows the scale and timing of potential selling across recently listed companies."
+   "why": "Shows the scale and duration of potential selling across recent IPOs."
   },
   {
    "key": "F02",
-   "why": "The exchange accounts for the biggest component of the upcoming unlock."
+   "why": "Identifies the exchange unlock dominating the expiry calendar."
   },
   {
-   "key": "F04",
-   "why": "Today's smaller expiry provides context for the much larger March event."
+   "key": "F03",
+   "why": "Explains how the estimated value changes with share prices."
+  },
+  {
+   "key": "F14",
+   "why": "Shows how substantial IPO gains could influence existing shareholders' selling decisions."
   },
   {
    "key": "F06",
-   "why": "Shows how selling incentives can differ when shares trade below their IPO price."
-  },
-  {
-   "key": "F08",
-   "why": "Large gains give early shareholders a potential reason to book profits."
+   "why": "Identifies a major upcoming expiry that could test buying demand."
   }
  ],
  "structure": {
-  "HOOK": "How much stock becomes eligible for sale?",
+  "HOOK": "How much stock could early investors unlock?",
   "LOCK-IN": {
-   "type": "objection",
-   "text": "Early shareholders can keep holding their shares."
+   "type": "magic-box",
+   "text": "The calendar measures shares eligible for sale."
   },
   "BODY 1": {
    "slides": [
     3
    ],
-   "insight": "The largest unlock is valued using a dated share price, before any actual selling."
+   "insight": "A single company accounts for a substantial portion of the potential share supply."
   },
-  "REHOOK 1": "An earlier unlock is much smaller.",
+  "REHOOK 1": "The exchange's unlock value depends on a particular share price.",
   "BODY 2": {
    "slides": [
     4,
     5,
     6
    ],
-   "insight": "Selling pressure depends on actual supply, shareholder intentions and gains relative to the IPO price."
+   "insight": "Unlock valuations measure potential supply, while ownership and IPO gains influence actual selling."
   },
-  "CLOSING": "Selling pressure depends on how many shares their owners offer for sale.",
-  "CTA": "Follow The Rupee Magazine for the next unlock calendar"
+  "CLOSING": "The volume actually offered matters because buying demand must absorb it.",
+  "CTA": "Follow The Rupee Magazine for upcoming IPO expiry dates."
  },
  "slides": [
   {
    "n": 1,
    "component": "HOOK",
    "cite": "F01",
-   "who": "Early shareholders",
-   "heading": "How much stock becomes eligible for sale?",
-   "dek": "Early shareholders are reaching the end of their IPO selling restrictions.",
+   "who": "early investors",
+   "heading": "How much stock could early investors unlock?",
+   "dek": "If you own IPO stocks, upcoming expiries could change how many shares enter the market.",
    "block": "para",
    "copy": [
-    "A busy calendar of lock-in expiries begins today."
+    "Previously locked shares can become eligible for sale."
    ],
    "picture": {
-    "subject": "Indian stock market trading screens displaying recently listed shares",
+    "subject": "Indian shares trading on a stock exchange terminal",
     "kind": "market",
-    "why": "Places the upcoming share unlocks in the market where selling could occur."
+    "why": "Connects the upcoming expiries to the shares readers already track."
    }
   },
   {
    "n": 2,
    "component": "LOCK-IN",
    "cite": "F01",
-   "who": "Early shareholders",
-   "heading": "$103 billion unlocks across 142 companies",
-   "dek": "Selling restrictions expire between 21 December 2026 and 31 March 2027. Early shareholders can keep holding their shares.",
+   "who": "early shareholders",
+   "heading": "Early shareholders could unlock $103 billion in shares",
+   "dek": "For early shareholders, eligibility opens across 142 companies from 21 December 2026 to 31 March 2027. The calendar measures shares eligible for sale.",
    "block": "para",
    "copy": [
-    "Promoters and their groups own a sizeable portion. The biggest unlock belongs to an exchange."
+    "One stock exchange accounts for a huge part of the calendar."
    ],
    "picture": {
-    "subject": "Indian equity market trading terminal",
-    "kind": "market",
-    "why": "Grounds the aggregate unlock value in India's equity market."
+    "subject": "A calendar of Indian IPO lock-in expiry dates",
+    "kind": "document",
+    "why": "Makes the time period behind the combined valuation tangible."
    },
    "kind": "number",
-   "openLine": "The biggest unlock belongs to an exchange.",
-   "pays": "Quantifies the shares becoming eligible for sale."
+   "openLine": "One stock exchange accounts for a huge part of the calendar.",
+   "pays": "Reveals the value and breadth of shares becoming eligible for sale."
   },
   {
    "n": 3,
    "component": "BODY 1",
    "cite": "F02",
    "who": "exchange shareholders",
-   "heading": "National Stock Exchange of India frees 222 crore shares",
-   "dek": "For exchange shareholders, the upcoming unlock covers about 90% of outstanding equity.",
-   "block": "rows",
-   "rows": [
-    {
-     "name": "Worked example",
-     "value": "Eligible shares × ₹2,629",
-     "note": "17 December price"
-    },
-    {
-     "name": "Eligible shares' value",
-     "value": "About ₹5.84 lakh crore",
-     "note": "An earlier unlock is much smaller."
-    }
+   "heading": "National Stock Exchange of India unlock covers about 90% of equity",
+   "dek": "For exchange shareholders, restrictions on selling covered shares expire on 24 March 2027.",
+   "block": "para",
+   "copy": [
+    "The exchange's unlock value depends on a particular share price."
    ],
    "picture": {
-    "subject": "National Stock Exchange of India headquarters in Mumbai",
+    "subject": "National Stock Exchange of India headquarters",
     "kind": "place",
-    "why": "Identifies the exchange behind the largest scheduled unlock."
+    "why": "Identifies the company responsible for the largest scheduled unlock."
    },
-   "kind": "data-art",
-   "openLine": "An earlier unlock is much smaller.",
-   "pays": "Identifies the biggest unlock and explains its rupee valuation."
+   "kind": "photo",
+   "openLine": "The exchange's unlock value depends on a particular share price.",
+   "pays": "Identifies the dominant company and the scale of its unlock."
   },
   {
    "n": 4,
    "component": "BODY 2",
-   "cite": "F04",
-   "who": "Exchange shareholders",
-   "heading": "National Stock Exchange of India unlocks fewer shares today",
-   "dek": "Exchange shareholders can sell around 1.89 crore newly eligible shares today, depending on their intentions.",
+   "cite": "F03",
+   "who": "buyers",
+   "heading": "National Stock Exchange of India unlock value depends on price",
+   "dek": "For buyers, selling pressure can rise when more shares are offered than demanded. Worked example — 222.04 crore shares × ₹2,629 (17 December 2026) ≈ ₹5.84 lakh crore.",
    "block": "para",
    "copy": [
-    "Resales leave company earnings unchanged. More sellers can pressure prices. Some owners face losses on exit."
+    "The amount actually offered depends on who owns the shares."
    ],
    "picture": {
-    "subject": "An Indian stock brokerage terminal showing buy and sell orders",
-    "kind": "market",
-    "why": "Shows the actual market mechanism through which eligible shares could be sold."
+    "subject": "National Stock Exchange of India share price record dated 17 December 2026",
+    "kind": "document",
+    "why": "Shows the dated share price underlying the valuation calculation."
    },
-   "kind": "steps",
-   "openLine": "Some owners face losses on exit.",
-   "pays": "Shows today's smaller expiry and explains how additional selling can affect prices."
+   "kind": "data-art",
+   "openLine": "The amount actually offered depends on who owns the shares.",
+   "pays": "Demonstrates how a dated share price determines the estimated unlock value."
   },
   {
    "n": 5,
    "component": "BODY 2",
-   "cite": "F06",
-   "who": "IPO buyers",
-   "heading": "SBI Funds Management traded below its IPO price",
-   "dek": "IPO buyers selling below their issue price would realise a loss.",
-   "block": "rows",
-   "rows": [
-    {
-     "name": "IPO price",
-     "value": "₹574",
-     "note": "Original issue price"
-    },
-    {
-     "name": "17 December price",
-     "value": "₹532",
-     "note": "7% below IPO price. Other early shareholders have large paper gains."
-    }
+   "cite": "F01",
+   "who": "promoters",
+   "heading": "Promoters can keep shares after their lock-in expires",
+   "dek": "A sizeable portion belongs to promoters and their groups, alongside private equity and anchor investors. Existing share sales send proceeds to shareholders, bypassing company funding.",
+   "block": "para",
+   "copy": [
+    "The incentive to sell can depend on gains since the IPO."
    ],
    "picture": {
-    "subject": "SBI Funds Management headquarters and company signage",
-    "kind": "place",
-    "why": "Identifies a company entering the unlock period below its IPO price."
+    "subject": "An Indian company's shareholding pattern showing promoters and institutional investors",
+    "kind": "document",
+    "why": "Makes ownership visible as a factor determining potential sales."
    },
-   "kind": "versus",
-   "openLine": "Other early shareholders have large paper gains.",
-   "pays": "Shows why an unlock can arrive alongside a loss relative to the issue price."
+   "kind": "document",
+   "openLine": "The incentive to sell can depend on gains since the IPO.",
+   "pays": "Explains why eligible shareholders may continue holding their shares."
   },
   {
    "n": 6,
    "component": "BODY 2",
-   "cite": "F08",
-   "who": "Early shareholders",
-   "heading": "Aditya Infotech gained 552% over its IPO price",
-   "dek": "Early shareholders may book profits when selling restrictions expire on 4 February 2027.",
+   "cite": "F14",
+   "who": "retail investors",
+   "heading": "Aditya Infotech shares gained 552% over their IPO price",
+   "dek": "For retail investors, large gains matter because early shareholders may choose to cash out.",
    "block": "para",
    "copy": [
-    "The unlock covers 2.36 crore shares, or 20% of outstanding equity."
+    "Shares equal to 20% of company equity unlock on 4 February 2027."
    ],
    "picture": {
-    "subject": "Aditya Infotech's CP Plus security cameras",
+    "subject": "CP Plus security cameras made by Aditya Infotech",
     "kind": "product",
-    "why": "Connects the large share-price gain to a recognisable business and its products."
+    "why": "Connects the substantial stock gain and upcoming expiry to a recognisable business."
    },
    "kind": "chart",
-   "pays": "Provides evidence of a company where early shareholders may have strong profit-taking incentives."
+   "pays": "Shows a company where considerable IPO gains could influence selling decisions."
   },
   {
    "n": 7,
    "component": "CLOSING",
-   "cite": "F02",
-   "who": "Exchange shareholders",
-   "heading": "National Stock Exchange of India faces March supply test",
-   "dek": "Exchange shareholders reach the larger lock-in expiry on 24 March 2027.",
+   "cite": "F06",
+   "who": "buyers",
+   "heading": "SBI Funds Management shares unlock on 18 January 2027",
+   "dek": "For buyers, shares equal to 70% of the company's equity become eligible for sale.",
    "block": "para",
    "copy": [
-    "Selling pressure depends on how many shares their owners offer for sale."
+    "The volume actually offered matters because buying demand must absorb it."
    ],
    "picture": {
-    "subject": "National Stock Exchange of India building entrance",
+    "subject": "SBI Funds Management office building",
     "kind": "place",
-    "why": "Returns to the company at the centre of the upcoming supply event."
+    "why": "Anchors the closing outlook to a specific company with an upcoming expiry."
    },
    "kind": "sentence",
-   "pays": "Brings the valuation and selling incentives together around the largest expiry date."
+   "pays": "Applies the ownership and supply mechanism to another major scheduled unlock."
   },
   {
    "n": 8,
    "component": "CTA",
    "cite": "F01",
-   "who": "early shareholders",
-   "heading": "Follow The Rupee Magazine for the next unlock calendar",
-   "dek": "See what early shareholders do when their selling restrictions expire.",
+   "who": "IPO investors",
+   "heading": "IPO investors have more lock-in expiries ahead",
+   "dek": "See which shareholders become eligible to sell next.",
    "picture": {
-    "subject": "Indian stock market trading screens",
+    "subject": "Indian stock market trading screens beside a calendar",
     "kind": "market",
-    "why": "Connects future expiry coverage with actual market activity."
+    "why": "Connects future market coverage with the ongoing expiry calendar."
    }
   }
  ],
  "follow": {
-  "slide3": "Follow The Rupee Magazine for upcoming IPO unlock dates",
-  "last": "Follow The Rupee Magazine for the next unlock calendar"
+  "slide3": "Follow The Rupee Magazine for more on IPO unlocks.",
+  "last": "Follow The Rupee Magazine for upcoming IPO expiry dates."
  },
- "caption": "A huge pile of IPO shares is about to become sellable, and each shareholder has a choice.",
+ "caption": "A big batch of shares is about to unlock, and who owns them could shape what happens next.",
  "deep": {
   "lens": "macro",
   "shape": "case-file",
-  "shapeWhy": "The aggregate unlock opens a puzzle that dated valuations and contrasting shareholder incentives resolve.",
+  "shapeWhy": "The cover introduces a supply puzzle, with valuation, ownership and IPO gains revealing what the expiry calendar really measures.",
   "companies": [
    "National Stock Exchange of India Limited",
-   "SBI Funds Management Limited",
-   "Aditya Infotech Limited"
+   "Aditya Infotech Limited",
+   "SBI Funds Management Limited"
   ],
   "effect": {
-   "slide": 4,
-   "text": "Resales leave company earnings unchanged."
+   "slide": 5,
+   "text": "Existing share sales send proceeds to shareholders, bypassing company funding."
   },
   "insight": {
-   "line": "Early shareholders can keep holding their shares.",
+   "line": "The calendar measures shares eligible for sale.",
    "slide": 2
   },
   "dinnerNumber": {
@@ -240,12 +222,12 @@
    "slide": 2
   },
   "rupeeMaths": {
-   "text": "Eligible shares × ₹2,629",
-   "slide": 3
+   "text": "Worked example — 222.04 crore shares × ₹2,629 (17 December 2026) ≈ ₹5.84 lakh crore.",
+   "slide": 4
   },
   "screenshot": {
-   "slide": 3,
-   "why": "It identifies the largest unlock, its equity coverage, its rupee value and the price date behind that valuation."
+   "slide": 4,
+   "why": "The calculation independently explains the unlock valuation, its reference price, its date and the mechanism behind potential selling pressure."
   }
  }
 }
