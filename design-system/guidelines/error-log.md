@@ -1636,3 +1636,10 @@ saved take, and the one new take was refused as well.
 **Rule.** A take is used up to the frame where its subject reaches a word, played forward and back; every motion gate judges that part.
 Only a take with no usable start is refused.
 **Check.** `engine/test_loop_ghost.py`.
+
+## E-160 · 2026-12-23 · Tool set-up lost to one slow mirror, twice in a row
+**Symptom.** Run 7 of premarket-2026-12-23 ended in the Tools step after 9 minutes; the post was never started.
+**Cause.** apt waited on a stalled mirror until its limit. The second try found dpkg locked by what the first had left running.
+**Rule.** apt drops a stalled connection after 15 s and asks again; leftovers are stopped before a second try; Chromium is installed
+without the system packages when those can't come, and must open once before the build starts.
+**Check.** `engine/test_setup_limits.py`.

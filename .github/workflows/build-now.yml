@@ -148,11 +148,17 @@ jobs:
         timeout-minutes: 20
         run: |
           # each download gets a limit and one more try (E-144: a hung one held every build for the job's 150 minutes)
-          try() { timeout -k 10 "$1" "${@:2}" || { echo "::warning::set-up: ${*:2} failed or hung, trying once more" >&2; sleep 5; timeout -k 10 "$1" "${@:2}"; }; }
+          # apt drops a stalled mirror after 15 s and asks again; what a first try left behind is stopped before the second, which else
+          # finds dpkg locked (2026-12-23, 21:31: both tries of a run lost to one slow mirror, E-160)
+          printf 'Acquire::http::Timeout "15";\nAcquire::https::Timeout "15";\nAcquire::Retries "4";\nDPkg::Lock::Timeout "60";\n' | sudo tee /etc/apt/apt.conf.d/99-rm >/dev/null
+          clear_apt() { sudo pkill -9 -x apt-get || true; sudo pkill -9 -x dpkg || true; sudo dpkg --configure -a || true; }
+          try() { timeout -k 10 "$1" "${@:2}" || { echo "::warning::set-up: ${*:2} failed or hung, trying once more" >&2; clear_apt; sleep 5; timeout -k 10 "$1" "${@:2}"; }; }
           try 180 sudo apt-get update -qq
           try 240 sudo apt-get install -y -qq --no-install-recommends ffmpeg tesseract-ocr poppler-utils >/dev/null
           try 240 pip install -q -r requirements-studio.txt beautifulsoup4
-          try 240 python -m playwright install --with-deps chromium >/dev/null
+          # the runner image already has the libraries Chromium needs: when the system packages can't come, the browser alone will do
+          timeout -k 10 200 python -m playwright install --with-deps chromium >/dev/null || { clear_apt; try 120 python -m playwright install chromium >/dev/null; }
+          timeout -k 10 60 python -c "from playwright.sync_api import sync_playwright as p; x = p().start(); x.chromium.launch().close(); x.stop()"
           timeout -k 10 120 python3 engine/upscale.py setup || true   # AI upscaler model (~62 MB); falls back to Lanczos if it can't download
           try 180 npm install -g @anthropic-ai/claude-code >/dev/null
           claude --version
