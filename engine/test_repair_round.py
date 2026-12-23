@@ -400,7 +400,7 @@ def test_the_plate_the_clip_was_bought_for_does_not_hold_the_words(tmp_path, mon
         clip.write_bytes(b"clip")
         sha = lambda b: hashlib.sha256(b).hexdigest()
         clip.with_suffix(".seedance.json").write_text(json.dumps({
-            "sha256": sha(b"clip"), "plate_sha256": sha((tmp_path / "s.png").read_bytes()),
+            "model": seedance.FAST, "sha256": sha(b"clip"), "plate_sha256": sha((tmp_path / "s.png").read_bytes()),
             "prompt_sha256": sha(seedance.video_prompt(motion["action"], motion["still"]).encode())}))
         option["claim"]["lines"], option["dek"]["lines"] = ["Capri *sells*", "₹3,500 crore"], ["Owners hold less."]
         write()
@@ -941,7 +941,7 @@ def test_the_cover_may_preview_one_body_slide():
     assert cold_read.told_twice({"repeats": rows}) == rows[1:]
 
 
-# ---- run 11 of premarket-2026-12-23: a phrase check after the render took back six accepted slides (E-169)
+# ---- run 11 of premarket-2026-12-23: a phrase check after the render took back six accepted slides (E-173)
 
 def test_one_slides_fault_after_the_render_costs_only_that_slide(post, monkeypatch):
     read(post, desk={"verdict": "FIX", "voice": "PASS", "figures": [], "fixes": [{"slide": 2, "change": "Say it plainly."}]},

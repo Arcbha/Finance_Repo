@@ -96,6 +96,9 @@ never paid twice.
   object (gate: ≤ 15 % of the motion under the type).
 - **Never:** parallax or layers drifting at different speeds, a crop or strip of the picture sliding, a moving ground or
   background, a zoom/push-in (2026-12-04), a rectangle that opens as a window, text moving.
+- **Free movement first for soft things** (Archit 2026-12-23, `engine/soft_motion.py`, phase 18_free_motion, test posts until one passes
+  the review): when the action names cloth, a balloon or a tree that sways where it stands, the loop bends the cover's own pixels, for
+  nothing. No piece is cut or slid; hard things beside it stay still. Same gates, same review; a refusal buys a Seedance take.
 - **Code fallback** (`engine: "code"`, only when Seedance is unavailable or mangles the picture): `window.coverLoop(t)` may move ONLY
   parts generated as their own alpha PNGs (`motion.parts`) over a clean plate without them (`motion.plate`), or add light (a glare
   sweep, smoke, sparks). `poster.py loop` refuses it otherwise.

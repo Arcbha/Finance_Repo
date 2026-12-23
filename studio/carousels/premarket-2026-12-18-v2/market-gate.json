@@ -1,11 +1,20 @@
 {
  "kind": "premarket",
- "session": "2026-12-22",
- "checked": "2026-12-23T23:01+05:30",
+ "session": "2026-12-17",
+ "checked": "2026-12-18T07:00+05:30",
  "mode": "observe",
  "model_calls": 0,
- "error": "RuntimeError: Nifty 50: ValueError no 22 Dec close (last rows: 21 Dec=25562.55, 22 Dec=null, 23 Dec=25526.0; market time 23 Dec 15:41 IST); Sensex: ValueError no 22 Dec close",
- "closes": {},
- "ok": false,
- "why": "no completed 22 Dec session yet for Nifty 50, Sensex"
+ "closes": {
+  "Nifty 50": {
+   "close": "25660.25",
+   "change": "-0.03%",
+   "date": "2026-12-17"
+  },
+  "Sensex": {
+   "close": "83586.55",
+   "change": "+0.06%",
+   "date": "2026-12-17"
+  }
+ },
+ "ok": true
 }

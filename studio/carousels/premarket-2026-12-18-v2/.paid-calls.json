@@ -1,0 +1,84 @@
+{
+ "facts-ea3937f5ea8793817fde": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-23T20:13:38+00:00",
+  "req": "build-20261224-013614-premarket-2026-12-18-v2",
+  "attempt": "51426727422.1",
+  "reply": {
+   "id": "72af0ed1-908c-4882-895b-bb6cb723ad3e",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\n  \"facts\": [\n    {\n      \"id\": \"F01\",\n      \"text\": \"Nasdaq Composite closed at 24420.18 on Thu 17 Dec 2026.\",\n      \"who\": \"Indian retail investors tracking US tech cues\",\n      \"sources\": [\"S01\", \"S04\"],\n      \"why\": \"Investors bought beaten-down tech and chip stocks for a second session.\",\n      \"background\": \"The Nasdaq Composite is the US tech-heavy index; its close is a key overnight cue for Indian markets.\",\n      \"compare\": \"Prior close and October record high\"\n    },\n    {\n      \"id\": \"F02\",\n      \"text\": \"S&P 500 closed at 7196.60 on Thu 17 Dec 2026.\",\n      \"who\": \"Indian retail investors tracking global risk appetite\",\n      \"sources\": [\"S01\", \"S04\"],\n      \"why\": \"Semiconductor shares rallied for a second consecutive session on AI optimism.\",\n      \"background\": \"The S&P 500 tracks 500 large US companies and is the broadest US market gauge.\",\n      \"compare\": \"Down for a fourth straight month\"\n    },\n    {\n      \"id\": \"F03\",\n      \"text\": \"Dow Jones Industrial Average closed at 48973.79 on Thu 17 Dec 2026.\",\n      \"who\": \"Indian retail investors watching US index futures\",\n      \"sources\": [\"S01\", \"S04\"],\n      \"why\": \"A broad Wall Street rally lifted blue-chip stocks alongside tech shares.\",\n      \"background\": \"The Dow tracks 30 large US blue-chip companies and often guides GIFT Nifty sentiment.\",\n      \"compare\": \"Rose 920.67 points in the session\"\n    },\n    {\n      \"id\": \"F04\",\n      \"text\": \"Nifty 50 closed at 25660.25 on Thu 17 Dec 2026.\",\n      \"who\": \"Indian equity investors and traders\",\n      \"sources\": [\"S04\"],\n      \"why\": \"Buying in healthcare and banking stocks offset losses in IT shares.\",\n      \"background\": \"The Nifty 50 is India's benchmark index of 50 large NSE-listed companies.\",\n      \"compare\": \"Within a 25,500–26,000 range\"\n    },\n    {\n      \"id\": \"F05\",\n      \"text\": \"Sensex closed at 83586.55 on Thu 17 Dec 2026.\",\n      \"who\": \"Indian equity investors and traders\",\n      \"sources\": [\"S04\"],\n      \"why\": \"Healthcare and banking gains offset IT share losses in a volatile session.\",\n      \"background\": \"The Sensex is the BSE's 30-stock benchmark index of large Indian companies.\",\n      \"compare\": \"Support seen at 82,900–83,250\"\n    },\n    {\n      \"id\": \"F06\",\n      \"text\": \"Accenture reported first-quarter fiscal 2027 revenue of $19.44 billion, beating analysts' average estimate of $19.33 billion.\",\n      \"who\": \"Investors in Accenture and Indian IT services peers\",\n      \"sources\": [\"S05\", \"S06\"],\n      \"why\": \"Corporate clients sought partners to overhaul legacy systems and deploy AI tools.\",\n      \"background\": \"Accenture is a Dublin-headquartered global consulting and technology services company.\",\n      \"compare\": \"Analysts' average estimate of $19.33 billion\"\n    },\n    {\n      \"id\": \"F07\",\n      \"text\": \"Accenture's consulting revenue rose 5% to $9.82 billion in the first quarter of fiscal 2027, topping the $9.63 billion analyst estimate.\",\n      \"who\": \"Investors comparing Accenture with Indian IT services firms\",\n      \"sources\": [\"S05\", \"S06\"],\n      \"why\": \"Demand for consulting services drove the segment's growth.\",\n      \"background\": \"Consulting is Accenture's largest segment, covering strategy and technology advisory work.\",\n      \"compare\": \"Analysts' average estimate of $9.63 billion\"\n    }\n  ]\n}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 5434,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 861,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-53342f549c53f6285916": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-23T20:13:46+00:00",
+  "req": "build-20261224-013614-premarket-2026-12-18-v2",
+  "attempt": "51426727422.1",
+  "reply": "{\n  \"picks\": [\n    {\"key\": \"F01\", \"why\": \"US technology shares provide an overnight cue for Indian IT stocks.\"},\n    {\"key\": \"F02\", \"why\": \"Shows whether overnight buying extended across the wider US market.\"},\n    {\"key\": \"F03\", \"why\": \"Provides another US market reference before Indian trading begins.\"},\n    {\"key\": \"F05\", \"why\": \"Reveals how different Indian sectors shaped Thursday's market.\"},\n    {\"key\": \"F90\", \"why\": \"Provides an early market signal before Indian exchanges open.\"}\n  ],\n  \"structure\": {\n    \"HOOK\": \"US tech stocks rally before India opens\",\n    \"LOCK-IN\": {\n      \"type\": \"proof\",\n      \"text\": \"Indian IT investors saw buyers return to beaten-down American technology shares.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [3],\n      \"insight\": \"Overnight market news meets an early indication of domestic market sentiment.\"\n    },\n    \"REHOOK 1\": \"But how does the overnight mood reach Indian traders?\",\n    \"BODY 2\": {\n      \"slides\": [4, 5, 6],\n      \"insight\": \"Individual market benchmarks provide different reference points for the Indian session.\"\n    },\n    \"CLOSING\": \"Watch whether Indian IT shares join the banks.\",\n    \"CTA\": \"Follow The Rupee Magazine for tomorrow's market cues\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian investors\",\n      \"heading\": \"US tech stocks rally before India opens\",\n      \"dek\": \"Indian investors wake up to renewed buying in American chip shares.\",\n      \"block\": \"para\",\n      \"copy\": [\"Your Friday pre-market briefing\"],\n      \"picture\": {\n        \"subject\": \"US technology stock trading screens\",\n        \"kind\": \"market\",\n        \"why\": \"Shows the overnight market driving the headline.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian IT investors\",\n      \"heading\": \"Nasdaq closes Thursday at 24420.18\",\n      \"dek\": \"Indian IT investors saw buyers return to beaten-down American technology shares.\",\n      \"block\": \"para\",\n      \"copy\": [\"Buying in chip shares continued for another session.\"],\n      \"picture\": {\n        \"subject\": \"Nasdaq market display in New York\",\n        \"kind\": \"market\",\n        \"why\": \"Connects the closing figure to the technology-heavy American index.\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F90\",\n      \"who\": \"Indian traders\",\n      \"heading\": \"GIFT Nifty moves above its previous close\",\n      \"dek\": \"But how does the overnight mood reach Indian traders?\",\n      \"block\": \"para\",\n      \"copy\": [\"GIFT Nifty provides a market signal before regular Indian trading begins.\"],\n      \"picture\": {\n        \"subject\": \"Trading terminals at GIFT City\",\n        \"kind\": \"place\",\n        \"why\": \"Shows where the early market signal comes from.\"\n      }\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F02\",\n      \"who\": \"Indian stock investors\",\n      \"heading\": \"S&P 500 closes at 7196.60\",\n      \"dek\": \"Indian stock investors also had a wider US market reading on Thursday.\",\n      \"block\": \"para\",\n      \"copy\": [\"Optimism around AI helped lift semiconductor shares again.\"],\n      \"picture\": {\n        \"subject\": \"Semiconductor chips on an electronic circuit board\",\n        \"kind\": \"product\",\n        \"why\": \"Shows the industry involved in the renewed buying.\"\n      }\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F03\",\n      \"who\": \"Indian traders\",\n      \"heading\": \"Dow finishes Thursday at 48973.79\",\n      \"dek\": \"Indian traders tracking US index futures have a fresh closing reference.\",\n      \"block\": \"para\",\n      \"copy\": [\"Dow Jones Industrial Average\"],\n      \"picture\": {\n        \"subject\": \"Dow Jones Industrial Average market display\",\n        \"kind\": \"market\",\n        \"why\": \"Makes the American benchmark recognisable.\"\n      }\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F05\",\n      \"who\": \"Indian equity investors\",\n      \"heading\": \"Sensex ends Thursday at 83586.55\",\n      \"dek\": \"Indian equity investors saw healthcare and banking gains offset losses in IT shares.\",\n      \"block\": \"para\",\n      \"copy\": [\"Different sectors moved in different directions during a volatile session.\"],\n      \"picture\": {\n        \"subject\": \"Sensex display outside the Bombay Stock Exchange\",\n        \"kind\": \"market\",\n        \"why\": \"Brings the market briefing back to India.\"\n      }\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F05\",\n      \"who\": \"Indian IT shares\",\n      \"heading\": \"Watch whether Indian IT shares join the banks.\",\n      \"dek\": \"Friday's sector moves could reveal how widely buying is spread across India's market.\",\n      \"block\": \"bullets\",\n      \"items\": [\n        \"Technology share participation\",\n        \"Buying across other sectors\"\n      ],\n      \"picture\": {\n        \"subject\": \"Indian stock market sector performance screen\",\n        \"kind\": \"market\",\n        \"why\": \"Shows where changes in market participation become visible.\"\n      }\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F05\",\n      \"who\": \"Indian investors\",\n      \"heading\": \"Follow The Rupee Magazine for tomorrow's market cues\",\n      \"dek\": \"A daily market briefing for curious Indian investors.\",\n      \"picture\": {\n        \"subject\": \"Indian equity market trading screen\",\n        \"kind\": \"market\",\n        \"why\": \"Connects the follow invitation to the daily briefing.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine to connect overnight and Indian market moves\",\n    \"last\": \"Follow The Rupee Magazine for tomorrow's market cues\"\n  },\n  \"caption\": \"American chip shares found buyers again, but what does Friday's Indian market have to work with?\"\n}"
+ },
+ "slides-514aa35bcf3ba3c2bf7a": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-23T20:14:48+00:00",
+  "req": "build-20261224-013614-premarket-2026-12-18-v2",
+  "attempt": "51426727422.1"
+ },
+ "slides-725fc9229982a0aa8bb4": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-23T20:14:57+00:00",
+  "req": "build-20261224-013614-premarket-2026-12-18-v2",
+  "attempt": "51426727422.1"
+ },
+ "slides-e160c1d5e50c4b6a78fc": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-23T20:15:03+00:00",
+  "req": "build-20261224-013614-premarket-2026-12-18-v2",
+  "attempt": "51426727422.1"
+ },
+ "slides-3dd8e085df60e110d73d": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-23T20:15:07+00:00",
+  "req": "build-20261224-013614-premarket-2026-12-18-v2",
+  "attempt": "51426727422.1"
+ },
+ "slides-b842d2356ece4efd95e2": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-23T20:15:10+00:00",
+  "req": "build-20261224-013614-premarket-2026-12-18-v2",
+  "attempt": "51426727422.1"
+ }
+}

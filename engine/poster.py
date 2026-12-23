@@ -622,12 +622,43 @@ def motion_spec(spec, html):
     return m, legacy
 
 
+def short_clip(slug):
+    """a bought take is two seconds, not four, for half the price at the same sharpness (phase 19_short_clip, Archit 2026-12-23)"""
+    import post_budget
+    return post_budget.phase_on("19_short_clip", slug.split("-cover")[0])
+
+
+def free_clip(d, slug, m, plate, sent):
+    """(path, made) of the loop code can make of a soft subject, or None. Never over a clip already bought for this picture and
+    action, and never again once a loop of this cover was refused (motion.avoid): then a real take is wanted"""
+    import hashlib
+    import seedance
+    import soft_motion
+    if m.get("avoid") or m.get("loop") not in LOOP_MODES or not soft_motion.on(slug):
+        return None
+    said = (m.get("action"), m.get("still") or "")
+    if seedance.bought(d / "assets/seedance/loop.mp4", hashlib.sha256(sent.read_bytes()).hexdigest(),
+                       [seedance.video_prompt(*said, short=x) for x in (True, False)]):
+        return None
+    out = d / "assets/soft/loop.mp4"
+    made = soft_motion.make(plate, m.get("action"), out)
+    print("  " + (f"free loop from the cover's own pixels · {made['action']}" if made.get("action") else f"no free loop: {made['why']}"))
+    return (out, made) if made.get("action") else None
+
+
+def clip_seconds(clip):
+    import subprocess
+    said = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(clip)],
+                          capture_output=True, text=True).stdout
+    return float(said.strip() or 0)
+
+
 def seedance_clip(d, slug, m, plate_rel, model=None, name="loop"):
     """the Seedance take of the plate, through the Studio role server (build-now) or a local key; reused when unchanged.
     Returns (path, model, takes_last_frame). Seedance 1.0 Pro Fast only (editor 2026-12-08)."""
     import os
     request = {"poster": slug, "name": name, "plate": plate_rel, "action": m.get("action"), "still": m.get("still") or "",
-               "exact": bool(m.get("exact")), **({"avoid": m["avoid"]} if m.get("avoid") else {})}
+               "exact": bool(m.get("exact")), "short": short_clip(slug), **({"avoid": m["avoid"]} if m.get("avoid") else {})}
     if model:
         request.update(model=model, strict_model=True)      # a named model (the bake-off) never falls back to another
     if os.environ.get("RM_STUDIO_ROLE_SOCKET"):
@@ -746,6 +777,8 @@ def loop_unit(frames, mode="cycle", fps=25, slow=1.0):
     G = [f[::6, ::6].mean(2) for f in frames]
     steps = [float(np.abs(G[k] - G[k - 1]).mean()) for k in range(1, n)]
     med = max(0.05, float(np.median(steps)))
+    if mode == "whole":                                        # made as one seamless round (engine/soft_motion.py): nothing to cut
+        return list(frames), float(np.abs(G[-1] - G[0]).mean()) / med
     if mode == "pingpong":
         span = n - 1
         u = round(2 * span * slow)
@@ -899,13 +932,14 @@ def bakeoff(d, slug, m, full, plate, w, h, seconds, fps):
     cfg_path.write_text(json.dumps(cfg, indent=1) + "\n")
 
 
-def cmd_loop(slug, seconds=4.0, fps=25):
+def cmd_loop(slug, seconds=4.0, fps=25, free_ok=True):
     """studio/posters/<slug>/loop.mp4: a seamless 1080×1350 loop of the poster (cover loop). Frame 0 must match poster.png.
     Motion comes from Seedance by default (poster.json motion.action; editor 2026-12-08, E-090), coverLoop(t) only as the fallback."""
     import subprocess, tempfile
     import numpy as np
     from PIL import Image
     d, spec = load(slug)
+    asked_seconds = seconds
     if not (d / "poster.png").exists():
         raise SpecError(f"render the still first: python3 engine/poster.py render {slug}")
     html = (d / spec["html"]).read_text()
@@ -916,7 +950,7 @@ def cmd_loop(slug, seconds=4.0, fps=25):
                         "(the engine idles and the body shudders, a thin smoke curls from the exhaust, one glint crosses the "
                         "windscreen). Never parallax, a sliding crop, a moving ground or a zoom (E-090)")
     w, h = spec["size"]
-    delta0, seam, under, stats = None, None, 0.0, {}
+    delta0, seam, under, stats, free = None, None, 0.0, {}, None
     bare = not re.search(r'class="(?:hl|dk)"[^>]*background:', html)      # words on a box of their own hide what moves behind them
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
@@ -926,10 +960,18 @@ def cmd_loop(slug, seconds=4.0, fps=25):
             # Seedance's frame is 3:4: send the plate padded to it, so nothing is cropped (E-091), and register it back
             sd_plate = d / "loop-plate-sd.png"
             seedance_plate(plate, sd_plate)
-            clip, used, last_frame = seedance_clip(d, slug, m, sd_plate.relative_to(ROOT).as_posix())
+            free = free_clip(d, slug, m, plate, sd_plate) if free_ok else None
+            if free:
+                clip, used, seconds = free[0], "soft-motion", free[1]["seconds"]
+                m.update(action=free[1]["action"], loop="whole")
+            else:
+                clip, used, last_frame = seedance_clip(d, slug, m, sd_plate.relative_to(ROOT).as_posix())
+                if short_clip(slug):
+                    seconds = min(seconds, float(round(clip_seconds(clip)) or seconds))
             n, delta0, seam, under = composite_clip(clip, full, plate, td, w, h, seconds, fps, mode=m.get("loop", "cycle"), stats=stats, bare=bare)
             m["model_used"], m["loop"] = used, stats["loop"]
-            bakeoff(d, slug, m, full, plate, w, h, seconds, fps)
+            if not free:
+                bakeoff(d, slug, m, full, plate, w, h, seconds, fps)
         else:
             if new:
                 missing = [x for x in [m.get("plate"), *(m.get("parts") or [])] if not x or not (ROOT / x).is_file()]
@@ -978,10 +1020,10 @@ def cmd_loop(slug, seconds=4.0, fps=25):
         "unit_seconds": round(n / fps, 2), "ok": ok}) + "\n")
     import audit_learn
     audit_learn.after_audit("loop", slug)
-    print(f"{'✓' if ok0 else '✗'} {out.relative_to(ROOT)} · {m['engine']} · {n} frames · {seconds:.1f} s · frame 0 vs poster.png Δ {diff:.1f}"
+    print(f"{'✓' if ok0 else '✗'} {out.relative_to(ROOT)} · {m.get('model_used') or m['engine']} · {n} frames · {seconds:.1f} s · frame 0 vs poster.png Δ {diff:.1f}"
           + ("" if ok0 else " — the loop must open on the finished poster"))
     if delta0 is not None:
-        print(f"{'✓' if aligned else '✗'} Seedance clip matches the plate · Δ {delta0:.1f}"
+        print(f"{'✓' if aligned else '✗'} {'the free loop' if free else 'Seedance clip'} matches the plate · Δ {delta0:.1f}"
               + ("" if aligned else " — the take reframed or restyled the picture: re-brief (camera locked, style kept) or fall back"))
     if seam is not None:
         print(f"{'✓' if seamless else '✗'} seamless loop ({m.get('loop', 'cycle')}) · seam {seam:.1f}× the median frame step · unit {n / fps:.2f} s"
@@ -1007,6 +1049,9 @@ def cmd_loop(slug, seconds=4.0, fps=25):
         print(f"  review {(d / 'loop-strip.jpg').relative_to(ROOT)} at phone size: is it the named action — \"{m.get('action')}\"? "
               "No hole, no half-object left behind, no torn strip, no moving ground? Then write poster.json motion.review "
               "\"pass: <what you see>\" (gate \"Cover motion reviewed\")")
+    if free and not ok:
+        print("the free loop did not pass: a bought take instead")
+        return cmd_loop(slug, asked_seconds, fps, free_ok=False)
     return ok
 
 

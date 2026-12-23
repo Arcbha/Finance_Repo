@@ -82,7 +82,7 @@ def grams(ws, n):
 
 
 # an institution's own name is nobody's phrase: "listed on the National Stock Exchange" was refused as lifted from a front page, and took
-# back a finished repair of six slides (run 11 of premarket-2026-12-23, E-169)
+# back a finished repair of six slides (run 11 of premarket-2026-12-23, E-173)
 NAMES = [n.split() for n in ("national stock exchange", "bombay stock exchange", "reserve bank of india", "securities and exchange board of india")]
 
 

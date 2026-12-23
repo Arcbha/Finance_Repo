@@ -1755,7 +1755,25 @@ shorter. The reader's "told twice" also counted the cover and the one body slide
 **Rule.** Each field gets its own number of words. Fields refused for room get a second pass. The cover may preview one body slide.
 **Check.** `engine/test_repair_round.py` (last three).
 
-## E-169 · 2026-12-23 · "On the National Stock Exchange" took back six accepted slides
+## E-171 · 2026-12-23 · Right figures, misleading sentences about market events
+**Symptom.** premarket-2026-12-23 printed "shareholders must hold the shares by Tuesday, 29 December" (the record date), "today's close" before the
+market opened, and "Brent above $91 lifts fuel costs" (the source gives a price, no cost). The final review refused the post on them.
+**Cause.** No step that writes words knew these distinctions. Two of the three came from the repair round, after the first draft had passed.
+**Rule.** The plan, the slide words and the repair round share `engine/event_words.py`: prompt lines only for the events their facts hold, code
+puts those three sentences right from the facts, and dividend, IPO, results, fundraising and tariff slips steer a rewrite that is made anyway.
+**Check.** `engine/test_event_words.py`; `python3 engine/event_words.py <slug>` reads any saved post free.
+
+## E-172 · 2026-12-23 · Text calls fell and the money moved to pictures and video
+**Symptom.** Archit: "seedream token went to almost .44 usd. how is that a smart achievement, we shifted cost from one to another". The 22 and
+23 December stories bought 34 pictures ($0.67) and 7 cover clips ($0.62). The $0.44 is five clips for the 23 December cover, one still in use.
+**Cause.** Every cover movement was a bought four-second take, also for a balloon that only sways, and a refused take was bought again. The
+scorecard had one total, so a saving with one provider hid the spending with another.
+**Rule.** Cloth, a balloon or a tree that moves where it stands is bent by code from the cover's own pixels (`engine/soft_motion.py`, phase
+18_free_motion), judged by every clip check and the review; a refusal goes to a real take. A bought take is 2 s, not 4 (phase
+19_short_clip). A clip already bought is never replaced or paid again. Pictures and video have their own lines and targets on the scorecard.
+**Check.** `engine/test_soft_motion.py`, `engine/test_seedance.py`, `engine/run_report.py <build> --card`.
+
+## E-173 · 2026-12-23 · "On the National Stock Exchange" took back six accepted slides
 **Symptom.** Run 11 of premarket-2026-12-23: every slide's new words were accepted, the render after them failed "Voice not copied" on "on the
 national stock", and the whole round was taken back.
 **Cause.** An institution's name counted as a newspaper's phrase, the check ran only after the render, and any new open gate undid every slide.

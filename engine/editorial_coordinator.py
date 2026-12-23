@@ -36,6 +36,7 @@ sys.path.insert(0, str(ROOT / "engine"))
 import early_checks  # noqa: E402
 import edition_clock  # noqa: E402
 import clear_copy  # noqa: E402  (first drafts a newcomer can follow; its switch is off unless the post is listed)
+import event_words  # noqa: E402
 import paid_calls  # noqa: E402
 import call_limits  # noqa: E402  (PR 4: the plan step's call cap and fallback rule)
 import edition_plan  # noqa: E402  (what a deep dive or post-market plan carries beyond this one; nothing for other editions)
@@ -216,6 +217,8 @@ def prompt_for(slug, problems=None, previous=None):
     text += edition_plan.rules(slug)
     if clear_copy.on(slug):
         text += clear_copy.plan_text(slug)
+    if event_words.on(slug):
+        text += event_words.rules(slug, fact_index(notes).values())
     if early_checks.on(slug):
         text = text.replace("company takes more than two story slides; the closing may look back at any of them.",
                             "company takes more than two story slides; the closing looks ahead and tells no earlier slide's story again.")
@@ -705,6 +708,8 @@ def validate(plan, n, notes, slug="", skeleton=None):
         out += told_twice(plan)
     if clear_copy.on(slug):
         out += clear_copy.plan_problems(plan, slug)
+    if event_words.on(slug):                                   # steers a repair the plan needs anyway, never buys a call
+        out += [f"clarity: slide {i}: {p}" for i, ps in event_words.read(plan.get("slides") or [], slug, fact_index(notes)).items() for p in ps]
     if early_checks.on(slug):
         out += early_checks.closing_story(plan, notes, slug)
     f = plan.get("follow") or {}
@@ -978,6 +983,9 @@ def plan_post(slug, *, write=True, context="production", replies=None):
         # a repair returns only the parts it replaces (slides by n, or just picks / structure / follow): patched onto the kept
         # plan; a whole plan (all n slides) replaces it. B1 (2026-12-19): a picks-only repair once replaced the whole plan.
         plan = patch_plan(previous, got) if previous and len(got.get("slides") or []) < n else got
+        if event_words.on(slug):
+            for x in event_words.apply(plan.get("slides") or [], slug, fact_index(notes)):
+                print(f"· wording put right by code: {x}")
         problems = validate(plan, n, notes, slug, spec.get("slides"))
         plan, problems = local_repairs(plan, problems, n, notes, slug, spec.get("slides"))
         previous = plan
