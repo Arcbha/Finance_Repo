@@ -2915,17 +2915,6 @@
   {
    "post": "postmarket-2026-12-18",
    "kind": "carousel",
-   "at": "2026-12-19T00:54:47Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "postmarket-2026-12-18",
-   "kind": "carousel",
    "at": "2026-12-19T00:58:11Z",
    "changed": 0,
    "changes": [
@@ -3017,6 +3006,17 @@
    "post": "premarket-2026-12-22-cover",
    "kind": "poster",
    "at": "2026-12-22T14:10:10Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-23-v9",
+   "kind": "carousel",
+   "at": "2026-12-23T15:49:21Z",
    "changed": 0,
    "changes": [
     {
@@ -9132,17 +9132,6 @@
  ],
  "Script words only": [
   {
-   "post": "postmarket-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T12:34:17Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T17:22:11Z",
@@ -9242,6 +9231,17 @@
      "path": "slides[2].follow3",
      "from": "Follow The Rupee Magazine — what RBI set as a limit, and the date it runs out.",
      "to": "Follow The Rupee Magazine"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-23-v9",
+   "kind": "carousel",
+   "at": "2026-12-23T15:49:21Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -10555,6 +10555,17 @@
      "path": "slides[1].chromeColors.swipe",
      "from": null,
      "to": "#17141A"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-23-v9",
+   "kind": "carousel",
+   "at": "2026-12-23T15:48:34Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }

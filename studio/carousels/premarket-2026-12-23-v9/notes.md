@@ -10,6 +10,7 @@
 | F12 | The Nasdaq Composite declined 349.60 points, or 1.40%, to 24,667.68 on 22 Dec 2026. | Investors tracking US stocks and Indian markets | S16 | — | OK |
 | F13 | Under the proposed India-US interim trade agreement, the additional tariff on covered Indian goods could be reduced to 17% from 25%. | Indian exporters, especially in textiles, garments, leather and gems and jewellery | S15 | — | OK |
 | F14 | Nearly 53% of India's exports to the US could attract an additional 17% duty, with around 40% potentially exempt and the remaining 7% facing separate duties under Section 232. | Indian exporters shipping to the United States | S15 | — | OK |
+| F90 | GIFT Nifty was at 25,560.50 at 23-Dec-2026 02:44 IST, +0.28% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) | traders before the open | Groww market data | — | OK |
 
 - S04 — https://www.livemint.com/market/ipo/sebi-to-examine-fund-managers-compliance-with-mutual-fund-rules-in-sagar-defence-ipo-11797949089342.html
 - S07 — https://www.livemint.com/market/stock-market-news/vedanta-aluminium-share-buyback-anil-agarwal-s-firm-approves-rs-3-400-crore-plan-at-rs-425-apiece-check-record-date-11797936037138.html

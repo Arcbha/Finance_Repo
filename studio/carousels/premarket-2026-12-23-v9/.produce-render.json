@@ -2,14 +2,12 @@
   "step": "render",
   "status": "failed",
   "problems": [
-    "art or engine: Two real sources · F90: missing market baseline or value citation in notes.md",
-    "art or engine: Script words only · slide 2: “None” is not in the slide's script (heading/dek/kicker/copy/rows/figures/foot) — briefs never reach the picture; slide 2: “None” is not in the slide's script (heading/dek/kicker/copy/rows/figures/foot) — briefs never reach the picture; slide 3: “None” is not in the slid",
-    "layout: still open: ✗ Spacing"
+    "art or engine: Script words only · slide 2: “None” is not in the slide's script (heading/dek/kicker/copy/rows/figures/foot) — briefs never reach the picture; slide 2: “None” is not in the slide's script (heading/dek/kicker/copy/rows/figures/foot) — briefs never reach the picture; slide 3: “None” is not in the slid"
   ],
   "calls": [
     {
       "model": "none",
-      "seconds": 65.2,
+      "seconds": 44.6,
       "rc": 1
     }
   ],
@@ -17,9 +15,9 @@
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23-v9/carousel.json": "a286dc1f6150c155463328a58f5d832bf57816e3a16087e7ec7bedbf76a4a341"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23-v9/audit.txt": "84528513c934bf60debbecfa3c1248f4b5ae67966743da594d3099d931ea4859"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23-v9/audit.txt": "570d151de5f2c9d330e15cba6f1251499d3197cd9063a9b8c3fbace3384032a1"
   },
-  "at": "2026-12-23T13:42:47+00:00",
-  "req": "build-20261223-190343-premarket-2026-12-23-v9",
-  "attempt": "51345104680.1"
+  "at": "2026-12-23T15:48:34+00:00",
+  "req": "build-20261223-210430-premarket-2026-12-23-v9",
+  "attempt": "51372112998.1"
 }

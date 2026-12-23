@@ -1,33 +1,19 @@
 {
- "at": "2026-12-23T13:43:54+00:00",
- "req": "build-20261223-190343-premarket-2026-12-23-v9",
- "attempt": "51345104680.1",
+ "at": "2026-12-23T15:49:21+00:00",
+ "req": "build-20261223-210430-premarket-2026-12-23-v9",
+ "attempt": "51372112998.1",
  "asked": false,
  "stages": {
   "render": {
    "status": "done",
    "fixed": [
-    "slide 3: recomposed full-width for Spacing",
-    "slide 5: recomposed full-width for Spacing",
-    "recomposed slides 3,5"
+    "recomposed slides 3"
    ],
    "left": [
     {
      "owner": "art or engine",
      "slide": null,
-     "what": "Two real sources · F90: missing market baseline or value citation in notes.md",
-     "drop": []
-    },
-    {
-     "owner": "art or engine",
-     "slide": null,
      "what": "Script words only · slide 2: “None” is not in the slide's script (heading/dek/kicker/copy/rows/figures/foot) — briefs never reach the picture; slide 2: “None” is not in the slide's script (heading/dek/kicker/copy/rows/figures/foot) — briefs never reach the picture; slide 3: “None” is not in the slid",
-     "drop": []
-    },
-    {
-     "owner": "layout",
-     "slide": null,
-     "what": "still open: ✗ Spacing",
      "drop": []
     }
    ],
@@ -36,7 +22,7 @@
    "seen": {
     "01.png": "08d41060a844290e6fd76c1e6ace9816e9c817ebc1db362eaa3e21247542eb72",
     "02.png": "eba13b480e06211e229d8875322c1a5bce4431ddb9791a19e4f2fff5f5aff070",
-    "03.png": "2edd5731344314487e5db9476a0a408b44fdae7825c1418b4e73d46f15e8e54f",
+    "03.png": "e6ebac55915d4eb8b522184bc8dbba5f18ff2f9ff20ad9f78dbd27e5b626f88b",
     "04.png": "2d7a73ba48cdb8e5f792240f37fe3a3a14d343483856d6fb01f7db6447bb46f4",
     "05.png": "2c761182ed74a6d5efb7d6e59dba09e405a3f78f3d5d54c2ece8fa2664e231c7",
     "06.png": "1686b345ed31f2741c7bf895fa4ded61c9c973cd5c3c1ee362613c035941e9f3",
