@@ -1591,6 +1591,13 @@ twice, and returns the exact reason when there is none.
 **Rule.** Finished slides are saved; only the open ones are asked again. At most two open slides get up to two more short calls that name the exact room.
 **Check.** `engine/test_slides_last_round.py`.
 
+## E-154 · 2026-12-23 · "None" printed on four slides, and a GIFT Nifty fact that was no longer in the notes
+**Symptom.** Test 20 stopped at render: "None" beside row values (Script words only), and "F90: missing market baseline".
+**Cause.** The writer sent `"change": null` for rows with no change and the composer printed it. The facts were written again, so notes.md
+lost its GIFT row, while the rules that keep the saved reading left without writing it back.
+**Rule.** An empty cell prints nothing. A reading that stays is also in notes.md.
+**Check.** `engine/test_slide_merge.py`, `engine/test_gift_after_open.py`.
+
 ## E-155 · 2026-12-23 · The spacing check measured a ruled rows table by its cell boxes
 **Symptom.** Test 20 (premarket-2026-12-23-v9) stopped at render on "Spacing · slide 3: tag→tag gap 12 px < 16" between two
 row names that sit 60 px apart on the slide.

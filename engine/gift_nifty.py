@@ -226,6 +226,29 @@ def apply(slug, slides):
     return True
 
 
+def notes(slug):
+    """a fresh reading into notes.md, or the saved one when it has to stay. The saved one is written back too: facts written again drop
+    the row from notes.md, and the audit then found no market baseline for slide 2 (test 20, E-154)"""
+    r, why = fetch()
+    old = reading(slug)
+    if old and not r:
+        why = f"not read now: {why}"
+    elif old and after_open(slug, r):
+        why = f"{r['at']} is after the market opened"
+    elif old and printed(slug):
+        why = "slide 2 is already rendered with it"
+    elif not r:
+        print(f"GIFT Nifty not read: {why}")
+        return 1
+    else:
+        add_to_notes(slug, r)
+        print(f"GIFT Nifty {r['value']} ({r['pct']} vs previous close {r['previousClose']}) → notes.md `{KEY}`")
+        return 0
+    add_to_notes(slug, old)
+    print(f"GIFT Nifty: the reading of {old.get('at')} stays; {why}")
+    return 0
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "fetch":
@@ -233,17 +256,5 @@ if __name__ == "__main__":
         print(json.dumps(r, indent=2) if r else f"GIFT Nifty not read: {why}")
         sys.exit(0 if r else 1)
     if cmd == "notes" and len(sys.argv) > 2:
-        r, why = fetch()
-        if not r:
-            print(f"GIFT Nifty not read: {why}")
-            sys.exit(1)
-        if after_open(sys.argv[2], r) and reading(sys.argv[2]):
-            print(f"GIFT Nifty: the reading of {reading(sys.argv[2])['at']} stays; {r['at']} is after the market opened")
-            sys.exit(0)
-        if printed(sys.argv[2]) and reading(sys.argv[2]):
-            print(f"GIFT Nifty: the reading of {reading(sys.argv[2])['at']} stays; slide 2 is already rendered with it")
-            sys.exit(0)
-        add_to_notes(sys.argv[2], r)
-        print(f"GIFT Nifty {r['value']} ({r['pct']} vs previous close {r['previousClose']}) → notes.md `{KEY}`")
-        sys.exit(0)
+        sys.exit(notes(sys.argv[2]))
     sys.exit(__doc__)
