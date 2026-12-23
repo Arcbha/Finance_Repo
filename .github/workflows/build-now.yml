@@ -236,6 +236,7 @@ jobs:
         run: |
           git config user.name  "rm-studio[bot]"
           git config user.email "rm-studio-bot@users.noreply.github.com"
+          git checkout -q -- studio/model-routing.json      # engine/enrol.py's entry is for this run; a switch changed on main meanwhile stays
           git add -A
           git diff --cached --quiet || git commit -q -m "build-now: ${{ steps.req.outputs.kind }} ${{ steps.req.outputs.slug }}"
           url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"

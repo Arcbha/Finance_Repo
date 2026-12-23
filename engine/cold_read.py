@@ -38,6 +38,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "engine"))
+import early_checks  # noqa: E402
 LEDGER = ROOT / "studio/cold-read-ledger.jsonl"
 FROM = "2026-12-17"
 PASS_SCORE = 4
@@ -282,7 +284,7 @@ def attached(picture, folder_, width):
 def inline_messages(slug, both):
     """[blind reading, everything that needs more than the slides] — engine/claude_stream.py's message list, paths repo-relative"""
     d = folder(slug)
-    first = swap(BRIEF, (", in order (Read each file):\n{files}\nDo not open any other file, search the web or run commands. Judge",
+    first = swap(early_checks.reader(BRIEF, slug), (", in order (Read each file):\n{files}\nDo not open any other file, search the web or run commands. Judge",
                          ", attached above in order under their slide numbers. Judge")).replace("{{", "{").replace("}}", "}")
     out = [{"text": first, "images": [{"label": f"Slide {int(f.stem)}", "path": str(f.relative_to(ROOT))} for f in frames(d)]}]
     part = fresh_part(slug, rebuild=True) if both else None
@@ -479,7 +481,7 @@ def frames(d):
 
 def brief(slug, both=False):
     d = folder(slug)
-    text = BRIEF.format(files="\n".join(f"- {f.relative_to(ROOT)}" for f in frames(d)))
+    text = early_checks.reader(BRIEF, slug).format(files="\n".join(f"- {f.relative_to(ROOT)}" for f in frames(d)))
     part = fresh_part(slug) if both else None
     if part:
         text = text.replace("Do not open any other file,", "Do not open any other file (exceptions: PARTS 2 to 4 below),") + part

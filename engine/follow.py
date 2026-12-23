@@ -159,8 +159,7 @@ def similar(a, b):
 
 
 def post_id(slug):
-    b_ = re.sub(r"-v\d+$", "", str(slug))
-    return spec_of(slug).get("replaces") or b_
+    return re.sub(r"-v\d+$", "", str(spec_of(slug).get("replaces") or slug))
 
 
 def follow_texts(spec):
