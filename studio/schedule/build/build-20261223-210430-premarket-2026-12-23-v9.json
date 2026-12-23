@@ -3,8 +3,11 @@
   "kind": "premarket",
   "note": "",
   "added": "2026-12-23T21:04:30+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
-  "why": "TEST BUILD 20, resumed from render (Archit 2026-12-23, not for publishing): \"None\" cells and the GIFT Nifty row (PRs 494, 499) and the rows spacing (PRs 495, 496) are fixed; finished stages stay, it goes on from render to done. Free rehearsal: render PASS, 0 paid."
+  "why": "TEST BUILD 20, resumed from render (Archit 2026-12-23, not for publishing): \"None\" cells and the GIFT Nifty row (PRs 494, 499) and the rows spacing (PRs 495, 496) are fixed; finished stages stay, it goes on from render to done. Free rehearsal: render PASS, 0 paid.",
+  "started": "2026-12-23T21:16:42+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
