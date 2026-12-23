@@ -254,10 +254,14 @@ def glossary_terms():
 EXPLAINS = re.compile(r":|\bis\b|\bare\b|\bmeans\b|\(|\s—\s|\bso\b|, which\b", re.I)
 
 
+# "Lock-ins temporarily prevent shareholders from selling" explains lock-ins; "Lock-ins end on Friday" does not (E-190)
+DOES = r"(?:\w+ly )?(?:bar|stop|prevent|keep|block|ban|let|allow|make|mean|measure|show|track|count|compare|protect|limit|force|give|guarantee)s?\b"
+
+
 def jargon_issues(copy_by):
     """copy_by: [(slide no., line)] in reading order. A trade word is explained in the sentence that first uses it, or by a later
-    sentence of the same slide that opens on it ("Lock-ins on $103 billion of shares end" · "A lock-in bars early investors from
-    selling"; E-175) (gate "Jargon explained"); the cover may use one bare"""
+    sentence of the same slide that says what it does ("Lock-ins on $103 billion of shares end" · "A lock-in bars early investors
+    from selling"; E-175) (gate "Jargon explained"); the cover may use one bare"""
     import json
     from pathlib import Path
     terms = json.loads((Path(__file__).resolve().parents[1] / "studio/glossary.json").read_text())["terms"]
@@ -272,9 +276,10 @@ def jargon_issues(copy_by):
                 seen.add(term)
                 if n == 1 or any(ph in low for ph in about.get("plain", [])) or EXPLAINS.search(sent):
                     continue
-                if any(m == n and s != low and re.match(rf"\W*an? {re.escape(term)}\b \w+", s) for m, s in sents):
+                does = re.compile(rf"\W*(?:an? |the |these |such )?{re.escape(term)}s? {DOES}")
+                if any(m == n and (does.match(s) or any(ph in s for ph in about.get("plain", []))) for m, s in sents):
                     continue
-                out.append(f"slide {n}: '{term}' unexplained ('{sent[:40]}')")
+                out.append(f"slide {n}: '{term}' unexplained ('{sent[:40]}') — say on this slide what it does, in plain words")
     return out
 
 
