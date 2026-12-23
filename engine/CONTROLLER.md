@@ -171,6 +171,11 @@ and slide words come from `produce.py run <slug> copy` before the planner starts
   A subject in `studio/leaders.json` is built like any other: the cover call names the leader, `leaders.py record` fetches the photo.
 - **Scorecard** after every build (`build_now.py finish`): measured (session %, provider tokens), estimated (USD) and unavailable
   readings kept apart, in the request record and the run summary.
+- **Scorecard** (`engine/run_report.py <run> --card`, 2026-12-23): every carousel build, finished, failed or dead, saves it in its request as `card`
+  (build_now.py `save_card`, no model asked): this build · the last build that started at the same stage · every attempt on the post · the
+  targets · cost per finished post · one verdict. A stage is fresh, repaired, reused, failed, waiting, not reached or unknown, and cost is
+  compared only over paid stages both builds ran, so stopping early or reusing pictures never counts as a saving. A free rehearsal
+  (`engine/rehearse.py`) has no build request and gets no card.
 - **Whole-post total** (`engine/post_cost.py <slug>`, 2026-12-23): every run, revision, cover pick and recovery of a post under one id,
   with calls, model requests, turns, tokens (new / cached / written) and session %; runs without a receipt and unread meters are
   named. Printed after every build and kept as `post_total` in the request. Its targets are for the report only.
