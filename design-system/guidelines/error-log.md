@@ -1590,3 +1590,11 @@ twice, and returns the exact reason when there is none.
 **Cause.** A planned post saved its slide words only when every slide passed. The fix line said "too long", not how much room each bullet has.
 **Rule.** Finished slides are saved; only the open ones are asked again. At most two open slides get up to two more short calls that name the exact room.
 **Check.** `engine/test_slides_last_round.py`.
+
+## E-154 · 2026-12-23 · "None" printed in three tables, and stepped lines under wrapped rows
+**Symptom.** Test 20 (premarket-2026-12-23-v9) bought its slide pictures and stopped at render: "None" on slides 2, 3 and 5, rows 12 px apart.
+**Cause.** The slide words answered `"change": null` for an empty cell and the merge kept it. `.g-rows` drew its line and padding per cell, so
+a name of two lines had its line lower than its value's and sat too close to the next row.
+**Rule.** Empty cells leave the answer before it reaches carousel.json (`slide_build.cleaned`); a table row owns its line and padding, and a
+table with no third cell sets its values at the right edge.
+**Check.** `test_clear_copy.py::test_an_empty_row_cell_never_reaches_the_slide`, `::test_a_table_row_draws_one_rule`.

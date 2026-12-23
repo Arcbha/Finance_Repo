@@ -396,6 +396,16 @@ def length_note(slug, n, s):
     return [f"the whole body at most {room} words, every word counted; leave out explanations in brackets"]
 
 
+def cleaned(v):
+    """an answer without its empty cells: test 20 (2026-12-23) got "change": null in every row and slides 2, 3 and 5 printed "None"
+    (E-154)"""
+    if isinstance(v, dict):
+        return {k: x for k, x in ((k, cleaned(x)) for k, x in v.items()) if x not in (None, "", [], {})}
+    if isinstance(v, list):
+        return [x for x in map(cleaned, v) if x not in (None, "", [], {})]
+    return None if isinstance(v, str) and v.strip().lower() in ("none", "null", "n/a", "-", "—") else v
+
+
 def merge(spec, nums, answer):
     sl = spec["slides"]
     got = 0
@@ -403,6 +413,7 @@ def merge(spec, nums, answer):
         a = answer.get(str(n)) or answer.get(n)
         if not isinstance(a, dict):
             continue
+        a = cleaned(a)
         s = sl[n - 1]
         a, had = dict(a), {k: s.get(k) for k in ("picture", "art")}
         neighbours = [x.get("layout") for x in (sl[n - 2] if n > 1 else {}, sl[n] if n < len(sl) else {})]

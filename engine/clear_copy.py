@@ -33,7 +33,7 @@ Never guess a cause, never join two events the article does not join. "text" sta
 
 WORD_RULES = """Before writing a slide, answer five questions for it from the fact table, and return them as "answers" beside its other fields:
 {"what": "<what happened>", "why": "<the cause the fact table gives, or null>", "care": "<what it changes for an Indian investor>",
-"compared_with": "<what the figure is measured against, or null>", "fact": "<the fact ID that supports it>"}. "answers" is never printed.
+"compared_with": "<what the figure is measured against, or null>", "fact": "<the fact ID that supports it>"}. "answers" is never printed, and null belongs there alone: leave a row's empty cell out.
 Then make the printed words carry those answers: the heading and dek already say part of them, so the body says what they leave out,
 first the why, then the comparison, then what it changes for the reader. A fact's why, background and compare are verified: use them.
 When a fact has no why, never invent one.
