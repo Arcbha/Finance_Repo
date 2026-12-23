@@ -2,32 +2,25 @@
   "step": "review",
   "status": "failed",
   "problems": [
-    "engine: the repair was taken back, it opened: ✗ Script rulebook",
-    "copy: slide 3: reader: “National Stock Exchange of India unlock covers around 1.89 crore shares” — The jump from 142 companies to the stock exchange itself is not set up. No slide says NSE is one of the recently listed companies, so I had to infer it.",
-    "copy: slide 5: reader: “NSE and SBI Funds Management unlock about ₹6.6 lakh crore” — SBI Funds Management appears here with no introduction, and its unlock date only comes two slides later. It is also unclear when this combined ₹6.6 lakh crore unlocks.",
-    "copy: slide 5: reader: “Actual sales could be far smaller, as the slide notes.” — I could not tell what 'the slide' refers to or who is noting this. It reads like a leftover drafting note.",
-    "copy: slide 6: reader: “Aditya Infotech, the CP Plus maker, is up 552%” — The slide does not say what the 552% is measured from, such as the IPO price, or over what period.",
-    "copy: slide 7: reader: “Shares were below their IPO price.” — No date or price is given, so I could not tell when they were below it or by how much.",
-    "copy: slide 7: An unlock allows selling but does not force it is told twice (slides [5, 7]): remove it here and say something new from the slide's facts",
-    "copy: slide 5: desk: Remove the drafting leftover 'as the slide notes', introduce the two companies as recently listed, and state plainly that holders may choose whether to sell.",
-    "copy: slide 7: desk: Date and size the fall below the IPO price, and replace the repeated point about selling with the size of the unlock.",
-    "copy: slide 6: desk: Say that the 552% gain is measured from the IPO price, and drop the nudge about realising gains."
+    "  slide 8 · reader: “We track how unlock dates change the market for IPO investors.”: 'Change the market' is vague, and the slides never show how an unlock changes anything for prices or investors.",
+    "slide 8: ‘We track how unlock dates change the market for IPO investor’ — 'Change the market' is vague, and the slides never show how an unlock changes anything for",
+    "slides [5, 7]: Sales depend on holders' choice told twice"
   ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 50.2,
+      "seconds": 36.7,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/audit.txt": "39550077633698e4c5f7516d391c9382568b3c578c07b120c8a2144ccad3b347"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/audit.txt": "7c305658f1a8993a21aea82acd522fdff5ba1d649c8ef93a283c1000739dcd6b"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/desk.md": "e655516f83f3ea03636c5bd60644391276d7f49c5e0e8d9154cb1e2bbb7046bd",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/cold-read.json": "f34101c6362fef54114fb9d0db04988f02b40d543ffaed449e09e8d798728a26"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/desk.md": "001e078c51d4d93792963d2ee4fd61527d183c3a1b1b0d693398b001f28277ce",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/cold-read.json": "7d4e26a0d8ec57b1405876d9db3863487257a2726640e235bb67ec5ab9520a20"
   },
-  "at": "2026-12-23T23:23:27+00:00",
-  "req": "build-20261224-044801-midday-2026-12-21-v2",
-  "attempt": "51462030119.1"
+  "at": "2026-12-23T23:51:37+00:00",
+  "req": "build-20261224-051058-midday-2026-12-21-v2",
+  "attempt": "51465808677.1"
 }

@@ -1,84 +1,35 @@
 {
- "at": "2026-12-23T23:25:27+00:00",
- "req": "build-20261224-044801-midday-2026-12-21-v2",
- "attempt": "51462030119.1",
- "asked": true,
+ "at": "2026-12-23T23:51:00+00:00",
+ "req": "build-20261224-051058-midday-2026-12-21-v2",
+ "attempt": "51465808677.1",
+ "asked": false,
  "stages": {
   "review": {
    "status": "done",
-   "fixed": [],
+   "second": true,
+   "fixed": [
+    "slide 3: dek, copy rewritten in the review's own words",
+    "slide 5: dek rewritten in the review's own words",
+    "slide 6: dek, copy rewritten in the review's own words"
+   ],
    "left": [
     {
-     "owner": "engine",
-     "slide": null,
-     "what": "the repair was taken back, it opened: ✗ Script rulebook",
-     "drop": []
-    },
-    {
      "owner": "copy",
-     "slide": 3,
-     "what": "reader: “National Stock Exchange of India unlock covers around 1.89 crore shares” — The jump from 142 companies to the stock exchange itself is not set up. No slide says NSE is one of the recently listed companies, so I had to infer it.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 5,
-     "what": "reader: “NSE and SBI Funds Management unlock about ₹6.6 lakh crore” — SBI Funds Management appears here with no introduction, and its unlock date only comes two slides later. It is also unclear when this combined ₹6.6 lakh crore unlocks.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 5,
-     "what": "reader: “Actual sales could be far smaller, as the slide notes.” — I could not tell what 'the slide' refers to or who is noting this. It reads like a leftover drafting note.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 6,
-     "what": "reader: “Aditya Infotech, the CP Plus maker, is up 552%” — The slide does not say what the 552% is measured from, such as the IPO price, or over what period.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 7,
-     "what": "reader: “Shares were below their IPO price.” — No date or price is given, so I could not tell when they were below it or by how much.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 7,
-     "what": "An unlock allows selling but does not force it is told twice (slides [5, 7]): remove it here and say something new from the slide's facts",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 5,
-     "what": "desk: Remove the drafting leftover 'as the slide notes', introduce the two companies as recently listed, and state plainly that holders may choose whether to sell.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 7,
-     "what": "desk: Date and size the fall below the IPO price, and replace the repeated point about selling with the size of the unlock.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 6,
-     "what": "desk: Say that the 552% gain is measured from the IPO price, and drop the nudge about realising gains.",
+     "slide": 8,
+     "what": "reader: “We track how unlock dates change the market for IPO investors.” — 'Change the market' is vague, and the slides never show how an unlock changes anything for prices or investors.",
      "drop": []
     }
    ],
-   "asked": true,
-   "retry": false,
+   "asked": false,
+   "retry": true,
    "seen": {
     "01.mp4": "38b20d44cab6a876dc1eb185b5eb2e89e17d9a487263944403ec6dcd7c2757c5",
     "02.png": "6d6e261eba0384682970e354fe75f9a6c65056745d2906181c443503747702f1",
-    "03.png": "371a68b104c8e9f39fef4737d3b370d4f364d4a75360311ff9e9265c51e75e05",
-    "04.png": "d8d7b64f20c8417da0944536df78c8a4e1e84f733e1c98c6d26705f7fba73149",
-    "05.png": "3ce168132e23d07e0d85e8fe78853085b42a6bc37c657b92046b6378ed7380c7",
-    "06.png": "60c21518b9d07ead0765fc8b22357d3512515ebdc98da76c7a89cf5fb34cbac7",
-    "07.png": "02aadd1111650c5dc1f93fe2cf345b7654ec760527057056b2843b0dff60c78a",
+    "03.png": "d5eefd4699c8bc24abe84e391a9f588da95da21a15db5610e76c28d6bcf1765f",
+    "04.png": "c2172f7679921b88e89eb205204d4cb25e710449f2550cf84bb417c0ff424cd0",
+    "05.png": "0656409049860625ff0b4939a35c811982ec83bad84de7e7947edd78b024398d",
+    "06.png": "61c3150750fb81f3aa13af02a90340982ebefca67937f871d0b32f707657af3b",
+    "07.png": "0449680d5c27e284aa5258384cc09a315f824242476c99a53b098cb4c781a723",
     "08.png": "12ca65f93f139bf84911dad6d859bb0178affd2cce092d3a46a8e284c886ea63"
    },
    "pictures": []

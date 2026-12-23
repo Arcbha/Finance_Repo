@@ -678,6 +678,121 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-21-v2",
+   "kind": "carousel",
+   "title": "How much stock can 142 companies' owners unlock?",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-21-v2/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-21-v2/01.jpg",
+     "full": "studio/carousels/midday-2026-12-21-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-21-v2/02.jpg",
+     "full": "studio/carousels/midday-2026-12-21-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-21-v2/03.jpg",
+     "full": "studio/carousels/midday-2026-12-21-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-21-v2/04.jpg",
+     "full": "studio/carousels/midday-2026-12-21-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-21-v2/05.jpg",
+     "full": "studio/carousels/midday-2026-12-21-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-21-v2/06.jpg",
+     "full": "studio/carousels/midday-2026-12-21-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-21-v2/07.jpg",
+     "full": "studio/carousels/midday-2026-12-21-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-21-v2/08.jpg",
+     "full": "studio/carousels/midday-2026-12-21-v2/out/08.png"
+    }
+   ],
+   "caption": "The IPO unlock calendar has a huge price tag, and early shareholders decide how much actually reaches the market.",
+   "rendered": "2026-12-23T23:51:00Z",
+   "created": "2026-12-23T18:07:25Z",
+   "postDate": "2026-12-21",
+   "coverOptions": {
+    "poster": "midday-2026-12-21-v2-cover",
+    "chosen": "c",
+    "why": "The canal lock explains the news without a caption: supply is held back, owners are waiting, and release comes step by step. It also gives the type a clean aqua field and the loop one large, simple movement. The cloud shows the overhang well but not the stages.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The cloud that has not rained yet",
+      "idea": "One huge cloud hangs over a bright, quiet meadow. The shares are up there and everyone can see them, but how much will fall is still open. It is a picture of supply overhang, not of a crash.",
+      "beats": "The eye lands on the white cloud, climbs to the question in the open sky, then drops to the meadow, where the dek says the wait ends in stages.",
+      "src": "studio/posters/midday-2026-12-21-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The lock opens in stages",
+      "idea": "A lock-in drawn as a real canal lock. High turquoise water stands behind a big tangerine gate, with the early owners waiting in a boat on top. The first thin sheet of water is already coming over, and lower steps wait below.",
+      "beats": "The question comes first, on clear aqua. Then the big gate and the weight of water behind it, then the small owners in their boat, then the first water coming down.",
+      "src": "studio/posters/midday-2026-12-21-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 2.0,
+      "weekly_pct": 0.0,
+      "minutes": 1.7
+     }
+    },
+    "tokens": {
+     "input": 18,
+     "output": 15367,
+     "cache_read": 40814,
+     "cache_write": 67310,
+     "total": 123509
+    },
+    "minutes": 1.7,
+    "failovers": 0,
+    "finished": "2026-12-23T23:51:29+00:00",
+    "kind": "midday",
+    "total_pct": 5.0,
+    "runs": 3
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "slide 8 · reader: “We track how unlock dates change the market for IPO investors.”: 'Change the market' is vague, and the slides never show how an unlock changes anything for prices or investors.",
+    "slide 8: ‘We track how unlock dates change the market for IPO investor’ — 'Change the market' is vague, and the slides never show how an unlock changes anything for",
+    "slides [5, 7]: Sales depend on holders' choice told twice"
+   ]
+  },
+  {
    "slug": "premarket-2026-12-18-v2",
    "kind": "carousel",
    "title": "US chips rally as India sleeps",
@@ -790,128 +905,6 @@
     "copy: slide 5: reader: “Gold climbed 1.3% of its value from the earlier trading level.” — \"1.3% of its value\" is awkward, and \"the earlier trading level\" does not say which price or time gold is being",
     "copy: slide 3: desk: Replace the body with: \"Consulting revenue rose 5% in the quarter ended 30 November, topping analysts' $9.63 billion estimate.\" This adds the period and drops the unsupported clai",
     "copy: slide 3: desk: $9.82 billion (no quarter or period shown) has no confirmed fact: remove it [repair refused: adds: % of what? 'Consulting revenue rose 5% from a year a' (name it with the word of:"
-   ]
-  },
-  {
-   "slug": "midday-2026-12-21-v2",
-   "kind": "carousel",
-   "title": "How much stock can 142 companies' owners unlock?",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "video",
-     "src": "studio/previews/carousels/midday-2026-12-21-v2/01.mp4",
-     "poster": "studio/previews/carousels/midday-2026-12-21-v2/01.jpg",
-     "full": "studio/carousels/midday-2026-12-21-v2/out/01.mp4"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-21-v2/02.jpg",
-     "full": "studio/carousels/midday-2026-12-21-v2/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-21-v2/03.jpg",
-     "full": "studio/carousels/midday-2026-12-21-v2/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-21-v2/04.jpg",
-     "full": "studio/carousels/midday-2026-12-21-v2/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-21-v2/05.jpg",
-     "full": "studio/carousels/midday-2026-12-21-v2/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-21-v2/06.jpg",
-     "full": "studio/carousels/midday-2026-12-21-v2/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-21-v2/07.jpg",
-     "full": "studio/carousels/midday-2026-12-21-v2/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-21-v2/08.jpg",
-     "full": "studio/carousels/midday-2026-12-21-v2/out/08.png"
-    }
-   ],
-   "caption": "The IPO unlock calendar has a huge price tag, and early shareholders decide how much actually reaches the market.",
-   "rendered": "2026-12-23T23:25:27Z",
-   "created": "2026-12-23T18:07:25Z",
-   "postDate": "2026-12-21",
-   "coverOptions": {
-    "poster": "midday-2026-12-21-v2-cover",
-    "chosen": "c",
-    "why": "The canal lock explains the news without a caption: supply is held back, owners are waiting, and release comes step by step. It also gives the type a clean aqua field and the loop one large, simple movement. The cloud shows the overhang well but not the stages.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The cloud that has not rained yet",
-      "idea": "One huge cloud hangs over a bright, quiet meadow. The shares are up there and everyone can see them, but how much will fall is still open. It is a picture of supply overhang, not of a crash.",
-      "beats": "The eye lands on the white cloud, climbs to the question in the open sky, then drops to the meadow, where the dek says the wait ends in stages.",
-      "src": "studio/posters/midday-2026-12-21-v2-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The lock opens in stages",
-      "idea": "A lock-in drawn as a real canal lock. High turquoise water stands behind a big tangerine gate, with the early owners waiting in a boat on top. The first thin sheet of water is already coming over, and lower steps wait below.",
-      "beats": "The question comes first, on clear aqua. Then the big gate and the weight of water behind it, then the small owners in their boat, then the first water coming down.",
-      "src": "studio/posters/midday-2026-12-21-v2-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 1.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 1.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.6
-     }
-    },
-    "tokens": {
-     "input": 6,
-     "output": 5042,
-     "cache_read": 16754,
-     "cache_write": 27324,
-     "total": 49126
-    },
-    "minutes": 0.6,
-    "failovers": 0,
-    "finished": "2026-12-23T23:23:21+00:00",
-    "kind": "midday",
-    "total_pct": 3.0,
-    "runs": 2
-   },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: visual freshness",
-    "engine: the repair was taken back, it opened: ✗ Script rulebook",
-    "copy: slide 3: reader: “National Stock Exchange of India unlock covers around 1.89 crore shares” — The jump from 142 companies to the stock exchange itself is not set up. No slide says NSE is one of t",
-    "copy: slide 5: reader: “NSE and SBI Funds Management unlock about ₹6.6 lakh crore” — SBI Funds Management appears here with no introduction, and its unlock date only comes two slides later. It is also",
-    "copy: slide 5: reader: “Actual sales could be far smaller, as the slide notes.” — I could not tell what 'the slide' refers to or who is noting this. It reads like a leftover drafting note.",
-    "copy: slide 6: reader: “Aditya Infotech, the CP Plus maker, is up 552%” — The slide does not say what the 552% is measured from, such as the IPO price, or over what period.",
-    "copy: slide 7: reader: “Shares were below their IPO price.” — No date or price is given, so I could not tell when they were below it or by how much.",
-    "copy: slide 7: An unlock allows selling but does not force it is told twice (slides [5, 7]): remove it here and say something new from the slide's facts",
-    "copy: slide 5: desk: Remove the drafting leftover 'as the slide notes', introduce the two companies as recently listed, and state plainly that holders may choose whether to sell.",
-    "copy: slide 7: desk: Date and size the fall below the IPO price, and replace the repeated point about selling with the size of the unlock.",
-    "copy: slide 6: desk: Say that the 552% gain is measured from the IPO price, and drop the nudge about realising gains."
    ]
   },
   {
