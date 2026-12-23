@@ -6,7 +6,9 @@ Until now a failed render, loop or review ended the controller: a test stopped, 
 
   code    engine/autofix.py (ink, layout, the follow footer), a currency sign copied from the slide's own fact, unprinted row notes
   copy    ONE DeepSeek call for all the slides whose words still fail; figures stay locked, Sol's headline and dek open only when
-          the finding names them (repair.unlocked). At most one such call per build request, whichever stage needs it first.
+          the finding names them (repair.unlocked). A slide whose answer was refused gets one more try in a second, smaller call,
+          told why. Once per build request, whichever stage needs it first.
+          A finding that asks for a figure of another confirmed fact opens that fact for the slide; the slide's record names it.
           The cover's claim and dek are part of it: same figures, same picture, the lines no longer than they were. The page is
           set again by cover_build.py and the saved clip is laid under the new words; if that would need a new clip, no repair
   picture ONE new Seedream picture for a slide whose own picture was refused, its brief naming what was refused; once per slide and
@@ -43,12 +45,14 @@ SYSTEM = """You fix the words of a few slides of ONE Instagram carousel for Indi
 Return ONLY a JSON object, no prose: {"slides": {"<n>": {"set": {"<field>": <new value>}, "why": "<one line>"}}}.
 Each slide lists what is wrong with it and the fields you may change. Change only what clears those findings; leave every other
 field out of "set".
-Rules: every figure exactly as the slide or its facts print it (no new number, no rounding, no new date), and keep every figure
+Rules: every figure exactly as the slide or its facts print it (no new number, not even one you
+worked out, no rounding, no new date or clock time), and keep every figure
 unless a finding asks to remove it; keep a figure's direction; keep company names in full and the slide's `who` in the words;
 never name or hint at a news outlet; plain full sentences a 12-year-old could repeat; a heading is at most 12 words and says what
 happened; a dek is 1-2 sentences, at most 26 words and 16 words a sentence, and never repeats the heading; respect word_limit over
 heading, dek and body together; sentence case, no emoji, no exclamation, no advice to buy or sell. Lists keep their number of
-entries; for rows only the `name` may change, in the same order.
+entries, but a paragraph (`copy`) may drop a line that says nothing new; for rows only the `name` may change, in the same order.
+A line in `stays_as_it_is` is printed below your `copy`: never repeat it. A slide with `refused` failed its checks with `your_answer`: answer it again without that fault.
 Slide 1 is the cover: its `claim` and `dek` are lists of printed lines. Return them as lists with no more lines than now and no
 line longer than its `line_max` characters; the claim is at most 9 words and must be clear with nothing else read; keep the *stars*
 around one stressed word when the claim has them. The picture stays as it is, so the words must still fit it."""
@@ -56,6 +60,7 @@ NOT_WORDS = re.compile(r"supply a cited|cite must match|source reference|missing
                        r"|is not on the slide", re.I)
 LAYOUT = re.compile(r"\b(headline|heading|numeral|body|layout|composition|type|text|font|card|panel|pill|footer|row|rows|column|crop|"
                     r"loop|animation|split|grid|chart|table)\b", re.I)
+NO_PICTURE = re.compile(r"\b(missing|blank|empty|no) (image|picture|photo)|\b(image|picture|photo) (is |looks )?(missing|blank|empty)", re.I)
 PICTURE = re.compile(r"\b(picture|image|photo|art|artwork|illustration|animation|loop|crop)\b", re.I)
 
 
@@ -374,7 +379,7 @@ def review_findings(d, spec):
     for c in rec.get("confusions") or []:
         n, line, why = c.get("slide"), str(c.get("line", "")), str(c.get("why", ""))
         owner = words_owner(d, spec, n)
-        seen = PICTURE.search(line) or re.match(r"the (picture|image|photo)", why, re.I)
+        seen = PICTURE.search(line) or re.match(r"the (picture|image|photo)", why, re.I) or NO_PICTURE.search(why)
         if n == 1 and owner == "copy":            # the cover is mostly picture: only a complaint about its printed words is a rewrite
             text = repair.flat(" ".join(said(v) for v in cover_lines(cover_of(d, spec)["option"]).values()))
             seen = seen or not any(p in text for p in repair.pieces(line) or [repair.flat(line)] if p)
@@ -485,7 +490,7 @@ def complaints(spec, n, pack):
     s = S[n - 1]
     got = slide_build.problems(n, s, S[n - 2], S[n] if n < len(S) else None, pack, slide_build.layouts())
     got = got + edition.copy_errors(n, {**s, "fact": s.get("fact") or ""})
-    return {re.sub(r"\d[\d,.]*", "#", x) for x in got}
+    return {re.sub(r"\d[\d,.]*", "#", x): x for x in got}
 
 
 def opened(s, found):
@@ -496,10 +501,43 @@ def opened(s, found):
 
 def fact_rows(s, pack):
     import slide_build
-    return [pack[c].get("text") for c in slide_build.cites(s) if c in pack] or [s.get("fact")]
+    ids = slide_build.cites(s) + re.findall(r"`(F\d+)`", s.get("fact") or "")
+    # a second fact on the slide's record (`F90`, GIFT Nifty) is read there: it is never in the fact pack
+    more = [m.group(2) for m in re.finditer(r"`(F\d+)` \| (.*?)(?= · |$)", s.get("fact") or "") if m.group(1) not in pack]
+    return [pack[c].get("text") for c in dict.fromkeys(ids) if c in pack] + more or [s.get("fact")]
 
 
-def request(spec, per_slide, pack, cover=None):
+def code_line(s):
+    """the sentence code writes again at every render (gift_nifty.apply): never the model's to reword or drop"""
+    return next((x for x in s.get("copy") or [] if isinstance(x, str) and "GIFT Nifty" in x), None) \
+        if isinstance(s.get("marketMoves"), dict) else None
+
+
+def add_fact(s, fid, text):
+    """another confirmed fact on the slide's record, before `F90`: gift_nifty.apply writes everything from there on again"""
+    import editorial_coordinator
+    base, cut, rest = (s.get("fact") or "").partition(" · `F90`")
+    s["fact"] = f"{base} · `{fid}` | {editorial_coordinator.fact_with_values(text)}{cut}{rest}"
+
+
+def named_facts(s, found, pack):
+    """other confirmed facts whose figures the findings name and the slide does not have (test 18: the desk's own wording for slide 4
+    used the record date of F02, and the rewrite was refused for it) → {id: text}, the best match first, two at most"""
+    asked = repair.numbers(re.sub(r"\bslides? \[?[\d, and]+\]?", " ", " ".join(f["what"] for f in found), flags=re.I))
+    asked -= repair.numbers(printed(s)) | repair.numbers(fact_rows(s, pack)) | repair.numbers(s.get("fact") or "")
+    out, rest = {}, {k: r.get("text") or "" for k, r in pack.items() if r.get("status") == "OK"}
+    while asked and rest and len(out) < 2:
+        best = max(rest, key=lambda k: len(asked & repair.numbers(rest[k])))
+        hit = asked & repair.numbers(rest[best])
+        if not hit:
+            break
+        out[best] = rest.pop(best)
+        asked -= hit
+    return out
+
+
+def request(spec, per_slide, pack, cover=None, again=None):
+    """again: {slide: (its refused patch, why)} for the second try"""
     import slide_build
     rows = []
     for n, found in sorted(per_slide.items()):
@@ -509,12 +547,20 @@ def request(spec, per_slide, pack, cover=None):
             now = cover_lines(cover["option"])
             rows.append({"n": 1, "findings": what, "may_change": list(now), "slide": now, "facts": fact_rows(s, pack),
                          "line_max": {k: line_max(v) for k, v in now.items()}, "picture": cover["option"].get("alt") or ""})
+            if again:
+                rows[-1].update(your_answer=again[n][0], refused=again[n][1])
             continue
-        body = BODY.get(s.get("block"))
+        body, kept, shown = BODY.get(s.get("block")), code_line(s), printed(s)
+        if kept:
+            shown["copy"] = [x for x in shown.get("copy") or [] if x != kept]
         may = [k for k in ("heading", "dek") if s.get(k) and (k not in (s.get("lockedCopy") or {}) or k in opened(s, found))]
         rows.append({"n": n, "findings": what, "may_change": may + ([body] if s.get(body) else []),
                      "word_limit": slide_build.slide_word_limit(s), "words_now": slide_build.visible_words(s), "who": s.get("who"),
-                     "slide": printed(s), "facts": fact_rows(s, pack)})
+                     "slide": shown, "facts": fact_rows(s, pack) + list(named_facts(s, found, pack).values())})
+        if kept:
+            rows[-1]["stays_as_it_is"] = kept
+        if again:
+            rows[-1].update(your_answer=again[n][0], refused=again[n][1])
     return "Slides to fix:\n" + json.dumps(rows, ensure_ascii=False, indent=1) + "\n\nReturn the JSON object now."
 
 
@@ -532,58 +578,83 @@ def send(message):
 
 
 def copy_fixes(d, spec, per_slide, cover=None):
-    """the round's one model call → ({slide: note}, {slide: why its answer was refused})"""
+    """the round's model call, and one more for the slides whose answer was refused → ({slide: note}, {slide: why it was refused})"""
     import slide_build
     pack = slide_build.facts(Path(d).name)
-    message = request(spec, per_slide, pack, cover)
-    (answer, usage), key, reused = paid_calls.ask(d, "repair-round", "deepseek", [SYSTEM, message], lambda: send(message))
-    done, refused = {}, {}
-    for n, found in sorted(per_slide.items()):
-        s = spec["slides"][n - 1]
-        got = answer.get(str(n))
-        patch = got.get("set") if isinstance(got, dict) else None
-        if n == 1:
-            now = cover_lines(cover["option"])
-            patch = {k: v for k, v in patch.items() if v != now.get(k)} if isinstance(patch, dict) else None
-            clean, why = cover_patch(s, cover["option"], patch, [x for x in fact_rows(s, pack) + [s.get("fact")] if x])
+    done, again = {}, {}
+    for name in ("repair-round", "repair-round-again"):
+        todo = {n: f for n, f in per_slide.items() if n not in done}
+        message = request(spec, todo, pack, cover, again)
+        try:
+            (answer, usage), key, reused = paid_calls.ask(d, name, "deepseek", [SYSTEM, message], lambda: send(message))
+        except Exception:  # noqa: BLE001 — a second try that never came leaves the first one's result
+            if not again:
+                raise
+            break
+        again, fixed = {}, {}
+        for n, found in sorted(todo.items()):
+            got = answer.get(str(n))
+            patch = got.get("set") if isinstance(got, dict) else None
+            note, why = one_answer(spec, n, found, patch, pack, cover)
             if why:
-                refused[1] = why
-                continue
-            for k, v in clean.items():
-                cover["option"][k]["lines"] = v
-            done[1] = "cover " + "; ".join(f"{k}: “{said(now[k])}” → “{said(v)}”" for k, v in clean.items())
-            continue
-        if isinstance(patch, dict):
-            body = BODY.get(s.get("block"))
-            patch = {k: v for k, v in patch.items() if v != s.get(k)}
-            if set(patch) - {"heading", "dek", body}:
-                refused[n] = "changed a field that is not printed"
-                continue
-            if body in patch and (not isinstance(patch[body], list) or len(patch[body]) != len(s.get(body) or [])):
-                refused[n] = "changed the number of entries"
-                continue
-        drop = {x for f in found for x in f["drop"]}
-        sources = [pack[c].get("text") or "" for c in slide_build.cites(s) if c in pack] + [s.get("fact") or ""]
-        clean, why = repair.check_patch(s, patch, sources, opened(s, found), drop)
-        if not why:
-            before, old = complaints(spec, n, pack), json.loads(json.dumps(s))
-            repair.apply(s, clean)
-            lost = repair.numbers(printed(old)) - repair.numbers(printed(s)) - drop
-            worse = complaints(spec, n, pack) - before
-            kept = [f for f in found if f["drop"] and set(f["drop"]) & repair.numbers(printed(s))]
-            why = f"lost figure(s) {sorted(lost)[:3]}" if lost else "adds: " + sorted(worse)[0] if worse else \
-                "the figure is still there" if kept else ""
-            if why:
-                spec["slides"][n - 1] = old
+                again[n] = (patch, why)
+            else:
+                fixed[n] = note
+        done.update(fixed)
+        paid_calls.settle(d, [key], bool(fixed))
+        slide_build.log_row(Path(d).name, name, 0 if reused else 1,
+                            {} if reused else {"input": int(usage.get("input_tokens") or 0), "output": int(usage.get("output_tokens") or 0)},
+                            "left" if again else "ok",
+                            "; ".join(f"slide {n}: {w}" for n, w in {**fixed, **{n: w for n, (_, w) in again.items()}}.items()))
+        if not again:
+            break
+    return done, {n: why for n, (_, why) in again.items()}
+
+
+def one_answer(spec, n, found, patch, pack, cover):
+    """one slide's answer, checked and put on the slide → (what changed, why it was refused)"""
+    import slide_build
+    s = spec["slides"][n - 1]
+    if n == 1:
+        now = cover_lines(cover["option"])
+        patch = {k: v for k, v in patch.items() if v != now.get(k)} if isinstance(patch, dict) else None
+        clean, why = cover_patch(s, cover["option"], patch, [x for x in fact_rows(s, pack) + [s.get("fact")] if x])
         if why:
-            refused[n] = why
-        else:
-            done[n] = f"{', '.join(clean)} rewritten"
-    paid_calls.settle(d, [key], bool(done))
-    slide_build.log_row(Path(d).name, "repair-round", 0 if reused else 1,
-                        {} if reused else {"input": int(usage.get("input_tokens") or 0), "output": int(usage.get("output_tokens") or 0)},
-                        "left" if refused else "ok", "; ".join(f"slide {n}: {w}" for n, w in {**done, **refused}.items()))
-    return done, refused
+            return "", why
+        for k, v in clean.items():
+            cover["option"][k]["lines"] = v
+        return "cover " + "; ".join(f"{k}: “{said(now[k])}” → “{said(v)}”" for k, v in clean.items()), ""
+    if isinstance(patch, dict):
+        body, kept = BODY.get(s.get("block")), code_line(s)
+        if kept and isinstance(patch.get("copy"), list):
+            patch = {**patch, "copy": [x for x in patch["copy"] if "GIFT Nifty" not in str(x)] + [kept]}
+        patch = {k: v for k, v in patch.items() if v != s.get(k)}
+        if set(patch) - {"heading", "dek", body}:
+            return "", "changed a field that is not printed"
+        if body in patch:
+            old, new = len(s.get(body) or []), len(patch[body]) if isinstance(patch[body], list) else 0
+            if new != old and not (body == "copy" and 0 < new < old):
+                return "", f"{body} must be a list of {old} entries"
+    drop = {x for f in found for x in f["drop"]}
+    more = named_facts(s, found, pack)
+    sources = [pack[c].get("text") or "" for c in slide_build.cites(s) if c in pack] + [s.get("fact") or ""]
+    clean, why = repair.check_patch(s, patch, sources + list(more.values()), opened(s, found), drop, shorter=True)
+    if why:
+        return "", why
+    before, old = complaints(spec, n, pack), json.loads(json.dumps(s))
+    new = repair.numbers(clean) - repair.numbers(printed(s)) - repair.numbers(sources)
+    repair.apply(s, clean)
+    for fid, text in more.items():             # the figure's own fact goes on the slide's record, as gift_nifty.py does with F90
+        if new & repair.numbers(text):
+            add_fact(s, fid, text)
+    lost = repair.numbers(printed(old)) - repair.numbers(printed(s)) - drop
+    worse = [x for k, x in sorted(complaints(spec, n, pack).items()) if k not in before]
+    kept = [f for f in found if f["drop"] and set(f["drop"]) & repair.numbers(printed(s))]
+    why = f"lost figure(s) {sorted(lost)[:3]}" if lost else "adds: " + "; ".join(worse)[:400] if worse else "the figure is still there" if kept else ""
+    if why:
+        spec["slides"][n - 1] = old
+        return "", why + (f" — the group is “{s.get('who')}”, in these words" if "affected group" in why else "")
+    return f"{', '.join(clean)} rewritten", ""
 
 
 # ---- the pieces that touch the build (replaced in the tests)

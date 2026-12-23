@@ -233,7 +233,11 @@ def section(s, n, N, color, d):
     if comp == "numeral" and not s.get("numeral"):
         comp = "top"
     pic = picture(s, d)
-    img = f'<img class="cz-pic" src="{html.escape(pic)}" alt="">' if pic else ""
+    if s.get("seedreamAssets") and not pic:             # a slide never prints a blank where its picture belongs (test 18, slide 4)
+        sys.exit(f"slide {n}: its picture can't be used: {s['seedreamAssets'][0]} is missing or no .png, .jpg or .webp file")
+    # a leader's portrait in a wide box is shown whole: cut to the box's width it lost the eyes (test 18's slide 4, 2026-12-23)
+    face = " face" if pic and Path(pic).name.startswith("leader-") else ""
+    img = f'<img class="cz-pic{face}" src="{html.escape(pic)}" alt="">' if pic else ""
     # slide 3's follow sentence: `follow3`, or the planner's `follow` line (editorial_coordinator.merge writes `follow`; 2026-12-22
     # test 5 rendered no footer on slide 3 → "Follow visible" / "Follow accent" failed)
     follow = (s.get("follow3") or (s.get("follow") if isinstance(s.get("follow"), str) else None)) if n == 3 else None
@@ -272,6 +276,8 @@ CSS = """
   .cz-col{position:absolute;left:0;right:0;top:%(band)dpx;display:flex;flex-direction:column;overflow:hidden}
   .cz-picbox{flex:1 1 auto;min-height:240px;position:relative;overflow:hidden}
   .cz-picbox img,.cz-pic{position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover}
+  .cz-picbox img.face{object-fit:contain}
+  .cz-row .cz-picbox img.face,.cz-picbox.full img.face{object-fit:cover;object-position:50%% 20%%}
   .cz-picbox.small{flex:0 0 300px}
   .cz-picbox.full{position:absolute;inset:0}
   .cz-text{flex:0 0 auto;padding:0 72px;position:relative;z-index:1}
@@ -280,7 +286,7 @@ CSS = """
   .cz-text.statement{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
   .cz-text.statement .g-title{font-size:96px}
   .cz-text.center{text-align:center}
-  .cz-text.center .g-dek{margin-left:auto;margin-right:auto}
+  .cz-text.center .g-dek,.cz-text.center .g-para{margin-left:auto;margin-right:auto}
   .cz-logo{display:flex;justify-content:center;margin-top:40px}
   .cz-row{flex:1 1 auto;display:flex;min-height:0}
   .cz-row.left{flex-direction:row-reverse}
