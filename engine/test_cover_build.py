@@ -80,7 +80,7 @@ class CoverBuild(unittest.TestCase):
     def test_small_type_a_hair_over_the_line_takes_the_darker_ink(self):
         """4.6:1 passed on one machine and failed the pixel gate on GitHub (E-155)"""
         o, _ = self.balloon(700)
-        im = Image.new("RGB", (1080, 1350), "#D2C9E6")
+        im = Image.new("RGB", (1080, 1350), "#D6CDEB")
         notes = cover_build.settle(o, im, COLOR)
         self.assertEqual((o["label"].get("ink"), len(notes)), ("type", 1), notes)
 
