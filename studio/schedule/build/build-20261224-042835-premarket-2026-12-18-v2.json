@@ -3,10 +3,13 @@
   "kind": "premarket",
   "note": "",
   "added": "2026-12-24T04:28:35+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
   "controller_redo": "slides",
   "controller_keep": "creative",
-  "why": "TEST BUILD 21, fifth try (Archit 2026-12-23, not for publishing): the same fresh pre-market post from 18 Dec's frozen shortlist, slide words checked again (facts, plan and the cover call kept) on today's main: times compared without leading zeros (PR 526), a paragraph past three lines shortened by code (PR 529); then the trial render, pictures, clip, review and certify; the studio takes the cover pick; GIFT Nifty is 18 Dec's recorded reading."
+  "why": "TEST BUILD 21, fifth try (Archit 2026-12-23, not for publishing): the same fresh pre-market post from 18 Dec's frozen shortlist, slide words checked again (facts, plan and the cover call kept) on today's main: times compared without leading zeros (PR 526), a paragraph past three lines shortened by code (PR 529); then the trial render, pictures, clip, review and certify; the studio takes the cover pick; GIFT Nifty is 18 Dec's recorded reading.",
+  "started": "2026-12-24T04:31:30+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
