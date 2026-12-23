@@ -153,9 +153,14 @@ def has_anchor(headline, names, companies=()):
     return False
 
 
+# names that often stand first in a headline, where a capital says nothing: "Brent" was read as no name at all when no line of the post
+# used it mid-sentence (premarket-2026-12-23, E-164)
+MARKET_NAMES = {"Brent", "Nifty", "Sensex", "Nasdaq", "Nikkei", "Sebi", "Rupee", "Dow", "Fed", "Opec", "OPEC"}
+
+
 def headline_issues(headlines, all_lines, companies=()):
     """headlines: [(slide no., text)]. A headline with no figure and no name is a metaphor or a mood, not news."""
-    names = proper_nouns(all_lines) | {w for c in companies for w in c.split() if w[:1].isupper()}
+    names = MARKET_NAMES | proper_nouns(all_lines) | {w for c in companies for w in c.split() if w[:1].isupper()}
     return [f"slide {n}: the headline names nothing a reader can check — say who did what, with the name or the number "
             f"(‘{h[:60]}’)" for n, h in headlines if str(h).strip() and not has_anchor(h, names, companies)]
 

@@ -541,6 +541,9 @@ def main():
                     print("done as needs-repair: only the fresh reader's findings are open (" + reader_accept.RULE + ")")
             if why and not a.force and taken is None:
                 sys.exit("not done: " + "; ".join(why) + " — or, when the loop limits are spent, `done --force --note \"why\"`")
+            import still_cover                     # both cover clips refused (decision card 2026-12-23): done, never "ready"
+            still = still_cover.issue(cd)
+            why += [still] if still else []
         if cd.is_dir() and (cd / "carousel.json").exists():   # Phase 7E (2026-12-19): a figure no cited fact holds blocks, --force or not
             import preflight
             try:
