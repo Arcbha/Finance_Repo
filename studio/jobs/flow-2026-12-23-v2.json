@@ -18,13 +18,17 @@
   {
    "stage": "desk",
    "at": "2026-12-23T12:50:13Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-23T12:53:05Z"
   }
  ],
  "command": "/flowviz 2026-12-23",
  "pipeline": "reel",
- "status": "open",
- "stage": "desk",
- "updated": "2026-12-23T12:50:13Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-23T12:53:05Z",
  "branch": "main",
  "where": "github",
  "agent": "desk-editor",
