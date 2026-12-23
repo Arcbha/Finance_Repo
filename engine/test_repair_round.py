@@ -968,7 +968,7 @@ def test_a_newspapers_phrase_is_refused_before_the_render(monkeypatch):
     assert [x for x in rr.writing(s("Now traders brace for rough weather."), 2) if x.startswith("voice")]
 
 
-# ---- run 12 of premarket-2026-12-23: slide 7 asked for more words than fit, slide 2 a model rewriting around code's sentence (E-175)
+# ---- run 12 of premarket-2026-12-23: slide 7 asked for more words than fit, slide 2 a model rewriting around code's sentence (E-179)
 
 OIL = {"type": "clip", "layout": "timeline-rail", "block": "bullets", "heading": "Brent above $91 lifts fuel costs", "who": "Indian retail investors",
        "dek": "For Indian retail investors, rising crude brings company costs into focus.", "cite": "F12",

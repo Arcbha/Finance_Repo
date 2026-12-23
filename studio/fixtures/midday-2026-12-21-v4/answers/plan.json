@@ -1,0 +1,214 @@
+{
+ "slides": [
+  {
+   "n": 1,
+   "component": "HOOK",
+   "cite": "F01",
+   "who": "IPO investors",
+   "heading": "$103 billion of locked IPO shares open by March",
+   "dek": "Early owners of 142 companies may soon sell. Will they?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a row of padlocks on a trading counter",
+    "kind": "literal",
+    "why": "the literal thing this slide is about"
+   }
+  },
+  {
+   "n": 2,
+   "component": "LOCK-IN",
+   "cite": "F01",
+   "who": "IPO investors",
+   "heading": "Lock-ins on $103 billion of shares end by 31 March",
+   "dek": "A lock-in bars early IPO investors from selling for some months. Who is biggest?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a heavy padlock on a share certificate",
+    "kind": "literal",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "number",
+   "pays": "the size of the wait",
+   "openLine": "Who is biggest?"
+  },
+  {
+   "n": 3,
+   "component": "BODY 1",
+   "cite": "F02",
+   "who": "NSE",
+   "heading": "About 90% of NSE comes unlocked on 24 March",
+   "dek": "That is about 222.04 crore shares of the stock exchange itself. Are its owners in profit?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "the National Stock Exchange building in Mumbai",
+    "kind": "place",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "photo",
+   "pays": "the largest unlock",
+   "openLine": "Are its owners in profit?"
+  },
+  {
+   "n": 4,
+   "component": "REHOOK 1",
+   "cite": "F03",
+   "who": "NSE",
+   "heading": "NSE trades 47% above its IPO price",
+   "dek": "It sold shares at ₹1,785, so early owners have a gain to take. What if there is none?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a brass bell on a trading desk",
+    "kind": "literal",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "chart",
+   "pays": "the reason to sell",
+   "openLine": "What if there is none?"
+  },
+  {
+   "n": 5,
+   "component": "BODY 2",
+   "cite": "F05",
+   "who": "SBI Funds Management",
+   "heading": "SBI Funds trades 7% below its ₹574 IPO price",
+   "dek": "SBI Funds Management buyers at that price would sell at a loss. Whose gain is largest?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "an office desk with a mutual fund passbook",
+    "kind": "literal",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "versus",
+   "pays": "the opposite case",
+   "openLine": "Whose gain is largest?"
+  },
+  {
+   "n": 6,
+   "component": "BODY 3",
+   "cite": "F06",
+   "who": "Aditya Infotech",
+   "heading": "Aditya Infotech is up 552% since its IPO",
+   "dek": "Its lock-in on 20% of the company ends on 4 February.",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a security camera on a wall",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "quote",
+   "pays": "the strongest temptation"
+  },
+  {
+   "n": 7,
+   "component": "CLOSING",
+   "cite": "F07",
+   "who": "IPO investors",
+   "heading": "Not all $103 billion will be sold, says Nuvama",
+   "dek": "Promoters and their group hold a sizable part. IPO investors should watch who sells, not only the date.",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "an open padlock beside a calendar",
+    "kind": "literal",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "sentence",
+   "pays": "the answer to the cover"
+  },
+  {
+   "n": 8,
+   "component": "CTA",
+   "dek": "Follow The Rupee Magazine for the next unlock date before it arrives."
+  }
+ ],
+ "structure": {
+  "HOOK": "$103 billion of locked IPO shares open by March",
+  "LOCK-IN": {
+   "type": "contrast",
+   "text": "Lock-ins on $103 billion of shares end by 31 March"
+  },
+  "BODY 1": {
+   "slides": [
+    3
+   ],
+   "insight": "The exchange that lists the shares is the largest unlock"
+  },
+  "REHOOK 1": "NSE trades 47% above its IPO price",
+  "BODY 2": {
+   "slides": [
+    5,
+    6
+   ],
+   "insight": "The gain since the IPO decides who is tempted to sell"
+  },
+  "CLOSING": "Not all $103 billion will be sold, says Nuvama",
+  "CTA": "Which lock-in date sits in your own portfolio"
+ },
+ "picks": [
+  {
+   "key": "F01",
+   "why": "explains the unlock"
+  },
+  {
+   "key": "F02",
+   "why": "explains the unlock"
+  },
+  {
+   "key": "F03",
+   "why": "explains the unlock"
+  },
+  {
+   "key": "F05",
+   "why": "explains the unlock"
+  },
+  {
+   "key": "F06",
+   "why": "explains the unlock"
+  },
+  {
+   "key": "F07",
+   "why": "explains the unlock"
+  }
+ ],
+ "caption": "A lock-in ending is a date on a calendar, not an order to sell.",
+ "follow": {
+  "slide3": "Follow The Rupee Magazine for the dates early owners wait for",
+  "last": "Which lock-in date sits in your own portfolio"
+ },
+ "deep": {
+  "lens": "macro",
+  "shape": "panorama",
+  "shapeWhy": "one calendar seen across several companies",
+  "companies": [
+   "NSE",
+   "SBI Funds Management",
+   "Aditya Infotech"
+  ],
+  "effect": {
+   "slide": 4,
+   "text": "NSE trades 47% above its IPO price"
+  },
+  "insight": {
+   "line": "The gain since the IPO decides who is tempted to sell",
+   "slide": 3
+  },
+  "dinnerNumber": {
+   "text": "About 90% of NSE",
+   "slide": 3
+  },
+  "rupeeMaths": {
+   "text": "SBI Funds trades 7% below its ₹574 IPO price",
+   "slide": 5
+  },
+  "screenshot": {
+   "slide": 5,
+   "why": "price against IPO price"
+  }
+ }
+}

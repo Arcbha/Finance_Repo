@@ -23,7 +23,10 @@ NOT_NAME = {"The", "A", "An", "For", "In", "On", "At", "Its", "It", "This", "Tha
             "Down", "After", "Before", "Over", "Under", "From", "To", "Of", "By", "With", "Today", "Yesterday", "Tomorrow",
             "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "Jan", "Feb", "Mar", "Apr", "May",
             "Jun", "Jul", "Aug", "Sep", "Sept", "Oct", "Nov", "Dec", "January", "February", "March", "April", "June", "July",
-            "August", "September", "October", "November", "December", "IST", "Rs", "Cr", "Q1", "Q2", "Q3", "Q4"}
+            "August", "September", "October", "November", "December", "IST", "Rs", "Cr", "Q1", "Q2", "Q3", "Q4", "IPO", "IPOs",
+            "DRHP", "RHP", "OFS", "According", "While", "Based", "Together", "Between", "Having", "Unlike", "Among", "Around", "Not", "Another", "Several", "Other", "Most",
+            "All", "Both", "But", "And", "However", "Meanwhile", "Also", "Here", "There", "They", "He", "She", "As", "Since", "Despite", "Although",
+            "Though", "About", "Nearly", "Almost", "Some", "Many", "More", "Is", "Are", "Can", "Will"}
 NAME = re.compile(r"\b[A-Z][\w&'’.-]*[A-Za-z0-9]|\b[A-Z]{2,}\b")
 UNIT = {"crore": "cr", "points": "pts", "billion": "bn", "million": "mn", "trillion": "tn"}
 
@@ -39,7 +42,8 @@ def clauses(text):
 # facts to it ("Patanjali Foods shares fell …. The stock declined as much as 5.34%", edition cases, 2026-12-23)
 SAME = re.compile(r"^\W*(?:it|its|they|their|the\s+(?:\S+\s+){0,3}?(?:stock|scrip|counter|shares?|company|firm|group|bank|lender|business|"
                   r"platform|buyback|offer|issue|deal|acquisition|order|board))\b", re.I)
-VENUE = re.compile(r"\b(?:on|at) (?:the )?(?:NSE|BSE)\b")           # where a share traded, not whose figure it is
+# words with a capital that own no figure: where a share traded, a currency, where a company sits ("the Dublin-based company", E-175)
+VENUE = re.compile(r"\b(?:on|at) (?:the )?(?:NSE|BSE)\b(?!['’]s)|\bUS dollars?\b|\b[A-Z][a-z]+-(?:based|headquartered)\b")
 
 
 VENUES = {"bse", "nse", "exchange"}
@@ -52,12 +56,18 @@ def named_clauses(text, carry=False):
     topic = canon(names(text.split("\n", 1)[0])) if carry and text.startswith("# ") else set()
     out, before = [], set()
     for sent in SENTENCE.split(text):
-        last = said = (before - VENUES or topic) if carry and SAME.match(sent) else set()
+        # a sentence that names nobody ("On February 19, the lock-in for 48.79 crore shares expires") goes on about the last one named
+        nobody = carry and not names(VENUE.sub("", sent))
+        last = said = (before - VENUES or topic) if carry and (nobody or SAME.match(sent)) else set()
+        first = set()
         for c in clauses(sent):
-            n = canon(names(VENUE.sub("", c)), c) | said or last
+            own = canon(names(VENUE.sub("", c)), c)
+            first = first or own
+            # "Aditya Infotech, the company behind CP Plus, stands out with a 552% gain": the aside does not take the figure over
+            n = own | said or (last | first if carry else last)
             last = n
             out.append((c, n))
-        before = last or before
+        before = (last | first if carry else last) or before
     return out
 
 
@@ -189,10 +199,46 @@ def compare(new_text, ref_texts, skip=None):
     return out
 
 
+def short_forms(source_text):
+    """{"National Stock Exchange": "NSE"}: a full name the source itself shortens in a bracket right after it"""
+    out = {}
+    for m in re.finditer(r"((?:[A-Z][\w&.-]*\s+(?:(?:of|and|for|the)\s+)*){2,8})\((?:the )?([A-Z]{2,7})\)", source_text):
+        words = m[1].split()
+        for i in range(len(words) - 1, -1, -1):
+            if "".join(w[0] for w in words[i:] if w[0].isupper()) == m[2]:
+                out[" ".join(words[i:])] = m[2]
+                break
+    return out
+
+
+OPENS = re.compile(r"(?:(?<=[.!?;] )|^)([A-Z][\w-]*)(?! [A-Z])\b", re.M)
+
+
+def lower_openers(fact_text, source_text):
+    """"Pre-listing lock-ins worth $103 billion": a sentence's first word is no owner when the source writes it in small letters"""
+    return OPENS.sub(lambda m: m[1].lower() if re.search(rf"(?<![\w-]){re.escape(m[1].lower())}(?![\w-])", source_text) else m[1], fact_text)
+
+
+TELLS = r"(?:analysis|report|note|study|estimates?|research|survey|data)"
+
+
+def tellers(source_text):
+    """who only reports the figures ("according to an analysis by Nuvama Alternative …"): "Nuvama says" names no owner"""
+    return {m[1] for m in re.finditer(rf"\b{TELLS} (?:by|from|of) (?:the )?([A-Z][\w&-]+)", source_text)} | \
+           {m[1] for m in re.finditer(rf"\b([A-Z][\w&-]+)['’]s {TELLS}\b", source_text)}
+
+
 def backs(fact_text, source_text, skip=None):
     """a source backs a fact when it prints every figure of the fact saying the same thing (sign, unit, currency, direction),
     and names whoever the fact's figure belongs to"""
-    figs = read(fact_text, skip)
+    fact_text, source_text = str(fact_text or ""), str(source_text or "")
+    for full, short in short_forms(source_text).items():
+        for name in (full, re.sub(r"\s+(?:Limited|Ltd\.?)$", "", full)):       # a post writes "Hindustan Aeronautics", without "Limited"
+            fact_text, source_text = fact_text.replace(name, short), source_text.replace(name, short)
+    for who in tellers(source_text):
+        fact_text = re.sub(rf"\b{re.escape(who)}(?: [A-Z&][\w&-]*)* (?:says|said|estimates|estimated|expects|notes|noted) (?:that )?", "", fact_text)
+    source_text = lower_openers(source_text, source_text)
+    figs = read(lower_openers(fact_text, source_text), skip)
     if not figs:
         return False
     refs = read(source_text, skip, carry=True)

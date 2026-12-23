@@ -571,7 +571,7 @@ def code_fixes(spec, found):
 
 def on_code_line(s, f):
     """a reader's finding on the sentence code writes. No model may reword it: asked to, one wrote "Nifty futures open higher" beside
-    a reading of -0.04% (run 12 of premarket-2026-12-23, E-175)"""
+    a reading of -0.04% (run 12 of premarket-2026-12-23, E-179)"""
     return bool(code_line(s)) and f["what"].startswith("reader: “GIFT Nifty")
 
 
@@ -626,7 +626,7 @@ def opened(s, found):
 def asked_lines(s, found):
     """the lines the desk wrote for a list → (the words the list then has at least, how many words that puts the slide over its limit).
     Over it, the dek has to give way: run 12 of premarket-2026-12-23 was asked for two longer bullets beside a locked dek, 41 words
-    where 38 fit, and no answer could pass (E-175)"""
+    where 38 fit, and no answer could pass (E-179)"""
     import slide_build
     body = BODY.get(s.get("block"))
     now = [x for x in s.get(body) or [] if isinstance(x, str)] if body in ("bullets", "items") else []
@@ -730,7 +730,7 @@ def request(spec, per_slide, pack, cover=None, again=None):
             rows[-1]["stays_as_it_is"] = kept
         if again:
             rows[-1].update(your_answer=again[n][0], refused=again[n][1])
-            if isinstance(again[n][0], dict):       # it counted 38 where 41 stood (E-175)
+            if isinstance(again[n][0], dict):       # it counted 38 where 41 stood (E-179)
                 rows[-1]["your_answer_words"] = {k: slide_build.words(v) for k, v in again[n][0].items() if isinstance(v, (str, list))}
     facts = [x for n in per_slide for x in event_words.facts_of(spec["slides"][n - 1], pack)]
     return (event_words.rules(spec.get("slug"), facts) if event_words.on(spec.get("slug")) else "") + "Slides to fix:\n" + json.dumps(rows, ensure_ascii=False, indent=1) + "\n\nReturn the JSON object now."
@@ -796,7 +796,7 @@ def copy_fixes(d, spec, per_slide, cover=None):
             if why and again_now and (name.endswith("short") or not TOO_LONG.search(why)) and n > 1 and isinstance(patch, dict) and len(patch) > 1:
                 note, why, rest = by_field(spec, n, found, patch, pack, why)
                 # a headline or dek a finding asked for is still the old one: run 12 of premarket-2026-12-23 kept slide 5's new body and
-                # called it repaired, with "must hold the shares by 29 December" still in the dek (E-175)
+                # called it repaired, with "must hold the shares by 29 December" still in the dek (E-179)
                 if note and set(rest) & repair.unlocked(spec["slides"][n - 1], [f["what"] for f in found]):
                     parts[n], patch, why = note, {k: patch[k] for k in rest}, "; ".join(rest.values())
             if why:
@@ -907,7 +907,7 @@ def one_answer(spec, n, found, patch, pack, cover):
             patch = {**patch, "copy": [patch["copy"].strip()]}
         if kept and isinstance(patch.get("copy"), list):
             patch = {**patch, "copy": without_gift(patch["copy"]) + [kept]}
-        # "Vedanta Aluminium shareholders: Tuesday is …", the desk's own words, is refused as a label: the same line as a sentence (E-175)
+        # "Vedanta Aluminium shareholders: Tuesday is …", the desk's own words, is refused as a label: the same line as a sentence (E-179)
         who = str(s.get("who") or "")
         if who and isinstance(patch.get("dek"), str) and patch["dek"].startswith(who + ": "):
             rest = patch["dek"][len(who) + 2:]

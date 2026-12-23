@@ -539,7 +539,8 @@ def figure_problems(k, slide, fact, key):
             lab = label_before(text, m.start())
             if lab and lab.rstrip("s") in low:
                 owned, elsewhere = bound(low, lab), bound_elsewhere(low, lab, bare)
-                if owned and bare not in owned and elsewhere:
+                # "trading 47% above their IPO price of ₹1,785" → "It sold shares at ₹1,785": a rate and a price never swap owners (E-175)
+                if owned and bare not in owned and elsewhere and any(("%" in o) == ("%" in bare) for o in owned):
                     out.append(f"slide {k}: \"{lab} {tok}\" — fact `{key}` gives {lab} {owned[0]} and {bare} to "
                                f"{elsewhere}; a figure keeps its owner")
             if kind == "prose" and re.search(r"(?i)" + APPROX + r"\s*(?:by\s+)?[+−-]?" + re.escape(bare) + r"(?!\d)", fact) \
@@ -700,7 +701,8 @@ def validate(plan, n, notes, slug="", skeleton=None):
         printed_lines = [(x["n"], [x[k] for k in ("heading", "dek") if isinstance(x.get(k), str) and x[k].strip()]) for x in slides if x["n"] < n]
         out += [f"slide {k}: {why}" for k, xs in printed_lines for x in xs for why in edition_clock.wording(slug, x)]
         out += referent_issues(printed_lines) + definition_issues(printed_lines, glossary_terms())
-        out += jargon_issues([(k, x) for k, xs in printed_lines for x in xs])
+        ending = [(n, str(x)) for x in (slides[-1].get("dek"), (plan.get("follow") or {}).get("last")) if x]      # the last slide prints them
+        out += jargon_issues([(k, x) for k, xs in printed_lines for x in xs] + ending)
     except ImportError:
         pass
     out += contradictions(plan, notes)
