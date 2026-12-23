@@ -1907,3 +1907,13 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - Symptom: test 21's fourth try (premarket-2026-12-18-v2) passed slide words, copy, the cover call and layout, then the free dry run stopped: "preflight (financial): slide 1: numbers outside fact ['6']". The cover's dek said "GIFT Nifty was up 0.29% at 6:33 am."; notes F90 says "06:33 IST". Nothing was bought.
 - Cause: the financial check compared figures as typed, so a leading zero made one time two numbers.
 - Rule: figures are compared without leading zeros (`edition.same_number`, used by `edition.copy_errors` and `editorial_coordinator.nums`). A wrong time still stops the render. Test in engine/test_edition.py.
+
+## E-190 · 2026-12-24 · "Lock-ins temporarily prevent shareholders …" was refused as unexplained, and one wording line stopped the plan
+
+- **Symptom:** the fourth paid midday test stopped at the plan after two Sol calls: slide 2, "'lock-in' unexplained", quoting the sentence that
+  explains it.
+- **Cause:** the check knew an explanation only by "is", "means", a colon or a bracket. And after the last call any left-over wording line stopped
+  the post, although the slide words were still to be written.
+- **Rule:** a sentence that says what the term does (bars, prevents, lets, measures …) explains it, anywhere on the same slide. After the planner's
+  last call an unexplained word on slides 2 to 7 is passed on: the words call is told and must explain it before any picture is bought.
+- **Check:** `engine/test_edition_case.py`; two paid plans are replayed in the case `midday-2026-12-21-v4`.
