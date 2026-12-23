@@ -5,7 +5,10 @@
   "item": "2026-12-23-premarket",
   "prefer": "main",
   "added": "2026-12-23T07:02:48+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "scheduler",
-  "kicked_at": "2026-12-23T07:02:55+05:30"
+  "kicked_at": "2026-12-23T07:02:55+05:30",
+  "started": "2026-12-23T07:07:45+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
