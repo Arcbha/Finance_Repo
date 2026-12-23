@@ -89,7 +89,26 @@ def facts(slug):
     if not p.exists() and (folder(slug) / "notes.md").exists():
         fact_pack.parse(slug)
     rows = json.loads(p.read_text()).get("facts", []) if p.exists() else []
-    return {r["id"]: r for r in rows if r.get("id")}
+    pack = {r["id"]: r for r in rows if r.get("id")}
+    return {**market_rows(slug, pack), **pack}
+
+
+MARKET_KEYS = ("F90", "F91")      # rows code writes into notes.md after the fact pack: GIFT Nifty (pre-market), the index close (post)
+
+
+def market_rows(slug, pack):
+    """notes.md's market-data rows the fact pack never held: the plan reads notes.md and cites them, and the slide check refused
+    "cite ['F90'] is not in the fact table" (test 21, premarket-2026-12-18-v2: GIFT Nifty given a slide of its own) (E-178)"""
+    import fact_pack
+    n = folder(slug) / "notes.md"
+    out = {}
+    if pack and n.is_file():
+        for line in n.read_text().splitlines():
+            cells = [c.strip().strip("`") for c in line.strip().strip("|").split("|")] if line.strip().startswith("|") else []
+            if len(cells) >= 6 and cells[0] in MARKET_KEYS and cells[0] not in pack:
+                out[cells[0]] = {"id": cells[0], "text": cells[1], "who": cells[2], "status": (cells[5].split() or ["OK"])[0],
+                                 "figures": sorted("".join(x) for x in fact_pack.norm_figs(cells[1])), "reason": "market data"}
+    return out
 
 
 def briefs(slug):
