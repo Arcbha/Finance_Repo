@@ -12,6 +12,8 @@ bought, pushed or published. A stage that fails is reported and worked round, so
                                                        words write is kept, everything an earlier planner left behind is dropped
       --review pass|fail     the stand-in review (default pass; fail = two findings, the build must stop at review)
       --review repair        the stand-in review names words, a cover line and the clip; the repair round answers them, then it passes
+      --review reader        the stand-in review finds only reader confusions (desk, freshness, clip pass): the post must finish as
+                             needs-repair (Archit 2026-12-23, engine/reader_accept.py), never as ready
       --fault leader         the creative answer never names the leader: no picture may be bought
       --fault photo          no photo of the leader is found: the art stage must stop before a slide picture is bought
       --fault image          Seedream refuses every slide picture: the art stage must not pass
@@ -186,7 +188,7 @@ def relabel(spec, color, plan, slug, leader, post):
     return {"color": color, "cover_spec": spec, "strategy": plan}
 
 
-def review_answer(slug, passing):
+def review_answer(slug, passing, reader_only=False):
     n = itertools.count(1)
     base = {"what": "Chip shares fell overnight and the fall reached Asian markets before India opened.",
             "why": "New limits on selling chips abroad made investors expect lower sales for chip makers.",
@@ -198,7 +200,10 @@ def review_answer(slug, passing):
                       "slide3": "Stand-in review: one object fills the picture beside the words, and every line reads at phone size.",
                       "rule": "Stand-in review: slide 2 names the company in full and prints its cited figure."},
              "motion": {"review": "pass: stand-in review, the named object moves through a full steady cycle and the words stay still"}}
-    if not passing:
+    if reader_only:                                   # the reader alone stumbles; the desk, freshness and clip pass
+        base["confusions"] = [{"slide": 4, "line": "stand-in line", "why": "stand-in finding: the reader does not know this term"}]
+        base["score"] = 3
+    elif not passing:
         base["confusions"] = [{"slide": 4, "line": "stand-in line", "why": "stand-in finding: the reader does not know this term"}]
         later["desk"].update(verdict="1 fix", fixes=[{"slide": 5, "change": "stand-in finding: say it in plainer words"}])
     return [json.dumps(base), json.dumps(later)], json.dumps({**base, **later})
@@ -399,7 +404,8 @@ def run(slug, new=False, review="pass", fault=None, until=None, keep=None):
         on_controller(sb, slug)
         sys.path.insert(0, str(sb / "engine"))
         answer = creative_answer(sb, slug, leader=fault != "leader", source=source)
-        studio = Studio(sb, slug, answer, review_answer(slug, review != "fail"), fail_images=fault == "image")
+        studio = Studio(sb, slug, answer, review_answer(slug, review != "fail", reader_only=review == "reader"),
+                        fail_images=fault == "image")
         import produce                                                   # the scratch copy's own stages
         if not Path(produce.__file__).is_relative_to(sb):
             raise SystemExit("the rehearsal loaded the wrong engine")
@@ -433,6 +439,11 @@ def run(slug, new=False, review="pass", fault=None, until=None, keep=None):
             asked = [c[0] for c in studio.calls[before:]]
             row = {"stage": st.name, "ok": r.returncode == 0, "rc": r.returncode, "seconds": round(time.time() - t0),
                    "asked": {a: asked.count(a) for a in dict.fromkeys(asked)}}
+            if r.returncode and st.name == "review" and review == "reader":
+                # produce.run does this after the review's repair round (reader_only): only the reader's findings left → go on
+                a = subprocess.run([sys.executable, "-c", READER, slug], cwd=sb, env=step_env, capture_output=True, text=True)
+                row.update(ok=a.returncode == 0, rc=a.returncode, needs_repair=a.stdout.strip().splitlines())
+                r = subprocess.CompletedProcess(cmd, a.returncode, a.stdout, a.stderr)
             if r.returncode:
                 row["stopped_by"] = said if st.name == "pick" else lines_of(sb, slug, st.name, r.stdout + r.stderr)
             report["stages"].append(row)
@@ -447,6 +458,12 @@ def run(slug, new=False, review="pass", fault=None, until=None, keep=None):
                         or (review == "fail" and st.name == "review"):
                     break                                                # the stop this rehearsal wants
                 work_round(sb, slug, st.name, answer)
+        if review == "reader":                        # done, but as needs-repair with the reader's lines: never "ready"
+            job = json.loads((sb / f"studio/jobs/{slug}.json").read_text()) if (sb / f"studio/jobs/{slug}.json").is_file() else {}
+            report["publish"] = job.get("publish")
+            if job.get("publish") != "needs-repair" or not job.get("issues"):
+                report["stages"].append({"stage": "needs-repair", "ok": False, "rc": 1, "seconds": 0, "asked": {},
+                                         "stopped_by": [f"the job ended as {job.get('status')}/{job.get('publish')}, not done/needs-repair"]})
         report["paid_pictures"] = studio.bought()
         report["ok"] = verdict(report)
         return report
@@ -460,6 +477,8 @@ def run(slug, new=False, review="pass", fault=None, until=None, keep=None):
             shutil.rmtree(sb.parent, ignore_errors=True)
 
 
+READER = ("import sys; sys.path.insert(0, 'engine'); import reader_accept as ra; got = ra.accept(sys.argv[1]); "
+          "r, b = ra.check(sys.argv[1]); print('\\n'.join(got or ['blocks: ' + x for x in b])); sys.exit(0 if got else 1)")
 RESUME = "import sys; sys.path.insert(0, 'engine'); import produce; sys.exit(0 if produce.ensure_job(sys.argv[1]) else 1)"
 
 
@@ -503,7 +522,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("slug")
     ap.add_argument("--fresh", action="store_true")
-    ap.add_argument("--review", choices=("pass", "fail", "repair"), default="pass")
+    ap.add_argument("--review", choices=("pass", "fail", "repair", "reader"), default="pass")
     ap.add_argument("--fault", choices=("leader", "photo", "image"))
     ap.add_argument("--until")
     ap.add_argument("--keep")
