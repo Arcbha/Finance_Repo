@@ -870,6 +870,15 @@ def test_a_take_too_small_to_see_asks_for_a_bigger_action(cover):
     assert json.loads((cover.p / "poster.json").read_text())["motion"]["action"].count(rr.WIDER) == 1
 
 
+
+def test_a_take_whose_motion_died_out_asks_for_motion_in_every_frame(cover):
+    """test 21, fifth try: light over a wafer moved in 61 % of the frames against 80 % (E-195)"""
+    rr.new_take(cover.p, "moves the whole loop · 61% of frames show visible motion · want ≥ 80% — the action dies out or is too small")
+    m = json.loads((cover.p / "poster.json").read_text())["motion"]
+    assert rr.STEADY in m["action"] and rr.WIDER in m["action"]
+    rr.new_take(cover.p, "the action dies out")
+    assert json.loads((cover.p / "poster.json").read_text())["motion"]["action"].count(rr.STEADY) == 1
+
 # ---- run 8 of premarket-2026-12-23: one heading without a name took back the repairs of five other slides (E-164)
 
 def test_a_heading_that_lost_its_name_is_refused_before_the_render_and_asked_again(post, monkeypatch):
@@ -1063,7 +1072,7 @@ def test_a_body_the_desk_asked_to_replace_and_nobody_did_is_not_repaired(post, m
     assert words(post)[1]["dek"] == only["2"]["set"]["dek"]
 
 
-# ---- the review's own finished words, printed by code (E-192)
+# ---- the review's own finished words, printed by code (E-195)
 
 @pytest.fixture
 def own(monkeypatch):

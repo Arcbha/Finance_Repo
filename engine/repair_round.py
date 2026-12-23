@@ -256,6 +256,8 @@ def new_take(pdir, refused):
     p["motion"] = {**m, "avoid": " ".join(refused.split())[:300]}
     if "too small" in refused and WIDER not in m["action"]:
         p["motion"]["action"] = f"{m['action'].strip().rstrip('.')}. {WIDER}"[:1500]
+    if "dies out" in refused and STEADY not in p["motion"]["action"]:
+        p["motion"]["action"] = f"{p['motion']['action'].strip().rstrip('.')}. {STEADY}"[:1500]
     paid_calls.write_json(pdir / "poster.json", p)
     (pdir / "loop.json").unlink(missing_ok=True)      # what is there afterwards is this take's own verdict, not the last one's
     return run_engine("poster.py", "loop", pdir.name)
@@ -266,6 +268,12 @@ def new_take(pdir, refused):
 WIDER = ("Make the motion big enough to see on a phone: the moving subject travels across a wide part of the frame, about a third "
          "of it, and everything attached to it moves with it: the arm, shoulder and body of a person holding or pulling it, cloth, "
          "hair, string, tail. It never rises into the empty area above it, where the words stand")
+
+
+# a take refused because the motion died out (test 21, fifth try, 2026-12-24: light sweeping a chip wafer moved in 61 % of the frames
+# against 80 %, the retry was told only to move wider): the next take is asked for motion in every frame (E-195)
+STEADY = ("Keep it moving in every frame, from the first to the last: one continuous action that never pauses, settles or freezes, "
+          "the end flowing back into the start")
 
 
 def new_picture(slug, n, refused):
@@ -996,7 +1004,7 @@ def finished_words(d, spec):
 def print_reviewer_words(d, spec, per_slide):
     """the review's finished words go on the slide by code, through every check a model's answer passes → ({slide: note}, slides all
     settled). Test 26 (midday-2026-12-21-v2) had them quoted in the request to DeepSeek, and got back "On 21 Dec 2026, stockholders can
-    first sell." and "as the slide notes": two new faults the second review stopped on (E-192)"""
+    first sell." and "as the slide notes": two new faults the second review stopped on (E-195)"""
     import slide_build
     pack, notes, whole = slide_build.facts(Path(d).name), {}, set()
     for n, patch in sorted(finished_words(d, spec).items()):
