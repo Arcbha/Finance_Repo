@@ -3,8 +3,11 @@
   "kind": "midday",
   "note": "",
   "added": "2026-12-23T23:24:21+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
-  "why": "TEST BUILD 22 (Archit 2026-12-23, not for publishing): the first midday post on the controller, the subject whose first build took 835 DeepSeek requests, from market data to done; the studio takes the cover pick; dates fixed at 21 Dec 12:30 IST; 15_clear_copy, 10_lean_roles, 11_inline_review and 13_lean_creative on as for 24 Dec."
+  "why": "TEST BUILD 22 (Archit 2026-12-23, not for publishing): the first midday post on the controller, the subject whose first build took 835 DeepSeek requests, from market data to done; the studio takes the cover pick; dates fixed at 21 Dec 12:30 IST; 15_clear_copy, 10_lean_roles, 11_inline_review and 13_lean_creative on as for 24 Dec.",
+  "started": "2026-12-23T23:35:48+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
