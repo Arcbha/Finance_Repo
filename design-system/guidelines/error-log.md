@@ -1507,3 +1507,10 @@ before and at 06:45, and a pre-market post left on the old path is an alert.
 **Rule.** `cover_build.make_room`: words that run onto the subject first move up, then the picture moves down (at most 8 %), with 40 px
 of calm ground kept under them. The white box is the last resort.
 **Check.** `test_cover_build.py::CoverBuild::test_words_on_the_subject_move_off_it_before_any_plate`.
+
+## E-144 · 2026-12-23 · A hung tool download held the whole build queue
+**Symptom.** Test 19 (run 51315377687) sat in "Tools (studio engine, browser, ffmpeg, Claude Code)" for over 20 minutes; the step takes one.
+The next build waited behind it.
+**Cause.** None of the step's downloads had a time limit, so only the job's 150 minutes could end it. Which download hung is not known.
+**Rule.** Every download in the set-up has a limit and one retry, the step ends at 20 minutes, and a retry is printed as a warning.
+**Check.** `engine/test_setup_limits.py`.
