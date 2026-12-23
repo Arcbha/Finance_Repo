@@ -461,9 +461,10 @@ class RoleServer(socketserver.UnixStreamServer):
         ran as a words role with every tool (Write, Bash, web)."""
         import call_limits
         from step_result import usage_rows
-        own = ROOT / "studio/carousels" / self.slug
+        base = "studio/flowviz" if self.slug.startswith("flow-") else "studio/carousels"    # the flow reel's desk look, flow_build.py
+        own = ROOT / base / self.slug
         if not own.is_dir():
-            return {"error": f"No carousel folder for {self.slug}."}
+            return {"error": f"No post folder for {self.slug}."}
         if brief.lstrip().startswith('{"messages"'):
             return self.run_inline_review(own, brief)
         text = brief.replace("studio/carousels/", f"{ROOT}/studio/carousels/")
@@ -494,7 +495,7 @@ class RoleServer(socketserver.UnixStreamServer):
                 for im in m.get("images") or []:
                     p = (ROOT / im["path"]).resolve()
                     if not p.is_relative_to(own.resolve()) or not p.is_file():
-                        return {"error": f"Review pictures must be this post's own files in studio/carousels/{self.slug}/."}
+                        return {"error": f"Review pictures must be this post's own files in {own.relative_to(ROOT)}/."}
                     im["path"] = str(p)
         except (ValueError, TypeError, KeyError, AttributeError):
             return {"error": "Pass an inline review: JSON with one or two messages, each with text and images."}
