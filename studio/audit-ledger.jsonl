@@ -1145,3 +1145,5 @@
 {"at": "2026-12-23T23:11:39Z", "kind": "loop", "slug": "premarket-2026-12-18-v2-cover", "run": 2, "verdict": "FAIL", "spec": "12a9d8fbbf7e", "fails": [{"gate": "Loop moves throughout", "got": "alive 0.551", "want": ""}]}
 {"at": "2026-12-23T23:12:39Z", "kind": "carousel", "slug": "premarket-2026-12-18-v2", "run": 2, "verdict": "FAIL", "spec": "2963e9fd09d3", "fails": []}
 {"at": "2026-12-23T23:14:52Z", "kind": "carousel", "slug": "premarket-2026-12-18-v2", "run": 3, "verdict": "FAIL", "spec": "4031ab49ccf4", "fails": []}
+{"at": "2026-12-23T23:24:27Z", "kind": "carousel", "slug": "midday-2026-12-21-v2", "run": 4, "verdict": "FAIL", "spec": "0d90717cf2a2", "fails": [{"gate": "Script rulebook", "got": "rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “National Stock Exchange of India unlock covers around 1.89 c”", "want": "studio/SCRIPT-RULEBOOK.md structure"}]}
+{"at": "2026-12-23T23:25:23Z", "kind": "carousel", "slug": "midday-2026-12-21-v2", "run": 5, "verdict": "FAIL", "spec": "7a8271c3764a", "fails": []}

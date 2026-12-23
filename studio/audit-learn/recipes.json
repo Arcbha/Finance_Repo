@@ -437,44 +437,6 @@
   {
    "post": "premarket-2026-12-18",
    "kind": "carousel",
-   "at": "2026-12-18T03:58:05Z",
-   "changed": 6,
-   "changes": [
-    {
-     "path": "slides[1].fact",
-     "from": "GIFT Nifty 25,781, +0.29% vs previous close 25,706.5 on 18 Dec; Nasdaq 24,353.43",
-     "to": "GIFT Nifty 25,781, 0.29% higher vs previous close 25,706.5 on 18 Dec; Nasdaq 24,"
-    },
-    {
-     "path": "slides[2].fact",
-     "from": "Nvidia rose at least 8.5% on Thu 17 Dec (ET 8.5%; Mint about 11%); chip stocks e",
-     "to": "Nvidia 11% higher on 17 Dec; Philadelphia semis 7% higher on 17 Dec (chip index)"
-    },
-    {
-     "path": "slides[2].rows[0].value",
-     "from": "+11%",
-     "to": "11%"
-    },
-    {
-     "path": "slides[2].rows[1].value",
-     "from": "+7%",
-     "to": "7%"
-    },
-    {
-     "path": "slides[6].dek",
-     "from": "India's file: EU trade deal signed on 16 Dec, rupee near 92.3.",
-     "to": "What India is chasing: the EU trade deal signed on 16 Dec, rupee near 92.3."
-    },
-    {
-     "path": "slides[6].who",
-     "from": "retail investors",
-     "to": "India"
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-18",
-   "kind": "carousel",
    "at": "2026-12-18T04:12:13Z",
    "changed": 0,
    "changes": [
@@ -649,6 +611,64 @@
      "path": "slides[5].medium",
      "from": "document",
      "to": "editor-art"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-21-v2",
+   "kind": "carousel",
+   "at": "2026-12-23T23:25:23Z",
+   "changed": 10,
+   "changes": [
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": "#10283A",
+     "to": "#3F5666"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "It listed recently, and this first unlock is small, under 1% of outstanding equi",
+     "to": "National Stock Exchange of India's first unlock is small, under 1% of outstandin"
+    },
+    {
+     "path": "slides[4].dek",
+     "from": "For retail investors, these two recently listed companies bring the largest unlo",
+     "to": "For retail investors, an unlock allows selling but does not force it."
+    },
+    {
+     "path": "slides[4].lockedCopy.dek",
+     "from": "For retail investors, these two recently listed companies bring the largest unlo",
+     "to": "For retail investors, an unlock allows selling but does not force it."
+    },
+    {
+     "path": "slides[5].dek",
+     "from": "The stock is up from its IPO price. For early investors, restrictions lift on 4 ",
+     "to": "For early investors, restrictions lift on 4 Feb 2027, opening a chance to realis"
+    },
+    {
+     "path": "slides[5].lockedCopy.dek",
+     "from": "The stock is up from its IPO price. For early investors, restrictions lift on 4 ",
+     "to": "For early investors, restrictions lift on 4 Feb 2027, opening a chance to realis"
+    },
+    {
+     "path": "slides[6].copy[0]",
+     "from": "That is 142.78 crore shares, worth about ₹75,957 crore.",
+     "to": "Sales depend on holders deciding to sell and on buyer demand."
+    },
+    {
+     "path": "slides[6].dek",
+     "from": "For stockholders, 70% of equity becomes saleable. On 17 Dec, shares were 7% belo",
+     "to": "For stockholders, 70% of equity becomes saleable. Shares were below their IPO pr"
+    },
+    {
+     "path": "slides[6].lockedCopy.dek",
+     "from": "For stockholders, 70% of equity becomes saleable. On 17 Dec, shares were 7% belo",
+     "to": "For stockholders, 70% of equity becomes saleable. Shares were below their IPO pr"
+    },
+    {
+     "path": "slides[7].chromeColors.swipe",
+     "from": "#10283A",
+     "to": "#3F5666"
     }
    ]
   }

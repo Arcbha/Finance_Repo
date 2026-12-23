@@ -2,25 +2,32 @@
   "step": "review",
   "status": "failed",
   "problems": [
-    "  slide 7 · repeat: An unlock allows selling but does not force it told on slides [5, 7]: Slide 7's 'Sales depend on holders deciding to sell' makes the same point as slide 5, adding only buyer demand.",
-    "  slide 7 · desk: Change the dek to 'For stockholders, 70% of equity becomes saleable. On 17 Dec, shares were 7% below IPO price.'",
-    "  slide 8 · repeat: Follow The Rupee Magazine for unlock dates told on slides [3, 8]: The same follow request appears in the middle of the story and again at the end."
+    "engine: the repair was taken back, it opened: ✗ Script rulebook",
+    "copy: slide 3: reader: “National Stock Exchange of India unlock covers around 1.89 crore shares” — The jump from 142 companies to the stock exchange itself is not set up. No slide says NSE is one of the recently listed companies, so I had to infer it.",
+    "copy: slide 5: reader: “NSE and SBI Funds Management unlock about ₹6.6 lakh crore” — SBI Funds Management appears here with no introduction, and its unlock date only comes two slides later. It is also unclear when this combined ₹6.6 lakh crore unlocks.",
+    "copy: slide 5: reader: “Actual sales could be far smaller, as the slide notes.” — I could not tell what 'the slide' refers to or who is noting this. It reads like a leftover drafting note.",
+    "copy: slide 6: reader: “Aditya Infotech, the CP Plus maker, is up 552%” — The slide does not say what the 552% is measured from, such as the IPO price, or over what period.",
+    "copy: slide 7: reader: “Shares were below their IPO price.” — No date or price is given, so I could not tell when they were below it or by how much.",
+    "copy: slide 7: An unlock allows selling but does not force it is told twice (slides [5, 7]): remove it here and say something new from the slide's facts",
+    "copy: slide 5: desk: Remove the drafting leftover 'as the slide notes', introduce the two companies as recently listed, and state plainly that holders may choose whether to sell.",
+    "copy: slide 7: desk: Date and size the fall below the IPO price, and replace the repeated point about selling with the size of the unlock.",
+    "copy: slide 6: desk: Say that the 552% gain is measured from the IPO price, and drop the nudge about realising gains."
   ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 53.3,
+      "seconds": 50.2,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/audit.txt": "299f0671148f97fa75577f3726deff7508bea0a686531f43acdebc01516f3721"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/audit.txt": "39550077633698e4c5f7516d391c9382568b3c578c07b120c8a2144ccad3b347"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/desk.md": "531664714fffc7dc4a427f4b75299ec7ca87f7dc574d2ddbbb2272000ae4e3d4",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/cold-read.json": "c1339cdfa80295a5a282d74d427869883800fe14229ca6a823c4553c13a9ab74"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/desk.md": "e655516f83f3ea03636c5bd60644391276d7f49c5e0e8d9154cb1e2bbb7046bd",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/cold-read.json": "f34101c6362fef54114fb9d0db04988f02b40d543ffaed449e09e8d798728a26"
   },
-  "at": "2026-12-23T22:52:09+00:00",
-  "req": "build-20261224-035822-midday-2026-12-21-v2",
-  "attempt": "51454354859.1"
+  "at": "2026-12-23T23:23:27+00:00",
+  "req": "build-20261224-044801-midday-2026-12-21-v2",
+  "attempt": "51462030119.1"
 }

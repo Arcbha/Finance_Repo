@@ -1,5 +1,5 @@
-FAIL — 2 gate(s) · 0 refused, 2 pending review
-carousel midday-2026-12-21-v2 · 8 slides · colour aqua-lock-tangerine-gate · 2026-12-23 22:51 UTC
+FAIL — 1 gate(s) · 0 refused, 1 pending review
+carousel midday-2026-12-21-v2 · 8 slides · colour aqua-lock-tangerine-gate · 2026-12-23 23:25 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the midday format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
@@ -24,7 +24,7 @@ carousel midday-2026-12-21-v2 · 8 slides · colour aqua-lock-tangerine-gate · 
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
 ✓ Cover moves · peak 7% · mean 3.6% of the frame moves · want slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
 ✓ Cover motion honest · seedance · action: The wide sheet of turquoise water pours steadily over the top edge of the tangerine gate and down its face in a smooth, continuous, repeating flow. · window 0.404 · slide 0.0 · want `poster.py loop` passed with a named physical action (poster.json motion.action), no cut-out window and no band of the picture sliding as one piece — Seedance first, code only for separate cut-outs (E-090, SHAPES §5)
-◌ Cover motion reviewed · no motion.review · pending end stage — do it once every ✗ gate passes, not before · want the reviewer looked at loop-strip.jpg at phone size and wrote poster.json motion.review "pass: <what moves>" — the named action reads, no hole, no half-object left behind, no moving ground (E-090)
+✓ Cover motion reviewed · pass: Thin streams of water appear, run down the face of the orange gate and fade, with water spilling at its foot, while the gate, boat, figures and text stay still, though it reads as trickles more than the planned wide sheet. · want the reviewer looked at loop-strip.jpg at phone size and wrote poster.json motion.review "pass: <what moves>" — the named action reads, no hole, no half-object left behind, no moving ground (E-090)
 ✓ Cover loops seamlessly · seam 0.19× · alive 0.946 · type over motion 0.068 · slide 1 7.4 s · want slide 1 = the cover's seamless loop unit (`poster.py loop` with the seam fix) played back to back to ≈ 8 s with no frozen hold; seam ≤ 2.5× a frame step, motion in ≥ 80 % of frames, ≤ 15 % of the motion under the words and their boxes (E-091)
 ◦ Depth (not flat) · slide 2 flat 68% · cinema 2.07; slide 8 flat 65% · cinema 1.02 · taste signal — fix it or say in notes.md why the post is better without it · every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Reader clarity · copy and market comparisons checked · want state the event, keep each figure in one place and label the comparison base

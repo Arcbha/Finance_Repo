@@ -69,6 +69,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on premarket-2026-12-22 by changing: `slides[0].chromeColors.brand` → #10242B; `slides[0].chromeColors.swipe` → #10242B; `slides[0].chromeColors.swipeBg` → #BDEBF2; `slides[0].chromeColors.wm` → #10242B
 - **Cleared before** on premarket-2026-12-22 by changing: `caption` → India has added to its foreign exchange reserves, while gold is trading near rec; `picks[0].why` → India's foreign exchange reserves indicate how much support is available for the; `picks[1].why` → Global gold prices matter to Indian gold buyers and gold-backed lenders.; `picks[2].why` → Capri's exposure to gold loans makes gold prices relevant to its lending busines
 
+## Script rulebook — failed in 4 of the last 10 posts
+- **Needs:** studio/SCRIPT-RULEBOOK.md structure
+- **Last seen:** midday-2026-12-21-v2 — rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “National Stock Exchange of India unlock covers around 1.89 c”
+- **Cleared before** on evening-2026-12-21 by changing: `artShelf.bookmark` → 20261207-172447-shots-22; `artShelf.why` → The saved lone-object storm-field photograph anchors the selected reimagined air; `slides[0].chromeColors.brand` → #FF8A4C; `slides[0].chromeColors.swipe` → #F4F2EE
+- **Cleared before** on midday-2026-12-21-v2 by changing: `slides[1].chromeColors.swipe` → #3F5666; `slides[2].copy[0]` → National Stock Exchange of India's first unlock is small, under 1% of outstandin; `slides[4].dek` → For retail investors, an unlock allows selling but does not force it.; `slides[4].lockedCopy.dek` → For retail investors, an unlock allows selling but does not force it.
+
 ## Follow on slide 3 — failed in 4 of the last 10 posts
 - **Needs:** slide 3 = `signature-follow`: its story text over a second signature art, "Follow The Rupee Magazine" + the post's own follow line (from 2026-11-30, no echo of the last 15 posts), `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md)
 - **Last seen:** evening-2026-12-21 — slide 3 has no `followCarrier` (the object the "Follow The Rupee Magazine" line sits on or in — a tag, a stamp, a ticket; a plain sentence footer is V-01)
@@ -91,12 +97,6 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** midday-2026-12-21 — 8 “The Rupee Magazine” 1.3:1
 - **Cleared before** on midday-2026-12-19 by changing: `slides[0].chromeColors.swipe` → #111214; `slides[2].bullets[2]` → **Since listing:** the stock is down, and an index fund must still buy it.; `slides[5].copy[1]` → The 35% is the fall from the 52-week high of ₹537 to Friday's close.
 - **Cleared before** on evening-2026-12-19 by changing: `slides[0].chromeColors.brand` → #000000; `slides[0].chromeColors.swipe` → #000000; `slides[0].chromeColors.swipeBg` → #F3EEE2; `slides[0].chromeColors.wm` → #000000
-
-## Script rulebook — failed in 3 of the last 10 posts
-- **Needs:** studio/SCRIPT-RULEBOOK.md structure
-- **Last seen:** evening-2026-12-21 — rulebook: no `## Structure` map above ## Narration (studio/SCRIPT-RULEBOOK.md §9); carousel.json has no `structure` map {component: slide}
-- **Cleared before** on evening-2026-12-19 by changing: `acronyms[0]` → JNPA; `acronyms[1]` → TEU; `acronyms[2]` → DMIC; `acronyms[3]` → IITGNL
-- **Cleared before** on evening-2026-12-21 by changing: `artShelf.bookmark` → 20261207-172447-shots-22; `artShelf.why` → The saved lone-object storm-field photograph anchors the selected reimagined air; `slides[0].chromeColors.brand` → #FF8A4C; `slides[0].chromeColors.swipe` → #F4F2EE
 
 ## Say what happened — failed in 3 of the last 10 posts
 - **Needs:** headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)

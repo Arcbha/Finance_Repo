@@ -1,4 +1,5 @@
 # Desk pack — midday-2026-12-21-v2
+Edition day: 2026-12-21. Judge every date as of that day.
 
 ## Confirmed facts (only these may print a figure)
 - F01: | F01 | Pre-listing shareholder lock-ins worth $103 billion across 142 recently listed companies are scheduled to expire between 21 Dec 2026 and 31 Mar 2027, per Nuvama Alternative & Quantitative Research (Abhilash Pagaria). | Indian retail investors holding r
@@ -14,11 +15,11 @@
 - F12: | F12 | Manipal Health Enterprises' six-month lock-in on 34.47 crore shares, 26% of its outstanding equity, expires on 4 Feb 2027; at ₹784 a share they are worth about ₹27,024 crore. | Hospital-sector investors and retail investors in healthcare listings | S01
 
 ## Planned words, slide by slide
-1. How much stock can 142 companies' owners unlock? | For early owners, the wait to sell ends in stages. | For early owners, the wait to sell ends in stages.  [cites F01]
-2. $103 billion in shares become eligible for sale | Between 21 Dec 2026 and 31 Mar 2027, early investors get an exit window.  [cites F01]  [42 of at most 50 words]
-3. National Stock Exchange of India unlock covers around 1.89 crore shares | On 21 Dec 2026, stockholders can first sell.  [cites F03]  [38 of at most 50 words]
-4. NSE selling restrictions lift on 24 Mar 2027 | For NSE investors, about 90% of equity becomes saleable. At ₹2,629 per share on 17 Dec, the shares are worth about ₹5.84 lakh crore.  [cites F02]  [42 of at most 50 words]
-5. NSE and SBI Funds Management unlock about ₹6.6 lakh crore | For retail investors, an unlock allows selling but does not force it.  [cites F05]  [32 of at most 50 words]
-6. Aditya Infotech, the cp Plus maker, is up 552% | For early investors, restrictions lift on 4 Feb 2027, opening a chance to realise gains.  [cites F07]  [39 of at most 50 words]
-7. SBI Funds Management selling restrictions lift on 18 Jan 2027 | For stockholders, 70% of equity becomes saleable. Shares were below their IPO price.  [cites F04]  [34 of at most 38 words]
-8. Follow The Rupee Magazine for NSE unlock dates | We track how unlock dates change the market for IPO investors.  [cites F01]
+1. How much stock can 142 companies' owners unlock? | For early owners, the wait to sell ends in stages. | For early owners, the wait to sell ends in stages. | body: ["The expiry calendar matters to buyers as well."] | who: early owners  [cites F01]
+2. $103 billion in shares become eligible for sale | Between 21 Dec 2026 and 31 Mar 2027, early investors get an exit window. | body: ["Lock-ins (minimum holding periods set before listing) end for 142 recently listed companies, so founders and early backers can sell."] | who: early investors  [cites F01]  [42 of at most 50 words]
+3. National Stock Exchange of India unlock covers around 1.89 crore shares | On 21 Dec 2026, stockholders can first sell. | body: ["National Stock Exchange of India's first unlock is small, under 1% of outstanding equity. A much larger one follows."] | who: stockholders  [cites F03]  [38 of at most 50 words]
+4. NSE selling restrictions lift on 24 Mar 2027 | For NSE investors, about 90% of equity becomes saleable. At ₹2,629 per share on 17 Dec, the shares are worth about ₹5.84 lakh crore. | body: ["A six-month lock-in expires on 222.04 crore shares that day."] | who: NSE investors  [cites F02]  [42 of at most 50 words]
+5. NSE and SBI Funds Management unlock about ₹6.6 lakh crore | For retail investors, an unlock allows selling but does not force it. | body: ["Actual sales could be far smaller, as the slide notes."] | who: retail investors  [cites F05]  [32 of at most 50 words]
+6. Aditya Infotech, the cp Plus maker, is up 552% | For early investors, restrictions lift on 4 Feb 2027, opening a chance to realise gains. | body: ["The lock-in covers 2.36 crore shares worth about ₹10,382 crore at ₹4,399 on 17 Dec."] | who: early investors  [cites F07]  [39 of at most 50 words]
+7. SBI Funds Management selling restrictions lift on 18 Jan 2027 | For stockholders, 70% of equity becomes saleable. Shares were below their IPO price. | body: ["Sales depend on holders deciding to sell and on buyer demand."] | who: stockholders  [cites F04]  [34 of at most 38 words]
+8. Follow The Rupee Magazine for NSE unlock dates | We track how unlock dates change the market for IPO investors. | who: IPO investors  [cites F01]

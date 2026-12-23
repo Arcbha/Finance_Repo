@@ -508,123 +508,18 @@
  "repair-round-879b38fe2db74c72c540": {
   "step": "repair-round",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-23T22:48:47+00:00",
   "req": "build-20261224-035822-midday-2026-12-21-v2",
-  "attempt": "51454354859.1",
-  "reply": [
-   {
-    "3": {
-     "set": {
-      "dek": "On 21 Dec 2026, stockholders can first sell.",
-      "copy": [
-       "National Stock Exchange of India's first unlock is small, under 1% of outstanding equity. A much larger one follows."
-      ]
-     },
-     "why": "Dated the unlock, named the exchange and said first of several unlocks."
-    },
-    "4": {
-     "set": {
-      "dek": "For NSE investors, about 90% of equity becomes saleable. At ₹2,629 per share on 17 Dec, the shares are worth about ₹5.84 lakh crore.",
-      "copy": [
-       "A six-month lock-in expires on 222.04 crore shares that day."
-      ]
-     },
-     "why": "Explained the value as the shares' worth at the 17 Dec price."
-    },
-    "5": {
-     "set": {
-      "heading": "NSE and SBI Funds Management unlocks make up the total",
-      "dek": "For retail investors, an unlock lets them sell but does not force them to. Actual sales could be far smaller.",
-      "copy": [
-       "The two largest unlocks, NSE and SBI Funds Management, together account for ₹6.6 lakh crore at the report's prices."
-      ]
-     },
-     "why": "Removed the unexplained total and promoters, and rewrote the broken question."
-    },
-    "6": {
-     "set": {
-      "heading": "Aditya Infotech, maker of CP Plus cameras, is up 552%",
-      "copy": [
-       "Aditya Infotech, which makes CP Plus cameras, is up 552% over its IPO price. Its lock-in on 2.36 crore shares ends 4 Feb 2027 and is worth about ₹10,382 crore at ₹4,399 on 17 Dec."
-      ]
-     },
-     "why": "Said why the company appears and what it does, keeping the 552% figure."
-    },
-    "7": {
-     "set": {
-      "dek": "For stockholders, 70% of equity becomes saleable. Shares were 7% below the Rs 574 IPO price on 17 Dec 2026.",
-      "copy": [
-       "Actual sales and buyer demand will reveal how much selling pressure reaches the market."
-      ]
-     },
-     "why": "Gave the date and size of the discount to the IPO price."
-    }
-   },
-   {
-    "input_tokens": 1996,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 384,
-    "output_tokens": 439,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51454354859.1"
  },
  "repair-round-again-a3454d886ec714620f06": {
   "step": "repair-round-again",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-23T22:48:54+00:00",
   "req": "build-20261224-035822-midday-2026-12-21-v2",
-  "attempt": "51454354859.1",
-  "reply": [
-   {
-    "5": {
-     "set": {
-      "heading": "NSE and SBI Funds Management unlock about ₹6.6 lakh crore",
-      "dek": "For retail investors, an unlock allows selling but does not force it.",
-      "copy": [
-       "Actual sales could be far smaller, as the slide notes."
-      ]
-     },
-     "why": "Restores the ₹6.6 lakh crore figure, keeps the desk's wording, and drops the broken line and unsupported promoters claim within the word limits."
-    },
-    "6": {
-     "set": {
-      "heading": "Aditya Infotech, the CP Plus maker, is up 552%",
-      "copy": [
-       "Its lock-in on 2.36 crore shares, 20% of equity, ends 4 Feb 2027.",
-       "The shares are worth about ₹10,382 crore at ₹4,399 on 17 Dec."
-      ]
-     },
-     "why": "Names what the company does once, states 20% of equity, and shares the 552% figure only in the heading, all within 50 words."
-    },
-    "7": {
-     "set": {
-      "dek": "For stockholders, 70% of equity becomes saleable. Shares were 7% below the Rs 574 IPO price on 17 Dec 2026.",
-      "copy": [
-       "Sales depend on holders deciding to sell and on buyer demand."
-      ]
-     },
-     "why": "Keeps the dek as answered and shortens the copy to fit 38 words while saying when and by how much shares were below the IPO price."
-    }
-   },
-   {
-    "input_tokens": 1697,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 384,
-    "output_tokens": 293,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51454354859.1"
  },
  "repair-round-short-7a28f80bc79905e90570": {
   "step": "repair-round-short",
@@ -661,15 +556,23 @@
  "review-9eeb4d4bcebe96bc0f01": {
   "step": "review",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-23T22:51:23+00:00",
   "req": "build-20261224-035822-midday-2026-12-21-v2",
-  "attempt": "51454354859.1",
+  "attempt": "51454354859.1"
+ },
+ "review-061e8d9d74f79bc26dbf": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-23T23:22:44+00:00",
+  "req": "build-20261224-044801-midday-2026-12-21-v2",
+  "attempt": "51462030119.1",
   "reply": {
    "model": "sonnet",
    "results": [
-    "{\"what\": \"Lock-ins are ending for 142 recently listed Indian companies between 21 December 2026 and 31 March 2027, making about $103 billion of shares eligible for sale, with NSE, SBI Funds Management and Aditya Infotech as examples.\", \"why\": \"The minimum holding periods set before these companies listed are expiring in stages, so founders and early backers are now allowed to sell.\", \"soWhat\": \"A lot of extra stock could come up for sale in these companies, but holders are not forced to sell, so actual sales may be much smaller and depend on their choice and on buyer demand.\", \"confusions\": [{\"slide\": 3, \"line\": \"On 21 Dec 2026, stockholders can first sell.\", \"why\": \"It does not say which stockholders, or what 'first' refers to. I had to guess that it means the first of several NSE unlock dates.\"}, {\"slide\": 5, \"line\": \"NSE and SBI Funds Management unlock about ₹6.6 lakh crore\", \"why\": \"SBI Funds Management appears here without any introduction, and no dates or split are given. Its unlock is only explained two slides later, so I could not tell what was being added together.\"}, {\"slide\": 5, \"line\": \"For retail investors, an unlock allows selling but does not force it.\", \"why\": \"The earlier slides say founders and early backers are the ones who can sell, so I could not tell why this is framed around retail investors or whether they are the sellers.\"}, {\"slide\": 5, \"line\": \"Actual sales could be far smaller, as the slide notes.\", \"why\": \"'The slide' is unnamed. I could not tell which slide or note it means, and it reads like a leftover drafting instruction.\"}, {\"slide\": 6, \"line\": \"Aditya Infotech, the CP Plus maker, is up 552%\", \"why\": \"It does not say what the 552% is measured from, such as the IPO price, or over what period.\"}, {\"slide\": 7, \"line\": \"Shares were below their IPO price.\", \"why\": \"It does not say when they were below it, by how much, or whether they still are.\"}], \"repeats\": [{\"slides\": [5, 7], \"figure\": \"An unlock allows selling but does not force it\", \"why\": \"Slide 7's 'Sales depend on holders deciding to sell' makes the same point as slide 5, adding only buyer demand.\"}, {\"slides\": [3, 8], \"figure\": \"Follow The Rupee Magazine for unlock dates\", \"why\": \"The same follow request appears in the middle of the story and again at the end.\"}], \"score\": 3}",
-    "{\"freshness\": {\"elements\": [\"miniature canal lock gate holding back a pool, filling the lower half of the cover\", \"rowing boat of seated figurines behind the gate\", \"headline top-left over art at the foot (cover)\", \"looping video cover over a miniature diorama\", \"lock gate and boat restaged head-on before an office building, as a middle picture band (slide 3)\", \"solid soft-tint grounds changing from slide to slide\", \"full-width photo band at the foot under headline and body (slides 2 and 6)\", \"full-width photo band across the upper half above headline and body (slides 4, 5 and 7)\", \"hand turning a ledger page beside stacked books\", \"corkboard of pinned blank papers beside a desk calendar\", \"paper stacks with a rubber stamp and ink pad\", \"shelf of security cameras receding to the left\", \"laptop corner beside a printed line chart under warm lamp light\", \"soft radial glow on the closing follow slide\"], \"resting_hits\": [], \"verdict\": \"PASS\", \"why\": \"Nothing is listed as resting, and the miniature lock-gate world with plain photo bands does not read as a repeat of any post on the recent sheet.\"}, \"desk\": {\"figures\": [], \"fixes\": [{\"slide\": 5, \"change\": \"Replace the body line 'Actual sales could be far smaller, as the slide notes.' with 'Actual sales could be far smaller.'\"}, {\"slide\": 6, \"change\": \"Change the headline to 'Aditya Infotech, CP Plus maker, is up 552% over IPO' so the reader knows what the gain is measured from.\"}, {\"slide\": 7, \"change\": \"Change the dek to 'For stockholders, 70% of equity becomes saleable. On 17 Dec, shares were 7% below IPO price.'\"}], \"slide3\": \"Slide 3 shows the cover's orange gate, boat and figurines again, now head-on before an office building, in a band between the text above and the follow footer below, and every line reads in full.\", \"rule\": \"I checked hardest that each slide says one clear thing to a first-time investor, and slide 5 broke it with the leftover phrase 'as the slide notes', while slides 6 and 7 left their price comparisons incomplete.\", \"voice\": \"FAIL\", \"verdict\": \"FIX\", \"why\": \"The figures match the pack, but slide 5 carries leftover drafting language and slides 6 and 7 need their comparison points; the post is also dated 21 December while today is 24 December, so its date and slide 3's 21 Dec unlock need updating if it has not yet been published.\"}, \"motion\": {\"review\": \"pass: thin streams of water spill over the orange gate, run down its face and splash at the foot while the gate, boat, figures and backdrop hold still, though it reads as trickles that fade at the loop ends rather than the planned wide, steady sheet.\"}}"
+    "{\"what\":\"Lock-ins end for 142 recently listed companies between 21 December 2026 and 31 March 2027, making about $103 billion of shares eligible for sale, including large blocks of NSE and SBI Funds Management.\",\"why\":\"Founders and early backers had to hold their shares for a minimum period set before listing, and those periods are now expiring in stages.\",\"soWhat\":\"A lot more shares could come up for sale in these companies, though holders are not forced to sell and actual sales depend on their decisions and on buyer demand.\",\"confusions\":[{\"slide\":3,\"line\":\"National Stock Exchange of India unlock covers around 1.89 crore shares\",\"why\":\"The jump from 142 companies to the stock exchange itself is not set up. No slide says NSE is one of the recently listed companies, so I had to infer it.\"},{\"slide\":5,\"line\":\"NSE and SBI Funds Management unlock about ₹6.6 lakh crore\",\"why\":\"SBI Funds Management appears here with no introduction, and its unlock date only comes two slides later. It is also unclear when this combined ₹6.6 lakh crore unlocks.\"},{\"slide\":5,\"line\":\"Actual sales could be far smaller, as the slide notes.\",\"why\":\"I could not tell what 'the slide' refers to or who is noting this. It reads like a leftover drafting note.\"},{\"slide\":6,\"line\":\"Aditya Infotech, the CP Plus maker, is up 552%\",\"why\":\"The slide does not say what the 552% is measured from, such as the IPO price, or over what period.\"},{\"slide\":7,\"line\":\"Shares were below their IPO price.\",\"why\":\"No date or price is given, so I could not tell when they were below it or by how much.\"}],\"repeats\":[{\"slides\":[5,7],\"figure\":\"An unlock allows selling but does not force it\",\"why\":\"Slide 7 says again that sales depend on holders choosing to sell. The only new point is buyer demand.\"}],\"score\":3}",
+    "{\"freshness\":{\"elements\":[\"miniature canal lock diorama with a two-leaf wooden gate across the lower half of the cover\",\"tiny seated figures in a wooden boat behind the gate\",\"thin water streams running down the gate face in a looping cover\",\"headline top-left over open backdrop above the art\",\"shallow photo band of a hand turning ledger pages at the foot of slide 2\",\"front-on lock gate and boat before an office building as a full-width middle band on slide 3\",\"cork board of pinned blank slips with a desk calendar in the upper half of slide 4\",\"paper stacks with rubber stamp and ink pad in the upper half of slide 5\",\"shelf of security cameras filling the lower half of slide 6\",\"red line chart sheet beside a laptop corner in the upper half of slide 7\",\"alternating picture-top and text-top layouts on flat light grounds\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"The miniature lock-gate world is new beside the recent posts, and no element is resting.\"},\"desk\":{\"figures\":[],\"fixes\":[{\"slide\":5,\"change\":\"Remove the drafting leftover 'as the slide notes', introduce the two companies as recently listed, and state plainly that holders may choose whether to sell.\",\"set\":{\"dek\":\"For retail investors, these two recently listed companies bring the largest unlocks.\",\"body\":[\"Holders may sell but need not, so actual sales could be far smaller.\"]}},{\"slide\":7,\"change\":\"Date and size the fall below the IPO price, and replace the repeated point about selling with the size of the unlock.\",\"set\":{\"dek\":\"For stockholders, 70% of equity becomes saleable. On 17 Dec, shares were 7% below the IPO price.\",\"body\":[\"That is 142.78 crore shares, worth about ₹75,957 crore.\"]}},{\"slide\":6,\"change\":\"Say that the 552% gain is measured from the IPO price, and drop the nudge about realising gains.\",\"set\":{\"dek\":\"The stock is up from its IPO price. For early investors, restrictions lift on 4 Feb 2027.\"}}],\"clearer\":[{\"slide\":3,\"set\":{\"body\":[\"It listed recently, and this first unlock is small, under 1% of outstanding equity. A much larger one follows.\"]}}],\"slide3\":\"Slide 3 shows the cover's orange gate and boatload of figures seen front-on with the gate closed before a large office building, placed between the text and the follow footer, and every line reads in full.\",\"rule\":\"I checked hardest that each slide says one clear thing to a first-time investor, and slide 5 broke it with 'as the slide notes', while slides 6 and 7 left the comparison with the IPO price unclear or undated.\",\"voice\":\"FAIL\",\"verdict\":\"FIX\",\"why\":\"The figures hold, but slide 5 prints a drafting leftover and slides 6 and 7 need clearer comparisons.\"},\"motion\":{\"review\":\"pass: Thin streams of water appear, run down the face of the orange gate and fade, with water spilling at its foot, while the gate, boat, figures and text stay still, though it reads as trickles more than the planned wide sheet.\"}}"
    ],
    "usage": [
     {
@@ -677,10 +580,10 @@
       {
        "tokens": {
         "input": 6,
-        "output": 5436,
-        "cache_read": 16738,
-        "cache_write": 26960,
-        "total": 49140
+        "output": 5042,
+        "cache_read": 16754,
+        "cache_write": 27324,
+        "total": 49126
        },
        "turns": 2,
        "requests": 2,
@@ -694,5 +597,69 @@
     }
    ]
   }
+ },
+ "repair-round-b5a7f409b1e7e65cc456": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-23T23:23:29+00:00",
+  "req": "build-20261224-044801-midday-2026-12-21-v2",
+  "attempt": "51462030119.1",
+  "reply": [
+   {
+    "5": {
+     "set": {
+      "heading": "NSE and SBI Funds Management unlock about ₹6.6 lakh crore",
+      "copy": [
+       "NSE and SBI Funds Management are recently listed. Their combined unlock is about ₹6.6 lakh crore, and holders may choose whether to sell."
+      ]
+     },
+     "why": "Names the companies as recently listed, states when the combined figure unlocks, and says holders may choose to sell, dropping the drafting note."
+    }
+   },
+   {
+    "input_tokens": 529,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 91,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "repair-round-again-57bfd9dd01c1055ec94a": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-23T23:23:32+00:00",
+  "req": "build-20261224-044801-midday-2026-12-21-v2",
+  "attempt": "51462030119.1",
+  "reply": [
+   {
+    "5": {
+     "set": {
+      "heading": "NSE and SBI Funds Management unlock shares",
+      "copy": [
+       "The two largest unlocks are NSE and SBI Funds Management, together about ₹6.6 lakh crore. Holders may choose whether to sell."
+      ]
+     },
+     "why": "Heading drops the repeated figure, names both companies and stays within 8 words; copy drops the drafting note and states the choice."
+    }
+   },
+   {
+    "input_tokens": 153,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 896,
+    "output_tokens": 83,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
  }
 }

@@ -84,7 +84,7 @@
       "chromeColors": {
         "wm": "#10283A",
         "brand": "#8A1F5C",
-        "swipe": "#10283A",
+        "swipe": "#3F5666",
         "wmBg": "#FAFCFC",
         "swipeBg": "#FAFCFC"
       },
@@ -270,7 +270,7 @@
         "why": "Aditya Infotech sells CP Plus security products; the cameras show the business behind the gain.",
         "medium": "retail shelf photograph"
       },
-      "heading": "Aditya Infotech, the cp Plus maker, is up 552%",
+      "heading": "Aditya Infotech, the CP Plus maker, is up 552%",
       "fact": "F07 | Aditya Infotech (CP Plus) is up 552% over its IPO price, with its lock-in on 2.36 crore shares, 20% of equity, expiring on 4 Feb 2027 and worth about ₹10,382 crore at ₹4,399 (17 Dec). | Retail investors holding multibagger IPO stocks | S01 | — | OK · values +552% 01 07 1 17 2.36 20% 2027 4 552% 7 ₹10,382 ₹4,399",
       "kind": "chart",
       "pays": "Demonstrates the potential incentive for early shareholders to realise large gains.",
@@ -278,7 +278,7 @@
       "layout": "diagonal",
       "medium": "photo",
       "lockedCopy": {
-        "heading": "Aditya Infotech, the cp Plus maker, is up 552%",
+        "heading": "Aditya Infotech, the CP Plus maker, is up 552%",
         "dek": "For early investors, restrictions lift on 4 Feb 2027, opening a chance to realise gains."
       },
       "blockFixed": true,
@@ -384,7 +384,7 @@
       "chromeColors": {
         "wm": "#10283A",
         "brand": "#8A1F5C",
-        "swipe": "#10283A",
+        "swipe": "#3F5666",
         "wmBg": "#FAFCFC",
         "swipeBg": "#FAFCFC"
       },
@@ -472,5 +472,10 @@
   "artShelf": {
     "bookmark": "none",
     "why": "No offered picture shows both holding back and releasing in stages. The Esc key says exit but sits on black, and the wheelbarrow carries percentages that are not this story's."
-  }
+  },
+  "acronyms": [
+    "CP",
+    "INDO",
+    "MIM"
+  ]
 }

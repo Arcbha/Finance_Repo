@@ -26,3 +26,17 @@ Why: The figures match the pack, but slide 5 carries leftover drafting language 
 Cold read: FAIL — 8 problem(s) in cold-read.json
 Voice: FAIL
 Verdict: 4 fixes
+
+## Final · combined review (2026-12-23T23:23:26+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 5f885cafd870f099
+
+- Fix slide 5: Remove the drafting leftover 'as the slide notes', introduce the two companies as recently listed, and state plainly that holders may choose whether to sell.
+- Fix slide 7: Date and size the fall below the IPO price, and replace the repeated point about selling with the size of the unlock.
+- Fix slide 6: Say that the 552% gain is measured from the IPO price, and drop the nudge about realising gains.
+
+Why: The figures hold, but slide 5 prints a drafting leftover and slides 6 and 7 need clearer comparisons.
+Cold read: FAIL — 7 problem(s) in cold-read.json
+Voice: FAIL
+Verdict: 4 fixes

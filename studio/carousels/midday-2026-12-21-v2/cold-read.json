@@ -1,40 +1,35 @@
 {
   "export": "5f885cafd870f09980f6739253b32103beb4a7e58934ebfb69ab0016e18e54e5",
   "reader": "sonnet",
-  "at": "2026-12-23T22:52:06+00:00",
-  "what": "Lock-ins are ending for 142 recently listed Indian companies between 21 December 2026 and 31 March 2027, making about $103 billion of shares eligible for sale, with NSE, SBI Funds Management and Aditya Infotech as examples.",
-  "why": "The minimum holding periods set before these companies listed are expiring in stages, so founders and early backers are now allowed to sell.",
-  "soWhat": "A lot of extra stock could come up for sale in these companies, but holders are not forced to sell, so actual sales may be much smaller and depend on their choice and on buyer demand.",
+  "at": "2026-12-23T23:23:23+00:00",
+  "what": "Lock-ins end for 142 recently listed companies between 21 December 2026 and 31 March 2027, making about $103 billion of shares eligible for sale, including large blocks of NSE and SBI Funds Management.",
+  "why": "Founders and early backers had to hold their shares for a minimum period set before listing, and those periods are now expiring in stages.",
+  "soWhat": "A lot more shares could come up for sale in these companies, though holders are not forced to sell and actual sales depend on their decisions and on buyer demand.",
   "confusions": [
     {
       "slide": 3,
-      "line": "On 21 Dec 2026, stockholders can first sell.",
-      "why": "It does not say which stockholders, or what 'first' refers to. I had to guess that it means the first of several NSE unlock dates."
+      "line": "National Stock Exchange of India unlock covers around 1.89 crore shares",
+      "why": "The jump from 142 companies to the stock exchange itself is not set up. No slide says NSE is one of the recently listed companies, so I had to infer it."
     },
     {
       "slide": 5,
       "line": "NSE and SBI Funds Management unlock about ₹6.6 lakh crore",
-      "why": "SBI Funds Management appears here without any introduction, and no dates or split are given. Its unlock is only explained two slides later, so I could not tell what was being added together."
-    },
-    {
-      "slide": 5,
-      "line": "For retail investors, an unlock allows selling but does not force it.",
-      "why": "The earlier slides say founders and early backers are the ones who can sell, so I could not tell why this is framed around retail investors or whether they are the sellers."
+      "why": "SBI Funds Management appears here with no introduction, and its unlock date only comes two slides later. It is also unclear when this combined ₹6.6 lakh crore unlocks."
     },
     {
       "slide": 5,
       "line": "Actual sales could be far smaller, as the slide notes.",
-      "why": "'The slide' is unnamed. I could not tell which slide or note it means, and it reads like a leftover drafting instruction."
+      "why": "I could not tell what 'the slide' refers to or who is noting this. It reads like a leftover drafting note."
     },
     {
       "slide": 6,
       "line": "Aditya Infotech, the CP Plus maker, is up 552%",
-      "why": "It does not say what the 552% is measured from, such as the IPO price, or over what period."
+      "why": "The slide does not say what the 552% is measured from, such as the IPO price, or over what period."
     },
     {
       "slide": 7,
       "line": "Shares were below their IPO price.",
-      "why": "It does not say when they were below it, by how much, or whether they still are."
+      "why": "No date or price is given, so I could not tell when they were below it or by how much."
     }
   ],
   "repeats": [
@@ -44,62 +39,76 @@
         7
       ],
       "figure": "An unlock allows selling but does not force it",
-      "why": "Slide 7's 'Sales depend on holders deciding to sell' makes the same point as slide 5, adding only buyer demand."
-    },
-    {
-      "slides": [
-        3,
-        8
-      ],
-      "figure": "Follow The Rupee Magazine for unlock dates",
-      "why": "The same follow request appears in the middle of the story and again at the end."
+      "why": "Slide 7 says again that sales depend on holders choosing to sell. The only new point is buyer demand."
     }
   ],
   "score": 3,
   "freshness": {
     "elements": [
-      "miniature canal lock gate holding back a pool, filling the lower half of the cover",
-      "rowing boat of seated figurines behind the gate",
-      "headline top-left over art at the foot (cover)",
-      "looping video cover over a miniature diorama",
-      "lock gate and boat restaged head-on before an office building, as a middle picture band (slide 3)",
-      "solid soft-tint grounds changing from slide to slide",
-      "full-width photo band at the foot under headline and body (slides 2 and 6)",
-      "full-width photo band across the upper half above headline and body (slides 4, 5 and 7)",
-      "hand turning a ledger page beside stacked books",
-      "corkboard of pinned blank papers beside a desk calendar",
-      "paper stacks with a rubber stamp and ink pad",
-      "shelf of security cameras receding to the left",
-      "laptop corner beside a printed line chart under warm lamp light",
-      "soft radial glow on the closing follow slide"
+      "miniature canal lock diorama with a two-leaf wooden gate across the lower half of the cover",
+      "tiny seated figures in a wooden boat behind the gate",
+      "thin water streams running down the gate face in a looping cover",
+      "headline top-left over open backdrop above the art",
+      "shallow photo band of a hand turning ledger pages at the foot of slide 2",
+      "front-on lock gate and boat before an office building as a full-width middle band on slide 3",
+      "cork board of pinned blank slips with a desk calendar in the upper half of slide 4",
+      "paper stacks with rubber stamp and ink pad in the upper half of slide 5",
+      "shelf of security cameras filling the lower half of slide 6",
+      "red line chart sheet beside a laptop corner in the upper half of slide 7",
+      "alternating picture-top and text-top layouts on flat light grounds"
     ],
     "resting_hits": [],
     "verdict": "PASS",
-    "why": "Nothing is listed as resting, and the miniature lock-gate world with plain photo bands does not read as a repeat of any post on the recent sheet."
+    "why": "The miniature lock-gate world is new beside the recent posts, and no element is resting."
   },
   "desk": {
     "figures": [],
     "fixes": [
       {
         "slide": 5,
-        "change": "Replace the body line 'Actual sales could be far smaller, as the slide notes.' with 'Actual sales could be far smaller.'"
-      },
-      {
-        "slide": 6,
-        "change": "Change the headline to 'Aditya Infotech, CP Plus maker, is up 552% over IPO' so the reader knows what the gain is measured from."
+        "change": "Remove the drafting leftover 'as the slide notes', introduce the two companies as recently listed, and state plainly that holders may choose whether to sell.",
+        "set": {
+          "dek": "For retail investors, these two recently listed companies bring the largest unlocks.",
+          "body": [
+            "Holders may sell but need not, so actual sales could be far smaller."
+          ]
+        }
       },
       {
         "slide": 7,
-        "change": "Change the dek to 'For stockholders, 70% of equity becomes saleable. On 17 Dec, shares were 7% below IPO price.'"
+        "change": "Date and size the fall below the IPO price, and replace the repeated point about selling with the size of the unlock.",
+        "set": {
+          "dek": "For stockholders, 70% of equity becomes saleable. On 17 Dec, shares were 7% below the IPO price.",
+          "body": [
+            "That is 142.78 crore shares, worth about ₹75,957 crore."
+          ]
+        }
+      },
+      {
+        "slide": 6,
+        "change": "Say that the 552% gain is measured from the IPO price, and drop the nudge about realising gains.",
+        "set": {
+          "dek": "The stock is up from its IPO price. For early investors, restrictions lift on 4 Feb 2027."
+        }
       }
     ],
-    "slide3": "Slide 3 shows the cover's orange gate, boat and figurines again, now head-on before an office building, in a band between the text above and the follow footer below, and every line reads in full.",
-    "rule": "I checked hardest that each slide says one clear thing to a first-time investor, and slide 5 broke it with the leftover phrase 'as the slide notes', while slides 6 and 7 left their price comparisons incomplete.",
+    "clearer": [
+      {
+        "slide": 3,
+        "set": {
+          "body": [
+            "It listed recently, and this first unlock is small, under 1% of outstanding equity. A much larger one follows."
+          ]
+        }
+      }
+    ],
+    "slide3": "Slide 3 shows the cover's orange gate and boatload of figures seen front-on with the gate closed before a large office building, placed between the text and the follow footer, and every line reads in full.",
+    "rule": "I checked hardest that each slide says one clear thing to a first-time investor, and slide 5 broke it with 'as the slide notes', while slides 6 and 7 left the comparison with the IPO price unclear or undated.",
     "voice": "FAIL",
     "verdict": "FIX",
-    "why": "The figures match the pack, but slide 5 carries leftover drafting language and slides 6 and 7 need their comparison points; the post is also dated 21 December while today is 24 December, so its date and slide 3's 21 Dec unlock need updating if it has not yet been published."
+    "why": "The figures hold, but slide 5 prints a drafting leftover and slides 6 and 7 need clearer comparisons."
   },
   "motion": {
-    "review": "pass: thin streams of water spill over the orange gate, run down its face and splash at the foot while the gate, boat, figures and backdrop hold still, though it reads as trickles that fade at the loop ends rather than the planned wide, steady sheet."
+    "review": "pass: Thin streams of water appear, run down the face of the orange gate and fade, with water spilling at its foot, while the gate, boat, figures and text stay still, though it reads as trickles more than the planned wide sheet."
   }
 }
