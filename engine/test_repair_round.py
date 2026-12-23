@@ -732,7 +732,7 @@ def test_the_repair_calls_are_in_the_step_ledger_and_a_replayed_reply_is_not(pos
     assert len((post.d / "steps.jsonl").read_text().splitlines()) == 2
 
 
-# ---- a run that dies inside its round (E-144)
+# ---- a run that dies inside its round (E-145)
 
 class Died(BaseException):
     pass

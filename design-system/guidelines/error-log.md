@@ -1508,12 +1508,20 @@ before and at 06:45, and a pre-market post left on the old path is an alert.
 of calm ground kept under them. The white box is the last resort.
 **Check.** `test_cover_build.py::CoverBuild::test_words_on_the_subject_move_off_it_before_any_plate`.
 
-## E-144 · 2026-12-23 · A build that died could buy finished work again
+## E-144 · 2026-12-23 · A hung tool download held the whole build queue
+**Symptom.** Test 19 (run 51315377687) sat in "Tools (studio engine, browser, ffmpeg, Claude Code)" for over 20 minutes; the step takes one.
+The next build waited behind it.
+**Cause.** None of the step's downloads had a time limit, so only the job's 150 minutes could end it. Which download hung is not known.
+**Rule.** Every download in the set-up has a limit and one retry, the step ends at 20 minutes, and a retry is printed as a warning.
+**Check.** `engine/test_setup_limits.py`.
+
+## E-145 · 2026-12-23 · A build that died could buy finished work again
 **Symptom.** Audit of 2026-12-23: prove that an interrupted build repeats no model call and buys no picture twice. Four holes:
 1. evening-2026-12-09 ran 2 h 35 min on GitHub and pushed nothing: the 150-minute limit ended the machine before "Save to main".
 2. A crash after the paid facts answer, in a stage the request asked to redo or with reserve articles: the pages were read again, the
    text had changed by a line, and the changed request was paid for a second time.
-3. The Sonnet review outside the inline switch had no saved reply: a stop before certify was noted as done bought it again.
+3. The Sonnet review outside the inline switch had no saved reply: a stop before certify was noted as done bought it again. After a
+   repair round the same stop bought a third review (`.review-passed.json` now says these slides passed in this build).
 4. A build killed while its repair round waited for the words stopped for good: the review's failure was "blocked", the round never ran.
    A round killed later left half-changed slides, so its next request would have differed from the one paid for.
 **Cause.** Saved answers and pictures left the machine only in the run's last step; an article was fetched once per stage run, not per request.

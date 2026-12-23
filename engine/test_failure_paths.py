@@ -434,7 +434,7 @@ def test_an_unexpected_picture_error_names_its_line():
 
 
 def test_a_review_that_opens_its_files_is_not_paid_for_twice(tmp_path, monkeypatch):
-    """the review outside the inline switch had no saved answer: a run that died after it bought it again (E-144)"""
+    """the review outside the inline switch had no saved answer: a run that died after it bought it again (E-145)"""
     import cold_read
     import studio_role
     d = tmp_path / "studio/carousels/p"

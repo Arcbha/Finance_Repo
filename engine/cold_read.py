@@ -335,7 +335,7 @@ def ask_inline(slug, both):
 
 def ask_reading(slug, text):
     """ask_inline for the review that opens the files its brief names: it was paid for again when a run died before its stage was
-    noted as done (crash rehearsal of premarket-2026-12-23, E-144)"""
+    noted as done (crash rehearsal of premarket-2026-12-23, E-145)"""
     import paid_calls
     import studio_role
 
@@ -726,9 +726,19 @@ def main(argv):
         bad = problems(folder(slug))
         print("\n".join(bad) or "Fresh read: PASS")
         return 1 if bad else 0
+    import paid_calls
     import recheck                       # after a repair round the second review looks at the changed slides only
+    d = folder(slug)
+    passed = d / ".review-passed.json"   # this build's review passed these very slides, but its run died before the stage was noted
+    now = {"req": paid_calls.request_id(), "export": export_hash(d) if exports(d) else ""}        # as done: no second look (E-145)
+    if now["req"] and now["export"] and passed.is_file() and json.loads(passed.read_text()) == now and not problems(d) and not audit_gate(d):
+        print("The review of these slides already passed in this build: no call")
+        return 0
     job = recheck.due(slug)
-    return recheck.run(slug, job) if job else run(slug)
+    code = recheck.run(slug, job) if job else run(slug)
+    if code == 0 and now["export"]:
+        paid_calls.write_json(passed, now)
+    return code
 
 
 if __name__ == "__main__":

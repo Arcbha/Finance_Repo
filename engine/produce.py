@@ -456,7 +456,7 @@ def reader_only(slug, st, d, r):
 
 def unrepaired(slug, st, d, r):
     """a stage this request saw fail in a run that died before, in or just after its repair round → failed, so the round runs now, or
-    after the round the reader rule. It stopped the post for good: "blocked" on a verdict nobody had acted on (E-144)"""
+    after the round the reader rule. It stopped the post for good: "blocked" on a verdict nobody had acted on (E-145)"""
     import repair_round as rr
     state = state_of(d, st.name)
     if rr.waiting(d, st.name, state):

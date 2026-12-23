@@ -141,3 +141,12 @@ def test_with_the_pictures_in_the_message_the_reading_comes_first_and_stays(post
     one, two = sent[0]["messages"]
     assert cold == 0 and [x["label"] for x in one["images"]] == ["Slide 2"] and "F05 facts" in two["text"] and "F05 facts" not in one["text"]
     assert "Read" not in two["text"].replace("Reader", "")
+
+
+def test_a_passed_second_review_is_not_followed_by_a_third_when_its_run_died(post):
+    """its record had replaced the first review's, so the next run saw no second review due and paid for a whole new one (E-145)"""
+    repaired(post, 2)
+    assert run() == 0 and run() == 0 and len(post.sent) == 1
+    (post.d / "out/04.png").write_bytes(b"drawn again")
+    run()
+    assert len(post.sent) == 2
