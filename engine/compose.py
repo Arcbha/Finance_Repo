@@ -166,6 +166,29 @@ def block(s, T):
     return ""
 
 
+PARA_BOX, PARA_PX = 880, 30                    # .g-para in engine/runtime/grammar.css
+
+
+def para_lines(text):
+    """the lines a composed paragraph takes, measured in the slide's own font. 176 characters took four lines where 186 can fit in three
+    (premarket-2026-12-18-v2 slide 6, E-188): counting letters is no measure"""
+    text = str(text).replace("*", "")
+    try:
+        from PIL import ImageFont
+        font = ImageFont.truetype(str(ROOT / "engine/runtime/fonts/Inter-Variable.woff2"), PARA_PX)
+        font.set_variation_by_axes([400])
+        wide = font.getlength
+    except (ImportError, OSError, NotImplementedError):          # no font reader here: the old estimate, about 62 characters a line
+        wide = lambda x: len(x) * PARA_BOX / 60  # noqa: E731
+    lines, cur = 1, ""
+    for word in text.split():
+        if cur and wide(f"{cur} {word}") > PARA_BOX:
+            lines, cur = lines + 1, word
+        else:
+            cur = f"{cur} {word}".strip()
+    return lines
+
+
 def text_zone(s, T, narrow=False, center=False):
     h = s.get("heading") or s.get("line") or ""
     cls = "g-title" + (" n" if narrow else " m" if len(h) > 34 else "")

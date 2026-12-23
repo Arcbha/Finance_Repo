@@ -1894,6 +1894,14 @@ balloon is the cover's object, which slide 3 has to show again; neither review w
 reviews know slide 3's rule. The second is told what changed, and opens the rest only for a wrong figure, date or name, or a misleading line.
 **Check.** `engine/test_repair_round.py` (last two), `engine/test_recheck.py`.
 
+## E-188 · 2026-12-24 · A four-line paragraph reached the trial render
+**Symptom.** premarket-2026-12-18-v2, free trial render: "slide 6: a 4-line paragraph (≤ 3)". Its words were under the word limit.
+**Cause.** The words stage counted words; the render counts lines, and one slide's long words ran to 201 characters on four lines.
+**Rule.** The words stage measures the paragraph's lines in the slide's own font (`compose.para_lines`; 176 characters can take four lines). When length is all that is wrong, code shortens it: the
+shortest bracketed aside first, then a sentence that limits nothing, never the GIFT Nifty line. A finished slide with this fault costs no call.
+An index close with more to say ("closed at 24,420.18 on Thu 17 Dec, with chipmakers rallying") gets its day's change too.
+**Check.** `engine/test_slide_build.py` (last three), `engine/test_second_source.py` (last).
+
 ## E-184 · 2026-12-24 · A finished review could not finish the post
 **Symptom.** Run 15 of premarket-2026-12-23: the desk passed, every figure and date was confirmed, only the reader's confusions were left. The post
 still stopped at review: "describe motion1 specifically in slide-review.json".

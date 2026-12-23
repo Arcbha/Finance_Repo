@@ -225,6 +225,8 @@ def problems(n, s, prev, nxt, pack, allowed):
         out.append(f"{total} words exceed the shipped length of {copy_limit(s)}")
     if total > limit:
         out.append(f"{total} words on the slide (≤ {limit})")
+    if long_paragraph(s):
+        out.append(f"the paragraph runs to {long_paragraph(s)} lines, more than its three lines hold: say it in at most 160 characters")
     import carousel                          # two copy gates of the render, read here before a picture is bought (E-132)
     out += [f"'{x[:60]}' says what did not happen: say what did" for x in carousel.negative_lines(s)]
     labels = {str(x) for x in s.get("labels") or []}
@@ -467,6 +469,20 @@ def real_picture(s, had):
 LIMITS = re.compile(r"(?i)\b(?:not|never|no|may|might|could|but|however|although|unless|only|estimates?|expects?|about|so far)\b|n't")
 
 
+TOO_LONG = re.compile(r"words on the slide|three lines hold")
+
+
+def long_paragraph(s):
+    """the lines of a paragraph that needs more than the render's gate "Paragraphs" allows, else 0 (compose.py joins its entries)"""
+    import compose
+    import grammar
+    body = s.get("copy")
+    if s.get("type") in ("cover", "end") or s.get("block") != "para" or not isinstance(body, list) or not all(isinstance(x, str) for x in body):
+        return 0
+    n = compose.para_lines(" ".join(x for x in body if x not in (s.get("heading"), s.get("dek"))))
+    return n if n > grammar.PARA_LINES else 0
+
+
 def shorten(spec, n, check):
     """a body still too long after a fix call loses its least needed words by code: a bracketed aside, then whole sentences from the end.
     Only words the call added go; every check must pass on what is left. Paid midday test of 2026-12-24: four calls in a row came back
@@ -474,15 +490,19 @@ def shorten(spec, n, check):
     s = spec["slides"][n - 1]
     if s.get("block") != "para" or not isinstance(s.get("copy"), list) or not all(isinstance(x, str) for x in s["copy"]):
         return False
+    import clear_copy
+    stays = lambda x: LIMITS.search(x) or clear_copy.is_gift(x)  # noqa: E731  (the GIFT Nifty line is the desk's order)
     whole = [x for line in s["copy"] for x in re.split(r"(?<=[.!?])\s+", line.strip()) if x]
     bare = [re.sub(r"\s*\([^()]*\)", "", x) for x in whole]
-    tries = [bare] if bare != whole else []
-    for keep in ([whole, bare] if tries else [whole]):
+    asides = sorted({m for x in whole for m in re.findall(r"\s*\([^()]*\)", x)}, key=len)
+    tries = [[x.replace(a, "") for x in whole] for a in asides] if len(asides) > 1 else []        # one aside may be enough
+    tries += [bare] if bare != whole else []
+    for keep in ([whole, bare] if asides else [whole]):
         for i in range(len(keep) - 1, -1, -1):
-            if len(keep) > 1 and not LIMITS.search(keep[i]):
+            if len(keep) > 1 and not stays(keep[i]):
                 tries.append(keep[:i] + keep[i + 1:])
     left = list(bare)
-    while (last := next((i for i in range(len(left) - 1, -1, -1) if not LIMITS.search(left[i])), None)) is not None and len(left) > 1:
+    while (last := next((i for i in range(len(left) - 1, -1, -1) if not stays(left[i])), None)) is not None and len(left) > 1:
         left = left[:last] + left[last + 1:]              # one sentence was not enough: the next one goes too
         tries.append(left)
     had = s["copy"]
@@ -613,6 +633,10 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
                 if spec["slides"][n - 1].get("builtBy") == "slide_build"]          # merge keeps the planner's locked heading and dek
         fails = check_all(spec, ours, pack, allowed)
         todo = sorted(fails)
+        for n in [n for n in todo if all(TOO_LONG.search(x) for x in fails[n])]:
+            if shorten(spec, n, lambda n=n: check_all(spec, ours, pack, allowed).get(n)):       # only too long: code cuts it, no call
+                save(slug, spec)
+                todo.remove(n)
         for n in todo:
             print(f"slide {n} is written again: {fails[n][0]}")
     if not todo:
@@ -653,7 +677,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
             print(f"wording put right by code: {x}")
         with_gift(slug, spec)
         was, fails = fails or {}, check_all(spec, todo, pack, allowed)
-        for n in [n for n, p in fails.items() if rnd and all("words on the slide" in x for x in p)]:
+        for n in [n for n, p in fails.items() if rnd and all(TOO_LONG.search(x) for x in p)]:
             if shorten(spec, n, lambda n=n: check_all(spec, todo, pack, allowed).get(n)):
                 fails = check_all(spec, todo, pack, allowed)
         if clear:
@@ -712,7 +736,11 @@ def art(slug, nums=None):
     for n, s in enumerate(spec["slides"], 1):
         if (nums and n not in nums) or not compose.composable(s, n, N) or s.get("seedreamAssets") or not s.get("art"):
             continue
-        bad = problems(n, s, spec["slides"][n - 2] if n > 1 else None, spec["slides"][n] if n < N else None, pack, allowed)
+        look = lambda n=n, s=s: problems(n, s, spec["slides"][n - 2] if n > 1 else None, spec["slides"][n] if n < N else None, pack, allowed)  # noqa: E731
+        bad = look()
+        if bad and all(TOO_LONG.search(x) for x in bad) and shorten(spec, n, look):        # words saved before the check (E-188)
+            save(slug, spec)
+            bad = []
         if bad:                                     # never pay for a picture of words that still fail (2026-12-18 review)
             refused.append(f"slide {n}: no picture while its words fail — {bad[0]}")
             continue

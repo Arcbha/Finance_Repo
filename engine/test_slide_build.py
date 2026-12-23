@@ -255,5 +255,32 @@ def test_a_market_row_in_the_notes_is_in_the_fact_table(tmp_path, monkeypatch):
                                 "| F01 | Nasdaq closed at 24420.18. | you | S01 | — | OK |\n"
                                 "| F90 | GIFT Nifty was at 25,781.00, +0.29% vs previous close of 25,706.50 | traders | NSE market data | — | OK |\n"
                                 "| F44 | Something the pack dropped | you | S02 | — | HOLD |\n")
-    pack = sb.facts("premarket-2026-12-18-v2")
+    pack = slide_build.facts("premarket-2026-12-18-v2")
     assert set(pack) == {"F01", "F90"} and "25781.00" in pack["F90"]["figures"]
+
+
+LONG = ("GETCO (Gujarat Energy Transmission Corporation) awarded the letter of intent (a formal offer to supply) for power transformers. "
+        "Voltamp will execute the order within 16 months from the commencement date.")
+
+
+def test_a_paragraph_over_three_lines_is_cut_by_code():
+    """premarket-2026-12-18-v2 slide 6: 41 words, inside the word limit, on four lines (E-188)"""
+    s = {"type": "clip", "block": "para", "heading": "Voltamp wins an order", "dek": "", "copy": [LONG]}
+    assert slide_build.long_paragraph(s) == 4 and not slide_build.long_paragraph({**s, "type": "end"})
+    spec = {"slides": [s]}
+    assert slide_build.shorten(spec, 1, lambda: slide_build.long_paragraph(s))
+    assert "formal offer" in s["copy"][0] and "Gujarat" not in s["copy"][0] and "16 months" in s["copy"][0]
+
+
+def test_lines_are_measured_not_letters():
+    import compose
+    kept = LONG.replace(" (a formal offer to supply)", "")
+    assert len(kept) < 180 and compose.para_lines(kept) == 4        # as the browser drew it
+    assert compose.para_lines("a short line") == 1
+
+
+def test_the_gift_nifty_line_is_never_the_one_to_go():
+    gift = "GIFT Nifty (overnight Nifty futures) was at 25,781.00, +0.29% vs previous close of 25,706.50."
+    s = {"type": "clip", "block": "para", "heading": "h", "dek": "", "copy": ["US chipmakers rallied for a second session on Thursday. " * 2 + "Buyers returned to beaten-down names.", gift]}
+    assert slide_build.long_paragraph(s) and slide_build.shorten({"slides": [s]}, 1, lambda: slide_build.long_paragraph(s))
+    assert "GIFT Nifty" in " ".join(s["copy"]) and "25,706.50" in " ".join(s["copy"])
