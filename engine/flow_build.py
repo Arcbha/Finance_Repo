@@ -651,8 +651,9 @@ def main(argv):
         code, line = 1, f"render failed: {e.code}"
     except Exception as e:  # noqa: BLE001
         code, line = 1, f"flow_build stopped: {type(e).__name__} {str(e)[:200]}"
-    if code == 2 and SLUG.fullmatch(slug).group(2):  # an unpublished test stops here, so a miss never buys a planner session
-        code = 1
+    # an unpublished test stops here, so a miss never buys a planner session; a live reel that stops goes to the planner, as before
+    if code in (1, 2):
+        code = 1 if SLUG.fullmatch(slug).group(2) else 2
     print(line)
     return code
 

@@ -1530,3 +1530,13 @@ The next build waited behind it.
 A repair round notes its files and findings before it changes anything (`.repair-start/`); the next run puts them back and starts it again.
 **Check.** `python3 engine/rehearse_crash.py <slug>` kills the build at every answer, picture and stage and counts the requests; `--lost`
 takes the machine away too. Run it after a change to the controller's stages or to a paid call. Tests: `test_run_save.py`, `test_fresh_sources.py`.
+
+## E-146 · 2026-12-23 · A headline figure on which the two sources disagreed passed as confirmed
+
+**Symptom.** The unpublished test reel flow-2026-12-23-v2 (Trent) said "keeps ₹18.36 of every ₹100 as operating profit" and passed every gate
+and the desk. The filing gives ₹1,078 crore, Screener ₹1,057 crore: ₹18.36 against ₹18.00.
+**Cause.** Screener counts a one-off of ₹21 crore among the costs. `flow_filing.py` accepted a different cost total when the filing printed
+the one-off that explains it, but the profit drawn from that total no longer agreed with the second source.
+**Rule.** An explained difference is still a difference: every drawn figure, derived ones included, agrees in both sources or the company is
+skipped.
+**Check.** `test_an_operating_profit_the_sources_disagree_on_refuses_the_company` (engine/test_flow_build.py).
