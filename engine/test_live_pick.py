@@ -187,3 +187,32 @@ def test_a_rehearsal_slug_runs_as_the_same_day_and_never_as_a_rival(monkeypatch)
     for slug, said in ((r, "gathered"), ("premarket-2026-12-22-v9", "differs"), ("midday-2026-12-23", "differs")):
         with pytest.raises(ValueError, match=said):
             trial_start.prepare(slug, now)
+
+
+@pytest.mark.parametrize("slug,reserved", [("premarket-2026-12-23", True), ("premarket-2026-12-23-v9", False)])
+def test_an_offered_bookmark_reaches_the_cover(tmp_path, monkeypatch, slug, reserved):
+    """rehearsal 2026-12-23: the creative call named a shelf path nobody had made, so the picture was silently left out"""
+    import cover_build
+    import schedule
+    bid = "20261128-191440-shots-42"
+    (tmp_path / "bookmarks" / bid).mkdir(parents=True)
+    (tmp_path / "bookmarks" / bid / "01.jpg").write_bytes(b"picture")
+    (tmp_path / "bookmarks" / bid / "bookmark.json").write_text(json.dumps({"id": bid, "images": ["01.jpg"]}))
+    monkeypatch.setattr(cover_build, "ROOT", tmp_path)
+    for name, path in (("ROOT", ""), ("ART", "studio/artwork"), ("BM", "bookmarks")):
+        monkeypatch.setattr(schedule, name, tmp_path / path)
+    path = f"studio/artwork/bm-{bid}/01.jpg"
+
+    def spec():
+        return {"options": [{"id": "a", "art": {"src": path}, "coverTest": {"artwork": {"chose": path}}},
+                            {"id": "c", "art": {"prompt": "x", "ref": [path]}}]}
+    first, again = spec(), spec()
+    assert cover_build.shelve(slug, first) == [] == cover_build.shelve(slug, again)
+    assert first == again
+    a, c = first["options"]
+    assert a["art"]["src"] == a["coverTest"]["artwork"]["chose"]
+    for made in (a["art"]["src"], c["art"]["ref"][0]):
+        assert made.startswith(f"studio/editor-assets/{slug}/") and (tmp_path / made).read_bytes() == b"picture"
+    assert bool(schedule._taken()) == reserved
+    lost = {"options": [{"id": "a", "art": {"src": "studio/artwork/bm-20261128-191440-shots-99/01.jpg"}}]}
+    assert cover_build.shelve(slug, lost)

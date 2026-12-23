@@ -4,6 +4,7 @@ import base64
 import fcntl
 from datetime import datetime
 from hashlib import sha256
+from http.client import HTTPException
 from io import BytesIO
 import json
 from pathlib import Path
@@ -90,6 +91,10 @@ class OutcomeUnknown(ImageError):
     """the request left and no answer came back: it may have been billed"""
 
 
+class AnswerLost(OutcomeUnknown):
+    """an answer came back but broke on the way (cut off or not JSON): the picture may be billed and can't be fetched again"""
+
+
 class ModelNotOpen(ImageError):
     pass
 
@@ -99,7 +104,10 @@ def request_image(key, payload):
                       {"Authorization": f"Bearer {key.strip()}", "Content-Type": "application/json"}, method="POST")
     try:
         with urlopen(request, timeout=180) as response:
-            return json.loads(response.read(40_000_000))
+            result = json.loads(response.read())
+        if not isinstance(result, dict):
+            raise ValueError
+        return result
     except HTTPError as exc:
         if exc.code in (502, 504):
             raise OutcomeUnknown(f"Seedream returned HTTP {exc.code} after the request was sent.") from None
@@ -122,6 +130,8 @@ def request_image(key, payload):
                 suffix = "check BytePlus billing, model activation and project permissions"
             raise AccessDenied(f"Seedream returned HTTP {exc.code} · {suffix}.") from None
         raise ImageError(f"Seedream returned HTTP {exc.code}" + (f" · {suffix}." if suffix else ".")) from None
+    except (HTTPException, ValueError) as exc:
+        raise AnswerLost(f"Seedream's answer arrived broken ({type(exc).__name__}).") from None
     except OSError as exc:
         if isinstance(getattr(exc, "reason", exc), (ConnectionRefusedError, socket.gaierror)):
             raise ImageError("Seedream could not be reached; nothing was sent.") from None
@@ -217,10 +227,15 @@ def _generate(root, directory, key, slug, spec, *, post_kind):
         raise ImageError(f"This {name} request already left at {before.get('at')} and its outcome is unknown. Not bought again in this run.")
     folder.mkdir(parents=True, exist_ok=True)
     sent.write_text(json.dumps({"request_sha256": digest, **paid_calls.stamp()}) + "\n")
-    fallback = False
+    fallback, lost = False, 0
     try:
         try:
-            result = request_image(key, payload)
+            try:
+                result = request_image(key, payload)
+            except AnswerLost as exc:           # known lost, unlike a timeout: the next run would buy it again anyway, so once more now
+                print(f"{name}: {exc} Asked once more.", file=sys.stderr)
+                lost = 1
+                result = request_image(key, payload)
         except ModelNotOpen:
             if model != FLASH:
                 raise
@@ -232,11 +247,11 @@ def _generate(root, directory, key, slug, spec, *, post_kind):
         sent.unlink(missing_ok=True)
         raise
     usage = result.get("usage") or {}
-    images = [item for item in result.get("data", []) if item.get("b64_json")]
+    images = [item for item in result.get("data") or [] if item.get("b64_json")]
     if not images:
         sent.unlink(missing_ok=True)
         code = (result.get("error") or {}).get("code") or next(
-            ((item.get("error") or {}).get("code") for item in result.get("data", []) if item.get("error")), None)
+            ((item.get("error") or {}).get("code") for item in result.get("data") or [] if item.get("error")), None)
         suffix = f" ({code})" if isinstance(code, str) and re.fullmatch(r"[a-zA-Z0-9_.-]{1,80}", code) else ""
         raise ImageError(f"Seedream returned no usable image{suffix}.")
     count = usage.get("generated_images") or len(images)
@@ -246,10 +261,12 @@ def _generate(root, directory, key, slug, spec, *, post_kind):
     width, height = map(int, reported_size.split("x"))
     receipt = {"model": "seedream", "provider_model": model, "role": target,
                "tokens": tokens if isinstance(tokens, int) else None, "tokens_partial": not isinstance(tokens, int),
-               "images": count, "input_images": inputs, "spend": estimate(width * height, inputs, model) * count,
+               "images": count, "input_images": inputs, "spend": round(estimate(width * height, inputs, model) * (count + lost), 6),
                "currency": "USD", "spend_estimated": True, "at": datetime.now(IST).isoformat()}
     if slide_number is not None:
         receipt["slide_number"] = slide_number
+    if lost:
+        receipt["lost_answers"] = lost          # possibly billed, so counted in spend
     if fallback:
         receipt["routing_reason"] = "Flash model not activated"
     elif spec.get("refine"):
