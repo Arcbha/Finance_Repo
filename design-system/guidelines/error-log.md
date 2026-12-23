@@ -1689,3 +1689,12 @@ a name; "Brent" counted as no name because no line used it mid-sentence. The rea
 **Rule.** A repaired slide is checked against the writing rules before it is accepted, and asked again with the reason. Market names are names
 wherever they stand. The house's two follow calls are never a repeat.
 **Check.** `engine/test_repair_round.py` (last two).
+
+## E-166 · 2026-12-23 · The desk's own wording kept printing the figure the reader wanted gone
+**Symptom.** Run 9 of premarket-2026-12-23: slide 7 was refused three times; two answers copied the desk's quoted "Brent above $91 …" although the
+reader's "told twice" asked for $91 to go.
+**Cause.** Both findings went out side by side with only a note. A refusal named the first fault, 40 words of 38, and not the figure.
+**Rule.** Quoted wording that prints a figure to remove goes out as a gap. The ask lists `must_not_print`. A refusal names every fault. Only the GIFT
+Nifty sentence leaves a paragraph, not the whole paragraph. "Fell 8%" gets its "of its value" from code. An answer that is only too long goes to
+the short try whole.
+**Check.** `engine/test_repair_round.py` (last three).
