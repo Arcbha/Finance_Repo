@@ -136,7 +136,13 @@
     "balloon neck and wicker basket cropped into a picture band above the headline",
     "stacked metal ingots in front of a refinery, in an upper picture band",
     "fuel nozzle in a car's filler, close-cropped in an upper picture band",
-    "picture band above headline, grey dek and body paragraph"
+    "picture band above headline, grey dek and body paragraph",
+    "top picture band above headline and body",
+    "single tanker and its wake seen from above in the picture band",
+    "cropped balloon neck and hanging basket in the picture band",
+    "stacked metal ingots in front of plant pipework",
+    "centred headline and body under a picture band, with a round logo at the foot",
+    "close crop of a fuel nozzle in a car's filler"
    ],
    "concepts": [
     "frame",
@@ -2053,7 +2059,8 @@
     "figure portrait with spirit level on head, headline over foot",
     "large engraved purple-ink moose portrait in cream frame",
     "centred poster headline over a portrait over a swipe pill",
-    "centred upright portrait in a plain rectangle above the headline"
+    "centred upright portrait in a plain rectangle above the headline",
+    "centred portrait card with a small name line above the headline"
    ],
    "concepts": [
     "brimm",
@@ -8829,7 +8836,9 @@
   },
   "E991": {
    "name": "hot-air balloon tipped low over a frosty meadow, filling the cover under the headline",
-   "aliases": [],
+   "aliases": [
+    "tipped hot-air balloon with its basket on a frosted meadow, filling the lower cover"
+   ],
    "concepts": [
     "balloon",
     "cover",
@@ -8870,7 +8879,9 @@
   },
   "E994": {
    "name": "lone suited man walking down a desk aisle under a wall of screens",
-   "aliases": [],
+   "aliases": [
+    "man walking down a desk aisle under a wall of screens"
+   ],
    "concepts": [
     "aisle",
     "desk",

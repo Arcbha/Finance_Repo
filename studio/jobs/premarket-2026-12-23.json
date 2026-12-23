@@ -62,22 +62,22 @@
       "main": {
         "session_pct": 0.0,
         "weekly_pct": 0.0,
-        "minutes": 0.6
+        "minutes": 0.5
       }
     },
     "tokens": {
       "input": 6,
-      "output": 4999,
-      "cache_read": 16770,
-      "cache_write": 26675,
-      "total": 48450
+      "output": 4675,
+      "cache_read": 16777,
+      "cache_write": 26228,
+      "total": 47686
     },
-    "minutes": 0.6,
+    "minutes": 0.5,
     "failovers": 0,
-    "finished": "2026-12-23T12:21:34+00:00",
+    "finished": "2026-12-23T16:23:31+00:00",
     "kind": "revise",
     "total_pct": 3.0,
-    "runs": 3
+    "runs": 4
   },
   "agent": "engine",
   "progress": "2/2",

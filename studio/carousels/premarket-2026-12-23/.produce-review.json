@@ -2,41 +2,27 @@
   "step": "review",
   "status": "failed",
   "problems": [
-    "art or engine: slide 5: reader: “[photo of a man in glasses and a grey jacket]” — The man is not named or captioned, so I had to guess how he is connected to Vedanta.",
-    "art or engine: slide 5: desk: Set the dek to: 'For Vedanta Aluminium shareholders, the record date is Tuesday, 29 December. The buyback covers up to 8 crore shares.' Replace the uncaptioned portrait with a picture that needs no identification, such as an aluminium plant.",
-    "copy: slide 1: reader: “Nifty wakes up after a fall” — 'Wakes up' is a metaphor I had to decode. It could mean Nifty is recovering, but the text below only says today starts from the lower close. [repair refused: the new claim does not fit where the old one stood]",
-    "copy: slide 2: reader: “That is more than $91 a barrel.” — 'That' has no clear referent, since the previous sentence is about a fifth session of gains and tensions, not a price. [repair refused: the figure is still there]",
-    "copy: slide 2: reader: “GIFT Nifty was at 25,486.50, -0.01% vs previous close of 25,488.00.” — GIFT Nifty is never explained, the jump from oil to this number is not set up, and its previous close of 25,488.00 differs from the Nifty close of 25,465.20 on other slides with no explanation. [repair refused: the figure is still there]",
-    "copy: slide 2: desk: Replace the GIFT Nifty reading, stamped 17:41 IST on 23 December, with a code-written pre-open reading. If none exists, remove the whole GIFT Nifty sentence. [repair refused: the figure is still there]",
-    "copy: slide 2: desk: 25,486.50 has no confirmed fact: remove it [repair refused: the figure is still there]",
-    "copy: slide 3: reader: “AMD falls 8% vs previous close” — AMD is never introduced by what it does. I had to infer it is a US chip company, and the slides do not say what its fall means for Indian markets. [repair refused: copy must be a list of 1 entries]",
-    "copy: slide 3: Follow The Rupee Magazine is told twice (slides [3, 8]): remove it here and say something new from the slide's facts [repair refused: copy must be a list of 1 entries]",
-    "copy: slide 4: reader: “Today's 50 biggest Indian companies open from that weaker base.” — 'Today's 50 biggest' reads as if the list is new today, and I had to guess that it means the 50 companies in Nifty. [repair refused: copy must be a list of 1 entries]",
-    "copy: slide 4: 25,465.20 and 0.38% is told twice (slides [1, 4]): remove it here and say something new from the slide's facts [repair refused: copy must be a list of 1 entries]",
-    "copy: slide 5: reader: “Vedanta Aluminium shareholders see ₹425 per share buyback” — A buyback is only described as buying back shares. It does not say who can sell, how many shares or when. [repair refused: copy must be a list of 1 entries]",
-    "copy: slide 5: reader: “giving you a price to compare.” — It does not say what to compare ₹425 with, or why. [repair refused: copy must be a list of 1 entries]",
-    "copy: slide 5: reader: “That price is your reference point for the offer.” — 'Reference point' does not tell me what to do with the price or what it means for my shares. [repair refused: copy must be a list of 1 entries]",
-    "copy: slide 7: reader: “Middle East tensions, a fifth session.” — This fragment does not say what happened in the fifth session. I needed slide 2 to know that Brent rose. [repair refused: adds: 40 words on the slide (≤ 38)]",
-    "copy: slide 7: $91 a barrel is told twice (slides [2, 7]): remove it here and say something new from the slide's facts [repair refused: adds: 40 words on the slide (≤ 38)]",
-    "copy: slide 7: desk: Set the headline to: 'Brent above $91 puts fuel costs in focus'. [repair refused: adds: 40 words on the slide (≤ 38)]",
-    "animation: slide 1: cover loop: fail: the whole balloon and basket lift, drift and drop back instead of the cloth gently swelling; the basket should stay still, the balloon rises across the body text, and slide 1 shows a see-through double of the balloon and basket. [no new clip: other findings are open]",
-    "engine: still open: ✗ Cover motion reviewed"
+    "art or engine: slide 5: reader: “Vedanta Aluminium shareholders see ₹425 per share buyback” — The photo label says 'Vedanta' but the headline says 'Vedanta Aluminium', and the slides do not explain how the two are related.",
+    "copy: slide 2: reader: “GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00.” — It jumps from oil to Nifty futures with no link. The 'previous close' of 25,488.00 also differs from Nifty's 25,465.20 close, and the slide does not say it is the futures' own close. I could not [repair refused: copy must be a list of 2 entries]",
+    "copy: slide 7: reader: “Watch transport and paint company costs.” — It does not explain why oil affects paint companies, and the headline only mentions fuel costs. [repair refused: adds: 43 words on the slide (≤ 38)]",
+    "copy: slide 7: $91 is told twice (slides [2, 7]): remove it here and say something new from the slide's facts [repair refused: adds: 43 words on the slide (≤ 38)]",
+    "copy: slide 7: desk: Change the headline to 'Brent above $91 puts company costs in focus'. Change the first bullet to 'Brent climbed above $91 a barrel on Tuesday.' Change the second to 'Crude affects input costs for transport and paint companies.' The pack does not confirm that fuel costs rose or that oil stayed  [repair refused: adds: 43 words on the slide (≤ 38)]"
   ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 49.8,
+      "seconds": 52.6,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/audit.txt": "778c54b2068a98ce228dea755b9be1dc28cb3999657f746ed485a928e49bc28a"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/audit.txt": "709b53a6bc32ed337c27a2ef57090d012d13e871a7fed33bf688d857c285f301"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/desk.md": "62e773cefb524579becf7c231143e0d302f03a14f9d08ee5550f474863e350b1",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/cold-read.json": "4ddec7746a598baab0a498a2a35d37be397d3b49e1547d7ba84b0aedbcf30d40"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/desk.md": "7e5fceadcb5129aa366c80a7f6d6ba03be2d401e7f0e8014e78264d98cda01ec",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/cold-read.json": "ade96960fcc4a73b1aebe4d5d2892a35eb22074cdc1cf247888a128ab1337ae3"
   },
-  "at": "2026-12-23T12:21:40+00:00",
-  "req": "build-20261223-163320-premarket-2026-12-23",
-  "attempt": "51329290556.1"
+  "at": "2026-12-23T16:23:39+00:00",
+  "req": "build-20261223-214407-premarket-2026-12-23",
+  "attempt": "51378963246.1"
 }

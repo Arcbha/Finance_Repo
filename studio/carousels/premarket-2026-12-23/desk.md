@@ -12,3 +12,17 @@ Why: The GIFT Nifty timing is wrong for a pre-open post, slide 5 omits the recor
 Cold read: FAIL — 15 problem(s) in cold-read.json
 Voice: FAIL
 Verdict: 4 fixes
+
+## Final · combined review (2026-12-23T16:23:39+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 6bd71a8125ee9f18
+
+- Fix slide 7: Change the headline to 'Brent above $91 puts company costs in focus'. Change the first bullet to 'Brent climbed above $91 a barrel on Tuesday.' Change the second to 'Crude affects input costs for transport and paint companies.' The pack does not confirm that fuel costs rose or that oil stayed above 
+- Fix slide 5: Replace the dek with 'Vedanta Aluminium shareholders: the ₹3,400 crore buyback's record date is Tuesday, 29 December.' This drops the 'price to compare' nudge and adds the date holders need.
+- Fix slide 3: Change the headline to 'Advanced Micro Devices falls 8% vs previous close' so the company appears by its full name.
+
+Why: The figures and dates hold, but slide 7 overstates the oil fact, slide 5 nudges a comparison and omits the record date, and slide 3 does not give the company's full name.
+Cold read: FAIL — 10 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 4 fixes
