@@ -670,7 +670,8 @@ def validate(plan, n, notes, slug="", skeleton=None):
         out.append(f"structure: LOCK-IN type must be one of {', '.join(LOCKIN)}")
     try:                         # the audit's "Writing: named" rule on every headline, before any render (test 6: the cover's
         from editorial import headline_issues                  # "Gold slips abroad, rupee matters at home" named nothing)
-        lines = [printed(x) for x in slides]
+        import grammar               # line by line, as the render reads it: joined, a bullet's first word passed for a name (E-137)
+        lines = [w for x in slides for w in grammar.words_of([x.get(k) for k in ("heading", "dek", "rows", "items", "bullets", "copy")])]
         out += headline_issues([(x["n"], x.get("heading", "")) for x in slides if x["n"] < n], lines)
     except ImportError:
         pass

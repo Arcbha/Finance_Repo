@@ -1432,3 +1432,10 @@ planner's locked heading and dek stay, and so do slides it did not write.
 **Rule.** Line breaks and type sizes are the code's to set. `cover_build.fit_type` sets the claim's own words again, on fewer lines at a
 ladder size, and accepts a setting only when the browser and the cover checks pass it. Only what is left goes back to Opus.
 **Check.** `test_cover_build.py::test_a_claim_too_tall_is_set_again_by_code`.
+
+## E-137 · 2026-12-23 · The plan passed a headline the render refuses
+**Symptom.** premarket-2026-12-23, slide 7 "Oil bills may climb for fuel users": passed at the plan, failed "Writing: named, one home, no
+gloss" at the render (rehearsed, nothing bought).
+**Cause.** The plan check joined each slide's lines into one string, so "Oil", the first word of a bullet, read as a name in mid-sentence.
+**Rule.** A check run early reads its text split the way the render's gate does.
+**Check.** `test_fresh_post.py::test_a_bullets_first_word_is_no_name_for_the_headline`.
