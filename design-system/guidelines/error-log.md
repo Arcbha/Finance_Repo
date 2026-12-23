@@ -1670,3 +1670,12 @@ the floor is 6%; the kite also flew through the headline) and the post stopped, 
 nothing else is open, the post goes on with its still cover and ends as needs-repair, the missing animation named (decision card
 2026-12-23). An outage, another finding or a clip the review refuses still stops it; a new request tries a clip again.
 **Check.** `engine/test_still_cover.py` · `python3 engine/rehearse.py <slug> --fault clip`.
+
+## E-164 · 2026-12-23 · One heading without a name took back a finished repair of six slides
+**Symptom.** Run 8 of premarket-2026-12-23: all six slides got accepted words, the render after them failed "Writing: named, one home, no
+gloss" on slide 7 ("Rising crude can lift company costs"), and the whole round was taken back.
+**Cause.** The post's writing rules were first looked at after the repair's render; the model was told to drop $91 and not that a heading needs
+a name; "Brent" counted as no name because no line used it mid-sentence. The reader's "told twice" also named the two follow calls.
+**Rule.** A repaired slide is checked against the writing rules before it is accepted, and asked again with the reason. Market names are names
+wherever they stand. The house's two follow calls are never a repeat.
+**Check.** `engine/test_repair_round.py` (last two).

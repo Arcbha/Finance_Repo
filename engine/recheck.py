@@ -123,7 +123,7 @@ def words(slug, skip):
 def asked_before(old, changed):
     """the first review's findings on the changed slides, for the desk (which knows the story), never for the blind reader"""
     out = [f"slide {c.get('slide')}: unclear “{c.get('line')}”" for c in old.get("confusions") or [] if c.get("slide") in changed]
-    out += [f"{r.get('figure')} told twice (slides {r.get('slides')})" for r in old.get("repeats") or []]
+    out += [f"{r.get('figure')} told twice (slides {r.get('slides')})" for r in cold_read.told_twice(old)]
     desk = old.get("desk") if isinstance(old.get("desk"), dict) else {}
     out += [f"slide {f.get('slide')}: {f.get('change')}" for f in desk.get("fixes") or [] if isinstance(f, dict)]
     return "; ".join(out)[:1500] or "nothing in words"

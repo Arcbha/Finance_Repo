@@ -509,6 +509,12 @@ def save(slug, data, reader="unknown"):
     return rec
 
 
+def told_twice(rec):
+    """the reader's repeats, without the two follow calls: the house puts one on slide 3 and one on the last slide of every post
+    (engine/CAROUSEL.md § Slide 3), and the repair was asked to remove the one on slide 3 (premarket-2026-12-23, E-164)"""
+    return [r for r in rec.get("repeats") or [] if not re.match(r"\W*follow\b[^\d]*$", str(r.get("figure") or ""), re.I)]
+
+
 def verdict(d, rec):
     out = []
     for k in ("what", "why", "soWhat"):
@@ -516,7 +522,7 @@ def verdict(d, rec):
             out.append(f"the reader could not say {k} in a sentence")
     for c in rec.get("confusions") or []:
         out.append(f"slide {c.get('slide')}: ‘{str(c.get('line', ''))[:60]}’ — {str(c.get('why', ''))[:90]}")
-    for r in rec.get("repeats") or []:
+    for r in told_twice(rec):
         out.append(f"slides {r.get('slides')}: {r.get('figure')} told twice")
     try:
         if int(rec.get("score") or 0) < PASS_SCORE:
