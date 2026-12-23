@@ -1557,3 +1557,11 @@ notes.md `F90`; the repair round's render (preflight.fix) wrote it into carousel
 **Rule.** Once slide 2 is rendered (out/02.*), the reading stays; a new one only goes in before the slides exist (with E-146's
 after-the-open rule). `gift_nifty.printed`.
 **Check.** `test_gift_nifty.py::test_a_rendered_slide_two_keeps_its_reading`.
+
+## E-151 · 2026-12-23 · A cover clip the review had refused stopped every later try of the post
+**Symptom.** premarket-2026-12-22, test 19's second try: "Review held (no call): audit.txt is not PASS". Nothing ran, nothing could.
+**Cause.** The repair round left the refused clip open, so the audit kept "✗ Cover motion reviewed". A ✗ holds the review, and only a
+review's findings start a repair round: each waited for the other.
+**Rule.** When that ✗ is the only one, a new build request first takes the loop again once, told why it was refused
+(`repair_round.loop_again`), and then the review runs with its own repair round left.
+**Check.** `test_repair_round.py::test_a_new_request_takes_the_refused_loop_again_instead_of_holding_the_review_forever`.
