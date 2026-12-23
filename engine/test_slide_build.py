@@ -53,6 +53,18 @@ class SlideBuild(unittest.TestCase):
         held = {**s, "cite": "F03", "heading": "Nvidia rose 11% on 17 Dec."}
         self.assertTrue(any("not verified" in p for p in slide_build.problems(2, held, None, None, pack, self.allowed)))
 
+    def test_a_paragraph_that_would_print_past_three_lines_is_sent_back(self):
+        # test 21 rehearsal (2026-12-24): a 203-character body ran to four lines on slide 6 (E-191)
+        long = ("GETCO (Gujarat Energy Transmission Corporation) awarded the letter of intent (a formal offer to supply) for power "
+                "transformers. Voltamp will execute the order within 16 months from the commencement date.")
+        s = {"layout": "statement", "heading": "Voltamp gets an order", "dek": "Shareholders have a new project.", "block": "para", "copy": [long]}
+        self.assertTrue(any("past three lines" in x for x in slide_build.problems(6, s, None, None, {}, ["statement"])))
+        s["copy"] = ["Gujarat's grid company GETCO chose Voltamp to supply power transformers within 16 months."]
+        self.assertFalse(any("past three lines" in x for x in slide_build.problems(6, s, None, None, {}, ["statement"])))
+        gift = "GIFT Nifty (overnight Nifty futures) was at 25,781.00, +0.29% vs previous close of 25,706.50 in futures."
+        s["copy"] = ["US chipmakers rallied for a second session.", gift]
+        self.assertFalse(any("past three lines" in x for x in slide_build.problems(2, s, None, None, {}, ["statement"])))
+
     def test_a_body_line_loses_the_heading_figure_it_repeats(self):
         # test 21, third try (2026-12-24): five rounds kept "to $3,706.70 per ounce" under a heading with the same price (E-182)
         s = {"heading": "Spot gold climbs to $3,706.70 per ounce", "dek": "A weaker dollar helped.",

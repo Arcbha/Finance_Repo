@@ -1907,3 +1907,8 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - Symptom: test 21's fourth try (premarket-2026-12-18-v2) passed slide words, copy, the cover call and layout, then the free dry run stopped: "preflight (financial): slide 1: numbers outside fact ['6']". The cover's dek said "GIFT Nifty was up 0.29% at 6:33 am."; notes F90 says "06:33 IST". Nothing was bought.
 - Cause: the financial check compared figures as typed, so a leading zero made one time two numbers.
 - Rule: figures are compared without leading zeros (`edition.same_number`, used by `edition.copy_errors` and `editorial_coordinator.nums`). A wrong time still stops the render. Test in engine/test_edition.py.
+
+## E-191 · 2026-12-24 · A 203-character body printed four lines and no layout change mended it
+- Symptom: the free rehearsal of test 21 (premarket-2026-12-18-v2) from the trial render: the final render refused slide 6 (Voltamp) for "a 4-line paragraph" (gate "Paragraphs", ≤ 3). autofix recomposed it full-width and it still ran to four lines. The next stop would have been a words repair after the pictures were bought.
+- Cause: slide words were checked as a word count (31, under the limit), never as printed lines. At the body size a line holds 45–52 characters.
+- Rule: `slide_build.problems` sends back a para body over 160 characters with "cut it to ≤ 140", in the same slide-words call, before any picture. Code's GIFT Nifty line is not counted. Test in engine/test_slide_build.py.

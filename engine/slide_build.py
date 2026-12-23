@@ -188,6 +188,15 @@ def public(s):
     return {k: s.get(k) for k in ("kicker", "heading", "dek", "rows", "items", "bullets", "copy") if s.get(k)}
 
 
+# the render's gate "Paragraphs" (≤ 3 lines) in characters: at the body size a line holds 45–52 (measured on test 21's render,
+# 2026-12-24); a 203-character body ran to four lines on slide 6 and no layout change mended it (E-191). The GIFT Nifty line is code's
+PARA_CHARS, PARA_TARGET = 160, 140
+
+
+def para_chars(s):
+    return len(" ".join(str(x) for x in s.get("copy") or [] if not re.search(r"GIFT Nifty.*vs previous close", str(x))))
+
+
 def problems(n, s, prev, nxt, pack, allowed):
     """everything wrong with one slide, as lines the model can act on"""
     import repair
@@ -219,6 +228,9 @@ def problems(n, s, prev, nxt, pack, allowed):
             out.append(f"block {b} has {len(body)} entries (≤ {cap})")
         if b == "rows" and any(not isinstance(r, dict) or not r.get("name") or not r.get("value") for r in body):
             out.append("every row needs a name and a value")
+    if b == "para" and (long := para_chars(s)) > PARA_CHARS:
+        out.append(f"the paragraph is {long} characters and prints past three lines: cut it to ≤ {PARA_TARGET} characters "
+                   "(a shorter gloss, one clause less)")
     total = visible_words(s)
     limit = slide_word_limit(s)
     if total > copy_limit(s) and total <= limit:
