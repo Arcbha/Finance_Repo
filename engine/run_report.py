@@ -169,8 +169,10 @@ def reconcile(name, root=HERE):
             count(metered, str(m.get("model")), int(m.get("requests") or 0) if m.get("model") == "deepseek" else 1)
         for s in (m.get("per_stage") or []) if m.get("model") == "deepseek" else []:
             count(logged, "deepseek", int(s.get("requests_attempted") or s.get("turns") or 0))
+    probed = False                                             # the start-up check asks DeepSeek one ~40-token question
     for r in jsonl(d / "steps.jsonl"):
         if r.get("run") == run:
+            probed = probed or r.get("step") == "controller:readiness"
             for c in r.get("calls") or []:
                 if c.get("usd") == 0:                      # a picture found on disk: nothing was asked
                     continue
@@ -184,6 +186,9 @@ def reconcile(name, root=HERE):
     out = []
     for k in sorted({k for b in (metered, logged) for k, v in b.items() if v}):
         a, b = metered.get(k, 0), logged.get(k, 0)
+        if k == "deepseek" and probed and a == b + 1:
+            out.append(f"deepseek {a} = {b} + the start-up check")
+            continue
         out.append(f"{k} {a} = {b}" if a == b else f"{k} {a} metered" if k == "seedance" else   # no stage row for the cover loop
                     f"{k} {b} called, not metered" if not a else f"{k} {a} metered, {b} in stage records ✗")
     return " · ".join(out)

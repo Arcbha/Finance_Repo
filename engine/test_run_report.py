@@ -81,3 +81,11 @@ def test_a_rehearsal_reads_its_own_folder_not_its_editions(tmp_path, monkeypatch
     (tmp_path / "studio/schedule/build" / f"{RUN}.json").write_text(json.dumps({"slug": f"{SLUG}-v9", "started": "2099-01-04T01:00:00+00:00"}))
     got = run_report.report(RUN, tmp_path)
     assert got["slug"] == f"{SLUG}-v9" and got["stages"]["plan"]["models"]["sol"]["calls"] == 1
+
+
+def test_the_start_up_question_is_not_a_mismatch(tmp_path, monkeypatch):
+    make(tmp_path, monkeypatch, {}, sol())
+    steps = tmp_path / "studio/carousels" / SLUG / "steps.jsonl"
+    assert "deepseek 3 metered, 2 in stage records" in run_report.reconcile(RUN, tmp_path)
+    steps.write_text(steps.read_text() + "\n" + json.dumps({"run": RUN, "step": "controller:readiness", "status": "done"}))
+    assert "deepseek 3 = 2 + the start-up check" in run_report.reconcile(RUN, tmp_path)
