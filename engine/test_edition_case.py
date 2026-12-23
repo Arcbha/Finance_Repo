@@ -76,7 +76,7 @@ class SaidInAnArticle(unittest.TestCase):
 
 
 class WritingRulesBeforePictures(unittest.TestCase):
-    """E-167: the audit's writing gate stopped three stories at the render, after every picture was bought"""
+    """E-169: the audit's writing gate stopped three stories at the render, after every picture was bought"""
     def spec(self, line):
         return {"slides": [{"type": "cover", "heading": "Belrise Industries hit a record"},
                            {"heading": "Belrise Industries earns 13.5%", "dek": "AE Group keeps more of each sale.", "block": "para", "copy": [line]},

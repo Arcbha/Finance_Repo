@@ -40,3 +40,17 @@ Why: Slide 6 gets the day of the close wrong, slide 5's holding deadline can mis
 Cold read: FAIL — 9 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 4 fixes
+
+## Final · combined review (2026-12-23T17:15:16+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 3c61e7c4a559a640
+
+- Fix slide 6: Replace the body line 'The buyback price is higher than today's close, which is the figure owners keep in mind.' with 'Vedanta Aluminium's buyback covers up to 8 crore shares.' Today's session has not opened, and ₹343.75 is Tuesday's close.
+- Fix slide 5: Replace the dek with 'The board approved a ₹3,400 crore buyback. Vedanta Aluminium shareholders' eligibility is fixed on record date Tuesday, 29 December.' The words 'hold the shares by' could wrongly suggest that buying on 29 December qualifies.
+- Fix slide 7: Change the headline to 'Brent above $91 puts costs in focus'. Change the first bullet to 'Brent climbed above $91 a barrel on Tuesday.' Change the second to 'Watch fuel costs at transport companies and input costs at paint companies.' The pack confirms neither higher fuel costs nor that oil 'stayed'
+
+Why: The figures match the pack, but slide 6 has the wrong day, slide 5's record date wording can mislead, and slide 7 claims more than the facts show.
+Cold read: FAIL — 8 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 4 fixes

@@ -890,3 +890,27 @@ def test_the_two_follow_calls_are_not_a_repeat():
     import cold_read
     rows = [{"slides": [3, 8], "figure": "Follow The Rupee Magazine"}, {"slides": [2, 7], "figure": "Brent above $91"}]
     assert cold_read.told_twice({"repeats": rows}) == rows[1:]
+
+
+# ---- run 9 of premarket-2026-12-23: the desk's quoted wording printed the figure the reader wanted gone (E-166)
+
+def test_the_desks_quote_loses_the_figure_that_has_to_go():
+    said = rr.own_words("Change the headline to 'Brent above $91 puts costs in focus'. Change the second to 'Watch fuel costs at transport "
+                        "companies.' It claims oil 'stayed' above $91.", {"91"})
+    assert said.startswith("Change the headline to [your own words, without 91]. Change the second to 'Watch fuel costs")
+
+
+def test_only_the_gift_sentence_of_a_paragraph_goes():
+    one = ["Brent rose for the fifth session. GIFT Nifty was at 25,478.00."]
+    assert rr.without_gift(one) == ["Brent rose for the fifth session."] and rr.without_gift(["a. b."]) == ["a. b."]
+
+
+def test_a_refusal_names_every_fault_and_the_ask_names_the_figure(post, monkeypatch):
+    spec = json.loads((post.d / "carousel.json").read_text())
+    n, s = 2, spec["slides"][1]
+    s["heading"] = "Shares sold at ₹800"
+    found = [rr.finding("copy", "₹800 is told twice", n, {"800"})]
+    assert '"must_not_print"' in rr.request(spec, {n: found}, {})
+    monkeypatch.setattr(rr, "complaints", lambda sp, k, pack, seen=[]: {"long": "40 words on the slide (≤ 38)"} if seen or seen.append(1) else {})
+    _, why = rr.one_answer(spec, n, found, {"copy": ["New shares make each old one a smaller part."]}, {}, None)
+    assert "40 words" in why and "still there: 800" in why

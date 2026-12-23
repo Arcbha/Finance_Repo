@@ -1690,7 +1690,16 @@ a name; "Brent" counted as no name because no line used it mid-sentence. The rea
 wherever they stand. The house's two follow calls are never a repeat.
 **Check.** `engine/test_repair_round.py` (last two).
 
-## E-166 · 2026-12-23 · Correct figures and plain words refused by checks that read names too narrowly
+## E-166 · 2026-12-23 · The desk's own wording kept printing the figure the reader wanted gone
+**Symptom.** Run 9 of premarket-2026-12-23: slide 7 was refused three times; two answers copied the desk's quoted "Brent above $91 …" although the
+reader's "told twice" asked for $91 to go.
+**Cause.** Both findings went out side by side with only a note. A refusal named the first fault, 40 words of 38, and not the figure.
+**Rule.** Quoted wording that prints a figure to remove goes out as a gap. The ask lists `must_not_print`. A refusal names every fault. Only the GIFT
+Nifty sentence leaves a paragraph, not the whole paragraph. "Fell 8%" gets its "of its value" from code. An answer that is only too long goes to
+the short try whole.
+**Check.** `engine/test_repair_round.py` (last three).
+
+## E-168 · 2026-12-23 · Correct figures and plain words refused by checks that read names too narrowly
 **Symptom.** On three saved 21 December stories the fact check threw out 5 of 19 correct figures, and on three real pre-market posts it kept
 28 of 42 facts where 32 were backed. "Drivers rent the battery" failed as a shortened "Battery Smart".
 **Cause.** The check wanted the company's name in the same sentence as its figure, did not read "Rs" as ₹ or "risen/grew/fallen" as a
@@ -1699,7 +1708,7 @@ direction, and split a clause at "as much as". The short-name check ignored capi
 A slide's own words still name the owner. A short name counts as written or in capitals.
 **Check.** `engine/test_edition_case.py`.
 
-## E-167 · 2026-12-23 · The writing rules were first read at the render, after every picture was bought
+## E-169 · 2026-12-23 · The writing rules were first read at the render, after every picture was bought
 **Symptom.** Three rehearsed stories (midday, evening, post-market) passed the plan, words and copy stages and all stopped at the render on
 "Writing: named, one home, no gloss": a glued definition, a slide opening on "It", a line ending on "this". The next run stopped there on
 "Jargon explained".

@@ -1,92 +1,49 @@
 {
- "at": "2026-12-23T16:52:46+00:00",
- "req": "build-20261223-221322-premarket-2026-12-23",
- "attempt": "51385284322.1",
+ "at": "2026-12-23T17:16:49+00:00",
+ "req": "build-20261223-223649-premarket-2026-12-23",
+ "attempt": "51390166761.1",
  "asked": true,
  "stages": {
   "review": {
    "status": "done",
-   "fixed": [],
+   "fixed": [
+    "slide 2: copy rewritten",
+    "slide 6: copy rewritten",
+    "slide 4: copy rewritten",
+    "slide 5: copy rewritten"
+   ],
    "left": [
-    {
-     "owner": "engine",
-     "slide": null,
-     "what": "the repair was taken back, it opened: ✗ Writing: named, one home, no gloss",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 2,
-     "what": "reader: “GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00.” — It jumps from oil to Nifty futures with no link. The 'previous close' of 25,488.00 also differs from the Nifty close of 25,465.20 on slide 1, and the slide does not say it is a different close. ",
-     "drop": []
-    },
     {
      "owner": "copy",
      "slide": 3,
-     "what": "reader: “Advanced Micro Devices falls 8% vs previous close” — The story jumps to a US chip stock that nothing before it set up. No reason for the chip selloff is given, and no effect on Indian stocks is explained.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 5,
-     "what": "reader: “Vedanta Aluminium shareholders see ₹425 per share buyback” — 'See' does not say whether this is an offer, an approval or a payment. I had to read the lines below to work it out.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 6,
-     "what": "reader: “The buyback price is higher than today's close, which is the figure owners keep in mind.” — The line above says the fall was 'yesterday', but this says 'today's close', so I don't know which day ₹343.75 is from. I also had to guess whether 'the figure' means the buyback price or the close, ",
+     "what": "reader: “AMD (the US chipmaker) fell as part of Tuesday's wider semiconductor selloff.” — It does not say why chip stocks were sold or what this means for Indian stocks, so I had to guess why it is in this story. [repair refused: adds: % of what? 'AMD (the US chipmaker) fell 8% on Tuesda' (name it with the word of: “17% of …”)]",
      "drop": []
     },
     {
      "owner": "copy",
      "slide": 7,
-     "what": "reader: “Watch transport and paint company costs.” — The slide never says why oil affects paint companies.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 4,
-     "what": "Nifty's Tuesday fall (0.38% / 97.35 points) is told twice (slides [1, 4]): remove it here and say something new from the slide's facts",
+     "what": "reader: “Watch transport and paint company costs.” — Transport uses fuel, but the slides never explain why oil prices affect paint companies. [repair refused: adds: 40 words on the slide (≤ 38)]",
      "drop": []
     },
     {
      "owner": "copy",
      "slide": 7,
-     "what": "Brent above $91 is told twice (slides [2, 7]): remove it here and say something new from the slide's facts",
+     "what": "Brent above $91 is told twice (slides [2, 7]): remove it here and say something new from the slide's facts [repair refused: adds: 40 words on the slide (≤ 38)]",
      "drop": [
       "91"
      ]
     },
     {
      "owner": "copy",
-     "slide": 3,
-     "what": "Follow The Rupee Magazine is told twice (slides [3, 8]): remove it here and say something new from the slide's facts",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 6,
-     "what": "desk: Replace the body with: \"The buyback price of ₹425 is higher than Tuesday's close of ₹343.75.\"",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 5,
-     "what": "desk: Replace the dek, so it gives the full company name and does not suggest that buying on 29 December qualifies, with: \"Vedanta Aluminium shareholders: Vedanta Aluminium Metal's board approved a ₹3,400 crore buyback. The record date is Tuesday, 29 December.\"",
-     "drop": []
-    },
-    {
-     "owner": "copy",
      "slide": 7,
-     "what": "desk: Change the headline to \"Brent above $91: costs to know\", the first bullet to \"Brent crude climbed above $91 a barrel on Tuesday.\" and the second to \"Paint makers use oil-based inputs, so costlier crude can raise their costs.\" [say it without 91: another slide already prints it]",
+     "what": "desk: Change the headline to 'Brent above $91 puts costs in focus'. Change the first bullet to 'Brent climbed above $91 a barrel on Tuesday.' Change the second to 'Watch fuel costs at transport companies and input costs at paint companies.' The pack confirms neither higher fuel costs nor that oil 's [repair refused: adds: 40 words on the slide (≤ 38)]",
      "drop": []
     }
    ],
    "asked": true,
    "retry": false,
    "seen": {
-    "01.mp4": "92f1afe80cb87a279d694e6fc058da331ce591ef65275344a7540ec02e9058bd",
+    "01.mp4": "40dc87b26a406048df3ccbf71213c5c1db10a3792dec4becd13012b9b3cdc7ff",
     "02.png": "11c9a58eabc7530e0b55c5138181d7911a34cc601e1477a6d6ea77dc3ca153d0",
     "03.png": "66eb3ec17b6b7e14bff115f7f62b94bd042d8546de04e94d998a87961be25bfd",
     "04.png": "3f9707fba3f3c6801970588d3ebe06d13c6a9f20c2ff15baedc748788252afd5",

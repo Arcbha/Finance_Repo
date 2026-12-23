@@ -147,7 +147,7 @@ def has_anchor(headline, names, companies=()):
     if any(c.split()[0].lower() in h.lower() for c in companies if c.strip()):
         return True
     for w in re.findall(r"[A-Za-z][\w&'’.-]*", h):
-        w = w.strip(".’'")
+        w = re.sub(r"['’]s$", "", w.strip(".’'"))          # "Brent's rise" names Brent
         if (len(w) >= 2 and w.isupper() and w not in ANCHOR_STOP) or (w in names and w.lower() not in STARTERS):
             return True
     return False

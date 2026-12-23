@@ -679,7 +679,7 @@ def validate(plan, n, notes, slug="", skeleton=None):
         import grammar               # line by line, as the render reads it: joined, a bullet's first word passed for a name (E-137)
         lines = [w for x in slides for w in grammar.words_of([x.get(k) for k in ("heading", "dek", "rows", "items", "bullets", "copy")])]
         out += headline_issues([(x["n"], x.get("heading", "")) for x in slides if x["n"] < n], lines)
-        # the plan's heading and dek are locked, so a pointless "It …" or a glued definition in them is caught here (E-167)
+        # the plan's heading and dek are locked, so a pointless "It …" or a glued definition in them is caught here (E-169)
         printed_lines = [(x["n"], [x[k] for k in ("heading", "dek") if isinstance(x.get(k), str) and x[k].strip()]) for x in slides if x["n"] < n]
         out += referent_issues(printed_lines) + definition_issues(printed_lines, glossary_terms())
         out += jargon_issues([(k, x) for k, xs in printed_lines for x in xs])
