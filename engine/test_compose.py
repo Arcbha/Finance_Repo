@@ -70,3 +70,13 @@ class StageReportTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_a_leader_is_named_with_the_photo():
+    """the review could not tell whose photo slide 5 of premarket-2026-12-23 showed"""
+    import compose
+    import grammar
+    pic = "studio/carousels/x/assets/leader-anil-agarwal.jpg"
+    assert compose.who_is_it(pic) == "Anil Agarwal · Vedanta"
+    assert compose.who_is_it("assets/seedream/ship.png") == "" and compose.who_is_it(None) == ""
+    assert {"anil", "agarwal", "vedanta"} <= grammar.public_tokens({"heading": "A buyback", "seedreamAssets": [pic]})

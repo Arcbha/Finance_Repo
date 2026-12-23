@@ -1530,3 +1530,14 @@ The next build waited behind it.
 A repair round notes its files and findings before it changes anything (`.repair-start/`); the next run puts them back and starts it again.
 **Check.** `python3 engine/rehearse_crash.py <slug>` kills the build at every answer, picture and stage and counts the requests; `--lost`
 takes the machine away too. Run it after a change to the controller's stages or to a paid call. Tests: `test_run_save.py`, `test_fresh_sources.py`.
+
+## E-146 · 2026-12-23 · The first review of a live story: a see-through balloon, and good rewrites thrown away
+**Symptom.** Run 2 of premarket-2026-12-23 reached the Sonnet review and stopped. The cover clip showed the balloon twice, see-through,
+and let it rise over the words; six slides kept their unclear words; slide 2 held a 17:41 GIFT Nifty reading; slide 5's face had no name.
+**Cause.** The loop's cut dissolves its last frames into the first, so a take that never returned read as a perfect seam. The repair
+round refused a paragraph sent as text instead of a list, dropped a whole answer for one bad field, and counted the reader's leftover
+confusions as a stop, so nothing it had fixed was looked at again. Every run read GIFT Nifty afresh, also after the open.
+**Rule.** A cycle whose cut is far from its opening plays forward and back; a subject that passes behind bare words is refused by code
+before the paid review. The repair keeps every field that passes. Only the reader's lines may stay open. A reading after 09:15 never
+replaces the morning's. A leader's photo carries the name.
+**Check.** `test_loop_ghost.py`, `test_repair_round.py` (last three), `test_gift_after_open.py`, `test_compose.py`.

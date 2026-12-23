@@ -293,6 +293,9 @@ def public_tokens(s):
                 v = v.get("text")
             pub += words_of(v)
     f = s.get("follow")
+    if s.get("seedreamAssets"):                         # the name the composer prints with a leader's photo
+        import compose
+        pub.append(compose.who_is_it(s["seedreamAssets"][0]))
     pub += [f] if isinstance(f, str) and f != "own" else [f.get("text", "")] if isinstance(f, dict) else []
     pool = set()
     for t in pub:

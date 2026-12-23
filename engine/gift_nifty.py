@@ -19,6 +19,7 @@ import json
 import re
 import sys
 import urllib.request
+from datetime import datetime
 from decimal import Decimal, ROUND_HALF_UP
 from http.cookiejar import CookieJar
 from pathlib import Path
@@ -159,6 +160,20 @@ def fitting_line(r, others):
     return line if len(" ".join([*map(str, others), line])) <= PARA else line.replace(" (overnight Nifty futures)", "")
 
 
+def after_open(slug, r):
+    """a reading stamped after 09:15 IST on the post's own day is no pre-open reading. A cover picked late, or a test finished in the
+    afternoon, replaced the morning's figure with it, and the desk refused slide 2 (premarket-2026-12-23, 17:41 IST; E-146)"""
+    import morning
+    at = re.match(r"(\d{1,2}-\w{3}-\d{4}) (\d{2}:\d{2})", str(r.get("at") or ""))
+    if not at:
+        return False
+    try:
+        when = datetime.strptime(f"{at[1]} {at[2]}", "%d-%b-%Y %H:%M")
+    except ValueError:
+        return False
+    return when >= datetime.fromisoformat(f"{morning.slug_day(slug)}T09:15")
+
+
 def add_to_notes(slug, r):
     """`F90` as a row of the notes table (cited like any fact) + the reading in gift-nifty.json"""
     d = ROOT / "studio/carousels" / slug
@@ -214,6 +229,9 @@ if __name__ == "__main__":
         if not r:
             print(f"GIFT Nifty not read: {why}")
             sys.exit(1)
+        if after_open(sys.argv[2], r) and reading(sys.argv[2]):
+            print(f"GIFT Nifty: the reading of {reading(sys.argv[2])['at']} stays; {r['at']} is after the market opened")
+            sys.exit(0)
         add_to_notes(sys.argv[2], r)
         print(f"GIFT Nifty {r['value']} ({r['pct']} vs previous close {r['previousClose']}) → notes.md `{KEY}`")
         sys.exit(0)
