@@ -195,7 +195,9 @@ def fix(slug):
     if np_.exists():
         notes = np_.read_text()
         said = " ".join(public_text(sl) for sl in spec.get("slides") or []).replace("*", "")
-        sentences = [x.strip() for x in re.split(r"(?<=[.!?])\s+|\n", said) if len(x.strip()) > 12]
+        # line by line: a headline has no full stop, and joined to the paragraph under it the map named a sentence no slide prints (E-193)
+        sentences = [x.strip() for sl in spec.get("slides") or [] for line in grammar.words_of(sl)
+                     for x in re.split(r"(?<=[.!?])\s+|\n", line.replace("*", "")) if len(x.strip()) > 12]
         sn = script_check._norm(said)
         for k in ("HOOK", "REHOOK 1", "REHOOK 2"):
             m = re.search(rf"^({k}\b[^:\n]*:\s*)(.+)$", notes, re.M)
