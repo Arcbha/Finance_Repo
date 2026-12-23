@@ -173,7 +173,7 @@ def refreshed(d, urls, have):
         try:
             data, method = read_once(d, url)
             late = edition_clock.too_new(d.name, data.get("published"))
-            if late:                                      # an earlier copy of it is no better (E-171)
+            if late:                                      # an earlier copy of it is no better (E-170)
                 saved.pop(url, None)
                 raise OSError(late)
             body = "\n\n".join(data.get("paragraphs") or [])
