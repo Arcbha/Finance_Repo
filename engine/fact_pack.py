@@ -253,6 +253,16 @@ def dated(text, source):
                                        for s in re.split(r"(?<=[.!?])\s+|\n+", source))
 
 
+def stated(text, source):
+    """a fact without a figure ("not all of these shares will come for sale, promoters hold a sizable portion"): one passage of the
+    source, two sentences at most, holds four in five of its words and says yes or no, up or down, as it does (E-186)"""
+    said = lambda t: set(re.findall(r"[a-z]{4,}", t.lower()))  # noqa: E731
+    way = lambda t: tuple(bool(r.search(re.sub(r"\w-up\b", "", t))) for r in (fig_meaning.NEG, fig_meaning.UP, fig_meaning.DOWN))  # noqa: E731
+    want, parts = said(text), re.split(r"(?<=[.!?])\s+|\n+", source)
+    return len(want) >= 6 and any(len(want & said(p)) >= 0.8 * len(want) and way(p) == way(text)
+                                  for i in range(len(parts)) for p in (parts[i], " ".join(parts[i:i + 2])))
+
+
 def check(facts, texts, single_source=False, dates=False):
     """each fact's figures against the fetched texts: sources that print every figure of the row. dates: a deep dive also stands on
     what comes next and when, so a fact with a date and no figure counts once a source prints it (rehearsal of 2026-12-23)"""
@@ -269,6 +279,9 @@ def check(facts, texts, single_source=False, dates=False):
         if not figs and dates and any(dated(f.get("text", ""), texts[s]) for s in cited):
             backing = [s for s in cited if dated(f.get("text", ""), texts[s])]
             status, reason = "OK", "dated"
+        elif not figs and dates and any(stated(f["text"], texts[s]) for s in cited):
+            backing = [s for s in cited if stated(f["text"], texts[s])]
+            status, reason = "OK", "stated"
         elif not figs:
             status, reason = ("HOLD" if cited else "DROPPED"), "no_checkable_figure"
         elif len(backing) >= 2:

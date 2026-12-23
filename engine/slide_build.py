@@ -273,6 +273,21 @@ def problems(n, s, prev, nxt, pack, allowed):
     return out
 
 
+def blame(issue, slides):
+    """the slide that can act on "slide 4: 222.04 crore already said on slide 3": when slide 4 says it in its locked headline or dek
+    and slide 3 only in the body a call wrote, slide 3 leaves it out. Paid midday test of 2026-12-24: slide 4 was asked five times
+    for a change it may not make (E-186)"""
+    m = re.match(r"slide (\d+): (.+?) already said on slide (\d+) ", issue)
+    if not m:
+        return issue
+    n, what, home = int(m[1]), m[2], int(m[3])
+    figure = re.compile(rf"(?<![\d.]){re.escape(what.split()[0])}(?![\d.]*\d)")
+    held = lambda k: figure.search(" ".join(str(x) for x in (slides[k - 1].get("lockedCopy") or {}).values()).replace(",", ""))  # noqa: E731
+    if 1 < home < n and held(n) and not held(home) and slides[home - 1].get("lockedCopy"):
+        return f"slide {home}: leave {what} out of the body: slide {n} is the slide that tells it"
+    return issue
+
+
 def body_words(s):
     return sum(len(str(x).split()) for x in s.get("copy") or [] if s.get("block") in (None, "", "para") and x not in (s.get("heading"), s.get("dek")))
 
@@ -294,6 +309,7 @@ def check_all(spec, nums, pack, allowed):
     found = editorial.writing_issues(spec) + editorial.jargon_issues(lines) + [x for c in names for x in carousel.short_names([c], lines, "")]
     found += [f"slide {n}: {why}" for n, x in lines for why in edition_clock.wording(spec.get("slug"), x)]
     for x in found:
+        x = blame(x, sl)
         m = re.match(r"slide (\d+): ", x)
         n = int(m.group(1)) if m else 0
         if n and "the headline names nothing" in x and (sl[n - 1].get("lockedCopy") or {}).get("heading"):
@@ -657,6 +673,16 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         print(f"round {rnd + 1}: {len(ask_nums)} slide(s) asked, {len(todo) - len(fails)}/{len(todo)} valid")
         if not fails and not (unclear and rnd == 0):
             break
+    for n in sorted(fails or {}):          # the plan's own line passed Sol's checks: better than stopping the post (E-186)
+        s, own = spec["slides"][n - 1], start[n].get("copy")
+        if s.get("lockedCopy") and s.get("block") in (None, "", "para") and own and own != s.get("copy"):
+            had, s["copy"] = s.get("copy"), own
+            again = check_all(spec, todo, pack, allowed)
+            if n in again or len(again) >= len(fails):
+                s["copy"] = had
+            else:
+                print(f"slide {n}: the plan's own line is used, the rewrites kept failing")
+                fails = again
     for n, ps in sorted(unclear.items()):
         print(f"· slide {n} could be clearer (not blocking): {' · '.join(ps[:3])}")
     if said:

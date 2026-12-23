@@ -27,6 +27,9 @@ These rules replace the roundup and pre-market rules above:
 - "picks" are the 3-6 facts the post stands on. A fact may carry two slides when each prints different figures from it.
 - Pick a story shape and follow its spine: {shapes}. Resting, do not use: {resting}.
 - Every company by a name of two words or more, everywhere, the caption too ("Kalyan Jewellers", never "Kalyan").
+  Initials every reader knows ("NSE") may stand for the long name once a slide has printed it in full.
+- Every headline, slide 1's too, names a company or prints a figure: "How much stock could early investors unlock?" is refused,
+  "Early owners of 142 companies can soon sell" passes. A dek adds to its headline and never says its words again.
 - No headline that counts ("Three reasons", "Watch two dates"). No outline words as a headline or label ("The twist", "What to watch").
 Add to the JSON object:
  "deep": {{"lens": "<{lenses}>", "shape": "<shape>", "shapeWhy": "<why this story fits it, one line>",
@@ -34,7 +37,7 @@ Add to the JSON object:
    "effect": {{"slide": n, "text": "<the words on that slide that say what it does to profit, margins, earnings or funding costs>"}},
    "insight": {{"line": "<the non-obvious point>", "slide": <2 or 3>}},
    "dinnerNumber": {{"text": "<the one figure a reader repeats tonight, as printed on its slide>", "slide": n}},
-   "rupeeMaths": {{"text": "<a line with ₹, as printed on its slide>", "slide": n}},
+   "rupeeMaths": {{"text": "<a line with ₹ in plain words, as printed on its slide: 'At ₹532 a share, that is about ₹75,957 crore', never 'Worked example' or × and ≈>", "slide": n}},
    "screenshot": {{"slide": n, "why": "<why this slide stands alone when forwarded>"}}}}
 and to every slide from 2 to 7:
    "kind": "<{kinds}>" (what the slide is; neighbours differ, at least 4 kinds in the post),

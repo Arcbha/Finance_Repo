@@ -90,6 +90,15 @@ class SlideBuild(unittest.TestCase):
         self.assertEqual(len(found({**spec, "shape": "panorama"})), 1)
         self.assertEqual(found(spec), [])
 
+    def test_the_slide_that_can_change_is_asked(self):
+        """paid midday test of 2026-12-24: slide 4's locked dek held the figure, slide 3's written body repeated it, slide 4 was asked (E-186)"""
+        said = "slide 3: 222.04 crore already said on slide 2 — give it one home and say something new"
+        slides = [{}, {"lockedCopy": {"heading": "The exchange unlocks 90%"}}, {"lockedCopy": {"dek": "222.04 crore shares at ₹2,629"}}]
+        self.assertTrue(slide_build.blame(said, slides).startswith("slide 2: leave 222.04 crore out"))
+        slides[1]["lockedCopy"]["dek"] = "222.04 crore shares open"
+        self.assertEqual(slide_build.blame(said, slides), said)             # both locked: nothing to move
+        self.assertEqual(slide_build.blame("slide 3: other", slides), "slide 3: other")
+
     def test_rupees_are_written_one_way(self):
         rows = fact_pack.check([{"id": "F01", "text": "NSE trades at Rs 2,629", "sources": ["S01"]}], {"S01": "NSE shares were at Rs 2,629 on Friday."}, True)
         self.assertEqual((rows[0]["text"], rows[0]["status"]), ("NSE trades at ₹2,629", "OK"))
