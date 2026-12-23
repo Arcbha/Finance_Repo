@@ -42,12 +42,14 @@ def ask_for(change, **slide):
 
 
 def test_r04_a_figure_no_fact_holds_leaves_the_desks_wording():
+    """audit case R04"""
     got = ask_for("Change the headline to 'Capri raises ₹4,800 crore'.")
     assert "Capri raises" not in got and "no fact on this slide has 4800" in got
     assert ask_for("Change the headline to 'Capri raises ₹3,500 crore'.") == "desk: Change the headline to 'Capri raises ₹3,500 crore'."
 
 
 def test_r04_a_line_too_long_for_the_slide_says_so_before_it_is_paid_for():
+    """audit case R04"""
     long = "Capri shareholders' eligibility " + "is fixed on the record date " * 10
     got = ask_for(f"Replace the dek with '{long.strip()}.' It was unclear.")
     assert "this dek makes" in got and "say it shorter" in got
@@ -55,6 +57,7 @@ def test_r04_a_line_too_long_for_the_slide_says_so_before_it_is_paid_for():
 
 
 def test_r04_the_date_label_is_not_the_writers(cover):
+    """audit case R04"""
     spec = json.loads((cover.d / "carousel.json").read_text())
     found = [rr.finding("copy", "desk: Change the label '22 December · Open' to '23 December · Open'", 1)]
     assert "printed by code" in rr.request(spec, {1: found}, {}, rr.cover_of(cover.d, spec))
@@ -63,6 +66,7 @@ def test_r04_the_date_label_is_not_the_writers(cover):
 # ---- R10 · a clip that moves enough but was refused by eye
 
 def test_r10_a_recorded_ghosting_refusal_is_no_pending_review_and_no_reader_finding(post, monkeypatch):
+    """audit case R10"""
     import cold_read
     import reader_accept
     seen = "fail: the chips turn semi-transparent and leave ghost patches"
@@ -77,6 +81,7 @@ def test_r10_a_recorded_ghosting_refusal_is_no_pending_review_and_no_reader_find
 # ---- R11 · a repair retires the freshness review
 
 def test_r11_words_only_and_no_second_review_gives_the_sign_off_back(post, monkeypatch):
+    """audit case R11"""
     row = signed_off(post, monkeypatch)
     read(post, confusions=READER, desk={"verdict": "FIX", "voice": "PASS", "figures": [], "fixes": [{"slide": 4, "change": "a new layout"}]})
     post.answer = SMALLER
@@ -86,6 +91,7 @@ def test_r11_words_only_and_no_second_review_gives_the_sign_off_back(post, monke
 
 
 def test_r11_when_a_second_review_follows_it_signs_off_itself(post, monkeypatch):
+    """audit case R11"""
     signed_off(post, monkeypatch)
     read(post, confusions=READER)
     post.answer = SMALLER
@@ -94,12 +100,14 @@ def test_r11_when_a_second_review_follows_it_signs_off_itself(post, monkeypatch)
 
 @pytest.mark.parametrize("verdict", ["FAIL"])
 def test_r11_a_refusal_is_never_given_back(post, monkeypatch, verdict):
+    """audit case R11"""
     signed_off(post, monkeypatch, verdict)
     rr.retire_review(post.d)
     assert not rr.give_back_review(SLUG, post.d) and not (post.d / "sameness.md").exists()
 
 
 def test_r11_a_new_picture_layout_or_colour_needs_a_new_look():
+    """audit case R11"""
     a = {"slides": [{"heading": "x", "layout": "diagonal", "seedreamAssets": ["1.png"], "copy": ["a"]}]}
     for k, v, same in (("copy", ["b"], True), ("heading", "y", True), ("layout", "full", False), ("seedreamAssets", ["2.png"], False),
                        ("palette", {"ground": "#fff"}, False)):
@@ -109,6 +117,7 @@ def test_r11_a_new_picture_layout_or_colour_needs_a_new_look():
 # ---- R12 · no freshness sign-off
 
 def test_r12_a_missing_sign_off_blocks_the_last_stage_and_reads_as_pending(post, monkeypatch):
+    """audit case R12"""
     import jobs
     import produce
     import produce_end
@@ -122,6 +131,7 @@ def test_r12_a_missing_sign_off_blocks_the_last_stage_and_reads_as_pending(post,
 
 
 def test_r12_the_audits_first_line_tells_refused_from_pending(post, monkeypatch):
+    """audit case R12"""
     (post.d / "audit.txt").write_text("FAIL — 2 gate(s) · 1 refused, 1 pending review\n✗ Hard words · x\n◌ Sameness review · no sameness.md\n")
     monkeypatch.setattr(repair, "ROOT", post.d.parents[2])
     monkeypatch.setattr(repair, "audit", lambda slug: None)
@@ -134,6 +144,7 @@ def test_r12_the_audits_first_line_tells_refused_from_pending(post, monkeypatch)
 # ---- R13 · the same repair again
 
 def test_r13_a_refused_answer_is_not_bought_again_for_the_same_slides(post, monkeypatch):
+    """audit case R13"""
     read(post, confusions=READER)
     post.answer = {"2": {"set": {"copy": ["Capri raised ₹9,999 crore."]}}}
     assert not rr.after_failure(SLUG, "review")["retry"]
@@ -146,6 +157,7 @@ def test_r13_a_refused_answer_is_not_bought_again_for_the_same_slides(post, monk
 # ---- R14 · slides complete, desk said no
 
 def test_r14_a_needs_repair_post_is_not_a_finished_post(tmp_path, monkeypatch):
+    """audit case R14"""
     import post_cost
     monkeypatch.setattr(post_cost, "ROOT", tmp_path)
     (tmp_path / "studio/jobs").mkdir(parents=True)
@@ -160,6 +172,7 @@ def test_r14_a_needs_repair_post_is_not_a_finished_post(tmp_path, monkeypatch):
 # ---- R15 / R16 · a repair that breaks something else, or an approved figure
 
 def test_r15_a_repair_that_opens_another_gate_is_rolled_back(post):
+    """audit case R15"""
     read(post, confusions=READER)
     post.answer, post.audit = SMALLER, "FAIL — 1 gate(s)\n✗ Spacing · slide 2\n"
     before = words(post)
@@ -169,6 +182,7 @@ def test_r15_a_repair_that_opens_another_gate_is_rolled_back(post):
 
 @pytest.mark.parametrize("line", ["Capri sold new shares at ₹230 apiece.", "Capri raised ₹3,600 crore by selling new shares."])
 def test_r16_a_repair_never_changes_an_approved_figure(post, line):
+    """audit case R16"""
     before = words(post)
     read(post, confusions=[{"slide": 2, "line": before[1]["dek"], "why": "who sold?"}])
     post.answer = {"2": {"set": {"dek": line}}}
