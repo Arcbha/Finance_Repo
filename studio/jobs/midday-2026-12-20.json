@@ -32,14 +32,19 @@
       "stage": "blocked",
       "at": "2026-12-20T07:21:36Z",
       "note": "MANDATORY copy: edition draft rejected slide 4 unexpected fields; preflight has 14 unresolved issues including slide 3 signature follow and script structure. Verified facts and plan retained."
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-23T01:32:48Z",
+      "note": "stale: dated 2026-12-20, more than 3 days old, left blocked at plan (MANDATORY copy: edition draft rejected slide 4 unexpected fields; preflight has 14 unresolved issues including slide 3 signature follow and script structure. Verified facts and plan retained.)"
     }
   ],
   "command": "/deepdive midday 2026-12-20",
   "pipeline": "carousel",
-  "status": "blocked",
+  "status": "dead",
   "stage": "plan",
   "next": "copy",
-  "updated": "2026-12-20T07:21:36Z",
+  "updated": "2026-12-23T01:32:48Z",
   "branch": "main",
   "where": "github",
   "agent": "flash",
@@ -70,5 +75,6 @@
     "failovers": 0,
     "finished": "2026-12-20T07:21:27+00:00",
     "kind": "midday"
-  }
+  },
+  "dead_why": "stale: dated 2026-12-20, more than 3 days old, left blocked at plan (MANDATORY copy: edition draft rejected slide 4 unexpected fields; preflight has 14 unresolved issues including slide 3 signature follow and script structure. Verified facts and plan retained.)"
 }

@@ -1,43 +1,49 @@
 {
- "id": "menu-midday-2026-12-20",
- "started": "2026-12-20T06:36:37Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-20T06:36:37Z",
-   "note": "/deepdive-menu midday 2026-12-20"
-  },
-  {
-   "stage": "gather",
-   "at": "2026-12-20T06:36:44Z"
-  },
-  {
-   "stage": "picks",
-   "at": "2026-12-20T06:39:40Z"
-  },
-  {
-   "stage": "facts",
-   "at": "2026-12-20T06:44:24Z"
-  },
-  {
-   "stage": "desk-picks",
-   "at": "2026-12-20T06:45:07Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-20T06:48:06Z",
-   "note": "MANDATORY sources: desk flagged unsupported figures in c2/c4/c5 and a repeat in c3; Flash correction hit the 150-call stop without changes."
-  }
- ],
- "command": "/deepdive-menu midday 2026-12-20",
- "pipeline": "carousel",
- "status": "blocked",
- "stage": "desk-picks",
- "next": "menu-corrections",
- "updated": "2026-12-20T06:48:06Z",
- "branch": "main",
- "where": "github",
- "agent": "flash",
- "progress": "",
- "blocked": "MANDATORY sources: desk flagged unsupported figures in c2/c4/c5 and a repeat in c3; Flash correction hit the 150-call stop without changes."
+  "id": "menu-midday-2026-12-20",
+  "started": "2026-12-20T06:36:37Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-20T06:36:37Z",
+      "note": "/deepdive-menu midday 2026-12-20"
+    },
+    {
+      "stage": "gather",
+      "at": "2026-12-20T06:36:44Z"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-20T06:39:40Z"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-20T06:44:24Z"
+    },
+    {
+      "stage": "desk-picks",
+      "at": "2026-12-20T06:45:07Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-20T06:48:06Z",
+      "note": "MANDATORY sources: desk flagged unsupported figures in c2/c4/c5 and a repeat in c3; Flash correction hit the 150-call stop without changes."
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-23T01:32:48Z",
+      "note": "stale: dated 2026-12-20, more than 3 days old, left blocked at desk-picks (MANDATORY sources: desk flagged unsupported figures in c2/c4/c5 and a repeat in c3; Flash correction hit the 150-call stop without changes.)"
+    }
+  ],
+  "command": "/deepdive-menu midday 2026-12-20",
+  "pipeline": "carousel",
+  "status": "dead",
+  "stage": "desk-picks",
+  "next": "menu-corrections",
+  "updated": "2026-12-23T01:32:48Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "flash",
+  "progress": "",
+  "blocked": "MANDATORY sources: desk flagged unsupported figures in c2/c4/c5 and a repeat in c3; Flash correction hit the 150-call stop without changes.",
+  "dead_why": "stale: dated 2026-12-20, more than 3 days old, left blocked at desk-picks (MANDATORY sources: desk flagged unsupported figures in c2/c4/c5 and a repeat in c3; Flash correction hit the 150-call stop without changes.)"
 }
