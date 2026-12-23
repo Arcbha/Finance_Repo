@@ -23,7 +23,7 @@
 HOOK: How much stock can 142 companies' owners unlock?
 LOCK-IN (double-down): Between 21 Dec 2026 and 31 Mar 2027, early investors get an exit window.
 BODY 1 — slides 3 — insight: An expiry creates the option to sell existing shares.
-REHOOK 1: National Stock Exchange of India's first unlock is small, under 1% of outstanding equity. A much larger one follows.
+REHOOK 1: These are shares of NSE, the exchange company itself. This first batch is under 1% of all its shares. A much larger batch follows.
 BODY 2 — slides 4, 5, 6 — insight: Unlock values depend on reference prices, while actual selling depends on ownership and investor incentives.
 CLOSING: Actual sales and buyer demand will reveal how much selling pressure reaches the market.
 CTA: Follow The Rupee Magazine for NSE unlock dates

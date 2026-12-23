@@ -1945,6 +1945,15 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - Cause: the retry (`repair_round.new_take`) added only the "too small" sentence, so the second take moved wider but still stopped.
 - Rule: a refusal that says the action dies out adds STEADY to the retry's action: motion in every frame, no pause or settling, the end flowing into the start. Test in engine/test_repair_round.py.
 
+## E-193 · 2026-12-24 · Four good repaired slides were taken back over a sentence no slide prints
+
+- **Symptom:** the sixth paid midday test (from the review, 4 minutes): the reviewer's finished words went on slides 3, 5, 6 and 7, then the render
+  opened "Script rulebook" and the whole repair was undone.
+- **Cause:** preflight looks for the slide sentence that replaces a reworded REHOOK line. It split all slides as one text; a headline has no full
+  stop, so the headline and the paragraph under it became one "sentence", which stands nowhere.
+- **Rule:** sentences are read line by line. The reviewer is also told the exact words the copy check refuses ("not", "never", "nothing", "no one").
+- **Check:** `engine/test_fresh_post.py`.
+
 ## E-196 · 2026-12-24 · "Revenue rose 5%" was refused as "% of what?", and the rule taught "1.3% of its value"
 - Symptom: test 21's sixth try (premarket-2026-12-18-v2): the desk's own replacement for slide 3, "Consulting revenue rose 5% in the quarter ended 30 November, …", was refused by the copy rule "% of what?". The same rule had pushed the writer to "Gold climbed 1.3% of its value from the earlier trading level", which the reader called muddled twice.
 - Cause: `carousel.english_problems` wanted the word "of" in every sentence with a %, so a move (rose 5%) counted as a share with no base.

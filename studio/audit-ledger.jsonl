@@ -1151,3 +1151,5 @@
 {"at": "2026-12-23T23:32:59Z", "kind": "loop", "slug": "premarket-2026-12-18-v2-cover", "run": 4, "verdict": "FAIL", "spec": "12a9d8fbbf7e", "fails": [{"gate": "Loop moves throughout", "got": "alive 0.673", "want": ""}, {"gate": "Loop type clear", "got": "type over motion 0.153", "want": ""}]}
 {"at": "2026-12-23T23:33:59Z", "kind": "carousel", "slug": "premarket-2026-12-18-v2", "run": 4, "verdict": "FAIL", "spec": "cb0357296d61", "fails": []}
 {"at": "2026-12-23T23:36:10Z", "kind": "carousel", "slug": "premarket-2026-12-18-v2", "run": 5, "verdict": "FAIL", "spec": "5b17df548f81", "fails": []}
+{"at": "2026-12-23T23:48:47Z", "kind": "carousel", "slug": "midday-2026-12-21-v2", "run": 6, "verdict": "FAIL", "spec": "bad6155daa5b", "fails": []}
+{"at": "2026-12-23T23:50:56Z", "kind": "carousel", "slug": "midday-2026-12-21-v2", "run": 7, "verdict": "FAIL", "spec": "f7e30e6c5e3f", "fails": []}

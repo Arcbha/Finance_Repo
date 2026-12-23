@@ -15,7 +15,7 @@ PHASE = "20_reviewer_words"
 RULE = '''A slide whose words you want changed gets the finished words
 in "set": only the fields that change, headline, dek or body (the body as the list of all its lines, as many as the pack shows), complete
 and ready to print. The engine prints them as they are, so write them for a newcomer: who, what, since when, compared with what, and
-every figure of the old line kept unless it is wrong, and what did happen rather than what did not. On slide 1 name the change only, never "set".
+every figure of the old line kept unless it is wrong, and what did happen: a line with "not", "never", "nothing" or "no one" is refused. On slide 1 name the change only, never "set".
 Every line of your own reading's confusions and repeats that no fix covers gets the same finished words in "clearer", one entry a slide. An
 entry there is help for the reader, not a fault: it leaves the verdict PASS. The two follow lines are the house's: never a repeat.
 '''

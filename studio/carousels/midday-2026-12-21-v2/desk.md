@@ -40,3 +40,38 @@ Why: The figures hold, but slide 5 prints a drafting leftover and slides 6 and 7
 Cold read: FAIL — 7 problem(s) in cold-read.json
 Voice: FAIL
 Verdict: 4 fixes
+
+## Final · combined review (2026-12-23T23:47:38+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 95c9449b4534ce02
+
+- Fix slide 5: Remove the leaked note 'as the slide notes', say that these are the two largest unlocks, and state plainly who decides whether to sell.
+- Fix slide 6: Say that the 552% gain is measured over the IPO price, and print the brand as CP Plus in capitals.
+
+Why: The figures and dates agree with the pack, but slide 5 prints an internal note and slide 6 leaves its gain unexplained and miscases CP Plus.
+Cold read: FAIL — 9 problem(s) in cold-read.json
+Voice: FAIL
+Verdict: 3 fixes
+
+## Final · combined review (2026-12-23T23:49:48+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: a3adab119ef52e9b
+
+
+Why: Figures, dates and company names hold, there is no advice or source naming, and the remaining reading bumps are handled by clearer wording.
+Cold read: FAIL — 7 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-23T23:51:37+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 003aa3e38d31be5a
+
+
+Why: Every figure and date on slides 3, 5 and 6 matches a confirmed fact and the last review's points are settled, leaving only an optional change on slide 7 to replace a repeated point.
+Cold read: FAIL — 2 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix

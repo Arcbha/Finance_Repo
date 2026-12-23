@@ -1,51 +1,16 @@
 {
  "slug": "midday-2026-12-21-v2",
- "export": "5f885cafd870f099",
+ "export": "003aa3e38d31be5a",
  "defects": [
-  {
-   "slide": 3,
-   "area": "reader",
-   "what": "“National Stock Exchange of India unlock covers around 1.89 crore shares”: The jump from 142 companies to the stock exchange itself is not set up. No slide says NSE is one of the recently listed companies, so I had to infer it."
-  },
-  {
-   "slide": 5,
-   "area": "reader",
-   "what": "“NSE and SBI Funds Management unlock about ₹6.6 lakh crore”: SBI Funds Management appears here with no introduction, and its unlock date only comes two slides later. It is also unclear when this combined ₹6.6 lakh crore unlocks."
-  },
-  {
-   "slide": 5,
-   "area": "reader",
-   "what": "“Actual sales could be far smaller, as the slide notes.”: I could not tell what 'the slide' refers to or who is noting this. It reads like a leftover drafting note."
-  },
-  {
-   "slide": 5,
-   "area": "desk",
-   "what": "Remove the drafting leftover 'as the slide notes', introduce the two companies as recently listed, and state plainly that holders may choose whether to sell."
-  },
-  {
-   "slide": 6,
-   "area": "reader",
-   "what": "“Aditya Infotech, the CP Plus maker, is up 552%”: The slide does not say what the 552% is measured from, such as the IPO price, or over what period."
-  },
-  {
-   "slide": 6,
-   "area": "desk",
-   "what": "Say that the 552% gain is measured from the IPO price, and drop the nudge about realising gains."
-  },
-  {
-   "slide": 7,
-   "area": "reader",
-   "what": "“Shares were below their IPO price.”: No date or price is given, so I could not tell when they were below it or by how much."
-  },
   {
    "slide": 7,
    "area": "repeat",
-   "what": "An unlock allows selling but does not force it told on slides [5, 7]: Slide 7 says again that sales depend on holders choosing to sell. The only new point is buyer demand."
+   "what": "Sales depend on holders' choice told on slides [5, 7]: Slide 5 already says each shareholder decides whether to sell, and slide 7 says it again."
   },
   {
-   "slide": 7,
-   "area": "desk",
-   "what": "Date and size the fall below the IPO price, and replace the repeated point about selling with the size of the unlock."
+   "slide": 8,
+   "area": "reader",
+   "what": "“We track how unlock dates change the market for IPO investors.”: 'Change the market' is vague, and the slides never show how an unlock changes anything for prices or investors."
   }
  ]
 }

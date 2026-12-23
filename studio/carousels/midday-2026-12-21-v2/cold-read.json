@@ -1,35 +1,16 @@
 {
-  "export": "5f885cafd870f09980f6739253b32103beb4a7e58934ebfb69ab0016e18e54e5",
+  "export": "003aa3e38d31be5a71b9257429a224bc8fc59363c06c47f8b4c4466d83c53a37",
   "reader": "sonnet",
-  "at": "2026-12-23T23:23:23+00:00",
-  "what": "Lock-ins end for 142 recently listed companies between 21 December 2026 and 31 March 2027, making about $103 billion of shares eligible for sale, including large blocks of NSE and SBI Funds Management.",
-  "why": "Founders and early backers had to hold their shares for a minimum period set before listing, and those periods are now expiring in stages.",
-  "soWhat": "A lot more shares could come up for sale in these companies, though holders are not forced to sell and actual sales depend on their decisions and on buyer demand.",
+  "at": "2026-12-23T23:51:33+00:00",
+  "what": "Lock-ins end for 142 recently listed companies between 21 Dec 2026 and 31 Mar 2027, letting early shareholders sell, with NSE and SBI Funds Management the two largest unlocks.",
+  "why": "Early owners had to hold their shares for a minimum period set before listing, and those periods are now ending in stages.",
+  "soWhat": "A lot of shares may become available to sell, but an unlock only permits selling, so actual sales depend on each holder's choice and on buyer demand and could be much smaller.",
+  "score": 5,
   "confusions": [
     {
-      "slide": 3,
-      "line": "National Stock Exchange of India unlock covers around 1.89 crore shares",
-      "why": "The jump from 142 companies to the stock exchange itself is not set up. No slide says NSE is one of the recently listed companies, so I had to infer it."
-    },
-    {
-      "slide": 5,
-      "line": "NSE and SBI Funds Management unlock about ₹6.6 lakh crore",
-      "why": "SBI Funds Management appears here with no introduction, and its unlock date only comes two slides later. It is also unclear when this combined ₹6.6 lakh crore unlocks."
-    },
-    {
-      "slide": 5,
-      "line": "Actual sales could be far smaller, as the slide notes.",
-      "why": "I could not tell what 'the slide' refers to or who is noting this. It reads like a leftover drafting note."
-    },
-    {
-      "slide": 6,
-      "line": "Aditya Infotech, the CP Plus maker, is up 552%",
-      "why": "The slide does not say what the 552% is measured from, such as the IPO price, or over what period."
-    },
-    {
-      "slide": 7,
-      "line": "Shares were below their IPO price.",
-      "why": "No date or price is given, so I could not tell when they were below it or by how much."
+      "slide": 8,
+      "line": "We track how unlock dates change the market for IPO investors.",
+      "why": "'Change the market' is vague, and the slides never show how an unlock changes anything for prices or investors."
     }
   ],
   "repeats": [
@@ -38,77 +19,129 @@
         5,
         7
       ],
-      "figure": "An unlock allows selling but does not force it",
-      "why": "Slide 7 says again that sales depend on holders choosing to sell. The only new point is buyer demand."
+      "figure": "Sales depend on holders' choice",
+      "why": "Slide 5 already says each shareholder decides whether to sell, and slide 7 says it again."
+    },
+    {
+      "slides": [
+        3,
+        8
+      ],
+      "figure": "Follow The Rupee Magazine",
+      "why": "The request to follow for unlock dates appears on slide 3 and again on slide 8, with nothing new the second time."
     }
   ],
-  "score": 3,
-  "freshness": {
-    "elements": [
-      "miniature canal lock diorama with a two-leaf wooden gate across the lower half of the cover",
-      "tiny seated figures in a wooden boat behind the gate",
-      "thin water streams running down the gate face in a looping cover",
-      "headline top-left over open backdrop above the art",
-      "shallow photo band of a hand turning ledger pages at the foot of slide 2",
-      "front-on lock gate and boat before an office building as a full-width middle band on slide 3",
-      "cork board of pinned blank slips with a desk calendar in the upper half of slide 4",
-      "paper stacks with rubber stamp and ink pad in the upper half of slide 5",
-      "shelf of security cameras filling the lower half of slide 6",
-      "red line chart sheet beside a laptop corner in the upper half of slide 7",
-      "alternating picture-top and text-top layouts on flat light grounds"
-    ],
-    "resting_hits": [],
-    "verdict": "PASS",
-    "why": "The miniature lock-gate world is new beside the recent posts, and no element is resting."
-  },
   "desk": {
-    "figures": [],
-    "fixes": [
+    "rule": "I checked hardest that every printed figure and date matches a confirmed fact as of 21 December 2026, and slides 2 to 7 met it, including the ₹5.84 lakh crore and ₹6.6 lakh crore values.",
+    "figures": [
+      {
+        "slide": 3,
+        "figure": "1.89 crore",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "21 Dec 2026",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "under 1%",
+        "fact": "F03",
+        "ok": true
+      },
       {
         "slide": 5,
-        "change": "Remove the drafting leftover 'as the slide notes', introduce the two companies as recently listed, and state plainly that holders may choose whether to sell.",
+        "figure": "₹6.6 lakh crore",
+        "fact": "F05",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "552%",
+        "fact": "F07",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "4 Feb 2027",
+        "fact": "F07",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "2.36 crore",
+        "fact": "F07",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "₹4,399",
+        "fact": "F07",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "17 Dec",
+        "fact": "F07",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "₹10,382 crore",
+        "fact": "F07",
+        "ok": true
+      }
+    ],
+    "fixes": [],
+    "clearer": [
+      {
+        "slide": 8,
         "set": {
-          "dek": "For retail investors, these two recently listed companies bring the largest unlocks.",
-          "body": [
-            "Holders may sell but need not, so actual sales could be far smaller."
-          ]
+          "dek": "We track when lock-ins end, so IPO investors know when more shares can be sold."
         }
       },
       {
         "slide": 7,
-        "change": "Date and size the fall below the IPO price, and replace the repeated point about selling with the size of the unlock.",
-        "set": {
-          "dek": "For stockholders, 70% of equity becomes saleable. On 17 Dec, shares were 7% below the IPO price.",
-          "body": [
-            "That is 142.78 crore shares, worth about ₹75,957 crore."
-          ]
-        }
-      },
-      {
-        "slide": 6,
-        "change": "Say that the 552% gain is measured from the IPO price, and drop the nudge about realising gains.",
-        "set": {
-          "dek": "The stock is up from its IPO price. For early investors, restrictions lift on 4 Feb 2027."
-        }
-      }
-    ],
-    "clearer": [
-      {
-        "slide": 3,
         "set": {
           "body": [
-            "It listed recently, and this first unlock is small, under 1% of outstanding equity. A much larger one follows."
+            "Saleable shares were worth about ₹75,957 crore on 17 Dec."
           ]
         }
       }
     ],
-    "slide3": "Slide 3 shows the cover's orange gate and boatload of figures seen front-on with the gate closed before a large office building, placed between the text and the follow footer, and every line reads in full.",
-    "rule": "I checked hardest that each slide says one clear thing to a first-time investor, and slide 5 broke it with 'as the slide notes', while slides 6 and 7 left the comparison with the IPO price unclear or undated.",
-    "voice": "FAIL",
-    "verdict": "FIX",
-    "why": "The figures hold, but slide 5 prints a drafting leftover and slides 6 and 7 need clearer comparisons."
+    "slide3": "The picture shows a group of small figures seated in a wooden boat waiting behind a closed orange lock gate outside a large stone building, placed below the headline, dek and body and above the follow footer, and every line reads in full.",
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Every figure and date on slides 3, 5 and 6 matches a confirmed fact and the last review's points are settled, leaving only an optional change on slide 7 to replace a repeated point."
   },
-  "motion": {
-    "review": "pass: Thin streams of water appear, run down the face of the orange gate and fade, with water spilling at its foot, while the gate, boat, figures and text stay still, though it reads as trickles more than the planned wide sheet."
+  "freshness": {
+    "elements": [
+      "photoreal miniature lock: slatted double gate holding back a pool, across the lower half of the cover",
+      "rowing boat full of small seated figurines on the pool behind the gate (cover and slide 3)",
+      "water trickling down the gate face in a looping cover",
+      "headline and dek stacked in open sky over a miniature scene",
+      "miniature gate and boat set in front of a building entrance with passers-by, as a middle band on slide 3",
+      "hand turning form pages beside stacked booklets, photo strip at the foot of slide 2",
+      "pinned blank notes and desk calendar on a corkboard, photo across the upper half of slide 4",
+      "paper stacks with rubber stamp and ink pad, photo across the upper half of slide 5",
+      "shelf of security cameras, photo filling the lower half of slide 6",
+      "lamp-lit desk with laptop and a printed line chart, photo across the upper half of slide 7",
+      "alternating photo-above and photo-below layouts on light grounds",
+      "radial glow blob in a corner of the follow slide"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "The miniature lock and boat with documentary desk photos does not repeat the illustrated or painted worlds in the recent posts, and no element is resting."
+  },
+  "recheck": {
+    "slides": [
+      3,
+      5,
+      6
+    ],
+    "first": "a3adab119ef52e9b"
   }
 }

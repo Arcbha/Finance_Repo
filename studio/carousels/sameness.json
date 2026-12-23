@@ -13,7 +13,9 @@
     "painted trading desk with glowing green line on a monitor",
     "radial glow wash on the closing follow slide",
     "soft radial glow on the closing follow slide",
-    "soft radial glow on the closing ground"
+    "soft radial glow on the closing ground",
+    "radial glow on the closing follow slide",
+    "radial glow blob in a corner of the follow slide"
    ],
    "concepts": [
     "corner",
@@ -213,7 +215,16 @@
     "paper stacks with rubber stamp and ink pad in the upper half of slide 5",
     "red line chart sheet beside a laptop corner in the upper half of slide 7",
     "flat painted trading floor with screens and silhouetted figures (slide 2)",
-    "candlestick screen strip across the foot (slide 4)"
+    "candlestick screen strip across the foot (slide 4)",
+    "hand turning an open ledger book, photo strip at the foot (slide 2)",
+    "pinned blank paper slips and desk calendar on a corkboard, top picture band (slide 4)",
+    "two paper stacks with rubber stamp and ink pad, top picture band (slide 5)",
+    "shelf of security cameras receding diagonally, lower picture band (slide 6)",
+    "line chart printout beside a laptop corner under a bare wall, top picture band (slide 7)",
+    "miniature gate and boat set in front of a building entrance with passers-by, as a middle band on slide 3",
+    "hand turning form pages beside stacked booklets, photo strip at the foot of slide 2",
+    "paper stacks with rubber stamp and ink pad, photo across the upper half of slide 5",
+    "lamp-lit desk with laptop and a printed line chart, photo across the upper half of slide 7"
    ],
    "concepts": [
     "frame",
@@ -964,7 +975,8 @@
     "duotone portrait photo beside a giant percent numeral",
     "giant numeral bleed with percent items beside the photo (slide 5)",
     "chairman character in a red face at a factory gate pallet",
-    "thin water streams running down the gate face in a looping cover"
+    "thin water streams running down the gate face in a looping cover",
+    "water trickling down the gate face in a looping cover"
    ],
    "concepts": [
     "disc",
@@ -3437,7 +3449,8 @@
     "looping video cover of a clay miniature scene",
     "looping video cover over a scene of balloon and grass",
     "looping video cover over a photographic scene",
-    "looping video cover over a miniature diorama"
+    "looping video cover over a miniature diorama",
+    "looping video cover of water running down the gate"
    ],
    "concepts": [
     "cover",
@@ -9009,7 +9022,9 @@
   },
   "E995": {
    "name": "plain misty sky behind the cover type",
-   "aliases": [],
+   "aliases": [
+    "headline over an open plain sky above the diorama (cover)"
+   ],
    "concepts": [
     "cover",
     "misty",
@@ -9046,7 +9061,9 @@
    "name": "wooden rowing boat carrying small seated figurines, held behind the lock gates on the cover and slide 3",
    "aliases": [
     "rowing boat of seated figurines behind the gate",
-    "tiny seated figures in a wooden boat behind the gate"
+    "tiny seated figures in a wooden boat behind the gate",
+    "wooden boat of tiny seated figurines behind the gate (cover, slide 3)",
+    "rowing boat full of small seated figurines on the pool behind the gate (cover and slide 3)"
    ],
    "concepts": [
     "boat",
@@ -9079,7 +9096,8 @@
    "name": "shelf of security cameras receding in depth, lower half of slide 6",
    "aliases": [
     "shelf of security cameras receding to the left",
-    "shelf of security cameras filling the lower half of slide 6"
+    "shelf of security cameras filling the lower half of slide 6",
+    "shelf of security cameras, photo filling the lower half of slide 6"
    ],
    "concepts": [
     "camera",
@@ -9113,7 +9131,9 @@
   "E1003": {
    "name": "miniature canal lock gate holding back a pool, filling the lower half of the cover",
    "aliases": [
-    "miniature canal lock diorama with a two-leaf wooden gate across the lower half of the cover"
+    "miniature canal lock diorama with a two-leaf wooden gate across the lower half of the cover",
+    "twin-leaf wooden lock gate holding back a pool, miniature diorama (cover, slide 3)",
+    "photoreal miniature lock: slatted double gate holding back a pool, across the lower half of the cover"
    ],
    "concepts": [
     "canal",
@@ -9139,7 +9159,8 @@
   "E1005": {
    "name": "corkboard of pinned blank papers beside a desk calendar",
    "aliases": [
-    "cork board of pinned blank slips with a desk calendar in the upper half of slide 4"
+    "cork board of pinned blank slips with a desk calendar in the upper half of slide 4",
+    "pinned blank notes and desk calendar on a corkboard, photo across the upper half of slide 4"
    ],
    "concepts": [
     "blank",
@@ -9204,7 +9225,10 @@
   },
   "E1010": {
    "name": "alternating picture-top and text-top layouts on flat light grounds",
-   "aliases": [],
+   "aliases": [
+    "alternating picture-top and picture-foot slide layouts",
+    "alternating photo-above and photo-below layouts on light grounds"
+   ],
    "concepts": [
     "alternat",
     "flat",
@@ -9227,6 +9251,42 @@
     "plate",
     "s",
     "translucent"
+   ]
+  },
+  "E1012": {
+   "name": "stepped stone canal walls framing the gate (cover, slide 3)",
+   "aliases": [],
+   "concepts": [
+    "canal",
+    "cover",
+    "fram",
+    "gate",
+    "stepp",
+    "stone",
+    "wall"
+   ]
+  },
+  "E1013": {
+   "name": "office building facade behind the diorama (slide 3)",
+   "aliases": [],
+   "concepts": [
+    "build",
+    "diorama",
+    "facade",
+    "office"
+   ]
+  },
+  "E1014": {
+   "name": "headline and dek stacked in open sky over a miniature scene",
+   "aliases": [],
+   "concepts": [
+    "dek",
+    "headline",
+    "miniature",
+    "open",
+    "scene",
+    "sky",
+    "stack"
    ]
   }
  },
@@ -10752,6 +10812,127 @@
     "centred headline and body with a small round logo beneath (slide 6)",
     "close-up of a fuel nozzle in a car (slide 7)",
     "three hairline-ruled bullet rows (slide 7)"
+   ]
+  },
+  "midday-2026-12-21-v2": {
+   "elements": [
+    "E1003",
+    "E998",
+    "E096",
+    "E018",
+    "E095",
+    "E106",
+    "E107",
+    "E113",
+    "E118",
+    "E249",
+    "E251",
+    "E308",
+    "E317",
+    "E482",
+    "E633",
+    "E634",
+    "E635",
+    "E636",
+    "E637",
+    "E638",
+    "E639",
+    "E640",
+    "E647",
+    "E750",
+    "E759",
+    "E761",
+    "E783",
+    "E785",
+    "E792",
+    "E806",
+    "E812",
+    "E814",
+    "E922",
+    "E924",
+    "E925",
+    "E927",
+    "E1014",
+    "E005",
+    "E087",
+    "E090",
+    "E117",
+    "E149",
+    "E159",
+    "E165",
+    "E172",
+    "E319",
+    "E320",
+    "E343",
+    "E358",
+    "E411",
+    "E416",
+    "E418",
+    "E456",
+    "E484",
+    "E486",
+    "E487",
+    "E504",
+    "E505",
+    "E506",
+    "E520",
+    "E537",
+    "E541",
+    "E547",
+    "E557",
+    "E558",
+    "E563",
+    "E566",
+    "E567",
+    "E568",
+    "E582",
+    "E583",
+    "E611",
+    "E619",
+    "E654",
+    "E655",
+    "E719",
+    "E721",
+    "E748",
+    "E758",
+    "E760",
+    "E766",
+    "E770",
+    "E782",
+    "E789",
+    "E796",
+    "E837",
+    "E838",
+    "E839",
+    "E840",
+    "E849",
+    "E851",
+    "E856",
+    "E932",
+    "E939",
+    "E941",
+    "E944",
+    "E951",
+    "E953",
+    "E1005",
+    "E1000",
+    "E1010",
+    "E001",
+    "E667"
+   ],
+   "phrases": [
+    "photoreal miniature lock: slatted double gate holding back a pool, across the lower half of the cover",
+    "rowing boat full of small seated figurines on the pool behind the gate (cover and slide 3)",
+    "water trickling down the gate face in a looping cover",
+    "headline and dek stacked in open sky over a miniature scene",
+    "miniature gate and boat set in front of a building entrance with passers-by, as a middle band on slide 3",
+    "hand turning form pages beside stacked booklets, photo strip at the foot of slide 2",
+    "pinned blank notes and desk calendar on a corkboard, photo across the upper half of slide 4",
+    "paper stacks with rubber stamp and ink pad, photo across the upper half of slide 5",
+    "shelf of security cameras, photo filling the lower half of slide 6",
+    "lamp-lit desk with laptop and a printed line chart, photo across the upper half of slide 7",
+    "alternating photo-above and photo-below layouts on light grounds",
+    "radial glow blob in a corner of the follow slide"
    ]
   }
  }
