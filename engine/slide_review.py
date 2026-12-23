@@ -33,6 +33,13 @@ def from_review(directory):
     review = json.loads((directory / "cold-read.json").read_text())
     desk = review.get("desk") if isinstance(review.get("desk"), dict) else {}
     motion = review.get("motion") if isinstance(review.get("motion"), dict) else {}
+    if not motion.get("review"):
+        # the loop is asked about once: a second look at other slides says nothing of it, and the passing review stands in poster.json. Run 15
+        # of premarket-2026-12-23 had everything else and stopped on "describe motion1" (E-184)
+        import cold_read
+        got = cold_read.motion_part(directory.name)
+        kept = str((json.loads((got[0] / "poster.json").read_text()).get("motion") or {}).get("review") or "") if got else ""
+        motion = {"review": kept} if kept.lower().startswith("pass") else motion
     said = {"readerTakeaway": " ".join(str(review.get(k) or "") for k in ("what", "soWhat")).strip(),
             "rulesApplied": desk.get("rule"), "slide3Visual": desk.get("slide3"), "motion1": motion.get("review")}
     out = {k: said.get(k) or v for k, v in template(directory).items()}

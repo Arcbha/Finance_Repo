@@ -1893,3 +1893,12 @@ balloon is the cover's object, which slide 3 has to show again; neither review w
 **Rule.** The fields of a refused answer come along with the next one. A field the desk asked to replace counts as repaired only with new words. Both
 reviews know slide 3's rule. The second is told what changed, and opens the rest only for a wrong figure, date or name, or a misleading line.
 **Check.** `engine/test_repair_round.py` (last two), `engine/test_recheck.py`.
+
+## E-184 · 2026-12-24 · A finished review could not finish the post
+**Symptom.** Run 15 of premarket-2026-12-23: the desk passed, every figure and date was confirmed, only the reader's confusions were left. The post
+still stopped at review: "describe motion1 specifically in slide-review.json".
+**Cause.** The cover clip had passed an earlier review, so the second one was not asked about it, and the record read only the second. A new request
+would then buy a whole new review of slides that already had their answer.
+**Rule.** The record takes the clip's passing review from poster.json when the newest review does not speak of it. A saved second review of the same
+exports, made after a repair round, with only reader confusions left, finishes the post as needs-repair without a new call.
+**Check.** `engine/test_slide_review.py`, `engine/test_reader_accept.py` (last).
