@@ -270,7 +270,7 @@ class Studio:
                 "usage": {"generated_images": 1, "output_tokens": 1}}
 
     def video(self, root, directory, key, slug, spec, **_):
-        """the cover's own plate with one soft disc circling where no words sit: the length, size and path of a real clip, moving
+        """the cover's own plate with two soft discs circling where no words sit: the length, size and path of a real clip, moving
         as much as the loop's checks ask of the real one"""
         from PIL import Image, ImageDraw, ImageFilter
         import cover_build
@@ -279,12 +279,14 @@ class Studio:
         out.parent.mkdir(parents=True, exist_ok=True)
         plan = json.loads((pdir / "cover-spec.json").read_text())
         o = next(x for x in plan["options"] if x["id"] == plan["chosen"])
-        taken = sorted((y, y + h) for k in ("label", "claim", "dek") if o.get(k) for _, y, _, h in [cover_build.box(o[k], k)])
-        edges = [(0, cover_build.BAND)] + taken + [(cover_build.H - cover_build.FOOT, cover_build.H)]
-        top, end = max(((a[1], b[0]) for a, b in zip(edges, edges[1:])), key=lambda g: g[1] - g[0])
+        boxes = [(x - 50, y - 50, x + bw + 50, y + bh + 50) for k in ("label", "claim", "dek") if o.get(k) for x, y, bw, bh in [cover_build.box(o[k], k)]]
+        room = lambda x, y: min([x, cover_build.W - x, y - cover_build.BAND, cover_build.H - cover_build.FOOT - y]  # noqa: E731
+                                + [math.hypot(max(a - x, 0, x - c), max(b - y, 0, y - e)) for a, b, c, e in boxes])
+        cx, cy = max(((x, y) for x in range(60, cover_build.W, 20) for y in range(cover_build.BAND, cover_build.H, 20)), key=lambda p: room(*p))
+        free = room(cx, cy)                                               # the widest circle no words touch: the disc goes round in it
         w, h, frames = 832, 1120, 97
         s = w / cover_build.W
-        cy, r = (h - cover_build.H * s) / 2 + (top + end) / 2 * s, min(170, (end - top) * s / 3.2)
+        cx, cy, r = cx * s, (h - cover_build.H * s) / 2 + cy * s, free * s * 0.48
         plate = Image.open(root / spec["plate"]).convert("RGB").resize((w, h))
         disc = Image.new("L", (int(2 * r) + 24,) * 2, 0)
         ImageDraw.Draw(disc).ellipse((12, 12, 12 + 2 * r, 12 + 2 * r), fill=255)
@@ -294,10 +296,11 @@ class Studio:
                                "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
         for i in range(frames):
             turn = 2 * math.pi * i / 48
-            at = (round(w / 2 + 1.6 * r * math.cos(turn) - disc.width / 2), round(cy + 0.8 * r * math.sin(turn) - disc.height / 2))
+            seen = 0.75 * min(1, 1.5 * abs(math.sin(turn / 2)))      # gone at the cycle's ends: the clip opens on the plate itself
             im = plate.copy()
-            seen = 0.45 * min(1, 1.5 * abs(math.sin(turn / 2)))      # gone at the cycle's ends: the clip opens on the plate itself
-            im.paste((0, 0, 0) if dark else (255, 255, 255), at, disc.point(lambda v: v * seen))
+            for side in (0, math.pi):
+                at = (round(cx + r * math.cos(turn + side) - disc.width / 2), round(cy + r * math.sin(turn + side) - disc.height / 2))
+                im.paste((0, 0, 0) if dark else (255, 255, 255), at, disc.point(lambda v: v * seen))
             ff.stdin.write(im.tobytes())
         ff.stdin.close()
         if ff.wait():

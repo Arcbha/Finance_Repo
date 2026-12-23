@@ -156,3 +156,18 @@ def test_the_renders_copy_gates_are_read_when_the_words_are_written():
     s["copy"] = ["A US proposal could add a duty of 17% on goods.", "Lawmakers have yet to write the bill."]
     good = " ".join(slide_build.problems(3, s, None, None, {}, ["a"]))
     assert "did not happen" not in good and "% of what" not in good
+
+
+def test_the_date_label_is_read_above_a_huge_headline(tmp_path, monkeypatch):
+    """the wide bands misread a small label over a huge headline; narrow strips read it, and a wrong date still fails (E-133)"""
+    pytesseract = pytest.importorskip("pytesseract")
+    from PIL import Image
+    im = Image.new("L", (1080, 1350), 240)
+    im.paste(0, (0, 130, 1080, 190))                       # stands for the label: only a strip that starts near it reads it
+    im.save(tmp_path / "cover.png")
+    monkeypatch.setattr(carousel, "_ocr_png", lambda d, i: tmp_path / "cover.png")
+    monkeypatch.setattr(pytesseract, "get_tesseract_version", lambda: "stand-in")
+    monkeypatch.setattr(pytesseract, "image_to_string", lambda b, config="": "23 December - Open" if config and b.getextrema()[0] == 0 else "23 December - hat")
+    assert carousel.date_label_problems(tmp_path, "premarket-2026-12-23", [{}]) == []
+    assert carousel.date_label_problems(tmp_path, "premarket-2026-12-24", [{}])
+    assert carousel.date_label_problems(tmp_path, "postmarket-2026-12-23", [{}])

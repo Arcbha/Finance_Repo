@@ -1403,3 +1403,10 @@ silence, and a base picture would have crashed the stage.
 An unexpected picture error names its kind and line. `cover_build.shelve` copies the named bookmark into the post's editor-assets; only a
 base picture on a real edition reserves it.
 **Check.** `test_failure_paths.py::test_a_broken_seedream_answer_is_asked_once_more`, `test_live_pick.py::test_an_offered_bookmark_reaches_the_cover`.
+
+## E-133 · 2026-12-23 · A clear date label failed the gate once the cover became a clip
+**Symptom.** Rehearsing premarket-2026-12-23-v9: "Date label" passed on the still cover and failed on its clip, though "23 December · Open"
+was plainly there. The repair round was then taken back for a fault the post did not have.
+**Cause.** The label sits right above a huge headline. Read in 320 px bands at 1080 px, OCR took "Open" for "hat".
+**Rule.** A gate that reads by OCR and finds nothing looks again in narrow strips before it fails a post. The words it wants stay the same.
+**Check.** `test_fresh_post.py::test_the_date_label_is_read_above_a_huge_headline`.
