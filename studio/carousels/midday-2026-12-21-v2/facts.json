@@ -1,54 +1,43 @@
 {
  "slug": "midday-2026-12-21-v2",
- "at": "2026-12-23T23:37:35",
+ "at": "2026-12-24T02:18:19",
  "facts": [
   {
    "id": "F01",
-   "text": "Pre-listing shareholder lock-ins worth $103 billion across 142 recently listed companies are scheduled to expire between 21 December 2026 and 31 March 2027, according to Nuvama Alternative & Quantitative Research, headed by Abhilash Pagaria.",
-   "who": "Indian retail investors tracking recently listed stocks",
+   "text": "$103 billion of pre-listing shareholder lock-ins across 142 recently listed companies are scheduled to expire between 21 December 2026 and 31 March 2027, according to Nuvama Alternative & Quantitative Research (headed by Abhilash Pagaria).",
+   "who": "Indian retail investors tracking supply overhang in newly listed stocks",
    "sources": [
     "S01"
    ],
-   "why": "Shareholder lock-ins across 142 recently listed companies expire, opening a potential exit window for early investors.",
-   "background": "Lock-ins bar pre-listing shareholders from selling shares for a set period after an IPO.",
-   "compare": "$103 billion of pre-listing shares opening over three months.",
+   "why": "Lock-in periods on pre-listing shares are scheduled to lapse",
+   "background": "Lock-ins bar early shareholders from selling for a set period after an IPO.",
    "figures": [
     "103billion",
     "142"
    ],
-   "verified_in": [],
+   "verified_in": [
+    "S01"
+   ],
    "cited": [
     "S01"
    ],
-   "status": "DROPPED",
-   "reason": "no_match"
+   "status": "OK",
+   "reason": "article"
   },
   {
    "id": "F02",
-   "text": "Nuvama Alternative & Quantitative Research said not all of the lock-up opening shares will come for sale, as a sizable portion of these shares are also held by Promoter & Group.",
-   "who": "Indian retail investors assessing supply risk in recently listed stocks",
+   "text": "The six-month lock-in for 222.04 crore NSE shares, about 90% of its outstanding equity, expires on 24 March 2027; at NSE's 17 December price of Rs 2,629, those shares are worth about Rs 5.84 lakh crore, making the exchange the biggest component of the upcoming unlock.",
+   "who": "Retail investors in NSE shares and traders watching supply overhang",
    "sources": [
     "S01"
    ],
-   "why": "A sizable portion of the unlocking shares are held by Promoter & Group, per Nuvama.",
-   "figures": [],
-   "verified_in": [],
-   "cited": [
-    "S01"
-   ],
-   "status": "HOLD",
-   "reason": "no_checkable_figure"
-  },
-  {
-   "id": "F03",
-   "text": "The six-month lock-in for 222.04 crore shares of the National Stock Exchange expires on 24 March 2027, representing approximately 90% of its outstanding equity.",
-   "who": "Indian retail investors holding or watching NSE shares",
-   "sources": [
-    "S01"
-   ],
-   "background": "NSE is the National Stock Exchange; the lock-in covers pre-listing shareholder shares.",
+   "why": "Six-month lock-in on pre-listing NSE equity lapses on 24 March 2027",
+   "background": "NSE is India's National Stock Exchange; the lock-in covers pre-listing shareholders.",
+   "compare": "Approximately Rs 5.84 lakh crore valued at Rs 2,629 on 17 December",
    "figures": [
     "222.04cr",
+    "2629",
+    "5.84lakh",
     "90%"
    ],
    "verified_in": [
@@ -61,36 +50,15 @@
    "reason": "article"
   },
   {
-   "id": "F04",
-   "text": "Based on NSE's share price of Rs 2,629 as of 17 December 2026, the 222.04 crore unlocking shares are valued at approximately Rs 5.84 lakh crore.",
-   "who": "Indian retail investors sizing the NSE unlock",
+   "id": "F03",
+   "text": "NSE shares were trading 47% above their IPO price of Rs 1,785, and at their 52-week high, based on the 17 December price of Rs 2,629.",
+   "who": "Retail investors holding or considering NSE shares ahead of the March unlock",
    "sources": [
     "S01"
    ],
-   "why": "The shares are valued using NSE's share price of Rs 2,629 as of December 17.",
-   "figures": [
-    "222.04cr",
-    "2629",
-    "5.84lakh"
-   ],
-   "verified_in": [],
-   "cited": [
-    "S01"
-   ],
-   "status": "DROPPED",
-   "reason": "no_match"
-  },
-  {
-   "id": "F05",
-   "text": "NSE shares were trading 47% above their IPO price of Rs 1,785 and at their 52-week high, as of 17 December 2026.",
-   "who": "Indian retail investors weighing NSE's valuation before the unlock",
-   "sources": [
-    "S01"
-   ],
-   "why": "NSE shares were trading at their 52-week high ahead of the March 2027 unlock.",
-   "background": "NSE is the National Stock Exchange; its IPO price was Rs 1,785 per share.",
    "figures": [
     "1785",
+    "2629",
     "47%",
     "52"
    ],
@@ -104,14 +72,12 @@
    "reason": "article"
   },
   {
-   "id": "F06",
-   "text": "The three-month lock-in for around 1.89 crore NSE shares expires on 21 December 2026, representing less than 1% of its outstanding equity.",
-   "who": "Indian retail investors tracking NSE supply",
+   "id": "F04",
+   "text": "The three-month lock-in for around 1.89 crore NSE shares, representing less than 1% of its outstanding equity, expires on 21 December 2026 — a much smaller unlocking before the March event.",
+   "who": "Retail investors tracking NSE supply around the December date",
    "sources": [
     "S01"
    ],
-   "why": "The three-month lock-in period for around 1.89 crore NSE shares ends on 21 December 2026.",
-   "background": "NSE is the National Stock Exchange; this is the smaller, earlier tranche before the March 2027 unlock.",
    "figures": [
     "1%",
     "1.89cr"
@@ -124,13 +90,167 @@
    ],
    "status": "OK",
    "reason": "article"
+  },
+  {
+   "id": "F05",
+   "text": "The six-month lock-in for 142.78 crore SBI Funds Management shares, equivalent to 70% of its outstanding equity, expires on 18 January 2027; at its 17 December price of Rs 532, the unlocked shares are worth approximately Rs 75,957 crore.",
+   "who": "Retail investors in SBI Funds Management shares ahead of the January unlock",
+   "sources": [
+    "S01"
+   ],
+   "why": "Six-month lock-in on SBI Funds Management pre-listing equity lapses",
+   "compare": "Approximately Rs 75,957 crore valued at Rs 532 on 17 December",
+   "figures": [
+    "142.78cr",
+    "532",
+    "70%",
+    "75957cr"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F06",
+   "text": "Unlike NSE, SBI Funds Management was trading 7% below its IPO price of Rs 574, based on its 17 December price of Rs 532.",
+   "who": "Retail investors comparing IPO performance of NSE and SBI Funds Management",
+   "sources": [
+    "S01"
+   ],
+   "why": "SBI Funds Management shares traded below the Rs 574 IPO price",
+   "figures": [
+    "532",
+    "574",
+    "7%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F07",
+   "text": "Nuvama said the total value of the unlocking pertains to the total lock-up opening shares, but not all will come for sale as a sizable portion is held by Promoter & Group.",
+   "who": "Retail investors assessing whether the $103 billion wall means forced selling",
+   "sources": [
+    "S01"
+   ],
+   "compare": "Total lock-up opening shares versus shares actually for sale",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F08",
+   "text": "Aditya Infotech, the company behind CP Plus, has gained 552% over its IPO price; its lock-in for 2.36 crore shares, representing 20% of its outstanding equity, expires on 4 February 2027, with the shares worth approximately Rs 10,382 crore at the 17 December price of Rs 4,399.",
+   "who": "Retail investors watching multibagger IPO stocks for profit-booking",
+   "sources": [
+    "S01"
+   ],
+   "why": "Lock-in on pre-listing shares expires after a large listing gain",
+   "figures": [
+    "10382cr",
+    "2.36cr",
+    "20%",
+    "4399",
+    "552%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F09",
+   "text": "Azad Engineering, which has gained 420% over its IPO price of Rs 524, will see restrictions lifted on 1.18 crore shares, equivalent to 20% of its equity, on 29 December 2026.",
+   "who": "Retail investors watching multibagger IPO stocks for profit-booking",
+   "sources": [
+    "S01"
+   ],
+   "why": "Lock-in on pre-listing shares expires after a large listing gain",
+   "figures": [
+    "1.18cr",
+    "20%",
+    "420%",
+    "524"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F10",
+   "text": "INDO-MIM, which has gained 221% from its IPO price, faces a six-month lock-in expiry on 8 February 2027 covering 28.62 crore shares, representing 58% of its outstanding equity, valued at around Rs 44,533 crore.",
+   "who": "Retail investors tracking large unlock events in outperforming IPO stocks",
+   "sources": [
+    "S01"
+   ],
+   "why": "Six-month lock-in on a large slice of equity expires after listing gains",
+   "figures": [
+    "221%",
+    "28.62cr",
+    "44533cr",
+    "58%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F11",
+   "text": "Dhoot Transmission faces a large unlock on 15 February 2027, when restrictions on 12.84 crore shares, representing 63% of its outstanding equity, are lifted; it is up 115% from its issue price.",
+   "who": "Retail investors watching large unlock events in outperforming IPO stocks",
+   "sources": [
+    "S01"
+   ],
+   "why": "Lock-in on a majority of outstanding equity expires after listing gains",
+   "figures": [
+    "115%",
+    "12.84cr",
+    "63%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
   }
  ],
  "usage": {
-  "input_tokens": 2104,
+  "input_tokens": 1246,
   "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "output_tokens": 923,
+  "cache_read_input_tokens": 1280,
+  "output_tokens": 1751,
   "service_tier": "standard",
   "output_tokens_details": {
    "thinking_tokens": 0,

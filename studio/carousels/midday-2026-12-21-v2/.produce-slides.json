@@ -1,0 +1,26 @@
+{
+  "step": "slides",
+  "status": "failed",
+  "problems": [
+    "slide 6 as written: {\"kicker\": \"Large listing gain\", \"heading\": \"Aditya Infotech gained 552% over its IPO price\", \"dek\": \"Early shareholders who bought near the IPO price could turn large paper gains into cash.\", \"copy\": [\"Aditya Infotech (behind CP Plus) unlocks 2.36 crore shares on 4 February 2027, about 20% of equity. At the 17 December price of Rs 4,399, they are worth about Rs 10,382 crore.\"]}",
+    "4 DeepSeek call(s), 6382 in / 4448 out → carousel.json",
+    "STILL FAILING (repair.py / a fix stage takes these): slide 6: 55 words on the slide (≤ 50)"
+  ],
+  "calls": [
+    {
+      "model": "deepseek",
+      "seconds": 23.6,
+      "rc": 3
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/facts.json": "fb3645d8ca4a48d62917e96621686509b9c85117d70ef020895eabd630fad9db",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/carousel.json": "b6bc6daeb4aa88102050f6e0d5d102d487a13de125c1affcb827e2173445b76d"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/carousel.json": "b6bc6daeb4aa88102050f6e0d5d102d487a13de125c1affcb827e2173445b76d"
+  },
+  "at": "2026-12-23T20:51:32+00:00",
+  "req": "build-20261224-021233-midday-2026-12-21-v2",
+  "attempt": "51433719999.1"
+}
