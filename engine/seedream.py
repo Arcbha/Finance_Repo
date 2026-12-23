@@ -247,7 +247,8 @@ def _generate(root, directory, key, slug, spec, *, post_kind):
         except AnswerLost:
             content = None
         if content:
-            return finish(root, path, pending, provenance, sent, content, before.get("model") or model, digest, slide_number)
+            return {**finish(root, path, pending, provenance, sent, content, before.get("model") or model, digest, slide_number),
+                    "reused": True}              # its receipt was written when it was bought
     if before.get("request_sha256") == digest and not paid_calls.dead(before):
         raise ImageError(f"This {name} request already left at {before.get('at')} and its outcome is unknown. Not bought again in this run.")
     folder.mkdir(parents=True, exist_ok=True)

@@ -181,6 +181,7 @@ class LinkAnswerTest(unittest.TestCase):
             sent = json.loads(next((self.root / "studio/posters/smoke-cover/assets/seedream").glob("*.seedream-sent.json")).read_text())
             self.assertEqual(sent["url"], "https://img.example/a.png")
             got = seedream.generate(self.root, self.directory, "k", "smoke", self.spec, post_kind="carousel")
+        self.assertTrue(got["reused"])                   # so no stage row or cost line counts it as a second purchase
         self.assertEqual(calls["api"], 1)                # bought once, downloaded on the second run
         self.assertTrue((self.root / got["path"]).is_file())
         self.assertFalse(list((self.root / "studio/posters/smoke-cover/assets/seedream").glob("*.seedream-sent.json")))
