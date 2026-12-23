@@ -23,7 +23,7 @@
 
 ## Structure
 
-HOOK: Nifty wakes up after a fall
+HOOK: Nifty fell on Tuesday
 LOCK-IN (double-down): Indian retail investors face another rise in global oil prices.
 BODY 1 — slides 3 — insight: Overseas technology selling could influence demand for Indian technology shares.
 REHOOK 1: Indian retail investors face another rise in global oil prices.

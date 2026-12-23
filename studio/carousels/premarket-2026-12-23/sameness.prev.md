@@ -3,22 +3,21 @@
 Reviewer: sonnet, blind (pictures only), in the same call as the fresh read (cold_read.py, Phase 8 P1).
 
 Elements:
-- hot-air balloon tipped low over a frosty meadow, filling the cover under the headline
+- tipped hot-air balloon with its basket on a frosted meadow, filling the lower cover
 - looping video cover over a photograph
-- headline and two-line body set directly on open sky in the upper left
-- oil tanker and its wake seen from above, filling the lower half under the text
-- balloon neck and wicker basket cropped into a picture band above the headline
-- lone suited man walking down a desk aisle under a wall of screens
-- centred upright portrait in a plain rectangle above the headline
-- stacked metal ingots in front of a refinery, in an upper picture band
-- fuel nozzle in a car's filler, close-cropped in an upper picture band
+- top picture band above headline and body
+- single tanker and its wake seen from above in the picture band
+- cropped balloon neck and hanging basket in the picture band
+- man walking down a desk aisle under a wall of screens
+- centred portrait card with a small name line above the headline
+- stacked metal ingots in front of plant pipework
+- centred headline and body under a picture band, with a round logo at the foot
+- close crop of a fuel nozzle in a car's filler
 - headline over a three-row list block on a light ground
-- picture band above headline, grey dek and body paragraph
-- flat pale grounds changing from slide to slide
 
 Resting hits:
 - none
 
-Why: Nothing is listed as resting, and the photographic balloon, tanker and picture-band slides do not read as a repeat of the recent illustrated posts.
+Why: No element is listed as resting, and the balloon cover with photo-band pages reads differently from the recent illustrated posts.
 
 Verdict: PASS

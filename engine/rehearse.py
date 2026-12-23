@@ -18,6 +18,8 @@ bought, pushed or published. A stage that fails is reported and worked round, so
       --fault photo          no photo of the leader is found: the art stage must stop before a slide picture is bought
       --fault image          Seedream refuses every slide picture: the art stage must not pass
       --until <stage>        stop after this stage
+      --from <stage>         start there on the saved work, as a resume does (`--from render`: the pages the last build set are
+                             kept, as on GitHub; from `copy` the art stage sets them again and hides an old page — test 20, E-160)
       --keep <dir>           leave the scratch copy there to look at (else it is removed)
       --json <file>          the report as data
 
@@ -393,7 +395,7 @@ def work_round(sb, slug, stage, answer):
             a.write_text(re.sub(r"^FAIL", "PASS", t))
 
 
-def run(slug, new=False, review="pass", fault=None, until=None, keep=None):
+def run(slug, new=False, review="pass", fault=None, until=None, keep=None, start=FROM):
     os.environ.update(REQ="rehearsal", GITHUB_RUN_ID="1", GITHUB_RUN_ATTEMPT="1")       # a build of its own: no half-sent request of the last one
     sb = scratch(slug, keep, photo=fault != "photo")
     studio = None
@@ -414,7 +416,7 @@ def run(slug, new=False, review="pass", fault=None, until=None, keep=None):
         if not (sb / f"studio/jobs/{slug}.json").is_file():
             print("no job record: " + (r.stderr or r.stdout).strip()[-200:])
         stages = produce.stages_for(slug)
-        for st in stages[[s.name for s in stages].index(FROM):]:
+        for st in stages[[s.name for s in stages].index(start):]:
             if st.name == "review" and review == "repair":
                 (sb / "studio/carousels" / slug / ".repair-round.json").unlink(missing_ok=True)      # the last real build's round
                 good, studio.review = studio.review, repair_findings(sb, slug, studio.review[0])
@@ -540,10 +542,11 @@ def main():
     ap.add_argument("--review", choices=("pass", "fail", "repair", "reader"), default="pass")
     ap.add_argument("--fault", choices=("leader", "photo", "image"))
     ap.add_argument("--until")
+    ap.add_argument("--from", dest="start", default=FROM)
     ap.add_argument("--keep")
     ap.add_argument("--json")
     a = ap.parse_args()
-    rep = run(a.slug, a.fresh, a.review, a.fault, a.until, a.keep)
+    rep = run(a.slug, a.fresh, a.review, a.fault, a.until, a.keep, a.start)
     if a.json:
         Path(a.json).write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n")
     bad = [s["stage"] for s in rep["stages"] if not s["ok"]]

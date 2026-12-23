@@ -403,6 +403,25 @@ def parse_range(r, N):
     return nums
 
 
+def builder():
+    """which page builder set the pages: compose.py + grammar.css. A resume from render kept pages an older builder set, and a fix in
+    it never reached them (test 20, 2026-12-23: "None" in empty row cells, fixed in E-154, still printed — E-160)"""
+    import hashlib
+    h = hashlib.sha256()
+    for f in (ROOT / "engine/compose.py", ROOT / "engine/runtime/grammar.css"):
+        h.update(f.read_bytes() if f.is_file() else b"")
+    return h.hexdigest()[:16]
+
+
+STAMP = "build/.builder"
+
+
+def stale(d):
+    """the post's pages were set by another version of the page builder (or before the stamp existed)"""
+    f = Path(d) / STAMP
+    return (Path(d) / "build/slides.html").is_file() and (not f.is_file() or f.read_text().strip() != builder())
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("slug")
@@ -439,6 +458,8 @@ def main():
             changed = True
     if changed:
         cj.write_text(json.dumps(spec, indent=1, ensure_ascii=False) + "\n")
+    if nums == all_nums:                       # every page set by this builder; a partial run leaves the older stamp
+        (d / STAMP).write_text(builder() + "\n")
     print(f"rendered {len(files)} slide(s) → build/slide-<n>.png")
     if a.audit:
         r = subprocess.run([sys.executable, str(ROOT / "engine/carousel.py"), a.slug, "--no-preview"], cwd=ROOT, capture_output=True, text=True)

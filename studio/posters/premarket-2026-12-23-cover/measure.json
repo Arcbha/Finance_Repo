@@ -20,7 +20,7 @@
   },
   {
    "role": "headline",
-   "text": "Nifty wakes up",
+   "text": "Nifty fell",
    "px": 124,
    "l": 60,
    "r": 1026,
@@ -38,7 +38,7 @@
   },
   {
    "role": "headline",
-   "text": "after a fall",
+   "text": "on Tuesday",
    "px": 124,
    "l": 60,
    "r": 1026,
@@ -123,7 +123,15 @@
  "title": [
   {
    "l": 60,
-   "r": 918.921875,
+   "r": 367.6875,
+   "t": 184,
+   "b": 334,
+   "family": "Inter",
+   "bridge": 5.74
+  },
+  {
+   "l": 367.6875,
+   "r": 545.8125,
    "t": 184,
    "b": 334,
    "family": "Inter",
@@ -131,15 +139,7 @@
   },
   {
    "l": 60,
-   "r": 448.25,
-   "t": 308,
-   "b": 458,
-   "family": "Inter",
-   "bridge": 5.74
-  },
-  {
-   "l": 448.25,
-   "r": 624.375,
+   "r": 731.8125,
    "t": 308,
    "b": 458,
    "family": "Inter",

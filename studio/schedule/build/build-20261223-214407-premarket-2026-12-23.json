@@ -1,11 +1,160 @@
 {
- "slug": "premarket-2026-12-23",
- "kind": "revise",
- "note": "Cover option a",
- "added": "2026-12-23T21:44:07+05:30",
- "status": "pending",
- "by": "chat",
- "item": "2026-12-23-premarket",
- "controller_keep": "creative",
- "why": "REHEARSAL, not for publishing: the market has closed; run 7 on the code-only path, the clearer slide words are written, now the cover animation onward; the plan, colours and covers are kept (PRs 487 to 500)."
+  "slug": "premarket-2026-12-23",
+  "kind": "revise",
+  "note": "Cover option a",
+  "added": "2026-12-23T21:44:07+05:30",
+  "status": "failed",
+  "by": "chat",
+  "item": "2026-12-23-premarket",
+  "controller_keep": "creative",
+  "why": "REHEARSAL, not for publishing: the market has closed; run 7 on the code-only path, the clearer slide words are written, now the cover animation onward; the plan, colours and covers are kept (PRs 487 to 500).",
+  "started": "2026-12-23T21:48:37+05:30",
+  "attempts": 1,
+  "provider": "studio",
+  "error": ")] copy: slide 7: desk: Change the headline to 'Brent above $91 puts company costs in focus'. Change the first bullet to 'Brent climbed above $91 a barrel on Tuesday.' Change the second to 'Crude affects input costs for transport and paint companies.' The pack does not confirm that fuel costs rose or t CONTROLLER STOPPED: repair failed left:. Finished stages are saved; Retry goes on from here. DeepSeek balance low: $1.64 left (top up below $5.00 so no build runs out mid-way)",
+  "finished": "2026-12-23T21:56:46+05:30",
+  "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.5
+      }
+    },
+    "tokens": {
+      "input": 6,
+      "output": 4675,
+      "cache_read": 16777,
+      "cache_write": 26228,
+      "total": 47686
+    },
+    "minutes": 0.5,
+    "failovers": 0,
+    "finished": "2026-12-23T16:23:31+00:00",
+    "kind": "revise",
+    "total_pct": 3.0,
+    "runs": 4
+  },
+  "cost_note": [
+    "Whole post, every run so far: 10 worker stages · 65 Flash calls in them · $0.04 (yardstick $0.20 a post)",
+    "This run: 3 DeepSeek request(s) · 5,723 tokens · about $0.001",
+    "Whole post, every run so far — premarket-2026-12-23: DeepSeek $0.021 of $0.20 · tier normal"
+  ],
+  "scorecard": {
+    "slug": "premarket-2026-12-23",
+    "run": "build-20261223-214407-premarket-2026-12-23",
+    "steps": 9,
+    "first_pass": 7,
+    "first_steps": 9,
+    "retries": 0,
+    "fallbacks": 0,
+    "flags": [],
+    "providers": {
+      "claude": {
+        "calls": 1,
+        "tokens": 47686,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 0
+      },
+      "deepseek": {
+        "calls": 3,
+        "tokens": 5723,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 0
+      }
+    },
+    "call_seconds": 0,
+    "audit": "FAIL",
+    "cold_read": 3,
+    "desk": "FIX",
+    "usd": 0.0,
+    "consumption": {
+      "measured": {
+        "deepseek tokens": 5723,
+        "claude tokens": 47686
+      },
+      "estimated": {},
+      "unavailable": [
+        "codex session % (1 reading(s))"
+      ]
+    },
+    "requests": "deepseek 3 = 2 + the start-up check · sonnet 1 = 1"
+  },
+  "post_total": {
+    "runs": 17,
+    "test_runs": 14,
+    "finished": false,
+    "phases": {
+      "first-build": 8,
+      "cover-selection": 9
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "opus": {
+        "calls": 5,
+        "requests": 2,
+        "turns": 15,
+        "tokens": 159300,
+        "session_pct": 7.0
+      },
+      "claude": {
+        "calls": 7,
+        "requests": 6,
+        "turns": 19,
+        "tokens": 255436,
+        "session_pct": 7.0
+      },
+      "sol": {
+        "calls": 9,
+        "turns": 9,
+        "tokens": 2488630
+      },
+      "codex": {
+        "calls": 9,
+        "turns": 9,
+        "tokens": 2488630,
+        "session_pct": 6.0,
+        "not_read": 14
+      },
+      "deepseek": {
+        "requests": 101,
+        "tokens": 1128800,
+        "usd": 0.02
+      },
+      "seedream": {
+        "calls": 16,
+        "tokens": 128000,
+        "usd": 0.328
+      },
+      "seedance": {
+        "calls": 3,
+        "tokens": 264810,
+        "usd": 0.2649
+      },
+      "sonnet": {
+        "calls": 2,
+        "requests": 4,
+        "turns": 4,
+        "tokens": 96136
+      }
+    },
+    "over_target": [
+      "DeepSeek requests",
+      "DeepSeek tokens",
+      "Sol calls",
+      "Opus calls",
+      "Sonnet review calls",
+      "Claude session %",
+      "Codex session %",
+      "tool calls by DeepSeek agents"
+    ]
+  }
 }

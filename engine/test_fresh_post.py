@@ -98,6 +98,8 @@ def test_repaired_words_are_set_on_the_slides_again(tmp_path, monkeypatch):
     d = tmp_path / "studio/carousels" / SLUG
     (d / "build").mkdir(parents=True)
     (d / "build/slides.html").write_text("<html>")
+    import compose
+    (d / compose.STAMP).write_text(compose.builder())                       # set by today's page builder
     for m in (gift_nifty, preflight, produce_end, cover_build):
         monkeypatch.setattr(m, "ROOT", tmp_path)
     old, new = ({"value": v, "previousClose": "25488.00", "pct": p, "at": "23-Dec-2026 01:23", "source": "Groww"}
@@ -220,3 +222,21 @@ def test_the_cover_step_records_a_model_the_final_check_accepts(tmp_path, monkey
     assert server.run_creative_director()["model"] == "opus"
     route = studio_models.role_matrix(studio_models.role_definitions())["poster-artist"]
     assert server.models["poster-artist"] in studio_models.allowed_models(route)
+
+
+def test_pages_set_by_an_older_page_builder_are_set_again(tmp_path, monkeypatch):
+    """test 20 resumed from render: the pages from before E-154 still printed "None" (E-160)"""
+    import compose
+    import produce_end
+    d = tmp_path / "studio/carousels" / SLUG
+    (d / "build").mkdir(parents=True)
+    (d / "build/slides.html").write_text("<html>")
+    (d / "carousel.json").write_text(json.dumps({"plannedBy": "editorial-coordinator", "slides": slides()}))
+    for m in (preflight, produce_end, cover_build):
+        monkeypatch.setattr(m, "ROOT", tmp_path)
+    ran = []
+    monkeypatch.setattr(produce_end.subprocess, "run", lambda a, **k: ran.append(a) or type("R", (), {"returncode": 0, "stdout": "", "stderr": ""}))
+    assert compose.stale(d) and produce_end.words_on_slides(SLUG) == [] and "compose.py" in ran[0][1]
+    (d / compose.STAMP).write_text(compose.builder())
+    ran.clear()
+    assert not compose.stale(d) and produce_end.words_on_slides(SLUG) == [] and not ran

@@ -1,24 +1,56 @@
 {
- "at": "2026-12-23T15:39:58+00:00",
- "req": "build-20261223-205432-premarket-2026-12-23",
- "attempt": "51368381201.1",
- "asked": false,
+ "at": "2026-12-23T16:26:39+00:00",
+ "req": "build-20261223-214407-premarket-2026-12-23",
+ "attempt": "51378963246.1",
+ "asked": true,
  "stages": {
-  "loop": {
+  "review": {
    "status": "done",
-   "fixed": [],
+   "fixed": [
+    "slide 1: cover claim: “Nifty wakes up after a fall” → “Nifty fell on Tuesday”",
+    "slide 6: copy rewritten",
+    "slide 3: heading rewritten",
+    "slide 4: heading, copy rewritten",
+    "slide 5: dek rewritten"
+   ],
    "left": [
     {
-     "owner": "animation",
-     "slide": 1,
-     "what": "the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves [cover put back:   review studio/posters/premarket-2026-12-23-cover/loop-strip.jpg at phone size: is it the named action — \"The slack coral balloon cloth slowly swells with the breeze and sinks back into its soft dent]",
+     "owner": "art or engine",
+     "slide": 5,
+     "what": "reader: “Vedanta Aluminium shareholders see ₹425 per share buyback” — The photo label says 'Vedanta' but the headline says 'Vedanta Aluminium', and the slides do not explain how the two are related.",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 2,
+     "what": "reader: “GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00.” — It jumps from oil to Nifty futures with no link. The 'previous close' of 25,488.00 also differs from Nifty's 25,465.20 close, and the slide does not say it is the futures' own close. I could not [repair refused: copy must be a list of 2 entries]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 7,
+     "what": "reader: “Watch transport and paint company costs.” — It does not explain why oil affects paint companies, and the headline only mentions fuel costs. [repair refused: adds: 43 words on the slide (≤ 38)]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 7,
+     "what": "$91 is told twice (slides [2, 7]): remove it here and say something new from the slide's facts [repair refused: adds: 43 words on the slide (≤ 38)]",
+     "drop": [
+      "91"
+     ]
+    },
+    {
+     "owner": "copy",
+     "slide": 7,
+     "what": "desk: Change the headline to 'Brent above $91 puts company costs in focus'. Change the first bullet to 'Brent climbed above $91 a barrel on Tuesday.' Change the second to 'Crude affects input costs for transport and paint companies.' The pack does not confirm that fuel costs rose or that oil stayed  [repair refused: adds: 43 words on the slide (≤ 38)]",
      "drop": []
     }
    ],
-   "asked": false,
+   "asked": true,
    "retry": false,
    "seen": {
-    "01.mp4": "c47c2a1932f516629ed4984b722fa6aeedce49a5173125933e0f8120f1ed05b1",
+    "01.mp4": "a66f399351efa233a1f6e10fcc55ebaa3ac5708e95ccb11e083e76130b2902e4",
     "02.png": "11c9a58eabc7530e0b55c5138181d7911a34cc601e1477a6d6ea77dc3ca153d0",
     "03.png": "c86c424dfad823269835b2173543687c76fa932b1fee783679998b9f4647b8ef",
     "04.png": "6b86f02db8eb49495b3cc4f10d7e86ba299c30260ff47916383531b487340697",
@@ -30,7 +62,5 @@
    "pictures": []
   }
  },
- "bought": [
-  "clip"
- ]
+ "bought": []
 }

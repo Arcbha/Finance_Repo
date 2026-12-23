@@ -9,7 +9,7 @@
 - F11: | F11 | AMD shares plunged 8% on Tue 22 Dec 2026 amid the semiconductor selloff. | Indian investors tracking US tech stocks | S01 | — | OK |
 - F12: | F12 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions. | Indian retail investors | S03 | — | OK |
 - F14: | F14 | Nifty 50 closed at 25,465.20 on Tue 22 Dec 2026, down 97.35 points or 0.38%. | Indian retail investors | S09 | — | OK |
-- F90: | F90 | GIFT Nifty was at 25,486.50 at 23-Dec-2026 17:41 IST, -0.01% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) | traders before the open | Groww market data | — | OK |
+- F90: | F90 | GIFT Nifty was at 25,478.00 at 23-Dec-2026 07:38 IST, -0.04% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) | traders before the open | Groww market data | — | OK |
 
 ## Planned words, slide by slide
 1. Nifty wakes up after a fall | Nifty closed down 0.38% at 25,465.20. Today starts from that lower close. | Nifty closed down 0.38% at 25,465.20. Today starts from that lower close.  [cites F14]
