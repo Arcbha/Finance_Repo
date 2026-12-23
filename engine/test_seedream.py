@@ -34,7 +34,7 @@ class SeedreamTest(unittest.TestCase):
         self.assertEqual(request.full_url, seedream.ENDPOINT)
         self.assertEqual(request.headers["Authorization"], "Bearer fixture-key")
         self.assertEqual(body["model"], model)
-        self.assertEqual(body["response_format"], "b64_json")
+        self.assertEqual(body["response_format"], "url")
         return BytesIO(json.dumps({"data": [{"b64_json": base64.b64encode(self.image()).decode(),
                                               "size": "1280x1600"}],
                                    "usage": {"generated_images": 1, "input_images": len(body.get("image", [])),
@@ -144,3 +144,43 @@ class SeedreamTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LinkAnswerTest(unittest.TestCase):
+    """premarket-2026-12-23-v9 (2026-12-23): base64 answers were cut off in transit (IncompleteRead) after the picture was made.
+    The answer is a link now; a broken download is retried, and a later run downloads the saved link instead of buying again."""
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.directory = self.root / "work"
+        self.directory.mkdir()
+        self.spec = {"name": "option-a", "target": "cover", "prompt": "Paint a paper model."}
+        out = BytesIO()
+        Image.new("RGB", (16, 20), "blue").save(out, format="PNG")
+        self.png = out.getvalue()
+
+    def test_broken_download_is_retried_and_saved_link_is_reused(self):
+        from http.client import IncompleteRead
+        calls = {"api": 0, "get": 0}
+
+        def opener(request, timeout=0):
+            if getattr(request, "full_url", request) == seedream.ENDPOINT:
+                calls["api"] += 1
+                return BytesIO(json.dumps({"data": [{"url": "https://img.example/a.png", "size": "1280x1600"}],
+                                           "usage": {"generated_images": 1}}).encode())
+            calls["get"] += 1
+            if calls["get"] <= 4:                       # the whole first run's downloads break
+                raise IncompleteRead(b"")
+            return BytesIO(self.png)
+
+        with patch.object(seedream, "urlopen", side_effect=opener), patch("time.sleep"):
+            with self.assertRaises(seedream.AnswerLost):
+                seedream.generate(self.root, self.directory, "k", "smoke", self.spec, post_kind="carousel")
+            sent = json.loads(next((self.root / "studio/posters/smoke-cover/assets/seedream").glob("*.seedream-sent.json")).read_text())
+            self.assertEqual(sent["url"], "https://img.example/a.png")
+            got = seedream.generate(self.root, self.directory, "k", "smoke", self.spec, post_kind="carousel")
+        self.assertEqual(calls["api"], 1)                # bought once, downloaded on the second run
+        self.assertTrue((self.root / got["path"]).is_file())
+        self.assertFalse(list((self.root / "studio/posters/smoke-cover/assets/seedream").glob("*.seedream-sent.json")))
