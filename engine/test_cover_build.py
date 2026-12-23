@@ -43,6 +43,40 @@ class CoverBuild(unittest.TestCase):
         for want in ("claim 13 words", "not a color.json token", "leaves the safe frame", "date label", "want one each of"):
             self.assertIn(want, why)
 
+    def balloon(self, top):
+        """a plain sky with one big round subject starting at `top`, as option a of premarket-2026-12-23"""
+        im = Image.new("RGB", (1080, 1350), "#D9D0EE")
+        ImageDraw.Draw(im).ellipse((335, top, 845, top + 520), fill="#EF6248")
+        o = option("a", "same-art")
+        o["claim"].update(lines=["Nifty wakes up", "after a *fall*"], y=220, w=966, size=124)
+        o["dek"].update(lines=["Nifty closed down 0.38% at 25,465.20.", "Today starts from that lower close."], y=508, w=960)
+        return o, im
+
+    def test_words_on_the_subject_move_off_it_before_any_plate(self):
+        """the dek's white box hid the balloon's top, and the animation was bought and then refused (E-141)"""
+        o, im = self.balloon(554)
+        notes = cover_build.settle(o, im, COLOR)
+        self.assertIn("moved up", notes[0])
+        self.assertFalse(any(o[k].get("plate") for k in ("label", "claim", "dek")), notes)
+        self.assertGreaterEqual(554 + o["art"]["shift"], o["dek"]["y"] + 2 * 53 + cover_build.AIR - 12)     # air between them
+        self.assertEqual(cover_build.problems({"options": [o, option("c", "wild")], "chosen": "a"}, COLOR, "premarket"), [])
+        html = cover_build.page(o, COLOR, "x.png", "t")
+        self.assertEqual(html.count('id="art"'), 1)
+        self.assertIn("scaleY(-1)", html)                                # the sky above goes on in its own pixels
+        self.assertIn(f'top:{o["art"]["shift"]}px', html)
+
+    def test_a_subject_that_fills_the_frame_keeps_the_plate(self):
+        o, im = self.balloon(250)
+        was = [o[k]["y"] for k in ("label", "claim", "dek")]
+        cover_build.settle(o, im, COLOR)
+        self.assertEqual([o[k]["y"] for k in ("label", "claim", "dek")], was)
+        self.assertEqual((o["dek"].get("plate"), o["art"].get("shift")), ("plate", None))
+
+    def test_a_calm_cover_is_left_as_the_artist_set_it(self):
+        o, im = self.balloon(700)
+        self.assertEqual(cover_build.settle(o, im, COLOR), [])
+        self.assertEqual(o["dek"]["y"], 508)
+
     def test_words_never_sit_on_art(self):
         flat = Image.new("RGB", (1080, 1350), "#EDEDE9")
         o = option("a", "same-art")
