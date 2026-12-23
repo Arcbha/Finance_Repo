@@ -9796,74 +9796,6 @@
   {
    "post": "premarket-2026-12-17",
    "kind": "carousel",
-   "at": "2026-12-17T05:54:55Z",
-   "changed": 16,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "GIFT"
-    },
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#F6F7F2"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#F6F7F2"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#F6F7F2"
-    },
-    {
-     "path": "slides[1].copy[0]",
-     "from": "GIFT Nifty 25,684 is −0.18% vs previous close, so India’s open points lower.",
-     "to": "GIFT Nifty 25,684 is −0.18% vs previous close: a fall of that size points to a l"
-    },
-    {
-     "path": "slides[1].copy[1]",
-     "from": "The Sensex closed at 83,537.32, down 1.09% on the day.",
-     "to": "The Sensex closed at 83,537.32, a fall of 1.09% on the day."
-    },
-    {
-     "path": "slides[1].copy[2]",
-     "from": "The Nifty 50 closed at 25,666.70, down 0.90%.",
-     "to": "The Nifty 50 closed at 25,666.70, a fall of 0.90%."
-    },
-    {
-     "path": "slides[1].copy[3]",
-     "from": "The S&P 500 closed at 6,974.08, up 1.17%.",
-     "to": "The S&P 500 closed at 6,974.08, a gain of 1.17%."
-    },
-    {
-     "path": "slides[1].copy[4]",
-     "from": "The Nasdaq closed at 23,448.50, up 1.48%.",
-     "to": "The Nasdaq closed at 23,448.50, a gain of 1.48%."
-    },
-    {
-     "path": "slides[1].dek",
-     "from": "Wall Street's chipmakers rallied. Indian investors face a lower open: the Sensex",
-     "to": "Wall Street's chipmakers rallied. Indian investors face a lower open. The Sensex"
-    },
-    {
-     "path": "slides[1].fact",
-     "from": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 (−1.0",
-     "to": "GIFT Nifty 25,684 (−0.18% vs previous close, indicative); Sensex 83,537.32 fell "
-    },
-    {
-     "path": "slides[2].bullets[1]",
-     "from": "The US 10-year bond yield, the return on US government debt, is about 4.9%, up 0",
-     "to": "The 10-year US bond yield, the return on government debt, is about 4.9%."
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-17",
-   "kind": "carousel",
    "at": "2026-12-17T06:23:20Z",
    "changed": 7,
    "changes": [
@@ -10030,6 +9962,24 @@
      "path": "slides[7].line",
      "from": "Vedanta Aluminium joins a FTSE Russell index, buying by weight.",
      "to": "Vedanta Aluminium joins a FTSE Russell index, and index funds follow."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-23",
+   "kind": "carousel",
+   "at": "2026-12-23T20:32:50Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[1].copy[0]",
+     "from": "Brent (the world oil price) rose for the fifth session on Middle East tensions; ",
+     "to": "Brent (the world oil price) rose for the fifth session on Middle East tensions."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "GIFT Nifty was at 25,478.00, -0.04% vs previous close of 25,488.00.",
+     "to": "GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close "
     }
    ]
   }

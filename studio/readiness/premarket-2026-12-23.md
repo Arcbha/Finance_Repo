@@ -1,8 +1,8 @@
-# Readiness · premarket-2026-12-23 · 2026-12-23T23:45+05:30
+# Readiness · premarket-2026-12-23 · 2026-12-24T01:59+05:30
 
 **optimised trial** · model calls for this report: 0
 
-Deployed: `03871eb7` build-now: running build-20261223-233102-premarket-2026-12-23 (2026-12-23T23:40:45+05:30)
+Deployed: `df52c0f5` build-now: running build-20261224-015256-premarket-2026-12-23 (2026-12-24T01:58:33+05:30)
 
 ## Deployed pieces
 - ✓ PR 4 · execution limits (Sol/Sonnet/Opus)
@@ -24,6 +24,7 @@ Deployed: `03871eb7` build-now: running build-20261223-233102-premarket-2026-12-
 - copy: Python
 - creative: Opus, structured call (≤ 2)
 - layout: Python
+- dry: Python
 - options: Seedream pictures, ordered by Python
 - pick: Python
 - art: Seedream pictures, ordered by Python
@@ -54,7 +55,7 @@ Deployed: `03871eb7` build-now: running build-20261223-233102-premarket-2026-12-
 - Codex: {"login": true}
 
 ## Market data
-- session 2026-12-22 · mode observe · missing: no completed 22 Dec session yet for Nifty 50, Sensex (read failed: RuntimeError: Nifty 50: ValueError no 22 Dec close (last rows: 21 Dec=25562.55, 22 Dec=null, 23 Dec=25526.0; market time 23 Dec 15:41 IST); Sensex: ValueError no 22 Dec close)
+- session 2026-12-22 · mode observe · missing: no completed 22 Dec session yet for Nifty 50, Sensex (read failed: RuntimeError: Nifty 50: ValueError no 22 Dec close (last rows: 21 Dec=25562.55, 22 Dec=null, 23 Dec=null; market time 23 Dec 15:41 IST); Sensex: ValueError no 22 Dec close (l)
 
 ## Limits
 - plan: ['sol', 'claude-sonnet'] ≤ 2 calls, ≤ 1 turns
