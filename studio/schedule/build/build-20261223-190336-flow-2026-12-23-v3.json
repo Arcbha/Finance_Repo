@@ -3,7 +3,10 @@
   "kind": "flowviz",
   "note": "TEST BUILD, not for publishing: second test of the flow chart reel made by code, with the stricter two-source check (E-152).",
   "added": "2026-12-23T19:03:36+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
-  "prefer": "main"
+  "prefer": "main",
+  "started": "2026-12-23T19:20:17+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
