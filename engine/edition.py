@@ -41,6 +41,12 @@ For example, a bond is a loan. A coupon is interest on its face value. A US rate
 Indian home loans. Distinguish percentage points from percent. Keep each paragraph <=18 words.
 No hype, invented causes, advice, internal notes, source names, palette or art instructions."""
 NUMBER = re.compile(r"[+−-]?₹?\d+(?:,\d+)*(?:\.\d+)?%?")
+
+
+def same_number(x):
+    """a figure without its leading zeros: the notes write the GIFT Nifty time as "06:33", the cover said "6:33 am" and the
+    financial check stopped test 21's fourth try on '6' (2026-12-24, E-187); "08 Dec" and "8 Dec" are one date"""
+    return re.sub(r"^([+−-]?₹?)0+(?=\d)", r"\1", x)
 TERMS = {
     r"\bbonds?\b": r"\b(?:loans?|lend\w*|borrow\w*|debt)\b",
     r"\bcoupons?\b": r"\binterest\b",
@@ -98,7 +104,7 @@ def copy_errors(n, slide):
         re.IGNORECASE,
     ):
         errors.append(f"slide {n}: remove advice or certainty")
-    extra = set(NUMBER.findall(text)) - set(NUMBER.findall(slide["fact"]))
+    extra = {same_number(x) for x in NUMBER.findall(text)} - {same_number(x) for x in NUMBER.findall(slide["fact"])}
     if extra:
         errors.append(f"slide {n}: numbers outside fact {sorted(extra)}")
     return errors
