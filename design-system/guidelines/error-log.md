@@ -1382,3 +1382,13 @@ did the same step in 18 s. Cause: Real-ESRGAN on a runner with no GPU makes a ×
 shrunk to ×1.69. Buying the slide pictures alongside would save 99 s at most. Rule: switch `14_fast_cover_upscale` (test slug only until
 the editor has seen both looks): a Seedream cover picture that needs less than ×2 is enlarged with Lanczos in about 2 s; the editor's art,
 photos and smaller pictures keep Real-ESRGAN. Check: engine/test_fast_upscale.py.
+
+## E-131 · 2026-12-23 · A post stopped before its cover options, and the editor's picture never reached the cover
+**Symptom.** The first rehearsal of a brand-new story failed at the cover options: "Seedream could not complete the image request".
+**Cause.** Seedream took the request and what came back could not be used; the exact error was swallowed, so this is read from the saved
+notes, not proven. Separately, the creative call names the editor's bookmarks by a shelf path nobody had made: a reference was dropped in
+silence, and a base picture would have crashed the stage.
+**Rule.** An answer that arrives broken is asked for once more and counted in the spend; a timeout is still never resent in the same run.
+An unexpected picture error names its kind and line. `cover_build.shelve` copies the named bookmark into the post's editor-assets; only a
+base picture on a real edition reserves it.
+**Check.** `test_failure_paths.py::test_a_broken_seedream_answer_is_asked_once_more`, `test_live_pick.py::test_an_offered_bookmark_reaches_the_cover`.

@@ -403,3 +403,31 @@ def test_controller_posts_have_one_facts_owner():
     sh = Path(__file__).with_name("planner_studio_run.sh").read_text()
     assert '[ "$controller$words" != 00 ] || python3 engine/trial_facts.py' in sh
     assert sum("trial_facts.py" in " ".join(s.cmd) for s in produce.STAGES) == 1
+
+
+@pytest.mark.parametrize("times,bought", [(1, True), (2, False)])
+def test_a_broken_seedream_answer_is_asked_once_more(tmp_path, monkeypatch, times, bought):
+    """rehearsal 2026-12-23: the answer to option a broke on the way and the post stopped before the cover options"""
+    asked, spec = [], {"name": "option-a", "target": "cover", "prompt": "A paper model."}
+
+    def reply(*_, **__):
+        asked.append(1)
+        body = json.dumps(image_reply()).encode()
+        return BytesIO(body[:200] if len(asked) <= times else body)
+    monkeypatch.setattr(seedream, "urlopen", reply)
+    make = lambda: seedream.generate(tmp_path, tmp_path, "k", "x", spec, post_kind="carousel")
+    if bought:
+        assert make()["usage"]["lost_answers"] == 1
+        assert seedream.measurements(tmp_path)[0]["spend"] == 0.04
+    else:
+        with pytest.raises(seedream.ImageError, match="broken"):
+            make()
+    assert len(asked) == 2
+
+
+def test_an_unexpected_picture_error_names_its_line():
+    import studio_role
+    try:
+        json.loads("{")
+    except ValueError as exc:
+        assert studio_role.where(exc).startswith("JSONDecodeError at test_failure_paths.py:")

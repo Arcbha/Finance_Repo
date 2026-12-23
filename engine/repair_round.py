@@ -577,6 +577,17 @@ def send(message):
     return [data.get("slides") if isinstance(data.get("slides"), dict) else {}, r.get("usage") or {}]
 
 
+def book(d, name, usage):
+    """the call in the post's step ledger: test 18's was billed and in no stage record"""
+    import step_result as sr
+    n_in, n_out = (int(usage.get(k) or 0) for k in ("input_tokens", "output_tokens"))
+    try:
+        sr.record(Path(d).name, sr.StepResult(name, "done", purpose="repair", calls=[
+            sr.call("deepseek", name, purpose="repair", tokens=n_in + n_out or None, detail={"input": n_in, "output": n_out})]))
+    except (OSError, ValueError) as exc:
+        print(f"(step row not written: {exc})", file=sys.stderr)
+
+
 def copy_fixes(d, spec, per_slide, cover=None):
     """the round's model call, and one more for the slides whose answer was refused → ({slide: note}, {slide: why it was refused})"""
     import slide_build
@@ -591,6 +602,8 @@ def copy_fixes(d, spec, per_slide, cover=None):
             if not again:
                 raise
             break
+        if not reused:
+            book(d, name, usage)
         again, fixed = {}, {}
         for n, found in sorted(todo.items()):
             got = answer.get(str(n))
