@@ -931,7 +931,7 @@ def test_a_dek_refused_for_room_is_tried_again_after_the_body_got_shorter(monkey
         said.append(*patch)
         return ("", "53 words on the slide (≤ 50)") if said == ["copy", "dek"] else (f"{said[-1]} rewritten", "")
     monkeypatch.setattr(rr, "one_answer", one)
-    assert rr.by_field({}, 5, [], {"dek": "x", "copy": ["y"]}, {}, "long") == ("copy rewritten; dek rewritten", "")
+    assert rr.by_field({}, 5, [], {"dek": "x", "copy": ["y"]}, {}, "long") == ("copy rewritten; dek rewritten", "", {})
     assert said == ["copy", "dek", "dek"]
 
 
