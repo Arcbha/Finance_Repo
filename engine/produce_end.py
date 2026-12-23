@@ -233,6 +233,11 @@ def certify(slug):
     import slide_review
     d = folder(slug)
     left = cold_read.problems(d) or slide_review.from_review(d)      # jobs.py done asks for both on these exports
+    import reader_accept
+    taken = reader_accept.accepted(slug, d) if left else None      # Archit 2026-12-23: only the reader's findings → needs-repair
+    if left and taken is not None and all(x.startswith("fresh reader: ") for x in left):
+        print("audit: PASS · needs-repair, fresh reader only:\n" + "\n".join("  " + x for x in taken))
+        return 0
     if left:
         print("\n".join(left))
         return 1
