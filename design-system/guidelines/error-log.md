@@ -1549,6 +1549,16 @@ replaces the morning's. A leader's photo carries the name.
 **Rule.** A prompt never offers a value its check refuses. Code keeps the planned picture, moves a repeated layout and completes "lost 8%" itself.
 **Check.** `engine/test_slide_merge.py`.
 
+## E-152 · 2026-12-23 · A headline figure on which the two sources disagreed passed as confirmed
+
+**Symptom.** The unpublished test reel flow-2026-12-23-v2 (Trent) said "keeps ₹18.36 of every ₹100 as operating profit" and passed every gate
+and the desk. The filing gives ₹1,078 crore, Screener ₹1,057 crore: ₹18.36 against ₹18.00.
+**Cause.** Screener counts a one-off of ₹21 crore among the costs. `flow_filing.py` accepted a different cost total when the filing printed
+the one-off that explains it, but the profit drawn from that total no longer agreed with the second source.
+**Rule.** An explained difference is still a difference: every drawn figure, derived ones included, agrees in both sources or the company is
+skipped.
+**Check.** `test_an_operating_profit_the_sources_disagree_on_refuses_the_company` (engine/test_flow_build.py).
+
 ## E-150 · 2026-12-23 · A rerun took a new GIFT Nifty reading under a slide that still printed the old one
 **Symptom.** Test 19 (premarket-2026-12-22, from review): the desk refused slide 2's printed "25,547.00" and "+0.23%" as having no
 confirmed fact; the repair round could not remove them ("the figure is still there").

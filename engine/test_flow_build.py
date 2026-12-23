@@ -78,14 +78,18 @@ def test_figures_left_of_the_label_or_above_it():
         assert confirmed(text)[0]["quarters"]["Sep 2026"]["net_profit"] == 470.14
 
 
-def test_a_cost_total_that_differs_needs_the_one_off_in_print():
-    """Screener counts an exceptional item among the costs; the filing prints it as a row of its own"""
-    text = FILING.replace("5068.04", "5048.04")
-    assert confirmed(text)[0] is None
-    got = confirmed(text + "   Exceptional items                 (20.00)        0.00         0.00          0.00\n")[0]
-    assert got["quarters"]["Sep 2026"]["total_expenses"] == 5048.04
-    b = fb.bands(PACK, got, "A")
-    assert abs(sum(b["in"].values()) - sum(b["out"].values())) < 0.011
+def test_an_operating_profit_the_sources_disagree_on_refuses_the_company():
+    """flow-2026-12-23-v2: Trent's one-off of 21 crore is a cost on Screener and a row of its own in the filing, so the headline
+    figure was 1,078 in one source and 1,057 in the other"""
+    text = FILING.replace("5068.04", "5048.04") + "   Exceptional items                 (20.00)        0.00         0.00          0.00\n"
+    got, why = confirmed(text)
+    assert got is None and "total_expenses" in why
+
+
+def test_a_live_reel_that_stops_goes_to_the_planner(stage):
+    d, seen, mp = stage
+    mp.setattr(fb, "build", lambda slug, note="": (_ for _ in ()).throw(fb.Stop("desk failed")))
+    assert fb.main(["run", "flow-2099-01-01"]) == 2 and fb.main(["run", SLUG]) == 1
 
 
 def test_links_saved_first_then_screener():
@@ -95,7 +99,7 @@ def test_links_saved_first_then_screener():
     <li>Nov 2026 <a href="https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=p.pdf">PPT</a></li>
     <li>Aug 2026 <a href="https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=q.pdf">PPT</a></li></section>"""
     assert [u[-5:] for u in ff.announced(page, "Sep 2026")] == ["a.pdf"[-5:], "p.pdf"[-5:]]
-    assert ff.links("TRENT", "Sep 2026", page)[0].startswith("https://www.bseindia.com/xml-data/") and "TRENT" in ff.known()
+    assert ff.links("DMART", "Sep 2026", page)[0].startswith("https://www.bseindia.com/xml-data/") and "DMART" in ff.known()
     assert ff.links("NOSUCH", "Sep 2026") == []
 
 
