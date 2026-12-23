@@ -33,6 +33,10 @@ photos, logos, archive prints, frames and clips.
    the other slides (one artist, one series).
 6. **Log** the chain in notes.md: original size → passes → final size, what was removed.
 
+**Exception — cover pictures the studio buys** (editor 2026-12-23, chose it from a side-by-side): a Seedream cover picture that needs less
+than ×2 (1280×1600 → 2160×2700) is enlarged with Lanczos + light unsharp in about 2 s (`engine/cover_build.py` `sharpen`, switch
+`14_fast_cover_upscale`), not with Real-ESRGAN (about 12 min on GitHub). The editor's art, photos and smaller pictures keep the steps above.
+
 ## Steps — video (B-roll, video slides, reel clips)
 - Default, any length: `python3 engine/upscale.py <clip> --min-short 1080` → ffmpeg Lanczos + light unsharp (fast).
 - Hero clips ≤ 4 s that carry a face, a product or type: add `--model` (Real-ESRGAN on every frame, same fps, audio kept). Longer

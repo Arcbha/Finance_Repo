@@ -1390,8 +1390,8 @@ gate compares. Rehearse at least two different stories before a paid test.
 ## E-130 · 2026-12-23 · Enlarging one bought cover picture took 12 of the art stage's 14 minutes
 Symptom: test 16's art stage ran 14 minutes; its cover step was silent for 12 min 20 s, and test 17, which reused the enlarged copy,
 did the same step in 18 s. Cause: Real-ESRGAN on a runner with no GPU makes a ×4 copy of a 1280×1600 picture (208 tiles) that is then
-shrunk to ×1.69. Buying the slide pictures alongside would save 99 s at most. Rule: switch `14_fast_cover_upscale` (test slug only until
-the editor has seen both looks): a Seedream cover picture that needs less than ×2 is enlarged with Lanczos in about 2 s; the editor's art,
+shrunk to ×1.69. Buying the slide pictures alongside would save 99 s at most. Rule: switch `14_fast_cover_upscale` (on for every post since
+the editor chose it on 2026-12-23): a Seedream cover picture that needs less than ×2 is enlarged with Lanczos in about 2 s; the editor's art,
 photos and smaller pictures keep Real-ESRGAN. Check: engine/test_fast_upscale.py.
 
 ## E-131 · 2026-12-23 · A post stopped before its cover options, and the editor's picture never reached the cover
