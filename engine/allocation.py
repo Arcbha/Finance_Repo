@@ -51,6 +51,15 @@ def _whose(sentence):
     return {w for w in (re.sub(r"['’]s$", "", x).lower() for x in re.findall(r"\b[A-Z][A-Za-z0-9&'’]+", sentence)) if w not in NOT_WHOSE and len(w) > 2}
 
 
+MARKET = {"nasdaq": "us market", "s&p": "us market", "dow": "us market", "nifty": "indian market", "sensex": "indian market"}
+
+
+def _market(sentence):
+    """a row that opens on an index tells that market's day: three Wall Street closes are one story, not three (test 21, E-176)"""
+    m = re.match(r"(?:The )?(Nasdaq|S&P|Dow|Nifty|Sensex)\b(?! (?:IT|Bank|Auto|Pharma|FMCG|Metal|Midcap|Smallcap))", sentence)
+    return {MARKET[m[1].lower()]} if m else set()
+
+
 def _stem(w):
     return re.sub(r"(?:ies|es|s)$", "", w) if len(w) > 4 else w
 
@@ -64,7 +73,7 @@ def stories(notes):
     """[[fact ids]] — the different stories, in the order of the notes"""
     rows = _facts(notes)
     src = {k: set(re.findall(r"\bS\d{1,3}\b", r)) for k, r in rows.items()}
-    whose = {k: _whose(_said(r)) for k, r in rows.items()}
+    whose = {k: _whose(_said(r)) | _market(_said(r)) for k, r in rows.items()}
     about = {k: topic(_said(r)) for k, r in rows.items()}
     out = []
     for k in rows:

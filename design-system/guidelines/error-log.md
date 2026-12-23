@@ -1790,3 +1790,12 @@ a slide short of facts borrowed another slide's.
 main fact; a told story comes back only as a second development when none waits. The same story's other facts are opened to its slide. A
 line of another slide's story is refused. Pre-market runs 7 or 6 slides on a thin day. On per post with phase "17_early_checks".
 **Check.** `engine/test_allocation.py`.
+
+## E-176 · 2026-12-23 · Four slides of bare index closes on a day the Nasdaq rose 4.14%
+**Symptom.** Test 21 (premarket-2026-12-18-v2): the plan was "Nasdaq closes at 24420.18", "S&P 500 closes at 7196.60", "Dow finishes at 48973.79",
+"Sensex ends at 83586.55". No slide said how the day went.
+**Cause.** The facts call is asked for a bare close and the day's change, which the market data holds, was never put beside it. A Nifty close was
+dropped because the range in its own "(compare: …)" was read as the close. Three Wall Street closes counted as three stories.
+**Rule.** A confirmed index close carries its change from the same market data. A comparison is not judged as the close. Facts that open on a US
+index are one story, and so are those that open on Nifty or Sensex.
+**Check.** `engine/test_second_source.py` (last), `engine/test_allocation.py`.

@@ -70,6 +70,15 @@ def test_two_slides_of_one_story_share_out_its_facts():
     assert sorted(got) == [["F02"], ["F03"]]
 
 
+def test_three_wall_street_closes_are_one_story():
+    """test 21: Nasdaq, S&P 500 and Dow filled three of four story slides"""
+    row = "| {} | {} on Thu 17 Dec 2026. | x | S04 | M01 | OK |\n"
+    notes = HEAD + "".join(row.format(f"F{i:02}", t) for i, t in enumerate((
+        "Nasdaq Composite closed at 24,420.18", "S&P 500 closed at 7,196.60", "Dow Jones Industrial Average closed at 48,973.79",
+        "Sensex closed at 83,586.55", "Nifty IT fell 1.2%"), 1))
+    assert al.stories(notes) == [["F01", "F02", "F03"], ["F04"], ["F05"]]
+
+
 def test_the_size_is_saved_for_pre_market_only(tmp_path, monkeypatch):
     import reserve_stories as rs
     monkeypatch.setattr(rs, "ROOT", tmp_path)
