@@ -195,3 +195,28 @@ def test_a_redo_rewrites_only_the_slide_whose_words_fail(monkeypatch):
     assert slide_build.plan("x", ask_fn=answer) == 0
     assert asked == [([3], {3: ["old words"]})] and slides[2]["copy"] == ["new"] and slides[2]["heading"] == "Slide 3" and slides[3]["copy"] == ["old"]
     assert slide_build.plan("x", ask_fn=answer) == 0 and len(asked) == 1          # all pass: nothing is asked
+
+
+def test_a_bullets_first_word_is_no_name_for_the_headline():
+    """premarket-2026-12-23: "Oil" opened a bullet, the plan took it for a name, and the render refused the headline (E-137)"""
+    import editorial_coordinator as ec
+    slides = [{"n": 1, "heading": "Nifty falls 0.4%"},
+              {"n": 2, "heading": "Oil bills may climb for fuel users", "dek": "Costs may follow.", "block": "bullets",
+               "items": ["Brent above $91", "Oil import costs", "Airline fuel bills"]},
+              {"n": 3, "heading": "Brent above $91 may lift fuel bills"}, {"n": 4, "heading": "See you tomorrow"}]
+    named = [x for x in ec.validate({"slides": slides}, 4, "") if "names nothing a reader can check" in x]
+    assert len(named) == 1 and named[0].startswith("slide 2:")
+
+
+def test_the_cover_step_records_a_model_the_final_check_accepts(tmp_path, monkeypatch):
+    """premarket-2026-12-23: both covers were in RM Inbox and the build still ended "failed", because the cover step was recorded as
+    "opus (creative-director)" (E-138)"""
+    import creative_director
+    import studio_models
+    import studio_role
+    server = object.__new__(studio_role.RoleServer)
+    server.slug, server.env, server.models = SLUG, {}, {}
+    monkeypatch.setattr(creative_director, "direct", lambda slug, **k: ({"ok": 1}, [], 1, []))
+    assert server.run_creative_director()["model"] == "opus"
+    route = studio_models.role_matrix(studio_models.role_definitions())["poster-artist"]
+    assert server.models["poster-artist"] in studio_models.allowed_models(route)

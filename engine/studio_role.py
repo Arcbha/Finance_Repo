@@ -431,7 +431,7 @@ class RoleServer(socketserver.UnixStreamServer):
             why = f"{len(issues)} open problem(s) after {calls} call(s): " + "; ".join(issues[:4])
             return {"error": creative_block(self.slug, call_limits.refused(self.slug, "creative", "claude-opus",
                                                                       "poster-artist agent", why))}
-        self.models["poster-artist"] = "opus (creative-director)"
+        self.models["poster-artist"] = "opus"                      # the name verify_roles accepts (E-138)
         return {"model": "opus", "result": creative_director.HANDOFF.format(slug=self.slug, calls=f", {calls} call(s)")}
 
     def run_creative_call(self, brief):
