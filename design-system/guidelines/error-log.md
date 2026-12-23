@@ -1548,3 +1548,12 @@ replaces the morning's. A leader's photo carries the name.
 **Cause.** The writer's own format said `"kind": "literal|metaphor"`; a body slide may not carry a metaphor. Its answer replaced the plan's valid picture.
 **Rule.** A prompt never offers a value its check refuses. Code keeps the planned picture, moves a repeated layout and completes "lost 8%" itself.
 **Check.** `engine/test_slide_merge.py`.
+
+## E-150 · 2026-12-23 · A rerun took a new GIFT Nifty reading under a slide that still printed the old one
+**Symptom.** Test 19 (premarket-2026-12-22, from review): the desk refused slide 2's printed "25,547.00" and "+0.23%" as having no
+confirmed fact; the repair round could not remove them ("the figure is still there").
+**Cause.** planner_studio_run.sh runs `gift_nifty.py notes` on every pre-market run. The rerun put a new reading (25,476.00) in
+notes.md `F90`; the repair round's render (preflight.fix) wrote it into carousel.json, but re-rendered only the slides it repaired.
+**Rule.** Once slide 2 is rendered (out/02.*), the reading stays; a new one only goes in before the slides exist (with E-146's
+after-the-open rule). `gift_nifty.printed`.
+**Check.** `test_gift_nifty.py::test_a_rendered_slide_two_keeps_its_reading`.

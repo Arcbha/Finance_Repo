@@ -87,3 +87,13 @@ def test_the_sentence_leaves_its_explanation_out_when_the_paragraph_is_full():
     assert "(overnight Nifty futures)" in gift_nifty.fitting_line(r, short)
     full = gift_nifty.fitting_line(r, [*short, "Chip makers outside the US could also slip."])
     assert "overnight" not in full and "25,578.00, +0.35% vs previous close of 25,488.00" in full
+
+
+def test_a_rendered_slide_two_keeps_its_reading(tmp_path, monkeypatch):
+    """test 19 (2026-12-23, E-148): a rerun after the render took a new reading under a slide that still printed the old one"""
+    monkeypatch.setattr(gift_nifty, "ROOT", tmp_path)
+    out = tmp_path / "studio/carousels/premarket-2099-01-01/out"
+    out.mkdir(parents=True)
+    assert not gift_nifty.printed("premarket-2099-01-01")
+    (out / "02.png").write_bytes(b"x")
+    assert gift_nifty.printed("premarket-2099-01-01")
