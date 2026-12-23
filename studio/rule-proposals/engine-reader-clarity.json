@@ -2,14 +2,13 @@
  "id": "engine-reader-clarity",
  "kind": "engine",
  "gate": "Reader clarity",
- "why": "'Reader clarity' kept failing after 3+ fix rounds on 3 posts (premarket-2026-12-18, postmarket-2026-12-18, premarket-2026-12-21): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 2: GIFT Nifty: supply a cited marketMoves row",
+ "why": "'Reader clarity' kept failing after 3+ fix rounds on 2 posts (postmarket-2026-12-18, premarket-2026-12-21): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 2: GIFT Nifty: supply a cited marketMoves row",
  "posts": [
-  "premarket-2026-12-18",
   "postmarket-2026-12-18",
   "premarket-2026-12-21"
  ],
  "status": "pending",
  "created": "2026-12-18T03:41:55Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-22T20:57:34Z"
+ "updated": "2026-12-23T03:39:10Z"
 }

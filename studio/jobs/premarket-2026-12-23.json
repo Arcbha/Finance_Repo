@@ -33,13 +33,22 @@
    "stage": "blocked",
    "at": "2026-12-23T02:19:32Z",
    "note": "COVER OPTIONS premarket-2026-12-23: two covers in RM Inbox"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-23T03:25:13Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-23T03:39:19Z",
+   "note": "Cover option a: Flash cover-select reached 40 calls without completing or recording the selection; no selection command is available to finish it mechanically."
   }
  ],
  "command": "/premarket 2026-12-23",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "cover-options",
- "updated": "2026-12-23T03:20:32Z",
+ "updated": "2026-12-23T03:39:19Z",
  "branch": "main",
  "where": "github",
  "cost": {
@@ -73,5 +82,6 @@
  "agent": "engine",
  "progress": "2/2",
  "next": "editor cover selection",
- "_ref": "local"
+ "_ref": "local",
+ "blocked": "Cover option a: Flash cover-select reached 40 calls without completing or recording the selection; no selection command is available to finish it mechanically."
 }

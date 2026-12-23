@@ -1,0 +1,137 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "23 December · Open",
+   "px": 28,
+   "l": 60,
+   "r": 352,
+   "t": 150,
+   "b": 184,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.214,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Nifty wakes up",
+   "px": 124,
+   "l": 60,
+   "r": 1026,
+   "t": 220,
+   "b": 344,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "after a fall",
+   "px": 124,
+   "l": 60,
+   "r": 1026,
+   "t": 344,
+   "b": 468,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Nifty closed down 0.38% at 25,465.20.",
+   "px": 44,
+   "l": 60,
+   "r": 1020,
+   "t": 508,
+   "b": 561,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Today starts from that lower close.",
+   "px": 44,
+   "l": 60,
+   "r": 1020,
+   "t": 561,
+   "b": 614,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-hi.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 60,
+   "r": 918.921875,
+   "t": 207,
+   "b": 357,
+   "family": "Inter",
+   "bridge": 5.74
+  },
+  {
+   "l": 60,
+   "r": 448.25,
+   "t": 331,
+   "b": 481,
+   "family": "Inter",
+   "bridge": 5.74
+  },
+  {
+   "l": 448.25,
+   "r": 624.375,
+   "t": 331,
+   "b": 481,
+   "family": "Inter",
+   "bridge": 5.74
+  }
+ ],
+ "readerIssues": []
+}

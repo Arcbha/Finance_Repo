@@ -1,29 +1,6 @@
 {
  "Picture resolution": [
   {
-   "post": "postmarket-2026-12-17-cover",
-   "kind": "poster",
-   "at": "2026-12-17T11:39:51Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "coverTest.base",
-     "from": "assets/seedream/option-a.png (Seedream 5.5 i2i on the ×4 upscale of the reserved",
-     "to": "assets/seedream/option-a-up.png (Seedream 5.5 i2i on the ×4 upscale of the reser"
-    },
-    {
-     "path": "coverTest.dek",
-     "from": "After two down days, the index held still as price worries stayed.",
-     "to": "Two down days, then a flat close; the price worries stayed."
-    },
-    {
-     "path": "dek",
-     "from": "After two down days, the index held still as price worries stayed.",
-     "to": "Two down days, then a flat close; the price worries stayed."
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-17-cover",
    "kind": "poster",
    "at": "2026-12-17T16:22:21Z",
@@ -132,6 +109,44 @@
      "to": "studio/editor-assets/evening-2026-12-21/cover-bm-20261207-172447-shots-22-evenin"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-23-cover",
+   "kind": "poster",
+   "at": "2026-12-23T03:38:27Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "facts[0].cite",
+     "from": null,
+     "to": "notes.md F14"
+    },
+    {
+     "path": "facts[0].text",
+     "from": null,
+     "to": "0.38%"
+    },
+    {
+     "path": "facts[1].cite",
+     "from": null,
+     "to": "notes.md F14"
+    },
+    {
+     "path": "facts[1].text",
+     "from": null,
+     "to": "97.35"
+    },
+    {
+     "path": "facts[2].cite",
+     "from": null,
+     "to": "notes.md F14"
+    },
+    {
+     "path": "facts[2].text",
+     "from": null,
+     "to": "25,465.20"
+    }
+   ]
   }
  ],
  "Carousel chrome zones": [
@@ -214,24 +229,6 @@
   }
  ],
  "Editor art kept": [
-  {
-   "post": "midday-2026-12-19-cover",
-   "kind": "poster",
-   "at": "2026-12-19T08:36:59Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "created",
-     "from": "2026-12-19",
-     "to": "2026-11-30"
-    },
-    {
-     "path": "motion.still",
-     "from": "type block and the mill floor",
-     "to": "type block and mill floor"
-    }
-   ]
-  },
   {
    "post": "evening-2026-12-19-cover",
    "kind": "poster",
@@ -389,6 +386,49 @@
      "path": "concepts[0].coverTest.base",
      "from": null,
      "to": "studio/editor-assets/evening-2026-12-21/cover-bm-20261207-172447-shots-22-evenin"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-23-cover",
+   "kind": "poster",
+   "at": "2026-12-23T03:39:10Z",
+   "changed": 7,
+   "changes": [
+    {
+     "path": "coverTest.mode",
+     "from": "own",
+     "to": "keep"
+    },
+    {
+     "path": "coverTest.route",
+     "from": null,
+     "to": "as-is"
+    },
+    {
+     "path": "story",
+     "from": "premarket-2026-12-23",
+     "to": null
+    },
+    {
+     "path": "story.mode",
+     "from": null,
+     "to": "metaphor"
+    },
+    {
+     "path": "story.news",
+     "from": null,
+     "to": "Nifty 50 closed at 25,465.20, down 0.38%"
+    },
+    {
+     "path": "story.shows",
+     "from": null,
+     "to": "a coral balloon that came down overnight but is still whole"
+    },
+    {
+     "path": "story.why",
+     "from": null,
+     "to": "the morning after a fall starts from the ground it landed on"
     }
    ]
   }
@@ -6283,17 +6323,6 @@
  ],
  "Figures cited": [
   {
-   "post": "midday-2026-12-16-cover",
-   "kind": "poster",
-   "at": "2026-12-16T07:29:10Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-16-cover",
    "kind": "poster",
    "at": "2026-12-16T14:52:05Z",
@@ -6437,6 +6466,44 @@
      "path": "facts[1].text",
      "from": null,
      "to": "$320 million"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-23-cover",
+   "kind": "poster",
+   "at": "2026-12-23T03:38:27Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "facts[0].cite",
+     "from": null,
+     "to": "notes.md F14"
+    },
+    {
+     "path": "facts[0].text",
+     "from": null,
+     "to": "0.38%"
+    },
+    {
+     "path": "facts[1].cite",
+     "from": null,
+     "to": "notes.md F14"
+    },
+    {
+     "path": "facts[1].text",
+     "from": null,
+     "to": "97.35"
+    },
+    {
+     "path": "facts[2].cite",
+     "from": null,
+     "to": "notes.md F14"
+    },
+    {
+     "path": "facts[2].text",
+     "from": null,
+     "to": "25,465.20"
     }
    ]
   }

@@ -1,7 +1,12 @@
 {
  "slug": "premarket-2026-12-23-cover",
  "title": "",
- "story": "premarket-2026-12-23",
+ "story": {
+  "news": "Nifty 50 closed at 25,465.20, down 0.38%",
+  "shows": "a coral balloon that came down overnight but is still whole",
+  "why": "the morning after a fall starts from the ground it landed on",
+  "mode": "metaphor"
+ },
  "mode": "learn",
  "for": "carousel-cover",
  "carousel": "premarket-2026-12-23",
@@ -21,5 +26,43 @@
  },
  "layers": [],
  "html": "poster.html",
- "facts": []
+ "facts": [
+  {
+   "text": "0.38%",
+   "cite": "notes.md F14"
+  },
+  {
+   "text": "97.35",
+   "cite": "notes.md F14"
+  },
+  {
+   "text": "25,465.20",
+   "cite": "notes.md F14"
+  }
+ ],
+ "chosenOption": "a",
+ "seedreamAsset": "studio/posters/premarket-2026-12-23-cover/assets/seedream/option-a-hi.png",
+ "coverTest": {
+  "mode": "keep",
+  "claim": "Nifty is the coral balloon that landed overnight \u2014 still whole, starting from the ground.",
+  "tension": "It came down, but it did not burst: a 0.38% close, not a crash.",
+  "focal": "the coral balloon resting low, lower half, right of centre",
+  "oneThing": "one landed hot-air balloon",
+  "gap": "a plain lilac morning sky, left empty for the type",
+  "typePx": 132,
+  "contrast": 9.1,
+  "score": 5,
+  "base": "studio/posters/premarket-2026-12-23-cover/assets/seedream/option-a-hi.png",
+  "artwork": {
+   "chose": "option-a (same-art, saved Seedream plate), upscaled Real-ESRGAN to 2160\u00d72700",
+   "why": "editor's final pick: the landed balloon shows the whole story in one look and leaves half the frame clear for hero type."
+  },
+  "route": "as-is"
+ },
+ "storySpec": {
+  "news": "Nifty 50 closed at 25,465.20, down 0.38%",
+  "shows": "a coral balloon that came down overnight but is still whole",
+  "why": "the morning after a fall starts from the ground it landed on",
+  "mode": "metaphor"
+ }
 }
