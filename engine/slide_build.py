@@ -398,7 +398,7 @@ def length_note(slug, n, s):
 
 def cleaned(v):
     """an answer without its empty cells: test 20 (2026-12-23) got "change": null in every row and slides 2, 3 and 5 printed "None"
-    (E-154)"""
+    (E-156)"""
     if isinstance(v, dict):
         return {k: x for k, x in ((k, cleaned(x)) for k, x in v.items()) if x not in (None, "", [], {})}
     if isinstance(v, list):
@@ -425,6 +425,9 @@ def merge(spec, nums, answer):
                 s[k] = a[k]
         if fixed:
             s["block"] = fixed
+        for k in ("rows", "items"):
+            if isinstance(s.get(k), list):          # "change": null is no change, never a printed word
+                s[k] = [{x: v for x, v in r.items() if v is not None} if isinstance(r, dict) else r for r in s[k]]
         real_picture(s, had)
         if isinstance(s.get("copy"), list):
             s["copy"] = [of_what(x) for x in s["copy"]]

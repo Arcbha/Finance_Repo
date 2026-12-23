@@ -13,12 +13,13 @@
      "studio/editor-assets/premarket-2026-12-23/taste-20261130-173110-shots-03-01.jpg"
     ],
     "size": "1280x1600",
-    "position": "50% 100%"
+    "position": "50% 100%",
+    "shift": 60
    },
    "label": {
     "text": "23 December · Open",
     "x": 60,
-    "y": 150,
+    "y": 132,
     "size": 28
    },
    "claim": {
@@ -27,7 +28,7 @@
      "after a *fall*"
     ],
     "x": 60,
-    "y": 220,
+    "y": 197,
     "w": 966,
     "size": 124,
     "ink": "type",
@@ -39,11 +40,10 @@
      "Today starts from that lower close."
     ],
     "x": 60,
-    "y": 508,
+    "y": 477,
     "w": 960,
     "size": 44,
-    "ink": "type",
-    "plate": "base"
+    "ink": "type"
    },
    "coverTest": {
     "mode": "own",

@@ -3,10 +3,137 @@
   "kind": "flowviz",
   "note": "TEST BUILD, not for publishing: second test of the flow chart reel made by code, with the stricter two-source check (E-152).",
   "added": "2026-12-23T19:03:36+05:30",
-  "status": "running",
+  "status": "done",
   "by": "chat",
   "prefer": "main",
   "started": "2026-12-23T19:20:17+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "cold-reader": "sonnet"
+  },
+  "verdict": "PASS · flowviz · look A · checks ✓ · colour gate ✓ · layout ✓ · loop ✓",
+  "preview": "studio/previews/flow-2026-12-23-v3.mp4",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner flow-build directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-23T19:26:41+05:30",
+  "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.1
+      }
+    },
+    "tokens": {
+      "input": 2,
+      "output": 513,
+      "cache_read": 0,
+      "cache_write": 3864,
+      "total": 4379
+    },
+    "minutes": 0.1,
+    "failovers": 0,
+    "finished": "2026-12-23T13:51:55+00:00",
+    "kind": "flowviz"
+  },
+  "cost_note": [
+    "This run: 2 DeepSeek request(s) · 458 tokens · about $0.000",
+    "Whole post, every run so far — flow-2026-12-23-v3: DeepSeek $0.000 of $0.20 · tier normal"
+  ],
+  "scorecard": {
+    "slug": "flow-2026-12-23-v3",
+    "run": "build-20261223-190336-flow-2026-12-23-v3",
+    "steps": 5,
+    "first_pass": 5,
+    "first_steps": 5,
+    "retries": 0,
+    "fallbacks": 0,
+    "flags": [],
+    "providers": {
+      "deepseek": {
+        "calls": 2,
+        "tokens": 458,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 0
+      },
+      "claude": {
+        "calls": 1,
+        "tokens": 4379,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 0
+      }
+    },
+    "call_seconds": 0,
+    "audit": "PASS",
+    "cold_read": null,
+    "desk": "—",
+    "usd": 0.0,
+    "consumption": {
+      "measured": {
+        "deepseek tokens": 458,
+        "claude tokens": 4379
+      },
+      "estimated": {},
+      "unavailable": [
+        "codex session % (1 reading(s))"
+      ]
+    },
+    "requests": "deepseek 2 metered, 0 in stage records ✗ · sonnet 1 metered, 0 in stage records ✗"
+  },
+  "post_total": {
+    "runs": 3,
+    "test_runs": 0,
+    "finished": false,
+    "phases": {
+      "first-build": 3
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "sol": {
+        "calls": 1,
+        "turns": 1,
+        "tokens": 5303382
+      },
+      "codex": {
+        "calls": 1,
+        "turns": 1,
+        "tokens": 5303382,
+        "session_pct": 6.0,
+        "not_read": 2
+      },
+      "deepseek": {
+        "requests": 153,
+        "tokens": 1827505,
+        "usd": 0.03
+      },
+      "sonnet": {
+        "calls": 2,
+        "requests": 2,
+        "turns": 2,
+        "tokens": 8492
+      },
+      "claude": {
+        "calls": 2,
+        "requests": 2,
+        "turns": 2,
+        "tokens": 8492
+      }
+    },
+    "over_target": [
+      "DeepSeek requests",
+      "DeepSeek tokens",
+      "Sonnet review calls",
+      "Codex session %",
+      "tool calls by DeepSeek agents"
+    ]
+  }
 }
