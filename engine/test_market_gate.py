@@ -42,6 +42,7 @@ def test_premarket_reads_the_previous_market_day_over_a_holiday_and_weekend():
 
 def test_gate_parks_postmarket_and_observes_premarket(tmp_path, monkeypatch):
     monkeypatch.setattr(mg, "record", lambda slug, res: None)
+    monkeypatch.setattr(mg, "ROOT", tmp_path)
     monkeypatch.setattr(mg, "Path", lambda p: tmp_path / Path(p).name)
     monkeypatch.setattr(mg, "modes", lambda: {"postmarket": "enforce", "premarket": "observe"})
     assert mg.gate("postmarket", "postmarket-2026-12-22", at("2026-12-22", 16, 0), fetch=lambda d: {}) == 75
@@ -99,3 +100,16 @@ def test_fetch_errors_name_their_cause(monkeypatch):
     monkeypatch.setattr(mg, "read_close", boom)
     r = mg.check("premarket", at("2026-12-22", 6, 45), hol=set())
     assert not r["ok"] and "429" in r["error"]
+
+
+def test_an_earlier_days_post_leaves_out_live_blogs(tmp_path, monkeypatch):
+    """a live blog read tonight carries 18 Dec's session and later (E-167)"""
+    import fact_pack
+    monkeypatch.setattr(fact_pack, "ROOT", tmp_path)
+    for day in ("2026-12-18", "2099-01-01"):
+        (tmp_path / "news/morning" / day).mkdir(parents=True)
+        (tmp_path / "news/morning" / day / "candidates.json").write_text(
+            '{"candidates": [{"links": ["https://economictimes.indiatimes.com/markets/stocks/live-blog/x/136806568.cms", '
+            '"https://www.livemint.com/market/a.html"]}]}')
+    assert fact_pack.candidate_urls("premarket-2026-12-18-v2", 8) == ["https://www.livemint.com/market/a.html"]
+    assert len(fact_pack.candidate_urls("premarket-2099-01-01", 8)) == 2              # today's or a later post keeps them

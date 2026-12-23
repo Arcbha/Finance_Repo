@@ -34,6 +34,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 import early_checks  # noqa: E402
+import edition_clock  # noqa: E402
 import clear_copy  # noqa: E402  (first drafts a newcomer can follow; its switch is off unless the post is listed)
 import paid_calls  # noqa: E402
 import call_limits  # noqa: E402  (PR 4: the plan step's call cap and fallback rule)
@@ -223,7 +224,8 @@ def prompt_for(slug, problems=None, previous=None):
     if voice.is_file():
         text += "\nHouse voice (learn the moves, never copy words):\n" + voice.read_text()[:3000]
     ids = sorted(fact_index(notes))
-    text += (f"\n\nPOST: {slug}\nVERIFIED FACT IDS (cite and pick only these, exactly as written): {', '.join(ids)}"
+    when = edition_clock.line(slug)
+    text += (f"\n\nPOST: {slug}{when and chr(10) + when}\nVERIFIED FACT IDS (cite and pick only these, exactly as written): {', '.join(ids)}"
              f"\nNOTES (facts; single-source, dropped and unverified lines are never cited):\n{notes}")
     if problems:
         if previous:
@@ -693,6 +695,7 @@ def validate(plan, n, notes, slug="", skeleton=None):
         out += headline_issues([(x["n"], x.get("heading", "")) for x in slides if x["n"] < n], lines)
         # the plan's heading and dek are locked, so a pointless "It …" or a glued definition in them is caught here (E-169)
         printed_lines = [(x["n"], [x[k] for k in ("heading", "dek") if isinstance(x.get(k), str) and x[k].strip()]) for x in slides if x["n"] < n]
+        out += [f"slide {k}: {why}" for k, xs in printed_lines for x in xs for why in edition_clock.wording(slug, x)]
         out += referent_issues(printed_lines) + definition_issues(printed_lines, glossary_terms())
         out += jargon_issues([(k, x) for k, xs in printed_lines for x in xs])
     except ImportError:
