@@ -217,6 +217,23 @@ def wiki_photo(person, business=""):
     return None, None
 
 
+def shelved(person, here):
+    """a photo of this person that an earlier post already fetched, checked and used: (file, source) or (None, None). Test 20
+    (premarket-2026-12-23-v9, 2026-12-23): Wikipedia gave no photo of Anil Agarwal on that run, two earlier posts held his."""
+    for cj in sorted((ROOT / "studio/carousels").glob("*/carousel.json"), key=lambda p: p.stat().st_mtime, reverse=True):
+        if cj.parent == here:
+            continue
+        try:
+            lf = json.loads(cj.read_text()).get("leaderFace")
+        except (OSError, ValueError):
+            continue
+        for e in lf if isinstance(lf, list) else [lf] if isinstance(lf, dict) else []:
+            f = cj.parent / str(e.get("photo") or "")
+            if bare(str(e.get("person") or "")).lower() == bare(person).lower() and e.get("photo") and f.is_file():
+                return f, e.get("source") or ""
+    return None, None
+
+
 def record(slug, fetch=wiki_photo):
     """the controller's face step (art stage, before Seedream): what the strategy decided becomes carousel.json leaderFace.
     A named leader → their real photo (Wikipedia's lead picture, upscaled when small) on the story slide that names the
@@ -236,34 +253,47 @@ def record(slug, fetch=wiki_photo):
         spec["leaderFace"] = {"none": m.group(1).strip()}
         (d / "carousel.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
         return "leaderFace none: " + m.group(1).strip()[:80]
-    out = []
+    out, why = [], []
     for g in hit:
         words = [k.strip().lower() for k in g["match"]]
         n = next((i for i, s in enumerate(slides[1:-1], 2) if any(re.search(r"\b" + re.escape(w) + r"\b", json.dumps(
             {k: s.get(k) for k in ("heading", "title", "dek", "sub", "fact", "copy", "who")}, ensure_ascii=False).lower())
             for w in words)), None)
         if not n:
+            why.append(f"{g['name']} is named on no story slide")
             continue                                     # named only in the notes (a fact no slide uses)
         named = [face_name(f) for f in g["faces"] if bare(face_name(f)).lower() in plan.lower()]
         person = (named or suggest(read(d / "notes.md") + json.dumps(slides[n - 1]), g)[0])[0]
-        try:
-            img, page = fetch(person, g["name"])
-        except TypeError:                                # a one-argument fetch (tests)
-            img, page = fetch(person)
-        if not img:
-            print(f"no photo found for {person} ({g['name']})", file=sys.stderr)
-            continue
+        import shutil
         import subprocess
         import urllib.request
         import urllib.parse                          # the suffix of the URL's path, never its query (test 18: ".org&utm_…")
-        ext = Path(urllib.parse.urlparse(img).path).suffix.lower()
-        ext = ext if ext in (".jpg", ".jpeg", ".png", ".webp") else ".jpg"
-        rel = f"assets/leader-{re.sub(r'[^a-z0-9]+', '-', bare(person).lower()).strip('-')}{ext}"
+        stem = f"assets/leader-{re.sub(r'[^a-z0-9]+', '-', bare(person).lower()).strip('-')}"
         (d / "assets").mkdir(exist_ok=True)
-        try:
-            (d / rel).write_bytes(urllib.request.urlopen(urllib.request.Request(img, headers=UA), timeout=30).read())
-        except Exception:                                # noqa: BLE001
-            continue
+        kept, page = shelved(person, d)
+        if kept:                                     # the same person's photo from an earlier post: no fetch, no network
+            rel = stem + kept.suffix.lower()
+            shutil.copyfile(kept, d / rel)
+            img = None
+        else:
+            img = None
+            for _ in range(2):                       # one more try: a refused or empty answer is often momentary
+                try:
+                    img, page = fetch(person, g["name"])
+                except TypeError:                        # a one-argument fetch (tests)
+                    img, page = fetch(person)
+                if img:
+                    break
+            if not img:
+                why.append(f"no photo found for {person} ({g['name']}) on Wikipedia, and no earlier post holds one")
+                continue
+            ext = Path(urllib.parse.urlparse(img).path).suffix.lower()
+            rel = stem + (ext if ext in (".jpg", ".jpeg", ".png", ".webp") else ".jpg")
+            try:
+                (d / rel).write_bytes(urllib.request.urlopen(urllib.request.Request(img, headers=UA), timeout=30).read())
+            except Exception as exc:                     # noqa: BLE001
+                why.append(f"the photo of {person} did not download: {type(exc).__name__} {str(exc)[:80]}")
+                continue
         try:
             from PIL import Image
             if min(Image.open(d / rel).size) < 1080:
@@ -276,7 +306,7 @@ def record(slug, fetch=wiki_photo):
         s["medium"] = "photo"
         out.append({"person": bare(person), "slide": n, "photo": rel, "source": page or img})
     if not out:
-        return "no story slide names the business, or no photo found — the Business face gate decides"
+        return "; ".join(why or ["no story slide names the business, or no photo found"]) + " — the Business face gate decides"
     spec["leaderFace"] = out[0] if len(out) == 1 else out
     (d / "carousel.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
     return " + ".join(f"{e['person']} · slide {e['slide']}" for e in out)
