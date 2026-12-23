@@ -1,0 +1,25 @@
+{
+  "step": "loop",
+  "status": "failed",
+  "problems": [
+    "animation: slide 1: the action was too small to see on a phone [cover put back:   review studio/posters/premarket-2026-12-23-v9-cover/loop-strip.jpg at phone size: is it the named action — \"The coral kite dips nose-down, catches the wind and lifts back to its starting point in a ]"
+  ],
+  "calls": [
+    {
+      "model": "seedance",
+      "seconds": 59.5,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23-v9/carousel.json": "384e7ac30278610c3c20c975d35f6e9881b8451707b4794040ef3025f8c58431"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-23-v9-cover/loop.mp4": "ac7f0e4087d2023926c1cabeab027859a5547307e0ee74d2883401e2418eb7c1",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23-v9/audit.txt": "8b2c8bcf08cc67bca483d15602845106efb29dec6f084577a44ab87373efbcec",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23-v9/carousel.json": "384e7ac30278610c3c20c975d35f6e9881b8451707b4794040ef3025f8c58431"
+  },
+  "at": "2026-12-23T16:36:35+00:00",
+  "req": "build-20261223-215142-premarket-2026-12-23-v9",
+  "attempt": "51382363710.1"
+}

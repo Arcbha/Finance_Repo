@@ -3,11 +3,123 @@
   "kind": "premarket",
   "note": "",
   "added": "2026-12-23T21:51:42+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "chat",
   "controller_test": true,
   "why": "TEST BUILD 20, resumed from render again (Archit 2026-12-23, not for publishing): the last resume rendered slide pages set before the \"None\" fix; a render now sets such pages again (PR 501). Free rehearsal from render on the same saved pages: PASS, 0 paid.",
   "started": "2026-12-23T22:03:29+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "mean — make the action bigger or longer: the object does its thing across a real area repair failed left: animation: slide 1: the action was too small to see on a phone [cover put back: review studio/posters/premarket-2026-12-23-v9-cover/loop-strip.jpg at phone size: is it the named action — \"The coral kite dips nose-down, catches the wind and lifts back to its starting point in a ] DeepSeek balance low: $1.64 left (top up below $5.00 so no build runs out mid-way)",
+  "finished": "2026-12-23T22:07:43+05:30",
+  "cost_note": [
+    "Whole post, every run so far: 2 worker stages · 0 Flash calls in them · $0.00 (yardstick $0.20 a post)",
+    "This run: 0 DeepSeek request(s) · 0 tokens · about $0.000",
+    "Whole post, every run so far — premarket-2026-12-23-v9: DeepSeek $0.000 of $0.20 · tier normal"
+  ],
+  "scorecard": {
+    "slug": "premarket-2026-12-23-v9",
+    "run": "build-20261223-215142-premarket-2026-12-23-v9",
+    "steps": 4,
+    "first_pass": 3,
+    "first_steps": 4,
+    "retries": 0,
+    "fallbacks": 0,
+    "flags": [],
+    "providers": {
+      "seedance": {
+        "calls": 2,
+        "tokens": 176540,
+        "pct": 0.0,
+        "usd": 0.1766,
+        "unread": 0
+      }
+    },
+    "call_seconds": 0,
+    "audit": "FAIL",
+    "cold_read": null,
+    "desk": "—",
+    "usd": 0.177,
+    "consumption": {
+      "measured": {
+        "seedance tokens": 176540
+      },
+      "estimated": {
+        "seedance USD": 0.1766
+      },
+      "unavailable": [
+        "codex session % (1 reading(s))"
+      ]
+    },
+    "requests": "seedance 2 metered"
+  },
+  "post_total": {
+    "runs": 18,
+    "test_runs": 15,
+    "finished": false,
+    "phases": {
+      "first-build": 9,
+      "cover-selection": 9
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "opus": {
+        "calls": 5,
+        "requests": 2,
+        "turns": 15,
+        "tokens": 159300,
+        "session_pct": 7.0
+      },
+      "claude": {
+        "calls": 7,
+        "requests": 6,
+        "turns": 19,
+        "tokens": 255436,
+        "session_pct": 7.0
+      },
+      "sol": {
+        "calls": 9,
+        "turns": 9,
+        "tokens": 2488630
+      },
+      "codex": {
+        "calls": 9,
+        "turns": 9,
+        "tokens": 2488630,
+        "session_pct": 6.0,
+        "not_read": 15
+      },
+      "deepseek": {
+        "requests": 101,
+        "tokens": 1128800,
+        "usd": 0.02
+      },
+      "seedream": {
+        "calls": 16,
+        "tokens": 128000,
+        "usd": 0.328
+      },
+      "seedance": {
+        "calls": 5,
+        "tokens": 441350,
+        "usd": 0.4415
+      },
+      "sonnet": {
+        "calls": 2,
+        "requests": 4,
+        "turns": 4,
+        "tokens": 96136
+      }
+    },
+    "over_target": [
+      "DeepSeek requests",
+      "DeepSeek tokens",
+      "Sol calls",
+      "Opus calls",
+      "Sonnet review calls",
+      "Claude session %",
+      "Codex session %",
+      "tool calls by DeepSeek agents"
+    ]
+  }
 }

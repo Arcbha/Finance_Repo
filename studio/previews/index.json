@@ -678,110 +678,81 @@
  ],
  "carousels": [
   {
-   "slug": "premarket-2026-12-23",
+   "slug": "premarket-2026-12-23-v9",
    "kind": "carousel",
-   "title": "Nifty fell on Tuesday",
+   "title": "Nasdaq falls before India's trading day",
    "theme": "",
    "audit": "FAIL",
    "slides": [
     {
-     "type": "video",
-     "src": "studio/previews/carousels/premarket-2026-12-23/01.mp4",
-     "poster": "studio/previews/carousels/premarket-2026-12-23/01.jpg",
-     "full": "studio/carousels/premarket-2026-12-23/out/01.mp4"
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-23-v9/01.jpg",
+     "full": "studio/carousels/premarket-2026-12-23-v9/out/01.png"
     },
     {
      "type": "image",
-     "src": "studio/previews/carousels/premarket-2026-12-23/02.jpg",
-     "full": "studio/carousels/premarket-2026-12-23/out/02.png"
+     "src": "studio/previews/carousels/premarket-2026-12-23-v9/02.jpg",
+     "full": "studio/carousels/premarket-2026-12-23-v9/out/02.png"
     },
     {
      "type": "image",
-     "src": "studio/previews/carousels/premarket-2026-12-23/03.jpg",
-     "full": "studio/carousels/premarket-2026-12-23/out/03.png"
+     "src": "studio/previews/carousels/premarket-2026-12-23-v9/03.jpg",
+     "full": "studio/carousels/premarket-2026-12-23-v9/out/03.png"
     },
     {
      "type": "image",
-     "src": "studio/previews/carousels/premarket-2026-12-23/04.jpg",
-     "full": "studio/carousels/premarket-2026-12-23/out/04.png"
+     "src": "studio/previews/carousels/premarket-2026-12-23-v9/04.jpg",
+     "full": "studio/carousels/premarket-2026-12-23-v9/out/04.png"
     },
     {
      "type": "image",
-     "src": "studio/previews/carousels/premarket-2026-12-23/05.jpg",
-     "full": "studio/carousels/premarket-2026-12-23/out/05.png"
+     "src": "studio/previews/carousels/premarket-2026-12-23-v9/05.jpg",
+     "full": "studio/carousels/premarket-2026-12-23-v9/out/05.png"
     },
     {
      "type": "image",
-     "src": "studio/previews/carousels/premarket-2026-12-23/06.jpg",
-     "full": "studio/carousels/premarket-2026-12-23/out/06.png"
+     "src": "studio/previews/carousels/premarket-2026-12-23-v9/06.jpg",
+     "full": "studio/carousels/premarket-2026-12-23-v9/out/06.png"
     },
     {
      "type": "image",
-     "src": "studio/previews/carousels/premarket-2026-12-23/07.jpg",
-     "full": "studio/carousels/premarket-2026-12-23/out/07.png"
+     "src": "studio/previews/carousels/premarket-2026-12-23-v9/07.jpg",
+     "full": "studio/carousels/premarket-2026-12-23-v9/out/07.png"
     },
     {
      "type": "image",
-     "src": "studio/previews/carousels/premarket-2026-12-23/08.jpg",
-     "full": "studio/carousels/premarket-2026-12-23/out/08.png"
+     "src": "studio/previews/carousels/premarket-2026-12-23-v9/08.jpg",
+     "full": "studio/carousels/premarket-2026-12-23-v9/out/08.png"
     }
    ],
-   "caption": "Oil is getting costlier, US chip shares are falling, and Vedanta Aluminium has a buyback on the table.",
-   "rendered": "2026-12-23T16:26:39Z",
-   "created": "2026-12-23T01:38:57Z",
+   "caption": "Your market morning begins with a Nasdaq slide, an expensive defence IPO and a trade deal still taking shape.",
+   "rendered": "2026-12-23T16:35:32Z",
+   "created": "2026-12-22T21:15:35Z",
    "coverOptions": {
-    "poster": "premarket-2026-12-23-cover",
-    "chosen": "a",
-    "why": "The landed balloon shows the whole story in one look: it came down, it is intact, and the morning starts from the ground. It has more warmth and a stronger loop than the ball, leaves half the frame clear for hero-size type, and its slide 3 return is a true fall.",
+    "poster": "premarket-2026-12-23-v9-cover",
+    "chosen": "c",
+    "why": "The kite tells the news without explanation: something falls far off, and an Indian hand feels the pull before the day begins. The open sky gives the claim its hero size, and the same kite can climb on slide 3 to show the IPO premium. Option a is warmer and closer to the editor's bookmark, but its ribbons need the dek to explain them.",
     "editor_pick": null,
     "options": [
      {
       "id": "a",
       "kind": "same-art",
-      "title": "The balloon that came down",
-      "idea": "Nifty is a big coral hot-air balloon that has settled in a quiet meadow overnight. It is slightly soft but whole: yesterday was a small fall, and today starts from the ground it landed on.",
-      "beats": "1. The coral balloon sits low under a huge empty sky. 2. The claim says why: the morning after a fall. 3. The dek gives the close that today starts from.",
-      "src": "studio/posters/premarket-2026-12-23-cover/concepts/a.jpg",
+      "title": "The ribbon pulls",
+      "idea": "An Indian investor balances on one foot. A long coral ribbon plunges in from one side, the overseas fall, while a small teal ribbon curls in the other hand, the company news at home.",
+      "beats": "The eye reads the claim, drops down the plunging coral ribbon to the tilted figure, then finds the small teal ribbon in the other hand.",
+      "src": "studio/posters/premarket-2026-12-23-v9-cover/concepts/a.jpg",
       "slides": []
      },
      {
       "id": "c",
       "kind": "wild",
-      "title": "One step down",
-      "idea": "A coral rubber ball has dropped a single step on a pale plaster staircase and come to rest. The fall is small and plain to see, and the lower step is where the next move begins.",
-      "beats": "1. The coral ball sits on the lower step, with the empty step above it. 2. The claim names the drop. 3. The dek gives the close.",
-      "src": "studio/posters/premarket-2026-12-23-cover/concepts/c.jpg",
+      "title": "The kite dives at dawn",
+      "idea": "A coral kite nosedives over an Indian city at daybreak, and its string ends in a man's hand on a rooftop. The fall happens far away, but the pull is felt here before the day starts.",
+      "beats": "The eye reads the claim in the open sky, follows the kite's dive, then runs down the string to the hand on the rooftop.",
+      "src": "studio/posters/premarket-2026-12-23-v9-cover/concepts/c.jpg",
       "slides": []
      }
     ]
-   },
-   "cost": {
-    "session_pct": 0.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 0.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.5
-     }
-    },
-    "tokens": {
-     "input": 6,
-     "output": 4675,
-     "cache_read": 16777,
-     "cache_write": 26228,
-     "total": 47686
-    },
-    "minutes": 0.5,
-    "failovers": 0,
-    "finished": "2026-12-23T16:23:31+00:00",
-    "kind": "revise",
-    "total_pct": 3.0,
-    "runs": 4
    }
   },
   {

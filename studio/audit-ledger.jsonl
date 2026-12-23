@@ -1115,3 +1115,6 @@
 {"at": "2026-12-23T16:24:09Z", "kind": "poster", "slug": "premarket-2026-12-23-cover", "run": 8, "verdict": "PASS", "spec": "854c2ba35088", "fails": []}
 {"at": "2026-12-23T16:25:23Z", "kind": "loop", "slug": "premarket-2026-12-23-cover", "run": 6, "verdict": "PASS", "spec": "854c2ba35088", "fails": []}
 {"at": "2026-12-23T16:26:34Z", "kind": "carousel", "slug": "premarket-2026-12-23", "run": 7, "verdict": "FAIL", "spec": "dd86e3e2319f", "fails": []}
+{"at": "2026-12-23T16:35:32Z", "kind": "carousel", "slug": "premarket-2026-12-23-v9", "run": 5, "verdict": "FAIL", "spec": "fc30ca44ac62", "fails": []}
+{"at": "2026-12-23T16:36:34Z", "kind": "loop", "slug": "premarket-2026-12-23-v9-cover", "run": 1, "verdict": "FAIL", "spec": "6b733acacb79", "fails": [{"gate": "Loop visible", "got": "peak 0.045 mean 0.035", "want": ""}]}
+{"at": "2026-12-23T16:37:35Z", "kind": "loop", "slug": "premarket-2026-12-23-v9-cover", "run": 2, "verdict": "FAIL", "spec": "596e3335f9b6", "fails": [{"gate": "Loop visible", "got": "peak 0.05 mean 0.039", "want": ""}]}

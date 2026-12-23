@@ -1,23 +1,21 @@
 {
   "step": "render",
-  "status": "failed",
-  "problems": [
-    "art or engine: Script words only · slide 2: “None” is not in the slide's script (heading/dek/kicker/copy/rows/figures/foot) — briefs never reach the picture; slide 2: “None” is not in the slide's script (heading/dek/kicker/copy/rows/figures/foot) — briefs never reach the picture; slide 3: “None” is not in the slid"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "none",
-      "seconds": 44.6,
-      "rc": 1
+      "seconds": 48.2,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23-v9/carousel.json": "a286dc1f6150c155463328a58f5d832bf57816e3a16087e7ec7bedbf76a4a341"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23-v9/carousel.json": "384e7ac30278610c3c20c975d35f6e9881b8451707b4794040ef3025f8c58431"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23-v9/audit.txt": "570d151de5f2c9d330e15cba6f1251499d3197cd9063a9b8c3fbace3384032a1"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23-v9/audit.txt": "8b2c8bcf08cc67bca483d15602845106efb29dec6f084577a44ab87373efbcec"
   },
-  "at": "2026-12-23T15:48:34+00:00",
-  "req": "build-20261223-210430-premarket-2026-12-23-v9",
-  "attempt": "51372112998.1"
+  "at": "2026-12-23T16:35:32+00:00",
+  "req": "build-20261223-215142-premarket-2026-12-23-v9",
+  "attempt": "51382363710.1"
 }
