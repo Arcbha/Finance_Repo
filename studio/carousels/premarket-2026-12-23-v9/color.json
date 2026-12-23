@@ -1,151 +1,154 @@
 {
  "chosen_by": "colorist",
  "signals": {
-  "move": "A sharp fall abroad and a calm open at home: AMD down 8% on 22 Dec, while GIFT Nifty was at 25,578.00, +0.35%, at 02:44 IST. The ground stays light and awake; the fall lives in one beetroot ink.",
-  "news": "Premarket 23 Dec: US chip selloff, proposed 17% US duty, SEBI's smaller SME IPO ticket, Vedanta Aluminium buyback, SpiceJet auditors.",
-  "brand": "The taste sheet likes one clear subject on one saturated field (the whiskey glass on coral, the ribbon dancer on white). This post takes that single-field habit.",
-  "sector": "Teal = the chip's circuit-board green-blue. Tangerine = the chai and the warm Indian morning, as object paint only.",
-  "moment": "Before the open: early pink-violet sky light, clean and bright, no dusk and no dark ground.",
-  "hook_word": "'fell' (cover c) and 'felt' (cover a) in beetroot on orchid, about 5.8:1; the rest of the claim in aubergine ink, about 11:1."
+  "move": "Nasdaq Composite down 1.40% on 22 Dec 2026: one clear drop seen from a calm morning, not a crash. Pale, open fields with one hot object falling through them.",
+  "news": "Premarket 23 Dec: the Nasdaq fall comes first, then the Sagar Defence IPO at 246 times earnings, a possible 17% US duty and the Vedanta Aluminium buyback at ₹425.",
+  "brand": "Editor picture 20261128-191440-shots-42 (a dancer among loose coloured ribbons on a clear ground) lends bright objects on empty space.",
+  "sector": "Coral is object paint for whatever is moving: the kite or the ribbon. Teal marks trade terms and the home side.",
+  "moment": "Before the open: a lilac dawn sky, with aqua as the light arrives. No dusk and no dark ground.",
+  "hook_word": "The tension word sits in raspberry on lilac (about 4.7:1) or aqua (about 5.5:1). The rest of the claim is ink."
  },
  "seeds": {
   "from": "library",
   "used": [
    "p0467",
-   "p0048"
+   "p0041"
   ],
-  "how": "p0467: the orchid DDAED3 is lightened and pinked to E6C8E6 for the cover field, and its slate blue moves to a pale aqua mist. p0048: the orange FF7D00 is softened to FF8A1F for the chai, and its teal 15616D is deepened to 0B5A5E for rises. Aubergine ink and beetroot are new, so neither seed is copied."
+  "how": "p0467: the orchid lilac is cooled and lightened into a dawn sky, and its navy is deepened into ink. p0041: the turquoise is thinned to a pale aqua field and darkened to teal for text, and its coral is pushed towards tangerine for the moving object. Raspberry is added for falls."
  },
- "theme": "orchid-morning-chai",
- "accent": "#FF8A1F",
- "accent_text": "#8F1157",
- "accent_hi": "#C2247A",
- "counter": "#0B5A5E",
- "counter_text": "#0B5A5E",
- "counter_hi": "#12777B",
- "gain": "#0B5A5E",
- "loss": "#8F1157",
+ "theme": "lilac-dawn-coral-kite",
+ "accent": "#FB7A4B",
+ "accent_text": "#A81E4B",
+ "accent_hi": "#FF9466",
+ "counter": "#0E7C86",
+ "counter_text": "#0B6470",
+ "counter_hi": "#2FB5BF",
+ "gain": "#0B6B62",
+ "loss": "#A81E4B",
  "ground": [
-  "#FBF8FC",
-  "#F0DDF0",
-  "#D3ECEE"
+  "#F8F7FC",
+  "#E9E1F7",
+  "#D3EEF1"
  ],
- "base": "#FBF8FC",
- "type": "#1D1838",
- "type_soft": "#4A4463",
- "scrim": "rgba(251,248,252,0.92)",
- "hairline": "rgba(29,24,56,0.16)",
+ "base": "#F8F7FC",
+ "type": "#14213A",
+ "type_soft": "#43506A",
+ "scrim": "rgba(248,247,252,0.92)",
+ "hairline": "rgba(20,33,58,0.16)",
  "roles": {
-  "orchid": {
-   "hex": "#E6C8E6",
-   "role": "The cover FIELD for both options: one flat morning colour behind the subject and the type."
-  },
-  "tangerine": {
-   "hex": "#FF8A1F",
-   "role": "OBJECT paint only: the chai, the dancer's ribbons, small markers. Never text on a light ground."
-  },
-  "beetroot": {
-   "hex": "#8F1157",
-   "role": "Every fall as text (AMD, Broadcom, Vedanta Aluminium's close) and the one tension word on the cover."
-  },
-  "teal": {
-   "hex": "#0B5A5E",
-   "role": "Rises and relief as text (GIFT Nifty, the lower SME IPO minimum), and the chip's board in the pictures."
+  "dawn": {
+   "hex": "#D9CCF2",
+   "role": "Cover c FIELD: the lilac dawn sky. Ink and raspberry only on it; no green text."
   },
   "aqua": {
-   "hex": "#D3ECEE",
-   "role": "Inner-slide ground that cools the run after orchid."
+   "hex": "#C4E9ED",
+   "role": "Cover a FIELD: the clear ground behind the balancing figure. Ink and raspberry on it."
+  },
+  "coral": {
+   "hex": "#FB7A4B",
+   "role": "OBJECT paint only: the kite, the falling ribbon, one chart mark per slide. Never small text."
+  },
+  "raspberry": {
+   "hex": "#A81E4B",
+   "role": "Every fall as text (Nasdaq −1.40%) and the claim's tension word."
+  },
+  "teal": {
+   "hex": "#0B6470",
+   "role": "Trade terms and neutral comparisons as text; never used to mean a rise."
+  },
+  "green": {
+   "hex": "#0B6B62",
+   "role": "A favourable figure as text, such as the 23.6% buyback premium, on the paper, lilac or aqua grounds."
   }
  },
  "chromeColors": {
-  "swipe": "#1D1838",
-  "wordmark": "#1D1838",
-  "date": "#1D1838",
-  "note": "Aubergine ink chrome on every slide, with no box behind Swipe. All grounds are light, so the chrome never flips."
+  "swipe": "#14213A",
+  "wordmark": "#14213A",
+  "date": "#14213A",
+  "note": "Ink chrome on every slide, with no box behind Swipe. Both covers keep the top band as empty field, so the wordmark needs no scrim."
  },
  "explainer": {
   "ground": [
-   "#FBF8FC",
-   "#D3ECEE"
+   "#F8F7FC",
+   "#D3EEF1"
   ],
-  "type": "#1D1838",
-  "type_soft": "#4A4463",
-  "accent_role": "8F1157 for falls",
-  "counter_role": "0B5A5E for rises",
-  "hairline": "rgba(29,24,56,0.16)"
+  "type": "#14213A",
+  "type_soft": "#43506A",
+  "accent_role": "A81E4B for falls",
+  "counter_role": "0B6470 for trade terms and comparisons",
+  "hairline": "rgba(20,33,58,0.16)"
  },
- "seedream": "Playful contemporary editorial illustration, smooth rounded figure with long exaggerated limbs, flat colour with soft grain shading, sweeping ribbons, plain flat pale orchid background #E6C8E6, tangerine, deep teal and beetroot accents, generous empty space, no text, no letters, no logos",
- "seedream_c": "Real high-speed studio still-life photograph, plain seamless pale orchid backdrop #E6C8E6, crisp morning side light, soft short shadow, tangerine-amber chai, deep teal circuit board, sharp droplets, generous empty space, no text, no letters, no logos",
- "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "seedream": "Contemporary editorial illustration, smooth rounded figure shapes, flat colour with soft grain shading, long looping ribbons as the main graphic line, plain pale aqua background with generous empty space, coral, raspberry, teal and lilac accents, no text, no letters, no logos",
+ "seedream_c": "Real documentary photograph, 35mm lens, soft early morning light, clear pale lilac sky with a smooth even tone, one coral-orange paper kite as the only hot colour, muted cool rooftops, natural fine grain, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.02,noise=alls=3:allf=t",
  "slides": {
   "1": {
    "palette": {
-    "ground": "#E6C8E6",
-    "accent": "#FF8A1F"
+    "ground": "#D9CCF2",
+    "accent": "#FB7A4B"
    },
-   "note": "Both covers sit on the orchid field with aubergine type and one beetroot word. Tangerine is only in the object."
+   "note": "Cover c: lilac dawn sky, coral kite, ink type. Cover a: aqua ground #C4E9ED, coral ribbon, ink type."
   },
   "2": {
    "palette": {
-    "ground": "#FBF8FC",
-    "accent": "#8F1157"
-   },
-   "note": "AMD −8% is the hero figure in beetroot."
+    "ground": "#F8F7FC",
+    "accent": "#A81E4B"
+   }
   },
   "3": {
    "palette": {
-    "ground": "#D3ECEE",
-    "accent": "#8F1157"
-   },
-   "note": "The echo slide: the cover object returns in tangerine on aqua."
+    "ground": "#D3EEF1",
+    "accent": "#FB7A4B"
+   }
   },
   "4": {
    "palette": {
-    "ground": "#F0DDF0",
-    "accent": "#0B5A5E"
-   },
-   "note": "₹2 lakh to ₹1 lakh, with the new figure in teal."
+    "ground": "#E9E1F7",
+    "accent": "#0B6470"
+   }
   },
   "5": {
    "palette": {
-    "ground": "#FBF8FC",
-    "accent": "#0B5A5E"
-   },
-   "note": "Real photo of Anil Agarwal in natural colour on paper."
+    "ground": "#F8F7FC",
+    "accent": "#0B6470"
+   }
   },
   "6": {
    "palette": {
-    "ground": "#D3ECEE",
-    "accent": "#8F1157"
+    "ground": "#D3EEF1",
+    "accent": "#0B6B62"
    }
   },
   "7": {
    "palette": {
-    "ground": "#F0DDF0",
-    "accent": "#0B5A5E"
+    "ground": "#E9E1F7",
+    "accent": "#0B6470"
    }
   },
   "8": {
    "palette": {
-    "ground": "#FBF8FC",
-    "accent": "#8F1157"
+    "ground": "#F8F7FC",
+    "accent": "#A81E4B"
    }
   }
  },
- "rhythm": "1 orchid · 2 paper · 3 aqua · 4 light orchid · 5 paper · 6 aqua · 7 light orchid · 8 paper",
- "rejected": "Cobalt with pink and peach (evening 16 Dec), butter yellow with crimson (evening 11 Dec), navy with gold (midday 11 Dec), sage green (postmarket 10 Dec) and dark teal with ochre (premarket 9 Dec) all rest. An all-red alarm palette was dropped because GIFT Nifty was up.",
+ "rhythm": "1 lilac dawn · 2 paper · 3 aqua · 4 lilac · 5 paper · 6 aqua · 7 lilac · 8 paper",
+ "rejected": "Cobalt with blush pink (evening 16 Dec), butter yellow (evening 11 Dec), navy with gold (midday 11 Dec), sage green (postmarket 10 Dec) and deep teal with mustard (premarket 9 Dec) all rest. Cream, tan and espresso grounds are barred by the house rules.",
  "approved": [
-  "#1D1838",
-  "#4A4463",
-  "#E6C8E6",
-  "#F0DDF0",
-  "#D3ECEE",
-  "#FBF8FC",
-  "#FF8A1F",
-  "#8F1157",
-  "#C2247A",
-  "#0B5A5E",
-  "#12777B"
+  "#14213A",
+  "#43506A",
+  "#F8F7FC",
+  "#E9E1F7",
+  "#D3EEF1",
+  "#D9CCF2",
+  "#C4E9ED",
+  "#FB7A4B",
+  "#FF9466",
+  "#A81E4B",
+  "#0E7C86",
+  "#0B6470",
+  "#2FB5BF",
+  "#0B6B62"
  ],
  "madeBy": "creative-director"
 }

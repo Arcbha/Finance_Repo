@@ -2,9 +2,8 @@
  "id": "engine-spacing",
  "kind": "engine",
  "gate": "Spacing",
- "why": "'Spacing' kept failing after 3+ fix rounds on 6 posts (midday-2026-12-19, evening-2026-12-19, premarket-2026-12-21, midday-2026-12-21): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 1: tag→heading gap 26 px < 28 — “22 December · Open” → “Gold slips”  → the carousel's Spacing gate on slide 1: no overlaps, tag→heading 28, heading→body 3",
+ "why": "'Spacing' kept failing after 3+ fix rounds on 5 posts (midday-2026-12-19, evening-2026-12-19, premarket-2026-12-21, midday-2026-12-21): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 1: tag→heading gap 26 px < 28 — “22 December · Open” → “Gold slips”  → the carousel's Spacing gate on slide 1: no overlaps, tag→heading 28, heading→body 3",
  "posts": [
-  "midday-2026-12-18",
   "postmarket-2026-12-18",
   "midday-2026-12-19",
   "evening-2026-12-19",
@@ -14,5 +13,5 @@
  "status": "pending",
  "created": "2026-12-10T11:54:30Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-23T12:22:54Z"
+ "updated": "2026-12-23T13:22:00Z"
 }

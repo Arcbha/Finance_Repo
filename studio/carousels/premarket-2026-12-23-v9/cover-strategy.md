@@ -1,22 +1,28 @@
-**Idea.** The US chip selloff lands in the Indian investor's morning. A processor drops into a glass of cutting chai, and the splash is the news.
+## Idea
+A kite dives over an Indian city at dawn, and its string ends in a man's hand. The Nasdaq fell on Tuesday; Indian investors feel the tug before their own market opens.
 
-**Why this picture tells the news.** The chip is the falling sector, the chai is the reader at home before the open, and the splash is the effect reaching them. The dek then gives the plain fact: AMD fell 8% on 22 December.
+## Why this picture tells the news
+- The dive is the fall, the string is the link and the rooftop is home.
+- It makes no forecast. The kite is still held, so the cover does not say India will fall.
+- Kite flying is familiar to Indian readers, and no kite appears on the recent sheet.
 
-**Tone.** GIFT Nifty was up 0.35% at 02:44 IST, so the cover shows a jolt, not a market crash. No slide should claim that Indian indices are falling.
+## Leader face
+- Vedanta → **Anil Agarwal**, one real photo, on slide 6 with the buyback. Set carousel.json leaderFace to Anil Agarwal.
+- He is not on the cover because the cover story is the Nasdaq, not Vedanta. Never render him with AI.
 
-**Leader face: Anil Agarwal (Vedanta).** Use a real, credited photo on slide 5, beside the ₹3,400 crore buyback at ₹425 per share. He stays off the cover because the cover story is chips, not Vedanta. Never render him with AI.
+## Palette
+- Lilac dawn (from p0467) and pale aqua (from p0041) replace the recent cobalt, butter, navy, sage and deep teal.
+- Coral is paint for the moving object only. Raspberry marks falls, teal marks trade terms, green marks a favourable figure.
 
-**Palette story.** Orchid is the early sky and a rest from the recent cobalt, yellow, navy, sage and dark teal. Tangerine is chai and only ever paints objects. Beetroot marks falls, teal marks rises and relief, and aubergine carries all reading text.
+## What each slide carries
+- **2:** Nasdaq −349.60 points, −1.40%, to 24,667.68 in raspberry. A slack kite string can draw the drop.
+- **3:** The echo. The coral kite climbs far above plain kites: 246 times earnings against an average of 128 times for listed peers.
+- **4:** 25% to 17% in teal. Keep the word "could"; the cut is proposed.
+- **5:** Three groups of exports: nearly 53%, around 40% and the remaining 7%. Use three plain spools of string, one per group.
+- **6:** Anil Agarwal's photo, ₹3,400 crore, ₹425 a share, a 23.6% premium to the ₹343.75 close. Record date 29 December.
+- **7:** Interim terms reached but not yet in effect. A kite resting on the terrace, waiting for wind.
+- **8:** Clean paper ground and the follow line. No new picture.
 
-**The series**
-- **Slide 2:** paper ground. −8% for AMD is the hero in beetroot; Broadcom's 5.2% fall sits second. A dry chip lies in a small chai puddle.
-- **Slide 3:** aqua ground. The glass returns, tilted, pouring a thin stream into a saucer to act out the proposed additional 17% duty. Say 'proposed' and 'could', and credit GTRI for the 53%.
-- **Slide 4:** light orchid. ₹2 lakh becomes ₹1 lakh, with the new figure in teal. Add that minimum allottees rise from 200 to 500.
-- **Slide 5:** paper. Anil Agarwal's photo, up to 8 crore shares at ₹425, against a ₹343.75 close.
-- **Slide 6:** aqua. An empty auditor's chair, photographed in the same side light. Say SEBI is investigating; imply no guilt.
-- **Slide 7:** light orchid. The record date, 29 December 2026, is the one big figure.
-- **Slide 8:** paper. An empty chai glass, finished, beside the follow line.
-
-**Keep from the cover.** One object per slide, one flat ground, the same morning side light, and one beetroot or teal figure at a time.
-
-**Do not repeat.** The splash belongs to the cover only, and the glass appears in full only on slides 1, 3 and 8.
+## Checks before publishing
+- The sky behind the type must come back empty and even. If the kite rises above y 740, regenerate rather than add a box.
+- Slides 4, 5 and 7 must not present the duty change as already in force.
