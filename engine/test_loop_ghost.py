@@ -30,7 +30,7 @@ def test_a_subject_behind_the_words_is_measured_in_the_worst_frame():
 
 
 def test_the_part_of_a_take_before_its_subject_reaches_the_words_is_kept():
-    """premarket-2026-12-23 run 6: two takes let the balloon take off through the headline; their first swell is a good loop (E-158)"""
+    """premarket-2026-12-23 run 6: two takes let the balloon take off through the headline; their first swell is a good loop (E-159)"""
     fr = take(120)
     unit, seam = poster.loop_unit([f.copy() for f in fr[:18]], "pingpong", slow=poster.KEPT_SLOW)
     words = np.zeros((270, 216), bool)

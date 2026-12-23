@@ -820,7 +820,7 @@ def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps, ta
     cross, kept = max(behind(unit)), None
     if bare and cross > CROSS_MAX:
         # the take is good until its subject reaches the words: play that part forward and back, slowed to a calm pace. Two takes of
-        # premarket-2026-12-23's balloon took off through the headline and the post stopped; its first swell never does (E-158)
+        # premarket-2026-12-23's balloon took off through the headline and the post stopped; its first swell never does (E-159)
         kept = next(k for k, x in enumerate(behind(reg)) if x > KEPT_TOUCH)
         if kept >= KEPT_MIN:
             unit, seam = loop_unit(reg[:kept], "pingpong", fps, slow=min(KEPT_SLOW, max(1.0, n / (2 * (kept - 1)))))

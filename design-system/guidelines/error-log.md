@@ -1629,7 +1629,7 @@ saved by the earlier run no longer held the row.
 back in notes.md, with no new fetch (the slides already print that reading).
 **Check.** `test_gift_after_open.py::test_a_render_puts_the_saved_reading_back_without_fetching`.
 
-## E-158 · 2026-12-23 · A cover subject that floats into the headline stopped the post, twice paid
+## E-159 · 2026-12-23 · A cover subject that floats into the headline stopped the post, twice paid
 **Symptom.** Run 6 of premarket-2026-12-23 passed the render and stopped at the cover loop: the balloon took off through the words in the
 saved take, and the one new take was refused as well.
 **Cause.** The clip was judged whole. The model turns "swells and sinks back" into a flight, but only after the first 0.7 s.
