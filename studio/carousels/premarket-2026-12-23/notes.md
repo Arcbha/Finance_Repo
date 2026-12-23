@@ -12,7 +12,7 @@
 | F11 | AMD shares plunged 8% on Tue 22 Dec 2026 amid the semiconductor selloff. | Indian investors tracking US tech stocks | S01 | — | OK |
 | F12 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions. | Indian retail investors | S03 | — | OK |
 | F14 | Nifty 50 closed at 25,465.20 on Tue 22 Dec 2026, down 97.35 points or 0.38%. | Indian retail investors | S09 | — | OK |
-| F90 | GIFT Nifty was at 25,512.50 at 23-Dec-2026 07:02 IST, +0.10% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) | traders before the open | Groww market data | — | OK |
+| F90 | GIFT Nifty was at 25,478.00 at 23-Dec-2026 07:38 IST, -0.04% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) | traders before the open | Groww market data | — | OK |
 
 - S01 — https://www.livemint.com/market/stock-market-news/us-markets-today-nvidia-falls-5-amd-drops-8-as-chip-export-curbs-trigger-ai-stock-selloff-nasdaq-100-sinks-2-11797954495485.html
 - S03 — https://www.livemint.com/market/stock-market-news/us-markets-today-nasdaq-futures-fall-1-as-chip-stocks-slide-on-china-curbs-crude-oil-fuels-inflation-worries-11797936098448.html
@@ -26,7 +26,7 @@
 HOOK: Nifty enters the morning after a fall
 LOCK-IN (double-down): Indian retail investors face another rise in global oil prices.
 BODY 1 — slides 3 — insight: Overseas technology selling could influence demand for Indian technology shares.
-REHOOK 1: Indian shares have their own starting point today.
+REHOOK 1: Indian retail investors have yesterday's lower close as their starting point.
 BODY 2 — slides 5, 6 — insight: A company's buyback offer and its market price reveal different aspects of shareholder demand.
 CLOSING: For Indian retail investors, rising crude brings company costs into focus.
 CTA: Follow The Rupee Magazine for tomorrow's market moves

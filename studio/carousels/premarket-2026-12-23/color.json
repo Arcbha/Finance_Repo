@@ -1,0 +1,144 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "A small Tuesday fall (Nifty 50 25,465.20, down 97.35 points or 0.38%) and a nearly flat GIFT Nifty (25,478.00, -0.04%). So a calm, clear lilac morning, not a storm; one coral object carries the drop.",
+  "news": "Pre-market 23 Dec: Nifty starts from a lower close; Brent above $91 for a fifth session of gains; AMD down 8% in the chip selloff; Vedanta Aluminium buyback of ₹3,400 crore at ₹425 against a ₹343.75 close.",
+  "brand": "Editor bookmark 20261130-173110-shots-03 (one soft cloud over an open meadow) lends the cover its quiet sky, low horizon and single-subject calm.",
+  "sector": "coral = the object that came down, as paint only; berry = falls (Nifty, AMD, Vedanta Aluminium's close); deep blue = reference prices and oil; green = rises only.",
+  "moment": "pre-market: cool, clean early daylight in lilac and mist, with no orange sunrise.",
+  "hook_word": "'fall' and 'down' sit in berry as display type: 4.8:1 on dawn lilac, 6:1 on mist."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0467",
+   "p0041"
+  ],
+  "how": "p0467: orchid DDAED3 cooled and lightened to dawn lilac D9D0EE, then washed to the ground F0EBF8; steel blue 6594B1 deepened to reference blue 1F5F86; its slate 213C51 refused as too near recent dark covers. p0041: coral F07167 pushed hotter to EF6248 as object paint; its cyan 00AFB9 washed to mist DDEEF3; its cream and peach refused. Berry, green, ink and soft ink are mine. No seed has three tokens within ΔE 6."
+ },
+ "theme": "lilac-morning-coral-landing",
+ "accent": "#EF6248",
+ "accent_text": "#A3254A",
+ "accent_hi": "#EF6248",
+ "counter": "#1F5F86",
+ "counter_text": "#1F5F86",
+ "counter_hi": "#1F5F86",
+ "gain": "#0E6B5E",
+ "loss": "#A3254A",
+ "ground": [
+  "#FAFAFD",
+  "#F0EBF8",
+  "#DDEEF3"
+ ],
+ "base": "#FAFAFD",
+ "type": "#1E1B33",
+ "type_soft": "#4F4B66",
+ "scrim": "rgba(250,250,253,0.92)",
+ "hairline": "rgba(30,27,51,0.16)",
+ "roles": {
+  "dawn": {
+   "hex": "#D9D0EE",
+   "role": "cover a FIELD (the morning sky) and sky paint in the series; ink 11:1, soft 5.6:1, berry 4.8:1. Not a slide 2–8 ground, so the cover stays special."
+  },
+  "coral": {
+   "hex": "#EF6248",
+   "role": "OBJECT paint only: the balloon in cover a, the ball in cover c, and their return on slide 3. Never small text, never a full ground."
+  },
+  "berry": {
+   "hex": "#A3254A",
+   "role": "every fall as text (Nifty 0.38%, AMD 8%, Vedanta Aluminium 0.39%) on light grounds, at least 4.8:1."
+  },
+  "harbour": {
+   "hex": "#1F5F86",
+   "role": "reference prices and oil: ₹425, ₹3,400 crore, $91 Brent. Text on the three light grounds, at least 5.8:1."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#1E1B33",
+  "wordmark": "#1E1B33",
+  "date": "#1E1B33",
+  "note": "Ink chrome on every slide, no box behind Swipe. Cover a: the top 124 px is plain lilac sky and the bottom 92 px is calm pale meadow. Cover c: the top 124 px is bare mist wall and the bottom is plain pale plaster."
+ },
+ "explainer": {
+  "ground": [
+   "#FAFAFD",
+   "#DDEEF3"
+  ],
+  "type": "#1E1B33",
+  "type_soft": "#4F4B66",
+  "accent_role": "A3254A for falls",
+  "counter_role": "1F5F86 for reference prices, 0E6B5E for rises",
+  "hairline": "rgba(30,27,51,0.16)"
+ },
+ "seedream": "Soft painterly 3D landscape, one large rounded subject in an open meadow, matte cloth and downy grass textures, wide plain sky with a smooth even tone, cool clean early daylight, gentle long shadows, fine film grain; sky dawn lilac D9D0EE, meadow pale blue-green mist, one coral EF6248 subject with berry A3254A panels; no orange sunset, no cream, no dark sky, no lettering, no numbers, no logos, no flags, no people.",
+ "seedream_c": "Real studio still-life photograph, matte plaster forms against a seamless pale mist wall DDEEF3, hard single top-left key light with a crisp contact shadow, 85 mm lens, clean geometry, fine film grain; one coral EF6248 rubber object; no lettering, no numbers, no logos, no people, no hands.",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#D9D0EE",
+    "accent": "#EF6248"
+   },
+   "note": "cover a: lilac sky, coral balloon, ink type, 'fall' in berry. cover c: mist wall, coral ball, ink type, 'down' in berry"
+  },
+  "2": {
+   "palette": {
+    "ground": "#FAFAFD",
+    "accent": "#1F5F86"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#DDEEF3",
+    "accent": "#A3254A"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#F0EBF8",
+    "accent": "#A3254A"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FAFAFD",
+    "accent": "#1F5F86"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#DDEEF3",
+    "accent": "#A3254A"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#F0EBF8",
+    "accent": "#1F5F86"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#FAFAFD",
+    "accent": "#A3254A"
+   }
+  }
+ },
+ "rhythm": "1 dawn lilac · 2 paper · 3 mist · 4 lilac · 5 paper · 6 mist · 7 lilac · 8 paper; never one ground twice in a row; full lilac sky on the cover only; no dark slide.",
+ "rejected": "dark teal and marigold (premarket-2026-12-09), sage green grounds (postmarket-2026-12-10), navy and gold (midday-2026-12-11), butter yellow (evening-2026-12-11), cobalt with pink and peach (evening-2026-12-16), cream, tan and espresso earth grounds, an orange sunrise, coral as small text.",
+ "approved": [
+  "#1E1B33",
+  "#4F4B66",
+  "#D9D0EE",
+  "#EF6248",
+  "#A3254A",
+  "#1F5F86",
+  "#0E6B5E",
+  "#FAFAFD",
+  "#F0EBF8",
+  "#DDEEF3",
+  "rgba(250,250,253,0.92)",
+  "rgba(30,27,51,0.16)"
+ ],
+ "madeBy": "creative-director"
+}

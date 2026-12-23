@@ -16,7 +16,20 @@
       "sub": "Indian retail investors have yesterday's lower close as their starting point.",
       "fact": "F14 | Nifty 50 closed at 25,465.20 on Tue 22 Dec 2026, down 97.35 points or 0.38%. | Indian retail investors | S09 | — | OK · values 0.38% 09 14 2026 22 25,465.20 50 97.35",
       "layout": "full-bleed-caption",
-      "medium": "chart"
+      "medium": "chart",
+      "palette": {
+        "ground": "#D9D0EE",
+        "accent": "#EF6248"
+      },
+      "chromeColors": {
+        "wm": "#1E1B33",
+        "brand": "#1E1B33",
+        "swipe": "#1E1B33",
+        "wmBg": "#D9D0EE",
+        "swipeBg": "#D9D0EE"
+      },
+      "chromeBy": "engine-ground",
+      "poster": "premarket-2026-12-23-cover"
     },
     {
       "type": "clip",
@@ -55,7 +68,19 @@
       "kicker": "Oil rises again",
       "art": "An oil tanker steaming through a narrow sea strait at dawn, shot from a low helicopter angle, long wake behind the hull, warm orange light on the water, hazy horizon, no text or logos anywhere",
       "motif": "rising oil line",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FAFAFD",
+        "accent": "#1F5F86"
+      },
+      "chromeColors": {
+        "wm": "#1E1B33",
+        "brand": "#1F5F86",
+        "swipe": "#1E1B33",
+        "wmBg": "#FAFAFD",
+        "swipeBg": "#FAFAFD"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -89,7 +114,26 @@
       "kicker": "Chips sold off",
       "art": "Inside a semiconductor plant, stacked round silicon wafers on a metal rack under cold white light, a worker's gloved hand touching one edge, deep blue-black background, wide composition, no text or logos",
       "motif": "circuit grid",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#DDEEF3",
+        "accent": "#A3254A"
+      },
+      "chromeColors": {
+        "wm": "#1E1B33",
+        "brand": "#A3254A",
+        "swipe": "#1E1B33",
+        "wmBg": "#DDEEF3",
+        "swipeBg": "#DDEEF3"
+      },
+      "chromeBy": "engine-ground",
+      "coverEcho": {
+        "element": "the coral balloon",
+        "cover": "the coral balloon settled on the ground after its overnight fall, still whole",
+        "s3": "the same balloon caught mid-drop beside a rack of silicon wafers, cloth streaming upward",
+        "context": "AMD falls 8% vs previous close"
+      },
+      "followCarrier": "a printed wafer carrier tag clipped to the front of the silicon-wafer rack, the follow line set in accent type"
     },
     {
       "type": "clip",
@@ -119,7 +163,19 @@
       "kicker": "Weak Tuesday close",
       "art": "A large electronic index board above a quiet trading floor, rows of traders' desks with unused monitors, one figure walking away, cool indoor light, wide shot, no readable text or logos",
       "motif": "morning glow",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#F0EBF8",
+        "accent": "#A3254A"
+      },
+      "chromeColors": {
+        "wm": "#1E1B33",
+        "brand": "#A3254A",
+        "swipe": "#1E1B33",
+        "wmBg": "#F0EBF8",
+        "swipeBg": "#F0EBF8"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -149,7 +205,19 @@
       "kicker": "Buyback price set",
       "art": "Fanned share certificates on a wooden desk next to an open ledger with a rubber stamp resting on it, warm desk lamp light from the left, soft shadows, no text or logos",
       "motif": "ledger page",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FAFAFD",
+        "accent": "#1F5F86"
+      },
+      "chromeColors": {
+        "wm": "#1E1B33",
+        "brand": "#1F5F86",
+        "swipe": "#1E1B33",
+        "wmBg": "#FAFAFD",
+        "swipeBg": "#FAFAFD"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -179,7 +247,19 @@
       "kicker": "Share price slips",
       "art": "Rows of silver aluminium ingots stacked outside a large aluminium smelter, chimney and steel framework behind, soft morning daylight, low angle, no text or logos",
       "motif": "bar stacks",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#DDEEF3",
+        "accent": "#A3254A"
+      },
+      "chromeColors": {
+        "wm": "#1E1B33",
+        "brand": "#A3254A",
+        "swipe": "#1E1B33",
+        "wmBg": "#DDEEF3",
+        "swipeBg": "#DDEEF3"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -199,19 +279,31 @@
         "Middle East tensions, a fifth session.",
         "Shipping and fuel costs may follow."
       ],
-      "heading": "Oil bills may climb for fuel users",
+      "heading": "Brent above $91 lifts fuel costs",
       "fact": "F12 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions. | Indian retail investors | S03 | — | OK · values 03 12 2026 22 91",
       "layout": "timeline-rail",
       "medium": "photo",
       "lockedCopy": {
-        "heading": "Oil bills may climb for fuel users",
+        "heading": "Brent above $91 lifts fuel costs",
         "dek": "For Indian retail investors, rising crude brings company costs into focus."
       },
       "blockFixed": true,
       "kicker": "What to watch",
       "art": "Close-up of a fuel nozzle resting in a car's fuel opening at a petrol station at dusk, soft warm light, blurred station lights behind, shallow depth of field, no text or logos",
       "motif": "fuel gauge",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#F0EBF8",
+        "accent": "#1F5F86"
+      },
+      "chromeColors": {
+        "wm": "#1E1B33",
+        "brand": "#1F5F86",
+        "swipe": "#1E1B33",
+        "wmBg": "#F0EBF8",
+        "swipeBg": "#F0EBF8"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "end",
@@ -230,7 +322,19 @@
       "follow": true,
       "cta": "Indian retail investors can make sense of what moves Nifty each morning.",
       "layout": "centered-poster",
-      "medium": "collage"
+      "medium": "collage",
+      "palette": {
+        "ground": "#FAFAFD",
+        "accent": "#A3254A"
+      },
+      "chromeColors": {
+        "wm": "#1E1B33",
+        "brand": "#A3254A",
+        "swipe": "#1E1B33",
+        "wmBg": "#FAFAFD",
+        "swipeBg": "#FAFAFD"
+      },
+      "chromeBy": "engine-ground"
     }
   ],
   "structure": {
