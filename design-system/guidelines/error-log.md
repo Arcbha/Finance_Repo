@@ -1439,3 +1439,10 @@ gloss" at the render (rehearsed, nothing bought).
 **Cause.** The plan check joined each slide's lines into one string, so "Oil", the first word of a bullet, read as a name in mid-sentence.
 **Rule.** A check run early reads its text split the way the render's gate does.
 **Check.** `test_fresh_post.py::test_a_bullets_first_word_is_no_name_for_the_headline`.
+
+## E-138 · 2026-12-23 · A build waiting for the cover pick was marked failed
+**Symptom.** premarket-2026-12-23, 07:49 IST: both covers were bought and shown in RM Inbox, the job waited for the pick, and the build
+request ended "The assigned poster-artist stage did not complete."
+**Cause.** `studio_role.run_creative_director` recorded the model as "opus (creative-director)"; `studio_models.verify_roles` accepts "opus".
+**Rule.** A step records the plain model name of `studio/model-routing.json`.
+**Check.** `test_fresh_post.py::test_the_cover_step_records_a_model_the_final_check_accepts`.
