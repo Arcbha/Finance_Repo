@@ -1,22 +1,25 @@
 {
   "step": "plan",
-  "status": "done",
-  "problems": [],
+  "status": "failed",
+  "problems": [
+    "FAIL coordinator midday-2026-12-21-v2: 2 call(s), 1 problem(s) left — fix these lines only:",
+    "✗ slide 2: 'lock-in' unexplained ('Lock-ins temporarily prevent shareholder')"
+  ],
   "calls": [
     {
       "model": "sol",
-      "seconds": 157.3,
-      "rc": 0
+      "seconds": 118.6,
+      "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/facts.json": "89e12fe15e253f31978a2155babb2b28621aad5ee4a80f33b409fc40aaf1bf14"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/facts.json": "b3ead736126f49406497989f041dbdb0b8f0fc36de9df48060154b0a97ddfb74"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/carousel.json": "6296cbaf16cb52138977fe7b4e3322f42bd7954590c22280d842b0ef4ba88474",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/notes.md": "1a91abc6f653fc8bd62fea7483b9d951c0f47eef534c4e2d1afde89b0e24c8df"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/carousel.json": "636e7304ee984c896651d8d7d641b3e95616c1b6b9f3f3aec96ed49ea02f756e",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/notes.md": "651adde493c0da94e9391138a5126ecf07fdad1fee95659ded8d3dcc2443cc12"
   },
-  "at": "2026-12-23T21:44:11+00:00",
-  "req": "build-20261224-030637-midday-2026-12-21-v2",
-  "attempt": "51443964435.1"
+  "at": "2026-12-23T22:23:20+00:00",
+  "req": "build-20261224-033546-midday-2026-12-21-v2",
+  "attempt": "51451018744.1"
 }
