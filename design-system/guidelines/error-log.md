@@ -1860,3 +1860,12 @@ had been called repaired with "must hold the shares by Tuesday, 29 December" sti
 - **Rule:** from the first correction on, `slide_build.shorten` drops a bracketed aside or a whole sentence from the end, never one that limits a
   claim, and keeps the result only when every check passes. Facts, plan and words all write ₹ (`fig_meaning.rupees`).
 - **Check:** `engine/test_slide_build.py`; the case `midday-2026-12-21-v4` now holds the facts and both plan answers that test paid for.
+
+## E-181 · 2026-12-24 · The second review asked again for what our own rules refuse
+**Symptom.** Run 13 of premarket-2026-12-23 repaired every slide, and the second review still stopped it: delete the GIFT Nifty sentence (every pre-market
+post must have it), use a headline code had refused for naming nothing, and write a company's full name on a slide next to the one repaired.
+**Cause.** The first review's prompt states the rules a proposed wording has to meet; the second review's did not, and was told to check that its
+last wording was used. A full name was repaired only on the slide the finding named.
+**Rule.** Both reviews carry the same rules. The second judges what the slide says now; figures, dates, names and misleading lines still block. A full
+name the desk gives is written by code on every inner slide that shortens it, unless that breaks a rule there.
+**Check.** `engine/test_repair_round.py` (last two).
