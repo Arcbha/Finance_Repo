@@ -35,6 +35,7 @@ import fig_meaning  # noqa: E402
 
 FIG = re.compile(r"([+\-−–]?)\s?([₹$]?)\s?(\d[\d,]*(?:\.\d+)?)\s?(%|bps|cr\b|crore|lakh|bn\b|billion|mn\b|million|pts|points|tn\b)?", re.I)
 SOURCE_PARA_CHARS = 2600      # per source: its number-bearing paragraphs, so the one call stays small
+ONE_STORY_CHARS = 9000        # a deep dive stands on one or two articles: the call reads them whole (E-173)
 MAX_SOURCES = 10
 SYSTEM = """You build the fact table of one Instagram carousel for Indian retail investors (The Rupee Magazine).
 You get numbered source texts (S01, S02 …). Return ONLY JSON: {"facts": [{"id": "F01", "text": "<the fact as it would go on
@@ -307,7 +308,8 @@ def draft(slug, brief="", quotes=None, single_source=False, least=2):
     # gathered since (test 11 run 3 of premarket-2026-12-22: 2 usable facts of 8)
     ids = sorted(sorted(texts, key=lambda k: int(re.sub(r"\D", "", k) or 0))[-MAX_SOURCES:])
     clear = clear_copy.on(slug)             # the same call also brings each fact's cause, background and comparison
-    cut = (lambda t: clear_copy.digest(t, SOURCE_PARA_CHARS)) if clear else digest
+    room = max(SOURCE_PARA_CHARS, min(ONE_STORY_CHARS, MAX_SOURCES * SOURCE_PARA_CHARS // max(len(ids), 1))) if least == 1 else SOURCE_PARA_CHARS
+    cut = (lambda t: clear_copy.digest(t, room)) if clear else (lambda t: digest(t, room))
     body = "\n\n".join(f"=== {sid} ===\n{cut(texts[sid])}" for sid in ids)
     if quotes:
         brief += "\nFor indices discussed in the articles, use the dated exchange-session close below. Never label an intraday figure as the close. Do not invent a news citation. Write '[index] closed at [value] on [day Mon]'."

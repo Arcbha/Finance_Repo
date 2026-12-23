@@ -28,6 +28,25 @@ class SavedStories(unittest.TestCase):
             for row in rows:
                 self.assertEqual(row["status"], "OK", f"{slug}: {row['text']}")
 
+    def test_the_lock_in_article_backs_its_own_facts_and_no_others(self):
+        """paid midday test of 2026-12-23: three of six facts refused though the article printed them (E-173)"""
+        art = {"S01": (ec.CASES / "articles/ipo-lock-in.md").read_text()}
+
+        def status(*texts):
+            return [r["status"] for r in fact_pack.check([{"id": f"F{n}", "text": t, "sources": ["S01"]} for n, t in enumerate(texts)], art, True, dates=True)]
+        right = status(
+            "Pre-listing shareholder lock-ins worth $103 billion across 142 recently listed companies are scheduled to expire by 31 March 2027",
+            "Based on NSE's share price of Rs 2,629 as of 17 December 2026, the 222.04 crore unlocking shares are valued at about Rs 5.84 lakh crore",
+            "Around 222.04 crore NSE shares worth ₹5.84 lakh crore unlock on 24 March 2027",
+            "SBI Funds Management shares were trading 7% below the IPO price of Rs 574 on 17 December 2026",
+            "Jio Platforms' three-month lock-in on 3.62 crore shares, 0.4% of its equity, ends on 25 January 2027",
+            "Shiprocket's six-month lock-in on 48.79 crore shares, 67% of its equity, expires on 19 February 2027",
+            "Aditya Infotech has gained 552% over its IPO price, and 2.36 crore shares unlock on 4 February 2027")
+        self.assertEqual(right, ["OK"] * 7)
+        wrong = status("SBI Funds Management shares were trading 47% above their IPO price", "Shiprocket's lock-in covers 70% of its equity",
+                       "Moneyview shares worth Rs 5,513 crore unlock")
+        self.assertNotIn("OK", wrong)
+
     def test_answers_of_a_stage_come_in_order_and_the_last_one_stays(self):
         got = ec.replies(ec.CASES / "premarket-2026-12-23-v8/answers", "plan")
         self.assertEqual(len(got), 2)
