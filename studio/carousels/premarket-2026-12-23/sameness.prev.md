@@ -3,23 +3,22 @@
 Reviewer: sonnet, blind (pictures only), in the same call as the fresh read (cold_read.py, Phase 8 P1).
 
 Elements:
-- sagging hot air balloon tipped onto a frosted meadow, filling the lower cover under the headline
-- kicker line above a two-line headline in the upper left of the cover
-- looping video cover over a scene of balloon and grass
-- full-width picture band across the upper half above headline, dek and body
-- tanker seen from high behind with a spreading wake in the slide 2 band
-- cropped balloon mouth and wicker basket hanging from the top of the slide 3 band
-- lone suited figure walking down an aisle of desks under a wall of data screens on slide 4
-- centred upright portrait in a narrow frame above a name label on slide 5
-- stacked metal ingots before a refinery in the slide 6 band
-- centred headline, dek and body with a small round logo seal below on slide 6
-- fuel nozzle in a car filler close-up in a shallow band on slide 7
-- three bulleted rows divided by hairline rules on slide 7
-- radial glow wash on the closing follow slide
+- slack hot-air balloon tipped onto a frosted meadow, filling the lower cover
+- looping video cover over a photographic scene
+- kicker line above a two-line headline in the upper left
+- full-width picture band above headline, dek and body
+- tanker and wake seen from above on open water
+- close crop of a balloon mouth and hanging basket
+- lone man walking down an aisle of desks under a wall of screens
+- small centred portrait photo above a name label and headline
+- stacked metal ingots in front of an industrial plant
+- centred headline and body under a picture, with a round logo badge
+- close-up of a fuel nozzle in a car filler
+- bulleted rows divided by hairline rules under a headline
 
 Resting hits:
 - none
 
-Why: No element is resting, and the frosted balloon cover with picture-band inner slides does not read as a repeat of any recent post.
+Why: The balloon world and photographic picture bands read clearly differently from the illustrated and painted posts on the recent sheet, and no element is resting.
 
 Verdict: PASS
