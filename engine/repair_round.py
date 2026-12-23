@@ -43,6 +43,7 @@ import event_words  # noqa: E402
 import gift_nifty  # noqa: E402
 import paid_calls  # noqa: E402
 import repair  # noqa: E402
+import reviewer_words  # noqa: E402
 
 STAGES = ("render", "loop", "review")
 BODY = {"rows": "rows", "numbered": "items", "bullets": "bullets", "para": "copy"}
@@ -970,7 +971,7 @@ def desk_settled(what, s, found, pack):
     return out
 
 
-def reviewer_words(d, spec):
+def finished_words(d, spec):
     """the finished words the review itself wrote → {slide: patch}: desk fixes first, then its help for the reader's confusions"""
     desk = read(Path(d) / "cold-read.json").get("desk")
     out = {}
@@ -998,7 +999,7 @@ def print_reviewer_words(d, spec, per_slide):
     first sell." and "as the slide notes": two new faults the second review stopped on (E-192)"""
     import slide_build
     pack, notes, whole = slide_build.facts(Path(d).name), {}, set()
-    for n, patch in sorted(reviewer_words(d, spec).items()):
+    for n, patch in sorted(finished_words(d, spec).items()):
         s = spec["slides"][n - 1]
         patch = {k: v for k, v in patch.items() if v != s.get(k)}
         if not patch:
@@ -1234,7 +1235,7 @@ def after_failure(slug, stage, d=None):
             left.append(f)
         elif f["owner"] == "copy" and (f["slide"] not in notes or still_wrong(spec, f["slide"], f)):
             per_slide.setdefault(f["slide"], []).append(f)
-    if stage == "review":
+    if stage == "review" and reviewer_words.on(slug):
         notes, whole = print_reviewer_words(d, spec, per_slide)
         changed |= set(notes)
         fixed += [f"slide {n}: {w}" for n, w in notes.items()]
@@ -1346,7 +1347,7 @@ def second_due(d):
     """the review after the round failed too, and its own finished words settle all that still stops the post (the reader's lines stop
     nothing). Once a request"""
     row = current(d).get("stages", {}).get("review") or {}
-    if not (row.get("status") == "done" and row.get("retry") and not row.get("second")):
+    if not reviewer_words.on(Path(d).name) or not (row.get("status") == "done" and row.get("retry") and not row.get("second")):
         return False
     spec = read(Path(d) / "carousel.json")                          # a copy: nothing is written here
     found, per_slide = review_findings(d, spec), {}

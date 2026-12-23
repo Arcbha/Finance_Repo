@@ -1937,4 +1937,5 @@ exports, made after a repair round, with only reader confusions left, finishes t
   as any answer; only a slide whose words are refused goes to the writer. When the second review writes out all that is still wrong, code
   prints that once more and one last look follows. The two follow lines are never listed as a repeat. A name the facts print in
   capitals keeps them. The deep-dive plan is told to introduce a company, give a move its starting point and make a point once.
-- **Check:** `engine/test_repair_round.py` (last six), `engine/test_preflight.py`.
+- **Switch:** `20_reviewer_words` (engine/reviewer_words.py), on for the midday test only until it passes a paid review.
+- **Check:** `engine/test_repair_round.py` (last eight), `engine/test_preflight.py`.

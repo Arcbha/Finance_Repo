@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT / "engine"))
 import cold_read  # noqa: E402
 import paid_calls  # noqa: E402
 import repair_round  # noqa: E402
+import reviewer_words  # noqa: E402
 
 READ = """You are a FRESH READER of an Instagram carousel by The Rupee Magazine, an Indian markets page.
 You have never seen this story. It has {total} slides. You see {these}, in order{how}
@@ -55,24 +56,18 @@ DESK = """
 
 The DESK FINAL{pack}. You are the desk editor who knows the story. Judge {these} against the pack:
 - every figure printed there matches a CONFIRMED fact (value, unit, date, period); name its fact key, or "none";
-- dates and IST times are right, read as of the edition day the pack names, whatever today is; companies by their full listed name; no hype, no advice; the source outlet is never named;
+- dates and IST times are right; companies by their full listed name; no hype, no advice; the source outlet is never named;
 - what the last review asked for is settled, in its words or in others: {asked}
   Wording that broke a rule below was changed on purpose: judge what the slide says now, never ask for the same words again.
 {changes}At most 3 fixes, each naming the slide and the exact change. Wording you propose is checked by code: it uses only figures of CONFIRMED
 facts, keeps the slide's `who` in its words, at most 16 words a sentence and 2 sentences in a dek, stays within the slide's word limit
 given in the pack, and prints no figure another inner slide already prints; a headline holds a name or a figure. The sentence that starts
 "GIFT Nifty" is written by code from market data and stands in every pre-market post: check its figures, do not ask to reword or delete
-it. A slide whose words you want changed gets the finished words
-in "set": only the fields that change, headline, dek or body (the body as the list of all its lines, as many as the pack shows), complete
-and ready to print. The engine prints them as they are, so write them for a newcomer: who, what, since when, compared with what, and
-every figure of the old line kept unless it is wrong, and what did happen rather than what did not. On slide 1 name the change only, never "set".
-Every line of your own reading's confusions and repeats that no fix covers gets the same finished words in "clearer", one entry a slide. An entry there is
-help for the reader, not a fault: it leaves the verdict PASS. The two follow lines are the house's: never a repeat.
-Slide 3 shows the cover's character or object again, in a new pose, and carries the follow footer: both are the editor's rule, so do not
+it. Slide 3 shows the cover's character or object again, in a new pose, and carries the follow footer: both are the editor's rule, so do not
 ask for another picture there because it does not show the slide's subject. If slide 3 is among them, describe it in "slide3" in one full
 sentence: what its picture shows, how it carries the words, whether every line reads in full.
 Key: "desk": {{"figures": [{{"slide": 2, "figure": "25,728.55", "fact": "F01 or none", "ok": true}}],
-"fixes": [{{"slide": 4, "change": "…", "set": {{"dek": "…"}}}}], "clearer": [{{"slide": 5, "set": {{"body": ["…"]}}}}], "slide3": "…", "voice": "PASS or FAIL", "verdict": "PASS or FIX", "why": "one sentence"}}"""
+"fixes": [{{"slide": 4, "change": "…"}}], "slide3": "…", "voice": "PASS or FAIL", "verdict": "PASS or FIX", "why": "one sentence"}}"""
 
 
 def load(path):
@@ -178,7 +173,7 @@ def parts(slug, job, attached):
         more.append(("Recent posts", recent))
         keys.append("freshness")
     pack = cold_read.desk_pack(slug)
-    rest += DESK.format(these=these, changes=since(slug, job), asked=asked_before(job["old"], n),
+    rest += reviewer_words.desk(DESK, slug).format(these=these, changes=since(slug, job), asked=asked_before(job["old"], n),
                         pack=": the pack is at the end of this message" if attached else f": now Read {rel(pack)}")
     if motion_open(slug):
         strip = d / "cold-read/loop-strip.jpg"
@@ -213,7 +208,7 @@ def merged(old, new, job):
     seen = {k: was[k] for k in ("rule", *(() if 3 in changed else ("slide3",))) if was.get(k)}      # slide_review.py's record
     out["desk"] = {**seen, **now, "figures": kept(was.get("figures")) + list(now.get("figures") or []),
                    "fixes": kept(was.get("fixes")) + list(now.get("fixes") or []),
-                   "clearer": kept(was.get("clearer")) + list(now.get("clearer") or [])} if now else {}
+                   **({"clearer": kept(was.get("clearer")) + list(now.get("clearer") or [])} if now.get("clearer") or was.get("clearer") else {})} if now else {}
     was = old.get("freshness") if isinstance(old.get("freshness"), dict) else {}
     if job["pictures"]:
         now = new.get("freshness") if isinstance(new.get("freshness"), dict) else {}
