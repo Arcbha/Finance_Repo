@@ -2916,12 +2916,14 @@ def created_of(slug, idx, spec=None):
         pass
     return old.get("rendered") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-def cover_options(spec):
-    """slide 1's poster concepts → the RM Inbox "Cover options" block (3 options × cover + slides 2–3 as stills, COVER-PLAYBOOK §11)"""
+def cover_options(spec, slug=None):
+    """slide 1's poster concepts → the RM Inbox "Cover options" block (3 options × cover + slides 2–3 as stills, COVER-PLAYBOOK §11).
+    Before the cover is finished slide 1 has no "poster" yet (it is set by cover_build finish), so the post's own <slug>-cover
+    folder is read (premarket-2026-12-23-v9, 2026-12-23: the first live controller run parked at the pick with "no cover options")"""
     s1 = spec["slides"][0] if spec.get("slides") else {}
-    if not s1.get("poster"):
+    if not s1.get("poster") and not (slug and s1.get("type") == "cover"):
         return None
-    pslug = s1["poster"] if isinstance(s1["poster"], str) else s1["poster"].get("slug")
+    pslug = (s1["poster"] if isinstance(s1["poster"], str) else s1["poster"].get("slug")) if s1.get("poster") else f"{slug}-cover"
     cj = ROOT / "studio/posters" / str(pslug) / "concepts" / "concepts.json"
     try:
         cs = json.loads(cj.read_text()) if cj.exists() else None
@@ -2939,7 +2941,7 @@ def options_preview(slug):
     into videos"): put the 3 options × 3 stills in RM Inbox → Studio before anything else is built; the post's card shows option
     `chosen`'s three stills and audit "CHOOSE" until the editor picks (or the studio's pick after 60 min on unattended runs)"""
     spec = json.loads((ROOT / "studio/carousels" / slug / "carousel.json").read_text())
-    co = cover_options(spec)
+    co = cover_options(spec, slug)
     if not co:
         sys.exit(f"✗ no cover options for {slug}: run `python3 engine/poster.py concepts <cover>` first")
     idx_p = ROOT / "studio/previews/index.json"
@@ -2995,7 +2997,7 @@ def preview(slug, d, spec, files, ok):
              "audit": "PASS" if ok else "FAIL", "slides": slides, "caption": spec.get("caption", ""),
              "rendered": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "created": created_of(slug, idx, spec),
              **({"postDate": spec["postDate"]} if spec.get("postDate") else {})}
-    co_ = cover_options(spec)
+    co_ = cover_options(spec, slug)
     if co_:                       # the cover's 3 options → RM Inbox "Cover options" (editor 2026-12-01: "easy ui for me to chose one of the options of cover art")
         entry["coverOptions"] = co_
     old = next((e for e in idx.get("carousels", []) if e["slug"] == slug), None)
