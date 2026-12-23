@@ -168,3 +168,21 @@ def test_prefetch_never_raises(monkeypatch, tmp_path):
     assert trial_start.prefetch(SLUG, {"candidates": ["news"]}) == []
     assert trial_start.fetched_note(SLUG) == ""
     assert not (tmp_path / "studio/carousels" / SLUG / "sources").exists()
+
+
+def test_an_earlier_days_test_post_reads_that_days_shortlist_frozen(monkeypatch, tmp_path):
+    """test 21 (premarket-2026-12-18-v2, run on 23 Dec): never gather tonight's news under 18 Dec (E-167)"""
+    monkeypatch.setattr(morning, "OUT", tmp_path)
+    monkeypatch.setattr(morning, "ROOT", tmp_path)
+    monkeypatch.setattr(morning, "gather", lambda *a: pytest.fail("no gather for an earlier day"))
+    monkeypatch.setattr(trial_start, "prefetch", lambda slug, data: [{"ok": True}])
+    now = datetime(2026, 12, 23, 23, tzinfo=morning.IST)
+    with pytest.raises(ValueError, match="no saved shortlist"):
+        trial_start.prepare("premarket-2026-12-18-v2", now)
+    (tmp_path / "2026-12-18").mkdir()
+    (tmp_path / "2026-12-18/candidates.json").write_text(json.dumps({"date": "2026-12-18", "gathered": "2026-12-18T06:40:00+05:30",
+                                                                    "candidates": [{"headline": "x", "links": []}]}))
+    note = trial_start.prepare("premarket-2026-12-18-v2", now)
+    assert "frozen" in note and "never a later figure" in note
+    with pytest.raises(ValueError, match="differs"):
+        trial_start.prepare("premarket-2026-12-25", now)                  # a later day is never built early
