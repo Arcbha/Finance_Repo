@@ -86,3 +86,19 @@ def test_the_lean_brief_drops_repeats_not_decisions():
     assert cd.fact_line("F08", "a plain line") == "- F08: a plain line"
     got = cd.shape({"signals": {"move": "x" * 200}, "ground": ["#1", "#2", "#3", "#4"], "accent": "#F2A33A"})
     assert len(got["signals"]["move"]) == 61 and len(got["ground"]) == 3 and got["accent"] == "#F2A33A"
+
+
+def test_only_movements_that_passed_both_looks_are_shown(tmp_path, monkeypatch):
+    monkeypatch.setattr(cd, "ROOT", tmp_path)
+
+    def post(name, ok, review, engine="seedance"):
+        d = tmp_path / "studio/posters" / f"{name}-cover"
+        d.mkdir(parents=True)
+        (d / "loop.json").write_text(json.dumps({"engine": engine, "ok": ok, "action": f"the cloth of {name} swells"}))
+        (d / "poster.json").write_text(json.dumps({"motion": {"review": review}}))
+    post("midday-2099-01-01", True, "pass: it swells")
+    post("midday-2099-01-02", True, "fail: smears")
+    post("midday-2099-01-03", False, "pass: it swells")
+    post("evening-2099-01-04", True, "pass: it swells")
+    post("premarket-2099-01-05", True, "pass: it swells")
+    assert cd.worked_motions("premarket-2099-01-05") == ["- the cloth of evening-2099-01-04 swells", "- the cloth of midday-2099-01-01 swells"]
