@@ -1,0 +1,47 @@
+{
+ "at": "2026-12-23T22:51:16+00:00",
+ "req": "build-20261224-035822-midday-2026-12-21-v2",
+ "attempt": "51454354859.1",
+ "asked": true,
+ "stages": {
+  "review": {
+   "status": "done",
+   "fixed": [
+    "slide 7: copy rewritten",
+    "slide 3: dek, copy rewritten",
+    "slide 4: dek rewritten",
+    "slide 5: dek, copy rewritten",
+    "slide 6: heading rewritten",
+    "slide 4: a new picture",
+    "slide 1: a new take of the loop"
+   ],
+   "left": [
+    {
+     "owner": "copy",
+     "slide": 7,
+     "what": "reader: “Shares were below their IPO price.” — It does not say when or by how much, so I could not tell whether this is still true or what it means for likely selling. [repair refused: adds: 41 words on the slide (≤ 38)]",
+     "drop": []
+    }
+   ],
+   "asked": true,
+   "retry": true,
+   "seen": {
+    "01.mp4": "273c08fb9443031c67d982ba50b132df59c1c15f162256deb45df3e440a4e65d",
+    "02.png": "6d6e261eba0384682970e354fe75f9a6c65056745d2906181c443503747702f1",
+    "03.png": "8392070b52e9d601bcf00957fe6fe755aae0396062c0dcc22217ce74dfb4458f",
+    "04.png": "0c2459e6d88f34418b3c472232d1a838b469c243af14255df107d19614e0b1de",
+    "05.png": "f4ca6cac11bd247056735e386e0382144bd7b7ff567b69605a32bcd3e4f8630a",
+    "06.png": "e988fc83720adb43a466eb1b6af8d64cb464d2e6d95af0d632837215b309e822",
+    "07.png": "ca380ba1449a41aac92207e6ad002fc274f5a88876ebc4826742200c20b720ee",
+    "08.png": "12ca65f93f139bf84911dad6d859bb0178affd2cce092d3a46a8e284c886ea63"
+   },
+   "pictures": [
+    4
+   ]
+  }
+ },
+ "bought": [
+  "clip",
+  "picture-4"
+ ]
+}

@@ -11,7 +11,8 @@
     "dark ground with a soft glowing mass filling the right of the frame",
     "ticker screen with one glowing green line rising, airbrushed trading room",
     "painted trading desk with glowing green line on a monitor",
-    "radial glow wash on the closing follow slide"
+    "radial glow wash on the closing follow slide",
+    "soft radial glow on the closing follow slide"
    ],
    "concepts": [
     "corner",
@@ -190,7 +191,19 @@
     "tanker with a spreading wake seen from above (slide 2)",
     "stacked metal ingots in front of a refinery (slide 6)",
     "centred headline and body with a small round logo beneath (slide 6)",
-    "close-up of a fuel nozzle in a car (slide 7)"
+    "close-up of a fuel nozzle in a car (slide 7)",
+    "hand pressing open a ledger page beside stacked books and certificates, photo band at the foot of slide 2",
+    "stone office entrance with blurred walking people behind the miniature lock, middle band of slide 3",
+    "full-width picture band between body copy and follow line on slide 3",
+    "blank paper slip hung on a pin among other sheets, upper picture band of slide 4",
+    "paper stacks with rubber stamp and ink pad on a desk, upper picture band of slide 5",
+    "printed line chart sheet beside a laptop corner on a wooden desk, upper picture band of slide 7",
+    "lock gate and boat restaged head-on before an office building, as a middle picture band (slide 3)",
+    "full-width photo band at the foot under headline and body (slides 2 and 6)",
+    "full-width photo band across the upper half above headline and body (slides 4, 5 and 7)",
+    "hand turning a ledger page beside stacked books",
+    "paper stacks with a rubber stamp and ink pad",
+    "laptop corner beside a printed line chart under warm lamp light"
    ],
    "concepts": [
     "frame",
@@ -1192,7 +1205,8 @@
    "name": "headline top-left over art at the foot",
    "aliases": [
     "headline top-left over paragraph over art bleeding bottom-right",
-    "headline over body over art at the foot"
+    "headline over body over art at the foot",
+    "headline top-left over art at the foot (cover)"
    ],
    "concepts": [
     "art",
@@ -3404,7 +3418,8 @@
     "looping video cover of a miniature clay-model street scene",
     "looping video cover of a clay miniature scene",
     "looping video cover over a scene of balloon and grass",
-    "looping video cover over a photographic scene"
+    "looping video cover over a photographic scene",
+    "looping video cover over a miniature diorama"
    ],
    "concepts": [
     "cover",
@@ -8991,6 +9006,123 @@
     "hairline-rul",
     "rows"
    ]
+  },
+  "E997": {
+   "name": "miniature canal lock with twin plank gates and spilling water, lower half of the cover",
+   "aliases": [],
+   "concepts": [
+    "canal",
+    "cover",
+    "gat",
+    "lock",
+    "miniature",
+    "plank",
+    "spill",
+    "twin",
+    "water"
+   ]
+  },
+  "E998": {
+   "name": "wooden rowing boat carrying small seated figurines, held behind the lock gates on the cover and slide 3",
+   "aliases": [
+    "rowing boat of seated figurines behind the gate"
+   ],
+   "concepts": [
+    "boat",
+    "carry",
+    "cover",
+    "figurin",
+    "gat",
+    "held",
+    "lock",
+    "row",
+    "seat",
+    "wooden"
+   ]
+  },
+  "E999": {
+   "name": "stepped brick lock walls framing the gates at both sides",
+   "aliases": [],
+   "concepts": [
+    "both",
+    "brick",
+    "fram",
+    "gat",
+    "lock",
+    "sid",
+    "stepp",
+    "wall"
+   ]
+  },
+  "E1000": {
+   "name": "shelf of security cameras receding in depth, lower half of slide 6",
+   "aliases": [
+    "shelf of security cameras receding to the left"
+   ],
+   "concepts": [
+    "camera",
+    "depth",
+    "reced",
+    "security",
+    "shelf"
+   ]
+  },
+  "E1001": {
+   "name": "alternating picture-above-text and text-above-picture layouts across inner slides",
+   "aliases": [],
+   "concepts": [
+    "alternat",
+    "inner",
+    "layout",
+    "picture-above-text",
+    "text-above-picture"
+   ]
+  },
+  "E1002": {
+   "name": "soft-wash ground on a text-only follow slide",
+   "aliases": [],
+   "concepts": [
+    "follow",
+    "ground",
+    "soft-wash",
+    "text-only"
+   ]
+  },
+  "E1003": {
+   "name": "miniature canal lock gate holding back a pool, filling the lower half of the cover",
+   "aliases": [],
+   "concepts": [
+    "canal",
+    "cover",
+    "fill",
+    "gate",
+    "hold",
+    "lock",
+    "miniature",
+    "pool"
+   ]
+  },
+  "E1004": {
+   "name": "solid soft-tint grounds changing from slide to slide",
+   "aliases": [],
+   "concepts": [
+    "chang",
+    "ground",
+    "soft-tint",
+    "solid"
+   ]
+  },
+  "E1005": {
+   "name": "corkboard of pinned blank papers beside a desk calendar",
+   "aliases": [],
+   "concepts": [
+    "blank",
+    "calendar",
+    "corkboard",
+    "desk",
+    "document",
+    "pinn"
+   ]
   }
  },
  "posts": {
@@ -10515,6 +10647,96 @@
     "centred headline and body with a small round logo beneath (slide 6)",
     "close-up of a fuel nozzle in a car (slide 7)",
     "three hairline-ruled bullet rows (slide 7)"
+   ]
+  },
+  "midday-2026-12-21-v2": {
+   "elements": [
+    "E1003",
+    "E998",
+    "E122",
+    "E433",
+    "E005",
+    "E087",
+    "E090",
+    "E117",
+    "E149",
+    "E159",
+    "E165",
+    "E172",
+    "E319",
+    "E320",
+    "E343",
+    "E358",
+    "E411",
+    "E416",
+    "E418",
+    "E456",
+    "E484",
+    "E486",
+    "E487",
+    "E504",
+    "E505",
+    "E506",
+    "E520",
+    "E537",
+    "E541",
+    "E547",
+    "E557",
+    "E558",
+    "E563",
+    "E566",
+    "E567",
+    "E568",
+    "E582",
+    "E583",
+    "E611",
+    "E619",
+    "E654",
+    "E655",
+    "E719",
+    "E721",
+    "E748",
+    "E758",
+    "E760",
+    "E766",
+    "E770",
+    "E782",
+    "E789",
+    "E796",
+    "E837",
+    "E838",
+    "E839",
+    "E840",
+    "E849",
+    "E851",
+    "E856",
+    "E932",
+    "E939",
+    "E941",
+    "E944",
+    "E951",
+    "E953",
+    "E1004",
+    "E1005",
+    "E1000",
+    "E001",
+    "E667"
+   ],
+   "phrases": [
+    "miniature canal lock gate holding back a pool, filling the lower half of the cover",
+    "rowing boat of seated figurines behind the gate",
+    "headline top-left over art at the foot (cover)",
+    "looping video cover over a miniature diorama",
+    "lock gate and boat restaged head-on before an office building, as a middle picture band (slide 3)",
+    "solid soft-tint grounds changing from slide to slide",
+    "full-width photo band at the foot under headline and body (slides 2 and 6)",
+    "full-width photo band across the upper half above headline and body (slides 4, 5 and 7)",
+    "hand turning a ledger page beside stacked books",
+    "corkboard of pinned blank papers beside a desk calendar",
+    "paper stacks with a rubber stamp and ink pad",
+    "shelf of security cameras receding to the left",
+    "laptop corner beside a printed line chart under warm lamp light",
+    "soft radial glow on the closing follow slide"
    ]
   }
  }

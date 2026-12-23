@@ -5,70 +5,29 @@ Written by `engine/audit_learn.py review` after every audit (editor 2026-12-08).
 try the fix that cleared it before. A lesson retires by itself after it stops failing. Generated: never hand-edit;
 the editor's rules stay in PLAYBOOK / AGENTS.md.
 
-## Spacing — failed in 8 of the last 10 posts
-- **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
-- **Last seen:** premarket-2026-12-23-v9 — tag→body gaps differ across the split-horizontal slides (median 77 px; off by > 16: slide 3:56)
-- **Cleared before** on premarket-2026-12-22-cover by changing: `(no spec change: assets, page or engine)`
-- **Cleared before** on premarket-2026-12-23-v9 by changing: `(no spec change: assets, page or engine)`
-
-## Edition copy — failed in 8 of the last 10 posts
+## Edition copy — failed in 7 of the last 10 posts
 - **Needs:** studio/SLIDE-GRAMMAR.md
 - **Last seen:** premarket-2026-12-22 — slide 1: missing explanation on render
 - **Cleared before** on premarket-2026-12-22 by changing: `slides[0].chromeColors.brand` → #10242B; `slides[0].chromeColors.swipe` → #10242B; `slides[0].chromeColors.swipeBg` → #BDEBF2; `slides[0].chromeColors.wm` → #10242B
 - **Cleared before** on premarket-2026-12-22 by changing: `caption` → India has added to its foreign exchange reserves, while gold is trading near rec; `picks[0].why` → India's foreign exchange reserves indicate how much support is available for the; `picks[1].why` → Global gold prices matter to Indian gold buyers and gold-backed lenders.; `picks[2].why` → Capri's exposure to gold loans makes gold prices relevant to its lending busines
 
-## Sameness review — failed in 8 of the last 10 posts
+## Sameness review — failed in 7 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 - **Last seen:** premarket-2026-12-22 — no sameness.md (freshness agent: review <slug>); measured close to evening-2026-12-11 (top-3 0.754) but the review names nothing they share — look again at slide 03 vs evening-2026-12-11 06
 - **Cleared before** on evening-2026-12-21 by changing: `slides[1].copy[0]` → Aercal’s annual sales rose 21.5% in 2025 compared with 2024.; `slides[1].dek` → Aercal’s annual sales rose 21.5% in 2025 compared with 2024.; `slides[1].fact` → 2024 €25.74m and 2025 €31.27m turnover; 21.5% year-on-year growth; `slides[2].copy[0]` → Belrise shares rose against the previous close on 21 December after the deal ann
 - **Cleared before** on premarket-2026-12-22 by changing: `leaderFace.person` → Anil Agarwal; `leaderFace.photo` → assets/leader-anil-agarwal.org&utm_campaign=api&utm_content=original; `leaderFace.slide` → 4; `leaderFace.source` → https://en.wikipedia.org/wiki/Anil_Agarwal_(industrialist)
 
-## Type ladder — failed in 7 of the last 10 posts
-- **Last seen:** premarket-2026-12-22 — 80px 'Gold slips'; 80px 'abroad,'; 80px 'rupee matters'; 80px 'at home'  → only 28 / 44 / 96 px and ONE hero size ≥ 118 on the cover (the carousel audit fails slide 1 otherwise)
-- **Cleared before** on evening-2026-12-21 by changing: `artShelf.bookmark` → 20261207-172447-shots-22; `artShelf.why` → The saved lone-object storm-field photograph anchors the selected reimagined air; `slides[0].chromeColors.brand` → #FF8A4C; `slides[0].chromeColors.swipe` → #F4F2EE
+## Spacing — failed in 7 of the last 10 posts
+- **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
+- **Last seen:** premarket-2026-12-23-v9 — tag→body gaps differ across the split-horizontal slides (median 77 px; off by > 16: slide 3:56)
 - **Cleared before** on premarket-2026-12-22-cover by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on premarket-2026-12-23-v9 by changing: `(no spec change: assets, page or engine)`
 
-## Cover moves — failed in 7 of the last 10 posts
+## Cover moves — failed in 6 of the last 10 posts
 - **Needs:** slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
 - **Last seen:** evening-2026-12-21 — slide 1 is a still
 - **Cleared before** on postmarket-2026-12-18 by changing: `slides[0].clip.from` → 0; `slides[0].clip.src` → studio/posters/postmarket-2026-12-18-cover/loop.mp4; `slides[0].clip.to` → 4
 - **Cleared before** on midday-2026-12-19 by changing: `slides[0].clip.src` → studio/posters/midday-2026-12-19-cover/loop.mp4
-
-## Follow visible — failed in 7 of the last 10 posts
-- **Needs:** "Follow The Rupee Magazine" ("Rupee Mechanics" on posts before 2026-11-30) readable on the rendered follow slides (OCR), not only in carousel.json
-- **Last seen:** premarket-2026-12-22 — slide 3: no render to read; slide 8: no render to read
-- **Cleared before** on premarket-2026-12-22 by changing: `slides[0].chromeColors.brand` → #10242B; `slides[0].chromeColors.swipe` → #10242B; `slides[0].chromeColors.swipeBg` → #BDEBF2; `slides[0].chromeColors.wm` → #10242B
-- **Cleared before** on premarket-2026-12-22 by changing: `(no spec change: assets, page or engine)`
-
-## Follow accent — failed in 7 of the last 10 posts
-- **Needs:** "Follow The Rupee Magazine" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27)
-- **Last seen:** premarket-2026-12-22 — slide 3: "Follow The Rupee Magazine" is in the body colour (ink (142, 31, 122) vs body (90, 31, 102), ΔE 20 < 25) — set it in the post's contrasting accent
-- **Cleared before** on midday-2026-12-19 by changing: `slides[0].chromeColors.swipe` → #EEF0F1; `slides[2].follow3` → Follow The Rupee Magazine for how index changes move real stocks.
-- **Cleared before** on premarket-2026-12-22 by changing: `(no spec change: assets, page or engine)`
-
-## Headline + dek — failed in 7 of the last 10 posts
-- **Needs:** every headline followed by its dek: 1–2 sentences, ≤ 26 words, ≤ 16 a sentence, a child could repeat it (§2)
-- **Last seen:** premarket-2026-12-22 — slide 1: the dek “For rupee watchers, India's currency buf” is not on the slide
-- **Cleared before** on premarket-2026-12-22 by changing: `slides[0].chromeColors.brand` → #10242B; `slides[0].chromeColors.swipe` → #10242B; `slides[0].chromeColors.swipeBg` → #BDEBF2; `slides[0].chromeColors.wm` → #10242B
-- **Cleared before** on premarket-2026-12-22 by changing: `caption` → India has added to its foreign exchange reserves, while gold is trading near rec; `picks[0].why` → India's foreign exchange reserves indicate how much support is available for the; `picks[1].why` → Global gold prices matter to Indian gold buyers and gold-backed lenders.; `picks[2].why` → Capri's exposure to gold loans makes gold prices relevant to its lending busines
-
-## Header contrast (pixels) — failed in 6 of the last 10 posts
-- **Needs:** every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
-- **Last seen:** evening-2026-12-21 — 1 “Swipe →” rgb(232, 89, 12) 1.9:1
-- **Cleared before** on premarket-2026-12-21 by changing: `slides[0].chromeColors.brand` → #000000; `slides[0].chromeColors.swipe` → #FFFFFF; `slides[0].chromeColors.swipeBg` → #3F6B3A; `slides[0].chromeColors.wm` → #000000
-- **Cleared before** on evening-2026-12-21 by changing: `artShelf.bookmark` → 20261207-172447-shots-22; `artShelf.why` → The saved lone-object storm-field photograph anchors the selected reimagined air; `slides[0].chromeColors.brand` → #FF8A4C; `slides[0].chromeColors.swipe` → #F4F2EE
-
-## Follow on slide 3 — failed in 6 of the last 10 posts
-- **Needs:** slide 3 = `signature-follow`: its story text over a second signature art, "Follow The Rupee Magazine" + the post's own follow line (from 2026-11-30, no echo of the last 15 posts), `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md)
-- **Last seen:** evening-2026-12-21 — slide 3 has no `followCarrier` (the object the "Follow The Rupee Magazine" line sits on or in — a tag, a stamp, a ticket; a plain sentence footer is V-01)
-- **Cleared before** on evening-2026-12-19 by changing: `acronyms[0]` → JNPA; `acronyms[1]` → TEU; `acronyms[2]` → DMIC; `acronyms[3]` → IITGNL
-- **Cleared before** on evening-2026-12-21 by changing: `artShelf.bookmark` → 20261207-172447-shots-22; `artShelf.why` → The saved lone-object storm-field photograph anchors the selected reimagined air; `slides[0].chromeColors.brand` → #FF8A4C; `slides[0].chromeColors.swipe` → #F4F2EE
-
-## Colour plan followed — failed in 6 of the last 10 posts
-- **Needs:** build exactly the colorist's color.json slides plan; a change goes back to the colorist (approve), never straight into the slide
-- **Last seen:** premarket-2026-12-22 — slide 2 accent #B3261E ≠ plan #0B6B4F; slide 7 accent #8E1F7A ≠ plan #0B6B4F
-- **Cleared before** on premarket-2026-12-21 by changing: `slides[1].dek` → For Nifty investors, technology shares outpaced the broad index.; `slides[1].palette.ground` → #EAF0F2; `slides[1].palette.type` → #0E2433; `slides[2].follow3[0]` → Follow The Rupee Magazine for the next US close and the open it sets.
-- **Cleared before** on premarket-2026-12-22 by changing: `slides[1].chromeColors.brand` → #0B6B4F; `slides[1].palette.accent` → #0B6B4F; `slides[3].copy[0]` → Loans backed by gold account for approximately 46–48% of Capri's total loan book; `slides[6].chromeColors.brand` → #0B6B4F
 
 ## Body block — failed in 6 of the last 10 posts
 - **Needs:** each body slide declares one block (rows · numbered · bullets · para) with its items; data slides with ≥ 2 figures use rows (§3)
@@ -76,40 +35,57 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on midday-2026-12-21 by changing: `slides[1].seedreamAssets[0]` → studio/carousels/midday-2026-12-21/assets/seedream/slide-2.png; `slides[1].seedreamModel` → dola-seedream-5-5-261028; `slides[1].seedreamReceipt` → studio/carousels/midday-2026-12-21/assets/seedream/slide-2.seedream.json; `slides[1].seedreamRef` → studio/posters/midday-2026-12-21-cover/poster.png
 - **Cleared before** on premarket-2026-12-22 by changing: `caption` → India has added to its foreign exchange reserves, while gold is trading near rec; `picks[0].why` → India's foreign exchange reserves indicate how much support is available for the; `picks[1].why` → Global gold prices matter to Indian gold buyers and gold-backed lenders.; `picks[2].why` → Capri's exposure to gold loans makes gold prices relevant to its lending busines
 
+## Headline + dek — failed in 6 of the last 10 posts
+- **Needs:** every headline followed by its dek: 1–2 sentences, ≤ 26 words, ≤ 16 a sentence, a child could repeat it (§2)
+- **Last seen:** premarket-2026-12-22 — slide 1: the dek “For rupee watchers, India's currency buf” is not on the slide
+- **Cleared before** on premarket-2026-12-22 by changing: `slides[0].chromeColors.brand` → #10242B; `slides[0].chromeColors.swipe` → #10242B; `slides[0].chromeColors.swipeBg` → #BDEBF2; `slides[0].chromeColors.wm` → #10242B
+- **Cleared before** on premarket-2026-12-22 by changing: `caption` → India has added to its foreign exchange reserves, while gold is trading near rec; `picks[0].why` → India's foreign exchange reserves indicate how much support is available for the; `picks[1].why` → Global gold prices matter to Indian gold buyers and gold-backed lenders.; `picks[2].why` → Capri's exposure to gold loans makes gold prices relevant to its lending busines
+
+## Follow visible — failed in 6 of the last 10 posts
+- **Needs:** "Follow The Rupee Magazine" ("Rupee Mechanics" on posts before 2026-11-30) readable on the rendered follow slides (OCR), not only in carousel.json
+- **Last seen:** premarket-2026-12-22 — slide 3: no render to read; slide 8: no render to read
+- **Cleared before** on premarket-2026-12-22 by changing: `slides[0].chromeColors.brand` → #10242B; `slides[0].chromeColors.swipe` → #10242B; `slides[0].chromeColors.swipeBg` → #BDEBF2; `slides[0].chromeColors.wm` → #10242B
+- **Cleared before** on premarket-2026-12-22 by changing: `(no spec change: assets, page or engine)`
+
+## Follow accent — failed in 6 of the last 10 posts
+- **Needs:** "Follow The Rupee Magazine" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27)
+- **Last seen:** premarket-2026-12-22 — slide 3: "Follow The Rupee Magazine" is in the body colour (ink (142, 31, 122) vs body (90, 31, 102), ΔE 20 < 25) — set it in the post's contrasting accent
+- **Cleared before** on midday-2026-12-19 by changing: `slides[0].chromeColors.swipe` → #EEF0F1; `slides[2].follow3` → Follow The Rupee Magazine for how index changes move real stocks.
+- **Cleared before** on premarket-2026-12-22 by changing: `(no spec change: assets, page or engine)`
+
 ## Editor art kept — failed in 6 of the last 10 posts
 - **Last seen:** premarket-2026-12-23 — coverTest.mode missing: "keep" (the picture itself + our words) or "reimagine" (same visual language, fresh angle)  → COVER-PLAYBOOK §7g: keep (the picture + our words) or reimagine (same medium and language, a fresh angle) — never a photo 
 - **Cleared before** on evening-2026-12-21-cover by changing: `chosenOption` → a; `concepts[0].artworkReference` → studio/editor-assets/evening-2026-12-21/cover-bm-20261207-172447-shots-22-evenin; `concepts[0].beats` → Reimagines the isolated bus in the field as an aircraft fuselage; `concepts[0].coverTest.artMedium` → photo
 - **Cleared before** on premarket-2026-12-23-cover by changing: `coverTest.mode` → keep; `coverTest.route` → as-is; `story`; `story.mode` → metaphor
 
-## Script rulebook — failed in 5 of the last 10 posts
+## Type ladder — failed in 6 of the last 10 posts
+- **Last seen:** premarket-2026-12-22 — 80px 'Gold slips'; 80px 'abroad,'; 80px 'rupee matters'; 80px 'at home'  → only 28 / 44 / 96 px and ONE hero size ≥ 118 on the cover (the carousel audit fails slide 1 otherwise)
+- **Cleared before** on evening-2026-12-21 by changing: `artShelf.bookmark` → 20261207-172447-shots-22; `artShelf.why` → The saved lone-object storm-field photograph anchors the selected reimagined air; `slides[0].chromeColors.brand` → #FF8A4C; `slides[0].chromeColors.swipe` → #F4F2EE
+- **Cleared before** on premarket-2026-12-22-cover by changing: `(no spec change: assets, page or engine)`
+
+## Follow on slide 3 — failed in 5 of the last 10 posts
+- **Needs:** slide 3 = `signature-follow`: its story text over a second signature art, "Follow The Rupee Magazine" + the post's own follow line (from 2026-11-30, no echo of the last 15 posts), `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md)
+- **Last seen:** evening-2026-12-21 — slide 3 has no `followCarrier` (the object the "Follow The Rupee Magazine" line sits on or in — a tag, a stamp, a ticket; a plain sentence footer is V-01)
+- **Cleared before** on evening-2026-12-19 by changing: `acronyms[0]` → JNPA; `acronyms[1]` → TEU; `acronyms[2]` → DMIC; `acronyms[3]` → IITGNL
+- **Cleared before** on evening-2026-12-21 by changing: `artShelf.bookmark` → 20261207-172447-shots-22; `artShelf.why` → The saved lone-object storm-field photograph anchors the selected reimagined air; `slides[0].chromeColors.brand` → #FF8A4C; `slides[0].chromeColors.swipe` → #F4F2EE
+
+## Colour plan followed — failed in 5 of the last 10 posts
+- **Needs:** build exactly the colorist's color.json slides plan; a change goes back to the colorist (approve), never straight into the slide
+- **Last seen:** premarket-2026-12-22 — slide 2 accent #B3261E ≠ plan #0B6B4F; slide 7 accent #8E1F7A ≠ plan #0B6B4F
+- **Cleared before** on premarket-2026-12-21 by changing: `slides[1].dek` → For Nifty investors, technology shares outpaced the broad index.; `slides[1].palette.ground` → #EAF0F2; `slides[1].palette.type` → #0E2433; `slides[2].follow3[0]` → Follow The Rupee Magazine for the next US close and the open it sets.
+- **Cleared before** on premarket-2026-12-22 by changing: `slides[1].chromeColors.brand` → #0B6B4F; `slides[1].palette.accent` → #0B6B4F; `slides[3].copy[0]` → Loans backed by gold account for approximately 46–48% of Capri's total loan book; `slides[6].chromeColors.brand` → #0B6B4F
+
+## Header contrast (pixels) — failed in 5 of the last 10 posts
+- **Needs:** every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
+- **Last seen:** evening-2026-12-21 — 1 “Swipe →” rgb(232, 89, 12) 1.9:1
+- **Cleared before** on premarket-2026-12-21 by changing: `slides[0].chromeColors.brand` → #000000; `slides[0].chromeColors.swipe` → #FFFFFF; `slides[0].chromeColors.swipeBg` → #3F6B3A; `slides[0].chromeColors.wm` → #000000
+- **Cleared before** on evening-2026-12-21 by changing: `artShelf.bookmark` → 20261207-172447-shots-22; `artShelf.why` → The saved lone-object storm-field photograph anchors the selected reimagined air; `slides[0].chromeColors.brand` → #FF8A4C; `slides[0].chromeColors.swipe` → #F4F2EE
+
+## Script rulebook — failed in 4 of the last 10 posts
 - **Needs:** studio/SCRIPT-RULEBOOK.md structure
 - **Last seen:** evening-2026-12-21 — rulebook: no `## Structure` map above ## Narration (studio/SCRIPT-RULEBOOK.md §9); carousel.json has no `structure` map {component: slide}
 - **Cleared before** on evening-2026-12-19 by changing: `acronyms[0]` → JNPA; `acronyms[1]` → TEU; `acronyms[2]` → DMIC; `acronyms[3]` → IITGNL
 - **Cleared before** on evening-2026-12-21 by changing: `artShelf.bookmark` → 20261207-172447-shots-22; `artShelf.why` → The saved lone-object storm-field photograph anchors the selected reimagined air; `slides[0].chromeColors.brand` → #FF8A4C; `slides[0].chromeColors.swipe` → #F4F2EE
-
-## Words per slide — failed in 4 of the last 10 posts
-- **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
-- **Last seen:** premarket-2026-12-22 — 3:line 13w · words/limit per slide 1:18/38 2:16/38 3:22/50 4:8/38 5:18/50 6:24/50 7:6/38 8:18/38
-- **Cleared before** on premarket-2026-12-22 by changing: `slides[2].line` → Follow The Rupee Magazine for more on gold prices.
-- **Cleared before** on premarket-2026-12-22 by changing: `caption` → Gold gets cheaper abroad, but what happens to the Indian companies lending money; `picks[0].why` → Weak global gold prices could affect Indian gold holdings and lenders.; `picks[1].why` → Foreign exchange reserves matter for the rupee and domestic gold prices.; `picks[2].why` → Capri Global's gold-loan exposure makes gold prices relevant to its shareholders
-
-## Reader clarity — failed in 4 of the last 10 posts
-- **Needs:** state the event, keep each figure in one place and label the comparison base
-- **Last seen:** premarket-2026-12-22 — slide 2: GIFT Nifty: supply a cited marketMoves row
-- **Cleared before** on midday-2026-12-19 by changing: `artShelf.bookmark` → 20261128-191440-shots-34; `artShelf.why` → editor's note on it: a CEO caricature for a news item; Vedanta has a public-faci; `slides[1].palette.accent` → #A3140E; `slides[1].palette.ground` → #CDD3D8
-- **Cleared before** on premarket-2026-12-22 by changing: `caption` → What connects cheaper gold, a lending company and your morning market watch? Ind; `picks[0].key` → F11; `picks[0].why` → Foreign currency reserves matter for the rupee and companies buying goods from a; `picks[1].key` → F12
-
-## Same artist — failed in 4 of the last 10 posts
-- **Needs:** a cover on the editor's artwork makes the post ONE artist's series: every slide 2…n−1 `medium: editor-art` in that art's material, light and finish (data made from the material, never a flat chart/riso/CG slide beside it); judged by eye in the review against the art (COVER-PLAYBOOK §7g, editor 2026-12-01)
-- **Last seen:** evening-2026-12-21 — slide(s) 2:chart, 5:collage, 6:document leave the cover art's medium (photo)
-- **Cleared before** on midday-2026-12-21 by changing: `caption` → 3.7 crore shares become eligible for sale today — and no, that is not a sell ord; `slides[0].medium` → editor-art; `slides[2].chromeColors.brand` → #F2A93B; `slides[2].chromeColors.swipe` → #EEF1DE
-- **Cleared before** on evening-2026-12-21 by changing: `artShelf.bookmark` → 20261207-172447-shots-22; `artShelf.why` → The saved lone-object storm-field photograph anchors the selected reimagined air; `slides[0].chromeColors.brand` → #FF8A4C; `slides[0].chromeColors.swipe` → #F4F2EE
-
-## Writing — failed in 4 of the last 10 posts
-- **Needs:** every headline holds a name or a number (no mood metaphors), a figure lives on one slide, 'this/that' points at a named thing, a term is explained by what it did here, never as an '<X> is the …' sentence (editor 2026-12-16, studio/COPY-LESSONS.md, E-105)
-- **Last seen:** premarket-2026-12-23 — named, one home, no gloss · slide 7: the headline names nothing a reader can check — say who did what, with the name or the number (‘Rising crude can lift company costs’)
-- **Cleared before** on premarket-2026-12-22 by changing: `slides[3].copy[0]` → Gold loans account for approximately 46–48% of Capri's total loan book.
-- **Cleared before** on premarket-2026-12-23 by changing: `slides[2].copy[0]` → AMD (the US chipmaker) fell as part of Tuesday's wider semiconductor selloff.; `slides[2].heading` → Advanced Micro Devices falls 8% vs previous close; `slides[2].lockedCopy.heading` → Advanced Micro Devices falls 8% vs previous close; `slides[4].dek` → The board approved purchases worth ₹3,400 crore; shareholders must hold the shar
 
 ## Say what happened — failed in 4 of the last 10 posts
 - **Needs:** headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
@@ -122,28 +98,17 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on evening-2026-12-21-cover by changing: `chosenOption` → a; `concepts[0].artworkReference` → studio/editor-assets/evening-2026-12-21/cover-bm-20261207-172447-shots-22-evenin; `concepts[0].beats` → Reimagines the isolated bus in the field as an aircraft fuselage; `concepts[0].coverTest.artMedium` → photo
 - **Cleared before** on premarket-2026-12-23-cover by changing: `facts[0].cite` → notes.md F14; `facts[0].text` → 0.38%; `facts[1].cite` → notes.md F14; `facts[1].text` → 97.35
 
-## Figures cited — failed in 3 of the last 10 posts
-- **Last seen:** premarket-2026-12-23 — no source: 0.38%, 25,465.20  → data-cite on the element, or a facts[] entry {text, cite} (two sources, as in notes.md)
-- **Cleared before** on midday-2026-12-19-cover by changing: `dek` → Index-fund weight is not a view on price. Nuvama sees $320 million of buying.; `facts[0].cite` → NSE market data 2026; story notes.md; `facts[0].text` → 33%; `facts[1].cite` → Nuvama estimate; story notes.md
-- **Cleared before** on premarket-2026-12-23-cover by changing: `facts[0].cite` → notes.md F14; `facts[0].text` → 0.38%; `facts[1].cite` → notes.md F14; `facts[1].text` → 97.35
+## Words per slide — failed in 3 of the last 10 posts
+- **Needs:** ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
+- **Last seen:** premarket-2026-12-22 — 3:line 13w · words/limit per slide 1:18/38 2:16/38 3:22/50 4:8/38 5:18/50 6:24/50 7:6/38 8:18/38
+- **Cleared before** on premarket-2026-12-22 by changing: `slides[2].line` → Follow The Rupee Magazine for more on gold prices.
+- **Cleared before** on premarket-2026-12-22 by changing: `caption` → Gold gets cheaper abroad, but what happens to the Indian companies lending money; `picks[0].why` → Weak global gold prices could affect Indian gold holdings and lenders.; `picks[1].why` → Foreign exchange reserves matter for the rupee and domestic gold prices.; `picks[2].why` → Capri Global's gold-loan exposure makes gold prices relevant to its shareholders
 
-## Voice not copied — failed in 3 of the last 10 posts
-- **Needs:** no run of 4 words (≥ 2 content words) or any 6 words lifted from the voice pages (studio/voice/README.md)
-- **Last seen:** premarket-2026-12-23 — “on the national stock” (page 20261209-173831-z)
-- **Cleared before** on evening-2026-12-18 by changing: `slides[0].dek` → Five members backed a 50 bps repo hike to 6%. One asked for 25 bps, one kept a n; `slides[0].kind` → cover; `slides[0].title` → Governor Malhotra wanted a sharper hike; one member said stop; `slides[1].chartArea` → 0.58
-- **Cleared before** on premarket-2026-12-23 by changing: `slides[2].copy[0]` → AMD (the US chipmaker) fell as part of Tuesday's wider semiconductor selloff.; `slides[3].copy[0]` → Nifty 50 is the index of India's top 50 companies by market value. Many funds th; `slides[4].copy[0]` → A buyback (the company buying back its own shares) was approved by the board on 
-
-## Follow slide — failed in 3 of the last 10 posts
-- **Needs:** the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), "Follow The Rupee Magazine", no figures, ≤ 24 words (studio/follow/README.md)
-- **Last seen:** midday-2026-12-21 — figures on the follow slide (it is solo: the numbers stay in the story slides)
-- **Cleared before** on evening-2026-12-19 by changing: `acronyms[0]` → JNPA; `acronyms[1]` → TEU; `acronyms[2]` → DMIC; `acronyms[3]` → IITGNL
-- **Cleared before** on midday-2026-12-21 by changing: `slides[7].line` → Follow The Rupee Magazine — dates first, rumours never.
-
-## Poster cover — failed in 3 of the last 10 posts
-- **Needs:** python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
-- **Last seen:** midday-2026-12-21 — credit not in the caption: art; type
-- **Cleared before** on premarket-2026-12-18 by changing: `slides[0].title` → Chips surged. India's up.
-- **Cleared before** on postmarket-2026-12-18 by changing: `(no spec change: assets, page or engine)`
+## Writing — failed in 3 of the last 10 posts
+- **Needs:** every headline holds a name or a number (no mood metaphors), a figure lives on one slide, 'this/that' points at a named thing, a term is explained by what it did here, never as an '<X> is the …' sentence (editor 2026-12-16, studio/COPY-LESSONS.md, E-105)
+- **Last seen:** premarket-2026-12-23 — named, one home, no gloss · slide 7: the headline names nothing a reader can check — say who did what, with the name or the number (‘Rising crude can lift company costs’)
+- **Cleared before** on premarket-2026-12-22 by changing: `slides[3].copy[0]` → Gold loans account for approximately 46–48% of Capri's total loan book.
+- **Cleared before** on premarket-2026-12-23 by changing: `slides[2].copy[0]` → AMD (the US chipmaker) fell as part of Tuesday's wider semiconductor selloff.; `slides[2].heading` → Advanced Micro Devices falls 8% vs previous close; `slides[2].lockedCopy.heading` → Advanced Micro Devices falls 8% vs previous close; `slides[4].dek` → The board approved purchases worth ₹3,400 crore; shareholders must hold the shar
 
 ## Body ≤ 25 words — failed in 3 of the last 10 posts
 - **Needs:** under the heading, ≤ 25 words a slide — read at arm's length on a phone (SHAPES §6)
@@ -181,6 +146,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on midday-2026-12-19 by changing: `slides[0].chromeColors.swipe` → #111214; `slides[2].bullets[2]` → **Since listing:** the stock is down, and an index fund must still buy it.; `slides[5].copy[1]` → The 35% is the fall from the 52-week high of ₹537 to Friday's close.
 - **Cleared before** on evening-2026-12-19 by changing: `slides[0].chromeColors.brand` → #000000; `slides[0].chromeColors.swipe` → #000000; `slides[0].chromeColors.swipeBg` → #F3EEE2; `slides[0].chromeColors.wm` → #000000
 
+## Reader clarity — failed in 3 of the last 10 posts
+- **Needs:** state the event, keep each figure in one place and label the comparison base
+- **Last seen:** premarket-2026-12-22 — slide 2: GIFT Nifty: supply a cited marketMoves row
+- **Cleared before** on midday-2026-12-19 by changing: `artShelf.bookmark` → 20261128-191440-shots-34; `artShelf.why` → editor's note on it: a CEO caricature for a news item; Vedanta has a public-faci; `slides[1].palette.accent` → #A3140E; `slides[1].palette.ground` → #CDD3D8
+- **Cleared before** on premarket-2026-12-22 by changing: `caption` → What connects cheaper gold, a lending company and your morning market watch? Ind; `picks[0].key` → F11; `picks[0].why` → Foreign currency reserves matter for the rupee and companies buying goods from a; `picks[1].key` → F12
+
 ## Plain English — failed in 3 of the last 10 posts
 - **Needs:** explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 - **Last seen:** premarket-2026-12-22 — slide 2: % of what? 'Gift Nifty was at 25,494.00, +0.02% vs p'
@@ -198,3 +169,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** premarket-2026-12-22 — end
 - **Cleared before** on evening-2026-12-19 by changing: `slides[1].chromeColors.swipeBg` → #DDE7E9; `slides[1].chromeColors.wmBg` → #DDE7E9; `slides[1].palette.ground` → #DDE7E9; `slides[2].chromeColors.swipeBg` → #DDE7E9
 - **Cleared before** on premarket-2026-12-22 by changing: `caption` → Gold gets cheaper abroad, but what happens to the Indian companies lending money; `picks[0].why` → Weak global gold prices could affect Indian gold holdings and lenders.; `picks[1].why` → Foreign exchange reserves matter for the rupee and domestic gold prices.; `picks[2].why` → Capri Global's gold-loan exposure makes gold prices relevant to its shareholders
+
+## Same artist — failed in 3 of the last 10 posts
+- **Needs:** a cover on the editor's artwork makes the post ONE artist's series: every slide 2…n−1 `medium: editor-art` in that art's material, light and finish (data made from the material, never a flat chart/riso/CG slide beside it); judged by eye in the review against the art (COVER-PLAYBOOK §7g, editor 2026-12-01)
+- **Last seen:** evening-2026-12-21 — slide(s) 2:chart, 5:collage, 6:document leave the cover art's medium (photo)
+- **Cleared before** on midday-2026-12-21 by changing: `caption` → 3.7 crore shares become eligible for sale today — and no, that is not a sell ord; `slides[0].medium` → editor-art; `slides[2].chromeColors.brand` → #F2A93B; `slides[2].chromeColors.swipe` → #EEF1DE
+- **Cleared before** on evening-2026-12-21 by changing: `artShelf.bookmark` → 20261207-172447-shots-22; `artShelf.why` → The saved lone-object storm-field photograph anchors the selected reimagined air; `slides[0].chromeColors.brand` → #FF8A4C; `slides[0].chromeColors.swipe` → #F4F2EE

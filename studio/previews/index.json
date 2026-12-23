@@ -678,6 +678,120 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-21-v2",
+   "kind": "carousel",
+   "title": "How much stock can 142 companies' owners unlock?",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-21-v2/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-21-v2/01.jpg",
+     "full": "studio/carousels/midday-2026-12-21-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-21-v2/02.jpg",
+     "full": "studio/carousels/midday-2026-12-21-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-21-v2/03.jpg",
+     "full": "studio/carousels/midday-2026-12-21-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-21-v2/04.jpg",
+     "full": "studio/carousels/midday-2026-12-21-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-21-v2/05.jpg",
+     "full": "studio/carousels/midday-2026-12-21-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-21-v2/06.jpg",
+     "full": "studio/carousels/midday-2026-12-21-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-21-v2/07.jpg",
+     "full": "studio/carousels/midday-2026-12-21-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-21-v2/08.jpg",
+     "full": "studio/carousels/midday-2026-12-21-v2/out/08.png"
+    }
+   ],
+   "caption": "The IPO unlock calendar has a huge price tag, and early shareholders decide how much actually reaches the market.",
+   "rendered": "2026-12-23T22:51:16Z",
+   "created": "2026-12-23T18:07:25Z",
+   "postDate": "2026-12-21",
+   "coverOptions": {
+    "poster": "midday-2026-12-21-v2-cover",
+    "chosen": "c",
+    "why": "The canal lock explains the news without a caption: supply is held back, owners are waiting, and release comes step by step. It also gives the type a clean aqua field and the loop one large, simple movement. The cloud shows the overhang well but not the stages.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The cloud that has not rained yet",
+      "idea": "One huge cloud hangs over a bright, quiet meadow. The shares are up there and everyone can see them, but how much will fall is still open. It is a picture of supply overhang, not of a crash.",
+      "beats": "The eye lands on the white cloud, climbs to the question in the open sky, then drops to the meadow, where the dek says the wait ends in stages.",
+      "src": "studio/posters/midday-2026-12-21-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The lock opens in stages",
+      "idea": "A lock-in drawn as a real canal lock. High turquoise water stands behind a big tangerine gate, with the early owners waiting in a boat on top. The first thin sheet of water is already coming over, and lower steps wait below.",
+      "beats": "The question comes first, on clear aqua. Then the big gate and the weight of water behind it, then the small owners in their boat, then the first water coming down.",
+      "src": "studio/posters/midday-2026-12-21-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: cover motion",
+    "Pending review: visual freshness",
+    "slide 7 · repeat: An unlock allows selling but does not force it told on slides [5, 7]: Slide 7's 'Sales depend on holders deciding to sell' makes the same point as slide 5, adding only buyer demand.",
+    "slide 7 · desk: Change the dek to 'For stockholders, 70% of equity becomes saleable. On 17 Dec, shares were 7% below IPO price.'",
+    "slide 8 · repeat: Follow The Rupee Magazine for unlock dates told on slides [3, 8]: The same follow request appears in the middle of the story and again at the end."
+   ],
+   "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 2.0,
+      "weekly_pct": 1.0,
+      "minutes": 2.9
+     }
+    },
+    "tokens": {
+     "input": 14,
+     "output": 22817,
+     "cache_read": 33493,
+     "cache_write": 70474,
+     "total": 126798
+    },
+    "minutes": 2.9,
+    "failovers": 0,
+    "finished": "2026-12-23T22:52:02+00:00",
+    "kind": "midday"
+   }
+  },
+  {
    "slug": "premarket-2026-12-23",
    "kind": "carousel",
    "title": "Nifty fell on Tuesday",
@@ -1013,49 +1127,6 @@
     "fresh reader: slide 8: ‘Follow the deal beyond the headlines’ — The slide is a promotional follow card. It adds no information and nothing explains what '",
     "fresh reader: reader score 3 < 4"
    ]
-  },
-  {
-   "slug": "midday-2026-12-21-cover",
-   "kind": "poster",
-   "title": "NSE and Hero Motors shares unlock today",
-   "theme": "poster",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/posters/midday-2026-12-21-cover.jpg",
-     "full": "studio/posters/midday-2026-12-21-cover/poster.jpg"
-    }
-   ],
-   "caption": "NSE and Hero Motors shares become eligible to sell today; 1.9 crore NSE and 1.8 crore Hero Motors shares leave their lock-in.",
-   "rendered": "2026-12-21T07:37:24Z",
-   "created": "2026-12-21",
-   "cost": {
-    "session_pct": 11.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 11.0,
-      "weekly_pct": 0.0,
-      "minutes": 4.5
-     }
-    },
-    "tokens": {
-     "input": 56,
-     "output": 25376,
-     "cache_read": 2465322,
-     "cache_write": 151578,
-     "total": 2642332
-    },
-    "minutes": 4.5,
-    "failovers": 0,
-    "finished": "2026-12-21T07:24:24+00:00",
-    "kind": "midday"
-   }
   },
   {
    "slug": "premarket-2026-12-21-cover",

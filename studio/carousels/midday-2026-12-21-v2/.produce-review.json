@@ -1,0 +1,26 @@
+{
+  "step": "review",
+  "status": "failed",
+  "problems": [
+    "  slide 7 · repeat: An unlock allows selling but does not force it told on slides [5, 7]: Slide 7's 'Sales depend on holders deciding to sell' makes the same point as slide 5, adding only buyer demand.",
+    "  slide 7 · desk: Change the dek to 'For stockholders, 70% of equity becomes saleable. On 17 Dec, shares were 7% below IPO price.'",
+    "  slide 8 · repeat: Follow The Rupee Magazine for unlock dates told on slides [3, 8]: The same follow request appears in the middle of the story and again at the end."
+  ],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 53.3,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/audit.txt": "299f0671148f97fa75577f3726deff7508bea0a686531f43acdebc01516f3721"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/desk.md": "531664714fffc7dc4a427f4b75299ec7ca87f7dc574d2ddbbb2272000ae4e3d4",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/cold-read.json": "c1339cdfa80295a5a282d74d427869883800fe14229ca6a823c4553c13a9ab74"
+  },
+  "at": "2026-12-23T22:52:09+00:00",
+  "req": "build-20261224-035822-midday-2026-12-21-v2",
+  "attempt": "51454354859.1"
+}

@@ -91,20 +91,18 @@
  "plan-53fea1c4260a470acf95": {
   "step": "plan",
   "provider": "sol",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-23T21:41:34+00:00",
   "req": "build-20261224-030637-midday-2026-12-21-v2",
-  "attempt": "51443964435.1",
-  "reply": "{\n  \"picks\": [\n    {\n      \"key\": \"F01\",\n      \"why\": \"Shows the scale and duration of potential selling across recent IPOs.\"\n    },\n    {\n      \"key\": \"F02\",\n      \"why\": \"Identifies the exchange unlock dominating the expiry calendar.\"\n    },\n    {\n      \"key\": \"F03\",\n      \"why\": \"Explains how the estimated value changes with share prices.\"\n    },\n    {\n      \"key\": \"F14\",\n      \"why\": \"Shows how substantial IPO gains could influence existing shareholders' selling decisions.\"\n    },\n    {\n      \"key\": \"F06\",\n      \"why\": \"Identifies a major upcoming expiry that could test buying demand.\"\n    }\n  ],\n  \"structure\": {\n    \"HOOK\": \"How much stock could early investors unlock?\",\n    \"LOCK-IN\": {\n      \"type\": \"magic-box\",\n      \"text\": \"The calendar measures shares eligible for sale.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [3],\n      \"insight\": \"A single company accounts for a substantial portion of the potential share supply.\"\n    },\n    \"REHOOK 1\": \"The exchange's unlock value depends on a particular share price.\",\n    \"BODY 2\": {\n      \"slides\": [4, 5, 6],\n      \"insight\": \"Unlock valuations measure potential supply, while ownership and IPO gains influence actual selling.\"\n    },\n    \"CLOSING\": \"The volume actually offered matters because buying demand must absorb it.\",\n    \"CTA\": \"Follow The Rupee Magazine for upcoming IPO expiry dates.\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F01\",\n      \"who\": \"early investors\",\n      \"heading\": \"How much stock could early investors unlock?\",\n      \"dek\": \"If you own IPO stocks, upcoming expiries could change how many shares enter the market.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"Previously locked shares can become eligible for sale.\"\n      ],\n      \"picture\": {\n        \"subject\": \"Indian shares trading on a stock exchange terminal\",\n        \"kind\": \"market\",\n        \"why\": \"Connects the upcoming expiries to the shares readers already track.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F01\",\n      \"who\": \"early shareholders\",\n      \"heading\": \"Early shareholders could unlock $103 billion in shares\",\n      \"dek\": \"For early shareholders, eligibility opens across 142 companies from 21 December 2026 to 31 March 2027. The calendar measures shares eligible for sale.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"One stock exchange accounts for a huge part of the calendar.\"\n      ],\n      \"picture\": {\n        \"subject\": \"A calendar of Indian IPO lock-in expiry dates\",\n        \"kind\": \"document\",\n        \"why\": \"Makes the time period behind the combined valuation tangible.\"\n      },\n      \"kind\": \"number\",\n      \"openLine\": \"One stock exchange accounts for a huge part of the calendar.\",\n      \"pays\": \"Reveals the value and breadth of shares becoming eligible for sale.\"\n    },\n    {\n      \"n\": 3,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F02\",\n      \"who\": \"exchange shareholders\",\n      \"heading\": \"National Stock Exchange of India unlock covers about 90% of equity\",\n      \"dek\": \"For exchange shareholders, restrictions on selling covered shares expire on 24 March 2027.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"The exchange's unlock value depends on a particular share price.\"\n      ],\n      \"picture\": {\n        \"subject\": \"National Stock Exchange of India headquarters\",\n        \"kind\": \"place\",\n        \"why\": \"Identifies the company responsible for the largest scheduled unlock.\"\n      },\n      \"kind\": \"photo\",\n      \"openLine\": \"The exchange's unlock value depends on a particular share price.\",\n      \"pays\": \"Identifies the dominant company and the scale of its unlock.\"\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F03\",\n      \"who\": \"buyers\",\n      \"heading\": \"National Stock Exchange of India unlock value depends on price\",\n      \"dek\": \"For buyers, selling pressure can rise when more shares are offered than demanded. Worked example — 222.04 crore shares × ₹2,629 (17 December 2026) ≈ ₹5.84 lakh crore.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"The amount actually offered depends on who owns the shares.\"\n      ],\n      \"picture\": {\n        \"subject\": \"National Stock Exchange of India share price record dated 17 December 2026\",\n        \"kind\": \"document\",\n        \"why\": \"Shows the dated share price underlying the valuation calculation.\"\n      },\n      \"kind\": \"data-art\",\n      \"openLine\": \"The amount actually offered depends on who owns the shares.\",\n      \"pays\": \"Demonstrates how a dated share price determines the estimated unlock value.\"\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F01\",\n      \"who\": \"promoters\",\n      \"heading\": \"Promoters can keep shares after their lock-in expires\",\n      \"dek\": \"A sizeable portion belongs to promoters and their groups, alongside private equity and anchor investors. Existing share sales send proceeds to shareholders, bypassing company funding.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"The incentive to sell can depend on gains since the IPO.\"\n      ],\n      \"picture\": {\n        \"subject\": \"An Indian company's shareholding pattern showing promoters and institutional investors\",\n        \"kind\": \"document\",\n        \"why\": \"Makes ownership visible as a factor determining potential sales.\"\n      },\n      \"kind\": \"document\",\n      \"openLine\": \"The incentive to sell can depend on gains since the IPO.\",\n      \"pays\": \"Explains why eligible shareholders may continue holding their shares.\"\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F14\",\n      \"who\": \"retail investors\",\n      \"heading\": \"Aditya Infotech shares gained 552% over their IPO price\",\n      \"dek\": \"For retail investors, large gains matter because early shareholders may choose to cash out.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"Shares equal to 20% of company equity unlock on 4 February 2027.\"\n      ],\n      \"picture\": {\n        \"subject\": \"CP Plus security cameras made by Aditya Infotech\",\n        \"kind\": \"product\",\n        \"why\": \"Connects the substantial stock gain and upcoming expiry to a recognisable business.\"\n      },\n      \"kind\": \"chart\",\n      \"pays\": \"Shows a company where considerable IPO gains could influence selling decisions.\"\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F06\",\n      \"who\": \"buyers\",\n      \"heading\": \"SBI Funds Management shares unlock on 18 January 2027\",\n      \"dek\": \"For buyers, shares equal to 70% of the company's equity become eligible for sale.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"The volume actually offered matters because buying demand must absorb it.\"\n      ],\n      \"picture\": {\n        \"subject\": \"SBI Funds Management office building\",\n        \"kind\": \"place\",\n        \"why\": \"Anchors the closing outlook to a specific company with an upcoming expiry.\"\n      },\n      \"kind\": \"sentence\",\n      \"pays\": \"Applies the ownership and supply mechanism to another major scheduled unlock.\"\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F01\",\n      \"who\": \"IPO investors\",\n      \"heading\": \"IPO investors have more lock-in expiries ahead\",\n      \"dek\": \"See which shareholders become eligible to sell next.\",\n      \"picture\": {\n        \"subject\": \"Indian stock market trading screens beside a calendar\",\n        \"kind\": \"market\",\n        \"why\": \"Connects future market coverage with the ongoing expiry calendar.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine for more on IPO unlocks.\",\n    \"last\": \"Follow The Rupee Magazine for upcoming IPO expiry dates.\"\n  },\n  \"caption\": \"A big batch of shares is about to unlock, and who owns them could shape what happens next.\",\n  \"deep\": {\n    \"lens\": \"macro\",\n    \"shape\": \"case-file\",\n    \"shapeWhy\": \"The cover introduces a supply puzzle, with valuation, ownership and IPO gains revealing what the expiry calendar really measures.\",\n    \"companies\": [\n      \"National Stock Exchange of India Limited\",\n      \"Aditya Infotech Limited\",\n      \"SBI Funds Management Limited\"\n    ],\n    \"effect\": {\n      \"slide\": 5,\n      \"text\": \"Existing share sales send proceeds to shareholders, bypassing company funding.\"\n    },\n    \"insight\": {\n      \"line\": \"The calendar measures shares eligible for sale.\",\n      \"slide\": 2\n    },\n    \"dinnerNumber\": {\n      \"text\": \"$103 billion\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"Worked example — 222.04 crore shares × ₹2,629 (17 December 2026) ≈ ₹5.84 lakh crore.\",\n      \"slide\": 4\n    },\n    \"screenshot\": {\n      \"slide\": 4,\n      \"why\": \"The calculation independently explains the unlock valuation, its reference price, its date and the mechanism behind potential selling pressure.\"\n    }\n  }\n}"
+  "attempt": "51443964435.1"
  },
  "plan-611ea355ceb2cbeb9a2e": {
   "step": "plan",
   "provider": "sol",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-23T21:43:22+00:00",
   "req": "build-20261224-030637-midday-2026-12-21-v2",
-  "attempt": "51443964435.1",
-  "reply": "{\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F01\",\n      \"who\": \"early investors\",\n      \"heading\": \"142 companies face selling restrictions ending for early investors\",\n      \"dek\": \"If you own IPO stocks, more shares could soon become eligible for sale.\",\n      \"block\": \"para\",\n      \"copy\": [\"How much stock could early investors unlock?\"],\n      \"picture\": {\n        \"subject\": \"Indian shares trading on a stock exchange terminal\",\n        \"kind\": \"market\",\n        \"why\": \"Connects the upcoming expiries to the shares readers already track.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F01\",\n      \"who\": \"early shareholders\",\n      \"heading\": \"Early shareholders could unlock $103 billion in stock\",\n      \"dek\": \"Selling restrictions start expiring on 21 December 2026. The calendar measures shares eligible for sale.\",\n      \"block\": \"para\",\n      \"copy\": [\"One stock exchange accounts for a huge part of the calendar.\"],\n      \"picture\": {\n        \"subject\": \"A calendar of Indian IPO lock-in expiry dates\",\n        \"kind\": \"document\",\n        \"why\": \"Makes the time period behind the combined valuation tangible.\"\n      },\n      \"kind\": \"number\",\n      \"openLine\": \"One stock exchange accounts for a huge part of the calendar.\",\n      \"pays\": \"Reveals the value and breadth of shares becoming eligible for sale.\"\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F03\",\n      \"who\": \"buyers\",\n      \"heading\": \"National Stock Exchange of India unlock value depends on price\",\n      \"dek\": \"For buyers, excess share supply can push prices down. Worked example — 222.04 crore shares × ₹2,629 (17 December 2026) ≈ ₹5.84 lakh crore.\",\n      \"block\": \"para\",\n      \"copy\": [\"The amount actually offered depends on who owns the shares.\"],\n      \"picture\": {\n        \"subject\": \"National Stock Exchange of India share price record dated 17 December 2026\",\n        \"kind\": \"document\",\n        \"why\": \"Shows the dated share price underlying the valuation calculation.\"\n      },\n      \"kind\": \"data-art\",\n      \"openLine\": \"The amount actually offered depends on who owns the shares.\",\n      \"pays\": \"Demonstrates how a dated share price determines the estimated unlock value.\"\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F01\",\n      \"who\": \"promoters\",\n      \"heading\": \"IPO expiries through 31 March 2027 let promoters retain or sell\",\n      \"dek\": \"A sizeable portion belongs to promoters and their groups, alongside private equity and anchor investors. Existing share sales send proceeds to shareholders, bypassing company funding.\",\n      \"block\": \"para\",\n      \"copy\": [\"The incentive to sell can depend on gains since the IPO.\"],\n      \"picture\": {\n        \"subject\": \"An Indian company's shareholding pattern showing promoters and institutional investors\",\n        \"kind\": \"document\",\n        \"why\": \"Makes ownership visible as a factor determining potential sales.\"\n      },\n      \"kind\": \"document\",\n      \"openLine\": \"The incentive to sell can depend on gains since the IPO.\",\n      \"pays\": \"Explains why eligible shareholders may continue holding their shares.\"\n    }\n  ]\n}"
+  "attempt": "51443964435.1"
  },
  "slides-d4c56fd8ef98b4f73ef3": {
   "step": "slides",
@@ -149,10 +147,11 @@
  "plan-607c859c996d9f4ee675": {
   "step": "plan",
   "provider": "sol",
-  "status": "rejected",
-  "at": "2026-12-23T22:21:22+00:00",
-  "req": "build-20261224-033546-midday-2026-12-21-v2",
-  "attempt": "51451018744.1"
+  "status": "answered",
+  "at": "2026-12-23T22:37:14+00:00",
+  "req": "build-20261224-035822-midday-2026-12-21-v2",
+  "attempt": "51454354859.1",
+  "reply": "{\n  \"picks\": [\n    {\n      \"key\": \"F01\",\n      \"why\": \"Sets the scale and timing of potential selling pressure across recently listed stocks.\"\n    },\n    {\n      \"key\": \"F02\",\n      \"why\": \"Shows the largest upcoming unlock and how unlocked shares are valued.\"\n    },\n    {\n      \"key\": \"F03\",\n      \"why\": \"Marks today's first opportunity to observe selling behaviour in NSE shares.\"\n    },\n    {\n      \"key\": \"F05\",\n      \"why\": \"Explains why actual selling could be substantially smaller than headline unlock values.\"\n    },\n    {\n      \"key\": \"F07\",\n      \"why\": \"Shows how large IPO gains create opportunities for early investors to book profits.\"\n    },\n    {\n      \"key\": \"F04\",\n      \"why\": \"Shows why unlocks matter even when shares trade below their IPO price.\"\n    }\n  ],\n  \"structure\": {\n    \"HOOK\": \"How much stock can 142 companies' owners unlock?\",\n    \"LOCK-IN\": {\n      \"type\": \"double-down\",\n      \"text\": \"Between 21 Dec 2026 and 31 Mar 2027, early investors get an exit window.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [3],\n      \"insight\": \"An expiry creates the option to sell existing shares.\"\n    },\n    \"REHOOK 1\": \"The larger expiry has a price tag.\",\n    \"BODY 2\": {\n      \"slides\": [4, 5, 6],\n      \"insight\": \"Unlock values depend on reference prices, while actual selling depends on ownership and investor incentives.\"\n    },\n    \"CLOSING\": \"Actual sales and buyer demand will reveal how much selling pressure reaches the market.\",\n    \"CTA\": \"Follow The Rupee Magazine for NSE unlock dates\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F01\",\n      \"who\": \"early owners\",\n      \"heading\": \"How much stock can 142 companies' owners unlock?\",\n      \"dek\": \"For early owners, the wait to sell ends in stages.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"The expiry calendar matters to buyers as well.\"\n      ],\n      \"picture\": {\n        \"subject\": \"An Indian stock market trading terminal displaying recently listed shares\",\n        \"kind\": \"market\",\n        \"why\": \"Introduces the market facing the upcoming shareholder lock-in expiries.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F01\",\n      \"who\": \"early investors\",\n      \"heading\": \"$103 billion in shares become eligible for sale\",\n      \"dek\": \"Between 21 Dec 2026 and 31 Mar 2027, early investors get an exit window.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"The calendar begins today with a smaller expiry.\"\n      ],\n      \"picture\": {\n        \"subject\": \"A calendar spanning December 2026 to March 2027 beside Indian stock market trading screens\",\n        \"kind\": \"literal\",\n        \"why\": \"Connects the enormous potential supply of shares to a specific expiry period.\"\n      },\n      \"kind\": \"number\",\n      \"openLine\": \"The calendar begins today with a smaller expiry.\",\n      \"pays\": \"Quantifies the shares becoming eligible for sale across the cover's companies.\"\n    },\n    {\n      \"n\": 3,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F03\",\n      \"who\": \"stockholders\",\n      \"heading\": \"National Stock Exchange of India unlock covers around 1.89 crore shares\",\n      \"dek\": \"Today, stockholders gain the choice to sell, creating potential selling pressure.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"The larger expiry has a price tag.\"\n      ],\n      \"picture\": {\n        \"subject\": \"A padlock opening on a share certificate beside a trading screen\",\n        \"kind\": \"metaphor\",\n        \"why\": \"Makes the lifting of shareholder selling restrictions immediately understandable.\"\n      },\n      \"kind\": \"photo\",\n      \"openLine\": \"The larger expiry has a price tag.\",\n      \"pays\": \"Identifies the share unlock scheduled for today.\"\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F02\",\n      \"who\": \"NSE investors\",\n      \"heading\": \"NSE lock-in lifts on 24 Mar 2027\",\n      \"dek\": \"For NSE investors, about 90% of outstanding shares become eligible for sale. At ₹2,629 per share on 17 Dec, their reference value is about ₹5.84 lakh crore.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"The value says little about how many shares owners will sell.\"\n      ],\n      \"picture\": {\n        \"subject\": \"National Stock Exchange of India headquarters alongside its dated share valuation\",\n        \"kind\": \"place\",\n        \"why\": \"Connects the reference price calculation to the company facing the largest unlock.\"\n      },\n      \"kind\": \"data-art\",\n      \"openLine\": \"The value says little about how many shares owners will sell.\",\n      \"pays\": \"Explains the larger NSE expiry and how its rupee value is estimated.\"\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F05\",\n      \"who\": \"retail investors\",\n      \"heading\": \"NSE and SBI Funds Management unlock about ₹6.6 lakh crore\",\n      \"dek\": \"For retail investors, actual sales could be smaller because promoters and groups hold sizable stakes.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"Existing share sales leave company earnings unchanged. Private equity funds and anchor investors may book gains.\"\n      ],\n      \"picture\": {\n        \"subject\": \"Company shareholder ownership records showing promoter and institutional holdings\",\n        \"kind\": \"document\",\n        \"why\": \"Highlights the importance of knowing who owns the shares becoming eligible for sale.\"\n      },\n      \"kind\": \"document\",\n      \"openLine\": \"Private equity funds and anchor investors may book gains.\",\n      \"pays\": \"Explains how shareholder ownership can limit actual selling.\"\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F07\",\n      \"who\": \"early investors\",\n      \"heading\": \"Aditya Infotech is up 552% from its IPO price\",\n      \"dek\": \"For early investors, restrictions lift on 4 Feb 2027, opening a chance to realise gains.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"Restrictions lift on 20% of outstanding equity.\"\n      ],\n      \"picture\": {\n        \"subject\": \"Aditya Infotech CP Plus security cameras beside a comparison of the stock's IPO and reference valuations\",\n        \"kind\": \"product\",\n        \"why\": \"Shows a real company where substantial gains coincide with an approaching unlock.\"\n      },\n      \"kind\": \"chart\",\n      \"pays\": \"Demonstrates the potential incentive for early shareholders to realise large gains.\"\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F04\",\n      \"who\": \"stockholders\",\n      \"heading\": \"SBI Funds Management faces lock-in expiry on 18 Jan 2027\",\n      \"dek\": \"For stockholders, restrictions lift on 70% of outstanding equity. Shares were below their IPO price on the reference date.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"Actual sales and buyer demand will reveal how much selling pressure reaches the market.\"\n      ],\n      \"picture\": {\n        \"subject\": \"SBI Funds Management office with its scheduled January shareholder lock-in expiry marked on a calendar\",\n        \"kind\": \"place\",\n        \"why\": \"Provides a contrasting valuation case and a dated event to watch.\"\n      },\n      \"kind\": \"sentence\",\n      \"pays\": \"Shows that potential selling pressure also matters for shares below their IPO price.\"\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F01\",\n      \"who\": \"IPO investors\",\n      \"heading\": \"Follow The Rupee Magazine for NSE unlock dates\",\n      \"dek\": \"We track how unlock dates change the market for IPO investors.\",\n      \"picture\": {\n        \"subject\": \"National Stock Exchange of India building in Mumbai\",\n        \"kind\": \"place\",\n        \"why\": \"Connects the follow invitation to the centre of the ongoing unlock calendar.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine for the IPO unlock calendar\",\n    \"last\": \"Follow The Rupee Magazine for NSE unlock dates\"\n  },\n  \"caption\": \"The IPO unlock calendar has a huge price tag, and early shareholders decide how much actually reaches the market.\",\n  \"deep\": {\n    \"lens\": \"macro\",\n    \"shape\": \"case-file\",\n    \"shapeWhy\": \"The puzzle of enormous unlock values unfolds through expiry dates, ownership records and actual shareholder gains.\",\n    \"companies\": [\n      \"National Stock Exchange of India Limited\",\n      \"SBI Funds Management Limited\",\n      \"Aditya Infotech Limited\"\n    ],\n    \"effect\": {\n      \"slide\": 5,\n      \"text\": \"Existing share sales leave company earnings unchanged.\"\n    },\n    \"insight\": {\n      \"line\": \"Today, stockholders gain the choice to sell, creating potential selling pressure.\",\n      \"slide\": 3\n    },\n    \"dinnerNumber\": {\n      \"text\": \"$103 billion\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"At ₹2,629 per share on 17 Dec, their reference value is about ₹5.84 lakh crore.\",\n      \"slide\": 4\n    },\n    \"screenshot\": {\n      \"slide\": 4,\n      \"why\": \"Contains the company name, expiry date, affected equity percentage, dated reference price and estimated unlock value.\"\n    }\n  }\n}"
  },
  "plan-e8bedd9da84e4db21c16": {
   "step": "plan",
@@ -161,5 +160,539 @@
   "at": "2026-12-23T22:23:04+00:00",
   "req": "build-20261224-033546-midday-2026-12-21-v2",
   "attempt": "51451018744.1"
+ },
+ "plan-91aa9f98497c523e146d": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-23T22:39:20+00:00",
+  "req": "build-20261224-035822-midday-2026-12-21-v2",
+  "attempt": "51454354859.1",
+  "reply": "{\n  \"slides\": [\n    {\n      \"n\": 4,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F02\",\n      \"who\": \"NSE investors\",\n      \"heading\": \"NSE selling restrictions lift on 24 Mar 2027\",\n      \"dek\": \"For NSE investors, about 90% of equity becomes eligible for sale. At ₹2,629 per share on 17 Dec, their reference value is about ₹5.84 lakh crore.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"The value says little about how many shares owners will sell.\"\n      ],\n      \"picture\": {\n        \"subject\": \"National Stock Exchange of India headquarters alongside its dated share valuation\",\n        \"kind\": \"place\",\n        \"why\": \"Connects the reference price calculation to the company facing the largest unlock.\"\n      },\n      \"kind\": \"data-art\",\n      \"openLine\": \"The value says little about how many shares owners will sell.\",\n      \"pays\": \"Explains the larger NSE expiry and how its rupee value is estimated.\"\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F04\",\n      \"who\": \"stockholders\",\n      \"heading\": \"SBI Funds Management selling restrictions lift on 18 Jan 2027\",\n      \"dek\": \"For stockholders, 70% of equity becomes saleable. Shares were below their IPO price.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"Actual sales and buyer demand will reveal how much selling pressure reaches the market.\"\n      ],\n      \"picture\": {\n        \"subject\": \"SBI Funds Management office with its scheduled January shareholder lock-in expiry marked on a calendar\",\n        \"kind\": \"place\",\n        \"why\": \"Provides a contrasting valuation case and a dated event to watch.\"\n      },\n      \"kind\": \"sentence\",\n      \"pays\": \"Shows that potential selling pressure also matters for shares below their IPO price.\"\n    }\n  ]\n}"
+ },
+ "slides-a9f1bd7febf1ddb69626": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-23T22:39:49+00:00",
+  "req": "build-20261224-035822-midday-2026-12-21-v2",
+  "attempt": "51454354859.1",
+  "reply": [
+   {
+    "2": {
+     "layout": "statement",
+     "kicker": "The calendar",
+     "heading": "$103 billion in shares become eligible for sale",
+     "dek": "Between 21 Dec 2026 and 31 Mar 2027, early investors get an exit window.",
+     "block": "para",
+     "copy": [
+      "Lock-ins (minimum holding periods set before listing) end for 142 recently listed companies, so founders and early backers can sell."
+     ],
+     "picture": {
+      "subject": "A hand turning a calendar page to a marked month, share certificates stacked on a desk",
+      "kind": "document",
+      "why": "The unlock is a calendar event; the marked page is the window and the certificates are what becomes sellable.",
+      "medium": "photographic collage with warm window light"
+     },
+     "art": "Warm midday window light across a plain desk; a hand turns a paper calendar page to a row of boxes, one box circled in pencil; beside it a neat stack of share certificates with a ledger; shallow depth of field; muted cream and navy tones; no reading matter, no numerals or lettering anywhere",
+     "motif": "India's trading day, midday",
+     "answers": {
+      "what": "Scheduled expiry of shareholder lock-ins worth $103 billion across 142 recently listed companies between 21 Dec 2026 and 31 Mar 2027",
+      "why": "Scheduled expiry of shareholder lock-ins opens an exit window for early investors",
+      "care": "Early investors can sell; the supply of shares arriving may shape prices in recent listings",
+      "compared_with": null,
+      "fact": "F01"
+     }
+    },
+    "3": {
+     "layout": "stack-top-left",
+     "kicker": "NSE's small unlock",
+     "heading": "National Stock Exchange of India unlock covers around 1.89 crore shares",
+     "dek": "Today, stockholders gain the choice to sell, creating potential selling pressure.",
+     "block": "para",
+     "copy": [
+      "The first slice is tiny: the 1.89 crore shares are less than 1% of NSE's outstanding equity, so the weight on the share price is likely limited."
+     ],
+     "picture": {
+      "subject": "The National Stock Exchange of India building in Mumbai, its facade and trading entrance",
+      "kind": "place",
+      "why": "The unlock belongs to this exchange, so a real view of it anchors the story.",
+      "medium": "daytime architectural photograph, slightly low angle"
+     },
+     "art": "Midday sun on the exchange building in Mumbai; low angle up the glass and stone facade, flagpole and entrance canopy in view; palm fronds edging the frame; a few pedestrians blurred in passing; clean blue sky; realistic colour, no signage legible, no letters or numbers anywhere",
+     "motif": "India's trading day, midday",
+     "answers": {
+      "what": "NSE's three-month pre-listing lock-in on around 1.89 crore shares expires on 21 Dec 2026",
+      "why": null,
+      "care": "NSE stockholders can now sell those shares, which may add some selling pressure",
+      "compared_with": "less than 1% of NSE's outstanding equity",
+      "fact": "F03"
+     }
+    },
+    "4": {
+     "layout": "annotated-object",
+     "kicker": "The big one ahead",
+     "heading": "NSE selling restrictions lift on 24 Mar 2027",
+     "dek": "For NSE investors, about 90% of equity becomes eligible for sale. At ₹2,629 per share on 17 Dec, their reference value is about ₹5.84 lakh crore.",
+     "block": "para",
+     "copy": [
+      "The shares free up on 24 Mar 2027. Q3 lock-ins can trade from that date: 222.04 crore shares, about 90% of equity."
+     ],
+     "picture": {
+      "subject": "A single printed share certificate held up, its paper and seal in close-up",
+      "kind": "document",
+      "why": "The slide is about one huge block of shares becoming sellable; the certificate is that share.",
+      "medium": "close-up still life, soft daylight"
+     },
+     "art": "A cream share certificate held between two hands against a plain wall; macro focus on the embossed seal and fine paper texture; soft daylight from the left; the rest of the room falls away in blur; no lettering, no numbers, no logo visible",
+     "motif": "India's trading day, midday",
+     "answers": {
+      "what": "NSE's six-month lock-in on 222.04 crore shares, about 90% of its outstanding equity, expires on 24 Mar 2027",
+      "why": null,
+      "care": "About 90% of NSE equity becomes eligible for sale, so NSE investors face a large potential supply of shares",
+      "compared_with": "₹2,629 per share on 17 Dec, giving a reference value of about ₹5.84 lakh crore",
+      "fact": "F02"
+     }
+    },
+    "5": {
+     "layout": "split-horizontal",
+     "kicker": "Size vs actual selling",
+     "heading": "NSE and SBI Funds Management unlock about ₹6.6 lakh crore",
+     "dek": "For retail investors, actual sales could be smaller because promoters and groups hold sizable stakes.",
+     "block": "para",
+     "copy": [
+      "These two six-month lock-ins end inside the same three-month calendar. A large slice sits with promoters and groups who may keep holding, so shares actually offered may be far fewer."
+     ],
+     "picture": {
+      "subject": "A research desk with printed reports, a calculator and a mug, seen from above",
+      "kind": "document",
+      "why": "The figure comes from a research note; the annotated desk shows the report it rests on.",
+      "medium": "overhead desk photograph"
+     },
+     "art": "Overhead view of a wooden desk: a stack of printed research pages with a yellow highlighter line, a calculator, a stainless steel mug of chai and a pair of spectacles; warm midday light from a window at the top edge; the pages are blurred so no text reads; no numerals or logos",
+     "motif": "India's trading day, midday",
+     "answers": {
+      "what": "The two largest unlocks, NSE and SBI Funds Management, account for about ₹6.6 lakh crore worth of shares at Nuvama's prices",
+      "why": "Both companies' six-month lock-ins expire within the three-month calendar",
+      "care": "Retail investors may see less selling than the headline number suggests, because promoters and groups hold sizable stakes",
+      "compared_with": "prices used in Nuvama's report",
+      "fact": "F05"
+     }
+    },
+    "6": {
+     "layout": "diagonal",
+     "kicker": "Aditya Infotech",
+     "heading": "Aditya Infotech is up 552% from its IPO price",
+     "dek": "For early investors, restrictions lift on 4 Feb 2027, opening a chance to realise gains.",
+     "block": "para",
+     "copy": [
+      "The lock-in covers 2.36 crore shares, 20% of equity, worth about ₹10,382 crore at ₹4,399 on 17 Dec. Track whether holders sell into a 552% gain over the IPO price."
+     ],
+     "picture": {
+      "subject": "Rows of white CCTV cameras and recorders on a shop shelf, the product the company sells",
+      "kind": "product",
+      "why": "Aditya Infotech sells CP Plus security products; the cameras show the business behind the gain.",
+      "medium": "retail shelf photograph"
+     },
+     "art": "Close view along a shelf of white dome and bullet CCTV cameras and stacked recorders in a showroom; diagonal repetition of the domes toward the back; bright cool store lighting with warm reflections on the plastic; price tags turned so no numerals show; no brand marks or lettering",
+     "motif": "India's trading day, midday",
+     "answers": {
+      "what": "Aditya Infotech (CP Plus) is up 552% over its IPO price, with its lock-in on 2.36 crore shares expiring on 4 Feb 2027",
+      "why": null,
+      "care": "Early investors can sell into a 552% gain from the IPO price, so watch for selling pressure on the share",
+      "compared_with": "its IPO price",
+      "fact": "F07"
+     }
+    },
+    "7": {
+     "layout": "centered-poster",
+     "kicker": "SBI Funds Management",
+     "heading": "SBI Funds Management selling restrictions lift on 18 Jan 2027",
+     "dek": "For stockholders, 70% of equity becomes saleable. Shares were below their IPO price.",
+     "block": "para",
+     "copy": [
+      "At ₹532 on 17 Dec, the shares sit 7% below their ₹574 IPO price. Yet ₹75,957 crore of shares become sellable."
+     ],
+     "picture": {
+      "subject": "A fund manager's desk with a mutual fund factsheet and a laptop showing a plain line chart",
+      "kind": "document",
+      "why": "SBI Funds Management runs mutual funds; the desk is the business whose shares unlock.",
+      "medium": "evening desk photograph"
+     },
+     "art": "A quiet office desk at dusk: a printed factsheet with a plain red line chart, a laptop edge glowing, a pen and reading glasses; warm lamp light low on the wall; the chart is unlabelled so no words or figures show; calm, centered composition with empty wall above; no brands, no letters",
+     "motif": "India's trading day, midday",
+     "answers": {
+      "what": "SBI Funds Management's six-month lock-in on 142.78 crore shares, 70% of its outstanding equity, expires on 18 Jan 2027",
+      "why": null,
+      "care": "Stockholders face 70% of equity becoming saleable, and the shares traded below the IPO price",
+      "compared_with": "7% below the Rs 574 IPO price as of 17 Dec 2026; ₹532 on 17 Dec",
+      "fact": "F04"
+     }
+    }
+   },
+   {
+    "input_tokens": 1782,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1280,
+    "output_tokens": 2305,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-d6c88480a1a2544ebf1b": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-23T22:39:59+00:00",
+  "req": "build-20261224-035822-midday-2026-12-21-v2",
+  "attempt": "51454354859.1",
+  "reply": [
+   {
+    "4": {
+     "layout": "split-vertical",
+     "kicker": "NSE share unlock",
+     "heading": "NSE selling restrictions lift on 24 Mar 2027",
+     "dek": "For NSE investors, about 90% of equity becomes eligible for sale. At ₹2,629 per share on 17 Dec, their reference value is about ₹5.84 lakh crore.",
+     "block": "para",
+     "copy": [
+      "A six-month lock-in expires on 222.04 crore shares that day."
+     ],
+     "picture": {
+      "subject": "A notice board on the exchange floor, one pin holding a single sheet",
+      "kind": "place",
+      "why": "The slide is about one dated event at the exchange; the notice board is where such dates are posted.",
+      "medium": "close-up still life, soft daylight"
+     },
+     "art": "A crowded exchange-floor notice board; one cream sheet pinned at eye level stands out, other papers curling at the edges; macro focus on the pin and paper grain; soft daylight from the left; no lettering, no numbers, no logos on any sheet",
+     "motif": "India's trading day, midday",
+     "answers": {
+      "what": "NSE's six-month lock-in on 222.04 crore shares expires on 24 Mar 2027.",
+      "why": null,
+      "care": "About 90% of NSE equity becomes eligible for sale; at ₹2,629 on 17 Dec those shares are worth about ₹5.84 lakh crore.",
+      "compared_with": "price of ₹2,629 on 17 Dec",
+      "fact": "F02"
+     }
+    },
+    "5": {
+     "layout": "split-horizontal",
+     "kicker": "Size vs selling",
+     "heading": "NSE and SBI Funds Management unlock about ₹6.6 lakh crore",
+     "dek": "For retail investors, actual sales could be smaller because promoters and groups hold sizable stakes.",
+     "block": "para",
+     "copy": [
+      "Neither lock-in is long-dated, so they then sell? Actual offered shares could be far fewer."
+     ],
+     "picture": {
+      "subject": "Two stacks of share transfer forms on a registrar's counter",
+      "kind": "document",
+      "why": "The slide is about how many shares are really put up for sale; the transfer forms are where that offer appears.",
+      "medium": "counter-level photograph"
+     },
+     "art": "A registrar's counter seen at a low angle: two neat stacks of printed forms, one tall and one short, beside a rubber stamp and ink pad; warm window light from the right; the top forms are out of focus so no words or figures read; no logos",
+     "motif": "India's trading day, midday",
+     "answers": {
+      "what": "The two largest unlocks, NSE and SBI Funds Management, are together worth about ₹6.6 lakh crore at the prices used in Nuvama's report.",
+      "why": "Both companies' six-month lock-ins expire within the three-month calendar.",
+      "care": "Actual shares offered for sale could be substantially lower, since a sizable portion is held by promoters and groups.",
+      "compared_with": "prices used in Nuvama's report",
+      "fact": "F05"
+     }
+    },
+    "6": {
+     "layout": "diagonal",
+     "kicker": "Aditya Infotech",
+     "heading": "Aditya Infotech is up 552% from its IPO price",
+     "dek": "For early investors, restrictions lift on 4 Feb 2027, opening a chance to realise gains.",
+     "block": "para",
+     "copy": [
+      "The lock-in covers 2.36 crore shares worth about ₹10,382 crore at ₹4,399 on 17 Dec."
+     ],
+     "picture": {
+      "subject": "Rows of white CCTV cameras and recorders on a shop shelf, the product the company sells",
+      "kind": "product",
+      "why": "Aditya Infotech sells CP Plus security products; the cameras show the business behind the gain.",
+      "medium": "retail shelf photograph"
+     },
+     "art": "Close view along a shelf of white dome and bullet CCTV cameras and stacked recorders in a showroom; diagonal repetition of the domes toward the back; bright cool store lighting with warm reflections on the plastic; price tags turned so no numerals show; no brand marks or lettering",
+     "motif": "India's trading day, midday",
+     "answers": {
+      "what": "Aditya Infotech's shares are up 552% over its IPO price.",
+      "why": null,
+      "care": "Its lock-in on 20% of equity expires on 4 Feb 2027, so early investors can sell into a gain.",
+      "compared_with": "its IPO price",
+      "fact": "F07"
+     }
+    },
+    "7": {
+     "layout": "centered-poster",
+     "kicker": "SBI Funds Management",
+     "heading": "For SBI Funds Management, shares unlock below their IPO price",
+     "dek": "For stockholders, 70% of equity becomes saleable. Shares were below their IPO price.",
+     "block": "para",
+     "copy": [
+      "The lock-in lifts 18 Jan 2027; 142.78 crore shares end 7% below the ₹574 IPO price."
+     ],
+     "picture": {
+      "subject": "A fund manager's desk with a mutual fund factsheet and a laptop showing a plain line chart",
+      "kind": "document",
+      "why": "SBI Funds Management runs mutual funds; the desk is the business whose shares unlock.",
+      "medium": "evening desk photograph"
+     },
+     "art": "A quiet office desk at dusk: a printed factsheet with a plain red line chart, a laptop edge glowing, a pen and reading glasses; warm lamp light low on the wall; the chart is unlabelled so no words or figures show; calm, centered composition with empty wall above; no brands, no letters",
+     "motif": "India's trading day, midday",
+     "answers": {
+      "what": "SBI Funds Management's six-month lock-in on 142.78 crore shares, 70% of equity, expires on 18 Jan 2027.",
+      "why": null,
+      "care": "The shares are worth about ₹75,957 crore and traded 7% below the ₹574 IPO price as of 17 Dec 2026.",
+      "compared_with": "the ₹574 IPO price as of 17 Dec 2026",
+      "fact": "F04"
+     }
+    }
+   },
+   {
+    "input_tokens": 2554,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1280,
+    "output_tokens": 1467,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-e75b57c4817bd7a8af2d": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-23T22:40:06+00:00",
+  "req": "build-20261224-035822-midday-2026-12-21-v2",
+  "attempt": "51454354859.1",
+  "reply": [
+   {},
+   {
+    "input_tokens": 847,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1280,
+    "output_tokens": 375,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "creative-761d96fe6c459713ca6d": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2026-12-23T22:40:18+00:00",
+  "req": "build-20261224-035822-midday-2026-12-21-v2",
+  "attempt": "51454354859.1",
+  "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"No index move leads this post. It is about a calendar of supply, so the mood is held pressure in clear daylight, not alarm.\",\"news\":\"Lock-ins on $103 billion of shares in 142 companies expire between 21 Dec 2026 and 31 Mar 2027. They open in stages.\",\"brand\":\"Taste sheet: one saturated object against a cool plain field (the pink 3D skull on blue) and the single white cloud over a sunlit meadow.\",\"sector\":\"Tangerine is the gate, meaning the lock-in itself. Turquoise is the held shares. Both are object paint, never body text.\",\"moment\":\"Midday: high, even daylight, a clear aqua field and short soft shadows.\",\"hook_word\":\"'unlock' in deep plum on aqua, about 6.6:1; the rest of the claim in deep blue ink, about 11:1.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0558\",\"p0459\"],\"how\":\"p0558: aqua 73D2DE is lifted to C4E8F1 for the cover field, amber FFBC42 is pushed to tangerine F59A23 for the gate, and plum 8F2D56 is deepened to 8A1F5C for text. p0459: lemon F9F6C4 is turned towards lime as EEF4C9 for two inner grounds. The raspberry, pink and bright blues are left out.\"},\"theme\":\"aqua-lock-tangerine-gate\",\"accent\":\"#F59A23\",\"accent_text\":\"#8A1F5C\",\"accent_hi\":\"#B23A7E\",\"counter\":\"#0E6457\",\"counter_text\":\"#0E6457\",\"counter_hi\":\"#0E6457\",\"gain\":\"#0E6457\",\"loss\":\"#A93A12\",\"ground\":[\"#FAFCFC\",\"#DDF2F6\",\"#EEF4C9\"],\"base\":\"#FAFCFC\",\"type\":\"#10283A\",\"type_soft\":\"#3F5666\",\"scrim\":\"rgba(250,252,252,0.92)\",\"hairline\":\"rgba(16,40,58,0.16)\",\"roles\":{\"aqua\":{\"hex\":\"#C4E8F1\",\"role\":\"Cover c field: the plain studio backdrop behind all type. Ink reads at about 11:1.\"},\"tangerine\":{\"hex\":\"#F59A23\",\"role\":\"OBJECT paint only: the lock gate, and thin bars or date markers inside. Never text.\"},\"turquoise\":{\"hex\":\"#2FA9B8\",\"role\":\"OBJECT paint only: the held water, and chart fills for shares still locked.\"},\"plum\":{\"hex\":\"#8A1F5C\",\"role\":\"The tension word, unlock dates and key figures as text.\"},\"lime\":{\"hex\":\"#EEF4C9\",\"role\":\"Ground for slides 4 and 6.\"},\"rust\":{\"hex\":\"#A93A12\",\"role\":\"Falls as text only: SBI Funds Management below its IPO price.\"},\"pine\":{\"hex\":\"#0E6457\",\"role\":\"Rises as text only: Aditya Infotech up 552% from its IPO price.\"}},\"chromeColors\":{\"swipe\":\"#10283A\",\"wordmark\":\"#10283A\",\"date\":\"#10283A\",\"note\":\"Ink chrome on every slide, with no box behind Swipe. The second word of the wordmark may take plum 8A1F5C.\"},\"explainer\":{\"ground\":[\"#FAFCFC\",\"#DDF2F6\"],\"type\":\"#10283A\",\"type_soft\":\"#3F5666\",\"accent_role\":\"8A1F5C for unlock dates and key figures; A93A12 for falls\",\"counter_role\":\"0E6457 for rises\",\"hairline\":\"rgba(16,40,58,0.16)\"},\"seedream\":\"real daylight landscape photograph, one large white cumulus cloud low over an open sunlit meadow, wide clean pale aqua-blue sky, soft natural contrast, fine film grain, no text, no letters, no logos\",\"seedream_c\":\"real studio photograph of a handcrafted scale model, tangerine-painted timber canal lock gate, clear turquoise water, plain seamless pale aqua backdrop, soft high midday light, crisp tactile detail, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#C4E8F1\",\"accent\":\"#F59A23\"},\"note\":\"Cover c: aqua field, tangerine gate, turquoise water, ink type, plum on 'unlock'. Cover a: the photograph's own sky and meadow, same inks.\"},\"2\":{\"palette\":{\"ground\":\"#FAFCFC\",\"accent\":\"#8A1F5C\"}},\"3\":{\"palette\":{\"ground\":\"#DDF2F6\",\"accent\":\"#F59A23\"}},\"4\":{\"palette\":{\"ground\":\"#EEF4C9\",\"accent\":\"#8A1F5C\"}},\"5\":{\"palette\":{\"ground\":\"#FAFCFC\",\"accent\":\"#F59A23\"}},\"6\":{\"palette\":{\"ground\":\"#EEF4C9\",\"accent\":\"#0E6457\"}},\"7\":{\"palette\":{\"ground\":\"#DDF2F6\",\"accent\":\"#A93A12\"}},\"8\":{\"palette\":{\"ground\":\"#FAFCFC\",\"accent\":\"#8A1F5C\"}}},\"rhythm\":\"1 aqua · 2 paper · 3 pale aqua · 4 lime · 5 paper · 6 lime · 7 pale aqua · 8 paper\",\"rejected\":\"Butter yellow and crimson (evening 11 Dec), pink, peach and cobalt (evening 16 Dec), navy with gold (midday 11 Dec), sage green (post-market 10 Dec) and deep teal (pre-market 9 Dec) all rest. The black ground of the Esc-key bookmark is refused as noir.\",\"approved\":[\"#10283A\",\"#3F5666\",\"#C4E8F1\",\"#DDF2F6\",\"#EEF4C9\",\"#FAFCFC\",\"#F59A23\",\"#2FA9B8\",\"#8A1F5C\",\"#A93A12\",\"#0E6457\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The cloud that has not rained yet\",\"idea\":\"One huge cloud hangs over a bright, quiet meadow. The shares are up there and everyone can see them, but how much will fall is still open. It is a picture of supply overhang, not of a crash.\",\"beats\":\"The eye lands on the white cloud, climbs to the question in the open sky, then drops to the meadow, where the dek says the wait ends in stages.\",\"alt\":\"A single large white cloud hanging low over a sunlit green meadow under a wide, clear sky.\",\"art\":{\"src\":\"studio/artwork/bm-20261130-173110-shots-03/01.jpg\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"21 December · Midday\",\"x\":60,\"y\":132,\"size\":28},\"claim\":{\"lines\":[\"How much stock\",\"can 142 companies'\",\"owners *unlock*?\"],\"x\":60,\"y\":198,\"w\":960,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"For early owners, the wait\",\"to sell ends in stages.\"],\"x\":60,\"y\":1130,\"w\":640,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"keep\",\"language\":{\"medium\":\"daylight landscape photograph\",\"kept\":\"The editor's whole picture: the single cloud, the empty sky and the sunlit meadow, with no redraw.\",\"fresh\":\"The cloud now stands for shares waiting to be sold, with the question set in the sky above it.\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":\"studio/artwork/bm-20261130-173110-shots-03/01.jpg\",\"why\":\"It shows overhang in one object, carries no lettering of its own and leaves open sky for the claim. Placement was judged from the small taste-sheet thumbnail, so check the claim against the cloud top and the dek against the grass.\",\"taste\":{\"from\":\"20261130-173110-shots-03\",\"took\":\"The picture itself is the base: one heavy white mass over a calm, bright field.\"}}},\"motion\":{\"action\":\"The large white cloud slowly swells in place and settles back while the meadow grass below it ripples in a steady, repeating breeze.\",\"still\":\"The label, claim and dek, the horizon, the open sky and the camera stay still.\"},\"echo\":{\"element\":\"the large white cloud\",\"s3\":\"Seen closer from one side, the cloud lets a single thin shower fall on one small patch of meadow.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"The lock opens in stages\",\"idea\":\"A lock-in drawn as a real canal lock. High turquoise water stands behind a big tangerine gate, with the early owners waiting in a boat on top. The first thin sheet of water is already coming over, and lower steps wait below.\",\"beats\":\"The question comes first, on clear aqua. Then the big gate and the weight of water behind it, then the small owners in their boat, then the first water coming down.\",\"alt\":\"A scale model of a stepped canal lock: a large orange gate holds back high turquoise water, a boat of small figures waits behind it, and a thin sheet of water pours over the gate.\",\"art\":{\"prompt\":\"Real studio photograph of a handcrafted scale model of a stepped canal lock, vertical 4:5 frame. One very large closed timber lock gate painted bright tangerine orange fills the lower half of the frame, seen from slightly below at a three-quarter angle. Behind the gate, clear turquoise water stands high, right up to the brim. On that high water a simple plain wooden boat waits, carrying five small model figures of Indian men and women in office clothes, looking ahead over the gate. One smooth, wide, thin sheet of water pours over the top edge of the gate into a lower, nearly empty basin with pale stone steps. The gate, boat and figures all stay below the middle of the frame. The entire upper half is a plain, empty, seamless pale aqua backdrop, evenly lit, with nothing in it. Soft high midday light, short shadows, crisp wood grain and glassy water, few colours: tangerine, turquoise, pale aqua, pale stone. No text, no letters, no numbers, no logos, no flags.\",\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"21 December · Midday\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"How much stock\",\"can 142 companies'\",\"owners *unlock*?\"],\"x\":60,\"y\":222,\"w\":960,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"For early owners, the wait\",\"to sell ends in stages.\"],\"x\":60,\"y\":546,\"w\":640,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"studio photograph of a handcrafted scale model\",\"kept\":\"The taste sheet's love of one bold, tactile object in a single saturated colour on a plain cool field.\",\"fresh\":\"A canal lock has not appeared in the recent posts, and it turns the term lock-in into something you can see.\"},\"artwork\":{\"offered\":[\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-25\",\"20261128-191440-shots-21\"],\"chose\":null,\"why\":\"No offered picture shows both holding back and releasing in stages. The Esc key says exit but sits on black, and the wheelbarrow carries percentages that are not this story's.\",\"taste\":{\"from\":\"20261128-191440-shots-25\",\"took\":\"One sculpted object in one strong colour, lit softly against a contrasting cool ground.\"}}},\"motion\":{\"action\":\"The wide sheet of turquoise water pours steadily over the top edge of the tangerine gate and down its face in a smooth, continuous, repeating flow.\",\"still\":\"The gate, the boat, the figures, the aqua backdrop, the camera and all text fields stay still.\"},\"echo\":{\"element\":\"the tangerine lock gate\",\"s3\":\"Close-up from the front: one small hatch low in the gate is open, releasing a single narrow jet.\"}}],\"chosen\":\"c\",\"why\":\"The canal lock explains the news without a caption: supply is held back, owners are waiting, and release comes step by step. It also gives the type a clean aqua field and the loop one large, simple movement. The cloud shows the overhang well but not the stages.\"},\"strategy\":\"## Idea\\nA lock-in is a lock, so the cover shows one. High water stands behind a big gate, the early owners wait in a boat on top, and the first water is coming over. The steps below say the rest comes in stages.\\n\\n## Why this picture tells the news\\n- The water is the $103 billion of shares in 142 companies whose lock-ins expire between 21 Dec 2026 and 31 Mar 2027.\\n- The gate is the selling restriction. An open gate allows a sale; it does not force one. Keep the scene calm: no flood, no wreck, no panic.\\n- The boat holds the people in the story, the early owners.\\n\\nNo leader face: the story covers lock-in expiries across 142 companies, not one leader's decision, and Reliance is only a passing mention.\\n\\n## Palette story\\n- Aqua field: clear midday light and open space for the question.\\n- Tangerine: the gate, as object paint only. Turquoise: the held shares, as object paint only.\\n- Plum: 'unlock', the unlock dates and key figures.\\n- Pine for rises, rust for falls, used only where a price has moved.\\n- The recent yellow, crimson, pink, navy, sage and deep teal all rest.\\n\\n## The series\\n- **Slide 2:** the row of lock steps from above, still full. $103 billion is the one big figure, with the two dates at either end.\\n- **Slide 3:** the gate returns in close-up with one small hatch open and a narrow jet. Around 1.89 crore shares is less than 1% of NSE's equity, so the release must look small.\\n- **Slide 4:** the main gate standing open on 24 Mar 2027. About 90% of equity becomes eligible; ₹5.84 lakh crore is a reference value at the 17 Dec price, not expected sales.\\n- **Slide 5:** two basins side by side, NSE much larger than SBI Funds Management, about ₹6.6 lakh crore together. Much of the water stays put, because eligible does not mean sold.\\n- **Slide 6:** the boat riding high for Aditya Infotech, 552% above its IPO price, in pine. Date: 4 Feb 2027.\\n- **Slide 7:** the water sitting below a mark on the wall for SBI Funds Management, 7% below its ₹574 IPO price as of 17 Dec, in rust. Date: 18 Jan 2027.\\n- **Slide 8:** calm water and a closed gate on paper white, with the follow line.\\n\\nWrite company names in full in claims and deks. Any lettering or figure is set by the engine, never painted into a picture.\"}"
+ },
+ "review-a26280e6dae649b9ba99": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-23T22:47:54+00:00",
+  "req": "build-20261224-035822-midday-2026-12-21-v2",
+  "attempt": "51454354859.1"
+ },
+ "repair-round-879b38fe2db74c72c540": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-23T22:48:47+00:00",
+  "req": "build-20261224-035822-midday-2026-12-21-v2",
+  "attempt": "51454354859.1",
+  "reply": [
+   {
+    "3": {
+     "set": {
+      "dek": "On 21 Dec 2026, stockholders can first sell.",
+      "copy": [
+       "National Stock Exchange of India's first unlock is small, under 1% of outstanding equity. A much larger one follows."
+      ]
+     },
+     "why": "Dated the unlock, named the exchange and said first of several unlocks."
+    },
+    "4": {
+     "set": {
+      "dek": "For NSE investors, about 90% of equity becomes saleable. At ₹2,629 per share on 17 Dec, the shares are worth about ₹5.84 lakh crore.",
+      "copy": [
+       "A six-month lock-in expires on 222.04 crore shares that day."
+      ]
+     },
+     "why": "Explained the value as the shares' worth at the 17 Dec price."
+    },
+    "5": {
+     "set": {
+      "heading": "NSE and SBI Funds Management unlocks make up the total",
+      "dek": "For retail investors, an unlock lets them sell but does not force them to. Actual sales could be far smaller.",
+      "copy": [
+       "The two largest unlocks, NSE and SBI Funds Management, together account for ₹6.6 lakh crore at the report's prices."
+      ]
+     },
+     "why": "Removed the unexplained total and promoters, and rewrote the broken question."
+    },
+    "6": {
+     "set": {
+      "heading": "Aditya Infotech, maker of CP Plus cameras, is up 552%",
+      "copy": [
+       "Aditya Infotech, which makes CP Plus cameras, is up 552% over its IPO price. Its lock-in on 2.36 crore shares ends 4 Feb 2027 and is worth about ₹10,382 crore at ₹4,399 on 17 Dec."
+      ]
+     },
+     "why": "Said why the company appears and what it does, keeping the 552% figure."
+    },
+    "7": {
+     "set": {
+      "dek": "For stockholders, 70% of equity becomes saleable. Shares were 7% below the Rs 574 IPO price on 17 Dec 2026.",
+      "copy": [
+       "Actual sales and buyer demand will reveal how much selling pressure reaches the market."
+      ]
+     },
+     "why": "Gave the date and size of the discount to the IPO price."
+    }
+   },
+   {
+    "input_tokens": 1996,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 439,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "repair-round-again-a3454d886ec714620f06": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-23T22:48:54+00:00",
+  "req": "build-20261224-035822-midday-2026-12-21-v2",
+  "attempt": "51454354859.1",
+  "reply": [
+   {
+    "5": {
+     "set": {
+      "heading": "NSE and SBI Funds Management unlock about ₹6.6 lakh crore",
+      "dek": "For retail investors, an unlock allows selling but does not force it.",
+      "copy": [
+       "Actual sales could be far smaller, as the slide notes."
+      ]
+     },
+     "why": "Restores the ₹6.6 lakh crore figure, keeps the desk's wording, and drops the broken line and unsupported promoters claim within the word limits."
+    },
+    "6": {
+     "set": {
+      "heading": "Aditya Infotech, the CP Plus maker, is up 552%",
+      "copy": [
+       "Its lock-in on 2.36 crore shares, 20% of equity, ends 4 Feb 2027.",
+       "The shares are worth about ₹10,382 crore at ₹4,399 on 17 Dec."
+      ]
+     },
+     "why": "Names what the company does once, states 20% of equity, and shares the 552% figure only in the heading, all within 50 words."
+    },
+    "7": {
+     "set": {
+      "dek": "For stockholders, 70% of equity becomes saleable. Shares were 7% below the Rs 574 IPO price on 17 Dec 2026.",
+      "copy": [
+       "Sales depend on holders deciding to sell and on buyer demand."
+      ]
+     },
+     "why": "Keeps the dek as answered and shortens the copy to fit 38 words while saying when and by how much shares were below the IPO price."
+    }
+   },
+   {
+    "input_tokens": 1697,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 293,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "repair-round-short-7a28f80bc79905e90570": {
+  "step": "repair-round-short",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-23T22:48:58+00:00",
+  "req": "build-20261224-035822-midday-2026-12-21-v2",
+  "attempt": "51454354859.1",
+  "reply": [
+   {
+    "7": {
+     "set": {
+      "dek": "For stockholders, 70% of equity becomes saleable. On 17 Dec 2026 they were 7% below the Rs 574 IPO price.",
+      "copy": [
+       "Sales depend on holders deciding to sell and on buyer demand."
+      ]
+     },
+     "why": "Names the date and size of the gap and trims copy to fit the 38-word limit."
+    }
+   },
+   {
+    "input_tokens": 613,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 82,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "review-9eeb4d4bcebe96bc0f01": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-23T22:51:23+00:00",
+  "req": "build-20261224-035822-midday-2026-12-21-v2",
+  "attempt": "51454354859.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Lock-ins are ending for 142 recently listed Indian companies between 21 December 2026 and 31 March 2027, making about $103 billion of shares eligible for sale, with NSE, SBI Funds Management and Aditya Infotech as examples.\", \"why\": \"The minimum holding periods set before these companies listed are expiring in stages, so founders and early backers are now allowed to sell.\", \"soWhat\": \"A lot of extra stock could come up for sale in these companies, but holders are not forced to sell, so actual sales may be much smaller and depend on their choice and on buyer demand.\", \"confusions\": [{\"slide\": 3, \"line\": \"On 21 Dec 2026, stockholders can first sell.\", \"why\": \"It does not say which stockholders, or what 'first' refers to. I had to guess that it means the first of several NSE unlock dates.\"}, {\"slide\": 5, \"line\": \"NSE and SBI Funds Management unlock about ₹6.6 lakh crore\", \"why\": \"SBI Funds Management appears here without any introduction, and no dates or split are given. Its unlock is only explained two slides later, so I could not tell what was being added together.\"}, {\"slide\": 5, \"line\": \"For retail investors, an unlock allows selling but does not force it.\", \"why\": \"The earlier slides say founders and early backers are the ones who can sell, so I could not tell why this is framed around retail investors or whether they are the sellers.\"}, {\"slide\": 5, \"line\": \"Actual sales could be far smaller, as the slide notes.\", \"why\": \"'The slide' is unnamed. I could not tell which slide or note it means, and it reads like a leftover drafting instruction.\"}, {\"slide\": 6, \"line\": \"Aditya Infotech, the CP Plus maker, is up 552%\", \"why\": \"It does not say what the 552% is measured from, such as the IPO price, or over what period.\"}, {\"slide\": 7, \"line\": \"Shares were below their IPO price.\", \"why\": \"It does not say when they were below it, by how much, or whether they still are.\"}], \"repeats\": [{\"slides\": [5, 7], \"figure\": \"An unlock allows selling but does not force it\", \"why\": \"Slide 7's 'Sales depend on holders deciding to sell' makes the same point as slide 5, adding only buyer demand.\"}, {\"slides\": [3, 8], \"figure\": \"Follow The Rupee Magazine for unlock dates\", \"why\": \"The same follow request appears in the middle of the story and again at the end.\"}], \"score\": 3}",
+    "{\"freshness\": {\"elements\": [\"miniature canal lock gate holding back a pool, filling the lower half of the cover\", \"rowing boat of seated figurines behind the gate\", \"headline top-left over art at the foot (cover)\", \"looping video cover over a miniature diorama\", \"lock gate and boat restaged head-on before an office building, as a middle picture band (slide 3)\", \"solid soft-tint grounds changing from slide to slide\", \"full-width photo band at the foot under headline and body (slides 2 and 6)\", \"full-width photo band across the upper half above headline and body (slides 4, 5 and 7)\", \"hand turning a ledger page beside stacked books\", \"corkboard of pinned blank papers beside a desk calendar\", \"paper stacks with a rubber stamp and ink pad\", \"shelf of security cameras receding to the left\", \"laptop corner beside a printed line chart under warm lamp light\", \"soft radial glow on the closing follow slide\"], \"resting_hits\": [], \"verdict\": \"PASS\", \"why\": \"Nothing is listed as resting, and the miniature lock-gate world with plain photo bands does not read as a repeat of any post on the recent sheet.\"}, \"desk\": {\"figures\": [], \"fixes\": [{\"slide\": 5, \"change\": \"Replace the body line 'Actual sales could be far smaller, as the slide notes.' with 'Actual sales could be far smaller.'\"}, {\"slide\": 6, \"change\": \"Change the headline to 'Aditya Infotech, CP Plus maker, is up 552% over IPO' so the reader knows what the gain is measured from.\"}, {\"slide\": 7, \"change\": \"Change the dek to 'For stockholders, 70% of equity becomes saleable. On 17 Dec, shares were 7% below IPO price.'\"}], \"slide3\": \"Slide 3 shows the cover's orange gate, boat and figurines again, now head-on before an office building, in a band between the text above and the follow footer below, and every line reads in full.\", \"rule\": \"I checked hardest that each slide says one clear thing to a first-time investor, and slide 5 broke it with the leftover phrase 'as the slide notes', while slides 6 and 7 left their price comparisons incomplete.\", \"voice\": \"FAIL\", \"verdict\": \"FIX\", \"why\": \"The figures match the pack, but slide 5 carries leftover drafting language and slides 6 and 7 need their comparison points; the post is also dated 21 December while today is 24 December, so its date and slide 3's 21 Dec unlock need updating if it has not yet been published.\"}, \"motion\": {\"review\": \"pass: thin streams of water spill over the orange gate, run down its face and splash at the foot while the gate, boat, figures and backdrop hold still, though it reads as trickles that fade at the loop ends rather than the planned wide, steady sheet.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 6,
+        "output": 5436,
+        "cache_read": 16738,
+        "cache_write": 26960,
+        "total": 49140
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.6,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
  }
 }

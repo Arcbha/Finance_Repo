@@ -1,0 +1,61 @@
+{
+ "slug": "midday-2026-12-21-v2",
+ "export": "5f885cafd870f099",
+ "defects": [
+  {
+   "slide": 3,
+   "area": "reader",
+   "what": "“On 21 Dec 2026, stockholders can first sell.”: It does not say which stockholders, or what 'first' refers to. I had to guess that it means the first of several NSE unlock dates."
+  },
+  {
+   "slide": 5,
+   "area": "reader",
+   "what": "“NSE and SBI Funds Management unlock about ₹6.6 lakh crore”: SBI Funds Management appears here without any introduction, and no dates or split are given. Its unlock is only explained two slides later, so I could not tell what was being added together."
+  },
+  {
+   "slide": 5,
+   "area": "reader",
+   "what": "“For retail investors, an unlock allows selling but does not force it.”: The earlier slides say founders and early backers are the ones who can sell, so I could not tell why this is framed around retail investors or whether they are the sellers."
+  },
+  {
+   "slide": 5,
+   "area": "reader",
+   "what": "“Actual sales could be far smaller, as the slide notes.”: 'The slide' is unnamed. I could not tell which slide or note it means, and it reads like a leftover drafting instruction."
+  },
+  {
+   "slide": 5,
+   "area": "desk",
+   "what": "Replace the body line 'Actual sales could be far smaller, as the slide notes.' with 'Actual sales could be far smaller.'"
+  },
+  {
+   "slide": 6,
+   "area": "reader",
+   "what": "“Aditya Infotech, the CP Plus maker, is up 552%”: It does not say what the 552% is measured from, such as the IPO price, or over what period."
+  },
+  {
+   "slide": 6,
+   "area": "desk",
+   "what": "Change the headline to 'Aditya Infotech, CP Plus maker, is up 552% over IPO' so the reader knows what the gain is measured from."
+  },
+  {
+   "slide": 7,
+   "area": "reader",
+   "what": "“Shares were below their IPO price.”: It does not say when they were below it, by how much, or whether they still are."
+  },
+  {
+   "slide": 7,
+   "area": "repeat",
+   "what": "An unlock allows selling but does not force it told on slides [5, 7]: Slide 7's 'Sales depend on holders deciding to sell' makes the same point as slide 5, adding only buyer demand."
+  },
+  {
+   "slide": 7,
+   "area": "desk",
+   "what": "Change the dek to 'For stockholders, 70% of equity becomes saleable. On 17 Dec, shares were 7% below IPO price.'"
+  },
+  {
+   "slide": 8,
+   "area": "repeat",
+   "what": "Follow The Rupee Magazine for unlock dates told on slides [3, 8]: The same follow request appears in the middle of the story and again at the end."
+  }
+ ]
+}

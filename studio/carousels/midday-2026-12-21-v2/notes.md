@@ -17,3 +17,14 @@
 | F12 | Manipal Health Enterprises' six-month lock-in on 34.47 crore shares, 26% of its outstanding equity, expires on 4 Feb 2027; at ₹784 a share they are worth about ₹27,024 crore. | Hospital-sector investors and retail investors in healthcare listings | S01 | — | OK |
 
 - S01 — https://economictimes.indiatimes.com/markets/ipos/fpos/103-billion-ipo-lock-in-expiry-dalal-street-faces-a-massive-supply-test-across-142-stocks/articleshow/136913422.cms
+
+## Structure
+
+HOOK: How much stock can 142 companies' owners unlock?
+LOCK-IN (double-down): Between 21 Dec 2026 and 31 Mar 2027, early investors get an exit window.
+BODY 1 — slides 3 — insight: An expiry creates the option to sell existing shares.
+REHOOK 1: National Stock Exchange of India's first unlock is small, under 1% of outstanding equity. A much larger one follows.
+BODY 2 — slides 4, 5, 6 — insight: Unlock values depend on reference prices, while actual selling depends on ownership and investor incentives.
+CLOSING: Actual sales and buyer demand will reveal how much selling pressure reaches the market.
+CTA: Follow The Rupee Magazine for NSE unlock dates
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓

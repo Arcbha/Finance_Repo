@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The cloud that has not rained yet",
+   "idea": "One huge cloud hangs over a bright, quiet meadow. The shares are up there and everyone can see them, but how much will fall is still open. It is a picture of supply overhang, not of a crash.",
+   "beats": "The eye lands on the white cloud, climbs to the question in the open sky, then drops to the meadow, where the dek says the wait ends in stages.",
+   "html": "a.html",
+   "artworkReference": "studio/editor-assets/midday-2026-12-21-v2/cover-20261130-173110-shots-03-01.jpg",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-21-v2-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The lock opens in stages",
+   "idea": "A lock-in drawn as a real canal lock. High turquoise water stands behind a big tangerine gate, with the early owners waiting in a boat on top. The first thin sheet of water is already coming over, and lower steps wait below.",
+   "beats": "The question comes first, on clear aqua. Then the big gate and the weight of water behind it, then the small owners in their boat, then the first water coming down.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-21-v2-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-21-v2-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "c",
+ "why": "The canal lock explains the news without a caption: supply is held back, owners are waiting, and release comes step by step. It also gives the type a clean aqua field and the loop one large, simple movement. The cloud shows the overhang well but not the stages."
+}

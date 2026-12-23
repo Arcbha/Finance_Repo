@@ -1,26 +1,22 @@
 {
   "step": "slides",
-  "status": "failed",
-  "problems": [
-    "slide 4 as written: {\"kicker\": \"Price sets the bill\", \"heading\": \"National Stock Exchange of India unlock value depends on price\", \"dek\": \"For buyers, excess share supply can push prices down. Worked example — 222.04 crore shares × ₹2,629 (17 December 2026) ≈ ₹5.84 lakh crore.\", \"copy\": [\"The crore is date-stamped to that one share price, so it shifts as the market moves.\", \"Sellers get whatever buyers pay on the day, above or below it.\"]}",
-    "5 DeepSeek call(s), 7153 in / 5251 out → carousel.json",
-    "STILL FAILING (repair.py / a fix stage takes these): slide 4: 59 words on the slide (≤ 50) · 222.04 crore already said on slide 3 — give it one home and say something new"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "deepseek",
-      "seconds": 27.5,
-      "rc": 3
+      "seconds": 20.9,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/facts.json": "89e12fe15e253f31978a2155babb2b28621aad5ee4a80f33b409fc40aaf1bf14",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/carousel.json": "636e7304ee984c896651d8d7d641b3e95616c1b6b9f3f3aec96ed49ea02f756e"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/facts.json": "b3ead736126f49406497989f041dbdb0b8f0fc36de9df48060154b0a97ddfb74",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/carousel.json": "f44e248b016b7ca6d71c2ae409ed0f73e6407d6e6f4891b15c10091c7abfd82f"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/carousel.json": "636e7304ee984c896651d8d7d641b3e95616c1b6b9f3f3aec96ed49ea02f756e"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/carousel.json": "f44e248b016b7ca6d71c2ae409ed0f73e6407d6e6f4891b15c10091c7abfd82f"
   },
-  "at": "2026-12-23T21:44:41+00:00",
-  "req": "build-20261224-030637-midday-2026-12-21-v2",
-  "attempt": "51443964435.1"
+  "at": "2026-12-23T22:40:09+00:00",
+  "req": "build-20261224-035822-midday-2026-12-21-v2",
+  "attempt": "51454354859.1"
 }

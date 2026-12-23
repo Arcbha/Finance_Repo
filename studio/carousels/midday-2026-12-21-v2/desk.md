@@ -1,0 +1,28 @@
+
+## Final · combined review (2026-12-23T22:48:45+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 8b14b65535b2eb24
+
+- Fix slide 5: Replace the dek and body, including the broken line 'so they then sell?' and the unsupported promoters claim, with: 'For retail investors, an unlock permits selling but does not force it. Actual sales could be far smaller.'
+- Fix slide 3: Replace the dek with 'With this unlock, stockholders gain the choice to sell, creating potential selling pressure.' and the body with 'NSE's first unlock is small, under 1% of outstanding equity. A much larger one follows.'
+- Fix slide 4: Replace the blank pinned paper with a picture that has a clear subject, such as a sealed share-certificate bundle beside a desk calendar with no readable dates. Change 'their reference value is about ₹5.84 lakh crore' to 'those shares are worth about ₹5.84 lakh crore'.
+
+Why: The figures match the pack, but slide 5 has a broken sentence, slide 3 predicts a limited price effect the facts do not support and says 'Today' (stale if posted after 21 December), and slide 4's picture is blank.
+Cold read: FAIL — 10 problem(s) in cold-read.json
+Voice: FAIL
+Verdict: 4 fixes
+
+## Final · combined review (2026-12-23T22:52:09+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 5f885cafd870f099
+
+- Fix slide 5: Replace the body line 'Actual sales could be far smaller, as the slide notes.' with 'Actual sales could be far smaller.'
+- Fix slide 6: Change the headline to 'Aditya Infotech, CP Plus maker, is up 552% over IPO' so the reader knows what the gain is measured from.
+- Fix slide 7: Change the dek to 'For stockholders, 70% of equity becomes saleable. On 17 Dec, shares were 7% below IPO price.'
+
+Why: The figures match the pack, but slide 5 carries leftover drafting language and slides 6 and 7 need their comparison points; the post is also dated 21 December while today is 24 December, so its date and slide 3's 21 Dec unlock need updating if it has not yet been published.
+Cold read: FAIL — 8 problem(s) in cold-read.json
+Voice: FAIL
+Verdict: 4 fixes
