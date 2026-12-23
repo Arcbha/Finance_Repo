@@ -26,7 +26,7 @@
 HOOK: Nifty fell on Tuesday
 LOCK-IN (double-down): Indian retail investors face another rise in global oil prices.
 BODY 1 — slides 3 — insight: Overseas technology selling could influence demand for Indian technology shares.
-REHOOK 1: Indian retail investors face another rise in global oil prices.
+REHOOK 1: Indian retail investors saw global oil prices rise again on Tuesday.
 BODY 2 — slides 5, 6 — insight: A company's buyback offer and its market price reveal different aspects of shareholder demand.
 CLOSING: For Indian retail investors, rising crude brings company costs into focus.
 CTA: Follow The Rupee Magazine for tomorrow's market moves

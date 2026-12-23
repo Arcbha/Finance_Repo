@@ -676,89 +676,18 @@
  "review-a284e59f42aa57755e76": {
   "step": "review",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-23T21:26:36+00:00",
   "req": "build-20261224-025147-premarket-2026-12-23",
-  "attempt": "51441168771.1",
-  "reply": {
-   "model": "sonnet",
-   "results": [
-    "{\"what\": \"Nifty fell 0.38% (97.35 points) to 25,465.20 on Tuesday, while Brent crude rose above $91, AMD fell 8%, and Vedanta Aluminium approved a ₹3,400 crore buyback at ₹425 a share.\",\n  \"why\": \"The slides say oil rose on Middle East tensions and AMD fell in a wider chip selloff, but they give no reason for Nifty's fall or for the buyback.\",\n  \"soWhat\": \"I should watch oil-dependent companies such as transport firms and paint makers, and if I want to take part in the Vedanta Aluminium buyback I must hold the shares by the 29 December record date.\",\n  \"confusions\": [{\"slide\": 2, \"line\": \"GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00 in futures.\", \"why\": \"It jumps from oil to Nifty futures without saying how they connect. I also had to guess why the previous close here (25,488.00) differs from Nifty's close of 25,465.20 on the cover.\"}],\n  \"repeats\": [],\n  \"score\": 4}",
-    "{\"freshness\": {\"elements\": [\"looping video cover over a photograph\", \"tilted hot-air balloon touching down on a frosty meadow below the cover copy\", \"kicker line above a two-line headline in the upper left\", \"full-width photo band above a left-aligned headline, dek and body\", \"aerial tanker with a spreading wake\", \"close crop of a balloon mouth and hanging basket\", \"lone figure walking down an aisle of desks under a wall of screens\", \"centred portrait photo with a name label above the headline\", \"stacked metal ingots in front of a plant\", \"centred text column ending in a small round badge\", \"fuel nozzle close-up across the top band\", \"three bullet rows divided by hairline rules\"], \"resting_hits\": [], \"verdict\": \"PASS\", \"why\": \"No element is resting, and the balloon and photo-band world looks clearly different from the recent illustrated posts.\"}, \"desk\": {\"figures\": [], \"fixes\": [{\"slide\": 4, \"change\": \"Replace the body's first sentence, 'Nifty 50 is the index of India's top 50 companies by market value.', with 'Nifty 50 is an index of 50 large, actively traded Indian companies.' Keep the second sentence.\"}, {\"slide\": 5, \"change\": \"Use the full company name in the headline: 'Vedanta Aluminium Metal sets ₹425 buyback price'. Set the dek to: 'The board approved a ₹3,400 crore buyback. Vedanta Aluminium shareholders on record on Tuesday, 29 December, can take part.'\"}, {\"slide\": 3, \"change\": \"Replace the body, which repeats the dek, with: 'AMD is a US company that designs computer chips. Semiconductor is another word for chip.' Keep the follow footer.\"}], \"slide3\": \"Slide 3 shows a close crop of a red balloon's mouth and basket in the air, which only loosely carries the AMD fall because nothing in it clearly reads as dropping or as chips, though every line reads in full.\", \"rule\": \"I checked the full listed company name rule hardest, and slide 5's headline breaks it by saying 'Vedanta Aluminium' where slide 6 says 'Vedanta Aluminium Metal'.\", \"voice\": \"PASS\", \"verdict\": \"FIX\", \"why\": \"The figures and dates match the pack, but slide 4 oversimplifies how Nifty 50 is made up, slide 5's headline shortens the company name and slide 3's body repeats its dek.\"}, \"motion\": {\"review\": \"pass: The coral balloon cloth visibly swells upward and outward and then settles back, while the basket, horizon, sky and text hold their places.\"}}"
-   ],
-   "usage": [
-    {
-     "attempts": [
-      {
-       "tokens": {
-        "input": 6,
-        "output": 4501,
-        "cache_read": 16834,
-        "cache_write": 26014,
-        "total": 47355
-       },
-       "turns": 2,
-       "requests": 2,
-       "session_pct": 1.0,
-       "minutes": 0.5,
-       "account": "main",
-       "outcome": "ok"
-      }
-     ],
-     "num_turns": 2
-    }
-   ]
-  }
+  "attempt": "51441168771.1"
  },
  "repair-round-de020dcea643e4364f8e": {
   "step": "repair-round",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-23T21:27:18+00:00",
   "req": "build-20261224-025147-premarket-2026-12-23",
-  "attempt": "51441168771.1",
-  "reply": [
-   {
-    "3": {
-     "set": {
-      "dek": "AMD fell 8% on Tuesday as part of a wider chip selloff.",
-      "copy": [
-       "AMD is a US company that designs computer chips. Semiconductor is another word for chip."
-      ]
-     },
-     "why": "The dek now carries the 8% fall from the facts, and the copy explains AMD and semiconductors instead of repeating the dek."
-    },
-    "4": {
-     "set": {
-      "copy": [
-       "Nifty 50 is an index of 50 large, actively traded Indian companies. Many funds that Indian investors hold track it."
-      ]
-     },
-     "why": "The first sentence now matches the desk wording, with the second sentence kept."
-    },
-    "5": {
-     "set": {
-      "heading": "Vedanta Aluminium Metal sets ₹425 buyback price",
-      "dek": "The board approved a ₹3,400 crore buyback. Vedanta Aluminium shareholders on record on Tuesday, 29 December, can take part.",
-      "copy": [
-       "A buyback means the company buys back its own shares. The record date is the date that decides who can take part."
-      ]
-     },
-     "why": "The heading uses the full company name, the dek names Vedanta Aluminium shareholders, and the copy keeps the record-date explanation without saying \"must already hold\"."
-    }
-   },
-   {
-    "input_tokens": 1080,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 384,
-    "output_tokens": 267,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51441168771.1"
  },
  "repair-round-again-b84fbe3939a514f44a45": {
   "step": "repair-round-again",
@@ -792,15 +721,23 @@
  "recheck-7c7e0b4a8ebba72b71ce": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-23T21:28:15+00:00",
   "req": "build-20261224-025147-premarket-2026-12-23",
-  "attempt": "51441168771.1",
+  "attempt": "51441168771.1"
+ },
+ "review-7e35f74b27ebbb150ab1": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-23T21:52:26+00:00",
+  "req": "build-20261224-031716-premarket-2026-12-23",
+  "attempt": "51445920852.1",
   "reply": {
    "model": "sonnet",
    "results": [
-    "{\"what\":\"On Tuesday AMD fell 8% as chip stocks sold off and the Nifty 50 fell 97.35 points, while Vedanta Aluminium Metal's board approved a ₹3,400 crore buyback at ₹425 a share.\",\"why\":\"The slides say only that AMD fell as part of a wider semiconductor selloff, and give no reason for that selloff, the Nifty fall or the buyback.\",\"soWhat\":\"I start the day after a weaker Nifty session, and if I hold Vedanta Aluminium Metal shares on record on 29 December I can take part in the buyback.\",\"confusions\":[{\"slide\":3,\"line\":\"Picture of a red hot-air balloon above the headline \\\"Advanced Micro Devices falls 8% in chip selloff\\\"\",\"why\":\"I could not tell what a hot-air balloon has to do with AMD or a chip selloff.\"},{\"slide\":3,\"line\":\"Follow The Rupee Magazine for your morning market brief\",\"why\":\"A sign-off appears on slide 3 of 8, so I had to guess whether the carousel or the story was ending.\"},{\"slide\":4,\"line\":\"Indian retail investors enter today after a weaker Nifty session.\",\"why\":\"I had to guess whether \\\"enter today\\\" means starting the trading day or buying into the market.\"}],\"repeats\":[{\"slides\":[3,3],\"figure\":\"8%\",\"why\":\"The headline, subhead and body all say AMD fell in the chip selloff, and the body adds no reason.\"},{\"slides\":[1,4],\"figure\":\"97.35 points\",\"why\":\"Slide 1 already said the Nifty fell on Tuesday and that today starts from the lower close; slide 4 mainly restates this in points and adds a definition.\"},{\"slides\":[3,8],\"figure\":\"Follow The Rupee Magazine\",\"why\":\"The same follow request appears on both slides with nothing new.\"}],\"score\":3}",
-    "{\"desk\":{\"figures\":[{\"slide\":3,\"figure\":\"8%\",\"fact\":\"F11\",\"ok\":true},{\"slide\":4,\"figure\":\"97.35 points\",\"fact\":\"F14\",\"ok\":true},{\"slide\":5,\"figure\":\"₹425\",\"fact\":\"F01\",\"ok\":true},{\"slide\":5,\"figure\":\"₹3,400 crore\",\"fact\":\"F01\",\"ok\":true},{\"slide\":5,\"figure\":\"Tuesday, 29 December\",\"fact\":\"F03\",\"ok\":true}],\"fixes\":[{\"slide\":3,\"change\":\"Replace the body, 'AMD (the US chipmaker) fell as part of Tuesday's wider semiconductor selloff.', with 'AMD designs processors used in computers and data centres.' Keep the follow footer.\"},{\"slide\":3,\"change\":\"Replace the hot-air balloon picture with a close-up of a computer processor on a circuit board, with no brand marks or text.\"}],\"slide3\":\"The picture shows a red hot-air balloon and its basket against a pale sky, which does little to carry the words about AMD and a chip selloff, while the headline, dek, body and follow footer below it all read in full.\",\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"The figures and dates on slides 3, 4 and 5 match the pack, but slide 3's body still repeats its dek and its picture has no clear link to chips.\"}}"
+    "{\"what\":\"Nifty fell 97.35 points (0.38%) to 25,465.20 on Tuesday, while Brent crude rose above $91, AMD fell 8% in a chip selloff, and Vedanta Aluminium Metal set a ₹425 price for a ₹3,400 crore buyback.\",\"why\":\"The slides put oil's rise down to Middle East tensions and AMD's fall to a wider semiconductor selloff, but give no reason for Nifty's fall or the buyback.\",\"soWhat\":\"I should watch how costlier oil affects companies such as transport firms and paint makers, and if I hold Vedanta Aluminium Metal, check whether I am a shareholder on the 29 December record date for the buyback.\",\"confusions\":[{\"slide\":2,\"line\":\"GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00 in futures.\",\"why\":\"It jumps from oil to Nifty futures with nothing to set it up or link the two. The 'previous close' of 25,488.00 also differs from the cover's Nifty close of 25,465.20, and I had to work out that 'in futures' means a separate futures close.\"},{\"slide\":7,\"line\":\"Track the next session for oil moves.\",\"why\":\"It does not say which session or market is meant (today's Indian trading or the next oil trading session), or what move to look for.\"}],\"repeats\":[],\"score\":3}",
+    "{\"freshness\":{\"elements\":[\"tipped hot-air balloon with its basket on a frosty meadow, lower half of the cover\",\"looping video cover over a photograph\",\"kicker line above a two-line headline in the upper left\",\"plain misty sky behind the cover type\",\"close crop of a balloon mouth and hanging basket in the top picture band (slide 3)\",\"full-width photo band above headline, grey dek and body (slides 2, 3, 4, 6, 7)\",\"tanker with a spreading wake seen from above (slide 2)\",\"lone figure walking a desk aisle under a wall of screens (slide 4)\",\"small centred portrait with a name kicker under it (slide 5)\",\"stacked metal ingots in front of a refinery (slide 6)\",\"centred headline and body with a small round logo beneath (slide 6)\",\"close-up of a fuel nozzle in a car (slide 7)\",\"three hairline-ruled bullet rows (slide 7)\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"Nothing is listed as resting, and the balloon world with plain photo bands looks clearly different from the illustrated and painted posts on the recent sheet.\"},\"desk\":{\"figures\":[],\"fixes\":[{\"slide\":2,\"change\":\"Replace the dek with: \\\"Indian retail investors saw global oil prices rise again on Tuesday.\\\"\"},{\"slide\":3,\"change\":\"Replace the body, which repeats the dek, with: \\\"AMD designs computer chips. Semiconductor is another word for these chips.\\\"\"},{\"slide\":7,\"change\":\"Replace the third bullet with: \\\"Next, see whether Brent crude keeps rising.\\\"\"}],\"slide3\":\"Slide 3 shows the cover's balloon in a new pose, airborne and cropped close on its mouth and basket, above the AMD headline, dek, body and green follow footer, with every line reading in full.\",\"rule\":\"I checked hardest that each slide says one clear thing a first-time investor follows, and slide 3 weakens it because its body restates the dek without explaining what a semiconductor is.\",\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Figures and dates match the pack, but slides 2, 3 and 7 have vague or repeated lines, and the post's \\\"Today\\\" wording is stale if it goes out after 23 December.\"},\"motion\":{\"review\":\"pass: the balloon envelope swells upward and sinks back while the basket, horizon, sky and type hold still, though at its tallest it comes very close to the second dek line and any grass ripple is too faint to confirm from these frames.\"}}"
    ],
    "usage": [
     {
@@ -808,14 +745,102 @@
       {
        "tokens": {
         "input": 6,
-        "output": 3091,
-        "cache_read": 7260,
-        "cache_write": 10762,
-        "total": 21119
+        "output": 4367,
+        "cache_read": 16817,
+        "cache_write": 26227,
+        "total": 47417
        },
        "turns": 2,
        "requests": 2,
        "session_pct": 0.0,
+       "minutes": 0.5,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "repair-round-ef809abdb519b8a72622": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-23T21:53:08+00:00",
+  "req": "build-20261224-031716-premarket-2026-12-23",
+  "attempt": "51445920852.1",
+  "reply": [
+   {
+    "2": {
+     "set": {
+      "dek": "Indian retail investors saw global oil prices rise again on Tuesday.",
+      "copy": [
+       "Brent (the world oil price) rose for the fifth session on Middle East tensions."
+      ]
+     },
+     "why": "The dek asked for by the desk replaces the old one and add no new figures."
+    },
+    "3": {
+     "set": {
+      "dek": "Indian investors tracking US tech stocks saw AMD fall 8% on Tuesday as chips sold off.",
+      "copy": [
+       "AMD designs computer chips. Semiconductor is another word for these chips."
+      ]
+     },
+     "why": "The new body from the desk replaces the line that repeated the dek, keeping the 8% in the dek as printed."
+    },
+    "7": {
+     "set": {
+      "bullets": [
+       "Transport firms burn fuel made from crude.",
+       "Paint makers use oil-based raw materials.",
+       "Next, see whether Brent crude keeps rising."
+      ]
+     },
+     "why": "The repaired third bullet names Brent crude and the move to watch, in 7 words."
+    }
+   },
+   {
+    "input_tokens": 995,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 512,
+    "output_tokens": 197,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "recheck-9339da915602c52faabf": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-23T21:54:21+00:00",
+  "req": "build-20261224-031716-premarket-2026-12-23",
+  "attempt": "51445920852.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Nifty closed lower on Tuesday, while Brent crude rose above $91 a barrel, AMD fell 8% and Vedanta Aluminium Metal set a buyback at ₹425 a share.\", \"why\": \"The slides say Brent rose on Middle East tensions and AMD fell in a wider chip selloff, but they give no clear reason for the chip selloff or the Nifty fall.\", \"soWhat\": \"I should watch whether oil keeps rising, because it can affect costs at businesses such as transport firms and paint makers.\", \"confusions\": [{\"slide\": 2, \"line\": \"GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00 in futures.\", \"why\": \"I had to guess why this is on an oil slide, what time the reading is from, and how the 25,488.00 futures close relates to the Nifty close of 25,465.20 on slide 1.\"}, {\"slide\": 3, \"line\": \"Indian investors tracking US tech stocks saw AMD fall 8% on Tuesday as chips sold off.\", \"why\": \"\\\"Chips sold off\\\" does not say why the shares fell, and I had to guess it means chip company stocks rather than the chips themselves.\"}, {\"slide\": 3, \"line\": \"Advanced Micro Devices falls 8% in chip selloff\", \"why\": \"The picture above it is a hot air balloon, and I could not tell what it has to do with AMD or computer chips.\"}], \"repeats\": [{\"slides\": [3, 8], \"figure\": \"Follow The Rupee Magazine\", \"why\": \"The request to follow for market updates appears mid-carousel on slide 3 and again on slide 8, with nothing really new.\"}], \"score\": 3}",
+    "{\"desk\": {\"figures\": [{\"slide\": 2, \"figure\": \"$91 a barrel\", \"fact\": \"F12\", \"ok\": true}, {\"slide\": 2, \"figure\": \"Tuesday\", \"fact\": \"F12\", \"ok\": true}, {\"slide\": 2, \"figure\": \"fifth session\", \"fact\": \"F12\", \"ok\": true}, {\"slide\": 2, \"figure\": \"25,478.00\", \"fact\": \"F90\", \"ok\": true}, {\"slide\": 2, \"figure\": \"-0.04%\", \"fact\": \"F90\", \"ok\": true}, {\"slide\": 2, \"figure\": \"25,488.00\", \"fact\": \"F90\", \"ok\": true}, {\"slide\": 3, \"figure\": \"8%\", \"fact\": \"F11\", \"ok\": true}, {\"slide\": 3, \"figure\": \"Tuesday\", \"fact\": \"F11\", \"ok\": true}], \"fixes\": [], \"slide3\": \"Slide 3 shows a red striped hot-air balloon with its wicker basket against a pale lilac sky, placed above the headline, dek, body and follow footer on a pale blue ground, and every line reads in full.\", \"voice\": \"PASS\", \"verdict\": \"PASS\", \"why\": \"The figures and dates on slides 2 and 3 match confirmed facts, slide 7 prints no figures, and the earlier review points are settled apart from the code-written GIFT Nifty sentence, whose figures are correct.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 6,
+        "output": 2251,
+        "cache_read": 7255,
+        "cache_write": 10769,
+        "total": 20281
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
        "minutes": 0.3,
        "account": "main",
        "outcome": "ok"

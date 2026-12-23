@@ -151,3 +151,28 @@ Why: The figures and dates on slides 3, 4 and 5 match the pack, but slide 3's bo
 Cold read: FAIL — 6 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 3 fixes
+
+## Final · combined review (2026-12-23T21:53:06+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 83d27fc56ea4fd90
+
+- Fix slide 2: Replace the dek with: "Indian retail investors saw global oil prices rise again on Tuesday."
+- Fix slide 3: Replace the body, which repeats the dek, with: "AMD designs computer chips. Semiconductor is another word for these chips."
+- Fix slide 7: Replace the third bullet with: "Next, see whether Brent crude keeps rising."
+
+Why: Figures and dates match the pack, but slides 2, 3 and 7 have vague or repeated lines, and the post's "Today" wording is stale if it goes out after 23 December.
+Cold read: FAIL — 3 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 4 fixes
+
+## Final · combined review (2026-12-23T21:54:46+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 0ba2e630f576a62a
+
+
+Why: The figures and dates on slides 2 and 3 match confirmed facts, slide 7 prints no figures, and the earlier review points are settled apart from the code-written GIFT Nifty sentence, whose figures are correct.
+Cold read: FAIL — 4 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix

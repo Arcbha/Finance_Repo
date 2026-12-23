@@ -184,7 +184,13 @@
     "aerial tanker with a spreading wake",
     "stacked metal ingots in front of a plant",
     "centred text column ending in a small round badge",
-    "fuel nozzle close-up across the top band"
+    "fuel nozzle close-up across the top band",
+    "close crop of a balloon mouth and hanging basket in the top picture band (slide 3)",
+    "full-width photo band above headline, grey dek and body (slides 2, 3, 4, 6, 7)",
+    "tanker with a spreading wake seen from above (slide 2)",
+    "stacked metal ingots in front of a refinery (slide 6)",
+    "centred headline and body with a small round logo beneath (slide 6)",
+    "close-up of a fuel nozzle in a car (slide 7)"
    ],
    "concepts": [
     "frame",
@@ -2109,7 +2115,8 @@
     "upright portrait card centred above a name label and headline",
     "small centred portrait with a name label (slide 5)",
     "centred upright portrait card with name kicker beneath (slide 5)",
-    "centred portrait photo with a name label above the headline"
+    "centred portrait photo with a name label above the headline",
+    "small centred portrait with a name kicker under it (slide 5)"
    ],
    "concepts": [
     "brimm",
@@ -8900,7 +8907,8 @@
     "slack hot-air balloon tipped onto a frosted meadow, filling the lower cover",
     "tipped hot-air balloon settling its basket on a frosty meadow, lower two thirds of the cover",
     "slack hot air balloon tipped beside its basket on a frosted meadow, lower cover",
-    "tilted hot-air balloon touching down on a frosty meadow below the cover copy"
+    "tilted hot-air balloon touching down on a frosty meadow below the cover copy",
+    "tipped hot-air balloon with its basket on a frosty meadow, lower half of the cover"
    ],
    "concepts": [
     "balloon",
@@ -8949,7 +8957,8 @@
     "lone man walking down an aisle of desks under a wall of screens",
     "lone man walking an aisle of desks under a screen wall (slide 4)",
     "lone figure walking down an aisle of desks under a wall of data screens (slide 4)",
-    "lone figure walking down an aisle of desks under a wall of screens"
+    "lone figure walking down an aisle of desks under a wall of screens",
+    "lone figure walking a desk aisle under a wall of screens (slide 4)"
    ],
    "concepts": [
     "aisle",
@@ -8961,6 +8970,26 @@
     "suit",
     "walk",
     "wall"
+   ]
+  },
+  "E995": {
+   "name": "plain misty sky behind the cover type",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "misty",
+    "plain",
+    "sky",
+    "type"
+   ]
+  },
+  "E996": {
+   "name": "three hairline-ruled bullet rows (slide 7)",
+   "aliases": [],
+   "concepts": [
+    "bullet",
+    "hairline-rul",
+    "rows"
    ]
   }
  },
@@ -10370,9 +10399,10 @@
   },
   "premarket-2026-12-23": {
    "elements": [
-    "E433",
     "E991",
+    "E433",
     "E573",
+    "E995",
     "E005",
     "E087",
     "E090",
@@ -10469,21 +10499,22 @@
     "E924",
     "E925",
     "E927",
-    "E756"
+    "E996"
    ],
    "phrases": [
+    "tipped hot-air balloon with its basket on a frosty meadow, lower half of the cover",
     "looping video cover over a photograph",
-    "tilted hot-air balloon touching down on a frosty meadow below the cover copy",
     "kicker line above a two-line headline in the upper left",
-    "full-width photo band above a left-aligned headline, dek and body",
-    "aerial tanker with a spreading wake",
-    "close crop of a balloon mouth and hanging basket",
-    "lone figure walking down an aisle of desks under a wall of screens",
-    "centred portrait photo with a name label above the headline",
-    "stacked metal ingots in front of a plant",
-    "centred text column ending in a small round badge",
-    "fuel nozzle close-up across the top band",
-    "three bullet rows divided by hairline rules"
+    "plain misty sky behind the cover type",
+    "close crop of a balloon mouth and hanging basket in the top picture band (slide 3)",
+    "full-width photo band above headline, grey dek and body (slides 2, 3, 4, 6, 7)",
+    "tanker with a spreading wake seen from above (slide 2)",
+    "lone figure walking a desk aisle under a wall of screens (slide 4)",
+    "small centred portrait with a name kicker under it (slide 5)",
+    "stacked metal ingots in front of a refinery (slide 6)",
+    "centred headline and body with a small round logo beneath (slide 6)",
+    "close-up of a fuel nozzle in a car (slide 7)",
+    "three hairline-ruled bullet rows (slide 7)"
    ]
   }
  }

@@ -13,8 +13,8 @@
 
 ## Planned words, slide by slide
 1. Nifty fell on Tuesday | Nifty closed down 0.38% at 25,465.20. Today starts from that lower close. | Nifty closed down 0.38% at 25,465.20. Today starts from that lower close.  [cites F14]
-2. Brent crude climbs above $91 a barrel | Indian retail investors face another rise in global oil prices.  [cites F12]  [47 of at most 50 words]
-3. Advanced Micro Devices falls 8% in chip selloff | Indian investors tracking US tech stocks saw AMD fall 8% on Tuesday as chips sold off.  [cites F11]  [36 of at most 50 words]
+2. Brent crude climbs above $91 a barrel | Indian retail investors saw global oil prices rise again on Tuesday.  [cites F12]  [48 of at most 50 words]
+3. Advanced Micro Devices falls 8% in chip selloff | Indian investors tracking US tech stocks saw AMD fall 8% on Tuesday as chips sold off.  [cites F11]  [35 of at most 50 words]
 4. Nifty 50 fell 97.35 points on Tuesday | Indian retail investors enter today after a weaker Nifty session.  [cites F14]  [37 of at most 38 words]
 5. Vedanta Aluminium Metal sets ₹425 buyback price | The board approved a ₹3,400 crore buyback. Vedanta Aluminium shareholders on record on Tuesday, 29 December, can take part.  [cites F01]  [48 of at most 50 words]
 6. Vedanta Aluminium Metal shares closed at ₹343.75 | Vedanta Aluminium shareholders saw the stock close 0.39% lower on Tuesday.  [cites F05]  [28 of at most 50 words]

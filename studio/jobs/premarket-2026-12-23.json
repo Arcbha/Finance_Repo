@@ -67,17 +67,17 @@
     },
     "tokens": {
       "input": 12,
-      "output": 7592,
-      "cache_read": 24094,
-      "cache_write": 36776,
-      "total": 68474
+      "output": 6618,
+      "cache_read": 24072,
+      "cache_write": 36996,
+      "total": 67698
     },
     "minutes": 0.8,
     "failovers": 0,
-    "finished": "2026-12-23T21:28:39+00:00",
+    "finished": "2026-12-23T21:54:39+00:00",
     "kind": "revise",
-    "total_pct": 12.0,
-    "runs": 11
+    "total_pct": 13.0,
+    "runs": 12
   },
   "agent": "engine",
   "progress": "2/2",

@@ -1,21 +1,21 @@
 {
- "at": "2026-12-23T21:28:15+00:00",
- "req": "build-20261224-025147-premarket-2026-12-23",
- "attempt": "51441168771.1",
+ "at": "2026-12-23T21:54:20+00:00",
+ "req": "build-20261224-031716-premarket-2026-12-23",
+ "attempt": "51445920852.1",
  "asked": true,
  "stages": {
   "review": {
    "status": "done",
    "fixed": [
-    "slide 4: copy rewritten",
-    "slide 5: heading, dek, copy rewritten",
-    "slide 3: dek rewritten"
+    "slide 2: dek rewritten",
+    "slide 3: copy rewritten",
+    "slide 7: bullets rewritten"
    ],
    "left": [
     {
      "owner": "copy",
      "slide": 2,
-     "what": "reader: “GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00 in futures.” — It jumps from oil to Nifty futures without saying how they connect. I also had to guess why the previous close here (25,488.00) differs from Nifty's close of 25,465.20 on the cover.",
+     "what": "reader: “GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00 in futures.” — It jumps from oil to Nifty futures with nothing to set it up or link the two. The 'previous close' of 25,488.00 also differs from the cover's Nifty close of 25,465.20, and I had to wo",
      "drop": []
     }
    ],
@@ -24,9 +24,9 @@
    "seen": {
     "01.mp4": "70603f69251f1a19bb92cf6ae2a27d550dd26c4fe30d34fc24c90958c0689773",
     "02.png": "43930f6b00770c284a452849f432c75e109f9362b03b1b694629beba396a45ed",
-    "03.png": "79fbf5e844aadf69b543ccfb06d6b293db7bf0570944bcef1e7096764662f2db",
-    "04.png": "1251f52442dcbbc55535ee18f7f33fe8222ed06995f1ee1a127f7d8171c79681",
-    "05.png": "d4a3befeeca6aa1d44fdb62640a00269f6c4c24e2bd0ae3557daffc378d0644b",
+    "03.png": "5a8bb98bdd921f0d6ec9919b86c0ee93bb5f756587341ebdb537e6f03aefd313",
+    "04.png": "18aad36c294e4e3997dde38232f1662bbbe7891651814aa85c8bcab3f3e9689e",
+    "05.png": "4d077c4b87666c05a8ace43c4d0b7ba30fdd1c2b6bcf54a1c4489ec02cf252df",
     "06.png": "b7f84a52a65e72bb8f1f8508146a3acf211a1e2294fff618f0647b323df21ede",
     "07.png": "4d8c24c3f9bf1965dd4e3f1392f608fc7ba08bf9ec1f14ef220a3d9a7e189834",
     "08.png": "e2d418d79d4a5f45c57693840d3aa36cff599c8a248e4375404a145095057786"
