@@ -472,9 +472,11 @@ def hold_facts(s1, slug):
     return added
 
 
-def sharpen(src, scale=2):
+def sharpen(src, scale=2, slug=None):
     """a bought picture smaller than the render (1080×1350 × scale) is upscaled once (engine/upscale.py; gate "Picture
-    resolution"); the upscaled copy sits beside it and is the one used"""
+    resolution"); the upscaled copy sits beside it and is the one used. Switch 14_fast_cover_upscale: a Seedream picture that
+    needs less than ×2 is enlarged with Lanczos in seconds (test 16: Real-ESRGAN took 12 of the art stage's 14 minutes for ×1.69);
+    the editor's art, photos and anything smaller keep Real-ESRGAN (studio/UPSCALE.md)"""
     from PIL import Image
     p = ROOT / src
     with Image.open(p) as im:
@@ -484,7 +486,10 @@ def sharpen(src, scale=2):
         return src
     out = p.with_name(p.stem + f"-x{need}.png")
     if not out.is_file():
-        r = subprocess.run([sys.executable, str(ROOT / "engine/upscale.py"), str(p), "-o", str(out), "--min-short", str(need)],
+        import post_budget
+        fast = "/assets/seedream/" in str(src) and need < 2 * short and post_budget.phase_on("14_fast_cover_upscale", slug)
+        r = subprocess.run([sys.executable, str(ROOT / "engine/upscale.py"), str(p), "-o", str(out), "--min-short", str(need),
+                            *(["--lanczos"] if fast else [])],
                            capture_output=True, text=True, cwd=ROOT)
         if r.returncode or not out.is_file():
             print(f"· upscale failed for {src}: {(r.stderr or r.stdout or "").strip()[-200:]} — the picture stays as it is")
@@ -740,7 +745,7 @@ def finish(slug, pick=None):
     cj = d / "concepts/concepts.json"
     src = next((c.get("seedreamAsset") or c.get("artworkReference") for c in json.loads(cj.read_text())["concepts"] if c["id"] == pick), None) if cj.exists() else None
     src = src or picture(slug, o)
-    shown = sharpen(src)                                  # the page shows the upscaled copy; provenance keeps the bought file
+    shown = sharpen(src, slug=post_slug(d.name))      # the page shows the upscaled copy; provenance keeps the bought file
     notes = settle(o, placed(ROOT / shown, (o.get("art") or {}).get("position", "50% 50%")), color)
     (d / "poster.html").write_text(page(o, color, shown, " ".join(o["claim"]["lines"]).replace("*", "")))
     pj = d / "poster.json"
