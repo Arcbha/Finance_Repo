@@ -532,7 +532,14 @@ def main():
             except (OSError, ValueError) as exc:
                 why.append(f"cannot verify the fresh read: {exc}")
             why.extend(desk_verdict.stale_audit(cd))
-            if why and not a.force:
+            taken = None
+            if why and not a.force:                # Archit 2026-12-23: only the fresh reader's findings left → done as needs-repair
+                import reader_accept
+                taken = reader_accept.accepted(A[0], cd)
+                if taken is not None:
+                    why = ["fresh reader: " + x.removeprefix("fresh reader: ") for x in taken]
+                    print("done as needs-repair: only the fresh reader's findings are open (" + reader_accept.RULE + ")")
+            if why and not a.force and taken is None:
                 sys.exit("not done: " + "; ".join(why) + " — or, when the loop limits are spent, `done --force --note \"why\"`")
         if cd.is_dir() and (cd / "carousel.json").exists():   # Phase 7E (2026-12-19): a figure no cited fact holds blocks, --force or not
             import preflight
