@@ -1541,3 +1541,12 @@ confusions as a stop, so nothing it had fixed was looked at again. Every run rea
 before the paid review. The repair keeps every field that passes. Only the reader's lines may stay open. A reading after 09:15 never
 replaces the morning's. A leader's photo carries the name.
 **Check.** `test_loop_ghost.py`, `test_repair_round.py` (last three), `test_gift_after_open.py`, `test_compose.py`.
+
+## E-150 · 2026-12-23 · A rerun took a new GIFT Nifty reading under a slide that still printed the old one
+**Symptom.** Test 19 (premarket-2026-12-22, from review): the desk refused slide 2's printed "25,547.00" and "+0.23%" as having no
+confirmed fact; the repair round could not remove them ("the figure is still there").
+**Cause.** planner_studio_run.sh runs `gift_nifty.py notes` on every pre-market run. The rerun put a new reading (25,476.00) in
+notes.md `F90`; the repair round's render (preflight.fix) wrote it into carousel.json, but re-rendered only the slides it repaired.
+**Rule.** Once slide 2 is rendered (out/02.*), the reading stays; a new one only goes in before the slides exist (with E-146's
+after-the-open rule). `gift_nifty.printed`.
+**Check.** `test_gift_nifty.py::test_a_rendered_slide_two_keeps_its_reading`.
