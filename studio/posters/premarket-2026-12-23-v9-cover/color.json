@@ -1,0 +1,151 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "A sharp fall abroad and a calm open at home: AMD down 8% on 22 Dec, while GIFT Nifty was at 25,578.00, +0.35%, at 02:44 IST. The ground stays light and awake; the fall lives in one beetroot ink.",
+  "news": "Premarket 23 Dec: US chip selloff, proposed 17% US duty, SEBI's smaller SME IPO ticket, Vedanta Aluminium buyback, SpiceJet auditors.",
+  "brand": "The taste sheet likes one clear subject on one saturated field (the whiskey glass on coral, the ribbon dancer on white). This post takes that single-field habit.",
+  "sector": "Teal = the chip's circuit-board green-blue. Tangerine = the chai and the warm Indian morning, as object paint only.",
+  "moment": "Before the open: early pink-violet sky light, clean and bright, no dusk and no dark ground.",
+  "hook_word": "'fell' (cover c) and 'felt' (cover a) in beetroot on orchid, about 5.8:1; the rest of the claim in aubergine ink, about 11:1."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0467",
+   "p0048"
+  ],
+  "how": "p0467: the orchid DDAED3 is lightened and pinked to E6C8E6 for the cover field, and its slate blue moves to a pale aqua mist. p0048: the orange FF7D00 is softened to FF8A1F for the chai, and its teal 15616D is deepened to 0B5A5E for rises. Aubergine ink and beetroot are new, so neither seed is copied."
+ },
+ "theme": "orchid-morning-chai",
+ "accent": "#FF8A1F",
+ "accent_text": "#8F1157",
+ "accent_hi": "#C2247A",
+ "counter": "#0B5A5E",
+ "counter_text": "#0B5A5E",
+ "counter_hi": "#12777B",
+ "gain": "#0B5A5E",
+ "loss": "#8F1157",
+ "ground": [
+  "#FBF8FC",
+  "#F0DDF0",
+  "#D3ECEE"
+ ],
+ "base": "#FBF8FC",
+ "type": "#1D1838",
+ "type_soft": "#4A4463",
+ "scrim": "rgba(251,248,252,0.92)",
+ "hairline": "rgba(29,24,56,0.16)",
+ "roles": {
+  "orchid": {
+   "hex": "#E6C8E6",
+   "role": "The cover FIELD for both options: one flat morning colour behind the subject and the type."
+  },
+  "tangerine": {
+   "hex": "#FF8A1F",
+   "role": "OBJECT paint only: the chai, the dancer's ribbons, small markers. Never text on a light ground."
+  },
+  "beetroot": {
+   "hex": "#8F1157",
+   "role": "Every fall as text (AMD, Broadcom, Vedanta Aluminium's close) and the one tension word on the cover."
+  },
+  "teal": {
+   "hex": "#0B5A5E",
+   "role": "Rises and relief as text (GIFT Nifty, the lower SME IPO minimum), and the chip's board in the pictures."
+  },
+  "aqua": {
+   "hex": "#D3ECEE",
+   "role": "Inner-slide ground that cools the run after orchid."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#1D1838",
+  "wordmark": "#1D1838",
+  "date": "#1D1838",
+  "note": "Aubergine ink chrome on every slide, with no box behind Swipe. All grounds are light, so the chrome never flips."
+ },
+ "explainer": {
+  "ground": [
+   "#FBF8FC",
+   "#D3ECEE"
+  ],
+  "type": "#1D1838",
+  "type_soft": "#4A4463",
+  "accent_role": "8F1157 for falls",
+  "counter_role": "0B5A5E for rises",
+  "hairline": "rgba(29,24,56,0.16)"
+ },
+ "seedream": "Playful contemporary editorial illustration, smooth rounded figure with long exaggerated limbs, flat colour with soft grain shading, sweeping ribbons, plain flat pale orchid background #E6C8E6, tangerine, deep teal and beetroot accents, generous empty space, no text, no letters, no logos",
+ "seedream_c": "Real high-speed studio still-life photograph, plain seamless pale orchid backdrop #E6C8E6, crisp morning side light, soft short shadow, tangerine-amber chai, deep teal circuit board, sharp droplets, generous empty space, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#E6C8E6",
+    "accent": "#FF8A1F"
+   },
+   "note": "Both covers sit on the orchid field with aubergine type and one beetroot word. Tangerine is only in the object."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FBF8FC",
+    "accent": "#8F1157"
+   },
+   "note": "AMD −8% is the hero figure in beetroot."
+  },
+  "3": {
+   "palette": {
+    "ground": "#D3ECEE",
+    "accent": "#8F1157"
+   },
+   "note": "The echo slide: the cover object returns in tangerine on aqua."
+  },
+  "4": {
+   "palette": {
+    "ground": "#F0DDF0",
+    "accent": "#0B5A5E"
+   },
+   "note": "₹2 lakh to ₹1 lakh, with the new figure in teal."
+  },
+  "5": {
+   "palette": {
+    "ground": "#FBF8FC",
+    "accent": "#0B5A5E"
+   },
+   "note": "Real photo of Anil Agarwal in natural colour on paper."
+  },
+  "6": {
+   "palette": {
+    "ground": "#D3ECEE",
+    "accent": "#8F1157"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#F0DDF0",
+    "accent": "#0B5A5E"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#FBF8FC",
+    "accent": "#8F1157"
+   }
+  }
+ },
+ "rhythm": "1 orchid · 2 paper · 3 aqua · 4 light orchid · 5 paper · 6 aqua · 7 light orchid · 8 paper",
+ "rejected": "Cobalt with pink and peach (evening 16 Dec), butter yellow with crimson (evening 11 Dec), navy with gold (midday 11 Dec), sage green (postmarket 10 Dec) and dark teal with ochre (premarket 9 Dec) all rest. An all-red alarm palette was dropped because GIFT Nifty was up.",
+ "approved": [
+  "#1D1838",
+  "#4A4463",
+  "#E6C8E6",
+  "#F0DDF0",
+  "#D3ECEE",
+  "#FBF8FC",
+  "#FF8A1F",
+  "#8F1157",
+  "#C2247A",
+  "#0B5A5E",
+  "#12777B"
+ ],
+ "madeBy": "creative-director"
+}
