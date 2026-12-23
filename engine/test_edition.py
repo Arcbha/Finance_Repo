@@ -33,6 +33,14 @@ class EditionTests(unittest.TestCase):
         env.start()
         self.addCleanup(env.stop)
 
+    def test_a_time_without_its_leading_zero_is_the_facts_time(self):
+        # test 21, fourth try (2026-12-24): the cover said "at 6:33 am", the GIFT Nifty fact "06:33 IST" (E-187)
+        s = dict(self.s, heading="GIFT Nifty up 0.29% at 6:33 am", fact="GIFT Nifty was at 25,781.00 at 18-Dec-2026 06:33 IST, up 0.29%",
+                 dek="Futures pointed higher before the open for lenders.", rows=[])
+        self.assertFalse([e for e in E.copy_errors(2, s) if "outside fact" in e])
+        s["heading"] = "GIFT Nifty up 0.29% at 7:33 am"
+        self.assertTrue([e for e in E.copy_errors(2, s) if "outside fact" in e])          # a wrong time still stops it
+
     def check(self, measured=None):
         return E.problems("x", self.spec, self.notes, measured)
 
