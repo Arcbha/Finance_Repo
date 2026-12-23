@@ -390,7 +390,8 @@ def problems(reply, slug):
         out += [line.lstrip("✗ ").strip() + seed_detail(color, line, seeds) for ok, line in palette_seeds.check_rows(t, record=False)
                 if not ok]
     if not out:                                          # only a sound spec is worth a browser: the type as it really sets
-        out += cover_build.preflight(spec, color, slug)
+        # line breaks and sizes are the code's to set, never a reason to ask again or to stop (E-136)
+        out += cover_build.fit_type(spec, color, slug, lambda s: cover_quality.problems(s, color) + cover_build.problems(s, color, kind))
     return out
 
 

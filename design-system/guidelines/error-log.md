@@ -1424,3 +1424,11 @@ planner's locked heading and dek stay, and so do slides it did not write.
 **Cause.** Slide 1's `poster` field was written by the old planner only. The saved test posts had it, so no replay noticed.
 **Rule.** `cover_build.link_cover` writes it before the covers are bought and again before the pick.
 **Check.** `test_live_pick.py::test_a_brand_new_post_names_its_cover`.
+
+## E-136 · 2026-12-23 · The live 7:00 post died on a headline a few lines too tall
+**Symptom.** premarket-2026-12-23, 07:13 IST: "a: claim sets 620 px tall, over 32% of the cover" after two Opus calls; the build stopped.
+**Cause.** Type was fitted by code only in the cover stages after the creative answer; the answer itself was judged unfitted. Five lines at
+124 px are 620 px. Shrinking alone gives 84 px, a size the type ladder refuses.
+**Rule.** Line breaks and type sizes are the code's to set. `cover_build.fit_type` sets the claim's own words again, on fewer lines at a
+ladder size, and accepts a setting only when the browser and the cover checks pass it. Only what is left goes back to Opus.
+**Check.** `test_cover_build.py::test_a_claim_too_tall_is_set_again_by_code`.
