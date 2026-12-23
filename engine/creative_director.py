@@ -75,7 +75,8 @@ def trial(slug):
     except (OSError, ValueError):
         return False
     import edition_flow
-    return slug in (c.get("trial_slugs") or []) or edition_flow.on(slug)
+    import post_budget
+    return slug in (c.get("trial_slugs") or []) or edition_flow.on(slug) or post_budget.controller_trial(slug)
 
 
 HANDOFF = """The creative director (Opus, one structured call{calls}) wrote this post's palette and cover plan:

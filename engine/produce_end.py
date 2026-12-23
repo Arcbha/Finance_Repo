@@ -8,6 +8,7 @@ pictures: ~80 calls, still FAIL. Here they are stages of their own, with one Son
   python3 engine/produce_end.py draft <slug>     carousel.py render + audit; passes when the only open gates are end-stage ones (◌)
   python3 engine/produce_end.py pick <slug>      the cover pick: the editor's (RM_COVER_PICK), the studio's on a test build or
                                                  after the wait (build-now's auto-pick), else options to RM Inbox + park (exit 75)
+  python3 engine/produce_end.py apply <slug> <request>   the pick applied by code for a post on the planner path
   python3 engine/produce_end.py wanted <request>  the option this build request should build: the latest tap for its post
   python3 engine/produce_end.py loop <slug>      the cover loop (poster.py loop), slide 1 plays it, re-render; ✗ rows fail it
   python3 engine/produce_end.py certify <slug>   the audit once more after the review: PASS or the failing rows (exit 1)
@@ -176,6 +177,26 @@ def pick(slug):
     return PARKED
 
 
+def apply_pick(slug, req):
+    """the cover pick on the planner path, in code: `cover_build.py finish` with the option this request asks for. A DeepSeek worker
+    spent 40 calls on "Cover option a" and never found that command (premarket-2026-12-23, 09:09, E-141)
+    --force: the spec exists, so the engine built these covers, whatever the switch says for other posts (creative_director.HANDOFF)
+    → 0 applied · 2 nothing to apply (no pick, or a cover the engine did not build) · 1 it could not"""
+    want = wanted_pick(req)
+    if not want:
+        return 2
+    spec_p = ROOT / "studio/posters" / cover_slug(slug) / "cover-spec.json"
+    if not spec_p.is_file() or want not in [o.get("id") for o in json.loads(spec_p.read_text()).get("options") or []]:
+        return 2
+    r = subprocess.run([sys.executable, str(ROOT / "engine/cover_build.py"), "finish", slug, want, "--force"], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode:
+        print(f"cover option {want} not applied: {(r.stderr or r.stdout).strip()[-300:]}")
+        return 1
+    (folder(slug) / ".cover-pick").write_text(want + "\n")
+    print(f"cover option {want} applied")
+    return 0
+
+
 def chosen(slug):
     p = folder(slug) / ".cover-pick"
     return p.read_text().strip() if p.is_file() else ""
@@ -230,6 +251,8 @@ def main(argv):
     if len(argv) == 3 and argv[1] == "wanted":
         print(wanted_pick(argv[2]))
         return 0
+    if len(argv) == 4 and argv[1] == "apply":
+        return apply_pick(argv[2], argv[3])
     if len(argv) < 3 or argv[1] not in ("draft", "pick", "loop", "certify"):
         print(__doc__)
         return 2
