@@ -174,6 +174,14 @@ def after_open(slug, r):
     return when >= datetime.fromisoformat(f"{morning.slug_day(slug)}T09:15")
 
 
+def printed(slug):
+    """slide 2 is rendered: a new reading now would change the fact under a slide that still prints the old one. Test 19
+    (2026-12-23): a rerun from the review took a new reading into notes.md, the repair round's render wrote it into carousel.json
+    but re-rendered only the slides it repaired, and the desk refused slide 2's printed 25,547.00 as "no confirmed fact" (E-150)"""
+    out = ROOT / "studio/carousels" / slug / "out"
+    return any(out.glob("02.*")) if out.is_dir() else False
+
+
 def add_to_notes(slug, r):
     """`F90` as a row of the notes table (cited like any fact) + the reading in gift-nifty.json"""
     d = ROOT / "studio/carousels" / slug
@@ -231,6 +239,9 @@ if __name__ == "__main__":
             sys.exit(1)
         if after_open(sys.argv[2], r) and reading(sys.argv[2]):
             print(f"GIFT Nifty: the reading of {reading(sys.argv[2])['at']} stays; {r['at']} is after the market opened")
+            sys.exit(0)
+        if printed(sys.argv[2]) and reading(sys.argv[2]):
+            print(f"GIFT Nifty: the reading of {reading(sys.argv[2])['at']} stays; slide 2 is already rendered with it")
             sys.exit(0)
         add_to_notes(sys.argv[2], r)
         print(f"GIFT Nifty {r['value']} ({r['pct']} vs previous close {r['previousClose']}) → notes.md `{KEY}`")
