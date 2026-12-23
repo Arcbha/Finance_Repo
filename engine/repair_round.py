@@ -579,7 +579,10 @@ def writing(spec, n):
     after the round's render: in run 8 of premarket-2026-12-23 one heading without a name ("Rising crude can lift company costs")
     took back the finished repairs of five other slides (E-164)"""
     import editorial
-    return {re.sub(r"\d[\d,.]*|‘[^’]*’", "#", x): x for x in editorial.writing_issues(spec) if x.startswith(f"slide {n}: ")}
+    import voice
+    out = {re.sub(r"\d[\d,.]*|‘[^’]*’", "#", x): x for x in editorial.writing_issues(spec) if x.startswith(f"slide {n}: ")}
+    lines = [x for v in printed(spec["slides"][n - 1]).values() for x in (v if isinstance(v, list) else [v]) if isinstance(x, str)]
+    return {**out, **{f"voice {p}": f"“{p}” stands in a newspaper page we keep: say it in other words" for _, p in voice.copied(" \n ".join(lines))}}
 
 
 def opened(s, found):
@@ -1018,6 +1021,19 @@ def after_failure(slug, stage, d=None):
         if any(f["owner"] == "animation" for f in found):
             name.append("Cover motion reviewed")            # the review's own finding, not something the repair opened
         new = [r for r in now if r.lstrip("✗ ").strip() not in name]
+        blamed = named_slides(d, new) & changed if not (recover or clip or renewed) else set()
+        if new and blamed and blamed != changed:       # one slide's fault costs that slide's repair, not the other five (E-169)
+            old, spec = json.loads(before), json.loads(cj.read_text())
+            for n in blamed:
+                spec["slides"][n - 1] = old["slides"][n - 1]
+            cj.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
+            if not compose_slides(slug, blamed):
+                why = "; ".join(new)[:120]
+                now = render(slug)
+                new = [r for r in now if r.lstrip("✗ ").strip() not in name]
+                if not new:
+                    fixed = [x for x in fixed if not any(x.startswith(f"slide {n}: ") for n in blamed)]
+                    left += [{**f, "what": f"{f['what']} [repair taken back, it opened: {why}]"} for f in found if f["slide"] in blamed]
         if new:                                 # worse than before: the saved words and layout come back
             cj.write_text(before)
             saved.back()
@@ -1036,6 +1052,19 @@ def after_failure(slug, stage, d=None):
     save(d, stage, {"status": "done", **{k: out[k] for k in ("fixed", "left", "asked", "retry")}, "seen": seen, "pictures": renewed,
                     **({"clips_refused": clips_refused} if clips_refused else {})})
     shutil.rmtree(start_dir(d), ignore_errors=True)
+    return out
+
+
+def named_slides(d, rows):
+    """the slides the audit names under these open rows; empty when a row names none (then nobody knows whose fault it is)"""
+    out = set()
+    for r in rows:
+        line = next((x for x in (Path(d) / "audit.txt").read_text(errors="ignore").splitlines() if x.startswith(r)), "") \
+            if (Path(d) / "audit.txt").is_file() else ""
+        got = {int(x or y) for x, y in re.findall(r"\bslide (\d+)\b|(?:· |; )(\d+) “", line.split(" · want ")[0])}
+        if not got:
+            return set()
+        out |= got
     return out
 
 
