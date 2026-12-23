@@ -157,9 +157,9 @@ def unlocked(s, lines):
     return out
 
 
-def check_patch(s, patch, sources, unlock=(), drop=()):
+def check_patch(s, patch, sources, unlock=(), drop=(), shorter=False):
     """(clean patch, problem) — only word fields, figures locked. unlock: locked fields a failing check names (unlocked());
-    their words may change, their figures may not go, except the ones a finding asks to remove (drop)"""
+    their words may change, their figures may not go, except the ones a finding asks to remove (drop). shorter: a paragraph may lose a line (its caller checks the figures)"""
     if not isinstance(patch, dict) or not patch:
         return None, "empty answer"
     clean = {}
@@ -169,7 +169,7 @@ def check_patch(s, patch, sources, unlock=(), drop=()):
                 return None, f"field {k!r} is locked"
             if numbers(s.get(k)) - numbers(v) - set(drop):
                 return None, f"field {k!r} lost a figure"
-        if k == "copy" and (not isinstance(v, list) or not v or len(v) != len(s.get(k) or [])
+        if k == "copy" and (not isinstance(v, list) or not v or not (len(v) == len(s.get(k) or []) or shorter and len(v) < len(s.get(k) or []))
                             or not all(isinstance(line, str) and line.strip() for line in v)):
             return None, "paragraph repair must preserve nonempty lines"
         if k in TEXT_FIELDS and isinstance(v, str) and v.strip():

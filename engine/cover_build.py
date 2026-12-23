@@ -557,7 +557,7 @@ BOOKMARK_ART = re.compile(r"studio/artwork/bm-(\d{8}-\d{6}-[a-z0-9-]+)/([^/]+)")
 def shelve(slug, spec):
     """The creative call names the editor's pictures by a shelf path (studio/artwork/bm-<bookmark>/01.jpg) that exists only once
     someone shelves the picture. Nobody did on the controller: a reference was dropped silently, and a base picture would have
-    crashed the stage (rehearsal 2026-12-23, E-130). Copies each one into this post's editor-assets and points the spec there.
+    crashed the stage (rehearsal 2026-12-23, E-131). Copies each one into this post's editor-assets and points the spec there.
     A base picture is reserved for the post; a taste reference, and any -vN rehearsal, reserves nothing. → [problems]"""
     import schedule
     post = post_slug(slug)

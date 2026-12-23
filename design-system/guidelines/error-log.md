@@ -1365,7 +1365,18 @@ asked only for "this post's own line" and `validate` checked only that one exist
 **Also.** The gate's "tied to this post" test read a slide's heading and dek only when it had no body copy; it now reads all three.
 **Check.** `test_editorial_coordinator.py::test_validate_names_shape_problems`.
 
-## E-130 · 2026-12-23 · A post stopped before its cover options, and the editor's picture never reached the cover
+## E-129 · 2026-12-23 · The first real repair round refused its own good rewrites, and a slide printed without its picture
+- Symptom (test 18 of premarket-2026-12-22): the round fixed slides 1, 3 and 7 and refused 2, 4, 5 and 6, so the refused loop was not
+  replaced either. Slide 4 printed blank under its text and every render gate passed.
+- Cause: a paragraph had to keep its number of lines, also when the desk asked for a shorter one; a figure from another confirmed fact was
+  "new", also when the desk's own wording used it (F02's record date); a refused answer had no second try. The leader photo's file ending
+  was cut from the address's query ("….org&utm_campaign=…") and compose.py skips a file it does not know, without a word.
+- Rule: a refused slide is asked once more, told why. A paragraph may lose a line. A finding that names another confirmed fact's
+  figure opens that fact, and the slide's record names it. compose.py stops on a picture it can't use. A leader's portrait in a wide
+  box is shown whole, never cut to the box.
+- Check: `engine/test_repair_round.py`, `engine/test_leader_record.py`.
+
+## E-131 · 2026-12-23 · A post stopped before its cover options, and the editor's picture never reached the cover
 **Symptom.** The first rehearsal of a brand-new story failed at the cover options: "Seedream could not complete the image request".
 **Cause.** Seedream took the request and what came back could not be used; the exact error was swallowed, so this is read from the saved
 notes, not proven. Separately, the creative call names the editor's bookmarks by a shelf path nobody had made: a reference was dropped in
