@@ -1,0 +1,24 @@
+{
+ "words-19df5fab57d519ea4945": {
+  "step": "words",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-23T12:50:02+00:00",
+  "req": "build-20261223-181519-flow-2026-12-23-v2",
+  "attempt": "51335630140.1",
+  "reply": [
+   "{\"title\": [\"Trent keeps ₹18.36\", \"of every ₹100 as\", \"operating profit\"], \"about\": \"For every ₹100 of sales at Trent, the company spends ₹55.55 on materials and goods, ₹19.09 on other running costs and ₹7 on staff. What is left is ₹18.36 as operating profit. A year ago, the picture was ₹57.42, ₹19.05 and ₹6.57, and the operating profit was ₹16.96.\"}",
+   {
+    "input_tokens": 328,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 108,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ }
+}
