@@ -727,7 +727,7 @@
     }
    ],
    "caption": "Oil is getting costlier, US chip shares are falling, and Vedanta Aluminium has a buyback on the table.",
-   "rendered": "2026-12-23T18:18:02Z",
+   "rendered": "2026-12-23T20:32:53Z",
    "created": "2026-12-23T01:38:57Z",
    "coverOptions": {
     "poster": "premarket-2026-12-23-cover",
@@ -758,36 +758,30 @@
    "cost": {
     "session_pct": 1.0,
     "weekly_pct": 0.0,
-    "account": "B",
+    "account": "main",
     "accounts": [
-     "main",
-     "B"
+     "main"
     ],
     "by_account": {
      "main": {
-      "session_pct": null,
-      "weekly_pct": 0.0,
-      "minutes": 0.0
-     },
-     "B": {
       "session_pct": 1.0,
       "weekly_pct": 0.0,
-      "minutes": 0.6
+      "minutes": 0.5
      }
     },
     "tokens": {
      "input": 6,
-     "output": 4863,
-     "cache_read": 16770,
-     "cache_write": 26387,
-     "total": 48026
+     "output": 4543,
+     "cache_read": 16835,
+     "cache_write": 26307,
+     "total": 47691
     },
-    "minutes": 0.6,
-    "failovers": 1,
-    "finished": "2026-12-23T18:15:51+00:00",
+    "minutes": 0.5,
+    "failovers": 0,
+    "finished": "2026-12-23T20:30:37+00:00",
     "kind": "revise",
-    "total_pct": 8.0,
-    "runs": 8
+    "total_pct": 9.0,
+    "runs": 9
    }
   },
   {

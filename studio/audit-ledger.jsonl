@@ -1127,3 +1127,5 @@
 {"at": "2026-12-23T17:45:03Z", "kind": "carousel", "slug": "premarket-2026-12-23", "run": 13, "verdict": "FAIL", "spec": "17b2996639a2", "fails": []}
 {"at": "2026-12-23T18:17:05Z", "kind": "carousel", "slug": "premarket-2026-12-23", "run": 14, "verdict": "FAIL", "spec": "14ede6e68aad", "fails": [{"gate": "Voice not copied", "got": "“on the national stock” (page 20261209-173831-z)", "want": "no run of 4 words (≥ 2 content words) or any 6 words lifted from the voice pages (studio/voice/README.md)"}]}
 {"at": "2026-12-23T18:17:59Z", "kind": "carousel", "slug": "premarket-2026-12-23", "run": 15, "verdict": "FAIL", "spec": "17b2996639a2", "fails": []}
+{"at": "2026-12-23T20:31:51Z", "kind": "carousel", "slug": "premarket-2026-12-23", "run": 16, "verdict": "FAIL", "spec": "1f1fe7497acf", "fails": [{"gate": "Paragraphs", "got": "slide 2: a 4-line paragraph “Brent (the world oil price) ro…” (≤ 3: rows · numbered · bullets)", "want": "no paragraph past 3 lines: facts go into rows · numbered · bullets (§3)"}]}
+{"at": "2026-12-23T20:32:50Z", "kind": "carousel", "slug": "premarket-2026-12-23", "run": 17, "verdict": "FAIL", "spec": "4d669cfaf518", "fails": []}
