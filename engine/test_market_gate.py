@@ -42,6 +42,7 @@ def test_premarket_reads_the_previous_market_day_over_a_holiday_and_weekend():
 
 def test_gate_parks_postmarket_and_observes_premarket(tmp_path, monkeypatch):
     monkeypatch.setattr(mg, "record", lambda slug, res: None)
+    monkeypatch.setattr(mg, "ROOT", tmp_path)
     monkeypatch.setattr(mg, "Path", lambda p: tmp_path / Path(p).name)
     monkeypatch.setattr(mg, "modes", lambda: {"postmarket": "enforce", "premarket": "observe"})
     assert mg.gate("postmarket", "postmarket-2026-12-22", at("2026-12-22", 16, 0), fetch=lambda d: {}) == 75

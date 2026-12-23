@@ -1716,3 +1716,12 @@ A slide's own words still name the owner. A short name counts as written or in c
 **Rule.** `slide_build.check_all` runs the audit's own `editorial.writing_issues`, `jargon_issues` and `carousel.short_names` on the slides it wrote, so the words call fixes them; the
 plan is refused for a locked headline or dek that opens on "It/This" or is a definition.
 **Check.** `engine/test_edition_case.py::WritingRulesBeforePictures` · `python3 engine/edition_case.py run all`.
+
+## E-170 · 2026-12-23 · A past day's post was rebuilt with the next day's market data
+**Symptom.** premarket-2026-12-22, rebuilt on 23 December, stood on articles published at 14:27 and 21:26 on the 22nd; the desk found the
+mixed dates. premarket-2026-12-23 wrote "today's close" before that day had opened. A midday post rebuilt at night was told its day had closed.
+**Cause.** Every step read the wall clock: the market check, the article reader, the GIFT Nifty reading.
+**Rule.** The market stage writes `market-context.json` once (`engine/edition_clock.py`): edition day, market state, last session, data cutoff,
+replay or live. The market check stands at that hour, an article published after the cutoff is no source, a GIFT Nifty reading from after the
+open is never saved, and "today's close" is refused before that close exists. The facts, plan and slide words calls get the dates as one line.
+**Check.** `engine/test_edition_clock.py`.
