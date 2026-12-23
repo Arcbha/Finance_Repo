@@ -114,6 +114,9 @@ def dead_reason(r, attempts_left=True):
 def bury(p, r, why):
     r.update(status="dead", dead_why=why, ended=now())
     wj(p, r)
+    if r.get("started"):        # a runner that died: what its build used is unknown, and the card says so
+        save_card(p.stem, r)
+        wj(p, r)
     print(f"DEAD {p.stem}: {why} — not retried (the editor can queue it again)", file=sys.stderr)
 
 
@@ -328,6 +331,25 @@ def sync_schedule(r):
         wj(path, run)
 
 
+def save_card(rid, r):
+    """the short scorecard into the request, for every carousel build whatever its end (Archit 2026-12-23; engine/run_report.py --card).
+    No model is asked and it never fails a post."""
+    if not (ROOT / "studio/carousels" / str(r.get("slug") or "-")).is_dir():
+        return
+    try:
+        import run_report
+        got = run_report.card(rid, ROOT)
+        r["card"] = got
+        text = "\n".join(run_report.card_lines(got))
+        print(text)
+        if os.environ.get("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
+                fh.write(text + "\n\n")
+    except Exception as exc:  # noqa: BLE001
+        r["card"] = {"error": f"{type(exc).__name__}: {str(exc)[:160]}"}
+        print(f"· card not made: {type(exc).__name__}: {exc}")
+
+
 def finish(rid, outcome):
     p = Q / f"{rid}.json"
     r = json.loads(p.read_text())
@@ -407,6 +429,8 @@ def finish(rid, outcome):
     note = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "run-cost-note"      # spend beside the error, never inside it
     if note.is_file() and note.read_text().strip():
         r["cost_note"] = [x.strip() for x in note.read_text().splitlines() if x.strip()][:6]
+    wj(p, r)                    # the card reads this build's end off its own request file
+    save_card(rid, r)
     try:                        # Archit 2026-12-21: the mandatory post-build scorecard (measured / estimated / unavailable apart)
         import step_result
         if step_result.ledger(r["slug"]):

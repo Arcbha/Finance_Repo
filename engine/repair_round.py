@@ -49,8 +49,8 @@ field out of "set".
 Rules: every figure exactly as the slide or its facts print it (no new number, not even one you
 worked out, no rounding, no new date or clock time), and keep every figure
 unless a finding asks to remove it; keep a figure's direction; keep company names in full and the slide's `who` in the words;
-never name or hint at a news outlet; plain full sentences a 12-year-old could repeat; a heading is at most 12 words and says what
-happened; a dek is 1-2 sentences, at most 26 words and 16 words a sentence, and never repeats the heading; all the fields
+never name or hint at a news outlet; plain full sentences a 12-year-old could repeat; a heading is at most 12 words, says what
+happened and holds a name (a company, an index, a commodity such as Brent) or a figure: when its figure has to go, its name stays; a dek is 1-2 sentences, at most 26 words and 16 words a sentence, and never repeats the heading; all the fields
 in may_change together stay within words_for_may_change (count the ones you leave as they are; a longer body needs a shorter dek); sentence case, no emoji, no exclamation, no advice to buy or sell. Lists keep their number of
 entries, but a paragraph (`copy`) may drop a line that says nothing new; for rows only the `name` may change, in the same order.
 A line in `stays_as_it_is` is printed below your `copy`: never repeat it. A slide with `refused` failed its checks with `your_answer`: answer it again without that fault.
@@ -247,8 +247,18 @@ def new_take(pdir, refused):
     if not m.get("action") or m.get("engine", "seedance") != "seedance":
         return "this loop is not a Seedance take"
     p["motion"] = {**m, "avoid": " ".join(refused.split())[:300]}
+    if "too small" in refused and WIDER not in m["action"]:
+        p["motion"]["action"] = f"{m['action'].strip().rstrip('.')}. {WIDER}"[:1500]
     paid_calls.write_json(pdir / "poster.json", p)
+    (pdir / "loop.json").unlink(missing_ok=True)      # what is there afterwards is this take's own verdict, not the last one's
     return run_engine("poster.py", "loop", pdir.name)
+
+
+# a take refused as too small, told only "too small", came back as small (test 20, 2026-12-23: the coral kite, 4.5 % then 5 % of the
+# frame against 6 %): the next take is asked for a bigger action, everything attached to the subject moving with it (E-163)
+WIDER = ("Make the motion big enough to see on a phone: the moving subject travels across a wide part of the frame, about a third "
+         "of it, and everything attached to it moves with it: the arm, shoulder and body of a person holding or pulling it, cloth, "
+         "hair, string, tail. It never rises into the empty area above it, where the words stand")
 
 
 def new_picture(slug, n, refused):
@@ -450,7 +460,7 @@ def review_findings(d, spec):
             text = repair.flat(" ".join(said(v) for v in cover_lines(cover_of(d, spec)["option"]).values()))
             seen = seen or not any(p in text for p in repair.pieces(line) or [repair.flat(line)] if p)
         out.append(finding(art_owner(d, spec, n, f"{line} {why}") if owner == "copy" and seen else owner, f"reader: “{line}” — {why}", n))
-    for r in rec.get("repeats") or []:
+    for r in cold_read.told_twice(rec):
         told = str(r.get("figure", ""))
         fig = repair.numbers(told) if len(re.findall(r"[A-Za-z]{2,}", told)) <= 3 else set()     # a repeated idea names dates too
         at = [n for n in sorted({x for x in r.get("slides") or [] if isinstance(x, int)}, reverse=True)
@@ -563,6 +573,14 @@ def complaints(spec, n, pack):
     return {re.sub(r"\d[\d,.]*", "#", x): x for x in got}
 
 
+def writing(spec, n):
+    """the post's writing rules on slide n's words (the audit's gate "Writing"), keyed as complaints() are. They were first looked at
+    after the round's render: in run 8 of premarket-2026-12-23 one heading without a name ("Rising crude can lift company costs")
+    took back the finished repairs of five other slides (E-164)"""
+    import editorial
+    return {re.sub(r"\d[\d,.]*|‘[^’]*’", "#", x): x for x in editorial.writing_issues(spec) if x.startswith(f"slide {n}: ")}
+
+
 def opened(s, found):
     """locked fields this round may change: named or quoted by a finding, or holding a figure it asks to remove"""
     drop = {x for f in found for x in f["drop"]}
@@ -661,7 +679,7 @@ def book(d, name, usage):
         print(f"(step row not written: {exc})", file=sys.stderr)
 
 
-TOO_LONG = re.compile(r"\d+ words (?:on the slide|exceed)")
+TOO_LONG = re.compile(r"\d+ words (?:on the slide|exceed)|the headline names nothing a reader can check")
 
 
 def copy_fixes(d, spec, per_slide, cover=None):
@@ -671,7 +689,7 @@ def copy_fixes(d, spec, per_slide, cover=None):
     done, again, all_again, left = {}, {}, {}, {}
     for name in ("repair-round", "repair-round-again", "repair-round-short"):
         todo = {n: f for n, f in per_slide.items() if n not in done}
-        if name.endswith("short"):              # a third, small call only for a slide whose words were right and too many (E-162)
+        if name.endswith("short"):              # a third, small call only for a slide whose words were too many (E-162) or whose heading lost its name
             again = {n: a for n, a in again.items() if TOO_LONG.search(a[1])}
             left = {n: a for n, a in all_again.items() if n not in again}
             todo = {n: f for n, f in todo.items() if n in again}
@@ -756,14 +774,14 @@ def one_answer(spec, n, found, patch, pack, cover):
     clean, why = repair.check_patch(s, patch, sources + list(more.values()), opened(s, found), drop, shorter=True)
     if why:
         return "", why
-    before, old = complaints(spec, n, pack), json.loads(json.dumps(s))
+    before, old = {**complaints(spec, n, pack), **writing(spec, n)}, json.loads(json.dumps(s))
     new = repair.numbers(clean) - repair.numbers(printed(s)) - repair.numbers(sources)
     repair.apply(s, clean)
     for fid, text in more.items():             # the figure's own fact goes on the slide's record, as gift_nifty.py does with F90
         if new & repair.numbers(text):
             add_fact(s, fid, text)
     lost = repair.numbers(printed(old)) - repair.numbers(printed(s)) - drop
-    worse = [x for k, x in sorted(complaints(spec, n, pack).items()) if k not in before]
+    worse = [x for k, x in sorted({**complaints(spec, n, pack), **writing(spec, n)}.items()) if k not in before]
     kept = [f for f in found if f["drop"] and set(f["drop"]) & repair.numbers(printed(s))]
     why = f"lost figure(s) {sorted(lost)[:3]}" if lost else "adds: " + "; ".join(worse)[:400] if worse else "the figure is still there" if kept else ""
     if why:
@@ -921,6 +939,7 @@ def after_failure(slug, stage, d=None):
             compose_slides(slug, changed)
             recover, clip, renewed = False, [], []
             fixed, left = [], [finding("engine", f"compose failed, the repair was taken back: {broke}")] + found
+    clips_refused = ""                             # the new take was delivered, judged and refused too (engine/still_cover.py)
     if recover or clip:
         after_slides = cj.read_text()
         plays = spec["slides"][0].get("clip")
@@ -933,6 +952,8 @@ def after_failure(slug, stage, d=None):
                 why = new_take(pdir, refused_clip)
         except Exception as exc:  # noqa: BLE001 — half a cover is never kept
             why = f"{type(exc).__name__} {str(exc)[:120]}"
+        if why and clip and read(pdir / "loop.json").get("ok") is False:
+            clips_refused = "; ".join(f["what"] for f in loop_findings(pdir)) or why
         if why:                                 # the other slides keep their repair, the cover goes back as it was
             saved.back()
             cj.write_text(after_slides)
@@ -963,7 +984,8 @@ def after_failure(slug, stage, d=None):
     if any(x.startswith("slide 1: cover ") for x in fixed):
         keep_stages(d, cover["path"])
     out = {"retry": bool(fixed) and not blocking(left), "fixed": fixed, "left": left, "asked": asked}
-    save(d, stage, {"status": "done", **{k: out[k] for k in ("fixed", "left", "asked", "retry")}, "seen": seen, "pictures": renewed})
+    save(d, stage, {"status": "done", **{k: out[k] for k in ("fixed", "left", "asked", "retry")}, "seen": seen, "pictures": renewed,
+                    **({"clips_refused": clips_refused} if clips_refused else {})})
     shutil.rmtree(start_dir(d), ignore_errors=True)
     return out
 
