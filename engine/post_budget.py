@@ -35,7 +35,7 @@ def config():
 
 
 # the structured stages a controller trial post runs as one whole edition (token plan S2/S3, 2026-12-22)
-CONTROLLER_PHASES = ("2_slide_build", "3_fact_pack", "4_cover_build")
+CONTROLLER_PHASES = ("2_slide_build", "3_fact_pack", "4_cover_build", "7_blind_review")
 
 
 def controller_trial(slug):

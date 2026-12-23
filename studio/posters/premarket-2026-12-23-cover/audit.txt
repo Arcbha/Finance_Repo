@@ -13,14 +13,13 @@
 ✓ Credit: no photo
 ✓ Size 4:5: 1080×1350
 ✓ One focal point: 0 data-hero
-✓ Depth (not flat): flat 32% · cinema 2.95
+✓ Depth (not flat): flat 30% · cinema 2.96
 ✓ Grid crop: all text ≥ 54 px from the sides
 ✓ Carousel chrome zones: top bar + footer left to the carousel
 ◦ Cover budget: 24 words · 5 groups  → taste signal: fix it or say in notes.md why the poster is better without it · studio/COVER-PLAYBOOK.md §6: ≤ 12 words in ≤ 3 groups (cards and object print as data-t=object)
-✓ Cover test: 5/5 · Nifty is the coral balloon that landed overnight — still whole, starting from the ground.
+◦ Cover test: missing/low: claim, tension, focal, oneThing, gap, typePx ? (≥ 120), contrast ? (≥ 7), score 0/5  → taste signal: fix it or say in notes.md why the poster is better without it · studio/COVER-PLAYBOOK.md — the carousel copies this block into its coverTest
 ◦ Cover story: missing: story.news, story.shows, story.why, story.mode (literal|metaphor|mix)  → taste signal: fix it or say in notes.md why the poster is better without it · studio/COVER-PLAYBOOK.md §8: the cover's picture comes from the news that follows; references lend the treatment only
 ✓ Cover route: None · last: midday-2026-12-21-cover abstract, evening-2026-12-21-cover direct
-✓ Editor art kept: keep · base studio/posters/premarket-2026-12-23-cover/assets/seedream/option-a-hi.png
 ✓ No SVG illustration: 0 SVG shapes (≤ 24 furniture) · 0 2D-canvas drawing calls
 ✓ No box behind Swipe: the footer sits on the picture
 ◦ Data becomes a world: missing: place, number, headline, no concept invented from the story alone (concepts[].from = "story")  → taste signal: fix it or say in notes.md why the poster is better without it · COVER-PLAYBOOK §10: the artist invents the picture from the story's own numbers — coverTest.world {place: what the market/company is in this picture, number: the headline number drawn as a physical thing, props: the other news as objects, headline: how the picture alone tells the claim} and ≥ 1 concept made from the story with no reference

@@ -6,14 +6,14 @@
       "component": "HOOK",
       "cite": "F14",
       "who": "Indian retail investors",
-      "dek": "Indian retail investors have yesterday's lower close as their starting point.",
+      "dek": "Nifty closed down 0.38% at 25,465.20. Today starts from that lower close.",
       "picture": {
         "subject": "Nifty market display",
         "kind": "market",
         "why": "Establishes the Indian market setting immediately."
       },
-      "title": "Nifty enters the morning after a fall",
-      "sub": "Indian retail investors have yesterday's lower close as their starting point.",
+      "title": "Nifty wakes up after a fall",
+      "sub": "Nifty closed down 0.38% at 25,465.20. Today starts from that lower close.",
       "fact": "F14 | Nifty 50 closed at 25,465.20 on Tue 22 Dec 2026, down 97.35 points or 0.38%. | Indian retail investors | S09 | — | OK · values 0.38% 09 14 2026 22 25,465.20 50 97.35",
       "layout": "full-bleed-caption",
       "medium": "chart",
@@ -21,15 +21,15 @@
         "ground": "#D9D0EE",
         "accent": "#EF6248"
       },
+      "poster": "premarket-2026-12-23-cover",
       "chromeColors": {
         "wm": "#1E1B33",
         "brand": "#1E1B33",
         "swipe": "#1E1B33",
         "wmBg": "#D9D0EE",
-        "swipeBg": "#D9D0EE"
+        "swipeBg": "#DDEEF3"
       },
-      "chromeBy": "engine-ground",
-      "poster": "premarket-2026-12-23-cover"
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -40,7 +40,7 @@
       "block": "para",
       "copy": [
         "Brent rose for a fifth session on Middle East tensions. That is more than $91 a barrel.",
-        "GIFT Nifty was at 25,512.50, +0.10% vs previous close of 25,488.00."
+        "GIFT Nifty was at 25,499.00, +0.04% vs previous close of 25,488.00."
       ],
       "picture": {
         "subject": "an oil cargo ship leaving a narrow strait at dawn",
@@ -49,13 +49,13 @@
         "medium": "editorial photograph, warm dawn light, sea haze"
       },
       "heading": "Brent crude climbs above $91 a barrel",
-      "fact": "F12 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions. | Indian retail investors | S03 | — | OK · values 03 12 2026 22 91 · `F90` | GIFT Nifty was at 25,512.50 at 23-Dec-2026 07:02 IST, +0.10% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25512.50 25488.00 +0.10% 25,512.50 25,488.00",
+      "fact": "F12 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions. | Indian retail investors | S03 | — | OK · values 03 12 2026 22 91 · `F90` | GIFT Nifty was at 25,499.00 at 23-Dec-2026 15:39 IST, +0.04% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25499.00 25488.00 +0.04% 25,499.00 25,488.00",
       "slot": "data",
       "marketMoves": {
         "GIFT Nifty": {
           "cite": "F90",
           "previousClose": "25488.00",
-          "value": "25512.50"
+          "value": "25499.00"
         }
       },
       "layout": "stack-top-left",
@@ -73,14 +73,19 @@
         "ground": "#FAFAFD",
         "accent": "#1F5F86"
       },
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-23/assets/seedream/premarket-2026-12-23-s2.png"
+      ],
+      "src": "studio/carousels/premarket-2026-12-23/build/slide-2.png",
+      "frame": 0,
       "chromeColors": {
         "wm": "#1E1B33",
         "brand": "#1F5F86",
-        "swipe": "#1E1B33",
+        "swipe": "#0E6B5E",
         "wmBg": "#FAFAFD",
         "swipeBg": "#FAFAFD"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -112,13 +117,28 @@
       },
       "blockFixed": true,
       "kicker": "Chips sold off",
-      "art": "Inside a semiconductor plant, stacked round silicon wafers on a metal rack under cold white light, a worker's gloved hand touching one edge, deep blue-black background, wide composition, no text or logos",
+      "art": "Inside a semiconductor plant, stacked round silicon wafers on a metal rack under cold white light, a worker's gloved hand touching one edge, deep blue-black background, wide composition, no text or logos The picture's main subject is the coral hot-air balloon: It drops steeply through open sky, cloth streaming upward and basket swinging, acting out AMD's 8% plunge. No text, no letters, no logos.",
       "motif": "circuit grid",
       "builtBy": "slide_build",
       "palette": {
         "ground": "#DDEEF3",
         "accent": "#A3254A"
       },
+      "coverEcho": {
+        "element": "the coral hot-air balloon",
+        "cover": "A large coral hot-air balloon, slightly slack, rests with its basket in a misty meadow under a wide lilac morning sky",
+        "s3": "It drops steeply through open sky, cloth streaming upward and basket swinging, acting out AMD's 8% plunge",
+        "context": "AMD falls 8% vs previous close"
+      },
+      "followCarrier": "the coral hot-air balloon: It drops steeply through open sky, cloth streaming upward and basket swinging, acting out AMD's 8% plunge",
+      "artRefs": [
+        "studio/posters/premarket-2026-12-23-cover/assets/seedream/option-a.png"
+      ],
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-23/assets/seedream/premarket-2026-12-23-s3.png"
+      ],
+      "src": "studio/carousels/premarket-2026-12-23/build/slide-3.png",
+      "frame": 0,
       "chromeColors": {
         "wm": "#1E1B33",
         "brand": "#A3254A",
@@ -126,14 +146,7 @@
         "wmBg": "#DDEEF3",
         "swipeBg": "#DDEEF3"
       },
-      "chromeBy": "engine-ground",
-      "coverEcho": {
-        "element": "the coral balloon",
-        "cover": "the coral balloon settled on the ground after its overnight fall, still whole",
-        "s3": "the same balloon caught mid-drop beside a rack of silicon wafers, cloth streaming upward",
-        "context": "AMD falls 8% vs previous close"
-      },
-      "followCarrier": "a printed wafer carrier tag clipped to the front of the silicon-wafer rack, the follow line set in accent type"
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -168,6 +181,11 @@
         "ground": "#F0EBF8",
         "accent": "#A3254A"
       },
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-23/assets/seedream/premarket-2026-12-23-s4.png"
+      ],
+      "src": "studio/carousels/premarket-2026-12-23/build/slide-4.png",
+      "frame": 0,
       "chromeColors": {
         "wm": "#1E1B33",
         "brand": "#A3254A",
@@ -175,7 +193,7 @@
         "wmBg": "#F0EBF8",
         "swipeBg": "#F0EBF8"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -210,6 +228,11 @@
         "ground": "#FAFAFD",
         "accent": "#1F5F86"
       },
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-23/assets/leader-anil-agarwal.jpg"
+      ],
+      "src": "studio/carousels/premarket-2026-12-23/build/slide-5.png",
+      "frame": 0,
       "chromeColors": {
         "wm": "#1E1B33",
         "brand": "#1F5F86",
@@ -217,7 +240,7 @@
         "wmBg": "#FAFAFD",
         "swipeBg": "#FAFAFD"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -252,6 +275,11 @@
         "ground": "#DDEEF3",
         "accent": "#A3254A"
       },
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-23/assets/seedream/premarket-2026-12-23-s6.png"
+      ],
+      "src": "studio/carousels/premarket-2026-12-23/build/slide-6.png",
+      "frame": 0,
       "chromeColors": {
         "wm": "#1E1B33",
         "brand": "#A3254A",
@@ -259,7 +287,7 @@
         "wmBg": "#DDEEF3",
         "swipeBg": "#DDEEF3"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -296,6 +324,11 @@
         "ground": "#F0EBF8",
         "accent": "#1F5F86"
       },
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-23/assets/seedream/premarket-2026-12-23-s7.png"
+      ],
+      "src": "studio/carousels/premarket-2026-12-23/build/slide-7.png",
+      "frame": 0,
       "chromeColors": {
         "wm": "#1E1B33",
         "brand": "#1F5F86",
@@ -303,7 +336,7 @@
         "wmBg": "#F0EBF8",
         "swipeBg": "#F0EBF8"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "end",
@@ -327,6 +360,8 @@
         "ground": "#FAFAFD",
         "accent": "#A3254A"
       },
+      "src": "studio/carousels/premarket-2026-12-23/build/slide-8.png",
+      "frame": 0,
       "chromeColors": {
         "wm": "#1E1B33",
         "brand": "#A3254A",
@@ -334,7 +369,7 @@
         "wmBg": "#FAFAFD",
         "swipeBg": "#FAFAFD"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-pixels"
     }
   ],
   "structure": {
@@ -375,5 +410,11 @@
     }
   ],
   "plannedBy": "editorial-coordinator",
-  "engineFields": true
+  "engineFields": true,
+  "leaderFace": {
+    "person": "Anil Agarwal",
+    "slide": 5,
+    "photo": "assets/leader-anil-agarwal.jpg",
+    "source": "https://en.wikipedia.org/wiki/Anil_Agarwal_(industrialist)"
+  }
 }

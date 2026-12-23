@@ -166,6 +166,11 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on midday-2026-12-18 by changing: `slides[3].chromeColors.swipeBg` → #F2F1EC; `slides[3].chromeColors.wmBg` → #F2F1EC; `slides[3].palette.ground` → #F2F1EC; `slides[6].chromeColors.swipeBg` → #F2F1EC
 - **Cleared before** on evening-2026-12-19 by changing: `slides[0].palette.accent` → #9E2F22; `slides[0].palette.ground` → #DDE7E9; `slides[1].textOn`; `slides[2].textOn`
 
+## Loop type clear — failed in 3 of the last 10 posts
+- **Last seen:** premarket-2026-12-23 — type over motion 0.196
+- **Cleared before** on premarket-2026-12-16-cover by changing: `motion.review` → pass: right hand opens under the chip, chip tilts, a heat-vapour wisp curls up, 
+- **Cleared before** on evening-2026-12-17-cover by changing: `(no spec change: assets, page or engine)`
+
 ## Poster cover — failed in 3 of the last 10 posts
 - **Needs:** python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
 - **Last seen:** midday-2026-12-21 — credit not in the caption: art; type

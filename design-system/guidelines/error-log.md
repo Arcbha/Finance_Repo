@@ -1390,8 +1390,8 @@ gate compares. Rehearse at least two different stories before a paid test.
 ## E-130 · 2026-12-23 · Enlarging one bought cover picture took 12 of the art stage's 14 minutes
 Symptom: test 16's art stage ran 14 minutes; its cover step was silent for 12 min 20 s, and test 17, which reused the enlarged copy,
 did the same step in 18 s. Cause: Real-ESRGAN on a runner with no GPU makes a ×4 copy of a 1280×1600 picture (208 tiles) that is then
-shrunk to ×1.69. Buying the slide pictures alongside would save 99 s at most. Rule: switch `14_fast_cover_upscale` (test slug only until
-the editor has seen both looks): a Seedream cover picture that needs less than ×2 is enlarged with Lanczos in about 2 s; the editor's art,
+shrunk to ×1.69. Buying the slide pictures alongside would save 99 s at most. Rule: switch `14_fast_cover_upscale` (on for every post since
+the editor chose it on 2026-12-23): a Seedream cover picture that needs less than ×2 is enlarged with Lanczos in about 2 s; the editor's art,
 photos and smaller pictures keep Real-ESRGAN. Check: engine/test_fast_upscale.py.
 
 ## E-131 · 2026-12-23 · A post stopped before its cover options, and the editor's picture never reached the cover
@@ -1446,3 +1446,64 @@ request ended "The assigned poster-artist stage did not complete."
 **Cause.** `studio_role.run_creative_director` recorded the model as "opus (creative-director)"; `studio_models.verify_roles` accepts "opus".
 **Rule.** A step records the plain model name of `studio/model-routing.json`.
 **Check.** `test_fresh_post.py::test_the_cover_step_records_a_model_the_final_check_accepts`.
+
+## E-141 · 2026-12-23 · The chosen cover was never applied: 40 calls for one engine command
+**Symptom.** premarket-2026-12-23, 09:09 IST: "Flash cover-select reached 40 calls without completing or recording the selection; no
+selection command is available". The post stopped with both covers bought.
+**Cause.** On the planner path the pick was a brief for a DeepSeek worker. The command that does it, `cover_build.py finish`, was named only in
+the handoff of the creative call, one run earlier.
+**Rule.** What one engine command does is run by the engine: `planner_studio_run.sh` applies the pick (`produce_end.py apply`) before a
+planner starts, and tells the planner it is done, or which command failed and why.
+**Check.** `test_live_pick.py::test_the_planner_path_applies_the_pick_in_code`.
+
+## E-142 · 2026-12-23 · A post's checks and its supervision cost more than its writing
+**Symptom.** premarket-2026-12-23 used 2.42 M Sol tokens and 71 DeepSeek requests before it stopped. The two plan calls were about 33,000 of
+those tokens. One worker spent 25 calls running checks that are Python.
+**Cause.** The post was not on the controller, so three planner sessions briefed and supervised workers for stages the engine runs alone.
+Nothing said how many model calls a post may make, or which stages may make none.
+**Rule.** The plan is one Sol call and at most one correction (`call_limits.LIMITS`). A controller stage whose model is "none" cannot reach a
+model at all (`produce.stage_env`), and `call_limits.POST_CALLS` names the only stages that may, with their counts.
+One list puts a post on the controller: a post named there but not in the planner's and the review's own lists stopped at the plan or at
+certify (rehearsal of premarket-2026-12-24, before its run).
+**Check.** `test_model_budget.py`; the rehearsal fails a stage that asks for more (`rehearse.over_budget`).
+
+## E-139 · 2026-12-23 · A post moved to the controller would have bought its cover call and covers again
+**Symptom.** Found offline before the run: premarket-2026-12-23 had its Opus answer and both covers saved, and the controller asked again.
+**Cause.** `produce.adopt` stopped at the slides stage, although that stage was already done, so it never looked at the saved cover call.
+**Rule.** Adoption passes over a finished stage it does not adopt itself. An unfinished or outdated one still ends it.
+**Check.** `test_produce.py::Adopt`.
+
+## E-137 · 2026-12-23 · Every controller post stopped at the fresh reader, with nothing else wrong
+**Symptom.** None of the 12 saved fresh reads passed (scores 2–3). Test 18 and others stopped at review after the repair round
+although the figures, desk, freshness and the clip passed.
+**Rule (Archit, decision card 2026-12-23: "Yes, finish as needs-repair").** After the review's one repair round, a post whose only
+open findings are the fresh reader's confusions, score or unsaid sentence finishes as needs-repair, with them listed on the job and
+in RM Inbox. Figures (preflight), the audit, the desk's own fixes and voice, freshness, the cover loop review, the slide review, a
+stale audit and a figure told twice still block. `engine/reader_accept.py`, read by produce.py (review), produce_end.py (certify)
+and jobs.py done; the marker is bound to the exports.
+**Check.** `engine/test_reader_accept.py`.
+
+## E-139 · 2026-12-23 · No saved post could be followed by a fresh reader; the lead story's fact was thrown away
+**Symptom.** The fresh reader passed none of 12 saved posts: terms nobody explained, moves with no cause, figures with nothing to size
+them, repeated lines. "Nvidia fell 5.3%", the night's lead, was marked DROPPED on all three pre-market posts of 22 and 23 December.
+**Cause.** The fact call returned bare figures, and read only paragraphs with a number, so the sentence that says why never reached any
+writer. `fig_meaning.names` read "(AI)" as the owner of Nvidia's 5.3% ("Nvidia was one of the biggest drags, with shares of the
+artificial intelligence (AI) chipmaker falling 5.3%"), and "Tuesday's" as a company.
+**Rule.** The calls already made carry each story's cause, background and comparison, kept only when an article says so; code reads the
+draft for repeats, unexplained terms and moves with no period (`engine/clear_copy.py`, switch `15_clear_copy`, test posts first). A slide
+that starts another story drops the old story's label with its picture.
+**Check.** `test_clear_copy.py`; `python3 engine/clear_copy.py <slug>` on any saved post.
+
+## E-140 · 2026-12-23 · The next morning's post was one switch list short of the code path, and no report said so
+**Symptom.** premarket-2026-12-24 was named in `10_lean_roles` only: all 17 stages would have run in the old planner loops.
+**Cause.** Posts are switched on in seven lists by hand, and `readiness.py` read the phases without the post's name.
+**Rule.** `engine/route_report.py` names the real maker of every stage from the build's own switches. It runs at 18:00 IST the evening
+before and at 06:45, and a pre-market post left on the old path is an alert.
+**Check.** `engine/test_route_report.py` (also fails when a controller post misses one of the lists).
+
+## E-143 · 2026-12-23 · The line under the headline hid the cover's subject, and the animation was bought and refused
+**Symptom.** premarket-2026-12-23, first real run past the cover choice: "the words sit over the moving part", one clip lost.
+**Cause.** The picture came back with its balloon higher than briefed. Code laid a white box behind the line, on top of the balloon.
+**Rule.** `cover_build.make_room`: words that run onto the subject first move up, then the picture moves down (at most 8 %), with 40 px
+of calm ground kept under them. The white box is the last resort.
+**Check.** `test_cover_build.py::CoverBuild::test_words_on_the_subject_move_off_it_before_any_plate`.

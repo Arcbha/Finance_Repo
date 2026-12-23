@@ -5,6 +5,7 @@ name: readiness
 on:
   schedule:
     - cron: '15 1 * * 1-5'          # 06:45 IST Mon–Fri
+    - cron: '30 12 * * *'           # 18:00 IST, the evening before: time left to correct a switch (2026-12-23)
   workflow_dispatch:
     inputs:
       slug: { description: 'post slug (default premarket-<today IST>)', required: false }
@@ -56,7 +57,8 @@ jobs:
           RM_CODEX_CONFIGURED: ${{ secrets.CODEX_AUTH_JSON != '' }}
           SLUG_IN: ${{ inputs.slug }}
         run: |
-          slug="${SLUG_IN:-premarket-$(date +%F)}"
+          # the next pre-market edition: today's in the morning run, the next market day's in the evening run
+          slug="${SLUG_IN:-$(python3 engine/route_report.py --next | head -n 1 | tr -d '# ')}"
           python3 engine/readiness.py --slug "$slug" --write | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Save to main
         env:

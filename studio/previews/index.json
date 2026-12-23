@@ -654,18 +654,53 @@
   {
    "slug": "premarket-2026-12-23",
    "kind": "carousel",
-   "title": "premarket-2026-12-23",
+   "title": "Nifty wakes up after a fall",
    "theme": "",
-   "audit": "CHOOSE",
+   "audit": "FAIL",
    "slides": [
     {
      "type": "image",
-     "src": "studio/posters/premarket-2026-12-23-cover/concepts/a.jpg",
-     "full": "studio/posters/premarket-2026-12-23-cover/concepts/a.jpg"
+     "src": "studio/previews/carousels/premarket-2026-12-23/01.jpg",
+     "full": "studio/carousels/premarket-2026-12-23/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-23/02.jpg",
+     "full": "studio/carousels/premarket-2026-12-23/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-23/03.jpg",
+     "full": "studio/carousels/premarket-2026-12-23/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-23/04.jpg",
+     "full": "studio/carousels/premarket-2026-12-23/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-23/05.jpg",
+     "full": "studio/carousels/premarket-2026-12-23/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-23/06.jpg",
+     "full": "studio/carousels/premarket-2026-12-23/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-23/07.jpg",
+     "full": "studio/carousels/premarket-2026-12-23/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-23/08.jpg",
+     "full": "studio/carousels/premarket-2026-12-23/out/08.png"
     }
    ],
    "caption": "Oil is getting costlier, US chip shares are falling, and Vedanta Aluminium has a buyback on the table.",
-   "rendered": "2026-12-23T02:19:23Z",
+   "rendered": "2026-12-23T10:44:00Z",
    "created": "2026-12-23T01:38:57Z",
    "coverOptions": {
     "poster": "premarket-2026-12-23-cover",

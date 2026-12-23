@@ -14,7 +14,7 @@ its file (filing.json, flow.json, desk.json, audit.txt), and Retry goes on from 
   python3 engine/flow_build.py run <flow-YYYY-MM-DD[-vN]>
       exit 0 done · 1 stopped, the cause on the last line · 2 not handled (switch off, or no company's figures held): the planner
       runs the reel as before · 75 the desk's provider is limited, the time is in $RUNNER_TEMP/controller-waiting
-Switch: studio/model-routing.json economics.budget.phases "15_flow_build" (or phase_slugs for one reel).
+Switch: studio/model-routing.json economics.budget.phases "16_flow_build" (or phase_slugs for one reel).
 """
 import hashlib
 import json
@@ -31,7 +31,7 @@ import flow_facts  # noqa: E402
 import flow_filing  # noqa: E402
 import flowviz  # noqa: E402
 
-PHASE = "15_flow_build"
+PHASE = "16_flow_build"
 SLUG = re.compile(r"flow-(\d{4}-\d{2}-\d{2})(-v\d+)?")
 TRIES = 12                    # companies tried before the reel goes back to the planner
 SMALL = 1.0                   # a band under ₹1 of ₹100 joins its neighbour: too thin to read
