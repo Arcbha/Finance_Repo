@@ -1326,6 +1326,20 @@ def payment_problems(texts):
             if re.search(r"\b(?:paid|spent|cost|pays?|spends?)\s+(?:this|that|it)(?:\s+much)?\s*(?:$|[.!?…])", t, re.I)]
 
 
+NEG = re.compile(r"\b(?:didn't|didn’t|did not|wasn't|wasn’t|was not|weren't|isn't|isn’t|is not|aren't|don't|doesn't|"
+                 r"won't|can't|never|nothing|no one|nobody|not)\b", re.I)
+
+
+def negative_lines(s):
+    """the headline-like lines that say what did not happen (gate "Say what happened"); also read when the words are written
+    (slide_build.problems), before a picture is bought"""
+    if s.get("type") == "meme":
+        return []
+    cp = [str(x) for x in (s.get("copy") or [])]
+    heads = [s.get(k) for k in ("title", "kicker", "sub", "text", "line", "label")] + cp[:2] + [x for x in cp[2:] if len(x.split()) <= 12]
+    return [t for h in heads if h and NEG.search(t := str(h).replace("*", ""))]
+
+
 def english_problems(s, texts):
     if (s.get("slot") not in ("explainer", "proof", "signature-return", "data", "signature-follow") and not str(s.get("component", "")).startswith("BODY")) or s["type"] == "meme":
         return []
@@ -2026,18 +2040,7 @@ def audit(slug, d, spec, slides, theme, meas):
     # never what didn't ("India didn't change today" ✗ → "The AI scare paid India" ✓). Checked on the cover title/kicker/sub,
     # statement text, figure/chart titles, the end line, and on clip/end slides copy[0..1] (kicker + heading by convention)
     # plus any copy line ≤ 12 words (rehooks, closers). Meme captions keep their native voice.
-    NEG = re.compile(r"\b(?:didn't|didn’t|did not|wasn't|wasn’t|was not|weren't|isn't|isn’t|is not|aren't|don't|doesn't|"
-                     r"won't|can't|never|nothing|no one|nobody|not)\b", re.I)
-    neg_bad = []
-    for n, s in enumerate(slides, 1):
-        if s["type"] == "meme":
-            continue
-        heads = [s.get(k) for k in ("title", "kicker", "sub", "text", "line", "label")]
-        cp = [str(x) for x in (s.get("copy") or [])]
-        heads += cp[:2] + [x for x in cp[2:] if len(x.split()) <= 12]
-        for h in heads:
-            if h and NEG.search(str(h).replace("*", "")):
-                neg_bad.append(f"slide {n}: '{str(h).replace('*', '')[:44]}'")
+    neg_bad = [f"slide {n}: '{x[:44]}'" for n, s in enumerate(slides, 1) for x in negative_lines(s)]
     check("Say what happened", not neg_bad, "; ".join(neg_bad[:4]) or "headlines state what happened",
           "headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)")
     # visual rotation inside a post (editor 2026-11-17): no two neighbouring slides share a look, and every post has one

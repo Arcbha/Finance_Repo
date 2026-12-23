@@ -145,8 +145,18 @@ def slide_line(r):
     """the slide-2 sentence editorial.market_issues reads: name, value and "<±x.xx%> vs previous close" together"""
     # "… of <close>": the audit's Plain English asks "% of what?" of a % with no "of" (test 7 of premarket-2026-12-22)
     # what it is, in the same line (test 18's reader: "GIFT Nifty is never explained")
-    return (f"GIFT Nifty, Nifty futures traded overnight at GIFT City, was at {fmt(r['value'])}, {r['pct']} vs previous close "
+    # in few words: the longer wording made slide 2 a 4-line paragraph (gate "Paragraphs": 3), rehearsed 2026-12-23
+    return (f"GIFT Nifty (overnight Nifty futures) was at {fmt(r['value'])}, {r['pct']} vs previous close "
             f"of {fmt(r['previousClose'])}.")
+
+
+PARA = 180          # characters a composed paragraph holds in its three lines (engine/compose.py, about 62 a line)
+
+
+def fitting_line(r, others):
+    """slide_line, without its explanation when the slide's own sentences leave no room for it in three lines"""
+    line = slide_line(r)
+    return line if len(" ".join([*map(str, others), line])) <= PARA else line.replace(" (overnight Nifty futures)", "")
 
 
 def add_to_notes(slug, r):
@@ -183,9 +193,8 @@ def apply(slug, slides):
         return False
     s = slides[1]
     s["marketMoves"] = {"GIFT Nifty": {"cite": KEY, "previousClose": r["previousClose"], "value": r["value"]}}
-    line = slide_line(r)
     copy = [c for c in (s.get("copy") or []) if "GIFT Nifty" not in str(c)]
-    s["copy"] = copy + [line]
+    s["copy"] = copy + [fitting_line(r, copy) if s.get("block", "para") == "para" else slide_line(r)]
     # the reading is re-taken on every run: an older GIFT segment is replaced, never kept (test 16, 2026-12-22: the line said
     # +0.33% from the 01:23 reading while the fact still held the 00:46 one at +0.28% → "numbers outside fact" at render)
     base = re.sub(r"\s*·?\s*`" + KEY + r"`\s*\|.*$", "", str(s.get("fact") or ""), flags=re.S)

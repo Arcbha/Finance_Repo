@@ -51,7 +51,8 @@ light, ground; no letters, numbers or logos in the picture>", "motif": "<the pos
 Rules: each slide keeps its ROLE (e.g. "five moves" = a numbered list of five moves, "what to watch" = tomorrow's triggers),
 never one fact in its place; a heading says what happened and why it matters in plain words, the figure where it helps — not a
 data label; explain any term a 14-year-old would not know (ISDS, GIFT Nifty, buyback) or leave it out; count words over heading, dek and every row cell, item and bullet (respect each word_limit); every figure copied exactly from the slide's own fact rows (no rounding, no arithmetic, no figure from another row);
-keep a figure's sign and direction; one body block a slide (≤ 5 rows, 3–5 items or bullets, para ≤ 3 sentences); neighbouring slides never share a layout; follow the brief's picture idea when it gives one."""
+keep a figure's sign and direction; one body block a slide (≤ 5 rows, 3–5 items or bullets, para ≤ 3 sentences); headings and body sentences say what happened, never what did not (no "not", "no one", "nothing");
+every % in the body says what it is a % of, with the word of; neighbouring slides never share a layout; follow the brief's picture idea when it gives one."""
 
 
 def folder(slug):
@@ -201,6 +202,11 @@ def problems(n, s, prev, nxt, pack, allowed):
         out.append(f"{total} words exceed the shipped length of {copy_limit(s)}")
     if total > limit:
         out.append(f"{total} words on the slide (≤ {limit})")
+    import carousel                          # two copy gates of the render, read here before a picture is bought (E-132)
+    out += [f"'{x[:60]}' says what did not happen: say what did" for x in carousel.negative_lines(s)]
+    labels = {str(x) for x in s.get("labels") or []}
+    out += [x + (" (name it with the word of: “17% of …”)" if x.startswith("% of what") else "")
+            for x in carousel.english_problems({"type": "", **s}, [str(x) for x in s.get("copy") or [] if str(x) not in labels])]
     import grammar
     pp = grammar.picture_problem(s) if s.get("type") != "end" else ""
     if pp:

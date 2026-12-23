@@ -1376,6 +1376,17 @@ asked only for "this post's own line" and `validate` checked only that one exist
   box is shown whole, never cut to the box.
 - Check: `engine/test_repair_round.py`, `engine/test_leader_record.py`.
 
+## E-132 · 2026-12-23 · A second new story found what the first could not: text past the grid crop, and one follow sentence for every post
+**Symptom.** Rehearsing premarket-2026-12-23-v9 from its real plan and cover answer: "Grid crop" (a text box from 60 with a width of 972
+ends at 1032) after both covers were bought; "slide 3's follow carrier echoes premarket-2026-12-22"; and the longer GIFT Nifty sentence made
+slide 2 a four-line paragraph. "Say what happened" and "Plain English" failed slide 3's words only at the render, after every picture was bought;
+`slide_build.problems` now reads both when the words are written.
+**Cause.** `cover_build.SIDE` was 48 while the gate asks for 54. `slide_fields.cover_echo` wrote one fixed carrier sentence, so every second
+post echoed the first. The new GIFT Nifty wording was not measured.
+**Rule.** A limit a render gate checks is the same number where the box is made. Code never writes one fixed phrase into a field a freshness
+gate compares. Rehearse at least two different stories before a paid test.
+**Check.** `test_fresh_post.py::test_two_posts_never…`, `::test_cover_text_ends_inside_the_profile_grid`, `test_gift_nifty.py`.
+
 ## E-130 · 2026-12-23 · Enlarging one bought cover picture took 12 of the art stage's 14 minutes
 Symptom: test 16's art stage ran 14 minutes; its cover step was silent for 12 min 20 s, and test 17, which reused the enlarged copy,
 did the same step in 18 s. Cause: Real-ESRGAN on a runner with no GPU makes a ×4 copy of a 1280×1600 picture (208 tiles) that is then

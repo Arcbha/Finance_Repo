@@ -38,7 +38,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
-W, H, BAND, FOOT, SIDE = 1080, 1350, 124, 92, 48
+W, H, BAND, FOOT, SIDE = 1080, 1350, 124, 92, 54       # SIDE: poster.GRID_EDGE, the profile grid's crop
 CLAIM_WORDS, CLAIM_MIN_PX, DEK_WORDS = 9, 80, 26      # 9: the claim becomes slide 1's title (edition.copy_errors)
 KINDS = ("same-art", "wild")
 DATE_LABEL = re.compile(r"^\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December) · (Open|Close)$")
@@ -59,7 +59,26 @@ def load(slug):
     d = folder(slug)
     spec = json.loads((d / "cover-spec.json").read_text())
     short_dek(spec)
+    in_grid(spec)
     return d, spec, json.loads((d / "color.json").read_text())
+
+
+def in_grid(spec):
+    """text boxes end inside the profile grid's crop (gate "Grid crop"): a box from 60 with a width of 972 ended at 1032, and the
+    render refused it after both pictures were bought (premarket-2026-12-23-v9, 2026-12-23). → [option ids changed]"""
+    done = []
+    for o in (spec or {}).get("options") or []:
+        for k in ("label", "claim", "dek"):
+            b = o.get(k)
+            if not isinstance(b, dict) or not isinstance(b.get("x"), (int, float)):
+                continue
+            was = (b["x"], b.get("w"))
+            b["x"] = max(b["x"], SIDE)
+            if isinstance(b.get("w"), (int, float)):
+                b["w"] = min(b["w"], W - SIDE - b["x"])
+            if was != (b["x"], b.get("w")):
+                done.append(o.get("id"))
+    return sorted(set(done), key=str)
 
 
 def short_dek(spec):

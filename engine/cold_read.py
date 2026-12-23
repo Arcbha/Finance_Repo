@@ -88,7 +88,9 @@ already saw against the pack:
 - each slide says one clear thing a first-time investor follows; every company by its full listed name; no hype, no advice
   (no buy/sell/target, nothing SEBI would read as a tip); the source outlet is never named;
 - the cover's claim is paid off; slide 3 carries the follow footer; the post ends on the closing slide then the solo follow slide.
-At most 3 fixes, each naming the slide and the exact change. Also describe, for the review record, in one full sentence each:
+At most 3 fixes, each naming the slide and the exact change. Wording you propose is checked by code: it uses only figures of
+CONFIRMED facts, keeps the slide's `who` in its words, at most 16 words a sentence and 2 sentences in a dek. The sentence that starts
+"GIFT Nifty" is written by code from market data: do not reword it. Also describe, for the review record, in one full sentence each:
 "slide3" (what slide 3's picture shows, how it carries the words, whether every line reads in full) and "rule" (the house rule
 above you checked hardest and what on which slide met or broke it). Add one more key to the same JSON object:
 "desk": {{"figures": [{{"slide": 2, "figure": "25,728.55", "fact": "F01 or none", "ok": true}}],

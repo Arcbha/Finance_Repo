@@ -11,6 +11,7 @@ bought, pushed or published. A stage that fails is reported and worked round, so
   python3 engine/rehearse.py <slug> --fresh            a brand-new post with the same story: only what the plan and the slide
                                                        words write is kept, everything an earlier planner left behind is dropped
       --review pass|fail     the stand-in review (default pass; fail = two findings, the build must stop at review)
+      --review repair        the stand-in review names words, a cover line and the clip; the repair round answers them, then it passes
       --fault leader         the creative answer never names the leader: no picture may be bought
       --fault photo          no photo of the leader is found: the art stage must stop before a slide picture is bought
       --fault image          Seedream refuses every slide picture: the art stage must not pass
@@ -312,6 +313,43 @@ class Studio:
         shutil.rmtree(self.work, ignore_errors=True)
 
 
+ROUND = """
+import json, sys
+sys.path.insert(0, "engine")
+import repair_round as rr
+
+def send(message):
+    out = {}
+    for r in json.loads(message.split("Slides to fix:\\n", 1)[1].rsplit("\\n\\nReturn", 1)[0]):
+        s = r["slide"]
+        if r["n"] == 1:
+            last = s["claim"][-1].split()                    # other words, the same figures, no longer than before
+            out["1"] = {"set": {"claim": s["claim"][:-1] + [" ".join(last[:-1] if len(last) > 2 else last[::-1])]}}
+            continue
+        k = next(k for k in ("copy", "bullets", "items", "rows") if s.get(k))
+        out[str(r["n"])] = {"set": {k: s[k][1:] + s[k][:1] if len(s[k]) > 1 else [s[k][0].rstrip(".") + " now."]}}
+    return [out, {}]
+rr.send = send
+got = rr.after_failure(sys.argv[1], "review") or {}
+print("\\n".join(["· repaired " + x for x in got.get("fixed") or []] + ["✗ " + x for x in rr.lines(got)] if got else ["✗ no repair round"]))
+sys.exit(0 if got.get("retry") else 1)
+"""
+
+
+def repair_findings(sb, slug, parts):
+    """the review's answer with three things to repair, on words this post prints"""
+    spec = json.loads((sb / "studio/carousels" / slug / "carousel.json").read_text())
+    plan = json.loads((sb / "studio/posters" / f"{slug}-cover" / "cover-spec.json").read_text())
+    o = next(x for x in plan["options"] if x["id"] == plan["chosen"])
+    first, later = (json.loads(x) for x in parts)
+    s5 = spec["slides"][4]
+    line = next(x for k in ("copy", "bullets", "items") for x in s5.get(k) or [] if isinstance(x, str))
+    first["confusions"] = [{"slide": 1, "line": " ".join(o["claim"]["lines"]).replace("*", ""), "why": "a phrase I had to decode"},
+                           {"slide": 5, "line": line, "why": "a term never explained"}]
+    later["motion"]["review"] = "fail: the object smears into a half-transparent patch halfway through"
+    return [json.dumps(first), json.dumps(later)], json.dumps({**first, **later})
+
+
 def clean_env(sock):
     env = {k: v for k, v in os.environ.items() if not SECRET.search(k)}
     return {**env, "RM_STUDIO_ROLE_SOCKET": sock, "RM_CONTROLLER_TEST": "1", "GIT_ALLOW_PROTOCOL": "none", "PYTHONWARNINGS": "ignore", "OMP_THREAD_LIMIT": "1",
@@ -348,6 +386,7 @@ def work_round(sb, slug, stage, answer):
 
 
 def run(slug, new=False, review="pass", fault=None, until=None, keep=None):
+    os.environ.update(REQ="rehearsal", GITHUB_RUN_ID="1", GITHUB_RUN_ATTEMPT="1")       # a build of its own: no half-sent request of the last one
     sb = scratch(slug, keep, photo=fault != "photo")
     studio = None
     report = {"slug": slug, "fresh": new, "review": review, "fault": fault, "stages": []}
@@ -357,7 +396,7 @@ def run(slug, new=False, review="pass", fault=None, until=None, keep=None):
         on_controller(sb, slug)
         sys.path.insert(0, str(sb / "engine"))
         answer = creative_answer(sb, slug, leader=fault != "leader", source=source)
-        studio = Studio(sb, slug, answer, review_answer(slug, review == "pass"), fail_images=fault == "image")
+        studio = Studio(sb, slug, answer, review_answer(slug, review != "fail"), fail_images=fault == "image")
         import produce                                                   # the scratch copy's own stages
         if not Path(produce.__file__).is_relative_to(sb):
             raise SystemExit("the rehearsal loaded the wrong engine")
@@ -367,6 +406,17 @@ def run(slug, new=False, review="pass", fault=None, until=None, keep=None):
             print("no job record: " + (r.stderr or r.stdout).strip()[-200:])
         stages = produce.stages_for(slug)
         for st in stages[[s.name for s in stages].index(FROM):]:
+            if st.name == "review" and review == "repair":
+                (sb / "studio/carousels" / slug / ".repair-round.json").unlink(missing_ok=True)      # the last real build's round
+                good, studio.review = studio.review, repair_findings(sb, slug, studio.review[0])
+                subprocess.run([sys.executable, *produce.fill("engine/cold_read.py run {slug}", slug).split()], cwd=sb, env=env, capture_output=True)
+                t0 = time.time()
+                r = subprocess.run([sys.executable, "-c", ROUND, slug], cwd=sb, env=env, capture_output=True, text=True)
+                said = [x for x in r.stdout.splitlines() if x.startswith(("· ", "✗ "))] or r.stderr.strip().splitlines()[-3:]
+                report["stages"].append({"stage": "repair round", "ok": r.returncode == 0, "rc": r.returncode, "seconds": round(time.time() - t0),
+                                         "asked": {}, **({"stopped_by": said} if r.returncode else {})})
+                print(f"{'✗' if r.returncode else '✓'} repair round · {round(time.time() - t0)} s\n    " + "\n    ".join(x[:420] for x in said), flush=True)
+                studio.review = good
             t0, before = time.time(), len(studio.calls)
             cmd = [produce.fill(x, slug) for x in st.cmd]
             if cmd[0] == "python3":
@@ -414,7 +464,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("slug")
     ap.add_argument("--fresh", action="store_true")
-    ap.add_argument("--review", choices=("pass", "fail"), default="pass")
+    ap.add_argument("--review", choices=("pass", "fail", "repair"), default="pass")
     ap.add_argument("--fault", choices=("leader", "photo", "image"))
     ap.add_argument("--until")
     ap.add_argument("--keep")
