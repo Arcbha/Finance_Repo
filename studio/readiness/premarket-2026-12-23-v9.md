@@ -1,8 +1,8 @@
-# Readiness · premarket-2026-12-23-v9 · 2026-12-23T05:49+05:30
+# Readiness · premarket-2026-12-23-v9 · 2026-12-23T06:11+05:30
 
 **partial optimisation trial** · model calls for this report: 0
 
-Deployed: `185dc620` build-now: running build-20261223-054153-premarket-2026-12-23-v9 (2026-12-23T05:48:16+05:30)
+Deployed: `30e270bb` build-now: running build-20261223-060446-premarket-2026-12-23-v9 (2026-12-23T06:08:30+05:30)
 
 ## Deployed pieces
 - ✓ PR 4 · execution limits (Sol/Sonnet/Opus)
@@ -33,7 +33,7 @@ Deployed: `185dc620` build-now: running build-20261223-054153-premarket-2026-12-
 - Codex: {"login": true}
 
 ## Market data
-- session 2026-12-22 · mode observe · missing: no completed 22 Dec session yet for Nifty 50
+- session 2026-12-22 · mode observe · in: Nifty 50 25465.20 (-0.38%), Sensex 82756.25 (-0.63%)
 
 ## Limits
 - plan: ['sol', 'claude-sonnet'] ≤ 3 calls, ≤ 1 turns
@@ -53,4 +53,3 @@ Deployed: `185dc620` build-now: running build-20261223-054153-premarket-2026-12-
 
 ## Warnings
 - DeepSeek: no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)
-- market data: no completed 22 Dec session yet for Nifty 50 (mode observe)

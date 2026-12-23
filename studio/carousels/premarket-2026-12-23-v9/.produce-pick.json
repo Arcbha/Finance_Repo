@@ -1,0 +1,23 @@
+{
+  "step": "pick",
+  "status": "failed",
+  "problems": [
+    "cover: could not show the options in RM Inbox: ✗ no cover options for premarket-2026-12-23-v9: run `python3 engine/poster.py concepts <cover>` first"
+  ],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 0.2,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-23-v9-cover/concepts/concepts.json": "e1e909c94153c2e568173202eb29b6a2a0b1a6a19699dfe001e4eda1aa854fcf"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23-v9/.cover-pick": null
+  },
+  "at": "2026-12-23T00:42:33+00:00",
+  "req": "build-20261223-060446-premarket-2026-12-23-v9",
+  "attempt": "51209758275.1"
+}

@@ -1,14 +1,12 @@
 {
   "step": "options",
-  "status": "failed",
-  "problems": [
-    "option a: Seedream failed — Seedream's answer arrived broken (IncompleteRead)."
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "seedream",
-      "seconds": 38.1,
-      "rc": 1
+      "seconds": 48.5,
+      "rc": 0
     }
   ],
   "inputs": {
@@ -16,9 +14,9 @@
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-23-v9-cover/cover-spec.json": "75a82dccc4949cf3e087b4e1eb4feb76f649b9beef0f2cd6efe5229c34694e6b"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-23-v9-cover/concepts/concepts.json": null
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-23-v9-cover/concepts/concepts.json": "e1e909c94153c2e568173202eb29b6a2a0b1a6a19699dfe001e4eda1aa854fcf"
   },
-  "at": "2026-12-23T00:20:24+00:00",
-  "req": "build-20261223-054153-premarket-2026-12-23-v9",
-  "attempt": "51205711847.1"
+  "at": "2026-12-23T00:42:32+00:00",
+  "req": "build-20261223-060446-premarket-2026-12-23-v9",
+  "attempt": "51209758275.1"
 }
