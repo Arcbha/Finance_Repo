@@ -76,7 +76,6 @@ def test_run_writes_pack_and_note(monkeypatch, tmp_path):
     assert json.loads((tmp_path / "studio/flowviz/flow-2026-12-23/facts-pack.json").read_text())["latest"] == "Sep 2026"
 
 
-def test_routing_trial_is_tomorrow_only():
+def test_routing_on_for_every_flow_reel():
     r = json.loads((Path(__file__).resolve().parents[1] / "studio/model-routing.json").read_text())
-    b = r["primary"]["economics"]["budget"]
-    assert b["phases"]["9_flow_facts"].startswith("off") and b["phase_slugs"]["9_flow_facts"] == ["flow-2026-12-23"]
+    assert r["primary"]["economics"]["budget"]["phases"]["9_flow_facts"].startswith("on")   # S8d, 2026-12-23
