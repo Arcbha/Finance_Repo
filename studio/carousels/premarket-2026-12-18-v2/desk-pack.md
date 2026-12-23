@@ -18,10 +18,10 @@
 
 ## Planned words, slide by slide
 1. US chips rally as India sleeps | Nvidia jumped more than 11% on Thursday. GIFT Nifty was up 0.29% at 6:33 am. | Nvidia jumped more than 11% on Thursday. GIFT Nifty was up 0.29% at 6:33 am.  [cites F01]
-2. Nasdaq closes Thursday at 24420.18 | Indian tech investors saw buying return to shares battered by a prolonged selloff.  [cites F01]  [41 of at most 50 words]
+2. Nasdaq closes Thursday at 24420.18 in chip rally | Indian tech investors saw buying return to battered US chip shares.  [cites F01]  [42 of at most 50 words]
 3. Accenture's consulting revenue reaches $9.82 billion | Indian IT stock holders have a fresh clue about demand for consulting.  [cites F08]  [39 of at most 50 words]
 4. Nifty ends a volatile Thursday largely flat | Indian retail investors saw buying in healthcare and banking offset losses in IT.  [cites F04]  [45 of at most 50 words]
 5. Spot gold climbs to $3,706.70 per ounce | Gold holders saw a weaker dollar support prices, while possible US rate hikes limited gains.  [cites F12]  [44 of at most 50 words]
 6. Voltamp Transformers gets ₹341.5 crore letter of intent | Voltamp shareholders have a potential supply project from Gujarat's power transmission utility.  [cites F14]  [46 of at most 50 words]
-7. Bank of England holds interest rate at 4% | Indian investors tracking global rates can watch UK inflation for clues about future rate decisions.  [cites F16]  [33 of at most 38 words]
+7. Bank of England holds interest rate at 4% | Indian investors tracking global rates can watch UK inflation for clues about future rate decisions.  [cites F16]  [36 of at most 38 words]
 8. Follow The Rupee Magazine for more global market cues. | Tomorrow brings Indian investors another look at chip stocks, gold and global rates.  [cites F90]

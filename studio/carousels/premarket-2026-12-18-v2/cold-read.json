@@ -1,93 +1,80 @@
 {
-  "export": "caa59539dea0cc829be634cd95201bd7fa6d1c6917e002627da3b896d3f69e33",
+  "export": "80acab1a58ca77f2b79d69b5ee19926b877c2d974ffbab05aba48f35eaf8d6bd",
   "reader": "sonnet",
-  "at": "2026-12-23T23:13:30+00:00",
-  "what": "US chip stocks rallied on Thursday and GIFT Nifty was up 0.29% early the next morning, after the Nifty ended Thursday largely flat, alongside separate news on Accenture, gold, Voltamp and the Bank of England.",
-  "why": "The slides say healthcare and banking gains offset IT losses in India, a weaker dollar and the closing of bets against gold lifted gold, and cheaper energy eased UK inflation worries, but they give no clear reason for the chip rally.",
-  "soWhat": "I might expect a slightly firmer start for the Nifty and should watch IT stocks, chip stocks, gold and global rates.",
+  "at": "2026-12-23T23:34:49+00:00",
+  "what": "US chip shares rallied on Thursday while the Nifty ended largely flat, and separate updates covered Accenture's consulting revenue, gold, a Voltamp Transformers letter of intent and the Bank of England holding rates at 4%.",
+  "why": "The slides say buying returned to battered chip shares without saying what triggered it, healthcare and banking gains offset IT losses in India, and a weaker dollar and traders closing bets against gold supported its price.",
+  "soWhat": "As an Indian investor, I might expect a slightly higher open based on GIFT Nifty, and I can watch Accenture for IT demand, gold, Voltamp's potential order and global rates.",
   "confusions": [
-    {
-      "slide": 1,
-      "line": "Nvidia jumped more than 11% on Thursday.",
-      "why": "No later slide mentions Nvidia or this figure, so I never learn why it jumped."
-    },
-    {
-      "slide": 2,
-      "line": "Nasdaq closes Thursday at 24420.18",
-      "why": "No change is given, so I cannot tell from the headline whether the Nasdaq rose or fell, or by how much."
-    },
-    {
-      "slide": 2,
-      "line": "Indian tech investors saw buying return to shares battered by a prolonged selloff.",
-      "why": "The shares are not named. I had to guess whether they are Indian tech shares or US chip shares, and slide 4 says Indian IT stocks fell on Thursday."
-    },
-    {
-      "slide": 3,
-      "line": "Accenture's consulting revenue reaches $9.82 billion",
-      "why": "The slide does not say what period this revenue covers, such as a quarter or a year."
-    },
-    {
-      "slide": 3,
-      "line": "Demand for consulting services drove the beat.",
-      "why": "It is circular, since consulting revenue is said to be high because of consulting demand, and 'beat' is market jargon."
-    },
     {
       "slide": 5,
       "line": "Gold climbed 1.3% of its value from the earlier trading level.",
-      "why": "The wording is muddled, and 'the earlier trading level' does not say which time or day the rise is measured from."
+      "why": "\"1.3% of its value\" is awkward, and \"the earlier trading level\" does not say which price or time gold is being compared with."
     },
     {
       "slide": 6,
-      "line": "GETCO awarded the letter of intent (a formal offer to supply)",
-      "why": "A buyer awarding an 'offer to supply' is backwards to me. I cannot tell whether the order is confirmed, especially as the slide also calls it a 'potential' project and then 'the order'."
+      "line": "GETCO awarded the letter of intent (a formal offer to supply) for power transformers.",
+      "why": "A buyer awarding an \"offer to supply\" reads backwards, and I had to guess whether this is a confirmed order, especially as the slide also says \"potential supply project\" and \"will execute the order\"."
     },
     {
       "slide": 7,
-      "line": "Economists had expected 4.25%.",
-      "why": "The headline says the rate was held at 4%, but the slide never says economists had expected an increase, so I had to work that out."
+      "line": "Cheaper energy eased UK inflation worries.",
+      "why": "The slide does not directly say this is why the rate was held when a rise was expected, so I had to make that link myself."
     }
   ],
   "repeats": [],
   "score": 3,
   "freshness": {
     "elements": [
-      "giant iridescent silicon wafer disc rising like a sun behind rooftops on the cover",
-      "rooftop skyline with water tanks and two lit windows along the foot of the cover",
-      "pale text rectangle laid across the wafer under the headline",
-      "flat painted trading floor with silhouetted figures and hanging screens in a top picture band",
-      "chip icon on a hanging screen",
+      "sun disc on a horizon, here a giant chip wafer rising behind rooftops on the cover",
+      "apartment rooftops with water tanks and lit windows along the cover foot",
+      "pale translucent plate carrying the cover's figures across the picture",
       "top picture band above headline, dek and body",
-      "silicon wafer as a tabletop ringed by hands and open notebooks",
-      "candlestick chart screen strip fading out of the foot of slide 4",
-      "stacked gold bar pyramid beside a folded banknote",
-      "transformer shop floor photo across the upper half with a caption below",
-      "classical colonnade facade with a street lamp receding in perspective",
-      "soft radial glow on the closing ground"
+      "flat painted trading floor with screens and silhouetted figures (slide 2)",
+      "chip wafer as a meeting table ringed by hands and notebooks (slide 3)",
+      "candlestick screen strip across the foot (slide 4)",
+      "stacked gold bars beside a folded banknote (slide 5)",
+      "transformer shop floor photo across the upper half fading into a caption at the foot",
+      "receding stone colonnade with a street lamp (slide 7)",
+      "flat pale grounds changing from slide to slide"
     ],
     "resting_hits": [],
     "verdict": "PASS",
-    "why": "Nothing is listed as resting, and the wafer-over-rooftops cover and picture-band story slides do not read as any recent post repeated."
+    "why": "Nothing is resting, and the wafer-over-rooftops cover and object-led picture bands do not read as a repeat of any post on the recent sheet."
   },
   "desk": {
-    "figures": [],
-    "fixes": [
+    "figures": [
       {
-        "slide": 6,
-        "change": "Replace the body with: \"Gujarat Energy Transmission Corporation Limited issued the letter of intent, signalling a planned order. Voltamp Transformers Limited will supply power transformers within 16 months of commencement.\""
-      },
-      {
-        "slide": 2,
-        "change": "Replace the dek with \"Indian tech investors saw buying return to battered US chip shares.\" and the first body sentence with \"Nvidia jumped more than 11% as US chipmakers rallied for a second session.\" Keep the GIFT Nifty sentence unchanged."
+        "slide": 4,
+        "figure": "AXISBANK 923.45, 10.20, 1.12% (inside the picture)",
+        "fact": "none",
+        "ok": false
       },
       {
         "slide": 3,
-        "change": "Replace the body with: \"Consulting revenue rose 5% in the quarter ended 30 November, beating the $9.63 billion estimate.\""
+        "figure": "$9.82 billion (no quarter or period shown)",
+        "fact": "F08",
+        "ok": false
       }
     ],
-    "slide3": "Slide 3 shows the cover's iridescent wafer again as a tabletop ringed by hands and notebooks, in a top band above the headline, dek, body and follow footer, and every line reads in full.",
-    "rule": "I checked hardest that the cover's claims are paid off: slide 2 delivers the US chip rally, but no inner slide mentions the Nvidia jump of more than 11% that the cover prints.",
-    "voice": "FAIL",
+    "fixes": [
+      {
+        "slide": 4,
+        "change": "Replace or crop the picture so no stock name, price, change or index level is readable; use an unlabelled candlestick chart."
+      },
+      {
+        "slide": 6,
+        "change": "Replace the body with: \"GETCO's letter of intent signals it plans to order Voltamp's power transformers. Voltamp must execute it within 16 months from the commencement date.\""
+      },
+      {
+        "slide": 3,
+        "change": "Replace the body with: \"Consulting revenue rose 5% in the quarter ended 30 November, topping analysts' $9.63 billion estimate.\" This adds the period and drops the unsupported claim about what drove the beat."
+      }
+    ],
+    "slide3": "Slide 3 shows the cover's chip wafer laid flat as a meeting table ringed by hands and notebooks, with the headline, dek, body and follow footer set below it and every line reading in full.",
+    "rule": "I checked hardest that every printed figure is confirmed and dated, and slide 4's picture breaks this with an unverified Axis Bank quote while slide 3 gives consulting revenue without its quarter.",
+    "voice": "PASS",
     "verdict": "FIX",
-    "why": "Slide 6 wrongly defines a letter of intent, the cover's Nvidia figure is never paid off and slide 3 omits the revenue period; slide 5's \"1.3% of its value from the earlier trading level\" and undated gold price also need attention in a later pass."
+    "why": "Fix the three items above, and also change slide 8's \"Tomorrow\" (the day after 18 December is a Saturday); as today is 24 December, this edition is stale if it has not already been published."
   }
 }

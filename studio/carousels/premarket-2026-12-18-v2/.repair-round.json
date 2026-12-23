@@ -1,7 +1,7 @@
 {
- "at": "2026-12-23T23:14:52+00:00",
- "req": "build-20261224-042835-premarket-2026-12-18-v2",
- "attempt": "51458709034.1",
+ "at": "2026-12-23T23:36:11+00:00",
+ "req": "build-20261224-045630-premarket-2026-12-18-v2",
+ "attempt": "51463441126.1",
  "asked": true,
  "stages": {
   "loop": {
@@ -19,77 +19,68 @@
    "retry": false,
    "seen": {
     "01.png": "8333925612cb8b93f271e716c0606b9290096c172ef40a0d73814f82a84f49a6",
-    "02.png": "d5c19683cecdab3dfa494ef5c3170ade6b3f1deec778853482a94868d3919600",
+    "02.png": "9dd7ba078a251cdc18ed8a93fd4064870711f8479abe6a00f83faecc674ddac2",
     "03.png": "0ebf846a5a78454bc4ffdcb53cdffb1975ee4e32136c082738d9b27faf16eee4",
     "04.png": "38527117a0df43d25ba5ae381001d50f0fe69fd5f9647b9e32ffa687ac56ee2e",
     "05.png": "977015d7f0c0dc742c97b247efd76278442520b922d4e5503291cdbeb5d15438",
     "06.png": "2bb4da4eb1cab034cfcc1b7d3af37644db6779d50bf4c19808fe7edfc6a6bc0c",
-    "07.png": "178fd47114ebf79604c5c3229579d701a7b2e1bfc9207d137ab9f595911d33be",
+    "07.png": "44dc66af4f19d80b9dcd677ca9c6fc3d4aae67136f1b575e9e244c8211585a6a",
     "08.png": "5d4294535e212411ea5969dfa58b6c4a29496c78f8b741bb33968e487329d987"
    },
    "pictures": [],
-   "clips_refused": "the action stopped for part of the clip"
+   "clips_refused": "cover loop: the words sit over the moving part"
   },
   "review": {
    "status": "done",
    "fixed": [
-    "slide 7: copy rewritten",
-    "slide 2: heading rewritten; dek rewritten"
+    "slide 3: heading rewritten",
+    "slide 6: dek, copy rewritten",
+    "slide 7: copy rewritten"
    ],
    "left": [
     {
-     "owner": "copy",
-     "slide": 1,
-     "what": "reader: “Nvidia jumped more than 11% on Thursday.” — No later slide mentions Nvidia or this figure, so I never learn why it jumped. [repair refused: the new dek does not fit where the old one stood]",
+     "owner": "art or engine",
+     "slide": 4,
+     "what": "desk: Replace or crop the picture so no stock name, price, change or index level is readable; use an unlabelled candlestick chart.",
      "drop": []
     },
     {
-     "owner": "copy",
-     "slide": 3,
-     "what": "reader: “Accenture's consulting revenue reaches $9.82 billion” — The slide does not say what period this revenue covers, such as a quarter or a year. [repair refused: adds: % of what? 'Consulting revenue rose 5% in the quarte' (name it with the word of: “17% of …”); 5 % appears in both ‘Accenture consulting revenue reaches $9.82 b’ and ‘Consulting revenue rose 5% in the quarter en’]",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 3,
-     "what": "reader: “Demand for consulting services drove the beat.” — It is circular, since consulting revenue is said to be high because of consulting demand, and 'beat' is market jargon. [repair refused: adds: % of what? 'Consulting revenue rose 5% in the quarte' (name it with the word of: “17% of …”); 5 % appears in both ‘Accenture consulting revenue reaches $9.82 b’ and ‘Consulting revenue rose 5% in the quarter en’]",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 3,
-     "what": "desk: Replace the body with: \"Consulting revenue rose 5% in the quarter ended 30 November, beating the $9.63 billion estimate.\" [repair refused: adds: % of what? 'Consulting revenue rose 5% in the quarte' (name it with the word of: “17% of …”); 5 % appears in both ‘Accenture consulting revenue reaches $9.82 b’ and ‘Consulting revenue rose 5% in the quarter en’]",
+     "owner": "facts",
+     "slide": 4,
+     "what": "desk: AXISBANK 923.45, 10.20, 1.12% (inside the picture) has no confirmed fact: remove it",
      "drop": []
     },
     {
      "owner": "copy",
      "slide": 5,
-     "what": "reader: “Gold climbed 1.3% of its value from the earlier trading level.” — The wording is muddled, and 'the earlier trading level' does not say which time or day the rise is measured from. [repair refused: adds: % of what? 'Gold rose 1.3% on Thursday, helped as tr' (name it with the word of: “17% of …”)]",
+     "what": "reader: “Gold climbed 1.3% of its value from the earlier trading level.” — \"1.3% of its value\" is awkward, and \"the earlier trading level\" does not say which price or time gold is being compared with. [repair refused: adds: % of what? 'Spot gold was up 1.3% on Thursday mornin' (name it with the word of: “17% of …”)]",
      "drop": []
     },
     {
      "owner": "copy",
-     "slide": 6,
-     "what": "reader: “GETCO awarded the letter of intent (a formal offer to supply)” — A buyer awarding an 'offer to supply' is backwards to me. I cannot tell whether the order is confirmed, especially as the slide also calls it a 'potential' project and then 'the order'. [repair refused: lost figure(s) ['16']]",
+     "slide": 3,
+     "what": "desk: Replace the body with: \"Consulting revenue rose 5% in the quarter ended 30 November, topping analysts' $9.63 billion estimate.\" This adds the period and drops the unsupported claim about what drove the beat. [repair refused: adds: % of what? 'Consulting revenue rose 5% from a year a' (name it with the word of: “17% of …”)]",
      "drop": []
     },
     {
      "owner": "copy",
-     "slide": 6,
-     "what": "desk: Replace the body with: \"Gujarat Energy Transmission Corporation Limited issued the letter of intent, signalling a planned order. Voltamp Transformers Limited will supply power transformers within 16 months of commencement.\" [repair refused: lost figure(s) ['16']]",
-     "drop": []
+     "slide": 3,
+     "what": "desk: $9.82 billion (no quarter or period shown) has no confirmed fact: remove it [repair refused: adds: % of what? 'Consulting revenue rose 5% from a year a' (name it with the word of: “17% of …”)]",
+     "drop": [
+      "9.82"
+     ]
     }
    ],
    "asked": true,
    "retry": false,
    "seen": {
     "01.png": "8333925612cb8b93f271e716c0606b9290096c172ef40a0d73814f82a84f49a6",
-    "02.png": "d5c19683cecdab3dfa494ef5c3170ade6b3f1deec778853482a94868d3919600",
+    "02.png": "9dd7ba078a251cdc18ed8a93fd4064870711f8479abe6a00f83faecc674ddac2",
     "03.png": "0ebf846a5a78454bc4ffdcb53cdffb1975ee4e32136c082738d9b27faf16eee4",
     "04.png": "38527117a0df43d25ba5ae381001d50f0fe69fd5f9647b9e32ffa687ac56ee2e",
     "05.png": "977015d7f0c0dc742c97b247efd76278442520b922d4e5503291cdbeb5d15438",
     "06.png": "2bb4da4eb1cab034cfcc1b7d3af37644db6779d50bf4c19808fe7edfc6a6bc0c",
-    "07.png": "178fd47114ebf79604c5c3229579d701a7b2e1bfc9207d137ab9f595911d33be",
+    "07.png": "44dc66af4f19d80b9dcd677ca9c6fc3d4aae67136f1b575e9e244c8211585a6a",
     "08.png": "5d4294535e212411ea5969dfa58b6c4a29496c78f8b741bb33968e487329d987"
    },
    "pictures": []

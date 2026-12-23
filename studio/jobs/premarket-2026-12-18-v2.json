@@ -36,16 +36,16 @@
     },
     "tokens": {
       "input": 6,
-      "output": 5260,
-      "cache_read": 16859,
-      "cache_write": 26205,
-      "total": 48330
+      "output": 4981,
+      "cache_read": 16841,
+      "cache_write": 25998,
+      "total": 47826
     },
     "minutes": 0.6,
     "failovers": 0,
-    "finished": "2026-12-23T23:13:27+00:00",
+    "finished": "2026-12-23T23:34:47+00:00",
     "kind": "premarket",
     "total_pct": 1.0,
-    "runs": 2
+    "runs": 3
   }
 }

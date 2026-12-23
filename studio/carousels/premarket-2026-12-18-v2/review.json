@@ -1,61 +1,46 @@
 {
  "slug": "premarket-2026-12-18-v2",
- "export": "caa59539dea0cc82",
+ "export": "80acab1a58ca77f2",
  "defects": [
   {
-   "slide": 1,
-   "area": "reader",
-   "what": "“Nvidia jumped more than 11% on Thursday.”: No later slide mentions Nvidia or this figure, so I never learn why it jumped."
-  },
-  {
-   "slide": 2,
-   "area": "reader",
-   "what": "“Nasdaq closes Thursday at 24420.18”: No change is given, so I cannot tell from the headline whether the Nasdaq rose or fell, or by how much."
-  },
-  {
-   "slide": 2,
-   "area": "reader",
-   "what": "“Indian tech investors saw buying return to shares battered by a prolonged selloff.”: The shares are not named. I had to guess whether they are Indian tech shares or US chip shares, and slide 4 says Indian IT stocks fell on Thursday."
-  },
-  {
-   "slide": 2,
+   "slide": 3,
    "area": "desk",
-   "what": "Replace the dek with \"Indian tech investors saw buying return to battered US chip shares.\" and the first body sentence with \"Nvidia jumped more than 11% as US chipmakers rallied for a second session.\" Keep the GIFT Nifty sentence unchanged."
-  },
-  {
-   "slide": 3,
-   "area": "reader",
-   "what": "“Accenture's consulting revenue reaches $9.82 billion”: The slide does not say what period this revenue covers, such as a quarter or a year."
-  },
-  {
-   "slide": 3,
-   "area": "reader",
-   "what": "“Demand for consulting services drove the beat.”: It is circular, since consulting revenue is said to be high because of consulting demand, and 'beat' is market jargon."
+   "what": "$9.82 billion (no quarter or period shown) does not match a confirmed fact (named: F08)"
   },
   {
    "slide": 3,
    "area": "desk",
-   "what": "Replace the body with: \"Consulting revenue rose 5% in the quarter ended 30 November, beating the $9.63 billion estimate.\""
+   "what": "Replace the body with: \"Consulting revenue rose 5% in the quarter ended 30 November, topping analysts' $9.63 billion estimate.\" This adds the period and drops the unsupported claim about what drove the beat."
+  },
+  {
+   "slide": 4,
+   "area": "desk",
+   "what": "AXISBANK 923.45, 10.20, 1.12% (inside the picture) does not match a confirmed fact (named: none)"
+  },
+  {
+   "slide": 4,
+   "area": "desk",
+   "what": "Replace or crop the picture so no stock name, price, change or index level is readable; use an unlabelled candlestick chart."
   },
   {
    "slide": 5,
    "area": "reader",
-   "what": "“Gold climbed 1.3% of its value from the earlier trading level.”: The wording is muddled, and 'the earlier trading level' does not say which time or day the rise is measured from."
+   "what": "“Gold climbed 1.3% of its value from the earlier trading level.”: \"1.3% of its value\" is awkward, and \"the earlier trading level\" does not say which price or time gold is being compared with."
   },
   {
    "slide": 6,
    "area": "reader",
-   "what": "“GETCO awarded the letter of intent (a formal offer to supply)”: A buyer awarding an 'offer to supply' is backwards to me. I cannot tell whether the order is confirmed, especially as the slide also calls it a 'potential' project and then 'the order'."
+   "what": "“GETCO awarded the letter of intent (a formal offer to supply) for power transformers.”: A buyer awarding an \"offer to supply\" reads backwards, and I had to guess whether this is a confirmed order, especially as the slide also says \"potential supply project\" and \"will execute the order\"."
   },
   {
    "slide": 6,
    "area": "desk",
-   "what": "Replace the body with: \"Gujarat Energy Transmission Corporation Limited issued the letter of intent, signalling a planned order. Voltamp Transformers Limited will supply power transformers within 16 months of commencement.\""
+   "what": "Replace the body with: \"GETCO's letter of intent signals it plans to order Voltamp's power transformers. Voltamp must execute it within 16 months from the commencement date.\""
   },
   {
    "slide": 7,
    "area": "reader",
-   "what": "“Economists had expected 4.25%.”: The headline says the rate was held at 4%, but the slide never says economists had expected an increase, so I had to work that out."
+   "what": "“Cheaper energy eased UK inflation worries.”: The slide does not directly say this is why the rate was held when a rise was expected, so I had to make that link myself."
   }
  ]
 }

@@ -281,15 +281,47 @@
  "review-7e73b554a2c57a6664dc": {
   "step": "review",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-23T23:12:48+00:00",
   "req": "build-20261224-042835-premarket-2026-12-18-v2",
-  "attempt": "51458709034.1",
+  "attempt": "51458709034.1"
+ },
+ "repair-round-56d4d2ad2e70089464dd": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "superseded",
+  "at": "2026-12-23T23:13:36+00:00",
+  "req": "build-20261224-042835-premarket-2026-12-18-v2",
+  "attempt": "51458709034.1"
+ },
+ "repair-round-again-26bde0b7ae4087b831fb": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "superseded",
+  "at": "2026-12-23T23:13:42+00:00",
+  "req": "build-20261224-042835-premarket-2026-12-18-v2",
+  "attempt": "51458709034.1"
+ },
+ "repair-round-short-ffe6a5623704cda7425b": {
+  "step": "repair-round-short",
+  "provider": "deepseek",
+  "status": "superseded",
+  "at": "2026-12-23T23:13:47+00:00",
+  "req": "build-20261224-042835-premarket-2026-12-18-v2",
+  "attempt": "51458709034.1"
+ },
+ "review-4af92cf603d24152e6de": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-23T23:34:09+00:00",
+  "req": "build-20261224-045630-premarket-2026-12-18-v2",
+  "attempt": "51463441126.1",
   "reply": {
    "model": "sonnet",
    "results": [
-    "{\"what\": \"US chip stocks rallied on Thursday and GIFT Nifty was up 0.29% early the next morning, after the Nifty ended Thursday largely flat, alongside separate news on Accenture, gold, Voltamp and the Bank of England.\",\n \"why\": \"The slides say healthcare and banking gains offset IT losses in India, a weaker dollar and the closing of bets against gold lifted gold, and cheaper energy eased UK inflation worries, but they give no clear reason for the chip rally.\",\n \"soWhat\": \"I might expect a slightly firmer start for the Nifty and should watch IT stocks, chip stocks, gold and global rates.\",\n \"confusions\": [\n  {\"slide\": 1, \"line\": \"Nvidia jumped more than 11% on Thursday.\", \"why\": \"No later slide mentions Nvidia or this figure, so I never learn why it jumped.\"},\n  {\"slide\": 2, \"line\": \"Nasdaq closes Thursday at 24420.18\", \"why\": \"No change is given, so I cannot tell from the headline whether the Nasdaq rose or fell, or by how much.\"},\n  {\"slide\": 2, \"line\": \"Indian tech investors saw buying return to shares battered by a prolonged selloff.\", \"why\": \"The shares are not named. I had to guess whether they are Indian tech shares or US chip shares, and slide 4 says Indian IT stocks fell on Thursday.\"},\n  {\"slide\": 3, \"line\": \"Accenture's consulting revenue reaches $9.82 billion\", \"why\": \"The slide does not say what period this revenue covers, such as a quarter or a year.\"},\n  {\"slide\": 3, \"line\": \"Demand for consulting services drove the beat.\", \"why\": \"It is circular, since consulting revenue is said to be high because of consulting demand, and 'beat' is market jargon.\"},\n  {\"slide\": 5, \"line\": \"Gold climbed 1.3% of its value from the earlier trading level.\", \"why\": \"The wording is muddled, and 'the earlier trading level' does not say which time or day the rise is measured from.\"},\n  {\"slide\": 6, \"line\": \"GETCO awarded the letter of intent (a formal offer to supply)\", \"why\": \"A buyer awarding an 'offer to supply' is backwards to me. I cannot tell whether the order is confirmed, especially as the slide also calls it a 'potential' project and then 'the order'.\"},\n  {\"slide\": 7, \"line\": \"Economists had expected 4.25%.\", \"why\": \"The headline says the rate was held at 4%, but the slide never says economists had expected an increase, so I had to work that out.\"}\n ],\n \"repeats\": [],\n \"score\": 3}",
-    "{\"freshness\": {\"elements\": [\"giant iridescent silicon wafer disc rising like a sun behind rooftops on the cover\", \"rooftop skyline with water tanks and two lit windows along the foot of the cover\", \"pale text rectangle laid across the wafer under the headline\", \"flat painted trading floor with silhouetted figures and hanging screens in a top picture band\", \"chip icon on a hanging screen\", \"top picture band above headline, dek and body\", \"silicon wafer as a tabletop ringed by hands and open notebooks\", \"candlestick chart screen strip fading out of the foot of slide 4\", \"stacked gold bar pyramid beside a folded banknote\", \"transformer shop floor photo across the upper half with a caption below\", \"classical colonnade facade with a street lamp receding in perspective\", \"soft radial glow on the closing ground\"], \"resting_hits\": [], \"verdict\": \"PASS\", \"why\": \"Nothing is listed as resting, and the wafer-over-rooftops cover and picture-band story slides do not read as any recent post repeated.\"}, \"desk\": {\"figures\": [], \"fixes\": [{\"slide\": 6, \"change\": \"Replace the body with: \\\"Gujarat Energy Transmission Corporation Limited issued the letter of intent, signalling a planned order. Voltamp Transformers Limited will supply power transformers within 16 months of commencement.\\\"\"}, {\"slide\": 2, \"change\": \"Replace the dek with \\\"Indian tech investors saw buying return to battered US chip shares.\\\" and the first body sentence with \\\"Nvidia jumped more than 11% as US chipmakers rallied for a second session.\\\" Keep the GIFT Nifty sentence unchanged.\"}, {\"slide\": 3, \"change\": \"Replace the body with: \\\"Consulting revenue rose 5% in the quarter ended 30 November, beating the $9.63 billion estimate.\\\"\"}], \"slide3\": \"Slide 3 shows the cover's iridescent wafer again as a tabletop ringed by hands and notebooks, in a top band above the headline, dek, body and follow footer, and every line reads in full.\", \"rule\": \"I checked hardest that the cover's claims are paid off: slide 2 delivers the US chip rally, but no inner slide mentions the Nvidia jump of more than 11% that the cover prints.\", \"voice\": \"FAIL\", \"verdict\": \"FIX\", \"why\": \"Slide 6 wrongly defines a letter of intent, the cover's Nvidia figure is never paid off and slide 3 omits the revenue period; slide 5's \\\"1.3% of its value from the earlier trading level\\\" and undated gold price also need attention in a later pass.\"}}"
+    "{\"what\": \"US chip shares rallied on Thursday while the Nifty ended largely flat, and separate updates covered Accenture's consulting revenue, gold, a Voltamp Transformers letter of intent and the Bank of England holding rates at 4%.\", \"why\": \"The slides say buying returned to battered chip shares without saying what triggered it, healthcare and banking gains offset IT losses in India, and a weaker dollar and traders closing bets against gold supported its price.\", \"soWhat\": \"As an Indian investor, I might expect a slightly higher open based on GIFT Nifty, and I can watch Accenture for IT demand, gold, Voltamp's potential order and global rates.\", \"confusions\": [{\"slide\": 5, \"line\": \"Gold climbed 1.3% of its value from the earlier trading level.\", \"why\": \"\\\"1.3% of its value\\\" is awkward, and \\\"the earlier trading level\\\" does not say which price or time gold is being compared with.\"}, {\"slide\": 6, \"line\": \"GETCO awarded the letter of intent (a formal offer to supply) for power transformers.\", \"why\": \"A buyer awarding an \\\"offer to supply\\\" reads backwards, and I had to guess whether this is a confirmed order, especially as the slide also says \\\"potential supply project\\\" and \\\"will execute the order\\\".\"}, {\"slide\": 7, \"line\": \"Cheaper energy eased UK inflation worries.\", \"why\": \"The slide does not directly say this is why the rate was held when a rise was expected, so I had to make that link myself.\"}], \"repeats\": [], \"score\": 3}",
+    "{\"freshness\": {\"elements\": [\"sun disc on a horizon, here a giant chip wafer rising behind rooftops on the cover\", \"apartment rooftops with water tanks and lit windows along the cover foot\", \"pale translucent plate carrying the cover's figures across the picture\", \"top picture band above headline, dek and body\", \"flat painted trading floor with screens and silhouetted figures (slide 2)\", \"chip wafer as a meeting table ringed by hands and notebooks (slide 3)\", \"candlestick screen strip across the foot (slide 4)\", \"stacked gold bars beside a folded banknote (slide 5)\", \"transformer shop floor photo across the upper half fading into a caption at the foot\", \"receding stone colonnade with a street lamp (slide 7)\", \"flat pale grounds changing from slide to slide\"], \"resting_hits\": [], \"verdict\": \"PASS\", \"why\": \"Nothing is resting, and the wafer-over-rooftops cover and object-led picture bands do not read as a repeat of any post on the recent sheet.\"}, \"desk\": {\"figures\": [{\"slide\": 4, \"figure\": \"AXISBANK 923.45, 10.20, 1.12% (inside the picture)\", \"fact\": \"none\", \"ok\": false}, {\"slide\": 3, \"figure\": \"$9.82 billion (no quarter or period shown)\", \"fact\": \"F08\", \"ok\": false}], \"fixes\": [{\"slide\": 4, \"change\": \"Replace or crop the picture so no stock name, price, change or index level is readable; use an unlabelled candlestick chart.\"}, {\"slide\": 6, \"change\": \"Replace the body with: \\\"GETCO's letter of intent signals it plans to order Voltamp's power transformers. Voltamp must execute it within 16 months from the commencement date.\\\"\"}, {\"slide\": 3, \"change\": \"Replace the body with: \\\"Consulting revenue rose 5% in the quarter ended 30 November, topping analysts' $9.63 billion estimate.\\\" This adds the period and drops the unsupported claim about what drove the beat.\"}], \"slide3\": \"Slide 3 shows the cover's chip wafer laid flat as a meeting table ringed by hands and notebooks, with the headline, dek, body and follow footer set below it and every line reading in full.\", \"rule\": \"I checked hardest that every printed figure is confirmed and dated, and slide 4's picture breaks this with an unverified Axis Bank quote while slide 3 gives consulting revenue without its quarter.\", \"voice\": \"PASS\", \"verdict\": \"FIX\", \"why\": \"Fix the three items above, and also change slide 8's \\\"Tomorrow\\\" (the day after 18 December is a Saturday); as today is 24 December, this edition is stale if it has not already been published.\"}}"
    ],
    "usage": [
     {
@@ -297,10 +329,10 @@
       {
        "tokens": {
         "input": 6,
-        "output": 5260,
-        "cache_read": 16859,
-        "cache_write": 26205,
-        "total": 48330
+        "output": 4981,
+        "cache_read": 16841,
+        "cache_write": 25998,
+        "total": 47826
        },
        "turns": 2,
        "requests": 2,
@@ -315,79 +347,56 @@
    ]
   }
  },
- "repair-round-56d4d2ad2e70089464dd": {
+ "repair-round-95b222ec28680343ac57": {
   "step": "repair-round",
   "provider": "deepseek",
   "status": "answered",
-  "at": "2026-12-23T23:13:36+00:00",
-  "req": "build-20261224-042835-premarket-2026-12-18-v2",
-  "attempt": "51458709034.1",
+  "at": "2026-12-23T23:34:56+00:00",
+  "req": "build-20261224-045630-premarket-2026-12-18-v2",
+  "attempt": "51463441126.1",
   "reply": [
    {
-    "1": {
-     "set": {
-      "claim": [
-       "US chips *rally*",
-       "as India sleeps"
-      ],
-      "dek": [
-       "US chipmakers rallied for a second session on Thursday.",
-       "GIFT Nifty was up 0.29% at 6:33 am."
-      ]
-     },
-     "why": "Drops the Nvidia figure the deck never explains and keeps the chip rally the facts support."
-    },
-    "2": {
-     "set": {
-      "heading": "Nasdaq ends Thursday at 24420.18 as US chipmakers rally",
-      "dek": "Indian tech investors saw buying return to battered US chip shares.",
-      "copy": [
-       "Nvidia jumped more than 11% as US chipmakers rallied for a second session."
-      ]
-     },
-     "why": "Says the chipmakers rallied and names the US chip shares and Nvidia as the desk asked."
-    },
     "3": {
      "set": {
-      "heading": "Accenture consulting revenue rises 5% in the quarter ended 30 November",
+      "heading": "Accenture's consulting revenue rises 5% in quarter",
       "copy": [
-       "Consulting revenue rose 5% in the quarter ended 30 November, beating the $9.63 billion estimate."
+       "Consulting revenue rose 5% in the quarter ended 30 November, topping analysts' $9.63 billion estimate."
       ]
      },
-     "why": "Gives the period and drops the circular demand explanation for the beat."
+     "why": "Drops the unconfirmed figure and unsupported driver, adds the period and the year-ago basis."
     },
     "5": {
      "set": {
       "copy": [
-       "At 2:02 p.m. ET on Thursday, 17 December 2026, spot gold was up 1.3% to $3,706.70 per ounce.",
+       "Spot gold was up 1.3% at $3,706.70 per ounce on Thursday afternoon.",
        "Traders who had bet against gold closed those bets, adding support."
       ]
      },
-     "why": "Puts the rise on the fact's own clock time and day instead of an undefined earlier level."
+     "why": "Names the price and time of the comparison and removes the awkward phrase."
     },
     "6": {
      "set": {
+      "dek": "Voltamp shareholders see a letter of intent from Gujarat's power transmission utility.",
       "copy": [
-       "Gujarat Energy Transmission Corporation Limited issued the letter of intent, signalling a planned order. Voltamp Transformers Limited will supply power transformers within 16 months of commencement."
+       "GETCO's letter of intent signals it plans to order Voltamp's power transformers. Voltamp must execute it within 16 months from the commencement date."
       ]
      },
-     "why": "Makes the buyer issue the letter of intent and states the supply period plainly, as the desk asked."
+     "why": "Replaces the backwards offer wording with the desk's copy and clarifies the order stage."
     },
     "7": {
      "set": {
-      "heading": "Bank of England holds interest rate at 4%",
       "copy": [
-       "Economists had expected the Bank of England to raise the rate to 4.25%. Cheaper energy eased UK inflation worries."
+       "Economists had expected a rise to 4.25%. The Bank of England kept its rate at 4%."
       ]
      },
-     "why": "Says the economists expected a rise before giving the figure, rather than leaving readers to work it out."
+     "why": "Drops the unsupported link between cheaper energy and the rate decision."
     }
    },
    {
-    "input_tokens": 2327,
+    "input_tokens": 1429,
     "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 384,
-    "output_tokens": 567,
+    "cache_read_input_tokens": 512,
+    "output_tokens": 344,
     "service_tier": "standard",
     "output_tokens_details": {
      "thinking_tokens": 0,
@@ -396,72 +405,47 @@
    }
   ]
  },
- "repair-round-again-26bde0b7ae4087b831fb": {
+ "repair-round-again-94d9efdb9b98b48e4a06": {
   "step": "repair-round-again",
   "provider": "deepseek",
   "status": "answered",
-  "at": "2026-12-23T23:13:42+00:00",
-  "req": "build-20261224-042835-premarket-2026-12-18-v2",
-  "attempt": "51458709034.1",
+  "at": "2026-12-23T23:35:00+00:00",
+  "req": "build-20261224-045630-premarket-2026-12-18-v2",
+  "attempt": "51463441126.1",
   "reply": [
    {
-    "1": {
-     "set": {
-      "dek": [
-       "US chipmakers rallied for a second session, led by Nvidia.",
-       "GIFT Nifty was up 0.29% at 6:33 am."
-      ]
-     },
-     "why": "Says why chips rose with a second short line that fits the old space."
-    },
-    "2": {
-     "set": {
-      "heading": "Nasdaq ends Thursday at 24420.18 on US chip rally",
-      "copy": [
-       "Nvidia jumped more than 11% on Thursday as US chipmakers rallied for a second session."
-      ]
-     },
-     "why": "Names Nvidia's move with its day and avoids a bare percent phrase, heading stays within 8 words."
-    },
     "3": {
      "set": {
-      "heading": "Accenture consulting revenue reaches $9.82 billion, up 5%",
+      "heading": "Accenture's consulting revenue tops estimate",
       "copy": [
-       "Consulting revenue rose 5% in the quarter ended 30 November, beating the $9.63 billion estimate."
+       "Consulting revenue rose 5% in the quarter ended 30 November, topping analysts' $9.63 billion estimate."
       ]
      },
-     "why": "Keeps the $9.82 billion figure in the heading and says which quarter the revenue covers."
+     "why": "Drops the 9.82 figure and the 5% repeat; says which period the rise is from."
     },
     "5": {
      "set": {
       "copy": [
-       "Gold rose 1.3% on Thursday, helped as traders closed bets against it."
+       "Spot gold was up 1.3% on Thursday morning, at \"2:02 p.m. ET\".",
+       "Traders who had bet against gold closed those bets, adding support."
       ]
      },
-     "why": "Cuts the duplicate price and muddled measurement, fitting one short line."
-    },
-    "6": {
-     "set": {
-      "copy": [
-       "Gujarat Energy Transmission Corporation Limited issued the letter of intent for Voltamp Transformers Limited to supply power transformers."
-      ]
-     },
-     "why": "Says the utility issued the planned order and names the supplier in two lines."
+     "why": "Says which price and time the 1.3% rise is measured against without repeating the heading's figure."
     },
     "7": {
      "set": {
       "copy": [
-       "Economists had expected a rise to 4.25%. Cheaper energy eased UK inflation worries."
+       "Economists had expected a rise to 4.25%. The bank kept its rate on hold."
       ]
      },
-     "why": "Trims the sentence so the slide stays within its word limit."
+     "why": "Removes the repeated 4% and the unsupported explanation for the hold."
     }
    },
    {
-    "input_tokens": 2771,
+    "input_tokens": 1167,
     "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 640,
-    "output_tokens": 355,
+    "cache_read_input_tokens": 768,
+    "output_tokens": 254,
     "service_tier": "standard",
     "output_tokens_details": {
      "thinking_tokens": 0,
@@ -470,31 +454,29 @@
    }
   ]
  },
- "repair-round-short-ffe6a5623704cda7425b": {
+ "repair-round-short-38619208050ad373c7de": {
   "step": "repair-round-short",
   "provider": "deepseek",
   "status": "answered",
-  "at": "2026-12-23T23:13:47+00:00",
-  "req": "build-20261224-042835-premarket-2026-12-18-v2",
-  "attempt": "51458709034.1",
+  "at": "2026-12-23T23:35:05+00:00",
+  "req": "build-20261224-045630-premarket-2026-12-18-v2",
+  "attempt": "51463441126.1",
   "reply": [
    {
-    "2": {
+    "3": {
      "set": {
-      "heading": "Nasdaq closes Thursday at 24420.18 in chip rally",
-      "dek": "Indian tech investors saw buying return to battered US chip shares.",
       "copy": [
-       "Nvidia jumped more than 11% as US chipmakers rallied for a second session."
+       "Consulting revenue rose 5% from a year ago in the quarter ended 30 November, topping analysts' $9.63 billion estimate."
       ]
      },
-     "why": "Heading now says what happened with the figure and name; dek names the shares as asked; copy uses the desk wording without the length fault."
+     "why": "Names the comparison as a year ago and the period, drops the 9.82 figure and the unsupported beat claim."
     }
    },
    {
-    "input_tokens": 972,
+    "input_tokens": 587,
     "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 384,
-    "output_tokens": 92,
+    "cache_read_input_tokens": 512,
+    "output_tokens": 69,
     "service_tier": "standard",
     "output_tokens_details": {
      "thinking_tokens": 0,

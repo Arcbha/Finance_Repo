@@ -211,7 +211,9 @@
     "shallow photo band of a hand turning ledger pages at the foot of slide 2",
     "front-on lock gate and boat before an office building as a full-width middle band on slide 3",
     "paper stacks with rubber stamp and ink pad in the upper half of slide 5",
-    "red line chart sheet beside a laptop corner in the upper half of slide 7"
+    "red line chart sheet beside a laptop corner in the upper half of slide 7",
+    "flat painted trading floor with screens and silhouetted figures (slide 2)",
+    "candlestick screen strip across the foot (slide 4)"
    ],
    "concepts": [
     "frame",
@@ -263,7 +265,8 @@
     "red circular postmark ring over a stamp on slides 2, 3 and 6",
     "red circular postmark over a stamp",
     "storage tanks silhouetted against a sunset sky",
-    "giant iridescent silicon wafer disc rising like a sun behind rooftops on the cover"
+    "giant iridescent silicon wafer disc rising like a sun behind rooftops on the cover",
+    "sun disc on a horizon, here a giant chip wafer rising behind rooftops on the cover"
    ],
    "concepts": [
     "disc",
@@ -284,7 +287,8 @@
     "painted gouache harbour scene as full-bleed background",
     "harbour crane on a quay",
     "early-morning financial district skyline",
-    "rooftop skyline with water tanks and two lit windows along the foot of the cover"
+    "rooftop skyline with water tanks and two lit windows along the foot of the cover",
+    "apartment rooftops with water tanks and lit windows along the cover foot"
    ],
    "concepts": [
     "bars",
@@ -7018,7 +7022,8 @@
    "name": "gold bars stacked in a boat",
    "aliases": [
     "stacked gold bars block",
-    "stacked gold bar pyramid beside a folded banknote"
+    "stacked gold bar pyramid beside a folded banknote",
+    "stacked gold bars beside a folded banknote (slide 5)"
    ],
    "concepts": [
     "bars",
@@ -9169,7 +9174,9 @@
   },
   "E1008": {
    "name": "silicon wafer as a tabletop ringed by hands and open notebooks",
-   "aliases": [],
+   "aliases": [
+    "chip wafer as a meeting table ringed by hands and notebooks (slide 3)"
+   ],
    "concepts": [
     "disc",
     "hand",
@@ -9182,7 +9189,9 @@
   },
   "E1009": {
    "name": "classical colonnade facade with a street lamp receding in perspective",
-   "aliases": [],
+   "aliases": [
+    "receding stone colonnade with a street lamp (slide 7)"
+   ],
    "concepts": [
     "classical",
     "colonnade",
@@ -9204,6 +9213,20 @@
     "light",
     "picture-top",
     "text-top"
+   ]
+  },
+  "E1011": {
+   "name": "pale translucent plate carrying the cover's figures across the picture",
+   "aliases": [],
+   "concepts": [
+    "carry",
+    "cover",
+    "figure",
+    "pale",
+    "photo",
+    "plate",
+    "s",
+    "translucent"
    ]
   }
  },

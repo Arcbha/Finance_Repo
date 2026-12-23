@@ -123,7 +123,7 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on evening-2026-12-21 by changing: `artShelf.bookmark` → 20261207-172447-shots-22; `artShelf.why` → The saved lone-object storm-field photograph anchors the selected reimagined air; `slides[0].chromeColors.brand` → #FF8A4C; `slides[0].chromeColors.swipe` → #F4F2EE
 
 ## Loop moves throughout — failed in 3 of the last 10 posts
-- **Last seen:** premarket-2026-12-18-v2 — alive 0.551
+- **Last seen:** premarket-2026-12-18-v2 — alive 0.673
 - **Cleared before** on midday-2026-12-19-cover by changing: `motion.action` → The chairman slowly rocks his shoulders and head side to side without pause whil
 - **Cleared before** on premarket-2026-12-23-cover by changing: `(no spec change: assets, page or engine)`
 
