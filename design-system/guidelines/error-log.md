@@ -1565,3 +1565,12 @@ review's findings start a repair round: each waited for the other.
 **Rule.** When that ✗ is the only one, a new build request first takes the loop again once, told why it was refused
 (`repair_round.loop_again`), and then the review runs with its own repair round left.
 **Check.** `test_repair_round.py::test_a_new_request_takes_the_refused_loop_again_instead_of_holding_the_review_forever`.
+
+## E-151 · 2026-12-23 · No leader photo on a run, although two earlier posts held the same person's
+**Symptom.** Test 20 (premarket-2026-12-23-v9) stopped at art: "Business face: Vedanta", after the covers were bought; the step
+said only "no story slide names the business, or no photo found".
+**Cause.** Wikipedia gave no photo of Anil Agarwal on that GitHub run (once, no retry), while premarket-2026-12-22 and -23 held
+his checked photo; the reason went to stderr, which the controller does not show.
+**Rule.** `leaders.record` uses a photo of the same person an earlier post already used (with its source), else asks Wikipedia
+twice, and returns the exact reason when there is none.
+**Check.** `test_leader_record.py::test_an_earlier_posts_photo_is_used_when_wikipedia_gives_none`.
