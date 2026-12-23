@@ -1,8 +1,8 @@
-# Readiness · premarket-2026-12-23 · 2026-12-23T08:54+05:30
+# Readiness · premarket-2026-12-23 · 2026-12-23T12:42+05:30
 
 **partial optimisation trial** · model calls for this report: 0
 
-Deployed: `4da1e32e` build-now: running build-20261223-085032-premarket-2026-12-23 (2026-12-23T08:53:43+05:30)
+Deployed: `9cef1ba` S8d: flow reel facts from Python on for every flow reel (#477) (2026-12-23T06:52:22Z)
 
 ## Deployed pieces
 - ✓ PR 4 · execution limits (Sol/Sonnet/Opus)
@@ -28,12 +28,12 @@ Deployed: `4da1e32e` build-now: running build-20261223-085032-premarket-2026-12-
 - provider missing → waiting-provider (no Sol/Claude coordinator)
 
 ## Providers
-- DeepSeek: key off · balance —  · no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)
-- Claude tokens: CLAUDE_TOKEN_B
+- DeepSeek: key on · balance 1.66 USD · DeepSeek balance low: $1.66 left (top up below $5.00 so no build runs out mid-way)
+- Claude tokens: configured in build-now
 - Codex: {"login": true}
 
 ## Market data
-- session 2026-12-22 · mode observe · in: Nifty 50 25465.20 (-0.38%), Sensex 82756.25 (-0.63%)
+- session 2026-12-22 · mode observe · missing: no completed 22 Dec session yet for Nifty 50, Sensex (read failed: RuntimeError: Nifty 50: ValueError no 22 Dec close (last rows: 21 Dec=25562.55, 22 Dec=null, 23 Dec=25443.55; market time 23 Dec 12:42 IST); Sensex: ValueError no 22 Dec clos)
 
 ## Limits
 - plan: ['sol', 'claude-sonnet'] ≤ 3 calls, ≤ 1 turns
@@ -52,4 +52,5 @@ Deployed: `4da1e32e` build-now: running build-20261223-085032-premarket-2026-12-
 - 4_cover_build · cover layout in Python
 
 ## Warnings
-- DeepSeek: no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)
+- DeepSeek: DeepSeek balance low: $1.66 left (top up below $5.00 so no build runs out mid-way)
+- market data: no completed 22 Dec session yet for Nifty 50, Sensex (mode observe)

@@ -60,7 +60,10 @@ Rules while working:
       Maruti figures exactly); the planner commissions only a confirm-against-filing stage (--max-turns 15) instead of
       topic + research facts stages (122–236 turns on 12-18/20/21; 150 + failed on 12-22). Switch 9_flow_facts, on for
       flow-2026-12-23 only.
-- [ ] S8d after flow-2026-12-23: if its confirm stage held the cap and the reel passed, 9_flow_facts on for every flow reel
+- [x] S8d flow-2026-12-23 PASS (Tata Consumer, look A) on the Python pack: Flash 149 requests, 1.83M tokens, $0.03
+      (12-21: 283 / 4.57M / $0.15; 12-22: failed after 168). No topic stage; the confirm stage stopped at its 15-call cap
+      and the filing still went in as the primary source. 9_flow_facts on for every flow reel from 2026-12-23. Still
+      heavy: build 70 turns, desk 35 (failed) + review 5, flow-refine 15; Sol planner 5.3M tokens (Codex plan).
 - [ ] S9 produce.py runs the edition end to end (Codex track); DeepSeek balance kept ≥ $5
 - [x] S10a Opus roles lean: since 18 Dec the Opus poster-artist used 24.5M tokens over 8 runs (141k a turn, 88 % of a
       session) while the bare creative-director call used 8k a turn. Each artist turn also carried CLAUDE.md + AGENTS.md
