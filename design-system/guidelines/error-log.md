@@ -1584,3 +1584,12 @@ his checked photo; the reason went to stderr, which the controller does not show
 **Rule.** `leaders.record` uses a photo of the same person an earlier post already used (with its source), else asks Wikipedia
 twice, and returns the exact reason when there is none.
 **Check.** `test_leader_record.py::test_an_earlier_posts_photo_is_used_when_wikipedia_gives_none`.
+
+## E-155 · 2026-12-23 · The spacing check measured a ruled rows table by its cell boxes
+**Symptom.** Test 20 (premarket-2026-12-23-v9) stopped at render on "Spacing · slide 3: tag→tag gap 12 px < 16" between two
+row names that sit 60 px apart on the slide.
+**Cause.** spacing.py reads element boxes. A `.g-rows` cell carries the row's 18 px padding and is baseline-aligned to the taller
+value; when a name wraps to two lines its box fills the row and the next name's box starts 12 px lower.
+**Rule.** Cells inside `.g-rows` are measured by their lines of text (the Range box); every other block keeps its element box.
+premarket-2026-12-18, -21, -22 and -23 measure the same verdicts as before.
+**Check.** `test_spacing_rows.py`.
