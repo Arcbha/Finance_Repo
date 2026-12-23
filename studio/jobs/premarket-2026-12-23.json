@@ -1,77 +1,77 @@
 {
-  "id": "premarket-2026-12-23",
-  "started": "2026-12-23T01:38:57Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-23T01:38:57Z",
-      "note": "/premarket 2026-12-23"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-23T01:43:41Z",
-      "note": "creative: cover concept a claim sets 620 px tall, over 32% of the cover after two attempts"
-    },
-    {
-      "stage": "creative",
-      "at": "2026-12-23T02:17:16Z"
-    },
-    {
-      "stage": "creative-preflight",
-      "at": "2026-12-23T02:18:00Z"
-    },
-    {
-      "stage": "cover-options",
-      "at": "2026-12-23T02:19:30Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-23T02:19:30Z",
-      "note": "Cover options ready in Studio — pick a or c"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-23T02:19:32Z",
-      "note": "COVER OPTIONS premarket-2026-12-23: two covers in RM Inbox"
-    }
+ "id": "premarket-2026-12-23",
+ "started": "2026-12-23T01:38:57Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-23T01:38:57Z",
+   "note": "/premarket 2026-12-23"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-23T01:43:41Z",
+   "note": "creative: cover concept a claim sets 620 px tall, over 32% of the cover after two attempts"
+  },
+  {
+   "stage": "creative",
+   "at": "2026-12-23T02:17:16Z"
+  },
+  {
+   "stage": "creative-preflight",
+   "at": "2026-12-23T02:18:00Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-23T02:19:30Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-23T02:19:30Z",
+   "note": "Cover options ready in Studio — pick a or c"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-23T02:19:32Z",
+   "note": "COVER OPTIONS premarket-2026-12-23: two covers in RM Inbox"
+  }
+ ],
+ "command": "/premarket 2026-12-23",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "cover-options",
+ "updated": "2026-12-23T03:20:32Z",
+ "branch": "main",
+ "where": "github",
+ "cost": {
+  "session_pct": 1.0,
+  "weekly_pct": 0.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/premarket 2026-12-23",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "cover-options",
-  "updated": "2026-12-23T02:19:32Z",
-  "branch": "main",
-  "where": "github",
-  "blocked": "COVER OPTIONS premarket-2026-12-23: two covers in RM Inbox",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 1.0,
     "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 1.0,
-        "weekly_pct": 0.0,
-        "minutes": 1.4
-      }
-    },
-    "tokens": {
-      "input": 6,
-      "output": 10445,
-      "cache_read": 17259,
-      "cache_write": 17273,
-      "total": 44983
-    },
-    "minutes": 1.4,
-    "failovers": 0,
-    "finished": "2026-12-23T02:17:08+00:00",
-    "kind": "premarket",
-    "total_pct": 3.0,
-    "runs": 2
+    "minutes": 1.4
+   }
   },
-  "agent": "engine",
-  "progress": "2/2",
-  "next": "editor cover selection"
+  "tokens": {
+   "input": 6,
+   "output": 10445,
+   "cache_read": 17259,
+   "cache_write": 17273,
+   "total": 44983
+  },
+  "minutes": 1.4,
+  "failovers": 0,
+  "finished": "2026-12-23T02:17:08+00:00",
+  "kind": "premarket",
+  "total_pct": 3.0,
+  "runs": 2
+ },
+ "agent": "engine",
+ "progress": "2/2",
+ "next": "editor cover selection",
+ "_ref": "local"
 }
