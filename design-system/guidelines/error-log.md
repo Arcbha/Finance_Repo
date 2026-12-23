@@ -1690,6 +1690,7 @@ a name; "Brent" counted as no name because no line used it mid-sentence. The rea
 wherever they stand. The house's two follow calls are never a repeat.
 **Check.** `engine/test_repair_round.py` (last two).
 
+<<<<<<< HEAD
 ## E-170 · 2026-12-23 · Word problems found only after the pictures were paid, and rules the writer was never told
 **Symptom.** 12 of 14 Sol plans needed a paid correction, slide words took three calls in most builds, 5 of 5 paid reviews failed on a
 closing slide that told slide 2's story again ($91 on both), and word gates of the audit first ran after the Opus call and the pictures.
@@ -1701,3 +1702,13 @@ story and its closing takes one no slide has told, or prints no earlier figure. 
 stand-in pictures before the first purchase (stage `dry`), and stops only for what no later repair owns. `engine/enrol.py` gives a new
 date the settings of the post named in `controller.carry_on`. The first two are on per post: phase "17_early_checks".
 **Check.** `engine/test_early_checks.py` · `python3 engine/rehearse.py --suite premarket` (every saved story, one report).
+=======
+## E-166 · 2026-12-23 · The desk's own wording kept printing the figure the reader wanted gone
+**Symptom.** Run 9 of premarket-2026-12-23: slide 7 was refused three times; two answers copied the desk's quoted "Brent above $91 …" although the
+reader's "told twice" asked for $91 to go.
+**Cause.** Both findings went out side by side with only a note. A refusal named the first fault, 40 words of 38, and not the figure.
+**Rule.** Quoted wording that prints a figure to remove goes out as a gap. The ask lists `must_not_print`. A refusal names every fault. Only the GIFT
+Nifty sentence leaves a paragraph, not the whole paragraph. "Fell 8%" gets its "of its value" from code. An answer that is only too long goes to
+the short try whole.
+**Check.** `engine/test_repair_round.py` (last three).
+>>>>>>> origin/main

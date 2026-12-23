@@ -147,6 +147,7 @@ def test_a_dry_run_that_breaks_lets_the_post_go_on(tmp_path, monkeypatch):
     import dry_run
     (tmp_path / "studio/carousels" / SLUG).mkdir(parents=True)
     monkeypatch.setattr(dry_run, "ROOT", tmp_path)
+    monkeypatch.setenv("REQ", "test")
     monkeypatch.setattr(dry_run.sys, "argv", ["dry_run.py", SLUG, "--gate"])
 
     def broken(*_):

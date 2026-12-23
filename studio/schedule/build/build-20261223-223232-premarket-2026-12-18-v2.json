@@ -1,0 +1,198 @@
+{
+  "slug": "premarket-2026-12-18-v2",
+  "kind": "premarket",
+  "note": "",
+  "added": "2026-12-23T22:32:32+05:30",
+  "status": "failed",
+  "by": "chat",
+  "controller_test": true,
+  "why": "TEST BUILD 21 (Archit 2026-12-23, not for publishing): a fresh pre-market post from 18 Dec's saved articles on tomorrow's settings (controller, 15_clear_copy on, 12_reserve_stories and 13_lean_creative off), from facts to done; the studio takes the cover pick; GIFT Nifty is the reading that day's post recorded; 13_lean_creative on as for 24 Dec.",
+  "started": "2026-12-23T22:57:32+05:30",
+  "attempts": 1,
+  "provider": "studio",
+  "error": "Pre-market intake unavailable: Pre-market request date differs from today's session",
+  "finished": "2026-12-23T23:01:28+05:30",
+  "card": {
+    "build": {
+      "run": "build-20261223-223232-premarket-2026-12-18-v2",
+      "slug": "premarket-2026-12-18-v2",
+      "status": "failed",
+      "stopped": "",
+      "stages": {
+        "readiness": "unknown",
+        "market": "unknown",
+        "selection": "unknown",
+        "facts": "unknown",
+        "plan": "unknown",
+        "slides": "unknown",
+        "copy": "unknown",
+        "creative": "unknown",
+        "layout": "unknown",
+        "options": "unknown",
+        "pick": "unknown",
+        "art": "unknown",
+        "render": "unknown",
+        "loop": "unknown",
+        "review": "unknown",
+        "certify": "unknown",
+        "done": "unknown"
+      },
+      "began": "",
+      "reach": 0,
+      "first_pass": [
+        0,
+        0
+      ],
+      "use": {
+        "deepseek_calls": 0,
+        "deepseek_tokens": 0,
+        "sol_calls": null,
+        "opus_calls": 0,
+        "review_calls": 0,
+        "claude_pct": 0,
+        "codex_pct": null,
+        "commands": null,
+        "usd": 0,
+        "minutes": 3.9
+      },
+      "floor": [
+        "sol_calls",
+        "commands"
+      ],
+      "per": {}
+    },
+    "previous": null,
+    "post": {
+      "attempts": 3,
+      "tests": 1,
+      "finished": false,
+      "slugs": [
+        "premarket-2026-12-18",
+        "premarket-2026-12-18-v2"
+      ],
+      "use": {
+        "deepseek_calls": 1432,
+        "deepseek_tokens": 26192763,
+        "sol_calls": 0,
+        "opus_calls": 1,
+        "review_calls": 2,
+        "claude_pct": 41.0,
+        "codex_pct": 0.0,
+        "commands": 1644,
+        "usd": 1.0423,
+        "minutes": 79.8
+      },
+      "unknown": [
+        "3 build(s) steered by an agent whose own tokens and commands",
+        "3 build(s) whose Codex share"
+      ],
+      "floor": [
+        "codex_pct",
+        "sol_calls",
+        "commands"
+      ]
+    },
+    "verdict": "Inconclusive",
+    "why": "this build left no result for any step",
+    "per_finished": {
+      "days": 7,
+      "finished": 2,
+      "started": 20,
+      "usd": {
+        "finished": 1.265,
+        "unfinished": 6.605,
+        "tests": 1.298
+      },
+      "usd_per_finished": 3.935,
+      "claude_pct_per_finished": 291.0
+    },
+    "targets": {
+      "deepseek_calls": 5,
+      "deepseek_tokens": 50000,
+      "sol_calls": 2,
+      "opus_calls": 2,
+      "review_calls": 1,
+      "claude_pct": 5,
+      "codex_pct": 3,
+      "commands": 0,
+      "usd": 0.35,
+      "minutes": 15
+    }
+  },
+  "scorecard": {
+    "slug": "premarket-2026-12-18-v2",
+    "run": "build-20261223-223232-premarket-2026-12-18-v2",
+    "steps": 0,
+    "first_pass": 0,
+    "first_steps": 0,
+    "retries": 0,
+    "fallbacks": 0,
+    "flags": [],
+    "providers": {},
+    "call_seconds": 0,
+    "audit": "—",
+    "cold_read": null,
+    "desk": "—",
+    "usd": 0,
+    "consumption": {
+      "measured": {},
+      "estimated": {},
+      "unavailable": [
+        "codex session % (1 reading(s))"
+      ]
+    },
+    "requests": ""
+  },
+  "post_total": {
+    "runs": 3,
+    "test_runs": 1,
+    "finished": false,
+    "phases": {
+      "first-build": 2,
+      "cover-selection": 1
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "sonnet": {
+        "calls": 5,
+        "tokens": 5973219,
+        "session_pct": 31.0
+      },
+      "claude": {
+        "calls": 6,
+        "tokens": 8193016,
+        "session_pct": 41.0
+      },
+      "opus": {
+        "calls": 1,
+        "tokens": 2219797,
+        "session_pct": 10.0
+      },
+      "deepseek": {
+        "requests": 1432,
+        "tokens": 26192763,
+        "usd": 0.77
+      },
+      "seedream": {
+        "calls": 9,
+        "tokens": 72000,
+        "usd": 0.184
+      },
+      "codex": {
+        "not_read": 3
+      },
+      "seedance": {
+        "calls": 1,
+        "tokens": 88270,
+        "usd": 0.0883
+      }
+    },
+    "over_target": [
+      "DeepSeek requests",
+      "DeepSeek tokens",
+      "Sonnet review calls",
+      "Claude session %",
+      "tool calls by DeepSeek agents"
+    ]
+  }
+}

@@ -146,9 +146,14 @@ def has_anchor(headline, names, companies=()):
         return True
     if any(c.split()[0].lower() in h.lower() for c in companies if c.strip()):
         return True
+<<<<<<< HEAD
     # "India-US" is two names; read whole it was none (plan of premarket-2026-12-23-v9, a paid correction, E-170)
     for w in [p for t in re.findall(r"[A-Za-z][\w&'’.-]*", h) for p in (t, *t.split("-")[bool("-" not in t):])]:
         w = w.strip(".’'")
+=======
+    for w in re.findall(r"[A-Za-z][\w&'’.-]*", h):
+        w = re.sub(r"['’]s$", "", w.strip(".’'"))          # "Brent's rise" names Brent
+>>>>>>> origin/main
         if (len(w) >= 2 and w.isupper() and w not in ANCHOR_STOP) or (w in names and w.lower() not in STARTERS):
             return True
     return False
