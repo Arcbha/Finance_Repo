@@ -1939,3 +1939,8 @@ exports, made after a repair round, with only reader confusions left, finishes t
   capitals keeps them. The deep-dive plan is told to introduce a company, give a move its starting point and make a point once.
 - **Switch:** `20_reviewer_words` (engine/reviewer_words.py), on for the midday test only until it passes a paid review.
 - **Check:** `engine/test_repair_round.py` (last eight), `engine/test_preflight.py`.
+
+## E-195 · 2026-12-24 · A cover clip whose motion died out was retried with only "move wider"
+- Symptom: test 21's fifth try (premarket-2026-12-18-v2) reached the review for the first time. The cover clip (light sweeping a chip wafer over Mumbai) was refused twice: "61% of frames show visible motion, want ≥ 80% — the action dies out". Two takes, $0.089; the post went on with its still cover.
+- Cause: the retry (`repair_round.new_take`) added only the "too small" sentence, so the second take moved wider but still stopped.
+- Rule: a refusal that says the action dies out adds STEADY to the retry's action: motion in every frame, no pause or settling, the end flowing into the start. Test in engine/test_repair_round.py.
