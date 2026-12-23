@@ -627,7 +627,7 @@ def named_facts(s, found, pack):
 
 def word_limits(room, may, body, entries):
     """the most words each field may have, so that together they fit. Told one total for the slide, DeepSeek went over it in 8 of 9
-    answers for slide 7 of premarket-2026-12-23; the first draft's calls get a number a field too (slide_build.length_note, E-167)"""
+    answers for slide 7 of premarket-2026-12-23; the first draft's calls get a number a field too (slide_build.length_note, E-168)"""
     out, parts = {}, max(1, entries) if body in may else 0
     if "heading" in may:
         out["heading"] = min(12, room) if not parts and "dek" not in may else 8
@@ -758,7 +758,7 @@ def by_field(spec, n, found, patch, pack, why):
     threw away a clear new paragraph because the dek beside it had lost a figure. A finding that names a figure to remove still needs
     the whole answer (one_answer refuses while the figure stands). → (what changed, why nothing did)"""
     notes, todo = [], sorted(patch, key=lambda k: k in ("heading", "dek"))
-    for _ in range(2):                          # a shorter body makes room for the dek refused before it (slide 5, run 10, E-167)
+    for _ in range(2):                          # a shorter body makes room for the dek refused before it (slide 5, run 10, E-168)
         for k in list(todo):
             note, no = one_answer(spec, n, found, {k: patch[k]}, pack, None)
             if not no:

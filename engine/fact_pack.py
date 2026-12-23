@@ -22,7 +22,9 @@ import os
 import re
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
@@ -76,7 +78,14 @@ def candidate_urls(slug, n):
     urls = []
     for c in (json.loads(f.read_text()).get("candidates") or [])[:n]:
         urls += c.get("links") or []
+    if m and m.group(1) < datetime.now(IST).date().isoformat():
+        # an earlier day's post (test 21): a live blog read now carries that day's session and the days after it (E-167)
+        urls = [u for u in urls if not LIVE.search(u)]
     return list(dict.fromkeys(urls))
+
+
+IST = ZoneInfo("Asia/Kolkata")
+LIVE = re.compile(r"live-?blog|live-updates|/live/", re.I)
 
 
 def inbox_urls(slug):

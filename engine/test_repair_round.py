@@ -916,7 +916,7 @@ def test_a_refusal_names_every_fault_and_the_ask_names_the_figure(post, monkeypa
     assert "40 words" in why and "still there: 800" in why
 
 
-# ---- run 10 of premarket-2026-12-23: slide 7's answers were 39 and 50 words where 38 fit (E-167)
+# ---- run 10 of premarket-2026-12-23: slide 7's answers were 39 and 50 words where 38 fit (E-168)
 
 def test_every_field_gets_its_own_number_and_they_fit_together():
     assert rr.word_limits(27, ["heading", "bullets"], "bullets", 3) == {"heading": 8, "bullets": "3 entries, each at most 6 words"}

@@ -1699,7 +1699,17 @@ Nifty sentence leaves a paragraph, not the whole paragraph. "Fell 8%" gets its "
 the short try whole.
 **Check.** `engine/test_repair_round.py` (last three).
 
-## E-167 · 2026-12-23 · Good rewrites of slide 7 were 39 and 50 words where 38 fit
+## E-167 · 2026-12-23 · A test post of an earlier day was refused, and would have read tonight's news
+**Symptom.** Test 21 (premarket-2026-12-18-v2, a fresh pre-market post from 18 Dec's articles, run on 23 Dec) stopped before any
+call: "Pre-market intake unavailable: Pre-market request date differs from today's session".
+**Cause.** trial_start.prepare allowed only today's slug, and would otherwise have gathered tonight's feeds. Behind it was one more
+leak of later data: the facts stage fetched live blogs, which read tonight carry that day's session and the days after. (The market
+session and the article cutoff of an earlier day: engine/edition_clock.py, PR 508.)
+**Rule.** An earlier day's pre-market post reads that day's saved shortlist frozen (no gather; refused when none is saved), and
+candidate_urls leaves live blogs out of it. A later day is still refused.
+**Check.** `test_trial_start.py`, `test_market_gate.py::test_an_earlier_days_post_leaves_out_live_blogs`, `test_live_pick.py`.
+
+## E-168 · 2026-12-23 · Good rewrites of slide 7 were 39 and 50 words where 38 fit
 **Symptom.** Run 10 of premarket-2026-12-23 stopped at slide 7 for the fourth time; slide 5's record-date dek, asked for by the desk, was not set.
 **Cause.** The model got one total for the slide and does not add up its fields. A dek refused for room was not tried again once the body was
 shorter. The reader's "told twice" also counted the cover and the one body slide that tells its story, which the house allows.
