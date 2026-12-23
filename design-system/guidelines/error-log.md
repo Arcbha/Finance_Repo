@@ -1869,3 +1869,8 @@ last wording was used. A full name was repaired only on the slide the finding na
 **Rule.** Both reviews carry the same rules. The second judges what the slide says now; figures, dates, names and misleading lines still block. A full
 name the desk gives is written by code on every inner slide that shortens it, unless that breaks a rule there.
 **Check.** `engine/test_repair_round.py` (last two).
+
+## E-182 · 2026-12-24 · Five rounds of slide words could not stop repeating the heading's price
+- Symptom: test 21's third try (premarket-2026-12-18-v2) stopped at slides: slide 5's body said "to $3,706.70 per ounce" under the heading "Spot gold climbs to $3,706.70 per ounce". Five DeepSeek rounds each kept the repeat ($0.004, 4 minutes).
+- Cause: the heading is the planner's, locked. The model is told the repeat, but the price is the slide's own fact, so it keeps it in the body.
+- Rule: code takes a figure out of the body when the heading or dek already gives it (`slide_build.heading_echo`, after every round), with its "to/at/of" and its unit; a line left with fewer than five words goes when another remains. The "% vs previous close" market line stays whole. Test in engine/test_slide_build.py.
