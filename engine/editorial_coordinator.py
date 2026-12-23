@@ -539,7 +539,7 @@ def figure_problems(k, slide, fact, key):
             lab = label_before(text, m.start())
             if lab and lab.rstrip("s") in low:
                 owned, elsewhere = bound(low, lab), bound_elsewhere(low, lab, bare)
-                # "trading 47% above their IPO price of ₹1,785" → "It sold shares at ₹1,785": a rate and a price never swap owners (E-173)
+                # "trading 47% above their IPO price of ₹1,785" → "It sold shares at ₹1,785": a rate and a price never swap owners (E-175)
                 if owned and bare not in owned and elsewhere and any(("%" in o) == ("%" in bare) for o in owned):
                     out.append(f"slide {k}: \"{lab} {tok}\" — fact `{key}` gives {lab} {owned[0]} and {bare} to "
                                f"{elsewhere}; a figure keeps its owner")

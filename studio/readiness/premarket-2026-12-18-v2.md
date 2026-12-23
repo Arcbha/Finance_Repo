@@ -1,8 +1,8 @@
-# Readiness · premarket-2026-12-18-v2 · 2026-12-23T23:01+05:30
+# Readiness · premarket-2026-12-18-v2 · 2026-12-24T01:43+05:30
 
 **optimised trial** · model calls for this report: 0
 
-Deployed: `71052532` build-now: running build-20261223-223232-premarket-2026-12-18-v2 (2026-12-23T22:59:59+05:30)
+Deployed: `d882bcd8` job premarket-2026-12-18-v2: start — /premarket 2026-12-18 (2026-12-24T01:43:37+05:30)
 
 ## Deployed pieces
 - ✓ PR 4 · execution limits (Sol/Sonnet/Opus)
@@ -24,6 +24,7 @@ Deployed: `71052532` build-now: running build-20261223-223232-premarket-2026-12-
 - copy: Python
 - creative: Opus, structured call (≤ 2)
 - layout: Python
+- dry: Python
 - options: Seedream pictures, ordered by Python
 - pick: Python
 - art: Seedream pictures, ordered by Python
@@ -49,7 +50,7 @@ Deployed: `71052532` build-now: running build-20261223-223232-premarket-2026-12-
 - provider missing → waiting-provider (no Sol/Claude coordinator)
 
 ## Providers
-- DeepSeek: key on · balance 6.64 USD · ok
+- DeepSeek: key off · balance —  · no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)
 - Claude tokens: CLAUDE_TOKEN_B
 - Codex: {"login": true}
 
@@ -64,3 +65,6 @@ Deployed: `71052532` build-now: running build-20261223-223232-premarket-2026-12-
 
 ## Legacy paths still enabled
 - none
+
+## Warnings
+- DeepSeek: no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)

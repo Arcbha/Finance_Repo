@@ -1,0 +1,277 @@
+{
+  "slug": "premarket-2026-12-18-v2",
+  "slides": [
+    {
+      "type": "cover",
+      "component": "HOOK",
+      "cite": "F01",
+      "who": "Indian investors",
+      "dek": "Indian investors wake up to renewed buying in American chip shares.",
+      "block": "para",
+      "copy": [
+        "Your Friday pre-market briefing"
+      ],
+      "picture": {
+        "subject": "US technology stock trading screens",
+        "kind": "market",
+        "why": "Shows the overnight market driving the headline."
+      },
+      "title": "US tech stocks rally before India opens",
+      "sub": "Indian investors wake up to renewed buying in American chip shares.",
+      "fact": "F01 | Nasdaq Composite closed at 24420.18 on Thu 17 Dec 2026. | Indian retail investors tracking US tech cues | S04 | M01 | OK · values 01 04 17 2026 24420.18",
+      "layout": "full-bleed-caption",
+      "medium": "chart"
+    },
+    {
+      "type": "clip",
+      "component": "LOCK-IN",
+      "cite": "F01",
+      "who": "Indian IT investors",
+      "dek": "Indian IT investors saw buyers return to beaten-down American technology shares.",
+      "block": "para",
+      "copy": [
+        "Buyers returned for a second day to beaten-down American tech and chip stocks.",
+        "GIFT Nifty (overnight Nifty futures) was at 25,781.00, +0.29% vs previous close of 25,706.50."
+      ],
+      "picture": {
+        "subject": "A Nasdaq-listed chipmaker's trading floor screens showing the Nasdaq Composite index board",
+        "kind": "market",
+        "why": "The reason here is chip and tech buying in US markets, which the Nasdaq index board shows directly.",
+        "medium": "clean editorial illustration, bold flat shapes, newsprint texture"
+      },
+      "heading": "Nasdaq closes Thursday at 24420.18",
+      "fact": "F01 | Nasdaq Composite closed at 24420.18 on Thu 17 Dec 2026. | Indian retail investors tracking US tech cues | S04 | M01 | OK · values 01 04 17 2026 24420.18 · `F90` | GIFT Nifty was at 25,781.00 at 18-Dec-2026 06:33 IST, +0.29% vs previous close of 25,706.50 (NSE IX contract, from NSE market data) · values 25781.00 25706.50 +0.29% 25,781.00 25,706.50",
+      "slot": "data",
+      "marketMoves": {
+        "GIFT Nifty": {
+          "cite": "F90",
+          "previousClose": "25706.50",
+          "value": "25781.00"
+        }
+      },
+      "layout": "split-horizontal",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Nasdaq closes Thursday at 24420.18",
+        "dek": "Indian IT investors saw buyers return to beaten-down American technology shares."
+      },
+      "blockFixed": true,
+      "kicker": "US tech rebound",
+      "art": "Trading floor screens glowing with a rising index board over a chip-stock desk, buyers' silhouettes walking, cool blue light, flat matte illustration",
+      "motif": "market screens and index boards",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 1",
+      "cite": "F90",
+      "who": "Indian traders",
+      "dek": "But how does the overnight mood reach Indian traders?",
+      "block": "para",
+      "copy": [
+        "GIFT Nifty provides a market signal before regular Indian trading begins."
+      ],
+      "picture": {
+        "subject": "Trading terminals at GIFT City",
+        "kind": "place",
+        "why": "Shows where the early market signal comes from."
+      },
+      "heading": "GIFT Nifty moves above its previous close",
+      "fact": "F90 | GIFT Nifty was at 25,781.00 at 18-Dec-2026 06:33 IST, +0.29% vs previous close of 25,706.50 (NSE IX contract, from NSE market data) | traders before the open | NSE market data | — | OK · values +0.29% -2026 0.29% 06 18 2026 25,706.50 25,781.00 33 90 −2026",
+      "slot": "signature-follow",
+      "follow": "Follow The Rupee Magazine to connect overnight and Indian market moves",
+      "line": "Follow The Rupee Magazine",
+      "textOn": "plate",
+      "layout": "full-bleed-caption",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "GIFT Nifty moves above its previous close",
+        "dek": "But how does the overnight mood reach Indian traders?"
+      },
+      "blockFixed": true
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F02",
+      "who": "Indian stock investors",
+      "dek": "Indian stock investors also had a wider US market reading on Thursday.",
+      "block": "para",
+      "copy": [
+        "Semiconductor shares rallied for a second session on bullishness about artificial intelligence.",
+        "The index has fallen for four months in a row."
+      ],
+      "picture": {
+        "subject": "The S&P 500 index board at a US exchange",
+        "kind": "market",
+        "why": "The board shows the wider US market close directly.",
+        "medium": "clean editorial illustration, bold flat shapes, newsprint texture"
+      },
+      "heading": "S&P 500 closes at 7196.60",
+      "fact": "F02 | S&P 500 closed at 7196.60 on Thu 17 Dec 2026. | Indian retail investors tracking global risk appetite | S04 | M02 | OK · values 02 04 17 2026 500 7196.60",
+      "layout": "stack-top-left",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "S&P 500 closes at 7196.60",
+        "dek": "Indian stock investors also had a wider US market reading on Thursday."
+      },
+      "blockFixed": true,
+      "kicker": "Wider US market",
+      "art": "Large exchange wall board with 500 listed names scrolling past, visitors looking up, warm overhead light, matte flat illustration",
+      "motif": "market screens and index boards",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F03",
+      "who": "Indian traders",
+      "dek": "Indian traders tracking US index futures have a fresh closing reference.",
+      "block": "para",
+      "copy": [
+        "The Dow tracks large American companies that traders watch as a mood gauge.",
+        "Overnight futures use that closing level as their starting point."
+      ],
+      "picture": {
+        "subject": "The Dow Jones Industrial Average display board on the New York Stock Exchange floor",
+        "kind": "market",
+        "why": "The blue-chip board carries the closing reference Indian traders follow overnight.",
+        "medium": "clean editorial illustration, bold flat shapes, newsprint texture"
+      },
+      "heading": "Dow finishes Thursday at 48973.79",
+      "fact": "F03 | Dow Jones Industrial Average closed at 48973.79 on Thu 17 Dec 2026. | Indian retail investors watching US index futures | S04 | M03 | OK · values 03 04 17 2026 48973.79",
+      "layout": "split-horizontal",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Dow finishes Thursday at 48973.79",
+        "dek": "Indian traders tracking US index futures have a fresh closing reference."
+      },
+      "blockFixed": true,
+      "kicker": "US blue chips",
+      "art": "Old brick exchange facade with an electronic index board glowing through a tall window, dusk light, matte flat illustration",
+      "motif": "market screens and index boards",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F05",
+      "who": "Indian equity investors",
+      "dek": "Indian equity investors saw healthcare and banking gains offset losses in IT shares.",
+      "block": "para",
+      "copy": [
+        "The Sensex is the benchmark index of large Indian companies on the BSE.",
+        "The session swung through the day as those sector moves pulled against each other."
+      ],
+      "picture": {
+        "subject": "A trading terminal at BSE showing the Sensex index with bank and healthcare stocks on screen",
+        "kind": "market",
+        "why": "The BSE terminal shows the home market and the sectors that decided the close.",
+        "medium": "clean editorial illustration, bold flat shapes, newsprint texture"
+      },
+      "heading": "Sensex ends Thursday at 83586.55",
+      "fact": "F05 | Sensex closed at 83586.55 on Thu 17 Dec 2026. | Indian equity investors and traders | S04 | M05 | OK · values 04 05 17 2026 83586.55",
+      "layout": "magazine-columns",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Sensex ends Thursday at 83586.55",
+        "dek": "Indian equity investors saw healthcare and banking gains offset losses in IT shares."
+      },
+      "blockFixed": true,
+      "kicker": "Home market close",
+      "art": "Close-up of a trading monitor with an Indian index board and sector blocks, a broker's hand on the mouse, bright office light, matte flat illustration",
+      "motif": "market screens and index boards",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "CLOSING",
+      "cite": "F05",
+      "who": "Indian IT shares",
+      "dek": "Friday's sector moves could reveal how widely buying is spread across India's market.",
+      "block": "bullets",
+      "picture": {
+        "subject": "An Indian stock exchange trading floor on a weekday morning with sector boards overhead",
+        "kind": "place",
+        "why": "The place is where Friday's sector moves will be seen.",
+        "medium": "clean editorial illustration, bold flat shapes, newsprint texture"
+      },
+      "bullets": [
+        "IT shares: do Thursday's losses reverse?",
+        "Banking and healthcare: do the gains hold?"
+      ],
+      "heading": "Watch whether Indian IT shares join the banks.",
+      "fact": "F05 | Sensex closed at 83586.55 on Thu 17 Dec 2026. | Indian equity investors and traders | S04 | M05 | OK · values 04 05 17 2026 83586.55",
+      "layout": "stack-top-left",
+      "medium": "engraving",
+      "lockedCopy": {
+        "heading": "Watch whether Indian IT shares join the banks.",
+        "dek": "Friday's sector moves could reveal how widely buying is spread across India's market."
+      },
+      "blockFixed": true,
+      "kicker": "Friday watchlist",
+      "art": "Stock exchange hall with wide overhead boards showing sectors, traders at desks, morning light through high windows, matte flat illustration",
+      "motif": "market screens and index boards",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "end",
+      "line": "Follow The Rupee Magazine for tomorrow's market cues",
+      "component": "CTA",
+      "cite": "F05",
+      "who": "Indian investors",
+      "dek": "A daily market briefing for curious Indian investors.",
+      "picture": {
+        "subject": "Indian equity market trading screen",
+        "kind": "market",
+        "why": "Connects the follow invitation to the daily briefing."
+      },
+      "heading": "Follow The Rupee Magazine for tomorrow's market cues",
+      "fact": "F05 | Sensex closed at 83586.55 on Thu 17 Dec 2026. | Indian equity investors and traders | S04 | M05 | OK · values 04 05 17 2026 83586.55",
+      "follow": true,
+      "cta": "A daily market briefing for curious Indian investors.",
+      "layout": "centered-poster",
+      "medium": "collage"
+    }
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      3
+    ],
+    "REHOOK 1": null,
+    "BODY 2": [
+      4,
+      5,
+      6
+    ],
+    "CLOSING": 7,
+    "CTA": 8
+  },
+  "caption": "American chip shares found buyers again, but what does Friday's Indian market have to work with?",
+  "picks": [
+    {
+      "key": "F01",
+      "why": "US technology shares provide an overnight cue for Indian IT stocks."
+    },
+    {
+      "key": "F02",
+      "why": "Shows whether overnight buying extended across the wider US market."
+    },
+    {
+      "key": "F03",
+      "why": "Provides another US market reference before Indian trading begins."
+    },
+    {
+      "key": "F05",
+      "why": "Reveals how different Indian sectors shaped Thursday's market."
+    },
+    {
+      "key": "F90",
+      "why": "Provides an early market signal before Indian exchanges open."
+    }
+  ],
+  "plannedBy": "editorial-coordinator",
+  "engineFields": true
+}

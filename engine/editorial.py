@@ -257,7 +257,7 @@ EXPLAINS = re.compile(r":|\bis\b|\bare\b|\bmeans\b|\(|\s—\s|\bso\b|, which\b",
 def jargon_issues(copy_by):
     """copy_by: [(slide no., line)] in reading order. A trade word is explained in the sentence that first uses it, or by a later
     sentence of the same slide that opens on it ("Lock-ins on $103 billion of shares end" · "A lock-in bars early investors from
-    selling"; E-173) (gate "Jargon explained"); the cover may use one bare"""
+    selling"; E-175) (gate "Jargon explained"); the cover may use one bare"""
     import json
     from pathlib import Path
     terms = json.loads((Path(__file__).resolve().parents[1] / "studio/glossary.json").read_text())["terms"]

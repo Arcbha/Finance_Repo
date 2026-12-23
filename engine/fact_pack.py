@@ -35,7 +35,7 @@ import fig_meaning  # noqa: E402
 
 FIG = re.compile(r"([+\-−–]?)\s?([₹$]?)\s?(\d[\d,]*(?:\.\d+)?)\s?(%|bps|cr\b|crore|lakh|bn\b|billion|mn\b|million|pts|points|tn\b)?", re.I)
 SOURCE_PARA_CHARS = 2600      # per source: its number-bearing paragraphs, so the one call stays small
-ONE_STORY_CHARS = 9000        # a deep dive stands on one or two articles: the call reads them whole (E-173)
+ONE_STORY_CHARS = 9000        # a deep dive stands on one or two articles: the call reads them whole (E-175)
 MAX_SOURCES = 10
 SYSTEM = """You build the fact table of one Instagram carousel for Indian retail investors (The Rupee Magazine).
 You get numbered source texts (S01, S02 …). Return ONLY JSON: {"facts": [{"id": "F01", "text": "<the fact as it would go on

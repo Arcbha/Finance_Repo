@@ -29,7 +29,7 @@ class SavedStories(unittest.TestCase):
                 self.assertEqual(row["status"], "OK", f"{slug}: {row['text']}")
 
     def test_the_lock_in_article_backs_its_own_facts_and_no_others(self):
-        """paid midday test of 2026-12-23: three of six facts refused though the article printed them (E-173)"""
+        """paid midday test of 2026-12-23: three of six facts refused though the article printed them (E-175)"""
         art = {"S01": (ec.CASES / "articles/ipo-lock-in.md").read_text()}
 
         def status(*texts):

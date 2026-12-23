@@ -42,7 +42,7 @@ def clauses(text):
 # facts to it ("Patanjali Foods shares fell …. The stock declined as much as 5.34%", edition cases, 2026-12-23)
 SAME = re.compile(r"^\W*(?:it|its|they|their|the\s+(?:\S+\s+){0,3}?(?:stock|scrip|counter|shares?|company|firm|group|bank|lender|business|"
                   r"platform|buyback|offer|issue|deal|acquisition|order|board))\b", re.I)
-# words with a capital that own no figure: where a share traded, a currency, where a company sits ("the Dublin-based company", E-173)
+# words with a capital that own no figure: where a share traded, a currency, where a company sits ("the Dublin-based company", E-175)
 VENUE = re.compile(r"\b(?:on|at) (?:the )?(?:NSE|BSE)\b(?!['’]s)|\bUS dollars?\b|\b[A-Z][a-z]+-(?:based|headquartered)\b")
 
 

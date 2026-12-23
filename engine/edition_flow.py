@@ -318,7 +318,7 @@ def subject(slug):
 
 # ---------------------------------------------------------------- the deep dive's facts
 
-# words any market story shares: "IPO" and "March" brought a lab-grown-diamond maker into the lock-in post (paid test of 2026-12-23, E-173)
+# words any market story shares: "IPO" and "March" brought a lab-grown-diamond maker into the lock-in post (paid test of 2026-12-23, E-175)
 EVERY = set("""ipo ipos sebi share shares stock stocks market markets investor investors crore lakh billion million open opens india indian
 company companies price prices today week month year january february march april june july august september october november
 december""".split())

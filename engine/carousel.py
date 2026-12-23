@@ -2264,7 +2264,7 @@ def audit(slug, d, spec, slides, theme, meas):
         copy_by = []                                  # (slide no., text) for every line a reader sees, burnt-in copy and the cover included
         for i_, s_ in enumerate(slides, 1):
             # the headline, dek and body blocks too, in reading order: without them a term explained on slide 2 counted as new on the
-            # last slide, after every picture was made (E-173)
+            # last slide, after every picture was made (E-175)
             if grammar_post_date(slug, spec) >= WRITING_FROM:
                 copy_by += [(i_, str(x).replace("*", "")) for x in words_of([s_.get(k) for k in ("kicker", "heading", "dek", "rows", "items", "bullets")])]
             copy_by += [(i_, str(x).replace("*", "")) for x in (s_.get("copy") or [])]

@@ -1,0 +1,174 @@
+{
+ "slug": "premarket-2026-12-18-v2",
+ "at": "2026-12-24T01:43:43",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "Nasdaq Composite closed at 24420.18 on Thu 17 Dec 2026.",
+   "who": "Indian retail investors tracking US tech cues",
+   "sources": [
+    "S01",
+    "S04"
+   ],
+   "why": "Investors bought beaten-down tech and chip stocks for a second session.",
+   "compare": "Prior close and October record high",
+   "figures": [
+    "24420.18"
+   ],
+   "verified_in": [
+    "S04",
+    "M01"
+   ],
+   "cited": [
+    "S01",
+    "S04"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "S&P 500 closed at 7196.60 on Thu 17 Dec 2026.",
+   "who": "Indian retail investors tracking global risk appetite",
+   "sources": [
+    "S01",
+    "S04"
+   ],
+   "why": "Semiconductor shares rallied for a second consecutive session on AI optimism.",
+   "compare": "Down for a fourth straight month",
+   "figures": [
+    "7196.60"
+   ],
+   "verified_in": [
+    "S04",
+    "M02"
+   ],
+   "cited": [
+    "S01",
+    "S04"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "Dow Jones Industrial Average closed at 48973.79 on Thu 17 Dec 2026.",
+   "who": "Indian retail investors watching US index futures",
+   "sources": [
+    "S01",
+    "S04"
+   ],
+   "figures": [
+    "48973.79"
+   ],
+   "verified_in": [
+    "S04",
+    "M03"
+   ],
+   "cited": [
+    "S01",
+    "S04"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F04",
+   "text": "Nifty 50 closed at 25660.25 on Thu 17 Dec 2026 (compare: Within a 25,500–26,000 range).",
+   "who": "Indian equity investors and traders",
+   "sources": [
+    "S04"
+   ],
+   "why": "Buying in healthcare and banking stocks offset losses in IT shares.",
+   "compare": "Within a 25,500–26,000 range",
+   "figures": [
+    "25660.25"
+   ],
+   "verified_in": [
+    "S04"
+   ],
+   "cited": [
+    "S04"
+   ],
+   "status": "DROPPED",
+   "reason": "market_mismatch: Nifty 50 17 Dec — 25500 (close: 25660.25); 26000 (close: 25660.25)"
+  },
+  {
+   "id": "F05",
+   "text": "Sensex closed at 83586.55 on Thu 17 Dec 2026.",
+   "who": "Indian equity investors and traders",
+   "sources": [
+    "S04"
+   ],
+   "why": "Healthcare and banking gains offset IT share losses in a volatile session.",
+   "background": "The Sensex is the BSE's 30-stock benchmark index of large Indian companies.",
+   "figures": [
+    "83586.55"
+   ],
+   "verified_in": [
+    "S04",
+    "M05"
+   ],
+   "cited": [
+    "S04"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F06",
+   "text": "Accenture reported first-quarter fiscal 2027 revenue of $19.44 billion, beating analysts' average estimate of $19.33 billion.",
+   "who": "Investors in Accenture and Indian IT services peers",
+   "sources": [
+    "S05",
+    "S06"
+   ],
+   "why": "Corporate clients sought partners to overhaul legacy systems and deploy AI tools.",
+   "background": "Accenture is a Dublin-headquartered global consulting and technology services company.",
+   "figures": [
+    "19.33billion",
+    "19.44billion"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S05",
+    "S06"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F07",
+   "text": "Accenture's consulting revenue rose 5% to $9.82 billion in the first quarter of fiscal 2027, topping the $9.63 billion analyst estimate.",
+   "who": "Investors comparing Accenture with Indian IT services firms",
+   "sources": [
+    "S05",
+    "S06"
+   ],
+   "compare": "Analysts' average estimate of $9.63 billion",
+   "figures": [
+    "5%",
+    "9.63billion",
+    "9.82billion"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S05",
+    "S06"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  }
+ ],
+ "usage": {
+  "input_tokens": 5434,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 861,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}
