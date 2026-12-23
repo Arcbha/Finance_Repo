@@ -859,3 +859,12 @@ def test_the_desks_wording_and_the_readers_repeat_are_one_ask(post):
     found = rr.review_findings(post.d, spec)
     at = [f for f in found if "told twice" in f["what"]]
     assert at and [("say it without 800" in f["what"]) for f in found if f["what"].startswith("desk: Set")] == [at[0]["slide"] == 2]
+
+
+def test_a_take_too_small_to_see_asks_for_a_bigger_action(cover):
+    """test 20: told only "too small", the second kite take came back as small (E-163)"""
+    rr.new_take(cover.p, "slide 1: the action was too small to see on a phone")
+    m = json.loads((cover.p / "poster.json").read_text())["motion"]
+    assert m["action"].startswith("pages turn. ") and rr.WIDER in m["action"] and cover.ran == [("poster.py", "loop")]
+    rr.new_take(cover.p, "the action was too small to see on a phone")
+    assert json.loads((cover.p / "poster.json").read_text())["motion"]["action"].count(rr.WIDER) == 1
