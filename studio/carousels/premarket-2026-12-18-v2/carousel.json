@@ -20,7 +20,19 @@
       "medium": "chart",
       "copy": [
         "Here's what changed before the opening bell."
-      ]
+      ],
+      "palette": {
+        "ground": "#9FE0E6",
+        "accent": "#E23B8E"
+      },
+      "chromeColors": {
+        "wm": "#10242B",
+        "brand": "#10242B",
+        "swipe": "#10242B",
+        "wmBg": "#9FE0E6",
+        "swipeBg": "#9FE0E6"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -66,7 +78,19 @@
           "F02"
         ],
         "purpose": "the opening set-up: the strongest overnight fact and what it changes before 9:15"
-      }
+      },
+      "palette": {
+        "ground": "#F7FBFC",
+        "accent": "#0A6148"
+      },
+      "chromeColors": {
+        "wm": "#10242B",
+        "brand": "#0A6148",
+        "swipe": "#10242B",
+        "wmBg": "#F7FBFC",
+        "swipeBg": "#F7FBFC"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -108,7 +132,19 @@
       "kicker": "Consulting Demand",
       "art": "A modern consulting office with people working at desks. Natural light through large windows. Clean, professional atmosphere. Photographic style.",
       "motif": "Consulting office",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#EDE6F8",
+        "accent": "#9B1168"
+      },
+      "chromeColors": {
+        "wm": "#10242B",
+        "brand": "#9B1168",
+        "swipe": "#10242B",
+        "wmBg": "#EDE6F8",
+        "swipeBg": "#EDE6F8"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -146,7 +182,19 @@
         "purpose": "a separate development, told once"
       },
       "kicker": "Nifty Wrap",
-      "art": "A stock market trading screen displaying the Nifty 50 index level with surrounding trading activity. Glowing numbers on dark background. Dramatic lighting. Photographic style."
+      "art": "A stock market trading screen displaying the Nifty 50 index level with surrounding trading activity. Glowing numbers on dark background. Dramatic lighting. Photographic style.",
+      "palette": {
+        "ground": "#DDF3F5",
+        "accent": "#9B1168"
+      },
+      "chromeColors": {
+        "wm": "#10242B",
+        "brand": "#9B1168",
+        "swipe": "#10242B",
+        "wmBg": "#DDF3F5",
+        "swipeBg": "#DDF3F5"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -156,30 +204,46 @@
       "dek": "Gold holders saw a weaker dollar support prices, while possible US rate hikes limited gains.",
       "block": "para",
       "picture": {
-        "subject": "Physical gold bullion bars at a precious metals trading desk",
-        "kind": "product",
-        "why": "Makes the internationally traded asset immediately recognisable."
+        "subject": "Spot gold bars in a dealer vault, with a US dollar note beside them",
+        "kind": "market",
+        "why": "Shows the metal and the dollar that moved it",
+        "medium": "clean editorial photo-collage with bold flat colour blocks, cut-out subjects and a faint grid ground"
       },
       "heading": "Spot gold climbs to $3,706.70 per ounce",
       "fact": "F12 | Spot gold was up 1.3% to $3,706.70 per ounce at 2:02 p.m. ET on Thursday, 17 December 2026. | Indian retail investors holding gold | S12 | — | OK · values +1.3% 02 1.3% 12 17 2 2026 3,706.70",
-      "layout": "split-horizontal",
+      "layout": "magazine-columns",
       "medium": "chart",
       "lockedCopy": {
         "heading": "Spot gold climbs to $3,706.70 per ounce",
         "dek": "Gold holders saw a weaker dollar support prices, while possible US rate hikes limited gains."
       },
       "blockFixed": true,
-      "motif": "market screens and index boards",
+      "motif": "gold bar and dollar note on a faint grid ground",
       "builtBy": "slide_build",
       "copy": [
-        "Traders also bought gold to close bets on falling prices."
+        "Gold climbed 1.3% of its value from the earlier trading level.",
+        "Traders who had bet against gold closed those bets, adding support."
       ],
       "allocation": {
         "story": 7,
         "primary": "F12",
         "support": [],
         "purpose": "a separate development, told once"
-      }
+      },
+      "kicker": "Gold climbs",
+      "art": "A small stack of polished gold bars on a dark dealer counter, a folded green banknote resting beside them, soft overhead light catching the metal edges, shallow depth of field, no text, no numbers, no logos",
+      "palette": {
+        "ground": "#F7FBFC",
+        "accent": "#FFC65C"
+      },
+      "chromeColors": {
+        "wm": "#10242B",
+        "brand": "#10242B",
+        "swipe": "#10242B",
+        "wmBg": "#F7FBFC",
+        "swipeBg": "#F7FBFC"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -217,7 +281,19 @@
         "purpose": "a separate development, told once"
       },
       "kicker": "Voltamp Order",
-      "art": "Heavy power transformers under assembly in an industrial plant. Workers inspecting large electrical equipment. Warm factory lighting. Photographic style."
+      "art": "Heavy power transformers under assembly in an industrial plant. Workers inspecting large electrical equipment. Warm factory lighting. Photographic style.",
+      "palette": {
+        "ground": "#EDE6F8",
+        "accent": "#9B1168"
+      },
+      "chromeColors": {
+        "wm": "#10242B",
+        "brand": "#9B1168",
+        "swipe": "#10242B",
+        "wmBg": "#EDE6F8",
+        "swipeBg": "#EDE6F8"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -253,7 +329,19 @@
         "purpose": "what to watch next in a story no other slide has told"
       },
       "kicker": "UK Rates on Hold",
-      "art": "Classic stone facade with columns of a central bank building on a London street, soft morning daylight, low angle, pavement ground in front, no text or logos, photographic style."
+      "art": "Classic stone facade with columns of a central bank building on a London street, soft morning daylight, low angle, pavement ground in front, no text or logos, photographic style.",
+      "palette": {
+        "ground": "#DDF3F5",
+        "accent": "#9B1168"
+      },
+      "chromeColors": {
+        "wm": "#10242B",
+        "brand": "#9B1168",
+        "swipe": "#10242B",
+        "wmBg": "#DDF3F5",
+        "swipeBg": "#DDF3F5"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "end",
@@ -272,7 +360,19 @@
       "follow": true,
       "cta": "Tomorrow brings Indian investors another look at chip stocks, gold and global rates.",
       "layout": "centered-poster",
-      "medium": "collage"
+      "medium": "collage",
+      "palette": {
+        "ground": "#9FE0E6",
+        "accent": "#9B1168"
+      },
+      "chromeColors": {
+        "wm": "#10242B",
+        "brand": "#9B1168",
+        "swipe": "#10242B",
+        "wmBg": "#9FE0E6",
+        "swipeBg": "#9FE0E6"
+      },
+      "chromeBy": "engine-ground"
     }
   ],
   "structure": {

@@ -1,0 +1,157 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "A sharp overnight rebound in US chips after a long selloff, while the Nifty ended flat: bright, but not a victory lap.",
+  "news": "Premarket 18 Dec: Nasdaq 24,420.18, Nvidia up more than 11%, GIFT Nifty 25,781.00, +0.29% at 06:33 IST.",
+  "brand": "Editor bookmark 20261128-191440-shots-42 (dancer with ribbons, noted for positive or negative news) lends its flat bright colour and movement.",
+  "sector": "Magenta is the chip colour, as object paint and sheen. Marigold is kept for gold and small lit details.",
+  "moment": "The clear aqua minutes before an Indian morning, with no orange dawn and no night scene.",
+  "hook_word": "'rally' in deep magenta on aqua, about 5.3:1. The rest of the claim in ink, about 10.8:1."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0558",
+   "p0459"
+  ],
+  "how": "p0558: aqua lifted to a paler dawn field, its crimson turned towards magenta and split into a bright paint and a deep text ink, its marigold softened for objects, its teal darkened to a green for gains. p0459: its candy pink against sky blue set the temperature of the pairing; no hex is copied."
+ },
+ "theme": "aqua-dawn-magenta-chip",
+ "accent": "#E23B8E",
+ "accent_text": "#9B1168",
+ "accent_hi": "#E23B8E",
+ "counter": "#0A6148",
+ "counter_text": "#0A6148",
+ "counter_hi": "#0A6148",
+ "gain": "#0A6148",
+ "loss": "#A82C14",
+ "ground": [
+  "#F7FBFC",
+  "#DDF3F5",
+  "#EDE6F8"
+ ],
+ "base": "#F7FBFC",
+ "type": "#10242B",
+ "type_soft": "#3D5560",
+ "scrim": "rgba(247,251,252,0.92)",
+ "hairline": "rgba(16,36,43,0.16)",
+ "roles": {
+  "aqua": {
+   "hex": "#9FE0E6",
+   "role": "cover FIELD, the sky before the open; also sky or backdrop paint inside later pictures"
+  },
+  "magenta": {
+   "hex": "#E23B8E",
+   "role": "OBJECT paint only: the chip dancer's ribbon, the wafer's sheen; never small text"
+  },
+  "deep_magenta": {
+   "hex": "#9B1168",
+   "role": "the one stressed word or figure per slide; never used to mean a fall"
+  },
+  "marigold": {
+   "hex": "#FFC65C",
+   "role": "OBJECT paint only: gold on slide 5, lit windows, chip contacts"
+  },
+  "green": {
+   "hex": "#0A6148",
+   "role": "every rise as text"
+  },
+  "brick": {
+   "hex": "#A82C14",
+   "role": "every fall as text"
+  }
+ },
+ "chromeColors": {
+  "swipe": "#10242B",
+  "wordmark": "#10242B",
+  "date": "#10242B",
+  "note": "Ink chrome on every slide, with no box behind Swipe. The cover's top band is plain aqua, so the wordmark sits clear."
+ },
+ "explainer": {
+  "ground": [
+   "#F7FBFC",
+   "#DDF3F5"
+  ],
+  "type": "#10242B",
+  "type_soft": "#3D5560",
+  "accent_role": "9B1168 for the one stressed term",
+  "counter_role": "0A6148 for rises",
+  "hairline": "rgba(16,36,43,0.16)"
+ },
+ "seedream": "Flat contemporary editorial illustration, smooth rounded limbs, clean confident shapes, light paper grain, soft two-tone shading, plain pale aqua background, hot magenta and marigold accents with deep ink details, generous empty space, no text, no letters, no logos",
+ "seedream_c": "Real photographic collage, crisp studio photograph of a silicon wafer with iridescent magenta, aqua and marigold sheen, clean cut edges, clear pale aqua backdrop, soft early daylight, fine print grain, generous empty space, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#9FE0E6",
+    "accent": "#E23B8E"
+   },
+   "note": "Both covers sit on the aqua field with ink type and one deep magenta word."
+  },
+  "2": {
+   "palette": {
+    "ground": "#F7FBFC",
+    "accent": "#0A6148"
+   },
+   "note": "Nasdaq close as the hero figure."
+  },
+  "3": {
+   "palette": {
+    "ground": "#EDE6F8",
+    "accent": "#9B1168"
+   },
+   "note": "The cover object returns here."
+  },
+  "4": {
+   "palette": {
+    "ground": "#DDF3F5",
+    "accent": "#9B1168"
+   },
+   "note": "A flat close: neutral ink figure, no gain or loss colour on the Nifty."
+  },
+  "5": {
+   "palette": {
+    "ground": "#F7FBFC",
+    "accent": "#FFC65C"
+   },
+   "note": "Marigold as the gold object only; the figure stays in ink."
+  },
+  "6": {
+   "palette": {
+    "ground": "#EDE6F8",
+    "accent": "#9B1168"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#DDF3F5",
+    "accent": "#9B1168"
+   },
+   "note": "A hold: neutral ink figure."
+  },
+  "8": {
+   "palette": {
+    "ground": "#9FE0E6",
+    "accent": "#9B1168"
+   },
+   "note": "Returns to the cover's aqua to close the series."
+  }
+ },
+ "rhythm": "1 aqua · 2 paper · 3 lilac · 4 mist · 5 paper · 6 lilac · 7 mist · 8 aqua",
+ "rejected": "Deep teal and gold (premarket 9 Dec), pale green (10 Dec), navy and pale blue-grey (11 Dec midday), butter yellow and burgundy (11 Dec evening), pink and cobalt (16 Dec): all rest. Orange sunrise rejected as the expected morning colour.",
+ "approved": [
+  "#10242B",
+  "#3D5560",
+  "#9FE0E6",
+  "#E23B8E",
+  "#9B1168",
+  "#FFC65C",
+  "#0A6148",
+  "#A82C14",
+  "#F7FBFC",
+  "#DDF3F5",
+  "#EDE6F8"
+ ],
+ "madeBy": "creative-director"
+}

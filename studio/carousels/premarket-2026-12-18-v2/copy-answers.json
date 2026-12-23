@@ -1,53 +1,13 @@
 {
  "slug": "premarket-2026-12-18-v2",
  "answers": {
-  "3": {
-   "what": "Accenture's consulting revenue rose 5% to $9.82 billion in the first quarter ended 30 Nov 2026, beating the $9.63 billion estimate.",
-   "why": "Demand for consulting services drove the quarter's better-than-expected performance.",
-   "care": "Indian IT stock holders get a fresh clue about demand for consulting.",
-   "compared_with": "Analysts' average estimate of $9.63 billion and year-ago consulting revenue.",
-   "fact": "F08"
-  },
-  "4": {
-   "what": "The Nifty 50 closed at 25660.25 on Thursday, ending largely flat in a volatile session.",
-   "why": "Buying in healthcare and banking stocks offset losses in IT shares.",
-   "care": "Indian retail investors saw a flat close as sector gains balanced IT losses.",
-   "compared_with": null,
-   "fact": "F04"
-  },
   "5": {
-   "what": "Spot gold rose 1.3% of its Thursday value to $3,706.70 per ounce by 2:02 p.m. ET on Thursday.",
-   "why": "A weaker dollar and short-covering lifted metals, with Fed rate hike prospects capping gains.",
-   "care": "Gold holders saw a weaker dollar support prices, while possible US rate hikes limited gains.",
-   "compared_with": "Gold's Thursday value before the 1.3% move.",
+   "what": "Spot gold was up 1.3% to $3,706.70 per ounce at 2:02 p.m. ET on Thursday, 17 December 2026.",
+   "why": "A weaker dollar and short-covering lifted metals, with Fed hike prospects capping gains.",
+   "care": "Gold holders saw prices supported by a weaker dollar, while possible US rate rises limited the climb.",
+   "compared_with": "the earlier trading level on Thursday, 17 December 2026",
    "fact": "F12"
-  },
-  "6": {
-   "what": "Voltamp Transformers received a ₹341.5 crore Letter of Intent from Gujarat Energy Transmission Corporation (GETCO) for supplying power transformers.",
-   "why": "GETCO awarded the LoI for designing, manufacturing, testing and supplying power transformers.",
-   "care": "Voltamp shareholders have a potential supply project to watch for execution.",
-   "compared_with": null,
-   "fact": "F14"
-  },
-  "7": {
-   "what": "The Bank of England kept its main interest rate at 4% on Thursday, 17 December 2026.",
-   "why": "Falling energy prices eased some inflation concerns.",
-   "care": "Indian investors tracking global rates can watch UK inflation for clues about future rate decisions.",
-   "compared_with": "an expected second consecutive quarter-point rise to 4.25%",
-   "fact": "F16"
   }
  },
- "left": {
-  "4": [
-   "kicker “Nifty Wrap” belongs to another story: name this slide's own"
-  ],
-  "5": [
-   "“Spot gold rose 1.3% of its Thursday value to $3,706.70 per o” prints 3706.70 a second time on this slide: say what it means instead",
-   "“Fed” is never explained: add “the US central bank” in the sentence that uses it",
-   "“Spot gold rose 1.3% of its Thursday value to $3,706.70 per o”: % move with no period; say since when or against what (vs previous close, from last year)"
-  ],
-  "7": [
-   "the figure has nothing to size it: fact F16 gives the comparison (“an expected second consecutive quarter-point rise to 4.25%”)"
-  ]
- }
+ "left": {}
 }
