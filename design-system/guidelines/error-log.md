@@ -1606,3 +1606,11 @@ value; when a name wraps to two lines its box fills the row and the next name's 
 **Rule.** Cells inside `.g-rows` are measured by their lines of text (the Range box); every other block keeps its element box.
 premarket-2026-12-18, -21, -22 and -23 measure the same verdicts as before.
 **Check.** `test_spacing_rows.py`.
+
+## E-156 · 2026-12-23 · "None" printed in three tables, and stepped lines under wrapped rows
+**Symptom.** Test 20 (premarket-2026-12-23-v9) bought its slide pictures and stopped at render: "None" on slides 2, 3 and 5, rows 12 px apart.
+**Cause.** The slide words answered `"change": null` for an empty cell and the merge kept it. `.g-rows` drew its line and padding per cell, so
+a name of two lines had its line lower than its value's and sat too close to the next row.
+**Rule.** Empty cells leave the answer before it reaches carousel.json (`slide_build.cleaned`); a table row owns its line and padding, and a
+table with no third cell sets its values at the right edge.
+**Check.** `test_clear_copy.py::test_an_empty_row_cell_never_reaches_the_slide`, `::test_a_table_row_draws_one_rule`.
