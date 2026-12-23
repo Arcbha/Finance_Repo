@@ -1,23 +1,26 @@
 {
   "step": "options",
-  "status": "done",
-  "problems": [],
+  "status": "failed",
+  "problems": [
+    "· a: the words ran onto the subject → moved up, the picture 60 px down",
+    "COVER OPTIONS FAILED: poster.py concepts exit 1",
+    "✗ cover option a · local contrast below 4.5:1 on ‘23 December · Open’ — move the text off the artwork"
+  ],
   "calls": [
     {
       "model": "seedream",
-      "seconds": 10.0,
-      "rc": 0
+      "seconds": 7.4,
+      "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/carousel.json": "4ab33835eca8cbd8917035dc8f37ca6de90ce03f7eabd298a5e41ea0ec07c186",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/carousel.json": "c67edf4321302e240f23486b5abfa04ad96e109eb202985cac8bc3a43673b8a5",
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-23-cover/cover-spec.json": "c08d94d0915b434e1f971810ddad9768be385e397791a1b3d9da0abb27fbdf65"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-23-cover/concepts/concepts.json": "c47a3450375d8a35c876dfba71b9170a229b7964f5368fc755fb1092a3f17e75"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-23-cover/concepts/concepts.json": "72bd194fbc4b6c82d36e856fbf9026bee3994ec12ffd36c226f3a654cb84e083"
   },
-  "at": "2026-12-23T10:41:28+00:00",
-  "req": "build-20261223-160637-premarket-2026-12-23",
-  "attempt": "51311268351.1",
-  "stale": "slides"
+  "at": "2026-12-23T14:03:43+00:00",
+  "req": "build-20261223-192103-premarket-2026-12-23",
+  "attempt": "51350000652.1"
 }
