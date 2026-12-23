@@ -1708,3 +1708,14 @@ session and the article cutoff of an earlier day: engine/edition_clock.py, PR 50
 **Rule.** An earlier day's pre-market post reads that day's saved shortlist frozen (no gather; refused when none is saved), and
 candidate_urls leaves live blogs out of it. A later day is still refused.
 **Check.** `test_trial_start.py`, `test_market_gate.py::test_an_earlier_days_post_leaves_out_live_blogs`, `test_live_pick.py`.
+
+## E-168 · 2026-12-23 · A words-only repair cost the post its freshness sign-off, and desk wording broke our own limits
+**Symptom.** ChatGPT's audit of the 22 and 23 December posts. 23 December ended "FAIL — 1 gate(s)" for a missing `sameness.md` although its freshness
+review had passed and only words changed after it. The desk's dek for slide 5 was copied twice, 53 words on a slide of 50, and refused twice.
+**Cause.** The repair retired the review; no second review follows when a desk finding stays open. Proposed wording was not held against the
+slide's facts and word limit before the request was paid for. The same cover video, encoded on another machine, counted as a changed slide.
+**Rule.** Desk wording meets the slide's facts and limit first (`repair_round.desk_settled`). A freshness PASS comes back only when nothing but words
+changed (`give_back_review`), else it stays pending and blocks. The audit's first line tells refused from pending; RM Inbox shows needs-repair with
+both listed. A refused rewrite is kept, so the same request is never paid twice. A needs-repair post is not a finished one (`post_cost`).
+An unchanged cover video keeps its file (`build/clips.json`).
+**Check.** `engine/test_audit_signoffs.py` (cases R04, R10 to R16).
