@@ -99,6 +99,21 @@ class ModelNotOpen(ImageError):
     pass
 
 
+def download(url, tries=4):
+    """the made picture from its link, retried on a broken transfer (no purchase is repeated)"""
+    import time
+    last = None
+    for i in range(tries):
+        try:
+            with urlopen(Request(url), timeout=120) as response:
+                return response.read()
+        except (HTTPException, OSError) as exc:
+            last = exc
+            time.sleep(2 * (i + 1))
+    raise AnswerLost(f"Seedream made the picture but its download failed {tries} times ({type(last).__name__}); "
+                     "the link is kept in the sent note.")
+
+
 def request_image(key, payload):
     request = Request(ENDPOINT, json.dumps(payload).encode(),
                       {"Authorization": f"Bearer {key.strip()}", "Content-Type": "application/json"}, method="POST")
@@ -214,7 +229,9 @@ def _generate(root, directory, key, slug, spec, *, post_kind):
             record = verified_metadata(other.with_suffix("").with_suffix(".png"))
             if record and record.get("request_sha256") == digest:
                 raise ImageError(f"Duplicate brief for {other.name}. Keep that asset or choose a distinct subject.")
-    payload = {"model": model, "prompt": prompt, "size": size, "response_format": "b64_json",
+    # a link, not the picture inside the JSON: a 2K picture as base64 was cut off in transit twice (premarket-2026-12-23-v9,
+    # IncompleteRead) after it had been made — the link is saved first and only the download is retried, never the purchase
+    payload = {"model": model, "prompt": prompt, "size": size, "response_format": "url",
                "output_format": "png", "watermark": False}
     if refs:
         payload["image"] = inputs_data
@@ -223,6 +240,14 @@ def _generate(root, directory, key, slug, spec, *, post_kind):
         before = json.loads(sent.read_text())
     except (OSError, ValueError):
         before = {}
+    saved = before.get("url") if before.get("request_sha256") == digest and paid_calls.age_s(before) < 23 * 3600 else None
+    if saved:                                    # made and paid in an earlier run, only its download broke: fetch, never buy
+        try:
+            content = download(saved, tries=2)
+        except AnswerLost:
+            content = None
+        if content:
+            return finish(root, path, pending, provenance, sent, content, before.get("model") or model, digest, slide_number)
     if before.get("request_sha256") == digest and not paid_calls.dead(before):
         raise ImageError(f"This {name} request already left at {before.get('at')} and its outcome is unknown. Not bought again in this run.")
     folder.mkdir(parents=True, exist_ok=True)
@@ -241,13 +266,25 @@ def _generate(root, directory, key, slug, spec, *, post_kind):
                 raise
             model, fallback = MODEL, True
             result = request_image(key, {**payload, "model": model})
+    except AnswerLost:                          # answered (so probably billed) but unreadable: counted in the spend
+        w, h = map(int, size.split("x"))
+        with (directory / LOG).open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps({"model": "seedream", "provider_model": model, "role": target, "images": 0,
+                                     "lost_answers": lost + 1, "spend": round(estimate(w * h, len(refs), model) * (lost + 1), 6),
+                                     "currency": "USD", "spend_estimated": True, "at": datetime.now(IST).isoformat()}) + "\n")
+        raise
     except OutcomeUnknown:
         raise
     except ImageError:                      # a refusal: nothing was made
         sent.unlink(missing_ok=True)
         raise
     usage = result.get("usage") or {}
-    images = [item for item in result.get("data") or [] if item.get("b64_json")]
+    images = [item for item in result.get("data") or [] if item.get("b64_json") or item.get("url")]
+    if images and images[0].get("url") and not images[0].get("b64_json"):
+        try:
+            sent.write_text(json.dumps({**json.loads(sent.read_text()), "url": images[0]["url"], "model": model}) + "\n")
+        except (OSError, ValueError):
+            pass
     if not images:
         sent.unlink(missing_ok=True)
         code = (result.get("error") or {}).get("code") or next(
@@ -273,11 +310,21 @@ def _generate(root, directory, key, slug, spec, *, post_kind):
         receipt["routing_reason"] = "5.5 visual refinement"
     with (directory / LOG).open("a", encoding="utf-8") as stream:
         stream.write(json.dumps(receipt) + "\n")
-    content = base64.b64decode(images[0]["b64_json"], validate=True)
+    content = base64.b64decode(images[0]["b64_json"], validate=True) if images[0].get("b64_json") else download(images[0]["url"])
+    out = finish(root, path, pending, provenance, sent, content, model, digest, slide_number)
+    return {**out, "usage": receipt}
+
+
+
+def finish(root, path, pending, provenance, sent, content, model, digest, slide_number):
+    """the picture to disk: verified, PNG, receipt-before-rename; the sent note (and any link in it) goes once it is saved"""
     with Image.open(BytesIO(content)) as image:
-        if image.format != "PNG":
-            raise ImageError("Seedream returned an unexpected image format.")
         image.verify()
+    with Image.open(BytesIO(content)) as image:
+        if image.format != "PNG":                       # a link may serve another format: the studio keeps PNG
+            out = BytesIO()
+            image.convert("RGB").save(out, format="PNG")
+            content = out.getvalue()
     pending.write_bytes(content)
     meta = {"model": model, "sha256": sha256(content).hexdigest(), "request_sha256": digest}
     if slide_number is not None:
@@ -285,7 +332,7 @@ def _generate(root, directory, key, slug, spec, *, post_kind):
     provenance.write_text(json.dumps(meta) + "\n")       # the receipt first, then the rename: a crash here is finished above
     pending.replace(path)
     sent.unlink(missing_ok=True)
-    return {"model": model, "path": path.relative_to(root).as_posix(), "usage": receipt}
+    return {"model": model, "path": path.relative_to(root).as_posix()}
 
 
 def verified_metadata(path):
