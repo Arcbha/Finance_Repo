@@ -184,7 +184,7 @@ fi
 # in controller.trial_slugs runs the code controller (engine/produce.py) — saved facts / plan / creative adopted from disk, slide
 # words from ONE DeepSeek call, layout checks in Python, art, compose, render, one Sonnet review. A stage it can't finish stops the
 # run with the reason. The editor's own change request ("Fix slide 3 …") is no stage of it, so that one goes to the planner.
-if [[ "${SLUG:-}" != flow-* ]] && { [ "$isolated" = 1 ] || python3 engine/produce_end.py takes "${SLUG:-}" "$REQ"; }; then
+if [ "$isolated" = 1 ] || python3 engine/produce_end.py takes "${SLUG:-}" "$REQ"; then
   # a test replay names stages to redo / keep in its request (controller_redo, controller_keep: "plan,slides" …)
   cargs=$(python3 -c 'import json,sys;r=json.load(open(sys.argv[1]));print(" ".join(f"--{k}={r["controller_"+k]}" for k in ("redo","keep") if r.get("controller_"+k)))' "studio/schedule/build/$REQ.json" 2>/dev/null)
   # the cover pick (produce_end.py pick): the editor's tap arrives as a revise "Cover option <id>" (build-now's auto-pick after the
