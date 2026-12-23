@@ -102,3 +102,25 @@ def test_a_leaders_portrait_is_shown_whole(tmp_path):
         (tmp_path / name).write_bytes(b"x")
         page = compose.section({"heading": "A", "layout": "centered-poster", "seedreamAssets": [str(tmp_path / name)]}, 4, 8, color, tmp_path)
         assert f'<img class="{cls}" ' in page
+
+
+def test_an_earlier_posts_photo_is_used_when_wikipedia_gives_none(tmp_path, monkeypatch):
+    """test 20 (premarket-2026-12-23-v9): no photo from Wikipedia on that run, two earlier posts held Anil Agarwal's"""
+    d = post(tmp_path, monkeypatch, "Slide 2 carries Anil Agarwal.")
+    from PIL import Image
+    old = tmp_path / "studio/carousels/premarket-2099-01-01"
+    (old / "assets").mkdir(parents=True)
+    Image.new("RGB", (1400, 1600)).save(old / "assets/leader-anil-agarwal.jpg")
+    (old / "carousel.json").write_text(json.dumps({"slides": [], "leaderFace": {
+        "person": "Anil Agarwal", "slide": 4, "photo": "assets/leader-anil-agarwal.jpg", "source": "https://en.wikipedia.org/wiki/A"}}))
+    asked = []
+    print(leaders.record("premarket-2099-01-02", fetch=lambda p: asked.append(p) or (None, None)))
+    spec = json.loads((d / "carousel.json").read_text())
+    assert not asked and spec["leaderFace"]["source"] == "https://en.wikipedia.org/wiki/A"
+    assert (d / spec["leaderFace"]["photo"]).is_file() and leaders.check(d)[1]
+
+
+def test_no_photo_anywhere_says_why(tmp_path, monkeypatch):
+    post(tmp_path, monkeypatch, "Slide 2 carries Anil Agarwal.")
+    said = leaders.record("premarket-2099-01-02", fetch=lambda p: (None, None))
+    assert "no photo found for Anil Agarwal" in said

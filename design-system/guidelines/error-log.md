@@ -1549,6 +1549,16 @@ replaces the morning's. A leader's photo carries the name.
 **Rule.** A prompt never offers a value its check refuses. Code keeps the planned picture, moves a repeated layout and completes "lost 8%" itself.
 **Check.** `engine/test_slide_merge.py`.
 
+## E-152 · 2026-12-23 · A headline figure on which the two sources disagreed passed as confirmed
+
+**Symptom.** The unpublished test reel flow-2026-12-23-v2 (Trent) said "keeps ₹18.36 of every ₹100 as operating profit" and passed every gate
+and the desk. The filing gives ₹1,078 crore, Screener ₹1,057 crore: ₹18.36 against ₹18.00.
+**Cause.** Screener counts a one-off of ₹21 crore among the costs. `flow_filing.py` accepted a different cost total when the filing printed
+the one-off that explains it, but the profit drawn from that total no longer agreed with the second source.
+**Rule.** An explained difference is still a difference: every drawn figure, derived ones included, agrees in both sources or the company is
+skipped.
+**Check.** `test_an_operating_profit_the_sources_disagree_on_refuses_the_company` (engine/test_flow_build.py).
+
 ## E-150 · 2026-12-23 · A rerun took a new GIFT Nifty reading under a slide that still printed the old one
 **Symptom.** Test 19 (premarket-2026-12-22, from review): the desk refused slide 2's printed "25,547.00" and "+0.23%" as having no
 confirmed fact; the repair round could not remove them ("the figure is still there").
@@ -1566,12 +1576,11 @@ review's findings start a repair round: each waited for the other.
 (`repair_round.loop_again`), and then the review runs with its own repair round left.
 **Check.** `test_repair_round.py::test_a_new_request_takes_the_refused_loop_again_instead_of_holding_the_review_forever`.
 
-## E-152 · 2026-12-23 · A headline figure on which the two sources disagreed passed as confirmed
-
-**Symptom.** The unpublished test reel flow-2026-12-23-v2 (Trent) said "keeps ₹18.36 of every ₹100 as operating profit" and passed every gate
-and the desk. The filing gives ₹1,078 crore, Screener ₹1,057 crore: ₹18.36 against ₹18.00.
-**Cause.** Screener counts a one-off of ₹21 crore among the costs. `flow_filing.py` accepted a different cost total when the filing printed
-the one-off that explains it, but the profit drawn from that total no longer agreed with the second source.
-**Rule.** An explained difference is still a difference: every drawn figure, derived ones included, agrees in both sources or the company is
-skipped.
-**Check.** `test_an_operating_profit_the_sources_disagree_on_refuses_the_company` (engine/test_flow_build.py).
+## E-151 · 2026-12-23 · No leader photo on a run, although two earlier posts held the same person's
+**Symptom.** Test 20 (premarket-2026-12-23-v9) stopped at art: "Business face: Vedanta", after the covers were bought; the step
+said only "no story slide names the business, or no photo found".
+**Cause.** Wikipedia gave no photo of Anil Agarwal on that GitHub run (once, no retry), while premarket-2026-12-22 and -23 held
+his checked photo; the reason went to stderr, which the controller does not show.
+**Rule.** `leaders.record` uses a photo of the same person an earlier post already used (with its source), else asks Wikipedia
+twice, and returns the exact reason when there is none.
+**Check.** `test_leader_record.py::test_an_earlier_posts_photo_is_used_when_wikipedia_gives_none`.
