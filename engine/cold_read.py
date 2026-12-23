@@ -335,7 +335,7 @@ def ask_inline(slug, both):
 
 def ask_reading(slug, text):
     """ask_inline for the review that opens the files its brief names: it was paid for again when a run died before its stage was
-    noted as done (crash rehearsal of premarket-2026-12-23, E-143)"""
+    noted as done (crash rehearsal of premarket-2026-12-23, E-144)"""
     import paid_calls
     import studio_role
 

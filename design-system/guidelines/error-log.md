@@ -1501,11 +1501,19 @@ that starts another story drops the old story's label with its picture.
 before and at 06:45, and a pre-market post left on the old path is an alert.
 **Check.** `engine/test_route_report.py` (also fails when a controller post misses one of the lists).
 
-## E-143 · 2026-12-23 · A build that died could buy finished work again
-**Symptom.** Audit of 2026-12-23: prove that an interrupted build repeats no model call and buys no picture twice. Two ways it could:
+## E-143 · 2026-12-23 · The line under the headline hid the cover's subject, and the animation was bought and refused
+**Symptom.** premarket-2026-12-23, first real run past the cover choice: "the words sit over the moving part", one clip lost.
+**Cause.** The picture came back with its balloon higher than briefed. Code laid a white box behind the line, on top of the balloon.
+**Rule.** `cover_build.make_room`: words that run onto the subject first move up, then the picture moves down (at most 8 %), with 40 px
+of calm ground kept under them. The white box is the last resort.
+**Check.** `test_cover_build.py::CoverBuild::test_words_on_the_subject_move_off_it_before_any_plate`.
+
+## E-144 · 2026-12-23 · A build that died could buy finished work again
+**Symptom.** Audit of 2026-12-23: prove that an interrupted build repeats no model call and buys no picture twice. Three ways it could:
 1. evening-2026-12-09 ran 2 h 35 min on GitHub and pushed nothing: the 150-minute limit ended the machine before "Save to main".
 2. A crash after the paid facts answer, in a stage the request asked to redo or with reserve articles: the pages were read again, the
    text had changed by a line, and the changed request was paid for a second time.
+3. The Sonnet review outside the inline switch had no saved reply: a stop before certify was noted as done bought it again.
 **Cause.** Saved answers and pictures left the machine only in the run's last step; an article was fetched once per stage run, not per request.
 **Rule.** Paid work is pushed when it arrives (`engine/run_save.py`, branch `run-save`), and a build request reads each page once
 (`fact_pack.read_once`). A new stage that reads something live saves what it read before it asks a model.
