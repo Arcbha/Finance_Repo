@@ -1,10 +1,13 @@
 {
- "slug": "midday-2026-12-21-v2",
- "kind": "midday",
- "note": "",
- "added": "2026-12-24T02:12:33+05:30",
- "status": "pending",
- "by": "chat",
- "controller_test": true,
- "why": "TEST BUILD 23 (Archit 2026-12-23, not for publishing): the IPO lock-in midday post again on the controller, after the fixes of E-175 (whole article, figure check, jargon check); test 22 stopped at the facts"
+  "slug": "midday-2026-12-21-v2",
+  "kind": "midday",
+  "note": "",
+  "added": "2026-12-24T02:12:33+05:30",
+  "status": "running",
+  "by": "chat",
+  "controller_test": true,
+  "why": "TEST BUILD 23 (Archit 2026-12-23, not for publishing): the IPO lock-in midday post again on the controller, after the fixes of E-175 (whole article, figure check, jargon check); test 22 stopped at the facts",
+  "started": "2026-12-24T02:16:45+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
