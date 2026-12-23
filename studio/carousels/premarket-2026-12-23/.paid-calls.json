@@ -449,175 +449,26 @@
  "review-295617739b592784197e": {
   "step": "review",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-23T16:49:49+00:00",
   "req": "build-20261223-221322-premarket-2026-12-23",
-  "attempt": "51385284322.1",
-  "reply": {
-   "model": "sonnet",
-   "results": [
-    "{\"what\": \"Nifty 50 fell 97.35 points (0.38%) to 25,465.20 on Tuesday, while Brent crude rose above $91, AMD fell 8% and Vedanta Aluminium's board approved a ₹425 per share buyback.\",\n  \"why\": \"The slides give no reason for Nifty's fall; they say oil rose on Middle East tensions and AMD fell in a wider chip selloff.\",\n  \"soWhat\": \"I should watch oil-sensitive companies such as transport and paint firms, and if I want to be in the Vedanta Aluminium buyback I need to hold the shares by 29 December.\",\n  \"confusions\": [\n    {\"slide\": 2, \"line\": \"GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00.\", \"why\": \"It jumps from oil to Nifty futures with no link. The 'previous close' of 25,488.00 also differs from the Nifty close of 25,465.20 on slide 1, and the slide does not say it is a different close. I can't tell whether this points to a higher or lower opening.\"},\n    {\"slide\": 3, \"line\": \"Advanced Micro Devices falls 8% vs previous close\", \"why\": \"The story jumps to a US chip stock that nothing before it set up. No reason for the chip selloff is given, and no effect on Indian stocks is explained.\"},\n    {\"slide\": 5, \"line\": \"Vedanta Aluminium shareholders see ₹425 per share buyback\", \"why\": \"'See' does not say whether this is an offer, an approval or a payment. I had to read the lines below to work it out.\"},\n    {\"slide\": 6, \"line\": \"The buyback price is higher than today's close, which is the figure owners keep in mind.\", \"why\": \"The line above says the fall was 'yesterday', but this says 'today's close', so I don't know which day ₹343.75 is from. I also had to guess whether 'the figure' means the buyback price or the close, and why owners keep it in mind.\"},\n    {\"slide\": 7, \"line\": \"Watch transport and paint company costs.\", \"why\": \"The slide never says why oil affects paint companies.\"}\n  ],\n  \"repeats\": [\n    {\"slides\": [1, 4], \"figure\": \"Nifty's Tuesday fall (0.38% / 97.35 points)\", \"why\": \"The same fall is told again. The points figure and the definition of Nifty 50 add little.\"},\n    {\"slides\": [2, 7], \"figure\": \"Brent above $91\", \"why\": \"The oil price is stated again in the headline and first bullet. Only the company cost angle is new.\"},\n    {\"slides\": [3, 8], \"figure\": \"Follow The Rupee Magazine\", \"why\": \"The follow request appears in the middle of the carousel and again at the end.\"}\n  ],\n  \"score\": 3}",
-    "{\"freshness\": {\"elements\": [\"slack hot-air balloon tipped beside its basket on a frosty meadow, lower half of the cover\", \"kicker line above a two-line headline in the upper left\", \"looping video cover over a photograph\", \"full-width picture band under the wordmark with headline, dek and body below\", \"tanker seen from astern with a spreading wake in the picture band\", \"balloon neck, burner and basket seen from below in the picture band\", \"man walking down an aisle of desks under a wall of data screens\", \"centred upright portrait card above a name line\", \"stacked metal ingots in front of a refinery\", \"centred headline and body under a picture band\", \"round logo seal centred at the foot\", \"fuel nozzle in a car filler, tight crop in a shallow band\", \"headline over a three-row list block on a light ground\"], \"resting_hits\": [], \"verdict\": \"PASS\", \"why\": \"Nothing is resting, and the slumped balloon and photo-band layout read as a different post from those on the recent sheet.\"},\n\"desk\": {\"figures\": [], \"fixes\": [{\"slide\": 6, \"change\": \"Replace the body with: \\\"The buyback price of ₹425 is higher than Tuesday's close of ₹343.75.\\\"\"}, {\"slide\": 5, \"change\": \"Replace the dek, so it gives the full company name and does not suggest that buying on 29 December qualifies, with: \\\"Vedanta Aluminium shareholders: Vedanta Aluminium Metal's board approved a ₹3,400 crore buyback. The record date is Tuesday, 29 December.\\\"\"}, {\"slide\": 7, \"change\": \"Change the headline to \\\"Brent above $91: costs to know\\\", the first bullet to \\\"Brent crude climbed above $91 a barrel on Tuesday.\\\" and the second to \\\"Paint makers use oil-based inputs, so costlier crude can raise their costs.\\\"\"}], \"slide3\": \"Slide 3 shows the neck, burner and basket of a red balloon against a lilac sky, which carries the cover's motif but only loosely suggests AMD's fall, and every line, including the follow footer, reads in full.\", \"rule\": \"I checked dates hardest, and slide 6 breaks the rule by calling Tuesday's ₹343.75 close \\\"today's close\\\" on Wednesday, 23 December.\", \"voice\": \"PASS\", \"verdict\": \"FIX\", \"why\": \"Slide 6 gets the day of the close wrong, slide 5's holding deadline can mislead, and slide 7 states a rise in fuel costs that the pack does not confirm.\"},\n\"motion\": {\"review\": \"pass: The balloon cloth visibly swells and sinks back while the basket, horizon, sky and text stay still, though the grass ripple is hardly visible at phone size and the balloon comes very close to the second text line at its fullest.\"}}"
-   ],
-   "usage": [
-    {
-     "attempts": [
-      {
-       "tokens": {
-        "input": 6,
-        "output": 4623,
-        "cache_read": 16770,
-        "cache_write": 26159,
-        "total": 47558
-       },
-       "turns": 2,
-       "requests": 2,
-       "session_pct": 1.0,
-       "minutes": 0.5,
-       "account": "main",
-       "outcome": "ok"
-      }
-     ],
-     "num_turns": 2
-    }
-   ]
-  }
+  "attempt": "51385284322.1"
  },
  "repair-round-16870425003e242f8acd": {
   "step": "repair-round",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-23T16:50:33+00:00",
   "req": "build-20261223-221322-premarket-2026-12-23",
-  "attempt": "51385284322.1",
-  "reply": [
-   {
-    "2": {
-     "set": {
-      "copy": [
-       "Brent (the world oil price) rose for the fifth session on Middle East tensions.",
-       "Separately, GIFT Nifty was at 25,478.00, -0.04% vs its previous close of 25,488.00, which is a different close from Tuesday's Nifty 50 close."
-      ]
-     },
-     "why": "Links the GIFT Nifty line to the oil story and says its previous close is not Tuesday's Nifty close."
-    },
-    "3": {
-     "set": {
-      "heading": "Advanced Micro Devices shares fall 8% on Tuesday",
-      "copy": [
-       "AMD (the US chipmaker) plunged 8% on Tuesday as part of the wider semiconductor selloff."
-      ]
-     },
-     "why": "Heading names the company in full and says what happened; copy drops the repeated follow line."
-    },
-    "4": {
-     "set": {
-      "copy": [
-       "Nifty 50 is the index of India's top 50 companies, the benchmark investors follow.",
-       "It closed at 25,465.20 on Tuesday."
-      ]
-     },
-     "why": "Removes the repeated fall and adds the closing level from the facts."
-    },
-    "5": {
-     "set": {
-      "heading": "Vedanta Aluminium Metal board approves ₹425 per share buyback",
-      "dek": "Vedanta Aluminium shareholders: Vedanta Aluminium Metal's board approved a ₹3,400 crore buyback. The record date is Tuesday, 29 December."
-     },
-     "why": "Heading says an approval and names the company; dek uses the required wording."
-    },
-    "6": {
-     "set": {
-      "copy": [
-       "The buyback price of ₹425 is higher than Tuesday's close of ₹343.75."
-      ]
-     },
-     "why": "Uses the desk's wording so the day of the close is clear."
-    },
-    "7": {
-     "set": {
-      "heading": "Brent above $91: costs to know",
-      "bullets": [
-       "Brent crude climbed above $91 a barrel on Tuesday.",
-       "Paint makers use oil-based inputs, so costlier crude can raise their costs.",
-       "Track the next session for oil moves."
-      ]
-     },
-     "why": "Heading and bullets follow the desk and explain the oil link for paint makers."
-    }
-   },
-   {
-    "input_tokens": 2342,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 0,
-    "output_tokens": 466,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51385284322.1"
  },
  "repair-round-again-e5bf917f021581962f1f": {
   "step": "repair-round-again",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-23T16:50:37+00:00",
   "req": "build-20261223-221322-premarket-2026-12-23",
-  "attempt": "51385284322.1",
-  "reply": [
-   {
-    "2": {
-     "set": {
-      "copy": [
-       "Brent (the world oil price) rose for the fifth session on Middle East tensions.",
-       "Overnight Nifty futures, GIFT Nifty, traded separately."
-      ]
-     },
-     "why": "Adds a link sentence to Nifty futures without repeating the stay line or re-stating a close."
-    },
-    "4": {
-     "set": {
-      "copy": [
-       "Nifty 50 is the index of India's top 50 companies, the benchmark investors follow."
-      ]
-     },
-     "why": "Drops the repeated Tuesday fall and keeps one nonempty line."
-    },
-    "5": {
-     "set": {
-      "dek": "For Vedanta Aluminium shareholders, Vedanta Aluminium Metal's board approved a ₹3,400 crore buyback. The record date is Tuesday, 29 December.",
-      "copy": [
-       "A buyback (the company buying back its own shares) was approved by the board on Tuesday."
-      ]
-     },
-     "why": "Works the shareholders into a sentence and names the full company; heading already states the approval."
-    },
-    "7": {
-     "set": {
-      "heading": "Brent above $91: costs to know",
-      "bullets": [
-       "Brent crude climbed above $91 a barrel on Tuesday.",
-       "Paint makers use oil-based inputs, so costlier crude can raise their costs.",
-       "Track the next session for oil moves."
-      ]
-     },
-     "why": "Uses the desk's wording and stays within the 38-word slide limit."
-    }
-   },
-   {
-    "input_tokens": 1473,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 640,
-    "output_tokens": 304,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51385284322.1"
  },
  "repair-round-short-6b4f95f1f72bcb144d90": {
   "step": "repair-round-short",
@@ -652,5 +503,183 @@
     }
    }
   ]
+ },
+ "review-92590d2727375cdaa638": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-23T17:14:33+00:00",
+  "req": "build-20261223-223649-premarket-2026-12-23",
+  "attempt": "51390166761.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Nifty fell 0.38% (97.35 points) to 25,465.20 on Tuesday, while Brent crude rose above $91, AMD fell 8% in a chip selloff and Vedanta Aluminium approved a ₹425-per-share buyback.\",\n \"why\": \"The slides give no reason for Nifty's fall; they say only that oil rose on Middle East tensions and that AMD fell as part of a wider semiconductor selloff.\",\n \"soWhat\": \"I should watch costs at transport and paint companies because of pricier oil, and if I own Vedanta Aluminium, check the buyback and its 29 December date.\",\n \"confusions\": [\n  {\"slide\": 2, \"line\": \"GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00.\", \"why\": \"Slide 1 says Nifty closed at 25,465.20, so I had to guess that 25,488.00 is a different close, for GIFT Nifty. The line also jumps from oil to futures without saying how they connect or what it signals for today's open.\"},\n  {\"slide\": 3, \"line\": \"AMD (the US chipmaker) fell as part of Tuesday's wider semiconductor selloff.\", \"why\": \"It does not say why chip stocks were sold or what this means for Indian stocks, so I had to guess why it is in this story.\"},\n  {\"slide\": 5, \"line\": \"shareholders must hold the shares by Tuesday, 29 December.\", \"why\": \"It does not say what holding by that date gets me, such as eligibility to offer shares in the buyback, or whether buying on that day is early enough.\"},\n  {\"slide\": 6, \"line\": \"The buyback price is higher than today's close, which is the figure owners keep in mind.\", \"why\": \"The subline says the close was yesterday, but this says 'today's close'. 'The figure owners keep in mind' also does not say which figure is meant or why it matters.\"},\n  {\"slide\": 7, \"line\": \"Watch transport and paint company costs.\", \"why\": \"Transport uses fuel, but the slides never explain why oil prices affect paint companies.\"}\n ],\n \"repeats\": [\n  {\"slides\": [1, 4], \"figure\": \"Nifty's Tuesday fall (0.38% / 97.35 points)\", \"why\": \"The same fall is told again. Slide 4 adds the points figure and a definition of Nifty, but no new development or reason.\"},\n  {\"slides\": [2, 7], \"figure\": \"Brent above $91\", \"why\": \"The oil price is told again. Slide 7 adds what to watch, but the headline and first bullet repeat the figure.\"},\n  {\"slides\": [3, 8], \"figure\": \"Follow The Rupee Magazine\", \"why\": \"The follow request appears in the middle of the AMD story and again on the closing slide.\"}\n ],\n \"score\": 3}",
+    "{\"freshness\": {\"elements\": [\"sagging hot air balloon tipped onto a frosted meadow, filling the lower cover under the headline\", \"kicker line above a two-line headline in the upper left of the cover\", \"looping video cover over a scene of balloon and grass\", \"full-width picture band across the upper half above headline, dek and body\", \"tanker seen from high behind with a spreading wake in the slide 2 band\", \"cropped balloon mouth and wicker basket hanging from the top of the slide 3 band\", \"lone suited figure walking down an aisle of desks under a wall of data screens on slide 4\", \"centred upright portrait in a narrow frame above a name label on slide 5\", \"stacked metal ingots before a refinery in the slide 6 band\", \"centred headline, dek and body with a small round logo seal below on slide 6\", \"fuel nozzle in a car filler close-up in a shallow band on slide 7\", \"three bulleted rows divided by hairline rules on slide 7\", \"radial glow wash on the closing follow slide\"], \"resting_hits\": [], \"verdict\": \"PASS\", \"why\": \"No element is resting, and the frosted balloon cover with picture-band inner slides does not read as a repeat of any recent post.\"}, \"desk\": {\"figures\": [], \"fixes\": [{\"slide\": 6, \"change\": \"Replace the body line 'The buyback price is higher than today's close, which is the figure owners keep in mind.' with 'Vedanta Aluminium's buyback covers up to 8 crore shares.' Today's session has not opened, and ₹343.75 is Tuesday's close.\"}, {\"slide\": 5, \"change\": \"Replace the dek with 'The board approved a ₹3,400 crore buyback. Vedanta Aluminium shareholders' eligibility is fixed on record date Tuesday, 29 December.' The words 'hold the shares by' could wrongly suggest that buying on 29 December qualifies.\"}, {\"slide\": 7, \"change\": \"Change the headline to 'Brent above $91 puts costs in focus'. Change the first bullet to 'Brent climbed above $91 a barrel on Tuesday.' Change the second to 'Watch fuel costs at transport companies and input costs at paint companies.' The pack confirms neither higher fuel costs nor that oil 'stayed' above $91.\"}], \"slide3\": \"Slide 3 shows a close crop of a red balloon's mouth and basket in a lilac sky, which links to the cover but shows no clear fall or chip theme, and every line including the follow footer reads in full.\", \"rule\": \"I checked dates and staleness hardest, and slide 6 breaks the rule by calling Tuesday's ₹343.75 close 'today's close' on Wednesday morning.\", \"voice\": \"PASS\", \"verdict\": \"FIX\", \"why\": \"The figures match the pack, but slide 6 has the wrong day, slide 5's record date wording can mislead, and slide 7 claims more than the facts show.\"}, \"motion\": {\"review\": \"pass: The balloon cloth visibly swells and settles while the basket, horizon and text stay in place, though the grass ripple is too slight to confirm from these frames.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 6,
+        "output": 4715,
+        "cache_read": 16753,
+        "cache_write": 26377,
+        "total": 47851
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 2.0,
+       "minutes": 0.6,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "repair-round-47552c563663d1b28126": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-23T17:15:19+00:00",
+  "req": "build-20261223-223649-premarket-2026-12-23",
+  "attempt": "51390166761.1",
+  "reply": [
+   {
+    "2": {
+     "set": {
+      "copy": [
+       "Brent (the world oil price) rose for the fifth session on Middle East tensions. This is why Indian investors watched oil and futures at once: GIFT Nifty trades overnight and its last close was Thursday's, not Nifty's."
+      ]
+     },
+     "why": "Explains the link between oil and futures and clarifies the different prior close."
+    },
+    "3": {
+     "set": {
+      "copy": [
+       "AMD (the US chipmaker) fell 8% on Tuesday as part of a wider semiconductor selloff. Indian investors track US tech stocks because chip demand shapes tech costs and export hopes here."
+      ]
+     },
+     "why": "Adds why chip stocks fell and what it means for Indian investors."
+    },
+    "4": {
+     "set": {
+      "copy": [
+       "Nifty 50 is the index of India's top 50 companies, the benchmark investors follow. Its Tuesday close shows how broadly the market ended before today's session."
+      ]
+     },
+     "why": "Removes the repeated Tuesday fall figure and says something new."
+    },
+    "5": {
+     "set": {
+      "dek": "The board approved a ₹3,400 crore buyback. Vedanta Aluminium shareholders' eligibility is fixed on record date Tuesday, 29 December.",
+      "copy": [
+       "A buyback (the company buying back its own shares) was approved by the board on Tuesday. Only holders on the record date can offer shares in it, so buying on 29 December is not early enough."
+      ]
+     },
+     "why": "Uses the desk's dek and says who can offer shares in the buyback."
+    },
+    "6": {
+     "set": {
+      "copy": [
+       "Vedanta Aluminium's buyback covers up to 8 crore shares."
+      ]
+     },
+     "why": "Replaces the unclear 'today's close' line with the buyback size."
+    },
+    "7": {
+     "set": {
+      "heading": "Brent above $91 puts costs in focus",
+      "bullets": [
+       "Brent climbed above $91 a barrel on Tuesday.",
+       "Watch fuel costs at transport companies and input costs at paint companies.",
+       "Track the next session for oil moves."
+      ]
+     },
+     "why": "Uses the desk's headline and bullets and removes the repeated Brent figure."
+    }
+   },
+   {
+    "input_tokens": 2388,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 534,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "repair-round-again-887cac366b0e56798842": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-23T17:15:24+00:00",
+  "req": "build-20261223-223649-premarket-2026-12-23",
+  "attempt": "51390166761.1",
+  "reply": [
+   {
+    "3": {
+     "set": {
+      "copy": [
+       "AMD (the US chipmaker) fell 8% on Tuesday amid a wider semiconductor selloff. Indian investors watch US chip stocks for clues on local tech."
+      ]
+     },
+     "why": "Adds the Indian link within the word limit and keeps the 8% figure."
+    },
+    "4": {
+     "set": {
+      "copy": [
+       "Nifty 50 is the index of India's top 50 companies. This is the benchmark Indian investors follow."
+      ]
+     },
+     "why": "Drops the repeated Tuesday fall and keeps the index explainer."
+    },
+    "5": {
+     "set": {
+      "copy": [
+       "A buyback (the company buying back its own shares) was approved by the board on Tuesday. Shareholders on the record date can offer shares in it."
+      ]
+     },
+     "why": "Removes the negation and says what record date eligibility gives."
+    },
+    "7": {
+     "set": {
+      "heading": "Brent above $91 puts costs in focus",
+      "bullets": [
+       "Brent climbed above $91 a barrel on Tuesday.",
+       "Watch fuel costs at transport companies and input costs at paint companies.",
+       "Track the next session for oil moves."
+      ]
+     },
+     "why": "Uses the desk's shorter bullets to stay within the word limit."
+    }
+   },
+   {
+    "input_tokens": 1690,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 256,
+    "output_tokens": 244,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "repair-round-short-28209dd904eacfdd3a43": {
+  "step": "repair-round-short",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-23T17:15:28+00:00",
+  "req": "build-20261223-223649-premarket-2026-12-23",
+  "attempt": "51390166761.1"
  }
 }
