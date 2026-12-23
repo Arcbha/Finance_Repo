@@ -3,8 +3,11 @@
   "kind": "premarket",
   "note": "",
   "added": "2026-12-23T22:32:32+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
-  "why": "TEST BUILD 21 (Archit 2026-12-23, not for publishing): a fresh pre-market post from 18 Dec's saved articles on tomorrow's settings (controller, 15_clear_copy on, 12_reserve_stories and 13_lean_creative off), from facts to done; the studio takes the cover pick; GIFT Nifty is the reading that day's post recorded; 13_lean_creative on as for 24 Dec."
+  "why": "TEST BUILD 21 (Archit 2026-12-23, not for publishing): a fresh pre-market post from 18 Dec's saved articles on tomorrow's settings (controller, 15_clear_copy on, 12_reserve_stories and 13_lean_creative off), from facts to done; the studio takes the cover pick; GIFT Nifty is the reading that day's post recorded; 13_lean_creative on as for 24 Dec.",
+  "started": "2026-12-23T22:57:32+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
