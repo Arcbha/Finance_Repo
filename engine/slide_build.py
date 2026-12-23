@@ -391,16 +391,24 @@ def log_row(slug, stage, calls, usage, status, notes):
 def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
     spec = load(slug)
     coordinated = prepared(spec)
-    todo = open_slides(spec, nums, overwrite)
+    pack, allowed = facts(slug), layouts()
+    todo, fails = open_slides(spec, nums, overwrite), None
+    if not todo:            # words written under older checks: the redo finds them finished and the copy stage refuses them, for ever (E-135)
+        ours = [n for n in open_slides(spec, nums, overwrite=True)
+                if spec["slides"][n - 1].get("builtBy") == "slide_build"]          # merge keeps the planner's locked heading and dek
+        fails = check_all(spec, ours, pack, allowed)
+        todo = sorted(fails)
+        for n in todo:
+            print(f"slide {n} is written again: {fails[n][0]}")
     if not todo:
-        print("no open slides (every composable slide has its heading; --overwrite to redo)")
+        print("no open slides (every composable slide has its heading and passes; --overwrite to redo)")
         return 0
-    pack, allowed, brief = facts(slug), layouts(), briefs(slug)
+    brief = briefs(slug)
     for n in todo:
         s = spec["slides"][n - 1]
         if s.get("block") in ("numbered", "bullets") and not s.get("heading"):
             s["blockFixed"] = True                  # the planner's fixed block (post-market 6 and 7) survives the model
-    calls, used, fails, keys = 0, {"input": 0, "output": 0}, None, []
+    calls, used, keys = 0, {"input": 0, "output": 0}, []
     unchanged = set()
     for rnd in range(1 + MAX_ROUNDS):
         ask_nums = todo if fails is None else sorted(set(fails) - unchanged)

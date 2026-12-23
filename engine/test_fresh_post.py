@@ -156,3 +156,42 @@ def test_the_renders_copy_gates_are_read_when_the_words_are_written():
     s["copy"] = ["A US proposal could add a duty of 17% on goods.", "Lawmakers have yet to write the bill."]
     good = " ".join(slide_build.problems(3, s, None, None, {}, ["a"]))
     assert "did not happen" not in good and "% of what" not in good
+
+
+def test_the_date_label_is_read_above_a_huge_headline(tmp_path, monkeypatch):
+    """the wide bands misread a small label over a huge headline; narrow strips read it, and a wrong date still fails (E-134)"""
+    pytesseract = pytest.importorskip("pytesseract")
+    from PIL import Image
+    im = Image.new("L", (1080, 1350), 240)
+    im.paste(0, (0, 130, 1080, 190))                       # stands for the label: only a strip that starts near it reads it
+    im.save(tmp_path / "cover.png")
+    monkeypatch.setattr(carousel, "_ocr_png", lambda d, i: tmp_path / "cover.png")
+    monkeypatch.setattr(pytesseract, "get_tesseract_version", lambda: "stand-in")
+    monkeypatch.setattr(pytesseract, "image_to_string", lambda b, config="": "23 December - Open" if config and b.getextrema()[0] == 0 else "23 December - hat")
+    assert carousel.date_label_problems(tmp_path, "premarket-2026-12-23", [{}]) == []
+    assert carousel.date_label_problems(tmp_path, "premarket-2026-12-24", [{}])
+    assert carousel.date_label_problems(tmp_path, "postmarket-2026-12-23", [{}])
+
+
+def test_a_redo_rewrites_only_the_slide_whose_words_fail(monkeypatch):
+    """v9's slide 3 had a heading, so a redo of the slides stage skipped it and the copy stage refused it for ever (E-135)"""
+    import slide_build
+    slides = [{"type": "cover"}] + [{"type": "statement", "heading": f"Slide {n}", "builtBy": "slide_build", "copy": ["fine"]} for n in (2, 3, 4)]
+    slides[2].update(copy=["old"], lockedCopy={"heading": "Slide 3"})             # as the planner leaves it
+    slides[3].update(copy=["old"], builtBy="editor")
+    spec, asked = {"slides": slides}, []
+    monkeypatch.setattr(slide_build, "load", lambda slug: spec)
+    monkeypatch.setattr(slide_build, "prepared", lambda s: False)
+    monkeypatch.setattr(slide_build, "facts", lambda slug: {})
+    monkeypatch.setattr(slide_build, "briefs", lambda slug: "")
+    monkeypatch.setattr(slide_build, "with_gift", lambda slug, s: None)
+    monkeypatch.setattr(slide_build, "save", lambda slug, s: None)
+    monkeypatch.setattr(slide_build, "log_row", lambda *a: None)
+    monkeypatch.setattr(slide_build.paid_calls, "settle", lambda *a: None)
+    monkeypatch.setattr(slide_build, "open_slides", lambda s, nums=None, overwrite=False: [2, 3, 4] if overwrite else [])
+    monkeypatch.setattr(slide_build, "problems", lambda n, s, *a: ["old words"] if s.get("copy") == ["old"] else [])
+    monkeypatch.setattr(slide_build, "request", lambda s, nums, pack, allowed, brief, fails, slug: asked.append((nums, fails)) or "ask")
+    answer = lambda msg: ({"3": {"copy": ["new"], "heading": "Another"}}, {})                          # noqa: E731
+    assert slide_build.plan("x", ask_fn=answer) == 0
+    assert asked == [([3], {3: ["old words"]})] and slides[2]["copy"] == ["new"] and slides[2]["heading"] == "Slide 3" and slides[3]["copy"] == ["old"]
+    assert slide_build.plan("x", ask_fn=answer) == 0 and len(asked) == 1          # all pass: nothing is asked

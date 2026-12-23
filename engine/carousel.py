@@ -1753,7 +1753,12 @@ def date_label_problems(d, slug, slides):
             b = im.crop((0, y0, W_, min(H_, y0 + 320))); b = b.resize((b.width * 2, b.height * 2))
             bands += [pytesseract.image_to_string(b), pytesseract.image_to_string(b.point(lambda v: 255 - v))]
         txt = " ".join(" ".join([pytesseract.image_to_string(im)] + bands).split())
-        if not re.search(rf"\b{day}\s+{month}\W{{0,6}}{want}\b", txt, re.I):
+        label = re.compile(rf"\b{day}\s+{month}\W{{0,6}}{want}\b", re.I)
+        if not label.search(txt):              # a second look in narrow strips: right above a huge headline the wide bands misread it (E-134)
+            strips = (im.crop((0, y0, W_, min(H_, y0 + 120))) for y0 in range(0, H_, 60))
+            txt = next((s for s in (" ".join(pytesseract.image_to_string(b.resize((b.width * 2, b.height * 2)), config="--psm 6").split())
+                                    for b in strips) if label.search(s)), "")
+        if not label.search(txt):
             probs.append(f"{name} (slide {k + 1}): no \"{day} {month} · {want}\" on the render")
     return probs
 

@@ -1404,6 +1404,21 @@ An unexpected picture error names its kind and line. `cover_build.shelve` copies
 base picture on a real edition reserves it.
 **Check.** `test_failure_paths.py::test_a_broken_seedream_answer_is_asked_once_more`, `test_live_pick.py::test_an_offered_bookmark_reaches_the_cover`.
 
+## E-134 · 2026-12-23 · A clear date label failed the gate once the cover became a clip
+**Symptom.** Rehearsing premarket-2026-12-23-v9: "Date label" passed on the still cover and failed on its clip, though "23 December · Open"
+was plainly there. The repair round was then taken back for a fault the post did not have.
+**Cause.** The label sits right above a huge headline. Read in 320 px bands at 1080 px, OCR took "Open" for "hat".
+**Rule.** A gate that reads by OCR and finds nothing looks again in narrow strips before it fails a post. The words it wants stay the same.
+**Check.** `test_fresh_post.py::test_the_date_label_is_read_above_a_huge_headline`.
+
+## E-135 · 2026-12-23 · A slide whose saved words fail could never be written again by a redo
+**Symptom.** premarket-2026-12-23-v9, slide 3 was written before two copy gates were read at that stage. A redo of `slides` said "no open
+slides", and the copy stage then refused the same words every time.
+**Cause.** `slide_build.plan` called a slide finished when it had a heading, whatever its words said.
+**Rule.** With no slide left to write, `plan` checks the ones it wrote and asks again for those that fail, with the reasons. The
+planner's locked heading and dek stay, and so do slides it did not write.
+**Check.** `test_fresh_post.py::test_a_redo_rewrites_only_the_slide_whose_words_fail`.
+
 ## E-133 · 2026-12-23 · A brand-new post bought both covers and could not show them
 **Symptom.** Rehearsal 3 failed at the cover pick: "no cover options", with both covers made.
 **Cause.** Slide 1's `poster` field was written by the old planner only. The saved test posts had it, so no replay noticed.
