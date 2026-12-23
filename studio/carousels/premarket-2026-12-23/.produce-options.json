@@ -1,16 +1,12 @@
 {
   "step": "options",
-  "status": "failed",
-  "problems": [
-    "· a: the words ran onto the subject → moved up, the picture 60 px down",
-    "COVER OPTIONS FAILED: poster.py concepts exit 1",
-    "✗ cover option a · local contrast below 4.5:1 on ‘23 December · Open’ — move the text off the artwork"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "seedream",
-      "seconds": 7.4,
-      "rc": 1
+      "seconds": 10.8,
+      "rc": 0
     }
   ],
   "inputs": {
@@ -18,9 +14,9 @@
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-23-cover/cover-spec.json": "c08d94d0915b434e1f971810ddad9768be385e397791a1b3d9da0abb27fbdf65"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-23-cover/concepts/concepts.json": "72bd194fbc4b6c82d36e856fbf9026bee3994ec12ffd36c226f3a654cb84e083"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-23-cover/concepts/concepts.json": "c47a3450375d8a35c876dfba71b9170a229b7964f5368fc755fb1092a3f17e75"
   },
-  "at": "2026-12-23T14:03:43+00:00",
-  "req": "build-20261223-192103-premarket-2026-12-23",
-  "attempt": "51350000652.1"
+  "at": "2026-12-23T15:34:47+00:00",
+  "req": "build-20261223-205432-premarket-2026-12-23",
+  "attempt": "51368381201.1"
 }

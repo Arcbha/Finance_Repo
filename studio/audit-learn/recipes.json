@@ -11273,6 +11273,74 @@
      "to": "#24123F"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-23",
+   "kind": "carousel",
+   "at": "2026-12-23T15:36:12Z",
+   "changed": 51,
+   "changes": [
+    {
+     "path": "slides[1].art",
+     "from": "An oil tanker steaming through a narrow sea strait at dawn, shot from a low heli",
+     "to": "A solitary oil pumpjack in silhouette against a hazy orange sunset, vast desert "
+    },
+    {
+     "path": "slides[1].copy[0]",
+     "from": "Brent rose for a fifth session on Middle East tensions. That is more than $91 a ",
+     "to": "Brent (the world oil price) rose for the fifth session on Middle East tensions."
+    },
+    {
+     "path": "slides[1].copy[1]",
+     "from": "GIFT Nifty was at 25,486.50, -0.01% vs previous close of 25,488.00.",
+     "to": "GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close "
+    },
+    {
+     "path": "slides[1].fact",
+     "from": "F12 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains",
+     "to": "F12 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains"
+    },
+    {
+     "path": "slides[1].kicker",
+     "from": "Oil rises again",
+     "to": "Oil climbs again"
+    },
+    {
+     "path": "slides[1].layout",
+     "from": "stack-top-left",
+     "to": "magazine-columns"
+    },
+    {
+     "path": "slides[1].marketMoves.GIFT Nifty.value",
+     "from": "25486.50",
+     "to": "25478.00"
+    },
+    {
+     "path": "slides[1].motif",
+     "from": "rising oil line",
+     "to": "A thin amber line of crude ticking upward across a horizon"
+    },
+    {
+     "path": "slides[1].picture.kind",
+     "from": "literal",
+     "to": "place"
+    },
+    {
+     "path": "slides[1].picture.medium",
+     "from": "editorial photograph, warm dawn light, sea haze",
+     "to": "editorial photograph"
+    },
+    {
+     "path": "slides[1].picture.subject",
+     "from": "an oil cargo ship leaving a narrow strait at dawn",
+     "to": "Oil pumpjack silhouetted against a hazy sunset sky over a desert oil field"
+    },
+    {
+     "path": "slides[1].picture.why",
+     "from": "the fifth straight climb in crude is the whole story of this slide",
+     "to": "Shows the global oil supply behind the price rise, the thing Indian fuel bills d"
+    }
+   ]
   }
  ]
 }

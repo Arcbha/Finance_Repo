@@ -1,24 +1,25 @@
 {
   "step": "loop",
-  "status": "done",
-  "problems": [],
+  "status": "failed",
+  "problems": [
+    "animation: slide 1: the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves [cover put back:   review studio/posters/premarket-2026-12-23-cover/loop-strip.jpg at phone size: is it the named action — \"The slack coral balloon cloth slowly swells with the breeze and sinks back into its soft dent]"
+  ],
   "calls": [
     {
       "model": "seedance",
-      "seconds": 121.2,
-      "rc": 0
+      "seconds": 91.9,
+      "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/carousel.json": "6ec89d52fb354dfb2ebfae4163b4f5b0e893a3a91e2f0ae8807ed03a49f5bf82"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/carousel.json": "65412a260f7e9239459b023d92cce57ae8d92dde23ba911df56069cefe36f4af"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-23-cover/loop.mp4": "55d7559f59b23400eef242381fd74e0d920091ee8922d6af0cfafe18238b332b",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/audit.txt": "057a6cc99049e61f089b6bdbd140f041d05d9ebc1fd8ef9fec017415f5edffb8",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/carousel.json": "6ec89d52fb354dfb2ebfae4163b4f5b0e893a3a91e2f0ae8807ed03a49f5bf82"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-23-cover/loop.mp4": "6e1388f399b2f1615786134cbe75a69eaabeaeb04bc24dc6977b94a39d25bf3c",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/audit.txt": "1d1af0540cae6143904bd622a22154a78d13e10d72fb92bb238574f7ead29ff0",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/carousel.json": "65412a260f7e9239459b023d92cce57ae8d92dde23ba911df56069cefe36f4af"
   },
-  "at": "2026-12-23T12:20:47+00:00",
-  "req": "build-20261223-163320-premarket-2026-12-23",
-  "attempt": "51329290556.1",
-  "stale": "slides"
+  "at": "2026-12-23T15:37:51+00:00",
+  "req": "build-20261223-205432-premarket-2026-12-23",
+  "attempt": "51368381201.1"
 }

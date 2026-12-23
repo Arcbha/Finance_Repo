@@ -44,48 +44,6 @@
    }
   },
   {
-   "slug": "flow-2026-12-23-v2",
-   "title": "Trent keeps ₹18.36 of every ₹100 as operating profit",
-   "angle": "For every ₹100 of sales at Trent, the company spends ₹55.55 on materials and goods, ₹19.09 on other running costs and ₹7 on staff. What is left is ₹18.36 as operating profit. A year ago, the picture was ₹57.42, ₹19.05 and ₹6.57, and the operating profit was ₹16.96.",
-   "theme": "flowviz",
-   "captions": "none",
-   "moves": 0,
-   "duration": 6.25,
-   "timing": "loop",
-   "audit": "PASS",
-   "critic": "—",
-   "mp4": "studio/previews/flow-2026-12-23-v2.mp4",
-   "poster": "studio/previews/flow-2026-12-23-v2.jpg",
-   "mb": 0.4,
-   "rendered": "2026-12-23T12:53:05Z",
-   "cost": {
-    "session_pct": 0.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 0.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.1
-     }
-    },
-    "tokens": {
-     "input": 2,
-     "output": 289,
-     "cache_read": 0,
-     "cache_write": 3822,
-     "total": 4113
-    },
-    "minutes": 0.1,
-    "failovers": 0,
-    "finished": "2026-12-23T12:50:13+00:00",
-    "kind": "flowviz"
-   }
-  },
-  {
    "slug": "flow-2026-12-21",
    "title": "For every ₹100 Maruti sells, only ₹8.9 is operating earnings",
    "angle": "Maruti Suzuki India Ltd consolidated Q2 FY27 (quarter ended 30 Sep 2026), unaudited, INR million. Every ₹100 of revenue split into materials & stock, staff, other running costs and operating earnings; look B.",
@@ -720,78 +678,79 @@
  ],
  "carousels": [
   {
-   "slug": "premarket-2026-12-23-v9",
+   "slug": "premarket-2026-12-23",
    "kind": "carousel",
-   "title": "Nasdaq falls before India's trading day",
+   "title": "Nifty wakes up after a fall",
    "theme": "",
    "audit": "FAIL",
    "slides": [
     {
-     "type": "image",
-     "src": "studio/previews/carousels/premarket-2026-12-23-v9/01.jpg",
-     "full": "studio/carousels/premarket-2026-12-23-v9/out/01.png"
+     "type": "video",
+     "src": "studio/previews/carousels/premarket-2026-12-23/01.mp4",
+     "poster": "studio/previews/carousels/premarket-2026-12-23/01.jpg",
+     "full": "studio/carousels/premarket-2026-12-23/out/01.mp4"
     },
     {
      "type": "image",
-     "src": "studio/previews/carousels/premarket-2026-12-23-v9/02.jpg",
-     "full": "studio/carousels/premarket-2026-12-23-v9/out/02.png"
+     "src": "studio/previews/carousels/premarket-2026-12-23/02.jpg",
+     "full": "studio/carousels/premarket-2026-12-23/out/02.png"
     },
     {
      "type": "image",
-     "src": "studio/previews/carousels/premarket-2026-12-23-v9/03.jpg",
-     "full": "studio/carousels/premarket-2026-12-23-v9/out/03.png"
+     "src": "studio/previews/carousels/premarket-2026-12-23/03.jpg",
+     "full": "studio/carousels/premarket-2026-12-23/out/03.png"
     },
     {
      "type": "image",
-     "src": "studio/previews/carousels/premarket-2026-12-23-v9/04.jpg",
-     "full": "studio/carousels/premarket-2026-12-23-v9/out/04.png"
+     "src": "studio/previews/carousels/premarket-2026-12-23/04.jpg",
+     "full": "studio/carousels/premarket-2026-12-23/out/04.png"
     },
     {
      "type": "image",
-     "src": "studio/previews/carousels/premarket-2026-12-23-v9/05.jpg",
-     "full": "studio/carousels/premarket-2026-12-23-v9/out/05.png"
+     "src": "studio/previews/carousels/premarket-2026-12-23/05.jpg",
+     "full": "studio/carousels/premarket-2026-12-23/out/05.png"
     },
     {
      "type": "image",
-     "src": "studio/previews/carousels/premarket-2026-12-23-v9/06.jpg",
-     "full": "studio/carousels/premarket-2026-12-23-v9/out/06.png"
+     "src": "studio/previews/carousels/premarket-2026-12-23/06.jpg",
+     "full": "studio/carousels/premarket-2026-12-23/out/06.png"
     },
     {
      "type": "image",
-     "src": "studio/previews/carousels/premarket-2026-12-23-v9/07.jpg",
-     "full": "studio/carousels/premarket-2026-12-23-v9/out/07.png"
+     "src": "studio/previews/carousels/premarket-2026-12-23/07.jpg",
+     "full": "studio/carousels/premarket-2026-12-23/out/07.png"
     },
     {
      "type": "image",
-     "src": "studio/previews/carousels/premarket-2026-12-23-v9/08.jpg",
-     "full": "studio/carousels/premarket-2026-12-23-v9/out/08.png"
+     "src": "studio/previews/carousels/premarket-2026-12-23/08.jpg",
+     "full": "studio/carousels/premarket-2026-12-23/out/08.png"
     }
    ],
-   "caption": "Your market morning begins with a Nasdaq slide, an expensive defence IPO and a trade deal still taking shape.",
-   "rendered": "2026-12-23T13:43:54Z",
-   "created": "2026-12-22T21:15:35Z",
+   "caption": "Oil is getting costlier, US chip shares are falling, and Vedanta Aluminium has a buyback on the table.",
+   "rendered": "2026-12-23T15:36:16Z",
+   "created": "2026-12-23T01:38:57Z",
    "coverOptions": {
-    "poster": "premarket-2026-12-23-v9-cover",
-    "chosen": "c",
-    "why": "The kite tells the news without explanation: something falls far off, and an Indian hand feels the pull before the day begins. The open sky gives the claim its hero size, and the same kite can climb on slide 3 to show the IPO premium. Option a is warmer and closer to the editor's bookmark, but its ribbons need the dek to explain them.",
+    "poster": "premarket-2026-12-23-cover",
+    "chosen": "a",
+    "why": "The landed balloon shows the whole story in one look: it came down, it is intact, and the morning starts from the ground. It has more warmth and a stronger loop than the ball, leaves half the frame clear for hero-size type, and its slide 3 return is a true fall.",
     "editor_pick": null,
     "options": [
      {
       "id": "a",
       "kind": "same-art",
-      "title": "The ribbon pulls",
-      "idea": "An Indian investor balances on one foot. A long coral ribbon plunges in from one side, the overseas fall, while a small teal ribbon curls in the other hand, the company news at home.",
-      "beats": "The eye reads the claim, drops down the plunging coral ribbon to the tilted figure, then finds the small teal ribbon in the other hand.",
-      "src": "studio/posters/premarket-2026-12-23-v9-cover/concepts/a.jpg",
+      "title": "The balloon that came down",
+      "idea": "Nifty is a big coral hot-air balloon that has settled in a quiet meadow overnight. It is slightly soft but whole: yesterday was a small fall, and today starts from the ground it landed on.",
+      "beats": "1. The coral balloon sits low under a huge empty sky. 2. The claim says why: the morning after a fall. 3. The dek gives the close that today starts from.",
+      "src": "studio/posters/premarket-2026-12-23-cover/concepts/a.jpg",
       "slides": []
      },
      {
       "id": "c",
       "kind": "wild",
-      "title": "The kite dives at dawn",
-      "idea": "A coral kite nosedives over an Indian city at daybreak, and its string ends in a man's hand on a rooftop. The fall happens far away, but the pull is felt here before the day starts.",
-      "beats": "The eye reads the claim in the open sky, follows the kite's dive, then runs down the string to the hand on the rooftop.",
-      "src": "studio/posters/premarket-2026-12-23-v9-cover/concepts/c.jpg",
+      "title": "One step down",
+      "idea": "A coral rubber ball has dropped a single step on a pale plaster staircase and come to rest. The fall is small and plain to see, and the lower step is where the next move begins.",
+      "beats": "1. The coral ball sits on the lower step, with the empty step above it. 2. The claim names the drop. 3. The dek gives the close.",
+      "src": "studio/posters/premarket-2026-12-23-cover/concepts/c.jpg",
       "slides": []
      }
     ]
