@@ -1,94 +1,116 @@
 {
- "at": "2026-12-22T20:57:37+00:00",
- "req": "build-20261223-021256-premarket-2026-12-22",
- "attempt": "51165990340.1",
+ "at": "2026-12-23T12:10:16+00:00",
+ "req": "build-20261223-162832-premarket-2026-12-22",
+ "attempt": "51315377687.1",
  "asked": true,
  "stages": {
   "review": {
    "status": "done",
    "fixed": [
-    "slide 1: cover claim: “Chip selloff reaches Asia before India opens” → “Chip selloff reaches Asia as markets react”; dek: “AMD fell 8%. South Korea's Kospi fell 2.2%. India's market has yet to answer.” → “AMD fell 8%. South Korea's Kospi fell 2.2%. Asia traded on Tuesday.”",
-    "slide 3: copy rewritten",
-    "slide 7: bullets rewritten"
+    "slide 3: heading, copy rewritten",
+    "slide 4: dek rewritten",
+    "slide 6: copy rewritten"
    ],
    "left": [
     {
+     "owner": "art or engine",
+     "slide": 1,
+     "what": "reader: “22 December · Open” — I could not tell whether 'Open' means the market opening, a morning edition or something else.",
+     "drop": []
+    },
+    {
+     "owner": "art or engine",
+     "slide": 4,
+     "what": "reader: “₹ THE RUPEE MAGAZINE (logo above a blank lower half)” — There is no picture, only a small logo and a large empty area, so the slide looks unfinished.",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 1,
+     "what": "reader: “Asia traded on Tuesday.” — It reads like an unfinished thought. I had to guess that it is dating the Kospi fall, or contrasting it with when AMD fell. [repair refused: the new dek does not fit where the old one stood]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 1,
+     "what": "desk: Change the label '22 December · Open' to '23 December · Open', and replace the dek with: 'Advanced Micro Devices fell 8% and South Korea's Kospi fell 2.2% on Tuesday.' [repair refused: the new dek does not fit where the old one stood]",
+     "drop": []
+    },
+    {
      "owner": "copy",
      "slide": 2,
-     "what": "reader: “Global equity investors saw chip export curbs spark a selloff.” — The curbs are never explained: who imposed them, on which chips or countries, and why they hurt AMD. [repair refused: changed the number of entries]",
+     "what": "reader: “Global equity investors saw chip export curbs spark a selloff.” — The curbs appear without saying which country imposed them, on what, or why they hurt AMD. [repair refused: the figure is still there]",
      "drop": []
     },
     {
      "owner": "copy",
      "slide": 2,
-     "what": "reader: “GIFT Nifty was at 25,547.00, +0.23% vs previous close of 25,488.00.” — GIFT Nifty is never explained. It is also up right after a warning that chip makers could slip, and the slide does not say what that means for India's open. [repair refused: changed the number of entries]",
+     "what": "reader: “Chip makers outside the US could also slip.” — The cover already says the selloff reached Asia, so I could not tell whether this fall is still to come or has happened. [repair refused: the figure is still there]",
      "drop": []
     },
     {
      "owner": "copy",
      "slide": 2,
-     "what": "desk: Change the headline to 'Advanced Micro Devices (AMD) shares sink 8%'. Replace the body with 'The selloff came amid chip export curbs linked to China. GIFT Nifty, a Nifty futures contract traded at GIFT City, was at 25,547.00, up 0.23%, at 2:18 am IST on 23 December.' [repair refused: changed the number of entries]",
+     "what": "reader: “GIFT Nifty was at 25,547.00, +0.23% vs previous close of 25,488.00.” — GIFT Nifty is never explained, and a rise appears in a selloff story without saying what it tells me about India. [repair refused: the figure is still there]",
      "drop": []
     },
     {
      "owner": "copy",
-     "slide": 4,
-     "what": "reader: “Vedanta Aluminium approves ₹3,400 crore buyback” — The story switches from chips to an unrelated company with nothing to set it up. [repair refused: new figure(s) ['29', '8'] not in the slide or its fact]",
+     "slide": 2,
+     "what": "desk: Replace the headline 'Amd shares sink 8% vs previous close' with 'Advanced Micro Devices shares sink 8% vs previous close'. [repair refused: the figure is still there]",
      "drop": []
     },
     {
      "owner": "copy",
-     "slide": 4,
-     "what": "reader: “Vedanta Aluminium shareholders could sell eligible shares back to the company.” — It does not say what makes a share eligible. [repair refused: new figure(s) ['29', '8'] not in the slide or its fact]",
+     "slide": 2,
+     "what": "desk: 25,547.00 has no confirmed fact: remove it [repair refused: the figure is still there]",
+     "drop": [
+      "25547.00"
+     ]
+    },
+    {
+     "owner": "copy",
+     "slide": 2,
+     "what": "desk: +0.23% has no confirmed fact: remove it [repair refused: the figure is still there]",
+     "drop": [
+      "0.23"
+     ]
+    },
+    {
+     "owner": "copy",
+     "slide": 7,
+     "what": "reader: “Brent crude holds above $91” — Brent crude is not explained and no unit, such as per barrel, is given. [repair refused: adds: 42 words on the slide (≤ 38)]",
      "drop": []
     },
     {
      "owner": "copy",
-     "slide": 4,
-     "what": "reader: “₹ THE RUPEE MAGAZINE” — Where a picture might be expected there is only a small logo, with tiny text and a large blank lower half. It looks like a missing image. [repair refused: new figure(s) ['29', '8'] not in the slide or its fact]",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 4,
-     "what": "desk: Replace the dek 'Vedanta Aluminium shareholders could sell eligible shares back to the company.' with 'The record date, which decides who can take part, is 29 December. The company may buy back up to 8 crore shares.' [repair refused: new figure(s) ['29', '8'] not in the slide or its fact]",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 5,
-     "what": "reader: “About 53% of India's exports to the US may face an extra 17% duty.” — It does not say why the duty is proposed, which goods it covers or when it might apply. [repair refused: adds: dek # sentence(s) / # words (≤ # / ≤ # ≤ # a sentence)]",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 6,
-     "what": "reader: “Vedanta Aluminium shareholders saw the stock close at ₹343.75.” — The slide does not connect this price to the ₹425 buyback price on slide 4, so I had to work out why it matters. [repair refused: changed the number of entries]",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 6,
-     "what": "Buyback approval is told twice (slides [4, 6]): remove it here and say something new from the slide's facts [repair refused: changed the number of entries]",
+     "slide": 7,
+     "what": "reader: “Chip shares across Asia” — It is a fragment that says nothing about what chip shares did, and it has no clear link to the oil headline. [repair refused: adds: 42 words on the slide (≤ 38)]",
      "drop": []
     },
     {
      "owner": "animation",
      "slide": 1,
-     "what": "cover loop: fail: the chip pile shifts down the ramp, but chips smear into a dark, half-transparent patch over the shutter, leaving ghosted half-objects instead of clean slides and knocks against its foot. [no new clip: other findings are open]",
+     "what": "cover loop: fail: the chips do not slide cleanly down the ramp and tap the shutter; they smear and turn semi-transparent over the shutter, leaving dark ghost patches and half-formed shapes, so no clear repeated knock or rattle reads at phone size. [no new clip: other findings are open]",
+     "drop": []
+    },
+    {
+     "owner": "engine",
+     "slide": null,
+     "what": "still open: ✗ Cover motion reviewed",
      "drop": []
     }
    ],
    "asked": true,
    "retry": false,
    "seen": {
-    "01.mp4": "a8edbe07237b5a7fc8512343213c8a65026d18c6720bf8dd98e9b47e18978530",
+    "01.mp4": "ef5923620545aee58ff801574af1155fcb74eccdd72900610710038165d9cf79",
     "02.png": "7dfd049205156de7b6f9b492c9313e5df9306c34b26356b861875157153cef61",
-    "03.png": "40c855e3932b25692df07748f649ba5282b2fd320a9b44709c84873b193223e5",
+    "03.png": "14abc5f44454b0fbe2da35be1c361533b7c24f35f7d8f3a259ce45607387c3d4",
     "04.png": "75a1cc606edaf6a96b73dd0dd5313b63417a01c01e5fe9ec7fb99e7110b93f07",
     "05.png": "00db26d5160d5db5e79a3471b26f16636fd3eab7987be9a86712d04cd9d4821f",
     "06.png": "621c952ec6e394d7c466f1eaa3cea4df575a8f31a697c3201cac3da6219082ca",
-    "07.png": "f9f6295cdbed4b787d690e117368be55dc92a43a7b57739f3b2610c5e21def15",
+    "07.png": "11ffeac898210fe5f50d34c41eaaa7df934ecf4f79674ce9812ffb9e80888dcd",
     "08.png": "7c3bd69d4d8391b5e872dbf928b1358ac5500849db82accbaa2b45b313ab7a13"
    },
    "pictures": []

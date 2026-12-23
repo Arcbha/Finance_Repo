@@ -168,8 +168,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Loop type clear — failed in 3 of the last 10 posts
 - **Last seen:** premarket-2026-12-23 — type over motion 0.196
-- **Cleared before** on premarket-2026-12-16-cover by changing: `motion.review` → pass: right hand opens under the chip, chip tilts, a heat-vapour wisp curls up, 
 - **Cleared before** on evening-2026-12-17-cover by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on premarket-2026-12-23-cover by changing: `(no spec change: assets, page or engine)`
 
 ## Poster cover — failed in 3 of the last 10 posts
 - **Needs:** python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption

@@ -1,12 +1,12 @@
 {
  "slug": "premarket-2026-12-22",
  "kind": "premarket",
- "at": "2026-12-23T02:22+05:30",
+ "at": "2026-12-23T17:37+05:30",
  "model_calls": 0,
  "commit": {
-  "sha": "d3052135",
-  "subject": "build-now: running build-20261223-021256-premarket-2026-12-22",
-  "date": "2026-12-23T02:20:50+05:30"
+  "sha": "8037314e",
+  "subject": "build-now: running build-20261223-162832-premarket-2026-12-22",
+  "date": "2026-12-23T16:32:02+05:30"
  },
  "deployed": {
   "PR 4 · execution limits (Sol/Sonnet/Opus)": true,
@@ -22,9 +22,119 @@
   "combined review (Sonnet, cold_read)": true,
   "provider hold (no migration)": true,
   "DeepSeek containment": true,
-  "2_slide_build · slide copy through the structured path": false,
-  "3_fact_pack · batched facts": false,
-  "4_cover_build · cover layout in Python": false
+  "2_slide_build · slide copy through the structured path": true,
+  "3_fact_pack · batched facts": true,
+  "4_cover_build · cover layout in Python": true
+ },
+ "route": {
+  "slug": "premarket-2026-12-22",
+  "path": "code",
+  "stages": [
+   {
+    "stage": "readiness",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "market",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "selection",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "facts",
+    "maker": "DeepSeek, structured call",
+    "max_calls": 2,
+    "code": true
+   },
+   {
+    "stage": "plan",
+    "maker": "Sol, structured call",
+    "max_calls": 2,
+    "code": true
+   },
+   {
+    "stage": "slides",
+    "maker": "DeepSeek, structured call",
+    "max_calls": 3,
+    "code": true
+   },
+   {
+    "stage": "copy",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "creative",
+    "maker": "Opus, structured call",
+    "max_calls": 2,
+    "code": true
+   },
+   {
+    "stage": "layout",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "options",
+    "maker": "Seedream pictures, ordered by Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "pick",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "art",
+    "maker": "Seedream pictures, ordered by Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "render",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "loop",
+    "maker": "Seedance clip, ordered by Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "review",
+    "maker": "Sonnet, structured call",
+    "max_calls": 1,
+    "code": true
+   },
+   {
+    "stage": "certify",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "done",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   }
+  ],
+  "problems": [],
+  "max_model_calls": 10
  },
  "routing": {
   "mode": "planner",
@@ -81,7 +191,7 @@
      "sol",
      "claude-sonnet"
     ],
-    "max_calls": 3,
+    "max_calls": 2,
     "max_turns": 1
    },
    "creative": {
@@ -161,17 +271,9 @@
    "emergency_calls": 150
   }
  },
- "legacy_paths": [
-  "Flash agent loop for slide copy through the structured path (2_slide_build off)",
-  "Flash agent loop for batched facts (3_fact_pack off)",
-  "Flash agent loop for cover layout in Python (4_cover_build off)"
- ],
- "classification": "partial optimisation trial",
- "not_active": [
-  "2_slide_build · slide copy through the structured path",
-  "3_fact_pack · batched facts",
-  "4_cover_build · cover layout in Python"
- ],
+ "legacy_paths": [],
+ "classification": "optimised trial",
+ "not_active": [],
  "warnings": [
   "DeepSeek: no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)"
  ]

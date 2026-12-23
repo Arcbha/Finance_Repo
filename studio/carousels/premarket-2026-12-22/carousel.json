@@ -106,12 +106,12 @@
         "why": "Shows the chip at the centre of the export-curb selloff.",
         "medium": "photo-real editorial still"
       },
-      "heading": "Amd shares sink 8% vs previous close",
-      "fact": "F06 | Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the chip export-curb selloff. | Global equity investors | S10 | — | OK · values -8% 06 10 2026 22 8% −8% · `F90` | GIFT Nifty was at 25,547.00 at 23-Dec-2026 02:18 IST, +0.23% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25547.00 25488.00 +0.23% 25,547.00 25,488.00",
+      "heading": "AMD shares sink 8% vs previous close",
+      "fact": "F06 | Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the chip export-curb selloff. | Global equity investors | S10 | — | OK · values -8% 06 10 2026 22 8% −8% · `F90` | GIFT Nifty was at 25,476.00 at 23-Dec-2026 17:31 IST, -0.05% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25476.00 25488.00 -0.05% 25,476.00 25,488.00",
       "layout": "diagonal",
       "medium": "photo",
       "lockedCopy": {
-        "heading": "Amd shares sink 8% vs previous close",
+        "heading": "AMD shares sink 8% vs previous close",
         "dek": "Global equity investors saw chip export curbs spark a selloff."
       },
       "blockFixed": true,
@@ -125,13 +125,13 @@
         "GIFT Nifty": {
           "cite": "F90",
           "previousClose": "25488.00",
-          "value": "25547.00"
+          "value": "25476.00"
         }
       },
       "copy": [
         "Chip makers outside the US could also slip.",
         "Watch the market open for early direction.",
-        "GIFT Nifty was at 25,547.00, +0.23% vs previous close of 25,488.00."
+        "GIFT Nifty (overnight Nifty futures) was at 25,476.00, -0.05% vs previous close of 25,488.00."
       ],
       "art": "A single semiconductor chip in macro focus, angled across a dark teal ground, cool rim light from the left, shallow depth of field, no text.",
       "seedreamAssets": [
@@ -163,7 +163,7 @@
         "why": "Links the Kospi fall to Korea's chip industry.",
         "medium": "photo-real editorial still"
       },
-      "heading": "South Korea's Kospi falls 2.2% vs previous close",
+      "heading": "South Korea's Kospi stock index falls 2.2% vs previous close",
       "fact": "F08 | South Korea's Kospi declined 2.2% to 5,173.41 on Tue 22 Dec 2026 as chip stocks came under pressure. | Asian equity investors | S12 | — | OK · values -2.2% 08 12 2.2% 2026 22 5,173.41 −2.2%",
       "follow": "Follow The Rupee Magazine for overnight moves that reach India",
       "slot": "signature-follow",
@@ -178,7 +178,7 @@
         "context": "South Korea's Kospi falls 2.2% vs previous close"
       },
       "lockedCopy": {
-        "heading": "South Korea's Kospi falls 2.2% vs previous close",
+        "heading": "South Korea's Kospi stock index falls 2.2% vs previous close",
         "dek": "Asian equity investors felt the pressure as chip stocks weakened."
       },
       "blockFixed": true,
@@ -188,8 +188,8 @@
       "motif": "oil barrel at dawn",
       "builtBy": "slide_build",
       "copy": [
-        "South Korea's Kospi closed at 5,173.41 on Tue 22 Dec 2026.",
-        "Chip stocks across Asia came under pressure."
+        "South Korea's Kospi stock index closed at 5,173.41 on Tue 22 Dec 2026.",
+        "Asian chip stocks came under pressure."
       ],
       "line": "Follow The Rupee Magazine",
       "art": "A clean-room wafer line inside an East Asian chip plant, overhead strip lighting, blue-white glow, workers in suits blurred in the background, no text. The picture's main subject is Chips at the shutter: seen close up from a low side angle, still and alone, for the slide's point: South Korea's Kospi falls 2.2% vs previous close. No text, no letters, no logos.",
@@ -217,7 +217,7 @@
       "component": "BODY 2",
       "cite": "F01",
       "who": "Vedanta Aluminium shareholders",
-      "dek": "Vedanta Aluminium shareholders could sell eligible shares back to the company.",
+      "dek": "Vedanta Aluminium shareholders on the 29 December record date could qualify.",
       "block": "para",
       "picture": {
         "subject": "Vedanta Aluminium share buyback announcement",
@@ -226,12 +226,12 @@
         "medium": "photo-real editorial still"
       },
       "heading": "Vedanta Aluminium approves ₹3,400 crore buyback",
-      "fact": "F01 | Vedanta Aluminium approved a ₹3,400 crore share buyback at ₹425 per share on Tue 22 Dec 2026. | Vedanta Aluminium shareholders and Indian retail investors | S14 | — | OK · values 01 14 2026 22 ₹3,400 ₹425",
+      "fact": "F01 | Vedanta Aluminium approved a ₹3,400 crore share buyback at ₹425 per share on Tue 22 Dec 2026. | Vedanta Aluminium shareholders and Indian retail investors | S14 | — | OK · values 01 14 2026 22 ₹3,400 ₹425 · `F02` | Vedanta Aluminium set a record date of Tue 29 Dec 2026 for its ₹3,400 crore buyback of up to 8 crore shares. · values 2026 29 8 ₹3,400",
       "layout": "centered-poster",
       "medium": "photo",
       "lockedCopy": {
         "heading": "Vedanta Aluminium approves ₹3,400 crore buyback",
-        "dek": "Vedanta Aluminium shareholders could sell eligible shares back to the company."
+        "dek": "Vedanta Aluminium shareholders on the 29 December record date could qualify."
       },
       "blockFixed": true,
       "kicker": "Lower circuit",
@@ -335,7 +335,7 @@
       "src": "studio/carousels/premarket-2026-12-22/build/slide-6.png",
       "frame": 0,
       "copy": [
-        "The buyback plan was approved this week.",
+        "Shareholders still received the buyback terms.",
         "Shareholders should read the full terms before deciding."
       ],
       "art": "An aluminium smelter at night, orange glow spilling from the pot room windows, dark sky, wide shot, no text.",

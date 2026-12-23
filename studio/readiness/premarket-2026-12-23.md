@@ -1,8 +1,8 @@
-# Readiness · premarket-2026-12-23 · 2026-12-23T16:11+05:30
+# Readiness · premarket-2026-12-23 · 2026-12-23T17:47+05:30
 
 **optimised trial** · model calls for this report: 0
 
-Deployed: `1e09d922` build-now: running build-20261223-160637-premarket-2026-12-23 (2026-12-23T16:10:09+05:30)
+Deployed: `13a35662` build-now: running build-20261223-163320-premarket-2026-12-23 (2026-12-23T17:46:00+05:30)
 
 ## Deployed pieces
 - ✓ PR 4 · execution limits (Sol/Sonnet/Opus)
@@ -13,13 +13,13 @@ Deployed: `1e09d922` build-now: running build-20261223-160637-premarket-2026-12-
 - ✓ P0-C · DeepSeek containment
 
 ## Who makes each stage
-**every stage runs from code, at most 11 model calls before any repair round; a failure stops with its cause**
+**every stage runs from code, at most 10 model calls before any repair round; a failure stops with its cause**
 
 - readiness: Python
 - market: Python
 - selection: Python
 - facts: DeepSeek, structured call (≤ 2)
-- plan: Sol, structured call (≤ 3)
+- plan: Sol, structured call (≤ 2)
 - slides: DeepSeek, structured call (≤ 3)
 - copy: Python
 - creative: Opus, structured call (≤ 2)
@@ -57,7 +57,7 @@ Deployed: `1e09d922` build-now: running build-20261223-160637-premarket-2026-12-
 - session 2026-12-22 · mode observe · missing: no completed 22 Dec session yet for Nifty 50, Sensex (read failed: RuntimeError: Nifty 50: ValueError no 22 Dec close (last rows: 21 Dec=25562.55, 22 Dec=null, 23 Dec=25526.0; market time 23 Dec 15:41 IST); Sensex: ValueError no 22 Dec close)
 
 ## Limits
-- plan: ['sol', 'claude-sonnet'] ≤ 3 calls, ≤ 1 turns
+- plan: ['sol', 'claude-sonnet'] ≤ 2 calls, ≤ 1 turns
 - creative: ['claude-opus'] ≤ 2 calls, ≤ 6 turns
 - review: ['claude-sonnet'] ≤ 1 calls, ≤ 16 turns
 - DeepSeek on this post: kind limits enforced, ≤ 5 repairs per edition, ≤ 2 attempts per slide, identical repairs refused

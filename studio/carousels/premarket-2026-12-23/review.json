@@ -1,0 +1,101 @@
+{
+ "slug": "premarket-2026-12-23",
+ "export": "2f7e48eaf36a9d3d",
+ "defects": [
+  {
+   "slide": 1,
+   "area": "reader",
+   "what": "“Nifty wakes up after a fall”: 'Wakes up' is a metaphor I had to decode. It could mean Nifty is recovering, but the text below only says today starts from the lower close."
+  },
+  {
+   "slide": 1,
+   "area": "motion",
+   "what": "fail: the whole balloon and basket lift, drift and drop back instead of the cloth gently swelling; the basket should stay still, the balloon rises across the body text, and slide 1 shows a see-through double of the balloon and basket."
+  },
+  {
+   "slide": 2,
+   "area": "reader",
+   "what": "“That is more than $91 a barrel.”: 'That' has no clear referent, since the previous sentence is about a fifth session of gains and tensions, not a price."
+  },
+  {
+   "slide": 2,
+   "area": "reader",
+   "what": "“GIFT Nifty was at 25,486.50, -0.01% vs previous close of 25,488.00.”: GIFT Nifty is never explained, the jump from oil to this number is not set up, and its previous close of 25,488.00 differs from the Nifty close of 25,465.20 on other slides with no explanation."
+  },
+  {
+   "slide": 2,
+   "area": "desk",
+   "what": "25,486.50 does not match a confirmed fact (named: F90)"
+  },
+  {
+   "slide": 2,
+   "area": "desk",
+   "what": "Replace the GIFT Nifty reading, stamped 17:41 IST on 23 December, with a code-written pre-open reading. If none exists, remove the whole GIFT Nifty sentence."
+  },
+  {
+   "slide": 3,
+   "area": "reader",
+   "what": "“AMD falls 8% vs previous close”: AMD is never introduced by what it does. I had to infer it is a US chip company, and the slides do not say what its fall means for Indian markets."
+  },
+  {
+   "slide": 4,
+   "area": "reader",
+   "what": "“Today's 50 biggest Indian companies open from that weaker base.”: 'Today's 50 biggest' reads as if the list is new today, and I had to guess that it means the 50 companies in Nifty."
+  },
+  {
+   "slide": 4,
+   "area": "repeat",
+   "what": "25,465.20 and 0.38% told on slides [1, 4]: The Nifty close and fall are told twice. Slide 4 adds only the 97.35 points."
+  },
+  {
+   "slide": 5,
+   "area": "reader",
+   "what": "“Vedanta Aluminium shareholders see ₹425 per share buyback”: A buyback is only described as buying back shares. It does not say who can sell, how many shares or when."
+  },
+  {
+   "slide": 5,
+   "area": "reader",
+   "what": "“giving you a price to compare.”: It does not say what to compare ₹425 with, or why."
+  },
+  {
+   "slide": 5,
+   "area": "reader",
+   "what": "“That price is your reference point for the offer.”: 'Reference point' does not tell me what to do with the price or what it means for my shares."
+  },
+  {
+   "slide": 5,
+   "area": "reader",
+   "what": "“[photo of a man in glasses and a grey jacket]”: The man is not named or captioned, so I had to guess how he is connected to Vedanta."
+  },
+  {
+   "slide": 5,
+   "area": "desk",
+   "what": "Set the dek to: 'For Vedanta Aluminium shareholders, the record date is Tuesday, 29 December. The buyback covers up to 8 crore shares.' Replace the uncaptioned portrait with a picture that needs no identification, such as an aluminium plant."
+  },
+  {
+   "slide": 6,
+   "area": "reader",
+   "what": "“Vedanta Aluminium shares closed at ₹343.75”: The slide never links this to the ₹425 buyback price on the previous slide, so I had to work out why it matters."
+  },
+  {
+   "slide": 7,
+   "area": "reader",
+   "what": "“Middle East tensions, a fifth session.”: This fragment does not say what happened in the fifth session. I needed slide 2 to know that Brent rose."
+  },
+  {
+   "slide": 7,
+   "area": "repeat",
+   "what": "$91 a barrel told on slides [2, 7]: The price, the Middle East tensions and the fifth session are repeated. Only the possible effect on shipping and fuel costs is new."
+  },
+  {
+   "slide": 7,
+   "area": "desk",
+   "what": "Set the headline to: 'Brent above $91 puts fuel costs in focus'."
+  },
+  {
+   "slide": 8,
+   "area": "repeat",
+   "what": "Follow The Rupee Magazine told on slides [3, 8]: The follow request appears in the middle of the carousel and again at the end."
+  }
+ ]
+}

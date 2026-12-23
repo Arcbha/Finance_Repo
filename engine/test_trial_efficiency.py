@@ -4,6 +4,7 @@ import creative_director as cd
 import editorial_coordinator as ec
 import flash_agent as fa
 import step_result
+import studio_role
 import pytest
 
 
@@ -24,7 +25,7 @@ def test_review_requires_financial_and_freshness_inputs(tmp_path, financial, mon
     with patch.object(cr, "combined", return_value=True), patch.object(cr, "folder", return_value=tmp_path), \
          patch.object(cr, "audit_gate", return_value=[]), patch.object(step_result, "record"), \
          patch.object(cr, "money_gate", return_value=["unsupported"] if financial else []), \
-         patch.object(cr, "brief", return_value="reader only") as brief, patch.object(cr.socket, "socket") as send:
+         patch.object(cr, "brief", return_value="reader only") as brief, patch.object(studio_role, "call_role_server") as send:
         assert cr.run("p") == 4
         send.assert_not_called()
         if financial:

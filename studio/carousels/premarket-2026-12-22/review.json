@@ -1,91 +1,101 @@
 {
  "slug": "premarket-2026-12-22",
- "export": "6760e7519ffe76cc",
+ "export": "d90c81037d929371",
  "defects": [
   {
    "slide": 1,
    "area": "reader",
-   "what": "“India's market has yet to answer.”: A metaphor I had to decode. I take it to mean Indian markets had not opened or reacted yet."
+   "what": "“22 December · Open”: I could not tell whether 'Open' means the market opening, a morning edition or something else."
+  },
+  {
+   "slide": 1,
+   "area": "reader",
+   "what": "“Asia traded on Tuesday.”: It reads like an unfinished thought. I had to guess that it is dating the Kospi fall, or contrasting it with when AMD fell."
   },
   {
    "slide": 1,
    "area": "desk",
-   "what": "Change the label to '23 December · Open', the headline to 'Chip selloff hits AMD after Asia's fall', and the dek to 'AMD fell 8% overnight. South Korea's Kospi had fallen 2.2% on Tuesday.' India already traded on 22 December, the day of the Kospi fall."
+   "what": "Change the label '22 December · Open' to '23 December · Open', and replace the dek with: 'Advanced Micro Devices fell 8% and South Korea's Kospi fell 2.2% on Tuesday.'"
   },
   {
    "slide": 1,
    "area": "motion",
-   "what": "fail: the chip pile shifts down the ramp, but chips smear into a dark, half-transparent patch over the shutter, leaving ghosted half-objects instead of clean slides and knocks against its foot."
+   "what": "fail: the chips do not slide cleanly down the ramp and tap the shutter; they smear and turn semi-transparent over the shutter, leaving dark ghost patches and half-formed shapes, so no clear repeated knock or rattle reads at phone size."
   },
   {
    "slide": 2,
    "area": "reader",
-   "what": "“Global equity investors saw chip export curbs spark a selloff.”: The curbs are never explained: who imposed them, on which chips or countries, and why they hurt AMD."
+   "what": "“Global equity investors saw chip export curbs spark a selloff.”: The curbs appear without saying which country imposed them, on what, or why they hurt AMD."
   },
   {
    "slide": 2,
    "area": "reader",
-   "what": "“GIFT Nifty was at 25,547.00, +0.23% vs previous close of 25,488.00.”: GIFT Nifty is never explained. It is also up right after a warning that chip makers could slip, and the slide does not say what that means for India's open."
+   "what": "“Chip makers outside the US could also slip.”: The cover already says the selloff reached Asia, so I could not tell whether this fall is still to come or has happened."
+  },
+  {
+   "slide": 2,
+   "area": "reader",
+   "what": "“GIFT Nifty was at 25,547.00, +0.23% vs previous close of 25,488.00.”: GIFT Nifty is never explained, and a rise appears in a selloff story without saying what it tells me about India."
   },
   {
    "slide": 2,
    "area": "desk",
-   "what": "Change the headline to 'Advanced Micro Devices (AMD) shares sink 8%'. Replace the body with 'The selloff came amid chip export curbs linked to China. GIFT Nifty, a Nifty futures contract traded at GIFT City, was at 25,547.00, up 0.23%, at 2:18 am IST on 23 December.'"
+   "what": "25,547.00 does not match a confirmed fact (named: F90)"
+  },
+  {
+   "slide": 2,
+   "area": "desk",
+   "what": "+0.23% does not match a confirmed fact (named: F90)"
+  },
+  {
+   "slide": 2,
+   "area": "desk",
+   "what": "Replace the headline 'Amd shares sink 8% vs previous close' with 'Advanced Micro Devices shares sink 8% vs previous close'."
   },
   {
    "slide": 3,
    "area": "reader",
-   "what": "“Oil also rose, so costs may rise too.”: A sudden jump from chip stocks to oil. No oil price or cause has been given yet, and it does not say whose costs."
+   "what": "“South Korea's Kospi falls 2.2% vs previous close”: Kospi is never called a stock index, so a newcomer has to guess what it is."
   },
   {
    "slide": 4,
    "area": "reader",
-   "what": "“Vedanta Aluminium approves ₹3,400 crore buyback”: The story switches from chips to an unrelated company with nothing to set it up."
+   "what": "“Vedanta Aluminium approves ₹3,400 crore buyback”: The story jumps from chip stocks to an Indian company's buyback with no link or signal of a new topic."
   },
   {
    "slide": 4,
    "area": "reader",
-   "what": "“Vedanta Aluminium shareholders could sell eligible shares back to the company.”: It does not say what makes a share eligible."
+   "what": "“Vedanta Aluminium shareholders could sell eligible shares back to the company.”: 'Eligible' is not explained, so I do not know which shares or holders qualify."
   },
   {
    "slide": 4,
    "area": "reader",
-   "what": "“₹ THE RUPEE MAGAZINE”: Where a picture might be expected there is only a small logo, with tiny text and a large blank lower half. It looks like a missing image."
+   "what": "“₹ THE RUPEE MAGAZINE (logo above a blank lower half)”: There is no picture, only a small logo and a large empty area, so the slide looks unfinished."
   },
   {
    "slide": 4,
    "area": "desk",
-   "what": "Replace the dek 'Vedanta Aluminium shareholders could sell eligible shares back to the company.' with 'The record date, which decides who can take part, is 29 December. The company may buy back up to 8 crore shares.'"
-  },
-  {
-   "slide": 5,
-   "area": "reader",
-   "what": "“About 53% of India's exports to the US may face an extra 17% duty.”: It does not say why the duty is proposed, which goods it covers or when it might apply."
-  },
-  {
-   "slide": 6,
-   "area": "reader",
-   "what": "“Vedanta Aluminium shareholders saw the stock close at ₹343.75.”: The slide does not connect this price to the ₹425 buyback price on slide 4, so I had to work out why it matters."
+   "what": "Replace the dek with: 'Vedanta Aluminium shareholders on the 29 December record date could qualify.'"
   },
   {
    "slide": 6,
    "area": "repeat",
-   "what": "Buyback approval told on slides [4, 6]: Slide 6 says again that the buyback plan was approved."
+   "what": "buyback approval told on slides [4, 6]: Slide 6 says again that the buyback was approved, adding only that it was this week."
   },
   {
    "slide": 7,
    "area": "reader",
-   "what": "“Chip shares across Asia”: This bullet and 'US tariff proposal' sit under an oil headline with no label. I had to guess they are things to watch."
+   "what": "“Brent crude holds above $91”: Brent crude is not explained and no unit, such as per barrel, is given."
   },
   {
    "slide": 7,
-   "area": "repeat",
-   "what": "US tariff proposal told on slides [5, 7]: Slide 7 lists it again with nothing new."
+   "area": "reader",
+   "what": "“Chip shares across Asia”: It is a fragment that says nothing about what chip shares did, and it has no clear link to the oil headline."
   },
   {
    "slide": 8,
    "area": "repeat",
-   "what": "Follow The Rupee Magazine told on slides [3, 8]: The same follow request appears mid-story and again at the end."
+   "what": "Follow The Rupee Magazine told on slides [3, 8]: The follow request about overnight market news is made twice."
   }
  ]
 }

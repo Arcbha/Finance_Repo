@@ -28,6 +28,7 @@ render worse, is rolled back. What is left is printed and saved, and the post wa
   python3 engine/repair_round.py <slug>         prints it · produce.py run calls after_failure()
 """
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -288,8 +289,8 @@ def keep_stages(d, path):
 
 class Saved:
     """the cover's own files and the words they are printed from, as they were before the round"""
-    def __init__(self, d, pdir):
-        self.files = {p: p.read_bytes() for p in [*pdir.glob("*"), *pdir.glob("assets/seedance/loop.*"), Path(d) / "notes.md"]
+    def __init__(self, d, pdir, files=None):
+        self.files = files if files is not None else {p: p.read_bytes() for p in [*pdir.glob("*"), *pdir.glob("assets/seedance/loop.*"), Path(d) / "notes.md"]
                       if p.is_file()} if pdir.is_dir() else {}
         self.pdir = pdir
 
@@ -299,6 +300,69 @@ class Saved:
                 p.unlink()
         for p, data in self.files.items():
             p.write_bytes(data)
+
+
+# ---- a round that died: the next run starts it again from the same files, so every request it makes is the one already answered
+
+BEFORE = ("carousel.json", "notes.md", "audit.txt", "cold-read.json", "sameness.md", "desk.md", ".produce-layout.json", ".produce-options.json")
+
+
+def start_dir(d):
+    return Path(d) / ".repair-start"
+
+
+def note_start(d, pdir, cover, stage, **facts):
+    """the files the round may change and what it was asked to repair, on disk before it changes anything. The list is written last:
+    without it the copies count for nothing"""
+    d, at = Path(d), start_dir(d)
+    shutil.rmtree(at, ignore_errors=True)
+    at.mkdir()
+    files = {*Saved(d, pdir).files, *(d / n for n in BEFORE if (d / n).is_file()), *([cover["path"]] if cover else [])}
+    names = {}
+    for i, f in enumerate(sorted(files)):
+        shutil.copyfile(f, at / f"{i}{f.suffix}")
+        names[os.path.relpath(f, d)] = f"{i}{f.suffix}"
+    paid_calls.write_json(at / "start.json", {**paid_calls.stamp(), "stage": stage, "files": names, **facts})
+
+
+def started(d):
+    """({file: its bytes when the round began}, the note), or ({}, {})"""
+    at = start_dir(d)
+    note = read(at / "start.json")
+    return {Path(os.path.normpath(Path(d) / f)): (at / n).read_bytes() for f, n in (note.get("files") or {}).items()}, note
+
+
+def resume(d):
+    """called before the controller's first stage. A round whose run is gone: its files go back to where it began. A clip that arrived
+    keeps its receipt (assets/seedance), and answers and pictures are in their own ledgers, so nothing is paid for again"""
+    d = Path(d)
+    files, note = started(d)
+    if not note or not paid_calls.dead(note):
+        return False
+    for f, data in files.items():
+        if f.parent.name != "seedance":
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_bytes(data)
+    if note.get("req") != paid_calls.request_id():         # a new build request judges the post afresh: the slides are drawn again first
+        shutil.rmtree(start_dir(d))
+        (d / ".produce-render.json").unlink(missing_ok=True)
+        return True
+    got = read(state_file(d))
+    stages = {**got.get("stages", {}), note["stage"]: {"status": "again"}}
+    paid_calls.write_json(state_file(d), {**paid_calls.stamp(), "asked": note["asked"], "stages": stages, "bought": note["bought"]})
+    return True
+
+
+def settled(d, stage):
+    """the stage passed: an old start of its round must never put old files back"""
+    if read(start_dir(d) / "start.json").get("stage") == stage:
+        shutil.rmtree(start_dir(d))
+
+
+def waiting(d, stage, state):
+    """a stage this request already saw fail, whose round never ran or died: the round comes before any second look"""
+    row = current(d).get("stages", {}).get(stage)
+    return state.get("status") == "failed" and state.get("req", "") == paid_calls.request_id() and (not row or row.get("status") == "again")
 
 
 def audit_findings(d, spec):
@@ -715,12 +779,16 @@ def after_failure(slug, stage, d=None):
     row = current(d).get("stages", {}).get(stage)
     if stage not in STAGES or not cj.is_file():
         return None
-    if row and not (row.get("status") == "running" and paid_calls.dead(row)):
+    again = bool(row) and row.get("status") == "again"
+    if row and not again and not (row.get("status") == "running" and paid_calls.dead(row)):
         return {"retry": False, "fixed": [], "left": row.get("left") or [finding("engine", f"{stage} failed again after its repair round")],
                 "asked": False}
     before = cj.read_text()
     spec = json.loads(before)
-    if stage == "review":
+    files, note = started(d) if again else ({}, {})
+    if again:
+        found, open_rows = note["found"], note["open_rows"]
+    elif stage == "review":
         found = review_findings(d, spec)
         if found is None:
             return None                         # the reviewer never answered: nothing to repair, the stage reports why
@@ -731,11 +799,16 @@ def after_failure(slug, stage, d=None):
         found = audit_findings(d, spec) or (loop_findings(poster_dir(d, spec)) if stage == "loop" else [])
         if not found:
             return None                         # a crash or a provider that never delivered, not a defect of the slides
-    seen = exported(d)                          # what the failed review looked at (engine/recheck.py)
-    save(d, stage, {"status": "running", **paid_calls.stamp()})
+    seen = note["seen"] if again else exported(d)                          # what the failed review looked at (engine/recheck.py)
     fixed, asked = [], False
     cover, pdir = cover_of(d, spec), poster_dir(d, spec)
-    saved = Saved(d, pdir)
+    saved = Saved(d, pdir, {f: b for f, b in files.items() if pdir in f.parents or f.name == "notes.md"} if again else None)
+    if not again:
+        got = current(d)
+        note_start(d, pdir, cover, stage, found=found, open_rows=open_rows, seen=seen, asked=got.get("asked", False), bought=got.get("bought", []))
+    else:
+        paid_calls.write_json(start_dir(d) / "start.json", {**note, **paid_calls.stamp()})      # this run's round now
+    save(d, stage, {"status": "running", **paid_calls.stamp()})
     if any(f["owner"] == "layout" for f in found):
         fixed += mechanical(slug)
         spec = json.loads(cj.read_text())
@@ -825,6 +898,7 @@ def after_failure(slug, stage, d=None):
         keep_stages(d, cover["path"])
     out = {"retry": bool(fixed) and not left, "fixed": fixed, "left": left, "asked": asked}
     save(d, stage, {"status": "done", **{k: out[k] for k in ("fixed", "left", "asked", "retry")}, "seen": seen, "pictures": renewed})
+    shutil.rmtree(start_dir(d), ignore_errors=True)
     return out
 
 

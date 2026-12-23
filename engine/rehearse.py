@@ -359,7 +359,7 @@ def repair_findings(sb, slug, parts):
 
 
 def clean_env(sock):
-    env = {k: v for k, v in os.environ.items() if not SECRET.search(k)}
+    env = {k: v for k, v in os.environ.items() if not SECRET.search(k) and not k.startswith("GIT_CONFIG_")}     # half of a key/value pair stops git
     return {**env, "RM_STUDIO_ROLE_SOCKET": sock, "RM_CONTROLLER_TEST": "1", "GIT_ALLOW_PROTOCOL": "none", "PYTHONWARNINGS": "ignore", "OMP_THREAD_LIMIT": "1",
             "GIT_AUTHOR_NAME": "rehearsal", "GIT_AUTHOR_EMAIL": "rehearsal@example.invalid",
             "GIT_COMMITTER_NAME": "rehearsal", "GIT_COMMITTER_EMAIL": "rehearsal@example.invalid"}

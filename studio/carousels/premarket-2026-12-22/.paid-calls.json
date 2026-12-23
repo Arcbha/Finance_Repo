@@ -393,15 +393,31 @@
  "review-1807b80648c9f9ba568c": {
   "step": "review",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-22T20:55:17+00:00",
   "req": "build-20261223-021256-premarket-2026-12-22",
-  "attempt": "51165990340.1",
+  "attempt": "51165990340.1"
+ },
+ "repair-round-615c4a6bd855be7fc4c4": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "superseded",
+  "at": "2026-12-22T20:56:00+00:00",
+  "req": "build-20261223-021256-premarket-2026-12-22",
+  "attempt": "51165990340.1"
+ },
+ "review-110b4b81787ec32bfc45": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-23T12:08:09+00:00",
+  "req": "build-20261223-162832-premarket-2026-12-22",
+  "attempt": "51315377687.1",
   "reply": {
    "model": "sonnet",
    "results": [
-    "{\n  \"what\": \"AMD shares fell 8% and South Korea's Kospi fell 2.2% in a chip stock selloff before India opened, alongside news of a Vedanta Aluminium buyback, a US tariff proposal and Brent crude above $91.\",\n  \"why\": \"The slides say chip export curbs sparked the selloff, but not who imposed them or on what, and they give no reason for the tariff proposal or the oil price.\",\n  \"soWhat\": \"As an Indian investor I should watch the market open, since chip weakness, costlier oil and a possible US duty could hurt Indian shares and exporters, and Vedanta Aluminium holders should read the buyback terms.\",\n  \"confusions\": [\n    {\"slide\": 1, \"line\": \"India's market has yet to answer.\", \"why\": \"A metaphor I had to decode. I take it to mean Indian markets had not opened or reacted yet.\"},\n    {\"slide\": 2, \"line\": \"Global equity investors saw chip export curbs spark a selloff.\", \"why\": \"The curbs are never explained: who imposed them, on which chips or countries, and why they hurt AMD.\"},\n    {\"slide\": 2, \"line\": \"GIFT Nifty was at 25,547.00, +0.23% vs previous close of 25,488.00.\", \"why\": \"GIFT Nifty is never explained. It is also up right after a warning that chip makers could slip, and the slide does not say what that means for India's open.\"},\n    {\"slide\": 3, \"line\": \"Oil also rose, so costs may rise too.\", \"why\": \"A sudden jump from chip stocks to oil. No oil price or cause has been given yet, and it does not say whose costs.\"},\n    {\"slide\": 4, \"line\": \"Vedanta Aluminium approves ₹3,400 crore buyback\", \"why\": \"The story switches from chips to an unrelated company with nothing to set it up.\"},\n    {\"slide\": 4, \"line\": \"Vedanta Aluminium shareholders could sell eligible shares back to the company.\", \"why\": \"It does not say what makes a share eligible.\"},\n    {\"slide\": 4, \"line\": \"₹ THE RUPEE MAGAZINE\", \"why\": \"Where a picture might be expected there is only a small logo, with tiny text and a large blank lower half. It looks like a missing image.\"},\n    {\"slide\": 5, \"line\": \"About 53% of India's exports to the US may face an extra 17% duty.\", \"why\": \"It does not say why the duty is proposed, which goods it covers or when it might apply.\"},\n    {\"slide\": 6, \"line\": \"Vedanta Aluminium shareholders saw the stock close at ₹343.75.\", \"why\": \"The slide does not connect this price to the ₹425 buyback price on slide 4, so I had to work out why it matters.\"},\n    {\"slide\": 7, \"line\": \"Chip shares across Asia\", \"why\": \"This bullet and 'US tariff proposal' sit under an oil headline with no label. I had to guess they are things to watch.\"}\n  ],\n  \"repeats\": [\n    {\"slides\": [4, 6], \"figure\": \"Buyback approval\", \"why\": \"Slide 6 says again that the buyback plan was approved.\"},\n    {\"slides\": [3, 8], \"figure\": \"Follow The Rupee Magazine\", \"why\": \"The same follow request appears mid-story and again at the end.\"},\n    {\"slides\": [5, 7], \"figure\": \"US tariff proposal\", \"why\": \"Slide 7 lists it again with nothing new.\"}\n  ],\n  \"score\": 3\n}",
-    "{\"freshness\": {\"elements\": [\"looping video cover of a miniature clay-model street scene\", \"shuttered miniature shopfront in the middle of the cover\", \"clay shopkeeper figure holding a key at the left of the shutter\", \"wedge ramp spilling a pile of microchips from the right edge\", \"kicker line above a three-line headline in the upper left\", \"headline and body over a photo band at the foot (slides 2, 6 and 7)\", \"single microchip close-up on a dark surface\", \"photo band across the upper half with headline and body below (slides 3 and 5)\", \"chip clean-room aisle with two suited workers\", \"small follow line under the body on slide 3\", \"centred text stack over a bare lower half (slide 4)\", \"round logo medallion under the body on slide 4\", \"container stacks and cranes framed by a dark doorway\", \"long smelter shed with lit windows at night\", \"hairline rules over a three-row bulleted list\", \"storage tanks silhouetted against a sunset sky\"], \"resting_hits\": [], \"verdict\": \"PASS\", \"why\": \"Nothing is listed as resting, and the clay-model cover with plain photo-band inner slides does not read as a repeat of any recent post.\"}, \"desk\": {\"figures\": [], \"fixes\": [{\"slide\": 1, \"change\": \"Change the label to '23 December · Open', the headline to 'Chip selloff hits AMD after Asia's fall', and the dek to 'AMD fell 8% overnight. South Korea's Kospi had fallen 2.2% on Tuesday.' India already traded on 22 December, the day of the Kospi fall.\"}, {\"slide\": 2, \"change\": \"Change the headline to 'Advanced Micro Devices (AMD) shares sink 8%'. Replace the body with 'The selloff came amid chip export curbs linked to China. GIFT Nifty, a Nifty futures contract traded at GIFT City, was at 25,547.00, up 0.23%, at 2:18 am IST on 23 December.'\"}, {\"slide\": 4, \"change\": \"Replace the dek 'Vedanta Aluminium shareholders could sell eligible shares back to the company.' with 'The record date, which decides who can take part, is 29 December. The company may buy back up to 8 crore shares.'\"}], \"slide3\": \"Slide 3 shows a chip clean-room aisle with two suited workers across the upper half, which supports the chip theme though not South Korea or the fall itself, and every line below it, including the follow footer, reads in full.\", \"rule\": \"I checked staleness hardest, and slide 1 breaks it by labelling the edition '22 December · Open' and saying India has yet to answer when the pack shows 22 December closes and a GIFT Nifty reading from 23 December.\", \"voice\": \"PASS\", \"verdict\": \"FIX\", \"why\": \"The figures hold, but the cover is dated to a session that has already happened, and slides 2 and 4 leave a first-time investor without key context.\"}, \"motion\": {\"review\": \"fail: the chip pile shifts down the ramp, but chips smear into a dark, half-transparent patch over the shutter, leaving ghosted half-objects instead of clean slides and knocks against its foot.\"}}"
+    "{\"what\": \"Chip stocks sold off, with AMD down 8% and South Korea's Kospi down 2.2%, alongside separate updates on a Vedanta Aluminium buyback, a proposed US tariff and oil prices.\",\n\"why\": \"The slides say chip export curbs sparked the selloff, but not who imposed them or what they restrict.\",\n\"soWhat\": \"I should watch how the Indian market opens, and keep an eye on the possible hit to exporters from US tariffs and to company profits from costlier oil.\",\n\"confusions\": [\n{\"slide\": 1, \"line\": \"22 December · Open\", \"why\": \"I could not tell whether 'Open' means the market opening, a morning edition or something else.\"},\n{\"slide\": 1, \"line\": \"Asia traded on Tuesday.\", \"why\": \"It reads like an unfinished thought. I had to guess that it is dating the Kospi fall, or contrasting it with when AMD fell.\"},\n{\"slide\": 2, \"line\": \"Global equity investors saw chip export curbs spark a selloff.\", \"why\": \"The curbs appear without saying which country imposed them, on what, or why they hurt AMD.\"},\n{\"slide\": 2, \"line\": \"Chip makers outside the US could also slip.\", \"why\": \"The cover already says the selloff reached Asia, so I could not tell whether this fall is still to come or has happened.\"},\n{\"slide\": 2, \"line\": \"GIFT Nifty was at 25,547.00, +0.23% vs previous close of 25,488.00.\", \"why\": \"GIFT Nifty is never explained, and a rise appears in a selloff story without saying what it tells me about India.\"},\n{\"slide\": 3, \"line\": \"South Korea's Kospi falls 2.2% vs previous close\", \"why\": \"Kospi is never called a stock index, so a newcomer has to guess what it is.\"},\n{\"slide\": 4, \"line\": \"Vedanta Aluminium approves ₹3,400 crore buyback\", \"why\": \"The story jumps from chip stocks to an Indian company's buyback with no link or signal of a new topic.\"},\n{\"slide\": 4, \"line\": \"Vedanta Aluminium shareholders could sell eligible shares back to the company.\", \"why\": \"'Eligible' is not explained, so I do not know which shares or holders qualify.\"},\n{\"slide\": 4, \"line\": \"₹ THE RUPEE MAGAZINE (logo above a blank lower half)\", \"why\": \"There is no picture, only a small logo and a large empty area, so the slide looks unfinished.\"},\n{\"slide\": 7, \"line\": \"Brent crude holds above $91\", \"why\": \"Brent crude is not explained and no unit, such as per barrel, is given.\"},\n{\"slide\": 7, \"line\": \"Chip shares across Asia\", \"why\": \"It is a fragment that says nothing about what chip shares did, and it has no clear link to the oil headline.\"}\n],\n\"repeats\": [\n{\"slides\": [4, 6], \"figure\": \"buyback approval\", \"why\": \"Slide 6 says again that the buyback was approved, adding only that it was this week.\"},\n{\"slides\": [3, 8], \"figure\": \"Follow The Rupee Magazine\", \"why\": \"The follow request about overnight market news is made twice.\"}\n],\n\"score\": 3}",
+    "{\"freshness\": {\"elements\": [\"clay miniature shopfront with a closed roller shutter, centre of the cover\", \"clay shopkeeper figure holding an oversized key, left of the cover\", \"wedge ramp pouring microchips in from the right edge of the cover\", \"looping video cover of a clay miniature scene\", \"headline top-left over art at the foot\", \"single microchip macro photo in a full-width band on the lower half\", \"cleanroom aisle photo in a full-width band above the headline\", \"centred headline and body column over a bare ground\", \"small round logo badge floating under centred body copy\", \"port containers and cranes framed by a dark doorway above the headline\", \"lit factory hall at night in a full-width band at the foot\", \"headline over a three-row list block on a light ground\", \"storage tank silhouettes against a sunset in a band at the foot\"], \"resting_hits\": [], \"verdict\": \"PASS\", \"why\": \"The clay shopfront cover and photo-band inside slides do not repeat any recent post as a whole, and nothing is listed as resting.\"},\n\"desk\": {\"figures\": [{\"slide\": 2, \"figure\": \"25,547.00\", \"fact\": \"F90\", \"ok\": false}, {\"slide\": 2, \"figure\": \"+0.23%\", \"fact\": \"F90\", \"ok\": false}],\n\"fixes\": [{\"slide\": 1, \"change\": \"Change the label '22 December · Open' to '23 December · Open', and replace the dek with: 'Advanced Micro Devices fell 8% and South Korea's Kospi fell 2.2% on Tuesday.'\"}, {\"slide\": 2, \"change\": \"Replace the headline 'Amd shares sink 8% vs previous close' with 'Advanced Micro Devices shares sink 8% vs previous close'.\"}, {\"slide\": 4, \"change\": \"Replace the dek with: 'Vedanta Aluminium shareholders on the 29 December record date could qualify.'\"}],\n\"slide3\": \"Slide 3 shows two workers in protective suits walking a chip fabrication cleanroom in the upper half, which supports the chip-stock story, and every line below it, including the follow footer, reads in full.\",\n\"rule\": \"I checked dates hardest, and slide 1's '22 December · Open' breaks the rule because slides 3 and 6 report Tuesday 22 December closes that could not be known before that day's open.\",\n\"voice\": \"PASS\",\n\"verdict\": \"FIX\",\n\"why\": \"The cover date is wrong, AMD is miscapitalised and not named in full, the buyback omits its record date, and slide 2's GIFT Nifty reading differs from the pack's later F90 reading (25,476.00, -0.05% at 17:31 IST on 23 December), so code should recheck it and whether this opening post is now stale.\"},\n\"motion\": {\"review\": \"fail: the chips do not slide cleanly down the ramp and tap the shutter; they smear and turn semi-transparent over the shutter, leaving dark ghost patches and half-formed shapes, so no clear repeated knock or rattle reads at phone size.\"}}"
    ],
    "usage": [
     {
@@ -409,10 +425,10 @@
       {
        "tokens": {
         "input": 6,
-        "output": 5292,
-        "cache_read": 16787,
-        "cache_write": 26781,
-        "total": 48866
+        "output": 5557,
+        "cache_read": 16778,
+        "cache_write": 26889,
+        "total": 49230
        },
        "turns": 2,
        "requests": 2,
@@ -427,91 +443,80 @@
    ]
   }
  },
- "repair-round-615c4a6bd855be7fc4c4": {
+ "repair-round-c2fb4425100497129e7f": {
   "step": "repair-round",
   "provider": "deepseek",
   "status": "answered",
-  "at": "2026-12-22T20:56:00+00:00",
-  "req": "build-20261223-021256-premarket-2026-12-22",
-  "attempt": "51165990340.1",
+  "at": "2026-12-23T12:08:55+00:00",
+  "req": "build-20261223-162832-premarket-2026-12-22",
+  "attempt": "51315377687.1",
   "reply": [
    {
     "1": {
      "set": {
-      "claim": [
-       "Chip *selloff*",
-       "reaches Asia",
-       "as markets react"
-      ],
       "dek": [
-       "AMD fell 8%. South Korea's Kospi fell 2.2%.",
-       "Asia traded on Tuesday."
+       "Advanced Micro Devices fell 8% and South Korea's Kospi fell 2.2% on Tuesday."
       ]
      },
-     "why": "Removes the metaphor and says when Asia reacted, staying within line limits."
+     "why": "Dek now gives the full, dated story instead of the unfinished 'Asia traded on Tuesday.'"
     },
     "2": {
      "set": {
-      "heading": "Advanced Micro Devices (AMD) shares sink 8%",
-      "dek": "The selloff came amid chip export curbs linked to China.",
+      "heading": "Advanced Micro Devices shares sink 8% vs previous close",
+      "dek": "Global equity investors saw chip export curbs spark a selloff.",
       "copy": [
-       "GIFT Nifty, a Nifty futures contract traded at GIFT City, was at 25,547.00, up 0.23%, at 2:18 am IST on 23 December."
+       "Chip makers in Asia were also under pressure.",
+       "India's GIFT Nifty, an early sign of how the market may open, rose."
       ]
      },
-     "why": "Explains the curbs and GIFT Nifty, drops the advice line and stays within the word limit."
+     "why": "Company named in full, explains the curbs' link to AMD, settles the Asia point and explains GIFT Nifty without the unconfirmed figures."
     },
     "3": {
      "set": {
+      "heading": "South Korea's Kospi stock index falls 2.2% vs previous close",
       "copy": [
-       "South Korea's Kospi closed at 5,173.41 on Tue 22 Dec 2026.",
-       "Chip stocks across Asia came under pressure."
+       "South Korea's Kospi stock index closed at 5,173.41 on Tue 22 Dec 2026.",
+       "Asian chip stocks came under pressure."
       ]
      },
-     "why": "Replaces the unexplained oil line and the repeated follow line with the Kospi's closing level."
+     "why": "Calls the Kospi a stock index and drops the duplicate follow prompt."
     },
     "4": {
      "set": {
-      "dek": "The record date, which decides who can take part, is 29 December. The company may buy back up to 8 crore shares.",
+      "dek": "Vedanta Aluminium shareholders on the 29 December record date could qualify.",
       "copy": [
        "A buyback is the company buying its own shares from investors.",
        "The price offered is ₹425 per share."
-      ]
+      ],
+      "heading": "Vedanta Aluminium approves ₹3,400 crore buyback"
      },
-     "why": "Desk wording explains the record date and buyback size without adding a figure."
-    },
-    "5": {
-     "set": {
-      "dek": "Under proposed Section 301 tariff measures, about 53% of India's exports to the US may face an extra 17% duty.",
-      "copy": [
-       "Higher duty could make Indian goods costlier in America."
-      ]
-     },
-     "why": "Names the proposed measures behind the duty so the reason is clear."
+     "why": "Dek now explains who qualifies using the record date, replacing the unexplained 'eligible'."
     },
     "6": {
      "set": {
       "copy": [
-       "That closing price is ₹81.25 below the ₹425 buyback price."
+       "Shareholders still received the buyback terms.",
+       "Shareholders should read the full terms before deciding."
       ]
      },
-     "why": "Replaces the repeated approval line and links the close to the buyback price."
+     "why": "Removes the repeated buyback approval and adds a point from the slide's facts."
     },
     "7": {
      "set": {
       "bullets": [
-       "Brent crude holds above $91",
-       "Chip shares across Asia",
+       "Brent crude, the global oil price benchmark, holds above $91 a barrel",
+       "Chip makers in Asia came under pressure",
        "Middle East tensions lift crude"
       ]
      },
-     "why": "Drops the repeated tariff item and gives the oil cause without new numbers."
+     "why": "Explains Brent crude and its unit, and makes the chip line a full sentence tied to the story."
     }
    },
    {
-    "input_tokens": 2414,
+    "input_tokens": 2257,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
-    "output_tokens": 491,
+    "output_tokens": 481,
     "service_tier": "standard",
     "output_tokens_details": {
      "thinking_tokens": 0,
@@ -519,5 +524,13 @@
     }
    }
   ]
+ },
+ "repair-round-again-f92d4ebbd3fe490687b5": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-23T12:08:57+00:00",
+  "req": "build-20261223-162832-premarket-2026-12-22",
+  "attempt": "51315377687.1"
  }
 }

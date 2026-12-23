@@ -659,9 +659,10 @@
    "audit": "FAIL",
    "slides": [
     {
-     "type": "image",
-     "src": "studio/previews/carousels/premarket-2026-12-23/01.jpg",
-     "full": "studio/carousels/premarket-2026-12-23/out/01.png"
+     "type": "video",
+     "src": "studio/previews/carousels/premarket-2026-12-23/01.mp4",
+     "poster": "studio/previews/carousels/premarket-2026-12-23/01.jpg",
+     "full": "studio/carousels/premarket-2026-12-23/out/01.mp4"
     },
     {
      "type": "image",
@@ -700,7 +701,7 @@
     }
    ],
    "caption": "Oil is getting costlier, US chip shares are falling, and Vedanta Aluminium has a buyback on the table.",
-   "rendered": "2026-12-23T10:44:00Z",
+   "rendered": "2026-12-23T12:22:57Z",
    "created": "2026-12-23T01:38:57Z",
    "coverOptions": {
     "poster": "premarket-2026-12-23-cover",
@@ -729,7 +730,7 @@
     ]
    },
    "cost": {
-    "session_pct": 1.0,
+    "session_pct": 0.0,
     "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
@@ -737,24 +738,24 @@
     ],
     "by_account": {
      "main": {
-      "session_pct": 1.0,
+      "session_pct": 0.0,
       "weekly_pct": 0.0,
-      "minutes": 1.4
+      "minutes": 0.6
      }
     },
     "tokens": {
      "input": 6,
-     "output": 10445,
-     "cache_read": 17259,
-     "cache_write": 17273,
-     "total": 44983
+     "output": 4999,
+     "cache_read": 16770,
+     "cache_write": 26675,
+     "total": 48450
     },
-    "minutes": 1.4,
+    "minutes": 0.6,
     "failovers": 0,
-    "finished": "2026-12-23T02:17:08+00:00",
-    "kind": "premarket",
+    "finished": "2026-12-23T12:21:34+00:00",
+    "kind": "revise",
     "total_pct": 3.0,
-    "runs": 2
+    "runs": 3
    }
   },
   {
@@ -807,7 +808,7 @@
     }
    ],
    "caption": "The chip selloff has reached Asia, and rising oil prices bring another set of worries closer to India.",
-   "rendered": "2026-12-22T20:57:37Z",
+   "rendered": "2026-12-23T12:10:16Z",
    "created": "2026-12-22T10:36:45Z",
    "coverOptions": {
     "poster": "premarket-2026-12-22-cover",
@@ -851,17 +852,17 @@
     },
     "tokens": {
      "input": 6,
-     "output": 5292,
-     "cache_read": 16787,
-     "cache_write": 26781,
-     "total": 48866
+     "output": 5557,
+     "cache_read": 16778,
+     "cache_write": 26889,
+     "total": 49230
     },
     "minutes": 0.6,
     "failovers": 0,
-    "finished": "2026-12-22T20:55:57+00:00",
+    "finished": "2026-12-23T12:08:50+00:00",
     "kind": "revise",
-    "total_pct": 27.0,
-    "runs": 10
+    "total_pct": 28.0,
+    "runs": 11
    }
   },
   {

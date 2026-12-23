@@ -117,6 +117,9 @@ def ask(d, step, provider, request, send, files=()):
             write_json(ledger(d), {**load(d), key: {**sent, "status": "failed", "error": f"HTTP {exc.code}"}})
         raise
     write_json(ledger(d), {**load(d), key: {**sent, "status": "answered", "reply": reply}})
+    if d.parent == ROOT / "studio/carousels":
+        import run_save
+        run_save.push(d.name)               # the machine may go before the run's last step saves it
     return reply, key, False
 
 
