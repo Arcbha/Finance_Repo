@@ -1,0 +1,11 @@
+{
+  "slug": "premarket-2026-12-18-v2",
+  "kind": "premarket",
+  "note": "",
+  "added": "2026-12-24T02:34:01+05:30",
+  "status": "pending",
+  "by": "chat",
+  "controller_test": true,
+  "controller_redo": "facts",
+  "why": "TEST BUILD 21, third try (Archit 2026-12-23, not for publishing): the same fresh pre-market post from 18 Dec's frozen shortlist, redone from facts on today's main: market rows join the slide fact table (PR 516), index closes keep their % change and the Nifty close stays, one main fact per slide (PR 515), Accenture facts pass (PR 517), reserve stories on (PR 519); the studio takes the cover pick; GIFT Nifty is 18 Dec's recorded reading."
+}
