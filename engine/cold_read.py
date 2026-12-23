@@ -85,7 +85,8 @@ planned words. You are the desk editor who knows the story. Your fresh reading a
 already saw against the pack:
 - every figure printed on a slide matches a CONFIRMED fact in the pack (value, unit, date, period); name its fact key, or
   "none" when no fact holds it;
-- dates and IST times are right; nothing stale (no festival, results day or event that has already gone by);
+- dates and IST times are right, read as of the edition day the pack names, whatever today is; nothing stale on that day (no festival,
+  results day or event that had already gone by);
 - each slide says one clear thing a first-time investor follows; every company by its full listed name; no hype, no advice
   (no buy/sell/target, nothing SEBI would read as a tip); the source outlet is never named;
 - the cover's claim is paid off; slide 3 carries the follow footer; the post ends on the closing slide then the solo follow slide.
@@ -93,12 +94,19 @@ At most 3 fixes, each naming the slide and the exact change. Wording you propose
 CONFIRMED facts, keeps the slide's `who` in its words, at most 16 words a sentence and 2 sentences in a dek, stays within the slide's
 word limit given in the pack, and prints no figure another inner slide already prints; a headline holds a name or a figure. The
 sentence that starts "GIFT Nifty" is written by code from market data and stands in every pre-market post: check its figures, do not ask
-to reword or delete it. Slide 3 shows the cover's character or object again, in a new pose, and carries the follow footer: both are the editor's rule, so do not
+to reword or delete it. A slide whose words you want changed gets the finished words
+in "set": only the fields that change, headline, dek or body (the body as the list of all its lines, as many as the pack shows), complete
+and ready to print. The engine prints them as they are, so write them for a newcomer: who, what, since when, compared with what, and
+every figure of the old line kept unless it is wrong, and what did happen rather than what did not. On slide 1 name the change only, never "set".
+Every line of your own reading's confusions and repeats that no fix covers gets the same finished words in "clearer", one entry a slide. An entry there is
+help for the reader, not a fault: it leaves the verdict PASS. The two follow lines are the house's: never a repeat.
+Slide 3 shows the cover's character or object again, in a new pose, and carries the follow footer: both are the editor's rule, so do not
 ask for another picture there because it does not show the slide's subject. Also describe, for the review record, in one full sentence each:
 "slide3" (what slide 3's picture shows, how it carries the words, whether every line reads in full) and "rule" (the house rule
 above you checked hardest and what on which slide met or broke it). Add one more key to the same JSON object:
 "desk": {{"figures": [{{"slide": 2, "figure": "25,728.55", "fact": "F01 or none", "ok": true}}],
-"fixes": [{{"slide": 4, "change": "…"}}], "slide3": "…", "rule": "…", "voice": "PASS or FAIL", "verdict": "PASS or FIX", "why": "one sentence"}}"""
+"fixes": [{{"slide": 4, "change": "…", "set": {{"dek": "…"}}}}], "clearer": [{{"slide": 5, "set": {{"body": ["…"]}}}}],
+"slide3": "…", "rule": "…", "voice": "PASS or FAIL", "verdict": "PASS or FIX", "why": "one sentence"}}"""
 
 
 MOTION = """
@@ -158,7 +166,8 @@ def desk_pack(slug):
     notes = (d / "notes.md").read_text() if (d / "notes.md").is_file() else ""
     idx, status = ec.fact_index(ec.numbered(notes)), ec.fact_status(ec.numbered(notes))
     spec = json.loads((d / "carousel.json").read_text())
-    lines = [f"# Desk pack — {slug}", "", "## Confirmed facts (only these may print a figure)"]
+    day = re.search(r"20\d\d-\d\d-\d\d", slug)
+    lines = [f"# Desk pack — {slug}", *([f"Edition day: {day[0]}. Judge every date as of that day."] if day else []), "", "## Confirmed facts (only these may print a figure)"]
     flat = {k: " ".join(str(v).split()) for k, v in idx.items()}
     lines += [f"- {k}: {flat[k][:260]}" for k in idx if status.get(k, "confirmed") == "confirmed"] or ["- none"]
     other = [f"- {k} ({status[k]}): {flat[k][:200]}" for k in idx if status.get(k, "confirmed") != "confirmed"]
@@ -167,11 +176,12 @@ def desk_pack(slug):
     lines += ["", "## Planned words, slide by slide"]
     for i, sl in enumerate(spec.get("slides") or [], 1):
         words = [str(sl.get(k)) for k in ("heading", "title", "dek", "sub", "body", "followLine", "follow3") if sl.get(k)]
-        block = sl.get("block") if isinstance(sl.get("block"), dict) else {}
-        words += [str(x) for x in (block.get("items") or block.get("rows") or [])][:6]
+        import repair_round
+        words += [f"body: {json.dumps(v, ensure_ascii=False)}" for k, v in repair_round.printed(sl).items() if k not in ("heading", "dek")]
+        words += [f"who: {sl['who']}"] if sl.get("who") else []
         cite = sl.get("cite") or sl.get("fact") or ""
         room = f"  [{slide_build.visible_words(sl)} of at most {slide_build.slide_word_limit(sl)} words]" if 1 < i < len(spec["slides"]) else ""
-        lines.append(f"{i}. " + " | ".join(w[:240] for w in words) + (f"  [cites {cite}]" if cite else "") + room)
+        lines.append(f"{i}. " + " | ".join(w[:600] for w in words) + (f"  [cites {cite}]" if cite else "") + room)
     f = d / "desk-pack.md"
     f.write_text("\n".join(lines) + "\n")
     return f
@@ -379,7 +389,9 @@ def defects(data, gates=()):
     rows = lambda part, k: [x for x in ((data.get(part) if part else data) or {}).get(k) or [] if isinstance(x, dict)]  # noqa: E731
     for c in rows(None, "confusions"):
         add(c.get("slide"), "reader", f"“{c.get('line', '')}”: {c.get('why', '')}")
-    for r in rows(None, "repeats"):
+    for r in told_twice(data):
+        if not isinstance(r, dict):
+            continue
         add(r.get("slides"), "repeat", f"{r.get('figure')} told on slides {r.get('slides')}: {r.get('why', '')}")
     for h in rows("freshness", "resting_hits"):
         add(h.get("slide"), "freshness", h.get("element"), h.get("instead"))

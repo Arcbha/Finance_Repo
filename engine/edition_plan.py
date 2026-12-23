@@ -30,6 +30,10 @@ These rules replace the roundup and pre-market rules above:
   Initials every reader knows ("NSE") may stand for the long name once a slide has printed it in full.
 - Every headline, slide 1's too, names a company or prints a figure: "How much stock could early investors unlock?" is refused,
   "Early owners of 142 companies can soon sell" passes. A dek adds to its headline and never says its words again.
+- A reader who sees only this post must never guess. The first time a company is printed, its slide says what it does and why it is
+  here. A rise or fall says from what and when in the same line ("up 552% on its IPO price"). "who" is a group with a name on that
+  slide ("early owners of National Stock Exchange of India shares"), never bare "stockholders" or "early investors". A total that adds two
+  companies comes after both were introduced. Each point is made on one slide only. An openLine is a whole plain sentence.
 - No headline that counts ("Three reasons", "Watch two dates"). No outline words as a headline or label ("The twist", "What to watch").
 Add to the JSON object:
  "deep": {{"lens": "<{lenses}>", "shape": "<shape>", "shapeWhy": "<why this story fits it, one line>",

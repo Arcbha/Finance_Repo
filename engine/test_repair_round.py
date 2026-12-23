@@ -1003,7 +1003,7 @@ def test_a_paragraph_past_three_lines_is_refused_before_the_render():
 
 
 def test_a_refused_dek_the_desk_asked_for_is_asked_once_more_and_never_called_repaired(post, monkeypatch):
-    desk(post, "Replace the dek with 'For Capri shareholders, the shares went at ₹220 apiece on Monday.'")
+    desk(post, "Replace the dek with the day and the price: ₹220 apiece on Monday.")
     half = {"2": {"set": {"dek": "For Capri shareholders, a sale took place.", "copy": ["Each old share is a smaller part now."]}}}
     tries(post, monkeypatch, half, half, half)
     r = rr.after_failure(SLUG, "review")
@@ -1011,7 +1011,7 @@ def test_a_refused_dek_the_desk_asked_for_is_asked_once_more_and_never_called_re
     assert words(post)[1]["copy"] == ["Each old share is a smaller part now."] and post.composed == [[2]]
     (post.d / ".repair-round.json").unlink()
     good = {"2": {"set": {"dek": "Capri shareholders: The shares went at ₹220 apiece."}}}
-    desk(post, "Replace the dek with 'For Capri shareholders, the shares went at ₹220 apiece on Monday.'")
+    desk(post, "Replace the dek with who sold and the price: ₹220 apiece.")
     monkeypatch.setenv("REQ", "build-9")
     more = {"2": {"set": {**half["2"]["set"], "copy": ["Every old share is a smaller part now."]}}}
     tries(post, monkeypatch, more, more, good)
@@ -1061,3 +1061,54 @@ def test_a_body_the_desk_asked_to_replace_and_nobody_did_is_not_repaired(post, m
     r = rr.after_failure(SLUG, "review")
     assert not r["retry"] and "the body still has the old words" in r["left"][0]["what"]
     assert words(post)[1]["dek"] == only["2"]["set"]["dek"]
+
+
+# ---- the review's own finished words, printed by code (E-192)
+
+def finished(post, kind="fixes", **words_):
+    entry = {"slide": 2, "change": "say it in these words", "set": words_}
+    d = {"verdict": "FIX" if kind == "fixes" else "PASS", "voice": "PASS", "fixes": [], "figures": [], kind: [entry]}
+    read(post, score=3, confusions=[{"slide": 2, "line": "Your slice", "why": "what slice?"}], desk=d)
+
+
+@pytest.mark.parametrize("kind", ["fixes", "clearer"])
+def test_the_reviews_finished_words_are_printed_without_a_model(post, kind):
+    finished(post, kind, body=["Each old share is a smaller part of the company now."])
+    got = rr.after_failure(SLUG, "review")
+    assert got["retry"] and not got["left"] and not post.asked and post.composed == [[2]]
+    assert words(post)[1]["copy"] == ["Each old share is a smaller part of the company now."]
+
+
+def test_finished_words_that_break_a_rule_go_to_the_writer(post):
+    finished(post, body=["Each old share is now worth ₹999."])
+    post.answer = {"2": {"set": {"copy": ["Each old share is a smaller part now."]}}}
+    got = rr.after_failure(SLUG, "review")
+    assert got["retry"] and len(post.asked) == 1 and words(post)[1]["copy"] == ["Each old share is a smaller part now."]
+
+
+def test_a_second_review_with_finished_words_gets_one_more_round_by_code(post):
+    finished(post, body=["Each old share is a smaller part of the company now."])
+    assert rr.after_failure(SLUG, "review")["retry"]
+    finished(post, body=["Each old share is a smaller part of the firm now."])
+    assert rr.second_due(post.d)
+    got = rr.after_failure(SLUG, "review")
+    assert got["retry"] and not post.asked and words(post)[1]["copy"] == ["Each old share is a smaller part of the firm now."]
+    finished(post, body=["Every old share is a smaller part of the firm now."])
+    assert not rr.second_due(post.d) and not rr.after_failure(SLUG, "review")["retry"]
+
+
+def test_no_second_round_without_finished_words_or_with_another_owner(post):
+    finished(post, body=["Each old share is a smaller part of the company now."])
+    rr.after_failure(SLUG, "review")
+    desk(post, "say what got smaller")
+    assert not rr.second_due(post.d)
+    finished(post, body=["Each old share is a smaller part of the firm now."])
+    rec = json.loads((post.d / "cold-read.json").read_text())
+    rec["motion"] = {"review": "fail: the page tears"}
+    (post.d / "cold-read.json").write_text(json.dumps(rec))
+    assert not rr.second_due(post.d)
+
+
+def test_the_follow_lines_are_no_repeat_in_the_list_of_findings():
+    import cold_read
+    assert not cold_read.defects({"repeats": [{"slides": [3, 8], "figure": "Follow The Rupee Magazine for unlock dates", "why": "twice"}]})

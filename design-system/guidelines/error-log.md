@@ -1925,3 +1925,16 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - **Rule:** a sentence that says what the term does (bars, prevents, lets, measures …) explains it, anywhere on the same slide. After the planner's
   last call an unexplained word on slides 2 to 7 is passed on: the words call is told and must explain it before any picture is bought.
 - **Check:** `engine/test_edition_case.py`; two paid plans are replayed in the case `midday-2026-12-21-v4`.
+
+## E-192 · 2026-12-24 · The first full midday post stopped at its second review on lines the repair had written
+
+- **Symptom:** the fifth paid midday test (midday-2026-12-21-v2) reached the review for the first time, 14 stages in 16 minutes, about $0.24.
+  The first review gave finished sentences for slides 3 and 5. The repair printed others: "On 21 Dec 2026, stockholders can first sell.", "Actual
+  sales could be far smaller, as the slide notes." The second review stopped on those, and on two lines it again wrote out in full.
+- **Cause:** the reviewer's words went to the writer model as a request. A review after the repair had no way to act on its own finished words.
+  The desk's pack did not show the paragraph on a slide. The capitals check wrote "the cp Plus maker" over a finished headline.
+- **Rule:** the review returns finished words as fields ("set"; "clearer" for the reader's own confusions). Code prints them through the same checks
+  as any answer; only a slide whose words are refused goes to the writer. When the second review writes out all that is still wrong, code
+  prints that once more and one last look follows. The two follow lines are never listed as a repeat. A name the facts print in
+  capitals keeps them. The deep-dive plan is told to introduce a company, give a move its starting point and make a point once.
+- **Check:** `engine/test_repair_round.py` (last six), `engine/test_preflight.py`.
