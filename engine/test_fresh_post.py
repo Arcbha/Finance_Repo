@@ -158,6 +158,10 @@ def test_the_renders_copy_gates_are_read_when_the_words_are_written():
     s["copy"] = ["A US proposal could add a duty of 17% on goods.", "Lawmakers have yet to write the bill."]
     good = " ".join(slide_build.problems(3, s, None, None, {}, ["a"]))
     assert "did not happen" not in good and "% of what" not in good
+    # a move says what moved (test 21, sixth try, E-196): the desk's own sentence was refused
+    for line in ("Consulting revenue rose 5% in the quarter ended 30 November.", "Spot gold climbed 1.3% from Wednesday's close."):
+        assert "% of what" not in " ".join(slide_build.problems(3, dict(s, copy=[line]), None, None, {}, ["a"]))
+    assert "% of what" in " ".join(slide_build.problems(3, dict(s, copy=["Revenue was 5% in the quarter."]), None, None, {}, ["a"]))
 
 
 def test_the_date_label_is_read_above_a_huge_headline(tmp_path, monkeypatch):

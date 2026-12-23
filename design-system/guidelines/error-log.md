@@ -1944,3 +1944,8 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - Symptom: test 21's fifth try (premarket-2026-12-18-v2) reached the review for the first time. The cover clip (light sweeping a chip wafer over Mumbai) was refused twice: "61% of frames show visible motion, want ≥ 80% — the action dies out". Two takes, $0.089; the post went on with its still cover.
 - Cause: the retry (`repair_round.new_take`) added only the "too small" sentence, so the second take moved wider but still stopped.
 - Rule: a refusal that says the action dies out adds STEADY to the retry's action: motion in every frame, no pause or settling, the end flowing into the start. Test in engine/test_repair_round.py.
+
+## E-196 · 2026-12-24 · "Revenue rose 5%" was refused as "% of what?", and the rule taught "1.3% of its value"
+- Symptom: test 21's sixth try (premarket-2026-12-18-v2): the desk's own replacement for slide 3, "Consulting revenue rose 5% in the quarter ended 30 November, …", was refused by the copy rule "% of what?". The same rule had pushed the writer to "Gold climbed 1.3% of its value from the earlier trading level", which the reader called muddled twice.
+- Cause: `carousel.english_problems` wanted the word "of" in every sentence with a %, so a move (rose 5%) counted as a share with no base.
+- Rule: a % right after a move word (rose, fell, gained, climbed, up, down …) says what moved and passes (`carousel.MOVED`). A bare "% " with no move and no "of" is still refused. Tests in engine/test_fresh_post.py.

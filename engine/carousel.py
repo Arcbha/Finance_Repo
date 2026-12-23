@@ -1377,6 +1377,15 @@ def negative_lines(s):
     return [t for h in heads if h and NEG.search(t := str(h).replace("*", ""))]
 
 
+# a % that is a move says what moved and is no "% of what?" (test 21, sixth try, 2026-12-24: the desk's own sentence "Consulting
+# revenue rose 5% in the quarter ended 30 November" was refused, and the rule had taught the writer "Gold climbed 1.3% of its value",
+# which the reader called muddled; E-196)
+MOVED = re.compile(r"\b(?:rose|rises?|risen|fell|falls?|fallen|gained|gains?|lost|loses?|jumped|jumps?|climbed|climbs?|dropped|drops?|"
+                   r"slipped|slips?|grew|grows?|grown|declined|declines?|surged|surges?|slid|slides?|plunged|plunges?|soared|soars?|"
+                   r"tumbled|tumbles?|eased|eases?|advanced|advances?|increased|increases?|decreased|decreases?|up|down)\s+"
+                   r"(?:by\s+|about\s+|nearly\s+|almost\s+|over\s+)?[+−-]?\d[\d.,]*\s?%", re.I)
+
+
 def english_problems(s, texts):
     if (s.get("slot") not in ("explainer", "proof", "signature-return", "data", "signature-follow") and not str(s.get("component", "")).startswith("BODY")) or s["type"] == "meme":
         return []
@@ -1387,7 +1396,8 @@ def english_problems(s, texts):
         name_list = re.fullmatch(r"[A-Z][\w'’-]*(?: [A-Z][\w'’-]*)*(?:, (?:and )?[A-Z][\w'’-]*(?: [A-Z][\w'’-]*)*)+", t)   # a table label listing names (E-050)
         if n >= 5 and not name_list and not re.search(r"[.!?…]['’”)]?$", t):
             bad.append(f"not a full sentence: '{t[:40]}'")
-        if "%" in t and n >= 3 and not re.fullmatch(r"[₹$]?[\d.,]+%?(?: to [₹$]?[\d.,]+%?)?", t) and not re.search(r"\bof\b|\bper\b|\bshare\b|\bmargin\b", t, re.I):   # a bare figure ("99% to 90%") is a hero, not a sentence
+        if "%" in t and n >= 3 and not re.fullmatch(r"[₹$]?[\d.,]+%?(?: to [₹$]?[\d.,]+%?)?", t) and not re.search(r"\bof\b|\bper\b|\bshare\b|\bmargin\b", t, re.I) \
+                and not MOVED.search(t):   # a bare figure ("99% to 90%") is a hero, not a sentence
             bad.append(f"% of what? '{t[:40]}'")
         for pat, why in VAGUE.items():
             if re.search(pat, t, re.I):
