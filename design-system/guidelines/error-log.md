@@ -1501,7 +1501,7 @@ that starts another story drops the old story's label with its picture.
 before and at 06:45, and a pre-market post left on the old path is an alert.
 **Check.** `engine/test_route_report.py` (also fails when a controller post misses one of the lists).
 
-## E-141 · 2026-12-23 · The line under the headline hid the cover's subject, and the animation was bought and refused
+## E-143 · 2026-12-23 · The line under the headline hid the cover's subject, and the animation was bought and refused
 **Symptom.** premarket-2026-12-23, first real run past the cover choice: "the words sit over the moving part", one clip lost.
 **Cause.** The picture came back with its balloon higher than briefed. Code laid a white box behind the line, on top of the balloon.
 **Rule.** `cover_build.make_room`: words that run onto the subject first move up, then the picture moves down (at most 8 %), with 40 px

@@ -53,7 +53,7 @@ class CoverBuild(unittest.TestCase):
         return o, im
 
     def test_words_on_the_subject_move_off_it_before_any_plate(self):
-        """the dek's white box hid the balloon's top, and the animation was bought and then refused (E-141)"""
+        """the dek's white box hid the balloon's top, and the animation was bought and then refused (E-143)"""
         o, im = self.balloon(554)
         notes = cover_build.settle(o, im, COLOR)
         self.assertIn("moved up", notes[0])
