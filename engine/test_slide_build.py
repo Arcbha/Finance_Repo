@@ -266,10 +266,17 @@ LONG = ("GETCO (Gujarat Energy Transmission Corporation) awarded the letter of i
 def test_a_paragraph_over_three_lines_is_cut_by_code():
     """premarket-2026-12-18-v2 slide 6: 41 words, inside the word limit, on four lines (E-188)"""
     s = {"type": "clip", "block": "para", "heading": "Voltamp wins an order", "dek": "", "copy": [LONG]}
-    assert slide_build.long_paragraph(s) == len(LONG) and not slide_build.long_paragraph({**s, "type": "end"})
+    assert slide_build.long_paragraph(s) == 4 and not slide_build.long_paragraph({**s, "type": "end"})
     spec = {"slides": [s]}
     assert slide_build.shorten(spec, 1, lambda: slide_build.long_paragraph(s))
-    assert "(Gujarat Energy Transmission Corporation)" in s["copy"][0] and "formal offer" not in s["copy"][0] and "16 months" in s["copy"][0]
+    assert "formal offer" in s["copy"][0] and "Gujarat" not in s["copy"][0] and "16 months" in s["copy"][0]
+
+
+def test_lines_are_measured_not_letters():
+    import compose
+    kept = LONG.replace(" (a formal offer to supply)", "")
+    assert len(kept) < 180 and compose.para_lines(kept) == 4        # as the browser drew it
+    assert compose.para_lines("a short line") == 1
 
 
 def test_the_gift_nifty_line_is_never_the_one_to_go():

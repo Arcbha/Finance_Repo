@@ -542,6 +542,8 @@ def with_sign(s):
 
 def code_fixes(spec, found):
     """what code can settle in the words themselves → {slide: note}"""
+    import compose
+    import grammar
     import slide_build
     out, slug = {}, spec.get("slug")
     ours = sorted({f["slide"] for f in found if f["owner"] == "copy" and f["slide"] not in (None, 1)})
@@ -558,7 +560,7 @@ def code_fixes(spec, found):
         if on_code_line(s, f):
             line, new = code_line(s), gift_nifty.whose_close(code_line(s))
             copy = [new if x == line else x for x in s["copy"]]
-            if new != line and len(" ".join(copy)) <= gift_nifty.FULL:
+            if new != line and compose.para_lines(" ".join(copy)) <= grammar.PARA_LINES:
                 s["copy"] = copy
                 out[f["slide"]] = "the GIFT Nifty sentence says whose previous close it prints"
         if "numbers outside fact" in f["what"]:
@@ -654,8 +656,10 @@ def writing(spec, n):
     lines = [x for v in printed(spec["slides"][n - 1]).values() for x in (v if isinstance(v, list) else [v]) if isinstance(x, str)]
     # a figure told twice on one slide: read by the render's audit, or by the paid reader after it (slide 3, run 14 of premarket-2026-12-23)
     out.update({f"copy {x}": x for x in editorial.copy_issues([x for x in lines if not x.startswith("GIFT Nifty")])})
-    if spec["slides"][n - 1].get("block") == "para" and len(" ".join(spec["slides"][n - 1].get("copy") or [])) > gift_nifty.FULL:
-        out["paragraph"] = f"the paragraph is over {gift_nifty.FULL} characters, more than its three lines hold"
+    import slide_build
+    over = slide_build.long_paragraph(spec["slides"][n - 1])
+    if over:
+        out["paragraph"] = f"the paragraph runs to {over} lines, more than its three lines hold"
     return {**out, **{f"voice {p}": f"“{p}” stands in a newspaper page we keep: say it in other words" for _, p in voice.copied(" \n ".join(lines))}}
 
 

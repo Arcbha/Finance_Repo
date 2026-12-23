@@ -226,7 +226,7 @@ def problems(n, s, prev, nxt, pack, allowed):
     if total > limit:
         out.append(f"{total} words on the slide (≤ {limit})")
     if long_paragraph(s):
-        out.append(f"the paragraph is {long_paragraph(s)} characters and its three lines hold {ROOM}: say it in fewer words")
+        out.append(f"the paragraph runs to {long_paragraph(s)} lines, more than its three lines hold: say it in at most 160 characters")
     import carousel                          # two copy gates of the render, read here before a picture is bought (E-132)
     out += [f"'{x[:60]}' says what did not happen: say what did" for x in carousel.negative_lines(s)]
     labels = {str(x) for x in s.get("labels") or []}
@@ -469,18 +469,18 @@ def real_picture(s, had):
 LIMITS = re.compile(r"(?i)\b(?:not|never|no|may|might|could|but|however|although|unless|only|estimates?|expects?|about|so far)\b|n't")
 
 
-ROOM = 180                                   # gift_nifty.PARA; FULL is where three lines are surely over
 TOO_LONG = re.compile(r"words on the slide|three lines hold")
 
 
 def long_paragraph(s):
-    """the characters of a paragraph that prints on a fourth line (the render's gate "Paragraphs"), else 0: compose.py joins its lines"""
-    import gift_nifty
+    """the lines of a paragraph that needs more than the render's gate "Paragraphs" allows, else 0 (compose.py joins its entries)"""
+    import compose
+    import grammar
     body = s.get("copy")
     if s.get("type") in ("cover", "end") or s.get("block") != "para" or not isinstance(body, list) or not all(isinstance(x, str) for x in body):
         return 0
-    size = len(" ".join(x for x in body if x not in (s.get("heading"), s.get("dek"))))
-    return size if size > gift_nifty.FULL else 0
+    n = compose.para_lines(" ".join(x for x in body if x not in (s.get("heading"), s.get("dek"))))
+    return n if n > grammar.PARA_LINES else 0
 
 
 def shorten(spec, n, check):
