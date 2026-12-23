@@ -454,11 +454,27 @@ def reader_only(slug, st, d, r):
     return StepResult(st.name, "done", ["needs-repair (fresh reader only): " + x for x in lines])
 
 
+def unrepaired(slug, st, d, r):
+    """a stage this request saw fail in a run that died before, in or just after its repair round → failed, so the round runs now, or
+    after the round the reader rule. It stopped the post for good: "blocked" on a verdict nobody had acted on (E-144)"""
+    import repair_round as rr
+    state = state_of(d, st.name)
+    if rr.waiting(d, st.name, state):
+        return StepResult(st.name, "failed", r.problems)
+    row = rr.current(d).get("stages", {}).get(st.name) or {}
+    if st.name == "review" and row.get("status") == "done" and state.get("status") == "failed" and state.get("req") == paid_calls.request_id():
+        return reader_only(slug, st, d, r)
+    return r
+
+
 def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=None):
     """the stages in order; stops at the first stage that does not finish (blocked, failed or parked). Paid art only after the
     layout stage passed in this run or an earlier one. repair: the round after a failed render, loop or review (repair_round;
     a fake runner brings its own or none)."""
     repair = repair or (repair_round if runner is None else None)
+    if repair is repair_round:
+        import repair_round as rr
+        rr.resume(d or ROOT / "studio/carousels" / slug)
     out = []
     layout_ok, upstream_ran = False, False
     d = Path(d or ROOT / "studio/carousels" / slug)
@@ -482,6 +498,10 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=Non
         r = run_stage(slug, st, runner, d, reuse=(not upstream_ran or st.name in keep) and not always and st.name not in redo,
                       fresh=st.name in redo, on_dispatch=lambda: outdate(d, later, st.name))
         out.append(r)
+        if r.status == "blocked" and repair is repair_round and st.name in ("render", "loop", "review") and not upstream_ran:
+            r = unrepaired(slug, st, d, r)
+            if r.status == "done":
+                out.append(r)
         if r.status == "failed" and repair and st.name in ("render", "loop", "review"):
             row, again = repair(slug, st, d)
             out += [row] if row else []
@@ -491,6 +511,8 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=Non
             if r.status == "failed" and st.name == "review" and row is not None:
                 r = reader_only(slug, st, d, r)
                 out += [r] if r.status == "done" else []
+        if repair is repair_round and r.status == "done":
+            rr.settled(d, st.name)
         upstream_ran = upstream_ran or (r.status == "done" and not always)
         if st.name == "layout":
             layout_ok = r.status in ("done", "skipped")

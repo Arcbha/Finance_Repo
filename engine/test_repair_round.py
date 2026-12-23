@@ -572,6 +572,8 @@ def controller(tmp_path, monkeypatch, repairs, fail_at, times=1):
 
     def after(slug, stage, dd):
         calls.append(stage)
+        if repairs:
+            rr.save(dd, stage, {"status": "done", "left": repairs["left"]})       # as the real one does
         return repairs
     monkeypatch.setattr(rr, "after_failure", after)
     return d, log, runner, calls
@@ -728,3 +730,48 @@ def test_the_repair_calls_are_in_the_step_ledger_and_a_replayed_reply_is_not(pos
     monkeypatch.setattr(rr.paid_calls, "ask", lambda *a: ([{}, {}], "k", True))
     rr.copy_fixes(post.d, spec, found)
     assert len((post.d / "steps.jsonl").read_text().splitlines()) == 2
+
+
+# ---- a run that dies inside its round (E-144)
+
+class Died(BaseException):
+    pass
+
+
+def test_a_round_that_died_starts_again_from_its_own_files_and_pays_once(post, monkeypatch):
+    fail(post)
+    read(post, confusions=[{"slide": 2, "line": "Your slice of the company gets smaller.", "why": "which slice?"}])
+    before = (post.d / "carousel.json").read_text()
+    post.answer = {"2": {"set": {"copy": ["Each old share is a smaller part now."]}}}
+
+    def die(slug):
+        (post.d / "out/01.png").write_bytes(b"half drawn")                   # the review's verdict no longer matches the slides
+        raise Died
+    draw = rr.render
+    monkeypatch.setattr(rr, "render", die)
+    with pytest.raises(Died):
+        rr.after_failure(SLUG, "review")
+    assert (post.d / "carousel.json").read_text() != before and len(post.asked) == 1
+    assert not rr.resume(post.d)                                            # the same run is still there: nothing moves
+    monkeypatch.setattr(rr, "render", draw)
+    monkeypatch.setenv("GITHUB_RUN_ID", "2")
+    assert rr.resume(post.d) and (post.d / "carousel.json").read_text() == before
+    assert rr.waiting(post.d, "review", {"status": "failed", "req": "build-1"})
+    assert rr.after_failure(SLUG, "review")["retry"] and len(post.asked) == 1            # the answer it had, no second call
+    assert words(post)[1]["copy"] == ["Each old share is a smaller part now."] and not rr.start_dir(post.d).exists()
+    assert not rr.after_failure(SLUG, "review")["retry"]                    # still one round a request
+
+
+def test_a_new_build_request_draws_a_half_repaired_post_again(post, monkeypatch):
+    fail(post)
+    read(post, confusions=[{"slide": 2, "line": "Your slice of the company gets smaller.", "why": "which slice?"}])
+    before = (post.d / "carousel.json").read_text()
+    post.answer = {"2": {"set": {"copy": ["Each old share is a smaller part now."]}}}
+    monkeypatch.setattr(rr, "render", lambda slug: (_ for _ in ()).throw(Died()))
+    with pytest.raises(Died):
+        rr.after_failure(SLUG, "review")
+    (post.d / ".produce-render.json").write_text('{"status": "done"}')
+    monkeypatch.setenv("GITHUB_RUN_ID", "2")
+    monkeypatch.setenv("REQ", "build-2")
+    assert rr.resume(post.d) and (post.d / "carousel.json").read_text() == before
+    assert not (post.d / ".produce-render.json").exists() and not rr.start_dir(post.d).exists()
