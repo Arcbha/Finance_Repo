@@ -442,7 +442,7 @@ def test_same_story_and_dek_echo():
     notes = NOTES + "| A one | 1 | 1 | `a1` | S04 |\n| A two | 2 | 2 | `a2` | S04 |\n| B | 3 | 3 | `b1` | S05 |\n| C | 4 | 4 | `c1` | S06 |\n"
     p = plan(6)
     p["slides"][1]["cite"], p["slides"][2]["cite"], p["slides"][3]["cite"] = "a1", "a2", "b1"
-    why = " | ".join(ec.validate(p, 6, notes, slug="premarket-2026-12-23"))
+    why = " | ".join(ec.validate(p, 6, notes, slug="premarket-2026-12-30"))
     assert "tell the same story (source S04)" in why
     p["slides"][3]["heading"], p["slides"][3]["dek"] = "Global gold trades near recent lows", \
         "Gold investors face a question as global gold trades near recent lows."

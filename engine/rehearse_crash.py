@@ -279,7 +279,11 @@ def predates(sb, slug):
     """a story saved before the early word checks may break them: its replies are fixed, so the check is off for it here and says so"""
     import early_checks
     m = sb / "studio/model-routing.json"
-    said = early_checks.words(json.loads((sb / "studio/carousels" / slug / "carousel.json").read_text())["slides"])
+    import allocation
+    post = sb / "studio/carousels" / slug
+    spec, notes = json.loads((post / "carousel.json").read_text())["slides"], (post / "notes.md").read_text()
+    said = early_checks.words(spec) or {0: allocation.check({"slides": [{**s, "n": n} for n, s in enumerate(spec, 1)]}, notes)}
+    said = {n: p for n, p in said.items() if p} or ({0: ["more slides than stories"]} if allocation.slides(notes)[0] != len(spec) else {})
     route = json.loads(m.read_text())
     named = route["primary"]["economics"]["budget"]["phase_slugs"].get(early_checks.PHASE) or []
     more = route["primary"]["economics"]["budget"]["phase_slugs"].get("12_reserve_stories") or []

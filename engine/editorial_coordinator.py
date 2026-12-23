@@ -218,7 +218,7 @@ def prompt_for(slug, problems=None, previous=None):
     if early_checks.on(slug):
         text = text.replace("company takes more than two story slides; the closing may look back at any of them.",
                             "company takes more than two story slides; the closing looks ahead and tells no earlier slide's story again.")
-        text += early_checks.stories_text(notes)
+        text += early_checks.plan_text(notes)
     voice = ROOT / "studio/VOICE.md"
     if voice.is_file():
         text += "\nHouse voice (learn the moves, never copy words):\n" + voice.read_text()[:3000]
@@ -642,7 +642,7 @@ def validate(plan, n, notes, slug="", skeleton=None):
         for x in slides[1:n - 2]:
             if x.get("cite") and src(x["cite"]):
                 by.setdefault(src(x["cite"]), []).append(x["n"])
-        if len(stories) >= len(slides[1:n - 2]):
+        if len(stories) >= len(slides[1:n - 2]) and not early_checks.on(slug):      # allocation.check knows a market wrap holds two
             for so, ks in by.items():
                 if len(ks) > 1:
                     out.append(f"roundup: slides {', '.join(map(str, ks))} tell the same story (source {', '.join(so)}) — one "
@@ -703,7 +703,8 @@ def validate(plan, n, notes, slug="", skeleton=None):
     if clear_copy.on(slug):
         out += clear_copy.plan_problems(plan, slug)
     if early_checks.on(slug):
-        out += early_checks.closing_story(plan, notes, slug)
+        import allocation
+        out += allocation.check(plan, notes, slug) if early_checks.roundup(slug) else []
     f = plan.get("follow") or {}
     if not (f.get("slide3") and f.get("last")):
         out.append("follow: both lines (slide3, last) are required")
@@ -777,7 +778,7 @@ def merge(slug, plan, d):
         # a slide that tells another story drops the last one's picture (2026-12-23: test 11 of premarket-2026-12-22 kept "a
         # gold-loan counter" under "Capri Global raises money"); the same story reworded keeps the picture already paid for
         fact = fact_with_values(fact_line(d, p["cite"])) if p.get("cite") and fact_line(d, p["cite"]) else ""
-        if s.get("heading") and p["n"] > 1 and s["heading"] != p.get("heading") and not (fact and s.get("fact") == fact):
+        if s.get("heading") and p["n"] > 1 and s["heading"] != p.get("heading") and not (fact and str(s.get("fact") or "").startswith(fact)):
             for k in ("art", "artRefs", "seedreamAssets", "kicker"):       # the label too: "Acko IPO" stood over a tariff story
                 s.pop(k, None)
         for k in ("rows", "items", "bullets", "copy"):
@@ -797,6 +798,9 @@ def merge(slug, plan, d):
             s["heading"] = p.get("heading", s.get("heading", ""))
         if p.get("cite"):
             s["fact"] = fact_with_values(fact_line(d, p["cite"])) if fact_line(d, p["cite"]) else s.get("fact", "")
+    if early_checks.roundup(slug):
+        import allocation
+        allocation.record(slides, (d / "notes.md").read_text())
     # fields an earlier run left behind are not the plan's (2026-12-22 test 4: a worker's `cta` + follow `line` on the closing
     # slide failed "Carousel framework"); the last slide is the solo follow slide ("Closes on the follow slide")
     for s in slides[1:-1]:
@@ -916,8 +920,11 @@ def plan_post(slug, *, write=True, context="production", replies=None):
     d = ROOT / "studio/carousels" / slug
     log_rows, problems, previous, plan, responses, keys = [], None, None, None, [], []
     spec = json.loads((d / "carousel.json").read_text()) if (d / "carousel.json").is_file() else {}
-    n = slide_count(slug, spec)
     notes = (d / "notes.md").read_text() if (d / "notes.md").is_file() else ""
+    if early_checks.roundup(slug) and write:
+        import allocation
+        allocation.settle(slug, notes)
+    n = slide_count(slug, spec)
     providers = [p for p in cfg["order"] if p in call_limits.LIMITS["plan"].providers] or ["sol"]
     guard = call_limits.Guard(slug, "plan", cfg["max_calls"])   # PR 4: the cap lives in code; config may only lower it
     if replies is not None:                        # a replay asks nobody: every recorded reply is read, also from the 3-call days
