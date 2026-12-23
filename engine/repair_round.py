@@ -27,6 +27,8 @@ render worse, is rolled back. What is left is printed and saved, and the post wa
   studio/carousels/<slug>/.repair-round.json    the round of this build request: per stage what was fixed and what is left
   python3 engine/repair_round.py <slug>         prints it · produce.py run calls after_failure()
 """
+import contextlib
+import io
 import json
 import os
 import re
@@ -656,6 +658,10 @@ def request(spec, per_slide, pack, cover=None, again=None):
     for n, found in sorted(per_slide.items()):
         s = spec["slides"][n - 1]
         what = [f["what"] for f in found]
+        if n > 1:
+            what = desk_settled(what, s, found, pack)
+        else:
+            what = [w + LABEL if w.startswith("desk: ") and re.search(r"\blabel\b|\bdate line\b", w, re.I) else w for w in what]
         if n == 1:
             now = cover_lines(cover["option"])
             rows.append({"n": 1, "findings": what, "may_change": list(now), "slide": now, "facts": fact_rows(s, pack),
@@ -751,7 +757,7 @@ def copy_fixes(d, spec, per_slide, cover=None):
             else:
                 fixed[n] = note
         done.update(fixed)
-        paid_calls.settle(d, [key], bool(fixed))
+        paid_calls.settle(d, [key], True)       # kept although refused: the same request again gets the same answer, never a second bill (R13)
         slide_build.log_row(Path(d).name, name, 0 if reused else 1,
                             {} if reused else {"input": int(usage.get("input_tokens") or 0), "output": int(usage.get("output_tokens") or 0)},
                             "left" if again else "ok",
@@ -793,6 +799,41 @@ def own_words(change, figures):
         hit = sorted(figures & repair.numbers(m.group(0)))
         return f"[your own words, without {', '.join(hit)}]" if hit else m.group(0)
     return re.sub(r"(?<!\w)(['\"“‘]).+?['\"”’](?!\w)", gap, change)
+
+
+LABEL = " [the date label is printed by code: leave it, change only `claim` and `dek`]"
+# the new wording in a desk change ("… to '…'", "… with '…'"); "shareholders' eligibility" does not end the quote
+NEW_LINE = re.compile(r"(?:\b(?:to|with|be|read|reads)|:)\s*:?\s*(['\"“‘])(?P<line>.+?)(?:(?<!s)['’]|['’](?!\s(?!(?:to|with|and|or|so|in|on|by)\b)[a-z])"
+                      r"|[\"”])(?!\w)")
+FIELD = re.compile(r"\b(?:(headline|heading|title)|(dek|sub-?line|subheading)|(body|bullets?|line|rows?|first|second|third))\b", re.I)
+
+
+def desk_settled(what, s, found, pack):
+    """the desk's proposed wording meets the slide's own rules before the request is paid for, and the rules win: a figure no fact on the
+    slide holds leaves the quote, and a line that puts the slide over its words says so with the count. Run 9 of premarket-2026-12-23
+    copied the desk's dek for slide 5 twice, 53 words on a slide of 50, and was refused twice (ChatGPT audit R04, E-174)"""
+    import slide_build
+    known = repair.numbers([*fact_rows(s, pack), *named_facts(s, found, pack).values(), *printed(s).values()])
+    limit, out = slide_build.slide_word_limit(s), []
+    for w in what:
+        if not w.startswith("desk: "):
+            out.append(w)
+            continue
+        loose, notes = set(), []
+        for m in NEW_LINE.finditer(w):
+            loose |= repair.numbers(m["line"]) - known
+            named = FIELD.findall(w[:m.start()])
+            key = ("heading" if named[-1][0] else "dek" if named[-1][1] else None) if named else None
+            if not key or not s.get(key):                                       # a line of the body: which one it replaces is the writer's call
+                continue
+            over = slide_build.visible_words({**s, key: m["line"]}) - limit
+            if over > 0:
+                notes.append(f"this {key} makes {limit + over} words, the slide holds {limit}: say it shorter or shorten the other fields")
+        if loose:
+            w = own_words(w, loose)
+            notes.append(f"no fact on this slide has {', '.join(sorted(loose))}: say it without")
+        out.append(w + (f" [{'; '.join(notes)}]" if notes else ""))
+    return out
 
 
 def one_answer(spec, n, found, patch, pack, cover):
@@ -885,6 +926,37 @@ def retire_review(d):
     L = sameness.ledger()
     if L["posts"].pop(d.name, None) is not None:
         sameness.save(L)
+    return True
+
+
+WORDS = {"heading", "dek", "copy", "bullets", "rows", "items", "hero", "fact", "lockedCopy"}
+
+
+def looks_the_same(old, new):
+    """only words differ between two versions of the slides: same pictures, layouts, colours and clip"""
+    a, b = ([{k: v for k, v in s.items() if k not in WORDS} for s in x.get("slides") or []] for x in (old, new))
+    return a == b
+
+
+def give_back_review(slug, d):
+    """the freshness PASS this round retired, put back: it judged pictures and layouts, and only words changed since. Without it both
+    posts of 22 and 23 December ended with "no sameness.md" although nothing visual had been touched (ChatGPT audit R11, E-174)"""
+    import produce_end
+    import sameness
+    d = Path(d)
+    prev, now = d / "sameness.prev.md", d / "sameness.md"
+    text = prev.read_text() if prev.is_file() else ""
+    seen = re.findall(r"^- (.+)$", text.partition("Elements:")[2].partition("Resting hits:")[0], re.M)
+    if now.exists() or not seen or not re.search(r"^Verdict: PASS\s*$", text, re.M):
+        return False
+    prev.replace(now)
+    with contextlib.redirect_stdout(io.StringIO()):
+        sameness.record(d.name, "; ".join(seen))
+    produce_end.render(slug, "--audit")
+    if any("Sameness review" in r for r in produce_end.failing(slug)):       # the engine's own measure disagrees now: a new look is due
+        retire_review(d)
+        produce_end.render(slug, "--audit")
+        return False
     return True
 
 
@@ -1023,9 +1095,10 @@ def after_failure(slug, stage, d=None):
             left += [{**f, "what": f"{f['what']} [cover put back: {why}]"} for f in (per_slide[1] if recover else []) + clip]
         elif clip:
             fixed.append("slide 1: a new take of the loop")
+    retired = False
     if fixed:
         if stage == "review":
-            retire_review(d)
+            retired = retire_review(d)
         now = render(slug)
         name = [r.lstrip("✗ ").strip() for r in open_rows]
         if any(f["owner"] == "animation" for f in found):
@@ -1059,6 +1132,8 @@ def after_failure(slug, stage, d=None):
     if any(x.startswith("slide 1: cover ") for x in fixed):
         keep_stages(d, cover["path"])
     out = {"retry": bool(fixed) and not blocking(left), "fixed": fixed, "left": left, "asked": asked}
+    if retired and not out["retry"] and not (recover or clip or renewed) and looks_the_same(json.loads(before), json.loads(cj.read_text())):
+        give_back_review(slug, d)               # no second review follows to sign it off again
     save(d, stage, {"status": "done", **{k: out[k] for k in ("fixed", "left", "asked", "retry")}, "seen": seen, "pictures": renewed,
                     **({"clips_refused": clips_refused} if clips_refused else {})})
     shutil.rmtree(start_dir(d), ignore_errors=True)

@@ -1781,7 +1781,18 @@ national stock", and the whole round was taken back.
 fault, only those lose their repair; when it names none, or the cover, a clip or a picture changed too, all of it goes back as before.
 **Check.** `engine/test_repair_round.py` (last two).
 
-## E-174 · 2026-12-23 · A slide citing the GIFT Nifty row was refused as "not in the fact table"
+## E-174 · 2026-12-23 · A words-only repair cost the post its freshness sign-off, and desk wording broke our own limits
+**Symptom.** ChatGPT's audit of the 22 and 23 December posts. 23 December ended "FAIL — 1 gate(s)" for a missing `sameness.md` although its freshness
+review had passed and only words changed after it. The desk's dek for slide 5 was copied twice, 53 words on a slide of 50, and refused twice.
+**Cause.** The repair retired the review; no second review follows when a desk finding stays open. Proposed wording was not held against the
+slide's facts and word limit before the request was paid for. The same cover video, encoded on another machine, counted as a changed slide.
+**Rule.** Desk wording meets the slide's facts and limit first (`repair_round.desk_settled`). A freshness PASS comes back only when nothing but words
+changed (`give_back_review`), else it stays pending and blocks. The audit's first line tells refused from pending; RM Inbox shows needs-repair with
+both listed. A refused rewrite is kept, so the same request is never paid twice. A needs-repair post is not a finished one (`post_cost.outcome`).
+An unchanged cover video keeps its file (`build/clips.json`).
+**Check.** `engine/test_audit_signoffs.py` (cases R04, R10 to R16).
+
+## E-178 · 2026-12-23 · A slide citing the GIFT Nifty row was refused as "not in the fact table"
 **Symptom.** Test 21, second try (premarket-2026-12-18-v2), stopped at the slide words: "slide 3: cite ['F90'] is not in the fact
 table", after 5 DeepSeek calls that could not pass.
 **Cause.** gift_nifty.py writes F90 into notes.md after the fact pack wrote facts.json. The plan reads notes.md and gave GIFT Nifty

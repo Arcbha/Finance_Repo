@@ -1,0 +1,23 @@
+{
+  "step": "dry",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 0.0,
+      "rc": 0
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/carousel.json": "e0b56e1f9e1c194cfaff5ba248e1b5d5fce03cb0c76a08e8fdd4ca263cbfc891",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-23-cover/cover-spec.json": "297c3ca9732781f5317bb03bad2b36d95fe6b65c0bf17aa737239086522cb728",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/color.json": "5bdbe8d45179b9228e4338ce1222fac8cc9ae4d91628da3e6189206d21dcaf4f"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/.dry-run.json": "63558acea586e955d1a6823564abe9248a5bc20d683a1c3fbf3482f73fa32178"
+  },
+  "at": "2026-12-23T20:29:53+00:00",
+  "req": "build-20261224-015256-premarket-2026-12-23",
+  "attempt": "51429958148.1"
+}

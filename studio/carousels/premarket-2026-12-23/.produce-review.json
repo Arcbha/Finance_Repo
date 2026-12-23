@@ -2,34 +2,25 @@
   "step": "review",
   "status": "failed",
   "problems": [
-    "engine: the repair was taken back, it opened: ✗ Voice not copied",
-    "copy: slide 2: reader: “GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00.” — It jumps from oil to Nifty futures with no link. The 'previous close' of 25,488.00 also differs from the Nifty close of 25,465.20 on slide 1, and the slide does not say it is the futures' own cl",
-    "copy: slide 3: reader: “Advanced Micro Devices falls 8% in chip selloff” — It jumps from oil to a US chip stock without saying why chips sold off or how this affects Nifty or my holdings.",
-    "copy: slide 5: reader: “Shareholders holding shares on the record date can offer shares.” — 'Record date' is not explained or tied to a date. I had to guess it means the 29 December mentioned above.",
-    "copy: slide 5: reader: “Anil Agarwal · Vedanta” — The label says Vedanta but the story is about Vedanta Aluminium. The slide does not say how the two are related or why this person is shown.",
-    "copy: slide 6: reader: “Vedanta Aluminium shareholders saw a fall of 0.39% vs previous close yesterday.” — 'Vs previous close yesterday' is muddled. I had to work out whether the fall happened yesterday or is measured against yesterday's close.",
-    "copy: slide 7: reader: “Brent above $91 lifts fuel costs” — The slides show crude rising but nothing showing that fuel costs have actually gone up.",
-    "copy: slide 7: reader: “Watch transport and paint company costs.” — It never says why oil affects paint companies.",
-    "copy: slide 7: Brent above $91 is told twice (slides [2, 7]): remove it here and say something new from the slide's facts",
-    "copy: slide 7: desk: Change the headline to [your own words, without 91] and the first bullet to [your own words, without 91] Change the second bullet to 'Paint makers use oil-based inputs, and transport firms buy fuel. Watch their costs.' [say it without 91: another slide already prints it]",
-    "copy: slide 5: desk: Change the dek to 'The board approved purchases worth ₹3,400 crore. For Vedanta Aluminium shareholders, the record date is Tuesday, 29 December.'",
-    "copy: slide 4: desk: Change the first body sentence to 'Nifty 50 is an index of 50 large companies listed on the National Stock Exchange.'"
+    "copy: slide 7: reader: “Watch transport and paint company costs.” — The slide is about fuel costs and never says why oil affects paint companies. [repair refused: adds: 41 words on the slide (≤ 38)]",
+    "copy: slide 7: desk: Replace the first bullet with \"Brent climbed above $91 a barrel on Tuesday.\" The pack does not support \"stayed above\". Replace the second bullet with \"Transport firms burn fuel, and paint makers use oil-based materials.\" [repair refused: adds: 41 words on the slide (≤ 38)]",
+    "copy: slide 2: reader: “GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00.” — The cover says Nifty closed at 25,465.20, so I had to guess that 25,488.00 is GIFT Nifty's own previous close. The line also jumps from oil to Nifty futures without saying how they relate or wha [repair taken back, it opened: ✗ Paragraphs]"
   ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 50.7,
+      "seconds": 46.9,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/audit.txt": "3fe9d7c67b9870ead3f2e99dc8c049391f942032c95ad9680d40d9acdd042cb7"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/audit.txt": "538b905d3963ddb2a11a3c97115bb148448f7e767205fc206bf1b6a9ca9a5518"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/desk.md": "2ee5e8162fa5215da6a1e4621785442a1a76867ee8e0262e757fd0f6d2f60527",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/cold-read.json": "1b808e96b61cc1e7dbb6afb7b82f3a4ff35f90cbb4a07b56c1fb64fbcdf4c6d2"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/desk.md": "d95e76894ebcc8c0b00bf8bf09363394dac141923f3a19ea7a0c5fbd5dd9b860",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/cold-read.json": "414c9c51c7cd497d2f3261eec5f463025bd76c11d5f30768f585c25ddd5a04c4"
   },
-  "at": "2026-12-23T18:15:58+00:00",
-  "req": "build-20261223-233102-premarket-2026-12-23",
-  "attempt": "51402698606.1"
+  "at": "2026-12-23T20:30:42+00:00",
+  "req": "build-20261224-015256-premarket-2026-12-23",
+  "attempt": "51429958148.1"
 }

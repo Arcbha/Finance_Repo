@@ -194,7 +194,7 @@ if __name__ == "__main__":
 
 def test_a_market_row_in_the_notes_is_in_the_fact_table(tmp_path, monkeypatch):
     """test 21 (premarket-2026-12-18-v2): the plan gave GIFT Nifty a slide citing F90, a row gift_nifty.py writes into notes.md
-    after the fact pack; the slide check refused it 5 times as "not in the fact table" (E-174)"""
+    after the fact pack; the slide check refused it 5 times as "not in the fact table" (E-178)"""
     import slide_build as sb
     monkeypatch.setattr(sb, "ROOT", tmp_path)
     d = tmp_path / "studio/carousels/premarket-2026-12-18-v2"

@@ -82,3 +82,17 @@ Why: The figures and dates hold, but slide 7 overstates the oil fact, slide 5 ne
 Cold read: FAIL — 9 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 4 fixes
+
+## Final · combined review (2026-12-23T20:30:42+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 1c61eeb178d54f1f
+
+- Fix slide 5: Replace the dek with: "Vedanta Aluminium shareholders: Tuesday, 29 December is the record date, which decides who qualifies. The buyback totals ₹3,400 crore." Replace the body with: "A buyback means the company buys back its own shares. The board approved it on Tuesday." This removes "hold the share
+- Fix slide 7: Replace the first bullet with "Brent climbed above $91 a barrel on Tuesday." The pack does not support "stayed above". Replace the second bullet with "Transport firms burn fuel, and paint makers use oil-based materials."
+- Fix slide 6: Use the full name "Vedanta Aluminium Metal" in the headline, dek and body here, and in the slide 5 headline.
+
+Why: The figures match the pack, but the record-date wording could mislead, slide 7 says more than the facts support and leaves the paint link unexplained, and the company name is shortened.
+Cold read: FAIL — 4 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 4 fixes

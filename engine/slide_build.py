@@ -98,7 +98,7 @@ MARKET_KEYS = ("F90", "F91")      # rows code writes into notes.md after the fac
 
 def market_rows(slug, pack):
     """notes.md's market-data rows the fact pack never held: the plan reads notes.md and cites them, and the slide check refused
-    "cite ['F90'] is not in the fact table" (test 21, premarket-2026-12-18-v2: GIFT Nifty given a slide of its own) (E-174)"""
+    "cite ['F90'] is not in the fact table" (test 21, premarket-2026-12-18-v2: GIFT Nifty given a slide of its own) (E-178)"""
     import fact_pack
     n = folder(slug) / "notes.md"
     out = {}

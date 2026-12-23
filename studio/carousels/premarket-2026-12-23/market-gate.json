@@ -4,7 +4,7 @@
  "checked": "2026-12-23T09:14+05:30",
  "mode": "observe",
  "model_calls": 0,
- "error": "RuntimeError: Nifty 50: ValueError no 22 Dec close (last rows: 21 Dec=25562.55, 22 Dec=null, 23 Dec=25526.0; market time 23 Dec 15:41 IST); Sensex: ValueError no 22 Dec close",
+ "error": "RuntimeError: Nifty 50: ValueError no 22 Dec close (last rows: 21 Dec=25562.55, 22 Dec=null, 23 Dec=null; market time 23 Dec 15:41 IST); Sensex: ValueError no 22 Dec close (l",
  "closes": {},
  "ok": false,
  "why": "no completed 22 Dec session yet for Nifty 50, Sensex"
