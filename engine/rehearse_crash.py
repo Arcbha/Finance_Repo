@@ -19,7 +19,7 @@ out: the committed files alone, every file time new, no ignored file and no temp
       --redo facts,plan                            the build request asks for these stages again (controller_redo)
       --lost                                       the machine goes too: nothing reaches main, the next run has only what was pushed
                                                    while the build ran (engine/run_save.py); one request a stop may be lost with it
-      --only <text>                                only the stops whose name holds this text
+      --only <text>                                only the stops whose name matches (a pattern: "repair|review")
       --json <file>                                every request, stop and extra purchase as data
 
 Exit 0 = the resumed build finished and asked for nothing twice, the requests lost in flight apart. About 15 minutes.
@@ -413,7 +413,7 @@ def rehearsal(slug, review="pass", redo="", only="", keep=None, gone=False):
         if not ended(rows):
             print("the build does not finish without a stop, so there is nothing to compare with:\n" + "\n".join(f"  {r}" for r in (rows or [text[-1500:]])[-3:]))
             return {**report, "ok": False}
-        points = [p for p in points if only in p]
+        points = [p for p in points if re.search(only, p)]
         print(f"{len(points)} stops: " + ", ".join(points), flush=True)
         sc.reset()
         prov = fresh_providers("stopped")
