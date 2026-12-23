@@ -175,11 +175,12 @@ def test_a_null_close_uses_the_final_price_and_a_missing_one_stops(root, monkeyp
     assert ef.market(POST, datetime.fromisoformat(f"{DAY}T16:10:00+05:30"), chart(c=None)) == 1
 
 
-@pytest.mark.parametrize("now,session,live,closed", [
-    ("2026-12-21T12:30:00+05:30", "2026-12-18", True, False), ("2026-12-21T19:30:00+05:30", "2026-12-21", False, False)])
-def test_a_deep_dive_waits_for_no_close(root, now, session, live, closed):
-    assert ef.market(MID, datetime.fromisoformat(now), lambda url: pytest.fail("no fetch")) == 0
-    g = ef.read(ef.folder(MID) / "market-gate.json")
+@pytest.mark.parametrize("slug,now,session,live,closed", [
+    (MID, "2026-12-21T12:30:00+05:30", "2026-12-18", True, False), (EVE, "2026-12-21T19:30:00+05:30", "2026-12-21", False, False),
+    (MID, "2026-12-23T22:00:00+05:30", "2026-12-18", True, False)])          # built days later, a midday post still knows no close (E-171)
+def test_a_deep_dive_waits_for_no_close(root, slug, now, session, live, closed):
+    assert ef.market(slug, datetime.fromisoformat(now), lambda url: pytest.fail("no fetch")) == 0
+    g = ef.read(ef.folder(slug) / "market-gate.json")
     assert (g["session"], g["market_open"], g["closed_day"]) == (session, live, closed)
 
 

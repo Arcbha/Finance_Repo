@@ -1,4 +1,4 @@
-"""engine/early_checks.py — the final audit's word rules, read while the words are written (E-170).
+"""engine/early_checks.py — the final audit's word rules, read while the words are written (E-171).
 
 The audit reads about fifteen things from the words alone (figures told twice, a term nobody explains, a line that points at nothing),
 yet a post reached it only after its Opus call and its pictures. slide_build.check_all asks here, so the writer's own retries fix them.

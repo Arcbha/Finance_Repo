@@ -1690,7 +1690,7 @@ a name; "Brent" counted as no name because no line used it mid-sentence. The rea
 wherever they stand. The house's two follow calls are never a repeat.
 **Check.** `engine/test_repair_round.py` (last two).
 
-## E-170 · 2026-12-23 · Word problems found only after the pictures were paid, and rules the writer was never told
+## E-171 · 2026-12-23 · Word problems found only after the pictures were paid, and rules the writer was never told
 **Symptom.** 12 of 14 Sol plans needed a paid correction, slide words took three calls in most builds, 5 of 5 paid reviews failed on a
 closing slide that told slide 2's story again ($91 on both), and word gates of the audit first ran after the Opus call and the pictures.
 **Cause.** Each step read its own copy of a rule. The plan was held to 38 words on slides the render allows 50; slide 3 got its slot after
@@ -1729,6 +1729,15 @@ A slide's own words still name the owner. A short name counts as written or in c
 plan is refused for a locked headline or dek that opens on "It/This" or is a definition.
 **Check.** `engine/test_edition_case.py::WritingRulesBeforePictures` · `python3 engine/edition_case.py run all`.
 
+## E-170 · 2026-12-23 · A past day's post was rebuilt with the next day's market data
+**Symptom.** premarket-2026-12-22, rebuilt on 23 December, stood on articles published at 14:27 and 21:26 on the 22nd; the desk found the
+mixed dates. premarket-2026-12-23 wrote "today's close" before that day had opened. A midday post rebuilt at night was told its day had closed.
+**Cause.** Every step read the wall clock: the market check, the article reader, the GIFT Nifty reading.
+**Rule.** The market stage writes `market-context.json` once (`engine/edition_clock.py`): edition day, market state, last session, data cutoff,
+replay or live. The market check stands at that hour, an article published after the cutoff is no source, a GIFT Nifty reading from after the
+open is never saved, and "today's close" is refused before that close exists. The facts, plan and slide words calls get the dates as one line.
+**Check.** `engine/test_edition_clock.py`.
+
 ## E-167 · 2026-12-23 · A test post of an earlier day was refused, and would have read tonight's news
 **Symptom.** Test 21 (premarket-2026-12-18-v2, a fresh pre-market post from 18 Dec's articles, run on 23 Dec) stopped before any
 call: "Pre-market intake unavailable: Pre-market request date differs from today's session".
@@ -1745,3 +1754,13 @@ candidate_urls leaves live blogs out of it. A later day is still refused.
 shorter. The reader's "told twice" also counted the cover and the one body slide that tells its story, which the house allows.
 **Rule.** Each field gets its own number of words. Fields refused for room get a second pass. The cover may preview one body slide.
 **Check.** `engine/test_repair_round.py` (last three).
+
+## E-172 · 2026-12-23 · Slide 7 told slide 2's story again, or somebody else's
+**Symptom.** premarket-2026-12-23 cited the Brent fact on slides 2 and 7. premarket-2026-12-22 printed "Chip shares across Asia" on the oil
+slide. The paid review found both, after every picture.
+**Cause.** The plan gave a slide one fact and nothing said which facts are one story, so a post short of stories was padded to eight slides and
+a slide short of facts borrowed another slide's.
+**Rule.** `engine/allocation.py` groups the facts into stories before the plan. Every slide between the cover and the follow slide has its own
+main fact; a told story comes back only as a second development when none waits. The same story's other facts are opened to its slide. A
+line of another slide's story is refused. Pre-market runs 7 or 6 slides on a thin day. On per post with phase "17_early_checks".
+**Check.** `engine/test_allocation.py`.

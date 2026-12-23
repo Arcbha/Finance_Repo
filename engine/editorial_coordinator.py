@@ -34,6 +34,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 import early_checks  # noqa: E402
+import edition_clock  # noqa: E402
 import clear_copy  # noqa: E402  (first drafts a newcomer can follow; its switch is off unless the post is listed)
 import paid_calls  # noqa: E402
 import call_limits  # noqa: E402  (PR 4: the plan step's call cap and fallback rule)
@@ -223,7 +224,8 @@ def prompt_for(slug, problems=None, previous=None):
     if voice.is_file():
         text += "\nHouse voice (learn the moves, never copy words):\n" + voice.read_text()[:3000]
     ids = sorted(fact_index(notes))
-    text += (f"\n\nPOST: {slug}\nVERIFIED FACT IDS (cite and pick only these, exactly as written): {', '.join(ids)}"
+    when = edition_clock.line(slug)
+    text += (f"\n\nPOST: {slug}{when and chr(10) + when}\nVERIFIED FACT IDS (cite and pick only these, exactly as written): {', '.join(ids)}"
              f"\nNOTES (facts; single-source, dropped and unverified lines are never cited):\n{notes}")
     if problems:
         if previous:
@@ -451,7 +453,7 @@ def fact_with_values(line):
             vals.add(x)
         if x[:1] in "−-":
             vals |= {"-" + x[1:], "−" + x[1:]}
-    # "declined 349.60 points, or 1.40%": the % shares the verb of the points before it (F12 of premarket-2026-12-23-v9, E-170)
+    # "declined 349.60 points, or 1.40%": the % shares the verb of the points before it (F12 of premarket-2026-12-23-v9, E-171)
     num = APPROX + r"?\s*(?:by\s+)?(?:\d[\d,]*(?:\.\d+)?\s+points?,?\s+or\s+)?(\d[\d,]*(?:\.\d+)?%)"
     for words, sign in ((DOWN, "-"), (UP, "+")):
         for m in re.finditer(r"(?i)\b" + words + r"\s+" + num, line or ""):
@@ -653,7 +655,7 @@ def validate(plan, n, notes, slug="", skeleton=None):
         for x in slides[1:n - 1]:
             y = {**x, "bullets": x.get("bullets") or x.get("items")} if x.get("block") == "bullets" else x
             # the slot merge() and slide_fields give slides 2 and 3: without it the plan was held to 38 words where the render
-            # allows 50, and two of the last three plans paid a correction for it (E-170)
+            # allows 50, and two of the last three plans paid a correction for it (E-171)
             y = {**y, "slot": y.get("slot") or {2: "data", 3: "signature-follow"}.get(x["n"])}
             total, cap = _sb.visible_words(y), _c.slide_word_limit(y)
             if x["n"] == 2 and slug.startswith("premarket-"):     # merge adds the GIFT Nifty line to slide 2 (test 13: 54 of 50)
@@ -668,7 +670,7 @@ def validate(plan, n, notes, slug="", skeleton=None):
     for x in slides[:n - 1]:                         # a dek that only says its headline again (test 10, slide 3: "Global gold
         hw = {w for w in re.findall(r"[a-z]{4,}", str(x.get("heading") or "").lower())}      # trades near recent lows")
         dw = set(re.findall(r"[a-z]{4,}", str(x.get("dek") or "").lower()))
-        hw -= HELPERS                                # "could" in both lines is grammar, not an echo (premarket-2026-12-23-v9, E-170)
+        hw -= HELPERS                                # "could" in both lines is grammar, not an echo (premarket-2026-12-23-v9, E-171)
         if len(hw) >= 3 and len(hw & dw) >= 0.6 * len(hw):
             out.append(f"slide {x['n']}: the dek repeats its headline ({', '.join(sorted(hw & dw))}) — say what it means for "
                        "the reader instead")
@@ -693,6 +695,7 @@ def validate(plan, n, notes, slug="", skeleton=None):
         out += headline_issues([(x["n"], x.get("heading", "")) for x in slides if x["n"] < n], lines)
         # the plan's heading and dek are locked, so a pointless "It …" or a glued definition in them is caught here (E-169)
         printed_lines = [(x["n"], [x[k] for k in ("heading", "dek") if isinstance(x.get(k), str) and x[k].strip()]) for x in slides if x["n"] < n]
+        out += [f"slide {k}: {why}" for k, xs in printed_lines for x in xs for why in edition_clock.wording(slug, x)]
         out += referent_issues(printed_lines) + definition_issues(printed_lines, glossary_terms())
         out += jargon_issues([(k, x) for k, xs in printed_lines for x in xs])
     except ImportError:
@@ -813,7 +816,7 @@ def merge(slug, plan, d):
     slides[-1]["follow"] = True
     if len(slides) > 2:
         # slide 3's place in the post, known from the start. It was written after the slide words, so the words stage held slide 3 to
-        # 38 words (the render allows 50) and refused the metaphor picture the plan may give it (rehearsal of v9, E-170)
+        # 38 words (the render allows 50) and refused the metaphor picture the plan may give it (rehearsal of v9, E-171)
         slides[2].setdefault("slot", "signature-follow")
         slides[2]["follow"] = plan["follow"]["slide3"]
         slides[2].setdefault("line", "Follow The Rupee Magazine")       # the burnt-in phrase the follow gate reads

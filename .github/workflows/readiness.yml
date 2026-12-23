@@ -59,7 +59,7 @@ jobs:
         run: |
           # the next pre-market edition: today's in the morning run, the next market day's in the evening run
           slug="${SLUG_IN:-$(python3 engine/route_report.py --next | head -n 1 | tr -d '# ')}"
-          python3 engine/enrol.py "$slug" || true          # the report reads the settings the build will run on (E-170) …
+          python3 engine/enrol.py "$slug" || true          # the report reads the settings the build will run on (E-171) …
           python3 engine/readiness.py --slug "$slug" --write | tee -a "$GITHUB_STEP_SUMMARY"
           git checkout -q -- studio/model-routing.json     # … and leaves the file as it was, or the pull before the push would stop
       - name: Save to main

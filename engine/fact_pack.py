@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
 import clear_copy  # noqa: E402
+import edition_clock  # noqa: E402
 import fig_meaning  # noqa: E402
 
 FIG = re.compile(r"([+\-−–]?)\s?([₹$]?)\s?(\d[\d,]*(?:\.\d+)?)\s?(%|bps|cr\b|crore|lakh|bn\b|billion|mn\b|million|pts|points|tn\b)?", re.I)
@@ -143,6 +144,10 @@ def sources(slug, urls, fresh=False):
         except Exception as exc:                          # noqa: BLE001 — a refusing site is logged, the next source goes on
             reg.append({"id": sid, "url": url, "ok": False, "why": str(exc)[:200]})
             continue
+        late = edition_clock.too_new(slug, data.get("published"))
+        if late:
+            reg.append({"id": sid, "url": url, "ok": False, "why": late})
+            continue
         text = "\n\n".join(data.get("paragraphs") or [])
         (sd / f"{sid}.md").write_text(f"# {data.get('headline', '')}\n{data.get('published', '')}\n\n{text}\n")
         reg.append({"id": sid, "url": url, "ok": True, "domain": data.get("domain"), "headline": data.get("headline"),
@@ -167,6 +172,10 @@ def refreshed(d, urls, have):
             continue
         try:
             data, method = read_once(d, url)
+            late = edition_clock.too_new(d.name, data.get("published"))
+            if late:                                      # an earlier copy of it is no better (E-171)
+                saved.pop(url, None)
+                raise OSError(late)
             body = "\n\n".join(data.get("paragraphs") or [])
             texts[sid] = f"# {data.get('headline', '')}\n{data.get('published', '')}\n\n{body}\n"
             reg.append({"id": sid, "url": url, "ok": True, "domain": data.get("domain"), "headline": data.get("headline"),
@@ -304,7 +313,8 @@ def draft(slug, brief="", quotes=None, single_source=False, least=2):
         brief += "\nFor indices discussed in the articles, use the dated exchange-session close below. Never label an intraday figure as the close. Do not invent a news citation. Write '[index] closed at [value] on [day Mon]'."
         for q in quotes:
             brief += f"\n{q['name']} close {q['close']} on {q['date']}"
-    msg = (f"Edition: {slug}. {brief}{clear_copy.FACT_RULES if clear else ''}\n\n{body}\n\nReturn the JSON object now.")
+    when = edition_clock.line(slug)
+    msg = (f"Edition: {slug}. {when and when + ' '}{brief}{clear_copy.FACT_RULES if clear else ''}\n\n{body}\n\nReturn the JSON object now.")
     import paid_calls                       # a crash between the answer and notes.md replays the saved answer
     r, key, _ = paid_calls.ask(folder(slug), "facts", "deepseek", [SYSTEM, msg], lambda: flash_agent.call(
         [{"role": "user", "content": msg}], SYSTEM, max_tokens=6000, draft_only=True, think=False))

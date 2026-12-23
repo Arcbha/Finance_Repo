@@ -207,7 +207,7 @@ STAGES = (
 )
 
 ALWAYS = ("readiness", "market")
-# the whole render with stand-in pictures before a real one is bought (engine/dry_run.py, E-170). A check: it changes no file a later
+# the whole render with stand-in pictures before a real one is bought (engine/dry_run.py, E-171). A check: it changes no file a later
 # stage reads, so running it on a half-finished post never makes the bought stages run again
 DRY = Stage("dry", "none", ("carousel.json", "../../posters/{slug}-cover/cover-spec.json", "color.json"), (".dry-run.json",),
             ("python3", "engine/dry_run.py", "{slug}", "--gate"))

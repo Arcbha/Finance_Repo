@@ -1,4 +1,4 @@
-"""engine/allocation.py — which story each slide tells, settled before any copy or picture (Archit's audit of 22 and 23 December, E-171).
+"""engine/allocation.py — which story each slide tells, settled before any copy or picture (Archit's audit of 22 and 23 December, E-172).
 
 Both posts broke on slide 7: 23 December told slide 2's oil fact again, and 22 December put "Chip shares across Asia" on the oil slide.
 The plan named one fact a slide and nothing said which facts belong together, so nobody could say that a slide had no story of its own.

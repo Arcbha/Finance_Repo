@@ -4,7 +4,7 @@
     python3 engine/enrol.py premarket-2026-12-28            called when its build or its readiness report starts
     python3 engine/enrol.py premarket-2026-12-28 --check    says what it would do, writes nothing
 
-Why (E-170): the switches name posts one by one, in ten lists of studio/model-routing.json. A date nobody added ran the old planner
+Why (E-171): the switches name posts one by one, in ten lists of studio/model-routing.json. A date nobody added ran the old planner
 path from start to finish (22 and 23 December: about 2.4 million Sol tokens of supervision a day), and one list forgotten ran half of it.
 `controller.carry_on` names, per edition, the post whose settings later dates take: {"premarket": "premarket-2026-12-24"}. Its slug's
 place in every list is copied, so there is one line to change and no list to forget. An edition not named there is left alone, and so

@@ -146,7 +146,7 @@ def has_anchor(headline, names, companies=()):
         return True
     if any(c.split()[0].lower() in h.lower() for c in companies if c.strip()):
         return True
-    # "India-US" is two names; read whole it was none (plan of premarket-2026-12-23-v9, a paid correction, E-170)
+    # "India-US" is two names; read whole it was none (plan of premarket-2026-12-23-v9, a paid correction, E-171)
     for w in [p for t in re.findall(r"[A-Za-z][\w&'’.-]*", h) for p in (t, *t.split("-")[bool("-" not in t):])]:
         w = w.strip(".’'")
         if (len(w) >= 2 and w.isupper() and w not in ANCHOR_STOP) or (w in names and w.lower() not in STARTERS):
@@ -287,7 +287,7 @@ def writing_issues(spec, slides=None, cover_texts=()):
         per_slide.append((n, [str(w) for w in words if str(w).strip()]))
     comps = (spec.get("practical") or {}).get("companies") or []
     heads = [(n, slide_headline(s)) for n, s in enumerate(slides, 1) if s.get("type") not in ("end", "meme") and n < len(slides)]
-    # the cited facts name things too: "Nasdaq slides …" opens on its name, and no other slide said Nasdaq mid-sentence (E-170)
+    # the cited facts name things too: "Nasdaq slides …" opens on its name, and no other slide said Nasdaq mid-sentence (E-171)
     all_lines = [w for _, ws in per_slide for w in ws] + [str(s["fact"]) for s in slides if s.get("fact")]
     terms = glossary_terms()
     body = [(n, ws) for n, ws in per_slide if slides[n - 1].get("type") not in ("end", "meme")]

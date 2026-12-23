@@ -1,4 +1,4 @@
-"""engine/early_checks.py: the audit's word rules read while the words are written (E-170). Free."""
+"""engine/early_checks.py: the audit's word rules read while the words are written (E-171). Free."""
 import json
 import re
 from pathlib import Path

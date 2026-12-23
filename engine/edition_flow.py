@@ -141,12 +141,12 @@ def market(slug, now=None, fetch=None):
     edition, day = parse(slug)
     now = now or datetime.now(market_gate.IST)
     if edition in DEEP:
-        at = now.time() if now.date() == day else time(23, 59)
-        open_day = market_gate.market_day(day)
-        last = day if open_day and at >= time(15, 30) else market_gate.previous_market_day(day)
-        live = open_day and time(9, 15) <= at < time(15, 30)
-        market_gate.record(slug, {"kind": edition, "ok": True, "mode": "none", "model_calls": 0, "session": last.isoformat(),
-                                  "market_open": live, "closed_day": not open_day})
+        import edition_clock
+        folder(slug).mkdir(parents=True, exist_ok=True)
+        c = edition_clock.context(slug, now)              # the edition's own hour, whenever the build runs (E-170)
+        last = c["last_session"]
+        market_gate.record(slug, {"kind": edition, "ok": True, "mode": "none", "model_calls": 0, "session": last,
+                                  "market_open": c["market_state"] == "open", "closed_day": c["market_state"] == "holiday"})
         print(f"market data: a deep dive waits for none; last finished session {last}")
         return 0
     saved = read(folder(slug) / "session.json")
@@ -154,8 +154,9 @@ def market(slug, now=None, fetch=None):
     if gate.get("ok") and gate.get("session") == day.isoformat() and set(saved) == set(INDICES):
         print(f"market data: {day} already read")
         return 0
-    if now.date() > day:
-        now = datetime.combine(day, time(19, 30), market_gate.IST)
+    import edition_clock
+    folder(slug).mkdir(parents=True, exist_ok=True)
+    now = edition_clock.moment(slug, now)
     rc = market_gate.gate(edition, slug, now)
     if rc:
         return rc
