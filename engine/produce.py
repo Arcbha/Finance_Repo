@@ -293,6 +293,9 @@ def run_stage(slug, st, runner=None, d=None, reuse=False, fresh=False, on_dispat
     if old.get("status") == "done" and not old.get("stale") and all(p.exists() for p in outs) and same_inputs(slug, st, ins, outs, old, d):
         return StepResult(st.name, "skipped")        # finished before and nothing upstream re-ran in this run
     res = checkpoint(d, st.name, ins, outs, action, free=st.model == "none")
+    if res.status != "skipped" and st.name not in ALWAYS:
+        import run_save
+        run_save.push(slug)
     try:
         import step_result as sr
         sr.record(slug, sr.StepResult(f"controller:{st.name}", res.status, problems=res.problems[:5],
@@ -463,6 +466,8 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=Non
 if __name__ == "__main__":
     import sys
     if len(sys.argv) > 2 and sys.argv[1] == "run":
+        import run_save
+        run_save.restore(sys.argv[2])                  # a run that never reached "Save to main" (engine/run_save.py)
         ensure_job(sys.argv[2])
         kept = adopt(sys.argv[2])
         if kept:

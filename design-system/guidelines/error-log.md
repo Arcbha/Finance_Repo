@@ -1446,3 +1446,14 @@ request ended "The assigned poster-artist stage did not complete."
 **Cause.** `studio_role.run_creative_director` recorded the model as "opus (creative-director)"; `studio_models.verify_roles` accepts "opus".
 **Rule.** A step records the plain model name of `studio/model-routing.json`.
 **Check.** `test_fresh_post.py::test_the_cover_step_records_a_model_the_final_check_accepts`.
+
+## E-139 · 2026-12-23 · A build that died could buy finished work again
+**Symptom.** Audit of 2026-12-23: prove that an interrupted build repeats no model call and buys no picture twice. Two ways it could:
+1. evening-2026-12-09 ran 2 h 35 min on GitHub and pushed nothing: the 150-minute limit ended the machine before "Save to main".
+2. A crash after the paid facts answer, in a stage the request asked to redo or with reserve articles: the pages were read again, the
+   text had changed by a line, and the changed request was paid for a second time.
+**Cause.** Saved answers and pictures left the machine only in the run's last step; an article was fetched once per stage run, not per request.
+**Rule.** Paid work is pushed when it arrives (`engine/run_save.py`, branch `run-save`), and a build request reads each page once
+(`fact_pack.read_once`). A new stage that reads something live saves what it read before it asks a model.
+**Check.** `python3 engine/rehearse_crash.py <slug>` kills the build at every answer, picture and stage and counts the requests; `--lost`
+takes the machine away too. Run it after a change to the controller's stages or to a paid call. Tests: `test_run_save.py`, `test_fresh_sources.py`.

@@ -116,6 +116,11 @@ Paid requests (2026-12-23, E-118): `.produce-<stage>.json` says a stage finished
 and holds the reply until the stage has used it (`engine/paid_calls.py`: sent → answered → kept or rejected). A crash after the
 answer replays it. Pictures and clips keep `*-sent.json` beside the file. `controller_redo` buys a fresh answer once per build request.
 
+Interrupted builds (2026-12-23, E-139): every paid answer, picture and finished stage is also pushed to the branch `run-save` while the
+build runs (`engine/run_save.py`), so a machine that goes before "Save to main" loses at most the request it was waiting for. The next
+run takes the files back only when main's copy of the post has not changed since. Offline proof, nothing bought:
+`python3 engine/rehearse_crash.py <slug>` (killed at about 40 points, resumed each time) and the same with `--lost`.
+
 No handover (2026-12-23): a post on the controller never moves to the planner, the Sol coordinator or the Claude coordinator. A failed
 stage ends the run with "CONTROLLER STOPPED: <stage> …" and Retry goes on from it; an empty DeepSeek balance holds the post
 (`provider_ready.hold`); Sol at its limit parks it. Only the editor's own change ("Fix slide 3 …") goes to the planner, because the
