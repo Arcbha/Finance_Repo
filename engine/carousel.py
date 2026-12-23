@@ -67,7 +67,8 @@ def short_names(companies, copy_by, caption):
         if len(brand.split()) < 2:
             continue
         first, rest = brand.split()[:2]
-        pat = re.compile(rf"\b{re.escape(first)}\b(?!['’]?s?\s+{re.escape(rest)}\b)", re.I)
+        # as the name is written, or in capitals: "drivers rent the battery" is a battery, not Battery Smart (E-166)
+        pat = re.compile(rf"\b(?:{re.escape(first)}|{re.escape(first.upper())})\b(?!['’]?s?\s+(?i:{re.escape(rest)})\b)")
         legal = 0
         for i, t in [*copy_by, ("caption", caption)]:
             whole = any(j == i and re.match(rf"\s*{re.escape(rest)}\b", str(x), re.I) for j, x in copy_by)

@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-21",
+ "edition": "midday",
+ "status": "ready",
+ "made": "2026-12-21T18:45:30+05:30",
+ "decide_by": "2026-12-21T19:30:00+05:30",
+ "requested": false,
+ "scheduled_item": "2026-12-21-evening-menu",
+ "excluded": [],
+ "top": "c1",
+ "candidates": [
+  {
+   "id": "c1",
+   "rank": 2,
+   "lens": "sector",
+   "subject": "EV battery swapping, through Battery Smart's draft IPO papers (DRHP)",
+   "title": "Battery Smart’s IPO plans expose its debt burden",
+   "why_today": "Mint’s coverage today follows the draft prospectus dated 18 December for the battery-swapping operator’s proposed public offering.",
+   "angle": "Explore why drivers rent energy services while the operator finances the physical batteries, and how repaying subsidiary debt could change finance costs. The draft offer leaves investors with exposure to demand and battery utilisation.",
+   "not_a_repeat": "Post-market’s draft moves list mentions the proposed IPO in one line. This sector explainer examines battery leasing, debt costs and operating economics, which that line does not explain; distinct from midday’s IPO lock-in supply story.",
+   "figures": [
+    "Proposed issue up to ₹1,650 crore, comprising ₹1,500 crore new shares and ₹150 crore shareholder sales",
+    "Proposed ₹772 crore of proceeds for subsidiary debt repayment or redemption, and ₹500 crore for battery purchases",
+    "FY26 restated loss about ₹280 crore; FY26 revenue from operations about ₹315 crore"
+   ],
+   "sources": [
+    {
+     "outlet": "Economic Times",
+     "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/ipo-ahead-tiger-global-backed-battery-smart-files-drhp-with-sebi-for-rs-1650-crore-offering/articleshow/136869979.cms"
+    },
+    {
+     "outlet": "Battery Smart — draft abridged prospectus",
+     "url": "https://batterysmart-prod.s3.upgrid.in/investor-relations/BATTERY+SMART+LIMITED+-+DRAFT+ABRIDGED+PROSPECTUS.pdf"
+    },
+    {
+     "outlet": "Inc42",
+     "url": "https://inc42.com/buzz/tiger-global-backed-battery-smart-files-drhp-for-%E2%82%B91650-cr-ipo/?itm_content=article&itm_term=2"
+    },
+    {
+     "outlet": "Fortune India",
+     "url": "https://www.fortuneindia.com/amp/story/markets/ipo/battery-smart-ipo-supplier-dependence-battery-resale-risks-cloud-growth-story/176929"
+    },
+    {
+     "outlet": "Entrackr",
+     "url": "https://entrackr.com/news/battery-smart-files-drhp-to-raise-rs-1650-through-ipo-12927546"
+    },
+    {
+     "outlet": "Mint",
+     "url": "https://www.livemint.com/market/battery-smart-ipo-ev-battery-swapping-network-files-drhp-with-sebi-for-1-650-crore-public-offering-11797835031390.html"
+    }
+   ],
+   "verify": "Opened issuer’s abridged prospectus directly: issue terms, objects of offer (₹7,720m and ₹5,000m), financial summary (FY26 restated loss ₹2,800.75m and revenue ₹3,147.22m). ET and Inc42 support issue/proceeds; Fortune and Entrackr corroborate rounded financial values. Use roughly ₹280 crore and ₹315 crore in public copy."
+  }
+ ],
+ "notes": "made for this case from the evening menu's sector candidate",
+ "chosen": "c1",
+ "by": "editor"
+}

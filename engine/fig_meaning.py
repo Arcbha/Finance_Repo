@@ -11,13 +11,13 @@ import re
 
 FIG = re.compile(r"([+\-−–]?)\s?([₹$€£]?)\s?(\d[\d,]*(?:\.\d+)?)\s?(%|bps|cr\b|crore|lakh|bn\b|billion|mn\b|million|x\b|pts|points|"
                  r"tn\b|trillion)?", re.I)
-UP = re.compile(r"\b(rose|rise|rises|rising|up|gain|gains|gained|gaining|higher|jump|jumped|jumps|surge|surged|surges|climb|climbed|"
+UP = re.compile(r"\b(rose|risen|grew|grown|rise|rises|rising|up|gain|gains|gained|gaining|higher|jump|jumped|jumps|surge|surged|surges|climb|climbed|"
                 r"climbs|rally|rallied|rallies|advance|advanced|soar|soared|added|stronger|strengthened|beat|increase|increased)\b", re.I)
-DOWN = re.compile(r"\b(fell|fall|falls|falling|down|drop|dropped|drops|lower|decline|declined|declines|slump|slumped|slid|slide|"
+DOWN = re.compile(r"\b(fell|fallen|fall|falls|falling|down|drop|dropped|drops|lower|decline|declined|declines|slump|slumped|slid|slide|"
                   r"lose|lost|loses|losing|sank|sink|plunge|plunged|tumble|tumbled|shed|weaker|weakened|cut|decrease|decreased|"
                   r"crash|crashed|dipped|dip)\b", re.I)
 NEG = re.compile(r"\b(not|no|never|without)\b|n't", re.I)
-CLAUSE = re.compile(r"(?<=[.!?;])\s+|\n|,\s|\s[—–]\s|\s(?:and|but|while|whereas|after|before|as|vs\.?|versus|despite|though|although|even as)\s", re.I)
+CLAUSE = re.compile(r"(?<=[.!?;])\s+|\n|,\s|\s[—–]\s|\s(?:and|but|while|whereas|after|before|(?<!much )(?<!many )(?<!high )(?<!low )as(?! (?:much|many|high|low|of)\b)|vs\.?|versus|despite|though|although|even as)\s", re.I)
 NOT_NAME = {"The", "A", "An", "For", "In", "On", "At", "Its", "It", "This", "That", "These", "Those", "Shares", "Stocks", "Stock",
             "Share", "Index", "Its", "Their", "Your", "You", "We", "Our", "What", "Why", "How", "When", "If", "So", "Then", "Up",
             "Down", "After", "Before", "Over", "Under", "From", "To", "Of", "By", "With", "Today", "Yesterday", "Tomorrow",
@@ -35,15 +35,29 @@ def clauses(text):
     return [c for c in CLAUSE.split(str(text or "")) if c and c.strip()]
 
 
-def named_clauses(text):
-    """(clause, names): a clause without a name carries the sentence's last one ("GIFT Nifty was at 25,781, up 0.29%")"""
-    out = []
-    for sent in SENTENCE.split(str(text or "")):
-        last = set()
+# a sentence that opens on "The stock", "The company", "Its" speaks of the name before it: two of three saved stories lost correct
+# facts to it ("Patanjali Foods shares fell …. The stock declined as much as 5.34%", edition cases, 2026-12-23)
+SAME = re.compile(r"^\W*(?:it|its|they|their|the\s+(?:\S+\s+){0,3}?(?:stock|scrip|counter|shares?|company|firm|group|bank|lender|business|"
+                  r"platform|buyback|offer|issue|deal|acquisition|order|board))\b", re.I)
+VENUE = re.compile(r"\b(?:on|at) (?:the )?(?:NSE|BSE)\b")           # where a share traded, not whose figure it is
+
+
+VENUES = {"bse", "nse", "exchange"}
+
+
+def named_clauses(text, carry=False):
+    """(clause, names): a clause without a name carries the sentence's last one ("GIFT Nifty was at 25,781, up 0.29%"). carry (a
+    source article only): a sentence about "the stock" or "the company" is about the name before it, else the headline's"""
+    text = str(text or "")
+    topic = canon(names(text.split("\n", 1)[0])) if carry and text.startswith("# ") else set()
+    out, before = [], set()
+    for sent in SENTENCE.split(text):
+        last = said = (before - VENUES or topic) if carry and SAME.match(sent) else set()
         for c in clauses(sent):
-            n = canon(names(c), c) or last
+            n = canon(names(VENUE.sub("", c)), c) | said or last
             last = n
             out.append((c, n))
+        before = last or before
     return out
 
 
@@ -90,6 +104,7 @@ def canon(names_, clause=""):
 
 
 CHANGE = ("%", "bps", "pts")
+RUPEE = re.compile(r"\b(?:Rs\.?|INR)\s?(?=\d)", re.I)        # The Economic Times prints "Rs 2,170" for ₹2,170
 
 
 def direction(sign, clause, unit=""):
@@ -107,10 +122,10 @@ def direction(sign, clause, unit=""):
     return "+" if up and not down else "-" if down and not up else None
 
 
-def read(text, skip=None):
+def read(text, skip=None, carry=False):
     """[{num, unit, cur, dir, names, clause}] for every figure of the text (skip: a regex of non-figures, e.g. dates)"""
     out = []
-    for c, who in named_clauses(text):
+    for c, who in named_clauses(RUPEE.sub("₹", str(text or "")), carry):
         cc = skip.sub(" ", c) if skip else c
         for sign, cur, num, unit in FIG.findall(cc):
             n = num.replace(",", "").rstrip(".")
@@ -180,7 +195,7 @@ def backs(fact_text, source_text, skip=None):
     figs = read(fact_text, skip)
     if not figs:
         return False
-    refs = read(source_text, skip)
+    refs = read(source_text, skip, carry=True)
     for f in figs:
         cands = match(f, refs, strict=True)
         if not cands or conflict(f, cands, strict=True):
