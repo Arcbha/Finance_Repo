@@ -1446,3 +1446,9 @@ request ended "The assigned poster-artist stage did not complete."
 **Cause.** `studio_role.run_creative_director` recorded the model as "opus (creative-director)"; `studio_models.verify_roles` accepts "opus".
 **Rule.** A step records the plain model name of `studio/model-routing.json`.
 **Check.** `test_fresh_post.py::test_the_cover_step_records_a_model_the_final_check_accepts`.
+
+## E-139 · 2026-12-23 · A post moved to the controller would have bought its cover call and covers again
+**Symptom.** Found offline before the run: premarket-2026-12-23 had its Opus answer and both covers saved, and the controller asked again.
+**Cause.** `produce.adopt` stopped at the slides stage, although that stage was already done, so it never looked at the saved cover call.
+**Rule.** Adoption passes over a finished stage it does not adopt itself. An unfinished or outdated one still ends it.
+**Check.** `test_produce.py::Adopt`.
