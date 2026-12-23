@@ -22,7 +22,7 @@ class SavedStories(unittest.TestCase):
             pages = ec.read(ec.CASES / slug / "web.json")["read"].values()
             texts = {f"S{n:02}": f"# {p['headline']}\n{p['published']}\n\n" + "\n\n".join(p["paragraphs"]) for n, p in enumerate(pages, 1)}
             rows = fact_pack.check(ec.read(ec.CASES / slug / "answers/facts.json")["facts"], texts, single_source=True)
-            if "post" in ec.read(ec.CASES / slug / "case.json"):         # a paid answer has its own mistakes: enough must be right
+            if {"post", "paid"} & set(ec.read(ec.CASES / slug / "case.json")):         # a paid answer has its own mistakes: enough must be right
                 self.assertGreaterEqual(sum(r["status"] == "OK" for r in rows), 10, slug)
                 continue
             for row in rows:

@@ -31,6 +31,11 @@ NAME = re.compile(r"\b[A-Z][\w&'’.-]*[A-Za-z0-9]|\b[A-Z]{2,}\b")
 UNIT = {"crore": "cr", "points": "pts", "billion": "bn", "million": "mn", "trillion": "tn"}
 
 
+def rupees(text):
+    """one way to write rupees everywhere: a fact with "Rs 2,629" and a plan asked for ₹ gave "Worked example (₹) uses … Rs 2,629" (E-180)"""
+    return re.sub(r"\bRs\.?\s*(?=\d)", "₹", str(text or ""))
+
+
 SENTENCE = re.compile(r"(?<=[.!?;])\s+|\n")
 
 

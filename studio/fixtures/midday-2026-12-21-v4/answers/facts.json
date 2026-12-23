@@ -2,67 +2,124 @@
  "facts": [
   {
    "id": "F01",
-   "text": "Pre-listing shareholder lock-ins worth $103 billion across 142 recently listed companies end between 21 December 2026 and 31 March 2027",
-   "who": "IPO investors",
+   "text": "$103 billion of pre-listing shareholder lock-ins across 142 recently listed companies are scheduled to expire between 21 December 2026 and 31 March 2027, according to Nuvama Alternative & Quantitative Research (headed by Abhilash Pagaria).",
+   "who": "Indian retail investors tracking supply overhang in newly listed stocks",
    "sources": [
     "S01"
-   ]
+   ],
+   "why": "Lock-in periods on pre-listing shares are scheduled to lapse",
+   "background": "Lock-ins bar early shareholders from selling for a set period after an IPO.",
+   "compare": "Total value of pre-listing shares unlocking over the three-month window"
   },
   {
    "id": "F02",
-   "text": "Around 222.04 crore NSE shares, about 90% of its equity, come out of a six-month lock-in on 24 March 2027",
-   "who": "NSE shareholders",
+   "text": "The six-month lock-in for 222.04 crore NSE shares, about 90% of its outstanding equity, expires on 24 March 2027; at NSE's 17 December price of Rs 2,629, those shares are worth about Rs 5.84 lakh crore, making the exchange the biggest component of the upcoming unlock.",
+   "who": "Retail investors in NSE shares and traders watching supply overhang",
    "sources": [
     "S01"
-   ]
+   ],
+   "why": "Six-month lock-in on pre-listing NSE equity lapses on 24 March 2027",
+   "background": "NSE is India's National Stock Exchange; the lock-in covers pre-listing shareholders.",
+   "compare": "Approximately Rs 5.84 lakh crore valued at Rs 2,629 on 17 December"
   },
   {
    "id": "F03",
-   "text": "NSE shares were trading 47% above their IPO price of ₹1,785 on 17 December 2026",
-   "who": "NSE shareholders",
+   "text": "NSE shares were trading 47% above their IPO price of Rs 1,785, and at their 52-week high, based on the 17 December price of Rs 2,629.",
+   "who": "Retail investors holding or considering NSE shares ahead of the March unlock",
    "sources": [
     "S01"
-   ]
+   ],
+   "why": "NSE shares traded at their 52-week high after listing gains",
+   "background": "NSE listed at Rs 1,785 per share; pre-listing shareholders face a lock-in until March 2027.",
+   "compare": "IPO price of Rs 1,785 and 52-week high"
   },
   {
    "id": "F04",
-   "text": "The six-month lock-in on 142.78 crore SBI Funds Management shares, 70% of its equity, ends on 18 January 2027",
-   "who": "SBI Funds Management shareholders",
+   "text": "The three-month lock-in for around 1.89 crore NSE shares, representing less than 1% of its outstanding equity, expires on 21 December 2026 — a much smaller unlocking before the March event.",
+   "who": "Retail investors tracking NSE supply around the December date",
    "sources": [
     "S01"
-   ]
+   ],
+   "why": "Three-month lock-in on a small slice of NSE pre-listing shares expires",
+   "background": "Lock-ins on pre-listing shares are released in tranches after listing.",
+   "compare": "Less than 1% of outstanding equity versus ~90% unlocking in March 2027"
   },
   {
    "id": "F05",
-   "text": "SBI Funds Management was trading 7% below its IPO price of ₹574 on 17 December 2026",
-   "who": "SBI Funds Management shareholders",
+   "text": "The six-month lock-in for 142.78 crore SBI Funds Management shares, equivalent to 70% of its outstanding equity, expires on 18 January 2027; at its 17 December price of Rs 532, the unlocked shares are worth approximately Rs 75,957 crore.",
+   "who": "Retail investors in SBI Funds Management shares ahead of the January unlock",
    "sources": [
     "S01"
-   ]
+   ],
+   "why": "Six-month lock-in on SBI Funds Management pre-listing equity lapses",
+   "background": "SBI Funds Management is an asset manager whose shares listed at Rs 574.",
+   "compare": "Approximately Rs 75,957 crore valued at Rs 532 on 17 December"
   },
   {
    "id": "F06",
-   "text": "Aditya Infotech has gained 552% over its IPO price, and a lock-in on 2.36 crore shares, 20% of its equity, ends on 4 February",
-   "who": "Aditya Infotech shareholders",
+   "text": "Unlike NSE, SBI Funds Management was trading 7% below its IPO price of Rs 574, based on its 17 December price of Rs 532.",
+   "who": "Retail investors comparing IPO performance of NSE and SBI Funds Management",
    "sources": [
     "S01"
-   ]
+   ],
+   "why": "SBI Funds Management shares traded below the Rs 574 IPO price",
+   "background": "SBI Funds Management listed at Rs 574 per share; its lock-in opens in January 2027.",
+   "compare": "IPO price of Rs 574"
   },
   {
    "id": "F07",
-   "text": "Nuvama says not all of the $103 billion of shares will come for sale, because promoters and their group hold a sizable portion",
-   "who": "IPO investors",
+   "text": "Nuvama said the total value of the unlocking pertains to the total lock-up opening shares, but not all will come for sale as a sizable portion is held by Promoter & Group.",
+   "who": "Retail investors assessing whether the $103 billion wall means forced selling",
    "sources": [
     "S01"
-   ]
+   ],
+   "why": "A sizable portion of the unlocking shares is held by Promoter & Group",
+   "background": "Lock-in expiry frees pre-listing shares to trade, but holders choose whether to sell.",
+   "compare": "Total lock-up opening shares versus shares actually for sale"
   },
   {
    "id": "F08",
-   "text": "Jio Platforms' three-month lock-in on 3.62 crore shares, 0.4% of its equity, ends on 25 January",
-   "who": "Jio Platforms shareholders",
+   "text": "Aditya Infotech, the company behind CP Plus, has gained 552% over its IPO price; its lock-in for 2.36 crore shares, representing 20% of its outstanding equity, expires on 4 February 2027, with the shares worth approximately Rs 10,382 crore at the 17 December price of Rs 4,399.",
+   "who": "Retail investors watching multibagger IPO stocks for profit-booking",
    "sources": [
     "S01"
-   ]
+   ],
+   "why": "Lock-in on pre-listing shares expires after a large listing gain",
+   "background": "Aditya Infotech makes CP Plus surveillance products; its shares listed before the lock-in window.",
+   "compare": "IPO price of Rs 4,399 versus a 552% gain"
+  },
+  {
+   "id": "F09",
+   "text": "Azad Engineering, which has gained 420% over its IPO price of Rs 524, will see restrictions lifted on 1.18 crore shares, equivalent to 20% of its equity, on 29 December 2026.",
+   "who": "Retail investors watching multibagger IPO stocks for profit-booking",
+   "sources": [
+    "S01"
+   ],
+   "why": "Lock-in on pre-listing shares expires after a large listing gain",
+   "background": "Azad Engineering is a recently listed company whose shares have surged since listing.",
+   "compare": "IPO price of Rs 524 versus a 420% gain"
+  },
+  {
+   "id": "F10",
+   "text": "INDO-MIM, which has gained 221% from its IPO price, faces a six-month lock-in expiry on 8 February 2027 covering 28.62 crore shares, representing 58% of its outstanding equity, valued at around Rs 44,533 crore.",
+   "who": "Retail investors tracking large unlock events in outperforming IPO stocks",
+   "sources": [
+    "S01"
+   ],
+   "why": "Six-month lock-in on a large slice of equity expires after listing gains",
+   "background": "INDO-MIM is a recently listed company in the metal injection moulding business.",
+   "compare": "58% of outstanding equity unlocking versus current held equity base"
+  },
+  {
+   "id": "F11",
+   "text": "Dhoot Transmission faces a large unlock on 15 February 2027, when restrictions on 12.84 crore shares, representing 63% of its outstanding equity, are lifted; it is up 115% from its issue price.",
+   "who": "Retail investors watching large unlock events in outperforming IPO stocks",
+   "sources": [
+    "S01"
+   ],
+   "why": "Lock-in on a majority of outstanding equity expires after listing gains",
+   "background": "Dhoot Transmission is a recently listed auto-component company.",
+   "compare": "63% of outstanding equity unlocking versus current held equity base"
   }
  ]
 }
