@@ -38,6 +38,7 @@ PER_SECOND = {PRO15: 0.05, MINI: 0.08}
 # unavailable the loop stops with the error and SHAPES §5's code fallback applies.
 FALLBACK = {FAST: None, PRO: None, PRO15: None, MINI: None}
 FRAMES = 97                              # 1.0 pro takes 25 + 4n frames at 24 fps: 97 = 4.04 s
+SHORT = 49                               # 2.04 s for half the tokens at the same 720p (phase 19_short_clip, Archit 2026-12-23)
 POLL_S, WAIT_S = 6, 20 * 60
 
 
@@ -53,9 +54,9 @@ RIGID_LOCK = ("Rigid objects keep their shape and attachments throughout. Never 
             "Only named moving parts may rotate about their actual fixed axes. ")
 
 
-def video_prompt(action, still="", avoid=""):
+def video_prompt(action, still="", avoid="", short=False):
     """the action list + the house locks. `action` is the poster's motion.action (what moves and how); `still` names what must not;
-    `avoid` is why the last take was refused (engine/repair_round.py)."""
+    `avoid` is why the last take was refused (engine/repair_round.py). short: the two-second take, one cycle in it."""
     if not isinstance(action, str) or not action.strip() or len(action) > 1500:
         raise ImageError("Give a motion action of up to 1,500 characters: what moves in the picture and how.")
     keep = f" Everything else stays perfectly still: {still.strip().rstrip('.')}." if still and still.strip() else \
@@ -67,8 +68,9 @@ def video_prompt(action, still="", avoid=""):
             f"{RIGID_LOCK}"
             "Keep the exact art style, colours, lighting and framing of the image. Nothing is cut out or slid across the frame. "
             "No new objects, no text, no letters. The action is continuous and clearly visible from the first second to the "
-            "last, and it repeats in a steady rhythm: two full cycles in four seconds, each one ending back in the exact pose "
-            "and position of this picture, so the clip loops seamlessly. It never slows to a stop.")
+            "last, and it repeats in a steady rhythm: "
+            + ("one full cycle in two seconds, ending" if short else "two full cycles in four seconds, each one ending")
+            + " back in the exact pose and position of this picture, so the clip loops seamlessly. It never slows to a stop.")
 
 
 def _call(key, url, payload=None):
@@ -100,12 +102,12 @@ def _call(key, url, payload=None):
         raise OutcomeUnknown("Seedance did not answer.") from None
 
 
-def payload(model, prompt, plate_uri):
+def payload(model, prompt, plate_uri, frames_wanted=FRAMES):
     roles = ("first_frame", "last_frame") if model in LAST_FRAME else ("first_frame",)
     frames = [{"type": "image_url", "image_url": {"url": plate_uri}, "role": role} for role in roles]
     body = {"model": model, "content": [{"type": "text", "text": prompt}, *frames], "resolution": "720p", "watermark": False}
     if model in (FAST, PRO):
-        body.update(frames=FRAMES, camera_fixed=True)
+        body.update(frames=frames_wanted, camera_fixed=True)
     elif model == PRO15:
         body.update(duration=4, generate_audio=False)
     else:
@@ -145,6 +147,18 @@ def download(url):
         raise ImageError("The Seedance video could not be downloaded.") from None
 
 
+def bought(out, plate_sha, prompts, model=FAST):
+    """the receipt when the clip on disk was made from this plate by one of these prompts, else {}: such a clip is never paid again"""
+    try:
+        meta = json.loads(out.with_suffix(".seedance.json").read_text())
+        # Changing house wording alone must never trigger a second paid take.
+        known = {sha256(q.encode()).hexdigest() for p in prompts for q in (p, p.replace(RIGID_LOCK, "", 1))}
+        same = meta["prompt_sha256"] in known and (meta["plate_sha256"], meta.get("asked", meta["model"])) == (plate_sha, model)
+        return meta if same and meta["sha256"] == sha256(out.read_bytes()).hexdigest() else {}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
 def generate(root, directory, key, slug, spec, *, sleep=time.sleep):
     """spec: {"poster": <poster slug>, "name": <clip name>, "plate": <repo path>, "action": str, "still": str}.
     Writes studio/posters/<poster>/assets/seedance/<name>.mp4 + .seedance.json. The same plate and prompt are never paid twice."""
@@ -162,7 +176,8 @@ def generate(root, directory, key, slug, spec, *, sleep=time.sleep):
     plate_path = (root / str(plate)).resolve()
     if not plate_path.is_relative_to(folder.resolve()) or not plate_path.is_file():
         raise ImageError("The plate must be the poster's own rendered plate.")
-    prompt = video_prompt(spec.get("action"), spec.get("still") or "", spec.get("avoid") or "")
+    said, short = (spec.get("action"), spec.get("still") or "", spec.get("avoid") or ""), bool(spec.get("short")) and model in RATES
+    prompt = video_prompt(*said, short=short)
     content = plate_path.read_bytes()
     with Image.open(BytesIO(content)) as image:
         fmt = {"PNG": "png", "JPEG": "jpeg", "WEBP": "webp"}.get(image.format)
@@ -173,17 +188,10 @@ def generate(root, directory, key, slug, spec, *, sleep=time.sleep):
     out = out_dir / f"{name}.mp4"
     meta_path = out.with_suffix(".seedance.json")
     plate_sha, prompt_sha = sha256(content).hexdigest(), sha256(prompt.encode()).hexdigest()
-    if out.is_file() and meta_path.is_file():
-        try:
-            meta = json.loads(meta_path.read_text())
-            # Changing house wording alone must never trigger a second paid take.
-            previous_sha = sha256(prompt.replace(RIGID_LOCK, "", 1).encode()).hexdigest()
-            if meta.get("prompt_sha256") in (prompt_sha, previous_sha) and (meta.get("plate_sha256"), meta.get("asked", meta.get("model"))) == (plate_sha, model) \
-                    and meta.get("sha256") == sha256(out.read_bytes()).hexdigest():
-                return {"model": meta["model"], "path": out.relative_to(root).as_posix(), "reused": True,
-                        "last_frame": meta["model"] in LAST_FRAME}
-        except (OSError, ValueError, KeyError):
-            pass
+    meta = bought(out, plate_sha, [video_prompt(*said, short=x) for x in (True, False)], model)
+    if meta:
+        return {"model": meta["model"], "path": out.relative_to(root).as_posix(), "reused": True,
+                "last_frame": meta["model"] in LAST_FRAME}
     uri = f"data:image/{fmt};base64,{base64.b64encode(content).decode()}"
     asked, fallback = model, False
     # the task is on disk from the moment it is asked for: a crash or a timeout while it renders picks the same task up again
@@ -210,7 +218,7 @@ def generate(root, directory, key, slug, spec, *, sleep=time.sleep):
         sent.write_text(json.dumps({**ask, **paid_calls.stamp()}) + "\n")
         while True:
             try:
-                created = _call(key, TASKS, payload(model, prompt, uri))
+                created = _call(key, TASKS, payload(model, prompt, uri, SHORT if short else FRAMES))
                 break
             except ModelNotOpen:
                 if spec.get("strict_model") or not FALLBACK.get(model):
@@ -229,7 +237,7 @@ def generate(root, directory, key, slug, spec, *, sleep=time.sleep):
         task = wait(key, task_id, sleep=sleep)
     video = download((task.get("content") or {}).get("video_url"))
     tokens = (task.get("usage") or {}).get("completion_tokens")
-    seconds = task.get("frames", FRAMES) / 24 if task.get("frames") else float(task.get("duration") or 4)
+    seconds = task["frames"] / 24 if task.get("frames") else float(task.get("duration") or 4)
     receipt = {"model": "seedance", "provider_model": model, "role": "cover-motion",
                "tokens": tokens if isinstance(tokens, int) else None, "tokens_partial": not isinstance(tokens, int),
                "videos": 1, "seconds": round(seconds, 2), "spend": estimate(model, tokens, seconds), "currency": "USD",

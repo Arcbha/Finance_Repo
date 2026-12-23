@@ -119,7 +119,7 @@ def test_card_shows_what_nobody_read(tmp_path, monkeypatch):
     text = "\n".join(run_report.card_lines(got))
     assert got["build"]["use"]["codex_pct"] is None and "| Codex session % | not recorded |" in text
     assert got["build"]["use"]["sol_calls"] == 1 and got["build"]["use"]["commands"] == 0 and got["build"]["use"]["opus_calls"] == 1
-    assert "| Claude session % | 6 | — | 6 ✗ over | 5 |" in text and "none of 1 finished" in text
+    assert "| Claude session % | 6 | — | 6 ✗ over | 5 |" in text and "none of 1 publishable" in text
 
 
 def test_a_build_without_a_receipt_is_unknown_not_free(tmp_path, monkeypatch):
