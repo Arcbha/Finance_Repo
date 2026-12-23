@@ -41,3 +41,10 @@ def test_a_price_fall_says_of_what():
 
 def test_the_writer_is_not_offered_what_the_check_refuses():
     assert "literal|metaphor" not in sb.SYSTEM and "never a metaphor" in sb.SYSTEM
+
+
+def test_a_row_without_a_change_prints_nothing():
+    import compose
+    s = merged({"rows": [{"name": "Points", "value": "349.60", "change": None}]}, block="rows", picture=REAL)
+    assert s["rows"] == [{"name": "Points", "value": "349.60"}]
+    assert compose.mk(None) == "" and compose.mk(0) == "0"
