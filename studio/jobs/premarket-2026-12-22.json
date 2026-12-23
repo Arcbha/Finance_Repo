@@ -202,17 +202,17 @@
     },
     "tokens": {
       "input": 6,
-      "output": 5292,
-      "cache_read": 16787,
-      "cache_write": 26781,
-      "total": 48866
+      "output": 5557,
+      "cache_read": 16778,
+      "cache_write": 26889,
+      "total": 49230
     },
     "minutes": 0.6,
     "failovers": 0,
-    "finished": "2026-12-22T20:55:57+00:00",
+    "finished": "2026-12-23T12:08:50+00:00",
     "kind": "revise",
-    "total_pct": 27.0,
-    "runs": 10
+    "total_pct": 28.0,
+    "runs": 11
   },
   "heartbeat": "2026-12-22T12:02:07Z",
   "publish": "needs-repair",

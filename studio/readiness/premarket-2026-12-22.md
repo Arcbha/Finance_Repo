@@ -1,8 +1,8 @@
-# Readiness · premarket-2026-12-22 · 2026-12-23T02:22+05:30
+# Readiness · premarket-2026-12-22 · 2026-12-23T17:37+05:30
 
-**partial optimisation trial** · model calls for this report: 0
+**optimised trial** · model calls for this report: 0
 
-Deployed: `d3052135` build-now: running build-20261223-021256-premarket-2026-12-22 (2026-12-23T02:20:50+05:30)
+Deployed: `8037314e` build-now: running build-20261223-162832-premarket-2026-12-22 (2026-12-23T16:32:02+05:30)
 
 ## Deployed pieces
 - ✓ PR 4 · execution limits (Sol/Sonnet/Opus)
@@ -12,15 +12,36 @@ Deployed: `d3052135` build-now: running build-20261223-021256-premarket-2026-12-
 - ✓ P0-B · market-data gate
 - ✓ P0-C · DeepSeek containment
 
+## Who makes each stage
+**every stage runs from code, at most 10 model calls before any repair round; a failure stops with its cause**
+
+- readiness: Python
+- market: Python
+- selection: Python
+- facts: DeepSeek, structured call (≤ 2)
+- plan: Sol, structured call (≤ 2)
+- slides: DeepSeek, structured call (≤ 3)
+- copy: Python
+- creative: Opus, structured call (≤ 2)
+- layout: Python
+- options: Seedream pictures, ordered by Python
+- pick: Python
+- art: Seedream pictures, ordered by Python
+- render: Python
+- loop: Seedance clip, ordered by Python
+- review: Sonnet, structured call (≤ 1)
+- certify: Python
+- done: Python
+
 ## Switches for this slug
 - structured plan (Sol, editorial_coordinator): on
 - one creative call (Opus, creative_director): on
 - combined review (Sonnet, cold_read): on
 - provider hold (no migration): on
 - DeepSeek containment: on
-- 2_slide_build · slide copy through the structured path: off
-- 3_fact_pack · batched facts: off
-- 4_cover_build · cover layout in Python: off
+- 2_slide_build · slide copy through the structured path: on
+- 3_fact_pack · batched facts: on
+- 4_cover_build · cover layout in Python: on
 
 ## Routing
 - mode planner · workers deepseek · planner order sol → claude-sonnet
@@ -36,20 +57,13 @@ Deployed: `d3052135` build-now: running build-20261223-021256-premarket-2026-12-
 - session 2026-12-21 · mode observe · in: Nifty 50 25562.55 (-0.65%), Sensex 83277.82 (-0.45%)
 
 ## Limits
-- plan: ['sol', 'claude-sonnet'] ≤ 3 calls, ≤ 1 turns
+- plan: ['sol', 'claude-sonnet'] ≤ 2 calls, ≤ 1 turns
 - creative: ['claude-opus'] ≤ 2 calls, ≤ 6 turns
 - review: ['claude-sonnet'] ≤ 1 calls, ≤ 16 turns
 - DeepSeek on this post: kind limits enforced, ≤ 5 repairs per edition, ≤ 2 attempts per slide, identical repairs refused
 
 ## Legacy paths still enabled
-- Flash agent loop for slide copy through the structured path (2_slide_build off)
-- Flash agent loop for batched facts (3_fact_pack off)
-- Flash agent loop for cover layout in Python (4_cover_build off)
-
-## Not active (why this is partial)
-- 2_slide_build · slide copy through the structured path
-- 3_fact_pack · batched facts
-- 4_cover_build · cover layout in Python
+- none
 
 ## Warnings
 - DeepSeek: no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)

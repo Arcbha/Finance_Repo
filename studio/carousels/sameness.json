@@ -128,7 +128,11 @@
     "unbranded memory stick and unbranded running shoe on a flat trail rock with doodle droop lines",
     "real wooden trail signpost on a ridge with blank boards and lime trail",
     "headline and body over a photo band at the foot (slides 2, 6 and 7)",
-    "photo band across the upper half with headline and body below (slides 3 and 5)"
+    "photo band across the upper half with headline and body below (slides 3 and 5)",
+    "single microchip macro photo in a full-width band on the lower half",
+    "cleanroom aisle photo in a full-width band above the headline",
+    "lit factory hall at night in a full-width band at the foot",
+    "storage tank silhouettes against a sunset in a band at the foot"
    ],
    "concepts": [
     "frame",
@@ -554,7 +558,8 @@
     "top-left headline stack over body beneath",
     "plain pale paper slide with headline over body",
     "headline over body text stack",
-    "cover still poster headline stacked top-left (no loop)"
+    "cover still poster headline stacked top-left (no loop)",
+    "centred headline and body column over a bare ground"
    ],
    "concepts": [
     "block",
@@ -3328,7 +3333,8 @@
     "box rocking side to side in a loop (video cover)",
     "looping video cover rocking a photograph",
     "looping cover video over a photograph",
-    "looping video cover of a miniature clay-model street scene"
+    "looping video cover of a miniature clay-model street scene",
+    "looping video cover of a clay miniature scene"
    ],
    "concepts": [
     "cover",
@@ -8707,7 +8713,9 @@
   },
   "E982": {
    "name": "shuttered miniature shopfront in the middle of the cover",
-   "aliases": [],
+   "aliases": [
+    "clay miniature shopfront with a closed roller shutter, centre of the cover"
+   ],
    "concepts": [
     "cover",
     "middle",
@@ -8718,7 +8726,9 @@
   },
   "E983": {
    "name": "clay shopkeeper figure holding a key at the left of the shutter",
-   "aliases": [],
+   "aliases": [
+    "clay shopkeeper figure holding an oversized key, left of the cover"
+   ],
    "concepts": [
     "clay",
     "figure",
@@ -8730,7 +8740,9 @@
   },
   "E984": {
    "name": "wedge ramp spilling a pile of microchips from the right edge",
-   "aliases": [],
+   "aliases": [
+    "wedge ramp pouring microchips in from the right edge of the cover"
+   ],
    "concepts": [
     "edge",
     "microchip",
@@ -8783,7 +8795,9 @@
   },
   "E989": {
    "name": "container stacks and cranes framed by a dark doorway",
-   "aliases": [],
+   "aliases": [
+    "port containers and cranes framed by a dark doorway above the headline"
+   ],
    "concepts": [
     "container",
     "cran",
@@ -8791,6 +8805,19 @@
     "doorway",
     "frame",
     "stack"
+   ]
+  },
+  "E990": {
+   "name": "small round logo badge floating under centred body copy",
+   "aliases": [],
+   "concepts": [
+    "badge",
+    "body",
+    "centr",
+    "copy",
+    "disc",
+    "float",
+    "logo"
    ]
   }
  },

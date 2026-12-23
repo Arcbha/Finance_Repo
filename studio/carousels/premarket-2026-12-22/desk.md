@@ -12,3 +12,17 @@ Why: The figures hold, but the cover is dated to a session that has already happ
 Cold read: FAIL — 14 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 4 fixes
+
+## Final · combined review (2026-12-23T12:08:55+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: d90c81037d929371
+
+- Fix slide 1: Change the label '22 December · Open' to '23 December · Open', and replace the dek with: 'Advanced Micro Devices fell 8% and South Korea's Kospi fell 2.2% on Tuesday.'
+- Fix slide 2: Replace the headline 'Amd shares sink 8% vs previous close' with 'Advanced Micro Devices shares sink 8% vs previous close'.
+- Fix slide 4: Replace the dek with: 'Vedanta Aluminium shareholders on the 29 December record date could qualify.'
+
+Why: The cover date is wrong, AMD is miscapitalised and not named in full, the buyback omits its record date, and slide 2's GIFT Nifty reading differs from the pack's later F90 reading (25,476.00, -0.05% at 17:31 IST on 23 December), so code should recheck it and whether this opening post is now stale.
+Cold read: FAIL — 14 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 4 fixes
