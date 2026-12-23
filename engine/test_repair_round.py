@@ -1038,3 +1038,26 @@ def test_both_reviews_know_the_rules_their_wording_meets():
     for text in (cold_read.DESK, recheck.DESK):
         flat = " ".join(text.split())
         assert all(x in flat for x in ("a headline holds a name or a figure", "do not ask to reword or delete it", "check its figures", "word limit"))
+
+
+# ---- run 14 of premarket-2026-12-23: the body the desk asked to replace was skipped (E-183)
+
+BODY_ASK = "Replace the body, which repeats the dek, with: 'Each old share is a smaller part now.'"
+
+
+def test_the_first_answers_other_fields_come_with_the_second(post, monkeypatch):
+    desk(post, BODY_ASK + " Say the dek more plainly.")
+    first = {"2": {"set": {"dek": "New shares went at ₹220 apiece, and ₹99 more.", "copy": ["Each old share is a smaller part now."]}}}
+    tries(post, monkeypatch, first, {"2": {"set": {"dek": "For Capri shareholders, new shares went at ₹220 apiece."}}})
+    r = rr.after_failure(SLUG, "review")
+    s = words(post)[1]
+    assert r["retry"] and s["copy"] == ["Each old share is a smaller part now."] and s["dek"].endswith("went at ₹220 apiece.")
+
+
+def test_a_body_the_desk_asked_to_replace_and_nobody_did_is_not_repaired(post, monkeypatch):
+    desk(post, BODY_ASK + " Say the dek more plainly.")
+    only = {"2": {"set": {"dek": "For Capri shareholders, new shares went at ₹220 apiece."}}}
+    tries(post, monkeypatch, only, only, only)
+    r = rr.after_failure(SLUG, "review")
+    assert not r["retry"] and "the body still has the old words" in r["left"][0]["what"]
+    assert words(post)[1]["dek"] == only["2"]["set"]["dek"]

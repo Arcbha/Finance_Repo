@@ -58,11 +58,12 @@ The DESK FINAL{pack}. You are the desk editor who knows the story. Judge {these}
 - dates and IST times are right; companies by their full listed name; no hype, no advice; the source outlet is never named;
 - what the last review asked for is settled, in its words or in others: {asked}
   Wording that broke a rule below was changed on purpose: judge what the slide says now, never ask for the same words again.
-At most 3 fixes, each naming the slide and the exact change. Wording you propose is checked by code: it uses only figures of CONFIRMED
+{changes}At most 3 fixes, each naming the slide and the exact change. Wording you propose is checked by code: it uses only figures of CONFIRMED
 facts, keeps the slide's `who` in its words, at most 16 words a sentence and 2 sentences in a dek, stays within the slide's word limit
 given in the pack, and prints no figure another inner slide already prints; a headline holds a name or a figure. The sentence that starts
 "GIFT Nifty" is written by code from market data and stands in every pre-market post: check its figures, do not ask to reword or delete
-it. If slide 3 is among them, describe it in "slide3" in one full
+it. Slide 3 shows the cover's character or object again, in a new pose, and carries the follow footer: both are the editor's rule, so do not
+ask for another picture there because it does not show the slide's subject. If slide 3 is among them, describe it in "slide3" in one full
 sentence: what its picture shows, how it carries the words, whether every line reads in full.
 Key: "desk": {{"figures": [{{"slide": 2, "figure": "25,728.55", "fact": "F01 or none", "ok": true}}],
 "fixes": [{{"slide": 4, "change": "…"}}], "slide3": "…", "voice": "PASS or FAIL", "verdict": "PASS or FIX", "why": "one sentence"}}"""
@@ -134,6 +135,16 @@ def asked_before(old, changed):
     return "; ".join(out)[:1500] or "nothing in words"
 
 
+def since(slug, job):
+    """what the round changed on these slides. The first review saw the rest of them: run 14 of premarket-2026-12-23 was stopped for a
+    picture it had passed eight minutes earlier (E-183). A wrong or misleading line blocks wherever it stands"""
+    row = repair_round.current(ROOT / "studio/carousels" / slug).get("stages", {}).get("review") or {}
+    done = "; ".join(str(x) for x in row.get("fixed") or [])[:900]
+    return f"- changed since that review: {done}. It saw and passed the rest of these slides, " \
+        f"{'the other pictures' if job['pictures'] else 'their pictures'} included: open that again only for a wrong figure, date or name, or for a line that misleads;\n" \
+        if done else ""
+
+
 def parts(slug, job, attached):
     """(the blind reading, everything after it, [(label, picture)] for each). attached: the pictures travel in the message
     (cold_read's inline review); else the prompt names the files to Read"""
@@ -161,7 +172,7 @@ def parts(slug, job, attached):
         more.append(("Recent posts", recent))
         keys.append("freshness")
     pack = cold_read.desk_pack(slug)
-    rest += DESK.format(these=these, asked=asked_before(job["old"], n),
+    rest += DESK.format(these=these, changes=since(slug, job), asked=asked_before(job["old"], n),
                         pack=": the pack is at the end of this message" if attached else f": now Read {rel(pack)}")
     if motion_open(slug):
         strip = d / "cold-read/loop-strip.jpg"

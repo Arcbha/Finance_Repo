@@ -93,7 +93,8 @@ At most 3 fixes, each naming the slide and the exact change. Wording you propose
 CONFIRMED facts, keeps the slide's `who` in its words, at most 16 words a sentence and 2 sentences in a dek, stays within the slide's
 word limit given in the pack, and prints no figure another inner slide already prints; a headline holds a name or a figure. The
 sentence that starts "GIFT Nifty" is written by code from market data and stands in every pre-market post: check its figures, do not ask
-to reword or delete it. Also describe, for the review record, in one full sentence each:
+to reword or delete it. Slide 3 shows the cover's character or object again, in a new pose, and carries the follow footer: both are the editor's rule, so do not
+ask for another picture there because it does not show the slide's subject. Also describe, for the review record, in one full sentence each:
 "slide3" (what slide 3's picture shows, how it carries the words, whether every line reads in full) and "rule" (the house rule
 above you checked hardest and what on which slide met or broke it). Add one more key to the same JSON object:
 "desk": {{"figures": [{{"slide": 2, "figure": "25,728.55", "fact": "F01 or none", "ok": true}}],
