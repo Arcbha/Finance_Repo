@@ -47,7 +47,7 @@ class SavedStories(unittest.TestCase):
         wrong = status("SBI Funds Management shares were trading 47% above their IPO price", "Shiprocket's lock-in covers 70% of its equity",
                        "Moneyview shares worth Rs 5,513 crore unlock")
         self.assertNotIn("OK", wrong)
-        plain = status("Nuvama said that not all locked-in shares will come for sale, as a sizable portion is held by Promoter & Group.",     # no figure (E-181)
+        plain = status("Nuvama said that not all locked-in shares will come for sale, as a sizable portion is held by Promoter & Group.",     # no figure (E-186)
                        "Nuvama said all locked-in shares will come for sale, as a sizable portion is held by Promoter & Group.")
         self.assertEqual(plain, ["OK", "HOLD"])
 

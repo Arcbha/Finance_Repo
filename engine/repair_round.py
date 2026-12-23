@@ -652,6 +652,8 @@ def writing(spec, n):
     import voice
     out = {re.sub(r"\d[\d,.]*|‘[^’]*’", "#", x): x for x in editorial.writing_issues(spec) if x.startswith(f"slide {n}: ")}
     lines = [x for v in printed(spec["slides"][n - 1]).values() for x in (v if isinstance(v, list) else [v]) if isinstance(x, str)]
+    # a figure told twice on one slide: read by the render's audit, or by the paid reader after it (slide 3, run 14 of premarket-2026-12-23)
+    out.update({f"copy {x}": x for x in editorial.copy_issues([x for x in lines if not x.startswith("GIFT Nifty")])})
     if spec["slides"][n - 1].get("block") == "para" and len(" ".join(spec["slides"][n - 1].get("copy") or [])) > gift_nifty.FULL:
         out["paragraph"] = f"the paragraph is over {gift_nifty.FULL} characters, more than its three lines hold"
     return {**out, **{f"voice {p}": f"“{p}” stands in a newspaper page we keep: say it in other words" for _, p in voice.copied(" \n ".join(lines))}}
@@ -827,19 +829,31 @@ def copy_fixes(d, spec, per_slide, cover=None):
             break
         if not reused:
             book(d, name, usage)
-        again_now, again, fixed = bool(again), {}, {}
+        again_now, before, again, fixed = bool(again), again, {}, {}
         for n, found in sorted(todo.items()):
             got = answer.get(str(n))
             patch = got.get("set") if isinstance(got, dict) else None
-            note, why = one_answer(spec, n, found, patch, pack, cover)
+            (first, no), was = before.get(n, (None, "")), json.loads(json.dumps(spec["slides"][n - 1]))
+            note, why = "", "not tried"
+            # the second answer often holds only the field it was told off for: the others of the first answer come along (E-183)
+            if n > 1 and isinstance(first, dict) and isinstance(patch, dict) and set(first) - set(patch):
+                note, why = one_answer(spec, n, found, {**first, **patch}, pack, cover)
+            if why:
+                note, why = one_answer(spec, n, found, patch, pack, cover)
+            if why and why != "empty answer" and n > 1 and isinstance(first, dict) and isinstance(patch, dict):
+                patch = {**first, **patch}              # by field, the body of the first answer may stand where the second's dek does not
             # too long goes to the short try whole: run 9 of premarket-2026-12-23 kept slide 5's new body, called it fixed, and the desk's
             # dek, three words over, was never set (E-166)
             if why and again_now and (name.endswith("short") or not TOO_LONG.search(why)) and n > 1 and isinstance(patch, dict) and len(patch) > 1:
                 note, why, rest = by_field(spec, n, found, patch, pack, why)
                 # a headline or dek a finding asked for is still the old one: run 12 of premarket-2026-12-23 kept slide 5's new body and
                 # called it repaired, with "must hold the shares by 29 December" still in the dek (E-179)
-                if note and set(rest) & repair.unlocked(spec["slides"][n - 1], [f["what"] for f in found]):
+                if note and set(rest) & asked_fields(spec["slides"][n - 1], found):
                     parts[n], patch, why = note, {k: patch[k] for k in rest}, "; ".join(rest.values())
+            if why == "empty answer" and n in parts:
+                why = no                        # nothing new came: what was still open stays open
+            if not why and (same := untouched(was, spec["slides"][n - 1], found)):
+                parts[n], why = "; ".join(x for x in (parts.get(n), note) if x), f"the {same} still has the old words, and the desk asked to replace them"
             if why:
                 again[n] = (patch, why)
             else:
@@ -856,6 +870,30 @@ def copy_fixes(d, spec, per_slide, cover=None):
             break
     done = {**parts, **{n: f"{parts[n]}; {w}" if n in parts else w for n, w in done.items()}}
     return done, {n: why for n, (_, why) in again.items()}
+
+
+REPLACE = re.compile(r"\b(?:replace|rewrite|reword|change|shorten)\s+(?:slide \d+'s |the )?(headline|heading|dek|body)\b", re.I)
+
+
+def replaced(s, what):
+    """the fields a desk finding asks to replace"""
+    return {{"headline": "heading", "body": BODY.get(s.get("block"), "copy")}.get(m[1].lower(), m[1].lower()): m[1].lower()
+            for m in REPLACE.finditer(what)} if what.startswith("desk: ") else {}
+
+
+def asked_fields(s, found):
+    """the fields the findings want changed. "Replace the body, which repeats the dek" asks for the body alone"""
+    return {k for f in found for k in replaced(s, f["what"]) or repair.unlocked(s, [f["what"]])}
+
+
+def untouched(old, new, found):
+    """a field the desk asked to replace that still has its old words. Run 14 of premarket-2026-12-23 was asked for a new body on slide 3,
+    got a new dek, and called the slide repaired: the second review stopped on the old body (E-183)"""
+    for f in found:
+        for k, name in replaced(new, f["what"]).items():
+            if new.get(k) and new.get(k) == old.get(k):
+                return name
+    return ""
 
 
 def by_field(spec, n, found, patch, pack, why):

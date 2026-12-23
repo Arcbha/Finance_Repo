@@ -276,7 +276,7 @@ def problems(n, s, prev, nxt, pack, allowed):
 def blame(issue, slides):
     """the slide that can act on "slide 4: 222.04 crore already said on slide 3": when slide 4 says it in its locked headline or dek
     and slide 3 only in the body a call wrote, slide 3 leaves it out. Paid midday test of 2026-12-24: slide 4 was asked five times
-    for a change it may not make (E-181)"""
+    for a change it may not make (E-186)"""
     m = re.match(r"slide (\d+): (.+?) already said on slide (\d+) ", issue)
     if not m:
         return issue
@@ -673,7 +673,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         print(f"round {rnd + 1}: {len(ask_nums)} slide(s) asked, {len(todo) - len(fails)}/{len(todo)} valid")
         if not fails and not (unclear and rnd == 0):
             break
-    for n in sorted(fails or {}):          # the plan's own line passed Sol's checks: better than stopping the post (E-181)
+    for n in sorted(fails or {}):          # the plan's own line passed Sol's checks: better than stopping the post (E-186)
         s, own = spec["slides"][n - 1], start[n].get("copy")
         if s.get("lockedCopy") and s.get("block") in (None, "", "para") and own and own != s.get("copy"):
             had, s["copy"] = s.get("copy"), own

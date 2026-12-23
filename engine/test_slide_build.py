@@ -91,7 +91,7 @@ class SlideBuild(unittest.TestCase):
         self.assertEqual(found(spec), [])
 
     def test_the_slide_that_can_change_is_asked(self):
-        """paid midday test of 2026-12-24: slide 4's locked dek held the figure, slide 3's written body repeated it, slide 4 was asked (E-181)"""
+        """paid midday test of 2026-12-24: slide 4's locked dek held the figure, slide 3's written body repeated it, slide 4 was asked (E-186)"""
         said = "slide 3: 222.04 crore already said on slide 2 — give it one home and say something new"
         slides = [{}, {"lockedCopy": {"heading": "The exchange unlocks 90%"}}, {"lockedCopy": {"dek": "222.04 crore shares at ₹2,629"}}]
         self.assertTrue(slide_build.blame(said, slides).startswith("slide 2: leave 222.04 crore out"))

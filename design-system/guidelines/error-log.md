@@ -1875,7 +1875,7 @@ name the desk gives is written by code on every inner slide that shortens it, un
 - Cause: the heading is the planner's, locked. The model is told the repeat, but the price is the slide's own fact, so it keeps it in the body.
 - Rule: code takes a figure out of the body when the heading or dek already gives it (`slide_build.heading_echo`, after every round), with its "to/at/of" and its unit; a line left with fewer than five words goes when another remains. The "% vs previous close" market line stays whole. Test in engine/test_slide_build.py.
 
-## E-181 · 2026-12-24 · Five calls asked a slide for a change it may not make, and the post stopped
+## E-186 · 2026-12-24 · Five calls asked a slide for a change it may not make, and the post stopped
 
 - **Symptom:** the third paid midday test stopped at the slide words. Slide 4: "59 words (≤ 50) · 222.04 crore already said on slide 3".
 - **Cause:** slide 4 holds the figure in its locked dek; slide 3's body, written by the call, repeated it. The repeat was reported on slide 4,
@@ -1884,3 +1884,12 @@ name the desk gives is written by code on every inner slide that shortens it, un
   is used if it passes. A fact without a figure counts for a deep dive when one passage of the article says it (`fact_pack.stated`): the caveat
   that not all of the shares will be sold was held back three times.
 - **Check:** `engine/test_slide_build.py`, `engine/test_edition_case.py`; the case `midday-2026-12-21-v4` holds this test's facts and plans.
+
+## E-183 · 2026-12-24 · A line the desk asked to replace was skipped, and slide 3's own picture was refused
+**Symptom.** Run 14 of premarket-2026-12-23 stopped in its second review on slide 3: the body still repeated the dek, and a hot-air balloon
+stood on a story about chips.
+**Cause.** The first answer held a good body and a dek without the slide's group. The second held only the dek, and the slide was called repaired. The
+balloon is the cover's object, which slide 3 has to show again; neither review was told, and the second reopened a picture the first had passed.
+**Rule.** The fields of a refused answer come along with the next one. A field the desk asked to replace counts as repaired only with new words. Both
+reviews know slide 3's rule. The second is told what changed, and opens the rest only for a wrong figure, date or name, or a misleading line.
+**Check.** `engine/test_repair_round.py` (last two), `engine/test_recheck.py`.

@@ -255,7 +255,7 @@ def dated(text, source):
 
 def stated(text, source):
     """a fact without a figure ("not all of these shares will come for sale, promoters hold a sizable portion"): one passage of the
-    source, two sentences at most, holds four in five of its words and says yes or no, up or down, as it does (E-181)"""
+    source, two sentences at most, holds four in five of its words and says yes or no, up or down, as it does (E-186)"""
     said = lambda t: set(re.findall(r"[a-z]{4,}", t.lower()))  # noqa: E731
     way = lambda t: tuple(bool(r.search(re.sub(r"\w-up\b", "", t))) for r in (fig_meaning.NEG, fig_meaning.UP, fig_meaning.DOWN))  # noqa: E731
     want, parts = said(text), re.split(r"(?<=[.!?])\s+|\n+", source)
