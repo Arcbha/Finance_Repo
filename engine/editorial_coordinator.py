@@ -675,10 +675,14 @@ def validate(plan, n, notes, slug="", skeleton=None):
     if lt not in LOCKIN:
         out.append(f"structure: LOCK-IN type must be one of {', '.join(LOCKIN)}")
     try:                         # the audit's "Writing: named" rule on every headline, before any render (test 6: the cover's
-        from editorial import headline_issues                  # "Gold slips abroad, rupee matters at home" named nothing)
+        from editorial import definition_issues, glossary_terms, headline_issues, jargon_issues, referent_issues   # "Gold slips abroad, rupee matters at home" named nothing)
         import grammar               # line by line, as the render reads it: joined, a bullet's first word passed for a name (E-137)
         lines = [w for x in slides for w in grammar.words_of([x.get(k) for k in ("heading", "dek", "rows", "items", "bullets", "copy")])]
         out += headline_issues([(x["n"], x.get("heading", "")) for x in slides if x["n"] < n], lines)
+        # the plan's heading and dek are locked, so a pointless "It …" or a glued definition in them is caught here (E-167)
+        printed_lines = [(x["n"], [x[k] for k in ("heading", "dek") if isinstance(x.get(k), str) and x[k].strip()]) for x in slides if x["n"] < n]
+        out += referent_issues(printed_lines) + definition_issues(printed_lines, glossary_terms())
+        out += jargon_issues([(k, x) for k, xs in printed_lines for x in xs])
     except ImportError:
         pass
     out += contradictions(plan, notes)

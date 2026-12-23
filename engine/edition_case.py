@@ -237,6 +237,23 @@ def switches(sb, slug, like):
     write(sb / "studio/model-routing.json", routing)
 
 
+def own_faces(sb):
+    """a saved photo per person: with one stand-in face for everybody, a post with two leaders shows the same picture twice"""
+    photos = sorted(p.resolve().as_uri() for d in ("assets/leaders", "assets/seedream") for p in (ROOT / "studio/carousels").glob(f"*/{d}/*.png"))
+    f = sb / "engine/leaders.py"
+    text = re.sub(r"fetch=lambda \*a: .*?\):\n", "fetch=lambda *a: saved_face(*a)):\n", f.read_text(), count=1)
+    f.write_text(text.replace('if __name__ == "__main__":', f"""FACES, SEEN = {photos!r}, []
+
+
+def saved_face(person, *_):
+    if person not in SEEN:
+        SEEN.append(person)
+    return FACES[SEEN.index(person) * 7 % len(FACES)], "https://example.invalid/stand-in-photo"
+
+
+if __name__ == "__main__":""", 1))
+
+
 def run(slug, until=None, keep=None):
     """one case from `market` to `done` → the report"""
     import rehearse as rh
@@ -252,6 +269,7 @@ def run(slug, until=None, keep=None):
         if spec.get("like"):
             switches(sb, slug, spec["like"])
         offline_web(sb)
+        own_faces(sb)
         sys.path.insert(0, str(sb / "engine"))
         relay = Relay(case / "answers")
         plans, answer = replies(case / "answers", "plan"), read(case / "answers/creative.json")

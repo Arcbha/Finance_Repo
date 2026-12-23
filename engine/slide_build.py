@@ -259,6 +259,18 @@ def check_all(spec, nums, pack, allowed):
         p = problems(n, sl[n - 1], sl[n - 2] if n > 1 else None, sl[n] if n < len(sl) else None, pack, allowed)
         if p:
             bad[n] = p
+    import carousel                 # the audit's copy gates, read here before any picture is bought (E-167)
+    import editorial
+    import grammar
+    lines = [(n, str(w).replace("*", "")) for n, s in enumerate(sl, 1) if s.get("type") != "end"
+             for w in grammar.words_of([s.get(k) for k in ("kicker", "heading", "dek", "rows", "items", "bullets", "copy", "line")])]
+    names = [c for c in (spec.get("practical") or {}).get("companies") or [] if len(c.split()) > 1]
+    found = editorial.writing_issues(spec) + editorial.jargon_issues(lines) + [x for c in names for x in carousel.short_names([c], lines, "")]
+    for x in found:
+        m = re.match(r"slide (\d+): ", x)
+        n = int(m.group(1)) if m else 0
+        if n in nums and x.split(": ", 1)[1] not in bad.get(n, []):
+            bad.setdefault(n, []).append(x.split(": ", 1)[1])
     return bad
 
 

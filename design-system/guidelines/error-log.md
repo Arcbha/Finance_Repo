@@ -1689,3 +1689,21 @@ a name; "Brent" counted as no name because no line used it mid-sentence. The rea
 **Rule.** A repaired slide is checked against the writing rules before it is accepted, and asked again with the reason. Market names are names
 wherever they stand. The house's two follow calls are never a repeat.
 **Check.** `engine/test_repair_round.py` (last two).
+
+## E-166 · 2026-12-23 · Correct figures and plain words refused by checks that read names too narrowly
+**Symptom.** On three saved 21 December stories the fact check threw out 5 of 19 correct figures, and on three real pre-market posts it kept
+28 of 42 facts where 32 were backed. "Drivers rent the battery" failed as a shortened "Battery Smart".
+**Cause.** The check wanted the company's name in the same sentence as its figure, did not read "Rs" as ₹ or "risen/grew/fallen" as a
+direction, and split a clause at "as much as". The short-name check ignored capitals.
+**Rule.** In a source article only, a sentence about "the stock", "the company" or "its" belongs to the last company named, else the headline's.
+A slide's own words still name the owner. A short name counts as written or in capitals.
+**Check.** `engine/test_edition_case.py`.
+
+## E-167 · 2026-12-23 · The writing rules were first read at the render, after every picture was bought
+**Symptom.** Three rehearsed stories (midday, evening, post-market) passed the plan, words and copy stages and all stopped at the render on
+"Writing: named, one home, no gloss": a glued definition, a slide opening on "It", a line ending on "this". The next run stopped there on
+"Jargon explained".
+**Cause.** The slide words call and the plan never ran that gate (the plan knew only its headline part).
+**Rule.** `slide_build.check_all` runs the audit's own `editorial.writing_issues`, `jargon_issues` and `carousel.short_names` on the slides it wrote, so the words call fixes them; the
+plan is refused for a locked headline or dek that opens on "It/This" or is a definition.
+**Check.** `engine/test_edition_case.py::WritingRulesBeforePictures` · `python3 engine/edition_case.py run all`.

@@ -244,6 +244,35 @@ def cover_lines(s):
     return [p[k] for k in ("title", "headline", "dek", "sub") if isinstance(p.get(k), str) and p[k].strip()]
 
 
+def glossary_terms():
+    import json
+    from pathlib import Path
+    return list(json.loads((Path(__file__).resolve().parents[1] / "studio/glossary.json").read_text())["terms"]) + ["Fed", "Federal Reserve"]
+
+
+EXPLAINS = re.compile(r":|\bis\b|\bare\b|\bmeans\b|\(|\s—\s|\bso\b|, which\b", re.I)
+
+
+def jargon_issues(copy_by):
+    """copy_by: [(slide no., line)] in reading order. A trade word is explained in the sentence that first uses it (gate "Jargon
+    explained"); the cover may use one bare"""
+    import json
+    from pathlib import Path
+    terms = json.loads((Path(__file__).resolve().parents[1] / "studio/glossary.json").read_text())["terms"]
+    seen, out = set(), []
+    for n, line in copy_by:
+        for sent in re.split(r"(?<=[.!?])\s+", str(line)):
+            low = sent.lower()
+            for term, about in terms.items():
+                if term in seen or not re.search(rf"\b{re.escape(term)}s?\b", low):
+                    continue
+                seen.add(term)
+                if n == 1 or any(ph in low for ph in about.get("plain", [])) or EXPLAINS.search(sent):
+                    continue
+                out.append(f"slide {n}: '{term}' unexplained ('{sent[:40]}')")
+    return out
+
+
 def writing_issues(spec, slides=None, cover_texts=()):
     """every post-level writing rule on a carousel.json (E-105). Runs before any render (cheap: `editorial.py check <slug>`)
     and inside the carousel audit (gate "Writing: named, one home, no gloss")."""
@@ -260,8 +289,7 @@ def writing_issues(spec, slides=None, cover_texts=()):
     comps = (spec.get("practical") or {}).get("companies") or []
     heads = [(n, slide_headline(s)) for n, s in enumerate(slides, 1) if s.get("type") not in ("end", "meme") and n < len(slides)]
     all_lines = [w for _, ws in per_slide for w in ws]
-    root = Path(__file__).resolve().parents[1]
-    terms = list(json.loads((root / "studio/glossary.json").read_text())["terms"]) + ["Fed", "Federal Reserve"]
+    terms = glossary_terms()
     body = [(n, ws) for n, ws in per_slide if slides[n - 1].get("type") not in ("end", "meme")]
     return list(dict.fromkeys(headline_issues(heads, all_lines, comps) + referent_issues(body) + definition_issues(body, terms)
                               + post_repeat_issues(body, skip={1})))
