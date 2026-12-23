@@ -251,8 +251,8 @@ def notes(slug):
         why = f"{r['at']} is after the market opened"
     elif old and printed(slug):
         why = "slide 2 is already rendered with it"
-    elif not r:
-        print(f"GIFT Nifty not read: {why}")
+    elif not r or after_open(slug, r):               # no saved reading, and this one is from after the post's morning (E-170)
+        print(f"GIFT Nifty not read: {why or r['at'] + ' is after the market opened, and no reading from before it is saved'}")
         return 1
     else:
         add_to_notes(slug, r)

@@ -164,7 +164,9 @@ def record(slug: str, res: dict) -> None:
 def gate(kind: str, slug: str, now: datetime | None = None, fetch=fetch_closes) -> int:
     if kind not in ("premarket", "postmarket"):
         return 0
-    res = check(kind, now, fetch)
+    import edition_clock
+    (ROOT / "studio/carousels" / slug).mkdir(parents=True, exist_ok=True)
+    res = check(kind, edition_clock.moment(slug, now), fetch)          # a past day's post is judged on its own day (E-170)
     record(slug, res)
     if res["ok"]:
         closes = ", ".join(f"{k} {v['close']}" for k, v in res["closes"].items())
