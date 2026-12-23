@@ -853,7 +853,7 @@ def test_a_rewrite_that_is_only_too_long_gets_a_third_short_try(post, monkeypatc
 
 
 def test_the_desks_wording_and_the_readers_repeat_are_one_ask(post):
-    read(post, repeats=[{"slides": [1, 2], "figure": "₹800", "why": "twice"}],
+    read(post, repeats=[{"slides": [2, 3], "figure": "₹800", "why": "twice"}],
          desk={"verdict": "FIX", "voice": "PASS", "figures": [], "fixes": [{"slide": 2, "change": "Set the headline to 'Shares sold at ₹800'."}]})
     spec = json.loads((post.d / "carousel.json").read_text())
     found = rr.review_findings(post.d, spec)
