@@ -17,7 +17,7 @@
 | F18 | SEBI is investigating the resignation of SpiceJet's auditors, chairman Tuhin Kanta Pandey said on 22 December 2026; the airline is seeking to raise up to 55 billion rupees. | SpiceJet shareholders and creditors | S13 | — | OK |
 | F20 | Global M&A value rose 16% to $5.1 trillion through 21 December 2026, according to LSEG data. | Investors tracking dealmaking and corporate activity | S16 | — | OK |
 | F21 | India, Canada, the EU and the US together bought about $164 billion of India's merchandise exports in 2025-26. | Indian exporters and farm-sector businesses | S12 | — | OK |
-| F90 | GIFT Nifty was at 25,578.00 at 23-Dec-2026 02:44 IST, +0.35% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) | traders before the open | Groww market data | — | OK |
+| F90 | GIFT Nifty was at 25,560.50 at 23-Dec-2026 02:44 IST, +0.28% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) | traders before the open | Groww market data | — | OK |
 
 - S01 — https://www.livemint.com/market/stock-market-news/us-markets-today-nvidia-falls-5-amd-drops-8-as-chip-export-curbs-trigger-ai-stock-selloff-nasdaq-100-sinks-2-11797954495485.html
 - S04 — https://www.livemint.com/market/stock-market-news/vedanta-aluminium-share-buyback-stock-repurchase-plan-size-per-share-price-and-record-date-full-details-11797955024073.html

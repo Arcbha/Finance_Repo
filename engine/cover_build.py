@@ -30,6 +30,7 @@ import argparse
 import html
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -490,9 +491,11 @@ def hold_facts(s1, slug):
     return added
 
 
-def sharpen(src, scale=2):
+def sharpen(src, scale=2, slug=None):
     """a bought picture smaller than the render (1080×1350 × scale) is upscaled once (engine/upscale.py; gate "Picture
-    resolution"); the upscaled copy sits beside it and is the one used"""
+    resolution"); the upscaled copy sits beside it and is the one used. Switch 14_fast_cover_upscale: a Seedream picture that
+    needs less than ×2 is enlarged with Lanczos in seconds (test 16: Real-ESRGAN took 12 of the art stage's 14 minutes for ×1.69);
+    the editor's art, photos and anything smaller keep Real-ESRGAN (studio/UPSCALE.md)"""
     from PIL import Image
     p = ROOT / src
     with Image.open(p) as im:
@@ -502,7 +505,10 @@ def sharpen(src, scale=2):
         return src
     out = p.with_name(p.stem + f"-x{need}.png")
     if not out.is_file():
-        r = subprocess.run([sys.executable, str(ROOT / "engine/upscale.py"), str(p), "-o", str(out), "--min-short", str(need)],
+        import post_budget
+        fast = "/assets/seedream/" in str(src) and need < 2 * short and post_budget.phase_on("14_fast_cover_upscale", slug)
+        r = subprocess.run([sys.executable, str(ROOT / "engine/upscale.py"), str(p), "-o", str(out), "--min-short", str(need),
+                            *(["--lanczos"] if fast else [])],
                            capture_output=True, text=True, cwd=ROOT)
         if r.returncode or not out.is_file():
             print(f"· upscale failed for {src}: {(r.stderr or r.stdout or "").strip()[-200:]} — the picture stays as it is")
@@ -567,6 +573,55 @@ def picture(slug, o):
 def kind_of(slug):
     m = re.match(r"(premarket|postmarket|midday|evening)", post_slug(Path(slug).name))
     return m.group(1) if m else ""
+
+
+BOOKMARK_ART = re.compile(r"studio/artwork/bm-(\d{8}-\d{6}-[a-z0-9-]+)/([^/]+)")
+
+
+def shelve(slug, spec):
+    """The creative call names the editor's pictures by a shelf path (studio/artwork/bm-<bookmark>/01.jpg) that exists only once
+    someone shelves the picture. Nobody did on the controller: a reference was dropped silently, and a base picture would have
+    crashed the stage (rehearsal 2026-12-23, E-131). Copies each one into this post's editor-assets and points the spec there.
+    A base picture is reserved for the post; a taste reference, and any -vN rehearsal, reserves nothing. → [problems]"""
+    import schedule
+    post = post_slug(slug)
+    dst, bad = ROOT / "studio/editor-assets" / post, []
+
+    def local(path, base):
+        m = BOOKMARK_ART.fullmatch(str(path))
+        if not m or (ROOT / path).is_file():
+            return path
+        bid, img = m[1], m[2]
+        source = ROOT / "bookmarks" / bid / img
+        if not source.is_file():
+            bad.append(f"the editor's picture {path} is not on the bookmarks shelf")
+            return path
+        edition = re.fullmatch(r"(premarket|postmarket|midday|evening)-(\d{4}-\d{2}-\d{2})", post)
+        if base and edition:
+            have = next(iter(sorted(dst.glob(f"cover-bm-{bid}-*"))), None)
+            if not have:
+                try:
+                    schedule.art_use(schedule.art_choose(bid, edition[2], edition[1], img, "chosen as the cover's base"), post)
+                except SystemExit as exc:
+                    bad.append(str(exc))
+                    return path
+                have = next(iter(sorted(dst.glob(f"cover-bm-{bid}-*"))))
+            return have.relative_to(ROOT).as_posix()
+        dst.mkdir(parents=True, exist_ok=True)
+        copy = dst / f"{'cover' if base else 'taste'}-{bid}-{img}"
+        shutil.copyfile(source, copy)
+        return copy.relative_to(ROOT).as_posix()
+
+    for o in spec["options"]:
+        art = o.get("art") or {}
+        if art.get("src"):
+            old, art["src"] = art["src"], local(art["src"], True)
+            record = (o.get("coverTest") or {}).get("artwork")
+            if isinstance(record, dict) and record.get("chose") == old:
+                record["chose"] = art["src"]
+        if art.get("ref"):
+            art["ref"] = [local(r, False) for r in art["ref"]]
+    return bad
 
 
 def provenance(slug, src):
@@ -638,8 +693,12 @@ def before_purchase(slug, d):
 
 def options(slug):
     d, spec, color = load(slug)
-    spec = json.loads(json.dumps(spec))
-    bad = problems(spec, color, kind_of(slug)) or fit_and_check(d, spec, color, slug)   # the type set for real, before any purchase
+    before = json.dumps(spec)
+    spec = json.loads(before)
+    lost = shelve(slug, spec)
+    if json.dumps(spec) != before:
+        (d / "cover-spec.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
+    bad = lost or problems(spec, color, kind_of(slug)) or fit_and_check(d, spec, color, slug)   # the type set for real, before any purchase
     ensure_poster(slug, d)
     bad += before_purchase(slug, d)
     if bad:
@@ -705,7 +764,7 @@ def finish(slug, pick=None):
     cj = d / "concepts/concepts.json"
     src = next((c.get("seedreamAsset") or c.get("artworkReference") for c in json.loads(cj.read_text())["concepts"] if c["id"] == pick), None) if cj.exists() else None
     src = src or picture(slug, o)
-    shown = sharpen(src)                                  # the page shows the upscaled copy; provenance keeps the bought file
+    shown = sharpen(src, slug=post_slug(d.name))      # the page shows the upscaled copy; provenance keeps the bought file
     notes = settle(o, placed(ROOT / shown, (o.get("art") or {}).get("position", "50% 50%")), color)
     (d / "poster.html").write_text(page(o, color, shown, " ".join(o["claim"]["lines"]).replace("*", "")))
     pj = d / "poster.json"

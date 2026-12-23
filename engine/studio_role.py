@@ -12,6 +12,7 @@ import socketserver
 import subprocess
 import sys
 import tempfile
+import traceback
 import urllib.error
 
 import seedance
@@ -282,6 +283,14 @@ def worker_route():
     return primary.get("workers") or {"provider": "deepseek", "model": "deepseek-flash"}
 
 
+def where(exc):
+    """the kind of an unexpected error and the engine line it came from, never its message (it may quote a request)"""
+    frame = traceback.extract_tb(exc.__traceback__)[-1]
+    own = [f for f in traceback.extract_tb(exc.__traceback__) if Path(f.filename).parent == Path(__file__).parent]
+    frame = own[-1] if own else frame
+    return f"{type(exc).__name__} at {Path(frame.filename).name}:{frame.lineno}"
+
+
 class RoleServer(socketserver.UnixStreamServer):
     def __init__(self, path, slug, prior_models, request_kind=None, cover_only=False):
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug):
@@ -546,8 +555,8 @@ class RoleServer(socketserver.UnixStreamServer):
                 return seedance.generate(ROOT, self.directory, self.seedream_key, self.slug, json.loads(brief))
             except seedance.ImageError as exc:
                 return {"error": str(exc)}
-            except (OSError, ValueError, TypeError, KeyError, AttributeError):
-                return {"error": "Seedance could not complete the video request. Check the plate and API availability."}
+            except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+                return {"error": f"Seedance could not complete the video request. Check the plate and API availability ({where(exc)})."}
         if role == "seedream-image":
             try:
                 request = json.loads(brief)
@@ -571,7 +580,7 @@ class RoleServer(socketserver.UnixStreamServer):
                 # the log held; no key or prompt is in these messages)
                 why = re.sub(r"(?i)(bearer|key|token)\S*\s*\S+", "[hidden]", f"{type(exc).__name__}: {exc}")[:200]
                 return {"error": "Seedream could not complete the image request. Check the references and API availability. "
-                                 f"({why})"}
+                                 f"({why} · {where(exc)})"}
         if role == "worker":                  # one build stage on Claude Haiku (editor 2026-12-17), sent by engine/flash_agent.py
             return self.run_worker(brief)
         if role == "coordinator-call":        # one bare editorial-coordinator call (B4: the planner holds no keys)

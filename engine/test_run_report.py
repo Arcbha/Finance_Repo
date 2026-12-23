@@ -72,3 +72,12 @@ def test_scorecard_uses_the_receipt_and_names_a_mismatch(tmp_path, monkeypatch):
     assert card["providers"]["deepseek"]["calls"] == 3 and card["providers"]["claude"]["pct"] == 6.0
     assert "deepseek 3 metered, 2 in stage records ✗" in card["requests"] and "sol 1 called, not metered" in card["requests"]
     assert "requests" not in step_result.scorecard(SLUG, "some-other-run")
+
+
+def test_a_rehearsal_reads_its_own_folder_not_its_editions(tmp_path, monkeypatch):
+    make(tmp_path, monkeypatch, {}, sol())
+    c = tmp_path / "studio/carousels"
+    (c / SLUG).rename(c / f"{SLUG}-v9")                       # the receipt files the run under its edition's slug
+    (tmp_path / "studio/schedule/build" / f"{RUN}.json").write_text(json.dumps({"slug": f"{SLUG}-v9", "started": "2099-01-04T01:00:00+00:00"}))
+    got = run_report.report(RUN, tmp_path)
+    assert got["slug"] == f"{SLUG}-v9" and got["stages"]["plan"]["models"]["sol"]["calls"] == 1

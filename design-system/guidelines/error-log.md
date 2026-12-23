@@ -1376,7 +1376,7 @@ asked only for "this post's own line" and `validate` checked only that one exist
   box is shown whole, never cut to the box.
 - Check: `engine/test_repair_round.py`, `engine/test_leader_record.py`.
 
-## E-130 · 2026-12-23 · A second new story found what the first could not: text past the grid crop, and one follow sentence for every post
+## E-132 · 2026-12-23 · A second new story found what the first could not: text past the grid crop, and one follow sentence for every post
 **Symptom.** Rehearsing premarket-2026-12-23-v9 from its real plan and cover answer: "Grid crop" (a text box from 60 with a width of 972
 ends at 1032) after both covers were bought; "slide 3's follow carrier echoes premarket-2026-12-22"; and the longer GIFT Nifty sentence made
 slide 2 a four-line paragraph. "Say what happened" and "Plain English" failed slide 3's words only at the render, after every picture was bought;
@@ -1386,3 +1386,20 @@ post echoed the first. The new GIFT Nifty wording was not measured.
 **Rule.** A limit a render gate checks is the same number where the box is made. Code never writes one fixed phrase into a field a freshness
 gate compares. Rehearse at least two different stories before a paid test.
 **Check.** `test_fresh_post.py::test_two_posts_never…`, `::test_cover_text_ends_inside_the_profile_grid`, `test_gift_nifty.py`.
+
+## E-130 · 2026-12-23 · Enlarging one bought cover picture took 12 of the art stage's 14 minutes
+Symptom: test 16's art stage ran 14 minutes; its cover step was silent for 12 min 20 s, and test 17, which reused the enlarged copy,
+did the same step in 18 s. Cause: Real-ESRGAN on a runner with no GPU makes a ×4 copy of a 1280×1600 picture (208 tiles) that is then
+shrunk to ×1.69. Buying the slide pictures alongside would save 99 s at most. Rule: switch `14_fast_cover_upscale` (test slug only until
+the editor has seen both looks): a Seedream cover picture that needs less than ×2 is enlarged with Lanczos in about 2 s; the editor's art,
+photos and smaller pictures keep Real-ESRGAN. Check: engine/test_fast_upscale.py.
+
+## E-131 · 2026-12-23 · A post stopped before its cover options, and the editor's picture never reached the cover
+**Symptom.** The first rehearsal of a brand-new story failed at the cover options: "Seedream could not complete the image request".
+**Cause.** Seedream took the request and what came back could not be used; the exact error was swallowed, so this is read from the saved
+notes, not proven. Separately, the creative call names the editor's bookmarks by a shelf path nobody had made: a reference was dropped in
+silence, and a base picture would have crashed the stage.
+**Rule.** An answer that arrives broken is asked for once more and counted in the spend; a timeout is still never resent in the same run.
+An unexpected picture error names its kind and line. `cover_build.shelve` copies the named bookmark into the post's editor-assets; only a
+base picture on a real edition reserves it.
+**Check.** `test_failure_paths.py::test_a_broken_seedream_answer_is_asked_once_more`, `test_live_pick.py::test_an_offered_bookmark_reaches_the_cover`.

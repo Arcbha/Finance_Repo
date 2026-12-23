@@ -128,3 +128,20 @@ def test_the_wait_survives_in_the_checkpoint(ci, tmp_path):
     produce.run(SLUG, runner, d)
     row = json.loads((d / ".produce-plan.json").read_text())
     assert row["status"] == "waiting" and row["waits"] == 1 and row["retry_at"]
+
+
+def test_bought_slide_pictures_reach_the_step_rows_and_found_ones_do_not(monkeypatch, tmp_path):
+    import json
+    import step_result
+    spec = {"slides": [{"type": "cover"}, {"type": "clip", "art": "a ledger"}, {"type": "clip", "art": "a scale"}, {"type": "end"}]}
+    for name, fake in (("load", lambda slug: spec), ("folder", lambda slug: tmp_path), ("facts", lambda slug: {}),
+                       ("problems", lambda *a: []), ("save", lambda *a: None)):
+        monkeypatch.setattr(slide_build, name, fake)
+    monkeypatch.setattr(slide_build.post_budget, "phase_on", lambda *a: False)
+    replies = iter([{"path": "a.png", "model": "dola-seedream"}, {"path": "b.png", "model": "dola-seedream", "reused": True}])
+    monkeypatch.setattr(slide_build.subprocess, "run",
+                        lambda *a, **k: SimpleNamespace(returncode=0, stdout=json.dumps(next(replies)), stderr=""))
+    rows = []
+    monkeypatch.setattr(step_result, "record", lambda slug, r: rows.append(r))
+    assert slide_build.art(SLUG) == 2
+    assert [r.step for r in rows] == ["slide-art"] and [c["role"] for c in rows[0].calls] == ["slide 2"]
