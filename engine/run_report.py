@@ -80,10 +80,17 @@ def find(root, name):
     return name, {}
 
 
+def post_of(run, receipt, root):
+    """the post whose folder holds this run's rows. The receipt names the family (a "-v9" rehearsal is filed under its edition), so
+    the request's own slug comes first: rehearsal 1 of 2026-12-23 read "0 in stage records" with every row present"""
+    asked = post_cost.rj(root / "studio/schedule/build" / f"{run}.json", {}).get("slug")
+    return asked or receipt.get("slug") or ""
+
+
 def report(name, root=HERE):
     run, receipt = find(root, name)
     req = post_cost.rj(root / "studio/schedule/build" / f"{run}.json", {})
-    slug = receipt.get("slug") or req.get("slug") or name
+    slug = post_of(run, receipt, root) or name
     d = root / "studio/carousels" / slug
     steps = [r for r in jsonl(d / "steps.jsonl") if r.get("run") == run]
     out = {s: {"status": "", "seconds": None, "models": {}} for s in STAGES}
@@ -150,7 +157,7 @@ def report(name, root=HERE):
 def reconcile(name, root=HERE):
     """one line: what the providers metered for this run against what its stages say they called"""
     run, receipt = find(root, name)
-    slug = receipt.get("slug") or ""
+    slug = post_of(run, receipt, root)
     d = root / "studio/carousels" / slug
     began = post_cost.rj(root / "studio/schedule/build" / f"{run}.json", {}).get("started")
     metered, logged = {}, {}
