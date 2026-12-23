@@ -102,3 +102,18 @@ def test_the_build_saves_after_a_paid_answer(studio, monkeypatch):
     d = studio("2")
     assert run_save.restore(SLUG)
     assert [r["reply"] for r in json.loads((d / ".paid-calls.json").read_text()).values()] == ["the plan"]
+
+
+def test_the_reviews_row_in_the_shared_ledger_comes_back(studio, monkeypatch):
+    """without it a finished review failed the last audit ("Sameness review"): only this post's row, main's other rows stay"""
+    import sameness
+    d = studio("1")
+    ledger = d.parent / "sameness.json"
+    ledger.write_text(json.dumps({"version": 2, "elements": {}, "posts": {SLUG: {"elements": ["e1"], "phrases": ["a red balloon"]},
+                                                                            "other": {"elements": [], "phrases": ["not ours"]}}}))
+    assert run_save.push(SLUG)
+    d = studio("2")
+    monkeypatch.setattr(sameness, "LEDGER", d.parent / "sameness.json")
+    assert run_save.restore(SLUG)
+    got = json.loads((d.parent / "sameness.json").read_text())["posts"]
+    assert got[SLUG]["phrases"] == ["a red balloon"] and "other" not in got

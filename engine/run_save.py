@@ -22,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BRANCH = "run-save"
 SECONDS = 90
+LOOKS = "studio/carousels/sameness.json"      # every post's looks: only this post's row is taken back, into main's newest copy
 
 
 def remote():
@@ -83,7 +84,7 @@ def push(slug):
     me = begun(slug)
     with tempfile.TemporaryDirectory() as t:
         index = {"GIT_INDEX_FILE": str(Path(t) / "index")}
-        git("add", "-A", "--sparse", "--", *[p for p in paths(slug) if (ROOT / p).exists()], **index)
+        git("add", "-A", "--sparse", "--", *[p for p in [*paths(slug), LOOKS] if (ROOT / p).exists()], **index)
         tree = git("write-tree", **index)
     if me.get("tree") == tree:
         return False
@@ -92,6 +93,14 @@ def push(slug):
     git("push", "-q", "-f", remote(), f"{commit}:refs/heads/{BRANCH}")
     notes().write_text(json.dumps({**me, "tree": tree, "commit": commit}))
     return True
+
+
+def looks(slug, phrases):
+    import contextlib
+    import io
+    import sameness
+    with contextlib.redirect_stdout(io.StringIO()):
+        sameness.record(slug, "; ".join(phrases))
 
 
 @quietly
@@ -106,6 +115,10 @@ def restore(slug):
     if git("log", "-1", "--format=%B", saved).split() != ["run-save", slug, "base", start]:
         return False
     git("restore", "--source", saved, "--worktree", "--ignore-skip-worktree-bits", "--", *[p for p in paths(slug) if git("ls-tree", saved, p)])
+    if git("ls-tree", saved, LOOKS):
+        row = json.loads(git("show", f"{saved}:{LOOKS}")).get("posts", {}).get(slug)
+        if row and row.get("phrases"):                       # without it the finished review counts for nothing at the last audit
+            looks(slug, row["phrases"])
     print("run-save: the last run ended before its work reached main; its saved files are back")
     return True
 
