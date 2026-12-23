@@ -1773,7 +1773,15 @@ scorecard had one total, so a saving with one provider hid the spending with ano
 19_short_clip). A clip already bought is never replaced or paid again. Pictures and video have their own lines and targets on the scorecard.
 **Check.** `engine/test_soft_motion.py`, `engine/test_seedance.py`, `engine/run_report.py <build> --card`.
 
-## E-173 · 2026-12-23 · Slide 7 told slide 2's story again, or somebody else's
+## E-173 · 2026-12-23 · "On the National Stock Exchange" took back six accepted slides
+**Symptom.** Run 11 of premarket-2026-12-23: every slide's new words were accepted, the render after them failed "Voice not copied" on "on the
+national stock", and the whole round was taken back.
+**Cause.** An institution's name counted as a newspaper's phrase, the check ran only after the render, and any new open gate undid every slide.
+**Rule.** An institution's name is one word to the phrase check and never makes a phrase its own. A repaired slide meets that check before the render. When the audit names the slides at
+fault, only those lose their repair; when it names none, or the cover, a clip or a picture changed too, all of it goes back as before.
+**Check.** `engine/test_repair_round.py` (last two).
+
+## E-175 · 2026-12-23 · Slide 7 told slide 2's story again, or somebody else's
 **Symptom.** premarket-2026-12-23 cited the Brent fact on slides 2 and 7. premarket-2026-12-22 printed "Chip shares across Asia" on the oil
 slide. The paid review found both, after every picture.
 **Cause.** The plan gave a slide one fact and nothing said which facts are one story, so a post short of stories was padded to eight slides and

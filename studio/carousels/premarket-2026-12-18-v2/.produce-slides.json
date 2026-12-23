@@ -1,0 +1,26 @@
+{
+  "step": "slides",
+  "status": "failed",
+  "problems": [
+    "slide 3 as written: {\"kicker\": \"Overnight futures\", \"heading\": \"GIFT Nifty moves above its previous close\", \"dek\": \"But how does the overnight mood reach Indian traders?\", \"copy\": [\"GIFT Nifty (overnight Nifty futures) trades before Indian markets open.\", \"It hints at how Friday may open.\"]}",
+    "5 DeepSeek call(s), 5545 in / 3692 out → carousel.json",
+    "STILL FAILING (repair.py / a fix stage takes these): slide 3: cite ['F90'] is not in the fact table"
+  ],
+  "calls": [
+    {
+      "model": "deepseek",
+      "seconds": 25.5,
+      "rc": 3
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-18-v2/facts.json": "c1165f1a76c338c94c56f244376eb9bbfb69ce85559f5220f20ae64bd6b8f6fe",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-18-v2/carousel.json": "5c29d9affa061a938300f27ef913d30f8f9a7285ffe5fc502db454c22b29d375"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-18-v2/carousel.json": "5c29d9affa061a938300f27ef913d30f8f9a7285ffe5fc502db454c22b29d375"
+  },
+  "at": "2026-12-23T20:15:14+00:00",
+  "req": "build-20261224-013614-premarket-2026-12-18-v2",
+  "attempt": "51426727422.1"
+}
