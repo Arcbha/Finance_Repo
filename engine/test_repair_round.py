@@ -868,6 +868,10 @@ def test_a_heading_that_lost_its_name_is_refused_before_the_render_and_asked_aga
     bad, good = {"2": {"set": {"heading": "Costs can go up for companies"}}}, {"2": {"set": {"heading": "Brent can lift company costs"}}}
     tries(post, monkeypatch, bad, bad, good)
     monkeypatch.setattr(rr, "complaints", lambda *a: {})
+    cj = json.loads((post.d / "carousel.json").read_text())
+    cj["slides"][1]["heading"] = "Brent lifts company costs"             # no figure to lose: only the name
+    (post.d / "carousel.json").write_text(json.dumps(cj))
+    read(post, desk={"verdict": "FIX", "voice": "PASS", "figures": [], "fixes": [{"slide": 2, "change": "Change the headline to say what a share sale does."}]})
     got = rr.after_failure(SLUG, "review")
     assert got["retry"] and len(post.asked) == 3 and "names nothing a reader can check" in post.asked[1]
     assert words(post)[1]["heading"] == "Brent can lift company costs"
