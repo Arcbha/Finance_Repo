@@ -1447,6 +1447,12 @@ request ended "The assigned poster-artist stage did not complete."
 **Rule.** A step records the plain model name of `studio/model-routing.json`.
 **Check.** `test_fresh_post.py::test_the_cover_step_records_a_model_the_final_check_accepts`.
 
+## E-139 · 2026-12-23 · A post moved to the controller would have bought its cover call and covers again
+**Symptom.** Found offline before the run: premarket-2026-12-23 had its Opus answer and both covers saved, and the controller asked again.
+**Cause.** `produce.adopt` stopped at the slides stage, although that stage was already done, so it never looked at the saved cover call.
+**Rule.** Adoption passes over a finished stage it does not adopt itself. An unfinished or outdated one still ends it.
+**Check.** `test_produce.py::Adopt`.
+
 ## E-137 · 2026-12-23 · Every controller post stopped at the fresh reader, with nothing else wrong
 **Symptom.** None of the 12 saved fresh reads passed (scores 2–3). Test 18 and others stopped at review after the repair round
 although the figures, desk, freshness and the clip passed.
@@ -1467,3 +1473,10 @@ artificial intelligence (AI) chipmaker falling 5.3%"), and "Tuesday's" as a comp
 draft for repeats, unexplained terms and moves with no period (`engine/clear_copy.py`, switch `15_clear_copy`, test posts first). A slide
 that starts another story drops the old story's label with its picture.
 **Check.** `test_clear_copy.py`; `python3 engine/clear_copy.py <slug>` on any saved post.
+
+## E-140 · 2026-12-23 · The next morning's post was one switch list short of the code path, and no report said so
+**Symptom.** premarket-2026-12-24 was named in `10_lean_roles` only: all 17 stages would have run in the old planner loops.
+**Cause.** Posts are switched on in seven lists by hand, and `readiness.py` read the phases without the post's name.
+**Rule.** `engine/route_report.py` names the real maker of every stage from the build's own switches. It runs at 18:00 IST the evening
+before and at 06:45, and a pre-market post left on the old path is an alert.
+**Check.** `engine/test_route_report.py` (also fails when a controller post misses one of the lists).

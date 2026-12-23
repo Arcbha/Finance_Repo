@@ -124,4 +124,8 @@ class Adopt(unittest.TestCase):
             self.assertFalse((d / ".produce-slides.json").exists())
             st = json.loads((d / ".produce-plan.json").read_text())
             self.assertEqual(st["status"], "done")
+            # premarket-2026-12-23: words by code, then a planner's cover call. With the words finished, that call is not bought again
+            for name in ("slides", "copy"):
+                (d / f".produce-{name}.json").write_text(json.dumps({"status": "done"}))
+            self.assertIn("creative", produce.adopt("premarket-2099-01-02", d))
 
