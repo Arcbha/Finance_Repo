@@ -89,6 +89,13 @@ def test_a_facts_acronym_keeps_its_capitals_and_the_rehook_follows_the_slides(tm
     preflight.fix(SLUG)
     assert json.loads((d / "carousel.json").read_text())["slides"][1]["heading"] == "ABF shares sink"
     assert "REHOOK 1: It matters to savers here." in (d / "notes.md").read_text()
+    # the repair rewrote the rehook line: the map names a sentence a slide prints, never a headline joined to the paragraph under it (E-193)
+    spec = json.loads((d / "carousel.json").read_text())
+    spec["slides"][2].update(heading="Kalyan Jewellers unlock covers 2 crore shares", copy=["It listed recently, and this first unlock is small, under 1% of equity."])
+    (d / "carousel.json").write_text(json.dumps(spec))
+    (d / "notes.md").write_text("HOOK: Chip selloff\nREHOOK 1: Kalyan Jewellers's first unlock is small, under 1% of equity.\n")
+    preflight.fix(SLUG)
+    assert "REHOOK 1: It listed recently, and this first unlock is small, under 1% of equity." in (d / "notes.md").read_text()
 
 
 def test_repaired_words_are_set_on_the_slides_again(tmp_path, monkeypatch):

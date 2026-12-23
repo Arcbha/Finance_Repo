@@ -1944,3 +1944,12 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - Symptom: test 21's fifth try (premarket-2026-12-18-v2) reached the review for the first time. The cover clip (light sweeping a chip wafer over Mumbai) was refused twice: "61% of frames show visible motion, want ≥ 80% — the action dies out". Two takes, $0.089; the post went on with its still cover.
 - Cause: the retry (`repair_round.new_take`) added only the "too small" sentence, so the second take moved wider but still stopped.
 - Rule: a refusal that says the action dies out adds STEADY to the retry's action: motion in every frame, no pause or settling, the end flowing into the start. Test in engine/test_repair_round.py.
+
+## E-193 · 2026-12-24 · Four good repaired slides were taken back over a sentence no slide prints
+
+- **Symptom:** the sixth paid midday test (from the review, 4 minutes): the reviewer's finished words went on slides 3, 5, 6 and 7, then the render
+  opened "Script rulebook" and the whole repair was undone.
+- **Cause:** preflight looks for the slide sentence that replaces a reworded REHOOK line. It split all slides as one text; a headline has no full
+  stop, so the headline and the paragraph under it became one "sentence", which stands nowhere.
+- **Rule:** sentences are read line by line. The reviewer is also told the exact words the copy check refuses ("not", "never", "nothing", "no one").
+- **Check:** `engine/test_fresh_post.py`.
