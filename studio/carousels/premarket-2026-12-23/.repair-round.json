@@ -1,25 +1,142 @@
 {
- "at": "2026-12-23T10:45:16+00:00",
- "req": "build-20261223-160637-premarket-2026-12-23",
- "attempt": "51311268351.1",
- "asked": false,
+ "at": "2026-12-23T12:22:57+00:00",
+ "req": "build-20261223-163320-premarket-2026-12-23",
+ "attempt": "51329290556.1",
+ "asked": true,
  "stages": {
-  "loop": {
+  "review": {
    "status": "done",
-   "fixed": [],
+   "fixed": [
+    "slide 6: copy rewritten"
+   ],
    "left": [
     {
      "owner": "art or engine",
+     "slide": 5,
+     "what": "reader: “[photo of a man in glasses and a grey jacket]” — The man is not named or captioned, so I had to guess how he is connected to Vedanta.",
+     "drop": []
+    },
+    {
+     "owner": "art or engine",
+     "slide": 5,
+     "what": "desk: Set the dek to: 'For Vedanta Aluminium shareholders, the record date is Tuesday, 29 December. The buyback covers up to 8 crore shares.' Replace the uncaptioned portrait with a picture that needs no identification, such as an aluminium plant.",
+     "drop": []
+    },
+    {
+     "owner": "copy",
      "slide": 1,
-     "what": "cover loop: the words sit over the moving part",
+     "what": "reader: “Nifty wakes up after a fall” — 'Wakes up' is a metaphor I had to decode. It could mean Nifty is recovering, but the text below only says today starts from the lower close. [repair refused: the new claim does not fit where the old one stood]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 2,
+     "what": "reader: “That is more than $91 a barrel.” — 'That' has no clear referent, since the previous sentence is about a fifth session of gains and tensions, not a price. [repair refused: the figure is still there]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 2,
+     "what": "reader: “GIFT Nifty was at 25,486.50, -0.01% vs previous close of 25,488.00.” — GIFT Nifty is never explained, the jump from oil to this number is not set up, and its previous close of 25,488.00 differs from the Nifty close of 25,465.20 on other slides with no explanation. [repair refused: the figure is still there]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 2,
+     "what": "desk: Replace the GIFT Nifty reading, stamped 17:41 IST on 23 December, with a code-written pre-open reading. If none exists, remove the whole GIFT Nifty sentence. [repair refused: the figure is still there]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 2,
+     "what": "desk: 25,486.50 has no confirmed fact: remove it [repair refused: the figure is still there]",
+     "drop": [
+      "25486.50"
+     ]
+    },
+    {
+     "owner": "copy",
+     "slide": 3,
+     "what": "reader: “AMD falls 8% vs previous close” — AMD is never introduced by what it does. I had to infer it is a US chip company, and the slides do not say what its fall means for Indian markets. [repair refused: copy must be a list of 1 entries]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 3,
+     "what": "Follow The Rupee Magazine is told twice (slides [3, 8]): remove it here and say something new from the slide's facts [repair refused: copy must be a list of 1 entries]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 4,
+     "what": "reader: “Today's 50 biggest Indian companies open from that weaker base.” — 'Today's 50 biggest' reads as if the list is new today, and I had to guess that it means the 50 companies in Nifty. [repair refused: copy must be a list of 1 entries]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 4,
+     "what": "25,465.20 and 0.38% is told twice (slides [1, 4]): remove it here and say something new from the slide's facts [repair refused: copy must be a list of 1 entries]",
+     "drop": [
+      "0.38",
+      "25465.20"
+     ]
+    },
+    {
+     "owner": "copy",
+     "slide": 5,
+     "what": "reader: “Vedanta Aluminium shareholders see ₹425 per share buyback” — A buyback is only described as buying back shares. It does not say who can sell, how many shares or when. [repair refused: copy must be a list of 1 entries]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 5,
+     "what": "reader: “giving you a price to compare.” — It does not say what to compare ₹425 with, or why. [repair refused: copy must be a list of 1 entries]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 5,
+     "what": "reader: “That price is your reference point for the offer.” — 'Reference point' does not tell me what to do with the price or what it means for my shares. [repair refused: copy must be a list of 1 entries]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 7,
+     "what": "reader: “Middle East tensions, a fifth session.” — This fragment does not say what happened in the fifth session. I needed slide 2 to know that Brent rose. [repair refused: adds: 40 words on the slide (≤ 38)]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 7,
+     "what": "$91 a barrel is told twice (slides [2, 7]): remove it here and say something new from the slide's facts [repair refused: adds: 40 words on the slide (≤ 38)]",
+     "drop": [
+      "91"
+     ]
+    },
+    {
+     "owner": "copy",
+     "slide": 7,
+     "what": "desk: Set the headline to: 'Brent above $91 puts fuel costs in focus'. [repair refused: adds: 40 words on the slide (≤ 38)]",
+     "drop": []
+    },
+    {
+     "owner": "animation",
+     "slide": 1,
+     "what": "cover loop: fail: the whole balloon and basket lift, drift and drop back instead of the cloth gently swelling; the basket should stay still, the balloon rises across the body text, and slide 1 shows a see-through double of the balloon and basket. [no new clip: other findings are open]",
+     "drop": []
+    },
+    {
+     "owner": "engine",
+     "slide": null,
+     "what": "still open: ✗ Cover motion reviewed",
      "drop": []
     }
    ],
-   "asked": false,
+   "asked": true,
    "retry": false,
    "seen": {
-    "01.png": "bc49bd9f2e5ffb321db4782de9121b75b38b783c122ffd660840a28f487ce779",
-    "02.png": "77c1d5b1a6e5cebef2c3199067be41259c4bc778b814335cf5b8fdccf162abaa",
+    "01.mp4": "c47c2a1932f516629ed4984b722fa6aeedce49a5173125933e0f8120f1ed05b1",
+    "02.png": "2ff96044af850a02a1cede49ebf3bafca83f76efddcc06c19d5fa84798cd2038",
     "03.png": "b81f90bdd1d06974cdddba21b6f1464ec388a0b52e442640072da8fcb9d77455",
     "04.png": "f47ee67f571a70bbbbfb0786cb6fbee7d89ca639fb465a1c4b0256fd6849fa27",
     "05.png": "0287848045714cd5d1ca575219a230d87896f165538d629e68657405ef7e18c5",

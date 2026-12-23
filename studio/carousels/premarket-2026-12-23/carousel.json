@@ -29,7 +29,10 @@
         "wmBg": "#D9D0EE",
         "swipeBg": "#DDEEF3"
       },
-      "chromeBy": "engine-pixels"
+      "chromeBy": "engine-pixels",
+      "clip": {
+        "src": "studio/posters/premarket-2026-12-23-cover/loop.mp4"
+      }
     },
     {
       "type": "clip",
@@ -40,7 +43,7 @@
       "block": "para",
       "copy": [
         "Brent rose for a fifth session on Middle East tensions. That is more than $91 a barrel.",
-        "GIFT Nifty was at 25,499.00, +0.04% vs previous close of 25,488.00."
+        "GIFT Nifty was at 25,486.50, -0.01% vs previous close of 25,488.00."
       ],
       "picture": {
         "subject": "an oil cargo ship leaving a narrow strait at dawn",
@@ -49,13 +52,13 @@
         "medium": "editorial photograph, warm dawn light, sea haze"
       },
       "heading": "Brent crude climbs above $91 a barrel",
-      "fact": "F12 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions. | Indian retail investors | S03 | — | OK · values 03 12 2026 22 91 · `F90` | GIFT Nifty was at 25,499.00 at 23-Dec-2026 15:39 IST, +0.04% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25499.00 25488.00 +0.04% 25,499.00 25,488.00",
+      "fact": "F12 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions. | Indian retail investors | S03 | — | OK · values 03 12 2026 22 91 · `F90` | GIFT Nifty was at 25,486.50 at 23-Dec-2026 17:41 IST, -0.01% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25486.50 25488.00 -0.01% 25,486.50 25,488.00",
       "slot": "data",
       "marketMoves": {
         "GIFT Nifty": {
           "cite": "F90",
           "previousClose": "25488.00",
-          "value": "25499.00"
+          "value": "25486.50"
         }
       },
       "layout": "stack-top-left",
@@ -81,7 +84,7 @@
       "chromeColors": {
         "wm": "#1E1B33",
         "brand": "#1F5F86",
-        "swipe": "#0E6B5E",
+        "swipe": "#4F4B66",
         "wmBg": "#FAFAFD",
         "swipeBg": "#FAFAFD"
       },
@@ -142,7 +145,7 @@
       "chromeColors": {
         "wm": "#1E1B33",
         "brand": "#A3254A",
-        "swipe": "#1E1B33",
+        "swipe": "#4F4B66",
         "wmBg": "#DDEEF3",
         "swipeBg": "#DDEEF3"
       },
@@ -189,7 +192,7 @@
       "chromeColors": {
         "wm": "#1E1B33",
         "brand": "#A3254A",
-        "swipe": "#1E1B33",
+        "swipe": "#4F4B66",
         "wmBg": "#F0EBF8",
         "swipeBg": "#F0EBF8"
       },
@@ -236,7 +239,7 @@
       "chromeColors": {
         "wm": "#1E1B33",
         "brand": "#1F5F86",
-        "swipe": "#1E1B33",
+        "swipe": "#4F4B66",
         "wmBg": "#FAFAFD",
         "swipeBg": "#FAFAFD"
       },
@@ -250,7 +253,7 @@
       "dek": "Vedanta Aluminium shareholders saw a fall of 0.39% vs previous close yesterday.",
       "block": "para",
       "copy": [
-        "The stock ended Tuesday at ₹343.75, down 0.39% of its price from the previous close. That is a small dip from the level it held the day before."
+        "The stock ended Tuesday at ₹343.75, down 0.39% of its price from the previous close. That is below the ₹425 the company offered to pay in its buyback."
       ],
       "picture": {
         "subject": "a Vedanta Aluminium plant with rows of aluminium ingots",
@@ -259,7 +262,7 @@
         "medium": "photograph, industrial daylight"
       },
       "heading": "Vedanta Aluminium shares closed at ₹343.75",
-      "fact": "F05 | Vedanta Aluminium shares closed 0.39% lower at ₹343.75 per share on Tue 22 Dec 2026. | Vedanta Aluminium shareholders | S06 | S07 | OK · values -0.39% 0.39% 05 06 07 2026 22 ₹343.75 −0.39%",
+      "fact": "F05 | Vedanta Aluminium shares closed 0.39% lower at ₹343.75 per share on Tue 22 Dec 2026. | Vedanta Aluminium shareholders | S06 | S07 | OK · values -0.39% 0.39% 05 06 07 2026 22 ₹343.75 −0.39% · `F01` | Vedanta Aluminium Metal's board approved a ₹3,400 crore share buyback at ₹425 per share on Tue 22 Dec 2026. · values 2026 22 ₹3,400 ₹425",
       "layout": "stack-bottom",
       "medium": "chart",
       "lockedCopy": {
@@ -283,7 +286,7 @@
       "chromeColors": {
         "wm": "#1E1B33",
         "brand": "#A3254A",
-        "swipe": "#1E1B33",
+        "swipe": "#4F4B66",
         "wmBg": "#DDEEF3",
         "swipeBg": "#DDEEF3"
       },
@@ -332,7 +335,7 @@
       "chromeColors": {
         "wm": "#1E1B33",
         "brand": "#1F5F86",
-        "swipe": "#1E1B33",
+        "swipe": "#4F4B66",
         "wmBg": "#F0EBF8",
         "swipeBg": "#F0EBF8"
       },
@@ -365,7 +368,7 @@
       "chromeColors": {
         "wm": "#1E1B33",
         "brand": "#A3254A",
-        "swipe": "#1E1B33",
+        "swipe": "#4F4B66",
         "wmBg": "#FAFAFD",
         "swipeBg": "#FAFAFD"
       },

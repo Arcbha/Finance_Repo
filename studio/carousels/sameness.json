@@ -132,7 +132,11 @@
     "single microchip macro photo in a full-width band on the lower half",
     "cleanroom aisle photo in a full-width band above the headline",
     "lit factory hall at night in a full-width band at the foot",
-    "storage tank silhouettes against a sunset in a band at the foot"
+    "storage tank silhouettes against a sunset in a band at the foot",
+    "balloon neck and wicker basket cropped into a picture band above the headline",
+    "stacked metal ingots in front of a refinery, in an upper picture band",
+    "fuel nozzle in a car's filler, close-cropped in an upper picture band",
+    "picture band above headline, grey dek and body paragraph"
    ],
    "concepts": [
     "frame",
@@ -2048,7 +2052,8 @@
     "framed portrait beside a headline",
     "figure portrait with spirit level on head, headline over foot",
     "large engraved purple-ink moose portrait in cream frame",
-    "centred poster headline over a portrait over a swipe pill"
+    "centred poster headline over a portrait over a swipe pill",
+    "centred upright portrait in a plain rectangle above the headline"
    ],
    "concepts": [
     "brimm",
@@ -4253,7 +4258,9 @@
   },
   "E545": {
    "name": "one flat pale ground on every slide",
-   "aliases": [],
+   "aliases": [
+    "flat pale grounds changing from slide to slide"
+   ],
    "concepts": [
     "flat",
     "ground",
@@ -8818,6 +8825,62 @@
     "disc",
     "float",
     "logo"
+   ]
+  },
+  "E991": {
+   "name": "hot-air balloon tipped low over a frosty meadow, filling the cover under the headline",
+   "aliases": [],
+   "concepts": [
+    "balloon",
+    "cover",
+    "fill",
+    "frosty",
+    "headline",
+    "hot-air",
+    "low",
+    "meadow",
+    "tipp"
+   ]
+  },
+  "E992": {
+   "name": "headline and two-line body set directly on open sky in the upper left",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "directly",
+    "headline",
+    "open",
+    "set",
+    "sky",
+    "two-line"
+   ]
+  },
+  "E993": {
+   "name": "oil tanker and its wake seen from above, filling the lower half under the text",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "fill",
+    "oil",
+    "seen",
+    "tanker",
+    "text",
+    "wake"
+   ]
+  },
+  "E994": {
+   "name": "lone suited man walking down a desk aisle under a wall of screens",
+   "aliases": [],
+   "concepts": [
+    "aisle",
+    "desk",
+    "down",
+    "figure",
+    "lone",
+    "screen",
+    "suit",
+    "walk",
+    "wall"
    ]
   }
  },
