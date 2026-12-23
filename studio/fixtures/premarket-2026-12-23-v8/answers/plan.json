@@ -1,0 +1,184 @@
+{
+ "picks": [
+  {
+   "key": "F12",
+   "why": "Rising crude could increase costs for Indian businesses."
+  },
+  {
+   "key": "F11",
+   "why": "US chip selling could affect sentiment towards Indian technology shares."
+  },
+  {
+   "key": "F14",
+   "why": "Yesterday's close sets the starting point for today's Indian market."
+  },
+  {
+   "key": "F01",
+   "why": "The approved buyback gives Vedanta Aluminium shareholders a price to consider."
+  },
+  {
+   "key": "F05",
+   "why": "Vedanta Aluminium's closing price provides context for the buyback offer."
+  }
+ ],
+ "structure": {
+  "HOOK": "Nifty enters the morning after a fall",
+  "LOCK-IN": {
+   "type": "double-down",
+   "text": "Indian retail investors face another rise in global oil prices."
+  },
+  "BODY 1": {
+   "slides": [
+    3
+   ],
+   "insight": "Overseas technology selling could influence demand for Indian technology shares."
+  },
+  "REHOOK 1": "Indian shares have their own starting point today.",
+  "BODY 2": {
+   "slides": [
+    5,
+    6
+   ],
+   "insight": "A company's buyback offer and its market price reveal different aspects of shareholder demand."
+  },
+  "CLOSING": "For Indian retail investors, rising crude brings company costs into focus.",
+  "CTA": "Follow The Rupee Magazine for tomorrow's market moves"
+ },
+ "slides": [
+  {
+   "n": 1,
+   "component": "HOOK",
+   "cite": "F14",
+   "who": "Indian retail investors",
+   "heading": "Nifty enters the morning after a fall",
+   "dek": "Indian retail investors have yesterday's lower close as their starting point.",
+   "picture": {
+    "subject": "Nifty market display",
+    "kind": "market",
+    "why": "Establishes the Indian market setting immediately."
+   }
+  },
+  {
+   "n": 2,
+   "component": "LOCK-IN",
+   "cite": "F12",
+   "who": "Indian retail investors",
+   "heading": "Brent crude climbs above $91 a barrel",
+   "dek": "Indian retail investors face another rise in global oil prices.",
+   "block": "para",
+   "copy": [
+    "Middle East tensions drove oil higher."
+   ],
+   "picture": {
+    "subject": "Crude oil storage tanks at an oil terminal",
+    "kind": "literal",
+    "why": "Shows the commodity behind the overnight price rise."
+   }
+  },
+  {
+   "n": 3,
+   "component": "BODY 1",
+   "cite": "F11",
+   "who": "Indian investors tracking US tech stocks",
+   "heading": "AMD falls 8% vs previous close",
+   "dek": "Indian investors tracking US tech stocks saw AMD plunge amid a wider chip selloff.",
+   "block": "para",
+   "copy": [
+    "Indian shares have their own starting point today."
+   ],
+   "picture": {
+    "subject": "AMD semiconductor processor on a circuit board",
+    "kind": "product",
+    "why": "Connects the stock's fall to the technology business behind it."
+   }
+  },
+  {
+   "n": 4,
+   "component": "REHOOK 1",
+   "cite": "F14",
+   "who": "Indian retail investors",
+   "heading": "Nifty closed at 25,465.20 yesterday",
+   "dek": "Indian retail investors enter today after a weaker Nifty session.",
+   "block": "para",
+   "copy": [
+    "Today's opening trade will show how buyers respond."
+   ],
+   "picture": {
+    "subject": "Nifty trading screen showing the previous session",
+    "kind": "market",
+    "why": "Makes yesterday's market movement tangible."
+   }
+  },
+  {
+   "n": 5,
+   "component": "BODY 2",
+   "cite": "F01",
+   "who": "Vedanta Aluminium shareholders",
+   "heading": "Vedanta Aluminium approves ₹3,400 crore buyback",
+   "dek": "Vedanta Aluminium shareholders now have an approved buyback offer at ₹425 per share.",
+   "block": "para",
+   "copy": [
+    "A buyback means a company offers to purchase its own shares."
+   ],
+   "picture": {
+    "subject": "Vedanta Aluminium production facility",
+    "kind": "place",
+    "why": "Shows the actual business undertaking the buyback."
+   }
+  },
+  {
+   "n": 6,
+   "component": "BODY 2",
+   "cite": "F05",
+   "who": "Vedanta Aluminium shareholders",
+   "heading": "Vedanta Aluminium shares closed at ₹343.75",
+   "dek": "Vedanta Aluminium shareholders saw a fall of 0.39% vs previous close yesterday.",
+   "block": "para",
+   "copy": [
+    "You now have the market price to compare with the buyback offer."
+   ],
+   "picture": {
+    "subject": "Vedanta Aluminium share price on a trading terminal",
+    "kind": "market",
+    "why": "Provides the market context for the approved offer."
+   }
+  },
+  {
+   "n": 7,
+   "component": "CLOSING",
+   "cite": "F12",
+   "who": "Indian retail investors",
+   "heading": "Rising oil puts Indian businesses in focus",
+   "dek": "For Indian retail investors, rising crude brings company costs into focus.",
+   "block": "bullets",
+   "items": [
+    "Oil import costs",
+    "Airline fuel expenses",
+    "Rupee against the dollar"
+   ],
+   "picture": {
+    "subject": "An oil tanker approaching an Indian port",
+    "kind": "place",
+    "why": "Shows how global oil prices reach the Indian economy."
+   }
+  },
+  {
+   "n": 8,
+   "component": "CTA",
+   "cite": "F14",
+   "who": "Indian retail investors",
+   "heading": "Follow The Rupee Magazine for tomorrow's market moves",
+   "dek": "Indian retail investors can make sense of what moves Nifty each morning.",
+   "picture": {
+    "subject": "Mumbai financial district in the morning",
+    "kind": "place",
+    "why": "Connects the next morning's coverage to India's financial markets."
+   }
+  }
+ ],
+ "follow": {
+  "slide3": "Follow The Rupee Magazine for your morning market brief",
+  "last": "Follow The Rupee Magazine for tomorrow's market moves"
+ },
+ "caption": "Oil is getting costlier, US chip shares are falling, and Vedanta Aluminium has a buyback on the table."
+}

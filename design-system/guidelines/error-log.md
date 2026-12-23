@@ -1699,6 +1699,33 @@ Nifty sentence leaves a paragraph, not the whole paragraph. "Fell 8%" gets its "
 the short try whole.
 **Check.** `engine/test_repair_round.py` (last three).
 
+## E-168 · 2026-12-23 · Correct figures and plain words refused by checks that read names too narrowly
+**Symptom.** On three saved 21 December stories the fact check threw out 5 of 19 correct figures, and on three real pre-market posts it kept
+28 of 42 facts where 32 were backed. "Drivers rent the battery" failed as a shortened "Battery Smart".
+**Cause.** The check wanted the company's name in the same sentence as its figure, did not read "Rs" as ₹ or "risen/grew/fallen" as a
+direction, and split a clause at "as much as". The short-name check ignored capitals.
+**Rule.** In a source article only, a sentence about "the stock", "the company" or "its" belongs to the last company named, else the headline's.
+A slide's own words still name the owner. A short name counts as written or in capitals.
+**Check.** `engine/test_edition_case.py`.
+
+## E-169 · 2026-12-23 · The writing rules were first read at the render, after every picture was bought
+**Symptom.** Three rehearsed stories (midday, evening, post-market) passed the plan, words and copy stages and all stopped at the render on
+"Writing: named, one home, no gloss": a glued definition, a slide opening on "It", a line ending on "this". The next run stopped there on
+"Jargon explained".
+**Cause.** The slide words call and the plan never ran that gate (the plan knew only its headline part).
+**Rule.** `slide_build.check_all` runs the audit's own `editorial.writing_issues`, `jargon_issues` and `carousel.short_names` on the slides it wrote, so the words call fixes them; the
+plan is refused for a locked headline or dek that opens on "It/This" or is a definition.
+**Check.** `engine/test_edition_case.py::WritingRulesBeforePictures` · `python3 engine/edition_case.py run all`.
+
+## E-170 · 2026-12-23 · A past day's post was rebuilt with the next day's market data
+**Symptom.** premarket-2026-12-22, rebuilt on 23 December, stood on articles published at 14:27 and 21:26 on the 22nd; the desk found the
+mixed dates. premarket-2026-12-23 wrote "today's close" before that day had opened. A midday post rebuilt at night was told its day had closed.
+**Cause.** Every step read the wall clock: the market check, the article reader, the GIFT Nifty reading.
+**Rule.** The market stage writes `market-context.json` once (`engine/edition_clock.py`): edition day, market state, last session, data cutoff,
+replay or live. The market check stands at that hour, an article published after the cutoff is no source, a GIFT Nifty reading from after the
+open is never saved, and "today's close" is refused before that close exists. The facts, plan and slide words calls get the dates as one line.
+**Check.** `engine/test_edition_clock.py`.
+
 ## E-167 · 2026-12-23 · A test post of an earlier day was refused, and would have read tonight's news
 **Symptom.** Test 21 (premarket-2026-12-18-v2, a fresh pre-market post from 18 Dec's articles, run on 23 Dec) stopped before any
 call: "Pre-market intake unavailable: Pre-market request date differs from today's session".
@@ -1709,10 +1736,27 @@ session and the article cutoff of an earlier day: engine/edition_clock.py, PR 50
 candidate_urls leaves live blogs out of it. A later day is still refused.
 **Check.** `test_trial_start.py`, `test_market_gate.py::test_an_earlier_days_post_leaves_out_live_blogs`, `test_live_pick.py`.
 
-## E-168 · 2026-12-23 · Right figures, misleading sentences about market events
+## E-168 · 2026-12-23 · Good rewrites of slide 7 were 39 and 50 words where 38 fit
+**Symptom.** Run 10 of premarket-2026-12-23 stopped at slide 7 for the fourth time; slide 5's record-date dek, asked for by the desk, was not set.
+**Cause.** The model got one total for the slide and does not add up its fields. A dek refused for room was not tried again once the body was
+shorter. The reader's "told twice" also counted the cover and the one body slide that tells its story, which the house allows.
+**Rule.** Each field gets its own number of words. Fields refused for room get a second pass. The cover may preview one body slide.
+**Check.** `engine/test_repair_round.py` (last three).
+
+## E-171 · 2026-12-23 · Right figures, misleading sentences about market events
 **Symptom.** premarket-2026-12-23 printed "shareholders must hold the shares by Tuesday, 29 December" (the record date), "today's close" before the
 market opened, and "Brent above $91 lifts fuel costs" (the source gives a price, no cost). The final review refused the post on them.
 **Cause.** No step that writes words knew these distinctions. Two of the three came from the repair round, after the first draft had passed.
 **Rule.** The plan, the slide words and the repair round share `engine/event_words.py`: prompt lines only for the events their facts hold, code
 puts those three sentences right from the facts, and dividend, IPO, results, fundraising and tariff slips steer a rewrite that is made anyway.
 **Check.** `engine/test_event_words.py`; `python3 engine/event_words.py <slug>` reads any saved post free.
+
+## E-172 · 2026-12-23 · Text calls fell and the money moved to pictures and video
+**Symptom.** Archit: "seedream token went to almost .44 usd. how is that a smart achievement, we shifted cost from one to another". The 22 and
+23 December stories bought 34 pictures ($0.67) and 7 cover clips ($0.62). The $0.44 is five clips for the 23 December cover, one still in use.
+**Cause.** Every cover movement was a bought four-second take, also for a balloon that only sways, and a refused take was bought again. The
+scorecard had one total, so a saving with one provider hid the spending with another.
+**Rule.** Cloth, a balloon or a tree that moves where it stands is bent by code from the cover's own pixels (`engine/soft_motion.py`, phase
+18_free_motion), judged by every clip check and the review; a refusal goes to a real take. A bought take is 2 s, not 4 (phase
+19_short_clip). A clip already bought is never replaced or paid again. Pictures and video have their own lines and targets on the scorecard.
+**Check.** `engine/test_soft_motion.py`, `engine/test_seedance.py`, `engine/run_report.py <build> --card`.

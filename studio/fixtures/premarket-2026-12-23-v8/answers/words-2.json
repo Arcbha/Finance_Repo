@@ -1,0 +1,81 @@
+{
+ "slides": {
+  "3": {
+   "layout": "split-horizontal",
+   "kicker": "Chip selloff",
+   "heading": "AMD falls 8% vs previous close",
+   "dek": "Indian investors tracking US tech stocks saw AMD plunge amid a wider chip selloff.",
+   "block": "para",
+   "copy": [
+    "AMD (the US chipmaker) fell as part of Tuesday's wider semiconductor selloff."
+   ],
+   "picture": {
+    "subject": "A single silicon chip wafer held under inspection light on a cleanroom bench",
+    "kind": "product",
+    "why": "Shows the chip itself, the product whose shares fell in the semiconductor selloff",
+    "medium": "close-up photograph"
+   },
+   "art": "Close-up of a circular silicon wafer held in gloved hands, faint circuit patterns catching blue cleanroom light, reflective metallic surface, shallow depth of field",
+   "motif": "A fractured grid of tiny circuits",
+   "answers": {
+    "what": "AMD shares plunged 8% on Tue 22 Dec 2026 amid the semiconductor selloff.",
+    "why": "The semiconductor selloff.",
+    "care": "Indian investors tracking US tech stocks saw AMD's value fall in the wider chip selloff.",
+    "compared_with": "The previous close.",
+    "fact": "F11"
+   }
+  },
+  "6": {
+   "layout": "centered-poster",
+   "kicker": "Share price slips",
+   "heading": "Vedanta Aluminium shares closed at ₹343.75",
+   "dek": "Vedanta Aluminium shareholders saw a fall of 0.39% vs previous close yesterday.",
+   "block": "para",
+   "copy": [
+    "The buyback price is higher than this close (a buyback is the company buying its own shares from holders)."
+   ],
+   "picture": {
+    "subject": "Coils of rolled aluminium stacked in a warehouse, a company sign in the background",
+    "kind": "product",
+    "why": "Shows the company's main product, the business whose share price slipped yesterday",
+    "medium": "documentary photograph"
+   },
+   "art": "Stacks of shiny rolled aluminium coils in a large warehouse, cool industrial light through high windows, reflections on the metal, wide framing, clean floor",
+   "motif": "A cooling metal coil with a gentle downward curve",
+   "answers": {
+    "what": "Vedanta Aluminium shares closed 0.39% lower at ₹343.75 per share on Tue 22 Dec 2026.",
+    "why": null,
+    "care": "Shareholders' stock is worth less at the close than the day before.",
+    "compared_with": "The previous close; the close also sits below the ₹425 buyback price.",
+    "fact": "F05"
+   }
+  },
+  "7": {
+   "layout": "timeline-rail",
+   "kicker": "What to watch",
+   "heading": "Brent above $91 lifts fuel costs",
+   "dek": "For Indian retail investors, rising crude brings company costs into focus.",
+   "block": "bullets",
+   "bullets": [
+    "Brent (the world oil price) rose for a fifth session.",
+    "Watch transport and paint company costs.",
+    "Track Wednesday's session for oil moves."
+   ],
+   "picture": {
+    "subject": "A fuel pump nozzle waiting at a petrol station forecourt before dawn",
+    "kind": "place",
+    "why": "Shows the fuel cost the reader will meet at the pump, the practical effect of higher oil prices",
+    "medium": "documentary photograph"
+   },
+   "art": "A fuel nozzle resting in its holster at a petrol station forecourt, early morning blue light, wet concrete reflecting station lights, shallow depth of field, calm scene",
+   "motif": "A fuel gauge needle edging past a marker",
+   "answers": {
+    "what": "Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session.",
+    "why": "Middle East tensions.",
+    "care": "Rising crude puts transport and paint company costs in focus for Indian retail investors.",
+    "compared_with": "The prior four sessions of gains.",
+    "fact": "F12"
+   }
+  }
+ }
+}

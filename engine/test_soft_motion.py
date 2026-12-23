@@ -1,4 +1,4 @@
-"""a soft cover subject moves from its own pixels, for nothing; anything else still goes to a bought clip (E-169)"""
+"""a soft cover subject moves from its own pixels, for nothing; anything else still goes to a bought clip (E-172)"""
 import json
 from hashlib import sha256
 
