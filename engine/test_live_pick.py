@@ -228,3 +228,32 @@ def test_a_brand_new_post_names_its_cover(tmp_path, monkeypatch):
     cover_build.link_cover(SLUG)
     first, second = json.loads((post / "carousel.json").read_text())["slides"]
     assert first["poster"] == f"{SLUG}-cover" and "poster" not in second
+
+
+def test_the_planner_path_applies_the_pick_in_code(tmp_path, monkeypatch):
+    """premarket-2026-12-23, 09:09: a DeepSeek worker used 40 calls on "Cover option a" and applied nothing (E-139)"""
+    monkeypatch.setattr(produce_end, "ROOT", tmp_path)
+    monkeypatch.setattr(produce_end, "folder", lambda slug: tmp_path / "studio/carousels" / slug)
+    post, cover, queue = (tmp_path / p for p in (f"studio/carousels/{SLUG}", f"studio/posters/{SLUG}-cover", "studio/schedule/build"))
+    for p in (post, cover, queue):
+        p.mkdir(parents=True)
+    (post / "carousel.json").write_text(json.dumps({"slides": [{"type": "cover"}]}))
+    for name, note, kind in (("tap", "Cover option a", "revise"), ("fix", "Fix slide 3", "revise"), ("new", "", "premarket")):
+        slug = SLUG if name == "tap" else "other"
+        (queue / f"{name}.json").write_text(json.dumps({"slug": slug, "kind": kind, "note": note, "added": "2026-12-23T08:50:32+05:30"}))
+    ran, rc = [], [0]
+
+    def fake(cmd, **k):
+        ran.append(cmd[2:])
+        return subprocess.CompletedProcess(cmd, rc[0], "", "why it failed")
+    monkeypatch.setattr(produce_end.subprocess, "run", fake)
+    assert produce_end.apply_pick(SLUG, "tap") == 2 and not ran                    # covers the engine did not build
+    (cover / "cover-spec.json").write_text(json.dumps({"options": [{"id": "a"}, {"id": "c"}]}))
+    assert produce_end.apply_pick(SLUG, "fix") == 2 and produce_end.apply_pick(SLUG, "new") == 2 and not ran
+    rc[0] = 3
+    assert produce_end.apply_pick(SLUG, "tap") == 1 and not (post / ".cover-pick").exists()
+    rc[0] = 0
+    assert produce_end.apply_pick(SLUG, "tap") == 0 and (post / ".cover-pick").read_text() == "a\n"
+    assert ran[-1] == ["finish", SLUG, "a", "--force"]
+    sh = (ENGINE / "planner_studio_run.sh").read_text()
+    assert sh.index("produce_end.py apply") < sh.index("for planner in $order")

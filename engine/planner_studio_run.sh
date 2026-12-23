@@ -232,6 +232,16 @@ elif [ "$words" = 1 ]; then
   [ -s "studio/carousels/$SLUG/notes.md" ] || [ ! -s "studio/carousels/$SLUG/facts.md" ] ||
     printf 'The one paid fact extraction is in studio/carousels/%s/facts.md: use its rows and the saved sources, never extract again.\n' "$SLUG" >> "$tmp/prompt.md"
 fi
+# 2026-12-23 (E-139): "Cover option a" is one engine command. A DeepSeek worker spent 40 calls looking for it, so it runs here and the
+# planner starts after the cover. A post the engine did not build the covers for (exit 2) goes on as before.
+if [ -n "$order" ]; then
+  if python3 engine/produce_end.py apply "${SLUG:-}" "$REQ" > "$tmp/pick.txt" 2>&1; then
+    printf '\n\nCOVER PICK APPLIED BY CODE: %s. Slide 1 (poster.html, poster.png, poster.json, carousel.json) carries it. Never brief a cover-select stage; continue with the slides, their pictures and the render.\n' "$(tail -n 1 "$tmp/pick.txt")" >> "$tmp/prompt.md"
+  elif [ -s "$tmp/pick.txt" ]; then
+    printf '\n\nCOVER PICK NOT APPLIED: %s\nThe command is `python3 engine/cover_build.py finish %s <option> --force`: fix what it names, then run it again.\n' "$(tail -n 6 "$tmp/pick.txt")" "$SLUG" >> "$tmp/prompt.md"
+  fi
+  cat "$tmp/pick.txt"
+fi
 for planner in $order; do
   left=$(( started + 125*60 - $(date +%s) )); [ "$left" -lt 900 ] && { echo "Too little time left for another planner."; break; }
   case "$planner" in

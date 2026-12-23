@@ -42,8 +42,8 @@ class Limit:
 
 
 LIMITS = {
-    # Sol plans the post in one structured call; ≤ 2 repairs carry only the failing parts (CONTROLLER step 3)
-    "plan": Limit("plan", "editorial-coordinator", ("sol", "claude-sonnet"), 3, 1, ()),
+    # Sol plans the post in one structured call; one correction carries only the failing parts (Archit's audit 2026-12-23, E-140)
+    "plan": Limit("plan", "editorial-coordinator", ("sol", "claude-sonnet"), 2, 1, ()),
     # Opus: palette + BOTH cover options + strategy in one call, at most one text-only repair (CONTROLLER step 4)
     "creative": Limit("creative", "creative-director", ("claude-opus",), 2, 6, ("Read",)),
     # Sonnet: the fresh read, the freshness review and the desk's final in ONE call on the exported slides (step 10)
@@ -61,7 +61,7 @@ ALLOWED_FALLBACKS = {("plan", "sol", "claude-sonnet"): "Sol is limited or unavai
 TARGETS = {
     "picks": (2, None),       # story selection · Flash 1–2 calls
     "facts": (5, None),       # fact extraction · Flash 2–5 calls
-    "plan": (2, 3.0),         # editorial planning · Sol 1–2 calls, ≤ 3 % (the cap stays 3: a third call is flagged)
+    "plan": (2, 3.0),         # editorial planning · Sol 1–2 calls, ≤ 3 %
     "slides": (3, None),      # slide copy · Flash 1–3 calls
     "creative": (2, 5.0),     # creative direction · Opus ≤ 2 calls, ≤ 5 %
     "review": (1, 2.0),       # editorial review · Sonnet 1 call, ≤ 2 %
@@ -69,6 +69,10 @@ TARGETS = {
     "cover": (0, None), "layout": (0, None), "render": (0, None), "audit": (0, None), "validate": (0, None),
 }
 NOT_MODEL = ("seedream", "seedance")
+# a controller post, the repair round aside: who a stage may ask and how often. Every stage not named here is Python only
+# (Archit's audit, 2026-12-23: 5-8 model calls a post). The rehearsal fails a stage that asks for more (rehearse.over_budget).
+POST_CALLS = {"facts": {"deepseek": 1}, "plan": {"sol": 2}, "slides": {"deepseek": 3}, "creative": {"claude-opus": 2},
+              "review": {"claude-sonnet": 1}}
 REGRESSION = 1.5              # a done step using > 1.5× the median of comparable done editions is flagged too
 BASELINE_MIN = 3              # … once at least this many comparable rows exist
 
@@ -167,6 +171,7 @@ class Guard:
         print(f"FALLBACK {self.step}: {frm} → {to} ({rec['why']})" + ("" if allowed else " — REFUSED"), file=sys.stderr)
         if not allowed:
             raise FallbackRefused(f"{self.step}: no fallback from {frm} to {to} ({why}); the step fails with its reason")
+        self.calls -= 1                         # that call gave no answer: the next provider still has its call and its correction
         return rec
 
 

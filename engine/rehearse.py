@@ -424,7 +424,7 @@ def run(slug, new=False, review="pass", fault=None, until=None, keep=None):
             cmd = [produce.fill(x, slug) for x in st.cmd]
             if cmd[0] == "python3":
                 cmd[0] = sys.executable
-            step_env = {**env, "PATH": f"{Path(sys.executable).parent}:{env.get('PATH', '')}"}
+            step_env = {**produce.stage_env(st, env), "PATH": f"{Path(sys.executable).parent}:{env.get('PATH', '')}"}
             if st.name == "pick":
                 rc, said = live_pick(sb, slug, cmd, step_env, answer["cover_spec"]["chosen"])
                 r = subprocess.CompletedProcess(cmd, rc, "\n".join(said), "")
@@ -435,6 +435,9 @@ def run(slug, new=False, review="pass", fault=None, until=None, keep=None):
                    "asked": {a: asked.count(a) for a in dict.fromkeys(asked)}}
             if r.returncode:
                 row["stopped_by"] = said if st.name == "pick" else lines_of(sb, slug, st.name, r.stdout + r.stderr)
+            spent = over_budget(st.name, row["asked"])
+            if spent:
+                row.update(ok=False, stopped_by=(row.get("stopped_by") or []) + spent)
             report["stages"].append(row)
             print(f"{'✓' if row['ok'] else '✗'} {st.name} · {row['seconds']} s"
                   + "".join(f" · {n}× {a}" for a, n in row["asked"].items()), flush=True)
@@ -490,6 +493,18 @@ def live_pick(sb, slug, cmd, env, option):
     if saved(f"studio/jobs/{slug}.json").get("blocked"):
         return 1, ["the editor's tap did not reopen the job"]
     return 0, []
+
+
+ASKS = {"creative-call": "claude-opus", "cold-reader": "claude-sonnet", "coordinator-call": "sol"}
+PICTURES = ("seedream-image", "seedance-video")
+
+
+def over_budget(stage, asked):
+    """the model calls a stage made that the post's plan does not give it (call_limits.POST_CALLS): one line each"""
+    import call_limits
+    allowed = call_limits.POST_CALLS.get(stage, {})
+    return [f"{stage}: {n} {role} call(s), the plan allows {allowed.get(ASKS.get(role, role), 0)}" for role, n in asked.items()
+            if role not in PICTURES and n > allowed.get(ASKS.get(role, role), 0)]
 
 
 def verdict(report):

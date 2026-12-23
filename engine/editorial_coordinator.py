@@ -5,7 +5,7 @@ One structured planner call makes the whole editorial plan of a post: the picks,
 rehooks, closing), the slide allocation, every headline and dek, each slide's block, affected group (who), cited fact and
 picture plan, and both follow lines. Today the planner reaches the same result in an agent loop of 30–150 turns that re-sends
 ~21k tokens of house rules each turn (21–43 % of a session a post). Here the call runs bare: no tools, no CLAUDE.md / AGENTS.md,
-the prompt is the whole context (~10–15k tokens) — 1 call, at most `max_calls` (3) with repairs.
+the prompt is the whole context (~10–15k tokens) — 1 call, at most 2 with its one correction.
 
 What stays where it is: Opus (poster-artist, colorist) makes the creative choices; the desk-editor and cold-reader judge the
 render independently; preflight + the final audit gate every line. Research (notes.md) is never done here: no notes, no call.
@@ -15,7 +15,7 @@ Behind a switch: studio/model-routing.json `editorial_coordinator.enabled` false
 ("editorial-coordinator"): Claude through claude_run.sh's cost file, Codex through RM_CODEX_USAGE_LOG.
 
   python3 engine/editorial_coordinator.py brief <slug>            the prompt and its size (free)
-  python3 engine/editorial_coordinator.py run <slug> [--force]    plan → carousel.json + notes.md ## Structure (1–3 calls),
+  python3 engine/editorial_coordinator.py run <slug> [--force]    plan → carousel.json + notes.md ## Structure (1–2 calls),
                                                                   PASS/FAIL, exit 1 on FAIL
   python3 engine/editorial_coordinator.py ledger <dir>…           every run's consumption by provider (Claude, Codex apart)
   python3 engine/editorial_coordinator.py bench <slug>…           the replay benchmark on scratch copies → studio/benchmarks/coordinator/<run>/
@@ -163,7 +163,7 @@ def planner(slug):
         return ""
     return (f"\n\nEDITORIAL COORDINATOR (on for this edition): once notes.md holds the facts, run `python3 engine/"
             f"editorial_coordinator.py run {slug}` instead of the picks, storyteller and plan stages. It writes the picks, the "
-            "structure map, every slide's heading, dek, block, who, cite and picture plan, and both follow lines in 1-3 calls, "
+            "structure map, every slide's heading, dek, block, who, cite and picture plan, and both follow lines in 1-2 calls, "
             "then preflight. Do not rewrite its lines unless preflight or the desk-editor names one; then fix only that line. "
             "If it prints FAIL, fix only the lines it lists. If it could not run at all, `python3 engine/jobs.py block "
             f"{slug} \"plan: <its reason>\"` and stop: never plan with storyteller or worker stages instead (no silent "
@@ -891,6 +891,8 @@ def plan_post(slug, *, write=True, context="production", replies=None):
     notes = (d / "notes.md").read_text() if (d / "notes.md").is_file() else ""
     providers = [p for p in cfg["order"] if p in call_limits.LIMITS["plan"].providers] or ["sol"]
     guard = call_limits.Guard(slug, "plan", cfg["max_calls"])   # PR 4: the cap lives in code; config may only lower it
+    if replies is not None:                        # a replay asks nobody: every recorded reply is read, also from the 3-call days
+        guard.max_calls = max(guard.max_calls, len(replies))
     calls = 0
     while calls < guard.max_calls:
         text = prompt_for(slug, problems, previous)
@@ -914,9 +916,9 @@ def plan_post(slug, *, write=True, context="production", replies=None):
             except (paid_calls.Unresolved, call_limits.LimitReached, call_limits.FallbackRefused):
                 raise                               # never a reason to ask another provider
             except RuntimeError as exc:
-                # Provider attempts share one allowance, including an unsuccessful Sol dispatch.
-                calls += 1
-                if calls >= guard.max_calls:
+                # The first dispatch may move to the next provider and is not counted; a later failure ends the step.
+                if calls + 1 >= guard.max_calls:
+                    calls += 1
                     problems = [f"Planner provider failed on final attempt: {exc}"]
                     break
                 if len(providers) > 1:

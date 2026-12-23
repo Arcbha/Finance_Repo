@@ -1446,3 +1446,21 @@ request ended "The assigned poster-artist stage did not complete."
 **Cause.** `studio_role.run_creative_director` recorded the model as "opus (creative-director)"; `studio_models.verify_roles` accepts "opus".
 **Rule.** A step records the plain model name of `studio/model-routing.json`.
 **Check.** `test_fresh_post.py::test_the_cover_step_records_a_model_the_final_check_accepts`.
+
+## E-139 · 2026-12-23 · The chosen cover was never applied: 40 calls for one engine command
+**Symptom.** premarket-2026-12-23, 09:09 IST: "Flash cover-select reached 40 calls without completing or recording the selection; no
+selection command is available". The post stopped with both covers bought.
+**Cause.** On the planner path the pick was a brief for a DeepSeek worker. The command that does it, `cover_build.py finish`, was named only in
+the handoff of the creative call, one run earlier.
+**Rule.** What one engine command does is run by the engine: `planner_studio_run.sh` applies the pick (`produce_end.py apply`) before a
+planner starts, and tells the planner it is done, or which command failed and why.
+**Check.** `test_live_pick.py::test_the_planner_path_applies_the_pick_in_code`.
+
+## E-140 · 2026-12-23 · A post's checks and its supervision cost more than its writing
+**Symptom.** premarket-2026-12-23 used 2.42 M Sol tokens and 71 DeepSeek requests before it stopped. The two plan calls were about 33,000 of
+those tokens. One worker spent 25 calls running checks that are Python.
+**Cause.** The post was not on the controller, so three planner sessions briefed and supervised workers for stages the engine runs alone.
+Nothing said how many model calls a post may make, or which stages may make none.
+**Rule.** The plan is one Sol call and at most one correction (`call_limits.LIMITS`). A controller stage whose model is "none" cannot reach a
+model at all (`produce.stage_env`), and `call_limits.POST_CALLS` names the only stages that may, with their counts.
+**Check.** `test_model_budget.py`; the rehearsal fails a stage that asks for more (`rehearse.over_budget`).
