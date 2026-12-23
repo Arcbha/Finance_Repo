@@ -53,6 +53,23 @@ class SlideBuild(unittest.TestCase):
         held = {**s, "cite": "F03", "heading": "Nvidia rose 11% on 17 Dec."}
         self.assertTrue(any("not verified" in p for p in slide_build.problems(2, held, None, None, pack, self.allowed)))
 
+    def test_a_body_line_loses_the_heading_figure_it_repeats(self):
+        # test 21, third try (2026-12-24): five rounds kept "to $3,706.70 per ounce" under a heading with the same price (E-182)
+        s = {"heading": "Spot gold climbs to $3,706.70 per ounce", "dek": "A weaker dollar helped.",
+             "copy": ["Spot gold rose 1.3% of its Thursday value to $3,706.70 per ounce by 2:02 p.m. ET.", "Short-covering lifted metals."]}
+        self.assertTrue(slide_build.heading_echo(s))
+        self.assertEqual(s["copy"][0], "Spot gold rose 1.3% of its Thursday value by 2:02 p.m. ET.")
+        s = {"heading": "Nifty ends flat at 25,660.25", "copy": ["The Nifty 50 closed at 25660.25.", "Banks gained 0.4% while IT fell."]}
+        slide_build.heading_echo(s)
+        self.assertEqual(s["copy"], ["Banks gained 0.4% while IT fell."])          # a line left with nothing to say goes
+        line = "GIFT Nifty (overnight Nifty futures) was at 25,781.00, +0.29% vs previous close of 25,706.50 in futures."
+        s = {"heading": "GIFT Nifty at 25,781.00", "copy": [line]}
+        self.assertEqual(slide_build.heading_echo(s), [])                           # the market line the audit reads stays whole
+        import editorial
+        s = {"heading": "Voltamp gets ₹341.5 crore order", "copy": ["The ₹341.5 crore order is due in 16 months, from GETCO."]}
+        slide_build.heading_echo(s)
+        self.assertFalse(editorial.copy_issues([s["heading"], *s["copy"]]))
+
     def test_a_body_that_stays_too_long_is_shortened_by_code(self):
         """paid midday test of 2026-12-24: 55 words of 50 after four calls stopped the post (E-180)"""
         body = ("Aditya Infotech (the company behind CP Plus cameras) unlocks 20% of its equity on 4 February. Owners may not sell on that day. "

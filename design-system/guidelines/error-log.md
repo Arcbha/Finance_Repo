@@ -1860,3 +1860,8 @@ had been called repaired with "must hold the shares by Tuesday, 29 December" sti
 - **Rule:** from the first correction on, `slide_build.shorten` drops a bracketed aside or a whole sentence from the end, never one that limits a
   claim, and keeps the result only when every check passes. Facts, plan and words all write ₹ (`fig_meaning.rupees`).
 - **Check:** `engine/test_slide_build.py`; the case `midday-2026-12-21-v4` now holds the facts and both plan answers that test paid for.
+
+## E-182 · 2026-12-24 · Five rounds of slide words could not stop repeating the heading's price
+- Symptom: test 21's third try (premarket-2026-12-18-v2) stopped at slides: slide 5's body said "to $3,706.70 per ounce" under the heading "Spot gold climbs to $3,706.70 per ounce". Five DeepSeek rounds each kept the repeat ($0.004, 4 minutes).
+- Cause: the heading is the planner's, locked. The model is told the repeat, but the price is the slide's own fact, so it keeps it in the body.
+- Rule: code takes a figure out of the body when the heading or dek already gives it (`slide_build.heading_echo`, after every round), with its "to/at/of" and its unit; a line left with fewer than five words goes when another remains. The "% vs previous close" market line stays whole. Test in engine/test_slide_build.py.

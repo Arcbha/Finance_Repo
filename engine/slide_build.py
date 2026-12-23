@@ -502,6 +502,39 @@ def cleaned(v):
     return v
 
 
+UNIT_AFTER = r"(?:\s*(?:%|per cent|points?|crore|lakh|bps|billion|million|trillion|bn|mn|cr))?(?:\s+(?:per|a|an)\s+(?:ounce|barrel|share|dollar|unit|tonne|kg|gram))?"
+
+
+def heading_echo(s):
+    """a body line that repeats the heading's or dek's figure loses that figure (test 21, third try, 2026-12-24: five DeepSeek rounds
+    wrote "to $3,706.70 per ounce" under the heading "Spot gold climbs to $3,706.70 per ounce" and the slides stage stopped, E-182).
+    The words around it stay; a line left with too few words goes when another line remains. → what changed, in plain words"""
+    import editorial
+    top = {k for f in ("heading", "dek") for k in editorial.figures(" ".join(str(s.get(f) or "").replace("*", "").split()))}
+    if not top or not isinstance(s.get("copy"), list):
+        return []
+    out, kept = [], []
+    for line in s["copy"]:
+        text = str(line)
+        if re.search(r"%\s+vs\s+(?:open|previous close)", text, re.I):         # the market line the audit reads, as editorial.copy_issues
+            kept.append(line)
+            continue
+        new = text
+        for m in reversed(list(re.finditer(r"(?<![\w.])([+-]?\d(?:,?\d)*(?:\.\d+)?)", text.replace("−", "-")))):
+            if not any(k in top for k in editorial.figures(text[m.start():m.end() + 12])):
+                continue
+            tail = re.match(UNIT_AFTER, text[m.end():], re.I)
+            head = re.search(r"(?:\s+(?:to|at|of|near|around|about))?\s*(?:US\$|\$|₹|Rs\.?\s?)?$", text[:m.start()], re.I)
+            new = new[:head.start()] + new[m.end() + (tail.end() if tail else 0):]
+        new = re.sub(r"\s+([,.;:])", r"\1", re.sub(r"\s{2,}", " ", new)).strip()
+        if new != text:
+            out.append(f"{text[:60]} → {new[:60]}")
+        kept.append(new if new == text or len(new.split()) >= 5 else None)
+    body = [x for x in kept if x]
+    s["copy"] = body if body else [x for x in s["copy"]]
+    return out
+
+
 def merge(spec, nums, answer):
     sl = spec["slides"]
     got = 0
@@ -597,6 +630,9 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         used["input"] += int(u.get("input_tokens") or 0)
         used["output"] += int(u.get("output_tokens") or 0)
         merge(spec, ask_nums, answer)
+        for n in ask_nums:
+            for x in heading_echo(spec["slides"][n - 1]):
+                print(f"slide {n}: heading figure dropped from the body by code: {x}")
         for x in event_words.apply(spec["slides"], slug, pack, ask_nums) if event_words.on(slug) else []:
             print(f"wording put right by code: {x}")
         with_gift(slug, spec)
