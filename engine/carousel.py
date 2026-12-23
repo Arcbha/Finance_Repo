@@ -51,6 +51,9 @@ def plain(s):
     return re.sub(r"\*(\^|_)?([^*]+?)\*", r"\2", str(s or ""))
 
 
+BODY_WORDS = 25            # under the heading of a deep dive's slide (SHAPES §6); slide_build.py checks it before any picture is bought
+
+
 def slide_word_limit(s):
     return LIMITS["explain_words"] if s.get("slot") in ("explainer", "proof", "signature-return", "data", "signature-follow") or str(s.get("component", "")).startswith("BODY") else LIMITS["slide_words"]
 
@@ -2461,7 +2464,7 @@ def audit(slug, d, spec, slides, theme, meas):
             if fi is not None:
                 skip |= set(ls[fi:fi + 2])
             n_ = sum(len(t.split()) for t in ls if t not in skip)     # art labels (`labels`) and the CTA button are not body copy
-            if n_ > 25:
+            if n_ > BODY_WORDS:
                 wb.append(f"slide {i}: {n_}")
         check("Body ≤ 25 words", not wb, ", ".join(wb) or "every body under 25 words",
               "under the heading, ≤ 25 words a slide — read at arm's length on a phone (SHAPES §6)")

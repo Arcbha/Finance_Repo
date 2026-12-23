@@ -273,6 +273,10 @@ def problems(n, s, prev, nxt, pack, allowed):
     return out
 
 
+def body_words(s):
+    return sum(len(str(x).split()) for x in s.get("copy") or [] if s.get("block") in (None, "", "para") and x not in (s.get("heading"), s.get("dek")))
+
+
 def check_all(spec, nums, pack, allowed):
     sl = spec["slides"]
     bad = {}
@@ -296,6 +300,10 @@ def check_all(spec, nums, pack, allowed):
             continue                # the plan's own check; this call may not change a locked heading
         if n in nums and x.split(": ", 1)[1] not in bad.get(n, []):
             bad.setdefault(n, []).append(x.split(": ", 1)[1])
+    for n in nums if spec.get("shape") else ():         # the render's "Body ≤ 25 words" of a deep dive (E-180)
+        n_ = body_words(sl[n - 1])
+        if n_ > carousel.BODY_WORDS:
+            bad.setdefault(n, []).append(f"{n_} words on the slide under the dek (≤ {carousel.BODY_WORDS})")
     if early_checks.on(spec.get("slug")):
         for n, p in early_checks.words(sl).items():
             if n in nums:
@@ -350,6 +358,9 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
         if s.get("lockedCopy"):
             row["keep_verbatim"] = s["lockedCopy"]
             remaining = max(0, row["word_limit"] - visible_words(dict(s, block=None)) - gift_words(slug, n, s))
+            if spec.get("shape") and s.get("block") in (None, "", "para"):
+                from carousel import BODY_WORDS
+                remaining = min(remaining, BODY_WORDS)
             row["remaining_body_words"] = remaining
             target = max(0, remaining - 4)
             row["body_target"] = target
@@ -358,6 +369,9 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
             row["current"] = {k: s.get(k) for k in FIELDS if s.get(k)}
             row["fix"] = fails.get(n)
             row["trim_at_least"] = max(0, visible_words(s) - row["word_limit"] + 2)
+            if spec.get("shape"):
+                from carousel import BODY_WORDS
+                row["trim_at_least"] = max(row["trim_at_least"], body_words(s) - BODY_WORDS + 2 if body_words(s) > BODY_WORDS else 0)
             if s.get("lockedCopy"):
                 row["body_target"] = max(0, row["remaining_body_words"] - 4)
         want.append(row)

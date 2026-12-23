@@ -65,6 +65,14 @@ class SlideBuild(unittest.TestCase):
         self.assertLessEqual(slide_build.visible_words(s), slide_build.copy_limit(s))
         self.assertIn("Owners may not sell on that day.", s["copy"][0])        # the sentence that limits the claim stays
 
+    def test_a_deep_dives_body_limit_is_checked_before_the_pictures(self):
+        s = {**self.spec["slides"][1], **good(2, "stack-bottom", "Nasdaq rose 3.86% to 24,353.43 on 17 Dec."), "block": "para", "bullets": None,
+             "dek": "The tone is set abroad.", "copy": ["Shares there " + "moved " * 23 + "again."]}
+        spec = {**self.spec, "slides": [self.spec["slides"][0], s, *self.spec["slides"][2:]]}
+        found = lambda sp: [x for x in slide_build.check_all(sp, [2], slide_build.facts(SLUG), self.allowed).get(2, []) if "under the dek" in x]  # noqa: E731
+        self.assertEqual(len(found({**spec, "shape": "panorama"})), 1)
+        self.assertEqual(found(spec), [])
+
     def test_rupees_are_written_one_way(self):
         rows = fact_pack.check([{"id": "F01", "text": "NSE trades at Rs 2,629", "sources": ["S01"]}], {"S01": "NSE shares were at Rs 2,629 on Friday."}, True)
         self.assertEqual((rows[0]["text"], rows[0]["status"]), ("NSE trades at ₹2,629", "OK"))
