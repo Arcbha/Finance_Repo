@@ -267,6 +267,8 @@ def patch_plan(previous, part):
 
 
 def parse(text):
+    from fig_meaning import rupees
+    text = rupees(text)
     if "{" not in text:
         raise ValueError("no JSON in the reply")
     try:

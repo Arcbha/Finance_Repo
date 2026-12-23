@@ -259,6 +259,7 @@ def check(facts, texts, single_source=False, dates=False):
     texts = independent_sources(texts)
     out = []
     for f in facts:
+        f = {**f, "text": fig_meaning.rupees(f.get("text"))}
         figs = norm_figs(f.get("text", ""))
         # a source backs the row only if it says the same thing: sign, unit, currency, direction and whose figure it is
         # (2026-12-18 review: "+5%" was accepted when both sources printed "−5%")

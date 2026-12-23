@@ -430,6 +430,38 @@ def real_picture(s, had):
                               "no text, numbers or logos")
 
 
+# a sentence that limits a claim is never the one to go
+LIMITS = re.compile(r"(?i)\b(?:not|never|no|may|might|could|but|however|although|unless|only|estimates?|expects?|about|so far)\b|n't")
+
+
+def shorten(spec, n, check):
+    """a body still too long after a fix call loses its least needed words by code: a bracketed aside, then whole sentences from the end.
+    Only words the call added go; every check must pass on what is left. Paid midday test of 2026-12-24: four calls in a row came back
+    over the limit (55 words of 50) and the post stopped (E-180)"""
+    s = spec["slides"][n - 1]
+    if s.get("block") != "para" or not isinstance(s.get("copy"), list) or not all(isinstance(x, str) for x in s["copy"]):
+        return False
+    whole = [x for line in s["copy"] for x in re.split(r"(?<=[.!?])\s+", line.strip()) if x]
+    bare = [re.sub(r"\s*\([^()]*\)", "", x) for x in whole]
+    tries = [bare] if bare != whole else []
+    for keep in ([whole, bare] if tries else [whole]):
+        for i in range(len(keep) - 1, -1, -1):
+            if len(keep) > 1 and not LIMITS.search(keep[i]):
+                tries.append(keep[:i] + keep[i + 1:])
+    left = list(bare)
+    while (last := next((i for i in range(len(left) - 1, -1, -1) if not LIMITS.search(left[i])), None)) is not None and len(left) > 1:
+        left = left[:last] + left[last + 1:]              # one sentence was not enough: the next one goes too
+        tries.append(left)
+    had = s["copy"]
+    for body in tries:
+        s["copy"] = [" ".join(body)] if len(had) == 1 else body
+        if visible_words(s) <= copy_limit(s) and not check():
+            print(f"slide {n}: shortened by code to {visible_words(s)} words")
+            return True
+    s["copy"] = had
+    return False
+
+
 def length_note(slug, n, s):
     """the exact room of a slide that is still too long after three calls (premarket-2026-12-23 slide 7: 42 words of 38, E-153)"""
     room = copy_limit(s) - visible_words(dict(s, block=None)) - gift_words(slug, n, s)
@@ -447,7 +479,10 @@ def cleaned(v):
         return {k: x for k, x in ((k, cleaned(x)) for k, x in v.items()) if x not in (None, "", [], {})}
     if isinstance(v, list):
         return [x for x in map(cleaned, v) if x not in (None, "", [], {})]
-    return None if isinstance(v, str) and v.strip().lower() in ("none", "null", "n/a", "-", "—") else v
+    if isinstance(v, str):
+        import fig_meaning
+        return None if v.strip().lower() in ("none", "null", "n/a", "-", "—") else fig_meaning.rupees(v)
+    return v
 
 
 def merge(spec, nums, answer):
@@ -549,6 +584,9 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
             print(f"wording put right by code: {x}")
         with_gift(slug, spec)
         was, fails = fails or {}, check_all(spec, todo, pack, allowed)
+        for n in [n for n, p in fails.items() if rnd and all("words on the slide" in x for x in p)]:
+            if shorten(spec, n, lambda n=n: check_all(spec, todo, pack, allowed).get(n)):
+                fails = check_all(spec, todo, pack, allowed)
         if clear:
             kept, bad = clear_copy.answers(answer, ask_nums, spec)
             found = clear_copy.read(spec["slides"], pack, todo, slug)
