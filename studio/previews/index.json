@@ -15,7 +15,33 @@
    "mp4": "studio/previews/flow-2026-12-23-v2.mp4",
    "poster": "studio/previews/flow-2026-12-23-v2.jpg",
    "mb": 0.4,
-   "rendered": "2026-12-23T12:53:05Z"
+   "rendered": "2026-12-23T12:53:05Z",
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.1
+     }
+    },
+    "tokens": {
+     "input": 2,
+     "output": 289,
+     "cache_read": 0,
+     "cache_write": 3822,
+     "total": 4113
+    },
+    "minutes": 0.1,
+    "failovers": 0,
+    "finished": "2026-12-23T12:50:13+00:00",
+    "kind": "flowviz"
+   }
   },
   {
    "slug": "flow-2026-12-23",
