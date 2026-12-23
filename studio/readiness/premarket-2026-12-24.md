@@ -1,0 +1,66 @@
+# Readiness · premarket-2026-12-24 · 2026-12-24T00:45+05:30
+
+**optimised trial** · model calls for this report: 0
+
+Deployed: `f434094` build-now: revise premarket-2026-12-23 (2026-12-23T23:50:28+05:30)
+
+## Deployed pieces
+- ✓ PR 4 · execution limits (Sol/Sonnet/Opus)
+- ✓ PR 5 · production quality gates
+- ✓ P0-B · explicit desk verdict
+- ✓ P0-B · provider readiness (no migration)
+- ✓ P0-B · market-data gate
+- ✓ P0-C · DeepSeek containment
+
+## Who makes each stage
+**every stage runs from code, at most 10 model calls before any repair round; a failure stops with its cause**
+
+- readiness: Python
+- market: Python
+- selection: Python
+- facts: DeepSeek, structured call (≤ 2)
+- plan: Sol, structured call (≤ 2)
+- slides: DeepSeek, structured call (≤ 3)
+- copy: Python
+- creative: Opus, structured call (≤ 2)
+- layout: Python
+- options: Seedream pictures, ordered by Python
+- pick: Python
+- art: Seedream pictures, ordered by Python
+- render: Python
+- loop: Seedance clip, ordered by Python
+- review: Sonnet, structured call (≤ 1)
+- certify: Python
+- done: Python
+
+## Switches for this slug
+- structured plan (Sol, editorial_coordinator): on
+- one creative call (Opus, creative_director): on
+- combined review (Sonnet, cold_read): on
+- provider hold (no migration): on
+- DeepSeek containment: on
+- 2_slide_build · slide copy through the structured path: on
+- 3_fact_pack · batched facts: on
+- 4_cover_build · cover layout in Python: on
+
+## Routing
+- mode planner · workers deepseek · planner order sol → claude-sonnet
+- permitted fallbacks: plan: sol → claude-sonnet
+- provider missing → waiting-provider (no Sol/Claude coordinator)
+
+## Providers
+- DeepSeek: key on · balance 6.64 USD · ok
+- Claude tokens: configured in build-now
+- Codex: {"login": true}
+
+## Market data
+- session 2026-12-23 · mode observe · in: Nifty 50 25526.00 (-0.14%), Sensex 82815.05 (-0.56%)
+
+## Limits
+- plan: ['sol', 'claude-sonnet'] ≤ 2 calls, ≤ 1 turns
+- creative: ['claude-opus'] ≤ 2 calls, ≤ 6 turns
+- review: ['claude-sonnet'] ≤ 1 calls, ≤ 16 turns
+- DeepSeek on this post: kind limits enforced, ≤ 5 repairs per edition, ≤ 2 attempts per slide, identical repairs refused
+
+## Legacy paths still enabled
+- none

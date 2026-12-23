@@ -62,10 +62,12 @@ def test_the_support_facts_are_the_same_storys_and_open_to_the_words():
 
 
 def test_two_slides_of_one_story_share_out_its_facts():
-    """premarket-2026-12-23: the buyback and the share price slide were both handed F02 and F03, an open door to printing one line twice"""
+    """premarket-2026-12-23: the buyback and the share price slide were handed the same two facts, an open door to printing one line twice"""
+    notes = DEC23 + "| F02 | Vedanta Aluminium's buyback covers up to 8 crore equity shares. | x | S06 | S07 | OK |\n"
     slides = [{}, {"cite": "F01"}, {"cite": "F05"}, {}]
-    al.record(slides, DEC23)
-    assert [s["allocation"]["support"] for s in slides[1:3]] == [["F02"], ["F03"]] or slides[1]["allocation"]["support"] == ["F03"]
+    al.record(slides, notes)
+    got = [s["allocation"]["support"] for s in slides[1:3]]
+    assert sorted(got) == [["F02"], ["F03"]]
 
 
 def test_the_size_is_saved_for_pre_market_only(tmp_path, monkeypatch):

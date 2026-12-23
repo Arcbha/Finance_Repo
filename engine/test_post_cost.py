@@ -99,3 +99,14 @@ def test_scorecard_of_one_run_ignores_earlier_runs(tmp_path, monkeypatch):
     (d / "steps.jsonl").write_text(row("r1", 33422) + "\n" + row("r2", 43922) + "\n")
     assert step_result.scorecard("p", "r2")["providers"]["claude"]["tokens"] == 43922
     assert step_result.scorecard("p")["providers"]["claude"]["tokens"] == 77344
+
+
+def test_needs_repair_is_never_a_finished_post(root):
+    got = {}
+    for slug, publish, audit in (("a", "ready", "PASS"), ("b", "needs-repair", "PASS"), ("c", None, "FAIL")):
+        (root / "studio/carousels" / slug).mkdir(parents=True, exist_ok=True)
+        (root / "studio/carousels" / slug / "audit.txt").write_text(audit)
+        (root / "studio/jobs").mkdir(parents=True, exist_ok=True)
+        (root / "studio/jobs" / f"{slug}.json").write_text(json.dumps({"status": "done", **({"publish": publish} if publish else {})}))
+        got[slug] = (post_cost.outcome(slug), post_cost.finished(slug))
+    assert got == {"a": ("publishable", True), "b": ("needs-repair", False), "c": ("needs-repair", False)}

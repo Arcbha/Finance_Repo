@@ -1,56 +1,71 @@
 {
  "slug": "premarket-2026-12-23",
- "export": "872d8a62ce796fbe",
+ "export": "96cbbab4fa823943",
  "defects": [
   {
    "slide": 2,
    "area": "reader",
-   "what": "“GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00.”: The jump from oil to Nifty futures is not set up, and the 'previous close' of 25,488.00 differs from the Nifty close of 25,465.20 on slide 1. I had to guess it is the futures' own close, and what it sign"
+   "what": "“GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00.”: It jumps from oil to Nifty futures with no link. The 'previous close' of 25,488.00 also differs from the Nifty close of 25,465.20 on slide 1, and the slide does not say it is the futures' own close. I ca"
   },
   {
    "slide": 3,
    "area": "reader",
-   "what": "“Advanced Micro Devices falls 8% vs previous close”: A US chip stock appears with no link to Nifty or Indian holdings, and the slides do not say why chip stocks were selling off."
+   "what": "“Advanced Micro Devices falls 8% in chip selloff”: It jumps from oil to a US chip stock without saying why chips sold off or how this affects Nifty or my holdings."
   },
   {
    "slide": 4,
    "area": "repeat",
-   "what": "Nifty's Tuesday fall (0.38% / 97.35 points) told on slides [1, 4]: The same fall is told again. The points figure and the definition of Nifty add little, and no cause is given."
+   "what": "Nifty's Tuesday fall (0.38% / 97.35 points) told on slides [1, 4]: The same fall is told twice. Slide 4 adds the point change and a definition of Nifty 50, but no new development or reason."
+  },
+  {
+   "slide": 4,
+   "area": "desk",
+   "what": "Change the first body sentence to 'Nifty 50 is an index of 50 large companies listed on the National Stock Exchange.'"
   },
   {
    "slide": 5,
    "area": "reader",
-   "what": "“Shareholders on the record date can offer shares in it.”: 'Record date' is not explained or explicitly tied to 29 December, so I had to guess they are the same date."
+   "what": "“Shareholders holding shares on the record date can offer shares.”: 'Record date' is not explained or tied to a date. I had to guess it means the 29 December mentioned above."
+  },
+  {
+   "slide": 5,
+   "area": "reader",
+   "what": "“Anil Agarwal · Vedanta”: The label says Vedanta but the story is about Vedanta Aluminium. The slide does not say how the two are related or why this person is shown."
   },
   {
    "slide": 5,
    "area": "desk",
-   "what": "Replace the dek with: \"Vedanta Aluminium shareholders saw the board approve a ₹3,400 crore buyback. The record date is Tuesday, 29 December.\" The current 'must hold the shares by' wording could suggest that buying on 29 December qualifies."
+   "what": "Change the dek to 'The board approved purchases worth ₹3,400 crore. For Vedanta Aluminium shareholders, the record date is Tuesday, 29 December.'"
+  },
+  {
+   "slide": 6,
+   "area": "reader",
+   "what": "“Vedanta Aluminium shareholders saw a fall of 0.39% vs previous close yesterday.”: 'Vs previous close yesterday' is muddled. I had to work out whether the fall happened yesterday or is measured against yesterday's close."
   },
   {
    "slide": 7,
    "area": "reader",
-   "what": "“Watch transport and paint company costs.”: The slides do not explain why crude oil affects paint companies."
+   "what": "“Brent above $91 lifts fuel costs”: The slides show crude rising but nothing showing that fuel costs have actually gone up."
+  },
+  {
+   "slide": 7,
+   "area": "reader",
+   "what": "“Watch transport and paint company costs.”: It never says why oil affects paint companies."
   },
   {
    "slide": 7,
    "area": "repeat",
-   "what": "Brent above $91 told on slides [2, 7]: The oil price is stated again, in slide 7's headline and first bullet. Only the company-cost angle is new."
+   "what": "Brent above $91 told on slides [2, 7]: The headline figure is told again, including in the first bullet. Only the company-cost angle is new."
   },
   {
    "slide": 7,
    "area": "desk",
-   "what": "Change the headline to \"Brent above $91 puts costs in focus\", because no confirmed fact says fuel costs have risen."
-  },
-  {
-   "slide": 7,
-   "area": "desk",
-   "what": "Change the first bullet to \"Brent climbed above $91 a barrel on Tuesday.\", because 'stayed above' is not a confirmed fact."
+   "what": "Change the headline to 'Brent above $91 puts fuel costs in focus' and the first bullet to 'Brent climbed above $91 a barrel on Tuesday.' Change the second bullet to 'Paint makers use oil-based inputs, and transport firms buy fuel. Watch their costs.'"
   },
   {
    "slide": 8,
    "area": "repeat",
-   "what": "Follow The Rupee Magazine told on slides [3, 8]: The same follow request appears in the middle of the carousel and again at the end."
+   "what": "Follow The Rupee Magazine told on slides [3, 8]: The follow request appears in the middle of the carousel and again at the end."
   }
  ]
 }

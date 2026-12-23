@@ -7475,6 +7475,29 @@
      "to": "\"...for a sharper tightening,\" Governor Sanjay Malhotra wrote, urging the commit"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-23",
+   "kind": "carousel",
+   "at": "2026-12-23T18:17:59Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[2].copy[0]",
+     "from": "AMD (the US chipmaker) lost 8% of its value in Tuesday's wider semiconductor sel",
+     "to": "AMD (the US chipmaker) fell as part of Tuesday's wider semiconductor selloff."
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Nifty 50 is an index of 50 large companies listed on the National Stock Exchange",
+     "to": "Nifty 50 is the index of India's top 50 companies by market value. Many funds th"
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": "A buyback (the company buying back its own shares) was approved by the board on ",
+     "to": "A buyback (the company buying back its own shares) was approved by the board on "
+    }
+   ]
   }
  ],
  "Loop gates": [
