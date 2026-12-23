@@ -1446,3 +1446,13 @@ request ended "The assigned poster-artist stage did not complete."
 **Cause.** `studio_role.run_creative_director` recorded the model as "opus (creative-director)"; `studio_models.verify_roles` accepts "opus".
 **Rule.** A step records the plain model name of `studio/model-routing.json`.
 **Check.** `test_fresh_post.py::test_the_cover_step_records_a_model_the_final_check_accepts`.
+
+## E-137 · 2026-12-23 · Every controller post stopped at the fresh reader, with nothing else wrong
+**Symptom.** None of the 12 saved fresh reads passed (scores 2–3). Test 18 and others stopped at review after the repair round
+although the figures, desk, freshness and the clip passed.
+**Rule (Archit, decision card 2026-12-23: "Yes, finish as needs-repair").** After the review's one repair round, a post whose only
+open findings are the fresh reader's confusions, score or unsaid sentence finishes as needs-repair, with them listed on the job and
+in RM Inbox. Figures (preflight), the audit, the desk's own fixes and voice, freshness, the cover loop review, the slide review, a
+stale audit and a figure told twice still block. `engine/reader_accept.py`, read by produce.py (review), produce_end.py (certify)
+and jobs.py done; the marker is bound to the exports.
+**Check.** `engine/test_reader_accept.py`.
