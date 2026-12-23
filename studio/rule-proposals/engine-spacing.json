@@ -2,7 +2,7 @@
  "id": "engine-spacing",
  "kind": "engine",
  "gate": "Spacing",
- "why": "'Spacing' kept failing after 3+ fix rounds on 5 posts (midday-2026-12-19, evening-2026-12-19, premarket-2026-12-21, midday-2026-12-21): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 3: tag→tag gap 12 px < 16 — “Sagar Defence price-to-e” → “Listed defence average P”; slide 3: tag→tag gap 12 px < 16 — “Listed defence average P” → “Premi",
+ "why": "'Spacing' kept failing after 3+ fix rounds on 5 posts (midday-2026-12-19, evening-2026-12-19, premarket-2026-12-21, midday-2026-12-21): the agents can't clear it, so the engine or the check likely needs a fix. Last: tag→body gaps differ across the split-horizontal slides (median 77 px; off by > 16: slide 3:56)",
  "posts": [
   "postmarket-2026-12-18",
   "midday-2026-12-19",
@@ -13,5 +13,5 @@
  "status": "pending",
  "created": "2026-12-10T11:54:30Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-23T15:39:58Z"
+ "updated": "2026-12-23T15:49:21Z"
 }

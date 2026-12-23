@@ -7,9 +7,9 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Spacing — failed in 8 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
-- **Last seen:** premarket-2026-12-23-v9 — slide 3: tag→tag gap 12 px < 16 — “Sagar Defence price-to-e” → “Listed defence average P”; slide 3: tag→tag gap 12 px < 16 — “Listed defence average P” → “Premium over peers”; slide 5: tag→tag gap 12 px < 16 — “India's US-bound exports” → “
-- **Cleared before** on evening-2026-12-21 by changing: `artShelf.bookmark` → 20261207-172447-shots-22; `artShelf.why` → The saved lone-object storm-field photograph anchors the selected reimagined air; `slides[0].chromeColors.brand` → #FF8A4C; `slides[0].chromeColors.swipe` → #F4F2EE
+- **Last seen:** premarket-2026-12-23-v9 — tag→body gaps differ across the split-horizontal slides (median 77 px; off by > 16: slide 3:56)
 - **Cleared before** on premarket-2026-12-22-cover by changing: `(no spec change: assets, page or engine)`
+- **Cleared before** on premarket-2026-12-23-v9 by changing: `(no spec change: assets, page or engine)`
 
 ## Edition copy — failed in 8 of the last 10 posts
 - **Needs:** studio/SLIDE-GRAMMAR.md
