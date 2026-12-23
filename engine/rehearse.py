@@ -330,6 +330,10 @@ import json, sys
 sys.path.insert(0, "engine")
 import repair_round as rr
 
+def other(line):                                                   # no longer than before: a slide can be full to its last word
+    head, _, last = line.rstrip(".").rpartition(" ")
+    return head + "." if len(head.split()) > 3 and last.isalpha() else line.rstrip(".") + " now."
+
 def send(message):
     out = {}
     for r in json.loads(message.split("Slides to fix:\\n", 1)[1].rsplit("\\n\\nReturn", 1)[0]):
@@ -339,7 +343,7 @@ def send(message):
             out["1"] = {"set": {"claim": s["claim"][:-1] + [" ".join(last[:-1] if len(last) > 2 else last[::-1])]}}
             continue
         k = next(k for k in ("copy", "bullets", "items", "rows") if s.get(k))
-        out[str(r["n"])] = {"set": {k: s[k][1:] + s[k][:1] if len(s[k]) > 1 else [s[k][0].rstrip(".") + " now."]}}
+        out[str(r["n"])] = {"set": {k: s[k][1:] + s[k][:1] if len(s[k]) > 1 else [other(s[k][0])]}}
     return [out, {}]
 rr.send = send
 got = rr.after_failure(sys.argv[1], "review") or {}

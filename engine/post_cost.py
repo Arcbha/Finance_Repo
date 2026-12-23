@@ -113,7 +113,8 @@ def is_test(run):
 
 def finished(slug):
     audit = ROOT / "studio/carousels" / slug / "audit.txt"
-    return rj(ROOT / "studio/jobs" / f"{slug}.json", {}).get("status") == "done" and audit.is_file() \
+    job = rj(ROOT / "studio/jobs" / f"{slug}.json", {})      # needs-repair is done with, not finished (ChatGPT audit R14)
+    return job.get("status") == "done" and job.get("publish") != "needs-repair" and audit.is_file() \
         and audit.read_text(errors="ignore").startswith("PASS")
 
 
@@ -168,7 +169,7 @@ def finished_lines(got):
     out += [f"{r['slug'][:32]:32} {'yes' if r['finished'] else 'no':4} {r['runs']:4}  {brief(r['production'])}"
             + (f"  | tests ({r['test_runs']}): {brief(r['test'])}" if r["test_runs"] else "") for r in got["posts"]]
     u = got["usd"]
-    out.append(f"{got['finished']} of {got['started']} posts finished (job done, audit PASS) · spent on them ${u['finished']:.2f} · on unfinished "
+    out.append(f"{got['finished']} of {got['started']} posts finished (job done, audit PASS, nothing left to repair) · spent on them ${u['finished']:.2f} · on unfinished "
                f"posts ${u['unfinished']:.2f} · on tests ${u['tests']:.2f}")
     if got["finished"]:
         out.append(f"cost per finished post, failed posts included: ${got['usd_per_finished']:.3f} and {got['claude_pct_per_finished']} % of a "
