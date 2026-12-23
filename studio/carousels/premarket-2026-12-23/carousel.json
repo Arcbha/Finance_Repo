@@ -1,0 +1,275 @@
+{
+  "slug": "premarket-2026-12-23",
+  "slides": [
+    {
+      "type": "cover",
+      "component": "HOOK",
+      "cite": "F14",
+      "who": "Indian retail investors",
+      "dek": "Indian retail investors have yesterday's lower close as their starting point.",
+      "picture": {
+        "subject": "Nifty market display",
+        "kind": "market",
+        "why": "Establishes the Indian market setting immediately."
+      },
+      "title": "Nifty enters the morning after a fall",
+      "sub": "Indian retail investors have yesterday's lower close as their starting point.",
+      "fact": "F14 | Nifty 50 closed at 25,465.20 on Tue 22 Dec 2026, down 97.35 points or 0.38%. | Indian retail investors | S09 | — | OK · values 0.38% 09 14 2026 22 25,465.20 50 97.35",
+      "layout": "full-bleed-caption",
+      "medium": "chart"
+    },
+    {
+      "type": "clip",
+      "component": "LOCK-IN",
+      "cite": "F12",
+      "who": "Indian retail investors",
+      "dek": "Indian retail investors face another rise in global oil prices.",
+      "block": "para",
+      "copy": [
+        "Brent rose for a fifth session on Middle East tensions. That is more than $91 a barrel.",
+        "GIFT Nifty was at 25,512.50, +0.10% vs previous close of 25,488.00."
+      ],
+      "picture": {
+        "subject": "an oil cargo ship leaving a narrow strait at dawn",
+        "kind": "literal",
+        "why": "the fifth straight climb in crude is the whole story of this slide",
+        "medium": "editorial photograph, warm dawn light, sea haze"
+      },
+      "heading": "Brent crude climbs above $91 a barrel",
+      "fact": "F12 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions. | Indian retail investors | S03 | — | OK · values 03 12 2026 22 91 · `F90` | GIFT Nifty was at 25,512.50 at 23-Dec-2026 07:02 IST, +0.10% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25512.50 25488.00 +0.10% 25,512.50 25,488.00",
+      "slot": "data",
+      "marketMoves": {
+        "GIFT Nifty": {
+          "cite": "F90",
+          "previousClose": "25488.00",
+          "value": "25512.50"
+        }
+      },
+      "layout": "stack-top-left",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Brent crude climbs above $91 a barrel",
+        "dek": "Indian retail investors face another rise in global oil prices."
+      },
+      "blockFixed": true,
+      "kicker": "Oil rises again",
+      "art": "An oil tanker steaming through a narrow sea strait at dawn, shot from a low helicopter angle, long wake behind the hull, warm orange light on the water, hazy horizon, no text or logos anywhere",
+      "motif": "rising oil line",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 1",
+      "cite": "F11",
+      "who": "Indian investors tracking US tech stocks",
+      "dek": "Indian investors tracking US tech stocks saw AMD plunge amid a wider chip selloff.",
+      "block": "para",
+      "copy": [
+        "Chip stocks fell as a group yesterday, and AMD dropped 8% of its own price on the day. That shows the whole chip group is nervous right now."
+      ],
+      "picture": {
+        "subject": "the head of a chip-making plant with stacked wafers on a rack",
+        "kind": "literal",
+        "why": "a chip stock fall is shown by the real factory the chip comes from",
+        "medium": "photograph, cold white light, dark ground"
+      },
+      "heading": "AMD falls 8% vs previous close",
+      "fact": "F11 | AMD shares plunged 8% on Tue 22 Dec 2026 amid the semiconductor selloff. | Indian investors tracking US tech stocks | S01 | — | OK · values -8% 01 11 2026 22 8% −8%",
+      "follow": "Follow The Rupee Magazine for your morning market brief",
+      "line": "Follow The Rupee Magazine",
+      "slot": "signature-follow",
+      "textOn": "plate",
+      "layout": "split-horizontal",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "AMD falls 8% vs previous close",
+        "dek": "Indian investors tracking US tech stocks saw AMD plunge amid a wider chip selloff."
+      },
+      "blockFixed": true,
+      "kicker": "Chips sold off",
+      "art": "Inside a semiconductor plant, stacked round silicon wafers on a metal rack under cold white light, a worker's gloved hand touching one edge, deep blue-black background, wide composition, no text or logos",
+      "motif": "circuit grid",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "REHOOK 1",
+      "cite": "F14",
+      "who": "Indian retail investors",
+      "dek": "Indian retail investors enter today after a weaker Nifty session.",
+      "block": "para",
+      "copy": [
+        "The index fell 0.38% of its value, or 97.35 points, on Tuesday. Today's 50 biggest Indian companies open from that weaker base."
+      ],
+      "picture": {
+        "subject": "the Nifty 50 index board on a trading floor",
+        "kind": "literal",
+        "why": "the market itself is what moved on Tuesday, so show the real board",
+        "medium": "photograph, indoor trading floor light"
+      },
+      "heading": "Nifty closed at 25,465.20 yesterday",
+      "fact": "F14 | Nifty 50 closed at 25,465.20 on Tue 22 Dec 2026, down 97.35 points or 0.38%. | Indian retail investors | S09 | — | OK · values 0.38% 09 14 2026 22 25,465.20 50 97.35",
+      "layout": "full-bleed-caption",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Nifty closed at 25,465.20 yesterday",
+        "dek": "Indian retail investors enter today after a weaker Nifty session."
+      },
+      "blockFixed": true,
+      "kicker": "Weak Tuesday close",
+      "art": "A large electronic index board above a quiet trading floor, rows of traders' desks with unused monitors, one figure walking away, cool indoor light, wide shot, no readable text or logos",
+      "motif": "morning glow",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F01",
+      "who": "Vedanta Aluminium shareholders",
+      "dek": "The board approved purchases worth ₹3,400 crore, giving you a price to compare.",
+      "block": "para",
+      "copy": [
+        "The board cleared spending up to ₹3,400 crore to buy back shares at ₹425 each. That price is your reference point for the offer."
+      ],
+      "picture": {
+        "subject": "share certificates fanned beside a stamped approval ledger",
+        "kind": "literal",
+        "why": "a board-approved buyback is a company buying its own shares back",
+        "medium": "still-life photograph, warm desk lamp, natural shadows"
+      },
+      "heading": "Vedanta Aluminium shareholders see ₹425 per share buyback",
+      "fact": "F01 | Vedanta Aluminium Metal's board approved a ₹3,400 crore share buyback at ₹425 per share on Tue 22 Dec 2026. | Vedanta Aluminium shareholders and Indian retail investors | S07 | — | OK · values 01 07 2026 22 ₹3,400 ₹425",
+      "layout": "split-vertical",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Vedanta Aluminium shareholders see ₹425 per share buyback",
+        "dek": "The board approved purchases worth ₹3,400 crore, giving you a price to compare."
+      },
+      "blockFixed": true,
+      "kicker": "Buyback price set",
+      "art": "Fanned share certificates on a wooden desk next to an open ledger with a rubber stamp resting on it, warm desk lamp light from the left, soft shadows, no text or logos",
+      "motif": "ledger page",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F05",
+      "who": "Vedanta Aluminium shareholders",
+      "dek": "Vedanta Aluminium shareholders saw a fall of 0.39% vs previous close yesterday.",
+      "block": "para",
+      "copy": [
+        "The stock ended Tuesday at ₹343.75, down 0.39% of its price from the previous close. That is a small dip from the level it held the day before."
+      ],
+      "picture": {
+        "subject": "a Vedanta Aluminium plant with rows of aluminium ingots",
+        "kind": "literal",
+        "why": "shareholders own the plant, so show the real company and its metal",
+        "medium": "photograph, industrial daylight"
+      },
+      "heading": "Vedanta Aluminium shares closed at ₹343.75",
+      "fact": "F05 | Vedanta Aluminium shares closed 0.39% lower at ₹343.75 per share on Tue 22 Dec 2026. | Vedanta Aluminium shareholders | S06 | S07 | OK · values -0.39% 0.39% 05 06 07 2026 22 ₹343.75 −0.39%",
+      "layout": "stack-bottom",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Vedanta Aluminium shares closed at ₹343.75",
+        "dek": "Vedanta Aluminium shareholders saw a fall of 0.39% vs previous close yesterday."
+      },
+      "blockFixed": true,
+      "kicker": "Share price slips",
+      "art": "Rows of silver aluminium ingots stacked outside a large aluminium smelter, chimney and steel framework behind, soft morning daylight, low angle, no text or logos",
+      "motif": "bar stacks",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "CLOSING",
+      "cite": "F12",
+      "who": "Indian retail investors",
+      "dek": "For Indian retail investors, rising crude brings company costs into focus.",
+      "block": "bullets",
+      "picture": {
+        "subject": "a fuel nozzle resting in a car at a petrol station",
+        "kind": "literal",
+        "why": "higher crude prices reach the reader through fuel bills",
+        "medium": "photograph, dusk light, close framing"
+      },
+      "bullets": [
+        "Brent above $91 a barrel.",
+        "Middle East tensions, a fifth session.",
+        "Shipping and fuel costs may follow."
+      ],
+      "heading": "Oil bills may climb for fuel users",
+      "fact": "F12 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions. | Indian retail investors | S03 | — | OK · values 03 12 2026 22 91",
+      "layout": "timeline-rail",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Oil bills may climb for fuel users",
+        "dek": "For Indian retail investors, rising crude brings company costs into focus."
+      },
+      "blockFixed": true,
+      "kicker": "What to watch",
+      "art": "Close-up of a fuel nozzle resting in a car's fuel opening at a petrol station at dusk, soft warm light, blurred station lights behind, shallow depth of field, no text or logos",
+      "motif": "fuel gauge",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "end",
+      "line": "Follow The Rupee Magazine for tomorrow's market moves",
+      "component": "CTA",
+      "cite": "F14",
+      "who": "Indian retail investors",
+      "dek": "Indian retail investors can make sense of what moves Nifty each morning.",
+      "picture": {
+        "subject": "Mumbai financial district in the morning",
+        "kind": "place",
+        "why": "Connects the next morning's coverage to India's financial markets."
+      },
+      "heading": "Follow The Rupee Magazine for tomorrow's market moves",
+      "fact": "F14 | Nifty 50 closed at 25,465.20 on Tue 22 Dec 2026, down 97.35 points or 0.38%. | Indian retail investors | S09 | — | OK · values 0.38% 09 14 2026 22 25,465.20 50 97.35",
+      "follow": true,
+      "cta": "Indian retail investors can make sense of what moves Nifty each morning.",
+      "layout": "centered-poster",
+      "medium": "collage"
+    }
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      3
+    ],
+    "REHOOK 1": 4,
+    "BODY 2": [
+      5,
+      6
+    ],
+    "CLOSING": 7,
+    "CTA": 8
+  },
+  "caption": "Oil is getting costlier, US chip shares are falling, and Vedanta Aluminium has a buyback on the table.",
+  "picks": [
+    {
+      "key": "F12",
+      "why": "Rising crude could increase costs for Indian businesses."
+    },
+    {
+      "key": "F11",
+      "why": "US chip selling could affect sentiment towards Indian technology shares."
+    },
+    {
+      "key": "F14",
+      "why": "Yesterday's close sets the starting point for today's Indian market."
+    },
+    {
+      "key": "F01",
+      "why": "The approved buyback gives Vedanta Aluminium shareholders a price to consider."
+    },
+    {
+      "key": "F05",
+      "why": "Vedanta Aluminium's closing price provides context for the buyback offer."
+    }
+  ],
+  "plannedBy": "editorial-coordinator",
+  "engineFields": true
+}

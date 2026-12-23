@@ -4,9 +4,9 @@
  "at": "2026-12-23T07:08+05:30",
  "model_calls": 0,
  "commit": {
-  "sha": "b8505075",
-  "subject": "build-now: running build-20261223-070248-premarket-2026-12-23",
-  "date": "2026-12-23T07:07:46+05:30"
+  "sha": "449c05f7",
+  "subject": "job premarket-2026-12-23: start — /premarket 2026-12-23",
+  "date": "2026-12-23T07:08:57+05:30"
  },
  "deployed": {
   "PR 4 · execution limits (Sol/Sonnet/Opus)": true,
@@ -40,15 +40,9 @@
  },
  "providers": {
   "deepseek": {
-   "key": true,
-   "balance": {
-    "balance": {
-     "currency": "USD",
-     "total": "1.74"
-    }
-   },
-   "ok": true,
-   "note": "DeepSeek balance low: $1.74 left (top up below $5.00 so no build runs out mid-way)"
+   "key": false,
+   "ok": null,
+   "note": "no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)"
   },
   "claude": {
    "tokens": [
@@ -179,6 +173,6 @@
   "4_cover_build · cover layout in Python"
  ],
  "warnings": [
-  "DeepSeek: DeepSeek balance low: $1.74 left (top up below $5.00 so no build runs out mid-way)"
+  "DeepSeek: no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)"
  ]
 }

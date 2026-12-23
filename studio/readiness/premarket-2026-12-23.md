@@ -2,7 +2,7 @@
 
 **partial optimisation trial** · model calls for this report: 0
 
-Deployed: `b8505075` build-now: running build-20261223-070248-premarket-2026-12-23 (2026-12-23T07:07:46+05:30)
+Deployed: `449c05f7` job premarket-2026-12-23: start — /premarket 2026-12-23 (2026-12-23T07:08:57+05:30)
 
 ## Deployed pieces
 - ✓ PR 4 · execution limits (Sol/Sonnet/Opus)
@@ -28,7 +28,7 @@ Deployed: `b8505075` build-now: running build-20261223-070248-premarket-2026-12-
 - provider missing → waiting-provider (no Sol/Claude coordinator)
 
 ## Providers
-- DeepSeek: key on · balance 1.74 USD · DeepSeek balance low: $1.74 left (top up below $5.00 so no build runs out mid-way)
+- DeepSeek: key off · balance —  · no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)
 - Claude tokens: CLAUDE_TOKEN_B
 - Codex: {"login": true}
 
@@ -52,4 +52,4 @@ Deployed: `b8505075` build-now: running build-20261223-070248-premarket-2026-12-
 - 4_cover_build · cover layout in Python
 
 ## Warnings
-- DeepSeek: DeepSeek balance low: $1.74 left (top up below $5.00 so no build runs out mid-way)
+- DeepSeek: no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)

@@ -3,6 +3,8 @@
   "recurring": "premarket",
   "date": "2026-12-23",
   "slug": "premarket-2026-12-23",
-  "status": "started",
-  "started": "2026-12-23T07:02:48+05:30"
+  "status": "failed",
+  "started": "2026-12-23T07:02:48+05:30",
+  "finished": "2026-12-23T07:13:54+05:30",
+  "error": "creative: no fallback to poster-artist agent (engine/call_limits.py): 1 open problem(s) after 2 call(s): a: claim sets 620 px tall, over 32% of the cover. The cover step failed and nothing was bought. Do not run the poster-artist or write cover pages yourself: `python3 engine/jobs.py block premarket-2026-12-23 \"creative: <the reason above>\"` and stop."
 }

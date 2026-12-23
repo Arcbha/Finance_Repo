@@ -1,18 +1,50 @@
 {
- "id": "premarket-2026-12-23",
- "started": "2026-12-23T01:38:57Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-23T01:38:57Z",
-   "note": "/premarket 2026-12-23"
+  "id": "premarket-2026-12-23",
+  "started": "2026-12-23T01:38:57Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-23T01:38:57Z",
+      "note": "/premarket 2026-12-23"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-23T01:43:41Z",
+      "note": "creative: cover concept a claim sets 620 px tall, over 32% of the cover after two attempts"
+    }
+  ],
+  "command": "/premarket 2026-12-23",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "start",
+  "updated": "2026-12-23T01:43:41Z",
+  "branch": "main",
+  "where": "github",
+  "blocked": "creative: cover concept a claim sets 620 px tall, over 32% of the cover after two attempts",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 2.0,
+        "weekly_pct": 0.0,
+        "minutes": 2.3
+      }
+    },
+    "tokens": {
+      "input": 8,
+      "output": 17824,
+      "cache_read": 15852,
+      "cache_write": 28302,
+      "total": 61986
+    },
+    "minutes": 2.3,
+    "failovers": 0,
+    "finished": "2026-12-23T01:43:37+00:00",
+    "kind": "premarket"
   }
- ],
- "command": "/premarket 2026-12-23",
- "pipeline": "carousel",
- "status": "open",
- "stage": "start",
- "updated": "2026-12-23T01:38:57Z",
- "branch": "main",
- "where": "github"
 }
