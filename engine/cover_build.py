@@ -222,10 +222,63 @@ def ground_under(page, b, kind):
     return ls[len(ls) // 20], ls[-len(ls) // 20 - 1], std, edges
 
 
+LIFT_GAPS = (32, 32)        # label → claim, claim → dek when the words move up (engine/spacing.py SCALE: 28 each, plus rounding)
+SHIFT, SHIFT_STEP = 108, 12  # a picture moves down at most 8 % of the frame
+AIR = 40                    # calm ground kept under the last line: a subject that sways in the loop must not reach the words
+
+
+def lowered(page, k):
+    """the picture k px further down, the strip above it filled with its own top mirrored: what page() shows for art.shift"""
+    from PIL import ImageOps
+    out = page.copy()
+    out.paste(page.crop((0, 0, W, H - k)), (0, k))
+    out.paste(ImageOps.flip(page.crop((0, 0, W, k))), (0, 0))
+    return out
+
+
+def make_room(o, page):
+    """words that run onto the subject move off it before a plate is laid over the picture. premarket-2026-12-23: the painter set the
+    balloon a little higher than briefed, so the dek and its white box hid its top, and the cover animation was bought and refused
+    ("the words sit over the moving part"). First the block moves up to the frame's edge, then the picture moves down where its top is
+    plain. Nothing changes unless every block ends on calm ground. → (the page as it will show, note or None)"""
+    blocks = [k for k in ("label", "claim", "dek") if (o.get(k) or {}).get("lines") or (o.get(k) or {}).get("text")]
+
+    def lines(k, y):
+        """each printed line as a box of its own: the top of a balloon under one word is lost in the measure of the whole block"""
+        said = o[k].get("lines") or [o[k]["text"]]
+        step = box({**o[k], "y": y}, k)[3] / len(said)
+        return [{**{x: v for x, v in o[k].items() if x not in ("lines", "w")}, "lines": [t], "y": round(y + i * step)} for i, t in enumerate(said)]
+
+    def busy(at, pg):
+        rows = [(k, b) for k in blocks for b in lines(k, at[k])]
+        rows.append(("dek", {**rows[-1][1], "y": rows[-1][1]["y"] + AIR}))
+        return any(g[2] > BUSY or g[3] > EDGES for g in (ground_under(pg, b, k) for k, b in rows))
+    now = {k: o[k].get("y", 0) for k in blocks}
+    if blocks != ["label", "claim", "dek"] or not now["label"] < now["claim"] < now["dek"] or not busy(now, page):
+        return page, None
+    ends = lambda k, y: y + box({**o[k], "y": y}, k)[3]  # noqa: E731
+    up = {"label": BAND + 8}
+    up["claim"] = min(now["claim"], ends("label", up["label"]) + LIFT_GAPS[0])
+    up["dek"] = min(now["dek"], ends("claim", up["claim"]) + LIFT_GAPS[1])
+    if now["label"] < up["label"]:
+        return page, None
+    for k in range(0, SHIFT + 1, SHIFT_STEP):
+        pg = lowered(page, k) if k else page
+        if busy(up, pg):
+            continue
+        for b in blocks:
+            o[b]["y"] = up[b]
+        if k:
+            o["art"] = {**(o.get("art") or {}), "shift": k}
+        return pg, f"{o.get('id')}: the words ran onto the subject → moved up" + (f", the picture {k} px down" if k else "")
+    return page, None
+
+
 def settle(o, page, color):
     """per text block: keep the planned ink if it reads on the art under it; else the approved ink that reads; busy or no ink
     reads → a flat plate of the colorist's plate/base token behind it (text never over busy art, E-091)"""
-    notes = []
+    page, moved = make_room(o, page)
+    notes = [moved] if moved else []
     pool = [n for n in ("type", "type_soft", "accent_text", "loss", "gain", "counter_hi", "plate", "base", "black", "white")
             if ink(color, n)]
     for kind in ("label", "claim", "dek"):
@@ -277,6 +330,16 @@ def md(text, color, emph):
     return re.sub(r"\*([^*]+)\*", (lambda m: f'<em style="color:{e}">{m.group(1)}</em>') if e else r"<b>\1</b>", t)
 
 
+def art_html(o, art_src):
+    """the picture; with art.shift it sits lower, and its own top, mirrored, continues the plain ground above it"""
+    alt = html.escape(o.get('alt') or o.get('title') or '')
+    k = int((o.get("art") or {}).get("shift") or 0)
+    if not k:
+        return f'<img class="art" id="art" src="/{art_src}" alt="{alt}">'
+    return (f'<img class="art" src="/{art_src}" alt="" aria-hidden="true" style="top:{k - H}px;bottom:auto;transform:scaleY(-1)">\n'
+            f'  <img class="art" id="art" src="/{art_src}" alt="{alt}" style="top:{k}px;bottom:auto">')
+
+
 def page(o, color, art_src, title):
     ground = ink(color, "base") or ink(color, "ground") or "#FFFFFF"
     parts = []
@@ -317,7 +380,7 @@ def page(o, color, art_src, title):
 </head>
 <body>
 <main>
-  <img class="art" id="art" src="/{art_src}" alt="{html.escape(o.get('alt') or o.get('title') or '')}">
+  {art_html(o, art_src)}
   {chr(10).join('  ' + p for p in parts)}
 </main>
 </body>
