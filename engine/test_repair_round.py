@@ -861,6 +861,15 @@ def test_the_desks_wording_and_the_readers_repeat_are_one_ask(post):
     assert at and [("say it without 800" in f["what"]) for f in found if f["what"].startswith("desk: Set")] == [at[0]["slide"] == 2]
 
 
+def test_a_take_too_small_to_see_asks_for_a_bigger_action(cover):
+    """test 20: told only "too small", the second kite take came back as small (E-163)"""
+    rr.new_take(cover.p, "slide 1: the action was too small to see on a phone")
+    m = json.loads((cover.p / "poster.json").read_text())["motion"]
+    assert m["action"].startswith("pages turn. ") and rr.WIDER in m["action"] and cover.ran == [("poster.py", "loop")]
+    rr.new_take(cover.p, "the action was too small to see on a phone")
+    assert json.loads((cover.p / "poster.json").read_text())["motion"]["action"].count(rr.WIDER) == 1
+
+
 # ---- run 8 of premarket-2026-12-23: one heading without a name took back the repairs of five other slides (E-164)
 
 def test_a_heading_that_lost_its_name_is_refused_before_the_render_and_asked_again(post, monkeypatch):

@@ -1662,6 +1662,16 @@ the reader wanted gone.
 that pull against each other are asked as one.
 **Check.** `engine/test_repair_round.py` (last two).
 
+## E-163 · 2026-12-23 · A cover clip refused as too small came back as small
+**Symptom.** Test 20 (premarket-2026-12-23-v9) stopped at the cover loop. The coral kite moved across 4.5 % of the frame, and the
+repair round's new take moved across 5 %, against the 6 % floor. That was two Seedance takes, $0.18.
+**Cause.** The new take repeated the same action with only "the last take was refused: the action was too small". The kite is small
+in the picture, and the man holding it was never asked to move.
+**Rule.** When the refusal says too small, `repair_round.new_take` adds one sentence to the action: the subject travels across about a
+third of the frame, and everything attached to it moves with it (the arm, shoulder and body of a person holding or pulling it, cloth,
+string, tail). The 6 % floor is unchanged.
+**Check.** `test_repair_round.py::test_a_take_too_small_to_see_asks_for_a_bigger_action`.
+
 ## E-165 · 2026-12-23 · Two refused cover clips ended a finished post with no post
 **Symptom.** Test 20 (premarket-2026-12-23-v9): render passed, then both Seedance takes were refused (5% of the frame moved at the peak,
 the floor is 6%; the kite also flew through the headline) and the post stopped, $0.18 spent.

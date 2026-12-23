@@ -247,9 +247,18 @@ def new_take(pdir, refused):
     if not m.get("action") or m.get("engine", "seedance") != "seedance":
         return "this loop is not a Seedance take"
     p["motion"] = {**m, "avoid": " ".join(refused.split())[:300]}
+    if "too small" in refused and WIDER not in m["action"]:
+        p["motion"]["action"] = f"{m['action'].strip().rstrip('.')}. {WIDER}"[:1500]
     paid_calls.write_json(pdir / "poster.json", p)
     (pdir / "loop.json").unlink(missing_ok=True)      # what is there afterwards is this take's own verdict, not the last one's
     return run_engine("poster.py", "loop", pdir.name)
+
+
+# a take refused as too small, told only "too small", came back as small (test 20, 2026-12-23: the coral kite, 4.5 % then 5 % of the
+# frame against 6 %): the next take is asked for a bigger action, everything attached to the subject moving with it (E-163)
+WIDER = ("Make the motion big enough to see on a phone: the moving subject travels across a wide part of the frame, about a third "
+         "of it, and everything attached to it moves with it: the arm, shoulder and body of a person holding or pulling it, cloth, "
+         "hair, string, tail. It never rises into the empty area above it, where the words stand")
 
 
 def new_picture(slug, n, refused):
