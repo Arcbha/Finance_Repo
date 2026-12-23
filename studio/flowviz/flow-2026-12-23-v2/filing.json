@@ -1,0 +1,95 @@
+{
+ "by": "flow-build",
+ "name": "Trent (Westside, Zudio)",
+ "symbol": "TRENT",
+ "pack": {
+  "symbol": "TRENT",
+  "basis": "consolidated",
+  "unit": "₹ crore",
+  "source": {
+   "name": "Screener.in · TRENT · quarterly results (consolidated)",
+   "url": "https://www.screener.in/company/TRENT/consolidated/#quarters"
+  },
+  "quarters": {
+   "Sep 2026": {
+    "revenue": 5873.0,
+    "expenses": 4816.0,
+    "expense_lines": {
+     "Material Cost": 3263.0,
+     "Employee Cost": 411.0,
+     "Other Expenses": 1142.0
+    },
+    "operating_profit": 1057.0,
+    "other_income": 26.0,
+    "interest": 44.0,
+    "depreciation": 420.0,
+    "pbt": 619.0,
+    "net_profit": 468.0,
+    "per_100": {
+     "expenses": 82.0,
+     "Material Cost": 55.6,
+     "Employee Cost": 7.0,
+     "Other Expenses": 19.4,
+     "operating_profit": 18.0,
+     "net_profit": 8.0
+    }
+   },
+   "Sep 2025": {
+    "revenue": 4818.0,
+    "expenses": 4002.0,
+    "expense_lines": {
+     "Material Cost": 2766.0,
+     "Employee Cost": 317.0,
+     "Other Expenses": 919.0
+    },
+    "operating_profit": 816.0,
+    "other_income": 28.0,
+    "interest": 42.0,
+    "depreciation": 325.0,
+    "pbt": 477.0,
+    "net_profit": 373.0,
+    "per_100": {
+     "expenses": 83.1,
+     "Material Cost": 57.4,
+     "Employee Cost": 6.6,
+     "Other Expenses": 19.1,
+     "operating_profit": 16.9,
+     "net_profit": 7.7
+    }
+   }
+  },
+  "latest": "Sep 2026"
+ },
+ "filing": {
+  "unit": "crore",
+  "page": 10,
+  "column": 1,
+  "quarters": {
+   "Sep 2026": {
+    "revenue": 5873.14,
+    "staff": 410.86,
+    "depreciation": 419.8,
+    "pbt": 619.06,
+    "net_profit": 468.09,
+    "finance": 44.28,
+    "total_expenses": 5259.13,
+    "other_income": 26.11,
+    "materials": 3263.09
+   },
+   "Sep 2025": {
+    "revenue": 4817.6,
+    "staff": 316.67,
+    "depreciation": 324.93,
+    "pbt": 476.98,
+    "net_profit": 373.42,
+    "finance": 41.62,
+    "total_expenses": 4367.15,
+    "other_income": 27.55,
+    "materials": 2766.19
+   }
+  },
+  "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/386aab9b-d99c-44af-ba52-1bd95d49a60c.pdf",
+  "read": "text"
+ },
+ "tried": []
+}
