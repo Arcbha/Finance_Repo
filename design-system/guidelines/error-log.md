@@ -1820,3 +1820,14 @@ a slide of its own; slide_build's fact table read only facts.json.
 **Rule.** slide_build.facts() adds the market-data rows of notes.md (F90 pre-market GIFT Nifty, F91 post-market index row) that the
 fact pack never held, with their figures and status. Rows the pack dropped stay out.
 **Check.** `test_slide_build.py::test_a_market_row_in_the_notes_is_in_the_fact_table`.
+
+## E-179 · 2026-12-24 · Asked for more words than the slide holds, and a model rewriting around code's sentence
+**Symptom.** Run 12 of premarket-2026-12-23 kept two of four repaired slides. Slide 7: 41 words where 38 fit, three times. Slide 2: a paragraph of
+four lines, with "Nifty futures open higher" beside a reading of -0.04%.
+**Cause.** The desk's own two bullets could not fit beside the locked dek. The reader's question was about the GIFT Nifty sentence only code may
+write, and it went to the model, which filled the space around it. The three-line limit was read only after the render.
+**Rule.** When the desk's lines do not fit, the dek opens and the request says how many words are left for it. A question about code's sentence is
+settled by code (it now says the previous close is the futures') or left on the list, never sent to a model. Three lines are checked before the render.
+A slide whose body passed but whose asked-for headline or dek was refused is asked once more for that field, and stays on the list if it fails: slide 5
+had been called repaired with "must hold the shares by Tuesday, 29 December" still in its dek. The round also applies the event wording rules by code.
+**Check.** `engine/test_repair_round.py` (last four).

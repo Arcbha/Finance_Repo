@@ -686,7 +686,7 @@ def test_a_missing_picture_is_not_sent_to_the_copy_call(post):
     assert not post.asked and r["left"][0]["owner"] != "copy"
 
 
-GIFT = "GIFT Nifty (overnight Nifty futures) was at 25,547.00, +0.23% vs previous close of 25,488.00."
+GIFT = "GIFT Nifty (overnight Nifty futures) was at 25,547.00, +0.23% vs previous close of 25,488.00 in futures."
 
 
 def test_the_gift_nifty_sentence_is_codes_and_survives_a_new_fact(post, monkeypatch):
@@ -931,7 +931,7 @@ def test_a_dek_refused_for_room_is_tried_again_after_the_body_got_shorter(monkey
         said.append(*patch)
         return ("", "53 words on the slide (≤ 50)") if said == ["copy", "dek"] else (f"{said[-1]} rewritten", "")
     monkeypatch.setattr(rr, "one_answer", one)
-    assert rr.by_field({}, 5, [], {"dek": "x", "copy": ["y"]}, {}, "long") == ("copy rewritten; dek rewritten", "")
+    assert rr.by_field({}, 5, [], {"dek": "x", "copy": ["y"]}, {}, "long") == ("copy rewritten; dek rewritten", "", {})
     assert said == ["copy", "dek", "dek"]
 
 
@@ -966,3 +966,54 @@ def test_a_newspapers_phrase_is_refused_before_the_render(monkeypatch):
     s = lambda t: {"slides": [{}, {"block": "para", "heading": "Nifty 50 fell", "copy": [t]}, {}]}  # noqa: E731
     assert not [x for x in rr.writing(s("Companies listed on the National Stock Exchange count."), 2) if x.startswith("voice")]
     assert [x for x in rr.writing(s("Now traders brace for rough weather."), 2) if x.startswith("voice")]
+
+
+# ---- run 12 of premarket-2026-12-23: slide 7 asked for more words than fit, slide 2 a model rewriting around code's sentence (E-179)
+
+OIL = {"type": "clip", "layout": "timeline-rail", "block": "bullets", "heading": "Brent above $91 lifts fuel costs", "who": "Indian retail investors",
+       "dek": "For Indian retail investors, rising crude brings company costs into focus.", "cite": "F12",
+       "fact": "F12 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026.",
+       "bullets": ["Oil prices stayed above $91 a barrel.", "Watch transport and paint company costs.", "Track the next session for oil moves."],
+       "lockedCopy": {"heading": "Brent above $91 lifts fuel costs", "dek": "For Indian retail investors, rising crude brings company costs into focus."}}
+WANTED = ('desk: Replace the first bullet with "Brent climbed above $91 a barrel on Tuesday." The pack does not support "stayed above". '
+          'Replace the second bullet with "Transport firms burn fuel, and paint makers use oil-based materials."')
+
+
+def test_the_dek_gives_way_when_the_desks_bullets_do_not_fit_beside_it(monkeypatch):
+    monkeypatch.setattr(slide_build, "slide_word_limit", lambda s: 38)
+    f = rr.finding("copy", WANTED, 7)
+    lines, over = rr.asked_lines(OIL, [f])
+    assert over > 0 and rr.opened(OIL, [f]) == {"dek"}
+    spec = {"slides": [{}] * 6 + [json.loads(json.dumps(OIL)), {}]}
+    row = json.loads(rr.request(spec, {7: [f]}, {}).split("Slides to fix:\n")[1].split("\n\nReturn")[0])[0]
+    assert row["may_change"] == ["dek", "bullets"] and row["word_limits"]["dek"] + lines <= row["words_for_may_change"]
+    assert rr.opened(OIL, [rr.finding("copy", "desk: Replace the first bullet with 'Oil rose on Tuesday.'", 7)]) == set()
+
+
+def test_a_finding_on_codes_sentence_is_settled_by_code_or_left(monkeypatch):
+    s = {"block": "para", "marketMoves": {"GIFT Nifty": {}}, "copy": ["Brent rose.", GIFT.replace(" in futures", "")]}
+    spec, f = {"slides": [{}, s]}, rr.finding("copy", "reader: “GIFT Nifty (overnight Nifty futures) was at …” — whose close?", 2)
+    assert rr.code_fixes(spec, [f]) and s["copy"][1] == GIFT and not rr.still_wrong(spec, 2, f)
+    assert not rr.code_fixes(spec, [f])
+
+
+def test_a_paragraph_past_three_lines_is_refused_before_the_render():
+    spec = {"slides": [{}, {"block": "para", "heading": "Nifty 50 fell", "copy": ["Brent rose on Tuesday. " * 9]}, {}]}
+    assert "paragraph" in rr.writing(spec, 2)
+
+
+def test_a_refused_dek_the_desk_asked_for_is_asked_once_more_and_never_called_repaired(post, monkeypatch):
+    desk(post, "Replace the dek with 'For Capri shareholders, the shares went at ₹220 apiece on Monday.'")
+    half = {"2": {"set": {"dek": "For Capri shareholders, a sale took place.", "copy": ["Each old share is a smaller part now."]}}}
+    tries(post, monkeypatch, half, half, half)
+    r = rr.after_failure(SLUG, "review")
+    assert not r["retry"] and r["left"][0]["slide"] == 2 and len(post.asked) == 3
+    assert words(post)[1]["copy"] == ["Each old share is a smaller part now."] and post.composed == [[2]]
+    (post.d / ".repair-round.json").unlink()
+    good = {"2": {"set": {"dek": "Capri shareholders: The shares went at ₹220 apiece."}}}
+    desk(post, "Replace the dek with 'For Capri shareholders, the shares went at ₹220 apiece on Monday.'")
+    monkeypatch.setenv("REQ", "build-9")
+    more = {"2": {"set": {**half["2"]["set"], "copy": ["Every old share is a smaller part now."]}}}
+    tries(post, monkeypatch, more, more, good)
+    rr.after_failure(SLUG, "review")
+    assert words(post)[1]["dek"] == "For Capri shareholders, the shares went at ₹220 apiece."

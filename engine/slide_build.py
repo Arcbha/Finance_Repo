@@ -326,7 +326,7 @@ def gift_words(slug, n, s):
         return 0
     import gift_nifty
     r = gift_nifty.reading(slug)
-    return words(gift_nifty.slide_line(r)) if r else 0
+    return words(gift_nifty.whose_close(gift_nifty.slide_line(r))) if r else 0
 
 
 def with_gift(slug, spec):

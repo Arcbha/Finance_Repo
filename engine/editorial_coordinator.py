@@ -666,7 +666,7 @@ def validate(plan, n, notes, slug="", skeleton=None):
                 import gift_nifty
                 r = gift_nifty.reading(slug)
                 if r:
-                    total += _c.words(gift_nifty.slide_line(r))
+                    total += _c.words(gift_nifty.whose_close(gift_nifty.slide_line(r)))
             if total > cap:
                 out.append(f"slide {x['n']}: {total} words on the slide (≤ {cap}) — shorten the dek or the items")
     except ImportError:

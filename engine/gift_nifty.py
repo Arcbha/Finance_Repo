@@ -157,7 +157,17 @@ PARA = 180          # characters a composed paragraph holds in its three lines (
 def fitting_line(r, others):
     """slide_line, without its explanation when the slide's own sentences leave no room for it in three lines"""
     line = slide_line(r)
-    return line if len(" ".join([*map(str, others), line])) <= PARA else line.replace(" (overnight Nifty futures)", "")
+    fits = lambda x: len(" ".join([*map(str, others), x])) <= PARA  # noqa: E731
+    return next((x for x in (whose_close(line), line) if fits(x)), line.replace(" (overnight Nifty futures)", ""))
+
+
+FULL = 186          # what three lines can hold at most: a repair may try it, the render's gate "Paragraphs" decides
+
+
+def whose_close(line):
+    """the sentence saying whose previous close it prints. Beside a cover with Nifty's own close, two readers had to guess
+    (run 12 of premarket-2026-12-23, E-179). "vs previous close" stays as the audit reads it"""
+    return line if "(overnight Nifty futures)" not in line or line.endswith(" in futures.") else line.rstrip(".") + " in futures."
 
 
 def after_open(slug, r):
@@ -231,7 +241,10 @@ def apply(slug, slides):
     s = slides[1]
     s["marketMoves"] = {"GIFT Nifty": {"cite": KEY, "previousClose": r["previousClose"], "value": r["value"]}}
     copy = [c for c in (s.get("copy") or []) if "GIFT Nifty" not in str(c)]
-    s["copy"] = copy + [fitting_line(r, copy) if s.get("block", "para") == "para" else slide_line(r)]
+    line = fitting_line(r, copy) if s.get("block", "para") == "para" else slide_line(r)
+    # a sentence with this same reading stays: worded again here, the page would no longer print what carousel.json says
+    same = (slide_line(r), whose_close(slide_line(r)))
+    s["copy"] = copy + [next((c for c in s.get("copy") or [] if c in same and len(" ".join([*map(str, copy), c])) <= FULL), line)]
     # the reading is re-taken on every run: an older GIFT segment is replaced, never kept (test 16, 2026-12-22: the line said
     # +0.33% from the 01:23 reading while the fact still held the 00:46 one at +0.28% → "numbers outside fact" at render)
     base = re.sub(r"\s*·?\s*`" + KEY + r"`\s*\|.*$", "", str(s.get("fact") or ""), flags=re.S)

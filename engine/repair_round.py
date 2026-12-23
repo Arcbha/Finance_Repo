@@ -40,6 +40,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 import event_words  # noqa: E402
+import gift_nifty  # noqa: E402
 import paid_calls  # noqa: E402
 import repair  # noqa: E402
 
@@ -541,11 +542,23 @@ def with_sign(s):
 
 def code_fixes(spec, found):
     """what code can settle in the words themselves → {slide: note}"""
-    out = {}
+    import slide_build
+    out, slug = {}, spec.get("slug")
+    ours = sorted({f["slide"] for f in found if f["owner"] == "copy" and f["slide"] not in (None, 1)})
+    if ours and event_words.on(slug):       # the first drafts had them already: an older slide kept "must hold the shares by 29 December"
+        for x in event_words.apply(spec["slides"], slug, slide_build.facts(slug), ours):
+            n, _, what = x.partition(": ")
+            out[int(n.split()[1])] = what
     for f in found:
         if f["owner"] != "copy" or f["slide"] == 1:
             continue
         s = spec["slides"][f["slide"] - 1]
+        if on_code_line(s, f):
+            line, new = code_line(s), gift_nifty.whose_close(code_line(s))
+            copy = [new if x == line else x for x in s["copy"]]
+            if new != line and len(" ".join(copy)) <= gift_nifty.FULL:
+                s["copy"] = copy
+                out[f["slide"]] = "the GIFT Nifty sentence says whose previous close it prints"
         if "numbers outside fact" in f["what"]:
             got = with_sign(s)
             if got:
@@ -556,11 +569,19 @@ def code_fixes(spec, found):
     return out
 
 
+def on_code_line(s, f):
+    """a reader's finding on the sentence code writes. No model may reword it: asked to, one wrote "Nifty futures open higher" beside
+    a reading of -0.04% (run 12 of premarket-2026-12-23, E-179)"""
+    return bool(code_line(s)) and f["what"].startswith("reader: “GIFT Nifty")
+
+
 def still_wrong(spec, n, f):
     """a copy finding code_fixes may have settled: judged again without a render"""
     import edition
     import slide_build
     s = spec["slides"][n - 1]
+    if on_code_line(s, f):
+        return False
     if "numbers outside fact" in f["what"]:
         return any("numbers outside fact" in x for x in edition.copy_errors(n, {**s, "fact": s.get("fact") or ""}))
     if f["what"].startswith("Words per slide"):
@@ -590,13 +611,32 @@ def writing(spec, n):
     import voice
     out = {re.sub(r"\d[\d,.]*|‘[^’]*’", "#", x): x for x in editorial.writing_issues(spec) if x.startswith(f"slide {n}: ")}
     lines = [x for v in printed(spec["slides"][n - 1]).values() for x in (v if isinstance(v, list) else [v]) if isinstance(x, str)]
+    if spec["slides"][n - 1].get("block") == "para" and len(" ".join(spec["slides"][n - 1].get("copy") or [])) > gift_nifty.FULL:
+        out["paragraph"] = f"the paragraph is over {gift_nifty.FULL} characters, more than its three lines hold"
     return {**out, **{f"voice {p}": f"“{p}” stands in a newspaper page we keep: say it in other words" for _, p in voice.copied(" \n ".join(lines))}}
 
 
 def opened(s, found):
     """locked fields this round may change: named or quoted by a finding, or holding a figure it asks to remove"""
     drop = {x for f in found for x in f["drop"]}
-    return repair.unlocked(s, [f["what"] for f in found]) | {k for k in s.get("lockedCopy") or {} if drop & repair.numbers(s.get(k) or "")}
+    out = repair.unlocked(s, [f["what"] for f in found]) | {k for k in s.get("lockedCopy") or {} if drop & repair.numbers(s.get(k) or "")}
+    return out | ({"dek"} & set(s.get("lockedCopy") or {}) if asked_lines(s, found)[1] > 0 else set())
+
+
+def asked_lines(s, found):
+    """the lines the desk wrote for a list → (the words the list then has at least, how many words that puts the slide over its limit).
+    Over it, the dek has to give way: run 12 of premarket-2026-12-23 was asked for two longer bullets beside a locked dek, 41 words
+    where 38 fit, and no answer could pass (E-179)"""
+    import slide_build
+    body = BODY.get(s.get("block"))
+    now = [x for x in s.get(body) or [] if isinstance(x, str)] if body in ("bullets", "items") else []
+    lines = [m["line"] for f in found if f["what"].startswith("desk: ") for m in NEW_LINE.finditer(f["what"])
+             for named in [FIELD.findall(f["what"][:m.start()])] if named and named[-1][2]]
+    if not now or not lines or len(lines) > len(now):
+        return 0, 0
+    lines += sorted(now, key=slide_build.words)[:len(now) - len(lines)]
+    return slide_build.words(lines), slide_build.visible_words({**s, body: lines}) - slide_build.slide_word_limit(s)
+
 
 
 def fact_rows(s, pack):
@@ -636,7 +676,7 @@ def named_facts(s, found, pack):
     return out
 
 
-def word_limits(room, may, body, entries):
+def word_limits(room, may, body, entries, asked=0):
     """the most words each field may have, so that together they fit. Told one total for the slide, DeepSeek went over it in 8 of 9
     answers for slide 7 of premarket-2026-12-23; the first draft's calls get a number a field too (slide_build.length_note, E-168)"""
     out, parts = {}, max(1, entries) if body in may else 0
@@ -644,10 +684,10 @@ def word_limits(room, may, body, entries):
         out["heading"] = min(12, room) if not parts and "dek" not in may else 8
         room -= out["heading"]
     if "dek" in may:
-        out["dek"] = max(8, min(20, room - 6 * parts))
+        out["dek"] = max(6, min(20, room - asked)) if asked else max(8, min(20, room - 6 * parts))
         room -= out["dek"]
     if parts:
-        out[body] = f"{parts} entries, each at most {max(4, room // parts)} words" if parts > 1 else max(8, room)
+        out[body] = f"{parts} entries, together at most {room} words" if asked and parts > 1 else f"{parts} entries, each at most {max(4, room // parts)} words" if parts > 1 else max(8, room)
     return out
 
 
@@ -681,7 +721,8 @@ def request(spec, per_slide, pack, cover=None, again=None):
             - (slide_build.words(kept) if kept else 0)
         if s.get("block") != "rows":            # a table's names are one or two words as it is
             rows[-1]["word_limits"] = word_limits(rows[-1]["words_for_may_change"], rows[-1]["may_change"], body,
-                                                  len([x for x in s.get(body) or [] if x != kept]))
+                                                  len([x for x in s.get(body) or [] if x != kept]),
+                                                  asked_lines(s, found)[0] if asked_lines(s, found)[1] > 0 else 0)
         gone = sorted({x for f in found for x in f["drop"]})
         if gone:
             rows[-1]["must_not_print"] = gone
@@ -689,6 +730,8 @@ def request(spec, per_slide, pack, cover=None, again=None):
             rows[-1]["stays_as_it_is"] = kept
         if again:
             rows[-1].update(your_answer=again[n][0], refused=again[n][1])
+            if isinstance(again[n][0], dict):       # it counted 38 where 41 stood (E-179)
+                rows[-1]["your_answer_words"] = {k: slide_build.words(v) for k, v in again[n][0].items() if isinstance(v, (str, list))}
     facts = [x for n in per_slide for x in event_words.facts_of(spec["slides"][n - 1], pack)]
     return (event_words.rules(spec.get("slug"), facts) if event_words.on(spec.get("slug")) else "") + "Slides to fix:\n" + json.dumps(rows, ensure_ascii=False, indent=1) + "\n\nReturn the JSON object now."
 
@@ -724,11 +767,11 @@ def copy_fixes(d, spec, per_slide, cover=None):
     """the round's model call, and one more for the slides whose answer was refused → ({slide: note}, {slide: why it was refused})"""
     import slide_build
     pack = slide_build.facts(Path(d).name)
-    done, again, all_again, left = {}, {}, {}, {}
+    done, again, all_again, left, parts = {}, {}, {}, {}, {}
     for name in ("repair-round", "repair-round-again", "repair-round-short"):
         todo = {n: f for n, f in per_slide.items() if n not in done}
         if name.endswith("short"):              # a third, small call only for a slide whose words were too many (E-162) or whose heading lost its name
-            again = {n: a for n, a in again.items() if TOO_LONG.search(a[1])}
+            again = {n: a for n, a in again.items() if TOO_LONG.search(a[1]) or n in parts}
             left = {n: a for n, a in all_again.items() if n not in again}
             todo = {n: f for n, f in todo.items() if n in again}
             if not todo:
@@ -751,7 +794,11 @@ def copy_fixes(d, spec, per_slide, cover=None):
             # too long goes to the short try whole: run 9 of premarket-2026-12-23 kept slide 5's new body, called it fixed, and the desk's
             # dek, three words over, was never set (E-166)
             if why and again_now and (name.endswith("short") or not TOO_LONG.search(why)) and n > 1 and isinstance(patch, dict) and len(patch) > 1:
-                note, why = by_field(spec, n, found, patch, pack, why)
+                note, why, rest = by_field(spec, n, found, patch, pack, why)
+                # a headline or dek a finding asked for is still the old one: run 12 of premarket-2026-12-23 kept slide 5's new body and
+                # called it repaired, with "must hold the shares by 29 December" still in the dek (E-179)
+                if note and set(rest) & repair.unlocked(spec["slides"][n - 1], [f["what"] for f in found]):
+                    parts[n], patch, why = note, {k: patch[k] for k in rest}, "; ".join(rest.values())
             if why:
                 again[n] = (patch, why)
             else:
@@ -766,21 +813,25 @@ def copy_fixes(d, spec, per_slide, cover=None):
         all_again = dict(again)
         if not again:
             break
+    done = {**parts, **{n: f"{parts[n]}; {w}" if n in parts else w for n, w in done.items()}}
     return done, {n: why for n, (_, why) in again.items()}
 
 
 def by_field(spec, n, found, patch, pack, why):
     """the second answer is refused as a whole: the fields that pass on their own are kept, body first. Run 2 of premarket-2026-12-23
     threw away a clear new paragraph because the dek beside it had lost a figure. A finding that names a figure to remove still needs
-    the whole answer (one_answer refuses while the figure stands). → (what changed, why nothing did)"""
-    notes, todo = [], sorted(patch, key=lambda k: k in ("heading", "dek"))
+    the whole answer (one_answer refuses while the figure stands). → (what changed, why nothing did, {field still refused: why})"""
+    notes, rest, todo = [], {}, sorted(patch, key=lambda k: k in ("heading", "dek"))
     for _ in range(2):                          # a shorter body makes room for the dek refused before it (slide 5, run 10, E-168)
         for k in list(todo):
             note, no = one_answer(spec, n, found, {k: patch[k]}, pack, None)
             if not no:
                 notes.append(note)
                 todo.remove(k)
-    return ("; ".join(notes), "") if notes else ("", why)
+                rest.pop(k, None)
+            elif no != "empty answer":          # the field as it stands already
+                rest[k] = no
+    return ("; ".join(notes), "", rest) if notes else ("", why, rest)
 
 
 def without_gift(lines):
@@ -856,6 +907,12 @@ def one_answer(spec, n, found, patch, pack, cover):
             patch = {**patch, "copy": [patch["copy"].strip()]}
         if kept and isinstance(patch.get("copy"), list):
             patch = {**patch, "copy": without_gift(patch["copy"]) + [kept]}
+        # "Vedanta Aluminium shareholders: Tuesday is …", the desk's own words, is refused as a label: the same line as a sentence (E-179)
+        who = str(s.get("who") or "")
+        if who and isinstance(patch.get("dek"), str) and patch["dek"].startswith(who + ": "):
+            rest = patch["dek"][len(who) + 2:]
+            small = re.match(r"(The|A|An|This|It|Its|Their|Your|Shares|New|Rising)\b", rest)
+            patch = {**patch, "dek": f"For {who}, {rest[0].lower() + rest[1:] if small else rest}"}
         # "fell 8%" without "of what" is code's to finish, as in the first draft: slide 3 lost three answers to it (E-166)
         patch = {k: slide_build.of_what(v) if k == "dek" else [slide_build.of_what(x) for x in v] if k == body and isinstance(v, list) else v
                  for k, v in patch.items()}
@@ -1038,7 +1095,9 @@ def after_failure(slug, stage, d=None):
     for f in found:
         if f["owner"] == "picture":
             pictures.setdefault(f["slide"], []).append(f)
-        if f["owner"] == "copy" and (f["slide"] not in notes or still_wrong(spec, f["slide"], f)):
+        if f["owner"] == "copy" and f["slide"] not in notes and on_code_line(spec["slides"][f["slide"] - 1], f):
+            left.append(f)
+        elif f["owner"] == "copy" and (f["slide"] not in notes or still_wrong(spec, f["slide"], f)):
             per_slide.setdefault(f["slide"], []).append(f)
     if per_slide and current(d).get("asked"):
         left += [f for fs in per_slide.values() for f in fs]
