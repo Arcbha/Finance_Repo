@@ -1418,3 +1418,9 @@ slides", and the copy stage then refused the same words every time.
 **Rule.** With no slide left to write, `plan` checks the ones it wrote and asks again for those that fail, with the reasons. The
 planner's locked heading and dek stay, and so do slides it did not write.
 **Check.** `test_fresh_post.py::test_a_redo_rewrites_only_the_slide_whose_words_fail`.
+
+## E-133 · 2026-12-23 · A brand-new post bought both covers and could not show them
+**Symptom.** Rehearsal 3 failed at the cover pick: "no cover options", with both covers made.
+**Cause.** Slide 1's `poster` field was written by the old planner only. The saved test posts had it, so no replay noticed.
+**Rule.** `cover_build.link_cover` writes it before the covers are bought and again before the pick.
+**Check.** `test_live_pick.py::test_a_brand_new_post_names_its_cover`.
