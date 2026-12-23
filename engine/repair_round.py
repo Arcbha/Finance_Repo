@@ -248,6 +248,7 @@ def new_take(pdir, refused):
         return "this loop is not a Seedance take"
     p["motion"] = {**m, "avoid": " ".join(refused.split())[:300]}
     paid_calls.write_json(pdir / "poster.json", p)
+    (pdir / "loop.json").unlink(missing_ok=True)      # what is there afterwards is this take's own verdict, not the last one's
     return run_engine("poster.py", "loop", pdir.name)
 
 
@@ -921,6 +922,7 @@ def after_failure(slug, stage, d=None):
             compose_slides(slug, changed)
             recover, clip, renewed = False, [], []
             fixed, left = [], [finding("engine", f"compose failed, the repair was taken back: {broke}")] + found
+    clips_refused = ""                             # the new take was delivered, judged and refused too (engine/still_cover.py)
     if recover or clip:
         after_slides = cj.read_text()
         plays = spec["slides"][0].get("clip")
@@ -933,6 +935,8 @@ def after_failure(slug, stage, d=None):
                 why = new_take(pdir, refused_clip)
         except Exception as exc:  # noqa: BLE001 — half a cover is never kept
             why = f"{type(exc).__name__} {str(exc)[:120]}"
+        if why and clip and read(pdir / "loop.json").get("ok") is False:
+            clips_refused = "; ".join(f["what"] for f in loop_findings(pdir)) or why
         if why:                                 # the other slides keep their repair, the cover goes back as it was
             saved.back()
             cj.write_text(after_slides)
@@ -963,7 +967,8 @@ def after_failure(slug, stage, d=None):
     if any(x.startswith("slide 1: cover ") for x in fixed):
         keep_stages(d, cover["path"])
     out = {"retry": bool(fixed) and not blocking(left), "fixed": fixed, "left": left, "asked": asked}
-    save(d, stage, {"status": "done", **{k: out[k] for k in ("fixed", "left", "asked", "retry")}, "seen": seen, "pictures": renewed})
+    save(d, stage, {"status": "done", **{k: out[k] for k in ("fixed", "left", "asked", "retry")}, "seen": seen, "pictures": renewed,
+                    **({"clips_refused": clips_refused} if clips_refused else {})})
     shutil.rmtree(start_dir(d), ignore_errors=True)
     return out
 

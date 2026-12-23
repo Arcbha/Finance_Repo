@@ -209,6 +209,7 @@ def chosen(slug):
 
 
 def loop(slug):
+    import still_cover
     cs = cover_slug(slug)
     (ROOT / "studio/posters" / cs / "loop.json").unlink(missing_ok=True)      # a refused take of an earlier run says nothing about this one
     r = subprocess.run([sys.executable, str(ROOT / "engine/poster.py"), "loop", cs], cwd=ROOT, capture_output=True, text=True)
@@ -218,6 +219,7 @@ def loop(slug):
         return 1
     cj = folder(slug) / "carousel.json"
     spec = json.loads(cj.read_text())
+    still_cover.clear(spec)                                                   # an earlier run finished with the still
     spec["slides"][0]["clip"] = {"src": f"studio/posters/{cs}/loop.mp4"}
     cj.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
     rc, tail = render(slug)

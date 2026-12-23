@@ -17,6 +17,8 @@ bought, pushed or published. A stage that fails is reported and worked round, so
       --fault leader         the creative answer never names the leader: no picture may be bought
       --fault photo          no photo of the leader is found: the art stage must stop before a slide picture is bought
       --fault image          Seedream refuses every slide picture: the art stage must not pass
+      --fault clip           Seedance's clips hardly move: both are refused, and the post must finish with its still cover as
+                             needs-repair (engine/still_cover.py), never as ready
       --until <stage>        stop after this stage
       --from <stage>         start there on the saved work, as a resume does (`--from render`: the pages the last build set are
                              kept, as on GitHub; from `copy` the art stage sets them again and hides an old page — test 20, E-160)
@@ -214,11 +216,11 @@ def review_answer(slug, passing, reader_only=False):
 class Studio:
     """the role server's four paid answers, answered from saved work"""
 
-    def __init__(self, sb, slug, answer, review, fail_images=False):
+    def __init__(self, sb, slug, answer, review, fail_images=False, dull=False):
         sys.path.insert(0, str(sb / "engine"))
         import seedance
         import seedream
-        self.sb, self.slug, self.answer, self.review, self.fail_images = sb, slug, answer, review, fail_images
+        self.sb, self.slug, self.answer, self.review, self.fail_images, self.dull = sb, slug, answer, review, fail_images, dull
         self.calls, self.count = [], itertools.count()
         tracked = git("ls-files", "studio/posters/*/assets/seedream/option-*.png", "studio/carousels/*/assets/seedream/*.png",
                       "studio/posters/*/assets/seedance/loop.mp4", cwd=sb).stdout.split()
@@ -293,7 +295,7 @@ class Studio:
         free = room(cx, cy)                                               # the widest circle no words touch: the disc goes round in it
         w, h, frames = 832, 1120, 97
         s = w / cover_build.W
-        cx, cy, r = cx * s, (h - cover_build.H * s) / 2 + cy * s, free * s * 0.48
+        cx, cy, r = cx * s, (h - cover_build.H * s) / 2 + cy * s, free * s * (0.08 if self.dull else 0.48)
         plate = Image.open(root / spec["plate"]).convert("RGB").resize((w, h))
         disc = Image.new("L", (int(2 * r) + 24,) * 2, 0)
         ImageDraw.Draw(disc).ellipse((12, 12, 12 + 2 * r, 12 + 2 * r), fill=255)
@@ -407,7 +409,7 @@ def run(slug, new=False, review="pass", fault=None, until=None, keep=None, start
         sys.path.insert(0, str(sb / "engine"))
         answer = creative_answer(sb, slug, leader=fault != "leader", source=source)
         studio = Studio(sb, slug, answer, review_answer(slug, review != "fail", reader_only=review == "reader"),
-                        fail_images=fault == "image")
+                        fail_images=fault == "image", dull=fault == "clip")
         import produce                                                   # the scratch copy's own stages
         if not Path(produce.__file__).is_relative_to(sb):
             raise SystemExit("the rehearsal loaded the wrong engine")
@@ -446,6 +448,14 @@ def run(slug, new=False, review="pass", fault=None, until=None, keep=None, start
                 a = subprocess.run([sys.executable, "-c", READER, slug], cwd=sb, env=step_env, capture_output=True, text=True)
                 row.update(ok=a.returncode == 0, rc=a.returncode, needs_repair=a.stdout.strip().splitlines())
                 r = subprocess.CompletedProcess(cmd, a.returncode, a.stdout, a.stderr)
+            if r.returncode and st.name == "loop" and fault == "clip":
+                # produce.run does this after the loop's repair round (still_only): both clips refused → the still cover
+                before = len(studio.calls)
+                a = subprocess.run([sys.executable, "-c", STILL, slug], cwd=sb, env=step_env, capture_output=True, text=True)
+                asked += [c[0] for c in studio.calls[before:]]
+                row.update(ok=a.returncode == 0, rc=a.returncode, needs_repair=a.stdout.strip().splitlines()[-1:],
+                           asked={x: asked.count(x) for x in dict.fromkeys(asked)})
+                r = subprocess.CompletedProcess(cmd, a.returncode, a.stdout, a.stderr)
             if r.returncode:
                 row["stopped_by"] = said if st.name == "pick" else lines_of(sb, slug, st.name, r.stdout + r.stderr)
             spent = over_budget(st.name, row["asked"])
@@ -463,7 +473,7 @@ def run(slug, new=False, review="pass", fault=None, until=None, keep=None, start
                         or (review == "fail" and st.name == "review"):
                     break                                                # the stop this rehearsal wants
                 work_round(sb, slug, st.name, answer)
-        if review == "reader":                        # done, but as needs-repair with the reader's lines: never "ready"
+        if review == "reader" or fault == "clip":     # done, but as needs-repair with the reader's lines: never "ready"
             job = json.loads((sb / f"studio/jobs/{slug}.json").read_text()) if (sb / f"studio/jobs/{slug}.json").is_file() else {}
             report["publish"] = job.get("publish")
             if job.get("publish") != "needs-repair" or not job.get("issues"):
@@ -484,6 +494,9 @@ def run(slug, new=False, review="pass", fault=None, until=None, keep=None, start
 
 READER = ("import sys; sys.path.insert(0, 'engine'); import reader_accept as ra; got = ra.accept(sys.argv[1]); "
           "r, b = ra.check(sys.argv[1]); print('\\n'.join(got or ['blocks: ' + x for x in b])); sys.exit(0 if got else 1)")
+STILL = ("import sys; sys.path.insert(0, 'engine'); import repair_round as rr, still_cover as sc; s = sys.argv[1]; d = rr.folder(s); "
+         "rr.state_file(d).unlink(missing_ok=True); got = rr.after_failure(s, 'loop', d); line = sc.finish(s, d); print(line or 'the still cover rule did not apply: ' + str(got)); "
+         "sys.exit(0 if line else 1)")
 RESUME = "import sys; sys.path.insert(0, 'engine'); import produce; sys.exit(0 if produce.ensure_job(sys.argv[1]) else 1)"
 
 
@@ -540,7 +553,7 @@ def main():
     ap.add_argument("slug")
     ap.add_argument("--fresh", action="store_true")
     ap.add_argument("--review", choices=("pass", "fail", "repair", "reader"), default="pass")
-    ap.add_argument("--fault", choices=("leader", "photo", "image"))
+    ap.add_argument("--fault", choices=("leader", "photo", "image", "clip"))
     ap.add_argument("--until")
     ap.add_argument("--from", dest="start", default=FROM)
     ap.add_argument("--keep")

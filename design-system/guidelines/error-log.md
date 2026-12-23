@@ -1661,3 +1661,12 @@ the reader wanted gone.
 **Rule.** The room is given for the fields the answer may change. A rewrite refused only for its length gets a third short call. Two findings
 that pull against each other are asked as one.
 **Check.** `engine/test_repair_round.py` (last two).
+
+## E-163 · 2026-12-23 · Two refused cover clips ended a finished post with no post
+**Symptom.** Test 20 (premarket-2026-12-23-v9): render passed, then both Seedance takes were refused (5% of the frame moved at the peak,
+the floor is 6%; the kite also flew through the headline) and the post stopped, $0.18 spent.
+**Cause.** The creative brief let a small free-flying thing be the cover's motion, and nothing followed a second refused take.
+**Rule.** The cover's moving thing is a fifth of the frame or more and moves where it stands. When poster.py judged and refused both takes and
+nothing else is open, the post goes on with its still cover and ends as needs-repair, the missing animation named (decision card
+2026-12-23). An outage, another finding or a clip the review refuses still stops it; a new request tries a clip again.
+**Check.** `engine/test_still_cover.py` · `python3 engine/rehearse.py <slug> --fault clip`.
