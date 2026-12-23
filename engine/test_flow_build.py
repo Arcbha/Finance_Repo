@@ -1,0 +1,281 @@
+"""the flow chart reel from code: the filing check, the figures, the words' checks, the desk and the resume (no network, no model)"""
+import copy
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))
+import flow_build as fb  # noqa: E402
+import flow_filing as ff  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+PACK = json.loads((ROOT / "studio/flowviz/flow-2026-12-23/facts-pack.json").read_text())
+FILING = """      Unaudited Consolidated Financial Results for the quarter ended September 30, 2026          Rs. in Crores
+   Revenue from Operations           5661.13      5348.64     4965.90       11009.77
+   Total Income                      5702.23      5386.84     5011.51       11089.07
+   Cost of Materials Consumed        2032.29      1990.10     1984.40        4022.39
+   Purchases of stock-in-trade       1274.59      1123.00      957.46        2397.59
+   Changes in inventories of finished goods,
+   work in progress & stock in trade   (4.90)       22.10      (65.53)         17.20
+   Employee Benefits Expense          475.76       450.11      406.70         925.87
+   Finance Costs                       26.11        27.00       33.02          53.11
+   Depreciation and Amortisation      164.02       160.00      152.70         324.02
+   Other Expenses                    1100.17      1050.00     1011.09        2150.17
+   Total Expenses                    5068.04      4822.31     4479.84        9890.35
+   Profit before Tax                  624.60       560.00      523.10        1184.60
+   Total Tax Expense                  154.46       140.00      116.59         294.46
+   Net Profit for the period          470.14       420.00      406.51         890.14
+"""
+
+
+def confirmed(text=FILING):
+    return ff.confirm(PACK, ["cover letter", text])
+
+
+def reel(**q):
+    got = copy.deepcopy(confirmed()[0])
+    if q:
+        got["quarters"] = {"Sep 2026": {**got["quarters"]["Sep 2026"], **q}}
+    return {"name": "Tata Consumer Products", "symbol": "TATACONSUM", "pack": PACK, "filing": {**got, "url": "https://x/f.pdf", "read": "text"},
+            "tried": []}
+
+
+def test_filing_confirms_both_quarters():
+    got, why = confirmed()
+    assert why == "" and (got["unit"], got["page"], got["column"]) == ("crore", 1, 1) or got["page"] == 2
+    q, ya = got["quarters"]["Sep 2026"], got["quarters"]["Sep 2025"]
+    assert (q["revenue"], q["materials"], q["net_profit"]) == (5661.13, 3301.98, 470.14)       # 2032.29 + 1274.59 − 4.90
+    assert (ya["revenue"], ya["materials"]) == (4965.9, 2876.33)
+
+
+@pytest.mark.parametrize("unit,factor", [("lakh", 100), ("million", 10)])
+def test_other_units(unit, factor):
+    text = re.sub(r"\d+\.\d\d", lambda m: f"{float(m.group()) * factor:,.2f}", FILING)
+    got, _ = confirmed(text)
+    assert got["unit"] == unit and got["quarters"]["Sep 2026"]["revenue"] == 5661.13
+
+
+@pytest.mark.parametrize("old,new,line", [("475.76", "575.76", "staff"), ("470.14", "490.14", "net_profit"), ("5068.04", "5168.04", "total_expenses")])
+def test_one_figure_that_differs_refuses_the_company(old, new, line):
+    got, why = confirmed(FILING.replace(old, new))
+    assert got is None and line in why
+
+
+def test_a_scanned_text_layer_still_reads():
+    text = FILING.replace("5661.13", "5,661 .13").replace("1100.17", "1.100.17").replace("475.76", "475 76").replace("Profit before Tax ", "Pro1lt before Tax (3+4)")
+    assert confirmed(text)[0]["quarters"]["Sep 2026"]["staff"] == 475.76
+
+
+def test_figures_left_of_the_label_or_above_it():
+    row = lambda line: re.match(r"\s*(.*?)\s{2,}(\S.*\d.*)$", line)  # noqa: E731
+    left = "\n".join(f"{m.group(2)}   {m.group(1)}" if (m := row(x)) else x for x in FILING.splitlines())
+    above = "\n".join(f"      {m.group(2)}\n  {m.group(1)}" if (m := row(x)) else x for x in FILING.splitlines())
+    for text in (left, above):
+        assert confirmed(text)[0]["quarters"]["Sep 2026"]["net_profit"] == 470.14
+
+
+def test_a_cost_total_that_differs_needs_the_one_off_in_print():
+    """Screener counts an exceptional item among the costs; the filing prints it as a row of its own"""
+    text = FILING.replace("5068.04", "5048.04")
+    assert confirmed(text)[0] is None
+    got = confirmed(text + "   Exceptional items                 (20.00)        0.00         0.00          0.00\n")[0]
+    assert got["quarters"]["Sep 2026"]["total_expenses"] == 5048.04
+    b = fb.bands(PACK, got, "A")
+    assert abs(sum(b["in"].values()) - sum(b["out"].values())) < 0.011
+
+
+def test_links_saved_first_then_screener():
+    page = """<section id="documents"><a href="https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=a.pdf">Financial Results For Quarter 28 Oct</a>
+    <a href="https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=old.pdf">Financial Results For Quarter 28 Jul</a>
+    <a href="https://example.com/x.pdf">Financial Results For Quarter 28 Oct</a>
+    <li>Nov 2026 <a href="https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=p.pdf">PPT</a></li>
+    <li>Aug 2026 <a href="https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=q.pdf">PPT</a></li></section>"""
+    assert [u[-5:] for u in ff.announced(page, "Sep 2026")] == ["a.pdf"[-5:], "p.pdf"[-5:]]
+    assert ff.links("TRENT", "Sep 2026", page)[0].startswith("https://www.bseindia.com/xml-data/") and "TRENT" in ff.known()
+    assert ff.links("NOSUCH", "Sep 2026") == []
+
+
+def test_figures_must_share_one_column():
+    """this quarter's staff cost printed only in the year-ago column is not a confirmation"""
+    assert confirmed(FILING.replace("475.76       450.11      406.70", "406.70       450.11      475.76"))[0] is None
+
+
+def test_goods_the_filing_does_not_show_are_not_drawn():
+    got, _ = confirmed(FILING.replace("1274.59", "1374.59"))
+    assert got["quarters"]["Sep 2026"]["materials"] is None
+    f = {**reel(), "filing": got}
+    assert "goods" not in fb.bands(PACK, f["filing"], "A")["out"]
+
+
+@pytest.mark.parametrize("look", ["A", "B"])
+@pytest.mark.parametrize("q", [{}, {"pbt": -300.0, "net_profit": -310.0}, {"pbt": -300.0, "net_profit": -200.0}, {"pbt": 500.0, "net_profit": 380.0}])
+def test_bands_balance(look, q):
+    b = fb.bands(PACK, reel(**q)["filing"], look)
+    assert abs(sum(b["in"].values()) - sum(b["out"].values())) < 0.011
+    assert all(v > 0 for v in [*b["in"].values(), *b["out"].values()])
+    if look == "A" and q.get("net_profit", 1) < 0:
+        assert "loss" in b["in"] and fb.finding(b) == "loss"
+
+
+def test_title_checks():
+    b = fb.bands(PACK, reel()["filing"], "A")
+    ok = lambda lines, p="goods": fb.title_problems(lines, "Tata Consumer", ["Tata Consumer"], p, b, 32)  # noqa: E731
+    assert not ok(["Tata Consumer spends ₹58", "of every ₹100 on materials"])
+    assert ok(["Tata Consumer spends ₹59", "of every ₹100 on materials"])              # not the figure
+    assert ok(["Tata Consumer spends ₹58, up", "from ₹57.5, on materials"])            # a second figure
+    assert ok(["It spends ₹58 of every", "₹100 on materials"])                         # no company
+    assert ok(["Buy Tata Consumer: it spends", "₹58 of every ₹100"])                   # advice
+    assert ok(["A third: Tata Consumer", "spends ₹58 of every ₹100"])                  # 58 is not a third
+    for point in b["out"]:
+        assert not fb.title_problems(fb.own_title("Tata Consumer", point, b, 32), "Tata Consumer", [], point, b, 32)
+
+
+def test_takeaway_direction_is_computed():
+    b = fb.bands(PACK, reel()["filing"], "A")
+    assert fb.takeaway("goods", b) == "Materials & goods: ₹58 of every ₹100, up from ₹57.5 a year ago"
+    assert "down from" in fb.takeaway("running", b)
+
+
+def test_looks_take_turns(monkeypatch, tmp_path):
+    (tmp_path / "studio/flowviz").mkdir(parents=True)
+    monkeypatch.setattr(fb, "ROOT", tmp_path)
+    fb.wj(tmp_path / "studio/flowviz/topics.json", {"posts": [{"slug": "flow-2026-12-23", "look": "A"}]})
+    assert fb.choose_look("flow-2026-12-24", True) == "B" and fb.choose_look("flow-2026-12-24", False) == "A"
+
+
+# ---- the whole run, with the model calls and the video stood in for
+SLUG = "flow-2099-01-01-v1"
+
+
+@pytest.fixture
+def stage(monkeypatch):
+    d = fb.folder(SLUG)
+    shutil.rmtree(d, ignore_errors=True)
+    d.mkdir(parents=True)
+    fb.wj(d / "filing.json", reel())
+    seen = {"words": 0, "desk": 0, "render": 0, "steps": []}
+    monkeypatch.setattr(fb, "jobs", lambda *a: None)
+    monkeypatch.setattr(fb, "handles", lambda s: True)
+    monkeypatch.setattr(fb, "record", lambda slug, step, status, *a, **k: seen["steps"].append((step, status)))
+    monkeypatch.setattr(fb, "chart", lambda slug, f, b, p, w: ((d / "flow.json").write_text(json.dumps({**w, "look": b["look"], "by": "flow-build"})),
+                                                              (d / "stills").mkdir(exist_ok=True)))
+
+    def say(msg):
+        seen["words"] += 1
+        fig = re.search(r"The finding: .*?, (₹[\d.]+)", msg).group(1)
+        return [json.dumps({"title": [f"Tata Consumer spends {fig}", "of every ₹100"], "about": "Most of every ₹100 pays for materials and goods."}), {}]
+
+    def render(folder):
+        seen["render"] += 1
+        (folder / "out").mkdir(exist_ok=True)
+        (folder / "out" / f"{SLUG}.mp4").write_bytes(b"x")
+        (folder / "audit.txt").write_text(seen.get("audit", "PASS · flowviz"))
+    monkeypatch.setattr(fb.flowviz, "render", render)
+    real = fb.words
+    monkeypatch.setattr(fb, "words", lambda *a: real(*a, ask=say))
+    yield d, seen, monkeypatch
+    shutil.rmtree(d, ignore_errors=True)
+
+
+def judge(seen, *verdicts):
+    import json as j
+    from PIL import Image
+    todo = list(verdicts)
+    real = fb.desk
+
+    def ask(slug, messages):
+        seen["desk"] += 1
+        v = todo.pop(0)
+        if isinstance(v, Exception):
+            raise v
+        return {"results": [j.dumps(v)], "usage": []}
+
+    def desk(slug, f, b):
+        Image.new("RGB", (4, 4), (seen["desk"] * 90, 0, 0)).save(fb.folder(slug) / "stills/frame-0060.png")
+        return real(slug, f, b, ask=ask)
+    return desk
+
+
+def test_two_calls_and_a_retry_buys_nothing(stage):
+    d, seen, mp = stage
+    mp.setattr(fb, "desk", judge(seen, {"verdict": "PASS"}))
+    assert fb.main(["run", SLUG]) == 0
+    assert (seen["words"], seen["desk"], seen["render"]) == (1, 1, 1)
+    assert fb.main(["run", SLUG]) == 0
+    assert (seen["words"], seen["desk"], seen["render"]) == (1, 1, 1)
+
+
+def test_a_crash_before_the_video_keeps_both_answers(stage):
+    d, seen, mp = stage
+    mp.setattr(fb, "desk", judge(seen, {"verdict": "PASS"}))
+    ok = fb.flowviz.render
+    mp.setattr(fb.flowviz, "render", lambda f: (_ for _ in ()).throw(OSError("runner gone")))
+    assert fb.main(["run", SLUG]) == 1
+    mp.setattr(fb.flowviz, "render", ok)
+    assert fb.main(["run", SLUG]) == 0 and (seen["words"], seen["desk"]) == (1, 1)
+
+
+def test_desk_fix_is_one_round(stage):
+    d, seen, mp = stage
+    fig = re.search(r"₹[\d.]+", fb.takeaway(*(lambda b: (fb.finding(b), b))(fb.figures(SLUG, reel())[0]))).group(0)
+    fix = {"verdict": "FIX", "problems": ["unclear"], "title": ["Tata Consumer uses", f"{fig} of every ₹100", "for materials"]}
+    mp.setattr(fb, "desk", judge(seen, fix, {"verdict": "FIX", "problems": ["still unclear"], "title": ["x"]}))
+    assert fb.main(["run", SLUG]) == 1 and seen["desk"] == 2 and seen["render"] == 0
+
+
+def test_a_wrong_figure_never_reaches_the_video(stage, capsys):
+    d, seen, mp = stage
+    mp.setattr(fb, "desk", judge(seen, {"verdict": "PASS", "figures_wrong": ["₹8.4 staff"]}))
+    assert fb.main(["run", SLUG]) == 1 and seen["render"] == 0
+    assert "₹8.4 staff" in capsys.readouterr().out.splitlines()[-1]
+
+
+def test_desk_limited_waits(stage, tmp_path):
+    d, seen, mp = stage
+    mp.setenv("RUNNER_TEMP", str(tmp_path))
+    mp.setattr(fb, "desk", judge(seen, fb.Wait("limited", "2026-12-24T08:00:00+00:00")))
+    assert fb.main(["run", SLUG]) == 75 and (tmp_path / "controller-waiting").read_text().startswith("2026-12-24T08")
+
+
+def test_failed_gates_are_not_done(stage):
+    d, seen, mp = stage
+    seen["audit"] = "FAIL · flowviz · loop ✗"
+    mp.setattr(fb, "desk", judge(seen, {"verdict": "PASS"}))
+    assert fb.main(["run", SLUG]) == 1
+
+
+def test_no_company_holds(stage):
+    d, seen, mp = stage
+    (d / "filing.json").unlink()
+    mp.setattr(fb.flow_facts, "choose", lambda today, note="": [{"name": "Titan Company", "symbol": "TITAN"}])
+    mp.setattr(fb.flow_facts, "pack", lambda s: None)
+    assert fb.build(SLUG)[0] == 2                      # a live reel goes to the planner …
+    assert fb.main(["run", SLUG]) == 1                 # … a test version stops
+
+
+def test_switch():
+    assert fb.SLUG.fullmatch("flow-2026-12-24") and not fb.SLUG.fullmatch("premarket-2026-12-24")
+
+
+@pytest.mark.parametrize("look,q", [("A", {}), ("B", {}), ("A", {"pbt": -300.0, "net_profit": -310.0})])
+def test_the_real_chart_fits(look, q, monkeypatch):
+    """the browser draws it and every fit rule passes"""
+    pytest.importorskip("playwright")
+    slug, f = "flow-2099-01-02-v1", reel(**q)
+    d = fb.folder(slug)
+    shutil.rmtree(d, ignore_errors=True)
+    d.mkdir(parents=True)
+    monkeypatch.setattr(fb, "record", lambda *a, **k: None)
+    try:
+        b = fb.bands(PACK, f["filing"], look)
+        p = fb.finding(b)
+        s = fb.chart(slug, f, b, p, {"title": fb.own_title("Tata Consumer", p, b, 32 if look == "A" else 25), "about": "a"})
+        assert not fb.fit_problems(json.loads((d / "stills/layout.json").read_text()), s)
+        fb.notes(slug, f, b, p)
+        assert "page" in (d / "flow.json").read_text() and len(s["sources"]) == 2
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
