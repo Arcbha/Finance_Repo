@@ -140,14 +140,9 @@ facts_note="$tmp/facts-note.txt"; rm -f "$facts_note"
 if [[ "${SLUG:-}" == premarket-* ]] && [ -s "studio/carousels/$SLUG/notes.md" ]; then
   python3 engine/gift_nifty.py notes "$SLUG" || echo "::warning::GIFT Nifty not read from NSE market data"
 fi
-# token plan S8c (2026-12-22): the flow reel's subject + P&L per ₹100 from Python (engine/flow_facts.py, switch 9_flow_facts);
-# the facts stage then only confirms them against the filing (flow-2026-12-22 failed after 167 Flash calls in its facts stage)
-flow_note="$tmp/flow-note.txt"; rm -f "$flow_note"
-[ "${KIND:-}" = flowviz ] && { python3 engine/flow_facts.py run "${SLUG:-}" "$flow_note" || true; }
 if [ "$isolated" != 1 ]; then
 python3 engine/studio_prompt.py "$tmp/prompt.md" /dev/null planner || exit 1
 [ -s "$facts_note" ] && printf '\n\nFACT PACK: %s\n' "$(cat "$facts_note")" >> "$tmp/prompt.md"
-[ -s "$flow_note" ] && printf '\n\n%s\n' "$(cat "$flow_note")" >> "$tmp/prompt.md"
 if [ -n "$intake" ]; then
   printf '\n\nCOMPLETED BEFORE DISPATCH: %s\n' "$(cat "$intake")" >> "$tmp/prompt.md"
 fi
@@ -166,6 +161,24 @@ if [ "${KIND:-}" = menu ]; then
   else
     echo "menu_one: $(tail -n 1 "$tmp/result.txt")"
   fi
+fi
+# 2026-12-23: the flow chart reel from code (engine/flow_build.py, switch 16_flow_build): one words call, one desk look, no planner.
+# Exit 2 (off, or no company's figures confirmed by its own filing) → the planner, with the subject + P&L pack of
+# engine/flow_facts.py (token plan S8c). Any later stop keeps its files and its cause, and Retry goes on from there.
+if [[ "${SLUG:-}" == flow-* && "${KIND:-}" =~ ^(flowviz|resume|continue)$ ]]; then
+  python3 engine/flow_build.py run "$SLUG" > "$tmp/result.txt" 2>&1; flow_rc=$?
+  cat "$tmp/result.txt"
+  case "$flow_rc" in
+    2) if [ "$KIND" = flowviz ]; then
+         flow_note="$tmp/flow-note.txt"; rm -f "$flow_note"
+         python3 engine/flow_facts.py run "$SLUG" "$flow_note" || true
+         [ -s "$flow_note" ] && printf '\n\n%s\n' "$(cat "$flow_note")" >> "$tmp/prompt.md"
+       fi ;;
+    75) rc=75; who=flow-build; order=
+        resets=("$(cat "$RUNNER_TEMP/controller-waiting")")
+        tail -n 1 "$tmp/result.txt" > /tmp/provider_outage ;;
+    *) rc=$flow_rc; who=flow-build; order= ;;
+  esac
 fi
 # 2026-12-22 (test 3 of premarket-2026-12-22: the slide-assets and cover stages were Flash tool loops, 40 calls each): a post named
 # in controller.trial_slugs runs the code controller (engine/produce.py) — saved facts / plan / creative adopted from disk, slide

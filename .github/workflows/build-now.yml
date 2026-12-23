@@ -150,7 +150,7 @@ jobs:
           # each download gets a limit and one more try (E-144: a hung one held every build for the job's 150 minutes)
           try() { timeout -k 10 "$1" "${@:2}" || { echo "::warning::set-up: ${*:2} failed or hung, trying once more" >&2; sleep 5; timeout -k 10 "$1" "${@:2}"; }; }
           try 180 sudo apt-get update -qq
-          try 240 sudo apt-get install -y -qq --no-install-recommends ffmpeg tesseract-ocr >/dev/null
+          try 240 sudo apt-get install -y -qq --no-install-recommends ffmpeg tesseract-ocr poppler-utils >/dev/null
           try 240 pip install -q -r requirements-studio.txt beautifulsoup4
           try 240 python -m playwright install --with-deps chromium >/dev/null
           timeout -k 10 120 python3 engine/upscale.py setup || true   # AI upscaler model (~62 MB); falls back to Lanczos if it can't download
