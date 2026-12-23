@@ -159,7 +159,7 @@ def test_the_renders_copy_gates_are_read_when_the_words_are_written():
 
 
 def test_the_date_label_is_read_above_a_huge_headline(tmp_path, monkeypatch):
-    """the wide bands misread a small label over a huge headline; narrow strips read it, and a wrong date still fails (E-133)"""
+    """the wide bands misread a small label over a huge headline; narrow strips read it, and a wrong date still fails (E-134)"""
     pytesseract = pytest.importorskip("pytesseract")
     from PIL import Image
     im = Image.new("L", (1080, 1350), 240)
