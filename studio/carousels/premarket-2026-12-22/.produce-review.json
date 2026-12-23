@@ -2,26 +2,13 @@
   "step": "review",
   "status": "failed",
   "problems": [
-    "art or engine: slide 1: reader: “22 December · Open” — I could not tell whether 'Open' means the market opening, a morning edition or something else.",
-    "art or engine: slide 4: reader: “₹ THE RUPEE MAGAZINE (logo above a blank lower half)” — There is no picture, only a small logo and a large empty area, so the slide looks unfinished.",
-    "copy: slide 1: reader: “Asia traded on Tuesday.” — It reads like an unfinished thought. I had to guess that it is dating the Kospi fall, or contrasting it with when AMD fell. [repair refused: the new dek does not fit where the old one stood]",
-    "copy: slide 1: desk: Change the label '22 December · Open' to '23 December · Open', and replace the dek with: 'Advanced Micro Devices fell 8% and South Korea's Kospi fell 2.2% on Tuesday.' [repair refused: the new dek does not fit where the old one stood]",
-    "copy: slide 2: reader: “Global equity investors saw chip export curbs spark a selloff.” — The curbs appear without saying which country imposed them, on what, or why they hurt AMD. [repair refused: the figure is still there]",
-    "copy: slide 2: reader: “Chip makers outside the US could also slip.” — The cover already says the selloff reached Asia, so I could not tell whether this fall is still to come or has happened. [repair refused: the figure is still there]",
-    "copy: slide 2: reader: “GIFT Nifty was at 25,547.00, +0.23% vs previous close of 25,488.00.” — GIFT Nifty is never explained, and a rise appears in a selloff story without saying what it tells me about India. [repair refused: the figure is still there]",
-    "copy: slide 2: desk: Replace the headline 'Amd shares sink 8% vs previous close' with 'Advanced Micro Devices shares sink 8% vs previous close'. [repair refused: the figure is still there]",
-    "copy: slide 2: desk: 25,547.00 has no confirmed fact: remove it [repair refused: the figure is still there]",
-    "copy: slide 2: desk: +0.23% has no confirmed fact: remove it [repair refused: the figure is still there]",
-    "copy: slide 7: reader: “Brent crude holds above $91” — Brent crude is not explained and no unit, such as per barrel, is given. [repair refused: adds: 42 words on the slide (≤ 38)]",
-    "copy: slide 7: reader: “Chip shares across Asia” — It is a fragment that says nothing about what chip shares did, and it has no clear link to the oil headline. [repair refused: adds: 42 words on the slide (≤ 38)]",
-    "animation: slide 1: cover loop: fail: the chips do not slide cleanly down the ramp and tap the shutter; they smear and turn semi-transparent over the shutter, leaving dark ghost patches and half-formed shapes, so no clear repeated knock or rattle reads at phone size. [no new clip: other findings are open]",
-    "engine: still open: ✗ Cover motion reviewed"
+    "Review held (no call): audit.txt is not PASS: fix the engine's failing gates before the review"
   ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 58.6,
-      "rc": 1
+      "seconds": 0.1,
+      "rc": 4
     }
   ],
   "inputs": {
@@ -31,7 +18,7 @@
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/desk.md": "225b7101b776baeda71557f3faa6222bd23c93b050c76ad0405298fe2ffbb137",
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-22/cold-read.json": "1a40e47f965a01e6edd4b88415c44ac2ee17e7143da566afaf6c23d544b3711d"
   },
-  "at": "2026-12-23T12:08:55+00:00",
-  "req": "build-20261223-162832-premarket-2026-12-22",
-  "attempt": "51315377687.1"
+  "at": "2026-12-23T13:00:10+00:00",
+  "req": "build-20261223-182353-premarket-2026-12-22",
+  "attempt": "51337288222.1"
 }

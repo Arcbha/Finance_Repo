@@ -3,12 +3,111 @@
   "kind": "revise",
   "note": "Cover option c",
   "added": "2026-12-23T18:23:53+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "chat",
   "controller_test": true,
   "controller_redo": "review,certify,done",
   "why": "TEST BUILD 19, second try (Archit 2026-12-22/23, not for publishing): the first try hung in set-up and paid nothing. Test 18's rendered post; redo the Sonnet review, the repair round, certify and done with Archit's needs-repair rule (PR 479). Controller only, no planner.",
   "started": "2026-12-23T18:27:19+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "done market done selection skipped facts skipped plan skipped slides skipped copy skipped creative skipped layout skipped options skipped pick skipped art skipped render skipped loop skipped review failed Review held (no call): audit.txt is not PASS: fix the engine's failing gates before the review DeepSeek balance low: $1.66 left (top up below $5.00 so no build runs out mid-way)",
+  "finished": "2026-12-23T18:30:19+05:30",
+  "cost_note": [
+    "Whole post, every run so far: 41 worker stages · 502 Flash calls in them · $0.25 (yardstick $0.20 a post)",
+    "This run: 0 DeepSeek request(s) · 0 tokens · about $0.000",
+    "Whole post, every run so far — premarket-2026-12-22: DeepSeek $0.120 of $0.20 · tier watch"
+  ],
+  "scorecard": {
+    "slug": "premarket-2026-12-22",
+    "run": "build-20261223-182353-premarket-2026-12-22",
+    "steps": 4,
+    "first_pass": 2,
+    "first_steps": 4,
+    "retries": 0,
+    "fallbacks": 0,
+    "flags": [],
+    "providers": {},
+    "call_seconds": 0,
+    "audit": "FAIL",
+    "cold_read": 3,
+    "desk": "FIX",
+    "usd": 0,
+    "consumption": {
+      "measured": {},
+      "estimated": {},
+      "unavailable": [
+        "codex session % (1 reading(s))"
+      ]
+    },
+    "requests": ""
+  },
+  "post_total": {
+    "runs": 23,
+    "test_runs": 20,
+    "finished": false,
+    "phases": {
+      "first-build": 3,
+      "cover-selection": 20
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "deepseek": {
+        "requests": 609,
+        "tokens": 8176636,
+        "usd": 0.12
+      },
+      "codex": {
+        "calls": 1,
+        "turns": 1,
+        "tokens": 16877,
+        "not_read": 23
+      },
+      "sonnet": {
+        "calls": 6,
+        "requests": 4,
+        "turns": 8,
+        "tokens": 150598,
+        "session_pct": 4.0
+      },
+      "claude": {
+        "calls": 18,
+        "requests": 5,
+        "turns": 53,
+        "tokens": 537545,
+        "session_pct": 28.0
+      },
+      "opus": {
+        "calls": 12,
+        "requests": 1,
+        "turns": 45,
+        "tokens": 386947,
+        "session_pct": 24.0
+      },
+      "sol": {
+        "calls": 1,
+        "turns": 1,
+        "tokens": 16877
+      },
+      "seedream": {
+        "calls": 18,
+        "tokens": 144000,
+        "usd": 0.34
+      },
+      "seedance": {
+        "calls": 2,
+        "tokens": 176540,
+        "usd": 0.1766
+      }
+    },
+    "over_target": [
+      "DeepSeek requests",
+      "DeepSeek tokens",
+      "Sol calls",
+      "Opus calls",
+      "Sonnet review calls",
+      "Claude session %",
+      "tool calls by DeepSeek agents"
+    ]
+  }
 }
