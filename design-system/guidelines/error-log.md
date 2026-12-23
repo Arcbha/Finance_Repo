@@ -1403,3 +1403,9 @@ silence, and a base picture would have crashed the stage.
 An unexpected picture error names its kind and line. `cover_build.shelve` copies the named bookmark into the post's editor-assets; only a
 base picture on a real edition reserves it.
 **Check.** `test_failure_paths.py::test_a_broken_seedream_answer_is_asked_once_more`, `test_live_pick.py::test_an_offered_bookmark_reaches_the_cover`.
+
+## E-133 · 2026-12-23 · A brand-new post bought both covers and could not show them
+**Symptom.** Rehearsal 3 failed at the cover pick: "no cover options", with both covers made.
+**Cause.** Slide 1's `poster` field was written by the old planner only. The saved test posts had it, so no replay noticed.
+**Rule.** `cover_build.link_cover` writes it before the covers are bought and again before the pick.
+**Check.** `test_live_pick.py::test_a_brand_new_post_names_its_cover`.

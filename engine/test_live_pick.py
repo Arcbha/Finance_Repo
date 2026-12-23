@@ -216,3 +216,15 @@ def test_an_offered_bookmark_reaches_the_cover(tmp_path, monkeypatch, slug, rese
     assert bool(schedule._taken()) == reserved
     lost = {"options": [{"id": "a", "art": {"src": "studio/artwork/bm-20261128-191440-shots-99/01.jpg"}}]}
     assert cover_build.shelve(slug, lost)
+
+
+def test_a_brand_new_post_names_its_cover(tmp_path, monkeypatch):
+    """rehearsal 3, 2026-12-23: both covers bought, then "no cover options" because slide 1 named no poster"""
+    import cover_build
+    post = tmp_path / "studio/carousels" / SLUG
+    post.mkdir(parents=True)
+    monkeypatch.setattr(cover_build, "ROOT", tmp_path)
+    (post / "carousel.json").write_text(json.dumps({"slides": [{"type": "cover"}, {"type": "statement"}]}))
+    cover_build.link_cover(SLUG)
+    first, second = json.loads((post / "carousel.json").read_text())["slides"]
+    assert first["poster"] == f"{SLUG}-cover" and "poster" not in second
