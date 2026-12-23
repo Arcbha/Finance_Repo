@@ -1698,3 +1698,10 @@ reader's "told twice" asked for $91 to go.
 Nifty sentence leaves a paragraph, not the whole paragraph. "Fell 8%" gets its "of its value" from code. An answer that is only too long goes to
 the short try whole.
 **Check.** `engine/test_repair_round.py` (last three).
+
+## E-167 · 2026-12-23 · Good rewrites of slide 7 were 39 and 50 words where 38 fit
+**Symptom.** Run 10 of premarket-2026-12-23 stopped at slide 7 for the fourth time; slide 5's record-date dek, asked for by the desk, was not set.
+**Cause.** The model got one total for the slide and does not add up its fields. A dek refused for room was not tried again once the body was
+shorter. The reader's "told twice" also counted the cover and the one body slide that tells its story, which the house allows.
+**Rule.** Each field gets its own number of words. Fields refused for room get a second pass. The cover may preview one body slide.
+**Check.** `engine/test_repair_round.py` (last three).
