@@ -66,7 +66,7 @@ class CoverBeforePurchase(unittest.TestCase):
     def test_the_creative_answer_runs_these_checks(self):
         import inspect
         src = inspect.getsource(creative_director.problems)
-        self.assertLess(src.index("cover_quality.problems"), src.index("cover_build.preflight"))
+        self.assertLess(src.index("cover_quality.problems"), src.index("cover_build.fit_type"))
 
 
 class RepairNeverMakesItWorse(unittest.TestCase):
