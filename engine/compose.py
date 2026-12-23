@@ -133,7 +133,7 @@ def tokens(color, s, n):
 
 def mk(text, T=None):
     """*accent* → bold; *^gain* / *_loss* → the colorist's gain / loss when they read on the ground, else bold"""
-    t = html.escape(str(text))
+    t = html.escape("" if text is None else str(text))      # a row with no change printed "None" on four slides (test 20, E-154)
     up = f' style="color:{T["gain"]}"' if T and T.get("gain") and contrast(T["gain"], T["ground"]) >= 4.5 else ""
     dn = f' style="color:{T["loss"]}"' if T and T.get("loss") and contrast(T["loss"], T["ground"]) >= 4.5 else ""
     t = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", t)

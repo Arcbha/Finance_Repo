@@ -1590,3 +1590,10 @@ twice, and returns the exact reason when there is none.
 **Cause.** A planned post saved its slide words only when every slide passed. The fix line said "too long", not how much room each bullet has.
 **Rule.** Finished slides are saved; only the open ones are asked again. At most two open slides get up to two more short calls that name the exact room.
 **Check.** `engine/test_slides_last_round.py`.
+
+## E-154 · 2026-12-23 · "None" printed on four slides, and a GIFT Nifty fact that was no longer in the notes
+**Symptom.** Test 20 stopped at render: "None" beside row values (Script words only), and "F90: missing market baseline".
+**Cause.** The writer sent `"change": null` for rows with no change and the composer printed it. The facts were written again, so notes.md
+lost its GIFT row, while the rules that keep the saved reading left without writing it back.
+**Rule.** An empty cell prints nothing. A reading that stays is also in notes.md.
+**Check.** `engine/test_slide_merge.py`, `engine/test_gift_after_open.py`.
