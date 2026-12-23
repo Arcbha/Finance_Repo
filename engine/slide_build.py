@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
 import clear_copy  # noqa: E402
+import early_checks  # noqa: E402
 import paid_calls  # noqa: E402
 import post_budget  # noqa: E402
 
@@ -275,6 +276,10 @@ def check_all(spec, nums, pack, allowed):
             continue                # the plan's own check; this call may not change a locked heading
         if n in nums and x.split(": ", 1)[1] not in bad.get(n, []):
             bad.setdefault(n, []).append(x.split(": ", 1)[1])
+    if early_checks.on(spec.get("slug")):
+        for n, p in early_checks.words(sl).items():
+            if n in nums:
+                bad.setdefault(n, []).extend(x for x in p if x not in bad.get(n, []))
     return bad
 
 

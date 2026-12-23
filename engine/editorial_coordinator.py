@@ -33,6 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
+import early_checks  # noqa: E402
 import edition_clock  # noqa: E402
 import clear_copy  # noqa: E402  (first drafts a newcomer can follow; its switch is off unless the post is listed)
 import paid_calls  # noqa: E402
@@ -86,7 +87,7 @@ Rules (the engine checks every one; a failure costs a repair call):
 - Headlines: who did what, a name or a number a reader can check; never a mood or metaphor alone. Plain words for jargon,
   explained by what it did in this story. "this/that/it" only after the thing is named on the same slide.
 - block "rows" 2-4 rows (name, value, note); "numbered"/"bullets" 3-5 items ≤14 words (closing slide: 2-4); "para" one copy line ≤18 words.
-- Every slide's words together (heading + dek + body) fit its cap: 50 on a BODY slide, 38 on any other. With 3-5 items, keep
+- Every slide's words together (heading + dek + body) fit its cap: 50 on slides 2 and 3 and on a BODY slide, 38 on any other. With 3-5 items, keep
   each item short (≤ 7 words) and the dek one sentence.
 - Capitals only for real acronyms (NSE, RBI, FTSE…). No emoji, no exclamation marks.
 - Both follow lines are this post's own words (never "Follow X for such insights"); they name what the reader gets next. The last
@@ -215,6 +216,10 @@ def prompt_for(slug, problems=None, previous=None):
     text += edition_plan.rules(slug)
     if clear_copy.on(slug):
         text += clear_copy.plan_text(slug)
+    if early_checks.on(slug):
+        text = text.replace("company takes more than two story slides; the closing may look back at any of them.",
+                            "company takes more than two story slides; the closing looks ahead and tells no earlier slide's story again.")
+        text += early_checks.stories_text(notes)
     voice = ROOT / "studio/VOICE.md"
     if voice.is_file():
         text += "\nHouse voice (learn the moves, never copy words):\n" + voice.read_text()[:3000]
@@ -448,7 +453,8 @@ def fact_with_values(line):
             vals.add(x)
         if x[:1] in "−-":
             vals |= {"-" + x[1:], "−" + x[1:]}
-    num = APPROX + r"?\s*(?:by\s+)?(\d[\d,]*(?:\.\d+)?%)"
+    # "declined 349.60 points, or 1.40%": the % shares the verb of the points before it (F12 of premarket-2026-12-23-v9, E-170)
+    num = APPROX + r"?\s*(?:by\s+)?(?:\d[\d,]*(?:\.\d+)?\s+points?,?\s+or\s+)?(\d[\d,]*(?:\.\d+)?%)"
     for words, sign in ((DOWN, "-"), (UP, "+")):
         for m in re.finditer(r"(?i)\b" + words + r"\s+" + num, line or ""):
             vals |= {"-" + m[1], "−" + m[1]} if sign == "-" else {"+" + m[1]}
@@ -541,6 +547,7 @@ def figure_problems(k, slide, fact, key):
 
 # "tell the same story" is hard again (test 18, 2026-12-22: the soft pass let slides 4 and 6 both tell the Vedanta buyback, and
 # the Sonnet review then failed the post after every picture was bought)
+HELPERS = set("could would should will from with into over after before while that this than then have been were they their".split())
 SOFT = re.compile(r"the dek repeats its headline|^house style: |^clarity: ")
 
 
@@ -647,6 +654,9 @@ def validate(plan, n, notes, slug="", skeleton=None):
         import slide_build as _sb                    # shorten them in 3 rounds and the controller stopped)
         for x in slides[1:n - 1]:
             y = {**x, "bullets": x.get("bullets") or x.get("items")} if x.get("block") == "bullets" else x
+            # the slot merge() and slide_fields give slides 2 and 3: without it the plan was held to 38 words where the render
+            # allows 50, and two of the last three plans paid a correction for it (E-170)
+            y = {**y, "slot": y.get("slot") or {2: "data", 3: "signature-follow"}.get(x["n"])}
             total, cap = _sb.visible_words(y), _c.slide_word_limit(y)
             if x["n"] == 2 and slug.startswith("premarket-"):     # merge adds the GIFT Nifty line to slide 2 (test 13: 54 of 50)
                 import gift_nifty
@@ -660,6 +670,7 @@ def validate(plan, n, notes, slug="", skeleton=None):
     for x in slides[:n - 1]:                         # a dek that only says its headline again (test 10, slide 3: "Global gold
         hw = {w for w in re.findall(r"[a-z]{4,}", str(x.get("heading") or "").lower())}      # trades near recent lows")
         dw = set(re.findall(r"[a-z]{4,}", str(x.get("dek") or "").lower()))
+        hw -= HELPERS                                # "could" in both lines is grammar, not an echo (premarket-2026-12-23-v9, E-170)
         if len(hw) >= 3 and len(hw & dw) >= 0.6 * len(hw):
             out.append(f"slide {x['n']}: the dek repeats its headline ({', '.join(sorted(hw & dw))}) — say what it means for "
                        "the reader instead")
@@ -680,6 +691,7 @@ def validate(plan, n, notes, slug="", skeleton=None):
         from editorial import definition_issues, glossary_terms, headline_issues, jargon_issues, referent_issues   # "Gold slips abroad, rupee matters at home" named nothing)
         import grammar               # line by line, as the render reads it: joined, a bullet's first word passed for a name (E-137)
         lines = [w for x in slides for w in grammar.words_of([x.get(k) for k in ("heading", "dek", "rows", "items", "bullets", "copy")])]
+        lines += [fact_with_values(fact_text(notes, x["cite"])) for x in slides if x.get("cite") in keys]      # as the audit reads slide["fact"]
         out += headline_issues([(x["n"], x.get("heading", "")) for x in slides if x["n"] < n], lines)
         # the plan's heading and dek are locked, so a pointless "It …" or a glued definition in them is caught here (E-169)
         printed_lines = [(x["n"], [x[k] for k in ("heading", "dek") if isinstance(x.get(k), str) and x[k].strip()]) for x in slides if x["n"] < n]
@@ -693,6 +705,8 @@ def validate(plan, n, notes, slug="", skeleton=None):
         out += told_twice(plan)
     if clear_copy.on(slug):
         out += clear_copy.plan_problems(plan, slug)
+    if early_checks.on(slug):
+        out += early_checks.closing_story(plan, notes, slug)
     f = plan.get("follow") or {}
     if not (f.get("slide3") and f.get("last")):
         out.append("follow: both lines (slide3, last) are required")
@@ -797,6 +811,9 @@ def merge(slug, plan, d):
     slides[-1]["type"] = "end"
     slides[-1]["follow"] = True
     if len(slides) > 2:
+        # slide 3's place in the post, known from the start. It was written after the slide words, so the words stage held slide 3 to
+        # 38 words (the render allows 50) and refused the metaphor picture the plan may give it (rehearsal of v9, E-170)
+        slides[2].setdefault("slot", "signature-follow")
         slides[2]["follow"] = plan["follow"]["slide3"]
         slides[2].setdefault("line", "Follow The Rupee Magazine")       # the burnt-in phrase the follow gate reads
     slides[-1]["line"] = plan["follow"]["last"]
