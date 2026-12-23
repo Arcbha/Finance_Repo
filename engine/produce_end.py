@@ -73,9 +73,12 @@ def crashed(slug, rc):
 def words_on_slides(slug):
     """preflight's repairs go into carousel.json, and the slide pictures already hold the old words: a redo of the render alone
     would check the new GIFT Nifty reading and publish the old one. Repaired words are set again (free, no picture is bought)."""
+    import compose
     import preflight
     fixed = preflight.fix(slug)
-    if any(not x.startswith("notes.md") for x in fixed) and (folder(slug) / "build/slides.html").is_file():
+    # pages an older page builder set are set again too: a resume from render kept them, and a fix in compose.py never reached
+    # them (test 20, 2026-12-23: "None" in empty row cells still printed after E-154) (E-160)
+    if (any(not x.startswith("notes.md") for x in fixed) or compose.stale(folder(slug))) and (folder(slug) / "build/slides.html").is_file():
         r = subprocess.run([sys.executable, str(ROOT / "engine/compose.py"), slug], cwd=ROOT, capture_output=True, text=True)
         if r.returncode:
             return [f"compose: {ln}" for ln in (r.stdout + r.stderr).strip().splitlines()[-3:]]
