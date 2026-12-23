@@ -1902,3 +1902,8 @@ would then buy a whole new review of slides that already had their answer.
 **Rule.** The record takes the clip's passing review from poster.json when the newest review does not speak of it. A saved second review of the same
 exports, made after a repair round, with only reader confusions left, finishes the post as needs-repair without a new call.
 **Check.** `engine/test_slide_review.py`, `engine/test_reader_accept.py` (last).
+
+## E-187 · 2026-12-24 · "6:33 am" on the cover was refused against the fact's "06:33"
+- Symptom: test 21's fourth try (premarket-2026-12-18-v2) passed slide words, copy, the cover call and layout, then the free dry run stopped: "preflight (financial): slide 1: numbers outside fact ['6']". The cover's dek said "GIFT Nifty was up 0.29% at 6:33 am."; notes F90 says "06:33 IST". Nothing was bought.
+- Cause: the financial check compared figures as typed, so a leading zero made one time two numbers.
+- Rule: figures are compared without leading zeros (`edition.same_number`, used by `edition.copy_errors` and `editorial_coordinator.nums`). A wrong time still stops the render. Test in engine/test_edition.py.

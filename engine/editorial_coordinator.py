@@ -438,7 +438,7 @@ def printed(slide):
 def nums(text):
     """the numbers a text states, sign-free (the notes write "+0.27%", a slide says "rose 0.27%")"""
     import edition
-    return {x.lstrip("+−-") for x in edition.NUMBER.findall(text or "")}
+    return {y for x in edition.NUMBER.findall(text or "") for y in (x.lstrip("+−-"), edition.same_number(x.lstrip("+−-")))}
 
 
 APPROX = r"(?:~|≈|about|approximately|approx\.?|around|roughly|nearly|almost|some|over|close to)"
