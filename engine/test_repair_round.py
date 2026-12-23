@@ -800,3 +800,39 @@ def test_a_reader_line_that_stays_does_not_stop_the_second_look(post):
     got = rr.after_failure(SLUG, "review")
     assert got["retry"] and [f["slide"] for f in got["left"]] == [3]
     assert rr.blocking([{"what": "reader: “x” — ?"}, {"what": "desk: remove it"}]) == [{"what": "desk: remove it"}]
+
+
+# ---- a refused loop left open by an earlier request (test 19's second try, 2026-12-23)
+
+def refused_loop(cover, monkeypatch, *more):
+    (cover.p / "poster.json").write_text(json.dumps({"motion": {"action": "chips slide", "review": "fail: the chips smear"}}))
+    fail(cover, "Cover motion reviewed · fail: the chips smear", *more)
+    monkeypatch.setenv("REQ", "build-2")
+
+
+def test_a_new_request_takes_the_refused_loop_again_instead_of_holding_the_review_forever(cover, monkeypatch):
+    refused_loop(cover, monkeypatch)
+    assert rr.loop_again(SLUG, cover.d) == "a new take of the refused loop"
+    motion = json.loads((cover.p / "poster.json").read_text())["motion"]
+    assert motion["avoid"] == "the chips smear" and "review" not in motion and cover.ran == [("poster.py", "loop")] and cover.renders == 1
+    assert "review" not in rr.current(cover.d)["stages"]                                    # the review's round is still to come
+    refused_loop(cover, monkeypatch)
+    assert rr.loop_again(SLUG, cover.d) == "" and len(cover.ran) == 1                      # one take a request
+
+
+def test_a_take_whose_run_died_before_the_render_is_finished_not_bought_again(cover, monkeypatch):
+    refused_loop(cover, monkeypatch)
+    monkeypatch.setattr(rr, "render", lambda slug: (_ for _ in ()).throw(Died()))
+    with pytest.raises(Died):
+        rr.loop_again(SLUG, cover.d)
+    prompt = (cover.p / "poster.json").read_text()
+    monkeypatch.setattr(rr, "render", lambda slug: [])
+    assert rr.loop_again(SLUG, cover.d) and (cover.p / "poster.json").read_text() == prompt     # the same request: its receipt answers
+
+
+def test_other_open_gates_or_this_requests_own_round_leave_the_loop_alone(cover, monkeypatch):
+    refused_loop(cover, monkeypatch, "Hard words · slide 2: allotting")
+    assert rr.loop_again(SLUG, cover.d) == ""
+    refused_loop(cover, monkeypatch)
+    rr.save(cover.d, "review", {"status": "done", "left": []})
+    assert rr.loop_again(SLUG, cover.d) == "" and not cover.ran

@@ -3,12 +3,12 @@
   {
    "id": "a",
    "kind": "same-art",
-   "title": "The ribbon dancer",
-   "idea": "A dancer holding an investor's portfolio case is pulled off balance by ribbons tied to a falling microchip. The chip drops in America; the tug arrives here.",
-   "beats": "1 the claim · 2 the falling chip · 3 the ribbons pull the dancer · 4 the case tilts in her hand · 5 the dek names AMD",
-   "alt": "Illustration of an Indian dancer in a tangerine kurta tipping off balance as ribbons from a falling microchip tug at her arm and portfolio case, on a pale orchid ground.",
+   "title": "The ribbon pulls",
+   "idea": "An Indian investor balances on one foot. A long coral ribbon plunges in from one side, the overseas fall, while a small teal ribbon curls in the other hand, the company news at home.",
+   "beats": "The eye reads the claim, drops down the plunging coral ribbon to the tilted figure, then finds the small teal ribbon in the other hand.",
+   "alt": "Illustration of an Indian investor balancing on one foot on a pale aqua ground, pulled by a long falling coral ribbon in one hand and holding a small teal ribbon in the other.",
    "art": {
-    "prompt": "Playful contemporary editorial illustration on a completely flat pale orchid background. In the lower right of the frame, an Indian woman dancer with long exaggerated rounded limbs, wearing a tangerine kurta and deep teal leggings, balances on one toe and tips sideways, holding a small beetroot-coloured portfolio case at arm's length. Long tangerine and teal ribbons loop from her wrist and the case to one large square microchip with gold pins and a blank lid, falling beside her at the right edge. Flat colour, soft grain shading, clean curves. The figure, chip and ribbons stay in the right half and below the middle of the frame. The entire top 45 percent and the lower left corner are empty flat orchid. No text, no letters, no logos.",
+    "prompt": "Contemporary editorial illustration, vertical 4:5. A single Indian woman in a loose lilac kurta and dark navy trousers balances on one foot, arms stretched wide, body tilted, face calm and concentrating. From the right edge a long wide coral-orange ribbon plunges steeply downward in one bold dive and loops into her right hand, pulling her off centre. In her left hand a short teal ribbon curls in a small neat spiral. Smooth rounded shapes, flat colour with soft grain shading. The figure and both ribbons stay entirely in the lower half of the picture. The whole upper half is completely empty, plain, even pale aqua background, hex C4E9ED, with nothing in it. No arch, no trees, no furniture, no frame, no text, no letters, no logos.",
     "ref": [
      "studio/editor-assets/premarket-2026-12-23-v9/taste-20261128-191440-shots-42-01.jpg"
     ],
@@ -18,17 +18,127 @@
    "label": {
     "text": "23 December · Open",
     "x": 60,
-    "y": 150,
+    "y": 132,
     "size": 28
    },
    "claim": {
     "lines": [
-     "US chips fell.",
-     "Your portfolio",
-     "*felt* it."
+     "Nasdaq falls.",
+     "Can India keep",
+     "its *balance*?"
     ],
     "x": 60,
-    "y": 222,
+    "y": 197,
+    "w": 800,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "The US index lost 1.40% on Tuesday.",
+     "Company news at home pulls too."
+    ],
+    "x": 60,
+    "y": 517,
+    "w": 900,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Flat editorial illustration with soft grain shading",
+     "kept": "A single moving figure, looping ribbons as the main line, and bright colour on a clear ground",
+     "fresh": "An Indian investor balancing instead of dancing, only two ribbons with opposite jobs, and an empty aqua upper half for the type"
+    },
+    "artwork": {
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
+     ],
+     "chose": null,
+     "why": "Shots-42 carries the right thought, and the editor's note asks whether the portfolio is dancing to the news. But its figure and ribbons fill the frame, so the type would sit on busy art. It serves as inspiration only.",
+     "taste": {
+      "from": "20261128-191440-shots-42",
+      "took": "The body in motion among loose coloured ribbons on a clear ground"
+     }
+    }
+   },
+   "motion": {
+    "action": "The coral ribbon ripples downward in a steady wave and tugs her arm, she sways and rights herself on one foot, and the small teal ribbon curls and uncurls.",
+    "still": "The empty aqua upper half, the label, the claim and the dek stay still."
+   },
+   "echo": {
+    "element": "The balancing investor with the coral ribbon",
+    "s3": "She stretches on tiptoe towards a coral ribbon looped far above two lower ribbons: the costly IPO."
+   }
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "The kite dives at dawn",
+   "idea": "A coral kite nosedives over an Indian city at daybreak, and its string ends in a man's hand on a rooftop. The fall happens far away, but the pull is felt here before the day starts.",
+   "beats": "The eye reads the claim in the open sky, follows the kite's dive, then runs down the string to the hand on the rooftop.",
+   "alt": "Photograph of a coral paper kite nosediving through a pale lilac dawn sky above Indian rooftops while a man on a terrace holds its string.",
+   "art": {
+    "prompt": "Real documentary photograph, vertical 4:5, 35mm lens, soft light just before sunrise. In the lower part of the frame, an Indian man in a plain white shirt stands on a flat city rooftop terrace at the lower left, seen from behind at three-quarter angle, one arm raised, holding a taut kite string. At the right, just below the middle of the frame, one large diamond-shaped coral-orange Indian paper kite with a short paper tail points steeply nose-down in a dive. Its thin string runs clearly down to his raised hand. Low hazy rooftops of an Indian town with water tanks line the bottom edge in muted cool tones. The upper 55 percent of the picture is completely empty, smooth, cloudless pale lilac sky, hex D9CCF2, with an even tone and nothing in it. Only one kite, no birds, no wires across the sky, no arch, no text, no letters, no logos.",
+    "ref": [],
+    "size": "1280x1600",
+    "position": "50% 100%"
+   },
+   "label": {
+    "text": "23 December · Open",
+    "x": 60,
+    "y": 132,
+    "size": 28
+   },
+   "claim": {
+    "lines": [
+     "Nasdaq *falls*",
+     "before India's",
+     "trading day"
+    ],
+    "x": 60,
+    "y": 197,
     "w": 940,
     "size": 120,
     "ink": "type",
@@ -36,130 +146,83 @@
    },
    "dek": {
     "lines": [
-     "AMD plunged 8% on",
-     "Tuesday. Indians",
-     "holding US chip",
-     "stocks faced losses."
+     "The US index lost 1.40% on Tuesday.",
+     "Investors weigh it with company news."
     ],
     "x": 60,
-    "y": 1030,
-    "w": 450,
+    "y": 589,
+    "w": 900,
     "size": 44,
     "ink": "type"
    },
    "coverTest": {
     "mode": "own",
     "language": {
-     "medium": "Flat editorial illustration with soft grain",
-     "kept": "The long-limbed dancer and the looping ribbons on an open plain ground",
-     "fresh": "The ribbons now have a cause, a falling microchip, and the dancer carries a portfolio case; the ground turns orchid"
+     "medium": "Real documentary photograph at dawn",
+     "kept": "One figure with a raised arm against a single clean field of colour",
+     "fresh": "A diving Indian paper kite carries the market fall, and its string ties the overseas move to a hand at home"
     },
     "artwork": {
      "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
       "20261128-191440-shots-42",
       "20261128-191440-shots-43",
       "20261128-191440-shots-47",
-      "20261128-191440-shots-34",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
       "20261130-173110-shots-24",
-      "20261130-173110-shots-25"
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
      ],
      "chose": null,
-     "why": "The ribbon dancer fits the editor's own note about a portfolio dancing to news, but the figure fills its frame and shows nothing about chips. Used as the base it would leave little quiet room for type and would not tell this story, so it serves as inspiration only.",
+     "why": "No offered picture shows a fall reaching India before the open. The wild option builds that scene as a photograph and borrows only a compositional idea from the taste sheet.",
      "taste": {
-      "from": "20261128-191440-shots-42",
-      "took": "The off-balance dance pose, the rounded long limbs and the ribbons that carry the movement"
+      "from": "20261128-191440-shots-20",
+      "took": "The lone figure with a raised arm, read at once against one flat field of colour"
      }
     }
    },
    "motion": {
-    "action": "The ribbons ripple in a steady wave from the chip to the dancer's wrist while she sways on one toe and the portfolio case rocks back and forth.",
-    "still": "The orchid ground, the label, the claim and the dek stay still."
+    "action": "The coral kite dips nose-down, catches the wind and lifts back to its starting point in a steady cycle, its tail fluttering and its string slackening and pulling tight in the man's hand.",
+    "still": "The empty lilac sky, the rooftops, the label, the claim and the dek stay still."
    },
    "echo": {
-    "element": "the ribbon dancer",
-    "s3": "She crouches and strains to lift an export crate while a taut ribbon ties it to the floor."
-   }
-  },
-  {
-   "id": "c",
-   "kind": "wild",
-   "title": "Chip in the chai",
-   "idea": "A microchip drops into a glass of morning chai and the splash leaps out. The US selloff lands in the Indian investor's first sip of the day.",
-   "beats": "1 the claim · 2 the chip in the glass · 3 the splash · 4 the dek says who feels it",
-   "alt": "Studio photograph of a square microchip plunging into a ribbed glass of chai, amber droplets flying, on a pale orchid background.",
-   "art": {
-    "prompt": "Real high-speed studio still-life photograph. One small ribbed Indian cutting-chai glass full of tangerine-amber milky tea stands on a seamless pale orchid surface against a plain pale orchid backdrop, placed in the lower right of the frame. A square computer processor chip with a deep teal circuit board, fine gold contacts and a blank metal lid is plunging corner-first into the tea, half submerged, throwing up a crisp crown splash with a few sharp droplets. Bright early-morning side light, short soft shadow, realistic glass reflections. Glass, chip and splash stay inside the right half and the lower half of the frame. The whole top half and the entire left side are empty smooth orchid backdrop. No people, no text, no letters, no logos.",
-    "size": "1280x1600",
-    "position": "50% 50%"
-   },
-   "label": {
-    "text": "23 December · Open",
-    "x": 60,
-    "y": 150,
-    "size": 28
-   },
-   "claim": {
-    "lines": [
-     "US chips *fell*",
-     "into your",
-     "morning chai"
-    ],
-    "x": 60,
-    "y": 222,
-    "w": 966,
-    "size": 124,
-    "ink": "type",
-    "emph": "accent_text",
-    "plate": "base"
-   },
-   "dek": {
-    "lines": [
-     "AMD fell 8% in a US",
-     "chip selloff.",
-     "Indians holding",
-     "those shares feel",
-     "it today."
-    ],
-    "x": 60,
-    "y": 640,
-    "w": 470,
-    "size": 44,
-    "ink": "type"
-   },
-   "coverTest": {
-    "mode": "own",
-    "language": {
-     "medium": "High-speed studio still-life photograph",
-     "kept": "One glass on one flat colour field, with plenty of air",
-     "fresh": "A processor chip as the thing dropped in the drink, chai in place of liquor, and an orchid morning field"
-    },
-    "artwork": {
-     "offered": [
-      "20261128-191440-shots-42",
-      "20261128-191440-shots-43",
-      "20261128-191440-shots-47",
-      "20261128-191440-shots-34",
-      "20261130-173110-shots-24",
-      "20261130-173110-shots-25"
-     ],
-     "chose": null,
-     "why": "None of the offered pictures I weighed shows a chip or an Indian morning. A new photograph says both at once and leaves clean ground for the type.",
-     "taste": {
-      "from": "20261128-191440-shots-23",
-      "took": "A single drinking glass as the hero on a one-colour field"
-     }
-    }
-   },
-   "motion": {
-    "action": "The chip bobs in the chai while the tea sloshes from one side of the glass to the other and small droplets hop at the rim, in a steady cycle.",
-    "still": "The orchid backdrop, the glass base, the label, the claim and the dek stay still."
-   },
-   "echo": {
-    "element": "the chai glass",
-    "s3": "The glass tilts and pours a thin stream of chai into a saucer: the duty's cut."
+    "element": "The coral paper kite",
+    "s3": "It now climbs, flying far above a cluster of plain kites: the IPO priced well over its listed peers."
    }
   }
  ],
  "chosen": "c",
- "why": "The chip in the chai reads in one glance: chips, falling, an Indian morning. It is a real-looking object with a natural loop, and it leaves the top and left clear for large type. Option a is closer to the editor's bookmark and its note, but it needs a second look to connect the ribbons to the selloff."
+ "why": "The kite tells the news without explanation: something falls far off, and an Indian hand feels the pull before the day begins. The open sky gives the claim its hero size, and the same kite can climb on slide 3 to show the IPO premium. Option a is warmer and closer to the editor's bookmark, but its ribbons need the dek to explain them."
 }

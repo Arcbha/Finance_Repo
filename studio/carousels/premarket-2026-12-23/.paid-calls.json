@@ -427,5 +427,45 @@
   "at": "2026-12-23T12:21:50+00:00",
   "req": "build-20261223-163320-premarket-2026-12-23",
   "attempt": "51329290556.1"
+ },
+ "slides-dbb2c6073c4387dce15b": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-23T13:05:22+00:00",
+  "req": "build-20261223-182518-premarket-2026-12-23",
+  "attempt": "51338382580.1"
+ },
+ "slides-b805fb05eac62f0357f4": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-23T13:05:31+00:00",
+  "req": "build-20261223-182518-premarket-2026-12-23",
+  "attempt": "51338382580.1"
+ },
+ "slides-e76ac7e9f77d296d9636": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-23T13:30:11+00:00",
+  "req": "build-20261223-184956-premarket-2026-12-23",
+  "attempt": "51343189319.1"
+ },
+ "slides-3d9223b522c0ef540589": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-23T13:30:21+00:00",
+  "req": "build-20261223-184956-premarket-2026-12-23",
+  "attempt": "51343189319.1"
+ },
+ "slides-572a1f28ae583c749243": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-23T13:30:33+00:00",
+  "req": "build-20261223-184956-premarket-2026-12-23",
+  "attempt": "51343189319.1"
  }
 }

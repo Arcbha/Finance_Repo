@@ -1,12 +1,12 @@
 {
  "slug": "premarket-2026-12-23-v9",
  "kind": "premarket",
- "at": "2026-12-23T06:11+05:30",
+ "at": "2026-12-23T18:45+05:30",
  "model_calls": 0,
  "commit": {
-  "sha": "30e270bb",
-  "subject": "build-now: running build-20261223-060446-premarket-2026-12-23-v9",
-  "date": "2026-12-23T06:08:30+05:30"
+  "sha": "b3dbc403",
+  "subject": "build-now: running build-20261223-184100-premarket-2026-12-23-v9",
+  "date": "2026-12-23T18:44:24+05:30"
  },
  "deployed": {
   "PR 4 · execution limits (Sol/Sonnet/Opus)": true,
@@ -22,9 +22,119 @@
   "combined review (Sonnet, cold_read)": true,
   "provider hold (no migration)": true,
   "DeepSeek containment": true,
-  "2_slide_build · slide copy through the structured path": false,
-  "3_fact_pack · batched facts": false,
-  "4_cover_build · cover layout in Python": false
+  "2_slide_build · slide copy through the structured path": true,
+  "3_fact_pack · batched facts": true,
+  "4_cover_build · cover layout in Python": true
+ },
+ "route": {
+  "slug": "premarket-2026-12-23-v9",
+  "path": "code",
+  "stages": [
+   {
+    "stage": "readiness",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "market",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "selection",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "facts",
+    "maker": "DeepSeek, structured call",
+    "max_calls": 2,
+    "code": true
+   },
+   {
+    "stage": "plan",
+    "maker": "Sol, structured call",
+    "max_calls": 2,
+    "code": true
+   },
+   {
+    "stage": "slides",
+    "maker": "DeepSeek, structured call",
+    "max_calls": 3,
+    "code": true
+   },
+   {
+    "stage": "copy",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "creative",
+    "maker": "Opus, structured call",
+    "max_calls": 2,
+    "code": true
+   },
+   {
+    "stage": "layout",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "options",
+    "maker": "Seedream pictures, ordered by Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "pick",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "art",
+    "maker": "Seedream pictures, ordered by Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "render",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "loop",
+    "maker": "Seedance clip, ordered by Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "review",
+    "maker": "Sonnet, structured call",
+    "max_calls": 1,
+    "code": true
+   },
+   {
+    "stage": "certify",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "done",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   }
+  ],
+  "problems": [],
+  "max_model_calls": 10
  },
  "routing": {
   "mode": "planner",
@@ -57,22 +167,13 @@
  "market": {
   "kind": "premarket",
   "session": "2026-12-22",
-  "checked": "2026-12-23T06:11+05:30",
+  "checked": "2026-12-23T18:45+05:30",
   "mode": "observe",
   "model_calls": 0,
-  "closes": {
-   "Nifty 50": {
-    "close": "25465.20",
-    "change": "-0.38%",
-    "date": "2026-12-22"
-   },
-   "Sensex": {
-    "close": "82756.25",
-    "change": "-0.63%",
-    "date": "2026-12-22"
-   }
-  },
-  "ok": true
+  "error": "RuntimeError: Nifty 50: ValueError no 22 Dec close (last rows: 21 Dec=25562.55, 22 Dec=null, 23 Dec=25526.0; market time 23 Dec 15:41 IST); Sensex: ValueError no 22 Dec close",
+  "closes": {},
+  "ok": false,
+  "why": "no completed 22 Dec session yet for Nifty 50, Sensex"
  },
  "limits": {
   "calls": {
@@ -81,7 +182,7 @@
      "sol",
      "claude-sonnet"
     ],
-    "max_calls": 3,
+    "max_calls": 2,
     "max_turns": 1
    },
    "creative": {
@@ -161,18 +262,11 @@
    "emergency_calls": 150
   }
  },
- "legacy_paths": [
-  "Flash agent loop for slide copy through the structured path (2_slide_build off)",
-  "Flash agent loop for batched facts (3_fact_pack off)",
-  "Flash agent loop for cover layout in Python (4_cover_build off)"
- ],
- "classification": "partial optimisation trial",
- "not_active": [
-  "2_slide_build · slide copy through the structured path",
-  "3_fact_pack · batched facts",
-  "4_cover_build · cover layout in Python"
- ],
+ "legacy_paths": [],
+ "classification": "optimised trial",
+ "not_active": [],
  "warnings": [
-  "DeepSeek: no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)"
+  "DeepSeek: no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)",
+  "market data: no completed 22 Dec session yet for Nifty 50, Sensex (mode observe)"
  ]
 }

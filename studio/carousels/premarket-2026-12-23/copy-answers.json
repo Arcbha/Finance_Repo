@@ -1,0 +1,58 @@
+{
+ "slug": "premarket-2026-12-23",
+ "answers": {
+  "2": {
+   "what": "Brent crude climbed above $91 a barrel on Tuesday, extending gains for a fifth session.",
+   "why": "Middle East tensions.",
+   "care": "Costlier oil raises fuel bills for Indian companies and households.",
+   "compared_with": "the previous session's gain, for a fifth session.",
+   "fact": "F12"
+  },
+  "3": {
+   "what": "AMD shares plunged 8% on Tuesday amid a semiconductor selloff.",
+   "why": "A wider semiconductor selloff.",
+   "care": "Investors tracking US tech stocks saw AMD fall sharply.",
+   "compared_with": "the previous day's closing price.",
+   "fact": "F11"
+  },
+  "4": {
+   "what": "Nifty 50 closed at 25,465.20 on Tue 22 Dec 2026, down 97.35 points or 0.38%.",
+   "why": null,
+   "care": "Indian retail investors enter today after a weaker Nifty session.",
+   "compared_with": "Previous close",
+   "fact": "F14"
+  },
+  "5": {
+   "what": "Vedanta Aluminium Metal's board approved a ₹3,400 crore share buyback at ₹425 per share on Tuesday.",
+   "why": null,
+   "care": "Shareholders get an offer price to compare with the market price.",
+   "compared_with": "The market price of the shares.",
+   "fact": "F01"
+  },
+  "6": {
+   "what": "Vedanta Aluminium shares closed 0.39% lower at ₹343.75 on Tuesday.",
+   "why": null,
+   "care": "The market price sits below the buyback offer, so shareholders can see the gap.",
+   "compared_with": "Previous close.",
+   "fact": "F05"
+  },
+  "7": {
+   "what": "Brent is above $91 a barrel, extending gains for a fifth session.",
+   "why": "Middle East tensions.",
+   "care": "Rising crude brings company fuel costs into focus.",
+   "compared_with": "the previous session's price, for a fifth session.",
+   "fact": "F12"
+  }
+ },
+ "left": {
+  "2": [
+   "“GIFT Nifty” is never explained: add “overnight Nifty futures” in the sentence that uses it"
+  ],
+  "3": [
+   "“The chip selloff hit AMD, whose shares lost 8% of their valu” prints 8% a second time on this slide: say what it means instead"
+  ],
+  "6": [
+   "“The stock lost 0.39% of its value on Tuesday, ending the ses” prints 0.39% a second time on this slide: say what it means instead"
+  ]
+ }
+}

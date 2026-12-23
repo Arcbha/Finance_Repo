@@ -2,9 +2,8 @@
  "id": "engine-script-rulebook",
  "kind": "engine",
  "gate": "Script rulebook",
- "why": "'Script rulebook' kept failing after 3+ fix rounds on 4 posts (midday-2026-12-18, postmarket-2026-12-18, evening-2026-12-18, midday-2026-12-19): the agents can't clear it, so the engine or the check likely needs a fix. Last: rulebook: no `## Structure` map above ## Narration (studio/SCRIPT-RULEBOOK.md §9); carousel.json has no `structure` map {component: slide}",
+ "why": "'Script rulebook' kept failing after 3+ fix rounds on 3 posts (postmarket-2026-12-18, evening-2026-12-18, midday-2026-12-19): the agents can't clear it, so the engine or the check likely needs a fix. Last: rulebook: no `## Structure` map above ## Narration (studio/SCRIPT-RULEBOOK.md §9); carousel.json has no `structure` map {component: slide}",
  "posts": [
-  "midday-2026-12-18",
   "postmarket-2026-12-18",
   "evening-2026-12-18",
   "midday-2026-12-19"
@@ -12,5 +11,5 @@
  "status": "pending",
  "created": "2026-12-10T16:16:09Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-23T12:22:54Z"
+ "updated": "2026-12-23T13:22:00Z"
 }

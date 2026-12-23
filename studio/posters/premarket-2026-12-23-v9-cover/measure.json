@@ -1,0 +1,163 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "23 December · Open",
+   "px": 28,
+   "l": 60,
+   "r": 352,
+   "t": 132,
+   "b": 166,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.214,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Nasdaq falls",
+   "px": 120,
+   "l": 60,
+   "r": 1000,
+   "t": 197,
+   "b": 317,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "before India's",
+   "px": 120,
+   "l": 60,
+   "r": 1000,
+   "t": 317,
+   "b": 437,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "trading day",
+   "px": 120,
+   "l": 60,
+   "r": 1000,
+   "t": 437,
+   "b": 557,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "The US index lost 1.40% on Tuesday.",
+   "px": 44,
+   "l": 60,
+   "r": 960,
+   "t": 589,
+   "b": 642,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Investors weigh it with company news.",
+   "px": 44,
+   "l": 60,
+   "r": 960,
+   "t": 642,
+   "b": 695,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-c-853271-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 60,
+   "r": 517.8125,
+   "t": 184,
+   "b": 329,
+   "family": "Inter",
+   "bridge": 5.73
+  },
+  {
+   "l": 517.8125,
+   "r": 754.828125,
+   "t": 184,
+   "b": 329,
+   "family": "Inter",
+   "bridge": 5.73
+  },
+  {
+   "l": 60,
+   "r": 823.609375,
+   "t": 304,
+   "b": 449,
+   "family": "Inter",
+   "bridge": 5.73
+  },
+  {
+   "l": 60,
+   "r": 695.40625,
+   "t": 424,
+   "b": 569,
+   "family": "Inter",
+   "bridge": 5.73
+  }
+ ],
+ "readerIssues": []
+}

@@ -1,12 +1,123 @@
 {
- "slug": "premarket-2026-12-23",
- "kind": "revise",
- "note": "Cover option a",
- "added": "2026-12-23T18:25:18+05:30",
- "status": "pending",
- "by": "chat",
- "item": "2026-12-23-premarket",
- "controller_redo": "slides",
- "controller_keep": "creative",
- "why": "REHEARSAL, not for publishing: the market has closed; run 3 on the code-only path, slide words written again with the clearer writer; the plan, colours and covers are kept (PR 487)."
+  "slug": "premarket-2026-12-23",
+  "kind": "revise",
+  "note": "Cover option a",
+  "added": "2026-12-23T18:25:18+05:30",
+  "status": "failed",
+  "by": "chat",
+  "item": "2026-12-23-premarket",
+  "controller_redo": "slides",
+  "controller_keep": "creative",
+  "why": "REHEARSAL, not for publishing: the market has closed; run 3 on the code-only path, slide words written again with the clearer writer; the plan, colours and covers are kept (PR 487).",
+  "started": "2026-12-23T18:33:48+05:30",
+  "attempts": 1,
+  "provider": "studio",
+  "error": "below” prints 343.75 a second time on this slide: say what it means instead; 2 DeepSeek call(s), 4467 CONTROLLER STOPPED: slides failed · slide 6 could be clearer (not blocking): “Vedanta Aluminium shares closed at ₹343.75 on Tuesday, below” prints 343.75 a second time on this slide: say what it means instead; 2 DeepSeek call(s), 446. Finished stages are saved; Retry goes on from here. DeepSeek balance low: $1.66 left (top up below $5.00 so no build runs out mid-way)",
+  "finished": "2026-12-23T18:35:53+05:30",
+  "cost_note": [
+    "Whole post, every run so far: 6 worker stages · 65 Flash calls in them · $0.04 (yardstick $0.20 a post)",
+    "This run: 3 DeepSeek request(s) · 9,689 tokens · about $0.002",
+    "Whole post, every run so far — premarket-2026-12-23: DeepSeek $0.022 of $0.20 · tier normal"
+  ],
+  "scorecard": {
+    "slug": "premarket-2026-12-23",
+    "run": "build-20261223-182518-premarket-2026-12-23",
+    "steps": 3,
+    "first_pass": 2,
+    "first_steps": 3,
+    "retries": 0,
+    "fallbacks": 0,
+    "flags": [],
+    "providers": {
+      "deepseek": {
+        "calls": 3,
+        "tokens": 9689,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 0
+      }
+    },
+    "call_seconds": 0,
+    "audit": "FAIL",
+    "cold_read": 3,
+    "desk": "FIX",
+    "usd": 0.0,
+    "consumption": {
+      "measured": {
+        "deepseek tokens": 9689
+      },
+      "estimated": {},
+      "unavailable": [
+        "codex session % (1 reading(s))"
+      ]
+    },
+    "requests": "deepseek 3 = 2 + the start-up check"
+  },
+  "post_total": {
+    "runs": 9,
+    "test_runs": 6,
+    "finished": false,
+    "phases": {
+      "first-build": 5,
+      "cover-selection": 4
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "opus": {
+        "calls": 4,
+        "requests": 1,
+        "turns": 14,
+        "tokens": 132827,
+        "session_pct": 5.0
+      },
+      "claude": {
+        "calls": 5,
+        "requests": 3,
+        "turns": 16,
+        "tokens": 181277,
+        "session_pct": 5.0
+      },
+      "sol": {
+        "calls": 7,
+        "turns": 7,
+        "tokens": 2453661
+      },
+      "codex": {
+        "calls": 7,
+        "turns": 7,
+        "tokens": 2453661,
+        "session_pct": 5.0,
+        "not_read": 7
+      },
+      "deepseek": {
+        "requests": 85,
+        "tokens": 1080736,
+        "usd": 0.02
+      },
+      "seedream": {
+        "calls": 9,
+        "tokens": 72000,
+        "usd": 0.188
+      },
+      "seedance": {
+        "calls": 2,
+        "tokens": 176540,
+        "usd": 0.1766
+      },
+      "sonnet": {
+        "calls": 1,
+        "requests": 2,
+        "turns": 2,
+        "tokens": 48450
+      }
+    },
+    "over_target": [
+      "DeepSeek requests",
+      "DeepSeek tokens",
+      "Sol calls",
+      "Opus calls",
+      "Codex session %",
+      "tool calls by DeepSeek agents"
+    ]
+  }
 }
