@@ -1542,6 +1542,13 @@ before the paid review. The repair keeps every field that passes. Only the reade
 replaces the morning's. A leader's photo carries the name.
 **Check.** `test_loop_ghost.py`, `test_repair_round.py` (last three), `test_gift_after_open.py`, `test_compose.py`.
 
+## E-147 · 2026-12-23 · The slide writer was offered a picture kind the check refuses
+**Symptom.** Run 3 of premarket-2026-12-23 stopped at the slide words: metaphor pictures on four body slides, a layout its neighbour has,
+"% of what?" on one line, the same after the second call.
+**Cause.** The writer's own format said `"kind": "literal|metaphor"`; a body slide may not carry a metaphor. Its answer replaced the plan's valid picture.
+**Rule.** A prompt never offers a value its check refuses. Code keeps the planned picture, moves a repeated layout and completes "lost 8%" itself.
+**Check.** `engine/test_slide_merge.py`.
+
 ## E-150 · 2026-12-23 · A rerun took a new GIFT Nifty reading under a slide that still printed the old one
 **Symptom.** Test 19 (premarket-2026-12-22, from review): the desk refused slide 2's printed "25,547.00" and "+0.23%" as having no
 confirmed fact; the repair round could not remove them ("the figure is still there").
