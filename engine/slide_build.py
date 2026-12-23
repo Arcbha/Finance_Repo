@@ -39,6 +39,7 @@ from carousel import slide_word_limit
 
 HEAD_WORDS, DEK_WORDS, DEK_SENT_WORDS, DEK_SENTS = 12, 26, 16, 2
 MAX_ROUNDS = 2
+LAST_ROUNDS = 2        # short extra calls for at most two slides that are still open, each told its exact length (E-153)
 OUTLETS = re.compile(r"\b(Economic Times|ET Markets|ET Now|Mint|Livemint|Moneycontrol|Reuters|Bloomberg|CNBC|Business Standard)\b")
 SYSTEM = """You write the slides of ONE Instagram carousel for Indian retail investors (The Rupee Magazine). Plain words a
 14-year-old follows; talk to one reader; no hype, no advice to buy or sell; never name a news outlet.
@@ -385,6 +386,16 @@ def real_picture(s, had):
                               "no text, numbers or logos")
 
 
+def length_note(slug, n, s):
+    """the exact room of a slide that is still too long after three calls (premarket-2026-12-23 slide 7: 42 words of 38, E-153)"""
+    room = copy_limit(s) - visible_words(dict(s, block=None)) - gift_words(slug, n, s)
+    if visible_words(s) <= copy_limit(s) or room < 6:
+        return []
+    if s.get("block") == "bullets":
+        return [f"exactly 3 bullets, each at most {room // 3} words, every word counted; leave out explanations in brackets"]
+    return [f"the whole body at most {room} words, every word counted; leave out explanations in brackets"]
+
+
 def merge(spec, nums, answer):
     sl = spec["slides"]
     got = 0
@@ -454,14 +465,18 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         if s.get("block") in ("numbered", "bullets") and not s.get("heading"):
             s["blockFixed"] = True                  # the planner's fixed block (post-market 6 and 7) survives the model
     calls, used, keys = 0, {"input": 0, "output": 0}, []
-    unchanged = set()
+    unchanged, start = set(), {n: json.loads(json.dumps(spec["slides"][n - 1])) for n in todo}
     clear, unclear, said = clear_copy.on(slug), {}, {}      # unclear: clear_copy's lines; they steer one fix round, never fail the stage
-    for rnd in range(1 + MAX_ROUNDS):
+    for rnd in range(1 + MAX_ROUNDS + LAST_ROUNDS):
+        if rnd > MAX_ROUNDS and len(fails) > 2:
+            break
         ask_nums = todo if fails is None else sorted((set(fails) | (set(unclear) if rnd == 1 else set())) - unchanged)
         if not ask_nums:
             break
         before = {n: dict(spec["slides"][n - 1]) for n in ask_nums}
         why = fails if not unclear else {n: [*(fails or {}).get(n, []), *unclear.get(n, [])] for n in ask_nums}
+        if rnd > MAX_ROUNDS:
+            why = {n: [*fails[n], *length_note(slug, n, spec["slides"][n - 1])] for n in ask_nums}
         msg = request(spec, ask_nums, pack, allowed, brief, why, slug)
         if ask_fn:
             (answer, u), reused = ask_fn(msg), False
@@ -495,7 +510,11 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         print(f"· slide {n} could be clearer (not blocking): {' · '.join(ps[:3])}")
     if said:
         (folder(slug) / "copy-answers.json").write_text(json.dumps({"slug": slug, "answers": said, "left": unclear}, indent=1, ensure_ascii=False) + "\n")
-    if not (coordinated and fails):
+    if coordinated and fails:           # the finished slides stay; only the open ones are written again (they were all thrown away, E-153)
+        for n in fails:
+            print(f"slide {n} as written: {json.dumps(public(spec['slides'][n - 1]), ensure_ascii=False)[:600]}")
+            spec["slides"][n - 1] = start[n]
+    if not coordinated or len(fails) < len(todo):
         save(slug, spec)
     paid_calls.settle(folder(slug), keys, not fails)
     status = "ok" if not fails else "left"

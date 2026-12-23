@@ -2,57 +2,51 @@
  "slug": "premarket-2026-12-23",
  "answers": {
   "2": {
-   "what": "Brent crude climbed above $91 a barrel on Tuesday, extending gains for a fifth session.",
-   "why": "Middle East tensions.",
-   "care": "Costlier oil raises fuel bills for Indian companies and households.",
-   "compared_with": "the previous session's gain, for a fifth session.",
+   "what": "Brent crude climbed above $91 a barrel on Tue 22 Dec 2026",
+   "why": "Middle East tensions extended gains for the fifth session",
+   "care": "Indian retail investors face another rise in global oil prices, which affects fuel costs",
+   "compared_with": "previous sessions, extending a five-session run",
    "fact": "F12"
   },
   "3": {
-   "what": "AMD shares plunged 8% on Tuesday amid a semiconductor selloff.",
-   "why": "A wider semiconductor selloff.",
-   "care": "Investors tracking US tech stocks saw AMD fall sharply.",
-   "compared_with": "the previous day's closing price.",
+   "what": "AMD shares plunged 8% on Tue 22 Dec 2026 amid the semiconductor selloff.",
+   "why": "The semiconductor selloff.",
+   "care": "Indian investors tracking US tech stocks saw AMD's value fall in the wider chip selloff.",
+   "compared_with": "The previous close.",
    "fact": "F11"
   },
   "4": {
-   "what": "Nifty 50 closed at 25,465.20 on Tue 22 Dec 2026, down 97.35 points or 0.38%.",
+   "what": "Nifty 50 closed at 25,465.20 on Tue 22 Dec 2026",
    "why": null,
-   "care": "Indian retail investors enter today after a weaker Nifty session.",
-   "compared_with": "Previous close",
+   "care": "Indian retail investors enter today after a weaker Nifty session",
+   "compared_with": "previous close, down 97.35 points or 0.38%",
    "fact": "F14"
   },
   "5": {
-   "what": "Vedanta Aluminium Metal's board approved a ₹3,400 crore share buyback at ₹425 per share on Tuesday.",
+   "what": "Vedanta Aluminium Metal's board approved a ₹3,400 crore share buyback at ₹425 per share on Tue 22 Dec 2026",
    "why": null,
-   "care": "Shareholders get an offer price to compare with the market price.",
-   "compared_with": "The market price of the shares.",
+   "care": "Vedanta Aluminium shareholders get a price to compare against the market",
+   "compared_with": null,
    "fact": "F01"
   },
   "6": {
-   "what": "Vedanta Aluminium shares closed 0.39% lower at ₹343.75 on Tuesday.",
+   "what": "Vedanta Aluminium shares closed 0.39% lower at ₹343.75 per share on Tue 22 Dec 2026.",
    "why": null,
-   "care": "The market price sits below the buyback offer, so shareholders can see the gap.",
-   "compared_with": "Previous close.",
+   "care": "Shareholders' stock is worth less at the close than the day before.",
+   "compared_with": "The previous close; the close also sits below the ₹425 buyback price.",
    "fact": "F05"
   },
   "7": {
-   "what": "Brent is above $91 a barrel, extending gains for a fifth session.",
-   "why": "Middle East tensions.",
-   "care": "Rising crude brings company fuel costs into focus.",
-   "compared_with": "the previous session's price, for a fifth session.",
+   "what": "Brent crude climbed above $91 a barrel on Tue 22 Dec 2026",
+   "why": "extending gains for the fifth session on Middle East tensions",
+   "care": "For Indian retail investors, rising crude brings company costs into focus",
+   "compared_with": "the previous session, a fifth straight gain",
    "fact": "F12"
   }
  },
  "left": {
-  "2": [
-   "“GIFT Nifty” is never explained: add “overnight Nifty futures” in the sentence that uses it"
-  ],
-  "3": [
-   "“The chip selloff hit AMD, whose shares lost 8% of their valu” prints 8% a second time on this slide: say what it means instead"
-  ],
-  "6": [
-   "“The stock lost 0.39% of its value on Tuesday, ending the ses” prints 0.39% a second time on this slide: say what it means instead"
+  "7": [
+   "“Oil prices stayed above $91 a barrel.” prints 91 a second time on this slide: say what it means instead"
   ]
  }
 }

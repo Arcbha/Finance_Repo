@@ -1,26 +1,22 @@
 {
   "step": "slides",
-  "status": "failed",
-  "problems": [
-    "· slide 6 could be clearer (not blocking): “The stock lost 0.39% of its value on Tuesday, ending the ses” prints 0.39% a second time on this slide: say what it means instead",
-    "3 DeepSeek call(s), 6937 in / 4455 out → carousel.json",
-    "STILL FAILING (repair.py / a fix stage takes these): slide 7: 42 words on the slide (≤ 38)"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "deepseek",
-      "seconds": 29.3,
-      "rc": 3
+      "seconds": 14.0,
+      "rc": 0
     }
   ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/facts.json": "2eede078b0b041e79f3a5f22777ae8243e9b2a05f1b896fc855e8b13ad8dc325",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/carousel.json": "96e6bc975555f2704ad1b6458c68f3efa7382d2f6f4ebd4618e90fa3f930189a"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/carousel.json": "c67edf4321302e240f23486b5abfa04ad96e109eb202985cac8bc3a43673b8a5"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/carousel.json": "96e6bc975555f2704ad1b6458c68f3efa7382d2f6f4ebd4618e90fa3f930189a"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/carousel.json": "c67edf4321302e240f23486b5abfa04ad96e109eb202985cac8bc3a43673b8a5"
   },
-  "at": "2026-12-23T13:30:40+00:00",
-  "req": "build-20261223-184956-premarket-2026-12-23",
-  "attempt": "51343189319.1"
+  "at": "2026-12-23T14:03:28+00:00",
+  "req": "build-20261223-192103-premarket-2026-12-23",
+  "attempt": "51350000652.1"
 }

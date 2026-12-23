@@ -1585,6 +1585,12 @@ his checked photo; the reason went to stderr, which the controller does not show
 twice, and returns the exact reason when there is none.
 **Check.** `test_leader_record.py::test_an_earlier_posts_photo_is_used_when_wikipedia_gives_none`.
 
+## E-153 · 2026-12-23 · One slide four words too long threw five finished slides away
+**Symptom.** Run 4 of premarket-2026-12-23: five of six slides passed, slide 7 had 42 words of 38 after three calls, and the next run would have written all six again.
+**Cause.** A planned post saved its slide words only when every slide passed. The fix line said "too long", not how much room each bullet has.
+**Rule.** Finished slides are saved; only the open ones are asked again. At most two open slides get up to two more short calls that name the exact room.
+**Check.** `engine/test_slides_last_round.py`.
+
 ## E-155 · 2026-12-23 · The spacing check measured a ruled rows table by its cell boxes
 **Symptom.** Test 20 (premarket-2026-12-23-v9) stopped at render on "Spacing · slide 3: tag→tag gap 12 px < 16" between two
 row names that sit 60 px apart on the slide.
