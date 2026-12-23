@@ -1447,6 +1447,16 @@ request ended "The assigned poster-artist stage did not complete."
 **Rule.** A step records the plain model name of `studio/model-routing.json`.
 **Check.** `test_fresh_post.py::test_the_cover_step_records_a_model_the_final_check_accepts`.
 
+## E-137 · 2026-12-23 · Every controller post stopped at the fresh reader, with nothing else wrong
+**Symptom.** None of the 12 saved fresh reads passed (scores 2–3). Test 18 and others stopped at review after the repair round
+although the figures, desk, freshness and the clip passed.
+**Rule (Archit, decision card 2026-12-23: "Yes, finish as needs-repair").** After the review's one repair round, a post whose only
+open findings are the fresh reader's confusions, score or unsaid sentence finishes as needs-repair, with them listed on the job and
+in RM Inbox. Figures (preflight), the audit, the desk's own fixes and voice, freshness, the cover loop review, the slide review, a
+stale audit and a figure told twice still block. `engine/reader_accept.py`, read by produce.py (review), produce_end.py (certify)
+and jobs.py done; the marker is bound to the exports.
+**Check.** `engine/test_reader_accept.py`.
+
 ## E-139 · 2026-12-23 · No saved post could be followed by a fresh reader; the lead story's fact was thrown away
 **Symptom.** The fresh reader passed none of 12 saved posts: terms nobody explained, moves with no cause, figures with nothing to size
 them, repeated lines. "Nvidia fell 5.3%", the night's lead, was marked DROPPED on all three pre-market posts of 22 and 23 December.
