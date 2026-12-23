@@ -1,5 +1,5 @@
 {
- "about": "Exchange links to each company's results filing, by quarter and NSE symbol (engine/flow_filing.py reads the figures from them; a wrong link only fails the check). bseindia.com links were read and hold (2026-12-23); nseindia.com ones were found by search and are not yet read. New quarter: add its links and run `python3 engine/flow_filing.py probe`.",
+ "about": "Exchange links to each company's results filing, by quarter and NSE symbol (engine/flow_filing.py reads the figures from them; a wrong link only fails the check). bseindia.com links were read and hold (2026-12-23); nseindia.com ones were found by search and are not yet read. Read and left out, because Screener's costs hold a one-off the filing shows apart: Trent, Nestlé India, Britannia. New quarter: add its links and run `python3 engine/flow_filing.py probe`.",
  "quarters": {
   "Sep 2026": {
    "ADANIENT": [
@@ -17,9 +17,6 @@
    ],
    "BAJAJ-AUTO": [
     "https://nsearchives.nseindia.com/corporate/lkwalimbe_bajajauto_co_in_16112026135735_ResultsQ2FY27.pdf"
-   ],
-   "BRITANNIA": [
-    "https://www.bseindia.com/xml-data/corpfiling/AttachHis/201b848a-fd60-438e-abef-abb287cee1cc.pdf"
    ],
    "DMART": [
     "https://www.bseindia.com/xml-data/corpfiling/AttachHis/5265885f-b4a6-4f12-8503-26911647c4f0.pdf"
@@ -46,9 +43,6 @@
    "M&M": [
     "https://www.bseindia.com/xml-data/corpfiling/AttachLive/97801bef-e789-40b7-a87d-9f43892ad67d.pdf"
    ],
-   "NESTLEIND": [
-    "https://www.bseindia.com/xml-data/corpfiling/AttachHis/cfe22dbd-7fe2-4890-9963-2ecaa192cb4f.pdf"
-   ],
    "OLAELEC": [
     "https://nsearchives.nseindia.com/corporate/OLAELECTRIC_12112026160156_OutcomeofBMFS12112026.pdf"
    ],
@@ -58,10 +52,6 @@
    "TCS": [
     "https://www.bseindia.com/xml-data/corpfiling/AttachLive/2b021530-bbc2-4590-8375-cefc205a7132.pdf",
     "https://www.bseindia.com/xml-data/corpfiling/AttachLive/a56421f2-14fb-4122-b747-ed7ac3072d7d.pdf"
-   ],
-   "TRENT": [
-    "https://www.bseindia.com/xml-data/corpfiling/AttachLive/386aab9b-d99c-44af-ba52-1bd95d49a60c.pdf",
-    "https://www.bseindia.com/xml-data/corpfiling/AttachLive/b962e91a-b409-4f5f-a22f-3275c992153a.pdf"
    ],
    "TVSMOTOR": [
     "https://nsearchives.nseindia.com/content/debt/WDM/TVSMOTOR_28102026150741_TVSMQ2FY27ResultsoutcomeSD.pdf"

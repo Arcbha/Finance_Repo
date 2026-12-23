@@ -31,5 +31,6 @@ Dash particles only; the chart never moves. Each dash travels a whole number of 
 For a slug the switch names (or for every reel once its phase is on), code makes the reel and the planner never starts: **facts** (flow_facts.py picks the company and reads Screener; flow_filing.py confirms every figure in the company's own exchange filing, one column, one unit) → **words** (one DeepSeek call for headline and caption; a line that fails its check is the code's own) → **chart** (look A or B, refitted by measurement) → **desk** (one Sonnet look at the frame; at most one headline fix) → **render** (the gates of §4). Two calls, three or four with a fix. Each step keeps its file, so a retry goes on from the first one missing.
 - No company confirmed → the planner runs the reel as before. Look C and an editor's note about anything but a listed company stay with the planner.
 - **Filing links:** `studio/flowviz/filings.json`, by quarter and symbol. A wrong link only fails the check. When a new quarter is out (late January, May, July, October) add its links, then `python3 engine/flow_filing.py probe`; companies without a link come last.
-- A cost total that differs from Screener's is used only when the filing prints the one-off that explains the difference.
-- Test: a `-vN` slug never enters topics.json and never falls back to the planner.
+- The cost total and so the operating profit must agree too: where Screener counts a one-off among the costs and the filing does not (Trent, Nestlé, Britannia in the September 2026 quarter), the company is skipped.
+- A live reel that stops at any step goes to the planner.
+- Test: a `-vN` slug never enters topics.json and stops instead of going to the planner.

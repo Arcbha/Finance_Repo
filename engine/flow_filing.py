@@ -49,7 +49,6 @@ ROWS = {
     "depreciation": r"depreciation",
     "exchange": r"derivative|exchange\s+(?:difference|\(?gain|\(?loss)",
     "total_expenses": r"total\s+(?:expenses?|expenditure)",
-    "oneoff": r"exceptional\s+items?|share\s+(?:of|in)\s+(?:net\s+)?\(?(?:profit|loss)",
     "pbt": r"before\s+(?:tax|exceptional)",
     "tax": r"total\s+tax\s+expenses?|tax\s+expenses?",
     "net_profit": r"(?:pro\w+|loss)[\W\w]{0,3}(?:loss\W+)?\s*(?:for\s+the\s+\w|after\s+tax)",
@@ -167,13 +166,8 @@ def column(rows, scale, idx, q):
         return None, "finance"
     spent = q["expenses"] + interest + dep
     out["total_expenses"] = pick("total_expenses", spent, 2.0)
-    if out["total_expenses"] is None:              # Screener counts a one-off among the costs: the filing must print that very amount
-        for v in printed("total_expenses"):
-            if any(near(abs(v - spent), abs(x), 1.5) for x in printed("oneoff")):
-                out["total_expenses"] = round(v, 2)
-                break
-        else:
-            return None, "total_expenses"
+    if out["total_expenses"] is None:              # e.g. Screener counts a one-off among the costs: the operating profits differ
+        return None, "total_expenses"
     out["other_income"] = pick("other_income", q["other_income"]) if q.get("other_income") is not None else None
     if lines.get("Material Cost"):                 # goods = materials + purchases − stock change
         out["materials"] = added(lines["Material Cost"], "materials", "purchases", "inventory")
