@@ -1598,6 +1598,12 @@ lost its GIFT row, while the rules that keep the saved reading left without writ
 **Rule.** An empty cell prints nothing. A reading that stays is also in notes.md.
 **Check.** `engine/test_slide_merge.py`, `engine/test_gift_after_open.py`.
 
+## E-155 · 2026-12-23 · A date label at 4.6:1 passed here and failed on GitHub
+**Symptom.** Run 5 of premarket-2026-12-23 stopped at the cover options: "local contrast below 4.5:1" on the date label. The same page passed on the next look elsewhere.
+**Cause.** The label's ink was kept at 4.6:1. The pixel gate reads small neighbourhoods, and a hair over the line falls either way between two machines.
+**Rule.** Small type within 0.25 of its limit takes the approved darker ink.
+**Check.** `engine/test_cover_build.py`.
+
 ## E-155 · 2026-12-23 · The spacing check measured a ruled rows table by its cell boxes
 **Symptom.** Test 20 (premarket-2026-12-23-v9) stopped at render on "Spacing · slide 3: tag→tag gap 12 px < 16" between two
 row names that sit 60 px apart on the slide.
