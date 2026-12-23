@@ -54,9 +54,7 @@ def test_the_reader_is_told_the_house_design_on_test_posts_only():
 @pytest.mark.parametrize("slug", ["premarket-2026-12-22", "premarket-2026-12-23"])
 def test_what_the_audit_reads_in_the_words_is_read_here(slug):
     """a saved post the audit passed: the early check adds only what the paid reader found: the retold figure and the chip line on the oil slide (R01, R02)"""
-    f = ROOT / f"studio/carousels/{slug}/carousel.json"
-    if not f.is_file():
-        pytest.skip("post not here")
+    f = ROOT / f"engine/fixtures/words-{slug}.json"        # as saved on 2026-12-24: test runs go on rewriting the posts themselves
     sl = json.loads(f.read_text())["slides"]
     more = [x for n, p in ck.words(sl).items() for x in p if "is already on slide" not in x and "Chip shares across Asia" not in x]
     assert more == []
