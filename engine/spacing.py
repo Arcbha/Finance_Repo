@@ -50,8 +50,11 @@ JS = r"""
       const r = el.getBoundingClientRect(), base = root.getBoundingClientRect();
       // where the glyphs really are (a nowrap line can run past its own box and the frame — evening-2026-11-28 slide 7)
       const rg = document.createRange(); rg.selectNodeContents(el); const t = rg.getBoundingClientRect();
+      // a cell of a ruled table (.g-rows): its padding IS the row's spacing, so the gap is read between the lines of text, not
+      // between cell boxes baseline-aligned to a taller value (test 20, v9 slide 3: two-line row names measured 12 px apart, 60 seen)
+      const cell = !!el.closest('.g-rows') && t.height > 0, y0 = cell ? t.top : r.top, y1 = cell ? t.bottom : r.bottom;
       if (r.width > 2 && r.height > 2) out.push({ text: el.textContent.trim().replace(/\s+/g, ' ').slice(0, 60), fs: parseFloat(cs.fontSize),
-        x0: r.left - base.left, x1: r.right - base.left, y0: r.top - base.top, y1: r.bottom - base.top,
+        x0: r.left - base.left, x1: r.right - base.left, y0: y0 - base.top, y1: y1 - base.top,
         tx0: (t.width ? t.left : r.left) - base.left, tx1: (t.width ? t.right : r.right) - base.left,
         clipped: el.scrollWidth > el.clientWidth + 2 && ['hidden', 'clip'].includes(cs.overflowX), bleed: !!el.closest('[data-bleed]'), svg: !!el.closest('svg') });
       return;
