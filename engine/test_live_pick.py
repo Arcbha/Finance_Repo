@@ -167,7 +167,7 @@ def test_words_first_is_one_named_post_off_the_controller(monkeypatch):
 def test_slide_two_leaves_room_for_the_gift_sentence(monkeypatch):
     r = {"value": "25538.50", "previousClose": "25488.00", "pct": "+0.20%"}
     monkeypatch.setattr(gift_nifty, "reading", lambda slug: r)
-    n = slide_build.words(gift_nifty.slide_line(r))
+    n = slide_build.words(gift_nifty.whose_close(gift_nifty.slide_line(r)))
     assert slide_build.gift_words(SLUG, 2, {"block": "para"}) == n > 5
     assert slide_build.gift_words(SLUG, 2, {"block": "rows"}) == slide_build.gift_words(SLUG, 3, {"block": "para"}) == 0
     spec = {"slides": [{}, {"block": "para", "copy": ["One line."]}, {}]}

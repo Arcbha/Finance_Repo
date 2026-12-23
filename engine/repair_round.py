@@ -40,6 +40,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 import event_words  # noqa: E402
+import gift_nifty  # noqa: E402
 import paid_calls  # noqa: E402
 import repair  # noqa: E402
 
@@ -546,6 +547,12 @@ def code_fixes(spec, found):
         if f["owner"] != "copy" or f["slide"] == 1:
             continue
         s = spec["slides"][f["slide"] - 1]
+        if on_code_line(s, f):
+            line, new = code_line(s), gift_nifty.whose_close(code_line(s))
+            copy = [new if x == line else x for x in s["copy"]]
+            if new != line and len(" ".join(copy)) <= gift_nifty.FULL:
+                s["copy"] = copy
+                out[f["slide"]] = "the GIFT Nifty sentence says whose previous close it prints"
         if "numbers outside fact" in f["what"]:
             got = with_sign(s)
             if got:
@@ -556,11 +563,19 @@ def code_fixes(spec, found):
     return out
 
 
+def on_code_line(s, f):
+    """a reader's finding on the sentence code writes. No model may reword it: asked to, one wrote "Nifty futures open higher" beside
+    a reading of -0.04% (run 12 of premarket-2026-12-23, E-175)"""
+    return bool(code_line(s)) and f["what"].startswith("reader: “GIFT Nifty")
+
+
 def still_wrong(spec, n, f):
     """a copy finding code_fixes may have settled: judged again without a render"""
     import edition
     import slide_build
     s = spec["slides"][n - 1]
+    if on_code_line(s, f):
+        return False
     if "numbers outside fact" in f["what"]:
         return any("numbers outside fact" in x for x in edition.copy_errors(n, {**s, "fact": s.get("fact") or ""}))
     if f["what"].startswith("Words per slide"):
@@ -590,13 +605,32 @@ def writing(spec, n):
     import voice
     out = {re.sub(r"\d[\d,.]*|‘[^’]*’", "#", x): x for x in editorial.writing_issues(spec) if x.startswith(f"slide {n}: ")}
     lines = [x for v in printed(spec["slides"][n - 1]).values() for x in (v if isinstance(v, list) else [v]) if isinstance(x, str)]
+    if spec["slides"][n - 1].get("block") == "para" and len(" ".join(spec["slides"][n - 1].get("copy") or [])) > gift_nifty.FULL:
+        out["paragraph"] = f"the paragraph is over {gift_nifty.FULL} characters, more than its three lines hold"
     return {**out, **{f"voice {p}": f"“{p}” stands in a newspaper page we keep: say it in other words" for _, p in voice.copied(" \n ".join(lines))}}
 
 
 def opened(s, found):
     """locked fields this round may change: named or quoted by a finding, or holding a figure it asks to remove"""
     drop = {x for f in found for x in f["drop"]}
-    return repair.unlocked(s, [f["what"] for f in found]) | {k for k in s.get("lockedCopy") or {} if drop & repair.numbers(s.get(k) or "")}
+    out = repair.unlocked(s, [f["what"] for f in found]) | {k for k in s.get("lockedCopy") or {} if drop & repair.numbers(s.get(k) or "")}
+    return out | ({"dek"} & set(s.get("lockedCopy") or {}) if asked_lines(s, found)[1] > 0 else set())
+
+
+def asked_lines(s, found):
+    """the lines the desk wrote for a list → (the words the list then has at least, how many words that puts the slide over its limit).
+    Over it, the dek has to give way: run 12 of premarket-2026-12-23 was asked for two longer bullets beside a locked dek, 41 words
+    where 38 fit, and no answer could pass (E-175)"""
+    import slide_build
+    body = BODY.get(s.get("block"))
+    now = [x for x in s.get(body) or [] if isinstance(x, str)] if body in ("bullets", "items") else []
+    lines = [m["line"] for f in found if f["what"].startswith("desk: ") for m in NEW_LINE.finditer(f["what"])
+             for named in [FIELD.findall(f["what"][:m.start()])] if named and named[-1][2]]
+    if not now or not lines or len(lines) > len(now):
+        return 0, 0
+    lines += sorted(now, key=slide_build.words)[:len(now) - len(lines)]
+    return slide_build.words(lines), slide_build.visible_words({**s, body: lines}) - slide_build.slide_word_limit(s)
+
 
 
 def fact_rows(s, pack):
@@ -636,7 +670,7 @@ def named_facts(s, found, pack):
     return out
 
 
-def word_limits(room, may, body, entries):
+def word_limits(room, may, body, entries, asked=0):
     """the most words each field may have, so that together they fit. Told one total for the slide, DeepSeek went over it in 8 of 9
     answers for slide 7 of premarket-2026-12-23; the first draft's calls get a number a field too (slide_build.length_note, E-168)"""
     out, parts = {}, max(1, entries) if body in may else 0
@@ -644,10 +678,10 @@ def word_limits(room, may, body, entries):
         out["heading"] = min(12, room) if not parts and "dek" not in may else 8
         room -= out["heading"]
     if "dek" in may:
-        out["dek"] = max(8, min(20, room - 6 * parts))
+        out["dek"] = max(6, min(20, room - asked)) if asked else max(8, min(20, room - 6 * parts))
         room -= out["dek"]
     if parts:
-        out[body] = f"{parts} entries, each at most {max(4, room // parts)} words" if parts > 1 else max(8, room)
+        out[body] = f"{parts} entries, together at most {room} words" if asked and parts > 1 else f"{parts} entries, each at most {max(4, room // parts)} words" if parts > 1 else max(8, room)
     return out
 
 
@@ -681,7 +715,8 @@ def request(spec, per_slide, pack, cover=None, again=None):
             - (slide_build.words(kept) if kept else 0)
         if s.get("block") != "rows":            # a table's names are one or two words as it is
             rows[-1]["word_limits"] = word_limits(rows[-1]["words_for_may_change"], rows[-1]["may_change"], body,
-                                                  len([x for x in s.get(body) or [] if x != kept]))
+                                                  len([x for x in s.get(body) or [] if x != kept]),
+                                                  asked_lines(s, found)[0] if asked_lines(s, found)[1] > 0 else 0)
         gone = sorted({x for f in found for x in f["drop"]})
         if gone:
             rows[-1]["must_not_print"] = gone
@@ -689,6 +724,8 @@ def request(spec, per_slide, pack, cover=None, again=None):
             rows[-1]["stays_as_it_is"] = kept
         if again:
             rows[-1].update(your_answer=again[n][0], refused=again[n][1])
+            if isinstance(again[n][0], dict):       # it counted 38 where 41 stood (E-175)
+                rows[-1]["your_answer_words"] = {k: slide_build.words(v) for k, v in again[n][0].items() if isinstance(v, (str, list))}
     facts = [x for n in per_slide for x in event_words.facts_of(spec["slides"][n - 1], pack)]
     return (event_words.rules(spec.get("slug"), facts) if event_words.on(spec.get("slug")) else "") + "Slides to fix:\n" + json.dumps(rows, ensure_ascii=False, indent=1) + "\n\nReturn the JSON object now."
 
@@ -1038,7 +1075,9 @@ def after_failure(slug, stage, d=None):
     for f in found:
         if f["owner"] == "picture":
             pictures.setdefault(f["slide"], []).append(f)
-        if f["owner"] == "copy" and (f["slide"] not in notes or still_wrong(spec, f["slide"], f)):
+        if f["owner"] == "copy" and f["slide"] not in notes and on_code_line(spec["slides"][f["slide"] - 1], f):
+            left.append(f)
+        elif f["owner"] == "copy" and (f["slide"] not in notes or still_wrong(spec, f["slide"], f)):
             per_slide.setdefault(f["slide"], []).append(f)
     if per_slide and current(d).get("asked"):
         left += [f for fs in per_slide.values() for f in fs]

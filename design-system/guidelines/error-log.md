@@ -1791,3 +1791,12 @@ changed (`give_back_review`), else it stays pending and blocks. The audit's firs
 both listed. A refused rewrite is kept, so the same request is never paid twice. A needs-repair post is not a finished one (`post_cost.outcome`).
 An unchanged cover video keeps its file (`build/clips.json`).
 **Check.** `engine/test_audit_signoffs.py` (cases R04, R10 to R16).
+
+## E-175 · 2026-12-24 · Asked for more words than the slide holds, and a model rewriting around code's sentence
+**Symptom.** Run 12 of premarket-2026-12-23 kept two of four repaired slides. Slide 7: 41 words where 38 fit, three times. Slide 2: a paragraph of
+four lines, with "Nifty futures open higher" beside a reading of -0.04%.
+**Cause.** The desk's own two bullets could not fit beside the locked dek. The reader's question was about the GIFT Nifty sentence only code may
+write, and it went to the model, which filled the space around it. The three-line limit was read only after the render.
+**Rule.** When the desk's lines do not fit, the dek opens and the request says how many words are left for it. A question about code's sentence is
+settled by code (it now says the previous close is the futures') or left on the list, never sent to a model. Three lines are checked before the render.
+**Check.** `engine/test_repair_round.py` (last three).
