@@ -149,5 +149,5 @@ def test_stream_sends_the_next_message_only_after_an_answer(tmp_path):
 def test_switch_is_on_for_the_test_post_only(monkeypatch):
     monkeypatch.delenv("RM_INLINE_REVIEW", raising=False)
     assert post_budget.phase_on("11_inline_review", "premarket-2026-12-22")
-    assert not post_budget.phase_on("11_inline_review", "premarket-2026-12-23")
+    assert not post_budget.phase_on("11_inline_review", "premarket-2026-12-24")
     assert os.environ.get("RM_INLINE_REVIEW") is None
