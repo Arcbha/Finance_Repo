@@ -2,57 +2,55 @@
  "slug": "midday-2026-12-21-v2",
  "answers": {
   "2": {
-   "what": "$103 billion of pre-listing shareholder lock-ins across 142 recently listed companies are scheduled to expire between 21 December 2026 and 31 March 2027.",
-   "why": "Lock-in periods on pre-listing shares are scheduled to lapse.",
-   "care": "Early shareholders in those 142 companies can choose to sell their shares once the restriction lapses.",
+   "what": "Pre-listing shareholder lock-ins worth $103 billion across 142 companies are scheduled to expire between 21 December 2026 and 31 March 2027.",
+   "why": "Lock-in periods on pre-listing shares of 142 recently listed companies are set to expire.",
+   "care": "The calendar measures the shares eligible for sale, so supply can rise.",
    "compared_with": null,
    "fact": "F01"
   },
   "3": {
    "what": "The six-month lock-in for 222.04 crore NSE shares, about 90% of its outstanding equity, expires on 24 March 2027.",
-   "why": "Six-month lock-in on pre-listing NSE equity lapses on 24 March 2027.",
-   "care": "Exchange shareholders can sell around 90% of the equity once the date arrives.",
-   "compared_with": "Approximately Rs 5.84 lakh crore valued at Rs 2,629 on 17 December.",
+   "why": null,
+   "care": "A very large slice of exchange equity becomes eligible for sale.",
+   "compared_with": "Around 90% of NSE's outstanding equity.",
    "fact": "F02"
   },
   "4": {
-   "what": "The three-month lock-in for around 1.89 crore NSE shares expires on 21 December 2026.",
-   "why": null,
-   "care": "Exchange shareholders can sell those shares today, a much smaller batch than March.",
-   "compared_with": "Less than 1% of outstanding equity.",
-   "fact": "F04"
+   "what": "At NSE's 17 December 2026 share price of ₹2,629, the 222.04 crore shares unlocking on 24 March 2027 are valued at approximately ₹5.84 lakh crore.",
+   "why": "The Rs 5.84 lakh crore value is based on NSE's 17 December share price.",
+   "care": "For buyers, the value of the unlocking shares moves with the market price, so excess supply can push prices down when they reach the market.",
+   "compared_with": "Valued at the 17 December 2026 price, not at sale.",
+   "fact": "F03"
   },
   "5": {
-   "what": "SBI Funds Management shares traded 7% below their Rs 574 IPO price on 17 December, unlike NSE.",
-   "why": "SBI Funds Management shares traded below the Rs 574 IPO price.",
-   "care": "IPO buyers in this fund company are down 7% of the issue price on paper.",
-   "compared_with": "The Rs 574 IPO price, based on the 17 December price of Rs 532.",
-   "fact": "F06"
+   "what": "Lock-ins on pre-listing shares of 142 recently listed companies, worth $103 billion, are scheduled to expire between 21 December 2026 and 31 March 2027.",
+   "why": "Lock-in periods on pre-listing shares of 142 recently listed companies are set to expire.",
+   "care": "Promoters and early investors choose whether to retain or sell; existing share sales send proceeds to shareholders, bypassing company funding.",
+   "compared_with": null,
+   "fact": "F01"
   },
   "6": {
-   "what": "Aditya Infotech has gained 552% over its IPO price and its lock-in on 2.36 crore shares expires on 4 February 2027.",
-   "why": "Lock-in on pre-listing shares expires after a large listing gain.",
-   "care": "Early shareholders can sell shares worth far more than the IPO price.",
-   "compared_with": "Its IPO price.",
-   "fact": "F08"
+   "what": "Aditya Infotech has gained 552% over its IPO price; 2.36 crore shares, 20% of equity, unlock on 4 February 2027.",
+   "why": null,
+   "care": "Early shareholders with large gains may sell, which can affect retail investors who buy now.",
+   "compared_with": "Gain over its IPO price.",
+   "fact": "F14"
   },
   "7": {
-   "what": "The six-month lock-in for 222.04 crore NSE shares expires on 24 March 2027.",
-   "why": "Six-month lock-in on pre-listing NSE equity lapses on 24 March 2027.",
-   "care": "Exchange shareholders get selling rights on the larger batch before deciding to act.",
-   "compared_with": "The smaller total of equity in outstanding shares.",
-   "fact": "F02"
+   "what": "The six-month lock-in for 142.78 crore SBI Funds Management shares, 70% of its outstanding equity, expires on 18 January 2027.",
+   "why": "SBI Funds Management's six-month post-listing lock-in ends on 18 January 2027.",
+   "care": "Shares equal to 70% of the company's equity become eligible for sale.",
+   "compared_with": "70% of its outstanding equity.",
+   "fact": "F06"
   }
  },
  "left": {
-  "2": [
-   "“Selling restrictions expire between 21 December 2026 and 31 ” says slide 1 again (“India's IPO selling restrictions start expiring to”): say something new"
-  ],
-  "5": [
-   "“That 7% of the issue price remains a paper loss until those ” prints 7% a second time on this slide: say what it means instead"
+  "4": [
+   "the slide does not say why: fact F03 gives the cause (“The Rs 5.84 lakh crore value is based on NSE's 17 December share price.”)"
   ],
   "7": [
-   "the slide does not say why: fact F02 gives the cause (“Six-month lock-in on pre-listing NSE equity lapses on 24 March 2027”)"
+   "“For buyers, shares equal to 70% of the company's equity beco” says slide 1 again (“If you own IPO stocks, more shares could soon beco”): say something new",
+   "the slide does not say why: fact F06 gives the cause (“SBI Funds Management's six-month post-listing lock-in ends on 18 January 2027.”)"
   ]
  }
 }

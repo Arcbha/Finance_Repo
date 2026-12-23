@@ -5,241 +5,243 @@
       "type": "cover",
       "component": "HOOK",
       "cite": "F01",
-      "who": "Early shareholders",
-      "dek": "How much stock becomes eligible for sale? Early shareholders are getting back the freedom to sell.",
+      "who": "early investors",
+      "dek": "If you own IPO stocks, more shares could soon become eligible for sale.",
       "block": "para",
-      "copy": [
-        "A busy calendar of share unlocks begins today."
-      ],
       "picture": {
-        "subject": "Indian stock market trading screens displaying recently listed shares",
+        "subject": "Indian shares trading on a stock exchange terminal",
         "kind": "market",
-        "why": "Places the upcoming share unlocks in the market where selling could occur."
+        "why": "Connects the upcoming expiries to the shares readers already track."
       },
-      "title": "India's IPO selling restrictions start expiring today",
-      "sub": "How much stock becomes eligible for sale? Early shareholders are getting back the freedom to sell.",
-      "fact": "F01 | $103 billion of pre-listing shareholder lock-ins across 142 recently listed companies are scheduled to expire between 21 December 2026 and 31 March 2027, according to Nuvama Alternative & Quantitative Research (headed by Abhilash Pagaria). | Indian retail investors tracking supply overhang in newly listed stocks | S01 | — | OK · values 01 103 142 2026 2027 21 31",
+      "title": "142 companies face selling restrictions ending for early investors",
+      "sub": "If you own IPO stocks, more shares could soon become eligible for sale.",
+      "fact": "F01 | Pre-listing shareholder lock-ins worth $103 billion across 142 companies are scheduled to expire between 21 December 2026 and 31 March 2027, per Nuvama Alternative & Quantitative Research. | Indian retail investors tracking IPO supply overhang | S01 | — | OK · values 01 103 142 2026 2027 21 31",
       "layout": "full-bleed-caption",
-      "medium": "chart"
+      "medium": "chart",
+      "copy": [
+        "How much stock could early investors unlock?"
+      ]
     },
     {
       "type": "clip",
       "component": "LOCK-IN",
       "cite": "F01",
-      "who": "Early shareholders",
-      "dek": "Selling restrictions expire between 21 December 2026 and 31 March 2027. Early shareholders can keep holding their shares.",
+      "who": "early shareholders",
+      "dek": "Selling restrictions start expiring on 21 December 2026. The calendar measures shares eligible for sale.",
       "block": "para",
-      "copy": [
-        "A lock-in (a set period after an IPO when early shareholders cannot sell) is scheduled to lapse across those companies."
-      ],
       "picture": {
-        "subject": "A listed company's share chart on a trading screen in an Indian brokerage office",
-        "kind": "market",
-        "why": "Lock-ins are about listed shares becoming free to sell, so the screen shows the market where holders can act.",
-        "medium": "clean editorial graphic illustration."
+        "subject": "A stack of share certificates and a calendar on an office desk",
+        "kind": "document",
+        "why": "Share certificates and a calendar date show exactly what is due to lift.",
+        "medium": "photographic still on a plain desk"
       },
-      "heading": "$103 billion unlocks across 142 companies",
-      "fact": "F01 | $103 billion of pre-listing shareholder lock-ins across 142 recently listed companies are scheduled to expire between 21 December 2026 and 31 March 2027, according to Nuvama Alternative & Quantitative Research (headed by Abhilash Pagaria). | Indian retail investors tracking supply overhang in newly listed stocks | S01 | — | OK · values 01 103 142 2026 2027 21 31",
+      "heading": "Early shareholders could unlock $103 billion in stock",
+      "fact": "F01 | Pre-listing shareholder lock-ins worth $103 billion across 142 companies are scheduled to expire between 21 December 2026 and 31 March 2027, per Nuvama Alternative & Quantitative Research. | Indian retail investors tracking IPO supply overhang | S01 | — | OK · values 01 103 142 2026 2027 21 31",
       "slot": "data",
       "kind": "number",
-      "openLine": "The biggest unlock belongs to an exchange.",
-      "pays": "Quantifies the shares becoming eligible for sale.",
-      "artFact": "Indian equity market trading terminal: Grounds the aggregate unlock value in India's equity market.",
-      "layout": "centered-poster",
+      "openLine": "One stock exchange accounts for a huge part of the calendar.",
+      "pays": "Reveals the value and breadth of shares becoming eligible for sale.",
+      "artFact": "A calendar of Indian IPO lock-in expiry dates: Makes the time period behind the combined valuation tangible.",
+      "layout": "stack-top-left",
       "medium": "chart",
       "lockedCopy": {
-        "heading": "$103 billion unlocks across 142 companies",
-        "dek": "Selling restrictions expire between 21 December 2026 and 31 March 2027. Early shareholders can keep holding their shares."
+        "heading": "Early shareholders could unlock $103 billion in stock",
+        "dek": "Selling restrictions start expiring on 21 December 2026. The calendar measures shares eligible for sale."
       },
       "blockFixed": true,
-      "kicker": "Unlock dates",
-      "art": "Close-up of a trading terminal screen with a share price line chart, a trader's hand resting on the desk beside it, soft morning window light, dark desk surface, screen glow as accent. No text, no numbers, no logos.",
-      "motif": "A calendar page turning",
-      "builtBy": "slide_build"
+      "motif": "share certificates and a calendar page",
+      "builtBy": "slide_build",
+      "copy": [
+        "Six-month lock-ins, which bar pre-listing shareholders from selling their shares, expire across 142 recently listed companies."
+      ],
+      "kicker": "The big unlock",
+      "art": "Share certificates in a tidy stack beside a desk calendar, morning light, plain pale desk surface, calm office, photographic, no letters, no numbers, no logos"
     },
     {
       "type": "clip",
       "component": "BODY 1",
       "cite": "F02",
       "who": "exchange shareholders",
-      "dek": "For exchange shareholders, about 90% of equity becomes sellable. Worked example (₹) uses the 17 December price of Rs 2,629.",
+      "dek": "For exchange shareholders, restrictions on selling covered shares expire on 24 March 2027.",
       "block": "para",
-      "copy": [
-        "The six-month lock-in on pre-listing equity lapses on 24 March 2027. The exchange is the biggest piece of the unlock."
-      ],
       "picture": {
-        "subject": "The National Stock Exchange of India building in Mumbai",
+        "subject": "The National Stock Exchange of India building and exchange floor",
         "kind": "place",
-        "why": "The story is about NSE's own shares unlocking, so the exchange's building is the real subject.",
-        "medium": "clean editorial graphic illustration."
+        "why": "The exchange itself is the company whose shares unlock; the building places the reader at the exchange.",
+        "medium": "photographic still of the exchange building"
       },
-      "heading": "National Stock Exchange of India unlocks 222.04 crore shares",
-      "fact": "F02 | The six-month lock-in for 222.04 crore NSE shares, about 90% of its outstanding equity, expires on 24 March 2027; at NSE's 17 December price of Rs 2,629, those shares are worth about Rs 5.84 lakh crore, making the exchange the biggest component of the upcoming unlock. | Retail investors in NSE shares and traders watching supply overhang | S01 | — | OK · values 01 02 17 2,629 2027 222.04 24 5.84 90%",
+      "heading": "National Stock Exchange of India unlock covers about 90% of equity",
+      "fact": "F02 | The six-month lock-in for 222.04 crore NSE shares, about 90% of its outstanding equity, expires on 24 March 2027. | NSE shareholders and IPO investors | S01 | — | OK · values 01 02 2027 222.04 24 90%",
       "slot": "signature-follow",
-      "follow": "Follow The Rupee Magazine for upcoming IPO unlock dates",
-      "line": "Follow The Rupee Magazine",
-      "kind": "data-art",
-      "openLine": "An earlier unlock is much smaller.",
-      "pays": "Identifies the biggest unlock and explains its rupee valuation.",
-      "artFact": "National Stock Exchange of India headquarters in Mumbai: Identifies the exchange behind the largest scheduled unlock.",
+      "follow": "Follow The Rupee Magazine for more on IPO unlocks.",
+      "kind": "photo",
+      "openLine": "The exchange's unlock value depends on a particular share price.",
+      "pays": "Identifies the dominant company and the scale of its unlock.",
+      "artFact": "National Stock Exchange of India headquarters: Identifies the company responsible for the largest scheduled unlock.",
       "textOn": "plate",
-      "layout": "split-vertical",
-      "medium": "photo",
-      "lockedCopy": {
-        "heading": "National Stock Exchange of India unlocks 222.04 crore shares",
-        "dek": "For exchange shareholders, about 90% of equity becomes sellable. Worked example (₹) uses the 17 December price of Rs 2,629."
-      },
-      "blockFixed": true,
-      "kicker": "NSE shares",
-      "art": "The National Stock Exchange of India building in Mumbai seen from across the street, glass facade reflecting a pale winter sky, few pedestrians on the pavement, soft midday light, muted cool tones. No text, no numbers, no logos.",
-      "motif": "A calendar page turning",
-      "builtBy": "slide_build"
-    },
-    {
-      "type": "clip",
-      "component": "BODY 2",
-      "cite": "F04",
-      "who": "Exchange shareholders",
-      "dek": "Exchange shareholders can sell around 1.89 crore newly eligible shares today, depending on their intentions.",
-      "block": "para",
-      "copy": [
-        "This first batch is under 1% of outstanding equity. The March event is far larger."
-      ],
-      "picture": {
-        "subject": "A Mumbai broker's desk with an order-entry screen",
-        "kind": "market",
-        "why": "A small batch of shares becomes sellable today, so an order screen shows how that selling is done.",
-        "medium": "clean editorial graphic illustration."
-      },
-      "heading": "National Stock Exchange of India unlocks fewer shares today",
-      "fact": "F04 | The three-month lock-in for around 1.89 crore NSE shares, representing less than 1% of its outstanding equity, expires on 21 December 2026 — a much smaller unlocking before the March event. | Retail investors tracking NSE supply around the December date | S01 | — | OK · values 01 04 1% 1.89 2026 21",
-      "kind": "steps",
-      "openLine": "Some owners face losses on exit.",
-      "pays": "Shows today's smaller expiry and explains how additional selling can affect prices.",
-      "artFact": "An Indian stock brokerage terminal showing buy and sell orders: Shows the actual market mechanism through which eligible shares could be sold.",
-      "layout": "full-bleed-caption",
-      "medium": "chart",
-      "lockedCopy": {
-        "heading": "National Stock Exchange of India unlocks fewer shares today",
-        "dek": "Exchange shareholders can sell around 1.89 crore newly eligible shares today, depending on their intentions."
-      },
-      "blockFixed": true,
-      "kicker": "Today's smaller batch",
-      "art": "Over-the-shoulder view of a broker at a desk typing an order on a screen with a simple price list, morning light through blinds, warm wood desk, shallow focus. No text, no numbers, no logos.",
-      "motif": "A calendar page turning",
-      "builtBy": "slide_build"
-    },
-    {
-      "type": "clip",
-      "component": "BODY 2",
-      "cite": "F06",
-      "who": "IPO buyers",
-      "dek": "IPO buyers faced a paper loss of 7% against the IPO price of Rs 574. Shares traded at Rs 532 on 17 December.",
-      "block": "para",
-      "copy": [
-        "That 7% of the issue price remains a paper loss until those buyers sell."
-      ],
-      "picture": {
-        "subject": "A fund manager's office desk with a printed brochure",
-        "kind": "product",
-        "why": "The slide is about a fund company's share price against its IPO, so the company's own world is the picture.",
-        "medium": "clean editorial graphic illustration."
-      },
-      "heading": "SBI Funds Management traded below its IPO price",
-      "fact": "F06 | Unlike NSE, SBI Funds Management was trading 7% below its IPO price of Rs 574, based on its 17 December price of Rs 532. | Retail investors comparing IPO performance of NSE and SBI Funds Management | S01 | — | OK · values 01 06 17 532 574 7%",
-      "kind": "versus",
-      "openLine": "Other early shareholders have large paper gains.",
-      "pays": "Shows why an unlock can arrive alongside a loss relative to the issue price.",
-      "artFact": "SBI Funds Management headquarters and company signage: Identifies a company trading below its IPO price.",
-      "layout": "split-horizontal",
-      "medium": "photo",
-      "lockedCopy": {
-        "heading": "SBI Funds Management traded below its IPO price",
-        "dek": "IPO buyers faced a paper loss of 7% against the IPO price of Rs 574. Shares traded at Rs 532 on 17 December."
-      },
-      "blockFixed": true,
-      "kicker": "Below issue price",
-      "art": "A tidy fund manager's desk with an open folio folder, a pen, glasses and a small stack of printed brochures, soft window light from the left, neutral tones. No text, no numbers, no logos.",
-      "motif": "A calendar page turning",
-      "builtBy": "slide_build"
-    },
-    {
-      "type": "clip",
-      "component": "BODY 2",
-      "cite": "F08",
-      "who": "Early shareholders",
-      "dek": "Early shareholders who bought near the IPO price could turn large paper gains into cash.",
-      "block": "para",
-      "copy": [
-        "Selling restrictions on 20% of outstanding equity expire on 4 February 2027."
-      ],
-      "picture": {
-        "subject": "Aditya Infotech's CP Plus security cameras",
-        "kind": "product",
-        "why": "Connects the large share-price gain to a recognisable business and its products."
-      },
-      "heading": "Aditya Infotech gained 552% over its IPO price",
-      "fact": "F08 | Aditya Infotech, the company behind CP Plus, has gained 552% over its IPO price; its lock-in for 2.36 crore shares, representing 20% of its outstanding equity, expires on 4 February 2027, with the shares worth approximately Rs 10,382 crore at the 17 December price of Rs 4,399. | Retail investors watching multibagger IPO stocks for profit-booking | S01 | — | OK · values +552% 01 08 10,382 17 2.36 20% 2027 4 4,399 552%",
-      "kind": "chart",
-      "pays": "Quantifies the large gains that could encourage shareholders to sell.",
-      "artFact": "Aditya Infotech's CP Plus security cameras: Connects the large share-price gain to a recognisable business and its products.",
       "layout": "annotated-object",
       "medium": "photo",
       "lockedCopy": {
-        "heading": "Aditya Infotech gained 552% over its IPO price",
-        "dek": "Early shareholders who bought near the IPO price could turn large paper gains into cash."
+        "heading": "National Stock Exchange of India unlock covers about 90% of equity",
+        "dek": "For exchange shareholders, restrictions on selling covered shares expire on 24 March 2027."
       },
-      "blockFixed": true
+      "blockFixed": true,
+      "motif": "trading floor screens and clock",
+      "builtBy": "slide_build",
+      "copy": [
+        "The six-month lock-in — a bar on pre-listing holders selling — covers 222.04 crore shares."
+      ],
+      "line": "Follow The Rupee Magazine",
+      "kicker": "Exchange listing",
+      "art": "Modern exchange building in Mumbai with a glass facade at golden hour, a broad plaza in front, wide composition, warm light, no letters, no numbers, no logos"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F03",
+      "who": "buyers",
+      "dek": "For buyers, excess share supply can push prices down. Worked example — 222.04 crore shares × ₹2,629 (17 December 2026) ≈ ₹5.84 lakh crore.",
+      "block": "para",
+      "picture": {
+        "subject": "National Stock Exchange of India share price record dated 17 December 2026",
+        "kind": "document",
+        "why": "Shows the dated share price underlying the valuation calculation."
+      },
+      "heading": "National Stock Exchange of India unlock value depends on price",
+      "fact": "F03 | At NSE's 17 December 2026 share price of ₹2,629, the 222.04 crore shares unlocking on 24 March 2027 are valued at approximately ₹5.84 lakh crore. | Investors watching NSE's supply overhang | S01 | — | OK · values 01 03 17 2026 2027 222.04 24 ₹2,629 ₹5.84",
+      "kind": "data-art",
+      "openLine": "The amount actually offered depends on who owns the shares.",
+      "pays": "Demonstrates how a dated share price determines the estimated unlock value.",
+      "artFact": "National Stock Exchange of India share price record dated 17 December 2026: Shows the dated share price underlying the valuation calculation.",
+      "layout": "full-bleed-caption",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "National Stock Exchange of India unlock value depends on price",
+        "dek": "For buyers, excess share supply can push prices down. Worked example — 222.04 crore shares × ₹2,629 (17 December 2026) ≈ ₹5.84 lakh crore."
+      },
+      "blockFixed": true,
+      "motif": "A calendar page turning",
+      "builtBy": "slide_build",
+      "copy": [
+        "The amount actually offered depends on who owns the shares."
+      ]
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F01",
+      "who": "promoters",
+      "dek": "A sizeable portion belongs to promoters and their groups, alongside private equity and anchor investors. Existing share sales send proceeds to shareholders, bypassing company funding.",
+      "block": "para",
+      "picture": {
+        "subject": "A founder signing share sale papers at a desk",
+        "kind": "leader",
+        "why": "A founder at a desk shows that promoters and early investors decide whether to sell their shares.",
+        "medium": "photographic still with a candid feel"
+      },
+      "heading": "IPO expiries through 31 March 2027 let promoters retain or sell",
+      "fact": "F01 | Pre-listing shareholder lock-ins worth $103 billion across 142 companies are scheduled to expire between 21 December 2026 and 31 March 2027, per Nuvama Alternative & Quantitative Research. | Indian retail investors tracking IPO supply overhang | S01 | — | OK · values 01 103 142 2026 2027 21 31",
+      "kind": "document",
+      "openLine": "The incentive to sell can depend on gains since the IPO.",
+      "pays": "Explains why eligible shareholders may continue holding their shares.",
+      "artFact": "An Indian company's shareholding pattern showing promoters and institutional investors: Makes ownership visible as a factor determining potential sales.",
+      "layout": "diagonal",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "IPO expiries through 31 March 2027 let promoters retain or sell",
+        "dek": "A sizeable portion belongs to promoters and their groups, alongside private equity and anchor investors. Existing share sales send proceeds to shareholders, bypassing company funding."
+      },
+      "blockFixed": true,
+      "motif": "signing papers at a desk",
+      "builtBy": "slide_build",
+      "copy": [
+        "Lock-ins on 142 recently listed companies lift, so promoters decide to hold or sell."
+      ],
+      "kicker": "Who sells",
+      "art": "A founder in a simple shirt signing papers at a wooden desk by a window, soft daylight, relaxed posture, plain wall behind, photographic, no letters, no numbers, no logos"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F14",
+      "who": "retail investors",
+      "dek": "For retail investors, large gains matter because early shareholders may choose to cash out.",
+      "block": "para",
+      "picture": {
+        "subject": "CP Plus security cameras on a store shelf",
+        "kind": "product",
+        "why": "CP Plus cameras are the product the company makes, so the reader sees the business behind the shares.",
+        "medium": "photographic still, close product view"
+      },
+      "heading": "Aditya Infotech shares gained 552% over their IPO price",
+      "fact": "F14 | Aditya Infotech, the company behind CP Plus, has gained 552% over its IPO price; the lock-in for 2.36 crore shares, 20% of equity, expires on 4 February 2027, worth about ₹10,382 crore at ₹4,399. | Retail investors watching multibagger IPO unlocks | S01 | — | OK · values +552% 01 14 2.36 20% 2027 4 552% ₹10,382 ₹4,399",
+      "kind": "chart",
+      "pays": "Shows a company where considerable IPO gains could influence selling decisions.",
+      "artFact": "CP Plus security cameras made by Aditya Infotech: Connects the substantial stock gain and upcoming expiry to a recognisable business.",
+      "layout": "full-bleed-caption",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Aditya Infotech shares gained 552% over their IPO price",
+        "dek": "For retail investors, large gains matter because early shareholders may choose to cash out."
+      },
+      "blockFixed": true,
+      "copy": [
+        "The 2.36 crore shares, 20% of equity, include pre-listing holders. Their restrictions expire on 4 February 2027."
+      ],
+      "kicker": "Strong gainer",
+      "art": "White dome and bullet security cameras lined on a pale shelf, soft display light, close-up, clean background, photographic, no letters, no numbers, no logos",
+      "motif": "security camera and rising share chart",
+      "builtBy": "slide_build"
     },
     {
       "type": "clip",
       "component": "CLOSING",
-      "cite": "F02",
-      "who": "Exchange shareholders",
-      "dek": "Exchange shareholders regain selling rights on the larger batch of shares on 24 March 2027.",
+      "cite": "F06",
+      "who": "buyers",
+      "dek": "For buyers, shares equal to 70% of the company's equity become eligible for sale.",
       "block": "para",
-      "copy": [
-        "The March date is the one to watch before buying."
-      ],
       "picture": {
-        "subject": "A wall calendar in a trading room with the late-March days circled",
+        "subject": "The SBI Funds Management office entrance",
         "kind": "place",
-        "why": "The slide is about a date, so a real calendar on the wall is the subject.",
-        "medium": "clean editorial graphic illustration."
+        "why": "The asset manager's office is the real place behind the shares that unlock.",
+        "medium": "photographic still of the office building"
       },
-      "heading": "National Stock Exchange of India faces March supply test",
-      "fact": "F02 | The six-month lock-in for 222.04 crore NSE shares, about 90% of its outstanding equity, expires on 24 March 2027; at NSE's 17 December price of Rs 2,629, those shares are worth about Rs 5.84 lakh crore, making the exchange the biggest component of the upcoming unlock. | Retail investors in NSE shares and traders watching supply overhang | S01 | — | OK · values 01 02 17 2,629 2027 222.04 24 5.84 90%",
+      "heading": "SBI Funds Management shares unlock on 18 January 2027",
+      "fact": "F06 | The six-month lock-in for 142.78 crore SBI Funds Management shares, 70% of its outstanding equity, expires on 18 January 2027. | SBI Funds Management shareholders and mutual fund investors | S01 | — | OK · values 01 06 142.78 18 2027 70%",
       "kind": "sentence",
-      "pays": "Connects the largest expiry date with the actual volume of shares offered for sale.",
-      "artFact": "National Stock Exchange of India building entrance: Returns to the company at the centre of the upcoming supply event.",
-      "layout": "stack-bottom",
+      "pays": "Applies the ownership and supply mechanism to another major scheduled unlock.",
+      "artFact": "SBI Funds Management office building: Anchors the closing outlook to a specific company with an upcoming expiry.",
+      "layout": "split-vertical",
       "medium": "photo",
       "lockedCopy": {
-        "heading": "National Stock Exchange of India faces March supply test",
-        "dek": "Exchange shareholders regain selling rights on the larger batch of shares on 24 March 2027."
+        "heading": "SBI Funds Management shares unlock on 18 January 2027",
+        "dek": "For buyers, shares equal to 70% of the company's equity become eligible for sale."
       },
       "blockFixed": true,
-      "kicker": "March test",
-      "art": "A paper wall calendar in a trading room, one late-March date circled in red pencil, desk edge visible below, cool window light, calm neutral tones. No text, no numbers, no logos.",
-      "motif": "A calendar page turning",
-      "builtBy": "slide_build"
+      "motif": "office lobby and mutual fund factsheet",
+      "builtBy": "slide_build",
+      "copy": [
+        "The six-month lock-in expires on 142.78 crore shares."
+      ],
+      "kicker": "Next unlock",
+      "art": "A modern fund manager's office building entrance with glass doors, a small plaza and trees, soft morning light, wide view, photographic, no letters, no numbers, no logos"
     },
     {
       "type": "end",
-      "line": "Follow The Rupee Magazine for the next unlock calendar",
+      "line": "Follow The Rupee Magazine for upcoming IPO expiry dates.",
       "component": "CTA",
       "cite": "F01",
-      "who": "early shareholders",
-      "dek": "See what early shareholders do when their selling restrictions expire.",
+      "who": "IPO investors",
+      "dek": "See which shareholders become eligible to sell next.",
       "picture": {
-        "subject": "Indian stock market trading screens",
+        "subject": "Indian stock market trading screens beside a calendar",
         "kind": "market",
-        "why": "Connects future expiry coverage with actual market activity."
+        "why": "Connects future market coverage with the ongoing expiry calendar."
       },
-      "heading": "Follow The Rupee Magazine for the next unlock calendar",
-      "fact": "F01 | $103 billion of pre-listing shareholder lock-ins across 142 recently listed companies are scheduled to expire between 21 December 2026 and 31 March 2027, according to Nuvama Alternative & Quantitative Research (headed by Abhilash Pagaria). | Indian retail investors tracking supply overhang in newly listed stocks | S01 | — | OK · values 01 103 142 2026 2027 21 31",
+      "heading": "IPO investors have more lock-in expiries ahead",
+      "fact": "F01 | Pre-listing shareholder lock-ins worth $103 billion across 142 companies are scheduled to expire between 21 December 2026 and 31 March 2027, per Nuvama Alternative & Quantitative Research. | Indian retail investors tracking IPO supply overhang | S01 | — | OK · values 01 103 142 2026 2027 21 31",
       "follow": true,
-      "cta": "See what early shareholders do when their selling restrictions expire.",
+      "cta": "See which shareholders become eligible to sell next.",
       "layout": "centered-poster",
       "medium": "collage"
     }
@@ -263,14 +265,14 @@
   "edition": "explained",
   "lens": "macro",
   "shape": "case-file",
-  "shapeWhy": "The aggregate unlock opens a puzzle that dated valuations and contrasting shareholder incentives resolve.",
+  "shapeWhy": "The cover introduces a supply puzzle, with valuation, ownership and IPO gains revealing what the expiry calendar really measures.",
   "insight": {
-    "line": "Early shareholders can keep holding their shares.",
+    "line": "The calendar measures shares eligible for sale.",
     "slide": 2
   },
   "screenshot": {
-    "slide": 3,
-    "why": "It identifies the largest unlock, its equity coverage, its rupee value and the price date behind that valuation."
+    "slide": 4,
+    "why": "The calculation independently explains the unlock valuation, its reference price, its date and the mechanism behind potential selling pressure."
   },
   "dinnerNumber": {
     "text": "$103 billion",
@@ -280,34 +282,42 @@
   "practical": {
     "companies": [
       "National Stock Exchange of India Limited",
-      "SBI Funds Management Limited",
-      "Aditya Infotech Limited"
+      "Aditya Infotech Limited",
+      "SBI Funds Management Limited"
     ],
-    "effectSlide": 4
+    "effectSlide": 5
   },
-  "caption": "A huge pile of IPO shares is about to become sellable, and each shareholder has a choice.",
+  "caption": "A big batch of shares is about to unlock, and who owns them could shape what happens next.",
   "picks": [
     {
       "key": "F01",
-      "why": "Shows the scale and timing of potential selling across recently listed companies."
+      "why": "Shows the scale and duration of potential selling across recent IPOs."
     },
     {
       "key": "F02",
-      "why": "The exchange accounts for the biggest component of the upcoming unlock."
+      "why": "Identifies the exchange unlock dominating the expiry calendar."
     },
     {
-      "key": "F04",
-      "why": "Today's smaller expiry provides context for the much larger March event."
+      "key": "F03",
+      "why": "Explains how the estimated value changes with share prices."
+    },
+    {
+      "key": "F14",
+      "why": "Shows how substantial IPO gains could influence existing shareholders' selling decisions."
     },
     {
       "key": "F06",
-      "why": "Shows how selling incentives can differ when shares trade below their IPO price."
-    },
-    {
-      "key": "F08",
-      "why": "Large gains give early shareholders a potential reason to book profits."
+      "why": "Identifies a major upcoming expiry that could test buying demand."
     }
   ],
   "plannedBy": "editorial-coordinator",
-  "engineFields": true
+  "engineFields": true,
+  "rupeeMaths": {
+    "text": "Worked example — 222.04 crore shares × ₹2,629 (17 December 2026) ≈ ₹5.84 lakh crore.",
+    "slide": 4,
+    "cite": "F03"
+  },
+  "leaderFace": {
+    "none": "The post explains IPO lock-in expiry wall: $103 bn of pre-listing shares in 142 companies open between 21 Dec 2026 and 31 Mar 2027 — NSE's 222 crore shares (~90% of equity, ~Rs 5.84 lakh crore) alone; the mechanism is supply overhang, not forced selling; Reliance is only mentioned in passing, not its subject."
+  }
 }
