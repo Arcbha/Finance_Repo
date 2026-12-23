@@ -1690,7 +1690,7 @@ a name; "Brent" counted as no name because no line used it mid-sentence. The rea
 wherever they stand. The house's two follow calls are never a repeat.
 **Check.** `engine/test_repair_round.py` (last two).
 
-## E-170 · 2026-12-23 · Word problems found only after the pictures were paid, and rules the writer was never told
+## E-171 · 2026-12-23 · Word problems found only after the pictures were paid, and rules the writer was never told
 **Symptom.** 12 of 14 Sol plans needed a paid correction, slide words took three calls in most builds, 5 of 5 paid reviews failed on a
 closing slide that told slide 2's story again ($91 on both), and word gates of the audit first ran after the Opus call and the pictures.
 **Cause.** Each step read its own copy of a rule. The plan was held to 38 words on slides the render allows 50; slide 3 got its slot after
@@ -1811,6 +1811,25 @@ changed (`give_back_review`), else it stays pending and blocks. The audit's firs
 both listed. A refused rewrite is kept, so the same request is never paid twice. A needs-repair post is not a finished one (`post_cost.outcome`).
 An unchanged cover video keeps its file (`build/clips.json`).
 **Check.** `engine/test_audit_signoffs.py` (cases R04, R10 to R16).
+
+## E-175 · 2026-12-23 · Slide 7 told slide 2's story again, or somebody else's
+**Symptom.** premarket-2026-12-23 cited the Brent fact on slides 2 and 7. premarket-2026-12-22 printed "Chip shares across Asia" on the oil
+slide. The paid review found both, after every picture.
+**Cause.** The plan gave a slide one fact and nothing said which facts are one story, so a post short of stories was padded to eight slides and
+a slide short of facts borrowed another slide's.
+**Rule.** `engine/allocation.py` groups the facts into stories before the plan. Every slide between the cover and the follow slide has its own
+main fact; a told story comes back only as a second development when none waits. The same story's other facts are opened to its slide. A
+line of another slide's story is refused. Pre-market runs 7 or 6 slides on a thin day. On per post with phase "17_early_checks".
+**Check.** `engine/test_allocation.py`.
+
+## E-176 · 2026-12-23 · Four slides of bare index closes on a day the Nasdaq rose 4.14%
+**Symptom.** Test 21 (premarket-2026-12-18-v2): the plan was "Nasdaq closes at 24420.18", "S&P 500 closes at 7196.60", "Dow finishes at 48973.79",
+"Sensex ends at 83586.55". No slide said how the day went.
+**Cause.** The facts call is asked for a bare close and the day's change, which the market data holds, was never put beside it. A Nifty close was
+dropped because the range in its own "(compare: …)" was read as the close. Three Wall Street closes counted as three stories.
+**Rule.** A confirmed index close carries its change from the same market data. A comparison is not judged as the close. Facts that open on a US
+index are one story, and so are those that open on Nifty or Sensex.
+**Check.** `engine/test_second_source.py` (last), `engine/test_allocation.py`.
 
 ## E-178 · 2026-12-23 · A slide citing the GIFT Nifty row was refused as "not in the fact table"
 **Symptom.** Test 21, second try (premarket-2026-12-18-v2), stopped at the slide words: "slide 3: cite ['F90'] is not in the fact

@@ -1,4 +1,4 @@
-"""engine/early_checks.py: the audit's word rules read while the words are written (E-170). Free."""
+"""engine/early_checks.py: the audit's word rules read while the words are written (E-171). Free."""
 import json
 import re
 from pathlib import Path
@@ -11,20 +11,11 @@ import editorial_coordinator as ec
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = "premarket-2026-12-23"
-NOTES = ("| id | fact | why | src | sup | status |\n|---|---|---|---|---|---|\n"
-         "| F01 | Brent rose 2% to $91 a barrel. | x | S01 | — | OK |\n| F02 | Vedanta set a ₹400 buyback. | x | S02 | — | OK |\n"
-         "| F03 | Tata Steel plans a ₹900 crore plant. | x | S03 | — | OK |\n| F04 | Brent traders fear a supply cut. | x | S01 | — | OK |\n"
-         "| F05 | The RBI meets on 5 January. | x | S05 | — | OK |\n")
-
-
 def slides(end):
     s = [{"heading": "Oil climbs again"}, {"heading": "Brent rises 2% to $91", "dek": "Fuel makers in India pay more."},
          {"heading": "Vedanta sets a ₹400 buyback"}, {"heading": "Tata Steel plans a new plant"}, end, {"heading": "Follow"}]
     return [{"block": "", **x} for x in s]
 
-
-def plan(*cites):
-    return {"slides": [{"n": i, "cite": c, "heading": "h"} for i, c in enumerate(cites, 1)]}
 
 
 def test_the_closing_never_prints_an_earlier_slides_figure():
@@ -33,16 +24,7 @@ def test_the_closing_never_prints_an_earlier_slides_figure():
     assert ck.closing(slides({"heading": "What to watch", "dek": "Watch whether Brent keeps climbing."})) == []
 
 
-def test_the_plans_closing_takes_an_untold_story_when_there_is_one():
-    said = ck.closing_story(plan("F01", "F01", "F02", "F03", "F04", None), NOTES, SLUG)       # F04 is F01's story by its source
-    assert "slide 2's story again" in said[0] and "F05" in said[0] and "F04" not in said[0]
-    assert ck.closing_story(plan("F01", "F01", "F02", "F03", "F05", None), NOTES, SLUG) == []
-    assert ck.closing_story(plan("F01", "F01", "F02", "F03", "F04", None), NOTES.split("| F05")[0], SLUG) == []      # nothing left: may look back
-    assert ck.closing_story(plan("F01", "F01", "F02", "F03", "F04", None), NOTES, "midday-2026-12-23") == []             # one story by design
-
-
-def test_the_plan_is_told_which_facts_are_one_story_and_only_test_posts_are():
-    assert "[F01, F04]" in ck.stories_text(NOTES)
+def test_only_test_posts_are_on():
     live = json.loads((ROOT / "studio/model-routing.json").read_text())["primary"]["economics"]["budget"]["phase_slugs"][ck.PHASE]
     assert SLUG in live and "premarket-2026-12-30" not in live
 
@@ -71,12 +53,12 @@ def test_the_reader_is_told_the_house_design_on_test_posts_only():
 
 @pytest.mark.parametrize("slug", ["premarket-2026-12-22", "premarket-2026-12-23"])
 def test_what_the_audit_reads_in_the_words_is_read_here(slug):
-    """a saved post the audit passed: the early check may only add the closing rule"""
+    """a saved post the audit passed: the early check adds only what the paid reader found: the retold figure and the chip line on the oil slide (R01, R02)"""
     f = ROOT / f"studio/carousels/{slug}/carousel.json"
     if not f.is_file():
         pytest.skip("post not here")
     sl = json.loads(f.read_text())["slides"]
-    more = [x for n, p in ck.words(sl).items() for x in p if "is already on slide" not in x]
+    more = [x for n, p in ck.words(sl).items() for x in p if "is already on slide" not in x and "Chip shares across Asia" not in x]
     assert more == []
 
 

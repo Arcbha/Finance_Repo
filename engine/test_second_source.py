@@ -79,3 +79,20 @@ class Discovery(unittest.TestCase):
                 ("", " on 17 Dec 2025", " on 17 Dec after a surprise rate cut")]
         src.corroborate(rows, [q])
         self.assertEqual([x["status"] for x in rows], ["HOLD"]*3)
+
+    def test_a_close_says_how_the_day_went(self):
+        """test 21 (premarket-2026-12-18-v2): four slides printed a bare level, and a correct Nifty close was dropped for the range in its
+        own comparison"""
+        quotes = [dict(name="S&P 500", date="2026-12-17", close="7196.60", change="+3.19%"),
+                  dict(name="Nifty 50", date="2026-12-17", close="25660.25", change="-0.03%")]
+        rows = [dict(text=x, status="OK", reason="article") for x in (
+            "S&P 500 closed at 7196.60 on Thu 17 Dec 2026.",
+            "Nifty 50 closed at 25660.25 on Thu 17 Dec 2026 (compare: Within a 25,500–26,000 range).",
+            "Nifty 50 closed at 25,812.40 on Thu 17 Dec 2026.",
+            "S&P 500 closed at 7196.60 on Thu 17 Dec 2026, up 3.19%.")]
+        src.corroborate(rows, quotes)
+        self.assertEqual([r["status"] for r in rows], ["OK", "OK", "DROPPED", "OK"])
+        self.assertEqual(rows[0]["text"], "S&P 500 closed at 7,196.60 on Thu 17 Dec 2026, up 3.19% from the previous close.")
+        self.assertIn("25,660.25 on Thu 17 Dec 2026, down 0.03% from the previous close", rows[1]["text"])
+        self.assertIn("3.19%", rows[0]["figures"])
+        self.assertTrue(rows[3]["text"].endswith("up 3.19%."))
