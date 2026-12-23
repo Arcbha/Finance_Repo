@@ -26,3 +26,17 @@ Why: The figures and dates hold, but slide 7 overstates the oil fact, slide 5 nu
 Cold read: FAIL — 10 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 4 fixes
+
+## Final · combined review (2026-12-23T16:50:29+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 3d0254c820a64c9c
+
+- Fix slide 6: Replace the body with: "The buyback price of ₹425 is higher than Tuesday's close of ₹343.75."
+- Fix slide 5: Replace the dek, so it gives the full company name and does not suggest that buying on 29 December qualifies, with: "Vedanta Aluminium shareholders: Vedanta Aluminium Metal's board approved a ₹3,400 crore buyback. The record date is Tuesday, 29 December."
+- Fix slide 7: Change the headline to "Brent above $91: costs to know", the first bullet to "Brent crude climbed above $91 a barrel on Tuesday." and the second to "Paint makers use oil-based inputs, so costlier crude can raise their costs."
+
+Why: Slide 6 gets the day of the close wrong, slide 5's holding deadline can mislead, and slide 7 states a rise in fuel costs that the pack does not confirm.
+Cold read: FAIL — 9 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 4 fixes

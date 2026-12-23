@@ -12,11 +12,11 @@
 - F90: | F90 | GIFT Nifty was at 25,478.00 at 23-Dec-2026 07:38 IST, -0.04% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) | traders before the open | Groww market data | — | OK |
 
 ## Planned words, slide by slide
-1. Nifty wakes up after a fall | Nifty closed down 0.38% at 25,465.20. Today starts from that lower close. | Nifty closed down 0.38% at 25,465.20. Today starts from that lower close.  [cites F14]
+1. Nifty fell on Tuesday | Nifty closed down 0.38% at 25,465.20. Today starts from that lower close. | Nifty closed down 0.38% at 25,465.20. Today starts from that lower close.  [cites F14]
 2. Brent crude climbs above $91 a barrel | Indian retail investors face another rise in global oil prices.  [cites F12]
-3. AMD falls 8% vs previous close | Indian investors tracking US tech stocks saw AMD plunge amid a wider chip selloff.  [cites F11]
-4. Nifty closed at 25,465.20 yesterday | Indian retail investors enter today after a weaker Nifty session.  [cites F14]
-5. Vedanta Aluminium shareholders see ₹425 per share buyback | The board approved purchases worth ₹3,400 crore, giving you a price to compare.  [cites F01]
+3. Advanced Micro Devices falls 8% vs previous close | Indian investors tracking US tech stocks saw AMD plunge amid a wider chip selloff.  [cites F11]
+4. Nifty 50 fell 97.35 points on Tuesday | Indian retail investors enter today after a weaker Nifty session.  [cites F14]
+5. Vedanta Aluminium shareholders see ₹425 per share buyback | The board approved purchases worth ₹3,400 crore; shareholders must hold the shares by Tuesday, 29 December.  [cites F01]
 6. Vedanta Aluminium shares closed at ₹343.75 | Vedanta Aluminium shareholders saw a fall of 0.39% vs previous close yesterday.  [cites F05]
 7. Brent above $91 lifts fuel costs | For Indian retail investors, rising crude brings company costs into focus.  [cites F12]
 8. Follow The Rupee Magazine for tomorrow's market moves | Indian retail investors can make sense of what moves Nifty each morning.  [cites F14]

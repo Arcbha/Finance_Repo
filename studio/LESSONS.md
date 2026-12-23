@@ -105,6 +105,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on midday-2026-12-21 by changing: `caption` → 3.7 crore shares become eligible for sale today — and no, that is not a sell ord; `slides[0].medium` → editor-art; `slides[2].chromeColors.brand` → #F2A93B; `slides[2].chromeColors.swipe` → #EEF1DE
 - **Cleared before** on evening-2026-12-21 by changing: `artShelf.bookmark` → 20261207-172447-shots-22; `artShelf.why` → The saved lone-object storm-field photograph anchors the selected reimagined air; `slides[0].chromeColors.brand` → #FF8A4C; `slides[0].chromeColors.swipe` → #F4F2EE
 
+## Writing — failed in 4 of the last 10 posts
+- **Needs:** every headline holds a name or a number (no mood metaphors), a figure lives on one slide, 'this/that' points at a named thing, a term is explained by what it did here, never as an '<X> is the …' sentence (editor 2026-12-16, studio/COPY-LESSONS.md, E-105)
+- **Last seen:** premarket-2026-12-23 — named, one home, no gloss · slide 7: the headline names nothing a reader can check — say who did what, with the name or the number (‘Rising crude can lift company costs’)
+- **Cleared before** on premarket-2026-12-22 by changing: `slides[3].copy[0]` → Gold loans account for approximately 46–48% of Capri's total loan book.
+- **Cleared before** on premarket-2026-12-23 by changing: `slides[2].copy[0]` → AMD (the US chipmaker) fell as part of Tuesday's wider semiconductor selloff.; `slides[2].heading` → Advanced Micro Devices falls 8% vs previous close; `slides[2].lockedCopy.heading` → Advanced Micro Devices falls 8% vs previous close; `slides[4].dek` → The board approved purchases worth ₹3,400 crore; shareholders must hold the shar
+
 ## Say what happened — failed in 4 of the last 10 posts
 - **Needs:** headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
 - **Last seen:** midday-2026-12-21 — slide 3: 'Founders and employees of newly listed firms'; slide 5: 'Market watchers estimated $94bn in eligible '
@@ -126,12 +132,6 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** midday-2026-12-21 — figures on the follow slide (it is solo: the numbers stay in the story slides)
 - **Cleared before** on evening-2026-12-19 by changing: `acronyms[0]` → JNPA; `acronyms[1]` → TEU; `acronyms[2]` → DMIC; `acronyms[3]` → IITGNL
 - **Cleared before** on midday-2026-12-21 by changing: `slides[7].line` → Follow The Rupee Magazine — dates first, rumours never.
-
-## Writing — failed in 3 of the last 10 posts
-- **Needs:** every headline holds a name or a number (no mood metaphors), a figure lives on one slide, 'this/that' points at a named thing, a term is explained by what it did here, never as an '<X> is the …' sentence (editor 2026-12-16, studio/COPY-LESSONS.md, E-105)
-- **Last seen:** premarket-2026-12-22 — named, one home, no gloss · slide 4: ‘Gold loans are loans where customers pledge gold as sec’ is a standalone definition — explain gold loan by what it did in this story, or write the plain words instead
-- **Cleared before** on premarket-2026-12-22 by changing: `caption` → What connects cheaper gold, a lending company and your morning market watch? Ind; `picks[0].key` → F11; `picks[0].why` → Foreign currency reserves matter for the rupee and companies buying goods from a; `picks[1].key` → F12
-- **Cleared before** on premarket-2026-12-22 by changing: `slides[3].copy[0]` → Gold loans account for approximately 46–48% of Capri's total loan book.
 
 ## Poster cover — failed in 3 of the last 10 posts
 - **Needs:** python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption

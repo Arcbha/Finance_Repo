@@ -11029,39 +11029,6 @@
  ],
  "Writing": [
   {
-   "post": "midday-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T18:11:12Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "slides[3].items[0]",
-     "from": "Gold worth ₹100 backs a ₹75 loan: the loan is 75% of the gold (illustration).",
-     "to": "Gold worth ₹100 backs a ₹75 loan (illustration)."
-    },
-    {
-     "path": "slides[3].items[2]",
-     "from": "The loan is now 83% of the gold's value, above the 75% cap.",
-     "to": "The loan is now 83% of the gold's value, above its cap."
-    },
-    {
-     "path": "slides[4].dek",
-     "from": "A gold fall leaves each loan with less backing against its cap.",
-     "to": "A gold fall leaves each loan lenders hold with less backing against the cap."
-    },
-    {
-     "path": "slides[6].copy[0]",
-     "from": "Each gold loan rests on the gold pledged for it.",
-     "to": "Each loan lenders hold rests on the gold pledged for it."
-    },
-    {
-     "path": "slides[7].line",
-     "from": "Gold is the collateral behind every gold loan.",
-     "to": "Gold is the collateral behind each loan. Watch its price."
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-18",
    "kind": "carousel",
    "at": "2026-12-18T04:01:49Z",
@@ -11185,6 +11152,64 @@
      "path": "slides[3].copy[0]",
      "from": "Gold loans are loans where customers pledge gold as security, and they account f",
      "to": "Gold loans account for approximately 46–48% of Capri's total loan book."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-23",
+   "kind": "carousel",
+   "at": "2026-12-23T16:52:42Z",
+   "changed": 10,
+   "changes": [
+    {
+     "path": "slides[2].copy[0]",
+     "from": "AMD (the US chipmaker) plunged 8% on Tuesday as part of the wider semiconductor ",
+     "to": "AMD (the US chipmaker) fell as part of Tuesday's wider semiconductor selloff."
+    },
+    {
+     "path": "slides[2].heading",
+     "from": "Advanced Micro Devices shares fall 8% on Tuesday",
+     "to": "Advanced Micro Devices falls 8% vs previous close"
+    },
+    {
+     "path": "slides[2].lockedCopy.heading",
+     "from": "Advanced Micro Devices shares fall 8% on Tuesday",
+     "to": "Advanced Micro Devices falls 8% vs previous close"
+    },
+    {
+     "path": "slides[4].dek",
+     "from": "For Vedanta Aluminium shareholders, Vedanta Aluminium Metal's board approved a ₹",
+     "to": "The board approved purchases worth ₹3,400 crore; shareholders must hold the shar"
+    },
+    {
+     "path": "slides[4].lockedCopy.dek",
+     "from": "For Vedanta Aluminium shareholders, Vedanta Aluminium Metal's board approved a ₹",
+     "to": "The board approved purchases worth ₹3,400 crore; shareholders must hold the shar"
+    },
+    {
+     "path": "slides[5].copy[0]",
+     "from": "The buyback price of ₹425 is higher than Tuesday's close of ₹343.75.",
+     "to": "The buyback price is higher than today's close, which is the figure owners keep "
+    },
+    {
+     "path": "slides[6].bullets[0]",
+     "from": "Paint makers use oil-based inputs.",
+     "to": "Oil prices stayed above $91 a barrel."
+    },
+    {
+     "path": "slides[6].bullets[1]",
+     "from": "Costlier crude can raise their costs.",
+     "to": "Watch transport and paint company costs."
+    },
+    {
+     "path": "slides[6].heading",
+     "from": "Rising crude can lift company costs",
+     "to": "Brent above $91 lifts fuel costs"
+    },
+    {
+     "path": "slides[6].lockedCopy.heading",
+     "from": "Rising crude can lift company costs",
+     "to": "Brent above $91 lifts fuel costs"
     }
    ]
   }

@@ -1,40 +1,35 @@
 {
-  "export": "6bd71a8125ee9f1880e1e48204c3ada5e5e8e95c20b1eafdfa4e839850b3f56e",
+  "export": "3d0254c820a64c9cd9225abf947e7b9570eee3880a3577a63d0bd023ae3c17d5",
   "reader": "sonnet",
-  "at": "2026-12-23T16:23:34+00:00",
-  "what": "Nifty fell 0.38% to 25,465.20 on Tuesday, Brent crude rose above $91, AMD fell 8%, and Vedanta Aluminium's board approved a ₹3,400 crore share buyback at ₹425 a share.",
-  "why": "The slides put oil's rise down to Middle East tensions and AMD's fall to a wider chip selloff, but give no reason for Nifty's fall or for the buyback.",
-  "soWhat": "I should watch whether costlier oil hurts transport and paint companies, and compare Vedanta Aluminium's ₹343.75 close with the ₹425 buyback price.",
+  "at": "2026-12-23T16:50:26+00:00",
+  "what": "Nifty 50 fell 97.35 points (0.38%) to 25,465.20 on Tuesday, while Brent crude rose above $91, AMD fell 8% and Vedanta Aluminium's board approved a ₹425 per share buyback.",
+  "why": "The slides give no reason for Nifty's fall; they say oil rose on Middle East tensions and AMD fell in a wider chip selloff.",
+  "soWhat": "I should watch oil-sensitive companies such as transport and paint firms, and if I want to be in the Vedanta Aluminium buyback I need to hold the shares by 29 December.",
   "confusions": [
-    {
-      "slide": 1,
-      "line": "Nifty wakes up after a fall",
-      "why": "'Wakes up' is a metaphor I had to decode. It could mean Nifty is recovering, but the text below only says today starts from a lower close."
-    },
     {
       "slide": 2,
       "line": "GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00.",
-      "why": "It jumps from oil to Nifty futures with no link. The 'previous close' of 25,488.00 also differs from Nifty's 25,465.20 close, and the slide does not say it is the futures' own close. I could not tell whether this signals a higher or lower open."
+      "why": "It jumps from oil to Nifty futures with no link. The 'previous close' of 25,488.00 also differs from the Nifty close of 25,465.20 on slide 1, and the slide does not say it is a different close. I can't tell whether this points to a higher or lower opening."
     },
     {
       "slide": 3,
-      "line": "AMD (the US chipmaker) fell as part of Tuesday's wider semiconductor selloff.",
-      "why": "It does not say why chip stocks were sold or how this connects to the Indian market."
+      "line": "Advanced Micro Devices falls 8% vs previous close",
+      "why": "The story jumps to a US chip stock that nothing before it set up. No reason for the chip selloff is given, and no effect on Indian stocks is explained."
     },
     {
       "slide": 5,
       "line": "Vedanta Aluminium shareholders see ₹425 per share buyback",
-      "why": "The photo label says 'Vedanta' but the headline says 'Vedanta Aluminium', and the slides do not explain how the two are related."
+      "why": "'See' does not say whether this is an offer, an approval or a payment. I had to read the lines below to work it out."
     },
     {
-      "slide": 5,
-      "line": "giving you a price to compare.",
-      "why": "It does not say what to compare ₹425 with. The share price only appears on the next slide."
+      "slide": 6,
+      "line": "The buyback price is higher than today's close, which is the figure owners keep in mind.",
+      "why": "The line above says the fall was 'yesterday', but this says 'today's close', so I don't know which day ₹343.75 is from. I also had to guess whether 'the figure' means the buyback price or the close, and why owners keep it in mind."
     },
     {
       "slide": 7,
       "line": "Watch transport and paint company costs.",
-      "why": "It does not explain why oil affects paint companies, and the headline only mentions fuel costs."
+      "why": "The slide never says why oil affects paint companies."
     }
   ],
   "repeats": [
@@ -43,68 +38,70 @@
         1,
         4
       ],
-      "figure": "25,465.20 and 0.38%",
-      "why": "The Nifty close and fall are told twice. Slide 4 adds only the 97.35-point drop."
+      "figure": "Nifty's Tuesday fall (0.38% / 97.35 points)",
+      "why": "The same fall is told again. The points figure and the definition of Nifty 50 add little."
     },
     {
       "slides": [
         2,
         7
       ],
-      "figure": "$91",
-      "why": "Brent being above $91 is stated on slide 2, then again in slide 7's headline and first bullet."
+      "figure": "Brent above $91",
+      "why": "The oil price is stated again in the headline and first bullet. Only the company cost angle is new."
     },
     {
       "slides": [
-        5,
-        6
+        3,
+        8
       ],
-      "figure": "₹425",
-      "why": "The buyback price and the definition of a buyback are explained again."
+      "figure": "Follow The Rupee Magazine",
+      "why": "The follow request appears in the middle of the carousel and again at the end."
     }
   ],
   "score": 3,
   "freshness": {
     "elements": [
-      "tipped hot-air balloon with its basket on a frosted meadow, filling the lower cover",
+      "slack hot-air balloon tipped beside its basket on a frosty meadow, lower half of the cover",
+      "kicker line above a two-line headline in the upper left",
       "looping video cover over a photograph",
-      "top picture band above headline and body",
-      "single tanker and its wake seen from above in the picture band",
-      "cropped balloon neck and hanging basket in the picture band",
-      "man walking down a desk aisle under a wall of screens",
-      "centred portrait card with a small name line above the headline",
-      "stacked metal ingots in front of plant pipework",
-      "centred headline and body under a picture band, with a round logo at the foot",
-      "close crop of a fuel nozzle in a car's filler",
+      "full-width picture band under the wordmark with headline, dek and body below",
+      "tanker seen from astern with a spreading wake in the picture band",
+      "balloon neck, burner and basket seen from below in the picture band",
+      "man walking down an aisle of desks under a wall of data screens",
+      "centred upright portrait card above a name line",
+      "stacked metal ingots in front of a refinery",
+      "centred headline and body under a picture band",
+      "round logo seal centred at the foot",
+      "fuel nozzle in a car filler, tight crop in a shallow band",
       "headline over a three-row list block on a light ground"
     ],
     "resting_hits": [],
     "verdict": "PASS",
-    "why": "No element is listed as resting, and the balloon cover with photo-band pages reads differently from the recent illustrated posts."
+    "why": "Nothing is resting, and the slumped balloon and photo-band layout read as a different post from those on the recent sheet."
   },
   "desk": {
     "figures": [],
     "fixes": [
       {
-        "slide": 7,
-        "change": "Change the headline to 'Brent above $91 puts company costs in focus'. Change the first bullet to 'Brent climbed above $91 a barrel on Tuesday.' Change the second to 'Crude affects input costs for transport and paint companies.' The pack does not confirm that fuel costs rose or that oil stayed above that level."
+        "slide": 6,
+        "change": "Replace the body with: \"The buyback price of ₹425 is higher than Tuesday's close of ₹343.75.\""
       },
       {
         "slide": 5,
-        "change": "Replace the dek with 'Vedanta Aluminium shareholders: the ₹3,400 crore buyback's record date is Tuesday, 29 December.' This drops the 'price to compare' nudge and adds the date holders need."
+        "change": "Replace the dek, so it gives the full company name and does not suggest that buying on 29 December qualifies, with: \"Vedanta Aluminium shareholders: Vedanta Aluminium Metal's board approved a ₹3,400 crore buyback. The record date is Tuesday, 29 December.\""
       },
       {
-        "slide": 3,
-        "change": "Change the headline to 'Advanced Micro Devices falls 8% vs previous close' so the company appears by its full name."
+        "slide": 7,
+        "change": "Change the headline to \"Brent above $91: costs to know\", the first bullet to \"Brent crude climbed above $91 a barrel on Tuesday.\" and the second to \"Paint makers use oil-based inputs, so costlier crude can raise their costs.\""
       }
     ],
-    "slide3": "The picture shows a red balloon's neck and basket in mid-air, a loose visual link to the cover that does little to show a chip stock falling, and every text line, including the follow footer, reads in full.",
-    "rule": "I checked the no-advice and supported-claims rule hardest: slide 5's 'giving you a price to compare' nudges readers to weigh a trade, and slide 7's 'lifts fuel costs' and 'stayed above $91' go beyond the confirmed fact.",
+    "slide3": "Slide 3 shows the neck, burner and basket of a red balloon against a lilac sky, which carries the cover's motif but only loosely suggests AMD's fall, and every line, including the follow footer, reads in full.",
+    "rule": "I checked dates hardest, and slide 6 breaks the rule by calling Tuesday's ₹343.75 close \"today's close\" on Wednesday, 23 December.",
     "voice": "PASS",
     "verdict": "FIX",
-    "why": "The figures and dates hold, but slide 7 overstates the oil fact, slide 5 nudges a comparison and omits the record date, and slide 3 does not give the company's full name."
+    "why": "Slide 6 gets the day of the close wrong, slide 5's holding deadline can mislead, and slide 7 states a rise in fuel costs that the pack does not confirm."
   },
   "motion": {
-    "review": "pass: The balloon envelope visibly swells upward and settles back while the basket, horizon and type hold their places, though at its fullest it comes right up to the second line of the dek."
+    "review": "pass: The balloon cloth visibly swells and sinks back while the basket, horizon, sky and text stay still, though the grass ripple is hardly visible at phone size and the balloon comes very close to the second text line at its fullest."
   }
 }

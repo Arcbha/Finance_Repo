@@ -1,61 +1,97 @@
 {
- "at": "2026-12-23T16:26:39+00:00",
- "req": "build-20261223-214407-premarket-2026-12-23",
- "attempt": "51378963246.1",
+ "at": "2026-12-23T16:52:46+00:00",
+ "req": "build-20261223-221322-premarket-2026-12-23",
+ "attempt": "51385284322.1",
  "asked": true,
  "stages": {
   "review": {
    "status": "done",
-   "fixed": [
-    "slide 1: cover claim: “Nifty wakes up after a fall” → “Nifty fell on Tuesday”",
-    "slide 6: copy rewritten",
-    "slide 3: heading rewritten",
-    "slide 4: heading, copy rewritten",
-    "slide 5: dek rewritten"
-   ],
+   "fixed": [],
    "left": [
     {
-     "owner": "art or engine",
-     "slide": 5,
-     "what": "reader: “Vedanta Aluminium shareholders see ₹425 per share buyback” — The photo label says 'Vedanta' but the headline says 'Vedanta Aluminium', and the slides do not explain how the two are related.",
+     "owner": "engine",
+     "slide": null,
+     "what": "the repair was taken back, it opened: ✗ Writing: named, one home, no gloss",
      "drop": []
     },
     {
      "owner": "copy",
      "slide": 2,
-     "what": "reader: “GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00.” — It jumps from oil to Nifty futures with no link. The 'previous close' of 25,488.00 also differs from Nifty's 25,465.20 close, and the slide does not say it is the futures' own close. I could not [repair refused: copy must be a list of 2 entries]",
+     "what": "reader: “GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00.” — It jumps from oil to Nifty futures with no link. The 'previous close' of 25,488.00 also differs from the Nifty close of 25,465.20 on slide 1, and the slide does not say it is a different close. ",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 3,
+     "what": "reader: “Advanced Micro Devices falls 8% vs previous close” — The story jumps to a US chip stock that nothing before it set up. No reason for the chip selloff is given, and no effect on Indian stocks is explained.",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 5,
+     "what": "reader: “Vedanta Aluminium shareholders see ₹425 per share buyback” — 'See' does not say whether this is an offer, an approval or a payment. I had to read the lines below to work it out.",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 6,
+     "what": "reader: “The buyback price is higher than today's close, which is the figure owners keep in mind.” — The line above says the fall was 'yesterday', but this says 'today's close', so I don't know which day ₹343.75 is from. I also had to guess whether 'the figure' means the buyback price or the close, ",
      "drop": []
     },
     {
      "owner": "copy",
      "slide": 7,
-     "what": "reader: “Watch transport and paint company costs.” — It does not explain why oil affects paint companies, and the headline only mentions fuel costs. [repair refused: adds: 43 words on the slide (≤ 38)]",
+     "what": "reader: “Watch transport and paint company costs.” — The slide never says why oil affects paint companies.",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 4,
+     "what": "Nifty's Tuesday fall (0.38% / 97.35 points) is told twice (slides [1, 4]): remove it here and say something new from the slide's facts",
      "drop": []
     },
     {
      "owner": "copy",
      "slide": 7,
-     "what": "$91 is told twice (slides [2, 7]): remove it here and say something new from the slide's facts [repair refused: adds: 43 words on the slide (≤ 38)]",
+     "what": "Brent above $91 is told twice (slides [2, 7]): remove it here and say something new from the slide's facts",
      "drop": [
       "91"
      ]
     },
     {
      "owner": "copy",
+     "slide": 3,
+     "what": "Follow The Rupee Magazine is told twice (slides [3, 8]): remove it here and say something new from the slide's facts",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 6,
+     "what": "desk: Replace the body with: \"The buyback price of ₹425 is higher than Tuesday's close of ₹343.75.\"",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 5,
+     "what": "desk: Replace the dek, so it gives the full company name and does not suggest that buying on 29 December qualifies, with: \"Vedanta Aluminium shareholders: Vedanta Aluminium Metal's board approved a ₹3,400 crore buyback. The record date is Tuesday, 29 December.\"",
+     "drop": []
+    },
+    {
+     "owner": "copy",
      "slide": 7,
-     "what": "desk: Change the headline to 'Brent above $91 puts company costs in focus'. Change the first bullet to 'Brent climbed above $91 a barrel on Tuesday.' Change the second to 'Crude affects input costs for transport and paint companies.' The pack does not confirm that fuel costs rose or that oil stayed  [repair refused: adds: 43 words on the slide (≤ 38)]",
+     "what": "desk: Change the headline to \"Brent above $91: costs to know\", the first bullet to \"Brent crude climbed above $91 a barrel on Tuesday.\" and the second to \"Paint makers use oil-based inputs, so costlier crude can raise their costs.\" [say it without 91: another slide already prints it]",
      "drop": []
     }
    ],
    "asked": true,
    "retry": false,
    "seen": {
-    "01.mp4": "a66f399351efa233a1f6e10fcc55ebaa3ac5708e95ccb11e083e76130b2902e4",
+    "01.mp4": "92f1afe80cb87a279d694e6fc058da331ce591ef65275344a7540ec02e9058bd",
     "02.png": "11c9a58eabc7530e0b55c5138181d7911a34cc601e1477a6d6ea77dc3ca153d0",
-    "03.png": "c86c424dfad823269835b2173543687c76fa932b1fee783679998b9f4647b8ef",
-    "04.png": "6b86f02db8eb49495b3cc4f10d7e86ba299c30260ff47916383531b487340697",
-    "05.png": "303fa19b71b0d7b0399e2e4359d94715097fdf57a5def6ecb121f728d7a042bf",
-    "06.png": "6743f8550e7970d6b04f10ad9758e3e4308e366f62b6974c2252e25cc2e18abc",
+    "03.png": "66eb3ec17b6b7e14bff115f7f62b94bd042d8546de04e94d998a87961be25bfd",
+    "04.png": "3f9707fba3f3c6801970588d3ebe06d13c6a9f20c2ff15baedc748788252afd5",
+    "05.png": "6cd7a49e0ffc499dff6999df340c0613e44775e769487245a68fd0e0a2dbc9e8",
+    "06.png": "f66e464b45f82196683e1f7b5a93a5fa96c5026815ab78099f00c9184fda27c6",
     "07.png": "b3007babd0610f6d587bc2181542a8d9528d2193e74e0179a34e484d68e1940c",
     "08.png": "e2d418d79d4a5f45c57693840d3aa36cff599c8a248e4375404a145095057786"
    },

@@ -52,7 +52,7 @@
   "branch": "main",
   "where": "github",
   "cost": {
-    "session_pct": 0.0,
+    "session_pct": 1.0,
     "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
@@ -60,24 +60,24 @@
     ],
     "by_account": {
       "main": {
-        "session_pct": 0.0,
+        "session_pct": 1.0,
         "weekly_pct": 0.0,
         "minutes": 0.5
       }
     },
     "tokens": {
       "input": 6,
-      "output": 4675,
-      "cache_read": 16777,
-      "cache_write": 26228,
-      "total": 47686
+      "output": 4623,
+      "cache_read": 16770,
+      "cache_write": 26159,
+      "total": 47558
     },
     "minutes": 0.5,
     "failovers": 0,
-    "finished": "2026-12-23T16:23:31+00:00",
+    "finished": "2026-12-23T16:50:24+00:00",
     "kind": "revise",
-    "total_pct": 3.0,
-    "runs": 4
+    "total_pct": 4.0,
+    "runs": 5
   },
   "agent": "engine",
   "progress": "2/2",
