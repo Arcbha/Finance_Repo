@@ -1,10 +1,13 @@
 {
- "slug": "premarket-2026-12-23",
- "kind": "revise",
- "note": "Cover option a",
- "added": "2026-12-23T16:06:37+05:30",
- "status": "pending",
- "by": "chat",
- "item": "2026-12-23-premarket",
- "why": "REHEARSAL, not for publishing: the market has closed; this proves the code-only path from the cover choice to the end (PR 476)."
+  "slug": "premarket-2026-12-23",
+  "kind": "revise",
+  "note": "Cover option a",
+  "added": "2026-12-23T16:06:37+05:30",
+  "status": "running",
+  "by": "chat",
+  "item": "2026-12-23-premarket",
+  "why": "REHEARSAL, not for publishing: the market has closed; this proves the code-only path from the cover choice to the end (PR 476).",
+  "started": "2026-12-23T16:10:08+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
