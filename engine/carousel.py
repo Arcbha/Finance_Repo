@@ -67,7 +67,8 @@ def short_names(companies, copy_by, caption):
         if len(brand.split()) < 2:
             continue
         first, rest = brand.split()[:2]
-        pat = re.compile(rf"\b{re.escape(first)}\b(?!['’]?s?\s+{re.escape(rest)}\b)", re.I)
+        # as the name is written, or in capitals: "drivers rent the battery" is a battery, not Battery Smart (E-168)
+        pat = re.compile(rf"\b(?:{re.escape(first)}|{re.escape(first.upper())})\b(?!['’]?s?\s+(?i:{re.escape(rest)})\b)")
         legal = 0
         for i, t in [*copy_by, ("caption", caption)]:
             whole = any(j == i and re.match(rf"\s*{re.escape(rest)}\b", str(x), re.I) for j, x in copy_by)
@@ -2313,19 +2314,8 @@ def audit(slug, d, spec, slides, theme, meas):
         check("Two real sources", not src_bad, "; ".join(src_bad[:4]) or f"{len(cited)} cited facts, each with two named sources",
               "every notes.md fact a slide cites has two named sources (outlet/URL), never 'via search', 'consistent with', 'logic of'; a one-time item names WHAT it was in both (E-066)")
         # jargon explained the first time it appears (studio/glossary.json, SCRIPT-RULEBOOK §12)
-        gl = json.loads((ROOT / "studio/glossary.json").read_text())["terms"]
-        seen_t, jg_bad = set(), []
-        defn = re.compile(r":|\bis\b|\bare\b|\bmeans\b|\(|\s—\s|\bso\b|, which\b", re.I)
-        for i_, t in copy_by:
-            for sent in re.split(r"(?<=[.!?])\s+", t):
-                low = sent.lower()
-                for term, spec_t in gl.items():
-                    if term in seen_t or not re.search(rf"\b{re.escape(term)}s?\b", low):
-                        continue
-                    seen_t.add(term)
-                    if i_ == 1 or any(ph in low for ph in spec_t.get("plain", [])) or defn.search(sent):
-                        continue
-                    jg_bad.append(f"slide {i_}: '{term}' unexplained ('{sent[:40]}')")
+        from editorial import jargon_issues
+        jg_bad = jargon_issues(copy_by)
         check("Jargon explained", not jg_bad, "; ".join(jg_bad[:4]) or "every trade word explained where it first appears",
               "a trade word (studio/glossary.json) is explained in the sentence that first uses it, so a 12-year-old could repeat the point (editor 2026-11-29, SCRIPT-RULEBOOK §12)")
         # every slide after the cover carries an art object, never a plain-colour ground (editor 2026-11-29: "5th and 6th slide

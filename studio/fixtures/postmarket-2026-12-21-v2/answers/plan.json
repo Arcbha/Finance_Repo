@@ -1,0 +1,172 @@
+{
+ "slides": [
+  {
+   "n": 1,
+   "component": "HOOK",
+   "cite": "F01",
+   "who": "Adani Enterprises",
+   "heading": "Adani Enterprises fell up to 9% in one morning",
+   "dek": "One big trade hit the share.",
+   "picture": {
+    "subject": "Gautam Adani",
+    "kind": "leader",
+    "why": "the face of the company"
+   }
+  },
+  {
+   "n": 2,
+   "component": "LOCK-IN",
+   "cite": "F91",
+   "who": "Bank Nifty",
+   "heading": "Bank Nifty fell harder than Nifty 50",
+   "dek": "Bank Nifty lost 1.37% from its open.",
+   "block": "rows",
+   "copy": [],
+   "picture": {
+    "subject": "the National Stock Exchange building",
+    "kind": "place",
+    "why": "the literal thing this slide is about"
+   }
+  },
+  {
+   "n": 3,
+   "component": "BODY 1",
+   "cite": "F02",
+   "who": "Adani Enterprises",
+   "heading": "₹10,682 crore of Adani Enterprises changed hands",
+   "dek": "Nobody has said who sold in Adani Enterprises.",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "the port and warehouses Adani Enterprises runs",
+    "kind": "place",
+    "why": "the literal thing this slide is about"
+   }
+  },
+  {
+   "n": 4,
+   "component": "REHOOK 1",
+   "cite": "F03",
+   "who": "Hindustan Aeronautics",
+   "heading": "Hindustan Aeronautics rose 7% on a fighter jet",
+   "dek": "The Air Force cleared the Tejas Mk1A.",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a Tejas fighter jet on a runway",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   }
+  },
+  {
+   "n": 5,
+   "component": "BODY 2",
+   "cite": "F04",
+   "who": "Patanjali Foods",
+   "heading": "Patanjali Foods fell to ₹294.60, a one-year low",
+   "dek": "Patanjali Foods had just paused its share buyback.",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "cooking-oil bottles on a shop shelf",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   }
+  },
+  {
+   "n": 6,
+   "component": "BODY 3",
+   "cite": "F05",
+   "who": "Banks",
+   "heading": "Banks must repay 6.7 trillion rupees by March",
+   "dek": "Banks need cash to return these deposits.",
+   "block": "numbered",
+   "copy": [],
+   "picture": {
+    "subject": "the Reserve Bank of India building",
+    "kind": "place",
+    "why": "the literal thing this slide is about"
+   },
+   "items": [
+    "Big deposits end by March 31",
+    "Cash is already short",
+    "The RBI is asking for plans"
+   ]
+  },
+  {
+   "n": 7,
+   "component": "CLOSING",
+   "cite": "F07",
+   "who": "Patanjali Foods",
+   "heading": "Patanjali Foods' board meets on January 4",
+   "dek": "Patanjali Foods will decide what to offer holders.",
+   "block": "bullets",
+   "copy": [],
+   "picture": {
+    "subject": "a boardroom table",
+    "kind": "place",
+    "why": "the literal thing this slide is about"
+   },
+   "items": [
+    "The old plan was ₹965 crore",
+    "New terms come on January 4",
+    "Holders wait until then"
+   ]
+  },
+  {
+   "n": 8,
+   "component": "CTA",
+   "dek": "Follow The Rupee Magazine to learn who sold Adani Enterprises."
+  }
+ ],
+ "structure": {
+  "HOOK": "Adani Enterprises fell up to 9% in one morning",
+  "LOCK-IN": {
+   "type": "contrast",
+   "text": "Bank Nifty fell harder than Nifty 50"
+  },
+  "BODY 1": {
+   "slides": [
+    3
+   ],
+   "insight": "The price moved before anyone knew the seller"
+  },
+  "REHOOK 1": "Hindustan Aeronautics rose 7% on a fighter jet",
+  "BODY 2": {
+   "slides": [
+    5,
+    6
+   ],
+   "insight": "Two different squeezes, one on a share and one on banks"
+  },
+  "CLOSING": "Patanjali Foods' board meets on January 4",
+  "CTA": "The seller's name comes out next"
+ },
+ "picks": [
+  {
+   "key": "F01",
+   "why": "moved today"
+  },
+  {
+   "key": "F02",
+   "why": "moved today"
+  },
+  {
+   "key": "F03",
+   "why": "moved today"
+  },
+  {
+   "key": "F04",
+   "why": "moved today"
+  },
+  {
+   "key": "F07",
+   "why": "moved today"
+  }
+ ],
+ "caption": "Adani Enterprises fell up to 9% after one ₹10,682 crore trade.",
+ "follow": {
+  "slide3": "Follow The Rupee Magazine for the name behind the sale",
+  "last": "The seller's name comes out next"
+ }
+}
