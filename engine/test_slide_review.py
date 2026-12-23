@@ -49,6 +49,17 @@ class SlideReviewTests(unittest.TestCase):
                   "motion": {"review": "pass: the chain turns while the frame and ground stay still"}}
         (root / "cold-read.json").write_text(json.dumps(review))
         self.assertEqual(slide_review.from_review(root), [])
+        # a second review of other slides has no word on the loop: the passing one in poster.json counts, a refused one never (E-184)
+        import cold_read
+        from unittest import mock
+        motion = review.pop("motion")
+        (root / "cold-read.json").write_text(json.dumps(review))
+        with mock.patch.object(cold_read, "motion_part", return_value=(root, "")):
+            (root / "poster.json").write_text(json.dumps({"motion": motion}))
+            self.assertEqual(slide_review.from_review(root), [])
+            (root / "poster.json").write_text(json.dumps({"motion": {"review": "fail: the chain leaves a hole beside the frame"}}))
+            self.assertIn("motion1", slide_review.from_review(root)[0])
+        review["motion"] = motion
         del review["desk"]["slide3"]
         (root / "cold-read.json").write_text(json.dumps(review))
         self.assertIn("slide3Visual", slide_review.from_review(root)[0])       # never invented

@@ -119,3 +119,21 @@ def test_certify_passes_only_reader_lines_that_were_accepted(monkeypatch, tmp_pa
     assert produce_end.certify(SLUG) == 0
     monkeypatch.setattr(cold_read, "problems", lambda dd: ["the fresh read is for older exports"])
     assert produce_end.certify(SLUG) == 1
+
+
+@pytest.mark.parametrize("change,paid", [({}, 0), ({"retry": False}, 1), ({"recheck": None}, 1), ({"lines": []}, 1)])
+def test_a_saved_second_review_with_only_confusions_is_not_bought_again(tmp_path, monkeypatch, change, paid):
+    """run 15 of premarket-2026-12-23: a new request finishes from the saved verdict, and only from one made after a repair round (E-184)"""
+    d, log, runner, _ = controller(tmp_path, monkeypatch, {"retry": False, "fixed": [], "left": []}, "review", times=9)
+    produce.run(SLUG, runner, d, repair=produce.repair_round, stop_after="loop")
+    lines = change.get("lines", ["slide 4: ‘basis points’ — term not explained"])
+    monkeypatch.setattr(reader_accept, "accept", lambda slug, dd: lines)
+    (d / "cold-read.json").write_text(json.dumps({"recheck": change.get("recheck", {"slides": [4]})}))
+    (d / "desk.md").write_text("x")
+    (d / ".repair-round.json").write_text(json.dumps({"req": "the build before", "stages": {"review": {"status": "done", "retry": change.get("retry", True)}}}))
+    (d / ".produce-review.json").write_text(json.dumps({"step": "review", "status": "failed", "problems": ["x"]}))
+    before = log.count("review")
+    rows = produce.run(SLUG, runner, d, repair=produce.repair_round)
+    assert (log.count("review") > before) == bool(paid)
+    if not paid:
+        assert rows[-1].step == "done" and rows[-1].status == "done"

@@ -466,6 +466,18 @@ def reader_only(slug, st, d, r):
     return StepResult(st.name, "done", ["needs-repair (fresh reader only): " + x for x in lines])
 
 
+def reviewed_after_repair(slug, st, d):
+    """the saved second review of these very exports, made after a repair round, leaves only what reader_only() accepts → the stage is done
+    without a call. A new request would buy a whole new review, with other findings and another round, for a post that had its answer
+    (run 15 of premarket-2026-12-23, E-184)"""
+    import repair_round as rr
+    row = (rr.read(rr.state_file(d)).get("stages") or {}).get("review") or {}
+    if not (row.get("status") == "done" and row.get("retry") and rr.read(d / "cold-read.json").get("recheck")):
+        return None
+    r = reader_only(slug, st, d, StepResult(st.name, "failed"))
+    return r if r.status == "done" else None
+
+
 def still_only(slug, st, d, r):
     """decision card 2026-12-23 ("Yes, finish as needs-repair"): both cover clips refused and nothing else open → the post goes on
     with its still cover, as needs-repair with the missing animation named (engine/still_cover.py)"""
@@ -531,8 +543,10 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=Non
                 took = f"no new take of the refused loop: {type(exc).__name__} {str(exc)[:120]}"
             if took:
                 print(took)
-        r = run_stage(slug, st, runner, d, reuse=(not upstream_ran or st.name in keep) and not always and st.name not in redo,
-                      fresh=st.name in redo, on_dispatch=lambda: outdate(d, later, st.name))
+        kept = reviewed_after_repair(slug, st, d) if st.name == "review" and repair is repair_round and not upstream_ran and \
+            st.name not in redo and state_of(d, st.name).get("status") == "failed" else None
+        r = kept or run_stage(slug, st, runner, d, reuse=(not upstream_ran or st.name in keep) and not always and st.name not in redo,
+                              fresh=st.name in redo, on_dispatch=lambda: outdate(d, later, st.name))
         out.append(r)
         if r.status == "blocked" and repair is repair_round and st.name in ("render", "loop", "review") and not upstream_ran:
             r = unrepaired(slug, st, d, r)
