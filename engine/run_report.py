@@ -286,7 +286,11 @@ PICTURES = ("seedream", "seedance")
 # what one finished carousel may use (ChatGPT's scorecard of 2026-12-23): for the report, nothing stops a run
 CARD = (("DeepSeek calls", "deepseek_calls", 5), ("DeepSeek tokens", "deepseek_tokens", 50_000), ("Sol calls", "sol_calls", 2),
         ("Opus calls", "opus_calls", 2), ("Sonnet review calls", "review_calls", 1), ("Claude session %", "claude_pct", 5),
-        ("Codex session %", "codex_pct", 3), ("Agent shell commands", "commands", 0), ("Spend $", "usd", 0.35), ("Minutes", "minutes", 15))
+        ("Codex session %", "codex_pct", 3), ("Agent shell commands", "commands", 0),
+        # pictures and video on their own lines, so a saving in one provider that turns up in another is seen (Archit, 2026-12-23):
+        # two covers and five slide pictures; one half-length clip, or none when code moves the cover
+        ("Pictures bought", "pictures", 7), ("Pictures $", "pictures_usd", 0.14), ("Video clips bought", "clips", 1),
+        ("Video $", "video_usd", 0.045), ("Total spend $", "usd", 0.20), ("Minutes", "minutes", 15))
 
 
 def stage_rows(root, slug, run):
@@ -363,6 +367,9 @@ def measure(run, root=HERE):
            "review_calls": sum(r["calls"] for s, r in pairs if s == "review"),
            "claude_pct": total_or_none(r["session_pct"] for r in claude), "codex_pct": got["codex_session_pct"] if sol or dark else 0,
            "commands": n([r for r in models if r["model"] not in PICTURES], "commands") or (None if dark else 0),
+           **{k: v for name, many, usd in (("seedream", "pictures", "pictures_usd"), ("seedance", "clips", "video_usd"))
+              for k, v in ((many, n(pick(lambda r: r["model"] == name and r["usd"] != 0), "calls")),  # noqa: B023
+                           (usd, round(n(pick(lambda r: r["model"] == name), "usd"), 4)))},  # noqa: B023
            "usd": round(n(models, "usd"), 4)}
     floor = ["sol_calls", "commands"] if dark else []
     lost = re.search(r"deepseek (\d+) called, not metered", got["reconciled"] or "")
@@ -449,7 +456,9 @@ def whole_post(slug, root=HERE):
     use = {"deepseek_calls": part("deepseek")["requests"], "deepseek_tokens": part("deepseek")["tokens"], "sol_calls": part("sol")["calls"] + missing,
            "opus_calls": part("opus")["calls"], "review_calls": part("review")["calls"], "claude_pct": round(part("claude")["session_pct"], 1),
            "codex_pct": round(part("codex")["session_pct"], 1),
-           "commands": sum(part(k)["commands"] for k in ("agents", "claude", "codex")), "usd": round(post_cost.dollars(t), 4),
+           "commands": sum(part(k)["commands"] for k in ("agents", "claude", "codex")),
+           "pictures": part("seedream")["calls"], "pictures_usd": round(part("seedream")["usd"], 4), "clips": part("seedance")["calls"],
+           "video_usd": round(part("seedance")["usd"], 4), "usd": round(post_cost.dollars(t), 4),
            "minutes": round(minutes, 1)}
     unknown = [f"{n} {what}" for n, what in ((dark, "build(s) steered by an agent whose own tokens and commands"), (unread, "build(s) whose Codex share"),
                                             (part("claude")["not_read"], "Claude call(s) whose session share"),
@@ -479,7 +488,7 @@ def figure(x, key):
     v = x["use"][key]
     if v is None:
         return "not recorded"
-    return ("at least " if key in x["floor"] else "") + (f"{v:.3f}" if key == "usd" else f"{v:g}" if isinstance(v, float) else f"{v:,}")
+    return ("at least " if key in x["floor"] else "") + (f"{v:.3f}" if key.endswith("usd") else f"{v:g}" if isinstance(v, float) else f"{v:,}")
 
 
 def card_lines(c):

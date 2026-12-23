@@ -1,0 +1,150 @@
+"""engine/soft_motion.py — a soft cover subject moves for free (Archit, 2026-12-23: picture and video spend must fall, not move from one
+provider to another; switch economics.budget.phase_slugs "18_free_motion").
+
+On 22 and 23 December seven cover clips cost $0.62 and one is in use: takes too small to see, a balloon that flew through the words,
+chips that melted. Cloth, a balloon or a tree only has to breathe where it stands, and code can do that to the cover's own pixels: a
+smooth bend of the finished plate, so nothing melts, doubles, leaves or loses sharpness, and the last frame flows into the first.
+
+This is not the sliding crop E-090 rules out: no piece is cut out and nothing travels. The subject bends most in its middle and not at
+all where it stands; the plain ground around it stretches by the same few pixels. A rigid thing beside it is held still.
+
+It is used only when the cover's own action names a soft thing first, code finds that thing alone on a plain ground, and it is large
+enough to see. poster.py judges the result with every check a bought clip gets, and the Sonnet review looks at it. Anything else, and
+any refusal, goes to Seedance as before.
+"""
+import re
+import subprocess
+
+PHASE = "18_free_motion"
+MODEL = "soft-motion"
+CLOTH = r"cloth|fabric|silk|drapes?|curtains?|flags?|banners?|ribbons?|sails?|tarpaulin"
+SWAY = r"balloon|trees?|plant|sapling|bush|crops?|wheat|stalks?|tent|canopy"
+RIGID = r"\b(?:collid|crash|knock|hits?\b|break|snap|tear|burst|pops?\b|falls?\b|drops?\b|cut|opens?\b|flies|lifts? off|tak(?:es|ing) off|rises? out)"
+SMALL, LARGE = 0.08, 0.55      # share of the picture the subject may take: under it nobody sees it, over it no plain ground is left
+FPS, FRAMES = 25, 75           # one breath of 3 s, seamless by construction; slide 1 plays it back to back
+STEPS = {"cloth": (3, 4, 5), "sway": (7, 9, 11, 13, 15, 17)}     # bend in pixels of the 270-px picture, smallest visible one first
+PEAK, MEAN = 0.0625, 0.03       # a little over poster.LOOP_PEAK / LOOP_MEAN, so the judged clip never sits on the line
+W, H = 270, 338
+
+
+def on(slug):
+    import post_budget
+    return post_budget.phase_on(PHASE, slug.split("-cover")[0])
+
+
+def kind(action):
+    """("cloth" | "sway", its word) when the first thing the action moves is soft and stays where it stands, else (None, why)"""
+    first = re.split(r";|\.|, while | while | as the ", str(action or ""))[0].lower()
+    if re.search(RIGID, first):
+        return None, "the action is a contact, a fall or a flight"
+    found = [(m.start(), k, m[0]) for k, words in (("cloth", CLOTH), ("sway", SWAY)) if (m := re.search(rf"\b(?:{words})\b", first))]
+    if not found:
+        return None, "the action names nothing soft"
+    return min(found)[1:]                          # "the balloon cloth swells" is the balloon
+
+
+def subject(img, many=False):
+    """mask (270 × 338) of the largest thing that stands out from the plain ground by colour; many: its like-sized companions too"""
+    import cv2
+    import numpy as np
+    lab = cv2.cvtColor(cv2.resize(img, (W, H), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2LAB).astype(np.float32)
+    ground = cv2.GaussianBlur(np.median(lab, axis=1, keepdims=True), (1, 41), 0).reshape(H, 1, 3)
+    far = cv2.GaussianBlur(np.linalg.norm((lab - ground) * [.6, 1.4, 1.4], axis=2), (5, 5), 0)
+    cut, _ = cv2.threshold(np.clip(far, 0, 255).astype("uint8"), 0, 255, cv2.THRESH_OTSU)
+    mask = cv2.morphologyEx((far > max(14, cut)).astype("uint8"), cv2.MORPH_CLOSE, np.ones((7, 7)))
+    _, label, stat, _ = cv2.connectedComponentsWithStats(mask)
+    order = sorted(range(1, len(stat)), key=lambda i: -stat[i][4])
+    if not order:
+        return np.zeros((H, W), "uint8")
+    keep = [i for i in order if stat[i][4] >= 0.35 * stat[order[0]][4]] if many else order[:1]
+    return np.isin(label, keep).astype("uint8")
+
+
+def held(img, mask):
+    """0…1 weight that is 0 on the hard-edged things beside the subject, so a pedestal never bends with the cloth it holds"""
+    import cv2
+    import numpy as np
+    grey = cv2.cvtColor(cv2.resize(img, (W, H), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY).astype(np.float32)
+    edge = np.hypot(cv2.Sobel(grey, cv2.CV_32F, 1, 0), cv2.Sobel(grey, cv2.CV_32F, 0, 1))
+    things = ((edge > 45) * (1 - cv2.dilate(mask, np.ones((5, 5))))).astype("uint8")
+    things = cv2.morphologyEx(cv2.morphologyEx(things, cv2.MORPH_CLOSE, np.ones((11, 11))), cv2.MORPH_OPEN, np.ones((5, 5)))
+    if not things.any():
+        return np.ones((H, W), np.float32)
+    far = np.clip((cv2.distanceTransform(1 - things, cv2.DIST_L2, 5) - 2) / 22, 0, 1).astype(np.float32)
+    return far * far * (3 - 2 * far)
+
+
+def bend(how, mask, hold, t, amp):
+    """the displacement (dx, dy) at phase t of the loop, zero at t = 0: a wave that runs along the cloth, or a sway and a breath from
+    the foot up"""
+    import cv2
+    import numpy as np
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    ys, xs = np.nonzero(mask)
+    cx, cy, a = xs.mean(), ys.mean(), 2 * np.pi * t
+    soft = cv2.GaussianBlur(cv2.dilate(mask, np.ones((9, 9))).astype(np.float32), (0, 0), 6) * hold
+    if how == "cloth":
+        spread, axes = np.linalg.eigh(np.cov(np.stack([xs - cx, ys - cy])))
+        ax = axes[:, 1]
+        s, long = (xx - cx) * ax[0] + (yy - cy) * ax[1], max(40.0, 4 * np.sqrt(spread[1]))
+        wave = lambda b: (np.sin(2 * np.pi * s / (long * .55) - b) * .8 + np.sin(2 * np.pi * s / (long * .31) - 2 * b + 1.3) * .35)  # noqa: E731
+        w = amp * (wave(a) - wave(0)) * soft
+        return -ax[1] * w, ax[0] * w
+    foot, top, size = ys.max(), ys.min(), np.sqrt(len(xs))
+    up, breath = np.clip((foot - yy) / max(1, foot - top), 0, 1), (1 - np.cos(a)) / 2
+    ripple = lambda b: np.sin(5.65 * (yy - cy) / size - b)  # noqa: E731
+    dx = up * (amp * 1.1 * np.sin(a) + (xx - cx) * .015 * amp * breath + amp * .35 * (ripple(a) - ripple(0)))
+    return dx * soft, (yy - foot) * .006 * amp * breath * soft
+
+
+def frames(img, how, mask, hold, amp, size=None, count=FRAMES):
+    """the loop's frames, bent from the plate itself (never from the frame before, so nothing softens)"""
+    import cv2
+    import numpy as np
+    h, w = img.shape[:2]
+    if size:
+        w, h = size
+        img = cv2.resize(img, size, interpolation=cv2.INTER_AREA)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    for k in range(count):
+        dx, dy = (cv2.resize(v.astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC) for v in bend(how, mask, hold, k / count, amp))
+        yield cv2.remap(img, xx - dx * w / W, yy - dy * h / H, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+
+
+def make(plate, action, out):
+    """write the loop of the plate → {"action": what it shows, "seconds": …} or {"why": why this cover needs a bought clip}"""
+    import cv2
+    import numpy as np
+    import poster
+    how, word = kind(action)
+    if not how:
+        return {"why": word}
+    img = cv2.imread(str(plate))
+    mask = subject(img, many=how == "cloth")
+    share = float(mask.mean())
+    if not SMALL <= share <= LARGE:
+        return {"why": f"the {word} takes {share:.0%} of the picture, wanted {SMALL:.0%} to {LARGE:.0%}"}
+    hold = held(img, mask) if how == "cloth" else np.ones((H, W), np.float32)
+    for amp in STEPS[how]:
+        grey = [cv2.cvtColor(f, cv2.COLOR_BGR2GRAY) for f in frames(img, how, mask, hold, amp, size=(216, 270))]
+        peak, mean = poster.loop_motion(grey)
+        if peak >= PEAK and mean >= MEAN:
+            break
+    else:
+        return {"why": f"the {word} would have to bend too far to be seen (peak {peak:.1%})"}
+    band = poster.loop_band_slide(grey)
+    if poster.loop_alive(grey) < 0.9 or poster.loop_is_push_in(grey) or band[0] >= 0.35:
+        return {"why": f"the {word}'s movement does not read as its own"}
+    h, w = img.shape[:2]
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-",
+                           "-c:v", "libx264", "-crf", "10", "-preset", "veryfast", "-pix_fmt", "yuv444p", str(out)],
+                          stdin=subprocess.PIPE) as p:
+        for f in frames(img, how, mask, hold, amp):
+            p.stdin.write(f.tobytes())
+        p.stdin.close()
+    if p.returncode:
+        return {"why": "ffmpeg could not write the free loop"}
+    does = "ripples softly along its folds" if how == "cloth" else "sways and swells gently from its foot"
+    return {"action": f"The {word} {does} where it stands, in one steady repeating breath; everything else stays still.",
+            "seconds": FRAMES / FPS, "bend": amp, "peak": round(peak, 3)}

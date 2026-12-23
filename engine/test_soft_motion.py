@@ -1,0 +1,90 @@
+"""a soft cover subject moves from its own pixels, for nothing; anything else still goes to a bought clip (E-169)"""
+import json
+from hashlib import sha256
+
+import cv2
+import numpy as np
+import pytest
+
+import poster
+import seedance
+import soft_motion
+
+BALLOON = "The slack coral balloon cloth slowly swells with the breeze and sinks back into its soft dent, while the grass ripples."
+
+
+@pytest.mark.parametrize("action, how", [
+    (BALLOON, "sway"),
+    ("The two silk drapes ripple slowly in a soft breeze around the scale, in a steady cycle.", "cloth"),
+    ("The apple tree sways gently in the wind from its trunk, in a steady cycle.", "sway"),
+    ("Microchips slide one after another down the ramp and knock against the foot of the shutter.", None),
+    ("The balloon lifts off the grass and drifts back in a steady cycle.", None),
+    ("The curtain falls over the counter and rises again in a cycle.", None),
+    ("A thin smoke curls from the exhaust while the flag hangs still.", None),
+])
+def test_only_a_soft_thing_that_stays_put_is_moved_for_free(action, how):
+    assert soft_motion.kind(action)[0] == how
+
+
+def picture(radius=270):
+    """a ribbed ball on a plain ground, a hard box beside it"""
+    img = np.full((1350, 1080, 3), (215, 190, 200), np.uint8)
+    for i in range(9):
+        shade = (40, 60 + 14 * (i % 2) * 6, 215 - 16 * (i % 3))
+        cv2.ellipse(img, (540, 850), (round(radius * (1 - i / 9)), radius), 0, 0, 360, shade, -1)
+    return img
+
+
+COVERS = __import__("pathlib").Path(__file__).parent / "fixtures/covers"
+
+
+@pytest.mark.parametrize("name, action, still", [
+    ("balloon", BALLOON, (slice(0, 250), slice(None))),                                  # the sky the words stand on
+    ("drapes", "The two silk drapes ripple slowly in a soft breeze.", (slice(250, 380), slice(225, 330))),      # the marble pedestal
+])
+def test_the_loop_is_visible_seamless_and_leaves_the_rest_alone(tmp_path, name, action, still):
+    """two real covers at half size; the balloon's had three bought clips, $0.26, before one stood"""
+    out = tmp_path / "loop.mp4"
+    made = soft_motion.make(COVERS / f"{name}-plate.jpg", action, out)
+    assert made.get("action"), made
+    clip, got = cv2.VideoCapture(str(out)), []
+    while (frame := clip.read())[0]:
+        got.append(frame[1])
+    assert len(got) == soft_motion.FRAMES and got[0].shape[:2] == (675, 540)
+    small = [cv2.cvtColor(cv2.resize(f, (216, 270), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY) for f in got]
+    peak, mean = poster.loop_motion(small)
+    assert peak >= poster.LOOP_PEAK and mean >= poster.LOOP_MEAN and poster.loop_alive(small) >= poster.LOOP_ALIVE
+    assert not poster.loop_is_push_in(small) and poster.loop_rect_window(small)[0] < 0.92
+    rest = np.stack([f[still] for f in got[::8]]).astype(int)
+    assert np.abs(rest - rest[0]).mean() <= 1.5
+    unit, seam = poster.loop_unit([f.astype(np.float32) for f in got], "whole")
+    assert len(unit) == soft_motion.FRAMES and seam <= poster.SEAM_MAX
+
+
+def test_a_subject_nobody_would_see_move_is_left_to_a_bought_clip(tmp_path):
+    cv2.imwrite(str(tmp_path / "p.png"), picture(radius=90))
+    made = soft_motion.make(tmp_path / "p.png", BALLOON, tmp_path / "loop.mp4")
+    assert "of the picture" in made["why"] and not (tmp_path / "loop.mp4").exists()
+
+
+def test_a_bought_clip_is_never_replaced_and_a_refused_loop_gets_a_real_take(tmp_path, monkeypatch):
+    monkeypatch.setattr(soft_motion, "on", lambda slug: True)
+    monkeypatch.setattr(soft_motion, "make", lambda *a: {"action": "x", "seconds": 3.0})
+    sent = tmp_path / "sent.png"
+    sent.write_bytes(b"plate")
+    m = {"action": BALLOON, "loop": "cycle"}
+    assert poster.free_clip(tmp_path, "a-cover", m, sent, sent)
+    assert poster.free_clip(tmp_path, "a-cover", {**m, "avoid": "too small"}, sent, sent) is None
+    clip = tmp_path / "assets/seedance/loop.mp4"
+    clip.parent.mkdir(parents=True)
+    clip.write_bytes(b"clip")
+    clip.with_suffix(".seedance.json").write_text(json.dumps({
+        "model": seedance.FAST, "sha256": sha256(b"clip").hexdigest(), "plate_sha256": sha256(b"plate").hexdigest(),
+        "prompt_sha256": sha256(seedance.video_prompt(BALLOON).encode()).hexdigest()}))
+    assert poster.free_clip(tmp_path, "a-cover", m, sent, sent) is None
+
+
+def test_the_short_take_asks_for_half_the_frames_and_one_cycle():
+    assert seedance.payload(seedance.FAST, "p", "uri", seedance.SHORT)["frames"] == 49 and seedance.payload(seedance.FAST, "p", "uri")["frames"] == 97
+    short = seedance.video_prompt(BALLOON, short=True)
+    assert "one full cycle in two seconds" in short and "two full cycles" not in short

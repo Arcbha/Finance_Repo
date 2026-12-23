@@ -202,21 +202,23 @@ def clip_is_paid(pdir):
     import tempfile
     import poster
     import seedance
+    import soft_motion
     d, spec = poster.load(pdir.name)
     m = spec.get("motion") or {}
     if m.get("engine", "seedance") != "seedance":
         return True
     clip = pdir / "assets/seedance/loop.mp4"
-    meta = read(clip.with_suffix(".seedance.json"))
-    if not clip.is_file() or meta.get("sha256") != hashlib.sha256(clip.read_bytes()).hexdigest():
+    if read(pdir / "loop.json").get("model") == soft_motion.MODEL:
+        return True                                # made by code: the new words get it again for nothing
+    if not clip.is_file():
         return False
     with tempfile.TemporaryDirectory() as t:
         plate, sent = Path(t) / "plate.png", Path(t) / "sent.png"
         asyncio.run(poster.shoot_plate(d, spec, Path(t) / "full.png", plate))
         poster.seedance_plate(plate, sent)
-        same_plate = hashlib.sha256(sent.read_bytes()).hexdigest() == meta.get("plate_sha256")
-    prompt = seedance.video_prompt(m.get("action"), m.get("still") or "", m.get("avoid") or "")
-    return same_plate and hashlib.sha256(prompt.encode()).hexdigest() == meta.get("prompt_sha256")
+        plate_sha = hashlib.sha256(sent.read_bytes()).hexdigest()
+    said = (m.get("action"), m.get("still") or "", m.get("avoid") or "")
+    return bool(seedance.bought(clip, plate_sha, [seedance.video_prompt(*said, short=x) for x in (True, False)]))
 
 
 def run_engine(*argv):
