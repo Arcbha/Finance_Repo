@@ -87,12 +87,36 @@ def inbox_urls(slug):
     return [u for u in [j.get("url"), *(j.get("links") or [])] if u]
 
 
+def read_once(d, url):
+    """article.read, once per build request: a page never reads the same twice (adverts, "updated 2 min ago", a refusal that passes),
+    so a build taken up again after a crash sent the model other words and paid for a second answer, reserve articles included"""
+    import article
+    import paid_calls
+    f, req = d / "sources/read.json", paid_calls.request_id()
+    try:
+        kept = json.loads(f.read_text())
+    except (OSError, ValueError):
+        kept = {}
+    if not req:
+        return article.read(url)
+    pages = kept["pages"] if kept.get("req") == req else {}
+    if url not in pages:
+        try:
+            data, method = article.read(url)
+            pages[url] = {"method": method, "data": {k: data.get(k) for k in ("headline", "published", "paragraphs", "domain", "words")}}
+        except Exception as exc:  # noqa: BLE001 — a refusal is an answer too
+            pages[url] = {"refused": str(exc)[:200]}
+        paid_calls.write_json(f, {"req": req, "pages": pages})
+    if "refused" in pages[url]:
+        raise OSError(pages[url]["refused"])
+    return pages[url]["data"], pages[url]["method"]
+
+
 def sources(slug, urls, fresh=False):
     """fetch each link once per edition. fresh (a stage redone on request): the registry holds only THESE links, in this order
     (2026-12-22, test 11 of premarket-2026-12-22: draft() reads the first ten ids, so an afternoon run's articles crowded out the
     ones just gathered); a link that refused earlier is tried again, and one that refuses now keeps its earlier text, marked.
     RM_PAID_FRESH=0 (engine/produce.py resuming a crash) keeps the texts this request already read, so its saved answer still fits."""
-    import article
     d = folder(slug)
     sd = d / "sources"
     sd.mkdir(exist_ok=True)
@@ -106,7 +130,7 @@ def sources(slug, urls, fresh=False):
             continue                                      # fetched once per edition, never again
         sid = f"S{max([int(re.sub(r'[^0-9]', '', r['id']) or 0) for r in reg], default=0) + 1:02d}"
         try:
-            data, method = article.read(url)
+            data, method = read_once(d, url)
         except Exception as exc:                          # noqa: BLE001 — a refusing site is logged, the next source goes on
             reg.append({"id": sid, "url": url, "ok": False, "why": str(exc)[:200]})
             continue
@@ -123,7 +147,6 @@ def sources(slug, urls, fresh=False):
 
 
 def refreshed(d, urls, have):
-    import article
     sd = d / "sources"
     saved = {u: (sd / f"{r['id']}.md").read_text() for u, r in have.items() if r.get("ok") and (sd / f"{r['id']}.md").is_file()}
     reg, texts = [], {}
@@ -134,7 +157,7 @@ def refreshed(d, urls, have):
             reg.append({**have[url], "id": sid})
             continue
         try:
-            data, method = article.read(url)
+            data, method = read_once(d, url)
             body = "\n\n".join(data.get("paragraphs") or [])
             texts[sid] = f"# {data.get('headline', '')}\n{data.get('published', '')}\n\n{body}\n"
             reg.append({"id": sid, "url": url, "ok": True, "domain": data.get("domain"), "headline": data.get("headline"),

@@ -705,6 +705,9 @@ def call_role_server(role, brief):
         client.sendall(request + b"\n")
         with client.makefile("rb") as stream:
             response = json.loads(stream.readline())
+    if role in ("seedream-image", "seedance-video") and response.get("path") and not response.get("reused") and os.environ.get("SLUG"):
+        import run_save
+        run_save.push(os.environ["SLUG"])       # paid for and on this machine only until now
     return response
 
 

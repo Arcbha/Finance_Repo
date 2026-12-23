@@ -431,3 +431,20 @@ def test_an_unexpected_picture_error_names_its_line():
         json.loads("{")
     except ValueError as exc:
         assert studio_role.where(exc).startswith("JSONDecodeError at test_failure_paths.py:")
+
+
+def test_a_review_that_opens_its_files_is_not_paid_for_twice(tmp_path, monkeypatch):
+    """the review outside the inline switch had no saved answer: a run that died after it bought it again (E-145)"""
+    import cold_read
+    import studio_role
+    d = tmp_path / "studio/carousels/p"
+    d.mkdir(parents=True)
+    (d / "01.jpg").write_bytes(b"slide")
+    asked = []
+    monkeypatch.setattr(cold_read, "ROOT", tmp_path)
+    monkeypatch.setattr(cold_read, "folder", lambda slug: d)
+    monkeypatch.setattr(studio_role, "call_role_server", lambda role, brief: asked.append(role) or {"model": "sonnet", "result": "{}"})
+    text = "Read these pictures:\n- studio/carousels/p/01.jpg\nReply with JSON."
+    assert not cold_read.ask_reading("p", text)[2] and cold_read.ask_reading("p", text)[2]
+    (d / "01.jpg").write_bytes(b"another slide")
+    assert not cold_read.ask_reading("p", text)[2] and len(asked) == 2

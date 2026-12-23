@@ -62,3 +62,20 @@ def test_the_top_stories_are_the_ones_kept(post):
     reg = fact_pack.sources("p", [f"u{i}" for i in range(fact_pack.MAX_SOURCES + 3)], fresh=True)
     assert sorted(fact_pack.source_texts("p")) == [f"S{i:02d}" for i in range(1, fact_pack.MAX_SOURCES + 1)]
     assert [r["id"] for r in reg if r.get("reserve")] == [f"S{fact_pack.MAX_SOURCES + i}" for i in (1, 2, 3)]
+
+
+def test_a_build_request_reads_each_page_once(post, monkeypatch):
+    """a crash after the paid answer: the next run must send the same words, reserve articles and refusals included, also in a redo"""
+    d, read = post
+    monkeypatch.setenv("REQ", "build-1")
+    monkeypatch.setenv("RM_PAID_FRESH", "1")
+
+    def stage():
+        fact_pack.sources("p", ["keep", "refuse", "new"], fresh=True)
+        fact_pack.sources("p", ["reserve"])
+        return fact_pack.source_texts("p")
+    first = stage()
+    assert read == ["keep", "refuse", "new", "reserve"] and len(first) == 3
+    assert stage() == first and len(read) == 4
+    monkeypatch.setenv("REQ", "build-2")
+    assert stage() != first and len(read) == 8
