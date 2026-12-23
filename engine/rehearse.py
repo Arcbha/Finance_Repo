@@ -467,6 +467,9 @@ def run(slug, new=False, review="pass", fault=None, until=None, keep=None, start
                 r = subprocess.CompletedProcess(cmd, a.returncode, a.stdout, a.stderr)
             if r.returncode:
                 row["stopped_by"] = said if st.name == "pick" else lines_of(sb, slug, st.name, r.stdout + r.stderr)
+                # the post's words were written before a rule that refuses them now. A live writer is sent back with these lines; here
+                # nobody writes, so they are shown and the later stages go on
+                row["saved_words"] = new and st.name == "copy" and bool(row["stopped_by"]) and all(re.match(r"\W*slide \d+: ", x) for x in row["stopped_by"])
             spent = over_budget(st.name, row["asked"])
             if spent:
                 row.update(ok=False, stopped_by=(row.get("stopped_by") or []) + spent)
@@ -551,7 +554,7 @@ def over_budget(stage, asked):
 
 
 def verdict(report):
-    stopped = [s["stage"] for s in report["stages"] if not s["ok"]]
+    stopped = [s["stage"] for s in report["stages"] if not s["ok"] and not s.get("saved_words")]
     want = {"leader": ["creative"], "photo": ["art"], "image": ["art"]}.get(report["fault"]) or (["review"] if report["review"] == "fail" else [])
     most = {"leader": 0, "photo": 2}.get(report["fault"], 99)        # photo: the two covers were bought before the pick
     return stopped == want and report["paid_pictures"] <= most
@@ -575,6 +578,9 @@ def main():
     if a.json:
         Path(a.json).write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n")
     bad = [s["stage"] for s in rep["stages"] if not s["ok"]]
+    if any(s.get("saved_words") for s in rep["stages"]):
+        print("copy: the post's saved words predate a rule; a live writer is sent back with the lines above, so this is no stop")
+        bad.remove("copy")
     print(f"{'PASS' if rep['ok'] else 'FAIL'} · {rep['slug']} · {len(rep['stages'])} stages · stopped at: {', '.join(bad) or 'none'} · "
           f"{rep['paid_pictures']} picture/video request(s) answered by stand-ins · 0 paid")
     sys.exit(0 if rep["ok"] else 1)

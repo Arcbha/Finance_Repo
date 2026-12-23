@@ -344,6 +344,9 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
         row = {"n": n, "word_limit": copy_limit(s), "slot": s.get("slot"), "kind": s.get("kind"), "role": s.get("role") or s.get("kicker"), "cite": cites(s), "who": s.get("who"),
                "fixed_block": s.get("block") if s.get("blockFixed") else None,
                "neighbour_layouts": [x.get("layout") for x in (sl[n - 2] if n > 1 else {}, sl[n] if n < len(sl) else {}) if x.get("layout")]}
+        import allocation
+        if allocation.support(s):
+            row["more_facts_of_this_story"] = allocation.support(s)          # fill a thin slide with these, never with another slide's story
         if s.get("lockedCopy"):
             row["keep_verbatim"] = s["lockedCopy"]
             remaining = max(0, row["word_limit"] - visible_words(dict(s, block=None)) - gift_words(slug, n, s))
