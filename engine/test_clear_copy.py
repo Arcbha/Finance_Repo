@@ -145,3 +145,19 @@ def test_a_figure_told_a_clause_after_its_owner():
     src = "Nvidia was one of the biggest drags on the market, with shares of the artificial intelligence (AI) chipmaker falling 5.3%."
     assert fig_meaning.backs("Nvidia shares fell 5.3% in Tuesday's trade", src)
     assert not fig_meaning.backs("Micron shares fell 5.3% in Tuesday's trade", src + " Broadcom fell 5.3% in Tuesday's trade.")
+
+
+def test_an_empty_row_cell_never_reaches_the_slide():
+    """test 20 (2026-12-23): "change": null in every row printed "None" on three slides"""
+    spec = {"slides": [{}, {"block": "rows"}]}
+    slide_build.merge(spec, [2], {"2": {"rows": [{"name": "Price", "value": "₹425", "change": None}, {"name": "Size", "value": "None"}],
+                                        "copy": [None, "Real words."]}})
+    assert spec["slides"][1]["rows"] == [{"name": "Price", "value": "₹425"}, {"name": "Size"}]        # the row check then asks for the value
+    assert spec["slides"][1]["copy"] == ["Real words."]
+
+
+def test_a_table_row_draws_one_rule():
+    from pathlib import Path
+    css = (Path(cc.__file__).parent / "runtime/grammar.css").read_text()
+    row = css.split(".g-rows>div{")[1].split("}")[0]
+    assert "border-bottom" in row and "display:contents" not in row

@@ -23,7 +23,7 @@ def test_a_reading_that_stays_is_written_back_into_the_notes(tmp_path, monkeypat
 
 
 def test_a_render_puts_the_saved_reading_back_without_fetching(tmp_path, monkeypatch):
-    """test 20 resumed from render: the facts stage did not run again and notes.md had lost the F90 row (E-156)"""
+    """test 20 resumed from render: the facts stage did not run again and notes.md had lost the F90 row (E-157)"""
     slug = "premarket-2026-12-23-v9"
     d = tmp_path / "studio/carousels" / slug
     d.mkdir(parents=True)

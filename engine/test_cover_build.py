@@ -77,6 +77,13 @@ class CoverBuild(unittest.TestCase):
         self.assertEqual(cover_build.settle(o, im, COLOR), [])
         self.assertEqual(o["dek"]["y"], 508)
 
+    def test_small_type_a_hair_over_the_line_takes_the_darker_ink(self):
+        """4.6:1 passed on one machine and failed the pixel gate on GitHub (E-155)"""
+        o, _ = self.balloon(700)
+        im = Image.new("RGB", (1080, 1350), "#D6CDEB")
+        notes = cover_build.settle(o, im, COLOR)
+        self.assertEqual((o["label"].get("ink"), len(notes)), ("type", 1), notes)
+
     def test_words_never_sit_on_art(self):
         flat = Image.new("RGB", (1080, 1350), "#EDEDE9")
         o = option("a", "same-art")

@@ -203,7 +203,7 @@ def add_to_notes(slug, r):
 def keep(slug):
     """before a render: the saved reading's row back into notes.md when a later step wrote the notes again without it. No fetch:
     the slides already print this reading. Test 20 resumed from render (2026-12-23): the facts stage that writes the row did not
-    run again, notes.md had lost it, and "Two real sources" failed on F90 a second time (E-156)"""
+    run again, notes.md had lost it, and "Two real sources" failed on F90 a second time (E-157)"""
     r = reading(slug)
     p = ROOT / "studio/carousels" / slug / "notes.md"
     if not slug.startswith("premarket-") or not r or not p.is_file():
