@@ -220,6 +220,20 @@ def chrome_colors(s, n, color):
     return {"wm": T["ink"], "brand": brand, "swipe": T["soft"], "wmBg": T["ground"], "swipeBg": T["ground"]}
 
 
+def who_is_it(pic):
+    """"Anil Agarwal · Vedanta" for a leader's photo (engine/leaders.py names the file after the person); "" for any other picture"""
+    import leaders
+    stem = Path(pic or "").stem
+    if not stem.startswith("leader-"):
+        return ""
+    for g in json.loads((ROOT / "studio/leaders.json").read_text())["groups"]:
+        for f in g["faces"]:
+            name = leaders.bare(leaders.face_name(f))
+            if re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") == stem[len("leader-"):]:
+                return name if g["name"].lower() in name.lower() else f"{name} · {g['name']}"
+    return ""
+
+
 def section(s, n, N, color, d):
     custom = d / "build" / f"custom-{n}.html"
     if custom.exists():
@@ -243,6 +257,10 @@ def section(s, n, N, color, d):
     follow = (s.get("follow3") or (s.get("follow") if isinstance(s.get("follow"), str) else None)) if n == 3 else None
     bottom = FOOT + (150 if follow else 0)
     inner = text_zone(s, T, narrow=comp in ("right", "left"), center=comp == "poster")
+    # the review could not tell whose photo it was (premarket-2026-12-23, slide 5): the name stands at the head of the words
+    who = who_is_it(pic)
+    if who:
+        inner = f'<p class="cz-who">{html.escape(who)}</p>{inner}'
     if comp == "poster":
         body = (f'{img and f"<div class=cz-picbox>{img}</div>"}<div class="cz-text center"><div class="g-plate">{inner}'
                 f'<div class="cz-logo">{logo()}</div></div></div>')
@@ -287,6 +305,7 @@ CSS = """
   .cz-text.statement .g-title{font-size:96px}
   .cz-text.center{text-align:center}
   .cz-text.center .g-dek,.cz-text.center .g-para{margin-left:auto;margin-right:auto}
+  .cz-who{margin:0 0 30px;font-size:28px;line-height:1.2;font-weight:700;color:var(--g-soft)}
   .cz-logo{display:flex;justify-content:center;margin-top:40px}
   .cz-row{flex:1 1 auto;display:flex;min-height:0}
   .cz-row.left{flex-direction:row-reverse}

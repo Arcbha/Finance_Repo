@@ -409,7 +409,9 @@ def loop_findings(pdir):
         (n("rect_window", 0) >= 0.92, "a rectangle of the picture moved or darkened as a block"),
         (n("retrace_ratio", 1) < 0.16 and j.get("loop") != "pingpong", "the action ran backwards"),
         (n("band_slide", {}) and slide.get("score", 0) >= 0.35 and abs(slide.get("dx", 0)) + abs(slide.get("dy", 0)) >= 4,
-         "a band of the picture slid as one piece")) if hit]
+         "a band of the picture slid as one piece"),
+        (bool(j.get("crossed")), "the subject rose or drifted into the words above it: it stays where it stands and only its own "
+                                 "surface moves")) if hit]
     if n("type_over_motion", 0) > P.TYPE_OVER_MOTION:      # the words stand on the moving part: another take moves there too
         return [finding("art or engine", "cover loop: the words sit over the moving part", 1)]
     return [finding("animation", "; ".join(bad) or "the camera moved or the clip did not open on the cover", 1)]
@@ -668,11 +670,13 @@ def copy_fixes(d, spec, per_slide, cover=None):
             break
         if not reused:
             book(d, name, usage)
-        again, fixed = {}, {}
+        again_now, again, fixed = bool(again), {}, {}
         for n, found in sorted(todo.items()):
             got = answer.get(str(n))
             patch = got.get("set") if isinstance(got, dict) else None
             note, why = one_answer(spec, n, found, patch, pack, cover)
+            if why and again_now and n > 1 and isinstance(patch, dict) and len(patch) > 1:
+                note, why = by_field(spec, n, found, patch, pack, why)
             if why:
                 again[n] = (patch, why)
             else:
@@ -686,6 +690,18 @@ def copy_fixes(d, spec, per_slide, cover=None):
         if not again:
             break
     return done, {n: why for n, (_, why) in again.items()}
+
+
+def by_field(spec, n, found, patch, pack, why):
+    """the second answer is refused as a whole: the fields that pass on their own are kept, body first. Run 2 of premarket-2026-12-23
+    threw away a clear new paragraph because the dek beside it had lost a figure. A finding that names a figure to remove still needs
+    the whole answer (one_answer refuses while the figure stands). → (what changed, why nothing did)"""
+    notes = []
+    for k in sorted(patch, key=lambda k: k in ("heading", "dek")):
+        note, no = one_answer(spec, n, found, {k: patch[k]}, pack, None)
+        if not no:
+            notes.append(note)
+    return ("; ".join(notes), "") if notes else ("", why)
 
 
 def one_answer(spec, n, found, patch, pack, cover):
@@ -703,6 +719,9 @@ def one_answer(spec, n, found, patch, pack, cover):
         return "cover " + "; ".join(f"{k}: “{said(now[k])}” → “{said(v)}”" for k, v in clean.items()), ""
     if isinstance(patch, dict):
         body, kept = BODY.get(s.get("block")), code_line(s)
+        # one paragraph answered as plain text instead of a list of one: run 2 of premarket-2026-12-23 lost six rewrites to that
+        if body == "copy" and isinstance(patch.get("copy"), str) and patch["copy"].strip():
+            patch = {**patch, "copy": [patch["copy"].strip()]}
         if kept and isinstance(patch.get("copy"), list):
             patch = {**patch, "copy": [x for x in patch["copy"] if "GIFT Nifty" not in str(x)] + [kept]}
         patch = {k: v for k, v in patch.items() if v != s.get(k)}
@@ -842,8 +861,8 @@ def after_failure(slug, stage, d=None):
     changed |= set(renewed)
     fixed += [f"slide {n}: a new picture" for n in renewed]
     refused_clip = "; ".join(re.sub(r"^cover loop: (fail: ?)?", "", f["what"], flags=re.I) for f in clip)
-    if clip and (left or "clip" in current(d).get("bought", [])):
-        left, clip = left + [{**f, "what": f["what"] + " [no new clip: " + ("one was made for this build" if not left else
+    if clip and (blocking(left) or "clip" in current(d).get("bought", [])):
+        left, clip = left + [{**f, "what": f["what"] + " [no new clip: " + ("one was made for this build" if not blocking(left) else
                                                                               "other findings are open") + "]"} for f in clip], []
     if clip:
         save(d, stage, {"status": "running", **paid_calls.stamp()}, bought=["clip"])
@@ -896,7 +915,7 @@ def after_failure(slug, stage, d=None):
         left = found or [finding("engine", f"{stage} failed and named nothing to repair")]
     if any(x.startswith("slide 1: cover ") for x in fixed):
         keep_stages(d, cover["path"])
-    out = {"retry": bool(fixed) and not left, "fixed": fixed, "left": left, "asked": asked}
+    out = {"retry": bool(fixed) and not blocking(left), "fixed": fixed, "left": left, "asked": asked}
     save(d, stage, {"status": "done", **{k: out[k] for k in ("fixed", "left", "asked", "retry")}, "seen": seen, "pictures": renewed})
     shutil.rmtree(start_dir(d), ignore_errors=True)
     return out
@@ -912,13 +931,19 @@ def exported(d):
         return {}
 
 
+def blocking(left):
+    """what is left and still stops the post. The fresh reader's own confusions do not (Archit 2026-12-23, engine/reader_accept.py):
+    counted here, one refused rewrite stopped the new clip and the second look at everything that had been fixed (E-146)"""
+    return [f for f in left if not str(f.get("what", "")).startswith("reader: ")]
+
+
 def pictures_again(d, slug, stage, pictures, clip_spent, left):
     """the refused pictures, one new one each → (what is left, the slides that got one)"""
     done = []
     spent = current(d).get("bought", [])
     again = [n for n in pictures if f"picture-{n}" in spent]
-    if not pictures or left or again or clip_spent:
-        note = "one was made for this build" if again and not left else "other findings are open"
+    if not pictures or blocking(left) or again or clip_spent:
+        note = "one was made for this build" if again and not blocking(left) else "other findings are open"
         return left + [{**f, "what": f"{f['what']} [no new picture: {note}]"} for fs in pictures.values() for f in fs], done
     left = list(left)
     for n, found in sorted(pictures.items()):

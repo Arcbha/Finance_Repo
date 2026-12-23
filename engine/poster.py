@@ -721,6 +721,17 @@ def register_clip(first, plate):
     return best[1], best[0]
 
 
+GHOST_MAX = 0.17               # a cycle's cut may differ from its opening in at most this share of the picture (accepted cycles: ≤ 0.15)
+CROSS_MAX = 0.18               # a moving subject may pass behind at most this share of bare words in any frame
+
+
+def changed_share(a, b, mask=None):
+    """share of the pixels (of the mask) that clearly differ between two frames"""
+    import numpy as np
+    diff = np.abs(a - b).mean(2) > 24
+    return float(diff.mean() if mask is None else (diff & mask).sum() / max(1, mask.sum()))
+
+
 def loop_unit(frames, mode="cycle", fps=25):
     """frames (float arrays, registered, frame 0 ≈ the plate) → (unit, seam): the frames of ONE seamless loop and its seam
     ratio (jump from the last frame into frame 0 ÷ the median frame step; ≤ SEAM_MAX reads as continuous on a phone).
@@ -755,10 +766,11 @@ def loop_unit(frames, mode="cycle", fps=25):
     return unit, seam
 
 
-def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps, tail=8, mode="cycle"):
+def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps, tail=8, mode="cycle", stats=None):
     """every frame = the Seedance frame registered onto the plate, with the poster's type (words, their boxes, [data-static])
     laid back on top, still; cut into one seamless loop unit (loop_unit). Frame 0 is the finished poster.
-    Returns (frame count, clip-vs-plate Δ at frame 0 after registration, seam ratio, type-over-motion share)."""
+    Returns (frame count, clip-vs-plate Δ at frame 0 after registration, seam ratio, type-over-motion share). stats takes the mode
+    used, how far the cut was from the opening (ghost) and the most of the words the subject passed behind in one frame (cross)."""
     import subprocess
     import numpy as np
     from PIL import Image, ImageFilter
@@ -795,6 +807,15 @@ def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps, ta
         reg[k] = plate + (reg[k] - plate) * (k / 3)
     reg[0] = plate.copy()
     unit, seam = loop_unit(reg, mode, fps)
+    # the last frames of a cycle dissolve into the opening: a subject still far from it shows twice, see-through, and the seam reads
+    # perfect (E-146). Such a take plays forward and back instead, as most accepted loops do
+    ghost = changed_share(reg[len(unit) - 1][::4, ::4], reg[0][::4, ::4]) if mode == "cycle" else 0.0
+    if ghost > GHOST_MAX:
+        mode, (unit, seam) = "pingpong", loop_unit(reg, "pingpong", fps)
+    words = np.abs(full - plate).max(2)[::4, ::4] > 24
+    cross = max(changed_share(f[::4, ::4], plate[::4, ::4], words) for f in unit)
+    if stats is not None:
+        stats.update(loop=mode, ghost=round(ghost, 3), cross=round(cross, 3))
     # type over motion (E-091: "boxes for texts should be stationary in a way that it does not overlap with animation areas"):
     # share of the take's motion that happens under the type
     motion = np.zeros((h, w), np.float32)
@@ -881,7 +902,7 @@ def cmd_loop(slug, seconds=4.0, fps=25):
                         "(the engine idles and the body shudders, a thin smoke curls from the exhaust, one glint crosses the "
                         "windscreen). Never parallax, a sliding crop, a moving ground or a zoom (E-090)")
     w, h = spec["size"]
-    delta0, seam, under = None, None, 0.0
+    delta0, seam, under, stats = None, None, 0.0, {}
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         if m["engine"] == "seedance":
@@ -891,8 +912,8 @@ def cmd_loop(slug, seconds=4.0, fps=25):
             sd_plate = d / "loop-plate-sd.png"
             seedance_plate(plate, sd_plate)
             clip, used, last_frame = seedance_clip(d, slug, m, sd_plate.relative_to(ROOT).as_posix())
-            n, delta0, seam, under = composite_clip(clip, full, plate, td, w, h, seconds, fps, mode=m.get("loop", "cycle"))
-            m["model_used"] = used
+            n, delta0, seam, under = composite_clip(clip, full, plate, td, w, h, seconds, fps, mode=m.get("loop", "cycle"), stats=stats)
+            m["model_used"], m["loop"] = used, stats["loop"]
             bakeoff(d, slug, m, full, plate, w, h, seconds, fps)
         else:
             if new:
@@ -928,7 +949,10 @@ def cmd_loop(slug, seconds=4.0, fps=25):
     progresses = retrace >= 0.16 or pingpong     # a pingpong is an oscillation by design (sway, bob, flicker): it may mirror
     seamless = seam is None or seam <= SEAM_MAX
     lively = not new or alive >= LOOP_ALIVE
-    clear = under <= TYPE_OVER_MOTION
+    # words on a box of their own hide what moves behind them
+    bare = not re.search(r'class="(?:hl|dk)"[^>]*background:', html)
+    crossed = bare and stats.get("cross", 0) > CROSS_MAX
+    clear = under <= TYPE_OVER_MOTION and not crossed
     honest = not (new and (window or sliding))
     ok = ok0 and moves and not push_in and progresses and honest and aligned and seamless and lively and clear
     (d / "loop.json").write_text(json.dumps({
@@ -937,6 +961,7 @@ def cmd_loop(slug, seconds=4.0, fps=25):
         "band_slide": {"score": round(slide[0], 3), "band": slide[1], "dx": slide[2], "dy": slide[3]},
         "clip_delta0": None if delta0 is None else round(delta0, 1), "loop": m.get("loop", "cycle"),
         "seam": None if seam is None else round(seam, 2), "alive": round(alive, 3), "type_over_motion": round(under, 3),
+        "ghost": stats.get("ghost"), "cross": stats.get("cross"), "crossed": crossed,
         "unit_seconds": round(n / fps, 2), "ok": ok}) + "\n")
     import audit_learn
     audit_learn.after_audit("loop", slug)
@@ -953,6 +978,7 @@ def cmd_loop(slug, seconds=4.0, fps=25):
           + ("" if lively else " — the action dies out or is too small (the Scotch: only a flame flickered): the hero object "
              "moves continuously across a real area — liquid swirls and laps, steam keeps rising, the figure keeps swaying (E-091)"))
     print(f"{'✓' if clear else '✗'} type sits clear of the motion · {under:.0%} of the motion is under words or their boxes · want ≤ {TYPE_OVER_MOTION:.0%}"
+          + (f" · the subject passes behind {stats['cross']:.0%} of the words, want ≤ {CROSS_MAX:.0%}" if crossed else "")
           + ("" if clear else " — move the text boxes off the moving object, or move the action away from them (E-091)"))
     print(f"{'✓' if moves else '✗'} visible on a phone · peak {peak:.0%} · mean {mean:.1%} · want ≥ {LOOP_PEAK:.0%} peak and ≥ {LOOP_MEAN:.1%} mean"
           + ("" if moves else " — make the action bigger or longer: the object does its thing across a real area"))

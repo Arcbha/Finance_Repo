@@ -332,7 +332,7 @@ def test_a_new_clip_is_never_bought_for_words(cover, monkeypatch):
                             {"slide": 2, "line": "Your slice of the company gets smaller.", "why": "which slice?"}])
     cover.answer = {"1": {"set": {"dek": ["Old owners hold less of it."]}}, "2": {"set": {"copy": ["Each old share is a smaller part now."]}}}
     got = rr.after_failure(SLUG, "review")
-    assert not got["retry"] and "new clip" in got["left"][0]["what"] and ("poster.py", "loop") not in cover.ran
+    assert got["retry"] and "new clip" in got["left"][0]["what"] and ("poster.py", "loop") not in cover.ran
     assert cover.option()["dek"]["lines"] == DEK and (cover.p / "loop.mp4").read_bytes() == b"old loop"
     assert words(cover)[0]["dek"] == DEK[0] and words(cover)[1]["copy"] == ["Each old share is a smaller part now."]
 
@@ -775,3 +775,28 @@ def test_a_new_build_request_draws_a_half_repaired_post_again(post, monkeypatch)
     monkeypatch.setenv("REQ", "build-2")
     assert rr.resume(post.d) and (post.d / "carousel.json").read_text() == before
     assert not (post.d / ".produce-render.json").exists() and not rr.start_dir(post.d).exists()
+
+
+# ---- run 2 of premarket-2026-12-23: the first review of a live story (E-146)
+
+def test_one_paragraph_answered_as_plain_text_is_taken(post):
+    read(post, confusions=[{"slide": 2, "line": "Your slice of the company gets smaller.", "why": "?"}])
+    post.answer = {"2": {"set": {"copy": "Each old share is a smaller part now."}}}
+    assert rr.after_failure(SLUG, "review")["retry"] and words(post)[1]["copy"] == ["Each old share is a smaller part now."]
+
+
+def test_the_good_field_of_a_refused_second_answer_is_kept(post):
+    read(post, confusions=[{"slide": 2, "line": "Your slice of the company gets smaller.", "why": "?"}])
+    post.answer = {"2": {"set": {"copy": ["Each old share is a smaller part now."], "dek": "For Capri shareholders, new shares were sold at ₹999."}}}
+    got = rr.after_failure(SLUG, "review")
+    assert got["retry"] and words(post)[1]["copy"] == ["Each old share is a smaller part now."] and "₹999" not in words(post)[1]["dek"]
+
+
+def test_a_reader_line_that_stays_does_not_stop_the_second_look(post):
+    """Archit's rule lets such a post finish as needs-repair; without the second look the review was for older slides and it could not"""
+    read(post, confusions=[{"slide": 2, "line": "Your slice of the company gets smaller.", "why": "?"},
+                           {"slide": 3, "line": "Your slice of the company gets smaller.", "why": "?"}])
+    post.answer = {"2": {"set": {"copy": ["Each old share is a smaller part now."]}}, "3": {"set": {"copy": ["Shares fell 44%."]}}}
+    got = rr.after_failure(SLUG, "review")
+    assert got["retry"] and [f["slide"] for f in got["left"]] == [3]
+    assert rr.blocking([{"what": "reader: “x” — ?"}, {"what": "desk: remove it"}]) == [{"what": "desk: remove it"}]

@@ -41,10 +41,6 @@
       "who": "Indian retail investors",
       "dek": "Indian retail investors face another rise in global oil prices.",
       "block": "para",
-      "copy": [
-        "Brent rose for a fifth session on Middle East tensions. That is more than $91 a barrel.",
-        "GIFT Nifty was at 25,486.50, -0.01% vs previous close of 25,488.00."
-      ],
       "picture": {
         "subject": "an oil cargo ship leaving a narrow strait at dawn",
         "kind": "literal",
@@ -52,13 +48,13 @@
         "medium": "editorial photograph, warm dawn light, sea haze"
       },
       "heading": "Brent crude climbs above $91 a barrel",
-      "fact": "F12 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions. | Indian retail investors | S03 | — | OK · values 03 12 2026 22 91 · `F90` | GIFT Nifty was at 25,486.50 at 23-Dec-2026 17:41 IST, -0.01% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25486.50 25488.00 -0.01% 25,486.50 25,488.00",
+      "fact": "F12 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions. | Indian retail investors | S03 | — | OK · values 03 12 2026 22 91 · `F90` | GIFT Nifty was at 25,478.00 at 23-Dec-2026 07:38 IST, -0.04% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25478.00 25488.00 -0.04% 25,478.00 25,488.00",
       "slot": "data",
       "marketMoves": {
         "GIFT Nifty": {
           "cite": "F90",
           "previousClose": "25488.00",
-          "value": "25486.50"
+          "value": "25478.00"
         }
       },
       "layout": "stack-top-left",
@@ -97,9 +93,6 @@
       "who": "Indian investors tracking US tech stocks",
       "dek": "Indian investors tracking US tech stocks saw AMD plunge amid a wider chip selloff.",
       "block": "para",
-      "copy": [
-        "Chip stocks fell as a group yesterday, and AMD dropped 8% of its own price on the day. That shows the whole chip group is nervous right now."
-      ],
       "picture": {
         "subject": "the head of a chip-making plant with stacked wafers on a rack",
         "kind": "literal",
@@ -158,9 +151,6 @@
       "who": "Indian retail investors",
       "dek": "Indian retail investors enter today after a weaker Nifty session.",
       "block": "para",
-      "copy": [
-        "The index fell 0.38% of its value, or 97.35 points, on Tuesday. Today's 50 biggest Indian companies open from that weaker base."
-      ],
       "picture": {
         "subject": "the Nifty 50 index board on a trading floor",
         "kind": "literal",
@@ -205,9 +195,6 @@
       "who": "Vedanta Aluminium shareholders",
       "dek": "The board approved purchases worth ₹3,400 crore, giving you a price to compare.",
       "block": "para",
-      "copy": [
-        "The board cleared spending up to ₹3,400 crore to buy back shares at ₹425 each. That price is your reference point for the offer."
-      ],
       "picture": {
         "subject": "share certificates fanned beside a stamped approval ledger",
         "kind": "literal",
@@ -252,9 +239,6 @@
       "who": "Vedanta Aluminium shareholders",
       "dek": "Vedanta Aluminium shareholders saw a fall of 0.39% vs previous close yesterday.",
       "block": "para",
-      "copy": [
-        "The stock ended Tuesday at ₹343.75, down 0.39% of its price from the previous close. That is below the ₹425 the company offered to pay in its buyback."
-      ],
       "picture": {
         "subject": "a Vedanta Aluminium plant with rows of aluminium ingots",
         "kind": "literal",
@@ -305,11 +289,6 @@
         "why": "higher crude prices reach the reader through fuel bills",
         "medium": "photograph, dusk light, close framing"
       },
-      "bullets": [
-        "Brent above $91 a barrel.",
-        "Middle East tensions, a fifth session.",
-        "Shipping and fuel costs may follow."
-      ],
       "heading": "Brent above $91 lifts fuel costs",
       "fact": "F12 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions. | Indian retail investors | S03 | — | OK · values 03 12 2026 22 91",
       "layout": "timeline-rail",
