@@ -1061,3 +1061,83 @@ def test_a_body_the_desk_asked_to_replace_and_nobody_did_is_not_repaired(post, m
     r = rr.after_failure(SLUG, "review")
     assert not r["retry"] and "the body still has the old words" in r["left"][0]["what"]
     assert words(post)[1]["dek"] == only["2"]["set"]["dek"]
+
+
+# ---- the review's own finished words, printed by code (E-192)
+
+@pytest.fixture
+def own(monkeypatch):
+    import reviewer_words
+    monkeypatch.setattr(reviewer_words, "on", lambda slug: True)
+
+
+def finished(post, kind="fixes", **words_):
+    entry = {"slide": 2, "change": "say it in these words", "set": words_}
+    d = {"verdict": "FIX" if kind == "fixes" else "PASS", "voice": "PASS", "fixes": [], "figures": [], kind: [entry]}
+    read(post, score=3, confusions=[{"slide": 2, "line": "Your slice", "why": "what slice?"}], desk=d)
+
+
+@pytest.mark.parametrize("kind", ["fixes", "clearer"])
+def test_the_reviews_finished_words_are_printed_without_a_model(post, own, kind):
+    finished(post, kind, body=["Each old share is a smaller part of the company now."])
+    got = rr.after_failure(SLUG, "review")
+    assert got["retry"] and not got["left"] and not post.asked and post.composed == [[2]]
+    assert words(post)[1]["copy"] == ["Each old share is a smaller part of the company now."]
+
+
+def test_finished_words_that_break_a_rule_go_to_the_writer(post, own):
+    finished(post, body=["Each old share is now worth ₹999."])
+    post.answer = {"2": {"set": {"copy": ["Each old share is a smaller part now."]}}}
+    got = rr.after_failure(SLUG, "review")
+    assert got["retry"] and len(post.asked) == 1 and words(post)[1]["copy"] == ["Each old share is a smaller part now."]
+
+
+def test_a_second_review_with_finished_words_gets_one_more_round_by_code(post, own):
+    finished(post, body=["Each old share is a smaller part of the company now."])
+    assert rr.after_failure(SLUG, "review")["retry"]
+    finished(post, body=["Each old share is a smaller part of the firm now."])
+    assert rr.second_due(post.d)
+    got = rr.after_failure(SLUG, "review")
+    assert got["retry"] and not post.asked and words(post)[1]["copy"] == ["Each old share is a smaller part of the firm now."]
+    finished(post, body=["Every old share is a smaller part of the firm now."])
+    assert not rr.second_due(post.d) and not rr.after_failure(SLUG, "review")["retry"]
+
+
+def test_no_second_round_without_finished_words_or_with_another_owner(post, own):
+    finished(post, body=["Each old share is a smaller part of the company now."])
+    rr.after_failure(SLUG, "review")
+    desk(post, "say what got smaller")
+    assert not rr.second_due(post.d)
+    finished(post, body=["Each old share is a smaller part of the firm now."])
+    rec = json.loads((post.d / "cold-read.json").read_text())
+    rec["motion"] = {"review": "fail: the page tears"}
+    (post.d / "cold-read.json").write_text(json.dumps(rec))
+    assert not rr.second_due(post.d)
+
+
+def test_with_the_switch_off_nothing_of_the_review_changes(post, monkeypatch):
+    import cold_read
+    import recheck
+    import reviewer_words
+    for text in (cold_read.DESK, recheck.DESK):
+        assert reviewer_words.desk(text, SLUG) == text
+        monkeypatch.setattr(reviewer_words, "on", lambda slug: True)
+        new = reviewer_words.desk(text, SLUG)
+        assert '"set"' in new and '"clearer"' in new and "edition day" in new
+        monkeypatch.undo()
+    assert not reviewer_words.on("premarket-2026-12-24") and reviewer_words.on("midday-2026-12-21-v2")
+    assert reviewer_words.pack_head(SLUG) == [] == reviewer_words.pack_words(slide(), SLUG)
+
+
+def test_with_the_switch_off_finished_words_go_to_the_writer_and_no_second_round_follows(post):
+    finished(post, body=["Each old share is a smaller part of the company now."])
+    post.answer = {"2": {"set": {"copy": ["Each old share is a smaller part now."]}}}
+    assert rr.after_failure(SLUG, "review")["retry"] and len(post.asked) == 1
+    finished(post, body=["Each old share is a smaller part of the firm now."])
+    assert not rr.second_due(post.d) and not rr.after_failure(SLUG, "review")["retry"]
+
+
+def test_the_follow_lines_are_no_repeat_in_the_list_of_findings(post, own, monkeypatch, capsys):
+    import cold_read
+    monkeypatch.setattr(cold_read, "folder", lambda slug: post.d)
+    assert not cold_read.save_defects(SLUG, {"repeats": [{"slides": [3, 8], "figure": "Follow The Rupee Magazine for unlock dates", "why": "twice"}]})

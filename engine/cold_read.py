@@ -40,6 +40,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 import early_checks  # noqa: E402
+import reviewer_words  # noqa: E402
 LEDGER = ROOT / "studio/cold-read-ledger.jsonl"
 FROM = "2026-12-17"
 PASS_SCORE = 4
@@ -158,7 +159,7 @@ def desk_pack(slug):
     notes = (d / "notes.md").read_text() if (d / "notes.md").is_file() else ""
     idx, status = ec.fact_index(ec.numbered(notes)), ec.fact_status(ec.numbered(notes))
     spec = json.loads((d / "carousel.json").read_text())
-    lines = [f"# Desk pack — {slug}", "", "## Confirmed facts (only these may print a figure)"]
+    lines = [f"# Desk pack — {slug}", *reviewer_words.pack_head(slug), "", "## Confirmed facts (only these may print a figure)"]
     flat = {k: " ".join(str(v).split()) for k, v in idx.items()}
     lines += [f"- {k}: {flat[k][:260]}" for k in idx if status.get(k, "confirmed") == "confirmed"] or ["- none"]
     other = [f"- {k} ({status[k]}): {flat[k][:200]}" for k in idx if status.get(k, "confirmed") != "confirmed"]
@@ -169,9 +170,10 @@ def desk_pack(slug):
         words = [str(sl.get(k)) for k in ("heading", "title", "dek", "sub", "body", "followLine", "follow3") if sl.get(k)]
         block = sl.get("block") if isinstance(sl.get("block"), dict) else {}
         words += [str(x) for x in (block.get("items") or block.get("rows") or [])][:6]
+        more = reviewer_words.pack_words(sl, slug)
         cite = sl.get("cite") or sl.get("fact") or ""
         room = f"  [{slide_build.visible_words(sl)} of at most {slide_build.slide_word_limit(sl)} words]" if 1 < i < len(spec["slides"]) else ""
-        lines.append(f"{i}. " + " | ".join(w[:240] for w in words) + (f"  [cites {cite}]" if cite else "") + room)
+        lines.append(f"{i}. " + " | ".join([w[:240] for w in words] + more) + (f"  [cites {cite}]" if cite else "") + room)
     f = d / "desk-pack.md"
     f.write_text("\n".join(lines) + "\n")
     return f
@@ -302,7 +304,7 @@ def inline_messages(slug, both):
                        "\n\nPART 1: the FRESHNESS review."),
                 (f"The one other file you may now Read: {recent.relative_to(ROOT)} —", "The sheet \"Recent posts\" above shows"),
                 ("Add one more key to the same JSON object:", key[1]))
-    text += swap(DESK, ("PART 3 — only AFTER parts 1 and 2 are written: the DESK FINAL. Now, and only now, Read {pack} — the verified facts and the\n"
+    text += swap(reviewer_words.desk(DESK, slug), ("PART 3 — only AFTER parts 1 and 2 are written: the DESK FINAL. Now, and only now, Read {pack} — the verified facts and the\n"
                         "planned words.", "PART 2: the DESK FINAL. The desk pack below holds the verified facts and the planned words."),
                  ('name its fact key, or\n  "none" when no fact holds it;', "the engine has already\n  matched every "
                   'figure in code, so list in "figures" ONLY the ones you judge wrong, "ok": false, or leave the list empty;'),
@@ -399,7 +401,7 @@ def defects(data, gates=()):
 
 def save_defects(slug, data, gates=()):
     d = folder(slug)
-    found = defects(data, gates)
+    found = defects({**data, "repeats": told_twice(data)} if reviewer_words.on(slug) else data, gates)
     (d / "review.json").write_text(json.dumps({"slug": slug, "export": export_hash(d)[:16], "defects": found}, indent=1,
                                               ensure_ascii=False) + "\n")
     print(f"{len(found)} finding(s), by slide → studio/carousels/{slug}/review.json")
@@ -490,7 +492,7 @@ def brief(slug, both=False):
     part = fresh_part(slug) if both else None
     if part:
         text = text.replace("Do not open any other file,", "Do not open any other file (exceptions: PARTS 2 to 4 below),") + part
-        text += DESK.format(pack=desk_pack(slug).relative_to(ROOT))   # PR 4: the desk final rides in the same call
+        text += reviewer_words.desk(DESK, slug).format(pack=desk_pack(slug).relative_to(ROOT))   # PR 4: the desk final rides in the same call
         mp = motion_part(slug)
         if mp:
             text += mp[1]

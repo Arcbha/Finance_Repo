@@ -558,6 +558,12 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=Non
             if again:
                 r = run_stage(slug, st, runner, d)
                 out.append(r)
+            if again and r.status == "failed" and st.name == "review" and repair is repair_round and rr.second_due(d):      # its own finished words (E-192)
+                more, again = repair(slug, st, d)
+                if again:
+                    out.append(more)
+                    r = run_stage(slug, st, runner, d)
+                    out.append(r)
             if r.status == "failed" and st.name == "review" and row is not None:
                 r = reader_only(slug, st, d, r)
                 out += [r] if r.status == "done" else []

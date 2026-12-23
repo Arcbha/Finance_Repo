@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT / "engine"))
 import cold_read  # noqa: E402
 import paid_calls  # noqa: E402
 import repair_round  # noqa: E402
+import reviewer_words  # noqa: E402
 
 READ = """You are a FRESH READER of an Instagram carousel by The Rupee Magazine, an Indian markets page.
 You have never seen this story. It has {total} slides. You see {these}, in order{how}
@@ -172,7 +173,7 @@ def parts(slug, job, attached):
         more.append(("Recent posts", recent))
         keys.append("freshness")
     pack = cold_read.desk_pack(slug)
-    rest += DESK.format(these=these, changes=since(slug, job), asked=asked_before(job["old"], n),
+    rest += reviewer_words.desk(DESK, slug).format(these=these, changes=since(slug, job), asked=asked_before(job["old"], n),
                         pack=": the pack is at the end of this message" if attached else f": now Read {rel(pack)}")
     if motion_open(slug):
         strip = d / "cold-read/loop-strip.jpg"
@@ -206,7 +207,8 @@ def merged(old, new, job):
     was, now = (x.get("desk") if isinstance(x.get("desk"), dict) else {} for x in (old, new))
     seen = {k: was[k] for k in ("rule", *(() if 3 in changed else ("slide3",))) if was.get(k)}      # slide_review.py's record
     out["desk"] = {**seen, **now, "figures": kept(was.get("figures")) + list(now.get("figures") or []),
-                   "fixes": kept(was.get("fixes")) + list(now.get("fixes") or [])} if now else {}
+                   "fixes": kept(was.get("fixes")) + list(now.get("fixes") or []),
+                   **({"clearer": kept(was.get("clearer")) + list(now.get("clearer") or [])} if now.get("clearer") or was.get("clearer") else {})} if now else {}
     was = old.get("freshness") if isinstance(old.get("freshness"), dict) else {}
     if job["pictures"]:
         now = new.get("freshness") if isinstance(new.get("freshness"), dict) else {}

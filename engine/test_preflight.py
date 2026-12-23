@@ -26,6 +26,11 @@ class Preflight(unittest.TestCase):
         self.assertEqual(preflight.financial({"Type case": ["slide 2: 'X'"], "Edition copy": ["slide 3: name the affected group"]}), [])
         self.assertEqual(len(preflight.financial({"Edition copy": ["slide 2: numbers outside fact ['15']"]})), 1)
 
+    def test_a_name_in_the_facts_keeps_its_capitals(self):
+        import preflight
+        notes = "| F07 | Aditya Infotech (CP Plus) is up 552%. | (compare: 7% below) |\n| F09 | INDO-MIM faces an expiry (IT). |"
+        self.assertEqual(preflight.notes_names(notes), ["CP Plus", "INDO-MIM"])
+
     def test_market_acronyms(self):
         self.assertFalse(carousel.allcaps("FTSE Russell adds the stock", ()))
         self.assertTrue(carousel.allcaps("BUY THIS NOW", ()))

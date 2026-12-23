@@ -43,6 +43,7 @@ import event_words  # noqa: E402
 import gift_nifty  # noqa: E402
 import paid_calls  # noqa: E402
 import repair  # noqa: E402
+import reviewer_words  # noqa: E402
 
 STAGES = ("render", "loop", "review")
 BODY = {"rows": "rows", "numbered": "items", "bullets": "bullets", "para": "copy"}
@@ -364,7 +365,7 @@ def resume(d):
         (d / ".produce-render.json").unlink(missing_ok=True)
         return True
     got = read(state_file(d))
-    stages = {**got.get("stages", {}), note["stage"]: {"status": "again"}}
+    stages = {**got.get("stages", {}), note["stage"]: {"status": "again", **({"second": True} if note.get("second") else {})}}
     paid_calls.write_json(state_file(d), {**paid_calls.stamp(), "asked": note["asked"], "stages": stages, "bought": note["bought"]})
     return True
 
@@ -970,6 +971,54 @@ def desk_settled(what, s, found, pack):
     return out
 
 
+def finished_words(d, spec):
+    """the finished words the review itself wrote → {slide: patch}: desk fixes first, then its help for the reader's confusions"""
+    desk = read(Path(d) / "cold-read.json").get("desk")
+    out = {}
+    for f in [x for k in ("clearer", "fixes") for x in ((desk if isinstance(desk, dict) else {}).get(k) or []) if isinstance(x, dict)]:
+        n = f.get("slide")
+        if not isinstance(n, int) or not 1 < n < len(spec["slides"]) or words_owner(d, spec, n) != "copy":
+            continue
+        s, change = spec["slides"][n - 1], str(f.get("change") or "")
+        given = f.get("set") if isinstance(f.get("set"), dict) else {}
+        if not given:                           # a review from before "set": one quoted headline or dek is as clear
+            given = {("headline" if named[-1][0] else "dek"): m["line"] for m in NEW_LINE.finditer(change)
+                     for named in [FIELD.findall(change[:m.start()])] if named and not named[-1][2]}
+        body = BODY.get(s.get("block"), "copy")
+        patch = {{"headline": "heading", "body": body}.get(k, k): v for k, v in given.items() if k in ("headline", "heading", "dek", "body") and v}
+        if body in patch and isinstance(patch[body], str):
+            patch[body] = [patch[body]]
+        if patch:
+            out[n] = {**out.get(n, {}), **patch}
+    return out
+
+
+def print_reviewer_words(d, spec, per_slide):
+    """the review's finished words go on the slide by code, through every check a model's answer passes → ({slide: note}, slides all
+    settled). Test 26 (midday-2026-12-21-v2) had them quoted in the request to DeepSeek, and got back "On 21 Dec 2026, stockholders can
+    first sell." and "as the slide notes": two new faults the second review stopped on (E-192)"""
+    import slide_build
+    pack, notes, whole = slide_build.facts(Path(d).name), {}, set()
+    for n, patch in sorted(finished_words(d, spec).items()):
+        s = spec["slides"][n - 1]
+        patch = {k: v for k, v in patch.items() if v != s.get(k)}
+        if not patch:
+            continue
+        after = {**printed(s), **patch}
+        # a figure these words leave out was left out by the desk, which had the facts beside it
+        gone = repair.numbers(printed(s)) - repair.numbers(after)
+        mine = per_slide.get(n, []) + [finding("copy", "desk: replace the " + " and the ".join({"heading": "headline", "dek": "dek"}.get(k, "body") for k in patch), n, gone)]
+        note, why = one_answer(spec, n, mine, patch, pack, None)
+        rest = {}
+        if why and len(patch) > 1:
+            note, why, rest = by_field(spec, n, mine, patch, pack, why)
+        print(f"slide {n}: the review's own words " + (f"refused ({why})" if why else f"printed{'; not ' + str(rest) if rest else ''}"))
+        if not why:
+            notes[n] = note + " in the review's own words"
+            whole |= set() if rest else {n}
+    return notes, whole
+
+
 def one_answer(spec, n, found, patch, pack, cover):
     """one slide's answer, checked and put on the slide → (what changed, why it was refused)"""
     import slide_build
@@ -1138,7 +1187,9 @@ def after_failure(slug, stage, d=None):
     if stage not in STAGES or not cj.is_file():
         return None
     again = bool(row) and row.get("status") == "again"
-    if row and not again and not (row.get("status") == "running" and paid_calls.dead(row)):
+    # a second failed review that wrote the finished words itself: code prints them, no model and no purchase, and one last look follows
+    second = bool(row) and (bool(row.get("second")) if again or row.get("status") == "running" else stage == "review" and second_due(d))
+    if row and not again and not second and not (row.get("status") == "running" and paid_calls.dead(row)):
         return {"retry": False, "fixed": [], "left": row.get("left") or [finding("engine", f"{stage} failed again after its repair round")],
                 "asked": False}
     before = cj.read_text()
@@ -1163,10 +1214,12 @@ def after_failure(slug, stage, d=None):
     saved = Saved(d, pdir, {f: b for f, b in files.items() if pdir in f.parents or f.name == "notes.md"} if again else None)
     if not again:
         got = current(d)
-        note_start(d, pdir, cover, stage, found=found, open_rows=open_rows, seen=seen, asked=got.get("asked", False), bought=got.get("bought", []))
+        note_start(d, pdir, cover, stage, found=found, open_rows=open_rows, seen=seen, asked=got.get("asked", False), bought=got.get("bought", []),
+                   **({"second": True} if second else {}))
     else:
         paid_calls.write_json(start_dir(d) / "start.json", {**note, **paid_calls.stamp()})      # this run's round now
-    save(d, stage, {"status": "running", **paid_calls.stamp()})
+    mark = {"second": True} if second else {}
+    save(d, stage, {"status": "running", **mark, **paid_calls.stamp()})
     if any(f["owner"] == "layout" for f in found):
         fixed += mechanical(slug)
         spec = json.loads(cj.read_text())
@@ -1182,6 +1235,14 @@ def after_failure(slug, stage, d=None):
             left.append(f)
         elif f["owner"] == "copy" and (f["slide"] not in notes or still_wrong(spec, f["slide"], f)):
             per_slide.setdefault(f["slide"], []).append(f)
+    if stage == "review" and reviewer_words.on(slug):
+        notes, whole = print_reviewer_words(d, spec, per_slide)
+        changed |= set(notes)
+        fixed += [f"slide {n}: {w}" for n, w in notes.items()]
+        per_slide = {n: f for n, f in per_slide.items() if n not in whole}
+    if second:
+        left += [f for fs in (*per_slide.values(), *pictures.values(), clip) for f in fs]
+        per_slide, pictures, clip = {}, {}, []
     if per_slide and current(d).get("asked"):
         left += [f for fs in per_slide.values() for f in fs]
     elif per_slide:
@@ -1276,10 +1337,27 @@ def after_failure(slug, stage, d=None):
     out = {"retry": bool(fixed) and not blocking(left), "fixed": fixed, "left": left, "asked": asked}
     if retired and not out["retry"] and not (recover or clip or renewed) and looks_the_same(json.loads(before), json.loads(cj.read_text())):
         give_back_review(slug, d)               # no second review follows to sign it off again
-    save(d, stage, {"status": "done", **{k: out[k] for k in ("fixed", "left", "asked", "retry")}, "seen": seen, "pictures": renewed,
+    save(d, stage, {"status": "done", **mark, **{k: out[k] for k in ("fixed", "left", "asked", "retry")}, "seen": seen, "pictures": renewed,
                     **({"clips_refused": clips_refused} if clips_refused else {})})
     shutil.rmtree(start_dir(d), ignore_errors=True)
     return out
+
+
+def second_due(d):
+    """the review after the round failed too, and its own finished words settle all that still stops the post (the reader's lines stop
+    nothing). Once a request"""
+    row = current(d).get("stages", {}).get("review") or {}
+    if not reviewer_words.on(Path(d).name) or not (row.get("status") == "done" and row.get("retry") and not row.get("second")):
+        return False
+    spec = read(Path(d) / "carousel.json")                          # a copy: nothing is written here
+    found, per_slide = review_findings(d, spec), {}
+    if not found or any(f["owner"] != "copy" for f in found):
+        return False
+    for f in found:
+        per_slide.setdefault(f["slide"], []).append(f)
+    with contextlib.redirect_stdout(io.StringIO()):
+        notes, whole = print_reviewer_words(d, spec, per_slide)
+    return bool(notes) and not blocking([f for n, fs in per_slide.items() if n not in whole for f in fs])
 
 
 def named_slides(d, rows):

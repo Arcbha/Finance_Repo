@@ -107,6 +107,14 @@ def notes_acronyms(notes):
     return sorted({w for ln in rows for w in re.findall(r"\(([A-Z]{3,6})\)", ln)})
 
 
+def notes_names(notes):
+    """names the facts print with a word in capitals: a bracketed one of several words ("(CP Plus)") or a hyphened one ("INDO-MIM").
+    midday-2026-12-21-v2 had "the cp Plus maker" written over its repaired headline (E-192)"""
+    rows = [ln for ln in notes.splitlines() if re.match(r"\s*\|?\s*[FS]\d+\b", ln)]
+    found = {w for ln in rows for w in re.findall(r"\(([A-Z][\w&]*(?: [A-Z][\w&]*){1,3})\)|\b([A-Z]{2,}(?:-[A-Z]{2,})+)\b", ln) for w in w if w}
+    return sorted(w for w in found if re.search(r"\b[A-Z]{2,}\b", w) and not w.isupper() or "-" in w)
+
+
 def turn_line(spec, name):
     """the sentence that turns the reader to the next body block: the last body line of BODY 1's (for REHOOK 2: BODY 2's) last
     slide, else that slide's dek"""
@@ -132,16 +140,21 @@ def fix(slug):
     spec = json.loads(cj.read_text())
     done = []
     own = notes_acronyms((d / "notes.md").read_text()) if (d / "notes.md").is_file() else []
+    names = notes_names((d / "notes.md").read_text()) if (d / "notes.md").is_file() else []
     import carousel
-    if new := sorted(set(own) - set(spec.get("acronyms") or ()) - carousel.ACRONYMS):
+    if new := sorted({*own, *(w for x in names for w in re.findall(r"\b[A-Z]{2,}\b", x))} - set(spec.get("acronyms") or ()) - carousel.ACRONYMS):
         spec["acronyms"] = sorted({*(spec.get("acronyms") or ()), *new})
         done.append("acronyms from the facts: " + ", ".join(new))
     extra = spec.get("acronyms", ())
 
     def recap(text, extra):
         """…and a fact's acronym an earlier run took down goes back up ("Amd" → "AMD")"""
-        return re.sub(r"\b(" + "|".join(map(re.escape, own)) + r")\b", lambda m: m.group(0).upper(), _decap(text, extra), flags=re.I) \
-            if own else _decap(text, extra)
+        text = _decap(text, extra)
+        if own:
+            text = re.sub(r"\b(" + "|".join(map(re.escape, own)) + r")\b", lambda m: m.group(0).upper(), text, flags=re.I)
+        for name in names:
+            text = re.sub(rf"\b{re.escape(name)}\b", name, text, flags=re.I)
+        return text
 
     def walk(x, n, public=False):
         if isinstance(x, dict):
