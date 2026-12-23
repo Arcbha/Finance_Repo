@@ -1,0 +1,137 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "18 December · Open",
+   "px": 28,
+   "l": 60,
+   "r": 352,
+   "t": 150,
+   "b": 184,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.214,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "US chips rally",
+   "px": 118,
+   "l": 60,
+   "r": 1020,
+   "t": 222,
+   "b": 340,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "as India sleeps",
+   "px": 118,
+   "l": 60,
+   "r": 1020,
+   "t": 340,
+   "b": 458,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Nvidia jumped more than 11% on Thursday.",
+   "px": 44,
+   "l": 60,
+   "r": 1020,
+   "t": 494,
+   "b": 547,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "GIFT Nifty was up 0.29% at 6:33 am.",
+   "px": 44,
+   "l": 60,
+   "r": 1020,
+   "t": 547,
+   "b": 600,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-c-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 60,
+   "r": 565.140625,
+   "t": 210,
+   "b": 352,
+   "family": "Inter",
+   "bridge": 5.74
+  },
+  {
+   "l": 565.140625,
+   "r": 804.453125,
+   "t": 210,
+   "b": 352,
+   "family": "Inter",
+   "bridge": 5.74
+  },
+  {
+   "l": 60,
+   "r": 867.90625,
+   "t": 328,
+   "b": 470,
+   "family": "Inter",
+   "bridge": 5.74
+  }
+ ],
+ "readerIssues": []
+}

@@ -2,14 +2,13 @@
  "id": "engine-edition-copy",
  "kind": "engine",
  "gate": "Edition copy",
- "why": "'Edition copy' kept failing after 3+ fix rounds on 3 posts (evening-2026-12-18, midday-2026-12-19, midday-2026-12-21): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 1: missing explanation on render",
+ "why": "'Edition copy' kept failing after 3+ fix rounds on 2 posts (midday-2026-12-19, midday-2026-12-21): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 1: missing explanation on render",
  "posts": [
-  "evening-2026-12-18",
   "midday-2026-12-19",
   "midday-2026-12-21"
  ],
  "status": "pending",
  "created": "2026-12-17T05:52:24Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-23T22:51:13Z"
+ "updated": "2026-12-23T23:14:52Z"
 }

@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The chip dances again",
+   "idea": "After a long selloff, a computer chip is back on its feet, kicking up a leg and swirling one huge ribbon.",
+   "beats": "Read the claim, meet the dancing chip, follow the ribbon round it.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/premarket-2026-12-18-v2-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/premarket-2026-12-18-v2-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "Wafer over Mumbai",
+   "idea": "A giant silicon wafer, the disc chips are cut from, rises over sleeping Mumbai rooftops: the chip rally arrived before India's market day began.",
+   "beats": "Read the claim, see a shining disc rising, notice it is made of chips, then find the quiet rooftops below.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/premarket-2026-12-18-v2-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/premarket-2026-12-18-v2-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "c",
+ "why": "The wafer over Mumbai says chips, rising and before the open in one glance, and it stays legible at phone size. Its movement is light over a surface, which is the safer kind to film. Option a is warmer and closer to the editor's bookmark, but the dancing chip needs the headline to explain it. One thing to check on c: round discs appeared in the 9 and 16 December posts, so the chip grid must be clearly visible and the wafer must not read as a plain sun."
+}

@@ -1,0 +1,160 @@
+{
+ "options": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The chip dances again",
+   "idea": "After a long selloff, a computer chip is back on its feet, kicking up a leg and swirling one huge ribbon.",
+   "beats": "Read the claim, meet the dancing chip, follow the ribbon round it.",
+   "alt": "Illustration of a large square computer chip with pink arms and legs, dancing on one foot and swirling a wide magenta ribbon against a pale aqua background.",
+   "art": {
+    "prompt": "Flat contemporary editorial illustration in the spirit of the reference: a joyful dancer whose whole body is one large square dark ink computer chip with marigold metal contacts along its edges, with long smooth rounded pink arms and legs, no face, balancing on one foot with the other leg kicked high, one hand swirling a single very wide hot magenta ribbon in one big loop around the body. The dancer and ribbon fill the lower 55 percent of the frame, large and centred, fully inside the frame. The upper 45 percent is completely empty flat pale aqua. Plain flat aqua background everywhere, light paper grain, soft two-tone shading, clean shapes, no text, no letters, no logos",
+    "ref": [
+     "studio/editor-assets/premarket-2026-12-18-v2/taste-20261128-191440-shots-42-01.jpg"
+    ],
+    "size": "1280x1600",
+    "position": "50% 100%",
+    "shift": 48
+   },
+   "label": {
+    "text": "18 December · Open",
+    "x": 60,
+    "y": 132,
+    "size": 28,
+    "ink": "black"
+   },
+   "claim": {
+    "lines": [
+     "Chipmakers *rally*",
+     "before India opens"
+    ],
+    "x": 60,
+    "y": 197,
+    "w": 960,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "Nvidia jumped more than 11% on Thursday.",
+     "India's market gets its turn this morning."
+    ],
+    "x": 60,
+    "y": 421,
+    "w": 960,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "flat editorial illustration with paper grain",
+     "kept": "the smooth-limbed dancer, the looping ribbon and the plain pale ground",
+     "fresh": "the dancer's body is a computer chip, there is one broad ribbon, and the upper frame is left clear for type"
+    },
+    "artwork": {
+     "offered": [
+      "20261128-191440-shots-42",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-03",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-38"
+     ],
+     "chose": null,
+     "why": "Shortlist from the offered set. The dancer fits the mood and the editor's note, but its ribbons run through the area the headline needs and nothing in it says chips. The others say less about a chip rebound.",
+     "taste": {
+      "from": "20261128-191440-shots-42",
+      "took": "the dancing pose, the ribbon as the moving line, and bright flat colour on a pale ground"
+     }
+    }
+   },
+   "motion": {
+    "action": "The wide magenta ribbon ripples in slow, even waves around the dancing chip and settles back into its loop, in a steady repeating cycle.",
+    "still": "The chip's body and standing foot, the aqua ground and all the text fields stay still."
+   },
+   "echo": {
+    "element": "the chip dancer with the magenta ribbon",
+    "s3": "The chip dancer bows low and offers the ribbon's end to a consultant holding a laptop bag."
+   }
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "Wafer over Mumbai",
+   "idea": "A giant silicon wafer, the disc chips are cut from, rises over sleeping Mumbai rooftops: the chip rally arrived before India's market day began.",
+   "beats": "Read the claim, see a shining disc rising, notice it is made of chips, then find the quiet rooftops below.",
+   "alt": "Photo collage of a huge iridescent silicon wafer rising behind a low row of Mumbai apartment rooftops with water tanks, under a clear pale aqua sky.",
+   "art": {
+    "prompt": "Real photographic collage: one gigantic circular silicon wafer, a crisp studio photograph showing its fine grid of tiny square chips and a mirror surface with iridescent magenta, aqua and marigold sheen, rising from behind a low row of old Mumbai apartment rooftops with water tanks, closed shutters and two small lit marigold windows. The wafer is about 80 percent of the frame width, centred, its lower third hidden behind the rooftops, its top edge just below the middle of the frame. The rooftops fill only the bottom 18 percent, in soft muted blue-grey early daylight. The upper 48 percent is completely empty smooth pale aqua sky, no clouds, no birds. Clean cut-paper edges, fine print grain, bright and clear, no people, no text, no letters, no logos",
+    "ref": [],
+    "size": "1280x1600",
+    "position": "50% 100%"
+   },
+   "label": {
+    "text": "18 December · Open",
+    "x": 60,
+    "y": 150,
+    "size": 28,
+    "ink": "black"
+   },
+   "claim": {
+    "lines": [
+     "US chips *rally*",
+     "as India sleeps"
+    ],
+    "x": 60,
+    "y": 222,
+    "w": 960,
+    "size": 118,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "Nvidia jumped more than 11% on Thursday.",
+     "GIFT Nifty was up 0.29% at 6:33 am."
+    ],
+    "x": 60,
+    "y": 494,
+    "w": 960,
+    "size": 44,
+    "ink": "type",
+    "plate": "base"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "photographic collage with print grain",
+     "kept": "one oversized object on a clean field, as in the taste sheet's bold single-subject covers",
+     "fresh": "a real silicon wafer takes the place of the morning sun over an Indian skyline"
+    },
+    "artwork": {
+     "offered": [
+      "20261128-191440-shots-42",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-03",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-38"
+     ],
+     "chose": null,
+     "why": "Shortlist from the offered set. None shows chips and an Indian morning together, so this option uses a new picture.",
+     "taste": {
+      "from": "20261130-173110-shots-03",
+      "took": "one large, calm subject low in a wide open sky"
+     }
+    }
+   },
+   "motion": {
+    "action": "A broad band of magenta and aqua light travels slowly across the face of the giant wafer and back again, in a steady repeating cycle.",
+    "still": "The wafer's outline, the rooftops, the sky and all the text fields stay still."
+   },
+   "echo": {
+    "element": "the giant silicon wafer",
+    "s3": "The wafer lies flat as a meeting table, with consultants' hands and open notebooks around its edge."
+   }
+  }
+ ],
+ "chosen": "c",
+ "why": "The wafer over Mumbai says chips, rising and before the open in one glance, and it stays legible at phone size. Its movement is light over a surface, which is the safer kind to film. Option a is warmer and closer to the editor's bookmark, but the dancing chip needs the headline to explain it. One thing to check on c: round discs appeared in the 9 and 16 December posts, so the chip grid must be clearly visible and the wafer must not read as a plain sun."
+}

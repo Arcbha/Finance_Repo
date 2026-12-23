@@ -678,6 +678,123 @@
  ],
  "carousels": [
   {
+   "slug": "premarket-2026-12-18-v2",
+   "kind": "carousel",
+   "title": "US chips rally as India sleeps",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-18-v2/01.jpg",
+     "full": "studio/carousels/premarket-2026-12-18-v2/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-18-v2/02.jpg",
+     "full": "studio/carousels/premarket-2026-12-18-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-18-v2/03.jpg",
+     "full": "studio/carousels/premarket-2026-12-18-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-18-v2/04.jpg",
+     "full": "studio/carousels/premarket-2026-12-18-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-18-v2/05.jpg",
+     "full": "studio/carousels/premarket-2026-12-18-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-18-v2/06.jpg",
+     "full": "studio/carousels/premarket-2026-12-18-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-18-v2/07.jpg",
+     "full": "studio/carousels/premarket-2026-12-18-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-18-v2/08.jpg",
+     "full": "studio/carousels/premarket-2026-12-18-v2/out/08.png"
+    }
+   ],
+   "caption": "US chip stocks rallied overnight, and there's more for you to know before India's opening bell.",
+   "rendered": "2026-12-23T23:14:52Z",
+   "created": "2026-12-23T20:13:37Z",
+   "coverOptions": {
+    "poster": "premarket-2026-12-18-v2-cover",
+    "chosen": "c",
+    "why": "The wafer over Mumbai says chips, rising and before the open in one glance, and it stays legible at phone size. Its movement is light over a surface, which is the safer kind to film. Option a is warmer and closer to the editor's bookmark, but the dancing chip needs the headline to explain it. One thing to check on c: round discs appeared in the 9 and 16 December posts, so the chip grid must be clearly visible and the wafer must not read as a plain sun.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The chip dances again",
+      "idea": "After a long selloff, a computer chip is back on its feet, kicking up a leg and swirling one huge ribbon.",
+      "beats": "Read the claim, meet the dancing chip, follow the ribbon round it.",
+      "src": "studio/posters/premarket-2026-12-18-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Wafer over Mumbai",
+      "idea": "A giant silicon wafer, the disc chips are cut from, rises over sleeping Mumbai rooftops: the chip rally arrived before India's market day began.",
+      "beats": "Read the claim, see a shining disc rising, notice it is made of chips, then find the quiet rooftops below.",
+      "src": "studio/posters/premarket-2026-12-18-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "copy: slide 1: reader: “Nvidia jumped more than 11% on Thursday.” — No later slide mentions Nvidia or this figure, so I never learn why it jumped. [repair refused: the new dek does not fit where the o",
+    "copy: slide 3: reader: “Accenture's consulting revenue reaches $9.82 billion” — The slide does not say what period this revenue covers, such as a quarter or a year. [repair refused: adds: % of what? '",
+    "copy: slide 3: reader: “Demand for consulting services drove the beat.” — It is circular, since consulting revenue is said to be high because of consulting demand, and 'beat' is market jargon. [repair",
+    "copy: slide 3: desk: Replace the body with: \"Consulting revenue rose 5% in the quarter ended 30 November, beating the $9.63 billion estimate.\" [repair refused: adds: % of what? 'Consulting revenue ros",
+    "copy: slide 5: reader: “Gold climbed 1.3% of its value from the earlier trading level.” — The wording is muddled, and 'the earlier trading level' does not say which time or day the rise is measured fr",
+    "copy: slide 6: reader: “GETCO awarded the letter of intent (a formal offer to supply)” — A buyer awarding an 'offer to supply' is backwards to me. I cannot tell whether the order is confirmed, especia",
+    "copy: slide 6: desk: Replace the body with: \"Gujarat Energy Transmission Corporation Limited issued the letter of intent, signalling a planned order. Voltamp Transformers Limited will supply power tra"
+   ],
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.6
+     }
+    },
+    "tokens": {
+     "input": 6,
+     "output": 5260,
+     "cache_read": 16859,
+     "cache_write": 26205,
+     "total": 48330
+    },
+    "minutes": 0.6,
+    "failovers": 0,
+    "finished": "2026-12-23T23:13:27+00:00",
+    "kind": "premarket",
+    "total_pct": 1.0,
+    "runs": 2
+   }
+  },
+  {
    "slug": "midday-2026-12-21-v2",
    "kind": "carousel",
    "title": "How much stock can 142 companies' owners unlock?",
@@ -1604,77 +1721,6 @@
     "finished": "2026-12-18T21:25:17+00:00",
     "kind": "revise",
     "total_pct": 32.0,
-    "runs": 2
-   }
-  },
-  {
-   "slug": "premarket-2026-12-18",
-   "kind": "carousel",
-   "title": "Chip stocks surged overnight. India's open points up.",
-   "theme": "",
-   "audit": "CHOOSE",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/posters/premarket-2026-12-18-cover/concepts/a.jpg",
-     "full": "studio/posters/premarket-2026-12-18-cover/concepts/a.jpg"
-    }
-   ],
-   "caption": "Chip stocks surged overnight and GIFT Nifty points higher into India's open. The memory maker warned about what comes next.",
-   "rendered": "2026-12-18T01:57:42Z",
-   "created": "2026-12-18T01:36:29Z",
-   "coverOptions": {
-    "poster": "premarket-2026-12-18-cover",
-    "chosen": "a",
-    "why": "Both stills stop the thumb with the same claim and the red Micron line; a keeps the editor's own medium (glossy 3D cobalt lamp) and the lamp's wax literally acts the surge, so the post keeps one hand from cover to slide 8. c is the wild contrast: real stacked processors photographed flat, for the editor to pick as a fresher, colder image.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The lamp acts the number",
-      "idea": "The editor's cobalt lava lamp and its retro TV set, re-shot as one studio still: molten orange wax is visibly mid-surge inside the glass, a memory stick is propped in the surge and a red lamp glows on the TV.",
-      "beats": "Same medium as the editor's artwork: glossy 3D product render on a pale grey seamless, cobalt glass, warm orange wax, flat studio light. Fresh: the wax is caught mid-rise with a chip riding it — the surge, literally; the red lamp says warning. Words sit in the empty top-left, clear of the lamp.",
-      "src": "studio/posters/premarket-2026-12-18-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The leaning stack",
-      "idea": "Seven real desktop processors stacked into a tall, slightly leaning column on pale grey paper, hard shadows falling right, and a green memory stick with a single red LED lying at the foot.",
-      "beats": "Macro product photograph in the same pale paper and studio light as the artwork's world: a stack leaning one way with a lonely green stick and a red warning light at its base — chips piled high, one darker note. Text sits top-left over empty paper.",
-      "src": "studio/posters/premarket-2026-12-18-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 15.0,
-    "weekly_pct": 27.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 15.0,
-      "weekly_pct": 27.0,
-      "minutes": 52.0
-     }
-    },
-    "tokens": {
-     "input": 116,
-     "output": 31732,
-     "cache_read": 3984278,
-     "cache_write": 313262,
-     "total": 4329388
-    },
-    "minutes": 52.0,
-    "failovers": 0,
-    "finished": "2026-12-18T04:21:23+00:00",
-    "kind": "revise",
-    "total_pct": 41.0,
     "runs": 2
    }
   },

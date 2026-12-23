@@ -12,7 +12,8 @@
     "ticker screen with one glowing green line rising, airbrushed trading room",
     "painted trading desk with glowing green line on a monitor",
     "radial glow wash on the closing follow slide",
-    "soft radial glow on the closing follow slide"
+    "soft radial glow on the closing follow slide",
+    "soft radial glow on the closing ground"
    ],
    "concepts": [
     "corner",
@@ -203,7 +204,10 @@
     "full-width photo band across the upper half above headline and body (slides 4, 5 and 7)",
     "hand turning a ledger page beside stacked books",
     "paper stacks with a rubber stamp and ink pad",
-    "laptop corner beside a printed line chart under warm lamp light"
+    "laptop corner beside a printed line chart under warm lamp light",
+    "flat painted trading floor with silhouetted figures and hanging screens in a top picture band",
+    "top picture band above headline, dek and body",
+    "candlestick chart screen strip fading out of the foot of slide 4"
    ],
    "concepts": [
     "frame",
@@ -254,7 +258,8 @@
     "red circular postmark ring over a stamp",
     "red circular postmark ring over a stamp on slides 2, 3 and 6",
     "red circular postmark over a stamp",
-    "storage tanks silhouetted against a sunset sky"
+    "storage tanks silhouetted against a sunset sky",
+    "giant iridescent silicon wafer disc rising like a sun behind rooftops on the cover"
    ],
    "concepts": [
     "disc",
@@ -274,7 +279,8 @@
     "painted harbour quay scene full-bleed",
     "painted gouache harbour scene as full-bleed background",
     "harbour crane on a quay",
-    "early-morning financial district skyline"
+    "early-morning financial district skyline",
+    "rooftop skyline with water tanks and two lit windows along the foot of the cover"
    ],
    "concepts": [
     "bars",
@@ -1790,7 +1796,9 @@
   },
   "E217": {
    "name": "transformer shop floor photo across the upper half fading into a caption at the foot",
-   "aliases": [],
+   "aliases": [
+    "transformer shop floor photo across the upper half with a caption below"
+   ],
    "concepts": [
     "caption",
     "fad",
@@ -7003,7 +7011,8 @@
   "E830": {
    "name": "gold bars stacked in a boat",
    "aliases": [
-    "stacked gold bars block"
+    "stacked gold bars block",
+    "stacked gold bar pyramid beside a folded banknote"
    ],
    "concepts": [
     "bars",
@@ -9122,6 +9131,54 @@
     "desk",
     "document",
     "pinn"
+   ]
+  },
+  "E1006": {
+   "name": "pale text rectangle laid across the wafer under the headline",
+   "aliases": [],
+   "concepts": [
+    "headline",
+    "laid",
+    "pale",
+    "rectangle",
+    "text",
+    "wafer"
+   ]
+  },
+  "E1007": {
+   "name": "chip icon on a hanging screen",
+   "aliases": [],
+   "concepts": [
+    "chip",
+    "hang",
+    "icon",
+    "screen"
+   ]
+  },
+  "E1008": {
+   "name": "silicon wafer as a tabletop ringed by hands and open notebooks",
+   "aliases": [],
+   "concepts": [
+    "disc",
+    "hand",
+    "notebook",
+    "open",
+    "silicon",
+    "tabletop",
+    "wafer"
+   ]
+  },
+  "E1009": {
+   "name": "classical colonnade facade with a street lamp receding in perspective",
+   "aliases": [],
+   "concepts": [
+    "classical",
+    "colonnade",
+    "facade",
+    "lamp",
+    "perspective",
+    "reced",
+    "street"
    ]
   }
  },

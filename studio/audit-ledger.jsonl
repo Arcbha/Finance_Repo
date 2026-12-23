@@ -1139,3 +1139,9 @@
 {"at": "2026-12-23T22:47:40Z", "kind": "carousel", "slug": "midday-2026-12-21-v2", "run": 2, "verdict": "FAIL", "spec": "bbabc734d36f", "fails": []}
 {"at": "2026-12-23T22:50:18Z", "kind": "loop", "slug": "midday-2026-12-21-v2-cover", "run": 2, "verdict": "PASS", "spec": "854bd40ec792", "fails": []}
 {"at": "2026-12-23T22:51:13Z", "kind": "carousel", "slug": "midday-2026-12-21-v2", "run": 3, "verdict": "FAIL", "spec": "a341e37bad3b", "fails": []}
+{"at": "2026-12-23T23:05:53Z", "kind": "poster", "slug": "premarket-2026-12-18-v2-cover", "run": 1, "verdict": "PASS", "spec": "e8939d793620", "fails": []}
+{"at": "2026-12-23T23:08:59Z", "kind": "carousel", "slug": "premarket-2026-12-18-v2", "run": 1, "verdict": "FAIL", "spec": "d3d91bf08f02", "fails": []}
+{"at": "2026-12-23T23:10:23Z", "kind": "loop", "slug": "premarket-2026-12-18-v2-cover", "run": 1, "verdict": "FAIL", "spec": "e8939d793620", "fails": [{"gate": "Loop moves throughout", "got": "alive 0.612", "want": ""}]}
+{"at": "2026-12-23T23:11:39Z", "kind": "loop", "slug": "premarket-2026-12-18-v2-cover", "run": 2, "verdict": "FAIL", "spec": "12a9d8fbbf7e", "fails": [{"gate": "Loop moves throughout", "got": "alive 0.551", "want": ""}]}
+{"at": "2026-12-23T23:12:39Z", "kind": "carousel", "slug": "premarket-2026-12-18-v2", "run": 2, "verdict": "FAIL", "spec": "2963e9fd09d3", "fails": []}
+{"at": "2026-12-23T23:14:52Z", "kind": "carousel", "slug": "premarket-2026-12-18-v2", "run": 3, "verdict": "FAIL", "spec": "4031ab49ccf4", "fails": []}

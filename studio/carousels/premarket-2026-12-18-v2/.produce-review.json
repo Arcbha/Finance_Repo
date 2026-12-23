@@ -1,0 +1,30 @@
+{
+  "step": "review",
+  "status": "failed",
+  "problems": [
+    "copy: slide 1: reader: “Nvidia jumped more than 11% on Thursday.” — No later slide mentions Nvidia or this figure, so I never learn why it jumped. [repair refused: the new dek does not fit where the old one stood]",
+    "copy: slide 3: reader: “Accenture's consulting revenue reaches $9.82 billion” — The slide does not say what period this revenue covers, such as a quarter or a year. [repair refused: adds: % of what? 'Consulting revenue rose 5% in the quarte' (name it with the word of: “17% of …”); 5 % appears in both ‘Accenture consulting revenue reaches $9.82 b’ and ‘Consulting revenue rose 5% in the quarter en’]",
+    "copy: slide 3: reader: “Demand for consulting services drove the beat.” — It is circular, since consulting revenue is said to be high because of consulting demand, and 'beat' is market jargon. [repair refused: adds: % of what? 'Consulting revenue rose 5% in the quarte' (name it with the word of: “17% of …”); 5 % appears in both ‘Accenture consulting revenue reaches $9.82 b’ and ‘Consulting revenue rose 5% in the quarter en’]",
+    "copy: slide 3: desk: Replace the body with: \"Consulting revenue rose 5% in the quarter ended 30 November, beating the $9.63 billion estimate.\" [repair refused: adds: % of what? 'Consulting revenue rose 5% in the quarte' (name it with the word of: “17% of …”); 5 % appears in both ‘Accenture consulting revenue reaches $9.82 b’ and ‘Consulting revenue rose 5% in the quarter en’]",
+    "copy: slide 5: reader: “Gold climbed 1.3% of its value from the earlier trading level.” — The wording is muddled, and 'the earlier trading level' does not say which time or day the rise is measured from. [repair refused: adds: % of what? 'Gold rose 1.3% on Thursday, helped as tr' (name it with the word of: “17% of …”)]",
+    "copy: slide 6: reader: “GETCO awarded the letter of intent (a formal offer to supply)” — A buyer awarding an 'offer to supply' is backwards to me. I cannot tell whether the order is confirmed, especially as the slide also calls it a 'potential' project and then 'the order'. [repair refused: lost figure(s) ['16']]",
+    "copy: slide 6: desk: Replace the body with: \"Gujarat Energy Transmission Corporation Limited issued the letter of intent, signalling a planned order. Voltamp Transformers Limited will supply power transformers within 16 months of commencement.\" [repair refused: lost figure(s) ['16']]"
+  ],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 55.1,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-18-v2/audit.txt": "d233e5ebff11180593b511b45610d0ee91af0b54684382ceded71b530497f860"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-18-v2/desk.md": "beb1fb73ebbb70af154b52d81980593bb21e230a8b2bc3c1fac8dfd7a9bd24f0",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-18-v2/cold-read.json": "2361fad76d98d23bb1132c52df3ceb70a0061f7241b28fb4ffa2d60bc917389f"
+  },
+  "at": "2026-12-23T23:13:34+00:00",
+  "req": "build-20261224-042835-premarket-2026-12-18-v2",
+  "attempt": "51458709034.1"
+}

@@ -1,0 +1,65 @@
+{
+ "slug": "premarket-2026-12-18-v2-cover",
+ "title": "",
+ "story": "premarket-2026-12-18-v2",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "carousel": "premarket-2026-12-18-v2",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "created": "2026-12-18",
+ "references": [],
+ "concepts": [],
+ "moves": [],
+ "newMove": "",
+ "fonts": {
+  "display": "Inter",
+  "body": "Inter"
+ },
+ "layers": [],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "11%",
+   "cite": "notes.md F06"
+  },
+  {
+   "text": "0.29%",
+   "cite": "notes.md F90"
+  }
+ ],
+ "coverTest": {
+  "mode": "own",
+  "language": {
+   "medium": "photographic collage with print grain",
+   "kept": "one oversized object on a clean field, as in the taste sheet's bold single-subject covers",
+   "fresh": "a real silicon wafer takes the place of the morning sun over an Indian skyline"
+  },
+  "artwork": {
+   "offered": [
+    "20261128-191440-shots-42",
+    "20261130-173110-shots-13",
+    "20261130-173110-shots-03",
+    "20261128-191440-shots-21",
+    "20261128-191440-shots-38"
+   ],
+   "chose": null,
+   "why": "Shortlist from the offered set. None shows chips and an Indian morning together, so this option uses a new picture.",
+   "taste": {
+    "from": "20261130-173110-shots-03",
+    "took": "one large, calm subject low in a wide open sky"
+   }
+  },
+  "base": "studio/posters/premarket-2026-12-18-v2-cover/assets/seedream/option-c-x2160.png"
+ },
+ "motion": {
+  "engine": "seedance",
+  "action": "A broad band of magenta and aqua light travels slowly across the face of the giant wafer and back again, in a steady repeating cycle.",
+  "still": "The wafer's outline, the rooftops, the sky and all the text fields stay still."
+ },
+ "seedreamAsset": "studio/posters/premarket-2026-12-18-v2-cover/assets/seedream/option-c.png",
+ "chosenOption": "c"
+}

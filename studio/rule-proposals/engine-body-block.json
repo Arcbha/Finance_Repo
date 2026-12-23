@@ -2,14 +2,13 @@
  "id": "engine-body-block",
  "kind": "engine",
  "gate": "Body block",
- "why": "'Body block' kept failing after 3+ fix rounds on 3 posts (evening-2026-12-18, evening-2026-12-19, premarket-2026-12-21): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 4: bullets with 2 items (3–5)",
+ "why": "'Body block' kept failing after 3+ fix rounds on 2 posts (evening-2026-12-19, premarket-2026-12-21): the agents can't clear it, so the engine or the check likely needs a fix. Last: slide 4: bullets with 2 items (3–5)",
  "posts": [
-  "evening-2026-12-18",
   "evening-2026-12-19",
   "premarket-2026-12-21"
  ],
  "status": "pending",
  "created": "2026-12-19T08:47:26Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-23T22:51:13Z"
+ "updated": "2026-12-23T23:14:52Z"
 }

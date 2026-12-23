@@ -31,7 +31,7 @@
 
 ## Structure
 
-HOOK: Nasdaq chipmakers rally before India's Friday open
+HOOK: US chips rally as India sleeps
 LOCK-IN (double-down): US chipmakers rallied for a second session.
 BODY 1 — slides 3 — insight: Demand for technology consulting offers Indian IT investors a business-level signal.
 REHOOK 1: Indian IT stock holders have a fresh clue about demand for consulting.

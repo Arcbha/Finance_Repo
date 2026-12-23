@@ -1,0 +1,21 @@
+{
+  "step": "pick",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 0.0,
+      "rc": 0
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-18-v2-cover/concepts/concepts.json": "66d894722743eb071b5f360a017a1d438d5c5d8e5cac35c3ff7817cbb15048d9"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-18-v2/.cover-pick": "a3a5e715f0cc574a73c3f9bebb6bc24f32ffd5b67b387244c2c909da779a1478"
+  },
+  "at": "2026-12-23T23:05:35+00:00",
+  "req": "build-20261224-042835-premarket-2026-12-18-v2",
+  "attempt": "51458709034.1"
+}

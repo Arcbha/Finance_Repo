@@ -1,27 +1,23 @@
 {
   "step": "dry",
-  "status": "failed",
-  "problems": [
-    "✗ preflight (financial): slide 1: numbers outside fact ['6'] — fix the copy or the facts; nothing was rendered",
-    "dry run premarket-2026-12-18-v2: 1 problem(s) before any picture is bought · 44 s · 0 bought",
-    "stopped before any picture is bought: ✗ preflight (financial): slide 1: numbers outside fact ['6'] — fix the copy or the facts; nothing was rendered"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "none",
-      "seconds": 45.0,
-      "rc": 1
+      "seconds": 103.2,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-18-v2/carousel.json": "f886ef3a415a1a5a72fdf95e06b36d37636915cf4b7ca5d6adb48613a9668bcc",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-18-v2/carousel.json": "155c27fc0da1b2c6eb64ef7c746e3c27335ba5ff50bd147affc2b33552bdd573",
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-18-v2-cover/cover-spec.json": "a39b1bad2e528a604ed633e442c62790f7b9208d26fbb26585d1233eba011ed3",
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-18-v2/color.json": "9cd5cd8e7b330651bc86d5f0f206bb98d73533e5b523de7f28d8906b1709169b"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-18-v2/.dry-run.json": "67903e5883e2c79a8b8cc619b0ba208e12335256adf494f401d6dd97733bb748"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-18-v2/.dry-run.json": "626877053b0353f3bcfd971cd0efd1b0b00cc508d092e1fc4d76c1d286cae978"
   },
-  "at": "2026-12-23T22:04:09+00:00",
-  "req": "build-20261224-032647-premarket-2026-12-18-v2",
-  "attempt": "51447664669.1"
+  "at": "2026-12-23T23:04:39+00:00",
+  "req": "build-20261224-042835-premarket-2026-12-18-v2",
+  "attempt": "51458709034.1"
 }
