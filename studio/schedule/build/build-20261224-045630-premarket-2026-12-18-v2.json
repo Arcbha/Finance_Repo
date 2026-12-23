@@ -3,9 +3,12 @@
   "kind": "premarket",
   "note": "",
   "added": "2026-12-24T04:56:30+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
   "controller_redo": "loop",
-  "why": "TEST BUILD 21, sixth try (Archit 2026-12-23, not for publishing): the same post with its words, pictures and render kept; the cover clip taken again, asked for motion in every frame (PR 531), then the review, whose desk wording is now printed by code (PR 530); the studio takes the cover pick."
+  "why": "TEST BUILD 21, sixth try (Archit 2026-12-23, not for publishing): the same post with its words, pictures and render kept; the cover clip taken again, asked for motion in every frame (PR 531), then the review, whose desk wording is now printed by code (PR 530); the studio takes the cover pick.",
+  "started": "2026-12-24T04:59:28+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
