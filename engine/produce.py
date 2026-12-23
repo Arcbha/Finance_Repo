@@ -386,7 +386,10 @@ def new_pick(d):
         post = saved(d / "carousel.json")
         s1 = (post.get("slides") or [{}])[0]
         cover = ROOT / "studio/posters" / str(s1.get("poster") or f"{d.name}-cover")
-        if s1.pop("clip", None):
+        import still_cover
+        waived = "editorOverrides" in post
+        still_cover.clear(post)
+        if s1.pop("clip", None) or waived:
             atomic(d / "carousel.json", post)
         for name in ("loop.mp4", "loop.json", "loop-strip.jpg"):
             (cover / name).unlink(missing_ok=True)
@@ -454,6 +457,23 @@ def reader_only(slug, st, d, r):
     return StepResult(st.name, "done", ["needs-repair (fresh reader only): " + x for x in lines])
 
 
+def still_only(slug, st, d, r):
+    """decision card 2026-12-23 ("Yes, finish as needs-repair"): both cover clips refused and nothing else open → the post goes on
+    with its still cover, as needs-repair with the missing animation named (engine/still_cover.py)"""
+    import still_cover
+    try:
+        line = still_cover.finish(slug, d)
+    except Exception as exc:  # noqa: BLE001 — the loop has failed already; this only fails to lift it
+        print(f"still cover rule: not applied ({type(exc).__name__}: {str(exc)[:160]})")
+        return r
+    if not line:
+        return r
+    ins, outs = ([(d / fill(x, slug)).resolve() for x in xs] for xs in (st.inputs, st.outputs))
+    atomic(d / f".produce-{st.name}.json", {**state_of(d, st.name), "step": st.name, "status": "done", "problems": [],
+                                            "needs_repair": [line], "inputs": digest(ins), "outputs": digest(outs)})
+    return StepResult(st.name, "done", ["needs-repair: " + line])
+
+
 def unrepaired(slug, st, d, r):
     """a stage this request saw fail in a run that died before, in or just after its repair round → failed, so the round runs now, or
     after the round the reader rule. It stopped the post for good: "blocked" on a verdict nobody had acted on (E-145)"""
@@ -518,6 +538,9 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=Non
             if r.status == "failed" and st.name == "review" and row is not None:
                 r = reader_only(slug, st, d, r)
                 out += [r] if r.status == "done" else []
+        if r.status in ("failed", "blocked") and st.name == "loop" and repair is repair_round:
+            r = still_only(slug, st, d, r)
+            out += [r] if r.status == "done" else []
         if repair is repair_round and r.status == "done":
             rr.settled(d, st.name)
         upstream_ran = upstream_ran or (r.status == "done" and not always)

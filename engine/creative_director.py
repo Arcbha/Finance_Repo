@@ -62,7 +62,9 @@ RULES = """House rules for the cover (COVER-PLAYBOOK, condensed; the engine chec
 - Freshness: nothing that appears on the recent sheet twice comes back (a prop, a layout, an effect).
 - The cover is a short loop (Seedance animates the chosen picture): motion.action names a physical action of an object in the
   picture (a boom swings, manes stream in the wind, boats rock), never a moving rectangle, a zoom or a text effect; the text
-  fields stay still.
+  fields stay still. What moves is big (a fifth of the frame or more) and moves where it stands, clear of the words. Never a small
+  thing that flies, floats or drifts on its own (a kite, a balloon, a bird, a paper plane): it is too small to see on a phone and
+  it wanders through the headline. Two paid clips of a kite were refused for that (2026-12-23).
 - The cover's main character or object comes back once, on slide 3, in a different pose, angle or action that acts out slide 3's
   point (echo): the same thing as the cover's picture shows, never a texture, never the cover's pose again."""
 
