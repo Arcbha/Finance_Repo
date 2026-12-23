@@ -1,0 +1,364 @@
+#!/usr/bin/env python3
+"""engine/clear_copy.py — a first draft a newcomer can follow (Archit, 2026-12-23; switch economics.budget.phase_slugs "15_clear_copy").
+
+Why: the fresh reader passed none of the 12 saved posts. Its complaints repeat: a term nobody explained (GIFT Nifty, Brent, TEU), a
+move with no cause ("the curbs are never explained"), a figure with nothing to size it, a story change with no label, the same
+line twice. The fact table held bare figures, so neither the plan nor the slide words could say more without inventing it.
+
+What it adds, all inside calls that are made anyway:
+  facts   each row also brings `why`, `background` and `compare`, kept only when its own article says so (carry)
+  words   the slide words call answers, per slide: what happened, why, why the reader should care, compared with what, which fact
+  checks  code reads the draft for repeated lines, unexplained terms and abbreviations, a % move with no period, a cause or
+          comparison the fact offers and the slide leaves out. They steer the plan's and the words call's own fix rounds and are
+          printed; on their own they never stop a post and never start another planner call.
+
+  python3 engine/clear_copy.py <slug> [...]     what the checks say about a saved post, no AI
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "engine"))
+PHASE = "15_clear_copy"
+CONTEXT = ("why", "background", "compare")
+
+FACT_RULES = """
+Every fact row also carries three short fields, each taken from the same article, or "" when the article does not say it:
+"why": the cause as the article states it, in ≤ 18 words, naming who acted ("the US limited sales of advanced AI chips to China").
+"background": what a newcomer must know to follow the fact, ≤ 18 words: who the company or body is, what the rule covers, who may use it.
+"compare": what the figure is measured against, ≤ 14 words: the earlier level, the previous close, last year, a total.
+Never guess a cause, never join two events the article does not join. "text" stays one claim, as described above."""
+
+WORD_RULES = """Before writing a slide, answer five questions for it from the fact table, and return them as "answers" beside its other fields:
+{"what": "<what happened>", "why": "<the cause the fact table gives, or null>", "care": "<what it changes for an Indian investor>",
+"compared_with": "<what the figure is measured against, or null>", "fact": "<the fact ID that supports it>"}. "answers" is never printed.
+Then make the printed words carry those answers: the heading and dek already say part of them, so the body says what they leave out,
+first the why, then the comparison, then what it changes for the reader. A fact's why, background and compare are verified: use them.
+When a fact has no why, never invent one.
+- kicker: 2–4 words naming this slide's own story, so a reader sees at once that the subject changed.
+- A term in "Terms to explain" is explained in a few plain words where it first appears, inside the sentence: "GIFT Nifty (overnight
+  Nifty futures) was at …". Never a separate "X is the …" sentence. Any other abbreviation gets the same treatment.
+- A % move says since when: vs previous close, since last year, from what to what.
+- The body never repeats a line or a figure of the heading or dek, nor of another slide.
+- "It", "they", "this" only after the thing is named on the same slide. A list item names its subject: never "Buyback price." alone.
+"""
+
+PLAN_RULES = """- A fact's CONTEXT line (why, background, compare) is verified: the dek says the why or what it changes for the reader, never the
+  headline again. Where a fact has no why, do not suggest one.
+- When a slide starts an unrelated story, its headline names the new company or body and what it did, so it reads alone.
+- No two slides share a headline or dek idea; the closing names what to watch and why it matters, not the earlier headlines.
+"""
+
+STOP = set("about after again also amid been before being could does each earlier every first from have here into its more most much "
+           "over said says such than that their them then there these they this those through today under very were what when where "
+           "which while will with would your indian india investors investor market markets shares share stocks stock".split())
+MOVE = re.compile(r"(?i)\b(?:rise|rises|rose|risen|fall|falls|fell|fallen|gain|gains|gained|drop|drops|dropped|jump\w*|slip\w*|sink|sinks|"
+                  r"sank|slid|slides?|plung\w*|surg\w*|climb\w*|shed|sheds|lost|loses|down|up|higher|lower|grew|grows|declin\w*|tumbl\w*)\b")
+PERIOD = re.compile(r"(?i)\b(?:vs|versus|from|against|than|since|compared|previous|prior|last|yesterday|overnight|a year|year-on-year|yoy|qoq|"
+                    r"session|trade|after the close|(?:first|second|third|\w+th) day|quarter|month|week|annual\w*|in a day|on (?:mon|tues|wednes|thurs|fri|satur|sun)day|on \d{1,2} [A-Z][a-z]+)\b")
+FIG = re.compile(r"[₹$€]?\s?\d[\d,]*(?:\.\d+)?\s?(?:%|crore|lakh|million|billion|trillion|cr\b|bn\b|mn\b)?")
+# abbreviations a reader of Indian market news meets daily; anything else in capitals is explained once
+KNOWN = set("US UK EU UN UAE AI CEO CFO MD IT TV IPO RBI SEBI NSE BSE GST EV GDP ETF OK AM PM IST INR USD SBI LIC HDFC ICICI TCS AMD "
+            "ITC DLF ONGC NTPC BPCL HPCL IOC BMW IBM HCL UPI EMI SIP PAN ATM".split())
+GENERIC = set("what watch next today market markets news story cues week open close look ahead tomorrow".split())
+
+
+def on(slug):
+    import post_budget
+    return post_budget.phase_on(PHASE, slug)
+
+
+def terms():
+    """{term: plain words} — studio/glossary.json `first_draft`"""
+    return json.loads((ROOT / "studio/glossary.json").read_text()).get("first_draft") or {}
+
+
+def content(text):
+    """the words that carry meaning, cut to five letters so "curbs" meets "curb" and "exporters" meets "exports\""""
+    return {w[:5] for w in re.findall(r"[a-z]{4,}", str(text or "").lower().replace("’", "'")) if w not in STOP}
+
+
+def figs(text):
+    """the figures a reader would remember: a %, an amount or a count from 100 up; never a date, a year or an index name"""
+    from fact_pack import NOT_FIGURES
+    out = set()
+    for m in FIG.findall(NOT_FIGURES.sub(" ", str(text).replace("*", ""))):
+        x = re.sub(r"[^\d.%]", "", m).strip(".")
+        if re.sub(r"\D", "", x) and not re.fullmatch(r"20\d\d", x) and (re.search(r"[%₹$€a-z]", m) or float(x) >= 100):
+            out.add(x)
+    return out
+
+
+def topic(text):
+    """content() without the names: two lines about one company are not the same line"""
+    words = str(text).replace("*", "").split()
+    return content(" ".join(w for i, w in enumerate(words) if i == 0 or not re.match(r"\W*[A-Z]", w)))
+
+
+# ------------------------------------------------------------------ facts
+def digest(text, limit):
+    """fact_pack.digest keeps only paragraphs with a number, so the sentence that says why never reached the call: the opening and
+    the paragraphs that give a cause come along, inside the same limit"""
+    paras = [p.strip() for p in text.split("\n\n") if p.strip()]
+    cause = re.compile(r"(?i)\b(?:because|due to|after|amid|as investors|owing to|triggered|following|driven by|means|allows?|under the)\b")
+    rank = lambda i: 0 if i < 2 else 1 if re.search(r"\d", paras[i]) and cause.search(paras[i]) else 2 if re.search(r"\d", paras[i]) else 3  # noqa: E731
+    keep, size = set(), 0
+    for i in sorted((i for i in range(len(paras)) if i < 2 or re.search(r"\d", paras[i]) or cause.search(paras[i])), key=lambda i: (rank(i), i)):
+        if size + len(paras[i]) <= limit:
+            keep.add(i)
+            size += len(paras[i])
+    return "".join(paras[i] + "\n" for i in sorted(keep))
+
+
+def said(line, source):
+    """the source says this in one place: two neighbouring sentences hold most of its words and every one of its figures"""
+    want, need = content(line), figs(line)
+    if len(want) < 2:
+        return False
+    sents = [s for s in re.split(r"(?<=[.!?])\s+|\n+", source) if s.strip()]
+    for i in range(len(sents)):
+        near = " ".join(sents[i:i + 2])
+        if len(want & content(near)) >= 0.6 * len(want) and need <= figs(near):
+            return True
+    return False
+
+
+def carry(rows, texts):
+    """keep each row's why / background / compare only when an article it cites says so, and never one that repeats the fact. A
+    comparison that brings a new figure joins the fact's own text once an article backs the two together, so the plan and the slide
+    may print it; a new figure anywhere else would be refused on the slide, so that line goes"""
+    import fact_pack
+    import fig_meaning
+    for r in rows:
+        own = content(r.get("text"))
+        ids = [s for s in dict.fromkeys([*(r.get("verified_in") or []), *(r.get("cited") or r.get("sources") or [])]) if s in texts]
+        more = " ".join(str(r.get("compare") or "").replace("|", "/").split()).strip(" .")
+        if r.get("status") == "OK" and figs(more) - figs(r["text"]) and len(more.split()) <= 20 and len(r["text"]) + len(more) <= 240:
+            both = f"{r['text'].rstrip(' .')} (compare: {more})."
+            if any(said(more, texts[s]) and fig_meaning.backs(both, texts[s], fact_pack.NOT_FIGURES) for s in ids):
+                r["text"] = both
+        for k in ("compare", "why", "background"):
+            line = " ".join(str(r.get(k) or "").replace("|", "/").split())
+            if figs(line) - figs(r.get("text")):
+                line = ""
+            new = content(line) - own or (k == "compare" and "(compare:" in r["text"])
+            if line and new and len(line.split()) <= 26 and any(said(line, texts[s]) for s in ids):
+                r[k] = line
+            else:
+                r.pop(k, None)
+    return rows
+
+
+def context(row):
+    return {k: row[k] for k in CONTEXT if row.get(k)}
+
+
+def pack_rows(slug):
+    f = ROOT / "studio/carousels" / slug / "facts.json"
+    try:
+        return [r for r in json.loads(f.read_text()).get("facts") or [] if r.get("status") == "OK"]
+    except (OSError, ValueError):
+        return []
+
+
+# ------------------------------------------------------------------ prompts
+def explain(text):
+    """the glossary terms a text uses, with the plain words to explain them by"""
+    return {t: p for t, p in terms().items() if find(t, text)}
+
+
+def find(term, text):
+    flags = 0 if term.isupper() else re.I
+    return re.search(rf"(?<![\w&]){re.escape(term)}s?(?![\w&])", str(text), flags)
+
+
+def plan_text(slug):
+    rows = pack_rows(slug)
+    lines = [f"{r['id']}: " + " · ".join(f"{k}: {v}" for k, v in context(r).items()) for r in rows if context(r)]
+    use = explain(" ".join(json.dumps([r.get("text"), context(r)], ensure_ascii=False) for r in rows))
+    return (PLAN_RULES + ("CONTEXT (verified, by fact ID; print a figure from it only if the fact itself has it):\n" + "\n".join(lines) + "\n" if lines else "")
+            + ("Terms to explain where first used: " + "; ".join(f"{t} = {p}" for t, p in use.items()) + "\n" if use else ""))
+
+
+def words_text(spec, nums, pack):
+    sl = spec["slides"]
+    seen = json.dumps([[sl[n - 1].get("heading"), sl[n - 1].get("dek")] + [[pack[c].get("text"), context(pack[c])] for c in cited(sl[n - 1]) if c in pack]
+                       for n in nums], ensure_ascii=False)
+    use = explain(seen)
+    return WORD_RULES + ("Terms to explain: " + "; ".join(f"{t} = {p}" for t, p in use.items()) + "\n" if use else "")
+
+
+# ------------------------------------------------------------------ checks
+def cited(s):
+    c = s.get("cite") or []
+    return [c] if isinstance(c, str) else list(c)
+
+
+def body(s):
+    key = {"numbered": "items", "para": "copy"}.get(s.get("block"), s.get("block"))
+    out = []
+    for x in (s.get(key) if key else None) or []:
+        out.append(" ".join(str(x[k]) for k in ("name", "value", "change", "note", "text") if x.get(k)) if isinstance(x, dict) else str(x))
+    return [x for x in out if x not in (s.get("heading"), s.get("dek"))]
+
+
+def lines(s):
+    return [str(x) for x in (s.get("heading") or s.get("title"), s.get("dek") or s.get("sub"), *body(s)) if x]
+
+
+def is_gift(line):
+    return line.startswith("GIFT Nifty")          # engine/gift_nifty.py's own sentence: market data, not a draft line
+
+
+def same(a, b):
+    """two lines that say the same thing: most of the shorter one's words are in the other, or a long identical line"""
+    x, y = topic(a), topic(b)
+    return min(len(x), len(y)) >= 3 and len(x & y) >= 0.75 * min(len(x), len(y)) and not (figs(a) ^ figs(b) and figs(a) and figs(b))
+
+
+def repeats(slides):
+    """{n: [problem]}: a heading or line told again on a later slide, a body that says its own heading, dek or figure again"""
+    out, seen = {}, []
+    for n, s in enumerate(slides, 1):
+        ls = [x for x in lines(s) if not is_gift(x)]
+        head = [str(x) for x in (s.get("heading"), s.get("dek")) if x]
+        for x in ls:
+            for m, y in seen:
+                if same(x, y):
+                    out.setdefault(n, []).append(f"“{x[:60]}” says slide {m} again (“{y[:50]}”): say something new")
+                    break
+        rows = s.get("block") == "rows"
+        for x in body(s):
+            if is_gift(x):
+                continue
+            if any(same(x, h) for h in head):
+                out.setdefault(n, []).append(f"“{x[:60]}” repeats this slide's own heading or dek: use the line for the why or the comparison")
+            elif not rows and (again := sorted(figs(x) & figs(" ".join(head)))):
+                out.setdefault(n, []).append(f"“{x[:60]}” prints {again[0]} a second time on this slide: say what it means instead")
+        seen += [(n, x) for x in ls]
+    return out
+
+
+def explained(term, plain, text):
+    """the slide explains the term: its plain words are there, or a bracket or an aside follows it"""
+    key = content(plain) - content(term)
+    rest = content(re.sub(re.escape(term), " ", text, flags=re.I))
+    if key and len(key & rest) >= max(1, round(0.4 * len(key))):
+        return True
+    return bool(re.search(rf"(?i)(?<!\w){re.escape(term)}s?(?:\s*\(|,\s+(?:the|a|an|or|which)\b|\s+(?:means|covers)\b)", text))
+
+
+def spelled(ab, text):
+    """“Global Trade Research Initiative (GTRI)” or “GTRI (a trade research group)”"""
+    return bool(re.search(rf"\(\s*{ab}\s*\)|\b{ab}s?\s*(?:\(|,\s+(?:the|a|an)\b)", text))
+
+
+def unexplained(slides, names=()):
+    """{n: [problem]}: a glossary term or an unknown abbreviation at its first use"""
+    out, done, gloss = {}, set(), terms()
+    skip = KNOWN | {w for t in gloss for w in t.split() if w.isupper()} | set(names)
+    for n, s in enumerate(slides, 1):
+        text = " ".join(lines(s))
+        for t, plain in gloss.items():
+            if t in done or not find(t, text):
+                continue
+            if any(t != u and t.lower() in u.lower() and find(u, text) for u in gloss):
+                continue                          # "Nifty" inside "GIFT Nifty": the longer term is the one to explain
+            if n == 1:
+                continue                          # the cover raises the question; slide 2 on explains it
+            done.add(t)
+            if not explained(t, plain, text):
+                out.setdefault(n, []).append(f"“{t}” is never explained: add “{plain}” in the sentence that uses it")
+        for ab in dict.fromkeys(re.findall(r"\b[A-Z]{3,6}\b", text)):
+            if ab in skip or ab in done or n == 1:
+                continue
+            done.add(ab)
+            if not spelled(ab, text):
+                out.setdefault(n, []).append(f"“{ab}” is an abbreviation nobody explains: say what it is in a few words, or leave it out")
+    return out
+
+
+def one(n, s, pack):
+    """one slide on its own: period of a % move, the cause and comparison its fact offers, its label"""
+    out, text = [], " ".join(lines(s))
+    ls = [x for x in lines(s) if not is_gift(x)]
+    plain = " ".join(ls)
+    moved = next((x for x in ls if "%" in x and MOVE.search(re.sub(r"(?i)\b(?:up|down) to\b", " ", x))), None)
+    if moved and not PERIOD.search(plain):
+        out.append(f"“{moved[:60]}”: % move with no period; say since when or against what (vs previous close, from last year)")
+    rows = [pack[c] for c in cited(s) if c in pack]
+    fact = " ".join(str(r.get("text") or "") for r in rows)
+    here = content(text)
+    for r in rows:
+        why = content(r.get("why")) - content(r.get("text"))
+        if why and len(why & here) < max(1, round(0.25 * len(why))):
+            out.append(f"the slide does not say why: fact {r['id']} gives the cause (“{r['why'][:90]}”)")
+        cmp_ = r.get("compare") or ""
+        if cmp_ and figs(r.get("text")) & figs(plain) and not (figs(cmp_) & figs(plain) - figs(r.get("text")) or PERIOD.search(plain)
+                                                                or len(content(cmp_) & here) >= 0.5 * len(content(cmp_))):
+            out.append(f"the figure has nothing to size it: fact {r['id']} gives the comparison (“{cmp_[:80]}”)")
+    k = str(s.get("kicker") or "")
+    other = [w for w in re.findall(r"[A-Za-z][\w&]*", k)[1:] if w[0].isupper() and w.lower() not in GENERIC
+             and w.lower() not in f"{text} {fact}".lower()]
+    if other and sum(w[0].isupper() for w in re.findall(r"[A-Za-z]\w*", k)) - 1 >= len(other):      # "Acko IPO" over a tariff story
+        out.append(f"kicker “{k}” belongs to another story: name this slide's own")
+    for x in body(s):
+        if s.get("block") in ("bullets", "numbered") and len(x.split()) <= 3 and not re.search(r"\d", x):
+            out.append(f"item “{x}” is a label, not information: name whose, and what to look for")
+    return out
+
+
+def read(slides, pack=None, nums=None):
+    """everything the checks find on the story slides → {n: [problem]}; the last slide is the follow slide"""
+    pack, last = pack or {}, len(slides)
+    out = {}
+    for found in (repeats(slides[:-1]), unexplained(slides[:-1])):
+        for n, p in found.items():
+            out.setdefault(n, []).extend(p)
+    labelled = any(s.get("kicker") for s in slides[1:-1])
+    for n in range(2, last):
+        if labelled and not slides[n - 1].get("kicker"):
+            out.setdefault(n, []).append("no kicker: 2–4 words that name this slide's story")
+        if p := one(n, slides[n - 1], pack):
+            out.setdefault(n, []).extend(p)
+    return {n: list(dict.fromkeys(p)) for n, p in sorted(out.items()) if nums is None or n in nums}
+
+
+def plan_problems(plan, slug):
+    """what the plan's own headings and deks repeat. "clarity:" lines never cost a planner call of their own (editorial_coordinator)"""
+    sl = [x for x in plan.get("slides") or [] if isinstance(x, dict)]
+    heads = [{"heading": x.get("heading"), "dek": x.get("dek")} for x in sl]
+    return [f"clarity: slide {n}: {p}" for n, ps in repeats(heads[:-1]).items() for p in ps]
+
+
+def answers(reply, nums, spec):
+    """the five answers per slide, and what is wrong with them"""
+    kept, bad = {}, {}
+    for n in nums:
+        a = (reply.get(str(n)) or reply.get(n) or {})
+        a = a.get("answers") if isinstance(a, dict) else None
+        if not isinstance(a, dict):
+            continue
+        kept[str(n)] = a
+        ids = re.findall(r"\b[A-Z]{1,3}\d{1,3}\b", str(a.get("fact") or ""))
+        if ids and not set(ids) & set(cited(spec["slides"][n - 1])):
+            bad.setdefault(n, []).append(f"your answers rest on fact {ids[0]}, but this slide tells {', '.join(cited(spec['slides'][n - 1]))}")
+        if not str(a.get("care") or "").strip():
+            bad.setdefault(n, []).append("say what it changes for an Indian investor")
+    return kept, bad
+
+
+def main(slugs):
+    for slug in slugs:
+        d = ROOT / "studio/carousels" / slug
+        found = read(json.loads((d / "carousel.json").read_text())["slides"], {r["id"]: r for r in pack_rows(slug)})
+        print(f"{slug}: {sum(map(len, found.values()))} line(s)")
+        for n, ps in found.items():
+            for p in ps:
+                print(f"  slide {n}: {p}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:]) if len(sys.argv) > 1 else sys.exit(__doc__)
