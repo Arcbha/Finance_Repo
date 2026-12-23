@@ -639,6 +639,18 @@ def fit_and_check(d, spec, color, slug):
     return bad
 
 
+def link_cover(slug):
+    """slide 1 of carousel.json names the cover's poster. Only the old planner wrote it, so a brand-new post bought both covers and
+    then "no cover options" (rehearsal 3, 2026-12-23, E-133)"""
+    cj = ROOT / "studio/carousels" / post_slug(slug) / "carousel.json"
+    if not cj.is_file():
+        return
+    spec = json.loads(cj.read_text())
+    if spec.get("slides") and spec["slides"][0].get("type") == "cover" and not spec["slides"][0].get("poster"):
+        spec["slides"][0]["poster"] = f"{post_slug(slug)}-cover"
+        cj.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
+
+
 def ensure_poster(slug, d):
     """the cover's poster.json, which poster.py concepts reads and only the old planner wrote (rehearsal 2026-12-23: a brand-new
     post stopped after both cover pictures were bought). An existing file only gets the keys it lacks. → True when written"""
@@ -700,6 +712,7 @@ def options(slug):
         (d / "cover-spec.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
     bad = lost or problems(spec, color, kind_of(slug)) or fit_and_check(d, spec, color, slug)   # the type set for real, before any purchase
     ensure_poster(slug, d)
+    link_cover(slug)
     bad += before_purchase(slug, d)
     if bad:
         print("✗ cover-spec.json:\n  " + "\n  ".join(bad))

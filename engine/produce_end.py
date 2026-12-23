@@ -162,6 +162,8 @@ def pick(slug):
         out.write_text(str(spec.get("chosen")) + "\n")
         print(f"cover: option {spec.get('chosen')} (the studio's pick — {'test build' if os.environ.get('RM_CONTROLLER_TEST') == '1' else 'no editor pick in time'})")
         return 0
+    import cover_build
+    cover_build.link_cover(slug)
     for what, cmd in (("show the options in RM Inbox", ["engine/carousel.py", slug, "--options"]),
                       ("wait for the editor", ["engine/jobs.py", "block", slug,
                        f"COVER OPTIONS {slug}: choose {' or '.join(ids)} in RM Inbox → Studio (the studio's pick "
