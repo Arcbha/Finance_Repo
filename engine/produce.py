@@ -495,6 +495,13 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=Non
         if st.name in redo:
             (d / f".produce-{st.name}.json").unlink(missing_ok=True)
         later = () if always else [x.name for x in stages[i + 1:] if x.name not in keep]
+        if st.name == "review" and repair is repair_round and not upstream_ran:
+            try:
+                took = rr.loop_again(slug, d)
+            except Exception as exc:  # noqa: BLE001 — the review's own gate then says what is open
+                took = f"no new take of the refused loop: {type(exc).__name__} {str(exc)[:120]}"
+            if took:
+                print(took)
         r = run_stage(slug, st, runner, d, reuse=(not upstream_ran or st.name in keep) and not always and st.name not in redo,
                       fresh=st.name in redo, on_dispatch=lambda: outdate(d, later, st.name))
         out.append(r)

@@ -791,6 +791,34 @@ def retire_review(d):
 
 # ---- the round
 
+def loop_again(slug, d):
+    """before the review of a new build request: the only ✗ is the loop an earlier request's review refused. It held every later review
+    ("audit.txt is not PASS") and only a review starts a round, so the post could never move again (test 19's second try, 2026-12-23).
+    One new take, told why the last was refused, and a render; the review then judges the new slides and has its round left.
+    → what was done, or "" """
+    import produce_end
+    d = Path(d)
+    if "review" in current(d).get("stages", {}) or not (d / "carousel.json").is_file():
+        return ""                               # this request's own round has spoken: what it left waits for the next request
+    if [x.lstrip("✗ ").strip() for x in produce_end.failing(slug)] != ["Cover motion reviewed"]:
+        return ""
+    pdir = poster_dir(d, read(d / "carousel.json"))
+    said = str((read(pdir / "poster.json").get("motion") or {}).get("review") or "")
+    if said.lower().startswith("fail"):
+        if "clip" in current(d).get("bought", []):
+            return ""
+        got = current(d)                        # on record before it leaves; a run that dies after it finds the clip's receipt
+        paid_calls.write_json(state_file(d), {**paid_calls.stamp(), "asked": got.get("asked", False), "stages": got.get("stages", {}),
+                                              "bought": sorted({*got.get("bought", []), "clip"})})
+        why = new_take(pdir, re.sub(r"^fail: ?", "", said, flags=re.I))
+    else:                                       # the new take was asked for, then its run died: the same take again, from its receipt
+        why = run_engine("poster.py", "loop", pdir.name)
+    if why:
+        return f"no new take of the refused loop: {why}"
+    render(slug)
+    return "a new take of the refused loop"
+
+
 def after_failure(slug, stage, d=None):
     """→ {"retry": run the failed stage again, "fixed": [...], "left": [{owner, slide, what}], "asked": a model was called}"""
     d = Path(d or folder(slug))
