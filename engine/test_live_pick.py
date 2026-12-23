@@ -184,7 +184,7 @@ def test_a_rehearsal_slug_runs_as_the_same_day_and_never_as_a_rival(monkeypatch)
     monkeypatch.setattr(morning, "gather", lambda *a: (_ for _ in ()).throw(ValueError("gathered")))
     monkeypatch.setattr(morning, "OUT", Path("/nonexistent"))
     now = datetime(2026, 12, 23, 1, 30, tzinfo=morning.IST)
-    for slug, said in ((r, "gathered"), ("premarket-2026-12-22-v9", "differs"), ("midday-2026-12-23", "differs")):
+    for slug, said in ((r, "gathered"), ("premarket-2026-12-22-v9", "no saved shortlist"), ("midday-2026-12-23", "differs")):
         with pytest.raises(ValueError, match=said):
             trial_start.prepare(slug, now)
 
