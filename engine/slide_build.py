@@ -46,14 +46,14 @@ You get the fact table (F01 …), the slides to write (their slot, kind and the 
 Return ONLY JSON: {"slides": {"<n>": {"layout": "<one of the allowed layouts>", "kicker": "<2–4 words>",
 "heading": "<≤ 12 words, the news in one line, with its figure>", "dek": "<1–2 sentences, ≤ 26 words, ≤ 16 a sentence:
 what it means for the reader>", "block": "rows|numbered|bullets|para", "rows": [{"name": "…", "value": "…", "change": "…"}],
-"items": ["…"], "bullets": ["…"], "copy": ["…"], "picture": {"subject": "<what the picture shows>", "kind": "literal|metaphor",
+"items": ["…"], "bullets": ["…"], "copy": ["…"], "picture": {"subject": "<what the picture shows>", "kind": "literal|place|leader|market|product|document",
 "why": "<why it tells this slide>", "medium": "<the post's medium>"}, "art": "<the image prompt: subject, composition,
 light, ground; no letters, numbers or logos in the picture>", "motif": "<the post's motif>"}}}.
 Rules: each slide keeps its ROLE (e.g. "five moves" = a numbered list of five moves, "what to watch" = tomorrow's triggers),
 never one fact in its place; a heading says what happened and why it matters in plain words, the figure where it helps — not a
 data label; explain any term a 14-year-old would not know (ISDS, GIFT Nifty, buyback) or leave it out; count words over heading, dek and every row cell, item and bullet (respect each word_limit); every figure copied exactly from the slide's own fact rows (no rounding, no arithmetic, no figure from another row);
 keep a figure's sign and direction; one body block a slide (≤ 5 rows, 3–5 items or bullets, para ≤ 3 sentences); headings and body sentences say what happened, never what did not (no "not", "no one", "nothing");
-every % in the body says what it is a % of, with the word of; neighbouring slides never share a layout; follow the brief's picture idea when it gives one."""
+every % in the body says what it is a % of, with the word of ("lost 8% of its value on Tuesday"); the picture shows the real thing (the market, the company, the place, the product), never a metaphor; neighbouring slides never share a layout; follow the brief's picture idea when it gives one."""
 
 
 def folder(slug):
@@ -350,6 +350,41 @@ def fit_body(s):
         s[key] = unique
 
 
+LOST = re.compile(r"\b(?:fell|lost|shed|dropped|slid|plunged|tumbled)(?: by)? (\d+(?:\.\d+)?%)(?! (?:of|to|from)\b)")
+OTHER_BASE = re.compile(r"(?i)\b(?:of|per|share|margin|sales|profits?|revenue|income|orders?|output|volumes?|exports?|imports?|demand|users?|yields?|inflation|stake)\b")
+
+
+def of_what(text):
+    """"AMD lost 8% on Tuesday" → "AMD lost 8% of its value on Tuesday": the Plain English gate asks "% of what?" of a price move, and two
+    calls in a row left it out. Only a one-figure fall with no other base in its sentence; the figure and its sign stay (E-147)"""
+    if not isinstance(text, str):
+        return text
+    parts = re.split(r"(?<=[.!?])\s+", text)
+    return " ".join(LOST.sub(r"lost \1 of its value", x) if x.count("%") == 1 and not OTHER_BASE.search(x) else x for x in parts)
+
+
+def free_layout(s, slides):
+    """a layout no neighbour has: the slide's own when it is free, else one the post has not used, else the least used"""
+    i = next(k for k, x in enumerate(slides) if x is s)
+    near = {x.get("layout") for x in slides[max(0, i - 1):i] + slides[i + 1:i + 2]}
+    if s.get("layout") and s["layout"] not in near:
+        return s["layout"]
+    used = [x.get("layout") for x in slides]
+    return min((x for x in layouts() if x not in near), key=lambda x: (used.count(x), x))
+
+
+def real_picture(s, had):
+    """a metaphor where the audit wants the real thing never replaces the plan's own valid picture: run 3 of premarket-2026-12-23 had
+    four good pictures planned, was given four metaphors twice, and stopped (E-147)"""
+    import grammar
+    if not grammar.picture_problem(s) or grammar.picture_problem({**s, "picture": had["picture"]}):
+        return
+    s["picture"] = had["picture"]
+    pic = s["picture"]
+    s["art"] = had["art"] or (f"{pic['subject']}, {pic.get('medium') or 'editorial photograph, natural light'}, one clear subject, "
+                              "no text, numbers or logos")
+
+
 def merge(spec, nums, answer):
     sl = spec["slides"]
     got = 0
@@ -358,12 +393,19 @@ def merge(spec, nums, answer):
         if not isinstance(a, dict):
             continue
         s = sl[n - 1]
+        a, had = dict(a), {k: s.get(k) for k in ("picture", "art")}
+        neighbours = [x.get("layout") for x in (sl[n - 2] if n > 1 else {}, sl[n] if n < len(sl) else {})]
+        if a.get("layout") in neighbours:
+            a["layout"] = free_layout(s, sl)
         fixed = s.get("block") if s.get("blockFixed") else None
         for k in FIELDS:
             if k not in (s.get("lockedCopy") or {}) and k not in (s.get("lockedFields") or ()) and k in a and a[k] not in (None, "", [], {}):
                 s[k] = a[k]
         if fixed:
             s["block"] = fixed
+        real_picture(s, had)
+        if isinstance(s.get("copy"), list):
+            s["copy"] = [of_what(x) for x in s["copy"]]
         if s.get("lockedCopy"):
             fit_body(s)
         s["builtBy"] = "slide_build"
