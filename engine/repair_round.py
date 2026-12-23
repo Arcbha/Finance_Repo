@@ -549,6 +549,8 @@ def code_fixes(spec, found):
         for x in event_words.apply(spec["slides"], slug, slide_build.facts(slug), ours):
             n, _, what = x.partition(": ")
             out[int(n.split()[1])] = what
+    for name in dict.fromkeys(m["name"] for f in found for m in [FULL_NAME.search(f["what"])] if m and f["what"].startswith("desk: ")):
+        out.update({n: f"the full name {name}" for n in full_name(spec, name)})
     for f in found:
         if f["owner"] != "copy" or f["slide"] == 1:
             continue
@@ -569,6 +571,42 @@ def code_fixes(spec, found):
     return out
 
 
+FULL_NAME = re.compile(r"\bfull (?:listed |company )?name:? [\"“‘'](?P<name>[A-Z][\w&.-]*(?: [\w&.()-]+)+)[\"”’']")
+
+
+def short_of(name):
+    """the name without its last word, where it stands without it"""
+    return re.compile(rf"\b{re.escape(name.rsplit(' ', 1)[0])}\b(?! {re.escape(name.rsplit(' ', 1)[1])}\b)")
+
+
+def full_name(spec, name):
+    """the full name the desk gave, on every inner slide that shortens it → the slides changed. Its finding names one slide: run 13 of
+    premarket-2026-12-23 put slide 6 right and was refused on slide 5's headline (E-180). A slide it breaks a rule on stays as it was"""
+    import slide_build
+    pack = slide_build.facts(spec["slug"]) if spec.get("slug") else {}
+    short, done = short_of(name), []
+
+    def fix(v):
+        if isinstance(v, str):
+            return short.sub(name, v)
+        if isinstance(v, list):
+            return [fix(x) for x in v]
+        return {k: fix(x) if k in ("name", "text", "note") else x for k, x in v.items()} if isinstance(v, dict) else v
+    for n, s in enumerate(spec["slides"], 1):
+        if n in (1, len(spec["slides"])) or not isinstance(s, dict) or not short.search(json.dumps(printed(s), ensure_ascii=False)):
+            continue
+        old, before = json.loads(json.dumps(s)), {**complaints(spec, n, pack), **writing(spec, n)}
+        for k in ("who", *printed(s)):
+            s[k] = fix(s.get(k))
+        for k in s.get("lockedCopy") or {}:
+            s["lockedCopy"][k] = s.get(k)
+        if {**complaints(spec, n, pack), **writing(spec, n)}.keys() - before.keys():
+            spec["slides"][n - 1] = old
+        else:
+            done.append(n)
+    return done
+
+
 def on_code_line(s, f):
     """a reader's finding on the sentence code writes. No model may reword it: asked to, one wrote "Nifty futures open higher" beside
     a reading of -0.04% (run 12 of premarket-2026-12-23, E-179)"""
@@ -582,6 +620,9 @@ def still_wrong(spec, n, f):
     s = spec["slides"][n - 1]
     if on_code_line(s, f):
         return False
+    named = FULL_NAME.search(f["what"])
+    if named and f["what"].startswith("desk: "):
+        return bool(short_of(named["name"]).search(json.dumps(printed(s), ensure_ascii=False)))
     if "numbers outside fact" in f["what"]:
         return any("numbers outside fact" in x for x in edition.copy_errors(n, {**s, "fact": s.get("fact") or ""}))
     if f["what"].startswith("Words per slide"):

@@ -56,8 +56,13 @@ DESK = """
 The DESK FINAL{pack}. You are the desk editor who knows the story. Judge {these} against the pack:
 - every figure printed there matches a CONFIRMED fact (value, unit, date, period); name its fact key, or "none";
 - dates and IST times are right; companies by their full listed name; no hype, no advice; the source outlet is never named;
-- what the last review asked for is done: {asked}
-At most 3 fixes, each naming the slide and the exact change. If slide 3 is among them, describe it in "slide3" in one full
+- what the last review asked for is settled, in its words or in others: {asked}
+  Wording that broke a rule below was changed on purpose: judge what the slide says now, never ask for the same words again.
+At most 3 fixes, each naming the slide and the exact change. Wording you propose is checked by code: it uses only figures of CONFIRMED
+facts, keeps the slide's `who` in its words, at most 16 words a sentence and 2 sentences in a dek, stays within the slide's word limit
+given in the pack, and prints no figure another inner slide already prints; a headline holds a name or a figure. The sentence that starts
+"GIFT Nifty" is written by code from market data and stands in every pre-market post: check its figures, do not ask to reword or delete
+it. If slide 3 is among them, describe it in "slide3" in one full
 sentence: what its picture shows, how it carries the words, whether every line reads in full.
 Key: "desk": {{"figures": [{{"slide": 2, "figure": "25,728.55", "fact": "F01 or none", "ok": true}}],
 "fixes": [{{"slide": 4, "change": "…"}}], "slide3": "…", "voice": "PASS or FAIL", "verdict": "PASS or FIX", "why": "one sentence"}}"""

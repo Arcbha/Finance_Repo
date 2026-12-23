@@ -1017,3 +1017,24 @@ def test_a_refused_dek_the_desk_asked_for_is_asked_once_more_and_never_called_re
     tries(post, monkeypatch, more, more, good)
     rr.after_failure(SLUG, "review")
     assert words(post)[1]["dek"] == "For Capri shareholders, the shares went at ₹220 apiece."
+
+
+# ---- run 13 of premarket-2026-12-23: the second review asked again for what our own rules refuse (E-180)
+
+def test_a_full_name_the_desk_gives_goes_on_every_slide_that_shortens_it(post):
+    spec = {"slides": [{"type": "cover"}, slide(heading="Capri Global raises ₹3,500 crore", who="Capri Global shareholders", dek="Capri Global shareholders own a smaller part.",
+                                                lockedCopy={"heading": "Capri Global raises ₹3,500 crore"}),
+                       slide(heading="Capri Global Capital sold shares", dek="x", copy=["y"]), {"type": "end"}]}
+    f = rr.finding("copy", 'desk: Use the full name "Capri Global Capital" in the headline here, and on slide 2.', 3)
+    assert rr.code_fixes(spec, [f]) == {2: "the full name Capri Global Capital"}
+    s = spec["slides"][1]
+    assert s["heading"] == s["lockedCopy"]["heading"] == "Capri Global Capital raises ₹3,500 crore" and s["who"] == "Capri Global Capital shareholders"
+    assert not rr.still_wrong(spec, 3, f)
+
+
+def test_both_reviews_know_the_rules_their_wording_meets():
+    import cold_read
+    import recheck
+    for text in (cold_read.DESK, recheck.DESK):
+        flat = " ".join(text.split())
+        assert all(x in flat for x in ("a headline holds a name or a figure", "do not ask to reword or delete it", "check its figures", "word limit"))

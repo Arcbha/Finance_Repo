@@ -1850,3 +1850,12 @@ settled by code (it now says the previous close is the futures') or left on the 
 A slide whose body passed but whose asked-for headline or dek was refused is asked once more for that field, and stays on the list if it fails: slide 5
 had been called repaired with "must hold the shares by Tuesday, 29 December" still in its dek. The round also applies the event wording rules by code.
 **Check.** `engine/test_repair_round.py` (last four).
+
+## E-180 · 2026-12-24 · The second review asked again for what our own rules refuse
+**Symptom.** Run 13 of premarket-2026-12-23 repaired every slide, and the second review still stopped it: delete the GIFT Nifty sentence (every pre-market
+post must have it), use a headline code had refused for naming nothing, and write a company's full name on a slide next to the one repaired.
+**Cause.** The first review's prompt states the rules a proposed wording has to meet; the second review's did not, and was told to check that its
+last wording was used. A full name was repaired only on the slide the finding named.
+**Rule.** Both reviews carry the same rules. The second judges what the slide says now; figures, dates, names and misleading lines still block. A full
+name the desk gives is written by code on every inner slide that shortens it, unless that breaks a rule there.
+**Check.** `engine/test_repair_round.py` (last two).
