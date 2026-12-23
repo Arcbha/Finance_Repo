@@ -3,8 +3,11 @@
   "kind": "premarket",
   "note": "",
   "added": "2026-12-23T21:51:42+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
-  "why": "TEST BUILD 20, resumed from render again (Archit 2026-12-23, not for publishing): the last resume rendered slide pages set before the \"None\" fix; a render now sets such pages again (PR 501). Free rehearsal from render on the same saved pages: PASS, 0 paid."
+  "why": "TEST BUILD 20, resumed from render again (Archit 2026-12-23, not for publishing): the last resume rendered slide pages set before the \"None\" fix; a render now sets such pages again (PR 501). Free rehearsal from render on the same saved pages: PASS, 0 paid.",
+  "started": "2026-12-23T22:03:29+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
