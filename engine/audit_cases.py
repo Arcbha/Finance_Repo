@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""engine/audit_cases.py — the 16 cases of Archit's audit of the 22 and 23 December posts, one test or more behind each (2026-12-23).
+
+    python3 engine/audit_cases.py            run every case; exit 0 = all covered and passing
+    python3 engine/audit_cases.py --list     which tests stand behind which case
+
+A test joins a case by naming it (R01 … R16) in its own source: docstring, a parameter's comment, or the comment line above it. Tests that
+were there before the audit are named in KNOWN. A case with no test is printed as not covered and fails the run: it is never left out of
+the list. `rehearse.py --suite regression` runs this first. Free.
+"""
+import ast
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ENGINE = Path(__file__).resolve().parent
+CASES = {
+    "R01": "the same Brent fact on two body slides: the plan is refused",
+    "R02": "a chip bullet on the oil slide: the unrelated fact is refused",
+    "R03": "fuel costs said to have risen, with no source for it: the claim is refused",
+    "R04": "a repair asked to print a number another rule forbids: the conflict is found first",
+    "R05": "the previous close called today's close before the open: the wording is refused",
+    "R06": "a past post handed the next day's market data: the data is refused",
+    "R07": "buyback eligibility beyond the facts: the wording is refused",
+    "R08": "AMD turned into Amd: the name keeps its capitals",
+    "R09": "too few separate stories: fewer slides",
+    "R10": "a cover clip that moves enough but leaves a ghost: no automatic approval",
+    "R11": "a repair cancels the freshness check: the check is scheduled again",
+    "R12": "no freshness sign-off: the post cannot be published",
+    "R13": "the same repair on the same inputs: no second payment",
+    "R14": "all slides made but the desk says no: needs repair, not finished",
+    "R15": "a repair that breaks another required rule: taken back",
+    "R16": "an approved figure changed by a word repair: refused",
+}
+KNOWN = {
+    "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
+    "R10": ["test_loop_ghost.py::test_the_ghost_is_measured_before_the_dissolve"],
+    "R14": ["test_reader_accept.py::test_figures_desk_freshness_and_the_rest_still_block"],
+    "R15": ["test_repair_round.py::test_a_repair_that_opens_a_gate_is_taken_back"],
+    "R16": ["test_repair_round.py::test_an_open_headline_keeps_its_figure"],
+}
+
+
+def named(text):
+    """{case: [test names]} of one test file: a case counts for the function whose own lines name it"""
+    lines, got = text.splitlines(), {}
+
+    def walk(body, prefix=""):
+        for n in body:
+            if isinstance(n, ast.ClassDef):
+                walk(n.body, f"{prefix}{n.name}::")
+            elif isinstance(n, ast.FunctionDef) and n.name.startswith("test"):
+                a = min([n.lineno, *(d.lineno for d in n.decorator_list)]) - 1
+                while a and lines[a - 1].lstrip().startswith("#"):
+                    a -= 1
+                for c in dict.fromkeys(re.findall(r"\bR(?:0[1-9]|1[0-6])\b", "\n".join(lines[a:n.end_lineno]))):
+                    got.setdefault(c, []).append(prefix + n.name)
+    walk(ast.parse(text).body)
+    return got
+
+
+def tests(engine=ENGINE):
+    """{case: [pytest ids]}; a KNOWN test that was renamed or removed is no cover"""
+    out = {c: [] for c in CASES}
+    for f in sorted(engine.glob("test_*.py")):
+        if f.name == "test_audit_cases.py":
+            continue
+        for c, names in named(f.read_text()).items():
+            out[c] += [f"{f.name}::{n}" for n in names]
+    for c, ids in KNOWN.items():
+        for i in ids:
+            f, name = i.split("::", 1)
+            if i not in out[c] and (engine / f).is_file() and re.search(rf"def {name}\(", (engine / f).read_text()):
+                out[c].append(i)
+    return out
+
+
+def failed(ids, engine=ENGINE):
+    """{pytest id: why} for the tests that did not pass; one pytest run for all of them"""
+    r = subprocess.run([sys.executable, "-W", "ignore", "-m", "pytest", "-q", "-rfE", "-p", "no:cacheprovider", *ids], cwd=engine,
+                       capture_output=True, text=True)
+    bad = {}
+    for ln in r.stdout.splitlines():
+        m = re.match(r"(?:FAILED|ERROR) (?:\S*/)?(test_\w+\.py(?:::[\w:]+)?)\S*(?: - (.*))?", ln)
+        if m:
+            bad.setdefault(m[1], (m[2] or "error")[:200])
+    if r.returncode and not bad:
+        bad = dict.fromkeys(ids, (r.stdout + r.stderr).strip()[-200:])
+    return bad
+
+
+def main():
+    have = tests()
+    if "--list" in sys.argv[1:]:
+        for c, what in CASES.items():
+            print(f"{c} · {what}\n    " + ("\n    ".join(have[c]) or "not covered yet"))
+        return 0
+    bad = failed(sorted({i for ids in have.values() for i in ids}))
+    ok = 0
+    for c, what in CASES.items():
+        why = [f"{i}: {bad[k]}" for i in have[c] for k in bad if i == k or i.startswith(k + "::")]
+        ok += bool(have[c]) and not why
+        print(f"{'✓' if have[c] and not why else '✗'} {c} · {what}" + ("" if have[c] else " · not covered yet") + "".join(f"\n    {w}" for w in why))
+    print(f"{'PASS' if ok == len(CASES) else 'FAIL'} · {ok} of {len(CASES)} audit cases covered and passing · 0 paid")
+    return 0 if ok == len(CASES) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

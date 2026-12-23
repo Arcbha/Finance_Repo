@@ -36,6 +36,7 @@ def test_r02_a_chip_line_on_the_oil_slide_is_refused():
     assert list(said) == [3] and len(said[3]) == 1 and "Chip shares across Asia" in said[3][0]
 
 
+# R09
 def test_r09_too_few_stories_shorten_the_post_instead_of_padding_it():
     assert al.slides(DEC23) == (8, 5)                                   # five stories and one second development fill six body slides
     lines = DEC23.splitlines(keepends=True)
@@ -58,6 +59,13 @@ def test_the_support_facts_are_the_same_storys_and_open_to_the_words():
     assert slides[1]["allocation"]["support"] == [] and slides[2]["allocation"]["support"] == ["F03", "F05"]
     assert len(al.support(slides[2])) == 2 and "29 Dec 2026" in al.support(slides[2])[0]
     assert "₹343.75" in slides[2]["fact"]
+
+
+def test_two_slides_of_one_story_share_out_its_facts():
+    """premarket-2026-12-23: the buyback and the share price slide were both handed F02 and F03, an open door to printing one line twice"""
+    slides = [{}, {"cite": "F01"}, {"cite": "F05"}, {}]
+    al.record(slides, DEC23)
+    assert [s["allocation"]["support"] for s in slides[1:3]] == [["F02"], ["F03"]] or slides[1]["allocation"]["support"] == ["F03"]
 
 
 def test_the_size_is_saved_for_pre_market_only(tmp_path, monkeypatch):

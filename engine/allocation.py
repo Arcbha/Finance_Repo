@@ -138,10 +138,14 @@ def record(slides_, notes):
     every = stories(notes)
     of = {k: i for i, s in enumerate(every) for k in s}
     main = {s.get("cite") for s in slides_[1:-1]}
+    given = set()                                        # two slides of one story get different support facts, or both print the same one
     for n, s in enumerate(slides_, 1):
         s.pop("allocation", None)
         if 1 < n < len(slides_) and s.get("cite") in of:
-            mates = [k for k in every[of[s["cite"]]] if k not in main]
+            left = [k for k in every[of[s["cite"]]] if k not in main | given]
+            later = sum(of.get(x.get("cite")) == of[s["cite"]] for x in slides_[n:-1])          # that story's slides still to come
+            mates = left[:max(1, len(left) - later)] if left else []
+            given |= set(mates[:2])
             opened = {k: ec.fact_with_values(_said(rows[k])) for k in mates[:2]}
             s["fact"] = " · ".join([str(s.get("fact") or ""), *(f"`{k}` | {t}" for k, t in opened.items())])
             s["allocation"] = {"story": of[s["cite"]] + 1, "primary": s["cite"], "support": mates[:2],

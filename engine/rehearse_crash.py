@@ -382,6 +382,15 @@ def written(post):
     for w in words.values():                                             # the sentence code adds at every save is not the model's
         if w.get("copy"):
             w["copy"] = [x for x in w["copy"] if "GIFT Nifty" not in str(x)]
+    # a repair opened a second fact for a slide and used its figure; the first writer had the one fact, so such a line was not its own
+    cite = {p["n"]: p.get("cite") for p in plan["slides"]}
+    for n, w in words.items():
+        known = ec.nums(ec.fact_with_values(ec.fact_text(notes, cite[int(n)])))
+        for k in body:
+            if isinstance(w.get(k), list):
+                kept = [x for x in w[k] if ec.nums(json.dumps(x, ensure_ascii=False)) <= known]
+                bare = lambda x: re.sub(r"[₹$]?\d[\d,.]*%?(?: crore| lakh)?\s*", lambda m: m[0] if ec.nums(m[0]) <= known else "", x)  # noqa: E731
+                w[k] = kept or [bare(x) if isinstance(x, str) else x for x in w[k]]
     last = max(words, key=int)
     say = lambda x: json.dumps(x, ensure_ascii=False)  # noqa: E731
     return {"plan": [say({**plan, "picks": []}), say({"picks": plan["picks"]}), say(plan)],
