@@ -1,13 +1,13 @@
 {
   "date": "2026-12-23",
-  "gathered": "2026-12-23T02:45+05:30",
+  "gathered": "2026-12-23T07:08+05:30",
   "since": "2026-12-22T15:30:00+05:30",
   "items_read": 574,
-  "fresh": 70,
+  "fresh": 87,
   "feed_errors": [],
   "candidates": [
     {
-      "score": 25.7,
+      "score": 24.6,
       "headline": "US Markets Today: Nvidia falls 5%, AMD drops 8% as chip export curbs trigger AI stock selloff; Nasdaq 100 sinks 2%",
       "why": [
         "2 outlet(s), 2 section(s)",
@@ -15,7 +15,7 @@
         "big move",
         "geopolitics",
         "calendar today",
-        "5h old"
+        "10h old"
       ],
       "newest": "2026-12-22T21:26:15+05:30",
       "outlets": [
@@ -28,12 +28,12 @@
       ],
       "titles": [
         "US Markets Today: Nvidia falls 5%, AMD drops 8% as chip export curbs trigger AI stock selloff; Nasdaq 100 sinks 2%",
-        "US Stock Market live: US stocks fall as chip export curbs trigger AI trade selloff"
+        "US Stock Market Highlights: Nasdaq falls over 1% on chip-export curbs, Nvidia downgrade"
       ],
       "summary": "Major chip stocks fell on December 22 after the US House approved legislation to tighten controls on advanced semiconductor exports to China. Nvidia dropped 5.3%, while AMD, Broadcom, Intel, and others also slid. The Nasdaq 100 declined 2% as investors reassessed the AI-driven rally."
     },
     {
-      "score": 22.9,
+      "score": 22.5,
       "headline": "US Markets Today: Nasdaq futures fall 1% as chip stocks slide on China curbs, crude oil fuels inflation worries",
       "why": [
         "1 outlet(s), 1 section(s)",
@@ -42,7 +42,7 @@
         "commodities & fx",
         "geopolitics",
         "calendar today",
-        "10h old"
+        "15h old"
       ],
       "newest": "2026-12-22T16:26:37+05:30",
       "outlets": [
@@ -57,13 +57,37 @@
       "summary": "US stock futures fell as the House approved tighter restrictions on chip exports to China, weighing on semiconductor shares. Rising oil prices renewed inflation concerns, while investors awaited US economic data, including November core PCE inflation, for clues on the Federal Reserve’s rate path."
     },
     {
-      "score": 19.7,
+      "score": 21.9,
+      "headline": "Sebi to examine fund managers' compliance with mutual fund rules in Sagar Defence IPO",
+      "why": [
+        "2 outlet(s), 2 section(s)",
+        "policy",
+        "ipo",
+        "0h old"
+      ],
+      "newest": "2026-12-23T06:52:20+05:30",
+      "outlets": [
+        "ET",
+        "Mint"
+      ],
+      "links": [
+        "https://www.livemint.com/market/ipo/sebi-to-examine-fund-managers-compliance-with-mutual-fund-rules-in-sagar-defence-ipo-11797949089342.html",
+        "https://economictimes.indiatimes.com/markets/ipos/fpos/sebi-probes-mf-managers-play-in-sagar-defence-ipo/articleshow/136966312.cms"
+      ],
+      "titles": [
+        "Sebi to examine fund managers' compliance with mutual fund rules in Sagar Defence IPO",
+        "Sebi probes MF managers’ play in Sagar Defence IPO"
+      ],
+      "summary": "With 32 mutual fund industry individuals holding personal stakes in the defence company before its IPO, Sebi will examine whether fund managers involved in the investments also influenced their AMCs’ IPO decisions."
+    },
+    {
+      "score": 18.6,
       "headline": "Vedanta Aluminium share buyback: Stock repurchase plan size, per-share price and record date — full details",
       "why": [
         "2 outlet(s), 2 section(s)",
         "deals & corporate",
         "calendar today",
-        "5h old"
+        "10h old"
       ],
       "newest": "2026-12-22T21:31:39+05:30",
       "outlets": [
@@ -83,14 +107,58 @@
       "summary": "Vedanta Aluminium approved a ₹3,400-crore share buyback of up to 8 crore shares at ₹425 apiece, a 23.6% premium to the December 22 closing price. The tender offer’s record date is December 29, with December 28 as the last date to buy shares to be eligible."
     },
     {
-      "score": 18.0,
+      "score": 18.4,
+      "headline": "Stock market outlook today, Dec 23: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
+      "why": [
+        "1 outlet(s), 1 section(s)",
+        "global cues",
+        "geopolitics",
+        "calendar today",
+        "0h old"
+      ],
+      "newest": "2026-12-23T06:52:03+05:30",
+      "outlets": [
+        "Mint"
+      ],
+      "links": [
+        "https://www.livemint.com/market/stock-market-news/stock-market-outlook-today-dec-23-sensex-nifty-prediction-djia-s-p-nasdaq-gift-nifty-kospi-nikkei-taiwan-11797986657848.html"
+      ],
+      "titles": [
+        "Stock market outlook today, Dec 23: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues"
+      ],
+      "summary": "Stock market prediction for Wednesday, 23 December, 2026: The Indian stock market likely to open on a muted note as GIFT Nifty traded flat on Wednesday."
+    },
+    {
+      "score": 18.3,
+      "headline": "Global Market Today: Asian stocks rise as Trump cautious on chip curbs",
+      "why": [
+        "1 outlet(s), 1 section(s)",
+        "global cues",
+        "commodities & fx",
+        "calendar today",
+        "1h old"
+      ],
+      "newest": "2026-12-23T06:17:27+05:30",
+      "outlets": [
+        "ET"
+      ],
+      "links": [
+        "https://economictimes.indiatimes.com/markets/us-stocks/news/global-market-today-asian-stocks-rise-as-trump-cautious-on-chip-curbs/articleshow/136966119.cms"
+      ],
+      "titles": [
+        "Global Market Today: Asian stocks rise as Trump cautious on chip curbs"
+      ],
+      "summary": "Asian shares and US futures climbed after Donald Trump questioned Congress’s chip export restrictions. South Korea’s Kospi rose 1.9%, while Nasdaq futures advanced, recovering from technology losses tied to Nvidia’s downgrade and fears of Chinese retaliation. Oil gained, Treasury yields stayed above"
+    },
+    {
+      "score": 16.9,
       "headline": "Market Trading Guide: Cyient, BEML among 4 stocks to buy on Wednesday for strong returns",
       "why": [
         "1 outlet(s), 1 section(s)",
         "stocks to watch",
         "results",
         "commodities & fx",
-        "6h old"
+        "10h old"
       ],
       "newest": "2026-12-22T20:51:44+05:30",
       "outlets": [
@@ -105,14 +173,14 @@
       "summary": "Indian equities face year-end volatility amid rising crude prices, elevated bond yields and concerns over earnings. Technical analysts recommend four stocks—Cyient, Firstsource Solutions, BEML and Aster DM Quality—citing bullish breakouts, improving momentum and buying interest."
     },
     {
-      "score": 17.4,
+      "score": 16.5,
       "headline": "Sebi eases disclosure rules for FPIs, tightens oversight of issuers",
       "why": [
         "1 outlet(s), 1 section(s)",
         "flows",
         "policy",
         "calendar today",
-        "9h old"
+        "13h old"
       ],
       "newest": "2026-12-22T18:11:59+05:30",
       "outlets": [
@@ -127,14 +195,35 @@
       "summary": "Sebi has eased disclosure norms for foreign investors to lower barriers to capital inflows, while tightening oversight of fundraising and market institutions. At its board meet, the regulator also raised the bar for SME listings and strengthened investor safeguards in alternative funds."
     },
     {
-      "score": 16.3,
+      "score": 15.6,
+      "headline": "Gold Drop Extends as Traders Weigh Energy-Driven Inflation Risks",
+      "why": [
+        "1 outlet(s), 1 section(s)",
+        "policy",
+        "commodities & fx",
+        "4h old"
+      ],
+      "newest": "2026-12-23T03:38:16+05:30",
+      "outlets": [
+        "Mint"
+      ],
+      "links": [
+        "https://www.livemint.com/market/gold-drop-extends-as-traders-weigh-energy-driven-inflation-risks-11797977297084.html"
+      ],
+      "titles": [
+        "Gold Drop Extends as Traders Weigh Energy-Driven Inflation Risks"
+      ],
+      "summary": "Gold slid as rising energy prices stoked inflation concerns and reinforced bets the Federal Reserve would need to raise interest-rates."
+    },
+    {
+      "score": 15.2,
       "headline": "Gold price outlook 2027: Rangebound baseline or 20% surge? Here's what WGC predicts for investors next year",
       "why": [
         "1 outlet(s), 1 section(s)",
         "commodities & fx",
         "big move",
         "geopolitics",
-        "5h old"
+        "9h old"
       ],
       "newest": "2026-12-22T21:51:53+05:30",
       "outlets": [
@@ -149,13 +238,13 @@
       "summary": "The WGC outlined different scenarios for the gold market in 2027, highlighting the potential impact of interest rates, the US dollar, geopolitical developments and central bank purchases on bullion prices."
     },
     {
-      "score": 15.8,
+      "score": 14.7,
       "headline": "Why US trade deal may offer limited relief to Indian exporters: Know Section 301 duties and why 53% of exports face them",
       "why": [
         "1 outlet(s), 1 section(s)",
         "policy",
         "geopolitics",
-        "3h old"
+        "7h old"
       ],
       "newest": "2026-12-22T23:45:44+05:30",
       "outlets": [
@@ -170,13 +259,13 @@
       "summary": "India's proposed US trade deal may offer limited relief, with 53% of exports facing an additional 17% tariff. Despite the reduction, Indian exporters could remain at a disadvantage against 52 competing economies enjoying lower duties, particularly in garments and textiles."
     },
     {
-      "score": 15.8,
+      "score": 14.7,
       "headline": "US stocks fall as chip export bill revives AI trade concerns, Nasdaq drops 1.4%",
       "why": [
         "1 outlet(s), 1 section(s)",
         "global cues",
         "policy",
-        "7h old"
+        "11h old"
       ],
       "newest": "2026-12-22T20:06:47+05:30",
       "outlets": [
@@ -191,13 +280,13 @@
       "summary": "Wall Street stocks fall as fresh US chip export restrictions revive concerns over the AI trade. Nvidia, AMD and Broadcom lead semiconductor losses, dragging the Nasdaq down 1.4%. Investors also assess weaker consumer confidence data and await Wednesday's PCE inflation report for clues on the Federal"
     },
     {
-      "score": 14.9,
+      "score": 13.8,
       "headline": "A tariff reset for Bharat’s farms: Turning relief into export opportunity",
       "why": [
         "1 outlet(s), 1 section(s)",
         "policy",
         "geopolitics",
-        "6h old"
+        "11h old"
       ],
       "newest": "2026-12-22T20:16:28+05:30",
       "outlets": [
@@ -212,13 +301,13 @@
       "summary": "The trade agreements offer relief from tariff-related uncertainty, restore a measure of competitiveness for Indian exporters"
     },
     {
-      "score": 14.8,
+      "score": 13.7,
       "headline": "Sebi to probe SpiceJet auditors resignation, Chairman Tuhin Kanta Pandey says",
       "why": [
         "1 outlet(s), 1 section(s)",
         "results",
         "policy",
-        "7h old"
+        "11h old"
       ],
       "newest": "2026-12-22T20:05:20+05:30",
       "outlets": [
@@ -233,13 +322,13 @@
       "summary": "India's market regulator, SEBI, is investigating the resignation of SpiceJet's auditors, who said they struggled to obtain sufficient evidence. The watchdog is also reviewing the airline's accounts, financial results, and use of company funds in recent years. SpiceJet is seeking to raise 55 billion "
     },
     {
-      "score": 14.5,
+      "score": 13.5,
       "headline": "Gold loan lenders go slow on auctions amid price dip: How RBI's 'last resort' nudge brought relief to borrowers",
       "why": [
         "1 outlet(s), 1 section(s)",
         "policy",
         "commodities & fx",
-        "8h old"
+        "12h old"
       ],
       "newest": "2026-12-22T18:55:56+05:30",
       "outlets": [
@@ -252,90 +341,6 @@
         "Gold loan lenders go slow on auctions amid price dip: How RBI's 'last resort' nudge brought relief to borrowers"
       ],
       "summary": "Many NBFCs are encouraging customers to make partial repayments or pledge additional jewellery to bring their loan accounts within the prescribed limits."
-    },
-    {
-      "score": 14.3,
-      "headline": "Sebi to examine fund managers' compliance with mutual fund rules in Sagar Defence IPO",
-      "why": [
-        "1 outlet(s), 1 section(s)",
-        "policy",
-        "ipo",
-        "5h old"
-      ],
-      "newest": "2026-12-22T21:57:40+05:30",
-      "outlets": [
-        "Mint"
-      ],
-      "links": [
-        "https://www.livemint.com/market/ipo/sebi-to-examine-fund-managers-compliance-with-mutual-fund-rules-in-sagar-defence-ipo-11797949089342.html"
-      ],
-      "titles": [
-        "Sebi to examine fund managers' compliance with mutual fund rules in Sagar Defence IPO"
-      ],
-      "summary": "With 32 mutual fund industry individuals holding personal stakes in the defence company before its IPO, Sebi will examine whether fund managers involved in the investments also influenced their AMCs’ IPO decisions."
-    },
-    {
-      "score": 14.1,
-      "headline": "Mega deals to drive global M&A surge into 2027, bankers say",
-      "why": [
-        "1 outlet(s), 1 section(s)",
-        "results",
-        "big move",
-        "2h old"
-      ],
-      "newest": "2026-12-23T01:14:42+05:30",
-      "outlets": [
-        "ET"
-      ],
-      "links": [
-        "https://economictimes.indiatimes.com/news/company/corporate-trends/global-ma-boom-set-to-continue-into-2027-as-mega-deals-drive-51-trillion-surge/articleshow/136962210.cms"
-      ],
-      "titles": [
-        "Mega deals to drive global M&A surge into 2027, bankers say"
-      ],
-      "summary": "Global M&A value rose 16% to $5.1 trillion through December 21, according to LSEG data. Bankers expect dealmaking to remain active through 2027, citing earnings, borrowing conditions and regulatory support. Large transactions reached records, with blockbuster deals driving much of this year's market"
-    },
-    {
-      "score": 13.7,
-      "headline": "SEBI resets SME IPO rules:  ₹1 lakh minimum application, single-share trading, eligibility - What changes for investors?",
-      "why": [
-        "1 outlet(s), 1 section(s)",
-        "policy",
-        "ipo",
-        "7h old"
-      ],
-      "newest": "2026-12-22T19:42:55+05:30",
-      "outlets": [
-        "Mint"
-      ],
-      "links": [
-        "https://www.livemint.com/market/stock-market-news/sebi-resets-sme-ipo-rules-1-lakh-minimum-application-single-share-trading-eligibility-what-changes-for-investors-11797946707000.html"
-      ],
-      "titles": [
-        "SEBI resets SME IPO rules:  ₹1 lakh minimum application, single-share trading, eligibility - What changes for investors?"
-      ],
-      "summary": "SEBI has revised SME IPO rules to widen retail participation and improve trading flexibility. Changes include lowering the minimum application value from ₹2 lakh to ₹1 lakh, allowing one-share trading lots, and increasing the minimum number of IPO allottees from 200 to 500."
-    },
-    {
-      "score": 12.8,
-      "headline": "Oil prices surge 3% amid fresh escalation in West Asia, attacks on vessels",
-      "why": [
-        "1 outlet(s), 1 section(s)",
-        "commodities & fx",
-        "big move",
-        "7h old"
-      ],
-      "newest": "2026-12-22T19:45:46+05:30",
-      "outlets": [
-        "Mint"
-      ],
-      "links": [
-        "https://www.livemint.com/news/oil-prices-surge-3-amid-fresh-escalation-in-west-asia-attacks-on-vessels-11797946768056.html"
-      ],
-      "titles": [
-        "Oil prices surge 3% amid fresh escalation in West Asia, attacks on vessels"
-      ],
-      "summary": "Oil prices rose over 3% on Tuesday as the escalating conflict in West Asia and a record week of attacks on tankers in the Strait of Hormuz rattled global energy markets.&nbsp;"
     }
   ]
 }

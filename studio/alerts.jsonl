@@ -26,3 +26,4 @@
 {"at": "2026-12-23T00:19:46+00:00", "slug": "premarket-2026-12-23-v9", "kind": "waiting-provider", "why": "readiness: DeepSeek: no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action); market data: no completed 22 Dec session yet for Nifty 50 (mode observe)"}
 {"at": "2026-12-23T00:41:34+00:00", "slug": "premarket-2026-12-23-v9", "kind": "waiting-provider", "why": "readiness: DeepSeek: DeepSeek balance low: $1.74 left (top up below $5.00 so no build runs out mid-way)"}
 {"at": "2026-12-23T00:41:44+00:00", "slug": "premarket-2026-12-23-v9", "kind": "waiting-provider", "why": "readiness: DeepSeek: no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)"}
+{"at": "2026-12-23T01:38:38+00:00", "slug": "premarket-2026-12-23", "kind": "waiting-provider", "why": "readiness: DeepSeek: DeepSeek balance low: $1.74 left (top up below $5.00 so no build runs out mid-way)"}
