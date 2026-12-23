@@ -30,6 +30,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
 import clear_copy  # noqa: E402
+import event_words  # noqa: E402
+import early_checks  # noqa: E402
 import paid_calls  # noqa: E402
 import post_budget  # noqa: E402
 
@@ -259,6 +261,26 @@ def check_all(spec, nums, pack, allowed):
         p = problems(n, sl[n - 1], sl[n - 2] if n > 1 else None, sl[n] if n < len(sl) else None, pack, allowed)
         if p:
             bad[n] = p
+    import edition_clock
+    import carousel                 # the audit's copy gates, read here before any picture is bought (E-169)
+    import editorial
+    import grammar
+    lines = [(n, str(w).replace("*", "")) for n, s in enumerate(sl, 1) if s.get("type") != "end"
+             for w in grammar.words_of([s.get(k) for k in ("kicker", "heading", "dek", "rows", "items", "bullets", "copy", "line")])]
+    names = [c for c in (spec.get("practical") or {}).get("companies") or [] if len(c.split()) > 1]
+    found = editorial.writing_issues(spec) + editorial.jargon_issues(lines) + [x for c in names for x in carousel.short_names([c], lines, "")]
+    found += [f"slide {n}: {why}" for n, x in lines for why in edition_clock.wording(spec.get("slug"), x)]
+    for x in found:
+        m = re.match(r"slide (\d+): ", x)
+        n = int(m.group(1)) if m else 0
+        if n and "the headline names nothing" in x and (sl[n - 1].get("lockedCopy") or {}).get("heading"):
+            continue                # the plan's own check; this call may not change a locked heading
+        if n in nums and x.split(": ", 1)[1] not in bad.get(n, []):
+            bad.setdefault(n, []).append(x.split(": ", 1)[1])
+    if early_checks.on(spec.get("slug")):
+        for n, p in early_checks.words(sl).items():
+            if n in nums:
+                bad.setdefault(n, []).extend(x for x in p if x not in bad.get(n, []))
     return bad
 
 
@@ -322,9 +344,12 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
     table = [{"id": k, "text": v.get("text"), "status": v.get("status", "OK"), **(clear_copy.context(v) if clear else {})} for k, v in pack.items() if k in used or not used]
     vis = "\n\n".join(brief[n] for n in nums if n in brief)
     from editorial_trial import voice_hints
+    import edition_clock
+    when = edition_clock.line(slug)
     return (f"{voice_hints()}\nFor keep_verbatim fields, omit heading and dek in your reply. They are locked. Body only: stay below body_target. Count ALL cells including changes. Never repeat the heading or dek. Use a short para for tight space unless the role requires a list. Keep every required story. No numeric prefixes on numbered items.\n"
             f"{clear_copy.words_text(spec, nums, pack) if clear else ''}"
-            f"Post: {spec.get('title') or spec.get('slug')} ({spec.get('kind')}, {spec.get('date')}).\n"
+            f"{event_words.rules(slug, [x for n in nums for x in event_words.facts_of(spec['slides'][n - 1], pack, False)]) if event_words.on(slug) else ''}"
+            f"Post: {spec.get('title') or spec.get('slug')} ({spec.get('kind')}, {spec.get('date')}).\n{when and when + chr(10)}"
             f"Story: {json.dumps(spec.get('structure') or spec.get('story') or '', ensure_ascii=False)[:600]}\n"
             f"Allowed layouts: {', '.join(allowed)}\n\nFact table:\n{json.dumps(table, ensure_ascii=False, indent=0)}\n\n"
             f"Slides to {'fix (change only what each fix line names)' if fails else 'write'}:\n"
@@ -501,17 +526,19 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         used["input"] += int(u.get("input_tokens") or 0)
         used["output"] += int(u.get("output_tokens") or 0)
         merge(spec, ask_nums, answer)
+        for x in event_words.apply(spec["slides"], slug, pack, ask_nums) if event_words.on(slug) else []:
+            print(f"wording put right by code: {x}")
         with_gift(slug, spec)
         was, fails = fails or {}, check_all(spec, todo, pack, allowed)
         if clear:
             kept, bad = clear_copy.answers(answer, ask_nums, spec)
-            found = clear_copy.read(spec["slides"], pack, todo)
+            found = clear_copy.read(spec["slides"], pack, todo, slug)
             now = {n: [*found.get(n, []), *bad.get(n, [])] for n in todo if found.get(n) or bad.get(n)}
             worse = [n for n in ask_nums if rnd and n not in was and (n in fails or len(now.get(n, [])) >= len(unclear.get(n, [])))]
             for n in worse:                             # a slide that was valid keeps its words unless the second try is clearer
                 spec["slides"][n - 1] = before[n]
             if worse:
-                fails, found = check_all(spec, todo, pack, allowed), clear_copy.read(spec["slides"], pack, todo)
+                fails, found = check_all(spec, todo, pack, allowed), clear_copy.read(spec["slides"], pack, todo, slug)
                 now = {n: found.get(n, []) for n in todo if found.get(n)}
             said.update({k: v for k, v in kept.items() if int(k) not in worse})
             unclear = now

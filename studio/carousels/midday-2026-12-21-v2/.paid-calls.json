@@ -1,0 +1,35 @@
+{
+ "facts-5e4d01f954520eab5a62": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-23T18:07:30+00:00",
+  "req": "build-20261223-232421-midday-2026-12-21-v2",
+  "attempt": "51401392131.1",
+  "reply": {
+   "id": "8592507a-498d-4606-887d-ce54b1c4bd57",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\n  \"facts\": [\n    {\n      \"id\": \"F01\",\n      \"text\": \"Pre-listing shareholder lock-ins worth $103 billion across 142 recently listed companies are scheduled to expire between 21 December 2026 and 31 March 2027, according to Nuvama Alternative & Quantitative Research, headed by Abhilash Pagaria.\",\n      \"who\": \"Indian retail investors tracking recently listed stocks\",\n      \"sources\": [\"S01\"],\n      \"why\": \"Shareholder lock-ins across 142 recently listed companies expire, opening a potential exit window for early investors.\",\n      \"background\": \"Lock-ins bar pre-listing shareholders from selling shares for a set period after an IPO.\",\n      \"compare\": \"$103 billion of pre-listing shares opening over three months.\"\n    },\n    {\n      \"id\": \"F02\",\n      \"text\": \"Nuvama Alternative & Quantitative Research said not all of the lock-up opening shares will come for sale, as a sizable portion of these shares are also held by Promoter & Group.\",\n      \"who\": \"Indian retail investors assessing supply risk in recently listed stocks\",\n      \"sources\": [\"S01\"],\n      \"why\": \"A sizable portion of the unlocking shares are held by Promoter & Group, per Nuvama.\",\n      \"background\": \"An IPO lock-in expires on a fixed date, but holders are not obliged to sell.\",\n      \"compare\": \"The $103 billion total lock-up opening shares versus shares actually for sale.\"\n    },\n    {\n      \"id\": \"F03\",\n      \"text\": \"The six-month lock-in for 222.04 crore shares of the National Stock Exchange expires on 24 March 2027, representing approximately 90% of its outstanding equity.\",\n      \"who\": \"Indian retail investors holding or watching NSE shares\",\n      \"sources\": [\"S01\"],\n      \"why\": \"The six-month lock-in period for NSE pre-listing shares ends on 24 March 2027.\",\n      \"background\": \"NSE is the National Stock Exchange; the lock-in covers pre-listing shareholder shares.\",\n      \"compare\": \"Approximately 90% of NSE's outstanding equity.\"\n    },\n    {\n      \"id\": \"F04\",\n      \"text\": \"Based on NSE's share price of Rs 2,629 as of 17 December 2026, the 222.04 crore unlocking shares are valued at approximately Rs 5.84 lakh crore.\",\n      \"who\": \"Indian retail investors sizing the NSE unlock\",\n      \"sources\": [\"S01\"],\n      \"why\": \"The shares are valued using NSE's share price of Rs 2,629 as of December 17.\",\n      \"background\": \"NSE is the National Stock Exchange; the figure is a date-stamped valuation, not a sale.\",\n      \"compare\": \"NSE's share price of Rs 2,629 as of 17 December 2026.\"\n    },\n    {\n      \"id\": \"F05\",\n      \"text\": \"NSE shares were trading 47% above their IPO price of Rs 1,785 and at their 52-week high, as of 17 December 2026.\",\n      \"who\": \"Indian retail investors weighing NSE's valuation before the unlock\",\n      \"sources\": [\"S01\"],\n      \"why\": \"NSE shares were trading at their 52-week high ahead of the March 2027 unlock.\",\n      \"background\": \"NSE is the National Stock Exchange; its IPO price was Rs 1,785 per share.\",\n      \"compare\": \"IPO price of Rs 1,785 and its 52-week high.\"\n    },\n    {\n      \"id\": \"F06\",\n      \"text\": \"The three-month lock-in for around 1.89 crore NSE shares expires on 21 December 2026, representing less than 1% of its outstanding equity.\",\n      \"who\": \"Indian retail investors tracking NSE supply\",\n      \"sources\": [\"S01\"],\n      \"why\": \"The three-month lock-in period for around 1.89 crore NSE shares ends on 21 December 2026.\",\n      \"background\": \"NSE is the National Stock Exchange; this is the smaller, earlier tranche before the March 2027 unlock.\",\n      \"compare\": \"222.04 crore shares unlocking in March 2027, approximately 90% of equity.\"\n    }\n  ]\n}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 2104,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 923,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ }
+}

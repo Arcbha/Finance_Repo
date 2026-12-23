@@ -38,6 +38,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "engine"))
+import early_checks  # noqa: E402
 LEDGER = ROOT / "studio/cold-read-ledger.jsonl"
 FROM = "2026-12-17"
 PASS_SCORE = 4
@@ -120,6 +122,12 @@ def motion_part(slug):
         return None
     if not (pdir / "loop-strip.jpg").is_file() or not mo.get("action"):
         return None
+    try:
+        made = json.loads((pdir / "loop.json").read_text())
+    except (OSError, ValueError):
+        made = {}
+    if made.get("model") == "soft-motion" and made.get("action"):       # judged on what the free loop shows (engine/soft_motion.py)
+        mo = {**mo, "action": made["action"], "still": "everything but the named subject"}
     own = folder(slug) / "cold-read"            # the reviewer reads only inside the post's own folder (studio_role.run_review)
     own.mkdir(exist_ok=True)
     (own / "loop-strip.jpg").write_bytes((pdir / "loop-strip.jpg").read_bytes())
@@ -279,7 +287,7 @@ def attached(picture, folder_, width):
 def inline_messages(slug, both):
     """[blind reading, everything that needs more than the slides] — engine/claude_stream.py's message list, paths repo-relative"""
     d = folder(slug)
-    first = swap(BRIEF, (", in order (Read each file):\n{files}\nDo not open any other file, search the web or run commands. Judge",
+    first = swap(early_checks.reader(BRIEF, slug), (", in order (Read each file):\n{files}\nDo not open any other file, search the web or run commands. Judge",
                          ", attached above in order under their slide numbers. Judge")).replace("{{", "{").replace("}}", "}")
     out = [{"text": first, "images": [{"label": f"Slide {int(f.stem)}", "path": str(f.relative_to(ROOT))} for f in frames(d)]}]
     part = fresh_part(slug, rebuild=True) if both else None
@@ -476,7 +484,7 @@ def frames(d):
 
 def brief(slug, both=False):
     d = folder(slug)
-    text = BRIEF.format(files="\n".join(f"- {f.relative_to(ROOT)}" for f in frames(d)))
+    text = early_checks.reader(BRIEF, slug).format(files="\n".join(f"- {f.relative_to(ROOT)}" for f in frames(d)))
     part = fresh_part(slug) if both else None
     if part:
         text = text.replace("Do not open any other file,", "Do not open any other file (exceptions: PARTS 2 to 4 below),") + part
@@ -514,8 +522,12 @@ def save(slug, data, reader="unknown"):
 
 def told_twice(rec):
     """the reader's repeats, without the two follow calls: the house puts one on slide 3 and one on the last slide of every post
-    (engine/CAROUSEL.md § Slide 3), and the repair was asked to remove the one on slide 3 (premarket-2026-12-23, E-164)"""
-    return [r for r in rec.get("repeats") or [] if not re.match(r"\W*follow\b[^\d]*$", str(r.get("figure") or ""), re.I)]
+    (engine/CAROUSEL.md § Slide 3), and the repair was asked to remove the one on slide 3 (premarket-2026-12-23, E-164). Nor the cover
+    and the ONE body slide that tells its story: the cover previews it (the audit's own rule, editorial.post_repeat_issues; E-168)"""
+    def preview(r):
+        at = {x for x in r.get("slides") or [] if isinstance(x, int)}
+        return len(at) == 2 and 1 in at
+    return [r for r in rec.get("repeats") or [] if not preview(r) and not re.match(r"\W*follow\b[^\d]*$", str(r.get("figure") or ""), re.I)]
 
 
 def verdict(d, rec):

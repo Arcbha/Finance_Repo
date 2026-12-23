@@ -19,6 +19,7 @@ out: the committed files alone, every file time new, no ignored file and no temp
       --redo facts,plan                            the build request asks for these stages again (controller_redo)
       --lost                                       the machine goes too: nothing reaches main, the next run has only what was pushed
                                                    while the build ran (engine/run_save.py); one request a stop may be lost with it
+      --whole                                      only the build without a stop: facts to done on the saved replies
       --only <text>                                only the stops whose name matches (a pattern: "repair|review")
       --json <file>                                every request, stop and extra purchase as data
 
@@ -274,6 +275,23 @@ def reworded(message):
     return out
 
 
+def predates(sb, slug):
+    """a story saved before the early word checks may break them: its replies are fixed, so the check is off for it here and says so"""
+    import early_checks
+    m = sb / "studio/model-routing.json"
+    said = early_checks.words(json.loads((sb / "studio/carousels" / slug / "carousel.json").read_text())["slides"])
+    route = json.loads(m.read_text())
+    named = route["primary"]["economics"]["budget"]["phase_slugs"].get(early_checks.PHASE) or []
+    more = route["primary"]["economics"]["budget"]["phase_slugs"].get("12_reserve_stories") or []
+    if slug in more and not rehearse.saved_answers(sb / "studio/carousels" / slug, "facts-reserve"):
+        more.remove(slug)                             # built before reserve stories: no saved reply answers that call
+        m.write_text(json.dumps(route, indent=1, ensure_ascii=False) + "\n")
+    if said and slug in named:
+        named.remove(slug)
+        m.write_text(json.dumps(route, indent=1, ensure_ascii=False) + "\n")
+        print("saved before the early word checks, which would send it back: " + "; ".join(f"slide {n}: {p[0]}" for n, p in said.items()), flush=True)
+
+
 class Scratch:
     """a brand-new post on the controller, and what the next run checks out after a kill"""
 
@@ -289,6 +307,7 @@ class Scratch:
         gift = post / "gift-nifty.json"
         self.gift = gift.read_text() if gift.is_file() else "{}"
         rehearse.on_controller(sb, slug)
+        predates(sb, slug)
         (sb / "engine/crash_hook.py").write_text(HOOK)
         for f, more in (("paid_calls.py", PAID), ("article.py", READ), ("gift_nifty.py", GIFT)):
             text = (sb / "engine" / f).read_text()
@@ -338,11 +357,17 @@ def written(post):
     if not plan:
         raise SystemExit("the post holds no saved plan answer")
     body = ("copy", "bullets", "items", "rows")
+    notes = (post / "notes.md").read_text()
     for p, s in zip(plan["slides"], spec["slides"]):
+        first = {k: p.get(k) for k in ("heading", "dek")}
         for k in ("component", "cite", "who", "dek", "block"):
             if s.get(k):
                 p[k] = s[k]
         p["heading"] = s.get("title") or s.get("heading")
+        known = ec.nums(ec.fact_with_values(ec.fact_text(notes, p.get("cite"))))
+        for k, was in first.items():                 # a repair may open a second fact for a slide; the planner had only the one it cites
+            if was and p["n"] < len(spec["slides"]) and not ec.nums(p.get(k)) <= known and ec.nums(was) <= known:
+                p[k] = was
         for k in body:
             if p["n"] not in (1, len(spec["slides"])):
                 p.pop(k, None)
@@ -394,7 +419,7 @@ def ended(rows):
     return bool(rows) and rows[-1][0] == "done" and rows[-1][1] in ("done", "skipped")
 
 
-def rehearsal(slug, review="pass", redo="", only="", keep=None, gone=False):
+def rehearsal(slug, review="pass", redo="", only="", keep=None, gone=False, whole_only=False):
     work = Path(keep) if keep else Path(tempfile.mkdtemp(prefix="crash-"))
     work.mkdir(parents=True, exist_ok=True)
     report = {"slug": slug, "review": review, "redo": redo, "stops": []}
@@ -416,6 +441,8 @@ def rehearsal(slug, review="pass", redo="", only="", keep=None, gone=False):
         if not ended(rows):
             print("the build does not finish without a stop, so there is nothing to compare with:\n" + "\n".join(f"  {r}" for r in (rows or [text[-1500:]])[-3:]))
             return {**report, "ok": False}
+        if whole_only:
+            return {**report, "ok": True}
         points = [p for p in points if re.search(only, p)]
         print(f"{len(points)} stops: " + ", ".join(points), flush=True)
         sc.reset()
@@ -465,11 +492,12 @@ def main():
     ap.add_argument("--review", choices=("pass", "repair"), default="pass")
     ap.add_argument("--redo", default="")
     ap.add_argument("--only", default="")
+    ap.add_argument("--whole", action="store_true")
     ap.add_argument("--keep")
     ap.add_argument("--json")
     ap.add_argument("--lost", action="store_true")
     a = ap.parse_args()
-    rep = rehearsal(a.slug, a.review, a.redo, a.only, a.keep, a.lost)
+    rep = rehearsal(a.slug, a.review, a.redo, a.only, a.keep, a.lost, a.whole)
     if a.json:
         Path(a.json).write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n")
     if "asked" in rep:

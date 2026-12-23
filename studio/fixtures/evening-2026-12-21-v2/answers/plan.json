@@ -1,0 +1,212 @@
+{
+ "slides": [
+  {
+   "n": 1,
+   "component": "HOOK",
+   "cite": "F01",
+   "who": "Belrise Industries",
+   "heading": "Belrise Industries hit a record on aircraft parts",
+   "dek": "A maker of bike frames is buying a Spanish factory group.",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "an aircraft wing panel in a factory",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   }
+  },
+  {
+   "n": 2,
+   "component": "LOCK-IN",
+   "cite": "F01",
+   "who": "Belrise Industries",
+   "heading": "Belrise Industries rose 12% to a record ₹271.4",
+   "dek": "Buyers of Belrise Industries liked one deal. What did it buy?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a motorcycle frame on a workshop bench",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "number",
+   "pays": "the size of the jump",
+   "openLine": "What did it buy?"
+  },
+  {
+   "n": 3,
+   "component": "BODY 1",
+   "cite": "F02",
+   "who": "Belrise Industries",
+   "heading": "The price is €90.82 million, all cash",
+   "dek": "Belrise Industries gets AE Group, a Spanish aircraft-parts maker. Is it growing?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "an aircraft fuselage panel",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "quote",
+   "pays": "what it cost",
+   "openLine": "Is it growing?"
+  },
+  {
+   "n": 4,
+   "component": "REHOOK 1",
+   "cite": "F03",
+   "who": "Belrise Industries",
+   "heading": "AE Group sales rose to €31.27 million",
+   "dek": "Belrise Industries is buying a business that sold €25.74 million a year before. Does it earn?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a metal-forming press shaping an aircraft sheet",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "chart",
+   "pays": "growth",
+   "openLine": "Does it earn?"
+  },
+  {
+   "n": 5,
+   "component": "BODY 2",
+   "cite": "F04",
+   "who": "Belrise Industries",
+   "heading": "AE Group keeps over 30%, Belrise Industries 13.5%",
+   "dek": "Aircraft parts leave Belrise Industries more profit per rupee of sales. Who pays for them?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a machined aircraft bracket",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "versus",
+   "pays": "why it wants this",
+   "openLine": "Who pays for them?"
+  },
+  {
+   "n": 6,
+   "component": "BODY 3",
+   "cite": "F05",
+   "who": "Belrise Industries",
+   "heading": "One customer brings over 85% of sales",
+   "dek": "Belrise Industries is leaning on a single aircraft maker's orders.",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a passenger jet on an assembly line",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "photo",
+   "pays": "the risk"
+  },
+  {
+   "n": 7,
+   "component": "CLOSING",
+   "cite": "F06",
+   "who": "Belrise Industries",
+   "heading": "The target: over 10% from aerospace",
+   "dek": "Belrise Industries gives itself 12 to 18 months to get there.",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a factory calendar beside aircraft parts",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "sentence",
+   "pays": "the date to watch"
+  },
+  {
+   "n": 8,
+   "component": "CTA",
+   "dek": "Follow The Rupee Magazine to see if Belrise Industries lands the aircraft orders."
+  }
+ ],
+ "structure": {
+  "HOOK": "Belrise Industries hit a record on aircraft parts",
+  "LOCK-IN": {
+   "type": "contrast",
+   "text": "Belrise Industries rose 12% to a record ₹271.4"
+  },
+  "BODY 1": {
+   "slides": [
+    3
+   ],
+   "insight": "It bought customers, not only machines"
+  },
+  "REHOOK 1": "AE Group sales rose to €31.27 million",
+  "BODY 2": {
+   "slides": [
+    5,
+    6
+   ],
+   "insight": "The better margin hangs on one customer"
+  },
+  "CLOSING": "The target: over 10% from aerospace",
+  "CTA": "From bike frames to wing skins"
+ },
+ "picks": [
+  {
+   "key": "F01",
+   "why": "explains the deal"
+  },
+  {
+   "key": "F02",
+   "why": "explains the deal"
+  },
+  {
+   "key": "F03",
+   "why": "explains the deal"
+  },
+  {
+   "key": "F04",
+   "why": "explains the deal"
+  },
+  {
+   "key": "F05",
+   "why": "explains the deal"
+  },
+  {
+   "key": "F06",
+   "why": "explains the deal"
+  }
+ ],
+ "caption": "Belrise Industries makes bike frames. Now it wants to make aircraft skins.",
+ "follow": {
+  "slide3": "Follow The Rupee Magazine for the factory behind the price",
+  "last": "From bike frames to wing skins"
+ },
+ "deep": {
+  "lens": "stock",
+  "shape": "case-file",
+  "shapeWhy": "a deal to take apart",
+  "companies": [
+   "Belrise Industries Limited"
+  ],
+  "effect": {
+   "slide": 5,
+   "text": "AE Group keeps over 30%, Belrise Industries 13.5%"
+  },
+  "insight": {
+   "line": "It bought customers, not only machines",
+   "slide": 3
+  },
+  "dinnerNumber": {
+   "text": "€90.82 million",
+   "slide": 3
+  },
+  "rupeeMaths": {
+   "text": "a record ₹271.4",
+   "slide": 2
+  },
+  "screenshot": {
+   "slide": 5,
+   "why": "two margins side by side"
+  }
+ }
+}

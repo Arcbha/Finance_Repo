@@ -111,11 +111,18 @@ def is_test(run):
     return r.get("controller_test") is True or str(r.get("why", "")).strip().upper().startswith(("TEST BUILD", "REHEARSAL"))
 
 
+def outcome(slug):
+    """"publishable" (job done, engine audit PASS) · "needs-repair" (done with open findings: a still cover, reader confusions, a forced
+    close) · "" (not done). Only the first is a finished post (Archit's audit, 2026-12-23: never count needs-repair as a success)"""
+    job, audit = rj(ROOT / "studio/jobs" / f"{slug}.json", {}), ROOT / "studio/carousels" / slug / "audit.txt"
+    if job.get("status") != "done":
+        return ""
+    ok = audit.is_file() and audit.read_text(errors="ignore").startswith("PASS")
+    return "publishable" if ok and job.get("publish") != "needs-repair" else "needs-repair"
+
+
 def finished(slug):
-    audit = ROOT / "studio/carousels" / slug / "audit.txt"
-    job = rj(ROOT / "studio/jobs" / f"{slug}.json", {})      # needs-repair is done with, not finished (ChatGPT audit R14)
-    return job.get("status") == "done" and job.get("publish") != "needs-repair" and audit.is_file() \
-        and audit.read_text(errors="ignore").startswith("PASS")
+    return outcome(slug) == "publishable"
 
 
 def dollars(book):
@@ -151,7 +158,7 @@ def per_finished(month=None, since="", until=""):
             continue
         b = books.setdefault(slug, {"slug": slug, "production": [], "test": []})
         b["test" if is_test(k) else "production"].append(one_run(r))
-    rows = [{"slug": s, "finished": finished(s), "runs": len(b["production"]), "test_runs": len(b["test"]),
+    rows = [{"slug": s, "finished": finished(s), "outcome": outcome(s), "runs": len(b["production"]), "test_runs": len(b["test"]),
              "production": total(b["production"]), "test": total(b["test"])} for s, b in sorted(books.items())]
     done = [r for r in rows if r["finished"]]
     spent = {"finished": sum(dollars(r["production"]) for r in done),
@@ -159,17 +166,17 @@ def per_finished(month=None, since="", until=""):
              "tests": sum(dollars(r["test"]) for r in rows)}
     production = spent["finished"] + spent["unfinished"]
     claude = sum(r["production"].get("claude", empty())["session_pct"] for r in rows)
-    return {"posts": rows, "finished": len(done), "started": len(rows), "usd": {k: round(v, 3) for k, v in spent.items()},
+    return {"posts": rows, "finished": len(done), "needs_repair": sum(r["outcome"] == "needs-repair" for r in rows), "started": len(rows), "usd": {k: round(v, 3) for k, v in spent.items()},
             "usd_per_finished": round(production / len(done), 3) if done else None,        # failed posts' spend is part of the price
             "claude_pct_per_finished": round(claude / len(done), 1) if done else None}
 
 
 def finished_lines(got):
     out = [f"{'post':32} {'done':4} runs  production"]
-    out += [f"{r['slug'][:32]:32} {'yes' if r['finished'] else 'no':4} {r['runs']:4}  {brief(r['production'])}"
+    out += [f"{r['slug'][:32]:32} {'yes' if r['finished'] else 'fix' if r['outcome'] else 'no':4} {r['runs']:4}  {brief(r['production'])}"
             + (f"  | tests ({r['test_runs']}): {brief(r['test'])}" if r["test_runs"] else "") for r in got["posts"]]
     u = got["usd"]
-    out.append(f"{got['finished']} of {got['started']} posts finished (job done, audit PASS, nothing left to repair) · spent on them ${u['finished']:.2f} · on unfinished "
+    out.append(f"{got['finished']} of {got['started']} posts publishable (job done, audit PASS), {got['needs_repair']} more done but needing repair · spent on them ${u['finished']:.2f} · on unfinished "
                f"posts ${u['unfinished']:.2f} · on tests ${u['tests']:.2f}")
     if got["finished"]:
         out.append(f"cost per finished post, failed posts included: ${got['usd_per_finished']:.3f} and {got['claude_pct_per_finished']} % of a "
@@ -241,7 +248,7 @@ def cost(slug):
         targets.append({"what": label, "used": round(got[field], 2), "target": most, "over": got[field] > most,
                         **({"not_read": got["not_read"]} if field == "session_pct" and got["not_read"] else {})})
     return {"slug": slug, "runs": rows, "phases": phases, "total": tot, "split": split,
-            "test_runs": sum(x["test"] for x in rows), "finished": finished(slug), "targets": targets,
+            "test_runs": sum(x["test"] for x in rows), "finished": finished(slug), "outcome": outcome(slug), "targets": targets,
             "unmetered": unmetered(slug, [k for k, _ in runs]), "steps": steps}
 
 
@@ -275,7 +282,7 @@ def lines(got):
     if got["test_runs"]:
         for name, n in (("production", len(got["runs"]) - got["test_runs"]), ("test", got["test_runs"])):
             out.append(f"  {name}: {n} run(s) · {brief(got['split'][name])}")
-    out.append(f"  finished: {'yes' if got['finished'] else 'no (this spend has not produced a post yet)'}")
+    out.append(f"  finished: {'yes' if got['finished'] else 'no, done but needs repair' if got['outcome'] else 'no (this spend has not produced a post yet)'}")
     if got["runs"]:
         x = got["runs"][-1]
         out.append(f"  latest run {x['run']} ({x['status']}{', test' if x['test'] else ''}): {brief(x['usage'])}")

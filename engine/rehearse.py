@@ -7,6 +7,7 @@ stand-ins for the four paid answers: Opus (the answer a paid build saved for the
 Sonnet (a passing or a failing review). No key reaches the scratch copy and git may not use the network there, so nothing is
 bought, pushed or published. A stage that fails is reported and worked round, so one run gives the whole list.
 
+  python3 engine/rehearse.py --suite premarket|regression|recovery|editions|all    many cases, one failure report (engine/rehearse_suite.py)
   python3 engine/rehearse.py <slug>                    the post as saved (a redo: what was finished before stays)
   python3 engine/rehearse.py <slug> --fresh            a brand-new post with the same story: only what the plan and the slide
                                                        words write is kept, everything an earlier planner left behind is dropped
@@ -101,7 +102,9 @@ def scratch(slug, keep=None, photo=True):
 
 def next_slug(slug):
     m = re.match(r"(.+-)(\d{4}-\d{2}-\d{2})$", slug)
-    return m.group(1) + (date.fromisoformat(m.group(2)) + timedelta(1)).isoformat() if m else slug + "-new"
+    again = re.match(r"(.+-v)(\d+)$", slug)                          # a test copy's next version is a draft of the same post
+    return m.group(1) + (date.fromisoformat(m.group(2)) + timedelta(1)).isoformat() if m else \
+        again.group(1) + str(int(again.group(2)) + 1) if again else slug + "-new"
 
 
 def fresh(sb, slug):
@@ -118,7 +121,9 @@ def fresh(sb, slug):
     spec = json.loads((src / "carousel.json").read_text())
     slides = [{k: s[k] for k in SLIDE_KEYS if k in s} for s in spec["slides"]]
     if len(slides) > 1:
-        slides[1]["slot"] = "data"                                   # editorial_coordinator.merge writes this one
+        slides[1]["slot"] = "data"                                   # editorial_coordinator.merge writes these two
+    if len(slides) > 2:
+        slides[2]["slot"] = "signature-follow"
     (dst / "carousel.json").write_text(json.dumps({"slug": new, "replaces": slug, **{k: spec[k] for k in SPEC_KEYS if k in spec}, "slides": slides},
                                                   indent=2, ensure_ascii=False) + "\n")
     return new
@@ -305,7 +310,7 @@ class Studio:
                                "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
         for i in range(frames):
             turn = 2 * math.pi * i / 48
-            seen = 0.75 * min(1, 1.5 * abs(math.sin(turn / 2)))      # gone at the cycle's ends: the clip opens on the plate itself
+            seen = 0.95 * min(1, 1.5 * abs(math.sin(turn / 2)))      # gone at the cycle's ends: the clip opens on the plate itself
             im = plate.copy()
             for side in (0, math.pi):
                 at = (round(cx + r * math.cos(turn + side) - disc.width / 2), round(cy + r * math.sin(turn + side) - disc.height / 2))
@@ -358,10 +363,10 @@ def repair_findings(sb, slug, parts):
     plan = json.loads((sb / "studio/posters" / f"{slug}-cover" / "cover-spec.json").read_text())
     o = next(x for x in plan["options"] if x["id"] == plan["chosen"])
     first, later = (json.loads(x) for x in parts)
-    s5 = spec["slides"][4]
-    line = next(x for k in ("copy", "bullets", "items") for x in s5.get(k) or [] if isinstance(x, str))
+    # slide 5, or the first story slide that prints a sentence: a slide of rows has none
+    at, line = next((n, x) for n in (5, 4, 6, 3, 2, 7) for k in ("copy", "bullets", "items") for x in spec["slides"][n - 1].get(k) or [] if isinstance(x, str))
     first["confusions"] = [{"slide": 1, "line": " ".join(o["claim"]["lines"]).replace("*", ""), "why": "a phrase I had to decode"},
-                           {"slide": 5, "line": line, "why": "a term never explained"}]
+                           {"slide": at, "line": line, "why": "a term never explained"}]
     later["motion"]["review"] = "fail: the object smears into a half-transparent patch halfway through"
     return [json.dumps(first), json.dumps(later)], json.dumps({**first, **later})
 
@@ -553,6 +558,9 @@ def verdict(report):
 
 
 def main():
+    if any(x.split("=")[0] == "--suite" for x in sys.argv[1:]):      # several stories and faults, one report
+        import rehearse_suite
+        sys.exit(rehearse_suite.main())
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("slug")
     ap.add_argument("--fresh", action="store_true")

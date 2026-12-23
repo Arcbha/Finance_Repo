@@ -1,0 +1,40 @@
+{
+ "slides": [
+  {
+   "n": 5,
+   "component": "BODY 2",
+   "cite": "F01",
+   "who": "Vedanta Aluminium shareholders",
+   "heading": "Vedanta Aluminium shareholders see ₹425 per share buyback",
+   "dek": "The board approved purchases worth ₹3,400 crore, giving you a price to compare.",
+   "block": "para",
+   "copy": [
+    "A buyback means a company offers to purchase its own shares."
+   ],
+   "picture": {
+    "subject": "Vedanta Aluminium production facility",
+    "kind": "place",
+    "why": "Shows the actual business undertaking the buyback."
+   }
+  },
+  {
+   "n": 7,
+   "component": "CLOSING",
+   "cite": "F12",
+   "who": "Indian retail investors",
+   "heading": "Brent above $91 lifts fuel costs",
+   "dek": "For Indian retail investors, rising crude brings company costs into focus.",
+   "block": "bullets",
+   "items": [
+    "Oil import costs",
+    "Airline fuel expenses",
+    "Rupee against the dollar"
+   ],
+   "picture": {
+    "subject": "An oil tanker approaching an Indian port",
+    "kind": "place",
+    "why": "Shows how global oil prices reach the Indian economy."
+   }
+  }
+ ]
+}

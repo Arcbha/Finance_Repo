@@ -39,6 +39,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
+import event_words  # noqa: E402
 import paid_calls  # noqa: E402
 import repair  # noqa: E402
 
@@ -53,7 +54,7 @@ worked out, no rounding, no new date or clock time), and keep every figure
 unless a finding asks to remove it; keep a figure's direction; keep company names in full and the slide's `who` in the words;
 never name or hint at a news outlet; plain full sentences a 12-year-old could repeat; a heading is at most 12 words, says what
 happened and holds a name (a company, an index, a commodity such as Brent) or a figure: when its figure has to go, its name stays; a dek is 1-2 sentences, at most 26 words and 16 words a sentence, and never repeats the heading; all the fields
-in may_change together stay within words_for_may_change (count the ones you leave as they are; a longer body needs a shorter dek); sentence case, no emoji, no exclamation, no advice to buy or sell. Lists keep their number of
+in may_change together stay within words_for_may_change (count the ones you leave as they are) and each within its number in word_limits: count the words before you answer, and drop an explanation rather than go over; sentence case, no emoji, no exclamation, no advice to buy or sell. Lists keep their number of
 entries, but a paragraph (`copy`) may drop a line that says nothing new; for rows only the `name` may change, in the same order.
 A figure in `must_not_print` appears in none of the slide's fields: change every field that has it. A line in `stays_as_it_is` is printed below your `copy`: never repeat it. A slide with `refused` failed its checks with `your_answer`: answer it again without that fault.
 Slide 1 is the cover: its `claim` and `dek` are lists of printed lines. Return them as lists with no more lines than now and no
@@ -203,21 +204,23 @@ def clip_is_paid(pdir):
     import tempfile
     import poster
     import seedance
+    import soft_motion
     d, spec = poster.load(pdir.name)
     m = spec.get("motion") or {}
     if m.get("engine", "seedance") != "seedance":
         return True
     clip = pdir / "assets/seedance/loop.mp4"
-    meta = read(clip.with_suffix(".seedance.json"))
-    if not clip.is_file() or meta.get("sha256") != hashlib.sha256(clip.read_bytes()).hexdigest():
+    if read(pdir / "loop.json").get("model") == soft_motion.MODEL:
+        return True                                # made by code: the new words get it again for nothing
+    if not clip.is_file():
         return False
     with tempfile.TemporaryDirectory() as t:
         plate, sent = Path(t) / "plate.png", Path(t) / "sent.png"
         asyncio.run(poster.shoot_plate(d, spec, Path(t) / "full.png", plate))
         poster.seedance_plate(plate, sent)
-        same_plate = hashlib.sha256(sent.read_bytes()).hexdigest() == meta.get("plate_sha256")
-    prompt = seedance.video_prompt(m.get("action"), m.get("still") or "", m.get("avoid") or "")
-    return same_plate and hashlib.sha256(prompt.encode()).hexdigest() == meta.get("prompt_sha256")
+        plate_sha = hashlib.sha256(sent.read_bytes()).hexdigest()
+    said = (m.get("action"), m.get("still") or "", m.get("avoid") or "")
+    return bool(seedance.bought(clip, plate_sha, [seedance.video_prompt(*said, short=x) for x in (True, False)]))
 
 
 def run_engine(*argv):
@@ -573,6 +576,9 @@ def complaints(spec, n, pack):
     s = S[n - 1]
     got = slide_build.problems(n, s, S[n - 2], S[n] if n < len(S) else None, pack, slide_build.layouts())
     got = got + edition.copy_errors(n, {**s, "fact": s.get("fact") or ""})
+    if event_words.on(spec.get("slug")):
+        # the finding quotes the line: keyed without the quote, a line only reworded is the same finding
+        got += [re.sub(r"^“.*?”: ", "", x) for x in event_words.read(S, spec["slug"], pack, [n]).get(n, [])]
     return {re.sub(r"\d[\d,.]*", "#", x): x for x in got}
 
 
@@ -627,6 +633,21 @@ def named_facts(s, found, pack):
     return out
 
 
+def word_limits(room, may, body, entries):
+    """the most words each field may have, so that together they fit. Told one total for the slide, DeepSeek went over it in 8 of 9
+    answers for slide 7 of premarket-2026-12-23; the first draft's calls get a number a field too (slide_build.length_note, E-168)"""
+    out, parts = {}, max(1, entries) if body in may else 0
+    if "heading" in may:
+        out["heading"] = min(12, room) if not parts and "dek" not in may else 8
+        room -= out["heading"]
+    if "dek" in may:
+        out["dek"] = max(8, min(20, room - 6 * parts))
+        room -= out["dek"]
+    if parts:
+        out[body] = f"{parts} entries, each at most {max(4, room // parts)} words" if parts > 1 else max(8, room)
+    return out
+
+
 def request(spec, per_slide, pack, cover=None, again=None):
     """again: {slide: (its refused patch, why)} for the second try"""
     import slide_build
@@ -655,6 +676,9 @@ def request(spec, per_slide, pack, cover=None, again=None):
         fixed = {k: v for k, v in s.items() if k not in rows[-1]["may_change"]}
         rows[-1]["words_for_may_change"] = rows[-1]["word_limit"] - slide_build.visible_words({**fixed, "block": s.get("block")}) \
             - (slide_build.words(kept) if kept else 0)
+        if s.get("block") != "rows":            # a table's names are one or two words as it is
+            rows[-1]["word_limits"] = word_limits(rows[-1]["words_for_may_change"], rows[-1]["may_change"], body,
+                                                  len([x for x in s.get(body) or [] if x != kept]))
         gone = sorted({x for f in found for x in f["drop"]})
         if gone:
             rows[-1]["must_not_print"] = gone
@@ -662,7 +686,8 @@ def request(spec, per_slide, pack, cover=None, again=None):
             rows[-1]["stays_as_it_is"] = kept
         if again:
             rows[-1].update(your_answer=again[n][0], refused=again[n][1])
-    return "Slides to fix:\n" + json.dumps(rows, ensure_ascii=False, indent=1) + "\n\nReturn the JSON object now."
+    facts = [x for n in per_slide for x in event_words.facts_of(spec["slides"][n - 1], pack)]
+    return (event_words.rules(spec.get("slug"), facts) if event_words.on(spec.get("slug")) else "") + "Slides to fix:\n" + json.dumps(rows, ensure_ascii=False, indent=1) + "\n\nReturn the JSON object now."
 
 
 def send(message):
@@ -745,11 +770,13 @@ def by_field(spec, n, found, patch, pack, why):
     """the second answer is refused as a whole: the fields that pass on their own are kept, body first. Run 2 of premarket-2026-12-23
     threw away a clear new paragraph because the dek beside it had lost a figure. A finding that names a figure to remove still needs
     the whole answer (one_answer refuses while the figure stands). → (what changed, why nothing did)"""
-    notes = []
-    for k in sorted(patch, key=lambda k: k in ("heading", "dek")):
-        note, no = one_answer(spec, n, found, {k: patch[k]}, pack, None)
-        if not no:
-            notes.append(note)
+    notes, todo = [], sorted(patch, key=lambda k: k in ("heading", "dek"))
+    for _ in range(2):                          # a shorter body makes room for the dek refused before it (slide 5, run 10, E-168)
+        for k in list(todo):
+            note, no = one_answer(spec, n, found, {k: patch[k]}, pack, None)
+            if not no:
+                notes.append(note)
+                todo.remove(k)
     return ("; ".join(notes), "") if notes else ("", why)
 
 
@@ -781,7 +808,7 @@ FIELD = re.compile(r"\b(?:(headline|heading|title)|(dek|sub-?line|subheading)|(b
 def desk_settled(what, s, found, pack):
     """the desk's proposed wording meets the slide's own rules before the request is paid for, and the rules win: a figure no fact on the
     slide holds leaves the quote, and a line that puts the slide over its words says so with the count. Run 9 of premarket-2026-12-23
-    copied the desk's dek for slide 5 twice, 53 words on a slide of 50, and was refused twice (ChatGPT audit R04, E-168)"""
+    copied the desk's dek for slide 5 twice, 53 words on a slide of 50, and was refused twice (ChatGPT audit R04, E-173)"""
     import slide_build
     known = repair.numbers([*fact_rows(s, pack), *named_facts(s, found, pack).values(), *printed(s).values()])
     limit, out = slide_build.slide_word_limit(s), []
@@ -829,6 +856,9 @@ def one_answer(spec, n, found, patch, pack, cover):
         # "fell 8%" without "of what" is code's to finish, as in the first draft: slide 3 lost three answers to it (E-166)
         patch = {k: slide_build.of_what(v) if k == "dek" else [slide_build.of_what(x) for x in v] if k == body and isinstance(v, list) else v
                  for k, v in patch.items()}
+        # two of the three misleading sentences of premarket-2026-12-23 (a record date as a deadline to hold, "today's close") came from here
+        patch = {k: event_words.fix_value(v, spec.get("slug"), event_words.facts_of(s, pack)) for k, v in patch.items()} \
+            if event_words.on(spec.get("slug")) else patch
         patch = {k: v for k, v in patch.items() if v != s.get(k)}
         if set(patch) - {"heading", "dek", body}:
             return "", "changed a field that is not printed"
@@ -907,7 +937,7 @@ def looks_the_same(old, new):
 
 def give_back_review(slug, d):
     """the freshness PASS this round retired, put back: it judged pictures and layouts, and only words changed since. Without it both
-    posts of 22 and 23 December ended with "no sameness.md" although nothing visual had been touched (ChatGPT audit R11, E-168)"""
+    posts of 22 and 23 December ended with "no sameness.md" although nothing visual had been touched (ChatGPT audit R11, E-173)"""
     import produce_end
     import sameness
     d = Path(d)

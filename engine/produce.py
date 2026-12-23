@@ -207,6 +207,10 @@ STAGES = (
 )
 
 ALWAYS = ("readiness", "market")
+# the whole render with stand-in pictures before a real one is bought (engine/dry_run.py, E-170). A check: it changes no file a later
+# stage reads, so running it on a half-finished post never makes the bought stages run again
+DRY = Stage("dry", "none", ("carousel.json", "../../posters/{slug}-cover/cover-spec.json", "color.json"), (".dry-run.json",),
+            ("python3", "engine/dry_run.py", "{slug}", "--gate"))
 
 
 def fill(text, slug):
@@ -227,8 +231,13 @@ def controller_on(slug):
 
 def stages_for(slug):
     """the stages of this post's edition: STAGES for pre-market; engine/edition_flow.py swaps what the others need"""
+    import early_checks
     import edition_flow
-    return edition_flow.stages(slug, STAGES)
+    got = edition_flow.stages(slug, STAGES)
+    if not early_checks.on(slug):
+        return got
+    at = [s.name for s in got].index("layout") + 1
+    return (*got[:at], DRY, *got[at:])
 
 
 def words_first(slug):
@@ -514,7 +523,7 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=Non
         # (2026-12-22: re-plan premarket-2026-12-22 with the new house checks, keep its Opus cover call)
         if st.name in redo:
             (d / f".produce-{st.name}.json").unlink(missing_ok=True)
-        later = () if always else [x.name for x in stages[i + 1:] if x.name not in keep]
+        later = () if always or st.name == DRY.name else [x.name for x in stages[i + 1:] if x.name not in keep]
         if st.name == "review" and repair is repair_round and not upstream_ran:
             try:
                 took = rr.loop_again(slug, d)
@@ -543,7 +552,7 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=Non
             out += [r] if r.status == "done" else []
         if repair is repair_round and r.status == "done":
             rr.settled(d, st.name)
-        upstream_ran = upstream_ran or (r.status == "done" and not always)
+        upstream_ran = upstream_ran or (r.status == "done" and not always and st.name != DRY.name)
         if st.name == "layout":
             layout_ok = r.status in ("done", "skipped")
         if r.status not in ("done", "skipped") or st.name == stop_after:

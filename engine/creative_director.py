@@ -64,9 +64,30 @@ RULES = """House rules for the cover (COVER-PLAYBOOK, condensed; the engine chec
   picture (a boom swings, manes stream in the wind, boats rock), never a moving rectangle, a zoom or a text effect; the text
   fields stay still. What moves is big (a fifth of the frame or more) and moves where it stands, clear of the words. Never a small
   thing that flies, floats or drifts on its own (a kite, a balloon, a bird, a paper plane): it is too small to see on a phone and
-  it wanders through the headline. Two paid clips of a kite were refused for that (2026-12-23).
+  it wanders through the headline. Two paid clips of a kite were refused for that (2026-12-23). One simple movement of one
+  large thing films well: cloth swelling and settling, a crown of leaves or a boom swaying, a note or ribbon waving, light travelling over
+  a surface, something held in two hands tilting. Never things that knock, fall onto or slide past each other, never a row of small things
+  moving one after another: they smear and turn half transparent (chips against a shutter, refused 2026-12-23). If the news is a clash
+  or a fall, the picture tells it and the movement stays simple.
 - The cover's main character or object comes back once, on slide 3, in a different pose, angle or action that acts out slide 3's
   point (echo): the same thing as the cover's picture shows, never a texture, never the cover's pose again."""
+
+
+def worked_motions(slug, most=6):
+    """the last cover movements that passed poster.py's checks and the reviewer's look → one line each. Read from the posts themselves, so
+    the list grows with every clip that passes (ChatGPT's audit of 2026-12-23, part E)"""
+    out = []
+    for f in (ROOT / "studio/posters").glob("*/loop.json"):
+        try:
+            loop, motion = json.loads(f.read_text()), json.loads((f.parent / "poster.json").read_text()).get("motion") or {}
+        except (OSError, ValueError):
+            continue
+        day = re.search(r"\d{4}-\d{2}-\d{2}", f.parent.name)
+        if (day and f.parent.name != f"{slug}-cover" and loop.get("engine") == "seedance" and loop.get("ok") is True
+                and str(motion.get("review") or "").lower().startswith("pass")):
+            said = " ".join(str(loop.get("action") or "").split())
+            out.append((day.group(0), f.parent.name, "- " + (said if len(said) <= 150 else said[:150].rsplit(" ", 1)[0] + " …")))
+    return [x[2] for x in sorted(out, reverse=True)[:most]]
 
 
 def trial(slug):
@@ -211,6 +232,8 @@ def brief(slug):
         "FRESHNESS BRIEF:", fresh or "- none",
         "",
         RULES,
+        *(["", "COVER MOVEMENTS THAT PASSED (learn the kind of movement; the object, the picture and the idea are new):", *moved]
+          if (moved := worked_motions(slug)) else []),
         "",
         "ANSWER SHAPE:",
         '{"color": <color.json: every key of the example below, chosen_by "colorist", seeds {"used": [ids], "how": "…"}>,',
