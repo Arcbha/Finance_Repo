@@ -53,7 +53,7 @@ never name or hint at a news outlet; plain full sentences a 12-year-old could re
 happened and holds a name (a company, an index, a commodity such as Brent) or a figure: when its figure has to go, its name stays; a dek is 1-2 sentences, at most 26 words and 16 words a sentence, and never repeats the heading; all the fields
 in may_change together stay within words_for_may_change (count the ones you leave as they are; a longer body needs a shorter dek); sentence case, no emoji, no exclamation, no advice to buy or sell. Lists keep their number of
 entries, but a paragraph (`copy`) may drop a line that says nothing new; for rows only the `name` may change, in the same order.
-A line in `stays_as_it_is` is printed below your `copy`: never repeat it. A slide with `refused` failed its checks with `your_answer`: answer it again without that fault.
+A figure in `must_not_print` appears in none of the slide's fields: change every field that has it. A line in `stays_as_it_is` is printed below your `copy`: never repeat it. A slide with `refused` failed its checks with `your_answer`: answer it again without that fault.
 Slide 1 is the cover: its `claim` and `dek` are lists of printed lines. Return them as lists with no more lines than now and no
 line longer than its `line_max` characters; the claim is at most 9 words and must be clear with nothing else read; keep the *stars*
 around one stressed word when the claim has them. The picture stays as it is, so the words must still fit it."""
@@ -474,6 +474,7 @@ def review_findings(d, spec):
         # the desk's wording may print the very figure the reader wants told once: run 7 of premarket-2026-12-23 asked for "Brent
         # above $91 puts …" and for $91 to go, in one answer (E-162)
         twice = {x for g in out if g["slide"] == n and "is told twice" in g["what"] for x in g["drop"]} & repair.numbers(change)
+        change = own_words(change, twice) if twice else change
         note = f" [say it without {', '.join(sorted(twice))}: another slide already prints it]" if twice else ""
         out.append(finding(art_owner(d, spec, n, change) if owner == "copy" and PICTURE.search(change) else owner, f"desk: {change}{note}", n))
     for f in desk.get("figures") or []:
@@ -648,6 +649,9 @@ def request(spec, per_slide, pack, cover=None, again=None):
         fixed = {k: v for k, v in s.items() if k not in rows[-1]["may_change"]}
         rows[-1]["words_for_may_change"] = rows[-1]["word_limit"] - slide_build.visible_words({**fixed, "block": s.get("block")}) \
             - (slide_build.words(kept) if kept else 0)
+        gone = sorted({x for f in found for x in f["drop"]})
+        if gone:
+            rows[-1]["must_not_print"] = gone
         if kept:
             rows[-1]["stays_as_it_is"] = kept
         if again:
@@ -710,7 +714,9 @@ def copy_fixes(d, spec, per_slide, cover=None):
             got = answer.get(str(n))
             patch = got.get("set") if isinstance(got, dict) else None
             note, why = one_answer(spec, n, found, patch, pack, cover)
-            if why and again_now and n > 1 and isinstance(patch, dict) and len(patch) > 1:
+            # too long goes to the short try whole: run 9 of premarket-2026-12-23 kept slide 5's new body, called it fixed, and the desk's
+            # dek, three words over, was never set (E-166)
+            if why and again_now and (name.endswith("short") or not TOO_LONG.search(why)) and n > 1 and isinstance(patch, dict) and len(patch) > 1:
                 note, why = by_field(spec, n, found, patch, pack, why)
             if why:
                 again[n] = (patch, why)
@@ -741,6 +747,24 @@ def by_field(spec, n, found, patch, pack, why):
     return ("; ".join(notes), "") if notes else ("", why)
 
 
+def without_gift(lines):
+    """code's GIFT Nifty line is printed below the copy: the sentences that say it again go, the rest of their paragraph stays (run 9 of
+    premarket-2026-12-23 answered in one paragraph, and the Brent sentence would have gone with the GIFT one, E-166)"""
+    if not any("GIFT Nifty" in str(x) for x in lines):
+        return list(lines)
+    kept = [" ".join(t for t in re.split(r"(?<=[.!?])\s+", str(x)) if "GIFT Nifty" not in t).strip() for x in lines]
+    return [x for x in kept if x]
+
+
+def own_words(change, figures):
+    """the desk's quoted wording that prints a figure the reader wants gone → a gap to fill, so the two findings stop pulling against each
+    other: told only "say it without 91" beside the quote, two answers in run 9 of premarket-2026-12-23 copied the quote (E-166)"""
+    def gap(m):
+        hit = sorted(figures & repair.numbers(m.group(0)))
+        return f"[your own words, without {', '.join(hit)}]" if hit else m.group(0)
+    return re.sub(r"(?<!\w)(['\"“‘]).+?['\"”’](?!\w)", gap, change)
+
+
 def one_answer(spec, n, found, patch, pack, cover):
     """one slide's answer, checked and put on the slide → (what changed, why it was refused)"""
     import slide_build
@@ -760,7 +784,10 @@ def one_answer(spec, n, found, patch, pack, cover):
         if body == "copy" and isinstance(patch.get("copy"), str) and patch["copy"].strip():
             patch = {**patch, "copy": [patch["copy"].strip()]}
         if kept and isinstance(patch.get("copy"), list):
-            patch = {**patch, "copy": [x for x in patch["copy"] if "GIFT Nifty" not in str(x)] + [kept]}
+            patch = {**patch, "copy": without_gift(patch["copy"]) + [kept]}
+        # "fell 8%" without "of what" is code's to finish, as in the first draft: slide 3 lost three answers to it (E-166)
+        patch = {k: slide_build.of_what(v) if k == "dek" else [slide_build.of_what(x) for x in v] if k == body and isinstance(v, list) else v
+                 for k, v in patch.items()}
         patch = {k: v for k, v in patch.items() if v != s.get(k)}
         if set(patch) - {"heading", "dek", body}:
             return "", "changed a field that is not printed"
@@ -783,7 +810,9 @@ def one_answer(spec, n, found, patch, pack, cover):
     lost = repair.numbers(printed(old)) - repair.numbers(printed(s)) - drop
     worse = [x for k, x in sorted({**complaints(spec, n, pack), **writing(spec, n)}.items()) if k not in before]
     kept = [f for f in found if f["drop"] and set(f["drop"]) & repair.numbers(printed(s))]
-    why = f"lost figure(s) {sorted(lost)[:3]}" if lost else "adds: " + "; ".join(worse)[:400] if worse else "the figure is still there" if kept else ""
+    # every fault at once: told only "40 words", the next answer still printed the figure that had to go (E-166)
+    why = "; ".join([f"lost figure(s) {sorted(lost)[:3]}"] * bool(lost) + ["adds: " + "; ".join(worse)[:400]] * bool(worse)
+                    + [f"the figure is still there: {', '.join(sorted({x for f in kept for x in f['drop']}))}"] * bool(kept))
     if why:
         spec["slides"][n - 1] = old
         return "", why + (f" — the group is “{s.get('who')}”, in these words" if "affected group" in why else "")
