@@ -557,7 +557,28 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=Non
             layout_ok = r.status in ("done", "skipped")
         if r.status not in ("done", "skipped") or st.name == stop_after:
             break
+    if repair is repair_round and out and out[-1].status in ("failed", "blocked"):
+        try:
+            show_stopped(slug, d, out[-1])
+        except Exception as exc:  # noqa: BLE001 — the card in RM Inbox never changes the run's result
+            print(f"RM Inbox state not written ({type(exc).__name__}: {str(exc)[:120]})")
     return out
+
+
+PENDING = {"Sameness review": "visual freshness", "Cover motion reviewed": "cover motion", "Cover moves": "cover animation"}
+
+
+def show_stopped(slug, d, last):
+    """a finished set of slides that did not pass is "needs repair" in RM Inbox, with what was refused and what only waits for its
+    review told apart. It showed a bare FAIL, and once every engine gate passes it would have shown PASS beside a failed desk (R14)"""
+    a = d / "audit.txt"
+    rows = [ln for ln in a.read_text(errors="ignore").splitlines() if ln[:2] in ("✗ ", "◌ ")] if a.is_file() else []
+    if not a.is_file() or last.step not in ("render", "loop", "review", "repair", "certify", "done"):
+        return
+    names = [(ln[0], ln[2:].split(" · ")[0]) for ln in rows]
+    import jobs
+    jobs.publish_state(slug, "needs-repair", [f"Pending review: {PENDING.get(n, n)}" for m, n in names if m == "◌"]
+                       + [f"Refused: {n}" for m, n in names if m == "✗"] + [x.strip() for x in last.problems])
 
 
 if __name__ == "__main__":

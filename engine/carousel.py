@@ -1040,6 +1040,39 @@ def make_clip(s, overlay_png, out_mp4, hold=HOLD_DEFAULT, music=None):
         raise SpecError("clip: ffmpeg failed — " + r.stderr.strip()[-300:])
 
 
+def clip_inputs(s, overlay_png, hold, music):
+    """everything a video slide is made of, as one hash"""
+    import hashlib
+    h = hashlib.sha256(json.dumps([{k: s.get(k) for k in ("_loops", "from", "to", "y")}, hold, music, W, H, SCALE[0]], default=str).encode())
+    for p in (clip_source(s["src"]), overlay_png):
+        h.update(hashlib.sha256(Path(p).read_bytes()).digest())
+    return h.hexdigest()
+
+
+def keep_clip(d, f, key, old):
+    """the last render's file again when nothing it is made of changed. Encoded anew, the same loop came out with other bytes on
+    another GitHub machine; the review then counted the cover as a changed slide, and with four reworded slides that was enough for a
+    whole second review instead of a short one (premarket-2026-12-23, E-174)"""
+    import hashlib
+    try:
+        row = json.loads((d / "build/clips.json").read_text()).get(f.name) or {}
+    except (OSError, ValueError):
+        return False
+    if not old or row.get("inputs") != key or row.get("sha256") != hashlib.sha256(old).hexdigest():
+        return False
+    f.write_bytes(old)
+    return True
+
+
+def note_clips(d, out, made):
+    import hashlib
+    p = d / "build/clips.json"
+    if made or p.exists():
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({n: {"inputs": k, "sha256": hashlib.sha256((out / n).read_bytes()).hexdigest()} for n, k in made.items()},
+                                indent=1) + "\n")
+
+
 def contact(out_dir, files, dest):
     from PIL import Image, ImageDraw
     tw, th, g = 324, 405, 10
@@ -2883,7 +2916,8 @@ def audit(slug, d, spec, slides, theme, meas):
                 small.append(f"{i}: clip {o_[0]}×{o_[1]}")
     check("Photo resolution", not small, "; ".join(small) or "all photos and clips ≥ 1000 px short side",
           "≥ 1000 px — upscale and use: python3 engine/upscale.py <file> --min-short 1350 (images and clips; studio/UPSCALE.md — never search online for a bigger copy)")
-    verdict = "PASS" if not fails else f"FAIL — {fails} gate(s)"
+    waits = sum(r.startswith("◌ ") for r in rows)      # a missing sign-off is not a refusal (ChatGPT audit F, 2026-12-23); both block
+    verdict = "PASS" if not fails else f"FAIL — {fails} gate(s)" + (f" · {fails - waits} refused, {waits} pending review" if waits else "")
     txt = f"{verdict}\ncarousel {slug} · {N} slides · {'colour ' + T['label'].split('· ', 1)[-1] if theme == 'post' else 'theme ' + theme} · {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}\n" + "\n".join(rows) + "\n"
     (d / "audit.txt").write_text(txt)
     import audit_learn                               # every run is remembered and learned from (editor 2026-12-08)
@@ -3128,6 +3162,7 @@ def main():
             make_frame(s, ov, out / "01.png"); ov.unlink(missing_ok=True)
             print(f"✓ {(out / '01.png').relative_to(ROOT)} (then: python3 engine/carousel.py {a.slug} --audit --no-preview)")
             sys.exit(0)
+        kept_clips = {f.name: f.read_bytes() for f in out.glob("[0-9][0-9].mp4")} if not a.audit and out.exists() else {}
         if not a.audit and out.exists():
             shutil.rmtree(out)
         out.mkdir(parents=True, exist_ok=True)
@@ -3144,6 +3179,7 @@ def main():
                 pages.append((slide_html(s, n, N, T), out / (f".{n:02d}-audit.png" if a.audit else f"{n:02d}.png"), False))
                 files.append(out / f"{n:02d}.png")
         meas = asyncio.run(render_html(pages))
+        made = {}
         track = music_track(spec)
         m_at = float(track[2].get("start", 0)) if track else 0.0
         # no credits, sources or paths in the caption (editor 2026-12-13: "remove the source context images etc."): poster and music
@@ -3162,13 +3198,17 @@ def main():
                 mus = None
                 if track:
                     mus = (track[1], m_at, track[2]); m_at += float(src_s.get("to", 8)) - float(src_s.get("from", 0)) + max(0.0, hold)
-                make_clip(src_s, png, f, hold, mus)
+                key = clip_inputs(src_s, png, hold, mus)
+                if not keep_clip(d, f, key, kept_clips.get(f.name)):
+                    make_clip(src_s, png, f, hold, mus)
+                made[f.name] = key
             if is_frame(s) and not a.audit:
                 make_frame(s, png, f)
             if png.name.startswith("."):
                 png.unlink(missing_ok=True)
         if not a.audit:
             size_fix(files)                          # every slide 1080×1350 (4:5), the cover's size
+            note_clips(d, out, made)
             contact(out, files, d / "contact.jpg")
             (d / "caption.txt").write_text((spec.get("caption", "").strip() + "\n") if spec.get("caption") else "")
         SHOT_TXT.clear(); SHOT_TXT.update(shot_text(slides))

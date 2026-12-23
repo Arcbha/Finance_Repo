@@ -264,7 +264,8 @@ def compose_and_check(slug, changed, d, before):
     lines = (d / "audit.txt").read_text().splitlines()
     after = autofix.failing(d)
     header = lines[0].strip() if lines else ""
-    if header != ("FAIL — %d gate(s)" % len(after) if after else "PASS"):
+    n = len(after) + sum(ln.startswith("◌ ") for ln in lines)         # a pending review counts in the verdict, it is no ✗ to repair
+    if header.partition(" · ")[0] != ("FAIL — %d gate(s)" % n if n else "PASS"):
         raise AuditFailed("incomplete or inconsistent audit")
     if before is not None:
         check_repair(before, after)
