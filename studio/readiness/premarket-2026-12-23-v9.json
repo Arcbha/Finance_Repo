@@ -1,12 +1,12 @@
 {
  "slug": "premarket-2026-12-23-v9",
  "kind": "premarket",
- "at": "2026-12-23T18:45+05:30",
+ "at": "2026-12-23T19:09+05:30",
  "model_calls": 0,
  "commit": {
-  "sha": "b3dbc403",
-  "subject": "build-now: running build-20261223-184100-premarket-2026-12-23-v9",
-  "date": "2026-12-23T18:44:24+05:30"
+  "sha": "47ac3043",
+  "subject": "build-now: running build-20261223-190343-premarket-2026-12-23-v9",
+  "date": "2026-12-23T19:08:40+05:30"
  },
  "deployed": {
   "PR 4 · execution limits (Sol/Sonnet/Opus)": true,
@@ -167,7 +167,7 @@
  "market": {
   "kind": "premarket",
   "session": "2026-12-22",
-  "checked": "2026-12-23T18:45+05:30",
+  "checked": "2026-12-23T19:09+05:30",
   "mode": "observe",
   "model_calls": 0,
   "error": "RuntimeError: Nifty 50: ValueError no 22 Dec close (last rows: 21 Dec=25562.55, 22 Dec=null, 23 Dec=25526.0; market time 23 Dec 15:41 IST); Sensex: ValueError no 22 Dec close",

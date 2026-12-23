@@ -5,6 +5,12 @@ Written by `engine/audit_learn.py review` after every audit (editor 2026-12-08).
 try the fix that cleared it before. A lesson retires by itself after it stops failing. Generated: never hand-edit;
 the editor's rules stay in PLAYBOOK / AGENTS.md.
 
+## Spacing — failed in 8 of the last 10 posts
+- **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
+- **Last seen:** premarket-2026-12-23-v9 — slide 3: tag→tag gap 12 px < 16 — “Sagar Defence price-to-e” → “Listed defence average P”; slide 3: tag→tag gap 12 px < 16 — “Listed defence average P” → “Premium over peers”; slide 5: tag→tag gap 12 px < 16 — “India's US-bound exports” → “
+- **Cleared before** on evening-2026-12-21 by changing: `artShelf.bookmark` → 20261207-172447-shots-22; `artShelf.why` → The saved lone-object storm-field photograph anchors the selected reimagined air; `slides[0].chromeColors.brand` → #FF8A4C; `slides[0].chromeColors.swipe` → #F4F2EE
+- **Cleared before** on premarket-2026-12-22-cover by changing: `(no spec change: assets, page or engine)`
+
 ## Edition copy — failed in 8 of the last 10 posts
 - **Needs:** studio/SLIDE-GRAMMAR.md
 - **Last seen:** premarket-2026-12-22 — slide 1: missing explanation on render
@@ -27,11 +33,6 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Last seen:** evening-2026-12-21 — slide 1 is a still
 - **Cleared before** on postmarket-2026-12-18 by changing: `slides[0].clip.from` → 0; `slides[0].clip.src` → studio/posters/postmarket-2026-12-18-cover/loop.mp4; `slides[0].clip.to` → 4
 - **Cleared before** on midday-2026-12-19 by changing: `slides[0].clip.src` → studio/posters/midday-2026-12-19-cover/loop.mp4
-
-## Spacing — failed in 7 of the last 10 posts
-- **Last seen:** premarket-2026-12-22 — slide 1: tag→heading gap 26 px < 28 — “22 December · Open” → “Gold slips”  → the carousel's Spacing gate on slide 1: no overlaps, tag→heading 28, heading→body 32, hero→body 28, 72 px sides
-- **Cleared before** on evening-2026-12-21 by changing: `artShelf.bookmark` → 20261207-172447-shots-22; `artShelf.why` → The saved lone-object storm-field photograph anchors the selected reimagined air; `slides[0].chromeColors.brand` → #FF8A4C; `slides[0].chromeColors.swipe` → #F4F2EE
-- **Cleared before** on premarket-2026-12-22-cover by changing: `(no spec change: assets, page or engine)`
 
 ## Follow visible — failed in 7 of the last 10 posts
 - **Needs:** "Follow The Rupee Magazine" ("Rupee Mechanics" on posts before 2026-11-30) readable on the rendered follow slides (OCR), not only in carousel.json

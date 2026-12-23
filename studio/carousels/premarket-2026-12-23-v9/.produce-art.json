@@ -1,27 +1,23 @@
 {
   "step": "art",
-  "status": "failed",
-  "problems": [
-    "no story slide names the business, or no photo found — the Business face gate decides",
-    "✗ Business face: Vedanta: leaderFace {person, slide, photo (file in the post's assets/), source URL} — or a list / {people: [...]} for several faces — missing",
-    "no photo found for Anil Agarwal (Vedanta)"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "seedream",
-      "seconds": 14.6,
-      "rc": 1
+      "seconds": 109.7,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23-v9/carousel.json": "69abb6f7c085103150190d9a69824d9750766706a750e7a19519a93704a647b2",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23-v9/carousel.json": "cbfd94b10555fdb167a1f4e5c4afc073c088634a5b5db48463f6e25f6bfcbf4a",
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23-v9/.cover-pick": "a3a5e715f0cc574a73c3f9bebb6bc24f32ffd5b67b387244c2c909da779a1478"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23-v9/carousel.json": "69abb6f7c085103150190d9a69824d9750766706a750e7a19519a93704a647b2",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23-v9/carousel.json": "cbfd94b10555fdb167a1f4e5c4afc073c088634a5b5db48463f6e25f6bfcbf4a",
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23-v9/notes.md": "d7dc5b38a6a5d8d79fb297e5932e0da37076d02f6024285793dd19359f8b21de"
   },
-  "at": "2026-12-23T13:22:00+00:00",
-  "req": "build-20261223-184100-premarket-2026-12-23-v9",
-  "attempt": "51340594951.1"
+  "at": "2026-12-23T13:41:39+00:00",
+  "req": "build-20261223-190343-premarket-2026-12-23-v9",
+  "attempt": "51345104680.1"
 }
