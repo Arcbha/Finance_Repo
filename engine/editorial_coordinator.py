@@ -148,6 +148,9 @@ def enabled(slug, spec=None):
     import edition_flow
     if edition_flow.on(slug):
         return True
+    import post_budget
+    if post_budget.controller_trial(slug):    # the controller's plan stage is this call: its own list is enough (E-141)
+        return True
     if slug in c["trial_slugs"]:          # B4: one named live post with the switch otherwise off (GPT review 2026-12-19)
         return True
     if not c["enabled"]:
@@ -1245,7 +1248,8 @@ def plan_key(slug, folder):
 def production_plan(slug, force=False):
     """Avoid paying for an identical successful trial plan on a sequential resume."""
     import edition_flow
-    if slug not in config()["trial_slugs"] and not edition_flow.on(slug):
+    import post_budget
+    if slug not in config()["trial_slugs"] and not edition_flow.on(slug) and not post_budget.controller_trial(slug):
         return plan_post(slug)[1:3]
     import preflight
     import step_result as sr

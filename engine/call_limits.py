@@ -42,7 +42,7 @@ class Limit:
 
 
 LIMITS = {
-    # Sol plans the post in one structured call; one correction carries only the failing parts (Archit's audit 2026-12-23, E-140)
+    # Sol plans the post in one structured call; one correction carries only the failing parts (Archit's audit 2026-12-23, E-141)
     "plan": Limit("plan", "editorial-coordinator", ("sol", "claude-sonnet"), 2, 1, ()),
     # Opus: palette + BOTH cover options + strategy in one call, at most one text-only repair (CONTROLLER step 4)
     "creative": Limit("creative", "creative-director", ("claude-opus",), 2, 6, ("Read",)),

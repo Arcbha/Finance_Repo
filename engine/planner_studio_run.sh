@@ -232,7 +232,7 @@ elif [ "$words" = 1 ]; then
   [ -s "studio/carousels/$SLUG/notes.md" ] || [ ! -s "studio/carousels/$SLUG/facts.md" ] ||
     printf 'The one paid fact extraction is in studio/carousels/%s/facts.md: use its rows and the saved sources, never extract again.\n' "$SLUG" >> "$tmp/prompt.md"
 fi
-# 2026-12-23 (E-139): "Cover option a" is one engine command. A DeepSeek worker spent 40 calls looking for it, so it runs here and the
+# 2026-12-23 (E-140): "Cover option a" is one engine command. A DeepSeek worker spent 40 calls looking for it, so it runs here and the
 # planner starts after the cover. A post the engine did not build the covers for (exit 2) goes on as before.
 if [ -n "$order" ]; then
   if python3 engine/produce_end.py apply "${SLUG:-}" "$REQ" > "$tmp/pick.txt" 2>&1; then

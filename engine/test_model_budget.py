@@ -1,4 +1,4 @@
-"""a controller post makes only the model calls its plan names, and nothing else can take it over (E-140, Archit's audit 2026-12-23)"""
+"""a controller post makes only the model calls its plan names, and nothing else can take it over (E-141, Archit's audit 2026-12-23)"""
 import subprocess
 import sys
 from pathlib import Path
@@ -58,3 +58,22 @@ def test_no_planner_or_coordinator_after_a_controller_stop(monkeypatch):
     assert "rc=1; who=controller; order=\n" in stopped            # no name left in the planner loop
     assert "produce_end.py takes" in (ROOT / "engine/claude_studio_run.sh").read_text()
     assert subprocess.run(["bash", "-n", str(ROOT / "engine/planner_studio_run.sh")]).returncode == 0
+
+
+def test_the_controller_list_alone_switches_on_every_stage(tmp_path, monkeypatch):
+    """premarket-2026-12-24 in rehearsal: on the controller only, the review left out its freshness and desk parts, so certify stopped"""
+    import json
+    import cold_read
+    import creative_director
+    import editorial_coordinator
+    import post_budget
+    post = "premarket-2099-01-01"
+    (tmp_path / "studio").mkdir()
+    (tmp_path / "studio/model-routing.json").write_text(json.dumps({"controller": {"trial_slugs": [post]}}))
+    monkeypatch.delenv("RM_BLIND_REVIEW", raising=False)
+    monkeypatch.setattr(post_budget, "ROOT", tmp_path)
+    for slug, on in ((post, True), ("premarket-2099-01-02", False)):
+        assert bool(editorial_coordinator.enabled(slug)) is on
+        assert bool(cold_read.combined(slug)) is on
+        assert bool(creative_director.trial(slug)) is on
+        assert all(post_budget.phase_on(x, slug) is on for x in ("2_slide_build", "3_fact_pack", "4_cover_build"))
