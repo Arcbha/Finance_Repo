@@ -1780,3 +1780,12 @@ national stock", and the whole round was taken back.
 **Rule.** An institution's name is one word to the phrase check and never makes a phrase its own. A repaired slide meets that check before the render. When the audit names the slides at
 fault, only those lose their repair; when it names none, or the cover, a clip or a picture changed too, all of it goes back as before.
 **Check.** `engine/test_repair_round.py` (last two).
+
+## E-174 · 2026-12-23 · A slide citing the GIFT Nifty row was refused as "not in the fact table"
+**Symptom.** Test 21, second try (premarket-2026-12-18-v2), stopped at the slide words: "slide 3: cite ['F90'] is not in the fact
+table", after 5 DeepSeek calls that could not pass.
+**Cause.** gift_nifty.py writes F90 into notes.md after the fact pack wrote facts.json. The plan reads notes.md and gave GIFT Nifty
+a slide of its own; slide_build's fact table read only facts.json.
+**Rule.** slide_build.facts() adds the market-data rows of notes.md (F90 pre-market GIFT Nifty, F91 post-market index row) that the
+fact pack never held, with their figures and status. Rows the pack dropped stay out.
+**Check.** `test_slide_build.py::test_a_market_row_in_the_notes_is_in_the_fact_table`.

@@ -190,3 +190,19 @@ class FactPack(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_a_market_row_in_the_notes_is_in_the_fact_table(tmp_path, monkeypatch):
+    """test 21 (premarket-2026-12-18-v2): the plan gave GIFT Nifty a slide citing F90, a row gift_nifty.py writes into notes.md
+    after the fact pack; the slide check refused it 5 times as "not in the fact table" (E-174)"""
+    import slide_build as sb
+    monkeypatch.setattr(sb, "ROOT", tmp_path)
+    d = tmp_path / "studio/carousels/premarket-2026-12-18-v2"
+    d.mkdir(parents=True)
+    (d / "facts.json").write_text(json.dumps({"facts": [{"id": "F01", "text": "Nasdaq closed at 24420.18.", "status": "OK"}]}))
+    (d / "notes.md").write_text("| key | fact | who | s1 | s2 | status |\n|---|---|---|---|---|---|\n"
+                                "| F01 | Nasdaq closed at 24420.18. | you | S01 | — | OK |\n"
+                                "| F90 | GIFT Nifty was at 25,781.00, +0.29% vs previous close of 25,706.50 | traders | NSE market data | — | OK |\n"
+                                "| F44 | Something the pack dropped | you | S02 | — | HOLD |\n")
+    pack = sb.facts("premarket-2026-12-18-v2")
+    assert set(pack) == {"F01", "F90"} and "25781.00" in pack["F90"]["figures"]
