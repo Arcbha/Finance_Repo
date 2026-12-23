@@ -1598,6 +1598,15 @@ lost its GIFT row, while the rules that keep the saved reading left without writ
 **Rule.** An empty cell prints nothing. A reading that stays is also in notes.md.
 **Check.** `engine/test_slide_merge.py`, `engine/test_gift_after_open.py`.
 
+## E-155 · 2026-12-23 · The spacing check measured a ruled rows table by its cell boxes
+**Symptom.** Test 20 (premarket-2026-12-23-v9) stopped at render on "Spacing · slide 3: tag→tag gap 12 px < 16" between two
+row names that sit 60 px apart on the slide.
+**Cause.** spacing.py reads element boxes. A `.g-rows` cell carries the row's 18 px padding and is baseline-aligned to the taller
+value; when a name wraps to two lines its box fills the row and the next name's box starts 12 px lower.
+**Rule.** Cells inside `.g-rows` are measured by their lines of text (the Range box); every other block keeps its element box.
+premarket-2026-12-18, -21, -22 and -23 measure the same verdicts as before.
+**Check.** `test_spacing_rows.py`.
+
 ## E-156 · 2026-12-23 · "None" printed in three tables, and stepped lines under wrapped rows
 **Symptom.** Test 20 (premarket-2026-12-23-v9) bought its slide pictures and stopped at render: "None" on slides 2, 3 and 5, rows 12 px apart.
 **Cause.** The slide words answered `"change": null` for an empty cell and the merge kept it. `.g-rows` drew its line and padding per cell, so
