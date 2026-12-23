@@ -1,164 +1,164 @@
 {
- "options": [
-  {
-   "id": "a",
-   "kind": "same-art",
-   "title": "The ribbon dancer",
-   "idea": "A dancer holding an investor's portfolio case is pulled off balance by ribbons tied to a falling microchip. The chip drops in America; the tug arrives here.",
-   "beats": "1 the claim · 2 the falling chip · 3 the ribbons pull the dancer · 4 the case tilts in her hand · 5 the dek names AMD",
-   "alt": "Illustration of an Indian dancer in a tangerine kurta tipping off balance as ribbons from a falling microchip tug at her arm and portfolio case, on a pale orchid ground.",
-   "art": {
-    "prompt": "Playful contemporary editorial illustration on a completely flat pale orchid background. In the lower right of the frame, an Indian woman dancer with long exaggerated rounded limbs, wearing a tangerine kurta and deep teal leggings, balances on one toe and tips sideways, holding a small beetroot-coloured portfolio case at arm's length. Long tangerine and teal ribbons loop from her wrist and the case to one large square microchip with gold pins and a blank lid, falling beside her at the right edge. Flat colour, soft grain shading, clean curves. The figure, chip and ribbons stay in the right half and below the middle of the frame. The entire top 45 percent and the lower left corner are empty flat orchid. No text, no letters, no logos.",
-    "ref": [
-     "studio/artwork/bm-20261128-191440-shots-42/01.jpg"
-    ],
-    "size": "1280x1600",
-    "position": "50% 50%"
-   },
-   "label": {
-    "text": "23 December · Open",
-    "x": 60,
-    "y": 150,
-    "size": 28
-   },
-   "claim": {
-    "lines": [
-     "US chips fell.",
-     "Your portfolio",
-     "*felt* it."
-    ],
-    "x": 60,
-    "y": 222,
-    "w": 940,
-    "size": 120,
-    "ink": "type",
-    "emph": "accent_text"
-   },
-   "dek": {
-    "lines": [
-     "AMD plunged 8% on",
-     "Tuesday. Indians",
-     "holding US chip",
-     "stocks faced losses."
-    ],
-    "x": 60,
-    "y": 1030,
-    "w": 450,
-    "size": 44,
-    "ink": "type"
-   },
-   "coverTest": {
-    "mode": "own",
-    "language": {
-     "medium": "Flat editorial illustration with soft grain",
-     "kept": "The long-limbed dancer and the looping ribbons on an open plain ground",
-     "fresh": "The ribbons now have a cause, a falling microchip, and the dancer carries a portfolio case; the ground turns orchid"
+  "options": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The ribbon dancer",
+      "idea": "A dancer holding an investor's portfolio case is pulled off balance by ribbons tied to a falling microchip. The chip drops in America; the tug arrives here.",
+      "beats": "1 the claim · 2 the falling chip · 3 the ribbons pull the dancer · 4 the case tilts in her hand · 5 the dek names AMD",
+      "alt": "Illustration of an Indian dancer in a tangerine kurta tipping off balance as ribbons from a falling microchip tug at her arm and portfolio case, on a pale orchid ground.",
+      "art": {
+        "prompt": "Playful contemporary editorial illustration on a completely flat pale orchid background. In the lower right of the frame, an Indian woman dancer with long exaggerated rounded limbs, wearing a tangerine kurta and deep teal leggings, balances on one toe and tips sideways, holding a small beetroot-coloured portfolio case at arm's length. Long tangerine and teal ribbons loop from her wrist and the case to one large square microchip with gold pins and a blank lid, falling beside her at the right edge. Flat colour, soft grain shading, clean curves. The figure, chip and ribbons stay in the right half and below the middle of the frame. The entire top 45 percent and the lower left corner are empty flat orchid. No text, no letters, no logos.",
+        "ref": [
+          "studio/editor-assets/premarket-2026-12-23-v9/taste-20261128-191440-shots-42-01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 50%"
+      },
+      "label": {
+        "text": "23 December · Open",
+        "x": 60,
+        "y": 150,
+        "size": 28
+      },
+      "claim": {
+        "lines": [
+          "US chips fell.",
+          "Your portfolio",
+          "*felt* it."
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 940,
+        "size": 120,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "AMD plunged 8% on",
+          "Tuesday. Indians",
+          "holding US chip",
+          "stocks faced losses."
+        ],
+        "x": 60,
+        "y": 1030,
+        "w": 450,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Flat editorial illustration with soft grain",
+          "kept": "The long-limbed dancer and the looping ribbons on an open plain ground",
+          "fresh": "The ribbons now have a cause, a falling microchip, and the dancer carries a portfolio case; the ground turns orchid"
+        },
+        "artwork": {
+          "offered": [
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261128-191440-shots-34",
+            "20261130-173110-shots-24",
+            "20261130-173110-shots-25"
+          ],
+          "chose": null,
+          "why": "The ribbon dancer fits the editor's own note about a portfolio dancing to news, but the figure fills its frame and shows nothing about chips. Used as the base it would leave little quiet room for type and would not tell this story, so it serves as inspiration only.",
+          "taste": {
+            "from": "20261128-191440-shots-42",
+            "took": "The off-balance dance pose, the rounded long limbs and the ribbons that carry the movement"
+          }
+        }
+      },
+      "motion": {
+        "action": "The ribbons ripple in a steady wave from the chip to the dancer's wrist while she sways on one toe and the portfolio case rocks back and forth.",
+        "still": "The orchid ground, the label, the claim and the dek stay still."
+      },
+      "echo": {
+        "element": "the ribbon dancer",
+        "s3": "She crouches and strains to lift an export crate while a taut ribbon ties it to the floor."
+      }
     },
-    "artwork": {
-     "offered": [
-      "20261128-191440-shots-42",
-      "20261128-191440-shots-43",
-      "20261128-191440-shots-47",
-      "20261128-191440-shots-34",
-      "20261130-173110-shots-24",
-      "20261130-173110-shots-25"
-     ],
-     "chose": null,
-     "why": "The ribbon dancer fits the editor's own note about a portfolio dancing to news, but the figure fills its frame and shows nothing about chips. Used as the base it would leave little quiet room for type and would not tell this story, so it serves as inspiration only.",
-     "taste": {
-      "from": "20261128-191440-shots-42",
-      "took": "The off-balance dance pose, the rounded long limbs and the ribbons that carry the movement"
-     }
+    {
+      "id": "c",
+      "kind": "wild",
+      "title": "Chip in the chai",
+      "idea": "A microchip drops into a glass of morning chai and the splash leaps out. The US selloff lands in the Indian investor's first sip of the day.",
+      "beats": "1 the claim · 2 the chip in the glass · 3 the splash · 4 the dek says who feels it",
+      "alt": "Studio photograph of a square microchip plunging into a ribbed glass of chai, amber droplets flying, on a pale orchid background.",
+      "art": {
+        "prompt": "Real high-speed studio still-life photograph. One small ribbed Indian cutting-chai glass full of tangerine-amber milky tea stands on a seamless pale orchid surface against a plain pale orchid backdrop, placed in the lower right of the frame. A square computer processor chip with a deep teal circuit board, fine gold contacts and a blank metal lid is plunging corner-first into the tea, half submerged, throwing up a crisp crown splash with a few sharp droplets. Bright early-morning side light, short soft shadow, realistic glass reflections. Glass, chip and splash stay inside the right half and the lower half of the frame. The whole top half and the entire left side are empty smooth orchid backdrop. No people, no text, no letters, no logos.",
+        "size": "1280x1600",
+        "position": "50% 50%"
+      },
+      "label": {
+        "text": "23 December · Open",
+        "x": 60,
+        "y": 150,
+        "size": 28
+      },
+      "claim": {
+        "lines": [
+          "US chips *fell*",
+          "into your",
+          "morning chai"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 972,
+        "size": 124,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "AMD fell 8% in a US",
+          "chip selloff.",
+          "Indians holding",
+          "those shares feel",
+          "it today."
+        ],
+        "x": 60,
+        "y": 640,
+        "w": 470,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "High-speed studio still-life photograph",
+          "kept": "One glass on one flat colour field, with plenty of air",
+          "fresh": "A processor chip as the thing dropped in the drink, chai in place of liquor, and an orchid morning field"
+        },
+        "artwork": {
+          "offered": [
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261128-191440-shots-34",
+            "20261130-173110-shots-24",
+            "20261130-173110-shots-25"
+          ],
+          "chose": null,
+          "why": "None of the offered pictures I weighed shows a chip or an Indian morning. A new photograph says both at once and leaves clean ground for the type.",
+          "taste": {
+            "from": "20261128-191440-shots-23",
+            "took": "A single drinking glass as the hero on a one-colour field"
+          }
+        }
+      },
+      "motion": {
+        "action": "The chip bobs in the chai while the tea sloshes from one side of the glass to the other and small droplets hop at the rim, in a steady cycle.",
+        "still": "The orchid backdrop, the glass base, the label, the claim and the dek stay still."
+      },
+      "echo": {
+        "element": "the chai glass",
+        "s3": "The glass tilts and pours a thin stream of chai into a saucer: the duty's cut."
+      }
     }
-   },
-   "motion": {
-    "action": "The ribbons ripple in a steady wave from the chip to the dancer's wrist while she sways on one toe and the portfolio case rocks back and forth.",
-    "still": "The orchid ground, the label, the claim and the dek stay still."
-   },
-   "echo": {
-    "element": "the ribbon dancer",
-    "s3": "She crouches and strains to lift an export crate while a taut ribbon ties it to the floor."
-   }
-  },
-  {
-   "id": "c",
-   "kind": "wild",
-   "title": "Chip in the chai",
-   "idea": "A microchip drops into a glass of morning chai and the splash leaps out. The US selloff lands in the Indian investor's first sip of the day.",
-   "beats": "1 the claim · 2 the chip in the glass · 3 the splash · 4 the dek says who feels it",
-   "alt": "Studio photograph of a square microchip plunging into a ribbed glass of chai, amber droplets flying, on a pale orchid background.",
-   "art": {
-    "prompt": "Real high-speed studio still-life photograph. One small ribbed Indian cutting-chai glass full of tangerine-amber milky tea stands on a seamless pale orchid surface against a plain pale orchid backdrop, placed in the lower right of the frame. A square computer processor chip with a deep teal circuit board, fine gold contacts and a blank metal lid is plunging corner-first into the tea, half submerged, throwing up a crisp crown splash with a few sharp droplets. Bright early-morning side light, short soft shadow, realistic glass reflections. Glass, chip and splash stay inside the right half and the lower half of the frame. The whole top half and the entire left side are empty smooth orchid backdrop. No people, no text, no letters, no logos.",
-    "size": "1280x1600",
-    "position": "50% 50%"
-   },
-   "label": {
-    "text": "23 December · Open",
-    "x": 60,
-    "y": 150,
-    "size": 28
-   },
-   "claim": {
-    "lines": [
-     "US chips *fell*",
-     "into your",
-     "morning chai"
-    ],
-    "x": 60,
-    "y": 222,
-    "w": 972,
-    "size": 124,
-    "ink": "type",
-    "emph": "accent_text"
-   },
-   "dek": {
-    "lines": [
-     "AMD fell 8% in a US",
-     "chip selloff.",
-     "Indians holding",
-     "those shares feel",
-     "it today."
-    ],
-    "x": 60,
-    "y": 640,
-    "w": 470,
-    "size": 44,
-    "ink": "type"
-   },
-   "coverTest": {
-    "mode": "own",
-    "language": {
-     "medium": "High-speed studio still-life photograph",
-     "kept": "One glass on one flat colour field, with plenty of air",
-     "fresh": "A processor chip as the thing dropped in the drink, chai in place of liquor, and an orchid morning field"
-    },
-    "artwork": {
-     "offered": [
-      "20261128-191440-shots-42",
-      "20261128-191440-shots-43",
-      "20261128-191440-shots-47",
-      "20261128-191440-shots-34",
-      "20261130-173110-shots-24",
-      "20261130-173110-shots-25"
-     ],
-     "chose": null,
-     "why": "None of the offered pictures I weighed shows a chip or an Indian morning. A new photograph says both at once and leaves clean ground for the type.",
-     "taste": {
-      "from": "20261128-191440-shots-23",
-      "took": "A single drinking glass as the hero on a one-colour field"
-     }
-    }
-   },
-   "motion": {
-    "action": "The chip bobs in the chai while the tea sloshes from one side of the glass to the other and small droplets hop at the rim, in a steady cycle.",
-    "still": "The orchid backdrop, the glass base, the label, the claim and the dek stay still."
-   },
-   "echo": {
-    "element": "the chai glass",
-    "s3": "The glass tilts and pours a thin stream of chai into a saucer: the duty's cut."
-   }
-  }
- ],
- "chosen": "c",
- "why": "The chip in the chai reads in one glance: chips, falling, an Indian morning. It is a real-looking object with a natural loop, and it leaves the top and left clear for large type. Option a is closer to the editor's bookmark and its note, but it needs a second look to connect the ribbons to the selloff."
+  ],
+  "chosen": "c",
+  "why": "The chip in the chai reads in one glance: chips, falling, an Indian morning. It is a real-looking object with a natural loop, and it leaves the top and left clear for large type. Option a is closer to the editor's bookmark and its note, but it needs a second look to connect the ribbons to the selloff."
 }
