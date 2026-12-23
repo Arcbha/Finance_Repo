@@ -3,8 +3,11 @@
   "kind": "premarket",
   "note": "",
   "added": "2026-12-24T01:36:14+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
-  "why": "TEST BUILD 21, second try (Archit 2026-12-23, not for publishing): a fresh pre-market post from 18 Dec's frozen shortlist (PR 509) on tomorrow's settings plus the test switches (early checks and a free trial render before any purchase, PR 511; free cover movement and half-length clips, PR 512), from facts to done; the studio takes the cover pick; GIFT Nifty is 18 Dec's recorded reading."
+  "why": "TEST BUILD 21, second try (Archit 2026-12-23, not for publishing): a fresh pre-market post from 18 Dec's frozen shortlist (PR 509) on tomorrow's settings plus the test switches (early checks and a free trial render before any purchase, PR 511; free cover movement and half-length clips, PR 512), from facts to done; the studio takes the cover pick; GIFT Nifty is 18 Dec's recorded reading.",
+  "started": "2026-12-24T01:42:07+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
