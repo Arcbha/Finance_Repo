@@ -853,7 +853,7 @@ def test_a_rewrite_that_is_only_too_long_gets_a_third_short_try(post, monkeypatc
 
 
 def test_the_desks_wording_and_the_readers_repeat_are_one_ask(post):
-    read(post, repeats=[{"slides": [1, 2], "figure": "₹800", "why": "twice"}],
+    read(post, repeats=[{"slides": [2, 3], "figure": "₹800", "why": "twice"}],
          desk={"verdict": "FIX", "voice": "PASS", "figures": [], "fixes": [{"slide": 2, "change": "Set the headline to 'Shares sold at ₹800'."}]})
     spec = json.loads((post.d / "carousel.json").read_text())
     found = rr.review_findings(post.d, spec)
@@ -914,3 +914,28 @@ def test_a_refusal_names_every_fault_and_the_ask_names_the_figure(post, monkeypa
     monkeypatch.setattr(rr, "complaints", lambda sp, k, pack, seen=[]: {"long": "40 words on the slide (≤ 38)"} if seen or seen.append(1) else {})
     _, why = rr.one_answer(spec, n, found, {"copy": ["New shares make each old one a smaller part."]}, {}, None)
     assert "40 words" in why and "still there: 800" in why
+
+
+# ---- run 10 of premarket-2026-12-23: slide 7's answers were 39 and 50 words where 38 fit (E-168)
+
+def test_every_field_gets_its_own_number_and_they_fit_together():
+    assert rr.word_limits(27, ["heading", "bullets"], "bullets", 3) == {"heading": 8, "bullets": "3 entries, each at most 6 words"}
+    assert rr.word_limits(42, ["dek", "copy"], "copy", 1) == {"dek": 20, "copy": 22}
+    assert rr.word_limits(30, ["heading"], "copy", 0) == {"heading": 12}
+
+
+def test_a_dek_refused_for_room_is_tried_again_after_the_body_got_shorter(monkeypatch):
+    said = []
+
+    def one(spec, n, found, patch, pack, cover):
+        said.append(*patch)
+        return ("", "53 words on the slide (≤ 50)") if said == ["copy", "dek"] else (f"{said[-1]} rewritten", "")
+    monkeypatch.setattr(rr, "one_answer", one)
+    assert rr.by_field({}, 5, [], {"dek": "x", "copy": ["y"]}, {}, "long") == ("copy rewritten; dek rewritten", "")
+    assert said == ["copy", "dek", "dek"]
+
+
+def test_the_cover_may_preview_one_body_slide():
+    import cold_read
+    rows = [{"slides": [1, 4], "figure": "0.38%"}, {"slides": [1, 4, 6], "figure": "0.38%"}, {"slides": [2, 7], "figure": "$91"}]
+    assert cold_read.told_twice({"repeats": rows}) == rows[1:]
