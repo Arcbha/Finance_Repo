@@ -89,3 +89,77 @@ def test_the_start_up_question_is_not_a_mismatch(tmp_path, monkeypatch):
     assert "deepseek 3 metered, 2 in stage records" in run_report.reconcile(RUN, tmp_path)
     steps.write_text(steps.read_text() + "\n" + json.dumps({"run": RUN, "step": "controller:readiness", "status": "done"}))
     assert "deepseek 3 = 2 + the start-up check" in run_report.reconcile(RUN, tmp_path)
+
+
+# ── the card (Archit 2026-12-23) ──
+def test_a_stage_that_did_not_run_never_reads_as_free_success():
+    w = run_report.labels({"readiness": ["done"], "plan": ["done"], "art": ["done"], "render": ["failed", "done"], "loop": ["failed"]}, {"plan", "loop"})
+    assert (w["facts"], w["plan"], w["art"], w["render"], w["loop"], w["review"]) == ("reused", "fresh", "reused", "repaired", "failed", "not reached")
+    assert set(run_report.labels({}).values()) == {"unknown"}
+    w = run_report.labels({"facts": ["done"], "options": ["done"], "pick": ["parked"]}, {"facts", "options"}, waiting=True)
+    assert w["options"] == "fresh" and w["pick"] == "waiting" and w["art"] == "not reached"
+
+
+def test_stopping_early_or_reusing_is_not_a_saving():
+    x = lambda reach, **per: {"began": "facts", "reach": reach, "per": {k: {"tokens": v[0], "usd": v[1]} for k, v in per.items()}}  # noqa: E731
+    v = run_report.verdict
+    assert v(x(5, facts=(100, 0)), None)[0] == "Inconclusive"
+    assert v(x(3, facts=(100, 0)), x(9, facts=(100, 0), art=(0, 0.1)))[0] == "Regressed"          # cheaper in total, only because it stopped
+    assert v(x(9, facts=(100, 0), art=(0, 0.1)), x(3, facts=(100, 0)))[0] == "Improved"
+    assert v(x(9, plan=(50, 0)), x(9, plan=(100, 0)))[0] == "Improved" and v(x(9, plan=(200, 0)), x(9, plan=(100, 0)))[0] == "Regressed"
+    assert v(x(9, plan=(100, 0)), x(9, plan=(None, 0)))[0] == "Inconclusive"
+    assert v(x(9, plan=(100, 0)), x(9, plan=(101, 0)))[0] == "Unchanged"
+    word, why = v(x(9, review=(48000, 0)), x(9, review=(0, 0)))                                    # the older review was held before its call
+    assert word == "Inconclusive" and "no paid step ran in both" in why
+
+
+def test_card_shows_what_nobody_read(tmp_path, monkeypatch):
+    make(tmp_path, monkeypatch, {}, sol(tokens=1234))
+    got = run_report.card(RUN, tmp_path)
+    text = "\n".join(run_report.card_lines(got))
+    assert got["build"]["use"]["codex_pct"] is None and "| Codex session % | not recorded |" in text
+    assert got["build"]["use"]["sol_calls"] == 1 and got["build"]["use"]["commands"] == 0 and got["build"]["use"]["opus_calls"] == 1
+    assert "| Claude session % | 6 | — | 6 ✗ over | 5 |" in text and "none of 1 finished" in text
+
+
+def test_a_build_without_a_receipt_is_unknown_not_free(tmp_path, monkeypatch):
+    make(tmp_path, monkeypatch, {}, sol())
+    (tmp_path / "studio/schedule/build/build-2-premarket-2099-01-04.json").write_text(json.dumps(
+        {"slug": SLUG, "status": "dead", "started": "2099-01-04T02:00:00+00:00"}))
+    got = run_report.card("build-2-premarket-2099-01-04", tmp_path)
+    assert set(got["build"]["use"].values()) == {None}
+    assert got["post"]["attempts"] == 2 and any("whole build" in x for x in got["post"]["unknown"])
+
+
+def test_an_agent_build_says_at_least(tmp_path, monkeypatch):
+    make(tmp_path, monkeypatch, {}, sol())
+    f = tmp_path / "studio/carousel-usage.json"
+    d = json.loads(f.read_text())
+    d["runs"][f"{RUN}:1"]["measurements"][0]["per_stage"] = [{"stage": "copy", "turns": 3, "tools": 7}]
+    f.write_text(json.dumps(d))
+    text = "\n".join(run_report.card_lines(run_report.card(RUN, tmp_path)))
+    assert "| Agent shell commands | at least 7 |" in text
+
+
+def test_every_finished_or_dead_build_keeps_its_card(tmp_path, monkeypatch):
+    import build_now
+    make(tmp_path, monkeypatch, {}, sol())
+    monkeypatch.setattr(build_now, "ROOT", tmp_path)
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+    p = tmp_path / "studio/schedule/build" / f"{RUN}.json"
+    build_now.bury(p, json.loads(p.read_text()), "the runner died on every attempt")
+    assert json.loads(p.read_text())["card"]["build"]["run"] == RUN
+    r = {"slug": SLUG}
+    monkeypatch.setattr(run_report, "card", lambda *_: 1 / 0)
+    build_now.save_card(RUN, r)
+    assert "ZeroDivisionError" in r["card"]["error"]                                               # a report never stops a build
+
+
+def test_deepseek_calls_the_receipt_missed_are_not_free(tmp_path, monkeypatch):
+    make(tmp_path, monkeypatch, {}, [{"provider": "deepseek", "model": "deepseek", "tokens": 900}])
+    f = tmp_path / "studio/carousel-usage.json"
+    d = json.loads(f.read_text())
+    d["runs"][f"{RUN}:1"]["measurements"].pop(0)
+    f.write_text(json.dumps(d))
+    use = run_report.measure(RUN, tmp_path)["use"]
+    assert use["deepseek_calls"] >= 1 and use["deepseek_tokens"] is None

@@ -23,7 +23,7 @@ CLAUDE = ("opus", "sonnet", "haiku", "claude-other")
 CODEX = ("sol", "astra")
 SPLIT = ("input", "cache_read", "cache_write", "output")
 # the audit's targets for one finished post (2026-12-22): (label, provider, field, at most)
-TARGETS = (("DeepSeek requests", "deepseek", "requests", 5), ("DeepSeek tokens", "deepseek", "tokens", 100_000),
+TARGETS = (("DeepSeek requests", "deepseek", "requests", 5), ("DeepSeek tokens", "deepseek", "tokens", 50_000),
            ("Sol calls", "sol", "calls", 2), ("Opus calls", "opus", "calls", 2), ("Sonnet review calls", "review", "calls", 1),
            ("Claude session %", "claude", "session_pct", 5), ("Codex session %", "codex", "session_pct", 3),
            ("tool calls by DeepSeek agents", "agents", "commands", 0))
@@ -130,12 +130,23 @@ def brief(book):
     return " · ".join(out)
 
 
-def per_finished(month=None):
-    """every carousel with a receipt (in a month): its production spend, and whether it ended as a post"""
+def within(at, since, until):
+    """is this moment between the two? Every receipt carries its own time zone"""
+    from datetime import datetime
+    try:
+        at, a, b = (x and datetime.fromisoformat(str(x).replace("Z", "+00:00")) for x in (at, since, until))
+        return bool(at) and (not a or a <= at) and (not b or at <= b)
+    except (TypeError, ValueError):
+        return False
+
+
+def per_finished(month=None, since="", until=""):
+    """every carousel with a receipt (in a month, or between two times): its production spend, and whether it ended as a post"""
     all_, books = receipts(), {}
     for k, r in all_.items():
         slug = re.sub(r"-v\d+$", "", re.sub(r"^menu-", "", str(r.get("slug") or "")))
-        if not slug or not (ROOT / "studio/carousels" / slug).is_dir() or (month and not str(r.get("at", "")).startswith(month)):
+        if not slug or not (ROOT / "studio/carousels" / slug).is_dir() or (month and not str(r.get("at", "")).startswith(month)) \
+                or ((since or until) and not within(r.get("at"), since, until)):
             continue
         b = books.setdefault(slug, {"slug": slug, "production": [], "test": []})
         b["test" if is_test(k) else "production"].append(one_run(r))
