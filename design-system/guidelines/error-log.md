@@ -1604,7 +1604,7 @@ lost its GIFT row, while the rules that keep the saved reading left without writ
 **Rule.** Small type within 0.25 of its limit takes the approved darker ink.
 **Check.** `engine/test_cover_build.py`.
 
-## E-155 · 2026-12-23 · The spacing check measured a ruled rows table by its cell boxes
+## E-158 · 2026-12-23 · The spacing check measured a ruled rows table by its cell boxes
 **Symptom.** Test 20 (premarket-2026-12-23-v9) stopped at render on "Spacing · slide 3: tag→tag gap 12 px < 16" between two
 row names that sit 60 px apart on the slide.
 **Cause.** spacing.py reads element boxes. A `.g-rows` cell carries the row's 18 px padding and is baseline-aligned to the taller
@@ -1620,3 +1620,11 @@ a name of two lines had its line lower than its value's and sat too close to the
 **Rule.** Empty cells leave the answer before it reaches carousel.json (`slide_build.cleaned`); a table row owns its line and padding, and a
 table with no third cell sets its values at the right edge.
 **Check.** `test_clear_copy.py::test_an_empty_row_cell_never_reaches_the_slide`, `::test_a_table_row_draws_one_rule`.
+
+## E-157 · 2026-12-23 · A run resumed from render lost the GIFT Nifty row again
+**Symptom.** The free rehearsal of test 20 from render, on code with E-154, still failed "Two real sources · F90".
+**Cause.** Only the facts stage writes the F90 row (`gift_nifty.py notes`). A resume from render skips that stage, and the notes
+saved by the earlier run no longer held the row.
+**Rule.** `produce_end.py draft` calls `gift_nifty.keep()` before every render: a pre-market post with a saved reading gets its row
+back in notes.md, with no new fetch (the slides already print that reading).
+**Check.** `test_gift_after_open.py::test_a_render_puts_the_saved_reading_back_without_fetching`.

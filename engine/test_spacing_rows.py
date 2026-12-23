@@ -1,5 +1,5 @@
 """test 20 (premarket-2026-12-23-v9, 2026-12-23): a ruled rows table with a two-line name was measured 12 px between names (cell
-boxes baseline-aligned to a taller value) while 60 px were seen. Cells of .g-rows are measured by their lines of text (E-155)."""
+boxes baseline-aligned to a taller value) while 60 px were seen. Cells of .g-rows are measured by their lines of text (E-158)."""
 import pytest
 
 import spacing
