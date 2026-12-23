@@ -295,8 +295,10 @@ def settle(o, page, color):
         if spread > BUSY or edges > EDGES:
             b["plate"] = "plate" if ink(color, "plate") else "base"
             notes.append(f"{o['id']} {kind}: art under the words (spread {spread:.2f}, edges {edges:.3f}) → {b['plate']} plate")
-        elif reads(want) < need:
-            best = max(pool, key=reads)
+        elif reads(want) < need + (0.25 if size < 48 else 0):
+            # small type a hair over the line passes on one machine and fails the pixel gate on another: 4.6:1 on
+            # premarket-2026-12-23's date label stopped run 5 and passed in the same second look (E-155)
+            best = "type" if reads(want) >= need and "type" in pool and reads("type") >= need + 0.7 else max(pool, key=reads)
             if reads(best) >= need:
                 notes.append(f"{o['id']} {kind}: {want} reads {reads(want):.1f}:1 on the art → {best} ({reads(best):.1f}:1)")
                 b["ink"] = best
