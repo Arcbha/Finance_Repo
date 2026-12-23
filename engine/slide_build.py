@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
 import clear_copy  # noqa: E402
+import early_checks  # noqa: E402
 import paid_calls  # noqa: E402
 import post_budget  # noqa: E402
 
@@ -259,6 +260,10 @@ def check_all(spec, nums, pack, allowed):
         p = problems(n, sl[n - 1], sl[n - 2] if n > 1 else None, sl[n] if n < len(sl) else None, pack, allowed)
         if p:
             bad[n] = p
+    if early_checks.on(spec.get("slug")):
+        for n, p in early_checks.words(sl).items():
+            if n in nums:
+                bad.setdefault(n, []).extend(x for x in p if x not in bad.get(n, []))
     return bad
 
 
