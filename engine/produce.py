@@ -324,9 +324,14 @@ def adopt(slug, d=None):
     for st in stages_for(slug):
         if st.name in ALWAYS:
             continue
-        if st.name not in ADOPTABLE:
-            break
         state = d / f".produce-{st.name}.json"
+        if st.name not in ADOPTABLE:
+            # words from code, cover from the planner (premarket-2026-12-23): the finished slides stood before the cover call, so the
+            # Opus answer and both covers on disk were bought again
+            old = saved(state)
+            if old.get("status") == "done" and not old.get("stale"):
+                continue
+            break
         outs = [(d / fill(x, slug)).resolve() for x in st.outputs]
         ins = [(d / fill(x, slug)).resolve() for x in st.inputs]
         if state.is_file():

@@ -1091,3 +1091,6 @@
 {"at": "2026-12-23T03:38:27Z", "kind": "poster", "slug": "premarket-2026-12-23-cover", "run": 2, "verdict": "PASS", "spec": "58cee78faf13", "fails": []}
 {"at": "2026-12-23T03:38:55Z", "kind": "poster", "slug": "premarket-2026-12-23-cover", "run": 3, "verdict": "FAIL", "spec": "301e7e0dac0c", "fails": [{"gate": "Editor art kept", "got": "coverTest.mode missing: \"keep\" (the picture itself + our words) or \"reimagine\" (same visual language, fresh angle)  → COVER-PLAYBOOK §7g: keep (the picture + our words) or reimagine (same medium and language, a fresh angle) — never a photo ", "want": ""}]}
 {"at": "2026-12-23T03:39:10Z", "kind": "poster", "slug": "premarket-2026-12-23-cover", "run": 4, "verdict": "PASS", "spec": "4413e24fe7a9", "fails": []}
+{"at": "2026-12-23T10:41:44Z", "kind": "poster", "slug": "premarket-2026-12-23-cover", "run": 5, "verdict": "PASS", "spec": "854c2ba35088", "fails": []}
+{"at": "2026-12-23T10:43:59Z", "kind": "carousel", "slug": "premarket-2026-12-23", "run": 1, "verdict": "FAIL", "spec": "0213d551c70e", "fails": []}
+{"at": "2026-12-23T10:45:16Z", "kind": "loop", "slug": "premarket-2026-12-23-cover", "run": 1, "verdict": "FAIL", "spec": "854c2ba35088", "fails": [{"gate": "Loop moves throughout", "got": "alive 0.722", "want": ""}, {"gate": "Loop type clear", "got": "type over motion 0.196", "want": ""}]}

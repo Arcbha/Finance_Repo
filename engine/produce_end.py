@@ -179,7 +179,7 @@ def pick(slug):
 
 def apply_pick(slug, req):
     """the cover pick on the planner path, in code: `cover_build.py finish` with the option this request asks for. A DeepSeek worker
-    spent 40 calls on "Cover option a" and never found that command (premarket-2026-12-23, 09:09, E-140)
+    spent 40 calls on "Cover option a" and never found that command (premarket-2026-12-23, 09:09, E-141)
     --force: the spec exists, so the engine built these covers, whatever the switch says for other posts (creative_director.HANDOFF)
     → 0 applied · 2 nothing to apply (no pick, or a cover the engine did not build) · 1 it could not"""
     want = wanted_pick(req)

@@ -1,0 +1,134 @@
+{
+  "slug": "premarket-2026-12-23",
+  "kind": "revise",
+  "note": "Cover option a",
+  "added": "2026-12-23T16:06:37+05:30",
+  "status": "failed",
+  "by": "chat",
+  "item": "2026-12-23-premarket",
+  "why": "REHEARSAL, not for publishing: the market has closed; this proves the code-only path from the cover choice to the end (PR 476).",
+  "started": "2026-12-23T16:10:08+05:30",
+  "attempts": 1,
+  "provider": "studio",
+  "error": "moves the whole loop · 72% of frames show visible motion · want ≥ 80% — the action dies out or is too small (the Scotch: only a flame flickered): the hero object moves continuously across a real are repair failed left: art or engine: slide 1: cover loop: the words sit over the moving part CONTROLLER STOPPED: repair failed left:. Finished stages are saved; Retry goes on from here. DeepSeek balance low: $1.66 left (top up below $5.00 so no build runs out mid-way)",
+  "finished": "2026-12-23T16:15:23+05:30",
+  "cost_note": [
+    "Whole post, every run so far: 3 worker stages · 65 Flash calls in them · $0.04 (yardstick $0.20 a post)",
+    "This run: 1 DeepSeek request(s) · 39 tokens · about $0.000",
+    "Whole post, every run so far — premarket-2026-12-23: DeepSeek $0.020 of $0.20 · tier normal"
+  ],
+  "scorecard": {
+    "slug": "premarket-2026-12-23",
+    "run": "build-20261223-160637-premarket-2026-12-23",
+    "steps": 11,
+    "first_pass": 10,
+    "first_steps": 11,
+    "retries": 0,
+    "fallbacks": 0,
+    "flags": [],
+    "providers": {
+      "seedream": {
+        "calls": 5,
+        "tokens": 40000,
+        "pct": 0.0,
+        "usd": 0.092,
+        "unread": 0
+      },
+      "deepseek": {
+        "calls": 1,
+        "tokens": 39,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 0
+      },
+      "seedance": {
+        "calls": 1,
+        "tokens": 88270,
+        "pct": 0.0,
+        "usd": 0.0883,
+        "unread": 0
+      }
+    },
+    "call_seconds": 0,
+    "audit": "FAIL",
+    "cold_read": null,
+    "desk": "—",
+    "usd": 0.18,
+    "consumption": {
+      "measured": {
+        "deepseek tokens": 39,
+        "seedream tokens": 40000,
+        "seedance tokens": 88270
+      },
+      "estimated": {
+        "seedream USD": 0.092,
+        "seedance USD": 0.0883
+      },
+      "unavailable": [
+        "codex session % (1 reading(s))"
+      ]
+    },
+    "requests": "deepseek 1 = 0 + the start-up check · seedance 1 metered · seedream 5 = 5"
+  },
+  "post_total": {
+    "runs": 7,
+    "test_runs": 4,
+    "finished": false,
+    "phases": {
+      "first-build": 5,
+      "cover-selection": 2
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "opus": {
+        "calls": 4,
+        "requests": 1,
+        "turns": 14,
+        "tokens": 132827,
+        "session_pct": 5.0
+      },
+      "claude": {
+        "calls": 4,
+        "requests": 1,
+        "turns": 14,
+        "tokens": 132827,
+        "session_pct": 5.0
+      },
+      "sol": {
+        "calls": 7,
+        "turns": 7,
+        "tokens": 2453661
+      },
+      "codex": {
+        "calls": 7,
+        "turns": 7,
+        "tokens": 2453661,
+        "session_pct": 5.0,
+        "not_read": 5
+      },
+      "deepseek": {
+        "requests": 79,
+        "tokens": 1064709,
+        "usd": 0.02
+      },
+      "seedream": {
+        "calls": 9,
+        "tokens": 72000,
+        "usd": 0.188
+      },
+      "seedance": {
+        "calls": 1,
+        "tokens": 88270,
+        "usd": 0.0883
+      }
+    },
+    "over_target": [
+      "DeepSeek requests",
+      "DeepSeek tokens",
+      "Sol calls",
+      "Opus calls",
+      "Codex session %",
+      "tool calls by DeepSeek agents"
+    ]
+  }
+}

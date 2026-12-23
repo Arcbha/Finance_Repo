@@ -149,7 +149,7 @@ def enabled(slug, spec=None):
     if edition_flow.on(slug):
         return True
     import post_budget
-    if post_budget.controller_trial(slug):    # the controller's plan stage is this call: its own list is enough (E-141)
+    if post_budget.controller_trial(slug):    # the controller's plan stage is this call: its own list is enough (E-142)
         return True
     if slug in c["trial_slugs"]:          # B4: one named live post with the switch otherwise off (GPT review 2026-12-19)
         return True

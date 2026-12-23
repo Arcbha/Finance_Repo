@@ -47,6 +47,7 @@ def report(slug: str, kind: str, providers: dict | None = None, market: dict | N
     import flash_contain
     import post_budget
     import provider_ready
+    import route_report
     r = json.loads((ROOT / "studio/model-routing.json").read_text())
     prim = r.get("primary") or {}
     econ = prim.get("economics") or {}
@@ -66,8 +67,9 @@ def report(slug: str, kind: str, providers: dict | None = None, market: dict | N
         "combined review (Sonnet, cold_read)": cold,
         "provider hold (no migration)": provider_ready.hold(slug),
         "DeepSeek containment": flash_contain.applies(slug),
-        **{f"{k} · {v}": post_budget.phase_on(k) for k, v in STRUCTURED.items()},
+        **{f"{k} · {v}": post_budget.phase_on(k, slug) for k, v in STRUCTURED.items()},
     }
+    out["route"] = route_report.report(slug)          # per stage: Python, one structured call, or the old planner loop
     out["routing"] = {"mode": prim.get("mode"), "workers": (prim.get("workers") or {}).get("provider"),
                       "planner_order": prim.get("planner_order"),
                       "permitted_fallbacks": [f"{s}: {a} → {b}" for (s, a, b) in call_limits.ALLOWED_FALLBACKS],
@@ -97,18 +99,20 @@ def report(slug: str, kind: str, providers: dict | None = None, market: dict | N
     if not out["switches"]["one creative call (Opus, creative_director)"]:
         legacy.append("poster-artist agent for the cover")
     for k, v in STRUCTURED.items():
-        if not post_budget.phase_on(k):
+        if not post_budget.phase_on(k, slug):
             legacy.append(f"Flash agent loop for {v} ({k} off)")
     if (econ.get("stage_safeguards") or {}).get("mode") != "enforce" and not flash_contain.applies(slug):
         legacy.append("Flash stage limits observed, not enforced")
     if r.get("coordinator_fallback") and not provider_ready.hold(slug):
         legacy.append("Sol → Claude coordinator handoff when Flash is unavailable")
+    legacy += out["route"]["problems"]
     out["legacy_paths"] = legacy
     missing = [k for k, ok in out["deployed"].items() if not ok] + \
-              [k for k, ok in out["switches"].items() if ok is False]
+              [k for k, ok in out["switches"].items() if ok is False] + out["route"]["problems"]
     out["classification"] = "optimised trial" if not missing else "partial optimisation trial"
     out["not_active"] = missing
-    warn = []
+    # a pre-market post on the old path is an alert, not a line in a file nobody opens (premarket-2026-12-24 was one switch list short)
+    warn = [f"route: {x}" for x in out["route"]["problems"]] if kind == "premarket" else []
     ds = (out["providers"] or {}).get("deepseek") or {}
     if ds.get("ok") is not True or ds.get("note"):
         warn.append(f"DeepSeek: {ds.get('note')}")
@@ -123,11 +127,13 @@ def report(slug: str, kind: str, providers: dict | None = None, market: dict | N
 
 
 def markdown(r: dict) -> str:
+    import route_report
     yes = lambda v: "on" if v else ("off" if v is False else "unknown")  # noqa: E731
     L = [f"# Readiness · {r['slug']} · {r['at']}", "",
          f"**{r['classification']}** · model calls for this report: {r['model_calls']}", "",
          f"Deployed: `{r['commit']['sha']}` {r['commit']['subject']} ({r['commit']['date']})", "", "## Deployed pieces"]
     L += [f"- {'✓' if v else '✗'} {k}" for k, v in r["deployed"].items()]
+    L += ["", *route_report.markdown(r["route"])]
     L += ["", "## Switches for this slug"] + [f"- {k}: {yes(v)}" for k, v in r["switches"].items()]
     ro = r["routing"]
     L += ["", "## Routing", f"- mode {ro['mode']} · workers {ro['workers']} · planner order {' → '.join(ro['planner_order'] or [])}",

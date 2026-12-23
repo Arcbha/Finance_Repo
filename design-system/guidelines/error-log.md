@@ -1447,7 +1447,7 @@ request ended "The assigned poster-artist stage did not complete."
 **Rule.** A step records the plain model name of `studio/model-routing.json`.
 **Check.** `test_fresh_post.py::test_the_cover_step_records_a_model_the_final_check_accepts`.
 
-## E-140 · 2026-12-23 · The chosen cover was never applied: 40 calls for one engine command
+## E-141 · 2026-12-23 · The chosen cover was never applied: 40 calls for one engine command
 **Symptom.** premarket-2026-12-23, 09:09 IST: "Flash cover-select reached 40 calls without completing or recording the selection; no
 selection command is available". The post stopped with both covers bought.
 **Cause.** On the planner path the pick was a brief for a DeepSeek worker. The command that does it, `cover_build.py finish`, was named only in
@@ -1456,7 +1456,7 @@ the handoff of the creative call, one run earlier.
 planner starts, and tells the planner it is done, or which command failed and why.
 **Check.** `test_live_pick.py::test_the_planner_path_applies_the_pick_in_code`.
 
-## E-141 · 2026-12-23 · A post's checks and its supervision cost more than its writing
+## E-142 · 2026-12-23 · A post's checks and its supervision cost more than its writing
 **Symptom.** premarket-2026-12-23 used 2.42 M Sol tokens and 71 DeepSeek requests before it stopped. The two plan calls were about 33,000 of
 those tokens. One worker spent 25 calls running checks that are Python.
 **Cause.** The post was not on the controller, so three planner sessions briefed and supervised workers for stages the engine runs alone.
@@ -1467,6 +1467,12 @@ One list puts a post on the controller: a post named there but not in the planne
 certify (rehearsal of premarket-2026-12-24, before its run).
 **Check.** `test_model_budget.py`; the rehearsal fails a stage that asks for more (`rehearse.over_budget`).
 
+## E-139 · 2026-12-23 · A post moved to the controller would have bought its cover call and covers again
+**Symptom.** Found offline before the run: premarket-2026-12-23 had its Opus answer and both covers saved, and the controller asked again.
+**Cause.** `produce.adopt` stopped at the slides stage, although that stage was already done, so it never looked at the saved cover call.
+**Rule.** Adoption passes over a finished stage it does not adopt itself. An unfinished or outdated one still ends it.
+**Check.** `test_produce.py::Adopt`.
+
 ## E-137 · 2026-12-23 · Every controller post stopped at the fresh reader, with nothing else wrong
 **Symptom.** None of the 12 saved fresh reads passed (scores 2–3). Test 18 and others stopped at review after the repair round
 although the figures, desk, freshness and the clip passed.
@@ -1476,3 +1482,10 @@ in RM Inbox. Figures (preflight), the audit, the desk's own fixes and voice, fre
 stale audit and a figure told twice still block. `engine/reader_accept.py`, read by produce.py (review), produce_end.py (certify)
 and jobs.py done; the marker is bound to the exports.
 **Check.** `engine/test_reader_accept.py`.
+
+## E-140 · 2026-12-23 · The next morning's post was one switch list short of the code path, and no report said so
+**Symptom.** premarket-2026-12-24 was named in `10_lean_roles` only: all 17 stages would have run in the old planner loops.
+**Cause.** Posts are switched on in seven lists by hand, and `readiness.py` read the phases without the post's name.
+**Rule.** `engine/route_report.py` names the real maker of every stage from the build's own switches. It runs at 18:00 IST the evening
+before and at 06:45, and a pre-market post left on the old path is an alert.
+**Check.** `engine/test_route_report.py` (also fails when a controller post misses one of the lists).

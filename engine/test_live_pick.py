@@ -231,7 +231,7 @@ def test_a_brand_new_post_names_its_cover(tmp_path, monkeypatch):
 
 
 def test_the_planner_path_applies_the_pick_in_code(tmp_path, monkeypatch):
-    """premarket-2026-12-23, 09:09: a DeepSeek worker used 40 calls on "Cover option a" and applied nothing (E-140)"""
+    """premarket-2026-12-23, 09:09: a DeepSeek worker used 40 calls on "Cover option a" and applied nothing (E-141)"""
     monkeypatch.setattr(produce_end, "ROOT", tmp_path)
     monkeypatch.setattr(produce_end, "folder", lambda slug: tmp_path / "studio/carousels" / slug)
     post, cover, queue = (tmp_path / p for p in (f"studio/carousels/{SLUG}", f"studio/posters/{SLUG}-cover", "studio/schedule/build"))
