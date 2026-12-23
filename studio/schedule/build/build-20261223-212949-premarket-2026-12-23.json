@@ -3,12 +3,106 @@
   "kind": "revise",
   "note": "Cover option a",
   "added": "2026-12-23T21:29:49+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "chat",
   "item": "2026-12-23-premarket",
   "controller_keep": "creative",
   "why": "REHEARSAL, not for publishing: the market has closed; run 7 on the code-only path, the clearer slide words are written, now the cover animation onward; the plan, colours and covers are kept (PRs 487 to 500).",
   "started": "2026-12-23T21:34:16+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "The studio run ended (skipped) before completing the build stage.",
+  "finished": "2026-12-23T21:43:31+05:30",
+  "scorecard": {
+    "slug": "premarket-2026-12-23",
+    "run": "build-20261223-212949-premarket-2026-12-23",
+    "steps": 0,
+    "first_pass": 0,
+    "first_steps": 0,
+    "retries": 0,
+    "fallbacks": 0,
+    "flags": [],
+    "providers": {},
+    "call_seconds": 0,
+    "audit": "FAIL",
+    "cold_read": 3,
+    "desk": "FIX",
+    "usd": 0,
+    "consumption": {
+      "measured": {},
+      "estimated": {},
+      "unavailable": [
+        "codex session % (1 reading(s))"
+      ]
+    },
+    "requests": ""
+  },
+  "post_total": {
+    "runs": 16,
+    "test_runs": 13,
+    "finished": false,
+    "phases": {
+      "first-build": 8,
+      "cover-selection": 8
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "opus": {
+        "calls": 5,
+        "requests": 2,
+        "turns": 15,
+        "tokens": 159300,
+        "session_pct": 7.0
+      },
+      "claude": {
+        "calls": 6,
+        "requests": 4,
+        "turns": 17,
+        "tokens": 207750,
+        "session_pct": 7.0
+      },
+      "sol": {
+        "calls": 9,
+        "turns": 9,
+        "tokens": 2488630
+      },
+      "codex": {
+        "calls": 9,
+        "turns": 9,
+        "tokens": 2488630,
+        "session_pct": 6.0,
+        "not_read": 13
+      },
+      "deepseek": {
+        "requests": 98,
+        "tokens": 1123077,
+        "usd": 0.02
+      },
+      "seedream": {
+        "calls": 16,
+        "tokens": 128000,
+        "usd": 0.328
+      },
+      "seedance": {
+        "calls": 3,
+        "tokens": 264810,
+        "usd": 0.2649
+      },
+      "sonnet": {
+        "calls": 1,
+        "requests": 2,
+        "turns": 2,
+        "tokens": 48450
+      }
+    },
+    "over_target": [
+      "DeepSeek requests",
+      "DeepSeek tokens",
+      "Sol calls",
+      "Opus calls",
+      "Claude session %",
+      "Codex session %",
+      "tool calls by DeepSeek agents"
+    ]
+  }
 }
