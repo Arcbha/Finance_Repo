@@ -41,11 +41,20 @@ class SavedStories(unittest.TestCase):
             "SBI Funds Management shares were trading 7% below the IPO price of Rs 574 on 17 December 2026",
             "Jio Platforms' three-month lock-in on 3.62 crore shares, 0.4% of its equity, ends on 25 January 2027",
             "Shiprocket's six-month lock-in on 48.79 crore shares, 67% of its equity, expires on 19 February 2027",
-            "Aditya Infotech has gained 552% over its IPO price, and 2.36 crore shares unlock on 4 February 2027")
-        self.assertEqual(right, ["OK"] * 7)
+            "Aditya Infotech has gained 552% over its IPO price, and 2.36 crore shares unlock on 4 February 2027",
+            "Nuvama says not all of the $103 billion of shares will come for sale, because promoters hold a sizable portion")
+        self.assertEqual(right, ["OK"] * 8)
         wrong = status("SBI Funds Management shares were trading 47% above their IPO price", "Shiprocket's lock-in covers 70% of its equity",
                        "Moneyview shares worth Rs 5,513 crore unlock")
         self.assertNotIn("OK", wrong)
+
+    def test_a_company_keeps_its_figures_past_a_person_and_a_place(self):
+        """test 21 (2026-12-24): "the company" became the manager named before it, and "Consulting revenue" a company"""
+        art = (ec.CASES / "articles/accenture-q1.md").read_text()
+        for fact in ("Accenture reported first-quarter revenue of $19.44 billion, beating analysts' average estimate of $19.33 billion.",
+                     "Accenture's consulting revenue rose 5% to $9.82 billion, topping the $9.63 billion analyst estimate."):
+            self.assertTrue(fm.backs(fact, art, fact_pack.NOT_FIGURES), fact)
+        self.assertFalse(fm.backs("Infosys reported first-quarter revenue of $19.44 billion.", art, fact_pack.NOT_FIGURES))
 
     def test_answers_of_a_stage_come_in_order_and_the_last_one_stays(self):
         got = ec.replies(ec.CASES / "premarket-2026-12-23-v8/answers", "plan")
@@ -111,6 +120,13 @@ class WritingRulesBeforePictures(unittest.TestCase):
         self.assertIn("ends on", str(self.found("Mk1A jets have waited two years for this.")))
         self.assertIn("unexplained", str(self.found("The margin doubled last year.")))
         self.assertEqual(self.found("Costs eat most of a sale in bike frames."), {})
+
+    def test_a_term_may_be_explained_by_the_next_sentence_of_the_slide(self):
+        import editorial
+        said = lambda *copy: editorial.jargon_issues([(2, "Lock-ins on $103 billion of shares end by 31 March")] + list(copy))  # noqa: E731
+        self.assertEqual(said((2, "A lock-in bars early investors from selling. Who is biggest?")), [])
+        self.assertEqual(len(said((2, "Who is biggest?"))), 1)
+        self.assertEqual(len(said((3, "A lock-in bars early investors from selling."))), 1)      # a slide later is too late
 
     def test_only_the_slides_asked_about(self):
         self.assertEqual(self.found("Mk1A jets have waited two years for this.", nums=()), {})

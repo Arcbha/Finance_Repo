@@ -205,6 +205,8 @@ class OpposingSigns(unittest.TestCase):
     def test_dates_and_second_figures_have_no_owner(self):
         self.assertEqual(ec.figure_problems(3, {"heading": "Nifty rose 0.27% to 25,966"},
                                             "`a` Nifty +0.27% vs previous close at 25,966", "a"), [])
+        self.assertEqual(ec.figure_problems(3, {"dek": "It sold shares at ₹1,785"},          # a rate and a price never swap owners (E-173)
+                                            "NSE shares were trading 47% above their IPO price of ₹1,785", "a"), [])
         self.assertEqual(ec.figure_problems(3, {"heading": "Listed at ₹495.90"},
                                             "`a` listed 15 Jun 2026; first close ₹495.90", "a"), [])
 

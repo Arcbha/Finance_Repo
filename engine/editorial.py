@@ -255,12 +255,14 @@ EXPLAINS = re.compile(r":|\bis\b|\bare\b|\bmeans\b|\(|\s—\s|\bso\b|, which\b",
 
 
 def jargon_issues(copy_by):
-    """copy_by: [(slide no., line)] in reading order. A trade word is explained in the sentence that first uses it (gate "Jargon
-    explained"); the cover may use one bare"""
+    """copy_by: [(slide no., line)] in reading order. A trade word is explained in the sentence that first uses it, or by a later
+    sentence of the same slide that opens on it ("Lock-ins on $103 billion of shares end" · "A lock-in bars early investors from
+    selling"; E-173) (gate "Jargon explained"); the cover may use one bare"""
     import json
     from pathlib import Path
     terms = json.loads((Path(__file__).resolve().parents[1] / "studio/glossary.json").read_text())["terms"]
-    seen, out = set(), []
+    seen, out, copy_by = set(), [], list(copy_by)
+    sents = [(n, s.lower()) for n, line in copy_by for s in re.split(r"(?<=[.!?])\s+", str(line))]
     for n, line in copy_by:
         for sent in re.split(r"(?<=[.!?])\s+", str(line)):
             low = sent.lower()
@@ -269,6 +271,8 @@ def jargon_issues(copy_by):
                     continue
                 seen.add(term)
                 if n == 1 or any(ph in low for ph in about.get("plain", [])) or EXPLAINS.search(sent):
+                    continue
+                if any(m == n and s != low and re.match(rf"\W*an? {re.escape(term)}\b \w+", s) for m, s in sents):
                     continue
                 out.append(f"slide {n}: '{term}' unexplained ('{sent[:40]}')")
     return out

@@ -42,7 +42,8 @@ def clauses(text):
 # facts to it ("Patanjali Foods shares fell …. The stock declined as much as 5.34%", edition cases, 2026-12-23)
 SAME = re.compile(r"^\W*(?:it|its|they|their|the\s+(?:\S+\s+){0,3}?(?:stock|scrip|counter|shares?|company|firm|group|bank|lender|business|"
                   r"platform|buyback|offer|issue|deal|acquisition|order|board))\b", re.I)
-VENUE = re.compile(r"\b(?:on|at) (?:the )?(?:NSE|BSE)\b(?!['’]s)")   # where a share traded, not whose figure it is
+# words with a capital that own no figure: where a share traded, a currency, where a company sits ("the Dublin-based company", E-173)
+VENUE = re.compile(r"\b(?:on|at) (?:the )?(?:NSE|BSE)\b(?!['’]s)|\bUS dollars?\b|\b[A-Z][a-z]+-(?:based|headquartered)\b")
 
 
 VENUES = {"bse", "nse", "exchange"}
@@ -218,6 +219,15 @@ def lower_openers(fact_text, source_text):
     return OPENS.sub(lambda m: m[1].lower() if re.search(rf"(?<![\w-]){re.escape(m[1].lower())}(?![\w-])", source_text) else m[1], fact_text)
 
 
+TELLS = r"(?:analysis|report|note|study|estimates?|research|survey|data)"
+
+
+def tellers(source_text):
+    """who only reports the figures ("according to an analysis by Nuvama Alternative …"): "Nuvama says" names no owner"""
+    return {m[1] for m in re.finditer(rf"\b{TELLS} (?:by|from|of) (?:the )?([A-Z][\w&-]+)", source_text)} | \
+           {m[1] for m in re.finditer(rf"\b([A-Z][\w&-]+)['’]s {TELLS}\b", source_text)}
+
+
 def backs(fact_text, source_text, skip=None):
     """a source backs a fact when it prints every figure of the fact saying the same thing (sign, unit, currency, direction),
     and names whoever the fact's figure belongs to"""
@@ -225,6 +235,8 @@ def backs(fact_text, source_text, skip=None):
     for full, short in short_forms(source_text).items():
         for name in (full, re.sub(r"\s+(?:Limited|Ltd\.?)$", "", full)):       # a post writes "Hindustan Aeronautics", without "Limited"
             fact_text, source_text = fact_text.replace(name, short), source_text.replace(name, short)
+    for who in tellers(source_text):
+        fact_text = re.sub(rf"\b{re.escape(who)}(?: [A-Z&][\w&-]*)* (?:says|said|estimates|estimated|expects|notes|noted) (?:that )?", "", fact_text)
     source_text = lower_openers(source_text, source_text)
     figs = read(lower_openers(fact_text, source_text), skip)
     if not figs:
