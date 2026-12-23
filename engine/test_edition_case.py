@@ -129,6 +129,9 @@ class WritingRulesBeforePictures(unittest.TestCase):
         said = lambda *copy: editorial.jargon_issues([(2, "Lock-ins on $103 billion of shares end by 31 March")] + list(copy))  # noqa: E731
         self.assertEqual(said((2, "A lock-in bars early investors from selling. Who is biggest?")), [])
         self.assertEqual(len(said((2, "Who is biggest?"))), 1)
+        own = lambda x: editorial.jargon_issues([(2, x)])  # noqa: E731
+        self.assertEqual(own("Lock-ins temporarily prevent shareholders selling after an IPO."), [])       # E-190
+        self.assertEqual(len(own("Lock-ins end on Friday.")), 1)
         self.assertEqual(len(said((3, "A lock-in bars early investors from selling."))), 1)      # a slide later is too late
 
     def test_only_the_slides_asked_about(self):

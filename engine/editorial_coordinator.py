@@ -554,7 +554,9 @@ def figure_problems(k, slide, fact, key):
 # "tell the same story" is hard again (test 18, 2026-12-22: the soft pass let slides 4 and 6 both tell the Vedanta buyback, and
 # the Sonnet review then failed the post after every picture was bought)
 HELPERS = set("could would should will from with into over after before while that this than then have been were they their".split())
-SOFT = re.compile(r"the dek repeats its headline|^house style: |^clarity: ")
+# an unexplained trade word on a slide the words call still writes: that call is told and explains it in the body. Paid midday test of
+# 2026-12-24 stopped at the plan on one such line (E-190)
+SOFT = re.compile(r"the dek repeats its headline|^house style: |^clarity: |^slide [2-7]: '[^']+' unexplained")
 
 
 def validate(plan, n, notes, slug="", skeleton=None):
