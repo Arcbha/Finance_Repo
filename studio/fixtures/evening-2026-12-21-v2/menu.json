@@ -1,0 +1,245 @@
+{
+ "date": "2026-12-21",
+ "edition": "evening",
+ "status": "ready",
+ "made": "2026-12-21T18:45:30+05:30",
+ "decide_by": "2026-12-21T19:30:00+05:30",
+ "requested": false,
+ "scheduled_item": "2026-12-21-evening-menu",
+ "excluded": [
+  {
+   "subject": "IPO lock-in expiry wall ($103 bn, 142 companies)",
+   "why": "21 Dec midday deep dive; the evening avoids primary-market supply and takes sector or macro reads instead"
+  },
+  {
+   "subject": "Brent above $90, India CPI 6.17%, Wall Street's third gain, Sebi board 22 Dec, US chip export curbs, retail IPO flows",
+   "why": "21 Dec pre-market roundup slides"
+  },
+  {
+   "subject": "India bonds tread water on oil rally",
+   "why": "21 Dec post-market roundup story"
+  },
+  {
+   "subject": "Patanjali Foods buyback put on hold",
+   "why": "21 Dec post-market story; also a 19 Dec and 20 Dec menu candidate not chosen"
+  },
+  {
+   "subject": "Vedanta Oil and Gas falls 6%",
+   "why": "21 Dec post-market story"
+  },
+  {
+   "subject": "HAL (Jefferies target) and Adani Enterprises block trade",
+   "why": "21 Dec failed midday menu candidates, a one-day target revision and a day's block-deal story"
+  },
+  {
+   "subject": "Solar and rooftop power (Bernstein, Waaree, Premier Energies)",
+   "why": "20 Dec midday deep dive"
+  },
+  {
+   "subject": "Essar Ports Dadri multimodal hub",
+   "why": "19 Dec evening deep dive"
+  },
+  {
+   "subject": "Vedanta Aluminium index entry",
+   "why": "19 Dec midday deep dive"
+  },
+  {
+   "subject": "RBI December MPC minutes",
+   "why": "18 Dec evening deep dive"
+  },
+  {
+   "subject": "Kotak Mahindra Bank and IndusInd Bank stake approval",
+   "why": "18 Dec midday deep dive"
+  },
+  {
+   "subject": "India's three trade pacts (Canada, US, EU)",
+   "why": "17 Dec evening deep dive; c4 below takes only the gem exporters' trade data, not the pacts"
+  },
+  {
+   "subject": "Gold-loan lenders",
+   "why": "17 Dec midday deep dive"
+  },
+  {
+   "subject": "Cost of trading India",
+   "why": "16 Dec evening deep dive"
+  },
+  {
+   "subject": "Rico Auto air-freight loss",
+   "why": "16 Dec midday deep dive"
+  },
+  {
+   "subject": "Bima Sugam beta",
+   "why": "15 Dec evening deep dive"
+  },
+  {
+   "subject": "GAIL after JPMorgan downgrade",
+   "why": "15 Dec midday deep dive"
+  },
+  {
+   "subject": "Pernod Ricard / Carlsberg India IPOs",
+   "why": "Pernod appears in the post-market draft moves list; uncertain confidential filing terms and another IPO-led story after midday. Removed by desk."
+  },
+  {
+   "subject": "Battery Smart’s IPO filing",
+   "why": "Post-market moves list has a one-line mention. Candidate c1 takes the new sector business-model/debt angle permitted for such mentions."
+  }
+ ],
+ "top": "c2",
+ "candidates": [
+  {
+   "id": "c2",
+   "rank": 1,
+   "lens": "stock",
+   "subject": "Belrise Industries (NSE: BELRISE)",
+   "title": "Belrise bets €90.82 million on aircraft parts",
+   "why_today": "Belrise’s agreement to acquire the Spanish aircraft-parts supplier was reported in today’s market coverage after the company signed it on 18 December.",
+   "angle": "Explain what aircraft skin manufacturing adds to Belrise’s auto-parts business, how European customer access could combine with Indian manufacturing, and the cash cost and regulatory approvals still ahead.",
+   "not_a_repeat": "Not covered in today's pre-market or post-market posts; no deep dive on Belrise or aerospace in the last 7 days.",
+   "figures": [
+    "€90.82 million cash for 100% of Audeline Investments, subject to contractual price adjustments",
+    "Target consolidated turnover €25.74 million in calendar 2024 versus €31.27 million in calendar 2025",
+    "Deal signed 18 December 2026; completion expected in about six months, subject to approvals"
+   ],
+   "sources": [
+    {
+     "outlet": "Economic Times",
+     "url": "https://economictimes.indiatimes.com/markets/stocks/news/belrise-industries-shares-surge-8-on-rs-898-crore-deal-to-acquire-spanish-aerostructures-manufacturer/articleshow/136911982.cms"
+    },
+    {
+     "outlet": "NSE — acquisition intimation",
+     "url": "https://nsearchives.nseindia.com/corporate/BELRISE_18122026161439_Belrise_Intimation_of_Acquistion18122026.pdf"
+    },
+    {
+     "outlet": "CNBC-TV18",
+     "url": "https://www.tradingview.com/news/cnbctv%3Ae9588d5ed094b%3A0/"
+    },
+    {
+     "outlet": "NSE — Belrise press release",
+     "url": "https://nsearchives.nseindia.com/corporate/BELRISE_18122026163443_Belrise_Press_release18122026new.pdf"
+    },
+    {
+     "outlet": "Mint",
+     "url": "https://www.livemint.com/market/stock-market-news/smallcap-stock-belrise-industries-jumps-8-after-acquisition-of-spanish-defence-firm-what-should-investors-do-11797825521640.html"
+    }
+   ],
+   "verify": "ET and NSE acquisition filing corroborate cash consideration, stake and conditions; CNBC-TV18 corroborates the two comparable turnover figures in the NSE filing. No stock prices or management projections carried as facts."
+  },
+  {
+   "id": "c1",
+   "rank": 2,
+   "lens": "sector",
+   "subject": "EV battery swapping, through Battery Smart's draft IPO papers (DRHP)",
+   "title": "Battery Smart’s IPO plans expose its debt burden",
+   "why_today": "Mint’s coverage today follows the draft prospectus dated 18 December for the battery-swapping operator’s proposed public offering.",
+   "angle": "Explore why drivers rent energy services while the operator finances the physical batteries, and how repaying subsidiary debt could change finance costs. The draft offer leaves investors with exposure to demand and battery utilisation.",
+   "not_a_repeat": "Post-market’s draft moves list mentions the proposed IPO in one line. This sector explainer examines battery leasing, debt costs and operating economics, which that line does not explain; distinct from midday’s IPO lock-in supply story.",
+   "figures": [
+    "Proposed issue up to ₹1,650 crore, comprising ₹1,500 crore new shares and ₹150 crore shareholder sales",
+    "Proposed ₹772 crore of proceeds for subsidiary debt repayment or redemption, and ₹500 crore for battery purchases",
+    "FY26 restated loss about ₹280 crore; FY26 revenue from operations about ₹315 crore"
+   ],
+   "sources": [
+    {
+     "outlet": "Economic Times",
+     "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/ipo-ahead-tiger-global-backed-battery-smart-files-drhp-with-sebi-for-rs-1650-crore-offering/articleshow/136869979.cms"
+    },
+    {
+     "outlet": "Battery Smart — draft abridged prospectus",
+     "url": "https://batterysmart-prod.s3.upgrid.in/investor-relations/BATTERY+SMART+LIMITED+-+DRAFT+ABRIDGED+PROSPECTUS.pdf"
+    },
+    {
+     "outlet": "Inc42",
+     "url": "https://inc42.com/buzz/tiger-global-backed-battery-smart-files-drhp-for-%E2%82%B91650-cr-ipo/?itm_content=article&itm_term=2"
+    },
+    {
+     "outlet": "Fortune India",
+     "url": "https://www.fortuneindia.com/amp/story/markets/ipo/battery-smart-ipo-supplier-dependence-battery-resale-risks-cloud-growth-story/176929"
+    },
+    {
+     "outlet": "Entrackr",
+     "url": "https://entrackr.com/news/battery-smart-files-drhp-to-raise-rs-1650-through-ipo-12927546"
+    }
+   ],
+   "verify": "Opened issuer’s abridged prospectus directly: issue terms, objects of offer (₹7,720m and ₹5,000m), financial summary (FY26 restated loss ₹2,800.75m and revenue ₹3,147.22m). ET and Inc42 support issue/proceeds; Fortune and Entrackr corroborate rounded financial values. Use roughly ₹280 crore and ₹315 crore in public copy."
+  },
+  {
+   "id": "c3",
+   "rank": 3,
+   "lens": "macro",
+   "subject": "India's banking cash shortage and the RBI's response",
+   "title": "RBI offers banks cash as funding tightens",
+   "why_today": "RBI scheduled a 28-day cash-lending auction for this morning as the system faced a ₹3.04 lakh crore liquidity deficit on Friday.",
+   "angle": "Explain bank refinancing through short-term secured borrowing, how a cash shortage can pressure deposit and lending rates, and how temporary RBI loans mature and reverse.",
+   "not_a_repeat": "EXCEPTION, the one repeat on this menu: the post-market roundup carries the RBI liquidity story as a single slide; it is big enough to explain in full (mechanism, history, who pays, dates to watch), and the deep dive must go well beyond that slide.",
+   "figures": [
+    "₹3.04 lakh crore net liquidity injected outstanding including 18 December operations, reflecting the system cash deficit on Friday",
+    "₹1 lakh crore notified amount for the 28-day RBI variable-rate repo auction scheduled for 21 December"
+   ],
+   "sources": [
+    {
+     "outlet": "RBI — money market operations as on 18 December",
+     "url": "https://rbi.org.in/SCRIPTS/BS_PressReleaseDisplay.aspx?prid=64226"
+    },
+    {
+     "outlet": "Economic Times (Reuters)",
+     "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-tread-water-oil-rally-keeps-traders-wary/articleshow/136913797.cms"
+    },
+    {
+     "outlet": "RBI — auction notice",
+     "url": "https://rbi.org.in/scripts/FS_PressRelease.aspx?fn=2752&prid=64224"
+    },
+    {
+     "outlet": "Mint",
+     "url": "https://www.livemint.com/money/rbi-vrr-auction-rbi-to-inject-1-lakh-crore-into-banking-system-on-december-21-to-ease-cash-shortage-11797778196676.html"
+    },
+    {
+     "outlet": "RBI — auction result",
+     "url": "https://rbi.org.in/scripts/FS_PressRelease.aspx?fn=2752&prid=64227"
+    }
+   ],
+   "verify": "RBI operations line F ₹304,383.71 crore corroborates ET’s ₹3.04 trillion Friday deficit; auction notice and Mint agree on notified amount and tenor. RBI result shows less than full notified amount was allotted; obtain a second source before printing actual allotment. Do not imply cash scarcity caused the PSU bank fall."
+  },
+  {
+   "id": "c4",
+   "rank": 4,
+   "lens": "sector",
+   "subject": "India's gem and jewellery exports to the US",
+   "title": "India’s gem exporters seek to regain US orders",
+   "why_today": "Mint’s Jaipur report today describes the industry hoping for better access after the interim India-US trade announcement.",
+   "angle": "Show how the US export market contracted in FY26 and how product-specific tariff relief could change landed costs for Indian exporters, with the implementation terms still unsettled.",
+   "not_a_repeat": "The 17 Dec evening dive covered the three trade pacts as a whole; this is one industry's export data and its pricing power, with no repeat in the pre/post posts.",
+   "figures": [
+    "India’s gems and jewellery exports to the US fell 44.9% to US$5.09 billion in FY26 from US$9.24 billion in FY25",
+    "India’s total gems and jewellery exports fell 3.32% in dollar terms to US$27.72 billion in FY26",
+    "US import market for gems and jewellery products approximately US$44 billion, per Commerce Ministry"
+   ],
+   "sources": [
+    {
+     "outlet": "Mint — trade and jewellery coverage",
+     "url": "https://www.livemint.com/economy/india-us-trade-deal-textiles-apparel-gems-jewellery-gains-china-vietnam-bangladesh-lower-tariffs-11797320546002.html?openSearch=true"
+    },
+    {
+     "outlet": "GJEPC — FY26 primary release",
+     "url": "https://gjepc.org/news_detail.php?news=india-s-gem-jewellery-exports-in-fy-2025-26-at-usd-27-72-billion-signals-structural-reset-towards-broad-based-growth-reducing-dependence-on-a-single-market"
+    },
+    {
+     "outlet": "Economic Times",
+     "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/india-gem-and-jewellery-exports-rise-to-2-44-lakh-crore-in-fy26-amid-global-headwinds/articleshow/130281220.cms"
+    },
+    {
+     "outlet": "Commerce Ministry — interim trade agreement",
+     "url": "https://www.commerce.gov.in/files/2026-12/India%E2%80%93United%20States%20Interim%20Bilateral%20Trade%20Agreement.pdf"
+    },
+    {
+     "outlet": "Mint — today’s Jaipur report",
+     "url": "https://www.livemint.com/industry/manufacturing/jaipurs-centuries-old-jewellery-legacy-shines-globally-as-hopes-of-us-tariff-relief-lift-india-s-gemstone-export-sector-11797825440777.html"
+    }
+   ],
+   "verify": "FY26 US exports and total exports checked against GJEPC country table and Mint/ET respectively. US market size confirmed by Commerce Ministry and Mint. Product-specific terms and timing remain uncertain; verify current-period rebound separately before asserting it."
+  }
+ ],
+ "notes": "Desk reviewed: four candidates, one stock, two sectors, one macro. Belrise promoted because it is fresh, distinct, and supported by original NSE filings. The single full-repeat exception is the macro cash-shortage subject. Battery Smart is a one-line roundup mention with a new business-model angle. All figures and underlying primary/secondary outlets checked; uncorroborated figures removed. No editor focus.",
+ "chosen": "c2",
+ "chosen_at": "2026-12-21T19:32:54+05:30",
+ "by": "scheduler"
+}

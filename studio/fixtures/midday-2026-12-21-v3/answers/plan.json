@@ -1,0 +1,212 @@
+{
+ "slides": [
+  {
+   "n": 1,
+   "component": "HOOK",
+   "cite": "F01",
+   "who": "Battery Smart",
+   "heading": "Battery Smart wants ₹1,650 crore for swapped batteries",
+   "dek": "Drivers rent the battery. Someone has to own it.",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "an electric rickshaw at a battery-swapping station",
+    "kind": "place",
+    "why": "the literal thing this slide is about"
+   }
+  },
+  {
+   "n": 2,
+   "component": "LOCK-IN",
+   "cite": "F01",
+   "who": "Battery Smart",
+   "heading": "Battery Smart seeks ₹1,650 crore, mostly new shares",
+   "dek": "₹1,500 crore of it goes to the business, not to earlier owners. For what?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a stack of rickshaw batteries",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "number",
+   "pays": "the size of the ask",
+   "openLine": "For what?"
+  },
+  {
+   "n": 3,
+   "component": "BODY 1",
+   "cite": "F02",
+   "who": "Battery Smart",
+   "heading": "Drivers swap at 1,310 stations",
+   "dek": "At Battery Smart a driver trades an empty battery for a full one. Who uses it?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a battery-swapping cabinet with open slots",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "photo",
+   "pays": "how it works",
+   "openLine": "Who uses it?"
+  },
+  {
+   "n": 4,
+   "component": "REHOOK 1",
+   "cite": "F03",
+   "who": "Battery Smart",
+   "heading": "Over 1 lakh drivers came every month",
+   "dek": "Battery Smart had 43,000 in Fiscal 2024. Does it make money from them?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a row of electric rickshaws",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "chart",
+   "pays": "the demand",
+   "openLine": "Does it make money from them?"
+  },
+  {
+   "n": 5,
+   "component": "BODY 2",
+   "cite": "F04",
+   "who": "Battery Smart",
+   "heading": "Sales rose 33% to ₹315 crore",
+   "dek": "Battery Smart sold ₹237 crore of swaps the year before. What does growth cost?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a payment phone beside a battery",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "versus",
+   "pays": "the income",
+   "openLine": "What does growth cost?"
+  },
+  {
+   "n": 6,
+   "component": "BODY 3",
+   "cite": "F05",
+   "who": "Battery Smart",
+   "heading": "Battery Smart had to put out over 3 lakh batteries",
+   "dek": "Every new driver means buying more of them before any rent comes in.",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "shelves full of rickshaw batteries",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "quote",
+   "pays": "the catch"
+  },
+  {
+   "n": 7,
+   "component": "CLOSING",
+   "cite": "F06",
+   "who": "Battery Smart",
+   "heading": "EVs may reach 30-35% of sales by FY31",
+   "dek": "Battery Smart is betting on that road, up from 15-20% in FY26.",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a city road full of electric rickshaws",
+    "kind": "place",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "sentence",
+   "pays": "the date to watch"
+  },
+  {
+   "n": 8,
+   "component": "CTA",
+   "dek": "Follow The Rupee Magazine to read the Battery Smart papers when the price is set."
+  }
+ ],
+ "structure": {
+  "HOOK": "Battery Smart wants ₹1,650 crore for swapped batteries",
+  "LOCK-IN": {
+   "type": "contrast",
+   "text": "Battery Smart seeks ₹1,650 crore, mostly new shares"
+  },
+  "BODY 1": {
+   "slides": [
+    3
+   ],
+   "insight": "The driver never owns the costliest part"
+  },
+  "REHOOK 1": "Over 1 lakh drivers came every month",
+  "BODY 2": {
+   "slides": [
+    5,
+    6
+   ],
+   "insight": "Growth is bought in batteries before it is earned"
+  },
+  "CLOSING": "EVs may reach 30-35% of sales by FY31",
+  "CTA": "Who pays when a battery wears out"
+ },
+ "picks": [
+  {
+   "key": "F01",
+   "why": "explains the business"
+  },
+  {
+   "key": "F02",
+   "why": "explains the business"
+  },
+  {
+   "key": "F03",
+   "why": "explains the business"
+  },
+  {
+   "key": "F04",
+   "why": "explains the business"
+  },
+  {
+   "key": "F05",
+   "why": "explains the business"
+  },
+  {
+   "key": "F06",
+   "why": "explains the business"
+  }
+ ],
+ "caption": "Battery Smart rents out the costliest part of an electric rickshaw.",
+ "follow": {
+  "slide3": "Follow The Rupee Magazine for who really owns the battery",
+  "last": "Who pays when a battery wears out"
+ },
+ "deep": {
+  "lens": "sector",
+  "shape": "zoom",
+  "shapeWhy": "a business model to open up",
+  "companies": [
+   "Battery Smart"
+  ],
+  "effect": {
+   "slide": 5,
+   "text": "Sales rose 33% to ₹315 crore"
+  },
+  "insight": {
+   "line": "The driver never owns the costliest part",
+   "slide": 3
+  },
+  "dinnerNumber": {
+   "text": "1,310 stations",
+   "slide": 3
+  },
+  "rupeeMaths": {
+   "text": "Sales rose 33% to ₹315 crore",
+   "slide": 5
+  },
+  "screenshot": {
+   "slide": 5,
+   "why": "last year against this year"
+  }
+ }
+}

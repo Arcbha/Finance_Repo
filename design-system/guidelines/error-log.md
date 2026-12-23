@@ -1690,7 +1690,6 @@ a name; "Brent" counted as no name because no line used it mid-sentence. The rea
 wherever they stand. The house's two follow calls are never a repeat.
 **Check.** `engine/test_repair_round.py` (last two).
 
-<<<<<<< HEAD
 ## E-170 · 2026-12-23 · Word problems found only after the pictures were paid, and rules the writer was never told
 **Symptom.** 12 of 14 Sol plans needed a paid correction, slide words took three calls in most builds, 5 of 5 paid reviews failed on a
 closing slide that told slide 2's story again ($91 on both), and word gates of the audit first ran after the Opus call and the pictures.
@@ -1702,7 +1701,7 @@ story and its closing takes one no slide has told, or prints no earlier figure. 
 stand-in pictures before the first purchase (stage `dry`), and stops only for what no later repair owns. `engine/enrol.py` gives a new
 date the settings of the post named in `controller.carry_on`. The first two are on per post: phase "17_early_checks".
 **Check.** `engine/test_early_checks.py` · `python3 engine/rehearse.py --suite premarket` (every saved story, one report).
-=======
+
 ## E-166 · 2026-12-23 · The desk's own wording kept printing the figure the reader wanted gone
 **Symptom.** Run 9 of premarket-2026-12-23: slide 7 was refused three times; two answers copied the desk's quoted "Brent above $91 …" although the
 reader's "told twice" asked for $91 to go.
@@ -1711,4 +1710,21 @@ reader's "told twice" asked for $91 to go.
 Nifty sentence leaves a paragraph, not the whole paragraph. "Fell 8%" gets its "of its value" from code. An answer that is only too long goes to
 the short try whole.
 **Check.** `engine/test_repair_round.py` (last three).
->>>>>>> origin/main
+
+## E-168 · 2026-12-23 · Correct figures and plain words refused by checks that read names too narrowly
+**Symptom.** On three saved 21 December stories the fact check threw out 5 of 19 correct figures, and on three real pre-market posts it kept
+28 of 42 facts where 32 were backed. "Drivers rent the battery" failed as a shortened "Battery Smart".
+**Cause.** The check wanted the company's name in the same sentence as its figure, did not read "Rs" as ₹ or "risen/grew/fallen" as a
+direction, and split a clause at "as much as". The short-name check ignored capitals.
+**Rule.** In a source article only, a sentence about "the stock", "the company" or "its" belongs to the last company named, else the headline's.
+A slide's own words still name the owner. A short name counts as written or in capitals.
+**Check.** `engine/test_edition_case.py`.
+
+## E-169 · 2026-12-23 · The writing rules were first read at the render, after every picture was bought
+**Symptom.** Three rehearsed stories (midday, evening, post-market) passed the plan, words and copy stages and all stopped at the render on
+"Writing: named, one home, no gloss": a glued definition, a slide opening on "It", a line ending on "this". The next run stopped there on
+"Jargon explained".
+**Cause.** The slide words call and the plan never ran that gate (the plan knew only its headline part).
+**Rule.** `slide_build.check_all` runs the audit's own `editorial.writing_issues`, `jargon_issues` and `carousel.short_names` on the slides it wrote, so the words call fixes them; the
+plan is refused for a locked headline or dek that opens on "It/This" or is a definition.
+**Check.** `engine/test_edition_case.py::WritingRulesBeforePictures` · `python3 engine/edition_case.py run all`.

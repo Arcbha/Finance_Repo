@@ -146,14 +146,9 @@ def has_anchor(headline, names, companies=()):
         return True
     if any(c.split()[0].lower() in h.lower() for c in companies if c.strip()):
         return True
-<<<<<<< HEAD
     # "India-US" is two names; read whole it was none (plan of premarket-2026-12-23-v9, a paid correction, E-170)
     for w in [p for t in re.findall(r"[A-Za-z][\w&'’.-]*", h) for p in (t, *t.split("-")[bool("-" not in t):])]:
         w = w.strip(".’'")
-=======
-    for w in re.findall(r"[A-Za-z][\w&'’.-]*", h):
-        w = re.sub(r"['’]s$", "", w.strip(".’'"))          # "Brent's rise" names Brent
->>>>>>> origin/main
         if (len(w) >= 2 and w.isupper() and w not in ANCHOR_STOP) or (w in names and w.lower() not in STARTERS):
             return True
     return False
@@ -248,6 +243,35 @@ def cover_lines(s):
         return []
     p = json.loads(pj.read_text())
     return [p[k] for k in ("title", "headline", "dek", "sub") if isinstance(p.get(k), str) and p[k].strip()]
+
+
+def glossary_terms():
+    import json
+    from pathlib import Path
+    return list(json.loads((Path(__file__).resolve().parents[1] / "studio/glossary.json").read_text())["terms"]) + ["Fed", "Federal Reserve"]
+
+
+EXPLAINS = re.compile(r":|\bis\b|\bare\b|\bmeans\b|\(|\s—\s|\bso\b|, which\b", re.I)
+
+
+def jargon_issues(copy_by):
+    """copy_by: [(slide no., line)] in reading order. A trade word is explained in the sentence that first uses it (gate "Jargon
+    explained"); the cover may use one bare"""
+    import json
+    from pathlib import Path
+    terms = json.loads((Path(__file__).resolve().parents[1] / "studio/glossary.json").read_text())["terms"]
+    seen, out = set(), []
+    for n, line in copy_by:
+        for sent in re.split(r"(?<=[.!?])\s+", str(line)):
+            low = sent.lower()
+            for term, about in terms.items():
+                if term in seen or not re.search(rf"\b{re.escape(term)}s?\b", low):
+                    continue
+                seen.add(term)
+                if n == 1 or any(ph in low for ph in about.get("plain", [])) or EXPLAINS.search(sent):
+                    continue
+                out.append(f"slide {n}: '{term}' unexplained ('{sent[:40]}')")
+    return out
 
 
 def writing_issues(spec, slides=None, cover_texts=()):
