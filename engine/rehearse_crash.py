@@ -345,6 +345,7 @@ def written(post):
             if p["n"] not in (1, len(spec["slides"])):
                 p.pop(k, None)
     plan["picks"] = spec["picks"]
+    plan["structure"]["HOOK"] = plan["slides"][0]["heading"]
     plan["follow"] = {"slide3": spec["slides"][2]["follow"], "last": spec["slides"][-1].get("line") or spec["slides"][-1]["heading"]}
     words = {str(n): {k: s[k] for k in slide_build.FIELDS if s.get(k)} for n, s in enumerate(spec["slides"], 1) if s.get("builtBy") == "slide_build"}
     for w in words.values():                                             # the sentence code adds at every save is not the model's

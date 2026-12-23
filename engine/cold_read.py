@@ -32,7 +32,6 @@ import hashlib
 import json
 import os
 import re
-import socket
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -334,6 +333,21 @@ def ask_inline(slug, both):
     return paid_calls.ask(folder(slug), "review", "claude-sonnet", messages, send, pictures)
 
 
+def ask_reading(slug, text):
+    """ask_inline for the review that opens the files its brief names: it was paid for again when a run died before its stage was
+    noted as done (crash rehearsal of premarket-2026-12-23, E-143)"""
+    import paid_calls
+    import studio_role
+
+    def send():
+        got = studio_role.call_role_server("cold-reader", text)
+        if got.get("error"):
+            raise ReviewFailed(got)
+        return got
+    named = sorted(set(re.findall(r"studio/[\w./-]*\w", text)))
+    return paid_calls.ask(folder(slug), "review", "claude-sonnet", text, send, [ROOT / f for f in named])
+
+
 class ReviewFailed(RuntimeError):
     def __init__(self, reply):
         super().__init__(str(reply.get("error")))
@@ -562,20 +576,12 @@ def run(slug):
               "story), then `python3 engine/cold_read.py save " + slug + " <reply.json>`.\n\n" + text)
         return 2
     key, reused = None, False
-    if direct:
-        try:
-            reply, key, reused = ask_inline(slug, both)
-        except ReviewFailed as exc:
-            reply = exc.reply
-        except RuntimeError as exc:           # paid_calls.Unresolved: this review already left in this run
-            reply = {"error": str(exc)}
-    else:
-        with socket.socket(socket.AF_UNIX) as client:
-            client.settimeout(1900)
-            client.connect(path)
-            client.sendall(json.dumps({"role": "cold-reader", "brief": text}, ensure_ascii=False).encode() + b"\n")
-            with client.makefile("rb") as stream:
-                reply = json.loads(stream.readline())
+    try:
+        reply, key, reused = ask_inline(slug, both) if direct else ask_reading(slug, text)
+    except ReviewFailed as exc:
+        reply = exc.reply
+    except RuntimeError as exc:               # paid_calls.Unresolved: this review already left in this run
+        reply = {"error": str(exc)}
     if reply.get("error"):
         print(f"The fresh reader could not run: {reply['error']}")
         import step_result as sr
@@ -586,16 +592,13 @@ def run(slug):
         except (OSError, ValueError):
             pass
         return 3
-    if direct:
-        import paid_calls
-        try:
-            data = merge(reply.get("results") or [])
-        except ValueError:
-            paid_calls.settle(folder(slug), [key], False)     # unreadable: the same review may be asked again
-            raise
-        paid_calls.settle(folder(slug), [key], not both or bool(data.get("desk") and data.get("freshness")))
-    else:
-        data = parse(reply.get("result", ""))
+    import paid_calls
+    try:
+        data = merge(reply.get("results") or []) if direct else parse(reply.get("result", ""))
+    except ValueError:
+        paid_calls.settle(folder(slug), [key], False)         # unreadable: the same review may be asked again
+        raise
+    paid_calls.settle(folder(slug), [key], not both or bool(data.get("desk") and data.get("freshness")))
     rec = save(slug, data, reply.get("model", "claude"))
     bad = verdict(folder(slug), rec)
     print("\n".join(bad) if bad else f"Fresh read: PASS (score {rec.get('score')}) — {rec['what']}")
