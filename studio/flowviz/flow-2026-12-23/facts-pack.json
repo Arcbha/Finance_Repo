@@ -1,0 +1,61 @@
+{
+ "slug": "flow-2026-12-23",
+ "at": "2026-12-23T11:09:53",
+ "subject": "Tata Consumer Products",
+ "symbol": "TATACONSUM",
+ "basis": "consolidated",
+ "unit": "₹ crore",
+ "source": {
+  "name": "Screener.in · TATACONSUM · quarterly results (consolidated)",
+  "url": "https://www.screener.in/company/TATACONSUM/consolidated/#quarters"
+ },
+ "quarters": {
+  "Sep 2026": {
+   "revenue": 5661.0,
+   "expenses": 4878.0,
+   "expense_lines": {
+    "Material Cost": 3302.0,
+    "Employee Cost": 476.0,
+    "Other Expenses": 1100.0
+   },
+   "operating_profit": 783.0,
+   "other_income": 31.0,
+   "interest": 26.0,
+   "depreciation": 164.0,
+   "pbt": 625.0,
+   "net_profit": 470.0,
+   "per_100": {
+    "expenses": 86.2,
+    "Material Cost": 58.3,
+    "Employee Cost": 8.4,
+    "Other Expenses": 19.4,
+    "operating_profit": 13.8,
+    "net_profit": 8.3
+   }
+  },
+  "Sep 2025": {
+   "revenue": 4966.0,
+   "expenses": 4294.0,
+   "expense_lines": {
+    "Material Cost": 2876.0,
+    "Employee Cost": 407.0,
+    "Other Expenses": 1011.0
+   },
+   "operating_profit": 672.0,
+   "other_income": 38.0,
+   "interest": 33.0,
+   "depreciation": 153.0,
+   "pbt": 523.0,
+   "net_profit": 407.0,
+   "per_100": {
+    "expenses": 86.5,
+    "Material Cost": 57.9,
+    "Employee Cost": 8.2,
+    "Other Expenses": 20.4,
+    "operating_profit": 13.5,
+    "net_profit": 8.2
+   }
+  }
+ },
+ "latest": "Sep 2026"
+}

@@ -1,0 +1,306 @@
+{
+ "theme": "times",
+ "grammar": "breakdown",
+ "orientation": "h",
+ "fps": 30,
+ "seconds": 11.5,
+ "scale": 6.58,
+ "palette": {
+  "bg": "#f8f1ea",
+  "ink": "#1d1b19",
+  "hub": "#41413e",
+  "marker": "#f6d35a",
+  "green": {
+   "bar": "#2a9871",
+   "band": "#b7d8cc",
+   "dash": "#5e9d8a"
+  },
+  "red": {
+   "bar": "#d3473a",
+   "band": "#efbfbb",
+   "dash": "#ba6c70",
+   "text": "#c8302b"
+  },
+  "blue": {
+   "bar": "#3c72d1",
+   "band": "#cad2ec",
+   "dash": "#7a8ec2"
+  },
+  "yellow": {
+   "bar": "#efc23d",
+   "band": "#f2dca5",
+   "dash": "#cfb45c"
+  }
+ },
+ "particles": {
+  "speed": 32,
+  "len": 11,
+  "thick": 2.5,
+  "density": 1.8
+ },
+ "paperOpacity": 0.85,
+ "id": "flow-2026-12-23",
+ "look": "A",
+ "topic": {"subject": "Tata Consumer Products", "side": "company"},
+ "labelUnit": 1,
+ "tolerance": 0.03,
+ "columns": [
+  {
+   "id": "L",
+   "pos": 74,
+   "thick": 9,
+   "align": "center",
+   "center": 653.5,
+   "gap": 23,
+   "labelSide": "right",
+   "labelGapX": 10
+  },
+  {
+   "id": "M",
+   "pos": 274,
+   "thick": 8,
+   "align": "center",
+   "center": 653.5
+  },
+  {
+   "id": "R",
+   "pos": 463,
+   "thick": 8,
+   "align": "center",
+   "center": 633.5,
+   "gap": 9,
+   "labelMin": 38,
+   "labelSide": "right",
+   "labelGapX": 10
+  }
+ ],
+ "title": {
+  "text": "Tata Consumer: ₹13.84\nleft of every ₹100",
+  "x": 44,
+  "y": 150
+ },
+ "subtitle": {
+  "text": "Where ₹100 of Tata Consumer revenue went · Sep 2026 quarter, consolidated",
+  "x": 44,
+  "y": 236
+ },
+ "nodes": [
+  {
+   "id": "rev",
+   "col": "L",
+   "value": 100.0,
+   "color": "green",
+   "labelUnit": 1,
+   "label": [
+    [
+     {
+      "t": "₹100",
+      "s": "valueL"
+     }
+    ],
+    [
+     {
+      "t": "Revenue, Sep 2026 quarter",
+      "s": "nameL"
+     }
+    ],
+    [
+     {
+      "t": "₹5,661.13 crore, consolidated",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "hub",
+   "col": "M",
+   "value": 100.0,
+   "hub": true,
+   "labelSide": "above",
+   "labelGap": 7,
+   "labelUnit": 1,
+   "label": [
+    [
+     {
+      "t": "₹100",
+      "s": "hub"
+     }
+    ],
+    [
+     {
+      "t": "of revenue, every ₹100",
+      "s": "hubNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "mat",
+   "col": "R",
+   "value": 58.33,
+   "color": "red",
+   "labelUnit": 1,
+   "label": [
+    [
+     {
+      "t": "58.33",
+      "s": "valueXL",
+      "c": "red",
+      "cp": "text"
+     }
+    ],
+    [
+     {
+      "t": "Ingredients & goods",
+      "s": "nameXL"
+     }
+    ],
+    [
+     {
+      "t": "₹3,301.98 cr of materials, stock and inventory",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "oth",
+   "col": "R",
+   "value": 19.43,
+   "color": "blue",
+   "labelUnit": 1,
+   "label": [
+    [
+     {
+      "t": "19.43",
+      "s": "value"
+     }
+    ],
+    [
+     {
+      "t": "Other running costs",
+      "s": "name"
+     }
+    ],
+    [
+     {
+      "t": "freight, power, advertising, rent",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "stf",
+   "col": "R",
+   "value": 8.4,
+   "color": "blue",
+   "labelUnit": 1,
+   "label": [
+    [
+     {
+      "t": "8.40",
+      "s": "value"
+     }
+    ],
+    [
+     {
+      "t": "Staff costs",
+      "s": "name"
+     }
+    ],
+    [
+     {
+      "t": "₹475.76 cr of employee expenses",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "op",
+   "col": "R",
+   "value": 13.84,
+   "color": "red",
+   "gapBefore": 17,
+   "labelUnit": 1,
+   "label": [
+    {
+     "t": "13.84",
+     "s": "valueXL",
+     "c": "red",
+     "cp": "text"
+    },
+    [
+     {
+      "t": "Operating profit",
+      "s": "nameXL"
+     }
+    ],
+    [
+     {
+      "t": "₹783.22 cr left before depreciation, interest and tax",
+      "s": "note"
+     }
+    ]
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "rev",
+   "to": "hub",
+   "value": 100.0
+  },
+  {
+   "from": "hub",
+   "to": "mat",
+   "value": 58.33
+  },
+  {
+   "from": "hub",
+   "to": "oth",
+   "value": 19.43
+  },
+  {
+   "from": "hub",
+   "to": "stf",
+   "value": 8.4
+  },
+  {
+   "from": "hub",
+   "to": "op",
+   "value": 13.84
+  }
+ ],
+ "footer": {
+  "takeaway": "Over ₹58 goes to ingredients and goods.\nOperating profit: ₹13.84 vs ₹13.53 a year ago.",
+  "source": "Source: Tata Consumer Q2 FY27 consolidated results, 30 Sep 2026 · screener.in TATACONSUM · ÷ ₹5,661.13 cr revenue",
+  "x": 44,
+  "y": 1000,
+  "sourceDy": 44
+ },
+ "brand": {
+  "x": 548,
+  "y": 1034,
+  "r": 16,
+  "letter": "R",
+  "lines": [
+   "The Rupee",
+   "Magazine"
+  ]
+ },
+ "sources": [
+  {
+   "name": "Tata Consumer Products · Unaudited Consolidated Financial Results for the quarter and six months ended September 30, 2026 (primary filing)",
+   "url": "https://www.tataconsumer.com/sites/g/files/gfwrlq316/files/2026-10/Sebi%20Results_Sep2026_q2.pdf",
+   "figures": "Revenue from operations 5,661.13; materials consumed 2,032.29 + purchases of stock-in-trade 1,274.59 − change in inventory 4.90 = 3,301.98 (58.33 per ₹100); employee benefit expense 475.76 (8.40); other expenses 1,100.17 (19.43); residual operating surplus 783.22 (13.84, before depreciation, interest and tax). Prior-year Sep 2025: revenue 4,965.90; materials 1,984.40 + 957.46 − 65.53 = 2,876.33 (57.92); staff 406.70 (8.19); other 1,011.09 (20.36); residual 671.78 (13.53). Group net profit 470.14 (8.3 per ₹100) vs 406.51 (8.2). Company-defined adjusted EBITDA of 794 excluded: a distinct definition."
+  },
+  {
+   "name": "screener.in · TATACONSUM consolidated quarterly results (Sep 2026 column)",
+   "url": "https://www.screener.in/company/TATACONSUM/consolidated/#quarters",
+   "figures": "Sales 5,661; expenses 4,878; operating profit 783; other income 31; interest 26; depreciation 164; PBT 625; net profit 470. Sep 2025: sales 4,966; expenses 4,294; operating profit 672; net profit 407. Ties to the filing at the ₹ crore rounding level."
+  }
+ ]
+}

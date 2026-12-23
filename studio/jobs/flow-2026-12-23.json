@@ -1,0 +1,52 @@
+{
+ "id": "flow-2026-12-23",
+ "started": "2026-12-23T05:40:12Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-23T05:40:12Z",
+   "note": "/flowviz 2026-12-23"
+  },
+  {
+   "stage": "confirm",
+   "at": "2026-12-23T05:41:26Z",
+   "note": "Flash cap reached; primary filing located via web verification; confirmed supplied figures."
+  },
+  {
+   "stage": "build",
+   "at": "2026-12-23T05:43:50Z"
+  },
+  {
+   "stage": "flow-refine",
+   "at": "2026-12-23T05:44:35Z",
+   "note": "Footer correction verified on disk; spec check passed."
+  },
+  {
+   "stage": "render",
+   "at": "2026-12-23T05:50:26Z",
+   "note": "Spec, color, layout (26 text blocks), loop (zero seam difference) PASS; preview generated."
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-23T05:51:53Z",
+   "note": "PASS: verified like-for-like figures, sources, brand, legibility and no investment recommendation."
+  },
+  {
+   "stage": "topic-metadata",
+   "at": "2026-12-23T05:52:18Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-23T05:52:18Z"
+  }
+ ],
+ "command": "/flowviz 2026-12-23",
+ "pipeline": "reel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-23T05:52:18Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "flash",
+ "progress": ""
+}
