@@ -54,3 +54,17 @@ Why: The figures match the pack, but slide 6 has the wrong day, slide 5's record
 Cold read: FAIL — 8 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 4 fixes
+
+## Final · combined review (2026-12-23T17:43:48+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 872d8a62ce796fbe
+
+- Fix slide 5: Replace the dek with: "Vedanta Aluminium shareholders saw the board approve a ₹3,400 crore buyback. The record date is Tuesday, 29 December." The current 'must hold the shares by' wording could suggest that buying on 29 December qualifies.
+- Fix slide 7: Change the headline to "Brent above $91 puts costs in focus", because no confirmed fact says fuel costs have risen.
+- Fix slide 7: Change the first bullet to "Brent climbed above $91 a barrel on Tuesday.", because 'stayed above' is not a confirmed fact.
+
+Why: The figures and dates hold, but slide 7 claims more than the pack confirms and slide 5's eligibility wording could mislead.
+Cold read: FAIL — 7 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 4 fixes

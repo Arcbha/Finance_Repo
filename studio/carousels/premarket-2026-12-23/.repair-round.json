@@ -1,34 +1,33 @@
 {
- "at": "2026-12-23T17:16:49+00:00",
- "req": "build-20261223-223649-premarket-2026-12-23",
- "attempt": "51390166761.1",
+ "at": "2026-12-23T17:45:07+00:00",
+ "req": "build-20261223-225722-premarket-2026-12-23",
+ "attempt": "51395251011.1",
  "asked": true,
  "stages": {
   "review": {
    "status": "done",
    "fixed": [
-    "slide 2: copy rewritten",
-    "slide 6: copy rewritten",
+    "slide 3: heading rewritten",
     "slide 4: copy rewritten",
     "slide 5: copy rewritten"
    ],
    "left": [
     {
      "owner": "copy",
-     "slide": 3,
-     "what": "reader: “AMD (the US chipmaker) fell as part of Tuesday's wider semiconductor selloff.” — It does not say why chip stocks were sold or what this means for Indian stocks, so I had to guess why it is in this story. [repair refused: adds: % of what? 'AMD (the US chipmaker) fell 8% on Tuesda' (name it with the word of: “17% of …”)]",
+     "slide": 2,
+     "what": "reader: “GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00.” — The jump from oil to Nifty futures is not set up, and the 'previous close' of 25,488.00 differs from the Nifty close of 25,465.20 on slide 1. I had to guess it is the futures' own close, and wha [repair refused: adds: 59 words on the slide (≤ 50)]",
      "drop": []
     },
     {
      "owner": "copy",
      "slide": 7,
-     "what": "reader: “Watch transport and paint company costs.” — Transport uses fuel, but the slides never explain why oil prices affect paint companies. [repair refused: adds: 40 words on the slide (≤ 38)]",
+     "what": "reader: “Watch transport and paint company costs.” — The slides do not explain why crude oil affects paint companies. [repair refused: adds: 50 words on the slide (≤ 38)]",
      "drop": []
     },
     {
      "owner": "copy",
      "slide": 7,
-     "what": "Brent above $91 is told twice (slides [2, 7]): remove it here and say something new from the slide's facts [repair refused: adds: 40 words on the slide (≤ 38)]",
+     "what": "Brent above $91 is told twice (slides [2, 7]): remove it here and say something new from the slide's facts [repair refused: adds: 50 words on the slide (≤ 38)]",
      "drop": [
       "91"
      ]
@@ -36,19 +35,25 @@
     {
      "owner": "copy",
      "slide": 7,
-     "what": "desk: Change the headline to 'Brent above $91 puts costs in focus'. Change the first bullet to 'Brent climbed above $91 a barrel on Tuesday.' Change the second to 'Watch fuel costs at transport companies and input costs at paint companies.' The pack confirms neither higher fuel costs nor that oil 's [repair refused: adds: 40 words on the slide (≤ 38)]",
+     "what": "desk: Change the headline to [your own words, without 91], because no confirmed fact says fuel costs have risen. [say it without 91: another slide already prints it] [repair refused: adds: 50 words on the slide (≤ 38)]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 7,
+     "what": "desk: Change the first bullet to [your own words, without 91], because 'stayed above' is not a confirmed fact. [say it without 91: another slide already prints it] [repair refused: adds: 50 words on the slide (≤ 38)]",
      "drop": []
     }
    ],
    "asked": true,
    "retry": false,
    "seen": {
-    "01.mp4": "40dc87b26a406048df3ccbf71213c5c1db10a3792dec4becd13012b9b3cdc7ff",
-    "02.png": "11c9a58eabc7530e0b55c5138181d7911a34cc601e1477a6d6ea77dc3ca153d0",
+    "01.mp4": "70603f69251f1a19bb92cf6ae2a27d550dd26c4fe30d34fc24c90958c0689773",
+    "02.png": "5a631abbe5536cea8253d20c6fab6fe988939b77d929d0e008e4ce2c15a48178",
     "03.png": "66eb3ec17b6b7e14bff115f7f62b94bd042d8546de04e94d998a87961be25bfd",
-    "04.png": "3f9707fba3f3c6801970588d3ebe06d13c6a9f20c2ff15baedc748788252afd5",
-    "05.png": "6cd7a49e0ffc499dff6999df340c0613e44775e769487245a68fd0e0a2dbc9e8",
-    "06.png": "f66e464b45f82196683e1f7b5a93a5fa96c5026815ab78099f00c9184fda27c6",
+    "04.png": "6aaf4f32734392e8f176c4ece4fe48247609207fd6430980a7122cd39cd34697",
+    "05.png": "bd720d1b6a7512771d62a5c6c20ecc3080844ae4da9ba2de9ad149210ae4fad0",
+    "06.png": "18fd1b5c0226fc627146e9cb3dd39853d0eb240807b947864e87ddb33f2ac134",
     "07.png": "b3007babd0610f6d587bc2181542a8d9528d2193e74e0179a34e484d68e1940c",
     "08.png": "e2d418d79d4a5f45c57693840d3aa36cff599c8a248e4375404a145095057786"
    },
