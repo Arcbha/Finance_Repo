@@ -1000,3 +1000,20 @@ def test_a_finding_on_codes_sentence_is_settled_by_code_or_left(monkeypatch):
 def test_a_paragraph_past_three_lines_is_refused_before_the_render():
     spec = {"slides": [{}, {"block": "para", "heading": "Nifty 50 fell", "copy": ["Brent rose on Tuesday. " * 9]}, {}]}
     assert "paragraph" in rr.writing(spec, 2)
+
+
+def test_a_refused_dek_the_desk_asked_for_is_asked_once_more_and_never_called_repaired(post, monkeypatch):
+    desk(post, "Replace the dek with 'For Capri shareholders, the shares went at ₹220 apiece on Monday.'")
+    half = {"2": {"set": {"dek": "For Capri shareholders, a sale took place.", "copy": ["Each old share is a smaller part now."]}}}
+    tries(post, monkeypatch, half, half, half)
+    r = rr.after_failure(SLUG, "review")
+    assert not r["retry"] and r["left"][0]["slide"] == 2 and len(post.asked) == 3
+    assert words(post)[1]["copy"] == ["Each old share is a smaller part now."] and post.composed == [[2]]
+    (post.d / ".repair-round.json").unlink()
+    good = {"2": {"set": {"dek": "Capri shareholders: The shares went at ₹220 apiece."}}}
+    desk(post, "Replace the dek with 'For Capri shareholders, the shares went at ₹220 apiece on Monday.'")
+    monkeypatch.setenv("REQ", "build-9")
+    more = {"2": {"set": {**half["2"]["set"], "copy": ["Every old share is a smaller part now."]}}}
+    tries(post, monkeypatch, more, more, good)
+    rr.after_failure(SLUG, "review")
+    assert words(post)[1]["dek"] == "For Capri shareholders, the shares went at ₹220 apiece."

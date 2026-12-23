@@ -542,7 +542,13 @@ def with_sign(s):
 
 def code_fixes(spec, found):
     """what code can settle in the words themselves → {slide: note}"""
-    out = {}
+    import slide_build
+    out, slug = {}, spec.get("slug")
+    ours = sorted({f["slide"] for f in found if f["owner"] == "copy" and f["slide"] not in (None, 1)})
+    if ours and event_words.on(slug):       # the first drafts had them already: an older slide kept "must hold the shares by 29 December"
+        for x in event_words.apply(spec["slides"], slug, slide_build.facts(slug), ours):
+            n, _, what = x.partition(": ")
+            out[int(n.split()[1])] = what
     for f in found:
         if f["owner"] != "copy" or f["slide"] == 1:
             continue
@@ -761,11 +767,11 @@ def copy_fixes(d, spec, per_slide, cover=None):
     """the round's model call, and one more for the slides whose answer was refused → ({slide: note}, {slide: why it was refused})"""
     import slide_build
     pack = slide_build.facts(Path(d).name)
-    done, again, all_again, left = {}, {}, {}, {}
+    done, again, all_again, left, parts = {}, {}, {}, {}, {}
     for name in ("repair-round", "repair-round-again", "repair-round-short"):
         todo = {n: f for n, f in per_slide.items() if n not in done}
         if name.endswith("short"):              # a third, small call only for a slide whose words were too many (E-162) or whose heading lost its name
-            again = {n: a for n, a in again.items() if TOO_LONG.search(a[1])}
+            again = {n: a for n, a in again.items() if TOO_LONG.search(a[1]) or n in parts}
             left = {n: a for n, a in all_again.items() if n not in again}
             todo = {n: f for n, f in todo.items() if n in again}
             if not todo:
@@ -788,7 +794,11 @@ def copy_fixes(d, spec, per_slide, cover=None):
             # too long goes to the short try whole: run 9 of premarket-2026-12-23 kept slide 5's new body, called it fixed, and the desk's
             # dek, three words over, was never set (E-166)
             if why and again_now and (name.endswith("short") or not TOO_LONG.search(why)) and n > 1 and isinstance(patch, dict) and len(patch) > 1:
-                note, why = by_field(spec, n, found, patch, pack, why)
+                note, why, rest = by_field(spec, n, found, patch, pack, why)
+                # a headline or dek a finding asked for is still the old one: run 12 of premarket-2026-12-23 kept slide 5's new body and
+                # called it repaired, with "must hold the shares by 29 December" still in the dek (E-175)
+                if note and set(rest) & repair.unlocked(spec["slides"][n - 1], [f["what"] for f in found]):
+                    parts[n], patch, why = note, {k: patch[k] for k in rest}, "; ".join(rest.values())
             if why:
                 again[n] = (patch, why)
             else:
@@ -803,21 +813,25 @@ def copy_fixes(d, spec, per_slide, cover=None):
         all_again = dict(again)
         if not again:
             break
+    done = {**parts, **{n: f"{parts[n]}; {w}" if n in parts else w for n, w in done.items()}}
     return done, {n: why for n, (_, why) in again.items()}
 
 
 def by_field(spec, n, found, patch, pack, why):
     """the second answer is refused as a whole: the fields that pass on their own are kept, body first. Run 2 of premarket-2026-12-23
     threw away a clear new paragraph because the dek beside it had lost a figure. A finding that names a figure to remove still needs
-    the whole answer (one_answer refuses while the figure stands). → (what changed, why nothing did)"""
-    notes, todo = [], sorted(patch, key=lambda k: k in ("heading", "dek"))
+    the whole answer (one_answer refuses while the figure stands). → (what changed, why nothing did, {field still refused: why})"""
+    notes, rest, todo = [], {}, sorted(patch, key=lambda k: k in ("heading", "dek"))
     for _ in range(2):                          # a shorter body makes room for the dek refused before it (slide 5, run 10, E-168)
         for k in list(todo):
             note, no = one_answer(spec, n, found, {k: patch[k]}, pack, None)
             if not no:
                 notes.append(note)
                 todo.remove(k)
-    return ("; ".join(notes), "") if notes else ("", why)
+                rest.pop(k, None)
+            elif no != "empty answer":          # the field as it stands already
+                rest[k] = no
+    return ("; ".join(notes), "", rest) if notes else ("", why, rest)
 
 
 def without_gift(lines):
@@ -893,6 +907,12 @@ def one_answer(spec, n, found, patch, pack, cover):
             patch = {**patch, "copy": [patch["copy"].strip()]}
         if kept and isinstance(patch.get("copy"), list):
             patch = {**patch, "copy": without_gift(patch["copy"]) + [kept]}
+        # "Vedanta Aluminium shareholders: Tuesday is …", the desk's own words, is refused as a label: the same line as a sentence (E-175)
+        who = str(s.get("who") or "")
+        if who and isinstance(patch.get("dek"), str) and patch["dek"].startswith(who + ": "):
+            rest = patch["dek"][len(who) + 2:]
+            small = re.match(r"(The|A|An|This|It|Its|Their|Your|Shares|New|Rising)\b", rest)
+            patch = {**patch, "dek": f"For {who}, {rest[0].lower() + rest[1:] if small else rest}"}
         # "fell 8%" without "of what" is code's to finish, as in the first draft: slide 3 lost three answers to it (E-166)
         patch = {k: slide_build.of_what(v) if k == "dek" else [slide_build.of_what(x) for x in v] if k == body and isinstance(v, list) else v
                  for k, v in patch.items()}

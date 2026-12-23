@@ -1799,4 +1799,6 @@ four lines, with "Nifty futures open higher" beside a reading of -0.04%.
 write, and it went to the model, which filled the space around it. The three-line limit was read only after the render.
 **Rule.** When the desk's lines do not fit, the dek opens and the request says how many words are left for it. A question about code's sentence is
 settled by code (it now says the previous close is the futures') or left on the list, never sent to a model. Three lines are checked before the render.
-**Check.** `engine/test_repair_round.py` (last three).
+A slide whose body passed but whose asked-for headline or dek was refused is asked once more for that field, and stays on the list if it fails: slide 5
+had been called repaired with "must hold the shares by Tuesday, 29 December" still in its dek. The round also applies the event wording rules by code.
+**Check.** `engine/test_repair_round.py` (last four).
