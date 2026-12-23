@@ -29,6 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
+import clear_copy  # noqa: E402
 import paid_calls  # noqa: E402
 import post_budget  # noqa: E402
 
@@ -316,10 +317,12 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
                 row["body_target"] = max(0, row["remaining_body_words"] - 4)
         want.append(row)
     used = {c for n in nums for c in cites(sl[n - 1])}
-    table = [{"id": k, "text": v.get("text"), "status": v.get("status", "OK")} for k, v in pack.items() if k in used or not used]
+    clear = clear_copy.on(slug)
+    table = [{"id": k, "text": v.get("text"), "status": v.get("status", "OK"), **(clear_copy.context(v) if clear else {})} for k, v in pack.items() if k in used or not used]
     vis = "\n\n".join(brief[n] for n in nums if n in brief)
     from editorial_trial import voice_hints
     return (f"{voice_hints()}\nFor keep_verbatim fields, omit heading and dek in your reply. They are locked. Body only: stay below body_target. Count ALL cells including changes. Never repeat the heading or dek. Use a short para for tight space unless the role requires a list. Keep every required story. No numeric prefixes on numbered items.\n"
+            f"{clear_copy.words_text(spec, nums, pack) if clear else ''}"
             f"Post: {spec.get('title') or spec.get('slug')} ({spec.get('kind')}, {spec.get('date')}).\n"
             f"Story: {json.dumps(spec.get('structure') or spec.get('story') or '', ensure_ascii=False)[:600]}\n"
             f"Allowed layouts: {', '.join(allowed)}\n\nFact table:\n{json.dumps(table, ensure_ascii=False, indent=0)}\n\n"
@@ -410,12 +413,14 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
             s["blockFixed"] = True                  # the planner's fixed block (post-market 6 and 7) survives the model
     calls, used, keys = 0, {"input": 0, "output": 0}, []
     unchanged = set()
+    clear, unclear, said = clear_copy.on(slug), {}, {}      # unclear: clear_copy's lines; they steer one fix round, never fail the stage
     for rnd in range(1 + MAX_ROUNDS):
-        ask_nums = todo if fails is None else sorted(set(fails) - unchanged)
+        ask_nums = todo if fails is None else sorted((set(fails) | (set(unclear) if rnd == 1 else set())) - unchanged)
         if not ask_nums:
             break
         before = {n: dict(spec["slides"][n - 1]) for n in ask_nums}
-        msg = request(spec, ask_nums, pack, allowed, brief, fails, slug)
+        why = fails if not unclear else {n: [*(fails or {}).get(n, []), *unclear.get(n, [])] for n in ask_nums}
+        msg = request(spec, ask_nums, pack, allowed, brief, why, slug)
         if ask_fn:
             (answer, u), reused = ask_fn(msg), False
         else:
@@ -426,12 +431,28 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         used["output"] += int(u.get("output_tokens") or 0)
         merge(spec, ask_nums, answer)
         with_gift(slug, spec)
-        fails = check_all(spec, todo, pack, allowed)
+        was, fails = fails or {}, check_all(spec, todo, pack, allowed)
+        if clear:
+            kept, bad = clear_copy.answers(answer, ask_nums, spec)
+            found = clear_copy.read(spec["slides"], pack, todo)
+            now = {n: [*found.get(n, []), *bad.get(n, [])] for n in todo if found.get(n) or bad.get(n)}
+            worse = [n for n in ask_nums if rnd and n not in was and (n in fails or len(now.get(n, [])) >= len(unclear.get(n, [])))]
+            for n in worse:                             # a slide that was valid keeps its words unless the second try is clearer
+                spec["slides"][n - 1] = before[n]
+            if worse:
+                fails, found = check_all(spec, todo, pack, allowed), clear_copy.read(spec["slides"], pack, todo)
+                now = {n: found.get(n, []) for n in todo if found.get(n)}
+            said.update({k: v for k, v in kept.items() if int(k) not in worse})
+            unclear = now
         if rnd:
             unchanged.update(n for n in ask_nums if n in fails and before[n] == spec["slides"][n - 1])
         print(f"round {rnd + 1}: {len(ask_nums)} slide(s) asked, {len(todo) - len(fails)}/{len(todo)} valid")
-        if not fails:
+        if not fails and not (unclear and rnd == 0):
             break
+    for n, ps in sorted(unclear.items()):
+        print(f"· slide {n} could be clearer (not blocking): {' · '.join(ps[:3])}")
+    if said:
+        (folder(slug) / "copy-answers.json").write_text(json.dumps({"slug": slug, "answers": said, "left": unclear}, indent=1, ensure_ascii=False) + "\n")
     if not (coordinated and fails):
         save(slug, spec)
     paid_calls.settle(folder(slug), keys, not fails)

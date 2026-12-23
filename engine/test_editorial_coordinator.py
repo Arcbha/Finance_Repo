@@ -377,7 +377,7 @@ class InsideABuild(unittest.TestCase):
                     patch.object(ec, "config", lambda: {"order": ["sol", "claude-sonnet"], "max_calls": 3, "claude_model": "sonnet"}), \
                     patch.object(ec, "record"):
                 plan_, problems, n, _ = ec.plan_post(slug, write=False)
-            self.assertEqual((calls, problems, n), (["sol", "claude-sonnet"], [], 2))  # count both provider attempts
+            self.assertEqual((calls, problems, n), (["sol", "claude-sonnet"], [], 1))  # the unanswered Sol call takes nothing from Sonnet
         finally:
             shutil.rmtree(d, ignore_errors=True)
 

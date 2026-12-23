@@ -263,9 +263,18 @@ def same_inputs(slug, st, ins, outs, old, d):
     return all(was.get(k) == v for k, v in now.items() if k in was)
 
 
+def stage_env(st, base=None):
+    """a code stage gets no way to reach a model: no role server, no DeepSeek relay (Archit's audit, 2026-12-23: 25 DeepSeek
+    calls ran checks that are Python). readiness and market keep them, they report which providers are up."""
+    env = dict(os.environ if base is None else base)
+    if st.model == "none" and st.name not in ALWAYS:
+        env.pop("RM_STUDIO_ROLE_SOCKET", None)
+        env["RM_FLASH_RELAY"] = "http://127.0.0.1:9"       # nothing listens there; unset, flash_agent takes its default port
+    return env
+
+
 def run_stage(slug, st, runner=None, d=None, reuse=False, fresh=False, on_dispatch=None):
     """one stage through checkpoint(): reuse, block on missing inputs, validate outputs, one ledger row"""
-    import os
     import subprocess
     import time
     d = d or ROOT / "studio/carousels" / slug
@@ -274,7 +283,7 @@ def run_stage(slug, st, runner=None, d=None, reuse=False, fresh=False, on_dispat
     outs = [(d / fill(x, slug)).resolve() for x in st.outputs]
     argv = [fill(x, slug) for x in st.cmd]
     runner = runner or (lambda a: subprocess.run(a, cwd=ROOT, capture_output=True, text=True,
-                                                   env={**os.environ, "RM_PAID_FRESH": "1" if fresh else "0"}))
+                                                   env={**stage_env(st), "RM_PAID_FRESH": "1" if fresh else "0"}))
 
     def action():
         if on_dispatch:

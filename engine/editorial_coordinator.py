@@ -5,7 +5,7 @@ One structured planner call makes the whole editorial plan of a post: the picks,
 rehooks, closing), the slide allocation, every headline and dek, each slide's block, affected group (who), cited fact and
 picture plan, and both follow lines. Today the planner reaches the same result in an agent loop of 30–150 turns that re-sends
 ~21k tokens of house rules each turn (21–43 % of a session a post). Here the call runs bare: no tools, no CLAUDE.md / AGENTS.md,
-the prompt is the whole context (~10–15k tokens) — 1 call, at most `max_calls` (3) with repairs.
+the prompt is the whole context (~10–15k tokens) — 1 call, at most 2 with its one correction.
 
 What stays where it is: Opus (poster-artist, colorist) makes the creative choices; the desk-editor and cold-reader judge the
 render independently; preflight + the final audit gate every line. Research (notes.md) is never done here: no notes, no call.
@@ -15,7 +15,7 @@ Behind a switch: studio/model-routing.json `editorial_coordinator.enabled` false
 ("editorial-coordinator"): Claude through claude_run.sh's cost file, Codex through RM_CODEX_USAGE_LOG.
 
   python3 engine/editorial_coordinator.py brief <slug>            the prompt and its size (free)
-  python3 engine/editorial_coordinator.py run <slug> [--force]    plan → carousel.json + notes.md ## Structure (1–3 calls),
+  python3 engine/editorial_coordinator.py run <slug> [--force]    plan → carousel.json + notes.md ## Structure (1–2 calls),
                                                                   PASS/FAIL, exit 1 on FAIL
   python3 engine/editorial_coordinator.py ledger <dir>…           every run's consumption by provider (Claude, Codex apart)
   python3 engine/editorial_coordinator.py bench <slug>…           the replay benchmark on scratch copies → studio/benchmarks/coordinator/<run>/
@@ -33,6 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
+import clear_copy  # noqa: E402  (first drafts a newcomer can follow; its switch is off unless the post is listed)
 import paid_calls  # noqa: E402
 import call_limits  # noqa: E402  (PR 4: the plan step's call cap and fallback rule)
 import edition_plan  # noqa: E402  (what a deep dive or post-market plan carries beyond this one; nothing for other editions)
@@ -148,6 +149,9 @@ def enabled(slug, spec=None):
     import edition_flow
     if edition_flow.on(slug):
         return True
+    import post_budget
+    if post_budget.controller_trial(slug):    # the controller's plan stage is this call: its own list is enough (E-142)
+        return True
     if slug in c["trial_slugs"]:          # B4: one named live post with the switch otherwise off (GPT review 2026-12-19)
         return True
     if not c["enabled"]:
@@ -163,7 +167,7 @@ def planner(slug):
         return ""
     return (f"\n\nEDITORIAL COORDINATOR (on for this edition): once notes.md holds the facts, run `python3 engine/"
             f"editorial_coordinator.py run {slug}` instead of the picks, storyteller and plan stages. It writes the picks, the "
-            "structure map, every slide's heading, dek, block, who, cite and picture plan, and both follow lines in 1-3 calls, "
+            "structure map, every slide's heading, dek, block, who, cite and picture plan, and both follow lines in 1-2 calls, "
             "then preflight. Do not rewrite its lines unless preflight or the desk-editor names one; then fix only that line. "
             "If it prints FAIL, fix only the lines it lists. If it could not run at all, `python3 engine/jobs.py block "
             f"{slug} \"plan: <its reason>\"` and stop: never plan with storyteller or worker stages instead (no silent "
@@ -208,6 +212,8 @@ def prompt_for(slug, problems=None, previous=None):
                 "shared unit (4.19% or ₹495.90 or 9575.10 — no thousands commas, no words in the value), signed only for % moves.")
     text = (RULES + (COPY_RULES if copy_rules_on(slug) else "")).replace("{{N}}", str(n)).replace("{{FORMAT}}", fmt).replace("{{LOCKIN}}", "|".join(LOCKIN))
     text += edition_plan.rules(slug)
+    if clear_copy.on(slug):
+        text += clear_copy.plan_text(slug)
     voice = ROOT / "studio/VOICE.md"
     if voice.is_file():
         text += "\nHouse voice (learn the moves, never copy words):\n" + voice.read_text()[:3000]
@@ -533,7 +539,7 @@ def figure_problems(k, slide, fact, key):
 
 # "tell the same story" is hard again (test 18, 2026-12-22: the soft pass let slides 4 and 6 both tell the Vedanta buyback, and
 # the Sonnet review then failed the post after every picture was bought)
-SOFT = re.compile(r"the dek repeats its headline|^house style: ")
+SOFT = re.compile(r"the dek repeats its headline|^house style: |^clarity: ")
 
 
 def validate(plan, n, notes, slug="", skeleton=None):
@@ -678,6 +684,8 @@ def validate(plan, n, notes, slug="", skeleton=None):
     out += contradictions(plan, notes)
     if copy_rules_on(slug):
         out += told_twice(plan)
+    if clear_copy.on(slug):
+        out += clear_copy.plan_problems(plan, slug)
     f = plan.get("follow") or {}
     if not (f.get("slide3") and f.get("last")):
         out.append("follow: both lines (slide3, last) are required")
@@ -752,7 +760,7 @@ def merge(slug, plan, d):
         # gold-loan counter" under "Capri Global raises money"); the same story reworded keeps the picture already paid for
         fact = fact_with_values(fact_line(d, p["cite"])) if p.get("cite") and fact_line(d, p["cite"]) else ""
         if s.get("heading") and p["n"] > 1 and s["heading"] != p.get("heading") and not (fact and s.get("fact") == fact):
-            for k in ("art", "artRefs", "seedreamAssets"):
+            for k in ("art", "artRefs", "seedreamAssets", "kicker"):       # the label too: "Acko IPO" stood over a tariff story
                 s.pop(k, None)
         for k in ("rows", "items", "bullets", "copy"):
             s.pop(k, None)
@@ -891,6 +899,8 @@ def plan_post(slug, *, write=True, context="production", replies=None):
     notes = (d / "notes.md").read_text() if (d / "notes.md").is_file() else ""
     providers = [p for p in cfg["order"] if p in call_limits.LIMITS["plan"].providers] or ["sol"]
     guard = call_limits.Guard(slug, "plan", cfg["max_calls"])   # PR 4: the cap lives in code; config may only lower it
+    if replies is not None:                        # a replay asks nobody: every recorded reply is read, also from the 3-call days
+        guard.max_calls = max(guard.max_calls, len(replies))
     calls = 0
     while calls < guard.max_calls:
         text = prompt_for(slug, problems, previous)
@@ -914,9 +924,9 @@ def plan_post(slug, *, write=True, context="production", replies=None):
             except (paid_calls.Unresolved, call_limits.LimitReached, call_limits.FallbackRefused):
                 raise                               # never a reason to ask another provider
             except RuntimeError as exc:
-                # Provider attempts share one allowance, including an unsuccessful Sol dispatch.
-                calls += 1
-                if calls >= guard.max_calls:
+                # The first dispatch may move to the next provider and is not counted; a later failure ends the step.
+                if calls + 1 >= guard.max_calls:
+                    calls += 1
                     problems = [f"Planner provider failed on final attempt: {exc}"]
                     break
                 if len(providers) > 1:
@@ -947,6 +957,10 @@ def plan_post(slug, *, write=True, context="production", replies=None):
         problems = validate(plan, n, notes, slug, spec.get("slides"))
         plan, problems = local_repairs(plan, problems, n, notes, slug, spec.get("slides"))
         previous = plan
+        if problems and all(x.startswith("clarity: ") for x in problems):     # a repeated line rides along with a repair the plan
+            for x in problems:                                                 # needs anyway; it never buys a planner call alone
+                print(f"· plan note (not blocking): {x}")
+            problems = []
         if problems and calls >= guard.max_calls and all(SOFT.search(x) for x in problems):
             # the last call's only problems are taste rules (2026-12-22 night: story variety, a dek echoing its headline):
             # they are reported, never a reason for the post to stop (test 11 run 3 stopped at the plan on them)
@@ -1243,7 +1257,8 @@ def plan_key(slug, folder):
 def production_plan(slug, force=False):
     """Avoid paying for an identical successful trial plan on a sequential resume."""
     import edition_flow
-    if slug not in config()["trial_slugs"] and not edition_flow.on(slug):
+    import post_budget
+    if slug not in config()["trial_slugs"] and not edition_flow.on(slug) and not post_budget.controller_trial(slug):
         return plan_post(slug)[1:3]
     import preflight
     import step_result as sr

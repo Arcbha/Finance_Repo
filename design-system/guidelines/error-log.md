@@ -1447,6 +1447,26 @@ request ended "The assigned poster-artist stage did not complete."
 **Rule.** A step records the plain model name of `studio/model-routing.json`.
 **Check.** `test_fresh_post.py::test_the_cover_step_records_a_model_the_final_check_accepts`.
 
+## E-141 · 2026-12-23 · The chosen cover was never applied: 40 calls for one engine command
+**Symptom.** premarket-2026-12-23, 09:09 IST: "Flash cover-select reached 40 calls without completing or recording the selection; no
+selection command is available". The post stopped with both covers bought.
+**Cause.** On the planner path the pick was a brief for a DeepSeek worker. The command that does it, `cover_build.py finish`, was named only in
+the handoff of the creative call, one run earlier.
+**Rule.** What one engine command does is run by the engine: `planner_studio_run.sh` applies the pick (`produce_end.py apply`) before a
+planner starts, and tells the planner it is done, or which command failed and why.
+**Check.** `test_live_pick.py::test_the_planner_path_applies_the_pick_in_code`.
+
+## E-142 · 2026-12-23 · A post's checks and its supervision cost more than its writing
+**Symptom.** premarket-2026-12-23 used 2.42 M Sol tokens and 71 DeepSeek requests before it stopped. The two plan calls were about 33,000 of
+those tokens. One worker spent 25 calls running checks that are Python.
+**Cause.** The post was not on the controller, so three planner sessions briefed and supervised workers for stages the engine runs alone.
+Nothing said how many model calls a post may make, or which stages may make none.
+**Rule.** The plan is one Sol call and at most one correction (`call_limits.LIMITS`). A controller stage whose model is "none" cannot reach a
+model at all (`produce.stage_env`), and `call_limits.POST_CALLS` names the only stages that may, with their counts.
+One list puts a post on the controller: a post named there but not in the planner's and the review's own lists stopped at the plan or at
+certify (rehearsal of premarket-2026-12-24, before its run).
+**Check.** `test_model_budget.py`; the rehearsal fails a stage that asks for more (`rehearse.over_budget`).
+
 ## E-139 · 2026-12-23 · A post moved to the controller would have bought its cover call and covers again
 **Symptom.** Found offline before the run: premarket-2026-12-23 had its Opus answer and both covers saved, and the controller asked again.
 **Cause.** `produce.adopt` stopped at the slides stage, although that stage was already done, so it never looked at the saved cover call.
@@ -1462,6 +1482,17 @@ in RM Inbox. Figures (preflight), the audit, the desk's own fixes and voice, fre
 stale audit and a figure told twice still block. `engine/reader_accept.py`, read by produce.py (review), produce_end.py (certify)
 and jobs.py done; the marker is bound to the exports.
 **Check.** `engine/test_reader_accept.py`.
+
+## E-139 · 2026-12-23 · No saved post could be followed by a fresh reader; the lead story's fact was thrown away
+**Symptom.** The fresh reader passed none of 12 saved posts: terms nobody explained, moves with no cause, figures with nothing to size
+them, repeated lines. "Nvidia fell 5.3%", the night's lead, was marked DROPPED on all three pre-market posts of 22 and 23 December.
+**Cause.** The fact call returned bare figures, and read only paragraphs with a number, so the sentence that says why never reached any
+writer. `fig_meaning.names` read "(AI)" as the owner of Nvidia's 5.3% ("Nvidia was one of the biggest drags, with shares of the
+artificial intelligence (AI) chipmaker falling 5.3%"), and "Tuesday's" as a company.
+**Rule.** The calls already made carry each story's cause, background and comparison, kept only when an article says so; code reads the
+draft for repeats, unexplained terms and moves with no period (`engine/clear_copy.py`, switch `15_clear_copy`, test posts first). A slide
+that starts another story drops the old story's label with its picture.
+**Check.** `test_clear_copy.py`; `python3 engine/clear_copy.py <slug>` on any saved post.
 
 ## E-140 · 2026-12-23 · The next morning's post was one switch list short of the code path, and no report said so
 **Symptom.** premarket-2026-12-24 was named in `10_lean_roles` only: all 17 stages would have run in the old planner loops.

@@ -35,8 +35,8 @@ class Isolated(unittest.TestCase):
 
 class Limits(Isolated):
     def test_caps_are_code_and_config_only_lowers_them(self):
-        self.assertEqual({k: v.max_calls for k, v in call_limits.LIMITS.items()}, {"plan": 3, "creative": 2, "review": 1})
-        self.assertEqual(call_limits.cap("plan", 10), 3)
+        self.assertEqual({k: v.max_calls for k, v in call_limits.LIMITS.items()}, {"plan": 2, "creative": 2, "review": 1})
+        self.assertEqual(call_limits.cap("plan", 10), 2)
         self.assertEqual(call_limits.cap("plan", 2), 2)
         self.assertEqual(call_limits.cap("creative", "x"), 2)
 
@@ -88,7 +88,7 @@ class CreativeDirector(Isolated):
 
 
 class Planner(Isolated):
-    def test_sol_limit_moves_to_sonnet_loudly_within_three_calls(self):
+    def test_sol_limit_moves_to_sonnet_loudly_with_one_correction(self):
         seen = []
 
         def fake(text, provider, cfg, log_rows):
@@ -106,8 +106,8 @@ class Planner(Isolated):
                 seen.clear()
                 ec.plan_post(POST, write=False)
         self.assertEqual(rec.call_args.kwargs["fallbacks"][0]["to"], "claude-sonnet")
-        self.assertEqual(seen, ["sol", "claude-sonnet", "claude-sonnet"])   # config 9 → code cap 3
-        self.assertEqual(calls, 3)
+        self.assertEqual(seen, ["sol", "claude-sonnet", "claude-sonnet"])   # config 9 → an unanswered call, then one plan + one correction
+        self.assertEqual(calls, 2)
         self.assertTrue(rec.call_args.kwargs["fallbacks"][0]["allowed"])
 
     def test_a_fallback_the_rules_do_not_name_is_refused(self):
