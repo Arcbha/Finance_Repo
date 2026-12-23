@@ -736,7 +736,11 @@ def art(slug, nums=None):
     for n, s in enumerate(spec["slides"], 1):
         if (nums and n not in nums) or not compose.composable(s, n, N) or s.get("seedreamAssets") or not s.get("art"):
             continue
-        bad = problems(n, s, spec["slides"][n - 2] if n > 1 else None, spec["slides"][n] if n < N else None, pack, allowed)
+        look = lambda n=n, s=s: problems(n, s, spec["slides"][n - 2] if n > 1 else None, spec["slides"][n] if n < N else None, pack, allowed)  # noqa: E731
+        bad = look()
+        if bad and all(TOO_LONG.search(x) for x in bad) and shorten(spec, n, look):        # words saved before the check (E-188)
+            save(slug, spec)
+            bad = []
         if bad:                                     # never pay for a picture of words that still fail (2026-12-18 review)
             refused.append(f"slide {n}: no picture while its words fail — {bad[0]}")
             continue
