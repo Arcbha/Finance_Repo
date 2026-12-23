@@ -81,16 +81,32 @@ def grams(ws, n):
     return {tuple(ws[i:i + n]) for i in range(len(ws) - n + 1)}
 
 
+# an institution's own name is nobody's phrase: "listed on the National Stock Exchange" was refused as lifted from a front page, and took
+# back a finished repair of six slides (run 11 of premarket-2026-12-23, E-173)
+NAMES = [n.split() for n in ("national stock exchange", "bombay stock exchange", "reserve bank of india", "securities and exchange board of india")]
+
+
+def as_names(ws):
+    """each institution's name as one word"""
+    out, i = [], 0
+    while i < len(ws):
+        n = next((n for n in NAMES if ws[i:i + len(n)] == n), None)
+        out.append("_".join(n) if n else ws[i])
+        i += len(n) if n else 1
+    return out
+
+
 def copied(text, corp=None):
     """runs shared with an uploaded page: 4 words with ≥ 2 content words, or any 6 words. Returns [(id, phrase)]."""
     corp = corpus() if corp is None else corp
-    ws, hits, seen = words(text), [], set()
+    ws, hits, seen = as_names(words(text)), [], set()
     mine4, mine6 = grams(ws, RUN), grams(ws, RUN_ANY)
     for cid, cw in corp.items():
+        cw = as_names(cw)
         for g in mine6 & grams(cw, RUN_ANY):
             seen.add((cid, g))
         for g in mine4 & grams(cw, RUN):
-            if sum(1 for x in g if x not in STOP and not x.isdigit()) >= RUN_CONTENT:
+            if sum(1 for x in g if x not in STOP and not x.isdigit() and "_" not in x) >= RUN_CONTENT:
                 seen.add((cid, g))
     for cid, g in sorted(seen):
         p = " ".join(g)

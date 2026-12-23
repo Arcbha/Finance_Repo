@@ -1052,7 +1052,7 @@ def clip_inputs(s, overlay_png, hold, music):
 def keep_clip(d, f, key, old):
     """the last render's file again when nothing it is made of changed. Encoded anew, the same loop came out with other bytes on
     another GitHub machine; the review then counted the cover as a changed slide, and with four reworded slides that was enough for a
-    whole second review instead of a short one (premarket-2026-12-23, E-173)"""
+    whole second review instead of a short one (premarket-2026-12-23, E-174)"""
     import hashlib
     try:
         row = json.loads((d / "build/clips.json").read_text()).get(f.name) or {}

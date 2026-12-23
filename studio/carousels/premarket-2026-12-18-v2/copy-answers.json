@@ -1,0 +1,55 @@
+{
+ "slug": "premarket-2026-12-18-v2",
+ "answers": {
+  "2": {
+   "what": "Nasdaq Composite closed at 24420.18 on Thursday 17 December 2026.",
+   "why": "Investors bought beaten-down tech and chip stocks for a second session.",
+   "care": "Indian IT investors see buyers returning to beaten-down American technology shares.",
+   "compared_with": "Prior close and October record high",
+   "fact": "F01"
+  },
+  "3": {
+   "what": "GIFT Nifty, the overnight Nifty futures screen, is above its previous close before Indian trading starts.",
+   "why": null,
+   "care": "Indian traders watch it as the first hint of Friday's open.",
+   "compared_with": "its previous close",
+   "fact": "F90"
+  },
+  "4": {
+   "what": "S&P 500 closed at 7196.60 on Thursday 17 December 2026.",
+   "why": "Semiconductor shares rallied for a second consecutive session on AI optimism.",
+   "care": "Indian stock investors get a wider reading of US markets than tech alone.",
+   "compared_with": "Down for a fourth straight month",
+   "fact": "F02"
+  },
+  "5": {
+   "what": "Dow Jones Industrial Average closed at 48973.79 on Thu 17 Dec 2026.",
+   "why": null,
+   "care": "Indian traders tracking US index futures get a fresh closing reference.",
+   "compared_with": null,
+   "fact": "F03"
+  },
+  "6": {
+   "what": "Sensex closed at 83586.55 on Thu 17 Dec 2026.",
+   "why": "Healthcare and banking gains offset IT share losses in a volatile session.",
+   "care": "Indian equity investors see the home market close steady despite IT weakness.",
+   "compared_with": null,
+   "fact": "F05"
+  },
+  "7": {
+   "what": "Healthcare and banking gains offset IT share losses on Thursday.",
+   "why": null,
+   "care": "Indian IT share holders can judge today whether their sector joins the buying.",
+   "compared_with": "Thursday's volatile session",
+   "fact": "F05"
+  }
+ },
+ "left": {
+  "2": [
+   "“Buyers returned for a second day to beaten-down American tec” repeats this slide's own heading or dek: use the line for the why or the comparison"
+  ],
+  "7": [
+   "“Banking and healthcare: do the gains hold?” says slide 6 again (“Indian equity investors saw healthcare and banking”): say something new"
+  ]
+ }
+}

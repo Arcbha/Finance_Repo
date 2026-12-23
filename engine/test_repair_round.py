@@ -939,3 +939,30 @@ def test_the_cover_may_preview_one_body_slide():
     import cold_read
     rows = [{"slides": [1, 4], "figure": "0.38%"}, {"slides": [1, 4, 6], "figure": "0.38%"}, {"slides": [2, 7], "figure": "$91"}]
     assert cold_read.told_twice({"repeats": rows}) == rows[1:]
+
+
+# ---- run 11 of premarket-2026-12-23: a phrase check after the render took back six accepted slides (E-173)
+
+def test_one_slides_fault_after_the_render_costs_only_that_slide(post, monkeypatch):
+    read(post, desk={"verdict": "FIX", "voice": "PASS", "figures": [], "fixes": [{"slide": 2, "change": "Say it plainly."}]},
+         confusions=[{"slide": 3, "line": "Your slice of the company gets smaller.", "why": "which slice?"}])
+    two, three = words(post)[1]["copy"], ["You own a smaller part now."]
+    post.answer = {"2": {"set": {"copy": ["Each old share is a smaller part now."]}}, "3": {"set": {"copy": three}}}
+
+    def render(slug):
+        bad = words(post)[1]["copy"] != two
+        (post.d / "audit.txt").write_text("FAIL\n✗ Text fits its box · 2 “Each old” · want inside slide 3\n" if bad else "PASS\n")
+        return ["✗ Text fits its box"] if bad else []
+    monkeypatch.setattr(rr, "render", render)
+    got = rr.after_failure(SLUG, "review")
+    assert words(post)[1]["copy"] == two and words(post)[2]["copy"] == three
+    assert got["fixed"] == ["slide 3: copy rewritten"] and not got["retry"]
+    assert "it opened: ✗ Text fits its box" in got["left"][0]["what"] and got["left"][0]["slide"] == 2
+
+
+def test_a_newspapers_phrase_is_refused_before_the_render(monkeypatch):
+    import voice
+    monkeypatch.setattr(voice, "corpus", lambda: {"p1": voice.words("Shares listed on the National Stock Exchange fell. Traders brace for rough weather ahead")})
+    s = lambda t: {"slides": [{}, {"block": "para", "heading": "Nifty 50 fell", "copy": [t]}, {}]}  # noqa: E731
+    assert not [x for x in rr.writing(s("Companies listed on the National Stock Exchange count."), 2) if x.startswith("voice")]
+    assert [x for x in rr.writing(s("Now traders brace for rough weather."), 2) if x.startswith("voice")]

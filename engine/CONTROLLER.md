@@ -153,7 +153,7 @@ and slide words come from `produce.py run <slug> copy` before the planner starts
   start nothing: they are listed by owner in `.repair-round.json` and the run report. A second Sonnet review is bought only when
   nothing is left; the same request's automatic retry never buys it again.
   Desk wording is held against the slide's facts and word limit before the call. After a words-only round with findings still open,
-  the freshness PASS it retired is put back; with any new picture, layout, colour or clip it stays "pending review" and blocks (E-173).
+  the freshness PASS it retired is put back; with any new picture, layout, colour or clip it stays "pending review" and blocks (E-174).
 - **Second review** (`engine/recheck.py`, 2026-12-23): after a repair round Sonnet gets the pictures of the changed slides and the
   printed words of the others; the first review stands for what did not change. More than half of the slides changed → the full review.
 - **Provider outage** (`provider_ready.outage`, 2026-12-23): a paid stage the provider never answered is `waiting`, not failed. The
