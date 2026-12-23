@@ -722,6 +722,9 @@ def register_clip(first, plate):
 
 
 GHOST_MAX = 0.17               # a cycle's cut may differ from its opening in at most this share of the picture (accepted cycles: ≤ 0.15)
+KEPT_MIN = 15                  # frames of a take (0.6 s) worth keeping when its subject later moves into the words
+KEPT_SLOW = 1.25                # slower than this and the frames stand still between two steps (LOOP_ALIVE)
+KEPT_TOUCH = 0.02              # … and where the kept part ends: before the subject reaches any word
 CROSS_MAX = 0.18               # a moving subject may pass behind at most this share of bare words in any frame
 
 
@@ -732,7 +735,7 @@ def changed_share(a, b, mask=None):
     return float(diff.mean() if mask is None else (diff & mask).sum() / max(1, mask.sum()))
 
 
-def loop_unit(frames, mode="cycle", fps=25):
+def loop_unit(frames, mode="cycle", fps=25, slow=1.0):
     """frames (float arrays, registered, frame 0 ≈ the plate) → (unit, seam): the frames of ONE seamless loop and its seam
     ratio (jump from the last frame into frame 0 ÷ the median frame step; ≤ SEAM_MAX reads as continuous on a phone).
     cycle: cut where the take comes back closest to its opening (searched in its second half) and cross-dissolve the last
@@ -745,7 +748,7 @@ def loop_unit(frames, mode="cycle", fps=25):
     med = max(0.05, float(np.median(steps)))
     if mode == "pingpong":
         span = n - 1
-        u = 2 * span
+        u = round(2 * span * slow)
         unit = []
         for k in range(u):
             pos = span * (1 - np.cos(2 * np.pi * k / u)) / 2
@@ -766,7 +769,7 @@ def loop_unit(frames, mode="cycle", fps=25):
     return unit, seam
 
 
-def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps, tail=8, mode="cycle", stats=None):
+def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps, tail=8, mode="cycle", stats=None, bare=False):
     """every frame = the Seedance frame registered onto the plate, with the poster's type (words, their boxes, [data-static])
     laid back on top, still; cut into one seamless loop unit (loop_unit). Frame 0 is the finished poster.
     Returns (frame count, clip-vs-plate Δ at frame 0 after registration, seam ratio, type-over-motion share). stats takes the mode
@@ -813,9 +816,20 @@ def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps, ta
     if ghost > GHOST_MAX:
         mode, (unit, seam) = "pingpong", loop_unit(reg, "pingpong", fps)
     words = np.abs(full - plate).max(2)[::4, ::4] > 24
-    cross = max(changed_share(f[::4, ::4], plate[::4, ::4], words) for f in unit)
+    behind = lambda fs: [changed_share(f[::4, ::4], plate[::4, ::4], words) for f in fs]  # noqa: E731
+    cross, kept = max(behind(unit)), None
+    if bare and cross > CROSS_MAX:
+        # the take is good until its subject reaches the words: play that part forward and back, slowed to a calm pace. Two takes of
+        # premarket-2026-12-23's balloon took off through the headline and the post stopped; its first swell never does (E-159)
+        kept = next(k for k, x in enumerate(behind(reg)) if x > KEPT_TOUCH)
+        if kept >= KEPT_MIN:
+            unit, seam = loop_unit(reg[:kept], "pingpong", fps, slow=min(KEPT_SLOW, max(1.0, n / (2 * (kept - 1)))))
+            unit = unit * -(-n // len(unit))                    # a short swell goes round again until the loop has its seconds
+            mode, cross = "pingpong", max(behind(unit))
+        else:
+            kept = None
     if stats is not None:
-        stats.update(loop=mode, ghost=round(ghost, 3), cross=round(cross, 3))
+        stats.update(loop=mode, ghost=round(ghost, 3), cross=round(cross, 3), kept=kept)
     # type over motion (E-091: "boxes for texts should be stationary in a way that it does not overlap with animation areas"):
     # share of the take's motion that happens under the type
     motion = np.zeros((h, w), np.float32)
@@ -903,6 +917,7 @@ def cmd_loop(slug, seconds=4.0, fps=25):
                         "windscreen). Never parallax, a sliding crop, a moving ground or a zoom (E-090)")
     w, h = spec["size"]
     delta0, seam, under, stats = None, None, 0.0, {}
+    bare = not re.search(r'class="(?:hl|dk)"[^>]*background:', html)      # words on a box of their own hide what moves behind them
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         if m["engine"] == "seedance":
@@ -912,7 +927,7 @@ def cmd_loop(slug, seconds=4.0, fps=25):
             sd_plate = d / "loop-plate-sd.png"
             seedance_plate(plate, sd_plate)
             clip, used, last_frame = seedance_clip(d, slug, m, sd_plate.relative_to(ROOT).as_posix())
-            n, delta0, seam, under = composite_clip(clip, full, plate, td, w, h, seconds, fps, mode=m.get("loop", "cycle"), stats=stats)
+            n, delta0, seam, under = composite_clip(clip, full, plate, td, w, h, seconds, fps, mode=m.get("loop", "cycle"), stats=stats, bare=bare)
             m["model_used"], m["loop"] = used, stats["loop"]
             bakeoff(d, slug, m, full, plate, w, h, seconds, fps)
         else:
@@ -949,8 +964,6 @@ def cmd_loop(slug, seconds=4.0, fps=25):
     progresses = retrace >= 0.16 or pingpong     # a pingpong is an oscillation by design (sway, bob, flicker): it may mirror
     seamless = seam is None or seam <= SEAM_MAX
     lively = not new or alive >= LOOP_ALIVE
-    # words on a box of their own hide what moves behind them
-    bare = not re.search(r'class="(?:hl|dk)"[^>]*background:', html)
     crossed = bare and stats.get("cross", 0) > CROSS_MAX
     clear = under <= TYPE_OVER_MOTION and not crossed
     honest = not (new and (window or sliding))
@@ -961,7 +974,7 @@ def cmd_loop(slug, seconds=4.0, fps=25):
         "band_slide": {"score": round(slide[0], 3), "band": slide[1], "dx": slide[2], "dy": slide[3]},
         "clip_delta0": None if delta0 is None else round(delta0, 1), "loop": m.get("loop", "cycle"),
         "seam": None if seam is None else round(seam, 2), "alive": round(alive, 3), "type_over_motion": round(under, 3),
-        "ghost": stats.get("ghost"), "cross": stats.get("cross"), "crossed": crossed,
+        "ghost": stats.get("ghost"), "cross": stats.get("cross"), "crossed": crossed, "kept_frames": stats.get("kept"),
         "unit_seconds": round(n / fps, 2), "ok": ok}) + "\n")
     import audit_learn
     audit_learn.after_audit("loop", slug)
