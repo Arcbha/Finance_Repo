@@ -297,6 +297,7 @@ def test_a_long_subject_line_does_not_pull_in_strangers(root):
     sub = {"subject": "IPO lock-in expiry wall: $103 bn of pre-listing shares in 142 companies; NSE equity alone", "title": "IPO lock-ins open by March"}
     ef.write(root / f"news/morning/{DAY}/candidates.json", {"candidates": [
         {"headline": "NSE SME stock with split history jumps", "summary": "The shares rose; equity investors", "links": ["https://no"]},
+        {"headline": "Lab-grown diamond maker plans IPO in March", "links": ["https://no-either"]},
         {"headline": "IPO expiry dates every holder should know", "links": ["https://yes"]}]})
     assert ef.related(sub, date.fromisoformat(DAY), []) == ["https://yes"]
 

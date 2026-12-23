@@ -2293,8 +2293,13 @@ def audit(slug, d, spec, slides, theme, meas):
           "no run of 4 words (≥ 2 content words) or any 6 words lifted from the voice pages (studio/voice/README.md)")
     # ---- 2026-11-29 rules (editor's review of evening-2026-11-29, E-066). New posts only: older posts keep their verdicts.
     if str(spec.get("postDate") or "9999") >= "2026-11-29":
+        from grammar import words_of
         copy_by = []                                  # (slide no., text) for every line a reader sees, burnt-in copy and the cover included
         for i_, s_ in enumerate(slides, 1):
+            # the headline, dek and body blocks too, in reading order: without them a term explained on slide 2 counted as new on the
+            # last slide, after every picture was made (E-175)
+            if grammar_post_date(slug, spec) >= WRITING_FROM:
+                copy_by += [(i_, str(x).replace("*", "")) for x in words_of([s_.get(k) for k in ("kicker", "heading", "dek", "rows", "items", "bullets")])]
             copy_by += [(i_, str(x).replace("*", "")) for x in (s_.get("copy") or [])]
             copy_by += [(i_, str(s_.get(k, ""))) for k in ("title", "sub", "kicker", "line", "cta") if s_.get(k)]
             copy_by += [(i_, x["text"]) for x in SHOT_TXT.get(i_ - 1, [])]

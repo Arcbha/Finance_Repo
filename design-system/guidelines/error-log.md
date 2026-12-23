@@ -1773,6 +1773,26 @@ scorecard had one total, so a saving with one provider hid the spending with ano
 19_short_clip). A clip already bought is never replaced or paid again. Pictures and video have their own lines and targets on the scorecard.
 **Check.** `engine/test_soft_motion.py`, `engine/test_seedance.py`, `engine/run_report.py <build> --card`.
 
+## E-175 · 2026-12-23 · A one-article deep dive stopped on too few facts though the article held them
+
+- **Symptom:** the paid midday test on the IPO lock-ins ended at the facts stage: six facts written, three confirmed.
+- **Cause:** (1) the model read only the first 2,600 characters of a 6,800-character article, so it saw one company out of eight; (2) the
+  figure check refused correct facts: "National Stock Exchange" against the article's "NSE", a sentence that names nobody and goes on
+  about the last company, a company followed by an aside ("Aditya Infotech, the company behind CP Plus, …"), a sentence-first word read
+  as a company; (3) an unrelated IPO story joined because it shared "IPO" and "March".
+- **Rule:** a deep dive reads its one or two articles nearly whole (`fact_pack.ONE_STORY_CHARS`); the check follows the article's own
+  short forms and carries the owner on (`fig_meaning.short_forms`, `lower_openers`, `named_clauses`); a related story shares at least one
+  long word that not every market story uses (`edition_flow.EVERY`). A figure given to the wrong company is still refused.
+- **Check:** `engine/test_edition_case.py` holds the real article with seven right facts and three wrong ones; `engine/test_edition_flow.py`.
+- **Also found by rehearsing that story free (`studio/fixtures/midday-2026-12-21-v4`):** a broker that only reports a figure ("Nuvama says")
+  was read as its owner; "It sold shares at ₹1,785" was refused because the fact ties "shares" to a percentage; a trade word in a headline
+  counted as unexplained although the line right under it explained it.
+- **Late stop it caught before money was spent:** the render's jargon check never read headlines and deks, so "lock-in", explained on slide 2,
+  counted as unexplained on slide 8 after every picture. It now reads the whole slide, and the plan check reads the last slide's lines.
+- **Test 21 (18 December post) lost two Accenture facts the same way:** "the company" became the manager named before it, and "Consulting
+  revenue rose 5%" made a company of "Consulting" (`studio/fixtures/articles/accenture-q1.md`).
+
+
 ## E-173 · 2026-12-23 · "On the National Stock Exchange" took back six accepted slides
 **Symptom.** Run 11 of premarket-2026-12-23: every slide's new words were accepted, the render after them failed "Voice not copied" on "on the
 national stock", and the whole round was taken back.

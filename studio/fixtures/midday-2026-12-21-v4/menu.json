@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-21",
+ "edition": "midday",
+ "status": "ready",
+ "made": "2026-12-21T18:45:30+05:30",
+ "decide_by": "2026-12-21T19:30:00+05:30",
+ "requested": false,
+ "scheduled_item": "2026-12-21-evening-menu",
+ "excluded": [],
+ "top": "c1",
+ "candidates": [
+  {
+   "id": "c1",
+   "rank": 2,
+   "lens": "macro",
+   "subject": "IPO lock-in expiry wall: $103 bn of pre-listing shares in 142 companies open between 21 Dec 2026 and 31 Mar 2027 — NSE's 222 crore shares (~90% of equity, ~Rs 5.84 lakh crore) alone; the mechanism is supply overhang, not forced selling",
+   "title": "$103 billion of IPO lock-ins open by March",
+   "why_today": "The window opens today: NSE's three-month lock-in on ~1.89 crore shares (under 1% of equity) expires 21 Dec, and Nuvama's calendar puts $103 bn of pre-listing shares across 142 companies in play through 31 Mar 2027; 18 Dec closes are in hand (Nifty 50 25,728.55) and the market's supply test is the question for the week.",
+   "angle": "Not 'market crash coming' — the unlock is a calendar and a valuation test: who is freeing (promoter vs PE/anchor), how much is actually for sale (Nuvama: a sizable portion is promoter & group), and which of the 142 names have already run 100–550% above their IPO price. The rupee maths: Rs 5.84 lakh crore for NSE at its 17 Dec price of Rs 2,629, and every unlock is valued at a date-stamped price, not at sale.",
+   "not_a_repeat": "No other post of the day explains it.",
+   "figures": [
+    "$103 bn, 142 companies, 21 Dec 2026–31 Mar 2027 (Nuvama Alternative & Quantitative Research, Abhilash Pagaria)",
+    "NSE 222.04 crore shares = ~90% of equity, 6-month lock-in 24 Mar 2027; at Rs 2,629 (17 Dec) ~Rs 5.84 lakh crore; +47% over IPO price Rs 1,785; 3-month lock-in ~1.89 crore shares (<1%) on 21 Dec",
+    "SBI Funds Management 142.78 crore shares = 70%, 18 Jan 2027; at Rs 532 (17 Dec) ~Rs 75,957 crore",
+    "KSH International 55% on 22 Dec (86% above IPO Rs 103); Azad Engineering 1.18 crore shares = 20% on 29 Dec (+420% over IPO Rs 524)",
+    "Aditya Infotech (+552%; 2.36 crore shares = 20%, 4 Feb; Rs 4,399 → ~Rs 10,382 crore); INDO-MIM (+221%; 28.62 crore shares = 58%, 8 Feb; ~Rs 44,533 crore); Molbio Diagnostics 4.22 crore shares = 37% on 15 Feb (+77%); Milky Mist 6.75 crore shares = 9% on 17 Feb (+117%); Bluestone Jewellery 3.08 crore shares = 20% on 15 Feb (+46%); Dhoot Transmission 12.84 crore shares = 63% on 15 Feb (+115%); Manipal Health 34.47 crore shares = 26% on 4 Feb"
+   ],
+   "sources": [
+    {
+     "outlet": "Economic Times",
+     "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/103-billion-ipo-lock-in-expiry-dalal-street-faces-a-massive-supply-test-across-142-stocks/articleshow/136913422.cms"
+    }
+   ],
+   "verify": ""
+  }
+ ],
+ "notes": "the menu entry of the lock-in post of 2026-12-21",
+ "chosen": "c1",
+ "by": "editor"
+}

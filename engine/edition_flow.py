@@ -318,6 +318,12 @@ def subject(slug):
 
 # ---------------------------------------------------------------- the deep dive's facts
 
+# words any market story shares: "IPO" and "March" brought a lab-grown-diamond maker into the lock-in post (paid test of 2026-12-23, E-175)
+EVERY = set("""ipo ipos sebi share shares stock stocks market markets investor investors crore lakh billion million open opens india indian
+company companies price prices today week month year january february march april june july august september october november
+december""".split())
+
+
 def related(sub, day, have):
     """feed stories about the same subject, by the rule second_source.related uses: two shared words, one of them long"""
     import morning
@@ -328,7 +334,7 @@ def related(sub, day, have):
     for name in ("post-candidates.json", "candidates.json"):
         for c in read(morning.OUT / day.isoformat() / name).get("candidates") or []:
             same = mine & morning.tokens(c.get("headline", "") + " " + c.get("summary", ""))
-            if len(same) >= 2 and any(len(t) >= 5 for t in same):
+            if len(same) >= 2 and any(len(t) >= 5 for t in same - EVERY):
                 scored.append((len(same), c.get("links") or []))
     urls = [u for _, links in sorted(scored, key=lambda x: -x[0]) for u in links if u not in have]
     return list(dict.fromkeys(urls))[:RELATED]
