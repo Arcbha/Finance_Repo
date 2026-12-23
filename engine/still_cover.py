@@ -4,7 +4,7 @@
 Decision card of 2026-12-23, "Finish a post with a still cover when both animation clips are refused?" → "Yes, finish as needs-repair"
 (taken on Archit's standing "take the recommended option", 23 Dec): "The post is built and reviewed with a still cover, marked
 needs-repair with the missing animation named. You decide whether to post it or ask for a new clip." Test 20 the same evening bought two
-clips of a small kite, both were refused, and a post with nothing else wrong ended with no post (E-163).
+clips of a small kite, both were refused, and a post with nothing else wrong ended with no post (E-165).
 
 Only the loop stage's own case: poster.py judged and refused the first take and the one new take of the repair round (clips_refused in
 the round's record), and nothing else is open. A provider that never delivered, a crash, any other finding and a clip the *review*

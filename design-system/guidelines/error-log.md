@@ -1662,7 +1662,7 @@ the reader wanted gone.
 that pull against each other are asked as one.
 **Check.** `engine/test_repair_round.py` (last two).
 
-## E-163 · 2026-12-23 · Two refused cover clips ended a finished post with no post
+## E-165 · 2026-12-23 · Two refused cover clips ended a finished post with no post
 **Symptom.** Test 20 (premarket-2026-12-23-v9): render passed, then both Seedance takes were refused (5% of the frame moved at the peak,
 the floor is 6%; the kite also flew through the headline) and the post stopped, $0.18 spent.
 **Cause.** The creative brief let a small free-flying thing be the cover's motion, and nothing followed a second refused take.
