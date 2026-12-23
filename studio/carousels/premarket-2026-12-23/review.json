@@ -1,31 +1,51 @@
 {
  "slug": "premarket-2026-12-23",
- "export": "47d2fe0a353714e1",
+ "export": "83d27fc56ea4fd90",
  "defects": [
   {
    "slide": 2,
    "area": "reader",
-   "what": "“GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00 in futures.”: I had to guess why this is on an oil slide, and how the 25,488.00 futures close relates to the Nifty close of 25,465.20 on slide 1. Compared with that figure, 25,478.00 looks like a rise, not "
+   "what": "“GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00 in futures.”: It jumps from oil to Nifty futures without saying how they connect. I also had to guess why the previous close here (25,488.00) differs from Nifty's close of 25,465.20 on the cover."
   },
   {
-   "slide": 2,
-   "area": "desk",
-   "what": "Delete the sentence \"GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00 in futures.\" and keep \"Brent (the world oil price) rose for the fifth session on Middle East tensions.\""
-  },
-  {
-   "slide": 5,
-   "area": "desk",
-   "what": "Replace the headline with \"Vedanta Aluminium Metal sets buyback at ₹425 per share\" so the full listed name appears before slide 6."
-  },
-  {
-   "slide": 6,
+   "slide": 3,
    "area": "reader",
-   "what": "“Vedanta Aluminium Metal shares closed at ₹343.75”: Slide 5 and the line below this headline say 'Vedanta Aluminium', so I had to guess that 'Vedanta Aluminium Metal' is the same company."
+   "what": "“Picture of a red hot-air balloon above the headline \"Advanced Micro Devices falls 8% in chip selloff\"”: I could not tell what a hot-air balloon has to do with AMD or a chip selloff."
   },
   {
-   "slide": 7,
+   "slide": 3,
+   "area": "reader",
+   "what": "“Follow The Rupee Magazine for your morning market brief”: A sign-off appears on slide 3 of 8, so I had to guess whether the carousel or the story was ending."
+  },
+  {
+   "slide": 3,
+   "area": "repeat",
+   "what": "8% told on slides [3, 3]: The headline, subhead and body all say AMD fell in the chip selloff, and the body adds no reason."
+  },
+  {
+   "slide": 3,
    "area": "desk",
-   "what": "Replace the headline \"Brent rally puts company costs in focus\" with \"Costlier crude puts company costs in focus\", as the last review asked."
+   "what": "Replace the body, 'AMD (the US chipmaker) fell as part of Tuesday's wider semiconductor selloff.', with 'AMD designs processors used in computers and data centres.' Keep the follow footer."
+  },
+  {
+   "slide": 3,
+   "area": "desk",
+   "what": "Replace the hot-air balloon picture with a close-up of a computer processor on a circuit board, with no brand marks or text."
+  },
+  {
+   "slide": 4,
+   "area": "reader",
+   "what": "“Indian retail investors enter today after a weaker Nifty session.”: I had to guess whether \"enter today\" means starting the trading day or buying into the market."
+  },
+  {
+   "slide": 4,
+   "area": "repeat",
+   "what": "97.35 points told on slides [1, 4]: Slide 1 already said the Nifty fell on Tuesday and that today starts from the lower close; slide 4 mainly restates this in points and adds a definition."
+  },
+  {
+   "slide": 8,
+   "area": "repeat",
+   "what": "Follow The Rupee Magazine told on slides [3, 8]: The same follow request appears on both slides with nothing new."
   }
  ]
 }

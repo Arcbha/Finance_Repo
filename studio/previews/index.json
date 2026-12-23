@@ -727,7 +727,7 @@
     }
    ],
    "caption": "Oil is getting costlier, US chip shares are falling, and Vedanta Aluminium has a buyback on the table.",
-   "rendered": "2026-12-23T20:58:52Z",
+   "rendered": "2026-12-23T21:28:15Z",
    "created": "2026-12-23T01:38:57Z",
    "coverOptions": {
     "poster": "premarket-2026-12-23-cover",
@@ -756,39 +756,39 @@
     ]
    },
    "cost": {
-    "session_pct": 2.0,
-    "weekly_pct": 1.0,
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
      "main"
     ],
     "by_account": {
      "main": {
-      "session_pct": 2.0,
-      "weekly_pct": 1.0,
-      "minutes": 0.9
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.8
      }
     },
     "tokens": {
      "input": 12,
-     "output": 7129,
-     "cache_read": 25994,
-     "cache_write": 38648,
-     "total": 71783
+     "output": 7592,
+     "cache_read": 24094,
+     "cache_write": 36776,
+     "total": 68474
     },
-    "minutes": 0.9,
+    "minutes": 0.8,
     "failovers": 0,
-    "finished": "2026-12-23T20:59:18+00:00",
+    "finished": "2026-12-23T21:28:39+00:00",
     "kind": "revise",
-    "total_pct": 11.0,
-    "runs": 10
+    "total_pct": 12.0,
+    "runs": 11
    },
    "state": "needs-repair",
    "issues": [
     "Pending review: visual freshness",
-    "desk: slide 2: Delete the sentence \"GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00 in futures.\" and keep \"Brent (the world oil price) rose for the fifth s",
-    "desk: slide 7: Replace the headline \"Brent rally puts company costs in focus\" with \"Costlier crude puts company costs in focus\", as the last review asked.",
-    "desk: slide 5: Replace the headline with \"Vedanta Aluminium Metal sets buyback at ₹425 per share\" so the full listed name appears before slide 6."
+    "reader score 3 < 4",
+    "desk: slide 3: Replace the body, 'AMD (the US chipmaker) fell as part of Tuesday's wider semiconductor selloff.', with 'AMD designs processors used in computers and data centres.' Keep the follow foot",
+    "desk: slide 3: Replace the hot-air balloon picture with a close-up of a computer processor on a circuit board, with no brand marks or text."
    ]
   },
   {

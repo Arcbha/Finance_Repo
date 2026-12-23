@@ -2,25 +2,25 @@
   "step": "review",
   "status": "failed",
   "problems": [
-    "desk: slide 2: Delete the sentence \"GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00 in futures.\" and keep \"Brent (the world oil price) rose for the fifth session on Middle East tensions.\"",
-    "desk: slide 7: Replace the headline \"Brent rally puts company costs in focus\" with \"Costlier crude puts company costs in focus\", as the last review asked.",
-    "desk: slide 5: Replace the headline with \"Vedanta Aluminium Metal sets buyback at ₹425 per share\" so the full listed name appears before slide 6."
+    "reader score 3 < 4",
+    "desk: slide 3: Replace the body, 'AMD (the US chipmaker) fell as part of Tuesday's wider semiconductor selloff.', with 'AMD designs processors used in computers and data centres.' Keep the follow footer.",
+    "desk: slide 3: Replace the hot-air balloon picture with a close-up of a computer processor on a circuit board, with no brand marks or text."
   ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 32.3,
+      "seconds": 30.3,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/audit.txt": "86d39c595c70d6bc1b575286ca7df6b4397e4f97cd423c7741d412c23def6956"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/audit.txt": "6d8efca68fe3b9398de56e89b15e233f779848fc3191f510e8be9b92e34a1cab"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/desk.md": "23610296e7b2aad6e45117050fe9d8fb64cc682560a4556f55f95b7e5499824e",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/cold-read.json": "a7a6e75fe0007777493d7950b0a8e8bd6703b2830a53e70b19cda4757efc9d35"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/desk.md": "4c0b38da57db872b1f40480ff23d8b62d2c9846670b8756dc6f1d315eae0a8b7",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/cold-read.json": "7e4de2acc69eace7debf8aabcab59b757b334973089821969646dc065d9aec60"
   },
-  "at": "2026-12-23T20:59:25+00:00",
-  "req": "build-20261224-022204-premarket-2026-12-23",
-  "attempt": "51435531609.1"
+  "at": "2026-12-23T21:28:45+00:00",
+  "req": "build-20261224-025147-premarket-2026-12-23",
+  "attempt": "51441168771.1"
 }

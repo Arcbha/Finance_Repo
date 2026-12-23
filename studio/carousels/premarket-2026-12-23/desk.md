@@ -124,3 +124,30 @@ Why: The printed figures match the pack, but the GIFT Nifty line is still unclea
 Cold read: FAIL — 3 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 4 fixes
+
+## Final · combined review (2026-12-23T21:27:14+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 47d2fe0a353714e1
+
+- Fix slide 4: Replace the body's first sentence, 'Nifty 50 is the index of India's top 50 companies by market value.', with 'Nifty 50 is an index of 50 large, actively traded Indian companies.' Keep the second sentence.
+- Fix slide 5: Use the full company name in the headline: 'Vedanta Aluminium Metal sets ₹425 buyback price'. Set the dek to: 'The board approved a ₹3,400 crore buyback. Vedanta Aluminium shareholders on record on Tuesday, 29 December, can take part.'
+- Fix slide 3: Replace the body, which repeats the dek, with: 'AMD is a US company that designs computer chips. Semiconductor is another word for chip.' Keep the follow footer.
+
+Why: The figures and dates match the pack, but slide 4 oversimplifies how Nifty 50 is made up, slide 5's headline shortens the company name and slide 3's body repeats its dek.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 4 fixes
+
+## Final · combined review (2026-12-23T21:28:45+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 83d27fc56ea4fd90
+
+- Fix slide 3: Replace the body, 'AMD (the US chipmaker) fell as part of Tuesday's wider semiconductor selloff.', with 'AMD designs processors used in computers and data centres.' Keep the follow footer.
+- Fix slide 3: Replace the hot-air balloon picture with a close-up of a computer processor on a circuit board, with no brand marks or text.
+
+Why: The figures and dates on slides 3, 4 and 5 match the pack, but slide 3's body still repeats its dek and its picture has no clear link to chips.
+Cold read: FAIL — 6 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 3 fixes

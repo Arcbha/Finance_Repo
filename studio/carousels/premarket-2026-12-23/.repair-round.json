@@ -1,30 +1,34 @@
 {
- "at": "2026-12-23T20:58:53+00:00",
- "req": "build-20261224-022204-premarket-2026-12-23",
- "attempt": "51435531609.1",
+ "at": "2026-12-23T21:28:15+00:00",
+ "req": "build-20261224-025147-premarket-2026-12-23",
+ "attempt": "51441168771.1",
  "asked": true,
  "stages": {
   "review": {
    "status": "done",
    "fixed": [
-    "slide 5: “The board approved purchases worth ₹3,400 crore; shareholders must hold the shares by Tuesday, 29 December.” → “The board approved purchases worth ₹3,400 crore; the record date is Tuesday, 29 December.”",
-    "slide 7: “Brent above $91 lifts fuel costs” → “Brent above $91 could lift fuel costs”",
-    "slide 2: the GIFT Nifty sentence says whose previous close it prints",
-    "slide 5: dek, copy rewritten",
-    "slide 6: dek rewritten",
-    "slide 7: heading, dek, bullets rewritten"
+    "slide 4: copy rewritten",
+    "slide 5: heading, dek, copy rewritten",
+    "slide 3: dek rewritten"
    ],
-   "left": [],
+   "left": [
+    {
+     "owner": "copy",
+     "slide": 2,
+     "what": "reader: “GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00 in futures.” — It jumps from oil to Nifty futures without saying how they connect. I also had to guess why the previous close here (25,488.00) differs from Nifty's close of 25,465.20 on the cover.",
+     "drop": []
+    }
+   ],
    "asked": true,
    "retry": true,
    "seen": {
     "01.mp4": "70603f69251f1a19bb92cf6ae2a27d550dd26c4fe30d34fc24c90958c0689773",
-    "02.png": "11c9a58eabc7530e0b55c5138181d7911a34cc601e1477a6d6ea77dc3ca153d0",
+    "02.png": "43930f6b00770c284a452849f432c75e109f9362b03b1b694629beba396a45ed",
     "03.png": "79fbf5e844aadf69b543ccfb06d6b293db7bf0570944bcef1e7096764662f2db",
     "04.png": "1251f52442dcbbc55535ee18f7f33fe8222ed06995f1ee1a127f7d8171c79681",
-    "05.png": "628bf751e3c2cfbdc258c27b165e3d593ecf68ee8c3af4a6ed530e9b901144e0",
-    "06.png": "84ce26fced378518dcfe598a85d1ce67676ca1eb8deb82245e69a152b065f88f",
-    "07.png": "b3007babd0610f6d587bc2181542a8d9528d2193e74e0179a34e484d68e1940c",
+    "05.png": "d4a3befeeca6aa1d44fdb62640a00269f6c4c24e2bd0ae3557daffc378d0644b",
+    "06.png": "b7f84a52a65e72bb8f1f8508146a3acf211a1e2294fff618f0647b323df21ede",
+    "07.png": "4d8c24c3f9bf1965dd4e3f1392f608fc7ba08bf9ec1f14ef220a3d9a7e189834",
     "08.png": "e2d418d79d4a5f45c57693840d3aa36cff599c8a248e4375404a145095057786"
    },
    "pictures": []

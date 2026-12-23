@@ -1,61 +1,77 @@
 {
-  "export": "47d2fe0a353714e1f630561cd8143516f4b3f13c52187028f68708be3933ba78",
+  "export": "83d27fc56ea4fd9048a248e4051fed9f03bd49958508748065109cb80f4bcbc3",
   "reader": "sonnet",
-  "at": "2026-12-23T20:59:22+00:00",
-  "what": "Brent crude rose above $91 a barrel for a fifth straight session, and Vedanta Aluminium's board approved a ₹3,400 crore buyback at ₹425 a share, with its stock last closing at ₹343.75.",
-  "why": "The slides say oil rose on Middle East tensions, but they give no reason for the buyback.",
-  "soWhat": "I should watch oil-dependent companies such as transport firms and paint makers for cost pressure, and if I hold Vedanta Aluminium shares by the 29 December record date I can take part in the buyback.",
+  "at": "2026-12-23T21:28:42+00:00",
+  "what": "On Tuesday AMD fell 8% as chip stocks sold off and the Nifty 50 fell 97.35 points, while Vedanta Aluminium Metal's board approved a ₹3,400 crore buyback at ₹425 a share.",
+  "why": "The slides say only that AMD fell as part of a wider semiconductor selloff, and give no reason for that selloff, the Nifty fall or the buyback.",
+  "soWhat": "I start the day after a weaker Nifty session, and if I hold Vedanta Aluminium Metal shares on record on 29 December I can take part in the buyback.",
   "score": 3,
   "confusions": [
     {
       "slide": 2,
       "line": "GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00 in futures.",
-      "why": "I had to guess why this is on an oil slide, and how the 25,488.00 futures close relates to the Nifty close of 25,465.20 on slide 1. Compared with that figure, 25,478.00 looks like a rise, not a fall."
+      "why": "It jumps from oil to Nifty futures without saying how they connect. I also had to guess why the previous close here (25,488.00) differs from Nifty's close of 25,465.20 on the cover."
     },
     {
-      "slide": 6,
-      "line": "Vedanta Aluminium Metal shares closed at ₹343.75",
-      "why": "Slide 5 and the line below this headline say 'Vedanta Aluminium', so I had to guess that 'Vedanta Aluminium Metal' is the same company."
+      "slide": 3,
+      "line": "Picture of a red hot-air balloon above the headline \"Advanced Micro Devices falls 8% in chip selloff\"",
+      "why": "I could not tell what a hot-air balloon has to do with AMD or a chip selloff."
+    },
+    {
+      "slide": 3,
+      "line": "Follow The Rupee Magazine for your morning market brief",
+      "why": "A sign-off appears on slide 3 of 8, so I had to guess whether the carousel or the story was ending."
+    },
+    {
+      "slide": 4,
+      "line": "Indian retail investors enter today after a weaker Nifty session.",
+      "why": "I had to guess whether \"enter today\" means starting the trading day or buying into the market."
     }
   ],
-  "repeats": [],
+  "repeats": [
+    {
+      "slides": [
+        3,
+        3
+      ],
+      "figure": "8%",
+      "why": "The headline, subhead and body all say AMD fell in the chip selloff, and the body adds no reason."
+    },
+    {
+      "slides": [
+        1,
+        4
+      ],
+      "figure": "97.35 points",
+      "why": "Slide 1 already said the Nifty fell on Tuesday and that today starts from the lower close; slide 4 mainly restates this in points and adds a definition."
+    },
+    {
+      "slides": [
+        3,
+        8
+      ],
+      "figure": "Follow The Rupee Magazine",
+      "why": "The same follow request appears on both slides with nothing new."
+    }
+  ],
   "desk": {
-    "rule": "I checked hardest the rule that no inner slide reprints another's figure, and slide 7 breaks it by repeating the $91 from slide 2 in both its headline and first bullet.",
-    "slide3": "",
+    "rule": "I checked the full listed company name rule hardest, and slide 5's headline breaks it by saying 'Vedanta Aluminium' where slide 6 says 'Vedanta Aluminium Metal'.",
     "figures": [
       {
-        "slide": 2,
-        "figure": "$91 a barrel",
-        "fact": "F12",
+        "slide": 3,
+        "figure": "8%",
+        "fact": "F11",
         "ok": true
       },
       {
-        "slide": 2,
-        "figure": "fifth session",
-        "fact": "F12",
-        "ok": true
-      },
-      {
-        "slide": 2,
-        "figure": "25,478.00",
-        "fact": "F90",
-        "ok": true
-      },
-      {
-        "slide": 2,
-        "figure": "-0.04%",
-        "fact": "F90",
-        "ok": true
-      },
-      {
-        "slide": 2,
-        "figure": "25,488.00",
-        "fact": "F90",
+        "slide": 4,
+        "figure": "97.35 points",
+        "fact": "F14",
         "ok": true
       },
       {
         "slide": 5,
-        "figure": "₹425 per share",
+        "figure": "₹425",
         "fact": "F01",
         "ok": true
       },
@@ -70,70 +86,48 @@
         "figure": "Tuesday, 29 December",
         "fact": "F03",
         "ok": true
-      },
-      {
-        "slide": 6,
-        "figure": "₹343.75",
-        "fact": "F05",
-        "ok": true
-      },
-      {
-        "slide": 6,
-        "figure": "0.39% lower on Tuesday",
-        "fact": "F05",
-        "ok": true
-      },
-      {
-        "slide": 6,
-        "figure": "8 crore shares",
-        "fact": "F02",
-        "ok": true
       }
     ],
     "fixes": [
       {
-        "slide": 2,
-        "change": "Delete the sentence \"GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00 in futures.\" and keep \"Brent (the world oil price) rose for the fifth session on Middle East tensions.\""
+        "slide": 3,
+        "change": "Replace the body, 'AMD (the US chipmaker) fell as part of Tuesday's wider semiconductor selloff.', with 'AMD designs processors used in computers and data centres.' Keep the follow footer."
       },
       {
-        "slide": 7,
-        "change": "Replace the headline \"Brent rally puts company costs in focus\" with \"Costlier crude puts company costs in focus\", as the last review asked."
-      },
-      {
-        "slide": 5,
-        "change": "Replace the headline with \"Vedanta Aluminium Metal sets buyback at ₹425 per share\" so the full listed name appears before slide 6."
+        "slide": 3,
+        "change": "Replace the hot-air balloon picture with a close-up of a computer processor on a circuit board, with no brand marks or text."
       }
     ],
+    "slide3": "The picture shows a red hot-air balloon and its basket against a pale sky, which does little to carry the words about AMD and a chip selloff, while the headline, dek, body and follow footer below it all read in full.",
     "voice": "PASS",
     "verdict": "FIX",
-    "why": "The printed figures match the pack, but the GIFT Nifty line is still unclear, the slide 7 headline change was not made and slide 5 shortens the company's name."
+    "why": "The figures and dates on slides 3, 4 and 5 match the pack, but slide 3's body still repeats its dek and its picture has no clear link to chips."
   },
   "freshness": {
     "elements": [
-      "slack hot air balloon tipped beside its basket on a frosted meadow, lower cover",
       "looping video cover over a photograph",
+      "tilted hot-air balloon touching down on a frosty meadow below the cover copy",
       "kicker line above a two-line headline in the upper left",
-      "top photo band above headline, dek and body (slides 2, 3, 4, 6, 7)",
-      "oil tanker and spreading wake seen from above (slide 2)",
-      "balloon neck and wicker basket seen from below, cropped by the band (slide 3)",
-      "lone figure walking down an aisle of desks under a wall of data screens (slide 4)",
-      "centred upright portrait card with name kicker beneath (slide 5)",
-      "stacked metal ingots in front of a smelter (slide 6)",
-      "centred headline and copy over a small round seal (slide 6)",
-      "fuel nozzle in a car's filler, shallow top band (slide 7)",
-      "three bulleted rows divided by hairline rules (slide 7)"
+      "full-width photo band above a left-aligned headline, dek and body",
+      "aerial tanker with a spreading wake",
+      "close crop of a balloon mouth and hanging basket",
+      "lone figure walking down an aisle of desks under a wall of screens",
+      "centred portrait photo with a name label above the headline",
+      "stacked metal ingots in front of a plant",
+      "centred text column ending in a small round badge",
+      "fuel nozzle close-up across the top band",
+      "three bullet rows divided by hairline rules"
     ],
     "resting_hits": [],
     "verdict": "PASS",
-    "why": "No element is resting, and the balloon cover and photo-band layout do not read as a rerun of the recent posts."
+    "why": "No element is resting, and the balloon and photo-band world looks clearly different from the recent illustrated posts."
   },
   "recheck": {
     "slides": [
-      2,
-      5,
-      6,
-      7
+      3,
+      4,
+      5
     ],
-    "first": "ea398a071efea6c8"
+    "first": "47d2fe0a353714e1"
   }
 }
