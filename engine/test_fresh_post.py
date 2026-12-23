@@ -171,3 +171,27 @@ def test_the_date_label_is_read_above_a_huge_headline(tmp_path, monkeypatch):
     assert carousel.date_label_problems(tmp_path, "premarket-2026-12-23", [{}]) == []
     assert carousel.date_label_problems(tmp_path, "premarket-2026-12-24", [{}])
     assert carousel.date_label_problems(tmp_path, "postmarket-2026-12-23", [{}])
+
+
+def test_a_redo_rewrites_only_the_slide_whose_words_fail(monkeypatch):
+    """v9's slide 3 had a heading, so a redo of the slides stage skipped it and the copy stage refused it for ever (E-135)"""
+    import slide_build
+    slides = [{"type": "cover"}] + [{"type": "statement", "heading": f"Slide {n}", "builtBy": "slide_build", "copy": ["fine"]} for n in (2, 3, 4)]
+    slides[2].update(copy=["old"], lockedCopy={"heading": "Slide 3"})             # as the planner leaves it
+    slides[3].update(copy=["old"], builtBy="editor")
+    spec, asked = {"slides": slides}, []
+    monkeypatch.setattr(slide_build, "load", lambda slug: spec)
+    monkeypatch.setattr(slide_build, "prepared", lambda s: False)
+    monkeypatch.setattr(slide_build, "facts", lambda slug: {})
+    monkeypatch.setattr(slide_build, "briefs", lambda slug: "")
+    monkeypatch.setattr(slide_build, "with_gift", lambda slug, s: None)
+    monkeypatch.setattr(slide_build, "save", lambda slug, s: None)
+    monkeypatch.setattr(slide_build, "log_row", lambda *a: None)
+    monkeypatch.setattr(slide_build.paid_calls, "settle", lambda *a: None)
+    monkeypatch.setattr(slide_build, "open_slides", lambda s, nums=None, overwrite=False: [2, 3, 4] if overwrite else [])
+    monkeypatch.setattr(slide_build, "problems", lambda n, s, *a: ["old words"] if s.get("copy") == ["old"] else [])
+    monkeypatch.setattr(slide_build, "request", lambda s, nums, pack, allowed, brief, fails, slug: asked.append((nums, fails)) or "ask")
+    answer = lambda msg: ({"3": {"copy": ["new"], "heading": "Another"}}, {})                          # noqa: E731
+    assert slide_build.plan("x", ask_fn=answer) == 0
+    assert asked == [([3], {3: ["old words"]})] and slides[2]["copy"] == ["new"] and slides[2]["heading"] == "Slide 3" and slides[3]["copy"] == ["old"]
+    assert slide_build.plan("x", ask_fn=answer) == 0 and len(asked) == 1          # all pass: nothing is asked

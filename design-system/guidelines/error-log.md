@@ -1410,3 +1410,11 @@ was plainly there. The repair round was then taken back for a fault the post did
 **Cause.** The label sits right above a huge headline. Read in 320 px bands at 1080 px, OCR took "Open" for "hat".
 **Rule.** A gate that reads by OCR and finds nothing looks again in narrow strips before it fails a post. The words it wants stay the same.
 **Check.** `test_fresh_post.py::test_the_date_label_is_read_above_a_huge_headline`.
+
+## E-135 · 2026-12-23 · A slide whose saved words fail could never be written again by a redo
+**Symptom.** premarket-2026-12-23-v9, slide 3 was written before two copy gates were read at that stage. A redo of `slides` said "no open
+slides", and the copy stage then refused the same words every time.
+**Cause.** `slide_build.plan` called a slide finished when it had a heading, whatever its words said.
+**Rule.** With no slide left to write, `plan` checks the ones it wrote and asks again for those that fail, with the reasons. The
+planner's locked heading and dek stay, and so do slides it did not write.
+**Check.** `test_fresh_post.py::test_a_redo_rewrites_only_the_slide_whose_words_fail`.
