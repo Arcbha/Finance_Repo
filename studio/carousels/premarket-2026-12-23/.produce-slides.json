@@ -1,22 +1,26 @@
 {
   "step": "slides",
-  "status": "done",
-  "problems": [],
+  "status": "failed",
+  "problems": [
+    "· slide 6 could be clearer (not blocking): “Vedanta Aluminium shares closed at ₹343.75 on Tuesday, below” prints 343.75 a second time on this slide: say what it means instead",
+    "2 DeepSeek call(s), 4467 in / 3263 out → carousel.json",
+    "STILL FAILING (repair.py / a fix stage takes these): slide 3: % of what? 'AMD lost 8% on Tuesday as chip stocks fe' (name it with the word of: “17% of …”); slide 4: a metaphor picture on a body slide — body slides show the real thing (the market, the company, the place, the leader); slide 5: a metaphor picture on a body slide — body slides show the real thing (the market, the company, the place, the leader); slide 6: a metaphor picture on a body slide — body slides show the real thing (the market, the company, the place, the leader); slide 7: layout centered-poster repeats the next slide's · a metaphor picture on a body slide — body slides show the real thing (the market, the company, the place, the leader)"
+  ],
   "calls": [
     {
       "model": "deepseek",
-      "seconds": 9.3,
-      "rc": 0
+      "seconds": 22.0,
+      "rc": 3
     }
   ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/facts.json": "2eede078b0b041e79f3a5f22777ae8243e9b2a05f1b896fc855e8b13ad8dc325",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/carousel.json": "d63a09185496763f8be4d8b2cdfec83abf977cd0878668bddfa910d97b74e238"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/carousel.json": "96e6bc975555f2704ad1b6458c68f3efa7382d2f6f4ebd4618e90fa3f930189a"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/carousel.json": "d63a09185496763f8be4d8b2cdfec83abf977cd0878668bddfa910d97b74e238"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/carousel.json": "96e6bc975555f2704ad1b6458c68f3efa7382d2f6f4ebd4618e90fa3f930189a"
   },
-  "at": "2026-12-23T01:40:47+00:00",
-  "req": "build-20261223-070248-premarket-2026-12-23",
-  "attempt": "51219747160.1"
+  "at": "2026-12-23T13:05:44+00:00",
+  "req": "build-20261223-182518-premarket-2026-12-23",
+  "attempt": "51338382580.1"
 }

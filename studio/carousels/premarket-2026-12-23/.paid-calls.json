@@ -427,5 +427,21 @@
   "at": "2026-12-23T12:21:50+00:00",
   "req": "build-20261223-163320-premarket-2026-12-23",
   "attempt": "51329290556.1"
+ },
+ "slides-dbb2c6073c4387dce15b": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-23T13:05:22+00:00",
+  "req": "build-20261223-182518-premarket-2026-12-23",
+  "attempt": "51338382580.1"
+ },
+ "slides-b805fb05eac62f0357f4": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-23T13:05:31+00:00",
+  "req": "build-20261223-182518-premarket-2026-12-23",
+  "attempt": "51338382580.1"
  }
 }
