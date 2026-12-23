@@ -89,10 +89,13 @@ class Discovery(unittest.TestCase):
             "S&P 500 closed at 7196.60 on Thu 17 Dec 2026.",
             "Nifty 50 closed at 25660.25 on Thu 17 Dec 2026 (compare: Within a 25,500–26,000 range).",
             "Nifty 50 closed at 25,812.40 on Thu 17 Dec 2026.",
-            "S&P 500 closed at 7196.60 on Thu 17 Dec 2026, up 3.19%.")]
+            "S&P 500 closed at 7196.60 on Thu 17 Dec 2026, up 3.19%.",
+            "The Nifty 50 closed at 25660.25 on Thu 17 Dec 2026, ending largely flat in a volatile session.")]
         src.corroborate(rows, quotes)
-        self.assertEqual([r["status"] for r in rows], ["OK", "OK", "DROPPED", "OK"])
+        self.assertEqual([r["status"] for r in rows], ["OK", "OK", "DROPPED", "OK", "OK"])
         self.assertEqual(rows[0]["text"], "S&P 500 closed at 7,196.60 on Thu 17 Dec 2026, up 3.19% from the previous close.")
         self.assertIn("25,660.25 on Thu 17 Dec 2026, down 0.03% from the previous close", rows[1]["text"])
         self.assertIn("3.19%", rows[0]["figures"])
         self.assertTrue(rows[3]["text"].endswith("up 3.19%."))
+        self.assertEqual(rows[4]["text"], "The Nifty 50 closed at 25,660.25 on Thu 17 Dec 2026, down 0.03% from the previous close, "
+                                          "ending largely flat in a volatile session.")

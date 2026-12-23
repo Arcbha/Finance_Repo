@@ -103,19 +103,21 @@ DAY = re.compile(r"\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|De
 NOT_CLOSE = re.compile(r"\b(futures?|intraday|gift|sgx|pre-?market|opened|opening|at one point|session high|session low)\b", re.I)
 
 
-CLOSE = re.compile(r"[A-Z][\w&. ]{2,40} (?:closed|ended) at [\d,.]+(?: points)? on (?:[A-Z][a-z]{2,8},? )?\d{1,2} [A-Z][a-z]+(?: \d{4})?\.?")
+CLOSE = re.compile(r"(?:The )?[A-Z][\w&. ]{2,40} (?:closed|ended) at [\d,.]*\d(?: points)? on (?:[A-Z][a-z]{2,8},? )?\d{1,2} [A-Z][a-z]+(?: \d{4})?(?=[.,;]|\s*\(compare|$)")
 
 
 def with_change(row, quote):
     """the close with its day's change, both from the exchange's own data. A bare level says nothing: test 21 wrote four slides like
     "S&P 500 closes at 7196.60" on a day it rose 3.19% (E-176)"""
     import fact_pack
-    m = re.match(r"(.*?\bat )([\d,.]*\d)(.*?)\.?(\s*\(compare: .*)?$", row["text"])
+    head = CLOSE.match(row["text"])
+    m = head and re.match(r"(.*?\bat )([\d,.]*\d)(.*)$", head[0])
     change = float(quote["change"].rstrip("%"))
     if not m or "%" in row["text"]:
         return
     move = f"{'up' if change > 0 else 'down'} {abs(change):.2f}% from the previous close" if abs(change) >= 0.005 else "unchanged"
-    row["text"] = f"{m[1]}{float(quote['close']):,.2f}{m[3]}, {move}.{m[4] or ''}"
+    tail = row["text"][head.end():]
+    row["text"] = f"{m[1]}{float(quote['close']):,.2f}{m[3]}, {move}" + (tail if tail.strip(" .") else ".")
     row["figures"] = sorted("".join(x) for x in fact_pack.norm_figs(row["text"]))
 
 
@@ -176,7 +178,7 @@ def corroborate(rows, quotes):
             bare_close = re.fullmatch(re.escape(q["name"]) + r" (?:closed|ended) at [\d,.]+ on \d{1,2} [a-z]+(?: \d{4})?\.?", text, re.I)
             if len(mine) == len(figures) and bare_close:
                 row.update(status="OK", reason="dated_market_close")
-            if bare_close or re.fullmatch(CLOSE, text):
+            if CLOSE.match(row["text"]):
                 with_change(row, q)
 
 
