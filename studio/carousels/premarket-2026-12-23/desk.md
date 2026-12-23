@@ -68,3 +68,17 @@ Why: The figures and dates hold, but slide 7 claims more than the pack confirms 
 Cold read: FAIL — 7 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 4 fixes
+
+## Final · combined review (2026-12-23T18:15:58+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 96cbbab4fa823943
+
+- Fix slide 7: Change the headline to 'Brent above $91 puts fuel costs in focus' and the first bullet to 'Brent climbed above $91 a barrel on Tuesday.' Change the second bullet to 'Paint makers use oil-based inputs, and transport firms buy fuel. Watch their costs.'
+- Fix slide 5: Change the dek to 'The board approved purchases worth ₹3,400 crore. For Vedanta Aluminium shareholders, the record date is Tuesday, 29 December.'
+- Fix slide 4: Change the first body sentence to 'Nifty 50 is an index of 50 large companies listed on the National Stock Exchange.'
+
+Why: The figures and dates hold, but slide 7 overstates the oil fact, slide 5 never links 29 December to the record date, and slide 4 wrongly defines Nifty 50 as the top 50 by market value.
+Cold read: FAIL — 9 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 4 fixes

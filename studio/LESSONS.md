@@ -127,6 +127,12 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 - **Cleared before** on midday-2026-12-19-cover by changing: `dek` → Index-fund weight is not a view on price. Nuvama sees $320 million of buying.; `facts[0].cite` → NSE market data 2026; story notes.md; `facts[0].text` → 33%; `facts[1].cite` → Nuvama estimate; story notes.md
 - **Cleared before** on premarket-2026-12-23-cover by changing: `facts[0].cite` → notes.md F14; `facts[0].text` → 0.38%; `facts[1].cite` → notes.md F14; `facts[1].text` → 97.35
 
+## Voice not copied — failed in 3 of the last 10 posts
+- **Needs:** no run of 4 words (≥ 2 content words) or any 6 words lifted from the voice pages (studio/voice/README.md)
+- **Last seen:** premarket-2026-12-23 — “on the national stock” (page 20261209-173831-z)
+- **Cleared before** on evening-2026-12-18 by changing: `slides[0].dek` → Five members backed a 50 bps repo hike to 6%. One asked for 25 bps, one kept a n; `slides[0].kind` → cover; `slides[0].title` → Governor Malhotra wanted a sharper hike; one member said stop; `slides[1].chartArea` → 0.58
+- **Cleared before** on premarket-2026-12-23 by changing: `slides[2].copy[0]` → AMD (the US chipmaker) fell as part of Tuesday's wider semiconductor selloff.; `slides[3].copy[0]` → Nifty 50 is the index of India's top 50 companies by market value. Many funds th; `slides[4].copy[0]` → A buyback (the company buying back its own shares) was approved by the board on 
+
 ## Follow slide — failed in 3 of the last 10 posts
 - **Needs:** the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), "Follow The Rupee Magazine", no figures, ≤ 24 words (studio/follow/README.md)
 - **Last seen:** midday-2026-12-21 — figures on the follow slide (it is solo: the numbers stay in the story slides)
