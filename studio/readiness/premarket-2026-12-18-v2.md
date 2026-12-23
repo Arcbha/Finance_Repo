@@ -1,8 +1,8 @@
-# Readiness · premarket-2026-12-18-v2 · 2026-12-23T23:01+05:30
+# Readiness · premarket-2026-12-18-v2 · 2026-12-24T01:43+05:30
 
 **optimised trial** · model calls for this report: 0
 
-Deployed: `71052532` build-now: running build-20261223-223232-premarket-2026-12-18-v2 (2026-12-23T22:59:59+05:30)
+Deployed: `f287fc85` build-now: running build-20261224-013614-premarket-2026-12-18-v2 (2026-12-24T01:42:07+05:30)
 
 ## Deployed pieces
 - ✓ PR 4 · execution limits (Sol/Sonnet/Opus)
@@ -24,6 +24,7 @@ Deployed: `71052532` build-now: running build-20261223-223232-premarket-2026-12-
 - copy: Python
 - creative: Opus, structured call (≤ 2)
 - layout: Python
+- dry: Python
 - options: Seedream pictures, ordered by Python
 - pick: Python
 - art: Seedream pictures, ordered by Python
