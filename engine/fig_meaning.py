@@ -48,7 +48,9 @@ def named_clauses(text):
 
 
 def names(clause):
-    return {w.strip(".'’") for w in NAME.findall(clause) if w.strip(".'’") not in NOT_NAME}
+    # "Tuesday's" is a day, not an owner, and "AI" owns no figure: "Nvidia was one of the biggest drags, with shares of the
+    # artificial intelligence (AI) chipmaker falling 5.3%" is Nvidia's fall (2026-12-23: the lead story's fact was dropped)
+    return {w.strip(".'’") for w in NAME.findall(clause) if re.sub(r"['’]s$", "", w.strip(".'’")) not in NOT_NAME | {"AI"}}
 
 
 # one name, many spellings (2026-12-18 discovery bench: 0 of 9 facts verified — the fact said "FIIs", the source "foreign

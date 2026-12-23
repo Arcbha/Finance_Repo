@@ -32,6 +32,6 @@ def test_which_upscaler(tmp_path, monkeypatch, folder, width, on, fast):
     assert ("--lanczos" in seen[0]) is fast
 
 
-def test_on_only_for_the_test_post():
-    assert post_budget.phase_on("14_fast_cover_upscale", "premarket-2026-12-22")
-    assert not post_budget.phase_on("14_fast_cover_upscale", "premarket-2026-12-23")
+def test_on_for_every_post():
+    """the editor chose the fast look for live posts, 2026-12-23"""
+    assert post_budget.phase_on("14_fast_cover_upscale", "premarket-2026-12-24")

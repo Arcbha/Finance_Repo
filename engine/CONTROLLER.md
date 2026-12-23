@@ -37,7 +37,7 @@ current. Paid steps (Seedream, Seedance) run only from the controller, never fro
 |---|---|---|---|---|
 | 1 | picks | menu (deepdive menu / morning.py) | Sol, one structured call over the fetched feed | 1 call |
 | 2 | facts | `fact_pack.py sources` + `draft` (built, off: 3_fact_pack) | Flash, one call; engine verifies every figure in ≥ 2 sources | 1–3 calls |
-| 3 | plan | `editorial_coordinator.py` (trial) | Sol (Sonnet fallback), 1–3 bare calls | 1–3 % Codex |
+| 3 | plan | `editorial_coordinator.py` (trial) | Sol (Sonnet fallback), 1 bare call + 1 correction | 1–3 % Codex |
 | 4 | creative | `creative_director.py` (built 2026-12-19; bench C3 PASS 8/8, first pass 6/8; cover dry run on saved assets PASS; off) | Opus, 1 bare call (+1 repair): cover-spec.json + color.json + cover-strategy.md | 2–5 % Claude |
 | 5 | cover | `cover_build.py options` / `finish` (built, off: 4_cover_build) + Seedream | none | 0 Flash calls |
 | 6 | slides | `slide_build.py plan` (built, off: 2_slide_build; bench 44/47 slides valid at ~$0.001 an edition) | Flash, 1 call + ≤ 2 re-asks | 1–3 calls |
@@ -51,7 +51,7 @@ A step that cannot finish blocks with its problems; it never hands the post to a
 
 ## Execution limits (PR 4, 2026-12-21)
 
-`engine/call_limits.py` holds the Claude-track caps in code: plan ≤ 3 bare calls (Sol, Sonnet only when Sol is limited or has
+`engine/call_limits.py` holds the Claude-track caps in code: plan ≤ 2 bare calls (one plan, one correction; Sol, Sonnet only when Sol is limited or has
 no login), creative ≤ 2 Opus calls (one with the three sheets, one text-only repair; both cover options in the first), review
 1 Sonnet call (Read only, on the exports: fresh read → freshness → desk final, the facts read last from desk-pack.md). Each call
 has a turn cap (`--max-turns`) and no fail-retry on another account. Config may lower a cap, never raise it. A fallback is
@@ -116,7 +116,7 @@ Paid requests (2026-12-23, E-118): `.produce-<stage>.json` says a stage finished
 and holds the reply until the stage has used it (`engine/paid_calls.py`: sent → answered → kept or rejected). A crash after the
 answer replays it. Pictures and clips keep `*-sent.json` beside the file. `controller_redo` buys a fresh answer once per build request.
 
-Interrupted builds (2026-12-23, E-139): every paid answer, picture and finished stage is also pushed to the branch `run-save` while the
+Interrupted builds (2026-12-23, E-143): every paid answer, picture and finished stage is also pushed to the branch `run-save` while the
 build runs (`engine/run_save.py`), so a machine that goes before "Save to main" loses at most the request it was waiting for. The next
 run takes the files back only when main's copy of the post has not changed since. Offline proof, nothing bought:
 `python3 engine/rehearse_crash.py <slug>` (killed at about 40 points, resumed each time) and the same with `--lost`.
