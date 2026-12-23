@@ -836,3 +836,26 @@ def test_other_open_gates_or_this_requests_own_round_leave_the_loop_alone(cover,
     refused_loop(cover, monkeypatch)
     rr.save(cover.d, "review", {"status": "done", "left": []})
     assert rr.loop_again(SLUG, cover.d) == "" and not cover.ran
+
+
+# ---- run 7 of premarket-2026-12-23: slide 7's rewrite was right and five words too long (E-162)
+
+def test_a_rewrite_that_is_only_too_long_gets_a_third_short_try(post, monkeypatch):
+    desk(post, "Say plainly what a share sale does.")
+    long = {"2": {"set": {"copy": ["Each old share is a smaller part of the company now " * 6 + "."]}}}
+    tries(post, monkeypatch, long, long, {"2": {"set": {"copy": ["Each old share is a smaller part now."]}}})
+    import slide_build as sb
+    monkeypatch.setattr(rr, "complaints", lambda spec, n, pack: {
+        "long": f"{sb.visible_words(x)} words on the slide (≤ 38)" for x in [spec["slides"][n - 1]] if sb.visible_words(x) > 38})
+    got = rr.after_failure(SLUG, "review")
+    assert got["retry"] and len(post.asked) == 3 and '"words_for_may_change"' in post.asked[2]
+    assert words(post)[1]["copy"] == ["Each old share is a smaller part now."]
+
+
+def test_the_desks_wording_and_the_readers_repeat_are_one_ask(post):
+    read(post, repeats=[{"slides": [1, 2], "figure": "₹800", "why": "twice"}],
+         desk={"verdict": "FIX", "voice": "PASS", "figures": [], "fixes": [{"slide": 2, "change": "Set the headline to 'Shares sold at ₹800'."}]})
+    spec = json.loads((post.d / "carousel.json").read_text())
+    found = rr.review_findings(post.d, spec)
+    at = [f for f in found if "told twice" in f["what"]]
+    assert at and [("say it without 800" in f["what"]) for f in found if f["what"].startswith("desk: Set")] == [at[0]["slide"] == 2]

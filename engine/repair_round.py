@@ -50,8 +50,8 @@ Rules: every figure exactly as the slide or its facts print it (no new number, n
 worked out, no rounding, no new date or clock time), and keep every figure
 unless a finding asks to remove it; keep a figure's direction; keep company names in full and the slide's `who` in the words;
 never name or hint at a news outlet; plain full sentences a 12-year-old could repeat; a heading is at most 12 words and says what
-happened; a dek is 1-2 sentences, at most 26 words and 16 words a sentence, and never repeats the heading; respect word_limit over
-heading, dek and body together; sentence case, no emoji, no exclamation, no advice to buy or sell. Lists keep their number of
+happened; a dek is 1-2 sentences, at most 26 words and 16 words a sentence, and never repeats the heading; all the fields
+in may_change together stay within words_for_may_change (count the ones you leave as they are; a longer body needs a shorter dek); sentence case, no emoji, no exclamation, no advice to buy or sell. Lists keep their number of
 entries, but a paragraph (`copy`) may drop a line that says nothing new; for rows only the `name` may change, in the same order.
 A line in `stays_as_it_is` is printed below your `copy`: never repeat it. A slide with `refused` failed its checks with `your_answer`: answer it again without that fault.
 Slide 1 is the cover: its `claim` and `dek` are lists of printed lines. Return them as lists with no more lines than now and no
@@ -461,7 +461,11 @@ def review_findings(d, spec):
     for f in desk.get("fixes") or []:
         n, change = f.get("slide"), str(f.get("change", ""))
         owner = words_owner(d, spec, n)
-        out.append(finding(art_owner(d, spec, n, change) if owner == "copy" and PICTURE.search(change) else owner, f"desk: {change}", n))
+        # the desk's wording may print the very figure the reader wants told once: run 7 of premarket-2026-12-23 asked for "Brent
+        # above $91 puts …" and for $91 to go, in one answer (E-162)
+        twice = {x for g in out if g["slide"] == n and "is told twice" in g["what"] for x in g["drop"]} & repair.numbers(change)
+        note = f" [say it without {', '.join(sorted(twice))}: another slide already prints it]" if twice else ""
+        out.append(finding(art_owner(d, spec, n, change) if owner == "copy" and PICTURE.search(change) else owner, f"desk: {change}{note}", n))
     for f in desk.get("figures") or []:
         if isinstance(f, dict) and (not f.get("ok") or str(f.get("fact", "none")).strip().lower() in ("", "none")):
             fig, n = repair.numbers(str(f.get("figure", ""))), f.get("slide")
@@ -623,6 +627,9 @@ def request(spec, per_slide, pack, cover=None, again=None):
         rows.append({"n": n, "findings": what, "may_change": may + ([body] if s.get(body) else []),
                      "word_limit": slide_build.slide_word_limit(s), "words_now": slide_build.visible_words(s), "who": s.get("who"),
                      "slide": shown, "facts": fact_rows(s, pack) + list(named_facts(s, found, pack).values())})
+        fixed = {k: v for k, v in s.items() if k not in rows[-1]["may_change"]}
+        rows[-1]["words_for_may_change"] = rows[-1]["word_limit"] - slide_build.visible_words({**fixed, "block": s.get("block")}) \
+            - (slide_build.words(kept) if kept else 0)
         if kept:
             rows[-1]["stays_as_it_is"] = kept
         if again:
@@ -654,13 +661,23 @@ def book(d, name, usage):
         print(f"(step row not written: {exc})", file=sys.stderr)
 
 
+TOO_LONG = re.compile(r"\d+ words (?:on the slide|exceed)")
+
+
 def copy_fixes(d, spec, per_slide, cover=None):
     """the round's model call, and one more for the slides whose answer was refused → ({slide: note}, {slide: why it was refused})"""
     import slide_build
     pack = slide_build.facts(Path(d).name)
-    done, again = {}, {}
-    for name in ("repair-round", "repair-round-again"):
+    done, again, all_again, left = {}, {}, {}, {}
+    for name in ("repair-round", "repair-round-again", "repair-round-short"):
         todo = {n: f for n, f in per_slide.items() if n not in done}
+        if name.endswith("short"):              # a third, small call only for a slide whose words were right and too many (E-162)
+            again = {n: a for n, a in again.items() if TOO_LONG.search(a[1])}
+            left = {n: a for n, a in all_again.items() if n not in again}
+            todo = {n: f for n, f in todo.items() if n in again}
+            if not todo:
+                again = left
+                break
         message = request(spec, todo, pack, cover, again)
         try:
             (answer, usage), key, reused = paid_calls.ask(d, name, "deepseek", [SYSTEM, message], lambda: send(message))
@@ -687,6 +704,8 @@ def copy_fixes(d, spec, per_slide, cover=None):
                             {} if reused else {"input": int(usage.get("input_tokens") or 0), "output": int(usage.get("output_tokens") or 0)},
                             "left" if again else "ok",
                             "; ".join(f"slide {n}: {w}" for n, w in {**fixed, **{n: w for n, (_, w) in again.items()}}.items()))
+        again.update(left)
+        all_again = dict(again)
         if not again:
             break
     return done, {n: why for n, (_, why) in again.items()}
@@ -729,7 +748,7 @@ def one_answer(spec, n, found, patch, pack, cover):
             return "", "changed a field that is not printed"
         if body in patch:
             old, new = len(s.get(body) or []), len(patch[body]) if isinstance(patch[body], list) else 0
-            if new != old and not (body == "copy" and 0 < new < old):
+            if new != old and not (body == "copy" and 0 < new <= max(old, 2)):
                 return "", f"{body} must be a list of {old} entries"
     drop = {x for f in found for x in f["drop"]}
     more = named_facts(s, found, pack)

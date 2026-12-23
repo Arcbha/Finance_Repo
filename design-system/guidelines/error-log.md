@@ -1653,3 +1653,11 @@ without the system packages when those can't come, and must open once before the
 sets the pages again when the stamp is missing or differs (free: no picture is bought). `rehearse.py --from render` starts on the
 saved pages as a resume does; it reproduced the GitHub failure without the fix and passes with it.
 **Check.** `test_fresh_post.py::test_pages_set_by_an_older_page_builder_are_set_again`.
+
+## E-162 · 2026-12-23 · One closing slide's rewrite, five words too long, stopped a post whose other findings were settled
+**Symptom.** Run 7 of premarket-2026-12-23: the repair settled slides 1, 3, 4, 5 and 6; slide 7 stayed at 43 words of 38 after two tries.
+**Cause.** The repair was told the slide's limit, not how many words its own fields may have, and the desk's wording printed the figure
+the reader wanted gone.
+**Rule.** The room is given for the fields the answer may change. A rewrite refused only for its length gets a third short call. Two findings
+that pull against each other are asked as one.
+**Check.** `engine/test_repair_round.py` (last two).
