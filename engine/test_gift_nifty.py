@@ -79,3 +79,11 @@ def test_apply_replaces_an_older_reading_in_the_fact(monkeypatch):
     gift_nifty.apply("premarket-2099-01-02", slides)
     assert "+0.33%" in slides[1]["fact"] and "+0.28%" not in slides[1]["fact"] and "AMD fell 8%" in slides[1]["fact"]
     assert slides[1]["fact"].count("`F90`") == 1
+
+
+def test_the_sentence_leaves_its_explanation_out_when_the_paragraph_is_full():
+    r = {"value": "25578.00", "previousClose": "25488.00", "pct": "+0.35%"}
+    short = ["US chip stocks slid on 22 Dec 2026.", "That hit Indian investors who hold them."]
+    assert "(overnight Nifty futures)" in gift_nifty.fitting_line(r, short)
+    full = gift_nifty.fitting_line(r, [*short, "Chip makers outside the US could also slip."])
+    assert "overnight" not in full and "25,578.00, +0.35% vs previous close of 25,488.00" in full

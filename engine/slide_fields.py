@@ -393,7 +393,7 @@ def cover_echo(spec, option, picture=""):
     point = say(s3.get("heading") or s3.get("title"))
     new = say(e.get("s3")) or f"seen close up from a low side angle, still and alone, for the slide's point: {point}"
     s3["coverEcho"] = {"element": element, "cover": shown, "s3": new, "context": point}
-    s3["followCarrier"] = f"the slide's own ground panel, the follow line set in the accent below {element}"
+    s3["followCarrier"] = f"{element}: {new}"       # this post's own words: one fixed sentence "echoed" the last post's at the render
     for k in ("followStyle", "followPointer", "followArrow", "followArrowTip"):   # an older story's follow form
         s3.pop(k, None)
     if s3.get("art"):

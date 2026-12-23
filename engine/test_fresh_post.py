@@ -126,3 +126,33 @@ def test_a_house_acronym_goes_back_to_capitals_on_the_slide(tmp_path, monkeypatc
     preflight.fix(SLUG)
     spec = json.loads((d / "carousel.json").read_text())
     assert spec["slides"][1]["heading"] == "AMD shares sink 8%" and "acronyms" not in spec
+
+
+def test_two_posts_never_describe_the_follow_carrier_alike(tmp_path, monkeypatch):
+    """rehearsal of premarket-2026-12-23-v9: the code's one fixed sentence echoed the post before it"""
+    monkeypatch.setattr(carousel, "POINTERS", tmp_path / "pointers.json")
+    for slug, title, s3 in (("premarket-2099-01-01", "the shopkeeper", "he braces both hands against a stack of chips"),
+                            (SLUG, "the chai glass", "it tilts and pours a thin stream into a saucer")):
+        spec = {"slides": slides()}
+        slide_fields.cover_echo(spec, {"title": title, "echo": {"element": title, "s3": s3}})
+        assert not [p for p in carousel.follow_novelty(slug, spec["slides"][2]) if "echoes" in p]
+
+
+def test_cover_text_ends_inside_the_profile_grid():
+    import poster
+    spec = {"options": [{"id": "c", "claim": {"lines": ["US chips fell"], "x": 40, "w": 1000}, "dek": {"lines": ["It fell."], "x": 60, "w": 470}}]}
+    assert cover_build.in_grid(spec) == ["c"] and cover_build.SIDE >= poster.GRID_EDGE
+    claim = spec["options"][0]["claim"]
+    assert claim["x"] >= poster.GRID_EDGE and claim["x"] + claim["w"] <= 1080 - poster.GRID_EDGE
+    assert spec["options"][0]["dek"]["w"] == 470
+
+
+def test_the_renders_copy_gates_are_read_when_the_words_are_written():
+    import slide_build
+    s = {"type": "clip", "component": "BODY 1", "layout": "a", "block": "para", "heading": "Exporters face a duty", "dek": "It may cost them.",
+         "art": "a port", "copy": ["A US proposal could add 17% duty on goods.", "No bill yet, so nothing changes today."]}
+    bad = " ".join(slide_build.problems(3, s, None, None, {}, ["a"]))
+    assert "says what did not happen" in bad and "% of what" in bad
+    s["copy"] = ["A US proposal could add a duty of 17% on goods.", "Lawmakers have yet to write the bill."]
+    good = " ".join(slide_build.problems(3, s, None, None, {}, ["a"]))
+    assert "did not happen" not in good and "% of what" not in good

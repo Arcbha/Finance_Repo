@@ -327,7 +327,7 @@ def send(message):
             out["1"] = {"set": {"claim": s["claim"][:-1] + [" ".join(last[:-1] if len(last) > 2 else last[::-1])]}}
             continue
         k = next(k for k in ("copy", "bullets", "items", "rows") if s.get(k))
-        out[str(r["n"])] = {"set": {k: s[k][1:] + s[k][:1] if len(s[k]) > 1 else s[k] + ["Watch how it goes."]}}
+        out[str(r["n"])] = {"set": {k: s[k][1:] + s[k][:1] if len(s[k]) > 1 else [s[k][0].rstrip(".") + " now."]}}
     return [out, {}]
 rr.send = send
 got = rr.after_failure(sys.argv[1], "review") or {}
@@ -386,6 +386,7 @@ def work_round(sb, slug, stage, answer):
 
 
 def run(slug, new=False, review="pass", fault=None, until=None, keep=None):
+    os.environ.update(REQ="rehearsal", GITHUB_RUN_ID="1", GITHUB_RUN_ATTEMPT="1")       # a build of its own: no half-sent request of the last one
     sb = scratch(slug, keep, photo=fault != "photo")
     studio = None
     report = {"slug": slug, "fresh": new, "review": review, "fault": fault, "stages": []}

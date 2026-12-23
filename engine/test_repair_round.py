@@ -684,7 +684,7 @@ def test_a_missing_picture_is_not_sent_to_the_copy_call(post):
     assert not post.asked and r["left"][0]["owner"] != "copy"
 
 
-GIFT = "GIFT Nifty, Nifty futures traded overnight at GIFT City, was at 25,547.00, +0.23% vs previous close of 25,488.00."
+GIFT = "GIFT Nifty (overnight Nifty futures) was at 25,547.00, +0.23% vs previous close of 25,488.00."
 
 
 def test_the_gift_nifty_sentence_is_codes_and_survives_a_new_fact(post, monkeypatch):

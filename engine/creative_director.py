@@ -266,6 +266,7 @@ def normalize(reply):
             done.append(f"{o.get('id')}: motion moved out of coverTest")
     done += named_inks(reply)
     import cover_build
+    done += [f"{i}: a text box kept inside the profile grid" for i in cover_build.in_grid((reply or {}).get("cover_spec"))]
     done += [f"{i}: dek's last two sentences joined" for i in cover_build.short_dek((reply or {}).get("cover_spec"))]
     editor = re.compile(r"^studio/(artwork|editor-assets)/")
     for o in ((reply or {}).get("cover_spec") or {}).get("options") or []:
