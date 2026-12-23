@@ -37,6 +37,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
+import event_words  # noqa: E402
 import paid_calls  # noqa: E402
 import repair  # noqa: E402
 
@@ -571,6 +572,9 @@ def complaints(spec, n, pack):
     s = S[n - 1]
     got = slide_build.problems(n, s, S[n - 2], S[n] if n < len(S) else None, pack, slide_build.layouts())
     got = got + edition.copy_errors(n, {**s, "fact": s.get("fact") or ""})
+    if event_words.on(spec.get("slug")):
+        # the finding quotes the line: keyed without the quote, a line only reworded is the same finding
+        got += [re.sub(r"^“.*?”: ", "", x) for x in event_words.read(S, spec["slug"], pack, [n]).get(n, [])]
     return {re.sub(r"\d[\d,.]*", "#", x): x for x in got}
 
 
@@ -656,7 +660,8 @@ def request(spec, per_slide, pack, cover=None, again=None):
             rows[-1]["stays_as_it_is"] = kept
         if again:
             rows[-1].update(your_answer=again[n][0], refused=again[n][1])
-    return "Slides to fix:\n" + json.dumps(rows, ensure_ascii=False, indent=1) + "\n\nReturn the JSON object now."
+    facts = [x for n in per_slide for x in event_words.facts_of(spec["slides"][n - 1], pack)]
+    return (event_words.rules(spec.get("slug"), facts) if event_words.on(spec.get("slug")) else "") + "Slides to fix:\n" + json.dumps(rows, ensure_ascii=False, indent=1) + "\n\nReturn the JSON object now."
 
 
 def send(message):
@@ -788,6 +793,9 @@ def one_answer(spec, n, found, patch, pack, cover):
         # "fell 8%" without "of what" is code's to finish, as in the first draft: slide 3 lost three answers to it (E-166)
         patch = {k: slide_build.of_what(v) if k == "dek" else [slide_build.of_what(x) for x in v] if k == body and isinstance(v, list) else v
                  for k, v in patch.items()}
+        # two of the three misleading sentences of premarket-2026-12-23 (a record date as a deadline to hold, "today's close") came from here
+        patch = {k: event_words.fix_value(v, spec.get("slug"), event_words.facts_of(s, pack)) for k, v in patch.items()} \
+            if event_words.on(spec.get("slug")) else patch
         patch = {k: v for k, v in patch.items() if v != s.get(k)}
         if set(patch) - {"heading", "dek", body}:
             return "", "changed a field that is not printed"

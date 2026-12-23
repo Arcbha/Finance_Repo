@@ -454,7 +454,7 @@ def whole_post(slug, root=HERE):
     unknown = [f"{n} {what}" for n, what in ((dark, "build(s) steered by an agent whose own tokens and commands"), (unread, "build(s) whose Codex share"),
                                             (part("claude")["not_read"], "Claude call(s) whose session share"),
                                             (missing, "Sol call(s) whose tokens"), (len(got["unmetered"]), "whole build(s) whose usage")) if n]
-    return {"attempts": len(got["runs"]) + len(got["unmetered"]), "tests": got["test_runs"], "finished": got["finished"],
+    return {"attempts": len(got["runs"]) + len(got["unmetered"]), "tests": got["test_runs"], "finished": got["finished"], "outcome": got["outcome"],
             "slugs": sorted({post_of(x["run"].rsplit(":", 1)[0], x, root) for x in got["runs"]}), "use": use, "unknown": unknown,
             "floor": [k for k, gap in (("codex_pct", unread), ("claude_pct", part("claude")["not_read"]), ("sol_calls", dark), ("commands", dark)) if gap]
             + (list(use) if got["unmetered"] else [])}
@@ -471,7 +471,7 @@ def card(name, root=HERE, days=7):
               or [datetime.now().astimezone()])
     price = post_cost.per_finished(since=(end - timedelta(days=days)).isoformat(), until=end.isoformat())
     return {"build": now, "previous": old, "post": whole_post(now["slug"], root), "verdict": word, "why": why,
-            "per_finished": {"days": days, **{k: price[k] for k in ("finished", "started", "usd", "usd_per_finished", "claude_pct_per_finished")}},
+            "per_finished": {"days": days, **{k: price[k] for k in ("finished", "needs_repair", "started", "usd", "usd_per_finished", "claude_pct_per_finished")}},
             "targets": {k: v for _, k, v in CARD}}
 
 
@@ -489,7 +489,7 @@ def card_lines(c):
     out = [f"Scorecard {b['slug']} · {b['run']} · {b['status']}" + (f" at {b['stopped']}" if b["stopped"] else ""), "",
            f"| | This build | {'Last comparable: ' + o['run'][6:21] if o else 'No comparable build'} | All {p['attempts']} attempts on the post | Target for a finished post |",
            "|---|---|---|---|---|",
-           f"| Steps | {counts(b)} | {counts(o) if o else '—'} | {'finished' if p['finished'] else 'not finished'} | all |",
+           f"| Steps | {counts(b)} | {counts(o) if o else '—'} | {p['outcome'] or 'not finished'} | all |",
            f"| Passed first time | {b['first_pass'][0]} of {b['first_pass'][1]} steps run | "
            + (f"{o['first_pass'][0]} of {o['first_pass'][1]}" if o else "—") + " | — | ≥ 85 % |"]
     for label, key, most in CARD:
@@ -509,8 +509,8 @@ def card_lines(c):
     f = c["per_finished"]
     head = f"Cost per finished post, last {f['days']} days, failed posts included: "
     u = f["usd"]
-    out.append(head + (f"${f['usd_per_finished']:.2f} and {f['claude_pct_per_finished']:g} % of a Claude session ({f['finished']} of {f['started']} posts finished)"
-                       if f["finished"] else f"none of {f['started']} finished, ${u['finished'] + u['unfinished']:.2f} spent") + f"; tests apart ${u['tests']:.2f}")
+    out.append(head + (f"${f['usd_per_finished']:.2f} and {f['claude_pct_per_finished']:g} % of a Claude session ({f['finished']} of {f['started']} posts publishable)"
+                       if f["finished"] else f"none of {f['started']} publishable, ${u['finished'] + u['unfinished']:.2f} spent") + f"; {f['needs_repair']} more done but needing repair, not counted" * bool(f["needs_repair"]) + f"; tests apart ${u['tests']:.2f}")
     return out
 
 

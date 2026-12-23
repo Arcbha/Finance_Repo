@@ -1698,3 +1698,11 @@ reader's "told twice" asked for $91 to go.
 Nifty sentence leaves a paragraph, not the whole paragraph. "Fell 8%" gets its "of its value" from code. An answer that is only too long goes to
 the short try whole.
 **Check.** `engine/test_repair_round.py` (last three).
+
+## E-167 · 2026-12-23 · Right figures, misleading sentences about market events
+**Symptom.** premarket-2026-12-23 printed "shareholders must hold the shares by Tuesday, 29 December" (the record date), "today's close" before the
+market opened, and "Brent above $91 lifts fuel costs" (the source gives a price, no cost). The final review refused the post on them.
+**Cause.** No step that writes words knew these distinctions. Two of the three came from the repair round, after the first draft had passed.
+**Rule.** The plan, the slide words and the repair round share `engine/event_words.py`: prompt lines only for the events their facts hold, code
+puts those three sentences right from the facts, and dividend, IPO, results, fundraising and tariff slips steer a rewrite that is made anyway.
+**Check.** `engine/test_event_words.py`; `python3 engine/event_words.py <slug>` reads any saved post free.
