@@ -96,3 +96,31 @@ Why: The figures match the pack, but the record-date wording could mislead, slid
 Cold read: FAIL — 4 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 4 fixes
+
+## Final · combined review (2026-12-23T20:57:33+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: ea398a071efea6c8
+
+- Fix slide 7: Replace the headline with "Costlier crude puts company costs in focus" and the dek with "Indian retail investors can watch which businesses depend on oil." Replace the three bullets with "Transport firms burn fuel made from crude.", "Paint makers use oil-based raw materials." and "Track the next ses
+- Fix slide 5: Replace the dek with "The board approved a ₹3,400 crore buyback. Shareholders on record on Tuesday, 29 December, can take part."
+- Fix slide 6: Replace the dek with "Vedanta Aluminium shareholders saw the stock close 0.39% lower on Tuesday."
+
+Why: Slide 7 repeats slide 2's figure and claims a fuel cost rise the facts do not confirm, while slides 5 and 6 have lines a first-time investor could misread.
+Cold read: FAIL — 6 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 4 fixes
+
+## Final · combined review (2026-12-23T20:59:25+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 47d2fe0a353714e1
+
+- Fix slide 2: Delete the sentence "GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00 in futures." and keep "Brent (the world oil price) rose for the fifth session on Middle East tensions."
+- Fix slide 7: Replace the headline "Brent rally puts company costs in focus" with "Costlier crude puts company costs in focus", as the last review asked.
+- Fix slide 5: Replace the headline with "Vedanta Aluminium Metal sets buyback at ₹425 per share" so the full listed name appears before slide 6.
+
+Why: The printed figures match the pack, but the GIFT Nifty line is still unclear, the slide 7 headline change was not made and slide 5 shortens the company's name.
+Cold read: FAIL — 3 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 4 fixes

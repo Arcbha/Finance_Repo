@@ -2,25 +2,25 @@
   "step": "review",
   "status": "failed",
   "problems": [
-    "copy: slide 7: reader: “Watch transport and paint company costs.” — The slide is about fuel costs and never says why oil affects paint companies. [repair refused: adds: 41 words on the slide (≤ 38)]",
-    "copy: slide 7: desk: Replace the first bullet with \"Brent climbed above $91 a barrel on Tuesday.\" The pack does not support \"stayed above\". Replace the second bullet with \"Transport firms burn fuel, and paint makers use oil-based materials.\" [repair refused: adds: 41 words on the slide (≤ 38)]",
-    "copy: slide 2: reader: “GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00.” — The cover says Nifty closed at 25,465.20, so I had to guess that 25,488.00 is GIFT Nifty's own previous close. The line also jumps from oil to Nifty futures without saying how they relate or wha [repair taken back, it opened: ✗ Paragraphs]"
+    "desk: slide 2: Delete the sentence \"GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00 in futures.\" and keep \"Brent (the world oil price) rose for the fifth session on Middle East tensions.\"",
+    "desk: slide 7: Replace the headline \"Brent rally puts company costs in focus\" with \"Costlier crude puts company costs in focus\", as the last review asked.",
+    "desk: slide 5: Replace the headline with \"Vedanta Aluminium Metal sets buyback at ₹425 per share\" so the full listed name appears before slide 6."
   ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 46.9,
+      "seconds": 32.3,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/audit.txt": "538b905d3963ddb2a11a3c97115bb148448f7e767205fc206bf1b6a9ca9a5518"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/audit.txt": "86d39c595c70d6bc1b575286ca7df6b4397e4f97cd423c7741d412c23def6956"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/desk.md": "d95e76894ebcc8c0b00bf8bf09363394dac141923f3a19ea7a0c5fbd5dd9b860",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/cold-read.json": "414c9c51c7cd497d2f3261eec5f463025bd76c11d5f30768f585c25ddd5a04c4"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/desk.md": "23610296e7b2aad6e45117050fe9d8fb64cc682560a4556f55f95b7e5499824e",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/cold-read.json": "a7a6e75fe0007777493d7950b0a8e8bd6703b2830a53e70b19cda4757efc9d35"
   },
-  "at": "2026-12-23T20:30:42+00:00",
-  "req": "build-20261224-015256-premarket-2026-12-23",
-  "attempt": "51429958148.1"
+  "at": "2026-12-23T20:59:25+00:00",
+  "req": "build-20261224-022204-premarket-2026-12-23",
+  "attempt": "51435531609.1"
 }

@@ -1,44 +1,29 @@
 {
- "at": "2026-12-23T20:32:53+00:00",
- "req": "build-20261224-015256-premarket-2026-12-23",
- "attempt": "51429958148.1",
+ "at": "2026-12-23T20:58:53+00:00",
+ "req": "build-20261224-022204-premarket-2026-12-23",
+ "attempt": "51435531609.1",
  "asked": true,
  "stages": {
   "review": {
    "status": "done",
    "fixed": [
-    "slide 5: copy rewritten",
-    "slide 6: heading, copy rewritten"
+    "slide 5: “The board approved purchases worth ₹3,400 crore; shareholders must hold the shares by Tuesday, 29 December.” → “The board approved purchases worth ₹3,400 crore; the record date is Tuesday, 29 December.”",
+    "slide 7: “Brent above $91 lifts fuel costs” → “Brent above $91 could lift fuel costs”",
+    "slide 2: the GIFT Nifty sentence says whose previous close it prints",
+    "slide 5: dek, copy rewritten",
+    "slide 6: dek rewritten",
+    "slide 7: heading, dek, bullets rewritten"
    ],
-   "left": [
-    {
-     "owner": "copy",
-     "slide": 7,
-     "what": "reader: “Watch transport and paint company costs.” — The slide is about fuel costs and never says why oil affects paint companies. [repair refused: adds: 41 words on the slide (≤ 38)]",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 7,
-     "what": "desk: Replace the first bullet with \"Brent climbed above $91 a barrel on Tuesday.\" The pack does not support \"stayed above\". Replace the second bullet with \"Transport firms burn fuel, and paint makers use oil-based materials.\" [repair refused: adds: 41 words on the slide (≤ 38)]",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 2,
-     "what": "reader: “GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00.” — The cover says Nifty closed at 25,465.20, so I had to guess that 25,488.00 is GIFT Nifty's own previous close. The line also jumps from oil to Nifty futures without saying how they relate or wha [repair taken back, it opened: ✗ Paragraphs]",
-     "drop": []
-    }
-   ],
+   "left": [],
    "asked": true,
-   "retry": false,
+   "retry": true,
    "seen": {
     "01.mp4": "70603f69251f1a19bb92cf6ae2a27d550dd26c4fe30d34fc24c90958c0689773",
     "02.png": "11c9a58eabc7530e0b55c5138181d7911a34cc601e1477a6d6ea77dc3ca153d0",
     "03.png": "79fbf5e844aadf69b543ccfb06d6b293db7bf0570944bcef1e7096764662f2db",
     "04.png": "1251f52442dcbbc55535ee18f7f33fe8222ed06995f1ee1a127f7d8171c79681",
-    "05.png": "e74098c62956f31905bc7cedcf05c22b33e4e3dc19631d2558564fc74cc6ffb8",
-    "06.png": "18fd1b5c0226fc627146e9cb3dd39853d0eb240807b947864e87ddb33f2ac134",
+    "05.png": "628bf751e3c2cfbdc258c27b165e3d593ecf68ee8c3af4a6ed530e9b901144e0",
+    "06.png": "84ce26fced378518dcfe598a85d1ce67676ca1eb8deb82245e69a152b065f88f",
     "07.png": "b3007babd0610f6d587bc2181542a8d9528d2193e74e0179a34e484d68e1940c",
     "08.png": "e2d418d79d4a5f45c57693840d3aa36cff599c8a248e4375404a145095057786"
    },

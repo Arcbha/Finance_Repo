@@ -87,7 +87,7 @@
       "chromeBy": "engine-pixels",
       "copy": [
         "Brent (the world oil price) rose for the fifth session on Middle East tensions.",
-        "GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00."
+        "GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00 in futures."
       ]
     },
     {
@@ -203,7 +203,7 @@
       "component": "BODY 2",
       "cite": "F01",
       "who": "Vedanta Aluminium shareholders",
-      "dek": "The board approved purchases worth ₹3,400 crore; shareholders must hold the shares by Tuesday, 29 December.",
+      "dek": "The board approved a ₹3,400 crore buyback. Shareholders on record on Tuesday, 29 December, can take part.",
       "block": "para",
       "picture": {
         "subject": "A laptop screen showing a company's shareholding page open on a desk",
@@ -217,7 +217,7 @@
       "medium": "photo",
       "lockedCopy": {
         "heading": "Vedanta Aluminium shareholders see ₹425 per share buyback",
-        "dek": "The board approved purchases worth ₹3,400 crore; shareholders must hold the shares by Tuesday, 29 December."
+        "dek": "The board approved a ₹3,400 crore buyback. Shareholders on record on Tuesday, 29 December, can take part."
       },
       "blockFixed": true,
       "kicker": "Buyback price set",
@@ -242,7 +242,7 @@
       },
       "chromeBy": "engine-pixels",
       "copy": [
-        "A buyback means the company buys back its own shares. The board approved it on Tuesday."
+        "A buyback means the company buys back its own shares. The record date is when you must already hold the shares."
       ]
     },
     {
@@ -250,7 +250,7 @@
       "component": "BODY 2",
       "cite": "F05",
       "who": "Vedanta Aluminium shareholders",
-      "dek": "Vedanta Aluminium shareholders saw a fall of 0.39% vs previous close yesterday.",
+      "dek": "Vedanta Aluminium shareholders saw the stock close 0.39% lower on Tuesday.",
       "block": "para",
       "picture": {
         "subject": "Coils of rolled aluminium stacked in a warehouse, a company sign in the background",
@@ -264,7 +264,7 @@
       "medium": "chart",
       "lockedCopy": {
         "heading": "Vedanta Aluminium Metal shares closed at ₹343.75",
-        "dek": "Vedanta Aluminium shareholders saw a fall of 0.39% vs previous close yesterday."
+        "dek": "Vedanta Aluminium shareholders saw the stock close 0.39% lower on Tuesday."
       },
       "blockFixed": true,
       "kicker": "Share price slips",
@@ -297,7 +297,7 @@
       "component": "CLOSING",
       "cite": "F12",
       "who": "Indian retail investors",
-      "dek": "For Indian retail investors, rising crude brings company costs into focus.",
+      "dek": "Indian retail investors can watch which businesses depend on oil.",
       "block": "bullets",
       "picture": {
         "subject": "A fuel pump nozzle waiting at a petrol station forecourt before dawn",
@@ -305,13 +305,13 @@
         "why": "Shows the fuel cost the reader will meet at the pump, the practical effect of higher oil prices",
         "medium": "documentary photograph"
       },
-      "heading": "Brent above $91 lifts fuel costs",
+      "heading": "Brent rally puts company costs in focus",
       "fact": "F12 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions. | Indian retail investors | S03 | — | OK · values 03 12 2026 22 91",
       "layout": "timeline-rail",
       "medium": "photo",
       "lockedCopy": {
-        "heading": "Brent above $91 lifts fuel costs",
-        "dek": "For Indian retail investors, rising crude brings company costs into focus."
+        "heading": "Brent rally puts company costs in focus",
+        "dek": "Indian retail investors can watch which businesses depend on oil."
       },
       "blockFixed": true,
       "kicker": "What to watch",
@@ -336,8 +336,8 @@
       },
       "chromeBy": "engine-pixels",
       "bullets": [
-        "Oil prices stayed above $91 a barrel.",
-        "Watch transport and paint company costs.",
+        "Transport firms burn fuel made from crude.",
+        "Paint makers use oil-based raw materials.",
         "Track the next session for oil moves."
       ]
     },

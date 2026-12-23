@@ -727,7 +727,7 @@
     }
    ],
    "caption": "Oil is getting costlier, US chip shares are falling, and Vedanta Aluminium has a buyback on the table.",
-   "rendered": "2026-12-23T20:32:53Z",
+   "rendered": "2026-12-23T20:58:52Z",
    "created": "2026-12-23T01:38:57Z",
    "coverOptions": {
     "poster": "premarket-2026-12-23-cover",
@@ -756,33 +756,40 @@
     ]
    },
    "cost": {
-    "session_pct": 1.0,
-    "weekly_pct": 0.0,
+    "session_pct": 2.0,
+    "weekly_pct": 1.0,
     "account": "main",
     "accounts": [
      "main"
     ],
     "by_account": {
      "main": {
-      "session_pct": 1.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.5
+      "session_pct": 2.0,
+      "weekly_pct": 1.0,
+      "minutes": 0.9
      }
     },
     "tokens": {
-     "input": 6,
-     "output": 4543,
-     "cache_read": 16835,
-     "cache_write": 26307,
-     "total": 47691
+     "input": 12,
+     "output": 7129,
+     "cache_read": 25994,
+     "cache_write": 38648,
+     "total": 71783
     },
-    "minutes": 0.5,
+    "minutes": 0.9,
     "failovers": 0,
-    "finished": "2026-12-23T20:30:37+00:00",
+    "finished": "2026-12-23T20:59:18+00:00",
     "kind": "revise",
-    "total_pct": 9.0,
-    "runs": 9
-   }
+    "total_pct": 11.0,
+    "runs": 10
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "desk: slide 2: Delete the sentence \"GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00 in futures.\" and keep \"Brent (the world oil price) rose for the fifth s",
+    "desk: slide 7: Replace the headline \"Brent rally puts company costs in focus\" with \"Costlier crude puts company costs in focus\", as the last review asked.",
+    "desk: slide 5: Replace the headline with \"Vedanta Aluminium Metal sets buyback at ₹425 per share\" so the full listed name appears before slide 6."
+   ]
   },
   {
    "slug": "premarket-2026-12-22",

@@ -3,12 +3,336 @@
   "kind": "revise",
   "note": "Cover option a",
   "added": "2026-12-24T02:22:04+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "chat",
   "item": "2026-12-23-premarket",
   "controller_keep": "creative",
   "why": "REHEARSAL, not for publishing: the market has closed; run 13 on the code-only path, the clearer slide words are written, now the review onward; the plan, colours and covers are kept (PRs 487 to 518).",
   "started": "2026-12-24T02:25:34+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "-0.04% vs previous close of 25,488.00 in futures.\" and keep \"Brent (the world oil price) rose for the fifth s CONTROLLER STOPPED: review failed desk: slide 2: Delete the sentence \"GIFT Nifty (overnight Nifty futures) was at 25,478.00, -0.04% vs previous close of 25,488.00 in futures.\" and keep \"Brent (the world oil price) rose for the fifth s. Finished stages are saved; Retry goes on from here.",
+  "finished": "2026-12-24T02:29:30+05:30",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 2.0,
+        "weekly_pct": 1.0,
+        "minutes": 0.9
+      }
+    },
+    "tokens": {
+      "input": 12,
+      "output": 7129,
+      "cache_read": 25994,
+      "cache_write": 38648,
+      "total": 71783
+    },
+    "minutes": 0.9,
+    "failovers": 0,
+    "finished": "2026-12-23T20:59:18+00:00",
+    "kind": "revise",
+    "total_pct": 11.0,
+    "runs": 10
+  },
+  "cost_note": [
+    "Whole post, every run so far: 28 worker stages · 65 Flash calls in them · $0.04 (yardstick $0.20 a post)",
+    "This run: 4 DeepSeek request(s) · 4,663 tokens · about $0.001",
+    "Whole post, every run so far — premarket-2026-12-23: DeepSeek $0.022 of $0.20 · tier normal"
+  ],
+  "card": {
+    "build": {
+      "run": "build-20261224-022204-premarket-2026-12-23",
+      "slug": "premarket-2026-12-23",
+      "status": "failed",
+      "stopped": "review",
+      "stages": {
+        "readiness": "fresh",
+        "market": "fresh",
+        "selection": "reused",
+        "facts": "reused",
+        "plan": "reused",
+        "slides": "reused",
+        "copy": "reused",
+        "creative": "reused",
+        "layout": "reused",
+        "options": "reused",
+        "pick": "reused",
+        "art": "reused",
+        "render": "reused",
+        "loop": "reused",
+        "review": "failed",
+        "certify": "not reached",
+        "done": "not reached"
+      },
+      "began": "review",
+      "reach": 14,
+      "first_pass": [
+        0,
+        1
+      ],
+      "use": {
+        "deepseek_calls": 4,
+        "deepseek_tokens": 4663,
+        "sol_calls": 0,
+        "opus_calls": 0,
+        "review_calls": 2,
+        "claude_pct": 2.0,
+        "codex_pct": 0,
+        "commands": 0,
+        "pictures": 0,
+        "pictures_usd": 0,
+        "clips": 0,
+        "video_usd": 0,
+        "usd": 0.0006,
+        "minutes": 3.9
+      },
+      "floor": [],
+      "per": {
+        "review": {
+          "tokens": 71783,
+          "usd": 0
+        }
+      }
+    },
+    "previous": {
+      "run": "build-20261224-015256-premarket-2026-12-23",
+      "slug": "premarket-2026-12-23",
+      "status": "failed",
+      "stopped": "review",
+      "stages": {
+        "readiness": "fresh",
+        "market": "fresh",
+        "selection": "reused",
+        "facts": "reused",
+        "plan": "reused",
+        "slides": "reused",
+        "copy": "reused",
+        "creative": "reused",
+        "layout": "reused",
+        "options": "reused",
+        "pick": "reused",
+        "art": "reused",
+        "render": "reused",
+        "loop": "reused",
+        "review": "failed",
+        "certify": "not reached",
+        "done": "not reached"
+      },
+      "began": "review",
+      "reach": 14,
+      "first_pass": [
+        0,
+        1
+      ],
+      "use": {
+        "deepseek_calls": 4,
+        "deepseek_tokens": 5927,
+        "sol_calls": 0,
+        "opus_calls": 0,
+        "review_calls": 1,
+        "claude_pct": 1.0,
+        "codex_pct": 0,
+        "commands": 0,
+        "pictures": 0,
+        "pictures_usd": 0,
+        "clips": 0,
+        "video_usd": 0,
+        "usd": 0.001,
+        "minutes": 4.4
+      },
+      "floor": [],
+      "per": {
+        "review": {
+          "tokens": 47691,
+          "usd": 0
+        }
+      }
+    },
+    "post": {
+      "attempts": 24,
+      "tests": 21,
+      "finished": false,
+      "outcome": "",
+      "slugs": [
+        "premarket-2026-12-23",
+        "premarket-2026-12-23-v9"
+      ],
+      "use": {
+        "deepseek_calls": 125,
+        "deepseek_tokens": 1167236,
+        "sol_calls": 9,
+        "opus_calls": 5,
+        "review_calls": 9,
+        "claude_pct": 15.0,
+        "codex_pct": 6.0,
+        "commands": 113,
+        "pictures": 16,
+        "pictures_usd": 0.328,
+        "clips": 5,
+        "video_usd": 0.4415,
+        "usd": 0.7895,
+        "minutes": 143.9
+      },
+      "unknown": [
+        "1 build(s) steered by an agent whose own tokens and commands",
+        "3 build(s) whose Codex share"
+      ],
+      "floor": [
+        "codex_pct",
+        "sol_calls",
+        "commands"
+      ]
+    },
+    "verdict": "Regressed",
+    "why": "got equally far, dearer over the 1 paid step(s) both ran",
+    "per_finished": {
+      "days": 7,
+      "finished": 1,
+      "needs_repair": 7,
+      "started": 19,
+      "usd": {
+        "finished": 0.521,
+        "unfinished": 5.819,
+        "tests": 1.298
+      },
+      "usd_per_finished": 6.34,
+      "claude_pct_per_finished": 554.0
+    },
+    "targets": {
+      "deepseek_calls": 5,
+      "deepseek_tokens": 50000,
+      "sol_calls": 2,
+      "opus_calls": 2,
+      "review_calls": 1,
+      "claude_pct": 5,
+      "codex_pct": 3,
+      "commands": 0,
+      "pictures": 7,
+      "pictures_usd": 0.14,
+      "clips": 1,
+      "video_usd": 0.045,
+      "usd": 0.2,
+      "minutes": 15
+    }
+  },
+  "scorecard": {
+    "slug": "premarket-2026-12-23",
+    "run": "build-20261224-022204-premarket-2026-12-23",
+    "steps": 10,
+    "first_pass": 6,
+    "first_steps": 8,
+    "retries": 2,
+    "fallbacks": 0,
+    "flags": [],
+    "providers": {
+      "claude": {
+        "calls": 2,
+        "tokens": 71783,
+        "pct": 2.0,
+        "usd": 0.0,
+        "unread": 0
+      },
+      "deepseek": {
+        "calls": 4,
+        "tokens": 4663,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 0
+      }
+    },
+    "call_seconds": 0,
+    "audit": "FAIL",
+    "cold_read": 3,
+    "desk": "FIX",
+    "usd": 0.0,
+    "consumption": {
+      "measured": {
+        "deepseek tokens": 4663,
+        "claude tokens": 71783,
+        "claude session %": 2.0
+      },
+      "estimated": {},
+      "unavailable": [
+        "codex session % (1 reading(s))"
+      ]
+    },
+    "requests": "deepseek 4 = 3 + the start-up check · sonnet 2 = 2"
+  },
+  "post_total": {
+    "runs": 24,
+    "test_runs": 21,
+    "finished": false,
+    "phases": {
+      "first-build": 9,
+      "cover-selection": 15
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "opus": {
+        "calls": 5,
+        "requests": 2,
+        "turns": 15,
+        "tokens": 159300,
+        "session_pct": 7.0
+      },
+      "claude": {
+        "calls": 14,
+        "requests": 20,
+        "turns": 33,
+        "tokens": 565545,
+        "session_pct": 15.0
+      },
+      "sol": {
+        "calls": 9,
+        "turns": 9,
+        "tokens": 2488630
+      },
+      "codex": {
+        "calls": 9,
+        "turns": 9,
+        "tokens": 2488630,
+        "session_pct": 6.0,
+        "not_read": 21
+      },
+      "deepseek": {
+        "requests": 125,
+        "tokens": 1167236,
+        "usd": 0.02
+      },
+      "seedream": {
+        "calls": 16,
+        "tokens": 128000,
+        "usd": 0.328
+      },
+      "seedance": {
+        "calls": 5,
+        "tokens": 441350,
+        "usd": 0.4415
+      },
+      "sonnet": {
+        "calls": 9,
+        "requests": 18,
+        "turns": 18,
+        "tokens": 406245,
+        "session_pct": 8.0
+      }
+    },
+    "over_target": [
+      "DeepSeek requests",
+      "DeepSeek tokens",
+      "Sol calls",
+      "Opus calls",
+      "Sonnet review calls",
+      "Claude session %",
+      "Codex session %",
+      "tool calls by DeepSeek agents"
+    ]
+  }
 }
