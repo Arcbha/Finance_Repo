@@ -1,5 +1,5 @@
-FAIL — 1 gate(s) · 0 refused, 1 pending review
-carousel premarket-2026-12-23 · 8 slides · colour lilac-morning-coral-landing · 2026-12-23 21:54 UTC
+PASS
+carousel premarket-2026-12-23 · 8 slides · colour lilac-morning-coral-landing · 2026-12-23 22:15 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the premarket format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
@@ -81,7 +81,7 @@ carousel premarket-2026-12-23 · 8 slides · colour lilac-morning-coral-landing 
 ✓ Caption · hook: Oil is getting costlier, US chip shares are falling, and Vedanta Aluminium has a buyback on the table. · want carousel.json caption: first sentence ≤ 125 chars that makes the reader want the next line (tension, the number, you), then the story in plain lines, the save/share nudge, the one-line disclaimer; never sources, image/art credits, licence notes, paths or links (editor 2026-12-13)
 ✓ Fresh build · no slide pages · want page structure overlap ≤ 0.4 with each of the last 6 posts: write this post's slide pages from scratch, never from another post's build (E-077)
 ◦ Composition echo · looks like evening-2026-12-16 (top-3 0.778, slide 05 ≈ its 05 0.87) · taste signal — fix it or say in notes.md why the post is better without it · measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
-◌ Sameness review · no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record) · pending end stage — do it once every ✗ gate passes, not before · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
+✓ Sameness review · PASS · 101 elements, none resting (0 resting) · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 ✓ No sound · video slides carry a silent track only · want no music or sound in a carousel: the editor adds music in Instagram (editor 2026-11-29); video slides keep a SILENT track so the share sheet accepts them
 ✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop
 ✓ End card clean · brand only · want no third-party marks

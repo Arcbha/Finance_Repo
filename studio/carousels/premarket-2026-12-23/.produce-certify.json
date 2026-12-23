@@ -1,0 +1,21 @@
+{
+  "step": "certify",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 48.5,
+      "rc": 0
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/cold-read.json": "fe532786605ad1bb902251e83b7c08a3d36b20ca67283e4163efd8d6a2994131"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-23/audit.txt": "6249aa5d8dd18d784fdd4a7d47512c3100c5f21b3f14368506fe29c32693bc91"
+  },
+  "at": "2026-12-23T22:15:02+00:00",
+  "req": "build-20261224-033446-premarket-2026-12-23",
+  "attempt": "51449121555.1"
+}
