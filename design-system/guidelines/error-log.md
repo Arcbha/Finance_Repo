@@ -1637,6 +1637,13 @@ saved take, and the one new take was refused as well.
 Only a take with no usable start is refused.
 **Check.** `engine/test_loop_ghost.py`.
 
+## E-161 · 2026-12-23 · Tool set-up lost to one slow mirror, twice in a row
+**Symptom.** Run 7 of premarket-2026-12-23 ended in the Tools step after 9 minutes; the post was never started.
+**Cause.** apt waited on a stalled mirror until its limit. The second try found dpkg locked by what the first had left running.
+**Rule.** apt drops a stalled connection after 15 s and asks again; leftovers are stopped before a second try; Chromium is installed
+without the system packages when those can't come, and must open once before the build starts.
+**Check.** `engine/test_setup_limits.py`.
+
 ## E-160 · 2026-12-23 · A resume from render kept the pages an older page builder set
 **Symptom.** Test 20 (premarket-2026-12-23-v9) resumed from render on GitHub after the "None" fix (E-154) and still stopped on
 "Script words only · slide 2: None" and Spacing. The free rehearsal from `copy` had passed.
