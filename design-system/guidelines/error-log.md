@@ -1462,3 +1462,10 @@ in RM Inbox. Figures (preflight), the audit, the desk's own fixes and voice, fre
 stale audit and a figure told twice still block. `engine/reader_accept.py`, read by produce.py (review), produce_end.py (certify)
 and jobs.py done; the marker is bound to the exports.
 **Check.** `engine/test_reader_accept.py`.
+
+## E-140 · 2026-12-23 · The next morning's post was one switch list short of the code path, and no report said so
+**Symptom.** premarket-2026-12-24 was named in `10_lean_roles` only: all 17 stages would have run in the old planner loops.
+**Cause.** Posts are switched on in seven lists by hand, and `readiness.py` read the phases without the post's name.
+**Rule.** `engine/route_report.py` names the real maker of every stage from the build's own switches. It runs at 18:00 IST the evening
+before and at 06:45, and a pre-market post left on the old path is an alert.
+**Check.** `engine/test_route_report.py` (also fails when a controller post misses one of the lists).

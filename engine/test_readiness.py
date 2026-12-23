@@ -9,16 +9,23 @@ PROV = {"deepseek": {"key": True, "ok": False, "note": "DeepSeek balance $0.00 i
 MKT = {"ok": True, "session": "2026-12-21", "mode": "observe", "closes": {"Nifty 50": {"close": "1", "change": "+0%", "date": "x"}}}
 
 
-def test_trial_slug_report_is_partial_while_structured_phases_are_off():
+def test_a_post_on_the_code_path_reads_as_optimised():
+    """the phases are read with the post's name: a controller post used to be called partial because the general switch was off"""
     r = readiness.report(TRIAL, "premarket", providers=PROV, market=MKT)
     assert r["model_calls"] == 0
     assert all(r["deployed"].values())
     assert r["switches"]["provider hold (no migration)"] and r["switches"]["DeepSeek containment"]
-    assert r["classification"] == "partial optimisation trial" and any("2_slide_build" in x for x in r["not_active"])
+    assert r["classification"] == "optimised trial" and r["not_active"] == [] and r["route"]["path"] == "code"
     assert r["routing"]["on_provider_missing"].startswith("waiting-provider")
     assert any("DeepSeek" in w for w in r["warnings"])
-    md = readiness.markdown(r)
-    assert "partial optimisation trial" in md and "Legacy paths still enabled" in md
+    assert "## Who makes each stage" in readiness.markdown(r)
+
+
+def test_a_premarket_post_left_on_the_old_path_is_an_alert():
+    """premarket-2026-12-24 was in one switch list only (2026-12-23)"""
+    r = readiness.report("premarket-2099-01-05", "premarket", providers=PROV, market=MKT)
+    assert r["classification"] == "partial optimisation trial"
+    assert any(w.startswith("route: 17 of 17 stages run on the old planner path") for w in r["warnings"])
 
 
 def test_non_trial_slug_shows_the_legacy_handoff():
