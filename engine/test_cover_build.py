@@ -196,6 +196,54 @@ class CoverBuild(unittest.TestCase):
         self.assertEqual(cover_build.fit_type(refused, COLOR, None, lambda s: ["c: no"]), bad)
         self.assertEqual(refused, before)                      # nothing passed: the answer stays as Opus gave it
 
+    def test_restacked_moves_the_blocks_with_the_claim(self):
+        """test 50 (midday-2026-12-17-v2, E-242): a claim set again on 4 lines at 96 px ran into the dek 36 px under it"""
+        o = option("a", "same-art")
+        o["claim"].update(lines=["a b", "c d", "e f"], y=222)
+        o["dek"]["y"] = 546
+        four = {**o["claim"], "lines": ["a", "b c", "d e", "f"]}
+        cands = list(cover_build.restacked(o, four))
+        self.assertEqual(cands[0]["dek"]["y"], 546)                         # first as Opus placed it
+        self.assertEqual(cands[1]["dek"]["y"], 642)                         # then the dek 96 px lower, its gap kept
+        self.assertEqual(cands[1]["label"]["y"], 150)                       # the label above stays
+        self.assertEqual(len(cands), 2)                                     # pulled up, the label would enter the 124 px band
+        low = option("c", "wild")
+        low["claim"].update(lines=["a b", "c d", "e f"], y=806)
+        low["label"]["y"], low["dek"]["y"] = 738, 1128
+        c = list(cover_build.restacked(low, {**low["claim"], "lines": ["a", "b c", "d e", "f"]}))
+        self.assertEqual(len(c), 2)                                         # the dek can't go lower: no push-down setting
+        self.assertEqual((c[1]["claim"]["y"], c[1]["label"]["y"], c[1]["dek"]["y"]), (710, 642, 1128))
+        self.assertEqual(len(list(cover_build.restacked(o, {**o["claim"], "lines": ["a b c", "d e f"]}))), 1)    # shorter: as it is
+
+    def test_a_four_line_claim_pushes_the_dek_down(self):
+        """test 50: "Manappuram Finance lends / against a moving / gold price" fits only on 4 lines at 96 px; the dek moves with it"""
+        spec = {"options": [option("a", "same-art"), option("c", "wild")]}
+        for o in spec["options"]:
+            o["claim"].update(lines=["Manappuram Finance lends", "against a moving", "*gold* price"], w=960, size=96)
+            o["dek"].update(y=546, w=960)
+        spec["options"][1]["claim"]["y"], spec["options"][1]["label"]["y"], spec["options"][1]["dek"]["y"] = 806, 738, 1128
+        bad = cover_build.preflight(json.loads(json.dumps(spec)), COLOR)
+        if not bad:
+            self.skipTest("no browser here")
+        ladder = lambda s: [f"{o['id']}: off the ladder" for o in s["options"] if o["claim"]["size"] not in (96, 118, 128, 140)]  # noqa: E731
+        self.assertEqual(cover_build.fit_type(spec, COLOR, None, ladder), [])
+        a, c = spec["options"]
+        self.assertGreaterEqual(a["dek"]["y"], a["claim"]["y"] + len(a["claim"]["lines"]) * a["claim"]["size"])
+        self.assertGreaterEqual(c["dek"]["y"], c["claim"]["y"] + len(c["claim"]["lines"]) * c["claim"]["size"])
+
+    def test_a_fitted_option_is_kept_when_the_other_fails(self):
+        """test 50: fit_type threw away an option it had fitted because the other still failed; now only the other is asked"""
+        spec = {"options": [option("a", "same-art"), option("c", "wild")]}
+        for o in spec["options"]:
+            o["claim"].update(lines=["US chips", "fell.", "Your", "portfolio", "*felt it.*"], w=600, size=124)
+            o["dek"]["y"] = 1000
+        if not cover_build.preflight(json.loads(json.dumps(spec)), COLOR):
+            self.skipTest("no browser here")
+        only_a = lambda s: [] if s["options"][0]["id"] == "a" and len(s["options"]) == 1 else ["c: refused"]    # noqa: E731
+        left = cover_build.fit_type(spec, COLOR, None, only_a)
+        self.assertTrue(left and all(x.startswith("c:") for x in left), left)
+        self.assertLessEqual(len(spec["options"][0]["claim"]["lines"]), 4)                  # a kept as fitted
+
     def test_broken_lines_keep_words_order_and_marks(self):
         self.assertEqual(cover_build.broken(["Oil *fell", "again* today"], 2), ["Oil *fell*", "*again* today"])
         self.assertIsNone(cover_build.broken(["One", "two"], 3))
