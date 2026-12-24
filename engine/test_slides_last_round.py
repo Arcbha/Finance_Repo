@@ -128,3 +128,11 @@ def test_an_index_name_is_no_figure():
     s = {"type": "clip", "cite": "F01", "heading": "Nifty 50 firms lead", "dek": "Oil rose 7%.", "copy": ["x"]}
     said = " ".join(sb.problems(2, s, None, None, {"F01": {"id": "F01", "text": "Oil rose."}}, []))
     assert "figure(s) ['7']" in said
+
+
+def test_an_index_level_keeps_all_its_digits():
+    """"Sensex 83,165.62" was read as the index "Sensex 83" and the figure 165.62: no post-market slide 2 could pass (E-261)"""
+    from editorial_coordinator import INDEX_NAME
+    bare = lambda x: INDEX_NAME.sub(r"\1", x)  # noqa: E731
+    assert bare("Sensex 83,165.62") == "Sensex 83,165.62" and bare("Bank Nifty 62,923.50") == "Bank Nifty 62,923.50"
+    assert bare("Nifty 50 25,553.70") == "Nifty 25,553.70" and bare("It fell on Nifty 50.") == "It fell on Nifty."

@@ -2275,3 +2275,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: "FY2026-27" was read as the figure 27; "FY27" counted as a company, so it could also back another company's figure; "advanced 1.2% and 1.5%, respectively" gave the first index's figure to the second; "Swiss" was not Switzerland.
 - Rule: a period is neither a figure nor an owner, "respectively" pairs each name with its own figure (`fig_meaning.each_its_own`), a country and its adjective are one owner.
 - Check: engine/test_fig_meaning.py (last four).
+
+## E-261 · 2026-12-24 · Every post-market slide 2 would have failed on its own closes
+
+- **Symptom:** the free rehearsal of postmarket-2026-12-21-v2 stopped at slides: "figure(s) 165.62, 923.50 are not in this slide's fact rows".
+- **Cause:** `INDEX_NAME` takes the number out of "Nifty 50", and it also took the 83 out of "Sensex 83,165.62". The slide check began using it in E-260.
+- **Rule:** an index number is never followed by more digits. Test: `engine/test_slides_last_round.py`.
