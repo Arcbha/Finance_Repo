@@ -1183,3 +1183,23 @@ def test_the_follow_lines_are_no_repeat_in_the_list_of_findings(post, own, monke
     import cold_read
     monkeypatch.setattr(cold_read, "folder", lambda slug: post.d)
     assert not cold_read.save_defects(SLUG, {"repeats": [{"slides": [3, 8], "figure": "Follow The Rupee Magazine for unlock dates", "why": "twice"}]})
+
+
+def test_the_follow_slides_line_is_changed_where_it_is_printed(post, own):
+    s = {"type": "end", "heading": "Follow The Rupee Magazine for deals", "dek": "We track deals.", "cta": "We track deals.", "cite": "F05", "fact": FACT}
+    spec = {"slides": [{}, slide(), s]}
+    note, why = rr.one_answer(spec, 3, [rr.finding("copy", "desk: replace the dek", 3)], {"dek": "We track who sells new shares, and at what price."}, {}, None)
+    assert not why and s["cta"] == s["dek"] == "We track who sells new shares, and at what price."
+
+
+def test_a_kept_cover_call_counts_as_the_poster_artists_stage(tmp_path, monkeypatch):
+    import studio_models
+    monkeypatch.setattr(studio_models, "ROOT", tmp_path)
+    d = tmp_path / "studio/carousels/p"
+    d.mkdir(parents=True)
+    assert not studio_models.kept_creative("p")
+    (d / ".produce-creative.json").write_text('{"status": "done"}')
+    (d / "steps.jsonl").write_text('{"step": "creative", "status": "done", "calls": [{"model": "claude-opus"}]}\n{"step": "render", "status": "done"}\n')
+    assert studio_models.kept_creative("p")
+    (d / ".produce-creative.json").write_text('{"status": "failed"}')
+    assert not studio_models.kept_creative("p")

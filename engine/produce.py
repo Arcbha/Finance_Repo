@@ -546,7 +546,7 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=Non
         kept = reviewed_after_repair(slug, st, d) if st.name == "review" and repair is repair_round and not upstream_ran and \
             st.name not in redo and state_of(d, st.name).get("status") == "failed" else None
         if kept is None and st.name == "review" and repair is repair_round and not upstream_ran and st.name not in redo and \
-                state_of(d, st.name).get("status") == "failed" and (left := rr.take_up(d)):
+                (state_of(d, st.name).get("status") == "failed" or state_of(d, st.name).get("needs_repair")) and (left := rr.take_up(d)):
             kept = StepResult(st.name, "failed", left)
         r = kept or run_stage(slug, st, runner, d, reuse=(not upstream_ran or st.name in keep) and not always and st.name not in redo,
                               fresh=st.name in redo, on_dispatch=lambda: outdate(d, later, st.name))
