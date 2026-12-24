@@ -8,8 +8,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 ## Sameness review — failed in 6 of the last 10 posts
 - **Needs:** the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 - **Last seen:** premarket-2026-12-24 — measured close to midday-2026-12-11 (top-3 0.772) but the review names nothing they share — look again at slide 02 vs midday-2026-12-11 04; measured close to evening-2026-12-11 (top-3 0.744) but the review names nothing they share — look ag
-- **Cleared before** on evening-2026-12-21 by changing: `slides[1].copy[0]` → Aercal’s annual sales rose 21.5% in 2025 compared with 2024.; `slides[1].dek` → Aercal’s annual sales rose 21.5% in 2025 compared with 2024.; `slides[1].fact` → 2024 €25.74m and 2025 €31.27m turnover; 21.5% year-on-year growth; `slides[2].copy[0]` → Belrise shares rose against the previous close on 21 December after the deal ann
 - **Cleared before** on premarket-2026-12-22 by changing: `leaderFace.person` → Anil Agarwal; `leaderFace.photo` → assets/leader-anil-agarwal.org&utm_campaign=api&utm_content=original; `leaderFace.slide` → 4; `leaderFace.source` → https://en.wikipedia.org/wiki/Anil_Agarwal_(industrialist)
+- **Cleared before** on premarket-2026-12-24 by changing: `(no spec change: assets, page or engine)`
 
 ## Spacing — failed in 6 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
