@@ -204,7 +204,7 @@ BODY_ROOM = 8                     # words the slide words call needs under a hea
 def left_to_words(plan, problem):
     """the slide words call writes every body anew under the plan's heading and dek and is held to the same two rules: a trade word is
     explained on the slide, and the slide keeps its word limit. They bought a second planner call on every plan of midday-2026-12-21-v2
-    (18,000-20,000 tokens each, E-203). They still go back with a repair the plan needs anyway"""
+    (18,000-20,000 tokens each, E-206). They still go back with a repair the plan needs anyway"""
     m = re.match(r"slide ([2-7]): (?:'[^']+' unexplained|(\d+) words on the slide \(≤ (\d+)\))", problem)
     if not m or not m[2]:
         return bool(m)

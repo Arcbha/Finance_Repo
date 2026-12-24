@@ -2001,7 +2001,7 @@ exports, made after a repair round, with only reader confusions left, finishes t
   period is now one word to the copy check, the words stage reads its own body lines with it, and the colour gate expects the swapped ground.
 - **Check:** `engine/test_plain_terms.py`.
 
-## E-203 · 2026-12-24 · Every deep-dive plan paid for a second planner call
+## E-206 · 2026-12-24 · Every deep-dive plan paid for a second planner call
 
 - **Symptom:** four plan runs of midday-2026-12-21-v2 took 8 Sol calls, 158,218 tokens; the second call of the last run was bought for a
   27-word dek, 43 words on slide 7 and one unexplained "lock-in".
