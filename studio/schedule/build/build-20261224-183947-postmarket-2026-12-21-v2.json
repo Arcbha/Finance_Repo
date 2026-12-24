@@ -1,0 +1,12 @@
+{
+  "slug": "postmarket-2026-12-21-v2",
+  "kind": "postmarket",
+  "note": "",
+  "added": "2026-12-24T18:39:47+05:30",
+  "status": "pending",
+  "by": "chat",
+  "controller_test": true,
+  "why": "TEST BUILD 44 (fresh past-day postmarket post, not for publishing): only its slide words again, because slide 4 lost half a sentence (E-263); keeps the paid cover answer, every token switch on together; the studio takes the cover pick; dates fixed at the post's own day.",
+  "controller_redo": "slides",
+  "controller_keep": "creative"
+}

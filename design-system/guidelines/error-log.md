@@ -2326,3 +2326,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: "paid-up equity capital" was read as a move up and "dropped as much as 5.34%" as a share of nothing; a list line told the heading's ₹965 crore again, twice.
 - Rule: a word after a hyphen is no move; "as much as", "up to" and "X% lower" say what moved; code leaves out a list line whose only figures stand in the heading, when two lines remain.
 - Check: audit case R40; the saved session of that post.
+
+## E-263 · 2026-12-24 · Every saved plan went back to Sol, and a slide printed half a sentence
+- Symptom: all twelve last plan runs took two Sol calls (7,000 to 10,000 tokens each). Test 43 also printed "November inflation reached of prices measured a year earlier".
+- Cause: the closing line was held to the last 15 posts, which Sol never saw, and naming "Indian retail investors" counted as an echo although every slide must name its readers. A dek that names the company its headline names counted as a repeat. "Gold rises as the dollar rally cools" was sent back though its fact holds the level. On the slide, code cut the heading's figure out from between "reached" and "of".
+- Rule: the first request lists the closing lines already used; readers' and story names are no echo; a price move without a figure takes the level its own fact prints; a cut that leaves a verb without its object is not made. Replay of the saved first plans: test 43's now needs no second call.
+- Check: engine/test_plan_first_answer.py.

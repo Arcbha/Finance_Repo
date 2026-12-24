@@ -69,8 +69,9 @@ Plan the whole post in ONE JSON object (no markdown, nothing else):
 Rules (the engine checks every one; a failure costs a repair call):
 - "component" is exactly one of HOOK, LOCK-IN, BODY 1, REHOOK 1, BODY 2, REHOOK 2, BODY 3, CLOSING, CTA (slide 1 HOOK, the
   last slide CTA, the second-last CLOSING). Visual roles (follow, wild, signature, explainer) are not components.
-- The `who` text of a slide appears WORD FOR WORD inside its heading or dek (e.g. who "IT stock holders" → "IT stock holders
-  saw…"), worked into the sentence, never as a label "IT stock holders:".
+- The `who` text of a slide appears WORD FOR WORD inside its heading or dek (e.g. who "IT stock holders" → "A weaker rupee
+  lifts what IT stock holders earn from US sales"), as the one who gains, pays, waits or decides: never the empty "<group> saw …",
+  no two slides built the same way, never as a label "IT stock holders:".
 - A dek is 1-2 sentences, EACH sentence ≤ 16 words, ≤ 26 words in all. Headline ≤ 12 words (cover ≤ 9).
 - follow.slide3 starts with "Follow The Rupee Magazine" and goes on in this post's own words, ≤ 12 words in all.
 - picture.kind is one of literal, place, leader, market, product, document, metaphor; "metaphor" only on slide 3 — every
@@ -227,6 +228,12 @@ def prompt_for(slug, problems=None, previous=None):
         text += early_checks.plan_text(notes, slug)
     import codex_lean
     short = bool(problems and previous and isinstance(previous, dict)) and codex_lean.on(slug) and narrow(problems, previous)
+    if not short:                                        # half of the saved plans came back to Sol for an echo it could not see (E-263)
+        import follow
+        used = follow.taken(slug)
+        if used:
+            text += ("\nClosing lines already used by the last posts; share no three words in a row with them (the brand and the readers' "
+                     "name apart): " + " / ".join(used) + "\n")
     voice = ROOT / "studio/VOICE.md"
     if voice.is_file() and not short:
         text += "\nHouse voice (learn the moves, never copy words):\n" + voice.read_text()[:3000]
@@ -283,9 +290,32 @@ def correction(slug, notes, problems, previous, named):
             + "".join(f' plus "{k}"' for k in parts) + ". Change only what a check names.")
 
 
+RISES, FALLS = r"rises|climbs|gains|jumps|advances|edges up", r"falls|slips|drops|eases|declines|edges down"
+MOVE = re.compile(rf"^((?:Spot |Brent |Crude )?(?:Gold|gold|Silver|silver|Crude|crude|Oil|oil|Copper|copper)) ({RISES}|{FALLS})(?= (?:as|after|on|while|before)\b|$)")
+
+
+def price_headlines(plan, notes):
+    """"Gold rises as the dollar rally cools" named nothing a reader can check while its own fact said "Spot gold rose 0.1% to
+    $3,662.08": the level goes into the headline as the fact prints it, or nothing changes (E-263). → the slides changed"""
+    keys, done = fact_index(notes), []
+    for x in plan.get("slides") or []:
+        head, fact = str(x.get("heading") or ""), fact_with_values(str(fact_text(notes, x["cite"]))) if x.get("cite") in keys else ""
+        m = MOVE.match(head)
+        if not m or re.search(r"\d", head) or len(head.split()) > 10:
+            continue
+        verb = r"(?:rose|climbed|gained|jumped|advanced)" if re.fullmatch(RISES, m[2]) else r"(?:fell|slipped|dropped|eased|declined)"
+        got = re.search(rf"\b{re.escape(m[1].split()[-1])}\b[^.;,]{{0,30}}? {verb}(?: [\d.]+%)? to ([$₹]\d[\d,]*(?:\.\d+)?)", fact, re.I)
+        if got:
+            x["heading"] = f"{m[0]} to {got[1]}{head[m.end():]}"
+            done.append(x["n"])
+    return done
+
+
 def local_repairs(plan, problems, n, notes, slug, skeleton):
     """fixes that need no model call (GPT: repair only the invalid fields): a pick no slide cites is dropped when ≥ 3 picks
-    stay. Never a word or a figure: those go back to the planner."""
+    stay, and a price move takes the level its own fact prints. Every other word or figure goes back to the planner."""
+    if any("names nothing a reader can check" in p for p in problems) and price_headlines(plan, notes):
+        problems = validate(plan, n, notes, slug, skeleton)
     unused = [m[1] for p in problems for m in [re.match(r"picks: (.+) picked but on no slide", p)] if m]
     if unused and len(problems) == 1:
         drop = {k.strip() for k in unused[0].split(",")}
@@ -719,8 +749,11 @@ def validate(plan, n, notes, slug="", skeleton=None):
     for x in slides[:n - 1]:                         # a dek that only says its headline again (test 10, slide 3: "Global gold
         hw = {w for w in re.findall(r"[a-z]{4,}", str(x.get("heading") or "").lower())}      # trades near recent lows")
         dw = set(re.findall(r"[a-z]{4,}", str(x.get("dek") or "").lower()))
+        said = {w for w in hw if w not in HELPERS}
+        # the story's own names and its readers have to stand in both lines ("Vedanta Aluminium shareholders", rule `who`): no echo (E-263)
+        hw -= {w.lower() for w in re.findall(r"\b[A-Z][A-Za-z]{3,}", str(x.get("heading") or ""))} | set(re.findall(r"[a-z]{4,}", str(x.get("who") or "").lower()))
         hw -= HELPERS                                # "could" in both lines is grammar, not an echo (premarket-2026-12-23-v9, E-171)
-        if len(hw) >= 3 and len(hw & dw) >= 0.6 * len(hw):
+        if min(len(hw & dw) / max(len(hw), 1), len(said & dw) / max(len(said), 1)) >= 0.6 and len(hw) >= 3:
             out.append(f"slide {x['n']}: the dek repeats its headline ({', '.join(sorted(hw & dw))}) — say what it means for "
                        "the reader instead")
     if n >= 4 and slides[-2].get("component") != "CLOSING":

@@ -145,6 +145,11 @@ def _content(ws):
     return {w for w in ws if w not in STOP and w not in BRAND_WORDS and len(w) > 2}
 
 
+# who the line speaks to: every last slide must name its readers, so naming them again is no repeated line. Three of twelve saved
+# plans bought a second Sol call on "Indian retail investors can" (2026-12-24, E-263)
+READERS = {"indian", "india", "retail", "investor", "investors"}
+
+
 def similar(a, b):
     """near-identical: token-set similarity ≥ JACCARD, or a shared phrase of ≥ NGRAM words (with ≥ 2 content words in it)"""
     wa, wb = _core(a), _core(b)
@@ -153,9 +158,14 @@ def similar(a, b):
         return f"{len(ca & cb) / len(ca | cb):.2f} word overlap"
     grams = lambda ws: {tuple(ws[k:k + NGRAM]) for k in range(len(ws) - NGRAM + 1)}
     for g in grams(wa) & grams(wb):
-        if len(_content(g)) >= 2:
+        if len(_content(g) - READERS) >= 2:
             return f"the phrase \"{' '.join(g)}\""
     return None
+
+
+def taken(slug, n=WINDOW):
+    """the last posts' closing lines, for the writer to steer clear of before it writes"""
+    return [str(t.get(w)) for _, _, t in history(slug, n) for w in ("head", "sub") if t.get(w)]
 
 
 def post_id(slug):
