@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE / "engine"))
 import post_cost  # noqa: E402
 
-STAGES = ("readiness", "market", "selection", "facts", "plan", "slides", "copy", "creative", "layout", "options", "pick", "art",
+STAGES = ("readiness", "market", "selection", "facts", "plan", "slides", "copy", "creative", "layout", "dry", "options", "pick", "art",
           "render", "loop", "review", "certify", "done")
 ROLES = {"creative-director": "creative", "poster-artist": "creative", "cold-reader": "review", "editorial-review": "review",
          "editorial-coordinator": "plan", "cover-motion": "loop", "coordinator": "plan"}
@@ -235,8 +235,15 @@ def deepseek(cell, m, d, run, start, end):
                 give("slides", {"requests": int(r.get("calls") or 0), "input": int(r.get("input") or 0), "cached": 0,
                                 "output": int(r.get("output") or 0)}, int(r.get("calls") or 0))
                 known.add("slides")
+    for r in jsonl(d / "stages.jsonl") if start and end else ():      # a repair's own calls, never the slide words' (2026-12-24)
+        if str(r.get("stage", "")).startswith("repair-round") and clock(start) <= clock(r["at"]) <= clock(end):
+            give("repair", {"requests": int(r.get("calls") or 0), "input": int(r.get("input") or 0), "cached": 0,
+                            "output": int(r.get("output") or 0)}, int(r.get("calls") or 0))
+            known.add("repair")
     if left["requests"]:
         give("facts" if "slides" in known else "slides", dict(left), left["requests"])
+    elif any(left.values()) and known:                   # the stage log keeps no cache reads: they belong to the calls it lists
+        give("slides" if "slides" in known else "repair" if "repair" in known else "facts", {**left, "requests": 0}, 0)
 
 
 def num(v, est=False):
@@ -312,6 +319,8 @@ def labels(rows, spent=(), waiting=False):
     out = {}
     for i, s in enumerate(STAGES):
         got = rows.get(s)
+        if not got and s == "dry":                                  # the trial render runs only where its switch is on
+            continue
         if not got:
             out[s] = "reused" if i < last else "not reached"        # the controller writes no row for a stage it took as finished
         elif got[-1] in ("parked", "waiting"):
@@ -344,9 +353,9 @@ def total_or_none(values):
     return None if any(v is None for v in values) else round(sum(values), 4)
 
 
-def measure(run, root=HERE):
+def measure(run, root=HERE, got=None):
     """one build as the card's figures; None = nobody recorded it"""
-    got = report(run, root)
+    got = got or report(run, root)
     req = post_cost.rj(root / "studio/schedule/build" / f"{got['run']}.json", {})
     rows = stage_rows(root, got["slug"], got["run"])
     pairs = [(n, r) for n, s in got["stages"].items() for r in s["models"].values()]

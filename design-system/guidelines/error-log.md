@@ -2071,6 +2071,16 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - **Rule:** a post whose job was marked done during the run is found, new file or not.
 - **Check:** `engine/test_signed_off_revise.py`.
 
+## E-205 · 2026-12-24 · Posts from the page builder look alike, and it was found out after the review was paid for
+
+- **Symptom:** six saved posts measured 0.74 to 0.85 against the last five posts (0.75 is an echo). The audit noted it as a taste signal, nobody
+  acted on it, and the sign-off could stop on it with every review already bought.
+- **Cause:** the page builder has few arrangements and nothing compared them with recent posts before the review.
+- **Rule:** before the first render's audit, code sets the slides with the picture above and below the words, measures both against recent posts
+  and moves as few pictures as bring the post under the limit (`engine/vary.py`, about 15 s, nothing bought). Slide 3 and reviewed posts stay as
+  they are. If a moved picture opens another gate, it goes back.
+- **Check:** `engine/test_vary.py`.
+
 ## E-211 · 2026-12-24 · Score 5, nothing open, and the post still stopped: "describe slide3Visual"
 
 - **Symptom:** midday test 31 passed the review and failed the sign-off, because the review's sentence on slide 3's picture was empty.
@@ -2120,3 +2130,13 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - **Cause:** "while" counted as a word that two stories share. "The brokerage estimates … 10%" was not matched to "JPMorgan estimates … 10%". "7-17%" was read as 7 and minus 17%. A sentence about the article's own company failed because it did not repeat the company's name.
 - **Rule:** joining words and number words are no shared subject; a broker only reports a figure; both ends of a range are figures; the company in the article's headline need not be named again; "to 150 basis points" is a level, 1.5%; a label's width counts its capitals; the plan check reads repeated figures across headings and deks.
 - **Check:** `engine/test_fig_meaning.py`, `engine/test_plain_terms.py`, `engine/test_edition_flow.py`; the saved stories midday-2026-12-17-v2 and midday-2026-12-19-v2 (`engine/edition_case.py run <slug>`).
+
+## E-217 · 2026-12-24 · Half of every Sol plan call was Codex's own prompt, and a two-line correction sent the whole plan again
+- Symptom: test 21's plan (premarket-2026-12-18-v2) took two Sol calls, 18,583 + 17,378 tokens, against Archit's target of 25,000 for planning. 9,216 tokens of each were Codex's built-in instructions, tool definitions and context blocks, though the call answers one JSON object from the prompt alone. The correction asked about two lines (slide 3's headline and the follow line) but sent all the rules, the house voice, the whole notes and the whole plan again.
+- Cause: the bare coordinator call kept Codex's default prompt and tools; `prompt_for` built every correction like a first call.
+- Rule: behind phase switch `21_lean_plan` (engine/codex_lean.py), the call replaces Codex's instructions with engine/prompts/codex-lean.md and turns the shell, image, permission, app, environment and collaboration blocks off. A lean call that fails for any reason except a usage limit is made once more as before. A correction carries only the refused slides and parts and the facts they cite (`editorial_coordinator.narrow` / `correction`); a problem that names no slide or part sends the whole plan back as before. Measured on test 21's saved correction: 5,728 → 2,843 prompt tokens before Codex's own share. Tests in engine/test_codex_lean.py.
+
+## E-216 · 2026-12-24 · The Opus cover call spent most of its output thinking and sent a 5 MP sheet
+- Symptom: test 21's one Opus cover call cost 26,812 tokens against the plan's 20,000: 15,763 in (brief plus three sheets inside the message) and 11,047 out, of which the JSON answer was only about 4,000.
+- Cause: the call ran at the CLI's default thinking effort, and recent.jpg (2400 × 2120) went at full size, about 4,800 tokens where a 1.15 MP copy reads the same.
+- Rule: behind phase switch `22_lean_opus` (engine/creative_director.py), a sheet above 1.15 MP is sent as a resized copy and the call runs with `--effort medium` (claude_run.sh `CLAUDE_RUN_EFFORT`). The saved-answer key still names the original sheets, so a resume never buys the call again. On for test 21 until a measured run. Test: engine/test_lean_creative.py.

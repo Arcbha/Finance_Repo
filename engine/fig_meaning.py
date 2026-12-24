@@ -37,7 +37,7 @@ RANGE = re.compile(r"(?<![\w.,\-–])([₹$€£]?)(\d[\d,]*(?:\.\d+)?)(?:-|\s?�
 
 def ranges(text):
     """"declined 7-17%" → "declined 7% to 17%": read as "7" and "-17%", a headline with both ends was refused (rehearsal of the gold-loan
-    story, E-213)"""
+    story, E-218)"""
     return RANGE.sub(r"\1\2\4 to \1\3\4", str(text or ""))
 
 

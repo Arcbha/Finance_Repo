@@ -36,8 +36,20 @@ def rj(path, default):
         return default
 
 
+_READ = {}
+
+
 def receipts():
-    """{run id: receipt}; a run in both ledgers is one run"""
+    """{run id: receipt}; a run in both ledgers is one run. The files are read again only when one of them changed."""
+    files = [ROOT / "studio/carousel-usage.json", *sorted((ROOT / "studio/model-usage").glob("*.json"))]
+    key = tuple((str(f), f.stat().st_mtime_ns, f.stat().st_size) for f in files if f.is_file())
+    if key not in _READ:
+        _READ.clear()
+        _READ[key] = _receipts()
+    return dict(_READ[key])
+
+
+def _receipts():
     out = dict(rj(ROOT / "studio/carousel-usage.json", {}).get("runs") or {})
     for f in sorted((ROOT / "studio/model-usage").glob("*.json")):
         got = rj(f, {})

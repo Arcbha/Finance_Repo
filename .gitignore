@@ -62,3 +62,7 @@ studio/palettes/cache/
 # flowviz (daily flow chart reel): stills are scratch; the MP4 in out/ is the post
 studio/flowviz/**/stills/
 !studio/flowviz/**/out/
+
+# the review pictures made small for one request (engine/small_review.py): rebuilt every time
+studio/carousels/*/cold-read/*-small.*
+studio/carousels/*/cold-read/slides-sheet.jpg

@@ -534,7 +534,36 @@ def lean(slug):
     return post_budget.phase_on("13_lean_creative", slug)
 
 
-def call(text, sheets, log_rows, model="opus", local_env=None, inline=False):
+LEAN_PHASE = "22_lean_opus"
+LEAN_PIXELS = 1_150_000      # a sheet above this is sent as a smaller copy (about 1,500 tokens each instead of up to 4,800)
+LEAN_EFFORT = "medium"       # claude --effort: the cover call spent ~7,000 of its 11,047 output tokens thinking (test 21)
+
+
+def lean_opus(slug):
+    """plan step 8 (E-216): the Opus cover call with smaller sheets and a medium thinking effort, per post (model-routing
+    phase_slugs 22_lean_opus)"""
+    import post_budget
+    return bool(slug) and post_budget.phase_on(LEAN_PHASE, slug)
+
+
+def small_sheets(sheets, work):
+    """→ the sheets, each above LEAN_PIXELS as a resized JPEG copy in work (a tall strip keeps its width over its height)"""
+    from PIL import Image
+    out = []
+    for s in sheets:
+        im = Image.open(s)
+        w, h = im.size
+        if w * h <= LEAN_PIXELS:
+            out.append(s)
+            continue
+        k = (LEAN_PIXELS / (w * h)) ** 0.5
+        to = Path(work) / f"small-{Path(s).stem}.jpg"
+        im.convert("RGB").resize((max(1, int(w * k)), max(1, int(h * k))), Image.LANCZOS).save(to, quality=88)
+        out.append(str(to))
+    return out
+
+
+def call(text, sheets, log_rows, model="opus", local_env=None, inline=False, slug=None):
     """one Opus call: Read only, scoped to the sheets' folder (inside a build, through the role server, which holds the keys;
     local_env: the role server itself, which calls Claude directly with its own environment)"""
     import os
@@ -542,14 +571,15 @@ def call(text, sheets, log_rows, model="opus", local_env=None, inline=False):
     if os.environ.get("RM_STUDIO_ROLE_SOCKET") and local_env is None:
         import studio_role
         got = studio_role.call_role_server("creative-call", json.dumps(
-            {"prompt": text, "sheets": sheets, "inline": inline}, ensure_ascii=False))
+            {"prompt": text, "sheets": sheets, "inline": inline}, ensure_ascii=False))    # the server knows its own slug
         rc, reply, rows, error = (75 if got.get("retry_at") else 1 if got.get("error") else 0), got.get("result") or "", got.get("usage") or [], \
             str(got.get("error") or "")[:400]
     else:
         import studio_role
         det, rc, reply, error = {}, 0, "", ""
         try:
-            reply = run_vision(text, sheets, local_env if local_env is not None else os.environ, det, model, inline)
+            reply = run_vision(text, sheets, local_env if local_env is not None else os.environ, det, model, inline,
+                               lean=lean_opus(slug))
         except studio_role.RoleFailure as exc:
             rc, error = (75 if exc.retry_at else 1), str(exc)[:400]
         rows = [det] if det else []
@@ -560,7 +590,7 @@ def call(text, sheets, log_rows, model="opus", local_env=None, inline=False):
     return reply
 
 
-def run_vision(text, sheets, env, detail, model="opus", inline=False):
+def run_vision(text, sheets, env, detail, model="opus", inline=False, lean=False):
     """Claude with the Read tool only, run from the sheets' folder (no CLAUDE.md, no settings, no MCP); a text-only repair passes
     no sheets and runs bare"""
     import studio_role
@@ -574,11 +604,13 @@ def run_vision(text, sheets, env, detail, model="opus", inline=False):
         import tempfile
         with tempfile.TemporaryDirectory(prefix="creative-") as work:
             stream = Path(work) / "messages.json"
-            stream.write_text(json.dumps([{"text": text, "images": [{"label": Path(s).name, "path": str(Path(s).resolve())}
-                                                                    for s in sheets]}], ensure_ascii=False))
+            sent = small_sheets(sheets, work) if lean else sheets
+            stream.write_text(json.dumps([{"text": text, "images": [{"label": Path(s).name, "path": str(Path(p).resolve())}
+                                                                    for s, p in zip(sheets, sent)]}], ensure_ascii=False))
             return studio_role.run_claude(folder, "creative-director", model, "(the message is in CLAUDE_RUN_STREAM)",
                                           {**env, "CLAUDE_RUN_STREAM": str(stream), **call_limits.call_env("creative", vision=True),
-                                           "CLAUDE_RUN_MAX_TURNS": "1"}, tools=[], budget=900, detail=detail)
+                                           "CLAUDE_RUN_MAX_TURNS": "1", **({"CLAUDE_RUN_EFFORT": LEAN_EFFORT} if lean else {})},
+                                          tools=[], budget=900, detail=detail)
     return studio_role.run_claude(folder, "creative-director", model, text,
                                   {**env, "CLAUDE_RUN_VISION": str(folder), **call_limits.call_env("creative", vision=True)},
                                   tools=["Read"], budget=900, detail=detail)
@@ -605,7 +637,7 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
 
             def send():
                 guard.before_call("claude-opus")
-                return call(ask, pics, log_rows, local_env=local_env, **({"inline": True} if slim and pics else {}))
+                return call(ask, pics, log_rows, local_env=local_env, slug=slug, **({"inline": True} if slim and pics else {}))
             if context == "production":         # a crash after Opus answered replays the saved answer (engine/paid_calls.py)
                 import paid_calls
                 raw, key, reused = paid_calls.ask(ROOT / "studio/carousels" / slug, "creative", "claude-opus", ask, send, pics)
