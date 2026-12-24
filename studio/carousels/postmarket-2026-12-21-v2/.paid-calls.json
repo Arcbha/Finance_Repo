@@ -111,263 +111,47 @@
  "slides-601eaa9abb3205cfec9a": {
   "step": "slides",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-24T12:58:04+00:00",
   "req": "build-20261224-180840-postmarket-2026-12-21-v2",
-  "attempt": "51588885130.1",
-  "reply": [
-   {
-    "2": {
-     "layout": "split-horizontal",
-     "kicker": "Opening bell losses",
-     "heading": "Bank Nifty leads losses from the open",
-     "dek": "Indian retail investors saw the banking index finish 1.39% below its opening level.",
-     "block": "rows",
-     "rows": [
-      {
-       "name": "Nifty 50",
-       "value": "25,562.55",
-       "change": "-0.65% vs open"
-      },
-      {
-       "name": "Sensex",
-       "value": "83,277.82",
-       "change": "-0.40% vs open"
-      },
-      {
-       "name": "Bank Nifty",
-       "value": "62,906.95",
-       "change": "-1.39% vs open"
-      }
-     ],
-     "picture": {
-      "subject": "the Bank Nifty trading screen at close on the NSE exchange floor",
-      "kind": "market",
-      "why": "shows the banking index that led Monday's fall",
-      "medium": "photographic"
-     },
-     "art": "Photograph of a trading floor screen glowing red with falling index lines at an exchange in Mumbai, traders blurred in the background, cool overhead office lighting, sharp focus on the screen, no readable text or logos",
-     "motif": "red closing bells",
-     "answers": {
-      "what": "The banking index, Bank Nifty, closed 1.39% below its opening level on Monday.",
-      "why": null,
-      "care": "Indian retail investors' banking holdings lost more than the broad market from the open.",
-      "compared_with": "the opening level of 63,796.15 vs the close of 62,906.95",
-      "fact": "F91"
-     }
-    },
-    "4": {
-     "layout": "inset-zoom",
-     "kicker": "November inflation",
-     "heading": "November inflation hits 6.17%, above the RBI’s band",
-     "dek": "Faster price rises mean savers can buy less with the same money.",
-     "block": "para",
-     "copy": [
-      "November inflation reached 6.17% of prices measured a year earlier, above the RBI’s 2%-6% band for a second straight month, as costly oil strained India’s import bill, the rupee and prices. Savers keep the same rupees, which now buy fewer goods."
-     ],
-     "picture": {
-      "subject": "a grocery shop counter in an Indian market with a full bag of daily provisions",
-      "kind": "literal",
-      "why": "shows the everyday prices the inflation figure measures",
-      "medium": "photographic"
-     },
-     "art": "Photograph of a small Indian neighbourhood grocery counter stacked with rice, pulses and cooking oil bottles, warm shop light, a customer's hand lifting a bag, shallow depth of field, no readable labels or logos",
-     "motif": "rising price tags",
-     "answers": {
-      "what": "Retail inflation accelerated to 6.17% in November, above the RBI's 2%-6% band for a second straight month.",
-      "why": "Elevated oil prices renewed concerns over India's import bill, rupee and inflation.",
-      "care": "Savers can buy less with the same money, and the cost of their monthly shopping rises.",
-      "compared_with": "the RBI's 2%-6% tolerance band and a year earlier",
-      "fact": "F01"
-     }
-    },
-    "5": {
-     "layout": "centered-poster",
-     "kicker": "Belrise listing-day gain",
-     "heading": "Belrise Industries shares jump to ₹279 at close",
-     "dek": "Belrise Industries investors welcomed the company’s expansion into aerospace and defence.",
-     "block": "para",
-     "copy": [
-      "Belrise Industries closed up 15.6% at ₹279, its biggest single-day gain since listing, after agreeing a ₹900 crore all-cash deal for Spanish aerostructures maker AE Group (Aercal). Investors cheered the move into aerospace and defence."
-     ],
-     "picture": {
-      "subject": "aerospace parts being assembled on a factory floor, including machined metal structures",
-      "kind": "product",
-      "why": "shows the aerostructures business the company bought into",
-      "medium": "photographic"
-     },
-     "art": "Photograph of machined metal aircraft frame parts on a clean aerospace assembly floor, robotic precision tools, bright industrial lighting, cool blue-grey tones, sharp close-up, no readable text or logos",
-     "motif": "take-off lines",
-     "answers": {
-      "what": "Belrise Industries shares ended Monday up 15.6% at ₹279, the biggest single-day gain since listing.",
-      "why": "Investors cheered the company's expansion into the aerospace and defence sectors.",
-      "care": "Belrise Industries shareholders saw their stock's biggest one-day rise since listing.",
-      "compared_with": "the previous close and the share listing",
-      "fact": "F06"
-     }
-    },
-    "6": {
-     "layout": "diagonal",
-     "kicker": "Patanjali buyback pause",
-     "heading": "Patanjali Foods pauses its ₹965 crore buyback",
-     "dek": "A sharp share-price fall helped bring the plan to a halt, leaving Patanjali Foods shareholders waiting.",
-     "block": "numbered",
-     "items": [
-      "Patanjali Foods put its ₹965 crore buyback (a company buying back its own shares) on hold on 18 December.",
-      "A sudden share-price fall breached the minimum use rule under Regulation 15.",
-      "The board meets on 4 January 2027 to weigh revised terms."
-     ],
-     "picture": {
-      "subject": "a packaged cooking oil bottling line at a Patanjali Foods plant",
-      "kind": "product",
-      "why": "shows the company's real product, packaged edibles, behind the paused buyback",
-      "medium": "photographic"
-     },
-     "art": "Photograph of a packaged食用油 bottling conveyor in a food factory, rows of clear bottles filled with golden cooking oil, workers in hairnets blurred at the side, clean bright industrial light, no readable labels or logos",
-     "motif": "paused clock",
-     "answers": {
-      "what": "Patanjali Foods put its ₹965 crore share buyback on hold on 18 December 2026.",
-      "why": "Sudden volatility and decline in the share price and the minimum utilisation requirement under Regulation 15.",
-      "care": "Patanjali Foods shareholders who counted on the buyback must wait for revised terms.",
-      "compared_with": "the board's approval on 16 December 2026",
-      "fact": "F03"
-     }
-    },
-    "7": {
-     "layout": "ext",
-     "kicker": "Gold edges higher",
-     "heading": "Spot gold rises to $3,662.08 an ounce",
-     "dek": "Gold investors are watching US inflation data after the dollar’s climb slowed.",
-     "block": "bullets",
-     "bullets": [
-      "Gold gained 0.1% to $3,662.08 an ounce after a weekly loss.",
-      "Gold prices fell this year, heading for the worst year since 2013."
-     ],
-     "picture": {
-      "subject": "a gold bar and gold coins on a dark counter in a bullion dealer's shop",
-      "kind": "product",
-      "why": "shows the yellow metal whose price this slide reports",
-      "medium": "photographic"
-     },
-     "art": "Close-up photograph of a gleaming gold bullion bar and loose gold coins on a dark velvet counter, warm reflection on the metal, soft spot lighting, shallow depth of field, no letters, numbers or logos",
-     "motif": "gold shimmer",
-     "answers": {
-      "what": "Spot gold rose 0.1% to $3,662.08 an ounce on 21 December 2026, after a weekly loss.",
-      "why": "A rally in the dollar moderated ahead of US inflation data.",
-      "care": "Gold investors hold a metal that pays no interest and now trades higher than a week ago's close.",
-      "compared_with": "the previous week's close",
-      "fact": "F10"
-     }
-    }
-   },
-   {
-    "input_tokens": 2093,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 1152,
-    "output_tokens": 1828,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51588885130.1"
  },
  "slides-8cefb6d763a94b5a7164": {
   "step": "slides",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-24T12:58:26+00:00",
   "req": "build-20261224-180840-postmarket-2026-12-21-v2",
-  "attempt": "51588885130.1",
-  "reply": [
-   {
-    "6": {
-     "layout": "stack-bottom",
-     "kicker": "Patanjali buyback pause",
-     "block": "numbered",
-     "items": [
-      "Sudden volatility and a share-price decline triggered the pause. (F03)",
-      "Regulation 15 forced the halt after the price drop. (F03)",
-      "The board reviews revised terms on 4 January 2027. (F03)"
-     ],
-     "picture": {
-      "subject": "an empty share-trading terminal screen on a dealer's desk in the Patanjali Foods office",
-      "kind": "place",
-      "why": "Shows the trading floor where the share price fell and the buyback was held.",
-      "medium": "photographic"
-     },
-     "art": "Photograph of a deserted Indian share-trading floor at Patanjali Foods, glowing monitors showing red price charts, dusty daylight through blinds, shallow depth of field, no readable text, no numbers, no logos.",
-     "motif": "red ticker tape",
-     "answers": {
-      "what": "Patanjali Foods put its ₹965 crore share buyback on hold on 18 December 2026.",
-      "why": "Sudden volatility and decline in the share price and the minimum utilisation requirement under Regulation 15.",
-      "care": "Shareholders waiting for the buyback must wait for the board's revised terms on 4 January 2027.",
-      "compared_with": "Board approval on 16 December 2026.",
-      "fact": "F03"
-     }
-    },
-    "7": {
-     "layout": "split-horizontal",
-     "kicker": "Gold edges higher",
-     "block": "bullets",
-     "bullets": [
-      "Dollar rally slowed ahead of US inflation data.",
-      "Gold rose after a weekly loss.",
-      "Gold has lost about 15% this year."
-     ],
-     "picture": {
-      "subject": "a gold bar and gold coins on a dark counter in a bullion dealer's shop",
-      "kind": "product",
-      "why": "shows the yellow metal whose price this slide reports",
-      "medium": "photographic"
-     },
-     "art": "Close-up photograph of a gleaming gold bullion bar and loose gold coins on a dark velvet counter, warm reflection on the metal, soft spot lighting, shallow depth of field. No readable text, no numbers, no names, no logos.",
-     "motif": "gold shimmer",
-     "answers": {
-      "what": "Spot gold rose 0.1% to $3,662.08 an ounce on 21 December 2026.",
-      "why": "A rally in the dollar moderated ahead of US inflation data.",
-      "care": "Gold investors watch US inflation data after the dollar's climb slowed.",
-      "compared_with": "After a weekly loss.",
-      "fact": "F10"
-     }
-    }
-   },
-   {
-    "input_tokens": 1792,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 1152,
-    "output_tokens": 635,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51588885130.1"
  },
  "slides-d272c4a72cbf6c381f8c": {
   "step": "slides",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-24T12:58:39+00:00",
   "req": "build-20261224-180840-postmarket-2026-12-21-v2",
-  "attempt": "51588885130.1",
+  "attempt": "51588885130.1"
+ },
+ "slides-39986b53e25340584bd9": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-24T14:05:45+00:00",
+  "req": "build-20261224-192455-postmarket-2026-12-21-v2",
+  "attempt": "51600174972.1",
   "reply": [
    {
-    "7": {
-     "bullets": [
-      "Dollar rally slowed ahead of inflation data.",
-      "Gold rose after a weekly loss.",
-      "Gold is down 15% since the year began."
+    "4": {
+     "copy": [
+      "November inflation rose 6.17% from a year earlier, above the RBI's 2%-6% band for a second month as costly oil strained the import bill."
      ]
     }
    },
    {
-    "input_tokens": 768,
+    "input_tokens": 966,
     "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 512,
-    "output_tokens": 40,
+    "cache_read_input_tokens": 256,
+    "output_tokens": 47,
     "service_tier": "standard",
     "output_tokens_details": {
      "thinking_tokens": 0,
