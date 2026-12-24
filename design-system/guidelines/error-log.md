@@ -2349,3 +2349,8 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: the pattern that takes dates out before figures are compared allowed any letters after "Dec", so "declined 7" went out as a date. Every source sentence with "declined" and a one or two digit figure lost that figure.
 - Rule: a month is a whole month name or its short form (`fact_pack.MONTH`, `DATE`, `second_source.DAY`).
 - Check: engine/test_plan_first_answer.py.
+## E-255 · 2026-12-24 · A redo of the slide words left the broken sentence standing
+- Symptom: test 44 was started to write slide 4 of test 43 again; the stage was done in 3 seconds, no request, and the broken sentence stayed.
+- Cause: a redo writes only slides a check refuses (E-135), and no check read a sentence that had lost its figure.
+- Rule: "reached of", "rose to of", "exceeded above" are refused wherever they stand, so a redo opens that slide.
+- Check: audit case R42.

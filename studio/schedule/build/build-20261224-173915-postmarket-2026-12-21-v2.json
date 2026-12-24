@@ -7,11 +7,11 @@
   "by": "chat",
   "controller_test": true,
   "why": "TEST BUILD 42 (fresh past-day postmarket post, not for publishing): a fresh story from facts to the cover, then it waits at the picture step until Seedream answers, every token switch on together; the studio takes the cover pick; dates fixed at the post's own day.",
-  "started": "2026-12-24T18:18:18+05:30",
-  "attempts": 2,
+  "started": "2026-12-24T19:14:01+05:30",
+  "attempts": 3,
   "provider": "studio",
-  "retry_at": "2026-12-24T18:41:47+05:30",
-  "finished": "2026-12-24T18:21:56+05:30",
+  "retry_at": "2026-12-24T19:25:24+05:30",
+  "finished": "2026-12-24T19:15:33+05:30",
   "cost": {
     "session_pct": 2.0,
     "weekly_pct": 0.0,
@@ -39,9 +39,9 @@
     "kind": "postmarket"
   },
   "cost_note": [
-    "Whole post, every run so far: 1 worker stages · 0 Flash calls in them · $0.00 (yardstick $0.20 a post)",
+    "Whole post, every run so far: 2 worker stages · 0 Flash calls in them · $0.00 (yardstick $0.20 a post)",
     "This run: 0 DeepSeek request(s) · 0 tokens · about $0.000",
-    "Whole post, every run so far — postmarket-2026-12-21-v2: DeepSeek $0.003 of $0.20 · tier normal"
+    "Whole post, every run so far — postmarket-2026-12-21-v2: DeepSeek $0.005 of $0.20 · tier normal"
   ],
   "card": {
     "build": {
@@ -53,7 +53,7 @@
         "readiness": "fresh",
         "market": "fresh",
         "selection": "reused",
-        "facts": "fresh",
+        "facts": "reused",
         "plan": "fresh",
         "slides": "reused",
         "copy": "fresh",
@@ -69,15 +69,15 @@
         "certify": "not reached",
         "done": "not reached"
       },
-      "began": "facts",
+      "began": "plan",
       "reach": 10,
       "first_pass": [
-        6,
-        6
+        5,
+        5
       ],
       "use": {
-        "deepseek_calls": 1,
-        "deepseek_tokens": null,
+        "deepseek_calls": 0,
+        "deepseek_tokens": 0,
         "sol_calls": 2,
         "opus_calls": 2,
         "review_calls": 0,
@@ -88,17 +88,11 @@
         "pictures_usd": 0,
         "clips": 0,
         "video_usd": 0,
-        "usd": 0.0009,
-        "minutes": 3.6
+        "usd": 0,
+        "minutes": 1.5
       },
-      "floor": [
-        "usd"
-      ],
+      "floor": [],
       "per": {
-        "facts": {
-          "tokens": 4337,
-          "usd": 0.0009
-        },
         "plan": {
           "tokens": 16890,
           "usd": 0
@@ -123,8 +117,8 @@
     },
     "previous": null,
     "post": {
-      "attempts": 3,
-      "tests": 2,
+      "attempts": 6,
+      "tests": 5,
       "finished": false,
       "outcome": "",
       "slugs": [
@@ -132,20 +126,20 @@
         "postmarket-2026-12-21-v2"
       ],
       "use": {
-        "deepseek_calls": 4,
-        "deepseek_tokens": 13025,
-        "sol_calls": 3,
+        "deepseek_calls": 8,
+        "deepseek_tokens": 27683,
+        "sol_calls": 5,
         "opus_calls": 2,
         "review_calls": 0,
         "claude_pct": 7.0,
-        "codex_pct": 7.0,
+        "codex_pct": 8.0,
         "commands": 19,
         "pictures": 0,
         "pictures_usd": 0.0,
         "clips": 0,
         "video_usd": 0.0,
         "usd": 0.0,
-        "minutes": 28.2
+        "minutes": 37.3
       },
       "unknown": [
         "1 build(s) steered by an agent whose own tokens and commands",
@@ -170,7 +164,7 @@
         "tests": 2.096
       },
       "usd_per_finished": 6.184,
-      "claude_pct_per_finished": 406.0
+      "claude_pct_per_finished": 399.0
     },
     "targets": {
       "deepseek_calls": 5,
@@ -192,10 +186,10 @@
   "scorecard": {
     "slug": "postmarket-2026-12-21-v2",
     "run": "build-20261224-173915-postmarket-2026-12-21-v2",
-    "steps": 13,
+    "steps": 18,
     "first_pass": 11,
     "first_steps": 11,
-    "retries": 2,
+    "retries": 7,
     "fallbacks": 0,
     "flags": [],
     "providers": {
@@ -226,15 +220,15 @@
         "codex session % (1 reading(s))"
       ]
     },
-    "requests": "deepseek 1 called, not metered · opus 2 called, not metered · sol 2 called, not metered"
+    "requests": "opus 2 called, not metered · sol 2 called, not metered"
   },
   "post_total": {
-    "runs": 3,
-    "test_runs": 2,
+    "runs": 6,
+    "test_runs": 5,
     "finished": false,
     "phases": {
-      "first-build": 2,
-      "continuation": 1
+      "first-build": 4,
+      "continuation": 2
     },
     "unmetered_runs": 0,
     "providers": {
@@ -257,16 +251,16 @@
         "session_pct": 0.234
       },
       "sol": {
-        "calls": 3,
-        "turns": 3,
-        "tokens": 3490549
+        "calls": 5,
+        "turns": 5,
+        "tokens": 3507949
       },
       "codex": {
-        "calls": 3,
-        "turns": 3,
-        "tokens": 3490549,
-        "session_pct": 7.0,
-        "not_read": 2
+        "calls": 5,
+        "turns": 5,
+        "tokens": 3507949,
+        "session_pct": 8.0,
+        "not_read": 4
       },
       "opus": {
         "calls": 2,
@@ -276,11 +270,12 @@
         "session_pct": 2.0
       },
       "deepseek": {
-        "requests": 4,
-        "tokens": 13025
+        "requests": 8,
+        "tokens": 27683
       }
     },
     "over_target": [
+      "DeepSeek requests",
       "Sol calls",
       "Claude session %",
       "Codex session %"
@@ -288,8 +283,8 @@
   },
   "tokens": {
     "lifetime": {
-      "attempts": 2,
-      "tokens": 63979,
+      "attempts": 5,
+      "tokens": 96037,
       "models": {
         "opus": {
           "calls": 2,
@@ -301,36 +296,39 @@
           "output": 12458
         },
         "sol": {
-          "calls": 2,
-          "requests": 2,
-          "tokens": 16890,
-          "input": 14860,
-          "cache_read": 0,
-          "cache_write": 0,
-          "output": 2030
-        },
-        "deepseek": {
           "calls": 4,
           "requests": 4,
-          "tokens": 13025,
-          "input": 7603,
-          "cache_read": 2432,
+          "tokens": 34290,
+          "input": 30295,
+          "cache_read": 0,
           "cache_write": 0,
-          "output": 2990
+          "output": 3995
+        },
+        "deepseek": {
+          "calls": 8,
+          "requests": 8,
+          "tokens": 27683,
+          "input": 12481,
+          "cache_read": 8576,
+          "cache_write": 0,
+          "output": 6626
         }
       },
       "stages": {
-        "facts": {
-          "deepseek": 4337
-        },
         "plan": {
-          "sol": 16890
+          "sol": 34290
         },
         "creative": {
           "opus": 34064
         },
         "not placed": {
-          "deepseek": 8688
+          "deepseek": 13025
+        },
+        "facts": {
+          "deepseek": 4686
+        },
+        "slides": {
+          "deepseek": 9972
         }
       },
       "repair_tokens": 0,
@@ -338,27 +336,56 @@
         0,
         0
       ],
-      "usd": 0.0018,
+      "usd": 0.0022,
       "commands": 0,
       "commands_unread": 0,
       "unread": 0
     },
     "since_fresh": {
-      "attempts": 1,
-      "tokens": 0,
-      "models": {},
-      "stages": {},
+      "attempts": 3,
+      "tokens": 32058,
+      "models": {
+        "sol": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 17400,
+          "input": 15435,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 1965
+        },
+        "deepseek": {
+          "calls": 4,
+          "requests": 4,
+          "tokens": 14658,
+          "input": 4878,
+          "cache_read": 6144,
+          "cache_write": 0,
+          "output": 3636
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 4686
+        },
+        "plan": {
+          "sol": 17400
+        },
+        "slides": {
+          "deepseek": 9972
+        }
+      },
       "repair_tokens": 0,
       "reviews": [
         0,
         0
       ],
-      "usd": 0.0009,
+      "usd": 0.0022,
       "commands": 0,
       "commands_unread": 0,
       "unread": 0
     }
   },
   "dead_why": "replaced by test 43 of the same post",
-  "error": "A provider was out: options waiting option a: Seedream failed — Seedream returned HTTP 403 · check BytePlus billing and available credits.. Work is saved, only this stage runs again. Retry after 18:41 IST."
+  "error": "A provider was out: options waiting option a: Seedream failed — Seedream returned HTTP 403 · check BytePlus billing and available credits.. Work is saved, only this stage runs again. Retry after 19:25 IST."
 }
