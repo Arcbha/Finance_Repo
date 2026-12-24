@@ -58,3 +58,12 @@ def test_a_sentence_about_the_articles_company_need_not_name_it():
     src = "# Rico Auto Industries stock in fast lane\n2026-12-16\n\nShipments are likely to return to normal sea-freight mode from the middle of Q3."
     assert fact_pack.stated("Rico Auto Industries shipments are likely to return to normal sea-freight mode from the middle of Q3", src)
     assert not fact_pack.stated("Rico Auto Industries shipments are likely to stay on air freight until the middle of next year", src)
+
+
+def test_a_measure_is_no_company_and_never_another_measure():
+    """a correct fact lost its company to one called EBITDA (E-236)"""
+    src = ("# Belrise buys AE Group\n\nAE Group delivered a revenue of €31.27 million in 2025.\n\nFor the financial year 2027, it estimates "
+           "revenue of €43 million, EBITDA of €14 million and margin of 32.6%.")
+    assert fm.backs("For financial year 2027, AE Group estimates revenue of €43 million, EBITDA of €14 million and a margin of 32.6%.", src)
+    assert not fm.backs("AE Group estimates revenue of €14 million.", src)
+    assert not fm.backs("AE Group estimates EBITDA of €43 million.", src)

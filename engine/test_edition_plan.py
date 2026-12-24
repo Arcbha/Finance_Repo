@@ -270,3 +270,14 @@ def test_a_margin_said_in_plain_words_later_on_the_slide_is_explained():
     said = lambda dek: editorial.jargon_issues([(6, head), (6, dek)])  # noqa: E731
     assert not said("EBITDA margin is the sales share left after running costs, before interest and tax.")
     assert said("Belrise's margin is 13.5%.") and said("The margin is the news.")
+
+
+def test_no_fact_is_told_twice_while_another_waits(root):
+    """the deal stood on slides 2 and 4 of the Belrise post, and three reviews stopped on it (E-236)"""
+    p = deep_plan()
+    assert not ep.waiting(MID, p)
+    p["slides"][3]["cite"] = "F01"
+    assert ep.waiting(MID, p) == ["slide 4: F01 is already slide 2's fact, and F03 has no slide: tell one of those"]
+    assert any("F03 has no slide" in x for x in ep.check(MID, p, []))
+    (ef.folder(MID) / "notes.md").write_text(notes({k: v for k, v in FACTS.items() if k != "F03"}))
+    assert not ep.waiting(MID, p)                                    # a thin story may use one twice
