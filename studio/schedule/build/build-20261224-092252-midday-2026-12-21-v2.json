@@ -3,8 +3,11 @@
   "kind": "midday",
   "note": "",
   "added": "2026-12-24T09:22:52+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
-  "why": "TEST BUILD 31 (past-day midday deep dive, not for publishing): the reviewer's finished words for slides 4, 5, 6 and 8 are printed by code and looked at once more. No new plan, cover call, picture or clip planned."
+  "why": "TEST BUILD 31 (past-day midday deep dive, not for publishing): the reviewer's finished words for slides 4, 5, 6 and 8 are printed by code and looked at once more. No new plan, cover call, picture or clip planned.",
+  "started": "2026-12-24T09:34:49+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
