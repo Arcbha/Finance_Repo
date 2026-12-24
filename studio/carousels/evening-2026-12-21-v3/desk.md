@@ -47,3 +47,36 @@ Why: Figures, dates and company names hold, with only two reader-help rewordings
 Cold read: FAIL — 5 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-24T09:39:39+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 2325b4ffac535223
+
+
+Why: Figures, dates and company names hold, with only two reader-help rewordings on slides 2 and 6.
+Cold read: FAIL — 5 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-24T09:41:29+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: f6ebfa714dd7e9f0
+
+
+Why: Figures match the pack, earlier review points are settled, and the remaining confusions only need gentle clarification.
+Cold read: FAIL — 8 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-24T09:43:14+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: dc56e98171a0e6d9
+
+
+Why: Figures match confirmed facts, earlier concerns are addressed, and the remaining points only need optional clearer wording.
+Cold read: FAIL — 8 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix

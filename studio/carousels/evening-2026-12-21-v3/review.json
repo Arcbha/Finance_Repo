@@ -1,26 +1,41 @@
 {
  "slug": "evening-2026-12-21-v3",
- "export": "2325b4ffac535223",
+ "export": "dc56e98171a0e6d9",
  "defects": [
   {
    "slide": 2,
    "area": "reader",
-   "what": "“this cash buys the holding company that sits above AE Group.”: AE Group has not been introduced yet. I had to guess it is the Spanish aircraft-parts maker from slide 1, which is only confirmed on slide 4."
+   "what": "“Can change under the agreement”: It does not say what could change the price, in which direction or by how much."
+  },
+  {
+   "slide": 2,
+   "area": "reader",
+   "what": "“For shareholders, this money would buy AE Group, a Spanish aircraft-parts maker.”: I could not tell why this is specific to shareholders, or whether it is their money being spent."
   },
   {
    "slide": 3,
    "area": "reader",
-   "what": "“Follow The Rupee Magazine for how aircraft orders become sales.”: Nothing before this mentions aircraft orders or any problem in turning them into sales, so it is a jump I could not follow."
+   "what": "“For its shareholders: a holding company is one that owns another business.”: A definition is framed as something for shareholders, and 'its' could mean Belrise, Audeline or AE Group."
   },
   {
    "slide": 3,
+   "area": "reader",
+   "what": "“wholly owned through other group companies”: I had to guess that this means Belrise owns all of the UK company indirectly."
+  },
+  {
+   "slide": 4,
    "area": "repeat",
-   "what": "holding company of AE Group told on slides [2, 3]: Slide 2 says the cash buys the holding company above AE Group, and slide 3 says it again. Slide 3 adds the name, the 100% stake and the signing parties, but the holding-company point itself is not new."
+   "what": "Spanish aircraft-parts maker told on slides [1, 2, 4]: Slide 2 repeats slide 1's description of the target, and slide 4 says it again with little new beyond the name Aercal and 'structures'."
   },
   {
    "slide": 6,
    "area": "reader",
-   "what": "“Belrise Industries manufacturing profit margin, second quarter 13.5%”: It is not said whether this is an EBITDA margin like AE Group's, so I had to guess the two figures can be compared. The year of the second quarter is also not given."
+   "what": "“For shareholders, an estimate and one quarter's figure may differ in method.”: I had to guess that this is a warning that the two margins may not be directly comparable."
+  },
+  {
+   "slide": 6,
+   "area": "reader",
+   "what": "“Belrise Industries manufacturing profit margin, second quarter”: It does not say whether this is an EBITDA margin like AE Group's, or which year's second quarter it is."
   }
  ]
 }
