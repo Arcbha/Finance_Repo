@@ -289,6 +289,13 @@ def attached(picture, folder_, width):
 
 
 def inline_messages(slug, both):
+    """the inline review's messages, at reading size where that switch is on (engine/small_review.py)"""
+    import small_review
+    got = whole_messages(slug, both)
+    return small_review.shrink(got, folder(slug) / "cold-read") if small_review.on(slug) else got
+
+
+def whole_messages(slug, both):
     """[blind reading, everything that needs more than the slides] — engine/claude_stream.py's message list, paths repo-relative"""
     d = folder(slug)
     first = swap(early_checks.reader(BRIEF, slug), (", in order (Read each file):\n{files}\nDo not open any other file, search the web or run commands. Judge",

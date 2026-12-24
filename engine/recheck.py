@@ -235,6 +235,10 @@ def ask(slug, job):
     files = [p for _, shown in turns for _, p in shown]
     if attached:
         body = {"messages": [{"text": t, "images": [{"label": a, "path": str(p.relative_to(ROOT))} for a, p in shown]} for t, shown in turns]}
+        import small_review
+        if small_review.on(slug):
+            body["messages"] = small_review.shrink(body["messages"], ROOT / "studio/carousels" / slug / "cold-read")
+        files = [ROOT / im["path"] for m in body["messages"] for im in m["images"]]
         brief = json.dumps(body, ensure_ascii=False)
     else:
         brief = turns[0][0] + "\n\nWhat follows is only for AFTER that reading, which stays as you wrote it." + turns[1][0]

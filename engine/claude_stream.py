@@ -6,7 +6,8 @@ picture with the Read tool, so one invocation was several model requests, and it
 only a sentence in the prompt. Here the pictures travel inside the message (no Read turn) and message 2 is written to the process
 only after message 1 has been answered: the reviewer cannot see the facts before its blind reading exists.
 
-messages.json: [{"text": "…", "images": [{"label": "Slide 1", "path": "/abs/01.png"}]}, …]
+messages.json: [{"text": "…", "images": [{"label": "Slide 1", "path": "/abs/01.png"}]}, …], and per message optionally "fresh" / "reading"
+               (a conversation of its own that is handed the answer before it, engine/small_review.py)
 stdout: one JSON object in the shape of `claude -p --output-format json` (result, usage, modelUsage, num_turns, total_cost_usd,
 is_error), so engine/claude_run.sh and engine/claude_cost.py read it unchanged, plus
   results    the reply to each message, in order (result = the last one)
@@ -35,7 +36,49 @@ def user_message(msg):
 
 
 def converse(messages, args, binary="claude"):
-    """→ (combined reply, exit code)"""
+    """→ (combined reply, exit code). A message marked "fresh" starts a new conversation, which does not read the pictures of the one
+    before again; one marked "reading" carries that conversation's last answer at its end (engine/small_review.py)."""
+    for m in messages:
+        user_message(m)                          # a missing picture fails before any call
+    groups = []
+    for m in messages:
+        if not groups or m.get("fresh"):
+            groups.append([])
+        groups[-1].append(m)
+    whole, rc = None, 0
+    for group in groups:
+        if whole and group[0].get("reading"):
+            group = [{**group[0], "text": group[0]["text"] + "\n\n=== YOUR BLIND READING ===\n" + whole["result"]}, *group[1:]]
+        reply, rc = conversation(group, args, binary)
+        whole = joined(whole, reply) if whole else reply
+        if rc or whole["is_error"]:
+            break
+    return whole, rc
+
+
+def added(a, b):
+    """two usage blocks as one: numbers added, blocks inside them the same way, anything else as the later one says"""
+    out = dict(a or {})
+    for k, v in (b or {}).items():
+        old = out.get(k)
+        number = isinstance(v, (int, float)) and not isinstance(v, bool)
+        if k in ("contextWindow", "maxOutputTokens"):
+            out[k] = v
+        elif number and isinstance(old, (int, float)):
+            out[k] = old + v
+        else:
+            out[k] = added(old, v) if isinstance(v, dict) and isinstance(old, dict) else v
+    return out
+
+
+def joined(a, b):
+    """the replies of two conversations as one, every token of both in it once"""
+    return {**a, **b, "results": a["results"] + b["results"], "requests": a["requests"] + b["requests"], "num_turns": a["num_turns"] + b["num_turns"],
+            "usage": added(a.get("usage"), b.get("usage")), "modelUsage": added(a.get("modelUsage"), b.get("modelUsage")),
+            "total_cost_usd": (a.get("total_cost_usd") or 0) + (b.get("total_cost_usd") or 0)}
+
+
+def conversation(messages, args, binary):
     payloads = [json.dumps(user_message(m), ensure_ascii=False) for m in messages]      # a missing picture fails before any call
     proc = subprocess.Popen([binary, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", *args],
                             stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding="utf-8")

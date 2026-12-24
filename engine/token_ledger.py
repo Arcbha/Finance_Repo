@@ -1,0 +1,312 @@
+#!/usr/bin/env python3
+"""engine/token_ledger.py <slug> [--json] · --all [--json] · save — model tokens per post, attempt by attempt, against the plan's targets.
+
+Archit 2026-12-24 (carousel optimisation plan, step 1): "every later saving is measured with it". The receipts, the step rows and the
+scorecard (post_cost.py, run_report.py) already hold every number; this reads them and answers what neither did:
+  · how many model tokens one FINISHED post took, failed attempts, repairs and restarts included, against 110,000
+  · which attempt, stage and model used them, and of which kind (new input, cache read, cache write, output)
+  · the controller's builds apart from the old planner path, tests apart from production, fresh starts apart from resumes
+  · the post since its last fresh start beside its lifetime, so a new engine is not judged by last week's builds
+
+A build is one receipt (request id : attempt). Everything is recomputed from the receipts, so running it twice adds nothing.
+Pictures and clips are dollars, never model tokens. An unread meter is named in `unknown`, never counted as zero. What the project's
+threads use while developing is metered nowhere in the repository: the report says so instead of guessing.
+
+save → studio/post-tokens.json (RM Inbox → Analytics reads it); build_now.finish writes it after every build.
+"""
+import json
+import re
+import subprocess
+import sys
+from datetime import datetime, timedelta
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(HERE / "engine"))
+import post_cost  # noqa: E402
+import run_report  # noqa: E402
+
+KINDS = ("input", "cache_read", "cache_write", "output")
+MEDIA = ("seedream", "seedance")
+# model tokens for one finished carousel, everything it took included
+TARGET = {"deepseek": 25_000, "sol": 25_000, "opus": 20_000, "sonnet": 40_000, "total": 110_000}
+ATTEMPTS, REVIEW, RECHECK, USD = 1.5, 30_000, 10_000, 0.20
+OUT = "studio/post-tokens.json"
+
+
+def stamp(root, slug):
+    """what a build ran on, for its receipt: the commit, the engine's own version (the git tree of engine/, so a commit that only saves a
+    post does not look like a new engine) and the switches that were on for this post"""
+    def git(*a):
+        got = subprocess.run(["git", *a], cwd=root, capture_output=True, text=True, timeout=20)
+        return got.stdout.strip() if got.returncode == 0 else ""
+    out = {"commit": git("rev-parse", "--short=10", "HEAD"), "engine": git("rev-parse", "--short=10", "HEAD:engine")}
+    try:
+        import post_budget
+        b = (post_budget.edition_budget.ECON or {}).get("budget") or {}
+        names = {*(b.get("phases") or {}), *(b.get("phase_slugs") or {})}
+        out["phases"] = sorted(n for n in names if not n.startswith("_") and post_budget.phase_on(n, slug))
+    except Exception:  # noqa: BLE001 — a label never costs a receipt
+        out["phases"] = None
+    return {k: v for k, v in out.items() if v not in ("", None)}
+
+
+def tokens_of(receipt):
+    """{model: {calls, requests, tokens, input, cache_read, cache_write, output}} and what nobody read"""
+    book, unknown = {}, []
+    for m in receipt.get("measurements") or []:
+        model = str(m.get("model") or "?")
+        if model == "codex-account" or model in MEDIA:              # a quota reading · bought in dollars
+            continue
+        att = m.get("attempt") or {}
+        d = m.get("detail") or att
+        if m.get("tokens") is None and m.get("requests") == 0:      # the workers' row of a build that asked them nothing
+            continue
+        row = book.setdefault(model, dict.fromkeys(("calls", "requests", "tokens", *KINDS), 0))
+        row["calls"] += int(m.get("requests") or 1) if model == "deepseek" else 1
+        row["requests"] += int(m.get("requests") or att.get("requests") or att.get("turns") or 1)
+        if m.get("tokens") is None:
+            unknown.append(f"{model} call without a token reading")
+            continue
+        row["tokens"] += int(m["tokens"])
+        for k in KINDS:
+            row[k] += int(d.get(k) or 0)
+        if m.get("tokens_partial"):
+            unknown.append(f"{model} reading is partial")
+    return book, unknown
+
+
+def repairs(rows):
+    """tokens of the calls a repair made, off the post's own step rows"""
+    return sum(int(c.get("tokens") or 0) for r in rows for c in r.get("calls") or []
+               if "repair" in (r.get("purpose"), c.get("purpose")) and c.get("model") not in MEDIA and c.get("provider") not in MEDIA)
+
+
+def reviews(rows):
+    """[whole reviews, rechecks of what a repair changed] that were bought"""
+    roles = [str(c.get("role")) for r in rows for c in r.get("calls") or [] if str(c.get("role")).startswith("cold-reader") and c.get("rc") in (0, None)]
+    short = sum(x.endswith("recheck") for x in roles)
+    return [len(roles) - short, short]
+
+
+def attempt(key, receipt, root):
+    """one build of a post"""
+    run = key.rsplit(":", 1)[0]
+    slug = run_report.post_of(run, receipt, root)
+    rows = run_report.stage_rows(root, slug, run)
+    mine = [r for r in run_report.jsonl(root / "studio/carousels" / str(slug) / "steps.jsonl") if r.get("run") == run]
+    book, unknown = tokens_of(receipt)
+    out = {"run": key, "at": receipt.get("at"), "slug": slug, "status": receipt.get("status"),
+           "path": "controller" if rows else "planner" if book else "none", "test": post_cost.is_test(key), "phase": receipt.get("phase") or "not recorded",
+           "engine": receipt.get("engine"), "commit": receipt.get("commit"), "phases": receipt.get("phases"),
+           "models": book, "tokens": sum(r["tokens"] for r in book.values()), "stages": {}, "repair_tokens": repairs(mine), "reviews": reviews(mine), "commands": None,
+           "usd": {}, "stopped": "", "began": "", "minutes": None, "reused": [], "unknown": unknown}
+    try:
+        full = run_report.report(run, root)
+        got = run_report.measure(run, root, full)
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        out["unknown"].append(f"stages not read ({type(e).__name__})")
+        return out
+    left = {m: r["tokens"] for m, r in book.items()}
+    for name, s in full["stages"].items():
+        for m, r in s["models"].items():
+            n = r["input"] + r["cached"] + r["output"]
+            if m in MEDIA or not n:
+                continue
+            if r["standing"] != "recorded":                        # characters / 4, for a call nobody metered: beside the total, not in it
+                out["unknown"].append(f"{m} at {name}: about {n:,} tokens, not metered")
+                continue
+            take = min(n, left.get(m, 0))
+            left[m] = left.get(m, 0) - take
+            if take:
+                out["stages"].setdefault(name, {})[m] = take
+    for m, n in left.items():
+        if n > 0:
+            out["stages"].setdefault("not placed", {})[m] = n
+    if got["floor"] and out["path"] == "planner":
+        out["unknown"].append("the agent that steered this build")
+    out["repair_tokens"] = max(out["repair_tokens"], sum(out["stages"].get("repair", {}).values()))      # the step rows keep no cache reads
+    use = got["use"]
+    out.update(stopped=got["stopped"], began=got["began"], minutes=use["minutes"], commands=use["commands"],
+               reused=[s for s, w in got["stages"].items() if w == "reused"],
+               usd={"pictures": use["pictures_usd"], "video": use["video_usd"], "total": use["usd"]})
+    return out
+
+
+def start_of(a):
+    """fresh = it did the story again from its facts (or its shortlist); resume = it went on from saved work"""
+    if a["path"] == "none":                                         # it stopped before anything ran
+        return "none"
+    if a["path"] == "controller":
+        return "fresh" if a["began"] in ("selection", "facts") else "resume"
+    return "fresh" if a["phase"] == "first-build" else "resume"
+
+
+def sums(rows):
+    models, stages = {}, {}
+    for a in rows:
+        for m, r in a["models"].items():
+            t = models.setdefault(m, dict.fromkeys(r, 0))
+            for k, v in r.items():
+                t[k] += v
+        for s, by in a["stages"].items():
+            for m, n in by.items():
+                stages.setdefault(s, {})[m] = stages.setdefault(s, {}).get(m, 0) + n
+    usd = [a["usd"].get("total") for a in rows if a["usd"].get("total") is not None]
+    cmds = [a["commands"] for a in rows]
+    return {"attempts": len(rows), "tokens": sum(a["tokens"] for a in rows), "models": models, "stages": stages,
+            "repair_tokens": sum(a["repair_tokens"] for a in rows), "reviews": [sum(a["reviews"][i] for a in rows) for i in (0, 1)], "usd": round(sum(usd), 4),
+            "commands": sum(c for c in cmds if c), "commands_unread": sum(c is None for c in cmds),
+            "unread": sum(bool(a["unknown"]) for a in rows)}
+
+
+def post(slug, root=HERE, runs=None):
+    post_cost.ROOT = root
+    runs = post_cost.receipts() if runs is None else runs
+    mine = post_cost.family(slug)
+    exact = [k for k, r in runs.items() if mine(r.get("slug"))]
+    rows = sorted((attempt(k, runs[k], root) for k in exact), key=lambda a: str(a["at"] or ""))
+    if re.search(r"-v\d+$", slug):                                  # a rebuild under its own name is its own story: "-v2" is not the edition
+        rows = [a for a in rows if a["slug"] == slug]
+    for a in rows:
+        a["start"] = start_of(a)
+    first = max((i for i, a in enumerate(rows) if a["start"] == "fresh"), default=0)
+    seen = {a["run"].rsplit(":", 1)[0] for a in rows}
+    lost = [x["run"] for x in post_cost.unmetered(slug, [a["run"] for a in rows])
+            if x["run"] not in seen and post_cost.rj(root / "studio/schedule/build" / f"{x['run']}.json", {}).get("slug") == slug]
+    return {"slug": slug, "outcome": post_cost.outcome(slug), "attempts": rows, "lifetime": sums(rows), "since_fresh": sums(rows[first:]),
+            "since": rows[first]["at"] if rows else None, "no_receipt": lost}
+
+
+def overview(root=HERE, days=14, now=None):
+    """every carousel built in the last days, and the price of a finished one on each path"""
+    post_cost.ROOT = root
+    runs, now = post_cost.receipts(), now or datetime.now().astimezone()
+    since = (now - timedelta(days=days)).isoformat()
+    slugs = set()
+    for k, r in runs.items():
+        if post_cost.within(r.get("at"), since, None):
+            slug = run_report.post_of(k.rsplit(":", 1)[0], r, root)
+            if slug and not slug.startswith(("menu-", "flow-")) and (root / "studio/carousels" / slug).is_dir():
+                slugs.add(slug)
+    family = {}
+    for s in slugs:
+        family.setdefault(re.sub(r"-v\d+$", "", s), []).append(s)
+    posts = []
+    for base, names in sorted(family.items()):
+        whole = post(base, root, runs)                              # every build of the edition; each rebuild name is split off below
+        for s in sorted(names):
+            rows = [a for a in whole["attempts"] if a["slug"] == s]
+            if rows:
+                first = max((i for i, a in enumerate(rows) if a["start"] == "fresh"), default=0)
+                posts.append({"slug": s, "outcome": post_cost.outcome(s), "attempts": rows, "lifetime": sums(rows),
+                              "since_fresh": sums(rows[first:]), "since": rows[first]["at"], "path": next((a["path"] for a in reversed(rows) if a["path"] != "none"), "none"), "test": rows[-1]["test"]})
+    posts.sort(key=lambda p: str(p["attempts"][-1]["at"]), reverse=True)
+    price = {}
+    for path in ("controller", "planner"):                             # the build path of today, and the one it replaced
+        for test in (False, True):
+            mine = [p for p in posts if p["path"] == path and p["test"] is test]
+            ok = sum(p["outcome"] == "publishable" for p in mine)
+            t = sums([a for p in mine for a in p["attempts"]])
+            price[f"{path}{' tests' if test else ''}"] = {
+                "posts": len(mine), "finished": ok, "attempts": t["attempts"], "tokens": t["tokens"], "usd": t["usd"],
+                "per_finished": round(t["tokens"] / ok) if ok else None, "attempts_per_finished": round(t["attempts"] / ok, 1) if ok else None}
+    return {"version": 1, "days": days, "target": {**TARGET, "attempts": ATTEMPTS, "review": REVIEW, "recheck": RECHECK, "usd": USD},
+            "price": price, "streak": streak(posts), "posts": posts}
+
+
+def streak(posts):
+    """finished controller posts in a row, newest first, each fresh and within the token target: the plan asks for five. A post still in
+    work breaks nothing and counts for nothing."""
+    n = 0
+    for p in posts:
+        if p["path"] != "controller" or not p["outcome"]:
+            continue
+        if p["outcome"] != "publishable" or p["lifetime"]["tokens"] > TARGET["total"] or p["lifetime"]["unread"]:
+            break
+        n += 1
+    return n
+
+
+def slim(got):
+    """what the dashboard needs: small enough to load on a phone"""
+    keep = ("run", "at", "status", "start", "stopped", "tokens", "stages", "repair_tokens", "reviews", "minutes", "engine", "unknown")
+    for p in got["posts"]:
+        p["attempts"] = [{**{k: a[k] for k in keep if a[k] not in (None, "", [], {})}, "usd": a["usd"].get("total")} for a in p["attempts"]]
+    return got
+
+
+def save(root=HERE):
+    p = root / OUT
+    p.write_text(json.dumps(slim(overview(root)), ensure_ascii=False, separators=(",", ":")) + "\n")
+    return p
+
+
+def table(t, title):
+    out = [f"{title}: {t['attempts']} attempt(s) · {t['tokens']:,} model tokens · ${t['usd']:.3f}", "",
+           "| Model | Tokens | Target | New input | Cache write | Cache read | Output | Requests |", "|---|---|---|---|---|---|---|---|"]
+    for m in sorted({*t["models"], *(k for k in TARGET if k != "total")}):
+        r = t["models"].get(m) or dict.fromkeys(("tokens", "requests", *KINDS), 0)
+        goal = TARGET.get(m, 0)
+        out.append(f"| {m} | {r['tokens']:,}{' ✗' if r['tokens'] > goal else ''} | {goal:,} | {r['input']:,} | {r['cache_write']:,} | "
+                   f"{r['cache_read']:,} | {r['output']:,} | {r['requests']} |")
+    out.append(f"| **all** | {t['tokens']:,}{' ✗' if t['tokens'] > TARGET['total'] else ''} | {TARGET['total']:,} | | | | | |")
+    big = sorted(((n, s, m) for s, by in t["stages"].items() for m, n in by.items()), reverse=True)[:5]
+    out += ["", "Most tokens: " + " · ".join(f"{s} ({m}) {n:,}" for n, s, m in big)] if big else []
+    out.append(f"Repairs: {t['repair_tokens']:,} of them · whole reviews: {t['reviews'][0]} · rechecks: {t['reviews'][1]} · shell commands by a model: "
+               f"{t['commands']}" + (f" + {t['commands_unread']} build(s) not read" if t["commands_unread"] else ""))
+    return out
+
+
+def lines(got):
+    out = [f"{got['slug']} · {got['outcome'] or 'not finished'}", "",
+           "| Attempt | Engine | Start | Ended | Tokens | DeepSeek | Sol | Opus | Sonnet | $ |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for a in got["attempts"]:
+        n = lambda m: f"{a['models'].get(m, {}).get('tokens', 0):,}"  # noqa: E731,B023
+        out.append(f"| {a['run']} | {a['engine'] or '?'} | {a['start']}{' test' if a['test'] else ''}, {a['path']} | {a['status']}"
+                   f"{' at ' + a['stopped'] if a['stopped'] else ''} | {a['tokens']:,}{' +?' if a['unknown'] else ''} | {n('deepseek')} | {n('sol')} | "
+                   f"{n('opus')} | {n('sonnet')} | {a['usd'].get('total') if a['usd'].get('total') is not None else '?'} |")
+    out += ["", *table(got["lifetime"], "Whole post")]
+    if got["since_fresh"]["attempts"] != got["lifetime"]["attempts"]:
+        out += ["", *table(got["since_fresh"], "Since its last fresh start")]
+    gone = sorted({u for a in got["attempts"] for u in a["unknown"]})
+    out += ["", *([f"+? = not everything was read: {'; '.join(gone)}"] if gone else []),
+            *([f"No receipt, usage unknown: {', '.join(got['no_receipt'])}"] if got["no_receipt"] else []),
+            "Pictures and clips are in the dollars. Development by the project's threads is not metered here."]
+    return out
+
+
+def overview_lines(got):
+    out = [f"Last {got['days']} days · finished posts in a row within {TARGET['total']:,} tokens: {got['streak']} of 5", "",
+           "| Path | Posts | Finished | Attempts | Model tokens | Per finished post |", "|---|---|---|---|---|---|"]
+    for k, p in got["price"].items():
+        if p["posts"]:
+            out.append(f"| {k} | {p['posts']} | {p['finished']} | {p['attempts']} | {p['tokens']:,} | "
+                       f"{format(p['per_finished'], ',') if p['per_finished'] else 'none finished'} |")
+    out += ["", "| Post | Outcome | Attempts | Whole post | Since last fresh start | $ |", "|---|---|---|---|---|---|"]
+    for p in got["posts"]:
+        t, f = p["lifetime"], p["since_fresh"]
+        more = " +?" if t["unread"] else ""
+        out.append(f"| {p['slug']}{' (test)' if p['test'] else ''} | {p['outcome'] or 'not finished'} | {t['attempts']} | {t['tokens']:,}{more} | "
+                   f"{f['tokens']:,} in {f['attempts']} | {t['usd']:.3f} |")
+    return out
+
+
+def main(argv):
+    args = [a for a in argv[1:] if a != "--json"]
+    if args == ["save"]:
+        print(save().relative_to(HERE))
+        return 0
+    if len(args) != 1:
+        sys.exit(__doc__)
+    every = args[0] == "--all"
+    got = overview() if every else post(args[0])
+    if not every and not got["attempts"]:
+        print(f"no receipts for {args[0]}")
+        return 1
+    print(json.dumps(got, indent=1, ensure_ascii=False) if "--json" in argv else "\n".join((overview_lines if every else lines)(got)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
