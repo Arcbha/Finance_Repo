@@ -3,9 +3,12 @@
   "kind": "premarket",
   "note": "",
   "added": "2026-12-24T13:05:56+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
   "controller_redo": "creative",
-  "why": "TEST BUILD 33, fourth run (not for publishing): from the cover call on the saved slides, after PR 574 (E-228: the cover call states and checks that each option's headline names a company, an index or a figure). Every new switch on; the studio takes the cover pick."
+  "why": "TEST BUILD 33, fourth run (not for publishing): from the cover call on the saved slides, after PR 574 (E-228: the cover call states and checks that each option's headline names a company, an index or a figure). Every new switch on; the studio takes the cover pick.",
+  "started": "2026-12-24T13:10:51+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
