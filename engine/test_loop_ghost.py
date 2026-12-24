@@ -55,7 +55,8 @@ def test_the_words_are_a_turning_point_and_no_cut_is_offered_twice():
     assert len({*ends}) == len(ends)
 
 
-def test_a_cut_behind_the_words_is_refused_and_a_shorter_one_passes():
+def test_a_cut_behind_the_words_is_refused_and_a_shorter_one_passes(monkeypatch):
+    monkeypatch.setattr(poster, "loop_band_slide", lambda grey: (0.0, "", 0, 0))      # a flat disc reads as a sliding band; not judged here
     yy, xx = np.mgrid[0:270, 0:216]
     fr = [np.where(((yy - 200) ** 2 + (xx - 100) ** 2 < (75 + .9 * k) ** 2)[..., None], 40, 200).astype(np.float32).repeat(3, 2)
           for k in range(100)]                                      # a balloon that swells until it stands behind the words
