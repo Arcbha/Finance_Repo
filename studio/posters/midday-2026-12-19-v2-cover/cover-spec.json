@@ -1,0 +1,227 @@
+{
+  "options": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The balancing act",
+      "idea": "A performer balances on one foot on top of a huge aluminium coil, holding its loose end as a long silver ribbon. The metal is the stock, the wobble is the question: can index buying steady it?",
+      "beats": "Read the question, see the lone figure on the round coil, then follow the silver ribbon and feel that the balance could go either way.",
+      "alt": "Illustration of a performer in a raspberry costume balancing on one foot on a large aluminium coil, holding a long silver ribbon of metal against an aqua background.",
+      "art": {
+        "prompt": "Clean contemporary editorial illustration, vertical 4:5. The top 53 percent of the frame is completely empty, flat, even aqua with no objects, no gradient and no texture. All of the action sits in the bottom 45 percent and fills its full width. A huge coil of rolled aluminium sheet lies on its side at the lower centre, cropped by the bottom edge, its round spiral face visible, cool silver with crisp pale highlights. On top of it an anonymous acrobat in a raspberry costume with a marigold sash and marigold shoes balances on one bent leg in a low, wide crouch, body leaning, the other leg stretched out to the side, arms spread wide. Both hands hold the loose end of the aluminium sheet, which sweeps out to the left and right as one broad, long silver ribbon in smooth low curves, never rising above the middle of the frame. Face turned down and simplified, not a recognisable person. Smooth flat colour shapes, fine grain shading, elegant long curves, bright midday light. No text, no letters, no numbers, no logos.",
+        "ref": [
+          "studio/editor-assets/midday-2026-12-19-v2/taste-20261128-191440-shots-42-01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 100%"
+      },
+      "label": {
+        "text": "NSE: VAML",
+        "x": 60,
+        "y": 150,
+        "size": 28
+      },
+      "claim": {
+        "lines": [
+          "Can index buying",
+          "*steady* Vedanta",
+          "Aluminium Metal?"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 960,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "Index trackers may buy about $320 million.",
+          "Shares are down 33% since listing in June."
+        ],
+        "x": 60,
+        "y": 546,
+        "w": 960,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Flat editorial illustration with fine grain shading",
+          "kept": "The bookmark's single balancing figure, long sweeping bands and generous empty field",
+          "fresh": "The ribbon becomes aluminium sheet, the figure stands on a metal coil, and the field turns aqua"
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-22",
+            "20261130-173110-shots-24",
+            "20261130-173110-shots-25",
+            "20261130-173110-shots-26",
+            "20261130-173110-shots-27"
+          ],
+          "chose": null,
+          "why": "None of the offered pictures shows aluminium. The ribbon dancer comes closest to the idea of steadiness, but its bands cross the whole frame and would run under the claim. It serves as inspiration for a new picture with a clear type field.",
+          "taste": {
+            "from": "20261128-191440-shots-42",
+            "took": "The one-legged balance, the long looping bands and the calm open field around a single figure"
+          }
+        }
+      },
+      "motion": {
+        "action": "The broad silver aluminium ribbon sways slowly up and down in the performer's hands in one smooth, steady, repeating wave, light sliding along the metal.",
+        "still": "The aqua field, all the words, the coil and the performer's standing foot stay still."
+      },
+      "echo": {
+        "element": "The performer and the aluminium coil",
+        "s3": "The performer has slipped off and sits on the floor against the coil, the silver ribbon slack across the knees."
+      }
+    },
+    {
+      "id": "c",
+      "kind": "wild",
+      "title": "Propped by the rule",
+      "idea": "A sagging sheet of aluminium is held up by one oversized ruler. Index funds buy because a rule tells them to, so the prop is literally a rule.",
+      "beats": "See the metal sag, notice that a ruler is holding it, then read the $320 million line underneath.",
+      "alt": "Studio photograph of a large sagging sheet of brushed aluminium propped up by one upright raspberry ruler against an aqua backdrop.",
+      "art": {
+        "prompt": "Real studio still-life photograph, vertical 4:5, seamless even aqua backdrop and floor. In the upper half of the frame, between 10 and 50 percent of the height, one very large sheet of brushed aluminium bows over in a heavy, tired curve, spanning most of the width. A single oversized, thick wooden ruler painted raspberry, with plain tick marks only and no numerals, stands upright beneath the sheet and props up its sagging middle. Large soft side light, true metal reflections, crisp detail, gentle contact shadow just under the objects. The bottom 47 percent of the frame is completely empty, smooth, evenly lit aqua with no shadow and no objects. The top 9 percent is empty aqua. No people, no text, no letters, no numbers, no logos.",
+        "size": "1280x1600",
+        "position": "50% 0%"
+      },
+      "label": {
+        "text": "NSE: VAML",
+        "x": 60,
+        "y": 738,
+        "size": 28
+      },
+      "claim": {
+        "lines": [
+          "$320 million may",
+          "*prop* up Vedanta",
+          "Aluminium Metal"
+        ],
+        "x": 60,
+        "y": 806,
+        "w": 960,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "That is Nuvama's estimate of index buying.",
+          "Shares are down 33% since listing in June."
+        ],
+        "x": 60,
+        "y": 1128,
+        "w": 960,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Studio still-life photograph",
+          "kept": "One large, softly lit subject alone in a wide, quiet field",
+          "fresh": "Real metal and a painted ruler make a visual pun on rule-based buying"
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-22",
+            "20261130-173110-shots-24",
+            "20261130-173110-shots-25",
+            "20261130-173110-shots-26",
+            "20261130-173110-shots-27"
+          ],
+          "chose": null,
+          "why": "The wild option needs real metal and a ruler in one frame, and no offered picture has either.",
+          "taste": {
+            "from": "20261130-173110-shots-03",
+            "took": "A single big, soft-lit subject hanging in a calm, open field"
+          }
+        }
+      },
+      "motion": {
+        "action": "The large aluminium sheet slowly flexes down and eases back up over the ruler in one steady repeating breath, a soft band of light travelling across the metal.",
+        "still": "The ruler, the aqua backdrop and all the words stay still."
+      },
+      "echo": {
+        "element": "The aluminium sheet and the raspberry ruler",
+        "s3": "The sheet lies buckled on the floor, seen from above, with the ruler flat beside it, propping nothing."
+      }
+    }
+  ],
+  "chosen": "a",
+  "why": "Option a asks the planner's question in one picture: a person trying to stay steady on aluminium. It has a human figure, a large and simple ribbon movement, and a clear field for the full company name. Option c has the sharper pun, but it is colder and depends on the reader noticing the ruler."
+}

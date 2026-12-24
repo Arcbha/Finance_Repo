@@ -1,0 +1,352 @@
+{
+ "facts-8a84e4e474b99aa80dc2": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-24T14:43:10+00:00",
+  "req": "build-20261224-200152-midday-2026-12-19-v2",
+  "attempt": "51606261088.1",
+  "reply": {
+   "id": "93751a36-1731-4fad-896f-6bde3c020b7b",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"facts\": [{\"id\": \"F01\", \"text\": \"Vedanta Aluminium Metal shares are down 33% year-to-date in 2026, after listing on 15 June 2026 following Vedanta's demerger into four companies.\", \"who\": \"Indian retail investors holding or tracking Vedanta Aluminium Metal\", \"sources\": [\"S01\"], \"why\": \"Passive money has not offset the post-listing selloff\", \"background\": \"Vedanta Aluminium Metal was carved out of Vedanta and listed on June 15, 2026\", \"compare\": \"vs the June 2026 post-demerger listing\"}, {\"id\": \"F02\", \"text\": \"Vedanta Aluminium Metal shares closed at ₹349.80 on the BSE on Friday, 18 December 2026, down 4.19%.\", \"who\": \"Vedanta Aluminium Metal shareholders\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"BSE is the Bombay Stock Exchange, where the scrip trades\", \"compare\": \"vs the previous close\"}, {\"id\": \"F03\", \"text\": \"Vedanta Aluminium Metal shares are around 30% below their 52-week high of ₹538, recorded in June 2026, and touched a 52-week low of ₹334.20 in October.\", \"who\": \"Vedanta Aluminium Metal shareholders\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"The 52-week range covers the stock since its June 2026 listing\", \"compare\": \"vs the ₹538 52-week high and ₹334.20 low\"}, {\"id\": \"F04\", \"text\": \"Vedanta Aluminium Metal is set to enter FTSE Russell's global equity index series, a change taking effect after the market closes on Friday, 18 December 2026.\", \"who\": \"Vedanta Aluminium Metal shareholders and index-fund investors\", \"sources\": [\"S01\"], \"why\": \"FTSE Russell added the stock to its global equity index series\", \"background\": \"FTSE Russell indexes are tracked by global passive funds that must hold constituents\", \"compare\": \"vs its pre-inclusion status outside the index series\"}, {\"id\": \"F05\", \"text\": \"Nuvama Alternative & Quantitative Research estimates passive funds tracking FTSE indices could buy approximately $320 million of Vedanta Aluminium Metal shares after the inclusion, the second-largest inflow from this month's Sensex and FTSE changes after Shriram Finance.\", \"who\": \"Vedanta Aluminium Metal shareholders\", \"sources\": [\"S01\"], \"why\": \"Index funds must buy in line with their portfolio requirements\", \"background\": \"Nuvama estimates flows from index rebalancing by passive funds\", \"compare\": \"after Shriram Finance, the largest this month\"}, {\"id\": \"F06\", \"text\": \"Vedanta Aluminium Metal's board will meet on 22 December 2026 to consider a proposal to buy back fully paid-up equity shares, as informed to exchanges on 17 December 2026.\", \"who\": \"Vedanta Aluminium Metal shareholders\", \"sources\": [\"S01\"], \"why\": \"The company proposed a share buyback under SEBI rules\", \"background\": \"Buyback must follow the Companies Act, 2013 and SEBI Buy-back Regulations, 2018\", \"compare\": \"vs no buyback currently announced\"}, {\"id\": \"F07\", \"text\": \"Vedanta Aluminium Metal has closed its trading window for designated persons and their immediate relatives from 18 December 2026 until 48 hours after the board-meeting outcome, up to and including 24 December 2026.\", \"who\": \"Vedanta Aluminium Metal designated persons and insiders\", \"sources\": [\"S01\"], \"why\": \"Insider-trading rules bar trading ahead of the buyback decision\", \"background\": \"Designated persons are insiders barred from trading during closed windows\", \"compare\": \"vs the open trading window before 18 December\"}, {\"id\": \"F08\", \"text\": \"Promoters held more than 56% of Vedanta Aluminium Metal at the end of the September 2026 quarter; foreign portfolio investors held 11% and mutual funds 9%.\", \"who\": \"Vedanta Aluminium Metal shareholders\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Shareholding pattern as disclosed for the September 2026 quarter\", \"compare\": \"vs total shareholding at end-September 2026\"}, {\"id\": \"F09\", \"text\": \"Nearly 20 lakh small retail shareholders collectively held 11.3% of Vedanta Aluminium Metal at the end of the September 2026 quarter, defined as those with authorised share capital up to ₹2 lakh.\", \"who\": \"Indian retail investors in Vedanta Aluminium Metal\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Small retail shareholders are defined by authorised share capital up to ₹2 lakh\", \"compare\": \"vs the total shareholding at end-September 2026\"}]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 1462,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1085,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-a7cf4c4ca1b30274d44c": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-24T14:43:18+00:00",
+  "req": "build-20261224-200152-midday-2026-12-19-v2",
+  "attempt": "51606261088.1",
+  "reply": "{\n  \"picks\": [\n    {\"key\": \"F05\", \"why\": \"Sizes the estimated buying from funds that track an index.\"},\n    {\"key\": \"F01\", \"why\": \"Shows how much ground the shares have lost since listing.\"},\n    {\"key\": \"F09\", \"why\": \"Shows how much of the company small shareholders held.\"},\n    {\"key\": \"F03\", \"why\": \"Puts the share price in the context of its June high and October low.\"},\n    {\"key\": \"F06\", \"why\": \"Dates the next board decision that could affect shareholders.\"}\n  ],\n  \"structure\": {\n    \"HOOK\": \"Can index buying steady Vedanta Aluminium Metal?\",\n    \"LOCK-IN\": {\n      \"type\": \"magic-box\",\n      \"text\": \"The buying comes with a rule, not a vote of confidence.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [3, 4],\n      \"insight\": \"The fall since listing and the rule behind index buying answer different questions.\"\n    },\n    \"REHOOK 1\": \"The clue is in what index funds have to copy.\",\n    \"BODY 2\": {\n      \"slides\": [5, 6],\n      \"insight\": \"Small shareholders have a stake in the outcome, but estimated buying does not set a floor.\"\n    },\n    \"CLOSING\": \"The board could clear a proposal, but no purchase is confirmed.\",\n    \"CTA\": \"Follow The Rupee Magazine for the buyback decision in plain English.\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F05\",\n      \"who\": \"shareholders\",\n      \"heading\": \"Can index buying steady Vedanta Aluminium Metal?\",\n      \"dek\": \"Shareholders in the aluminium producer could get a new source of demand as funds track a revised index.\",\n      \"picture\": {\n        \"subject\": \"Unmarked aluminium ingots at a Vedanta Aluminium Metal facility\",\n        \"kind\": \"product\",\n        \"why\": \"Shows what the company makes before the story turns to its shares.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F05\",\n      \"who\": \"shareholders\",\n      \"heading\": \"Vedanta Aluminium Metal could draw $320 million\",\n      \"dek\": \"Shareholders could see estimated demand from FTSE trackers. The buying comes with a rule, not a vote of confidence.\",\n      \"block\": \"rows\",\n      \"rows\": [\n        {\"name\": \"Buyers\", \"value\": \"Funds copying FTSE indices\"},\n        {\"name\": \"Trigger\", \"value\": \"Shares added to index\"}\n      ],\n      \"picture\": {\n        \"subject\": \"Equity trading screens with no legible text\",\n        \"kind\": \"market\",\n        \"why\": \"Places the estimated demand in the share market, not at the factory.\"\n      },\n      \"kind\": \"number\",\n      \"openLine\": \"The buying comes with a rule, not a vote of confidence.\",\n      \"pays\": \"Sizes the potential demand without presenting it as confirmed.\"\n    },\n    {\n      \"n\": 3,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F01\",\n      \"who\": \"shareholders who bought at listing\",\n      \"heading\": \"Vedanta Aluminium Metal slips after its market debut\",\n      \"dek\": \"After the split, shareholders who bought at listing on 15 June 2026 were down 33% by Friday's close.\",\n      \"block\": \"para\",\n      \"copy\": [\"The clue is in what index funds have to copy.\"],\n      \"picture\": {\n        \"subject\": \"An aluminium ingot on a sloping surface\",\n        \"kind\": \"metaphor\",\n        \"why\": \"Evokes the decline without inventing a share-price path.\"\n      },\n      \"kind\": \"data-art\",\n      \"openLine\": \"The clue is in what index funds have to copy.\",\n      \"pays\": \"Shows why an estimate of buying is not the same as a verdict on the stock.\"\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F05\",\n      \"who\": \"shareholders\",\n      \"heading\": \"Index funds must add Vedanta Aluminium Metal\",\n      \"dek\": \"Shareholders can get buyers because funds must match the index, not because they expect higher profits.\",\n      \"block\": \"bullets\",\n      \"items\": [\n        \"The index adds the shares.\",\n        \"Tracking funds adjust their holdings.\",\n        \"Fund buying doesn't itself raise earnings.\",\n        \"Small holders already have a stake.\"\n      ],\n      \"picture\": {\n        \"subject\": \"Unmarked screens at an equity fund trading desk\",\n        \"kind\": \"market\",\n        \"why\": \"Shows where funds adjust the shares they hold.\"\n      },\n      \"kind\": \"steps\",\n      \"openLine\": \"Small holders already have a stake.\",\n      \"pays\": \"Explains exactly what index funds copy and why that can lead to buying.\"\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F09\",\n      \"who\": \"small retail shareholders\",\n      \"heading\": \"Small investors held 11.3% of Vedanta Aluminium Metal\",\n      \"dek\": \"Nearly 20 lakh small retail shareholders shared that stake at the end of September.\",\n      \"block\": \"para\",\n      \"copy\": [\"The size of their stake tells you nothing about where the share price can bottom out.\"],\n      \"picture\": {\n        \"subject\": \"A retail investor looking at a blanked-out share portfolio screen\",\n        \"kind\": \"literal\",\n        \"why\": \"Puts an individual investor behind the ownership figures.\"\n      },\n      \"kind\": \"photo\",\n      \"openLine\": \"The size of their stake tells you nothing about where the share price can bottom out.\",\n      \"pays\": \"Shows how widely the existing stake was spread among small investors.\"\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F03\",\n      \"who\": \"shareholders who bought near the peak\",\n      \"heading\": \"Vedanta Aluminium Metal falls below its June peak\",\n      \"dek\": \"By Friday's close, shareholders who bought near the peak were down around 30% from June's ₹538 high.\",\n      \"block\": \"rows\",\n      \"rows\": [\n        {\"name\": \"One-share example\", \"value\": \"At the October low, one share cost ₹334.20.\"},\n        {\"name\": \"The limit\", \"value\": \"An estimate isn't a price floor.\"}\n      ],\n      \"picture\": {\n        \"subject\": \"An equity price screen without readable labels or figures\",\n        \"kind\": \"market\",\n        \"why\": \"Keeps the focus on the traded share price.\"\n      },\n      \"kind\": \"chart\",\n      \"pays\": \"Shows how far the price has moved, rather than treating ownership or expected flows as a floor.\"\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F06\",\n      \"who\": \"shareholders\",\n      \"heading\": \"Vedanta Aluminium Metal board meets on 22 December\",\n      \"dek\": \"Shareholders will learn whether the board approves a buyback, where the company buys its own shares.\",\n      \"block\": \"para\",\n      \"copy\": [\"The board could clear a proposal, but no purchase is confirmed.\"],\n      \"picture\": {\n        \"subject\": \"Vedanta Aluminium Metal boardroom with no readable signage\",\n        \"kind\": \"place\",\n        \"why\": \"Shows the setting for the pending decision.\"\n      },\n      \"kind\": \"sentence\",\n      \"pays\": \"Separates the next company decision from the earlier estimate of fund buying.\"\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F06\",\n      \"who\": \"shareholders\",\n      \"heading\": \"Vedanta Aluminium Metal board has a decision ahead\",\n      \"dek\": \"Shareholders will get a breakdown of what the board decides.\",\n      \"picture\": {\n        \"subject\": \"Unmarked aluminium coils at a Vedanta Aluminium Metal facility\",\n        \"kind\": \"product\",\n        \"why\": \"Brings the last slide back to the business behind the shares.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine to see why index funds buy.\",\n    \"last\": \"Follow The Rupee Magazine for the buyback decision in plain English.\"\n  },\n  \"caption\": \"Funds could buy Vedanta Aluminium Metal without taking a view on the business.\",\n  \"deep\": {\n    \"lens\": \"stock\",\n    \"shape\": \"case-file\",\n    \"shapeWhy\": \"The cover poses a puzzle, and the clues separate required buying from what the shares can trade at.\",\n    \"companies\": [\"Vedanta Aluminium Metal\"],\n    \"effect\": {\n      \"slide\": 4,\n      \"text\": \"Fund buying doesn't itself raise earnings.\"\n    },\n    \"insight\": {\n      \"line\": \"The buying comes with a rule, not a vote of confidence.\",\n      \"slide\": 2\n    },\n    \"dinnerNumber\": {\n      \"text\": \"$320 million\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"At the October low, one share cost ₹334.20.\",\n      \"slide\": 6\n    },\n    \"screenshot\": {\n      \"slide\": 2,\n      \"why\": \"It names the stock, sizes the estimated demand and explains who might buy and why.\"\n    }\n  }\n}"
+ },
+ "plan-269e1919c487e90f8e8e": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-24T14:44:17+00:00",
+  "req": "build-20261224-200152-midday-2026-12-19-v2",
+  "attempt": "51606261088.1",
+  "reply": "{\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F05\",\n      \"who\": \"shareholders\",\n      \"heading\": \"Can index buying steady Vedanta Aluminium Metal?\",\n      \"dek\": \"Funds tracking a revised index could bring fresh demand for the aluminium producer’s shareholders.\",\n      \"picture\": {\n        \"subject\": \"Unmarked aluminium ingots at a Vedanta Aluminium Metal facility\",\n        \"kind\": \"product\",\n        \"why\": \"Shows what the company makes before the story turns to its shares.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F05\",\n      \"who\": \"shareholders\",\n      \"heading\": \"Vedanta Aluminium Metal could draw $320 million\",\n      \"dek\": \"Shareholders could see estimated demand from FTSE trackers. The buying comes with a rule, not a vote of confidence.\",\n      \"block\": \"rows\",\n      \"rows\": [\n        {\"name\": \"Buyers\", \"value\": \"Funds copying FTSE indices\"},\n        {\"name\": \"Trigger\", \"value\": \"Shares added to index\"}\n      ],\n      \"picture\": {\n        \"subject\": \"Equity trading screens with no legible text\",\n        \"kind\": \"market\",\n        \"why\": \"Places the estimated demand in the share market, not at the factory.\"\n      },\n      \"kind\": \"number\",\n      \"openLine\": \"The buying comes with a rule, not a vote of confidence.\",\n      \"pays\": \"Sizes the potential demand without presenting it as confirmed.\"\n    },\n    {\n      \"n\": 3,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F01\",\n      \"who\": \"shareholders who bought at listing\",\n      \"heading\": \"Vedanta Aluminium Metal slips after its market debut\",\n      \"dek\": \"On Friday, shareholders who bought at listing on 15 June 2026 were down 33%.\",\n      \"block\": \"para\",\n      \"copy\": [\"The clue is in what index funds have to copy.\"],\n      \"picture\": {\n        \"subject\": \"An aluminium ingot on a sloping surface\",\n        \"kind\": \"metaphor\",\n        \"why\": \"Evokes the decline without inventing a share-price path.\"\n      },\n      \"kind\": \"data-art\",\n      \"openLine\": \"The clue is in what index funds have to copy.\",\n      \"pays\": \"Shows why an estimate of buying is not the same as a verdict on the stock.\"\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F07\",\n      \"who\": \"designated insiders\",\n      \"heading\": \"Vedanta Aluminium Metal closes its trading window\",\n      \"dek\": \"Unlike index funds following their index, designated insiders must sit out while the window is shut.\",\n      \"block\": \"para\",\n      \"copy\": [\"The restriction does not apply to every shareholder.\"],\n      \"picture\": {\n        \"subject\": \"Exterior of a Vedanta Aluminium Metal facility without legible signage\",\n        \"kind\": \"place\",\n        \"why\": \"Shows the company whose insiders face the trading restriction.\"\n      },\n      \"kind\": \"steps\",\n      \"openLine\": \"The restriction does not apply to every shareholder.\",\n      \"pays\": \"Contrasts the rule that prompts index buying with the rule that bars designated insiders from trading.\"\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F03\",\n      \"who\": \"shareholders who bought near the peak\",\n      \"heading\": \"Vedanta Aluminium Metal falls below its June peak\",\n      \"dek\": \"At Friday’s close, shareholders who bought near the peak were around 30% below June’s ₹538 high.\",\n      \"block\": \"rows\",\n      \"rows\": [\n        {\"name\": \"One-share example\", \"value\": \"At the October low, one share cost ₹334.20.\"},\n        {\"name\": \"The limit\", \"value\": \"An estimate isn't a price floor.\"}\n      ],\n      \"picture\": {\n        \"subject\": \"An equity price screen without readable labels or figures\",\n        \"kind\": \"market\",\n        \"why\": \"Keeps the focus on the traded share price.\"\n      },\n      \"kind\": \"chart\",\n      \"pays\": \"Shows how far the price has moved, rather than treating ownership or expected flows as a floor.\"\n    }\n  ]\n}"
+ },
+ "slides-4017287792d9f1d97e09": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-24T14:44:50+00:00",
+  "req": "build-20261224-200152-midday-2026-12-19-v2",
+  "attempt": "51606261088.1",
+  "reply": [
+   {
+    "2": {
+     "layout": "stack-top-left",
+     "kicker": "FTSE Index Buying",
+     "heading": "Vedanta Aluminium Metal could draw $320 million",
+     "dek": "Shareholders could see estimated demand from FTSE trackers. The buying comes with a rule, not a vote of confidence.",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "FTSE passive funds",
+       "value": "$320 million",
+       "change": "estimated"
+      },
+      {
+       "name": "Second-largest inflow",
+       "value": "after Shriram Finance",
+       "change": "this month's changes"
+      }
+     ],
+     "picture": {
+      "subject": "An aluminium smelter's pot room with rows of electrolysis cells and workers in protective gear",
+      "kind": "literal",
+      "why": "Shows the aluminium business that index funds would be buying shares in",
+      "medium": "Editorial photograph with bold graphic overlay"
+     },
+     "art": "Pot room of an aluminium smelter, long rows of electrolysis cells glowing orange, workers in silver protective suits walking the aisle, warm industrial light, wide composition",
+     "motif": "Molten metal glow",
+     "answers": {
+      "what": "Passive funds tracking FTSE indices could buy approximately $320 million of Vedanta Aluminium Metal shares after inclusion",
+      "why": "Index funds must buy in line with their portfolio requirements",
+      "care": "Estimated demand from index trackers is mechanical buying, not a view on the company",
+      "compared_with": "this month's Sensex and FTSE changes, after Shriram Finance",
+      "fact": "F05"
+     }
+    },
+    "3": {
+     "layout": "split-horizontal",
+     "kicker": "Since Listing",
+     "heading": "Vedanta Aluminium Metal slips after its market debut",
+     "dek": "On Friday, shareholders who bought at listing on 15 June 2026 were down 33%.",
+     "block": "para",
+     "copy": [
+      "The stock was carved out of Vedanta, which split into four companies, and began trading that June day."
+     ],
+     "picture": {
+      "subject": "Vedanta Aluminium Metal's aluminium plant with storage tanks and pipeline against a sky",
+      "kind": "place",
+      "why": "Shows the company's actual business after the demerger",
+      "medium": "Editorial photograph with bold graphic overlay"
+     },
+     "art": "Large aluminium plant with cylindrical storage tanks and pipelines, industrial yard, overcast sky, wide shot from outside the gate, cool daylight",
+     "motif": "Molten metal glow",
+     "answers": {
+      "what": "Vedanta Aluminium Metal shares are down 33% year-to-date in 2026",
+      "why": "The company listed on 15 June 2026 after Vedanta's demerger into four companies",
+      "care": "Shareholders who bought at listing hold a loss measured from the first day of trading",
+      "compared_with": "listing on 15 June 2026",
+      "fact": "F01"
+     }
+    },
+    "4": {
+     "layout": "stack-bottom",
+     "kicker": "Insider Trading Window",
+     "heading": "Vedanta Aluminium Metal closes its trading window",
+     "dek": "Unlike index funds following their index, designated insiders must sit out while the window is shut.",
+     "block": "para",
+     "copy": [
+      "Designated persons are insiders barred from trading during closed windows. The window shuts from 18 December 2026 until 48 hours after the board's outcome, up to 24 December 2026."
+     ],
+     "picture": {
+      "subject": "A trading desk screen showing stock charts in a dim office",
+      "kind": "literal",
+      "why": "The closed window bars insiders from buying or selling shares",
+      "medium": "Editorial photograph with bold graphic overlay"
+     },
+     "art": "Trading desk with multiple screens showing line charts, empty chair, dim office at dusk, screen glow, close side view, no readable text",
+     "motif": "Molten metal glow",
+     "answers": {
+      "what": "Vedanta Aluminium Metal closed its trading window for designated persons and immediate relatives",
+      "why": "Background: designated persons are insiders barred from trading during closed windows",
+      "care": "Designated insiders must wait until 48 hours after the board outcome, up to 24 December 2026",
+      "compared_with": "the open trading window before 18 December",
+      "fact": "F07"
+     }
+    },
+    "5": {
+     "layout": "full-bleed-caption",
+     "kicker": "Retail Shareholders",
+     "heading": "Small investors held 11.3% of Vedanta Aluminium Metal",
+     "dek": "Nearly 20 lakh small retail shareholders shared that stake at the end of September.",
+     "block": "para",
+     "copy": [
+      "Small holders are counted as those with authorised share capital up to ₹2 lakh."
+     ],
+     "picture": {
+      "subject": "A small investor checking his phone outside a brokerage office",
+      "kind": "literal",
+      "why": "Shows everyday retail shareholders who hold the stock",
+      "medium": "Editorial photograph with bold graphic overlay"
+     },
+     "art": "Middle-aged man in a shirt checking a smartphone outside a brokerage office window, street in the background, morning light, candid medium shot, no readable text",
+     "motif": "Molten metal glow",
+     "answers": {
+      "what": "Nearly 20 lakh small retail shareholders collectively held 11.3% of Vedanta Aluminium Metal at the end of the September 2026 quarter",
+      "why": null,
+      "care": "Small investors together own 11.3% of the company's shareholding",
+      "compared_with": "the total shareholding at end-September 2026",
+      "fact": "F09"
+     }
+    },
+    "6": {
+     "layout": "corner-stack",
+     "kicker": "Below June Peak",
+     "heading": "Vedanta Aluminium Metal falls below its June peak",
+     "dek": "At Friday’s close, shareholders who bought near the peak were around 30% below June’s ₹538 high.",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "52-week high",
+       "value": "₹538",
+       "change": "recorded June 2026"
+      },
+      {
+       "name": "52-week low",
+       "value": "₹334.20",
+       "change": "touched October"
+      }
+     ],
+     "picture": {
+      "subject": "A stock candlestick chart climbing then falling on a trading terminal",
+      "kind": "market",
+      "why": "The slide is about the share price's fall from its June high",
+      "medium": "Editorial photograph with bold graphic overlay"
+     },
+     "art": "Trading terminal screen with candlestick chart rising then declining, green and red candles, dark room, screen glow on desk, tight composition, no readable text",
+     "motif": "Molten metal glow",
+     "answers": {
+      "what": "Vedanta Aluminium Metal shares are around 30% below their 52-week high of ₹538",
+      "why": null,
+      "care": "Shareholders who bought near the peak hold a loss measured from June's high",
+      "compared_with": "52-week high of ₹538 recorded in June 2026",
+      "fact": "F03"
+     }
+    },
+    "7": {
+     "layout": "centered-poster",
+     "kicker": "Board Meeting",
+     "heading": "Vedanta Aluminium Metal board meets on 22 December",
+     "dek": "Shareholders will learn whether the board approves a buyback, where the company buys its own shares.",
+     "block": "para",
+     "copy": [
+      "The company told exchanges on 17 December 2026 it will consider the proposal."
+     ],
+     "picture": {
+      "subject": "Vedanta Aluminium Metal's aluminium billets stacked at a plant yard",
+      "kind": "product",
+      "why": "Shows the product whose shares the company may buy back",
+      "medium": "Editorial photograph with bold graphic overlay"
+     },
+     "art": "Stacked silver aluminium billets in a plant yard, neat rows, forklift in the background, late afternoon light, low angle",
+     "motif": "Molten metal glow",
+     "answers": {
+      "what": "Vedanta Aluminium Metal's board will meet on 22 December 2026 to consider a proposal to buy back fully paid-up equity shares",
+      "why": "The company proposed a share buyback under SEBI rules",
+      "care": "Shareholders will learn whether the company buys back its own shares",
+      "compared_with": "no buyback currently announced",
+      "fact": "F06"
+     }
+    }
+   },
+   {
+    "input_tokens": 2798,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 512,
+    "output_tokens": 1975,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-bed46ecf2e3179ccb417": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-24T14:45:11+00:00",
+  "req": "build-20261224-200152-midday-2026-12-19-v2",
+  "attempt": "51606261088.1",
+  "reply": [
+   {
+    "2": {
+     "block": "rows",
+     "rows": [
+      {
+       "name": "Index trackers",
+       "value": "$320 million",
+       "change": "estimated buying"
+      },
+      {
+       "name": "Rank among inflows",
+       "value": "second-largest",
+       "change": "after Shriram Finance"
+      }
+     ],
+     "kicker": "Index Fund Demand"
+    },
+    "4": {
+     "block": "para",
+     "copy": [
+      "Designated persons are insiders barred from trading. This window runs from 18 December 2026 until 48 hours after the board-meeting outcome, up to and including 24 December 2026. Unlike index funds following their index, these insiders must sit out while the window is shut."
+     ]
+    },
+    "6": {
+     "block": "rows",
+     "rows": [
+      {
+       "name": "52-week high",
+       "value": "₹538",
+       "change": "recorded June 2026"
+      },
+      {
+       "name": "52-week low",
+       "value": "₹334.20",
+       "change": "touched October"
+      }
+     ],
+     "kicker": "Below June Peak"
+    }
+   },
+   {
+    "input_tokens": 1467,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 188,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-f3ed5967c2bf2283d140": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-24T14:45:25+00:00",
+  "req": "build-20261224-200152-midday-2026-12-19-v2",
+  "attempt": "51606261088.1",
+  "reply": [
+   {
+    "2": {
+     "kicker": "Index Fund Demand",
+     "rows": [
+      {
+       "name": "Index trackers",
+       "value": "large estimated",
+       "change": "buying by rule"
+      },
+      {
+       "name": "Rank among inflows",
+       "value": "second-largest",
+       "change": "after Shriram Finance"
+      }
+     ]
+    }
+   },
+   {
+    "input_tokens": 693,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 69,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "creative-5bd3cd77df32baa1231f": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2026-12-24T14:45:47+00:00",
+  "req": "build-20261224-200152-midday-2026-12-19-v2",
+  "attempt": "51606261088.1",
+  "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A stock 33% below its June listing gets a possible bid from index trackers: a bright, tense balancing act, neither a rescue nor a crash.\",\"news\":\"Vedanta Aluminium Metal closed at ₹349.80 on Friday 18 December, down 4.19%. Nuvama estimates about $320 million of passive buying. The board considers a buyback on 22 December.\",\"brand\":\"Editor bookmark 20261128-191440-shots-42 (ribbon dancer): a clean open field, one balancing figure and long sweeping bands.\",\"sector\":\"Aluminium is shown as cool silver object paint, set against aqua so the metal reads at once.\",\"moment\":\"Midday: flat, clear, shadow-light colour with no dusk and no dark ground.\",\"hook_word\":\"'steady' (a) and 'prop' (c) sit in deep raspberry on aqua, about 6:1.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0558\"],\"how\":\"p0558: the aqua is lifted and softened to 8FDCE4 as the cover field, the raspberry is split into a brighter object paint D4286A and a deep text ink 8A0F45, and the marigold is warmed to F7A81F for small object touches. The seed's plum is dropped for a violet ink, and its teal is darkened for gains.\"},\"theme\":\"aqua-raspberry-balancing-act\",\"accent\":\"#D4286A\",\"accent_text\":\"#8A0F45\",\"accent_hi\":\"#D4286A\",\"counter\":\"#0B5F59\",\"counter_text\":\"#0B5F59\",\"counter_hi\":\"#0B5F59\",\"gain\":\"#0B5F59\",\"loss\":\"#8A0F45\",\"ground\":[\"#FAFBFD\",\"#E9F8FA\",\"#CDEFF3\"],\"base\":\"#FAFBFD\",\"type\":\"#1F1633\",\"type_soft\":\"#4A3F66\",\"scrim\":\"rgba(250,251,253,0.92)\",\"hairline\":\"rgba(31,22,51,0.16)\",\"roles\":{\"aqua\":{\"hex\":\"#8FDCE4\",\"role\":\"Cover field for both options; violet ink reads at about 11:1 on it.\"},\"raspberry\":{\"hex\":\"#D4286A\",\"role\":\"OBJECT paint only: the performer's costume in a, the ruler in c, and small markers inside.\"},\"deep_raspberry\":{\"hex\":\"#8A0F45\",\"role\":\"The tension word and every fall as text: down 33%, down 4.19%, below the June high.\"},\"marigold\":{\"hex\":\"#F7A81F\",\"role\":\"OBJECT paint only, in small touches: the performer's sash and shoes. Never text, never a ground.\"},\"silver\":{\"hex\":\"#C9CED6\",\"role\":\"Neutral: the aluminium itself, the thread through the series.\"},\"teal\":{\"hex\":\"#0B5F59\",\"role\":\"Possible buying as text: the $320 million estimate.\"}},\"chromeColors\":{\"swipe\":\"#1F1633\",\"wordmark\":\"#1F1633\",\"date\":\"#1F1633\",\"note\":\"Violet ink chrome on every slide, with no box behind Swipe. The cover's wordmark band is clear aqua.\"},\"explainer\":{\"ground\":[\"#FAFBFD\",\"#E9F8FA\"],\"type\":\"#1F1633\",\"type_soft\":\"#4A3F66\",\"accent_role\":\"8A0F45 for falls\",\"counter_role\":\"0B5F59 for possible buying\",\"hairline\":\"rgba(31,22,51,0.16)\"},\"seedream\":\"Clean contemporary editorial illustration, smooth flat colour shapes with fine grain shading, elegant long curves, one large figure in a wide empty aqua field, raspberry costume, cool silver aluminium with crisp pale highlights, small marigold touches, no text, no letters, no logos\",\"seedream_c\":\"Real studio still-life photograph, seamless aqua backdrop, large soft side light, brushed aluminium with true metal reflections, one raspberry painted prop, crisp detail, gentle contact shadow, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#8FDCE4\",\"accent\":\"#D4286A\"},\"note\":\"Both covers: aqua field, silver aluminium, raspberry object, violet ink type.\"},\"2\":{\"palette\":{\"ground\":\"#FAFBFD\",\"accent\":\"#0B5F59\"}},\"3\":{\"palette\":{\"ground\":\"#CDEFF3\",\"accent\":\"#8A0F45\"}},\"4\":{\"palette\":{\"ground\":\"#E9F8FA\",\"accent\":\"#D4286A\"}},\"5\":{\"palette\":{\"ground\":\"#FAFBFD\",\"accent\":\"#D4286A\"}},\"6\":{\"palette\":{\"ground\":\"#CDEFF3\",\"accent\":\"#8A0F45\"}},\"7\":{\"palette\":{\"ground\":\"#E9F8FA\",\"accent\":\"#D4286A\"}},\"8\":{\"palette\":{\"ground\":\"#FAFBFD\",\"accent\":\"#8A0F45\"}}},\"rhythm\":\"1 aqua field · 2 paper · 3 clear aqua · 4 mist · 5 paper · 6 clear aqua · 7 mist · 8 paper\",\"rejected\":\"Butter yellow and peach, pale pink and lavender-blue, mint, navy and dark teal grounds: all are on the recent sheet and rest. Grey grounds would swallow the aluminium. Cream, tan and near-black brown are barred.\",\"approved\":[\"#1F1633\",\"#4A3F66\",\"#8FDCE4\",\"#FAFBFD\",\"#E9F8FA\",\"#CDEFF3\",\"#D4286A\",\"#8A0F45\",\"#F7A81F\",\"#0B5F59\",\"#C9CED6\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The balancing act\",\"idea\":\"A performer balances on one foot on top of a huge aluminium coil, holding its loose end as a long silver ribbon. The metal is the stock, the wobble is the question: can index buying steady it?\",\"beats\":\"Read the question, see the lone figure on the round coil, then follow the silver ribbon and feel that the balance could go either way.\",\"alt\":\"Illustration of a performer in a raspberry costume balancing on one foot on a large aluminium coil, holding a long silver ribbon of metal against an aqua background.\",\"art\":{\"prompt\":\"Clean contemporary editorial illustration, vertical 4:5. The top 53 percent of the frame is completely empty, flat, even aqua #8FDCE4 with no objects, no gradient and no texture. All of the action sits in the bottom 45 percent and fills its full width. A huge coil of rolled aluminium sheet lies on its side at the lower centre, cropped by the bottom edge, its round spiral face visible, cool silver with crisp pale highlights. On top of it an anonymous acrobat in a raspberry costume with a marigold sash and marigold shoes balances on one bent leg in a low, wide crouch, body leaning, the other leg stretched out to the side, arms spread wide. Both hands hold the loose end of the aluminium sheet, which sweeps out to the left and right as one broad, long silver ribbon in smooth low curves, never rising above the middle of the frame. Face turned down and simplified, not a recognisable person. Smooth flat colour shapes, fine grain shading, elegant long curves, bright midday light. No text, no letters, no numbers, no logos.\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-42/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"NSE: VAML\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Can index buying\",\"*steady* Vedanta\",\"Aluminium Metal?\"],\"x\":60,\"y\":222,\"w\":960,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Index trackers may buy about $320 million.\",\"Shares are down 33% since listing in June.\"],\"x\":60,\"y\":546,\"w\":960,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Flat editorial illustration with fine grain shading\",\"kept\":\"The bookmark's single balancing figure, long sweeping bands and generous empty field\",\"fresh\":\"The ribbon becomes aluminium sheet, the figure stands on a metal coil, and the field turns aqua\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"None of the offered pictures shows aluminium. The ribbon dancer comes closest to the idea of steadiness, but its bands cross the whole frame and would run under the claim. It serves as inspiration for a new picture with a clear type field.\",\"taste\":{\"from\":\"20261128-191440-shots-42\",\"took\":\"The one-legged balance, the long looping bands and the calm open field around a single figure\"}}},\"motion\":{\"action\":\"The broad silver aluminium ribbon sways slowly up and down in the performer's hands in one smooth, steady, repeating wave, light sliding along the metal.\",\"still\":\"The aqua field, all the words, the coil and the performer's standing foot stay still.\"},\"echo\":{\"element\":\"The performer and the aluminium coil\",\"s3\":\"The performer has slipped off and sits on the floor against the coil, the silver ribbon slack across the knees.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"Propped by the rule\",\"idea\":\"A sagging sheet of aluminium is held up by one oversized ruler. Index funds buy because a rule tells them to, so the prop is literally a rule.\",\"beats\":\"See the metal sag, notice that a ruler is holding it, then read the $320 million line underneath.\",\"alt\":\"Studio photograph of a large sagging sheet of brushed aluminium propped up by one upright raspberry ruler against an aqua backdrop.\",\"art\":{\"prompt\":\"Real studio still-life photograph, vertical 4:5, seamless even aqua #8FDCE4 backdrop and floor. In the upper half of the frame, between 10 and 50 percent of the height, one very large sheet of brushed aluminium bows over in a heavy, tired curve, spanning most of the width. A single oversized, thick wooden ruler painted raspberry, with plain tick marks only and no numerals, stands upright beneath the sheet and props up its sagging middle. Large soft side light, true metal reflections, crisp detail, gentle contact shadow just under the objects. The bottom 47 percent of the frame is completely empty, smooth, evenly lit aqua with no shadow and no objects. The top 9 percent is empty aqua. No people, no text, no letters, no numbers, no logos.\",\"size\":\"1280x1600\",\"position\":\"50% 0%\"},\"label\":{\"text\":\"NSE: VAML\",\"x\":60,\"y\":738,\"size\":28},\"claim\":{\"lines\":[\"$320 million may\",\"*prop* up Vedanta\",\"Aluminium Metal\"],\"x\":60,\"y\":806,\"w\":960,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"That is Nuvama's estimate of index buying.\",\"Shares are down 33% since listing in June.\"],\"x\":60,\"y\":1128,\"w\":960,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Studio still-life photograph\",\"kept\":\"One large, softly lit subject alone in a wide, quiet field\",\"fresh\":\"Real metal and a painted ruler make a visual pun on rule-based buying\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"The wild option needs real metal and a ruler in one frame, and no offered picture has either.\",\"taste\":{\"from\":\"20261130-173110-shots-03\",\"took\":\"A single big, soft-lit subject hanging in a calm, open field\"}}},\"motion\":{\"action\":\"The large aluminium sheet slowly flexes down and eases back up over the ruler in one steady repeating breath, a soft band of light travelling across the metal.\",\"still\":\"The ruler, the aqua backdrop and all the words stay still.\"},\"echo\":{\"element\":\"The aluminium sheet and the raspberry ruler\",\"s3\":\"The sheet lies buckled on the floor, seen from above, with the ruler flat beside it, propping nothing.\"}}],\"chosen\":\"a\",\"why\":\"Option a asks the planner's question in one picture: a person trying to stay steady on aluminium. It has a human figure, a large and simple ribbon movement, and a clear field for the full company name. Option c has the sharper pun, but it is colder and depends on the reader noticing the ruler.\"},\"strategy\":\"**Idea.** Index funds may have to buy Vedanta Aluminium Metal, but a rule-driven purchase is not a vote of confidence. The cover shows a balancing act on the metal itself and leaves the question open.\\n\\n**Why this picture tells the news.** The coil is the aluminium business, the lean is the 33% fall since listing, and the ribbon in the performer's hands is the possible support. Nothing in the picture promises a recovery.\\n\\n**Leader face.** Anil Agarwal, Vedanta's founder. Set carousel.json leaderFace to [\\\"Anil Agarwal\\\"].\\n- Use a real, credited photo on slide 7, the board-meeting slide. No photo was supplied here, so it still has to be sourced.\\n- He is not on either cover, because the picture prompts must not render a real person. If the gate needs the face on slide 1, a sourced photo has to replace the cover art.\\n\\n**Palette story.** Aqua makes silver metal look bright. Raspberry marks the person or prop doing the holding, and deep raspberry marks falls. Teal is kept for possible buying. Yellow, pink, lavender, mint and navy grounds rest.\\n\\n**What each slide carries from the cover**\\n- 2: the silver ribbon runs under \\\"$320 million\\\" in teal; call it Nuvama's estimate.\\n- 3: the echo. The performer has slipped off and sits against the coil, ribbon slack; 33% in deep raspberry.\\n- 4: the coil wound shut and strapped, for the closed trading window (18 to 24 December at the latest).\\n- 5: a cut end of the coil with a thin 11.3% slice in raspberry.\\n- 6: the ribbon falls in one curve from ₹538 to ₹349.80.\\n- 7: the Anil Agarwal photo on mist, with a silver ribbon edge and the date 22 December.\\n- 8: the coil at rest on paper, with the follow line.\\n\\n**Check before publishing**\\n- Slide 6 says \\\"around 30%\\\" below the June high, as F03 does. But ₹349.80 against ₹538 is about 35% below. Correct the line or confirm the source's basis.\\n- F05 is cut off in the brief and mentions the Sensex, while the slides say FTSE. Confirm which index the $320 million belongs to; both covers say only \\\"index\\\".\"}"
+ }
+}

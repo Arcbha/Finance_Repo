@@ -1,0 +1,55 @@
+{
+ "slug": "midday-2026-12-19-v2",
+ "answers": {
+  "2": {
+   "what": "Passive funds tracking FTSE indices could buy approximately $320 million of Vedanta Aluminium Metal shares after inclusion",
+   "why": "Index funds must buy in line with their portfolio requirements",
+   "care": "Estimated demand from index trackers is mechanical buying, not a view on the company",
+   "compared_with": "this month's Sensex and FTSE changes, after Shriram Finance",
+   "fact": "F05"
+  },
+  "3": {
+   "what": "Vedanta Aluminium Metal shares are down 33% year-to-date in 2026",
+   "why": "The company listed on 15 June 2026 after Vedanta's demerger into four companies",
+   "care": "Shareholders who bought at listing hold a loss measured from the first day of trading",
+   "compared_with": "listing on 15 June 2026",
+   "fact": "F01"
+  },
+  "4": {
+   "what": "Vedanta Aluminium Metal closed its trading window for designated persons and immediate relatives",
+   "why": "Background: designated persons are insiders barred from trading during closed windows",
+   "care": "Designated insiders must wait until 48 hours after the board outcome, up to 24 December 2026",
+   "compared_with": "the open trading window before 18 December",
+   "fact": "F07"
+  },
+  "5": {
+   "what": "Nearly 20 lakh small retail shareholders collectively held 11.3% of Vedanta Aluminium Metal at the end of the September 2026 quarter",
+   "why": null,
+   "care": "Small investors together own 11.3% of the company's shareholding",
+   "compared_with": "the total shareholding at end-September 2026",
+   "fact": "F09"
+  },
+  "6": {
+   "what": "Vedanta Aluminium Metal shares are around 30% below their 52-week high of ₹538",
+   "why": null,
+   "care": "Shareholders who bought near the peak hold a loss measured from June's high",
+   "compared_with": "52-week high of ₹538 recorded in June 2026",
+   "fact": "F03"
+  },
+  "7": {
+   "what": "Vedanta Aluminium Metal's board will meet on 22 December 2026 to consider a proposal to buy back fully paid-up equity shares",
+   "why": "The company proposed a share buyback under SEBI rules",
+   "care": "Shareholders will learn whether the company buys back its own shares",
+   "compared_with": "no buyback currently announced",
+   "fact": "F06"
+  }
+ },
+ "left": {
+  "2": [
+   "“FTSE” is an abbreviation nobody explains: say what it is in a few words, or leave it out"
+  ],
+  "4": [
+   "“Designated persons are insiders barred from trading during c” repeats this slide's own heading or dek: use the line for the why or the comparison"
+  ]
+ }
+}
