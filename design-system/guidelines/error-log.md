@@ -2035,3 +2035,10 @@ words stage asks three times at most. First draft, repair and replay read the sa
 little under what fits: slide 7 of 24 December came back one word over and cost two more requests.
 **Check.** `python3 engine/carousel_replay.py` (free, no network): past faults, five saved writing sessions, 21 audit cases. A new failure
 becomes one entry in `engine/fixtures/replay/faults.json`.
+
+## E-211 · 2026-12-24 · A cover line two characters too wide was refused twice, and the two requests changed nothing
+**Symptom.** The fourth run of premarket-2026-12-24 asked DeepSeek twice for a clearer cover dek. Both answers were good and both were refused: "the new
+dek does not fit where the old one stood". The reader's question stayed open.
+**Cause.** Each printed line was measured on its own, although the first line had 14 characters free. The refusal gave no numbers.
+**Rule.** Code lays a cover dek out again over the lines it has before it refuses it, and a refusal for width says the limit and the length found.
+**Check.** `test_a_cover_dek_with_room_on_its_other_line_is_laid_out_again_by_code`.

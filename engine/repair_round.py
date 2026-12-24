@@ -29,6 +29,7 @@ render worse, is rolled back. What is left is printed and saved, and the post wa
 """
 import contextlib
 import io
+import itertools
 import json
 import os
 import re
@@ -195,6 +196,19 @@ def line_max(lines):
     return max(len(str(x).replace("*", "")) for x in lines)
 
 
+def refit(lines, count, width):
+    """the same words over at most `count` lines of `width` characters, as even as they go, or None. A figure never ends a line, so
+    it stays with its unit"""
+    ws, best = " ".join(lines).split(), None
+    if any("*" in w for w in ws):
+        return None
+    for cuts in (c for k in range(count) for c in itertools.combinations(range(1, len(ws)), k)):
+        out = [" ".join(ws[a:b]) for a, b in zip((0, *cuts), (*cuts, len(ws)))]
+        if line_max(out) <= width and not any(re.search(r"\d$", x) for x in out[:-1]) and (best is None or line_max(out) < line_max(best)):
+            best = out
+    return best
+
+
 def cover_patch(s1, o, patch, sources):
     """→ (claim / dek lines to print, why refused): shape first, then the same figure and meaning checks as any slide"""
     now = cover_lines(o)
@@ -204,7 +218,14 @@ def cover_patch(s1, o, patch, sources):
         if not isinstance(v, list) or not v or not all(isinstance(x, str) and x.strip() for x in v):
             return None, f"{k} must be a list of lines"
         if len(v) > len(now[k]) or line_max(v) > line_max(now[k]):
-            return None, f"the new {k} does not fit where the old one stood"
+            # the 7:00 post of 24 December: a dek two characters too wide on its second line, with room on its first, was refused twice
+            laid = refit(v, len(now[k]), line_max(now[k])) if k == "dek" else None
+            if not laid:
+                long = max((x.replace("*", "") for x in v), key=len)
+                return None, f"the new {k} does not fit where the old one stood: at most {len(now[k])} line(s) of {line_max(now[k])} " \
+                             f"characters, and ‘{long}’ has {len(long)}"
+            patch = {**patch, k: laid}
+            v = laid
         if repair.numbers(now[k]) != repair.numbers(v):
             return None, f"the {k}'s figures changed"
     name = {"claim": "heading", "dek": "dek"}

@@ -315,7 +315,7 @@ def test_cover_and_slide_words_share_the_one_call(cover):
 
 @pytest.mark.parametrize("patch", [
     {"claim": ["Capri Global *raises*", "₹4,500 crore"]}, {"claim": ["Capri Global *raises*", "new money"]},      # figures stay
-    {"dek": ["Old owners of the lender now hold a smaller part."]}, {"dek": ["Old owners", "hold less."]},           # it must fit
+    {"dek": ["Old owners of the lender now hold a smaller part."]}, {"dek": ["Old owners of the lender", "now hold less of it."]},   # it must fit
     {"art": {"prompt": "a coin"}}, {"dek": "Old owners hold less."}, {"dek": []}, {}])
 def test_a_cover_answer_that_breaks_the_rules_changes_nothing(cover, patch):
     before = {p.name: p.read_bytes() for p in cover.p.iterdir() if p.is_file()}
@@ -1283,3 +1283,18 @@ def test_slide_3s_brief_leads_with_the_covers_object():
     once = slide_fields.echo_art("Tall view of a bank. The picture's main subject is the old thing. No text, no letters, no logos.", echo)
     assert once.startswith("Close view of the mitt: closed on a table.") and "Tall view of a bank." in once and "old thing" not in once
     assert slide_fields.echo_art(once, echo) == once
+
+
+def test_a_cover_dek_with_room_on_its_other_line_is_laid_out_again_by_code():
+    old = ["That was July to September.", "India opens today with the news in hand."]      # premarket-2026-12-24, refused twice, 2 requests
+    o = {"claim": {"lines": ["The US economy grew"]}, "dek": {"lines": old}}
+    new, why = rr.cover_patch({"fact": ""}, o, {"dek": ["That was July to September.", "India starts trading knowing the US figure."]}, [])
+    assert not why and " ".join(new["dek"]) == "That was July to September. India starts trading knowing the US figure."
+    assert len(new["dek"]) == 2 and rr.line_max(new["dek"]) <= rr.line_max(old)
+    new, why = rr.cover_patch({"fact": ""}, o, {"dek": ["That was July to September.", "India starts trading already knowing the US figure for " + "growth " * 5]}, [])
+    assert new is None and "2 line(s) of 40 characters" in why
+
+
+def test_a_figure_never_ends_a_line_of_the_cover_dek():
+    assert rr.refit(["Oil costs ₹5 lakh crore a year"], 2, 20) == ["Oil costs ₹5 lakh", "crore a year"]
+    assert rr.refit(["It costs India ₹5 lakh"], 2, 18) == ["It costs", "India ₹5 lakh"]
