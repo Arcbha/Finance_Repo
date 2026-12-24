@@ -195,6 +195,7 @@ def merged(old, new, job):
     out["confusions"] = kept(old.get("confusions")) + list(new.get("confusions") or [])
     out["repeats"] = [r for r in old.get("repeats") or [] if not changed & set(r.get("slides") or [])] + list(new.get("repeats") or [])
     was, now = (x.get("desk") if isinstance(x.get("desk"), dict) else {} for x in (old, new))
+    now = {k: v for k, v in now.items() if k not in ("rule", "slide3") or v}          # "slide3": "" of a look at slide 5 wiped the first look's sentence (E-211)
     seen = {k: was[k] for k in ("rule", *(() if 3 in changed else ("slide3",))) if was.get(k)}      # slide_review.py's record
     out["desk"] = {**seen, **now, "figures": kept(was.get("figures")) + list(now.get("figures") or []),
                    "fixes": kept(was.get("fixes")) + list(now.get("fixes") or []),
