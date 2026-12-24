@@ -53,6 +53,9 @@ CASES = {
     "R35": "wording readers had to guess at (an empty row, whose quarter, which group): caught before the review",
     "R36": "a wording helper fails on a slide shape nobody saved: the writer's words stand and the run goes on",
     "R37": "a paid answer in another wrapping, or cut off in one slide: its whole slides are used",
+    "R38": "a sentence with no name, or with a seller in it: its figure keeps the right owner, so a true fact is not lost",
+    "R39": "a cover headline that ends on its number is one text, so no second cover call is asked for",
+    "R40": "a list line that tells the heading again, “paid-up capital” and “dropped as much as 5.34%”: settled without a request",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -88,6 +91,11 @@ KNOWN = {
     "R36": ["test_settle_words.py::test_a_table_takes_a_term_in_its_dek_and_never_crashes",
             "test_settle_words.py::test_an_error_in_the_polish_never_stops_a_paid_run"],
     "R37": ["test_slide_answers.py::test_every_wrapping_gives_the_same_slides", "test_slide_answers.py::test_a_broken_answer_keeps_what_is_whole_or_says_what_it_was"],
+    "R38": ["test_fig_meaning.py::test_a_clause_without_a_name_is_about_the_headlines_subject", "test_fig_meaning.py::test_the_seller_does_not_take_the_price_over",
+            "test_fact_index_drop.py::test_a_post_market_fact_with_a_date_and_no_figure_counts"],
+    "R39": ["test_cover_ladder.py::test_a_headline_ending_on_its_number_is_one_text"],
+    "R40": ["test_settle_words.py::test_a_list_line_that_tells_the_heading_again_is_left_out", "test_slide_answers.py::test_paid_up_capital_is_no_move",
+            "test_slide_answers.py::test_a_move_in_points_and_percent_says_what_moved"],
 }
 
 

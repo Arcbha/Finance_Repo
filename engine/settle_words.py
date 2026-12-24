@@ -88,6 +88,22 @@ def once(s):
             yield s, "dek", probe["copy"][0]
 
 
+TOLD = re.compile(r"^“(.+?)” (?:repeats this slide's own heading|prints \S+ a second time on this slide)")
+
+
+def without(s, said):
+    """a list of three or more loses the line that tells the heading again: "The buyback is capped at ₹965 crore" under "Patanjali Foods
+    proposes a ₹965 crore buyback cap" cost test 42 two corrections (E-253). Only a line with no figure of its own"""
+    head = f"{s.get('heading') or ''} {s.get('dek') or ''}"
+    figs = lambda t: set(re.findall(r"\d[\d,]*(?:\.\d+)?", t))  # noqa: E731
+    for k in ("items", "bullets"):
+        ls = s.get(k)
+        if s.get("block") == {"items": "numbered"}.get(k, k) and isinstance(ls, list) and len(ls) >= 3:
+            for i, x in enumerate(ls):
+                if isinstance(x, str) and x.startswith(said) and figs(x) and figs(x) <= figs(head):
+                    yield s, k, ls[:i] + ls[i + 1:]
+
+
 QUARTER = r"(?:(?:first|second|third|fourth)[- ]quarter|Q[1-4])"
 YEAR = re.compile(rf"(?i)\b({QUARTER})(?: \([^)]*\))? (?:of |in )?(?:the )?(?:(FY\s?\d{{2,4}}(?:[-–]\d{{2}})?)|(?:financial year|fiscal) (20\d{{2}}(?:[-–]\d{{2}})?)|(20\d{{2}}(?:[-–]\d{{2}})?))\b")
 ORDER = {"first": "1", "second": "2", "third": "3", "fourth": "4"}
@@ -200,6 +216,8 @@ def settle(spec, nums, found):
                 tries, what = unsourced(s, m[1]), f"the source line with {m[1]} left out"
             elif KICKER.match(say):
                 tries, what = own_kicker(s), "a kicker of its own story"
+            elif m := TOLD.match(say):
+                tries, what = without(s, m[1]), "a line that told the heading again left out"
             elif "appears in both" in say:
                 tries, what = once(s), "a figure told once"
             else:
