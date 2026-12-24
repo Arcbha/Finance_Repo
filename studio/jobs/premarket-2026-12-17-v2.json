@@ -20,5 +20,31 @@
   "updated": "2026-12-24T05:32:59Z",
   "branch": "main",
   "where": "github",
-  "dead_why": "stale: dated 2026-12-17, more than 3 days old, left open at start"
+  "dead_why": "stale: dated 2026-12-17, more than 3 days old, left open at start",
+  "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 1.0,
+        "weekly_pct": 0.0,
+        "minutes": 1.7
+      }
+    },
+    "tokens": {
+      "input": 2,
+      "output": 11369,
+      "cache_read": 0,
+      "cache_write": 12481,
+      "total": 23852
+    },
+    "minutes": 1.7,
+    "failovers": 0,
+    "finished": "2026-12-24T07:00:43+00:00",
+    "kind": "premarket"
+  }
 }

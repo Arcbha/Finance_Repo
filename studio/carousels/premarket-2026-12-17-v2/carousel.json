@@ -16,7 +16,19 @@
       "sub": "Weak global cues and steady selling set the backdrop for Indian investors.",
       "fact": "F02 | Nifty 50 closed at 25666.70 on Wed 16 Dec 2026, down 233.90 points or 0.90%. | Indian retail investors tracking benchmark indices | S08 | M04 | OK · values -0.90% 0.90% 02 04 08 16 2 2026 233.90 25666.70 4 50 8 −0.90%",
       "layout": "full-bleed-caption",
-      "medium": "chart"
+      "medium": "chart",
+      "palette": {
+        "ground": "#A9DFE6",
+        "accent": "#C2256B"
+      },
+      "chromeColors": {
+        "wm": "#221530",
+        "brand": "#221530",
+        "swipe": "#221530",
+        "wmBg": "#A9DFE6",
+        "swipeBg": "#A9DFE6"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -63,7 +75,19 @@
       "kicker": "Sensex third fall",
       "art": "Wide shot of a busy stock exchange trading floor in Mumbai, rows of dealers at terminals, red and green glow on monitors, cool overhead light, calm reflective floor, realistic photo. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
       "motif": "Market board",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#F8F9FB",
+        "accent": "#8A1650"
+      },
+      "chromeColors": {
+        "wm": "#221530",
+        "brand": "#8A1650",
+        "swipe": "#221530",
+        "wmBg": "#F8F9FB",
+        "swipeBg": "#F8F9FB"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -103,7 +127,19 @@
       "kicker": "Apple–Micron deal",
       "art": "Exterior of a modern semiconductor plant in Virginia, low glass and steel buildings, water towers, clear morning light, wet asphalt ground, wide realistic photo. No readable text, no numbers, no names, no logos.",
       "motif": "Memory chip wafer",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#EAF4CF",
+        "accent": "#C2256B"
+      },
+      "chromeColors": {
+        "wm": "#221530",
+        "brand": "#C2256B",
+        "swipe": "#221530",
+        "wmBg": "#EAF4CF",
+        "swipeBg": "#EAF4CF"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -113,8 +149,8 @@
       "dek": "For Patanjali Foods shareholders, the plan means the company would buy its own shares.",
       "block": "para",
       "copy": [
-        "The board approved the buyback in a 16 December 2026 filing.",
-        "It offers up to ₹400 per share, against Wednesday's closing price of ₹330 apiece."
+        "The board approved the buyback in a 16 December 2026 filing, at a maximum price per share.",
+        "Wednesday's close was ₹330 apiece."
       ],
       "picture": {
         "subject": "Patanjali Foods packaged products on a shop shelf",
@@ -140,7 +176,19 @@
       "kicker": "Patanjali buyback plan",
       "art": "Supermarket shelf lined with cooking oil bottles and food packets, warm aisle light, clean tile floor, shallow depth of field, realistic photo. No readable text, no numbers, no names, no logos.",
       "motif": "Bottle cap",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#DCF1F3",
+        "accent": "#0E6460"
+      },
+      "chromeColors": {
+        "wm": "#221530",
+        "brand": "#0E6460",
+        "swipe": "#221530",
+        "wmBg": "#DCF1F3",
+        "swipeBg": "#DCF1F3"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -180,7 +228,19 @@
       "kicker": "Honasa stake sale",
       "art": "Close shot of skincare bottles and personal care tubes on a bright retail shelf, soft daylight, clean white counter ground, realistic photo. No readable text, no numbers, no names, no logos.",
       "motif": "Dropper bottle",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#F8F9FB",
+        "accent": "#8A1650"
+      },
+      "chromeColors": {
+        "wm": "#221530",
+        "brand": "#8A1650",
+        "swipe": "#221530",
+        "wmBg": "#F8F9FB",
+        "swipeBg": "#F8F9FB"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -216,7 +276,19 @@
       "kicker": "Buyback price",
       "art": "Row of unlabelled cooking-oil pouches and spice packs on a neighbourhood shop counter, warm morning light, shallow depth of field, plain ground. No readable text, no numbers, no names, no logos.",
       "motif": "kitchen counter",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#EAF4CF",
+        "accent": "#0E6460"
+      },
+      "chromeColors": {
+        "wm": "#221530",
+        "brand": "#0E6460",
+        "swipe": "#221530",
+        "wmBg": "#EAF4CF",
+        "swipeBg": "#EAF4CF"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "end",
@@ -235,7 +307,19 @@
       "follow": true,
       "cta": "We’ll unpack what changes at the open for Indian investors.",
       "layout": "centered-poster",
-      "medium": "chart"
+      "medium": "chart",
+      "palette": {
+        "ground": "#DCF1F3",
+        "accent": "#8A1650"
+      },
+      "chromeColors": {
+        "wm": "#221530",
+        "brand": "#8A1650",
+        "swipe": "#221530",
+        "wmBg": "#DCF1F3",
+        "swipeBg": "#DCF1F3"
+      },
+      "chromeBy": "engine-ground"
     }
   ],
   "structure": {

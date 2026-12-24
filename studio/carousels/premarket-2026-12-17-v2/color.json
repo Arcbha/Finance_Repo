@@ -1,0 +1,143 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "A steady slide, not a crash: Sensex -1.09% for a third straight loss, Nifty 50 -0.90%. The colour stays clear and cool, and one rich falling colour carries the loss.",
+  "news": "Pre-market 17 Dec: Sensex 83,537.32, down 922.59 points; Nifty 50 25,666.70, down 233.90; GIFT Nifty 25,684.00, -0.18% at 06:40 IST.",
+  "brand": "Editor's taste sheet: saturated single-object pictures on clean fields, and the quiet cloud over a meadow (20261130-173110-shots-03).",
+  "sector": "Magenta silk is the market's fall; teal is the buyback and other company-side support; lime is a resting ground.",
+  "moment": "Before the open: clear early-morning turquoise light, no dusk and no dark ground.",
+  "hook_word": "The tension word sits in mulberry on turquoise, about 6:1; the rest of the claim is aubergine ink, about 11:1."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0558",
+   "p0468"
+  ],
+  "how": "p0558: turquoise 73D2DE is lightened to a field A9DFE6, plum 8F2D56 is deepened to a text mulberry 8A1650, magenta D81159 is cooled to silk C2256B, teal 218380 is darkened to 0E6460, and its mango is dropped. p0468: only the pale lime is borrowed, greyed to EAF4CF."
+ },
+ "theme": "turquoise-morning-magenta-silk",
+ "accent": "#C2256B",
+ "accent_text": "#8A1650",
+ "accent_hi": "#C2256B",
+ "counter": "#0E6460",
+ "counter_text": "#0E6460",
+ "counter_hi": "#0E6460",
+ "gain": "#0E6460",
+ "loss": "#8A1650",
+ "ground": [
+  "#F8F9FB",
+  "#EAF4CF",
+  "#DCF1F3"
+ ],
+ "base": "#F8F9FB",
+ "type": "#221530",
+ "type_soft": "#574A66",
+ "scrim": "rgba(248,249,251,0.92)",
+ "hairline": "rgba(34,21,48,0.16)",
+ "roles": {
+  "turquoise": {
+   "hex": "#A9DFE6",
+   "role": "cover c FIELD: the morning wall behind the steps; carries ink and mulberry type"
+  },
+  "silk": {
+   "hex": "#C2256B",
+   "role": "OBJECT paint only: the falling silk on the cover and its return on slide 3; never body text"
+  },
+  "mulberry": {
+   "hex": "#8A1650",
+   "role": "every fall as text (-922.59 points, -1.09%, -0.90%, the 5% discount) and the claim's tension word"
+  },
+  "teal": {
+   "hex": "#0E6460",
+   "role": "buyback figures, the 21.2% premium and Honasa's profit and revenue rises"
+  },
+  "lime": {
+   "hex": "#EAF4CF",
+   "role": "resting ground for slides 3 and 6"
+  },
+  "aqua": {
+   "hex": "#DCF1F3",
+   "role": "light ground for slides 4 and 7, and the plaster face of the cover steps"
+  }
+ },
+ "chromeColors": {
+  "swipe": "#221530",
+  "wordmark": "#221530",
+  "date": "#221530",
+  "note": "Aubergine ink chrome on every slide, with no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#F8F9FB",
+   "#DCF1F3"
+  ],
+  "type": "#221530",
+  "type_soft": "#574A66",
+  "accent_role": "8A1650 for falls",
+  "counter_role": "0E6460 for rises and buyback terms",
+  "hairline": "rgba(34,21,48,0.16)"
+ },
+ "seedream": "soft painterly landscape illustration, one large sculpted white cloud above a rolling green meadow, clear blue morning sky, gentle side light, fine grain, wide calm empty areas, no text, no letters, no logos",
+ "seedream_c": "real studio still-life photograph, matte pale aqua plaster set against a seamless turquoise wall, one length of heavy magenta silk, crisp early-morning side light, soft long shadows, true fabric texture, large plain empty areas, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#A9DFE6",
+    "accent": "#C2256B"
+   },
+   "note": "cover c: turquoise wall, aqua plaster steps, magenta silk, ink type. cover a: the artwork's own sky and meadow, ink type."
+  },
+  "2": {
+   "palette": {
+    "ground": "#F8F9FB",
+    "accent": "#8A1650"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#EAF4CF",
+    "accent": "#C2256B"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#DCF1F3",
+    "accent": "#0E6460"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#F8F9FB",
+    "accent": "#8A1650"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#EAF4CF",
+    "accent": "#0E6460"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#DCF1F3",
+    "accent": "#8A1650"
+   }
+  }
+ },
+ "rhythm": "1 turquoise · 2 paper · 3 lime · 4 aqua · 5 paper · 6 lime · 7 aqua",
+ "rejected": "Dark teal with mustard (premarket 9 Dec), sage green with red (10 Dec), navy with gold and pale blue (midday 11 Dec), butter yellow with crimson (evening 11 Dec), and pink, peach and cobalt (16 Dec) all rest. Cream, tan and espresso seeds are out by house rule.",
+ "approved": [
+  "#221530",
+  "#574A66",
+  "#A9DFE6",
+  "#DCF1F3",
+  "#EAF4CF",
+  "#F8F9FB",
+  "#C2256B",
+  "#8A1650",
+  "#0E6460"
+ ],
+ "madeBy": "creative-director"
+}

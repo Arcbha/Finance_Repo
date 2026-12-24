@@ -1,0 +1,187 @@
+{
+ "options": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The cloud over the open",
+   "idea": "The editor's single heavy cloud hangs over a bright meadow: weak global cues sitting over the Indian market before it opens.",
+   "beats": "Read the third fall in the sky, meet the cloud, then land on the points lost in the meadow.",
+   "alt": "One large white cloud hanging low over a green meadow under a clear sky.",
+   "art": {
+    "src": "studio/artwork/bm-20261130-173110-shots-03/01.jpg",
+    "position": "50% 50%"
+   },
+   "label": {
+    "text": "17 December · Open",
+    "x": 60,
+    "y": 140,
+    "size": 28
+   },
+   "claim": {
+    "lines": [
+     "Sensex sinks for",
+     "a *third* day"
+    ],
+    "x": 60,
+    "y": 208,
+    "w": 900,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "The Sensex lost 922.59 points on Wednesday.",
+     "Weak global cues hang over today's open."
+    ],
+    "x": 60,
+    "y": 1140,
+    "w": 960,
+    "size": 42,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "keep",
+    "language": {
+     "medium": "soft, near-photographic landscape picture",
+     "kept": "the whole artwork: its cloud, meadow, light and colours",
+     "fresh": "our claim in the open sky and the dek low on the meadow, so the cloud becomes the market's mood"
+    },
+    "artwork": {
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
+     ],
+     "chose": "studio/artwork/bm-20261130-173110-shots-03/01.jpg",
+     "why": "It is the offered picture with one clear subject that says gloom before the open and still leaves sky and meadow for type. The ribbon dancer (20261128-191440-shots-42) suits the mood, but its ribbons run where the words must go.",
+     "taste": {
+      "from": "20261130-173110-shots-03",
+      "took": "the picture itself: one large quiet object in a wide clear field"
+     }
+    }
+   },
+   "motion": {
+    "action": "The big white cloud slowly swells and settles back where it stands while its soft shadow deepens and lightens on the meadow below, in a steady repeating cycle.",
+    "still": "The label, claim and dek, the horizon, the open sky behind the claim and the camera all stay still."
+   },
+   "echo": {
+    "element": "the large white cloud",
+    "s3": "The cloud, now desk-sized, parts in the middle to reveal one plain memory chip in bright light."
+   }
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "Three steps down",
+   "idea": "A length of magenta silk has slid down three steps, one for each losing session. The fourth step is bare and lit: Thursday's open.",
+   "beats": "Read 'Three falls', follow the silk down three steps, stop at the empty fourth step, then read the points lost.",
+   "alt": "Magenta silk draped down three pale aqua plaster steps, ending above an empty, sunlit fourth step against a turquoise wall.",
+   "art": {
+    "prompt": "Real studio still-life photograph, vertical 4:5 frame. A large matte plaster staircase seen exactly side-on, with four broad steps descending from the left edge to the lower right. The highest step begins at the left, just below the middle of the frame, and the lowest step is at the far right near the bottom. One long length of heavy, glossy magenta silk lies over the top three steps and spills from each step to the next in deep soft folds, with its loose end hanging over the edge of the third step. The fourth and lowest step is completely bare and caught in a clean patch of early-morning sunlight. The silk stays on the treads and along the stepped edge. The broad side face of the staircase filling the lower left is smooth, plain, pale aqua plaster with no fabric, no shadow and no detail. The entire upper two fifths of the frame is an empty, evenly lit, seamless light turquoise wall. Crisp side light, soft shadows, true silk texture, restrained palette of light turquoise, pale aqua and rich magenta. No people, no text, no letters, no logos.",
+    "size": "1280x1600",
+    "position": "50% 50%"
+   },
+   "label": {
+    "text": "17 December · Open",
+    "x": 60,
+    "y": 140,
+    "size": 28
+   },
+   "claim": {
+    "lines": [
+     "Three falls.",
+     "Now the *open*."
+    ],
+    "x": 60,
+    "y": 210,
+    "w": 940,
+    "size": 132,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "The Sensex lost 922.59",
+     "points on Wednesday.",
+     "Weak global cues hang",
+     "over today's open."
+    ],
+    "x": 60,
+    "y": 1030,
+    "w": 510,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "studio still-life photograph of real silk on a plaster set",
+     "kept": "the taste sheet's single bold object on a clean saturated field",
+     "fresh": "a falling chart made of cloth and steps, with the next session shown as an empty step"
+    },
+    "artwork": {
+     "offered": [
+      "20261130-173110-shots-03",
+      "20261128-191440-shots-42",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-24"
+     ],
+     "chose": null,
+     "why": "None of the offered pictures shows a count of three falls and an unanswered fourth, which is the exact news before this open.",
+     "taste": {
+      "from": "20261130-173110-shots-23",
+      "took": "the side-on stepped drop that reads as a falling market at a glance"
+     }
+    }
+   },
+   "motion": {
+    "action": "The magenta silk slowly swells with a soft breeze along all three steps and sinks back into its folds, its hanging end swaying gently, in a steady repeating cycle.",
+    "still": "The label, claim and dek, the plaster steps, the bare fourth step, the turquoise wall and the camera all stay still."
+   },
+   "echo": {
+    "element": "the length of magenta silk",
+    "s3": "The silk is pulled tight and knotted around one large plain memory chip, binding the two companies' deal."
+   }
+  }
+ ],
+ "chosen": "c",
+ "why": "Option c tells this morning's news without explanation: three falls you can count and an empty step for the open. Its plain wall and plaster face are planned around the type, and its one large moving cloth suits the loop. Option a is a calm, faithful use of the editor's art, but a cloud could front any weak morning, and its type contrast depends on the artwork's own sky and grass."
+}
