@@ -1,44 +1,50 @@
 {
-  "id": "premarket-2026-12-24",
-  "started": "2026-12-24T01:39:28Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-24T01:39:28Z",
-      "note": "/premarket 2026-12-24"
-    }
+ "id": "premarket-2026-12-24",
+ "started": "2026-12-24T01:39:28Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-24T01:39:28Z",
+   "note": "/premarket 2026-12-24"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-24T02:20:14Z",
+   "note": "COVER OPTIONS premarket-2026-12-24: choose a or c in RM Inbox → Studio (the studio's pick c is used if none comes in time)"
+  }
+ ],
+ "command": "/premarket 2026-12-24",
+ "pipeline": "carousel",
+ "status": "blocked",
+ "stage": "start",
+ "updated": "2026-12-24T02:20:14Z",
+ "branch": "main",
+ "where": "github",
+ "cost": {
+  "session_pct": 1.0,
+  "weekly_pct": 0.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/premarket 2026-12-24",
-  "pipeline": "carousel",
-  "status": "open",
-  "stage": "start",
-  "updated": "2026-12-24T01:39:28Z",
-  "branch": "main",
-  "where": "github",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 1.0,
     "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 1.0,
-        "weekly_pct": 0.0,
-        "minutes": 1.6
-      }
-    },
-    "tokens": {
-      "input": 2,
-      "output": 11278,
-      "cache_read": 0,
-      "cache_write": 15399,
-      "total": 26679
-    },
-    "minutes": 1.6,
-    "failovers": 0,
-    "finished": "2026-12-24T01:44:05+00:00",
-    "kind": "premarket"
-  }
+    "minutes": 1.6
+   }
+  },
+  "tokens": {
+   "input": 2,
+   "output": 11278,
+   "cache_read": 0,
+   "cache_write": 15399,
+   "total": 26679
+  },
+  "minutes": 1.6,
+  "failovers": 0,
+  "finished": "2026-12-24T01:44:05+00:00",
+  "kind": "premarket"
+ },
+ "blocked": "COVER OPTIONS premarket-2026-12-24: choose a or c in RM Inbox → Studio (the studio's pick c is used if none comes in time)"
 }

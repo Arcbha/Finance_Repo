@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The parade reaches the door",
+   "idea": "A strong US number arrives like an American marching parade. A giant drum major strides in with a huge striped cape, and the claim asks whether India will fall into step.",
+   "beats": "See the drum major and cape; read that America grew 4.3%; meet the question about India; learn that the figure matched forecasts.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/premarket-2026-12-24-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/premarket-2026-12-24-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "Caught clean",
+   "idea": "The US number landed exactly where markets expected, like a baseball landing in the pocket of a waiting mitt. The American game says whose number it is, and the clean catch says there was no surprise.",
+   "beats": "See the ball sitting in the big mitt; read that US growth came in at 4.3%; land on 'expected'; learn that India opens with the news in hand.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/premarket-2026-12-24-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/premarket-2026-12-24-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "c",
+ "why": "The catch tells the actual news, growth of 4.3% that matched expectations, in one object that reads on a phone. It leaves the upper half clear for hero-size type, moves simply in the loop, and turns naturally into a refusal on slide 3. Option a is livelier, but its question is less specific to the news."
+}

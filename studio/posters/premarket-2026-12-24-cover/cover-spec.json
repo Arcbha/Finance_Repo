@@ -1,159 +1,159 @@
 {
- "options": [
-  {
-   "id": "a",
-   "kind": "same-art",
-   "title": "The parade reaches the door",
-   "idea": "A strong US number arrives like an American marching parade. A giant drum major strides in with a huge striped cape, and the claim asks whether India will fall into step.",
-   "beats": "See the drum major and cape; read that America grew 4.3%; meet the question about India; learn that the figure matched forecasts.",
-   "alt": "Illustration of a tall drum major in a tangerine coat and plumed hat striding in from the right, a huge striped cape sweeping across the bottom of a lavender page.",
-   "art": {
-    "prompt": "Flat editorial illustration, bold rounded candy-like shapes, crisp edges, light paper grain. One tall fictional parade drum major seen full length on the far right third of a vertical frame, striding toward the left with one knee high, tangerine coat with plain white braid, deep plum tall hat with one big white plume, white gloves, one hand holding a plain baton close to the chest. An enormous cape with broad tangerine and white stripes flows from the shoulders and sweeps in one big curve across the bottom quarter of the frame to the left edge, violet lining. Plain flat pale lavender background. The left two thirds of the frame above the bottom quarter is completely empty lavender, and the top tenth is empty across the full width. No text, no letters, no logos, no flags, no crowd.",
-    "ref": [
-     "studio/artwork/bm-20261128-191440-shots-42/01.jpg"
-    ],
-    "size": "1280x1600",
-    "position": "50% 50%"
-   },
-   "label": {
-    "text": "24 December · Open",
-    "x": 60,
-    "y": 150,
-    "size": 28
-   },
-   "claim": {
-    "lines": [
-     "America",
-     "grew 4.3%.",
-     "Will India",
-     "*march*?"
-    ],
-    "x": 60,
-    "y": 216,
-    "w": 640,
-    "size": 96,
-    "ink": "type",
-    "emph": "accent_text"
-   },
-   "dek": {
-    "lines": [
-     "The US figure for July to",
-     "September matched",
-     "forecasts. India opens",
-     "this morning."
-    ],
-    "x": 60,
-    "y": 722,
-    "w": 600,
-    "size": 44,
-    "ink": "type"
-   },
-   "coverTest": {
-    "mode": "own",
-    "language": {
-     "medium": "flat editorial illustration with candy shapes",
-     "kept": "one moving performer, sweeping cloth curves and a clean pale ground",
-     "fresh": "a parade drum major with a giant striped cape, on lavender, with an open column for the words"
+  "options": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The parade reaches the door",
+      "idea": "A strong US number arrives like an American marching parade. A giant drum major strides in with a huge striped cape, and the claim asks whether India will fall into step.",
+      "beats": "See the drum major and cape; read that America grew 4.3%; meet the question about India; learn that the figure matched forecasts.",
+      "alt": "Illustration of a tall drum major in a tangerine coat and plumed hat striding in from the right, a huge striped cape sweeping across the bottom of a lavender page.",
+      "art": {
+        "prompt": "Flat editorial illustration, bold rounded candy-like shapes, crisp edges, light paper grain. One tall fictional parade drum major seen full length on the far right third of a vertical frame, striding toward the left with one knee high, tangerine coat with plain white braid, deep plum tall hat with one big white plume, white gloves, one hand holding a plain baton close to the chest. An enormous cape with broad tangerine and white stripes flows from the shoulders and sweeps in one big curve across the bottom quarter of the frame to the left edge, violet lining. Plain flat pale lavender background. The left two thirds of the frame above the bottom quarter is completely empty lavender, and the top tenth is empty across the full width. No text, no letters, no logos, no flags, no crowd.",
+        "ref": [
+          "studio/editor-assets/premarket-2026-12-24/taste-20261128-191440-shots-42-01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 50%"
+      },
+      "label": {
+        "text": "24 December · Open",
+        "x": 60,
+        "y": 150,
+        "size": 28
+      },
+      "claim": {
+        "lines": [
+          "America",
+          "grew 4.3%.",
+          "Will India",
+          "*march*?"
+        ],
+        "x": 60,
+        "y": 216,
+        "w": 640,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "The US figure for July to",
+          "September matched",
+          "forecasts. India opens",
+          "this morning."
+        ],
+        "x": 60,
+        "y": 722,
+        "w": 600,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "flat editorial illustration with candy shapes",
+          "kept": "one moving performer, sweeping cloth curves and a clean pale ground",
+          "fresh": "a parade drum major with a giant striped cape, on lavender, with an open column for the words"
+        },
+        "artwork": {
+          "offered": [
+            "20261128-191440-shots-42",
+            "20261130-173110-shots-13",
+            "20261128-191440-shots-43",
+            "20261130-173110-shots-25"
+          ],
+          "chose": null,
+          "why": "The ribbon dancer is the closest in spirit, but its figure and ribbons fill the frame, so the claim would sit on busy art. The bouquet and newspaper reader also leave too little clear space, and the wheelbarrow carries percentages that are not in our facts.",
+          "taste": {
+            "from": "20261128-191440-shots-42",
+            "took": "The performer's energy, the long sweeping curves and the bright shapes on a pale ground, plus the editor's idea of a portfolio moving to the news."
+          }
+        }
+      },
+      "motion": {
+        "action": "The drum major's giant striped cape slowly swells with the breeze along the bottom of the frame and settles back into its curve, in a steady repeating cycle.",
+        "still": "The label, claim, dek, lavender ground and the drum major's body stay still."
+      },
+      "echo": {
+        "element": "the drum major",
+        "s3": "Stands square to us, one white-gloved palm raised to say stop, cape hanging straight: the RBI turns bids away."
+      }
     },
-    "artwork": {
-     "offered": [
-      "20261128-191440-shots-42",
-      "20261130-173110-shots-13",
-      "20261128-191440-shots-43",
-      "20261130-173110-shots-25"
-     ],
-     "chose": null,
-     "why": "The ribbon dancer is the closest in spirit, but its figure and ribbons fill the frame, so the claim would sit on busy art. The bouquet and newspaper reader also leave too little clear space, and the wheelbarrow carries percentages that are not in our facts.",
-     "taste": {
-      "from": "20261128-191440-shots-42",
-      "took": "The performer's energy, the long sweeping curves and the bright shapes on a pale ground, plus the editor's idea of a portfolio moving to the news."
-     }
+    {
+      "id": "c",
+      "kind": "wild",
+      "title": "Caught clean",
+      "idea": "The US number landed exactly where markets expected, like a baseball landing in the pocket of a waiting mitt. The American game says whose number it is, and the clean catch says there was no surprise.",
+      "beats": "See the ball sitting in the big mitt; read that US growth came in at 4.3%; land on 'expected'; learn that India opens with the news in hand.",
+      "alt": "Studio photograph of a large tangerine leather baseball mitt raised from the bottom of the frame, a white ball resting in its pocket against a pale lavender backdrop.",
+      "art": {
+        "prompt": "Real studio still-life photograph, vertical frame. One very large baseball mitt in smooth tangerine-orange dyed leather, worn on a raised hand, with a short plain violet sleeve cuff entering from the bottom edge. The mitt is centred, open toward the camera, and fills the lower 42 percent of the frame, with one clean white baseball with orange stitching resting deep in its pocket. Crisp leather grain and lacing, soft early-morning side light, one gentle shadow. Plain seamless pale lavender backdrop. The upper 56 percent of the frame is completely empty, smooth lavender with no objects and no shadow. No text, no letters, no logos, no brand stamps on the leather or the ball, no face.",
+        "ref": [],
+        "size": "1280x1600",
+        "position": "50% 100%"
+      },
+      "label": {
+        "text": "24 December · Open",
+        "x": 60,
+        "y": 150,
+        "size": 28
+      },
+      "claim": {
+        "lines": [
+          "US grew 4.3%,",
+          "just as markets",
+          "*expected*"
+        ],
+        "x": 60,
+        "y": 216,
+        "w": 960,
+        "size": 118,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "That was July to September. India",
+          "opens today with the news in hand."
+        ],
+        "x": 60,
+        "y": 604,
+        "w": 960,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "studio still-life photograph",
+          "kept": "one oversized everyday object on a clean seamless colour, read in a second",
+          "fresh": "a tangerine baseball mitt on lavender as the picture of a forecast that came true"
+        },
+        "artwork": {
+          "offered": [
+            "20261128-191440-shots-42",
+            "20261130-173110-shots-13",
+            "20261128-191440-shots-43",
+            "20261130-173110-shots-25"
+          ],
+          "chose": null,
+          "why": "None of the offered pictures shows a number landing where it was expected, and this option calls for a photographic object with a clear upper half for the type.",
+          "taste": {
+            "from": "20261128-191440-shots-54",
+            "took": "The single loud object on a flat, sweet-coloured ground."
+          }
+        }
+      },
+      "motion": {
+        "action": "The big leather mitt slowly folds its fingers a little around the resting ball and opens again, light gliding over the leather, in a steady repeating cycle.",
+        "still": "The label, claim, dek and lavender backdrop stay still; the ball stays seated in the pocket."
+      },
+      "echo": {
+        "element": "the tangerine baseball mitt",
+        "s3": "Turned palm-down and closed on a table, balls lying uncaught beside it: the RBI refuses the bids."
+      }
     }
-   },
-   "motion": {
-    "action": "The drum major's giant striped cape slowly swells with the breeze along the bottom of the frame and settles back into its curve, in a steady repeating cycle.",
-    "still": "The label, claim, dek, lavender ground and the drum major's body stay still."
-   },
-   "echo": {
-    "element": "the drum major",
-    "s3": "Stands square to us, one white-gloved palm raised to say stop, cape hanging straight: the RBI turns bids away."
-   }
-  },
-  {
-   "id": "c",
-   "kind": "wild",
-   "title": "Caught clean",
-   "idea": "The US number landed exactly where markets expected, like a baseball landing in the pocket of a waiting mitt. The American game says whose number it is, and the clean catch says there was no surprise.",
-   "beats": "See the ball sitting in the big mitt; read that US growth came in at 4.3%; land on 'expected'; learn that India opens with the news in hand.",
-   "alt": "Studio photograph of a large tangerine leather baseball mitt raised from the bottom of the frame, a white ball resting in its pocket against a pale lavender backdrop.",
-   "art": {
-    "prompt": "Real studio still-life photograph, vertical frame. One very large baseball mitt in smooth tangerine-orange dyed leather, worn on a raised hand, with a short plain violet sleeve cuff entering from the bottom edge. The mitt is centred, open toward the camera, and fills the lower 42 percent of the frame, with one clean white baseball with orange stitching resting deep in its pocket. Crisp leather grain and lacing, soft early-morning side light, one gentle shadow. Plain seamless pale lavender backdrop. The upper 56 percent of the frame is completely empty, smooth lavender with no objects and no shadow. No text, no letters, no logos, no brand stamps on the leather or the ball, no face.",
-    "ref": [],
-    "size": "1280x1600",
-    "position": "50% 100%"
-   },
-   "label": {
-    "text": "24 December · Open",
-    "x": 60,
-    "y": 150,
-    "size": 28
-   },
-   "claim": {
-    "lines": [
-     "US grew 4.3%,",
-     "just as markets",
-     "*expected*"
-    ],
-    "x": 60,
-    "y": 216,
-    "w": 960,
-    "size": 118,
-    "ink": "type",
-    "emph": "accent_text"
-   },
-   "dek": {
-    "lines": [
-     "That was July to September. India",
-     "opens today with the news in hand."
-    ],
-    "x": 60,
-    "y": 604,
-    "w": 960,
-    "size": 44,
-    "ink": "type"
-   },
-   "coverTest": {
-    "mode": "own",
-    "language": {
-     "medium": "studio still-life photograph",
-     "kept": "one oversized everyday object on a clean seamless colour, read in a second",
-     "fresh": "a tangerine baseball mitt on lavender as the picture of a forecast that came true"
-    },
-    "artwork": {
-     "offered": [
-      "20261128-191440-shots-42",
-      "20261130-173110-shots-13",
-      "20261128-191440-shots-43",
-      "20261130-173110-shots-25"
-     ],
-     "chose": null,
-     "why": "None of the offered pictures shows a number landing where it was expected, and this option calls for a photographic object with a clear upper half for the type.",
-     "taste": {
-      "from": "20261128-191440-shots-54",
-      "took": "The single loud object on a flat, sweet-coloured ground."
-     }
-    }
-   },
-   "motion": {
-    "action": "The big leather mitt slowly folds its fingers a little around the resting ball and opens again, light gliding over the leather, in a steady repeating cycle.",
-    "still": "The label, claim, dek and lavender backdrop stay still; the ball stays seated in the pocket."
-   },
-   "echo": {
-    "element": "the tangerine baseball mitt",
-    "s3": "Turned palm-down and closed on a table, balls lying uncaught beside it: the RBI refuses the bids."
-   }
-  }
- ],
- "chosen": "c",
- "why": "The catch tells the actual news, growth of 4.3% that matched expectations, in one object that reads on a phone. It leaves the upper half clear for hero-size type, moves simply in the loop, and turns naturally into a refusal on slide 3. Option a is livelier, but its question is less specific to the news."
+  ],
+  "chosen": "c",
+  "why": "The catch tells the actual news, growth of 4.3% that matched expectations, in one object that reads on a phone. It leaves the upper half clear for hero-size type, moves simply in the loop, and turns naturally into a refusal on slide 3. Option a is livelier, but its question is less specific to the news."
 }

@@ -1,27 +1,23 @@
 {
   "step": "dry",
-  "status": "failed",
-  "problems": [
-    "✗ preflight (copy): Edition copy: slide 7: explain basis points at first use — fix these words in carousel.json / notes.md (python3 engine/preflight.py premarket-2026-12-24 lists them), then render; nothing was rendered",
-    "dry run premarket-2026-12-24: 1 problem(s) before any picture is bought · 36 s · 0 bought",
-    "stopped before any picture is bought: ✗ preflight (copy): Edition copy: slide 7: explain basis points at first use — fix these words in carousel.json / notes.md (python3 engine/preflight.py premarket-2026-12-24 lists them), then render; nothing was rendered"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "none",
-      "seconds": 36.3,
-      "rc": 1
+      "seconds": 78.5,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/carousel.json": "8b072386ab222d42bd41c92131b6aec9b15407a7b685d94f92589295f0792a0a",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/carousel.json": "02ed848a04b277470e8bdb44f74883c3e3f944310dafb4d364a431592ba416d6",
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-24-cover/cover-spec.json": "174efdcee394d15eca6d268430dd92f49c96e3d11026aa37058942c4f139844b",
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/color.json": "aa2199fc1ff006c95335c92fbdfa02489ab33f2f5f33bff87201b37137ac827c"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/.dry-run.json": "2e0ba502021432feebe3d1e5e41da512e1006ac2463bb73d81b7ab160f113ba7"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/.dry-run.json": "2f3aeca6bcd2925ced49ecdf5dde3dde236e726af091ff855b4d8840b47d4823"
   },
-  "at": "2026-12-24T01:45:02+00:00",
-  "req": "build-20261224-070248-premarket-2026-12-24",
-  "attempt": "51483726494.1"
+  "at": "2026-12-24T02:19:25+00:00",
+  "req": "build-20261224-074312-premarket-2026-12-24",
+  "attempt": "51489556427.1"
 }
