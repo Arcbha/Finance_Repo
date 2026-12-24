@@ -1237,3 +1237,13 @@ def test_a_clip_that_passed_is_not_failed_while_it_is_the_same_clip(tmp_path, mo
     data = {"motion": {"review": "fail: too thin"}}
     cold_read.standing_motion(SLUG, data)
     assert data["motion"]["review"] == "fail: too thin"
+
+
+def test_the_short_look_records_its_tokens(monkeypatch):
+    import recheck
+    import step_result
+    rows = []
+    monkeypatch.setattr(step_result, "record", lambda slug, r: rows.append(r))
+    recheck.note(SLUG, "done", {"model": "sonnet", "usage": [{"attempts": [{"tokens": {"total": 9000, "output": 700}, "requests": 2}]}]}, False)
+    recheck.note(SLUG, "failed", {}, False, error="no answer")
+    assert rows[0].calls[0]["tokens"] == 9000 and rows[0].calls[0]["requests"] == 2 and rows[1].calls[0]["rc"] == 1

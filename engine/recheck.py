@@ -255,7 +255,7 @@ def answer(reply):
 
 def note(slug, status, reply, reused, **kw):
     import step_result as sr
-    calls = [] if reused else [sr.call("claude", "cold-reader+recheck", model=str(reply.get("model") or ""),
+    calls = [] if reused else [sr.call("claude", "cold-reader+recheck", model=str(reply.get("model") or ""), **sr.measured(reply.get("usage")),
                                        **({"rc": 1, "error": kw["error"]} if kw.get("error") else {}))]
     try:
         sr.record(slug, sr.StepResult("review", status, calls=calls, **kw))
