@@ -137,6 +137,23 @@ def motion_part(slug):
     return pdir, MOTION.format(strip=(own / "loop-strip.jpg").relative_to(ROOT), action=mo["action"], still=mo.get("still", "—"))
 
 
+def clip_seen(pdir):
+    return hashlib.sha256((pdir / "loop-strip.jpg").read_bytes()).hexdigest()[:16]
+
+
+def standing_motion(slug, data):
+    """a clip that passed is not judged anew while it is the same clip: test 30 of midday-2026-12-21-v2 failed one that had passed three
+    times, and a second clip would have been bought (E-198)"""
+    got, mo = motion_part(slug), data.get("motion")
+    review = str((mo or {}).get("review") or "") if isinstance(mo, dict) else ""
+    if not got or not review or review.lower().startswith("pass"):
+        return
+    was = json.loads((got[0] / "poster.json").read_text()).get("motion") or {}
+    if was.get("reviewed") == clip_seen(got[0]) and str(was.get("review") or "").lower().startswith("pass"):
+        print(f"Cover loop: this same clip passed before; that look stands (now said: {review[:200]})")
+        data["motion"] = {"review": was["review"], "now": review[:300]}
+
+
 def save_motion(slug, mo):
     """PART 4's verdict → poster.json motion.review (read by the audit's "Cover motion reviewed")"""
     got = motion_part(slug)
@@ -145,7 +162,7 @@ def save_motion(slug, mo):
         return None
     pj = got[0] / "poster.json"
     p = json.loads(pj.read_text())
-    p.setdefault("motion", {})["review"] = review
+    p.setdefault("motion", {}).update(review=review, reviewed=clip_seen(got[0]))
     pj.write_text(json.dumps(p, indent=1, ensure_ascii=False) + "\n")
     return review
 
@@ -624,6 +641,7 @@ def run(slug):
         paid_calls.settle(folder(slug), [key], False)         # unreadable: the same review may be asked again
         raise
     paid_calls.settle(folder(slug), [key], not both or bool(data.get("desk") and data.get("freshness")))
+    standing_motion(slug, data)
     rec = save(slug, data, reply.get("model", "claude"))
     bad = verdict(folder(slug), rec)
     print("\n".join(bad) if bad else f"Fresh read: PASS (score {rec.get('score')}) — {rec['what']}")

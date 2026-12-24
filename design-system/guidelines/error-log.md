@@ -1977,3 +1977,13 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - Symptom: test 21's sixth try (premarket-2026-12-18-v2): the desk's own replacement for slide 3, "Consulting revenue rose 5% in the quarter ended 30 November, …", was refused by the copy rule "% of what?". The same rule had pushed the writer to "Gold climbed 1.3% of its value from the earlier trading level", which the reader called muddled twice.
 - Cause: `carousel.english_problems` wanted the word "of" in every sentence with a %, so a move (rose 5%) counted as a share with no base.
 - Rule: a % right after a move word (rose, fell, gained, climbed, up, down …) says what moved and passes (`carousel.MOVED`). A bare "% " with no move and no "of" is still refused. Tests in engine/test_fresh_post.py.
+
+## E-198 · 2026-12-24 · New words that never reached the last slide bought a whole new review, which failed what had passed
+
+- **Symptom:** the ninth paid midday test cleared slides 7 and 8. The reviewer then asked for a new heading on the follow slide; code wrote it,
+  the slide still printed the old one, and a full review (50k tokens) raised four new points and failed the cover clip it had passed three times.
+- **Cause:** carousel.py prints the follow slide from `line` and `cta`; the repair changed `heading`. No export changed, so there was
+  nothing for the short second look, and the full one ran. A clip's verdict was asked again for the same clip.
+- **Rule:** a repair of the follow slide goes to the printed fields. A round that changes no export is no repair: its findings stand and no look
+  is bought. A clip that passed keeps that verdict while it is the same clip. A new request takes up a full last look too, not only a short one.
+- **Check:** `engine/test_repair_round.py` (last three).
