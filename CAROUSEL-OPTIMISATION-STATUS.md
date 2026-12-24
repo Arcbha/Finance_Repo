@@ -1,7 +1,7 @@
 # Carousel optimisation: status
 
 Master plan: Archit's Carousel Optimisation Plan (2026-12-24). This file is how the work resumes after a restart. One editor: the
-"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 08:20 IST.
+"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 08:20 IST (step 1 entry 08:17).
 
 ## Targets (per finished carousel, all attempts, repairs and restarts counted)
 
@@ -25,7 +25,7 @@ Sonnet full review about 48K; Opus cover call about 27K; DeepSeek facts + slide 
 
 | Step | Owner thread | State |
 |---|---|---|
-| 1 Consumption tracking | Shrink the Sonnet review and track post cost | open |
+| 1 Consumption tracking | Shrink the Sonnet review and track post cost | PR 544 open (after 537): `python3 engine/token_ledger.py <slug>` or `--all`; reproduces 610,746 (midday) and 243,841 (chips) from receipts. Also phase `21_small_review` (test slugs): review estimated 23K vs 47–51K, under 10K for a two-slide recheck; unmeasured. Measure on the next build that needs a review anyway, and compare its findings with the last large review |
 | 2 State across requests, repair logic | Stop stale audits and duplicate runs | open |
 | 3 Sonnet reviews and repairs | Shrink the Sonnet review…; Cut midday and evening post costs (PR 537) | PR 537 open: no review bought again for an unchanged picture; deep-dive plans skip the second Sol call when the words call fixes the faults anyway (E-201; one free replay passes in one call, projection only) |
 | 4 Offline replay suite | Find the next token and call leaks | open |
@@ -58,6 +58,10 @@ Test 21 lane: 509 earlier-day intake · 516 market rows in the fact table · 522
 4. Opus cover call 27K vs 20K: step 8.
 5. Cover clips refused (two takes, $0.09, then a still cover = needs-repair).
 6. Metering gaps: DeepSeek in slide stages, Sonnet short looks (step 1, PR 537 part).
+
+## Live post premarket-2026-12-24 (token_ledger, 08:17 IST)
+
+139,649 tokens over 3 builds: DeepSeek 29,315, Sol 34,940, Opus 26,679, Sonnet 48,715; $0.25. Not finished yet. Finished posts in a row within 110K: 0 of 5.
 
 ## Test spend (unpublished tests, direct API dollars)
 
