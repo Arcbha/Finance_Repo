@@ -1,21 +1,23 @@
 {
   "step": "certify",
-  "status": "done",
-  "problems": [],
+  "status": "failed",
+  "problems": [
+    "describe slide3Visual specifically in slide-review.json"
+  ],
   "calls": [
     {
       "model": "none",
-      "seconds": 38.1,
-      "rc": 0
+      "seconds": 49.5,
+      "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/cold-read.json": "92d24320f654681371b4775800df99f0ec4f10b1bf88c38c7545489edf798ffe"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/cold-read.json": "721ba67abcc9e7e40f4cd6f48dae37441d6023c82ea824cb290c18bb406c3e42"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/audit.txt": "a2cf9dafd197e5805f7bec544be72d87a2dadb887cd0adaeb34fbd68f1526fec"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/audit.txt": "fdee57e6af23d51b8eda30e02c5fce11d6dd58fcec3d8d28e28e64a2390facb7"
   },
-  "at": "2026-12-24T00:08:00+00:00",
-  "req": "build-20261224-052555-midday-2026-12-21-v2",
-  "attempt": "51469127976.1"
+  "at": "2026-12-24T04:11:36+00:00",
+  "req": "build-20261224-092252-midday-2026-12-21-v2",
+  "attempt": "51505517042.1"
 }

@@ -168,7 +168,7 @@
         "why": "The slide is about one dated event at the exchange; the notice board is where such dates are posted.",
         "medium": "close-up still life, soft daylight"
       },
-      "heading": "NSE shareholders become free to sell on 24 Mar 2027",
+      "heading": "NSE's much larger unlock arrives on 24 Mar 2027",
       "fact": "F02 | NSE's six-month lock-in on 222.04 crore shares, about 90% of its outstanding equity, expires on 24 Mar 2027; at ₹2,629 (17 Dec) those shares are worth about ₹5.84 lakh crore. | Traders and investors watching the NSE stock and Nifty sentiment | S01 | — | OK · values 01 02 1 17 2 2027 222.04 24 90% ₹2,629 ₹5.84",
       "kind": "data-art",
       "openLine": "The value says little about how many shares owners will sell.",
@@ -177,7 +177,7 @@
       "layout": "split-vertical",
       "medium": "chart",
       "lockedCopy": {
-        "heading": "NSE shareholders become free to sell on 24 Mar 2027",
+        "heading": "NSE's much larger unlock arrives on 24 Mar 2027",
         "dek": "For NSE investors, about 90% of equity becomes saleable. At ₹2,629 per share on 17 Dec, the shares are worth about ₹5.84 lakh crore."
       },
       "blockFixed": true,
@@ -211,7 +211,7 @@
       "component": "BODY 2",
       "cite": "F05",
       "who": "retail investors",
-      "dek": "For retail investors, here is the key point: an unlock only permits selling. Each shareholder decides whether to sell.",
+      "dek": "Retail investors, note: an unlock only permits selling. Each shareholder decides whether to sell.",
       "block": "para",
       "picture": {
         "subject": "Two stacks of share transfer forms on a registrar's counter",
@@ -229,13 +229,13 @@
       "medium": "photo",
       "lockedCopy": {
         "heading": "NSE and SBI Funds Management unlock about ₹6.6 lakh crore",
-        "dek": "For retail investors, here is the key point: an unlock only permits selling. Each shareholder decides whether to sell."
+        "dek": "Retail investors, note: an unlock only permits selling. Each shareholder decides whether to sell."
       },
       "blockFixed": true,
       "motif": "India's trading day, midday",
       "builtBy": "slide_build",
       "copy": [
-        "These are the two largest unlocks in this period. Actual sales could be much smaller than that total."
+        "Among companies whose lock-ins end by late March, these two unlock the most. The total uses mid-December share prices. Actual sales could be much smaller."
       ],
       "kicker": "Size vs selling",
       "art": "A registrar's counter seen at a low angle: two neat stacks of printed forms, one tall and one short, beside a rubber stamp and ink pad; warm window light from the right; the top forms are out of focus so no words or figures read; no logos",
@@ -262,7 +262,7 @@
       "component": "BODY 2",
       "cite": "F07",
       "who": "early investors",
-      "dek": "It is also on the unlock list. For early investors, restrictions lift on 4 Feb 2027.",
+      "dek": "Its lock-in also ends in this period. For early investors, restrictions lift on 4 Feb 2027.",
       "block": "para",
       "picture": {
         "subject": "Rows of white CCTV cameras and recorders on a shop shelf, the product the company sells",
@@ -279,7 +279,7 @@
       "medium": "photo",
       "lockedCopy": {
         "heading": "Aditya Infotech is up 552% over its IPO price",
-        "dek": "It is also on the unlock list. For early investors, restrictions lift on 4 Feb 2027."
+        "dek": "Its lock-in also ends in this period. For early investors, restrictions lift on 4 Feb 2027."
       },
       "blockFixed": true,
       "motif": "India's trading day, midday",
@@ -359,7 +359,7 @@
     },
     {
       "type": "end",
-      "line": "Follow The Rupee Magazine for NSE unlock dates",
+      "line": "Follow The Rupee Magazine for more unlock dates",
       "component": "CTA",
       "cite": "F01",
       "who": "IPO investors",
