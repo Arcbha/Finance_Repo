@@ -2173,3 +2173,8 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - **Cause:** the hand-finished flow reel (PR 562) wrote the file from the shortened print of a command, not from the file.
 - **Rule:** shared JSON is changed by code that reads and writes the file, never pasted from a tool's output.
 - **Check:** `engine/test_shared_json.py`: every tracked JSON in `studio/` and `studio/previews/`, `studio/schedule/` and `news/` parses.
+
+## E-224 · 2026-12-24 · A whole-post words run checked only the slides it wrote
+- Symptom: test 33's second run (premarket-2026-12-17-v2) rewrote slide 6 with one DeepSeek request and passed slide words, then the copy stage stopped the build: slide 4, written in the run before, now held the closing headline's ₹400 (E-219).
+- Cause: `slide_build.plan` checks only the slides it asks; a rule that reads two slides can refuse a slide finished earlier, and only the copy stage reads every slide.
+- Rule: a whole-post run (no slide numbers given) ends by checking every slide it wrote before, as the copy stage will, and writes again the ones refused now. Test: engine/test_slides_last_round.py.
