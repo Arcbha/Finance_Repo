@@ -627,7 +627,7 @@ def real_picture(s, had):
 LIMITS = re.compile(r"(?i)\b(?:not|never|no|may|might|could|but|however|although|unless|only|estimates?|expects?|about|so far)\b|n't")
 
 
-TOO_LONG = re.compile(r"words on the slide|three lines hold")
+TOO_LONG = re.compile(r"words on the slide|three lines hold|dek [12] sentence(?:s|\(s\))? / \d+ words")
 
 
 def long_paragraph(s):
@@ -679,6 +679,14 @@ def shorten(spec, n, check):
     Only words the call added go; every check must pass on what is left. Paid midday test of 2026-12-24: four calls in a row came back
     over the limit (55 words of 50) and the post stopped (E-180)"""
     s = spec["slides"][n - 1]
+    dek, spare = str(s.get("dek") or ""), re.compile(r" (?:on paper|currently|overall|as well|still)\b(?=[ .,;])")
+    if spare.search(dek):                   # one word over: the dek's empty words first (E-230, the reviewer's own dek in E-233)
+        s["dek"] = spare.sub("", dek)
+        if visible_words(s) <= copy_limit(s) and not check():
+            if (s.get("lockedCopy") or {}).get("dek") == dek:
+                s["lockedCopy"]["dek"] = s["dek"]
+            return True
+        s["dek"] = dek
     key = {"bullets": "bullets", "numbered": "items"}.get(s.get("block"))
     if key and isinstance(s.get(key), list) and all(isinstance(x, str) for x in s[key]):       # a list loses brackets, never an entry
         had = s[key]
@@ -694,14 +702,6 @@ def shorten(spec, n, check):
         s[key] = had
         return False
     if s.get("block") == "rows" and isinstance(s.get("rows"), list) and all(isinstance(r, dict) for r in s["rows"]):
-        dek, spare = str(s.get("dek") or ""), re.compile(r" (?:on paper|currently|overall|as well)\b(?=[ .,;])")
-        if spare.search(dek):                   # one word over with a table that needs every row: the dek's empty words first (E-230)
-            s["dek"] = spare.sub("", dek)
-            if visible_words(s) <= copy_limit(s) and not check():
-                if (s.get("lockedCopy") or {}).get("dek") == dek:
-                    s["lockedCopy"]["dek"] = s["dek"]
-                return True
-            s["dek"] = dek
         return shorter_rows(n, s, check)
     if s.get("block") != "para" or not isinstance(s.get("copy"), list) or not all(isinstance(x, str) for x in s["copy"]):
         return False

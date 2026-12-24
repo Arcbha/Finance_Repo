@@ -280,7 +280,9 @@ def jargon_issues(copy_by):
                 if n == 1 or any(ph in low for ph in about.get("plain", [])) or EXPLAINS.search(sent):
                     continue
                 does = re.compile(rf"\W*(?:an? |the |these |such )?{re.escape(term)}s? {DOES}")
-                if any(m == n and (does.match(s) or any(ph in s for ph in about.get("plain", []))) for m, s in sents):
+                # "EBITDA margin is the sales share left after running costs" says what a margin is; "the margin is 13.5%" does not (E-233)
+                tells = re.compile(rf"(?:[\w-]+ ){{0,2}}{re.escape(term)}s? (?:is|are) (?:the|a|an|what|how)(?: [^\d]+)$")
+                if any(m == n and (does.match(s) or tells.match(s) and len(s.split()) >= 7 or any(ph in s for ph in about.get("plain", []))) for m, s in sents):
                     continue
                 # a table row explains it too: "Margin | what is left of each sale after running costs" (test 34, E-225)
                 if any(m == n and re.fullmatch(rf"(?:[\w-]+ ){{0,2}}{re.escape(term)}s?", s) and cells[i + 1][0] == n and len(cells[i + 1][1].split()) >= 4
