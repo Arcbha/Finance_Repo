@@ -40,6 +40,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 import early_checks  # noqa: E402
+import post_state  # noqa: E402
 import reviewer_words  # noqa: E402
 LEDGER = ROOT / "studio/cold-read-ledger.jsonl"
 FROM = "2026-12-17"
@@ -531,7 +532,8 @@ def parse(text):
 
 def save(slug, data, reader="unknown"):
     d = folder(slug)
-    rec = {"export": export_hash(d), "reader": reader, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), **data}
+    rec = {"export": export_hash(d), "reader": reader, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), **data,
+           **post_state.basis(d)}
     (d / "cold-read.json").write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n")
     row = {"slug": slug, "at": rec["at"], "reader": reader, "score": data.get("score"),
            "confusions": len(data.get("confusions") or []), "repeats": len(data.get("repeats") or []),
@@ -580,7 +582,7 @@ def problems(d):
         return ["no fresh read — run `python3 engine/cold_read.py run <slug>` after the final render"]
     if rec.get("export") != current:
         return ["the fresh read is for older exports — the slides changed since; run `cold_read.py run <slug>` again"]
-    return ["fresh reader: " + x for x in verdict(d, rec)]
+    return ["fresh reader: " + x for x in verdict(d, rec)] + post_state.stale_facts(d, rec)
 
 
 def applies(slug, spec):
@@ -770,15 +772,22 @@ def main(argv):
         print("\n".join(bad) or "Fresh read: PASS")
         return 1 if bad else 0
     import paid_calls
-    import recheck                       # after a repair round the second review looks at the changed slides only
+    import recheck
     d = folder(slug)
     passed = d / ".review-passed.json"   # this build's review passed these very slides, but its run died before the stage was noted
     now = {"req": paid_calls.request_id(), "export": export_hash(d) if exports(d) else ""}        # as done: no second look (E-145)
     if now["req"] and now["export"] and passed.is_file() and json.loads(passed.read_text()) == now and not problems(d) and not audit_gate(d):
         print("The review of these slides already passed in this build: no call")
         return 0
-    job = recheck.due(slug)
-    code = recheck.run(slug, job) if job else run(slug)
+    step = post_state.decide(slug)
+    post_state.note(slug, step)
+    print(f"Review: {step['action']} · {step['why']}")
+    if step["action"] in post_state.FREE:
+        code = recheck.stand(slug, step)
+    else:
+        code = recheck.run(slug, step) if step["action"] == "changed" else run(slug)
+        if code in (0, 1):
+            post_state.looked(slug, step)
     if code == 0 and now["export"]:
         paid_calls.write_json(passed, now)
     return code

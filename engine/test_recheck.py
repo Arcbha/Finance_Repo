@@ -5,6 +5,7 @@ from types import SimpleNamespace
 import pytest
 
 import cold_read
+import post_state
 import recheck
 import repair_round as rr
 
@@ -23,7 +24,7 @@ GOOD = {**FIRST, "score": 5, "confusions": [], "freshness": {"verdict": "PASS", 
 def post(tmp_path, monkeypatch):
     monkeypatch.setenv("REQ", "build-1")
     monkeypatch.setenv("RM_STUDIO_ROLE_SOCKET", "fake")
-    for m in (recheck, cold_read):
+    for m in (recheck, cold_read, post_state):
         monkeypatch.setattr(m, "ROOT", tmp_path)
     d = tmp_path / "studio/carousels" / SLUG
     (d / "out").mkdir(parents=True)
@@ -98,23 +99,20 @@ def test_a_failed_second_look_is_a_failure(post):
     repaired(post, 2)
     post.answer = {**GOOD, "confusions": [{"slide": 2, "line": "x", "why": "still unclear"}]}
     assert run() == 1
-    assert recheck.due(SLUG) is None                 # and there is no third one
+    assert recheck.due(SLUG) is None and run() == 1 and len(post.sent) == 1       # and there is no third one
 
 
-@pytest.mark.parametrize("nums,row", [((1, 2, 3, 4, 5), {}), ((), {}), ((2,), {"retry": False})])
-def test_the_full_review_runs_when_most_or_nothing_changed(post, nums, row):
-    repaired(post, *nums, **row)
-    assert recheck.due(SLUG) is None
+def test_the_full_review_runs_when_most_slides_changed(post):
+    repaired(post, 1, 2, 3, 4, 5)
+    assert recheck.due(SLUG) is None and post_state.decide(SLUG)["action"] == "full"
 
 
-def test_another_builds_round_or_other_exports_mean_the_full_review(post, monkeypatch):
-    repaired(post, 2)
-    assert recheck.due(SLUG)["changed"] == [2]
+def test_the_changed_slides_are_enough_in_the_next_build_too(post, monkeypatch):
+    repaired(post, 2, retry=False)
     monkeypatch.setenv("REQ", "build-2")
-    assert recheck.due(SLUG) is None
-    monkeypatch.setenv("REQ", "build-1")
+    assert recheck.due(SLUG)["changed"] == [2]
     (post.d / "cold-read.json").write_text(json.dumps({**FIRST, "export": "other"}))
-    assert recheck.due(SLUG) is None
+    assert post_state.decide(SLUG)["action"] == "full"           # nobody can say what that review saw
 
 
 def test_held_or_out_of_reach_leaves_the_first_review_in_place(post):

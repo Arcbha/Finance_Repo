@@ -81,6 +81,9 @@ def check(slug, d=None):
         return [], ["no fresh read"]
     if rec.get("export") != current:
         return [], ["the fresh read is for older exports"]
+    import post_state
+    if post_state.stale_facts(d, rec):
+        return [], post_state.stale_facts(d, rec)
     reader = [x for x in cold_read.verdict(d, rec) if " told twice" not in x]
     blockers = [x for x in cold_read.verdict(d, rec) if " told twice" in x]
     blockers += cold_read.audit_gate(d) + cold_read.money_gate(slug)
