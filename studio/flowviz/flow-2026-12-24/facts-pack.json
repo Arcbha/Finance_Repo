@@ -1,0 +1,56 @@
+{
+ "slug": "flow-2026-12-24",
+ "subject": "Tata Consultancy Services",
+ "symbol": "TCS",
+ "basis": "consolidated",
+ "unit": "₹ crore",
+ "source": {
+  "name": "Screener.in · TCS · quarterly results (consolidated)",
+  "url": "https://www.screener.in/company/TCS/consolidated/#quarters"
+ },
+ "quarters": {
+  "Sep 2026": {
+   "revenue": 73188.0,
+   "expenses": 54373.0,
+   "expense_lines": {
+    "Employee Cost": 41890.0,
+    "Other Expenses": 12483.0
+   },
+   "operating_profit": 18815.0,
+   "other_income": 1337.0,
+   "interest": 252.0,
+   "depreciation": 1262.0,
+   "pbt": 18638.0,
+   "net_profit": 13934.0,
+   "per_100": {
+    "expenses": 74.3,
+    "Employee Cost": 57.2,
+    "Other Expenses": 17.1,
+    "operating_profit": 25.7,
+    "net_profit": 19.0
+   }
+  },
+  "Sep 2025": {
+   "revenue": 65799.0,
+   "expenses": 47821.0,
+   "expense_lines": {
+    "Employee Cost": 38606.0,
+    "Other Expenses": 9215.0
+   },
+   "operating_profit": 17978.0,
+   "other_income": -268.0,
+   "interest": 229.0,
+   "depreciation": 1413.0,
+   "pbt": 16068.0,
+   "net_profit": 12131.0,
+   "per_100": {
+    "expenses": 72.7,
+    "Employee Cost": 58.7,
+    "Other Expenses": 14.0,
+    "operating_profit": 27.3,
+    "net_profit": 18.4
+   }
+  }
+ },
+ "latest": "Sep 2026"
+}
