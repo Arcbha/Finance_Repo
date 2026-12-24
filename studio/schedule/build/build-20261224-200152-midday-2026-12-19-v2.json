@@ -3,12 +3,12 @@
   "kind": "midday",
   "note": "",
   "added": "2026-12-24T20:01:52+05:30",
-  "status": "limited",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
   "why": "TEST BUILD 48 (fresh past-day midday post, not for publishing): Vedanta Aluminium, a story not built before; measures first-run stops and one Sol and one Opus call after E-262 to E-265, every token switch on together; the studio takes the cover pick; dates fixed at the post's own day.",
-  "started": "2026-12-25T00:31:29+05:30",
-  "attempts": 5,
+  "started": "2026-12-25T04:59:05+05:30",
+  "attempts": 6,
   "provider": "studio",
   "retry_at": "2026-12-25T03:13:07+05:30",
   "finished": "2026-12-25T00:33:16+05:30",
@@ -39,9 +39,9 @@
     "kind": "midday"
   },
   "cost_note": [
-    "Whole post, every run so far: 1 worker stages \u00b7 0 Flash calls in them \u00b7 $0.00 (yardstick $0.20 a post)",
-    "This run: 0 DeepSeek request(s) \u00b7 0 tokens \u00b7 about $0.000",
-    "Whole post, every run so far \u2014 midday-2026-12-19-v2: DeepSeek $0.002 of $0.20 \u00b7 tier normal"
+    "Whole post, every run so far: 1 worker stages · 0 Flash calls in them · $0.00 (yardstick $0.20 a post)",
+    "This run: 0 DeepSeek request(s) · 0 tokens · about $0.000",
+    "Whole post, every run so far — midday-2026-12-19-v2: DeepSeek $0.002 of $0.20 · tier normal"
   ],
   "card": {
     "build": {
@@ -277,9 +277,9 @@
       }
     },
     "call_seconds": 182,
-    "audit": "\u2014",
+    "audit": "—",
     "cold_read": null,
-    "desk": "\u2014",
+    "desk": "—",
     "usd": 0.0,
     "consumption": {
       "measured": {},
@@ -288,7 +288,7 @@
         "codex session % (1 reading(s))"
       ]
     },
-    "requests": "deepseek 1 called, not metered \u00b7 opus 1 called, not metered \u00b7 sol 2 called, not metered"
+    "requests": "deepseek 1 called, not metered · opus 1 called, not metered · sol 2 called, not metered"
   },
   "post_total": {
     "runs": 8,
@@ -429,6 +429,5 @@
       "unread": 0
     }
   },
-  "error": "A provider was out: options waiting option a: Seedream failed \u2014 Seedream returned HTTP 403 \u00b7 check BytePlus billing and available credits.. Work is saved, only this stage runs again. Retry after 03:13 IST.",
   "kicked_at": "2026-12-25T04:54:08+05:30"
 }
