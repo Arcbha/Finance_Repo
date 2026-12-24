@@ -2219,6 +2219,13 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - **Cause:** the check knew the exact words to write and still asked a model to write them.
 - **Rule:** a finding that names its own replacement is applied by code (`slide_build.whole_names`), never sent to a writer.
 - **Check:** `engine/test_edition_plan.py` (last).
+- **Replay:** the run's three real answers are the session evening-2026-12-21-v3 of `carousel_replay.py`.
+
+## E-231 · 2026-12-24 · The writer was asked for things the finding had already answered
+- Symptom: six saved writing sessions sent 24 slides back to DeepSeek; two went a third time.
+- Cause: "add “the world oil price” in the sentence that uses it" names the exact words, and code still asked for them. A figure in the plan's fixed headline and fixed dek was sent to a writer who may touch neither. "In the 12 months through November" was no period.
+- Rule: a finding that names its own remedy is settled by code (`engine/settle_words.py`) after each answer; a change that opens a new finding is taken back.
+- Check: engine/test_settle_words.py. The same sessions now send 16 slides back, none a third time.
 
 ## E-230 · Three rewrites replaced a table that was already right (2026-12-24)
 - **Symptom:** test 36 (evening-2026-12-21-v3) stopped on slide 6 alone: "figure(s) ['2', '2022'] are not in this slide's fact rows" and "'margin' unexplained". The plan's own table on that slide passed every check; only its picture prompt was missing.

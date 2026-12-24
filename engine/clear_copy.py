@@ -57,7 +57,8 @@ STOP = set("about after again also amid been before being could does each earlie
 MOVE = re.compile(r"(?i)\b(?:rise|rises|rose|risen|fall|falls|fell|fallen|gain|gains|gained|drop|drops|dropped|jump\w*|slip\w*|sink|sinks|"
                   r"sank|slid|slides?|plung\w*|surg\w*|climb\w*|shed|sheds|lost|loses|down|up|higher|lower|grew|grows|declin\w*|tumbl\w*)\b")
 PERIOD = re.compile(r"(?i)\b(?:vs|versus|from|against|than|since|compared|previous|prior|last|yesterday|overnight|a year|year-on-year|yoy|qoq|"
-                    r"session|trade|after the close|(?:first|second|third|\w+th) day|quarter|month|week|annual\w*|in a day|on (?:mon|tues|wednes|thurs|fri|satur|sun)day|on \d{1,2} [A-Z][a-z]+)\b")
+                    r"session|trade|after the close|(?:first|second|third|\w+th) day|quarter|month|week|annual\w*|in a day|on (?:mon|tues|wednes|thurs|fri|satur|sun)day|on \d{1,2} [A-Z][a-z]+|"
+                    r"months|years|(?:in|through|to|by|for|during) (?:January|February|March|April|May|June|July|August|September|October|November|December))\b")
 FIG = re.compile(r"[₹$€]?\s?\d[\d,]*(?:\.\d+)?\s?(?:%|crore|lakh|million|billion|trillion|cr\b|bn\b|mn\b)?")
 # abbreviations a reader of Indian market news meets daily; anything else in capitals is explained once
 KNOWN = set("US UK EU UN UAE AI CEO CFO MD IT TV IPO RBI SEBI NSE BSE GST EV GDP ETF OK AM PM IST INR USD SBI LIC HDFC ICICI TCS AMD "
@@ -308,7 +309,7 @@ def one(n, s, pack):
             out.append(f"the figure has nothing to size it: fact {r['id']} gives the comparison (“{cmp_[:80]}”)")
     k = str(s.get("kicker") or "")
     other = [w for w in re.findall(r"[A-Za-z][\w&]*", k)[1:] if w[0].isupper() and w.lower() not in GENERIC
-             and w.lower() not in f"{text} {fact}".lower()]
+             and w.lower().rstrip("s") not in f"{text} {fact}".lower()]
     if other and sum(w[0].isupper() for w in re.findall(r"[A-Za-z]\w*", k)) - 1 >= len(other):      # "Acko IPO" over a tariff story
         out.append(f"kicker “{k}” belongs to another story: name this slide's own")
     for x in body(s):

@@ -391,7 +391,9 @@ def whole_names(spec):
         if isinstance(v, str):
             for b in brands:
                 if b.split()[0].lower() not in SHARED:       # "Vedanta Oil" and "the Belrise group" name something else
-                    v = re.sub(carousel.alone(b).pattern + r"(?!\s+(?:[A-Z]|(?:group|family|companies|promoters?)\b))", " ".join(b.split()[:2]), v)
+                    full = " ".join(b.split()[:2])        # "Belrise's margin" → "Belrise Industries' margin"
+                    v = re.sub(carousel.alone(b).pattern + r"(?!\s+(?:[A-Z]|(?:group|family|companies|promoters?)\b))(['’]s\b)?",
+                               lambda m, x=full: x + ((m[1][0] if x.endswith("s") else m[1]) if m[1] else ""), v)
             return v
         return [whole(x) for x in v] if isinstance(v, list) else {k: whole(x) for k, x in v.items()} if isinstance(v, dict) else v
     for n, s in enumerate(spec["slides"][:-1], 1):
@@ -938,6 +940,10 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
             print(f"wording put right by code: {x}")
         plain_terms(slug, spec, pack, allowed)
         with_gift(slug, spec)
+        import settle_words                         # what names its own remedy costs no request (E-231)
+        for x in settle_words.settle(spec, todo, lambda n: [*check_all(spec, todo, pack, allowed).get(n, []),
+                                                            *(clear_copy.read(spec["slides"], pack, [n], slug).get(n, []) if clear else [])]):
+            print(f"wording put right by code: {x}")
         was, fails = fails or {}, check_all(spec, todo, pack, allowed)
         for n in [n for n, p in fails.items() if all(TOO_LONG.search(x) for x in p)]:
             if shorten(spec, n, lambda n=n: check_all(spec, todo, pack, allowed).get(n)):

@@ -371,3 +371,14 @@ def test_a_table_over_its_room_loses_words_by_code_never_a_figure():
     assert s["rows"][0]["value"] == "₹279" and len(s["rows"]) == 2 and slide_build.visible_words(s) <= slide_build.copy_limit(s)
     s["rows"] = had = [{"name": f"Row {i}", "value": "₹279 " + "more words here " * 8} for i in range(3)]
     assert not slide_build.shorten({"slides": [s]}, 1, lambda: None) and s["rows"] == had
+
+
+def test_a_short_name_with_its_s_becomes_the_whole_name():
+    """"Belrise's expansion" (test 35's first answer) is Belrise Industries' expansion, not Industries's (E-229)"""
+    def f(line, name="Belrise Industries Ltd"):
+        spec = {"practical": {"companies": [name]}, "slides": [{}, {"copy": [line]}, {}]}
+        slide_build.whole_names(spec)
+        return spec["slides"][1]["copy"][0]
+    assert f("Investors cheered Belrise's expansion.") == "Investors cheered Belrise Industries' expansion."
+    assert f("Rico’s plant opens", "Rico Auto") == "Rico Auto’s plant opens"
+    assert f("Belrise Industries’ subsidiary signs") == "Belrise Industries’ subsidiary signs"
