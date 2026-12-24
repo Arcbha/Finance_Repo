@@ -1,23 +1,21 @@
 {
   "step": "certify",
-  "status": "failed",
-  "problems": [
-    "✗ Sameness review"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "none",
-      "seconds": 51.6,
-      "rc": 1
+      "seconds": 52.9,
+      "rc": 0
     }
   ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/cold-read.json": "11c849430072b2bde86de24e6537b06147157c80f0f7cabd8bdf89eadfb69865"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/audit.txt": "367fad30fef58c1ee1938c8ff102466c68c78e1395983ba69c092b613bb15d2a"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/audit.txt": "e53170f0ffc20677f6e1fadcc8639717ae1caed08b113763d7184cb1579e38a3"
   },
-  "at": "2026-12-24T03:34:14+00:00",
-  "req": "build-20261224-085351-premarket-2026-12-24",
-  "attempt": "51500084696.1"
+  "at": "2026-12-24T03:50:54+00:00",
+  "req": "build-20261224-091534-premarket-2026-12-24",
+  "attempt": "51503252792.1"
 }

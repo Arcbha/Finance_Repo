@@ -2042,3 +2042,13 @@ exports, made after a repair round, with only reader confusions left, finishes t
   and no purchase, until another cover is picked or `controller_redo` names `loop`. A desk order about slide 1's clip is the clip's. A word in
   capitals inside a fact's own sentence (PCE) keeps its capitals.
 - **Check:** `engine/test_picture_crop.py`, `engine/test_still_cover.py` (last four).
+
+## E-203 · 2026-12-24 · The freshness review had named what two posts share, and the engine did not hear it
+
+- **Symptom:** the 7:00 post passed its review (desk PASS, freshness PASS) and stopped at the sign-off: "measured close to midday-2026-12-11 but the
+  review names nothing they share".
+- **Cause:** both reviews had said it ("picture strip at the foot" and "photo strip fading into the foot"; "top picture band" and "illustration card
+  at the top"), but names are matched by concepts, and the place words are left out of those.
+- **Rule:** the same picture place named in both reviews is a shared name. A review that names neither still fails, and so does anything resting. The
+  taste signal "Composition echo" stays as it was. Note for later: with a still cover, slide 2 is measured too; with a clip it is not (`echo`).
+- **Check:** `engine/test_sameness_names.py`.

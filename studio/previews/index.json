@@ -682,7 +682,7 @@
    "kind": "carousel",
    "title": "US grew 4.3%, just as markets expected",
    "theme": "",
-   "audit": "FAIL",
+   "audit": "PASS",
    "slides": [
     {
      "type": "image",
@@ -784,8 +784,14 @@
    },
    "state": "needs-repair",
    "issues": [
-    "Refused: Sameness review",
-    "✗ Sameness review"
+    "fresh reader: slide 1: ‘India opens today with the news in hand.’ — I had to decode 'opens ... with the news in hand' as Indian markets starting trade already",
+    "fresh reader: slide 2: ‘Indian futures follow below.’ — It reads like a layout note, and I had to guess that it points to the GIFT Nifty figure in",
+    "fresh reader: slide 2: ‘-0.06% vs previous close of 25,488.00 in futures.’ — The trailing \"in futures\" is unclear, and I had to guess which close is being compared and",
+    "fresh reader: slide 3: ‘The RBI rejected the 182-day and 364-day offers to lend.’ — \"Offers to lend\" is hard to parse, no reason is given, and I had to guess that all bids fo",
+    "fresh reader: slide 3: ‘the government sought ₹8,000 crore through 91-day bills; the’ — The slide does not say why less than half was accepted or what that means for an investor.",
+    "fresh reader: slide 3: ‘Picture of a baseball glove and ball’ — I could not tell what it has to do with Treasury bills or the RBI rejecting bids.",
+    "fresh reader: reader score 3 < 4",
+    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the mitt swivels round on the wrist to show its back and hides the ball,"
    ]
   },
   {
