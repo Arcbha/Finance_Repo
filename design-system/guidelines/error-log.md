@@ -2332,3 +2332,8 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: `heading_echo` takes a figure told twice out of the body, and its list of broken endings had no verb such as "reached" or "hit". The writer's odd "6.17% of prices" came from our own instruction to name every % with "of". A list was never said tighter.
 - Rule: a verb never loses its figure: "reached X%, above" becomes "was above", anything else stays for the writer. A move or a rate is written with its period, a share with "of". A list a word or two over is said in fewer words by code.
 - Check: audit case R41; the saved answers of that run (replay session postmarket-2026-12-21-v2-b).
+## E-263 · 2026-12-24 · Every saved plan went back to Sol, and a slide printed half a sentence
+- Symptom: all twelve last plan runs took two Sol calls (7,000 to 10,000 tokens each). Test 43 also printed "November inflation reached of prices measured a year earlier".
+- Cause: the closing line was held to the last 15 posts, which Sol never saw, and naming "Indian retail investors" counted as an echo although every slide must name its readers. A dek that names the company its headline names counted as a repeat. "Gold rises as the dollar rally cools" was sent back though its fact holds the level. On the slide, code cut the heading's figure out from between "reached" and "of".
+- Rule: the first request lists the closing lines already used; readers' and story names are no echo; a price move without a figure takes the level its own fact prints; a cut that leaves a verb without its object is not made. Replay of the saved first plans: test 43's now needs no second call.
+- Check: engine/test_plan_first_answer.py.

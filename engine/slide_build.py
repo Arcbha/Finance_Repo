@@ -809,7 +809,7 @@ OF_VALUE = re.compile(r"\s+of (?:its|their|the)(?: \w+){0,2} (?:value|price)\b",
 BROKEN = re.compile(r"(?i)\b(?:fell|rose|lost|gained|dropped|climbed|slid|shed|jumped|is|was|were|at|to|by|near|around|about|up|down|and|or|than|from|"
                     r"below|above|with|the|an?)(?:\s+(?:of|or|and|to(?=[,.;])|per)\b|\s*[,.;]|\s*$)|,\s+(?:of|or|and to|per)\b|\bof\s*[,.;]|\bof (?:of|on|in|at|to)\b|\bfrom to\b"
                     # "November inflation reached of prices measured a year earlier": a verb left without its figure (test 43, E-254)
-                    r"|\b(?:reached|hit|hits|touched|topped|crossed|totalled|totaled|equals|equalled|cost|costs|paid|pays|raised|worth)(?:\s+(?:of|above|below|for|or|per|from)\b|\s*[,.;]|\s*$)|\b(?:accelerated|eased|cooled|slowed|closed|ended)\s+of\b")
+                    r"|\b(?:reached|hit|hits|touched|topped|crossed|exceeded|totalled|totaled|equals|equalled|cost|costs|paid|pays|raised|worth)(?:\s+(?:of|above|below|for|or|per|from)\b|\s*[,.;]|\s*$)|\b(?:accelerated|eased|cooled|slowed|closed|ended)\s+of\b")
 
 
 def heading_echo(s):
