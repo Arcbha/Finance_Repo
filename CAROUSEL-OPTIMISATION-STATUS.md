@@ -1,7 +1,7 @@
 # Carousel optimisation: status
 
 Master plan: Archit's Carousel Optimisation Plan (2026-12-24). This file is how the work resumes after a restart. One editor: the
-"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 09:14 IST.
+"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 09:30 IST.
 
 ## Targets (per finished carousel, all attempts, repairs and restarts counted)
 
@@ -52,16 +52,25 @@ Test 21 lane: 509 earlier-day intake · 516 market rows in the fact table · 522
 
 ## Remaining issues, ranked by tokens
 
-1. Sonnet full reviews bought again (≈ 50K each): step 3, PR 537.
-2. Sol corrections (≈ 17K each, every midday plan): PR 540 here; deep-dive plan correction in edition_plan.py (midday thread).
-3. Codex's own prompt in every Sol call (9K): PR 540.
-4. Opus cover call 27K vs 20K: step 8.
-5. Cover clips refused (two takes, $0.09, then a still cover = needs-repair).
-6. Metering gaps: DeepSeek in slide stages, Sonnet short looks (step 1, PR 537 part).
+1. Sonnet reviews: 159.5K on the live post, 4× the target. Repeat reviews across requests (PR 547), review size (PR 544, phase 21_small_review), no review for an unchanged picture (PR 537).
+2. Sol plan: 35K a post, about 17K per correction (PR 540 phase 21_lean_plan; PR 537 deep-dive second call).
+3. Cover clips: 2 of 2 refused on the live post and on test 21 ($0.18 and $0.09 wasted). Candidate: free cover movement (18_free_motion) as the default once a test passes the review with it.
+4. Opus cover call 26.7K vs 20K (PR 540 phase 22_lean_opus).
+5. Likeness to recent posts is measured only at the review; code can measure it free at layout (live slide 2 close to midday-2026-12-11).
+6. Reader score 3 on the live post (pass 4).
+7. DeepSeek 31K / 17 requests: slide-word and repair caps in PR 538.
 
-## Live post premarket-2026-12-24 (token_ledger, 08:17 IST)
+## Live post premarket-2026-12-24 (finished 9:21 IST, needs-repair, not published)
 
-139,649 tokens over 3 builds: DeepSeek 29,315, Sol 34,940, Opus 26,679, Sonnet 48,715; $0.25. Not finished: the last build stopped at certify at 09:04 IST on the sameness review. Finished posts in a row within 110K: 0 of 5.
+6 build runs 7:08–9:21 IST. Desk, freshness and audit PASS; still cover; reader score 3 (pass 4). Does not count toward five in a row.
+
+| | DeepSeek | Sol | Opus | Sonnet | Total | Direct $ |
+|---|---:|---:|---:|---:|---:|---:|
+| 24 Dec live | 31,402 (17 req) | 34,940 (2) | 26,679 (1) | 159,542 (4 reviews: 48,715, 36,266, 74,561 for two) | 252,563 | 0.371 (10 pictures 0.194, 2 clips 0.177) |
+| vs test 21 (6 tries) | 68,430 | 52,443 | 26,812 | 96,156 | 243,841 | 0.25 |
+| Target | 25K | 25K | 20K | 40K | 110K | 0.20 |
+
+Waste: 2 refused clips unused ($0.177); slide 3's renewed picture needless (our layout cut the subject both times). Stops fixed: PRs 539 (E-198), 542 (E-201), 546 (E-202), 550 (E-203), 552 (E-204, open).
 
 ## Test spend (unpublished tests, direct API dollars)
 
@@ -69,5 +78,4 @@ Test 21: $0.26 over 6 attempts. Midday tests 22–30: $0.237. Seven-day tests to
 
 ## Next action
 
-Merge PRs 537, 538, 540 once the 7:00 post ends. Then test 21 from saved work: slide 4's prompt cleaned and one picture bought again,
-a new cover take, the review. Then step 8.
+Merge order (slot free since 9:21 IST): 537 + midday test 31, then 547, 538, 540, 544. Then test 21 from saved work (slide 4 picture cleaned and rebought, a new cover take, the review on the small review and repeat-review rules). Five-post validation after that.
