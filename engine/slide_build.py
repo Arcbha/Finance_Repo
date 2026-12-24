@@ -925,6 +925,10 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
             print(f"wording put right by code: {x}")
         plain_terms(slug, spec, pack, allowed)
         with_gift(slug, spec)
+        import settle_words                         # what names its own remedy costs no request (E-231)
+        for x in settle_words.settle(spec, todo, lambda n: [*check_all(spec, todo, pack, allowed).get(n, []),
+                                                            *(clear_copy.read(spec["slides"], pack, [n], slug).get(n, []) if clear else [])]):
+            print(f"wording put right by code: {x}")
         was, fails = fails or {}, check_all(spec, todo, pack, allowed)
         for n in [n for n, p in fails.items() if all(TOO_LONG.search(x) for x in p)]:
             if shorten(spec, n, lambda n=n: check_all(spec, todo, pack, allowed).get(n)):

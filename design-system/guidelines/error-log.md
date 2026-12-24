@@ -2220,3 +2220,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - **Rule:** a finding that names its own replacement is applied by code (`slide_build.whole_names`), never sent to a writer.
 - **Check:** `engine/test_edition_plan.py` (last).
 - **Replay:** the run's three real answers are the session evening-2026-12-21-v3 of `carousel_replay.py`.
+
+## E-231 · 2026-12-24 · The writer was asked for things the finding had already answered
+- Symptom: six saved writing sessions sent 24 slides back to DeepSeek; two went a third time.
+- Cause: "add “the world oil price” in the sentence that uses it" names the exact words, and code still asked for them. A figure in the plan's fixed headline and fixed dek was sent to a writer who may touch neither. "In the 12 months through November" was no period.
+- Rule: a finding that names its own remedy is settled by code (`engine/settle_words.py`) after each answer; a change that opens a new finding is taken back.
+- Check: engine/test_settle_words.py. The same sessions now send 17 slides back, none a third time.
