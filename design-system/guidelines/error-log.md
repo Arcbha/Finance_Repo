@@ -2250,3 +2250,10 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - **Symptom:** test 37 (evening-2026-12-21-v3) stopped at its second review: the bought cover clip's wing swung over the dek in both cuts, and slide 7's blank sheet with a pen had been bought twice.
 - **Cause:** a refused bought clip went straight to the still cover, though code could move the wing from the cover's own pixels. The slide's picture was a document, and a document without readable words is a blank page; the second request repeated the first with the refusal added.
 - **Rule:** when no cut of a bought clip passes and `soft_motion` can move the subject, the free loop is made once (`motion.free`) before the still cover, and never leads to another purchase. A page refused as empty is replaced by the thing the news is about (`repair_round.other_subject`); the plan and slide prompts no longer ask for a page as the subject. The reviewer's own dek for slide 6 was one word over and its margin explanation went unread, so a model was about to be asked again: code now drops the dek's empty word, and "EBITDA margin is the sales share left after …" counts as an explanation. Tests: `engine/test_still_cover.py`, `engine/test_repair_round.py`, `engine/test_slide_build.py`, `engine/test_edition_plan.py`.
+
+## E-234 · 2026-12-24 · The first re-cut a review judged was refused, and the next one moved even more
+- Symptom: evening-2026-12-21-v3's bought wing rose through the dek. The review refused the cut to its turn, then the whole take, though a cut that
+  stops below the dek was free and never tried.
+- Cause: `engine/loop_cut.py` offered the cuts widest first, and a post ends with its still after two refusals.
+- Rule: the tamest first: up to the words, to the turn, the opening, the whole take last.
+- Check: `engine/test_loop_ghost.py`.
