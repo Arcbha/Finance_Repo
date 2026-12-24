@@ -3,9 +3,12 @@
   "kind": "premarket",
   "note": "",
   "added": "2026-12-24T11:41:20+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
   "controller_redo": "slides",
-  "why": "TEST BUILD 33, second run (not for publishing): from slides on the saved facts and plan, after PR 563 (E-219: a figure in the closing headline goes back to the earlier slide's body). Every new switch on; the studio takes the cover pick."
+  "why": "TEST BUILD 33, second run (not for publishing): from slides on the saved facts and plan, after PR 563 (E-219: a figure in the closing headline goes back to the earlier slide's body). Every new switch on; the studio takes the cover pick.",
+  "started": "2026-12-24T11:44:42+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
