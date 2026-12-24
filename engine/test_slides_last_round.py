@@ -88,7 +88,7 @@ def test_only_a_side_clause_without_a_figure_or_a_limit_goes(line, want):
 
 
 def test_a_finished_slide_a_new_one_refuses_is_written_again(post, monkeypatch):
-    """test 33 (premarket-2026-12-17-v2, E-220): slide 6 was written and passed, but the rule that reads two slides (E-219) now
+    """test 33 (premarket-2026-12-17-v2, E-224): slide 6 was written and passed, but the rule that reads two slides (E-219) now
     refused slide 4, written in the run before; the whole-post run checked only slide 6 and the copy stage stopped the build"""
     spec = json.loads((post / "carousel.json").read_text())
     spec["slides"][1].update(BODY, bullets=["Oil hit $91 today.", "Fuel may follow.", "Watch pump prices."], builtBy="slide_build")
