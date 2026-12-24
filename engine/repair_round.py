@@ -534,6 +534,13 @@ def editable(s, figure):
     return bool(figure) and figure <= repair.numbers(text)
 
 
+def leaves_out(s, patch, told):
+    """the slide says this idea now and would not with the new words"""
+    words = set(re.findall(r"[a-z]{2,}", told.lower())) - {"of", "the", "an", "and", "in", "to", "for", "is", "its", "by", "on", "at", "with"}
+    has = lambda x: words <= set(re.findall(r"[a-z]{2,}", json.dumps(x, ensure_ascii=False).lower()))  # noqa: E731
+    return bool(patch and words) and has(printed(s)) and not has({**printed(s), **patch})
+
+
 def review_findings(d, spec, export=""):
     """the Sonnet review's findings on the slides as they are now; None when there is no verdict on them (the call failed).
     export: the exports the review saw, when a round has changed some of them since (carry_on)"""
@@ -560,11 +567,14 @@ def review_findings(d, spec, export=""):
             out.append(finding("picture", f"reader: “{line}” — {why}", n))      # lettering inside the picture: no words of ours to rewrite
             continue
         out.append(finding(art_owner(d, spec, n, f"{line} {why}") if owner == "copy" and seen else owner, f"reader: “{line}” — {why}", n))
+    given = finished_words(d, spec)
     for r in cold_read.told_twice(rec):
         told = str(r.get("figure", ""))
         fig = repair.numbers(told) if len(re.findall(r"[A-Za-z]{2,}", told)) <= 3 else set()     # a repeated idea names dates too
         at = [n for n in sorted({x for x in r.get("slides") or [] if isinstance(x, int)}, reverse=True)
               if n > 1 and words_owner(d, spec, n) == "copy" and slide(n).get("type") != "end" and (not fig or editable(slide(n), fig))]
+        if not fig:                             # the review's own new line takes the idea off one of them: that slide is the one (E-235)
+            at.sort(key=lambda n: not leaves_out(slide(n), given.get(n), told))
         out.append(finding("copy" if at else "plan", f"{r.get('figure')} is told twice (slides {r.get('slides')}): remove it here and "
                            "say something new from the slide's facts", at[0] if at else None, fig if at else ()))
     desk = rec.get("desk") if isinstance(rec.get("desk"), dict) else {}
@@ -1116,12 +1126,32 @@ def follow_fields(s, changed):
                 s[FOLLOW[k]] = s[k]
 
 
+def plain_follow(s, found, slug):
+    """the reader could not follow slide 3's follow line ("… for how aircraft orders become sales", test 38): it prints the brand's bare
+    call, which the follow gate accepts. The copy call can't reach that line: it was asked for other body words (E-235) → changed"""
+    import follow
+    line = str(s.get("follow") or "")
+    mine = [f for f in found if line and f["what"].startswith("reader: ") and repair.flat(line) in repair.flat(f["what"])]
+    if not mine or line == follow.follow_phrase(slug):
+        return False
+    s["follow"] = follow.follow_phrase(slug)
+    for f in mine:
+        f["follow"] = True
+    return True
+
+
 def print_reviewer_words(d, spec, per_slide):
     """the review's finished words go on the slide by code, through every check a model's answer passes → ({slide: note}, slides all
     settled). Test 26 (midday-2026-12-21-v2) had them quoted in the request to DeepSeek, and got back "On 21 Dec 2026, stockholders can
     first sell." and "as the slide notes": two new faults the second review stopped on (E-195)"""
     import slide_build
     pack, notes, whole = slide_build.facts(Path(d).name), {}, set()
+    for n, found in per_slide.items():
+        if n > 1 and plain_follow(spec["slides"][n - 1], found, Path(d).name):
+            notes[n] = "the follow line in its plain form"
+            per_slide[n] = [f for f in found if not f.get("follow")]
+            if not per_slide[n]:
+                whole.add(n)
     for n, patch in sorted(finished_words(d, spec).items()):
         s = spec["slides"][n - 1]
         late = [k for k in FOLLOW if s.get("type") == "end" and s.get(FOLLOW[k]) and patch.get(k) == s.get(k) != s[FOLLOW[k]]]
@@ -1142,7 +1172,7 @@ def print_reviewer_words(d, spec, per_slide):
             note, why, rest = by_field(spec, n, mine, patch, pack, why)
         print(f"slide {n}: the review's own words " + (f"refused ({why})" if why else f"printed{'; not ' + str(rest) if rest else ''}"))
         if not why:
-            notes[n] = note + " in the review's own words"
+            notes[n] = "; ".join(x for x in (notes.get(n), note + " in the review's own words") if x)
             whole |= set() if rest else {n}
     return notes, whole
 
