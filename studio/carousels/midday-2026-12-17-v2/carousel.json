@@ -20,7 +20,20 @@
       "sub": "The gold-loan lender faces slower expected growth, which matters to its shareholders.",
       "fact": "F07 | JPMorgan downgraded Manappuram Finance to Neutral from Overweight, citing slower growth prospects. | Manappuram Finance shareholders | S01 | — | OK · values 01 07 1 7",
       "layout": "full-bleed-caption",
-      "medium": "photo"
+      "medium": "photo",
+      "palette": {
+        "ground": "#A9E3E6",
+        "accent": "#E0357F"
+      },
+      "chromeColors": {
+        "wm": "#24122E",
+        "brand": "#24122E",
+        "swipe": "#24122E",
+        "wmBg": "#A9E3E6",
+        "swipeBg": "#A9E3E6"
+      },
+      "chromeBy": "engine-ground",
+      "poster": "midday-2026-12-17-v2-cover"
     },
     {
       "type": "clip",
@@ -57,7 +70,19 @@
       "kicker": "Gold price outlook",
       "art": "Gold jewellery, coins and ingots arranged in a locker tray, a lender's loan file beside them, soft daylight from a window, shallow depth of field, dark clean table surface, editorial photo look. No readable text, no numbers, no names, no logos.",
       "motif": "gold ornament on a dark card grid",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#F7FBFC",
+        "accent": "#8A1F55"
+      },
+      "chromeColors": {
+        "wm": "#24122E",
+        "brand": "#8A1F55",
+        "swipe": "#24122E",
+        "wmBg": "#F7FBFC",
+        "swipeBg": "#F7FBFC"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -95,7 +120,19 @@
       "kicker": "Gold rebound today",
       "art": "Gold ornaments being weighed on a jeweller's scale at a gold-loan branch counter, a staff member's hands placing a necklace in a tray, warm indoor store lighting, clean counter surface, documentary photography. No readable text, no numbers, no names, no logos.",
       "motif": "gold ornament on a dark card grid",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#D3F1F2",
+        "accent": "#14665F"
+      },
+      "chromeColors": {
+        "wm": "#24122E",
+        "brand": "#14665F",
+        "swipe": "#24122E",
+        "wmBg": "#D3F1F2",
+        "swipeBg": "#D3F1F2"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -129,7 +166,19 @@
       "kicker": "Rating downgrade",
       "art": "Rows of small sealed packets of gold ornaments on steel shelves inside a lender's strongroom, cool overhead light, steel door edge in the foreground, deep focus, clean documentary style. No readable text, no numbers, no names, no logos.",
       "motif": "gold ornament on a dark card grid",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#ECE6F7",
+        "accent": "#8A1F55"
+      },
+      "chromeColors": {
+        "wm": "#24122E",
+        "brand": "#8A1F55",
+        "swipe": "#24122E",
+        "wmBg": "#ECE6F7",
+        "swipeBg": "#ECE6F7"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -165,7 +214,19 @@
       "kicker": "Rising loan loss costs",
       "art": "Two banking staff at a desk reviewing loan folders beside a glass display of gold ornaments, laptop showing generic charts, soft office light, over-the-shoulder angle, documentary photo style. No readable text, no numbers, no names, no logos.",
       "motif": "gold ornament on a dark card grid",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#F7FBFC",
+        "accent": "#8A1F55"
+      },
+      "chromeColors": {
+        "wm": "#24122E",
+        "brand": "#8A1F55",
+        "swipe": "#24122E",
+        "wmBg": "#F7FBFC",
+        "swipeBg": "#F7FBFC"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -198,7 +259,19 @@
       "kicker": "Share price gap",
       "art": "Close-up of a trading terminal with candlestick charts glowing on a dark screen, a trader's hand on a keyboard, blue screen light on the desk, shallow depth of field, clean editorial photo. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
       "motif": "gold ornament on a dark card grid",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#ECE6F7",
+        "accent": "#14665F"
+      },
+      "chromeColors": {
+        "wm": "#24122E",
+        "brand": "#14665F",
+        "swipe": "#24122E",
+        "wmBg": "#ECE6F7",
+        "swipeBg": "#ECE6F7"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -231,7 +304,19 @@
       "kicker": "Loan growth estimate",
       "art": "A single gold necklace and bangles arranged on a cream jewellery counter, soft warm spotlight, clean minimal composition centered in frame, shallow depth of field. No readable text, no numbers, no names, no logos.",
       "motif": "gold ornament on a dark card grid",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#D3F1F2",
+        "accent": "#8A1F55"
+      },
+      "chromeColors": {
+        "wm": "#24122E",
+        "brand": "#8A1F55",
+        "swipe": "#24122E",
+        "wmBg": "#D3F1F2",
+        "swipeBg": "#D3F1F2"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "end",
@@ -253,7 +338,19 @@
       "follow": true,
       "cta": "Its shareholders can see how gold backs a loan.",
       "layout": "centered-poster",
-      "medium": "collage"
+      "medium": "collage",
+      "palette": {
+        "ground": "#F7FBFC",
+        "accent": "#8A1F55"
+      },
+      "chromeColors": {
+        "wm": "#24122E",
+        "brand": "#8A1F55",
+        "swipe": "#24122E",
+        "wmBg": "#F7FBFC",
+        "swipeBg": "#F7FBFC"
+      },
+      "chromeBy": "engine-ground"
     }
   ],
   "structure": {

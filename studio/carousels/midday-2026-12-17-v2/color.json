@@ -1,0 +1,153 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Gold-loan lender shares are down 7% to 17% quarter-to-date while the Nifty is up about 16%. Gold on the MCX rose 1.7% to ₹1,26,494 per 10 grams on 17 December, so the mood is uneasy, not a crash.",
+  "news": "JPMorgan downgraded Manappuram Finance to Neutral from Overweight, citing slower growth prospects.",
+  "brand": "Editor bookmarks 20261128-191440-shots-42 (dancer with sweeping ribbons) and 20261128-191440-shots-25 (one magenta object on a cool ground).",
+  "sector": "Marigold is the pledged gold, as object paint only. Magenta is the lender's cushion.",
+  "moment": "Midday: bright, even light on clear aqua, with no dusk and no dark ground.",
+  "hook_word": "'moving' in plum on aqua, about 6:1; the rest of the claim in aubergine ink."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0558"
+  ],
+  "how": "p0558: the sky blue is lightened to an aqua field, amber is warmed to marigold for objects, magenta is pinked for the cushion, plum is deepened for text and teal is darkened for gains. Lilac, mist and the aubergine ink are added."
+ },
+ "theme": "aqua-cushion-marigold-gold",
+ "accent": "#E0357F",
+ "accent_text": "#8A1F55",
+ "accent_hi": "#E0357F",
+ "counter": "#14665F",
+ "counter_text": "#14665F",
+ "counter_hi": "#14665F",
+ "gain": "#14665F",
+ "loss": "#8A1F55",
+ "ground": [
+  "#F7FBFC",
+  "#ECE6F7",
+  "#D3F1F2"
+ ],
+ "base": "#F7FBFC",
+ "type": "#24122E",
+ "type_soft": "#5A4763",
+ "scrim": "rgba(247,251,252,0.92)",
+ "hairline": "rgba(36,18,46,0.16)",
+ "roles": {
+  "aqua": {
+   "hex": "#A9E3E6",
+   "role": "Cover FIELD for both options and the backdrop of the slide 3 echo; carries ink, plum and teal text."
+  },
+  "marigold": {
+   "hex": "#F9A826",
+   "role": "OBJECT paint only: the gold earring or the gold ribbon. Never text."
+  },
+  "magenta": {
+   "hex": "#E0357F",
+   "role": "OBJECT paint: the cushion, the dancer's dress, thick chart bars. Never small text."
+  },
+  "plum": {
+   "hex": "#8A1F55",
+   "role": "The tension word and every fall or rising cost as text."
+  },
+  "teal": {
+   "hex": "#14665F",
+   "role": "Rises as text: the Nifty's gain and gold's 1.7% rise."
+  },
+  "lilac": {
+   "hex": "#ECE6F7",
+   "role": "Quiet ground for the lender's rating and share-price slides."
+  },
+  "mist": {
+   "hex": "#D3F1F2",
+   "role": "Light aqua ground that carries the cover field into the later slides."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#24122E",
+  "wordmark": "#24122E",
+  "date": "#24122E",
+  "note": "Aubergine ink chrome on every slide, with no box behind it."
+ },
+ "explainer": {
+  "ground": [
+   "#F7FBFC",
+   "#D3F1F2"
+  ],
+  "type": "#24122E",
+  "type_soft": "#5A4763",
+  "accent_role": "8A1F55 for falls and rising costs",
+  "counter_role": "14665F for rises",
+  "hairline": "rgba(36,18,46,0.16)"
+ },
+ "seedream": "Flat contemporary editorial illustration, smooth confident contours, large simple shapes, light paper grain, plain flat pale aqua #A9E3E6 background, marigold gold, magenta and deep plum accents, no text, no letters, no logos",
+ "seedream_c": "Real studio still-life photograph, seamless pale aqua #A9E3E6 backdrop, soft bright midday light, one marigold-gold object and one magenta velvet cushion, crisp material detail, generous empty space, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#A9E3E6",
+    "accent": "#E0357F"
+   },
+   "note": "Both covers sit on the aqua field with ink type and a plum tension word. Marigold belongs to the gold alone."
+  },
+  "2": {
+   "palette": {
+    "ground": "#F7FBFC",
+    "accent": "#8A1F55"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#D3F1F2",
+    "accent": "#14665F"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#ECE6F7",
+    "accent": "#8A1F55"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#F7FBFC",
+    "accent": "#8A1F55"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#ECE6F7",
+    "accent": "#14665F"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#D3F1F2",
+    "accent": "#8A1F55"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#F7FBFC",
+    "accent": "#8A1F55"
+   }
+  }
+ },
+ "rhythm": "1 aqua · 2 paper · 3 mist · 4 lilac · 5 paper · 6 lilac · 7 mist · 8 paper",
+ "rejected": "Cobalt, butter yellow, blush pink, navy, sage and bottle green rest because they grounded the last posts. Gold lettering and crimson accents rest too. Earth and noir seeds are barred by the house rules.",
+ "approved": [
+  "#24122E",
+  "#5A4763",
+  "#A9E3E6",
+  "#F7FBFC",
+  "#ECE6F7",
+  "#D3F1F2",
+  "#E0357F",
+  "#8A1F55",
+  "#14665F",
+  "#F9A826"
+ ],
+ "madeBy": "creative-director"
+}

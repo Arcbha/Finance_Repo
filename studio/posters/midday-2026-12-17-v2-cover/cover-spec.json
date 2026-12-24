@@ -1,0 +1,232 @@
+{
+  "options": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The gold ribbon dance",
+      "idea": "A lender dances with a wide gold ribbon that will not hold still. She has loan money in one hand and the moving gold price in the other.",
+      "beats": "Read the company name, land on 'moving', then follow the gold ribbon down to the dancer keeping her balance.",
+      "alt": "Illustration of a dancer in a magenta dress balancing on one foot, holding blank banknotes in one hand and a wide, waving gold ribbon in the other, on a pale aqua background.",
+      "art": {
+        "prompt": "Flat contemporary editorial illustration with smooth confident contours, large simple shapes and light paper grain. One Indian woman dancer in a deep magenta dress balances on one foot, one hand holding a small fan of plain blank banknotes close to her chest, the other hand holding one very wide marigold-gold satin ribbon that makes a single large S-shaped wave beside her. The dancer and the whole ribbon stay in the lower right of the frame, between 53 and 97 percent of the width and between 43 and 96 percent of the height. The entire top 42 percent and the entire left half are empty flat pale aqua with no objects, no shadows and no pattern. Vertical 4:5 composition, bright even midday feeling, no text, no letters, no logos",
+        "ref": [
+          "studio/editor-assets/midday-2026-12-17-v2/taste-20261128-191440-shots-42-01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 50%"
+      },
+      "label": {
+        "text": "17 December · Midday",
+        "x": 60,
+        "y": 150,
+        "size": 28
+      },
+      "claim": {
+        "lines": [
+          "Manappuram",
+          "Finance lends",
+          "against a *moving*",
+          "gold price"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 960,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "The gold-loan lender",
+          "faces slower",
+          "expected growth,",
+          "which matters to its",
+          "shareholders."
+        ],
+        "x": 60,
+        "y": 900,
+        "w": 460,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Flat editorial illustration with paper grain",
+          "kept": "A single dancing figure and the sweeping ribbon rhythm of the bookmark",
+          "fresh": "One wide gold ribbon as the gold price, blank loan notes in the other hand, an aqua field and an off-centre figure"
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-22",
+            "20261130-173110-shots-24",
+            "20261130-173110-shots-25",
+            "20261130-173110-shots-26",
+            "20261130-173110-shots-27"
+          ],
+          "chose": null,
+          "why": "None of the offered pictures shows gold or lending. The dancer in shots-42 is the closest in idea, but its figure and ribbons fill the frame and leave no quiet field for a three-line claim, so it serves as inspiration only.",
+          "taste": {
+            "from": "20261128-191440-shots-42",
+            "took": "The dancer's balance and the ribbon as a line of movement, which matches the editor's note about a portfolio dancing to the news."
+          }
+        }
+      },
+      "motion": {
+        "action": "The wide gold ribbon sways from the dancer's raised hand in one slow, broad wave and settles back to its starting curve, in a steady repeating cycle.",
+        "still": "The dancer, the banknotes, the aqua ground and all text fields stay still."
+      },
+      "echo": {
+        "element": "The dancer with the wide gold ribbon",
+        "s3": "She stands on both feet, lifting the gathered gold ribbon overhead, catching her breath as gold rebounds."
+      }
+    },
+    {
+      "id": "c",
+      "kind": "wild",
+      "title": "Gold on a soft cushion",
+      "idea": "One oversized gold earring, the pledged jewellery, sits on a velvet cushion that keeps rising and sinking. The cushion is the lender's safety margin, and it moves with the gold price.",
+      "beats": "Read the company name, land on 'moving', then see the heavy gold pressing into the cushion that has to hold it.",
+      "alt": "Studio photograph of one large gold bell-shaped jhumka earring sinking into a plump magenta velvet cushion on a pale aqua background.",
+      "art": {
+        "prompt": "Real studio still-life photograph, vertical 4:5. One oversized Indian gold jhumka earring, a single bell-shaped dome with fine granulation, stands upright and presses deep into the centre of one large plump magenta velvet cushion. The cushion is soft and slightly under-filled, with deep folds running from the dent. The cushion spans about 80 percent of the frame width. The earring and cushion together sit entirely in the lower 44 percent of the frame, centred, seen from slightly above eye level. The entire upper 54 percent is empty seamless pale aqua backdrop, perfectly even, with no gradient and no shadows. Soft bright midday light from the left, a gentle contact shadow under the cushion, crisp gold and velvet texture. Only one earring and one cushion, no chains, no bangles, no coins, no people, no text, no letters, no logos",
+        "size": "1280x1600",
+        "position": "50% 50%"
+      },
+      "label": {
+        "text": "17 December · Midday",
+        "x": 60,
+        "y": 150,
+        "size": 28
+      },
+      "claim": {
+        "lines": [
+          "Manappuram",
+          "Finance lends",
+          "against a *moving*",
+          "gold price"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 960,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "The gold-loan lender faces slower expected",
+          "growth, which matters to its shareholders."
+        ],
+        "x": 60,
+        "y": 646,
+        "w": 960,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Studio still-life photograph",
+          "kept": "One bold magenta object on a cool plain ground, as in the bookmark",
+          "fresh": "A single jhumka on a sinking cushion, turning the lender's safety margin into something you can see"
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-22",
+            "20261130-173110-shots-24",
+            "20261130-173110-shots-25",
+            "20261130-173110-shots-26",
+            "20261130-173110-shots-27"
+          ],
+          "chose": null,
+          "why": "The wild option needs pledged jewellery and a safety cushion in one photograph, and no offered picture shows either.",
+          "taste": {
+            "from": "20261128-191440-shots-25",
+            "took": "A single sculptural magenta object on a cool ground, lit so its folds carry the drama."
+          }
+        }
+      },
+      "motion": {
+        "action": "The magenta velvet cushion slowly swells and sinks back under the gold earring, which rides gently up and down with it, in one steady repeating breath.",
+        "still": "The aqua backdrop, the camera and all text fields stay still."
+      },
+      "echo": {
+        "element": "The gold jhumka earring on the magenta velvet cushion",
+        "s3": "Seen from the side, the cushion has puffed up and lifts the earring high: some breathing room."
+      }
+    }
+  ],
+  "chosen": "c",
+  "why": "It shows the business at a glance: jewellery pledged, with a soft margin underneath. The same cushion explains slide 2's thinner buffer and slide 3's reprieve, its movement is one large simple swell, and the top of the frame is free for the claim."
+}

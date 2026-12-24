@@ -1,0 +1,26 @@
+{
+  "step": "options",
+  "status": "waiting",
+  "problems": [
+    "option a: Seedream failed — Seedream returned HTTP 403 · check BytePlus billing and available credits."
+  ],
+  "calls": [
+    {
+      "model": "seedream",
+      "seconds": 4.1,
+      "rc": 1
+    }
+  ],
+  "retry_at": "2026-12-24T17:09:25+00:00",
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/carousel.json": "2f4093e53c702ff01ad137d08265acfa492c70386affd0e8d52d7e3f452d08ba",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-17-v2-cover/cover-spec.json": "891f5652ce48c8877b341659f9c1f8c1c200a3d2e5e909f4652ab5bc0b0e66f1"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-17-v2-cover/concepts/concepts.json": null
+  },
+  "at": "2026-12-24T16:59:25+00:00",
+  "req": "build-20261224-221946-midday-2026-12-17-v2",
+  "attempt": "51628508089.1",
+  "waits": 1
+}
