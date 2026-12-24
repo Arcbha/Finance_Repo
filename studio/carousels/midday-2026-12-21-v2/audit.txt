@@ -1,12 +1,12 @@
-PASS
-carousel midday-2026-12-21-v2 · 8 slides · colour aqua-lock-tangerine-gate · 2026-12-24 00:07 UTC
+FAIL — 1 gate(s) · 0 refused, 1 pending review
+carousel midday-2026-12-21-v2 · 8 slides · colour aqua-lock-tangerine-gate · 2026-12-24 00:37 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the midday format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the follow slide · end + follow · want the last slide is the solo follow slide (`end` + `follow`); the closing slide is second-last
 ✓ Cover headline · 8 words · want ≤ 9
 ✓ Cover plain words · no short forms, nothing vague · want the cover says everything in full words a newcomer knows (only SEBI, RBI, IPO, US, UK, AI allowed) and names what it means — never 'a market?' (COVER-PLAYBOOK §1b)
-✓ Words per slide · words/limit per slide 1:21/38 2:20/50 3:24/50 4:10/50 5:18/50 6:23/50 7:10/38 8:19/38 · want ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
+✓ Words per slide · words/limit per slide 1:21/38 2:20/50 3:24/50 4:10/50 5:18/50 6:23/50 7:11/38 8:23/38 · want ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
 ✓ One hero per slide · ok · want ≤ 1 hero figure
 ✓ Text fits its box · no overflow · want no clipped text
 ✓ Safe area · all inside 72 px margins · want text inside 72 px sides
@@ -26,7 +26,7 @@ carousel midday-2026-12-21-v2 · 8 slides · colour aqua-lock-tangerine-gate · 
 ✓ Cover motion honest · seedance · action: The wide sheet of turquoise water pours steadily over the top edge of the tangerine gate and down its face in a smooth, continuous, repeating flow. · window 0.404 · slide 0.0 · want `poster.py loop` passed with a named physical action (poster.json motion.action), no cut-out window and no band of the picture sliding as one piece — Seedance first, code only for separate cut-outs (E-090, SHAPES §5)
 ✓ Cover motion reviewed · pass: thin streams of water appear and run down the face of the gate into the lower pool and then ease off as the loop restarts, while the gate, boat, figures, backdrop and text hold still. · want the reviewer looked at loop-strip.jpg at phone size and wrote poster.json motion.review "pass: <what moves>" — the named action reads, no hole, no half-object left behind, no moving ground (E-090)
 ✓ Cover loops seamlessly · seam 0.19× · alive 0.946 · type over motion 0.068 · slide 1 7.4 s · want slide 1 = the cover's seamless loop unit (`poster.py loop` with the seam fix) played back to back to ≈ 8 s with no frozen hold; seam ≤ 2.5× a frame step, motion in ≥ 80 % of frames, ≤ 15 % of the motion under the words and their boxes (E-091)
-◦ Depth (not flat) · slide 2 flat 68% · cinema 2.07; slide 3 flat 55% · cinema 2.34; slide 8 flat 65% · cinema 1.02 · taste signal — fix it or say in notes.md why the post is better without it · every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+◦ Depth (not flat) · slide 2 flat 68% · cinema 2.07; slide 3 flat 55% · cinema 2.34; slide 8 flat 64% · cinema 1.08 · taste signal — fix it or say in notes.md why the post is better without it · every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Reader clarity · copy and market comparisons checked · want state the event, keep each figure in one place and label the comparison base
 ✓ Writing: named, one home, no gloss · every headline names a fact, each figure once, no dangling 'this', no glued definition · want every headline holds a name or a number (no mood metaphors), a figure lives on one slide, 'this/that' points at a named thing, a term is explained by what it did here, never as an '<X> is the …' sentence (editor 2026-12-16, studio/COPY-LESSONS.md, E-105)
 ✓ Header band clear in art · slide pictures leave the wordmark band to the chrome · want a slide's picture prints nothing in the top 124 px (edge ink ≤ 1.8%): the chrome draws the one wordmark (SLIDE-GRAMMAR)
@@ -66,7 +66,7 @@ carousel midday-2026-12-21-v2 · 8 slides · colour aqua-lock-tangerine-gate · 
 ✓ Picture plan · ok · want every slide 2…n−1 declares picture {subject, kind, why}; metaphors only on the cover, slide 3 and the wild; no subject twice (§5)
 ✓ Edition copy · ok · want studio/SLIDE-GRAMMAR.md
 ✓ Brand logo · the editor's logo only · want the end card and every brand mark use the editor's logo (engine/brand.json `logo`: red disc, ₹, rule, serif caps) — never an “RM” disc
-✓ Whitespace · lines/text-height per slide 1:3l/32% 2:6l/37% 3:8l/38% 4:5l/28% 5:4l/29% 6:6l/26% 7:3l/25% 8:2l/22% · want ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace); labels drawn in the art counted separately, ≤ 12 (editor 2026-11-29)
+✓ Whitespace · lines/text-height per slide 1:3l/32% 2:6l/37% 3:8l/38% 4:5l/28% 5:4l/29% 6:6l/26% 7:4l/29% 8:2l/22% · want ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace); labels drawn in the art counted separately, ≤ 12 (editor 2026-11-29)
 ✓ Pictures load · every picture on every slide page loaded · want no broken-image icon or empty frame: every <img> on a slide page resolves (paths are relative to the page — build/slides.html needs ../assets/…, not ../../assets/…)
 ✓ Audit read every slide · every slide's text measured · want a gate that reads nothing fails instead of passing (E-060)
 ✓ Claims as sourced · no unsourced cause on a price move · forecasts attributed · want price moves carry no cause the notes don't hold; forecasts and 'most exposed' say who says so (desk-editor, 2026-11-28)
@@ -92,7 +92,7 @@ carousel midday-2026-12-21-v2 · 8 slides · colour aqua-lock-tangerine-gate · 
 ✓ Caption · hook: The IPO unlock calendar has a huge price tag, and early shareholders decide how much actually reaches the market. · want carousel.json caption: first sentence ≤ 125 chars that makes the reader want the next line (tension, the number, you), then the story in plain lines, the save/share nudge, the one-line disclaimer; never sources, image/art credits, licence notes, paths or links (editor 2026-12-13)
 ✓ Fresh build · no slide pages · want page structure overlap ≤ 0.4 with each of the last 6 posts: write this post's slide pages from scratch, never from another post's build (E-077)
 ✓ Composition echo · closest evening-2026-12-16 0.716 · want measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
-✓ Sameness review · PASS · 103 elements, none resting (0 resting) · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
+◌ Sameness review · no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record) · pending end stage — do it once every ✗ gate passes, not before · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 ✓ No sound · video slides carry a silent track only · want no music or sound in a carousel: the editor adds music in Instagram (editor 2026-11-29); video slides keep a SILENT track so the share sheet accepts them
 ✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop
 ✓ End card clean · brand only · want no third-party marks

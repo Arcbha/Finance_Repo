@@ -50,7 +50,7 @@
   "action": "The wide sheet of turquoise water pours steadily over the top edge of the tangerine gate and down its face in a smooth, continuous, repeating flow.",
   "still": "The gate, the boat, the figures, the aqua backdrop, the camera and all text fields stay still.",
   "avoid": "the gate, boat and backdrop look still, but instead of a wide sheet pouring steadily over the top, only thin faint trickles appear on the gate face in the middle frames and vanish in others, so the planned continuous flow barely reads at phone size.",
-  "review": "pass: thin streams of water appear and run down the face of the gate into the lower pool and then ease off as the loop restarts, while the gate, boat, figures, backdrop and text hold still."
+  "review": "fail: instead of a wide, steady sheet pouring over the gate, only thin streaks appear on its face and fade out again, with the first and last frames nearly dry at the top edge."
  },
  "seedreamAsset": "studio/posters/midday-2026-12-21-v2-cover/assets/seedream/option-c.png",
  "chosenOption": "c"

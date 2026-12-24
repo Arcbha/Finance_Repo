@@ -644,39 +644,10 @@
  "review-00872ecbf76395c1eb88": {
   "step": "review",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-23T23:49:01+00:00",
   "req": "build-20261224-051058-midday-2026-12-21-v2",
-  "attempt": "51465808677.1",
-  "reply": {
-   "model": "sonnet",
-   "results": [
-    "{\"what\": \"Lock-ins at 142 recently listed Indian companies end between 21 December 2026 and 31 March 2027, making about $103 billion of shares eligible for sale, with NSE and SBI Funds Management the two largest.\", \"why\": \"The minimum holding periods set before these companies listed are expiring, so founders and early backers are now allowed to sell.\", \"soWhat\": \"A lot of extra stock could come up for sale in these companies, though holders may not sell, so as an investor I should watch the unlock dates for shares I own or want to buy.\", \"confusions\": [{\"slide\": 3, \"line\": \"On 21 Dec 2026, stockholders can first sell.\", \"why\": \"It does not say which stockholders, and 'first sell' reads oddly. Slide 4 then says NSE shareholders become free to sell on 24 Mar 2027, so I had to work out that these are two separate batches of shares.\"}, {\"slide\": 3, \"line\": \"This is the exchange's own stock, listed after its IPO.\", \"why\": \"I had to guess what this was distinguishing. It seems to mean shares of NSE itself, not shares traded on NSE.\"}, {\"slide\": 3, \"line\": \"under 1% of outstanding equity\", \"why\": \"'Outstanding equity' is market jargon that is not explained.\"}, {\"slide\": 5, \"line\": \"For retail investors, an unlock gives holders permission to sell.\", \"why\": \"'For retail investors' followed by 'holders' left me unsure whether retail investors are the ones allowed to sell or are just the readers being told what an unlock means.\"}, {\"slide\": 6, \"line\": \"Aditya Infotech is up 552% over its IPO price\", \"why\": \"The company appears with no lead-in, and I had to assume it is one of the 142 and was picked as an example of large gains.\"}, {\"slide\": 8, \"line\": \"We track how unlock dates change the market for IPO investors.\", \"why\": \"'Change the market' is vague, and the slides never show how an unlock changes anything for prices or investors.\"}], \"repeats\": [{\"slides\": [3, 8], \"figure\": \"Follow The Rupee Magazine\", \"why\": \"The request to follow for unlock dates appears in the middle and again at the end, with nothing new the second time.\"}], \"score\": 3}",
-    "{\"freshness\": {\"elements\": [\"photoreal miniature lock: slatted double gate holding back a pool, across the lower half of the cover\", \"rowing boat full of small seated figurines on the pool behind the gate (cover and slide 3)\", \"water trickling down the gate face in a looping cover\", \"headline and dek stacked in open sky over a miniature scene\", \"miniature gate and boat set in front of a building entrance with passers-by, as a middle band on slide 3\", \"hand turning form pages beside stacked booklets, photo strip at the foot of slide 2\", \"pinned blank notes and desk calendar on a corkboard, photo across the upper half of slide 4\", \"paper stacks with rubber stamp and ink pad, photo across the upper half of slide 5\", \"shelf of security cameras, photo filling the lower half of slide 6\", \"lamp-lit desk with laptop and a printed line chart, photo across the upper half of slide 7\", \"alternating photo-above and photo-below layouts on light grounds\", \"radial glow blob in a corner of the follow slide\"], \"resting_hits\": [], \"verdict\": \"PASS\", \"why\": \"The miniature lock and boat with documentary desk photos does not repeat the illustrated or painted worlds in the recent posts, and no element is resting.\"}, \"desk\": {\"figures\": [], \"fixes\": [], \"clearer\": [{\"slide\": 3, \"set\": {\"dek\": \"From 21 Dec 2026, stockholders in this first batch are free to sell.\", \"body\": [\"These are shares of NSE, the exchange company itself. This first batch is under 1% of all its shares. A much larger batch follows.\"]}}, {\"slide\": 5, \"set\": {\"dek\": \"For retail investors, here is the key point: an unlock only permits selling. Each shareholder decides whether to sell.\"}}, {\"slide\": 6, \"set\": {\"dek\": \"It is also on the unlock list. For early investors, restrictions lift on 4 Feb 2027.\", \"body\": [\"It makes CP Plus security cameras. Its lock-in covers 2.36 crore shares. At ₹4,399 on 17 Dec, they were worth about ₹10,382 crore.\"]}}, {\"slide\": 8, \"set\": {\"dek\": \"We track when lock-ins end, so IPO investors know when more shares can be sold.\"}}], \"slide3\": \"Slide 3 shows the cover's boat and figures behind the closed gate, now seen head-on before a large building entrance, in a middle band that leaves the headline, dek, body and follow footer all readable in full.\", \"rule\": \"I checked hardest that every printed figure and date matches a confirmed fact as of 21 December 2026, and slides 2 to 7 met it, including the ₹5.84 lakh crore and ₹6.6 lakh crore values.\", \"voice\": \"PASS\", \"verdict\": \"PASS\", \"why\": \"Figures, dates and company names hold, there is no advice or source naming, and the remaining reading bumps are handled by clearer wording.\"}, \"motion\": {\"review\": \"pass: thin streams of water appear and run down the face of the gate into the lower pool and then ease off as the loop restarts, while the gate, boat, figures, backdrop and text hold still.\"}}"
-   ],
-   "usage": [
-    {
-     "attempts": [
-      {
-       "tokens": {
-        "input": 6,
-        "output": 5200,
-        "cache_read": 16771,
-        "cache_write": 27563,
-        "total": 49540
-       },
-       "turns": 2,
-       "requests": 2,
-       "session_pct": 1.0,
-       "minutes": 0.6,
-       "account": "main",
-       "outcome": "ok"
-      }
-     ],
-     "num_turns": 2
-    }
-   ]
-  }
+  "attempt": "51465808677.1"
  },
  "recheck-1209a8582800f72443b8": {
   "step": "recheck",
@@ -689,15 +660,23 @@
  "recheck-7a302e1cec339e67d77b": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-24T00:06:58+00:00",
   "req": "build-20261224-052555-midday-2026-12-21-v2",
-  "attempt": "51469127976.1",
+  "attempt": "51469127976.1"
+ },
+ "recheck-084046fb215b5e6d4cd0": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-24T00:36:17+00:00",
+  "req": "build-20261224-054807-midday-2026-12-21-v2",
+  "attempt": "51473603807.1",
   "reply": {
    "model": "sonnet",
    "results": [
-    "{\"what\": \"Selling restrictions on SBI Funds Management shares lift on 18 Jan 2027, making 70% of the company's equity eligible for sale, worth about ₹75,957 crore at 17 Dec prices.\", \"why\": \"The lock-in, a minimum holding period set before listing (explained on slide 2), ends on that date, so shareholders are allowed to sell.\", \"soWhat\": \"A large block of shares could come up for sale from 18 Jan, though holders need not sell, and the stock was already 7% below its IPO price on 17 Dec.\", \"confusions\": [{\"slide\": 7, \"line\": \"Saleable shares were worth about ₹75,957 crore on 17 Dec.\", \"why\": \"The shares were not yet saleable on 17 Dec, so I had to infer that this means the shares that will become saleable on 18 Jan, valued at the 17 Dec price.\"}], \"repeats\": [], \"score\": 4}",
-    "{\"desk\": {\"figures\": [{\"slide\": 7, \"figure\": \"18 Jan 2027\", \"fact\": \"F04\", \"ok\": true}, {\"slide\": 7, \"figure\": \"70%\", \"fact\": \"F04\", \"ok\": true}, {\"slide\": 7, \"figure\": \"17 Dec\", \"fact\": \"F04\", \"ok\": true}, {\"slide\": 7, \"figure\": \"7% below IPO price\", \"fact\": \"F04\", \"ok\": true}, {\"slide\": 7, \"figure\": \"₹75,957 crore\", \"fact\": \"F04\", \"ok\": true}], \"fixes\": [], \"clearer\": [{\"slide\": 7, \"set\": {\"body\": [\"At 17 Dec prices, these shares were worth about ₹75,957 crore.\"]}}], \"voice\": \"PASS\", \"verdict\": \"PASS\", \"why\": \"Slide 7's figures and dates match F04 and the earlier repeat about holders' choice is gone; the only change offered makes clear that the value is at 17 Dec prices.\"}}"
+    "{\"what\": \"Lock-ins at 142 recently listed companies end between 21 Dec 2026 and 31 Mar 2027, including SBI Funds Management on 18 Jan 2027, when 70% of its equity (about ₹75,957 crore at 17 Dec prices) becomes saleable.\",\n\"why\": \"Lock-ins are minimum holding periods set before listing, and once they expire, founders and early backers are allowed to sell.\",\n\"soWhat\": \"As an Indian investor, I should watch these dates because many more shares could come up for sale, although an unlock does not mean holders will actually sell.\",\n\"confusions\": [{\"slide\": 8, \"line\": \"Follow The Rupee Magazine for NSE unlock dates\", \"why\": \"The carousel covers 142 companies and uses NSE for the exchange company itself, so I had to guess whether this means only NSE's own unlock dates or those of all companies listed on the NSE.\"}],\n\"repeats\": [],\n\"score\": 4}",
+    "{\"desk\": {\"figures\": [{\"slide\": 7, \"figure\": \"18 Jan 2027\", \"fact\": \"F04\", \"ok\": true}, {\"slide\": 7, \"figure\": \"70%\", \"fact\": \"F04\", \"ok\": true}, {\"slide\": 7, \"figure\": \"17 Dec\", \"fact\": \"F04\", \"ok\": true}, {\"slide\": 7, \"figure\": \"7%\", \"fact\": \"F04\", \"ok\": true}, {\"slide\": 7, \"figure\": \"₹75,957 crore\", \"fact\": \"F04\", \"ok\": true}], \"fixes\": [], \"clearer\": [{\"slide\": 8, \"set\": {\"headline\": \"Follow The Rupee Magazine for more unlock dates\"}}], \"voice\": \"PASS\", \"verdict\": \"PASS\", \"why\": \"Slide 7's figures and dates match F04 and both earlier unclear lines are settled; the only suggestion widens slide 8's NSE-only headline so newcomers aren't left guessing.\"}}"
    ],
    "usage": [
     {
@@ -705,16 +684,53 @@
       {
        "tokens": {
         "input": 6,
-        "output": 1818,
-        "cache_read": 3497,
-        "cache_write": 7696,
-        "total": 13017
+        "output": 1957,
+        "cache_read": 5440,
+        "cache_write": 9732,
+        "total": 17135
        },
        "turns": 2,
        "requests": 2,
-       "session_pct": 0.0,
+       "session_pct": 1.0,
        "minutes": 0.2,
        "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "review-29d13b3908f013bb0349": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-24T00:37:37+00:00",
+  "req": "build-20261224-054807-midday-2026-12-21-v2",
+  "attempt": "51473603807.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Between 21 December 2026 and 31 March 2027, lock-ins end for 142 recently listed companies, making about $103 billion of shares eligible for sale, with NSE and SBI Funds Management the two largest.\",\n\"why\": \"Lock-ins, which are minimum holding periods set before listing, are expiring in stages, so founders and early backers become free to sell.\",\n\"soWhat\": \"More shares of these companies could come up for sale around these dates, though an unlock only permits selling and actual sales could be much smaller.\",\n\"confusions\": [\n{\"slide\": 4, \"line\": \"NSE shareholders become free to sell on 24 Mar 2027\", \"why\": \"Slide 3 said some NSE holders are free to sell from 21 Dec 2026, but this headline reads as if NSE shareholders only become free in March. I had to work out that it means the 'much larger batch'.\"},\n{\"slide\": 6, \"line\": \"It is also on the unlock list.\", \"why\": \"No 'unlock list' was introduced earlier, so I had to guess that it means the 142 companies. The jump to Aditya Infotech also comes straight after a slide about NSE and SBI Funds, with nothing to set it up.\"},\n{\"slide\": 5, \"line\": \"about ₹6.6 lakh crore\", \"why\": \"The overall total on slide 2 is in dollars ($103 billion) and this figure is in rupees, so I could not tell how big a share of the total these two are.\"}\n],\n\"repeats\": [\n{\"slides\": [3, 8], \"figure\": \"Follow The Rupee Magazine\", \"why\": \"The follow request for unlock dates appears mid-carousel and again on the last slide, with little new the second time.\"}\n],\n\"score\": 4}",
+    "{\"freshness\": {\"elements\": [\"looping video cover over a photograph\", \"headline top-left over art at the foot\", \"miniature lock gate across the lower half of the cover and slide 3\", \"wooden boat of tiny seated figures behind the lock gate\", \"open ledger book photo at the foot with a hand turning a page (slide 2)\", \"exchange-style building behind the lock gate in a middle picture band (slide 3)\", \"pinned blank paper slips and desk calendar in a top picture band (slide 4)\", \"rubber stamp, ink pad and paper stacks in a top picture band (slide 5)\", \"shelf of security cameras filling the lower half (slide 6)\", \"printed line chart beside a laptop on a desk in a top picture band (slide 7)\", \"picture band alternating between top and foot across plain pale grounds\"], \"resting_hits\": [], \"verdict\": \"PASS\", \"why\": \"No element is resting, and the miniature lock gate with its boat gives this post a world unlike the recent ones.\"}, \"desk\": {\"figures\": [], \"fixes\": [{\"slide\": 4, \"change\": \"Replace the headline so it no longer reads as if no NSE shareholder can sell before March, since slide 3 shows a first batch opening on 21 Dec.\", \"set\": {\"headline\": \"NSE's much larger unlock arrives on 24 Mar 2027\"}}, {\"slide\": 8, \"change\": \"Widen the follow headline from NSE alone to the planned wording, because the post covers many companies.\", \"set\": {\"headline\": \"Follow The Rupee Magazine for more unlock dates\"}}], \"clearer\": [{\"slide\": 5, \"set\": {\"body\": [\"Of the whole dollar total, these two companies are the largest unlocks. Actual sales could be much smaller.\"]}}, {\"slide\": 6, \"set\": {\"dek\": \"Its lock-in also ends in this period. For early investors, restrictions lift on 4 Feb 2027.\"}}], \"slide3\": \"Slide 3 shows the cover's orange gate and boat of figures again, now seen front-on before a large building, with every line and the follow footer reading in full above and below the picture.\", \"rule\": \"I checked hardest that each slide says one clear, accurate thing to a first-time investor, and slide 4's headline broke it by appearing to contradict the 21 Dec NSE unlock on slide 3.\", \"voice\": \"PASS\", \"verdict\": \"FIX\", \"why\": \"The figures and dates match the pack, but slide 4's headline can mislead and the closing headline narrows the post to NSE.\"}, \"motion\": {\"review\": \"fail: instead of a wide, steady sheet pouring over the gate, only thin streaks appear on its face and fade out again, with the first and last frames nearly dry at the top edge.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 6,
+        "output": 5566,
+        "cache_read": 16794,
+        "cache_write": 27775,
+        "total": 50141
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.6,
+       "account": "B",
        "outcome": "ok"
       }
      ],

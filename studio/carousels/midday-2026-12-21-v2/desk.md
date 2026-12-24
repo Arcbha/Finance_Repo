@@ -86,3 +86,27 @@ Why: Slide 7's figures and dates match F04 and the earlier repeat about holders'
 Cold read: FAIL — 2 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-24T00:36:40+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 3fe570fbb47cb77f
+
+
+Why: Slide 7's figures and dates match F04 and both earlier unclear lines are settled; the only suggestion widens slide 8's NSE-only headline so newcomers aren't left guessing.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-24T00:38:22+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 3fe570fbb47cb77f
+
+- Fix slide 4: Replace the headline so it no longer reads as if no NSE shareholder can sell before March, since slide 3 shows a first batch opening on 21 Dec.
+- Fix slide 8: Widen the follow headline from NSE alone to the planned wording, because the post covers many companies.
+
+Why: The figures and dates match the pack, but slide 4's headline can mislead and the closing headline narrows the post to NSE.
+Cold read: FAIL — 3 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 3 fixes

@@ -682,7 +682,7 @@
    "kind": "carousel",
    "title": "How much stock can 142 companies' owners unlock?",
    "theme": "",
-   "audit": "PASS",
+   "audit": "FAIL",
    "slides": [
     {
      "type": "video",
@@ -727,7 +727,7 @@
     }
    ],
    "caption": "The IPO unlock calendar has a huge price tag, and early shareholders decide how much actually reaches the market.",
-   "rendered": "2026-12-24T00:06:58Z",
+   "rendered": "2026-12-24T00:37:31Z",
    "created": "2026-12-23T18:07:25Z",
    "postDate": "2026-12-21",
    "coverOptions": {
@@ -757,37 +757,45 @@
     ]
    },
    "cost": {
-    "session_pct": 0.0,
+    "session_pct": 2.0,
     "weekly_pct": 0.0,
-    "account": "main",
+    "account": "B",
     "accounts": [
-     "main"
+     "main",
+     "B"
     ],
     "by_account": {
      "main": {
-      "session_pct": 0.0,
+      "session_pct": 1.0,
       "weekly_pct": 0.0,
       "minutes": 0.2
+     },
+     "B": {
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.6
      }
     },
     "tokens": {
-     "input": 6,
-     "output": 1818,
-     "cache_read": 3497,
-     "cache_write": 7696,
-     "total": 13017
+     "input": 12,
+     "output": 7523,
+     "cache_read": 22234,
+     "cache_write": 37507,
+     "total": 67276
     },
-    "minutes": 0.2,
+    "minutes": 0.8,
     "failovers": 0,
-    "finished": "2026-12-24T00:07:14+00:00",
+    "finished": "2026-12-24T00:38:17+00:00",
     "kind": "midday",
-    "total_pct": 5.0,
-    "runs": 4
+    "total_pct": 7.0,
+    "runs": 5
    },
    "state": "needs-repair",
    "issues": [
-    "fresh reader: slide 8: ‘We track how unlock dates change the market for IPO investor’ — 'Change the market' is vague, and the slides never show how an unlock changes anything for",
-    "fresh reader: slide 7: ‘Saleable shares were worth about ₹75,957 crore on 17 Dec.’ — The shares were not yet saleable on 17 Dec, so I had to infer that this means the shares t"
+    "Pending review: visual freshness",
+    "slide 5 · reader: “about ₹6.6 lakh crore”: The overall total on slide 2 is in dollars ($103 billion) and this figure is in rupees, so I could not tell how big a share of the total these two are.",
+    "slide 6 · reader: “It is also on the unlock list.”: No 'unlock list' was introduced earlier, so I had to guess that it means the 142 companies. The jump to Aditya Infotech also comes straight after a ",
+    "slide 8 · desk: Widen the follow headline from NSE alone to the planned wording, because the post covers many companies."
    ]
   },
   {

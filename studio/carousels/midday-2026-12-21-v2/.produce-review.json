@@ -1,26 +1,26 @@
 {
   "step": "review",
-  "status": "done",
-  "problems": [],
+  "status": "failed",
+  "problems": [
+    "  slide 5 · reader: “about ₹6.6 lakh crore”: The overall total on slide 2 is in dollars ($103 billion) and this figure is in rupees, so I could not tell how big a share of the total these two are.",
+    "  slide 6 · reader: “It is also on the unlock list.”: No 'unlock list' was introduced earlier, so I had to guess that it means the 142 companies. The jump to Aditya Infotech also comes straight after a slide about NSE and SBI Funds, with nothing to set it up.",
+    "  slide 8 · desk: Widen the follow headline from NSE alone to the planned wording, because the post covers many companies."
+  ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 21.4,
+      "seconds": 51.0,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/audit.txt": "be032d89d3debfb022ec47a2703df79e1d60a5dce44786c4db7e50af787870dc"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/audit.txt": "ac5267fdcff2b829fbd9199c6cb12926020193097ffe5ebdda1be7cc7831a5ed"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/desk.md": "f4a4a56b819901ebc74cf50cba460432f4dc365955cb141e7667aa51e7ad14f4",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/cold-read.json": "92d24320f654681371b4775800df99f0ec4f10b1bf88c38c7545489edf798ffe"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/desk.md": "6905fbec5f4fd78abc5e8cc2b7357968ef6b0596c019fa736a07170779ef66c0",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/cold-read.json": "5425c4b01c4c86a8e4a9bc82fc9e510877fc738395fe02b587c2c26165127002"
   },
-  "at": "2026-12-24T00:07:19+00:00",
-  "req": "build-20261224-052555-midday-2026-12-21-v2",
-  "attempt": "51469127976.1",
-  "needs_repair": [
-    "slide 8: ‘We track how unlock dates change the market for IPO investor’ — 'Change the market' is vague, and the slides never show how an unlock changes anything for",
-    "slide 7: ‘Saleable shares were worth about ₹75,957 crore on 17 Dec.’ — The shares were not yet saleable on 17 Dec, so I had to infer that this means the shares t"
-  ]
+  "at": "2026-12-24T00:38:22+00:00",
+  "req": "build-20261224-054807-midday-2026-12-21-v2",
+  "attempt": "51473603807.1"
 }

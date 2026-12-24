@@ -224,7 +224,12 @@
     "miniature gate and boat set in front of a building entrance with passers-by, as a middle band on slide 3",
     "hand turning form pages beside stacked booklets, photo strip at the foot of slide 2",
     "paper stacks with rubber stamp and ink pad, photo across the upper half of slide 5",
-    "lamp-lit desk with laptop and a printed line chart, photo across the upper half of slide 7"
+    "lamp-lit desk with laptop and a printed line chart, photo across the upper half of slide 7",
+    "exchange-style building behind the lock gate in a middle picture band (slide 3)",
+    "pinned blank paper slips and desk calendar in a top picture band (slide 4)",
+    "rubber stamp, ink pad and paper stacks in a top picture band (slide 5)",
+    "printed line chart beside a laptop on a desk in a top picture band (slide 7)",
+    "picture band alternating between top and foot across plain pale grounds"
    ],
    "concepts": [
     "frame",
@@ -256,7 +261,8 @@
     "gold bar on a ledger at the foot",
     "gold bar on ledger",
     "real rupee coin on a gravel mountain path with chalk roll line",
-    "round logo medallion under the body on slide 4"
+    "round logo medallion under the body on slide 4",
+    "open ledger book photo at the foot with a hand turning a page (slide 2)"
    ],
    "concepts": [
     "coin",
@@ -9063,7 +9069,8 @@
     "rowing boat of seated figurines behind the gate",
     "tiny seated figures in a wooden boat behind the gate",
     "wooden boat of tiny seated figurines behind the gate (cover, slide 3)",
-    "rowing boat full of small seated figurines on the pool behind the gate (cover and slide 3)"
+    "rowing boat full of small seated figurines on the pool behind the gate (cover and slide 3)",
+    "wooden boat of tiny seated figures behind the lock gate"
    ],
    "concepts": [
     "boat",
@@ -9097,7 +9104,8 @@
    "aliases": [
     "shelf of security cameras receding to the left",
     "shelf of security cameras filling the lower half of slide 6",
-    "shelf of security cameras, photo filling the lower half of slide 6"
+    "shelf of security cameras, photo filling the lower half of slide 6",
+    "shelf of security cameras filling the lower half (slide 6)"
    ],
    "concepts": [
     "camera",
@@ -9133,7 +9141,8 @@
    "aliases": [
     "miniature canal lock diorama with a two-leaf wooden gate across the lower half of the cover",
     "twin-leaf wooden lock gate holding back a pool, miniature diorama (cover, slide 3)",
-    "photoreal miniature lock: slatted double gate holding back a pool, across the lower half of the cover"
+    "photoreal miniature lock: slatted double gate holding back a pool, across the lower half of the cover",
+    "miniature lock gate across the lower half of the cover and slide 3"
    ],
    "concepts": [
     "canal",
@@ -10816,43 +10825,11 @@
   },
   "midday-2026-12-21-v2": {
    "elements": [
+    "E433",
+    "E122",
     "E1003",
     "E998",
-    "E096",
-    "E018",
-    "E095",
-    "E106",
-    "E107",
-    "E113",
-    "E118",
-    "E249",
-    "E251",
-    "E308",
-    "E317",
-    "E482",
-    "E633",
-    "E634",
-    "E635",
-    "E636",
-    "E637",
-    "E638",
-    "E639",
-    "E640",
-    "E647",
-    "E750",
-    "E759",
-    "E761",
-    "E783",
-    "E785",
-    "E792",
-    "E806",
-    "E812",
-    "E814",
-    "E922",
-    "E924",
-    "E925",
-    "E927",
-    "E1014",
+    "E006",
     "E005",
     "E087",
     "E090",
@@ -10914,25 +10891,20 @@
     "E944",
     "E951",
     "E953",
-    "E1005",
-    "E1000",
-    "E1010",
-    "E001",
-    "E667"
+    "E1000"
    ],
    "phrases": [
-    "photoreal miniature lock: slatted double gate holding back a pool, across the lower half of the cover",
-    "rowing boat full of small seated figurines on the pool behind the gate (cover and slide 3)",
-    "water trickling down the gate face in a looping cover",
-    "headline and dek stacked in open sky over a miniature scene",
-    "miniature gate and boat set in front of a building entrance with passers-by, as a middle band on slide 3",
-    "hand turning form pages beside stacked booklets, photo strip at the foot of slide 2",
-    "pinned blank notes and desk calendar on a corkboard, photo across the upper half of slide 4",
-    "paper stacks with rubber stamp and ink pad, photo across the upper half of slide 5",
-    "shelf of security cameras, photo filling the lower half of slide 6",
-    "lamp-lit desk with laptop and a printed line chart, photo across the upper half of slide 7",
-    "alternating photo-above and photo-below layouts on light grounds",
-    "radial glow blob in a corner of the follow slide"
+    "looping video cover over a photograph",
+    "headline top-left over art at the foot",
+    "miniature lock gate across the lower half of the cover and slide 3",
+    "wooden boat of tiny seated figures behind the lock gate",
+    "open ledger book photo at the foot with a hand turning a page (slide 2)",
+    "exchange-style building behind the lock gate in a middle picture band (slide 3)",
+    "pinned blank paper slips and desk calendar in a top picture band (slide 4)",
+    "rubber stamp, ink pad and paper stacks in a top picture band (slide 5)",
+    "shelf of security cameras filling the lower half (slide 6)",
+    "printed line chart beside a laptop on a desk in a top picture band (slide 7)",
+    "picture band alternating between top and foot across plain pale grounds"
    ]
   }
  }

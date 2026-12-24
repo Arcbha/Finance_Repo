@@ -1,16 +1,15 @@
 {
- "at": "2026-12-24T00:06:58+00:00",
- "req": "build-20261224-052555-midday-2026-12-21-v2",
- "attempt": "51469127976.1",
+ "at": "2026-12-24T00:37:31+00:00",
+ "req": "build-20261224-054807-midday-2026-12-21-v2",
+ "attempt": "51473603807.1",
  "asked": true,
  "stages": {
   "review": {
    "status": "done",
    "second": true,
-   "open": 2,
+   "open": 1,
    "fixed": [
-    "slide 7: copy rewritten in the review's own words",
-    "slide 8: dek rewritten in the review's own words"
+    "slide 8: heading rewritten in the review's own words"
    ],
    "left": [],
    "asked": false,
@@ -22,8 +21,8 @@
     "04.png": "c2172f7679921b88e89eb205204d4cb25e710449f2550cf84bb417c0ff424cd0",
     "05.png": "f121b4dfccddbf46dc259667a4c62e99ed399faaef7df89a66336ba4434d9467",
     "06.png": "e9ee8fef271372d575da4e00c36f123164a90d8974fd3a671712c84c8558a0f5",
-    "07.png": "0449680d5c27e284aa5258384cc09a315f824242476c99a53b098cb4c781a723",
-    "08.png": "12ca65f93f139bf84911dad6d859bb0178affd2cce092d3a46a8e284c886ea63"
+    "07.png": "1e112526b6b856190eb10dbdcbb4e62a575ee95530a57632c5a194462b4a249a",
+    "08.png": "3b73e7bf8a60481058c64f38c98c0dd05bd3d0cf25c0bfe1b972c4f2d61a8ef2"
    },
    "pictures": []
   }
