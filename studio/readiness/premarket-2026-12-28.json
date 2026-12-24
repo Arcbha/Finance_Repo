@@ -1,0 +1,290 @@
+{
+ "slug": "premarket-2026-12-28",
+ "kind": "premarket",
+ "at": "2026-12-24T12:54+05:30",
+ "model_calls": 0,
+ "commit": {
+  "sha": "29405b4",
+  "subject": "Merge claude/project-thread-763o9t (scheduled run)",
+  "date": "2026-12-24T07:20:52Z"
+ },
+ "deployed": {
+  "PR 4 · execution limits (Sol/Sonnet/Opus)": true,
+  "PR 5 · production quality gates": true,
+  "P0-B · explicit desk verdict": true,
+  "P0-B · provider readiness (no migration)": true,
+  "P0-B · market-data gate": true,
+  "P0-C · DeepSeek containment": true
+ },
+ "switches": {
+  "structured plan (Sol, editorial_coordinator)": true,
+  "one creative call (Opus, creative_director)": true,
+  "combined review (Sonnet, cold_read)": true,
+  "provider hold (no migration)": true,
+  "DeepSeek containment": true,
+  "2_slide_build · slide copy through the structured path": true,
+  "3_fact_pack · batched facts": true,
+  "4_cover_build · cover layout in Python": true
+ },
+ "route": {
+  "slug": "premarket-2026-12-28",
+  "path": "code",
+  "stages": [
+   {
+    "stage": "readiness",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "market",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "selection",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "facts",
+    "maker": "DeepSeek, structured call",
+    "max_calls": 2,
+    "code": true
+   },
+   {
+    "stage": "plan",
+    "maker": "Sol, structured call",
+    "max_calls": 2,
+    "code": true
+   },
+   {
+    "stage": "slides",
+    "maker": "DeepSeek, structured call",
+    "max_calls": 3,
+    "code": true
+   },
+   {
+    "stage": "copy",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "creative",
+    "maker": "Opus, structured call",
+    "max_calls": 2,
+    "code": true
+   },
+   {
+    "stage": "layout",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "dry",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "options",
+    "maker": "Seedream pictures, ordered by Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "pick",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "art",
+    "maker": "Seedream pictures, ordered by Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "render",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "loop",
+    "maker": "Seedance clip, ordered by Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "review",
+    "maker": "Sonnet, structured call",
+    "max_calls": 1,
+    "code": true
+   },
+   {
+    "stage": "certify",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   },
+   {
+    "stage": "done",
+    "maker": "Python",
+    "max_calls": 0,
+    "code": true
+   }
+  ],
+  "problems": [],
+  "max_model_calls": 10
+ },
+ "routing": {
+  "mode": "planner",
+  "workers": "deepseek",
+  "planner_order": [
+   "sol",
+   "claude-sonnet"
+  ],
+  "permitted_fallbacks": [
+   "plan: sol → claude-sonnet"
+  ],
+  "on_provider_missing": "waiting-provider (no Sol/Claude coordinator)"
+ },
+ "providers": {
+  "deepseek": {
+   "key": true,
+   "balance": {
+    "balance": {
+     "currency": "USD",
+     "total": "6.55"
+    }
+   },
+   "ok": true,
+   "note": ""
+  },
+  "claude": {
+   "tokens": [
+    "configured in build-now"
+   ],
+   "ok": true
+  },
+  "codex": {
+   "login": true
+  }
+ },
+ "market": {
+  "kind": "premarket",
+  "session": "2026-12-24",
+  "checked": "2026-12-28T06:45+05:30",
+  "mode": "observe",
+  "model_calls": 0,
+  "closes": {
+   "Nifty 50": {
+    "close": "25296.70",
+    "change": "-0.90%",
+    "date": "2026-12-24"
+   },
+   "Sensex": {
+    "close": "82267.94",
+    "change": "-0.84%",
+    "date": "2026-12-24"
+   }
+  },
+  "ok": true
+ },
+ "limits": {
+  "calls": {
+   "plan": {
+    "providers": [
+     "sol",
+     "claude-sonnet"
+    ],
+    "max_calls": 2,
+    "max_turns": 1
+   },
+   "creative": {
+    "providers": [
+     "claude-opus"
+    ],
+    "max_calls": 2,
+    "max_turns": 6
+   },
+   "review": {
+    "providers": [
+     "claude-sonnet"
+    ],
+    "max_calls": 1,
+    "max_turns": 16
+   }
+  },
+  "targets": {
+   "picks": {
+    "calls": 2,
+    "share_pct": null
+   },
+   "facts": {
+    "calls": 5,
+    "share_pct": null
+   },
+   "plan": {
+    "calls": 2,
+    "share_pct": 3.0
+   },
+   "slides": {
+    "calls": 3,
+    "share_pct": null
+   },
+   "creative": {
+    "calls": 2,
+    "share_pct": 5.0
+   },
+   "review": {
+    "calls": 1,
+    "share_pct": 2.0
+   },
+   "repair": {
+    "calls": 5,
+    "share_pct": null
+   },
+   "cover": {
+    "calls": 0,
+    "share_pct": null
+   },
+   "layout": {
+    "calls": 0,
+    "share_pct": null
+   },
+   "render": {
+    "calls": 0,
+    "share_pct": null
+   },
+   "audit": {
+    "calls": 0,
+    "share_pct": null
+   },
+   "validate": {
+    "calls": 0,
+    "share_pct": null
+   }
+  },
+  "trial_containment": {
+   "repairs_per_edition": 5,
+   "attempts_per_slide": 2,
+   "kind_limits": {
+    "facts": 10
+   }
+  },
+  "stage_safeguards": {
+   "mode": "observe",
+   "emergency_calls": 150
+  }
+ },
+ "legacy_paths": [],
+ "classification": "optimised trial",
+ "not_active": [],
+ "warnings": []
+}
