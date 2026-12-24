@@ -855,7 +855,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
           + (f"\nSTILL FAILING (repair.py / a fix stage takes these): {notes}" if fails else ""))
     if not fails and not nums:
         # a whole-post run checks the slides it did not write too, as the copy stage will: a rule that reads two slides (the closing
-        # headline's figure, E-219) can refuse a slide finished earlier, and the copy stage then stopped the build (test 33, E-220)
+        # headline's figure, E-219) can refuse a slide finished earlier, and the copy stage then stopped the build (test 33, E-224)
         spec = load(slug)
         done = [n for n in open_slides(spec, None, overwrite=True) if n not in todo and spec["slides"][n - 1].get("builtBy") == "slide_build"]
         stale = sorted(check_all(spec, done, pack, allowed))
