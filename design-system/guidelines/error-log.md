@@ -2014,7 +2014,17 @@ exports, made after a repair round, with only reader confusions left, finishes t
   capitals inside a fact's own sentence (PCE) keeps its capitals.
 - **Check:** `engine/test_picture_crop.py`, `engine/test_still_cover.py` (last four).
 
-## E-203 · 2026-12-24 · A bought picture showed invented stock names and prices
+## E-203 · 2026-12-24 · The freshness review had named what two posts share, and the engine did not hear it
+
+- **Symptom:** the 7:00 post passed its review (desk PASS, freshness PASS) and stopped at the sign-off: "measured close to midday-2026-12-11 but the
+  review names nothing they share".
+- **Cause:** both reviews had said it ("picture strip at the foot" and "photo strip fading into the foot"; "top picture band" and "illustration card
+  at the top"), but names are matched by concepts, and the place words are left out of those.
+- **Rule:** the same picture place named in both reviews is a shared name. A review that names neither still fails, and so does anything resting. The
+  taste signal "Composition echo" stays as it was. Note for later: with a still cover, slide 2 is measured too; with a clip it is not (`echo`).
+- **Check:** `engine/test_sameness_names.py`.
+
+## E-213 · 2026-12-24 · A bought picture showed invented stock names and prices
 **Symptom.** premarket-2026-12-18-v2, second review: "slide 4: replace or crop the picture so no stock name, price, change or index level is readable".
 **Cause.** Its prompt asked for them: "a trading screen displaying the Nifty 50 index level … Glowing numbers". The cover's prompt is checked for
 letters, a slide's was not.
@@ -2042,3 +2052,10 @@ dek does not fit where the old one stood". The reader's question stayed open.
 **Cause.** Each printed line was measured on its own, although the first line had 14 characters free. The refusal gave no numbers.
 **Rule.** Code lays a cover dek out again over the lines it has before it refuses it, and a refusal for width says the limit and the length found.
 **Check.** `test_a_cover_dek_with_room_on_its_other_line_is_laid_out_again_by_code`.
+
+## E-212 · 2026-12-24 · Printed: "Indian futures follow below", a note to the layout, not to the reader
+**Symptom.** Slide 2 of premarket-2026-12-24 printed it because the review itself had proposed it. The fresh reader took it for a layout note, and
+stumbled over "previous close of 25,488.00 in futures" in the line under it.
+**Cause.** No rule read a sentence that talks about the page, and the reviewer's own words were printed as they came.
+**Rule.** A sentence never points at another part of the page. The first draft, a repair and the review's own wording are read alike.
+**Check.** Rule `points-at-the-page` in `engine/copy_contract.py`, with an entry in `engine/fixtures/replay/faults.json`.

@@ -687,7 +687,7 @@ def test_a_missing_picture_is_not_sent_to_the_copy_call(post):
     assert not post.asked and r["left"][0]["owner"] != "copy"
 
 
-GIFT = "GIFT Nifty (overnight Nifty futures) was at 25,547.00, +0.23% vs previous close of 25,488.00 in futures."
+GIFT = "GIFT Nifty (overnight Nifty futures) was at 25,547.00, +0.23% vs previous close of 25,488.00 for these futures."
 
 
 def test_the_gift_nifty_sentence_is_codes_and_survives_a_new_fact(post, monkeypatch):
@@ -1013,7 +1013,7 @@ def test_the_dek_gives_way_when_the_desks_bullets_do_not_fit_beside_it(monkeypat
 
 
 def test_a_finding_on_codes_sentence_is_settled_by_code_or_left(monkeypatch):
-    s = {"block": "para", "marketMoves": {"GIFT Nifty": {}}, "copy": ["Brent rose.", GIFT.replace(" in futures", "")]}
+    s = {"block": "para", "marketMoves": {"GIFT Nifty": {}}, "copy": ["Brent rose.", GIFT.replace(" for these futures", "")]}
     spec, f = {"slides": [{}, s]}, rr.finding("copy", "reader: “GIFT Nifty (overnight Nifty futures) was at …” — whose close?", 2)
     assert rr.code_fixes(spec, [f]) and s["copy"][1] == GIFT and not rr.still_wrong(spec, 2, f)
     assert not rr.code_fixes(spec, [f])

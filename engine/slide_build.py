@@ -682,7 +682,7 @@ SCREEN = re.compile(r"(?i)\b(?:screens?|monitors?|tickers?|terminals?|dashboards
 
 def clean_art(art):
     """a picture prompt that asks for no readable names or figures: "displaying the Nifty 50 index level … Glowing numbers" bought a
-    screen of invented stock names and prices, and the desk refused the slide (premarket-2026-12-18-v2 slide 4, E-203). Read when the
+    screen of invented stock names and prices, and the desk refused the slide (premarket-2026-12-18-v2 slide 4, E-213). Read when the
     words are written, never at the purchase: a changed prompt there would pay for a picture twice"""
     head = re.sub(r"(?i),?\s*\b(?:with )?no (?:readable )?(?:text|letters|numbers|words|names|logos)\b(?:(?:,| or| and)+ (?:no )?(?:text|letters|numbers|words|names|logos)\b)*",
                   "", str(art or "").strip()).strip(" ,")

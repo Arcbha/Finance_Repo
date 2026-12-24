@@ -64,7 +64,7 @@ class SlideBuild(unittest.TestCase):
         s = {"heading": "Nifty ends flat at 25,660.25", "copy": ["The Nifty 50 closed at 25660.25.", "Banks gained 0.4% while IT fell."]}
         slide_build.heading_echo(s)
         self.assertEqual(s["copy"], ["Banks gained 0.4% while IT fell."])          # a line left with nothing to say goes
-        line = "GIFT Nifty (overnight Nifty futures) was at 25,781.00, +0.29% vs previous close of 25,706.50 in futures."
+        line = "GIFT Nifty (overnight Nifty futures) was at 25,781.00, +0.29% vs previous close of 25,706.50 for these futures."
         s = {"heading": "GIFT Nifty at 25,781.00", "copy": [line]}
         self.assertEqual(slide_build.heading_echo(s), [])                           # the market line the audit reads stays whole
         import editorial
@@ -289,7 +289,7 @@ def test_the_gift_nifty_line_is_never_the_one_to_go():
 
 
 def test_a_picture_prompt_never_asks_for_readable_figures():
-    """premarket-2026-12-18-v2 slide 4: its picture showed invented stock names and prices (E-203)"""
+    """premarket-2026-12-18-v2 slide 4: its picture showed invented stock names and prices (E-213)"""
     got = slide_build.clean_art("A stock market trading screen displaying the Nifty 50 index level with surrounding trading activity. Glowing numbers on "
                                 "dark background. Dramatic lighting. Photographic style.")
     asked = got.split("No readable text")[0]

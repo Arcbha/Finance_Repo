@@ -1,56 +1,72 @@
 {
-  "id": "premarket-2026-12-24",
-  "started": "2026-12-24T01:39:28Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-24T01:39:28Z",
-      "note": "/premarket 2026-12-24"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-24T02:20:14Z",
-      "note": "COVER OPTIONS premarket-2026-12-24: choose a or c in RM Inbox → Studio (the studio's pick c is used if none comes in time)"
-    },
-    {
-      "stage": "start",
-      "at": "2026-12-24T02:28:11Z",
-      "note": "/premarket 2026-12-24"
-    }
+ "id": "premarket-2026-12-24",
+ "started": "2026-12-24T01:39:28Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-24T01:39:28Z",
+   "note": "/premarket 2026-12-24"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-24T02:20:14Z",
+   "note": "COVER OPTIONS premarket-2026-12-24: choose a or c in RM Inbox → Studio (the studio's pick c is used if none comes in time)"
+  },
+  {
+   "stage": "start",
+   "at": "2026-12-24T02:28:11Z",
+   "note": "/premarket 2026-12-24"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-24T03:50:56Z",
+   "note": "controller"
+  }
+ ],
+ "command": "/premarket 2026-12-24",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-24T03:50:56Z",
+ "branch": "main",
+ "where": "github",
+ "cost": {
+  "session_pct": 1.0,
+  "weekly_pct": 0.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/premarket 2026-12-24",
-  "pipeline": "carousel",
-  "status": "open",
-  "stage": "start",
-  "updated": "2026-12-24T02:28:11Z",
-  "branch": "main",
-  "where": "github",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 1.0,
     "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 1.0,
-        "weekly_pct": 0.0,
-        "minutes": 1.1
-      }
-    },
-    "tokens": {
-      "input": 12,
-      "output": 8879,
-      "cache_read": 25940,
-      "cache_write": 39730,
-      "total": 74561
-    },
-    "minutes": 1.1,
-    "failovers": 0,
-    "finished": "2026-12-24T03:33:13+00:00",
-    "kind": "revise",
-    "total_pct": 4.0,
-    "runs": 4
-  }
+    "minutes": 1.1
+   }
+  },
+  "tokens": {
+   "input": 12,
+   "output": 8879,
+   "cache_read": 25940,
+   "cache_write": 39730,
+   "total": 74561
+  },
+  "minutes": 1.1,
+  "failovers": 0,
+  "finished": "2026-12-24T03:33:13+00:00",
+  "kind": "revise",
+  "total_pct": 4.0,
+  "runs": 4
+ },
+ "publish": "needs-repair",
+ "issues": [
+  "fresh reader: slide 1: ‘India opens today with the news in hand.’ — I had to decode 'opens ... with the news in hand' as Indian markets starting trade already",
+  "fresh reader: slide 2: ‘Indian futures follow below.’ — It reads like a layout note, and I had to guess that it points to the GIFT Nifty figure in",
+  "fresh reader: slide 2: ‘-0.06% vs previous close of 25,488.00 in futures.’ — The trailing \"in futures\" is unclear, and I had to guess which close is being compared and",
+  "fresh reader: slide 3: ‘The RBI rejected the 182-day and 364-day offers to lend.’ — \"Offers to lend\" is hard to parse, no reason is given, and I had to guess that all bids fo",
+  "fresh reader: slide 3: ‘the government sought ₹8,000 crore through 91-day bills; the’ — The slide does not say why less than half was accepted or what that means for an investor.",
+  "fresh reader: slide 3: ‘Picture of a baseball glove and ball’ — I could not tell what it has to do with Treasury bills or the RBI rejecting bids.",
+  "fresh reader: reader score 3 < 4",
+  "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the mitt swivels round on the wrist to show its back and hides the ball, instead of gently folding its fingers around a visible resting ball, and the cover still also shows a faded double of the mitt "
+ ]
 }

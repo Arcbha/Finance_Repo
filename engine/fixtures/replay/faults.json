@@ -35,5 +35,8 @@
   "fine": {"line": "Follow The Rupee Magazine for share sales"}},
  {"id": "a picture ordered with prices to read", "from": "premarket-2026-12-18-v2, slide 4", "rule": "picture-text",
   "slide": {"art": "A stock market trading screen displaying the Nifty 50 index level. Glowing numbers on dark background."},
-  "fine": {"art": "A trading room at dusk, screens out of focus. No readable text, no numbers, no names, no logos."}}
+  "fine": {"art": "A trading room at dusk, screens out of focus. No readable text, no numbers, no names, no logos."}},
+ {"id": "a sentence that points at the page", "from": "premarket-2026-12-24, slide 2, the review's own words", "rule": "points-at-the-page",
+  "slide": {"dek": "For Indian investors, this shows US demand. Indian futures follow below."},
+  "fine": {"dek": "For Indian investors, this shows how strong US demand is."}}
 ]

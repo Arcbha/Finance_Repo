@@ -56,6 +56,7 @@ RULES = (
     ("copied-line", r"stands in a newspaper page", None, "our own words", False),
     ("follow-field", r"follow slide prints", "line", "the printed field and its twin say the same", True),
     ("picture-text", r"picture prompt asks for readable", "art", "no names, numbers or logos in a picture", True),
+    ("points-at-the-page", r"points at the page", None, "the news itself, never where it stands", False),
     ("picture-plan", r"picture", "picture", "a real subject for the slide", False),
 )
 RULES = tuple((r, re.compile(p, re.I), f, a, local) for r, p, f, a, local in RULES)
@@ -64,6 +65,8 @@ QUOTE = re.compile(r"[‘“]([^’”]{3,})[’”]|'([^']{3,})'")
 PRINTED = ("kicker", "heading", "dek", "rows", "items", "bullets", "copy", "line", "cta")
 DOLLARS = re.compile(r"(?<!\()\$\s?\d[\d,.]*\s?(?:billion|million|trillion|bn|mn)\b")
 RUPEES = re.compile(r"(?<!\()₹\s?\d[\d,.]*\s?(?:lakh crore|crore|lakh|cr)\b", re.I)
+POINTER = re.compile(r"[^.!?]*\b(?:follows?|shown|listed|given|explained|details|figures?|numbers?|see|read)\s+(?:just\s+)?(?:below|above|here|overleaf|"
+                     r"on the (?:next|last) slide)\s*(?:[.!:]|$)", re.I)
 TWINS = {"heading": "line", "dek": "cta"}        # carousel.py prints the follow slide's `line` and `cta`
 
 
@@ -79,6 +82,10 @@ def own_rules(n, s):
     d, r = DOLLARS.search(body), RUPEES.search(body)
     if d and r:
         out.append(f"amounts stand both in dollars and in rupees (‘{d[0]}’, ‘{r[0]}’): use one, or put the other in brackets behind it")
+    said = [text_of(x).strip() for k in ("heading", "dek", "copy") for x in (s[k] if isinstance(s.get(k), list) else [s.get(k)]) if x]
+    p = next((m for x in said if (m := POINTER.search(x))), None)
+    if p and s.get("type") != "end":
+        out.append(f"‘{p[0].strip(' .')}’ points at the page: say the news instead, or drop the sentence")
     if s.get("type") == "end":
         out += [f"the follow slide prints `{b}`, and `{a}` says something else (‘{str(s[b])[:40]}’)" for a, b in TWINS.items()
                 if s.get(a) and s.get(b) and s[a] != s[b]]
