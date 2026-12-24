@@ -2124,6 +2124,17 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 **Rule.** A sentence never points at another part of the page. The first draft, a repair and the review's own wording are read alike.
 **Check.** Rule `points-at-the-page` in `engine/copy_contract.py`, with an entry in `engine/fixtures/replay/faults.json`.
 
+## E-218 · 2026-12-24 · A Friday post promised "Tomorrow", and a word repaired late never reached its slide
+
+- **Symptom:** test 21 (premarket-2026-12-18-v2, a Friday): the follow slide's "Tomorrow brings Indian investors another look at chip stocks", when
+  the next market day was Monday. The review found it, and no rule did.
+- **Cause:** nothing compared "tomorrow" with the market calendar. Behind it stood a second fault: words that code repairs while a render starts were
+  saved, but a post taken up at its review kept the old words in the slide's picture.
+- **Rule:** when the next NSE market day is not the next calendar day, code writes its name (`engine/next_day.py`): always on the follow slide, on
+  others when the sentence is about the market. An event the slide's fact puts on that day keeps "tomorrow"; any other one goes back to the writer
+  (rule `next-market-day`). Slides whose words the render repairs are set again first (`preflight.set_again`). The cover's words are not covered.
+- **Check:** `engine/test_next_day.py`, and a case in `engine/fixtures/replay/faults.json`.
+
 ## E-217 · 2026-12-24 · Half of every Sol plan call was Codex's own prompt, and a two-line correction sent the whole plan again
 - Symptom: test 21's plan (premarket-2026-12-18-v2) took two Sol calls, 18,583 + 17,378 tokens, against Archit's target of 25,000 for planning. 9,216 tokens of each were Codex's built-in instructions, tool definitions and context blocks, though the call answers one JSON object from the prompt alone. The correction asked about two lines (slide 3's headline and the follow line) but sent all the rules, the house voice, the whole notes and the whole plan again.
 - Cause: the bare coordinator call kept Codex's default prompt and tools; `prompt_for` built every correction like a first call.
