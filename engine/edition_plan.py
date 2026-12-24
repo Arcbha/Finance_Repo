@@ -271,7 +271,7 @@ def taste(slug, plan):
 
 def plain_who(slides, companies):
     """"Belrise Industries shareholders" stood in the dek of seven slides of test 34, under headings that name Belrise Industries. Once is
-    enough: where the heading names the company, later deks say "shareholders" (E-226)"""
+    enough: where the heading names the company, later deks say "shareholders" (E-227)"""
     for c in companies:
         brand = " ".join(re.sub(r"(?i)\s+(?:ltd\.?|limited)$", "", str(c)).split()[:2])
         met = False

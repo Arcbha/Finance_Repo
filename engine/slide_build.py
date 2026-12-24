@@ -343,7 +343,7 @@ def check_all(spec, nums, pack, allowed):
 def bracket_jargon(spec, bad, deks=False):
     """a trade word the audit wants explained, and the glossary can: its meaning in a bracket behind the first use, the dek's too, whose
     words the writer may not change ("a 13.5% manufacturing margin" was in the locked dek of test 34; three calls could not explain it
-    in the body, E-226). A bracket that opens a new problem is taken back → [what changed]"""
+    in the body, E-227). A bracket that opens a new problem is taken back → [what changed]"""
     import clear_copy
     said, out = {k.lower(): v for k, v in clear_copy.terms().items()}, []
     for n, s in enumerate(spec["slides"][:-1], 1):

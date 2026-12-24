@@ -817,7 +817,7 @@ EDITORIAL = ("component", "cite", "who", "dek", "block", "rows", "items", "bulle
 
 def printed_rows(rows):
     """the plan's `note` in a cell the slide prints: compose.py draws name, value and change, so test 34's "Margin means profit as a
-    share of sales" was written and never shown (E-226). A short note is the row's change; a longer one ends its value"""
+    share of sales" was written and never shown (E-227). A short note is the row's change; a longer one ends its value"""
     out = []
     for r in rows if isinstance(rows, list) else []:
         if isinstance(r, dict) and "note" in r:

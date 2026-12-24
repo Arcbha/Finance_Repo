@@ -202,7 +202,7 @@ def test_a_move_says_from_what_and_a_level_says_how_far(line, bad):
     assert bool(ep.unsized(line)) == bad
 
 
-# test 34, the first paid Belrise run, 2026-12-24 (E-226)
+# test 34, the first paid Belrise run, 2026-12-24 (E-227)
 
 def test_another_companys_name_is_no_short_form():
     import carousel

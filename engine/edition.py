@@ -138,7 +138,7 @@ def copy_errors(n, slide):
     errors = grammar.dek_problems(n, slide, None)
     who = norm(slide.get("who", ""))
     said = norm(" ".join([slide.get("heading", ""), slide.get("dek", ""), *grammar.words_of(slide.get("copy", []))]))
-    # its words may stand apart: "Belrise Industries agrees to pay" · "Shareholders could see the bill change" (test 34, E-226)
+    # its words may stand apart: "Belrise Industries agrees to pay" · "Shareholders could see the bill change" (test 34, E-227)
     if n > 1 and (not who or not all(re.search(r"(?<!\w)" + re.escape(w) + r"(?!\w)", said) for w in who.split())):
         errors.append(f"slide {n}: name the affected group (who) in the headline, dek or copy")
     if n > 1 and who and re.search(r"(?i)(?:^|[.;]\s*)" + re.escape(slide.get("who", "").strip()) + r"\s*:", slide.get("dek", "")):
