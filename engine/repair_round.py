@@ -1009,6 +1009,10 @@ def print_reviewer_words(d, spec, per_slide):
     pack, notes, whole = slide_build.facts(Path(d).name), {}, set()
     for n, patch in sorted(finished_words(d, spec).items()):
         s = spec["slides"][n - 1]
+        if s.get("type") == "end" and s.get("cta") and patch.get("dek") == s.get("dek") != s["cta"]:    # set before this fix, never printed
+            s["cta"] = s["dek"]
+            notes[n] = "the follow slide prints the review's own line"
+            whole.add(n)
         patch = {k: v for k, v in patch.items() if v != s.get(k)}
         if not patch:
             continue
@@ -1075,6 +1079,8 @@ def one_answer(spec, n, found, patch, pack, cover):
     before, old = {**complaints(spec, n, pack), **writing(spec, n)}, json.loads(json.dumps(s))
     new = repair.numbers(clean) - repair.numbers(printed(s)) - repair.numbers(sources)
     repair.apply(s, clean)
+    if s.get("type") == "end" and "dek" in clean and s.get("cta"):         # the follow slide prints its line from `cta` (compose.py)
+        s["cta"] = s["dek"]
     for fid, text in more.items():             # the figure's own fact goes on the slide's record, as gift_nifty.py does with F90
         if new & repair.numbers(text):
             add_fact(s, fid, text)
@@ -1377,7 +1383,8 @@ def take_up(d):
     row = (got.get("stages") or {}).get("review") or {}
     if current(d).get("stages") or not (reviewer_words.on(d.name) and row.get("second") and read(d / "cold-read.json").get("recheck")):
         return []
-    paid_calls.write_json(state_file(d), {**paid_calls.stamp(), "asked": True, "stages": {"review": row}, "bought": []})
+    paid_calls.write_json(state_file(d), {**paid_calls.stamp(), "asked": True, "bought": [],
+                                          "stages": {"review": {k: v for k, v in row.items() if k != "open"}}})        # its own first go
     if second_due(d):
         return [f["what"] for f in review_findings(d, read(d / "carousel.json"))]
     paid_calls.write_json(state_file(d), got)

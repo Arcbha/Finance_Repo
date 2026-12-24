@@ -161,6 +161,19 @@ def record_result(codex_home, directory, status):
         (directory / name).unlink(missing_ok=True)
 
 
+def kept_creative(slug):
+    """the cover call an earlier run of this controller post finished and this run kept (midday test 29: every stage done, and the
+    build still read "poster-artist stage did not complete", E-195)"""
+    d = ROOT / "studio/carousels" / str(slug)
+    try:
+        kept = json.loads((d / ".produce-creative.json").read_text()).get("status") == "done"
+        rows = [json.loads(line) for line in (d / "steps.jsonl").read_text().splitlines() if line.strip()]
+    except (OSError, ValueError):
+        return False
+    row = next((r for r in reversed(rows) if r.get("step") == "creative"), {})
+    return kept and row.get("status") == "done" and any("opus" in str(c.get("model")) for c in row.get("calls") or [])
+
+
 def verify_roles(directory, request_id, kind):
     state_path = directory / "studio-roles-result.json"
     request = json.loads((ROOT / "studio/schedule/build" / f"{request_id}.json").read_text())
@@ -181,7 +194,8 @@ def verify_roles(directory, request_id, kind):
         detail = str(exc) if isinstance(exc, ImageError) else "Seedream artwork or its provenance is missing."
         state_path.write_text(json.dumps({**state, "error": detail}))
         raise SystemExit(detail) from None
-    if required and state["models"].get(required) not in allowed_models(role_matrix(role_definitions())[required]):
+    if required and state["models"].get(required) not in allowed_models(role_matrix(role_definitions())[required]) and not (
+            required == "poster-artist" and required not in state["models"] and kept_creative(request.get("slug"))):
         error = f"The assigned {required} stage did not complete."
         state_path.write_text(json.dumps({**state, "error": error}))
         raise SystemExit(error)
