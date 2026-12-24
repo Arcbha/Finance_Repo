@@ -2183,3 +2183,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Symptom: slide 4 of premarket-2026-12-17-v2 printed the closing headline's ₹400. Two runs stopped on it (E-219, E-220) and asked DeepSeek four times.
 - Cause: the plan's headlines are fixed before the words call, so the clash was known, but only the check after the answer said so.
 - Rule: the first request names, for each slide, the amounts another slide's locked headline or dek prints. Test: engine/test_slide_build.py (last).
+
+## E-223 · 2026-12-24 · Test 34 stopped at slide words for three things no writer could put right
+- Symptom: evening-2026-12-21-v3, three DeepSeek requests, then "slide 3: 'Belrise' alone (Belrise UK Holdings)" and "slide 5: 54 words (≤ 50), 'margin' unexplained".
+- Cause: the subsidiary's own full name was read as Belrise Industries cut short. "Margin" stood in the plan's locked dek, the body had no room to explain it, and an "X is the …" sentence is refused too. Code shortened paragraphs and lists, never a table. The refused answers were thrown away, so the run could not be replayed.
+- Rule: a longer company name with its own Holdings, Group or Ltd is whole. Code writes "margin" as "profit margin". A row "Margin | what is left of each sale" explains it. A table over its room loses brackets, side clauses, then a row without a figure. Refused DeepSeek answers stay in the receipts under `refused_reply`, never used as an answer.
+- Test: engine/test_slide_build.py (last two), replay case R26.

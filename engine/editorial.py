@@ -269,6 +269,7 @@ def jargon_issues(copy_by):
     terms = json.loads((Path(__file__).resolve().parents[1] / "studio/glossary.json").read_text())["terms"]
     seen, out, copy_by = set(), [], list(copy_by)
     sents = [(n, s.lower()) for n, line in copy_by for s in re.split(r"(?<=[.!?])\s+", str(line))]
+    cells = [(n, str(line).lower().strip(" .:")) for n, line in copy_by]
     for n, line in copy_by:
         for sent in re.split(r"(?<=[.!?])\s+", str(line)):
             low = sent.lower()
@@ -280,6 +281,10 @@ def jargon_issues(copy_by):
                     continue
                 does = re.compile(rf"\W*(?:an? |the |these |such )?{re.escape(term)}s? {DOES}")
                 if any(m == n and (does.match(s) or any(ph in s for ph in about.get("plain", []))) for m, s in sents):
+                    continue
+                # a table row explains it too: "Margin | what is left of each sale after running costs" (test 34, E-223)
+                if any(m == n and re.fullmatch(rf"(?:[\w-]+ ){{0,2}}{re.escape(term)}s?", s) and cells[i + 1][0] == n and len(cells[i + 1][1].split()) >= 4
+                       and not re.search(r"\d", cells[i + 1][1]) for i, (m, s) in enumerate(cells[:-1])):
                     continue
                 out.append(f"slide {n}: '{term}' unexplained ('{sent[:40]}') — say on this slide what it does, in plain words")
     return out

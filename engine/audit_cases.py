@@ -41,6 +41,7 @@ CASES = {
     "R23": "a cover clip that passed, judged again unchanged: the pass stands",
     "R24": "a short second look leaves a field empty: the first look's words stay",
     "R25": "a new slide makes a finished one wrong: the finished one is written again before the copy check",
+    "R26": "words the plan fixed, a subsidiary's own name, a table over its room: code settles them, no request",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -60,6 +61,8 @@ KNOWN = {
     "R23": ["test_repair_round.py::test_a_clip_that_passed_is_not_failed_while_it_is_the_same_clip"],
     "R24": ["test_recheck.py::test_a_look_that_says_nothing_of_slide_three_keeps_the_first_looks_sentence"],
     "R25": ["test_slides_last_round.py::test_a_finished_slide_a_new_one_refuses_is_written_again"],
+    "R26": ["test_slide_build.py::test_words_a_plan_locks_do_not_stop_a_post",
+            "test_slide_build.py::test_a_table_over_its_room_loses_words_by_code_never_a_figure"],
 }
 
 
