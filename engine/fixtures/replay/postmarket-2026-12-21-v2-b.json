@@ -1,0 +1,459 @@
+{
+ "slug": "postmarket-2026-12-21-v2",
+ "live": {
+  "requests": 3,
+  "tokens": 9972
+ },
+ "spec": {
+  "slug": "postmarket-2026-12-21-v2",
+  "structure": {
+   "HOOK": 1,
+   "LOCK-IN": 2,
+   "BODY 1": [
+    4
+   ],
+   "REHOOK 1": 3,
+   "BODY 2": [
+    5,
+    6
+   ],
+   "CLOSING": 7,
+   "CTA": 8
+  },
+  "plannedBy": "editorial-coordinator",
+  "caption": "Banks fell hardest from the open, but one company’s shares had their best day since listing.",
+  "picks": [
+   {
+    "key": "F91",
+    "why": "Bank Nifty fell most from the open among the three tracked indices."
+   },
+   {
+    "key": "F02",
+    "why": "Costlier oil could raise the bill for Indian importers."
+   },
+   {
+    "key": "F01",
+    "why": "Inflation above the RBI’s band matters for what savers can buy."
+   },
+   {
+    "key": "F06",
+    "why": "Belrise had its biggest daily gain since listing as investors welcomed its aerospace expansion."
+   },
+   {
+    "key": "F03",
+    "why": "Patanjali shareholders no longer have an active buyback to count on."
+   }
+  ],
+  "acronyms": [
+   "AE"
+  ],
+  "slides": [
+   {
+    "type": "cover",
+    "component": "HOOK",
+    "cite": "F91",
+    "who": "Indian shares",
+    "dek": "The bank index lost more ground from the open than the two broader benchmarks.",
+    "block": "para",
+    "picture": {
+     "subject": "An unlabelled Indian stock market trading screen",
+     "kind": "market",
+     "why": "Shows the market behind the closing moves."
+    },
+    "title": "Indian shares slip as banks lag",
+    "sub": "The bank index lost more ground from the open than the two broader benchmarks.",
+    "fact": "F91 | Nifty 50 closed at 25,562.55, -0.65% vs open of 25,730.15; Sensex closed at 83,277.82, -0.40% vs open of 83,613.89; Bank Nifty closed at 62,906.95, -1.39% vs open of 63,796.15 (on 21 Dec 2026) | Indian retail investors | exchange session data (Yahoo Finance) | — | OK · values -0.40% -0.65% -1.39% 0.40% 0.65% 1.39% 2026 21 25,562.55 25,730.15 50 62,906.95 63,796.15 83,277.82 83,613.89 91 −0.40% −0.65% −1.39%",
+    "layout": "full-bleed-caption",
+    "medium": "chart",
+    "palette": {
+     "ground": "#8EDCE4",
+     "accent": "#E23A7A"
+    },
+    "chromeColors": {
+     "wm": "#1B1430",
+     "brand": "#1B1430",
+     "swipe": "#1B1430",
+     "wmBg": "#8EDCE4",
+     "swipeBg": "#8EDCE4"
+    },
+    "chromeBy": "engine-ground",
+    "poster": "postmarket-2026-12-21-v2-cover",
+    "copy": [
+     "The close tells you where the losses were steepest."
+    ]
+   },
+   {
+    "type": "clip",
+    "component": "LOCK-IN",
+    "cite": "F91",
+    "who": "Indian retail investors",
+    "heading": "Bank Nifty leads losses from the open",
+    "dek": "Indian retail investors saw the banking index finish 1.39% below its opening level.",
+    "block": "rows",
+    "fact": "F91 | Nifty 50 closed at 25,562.55, -0.65% vs open of 25,730.15; Sensex closed at 83,277.82, -0.40% vs open of 83,613.89; Bank Nifty closed at 62,906.95, -1.39% vs open of 63,796.15 (on 21 Dec 2026) · values -0.40% -0.65% -1.39% 0.40% 0.65% 1.39% 2026 21 25,562.55 25,730.15 50 62,906.95 63,796.15 83,277.82 83,613.89 91 −0.40% −0.65% −1.39%",
+    "lockedCopy": {
+     "heading": "Bank Nifty leads losses from the open",
+     "dek": "Indian retail investors saw the banking index finish 1.39% below its opening level."
+    },
+    "blockFixed": true,
+    "slot": "data"
+   },
+   {
+    "type": "clip",
+    "component": "REHOOK 1",
+    "cite": "F02",
+    "who": "Indian importers",
+    "dek": "Brent is the world oil price, and disruptions to shipping matter to Indian importers.",
+    "block": "para",
+    "picture": {
+     "subject": "An unmarked oil barrel on a weighing scale",
+     "kind": "metaphor",
+     "why": "Turns the possible weight of a bigger import bill into something you can see."
+    },
+    "heading": "Brent climbs to $90.54 a barrel",
+    "fact": "F02 | Brent crude climbed 0.6% to $90.54 a barrel on Monday, 21 December 2026 (compare: After rallying more than 6% last week). | Indian importers and bond traders | S03 | — | OK · values +0.6% 0.6% 02 03 2 2026 21 3 6% 90.54",
+    "slot": "signature-follow",
+    "follow": "Follow The Rupee Magazine for how oil prices reach India.",
+    "textOn": "plate",
+    "layout": "split-horizontal",
+    "medium": "photo",
+    "lockedCopy": {
+     "heading": "Brent climbs to $90.54 a barrel",
+     "dek": "Brent is the world oil price, and disruptions to shipping matter to Indian importers."
+    },
+    "blockFixed": true,
+    "kicker": "Crude oil",
+    "art": "large crude oil tanker moving through a narrow shipping lane at dusk, port cranes in soft focus behind, red-orange sky, steel deck catching light, no flags or lettering. No readable text, no numbers, no names, no logos.",
+    "motif": "oil drum",
+    "builtBy": "slide_build",
+    "palette": {
+     "ground": "#DDF3F5",
+     "accent": "#0B5654"
+    },
+    "chromeColors": {
+     "wm": "#1B1430",
+     "brand": "#0B5654",
+     "swipe": "#1B1430",
+     "wmBg": "#DDF3F5",
+     "swipeBg": "#DDF3F5"
+    },
+    "chromeBy": "engine-ground",
+    "copy": [
+     "A pricier barrel could mean a bigger import bill."
+    ],
+    "allocation": {
+     "story": 2,
+     "primary": "F02",
+     "support": [],
+     "purpose": "the most important separate development"
+    },
+    "line": "Follow The Rupee Magazine"
+   },
+   {
+    "type": "clip",
+    "component": "BODY 1",
+    "cite": "F01",
+    "who": "savers",
+    "heading": "November inflation hits 6.17%, above the RBI’s band",
+    "dek": "Faster price rises mean savers can buy less with the same money.",
+    "block": "para",
+    "fact": "F01 | Retail inflation accelerated to 6.17% in November, exceeding the RBI's 2%-6% tolerance band for a second straight month. | Indian bond investors and savers | S04 | — | OK · values -6% 01 04 1 2% 4 6% 6.17% −6%",
+    "lockedCopy": {
+     "heading": "November inflation hits 6.17%, above the RBI’s band",
+     "dek": "Faster price rises mean savers can buy less with the same money."
+    },
+    "blockFixed": true
+   },
+   {
+    "type": "clip",
+    "component": "BODY 2",
+    "cite": "F06",
+    "who": "Belrise Industries investors",
+    "heading": "Belrise Industries shares jump to ₹279 at close",
+    "dek": "Belrise Industries investors welcomed the company’s expansion into aerospace and defence.",
+    "block": "para",
+    "fact": "F06 | Belrise Industries shares ended Monday's session on 21 December 2026 up 15.6% at ₹279, the stock's biggest single-day gain since listing. | Belrise Industries investors | S06 | — | OK · values +15.6% 06 15.6% 2026 21 6 ₹279 · `F07` | Belrise Industries agreed to acquire AE Group (Aercal), a Spanish aerostructures manufacturer, for approximately ₹900 crore in an all-cash deal. · values ₹900",
+    "lockedCopy": {
+     "heading": "Belrise Industries shares jump to ₹279 at close",
+     "dek": "Belrise Industries investors welcomed the company’s expansion into aerospace and defence."
+    },
+    "blockFixed": true
+   },
+   {
+    "type": "clip",
+    "component": "BODY 2",
+    "cite": "F03",
+    "who": "Patanjali Foods shareholders",
+    "heading": "Patanjali Foods pauses its ₹965 crore buyback",
+    "dek": "A sharp share-price fall helped bring the plan to a halt, leaving Patanjali Foods shareholders waiting.",
+    "block": "numbered",
+    "fact": "F03 | Patanjali Foods put its ₹965 crore share buyback on hold on 18 December 2026. | Patanjali Foods shareholders | S01 | — | OK · values 01 03 1 18 2026 3 ₹965 · `F04` | Patanjali Foods' board will meet on 4 January 2027 to consider revised terms for the share buyback. · values 2027 4 · `F05` | Patanjali Foods had proposed to buy back shares worth up to ₹965 crore at a maximum price of ₹400 per share (compare: Up to 2.41 crore shares, or 2.22% of paid-up equity capital as of 15 December 2026). · values 15 2.22% 2.41 2026 ₹400 ₹965",
+    "lockedCopy": {
+     "heading": "Patanjali Foods pauses its ₹965 crore buyback",
+     "dek": "A sharp share-price fall helped bring the plan to a halt, leaving Patanjali Foods shareholders waiting."
+    },
+    "blockFixed": true
+   },
+   {
+    "type": "clip",
+    "component": "CLOSING",
+    "cite": "F10",
+    "who": "Gold investors",
+    "heading": "Spot gold rises to $3,662.08 an ounce",
+    "dek": "Gold investors are watching US inflation data after the dollar’s climb slowed.",
+    "block": "bullets",
+    "fact": "F10 | Spot gold rose 0.1% to $3,662.08 an ounce on 21 December 2026. | Gold investors | S05 | — | OK · values +0.1% 0.1% 05 10 2026 21 3,662.08 5 · `F09` | Gold has lost about 15% this year, heading for its worst annual performance since 2013. · values -15% 15% 2013 −15%",
+    "lockedCopy": {
+     "heading": "Spot gold rises to $3,662.08 an ounce",
+     "dek": "Gold investors are watching US inflation data after the dollar’s climb slowed."
+    },
+    "blockFixed": true
+   },
+   {
+    "type": "end",
+    "line": "Follow The Rupee Magazine for what moves shares next.",
+    "component": "CTA",
+    "cite": "F91",
+    "who": "Indian retail investors",
+    "dek": "The next roundup tracks how bank shares fare for Indian retail investors.",
+    "picture": {
+     "subject": "An unlabelled screen showing Indian shares",
+     "kind": "market",
+     "why": "Connects the follow promise to the shares covered in the post."
+    },
+    "heading": "Follow The Rupee Magazine for what moves shares next.",
+    "fact": "F91 | Nifty 50 closed at 25,562.55, -0.65% vs open of 25,730.15; Sensex closed at 83,277.82, -0.40% vs open of 83,613.89; Bank Nifty closed at 62,906.95, -1.39% vs open of 63,796.15 (on 21 Dec 2026) | Indian retail investors | exchange session data (Yahoo Finance) | — | OK · values -0.40% -0.65% -1.39% 0.40% 0.65% 1.39% 2026 21 25,562.55 25,730.15 50 62,906.95 63,796.15 83,277.82 83,613.89 91 −0.40% −0.65% −1.39%",
+    "follow": true,
+    "cta": "The next roundup tracks how bank shares fare for Indian retail investors.",
+    "layout": "centered-poster",
+    "medium": "collage",
+    "palette": {
+     "ground": "#F8F6FC",
+     "accent": "#9B0F45"
+    },
+    "chromeColors": {
+     "wm": "#1B1430",
+     "brand": "#9B0F45",
+     "swipe": "#1B1430",
+     "wmBg": "#F8F6FC",
+     "swipeBg": "#F8F6FC"
+    },
+    "chromeBy": "engine-ground"
+   }
+  ]
+ },
+ "files": {
+  "notes.md": "# Notes · postmarket-2026-12-21-v2\n\n## Facts (one-call fact pack, engine/fact_pack.py: a figure printed in a fetched article, attributed to that article; only usable rows are listed)\n\n| key | fact (as it goes on screen) | who | source 1 | source 2 | status |\n|---|---|---|---|---|---|\n| F01 | Retail inflation accelerated to 6.17% in November, exceeding the RBI's 2%-6% tolerance band for a second straight month. | Indian bond investors and savers | S04 | — | OK |\n| F02 | Brent crude climbed 0.6% to $90.54 a barrel on Monday, 21 December 2026 (compare: After rallying more than 6% last week). | Indian importers and bond traders | S03 | — | OK |\n| F03 | Patanjali Foods put its ₹965 crore share buyback on hold on 18 December 2026. | Patanjali Foods shareholders | S01 | — | OK |\n| F04 | Patanjali Foods' board will meet on 4 January 2027 to consider revised terms for the share buyback. | Patanjali Foods shareholders | S01 | — | OK |\n| F05 | Patanjali Foods had proposed to buy back shares worth up to ₹965 crore at a maximum price of ₹400 per share (compare: Up to 2.41 crore shares, or 2.22% of paid-up equity capital as of 15 December 2026). | Patanjali Foods shareholders | S01 | — | OK |\n| F06 | Belrise Industries shares ended Monday's session on 21 December 2026 up 15.6% at ₹279, the stock's biggest single-day gain since listing. | Belrise Industries investors | S06 | — | OK |\n| F07 | Belrise Industries agreed to acquire AE Group (Aercal), a Spanish aerostructures manufacturer, for approximately ₹900 crore in an all-cash deal. | Belrise Industries investors | S06 | — | OK |\n| F08 | Pernod Ricard India confidentially filed its draft IPO papers with Sebi and the BSE and NSE on 21 December 2026. | Investors in Indian alcoholic beverages | S07 | — | OK |\n| F09 | Gold has lost about 15% this year, heading for its worst annual performance since 2013. | Gold investors | S05 | — | OK |\n| F10 | Spot gold rose 0.1% to $3,662.08 an ounce on 21 December 2026. | Gold investors | S05 | — | OK |\n| F91 | Nifty 50 closed at 25,562.55, -0.65% vs open of 25,730.15; Sensex closed at 83,277.82, -0.40% vs open of 83,613.89; Bank Nifty closed at 62,906.95, -1.39% vs open of 63,796.15 (on 21 Dec 2026) | Indian retail investors | exchange session data (Yahoo Finance) | — | OK |\n\n- S01 — https://www.livemint.com/market/stock-market-news/patanjali-foods-shares-hit-fresh-52-week-low-as-rs-965-crore-buyback-put-on-hold-check-next-board-meeting-date-11797830091507.html\n- S03 — https://www.livemint.com/market/stocks-gain-in-asia-after-us-rally-oil-advances-markets-wrap-11797836262628.html\n- S04 — https://economictimes.indiatimes.com/markets/bonds/india-bonds-tread-water-oil-rally-keeps-traders-wary/articleshow/136913797.cms\n- S05 — https://www.livemint.com/market/gold-steadies-as-dollar-weakens-ahead-of-us-inflation-data-11797827109137.html\n- S06 — https://www.livemint.com/market/stock-market-news/this-small-cap-auto-stock-surged-210-since-listing-aerospace-acquisition-adds-a-new-growth-engine-good-time-to-buy-11797853180418.html\n- S07 — https://economictimes.indiatimes.com/markets/ipos/fpos/absolut-vodka-maker-pernod-ricard-india-confidentially-files-ipo-papers-with-sebi/articleshow/136914500.cms\n\n## Structure\n\nHOOK: Indian shares slip as banks lag\nLOCK-IN (proof): Indian retail investors saw Bank Nifty close 1.39% below its open.\nBODY 1 — slides 4 — insight: Inflation above the RBI’s band matters for what savings can buy.\nREHOOK 1: A pricier barrel could mean a bigger import bill.\nBODY 2 — slides 5, 6 — insight: Company-specific news mattered too: investors welcomed Belrise’s expansion, while Patanjali paused its buyback.\nCLOSING: Gold investors are watching US inflation data after the dollar’s rally cooled.\nCTA: Follow The Rupee Magazine for what moves shares next.\n4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓\n",
+  "facts.json": "{\n \"slug\": \"postmarket-2026-12-21-v2\",\n \"at\": \"2026-12-24T18:26:56\",\n \"facts\": [\n  {\n   \"id\": \"F01\",\n   \"text\": \"Retail inflation accelerated to 6.17% in November, exceeding the RBI's 2%-6% tolerance band for a second straight month.\",\n   \"who\": \"Indian bond investors and savers\",\n   \"sources\": [\n    \"S04\"\n   ],\n   \"why\": \"Elevated oil prices renewed concerns over India's import bill, rupee and inflation.\",\n   \"figures\": [\n    \"2%\",\n    \"6%\",\n    \"6.17%\"\n   ],\n   \"verified_in\": [\n    \"S04\"\n   ],\n   \"cited\": [\n    \"S04\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F02\",\n   \"text\": \"Brent crude climbed 0.6% to $90.54 a barrel on Monday, 21 December 2026 (compare: After rallying more than 6% last week).\",\n   \"who\": \"Indian importers and bond traders\",\n   \"sources\": [\n    \"S03\"\n   ],\n   \"why\": \"Iran intensified attacks on shipping and Houthi rebels targeted a Saudi Arabian port.\",\n   \"compare\": \"After rallying more than 6% last week.\",\n   \"figures\": [\n    \"0.6%\",\n    \"90.54\"\n   ],\n   \"verified_in\": [\n    \"S03\"\n   ],\n   \"cited\": [\n    \"S03\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F03\",\n   \"text\": \"Patanjali Foods put its ₹965 crore share buyback on hold on 18 December 2026.\",\n   \"who\": \"Patanjali Foods shareholders\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"why\": \"Sudden volatility and decline in the share price and the minimum utilisation requirement under Regulation 15.\",\n   \"background\": \"Patanjali Foods is an FMCG company; the buyback was to run via the open market route.\",\n   \"compare\": \"Approved by the board on 16 December 2026.\",\n   \"figures\": [\n    \"965cr\"\n   ],\n   \"verified_in\": [\n    \"S01\"\n   ],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F04\",\n   \"text\": \"Patanjali Foods' board will meet on 4 January 2027 to consider revised terms for the share buyback.\",\n   \"who\": \"Patanjali Foods shareholders\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"why\": \"The company put the buyback on hold citing a sharp fall in share price.\",\n   \"figures\": [],\n   \"verified_in\": [\n    \"S01\"\n   ],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"dated\"\n  },\n  {\n   \"id\": \"F05\",\n   \"text\": \"Patanjali Foods had proposed to buy back shares worth up to ₹965 crore at a maximum price of ₹400 per share (compare: Up to 2.41 crore shares, or 2.22% of paid-up equity capital as of 15 December 2026).\",\n   \"who\": \"Patanjali Foods shareholders\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"why\": \"The company announced the buyback through the open market route on the BSE and NSE.\",\n   \"background\": \"Patanjali Foods is an FMCG company; the buyback covers fully paid-up equity shares.\",\n   \"compare\": \"Up to 2.41 crore shares, or 2.22% of paid-up equity capital as of 15 December 2026.\",\n   \"figures\": [\n    \"400\",\n    \"965cr\"\n   ],\n   \"verified_in\": [\n    \"S01\"\n   ],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F06\",\n   \"text\": \"Belrise Industries shares ended Monday's session on 21 December 2026 up 15.6% at ₹279, the stock's biggest single-day gain since listing.\",\n   \"who\": \"Belrise Industries investors\",\n   \"sources\": [\n    \"S06\"\n   ],\n   \"why\": \"Investors cheered the company's expansion into the aerospace and defence sectors.\",\n   \"figures\": [\n    \"15.6%\",\n    \"279\"\n   ],\n   \"verified_in\": [\n    \"S06\"\n   ],\n   \"cited\": [\n    \"S06\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F07\",\n   \"text\": \"Belrise Industries agreed to acquire AE Group (Aercal), a Spanish aerostructures manufacturer, for approximately ₹900 crore in an all-cash deal.\",\n   \"who\": \"Belrise Industries investors\",\n   \"sources\": [\n    \"S06\"\n   ],\n   \"why\": \"The deal was announced on Friday after market hours through a share purchase agreement.\",\n   \"background\": \"Aercal was founded in Seville in 1991 and makes complex aerostructures.\",\n   \"figures\": [\n    \"900cr\"\n   ],\n   \"verified_in\": [\n    \"S06\"\n   ],\n   \"cited\": [\n    \"S06\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F08\",\n   \"text\": \"Pernod Ricard India confidentially filed its draft IPO papers with Sebi and the BSE and NSE on 21 December 2026.\",\n   \"who\": \"Investors in Indian alcoholic beverages\",\n   \"sources\": [\n    \"S07\"\n   ],\n   \"why\": \"The French spirits maker is preparing to unlock value from its important India market.\",\n   \"background\": \"Pernod Ricard India is the Indian subsidiary of French spirits major Pernod Ricard.\",\n   \"figures\": [],\n   \"verified_in\": [\n    \"S07\"\n   ],\n   \"cited\": [\n    \"S07\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"stated\"\n  },\n  {\n   \"id\": \"F09\",\n   \"text\": \"Gold has lost about 15% this year, heading for its worst annual performance since 2013.\",\n   \"who\": \"Gold investors\",\n   \"sources\": [\n    \"S05\"\n   ],\n   \"why\": \"Energy-led inflation prompted central banks worldwide to tighten monetary policy.\",\n   \"background\": \"Gold is a precious metal that does not pay interest.\",\n   \"figures\": [\n    \"15%\"\n   ],\n   \"verified_in\": [\n    \"S05\"\n   ],\n   \"cited\": [\n    \"S05\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F10\",\n   \"text\": \"Spot gold rose 0.1% to $3,662.08 an ounce on 21 December 2026.\",\n   \"who\": \"Gold investors\",\n   \"sources\": [\n    \"S05\"\n   ],\n   \"why\": \"A rally in the dollar moderated ahead of US inflation data.\",\n   \"background\": \"Gold is a precious metal that does not pay interest.\",\n   \"compare\": \"After a weekly loss.\",\n   \"figures\": [\n    \"0.1%\",\n    \"3662.08\"\n   ],\n   \"verified_in\": [\n    \"S05\"\n   ],\n   \"cited\": [\n    \"S05\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F91\",\n   \"text\": \"Nifty 50 closed at 25,562.55, -0.65% vs open of 25,730.15; Sensex closed at 83,277.82, -0.40% vs open of 83,613.89; Bank Nifty closed at 62,906.95, -1.39% vs open of 63,796.15 (on 21 Dec 2026)\",\n   \"who\": \"Indian retail investors\",\n   \"status\": \"OK\",\n   \"reason\": \"market_data\",\n   \"verified_in\": [\n    \"session.json\"\n   ]\n  }\n ],\n \"usage\": {\n  \"input_tokens\": 225,\n  \"cache_creation_input_tokens\": 0,\n  \"cache_read_input_tokens\": 3328,\n  \"output_tokens\": 1133,\n  \"service_tier\": \"standard\",\n  \"output_tokens_details\": {\n   \"thinking_tokens\": 0,\n   \"safety_tokens\": 0\n  }\n }\n}\n",
+  "market-context.json": "{\n \"edition\": \"postmarket\",\n \"publication_date\": \"2026-12-21\",\n \"market_state\": \"closed\",\n \"previous_trading_day\": \"2026-12-18\",\n \"last_session\": \"2026-12-21\",\n \"data_cutoff\": \"2026-12-21T19:30:00+05:30\",\n \"historical_replay\": true\n}\n",
+  "market-gate.json": "{\n \"kind\": \"postmarket\",\n \"session\": \"2026-12-21\",\n \"checked\": \"2026-12-21T19:30+05:30\",\n \"mode\": \"enforce\",\n \"model_calls\": 0,\n \"closes\": {\n  \"Nifty 50\": {\n   \"close\": \"25562.55\",\n   \"change\": \"-0.65%\",\n   \"date\": \"2026-12-21\"\n  },\n  \"Sensex\": {\n   \"close\": \"83277.82\",\n   \"change\": \"-0.45%\",\n   \"date\": \"2026-12-21\"\n  }\n },\n \"ok\": true\n}\n",
+  "cover-strategy.md": "## Idea\nA market that sagged and one share that leapt. The ribbon is the Nifty, the dancer is Belrise.\n\n## Why this picture tells the news\n- Nifty closed 0.65% below its open, so the ribbon sags to the floor. It does not snap or crash.\n- Belrise closed up 15.6% at ₹279, its biggest single-day gain since listing, so the dancer is at the top of her leap.\n- The index figures are measured against the open, not the previous close. Every slide that uses them must say so.\n\n## Leader faces\n- Baba Ramdev and Acharya Balkrishna, for Patanjali Foods. Use a real, credited photo of the two together on slide 6, the buyback slide.\n- They stay off the cover because its claim is about Nifty and Belrise. Their faces there would suggest the jump was Patanjali's.\n- No photo file came with this brief, so the engine needs to source one. Never render either man with AI.\n\n## Palette story\n- Turquoise stage, violet ink, lilac and aqua papers. The recent creams, greens, navy and peach rest.\n- Teal always means up. Raspberry always means down. Neither is used as decoration in text.\n\n## What each slide carries\n- **2:** The ribbon alone, lying low. Three closes with their falls vs open, in raspberry text.\n- **3:** The dancer returns, feet planted, hauling the ribbon up. Brent up 0.6% to $90.54, in teal.\n- **4:** ₹279 as the hero number on lilac, +15.6% in teal, with a short curl of ribbon rising beside it.\n- **5:** ₹294.60 in raspberry, labelled as the day's low on the BSE and not the close.\n- **6:** The real leader photo. Up to ₹965 crore, at a maximum of ₹400 per share, described as a proposal.\n- **7:** The ribbon stretched taut across the slide: will oil stay high?\n- **8:** The ribbon at rest, quiet paper ground, the follow line.\n\n## Check before publishing\n- The Iran shipping attacks (slides 3 and 7) and Belrise's aerospace and defence expansion (slide 4) are in the planner's lines but not in the verified facts. Source them or soften them.\n"
+ },
+ "replies": [
+  {
+   "2": {
+    "layout": "split-horizontal",
+    "kicker": "Opening bell losses",
+    "heading": "Bank Nifty leads losses from the open",
+    "dek": "Indian retail investors saw the banking index finish 1.39% below its opening level.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Nifty 50",
+      "value": "25,562.55",
+      "change": "-0.65% vs open"
+     },
+     {
+      "name": "Sensex",
+      "value": "83,277.82",
+      "change": "-0.40% vs open"
+     },
+     {
+      "name": "Bank Nifty",
+      "value": "62,906.95",
+      "change": "-1.39% vs open"
+     }
+    ],
+    "picture": {
+     "subject": "the Bank Nifty trading screen at close on the NSE exchange floor",
+     "kind": "market",
+     "why": "shows the banking index that led Monday's fall",
+     "medium": "photographic"
+    },
+    "art": "Photograph of a trading floor screen glowing red with falling index lines at an exchange in Mumbai, traders blurred in the background, cool overhead office lighting, sharp focus on the screen, no readable text or logos",
+    "motif": "red closing bells",
+    "answers": {
+     "what": "The banking index, Bank Nifty, closed 1.39% below its opening level on Monday.",
+     "why": null,
+     "care": "Indian retail investors' banking holdings lost more than the broad market from the open.",
+     "compared_with": "the opening level of 63,796.15 vs the close of 62,906.95",
+     "fact": "F91"
+    }
+   },
+   "4": {
+    "layout": "inset-zoom",
+    "kicker": "November inflation",
+    "heading": "November inflation hits 6.17%, above the RBI’s band",
+    "dek": "Faster price rises mean savers can buy less with the same money.",
+    "block": "para",
+    "copy": [
+     "November inflation reached 6.17% of prices measured a year earlier, above the RBI’s 2%-6% band for a second straight month, as costly oil strained India’s import bill, the rupee and prices. Savers keep the same rupees, which now buy fewer goods."
+    ],
+    "picture": {
+     "subject": "a grocery shop counter in an Indian market with a full bag of daily provisions",
+     "kind": "literal",
+     "why": "shows the everyday prices the inflation figure measures",
+     "medium": "photographic"
+    },
+    "art": "Photograph of a small Indian neighbourhood grocery counter stacked with rice, pulses and cooking oil bottles, warm shop light, a customer's hand lifting a bag, shallow depth of field, no readable labels or logos",
+    "motif": "rising price tags",
+    "answers": {
+     "what": "Retail inflation accelerated to 6.17% in November, above the RBI's 2%-6% band for a second straight month.",
+     "why": "Elevated oil prices renewed concerns over India's import bill, rupee and inflation.",
+     "care": "Savers can buy less with the same money, and the cost of their monthly shopping rises.",
+     "compared_with": "the RBI's 2%-6% tolerance band and a year earlier",
+     "fact": "F01"
+    }
+   },
+   "5": {
+    "layout": "centered-poster",
+    "kicker": "Belrise listing-day gain",
+    "heading": "Belrise Industries shares jump to ₹279 at close",
+    "dek": "Belrise Industries investors welcomed the company’s expansion into aerospace and defence.",
+    "block": "para",
+    "copy": [
+     "Belrise Industries closed up 15.6% at ₹279, its biggest single-day gain since listing, after agreeing a ₹900 crore all-cash deal for Spanish aerostructures maker AE Group (Aercal). Investors cheered the move into aerospace and defence."
+    ],
+    "picture": {
+     "subject": "aerospace parts being assembled on a factory floor, including machined metal structures",
+     "kind": "product",
+     "why": "shows the aerostructures business the company bought into",
+     "medium": "photographic"
+    },
+    "art": "Photograph of machined metal aircraft frame parts on a clean aerospace assembly floor, robotic precision tools, bright industrial lighting, cool blue-grey tones, sharp close-up, no readable text or logos",
+    "motif": "take-off lines",
+    "answers": {
+     "what": "Belrise Industries shares ended Monday up 15.6% at ₹279, the biggest single-day gain since listing.",
+     "why": "Investors cheered the company's expansion into the aerospace and defence sectors.",
+     "care": "Belrise Industries shareholders saw their stock's biggest one-day rise since listing.",
+     "compared_with": "the previous close and the share listing",
+     "fact": "F06"
+    }
+   },
+   "6": {
+    "layout": "diagonal",
+    "kicker": "Patanjali buyback pause",
+    "heading": "Patanjali Foods pauses its ₹965 crore buyback",
+    "dek": "A sharp share-price fall helped bring the plan to a halt, leaving Patanjali Foods shareholders waiting.",
+    "block": "numbered",
+    "items": [
+     "Patanjali Foods put its ₹965 crore buyback (a company buying back its own shares) on hold on 18 December.",
+     "A sudden share-price fall breached the minimum use rule under Regulation 15.",
+     "The board meets on 4 January 2027 to weigh revised terms."
+    ],
+    "picture": {
+     "subject": "a packaged cooking oil bottling line at a Patanjali Foods plant",
+     "kind": "product",
+     "why": "shows the company's real product, packaged edibles, behind the paused buyback",
+     "medium": "photographic"
+    },
+    "art": "Photograph of a packaged食用油 bottling conveyor in a food factory, rows of clear bottles filled with golden cooking oil, workers in hairnets blurred at the side, clean bright industrial light, no readable labels or logos",
+    "motif": "paused clock",
+    "answers": {
+     "what": "Patanjali Foods put its ₹965 crore share buyback on hold on 18 December 2026.",
+     "why": "Sudden volatility and decline in the share price and the minimum utilisation requirement under Regulation 15.",
+     "care": "Patanjali Foods shareholders who counted on the buyback must wait for revised terms.",
+     "compared_with": "the board's approval on 16 December 2026",
+     "fact": "F03"
+    }
+   },
+   "7": {
+    "layout": "ext",
+    "kicker": "Gold edges higher",
+    "heading": "Spot gold rises to $3,662.08 an ounce",
+    "dek": "Gold investors are watching US inflation data after the dollar’s climb slowed.",
+    "block": "bullets",
+    "bullets": [
+     "Gold gained 0.1% to $3,662.08 an ounce after a weekly loss.",
+     "Gold prices fell this year, heading for the worst year since 2013."
+    ],
+    "picture": {
+     "subject": "a gold bar and gold coins on a dark counter in a bullion dealer's shop",
+     "kind": "product",
+     "why": "shows the yellow metal whose price this slide reports",
+     "medium": "photographic"
+    },
+    "art": "Close-up photograph of a gleaming gold bullion bar and loose gold coins on a dark velvet counter, warm reflection on the metal, soft spot lighting, shallow depth of field, no letters, numbers or logos",
+    "motif": "gold shimmer",
+    "answers": {
+     "what": "Spot gold rose 0.1% to $3,662.08 an ounce on 21 December 2026, after a weekly loss.",
+     "why": "A rally in the dollar moderated ahead of US inflation data.",
+     "care": "Gold investors hold a metal that pays no interest and now trades higher than a week ago's close.",
+     "compared_with": "the previous week's close",
+     "fact": "F10"
+    }
+   }
+  },
+  {
+   "6": {
+    "layout": "stack-bottom",
+    "kicker": "Patanjali buyback pause",
+    "block": "numbered",
+    "items": [
+     "Sudden volatility and a share-price decline triggered the pause. (F03)",
+     "Regulation 15 forced the halt after the price drop. (F03)",
+     "The board reviews revised terms on 4 January 2027. (F03)"
+    ],
+    "picture": {
+     "subject": "an empty share-trading terminal screen on a dealer's desk in the Patanjali Foods office",
+     "kind": "place",
+     "why": "Shows the trading floor where the share price fell and the buyback was held.",
+     "medium": "photographic"
+    },
+    "art": "Photograph of a deserted Indian share-trading floor at Patanjali Foods, glowing monitors showing red price charts, dusty daylight through blinds, shallow depth of field, no readable text, no numbers, no logos.",
+    "motif": "red ticker tape",
+    "answers": {
+     "what": "Patanjali Foods put its ₹965 crore share buyback on hold on 18 December 2026.",
+     "why": "Sudden volatility and decline in the share price and the minimum utilisation requirement under Regulation 15.",
+     "care": "Shareholders waiting for the buyback must wait for the board's revised terms on 4 January 2027.",
+     "compared_with": "Board approval on 16 December 2026.",
+     "fact": "F03"
+    }
+   },
+   "7": {
+    "layout": "split-horizontal",
+    "kicker": "Gold edges higher",
+    "block": "bullets",
+    "bullets": [
+     "Dollar rally slowed ahead of US inflation data.",
+     "Gold rose after a weekly loss.",
+     "Gold has lost about 15% this year."
+    ],
+    "picture": {
+     "subject": "a gold bar and gold coins on a dark counter in a bullion dealer's shop",
+     "kind": "product",
+     "why": "shows the yellow metal whose price this slide reports",
+     "medium": "photographic"
+    },
+    "art": "Close-up photograph of a gleaming gold bullion bar and loose gold coins on a dark velvet counter, warm reflection on the metal, soft spot lighting, shallow depth of field. No readable text, no numbers, no names, no logos.",
+    "motif": "gold shimmer",
+    "answers": {
+     "what": "Spot gold rose 0.1% to $3,662.08 an ounce on 21 December 2026.",
+     "why": "A rally in the dollar moderated ahead of US inflation data.",
+     "care": "Gold investors watch US inflation data after the dollar's climb slowed.",
+     "compared_with": "After a weekly loss.",
+     "fact": "F10"
+    }
+   }
+  },
+  {
+   "7": {
+    "bullets": [
+     "Dollar rally slowed ahead of inflation data.",
+     "Gold rose after a weekly loss.",
+     "Gold is down 15% since the year began."
+    ]
+   }
+  }
+ ]
+}

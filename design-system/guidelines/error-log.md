@@ -2326,3 +2326,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: "paid-up equity capital" was read as a move up and "dropped as much as 5.34%" as a share of nothing; a list line told the heading's ₹965 crore again, twice.
 - Rule: a word after a hyphen is no move; "as much as", "up to" and "X% lower" say what moved; code leaves out a list line whose only figures stand in the heading, when two lines remain.
 - Check: audit case R40; the saved session of that post.
+
+## E-254 · 2026-12-24 · Code cut a figure and left "November inflation reached of prices measured a year earlier"
+- Symptom: test 43's slide 4 went on with a broken sentence no check caught; its slide 7 lost all three bullets for being one word over.
+- Cause: `heading_echo` takes a figure told twice out of the body, and its list of broken endings had no verb such as "reached" or "hit". The writer's odd "6.17% of prices" came from our own instruction to name every % with "of". A list was never said tighter.
+- Rule: a verb never loses its figure: "reached X%, above" becomes "was above", anything else stays for the writer. A move or a rate is written with its period, a share with "of". A list a word or two over is said in fewer words by code.
+- Check: audit case R41; the saved answers of that run (replay session postmarket-2026-12-21-v2-b).

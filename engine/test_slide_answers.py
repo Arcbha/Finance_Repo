@@ -44,3 +44,30 @@ def test_paid_up_capital_is_no_move():
     import clear_copy
     assert not clear_copy.MOVE.search("The size equals 9.98% of paid-up equity capital and free reserves.")
     assert clear_copy.MOVE.search("The stock is up 3%.")
+
+
+def test_a_verb_never_loses_its_figure():
+    """test 43, slide 4: "November inflation reached of prices measured a year earlier" (E-254)"""
+    s = lambda t: {"heading": "November inflation hits 6.17%", "dek": "", "block": "para", "copy": [t]}
+    a = s("November inflation reached 6.17% of prices measured a year earlier, above the band for a second month.")
+    slide_build.heading_echo(a)
+    assert a["copy"] == ["November inflation was above the band for a second month."]
+    for t in ("November inflation reached 6.17%, the RBI said on Friday.", "Prices hit 6.17% for a second month in a row."):
+        b = s(t)
+        slide_build.heading_echo(b)
+        assert b["copy"] == [t]
+
+
+def test_a_list_one_word_over_is_said_tighter(monkeypatch):
+    monkeypatch.setattr(slide_build, "copy_limit", lambda s: 18)
+    s = {"block": "bullets", "bullets": ["Dollar rally slowed ahead of inflation data.", "Gold rose after a weekly loss.", "Gold is down 15% since the year began."]}
+    assert slide_build.shorten({"slides": [s]}, 1, lambda: [])
+    assert s["bullets"] == ["Dollar rally slowed before inflation data.", "Gold rose after a weekly loss.", "Gold is down 15% this year."]
+    assert slide_build.tight("Reliance is ahead of its rivals.") == "Reliance is ahead of its rivals."
+
+
+def test_inflation_is_a_rate_and_needs_no_of():
+    import carousel
+    import clear_copy
+    assert not carousel.english_problems({"type": "slide", "slot": "explainer"}, ["Retail inflation accelerated to 6.17% in November."])
+    assert clear_copy.PERIOD.search("Gold has lost about 15% this year.")

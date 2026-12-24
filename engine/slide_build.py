@@ -56,7 +56,7 @@ Rules: each slide keeps its ROLE (e.g. "five moves" = a numbered list of five mo
 never one fact in its place; a heading says what happened and why it matters in plain words, the figure where it helps — not a
 data label; explain any term a 14-year-old would not know (ISDS, GIFT Nifty, buyback) or leave it out; count words over heading, dek and every row cell, item and bullet (respect each word_limit); every figure copied exactly from the slide's own fact rows (no rounding, no arithmetic, no figure from another row);
 keep a figure's sign and direction; one body block a slide (≤ 5 rows, 3–5 items or bullets, para ≤ 3 sentences); headings and body sentences say what happened, never what did not (no "not", "no one", "nothing");
-every % in the body says what it is a % of, with the word of ("lost 8% of its value on Tuesday"); the picture shows the real thing (the market, the company, the place, the product), never a metaphor, and never a page or sheet as its main subject (no picture may carry readable words, so it would be blank): for a filing, a deal or a target show the plant, machine or product it is about; neighbouring slides never share a layout; follow the brief's picture idea when it gives one."""
+a share in the body says what it is a share of ("17% of exports"); a move or a rate is written plainly with its period ("Gold rose 1.3% from its previous close", "Inflation was 6.17% in November"), never "6.17% of prices"; the picture shows the real thing (the market, the company, the place, the product), never a metaphor, and never a page or sheet as its main subject (no picture may carry readable words, so it would be blank): for a filing, a deal or a target show the plant, machine or product it is about; neighbouring slides never share a layout; follow the brief's picture idea when it gives one."""
 
 
 def folder(slug):
@@ -683,6 +683,19 @@ def without_tail(x):
     return x[:m.start()] + x[m.end():] if m and not LIMITS.search(m[0]) and len(x[:m.start()].split()) >= 5 else x
 
 
+TIGHT = [(re.compile(a, re.I), b) for a, b in (
+    (r"\bsince the (?:year began|(?:start|beginning) of (?:the|this) year)\b", "this year"), (r"\bin order to\b", "to"), (r"\ba total of (?=[₹$€£\d])", ""),
+    (r"\bdue to the fact that\b", "because"), (r"\bas well as\b", "and"),
+    (r"\bahead of (?=(?:[\w'’-]+ ){0,3}(?:data|figures|results|earnings|meeting|decision|budget|vote|holidays?|report)\b)", "before "))]
+
+
+def tight(x):
+    """the same sentence in fewer words. The last correction of test 43 came back one word over and the slide lost all three bullets (E-254)"""
+    for pat, new in TIGHT:
+        x = pat.sub(new, x)
+    return x[:1].upper() + x[1:]
+
+
 def shorter_rows(n, s, check):
     """a table over its room: brackets and side clauses go, then the last row that holds no figure and no limit, two rows at least stay"""
     had = s["rows"]
@@ -724,7 +737,8 @@ def shorten(spec, n, check):
     if key and isinstance(s.get(key), list) and all(isinstance(x, str) for x in s[key]):       # a list loses brackets, never an entry
         had = s[key]
         asides = sorted({m for x in had for m in re.findall(r"\s*\([^()]*\)", x)}, key=len)
-        tries = [[functools.reduce(lambda x, a: x.replace(a, ""), drop, x) for x in had]
+        tries = [t for t in [[tight(x) for x in had]] if t != had]
+        tries += [[functools.reduce(lambda x, a: x.replace(a, ""), drop, x) for x in had]
                  for drop in [[a] for a in asides] + ([asides] if len(asides) > 1 else [])]
         tries += [t for t in [[without_tail(x) for x in body] for body in [had, *tries[-1:]]] if t not in (had, *tries)]
         for body in tries:
@@ -743,7 +757,8 @@ def shorten(spec, n, check):
     whole = [x for line in s["copy"] for x in re.split(r"(?<=[.!?])\s+", line.strip()) if x]
     bare = [re.sub(r"\s*\([^()]*\)", "", x) for x in whole]
     asides = sorted({m for x in whole for m in re.findall(r"\s*\([^()]*\)", x)}, key=len)
-    tries = [[x.replace(a, "") for x in whole] for a in asides] if len(asides) > 1 else []        # one aside may be enough
+    tries = [t for t in [[tight(x) for x in whole]] if t != whole]
+    tries += [[x.replace(a, "") for x in whole] for a in asides] if len(asides) > 1 else []        # one aside may be enough
     tries += [bare] if bare != whole else []
     for keep in ([whole, bare] if asides else [whole]):
         for i in range(len(keep) - 1, -1, -1):
@@ -792,7 +807,9 @@ UNIT_AFTER = r"(?:\s*(?:%|per cent|points?|crore|lakh|bps|billion|million|trilli
 
 OF_VALUE = re.compile(r"\s+of (?:its|their|the)(?: \w+){0,2} (?:value|price)\b", re.I)          # what of_what() adds behind the %
 BROKEN = re.compile(r"(?i)\b(?:fell|rose|lost|gained|dropped|climbed|slid|shed|jumped|is|was|were|at|to|by|near|around|about|up|down|and|or|than|from|"
-                    r"below|above|with|the|an?)(?:\s+(?:of|or|and|to(?=[,.;])|per)\b|\s*[,.;]|\s*$)|,\s+(?:of|or|and to|per)\b|\bof\s*[,.;]|\bof (?:of|on|in|at|to)\b|\bfrom to\b")
+                    r"below|above|with|the|an?)(?:\s+(?:of|or|and|to(?=[,.;])|per)\b|\s*[,.;]|\s*$)|,\s+(?:of|or|and to|per)\b|\bof\s*[,.;]|\bof (?:of|on|in|at|to)\b|\bfrom to\b"
+                    # "November inflation reached of prices measured a year earlier": a verb left without its figure (test 43, E-254)
+                    r"|\b(?:reached|hit|hits|touched|topped|crossed|totalled|totaled|equals|equalled|cost|costs|paid|pays|raised|worth)(?:\s+(?:of|above|below|for|or|per|from)\b|\s*[,.;]|\s*$)|\b(?:accelerated|eased|cooled|slowed|closed|ended)\s+of\b")
 
 
 def heading_echo(s):
@@ -831,6 +848,8 @@ def heading_echo(s):
                 start, end = aside.start(), end + clause.end()                    # ", 20% of equity," → ","
             new = new[:start] + (" " if new[end:end + 1].isalnum() or new[end:end + 1] in "₹$" else "") + new[end:]
         new = re.sub(r"\s+([,.;:])", r"\1", re.sub(r"\s{2,}", " ", new)).strip()
+        if new != text:                                        # "reached 6.17% of …, above the band" → "was above the band" (E-254)
+            new = re.sub(r"\b(?:reached|hit|touched)(?: of [^,.;\d]*)?,? (?=(?:above|below)\b)", "was ", new)
         if new != text and BROKEN.search(new) and not BROKEN.search(text):      # "AMD fell of its value": the writer rewords it instead (E-214)
             new = text
         if new != text:
@@ -876,7 +895,7 @@ def merge(spec, nums, answer):
         s = sl[n - 1]
         a, had = dict(a), {k: s.get(k) for k in ("picture", "art")}
         neighbours = [x.get("layout") for x in (sl[n - 2] if n > 1 else {}, sl[n] if n < len(sl) else {})]
-        if a.get("layout") in neighbours:
+        if a.get("layout") and (a["layout"] in neighbours or a["layout"] not in layouts()):
             a["layout"] = free_layout(s, sl)
         fixed = s.get("block") if s.get("blockFixed") else None
         for k in FIELDS:
