@@ -1,8 +1,8 @@
 {
  "slug": "premarket-2026-12-24-v2",
  "live": {
-  "requests": 1,
-  "tokens": 5768
+  "requests": 2,
+  "tokens": 9188
  },
  "spec": {
   "slug": "premarket-2026-12-24-v2",
@@ -310,181 +310,185 @@
  "replies": [
   {
    "2": {
-    "layout": "diagonal",
-    "kicker": "US Inflation",
+    "layout": "split-horizontal",
+    "kicker": "US inflation",
     "heading": "US price growth slows in November",
     "dek": "Lower energy costs helped cool monthly inflation, but Indian investors still have US rates to track.",
     "block": "rows",
     "rows": [
      {
-      "name": "PCE inflation (12 months through November 2026)",
+      "name": "US PCE inflation, 12 months to November",
       "value": "3.8%",
-      "change": "up from 3.9% in October 2026"
+      "change": "rose"
      },
      {
-      "name": "Fed target",
-      "value": "2%"
+      "name": "US PCE inflation, October",
+      "value": "3.9%",
+      "change": "rose"
      },
      {
-      "name": "US rate hike chance, January 2027",
-      "value": "86%",
-      "change": "up from 83% before the inflation data"
+      "name": "Fed's target",
+      "value": "2%",
+      "change": ""
      }
     ],
-    "answers": {
-     "what": "US PCE inflation was 3.8% in the 12 months through November 2026, after 3.9% in October 2026.",
-     "why": "Monthly US inflation slowed against the backdrop of lower energy costs.",
-     "care": "Indian investors still face an 86% priced chance of a US rate hike in January, up from 83% before the data.",
-     "compared_with": "3.9% in October 2026 and the Fed's 2% target.",
-     "fact": "F11"
-    },
     "picture": {
-     "subject": "US central bank headquarters in Washington, seen from outside",
+     "subject": "A US petrol station forecourt in the morning, pumps and price sign",
      "kind": "place",
-     "why": "The Fed is the institution whose target and rate bets the slide explains.",
-     "medium": "photo"
+     "why": "The story says lower energy costs slowed monthly US inflation; the fuel pump is the visible source of that fall.",
+     "medium": "Editorial photograph, muted natural tones with a clean Instagram crop."
     },
-    "art": "Stone neoclassical headquarters of a central bank in Washington, low winter morning light, wide diagonal composition, street in front, clear sky, no signs, no letters.",
-    "motif": "diagonal light band"
+    "art": "Wide shot of a petrol station forecourt at dawn, two fuel pumps in the foreground, low warm light, wet concrete ground reflecting the sun, quiet street behind, no signs or lettering visible, natural colours",
+    "motif": "fuel pump",
+    "answers": {
+     "what": "US PCE inflation rose 3.8% in the 12 months through November, after 3.9% in October.",
+     "why": "Monthly US inflation slowed against the backdrop of lower energy costs.",
+     "care": "It stays well above the Fed's 2% target, so Indian investors still need to watch the US central bank's next rate decisions.",
+     "compared_with": "3.9% in October and the Fed's target of 2%.",
+     "fact": "F11"
+    }
    },
    "3": {
-    "layout": "stack-top-left",
-    "kicker": "PhonePe IPO",
+    "layout": "centered-poster",
+    "kicker": "PhonePe profit",
     "heading": "PhonePe turns a profit before its IPO",
     "dek": "IPO investors now have a first-half turnaround to weigh.",
     "block": "rows",
     "rows": [
      {
       "name": "PhonePe net profit, H1FY27",
-      "value": "₹201 crore"
+      "value": "₹201 crore",
+      "change": ""
      },
      {
-      "name": "PhonePe net loss, H1FY26",
-      "value": "₹1,684 crore"
+      "name": "PhonePe, same period a year ago",
+      "value": "₹1,684 crore loss",
+      "change": ""
      },
      {
-      "name": "PhonePe IPO shares",
-      "value": "5,06,60,446",
-      "change": "offer for sale, no fresh issue"
+      "name": "PhonePe IPO",
+      "value": "50,660,446 shares",
+      "change": "offer for sale"
      }
     ],
-    "answers": {
-     "what": "PhonePe earned a net profit of ₹201 crore in H1FY27 after a ₹1,684 crore loss a year earlier.",
-     "why": null,
-     "care": "IPO investors can weigh a first-half profit, earned before the offer.",
-     "compared_with": "The ₹1,684 crore loss in H1FY26.",
-     "fact": "F01"
-    },
     "picture": {
-     "subject": "a person holding a phone and looking at a payment app screen",
+     "subject": "A smartphone showing a payments app on a shop counter",
      "kind": "product",
-     "why": "PhonePe is a payments app, and the reader's money moves through that phone.",
-     "medium": "photo"
+     "why": "PhonePe is a payments company, and the phone on the counter is the product its profit came from.",
+     "medium": "Close-up product photograph, shallow depth of field."
     },
-    "art": "Close-up of hands holding a smartphone at a small Indian street shop counter, warm afternoon light, shallow depth of field, stack composed to the top left, no readable text on screen.",
-    "motif": "diagonal light band"
+    "art": "Close-up of a hand holding a smartphone above a small shop counter with a card reader, warm indoor light, soft focus background, screen glows but shows no readable text, clean modern look",
+    "motif": "smartphone",
+    "answers": {
+     "what": "PhonePe reported a net profit of ₹201 crore in H1FY27.",
+     "why": null,
+     "care": "IPO investors weigh that profit against the ₹1,684 crore loss in the same period a year ago; the IPO will be a complete offer for sale of 50,660,446 shares, with no fresh issue.",
+     "compared_with": "The same period of the previous financial year, when PhonePe lost ₹1,684 crore.",
+     "fact": "F01"
+    }
    },
    "4": {
-    "layout": "inset-zoom",
-    "kicker": "Gold Split",
+    "layout": "full-bleed-caption",
+    "kicker": "Gold prices",
     "heading": "Spot gold slips as US futures rise",
     "dek": "Gold investors saw different moves for immediate purchase and for delivery in February.",
     "block": "para",
     "copy": [
-     "Spot gold fell 0.2% to $3,615.88 per ounce by 0030 GMT on Thursday. February futures gained 0.4% to $3,630.90.",
-     "Betting on more Federal Reserve (US central bank) rate hikes, gold investors sold immediate gold and bought February futures."
+     "Spot gold fell 0.2% to $3,615.88 an ounce by 0030 GMT, while US February futures rose 0.4% to $3,630.90.",
+     "Bets on further Federal Reserve (the US central bank) rate hikes next year, on persistent US inflation, kept gold supported."
     ],
-    "answers": {
-     "what": "Spot gold fell 0.2% to $3,615.88 per ounce, while US February futures rose 0.4% to $3,630.90.",
-     "why": "Persistent US inflation fuelled bets on further Fed interest rate hikes next year.",
-     "care": "Indian gold investors should compare the same kind of gold: spot for today, futures for February 2027.",
-     "compared_with": "The morning's move in spot against futures for February delivery.",
-     "fact": "F10"
-    },
     "picture": {
-     "subject": "small gold bars stacked on a jeweller's counter",
+     "subject": "Stacked gold bars in a vault",
      "kind": "product",
-     "why": "Gold is the asset two prices moved in opposite directions.",
-     "medium": "photo"
+     "why": "Gold itself is the product, and bars show what the price of an ounce refers to.",
+     "medium": "Studio-lit product photograph, dark background."
     },
-    "art": "Rows of small yellow gold bars on a dark jeweller's tray, inset close-up inside a wider counter view, warm tungsten light, no stamps, no letters.",
-    "motif": "diagonal light band"
+    "art": "Stack of gold bars on a dark velvet surface, one bar angled in the foreground, warm reflective light, deep shadows, shallow depth of field, no stamps or lettering visible",
+    "motif": "gold bar",
+    "answers": {
+     "what": "Spot gold fell 0.2% to $3,615.88 an ounce by 0030 GMT on Thursday, while US February gold futures rose 0.4% to $3,630.90.",
+     "why": "Persistent US inflation fuelled bets on further Federal Reserve interest rate hikes next year.",
+     "care": "Gold investors should read the two moves separately: immediate gold and February delivery moved in opposite directions early on Thursday.",
+     "compared_with": null,
+     "fact": "F10"
+    }
    },
    "5": {
-    "layout": "centered-poster",
-    "kicker": "Nasdaq Close",
+    "layout": "stack-bottom",
+    "kicker": "Nasdaq close",
     "heading": "Nasdaq rises at Wednesday's close",
     "dek": "Indian tech investors have a US market move to compare with local tech shares.",
     "block": "para",
     "copy": [
-     "The Nasdaq Composite, a US list of mainly technology stocks, gained 58.08 points, or 0.24%, to 24,804.06 on Wednesday. The Dow Jones Industrial Average rose 89.42 points, or 0.18%, to 49,870.65.",
-     "Indian tech investors can set that 0.24% rise against their own technology shares."
+     "The tech-heavy Nasdaq Composite gained 58.08 points, or 0.24% from its previous close, to 24,804.06 on Wednesday, 23 December 2026.",
+     "Indian tech investors can weigh this US tech session against local tech shares."
     ],
+    "picture": {
+     "subject": "A stock exchange trading floor screen wall",
+     "kind": "market",
+     "why": "The Nasdaq is a market index, and a trading floor shows the session that produced the close.",
+     "medium": "Wide architectural photograph, cool light."
+    },
+    "art": "Wide shot of a stock exchange trading floor with blurred illuminated screens on a curved wall, people in silhouette, cool blue-grey light, no readable numbers or logos, atmospheric and faintly reflective floor",
+    "motif": "trading screen",
     "answers": {
      "what": "The Nasdaq Composite gained 58.08 points, or 0.24%, to 24,804.06 on Wednesday, 23 December 2026.",
      "why": null,
-     "care": "Indian tech investors get a US technology benchmark at Wednesday's close to compare with local tech shares.",
-     "compared_with": "The previous session's close of the index.",
+     "care": "It gives Indian tech investors one US tech reference point to compare with local tech shares.",
+     "compared_with": "The previous close, which the 0.24% gain is measured from.",
      "fact": "F17"
-    },
-    "picture": {
-     "subject": "the Nasdaq MarketSite building in Times Square, New York",
-     "kind": "place",
-     "why": "It is the exchange floor where the listed technology stocks trade.",
-     "medium": "photo"
-    },
-    "art": "Curved glass corner tower of a stock exchange building in New York at dusk, wet street reflections, centred poster composition, blank screen, no letters or logos.",
-    "motif": "diagonal light band"
+    }
    },
    "6": {
-    "layout": "full-bleed-caption",
-    "kicker": "Indian Oil Dividend",
+    "layout": "magazine-columns",
+    "kicker": "Indian Oil dividend",
     "heading": "Indian Oil declares ₹3 dividend per share",
-    "dek": "Indian Oil shareholders must already have shares in their accounts on the record date.",
+    "dek": "Indian Oil shareholders must already have shares in the accounts on the record date.",
     "block": "para",
     "copy": [
-     "The board declared an interim dividend of ₹3 per equity share, 30% of the ₹10 face value (the price printed on the share), for FY27 on Wednesday, 23 December. The record date is Wednesday, 30 December 2026."
+     "Indian Oil's board approved the interim dividend on Wednesday, 23 December, for FY27: ₹3 per share, 30% of the ₹10 face value (the price printed on the share).",
+     "The record date (the day you must hold the shares by) is Wednesday, 30 December 2026; shares bought that day arrive a day late."
     ],
-    "answers": {
-     "what": "Indian Oil Corporation declared an interim dividend of ₹3 per equity share, 30% of ₹10 face value.",
-     "why": "The board of directors took the decision at a meeting on Wednesday, 23 December.",
-     "care": "Indian Oil shareholders must already hold the shares on the record date of Wednesday, 30 December 2026 to receive the dividend.",
-     "compared_with": "The ₹10 face value printed on the share.",
-     "fact": "F07"
-    },
     "picture": {
-     "subject": "an Indian Oil petrol filling station with its fuel pumps",
+     "subject": "An oil refinery with storage tanks and pipelines",
      "kind": "place",
-     "why": "The fuel pump is the company's own business, and the dividend comes from that business.",
-     "medium": "photo"
+     "why": "Indian Oil is an oil marketing company, and the refinery is the asset behind the dividend.",
+     "medium": "Landscape photograph, golden light."
     },
-    "art": "A fuel station forecourt with pumps and a canopy at midday, full-bleed outdoor light, concrete ground, plain blank canopy, no letters or logos.",
-    "motif": "diagonal light band"
+    "art": "Low-angle view of an oil refinery with tall storage tanks and pipelines at golden hour, warm sky, industrial silhouettes, no signage or lettering, deep perspective along a pipe corridor",
+    "motif": "refinery",
+    "answers": {
+     "what": "Indian Oil declared an interim dividend of ₹3 per equity share, 30% of the ₹10 face value, for FY27, with a record date of Wednesday, 30 December 2026.",
+     "why": "The board of directors took the decision at a meeting on Wednesday, 23 December.",
+     "care": "Indian Oil shareholders need the shares in their accounts by the record date, 30 December 2026; a share bought that day arrives a day late.",
+     "compared_with": "The ₹10 face value, the price printed on the share.",
+     "fact": "F07"
+    }
    },
    "7": {
-    "layout": "quote-portrait",
-    "kicker": "Kairosoft Rights",
+    "layout": "diagonal",
+    "kicker": "Kairosoft rights issue",
     "heading": "Kairosoft AI Solutions sets rights issue record date",
     "dek": "Kairosoft shareholders can check eligibility today: the record date is Thursday, 24 December 2026.",
     "block": "para",
     "copy": [
-     "Kairosoft AI Solutions will issue 9,46,36,480 equity shares at ₹5.25 each, raising up to ₹49.68 crore. Shareholders should check their demat accounts for these shares."
+     "The rights issue of 9,46,36,480 shares at ₹5.25 apiece can raise up to ₹49.68 crore."
     ],
-    "answers": {
-     "what": "Kairosoft AI Solutions set Thursday, 24 December 2026 as the record date for a rights issue of 9,46,36,480 shares at ₹5.25 each.",
-     "why": null,
-     "care": "Kairosoft shareholders should check eligibility today and act before the issue closes.",
-     "compared_with": "The total raise of up to ₹49.68 crore.",
-     "fact": "F09"
-    },
     "picture": {
-     "subject": "a shareholder checking a demat account on a laptop",
-     "kind": "literal",
-     "why": "The reader's next step is checking their own demat account.",
-     "medium": "photo"
+     "subject": "A data centre server rack with cabling",
+     "kind": "place",
+     "why": "Kairosoft AI Solutions is an artificial-intelligence firm; the server rack shows the business the rights issue funds.",
+     "medium": "Close-up architectural photograph, cool light."
     },
-    "art": "Person seated at a desk holding a laptop showing a blank account page, soft window light, quote-portrait framing with room beside the face, no readable text.",
-    "motif": "diagonal light band"
+    "art": "Close-up of a data centre aisle with rows of server racks and neat cabling, cool blue LED glow, strong diagonal perspective down the aisle, no logos or text, atmospheric haze",
+    "motif": "server rack",
+    "answers": {
+     "what": "Kairosoft AI Solutions set Thursday, 24 December 2026 as the record date for a rights issue of 9,46,36,480 equity shares at ₹5.25 apiece, raising up to ₹49.68 crore.",
+     "why": null,
+     "care": "Kairosoft shareholders can check eligibility today, the record date; the price per share is ₹5.25.",
+     "compared_with": "Total raise of up to ₹49.68 crore.",
+     "fact": "F09"
+    }
    }
   }
  ]

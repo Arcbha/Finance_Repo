@@ -143,3 +143,8 @@ def test_an_error_in_the_polish_never_stops_a_paid_run(monkeypatch):
         raise TypeError("'NoneType' object is not iterable")
     monkeypatch.setattr(sw, "settle", broken)
     assert "TypeError" in sw.polish(spec, [2], lambda n: [], lambda n: [])[0] and spec["slides"][1]["copy"] == ["Brent rose."]
+
+
+def test_a_change_with_no_figure_leaves_the_row():
+    assert sw.no_bare_move({"name": "October", "value": "3.9%", "change": "rose"}) == {"name": "October", "value": "3.9%"}
+    assert sw.no_bare_move({"value": "3.9%", "change": "rose 0.2%"})["change"] == "rose 0.2%"
