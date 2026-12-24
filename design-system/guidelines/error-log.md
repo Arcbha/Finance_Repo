@@ -2337,3 +2337,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: the closing line was held to the last 15 posts, which Sol never saw, and naming "Indian retail investors" counted as an echo although every slide must name its readers. A dek that names the company its headline names counted as a repeat. "Gold rises as the dollar rally cools" was sent back though its fact holds the level. On the slide, code cut the heading's figure out from between "reached" and "of".
 - Rule: the first request lists the closing lines already used; readers' and story names are no echo; a price move without a figure takes the level its own fact prints; a cut that leaves a verb without its object is not made. Replay of the saved first plans: test 43's now needs no second call.
 - Check: engine/test_plan_first_answer.py.
+
+## E-255 · 2026-12-24 · A redo of the slide words left the broken sentence standing
+- Symptom: test 44 was started to write slide 4 of test 43 again; the stage was done in 3 seconds, no request, and the broken sentence stayed.
+- Cause: a redo writes only slides a check refuses (E-135), and no check read a sentence that had lost its figure.
+- Rule: "reached of", "rose to of", "exceeded above" are refused wherever they stand, so a redo opens that slide.
+- Check: audit case R42.

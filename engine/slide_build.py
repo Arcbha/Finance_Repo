@@ -188,10 +188,19 @@ def public(s):
     return {k: s.get(k) for k in ("kicker", "heading", "dek", "rows", "items", "bullets", "copy") if s.get(k)}
 
 
+# a sentence whose figure is gone. One line of the 3,005 saved ones matched on 2026-12-24, the broken one (E-255)
+LOST_FIGURE = re.compile(r"(?i)\b(?:fell|rose|lost|gained|dropped|climbed|slid|shed|jumped|surged|reached|hit|hits|touched|crossed|topped|exceeded|totalled|"
+                         r"accelerated|eased|cooled|closed|ended)(?:\s+(?:to|at|by))?\s+(?:of|per)\b|\b(?:reached|touched|crossed|topped|exceeded)\s+(?:above|below)\b|"
+                         r"\b(?:to|at|by|from) of\b")
+
+
 def problems(n, s, prev, nxt, pack, allowed):
     """everything wrong with one slide, as lines the model can act on"""
     import repair
     out = []
+    for x in [s.get("heading"), s.get("dek"), *[y for k in ("copy", "items", "bullets") for y in s.get(k) or []]]:
+        if isinstance(x, str) and (m := LOST_FIGURE.search(x)):
+            out.append(f"“{x[:60]}” breaks off at “{m[0]}”: a figure is missing, write the sentence whole")
     if s.get("layout") not in allowed:
         out.append(f"layout {s.get('layout')!r} is not one of the allowed layouts")
     for side, other in (("previous", prev), ("next", nxt)):
