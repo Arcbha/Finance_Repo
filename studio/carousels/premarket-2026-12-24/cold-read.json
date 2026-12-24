@@ -1,10 +1,11 @@
 {
-  "export": "f2c18f8f38c99918f613dfd4308ad8aef594b032998a243f6bb3f3ecdfd9ef45",
+  "export": "0dc979c6eec6bfc36336dada7c4424e0e37159a52c405727c3b443b179f979bb",
   "reader": "sonnet",
-  "at": "2026-12-24T02:35:08+00:00",
-  "what": "The US economy grew 4.3% in July to September, as expected, alongside other updates: the RBI took only part of the 91-day bill amount on offer, US inflation eased slightly, India's bank cash shortfall narrowed, the corporate bond market has grown, and markets expect a US rate hike.",
-  "why": "The slides link the RBI's decision to a shortage of bank funds (caused by tax payments and more cash in circulation) and the expected Fed hike to hotter-than-expected inflation, but give no reason for the US growth.",
-  "soWhat": "As an Indian investor, I should watch US demand and interest rates along with tight bank funds at home, since these can affect borrowing costs and markets.",
+  "at": "2026-12-24T02:55:03+00:00",
+  "what": "The US economy grew 4.3% in July to September as markets expected, US inflation eased slightly in November, the RBI turned down bids for longer-term Treasury bills, and markets expect the Fed to raise rates in January.",
+  "why": "The slides I saw do not explain why any of this happened, including why the RBI rejected the bids or why a rate rise is expected while inflation is slowing.",
+  "soWhat": "I should watch US growth, inflation and Fed rates because they can affect borrowing costs and markets, though what this means for my Indian investments is not spelled out.",
+  "score": 3,
   "confusions": [
     {
       "slide": 2,
@@ -13,32 +14,147 @@
     },
     {
       "slide": 3,
-      "line": "RBI rejects bids for government bills",
-      "why": "The slide never explains what bills or bids are, or why bids were turned down. It only gives the amount accepted against the amount on offer, so I had to guess that the rest was rejected."
+      "line": "The RBI rejected 182-day and 364-day bids.",
+      "why": "It does not say who was bidding or why the bids were turned down, so I had to guess that the RBI refused to borrow at the rates lenders asked for."
     },
     {
       "slide": 3,
-      "line": "Indian bond market investors buy bonds, which are loans to governments or companies. Wednesday's decision came amid a shortage of bank funds.",
-      "why": "It explains bonds when the story is about bills, then jumps to 'Wednesday's decision' and a funds shortage without saying how the shortage led to it."
+      "line": "The RBI accepted ₹3,625 crore for 91-day bills, against ₹8,000 crore on offer.",
+      "why": "I had to guess whether \"on offer\" means the amount the government wanted to borrow or the amount investors bid, and why less than half was accepted."
     },
     {
       "slide": 4,
-      "line": "US inflation rose 3.8% in the 12 months through November, after rising 3.9% in October.",
-      "why": "'Inflation rose' under a headline saying inflation slows reads as a contradiction. I had to work out that prices rose 3.8%, a slower pace than before."
-    },
-    {
-      "slide": 7,
-      "line": "Hotter-than-expected inflation left 85% odds of a January hike of at least 0.25 percentage points.",
-      "why": "It does not say which inflation or which month was hotter than expected, and it seems to clash with slide 4, where US inflation slows."
-    },
-    {
-      "slide": 7,
-      "line": "FEDERAL BANAL BANK",
-      "why": "The banner in the picture is garbled, and 'United States Federal Bank' on the building does not match the Fed described as the US central bank."
+      "line": "US PCE prices rose 3.8% in the 12 months through November",
+      "why": "PCE is never explained, so I had to guess it is a measure of consumer inflation."
     }
   ],
-  "repeats": [],
-  "score": 3,
+  "repeats": [
+    {
+      "slides": [
+        1,
+        2
+      ],
+      "figure": "4.3%",
+      "why": "Slide 2 says again that growth was 4.3% and matched expectations, which the cover had already told me."
+    }
+  ],
+  "desk": {
+    "rule": "I checked hardest the rule that slide 3 shows the cover's object again in a new pose with the follow footer, and slide 3 has the footer but fails to show the mitt recognisably.",
+    "figures": [
+      {
+        "slide": 1,
+        "figure": "4.3%",
+        "fact": "F12",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "182-day",
+        "fact": "F05",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "364-day",
+        "fact": "F05",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "₹3,625 crore",
+        "fact": "F05",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "91-day",
+        "fact": "F05",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "₹8,000 crore",
+        "fact": "F05",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "3.8%",
+        "fact": "F17",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "12 months through November",
+        "fact": "F17",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "3.9% in October",
+        "fact": "F17",
+        "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "85%",
+        "fact": "F18",
+        "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "0.25 percentage points",
+        "fact": "F18",
+        "ok": true
+      }
+    ],
+    "fixes": [
+      {
+        "slide": 1,
+        "change": "Make a new take of the loop: the mitt stays facing front with the ball seated and visible in every frame, its fingers folding only slightly and opening again. It must not turn to show its back, and no faded second mitt or ball may show in any frame."
+      },
+      {
+        "slide": 3,
+        "change": "Recompose the picture so the whole mitt and ball sit fully inside the picture band in a new pose, replacing the cut-off orange edge at the foot. Keep the follow footer."
+      },
+      {
+        "slide": 7,
+        "change": "Remove the cut-off red banner pieces along the top edge of the picture, leaving clean sky above the building, with no lettering."
+      }
+    ],
+    "clearer": [
+      {
+        "slide": 2,
+        "set": {
+          "body": [
+            "US economic output grew 4.3% in July to September, as expected.",
+            "GIFT Nifty (overnight Nifty futures) was at 25,472.50, -0.06% vs previous close of 25,488.00 in futures."
+          ]
+        }
+      },
+      {
+        "slide": 3,
+        "set": {
+          "dek": "For Indian bond market investors, Treasury bills are how the government borrows for short periods. The RBI rejected investors' offers to lend through 182-day and 364-day bills.",
+          "body": [
+            "The government sought ₹8,000 crore through 91-day bills; the RBI accepted ₹3,625 crore."
+          ]
+        }
+      },
+      {
+        "slide": 4,
+        "set": {
+          "body": [
+            "PCE, a US consumer price gauge, rose 3.8% in the 12 months through November. The October reading was 3.9%."
+          ]
+        }
+      }
+    ],
+    "slide3": "The picture shows a columned stone building behind only the cut-off top edge of the orange mitt, with no ball, in a band between the body copy above and the follow line below, and every line of text reads in full.",
+    "voice": "PASS",
+    "verdict": "FIX",
+    "why": "The figures and dates match the pack, but the cover loop shows the wrong action, slide 3 still has a cut-off mitt and slide 7 has sliced banner pieces."
+  },
   "freshness": {
     "elements": [
       "hand-held baseball mitt cradling a ball, rising from the bottom edge of the cover",
@@ -53,35 +169,28 @@
       "traders at a wall of screens in a top picture band",
       "two-row data list with labels, large rupee values and thin rules",
       "pediment-and-columns building front with a hanging banner (slide 7)",
-      "soft radial gradient ground on the closing follow slide"
+      "soft radial gradient ground on the closing follow slide",
+      "columned stone building seen corner-on",
+      "cut-off rounded top of a leather mitt rising from the foot of the picture band",
+      "full-width picture band between body copy and follow line",
+      "front-facing colonnade with triangular pediment and wide steps",
+      "cut-off banner ends along the top of the picture",
+      "clouds and trees flanking a building"
     ],
     "resting_hits": [],
     "verdict": "PASS",
-    "why": "No element is on the resting list, and the mitt cover with editorial picture bands does not read as a repeat of any recent post."
-  },
-  "desk": {
-    "figures": [],
-    "fixes": [
-      {
-        "slide": 3,
-        "change": "Recompose the picture so the whole mitt and ball show clearly in a new pose, fully inside the picture band, in place of the cut-off orange sliver. Keep the follow footer."
-      },
-      {
-        "slide": 3,
-        "change": "Replace the dek with: 'For Indian bond market investors, Treasury bills are short-term government loans. The RBI rejected 182-day and 364-day bids.'"
-      },
-      {
-        "slide": 7,
-        "change": "Regenerate the picture with no lettering on the building or banner, removing 'FEDERAL BANAL BANK' and 'UNITED STATES FEDERAL BANK'. Replace the body with: 'Markets put 85% odds on a January hike of at least 0.25 percentage points.'"
-      }
-    ],
-    "slide3": "Slide 3 shows a colonnaded building with only a sliver of the orange mitt cut off at the foot of the picture, the words sit clear above and below it, and every line reads in full.",
-    "rule": "I checked hardest the rule that slide 3 shows the cover's object again in a new pose with the follow footer, and slide 3 has the footer but fails to show the mitt recognisably.",
-    "voice": "PASS",
-    "verdict": "FIX",
-    "why": "Slide 3 loses the mitt and omits which bills had bids rejected, and slide 7 has garbled lettering and an inflation claim the cited fact does not support."
+    "why": "No elements are resting, so neither new picture can repeat one."
   },
   "motion": {
-    "review": "fail: the mitt's fingers fold over the ball and reopen as planned against a still backdrop, but the cover shows faint see-through copies of the fingers and glove edge beside the mitt, which read as half-objects left behind."
+    "review": "fail: the mitt swivels round on the wrist to show its back and hides the ball, instead of gently folding its fingers around a visible resting ball, and the cover still also shows a faded double of the mitt and ball."
+  },
+  "recheck": {
+    "slides": [
+      1,
+      3,
+      4,
+      7
+    ],
+    "first": "f2c18f8f38c99918"
   }
 }

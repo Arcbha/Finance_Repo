@@ -235,7 +235,9 @@
     "colonnaded central bank facade in a wide picture band",
     "cropped sliver of the mitt poking up at the foot of the picture band (slide 3)",
     "bank teller counter scene in a top picture band above headline and body",
-    "traders at a wall of screens in a top picture band"
+    "traders at a wall of screens in a top picture band",
+    "cut-off rounded top of a leather mitt rising from the foot of the picture band",
+    "full-width picture band between body copy and follow line"
    ],
    "concepts": [
     "frame",
@@ -9364,6 +9366,49 @@
     "hang",
     "pediment-and-column"
    ]
+  },
+  "E1020": {
+   "name": "columned stone building seen corner-on",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "build",
+    "corner-on",
+    "seen",
+    "stone"
+   ]
+  },
+  "E1021": {
+   "name": "front-facing colonnade with triangular pediment and wide steps",
+   "aliases": [],
+   "concepts": [
+    "colonnade",
+    "front-fac",
+    "pediment",
+    "step",
+    "triangular",
+    "wide"
+   ]
+  },
+  "E1022": {
+   "name": "cut-off banner ends along the top of the picture",
+   "aliases": [],
+   "concepts": [
+    "banner",
+    "cut-off",
+    "ends",
+    "photo"
+   ]
+  },
+  "E1023": {
+   "name": "clouds and trees flanking a building",
+   "aliases": [],
+   "concepts": [
+    "build",
+    "cloud",
+    "flank",
+    "tre"
+   ]
   }
  },
  "posts": {
@@ -10972,6 +11017,105 @@
     "shelf of security cameras filling the lower half (slide 6)",
     "printed line chart beside a laptop on a desk in a top picture band (slide 7)",
     "picture band alternating between top and foot across plain pale grounds"
+   ]
+  },
+  "premarket-2026-12-24": {
+   "elements": [
+    "E1015",
+    "E433",
+    "E1016",
+    "E573",
+    "E005",
+    "E087",
+    "E090",
+    "E117",
+    "E149",
+    "E159",
+    "E165",
+    "E172",
+    "E319",
+    "E320",
+    "E343",
+    "E358",
+    "E411",
+    "E416",
+    "E418",
+    "E456",
+    "E484",
+    "E486",
+    "E487",
+    "E504",
+    "E505",
+    "E506",
+    "E520",
+    "E537",
+    "E541",
+    "E547",
+    "E557",
+    "E558",
+    "E563",
+    "E566",
+    "E567",
+    "E568",
+    "E582",
+    "E583",
+    "E611",
+    "E619",
+    "E654",
+    "E655",
+    "E719",
+    "E721",
+    "E748",
+    "E758",
+    "E760",
+    "E766",
+    "E770",
+    "E782",
+    "E789",
+    "E796",
+    "E837",
+    "E838",
+    "E839",
+    "E840",
+    "E849",
+    "E851",
+    "E856",
+    "E932",
+    "E939",
+    "E941",
+    "E944",
+    "E951",
+    "E953",
+    "E1017",
+    "E1018",
+    "E1019",
+    "E001",
+    "E667",
+    "E1020",
+    "E1021",
+    "E1022",
+    "E1023"
+   ],
+   "phrases": [
+    "hand-held baseball mitt cradling a ball, rising from the bottom edge of the cover",
+    "looping video cover over a photograph",
+    "plain seamless studio backdrop behind a single prop on the cover",
+    "kicker line above a three-line headline in the upper left",
+    "factory floor with robot arms in a wide picture band at the foot",
+    "colonnaded central bank facade in a wide picture band",
+    "cropped sliver of the mitt poking up at the foot of the picture band (slide 3)",
+    "supermarket aisle in one-point perspective filling the lower half",
+    "bank teller counter scene in a top picture band above headline and body",
+    "traders at a wall of screens in a top picture band",
+    "two-row data list with labels, large rupee values and thin rules",
+    "pediment-and-columns building front with a hanging banner (slide 7)",
+    "soft radial gradient ground on the closing follow slide",
+    "columned stone building seen corner-on",
+    "cut-off rounded top of a leather mitt rising from the foot of the picture band",
+    "full-width picture band between body copy and follow line",
+    "front-facing colonnade with triangular pediment and wide steps",
+    "cut-off banner ends along the top of the picture",
+    "clouds and trees flanking a building"
    ]
   }
  }

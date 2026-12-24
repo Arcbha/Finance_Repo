@@ -2,29 +2,25 @@
   "step": "review",
   "status": "failed",
   "problems": [
-    "art or engine: slide 3: desk: Recompose the picture so the whole mitt and ball show clearly in a new pose, fully inside the picture band, in place of the cut-off orange sliver. Keep the follow footer.",
-    "art or engine: slide 7: desk: Regenerate the picture with no lettering on the building or banner, removing 'FEDERAL BANAL BANK' and 'UNITED STATES FEDERAL BANK'. Replace the body with: 'Markets put 85% odds on a January hike of at least 0.25 percentage points.'",
-    "copy: slide 2: reader: “GIFT Nifty (overnight Nifty futures) was at 25,472.50, -0.06% vs previous close of 25,488.00 in futures.” — It jumps from US growth to Nifty futures without saying whether the two are connected, and the trailing 'in futures' is hard to parse.",
-    "copy: slide 7: reader: “Hotter-than-expected inflation left 85% odds of a January hike of at least 0.25 percentage points.” — It does not say which inflation or which month was hotter than expected, and it seems to clash with slide 4, where US inflation slows. [repair refused: adds: 43 words on the slide (≤ 38)]",
-    "copy: slide 7: reader: “FEDERAL BANAL BANK” — The banner in the picture is garbled, and 'United States Federal Bank' on the building does not match the Fed described as the US central bank. [repair refused: adds: 43 words on the slide (≤ 38)]",
-    "animation: slide 1: cover loop: fail: the mitt's fingers fold over the ball and reopen as planned against a still backdrop, but the cover shows faint see-through copies of the fingers and glove edge beside the mitt, which read as half-objects left behind. [no new clip: other findings are open]",
-    "engine: still open: ✗ Cover motion reviewed"
+    "desk: slide 1: Make a new take of the loop: the mitt stays facing front with the ball seated and visible in every frame, its fingers folding only slightly and opening again. It must not turn to show its back, and no faded second mitt or ball may show in any frame.",
+    "desk: slide 3: Recompose the picture so the whole mitt and ball sit fully inside the picture band in a new pose, replacing the cut-off orange edge at the foot. Keep the follow footer.",
+    "desk: slide 7: Remove the cut-off red banner pieces along the top edge of the picture, leaving clean sky above the building, with no lettering."
   ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 55.4,
+      "seconds": 53.8,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/audit.txt": "e78e41cb61cd602719248cd7ba9cfa704a6f4eb74292e2e5fa991120f3d5a4f8"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/audit.txt": "de8fb54d0a90fcd9f6a7bf689a0396da775175811ca3f011ded0101ea33c16f2"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/desk.md": "c9463b98c3cf67c5b5ed5374f4b902a95c50cc7da7de16a70e97cc2d77ca9f5b",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/cold-read.json": "eda7bb3843ce1a61d90e2dabbe10772956ff20e44e104c8248b1a667b5570e32"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/desk.md": "d7075bd108fcb7027dfa0d682ba01c2ce8f7933080c431a20b52c23f81b72abe",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/cold-read.json": "4928d67056b13b983e370c83050950536bcc64d07fae4663cafd4a74c6018654"
   },
-  "at": "2026-12-24T02:35:12+00:00",
-  "req": "build-20261224-075112-premarket-2026-12-24",
-  "attempt": "51490722590.1"
+  "at": "2026-12-24T02:55:07+00:00",
+  "req": "build-20261224-081622-premarket-2026-12-24",
+  "attempt": "51494530559.1"
 }

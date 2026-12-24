@@ -1,61 +1,28 @@
 {
- "at": "2026-12-24T02:36:31+00:00",
- "req": "build-20261224-075112-premarket-2026-12-24",
- "attempt": "51490722590.1",
- "asked": true,
+ "at": "2026-12-24T02:54:13+00:00",
+ "req": "build-20261224-081622-premarket-2026-12-24",
+ "attempt": "51494530559.1",
+ "asked": false,
  "stages": {
   "review": {
    "status": "done",
+   "carried": true,
    "fixed": [
-    "slide 3: dek rewritten",
-    "slide 4: copy rewritten"
+    "slide 7: copy rewritten in the review's own words",
+    "slide 3: a new picture",
+    "slide 7: a new picture",
+    "slide 1: a new take of the loop"
    ],
    "left": [
-    {
-     "owner": "art or engine",
-     "slide": 3,
-     "what": "desk: Recompose the picture so the whole mitt and ball show clearly in a new pose, fully inside the picture band, in place of the cut-off orange sliver. Keep the follow footer.",
-     "drop": []
-    },
-    {
-     "owner": "art or engine",
-     "slide": 7,
-     "what": "desk: Regenerate the picture with no lettering on the building or banner, removing 'FEDERAL BANAL BANK' and 'UNITED STATES FEDERAL BANK'. Replace the body with: 'Markets put 85% odds on a January hike of at least 0.25 percentage points.'",
-     "drop": []
-    },
     {
      "owner": "copy",
      "slide": 2,
      "what": "reader: “GIFT Nifty (overnight Nifty futures) was at 25,472.50, -0.06% vs previous close of 25,488.00 in futures.” — It jumps from US growth to Nifty futures without saying whether the two are connected, and the trailing 'in futures' is hard to parse.",
      "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 7,
-     "what": "reader: “Hotter-than-expected inflation left 85% odds of a January hike of at least 0.25 percentage points.” — It does not say which inflation or which month was hotter than expected, and it seems to clash with slide 4, where US inflation slows. [repair refused: adds: 43 words on the slide (≤ 38)]",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 7,
-     "what": "reader: “FEDERAL BANAL BANK” — The banner in the picture is garbled, and 'United States Federal Bank' on the building does not match the Fed described as the US central bank. [repair refused: adds: 43 words on the slide (≤ 38)]",
-     "drop": []
-    },
-    {
-     "owner": "animation",
-     "slide": 1,
-     "what": "cover loop: fail: the mitt's fingers fold over the ball and reopen as planned against a still backdrop, but the cover shows faint see-through copies of the fingers and glove edge beside the mitt, which read as half-objects left behind. [no new clip: other findings are open]",
-     "drop": []
-    },
-    {
-     "owner": "engine",
-     "slide": null,
-     "what": "still open: ✗ Cover motion reviewed",
-     "drop": []
     }
    ],
-   "asked": true,
-   "retry": false,
+   "asked": false,
+   "retry": true,
    "seen": {
     "01.mp4": "2a2c3583244c102d0cc11069b8b3618f75c1ff5a151cbdbc675d5d114a9bdda8",
     "02.png": "a8e1ab50d49765a0cb4d4c38406a180f95d92b6f9f67bdc166d9bad273d5c26d",
@@ -66,8 +33,15 @@
     "07.png": "1f1374f01a7128f5b1517a53eea7c230b4e5f9545d75ab5034e54c3e2b66a4db",
     "08.png": "389482f3207682719318280b4c0061e749f639dfb15e52342726ba5a9420c1cb"
    },
-   "pictures": []
+   "pictures": [
+    3,
+    7
+   ]
   }
  },
- "bought": []
+ "bought": [
+  "clip",
+  "picture-3",
+  "picture-7"
+ ]
 }
