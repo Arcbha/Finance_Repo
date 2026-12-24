@@ -140,3 +140,14 @@ def test_a_dry_run_that_breaks_lets_the_post_go_on(tmp_path, monkeypatch):
     monkeypatch.setattr(dry_run, "STOPS", ["Two real sources · F90"])
     assert dry_run.main() == 1
     assert json.loads((tmp_path / "studio/carousels" / SLUG / ".dry-run.json").read_text())["stops"] == ["Two real sources · F90"]
+
+
+def test_a_deep_dive_has_no_strangers(monkeypatch):
+    """one story on every slide: only a roundup asks whose story a line is (E-218)"""
+    import allocation
+    monkeypatch.setattr(allocation, "strangers", lambda slides: {3: ["belongs to another slide's story"]})
+    monkeypatch.setattr(allocation, "text", lambda notes: " STORIES")
+    monkeypatch.setattr(ck, "on", lambda slug: True)
+    slides = [{"heading": f"Slide {n}", "copy": []} for n in range(1, 4)]
+    assert 3 in ck.words(slides, "postmarket-2026-12-21-v2") and 3 not in ck.words(slides, "midday-2026-12-17-v2")
+    assert ck.plan_text("", "premarket-2026-12-17").endswith("STORIES") and "STORIES" not in ck.plan_text("", "evening-2026-12-21")
