@@ -28,10 +28,10 @@ class Trials(unittest.TestCase):
     def test_hybrid(self):
         locked = {"heading": "Keep", "dek": "Also keep"}
         slide = dict(lockedCopy=locked, **locked)
-        slide_build.merge({"slides": [slide]}, [1], {"1": {"heading": "Wrong", "dek": "Wrong", "layout": "poster"}})
+        slide_build.merge({"slides": [slide]}, [1], {"1": {"heading": "Wrong", "dek": "Wrong", "layout": "centered-poster"}})
         self.assertEqual(slide["heading"], "Keep")
         self.assertEqual(slide["dek"], "Also keep")
-        self.assertEqual(slide["layout"], "poster")
+        self.assertEqual(slide["layout"], "centered-poster")
 
     def test_image_switch(self):
         spec = dict(target="slide", slide_number=2)

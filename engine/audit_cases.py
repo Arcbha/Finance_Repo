@@ -56,6 +56,7 @@ CASES = {
     "R38": "a sentence with no name, or with a seller in it: its figure keeps the right owner, so a true fact is not lost",
     "R39": "a cover headline that ends on its number is one text, so no second cover call is asked for",
     "R40": "a list line that tells the heading again, “paid-up capital” and “dropped as much as 5.34%”: settled without a request",
+    "R41": "code that takes a repeated figure out never leaves its verb without one, and a list one word over is said tighter",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -96,6 +97,8 @@ KNOWN = {
     "R39": ["test_cover_ladder.py::test_a_headline_ending_on_its_number_is_one_text"],
     "R40": ["test_settle_words.py::test_a_list_line_that_tells_the_heading_again_is_left_out", "test_slide_answers.py::test_paid_up_capital_is_no_move",
             "test_slide_answers.py::test_a_move_in_points_and_percent_says_what_moved"],
+    "R41": ["test_slide_answers.py::test_a_verb_never_loses_its_figure", "test_slide_answers.py::test_a_list_one_word_over_is_said_tighter",
+            "test_slide_answers.py::test_inflation_is_a_rate_and_needs_no_of"],
 }
 
 

@@ -62,7 +62,7 @@ MOVE = re.compile(r"(?i)(?<!-)\b(?:rise|rises|rose|risen|fall|falls|fell|fallen|
                   r"sank|slid|slides?|plung\w*|surg\w*|climb\w*|shed|sheds|lost|loses|down|up|higher|lower|grew|grows|declin\w*|tumbl\w*)\b")
 PERIOD = re.compile(r"(?i)\b(?:vs|versus|from|against|than|since|compared|previous|prior|last|yesterday|overnight|a year|year-on-year|yoy|qoq|"
                     r"session|trade|after the close|(?:first|second|third|\w+th) day|quarter|month|week|annual\w*|in a day|on (?:mon|tues|wednes|thurs|fri|satur|sun)day|on \d{1,2} [A-Z][a-z]+|"
-                    r"months|years|(?:in|through|to|by|for|during) (?:January|February|March|April|May|June|July|August|September|October|November|December))\b")
+                    r"months|years|this year|year[- ]to[- ]date|(?:in|through|to|by|for|during) (?:January|February|March|April|May|June|July|August|September|October|November|December))\b")
 FIG = re.compile(r"[₹$€]?\s?\d[\d,]*(?:\.\d+)?\s?(?:%|crore|lakh|million|billion|trillion|cr\b|bn\b|mn\b)?")
 # abbreviations a reader of Indian market news meets daily; anything else in capitals is explained once
 KNOWN = set("US UK EU UN UAE AI CEO CFO MD IT TV IPO RBI SEBI NSE BSE GST EV GDP ETF OK AM PM IST INR USD SBI LIC HDFC ICICI TCS AMD "
