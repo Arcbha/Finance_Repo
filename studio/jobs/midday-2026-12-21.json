@@ -104,14 +104,19 @@
       "stage": "blocked",
       "at": "2026-12-21T07:48:27Z",
       "note": "MANDATORY Closes on the follow slide; Audit read every slide; Text fits its box; Text contrast; Header contrast (pixels); Follow visible: the single repair stage regressed and was rolled back. Flash stages spent approx USD 0.482."
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-24T01:32:49Z",
+      "note": "stale: dated 2026-12-21, more than 3 days old, left blocked at repair (MANDATORY Closes on the follow slide; Audit read every slide; Text fits its box; Text contrast; Header contrast (pixels); Follow visible: the single repair stage regressed and was rolled back. Flash s)"
     }
   ],
   "command": "/deepdive midday 2026-12-21",
   "pipeline": "carousel",
-  "status": "blocked",
+  "status": "dead",
   "stage": "repair",
   "next": "mandatory-fix",
-  "updated": "2026-12-21T07:48:27Z",
+  "updated": "2026-12-24T01:32:49Z",
   "branch": "main",
   "where": "github",
   "agent": "engine",
@@ -142,5 +147,6 @@
     "failovers": 0,
     "finished": "2026-12-21T07:24:24+00:00",
     "kind": "midday"
-  }
+  },
+  "dead_why": "stale: dated 2026-12-21, more than 3 days old, left blocked at repair (MANDATORY Closes on the follow slide; Audit read every slide; Text fits its box; Text contrast; Header contrast (pixels); Follow visible: the single repair stage regressed and was rolled back. Flash s)"
 }

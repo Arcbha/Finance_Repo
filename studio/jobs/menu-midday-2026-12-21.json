@@ -1,66 +1,72 @@
 {
- "id": "menu-midday-2026-12-21",
- "started": "2026-12-21T06:35:44Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-21T06:35:44Z",
-   "note": "/deepdive-menu midday 2026-12-21"
-  },
-  {
-   "stage": "gather",
-   "at": "2026-12-21T06:35:52Z"
-  },
-  {
-   "stage": "picks",
-   "at": "2026-12-21T06:38:32Z"
-  },
-  {
-   "stage": "facts-company",
-   "at": "2026-12-21T06:46:35Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-21T06:48:27Z",
-   "note": "Flash facts-sector reached its 50-call cap without saving evidence after the earlier 150-call facts stop; only HAL and Adani Enterprises verified, sector and macro candidates lack saved two-source figures."
-  },
-  {
-   "stage": "start",
-   "at": "2026-12-21T07:09:03Z",
-   "note": "/deepdive-menu midday 2026-12-21"
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-21T07:53:08Z"
-  },
-  {
-   "stage": "facts-remaining",
-   "at": "2026-12-21T07:54:47Z",
-   "note": "macro lens verified: Brent $90.54 +0.6%, rupee 92.24 early trade (Yahoo 92.2951 18 Dec), gold direction after weekly loss. Sector lens: no two-source figure in budget — ethanol lead paywalled Mint-only, excluded."
-  },
-  {
-   "stage": "facts-remaining",
-   "at": "2026-12-21T07:54:59Z"
-  },
-  {
-   "stage": "facts-sector-final",
-   "at": "2026-12-21T07:57:06Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-21T07:58:41Z",
-   "note": "DeepSeek HTTP 402 Insufficient Balance during facts-macro-check; HAL, Adani Enterprises and SIAM auto sector evidence saved in notes.md; macro needs two-source primary corroboration, then desk picks and final midday menu JSON."
-  }
- ],
- "command": "/deepdive-menu midday 2026-12-21",
- "pipeline": "carousel",
- "status": "blocked",
- "stage": "facts-sector-final",
- "next": "facts-macro-check",
- "updated": "2026-12-21T07:58:41Z",
- "branch": "main",
- "where": "github",
- "agent": "flash",
- "progress": "",
- "blocked": "DeepSeek HTTP 402 Insufficient Balance during facts-macro-check; HAL, Adani Enterprises and SIAM auto sector evidence saved in notes.md; macro needs two-source primary corroboration, then desk picks and final midday menu JSON."
+  "id": "menu-midday-2026-12-21",
+  "started": "2026-12-21T06:35:44Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-21T06:35:44Z",
+      "note": "/deepdive-menu midday 2026-12-21"
+    },
+    {
+      "stage": "gather",
+      "at": "2026-12-21T06:35:52Z"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-21T06:38:32Z"
+    },
+    {
+      "stage": "facts-company",
+      "at": "2026-12-21T06:46:35Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-21T06:48:27Z",
+      "note": "Flash facts-sector reached its 50-call cap without saving evidence after the earlier 150-call facts stop; only HAL and Adani Enterprises verified, sector and macro candidates lack saved two-source figures."
+    },
+    {
+      "stage": "start",
+      "at": "2026-12-21T07:09:03Z",
+      "note": "/deepdive-menu midday 2026-12-21"
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-21T07:53:08Z"
+    },
+    {
+      "stage": "facts-remaining",
+      "at": "2026-12-21T07:54:47Z",
+      "note": "macro lens verified: Brent $90.54 +0.6%, rupee 92.24 early trade (Yahoo 92.2951 18 Dec), gold direction after weekly loss. Sector lens: no two-source figure in budget — ethanol lead paywalled Mint-only, excluded."
+    },
+    {
+      "stage": "facts-remaining",
+      "at": "2026-12-21T07:54:59Z"
+    },
+    {
+      "stage": "facts-sector-final",
+      "at": "2026-12-21T07:57:06Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-21T07:58:41Z",
+      "note": "DeepSeek HTTP 402 Insufficient Balance during facts-macro-check; HAL, Adani Enterprises and SIAM auto sector evidence saved in notes.md; macro needs two-source primary corroboration, then desk picks and final midday menu JSON."
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-24T01:32:49Z",
+      "note": "stale: dated 2026-12-21, more than 3 days old, left blocked at facts-sector-final (DeepSeek HTTP 402 Insufficient Balance during facts-macro-check; HAL, Adani Enterprises and SIAM auto sector evidence saved in notes.md; macro needs two-source primary corroboration, then desk picks a)"
+    }
+  ],
+  "command": "/deepdive-menu midday 2026-12-21",
+  "pipeline": "carousel",
+  "status": "dead",
+  "stage": "facts-sector-final",
+  "next": "facts-macro-check",
+  "updated": "2026-12-24T01:32:49Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "flash",
+  "progress": "",
+  "blocked": "DeepSeek HTTP 402 Insufficient Balance during facts-macro-check; HAL, Adani Enterprises and SIAM auto sector evidence saved in notes.md; macro needs two-source primary corroboration, then desk picks and final midday menu JSON.",
+  "dead_why": "stale: dated 2026-12-21, more than 3 days old, left blocked at facts-sector-final (DeepSeek HTTP 402 Insufficient Balance during facts-macro-check; HAL, Adani Enterprises and SIAM auto sector evidence saved in notes.md; macro needs two-source primary corroboration, then desk picks a)"
 }

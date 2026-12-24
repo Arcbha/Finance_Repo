@@ -24,14 +24,19 @@
       "stage": "blocked",
       "at": "2026-12-21T10:16:24Z",
       "note": "Closing data incomplete: NSE end-of-day index archive still 404; provisional NSE and Yahoo sector/VIX prints differ; Sensex lacks independent confirmation; NSE FII/DII endpoint still shows 18 December. Retry after official closing tables and flows publish."
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-24T01:32:49Z",
+      "note": "stale: dated 2026-12-21, more than 3 days old, left blocked at picks (Closing data incomplete: NSE end-of-day index archive still 404; provisional NSE and Yahoo sector/VIX prints differ; Sensex lacks independent confirmation; NSE FII/DII endpoint still shows 18 December)"
     }
   ],
   "command": "/postmarket 2026-12-21",
   "pipeline": "carousel",
-  "status": "blocked",
+  "status": "dead",
   "stage": "picks",
   "next": "second sources for closes, FII/DII, tomorrow calendar; then desk picks",
-  "updated": "2026-12-21T10:16:24Z",
+  "updated": "2026-12-24T01:32:49Z",
   "branch": "main",
   "where": "github",
   "agent": "storyteller",
@@ -63,5 +68,6 @@
     "failovers": 0,
     "finished": "2026-12-21T10:15:53+00:00",
     "kind": "postmarket"
-  }
+  },
+  "dead_why": "stale: dated 2026-12-21, more than 3 days old, left blocked at picks (Closing data incomplete: NSE end-of-day index archive still 404; provisional NSE and Yahoo sector/VIX prints differ; Sensex lacks independent confirmation; NSE FII/DII endpoint still shows 18 December)"
 }
