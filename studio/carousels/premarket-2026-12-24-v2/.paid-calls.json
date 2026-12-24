@@ -87,194 +87,198 @@
   "step": "slides",
   "provider": "deepseek",
   "status": "answered",
-  "at": "2026-12-24T10:37:27+00:00",
-  "req": "build-20261224-155934-premarket-2026-12-24-v2",
-  "attempt": "51565981417.1",
+  "at": "2026-12-24T11:23:14+00:00",
+  "req": "build-20261224-164805-premarket-2026-12-24-v2",
+  "attempt": "51573904234.1",
   "reply": [
    {
     "2": {
-     "layout": "diagonal",
-     "kicker": "US Inflation",
+     "layout": "split-horizontal",
+     "kicker": "US inflation",
      "heading": "US price growth slows in November",
      "dek": "Lower energy costs helped cool monthly inflation, but Indian investors still have US rates to track.",
      "block": "rows",
      "rows": [
       {
-       "name": "PCE inflation (12 months through November 2026)",
+       "name": "US PCE inflation, 12 months to November",
        "value": "3.8%",
-       "change": "up from 3.9% in October 2026"
+       "change": "rose"
       },
       {
-       "name": "Fed target",
-       "value": "2%"
+       "name": "US PCE inflation, October",
+       "value": "3.9%",
+       "change": "rose"
       },
       {
-       "name": "US rate hike chance, January 2027",
-       "value": "86%",
-       "change": "up from 83% before the inflation data"
+       "name": "Fed's target",
+       "value": "2%",
+       "change": ""
       }
      ],
-     "answers": {
-      "what": "US PCE inflation was 3.8% in the 12 months through November 2026, after 3.9% in October 2026.",
-      "why": "Monthly US inflation slowed against the backdrop of lower energy costs.",
-      "care": "Indian investors still face an 86% priced chance of a US rate hike in January, up from 83% before the data.",
-      "compared_with": "3.9% in October 2026 and the Fed's 2% target.",
-      "fact": "F11"
-     },
      "picture": {
-      "subject": "US central bank headquarters in Washington, seen from outside",
+      "subject": "A US petrol station forecourt in the morning, pumps and price sign",
       "kind": "place",
-      "why": "The Fed is the institution whose target and rate bets the slide explains.",
-      "medium": "photo"
+      "why": "The story says lower energy costs slowed monthly US inflation; the fuel pump is the visible source of that fall.",
+      "medium": "Editorial photograph, muted natural tones with a clean Instagram crop."
      },
-     "art": "Stone neoclassical headquarters of a central bank in Washington, low winter morning light, wide diagonal composition, street in front, clear sky, no signs, no letters.",
-     "motif": "diagonal light band"
+     "art": "Wide shot of a petrol station forecourt at dawn, two fuel pumps in the foreground, low warm light, wet concrete ground reflecting the sun, quiet street behind, no signs or lettering visible, natural colours",
+     "motif": "fuel pump",
+     "answers": {
+      "what": "US PCE inflation rose 3.8% in the 12 months through November, after 3.9% in October.",
+      "why": "Monthly US inflation slowed against the backdrop of lower energy costs.",
+      "care": "It stays well above the Fed's 2% target, so Indian investors still need to watch the US central bank's next rate decisions.",
+      "compared_with": "3.9% in October and the Fed's target of 2%.",
+      "fact": "F11"
+     }
     },
     "3": {
-     "layout": "stack-top-left",
-     "kicker": "PhonePe IPO",
+     "layout": "centered-poster",
+     "kicker": "PhonePe profit",
      "heading": "PhonePe turns a profit before its IPO",
      "dek": "IPO investors now have a first-half turnaround to weigh.",
      "block": "rows",
      "rows": [
       {
        "name": "PhonePe net profit, H1FY27",
-       "value": "₹201 crore"
+       "value": "₹201 crore",
+       "change": ""
       },
       {
-       "name": "PhonePe net loss, H1FY26",
-       "value": "₹1,684 crore"
+       "name": "PhonePe, same period a year ago",
+       "value": "₹1,684 crore loss",
+       "change": ""
       },
       {
-       "name": "PhonePe IPO shares",
-       "value": "5,06,60,446",
-       "change": "offer for sale, no fresh issue"
+       "name": "PhonePe IPO",
+       "value": "50,660,446 shares",
+       "change": "offer for sale"
       }
      ],
-     "answers": {
-      "what": "PhonePe earned a net profit of ₹201 crore in H1FY27 after a ₹1,684 crore loss a year earlier.",
-      "why": null,
-      "care": "IPO investors can weigh a first-half profit, earned before the offer.",
-      "compared_with": "The ₹1,684 crore loss in H1FY26.",
-      "fact": "F01"
-     },
      "picture": {
-      "subject": "a person holding a phone and looking at a payment app screen",
+      "subject": "A smartphone showing a payments app on a shop counter",
       "kind": "product",
-      "why": "PhonePe is a payments app, and the reader's money moves through that phone.",
-      "medium": "photo"
+      "why": "PhonePe is a payments company, and the phone on the counter is the product its profit came from.",
+      "medium": "Close-up product photograph, shallow depth of field."
      },
-     "art": "Close-up of hands holding a smartphone at a small Indian street shop counter, warm afternoon light, shallow depth of field, stack composed to the top left, no readable text on screen.",
-     "motif": "diagonal light band"
+     "art": "Close-up of a hand holding a smartphone above a small shop counter with a card reader, warm indoor light, soft focus background, screen glows but shows no readable text, clean modern look",
+     "motif": "smartphone",
+     "answers": {
+      "what": "PhonePe reported a net profit of ₹201 crore in H1FY27.",
+      "why": null,
+      "care": "IPO investors weigh that profit against the ₹1,684 crore loss in the same period a year ago; the IPO will be a complete offer for sale of 50,660,446 shares, with no fresh issue.",
+      "compared_with": "The same period of the previous financial year, when PhonePe lost ₹1,684 crore.",
+      "fact": "F01"
+     }
     },
     "4": {
-     "layout": "inset-zoom",
-     "kicker": "Gold Split",
+     "layout": "full-bleed-caption",
+     "kicker": "Gold prices",
      "heading": "Spot gold slips as US futures rise",
      "dek": "Gold investors saw different moves for immediate purchase and for delivery in February.",
      "block": "para",
      "copy": [
-      "Spot gold fell 0.2% to $3,615.88 per ounce by 0030 GMT on Thursday. February futures gained 0.4% to $3,630.90.",
-      "Betting on more Federal Reserve (US central bank) rate hikes, gold investors sold immediate gold and bought February futures."
+      "Spot gold fell 0.2% to $3,615.88 an ounce by 0030 GMT, while US February futures rose 0.4% to $3,630.90.",
+      "Bets on further Federal Reserve (the US central bank) rate hikes next year, on persistent US inflation, kept gold supported."
      ],
-     "answers": {
-      "what": "Spot gold fell 0.2% to $3,615.88 per ounce, while US February futures rose 0.4% to $3,630.90.",
-      "why": "Persistent US inflation fuelled bets on further Fed interest rate hikes next year.",
-      "care": "Indian gold investors should compare the same kind of gold: spot for today, futures for February 2027.",
-      "compared_with": "The morning's move in spot against futures for February delivery.",
-      "fact": "F10"
-     },
      "picture": {
-      "subject": "small gold bars stacked on a jeweller's counter",
+      "subject": "Stacked gold bars in a vault",
       "kind": "product",
-      "why": "Gold is the asset two prices moved in opposite directions.",
-      "medium": "photo"
+      "why": "Gold itself is the product, and bars show what the price of an ounce refers to.",
+      "medium": "Studio-lit product photograph, dark background."
      },
-     "art": "Rows of small yellow gold bars on a dark jeweller's tray, inset close-up inside a wider counter view, warm tungsten light, no stamps, no letters.",
-     "motif": "diagonal light band"
+     "art": "Stack of gold bars on a dark velvet surface, one bar angled in the foreground, warm reflective light, deep shadows, shallow depth of field, no stamps or lettering visible",
+     "motif": "gold bar",
+     "answers": {
+      "what": "Spot gold fell 0.2% to $3,615.88 an ounce by 0030 GMT on Thursday, while US February gold futures rose 0.4% to $3,630.90.",
+      "why": "Persistent US inflation fuelled bets on further Federal Reserve interest rate hikes next year.",
+      "care": "Gold investors should read the two moves separately: immediate gold and February delivery moved in opposite directions early on Thursday.",
+      "compared_with": null,
+      "fact": "F10"
+     }
     },
     "5": {
-     "layout": "centered-poster",
-     "kicker": "Nasdaq Close",
+     "layout": "stack-bottom",
+     "kicker": "Nasdaq close",
      "heading": "Nasdaq rises at Wednesday's close",
      "dek": "Indian tech investors have a US market move to compare with local tech shares.",
      "block": "para",
      "copy": [
-      "The Nasdaq Composite, a US list of mainly technology stocks, gained 58.08 points, or 0.24%, to 24,804.06 on Wednesday. The Dow Jones Industrial Average rose 89.42 points, or 0.18%, to 49,870.65.",
-      "Indian tech investors can set that 0.24% rise against their own technology shares."
+      "The tech-heavy Nasdaq Composite gained 58.08 points, or 0.24% from its previous close, to 24,804.06 on Wednesday, 23 December 2026.",
+      "Indian tech investors can weigh this US tech session against local tech shares."
      ],
+     "picture": {
+      "subject": "A stock exchange trading floor screen wall",
+      "kind": "market",
+      "why": "The Nasdaq is a market index, and a trading floor shows the session that produced the close.",
+      "medium": "Wide architectural photograph, cool light."
+     },
+     "art": "Wide shot of a stock exchange trading floor with blurred illuminated screens on a curved wall, people in silhouette, cool blue-grey light, no readable numbers or logos, atmospheric and faintly reflective floor",
+     "motif": "trading screen",
      "answers": {
       "what": "The Nasdaq Composite gained 58.08 points, or 0.24%, to 24,804.06 on Wednesday, 23 December 2026.",
       "why": null,
-      "care": "Indian tech investors get a US technology benchmark at Wednesday's close to compare with local tech shares.",
-      "compared_with": "The previous session's close of the index.",
+      "care": "It gives Indian tech investors one US tech reference point to compare with local tech shares.",
+      "compared_with": "The previous close, which the 0.24% gain is measured from.",
       "fact": "F17"
-     },
-     "picture": {
-      "subject": "the Nasdaq MarketSite building in Times Square, New York",
-      "kind": "place",
-      "why": "It is the exchange floor where the listed technology stocks trade.",
-      "medium": "photo"
-     },
-     "art": "Curved glass corner tower of a stock exchange building in New York at dusk, wet street reflections, centred poster composition, blank screen, no letters or logos.",
-     "motif": "diagonal light band"
+     }
     },
     "6": {
-     "layout": "full-bleed-caption",
-     "kicker": "Indian Oil Dividend",
+     "layout": "magazine-columns",
+     "kicker": "Indian Oil dividend",
      "heading": "Indian Oil declares ₹3 dividend per share",
-     "dek": "Indian Oil shareholders must already have shares in their accounts on the record date.",
+     "dek": "Indian Oil shareholders must already have shares in the accounts on the record date.",
      "block": "para",
      "copy": [
-      "The board declared an interim dividend of ₹3 per equity share, 30% of the ₹10 face value (the price printed on the share), for FY27 on Wednesday, 23 December. The record date is Wednesday, 30 December 2026."
+      "Indian Oil's board approved the interim dividend on Wednesday, 23 December, for FY27: ₹3 per share, 30% of the ₹10 face value (the price printed on the share).",
+      "The record date (the day you must hold the shares by) is Wednesday, 30 December 2026; shares bought that day arrive a day late."
      ],
-     "answers": {
-      "what": "Indian Oil Corporation declared an interim dividend of ₹3 per equity share, 30% of ₹10 face value.",
-      "why": "The board of directors took the decision at a meeting on Wednesday, 23 December.",
-      "care": "Indian Oil shareholders must already hold the shares on the record date of Wednesday, 30 December 2026 to receive the dividend.",
-      "compared_with": "The ₹10 face value printed on the share.",
-      "fact": "F07"
-     },
      "picture": {
-      "subject": "an Indian Oil petrol filling station with its fuel pumps",
+      "subject": "An oil refinery with storage tanks and pipelines",
       "kind": "place",
-      "why": "The fuel pump is the company's own business, and the dividend comes from that business.",
-      "medium": "photo"
+      "why": "Indian Oil is an oil marketing company, and the refinery is the asset behind the dividend.",
+      "medium": "Landscape photograph, golden light."
      },
-     "art": "A fuel station forecourt with pumps and a canopy at midday, full-bleed outdoor light, concrete ground, plain blank canopy, no letters or logos.",
-     "motif": "diagonal light band"
+     "art": "Low-angle view of an oil refinery with tall storage tanks and pipelines at golden hour, warm sky, industrial silhouettes, no signage or lettering, deep perspective along a pipe corridor",
+     "motif": "refinery",
+     "answers": {
+      "what": "Indian Oil declared an interim dividend of ₹3 per equity share, 30% of the ₹10 face value, for FY27, with a record date of Wednesday, 30 December 2026.",
+      "why": "The board of directors took the decision at a meeting on Wednesday, 23 December.",
+      "care": "Indian Oil shareholders need the shares in their accounts by the record date, 30 December 2026; a share bought that day arrives a day late.",
+      "compared_with": "The ₹10 face value, the price printed on the share.",
+      "fact": "F07"
+     }
     },
     "7": {
-     "layout": "quote-portrait",
-     "kicker": "Kairosoft Rights",
+     "layout": "diagonal",
+     "kicker": "Kairosoft rights issue",
      "heading": "Kairosoft AI Solutions sets rights issue record date",
      "dek": "Kairosoft shareholders can check eligibility today: the record date is Thursday, 24 December 2026.",
      "block": "para",
      "copy": [
-      "Kairosoft AI Solutions will issue 9,46,36,480 equity shares at ₹5.25 each, raising up to ₹49.68 crore. Shareholders should check their demat accounts for these shares."
+      "The rights issue of 9,46,36,480 shares at ₹5.25 apiece can raise up to ₹49.68 crore."
      ],
-     "answers": {
-      "what": "Kairosoft AI Solutions set Thursday, 24 December 2026 as the record date for a rights issue of 9,46,36,480 shares at ₹5.25 each.",
-      "why": null,
-      "care": "Kairosoft shareholders should check eligibility today and act before the issue closes.",
-      "compared_with": "The total raise of up to ₹49.68 crore.",
-      "fact": "F09"
-     },
      "picture": {
-      "subject": "a shareholder checking a demat account on a laptop",
-      "kind": "literal",
-      "why": "The reader's next step is checking their own demat account.",
-      "medium": "photo"
+      "subject": "A data centre server rack with cabling",
+      "kind": "place",
+      "why": "Kairosoft AI Solutions is an artificial-intelligence firm; the server rack shows the business the rights issue funds.",
+      "medium": "Close-up architectural photograph, cool light."
      },
-     "art": "Person seated at a desk holding a laptop showing a blank account page, soft window light, quote-portrait framing with room beside the face, no readable text.",
-     "motif": "diagonal light band"
+     "art": "Close-up of a data centre aisle with rows of server racks and neat cabling, cool blue LED glow, strong diagonal perspective down the aisle, no logos or text, atmospheric haze",
+     "motif": "server rack",
+     "answers": {
+      "what": "Kairosoft AI Solutions set Thursday, 24 December 2026 as the record date for a rights issue of 9,46,36,480 equity shares at ₹5.25 apiece, raising up to ₹49.68 crore.",
+      "why": null,
+      "care": "Kairosoft shareholders can check eligibility today, the record date; the price per share is ₹5.25.",
+      "compared_with": "Total raise of up to ₹49.68 crore.",
+      "fact": "F09"
+     }
     }
    },
    {
-    "input_tokens": 3250,
+    "input_tokens": 178,
     "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 384,
-    "output_tokens": 2134,
+    "cache_read_input_tokens": 3456,
+    "output_tokens": 2308,
     "service_tier": "standard",
     "output_tokens_details": {
      "thinking_tokens": 0,
@@ -282,5 +286,36 @@
     }
    }
   ]
+ },
+ "slides-2a9300fe5045a10d6ad6": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-24T11:23:33+00:00",
+  "req": "build-20261224-164805-premarket-2026-12-24-v2",
+  "attempt": "51573904234.1",
+  "reply": [
+   {},
+   {
+    "input_tokens": 2621,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 241,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "creative-e8f9f862ca5e15ce9c6d": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2026-12-24T11:23:54+00:00",
+  "req": "build-20261224-164805-premarket-2026-12-24-v2",
+  "attempt": "51573904234.1",
+  "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A small easing, not a relief rally: US PCE inflation 3.8% in the 12 months through November after 3.9% in October, against a 2% target. The ground is cool and the one hot colour stays small and lit.\",\"news\":\"Premarket 24 Dec: GIFT Nifty 25,472.50, -0.06% at 07:50 IST; Nasdaq Composite +0.24% on Wednesday; spot gold -0.2% while US February futures rose 0.4%.\",\"brand\":\"Editor bookmark 20261128-191440-shots-23 (one glass on a one-colour ground) sets the single-object staging; 20261130-173110-shots-03 (a huge cloud over a field) sets option a.\",\"sector\":\"Marigold is heat: the flame, the rope and the brass, as object paint only. Teal is for rises and profit, raspberry for falls and the tension word.\",\"moment\":\"Early morning before the bell: clean, even kitchen daylight on an aqua wall, with no dusk and no dark ground.\",\"hook_word\":\"The claim is plum ink on aqua (about 11:1); 'still' is raspberry on aqua (about 5.2:1).\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0558\"],\"how\":\"p0558 reshaped: aqua 73D2DE lightened to 9ADFE6 as the cover field; raspberry D81159 deepened to A30F4A so it reads as text; plum 8F2D56 split into a near-black plum ink 35122B and a pale orchid ground F3E6F0; teal 218380 deepened to 0B5F5D for gains; marigold FFBC42 warmed to F6AE2D for objects only.\"},\"theme\":\"aqua-kitchen-low-flame\",\"accent\":\"#F6AE2D\",\"accent_text\":\"#A30F4A\",\"accent_hi\":\"#C21A5C\",\"counter\":\"#0B5F5D\",\"counter_text\":\"#0B5F5D\",\"counter_hi\":\"#0B5F5D\",\"gain\":\"#0B5F5D\",\"loss\":\"#A30F4A\",\"ground\":[\"#FAFBFC\",\"#F3E6F0\",\"#DDF3F5\"],\"base\":\"#FAFBFC\",\"type\":\"#35122B\",\"type_soft\":\"#654258\",\"scrim\":\"rgba(250,251,252,0.92)\",\"hairline\":\"rgba(53,18,43,0.16)\",\"roles\":{\"aqua\":{\"hex\":\"#9ADFE6\",\"role\":\"The cover FIELD: the limewashed kitchen wall in c, the morning sky in a. Plum ink on it is about 11:1.\"},\"marigold\":{\"hex\":\"#F6AE2D\",\"role\":\"OBJECT paint only: flame, rope, brass, small markers. Never text on a light ground.\"},\"raspberry\":{\"hex\":\"#A30F4A\",\"role\":\"The tension word and every fall as text (spot gold -0.2%, GIFT Nifty -0.06%, PhonePe's earlier loss).\"},\"teal\":{\"hex\":\"#0B5F5D\",\"role\":\"Every rise as text (Nasdaq +0.24%, gold futures +0.4%, PhonePe's ₹201 crore profit).\"},\"orchid\":{\"hex\":\"#F3E6F0\",\"role\":\"Quiet inner ground that separates the aqua slides.\"}},\"chromeColors\":{\"swipe\":\"#35122B\",\"wordmark\":\"#35122B\",\"date\":\"#35122B\",\"note\":\"Plum ink chrome on every slide, with no box behind Swipe. The top 124 px of the cover stays plain aqua for the wordmark.\"},\"explainer\":{\"ground\":[\"#FAFBFC\",\"#DDF3F5\"],\"type\":\"#35122B\",\"type_soft\":\"#654258\",\"accent_role\":\"A30F4A for falls and the tension word\",\"counter_role\":\"0B5F5D for rises and profit\",\"hairline\":\"rgba(53,18,43,0.16)\"},\"seedream\":\"Hand-painted gouache editorial illustration, large simple shapes, soft dry-brush edges, flat aqua morning sky, white cloud with pale orchid shadows, plum darks, small marigold accents, clean even light, no text, no letters, no logos\",\"seedream_c\":\"Real food-editorial photograph, plain aqua limewashed wall, brushed steel and white milk, soft window light from the left, crisp focus, small marigold flame as the only hot colour, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#9ADFE6\",\"accent\":\"#F6AE2D\"},\"note\":\"Cover c: aqua wall, steel pot, white milk, marigold flame, plum type. Cover a: aqua sky, white cloud, marigold rope.\"},\"2\":{\"palette\":{\"ground\":\"#FAFBFC\",\"accent\":\"#A30F4A\"}},\"3\":{\"palette\":{\"ground\":\"#DDF3F5\",\"accent\":\"#0B5F5D\"}},\"4\":{\"palette\":{\"ground\":\"#F3E6F0\",\"accent\":\"#A30F4A\"}},\"5\":{\"palette\":{\"ground\":\"#FAFBFC\",\"accent\":\"#0B5F5D\"}},\"6\":{\"palette\":{\"ground\":\"#DDF3F5\",\"accent\":\"#0B5F5D\"}},\"7\":{\"palette\":{\"ground\":\"#F3E6F0\",\"accent\":\"#A30F4A\"}},\"8\":{\"palette\":{\"ground\":\"#FAFBFC\",\"accent\":\"#0B5F5D\"}}},\"rhythm\":\"1 aqua · 2 paper · 3 pale aqua · 4 orchid · 5 paper · 6 pale aqua · 7 orchid · 8 paper\",\"rejected\":\"Pale yellow and peach (11 and 16 December), cobalt and midnight blue (11 and 16 December), mint and leaf green (10 December), dark teal (9 December), and any cream, tan or brown kitchen ground.\",\"approved\":[\"#35122B\",\"#654258\",\"#9ADFE6\",\"#F6AE2D\",\"#A30F4A\",\"#C21A5C\",\"#0B5F5D\",\"#FAFBFC\",\"#F3E6F0\",\"#DDF3F5\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The cloud on a rope\",\"idea\":\"Inflation is a huge cloud that a woman on an Indian rooftop has hauled down a little. It has come lower, yet it still hangs well above the roof where she wants it.\",\"beats\":\"Read the claim in the open sky, see the giant cloud still overhead, follow the rope to the woman, land on the dek on the plain wall.\",\"alt\":\"Painted illustration of a woman on a rooftop pulling a marigold rope tied to a huge white cloud that still hangs above her in an aqua sky.\",\"art\":{\"prompt\":\"Hand-painted gouache editorial illustration, vertical 4:5. One enormous soft white cumulus cloud with pale orchid shadows hangs in the middle of the frame, between 41 and 68 percent of the height, spanning most of the width. A thick marigold rope is tied around the cloud and runs down to an Indian woman in a plum cotton sari at the right, standing behind a rooftop parapet, leaning back and pulling the rope with both hands. The cloud is clearly still high above her head. The top 40 percent is plain flat pale aqua sky, completely empty. The bottom 20 percent is the front of the parapet, a plain smooth pale orchid-white wall with no detail, completely empty. Large simple shapes, dry-brush edges, clean morning light, calm and slightly funny. No text, no letters, no logos, no birds, no kites, no balloons.\",\"ref\":[\"studio/artwork/bm-20261130-173110-shots-03/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"24 December · Open\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"US inflation dips\",\"to 3.8%, *still*\",\"far above 2%\"],\"x\":60,\"y\":222,\"w\":900,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"The US central bank wants 2%. Indian\",\"investors still have US rates to watch.\"],\"x\":60,\"y\":1120,\"w\":920,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Gouache editorial illustration\",\"kept\":\"The single monumental cloud above a low horizon, and its calm scale\",\"fresh\":\"The cloud is now roped and hauled by a person, over an Indian rooftop, in aqua, orchid and marigold\"},\"artwork\":{\"offered\":[\"20261126-214040\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"The cloud picture is the closest fit, but its cloud fills the middle and its field is textured, so the claim and dek have no quiet place. On its own it also says weather, not something pulled lower that is still too high.\",\"taste\":{\"from\":\"20261130-173110-shots-03\",\"took\":\"One huge, soft, sunlit cloud as the only hero, floating over a low strip of ground\"}}},\"motion\":{\"action\":\"The huge white cloud slowly swells and settles where it hangs, in one steady repeating breath, while the rope stays taut.\",\"still\":\"The sky behind the claim, the woman, the parapet wall behind the dek and all type stay still.\"},\"echo\":{\"element\":\"The roped white cloud\",\"s3\":\"Seen from below, the cloud finally rains into a brass pot on the roof: a dry spell turned.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"Milk above the rim\",\"idea\":\"Every Indian kitchen knows this moment: the flame is turned down, but the milk still stands above the rim. The rim is the 2% target, and the milk is inflation at 3.8%.\",\"beats\":\"Read the claim on the plain wall, get the figures in the dek, then meet the big white dome of milk still over the edge and the low flame under it.\",\"alt\":\"Photograph of a steel pot on a gas stove, with boiling milk domed above the rim over a low flame, against an aqua kitchen wall.\",\"art\":{\"prompt\":\"Real food-editorial photograph, vertical 4:5, eye-level view. A large plain brushed-steel Indian milk pot sits on a simple gas burner in the lower 43 percent of the frame, centred and very large, about 75 percent of the frame width. Boiling white milk has risen into one big smooth frothy dome that stands clearly above the steel rim, held at the edge, not spilling. Under the pot is a low, small marigold-orange flame. At the lower right a hand rests on the burner knob, having just turned the flame down. The upper 56 percent of the frame is a plain pale aqua limewashed wall, evenly lit, completely empty, with no shelf, no tiles and no steam. Soft morning window light from the left, crisp focus on the milk dome and rim, natural skin and metal texture. No text, no letters, no logos, no other utensils.\",\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"24 December · Open\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"US inflation\",\"eases to 3.8%,\",\"*still* too hot\"],\"x\":60,\"y\":222,\"w\":800,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"It was 3.9% in October. The US central\",\"bank wants 2%, so Indian investors\",\"still watch its rates.\"],\"x\":60,\"y\":546,\"w\":900,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Real still-life photograph\",\"kept\":\"One everyday object, shot large on a single-colour ground\",\"fresh\":\"A pot of milk at the boil as an inflation gauge, with its rim as the target line, on an aqua kitchen wall\"},\"artwork\":{\"offered\":[\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-13\",\"20261128-191440-shots-42\"],\"chose\":null,\"why\":\"None of these shows heat turned down while the level stays too high. The milk pot says it at a glance to an Indian reader.\",\"taste\":{\"from\":\"20261128-191440-shots-23\",\"took\":\"A single vessel as hero on a one-colour ground, with light doing the work\"}}},\"motion\":{\"action\":\"The big white dome of milk slowly swells a little higher above the steel rim and settles back, in one steady repeating breath, never spilling.\",\"still\":\"The aqua wall, the pot, the hand and all type stay still.\"},\"echo\":{\"element\":\"The steel pot of milk\",\"s3\":\"The same pot, now tilted in two hands, pours a smooth stream of milk into a steel tumbler.\"}}],\"chosen\":\"c\",\"why\":\"The milk pot tells both halves of the news in one familiar object: the flame is down, but the level is still over the rim. It leaves a plain wall for the type, and its movement is one large thing in place. Option a is charming but needs a second look to decode.\"},\"strategy\":\"## Idea\\nThe flame is down, but the milk is still over the rim. US inflation eased to 3.8% from 3.9%, and the target is 2%.\\n\\n## Why this picture tells the news\\n- **Flame turned down** = the easing.\\n- **Milk above the rim** = still above target. The rim is the target line, so no chart is needed.\\n- **An Indian kitchen in the morning** = a US figure seen from here, before the bell.\\n\\n## Palette story\\n- Aqua wall: the cooler reading. Marigold flame: the heat that remains, kept small.\\n- Plum ink replaces black and navy. Raspberry marks falls and the tension word; teal marks rises and profit.\\n- The pale yellow, peach, cobalt, mint and dark teal of recent posts rest.\\n\\n## What each slide carries\\n1. **Cover:** milk domed above the rim, low flame.\\n2. **US prices:** paper ground. Set 3.9% and 3.8% against a thin line at 2%, like a level against a rim.\\n3. **PhonePe:** the pot returns, tilted and pouring into a tumbler. ₹201 crore profit in teal, the ₹1,684 crore loss in raspberry. Say that the IPO is entirely an offer for sale.\\n4. **Gold:** orchid ground, two equal columns. Spot $3,615.88, down 0.2%; February futures $3,630.90, up 0.4%.\\n5. **Nasdaq:** paper ground, one hero figure in teal: +0.24% to 24,804.06.\\n6. **Indian Oil:** pale aqua ground. ₹3 per share is the hero; the record date, 30 December 2026, sits beside it.\\n7. **Kairosoft:** orchid ground. Today's record date leads, then ₹5.25 a share and up to ₹49.68 crore.\\n8. **Follow:** paper ground, quiet type, a small marigold accent.\\n\\n## Series rules\\n- The pot appears on slides 1 and 3 only. Later slides carry its colours and the thin rim line, not the prop.\\n- Marigold is never text. Raspberry and teal always carry a sign or a word as well as colour.\\n- One hero figure per slide, on plain ground.\\n\\n## If option a runs\\nThe roped cloud replaces the pot: hauled lower on the cover, raining into a brass pot on slide 3. Palette and rhythm stay the same.\"}"
  }
 }

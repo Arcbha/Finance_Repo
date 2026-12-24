@@ -1,0 +1,145 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "A small easing, not a relief rally: US PCE inflation 3.8% in the 12 months through November after 3.9% in October, against a 2% target. The ground is cool and the one hot colour stays small and lit.",
+  "news": "Premarket 24 Dec: GIFT Nifty 25,472.50, -0.06% at 07:50 IST; Nasdaq Composite +0.24% on Wednesday; spot gold -0.2% while US February futures rose 0.4%.",
+  "brand": "Editor bookmark 20261128-191440-shots-23 (one glass on a one-colour ground) sets the single-object staging; 20261130-173110-shots-03 (a huge cloud over a field) sets option a.",
+  "sector": "Marigold is heat: the flame, the rope and the brass, as object paint only. Teal is for rises and profit, raspberry for falls and the tension word.",
+  "moment": "Early morning before the bell: clean, even kitchen daylight on an aqua wall, with no dusk and no dark ground.",
+  "hook_word": "The claim is plum ink on aqua (about 11:1); 'still' is raspberry on aqua (about 5.2:1)."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0558"
+  ],
+  "how": "p0558 reshaped: aqua 73D2DE lightened to 9ADFE6 as the cover field; raspberry D81159 deepened to A30F4A so it reads as text; plum 8F2D56 split into a near-black plum ink 35122B and a pale orchid ground F3E6F0; teal 218380 deepened to 0B5F5D for gains; marigold FFBC42 warmed to F6AE2D for objects only."
+ },
+ "theme": "aqua-kitchen-low-flame",
+ "accent": "#F6AE2D",
+ "accent_text": "#A30F4A",
+ "accent_hi": "#C21A5C",
+ "counter": "#0B5F5D",
+ "counter_text": "#0B5F5D",
+ "counter_hi": "#0B5F5D",
+ "gain": "#0B5F5D",
+ "loss": "#A30F4A",
+ "ground": [
+  "#FAFBFC",
+  "#F3E6F0",
+  "#DDF3F5"
+ ],
+ "base": "#FAFBFC",
+ "type": "#35122B",
+ "type_soft": "#654258",
+ "scrim": "rgba(250,251,252,0.92)",
+ "hairline": "rgba(53,18,43,0.16)",
+ "roles": {
+  "aqua": {
+   "hex": "#9ADFE6",
+   "role": "The cover FIELD: the limewashed kitchen wall in c, the morning sky in a. Plum ink on it is about 11:1."
+  },
+  "marigold": {
+   "hex": "#F6AE2D",
+   "role": "OBJECT paint only: flame, rope, brass, small markers. Never text on a light ground."
+  },
+  "raspberry": {
+   "hex": "#A30F4A",
+   "role": "The tension word and every fall as text (spot gold -0.2%, GIFT Nifty -0.06%, PhonePe's earlier loss)."
+  },
+  "teal": {
+   "hex": "#0B5F5D",
+   "role": "Every rise as text (Nasdaq +0.24%, gold futures +0.4%, PhonePe's ₹201 crore profit)."
+  },
+  "orchid": {
+   "hex": "#F3E6F0",
+   "role": "Quiet inner ground that separates the aqua slides."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#35122B",
+  "wordmark": "#35122B",
+  "date": "#35122B",
+  "note": "Plum ink chrome on every slide, with no box behind Swipe. The top 124 px of the cover stays plain aqua for the wordmark."
+ },
+ "explainer": {
+  "ground": [
+   "#FAFBFC",
+   "#DDF3F5"
+  ],
+  "type": "#35122B",
+  "type_soft": "#654258",
+  "accent_role": "A30F4A for falls and the tension word",
+  "counter_role": "0B5F5D for rises and profit",
+  "hairline": "rgba(53,18,43,0.16)"
+ },
+ "seedream": "Hand-painted gouache editorial illustration, large simple shapes, soft dry-brush edges, flat aqua morning sky, white cloud with pale orchid shadows, plum darks, small marigold accents, clean even light, no text, no letters, no logos",
+ "seedream_c": "Real food-editorial photograph, plain aqua limewashed wall, brushed steel and white milk, soft window light from the left, crisp focus, small marigold flame as the only hot colour, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#9ADFE6",
+    "accent": "#F6AE2D"
+   },
+   "note": "Cover c: aqua wall, steel pot, white milk, marigold flame, plum type. Cover a: aqua sky, white cloud, marigold rope."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FAFBFC",
+    "accent": "#A30F4A"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#DDF3F5",
+    "accent": "#0B5F5D"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#F3E6F0",
+    "accent": "#A30F4A"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FAFBFC",
+    "accent": "#0B5F5D"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#DDF3F5",
+    "accent": "#0B5F5D"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#F3E6F0",
+    "accent": "#A30F4A"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#FAFBFC",
+    "accent": "#0B5F5D"
+   }
+  }
+ },
+ "rhythm": "1 aqua · 2 paper · 3 pale aqua · 4 orchid · 5 paper · 6 pale aqua · 7 orchid · 8 paper",
+ "rejected": "Pale yellow and peach (11 and 16 December), cobalt and midnight blue (11 and 16 December), mint and leaf green (10 December), dark teal (9 December), and any cream, tan or brown kitchen ground.",
+ "approved": [
+  "#35122B",
+  "#654258",
+  "#9ADFE6",
+  "#F6AE2D",
+  "#A30F4A",
+  "#C21A5C",
+  "#0B5F5D",
+  "#FAFBFC",
+  "#F3E6F0",
+  "#DDF3F5"
+ ],
+ "madeBy": "creative-director"
+}

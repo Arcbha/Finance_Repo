@@ -1,18 +1,44 @@
 {
- "id": "premarket-2026-12-24-v2",
- "started": "2026-12-24T10:35:37Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-24T10:35:37Z",
-   "note": "/premarket 2026-12-24"
+  "id": "premarket-2026-12-24-v2",
+  "started": "2026-12-24T10:35:37Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-24T10:35:37Z",
+      "note": "/premarket 2026-12-24"
+    }
+  ],
+  "command": "/premarket 2026-12-24",
+  "pipeline": "carousel",
+  "status": "open",
+  "stage": "start",
+  "updated": "2026-12-24T10:35:37Z",
+  "branch": "main",
+  "where": "github",
+  "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 1.0,
+        "weekly_pct": 0.0,
+        "minutes": 1.6
+      }
+    },
+    "tokens": {
+      "input": 2,
+      "output": 11485,
+      "cache_read": 0,
+      "cache_write": 12604,
+      "total": 24091
+    },
+    "minutes": 1.6,
+    "failovers": 0,
+    "finished": "2026-12-24T11:25:35+00:00",
+    "kind": "premarket"
   }
- ],
- "command": "/premarket 2026-12-24",
- "pipeline": "carousel",
- "status": "open",
- "stage": "start",
- "updated": "2026-12-24T10:35:37Z",
- "branch": "main",
- "where": "github"
 }

@@ -1,0 +1,193 @@
+{
+  "options": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The cloud on a rope",
+      "idea": "Inflation is a huge cloud that a woman on an Indian rooftop has hauled down a little. It has come lower, yet it still hangs well above the roof where she wants it.",
+      "beats": "Read the claim in the open sky, see the giant cloud still overhead, follow the rope to the woman, land on the dek on the plain wall.",
+      "alt": "Painted illustration of a woman on a rooftop pulling a marigold rope tied to a huge white cloud that still hangs above her in an aqua sky.",
+      "art": {
+        "prompt": "Hand-painted gouache editorial illustration, vertical 4:5. One enormous soft white cumulus cloud with pale orchid shadows hangs in the middle of the frame, between 41 and 68 percent of the height, spanning most of the width. A thick marigold rope is tied around the cloud and runs down to an Indian woman in a plum cotton sari at the right, standing behind a rooftop parapet, leaning back and pulling the rope with both hands. The cloud is clearly still high above her head. The top 40 percent is plain flat pale aqua sky, completely empty. The bottom 20 percent is the front of the parapet, a plain smooth pale orchid-white wall with no detail, completely empty. Large simple shapes, dry-brush edges, clean morning light, calm and slightly funny. No text, no letters, no logos, no birds, no kites, no balloons.",
+        "ref": [
+          "studio/editor-assets/premarket-2026-12-24-v2/taste-20261130-173110-shots-03-01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 50%"
+      },
+      "label": {
+        "text": "24 December · Open",
+        "x": 60,
+        "y": 150,
+        "size": 28
+      },
+      "claim": {
+        "lines": [
+          "US inflation dips",
+          "to 3.8%, *still*",
+          "far above 2%"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 900,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "The US central bank wants 2%. Indian",
+          "investors still have US rates to watch."
+        ],
+        "x": 60,
+        "y": 1120,
+        "w": 920,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Gouache editorial illustration",
+          "kept": "The single monumental cloud above a low horizon, and its calm scale",
+          "fresh": "The cloud is now roped and hauled by a person, over an Indian rooftop, in aqua, orchid and marigold"
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-22",
+            "20261130-173110-shots-24",
+            "20261130-173110-shots-25",
+            "20261130-173110-shots-26",
+            "20261130-173110-shots-27"
+          ],
+          "chose": null,
+          "why": "The cloud picture is the closest fit, but its cloud fills the middle and its field is textured, so the claim and dek have no quiet place. On its own it also says weather, not something pulled lower that is still too high.",
+          "taste": {
+            "from": "20261130-173110-shots-03",
+            "took": "One huge, soft, sunlit cloud as the only hero, floating over a low strip of ground"
+          }
+        }
+      },
+      "motion": {
+        "action": "The huge white cloud slowly swells and settles where it hangs, in one steady repeating breath, while the rope stays taut.",
+        "still": "The sky behind the claim, the woman, the parapet wall behind the dek and all type stay still."
+      },
+      "echo": {
+        "element": "The roped white cloud",
+        "s3": "Seen from below, the cloud finally rains into a brass pot on the roof: a dry spell turned."
+      }
+    },
+    {
+      "id": "c",
+      "kind": "wild",
+      "title": "Milk above the rim",
+      "idea": "Every Indian kitchen knows this moment: the flame is turned down, but the milk still stands above the rim. The rim is the 2% target, and the milk is inflation at 3.8%.",
+      "beats": "Read the claim on the plain wall, get the figures in the dek, then meet the big white dome of milk still over the edge and the low flame under it.",
+      "alt": "Photograph of a steel pot on a gas stove, with boiling milk domed above the rim over a low flame, against an aqua kitchen wall.",
+      "art": {
+        "prompt": "Real food-editorial photograph, vertical 4:5, eye-level view. A large plain brushed-steel Indian milk pot sits on a simple gas burner in the lower 43 percent of the frame, centred and very large, about 75 percent of the frame width. Boiling white milk has risen into one big smooth frothy dome that stands clearly above the steel rim, held at the edge, not spilling. Under the pot is a low, small marigold-orange flame. At the lower right a hand rests on the burner knob, having just turned the flame down. The upper 56 percent of the frame is a plain pale aqua limewashed wall, evenly lit, completely empty, with no shelf, no tiles and no steam. Soft morning window light from the left, crisp focus on the milk dome and rim, natural skin and metal texture. No text, no letters, no logos, no other utensils.",
+        "ref": [],
+        "size": "1280x1600",
+        "position": "50% 100%"
+      },
+      "label": {
+        "text": "24 December · Open",
+        "x": 60,
+        "y": 150,
+        "size": 28
+      },
+      "claim": {
+        "lines": [
+          "US inflation",
+          "eases to 3.8%,",
+          "*still* too hot"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 800,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "It was 3.9% in October. The US central",
+          "bank wants 2%, so Indian investors",
+          "still watch its rates."
+        ],
+        "x": 60,
+        "y": 546,
+        "w": 900,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Real still-life photograph",
+          "kept": "One everyday object, shot large on a single-colour ground",
+          "fresh": "A pot of milk at the boil as an inflation gauge, with its rim as the target line, on an aqua kitchen wall"
+        },
+        "artwork": {
+          "offered": [
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-13",
+            "20261128-191440-shots-42"
+          ],
+          "chose": null,
+          "why": "None of these shows heat turned down while the level stays too high. The milk pot says it at a glance to an Indian reader.",
+          "taste": {
+            "from": "20261128-191440-shots-23",
+            "took": "A single vessel as hero on a one-colour ground, with light doing the work"
+          }
+        }
+      },
+      "motion": {
+        "action": "The big white dome of milk slowly swells a little higher above the steel rim and settles back, in one steady repeating breath, never spilling.",
+        "still": "The aqua wall, the pot, the hand and all type stay still."
+      },
+      "echo": {
+        "element": "The steel pot of milk",
+        "s3": "The same pot, now tilted in two hands, pours a smooth stream of milk into a steel tumbler."
+      }
+    }
+  ],
+  "chosen": "c",
+  "why": "The milk pot tells both halves of the news in one familiar object: the flame is down, but the level is still over the rim. It leaves a plain wall for the type, and its movement is one large thing in place. Option a is charming but needs a second look to decode."
+}
