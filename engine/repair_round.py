@@ -1120,8 +1120,15 @@ def one_answer(spec, n, found, patch, pack, cover):
     for fid, text in more.items():             # the figure's own fact goes on the slide's record, as gift_nifty.py does with F90
         if new & repair.numbers(text):
             add_fact(s, fid, text)
-    lost = repair.numbers(printed(old)) - repair.numbers(printed(s)) - drop
-    worse = [x for k, x in sorted({**complaints(spec, n, pack), **writing(spec, n)}.items()) if k not in before]
+    if "copy" in clean:
+        slide_build.heading_echo(s)
+    lost_now = lambda: repair.numbers(printed(old)) - repair.numbers(printed(s)) - drop  # noqa: E731
+    worse_now = lambda: [x for k, x in sorted({**complaints(spec, n, pack), **writing(spec, n)}.items()) if k not in before]  # noqa: E731
+    worse = worse_now()
+    # only too long: code cuts it, as in the first draft. "41 words on the slide (≤ 38)" bought two more requests (midday-2026-12-21-v2, E-204)
+    if worse and all(slide_build.TOO_LONG.search(x) for x in worse) and slide_build.shorten(spec, n, lambda: worse_now() or lost_now()):
+        worse = []
+    lost = lost_now()
     kept = [f for f in found if f["drop"] and set(f["drop"]) & repair.numbers(printed(s))]
     # every fault at once: told only "40 words", the next answer still printed the figure that had to go (E-166)
     why = "; ".join([f"lost figure(s) {sorted(lost)[:3]}"] * bool(lost) + ["adds: " + "; ".join(worse)[:400]] * bool(worse)
