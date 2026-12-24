@@ -11,7 +11,8 @@ scratch copy and stand-ins. Nothing is bought, pushed or published, and no page 
 
 studio/fixtures/<slug>/
   case.json      about (what the case is for) · articles (names in news/inbox) or post (a built post whose articles and paid answers
-                 are kept) · closes {index: {before, open, close}} (post-market) · like (the slug whose switches it runs with)
+                 are kept) · closes {index: {before, open, close}} (post-market) · symbols {company: NSE symbol}
+                 where no article prints it · like (the slug whose switches it runs with)
   menu.json      a deep dive's menu
   candidates.json, files/   a pre-market case: the morning's shortlist, and what the post folder already holds (the GIFT Nifty reading)
   web.json       every page the first stages read: articles, feeds, index charts; any other page is refused, as a blocked site is
@@ -157,6 +158,11 @@ def save(slug):
             market_gate.read_close(name, day, fetch)
     if spec.get("closes"):
         raw[read(morning.CFG)["feeds"][0]["url"]] = "<rss><channel>" + "\n".join(items) + "</channel></rss>"     # one feed answers, the rest refuse
+    for name, symbol in (spec.get("symbols") or {}).items():      # Yahoo's answer to edition_flow.ticker_for; no article prints it
+        def fetch(url, name=name, symbol=symbol):
+            raw[url] = json.dumps({"quotes": [{"symbol": f"{symbol}.NS", "longname": name}]})
+            return raw[url]
+        ef.ticker_for(name, fetch)
     write(case / "web.json", {"read": pages, "fetch": raw})
     print(f"{slug}: {len(pages)} article(s), {len(raw)} data page(s)")
 

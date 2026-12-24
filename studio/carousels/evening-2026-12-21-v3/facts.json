@@ -1,0 +1,205 @@
+{
+ "slug": "evening-2026-12-21-v3",
+ "at": "2026-12-24T12:02:57",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "On 18 December 2026, Belrise Industries agreed to buy 100% of Audeline Investments, the holding company of AE Group (Aercal), for €90.82 million in cash, subject to contractual price adjustments.",
+   "who": "Investors tracking Belrise's aerospace and defence foray",
+   "sources": [
+    "S01",
+    "S03",
+    "S05"
+   ],
+   "background": "Belrise Industries is an Indian auto-parts maker; AE Group is a Spanish aerostructures manufacturer",
+   "figures": [
+    "100%",
+    "90.82million"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01",
+    "S03",
+    "S05"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "The acquisition will be carried out through Belrise UK Holdings, a step-down wholly owned subsidiary, which signed the share purchase agreement to acquire 100% of Audeline Investments from CAPZA.",
+   "who": "Investors and shareholders of Belrise Industries",
+   "sources": [
+    "S01",
+    "S03",
+    "S05"
+   ],
+   "background": "CAPZA is a European private investment platform that invested in Aercal in 2022",
+   "figures": [
+    "100%"
+   ],
+   "verified_in": [
+    "S01",
+    "S03"
+   ],
+   "cited": [
+    "S01",
+    "S03",
+    "S05"
+   ],
+   "status": "OK",
+   "reason": "corroborated"
+  },
+  {
+   "id": "F03",
+   "text": "Audeline Investments' consolidated turnover was €25.74 million in calendar 2024, rising to €31.27 million in calendar 2025.",
+   "who": "Investors assessing the target's growth",
+   "sources": [
+    "S02",
+    "S03"
+   ],
+   "why": "Aercal's revenue grew after CAPZA's investment in 2022",
+   "figures": [
+    "25.74million",
+    "31.27million"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S03"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F04",
+   "text": "Completion of the acquisition is expected in about six months, subject to customary closing conditions and regulatory approvals.",
+   "who": "Investors waiting for the deal to close",
+   "sources": [
+    "S02",
+    "S01"
+   ],
+   "why": "The transaction remains subject to customary closing conditions and regulatory approvals",
+   "background": "The deal was signed on 18 December 2026",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F05",
+   "text": "AE Group is Spain's largest tier-1 manufacturer of aircraft skins and has expertise in aircraft skin and profile stretching, sheet metal forming, machining, surface treatment and painting.",
+   "who": "Investors evaluating what aircraft skin manufacturing adds to Belrise",
+   "sources": [
+    "S01"
+   ],
+   "why": "AE Group brings more than three decades of complex aerostructures expertise",
+   "background": "AE Group supplies components for civil and defence aviation programmes",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F06",
+   "text": "AE Group's estimated EBITDA margin is above 30%, compared with Belrise's manufacturing margin of 13.5% in the second quarter.",
+   "who": "Investors comparing profitability of the target and Belrise",
+   "sources": [
+    "S03"
+   ],
+   "why": "Since CAPZA's investment in 2022, Aercal's EBITDA increased fourfold",
+   "figures": [
+    "13.5%",
+    "30%"
+   ],
+   "verified_in": [
+    "S03"
+   ],
+   "cited": [
+    "S03"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F07",
+   "text": "For financial year 2027, AE Group estimates revenue of €43 million, EBITDA of €14 million and a margin of 32.6%.",
+   "who": "Investors projecting the deal's contribution to Belrise",
+   "sources": [
+    "S03"
+   ],
+   "background": "AE Group is a Spanish aerostructures manufacturer acquired by Belrise",
+   "figures": [
+    "14million",
+    "32.6%",
+    "43million"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S03"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F08",
+   "text": "Belrise's aerospace and defence business has a medium-term target of over 10% of manufacturing revenue in 12 to 18 months.",
+   "who": "Investors tracking Belrise's diversification",
+   "sources": [
+    "S03"
+   ],
+   "figures": [
+    "10%",
+    "12",
+    "18"
+   ],
+   "verified_in": [
+    "S03"
+   ],
+   "cited": [
+    "S03"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F09",
+   "text": "Belrise Industries shares closed at ₹279 on 21 December 2026, up 15.6%, the stock's biggest single-day gain since its listing.",
+   "who": "Retail investors following the stock",
+   "sources": [
+    "S05"
+   ],
+   "why": "Investors cheered the company's expansion into the aerospace and defence sectors",
+   "figures": [
+    "15.6%",
+    "279"
+   ],
+   "verified_in": [
+    "S05"
+   ],
+   "cited": [
+    "S05"
+   ],
+   "status": "OK",
+   "reason": "article"
+  }
+ ],
+ "usage": {
+  "input_tokens": 2752,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1159,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}

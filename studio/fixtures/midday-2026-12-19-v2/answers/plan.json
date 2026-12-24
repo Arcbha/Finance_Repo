@@ -1,0 +1,212 @@
+{
+ "slides": [
+  {
+   "n": 1,
+   "component": "HOOK",
+   "cite": "F01",
+   "who": "Vedanta Aluminium",
+   "heading": "Vedanta Aluminium fell 33%, yet an index wants it",
+   "dek": "An index buys by rule, not by opinion.",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a stack of aluminium ingots",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   }
+  },
+  {
+   "n": 2,
+   "component": "LOCK-IN",
+   "cite": "F02",
+   "who": "Vedanta Aluminium",
+   "heading": "Vedanta Aluminium closed at ₹349.80 on Friday",
+   "dek": "The shares fell 4.19% that day. So why does an index want it?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a single aluminium ingot",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "number",
+   "pays": "the price today",
+   "openLine": "So why does an index want it?"
+  },
+  {
+   "n": 3,
+   "component": "BODY 1",
+   "cite": "F03",
+   "who": "Vedanta Aluminium",
+   "heading": "Index funds may buy about $320 million of shares",
+   "dek": "Vedanta Aluminium joins a world index, so funds that copy it must buy. Where did this company come from?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "rolls of aluminium sheet in a warehouse",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "quote",
+   "pays": "who must buy",
+   "openLine": "Where did this company come from?"
+  },
+  {
+   "n": 4,
+   "component": "REHOOK 1",
+   "cite": "F04",
+   "who": "Vedanta Aluminium",
+   "heading": "Vedanta Aluminium listed on 15 June 2026",
+   "dek": "Its parent had split into four listed businesses. Who owns the new share?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "four metal blocks in a row",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "chart",
+   "pays": "its short history",
+   "openLine": "Who owns the new share?"
+  },
+  {
+   "n": 5,
+   "component": "BODY 2",
+   "cite": "F05",
+   "who": "Vedanta Aluminium",
+   "heading": "Nearly 20 lakh small investors own 11.3%",
+   "dek": "Vedanta Aluminium shareholders like these feel each fall. How low did it go?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a crowd of blank share folders",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "versus",
+   "pays": "who is in it",
+   "openLine": "How low did it go?"
+  },
+  {
+   "n": 6,
+   "component": "BODY 3",
+   "cite": "F06",
+   "who": "Vedanta Aluminium",
+   "heading": "The low so far is ₹334.20, set in October",
+   "dek": "Vedanta Aluminium trades only a little above it.",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a smelter furnace at dusk",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "photo",
+   "pays": "the evidence"
+  },
+  {
+   "n": 7,
+   "component": "CLOSING",
+   "cite": "F07",
+   "who": "Vedanta Aluminium",
+   "heading": "The board meets on 22 December on a buyback",
+   "dek": "Vedanta Aluminium has given no price or size yet.",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "an empty boardroom table",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "sentence",
+   "pays": "the date to watch"
+  },
+  {
+   "n": 8,
+   "component": "CTA",
+   "dek": "Follow The Rupee Magazine to see if Vedanta Aluminium buys back its shares."
+  }
+ ],
+ "structure": {
+  "HOOK": "Vedanta Aluminium fell 33%, yet an index wants it",
+  "LOCK-IN": {
+   "type": "contrast",
+   "text": "Vedanta Aluminium closed at ₹349.80 on Friday"
+  },
+  "BODY 1": {
+   "slides": [
+    3
+   ],
+   "insight": "The funds buy because a list changed, not because the company did"
+  },
+  "REHOOK 1": "Vedanta Aluminium listed on 15 June 2026",
+  "BODY 2": {
+   "slides": [
+    5,
+    6
+   ],
+   "insight": "A small-investor share meets big rule-bound money"
+  },
+  "CLOSING": "The board meets on 22 December on a buyback",
+  "CTA": "See what the board decides"
+ },
+ "picks": [
+  {
+   "key": "F01",
+   "why": "explains the story"
+  },
+  {
+   "key": "F02",
+   "why": "explains the story"
+  },
+  {
+   "key": "F03",
+   "why": "explains the story"
+  },
+  {
+   "key": "F04",
+   "why": "explains the story"
+  },
+  {
+   "key": "F05",
+   "why": "explains the story"
+  },
+  {
+   "key": "F06",
+   "why": "explains the story"
+  }
+ ],
+ "caption": "Funds must buy what an index adds. That says little about the company.",
+ "follow": {
+  "slide3": "Follow The Rupee Magazine for who must buy next",
+  "last": "See what the board decides"
+ },
+ "deep": {
+  "lens": "stock",
+  "shape": "zoom",
+  "shapeWhy": "buying by rule against selling by choice",
+  "companies": [
+   "Vedanta Aluminium Metal Limited"
+  ],
+  "effect": {
+   "slide": 3,
+   "text": "Index funds may buy about $320 million of shares"
+  },
+  "insight": {
+   "line": "The funds buy because a list changed, not because the company did",
+   "slide": 3
+  },
+  "dinnerNumber": {
+   "text": "₹349.80",
+   "slide": 2
+  },
+  "rupeeMaths": {
+   "text": "The low so far is ₹334.20, set in October",
+   "slide": 6
+  },
+  "screenshot": {
+   "slide": 3,
+   "why": "one rule explains the buying"
+  }
+ }
+}

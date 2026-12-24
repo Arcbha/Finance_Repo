@@ -25,3 +25,36 @@ class Backs(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+GOLD = """# Gold rates fluctuations impact: lenders' shares - JPMorgan warns of worst quarter in 20 yrs
+2026-12-17
+
+Global investment firm JPMorgan has warned that the correction could weigh on loan growth. The US Federal Reserve may act in January.
+The brokerage estimates that domestic gold prices could decline around 10% quarter-on-quarter during the December quarter.
+
+JPMorgan noted that gold-loan lender shares had declined 7–17% quarter-to-date. Infosys expects revenue to grow 4%."""
+
+
+def test_a_broker_only_reports_the_figure():
+    """rehearsal of the gold-loan story, 2026-12-24 (E-220)"""
+    import fact_pack
+    ok = lambda t: fm.backs(t, GOLD, fact_pack.NOT_FIGURES)  # noqa: E731
+    assert ok("JPMorgan estimates domestic gold prices could decline around 10% quarter-on-quarter")
+    assert not ok("JPMorgan estimates domestic gold prices could rise around 10% quarter-on-quarter")
+    assert not ok("TCS expects revenue to grow 4%")
+
+
+def test_both_ends_of_a_range_are_figures():
+    import fact_pack
+    assert fm.ranges("shares fell 7–17% and paid ₹7-8 crore in 2025-26") == "shares fell 7% to 17% and paid ₹7 crore to ₹8 crore in 2025-26"
+    assert fact_pack.norm_figs("up 5-7%") == {("5", "%"), ("7", "%")}
+    assert [f["dir"] for f in fm.read("The stock rose 5-7%")] == ["+", "+"]
+    assert fact_pack.plain_rows([{"text": "Lender shares fell 7-17%"}])[0]["text"] == "Lender shares fell 7% to 17%"
+
+
+def test_a_sentence_about_the_articles_company_need_not_name_it():
+    import fact_pack
+    src = "# Rico Auto Industries stock in fast lane\n2026-12-16\n\nShipments are likely to return to normal sea-freight mode from the middle of Q3."
+    assert fact_pack.stated("Rico Auto Industries shipments are likely to return to normal sea-freight mode from the middle of Q3", src)
+    assert not fact_pack.stated("Rico Auto Industries shipments are likely to stay on air freight until the middle of next year", src)
