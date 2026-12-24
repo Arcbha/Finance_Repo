@@ -1395,7 +1395,9 @@ def negative_lines(s):
 MOVED = re.compile(r"\b(?:rose|rises?|risen|fell|falls?|fallen|gained|gains?|lost|loses?|jumped|jumps?|climbed|climbs?|dropped|drops?|"
                    r"slipped|slips?|grew|grows?|grown|declined|declines?|surged|surges?|slid|slides?|plunged|plunges?|soared|soars?|"
                    r"tumbled|tumbles?|eased|eases?|advanced|advances?|increased|increases?|decreased|decreases?|up|down)\s+"
-                   r"(?:by\s+|about\s+|nearly\s+|almost\s+|over\s+)?[+−-]?\d[\d.,]*\s?%", re.I)
+                   r"(?:by\s+|about\s+|nearly\s+|almost\s+|over\s+)?"
+                   r"(?:[₹$]?\d[\d.,]*(?:\s+points?)?(?:,?\s+or\s+|\s*\())?"          # "gained 58.08 points, or 0.24%" is the same move (test 41)
+                   r"[+−-]?\d[\d.,]*\s?%|%\s+(?:from|above|below|vs\.?|versus)\s+(?:its|the|their|previous)\b[^.]*\bclose\b", re.I)
 
 
 def english_problems(s, texts):
