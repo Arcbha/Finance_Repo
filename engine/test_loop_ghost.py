@@ -1,40 +1,82 @@
-"""a Seedance take that never comes back to its opening (engine/poster.py, E-146): the cut used to dissolve two poses into each other"""
+"""one bought take, several free cuts (engine/loop_cut.py, E-223). A take that never comes back to its opening used to be dissolved into
+it, so two poses stood there see-through (E-146, premarket-2026-12-24)"""
+import json
+
 import numpy as np
 
+import loop_cut
 import poster
+import still_cover
 
 
 def take(rise):
-    """100 frames: a dark block that rises `rise` px and stays up"""
+    """100 frames: a dark disc that rises `rise` px and stays up"""
+    yy, xx = np.mgrid[0:270, 0:216]
     out = []
     for k in range(100):
         f = np.full((270, 216, 3), 200.0, np.float32)
         y = 150 - int(rise * min(1, k / 50))
-        f[y:y + 80, 40:160] = 40
+        f[(yy - y - 40) ** 2 + (xx - 100) ** 2 < 45 ** 2] = 40
         out.append(f)
     return out
 
 
-def test_the_ghost_is_measured_before_the_dissolve():
-    far, near = take(120), take(4)
-    end = lambda fr: poster.changed_share(fr[len(poster.loop_unit([f.copy() for f in fr])[0]) - 1], fr[0])  # noqa: E731
-    assert end(far) > poster.GHOST_MAX > end(near)
+WORDS = np.zeros((270, 216), bool)
+WORDS[30:60, 40:160] = True
 
 
-def test_a_subject_behind_the_words_is_measured_in_the_worst_frame():
-    words = np.zeros((270, 216), bool)
-    words[30:60, 40:160] = True
+def names(fr, action="the mitt folds", mode="cycle", clear=None):
+    return [x[0] for x in loop_cut.options(fr, action, mode, 25, clear)]
+
+
+def test_only_a_take_that_comes_back_or_a_flow_is_dissolved():
+    away = take(120)
+    home = away[:50] + away[:50][::-1]
+    assert "dissolve" not in names(away) and "dissolve" not in names(away, mode="pingpong")
+    assert names(home)[0] == "dissolve" and names(away, "water pours over the gate")[0] == "dissolve"
+
+
+def test_a_cut_shows_the_takes_own_frames_and_starts_and_ends_at_the_cover():
     fr = take(120)
-    assert max(poster.changed_share(f, fr[0], words) for f in fr) > poster.CROSS_MAX
-    assert max(poster.changed_share(f, fr[0], words) for f in take(20)) == 0
+    unit = loop_cut.back(fr[:40])
+    assert unit[0] is fr[0] and np.abs(unit[-1] - fr[0]).mean() < 5
+    assert all(any(f is x for x in fr) for f in unit)           # never a mix of two: that is the see-through double
+    grey = [f.mean(2) for f in unit]
+    assert poster.loop_alive(grey) >= poster.LOOP_ALIVE
 
 
-def test_the_part_of_a_take_before_its_subject_reaches_the_words_is_kept():
-    """premarket-2026-12-23 run 6: two takes let the balloon take off through the headline; their first swell is a good loop (E-159)"""
+def test_the_words_are_a_turning_point_and_no_cut_is_offered_twice():
     fr = take(120)
-    unit, seam = poster.loop_unit([f.copy() for f in fr[:18]], "pingpong", slow=poster.KEPT_SLOW)
-    words = np.zeros((270, 216), bool)
-    words[30:60, 40:160] = True
-    assert len(unit) == round(2 * 17 * poster.KEPT_SLOW) and seam < poster.SEAM_MAX
-    assert max(poster.changed_share(f, fr[0], words) for f in unit) == 0 < max(poster.changed_share(f, fr[0], words) for f in fr)
-    assert poster.KEPT_TOUCH < poster.CROSS_MAX and poster.KEPT_MIN >= 12
+    clear = next(k for k, f in enumerate(fr) if poster.changed_share(f, fr[0], WORDS) > poster.KEPT_TOUCH)
+    ways = loop_cut.options(fr, "the balloon swells", "cycle", 25, clear)
+    kept = dict(ways)["up to the words and back"]
+    assert kept == clear and max(poster.changed_share(f, fr[0], WORDS) for f in fr[:kept]) <= poster.KEPT_TOUCH
+    ends = [e for _, e in ways]
+    assert len({*ends}) == len(ends)
+
+
+def test_a_cut_behind_the_words_is_refused_and_a_shorter_one_passes():
+    yy, xx = np.mgrid[0:270, 0:216]
+    fr = [np.where(((yy - 190) ** 2 + (xx - 100) ** 2 < (45 + 1.4 * k) ** 2)[..., None], 40, 200).astype(np.float32).repeat(3, 2)
+          for k in range(100)]                                      # a balloon that swells until it stands behind the words
+    plate = fr[0]
+    full = np.where(WORDS[..., None], 0, plate).astype(np.float32)
+    ok = lambda way: poster.cut_passes(poster.cut_frames(fr, way, 25), full, plate, WORDS, True)  # noqa: E731
+    assert not ok(("there and back", 100)) and ok(("its opening and back", 24))
+
+
+def cover(tmp_path, **made):
+    (tmp_path / "poster.json").write_text(json.dumps({"motion": {"action": "x", "review": "fail: a double"}}))
+    (tmp_path / "loop.json").write_text(json.dumps({"engine": "seedance", "model": "seedance-1-0-pro-fast-251015", **made}))
+    return tmp_path
+
+
+def test_a_refused_clip_gets_its_next_cut_and_the_last_one_a_still(tmp_path):
+    d = cover(tmp_path, cuts_left=[2, 3])
+    assert still_cover.next_cut(d) == 2 and not still_cover.spent(d)
+    d = cover(tmp_path, cuts_left=[])
+    assert still_cover.next_cut(d) is None and still_cover.spent(d)
+    d = cover(tmp_path)                                             # made before there were cuts
+    assert still_cover.next_cut(d) == 0 and not still_cover.spent(d)
+    d = cover(tmp_path, model="soft-motion")                        # nothing was bought yet: the first clip may be
+    assert not still_cover.filmed(d) and not still_cover.spent(d)
