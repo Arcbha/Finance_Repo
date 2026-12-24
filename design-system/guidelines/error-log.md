@@ -2213,3 +2213,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - **Cause:** the name check knew one company per first word. A row's `note` was planned, counted and never drawn (compose.py prints name, value, change), so the explanation was lost. The affected group had to stand word for word on each slide.
 - **Rule:** what a check refuses and the writer may not touch is code's to put right, before the first call. A field the plan writes must have a cell that prints it.
 - **Check:** `engine/test_edition_plan.py` (the six tests of test 34).
+
+## E-228 · 2026-12-24 · The cover call was paid, then its headline stopped the post at the dry run
+
+- **Symptom:** test 33's third run (premarket-2026-12-17-v2) passed slide words, copy, the Opus cover call and layout, then stopped at the dry run: option c's headline "Three falls. Now the open." names nothing a reader can check (gate "Writing: named, one home, no gloss").
+- **Cause:** the cover call's own validation (`creative_director.problems`) never read the option headlines against `editorial.headline_issues`; only the dry run did, after the call was paid and could no longer correct itself.
+- **Rule:** `creative_director.cover_headlines` holds every option's headline to the same check inside the cover call, so the call's correction settles it before layout and the dry run. Test: `engine/test_cover_headline.py`.
