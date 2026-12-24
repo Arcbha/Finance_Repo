@@ -1,0 +1,22 @@
+{
+  "step": "slides",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "deepseek",
+      "seconds": 21.4,
+      "rc": 0
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/facts.json": "8bf9415f237d56330e9bac361e9fdf1bc214fb0deba159798f5308c49c859b43",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/carousel.json": "eb6ebeb8b8f048d0a051be97481aad74e1907a332aa6e9d9b60a1fd87150d1c0"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/carousel.json": "eb6ebeb8b8f048d0a051be97481aad74e1907a332aa6e9d9b60a1fd87150d1c0"
+  },
+  "at": "2026-12-24T01:42:17+00:00",
+  "req": "build-20261224-070248-premarket-2026-12-24",
+  "attempt": "51483726494.1"
+}

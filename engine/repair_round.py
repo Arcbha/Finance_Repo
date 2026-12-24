@@ -1354,7 +1354,7 @@ def after_failure(slug, stage, d=None):
             renewed = []
             fixed, left = [], [finding("engine", f"the repair was taken back, it opened: {'; '.join(new)[:200]}")] + found
         elif stage == "review" and nothing_printed(d, seen):   # every export as it was: a second look would judge the same post again
-            cj.write_text(before)                                  # (test 30, midday-2026-12-21-v2: 50k tokens for new findings, E-198)
+            cj.write_text(before)                                  # (test 30, midday-2026-12-21-v2: 50k tokens for new findings, E-200)
             saved.back()
             renewed, fixed, left = [], [], [{**f, "what": f"{f['what']} [the new words did not reach the printed slide]"} for f in found]
         else:

@@ -1,8 +1,8 @@
-# Readiness · premarket-2026-12-24 · 2026-12-24T00:45+05:30
+# Readiness · premarket-2026-12-24 · 2026-12-24T07:48+05:30
 
 **optimised trial** · model calls for this report: 0
 
-Deployed: `f434094` build-now: revise premarket-2026-12-23 (2026-12-23T23:50:28+05:30)
+Deployed: `1b7deda5` build-now: running build-20261224-074312-premarket-2026-12-24 (2026-12-24T07:47:02+05:30)
 
 ## Deployed pieces
 - ✓ PR 4 · execution limits (Sol/Sonnet/Opus)
@@ -24,6 +24,7 @@ Deployed: `f434094` build-now: revise premarket-2026-12-23 (2026-12-23T23:50:28+
 - copy: Python
 - creative: Opus, structured call (≤ 2)
 - layout: Python
+- dry: Python
 - options: Seedream pictures, ordered by Python
 - pick: Python
 - art: Seedream pictures, ordered by Python
@@ -49,12 +50,12 @@ Deployed: `f434094` build-now: revise premarket-2026-12-23 (2026-12-23T23:50:28+
 - provider missing → waiting-provider (no Sol/Claude coordinator)
 
 ## Providers
-- DeepSeek: key on · balance 6.64 USD · ok
-- Claude tokens: configured in build-now
+- DeepSeek: key off · balance —  · no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)
+- Claude tokens: CLAUDE_TOKEN_B
 - Codex: {"login": true}
 
 ## Market data
-- session 2026-12-23 · mode observe · in: Nifty 50 25526.00 (-0.14%), Sensex 82815.05 (-0.56%)
+- session 2026-12-23 · mode observe · in: Nifty 50 25526.00 (+0.24%), Sensex 82815.05 (-0.02%)
 
 ## Limits
 - plan: ['sol', 'claude-sonnet'] ≤ 2 calls, ≤ 1 turns
@@ -64,3 +65,6 @@ Deployed: `f434094` build-now: revise premarket-2026-12-23 (2026-12-23T23:50:28+
 
 ## Legacy paths still enabled
 - none
+
+## Warnings
+- DeepSeek: no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)

@@ -1,0 +1,155 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "A calm, on-target morning: US growth matched expectations and GIFT Nifty is almost flat at -0.06%. The ground is cool and quiet, with one hot object.",
+  "news": "Pre-market 24 Dec: US economy grew 4.3% in the third quarter of 2026, matching expectations; RBI rejected 182-day and 364-day bill bids; liquidity deficit ₹3.52 lakh crore.",
+  "brand": "Taste sheet: single loud objects on clean seamless colour, and the ribbon dancer's candy shapes on a pale ground.",
+  "sector": "tangerine = the American number as object paint; violet = India's rates and bonds",
+  "moment": "pre-market: soft early lavender light, no dusk and no dark ground",
+  "hook_word": "'expected' and 'march' in burnt orange on lavender (about 4.9:1), the rest in plum ink (about 11.8:1)"
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0546",
+   "p0010"
+  ],
+  "how": "p0546: violet 7209B7 is tinted far up into the lavender cover field and greyed into 5B2BB0 for the counter. p0010: orange FF5400 is softened to FF6B2C for objects and burnt down to A02E00 for text. The pinks, blues and yellow of both seeds are left out."
+ },
+ "theme": "lavender-morning-tangerine-catch",
+ "accent": "#FF6B2C",
+ "accent_text": "#A02E00",
+ "accent_hi": "#FF6B2C",
+ "counter": "#5B2BB0",
+ "counter_text": "#5B2BB0",
+ "counter_hi": "#5B2BB0",
+ "gain": "#0B5F4A",
+ "loss": "#A3123A",
+ "ground": [
+  "#FBFAFE",
+  "#EDE6FB",
+  "#FFE9DF"
+ ],
+ "base": "#FBFAFE",
+ "type": "#21123A",
+ "type_soft": "#54466E",
+ "scrim": "rgba(251,250,254,0.92)",
+ "hairline": "rgba(33,18,58,0.16)",
+ "roles": {
+  "lavender": {
+   "hex": "#DCCFF7",
+   "role": "cover FIELD and the seamless backdrop of series pictures; plum ink about 11.8:1"
+  },
+  "tangerine": {
+   "hex": "#FF6B2C",
+   "role": "OBJECT paint only: the mitt, the drum major's coat, chart marks; never small text"
+  },
+  "burnt_orange": {
+   "hex": "#A02E00",
+   "role": "the tension word and key figures as text"
+  },
+  "violet": {
+   "hex": "#5B2BB0",
+   "role": "India's side of the story: RBI, bank funds and corporate bonds, as text and bars"
+  },
+  "crimson": {
+   "hex": "#A3123A",
+   "role": "falls and shortfalls as text"
+  },
+  "pine": {
+   "hex": "#0B5F4A",
+   "role": "rises and easing as small text only, never a ground"
+  },
+  "blush": {
+   "hex": "#FFE9DF",
+   "role": "warm relief ground for slides 4 and 7"
+  }
+ },
+ "chromeColors": {
+  "swipe": "#21123A",
+  "wordmark": "#21123A",
+  "date": "#21123A",
+  "note": "Plum ink chrome on every slide, no box behind Swipe. The top band of both covers is plain lavender."
+ },
+ "explainer": {
+  "ground": [
+   "#FBFAFE",
+   "#EDE6FB"
+  ],
+  "type": "#21123A",
+  "type_soft": "#54466E",
+  "accent_role": "A02E00 for US figures and key words",
+  "counter_role": "5B2BB0 for Indian rates and bonds",
+  "hairline": "rgba(33,18,58,0.16)"
+ },
+ "seedream": "Flat editorial illustration with bold rounded candy-like shapes, crisp edges and very light paper grain, on a plain pale lavender #DCCFF7 ground with generous empty space. Limited palette of tangerine #FF6B2C, violet #5B2BB0, deep plum #21123A and clean white. One large subject, no text, no letters, no logos.",
+ "seedream_c": "Real studio still-life photograph, one large object on a plain seamless pale lavender #DCCFF7 backdrop, soft early-morning side light, one gentle shadow, crisp tactile leather and stitching, tangerine #FF6B2C as the only hot colour, generous empty space, no text, no letters, no logos.",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#DCCFF7",
+    "accent": "#FF6B2C"
+   },
+   "note": "cover c: lavender studio, tangerine mitt, white ball. cover a: lavender field, tangerine and violet drum major."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FBFAFE",
+    "accent": "#A02E00"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#EDE6FB",
+    "accent": "#5B2BB0"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#FFE9DF",
+    "accent": "#A02E00"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#EDE6FB",
+    "accent": "#5B2BB0"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#FBFAFE",
+    "accent": "#5B2BB0"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#FFE9DF",
+    "accent": "#A02E00"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#EDE6FB",
+    "accent": "#5B2BB0"
+   }
+  }
+ },
+ "rhythm": "1 lavender · 2 paper · 3 pale lilac · 4 blush · 5 pale lilac · 6 paper · 7 blush · 8 pale lilac",
+ "rejected": "Cobalt and navy, pale blue, butter yellow, mint green and dark teal all rest because the recent sheet carries them. Tan and natural brown leather are out as earth tones, so the mitt is dyed tangerine.",
+ "approved": [
+  "#21123A",
+  "#54466E",
+  "#DCCFF7",
+  "#FBFAFE",
+  "#EDE6FB",
+  "#FFE9DF",
+  "#FF6B2C",
+  "#A02E00",
+  "#5B2BB0",
+  "#0B5F4A",
+  "#A3123A"
+ ],
+ "madeBy": "creative-director"
+}

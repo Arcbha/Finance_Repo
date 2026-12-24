@@ -143,7 +143,7 @@ def clip_seen(pdir):
 
 def standing_motion(slug, data):
     """a clip that passed is not judged anew while it is the same clip: test 30 of midday-2026-12-21-v2 failed one that had passed three
-    times, and a second clip would have been bought (E-198)"""
+    times, and a second clip would have been bought (E-200)"""
     got, mo = motion_part(slug), data.get("motion")
     review = str((mo or {}).get("review") or "") if isinstance(mo, dict) else ""
     if not got or not review or review.lower().startswith("pass"):

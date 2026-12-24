@@ -89,7 +89,7 @@ def facts(slug):
     if not p.exists() and (folder(slug) / "notes.md").exists():
         fact_pack.parse(slug)
     rows = json.loads(p.read_text()).get("facts", []) if p.exists() else []
-    pack = {r["id"]: r for r in rows if r.get("id")}
+    pack = {r["id"]: r for r in fact_pack.plain_rows(rows) if r.get("id")}      # a pack saved before E-198 still says basis points
     return {**market_rows(slug, pack), **pack}
 
 
@@ -326,7 +326,43 @@ def check_all(spec, nums, pack, allowed):
         for n, p in early_checks.words(sl).items():
             if n in nums:
                 bad.setdefault(n, []).extend(x for x in p if x not in bad.get(n, []))
+        import clear_copy
+        import voice
+        pages = voice.corpus()
+        for n in nums:                                 # the body alone: the plan's heading and dek are not this call's to change
+            for _, x in voice.copied("\n".join(clear_copy.body(sl[n - 1])), pages):
+                bad.setdefault(n, []).append(f"“{x}” stands in a newspaper page we keep: say it in other words")
+        import edition
+        if edition.applies(spec["slug"], spec):         # the dry run stops the post on these: the writer gets its rounds first
+            for n, t in edition.unexplained(sl):
+                if n in nums:
+                    bad.setdefault(n, []).append(f"explain {t} at first use, in the sentence that uses it, or write it in plain words")
     return bad
+
+
+def plain_terms(slug, spec, pack, allowed):
+    """terms the render's Edition copy check wants explained, put right by code (E-198) → [what changed]"""
+    import edition
+    import fact_pack
+    done = []
+
+    def plain(v):
+        if isinstance(v, str):
+            return fact_pack.plain_points(v)
+        return [plain(x) for x in v] if isinstance(v, list) else {k: plain(x) for k, x in v.items()} if isinstance(v, dict) else v
+    for n, s in enumerate(spec["slides"][:-1], 1):
+        for k in ("fact", "title", "heading", "dek", "sub", "copy", "rows", "bullets", "items", "lockedCopy"):
+            if k in s and (new := plain(s[k])) != s[k]:
+                s[k] = new
+                done += [f"slide {n}: basis points as percentage points"] if k != "fact" else []
+    if edition.applies(slug, spec):
+        def bad(n):
+            s = spec["slides"][n - 1]
+            return [*check_all(spec, [n], pack, allowed).get(n, []), *edition.copy_errors(n, {**s, "fact": s.get("fact") or ""})]
+        done += [f"slide {n}: {t} explained in a bracket" for n, t in edition.explain(spec["slides"], bad).items()]
+    for x in dict.fromkeys(done):
+        print(f"wording put right by code: {x}")
+    return list(dict.fromkeys(done))
 
 
 def ask(msg):
@@ -675,6 +711,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
                 print(f"slide {n}: heading figure dropped from the body by code: {x}")
         for x in event_words.apply(spec["slides"], slug, pack, ask_nums) if event_words.on(slug) else []:
             print(f"wording put right by code: {x}")
+        plain_terms(slug, spec, pack, allowed)
         with_gift(slug, spec)
         was, fails = fails or {}, check_all(spec, todo, pack, allowed)
         for n in [n for n, p in fails.items() if rnd and all(TOO_LONG.search(x) for x in p)]:

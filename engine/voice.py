@@ -84,6 +84,8 @@ def grams(ws, n):
 # an institution's own name is nobody's phrase: "listed on the National Stock Exchange" was refused as lifted from a front page, and took
 # back a finished repair of six slides (run 11 of premarket-2026-12-23, E-173)
 NAMES = [n.split() for n in ("national stock exchange", "bombay stock exchange", "reserve bank of india", "securities and exchange board of india")]
+# a calendar period is nobody's phrase either: "in the third quarter" was refused as lifted from a front page (E-198)
+NAMES += [f"{n} {p}".split() for n in ("first", "second", "third", "fourth", "last", "current", "previous") for p in ("quarter", "half", "fiscal year", "financial year")]
 
 
 def as_names(ws):

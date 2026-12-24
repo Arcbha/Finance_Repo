@@ -1,0 +1,526 @@
+{
+ "facts-f3eb959cb9318ec2b3b7": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-24T01:39:29+00:00",
+  "req": "build-20261224-070248-premarket-2026-12-24",
+  "attempt": "51483726494.1",
+  "reply": {
+   "id": "b9c65c50-ba08-44ba-9fa3-7cc7d7642da8",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\n  \"facts\": [\n    {\n      \"id\": \"F01\",\n      \"text\": \"TCS will announce its board meeting for Tuesday, 12 January 2027, to consider and approve unaudited consolidated results for Q3FY27 and a third interim dividend for FY2026-27.\",\n      \"who\": \"Indian retail investors in TCS\",\n      \"sources\": [\"S06\"],\n      \"why\": \"TCS declared the board meeting date in an exchange filing on 23 December 2026.\",\n      \"background\": \"TCS is India's largest IT services company; the board approves quarterly results and interim dividends.\",\n      \"compare\": \"TCS has declared 96 dividends since 28 October 2004.\"\n    },\n    {\n      \"id\": \"F02\",\n      \"text\": \"TCS set Saturday, 16 January 2027, as the record date for its third interim dividend for FY2026-27, if declared.\",\n      \"who\": \"TCS shareholders\",\n      \"sources\": [\"S06\"],\n      \"why\": \"TCS fixed the record date in a regulatory filing for the dividend.\",\n      \"background\": \"The record date determines which shareholders are eligible for the dividend payout.\",\n      \"compare\": \"TCS declared ₹12 per share in Q1 and Q2 of FY27.\"\n    },\n    {\n      \"id\": \"F03\",\n      \"text\": \"ICICI Bank will hold its board meeting on 16 January 2027 to consider and approve unaudited standalone and consolidated results for the quarter and nine months ending 31 December 2026.\",\n      \"who\": \"Indian retail investors in ICICI Bank\",\n      \"sources\": [\"S07\"],\n      \"why\": \"ICICI Bank announced the board meeting date in a regulatory filing on 22 December 2026.\",\n      \"background\": \"ICICI Bank is a private sector lender; the board approves quarterly and nine-month financial results.\",\n      \"compare\": \"ICICI Bank reported Q2FY27 standalone net profit of ₹14,843 crore.\"\n    },\n    {\n      \"id\": \"F04\",\n      \"text\": \"ICICI Bank's trading window for designated persons, including directors and their immediate relatives, will be closed from 1 January to 18 January 2027.\",\n      \"who\": \"ICICI Bank designated persons and directors\",\n      \"sources\": [\"S07\"],\n      \"why\": \"ICICI Bank closed the trading window ahead of its Q3FY27 board meeting.\",\n      \"background\": \"The trading window restricts dealings by insiders ahead of price-sensitive results.\",\n      \"compare\": \"ICICI Bank last paid a dividend of ₹12 per equity share in August 2026.\"\n    },\n    {\n      \"id\": \"F05\",\n      \"text\": \"The RBI on Wednesday rejected bids for 182-day and 364-day Treasury bills and accepted only ₹3,625 crore for 91-day bills against a notified ₹8,000 crore.\",\n      \"who\": \"Indian bond market investors\",\n      \"sources\": [\"S09\"],\n      \"why\": \"The RBI rejected bids amid a liquidity crunch and a large government cash balance.\",\n      \"background\": \"T-bills are short-term government borrowing instruments; the RBI conducts the auctions.\",\n      \"compare\": \"The RBI's borrowing target was ₹23,000 crore.\"\n    },\n    {\n      \"id\": \"F06\",\n      \"text\": \"The banking system liquidity deficit stood at ₹3.52 lakh crore on 22 December 2026, marginally easing from ₹3.76 lakh crore a day earlier.\",\n      \"who\": \"Indian money market participants\",\n      \"sources\": [\"S09\"],\n      \"why\": \"Tax outflows and higher currency in circulation drove the liquidity deficit.\",\n      \"background\": \"The liquidity deficit is the shortfall of funds in the banking system.\",\n      \"compare\": \"The deficit was ₹3.76 lakh crore a day earlier.\"\n    },\n    {\n      \"id\": \"F07\",\n      \"text\": \"India's corporate bond market grew from ₹17.5 lakh crore in FY15 to ₹61.5 lakh crore as of September 2026.\",\n      \"who\": \"Indian corporate bond investors\",\n      \"sources\": [\"S08\"],\n      \"why\": \"The market expanded even as issuance stayed concentrated among highly rated borrowers.\",\n      \"background\": \"The corporate bond market is where companies raise debt from investors.\",\n      \"compare\": \"The market was ₹17.5 lakh crore in FY15.\"\n    },\n    {\n      \"id\": \"F08\",\n      \"text\": \"AAA- and AA-rated borrowers account for 85-90% of corporate bond issuance, according to the Economic Survey 2025-26.\",\n      \"who\": \"Indian corporate bond investors\",\n      \"sources\": [\"S08\"],\n      \"why\": \"Issuance is concentrated among highly rated borrowers, limiting access for smaller companies.\",\n      \"background\": \"Credit ratings indicate a borrower's creditworthiness in the bond market.\",\n      \"compare\": \"Barely 2% of outstanding instruments trade on a typical day.\"\n    },\n    {\n      \"id\": \"F09\",\n      \"text\": \"Foreign portfolio investors had utilised about 26.6% of their aggregate corporate bond investment limit of ₹9.9 lakh crore as of November 2026, up from 14.7% a year earlier.\",\n      \"who\": \"Foreign portfolio investors in Indian debt\",\n      \"sources\": [\"S08\"],\n      \"why\": \"The RBI removed investment ceilings for FPIs, NRIs and OCIs in eligible corporate debt.\",\n      \"background\": \"FPIs are foreign investors allowed to buy Indian corporate bonds within limits.\",\n      \"compare\": \"Utilisation was 14.7% a year earlier.\"\n    },\n    {\n      \"id\": \"F10\",\n      \"text\": \"The 10-year US Treasury yield ended at 5.01% on Wednesday, 23 December 2026.\",\n      \"who\": \"Indian investors tracking global rates\",\n      \"sources\": [\"S03\"],\n      \"why\": \"Traders maintained bets the Fed will hike rates again next month after PCE data.\",\n      \"background\": \"The 10-year Treasury yield is a benchmark for global borrowing costs.\",\n      \"compare\": \"Traders expect at least one more increase by mid-2027.\"\n    },\n    {\n      \"id\": \"F11\",\n      \"text\": \"US personal spending increased 0.3% from a month earlier in November 2026, according to the Bureau of Economic Analysis.\",\n      \"who\": \"Indian investors tracking US demand\",\n      \"sources\": [\"S03\"],\n      \"why\": \"Consumers continued to power ahead, helped by a decline in gasoline prices.\",\n      \"background\": \"Personal spending measures US consumer outlays on goods and services.\",\n      \"compare\": \"Inflation-adjusted personal spending rose 0.3% from a month earlier.\"\n    },\n    {\n      \"id\": \"F12\",\n      \"text\": \"The US economy grew 4.3% in the third quarter of 2026, matching expectations.\",\n      \"who\": \"Indian investors tracking global growth\",\n      \"sources\": [\"S02\", \"S05\"],\n      \"why\": \"Data showed the US economy grew 4.3% in the third quarter, matching expectations.\",\n      \"background\": \"US GDP growth measures the economy's quarterly expansion.\",\n      \"compare\": \"The growth matched expectations.\"\n    }\n  ]\n}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 5363,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1567,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "facts-reserve-177cfdb2f4b13aaa55a7": {
+  "step": "facts-reserve",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-24T01:40:12+00:00",
+  "req": "build-20261224-070248-premarket-2026-12-24",
+  "attempt": "51483726494.1",
+  "reply": {
+   "id": "aebccc13-731a-4b2f-8f7f-86bf2083b7a9",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\n  \"facts\": [\n    {\n      \"id\": \"F01\",\n      \"text\": \"SpaceX said on Wednesday that Ukraine never had permission to use its Starlink and Starshield services for drone warfare, and it imposed limits after learning of that use.\",\n      \"who\": \"Investors tracking SpaceX and defence technology\",\n      \"sources\": [\"S11\"],\n      \"why\": \"SpaceX imposed limits after learning Ukraine used Starlink and Starshield with drones\",\n      \"background\": \"SpaceX owns Starlink satellite internet and Starshield; contracts bar drone warfare use\",\n      \"compare\": \"\"\n    },\n    {\n      \"id\": \"F02\",\n      \"text\": \"In mid-October, Ukrainian officials alleged SpaceX's Starlink and Starshield systems were restricted whenever a drone exceeded 160 kph, and in some cases disconnected above 80 kph.\",\n      \"who\": \"Investors in drone and defence companies\",\n      \"sources\": [\"S11\"],\n      \"why\": \"Ukraine alleged SpaceX restricted its systems when drones exceeded certain speeds\",\n      \"background\": \"Starlink and Starshield are satellite communication services used by Ukraine in its war with Russia\",\n      \"compare\": \"\"\n    },\n    {\n      \"id\": \"F03\",\n      \"text\": \"MUFG predicts the two-year US Treasury yield will fall to 3.75% by the end of next year as the Federal Reserve is forced to cut interest rates.\",\n      \"who\": \"Bond and fixed-income investors\",\n      \"sources\": [\"S13\"],\n      \"why\": \"MUFG sees tightening financial conditions forcing the Fed to cut rates\",\n      \"background\": \"MUFG is Japan's largest bank; the two-year Treasury yield tracks near-term Fed expectations\",\n      \"compare\": \"Market swaps price in two more hikes by next summer\"\n    },\n    {\n      \"id\": \"F04\",\n      \"text\": \"MUFG sees the benchmark 10-year US Treasury yield falling to 4.375% by the end of next year amid a dovish Fed pivot.\",\n      \"who\": \"Bond and fixed-income investors\",\n      \"sources\": [\"S13\"],\n      \"why\": \"MUFG expects a dovish Fed pivot as tightening amplifies an economic slowdown\",\n      \"background\": \"The 10-year Treasury yield is the benchmark for global borrowing costs\",\n      \"compare\": \"Priced in by swaps: two more hikes by next summer\"\n    },\n    {\n      \"id\": \"F05\",\n      \"text\": \"US PCE inflation advanced 3.8% in the 12 months through November, after rising 3.9% in October.\",\n      \"who\": \"Investors watching US rate policy\",\n      \"sources\": [\"S15\"],\n      \"why\": \"The Commerce Department reported the PCE Price Index edged up 0.1% last month\",\n      \"background\": \"PCE is the Fed's preferred inflation gauge, watched for rate decisions\",\n      \"compare\": \"3.9% in October\"\n    },\n    {\n      \"id\": \"F06\",\n      \"text\": \"Market expectations for a rate hike of at least 25 basis points at the Fed's January meeting stand at 85%, according to CME FedWatch.\",\n      \"who\": \"Global equity and bond investors\",\n      \"sources\": [\"S15\"],\n      \"why\": \"Hotter-than-expected PCE inflation preserved expectations for Fed rate hikes\",\n      \"background\": \"CME FedWatch shows odds of Fed rate moves priced by futures markets\",\n      \"compare\": \"82.7% in the prior session and 80.4% a week ago\"\n    },\n    {\n      \"id\": \"F07\",\n      \"text\": \"India retained the top spot in Mint's Emerging Markets Tracker in November as foreign investors returned to its equity and debt markets.\",\n      \"who\": \"Emerging-market investors\",\n      \"sources\": [\"S14\"],\n      \"why\": \"Foreign investors returned to India's equity and debt markets, boosting the rupee and stocks\",\n      \"background\": \"The Emerging Markets Tracker ranks emerging markets on financial market performance\",\n      \"compare\": \"\"\n    }\n  ]\n}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 1936,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 881,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-6b208b8545dba011c2dc": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-24T01:40:21+00:00",
+  "req": "build-20261224-070248-premarket-2026-12-24",
+  "attempt": "51483726494.1",
+  "reply": "{\n  \"picks\": [\n    {\n      \"key\": \"F12\",\n      \"why\": \"US growth matched expectations ahead of India's Thursday session.\"\n    },\n    {\n      \"key\": \"F05\",\n      \"why\": \"The RBI's auction decision matters to government bond investors.\"\n    },\n    {\n      \"key\": \"F17\",\n      \"why\": \"Persistent US inflation remains relevant to global interest rate expectations.\"\n    },\n    {\n      \"key\": \"F06\",\n      \"why\": \"The shortage of banking funds remains substantial despite easing.\"\n    },\n    {\n      \"key\": \"F07\",\n      \"why\": \"Corporate debt market growth provides context for India's borrowing landscape.\"\n    }\n  ],\n  \"structure\": {\n    \"HOOK\": \"US economy expands ahead of India's market opening\",\n    \"LOCK-IN\": {\n      \"type\": \"proof\",\n      \"text\": \"US growth lands where markets expected\"\n    },\n    \"BODY 1\": {\n      \"slides\": [3],\n      \"insight\": \"The RBI's borrowing auction reflects the shortage of available funds in Indian banks.\"\n    },\n    \"REHOOK 1\": \"For investors watching US rate policy, prices are still rising.\",\n    \"BODY 2\": {\n      \"slides\": [5, 6],\n      \"insight\": \"India's expanding debt market coexists with tight bank funding and concentrated corporate borrowing.\"\n    },\n    \"CLOSING\": \"Watch January's rate decision as inflation keeps hike expectations alive.\",\n    \"CTA\": \"Follow The Rupee Magazine for more on rates and bonds\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F12\",\n      \"who\": \"Indian investors\",\n      \"heading\": \"US economy expands ahead of India's market opening\",\n      \"dek\": \"Indian investors start Thursday with fresh economic data from overseas.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"Your Thursday morning market briefing.\"\n      ],\n      \"picture\": {\n        \"subject\": \"Indian stock exchange trading terminals before the opening session\",\n        \"kind\": \"market\",\n        \"why\": \"Places the overnight economic development in the context of India's upcoming session.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F12\",\n      \"who\": \"Indian investors tracking global growth\",\n      \"heading\": \"US growth lands where markets expected\",\n      \"dek\": \"For Indian investors tracking global growth, the expansion offers a reading on US demand.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"The US economy expanded 4.3% in the third quarter of 2026.\"\n      ],\n      \"picture\": {\n        \"subject\": \"US financial district and stock exchange\",\n        \"kind\": \"place\",\n        \"why\": \"Connects the economic reading with the overseas market Indian investors follow.\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F05\",\n      \"who\": \"Indian bond market investors\",\n      \"heading\": \"RBI rejects bids for government bills\",\n      \"dek\": \"For Indian bond market investors, Wednesday's decision comes amid a shortage of bank funds.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"RBI accepted ₹3,625 crore against a planned ₹8,000 crore for 91-day government bills.\"\n      ],\n      \"picture\": {\n        \"subject\": \"RBI government treasury bill auction document\",\n        \"kind\": \"document\",\n        \"why\": \"Shows the short-term government borrowing instrument behind the decision.\"\n      }\n    },\n    {\n      \"n\": 4,\n      \"component\": \"REHOOK 1\",\n      \"cite\": \"F17\",\n      \"who\": \"investors watching US rate policy\",\n      \"heading\": \"US inflation slows in November\",\n      \"dek\": \"For investors watching US rate policy, prices are still rising.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"Prices rose 3.8% over the 12 months through November, after 3.9% in October.\"\n      ],\n      \"picture\": {\n        \"subject\": \"Price labels on groceries in a US supermarket\",\n        \"kind\": \"literal\",\n        \"why\": \"Makes the continued rise in consumer prices tangible.\"\n      }\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F06\",\n      \"who\": \"Indian money market participants\",\n      \"heading\": \"India's bank funding shortfall eases\",\n      \"dek\": \"For Indian money market participants, tax payments and more cash in circulation drained bank funds.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"The funding shortage stood at ₹3.52 lakh crore on 22 December.\"\n      ],\n      \"picture\": {\n        \"subject\": \"Indian currency bundles being counted inside a bank\",\n        \"kind\": \"literal\",\n        \"why\": \"Illustrates the funds available within the banking system.\"\n      }\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F07\",\n      \"who\": \"Indian corporate bond investors\",\n      \"heading\": \"India's corporate bond market expands\",\n      \"dek\": \"For Indian corporate bond investors, borrowing remains concentrated among companies with high credit ratings.\",\n      \"block\": \"rows\",\n      \"rows\": [\n        {\n          \"name\": \"FY15\",\n          \"value\": \"₹17.5 lakh crore\",\n          \"note\": \"Corporate debt market size\"\n        },\n        {\n          \"name\": \"September 2026\",\n          \"value\": \"₹61.5 lakh crore\",\n          \"note\": \"Corporate debt market size\"\n        }\n      ],\n      \"picture\": {\n        \"subject\": \"Corporate bond listings on an Indian exchange trading screen\",\n        \"kind\": \"market\",\n        \"why\": \"Shows the market through which companies borrow directly from investors.\"\n      }\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F18\",\n      \"who\": \"global equity and bond investors\",\n      \"heading\": \"Markets expect the Fed to raise rates\",\n      \"dek\": \"For global equity and bond investors, the Fed, the US central bank, influences borrowing costs.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"Watch January's rate decision as inflation keeps hike expectations alive.\"\n      ],\n      \"picture\": {\n        \"subject\": \"US Federal Reserve headquarters in Washington\",\n        \"kind\": \"place\",\n        \"why\": \"Identifies the institution responsible for the upcoming interest rate decision.\"\n      }\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F07\",\n      \"who\": \"Indian investors\",\n      \"heading\": \"Follow The Rupee Magazine for more on rates and bonds\",\n      \"dek\": \"Indian investors can explore how global growth connects with local borrowing costs.\",\n      \"picture\": {\n        \"subject\": \"Indian rupee notes beside a bond market trading terminal\",\n        \"kind\": \"market\",\n        \"why\": \"Connects the magazine's coverage with the reader's interest in Indian markets.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine for your morning bond market briefing\",\n    \"last\": \"Follow The Rupee Magazine for more on rates and bonds\"\n  },\n  \"caption\": \"Before the market opens, here's what US growth and India's bank funding shortage mean for the morning.\"\n}"
+ },
+ "plan-20200045bd8ad604090f": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-24T01:41:42+00:00",
+  "req": "build-20261224-070248-premarket-2026-12-24",
+  "attempt": "51483726494.1",
+  "reply": "{\"slides\":[{\"n\":3,\"component\":\"BODY 1\",\"cite\":\"F05\",\"who\":\"Indian bond market investors\",\"heading\":\"RBI rejects bids for government bills\",\"dek\":\"Indian bond market investors buy bonds, which are loans to governments or companies. Wednesday's decision came amid a shortage of bank funds.\",\"block\":\"para\",\"copy\":[\"RBI accepted ₹3,625 crore against a planned ₹8,000 crore for 91-day government bills.\"],\"picture\":{\"subject\":\"RBI government treasury bill auction document\",\"kind\":\"document\",\"why\":\"Shows the short-term government borrowing instrument behind the decision.\"}}]}"
+ },
+ "slides-aa5f8439c28503f991dd": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-24T01:41:56+00:00",
+  "req": "build-20261224-070248-premarket-2026-12-24",
+  "attempt": "51483726494.1",
+  "reply": [
+   {
+    "2": {
+     "layout": "split-horizontal",
+     "kicker": "US Growth",
+     "heading": "US growth lands where markets expected",
+     "dek": "For Indian investors tracking global growth, the expansion offers a reading on US demand.",
+     "block": "para",
+     "copy": [
+      "Third-quarter growth matched expectations."
+     ],
+     "picture": {
+      "subject": "A US factory floor with machinery and workers on a production line",
+      "kind": "place",
+      "why": "Shows the real US economy whose quarterly growth the data measures",
+      "medium": "flat editorial illustration"
+     },
+     "art": "Wide view of a US factory floor, production line with robots and workers, industrial windows, cool daylight, flat editorial illustration, muted teal and rust palette",
+     "motif": "flat editorial illustration, muted teal and rust",
+     "answers": {
+      "what": "The US economy grew 4.3% in the third quarter of 2026.",
+      "why": null,
+      "care": "Gives Indian investors a reading on US demand.",
+      "compared_with": "Expectations for the quarter.",
+      "fact": "F12"
+     }
+    },
+    "3": {
+     "layout": "stack-top-left",
+     "kicker": "RBI Bids",
+     "heading": "RBI rejects bids for government bills",
+     "dek": "Indian bond market investors buy bonds, which are loans to governments or companies. Wednesday's decision came amid a shortage of bank funds.",
+     "block": "para",
+     "copy": [
+      "The RBI accepted ₹3,625 crore for 91-day bills."
+     ],
+     "picture": {
+      "subject": "The Reserve Bank of India building in Mumbai",
+      "kind": "place",
+      "why": "The decision is the RBI's, made at its Mumbai headquarters",
+      "medium": "flat editorial illustration"
+     },
+     "art": "Tall view of a grand stone central bank building in Mumbai with columns and a flagpole, morning light, flat editorial illustration, muted teal and rust palette",
+     "motif": "flat editorial illustration, muted teal and rust",
+     "answers": {
+      "what": "The RBI rejected bids for 182-day and 364-day Treasury bills and accepted only ₹3,625 crore for 91-day bills.",
+      "why": "The RBI rejected bids amid a liquidity crunch and a large government cash balance.",
+      "care": "Government borrowing costs and short-term bond yields may stay firm.",
+      "compared_with": "A notified ₹8,000 crore.",
+      "fact": "F05"
+     }
+    },
+    "4": {
+     "layout": "diagonal",
+     "kicker": "US Inflation",
+     "heading": "US inflation slows in November",
+     "dek": "For investors watching US rate policy, prices are still rising.",
+     "block": "para",
+     "copy": [
+      "US inflation rose 3.8% in the 12 months through November, after rising 3.9% in October."
+     ],
+     "picture": {
+      "subject": "A US supermarket aisle with price tags on shelves",
+      "kind": "place",
+      "why": "Grocery prices are where consumers meet inflation",
+      "medium": "flat editorial illustration"
+     },
+     "art": "Diagonal view down a US supermarket aisle, shelves stacked with goods and small price cards, warm overhead light, flat editorial illustration, muted teal and rust palette",
+     "motif": "flat editorial illustration, muted teal and rust",
+     "answers": {
+      "what": "US inflation rose 3.8% in the 12 months through November.",
+      "why": null,
+      "care": "Sticky inflation keeps expectations of a Fed hike alive.",
+      "compared_with": "3.9% in October.",
+      "fact": "F17"
+     }
+    },
+    "5": {
+     "layout": "cards-grid",
+     "kicker": "Bank Funding",
+     "heading": "India's bank funding shortfall eases",
+     "dek": "For Indian money market participants, tax payments and more cash in circulation drained bank funds.",
+     "block": "para",
+     "copy": [
+      "The liquidity deficit, the shortfall of funds in the banking system, stood at ₹3.52 lakh crore on 22 December 2026, easing from ₹3.76 lakh crore a day earlier."
+     ],
+     "picture": {
+      "subject": "A bank branch counter with a teller and customer in India",
+      "kind": "place",
+      "why": "Bank branches are where the shortfall of funds in the banking system is felt",
+      "medium": "flat editorial illustration"
+     },
+     "art": "Indian bank branch interior, teller counter with glass screen, customer at the window, stacks of forms, soft daylight, flat editorial illustration, muted teal and rust palette",
+     "motif": "flat editorial illustration, muted teal and rust",
+     "answers": {
+      "what": "The banking system liquidity deficit stood at ₹3.52 lakh crore on 22 December 2026.",
+      "why": "Tax outflows and higher currency in circulation drove the liquidity deficit.",
+      "care": "Easier bank funding can cool short-term money market rates.",
+      "compared_with": "₹3.76 lakh crore a day earlier.",
+      "fact": "F06"
+     }
+    },
+    "6": {
+     "layout": "inset-zoom",
+     "kicker": "Corporate Bonds",
+     "heading": "India's corporate bond market expands",
+     "dek": "For Indian corporate bond investors, borrowing remains concentrated among companies with high credit ratings.",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "Corporate bond market, FY15",
+       "value": "₹17.5 lakh crore"
+      },
+      {
+       "name": "Corporate bond market, September 2026",
+       "value": "₹61.5 lakh crore"
+      }
+     ],
+     "picture": {
+      "subject": "Traders at screens on an Indian corporate bond desk",
+      "kind": "market",
+      "why": "Shows where corporate bonds change hands and the market's growth is felt",
+      "medium": "flat editorial illustration"
+     },
+     "art": "Close view of a bond trading desk in Mumbai, traders at screens with charts, blurred office behind, cool screen glow, flat editorial illustration, muted teal and rust palette",
+     "motif": "flat editorial illustration, muted teal and rust",
+     "answers": {
+      "what": "India's corporate bond market grew from ₹17.5 lakh crore in FY15 to ₹61.5 lakh crore as of September 2026.",
+      "why": "The market expanded even as issuance stayed concentrated among highly rated borrowers.",
+      "care": "More bond supply gives investors choice, but mostly in highly rated names.",
+      "compared_with": "FY15 levels.",
+      "fact": "F07"
+     }
+    },
+    "7": {
+     "layout": "centered-poster",
+     "kicker": "Fed Watch",
+     "heading": "Markets expect the Fed to raise rates",
+     "dek": "For global equity and bond investors, the Fed, the US central bank, influences borrowing costs.",
+     "block": "para",
+     "copy": [
+      "Odds of a January hike of at least 25 basis points, hundredths of a percentage point, stand at 85%, according to CME FedWatch."
+     ],
+     "picture": {
+      "subject": "The Federal Reserve building in Washington with its marble facade",
+      "kind": "place",
+      "why": "The rate decision is made at the Fed's headquarters",
+      "medium": "flat editorial illustration"
+     },
+     "art": "Centered view of a marble federal bank building in Washington, steps and columns, early light, flat editorial illustration, muted teal and rust palette",
+     "motif": "flat editorial illustration, muted teal and rust",
+     "answers": {
+      "what": "Market expectations for a rate hike of at least 25 basis points at the Fed's January meeting stand at 85%.",
+      "why": "Hotter-than-expected PCE inflation preserved expectations for Fed rate hikes.",
+      "care": "Higher US rates can lift borrowing costs globally and weaken the rupee.",
+      "compared_with": null,
+      "fact": "F18"
+     }
+    }
+   },
+   {
+    "input_tokens": 2072,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1024,
+    "output_tokens": 1809,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-63140f5119e4c6e08627": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-24T01:42:04+00:00",
+  "req": "build-20261224-070248-premarket-2026-12-24",
+  "attempt": "51483726494.1",
+  "reply": [
+   {
+    "2": {
+     "layout": "statement",
+     "kicker": "US Growth",
+     "heading": "US growth lands where markets expected",
+     "dek": "For Indian investors tracking global growth, the expansion offers a reading on US demand.",
+     "block": "para",
+     "copy": [
+      "Data showed growth of 4.3% in the third quarter, matching expectations."
+     ],
+     "picture": {
+      "subject": "A US factory floor with machinery and workers on a production line",
+      "kind": "place",
+      "why": "Shows the real US economy whose quarterly growth the data measures",
+      "medium": "flat editorial illustration"
+     },
+     "art": "Wide view of a US factory floor, production line with robots and workers, industrial windows, cool daylight, flat editorial illustration, muted teal and rust palette",
+     "motif": "flat editorial illustration, muted teal and rust",
+     "answers": {
+      "what": "US third-quarter growth came in at 4.3%, matching expectations.",
+      "why": "Data showed the US economy grew 4.3% in the third quarter, matching expectations.",
+      "care": "Tells Indian investors tracking global growth how US demand is doing.",
+      "compared_with": "Expectations.",
+      "fact": "F12"
+     }
+    },
+    "3": {
+     "layout": "stack-top-left",
+     "kicker": "RBI Bids",
+     "heading": "RBI rejects bids for government bills",
+     "dek": "Indian bond market investors buy bonds, which are loans to governments or companies. Wednesday's decision came amid a shortage of bank funds.",
+     "block": "para",
+     "copy": [
+      "The RBI rejected bids amid a shortage of bank funds and a large government cash balance, accepting ₹3,625 crore for 91-day bills."
+     ],
+     "picture": {
+      "subject": "The Reserve Bank of India building in Mumbai",
+      "kind": "place",
+      "why": "The decision is the RBI's, made at its Mumbai headquarters",
+      "medium": "flat editorial illustration"
+     },
+     "art": "Tall view of a grand stone central bank building in Mumbai with columns and a flagpole, morning light, flat editorial illustration, muted teal and rust palette",
+     "motif": "flat editorial illustration, muted teal and rust",
+     "answers": {
+      "what": "The RBI rejected bids for 182-day and 364-day Treasury bills and accepted only ₹3,625 crore for 91-day bills against a notified ₹8,000 crore.",
+      "why": "A liquidity crunch and a large government cash balance.",
+      "care": "Bond market investors see fewer bills sold by the central bank.",
+      "compared_with": "Against a notified ₹8,000 crore for 91-day bills.",
+      "fact": "F05"
+     }
+    },
+    "4": {
+     "layout": "diagonal",
+     "kicker": "US Inflation",
+     "heading": "US inflation slows in November",
+     "dek": "For investors watching US rate policy, prices are still rising.",
+     "block": "para",
+     "copy": [
+      "US inflation rose 3.8% in the 12 months through November, after rising 3.9% in October."
+     ],
+     "picture": {
+      "subject": "A US supermarket aisle with price tags on shelves",
+      "kind": "place",
+      "why": "Grocery prices are where consumers meet inflation",
+      "medium": "flat editorial illustration"
+     },
+     "art": "Diagonal view down a US supermarket aisle, shelves stacked with goods and small price cards, warm overhead light, flat editorial illustration, muted teal and rust palette",
+     "motif": "flat editorial illustration, muted teal and rust",
+     "answers": {
+      "what": "US PCE inflation advanced 3.8% in the 12 months through November, down from 3.9% in October.",
+      "why": null,
+      "care": "A still-rising price measure keeps investors watching US rate policy.",
+      "compared_with": "From 3.9% in the 12 months through October.",
+      "fact": "F17"
+     }
+    },
+    "6": {
+     "layout": "inset-zoom",
+     "kicker": "Bond Market Growth",
+     "heading": "India's corporate bond market expands",
+     "dek": "For Indian corporate bond investors, borrowing remains concentrated among companies with high credit ratings.",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "Corporate bond market, FY15",
+       "value": "₹17.5 lakh crore"
+      },
+      {
+       "name": "Corporate bond market, September 2026",
+       "value": "₹61.5 lakh crore"
+      }
+     ],
+     "picture": {
+      "subject": "Traders at screens on an Indian corporate bond desk",
+      "kind": "market",
+      "why": "Shows where corporate bonds change hands and the market's growth is felt",
+      "medium": "flat editorial illustration"
+     },
+     "art": "Close view of a bond trading desk in Mumbai, traders at screens with charts, blurred office behind, cool screen glow, flat editorial illustration, muted teal and rust palette",
+     "motif": "flat editorial illustration, muted teal and rust",
+     "answers": {
+      "what": "India's corporate bond market grew from ₹17.5 lakh crore in FY15 to ₹61.5 lakh crore as of September 2026.",
+      "why": "The market expanded even as issuance stayed concentrated among highly rated borrowers.",
+      "care": "Corporate bond investors see a bigger market but borrowing concentrated in highly rated companies.",
+      "compared_with": "FY15 level of ₹17.5 lakh crore.",
+      "fact": "F07"
+     }
+    },
+    "7": {
+     "layout": "full-bleed-caption",
+     "kicker": "Fed Watch",
+     "heading": "Markets expect the Fed to raise rates",
+     "dek": "For global equity and bond investors, the Fed, the US central bank, influences borrowing costs.",
+     "block": "para",
+     "copy": [
+      "Hotter-than-expected PCE inflation kept odds of a January hike of at least 25 basis points, hundredths of a percentage point, at 85%, per CME FedWatch."
+     ],
+     "picture": {
+      "subject": "The Federal Reserve building in Washington with its marble facade",
+      "kind": "place",
+      "why": "The rate decision is made at the Fed's headquarters",
+      "medium": "flat editorial illustration"
+     },
+     "art": "Centered view of a marble federal bank building in Washington, steps and columns, early light, flat editorial illustration, muted teal and rust palette",
+     "motif": "flat editorial illustration, muted teal and rust",
+     "answers": {
+      "what": "Market expectations for a rate hike of at least 25 basis points at the Fed's January meeting stand at 85%, according to CME FedWatch.",
+      "why": "Hotter-than-expected PCE inflation preserved expectations for Fed rate hikes.",
+      "care": "Global equity and bond investors watch US borrowing costs, which affect Indian markets too.",
+      "compared_with": null,
+      "fact": "F18"
+     }
+    }
+   },
+   {
+    "input_tokens": 2862,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1280,
+    "output_tokens": 1580,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-bc93d0a5f81d21dd4230": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-24T01:42:11+00:00",
+  "req": "build-20261224-070248-premarket-2026-12-24",
+  "attempt": "51483726494.1",
+  "reply": [
+   {
+    "7": {
+     "layout": "split-horizontal",
+     "kicker": "Fed Watch",
+     "heading": "Markets expect the Fed to raise rates",
+     "dek": "For global equity and bond investors, the Fed, the US central bank, influences borrowing costs.",
+     "block": "para",
+     "copy": [
+      "Hotter inflation data kept the odds of a January hike of at least 25 basis points, hundredths of a percentage point, at 85%."
+     ],
+     "picture": {
+      "subject": "The Federal Reserve building in Washington with its marble facade",
+      "kind": "place",
+      "why": "The rate decision is made at the Fed's headquarters",
+      "medium": "flat editorial illustration"
+     },
+     "art": "Centered view of a marble federal bank building in Washington, steps and columns, early light, flat editorial illustration, muted teal and rust palette",
+     "motif": "flat editorial illustration, muted teal and rust",
+     "answers": {
+      "what": "Futures markets put the odds of the Fed raising rates by at least 25 basis points at its January meeting at 85%.",
+      "why": "Hotter-than-expected inflation data preserved those expectations.",
+      "care": "Higher US rates can make borrowing costlier worldwide, including for Indian companies and investors.",
+      "compared_with": "Market expectations priced by futures before the January meeting",
+      "fact": "F18"
+     }
+    }
+   },
+   {
+    "input_tokens": 1022,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1024,
+    "output_tokens": 258,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-630f63f3d87e76614848": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-24T01:42:14+00:00",
+  "req": "build-20261224-070248-premarket-2026-12-24",
+  "attempt": "51483726494.1",
+  "reply": [
+   {
+    "7": {
+     "layout": "magazine-columns",
+     "kicker": "Fed Watch",
+     "heading": "Markets expect the Fed to raise rates",
+     "dek": "For global equity and bond investors, the Fed, the US central bank, influences borrowing costs.",
+     "block": "para",
+     "copy": [
+      "Hotter inflation left 85% odds of a January hike of at least 25 basis points (hundredths of a percentage point)."
+     ],
+     "picture": {
+      "subject": "The Federal Reserve building in Washington with its marble facade",
+      "kind": "place",
+      "why": "The rate decision is made at the Fed's headquarters",
+      "medium": "flat editorial illustration"
+     },
+     "art": "Centered view of a marble federal bank building in Washington, steps and columns, early light, flat editorial illustration, muted teal and rust palette",
+     "motif": "flat editorial illustration, muted teal and rust",
+     "answers": {
+      "what": "Markets put 85% odds on a Fed rate hike of at least 25 basis points at the January meeting.",
+      "why": "Hotter-than-expected PCE inflation preserved expectations for Fed rate hikes.",
+      "care": "Higher US borrowing costs can lift global bond yields and weigh on Indian equities.",
+      "compared_with": "Odds priced by futures markets via CME FedWatch.",
+      "fact": "F18"
+     }
+    }
+   },
+   {
+    "input_tokens": 469,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1536,
+    "output_tokens": 326,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "creative-72c1d2966489ab09133d": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2026-12-24T01:42:23+00:00",
+  "req": "build-20261224-070248-premarket-2026-12-24",
+  "attempt": "51483726494.1",
+  "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A calm, on-target morning: US growth matched expectations and GIFT Nifty is almost flat at -0.06%. The ground is cool and quiet, with one hot object.\",\"news\":\"Pre-market 24 Dec: US economy grew 4.3% in the third quarter of 2026, matching expectations; RBI rejected 182-day and 364-day bill bids; liquidity deficit ₹3.52 lakh crore.\",\"brand\":\"Taste sheet: single loud objects on clean seamless colour, and the ribbon dancer's candy shapes on a pale ground.\",\"sector\":\"tangerine = the American number as object paint; violet = India's rates and bonds\",\"moment\":\"pre-market: soft early lavender light, no dusk and no dark ground\",\"hook_word\":\"'expected' and 'march' in burnt orange on lavender (about 4.9:1), the rest in plum ink (about 11.8:1)\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0546\",\"p0010\"],\"how\":\"p0546: violet 7209B7 is tinted far up into the lavender cover field and greyed into 5B2BB0 for the counter. p0010: orange FF5400 is softened to FF6B2C for objects and burnt down to A02E00 for text. The pinks, blues and yellow of both seeds are left out.\"},\"theme\":\"lavender-morning-tangerine-catch\",\"accent\":\"#FF6B2C\",\"accent_text\":\"#A02E00\",\"accent_hi\":\"#FF6B2C\",\"counter\":\"#5B2BB0\",\"counter_text\":\"#5B2BB0\",\"counter_hi\":\"#5B2BB0\",\"gain\":\"#0B5F4A\",\"loss\":\"#A3123A\",\"ground\":[\"#FBFAFE\",\"#EDE6FB\",\"#FFE9DF\"],\"base\":\"#FBFAFE\",\"type\":\"#21123A\",\"type_soft\":\"#54466E\",\"scrim\":\"rgba(251,250,254,0.92)\",\"hairline\":\"rgba(33,18,58,0.16)\",\"roles\":{\"lavender\":{\"hex\":\"#DCCFF7\",\"role\":\"cover FIELD and the seamless backdrop of series pictures; plum ink about 11.8:1\"},\"tangerine\":{\"hex\":\"#FF6B2C\",\"role\":\"OBJECT paint only: the mitt, the drum major's coat, chart marks; never small text\"},\"burnt_orange\":{\"hex\":\"#A02E00\",\"role\":\"the tension word and key figures as text\"},\"violet\":{\"hex\":\"#5B2BB0\",\"role\":\"India's side of the story: RBI, bank funds and corporate bonds, as text and bars\"},\"crimson\":{\"hex\":\"#A3123A\",\"role\":\"falls and shortfalls as text\"},\"pine\":{\"hex\":\"#0B5F4A\",\"role\":\"rises and easing as small text only, never a ground\"},\"blush\":{\"hex\":\"#FFE9DF\",\"role\":\"warm relief ground for slides 4 and 7\"}},\"chromeColors\":{\"swipe\":\"#21123A\",\"wordmark\":\"#21123A\",\"date\":\"#21123A\",\"note\":\"Plum ink chrome on every slide, no box behind Swipe. The top band of both covers is plain lavender.\"},\"explainer\":{\"ground\":[\"#FBFAFE\",\"#EDE6FB\"],\"type\":\"#21123A\",\"type_soft\":\"#54466E\",\"accent_role\":\"A02E00 for US figures and key words\",\"counter_role\":\"5B2BB0 for Indian rates and bonds\",\"hairline\":\"rgba(33,18,58,0.16)\"},\"seedream\":\"Flat editorial illustration with bold rounded candy-like shapes, crisp edges and very light paper grain, on a plain pale lavender #DCCFF7 ground with generous empty space. Limited palette of tangerine #FF6B2C, violet #5B2BB0, deep plum #21123A and clean white. One large subject, no text, no letters, no logos.\",\"seedream_c\":\"Real studio still-life photograph, one large object on a plain seamless pale lavender #DCCFF7 backdrop, soft early-morning side light, one gentle shadow, crisp tactile leather and stitching, tangerine #FF6B2C as the only hot colour, generous empty space, no text, no letters, no logos.\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#DCCFF7\",\"accent\":\"#FF6B2C\"},\"note\":\"cover c: lavender studio, tangerine mitt, white ball. cover a: lavender field, tangerine and violet drum major.\"},\"2\":{\"palette\":{\"ground\":\"#FBFAFE\",\"accent\":\"#A02E00\"}},\"3\":{\"palette\":{\"ground\":\"#EDE6FB\",\"accent\":\"#5B2BB0\"}},\"4\":{\"palette\":{\"ground\":\"#FFE9DF\",\"accent\":\"#A02E00\"}},\"5\":{\"palette\":{\"ground\":\"#EDE6FB\",\"accent\":\"#5B2BB0\"}},\"6\":{\"palette\":{\"ground\":\"#FBFAFE\",\"accent\":\"#5B2BB0\"}},\"7\":{\"palette\":{\"ground\":\"#FFE9DF\",\"accent\":\"#A02E00\"}},\"8\":{\"palette\":{\"ground\":\"#EDE6FB\",\"accent\":\"#5B2BB0\"}}},\"rhythm\":\"1 lavender · 2 paper · 3 pale lilac · 4 blush · 5 pale lilac · 6 paper · 7 blush · 8 pale lilac\",\"rejected\":\"Cobalt and navy, pale blue, butter yellow, mint green and dark teal all rest because the recent sheet carries them. Tan and natural brown leather are out as earth tones, so the mitt is dyed tangerine.\",\"approved\":[\"#21123A\",\"#54466E\",\"#DCCFF7\",\"#FBFAFE\",\"#EDE6FB\",\"#FFE9DF\",\"#FF6B2C\",\"#A02E00\",\"#5B2BB0\",\"#0B5F4A\",\"#A3123A\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The parade reaches the door\",\"idea\":\"A strong US number arrives like an American marching parade. A giant drum major strides in with a huge striped cape, and the claim asks whether India will fall into step.\",\"beats\":\"See the drum major and cape; read that America grew 4.3%; meet the question about India; learn that the figure matched forecasts.\",\"alt\":\"Illustration of a tall drum major in a tangerine coat and plumed hat striding in from the right, a huge striped cape sweeping across the bottom of a lavender page.\",\"art\":{\"prompt\":\"Flat editorial illustration, bold rounded candy-like shapes, crisp edges, light paper grain. One tall fictional parade drum major seen full length on the far right third of a vertical frame, striding toward the left with one knee high, tangerine #FF6B2C coat with plain white braid, deep plum tall hat with one big white plume, white gloves, one hand holding a plain baton close to the chest. An enormous cape with broad tangerine and white stripes flows from the shoulders and sweeps in one big curve across the bottom quarter of the frame to the left edge, violet #5B2BB0 lining. Plain flat pale lavender #DCCFF7 background. The left two thirds of the frame above the bottom quarter is completely empty lavender, and the top tenth is empty across the full width. No text, no letters, no logos, no flags, no crowd.\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-42/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"24 December · Open\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"America\",\"grew 4.3%.\",\"Will India\",\"*march*?\"],\"x\":60,\"y\":216,\"w\":640,\"size\":118,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"The US figure for July to\",\"September matched\",\"forecasts. India opens\",\"this morning.\"],\"x\":60,\"y\":722,\"w\":600,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"flat editorial illustration with candy shapes\",\"kept\":\"one moving performer, sweeping cloth curves and a clean pale ground\",\"fresh\":\"a parade drum major with a giant striped cape, on lavender, with an open column for the words\"},\"artwork\":{\"offered\":[\"20261128-191440-shots-42\",\"20261130-173110-shots-13\",\"20261128-191440-shots-43\",\"20261130-173110-shots-25\"],\"chose\":null,\"why\":\"The ribbon dancer is the closest in spirit, but its figure and ribbons fill the frame, so the claim would sit on busy art. The bouquet and newspaper reader also leave too little clear space, and the wheelbarrow carries percentages that are not in our facts.\",\"taste\":{\"from\":\"20261128-191440-shots-42\",\"took\":\"The performer's energy, the long sweeping curves and the bright shapes on a pale ground, plus the editor's idea of a portfolio moving to the news.\"}}},\"motion\":{\"action\":\"The drum major's giant striped cape slowly swells with the breeze along the bottom of the frame and settles back into its curve, in a steady repeating cycle.\",\"still\":\"The label, claim, dek, lavender ground and the drum major's body stay still.\"},\"echo\":{\"element\":\"the drum major\",\"s3\":\"Stands square to us, one white-gloved palm raised to say stop, cape hanging straight: the RBI turns bids away.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"Caught clean\",\"idea\":\"The US number landed exactly where markets expected, like a baseball landing in the pocket of a waiting mitt. The American game says whose number it is, and the clean catch says there was no surprise.\",\"beats\":\"See the ball sitting in the big mitt; read that US growth came in at 4.3%; land on 'expected'; learn that India opens with the news in hand.\",\"alt\":\"Studio photograph of a large tangerine leather baseball mitt raised from the bottom of the frame, a white ball resting in its pocket against a pale lavender backdrop.\",\"art\":{\"prompt\":\"Real studio still-life photograph, vertical frame. One very large baseball mitt in smooth tangerine-orange #FF6B2C dyed leather, worn on a raised hand, with a short plain violet sleeve cuff entering from the bottom edge. The mitt is centred, open toward the camera, and fills the lower 42 percent of the frame, with one clean white baseball with orange stitching resting deep in its pocket. Crisp leather grain and lacing, soft early-morning side light, one gentle shadow. Plain seamless pale lavender #DCCFF7 backdrop. The upper 56 percent of the frame is completely empty, smooth lavender with no objects and no shadow. No text, no letters, no logos, no brand stamps on the leather or the ball, no face.\",\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"24 December · Open\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"US grew 4.3%,\",\"just as markets\",\"*expected*\"],\"x\":60,\"y\":216,\"w\":960,\"size\":118,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"That was July to September. India\",\"opens today with the news in hand.\"],\"x\":60,\"y\":604,\"w\":960,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"studio still-life photograph\",\"kept\":\"one oversized everyday object on a clean seamless colour, read in a second\",\"fresh\":\"a tangerine baseball mitt on lavender as the picture of a forecast that came true\"},\"artwork\":{\"offered\":[\"20261128-191440-shots-42\",\"20261130-173110-shots-13\",\"20261128-191440-shots-43\",\"20261130-173110-shots-25\"],\"chose\":null,\"why\":\"None of the offered pictures shows a number landing where it was expected, and this option calls for a photographic object with a clear upper half for the type.\",\"taste\":{\"from\":\"20261128-191440-shots-54\",\"took\":\"The single loud object on a flat, sweet-coloured ground.\"}}},\"motion\":{\"action\":\"The big leather mitt slowly folds its fingers a little around the resting ball and opens again, light gliding over the leather, in a steady repeating cycle.\",\"still\":\"The label, claim, dek and lavender backdrop stay still; the ball stays seated in the pocket.\"},\"echo\":{\"element\":\"the tangerine baseball mitt\",\"s3\":\"Turned palm-down and closed on a table, balls lying uncaught beside it: the RBI refuses the bids.\"}}],\"chosen\":\"c\",\"why\":\"The catch tells the actual news, growth of 4.3% that matched expectations, in one object that reads on a phone. It leaves the upper half clear for hero-size type, moves simply in the loop, and turns naturally into a refusal on slide 3. Option a is livelier, but its question is less specific to the news.\"},\"strategy\":\"## Idea\\nThe US economy grew 4.3% in the third quarter of 2026, matching expectations. The cover shows a forecast coming true: a baseball resting in a waiting mitt. Baseball says America, and the clean catch says no surprise.\\n\\n## Why this picture tells the news\\n- The ball is the number, the mitt is the market that was already in position.\\n- Slide 3 reverses it: the same mitt is closed and palm-down, with balls left uncaught, because the RBI turned bids away.\\n- Option a tells the story as a parade reaching India's door. Its slide 3 turn is a raised palm.\\n\\n## Palette story\\n- Lavender is the early-morning field. It is absent from the recent sheet, where blue, yellow, mint and dark teal have all had a turn.\\n- Tangerine is the American number and is object paint only. Burnt orange carries it as text.\\n- Violet is India's side: RBI, bank funds and corporate bonds.\\n- Crimson and pine are kept for falls and rises in small text.\\n\\n## What each slide carries\\n1. Cover: mitt, ball, 4.3%.\\n2. The number matched expectations: 4.3% large in burnt orange, no second mitt.\\n3. The mitt closed and palm-down. Say precisely that 182-day and 364-day bids were rejected, while ₹3,625 crore of 91-day bills was accepted against ₹8,000 crore notified.\\n4. US PCE inflation: 3.9% in October to 3.8% in November. Prices are still rising, only a little slower.\\n5. Bank funding deficit: ₹3.76 lakh crore to ₹3.52 lakh crore, two violet bars drawn to scale.\\n6. Corporate bonds: ₹17.5 lakh crore in FY15 to ₹61.5 lakh crore in September 2026, with AAA and AA borrowers at 85-90% of issuance.\\n7. Fed: 85% expectation of a hike of at least 25 basis points in January. If MUFG's view is used, label it as a separate forecast, because it expects cuts.\\n8. Follow slide: calm pale lilac, type only, no new figures.\\n\\n## Watch points\\n- GIFT Nifty at 25,472.50 (-0.06%) is nearly flat, so no slide should promise a rally.\\n- Reject any render with marks on the leather or ball, or with the mitt rising above y 740 into the dek.\\n- The mitt appears on slides 1 and 3 only.\"}"
+ }
+}
