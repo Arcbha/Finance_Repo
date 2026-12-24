@@ -1,7 +1,7 @@
 # Carousel optimisation: status
 
 Master plan: Archit's Carousel Optimisation Plan (2026-12-24). This file is how the work resumes after a restart. One editor: the
-"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 09:50 IST.
+"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 10:05 IST.
 
 ## Targets (per finished carousel, all attempts, repairs and restarts counted)
 
@@ -54,6 +54,8 @@ Test 21 lane: 509 earlier-day intake · 516 market rows in the fact table · 522
 
 Review PASS (score 5, desk PASS, nothing open); stopped at the sign-off because a short look's empty answer wiped slide 3's sentence (fix and test 32 queued, sign-off only). Sonnet 52,094 in 3 short looks (26,062 for four slides, 13,846, 12,186; 6 requests); no Sol, Opus, DeepSeek, picture or clip. Before, tests 22–30: 6 full reviews ≈ 50K each.
 
+Test 32 (sign-off fix, PR 554) ended 09:58 IST: **done, publish ready, no open issues**, no model call, nothing bought. First post to finish clean. Whole post over tests 22–32: Sol 158,218 (8 calls), Sonnet ≥ 351,248 (12 calls, 3 rows without counts), Opus 27,433 (1), DeepSeek 5,976 (5 recorded; post_cost counts 21 requests), media $0.237: about 543,000 tokens, five times the target. Proves quality, not efficiency; does not count toward five fresh in a row. (post_cost.py also adds the original 21 Dec post's 3 production runs to this slug; left out here.)
+
 ## Remaining issues, ranked by tokens
 
 1. Sonnet reviews: 159.5K on the live post, 4× the target. Repeat reviews across requests (PR 547), review size (PR 544, phase 21_small_review), no review for an unchanged picture (PR 537).
@@ -82,4 +84,4 @@ Test 21: $0.26 over 6 attempts. Midday tests 22–30: $0.237. Seven-day tests to
 
 ## Next action
 
-537 and 547 merged. Midday test 32 (sign-off fix) holds the slot until about 10:05 IST; then 538, 540, 544. Then test 21 from saved work (slide 4 picture cleaned and rebought, a new cover take, the review on the small review and repeat-review rules). Five-post validation after that.
+537 and 547 merged. Midday test 32 done (09:58). Now 538, 540, 544; then test 21; then midday's paid Belrise story (fresh) after steps 1–4. Then test 21 from saved work (slide 4 picture cleaned and rebought, a new cover take, the review on the small review and repeat-review rules). Five-post validation after that.
