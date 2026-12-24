@@ -103,7 +103,7 @@ def run_cost(run, f=None):
             e = edition_budget.cost(m.get("detail") or {}) * f
             est += e
             calls += int(m.get("requests") or 0)
-            # the balance moves in whole cents and late: $0.00 for a run that sent requests is a bill not in yet, not a free run (E-222)
+            # the balance moves in whole cents and late: $0.00 for a run that sent requests is a bill not in yet, not a free run (E-230)
             if m.get("spend") is not None and (float(m["spend"]) > 0 or e == 0):
                 billed += float(m["spend"])
                 ds += float(m["spend"])
@@ -116,7 +116,7 @@ def run_cost(run, f=None):
 
 
 def post_of(key, run):
-    """the post a run worked on: receipts drop the "-v2" of a rebuild, its build request still names it (E-222)"""
+    """the post a run worked on: receipts drop the "-v2" of a rebuild, its build request still names it (E-230)"""
     import run_report
     return run_report.post_of(key.rsplit(":", 1)[0], run, ROOT) or run.get("slug") or ""
 

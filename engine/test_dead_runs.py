@@ -185,7 +185,7 @@ class CreativeDirector(unittest.TestCase):
         opt = lambda i, k: {"id": i, "kind": k, "title": "t", "idea": "i", "beats": "b", "alt": "x",
                             "art": {"prompt": "photo, no text, no letters, no logos"},
                             "label": {"text": "18 December · Close", "x": 60, "y": 150, "size": 28},
-                            "claim": {"lines": ["Banks *rescued*"], "x": 60, "y": 222, "w": 760, "size": 96, "ink": "type"},
+                            "claim": {"lines": ["Nifty *rescued*"], "x": 60, "y": 222, "w": 760, "size": 96, "ink": "type"},
                             "dek": {"lines": ["Nifty still fell."], "x": 60, "y": 980, "w": 520, "size": 44, "ink": ink},
                             "coverTest": {"mode": "own", "artwork": {"offered": [], "chose": None, "why": "w",
                                                                      "taste": {"from": "x", "took": "y"}}},
