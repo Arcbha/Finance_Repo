@@ -2144,3 +2144,8 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Symptom: test 21's one Opus cover call cost 26,812 tokens against the plan's 20,000: 15,763 in (brief plus three sheets inside the message) and 11,047 out, of which the JSON answer was only about 4,000.
 - Cause: the call ran at the CLI's default thinking effort, and recent.jpg (2400 × 2120) went at full size, about 4,800 tokens where a 1.15 MP copy reads the same.
 - Rule: behind phase switch `22_lean_opus` (engine/creative_director.py), a sheet above 1.15 MP is sent as a resized copy and the call runs with `--effort medium` (claude_run.sh `CLAUDE_RUN_EFFORT`). The saved-answer key still names the original sheets, so a resume never buys the call again. On for test 21 until a measured run. Test: engine/test_lean_creative.py.
+
+## E-219 · 2026-12-24 · The closing headline's figure was refused on the slide that cannot change it
+- Symptom: test 33 (premarket-2026-12-17-v2) stopped at slide words after 3 DeepSeek requests: the plan's closing headline "Patanjali Foods sets ₹400 buyback ceiling" was refused because slide 4's body said "It offers up to ₹400 per share".
+- Cause: early_checks.closing put every repeated figure on the closing slide, but its headline and dek are the plan's; the words call may only rewrite bodies.
+- Rule: a figure the closing slide's headline or dek states, which the earlier slide holds only in a body line, goes back to that earlier slide ("leave it out of this slide's body"); a figure in both headlines stays a closing-slide problem. Test: engine/test_early_checks.py.
