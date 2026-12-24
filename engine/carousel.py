@@ -61,29 +61,13 @@ def slide_word_limit(s):
 LEGAL = re.compile(r"\s+(?:Ltd\.?|Limited|Pvt\.?|Private|\(India\)|India Ltd\.?)$", re.I)
 
 
-def name_pair(company):
-    """("Belrise", "Industries") of "Belrise Industries Ltd"; None for a name of one word"""
-    words_ = LEGAL.sub("", company).split()
-    return tuple(words_[:2]) if len(words_) > 1 else None
-
-
-def alone(first, rest):
-    """a company's first word without its second"""
+def alone(brand):
+    """a pattern for the first word of a company name of ≥ 2 words standing without the second ("Belrise manufacturing margin")"""
+    first, rest = brand.split()[:2]
     # as the name is written, or in capitals: "drivers rent the battery" is a battery, not Battery Smart (E-168)
-    # "Belrise UK Holdings" is another company with its own full name, not Belrise Industries cut short (test 34, E-223)
+    # "Belrise UK Holdings" is another company with its own full name, not Belrise Industries cut short (test 34, E-225)
     other = r"(?!(?:\s+[A-Z][\w&]*){0,3}\s+(?:Holdings?|Group|Ltd|Limited|Inc|LLC|LLP|Plc|PLC|GmbH|Pvt|Private)\b)"
     return re.compile(rf"\b(?:{re.escape(first)}|{re.escape(first.upper())})\b(?!['’]?s?\s+(?i:{re.escape(rest)})\b){other}")
-
-
-def full_names(text, companies):
-    """"Belrise's margin" → "Belrise Industries' margin". The fact table says it short and DeepSeek copied it in two answers out of three:
-    test 35 stopped on it (E-229). A ticker, a name set over two lines and another company of the family ("Tata Steel" beside Tata
-    Motors) stay as they are"""
-    for first, rest in filter(None, map(name_pair, companies)):
-        if text.strip() != first:
-            whole = lambda m, f=first, r=rest: f"{f} {r}" + ((m[1][0] if r.endswith("s") else m[1]) if m[1] else "")  # noqa: E731
-            text = re.sub(r"(?<!NSE: )(?<!BSE: )(?<!NSE:)(?<!BSE:)" + alone(first, rest).pattern + r"(?!\s+[A-Z])(['’]s\b)?", whole, text)
-    return text
 
 
 def short_names(companies, copy_by, caption):
@@ -94,11 +78,11 @@ def short_names(companies, copy_by, caption):
     "Industries fell") is whole."""
     bad, copy_by = [], [(i, re.sub(r"\b(?:NSE|BSE):\s?[A-Z0-9&-]+", "", str(t))) for i, t in copy_by]
     for c in companies:
-        if not name_pair(c):
+        brand = LEGAL.sub("", c).strip()
+        if len(brand.split()) < 2:
             continue
-        brand, (first, rest) = LEGAL.sub("", c).strip(), name_pair(c)
-        pat = alone(first, rest)
-        legal = 0
+        first, rest = brand.split()[:2]
+        pat, legal = alone(brand), 0
         for i, t in [*copy_by, ("caption", caption)]:
             whole = any(j == i and re.match(rf"\s*{re.escape(rest)}\b", str(x), re.I) for j, x in copy_by)
             if any(not (whole and not t[m.end():].strip()) for m in pat.finditer(t)):

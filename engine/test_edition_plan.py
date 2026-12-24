@@ -246,3 +246,18 @@ def test_a_trade_word_in_a_locked_dek_gets_its_bracket():
     bad = lambda n: [x.split(": ", 1)[1] for x in editorial.jargon_issues([(2, spec["slides"][1]["dek"])])]  # noqa: E731
     assert sb.bracket_jargon(spec, bad) and bad(2) == []
     assert "margin (profit as a share of sales) in" in spec["slides"][1]["dek"] == spec["slides"][1]["lockedCopy"]["dek"]
+
+
+def test_code_writes_the_whole_name_and_whose_shareholders():
+    """test 35 (E-229)"""
+    import slide_build as sb
+    dek = "AE Group keeps more of its sales as profit on paper. Its shareholders cannot assume the gap will last."
+    s = {"heading": "AE Group’s estimated profit share is higher", "dek": dek, "lockedCopy": {"dek": dek},
+         "rows": [{"name": "Belrise manufacturing profit margin", "value": "13.5%"}, {"name": "Buyer", "value": "Belrise UK Holdings"}]}
+    spec = {"practical": {"companies": ["Belrise Industries Ltd"]}, "slides": [{}, s, {}]}
+    assert sb.whole_names(spec) and [r["name"] for r in s["rows"]] == ["Belrise Industries manufacturing profit margin", "Buyer"]
+    assert s["rows"][1]["value"] == "Belrise UK Holdings" and "paper. Belrise Industries shareholders cannot" in s["dek"] == s["lockedCopy"]["dek"]
+    assert sb.whole_names(spec) == []
+    for name, line in (("State Bank of India", "State governments borrow"), ("Adani Ports", "The Adani group owns it"), ("Vedanta Aluminium", "Vedanta Oil and Gas rose"),
+                       ("Belrise Industries", "the Belrise group"), ("Belrise Industries", "Belrise UK Holdings signed")):
+        assert sb.whole_names({"practical": {"companies": [name]}, "slides": [{}, {"dek": line}, {}]}) == []

@@ -373,14 +373,12 @@ def test_a_table_over_its_room_loses_words_by_code_never_a_figure():
     assert not slide_build.shorten({"slides": [s]}, 1, lambda: None) and s["rows"] == had
 
 
-def test_a_company_gets_its_full_name_from_code():
-    """test 35 (evening-2026-12-21-v3, E-229): "Belrise manufacturing margin", copied from the fact table, stopped the post"""
-    import carousel
-    f = lambda x, c="Belrise Industries Ltd": carousel.full_names(x, [c])  # noqa: E731
-    assert f("Belrise manufacturing margin, second quarter") == "Belrise Industries manufacturing margin, second quarter"
+def test_a_short_name_with_its_s_becomes_the_whole_name():
+    """"Belrise's expansion" (test 35's first answer) is Belrise Industries' expansion, not Industries's (E-229)"""
+    def f(line, name="Belrise Industries Ltd"):
+        spec = {"practical": {"companies": [name]}, "slides": [{}, {"copy": [line]}, {}]}
+        slide_build.whole_names(spec)
+        return spec["slides"][1]["copy"][0]
     assert f("Investors cheered Belrise's expansion.") == "Investors cheered Belrise Industries' expansion."
-    assert f("Rico’s plant", "Rico Auto") == "Rico Auto’s plant"
-    for same in ("Belrise Industries’ subsidiary signs", "Belrise", "NSE: BELRISE", "Belrise UK Holdings signed", "Belrise's Industries arm"):
-        assert f(same) == same
-    assert f("Tata Steel rose", "Tata Motors") == "Tata Steel rose" and f("Voltamp rose", "Voltamp") == "Voltamp rose"
-    assert not carousel.short_names(["Belrise Industries"], [(6, f("Belrise manufacturing margin"))], "")
+    assert f("Rico’s plant opens", "Rico Auto") == "Rico Auto’s plant opens"
+    assert f("Belrise Industries’ subsidiary signs") == "Belrise Industries’ subsidiary signs"

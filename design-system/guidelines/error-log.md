@@ -2214,8 +2214,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - **Rule:** what a check refuses and the writer may not touch is code's to put right, before the first call. A field the plan writes must have a cell that prints it.
 - **Check:** `engine/test_edition_plan.py` (the six tests of test 34).
 
-## E-229 · 2026-12-24 · Three requests for one company name
-- Symptom: test 35 (evening-2026-12-21-v3) stopped at slide words again: "'Belrise' alone — write 'Belrise Industries'". DeepSeek had put it right in its second answer and lost it in the third.
-- Cause: the fact table says "Belrise's manufacturing margin", and the writer copies its facts. Code knew the right name and only asked for it.
-- Rule: code writes the full name of the post's own companies in every printed field. A ticker, a subsidiary and another company of the family stay as they are.
-- Test: engine/test_slide_build.py (last); the run's real answers are the replay session evening-2026-12-21-v3, 2 requests instead of 3.
+## E-229 · A company's short name stopped a paid run (2026-12-24)
+- **Symptom:** test 35 (evening-2026-12-21-v3) stopped at the slide words: "'Belrise' alone — write 'Belrise Industries'", in a row's label. Three calls had left it. The same slide said "AE Group keeps more of its sales as profit. Its shareholders …" and meant Belrise Industries' shareholders.
+- **Cause:** the check knew the exact words to write and still asked a model to write them.
+- **Rule:** a finding that names its own replacement is applied by code (`slide_build.whole_names`), never sent to a writer.
+- **Check:** `engine/test_edition_plan.py` (last).
+- **Replay:** the run's three real answers are the session evening-2026-12-21-v3 of `carousel_replay.py`.
