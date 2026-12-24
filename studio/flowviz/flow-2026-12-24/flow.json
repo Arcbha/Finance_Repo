@@ -1,350 +1,290 @@
 {
- "id": "flow-2026-12-24",
- "about": "For every ₹100 that comes in at Tata Consultancy Services, ₹16.8 goes to running costs other than staff. The ₹100 also covers ₹56.2 for staff, ₹2 for depreciation and interest, and ₹6.3 for tax. Of that ₹100, ₹18.7 is left as profit.",
- "theme": "times",
- "grammar": "breakdown",
- "orientation": "h",
- "fps": 30,
- "seconds": 11.5,
- "scale": 5.4,
- "palette": {
-  "bg": "#f8f1ea",
-  "ink": "#1d1b19",
-  "hub": "#41413e",
-  "marker": "#f6d35a",
-  "green": {
-   "bar": "#2a9871",
-   "band": "#b7d8cc",
-   "dash": "#5e9d8a"
+  "id": "flow-2026-12-24",
+  "about": "For every ₹100 that comes in at Tata Consultancy Services, ₹57.2 goes on staff and ₹17.1 on other running costs, leaving an operating profit of ₹25.7 of the ₹100 — down from ₹27.3 a year earlier.",
+  "theme": "times",
+  "grammar": "breakdown",
+  "orientation": "h",
+  "fps": 30,
+  "seconds": 11.5,
+  "scale": 5.4,
+  "palette": {
+    "bg": "#f8f1ea",
+    "ink": "#1d1b19",
+    "hub": "#41413e",
+    "marker": "#f6d35a",
+    "green": {
+      "bar": "#2a9871",
+      "band": "#b7d8cc",
+      "dash": "#5e9d8a"
+    },
+    "red": {
+      "bar": "#d3473a",
+      "band": "#efbfbb",
+      "dash": "#ba6c70",
+      "text": "#c8302b"
+    },
+    "blue": {
+      "bar": "#3c72d1",
+      "band": "#cad2ec",
+      "dash": "#7a8ec2"
+    },
+    "yellow": {
+      "bar": "#efc23d",
+      "band": "#f2dca5",
+      "dash": "#cfb45c"
+    }
   },
-  "red": {
-   "bar": "#d3473a",
-   "band": "#efbfbb",
-   "dash": "#ba6c70",
-   "text": "#c8302b"
+  "title": {
+    "text": "Tata Consultancy Services spends\n₹17.1 of every ₹100\non other running costs",
+    "x": 44,
+    "y": 161,
+    "o": {
+      "s": 40.3
+    }
   },
-  "blue": {
-   "bar": "#3c72d1",
-   "band": "#cad2ec",
-   "dash": "#7a8ec2"
+  "subtitle": {
+    "text": "Per ₹100 of TCS revenue, Sep 2026",
+    "x": 44,
+    "y": 293
   },
-  "yellow": {
-   "bar": "#efc23d",
-   "band": "#f2dca5",
-   "dash": "#cfb45c"
-  }
- },
- "title": {
-  "text": "Tata Consultancy Services spends\n₹16.8 of every ₹100\non running costs",
-  "x": 44,
-  "y": 161,
-  "o": {
-   "s": 40.3
-  }
- },
- "subtitle": {
-  "text": "Where every ₹100 went · Tata Consultancy Services, consolidated, Sep 2026 quarter",
-  "x": 44,
-  "y": 293
- },
- "columns": [
-  {
-   "id": "L",
-   "pos": 74,
-   "thick": 9,
-   "align": "center",
-   "center": 653.5,
-   "gap": 23,
-   "labelSide": "right",
-   "labelGapX": 10
+  "columns": [
+    {
+      "id": "L",
+      "pos": 74,
+      "thick": 9,
+      "align": "center",
+      "center": 653.5,
+      "gap": 23,
+      "labelSide": "right",
+      "labelGapX": 10
+    },
+    {
+      "id": "M",
+      "pos": 274,
+      "thick": 8,
+      "align": "center",
+      "center": 653.5
+    },
+    {
+      "id": "R",
+      "pos": 463,
+      "thick": 8,
+      "align": "center",
+      "center": 633.5,
+      "gap": 9,
+      "labelMin": 38,
+      "labelSide": "right",
+      "labelGapX": 10
+    }
+  ],
+  "nodes": [
+    {
+      "id": "sales",
+      "col": "L",
+      "value": 100.0,
+      "color": "green",
+      "label": [
+        [
+          {
+            "t": "₹100",
+            "s": "valueL"
+          }
+        ],
+        [
+          {
+            "t": "Sales",
+            "s": "nameL"
+          }
+        ],
+        [
+          {
+            "t": "₹73,188 crore",
+            "s": "note"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "hub",
+      "col": "M",
+      "value": 100.0,
+      "hub": true,
+      "labelSide": "above",
+      "labelGap": 7,
+      "label": [
+        [
+          {
+            "t": "₹100",
+            "s": "hub"
+          }
+        ],
+        [
+          {
+            "t": "of revenue",
+            "s": "hubNote"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "running",
+      "col": "R",
+      "value": 17.1,
+      "color": "red",
+      "label": [
+        [
+          {
+            "t": "₹17.1",
+            "s": "valueXL",
+            "c": "red",
+            "cp": "text"
+          }
+        ],
+        [
+          {
+            "t": "Other running costs",
+            "s": "nameXL"
+          }
+        ],
+        [
+          {
+            "t": "₹12,483 crore",
+            "s": "note"
+          }
+        ],
+        [
+          {
+            "t": "up from ₹14.0 per ₹100 a year ago",
+            "s": "note"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "staff",
+      "col": "R",
+      "value": 57.2,
+      "color": "blue",
+      "label": [
+        [
+          {
+            "t": "₹57.2",
+            "s": "valueXL",
+            "o": {
+              "s": 25
+            }
+          }
+        ],
+        [
+          {
+            "t": "Staff",
+            "s": "nameXL"
+          }
+        ],
+        [
+          {
+            "t": "₹41,890 crore",
+            "s": "note"
+          }
+        ],
+        [
+          {
+            "t": "less of the ₹100 than a year ago",
+            "s": "note"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "operating",
+      "col": "R",
+      "value": 25.7,
+      "color": "green",
+      "label": [
+        [
+          {
+            "t": "₹25.7",
+            "s": "valueXL"
+          }
+        ],
+        [
+          {
+            "t": "Operating profit",
+            "s": "nameXL"
+          }
+        ],
+        [
+          {
+            "t": "₹18,815 crore · ₹27.3 a year ago",
+            "s": "note"
+          }
+        ]
+      ],
+      "gapBefore": 17
+    }
+  ],
+  "links": [
+    {
+      "from": "sales",
+      "to": "hub",
+      "value": 100.0
+    },
+    {
+      "from": "hub",
+      "to": "running",
+      "value": 17.1
+    },
+    {
+      "from": "hub",
+      "to": "staff",
+      "value": 57.2
+    },
+    {
+      "from": "hub",
+      "to": "operating",
+      "value": 25.7
+    }
+  ],
+  "particles": {
+    "speed": 32,
+    "len": 11,
+    "thick": 2.5,
+    "density": 1.8
   },
-  {
-   "id": "M",
-   "pos": 274,
-   "thick": 8,
-   "align": "center",
-   "center": 653.5
+  "paperOpacity": 0.85,
+  "footer": {
+    "takeaway": "Other running costs rose ₹3.1 per ₹100,\nso operating profit slipped from ₹27.3 to ₹25.7",
+    "source": "Source: Tata Consultancy Services Sep 2026 consolidated results (page 8) · Screener.in · per ₹100 of revenue, rounded",
+    "x": 44,
+    "y": 1010,
+    "sourceDy": 54
   },
-  {
-   "id": "R",
-   "pos": 463,
-   "thick": 8,
-   "align": "center",
-   "center": 633.5,
-   "gap": 9,
-   "labelMin": 38,
-   "labelSide": "right",
-   "labelGapX": 10
-  }
- ],
- "nodes": [
-  {
-   "id": "sales",
-   "col": "L",
-   "value": 98.2,
-   "color": "green",
-   "label": [
-    [
-     {
-      "t": "₹98.2",
-      "s": "valueL"
-     }
-    ],
-    [
-     {
-      "t": "Sales",
-      "s": "nameL"
-     }
-    ],
-    [
-     {
-      "t": "₹73,188 crore",
-      "s": "note"
-     }
+  "brand": {
+    "x": 580,
+    "y": 1034,
+    "r": 16,
+    "letter": "R",
+    "lines": [
+      "The Rupee",
+      "Magazine"
     ]
-   ]
   },
-  {
-   "id": "other",
-   "col": "L",
-   "value": 1.8,
-   "color": "green",
-   "label": [
-    [
-     {
-      "t": "₹1.8",
-      "s": "value"
-     },
-     {
-      "t": "Other income",
-      "s": "name"
-     }
-    ]
-   ]
+  "look": "A",
+  "topic": {
+    "subject": "Tata Consultancy Services",
+    "side": "company"
   },
-  {
-   "id": "hub",
-   "col": "M",
-   "value": 100.0,
-   "hub": true,
-   "labelSide": "above",
-   "labelGap": 7,
-   "label": [
-    [
-     {
-      "t": "₹100",
-      "s": "hub"
-     }
-    ],
-    [
-     {
-      "t": "came in",
-      "s": "hubNote"
-     }
-    ]
-   ]
-  },
-  {
-   "id": "running",
-   "col": "R",
-   "value": 16.8,
-   "color": "red",
-   "label": [
-    [
-     {
-      "t": "₹16.8",
-      "s": "valueXL",
-      "c": "red",
-      "cp": "text"
-     }
-    ],
-    [
-     {
-      "t": "Other running costs",
-      "s": "nameXL"
-     }
-    ],
-    [
-     {
-      "t": "₹12,483 crore",
-      "s": "note"
-     }
-    ]
-   ]
-  },
-  {
-   "id": "staff",
-   "col": "R",
-   "value": 56.2,
-   "color": "blue",
-   "label": [
-    [
-     {
-      "t": "₹56.2",
-      "s": "valueXL",
-      "o": {
-       "s": 25
-      }
-     }
-    ],
-    [
-     {
-      "t": "Staff",
-      "s": "nameXL"
-     }
-    ],
-    [
-     {
-      "t": "₹41,890 crore",
-      "s": "note"
-     }
-    ]
-   ]
-  },
-  {
-   "id": "wear",
-   "col": "R",
-   "value": 2.0,
-   "color": "blue",
-   "label": [
-    [
-     {
-      "t": "₹2",
-      "s": "value"
-     },
-     {
-      "t": "Depreciation &amp; interest",
-      "s": "name"
-     }
-    ]
-   ]
-  },
-  {
-   "id": "tax",
-   "col": "R",
-   "value": 6.3,
-   "color": "yellow",
-   "label": [
-    [
-     {
-      "t": "₹6.3",
-      "s": "value"
-     },
-     {
-      "t": "Tax",
-      "s": "name"
-     }
-    ]
-   ]
-  },
-  {
-   "id": "profit",
-   "col": "R",
-   "value": 18.7,
-   "color": "green",
-   "label": [
-    [
-     {
-      "t": "₹18.7",
-      "s": "valueXL",
-      "o": {
-       "s": 25
-      }
-     }
-    ],
-    [
-     {
-      "t": "Profit",
-      "s": "nameXL"
-     }
-    ],
-    [
-     {
-      "t": "₹13,934 crore",
-      "s": "note"
-     }
-    ]
-   ],
-   "gapBefore": 17
-  }
- ],
- "links": [
-  {
-   "from": "sales",
-   "to": "hub",
-   "value": 98.2
-  },
-  {
-   "from": "other",
-   "to": "hub",
-   "value": 1.8
-  },
-  {
-   "from": "hub",
-   "to": "running",
-   "value": 16.8
-  },
-  {
-   "from": "hub",
-   "to": "staff",
-   "value": 56.2
-  },
-  {
-   "from": "hub",
-   "to": "wear",
-   "value": 2.0
-  },
-  {
-   "from": "hub",
-   "to": "tax",
-   "value": 6.3
-  },
-  {
-   "from": "hub",
-   "to": "profit",
-   "value": 18.7
-  }
- ],
- "particles": {
-  "speed": 32,
-  "len": 11,
-  "thick": 2.5,
-  "density": 1.8
- },
- "paperOpacity": 0.85,
- "footer": {
-  "takeaway": "Other running costs: ₹16.8 of every\n₹100, up from ₹14 a year ago",
-  "source": "Source: Tata Consultancy Services consolidated results, Sep 2026 quarter · Screener.in · per ₹100, rounded",
-  "x": 44,
-  "y": 1010,
-  "sourceDy": 54
- },
- "brand": {
-  "x": 580,
-  "y": 1034,
-  "r": 16,
-  "letter": "R",
-  "lines": [
-   "The Rupee",
-   "Magazine"
+  "by": "flow-build",
+  "sources": [
+    {
+      "name": "Tata Consultancy Services · consolidated financial results, Sep 2026 quarter (company filing, page 8)",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/2b021530-bbc2-4590-8375-cefc205a7132.pdf",
+      "figures": "₹ crore. Sep 2026: revenue 73,188.00, staff 41,890.00, depreciation 1,262.00, pbt 18,638.00, net profit 13,934.00, finance 252.00, total expenses 55,887.00, other income 1,337.00 | Sep 2025: revenue 65,799.00, staff 38,606.00, depreciation 1,413.00, pbt 16,068.00, net profit 12,131.00, finance 229.00, total expenses 49,463.00"
+    },
+    {
+      "name": "Screener.in · TCS · quarterly results (consolidated)",
+      "url": "https://www.screener.in/company/TCS/consolidated/#quarters",
+      "figures": "₹ crore. Sep 2026: revenue 73,188, expenses 54,373, operating profit 18,815, other income 1,337, interest 252, depreciation 1,262, pbt 18,638, net profit 13,934, Employee Cost 41,890, Other Expenses 12,483 → per ₹100 of revenue: Other Expenses 17.1, Employee Cost 57.2, operating profit 25.7, net profit 19.0 | Sep 2025: revenue 65,799, expenses 47,821, operating profit 17,978, other income -268, interest 229, depreciation 1,413, pbt 16,068, net profit 12,131, Employee Cost 38,606, Other Expenses 9,215 → per ₹100 of revenue: Other Expenses 14.0, Employee Cost 58.7, operating profit 27.3, net profit 18.4"
+    }
   ]
- },
- "look": "A",
- "topic": {
-  "subject": "Tata Consultancy Services",
-  "side": "company"
- },
- "by": "flow-build",
- "sources": [
-  {
-   "name": "Tata Consultancy Services · consolidated financial results, Sep 2026 quarter (company filing, page 8)",
-   "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/2b021530-bbc2-4590-8375-cefc205a7132.pdf",
-   "figures": "₹ crore. Sep 2026: revenue 73,188.00, staff 41,890.00, depreciation 1,262.00, pbt 18,638.00, net profit 13,934.00, finance 252.00, total expenses 55,887.00, other income 1,337.00 | Sep 2025: revenue 65,799.00, staff 38,606.00, depreciation 1,413.00, pbt 16,068.00, net profit 12,131.00, finance 229.00, total expenses 49,463.00"
-  },
-  {
-   "name": "Screener.in · TCS · quarterly results (consolidated)",
-   "url": "https://www.screener.in/company/TCS/consolidated/#quarters",
-   "figures": "₹ crore. Sep 2026: revenue 73,188, expenses 54,373, operating profit 18,815, other income 1,337, interest 252, depreciation 1,262, pbt 18,638, net profit 13,934, Employee Cost 41,890, Other Expenses 12,483 | Sep 2025: revenue 65,799, expenses 47,821, operating profit 17,978, other income -268, interest 229, depreciation 1,413, pbt 16,068, net profit 12,131, Employee Cost 38,606, Other Expenses 9,215"
-  }
- ]
 }

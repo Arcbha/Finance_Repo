@@ -18,7 +18,39 @@ Total output lines: 7405
    "mp4": "studio/previews/flow-2026-12-24.mp4",
    "poster": "studio/previews/flow-2026-12-24.jpg",
    "mb": 1.8,
-   "rendered": "2026-12-24T05:57:31Z"
+   "rendered": "2026-12-24T05:57:31Z",
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+     "main",
+     "B"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": null,
+      "weekly_pct": 0.0,
+      "minutes": 0.0
+     },
+     "B": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.1
+     }
+    },
+    "tokens": {
+     "input": 2,
+     "output": 846,
+     "cache_read": 0,
+     "cache_write": 3878,
+     "total": 4726
+    },
+    "minutes": 0.1,
+    "failovers": 1,
+    "finished": "2026-12-24T05:39:06+00:00",
+    "kind": "flowviz"
+   }
   },
   {
    "slug": "flow-2026-12-23-v3",
