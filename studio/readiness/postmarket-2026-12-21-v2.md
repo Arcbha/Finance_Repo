@@ -1,8 +1,8 @@
-# Readiness · postmarket-2026-12-21-v2 · 2026-12-24T19:35+05:30
+# Readiness · postmarket-2026-12-21-v2 · 2026-12-24T19:56+05:30
 
 **optimised trial** · model calls for this report: 0
 
-Deployed: `70c63c73` build-now: running build-20261224-192455-postmarket-2026-12-21-v2 (2026-12-24T19:34:13+05:30)
+Deployed: `1c435e29` build-now: running build-20261224-192455-postmarket-2026-12-21-v2 (2026-12-24T19:55:11+05:30)
 
 ## Deployed pieces
 - ✓ PR 4 · execution limits (Sol/Sonnet/Opus)
