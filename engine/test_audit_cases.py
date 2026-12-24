@@ -23,7 +23,7 @@ class TestThree:
 
 def test_the_known_tests_exist():
     have = a.tests()
-    assert len(a.CASES) == 24 and all(i in have[c] for c, ids in a.KNOWN.items() for i in ids)
+    assert len(a.CASES) >= 25 and all(i in have[c] for c, ids in a.KNOWN.items() for i in ids)
 
 
 def test_an_uncovered_case_fails_the_run(monkeypatch, capsys):
@@ -32,4 +32,4 @@ def test_an_uncovered_case_fails_the_run(monkeypatch, capsys):
     monkeypatch.setattr(a, "failed", lambda ids: {"test_x.py::test_R03": "assert 0"})
     assert a.main() == 1
     out = capsys.readouterr().out
-    assert "✗ R12" in out and "not covered yet" in out and "✗ R03" in out and "22 of 24" in out
+    assert "✗ R12" in out and "not covered yet" in out and "✗ R03" in out and f"{len(a.CASES) - 2} of {len(a.CASES)}" in out

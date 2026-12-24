@@ -333,3 +333,41 @@ def test_a_row_that_repeats_the_headline_goes_when_others_stay():
     s = {"heading": "Nasdaq Composite falls 349.60 points", "block": "rows", "rows": list(rows)}
     assert slide_build.heading_echo(s) and [r["name"] for r in s["rows"]] == ["Nasdaq close", "S&P 500"]
 
+
+def test_a_slide_hears_which_amounts_another_headline_prints_before_it_writes():
+    """premarket-2026-12-17-v2 (test 33, E-222): the closing headline said ₹400, slide 4's body repeated it, and two runs stopped"""
+    def s(h, d="A line."):
+        return {"heading": h, "dek": d, "lockedCopy": {"heading": h, "dek": d}, "block": "para"}
+    spec = {"slides": [{}, s("Sensex falls again"), s("Patanjali approves buyback of up to ₹965 crore"),
+                       s("Patanjali Foods sets ₹400 buyback ceiling"), {"type": "end"}]}
+    assert slide_build.told_elsewhere(spec, 2) == slide_build.told_elsewhere(spec, 3) == ["₹400"]
+    assert slide_build.told_elsewhere(spec, 4) == ["₹965"] and slide_build.told_elsewhere(spec, 5) == slide_build.told_elsewhere(spec, 1) == []
+    msg = slide_build.request(spec, [2, 3], {}, ["statement"], {}, slug="x")
+    assert msg.count("another_slide_prints_these_never_in_this_body") == 2
+    spec["slides"][2] = s("Patanjali offers ₹400 a share")            # its own headline prints it: nothing to leave out
+    assert slide_build.told_elsewhere(spec, 3) == []
+
+
+def test_words_a_plan_locks_do_not_stop_a_post():
+    """test 34 (evening-2026-12-21-v3, E-223): "margin" in the locked dek, a subsidiary's own name, and a table over its room"""
+    import carousel
+    import editorial
+    m = lambda x: slide_build.MARGIN.sub(r"profit \1", x)  # noqa: E731
+    dek = "Belrise Industries shareholders saw a 13.5% manufacturing margin in the second quarter."
+    assert m(dek) == dek.replace("margin", "profit margin") and not editorial.jargon_issues([(2, m(dek))])
+    for same in ("The net interest margin rose.", "A margin call hit traders.", "Its profit margin rose.", "The EBITDA margin is 30%.", "Marginal gains."):
+        assert m(same) == same
+    assert not editorial.jargon_issues([(2, dek), (2, "Margin"), (2, "what is left of each sale after running costs")])
+    assert editorial.jargon_issues([(2, dek), (2, "Margin"), (2, "13.5% in the second quarter")])
+    names = lambda x: carousel.short_names(["Belrise Industries"], [(3, x)], "")  # noqa: E731
+    assert not names("Belrise UK Holdings") and names("Belrise rose 15.6%") and names("Belrise UK plant opens")
+
+
+def test_a_table_over_its_room_loses_words_by_code_never_a_figure():
+    rows = [{"name": "Close", "value": "₹279"}, {"name": "Buyer", "value": "its British arm (owned in full through another company)"},
+            {"name": "Mood", "value": "investors greeted the expansion warmly " * 9}]
+    s = {"block": "rows", "heading": "Belrise Industries shares rise", "dek": "A line.", "rows": rows}
+    assert slide_build.visible_words(s) > slide_build.copy_limit(s) and slide_build.shorten({"slides": [s]}, 1, lambda: None)
+    assert s["rows"][0]["value"] == "₹279" and len(s["rows"]) == 2 and slide_build.visible_words(s) <= slide_build.copy_limit(s)
+    s["rows"] = had = [{"name": f"Row {i}", "value": "₹279 " + "more words here " * 8} for i in range(3)]
+    assert not slide_build.shorten({"slides": [s]}, 1, lambda: None) and s["rows"] == had
