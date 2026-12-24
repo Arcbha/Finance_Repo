@@ -73,21 +73,26 @@ def next_cut(pdir):
     return later[0] if later else None
 
 
+def motion(pdir):
+    """the cover's motion as its poster.json has it; {} when there is none"""
+    try:
+        return json.loads((Path(pdir) / "poster.json").read_text()).get("motion") or {}
+    except (OSError, ValueError, AttributeError):
+        return {}
+
+
 def free_left(pdir):
     """the bought take was refused, and code can still move this subject from the cover's own pixels, which costs nothing and stays where
     the picture stands (engine/soft_motion.py): once, before the still (test 37's wing swung over the words, E-233)"""
     import soft_motion
-    try:
-        m = json.loads((Path(pdir) / "poster.json").read_text()).get("motion") or {}
-    except (OSError, ValueError, AttributeError):
-        return False
+    m = motion(pdir)
     return bool(filmed(pdir) and not m.get("free") and soft_motion.on(Path(pdir).name) and soft_motion.kind(m.get("action"))[0])
 
 
 def spent(pdir):
     """two loops of this cover were refused, or the one clip bought for it has no other cut left: no more"""
     now = standing(pdir)
-    if free_left(pdir) or json.loads((Path(pdir) / "poster.json").read_text()).get("motion", {}).get("free") and not now:
+    if free_left(pdir) or not now and motion(pdir).get("free"):
         return False                                # the free loop is still to come, or still to be judged
     return len(refusals(pdir, now)) + bool(now) >= 2 or bool(now) and filmed(pdir) and next_cut(pdir) is None
 
