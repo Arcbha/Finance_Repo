@@ -1,26 +1,31 @@
 {
   "step": "review",
-  "status": "failed",
-  "problems": [
-    "desk: slide 1: Make a new take of the loop: the mitt stays facing front with the ball seated and visible in every frame, its fingers folding only slightly and opening again. It must not turn to show its back, and no faded second mitt or ball may show in any frame.",
-    "desk: slide 3: Recompose the picture so the whole mitt and ball sit fully inside the picture band in a new pose, replacing the cut-off orange edge at the foot. Keep the follow footer.",
-    "desk: slide 7: Remove the cut-off red banner pieces along the top edge of the picture, leaving clean sky above the building, with no lettering."
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 53.8,
+      "seconds": 37.1,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/audit.txt": "de8fb54d0a90fcd9f6a7bf689a0396da775175811ca3f011ded0101ea33c16f2"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/audit.txt": "4e82d25ac00334990e937f4a5d1aef883b79d422f9c82589e7350c089a03c5d2"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/desk.md": "d7075bd108fcb7027dfa0d682ba01c2ce8f7933080c431a20b52c23f81b72abe",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/cold-read.json": "4928d67056b13b983e370c83050950536bcc64d07fae4663cafd4a74c6018654"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/desk.md": "3205b69b491fd5b5d2e8722f27e3c448d7e2afb299e1e67ebca0959afb8e9c24",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/cold-read.json": "11c849430072b2bde86de24e6537b06147157c80f0f7cabd8bdf89eadfb69865"
   },
-  "at": "2026-12-24T02:55:07+00:00",
-  "req": "build-20261224-081622-premarket-2026-12-24",
-  "attempt": "51494530559.1"
+  "at": "2026-12-24T03:33:20+00:00",
+  "req": "build-20261224-085351-premarket-2026-12-24",
+  "attempt": "51500084696.1",
+  "needs_repair": [
+    "slide 1: ‘India opens today with the news in hand.’ — I had to decode 'opens ... with the news in hand' as Indian markets starting trade already",
+    "slide 2: ‘Indian futures follow below.’ — It reads like a layout note, and I had to guess that it points to the GIFT Nifty figure in",
+    "slide 2: ‘-0.06% vs previous close of 25,488.00 in futures.’ — The trailing \"in futures\" is unclear, and I had to guess which close is being compared and",
+    "slide 3: ‘The RBI rejected the 182-day and 364-day offers to lend.’ — \"Offers to lend\" is hard to parse, no reason is given, and I had to guess that all bids fo",
+    "slide 3: ‘the government sought ₹8,000 crore through 91-day bills; the’ — The slide does not say why less than half was accepted or what that means for an investor.",
+    "slide 3: ‘Picture of a baseball glove and ball’ — I could not tell what it has to do with Treasury bills or the RBI rejecting bids.",
+    "reader score 3 < 4"
+  ]
 }

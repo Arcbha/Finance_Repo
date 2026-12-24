@@ -1,46 +1,36 @@
 {
  "slug": "premarket-2026-12-24",
- "export": "0dc979c6eec6bfc3",
+ "export": "c2cb20f833b339fd",
  "defects": [
   {
    "slide": 1,
-   "area": "desk",
-   "what": "Make a new take of the loop: the mitt stays facing front with the ball seated and visible in every frame, its fingers folding only slightly and opening again. It must not turn to show its back, and no faded second mitt or ball may show in any frame."
-  },
-  {
-   "slide": 1,
-   "area": "motion",
-   "what": "fail: the mitt swivels round on the wrist to show its back and hides the ball, instead of gently folding its fingers around a visible resting ball, and the cover still also shows a faded double of the mitt and ball."
+   "area": "reader",
+   "what": "“India opens today with the news in hand.”: I had to decode 'opens ... with the news in hand' as Indian markets starting trade already knowing the US figure."
   },
   {
    "slide": 2,
    "area": "reader",
-   "what": "“GIFT Nifty (overnight Nifty futures) was at 25,472.50, -0.06% vs previous close of 25,488.00 in futures.”: It jumps from US growth to Nifty futures without saying whether the two are connected, and the trailing 'in futures' is hard to parse."
+   "what": "“Indian futures follow below.”: It reads like a layout note, and I had to guess that it points to the GIFT Nifty figure in the next paragraph."
+  },
+  {
+   "slide": 2,
+   "area": "reader",
+   "what": "“-0.06% vs previous close of 25,488.00 in futures.”: The trailing \"in futures\" is unclear, and I had to guess which close is being compared and what this has to do with US growth."
   },
   {
    "slide": 3,
    "area": "reader",
-   "what": "“The RBI rejected 182-day and 364-day bids.”: It does not say who was bidding or why the bids were turned down, so I had to guess that the RBI refused to borrow at the rates lenders asked for."
+   "what": "“The RBI rejected the 182-day and 364-day offers to lend.”: \"Offers to lend\" is hard to parse, no reason is given, and I had to guess that all bids for these two bills were turned down."
   },
   {
    "slide": 3,
    "area": "reader",
-   "what": "“The RBI accepted ₹3,625 crore for 91-day bills, against ₹8,000 crore on offer.”: I had to guess whether \"on offer\" means the amount the government wanted to borrow or the amount investors bid, and why less than half was accepted."
+   "what": "“the government sought ₹8,000 crore through 91-day bills; the RBI accepted ₹3,625 crore.”: The slide does not say why less than half was accepted or what that means for an investor."
   },
   {
    "slide": 3,
-   "area": "desk",
-   "what": "Recompose the picture so the whole mitt and ball sit fully inside the picture band in a new pose, replacing the cut-off orange edge at the foot. Keep the follow footer."
-  },
-  {
-   "slide": 4,
    "area": "reader",
-   "what": "“US PCE prices rose 3.8% in the 12 months through November”: PCE is never explained, so I had to guess it is a measure of consumer inflation."
-  },
-  {
-   "slide": 7,
-   "area": "desk",
-   "what": "Remove the cut-off red banner pieces along the top edge of the picture, leaving clean sky above the building, with no lettering."
+   "what": "“Picture of a baseball glove and ball”: I could not tell what it has to do with Treasury bills or the RBI rejecting bids."
   }
  ]
 }

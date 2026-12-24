@@ -3,29 +3,21 @@
 Reviewer: sonnet, blind (pictures only), in the same call as the fresh read (cold_read.py, Phase 8 P1).
 
 Elements:
-- hand-held baseball mitt cradling a ball, rising from the bottom edge of the cover
-- looping video cover over a photograph
-- plain seamless studio backdrop behind a single prop on the cover
-- kicker line above a three-line headline in the upper left
-- factory floor with robot arms in a wide picture band at the foot
-- colonnaded central bank facade in a wide picture band
-- cropped sliver of the mitt poking up at the foot of the picture band (slide 3)
-- supermarket aisle in one-point perspective filling the lower half
-- bank teller counter scene in a top picture band above headline and body
-- traders at a wall of screens in a top picture band
-- two-row data list with labels, large rupee values and thin rules
-- pediment-and-columns building front with a hanging banner (slide 7)
-- soft radial gradient ground on the closing follow slide
-- columned stone building seen corner-on
-- cut-off rounded top of a leather mitt rising from the foot of the picture band
-- full-width picture band between body copy and follow line
-- front-facing colonnade with triangular pediment and wide steps
-- cut-off banner ends along the top of the picture
-- clouds and trees flanking a building
+- orange baseball glove with ball, held up by a hand, centred in the lower half of the cover
+- cover headline and dek stacked above a single large object on a plain ground
+- soft cast shadow in the lower left corner of the cover
+- factory floor with robot arms in a shallow picture strip at the foot (slide 2)
+- baseball glove lying beside a large ball before a building, in a middle picture band (slide 3)
+- supermarket aisle in one-point perspective filling the lower half (slide 4)
+- bank counter with glass partition, clerk and customer in a top picture band (slide 5)
+- two traders leaning into a wall of screens in a top picture band (slide 6)
+- two-row data list with thin rules below the headline (slide 6)
+- columned central bank facade with a wide stair in a top picture band (slide 7)
+- soft radial wash behind the closing follow slide
 
 Resting hits:
 - none
 
-Why: No elements are resting, so neither new picture can repeat one.
+Why: Nothing is resting, and the glove-and-ball cover with editorial picture bands does not read as any of the recent posts.
 
 Verdict: PASS

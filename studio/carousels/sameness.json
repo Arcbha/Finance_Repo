@@ -16,7 +16,8 @@
     "soft radial glow on the closing ground",
     "radial glow on the closing follow slide",
     "radial glow blob in a corner of the follow slide",
-    "soft radial gradient ground on the closing follow slide"
+    "soft radial gradient ground on the closing follow slide",
+    "soft radial wash behind the closing follow slide"
    ],
    "concepts": [
     "corner",
@@ -237,7 +238,12 @@
     "bank teller counter scene in a top picture band above headline and body",
     "traders at a wall of screens in a top picture band",
     "cut-off rounded top of a leather mitt rising from the foot of the picture band",
-    "full-width picture band between body copy and follow line"
+    "full-width picture band between body copy and follow line",
+    "factory floor with robot arms in a shallow picture strip at the foot (slide 2)",
+    "baseball glove lying beside a large ball before a building, in a middle picture band (slide 3)",
+    "bank counter with glass partition, clerk and customer in a top picture band (slide 5)",
+    "two traders leaning into a wall of screens in a top picture band (slide 6)",
+    "columned central bank facade with a wide stair in a top picture band (slide 7)"
    ],
    "concepts": [
     "frame",
@@ -9335,7 +9341,9 @@
   },
   "E1017": {
    "name": "supermarket aisle in one-point perspective filling the lower half",
-   "aliases": [],
+   "aliases": [
+    "supermarket aisle in one-point perspective filling the lower half (slide 4)"
+   ],
    "concepts": [
     "aisle",
     "fill",
@@ -9346,7 +9354,9 @@
   },
   "E1018": {
    "name": "two-row data list with labels, large rupee values and thin rules",
-   "aliases": [],
+   "aliases": [
+    "two-row data list with thin rules below the headline (slide 6)"
+   ],
    "concepts": [
     "data",
     "label",
@@ -9408,6 +9418,46 @@
     "cloud",
     "flank",
     "tre"
+   ]
+  },
+  "E1024": {
+   "name": "orange baseball glove with ball, held up by a hand, centred in the lower half of the cover",
+   "aliases": [],
+   "concepts": [
+    "baseball",
+    "centr",
+    "cover",
+    "disc",
+    "glove",
+    "hand",
+    "held",
+    "orange",
+    "up"
+   ]
+  },
+  "E1025": {
+   "name": "cover headline and dek stacked above a single large object on a plain ground",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "cover",
+    "dek",
+    "ground",
+    "headline",
+    "object",
+    "plain",
+    "single",
+    "stack"
+   ]
+  },
+  "E1026": {
+   "name": "soft cast shadow in the lower left corner of the cover",
+   "aliases": [],
+   "concepts": [
+    "cast",
+    "corner",
+    "cover",
+    "shadow"
    ]
   }
  },
@@ -11021,10 +11071,9 @@
   },
   "premarket-2026-12-24": {
    "elements": [
-    "E1015",
-    "E433",
-    "E1016",
-    "E573",
+    "E1024",
+    "E1025",
+    "E1026",
     "E005",
     "E087",
     "E090",
@@ -11088,34 +11137,21 @@
     "E953",
     "E1017",
     "E1018",
-    "E1019",
     "E001",
-    "E667",
-    "E1020",
-    "E1021",
-    "E1022",
-    "E1023"
+    "E667"
    ],
    "phrases": [
-    "hand-held baseball mitt cradling a ball, rising from the bottom edge of the cover",
-    "looping video cover over a photograph",
-    "plain seamless studio backdrop behind a single prop on the cover",
-    "kicker line above a three-line headline in the upper left",
-    "factory floor with robot arms in a wide picture band at the foot",
-    "colonnaded central bank facade in a wide picture band",
-    "cropped sliver of the mitt poking up at the foot of the picture band (slide 3)",
-    "supermarket aisle in one-point perspective filling the lower half",
-    "bank teller counter scene in a top picture band above headline and body",
-    "traders at a wall of screens in a top picture band",
-    "two-row data list with labels, large rupee values and thin rules",
-    "pediment-and-columns building front with a hanging banner (slide 7)",
-    "soft radial gradient ground on the closing follow slide",
-    "columned stone building seen corner-on",
-    "cut-off rounded top of a leather mitt rising from the foot of the picture band",
-    "full-width picture band between body copy and follow line",
-    "front-facing colonnade with triangular pediment and wide steps",
-    "cut-off banner ends along the top of the picture",
-    "clouds and trees flanking a building"
+    "orange baseball glove with ball, held up by a hand, centred in the lower half of the cover",
+    "cover headline and dek stacked above a single large object on a plain ground",
+    "soft cast shadow in the lower left corner of the cover",
+    "factory floor with robot arms in a shallow picture strip at the foot (slide 2)",
+    "baseball glove lying beside a large ball before a building, in a middle picture band (slide 3)",
+    "supermarket aisle in one-point perspective filling the lower half (slide 4)",
+    "bank counter with glass partition, clerk and customer in a top picture band (slide 5)",
+    "two traders leaning into a wall of screens in a top picture band (slide 6)",
+    "two-row data list with thin rules below the headline (slide 6)",
+    "columned central bank facade with a wide stair in a top picture band (slide 7)",
+    "soft radial wash behind the closing follow slide"
    ]
   }
  }

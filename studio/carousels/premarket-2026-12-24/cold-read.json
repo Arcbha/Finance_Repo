@@ -1,50 +1,75 @@
 {
-  "export": "0dc979c6eec6bfc36336dada7c4424e0e37159a52c405727c3b443b179f979bb",
+  "export": "c2cb20f833b339fdea3d97a27b2fc66240f47fc4aa4363b586ff33eab4091320",
   "reader": "sonnet",
-  "at": "2026-12-24T02:55:03+00:00",
-  "what": "The US economy grew 4.3% in July to September as markets expected, US inflation eased slightly in November, the RBI turned down bids for longer-term Treasury bills, and markets expect the Fed to raise rates in January.",
-  "why": "The slides I saw do not explain why any of this happened, including why the RBI rejected the bids or why a rate rise is expected while inflation is slowing.",
-  "soWhat": "I should watch US growth, inflation and Fed rates because they can affect borrowing costs and markets, though what this means for my Indian investments is not spelled out.",
+  "at": "2026-12-24T03:33:16+00:00",
+  "what": "US output grew 4.3% in July to September as expected, the RBI turned down some bids at a government bill auction, India's bank funding shortfall eased a little, and the corporate bond market has grown much larger.",
+  "why": "The slides give no reason for these moves, including why the RBI rejected the bids.",
+  "soWhat": "As an Indian investor, I should watch US rates and local borrowing conditions, since banks are still short of funds and corporate borrowing is concentrated in highly rated companies, though the slides do not clearly tie these together.",
   "score": 3,
   "confusions": [
     {
+      "slide": 1,
+      "line": "India opens today with the news in hand.",
+      "why": "I had to decode 'opens ... with the news in hand' as Indian markets starting trade already knowing the US figure."
+    },
+    {
       "slide": 2,
-      "line": "GIFT Nifty (overnight Nifty futures) was at 25,472.50, -0.06% vs previous close of 25,488.00 in futures.",
-      "why": "It jumps from US growth to Nifty futures without saying whether the two are connected, and the trailing 'in futures' is hard to parse."
+      "line": "Indian futures follow below.",
+      "why": "It reads like a layout note, and I had to guess that it points to the GIFT Nifty figure in the next paragraph."
+    },
+    {
+      "slide": 2,
+      "line": "-0.06% vs previous close of 25,488.00 in futures.",
+      "why": "The trailing \"in futures\" is unclear, and I had to guess which close is being compared and what this has to do with US growth."
     },
     {
       "slide": 3,
-      "line": "The RBI rejected 182-day and 364-day bids.",
-      "why": "It does not say who was bidding or why the bids were turned down, so I had to guess that the RBI refused to borrow at the rates lenders asked for."
+      "line": "The RBI rejected the 182-day and 364-day offers to lend.",
+      "why": "\"Offers to lend\" is hard to parse, no reason is given, and I had to guess that all bids for these two bills were turned down."
     },
     {
       "slide": 3,
-      "line": "The RBI accepted ₹3,625 crore for 91-day bills, against ₹8,000 crore on offer.",
-      "why": "I had to guess whether \"on offer\" means the amount the government wanted to borrow or the amount investors bid, and why less than half was accepted."
+      "line": "the government sought ₹8,000 crore through 91-day bills; the RBI accepted ₹3,625 crore.",
+      "why": "The slide does not say why less than half was accepted or what that means for an investor."
     },
     {
-      "slide": 4,
-      "line": "US PCE prices rose 3.8% in the 12 months through November",
-      "why": "PCE is never explained, so I had to guess it is a measure of consumer inflation."
+      "slide": 3,
+      "line": "Picture of a baseball glove and ball",
+      "why": "I could not tell what it has to do with Treasury bills or the RBI rejecting bids."
     }
   ],
-  "repeats": [
-    {
-      "slides": [
-        1,
-        2
-      ],
-      "figure": "4.3%",
-      "why": "Slide 2 says again that growth was 4.3% and matched expectations, which the cover had already told me."
-    }
-  ],
+  "repeats": [],
   "desk": {
-    "rule": "I checked hardest the rule that slide 3 shows the cover's object again in a new pose with the follow footer, and slide 3 has the footer but fails to show the mitt recognisably.",
+    "rule": "I checked hardest that every claim rests on a confirmed fact, and slide 5 broke this by giving tax payments and cash in circulation as causes that the pack does not contain.",
     "figures": [
       {
-        "slide": 1,
+        "slide": 2,
         "figure": "4.3%",
         "fact": "F12",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "July to September",
+        "fact": "F12",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "25,472.50",
+        "fact": "F90",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "-0.06%",
+        "fact": "F90",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "25,488.00",
+        "fact": "F90",
         "ok": true
       },
       {
@@ -61,7 +86,13 @@
       },
       {
         "slide": 3,
-        "figure": "₹3,625 crore",
+        "figure": "Wednesday",
+        "fact": "F05",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "₹8,000 crore",
         "fact": "F05",
         "ok": true
       },
@@ -73,124 +104,102 @@
       },
       {
         "slide": 3,
-        "figure": "₹8,000 crore",
+        "figure": "₹3,625 crore",
         "fact": "F05",
         "ok": true
       },
       {
-        "slide": 4,
-        "figure": "3.8%",
-        "fact": "F17",
+        "slide": 5,
+        "figure": "₹3.52 lakh crore",
+        "fact": "F06",
         "ok": true
       },
       {
-        "slide": 4,
-        "figure": "12 months through November",
-        "fact": "F17",
+        "slide": 5,
+        "figure": "22 December 2026",
+        "fact": "F06",
         "ok": true
       },
       {
-        "slide": 4,
-        "figure": "3.9% in October",
-        "fact": "F17",
+        "slide": 5,
+        "figure": "₹3.76 lakh crore",
+        "fact": "F06",
         "ok": true
       },
       {
-        "slide": 7,
-        "figure": "85%",
-        "fact": "F18",
+        "slide": 6,
+        "figure": "FY15",
+        "fact": "F07",
         "ok": true
       },
       {
-        "slide": 7,
-        "figure": "0.25 percentage points",
-        "fact": "F18",
+        "slide": 6,
+        "figure": "₹17.5 lakh crore",
+        "fact": "F07",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "September 2026",
+        "fact": "F07",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "₹61.5 lakh crore",
+        "fact": "F07",
         "ok": true
       }
     ],
-    "fixes": [
+    "fixes": [],
+    "clearer": [
       {
         "slide": 1,
-        "change": "Make a new take of the loop: the mitt stays facing front with the ball seated and visible in every frame, its fingers folding only slightly and opening again. It must not turn to show its back, and no faded second mitt or ball may show in any frame."
+        "change": "Say plainly in the dek that Indian markets open today after the US growth figure came out."
       },
-      {
-        "slide": 3,
-        "change": "Recompose the picture so the whole mitt and ball sit fully inside the picture band in a new pose, replacing the cut-off orange edge at the foot. Keep the follow footer."
-      },
-      {
-        "slide": 7,
-        "change": "Remove the cut-off red banner pieces along the top edge of the picture, leaving clean sky above the building, with no lettering."
-      }
-    ],
-    "clearer": [
       {
         "slide": 2,
         "set": {
-          "body": [
-            "US economic output grew 4.3% in July to September, as expected.",
-            "GIFT Nifty (overnight Nifty futures) was at 25,472.50, -0.06% vs previous close of 25,488.00 in futures."
-          ]
+          "dek": "For Indian investors tracking global growth, US output is one sign of demand."
         }
       },
       {
         "slide": 3,
         "set": {
-          "dek": "For Indian bond market investors, Treasury bills are how the government borrows for short periods. The RBI rejected investors' offers to lend through 182-day and 364-day bills.",
-          "body": [
-            "The government sought ₹8,000 crore through 91-day bills; the RBI accepted ₹3,625 crore."
-          ]
-        }
-      },
-      {
-        "slide": 4,
-        "set": {
-          "body": [
-            "PCE, a US consumer price gauge, rose 3.8% in the 12 months through November. The October reading was 3.9%."
-          ]
+          "dek": "For Indian bond market investors, Treasury bills are short-term government borrowing sold through bids. The RBI rejected the bids for 182-day and 364-day bills."
         }
       }
     ],
-    "slide3": "The picture shows a columned stone building behind only the cut-off top edge of the orange mitt, with no ball, in a band between the body copy above and the follow line below, and every line of text reads in full.",
+    "slide3": "Slide 3 shows an orange baseball glove and a white ball in front of a pale building, set as a wide band between the headline, dek and body above and the follow footer below, with every line reading in full.",
     "voice": "PASS",
-    "verdict": "FIX",
-    "why": "The figures and dates match the pack, but the cover loop shows the wrong action, slide 3 still has a cut-off mitt and slide 7 has sliced banner pieces."
+    "verdict": "PASS",
+    "why": "All figures and dates on slides 2, 3, 5 and 6 match confirmed facts, the earlier requests are adequately settled, and the remaining rough wording only needs optional clarification."
   },
   "freshness": {
     "elements": [
-      "hand-held baseball mitt cradling a ball, rising from the bottom edge of the cover",
-      "looping video cover over a photograph",
-      "plain seamless studio backdrop behind a single prop on the cover",
-      "kicker line above a three-line headline in the upper left",
-      "factory floor with robot arms in a wide picture band at the foot",
-      "colonnaded central bank facade in a wide picture band",
-      "cropped sliver of the mitt poking up at the foot of the picture band (slide 3)",
-      "supermarket aisle in one-point perspective filling the lower half",
-      "bank teller counter scene in a top picture band above headline and body",
-      "traders at a wall of screens in a top picture band",
-      "two-row data list with labels, large rupee values and thin rules",
-      "pediment-and-columns building front with a hanging banner (slide 7)",
-      "soft radial gradient ground on the closing follow slide",
-      "columned stone building seen corner-on",
-      "cut-off rounded top of a leather mitt rising from the foot of the picture band",
-      "full-width picture band between body copy and follow line",
-      "front-facing colonnade with triangular pediment and wide steps",
-      "cut-off banner ends along the top of the picture",
-      "clouds and trees flanking a building"
+      "orange baseball glove with ball, held up by a hand, centred in the lower half of the cover",
+      "cover headline and dek stacked above a single large object on a plain ground",
+      "soft cast shadow in the lower left corner of the cover",
+      "factory floor with robot arms in a shallow picture strip at the foot (slide 2)",
+      "baseball glove lying beside a large ball before a building, in a middle picture band (slide 3)",
+      "supermarket aisle in one-point perspective filling the lower half (slide 4)",
+      "bank counter with glass partition, clerk and customer in a top picture band (slide 5)",
+      "two traders leaning into a wall of screens in a top picture band (slide 6)",
+      "two-row data list with thin rules below the headline (slide 6)",
+      "columned central bank facade with a wide stair in a top picture band (slide 7)",
+      "soft radial wash behind the closing follow slide"
     ],
     "resting_hits": [],
     "verdict": "PASS",
-    "why": "No elements are resting, so neither new picture can repeat one."
-  },
-  "motion": {
-    "review": "fail: the mitt swivels round on the wrist to show its back and hides the ball, instead of gently folding its fingers around a visible resting ball, and the cover still also shows a faded double of the mitt and ball."
+    "why": "Nothing is resting, and the glove-and-ball cover with editorial picture bands does not read as any of the recent posts."
   },
   "recheck": {
     "slides": [
-      1,
+      2,
       3,
-      4,
-      7
+      5,
+      6
     ],
-    "first": "f2c18f8f38c99918"
+    "first": "3b44c1d70019c4be"
   }
 }
