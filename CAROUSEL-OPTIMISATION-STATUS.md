@@ -1,7 +1,7 @@
 # Carousel optimisation: status
 
 Master plan: Archit's Carousel Optimisation Plan (2026-12-24). This file is how the work resumes after a restart. One editor: the
-"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 14:05 IST.
+"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 17:10 IST.
 
 ## Targets (per finished carousel, all attempts, repairs and restarts counted)
 
@@ -17,7 +17,8 @@ Finished = certified PASS. A needs-repair post does not count.
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | US chips, premarket-2026-12-18-v2 (test 21) | 6 | 68,430 | 52,443 (3 calls) | 26,812 (1) | 96,156 (2 full reviews) | 243,841 | 0.247 | stopped at review; cover clip refused |
 | Gift stocks, premarket-2026-12-17-v2 (test 33, every switch on) | 5 so far | 21,707 (9) | 16,982 (2) | 47,197 (2) | 0 | 85,886 | 0.024 | stopped at the art stage: Seedream HTTP 403 (BytePlus balance) |
-| Belrise, evening-2026-12-21-v3 (tests 34–37) | 4 so far | 33,415 | 36,163 (2 plans) | 22,775 (1) | 54,746 (2 small reviews) | 147,099 | 0.244 | test 37 reached the final review in one build; test 38 resumes from it |
+| Belrise, evening-2026-12-21-v3 (tests 34–40) | 7 | 33,415 (15) | 36,163 (2 plans) | 22,775 (1) | 110,416 (5 looks) | 202,769 | 0.244 | done, needs repair (does not count): a dropped fact made two slides repeat (E-236) |
+| Today's story rebuilt, premarket-2026-12-24-v2 (test 41, every switch on) | 2 so far | 23,859 (5) | 17,538 (2) | 24,091 (1) | 0 | 65,488 | 0.005 | facts, plan, slide words, copy, cover call, layout, dry run passed; waits at the cover options for Seedream |
 | Unlocks, midday-2026-12-21-v2 (tests 22–30) | 9 | ≥ 5,976 (repairs only metered) | 158,218 (8 calls) | 27,433 (1) | 299,154 (6 full) + 3 short looks unmetered | ≥ 490,781 | see card | done, needs repair |
 
 Where the tokens go (test 21): Sol plan call 16–19K, of which 9,216 is Codex's own prompt and tools; each correction about 17K;
@@ -45,6 +46,8 @@ Sonnet full review about 48K; Opus cover call about 27K; DeepSeek facts + slide 
 - Lean Opus step 8 (22_lean_opus): test 33's cover call 23,852 against test 21's 26,812: **−11 %**, short of the 18–20K estimate. Output was 11,369 of it, so the next cut is in what the call writes, not the pictures it reads.
 - Slide words after PRs 538, 568, 570 (test 33, third run): 2 DeepSeek requests, 2,737 tokens, passed first time.
 - Smaller Sonnet review (21_small_review), Belrise test 37: two whole reviews of 27,640 and 27,106 tokens, against an average of 49,473 for eight large ones: **−45 %**. Findings 18 and 12, of the same kinds. A two-slide recheck at the small size has not run yet.
+- An empty Seedream balance now parks the build at the stage that buys (test 41, 16:56 IST: "options waiting … retry after 17:06"), with no failed attempt counted (E-240).
+- First drafts (PRs 585–587, E-238/E-241): no dek opens with "For <group>," any more (it stood on 23 of 131 story slides in 10 of 22 posts since 17 Dec); a quarter names its year, an empty row is dropped, "wholly owned" for the owner path. Replay: every saved session needs 2 slide-word requests. Paid measure at test 41's first review.
 - One build from slide words to the final review (Belrise test 37): 84,579 tokens, 10 pictures $0.194, 1 clip $0.045, 0 AI shell calls, 15.5 minutes.
 
 ### Estimates (not yet measured on a paid run)
@@ -134,4 +137,4 @@ Test 21: $0.26 over 6 attempts. Midday tests 22–30: $0.237. Seven-day tests to
 
 ## Next action
 
-Blocked on BytePlus: Seedream answers HTTP 403 since about 13:46 IST, so no test that buys a picture can finish. Belrise test 38 (from the final review, repair keeps the old slide 7 picture if none comes) runs meanwhile. After the top-up: test 33 from the art stage, then postmarket-2026-12-21-v2, midday-2026-12-17-v2, midday-2026-12-19-v2. Five fresh finished posts in a row are the bar. 21_small_review: turn on for live posts after one more post confirms it.
+Blocked on BytePlus since about 13:46 IST: Seedream answers HTTP 403. Test 41 (premarket-2026-12-24-v2) waits at the cover options and retries by itself, with a growing pause, for about five hours; test 33 then goes from the art stage; then the midday thread's postmarket-2026-12-21-v2, midday-2026-12-17-v2, midday-2026-12-19-v2 (all rehearse to done free with 5–6 model calls). Opus is the one model over target on every run (23–24K against 20K; output 11.5K of it, mostly thinking): candidate next cut is lower effort on the cover call, to be tried only on a fresh post once pictures work. 21_small_review goes live after one more post confirms it.
