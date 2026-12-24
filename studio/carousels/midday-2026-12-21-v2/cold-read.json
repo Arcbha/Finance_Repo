@@ -1,98 +1,130 @@
 {
- "export": "3fe570fbb47cb77fcc89f4128c9195395bbc502430b68ba0eaa9dd62680479ca",
- "reader": "sonnet",
- "at": "2026-12-24T00:38:19+00:00",
- "what": "Between 21 December 2026 and 31 March 2027, lock-ins end for 142 recently listed companies, making about $103 billion of shares eligible for sale, with NSE and SBI Funds Management the two largest.",
- "why": "Lock-ins, which are minimum holding periods set before listing, are expiring in stages, so founders and early backers become free to sell.",
- "soWhat": "More shares of these companies could come up for sale around these dates, though an unlock only permits selling and actual sales could be much smaller.",
- "confusions": [
-  {
-   "slide": 4,
-   "line": "NSE shareholders become free to sell on 24 Mar 2027",
-   "why": "Slide 3 said some NSE holders are free to sell from 21 Dec 2026, but this headline reads as if NSE shareholders only become free in March. I had to work out that it means the 'much larger batch'."
+  "export": "0a1a2d8cd92bb52ab82c29fea5b72e900dbe4a532097ce8b836aef7ca7749aa2",
+  "reader": "sonnet",
+  "at": "2026-12-24T04:10:40+00:00",
+  "what": "Lock-ins at NSE, SBI Funds Management and other recently listed companies are ending, with NSE and SBI Funds together making about ₹6.6 lakh crore of shares eligible for sale, the most among companies unlocking by late March.",
+  "why": "The minimum holding periods set before listing are expiring, so founders, early backers and other locked-in shareholders become free to sell.",
+  "soWhat": "A lot of shares could become available to sell, but an unlock does not force anyone to, so actual sales may be much smaller than ₹6.6 lakh crore.",
+  "score": 5,
+  "confusions": [],
+  "repeats": [],
+  "desk": {
+    "rule": "I checked hardest that each slide says one clear, accurate thing to a first-time investor, and slide 4's headline broke it by appearing to contradict the 21 Dec NSE unlock on slide 3.",
+    "slide3": "",
+    "figures": [
+      {
+        "slide": 4,
+        "figure": "24 Mar 2027",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "90%",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "₹2,629",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "17 Dec",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "₹5.84 lakh crore",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "six-month",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "222.04 crore",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "552%",
+        "fact": "F07",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "4 Feb 2027",
+        "fact": "F07",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "2.36 crore",
+        "fact": "F07",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "₹4,399",
+        "fact": "F07",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "17 Dec",
+        "fact": "F07",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "₹10,382 crore",
+        "fact": "F07",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "₹6.6 lakh crore",
+        "fact": "F05",
+        "ok": true
+      }
+    ],
+    "fixes": [],
+    "clearer": [],
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Slide 5's ₹6.6 lakh crore matches F05, and the rewritten dek and body make clear what the total covers, when it was priced and that an unlock only permits selling."
   },
-  {
-   "slide": 6,
-   "line": "It is also on the unlock list.",
-   "why": "No 'unlock list' was introduced earlier, so I had to guess that it means the 142 companies. The jump to Aditya Infotech also comes straight after a slide about NSE and SBI Funds, with nothing to set it up."
+  "freshness": {
+    "elements": [
+      "looping video cover over a photograph",
+      "headline top-left over art at the foot",
+      "miniature lock gate across the lower half of the cover and slide 3",
+      "wooden boat of tiny seated figures behind the lock gate",
+      "open ledger book photo at the foot with a hand turning a page (slide 2)",
+      "exchange-style building behind the lock gate in a middle picture band (slide 3)",
+      "pinned blank paper slips and desk calendar in a top picture band (slide 4)",
+      "rubber stamp, ink pad and paper stacks in a top picture band (slide 5)",
+      "shelf of security cameras filling the lower half (slide 6)",
+      "printed line chart beside a laptop on a desk in a top picture band (slide 7)",
+      "picture band alternating between top and foot across plain pale grounds"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "No element is resting, and the miniature lock gate with its boat gives this post a world unlike the recent ones."
   },
-  {
-   "slide": 5,
-   "line": "about ₹6.6 lakh crore",
-   "why": "The overall total on slide 2 is in dollars ($103 billion) and this figure is in rupees, so I could not tell how big a share of the total these two are."
+  "recheck": {
+    "slides": [
+      5
+    ],
+    "first": "14d578aab2793c8f"
   }
- ],
- "repeats": [
-  {
-   "slides": [
-    3,
-    8
-   ],
-   "figure": "Follow The Rupee Magazine",
-   "why": "The follow request for unlock dates appears mid-carousel and again on the last slide, with little new the second time."
-  }
- ],
- "score": 4,
- "freshness": {
-  "elements": [
-   "looping video cover over a photograph",
-   "headline top-left over art at the foot",
-   "miniature lock gate across the lower half of the cover and slide 3",
-   "wooden boat of tiny seated figures behind the lock gate",
-   "open ledger book photo at the foot with a hand turning a page (slide 2)",
-   "exchange-style building behind the lock gate in a middle picture band (slide 3)",
-   "pinned blank paper slips and desk calendar in a top picture band (slide 4)",
-   "rubber stamp, ink pad and paper stacks in a top picture band (slide 5)",
-   "shelf of security cameras filling the lower half (slide 6)",
-   "printed line chart beside a laptop on a desk in a top picture band (slide 7)",
-   "picture band alternating between top and foot across plain pale grounds"
-  ],
-  "resting_hits": [],
-  "verdict": "PASS",
-  "why": "No element is resting, and the miniature lock gate with its boat gives this post a world unlike the recent ones."
- },
- "desk": {
-  "figures": [],
-  "fixes": [
-   {
-    "slide": 4,
-    "change": "Replace the headline so it no longer reads as if no NSE shareholder can sell before March, since slide 3 shows a first batch opening on 21 Dec.",
-    "set": {
-     "headline": "NSE's much larger unlock arrives on 24 Mar 2027"
-    }
-   },
-   {
-    "slide": 8,
-    "change": "Widen the follow headline from NSE alone to the planned wording, because the post covers many companies.",
-    "set": {
-     "headline": "Follow The Rupee Magazine for more unlock dates"
-    }
-   }
-  ],
-  "clearer": [
-   {
-    "slide": 5,
-    "set": {
-     "body": [
-      "Of the whole dollar total, these two companies are the largest unlocks. Actual sales could be much smaller."
-     ]
-    }
-   },
-   {
-    "slide": 6,
-    "set": {
-     "dek": "Its lock-in also ends in this period. For early investors, restrictions lift on 4 Feb 2027."
-    }
-   }
-  ],
-  "slide3": "Slide 3 shows the cover's orange gate and boat of figures again, now seen front-on before a large building, with every line and the follow footer reading in full above and below the picture.",
-  "rule": "I checked hardest that each slide says one clear, accurate thing to a first-time investor, and slide 4's headline broke it by appearing to contradict the 21 Dec NSE unlock on slide 3.",
-  "voice": "PASS",
-  "verdict": "FIX",
-  "why": "The figures and dates match the pack, but slide 4's headline can mislead and the closing headline narrows the post to NSE."
- },
- "motion": {
-  "review": "pass: thin streams of water appear and run down the face of the gate into the lower pool and then ease off as the loop restarts, while the gate, boat, figures, backdrop and text hold still.",
-  "now": "fail: instead of a wide, steady sheet pouring over the gate, only thin streaks appear on its face and fade out again, with the first and last frames nearly dry at the top edge."
- }
 }

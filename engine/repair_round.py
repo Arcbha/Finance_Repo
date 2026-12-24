@@ -487,12 +487,13 @@ def review_findings(d, spec, export=""):
     """the Sonnet review's findings on the slides as they are now; None when there is no verdict on them (the call failed).
     export: the exports the review saw, when a round has changed some of them since (carry_on)"""
     import cold_read
+    import post_state
     rec = read(Path(d) / "cold-read.json")
-    try:
-        if not rec or rec.get("export") != (export or cold_read.export_hash(Path(d))):
-            return None
-    except (OSError, ValueError):
+    if not export:
+        rec = post_state.standing(d, rec)               # what it said about slides changed since is for the next look
+    if not rec or export and rec.get("export") != export:
         return None
+    partial = bool(rec.get("partial"))
     S, out = spec["slides"], []
 
     def slide(n):
@@ -533,12 +534,16 @@ def review_findings(d, spec, export=""):
     for h in fresh.get("resting_hits") or []:
         out.append(finding(art_owner(d, spec, h.get("slide"), h.get("element")),
                            f"seen in recent posts: do not show {h.get('element')}; show {h.get('instead')}", h.get("slide")))
-    if fresh and not str(fresh.get("verdict", "")).upper().startswith("PASS") and not fresh.get("resting_hits"):
+    if fresh and not partial and not str(fresh.get("verdict", "")).upper().startswith("PASS") and not fresh.get("resting_hits"):
         out.append(finding("art or engine", f"freshness: {fresh.get('why') or 'no PASS'}"))
     motion = str((rec.get("motion") or {}).get("review") or "") if isinstance(rec.get("motion"), dict) else ""
     if motion and not motion.lower().startswith("pass"):
         out.append(finding("animation", f"cover loop: {motion}", 1))
-    if not any(f["owner"] == "copy" for f in out):       # a low mark with nothing named to rewrite is the story, not a line
+    if partial:                                         # on a slide the last round changed, only what that round could not settle stands
+        out = [f for f in out if not post_state.settled(rec, f)]
+        if not out:
+            return None
+    if not partial and not any(f["owner"] == "copy" for f in out):       # a low mark with nothing named to rewrite is the story, not a line
         out += [finding("plan", x) for x in cold_read.verdict(Path(d), {**rec, "confusions": [], "repeats": []})]
         if desk and not desk.get("fixes") and not (str(desk.get("verdict", "")).upper().startswith("PASS")
                                                    and str(desk.get("voice", "")).upper().startswith("PASS")):
@@ -1443,6 +1448,8 @@ def after_failure(slug, stage, d=None):
         give_back_review(slug, d)               # no second review follows to sign it off again
     save(d, stage, {"status": "done", **mark, **{k: out[k] for k in ("fixed", "left", "asked", "retry")}, "seen": seen, "pictures": renewed,
                     **({"clips_refused": clips_refused} if clips_refused else {})})
+    import post_state
+    post_state.repaired(d, stage, out)
     shutil.rmtree(start_dir(d), ignore_errors=True)
     return out
 

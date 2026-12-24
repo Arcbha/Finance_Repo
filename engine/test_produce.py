@@ -129,3 +129,26 @@ class Adopt(unittest.TestCase):
                 (d / f".produce-{name}.json").write_text(json.dumps({"status": "done"}))
             self.assertIn("creative", produce.adopt("premarket-2099-01-02", d))
 
+
+
+def test_a_stale_stage_is_reused_on_another_machine_when_its_files_are_the_same(tmp_path):
+    ran = []
+
+    def once(home):
+        d = tmp_path / home / "studio/carousels/p"
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "in.json").write_text("{}")
+
+        def action():
+            ran.append(home)
+            (d / "out.json").write_text("made")
+            return produce.StepResult("pick", "done")
+        return d, lambda: produce.checkpoint(d, "pick", [d / "in.json"], [d / "out.json"], action)
+    a, first = once("runner")
+    assert first().status == "done"
+    b, second = once("chat")
+    for f in ("out.json", ".produce-pick.json"):
+        (b / f).write_bytes((a / f).read_bytes())
+    assert second().status == "skipped" and ran == ["runner"]
+    (b / "in.json").write_text('{"new": 1}')
+    assert second().status == "done" and ran == ["runner", "chat"]
