@@ -1,1 +1,3 @@
 {"at": "2026-12-24T05:38:51Z", "run": "build-20261224-110259-flow-2026-12-24", "step": "facts", "status": "done", "calls": [], "problems": [], "outputs": [], "error": "", "purpose": "production", "fallback": []}
+{"at": "2026-12-24T05:38:52Z", "run": "build-20261224-110259-flow-2026-12-24", "step": "words", "status": "done", "calls": [{"provider": "deepseek", "model": "deepseek-flash", "role": "flow-words", "purpose": "production", "rc": 0, "tokens": 439, "requests": 1}], "problems": [], "outputs": [], "error": "", "purpose": "production", "fallback": []}
+{"at": "2026-12-24T05:38:55Z", "run": "build-20261224-110259-flow-2026-12-24", "step": "layout", "status": "done", "calls": [], "problems": [], "outputs": [], "error": "", "purpose": "production", "fallback": []}
