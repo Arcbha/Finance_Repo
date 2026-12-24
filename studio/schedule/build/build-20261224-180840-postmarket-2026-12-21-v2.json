@@ -3,7 +3,7 @@
   "kind": "postmarket",
   "note": "",
   "added": "2026-12-24T18:08:40+05:30",
-  "status": "limited",
+  "status": "dead",
   "by": "chat",
   "controller_test": true,
   "why": "TEST BUILD 43 (fresh past-day postmarket post, not for publishing): same story again from its facts, because its plan told two stories twice after four true facts were lost (E-262); keeps the paid cover answer, every token switch on together; the studio takes the cover pick; dates fixed at the post's own day.",
@@ -12,7 +12,6 @@
   "started": "2026-12-24T18:25:14+05:30",
   "attempts": 1,
   "provider": "studio",
-  "retry_at": "2026-12-24T18:40:54+05:30",
   "error": "A provider was out: options waiting option a: Seedream failed — Seedream returned HTTP 403 · check BytePlus billing and available credits.. Work is saved, only this stage runs again. Retry after 18:40 IST.",
   "finished": "2026-12-24T18:31:03+05:30",
   "cost_note": [
@@ -368,5 +367,6 @@
       "commands_unread": 0,
       "unread": 0
     }
-  }
+  },
+  "dead_why": "replaced by test 44 of the same post"
 }

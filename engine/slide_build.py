@@ -791,7 +791,7 @@ UNIT_AFTER = r"(?:\s*(?:%|per cent|points?|crore|lakh|bps|billion|million|trilli
 
 
 OF_VALUE = re.compile(r"\s+of (?:its|their|the)(?: \w+){0,2} (?:value|price)\b", re.I)          # what of_what() adds behind the %
-BROKEN = re.compile(r"(?i)\b(?:fell|rose|lost|gained|dropped|climbed|slid|shed|jumped|is|was|were|at|to|by|near|around|about|up|down|and|or|than|from|"
+BROKEN = re.compile(r"(?i)\b(?:fell|rose|lost|gained|dropped|climbed|slid|shed|jumped|reached|hit|hits|touched|crossed|topped|exceeded|totalled|is|was|were|at|to|by|near|around|about|up|down|and|or|than|from|"
                     r"below|above|with|the|an?)(?:\s+(?:of|or|and|to(?=[,.;])|per)\b|\s*[,.;]|\s*$)|,\s+(?:of|or|and to|per)\b|\bof\s*[,.;]|\bof (?:of|on|in|at|to)\b|\bfrom to\b")
 
 
