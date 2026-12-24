@@ -985,7 +985,7 @@ def finished_words(d, spec):
     out = {}
     for f in [x for k in ("clearer", "fixes") for x in ((desk if isinstance(desk, dict) else {}).get(k) or []) if isinstance(x, dict)]:
         n = f.get("slide")
-        if not isinstance(n, int) or not 1 < n < len(spec["slides"]) or words_owner(d, spec, n) != "copy":
+        if not isinstance(n, int) or not 1 < n <= len(spec["slides"]) or words_owner(d, spec, n) != "copy":
             continue
         s, change = spec["slides"][n - 1], str(f.get("change") or "")
         given = f.get("set") if isinstance(f.get("set"), dict) else {}
@@ -1226,7 +1226,7 @@ def after_failure(slug, stage, d=None):
                    **({"second": True} if second else {}))
     else:
         paid_calls.write_json(start_dir(d) / "start.json", {**note, **paid_calls.stamp()})      # this run's round now
-    mark = {"second": True} if second else {}
+    mark = {"second": True, "open": len(found)} if second else {}
     save(d, stage, {"status": "running", **mark, **paid_calls.stamp()})
     if any(f["owner"] == "layout" for f in found):
         fixed += mechanical(slug)
@@ -1353,19 +1353,35 @@ def after_failure(slug, stage, d=None):
 
 def second_due(d):
     """the review after the round failed too, and its own finished words settle all that still stops the post (the reader's lines stop
-    nothing). Once a request"""
+    nothing). Again only while each look leaves fewer findings than the one before: test 28 of midday-2026-12-21-v2 ended at score 5,
+    desk PASS, with one repeated point open and its new sentence written (E-194)"""
     row = current(d).get("stages", {}).get("review") or {}
-    if not reviewer_words.on(Path(d).name) or not (row.get("status") == "done" and row.get("retry") and not row.get("second")):
+    if not reviewer_words.on(Path(d).name) or not (row.get("status") == "done" and row.get("retry")):
         return False
     spec = read(Path(d) / "carousel.json")                          # a copy: nothing is written here
     found, per_slide = review_findings(d, spec), {}
-    if not found or any(f["owner"] != "copy" for f in found):
+    if not found or any(f["owner"] != "copy" for f in found) or row.get("second") and len(found) >= row.get("open", len(found) + 1):
         return False
     for f in found:
         per_slide.setdefault(f["slide"], []).append(f)
     with contextlib.redirect_stdout(io.StringIO()):
         notes, whole = print_reviewer_words(d, spec, per_slide)
     return bool(notes) and not blocking([f for n, fs in per_slide.items() if n not in whole for f in fs])
+
+
+def take_up(d):
+    """a new build request on a post whose last look at these very exports wrote out all that is still open: that answer is used, not a
+    whole new review bought (50k tokens, with other findings and another round) → its findings, or []"""
+    d = Path(d)
+    got = read(state_file(d))
+    row = (got.get("stages") or {}).get("review") or {}
+    if current(d).get("stages") or not (reviewer_words.on(d.name) and row.get("second") and read(d / "cold-read.json").get("recheck")):
+        return []
+    paid_calls.write_json(state_file(d), {**paid_calls.stamp(), "asked": True, "stages": {"review": row}, "bought": []})
+    if second_due(d):
+        return [f["what"] for f in review_findings(d, read(d / "carousel.json"))]
+    paid_calls.write_json(state_file(d), got)
+    return []
 
 
 def named_slides(d, rows):

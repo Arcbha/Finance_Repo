@@ -1108,8 +1108,41 @@ def test_a_second_review_with_finished_words_gets_one_more_round_by_code(post, o
     assert rr.second_due(post.d)
     got = rr.after_failure(SLUG, "review")
     assert got["retry"] and not post.asked and words(post)[1]["copy"] == ["Each old share is a smaller part of the firm now."]
-    finished(post, body=["Every old share is a smaller part of the firm now."])
+    finished(post, body=["Every old share is a smaller part of the firm now."])      # as many findings as before: no progress, no third
     assert not rr.second_due(post.d) and not rr.after_failure(SLUG, "review")["retry"]
+
+
+def one_repeat(post, **kw):
+    """the look after it: only a repeated point is open, and its new sentence is written"""
+    finished(post, "clearer", body=["Every old share is a smaller part of the firm now."])
+    rec = json.loads((post.d / "cold-read.json").read_text())
+    rec.update(confusions=[], score=5, repeats=[{"slides": [2, 3], "figure": "Shares get smaller", "why": "said again"}], **kw)
+    rec["desk"]["clearer"][0]["slide"] = 3
+    (post.d / "cold-read.json").write_text(json.dumps(rec))
+
+
+def two_rounds(post):
+    finished(post, body=["Each old share is a smaller part of the company now."])
+    rr.after_failure(SLUG, "review")
+    finished(post, body=["Each old share is a smaller part of the firm now."])
+    rr.after_failure(SLUG, "review")
+
+
+def test_a_look_with_fewer_findings_gets_its_words_printed_too(post, own):
+    two_rounds(post)
+    one_repeat(post)
+    assert rr.second_due(post.d) and rr.after_failure(SLUG, "review")["retry"] and not post.asked
+    assert words(post)[2]["copy"] == ["Every old share is a smaller part of the firm now."]
+
+
+def test_a_new_request_takes_up_the_saved_look_instead_of_buying_a_review(post, own, monkeypatch):
+    two_rounds(post)
+    one_repeat(post, recheck={"slides": [2]})
+    monkeypatch.setenv("REQ", "build-2")
+    assert rr.take_up(post.d) and rr.after_failure(SLUG, "review")["retry"] and not post.asked
+    monkeypatch.setenv("REQ", "build-3")
+    (post.d / "out/01.png").write_bytes(b"other slides")
+    assert rr.take_up(post.d) == []
 
 
 def test_no_second_round_without_finished_words_or_with_another_owner(post, own):

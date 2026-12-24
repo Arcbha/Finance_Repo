@@ -545,6 +545,9 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=Non
                 print(took)
         kept = reviewed_after_repair(slug, st, d) if st.name == "review" and repair is repair_round and not upstream_ran and \
             st.name not in redo and state_of(d, st.name).get("status") == "failed" else None
+        if kept is None and st.name == "review" and repair is repair_round and not upstream_ran and st.name not in redo and \
+                state_of(d, st.name).get("status") == "failed" and (left := rr.take_up(d)):
+            kept = StepResult(st.name, "failed", left)
         r = kept or run_stage(slug, st, runner, d, reuse=(not upstream_ran or st.name in keep) and not always and st.name not in redo,
                               fresh=st.name in redo, on_dispatch=lambda: outdate(d, later, st.name))
         out.append(r)
@@ -558,7 +561,7 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=Non
             if again:
                 r = run_stage(slug, st, runner, d)
                 out.append(r)
-            if again and r.status == "failed" and st.name == "review" and repair is repair_round and rr.second_due(d):      # its own finished words (E-192)
+            while again and r.status == "failed" and st.name == "review" and repair is repair_round and rr.second_due(d):      # its own finished words (E-192)
                 more, again = repair(slug, st, d)
                 if again:
                     out.append(more)
