@@ -1,7 +1,7 @@
 # Carousel optimisation: status
 
 Master plan: Archit's Carousel Optimisation Plan (2026-12-24). This file is how the work resumes after a restart. One editor: the
-"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 10:05 IST.
+"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 10:40 IST.
 
 ## Targets (per finished carousel, all attempts, repairs and restarts counted)
 
@@ -48,6 +48,8 @@ Test 21 lane: 509 earlier-day intake · 516 market rows in the fact table · 522
 - Test 21 try 5 ($0.25): cover clip died out (61 % of frames moving, 80 % wanted) after 2 takes; desk wording refused by our own checks.
 - Test 21 try 6 ($0.001): `controller_redo loop` re-judged the saved clip without a new take (no change, no purchase); the desk's own
   sentence was refused by "% of what?" (PR 533).
+- Test 21 seventh try dropped (10:35 IST): its cover already has two refused clips, so the rules give it a still cover, which means needs-repair whatever else passes. Its creative answer is saved, so it can't measure 22_lean_opus either. The paid slot goes to fresh posts.
+- Free light sweep for a cover like test 21's (a band of light across a wafer), prototyped in code from the plate's own pixels: it passes the motion numbers (peak 9.5 %, alive 100 %), but the subject mask from soft_motion.subject took in the rooftops and left holes, so it read as a milky fog. Not shipped.
 - Midday tests 22–30: a Sol correction on every plan; full reviews bought again after small repairs (PR 537 for the second).
 
 ## Midday test 31 (midday-2026-12-21-v2, from saved work, ended 09:44 IST)
@@ -84,4 +86,4 @@ Test 21: $0.26 over 6 attempts. Midday tests 22–30: $0.237. Seven-day tests to
 
 ## Next action
 
-537 and 547 merged. Midday test 32 done (09:58). Now 538, 540, 544; then test 21; then midday's paid Belrise story (fresh) after steps 1–4. Then test 21 from saved work (slide 4 picture cleaned and rebought, a new cover take, the review on the small review and repeat-review rules). Five-post validation after that.
+537 and 547 merged. Midday test 32 done (09:58). Now 538, 540, 544; then fresh posts: premarket-2026-12-17-v2 (a past Thursday, the 17 Dec post's saved articles and GIFT reading; every new switch on) after a free rehearsal, and midday's paid Belrise story. These start the five-post validation. Then test 21 from saved work (slide 4 picture cleaned and rebought, a new cover take, the review on the small review and repeat-review rules). Five-post validation after that.
