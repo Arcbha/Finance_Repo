@@ -87,6 +87,13 @@ does the same from the chat.
   the reset to continue.
 - No voice, no ElevenLabs/OpenRouter spend, no posting (Seedream artwork via `engine/seedream.py` is pre-authorised, editor 2026-12-07); gates are fixed by the command's loops, never weakened.
 
+## Tokens per finished post (Archit, 2026-12-24)
+
+`engine/token_ledger.py <slug>` (one post, attempt by attempt) · `--all` (the last 14 days and the run of finished posts within the target).
+`build_now.finish` writes `studio/post-tokens.json` after every build; RM Inbox → Studio → Analytics shows it. Targets for one finished
+post, failed attempts included: DeepSeek 25,000 · Sol 25,000 · Opus 20,000 · Sonnet 40,000 · all 110,000. Every receipt also says which
+engine version, commit and switches made it (`engine`, `commit`, `phases`).
+
 ## Seedream artwork and usage
 
 Manual requests, schedules, Pre-market, Post-market, Midday, Evening, Daily News, and chat fixes share the `build-now` queue.
