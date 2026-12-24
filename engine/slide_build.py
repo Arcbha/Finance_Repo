@@ -379,8 +379,12 @@ def plain_terms(slug, spec, pack, allowed):
     import next_day
     done = next_day.apply(spec["slides"], slug)
 
+    import carousel
+    companies = (spec.get("practical") or {}).get("companies") or []
+
     def plain(v):
         if isinstance(v, str):
+            v = carousel.full_names(v, companies)
             v = MARGIN.sub(r"profit \1", fact_pack.plain_points(fig_meaning.rupees(v)))
             return v if re.search(r"(?i)price[- ]to[- ]earnings", v) else re.sub(r"\bP/E\b", "price-to-earnings", v)
         return [plain(x) for x in v] if isinstance(v, list) else {k: plain(x) for k, x in v.items()} if isinstance(v, dict) else v
@@ -388,7 +392,7 @@ def plain_terms(slug, spec, pack, allowed):
         for k in ("fact", "title", "heading", "dek", "sub", "copy", "rows", "bullets", "items", "lockedCopy"):
             if k in s and (new := plain(s[k])) != s[k]:
                 s[k] = new
-                done += [f"slide {n}: basis points, P/E, Rs or margin in the house form"] if k != "fact" else []
+                done += [f"slide {n}: basis points, P/E, Rs, margin or a company name in the house form"] if k != "fact" else []
     if edition.applies(slug, spec):
         def bad(n):
             s = spec["slides"][n - 1]

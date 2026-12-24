@@ -371,3 +371,16 @@ def test_a_table_over_its_room_loses_words_by_code_never_a_figure():
     assert s["rows"][0]["value"] == "₹279" and len(s["rows"]) == 2 and slide_build.visible_words(s) <= slide_build.copy_limit(s)
     s["rows"] = had = [{"name": f"Row {i}", "value": "₹279 " + "more words here " * 8} for i in range(3)]
     assert not slide_build.shorten({"slides": [s]}, 1, lambda: None) and s["rows"] == had
+
+
+def test_a_company_gets_its_full_name_from_code():
+    """test 35 (evening-2026-12-21-v3, E-229): "Belrise manufacturing margin", copied from the fact table, stopped the post"""
+    import carousel
+    f = lambda x, c="Belrise Industries Ltd": carousel.full_names(x, [c])  # noqa: E731
+    assert f("Belrise manufacturing margin, second quarter") == "Belrise Industries manufacturing margin, second quarter"
+    assert f("Investors cheered Belrise's expansion.") == "Investors cheered Belrise Industries' expansion."
+    assert f("Rico’s plant", "Rico Auto") == "Rico Auto’s plant"
+    for same in ("Belrise Industries’ subsidiary signs", "Belrise", "NSE: BELRISE", "Belrise UK Holdings signed", "Belrise's Industries arm"):
+        assert f(same) == same
+    assert f("Tata Steel rose", "Tata Motors") == "Tata Steel rose" and f("Voltamp rose", "Voltamp") == "Voltamp rose"
+    assert not carousel.short_names(["Belrise Industries"], [(6, f("Belrise manufacturing margin"))], "")

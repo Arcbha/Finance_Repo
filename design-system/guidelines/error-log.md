@@ -2213,3 +2213,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - **Cause:** the name check knew one company per first word. A row's `note` was planned, counted and never drawn (compose.py prints name, value, change), so the explanation was lost. The affected group had to stand word for word on each slide.
 - **Rule:** what a check refuses and the writer may not touch is code's to put right, before the first call. A field the plan writes must have a cell that prints it.
 - **Check:** `engine/test_edition_plan.py` (the six tests of test 34).
+
+## E-229 · 2026-12-24 · Three requests for one company name
+- Symptom: test 35 (evening-2026-12-21-v3) stopped at slide words again: "'Belrise' alone — write 'Belrise Industries'". DeepSeek had put it right in its second answer and lost it in the third.
+- Cause: the fact table says "Belrise's manufacturing margin", and the writer copies its facts. Code knew the right name and only asked for it.
+- Rule: code writes the full name of the post's own companies in every printed field. A ticker, a subsidiary and another company of the family stay as they are.
+- Test: engine/test_slide_build.py (last); the run's real answers are the replay session evening-2026-12-21-v3, 2 requests instead of 3.
