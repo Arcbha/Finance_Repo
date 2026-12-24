@@ -732,6 +732,7 @@ def without_tail(x):
 TIGHT = [(re.compile(a, re.I), b) for a, b in (
     (r"\bsince the (?:year began|(?:start|beginning) of (?:the|this) year)\b", "this year"), (r"\bin order to\b", "to"), (r"\ba total of (?=[₹$€£\d])", ""),
     (r"\bdue to the fact that\b", "because"), (r"\bas well as\b", "and"),
+    (r"\b(?<=second )(half\b.* than) in the first half\b", r"\1 the first"),
     (r"\bahead of (?=(?:[\w'’-]+ ){0,3}(?:data|figures|results|earnings|meeting|decision|budget|vote|holidays?|report)\b)", "before "))]
 
 

@@ -233,17 +233,7 @@
       "cite": "F03",
       "who": "shareholders who bought near the peak",
       "dek": "At Friday’s close, shareholders who bought near the peak were around 30% below June’s ₹538 high.",
-      "block": "rows",
-      "rows": [
-        {
-          "name": "One-share example",
-          "value": "At the October low, one share cost ₹334.20."
-        },
-        {
-          "name": "The limit",
-          "value": "An estimate isn't a price floor."
-        }
-      ],
+      "block": "para",
       "picture": {
         "subject": "A stock candlestick chart climbing then falling on a trading terminal",
         "kind": "market",
@@ -277,7 +267,10 @@
         "wmBg": "#CDEFF3",
         "swipeBg": "#CDEFF3"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-ground",
+      "copy": [
+        "At the October low, one share cost ₹334.20."
+      ]
     },
     {
       "type": "clip",

@@ -63,6 +63,18 @@ def test_a_dek_sentence_past_its_words_is_settled_by_code():
     assert left == ["slide 6: a dek sentence of 20 words (≤ 16)"]
 
 
+def test_the_two_long_deks_of_test_50_are_settled_by_code():
+    def again(p):
+        return [f"slide {s['n']}: a dek sentence of {k} words (≤ 16)" for s in p["slides"] for k in
+                [max(len(x.split()) for x in s["dek"].split(". "))] if k > 16]
+    plan = {"slides": [{"n": 5, "dek": "In the second half of FY27, gold-loan lenders could face higher costs than in the first half."},
+                       {"n": 6, "dek": "Since the quarter began, investors in gold-loan stocks have lost ground while the Nifty gained about 16%."}]}
+    plan, left = ec.short_deks(plan, again(plan), again)
+    assert left == [] and [s["dek"] for s in plan["slides"]] == [
+        "In the second half of FY27, gold-loan lenders could face higher costs than the first.",
+        "Investors in gold-loan stocks have lost ground while the Nifty gained about 16%."]
+
+
 def test_the_follow_slide_does_not_explain_what_the_post_was_about():
     """test 45: "gold-loan lenders" all through the post, and the follow slide's "gold loan" counted as its first use"""
     import editorial

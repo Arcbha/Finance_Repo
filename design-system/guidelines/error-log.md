@@ -2390,3 +2390,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: after the last call taste lines let a plan through, and word counts were left to the words call, but only when every finding was of the same kind. Nothing kept price targets out of the facts, though the desk refuses them on the finished post.
 - Rule: the last answer passes when each finding is either taste or the words call's to settle. A price target or its upside is held at the fact check and the extractor is asked for the broker's business forecast instead. A table the plan wrote itself stays as the stand-in.
 - Check: engine/test_plan_first_answer.py.
+
+## E-269 · 2026-12-24 · A second planning call for things code knows
+- Symptom: test 50 (midday-2026-12-17-v2) paid Sol 9,642 tokens for a second answer. Among the seven findings: "lens must be sector" and two deks one word over.
+- Cause: the planner wrote "Gold-loan lenders" as the lens although the subject was filed as a sector. The dek rules did not know "Since …" at the start, "while the …" without a comma, or "second half … than in the first half".
+- Rule: code sets the lens the subject was filed with, and shortens those three forms. The one finding left on that plan, a dek that repeats its headline and names nobody, still goes back.
+- Check: engine/test_edition_plan.py, engine/test_plan_first_answer.py.

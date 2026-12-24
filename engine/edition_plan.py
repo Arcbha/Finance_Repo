@@ -238,8 +238,10 @@ def blocking(slug, plan):
     from carousel import short_names
     deep, slides, out = plan["deep"], plan["slides"], []
     lens = subject(slug).get("lens")
-    if deep.get("lens") not in ("stock", "sector", "macro") or (lens and deep["lens"] != lens):
-        out.append(f"deep: lens must be {lens or 'stock, sector or macro'}")
+    if lens:                      # the subject was filed with its lens; the planner's own word for it is no reason to ask again (E-269)
+        deep["lens"] = lens
+    if deep.get("lens") not in ("stock", "sector", "macro"):
+        out.append("deep: lens must be stock, sector or macro")
     if deep.get("lens") == "stock" and not subject(slug).get("ticker"):
         out.append("deep: no NSE symbol is known for this subject, so lens is sector or macro")
     names = [c for c in deep.get("companies") or [] if isinstance(c, str) and c.strip()]
