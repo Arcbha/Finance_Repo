@@ -2262,4 +2262,4 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 
 - **Symptom:** test 38 (evening-2026-12-21-v3) passed the desk, freshness and cover motion, and stopped on "holding company of AE Group" being told on slides 2 and 3.
 - **Cause:** a repeat always went to the later slide. The review had written slide 2 a new dek without the phrase, so its own words already settled the repeat, but nothing looked there.
-- **Rule:** a repeated idea belongs to the slide whose finished words from the review drop it (`repair_round.leaves_out`); code prints them. Test: `engine/test_repair_round.py`.
+- **Rule:** a repeated idea belongs to the slide whose finished words from the review drop it (`repair_round.leaves_out`); code prints them. A reader complaint about slide 3's follow line, which no repair could reach, puts the plain "Follow The Rupee Magazine" there (`plain_follow`). Test: `engine/test_repair_round.py`.

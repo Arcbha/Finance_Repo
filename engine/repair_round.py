@@ -1126,12 +1126,32 @@ def follow_fields(s, changed):
                 s[FOLLOW[k]] = s[k]
 
 
+def plain_follow(s, found, slug):
+    """the reader could not follow slide 3's follow line ("… for how aircraft orders become sales", test 38): it prints the brand's bare
+    call, which the follow gate accepts. The copy call can't reach that line: it was asked for other body words (E-235) → changed"""
+    import follow
+    line = str(s.get("follow") or "")
+    mine = [f for f in found if line and f["what"].startswith("reader: ") and repair.flat(line) in repair.flat(f["what"])]
+    if not mine or line == follow.follow_phrase(slug):
+        return False
+    s["follow"] = follow.follow_phrase(slug)
+    for f in mine:
+        f["follow"] = True
+    return True
+
+
 def print_reviewer_words(d, spec, per_slide):
     """the review's finished words go on the slide by code, through every check a model's answer passes → ({slide: note}, slides all
     settled). Test 26 (midday-2026-12-21-v2) had them quoted in the request to DeepSeek, and got back "On 21 Dec 2026, stockholders can
     first sell." and "as the slide notes": two new faults the second review stopped on (E-195)"""
     import slide_build
     pack, notes, whole = slide_build.facts(Path(d).name), {}, set()
+    for n, found in per_slide.items():
+        if n > 1 and plain_follow(spec["slides"][n - 1], found, Path(d).name):
+            notes[n] = "the follow line in its plain form"
+            per_slide[n] = [f for f in found if not f.get("follow")]
+            if not per_slide[n]:
+                whole.add(n)
     for n, patch in sorted(finished_words(d, spec).items()):
         s = spec["slides"][n - 1]
         late = [k for k in FOLLOW if s.get("type") == "end" and s.get(FOLLOW[k]) and patch.get(k) == s.get(k) != s[FOLLOW[k]]]
@@ -1152,7 +1172,7 @@ def print_reviewer_words(d, spec, per_slide):
             note, why, rest = by_field(spec, n, mine, patch, pack, why)
         print(f"slide {n}: the review's own words " + (f"refused ({why})" if why else f"printed{'; not ' + str(rest) if rest else ''}"))
         if not why:
-            notes[n] = note + " in the review's own words"
+            notes[n] = "; ".join(x for x in (notes.get(n), note + " in the review's own words") if x)
             whole |= set() if rest else {n}
     return notes, whole
 

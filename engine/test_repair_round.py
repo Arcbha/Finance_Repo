@@ -1375,3 +1375,11 @@ def test_a_repeated_idea_belongs_to_the_slide_whose_new_words_drop_it():
     told = "holding company of AE Group"
     assert rr.leaves_out(s, {"dek": "This cash would buy into AE Group, a Spanish parts maker."}, told)
     assert not rr.leaves_out(s, {"heading": "New"}, told) and not rr.leaves_out(s, None, told)
+
+
+def test_a_follow_line_nobody_follows_becomes_the_plain_one():
+    s = {"follow": "Follow The Rupee Magazine for how aircraft orders become sales."}
+    f = rr.finding("copy", "reader: “Follow The Rupee Magazine for how aircraft orders become sales.” — a jump", 3)
+    assert not rr.plain_follow(s, [rr.finding("copy", "reader: “Belrise signs” — who?", 3)], "evening-2026-12-21-v3")
+    assert rr.plain_follow(s, [f], "evening-2026-12-21-v3") and s["follow"] == "Follow The Rupee Magazine"
+    assert not rr.plain_follow(s, [f], "evening-2026-12-21-v3")
