@@ -1,0 +1,22 @@
+{
+  "step": "done",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 0.5,
+      "rc": 0
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/audit.txt": "e53170f0ffc20677f6e1fadcc8639717ae1caed08b113763d7184cb1579e38a3",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/desk.md": "3205b69b491fd5b5d2e8722f27e3c448d7e2afb299e1e67ebca0959afb8e9c24"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/jobs/premarket-2026-12-24.json": "706cb33db507d7d6dee85db6044c90c6fe4f96eed8b63da93daa2dadd25cf196"
+  },
+  "at": "2026-12-24T03:50:57+00:00",
+  "req": "build-20261224-091534-premarket-2026-12-24",
+  "attempt": "51503252792.1"
+}

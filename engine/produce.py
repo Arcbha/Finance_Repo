@@ -541,6 +541,10 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=Non
         # (2026-12-22: re-plan premarket-2026-12-22 with the new house checks, keep its Opus cover call)
         if st.name in redo:
             (d / f".produce-{st.name}.json").unlink(missing_ok=True)
+            if st.name == "loop":                     # a clip asked for by name: the two refused ones no longer stand in its way
+                import repair_round as rounds
+                import still_cover
+                still_cover.forget(rounds.poster_dir(d, rounds.read(d / "carousel.json")))
         later = () if always or st.name == DRY.name else [x.name for x in stages[i + 1:] if x.name not in keep]
         carried = rr.carry_on(slug, d) if st.name == "review" and repair is repair_round and not upstream_ran and st.name not in redo else []
         if st.name == "review" and repair is repair_round and not upstream_ran and not carried:

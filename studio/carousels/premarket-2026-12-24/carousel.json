@@ -33,17 +33,14 @@
         "wmBg": "#DCCFF7",
         "swipeBg": "#DCCFF7"
       },
-      "chromeBy": "engine-pixels",
-      "clip": {
-        "src": "studio/posters/premarket-2026-12-24-cover/loop.mp4"
-      }
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
       "component": "LOCK-IN",
       "cite": "F12",
       "who": "Indian investors tracking global growth",
-      "dek": "For Indian investors tracking global growth, the expansion offers a reading on US demand.",
+      "dek": "For Indian investors tracking global growth, this shows US demand. Indian futures follow below.",
       "block": "para",
       "picture": {
         "subject": "A US factory floor with machinery and workers on a production line",
@@ -64,7 +61,7 @@
       "layout": "statement",
       "medium": "photo",
       "copy": [
-        "Data showed growth of 4.3% in the third quarter, matching expectations.",
+        "US economic output grew 4.3% in July to September, as expected.",
         "GIFT Nifty (overnight Nifty futures) was at 25,472.50, -0.06% vs previous close of 25,488.00 in futures."
       ],
       "allocation": {
@@ -75,7 +72,7 @@
       },
       "lockedCopy": {
         "heading": "US growth lands where markets expected",
-        "dek": "For Indian investors tracking global growth, the expansion offers a reading on US demand."
+        "dek": "For Indian investors tracking global growth, this shows US demand. Indian futures follow below."
       },
       "blockFixed": true,
       "kicker": "US Growth",
@@ -94,7 +91,7 @@
       "chromeColors": {
         "wm": "#21123A",
         "brand": "#A02E00",
-        "swipe": "#000000",
+        "swipe": "#54466E",
         "wmBg": "#FBFAFE",
         "swipeBg": "#FBFAFE"
       },
@@ -105,7 +102,7 @@
       "component": "BODY 1",
       "cite": "F05",
       "who": "Indian bond market investors",
-      "dek": "For Indian bond market investors, Treasury bills are short-term government loans. The RBI rejected 182-day and 364-day bids.",
+      "dek": "For Indian bond market investors, Treasury bills are short-term government loans sold through bids. The RBI rejected the 182-day and 364-day offers to lend.",
       "block": "para",
       "picture": {
         "subject": "The Reserve Bank of India building in Mumbai",
@@ -121,7 +118,7 @@
       "layout": "stack-top-left",
       "medium": "document",
       "copy": [
-        "The RBI accepted ₹3,625 crore for 91-day bills, against ₹8,000 crore on offer."
+        "On Wednesday, the government sought ₹8,000 crore through 91-day bills; the RBI accepted ₹3,625 crore."
       ],
       "allocation": {
         "story": 1,
@@ -134,11 +131,11 @@
       "line": "Follow The Rupee Magazine",
       "lockedCopy": {
         "heading": "RBI rejects bids for government bills",
-        "dek": "For Indian bond market investors, Treasury bills are short-term government loans. The RBI rejected 182-day and 364-day bids."
+        "dek": "For Indian bond market investors, Treasury bills are short-term government loans sold through bids. The RBI rejected the 182-day and 364-day offers to lend."
       },
       "blockFixed": true,
       "kicker": "RBI Bids",
-      "art": "Tall view of a grand stone central bank building in Mumbai with columns and a flagpole, morning light, flat editorial illustration, muted teal and rust palette The picture's main subject is the tangerine baseball mitt: Turned palm-down and closed on a table, balls lying uncaught beside it: the RBI refuses the bids. No text, no letters, no logos.",
+      "art": "Close view of the tangerine baseball mitt: Turned palm-down and closed on a table, balls lying uncaught beside it: the RBI refuses the bids. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: Tall view of a grand stone central bank building in Mumbai with columns and a flagpole, morning light, flat editorial illustration, muted teal and rust palette. No text, no letters, no logos. This replaces a picture that was refused: desk: Recompose the picture so the whole mitt and ball show clearly in a new pose, fully inside the picture band, in place of the cut-off orange sliver. Keep the follow footer.",
       "motif": "flat editorial illustration, muted teal and rust",
       "builtBy": "slide_build",
       "palette": {
@@ -155,9 +152,6 @@
       "artRefs": [
         "studio/posters/premarket-2026-12-24-cover/assets/seedream/option-c.png"
       ],
-      "seedreamAssets": [
-        "studio/carousels/premarket-2026-12-24/assets/seedream/premarket-2026-12-24-s3.png"
-      ],
       "src": "studio/carousels/premarket-2026-12-24/build/slide-3.png",
       "frame": 0,
       "chromeColors": {
@@ -167,7 +161,10 @@
         "wmBg": "#EDE6FB",
         "swipeBg": "#EDE6FB"
       },
-      "chromeBy": "engine-pixels"
+      "chromeBy": "engine-pixels",
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-24/assets/seedream/premarket-2026-12-24-s3-4d94ad.png"
+      ]
     },
     {
       "type": "clip",
@@ -187,7 +184,7 @@
       "layout": "diagonal",
       "medium": "photo",
       "copy": [
-        "US pce prices rose 3.8% in the 12 months through November, after rising 3.9% in October."
+        "PCE, a US consumer price gauge, rose 3.8% in the 12 months through November. The October reading was 3.9%."
       ],
       "allocation": {
         "story": 5,
@@ -227,7 +224,7 @@
       "component": "BODY 2",
       "cite": "F06",
       "who": "Indian money market participants",
-      "dek": "For Indian money market participants, tax payments and more cash in circulation drained bank funds.",
+      "dek": "For Indian money market participants, banks remain short of funds, though by slightly less.",
       "block": "para",
       "picture": {
         "subject": "A bank branch counter with a teller and customer in India",
@@ -250,7 +247,7 @@
       },
       "lockedCopy": {
         "heading": "India's bank funding shortfall eases",
-        "dek": "For Indian money market participants, tax payments and more cash in circulation drained bank funds."
+        "dek": "For Indian money market participants, banks remain short of funds, though by slightly less."
       },
       "blockFixed": true,
       "kicker": "Bank Funding",
@@ -269,7 +266,7 @@
       "chromeColors": {
         "wm": "#21123A",
         "brand": "#5B2BB0",
-        "swipe": "#21123A",
+        "swipe": "#54466E",
         "wmBg": "#EDE6FB",
         "swipeBg": "#EDE6FB"
       },
@@ -294,7 +291,7 @@
       "medium": "chart",
       "rows": [
         {
-          "name": "Corporate bond market, FY15",
+          "name": "Corporate bond market, financial year FY15",
           "value": "₹17.5 lakh crore"
         },
         {
@@ -332,7 +329,7 @@
       "chromeColors": {
         "wm": "#21123A",
         "brand": "#5B2BB0",
-        "swipe": "#21123A",
+        "swipe": "#54466E",
         "wmBg": "#FBFAFE",
         "swipeBg": "#FBFAFE"
       },
@@ -356,7 +353,7 @@
       "layout": "magazine-columns",
       "medium": "photo",
       "copy": [
-        "Hotter-than-expected inflation left 85% odds of a January hike of at least 0.25 percentage points."
+        "Markets put 85% odds on a January hike of at least 0.25 percentage points."
       ],
       "allocation": {
         "story": 1,
@@ -372,26 +369,27 @@
       },
       "blockFixed": true,
       "kicker": "Fed Watch",
-      "art": "Centered view of a marble federal bank building in Washington, steps and columns, early light, flat editorial illustration, muted teal and rust palette",
+      "art": "Centered view of a marble federal bank building in Washington, steps and columns, early light, flat editorial illustration, muted teal and rust palette This replaces a picture that was refused: reader: “FEDERAL BANAL BANK” — The banner in the picture is garbled, and 'United States Federal Bank' on the building does not match the Fed described as the US central bank.; desk: Regenerate the picture with no lettering on the building or banner, removing 'FEDERAL BANAL BANK' and 'UNITED STATES FEDERAL BANK'.",
       "motif": "flat editorial illustration, muted teal and rust",
       "builtBy": "slide_build",
       "palette": {
         "ground": "#FBFAFE",
         "accent": "#A02E00"
       },
-      "seedreamAssets": [
-        "studio/carousels/premarket-2026-12-24/assets/seedream/premarket-2026-12-24-s7.png"
-      ],
       "src": "studio/carousels/premarket-2026-12-24/build/slide-7.png",
       "frame": 0,
       "chromeColors": {
         "wm": "#21123A",
         "brand": "#A02E00",
-        "swipe": "#21123A",
+        "swipe": "#54466E",
         "wmBg": "#FBFAFE",
         "swipeBg": "#FBFAFE"
       },
-      "chromeBy": "engine-pixels"
+      "chromeBy": "engine-pixels",
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-24/assets/seedream/premarket-2026-12-24-s7-118a35.png"
+      ],
+      "cutAt": 66
     },
     {
       "type": "end",
@@ -420,7 +418,7 @@
       "chromeColors": {
         "wm": "#21123A",
         "brand": "#5B2BB0",
-        "swipe": "#21123A",
+        "swipe": "#54466E",
         "wmBg": "#EDE6FB",
         "swipeBg": "#EDE6FB"
       },
@@ -465,5 +463,14 @@
     }
   ],
   "plannedBy": "editorial-coordinator",
-  "engineFields": true
+  "engineFields": true,
+  "acronyms": [
+    "AAA",
+    "CME",
+    "MUFG",
+    "PCE"
+  ],
+  "editorOverrides": {
+    "stillCover": "both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the mitt swivels round on the wrist to show its back and hides the ball, instead of gently folding its fingers around a visible resting ball, and the cover still also shows a faded double of the mitt "
+  }
 }

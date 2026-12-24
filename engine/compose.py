@@ -365,6 +365,55 @@ FIT_JS = """() => document.querySelectorAll('.cz').forEach(p => {   // shrink co
 })"""
 
 
+BOXES_JS = """() => [...document.querySelectorAll('.cz-pic:not(.face)')].map(i => { const b = i.getBoundingClientRect();
+  return {n: +i.closest('.cz').id.slice(1), w: b.width, h: b.height}; })"""
+
+
+def crop_at(path, ratio, accent=None):
+    """where to cut a picture that is taller (or wider) than its box, in % along that side. Every cut was at the middle: slide 3 of
+    premarket-2026-12-24 bought the mitt twice, whole and right, and both times the box showed a sliver of it (E-202). The cut goes
+    through quiet rows, near the middle when nothing speaks against it, and keeps the accent-coloured object whole when there is one"""
+    import numpy as np
+    from PIL import Image
+    im = Image.open(path).convert("RGB")
+    tall = im.width / im.height < ratio
+    if not tall:
+        im = im.transpose(Image.Transpose.TRANSPOSE)
+        ratio = 1 / ratio
+    im = im.resize((160, max(8, round(160 * im.height / im.width))), Image.Resampling.BOX)
+    px, box = np.asarray(im, dtype=float), min(round(160 / ratio), im.height)
+    room = im.height - box
+    if room < 2:
+        return tall, 50
+    noise = np.abs(np.diff(px, axis=1)).mean(axis=(1, 2))
+    noise = np.convolve(np.pad(noise, 1, mode="edge"), np.ones(3) / 3, mode="valid") / (noise.max() or 1)
+    keep = np.zeros(im.height)
+    if accent:
+        hsv = np.asarray(im.convert("HSV"), dtype=float)
+        hue = np.asarray(Image.new("RGB", (1, 1), accent).convert("HSV"), dtype=float)[0, 0, 0]
+        near = np.minimum(np.abs(hsv[..., 0] - hue), 255 - np.abs(hsv[..., 0] - hue)) < 9
+        keep = (near & (hsv[..., 1] > 150) & (hsv[..., 2] > 200)).mean(axis=1)
+        keep = keep / keep.sum() if keep.mean() > 0.02 else np.zeros(im.height)
+    cost = [noise[y] * (y > 0) + noise[y + box - 1] * (y < room) + 0.6 * abs(2 * y / room - 1) - 6 * keep[y:y + box].sum()
+            # with no object to follow, a picture was composed around its middle: a small shift only
+            + (9 if not keep.any() and abs(y / room - 0.5) > 0.2 else 0) for y in range(room + 1)]
+    return tall, round(100 * int(np.argmin(cost)) / room)
+
+
+def aim(pg, d, spec):
+    """set each picture's cut on the fitted page (its box is known only now)"""
+    color = json.loads((d / "color.json").read_text())
+    for b in pg.evaluate(BOXES_JS):
+        s = spec["slides"][b["n"] - 1]
+        pic = picture(s, d)
+        if not pic or b["h"] < 1 or b["w"] < 1:
+            continue
+        accent = color.get("accent") if b["n"] == 3 and s.get("coverEcho") else None
+        tall, at = crop_at(d / "build" / pic, b["w"] / b["h"], accent)
+        at = s["cutAt"] if isinstance(s.get("cutAt"), int) else at          # set by hand on a slide whose cut still shows half an object
+        pg.evaluate("([n, at]) => { document.querySelector(`#s${n} .cz-pic`).style.objectPosition = at; }", [b["n"], f"50% {at}%" if tall else f"{at}% 50%"])
+
+
 def page(spec, d, nums):
     color = json.loads((d / "color.json").read_text())
     S = spec["slides"]
@@ -393,7 +442,7 @@ def composable(s, n, N):
     return s.get("type") in ("clip", "end") and not (isinstance(s.get("clip"), dict) and s["clip"].get("src"))
 
 
-def render(d, nums):
+def render(d, nums, spec=None):
     from playwright.sync_api import sync_playwright
     out = {}
     with sync_playwright() as p:
@@ -405,6 +454,8 @@ def render(d, nums):
         pg.wait_for_load_state("networkidle")
         pg.evaluate("document.fonts.ready")
         pg.evaluate(FIT_JS)
+        if spec:
+            aim(pg, d, spec)
         # bake the fitted sizes into the page: engine/spacing.py and the audit open build/slides.html themselves
         (d / "build/slides.html").write_text("<!doctype html>" + pg.evaluate("document.documentElement.outerHTML"))
         for n in nums:
@@ -466,7 +517,7 @@ def main():
     print(f"composed slides {','.join(map(str, nums))} → build/slides.html")
     if a.no_render:
         return
-    files = render(d, nums)
+    files = render(d, nums, spec)
     color = json.loads((d / "color.json").read_text())
     changed = False
     for n in nums:
