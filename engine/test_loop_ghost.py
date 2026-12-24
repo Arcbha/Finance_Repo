@@ -55,6 +55,12 @@ def test_the_words_are_a_turning_point_and_no_cut_is_offered_twice():
     assert len({*ends}) == len(ends)
 
 
+def test_the_cut_that_spares_the_words_comes_before_the_wider_ones():
+    """evening-2026-12-21-v3: a wing rose through the dek in the first cut, and the second was the whole take (E-234)"""
+    order = names(take(120), "the wing flexes", clear=20)
+    assert order[0] == "up to the words and back" and order[-1] == "there and back"
+
+
 def test_a_cut_behind_the_words_is_refused_and_a_shorter_one_passes(monkeypatch):
     monkeypatch.setattr(poster, "loop_band_slide", lambda grey: (0.0, "", 0, 0))      # a flat disc reads as a sliding band; not judged here
     yy, xx = np.mgrid[0:270, 0:216]
