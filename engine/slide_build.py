@@ -248,7 +248,8 @@ def problems(n, s, prev, nxt, pack, allowed):
     if held:
         out.append(f"fact {', '.join(held)} is not verified by two sources: it never goes on screen")
     source = json.dumps([r.get("text") for r in rows] + [s.get("fact") or ""], ensure_ascii=False)
-    new = repair.numbers(public(s)) - repair.numbers(source)
+    from editorial_coordinator import INDEX_NAME            # "Nifty 50" names an index, it is no figure (E-230)
+    new = repair.numbers(INDEX_NAME.sub(r"\1", json.dumps(public(s), ensure_ascii=False))) - repair.numbers(source)
     if new:
         out.append(f"figure(s) {sorted(new)[:4]} are not in this slide's fact rows")
     else:   # the render's own check (edition.copy_errors, run by preflight before carousel.py renders): "3,500" is not "₹3,500"
@@ -367,7 +368,8 @@ def bracket_jargon(spec, bad, deks=False):
 
 # "a 13.5% manufacturing margin" in the plan's locked dek: the words call may not touch the line, and no room was left to explain the term
 # in the body, so test 34 (evening-2026-12-21-v3) stopped after three requests. One plain word says it (E-225)
-MARGIN = re.compile(r"(?<!profit )(?<!Profit )(?<!interest )(?<!Interest )(?<!safety )(?<!EBITDA )(?<=[a-z%] )(margins?)\b"
+QUARTER = {"1": "first", "2": "second", "3": "third", "4": "fourth"}
+MARGIN = re.compile(r"(?<!profit )(?<!Profit )(?<!interest )(?<!Interest )(?<!safety )(?<!EBITDA )(?<=[a-z0-9%] )(margins?)\b"
                     r"(?! (?:call|trading|fund|requirement|money|account|loan|of safety))(?! (?:money|call)s)")
 
 
@@ -424,6 +426,11 @@ def plain_terms(slug, spec, pack, allowed):
             return v if re.search(r"(?i)price[- ]to[- ]earnings", v) else re.sub(r"\bP/E\b", "price-to-earnings", v)
         return [plain(x) for x in v] if isinstance(v, list) else {k: plain(x) for k, x in v.items()} if isinstance(v, dict) else v
     for n, s in enumerate(spec["slides"][:-1], 1):
+        # "Q2 margin" for the fact's "in the second quarter": the 2 was refused as a figure the fact does not hold (test 36, E-230)
+        told = {q for q, w in QUARTER.items() if re.search(rf"(?i)\b{w}[- ]quarter\b", str(s.get("fact") or "")) and f"Q{q}" not in str(s.get("fact"))}
+        for k in ("heading", "dek", "copy", "rows", "bullets", "items", "lockedCopy") if told else ():
+            if k in s:
+                s[k] = json.loads(re.sub(r"\bQ([1-4])\b", lambda m: f"{QUARTER[m[1]]}-quarter" if m[1] in told else m[0], json.dumps(s[k], ensure_ascii=False)))
         for k in ("fact", "title", "heading", "dek", "sub", "copy", "rows", "bullets", "items", "lockedCopy"):
             if k in s and (new := plain(s[k])) != s[k]:
                 s[k] = new
@@ -685,6 +692,14 @@ def shorten(spec, n, check):
         s[key] = had
         return False
     if s.get("block") == "rows" and isinstance(s.get("rows"), list) and all(isinstance(r, dict) for r in s["rows"]):
+        dek, spare = str(s.get("dek") or ""), re.compile(r" (?:on paper|currently|overall|as well)\b(?=[ .,;])")
+        if spare.search(dek):                   # one word over with a table that needs every row: the dek's empty words first (E-230)
+            s["dek"] = spare.sub("", dek)
+            if visible_words(s) <= copy_limit(s) and not check():
+                if (s.get("lockedCopy") or {}).get("dek") == dek:
+                    s["lockedCopy"]["dek"] = s["dek"]
+                return True
+            s["dek"] = dek
         return shorter_rows(n, s, check)
     if s.get("block") != "para" or not isinstance(s.get("copy"), list) or not all(isinstance(x, str) for x in s["copy"]):
         return False
@@ -945,12 +960,17 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         if not fails and not (unclear and rnd == 0):
             break
     for n in sorted(fails or {}):          # the plan's own line passed Sol's checks: better than stopping the post (E-186)
-        s, own = spec["slides"][n - 1], start[n].get("copy")
-        if s.get("lockedCopy") and s.get("block") in (None, "", "para") and own and own != s.get("copy"):
-            had, s["copy"] = s.get("copy"), own
+        s = spec["slides"][n - 1]              # its table or list too: tests 35 and 36 threw a good table away for three bad ones (E-230)
+        key = {"rows": "rows", "bullets": "bullets", "numbered": "items"}.get(s.get("block"), "copy")
+        own = start[n].get(key)
+        if s.get("lockedCopy") and start[n].get("block") in (s.get("block"), None, "") and own and own != s.get(key):
+            had = {k: s.get(k) for k in (key, "kicker")}
+            s[key], s["kicker"] = own, start[n].get("kicker") or s.get("kicker") or ""
             again = check_all(spec, todo, pack, allowed)
+            if n in again and all(TOO_LONG.search(x) for x in again[n]) and shorten(spec, n, lambda n=n: check_all(spec, todo, pack, allowed).get(n)):
+                again = check_all(spec, todo, pack, allowed)
             if n in again or len(again) >= len(fails):
-                s["copy"] = had
+                s.update(had)
             else:
                 print(f"slide {n}: the plan's own line is used, the rewrites kept failing")
                 fails = again
