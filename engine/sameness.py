@@ -135,6 +135,25 @@ def concepts(phrase):
     return out
 
 
+PLACES = {"top": r"top|upper[- ]half", "foot": r"foot|bottom|lower[- ]half"}
+
+
+def placed(phrase):
+    """where a phrase puts its picture: {"top"}, {"foot"} or nothing. The engine's concepts leave "top" out, so "in a top picture band
+    (slide 5)" and "framed painted illustration card at the top of slides 2, 3, 6" shared no name, although both reviewers had said
+    what the measurement saw (premarket-2026-12-24, E-203)"""
+    if "photo" not in concepts(phrase) and not re.search(r"\b(illustration|painting|strip)\b", phrase, re.I):
+        return set()
+    return {k for k, words in PLACES.items() if re.search(rf"\b({words})\b", phrase, re.I)}
+
+
+def names_shared(L, mine, theirs):
+    """the review named something both posts have: an element, or a picture in the same place"""
+    a, b = (L["posts"].get(x, {}) for x in (mine, theirs))
+    put = [{k for ph in p.get("phrases") or [] for k in placed(ph)} for p in (a, b)]
+    return bool(set(a.get("elements", [])) & set(b.get("elements", [])) or put[0] & put[1])
+
+
 def ledger():
     L = json.loads(LEDGER.read_text()) if LEDGER.exists() else {"posts": {}}
     if "elements" not in L:                                   # v1 → v2: names become canonical elements
@@ -367,7 +386,7 @@ def problems(slug):
         probs.append("resting elements used: " + "; ".join(f"{name(L, e)} ({', '.join(rest[e])})" for e in hit))
     # the measurement keeps the reviewer honest: a post that measures close to another must share a named element with it
     for o, m, b in ec:
-        if m >= ECHO_POST - 0.03 and els and not set(els) & set(L["posts"].get(o, {}).get("elements", [])):
+        if m >= ECHO_POST - 0.03 and els and not names_shared(L, slug, o):
             probs.append(f"measured close to {o} (top-3 {m}) but the review names nothing they share — look again at slide {b[1]} vs {o} {b[2]}")
     rows.append(("Sameness review", not probs, "; ".join(probs) or f"PASS · {len(els)} elements, none resting ({len(rest)} resting)",
                  "the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back"))
