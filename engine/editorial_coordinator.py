@@ -311,11 +311,42 @@ def price_headlines(plan, notes):
     return done
 
 
+LONG_DEK = re.compile(r"slide (\d+): a dek sentence of \d+ words")
+JOINT = re.compile(r", (?:but|and|while|so) (?=(?:the|a|an|their|its|his|her|they|it|[A-Z])\b)")
+
+
+def short_deks(plan, problems, again):
+    """a dek sentence past its 16 words loses its last side clause, or becomes two sentences where it joins two. Test 45's plan was refused
+    after two Sol calls with a 19-word sentence as one of two problems (E-264). again(plan) → the problems; kept only when nothing new opens"""
+    import slide_build
+    for n in [int(m[1]) for m in map(LONG_DEK.match, problems) if m]:
+        x = next((s for s in plan["slides"] if s.get("n") == n), None)
+        was = str((x or {}).get("dek") or "")
+        sents = re.split(r"(?<=[.!?])\s+", was)
+        i = max(range(len(sents)), key=lambda k: len(sents[k].split()))
+        one = slide_build.tight(sents[i])
+        tries = [one, slide_build.without_tail(one)]
+        for m in JOINT.finditer(one) if len(sents) == 1 else ():
+            tries.append(one[:m.start()] + ". " + one[m.end()].upper() + one[m.end() + 1:])
+        for t in tries:
+            if t == sents[i]:
+                continue
+            x["dek"] = " ".join([*sents[:i], t, *sents[i + 1:]])
+            now = again(plan)
+            if len(now) < len(problems) and set(now) <= set(problems):
+                problems = now
+                break
+            x["dek"] = was
+    return plan, problems
+
+
 def local_repairs(plan, problems, n, notes, slug, skeleton):
     """fixes that need no model call (GPT: repair only the invalid fields): a pick no slide cites is dropped when ≥ 3 picks
     stay, and a price move takes the level its own fact prints. Every other word or figure goes back to the planner."""
     if any("names nothing a reader can check" in p for p in problems) and price_headlines(plan, notes):
         problems = validate(plan, n, notes, slug, skeleton)
+    if any(map(LONG_DEK.match, problems)):
+        plan, problems = short_deks(plan, problems, lambda p: validate(p, n, notes, slug, skeleton))
     unused = [m[1] for p in problems for m in [re.match(r"picks: (.+) picked but on no slide", p)] if m]
     if unused and len(problems) == 1:
         drop = {k.strip() for k in unused[0].split(",")}
