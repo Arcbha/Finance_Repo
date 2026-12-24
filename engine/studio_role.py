@@ -385,12 +385,18 @@ class RoleServer(socketserver.UnixStreamServer):
             (home / "config.toml").write_text('cli_auth_credentials_store = "file"\n')
             env = {**self.env, "CODEX_HOME": str(home)}
             env.pop("GH_TOKEN", None)
+            import codex_lean            # Archit's plan of 2026-12-24, step 5: a JSON-only call without Codex's own prompt and tools
+            lean = codex_lean.args() if job.get("lean") else []
             try:
-                proc = subprocess.run([
-                    "codex", "-a", "never", "exec", "--model", model, "-c", 'model_reasoning_effort="low"',
-                    "--sandbox", "read-only", "--skip-git-repo-check", "-C", str(bare), "-c", 'web_search="disabled"',
-                    "-c", "agents.enabled=false", "--json", "--output-last-message", str(result), "-",
-                ], input=text, cwd=ROOT, env=env, text=True, capture_output=True, timeout=1500)
+                for extra in ([lean, []] if lean else [[]]):
+                    proc = subprocess.run([
+                        "codex", "-a", "never", "exec", "--model", model, "-c", 'model_reasoning_effort="low"',
+                        "--sandbox", "read-only", "--skip-git-repo-check", "-C", str(bare), "-c", 'web_search="disabled"',
+                        "-c", "agents.enabled=false", *extra, "--json", "--output-last-message", str(result), "-",
+                    ], input=text, cwd=ROOT, env=env, text=True, capture_output=True, timeout=1500)
+                    if not extra or not proc.returncode or CODEX_LIMIT.search(proc.stdout + proc.stderr):
+                        break                   # a lean call that failed for another reason is made once more as before
+                    record_codex_turn(self.directory, proc.stdout, model, "editorial-coordinator")
             except (OSError, subprocess.SubprocessError) as exc:
                 return {"error": f"Sol coordinator call could not run ({type(exc).__name__})."}
             record_codex_turn(self.directory, proc.stdout, model, "editorial-coordinator")
