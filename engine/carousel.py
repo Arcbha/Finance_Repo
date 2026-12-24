@@ -3137,8 +3137,11 @@ def main():
         # mechanical problems are fixed in the spec, a figure no cited fact holds stops the render
         sys.path.insert(0, str(ROOT / "engine"))
         import preflight
-        for line in preflight.fix(a.slug):
+        fixed = preflight.fix(a.slug)
+        for line in fixed:
             print(f"· preflight fixed {line}")
+        if stale := preflight.set_again(a.slug, fixed):
+            sys.exit(f"✗ the repaired words could not be set: {stale}")
         found = preflight.check(a.slug) or {}
         money = preflight.financial(found)
         if money:

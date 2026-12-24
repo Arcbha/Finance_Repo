@@ -143,7 +143,7 @@ def test_a_dry_run_that_breaks_lets_the_post_go_on(tmp_path, monkeypatch):
 
 
 def test_a_deep_dive_has_no_strangers(monkeypatch):
-    """one story on every slide: only a roundup asks whose story a line is (E-218)"""
+    """one story on every slide: only a roundup asks whose story a line is (E-220)"""
     import allocation
     monkeypatch.setattr(allocation, "strangers", lambda slides: {3: ["belongs to another slide's story"]})
     monkeypatch.setattr(allocation, "text", lambda notes: " STORIES")
@@ -151,3 +151,21 @@ def test_a_deep_dive_has_no_strangers(monkeypatch):
     slides = [{"heading": f"Slide {n}", "copy": []} for n in range(1, 4)]
     assert 3 in ck.words(slides, "postmarket-2026-12-21-v2") and 3 not in ck.words(slides, "midday-2026-12-17-v2")
     assert ck.plan_text("", "premarket-2026-12-17").endswith("STORIES") and "STORIES" not in ck.plan_text("", "evening-2026-12-21")
+
+
+def test_a_figure_in_the_closing_headline_goes_back_to_the_earlier_body():
+    """test 33 (premarket-2026-12-17-v2, E-219): the plan's closing headline prints ₹400; slide 4 had it only in a body line, which
+    the words call writes, so slide 4 is asked to drop it, not the closing slide (its headline is the plan's)"""
+    s = slides({"heading": "Vedanta sets ₹400 buyback ceiling", "dek": "That is above Wednesday's close."})
+    s[2] = {"block": "para", "heading": "Vedanta approves a buyback", "copy": ["It offers up to ₹400 per share."]}
+    got = ck.words(s)
+    assert any("closing slide's headline" in x for x in got[3]) and not any("₹400" in x for x in got.get(5, []))
+    s[2]["heading"] = "Vedanta sets a ₹400 buyback"                 # both headlines: only the plan can change one
+    assert any("₹400 is already on slide 3" in x for x in ck.words(s)[5])
+
+
+def test_the_close_slides_sentence_may_tell_one_of_its_rows():
+    """edition_plan.CLOSE_RULES asks for it; the words stage refused it (E-220)"""
+    row = "Bank Nifty 62,923.50 -1.37% vs open"
+    assert editorial.copy_issues(["Bank Nifty lost 1.37% from its open today.", row]) == []
+    assert editorial.copy_issues(["Bank Nifty lost 1.37% from its open today.", "Banks were down 1.37% by the close of trade."])

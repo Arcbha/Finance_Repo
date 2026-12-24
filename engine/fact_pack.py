@@ -294,7 +294,7 @@ def stated(text, source):
     source, two sentences at most, holds four in five of its words and says yes or no, up or down, as it does (E-186)"""
     said = lambda t: set(re.findall(r"[a-z]{4,}", t.lower()))  # noqa: E731
     way = lambda t: tuple(bool(r.search(re.sub(r"\w-up\b", "", t))) for r in (fig_meaning.NEG, fig_meaning.UP, fig_meaning.DOWN))  # noqa: E731
-    # the company the article is about is not named again in every sentence: "Shipments are likely to return to normal …" (E-218)
+    # the company the article is about is not named again in every sentence: "Shipments are likely to return to normal …" (E-220)
     about = said(" ".join(re.findall(r"\b[A-Z][\w&-]+", source.split("\n", 1)[0]))) if source.startswith("# ") else set()
     want, parts = said(text) - about, re.split(r"(?<=[.!?])\s+|\n+", source)
     return len(want) >= 6 and any(len(want & said(p)) >= 0.8 * len(want) and way(p) == way(text)

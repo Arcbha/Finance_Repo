@@ -231,7 +231,7 @@ def blocking(slug, plan):
     heads = {s["n"]: str(s.get("heading") or "").replace("*", "").strip() for s in slides}
     out += [f"slide {n}: \"{x}\" says no {what}: a move or a level needs both what it is measured from and its size or date"
             for n, x in said for what in [unsized(x)] if what]
-    # the slide words cannot change a planned heading or dek: found there, the post stopped for good (gold-loan rehearsal, E-218)
+    # the slide words cannot change a planned heading or dek: found there, the post stopped for good (gold-loan rehearsal, E-220)
     import editorial
     out += editorial.post_repeat_issues([(s["n"], [str(s.get(k) or "") for k in ("heading", "dek")]) for s in slides if s["n"] in range(2, 8)])
     for rule in shapes().get("headlineRest") or []:

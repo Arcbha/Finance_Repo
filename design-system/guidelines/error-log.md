@@ -2124,12 +2124,23 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 **Rule.** A sentence never points at another part of the page. The first draft, a repair and the review's own wording are read alike.
 **Check.** Rule `points-at-the-page` in `engine/copy_contract.py`, with an entry in `engine/fixtures/replay/faults.json`.
 
-## E-218 · 2026-12-24 · Free rehearsals of three new stories stopped at the facts, each before a paid call
+## E-220 · 2026-12-24 · Free rehearsals of three new stories stopped at the facts, each before a paid call
 
 - **Symptom:** the Rico Auto case fetched a US biotech's fall and two stock tips as extra sources. A stock post's cover label ("NSE: RICOAUTO") wrapped in its box, which buys a second Opus call. The gold-loan case planned the same figure in two headings, which the words call cannot change. It also lost the gold price forecast, and a headline with "7% to 17%" was refused.
 - **Cause:** "while" counted as a word that two stories share. "The brokerage estimates … 10%" was not matched to "JPMorgan estimates … 10%". "7-17%" was read as 7 and minus 17%. A sentence about the article's own company failed because it did not repeat the company's name.
 - **Rule:** joining words and number words are no shared subject; a broker only reports a figure; both ends of a range are figures; the company in the article's headline need not be named again; "to 150 basis points" is a level, 1.5%; a label's width counts its capitals; the plan check reads repeated figures across headings and deks.
 - **Check:** `engine/test_fig_meaning.py`, `engine/test_plain_terms.py`, `engine/test_edition_flow.py`; the saved stories midday-2026-12-17-v2 and midday-2026-12-19-v2 (`engine/edition_case.py run <slug>`).
+
+## E-218 · 2026-12-24 · A Friday post promised "Tomorrow", and a word repaired late never reached its slide
+
+- **Symptom:** test 21 (premarket-2026-12-18-v2, a Friday): the follow slide's "Tomorrow brings Indian investors another look at chip stocks", when
+  the next market day was Monday. The review found it, and no rule did.
+- **Cause:** nothing compared "tomorrow" with the market calendar. Behind it stood a second fault: words that code repairs while a render starts were
+  saved, but a post taken up at its review kept the old words in the slide's picture.
+- **Rule:** when the next NSE market day is not the next calendar day, code writes its name (`engine/next_day.py`): always on the follow slide, on
+  others when the sentence is about the market. An event the slide's fact puts on that day keeps "tomorrow"; any other one goes back to the writer
+  (rule `next-market-day`). Slides whose words the render repairs are set again first (`preflight.set_again`). The cover's words are not covered.
+- **Check:** `engine/test_next_day.py`, and a case in `engine/fixtures/replay/faults.json`.
 
 ## E-217 · 2026-12-24 · Half of every Sol plan call was Codex's own prompt, and a two-line correction sent the whole plan again
 - Symptom: test 21's plan (premarket-2026-12-18-v2) took two Sol calls, 18,583 + 17,378 tokens, against Archit's target of 25,000 for planning. 9,216 tokens of each were Codex's built-in instructions, tool definitions and context blocks, though the call answers one JSON object from the prompt alone. The correction asked about two lines (slide 3's headline and the follow line) but sent all the rules, the house voice, the whole notes and the whole plan again.
@@ -2140,3 +2151,15 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Symptom: test 21's one Opus cover call cost 26,812 tokens against the plan's 20,000: 15,763 in (brief plus three sheets inside the message) and 11,047 out, of which the JSON answer was only about 4,000.
 - Cause: the call ran at the CLI's default thinking effort, and recent.jpg (2400 × 2120) went at full size, about 4,800 tokens where a 1.15 MP copy reads the same.
 - Rule: behind phase switch `22_lean_opus` (engine/creative_director.py), a sheet above 1.15 MP is sent as a resized copy and the call runs with `--effort medium` (claude_run.sh `CLAUDE_RUN_EFFORT`). The saved-answer key still names the original sheets, so a resume never buys the call again. On for test 21 until a measured run. Test: engine/test_lean_creative.py.
+
+## E-219 · 2026-12-24 · The closing headline's figure was refused on the slide that cannot change it
+- Symptom: test 33 (premarket-2026-12-17-v2) stopped at slide words after 3 DeepSeek requests: the plan's closing headline "Patanjali Foods sets ₹400 buyback ceiling" was refused because slide 4's body said "It offers up to ₹400 per share".
+- Cause: early_checks.closing put every repeated figure on the closing slide, but its headline and dek are the plan's; the words call may only rewrite bodies.
+- Rule: a figure the closing slide's headline or dek states, which the earlier slide holds only in a body line, goes back to that earlier slide ("leave it out of this slide's body"); a figure in both headlines stays a closing-slide problem. Test: engine/test_early_checks.py.
+
+## E-221 · 2026-12-24 · RM Inbox's list of posts was saved as cut-off tool output, and every cover pick stopped
+
+- **Symptom:** a free rehearsal stopped at the cover pick with "Expecting value: line 1 column 1". `studio/previews/index.json` on `main` began with "Warning: truncated output" and had lost most of its 32 reels and 72 carousels.
+- **Cause:** the hand-finished flow reel (PR 562) wrote the file from the shortened print of a command, not from the file.
+- **Rule:** shared JSON is changed by code that reads and writes the file, never pasted from a tool's output.
+- **Check:** `engine/test_shared_json.py`: every tracked JSON in `studio/` and `studio/previews/`, `studio/schedule/` and `news/` parses.

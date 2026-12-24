@@ -37,7 +37,7 @@ JPMorgan noted that gold-loan lender shares had declined 7–17% quarter-to-date
 
 
 def test_a_broker_only_reports_the_figure():
-    """rehearsal of the gold-loan story, 2026-12-24 (E-218)"""
+    """rehearsal of the gold-loan story, 2026-12-24 (E-220)"""
     import fact_pack
     ok = lambda t: fm.backs(t, GOLD, fact_pack.NOT_FIGURES)  # noqa: E731
     assert ok("JPMorgan estimates domestic gold prices could decline around 10% quarter-on-quarter")

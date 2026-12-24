@@ -396,7 +396,7 @@ def test_the_art_stage_never_buys_the_cover_call_again(root, slug, tmp_path):
 
 
 def test_a_joining_word_is_no_shared_subject(root):
-    """"while" and "loss" brought a US biotech and two stock tips into the facts call of a car-parts maker (E-218)"""
+    """"while" and "loss" brought a US biotech and two stock tips into the facts call of a car-parts maker (E-220)"""
     rows = [{"headline": "Fund buys the dip after massive loss while others sell", "links": ["https://a.example/1"]},
             {"headline": "Rico Auto Industries wins an order", "links": ["https://a.example/2"]}]
     f = ef.ROOT / "news/morning/2026-12-16/candidates.json"

@@ -37,7 +37,7 @@ RANGE = re.compile(r"(?<![\w.,\-–])([₹$€£]?)(\d[\d,]*(?:\.\d+)?)(?:-|\s?�
 
 def ranges(text):
     """"declined 7-17%" → "declined 7% to 17%": read as "7" and "-17%", a headline with both ends was refused (rehearsal of the gold-loan
-    story, E-218)"""
+    story, E-220)"""
     return RANGE.sub(r"\1\2\4 to \1\3\4", str(text or ""))
 
 
@@ -237,7 +237,7 @@ def lower_openers(fact_text, source_text):
 TELLS = r"(?:analysis|report|note|study|estimates?|research|survey|data)"
 
 
-# "Global investment firm JPMorgan has warned", then "the brokerage estimates … 10%": the 10% is gold's, JPMorgan only says it (E-218)
+# "Global investment firm JPMorgan has warned", then "the brokerage estimates … 10%": the 10% is gold's, JPMorgan only says it (E-220)
 BROKER = r"(?:[Bb]rokerage(?: firm| house)?|[Bb]roking firm|[Ii]nvestment (?:firm|bank)|[Rr]atings? agency|[Rr]esearch (?:firm|house))"
 
 
