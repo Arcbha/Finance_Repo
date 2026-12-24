@@ -1,0 +1,23 @@
+{
+  "step": "loop",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "seedance",
+      "seconds": 137.1,
+      "rc": 0
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/carousel.json": "df833fc3e945d004b7d5d1b927af6f810172a11f0ac0a518b2265188b55337a0"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-24-cover/loop.mp4": "dadd2a35a8ba8651e491ae3500f8daa8f2e98ea6a69c4cd3d725a25669a8f92d",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/audit.txt": "aca563e87ff4749dc2d3d148d4f90692144d23106e529ff9ec838d94f2bed40c",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/carousel.json": "df833fc3e945d004b7d5d1b927af6f810172a11f0ac0a518b2265188b55337a0"
+  },
+  "at": "2026-12-24T02:34:14+00:00",
+  "req": "build-20261224-075112-premarket-2026-12-24",
+  "attempt": "51490722590.1"
+}

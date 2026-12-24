@@ -1,0 +1,87 @@
+{
+  "export": "f2c18f8f38c99918f613dfd4308ad8aef594b032998a243f6bb3f3ecdfd9ef45",
+  "reader": "sonnet",
+  "at": "2026-12-24T02:35:08+00:00",
+  "what": "The US economy grew 4.3% in July to September, as expected, alongside other updates: the RBI took only part of the 91-day bill amount on offer, US inflation eased slightly, India's bank cash shortfall narrowed, the corporate bond market has grown, and markets expect a US rate hike.",
+  "why": "The slides link the RBI's decision to a shortage of bank funds (caused by tax payments and more cash in circulation) and the expected Fed hike to hotter-than-expected inflation, but give no reason for the US growth.",
+  "soWhat": "As an Indian investor, I should watch US demand and interest rates along with tight bank funds at home, since these can affect borrowing costs and markets.",
+  "confusions": [
+    {
+      "slide": 2,
+      "line": "GIFT Nifty (overnight Nifty futures) was at 25,472.50, -0.06% vs previous close of 25,488.00 in futures.",
+      "why": "It jumps from US growth to Nifty futures without saying whether the two are connected, and the trailing 'in futures' is hard to parse."
+    },
+    {
+      "slide": 3,
+      "line": "RBI rejects bids for government bills",
+      "why": "The slide never explains what bills or bids are, or why bids were turned down. It only gives the amount accepted against the amount on offer, so I had to guess that the rest was rejected."
+    },
+    {
+      "slide": 3,
+      "line": "Indian bond market investors buy bonds, which are loans to governments or companies. Wednesday's decision came amid a shortage of bank funds.",
+      "why": "It explains bonds when the story is about bills, then jumps to 'Wednesday's decision' and a funds shortage without saying how the shortage led to it."
+    },
+    {
+      "slide": 4,
+      "line": "US inflation rose 3.8% in the 12 months through November, after rising 3.9% in October.",
+      "why": "'Inflation rose' under a headline saying inflation slows reads as a contradiction. I had to work out that prices rose 3.8%, a slower pace than before."
+    },
+    {
+      "slide": 7,
+      "line": "Hotter-than-expected inflation left 85% odds of a January hike of at least 0.25 percentage points.",
+      "why": "It does not say which inflation or which month was hotter than expected, and it seems to clash with slide 4, where US inflation slows."
+    },
+    {
+      "slide": 7,
+      "line": "FEDERAL BANAL BANK",
+      "why": "The banner in the picture is garbled, and 'United States Federal Bank' on the building does not match the Fed described as the US central bank."
+    }
+  ],
+  "repeats": [],
+  "score": 3,
+  "freshness": {
+    "elements": [
+      "hand-held baseball mitt cradling a ball, rising from the bottom edge of the cover",
+      "looping video cover over a photograph",
+      "plain seamless studio backdrop behind a single prop on the cover",
+      "kicker line above a three-line headline in the upper left",
+      "factory floor with robot arms in a wide picture band at the foot",
+      "colonnaded central bank facade in a wide picture band",
+      "cropped sliver of the mitt poking up at the foot of the picture band (slide 3)",
+      "supermarket aisle in one-point perspective filling the lower half",
+      "bank teller counter scene in a top picture band above headline and body",
+      "traders at a wall of screens in a top picture band",
+      "two-row data list with labels, large rupee values and thin rules",
+      "pediment-and-columns building front with a hanging banner (slide 7)",
+      "soft radial gradient ground on the closing follow slide"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "No element is on the resting list, and the mitt cover with editorial picture bands does not read as a repeat of any recent post."
+  },
+  "desk": {
+    "figures": [],
+    "fixes": [
+      {
+        "slide": 3,
+        "change": "Recompose the picture so the whole mitt and ball show clearly in a new pose, fully inside the picture band, in place of the cut-off orange sliver. Keep the follow footer."
+      },
+      {
+        "slide": 3,
+        "change": "Replace the dek with: 'For Indian bond market investors, Treasury bills are short-term government loans. The RBI rejected 182-day and 364-day bids.'"
+      },
+      {
+        "slide": 7,
+        "change": "Regenerate the picture with no lettering on the building or banner, removing 'FEDERAL BANAL BANK' and 'UNITED STATES FEDERAL BANK'. Replace the body with: 'Markets put 85% odds on a January hike of at least 0.25 percentage points.'"
+      }
+    ],
+    "slide3": "Slide 3 shows a colonnaded building with only a sliver of the orange mitt cut off at the foot of the picture, the words sit clear above and below it, and every line reads in full.",
+    "rule": "I checked hardest the rule that slide 3 shows the cover's object again in a new pose with the follow footer, and slide 3 has the footer but fails to show the mitt recognisably.",
+    "voice": "PASS",
+    "verdict": "FIX",
+    "why": "Slide 3 loses the mitt and omits which bills had bids rejected, and slide 7 has garbled lettering and an inflation claim the cited fact does not support."
+  },
+  "motion": {
+    "review": "fail: the mitt's fingers fold over the ball and reopen as planned against a still backdrop, but the cover shows faint see-through copies of the fingers and glove edge beside the mitt, which read as half-objects left behind."
+  }
+}
