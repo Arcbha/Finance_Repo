@@ -2412,3 +2412,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: the plan gave the cover a body line. The cover never prints one, but the audit read it. The follow line stood on slide 3 in plain bold type; the whole-page text reader skipped it, and only the other follow gate looked again at the lower half.
 - Rule: the cover keeps its headline and dek alone. "Follow accent" reads the lower half again at twice the size before it says the line is missing.
 - Check: engine/test_test7_fixes.py, engine/test_edition_plan.py.
+
+## E-290 · 2026-12-24 · A replay case could pass on a test that was gone
+- Symptom: case R53 passed although one of its two tests was not in the repository yet.
+- Cause: a listed test that could not be found was left out without a word, so a renamed or removed test only made its case weaker.
+- Rule: a test listed for a case has to exist. One that is missing fails the case and is named.
+- Check: engine/test_audit_cases.py.
