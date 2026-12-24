@@ -45,6 +45,9 @@ CASES = {
     "R27": "a cover headline with a mood and no news: the cover call puts it right, not the dry run",
     "R28": "a finding that names its own remedy: code applies it, no request",
     "R29": "an editor picture under a quarter of the slide's size: enlarged twice before the cover is rendered",
+    "R30": "the reviewer's own words one over the room, or a term they do explain: they fit with no request",
+    "R31": "a refused blank page: another picture is asked for, not the same one again",
+    "R32": "a bought cover clip refused over the words: the free movement comes before the still",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -69,6 +72,10 @@ KNOWN = {
     "R27": ["test_cover_headline.py::test_a_mood_headline_goes_back_to_the_cover_call"],
     "R28": ["test_settle_words.py::test_a_known_term_gets_its_bracket_once", "test_settle_words.py::test_a_figure_in_two_fixed_lines_leaves_the_second"],
     "R29": ["test_upscale_passes.py::test_past_four_times_a_second_pass_reaches_the_size", "test_upscale_passes.py::test_an_older_copy_short_of_the_size_is_made_again"],
+    "R30": ["test_slide_build.py::test_a_dek_one_word_over_loses_its_empty_word",
+            "test_edition_plan.py::test_a_margin_said_in_plain_words_later_on_the_slide_is_explained"],
+    "R31": ["test_repair_round.py::test_a_blank_page_is_not_drawn_again"],
+    "R32": ["test_still_cover.py::test_a_wing_moves_for_free_before_the_still"],
 }
 
 
