@@ -71,7 +71,7 @@ def short_names(companies, copy_by, caption):
             continue
         first, rest = brand.split()[:2]
         # as the name is written, or in capitals: "drivers rent the battery" is a battery, not Battery Smart (E-168)
-        # "Belrise UK Holdings" is another company with its own full name, not Belrise Industries cut short (test 34, E-223)
+        # "Belrise UK Holdings" is another company with its own full name, not Belrise Industries cut short (test 34, E-225)
         other = r"(?!(?:\s+[A-Z][\w&]*){0,3}\s+(?:Holdings?|Group|Ltd|Limited|Inc|LLC|LLP|Plc|PLC|GmbH|Pvt|Private)\b)"
         pat = re.compile(rf"\b(?:{re.escape(first)}|{re.escape(first.upper())})\b(?!['’]?s?\s+(?i:{re.escape(rest)})\b){other}")
         legal = 0

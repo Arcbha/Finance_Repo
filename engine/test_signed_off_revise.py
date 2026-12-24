@@ -1,4 +1,4 @@
-"""A change request that only had the last checks left makes no new cover file; the post it finished is not a failed run (E-204)."""
+"""A change request that only had the last checks left makes no new cover file; the post it finished is not a failed run (E-226)."""
 import json
 import os
 import sys

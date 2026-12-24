@@ -2073,7 +2073,7 @@ is replaced by the code's own, and the desk judges that. The code's own headline
   taste signal "Composition echo" stays as it was. Note for later: with a still cover, slide 2 is measured too; with a clip it is not (`echo`).
 - **Check:** `engine/test_sameness_names.py`.
 
-## E-204 · 2026-12-24 · A finished post was reported as a failed run
+## E-226 · 2026-12-24 · A finished post was reported as a failed run
 
 - **Symptom:** the last run of premarket-2026-12-24 signed the post off ("done"), and its request said "failed: the studio run ended (success)
   before completing the build stage", so its spend counted as a failed attempt.
@@ -2202,7 +2202,7 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: the plan's headlines are fixed before the words call, so the clash was known, but only the check after the answer said so.
 - Rule: the first request names, for each slide, the amounts another slide's locked headline or dek prints. Test: engine/test_slide_build.py (last).
 
-## E-223 · 2026-12-24 · Test 34 stopped at slide words for three things no writer could put right
+## E-225 · 2026-12-24 · Test 34 stopped at slide words for three things no writer could put right
 - Symptom: evening-2026-12-21-v3, three DeepSeek requests, then "slide 3: 'Belrise' alone (Belrise UK Holdings)" and "slide 5: 54 words (≤ 50), 'margin' unexplained".
 - Cause: the subsidiary's own full name was read as Belrise Industries cut short. "Margin" stood in the plan's locked dek, the body had no room to explain it, and an "X is the …" sentence is refused too. Code shortened paragraphs and lists, never a table. The refused answers were thrown away, so the run could not be replayed.
 - Rule: a longer company name with its own Holdings, Group or Ltd is whole. Code writes "margin" as "profit margin". A row "Margin | what is left of each sale" explains it. A table over its room loses brackets, side clauses, then a row without a figure. Refused DeepSeek answers stay in the receipts under `refused_reply`, never used as an answer.
