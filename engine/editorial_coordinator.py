@@ -937,6 +937,8 @@ def merge(slug, plan, d):
             s["title"] = p.get("heading", s.get("title", ""))
             if p.get("dek"):
                 s["sub"] = p["dek"]
+            for k in ("block", "rows", "items", "bullets", "copy"):      # the cover prints its headline and dek alone: a body line no reader
+                s.pop(k, None)                                         # sees failed the last audit ("… doesn't stand still", E-300)
         else:
             s["heading"] = p.get("heading", s.get("heading", ""))
         if p.get("cite"):

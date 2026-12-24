@@ -1714,9 +1714,12 @@ def follow_accent(d, i=2):
     if not src:
         return [f"slide {i + 1}: no render to read"]
     im = Image.open(src).convert("RGB")
-    D = pytesseract.image_to_data(im, output_type=pytesseract.Output.DICT)
-    words = [(D["text"][k], (D["left"][k], D["top"][k], D["width"][k], D["height"][k])) for k in range(len(D["text"]))
-             if D["text"][k].strip() and float(D["conf"][k]) > 50 and D["width"][k] > 2 and D["height"][k] > 2]
+
+    def read(img, dy=0, z=1):
+        D = pytesseract.image_to_data(img, output_type=pytesseract.Output.DICT)
+        return [(D["text"][k], (D["left"][k] // z, dy + D["top"][k] // z, D["width"][k] // z, D["height"][k] // z)) for k in range(len(D["text"]))
+                if D["text"][k].strip() and float(D["conf"][k]) > 50 and D["width"][k] > 2 * z and D["height"][k] > 2 * z]
+    words = read(im)
     med = lambda L: tuple(sorted(ch)[len(ch) // 2] for ch in zip(*L)) if L else None
     def ink(box):
         x, y, w, h = box
@@ -1727,13 +1730,19 @@ def follow_accent(d, i=2):
         return (med(far), bg) if far else (None, bg)
     import follow as F
     phrase = F.follow_phrase(d.name); nw = len(phrase.split())
-    fol = []
-    for k in range(len(words)):
-        for n in (nw, nw - 1):                       # OCR may drop "The"
-            if re.fullmatch(F.phrase_rx(d.name) + r"\W*", " ".join(w[0] for w in words[k:k + n]).lower()):
-                fol = words[k:k + n]; break
-        if fol:
-            break
+
+    def line(said):
+        for k in range(len(said)):
+            for n in (nw, nw - 1):                       # OCR may drop "The"
+                if re.fullmatch(F.phrase_rx(d.name) + r"\W*", " ".join(w[0] for w in said[k:k + n]).lower()):
+                    return said[k:k + n]
+        return []
+    fol = line(words)
+    if not fol:                                      # a plain bold line the whole-page read skipped (midday-2026-12-17-v2, E-300): the
+        half = im.height // 2                        # lower half again at twice the size, as follow_visible reads it
+        low = read(im.crop((0, half, im.width, im.height)).resize((im.width * 2, (im.height - half) * 2)), half, 2)
+        if fol := line(low):
+            words = [w for w in words if w[1][1] < half] + low
     if not fol:
         return [f"slide {i + 1}: \"{phrase}\" not found on the render"]
     # the rest of the follow sentence ("… for gold's link to lending stocks") is the follow line, not body text: on a short

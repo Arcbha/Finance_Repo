@@ -2406,3 +2406,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Symptom: test 50 (midday-2026-12-17-v2, gold loans) stopped at the cover call after two Opus calls (31,933 tokens): "a line sets 975 px wide in a 950 px block" on both options; Opus's repair chose 92 px, off the type ladder, and was refused.
 - Cause: code re-broke the claim onto 4 lines at 96 px, but the fourth line ran into the dek placed 36 px under the claim, so the setting was refused; and when one option still failed, the option code had fitted was thrown away too. The refused Opus answer was not saved, so it could not be replayed free.
 - Rule: `cover_build.restacked` moves the blocks stacked on a re-set claim with it (dek pushed down, or claim and label pulled up, inside the safe frame); `fit_type` keeps every option it fitted and returns only the problems left; a refused Opus cover answer is saved as `refused_reply`. Tests: test_cover_build (restacked, four-line claim, fitted option kept). Trial on four saved cover specs with test 50's headline: 8 of 8 options fit (4 failed before).
+
+## E-300 · 2026-12-24 · Two false stops waiting behind the pictures
+- Symptom: a free rehearsal of midday-2026-12-17-v2 from its cover options stopped at the render: "Say what happened" on slide 1 and "Follow accent" on slide 3.
+- Cause: the plan gave the cover a body line. The cover never prints one, but the audit read it. The follow line stood on slide 3 in plain bold type; the whole-page text reader skipped it, and only the other follow gate looked again at the lower half.
+- Rule: the cover keeps its headline and dek alone. "Follow accent" reads the lower half again at twice the size before it says the line is missing.
+- Check: engine/test_test7_fixes.py, engine/test_edition_plan.py.
