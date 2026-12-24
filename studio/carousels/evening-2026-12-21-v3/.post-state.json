@@ -1,6 +1,7 @@
 {
  "counts": {
-  "full": 2
+  "full": 3,
+  "reuse": 1
  },
  "decisions": [
   {
@@ -26,6 +27,28 @@
     6,
     7,
     8
+   ]
+  },
+  {
+   "at": "2026-12-24T09:09:12+00:00",
+   "req": "build-20261224-140025-evening-2026-12-21-v3",
+   "attempt": "51551603766.1",
+   "action": "reuse",
+   "why": "nothing changed since the review of 2026-12-24T08:07",
+   "slides": []
+  },
+  {
+   "at": "2026-12-24T09:10:54+00:00",
+   "req": "build-20261224-140025-evening-2026-12-21-v3",
+   "attempt": "51551603766.1",
+   "action": "full",
+   "why": "most slides changed (1, 2, 3, 4, 6)",
+   "slides": [
+    1,
+    2,
+    3,
+    4,
+    6
    ]
   }
  ],
@@ -133,6 +156,37 @@
      "what": "cover loop: fail: A large wing swings steeply up into the dek, its orange tip covering words, instead of gently flexing."
     }
    ]
+  },
+  {
+   "at": "2026-12-24T09:11:45+00:00",
+   "req": "build-20261224-140025-evening-2026-12-21-v3",
+   "attempt": "51551603766.1",
+   "action": "full",
+   "slides": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "engine": "6031e72ee9c8",
+   "files": {
+    "01.mp4": "cd3b5ac59429b501a4c9abace3c7c2250792ca49785d4fe73f605eebaf570cc6",
+    "02.png": "620a79ea5d11d8276cd4b1d0d7fb7e622ca12de9ed986200103479b7e9d16e4c",
+    "03.png": "375e9df67e0fdb1e8c162849aff82758ccffb9954891bd28ca7c8793a5a4bd63",
+    "04.png": "5b3dd31fd3533532c1a01d256bf219647c03aa1c1b04677dbb8822e93aab31a6",
+    "05.png": "60f24d4b82e9c2d3ad8889f78825ee2fcfea982a17c8261cedebe3620789f320",
+    "06.png": "e90e6abf277000c415205bdd187af25f80e99f78dd4288fbf742f416641fedf7",
+    "07.png": "c1ed754b58faa51c8eb4a77f7e7cb2163d38ec40e7ad8ea076a86420ce112293",
+    "08.png": "9a484aa5c1bab51f62e070319e29549eb93594195f7d975dd65d44fd7b933252"
+   },
+   "blocking": [
+    {
+     "id": "s3-copy-repeat",
+     "slide": 3,
+     "what": "holding company of AE Group is told twice (slides [2, 3]): remove it here and say something new from the slide's facts"
+    }
+   ]
   }
  ],
  "rounds": [
@@ -163,6 +217,31 @@
     "04.png": "ae525e46d8c71198ceab82f9c431f657da53c0934fe216b59429b65778c76646",
     "05.png": "60f24d4b82e9c2d3ad8889f78825ee2fcfea982a17c8261cedebe3620789f320",
     "06.png": "10e1e6b72a25bd689cfcb35b88cf13e8a0a68e8063fd224291f6fd26d418b7da",
+    "07.png": "c1ed754b58faa51c8eb4a77f7e7cb2163d38ec40e7ad8ea076a86420ce112293",
+    "08.png": "9a484aa5c1bab51f62e070319e29549eb93594195f7d975dd65d44fd7b933252"
+   }
+  },
+  {
+   "at": "2026-12-24T09:10:54+00:00",
+   "req": "build-20261224-140025-evening-2026-12-21-v3",
+   "attempt": "51551603766.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: dek rewritten in the review's own words",
+    "slide 3: dek rewritten in the review's own words",
+    "slide 4: copy rewritten in the review's own words",
+    "slide 6: heading, dek, rows rewritten in the review's own words",
+    "slide 1: a new take of the loop"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "cd3b5ac59429b501a4c9abace3c7c2250792ca49785d4fe73f605eebaf570cc6",
+    "02.png": "620a79ea5d11d8276cd4b1d0d7fb7e622ca12de9ed986200103479b7e9d16e4c",
+    "03.png": "375e9df67e0fdb1e8c162849aff82758ccffb9954891bd28ca7c8793a5a4bd63",
+    "04.png": "5b3dd31fd3533532c1a01d256bf219647c03aa1c1b04677dbb8822e93aab31a6",
+    "05.png": "60f24d4b82e9c2d3ad8889f78825ee2fcfea982a17c8261cedebe3620789f320",
+    "06.png": "e90e6abf277000c415205bdd187af25f80e99f78dd4288fbf742f416641fedf7",
     "07.png": "c1ed754b58faa51c8eb4a77f7e7cb2163d38ec40e7ad8ea076a86420ce112293",
     "08.png": "9a484aa5c1bab51f62e070319e29549eb93594195f7d975dd65d44fd7b933252"
    }
