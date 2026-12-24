@@ -340,6 +340,31 @@ def check_all(spec, nums, pack, allowed):
     return bad
 
 
+def bracket_jargon(spec, bad, deks=False):
+    """a trade word the audit wants explained, and the glossary can: its meaning in a bracket behind the first use, the dek's too, whose
+    words the writer may not change ("a 13.5% manufacturing margin" was in the locked dek of test 34; three calls could not explain it
+    in the body, E-227). A bracket that opens a new problem is taken back → [what changed]"""
+    import clear_copy
+    said, out = {k.lower(): v for k, v in clear_copy.terms().items()}, []
+    for n, s in enumerate(spec["slides"][:-1], 1):
+        for term in [m[1] for x in bad(n) if (m := re.match(r"'([^']+)' unexplained", x)) and m[1] in said] if n > 1 else []:
+            before = set(bad(n))
+            for box, key in [(s, "dek")] + [(s[k], i) for k in ("copy", "bullets", "items") if isinstance(s.get(k), list) and not deks for i in range(len(s[k]))]:
+                was = box.get(key) if box is s else box[key]
+                hit = re.search(rf"(?i)\b{re.escape(term)}s?\b", was) if isinstance(was, str) else None
+                if not hit:
+                    continue
+                box[key] = f"{was[:hit.end()]} ({said[term]}){was[hit.end():]}"
+                if set(bad(n)) - before:
+                    box[key] = was
+                    continue
+                if key == "dek" and (s.get("lockedCopy") or {}).get("dek") == was:
+                    s["lockedCopy"]["dek"] = s["dek"]
+                out.append(f"slide {n}: {term} explained in a bracket")
+                break
+    return out
+
+
 # "a 13.5% manufacturing margin" in the plan's locked dek: the words call may not touch the line, and no room was left to explain the term
 # in the body, so test 34 (evening-2026-12-21-v3) stopped after three requests. One plain word says it (E-225)
 MARGIN = re.compile(r"(?<!profit )(?<!Profit )(?<!interest )(?<!Interest )(?<!safety )(?<!EBITDA )(?<=[a-z%] )(margins?)\b"
@@ -369,6 +394,7 @@ def plain_terms(slug, spec, pack, allowed):
             s = spec["slides"][n - 1]
             return [*check_all(spec, [n], pack, allowed).get(n, []), *edition.copy_errors(n, {**s, "fact": s.get("fact") or ""})]
         done += [f"slide {n}: {t} explained in a bracket" for n, t in edition.explain(spec["slides"], bad).items()]
+        done += bracket_jargon(spec, bad)
     for x in dict.fromkeys(done):
         print(f"wording put right by code: {x}")
     return list(dict.fromkeys(done))
@@ -824,6 +850,8 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         print("no open slides (every composable slide has its heading and passes; --overwrite to redo)")
         return 0
     brief = briefs(slug)
+    for x in bracket_jargon(spec, lambda n: check_all(spec, [n], pack, allowed).get(n, []), deks=True):       # first, so the writer's room counts it
+        print(f"wording put right by code: {x}")
     for n in todo:
         s = spec["slides"][n - 1]
         if s.get("block") in ("numbered", "bullets") and not s.get("heading"):

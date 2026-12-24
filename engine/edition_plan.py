@@ -32,7 +32,9 @@ These rules replace the roundup and pre-market rules above:
   "Early owners of 142 companies can soon sell" passes. A dek adds to its headline and never says its words again.
 - A reader who sees only this post must never guess. The first time a company is printed, its slide says what it does and why it is
   here. A rise or fall says from what and when in the same line ("up 552% on its IPO price"). "who" is a group with a name on that
-  slide ("early owners of National Stock Exchange of India shares"), never bare "stockholders" or "early investors". A total that adds two
+  slide ("early owners of National Stock Exchange of India shares"), never bare "stockholders" or "early investors". Where the heading
+  names the company, the dek says "shareholders" or "its shareholders": never the same "<company> shareholders" on slide after slide,
+  never "For <group>," as an opening. A total that adds two
   companies comes after both were introduced. Each point is made on one slide only, and each figure
   is printed on one of slides 2-7 only, also when it means something else there (gold down 10%, loans up 10%). An openLine is a whole plain sentence.
 - Count the words before you answer: a dek of 22 words at most in one or two sentences, a heading of 10 at most. The subject's own trade
@@ -51,7 +53,7 @@ Add to the JSON object:
    "screenshot": {{"slide": n, "why": "<why this slide stands alone when forwarded>"}}}}
 and to every slide from 2 to 7:
    "kind": "<{kinds}>" (what the slide is; neighbours differ, at least 4 kinds in the post),
-   "openLine": "<slides 2-5: the last sentence printed on this slide, one only the next slide answers>",
+   "openLine": "<slides 2-5: the last sentence printed on this slide, one only the next slide answers; on a rows slide it ends the dek, never a table cell>",
    "pays": "<how this slide answers the one before it, one clause; never printed>".
 """
 
@@ -267,6 +269,25 @@ def taste(slug, plan):
 
 # ---------------------------------------------------------------- the plan onto carousel.json
 
+def plain_who(slides, companies):
+    """"Belrise Industries shareholders" stood in the dek of seven slides of test 34, under headings that name Belrise Industries. Once is
+    enough: where the heading names the company, later deks say "shareholders" (E-227)"""
+    for c in companies:
+        brand = " ".join(re.sub(r"(?i)\s+(?:ltd\.?|limited)$", "", str(c)).split()[:2])
+        met = False
+        for s in slides[1:]:
+            dek, locked = str(s.get("dek") or ""), s.get("lockedCopy") or {}
+            hit = re.search(rf"\b{re.escape(brand)} (shareholders|investors|holders)\b", dek) if brand else None
+            if not hit:
+                continue
+            if met and brand.lower() in str(s.get("heading") or "").lower():
+                word = hit[1].capitalize() if not dek[:hit.start()].strip() or dek[:hit.start()].rstrip()[-1] in ".!?" else hit[1]
+                s["dek"] = dek[:hit.start()] + word + dek[hit.end():]
+                if locked.get("dek") == dek:
+                    locked["dek"] = s["dek"]
+            met = True
+
+
 def apply(slug, plan, spec):
     f = flow()
     slides = spec["slides"]
@@ -285,6 +306,7 @@ def apply(slug, plan, spec):
     for k in ("dinnerNumber", "rupeeMaths"):
         if on_slide(plan, deep.get(k) or {}):
             spec[k] = {**deep[k], "cite": plan["slides"][deep[k]["slide"] - 1].get("cite")}
+    plain_who(slides, deep.get("companies") or [])
     spec["practical"] = {"companies": deep.get("companies") or [],
                          **({"effectSlide": deep["effect"]["slide"]} if on_slide(plan, deep.get("effect") or {}) else {})}
     for s, p in zip(slides[1:-1], plan["slides"][1:-1]):

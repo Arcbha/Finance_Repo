@@ -61,7 +61,7 @@ Plan the whole post in ONE JSON object (no markdown, nothing else):
    "REHOOK 2": "<optional, only with BODY 3>", "BODY 3": {"slides": [n], "insight": "…"}, "CLOSING": "<sentence>", "CTA": "<follow line>"},
  "slides": [{"n": 1, "component": "HOOK", "cite": "<a verified fact ID>", "who": "<the affected group, plain words>",
    "heading": "<cover ≤9 words / slide ≤12 words: who did what, a name or a number>", "dek": "<1-2 sentences, ≤26 words>",
-   "block": "<rows|numbered|bullets|para>", "rows": [{"name": "…", "value": "…", "note": "…"}], "items": ["…"], "copy": ["…"],
+   "block": "<rows|numbered|bullets|para>", "rows": [{"name": "…", "value": "…", "note": "<≤ 4 words, or leave out>"}], "items": ["…"], "copy": ["…"],
    "picture": {"subject": "<the literal thing this slide is about>", "kind": "<literal|place|leader|market|product|document|metaphor>", "why": "…"}}],
  "follow": {"slide3": "<this post's own follow line for slide 3>", "last": "<this post's own line for the last slide, ≤ 12 words>"},
  "caption": "<first sentence ≤125 chars, intriguing, reader words only>"
@@ -815,6 +815,21 @@ def structure_md(st):
 EDITORIAL = ("component", "cite", "who", "dek", "block", "rows", "items", "bullets", "copy", "picture")
 
 
+def printed_rows(rows):
+    """the plan's `note` in a cell the slide prints: compose.py draws name, value and change, so test 34's "Margin means profit as a
+    share of sales" was written and never shown (E-227). A short note is the row's change; a longer one ends its value"""
+    out = []
+    for r in rows if isinstance(rows, list) else []:
+        if isinstance(r, dict) and "note" in r:
+            note, r = str(r["note"] or "").strip(), {k: v for k, v in r.items() if k != "note"}
+            if note and len(note.split()) <= 4 and not r.get("change"):
+                r["change"] = note
+            elif note:
+                r["value"] = f"{str(r.get('value') or '').rstrip(' .')}. {note}".lstrip(". ")
+        out.append(r)
+    return out
+
+
 def merge(slug, plan, d):
     """the plan's words onto carousel.json (structure kept: types, art, layout, palette are the builders'), the map into notes.md"""
     cj = d / "carousel.json"
@@ -838,7 +853,7 @@ def merge(slug, plan, d):
             s.pop(k, None)
         for k in EDITORIAL:
             if k in p and p[k] not in (None, "", []):
-                s[k] = p[k]
+                s[k] = printed_rows(p[k]) if k == "rows" else p[k]
         # the plan writes a list as `items`; a bullets slide is read from `bullets` (slide_build.missing_body, compose.block,
         # grammar "Body block"): test 11 run 2's finished bullets on slides 4-5 looked empty and the words call rewrote them
         if s.get("block") == "bullets" and not s.get("bullets") and s.get("items"):

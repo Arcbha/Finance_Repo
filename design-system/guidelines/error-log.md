@@ -2207,3 +2207,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: the subsidiary's own full name was read as Belrise Industries cut short. "Margin" stood in the plan's locked dek, the body had no room to explain it, and an "X is the …" sentence is refused too. Code shortened paragraphs and lists, never a table. The refused answers were thrown away, so the run could not be replayed.
 - Rule: a longer company name with its own Holdings, Group or Ltd is whole. Code writes "margin" as "profit margin". A row "Margin | what is left of each sale" explains it. A table over its room loses brackets, side clauses, then a row without a figure. Refused DeepSeek answers stay in the receipts under `refused_reply`, never used as an answer.
 - Test: engine/test_slide_build.py (last two), replay case R26.
+
+## E-227 · A paid deep dive stopped on words code could settle (2026-12-24)
+- **Symptom:** test 34 (evening-2026-12-21-v3, Belrise) stopped at the slide words after three calls. "Belrise UK Holdings", the buyer's own name, was refused as a short form of Belrise Industries; "margin" stood in the locked dek, which the writer may not change; "AE Group" was printed "Ae Group". Seven slides said "Belrise Industries shareholders", and teaser lines stood in table cells.
+- **Cause:** the name check knew one company per first word. A row's `note` was planned, counted and never drawn (compose.py prints name, value, change), so the explanation was lost. The affected group had to stand word for word on each slide.
+- **Rule:** what a check refuses and the writer may not touch is code's to put right, before the first call. A field the plan writes must have a cell that prints it.
+- **Check:** `engine/test_edition_plan.py` (the six tests of test 34).
