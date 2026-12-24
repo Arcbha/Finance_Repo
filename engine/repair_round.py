@@ -210,7 +210,7 @@ def refit(lines, count, width):
     return best
 
 
-def cover_patch(s1, o, patch, sources):
+def cover_patch(s1, o, patch, sources, companies=()):
     """→ (claim / dek lines to print, why refused): shape first, then the same figure and meaning checks as any slide"""
     now = cover_lines(o)
     if not isinstance(patch, dict) or not patch or set(patch) - set(now):
@@ -235,6 +235,10 @@ def cover_patch(s1, o, patch, sources):
     _, why = repair.check_patch({**old, "fact": s1.get("fact")}, {k: v for k, v in new.items() if v != old[k]}, sources)
     if why:
         return None, why
+    from carousel import short_names                 # the audit's own rule, before the round is rendered: there it cost every other repair (E-301)
+    short = lambda t: short_names(companies, [(1, x) for x in t.values()], "")  # noqa: E731
+    if (cut := short(new)) and not short(old):
+        return None, re.sub(r"^slide 1: ", "", cut[0])
     import edition
 
     def wrong(t):
@@ -1184,7 +1188,8 @@ def one_answer(spec, n, found, patch, pack, cover):
     if n == 1:
         now = cover_lines(cover["option"])
         patch = {k: v for k, v in patch.items() if v != now.get(k)} if isinstance(patch, dict) else None
-        clean, why = cover_patch(s, cover["option"], patch, [x for x in fact_rows(s, pack) + [s.get("fact")] if x])
+        clean, why = cover_patch(s, cover["option"], patch, [x for x in fact_rows(s, pack) + [s.get("fact")] if x],
+                                 (spec.get("practical") or {}).get("companies") or [])
         if why:
             return "", why
         for k, v in clean.items():

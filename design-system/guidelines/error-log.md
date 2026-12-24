@@ -2412,3 +2412,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: the plan gave the cover a body line. The cover never prints one, but the audit read it. The follow line stood on slide 3 in plain bold type; the whole-page text reader skipped it, and only the other follow gate looked again at the lower half.
 - Rule: the cover keeps its headline and dek alone. "Follow accent" reads the lower half again at twice the size before it says the line is missing.
 - Check: engine/test_test7_fixes.py, engine/test_edition_plan.py.
+
+## E-301 · 2026-12-24 · One bad cover line threw away the whole repair
+- Symptom: a free rehearsal of midday-2026-12-19-v2 with a failing review ended needs-repair. The new cover line split "Vedanta Aluminium"; the render refused it, and slide 5's new words and the new clip were put back with it.
+- Cause: a cover answer was checked for length, figures and meaning, but its company names only at the render, where a round that touched the cover goes back whole.
+- Rule: a cover answer that cuts a company's name is refused by itself, before the cover is set again; the other repairs stand.
+- Check: engine/test_repair_round.py.
