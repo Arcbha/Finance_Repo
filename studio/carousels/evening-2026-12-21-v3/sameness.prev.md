@@ -3,18 +3,20 @@
 Reviewer: sonnet, blind (pictures only), in the same call as the fresh read (cold_read.py, Phase 8 P1).
 
 Elements:
-- pink car with long aircraft wings on a flat ground line, lower cover
-- document stack photo band across the upper slide
-- signing hand with pen picture band above headline
-- headline over two-row label and value list
-- aircraft fuselage hangar photo strip at the foot
-- trading screen wall photo strip at the foot
-- factory conveyor with paper sheets picture band
-- blank lined sheet and pen picture band
+- pink hatchback fitted with long airliner wings, standing on a flat ground strip on the cover
+- hand signing a document across the upper picture band
+- line-drawn airliner wing laid over a photograph
+- top photo of a stapled agreement above headline and two label-value rows
+- headline and body over a full-width aircraft fuselage hangar photo at the foot
+- headline and body over a full-width wall of market screens
+- assembly line with loose sheets in a top picture band
+- blank lined sheet and pen on a desk in a top picture band
+- two label-value rows with thin rules under a dek
+- text-only follow slide
 
 Resting hits:
 - none
 
-Why: No element is resting, and the winged car cover reads clearly apart from recent posts.
+Why: The winged car and aviation pictures read clearly apart from the recent posts.
 
 Verdict: PASS

@@ -90,12 +90,13 @@
   "engine": "seedance",
   "action": "The long white aircraft wing slowly flexes upward along its length and settles back down, its tangerine tip rising and dipping a little, in one smooth, steady, repeating cycle.",
   "still": "The car, its wheels, the ground strip, the empty aqua field and all the text stay still.",
-  "reviewed": "1318429f5f926cb9",
+  "reviewed": "b8146b45e1c8255d",
   "refusals": [
-   "Instead of one wing gently flexing, an extra wing-like surface sprouts upward, crosses the subtitle text, then vanishes."
+   "Instead of one wing gently flexing, an extra wing-like surface sprouts upward, crosses the subtitle text, then vanishes.",
+   "A large wing swings steeply up into the dek, its orange tip covering words, instead of gently flexing."
   ],
-  "cut": 1,
-  "review": "fail: A large wing swings steeply up into the dek, its orange tip covering words, instead of gently flexing."
+  "free": true,
+  "review": "pass: The wing and its orange tip gently sway and flex, while the car, ground and words stay still."
  },
  "seedreamAsset": "studio/posters/evening-2026-12-21-v3-cover/assets/seedream/option-a.png",
  "chosenOption": "a"

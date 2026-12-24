@@ -1,146 +1,88 @@
 {
-  "export": "761fb35918d4907664c1b6d2828b6b7d71584b200de69b74461375a41f16e1b3",
+  "export": "2325b4ffac53522305bf069ec99d243945a23a7a1541798bf42b18c508b5288a",
   "reader": "sonnet",
-  "at": "2026-12-24T08:07:40+00:00",
-  "what": "Belrise Industries, an Indian auto-parts maker, agreed through its UK subsidiary to pay €90.82 million in cash, subject to adjustment, for the company that owns Spain's aircraft-structures maker AE Group, and its shares later rose 15.6% to ₹279.",
-  "why": "The slides suggest Belrise wants to expand beyond car parts, with a target for aerospace and defence to be over 10% of manufacturing revenue in 12 to 18 months.",
-  "soWhat": "As an investor, I could gain exposure to aircraft manufacturing through Belrise and track its sales target, but I shouldn't assume AE Group's higher estimated margin will lift group profits.",
+  "at": "2026-12-24T09:11:42+00:00",
+  "what": "Belrise Industries, an Indian auto-parts maker, agreed through a UK subsidiary to buy the holding company of Spanish aircraft-structures maker AE Group for €90.82 million in cash (subject to adjustment), and its shares then rose 15.6% to ₹279.",
+  "why": "Belrise wants to expand beyond car parts into aerospace and defence, which it aims to make over 10% of manufacturing revenue in 12 to 18 months, and AE Group's estimated profit margin is above 30%.",
+  "soWhat": "Shareholders could gain a higher-margin aircraft business, but the final price can change and any lift to Belrise's group profit is still unproven.",
   "confusions": [
     {
-      "slide": 3,
-      "line": "The group would buy 100% of Audeline Investments",
-      "why": "'The group' is unclear, since AE Group is also called a group in the same sentence and I had to work out that it means Belrise."
-    },
-    {
-      "slide": 3,
-      "line": "That brings aircraft manufacturing into view for its shareholders.",
-      "why": "'Into view' is a figure of speech, and I had to guess whether it means ownership, future earnings or only a possibility."
+      "slide": 2,
+      "line": "this cash buys the holding company that sits above AE Group.",
+      "why": "AE Group has not been introduced yet. I had to guess it is the Spanish aircraft-parts maker from slide 1, which is only confirmed on slide 4."
     },
     {
       "slide": 3,
       "line": "Follow The Rupee Magazine for how aircraft orders become sales.",
-      "why": "Aircraft orders have not been mentioned, so this is a jump with nothing before it to set it up."
+      "why": "Nothing before this mentions aircraft orders or any problem in turning them into sales, so it is a jump I could not follow."
     },
     {
       "slide": 6,
-      "line": "AE Group est. profit margin above 30%",
-      "why": "The slide does not say who estimated it, for what period, or what kind of profit it measures, so I can't tell if it compares fairly with 13.5%."
-    },
-    {
-      "slide": 6,
-      "line": "Belrise Industries manufacturing profit margin, second quarter",
-      "why": "The year is not given, and 'manufacturing profit margin' is not explained."
-    },
-    {
-      "slide": 6,
-      "line": "Belrise Industries shareholders cannot assume the gap will lift group profitability.",
-      "why": "No reason is given, such as AE Group's size or the cost of the deal, so I had to guess why."
-    },
-    {
-      "slide": 7,
-      "line": "[picture of a blank lined sheet and a pen]",
-      "why": "The picture is essentially an empty page and shows nothing about aerospace, defence or a sales target."
+      "line": "Belrise Industries manufacturing profit margin, second quarter 13.5%",
+      "why": "It is not said whether this is an EBITDA margin like AE Group's, so I had to guess the two figures can be compared. The year of the second quarter is also not given."
     }
   ],
   "repeats": [
     {
       "slides": [
-        1,
-        3,
-        4
-      ],
-      "figure": "Agreement to buy a Spanish aircraft-parts maker, taking Belrise beyond car parts",
-      "why": "Slide 4 retells the deal and the move beyond car parts, adding mainly the date and the name Aercal."
-    },
-    {
-      "slides": [
         2,
-        3,
-        4
+        3
       ],
-      "figure": "AE Group makes aircraft structures in Spain",
-      "why": "The same description of AE Group is given three times."
+      "figure": "holding company of AE Group",
+      "why": "Slide 2 says the cash buys the holding company above AE Group, and slide 3 says it again. Slide 3 adds the name, the 100% stake and the signing parties, but the holding-company point itself is not new."
     }
   ],
   "score": 3,
   "freshness": {
     "elements": [
-      "pink hatchback fitted with long airliner wings, standing on a flat ground strip on the cover",
-      "hand signing a document across the upper picture band",
-      "line-drawn airliner wing laid over a photograph",
-      "top photo of a stapled agreement above headline and two label-value rows",
-      "headline and body over a full-width aircraft fuselage hangar photo at the foot",
-      "headline and body over a full-width wall of market screens",
-      "assembly line with loose sheets in a top picture band",
-      "blank lined sheet and pen on a desk in a top picture band",
-      "two label-value rows with thin rules under a dek",
-      "text-only follow slide"
+      "pink hatchback fused with a huge airliner wing on a flat ground line, lower cover",
+      "headline top-left over art at the foot",
+      "top photo band of stacked agreement pages above headline",
+      "two-row label and value list with thin rules",
+      "photo of a signing hand with a drawn airliner overlaid across it",
+      "headline and body above a full-width hangar photo of a bare fuselage frame",
+      "headline and body above a photo strip of a market screen wall",
+      "top photo band of drawings on a factory assembly line",
+      "top photo band of a blank sheet and fountain pen on a desk",
+      "flat pale grounds changing tint from slide to slide"
     ],
     "resting_hits": [],
     "verdict": "PASS",
-    "why": "The winged car and aviation pictures read clearly apart from the recent posts."
+    "why": "The car-wing hybrid and pale photo-led layout read clearly apart from the recent painted and character-led posts."
   },
   "desk": {
     "figures": [],
-    "fixes": [
-      {
-        "slide": 6,
-        "change": "Name the margin as EBITDA and explain it, because plain 'profit' misleads a first-time investor.",
-        "set": {
-          "headline": "AE Group's estimated margin is above Belrise Industries' figure",
-          "dek": "EBITDA margin is the sales share left after running costs, before interest, tax and write-downs. Any lift to Belrise Industries' group profit is still unproven for shareholders.",
-          "body": [
-            {
-              "name": "AE Group est. EBITDA margin",
-              "value": "above 30%"
-            },
-            {
-              "name": "Belrise Industries manufacturing margin, second quarter",
-              "value": "13.5%"
-            }
-          ]
-        }
-      }
-    ],
+    "fixes": [],
     "clearer": [
       {
         "slide": 2,
         "set": {
-          "dek": "The agreed cash price for the acquisition is €90.82 million, subject to adjustment. For shareholders, this cash buys the holding company that sits above AE Group."
+          "dek": "The agreed cash price for the acquisition is €90.82 million, subject to adjustment. For shareholders, this cash would buy into AE Group, a Spanish aircraft-parts maker."
         }
       },
       {
-        "slide": 3,
+        "slide": 6,
         "set": {
-          "dek": "Belrise Industries would buy 100% of Audeline Investments, the holding company of AE Group. Its shareholders could gain an aircraft manufacturing business."
-        }
-      },
-      {
-        "slide": 4,
-        "set": {
-          "body": [
-            "AE Group, also known as Aercal, makes aircraft structures in Spain.",
-            "Aircraft structures are parts of a plane's frame, such as body and wing sections."
-          ]
+          "dek": "EBITDA margin is sales left after running costs, before interest, tax and write-downs. For shareholders, the two margins may be measured differently."
         }
       }
     ],
-    "slide3": "A hand signs a document behind the recurring airliner, supporting the signing story, and every line reads in full.",
-    "rule": "I checked plain meaning hardest, and slide 6 breaks it by calling an EBITDA margin simply profit.",
+    "slide3": "A signing hand and contract, crossed by the cover's drawn airliner wings, support the signing headline, and every line reads in full.",
+    "rule": "I checked figures and dates hardest; slides 1 to 7 match the confirmed facts as of 21 December 2026.",
     "voice": "PASS",
-    "verdict": "FIX",
-    "why": "Figures and dates match, but slide 6's margin label needs to be accurate and explained."
+    "verdict": "PASS",
+    "why": "Figures, dates and company names hold, with only two reader-help rewordings on slides 2 and 6."
   },
   "motion": {
-    "review": "fail: A large wing swings steeply up into the dek, its orange tip covering words, instead of gently flexing."
+    "review": "pass: The wing and its orange tip gently sway and flex, while the car, ground and words stay still."
   },
   "files": {
-    "01.mp4": "6819ee0e87438713e9de8d6209fa14165c91e343a8fb287f506653b30c7f87ad",
-    "02.png": "9ca858cb7193dad7201bd7171708bc6d31328e4c62445ae5d4b68a5a5a6ffe55",
-    "03.png": "766fdef2c460616baa12ad21557f0c91b24c2b46dadaa37c2e743182cb583424",
-    "04.png": "ae525e46d8c71198ceab82f9c431f657da53c0934fe216b59429b65778c76646",
+    "01.mp4": "cd3b5ac59429b501a4c9abace3c7c2250792ca49785d4fe73f605eebaf570cc6",
+    "02.png": "620a79ea5d11d8276cd4b1d0d7fb7e622ca12de9ed986200103479b7e9d16e4c",
+    "03.png": "375e9df67e0fdb1e8c162849aff82758ccffb9954891bd28ca7c8793a5a4bd63",
+    "04.png": "5b3dd31fd3533532c1a01d256bf219647c03aa1c1b04677dbb8822e93aab31a6",
     "05.png": "60f24d4b82e9c2d3ad8889f78825ee2fcfea982a17c8261cedebe3620789f320",
-    "06.png": "10e1e6b72a25bd689cfcb35b88cf13e8a0a68e8063fd224291f6fd26d418b7da",
+    "06.png": "e90e6abf277000c415205bdd187af25f80e99f78dd4288fbf742f416641fedf7",
     "07.png": "c1ed754b58faa51c8eb4a77f7e7cb2163d38ec40e7ad8ea076a86420ce112293",
     "08.png": "9a484aa5c1bab51f62e070319e29549eb93594195f7d975dd65d44fd7b933252"
   },

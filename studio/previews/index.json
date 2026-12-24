@@ -775,7 +775,7 @@
     }
    ],
    "caption": "Belrise Industries knows car parts, but what could Spanish aircraft panels add to the business?",
-   "rendered": "2026-12-24T08:06:44Z",
+   "rendered": "2026-12-24T09:10:54Z",
    "created": "2026-12-24T06:32:42Z",
    "postDate": "2026-12-21",
    "coverOptions": {
@@ -804,16 +804,8 @@
      }
     ]
    },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: cover motion",
-    "Pending review: visual freshness",
-    "slide 6 · reader: “Belrise Industries shareholders cannot assume the gap will lift group profitability.”: No reason is given, such as AE Group's size or the cost of the deal, so I had to guess why.",
-    "slide 6 · desk: Name the margin as EBITDA and explain it, because plain 'profit' misleads a first-time investor.",
-    "slide 7 · reader: “[picture of a blank lined sheet and a pen]”: The picture is essentially an empty page and shows nothing about aerospace, defence or a sales target."
-   ],
    "cost": {
-    "session_pct": 3.0,
+    "session_pct": 0.0,
     "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
@@ -821,23 +813,33 @@
     ],
     "by_account": {
      "main": {
-      "session_pct": 3.0,
+      "session_pct": 0.0,
       "weekly_pct": 0.0,
-      "minutes": 2.9
+      "minutes": 0.6
      }
     },
     "tokens": {
-     "input": 10,
-     "output": 22978,
+     "input": 4,
+     "output": 4636,
      "cache_read": 0,
-     "cache_write": 54533,
-     "total": 77521
+     "cache_write": 20658,
+     "total": 25298
     },
-    "minutes": 2.9,
+    "minutes": 0.6,
     "failovers": 0,
-    "finished": "2026-12-24T08:07:36+00:00",
-    "kind": "evening"
-   }
+    "finished": "2026-12-24T09:11:38+00:00",
+    "kind": "evening",
+    "total_pct": 3.0,
+    "runs": 2
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: cover motion",
+    "Pending review: visual freshness",
+    "slide 3 · reader: “Follow The Rupee Magazine for how aircraft orders become sales.”: Nothing before this mentions aircraft orders or any problem in turning them into sales, so it is a jump I could not",
+    "slide 3 · repeat: holding company of AE Group told on slides [2, 3]: Slide 2 says the cash buys the holding company above AE Group, and slide 3 says it again. Slide 3 adds the name, the 100% stake and",
+    "slide 6 · reader: “Belrise Industries manufacturing profit margin, second quarter 13.5%”: It is not said whether this is an EBITDA margin like AE Group's, so I had to guess the two figures can be comp"
+   ]
   },
   {
    "slug": "midday-2026-12-21-v2",

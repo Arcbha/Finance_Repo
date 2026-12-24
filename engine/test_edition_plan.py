@@ -261,3 +261,12 @@ def test_code_writes_the_whole_name_and_whose_shareholders():
     for name, line in (("State Bank of India", "State governments borrow"), ("Adani Ports", "The Adani group owns it"), ("Vedanta Aluminium", "Vedanta Oil and Gas rose"),
                        ("Belrise Industries", "the Belrise group"), ("Belrise Industries", "Belrise UK Holdings signed")):
         assert sb.whole_names({"practical": {"companies": [name]}, "slides": [{}, {"dek": line}, {}]}) == []
+
+
+def test_a_margin_said_in_plain_words_later_on_the_slide_is_explained():
+    """test 37, slide 6: the reviewer's own dek explained EBITDA margin and was refused as unexplained (E-233)"""
+    import editorial
+    head = "AE Group's estimated margin tops Belrise's"
+    said = lambda dek: editorial.jargon_issues([(6, head), (6, dek)])  # noqa: E731
+    assert not said("EBITDA margin is the sales share left after running costs, before interest and tax.")
+    assert said("Belrise's margin is 13.5%.") and said("The margin is the news.")

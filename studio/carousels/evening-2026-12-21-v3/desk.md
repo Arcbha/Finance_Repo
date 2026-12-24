@@ -24,3 +24,26 @@ Why: Figures and dates match, but slide 6's margin label needs to be accurate an
 Cold read: FAIL — 10 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 2 fixes
+
+## Final · combined review (2026-12-24T09:09:15+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 761fb35918d49076
+
+- Fix slide 6: Name the margin as EBITDA and explain it, because plain 'profit' misleads a first-time investor.
+
+Why: Figures and dates match, but slide 6's margin label needs to be accurate and explained.
+Cold read: FAIL — 10 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 2 fixes
+
+## Final · combined review (2026-12-24T09:11:45+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 2325b4ffac535223
+
+
+Why: Figures, dates and company names hold, with only two reader-help rewordings on slides 2 and 6.
+Cold read: FAIL — 5 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix

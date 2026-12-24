@@ -43,7 +43,7 @@
       "component": "LOCK-IN",
       "cite": "F01",
       "who": "shareholders",
-      "dek": "The agreed cash price for the acquisition is €90.82 million, subject to adjustment. For shareholders, the deal would add Spain's AE Group, which makes aircraft structures.",
+      "dek": "The agreed cash price for the acquisition is €90.82 million, subject to adjustment. For shareholders, this cash buys the holding company that sits above AE Group.",
       "block": "rows",
       "picture": {
         "subject": "The cash consideration section of the acquisition announcement",
@@ -61,7 +61,7 @@
       "medium": "document",
       "lockedCopy": {
         "heading": "Belrise Industries puts cash behind its aircraft move",
-        "dek": "The agreed cash price for the acquisition is €90.82 million, subject to adjustment. For shareholders, the deal would add Spain's AE Group, which makes aircraft structures."
+        "dek": "The agreed cash price for the acquisition is €90.82 million, subject to adjustment. For shareholders, this cash buys the holding company that sits above AE Group."
       },
       "blockFixed": true,
       "kicker": "The price tag",
@@ -101,7 +101,7 @@
       "component": "REHOOK 1",
       "cite": "F02",
       "who": "its shareholders",
-      "dek": "The group would buy 100% of Audeline Investments, which owns Spanish aircraft structures maker AE Group. That brings aircraft manufacturing into view for its shareholders.",
+      "dek": "Belrise Industries would buy 100% of Audeline Investments, the holding company of AE Group. Its shareholders could gain an aircraft manufacturing business.",
       "block": "para",
       "picture": {
         "subject": "Belrise UK Holdings subsidiary signing the share purchase agreement with CAPZA",
@@ -122,7 +122,7 @@
       "medium": "photo",
       "lockedCopy": {
         "heading": "Belrise Industries signs through its UK subsidiary",
-        "dek": "The group would buy 100% of Audeline Investments, which owns Spanish aircraft structures maker AE Group. That brings aircraft manufacturing into view for its shareholders."
+        "dek": "Belrise Industries would buy 100% of Audeline Investments, the holding company of AE Group. Its shareholders could gain an aircraft manufacturing business."
       },
       "blockFixed": true,
       "copy": [
@@ -191,7 +191,7 @@
       "builtBy": "slide_build",
       "copy": [
         "AE Group, also known as Aercal, makes aircraft structures in Spain.",
-        "Buying its holding company would add aircraft work alongside Belrise Industries' Indian manufacturing."
+        "Aircraft structures are parts of a plane's frame, such as body and wing sections."
       ],
       "kicker": "Deal price",
       "art": "A hangar floor with a partly assembled aircraft fuselage frame and dim work lights, Spanish industrial setting, wide view. No readable text, no numbers, no names, no logos.",
@@ -270,7 +270,7 @@
       "component": "BODY 2",
       "cite": "F06",
       "who": "shareholders",
-      "dek": "AE Group keeps more of its sales as profit on paper. Belrise Industries shareholders cannot assume the gap will lift group profitability.",
+      "dek": "EBITDA margin is the sales share left after running costs, before interest, tax and write-downs. Any lift to Belrise Industries' group profit is unproven for shareholders.",
       "block": "rows",
       "picture": {
         "subject": "Belrise's manufacturing line assembling car parts, and beside it a factory ledger page with net profit and sales lines",
@@ -287,14 +287,14 @@
       "medium": "chart",
       "lockedCopy": {
         "heading": "AE Group's estimated profit margin is above Belrise Industries' figure",
-        "dek": "AE Group keeps more of its sales as profit on paper. Belrise Industries shareholders cannot assume the gap will lift group profitability."
+        "dek": "EBITDA margin is the sales share left after running costs, before interest, tax and write-downs. Any lift to Belrise Industries' group profit is unproven for shareholders."
       },
       "blockFixed": true,
       "motif": "Two uneven bars and a ledger page",
       "builtBy": "slide_build",
       "rows": [
         {
-          "name": "AE Group est. profit margin",
+          "name": "AE Group est. EBITDA margin",
           "value": "above 30%"
         },
         {
