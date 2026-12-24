@@ -859,6 +859,8 @@ def heading_echo(s):
         new = re.sub(r"\s+([,.;:])", r"\1", re.sub(r"\s{2,}", " ", new)).strip()
         if new != text:                                        # "reached 6.17% of …, above the band" → "was above the band" (E-254)
             new = re.sub(r"\b(?:reached|hit|touched)(?: of [^,.;\d]*)?,? (?=(?:above|below)\b)", "was ", new)
+            # "inflation rose 6.17% from a year earlier" is its rate; "inflation rose from a year earlier" is another claim (test 46, E-256)
+            new = re.sub(r"(?i)\b(inflation) (?:rose|climbed|increased|accelerated|gained|was up|advanced) (?:from|over|compared with) (?:a|the) year (?:earlier|ago|before),? (?=(?:above|below)\b)", r"\1 was ", new)
         if new != text and BROKEN.search(new) and not BROKEN.search(text):      # "AMD fell of its value": the writer rewords it instead (E-214)
             new = text
         if new != text:

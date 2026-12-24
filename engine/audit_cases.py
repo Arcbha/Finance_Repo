@@ -58,6 +58,8 @@ CASES = {
     "R40": "a list line that tells the heading again, “paid-up capital” and “dropped as much as 5.34%”: settled without a request",
     "R41": "code that takes a repeated figure out never leaves its verb without one, and a list one word over is said tighter",
     "R42": "a redo of the slide words opens a saved slide whose sentence lost its figure, though every older check passes it",
+    "R43": "“declined 7%” is a figure, never a day in December, wherever dates are read",
+    "R44": "a plan with one long dek sentence, or a term the post already used on its follow slide: settled without another plan call",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -101,6 +103,9 @@ KNOWN = {
     "R41": ["test_slide_answers.py::test_a_verb_never_loses_its_figure", "test_slide_answers.py::test_a_list_one_word_over_is_said_tighter",
             "test_slide_answers.py::test_inflation_is_a_rate_and_needs_no_of"],
     "R42": ["test_slide_answers.py::test_a_saved_sentence_without_its_figure_is_written_again"],
+    "R43": ["test_plan_first_answer.py::test_declined_is_no_month"],
+    "R44": ["test_plan_first_answer.py::test_a_dek_sentence_past_its_words_is_settled_by_code",
+            "test_plan_first_answer.py::test_the_follow_slide_does_not_explain_what_the_post_was_about"],
 }
 
 

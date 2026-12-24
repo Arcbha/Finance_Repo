@@ -2354,3 +2354,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: a redo writes only slides a check refuses (E-135), and no check read a sentence that had lost its figure.
 - Rule: "reached of", "rose to of", "exceeded above" are refused wherever they stand, so a redo opens that slide.
 - Check: audit case R42.
+
+## E-256 · 2026-12-24 · "Inflation rose 6.17% from a year earlier" lost its figure and became another claim
+- Symptom: test 46's new slide 4 says "November inflation rose from a year earlier": the source gives a rate, not a rise in the rate.
+- Cause: `heading_echo` took the figure the heading prints out of a sentence that states a yearly rate.
+- Rule: the figure goes with its "from a year earlier": "inflation was above the band".
+- Check: engine/test_slide_answers.py (audit case R41).
