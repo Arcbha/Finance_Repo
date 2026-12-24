@@ -2337,3 +2337,15 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: the closing line was held to the last 15 posts, which Sol never saw, and naming "Indian retail investors" counted as an echo although every slide must name its readers. A dek that names the company its headline names counted as a repeat. "Gold rises as the dollar rally cools" was sent back though its fact holds the level. On the slide, code cut the heading's figure out from between "reached" and "of".
 - Rule: the first request lists the closing lines already used; readers' and story names are no echo; a price move without a figure takes the level its own fact prints; a cut that leaves a verb without its object is not made. Replay of the saved first plans: test 43's now needs no second call.
 - Check: engine/test_plan_first_answer.py.
+
+## E-264 · 2026-12-24 · A plan refused over one long sentence and a word every slide had used
+- Symptom: test 45 (midday-2026-12-17-v2) stopped at the plan after two Sol calls, 20,149 tokens. Left open: a 19-word dek sentence, and "gold loan" unexplained on the follow slide. What Sol had written was not kept.
+- Cause: nothing in code could shorten a dek; "gold-loan lenders" on the earlier slides did not count, so the last slide counted as the first use, where nothing can be explained.
+- Rule: code drops the side clause of a too long dek sentence or makes two of it, when no other check opens; the last slide need not explain a term the post already used, hyphen or not; a refused Sol answer is kept like a refused DeepSeek one.
+- Check: engine/test_plan_first_answer.py.
+
+## E-265 · 2026-12-24 · "Declined 7%" was read as a day in December
+- Symptom: test 45 lost its main fact, gold-loan shares down 7% to 17%, although its article prints it.
+- Cause: the pattern that takes dates out before figures are compared allowed any letters after "Dec", so "declined 7" went out as a date. Every source sentence with "declined" and a one or two digit figure lost that figure.
+- Rule: a month is a whole month name or its short form (`fact_pack.MONTH`, `DATE`, `second_source.DAY`).
+- Check: engine/test_plan_first_answer.py.

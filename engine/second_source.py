@@ -99,7 +99,7 @@ def discover(date):
     return related(snapshot, [item for group in groups for item in group]), quotes
 
 
-DAY = re.compile(r"\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b", re.I)
+DAY = re.compile(r"\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:uary|ruary|ch|il|e|y|ust|t|tember|ober|ember)?\b", re.I)
 NOT_CLOSE = re.compile(r"\b(futures?|intraday|gift|sgx|pre-?market|opened|opening|at one point|session high|session low)\b", re.I)
 
 

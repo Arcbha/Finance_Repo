@@ -268,6 +268,8 @@ def jargon_issues(copy_by):
     from pathlib import Path
     terms = json.loads((Path(__file__).resolve().parents[1] / "studio/glossary.json").read_text())["terms"]
     seen, out, copy_by = set(), [], list(copy_by)
+    last = max((n for n, _ in copy_by), default=0)
+    told = " ".join(str(line).lower() for n, line in copy_by if n != last)
     sents = [(n, s.lower()) for n, line in copy_by for s in re.split(r"(?<=[.!?])\s+", str(line))]
     cells = [(n, str(line).lower().strip(" .:")) for n, line in copy_by]
     for n, line in copy_by:
@@ -277,6 +279,10 @@ def jargon_issues(copy_by):
                 if term in seen or not re.search(rf"\b{re.escape(term)}s?\b", low):
                     continue
                 seen.add(term)
+                # the last slide only asks to follow and has no room to explain: "gold-loan lenders" stood on every slide before it, and
+                # test 45's plan was refused because "gold loan" came first there (E-264)
+                if n == last > 1 and term.replace(" ", "-") in told:
+                    continue
                 if n == 1 or any(ph in low for ph in about.get("plain", [])) or EXPLAINS.search(sent):
                     continue
                 does = re.compile(rf"\W*(?:an? |the |these |such )?{re.escape(term)}s? {DOES}")

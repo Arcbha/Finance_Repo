@@ -156,8 +156,9 @@ def settle(d, keys, ok):
             if ok or k in keys:
                 r.update(status="superseded" if ok else "rejected")
                 said = r.pop("reply", None)
-                if not ok and r.get("provider") == "deepseek":      # under another name: never replayed as an answer, but carousel_replay.py
-                    r["refused_reply"] = said                       # can learn from it (the refused words of tests 33 and 34 were lost, E-223)
+                if not ok and r.get("provider") in ("deepseek", "sol"):      # under another name: never replayed as an answer, but carousel_replay.py
+                    r["refused_reply"] = said                       # can learn from it (the refused words of tests 33 and 34 were lost, E-223;
+                    # test 45's refused plan too, E-264)
         write_json(ledger(d), rows)
 
 

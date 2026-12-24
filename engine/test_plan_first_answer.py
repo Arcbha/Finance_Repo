@@ -45,3 +45,38 @@ def test_a_figure_is_never_cut_out_of_the_middle_of_a_sentence():
     s["copy"] = [line := "November inflation reached 6.17% of prices measured a year earlier, the RBI said."]
     slide_build.heading_echo(s)
     assert s["copy"] == [line]
+
+
+def test_a_dek_sentence_past_its_words_is_settled_by_code():
+    """test 45 (E-264): refused after two Sol calls with "a dek sentence of 19 words" open"""
+    def again(p):
+        return [f"slide {s['n']}: a dek sentence of {k} words (≤ 16)" for s in p["slides"] for k in
+                [max(len(x.split()) for x in s["dek"].split(". "))] if k > 16]
+    two = "Lenders earn less when gold falls and borrowers repay early, but the brokerage still expects steady demand for small loans."
+    tail = "Gold-loan lenders may have to set aside more money for loans that go bad, as falling gold weakens the security."
+    none = "Gold-loan lenders may have to set aside more money for loans that go bad because falling gold weakens the security."
+    plan = {"slides": [{"n": 4, "dek": two}, {"n": 5, "dek": tail}, {"n": 6, "dek": none}]}
+    plan, left = ec.short_deks(plan, again(plan), again)
+    assert [s["dek"] for s in plan["slides"]] == [
+        "Lenders earn less when gold falls and borrowers repay early. The brokerage still expects steady demand for small loans.",
+        "Gold-loan lenders may have to set aside more money for loans that go bad.", none]
+    assert left == ["slide 6: a dek sentence of 20 words (≤ 16)"]
+
+
+def test_the_follow_slide_does_not_explain_what_the_post_was_about():
+    """test 45: "gold-loan lenders" all through the post, and the follow slide's "gold loan" counted as its first use"""
+    import editorial
+    said = lambda *lines: editorial.jargon_issues([(i, x) for i, x in enumerate(lines, 1)])  # noqa: E731
+    assert not said("Gold falls", "Gold-loan lenders lost 7%.", "Follow us as we unpack gold loan costs.")
+    assert said("Gold falls", "Lenders lost 7%.", "Follow us as we unpack gold loan costs.")
+    assert said("Gold falls", "Shares fell as gold loan demand slowed.", "Follow us.")
+
+
+def test_declined_is_no_month():
+    """test 45 (E-265): "declined 7%" lost its 7 as a date in December, and the post its main fact"""
+    import fact_pack
+    text = "JPMorgan noted that gold-loan lender shares had declined 7–17% quarter-to-date, underperforming the Nifty's 16% gain."
+    assert fact_pack.check([{"text": "Gold-loan stocks fell 7% to 17% quarter-to-date.", "sources": ["S01"]}], {"S01": text}, True)[0]["status"] == "OK"
+    assert not fact_pack.NOT_FIGURES.search("declined 7%") and not fact_pack.DATE.search("declined 7%")
+    for day in ("7 December", "Dec 7", "9 Sept", "May 4", "4th June"):
+        assert fact_pack.NOT_FIGURES.search(day) and fact_pack.DATE.search(day)
