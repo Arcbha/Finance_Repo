@@ -775,7 +775,7 @@
     }
    ],
    "caption": "Belrise Industries knows car parts, but what could Spanish aircraft panels add to the business?",
-   "rendered": "2026-12-24T09:10:54Z",
+   "rendered": "2026-12-24T09:42:31Z",
    "created": "2026-12-24T06:32:42Z",
    "postDate": "2026-12-21",
    "coverOptions": {
@@ -805,7 +805,7 @@
     ]
    },
    "cost": {
-    "session_pct": 0.0,
+    "session_pct": 1.0,
     "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
@@ -813,32 +813,31 @@
     ],
     "by_account": {
      "main": {
-      "session_pct": 0.0,
+      "session_pct": 1.0,
       "weekly_pct": 0.0,
-      "minutes": 0.6
+      "minutes": 1.0
      }
     },
     "tokens": {
-     "input": 4,
-     "output": 4636,
+     "input": 8,
+     "output": 9221,
      "cache_read": 0,
-     "cache_write": 20658,
-     "total": 25298
+     "cache_write": 21143,
+     "total": 30372
     },
-    "minutes": 0.6,
+    "minutes": 1.0,
     "failovers": 0,
-    "finished": "2026-12-24T09:11:38+00:00",
+    "finished": "2026-12-24T09:43:07+00:00",
     "kind": "evening",
-    "total_pct": 3.0,
-    "runs": 2
+    "total_pct": 4.0,
+    "runs": 3
    },
    "state": "needs-repair",
    "issues": [
-    "Pending review: cover motion",
     "Pending review: visual freshness",
-    "slide 3 · reader: “Follow The Rupee Magazine for how aircraft orders become sales.”: Nothing before this mentions aircraft orders or any problem in turning them into sales, so it is a jump I could not",
-    "slide 3 · repeat: holding company of AE Group told on slides [2, 3]: Slide 2 says the cash buys the holding company above AE Group, and slide 3 says it again. Slide 3 adds the name, the 100% stake and",
-    "slide 6 · reader: “Belrise Industries manufacturing profit margin, second quarter 13.5%”: It is not said whether this is an EBITDA margin like AE Group's, so I had to guess the two figures can be comp"
+    "slide 6: ‘Belrise Industries manufacturing profit margin, second quart’ — It does not say whether this is an EBITDA margin like AE Group's, or which year's second q",
+    "slides [1, 2, 4]: Spanish aircraft-parts maker told twice",
+    "reader score 3 < 4"
    ]
   },
   {

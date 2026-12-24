@@ -2263,3 +2263,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - **Symptom:** test 38 (evening-2026-12-21-v3) passed the desk, freshness and cover motion, and stopped on "holding company of AE Group" being told on slides 2 and 3.
 - **Cause:** a repeat always went to the later slide. The review had written slide 2 a new dek without the phrase, so its own words already settled the repeat, but nothing looked there.
 - **Rule:** a repeated idea belongs to the slide whose finished words from the review drop it (`repair_round.leaves_out`); code prints them. A reader complaint about slide 3's follow line, which no repair could reach, puts the plain "Follow The Rupee Magazine" there (`plain_follow`). Test: `engine/test_repair_round.py`.
+
+## E-236 · 2026-12-24 · Correct facts were dropped, so one fact filled two slides and every review found it told twice
+
+- **Symptom:** evening-2026-12-21-v3 stopped at its last review in tests 37, 38 and 39, each time on another repeat of the same deal.
+- **Cause:** the story had five confirmed facts for six slides. "AE Group estimates revenue of €43 million, EBITDA of €14 million" was dropped although the article prints it: the check took EBITDA for the company. The plan could use one fact twice without looking for a free one. The last repeat was only the phrase saying who AE Group is.
+- **Rule:** EBITDA, PAT, EPS and the like are measures, never owners, and must be the same measure in the source (`fig_meaning.same_measure`). A deep dive's fact gets a second slide only when no confirmed fact waits (`edition_plan.waiting`). A phrase that introduces a company is no repeat (`cold_read.introduces`). Tests: `engine/test_fig_meaning.py`, `engine/test_edition_plan.py`, `engine/test_reader_accept.py`.

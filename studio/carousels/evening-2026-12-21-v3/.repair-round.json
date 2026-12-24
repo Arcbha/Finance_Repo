@@ -1,43 +1,33 @@
 {
- "at": "2026-12-24T09:10:54+00:00",
- "req": "build-20261224-140025-evening-2026-12-21-v3",
- "attempt": "51551603766.1",
+ "at": "2026-12-24T09:42:31+00:00",
+ "req": "build-20261224-145810-evening-2026-12-21-v3",
+ "attempt": "51556795256.1",
  "asked": false,
  "stages": {
   "review": {
    "status": "done",
+   "second": true,
+   "open": 7,
    "fixed": [
     "slide 2: dek rewritten in the review's own words",
-    "slide 3: dek rewritten in the review's own words",
-    "slide 4: copy rewritten in the review's own words",
-    "slide 6: heading, dek, rows rewritten in the review's own words",
-    "slide 1: a new take of the loop"
+    "slide 3: dek, copy rewritten in the review's own words",
+    "slide 6: dek rewritten in the review's own words"
    ],
-   "left": [
-    {
-     "owner": "picture",
-     "slide": 7,
-     "what": "reader: “[picture of a blank lined sheet and a pen]” — The picture is essentially an empty page and shows nothing about aerospace, defence or a sales target. [picture kept: no new picture came]",
-     "drop": []
-    }
-   ],
+   "left": [],
    "asked": false,
    "retry": true,
    "seen": {
-    "01.mp4": "6819ee0e87438713e9de8d6209fa14165c91e343a8fb287f506653b30c7f87ad",
-    "02.png": "9ca858cb7193dad7201bd7171708bc6d31328e4c62445ae5d4b68a5a5a6ffe55",
-    "03.png": "766fdef2c460616baa12ad21557f0c91b24c2b46dadaa37c2e743182cb583424",
-    "04.png": "ae525e46d8c71198ceab82f9c431f657da53c0934fe216b59429b65778c76646",
+    "01.mp4": "cd3b5ac59429b501a4c9abace3c7c2250792ca49785d4fe73f605eebaf570cc6",
+    "02.png": "c1f2e6b8936037680c1e5a128bb9c6e756830802f83aa1f7ea1d1aeb6c360117",
+    "03.png": "bcd6441a7865491a1daf68f68bf0dd4bb2eee1884460e480637f4a841aecb928",
+    "04.png": "5b3dd31fd3533532c1a01d256bf219647c03aa1c1b04677dbb8822e93aab31a6",
     "05.png": "60f24d4b82e9c2d3ad8889f78825ee2fcfea982a17c8261cedebe3620789f320",
-    "06.png": "10e1e6b72a25bd689cfcb35b88cf13e8a0a68e8063fd224291f6fd26d418b7da",
+    "06.png": "12213ca7210c4c23479b8d3088727289fec05d1b1c968ec1bbe11581ad3bd3e4",
     "07.png": "c1ed754b58faa51c8eb4a77f7e7cb2163d38ec40e7ad8ea076a86420ce112293",
     "08.png": "9a484aa5c1bab51f62e070319e29549eb93594195f7d975dd65d44fd7b933252"
    },
    "pictures": []
   }
  },
- "bought": [
-  "clip",
-  "picture-7"
- ]
+ "bought": []
 }
