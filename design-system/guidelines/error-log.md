@@ -2227,7 +2227,7 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Rule: a finding that names its own remedy is settled by code (`engine/settle_words.py`) after each answer; a change that opens a new finding is taken back.
 - Check: engine/test_settle_words.py. The same sessions now send 16 slides back, none a third time.
 
-## E-230 · Three rewrites replaced a table that was already right (2026-12-24)
+## E-260 · Three rewrites replaced a table that was already right (2026-12-24)
 - **Symptom:** test 36 (evening-2026-12-21-v3) stopped on slide 6 alone: "figure(s) ['2', '2022'] are not in this slide's fact rows" and "'margin' unexplained". The plan's own table on that slide passed every check; only its picture prompt was missing.
 - **Cause:** the fallback to the plan's own words (E-186) covered paragraphs, not tables or lists. "Q2" was read as the figure 2, and "margin" behind a digit was not completed.
 - **Rule:** when rewrites keep failing, the plan's own body of any kind is used if it passes. A quarter is written in words when the fact says it in words.
@@ -2286,6 +2286,11 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Rule: a period is neither a figure nor an owner, "respectively" pairs each name with its own figure (`fig_meaning.each_its_own`), a country and its adjective are one owner.
 - Check: engine/test_fig_meaning.py (last four).
 
+## E-261 · 2026-12-24 · Every post-market slide 2 would have failed on its own closes
+
+- **Symptom:** the free rehearsal of postmarket-2026-12-21-v2 stopped at slides: "figure(s) 165.62, 923.50 are not in this slide's fact rows".
+- **Cause:** `INDEX_NAME` takes the number out of "Nifty 50", and it also took the 83 out of "Sensex 83,165.62". The slide check began using it in E-260.
+- **Rule:** an index number is never followed by more digits. Test: `engine/test_slides_last_round.py`.
 ## E-238 · 2026-12-24 · Readers stumbled over wording the words stage let through
 - Symptom: four of Belrise's reader findings and several of the pre-market posts' were a table row that said nothing ("Final price: Can change under the agreement"), a quarter with no year, "wholly owned through other group companies", "the group" with two companies on the slide, "inflation rose 3.8%, after rising 3.9%" under "Inflation slows", and figures of speech ("into view", "news in hand").
 - Cause: nothing looked for them before the paid review.

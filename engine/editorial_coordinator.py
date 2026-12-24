@@ -400,7 +400,7 @@ def provisional(notes):
     return out
 
 
-INDEX_NAME = re.compile(r"\b(Nifty(?: Midcap| Smallcap| Next)?|Midcap|Smallcap|Sensex|S&P|FTSE|Nikkei|BSE|MSCI \w+)\s+\d{2,3}\b")
+INDEX_NAME = re.compile(r"\b(Nifty(?: Midcap| Smallcap| Next)?|Midcap|Smallcap|Sensex|S&P|FTSE|Nikkei|BSE|MSCI \w+)\s+\d{2,3}\b(?![,.]\d)")        # "Nifty 50", never the 83 of "Sensex 83,165.62" (E-261)
 DISPUTED = re.compile(r"(?i)\bdisagree\w*|\bconflict\w*|discrepan\w*|\bdisputed\b")
 
 

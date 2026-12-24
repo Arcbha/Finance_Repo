@@ -102,7 +102,7 @@ def test_a_finished_slide_a_new_one_refuses_is_written_again(post, monkeypatch):
 
 
 def test_a_good_table_of_the_plan_beats_three_bad_ones(post, monkeypatch):
-    """tests 35 and 36 (evening-2026-12-21-v3) stopped on slide 6 while the plan's own table passed every check (E-230)"""
+    """tests 35 and 36 (evening-2026-12-21-v3) stopped on slide 6 while the plan's own table passed every check (E-260)"""
     f = post / "carousel.json"
     spec = json.loads(f.read_text())
     good = [{"name": "AE Group", "value": "Above 30%"}, {"name": "Belrise Industries", "value": "13.5%"}]
@@ -118,7 +118,7 @@ def test_a_good_table_of_the_plan_beats_three_bad_ones(post, monkeypatch):
 
 
 def test_a_quarter_is_no_figure():
-    """"Q2 margin" under a fact that says "in the second quarter" (test 36, E-230)"""
+    """"Q2 margin" under a fact that says "in the second quarter" (test 36, E-260)"""
     spec = {"slides": [{}, {"fact": "F06 | a margin of 13.5% in the second quarter", "rows": [{"name": "Belrise Industries, Q2 margin", "value": "13.5%"}]}, {}]}
     sb.plain_terms("midday-2026-01-01", spec, {}, [])
     assert spec["slides"][1]["rows"][0]["name"] == "Belrise Industries, second-quarter profit margin"
@@ -128,3 +128,11 @@ def test_an_index_name_is_no_figure():
     s = {"type": "clip", "cite": "F01", "heading": "Nifty 50 firms lead", "dek": "Oil rose 7%.", "copy": ["x"]}
     said = " ".join(sb.problems(2, s, None, None, {"F01": {"id": "F01", "text": "Oil rose."}}, []))
     assert "figure(s) ['7']" in said
+
+
+def test_an_index_level_keeps_all_its_digits():
+    """"Sensex 83,165.62" was read as the index "Sensex 83" and the figure 165.62: no post-market slide 2 could pass (E-261)"""
+    from editorial_coordinator import INDEX_NAME
+    bare = lambda x: INDEX_NAME.sub(r"\1", x)  # noqa: E731
+    assert bare("Sensex 83,165.62") == "Sensex 83,165.62" and bare("Bank Nifty 62,923.50") == "Bank Nifty 62,923.50"
+    assert bare("Nifty 50 25,553.70") == "Nifty 25,553.70" and bare("It fell on Nifty 50.") == "It fell on Nifty."
