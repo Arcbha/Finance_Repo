@@ -99,3 +99,32 @@ def test_a_finished_slide_a_new_one_refuses_is_written_again(post, monkeypatch):
     code, asked = run([{"3": {**BODY, "bullets": SHORT}}, {"2": {"bullets": SHORT}}])
     sl = json.loads((post / "carousel.json").read_text())["slides"]
     assert code == 0 and len(asked) == 2 and sl[1]["bullets"] == SHORT and sl[2]["bullets"] == SHORT
+
+
+def test_a_good_table_of_the_plan_beats_three_bad_ones(post, monkeypatch):
+    """tests 35 and 36 (evening-2026-12-21-v3) stopped on slide 6 while the plan's own table passed every check (E-230)"""
+    f = post / "carousel.json"
+    spec = json.loads(f.read_text())
+    good = [{"name": "AE Group", "value": "Above 30%"}, {"name": "Belrise Industries", "value": "13.5%"}]
+    spec["slides"][2] = {**{k: v for k, v in spec["slides"][2].items()}, "block": "rows", "rows": good, "lockedCopy": {"heading": "Oil climbs again, part 2"}}
+    f.write_text(json.dumps(spec))
+    monkeypatch.setattr(sb, "check_all", lambda sp, nums, pack, allowed: {
+        n: ["figure(s) ['2022'] are not in this slide's fact rows"] if "2022" in json.dumps(sp["slides"][n - 1]) else ["no art prompt"]
+        for n in nums if "2022" in json.dumps(sp["slides"][n - 1]) or not sp["slides"][n - 1].get("art")})
+    row = lambda x: {"rows": [{"name": "Since", "value": f"{x} 2022"}, {"name": "Then", "value": "more"}]}  # noqa: E731
+    code, asked = run([{"2": {**BODY, "bullets": SHORT}, "3": {**BODY, **row("from")}}, {"3": row("after")}, {"3": row("in")}])
+    left = json.loads(f.read_text())["slides"][2]
+    assert code == 0 and left["rows"] == good and left["art"]
+
+
+def test_a_quarter_is_no_figure():
+    """"Q2 margin" under a fact that says "in the second quarter" (test 36, E-230)"""
+    spec = {"slides": [{}, {"fact": "F06 | a margin of 13.5% in the second quarter", "rows": [{"name": "Belrise Industries, Q2 margin", "value": "13.5%"}]}, {}]}
+    sb.plain_terms("midday-2026-01-01", spec, {}, [])
+    assert spec["slides"][1]["rows"][0]["name"] == "Belrise Industries, second-quarter profit margin"
+
+
+def test_an_index_name_is_no_figure():
+    s = {"type": "clip", "cite": "F01", "heading": "Nifty 50 firms lead", "dek": "Oil rose 7%.", "copy": ["x"]}
+    said = " ".join(sb.problems(2, s, None, None, {"F01": {"id": "F01", "text": "Oil rose."}}, []))
+    assert "figure(s) ['7']" in said
