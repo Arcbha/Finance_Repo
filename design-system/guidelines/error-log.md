@@ -1963,7 +1963,7 @@ exports, made after a repair round, with only reader confusions left, finishes t
   that last answer first. The follow slide's line may be reworded too. All of it is behind `20_reviewer_words`.
 - **Check:** `engine/test_repair_round.py`.
 
-## E-195 · 2026-12-24 · The first finished midday post read "failed", and its follow slide kept the old line
+## E-197 · 2026-12-24 · The first finished midday post read "failed", and its follow slide kept the old line
 
 - **Symptom:** the eighth paid midday test ran every stage to done (desk PASS, reader score 4), but the build said "The assigned poster-artist stage
   did not complete". Slide 8 still printed the line the reviewer had reworded, so the post ended as needs-repair.
@@ -1972,3 +1972,8 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - **Rule:** a finished cover call that this run kept counts. A new line on the follow slide goes to both fields. A new request on a needs-repair
   post also takes up the last answer first.
 - **Check:** `engine/test_repair_round.py` (last two).
+
+## E-196 · 2026-12-24 · "Revenue rose 5%" was refused as "% of what?", and the rule taught "1.3% of its value"
+- Symptom: test 21's sixth try (premarket-2026-12-18-v2): the desk's own replacement for slide 3, "Consulting revenue rose 5% in the quarter ended 30 November, …", was refused by the copy rule "% of what?". The same rule had pushed the writer to "Gold climbed 1.3% of its value from the earlier trading level", which the reader called muddled twice.
+- Cause: `carousel.english_problems` wanted the word "of" in every sentence with a %, so a move (rose 5%) counted as a share with no base.
+- Rule: a % right after a move word (rose, fell, gained, climbed, up, down …) says what moved and passes (`carousel.MOVED`). A bare "% " with no move and no "of" is still refused. Tests in engine/test_fresh_post.py.

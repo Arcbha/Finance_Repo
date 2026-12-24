@@ -163,7 +163,7 @@ def record_result(codex_home, directory, status):
 
 def kept_creative(slug):
     """the cover call an earlier run of this controller post finished and this run kept (midday test 29: every stage done, and the
-    build still read "poster-artist stage did not complete", E-195)"""
+    build still read "poster-artist stage did not complete", E-197)"""
     d = ROOT / "studio/carousels" / str(slug)
     try:
         kept = json.loads((d / ".produce-creative.json").read_text()).get("status") == "done"
