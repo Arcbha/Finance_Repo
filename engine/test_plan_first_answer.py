@@ -54,7 +54,7 @@ def test_a_dek_sentence_past_its_words_is_settled_by_code():
                 [max(len(x.split()) for x in s["dek"].split(". "))] if k > 16]
     two = "Lenders earn less when gold falls and borrowers repay early, but the brokerage still expects steady demand for small loans."
     tail = "Gold-loan lenders may have to set aside more money for loans that go bad, as falling gold weakens the security."
-    none = "Gold-loan lenders may have to set aside more money for loans that go bad because falling gold weakens the security."
+    none = "Gold-loan lenders may have to set aside far more money every single quarter for loans that borrowers never pay back."
     plan = {"slides": [{"n": 4, "dek": two}, {"n": 5, "dek": tail}, {"n": 6, "dek": none}]}
     plan, left = ec.short_deks(plan, again(plan), again)
     assert [s["dek"] for s in plan["slides"]] == [
@@ -80,3 +80,38 @@ def test_declined_is_no_month():
     assert not fact_pack.NOT_FIGURES.search("declined 7%") and not fact_pack.DATE.search("declined 7%")
     for day in ("7 December", "Dec 7", "9 Sept", "May 4", "4th June"):
         assert fact_pack.NOT_FIGURES.search(day) and fact_pack.DATE.search(day)
+
+
+def test_a_dek_loses_its_opening_or_its_reason_when_too_long():
+    """test 48 (E-267): three deks of 17 and 18 words in one plan"""
+    def again(p):
+        return [f"slide {s['n']}: a dek sentence of {k} words (≤ 16)" for s in p["slides"] for k in [len(s["dek"].split())] if k > 16]
+    plan = {"slides": [
+        {"n": 1, "dek": "Shareholders in the aluminium producer could get a new source of demand as funds track a revised index."},
+        {"n": 3, "dek": "After the split, shareholders who bought at listing on 15 June 2026 were down 33% by Friday's close."},
+        {"n": 6, "dek": "By Friday's close, shareholders who bought near the peak were down around 30% from June's ₹538 high."}]}
+    plan, left = ec.short_deks(plan, again(plan), again)
+    assert not left and [s["dek"] for s in plan["slides"]] == [
+        "Shareholders in the aluminium producer could get a new source of demand.",
+        "Shareholders who bought at listing on 15 June 2026 were down 33% by Friday's close.",
+        "Shareholders who bought near the peak were down around 30% from June's ₹538 high."]
+
+
+def test_a_parent_company_keeps_its_own_name():
+    """test 48 (E-267): "carved out of Vedanta" became "carved out of Vedanta Aluminium", which is false"""
+    import carousel
+    line = "The stock was carved out of Vedanta, which split into four companies. Vedanta's demerger took a year. Vedanta fell 4%."
+    spec = {"practical": {"companies": ["Vedanta Aluminium Metal"]}, "slides": [{}, {"copy": [line]}, {}]}
+    slide_build.whole_names(spec)
+    assert spec["slides"][1]["copy"] == [line.replace("Vedanta fell", "Vedanta Aluminium fell")]
+    assert not carousel.short_names(["Vedanta Aluminium Metal"], [(2, line.replace(" Vedanta fell 4%.", ""))], "")
+
+
+def test_no_table_without_figures():
+    """test 48 (E-267): the fact's one figure stood in the heading, and the table said "large estimated" """
+    pack = {"F05": {"text": "Funds could buy $320 million of shares, the second-largest inflow this month."},
+            "F03": {"text": "Shares are 30% below their ₹538 high and touched ₹334.20 in October."}}
+    one = {"cite": "F05", "block": "rows", "lockedCopy": {"heading": "Vedanta Aluminium could draw $320 million"}}
+    two = {"cite": "F03", "block": "rows", "lockedCopy": {"heading": "Vedanta Aluminium falls below its peak"}}
+    assert slide_build.rows_or_line(one, pack) and one["block"] == "para"
+    assert not slide_build.rows_or_line(two, pack) and two["block"] == "rows"

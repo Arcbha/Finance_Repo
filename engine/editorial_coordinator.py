@@ -315,6 +315,10 @@ LONG_DEK = re.compile(r"slide (\d+): a dek sentence of \d+ words")
 JOINT = re.compile(r", (?:but|and|while|so) (?=(?:the|a|an|their|its|his|her|they|it|[A-Z])\b)")
 
 
+LEAD = re.compile(r"^(?:After|Before|By|On|In|At|With|During) [^,\d]{3,40}, (?=\w)")
+REASON = re.compile(r"(?<!such)(?<!much)(?<!many)(?<!same)(?<!known) (?:as|because|while|after) [^,.;\d]{12,}(?=[.]?$)")
+
+
 def short_deks(plan, problems, again):
     """a dek sentence past its 16 words loses its last side clause, or becomes two sentences where it joins two. Test 45's plan was refused
     after two Sol calls with a 19-word sentence as one of two problems (E-264). again(plan) → the problems; kept only when nothing new opens"""
@@ -326,6 +330,11 @@ def short_deks(plan, problems, again):
         i = max(range(len(sents)), key=lambda k: len(sents[k].split()))
         one = slide_build.tight(sents[i])
         tries = [one, slide_build.without_tail(one)]
+        for t in dict.fromkeys([one, slide_build.without_tail(one)]):           # "After the split, shareholders …" · "… as funds track an index" (E-267)
+            if lead := LEAD.match(t):
+                tries.append(t[lead.end()].upper() + t[lead.end() + 1:])
+            if len(cut := REASON.sub("", t).split()) >= 6:
+                tries.append(" ".join(cut))
         for m in JOINT.finditer(one) if len(sents) == 1 else ():
             tries.append(one[:m.start()] + ". " + one[m.end()].upper() + one[m.end() + 1:])
         for t in tries:

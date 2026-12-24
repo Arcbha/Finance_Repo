@@ -39,3 +39,13 @@ def test_a_post_market_fact_with_a_date_and_no_figure_counts():
     fact = {"text": "Patanjali Foods' board will meet on January 4 to consider a buyback.", "sources": ["S01"]}
     assert fact_pack.check([fact], {"S01": text}, True, dates=True)[0]["status"] == "OK"
     assert 'slug.startswith("postmarket-")' in inspect.getsource(fact_pack.draft)
+
+
+def test_facts_without_ids_are_numbered():
+    """test 47 (E-266): DeepSeek left "id" out of all eight facts and the stage crashed on KeyError"""
+    import fact_pack
+    ids = lambda *rows: [r["id"] for r in fact_pack.numbered(list(rows))]  # noqa: E731
+    assert ids({"text": "a"}, {"text": "b"}) == ["F01", "F02"]
+    assert ids({"id": "F01", "text": "a"}, {"text": "b"}, {"id": "F01", "text": "c"}, {"id": "F02", "text": "d"}) == ["F01", "F03", "F04", "F02"]
+    assert ids({"id": "F01", "text": ""}, "junk", {"id": 3, "text": "b"}) == ["F01"]
+    assert fact_pack.numbered(None) == []
