@@ -494,12 +494,13 @@ def test_a_refused_loop_gets_one_new_take_told_why(cover):
     got = rr.after_failure(SLUG, "review")
     assert got["retry"] and not cover.asked and cover.ran == [("poster.py", "loop")]
     assert json.loads((cover.p / "poster.json").read_text())["motion"] == \
-        {"action": "pages turn", "still": "the desk", "avoid": "a torn strip at the left"}
+        {"action": "pages turn", "still": "the desk", "avoid": "a torn strip at the left", "refusals": ["a torn strip at the left"]}
     state = json.loads((cover.d / ".repair-round.json").read_text())
     (cover.d / ".repair-round.json").write_text(json.dumps({**state, "stages": {}}))
     read(cover, motion={"review": "fail: still torn"})
     got = rr.after_failure(SLUG, "review")
-    assert not got["retry"] and len(cover.ran) == 1 and "one was made for this build" in got["left"][0]["what"]
+    assert got["retry"] and len(cover.ran) == 1                      # the second refusal: a still cover, no third clip (E-202)
+    assert "clip" not in json.loads((cover.d / "carousel.json").read_text())["slides"][0]
 
 
 def test_a_take_that_fails_its_checks_puts_the_old_clip_back(cover, monkeypatch):
@@ -1167,7 +1168,7 @@ def test_with_the_switch_off_nothing_of_the_review_changes(post, monkeypatch):
         new = reviewer_words.desk(text, SLUG)
         assert '"set"' in new and '"clearer"' in new and "edition day" in new
         monkeypatch.undo()
-    assert not reviewer_words.on("premarket-2026-12-24") and reviewer_words.on("midday-2026-12-21-v2")
+    assert not reviewer_words.on("premarket-2026-12-23") and reviewer_words.on("midday-2026-12-21-v2")
     assert reviewer_words.pack_head(SLUG) == [] == reviewer_words.pack_words(slide(), SLUG)
 
 
@@ -1203,3 +1204,70 @@ def test_a_kept_cover_call_counts_as_the_poster_artists_stage(tmp_path, monkeypa
     assert studio_models.kept_creative("p")
     (d / ".produce-creative.json").write_text('{"status": "failed"}')
     assert not studio_models.kept_creative("p")
+
+
+# ---- E-201 (premarket-2026-12-24, 7:00 post): one desk fix with two orders in it, and a request that goes on from what is left
+
+def bought(post, *nums):
+    spec = json.loads((post.d / "carousel.json").read_text())
+    for n in nums:
+        spec["slides"][n - 1]["seedreamAssets"] = [f"studio/carousels/{post.d.name}/assets/seedream/s{n}.png"]
+    (post.d / "carousel.json").write_text(json.dumps(spec))
+    return spec
+
+
+def test_a_picture_order_and_a_words_order_in_one_fix_are_two(post):
+    spec = bought(post, 2, 3)
+    assert rr.desk_orders(post.d, spec, 2, "Regenerate the picture with no lettering on the building, removing 'FEDERAL BANAL BANK'. "
+                          "Replace the body with: 'Markets put 85% odds on a hike.'") == [
+        ("picture", "Regenerate the picture with no lettering on the building, removing 'FEDERAL BANAL BANK'."),
+        ("copy", "Replace the body with: 'Markets put 85% odds on a hike.'")]
+    assert rr.desk_orders(post.d, spec, 3, "Recompose the picture so the whole mitt shows, inside the picture band. Keep the follow footer.") == [
+        ("picture", "Recompose the picture so the whole mitt shows, inside the picture band. Keep the follow footer.")]
+    assert rr.desk_orders(post.d, spec, 2, "Change the dek to match the picture.") == [("copy", "Change the dek to match the picture.")]
+
+
+def stopped(post, monkeypatch, **row):
+    """a post whose last request repaired slide 2 and left slide 3's picture, its review bound to the exports from before"""
+    import cold_read
+    import recheck
+    (post.d / "out/02.png").write_bytes(b"old two")
+    bought(post, 3)
+    monkeypatch.setattr(cold_read, "exports", lambda d: sorted((d / "out").glob("*.png")))
+    seen = rr.exported(post.d)
+    order = "Regenerate the picture with no lettering on the building."
+    (post.d / "cold-read.json").write_text(json.dumps({"export": recheck.combined_hash(seen), "confusions": [], "repeats": [], "desk": {
+        "verdict": "FIX", "voice": "PASS", "fixes": [{"slide": 2, "change": "Replace the dek with 'A'."}, {"slide": 3, "change": order}]}}))
+    (post.d / "out/02.png").write_bytes(b"new two")
+    (post.d / "audit.txt").write_text(CLEAN)
+    rr.paid_calls.write_json(rr.state_file(post.d), {"req": "build-0", "asked": True, "bought": [], "stages": {"review": {
+        "status": "done", "retry": False, "fixed": ["slide 2: dek rewritten"], "seen": seen, "pictures": [],
+        "left": [{"owner": "art or engine", "slide": 3, "what": f"desk: {order}", "drop": []}], **row}}})
+    return seen
+
+
+def test_a_new_request_repairs_what_the_last_round_left(post, monkeypatch):
+    seen = stopped(post, monkeypatch)
+    drawn = []
+    monkeypatch.setattr(rr, "new_picture", lambda slug, n, why: (drawn.append(n), "")[1])
+    monkeypatch.setattr(rr, "retire_review", lambda d: False)
+    assert rr.carry_on(SLUG, post.d) == ["picture: slide 3: desk: Regenerate the picture with no lettering on the building."]
+    got = rr.after_failure(SLUG, "review", post.d)
+    assert drawn == [3] and not post.asked and got["retry"] and got["fixed"] == ["slide 3: a new picture"]
+    row = rr.current(post.d)["stages"]["review"]
+    assert row["seen"] == seen and row["carried"]                   # the second look compares with what the first review saw
+
+
+@pytest.mark.parametrize("row", [{"carried": True}, {"retry": True}, {"fixed": []},
+                                 {"left": [{"owner": "plan", "slide": 2, "what": "desk: another story here", "drop": []}]}])
+def test_leftovers_nobody_can_repair_get_the_whole_review(post, monkeypatch, row):
+    stopped(post, monkeypatch, **row)
+    assert rr.carry_on(SLUG, post.d) == []
+
+
+def test_slide_3s_brief_leads_with_the_covers_object():
+    import slide_fields
+    echo = {"element": "the mitt", "s3": "closed on a table"}
+    once = slide_fields.echo_art("Tall view of a bank. The picture's main subject is the old thing. No text, no letters, no logos.", echo)
+    assert once.startswith("Close view of the mitt: closed on a table.") and "Tall view of a bank." in once and "old thing" not in once
+    assert slide_fields.echo_art(once, echo) == once

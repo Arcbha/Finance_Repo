@@ -1990,3 +1990,36 @@ exports, made after a repair round, with only reader confusions left, finishes t
   a front page, and slides 4 and 7 were refused for a ground code itself had swapped, because the planned one breaks the no-earth rule. A calendar
   period is now one word to the copy check, the words stage reads its own body lines with it, and the colour gate expects the swapped ground.
 - **Check:** `engine/test_plain_terms.py`.
+
+## E-201 · 2026-12-24 · "Regenerate the picture … Replace the body with …" belonged to nobody, so a post one repair away from done stopped
+
+- **Symptom:** the 7:00 post's review named three pictures or clips to renew (slide 3, slide 7, the cover clip) and the round bought none of them:
+  "art or engine", "other findings are open". The next request would have bought a clip and a whole new review first.
+- **Cause:** one desk fix held two orders, and the words "body" and "footer" in it read as a layout fault. Slide 3's brief led with a bank building
+  and named the cover's mitt last, so the picture showed the building. "Replace the body with '…'" was not taken as finished words, and the writer
+  went over the slide's words three times with the desk's own shorter line in front of it.
+- **Rule:** a desk fix is read order by order: a redraw is a picture, the rest is words. Lettering inside a picture is the picture's. Slide 3's brief
+  leads with the cover's object. A new request repairs what the last round left, once, and then has only the changed slides looked at again.
+- **Check:** `engine/test_repair_round.py`, last five.
+
+## E-202 · 2026-12-24 · The layout cut the mitt out of its own picture, twice, and a third clip of a twice-refused cover would have been bought
+
+- **Symptom:** the 7:00 post's second look: slide 3 "cut-off orange sliver" (as in the first look, after a new picture), slide 7 half a banner at
+  the top edge, the cover clip refused again. Slide 4 was about to print "US pce prices".
+- **Cause:** `compose.py` cut every picture at its middle. Slide 3's bought picture held the mitt and ball whole, below the middle, so any new
+  picture would have been refused too. Refused clips were counted per build request only, so the next request started at none.
+- **Rule:** the cut follows the cover's coloured object on slide 3 and quiet rows elsewhere, near the middle (`crop_at`); `cutAt` on a slide sets
+  it by hand. Refusals of a cover's clips are kept on its `motion.refusals`: after two, whoever refused them, the still cover (needs-repair)
+  and no purchase, until another cover is picked or `controller_redo` names `loop`. A desk order about slide 1's clip is the clip's. A word in
+  capitals inside a fact's own sentence (PCE) keeps its capitals.
+- **Check:** `engine/test_picture_crop.py`, `engine/test_still_cover.py` (last four).
+
+## E-203 · 2026-12-24 · The freshness review had named what two posts share, and the engine did not hear it
+
+- **Symptom:** the 7:00 post passed its review (desk PASS, freshness PASS) and stopped at the sign-off: "measured close to midday-2026-12-11 but the
+  review names nothing they share".
+- **Cause:** both reviews had said it ("picture strip at the foot" and "photo strip fading into the foot"; "top picture band" and "illustration card
+  at the top"), but names are matched by concepts, and the place words are left out of those.
+- **Rule:** the same picture place named in both reviews is a shared name. A review that names neither still fails, and so does anything resting. The
+  taste signal "Composition echo" stays as it was. Note for later: with a still cover, slide 2 is measured too; with a clip it is not (`echo`).
+- **Check:** `engine/test_sameness_names.py`.

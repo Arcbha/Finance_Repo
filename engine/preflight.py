@@ -104,7 +104,9 @@ def notes_acronyms(notes):
     """the acronyms this post's own facts spell out ("Advanced Micro Devices (AMD)"), beside the house list — in brackets, so a
     shouted headline word never becomes one (rehearsal 2026-12-23: slide 2 printed "Amd shares sink 8%")"""
     rows = [ln for ln in notes.splitlines() if re.match(r"\s*\|?\s*[FS]\d+\b", ln)]
-    return sorted({w for ln in rows for w in re.findall(r"\(([A-Z]{3,6})\)", ln)})
+    said = [(ln.strip().strip("|").split("|") + [""])[1] for ln in rows]        # the fact itself, in its own sentence: "US PCE inflation"
+    return sorted({w for ln in rows for w in re.findall(r"\(([A-Z]{3,6})\)", ln)}            # was printed "US pce prices" (E-202)
+                  | {w for t in said if re.search(r"[a-z]{3}", t) and len(re.findall(r"\b[A-Z]{3,}\b", t)) <= 3 for w in re.findall(r"\b[A-Z]{3,5}\b", t)})
 
 
 def notes_names(notes):

@@ -88,3 +88,59 @@ def test_a_cover_that_plays_has_no_line(cover, monkeypatch):
     spec["slides"][0]["clip"] = {"src": "studio/posters/x/loop.mp4"}
     (cover.d / "carousel.json").write_text(json.dumps(spec))
     assert still_cover.issue(cover.d) == ""               # a clip that plays needs no line
+
+
+# ---- the review refuses the clips (premarket-2026-12-24, E-202): two are bought, never a third
+
+def motion_of(cover):
+    return json.loads((cover.p / "poster.json").read_text())["motion"]
+
+
+def set_motion(cover, **m):
+    (cover.p / "poster.json").write_text(json.dumps({"motion": {"action": "pages turn", **m}}))
+
+
+def review_round(cover, monkeypatch, why):
+    found = [rr.finding("animation", f"cover loop: fail: {why}", 1)]
+    monkeypatch.setattr(rr, "review_findings", lambda *a, **k: found)
+    (cover.d / ".repair-round.json").unlink(missing_ok=True)
+    set_motion(cover, **{**{k: v for k, v in motion_of(cover).items() if k == "refusals"}, "review": f"fail: {why}"})
+    return rr.after_failure(SLUG, "review", cover.d)
+
+
+def test_the_reviews_second_refusal_takes_the_still_and_buys_nothing(cover, monkeypatch):
+    got = review_round(cover, monkeypatch, "see-through fingers")
+    assert cover.ran == [("poster.py", "loop")] and got["retry"] and motion_of(cover)["refusals"] == ["see-through fingers"]
+    got = review_round(cover, monkeypatch, "the mitt turns round")
+    assert len(cover.ran) == 1 and got["retry"] and not got["left"]
+    assert "clip" not in spec_of(cover)["slides"][0] and "the mitt turns round" in still_cover.issue(cover.d)
+    assert still_cover.spent(cover.p)
+
+
+def test_a_later_run_does_not_buy_a_third_clip_for_the_loop_stage(cover, monkeypatch):
+    import produce_end
+    set_motion(cover, refusals=["see-through fingers"], review="fail: the mitt turns round")
+    monkeypatch.setattr(produce_end, "ROOT", cover.d.parents[2])
+    monkeypatch.setattr(produce_end, "cover_slug", lambda slug: cover.p.name)
+    monkeypatch.setattr(produce_end.subprocess, "run", lambda *a, **k: pytest.fail("a third clip"))
+    render = lambda slug: (0, [])  # noqa: E731
+    render.started = 0
+    monkeypatch.setattr(produce_end, "render", render)
+    monkeypatch.setattr(produce_end, "failing", lambda *a, **k: [])
+    monkeypatch.setattr(produce_end, "crashed", lambda *a: [])
+    assert produce_end.loop(SLUG) == 0 and "the mitt turns round" in still_cover.issue(cover.d)
+    assert produce_end.loop(SLUG) == 0                                     # run again: still the still
+    still_cover.forget(cover.p)
+    assert not still_cover.spent(cover.p)                                  # asked for by name: a clip may be bought again
+
+
+def test_the_same_refusal_after_a_crash_is_still_the_first(cover):
+    set_motion(cover, refusals=["see-through fingers"])
+    assert not still_cover.refusals(cover.p, "see-through  fingers") and not still_cover.spent(cover.p)
+    assert rr.new_take(cover.p, "see-through fingers") == ""
+    assert "two clips" in rr.new_take(cover.p, "something else")
+
+
+def test_a_desk_order_about_the_covers_clip_is_the_clips(cover):
+    say = "Make a new take of the loop: the mitt stays facing front. It must not turn to show its back."
+    assert rr.desk_orders(cover.d, spec_of(cover), 1, say) == [("animation", say)]

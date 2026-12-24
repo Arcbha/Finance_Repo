@@ -44,6 +44,7 @@ import gift_nifty  # noqa: E402
 import paid_calls  # noqa: E402
 import repair  # noqa: E402
 import reviewer_words  # noqa: E402
+import still_cover  # noqa: E402
 
 STAGES = ("render", "loop", "review")
 BODY = {"rows": "rows", "numbered": "items", "bullets": "bullets", "para": "copy"}
@@ -107,7 +108,7 @@ def save(d, stage, row, asked=None, bought=()):
 # ---- findings: {slide, owner, what, drop}
 
 def finding(owner, what, slide=None, drop=()):
-    return {"owner": owner, "slide": slide, "what": " ".join(str(what).split())[:300], "drop": sorted(drop)}
+    return {"owner": owner, "slide": slide, "what": " ".join(str(what).split())[:500], "drop": sorted(drop)}
 
 
 def words_owner(d, spec, n):
@@ -134,6 +135,29 @@ def own_picture(d, spec, n):
 
 def art_owner(d, spec, n, said):
     return "picture" if own_picture(d, spec, n) and not LAYOUT.search(str(said)) else "art or engine"
+
+
+# "Regenerate the picture with no lettering …": an order for the picture itself, whatever else its sentence names ("the picture band")
+REDRAW = re.compile(r"(?i)^(?:please )?(?:regenerate|recompose|redraw|repaint|remake|redo|replace|swap|change|make)\b(?:(?!\b(?:dek|body|head\w+|words?|lines?|text|type|caption|footer)\b)[^.]){0,25}?\b(?:picture|image|photo|art|artwork|illustration)\b")
+CLIP = re.compile(r"\b(loop|clip|animation|take|motion)\b", re.I)       # on slide 1: the cover's clip, not a layout fault (E-202)
+ORDER = re.compile(r"(?<=[.!?;])\s+(?=[A-Z])|(?<=[.!?]['\"’”])\s+(?=[A-Z])")
+
+
+def desk_orders(d, spec, n, change):
+    """one desk fix → [(owner, order)]. "Regenerate the picture … Replace the body with: '…'" is a picture and a rewrite; read as one, the
+    word "body" made it nobody's, and the 7:00 post of 24 December stopped with garbled lettering code could have replaced (E-201)"""
+    if n == 1 and CLIP.search(change) and spec["slides"][0].get("clip"):
+        return [("animation", change)]
+    owner = words_owner(d, spec, n)
+    parts = [x for x in ORDER.split(change) if x.strip()]
+    draw = [x for x in parts if REDRAW.search(x)]
+    if owner == "copy" and not draw and REPLACE.match(change):        # "Change the dek to match the picture": words, whatever they must match
+        return [("copy", change)]
+    if owner != "copy" or not draw or not own_picture(d, spec, n):
+        return [(art_owner(d, spec, n, change) if owner == "copy" and PICTURE.search(change) else owner, change)]
+    keep = [x for x in parts if x not in draw and re.match(r"(?i)keep\b|leave\b", x)]
+    rest = [x for x in parts if x not in draw and x not in keep]
+    return [("picture", " ".join(draw + keep))] + ([("copy", " ".join(rest))] if rest else [])
 
 
 # ---- the cover's words (cover-spec.json's chosen option; its picture and clip are never touched)
@@ -253,7 +277,9 @@ def new_take(pdir, refused):
     m = {k: v for k, v in (p.get("motion") or {}).items() if k not in ("review", "model_used")}
     if not m.get("action") or m.get("engine", "seedance") != "seedance":
         return "this loop is not a Seedance take"
-    p["motion"] = {**m, "avoid": " ".join(refused.split())[:300]}
+    if still_cover.refusals(pdir, refused):
+        return "two clips of this cover were bought and refused"
+    p["motion"] = {**still_cover.note(m, refused), "avoid": " ".join(refused.split())[:300]}
     if "too small" in refused and WIDER not in m["action"]:
         p["motion"]["action"] = f"{m['action'].strip().rstrip('.')}. {WIDER}"[:1500]
     if "dies out" in refused and STEADY not in p["motion"]["action"]:
@@ -282,6 +308,9 @@ def new_picture(slug, n, refused):
     spec = slide_build.load(slug)
     s = spec["slides"][n - 1]
     old = json.loads(json.dumps(s))
+    if n == 3 and isinstance(s.get("coverEcho"), dict) and s["coverEcho"].get("element") and s["coverEcho"].get("s3"):
+        import slide_fields
+        s["art"] = slide_fields.echo_art(s["art"], s["coverEcho"])
     s["art"] = f"{s['art'].strip()[:5000]} This replaces a picture that was refused: {' '.join(refused.split())[:600]}"
     s.pop("seedreamAssets", None)
     slide_build.save(slug, spec)
@@ -454,12 +483,13 @@ def editable(s, figure):
     return bool(figure) and figure <= repair.numbers(text)
 
 
-def review_findings(d, spec):
-    """the Sonnet review's findings on the slides as they are now; None when there is no verdict on them (the call failed)"""
+def review_findings(d, spec, export=""):
+    """the Sonnet review's findings on the slides as they are now; None when there is no verdict on them (the call failed).
+    export: the exports the review saw, when a round has changed some of them since (carry_on)"""
     import cold_read
     rec = read(Path(d) / "cold-read.json")
     try:
-        if not rec or rec.get("export") != cold_read.export_hash(Path(d)):
+        if not rec or rec.get("export") != (export or cold_read.export_hash(Path(d))):
             return None
     except (OSError, ValueError):
         return None
@@ -474,6 +504,9 @@ def review_findings(d, spec):
         if n == 1 and owner == "copy":            # the cover is mostly picture: only a complaint about its printed words is a rewrite
             text = repair.flat(" ".join(said(v) for v in cover_lines(cover_of(d, spec)["option"]).values()))
             seen = seen or not any(p in text for p in repair.pieces(line) or [repair.flat(line)] if p)
+        elif owner == "copy" and own_picture(d, spec, n) and PICTURE.search(why) and repair.flat(line) not in repair.flat(json.dumps(printed(slide(n)), ensure_ascii=False)):
+            out.append(finding("picture", f"reader: “{line}” — {why}", n))      # lettering inside the picture: no words of ours to rewrite
+            continue
         out.append(finding(art_owner(d, spec, n, f"{line} {why}") if owner == "copy" and seen else owner, f"reader: “{line}” — {why}", n))
     for r in cold_read.told_twice(rec):
         told = str(r.get("figure", ""))
@@ -485,13 +518,12 @@ def review_findings(d, spec):
     desk = rec.get("desk") if isinstance(rec.get("desk"), dict) else {}
     for f in desk.get("fixes") or []:
         n, change = f.get("slide"), str(f.get("change", ""))
-        owner = words_owner(d, spec, n)
         # the desk's wording may print the very figure the reader wants told once: run 7 of premarket-2026-12-23 asked for "Brent
         # above $91 puts …" and for $91 to go, in one answer (E-162)
         twice = {x for g in out if g["slide"] == n and "is told twice" in g["what"] for x in g["drop"]} & repair.numbers(change)
         change = own_words(change, twice) if twice else change
         note = f" [say it without {', '.join(sorted(twice))}: another slide already prints it]" if twice else ""
-        out.append(finding(art_owner(d, spec, n, change) if owner == "copy" and PICTURE.search(change) else owner, f"desk: {change}{note}", n))
+        out += [finding(who, f"desk: {order}{note if who != 'picture' else ''}", n) for who, order in desk_orders(d, spec, n, change)]
     for f in desk.get("figures") or []:
         if isinstance(f, dict) and (not f.get("ok") or str(f.get("fact", "none")).strip().lower() in ("", "none")):
             fig, n = repair.numbers(str(f.get("figure", ""))), f.get("slide")
@@ -992,6 +1024,9 @@ def finished_words(d, spec):
         if not given:                           # a review from before "set": one quoted headline or dek is as clear
             given = {("headline" if named[-1][0] else "dek"): m["line"] for m in NEW_LINE.finditer(change)
                      for named in [FIELD.findall(change[:m.start()])] if named and not named[-1][2]}
+            whole = re.search(r"(?i)\breplace the body with:? (['\"“‘])(?P<line>.+)['\"’”]\.?\s*$", change)
+            if whole and s.get("block") in (None, "", "para"):
+                given["body"] = [whole["line"]]
         body = BODY.get(s.get("block"), "copy")
         patch = {{"headline": "heading", "body": body}.get(k, k): v for k, v in given.items() if k in ("headline", "heading", "dek", "body") and v}
         if body in patch and isinstance(patch[body], str):
@@ -1178,6 +1213,13 @@ def loop_again(slug, d):
         return ""
     pdir = poster_dir(d, read(d / "carousel.json"))
     said = str((read(pdir / "poster.json").get("motion") or {}).get("review") or "")
+    if still_cover.spent(pdir):
+        spec = read(d / "carousel.json")
+        if still_cover.settle(spec, pdir):
+            still_cover.save(d, spec)
+            render(slug)
+            return "a still cover: both clips were refused"
+        return ""
     if said.lower().startswith("fail"):
         if "clip" in current(d).get("bought", []):
             return ""
@@ -1191,6 +1233,34 @@ def loop_again(slug, d):
         return f"no new take of the refused loop: {why}"
     render(slug)
     return "a new take of the refused loop"
+
+
+NOTED = re.compile(r"^(?:desk|reader|cover loop): (?:fail: )?")
+
+
+def carry_on(slug, d):
+    """a new build request on a post whose last round fixed some slides and left others: what is left is repaired first, then only the
+    changed slides are looked at again. It started over instead: a clip, a whole new review and new findings on slides already settled.
+    Only when every open finding has someone to repair it now (a fix to this file since, or what one build may buy), and once: the same
+    leftovers are never tried a third time → what is taken up, or []"""
+    import produce_end
+    import recheck
+    d = Path(d)
+    row = (read(state_file(d)).get("stages") or {}).get("review") or {}
+    if current(d).get("stages") or not (d / "carousel.json").is_file() or row.get("status") != "done" or row.get("retry") \
+            or row.get("carried") or row.get("second") or not row.get("seen") or not row.get("fixed"):
+        return []
+    spec = read(d / "carousel.json")
+    left = [f for f in row.get("left") or [] if f["slide"] is not None]
+    found = [f for f in review_findings(d, spec, recheck.combined_hash(row["seen"])) or []
+             if any(x["slide"] == f["slide"] and NOTED.sub("", f["what"])[:40] in x["what"] for x in left)]
+    lost = [x for x in blocking(left) if not any(f["slide"] == x["slide"] for f in found)]
+    if not blocking(found) or lost or any(f["owner"] not in ("copy", "picture", "animation") for f in blocking(found)):
+        return []
+    note_start(d, poster_dir(d, spec), cover_of(d, spec), "review", found=found, open_rows=produce_end.failing(slug), seen=row["seen"],
+               asked=False, bought=[], carried=True)
+    paid_calls.write_json(state_file(d), {**paid_calls.stamp(), "asked": False, "bought": [], "stages": {"review": {"status": "again"}}})
+    return lines({"left": found})
 
 
 def after_failure(slug, stage, d=None):
@@ -1232,7 +1302,7 @@ def after_failure(slug, stage, d=None):
                    **({"second": True} if second else {}))
     else:
         paid_calls.write_json(start_dir(d) / "start.json", {**note, **paid_calls.stamp()})      # this run's round now
-    mark = {"second": True, "open": len(found)} if second else {}
+    mark = {"second": True, "open": len(found)} if second else {"carried": True} if note.get("carried") else {}
     save(d, stage, {"status": "running", **mark, **paid_calls.stamp()})
     if any(f["owner"] == "layout" for f in found):
         fixed += mechanical(slug)
@@ -1254,6 +1324,11 @@ def after_failure(slug, stage, d=None):
         changed |= set(notes)
         fixed += [f"slide {n}: {w}" for n, w in notes.items()]
         per_slide = {n: f for n, f in per_slide.items() if n not in whole}
+    refused_clip = "; ".join(re.sub(r"^(cover loop|desk): (fail: ?)?", "", f["what"], flags=re.I) for f in clip[-1:])
+    if clip and still_cover.refusals(pdir, refused_clip) and still_cover.settle(spec, pdir, refused_clip):
+        cj.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")          # this was the second clip: the still, no third
+        fixed.append("slide 1: a still cover, both clips were refused")
+        clip = []
     if second:
         left += [f for fs in (*per_slide.values(), *pictures.values(), clip) for f in fs]
         per_slide, pictures, clip = {}, {}, []
@@ -1276,7 +1351,6 @@ def after_failure(slug, stage, d=None):
     left, renewed = pictures_again(d, slug, stage, pictures, bool(clip) and "clip" in current(d).get("bought", []), left)
     changed |= set(renewed)
     fixed += [f"slide {n}: a new picture" for n in renewed]
-    refused_clip = "; ".join(re.sub(r"^cover loop: (fail: ?)?", "", f["what"], flags=re.I) for f in clip)
     if clip and (blocking(left) or "clip" in current(d).get("bought", [])):
         left, clip = left + [{**f, "what": f["what"] + " [no new clip: " + ("one was made for this build" if not blocking(left) else
                                                                               "other findings are open") + "]"} for f in clip], []

@@ -526,118 +526,26 @@
  "review-c8f9b48d73b397174ffc": {
   "step": "review",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-24T02:34:27+00:00",
   "req": "build-20261224-075112-premarket-2026-12-24",
-  "attempt": "51490722590.1",
-  "reply": {
-   "model": "sonnet",
-   "results": [
-    "{\"what\": \"The US economy grew 4.3% in July to September, as expected, alongside other updates: the RBI took only part of the 91-day bill amount on offer, US inflation eased slightly, India's bank cash shortfall narrowed, the corporate bond market has grown, and markets expect a US rate hike.\",\n\"why\": \"The slides link the RBI's decision to a shortage of bank funds (caused by tax payments and more cash in circulation) and the expected Fed hike to hotter-than-expected inflation, but give no reason for the US growth.\",\n\"soWhat\": \"As an Indian investor, I should watch US demand and interest rates along with tight bank funds at home, since these can affect borrowing costs and markets.\",\n\"confusions\": [\n{\"slide\": 2, \"line\": \"GIFT Nifty (overnight Nifty futures) was at 25,472.50, -0.06% vs previous close of 25,488.00 in futures.\", \"why\": \"It jumps from US growth to Nifty futures without saying whether the two are connected, and the trailing 'in futures' is hard to parse.\"},\n{\"slide\": 3, \"line\": \"RBI rejects bids for government bills\", \"why\": \"The slide never explains what bills or bids are, or why bids were turned down. It only gives the amount accepted against the amount on offer, so I had to guess that the rest was rejected.\"},\n{\"slide\": 3, \"line\": \"Indian bond market investors buy bonds, which are loans to governments or companies. Wednesday's decision came amid a shortage of bank funds.\", \"why\": \"It explains bonds when the story is about bills, then jumps to 'Wednesday's decision' and a funds shortage without saying how the shortage led to it.\"},\n{\"slide\": 4, \"line\": \"US inflation rose 3.8% in the 12 months through November, after rising 3.9% in October.\", \"why\": \"'Inflation rose' under a headline saying inflation slows reads as a contradiction. I had to work out that prices rose 3.8%, a slower pace than before.\"},\n{\"slide\": 7, \"line\": \"Hotter-than-expected inflation left 85% odds of a January hike of at least 0.25 percentage points.\", \"why\": \"It does not say which inflation or which month was hotter than expected, and it seems to clash with slide 4, where US inflation slows.\"},\n{\"slide\": 7, \"line\": \"FEDERAL BANAL BANK\", \"why\": \"The banner in the picture is garbled, and 'United States Federal Bank' on the building does not match the Fed described as the US central bank.\"}\n],\n\"repeats\": [],\n\"score\": 3}",
-    "{\"freshness\": {\"elements\": [\"hand-held baseball mitt cradling a ball, rising from the bottom edge of the cover\", \"looping video cover over a photograph\", \"plain seamless studio backdrop behind a single prop on the cover\", \"kicker line above a three-line headline in the upper left\", \"factory floor with robot arms in a wide picture band at the foot\", \"colonnaded central bank facade in a wide picture band\", \"cropped sliver of the mitt poking up at the foot of the picture band (slide 3)\", \"supermarket aisle in one-point perspective filling the lower half\", \"bank teller counter scene in a top picture band above headline and body\", \"traders at a wall of screens in a top picture band\", \"two-row data list with labels, large rupee values and thin rules\", \"pediment-and-columns building front with a hanging banner (slide 7)\", \"soft radial gradient ground on the closing follow slide\"], \"resting_hits\": [], \"verdict\": \"PASS\", \"why\": \"No element is on the resting list, and the mitt cover with editorial picture bands does not read as a repeat of any recent post.\"},\n\"desk\": {\"figures\": [], \"fixes\": [\n{\"slide\": 3, \"change\": \"Recompose the picture so the whole mitt and ball show clearly in a new pose, fully inside the picture band, in place of the cut-off orange sliver. Keep the follow footer.\"},\n{\"slide\": 3, \"change\": \"Replace the dek with: 'For Indian bond market investors, Treasury bills are short-term government loans. The RBI rejected 182-day and 364-day bids.'\"},\n{\"slide\": 7, \"change\": \"Regenerate the picture with no lettering on the building or banner, removing 'FEDERAL BANAL BANK' and 'UNITED STATES FEDERAL BANK'. Replace the body with: 'Markets put 85% odds on a January hike of at least 0.25 percentage points.'\"}\n],\n\"slide3\": \"Slide 3 shows a colonnaded building with only a sliver of the orange mitt cut off at the foot of the picture, the words sit clear above and below it, and every line reads in full.\",\n\"rule\": \"I checked hardest the rule that slide 3 shows the cover's object again in a new pose with the follow footer, and slide 3 has the footer but fails to show the mitt recognisably.\",\n\"voice\": \"PASS\", \"verdict\": \"FIX\", \"why\": \"Slide 3 loses the mitt and omits which bills had bids rejected, and slide 7 has garbled lettering and an inflation claim the cited fact does not support.\"},\n\"motion\": {\"review\": \"fail: the mitt's fingers fold over the ball and reopen as planned against a still backdrop, but the cover shows faint see-through copies of the fingers and glove edge beside the mitt, which read as half-objects left behind.\"}}"
-   ],
-   "usage": [
-    {
-     "attempts": [
-      {
-       "tokens": {
-        "input": 6,
-        "output": 4974,
-        "cache_read": 16827,
-        "cache_write": 26908,
-        "total": 48715
-       },
-       "turns": 2,
-       "requests": 2,
-       "session_pct": 2.0,
-       "minutes": 0.6,
-       "account": "main",
-       "outcome": "ok"
-      }
-     ],
-     "num_turns": 2
-    }
-   ]
-  }
+  "attempt": "51490722590.1"
  },
  "repair-round-370b59774cf92dd21c44": {
   "step": "repair-round",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-24T02:35:15+00:00",
   "req": "build-20261224-075112-premarket-2026-12-24",
-  "attempt": "51490722590.1",
-  "reply": [
-   {
-    "3": {
-     "set": {
-      "dek": "For Indian bond market investors, Treasury bills are short-term government loans. The RBI rejected 182-day and 364-day bids.",
-      "copy": [
-       "The RBI accepted ₹3,625 crore for 91-day bills, against ₹8,000 crore on offer."
-      ]
-     },
-     "why": "Dek now explains bills and spells out the rejected 182-day and 364-day bids; heading and copy stay."
-    },
-    "4": {
-     "set": {
-      "copy": [
-       "US PCE prices rose 3.8% in the 12 months through November, after rising 3.9% in October."
-      ]
-     },
-     "why": "Prices rose, not inflation, removing the clash with the slowing headline."
-    },
-    "7": {
-     "set": {
-      "copy": [
-       "Hotter-than-expected US inflation left 85% odds of a January Fed hike of at least 0.25 percentage points."
-      ]
-     },
-     "why": "Names US inflation and ties the hike to the Fed, without touching the picture."
-    }
-   },
-   {
-    "input_tokens": 1317,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 384,
-    "output_tokens": 202,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51490722590.1"
  },
  "repair-round-again-7c7cefe9ad63d8f5afe2": {
   "step": "repair-round-again",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-24T02:35:20+00:00",
   "req": "build-20261224-075112-premarket-2026-12-24",
-  "attempt": "51490722590.1",
-  "reply": [
-   {
-    "7": {
-     "set": {
-      "copy": [
-       "US inflation running hotter than expected has left 85% odds of a January Fed hike of at least 0.25 percentage points."
-      ]
-     },
-     "why": "Names US inflation and the Fed, and fits the word limit."
-    }
-   },
-   {
-    "input_tokens": 574,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 512,
-    "output_tokens": 55,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51490722590.1"
  },
  "repair-round-short-74e1ea7aa4b7a05fddd0": {
   "step": "repair-round-short",
@@ -669,5 +577,151 @@
     }
    }
   ]
+ },
+ "recheck-c4f6b55c9495057365b9": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-24T02:54:18+00:00",
+  "req": "build-20261224-081622-premarket-2026-12-24",
+  "attempt": "51494530559.1"
+ },
+ "review-b79286ae3c4f3ba6aa74": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-24T03:30:49+00:00",
+  "req": "build-20261224-085351-premarket-2026-12-24",
+  "attempt": "51500084696.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"On one morning, US growth for July to September came in at an expected 4.3%, alongside updates on the RBI's Treasury bill auction, US inflation, bank liquidity, India's corporate bond market and expected Fed rate moves.\",\n\"why\": \"The slides give few causes: tax payments and more cash in circulation drained bank funds, but they do not say why US growth was 4.3%, why the RBI rejected bids, or why the Fed is expected to raise rates.\",\n\"soWhat\": \"As an Indian investor I should watch US demand and rates, which influence borrowing costs, along with tight bank funds at home and a growing corporate bond market still concentrated in highly rated companies.\",\n\"confusions\": [\n{\"slide\": 1, \"line\": \"India opens today with the news in hand.\", \"why\": \"I had to decode 'opens ... with the news in hand' as Indian markets starting trade already knowing the US figure.\"},\n{\"slide\": 2, \"line\": \"GIFT Nifty (overnight Nifty futures) was at 25,472.50, -0.06% vs previous close of 25,488.00 in futures.\", \"why\": \"It jumps from US growth to an Indian futures level without saying whether the two are connected, and the trailing 'in futures' is hard to parse.\"},\n{\"slide\": 3, \"line\": \"RBI rejects bids for government bills\", \"why\": \"It does not say who was bidding, what rejecting them means or why the RBI did it.\"},\n{\"slide\": 3, \"line\": \"the RBI accepted ₹3,625 crore.\", \"why\": \"The government sought ₹8,000 crore, but nothing explains why less than half was accepted.\"},\n{\"slide\": 5, \"line\": \"tax payments and more cash in circulation drained bank funds.\", \"why\": \"The headline says the shortfall eases, but this explains why there is a shortfall, not why it eased.\"},\n{\"slide\": 6, \"line\": \"Corporate bond market, FY15\", \"why\": \"'FY15' is not spelled out, and a newcomer has to guess which period it covers.\"}\n],\n\"repeats\": [],\n\"score\": 3}",
+    "{\"freshness\": {\"elements\": [\"orange baseball glove with ball, held up by a hand, centred in the lower half of the cover\", \"cover headline and dek stacked above a single large object on a plain ground\", \"soft cast shadow in the lower left corner of the cover\", \"factory floor with robot arms in a shallow picture strip at the foot (slide 2)\", \"baseball glove lying beside a large ball before a building, in a middle picture band (slide 3)\", \"supermarket aisle in one-point perspective filling the lower half (slide 4)\", \"bank counter with glass partition, clerk and customer in a top picture band (slide 5)\", \"two traders leaning into a wall of screens in a top picture band (slide 6)\", \"two-row data list with thin rules below the headline (slide 6)\", \"columned central bank facade with a wide stair in a top picture band (slide 7)\", \"soft radial wash behind the closing follow slide\"], \"resting_hits\": [], \"verdict\": \"PASS\", \"why\": \"Nothing is resting, and the glove-and-ball cover with editorial picture bands does not read as any of the recent posts.\"}, \"desk\": {\"figures\": [], \"fixes\": [{\"slide\": 5, \"change\": \"Remove the tax payments and cash in circulation cause, which no confirmed fact supports, and replace the dek.\", \"set\": {\"dek\": \"For Indian money market participants, banks remain short of funds, though by slightly less.\"}}], \"clearer\": [{\"slide\": 1, \"change\": \"Say plainly in the dek that Indian markets open today after the US growth figure came out.\"}, {\"slide\": 2, \"set\": {\"dek\": \"For Indian investors tracking global growth, this shows US demand. Indian futures follow below.\"}}, {\"slide\": 3, \"set\": {\"dek\": \"For Indian bond market investors, Treasury bills are short-term government loans sold through bids. The RBI rejected the 182-day and 364-day offers to lend.\", \"body\": [\"On Wednesday, the government sought ₹8,000 crore through 91-day bills; the RBI accepted ₹3,625 crore.\"]}}, {\"slide\": 6, \"set\": {\"body\": [{\"name\": \"Corporate bond market, financial year FY15\", \"value\": \"₹17.5 lakh crore\"}, {\"name\": \"Corporate bond market, September 2026\", \"value\": \"₹61.5 lakh crore\"}]}}], \"slide3\": \"Slide 3 shows the cover's orange glove and ball again, now resting on a surface before a building, in a band between the body text and the follow footer, and every line reads in full.\", \"rule\": \"I checked hardest that every claim rests on a confirmed fact, and slide 5 broke this by giving tax payments and cash in circulation as causes that the pack does not contain.\", \"voice\": \"PASS\", \"verdict\": \"FIX\", \"why\": \"The printed figures and dates hold, but slide 5 states an unsupported cause for the bank funding shortfall.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 6,
+        "output": 4805,
+        "cache_read": 16834,
+        "cache_write": 26268,
+        "total": 47913
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.6,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "repair-round-677484871d969b54f494": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-24T03:31:35+00:00",
+  "req": "build-20261224-085351-premarket-2026-12-24",
+  "attempt": "51500084696.1",
+  "reply": [
+   {
+    "1": {
+     "set": {
+      "dek": [
+       "That was July to September.",
+       "India starts trading already knowing the US figure."
+      ]
+     },
+     "why": "Rewrites the unclear line as plain words without changing the claim."
+    }
+   },
+   {
+    "input_tokens": 526,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 44,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "repair-round-again-5717cea8481fd9c293af": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-24T03:31:38+00:00",
+  "req": "build-20261224-085351-premarket-2026-12-24",
+  "attempt": "51500084696.1",
+  "reply": [
+   {
+    "1": {
+     "set": {
+      "dek": [
+       "That was July to September.",
+       "India starts trading knowing the US figure."
+      ]
+     },
+     "why": "Plain wording for the reader; four words shorter, still no figure added and fits the space."
+    }
+   },
+   {
+    "input_tokens": 194,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 768,
+    "output_tokens": 54,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "recheck-78ae1fae3cd720bd7ded": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-24T03:32:43+00:00",
+  "req": "build-20261224-085351-premarket-2026-12-24",
+  "attempt": "51500084696.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"US output grew 4.3% in July to September as expected, the RBI turned down some bids at a government bill auction, India's bank funding shortfall eased a little, and the corporate bond market has grown much larger.\", \"why\": \"The slides give no reason for these moves, including why the RBI rejected the bids.\", \"soWhat\": \"As an Indian investor, I should watch US rates and local borrowing conditions, since banks are still short of funds and corporate borrowing is concentrated in highly rated companies, though the slides do not clearly tie these together.\", \"confusions\": [{\"slide\": 2, \"line\": \"Indian futures follow below.\", \"why\": \"It reads like a layout note, and I had to guess that it points to the GIFT Nifty figure in the next paragraph.\"}, {\"slide\": 2, \"line\": \"-0.06% vs previous close of 25,488.00 in futures.\", \"why\": \"The trailing \\\"in futures\\\" is unclear, and I had to guess which close is being compared and what this has to do with US growth.\"}, {\"slide\": 3, \"line\": \"The RBI rejected the 182-day and 364-day offers to lend.\", \"why\": \"\\\"Offers to lend\\\" is hard to parse, no reason is given, and I had to guess that all bids for these two bills were turned down.\"}, {\"slide\": 3, \"line\": \"the government sought ₹8,000 crore through 91-day bills; the RBI accepted ₹3,625 crore.\", \"why\": \"The slide does not say why less than half was accepted or what that means for an investor.\"}, {\"slide\": 3, \"line\": \"Picture of a baseball glove and ball\", \"why\": \"I could not tell what it has to do with Treasury bills or the RBI rejecting bids.\"}], \"repeats\": [], \"score\": 3}",
+    "{\"desk\": {\"figures\": [{\"slide\": 2, \"figure\": \"4.3%\", \"fact\": \"F12\", \"ok\": true}, {\"slide\": 2, \"figure\": \"July to September\", \"fact\": \"F12\", \"ok\": true}, {\"slide\": 2, \"figure\": \"25,472.50\", \"fact\": \"F90\", \"ok\": true}, {\"slide\": 2, \"figure\": \"-0.06%\", \"fact\": \"F90\", \"ok\": true}, {\"slide\": 2, \"figure\": \"25,488.00\", \"fact\": \"F90\", \"ok\": true}, {\"slide\": 3, \"figure\": \"182-day\", \"fact\": \"F05\", \"ok\": true}, {\"slide\": 3, \"figure\": \"364-day\", \"fact\": \"F05\", \"ok\": true}, {\"slide\": 3, \"figure\": \"Wednesday\", \"fact\": \"F05\", \"ok\": true}, {\"slide\": 3, \"figure\": \"₹8,000 crore\", \"fact\": \"F05\", \"ok\": true}, {\"slide\": 3, \"figure\": \"91-day\", \"fact\": \"F05\", \"ok\": true}, {\"slide\": 3, \"figure\": \"₹3,625 crore\", \"fact\": \"F05\", \"ok\": true}, {\"slide\": 5, \"figure\": \"₹3.52 lakh crore\", \"fact\": \"F06\", \"ok\": true}, {\"slide\": 5, \"figure\": \"22 December 2026\", \"fact\": \"F06\", \"ok\": true}, {\"slide\": 5, \"figure\": \"₹3.76 lakh crore\", \"fact\": \"F06\", \"ok\": true}, {\"slide\": 6, \"figure\": \"FY15\", \"fact\": \"F07\", \"ok\": true}, {\"slide\": 6, \"figure\": \"₹17.5 lakh crore\", \"fact\": \"F07\", \"ok\": true}, {\"slide\": 6, \"figure\": \"September 2026\", \"fact\": \"F07\", \"ok\": true}, {\"slide\": 6, \"figure\": \"₹61.5 lakh crore\", \"fact\": \"F07\", \"ok\": true}], \"fixes\": [], \"clearer\": [{\"slide\": 2, \"set\": {\"dek\": \"For Indian investors tracking global growth, US output is one sign of demand.\"}}, {\"slide\": 3, \"set\": {\"dek\": \"For Indian bond market investors, Treasury bills are short-term government borrowing sold through bids. The RBI rejected the bids for 182-day and 364-day bills.\"}}], \"slide3\": \"Slide 3 shows an orange baseball glove and a white ball in front of a pale building, set as a wide band between the headline, dek and body above and the follow footer below, with every line reading in full.\", \"voice\": \"PASS\", \"verdict\": \"PASS\", \"why\": \"All figures and dates on slides 2, 3, 5 and 6 match confirmed facts, the earlier requests are adequately settled, and the remaining rough wording only needs optional clarification.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 6,
+        "output": 4074,
+        "cache_read": 9106,
+        "cache_write": 13462,
+        "total": 26648
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.5,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
  }
 }

@@ -910,6 +910,7 @@ def finish(slug, pick=None):
     if (o.get("motion") or {}).get("action"):              # the cover loop (poster.py loop, Seedance, E-090) from the creative call
         was = p.get("motion") or {}                        # a second take was told why the first was refused: the same brief again
         told = {"avoid": was["avoid"]} if was.get("avoid") and was.get("action") == o["motion"]["action"] else {}
+        told.update({"refusals": was["refusals"]} if was.get("refusals") else {})      # clips refused so far: never a third (E-202)
         p["motion"] = {"engine": "seedance", **{k: v for k, v in o["motion"].items() if k in ("action", "still", "loop")}, **told}
     cited, _ = cite_figures(o, slug)
     if cited:                                             # gate "Figures cited": the cover's figures point at notes.md facts

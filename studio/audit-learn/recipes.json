@@ -3395,17 +3395,6 @@
  ],
  "Sameness review": [
   {
-   "post": "midday-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T18:24:11Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-18",
    "kind": "carousel",
    "at": "2026-12-19T01:09:20Z",
@@ -3587,6 +3576,17 @@
      "path": "slides[3].seedreamAssets[0]",
      "from": "studio/carousels/premarket-2026-12-22/assets/seedream/premarket-2026-12-22-s4-be",
      "to": "studio/carousels/premarket-2026-12-22/assets/leader-anil-agarwal.org&utm_campaig"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-24",
+   "kind": "carousel",
+   "at": "2026-12-24T03:50:53Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }
@@ -11381,6 +11381,44 @@
      "path": "slides[1].picture.why",
      "from": "the fifth straight climb in crude is the whole story of this slide",
      "to": "Shows the global oil supply behind the price rise, the thing Indian fuel bills d"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-24",
+   "kind": "carousel",
+   "at": "2026-12-24T02:54:10Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[2].art",
+     "from": "Tall view of a grand stone central bank building in Mumbai with columns and a fl",
+     "to": "Close view of the tangerine baseball mitt: Turned palm-down and closed on a tabl"
+    },
+    {
+     "path": "slides[2].seedreamAssets[0]",
+     "from": "studio/carousels/premarket-2026-12-24/assets/seedream/premarket-2026-12-24-s3.pn",
+     "to": "studio/carousels/premarket-2026-12-24/assets/seedream/premarket-2026-12-24-s3-4d"
+    },
+    {
+     "path": "slides[6].art",
+     "from": "Centered view of a marble federal bank building in Washington, steps and columns",
+     "to": "Centered view of a marble federal bank building in Washington, steps and columns"
+    },
+    {
+     "path": "slides[6].chromeColors.swipe",
+     "from": "#21123A",
+     "to": "#54466E"
+    },
+    {
+     "path": "slides[6].copy[0]",
+     "from": "Hotter-than-expected inflation left 85% odds of a January hike of at least 0.25 ",
+     "to": "Markets put 85% odds on a January hike of at least 0.25 percentage points."
+    },
+    {
+     "path": "slides[6].seedreamAssets[0]",
+     "from": "studio/carousels/premarket-2026-12-24/assets/seedream/premarket-2026-12-24-s7.pn",
+     "to": "studio/carousels/premarket-2026-12-24/assets/seedream/premarket-2026-12-24-s7-11"
     }
    ]
   }
