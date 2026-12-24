@@ -1,19 +1,6 @@
 {
  "Picture resolution": [
   {
-   "post": "evening-2026-12-17-cover",
-   "kind": "poster",
-   "at": "2026-12-17T16:22:21Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "html",
-     "from": "concepts/a.html",
-     "to": "poster.html"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-19-cover",
    "kind": "poster",
    "at": "2026-12-19T17:59:42Z",
@@ -145,6 +132,17 @@
      "path": "facts[2].text",
      "from": null,
      "to": "25,465.20"
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-17-v2-cover",
+   "kind": "poster",
+   "at": "2026-12-24T08:20:56Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }

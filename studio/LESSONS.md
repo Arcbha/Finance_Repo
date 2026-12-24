@@ -7,8 +7,8 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Picture resolution — failed in 4 of the last 10 posts
 - **Last seen:** premarket-2026-12-17-v2 — cover-20261130-173110-shots-03-01-x2160.png 1520×840 shown 1080×1350 (×3.21)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COV
-- **Cleared before** on evening-2026-12-21-cover by changing: `chosenOption` → a; `concepts[0].artworkReference` → studio/editor-assets/evening-2026-12-21/cover-bm-20261207-172447-shots-22-evenin; `concepts[0].beats` → Reimagines the isolated bus in the field as an aircraft fuselage; `concepts[0].coverTest.artMedium` → photo
 - **Cleared before** on premarket-2026-12-23-cover by changing: `facts[0].cite` → notes.md F14; `facts[0].text` → 0.38%; `facts[1].cite` → notes.md F14; `facts[1].text` → 97.35
+- **Cleared before** on premarket-2026-12-17-v2-cover by changing: `(no spec change: assets, page or engine)`
 
 ## Spacing — failed in 4 of the last 10 posts
 - **Needs:** no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
