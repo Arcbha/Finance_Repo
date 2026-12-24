@@ -11,13 +11,18 @@
    "stage": "blocked",
    "at": "2026-12-24T02:20:14Z",
    "note": "COVER OPTIONS premarket-2026-12-24: choose a or c in RM Inbox → Studio (the studio's pick c is used if none comes in time)"
+  },
+  {
+   "stage": "start",
+   "at": "2026-12-24T02:28:11Z",
+   "note": "/premarket 2026-12-24"
   }
  ],
  "command": "/premarket 2026-12-24",
  "pipeline": "carousel",
- "status": "blocked",
+ "status": "open",
  "stage": "start",
- "updated": "2026-12-24T02:20:14Z",
+ "updated": "2026-12-24T02:28:11Z",
  "branch": "main",
  "where": "github",
  "cost": {
@@ -45,6 +50,5 @@
   "failovers": 0,
   "finished": "2026-12-24T01:44:05+00:00",
   "kind": "premarket"
- },
- "blocked": "COVER OPTIONS premarket-2026-12-24: choose a or c in RM Inbox → Studio (the studio's pick c is used if none comes in time)"
+ }
 }

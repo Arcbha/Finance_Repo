@@ -14,7 +14,7 @@
 | F16 | MUFG sees the benchmark 10-year US Treasury yield falling to 4.375% by the end of next year amid a dovish Fed pivot. | Bond and fixed-income investors | S13 | — | OK |
 | F17 | US PCE inflation advanced 3.8% in the 12 months through November, after rising 3.9% in October. | Investors watching US rate policy | S15 | — | OK |
 | F18 | Market expectations for a rate hike of at least 25 basis points at the Fed's January meeting stand at 85%, according to CME FedWatch. | Global equity and bond investors | S15 | — | OK |
-| F90 | GIFT Nifty was at 25,471.00 at 24-Dec-2026 07:46 IST, -0.07% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) | traders before the open | Groww market data | — | OK |
+| F90 | GIFT Nifty was at 25,472.50 at 24-Dec-2026 07:50 IST, -0.06% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) | traders before the open | Groww market data | — | OK |
 
 - S01 — https://www.livemint.com/market/wall-st-rises-with-nvidia-but-trade-choppy-as-inflation-data-spurs-caution-11798054169655.html
 - S02 — https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/us-stocks-end-higher-on-nvidia-but-trade-choppy-as-inflation-data-spurs-caution/articleshow/136996086.cms
