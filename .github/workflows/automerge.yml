@@ -64,9 +64,15 @@ jobs:
           cache: pip
       - name: Tools
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
-          pip install -q -r requirements-studio.txt pytest pyyaml
-          python -m playwright install --with-deps chromium >/dev/null
+          # a slow apt mirror is dropped after 15 s and every download gets a limit and one more try, as in build-now.yml (E-144, E-161;
+          # 2026-12-24: this step hung for over 12 minutes and held a finished fix)
+          printf 'Acquire::http::Timeout "15";\nAcquire::https::Timeout "15";\nAcquire::Retries "4";\nDPkg::Lock::Timeout "60";\n' | sudo tee /etc/apt/apt.conf.d/99-rm >/dev/null
+          clear_apt() { sudo pkill -9 -x apt-get || true; sudo pkill -9 -x dpkg || true; sudo dpkg --configure -a || true; }
+          try() { timeout -k 10 "$1" "${@:2}" || { echo "::warning::set-up: ${*:2} failed or hung, trying once more" >&2; clear_apt; sleep 5; timeout -k 10 "$1" "${@:2}"; }; }
+          try 90 sudo apt-get update -qq
+          try 150 sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+          try 180 pip install -q -r requirements-studio.txt pytest pyyaml
+          timeout -k 10 150 python -m playwright install --with-deps chromium >/dev/null || { clear_apt; try 120 python -m playwright install chromium >/dev/null; }
       - name: Engine tests
         run: python -m pytest -q engine -p no:cacheprovider
       - name: Rules check
