@@ -178,7 +178,7 @@
         "purpose": "a separate development, told once"
       },
       "layout": "stack-top-left",
-      "medium": "document",
+      "medium": "photo",
       "lockedCopy": {
         "heading": "Patanjali Foods approves buyback of up to ₹965 crore",
         "dek": "For Patanjali Foods shareholders, the plan means the company would buy its own shares."
@@ -199,7 +199,10 @@
         "wmBg": "#EAF3CF",
         "swipeBg": "#EAF3CF"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-ground",
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-17-v2/assets/leader-baba-ramdev.png"
+      ]
     },
     {
       "type": "clip",
@@ -371,5 +374,11 @@
     }
   ],
   "plannedBy": "editorial-coordinator",
-  "engineFields": true
+  "engineFields": true,
+  "leaderFace": {
+    "person": "Baba Ramdev",
+    "slide": 4,
+    "photo": "assets/leader-baba-ramdev.png",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Swami_Ramdev_in_2016.jpg"
+  }
 }
