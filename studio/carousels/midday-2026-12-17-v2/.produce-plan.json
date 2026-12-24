@@ -2,25 +2,25 @@
   "step": "plan",
   "status": "failed",
   "problems": [
-    "FAIL coordinator midday-2026-12-17-v2: 2 call(s), 2 problem(s) left — fix these lines only:",
-    "✗ slide 4: a dek sentence of 19 words (≤ 16: a child reads it in one breath)",
-    "✗ slide 8: 'gold loan' unexplained ('We’ll unpack borrowing costs for readers') — say on this slide what it does, in plain words"
+    "✗ slide 7: 41 words on the slide (≤ 38) — shorten the dek or the items",
+    "✗ slide 7: the dek repeats its headline (fall, quarter) — say what it means for the reader instead",
+    "✗ house style: deep: a sector or macro post names 2-4 listed companies it hits and prints the effect on their profit"
   ],
   "calls": [
     {
       "model": "sol",
-      "seconds": 80.5,
+      "seconds": 90.4,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/facts.json": "c43f39bd63a8a596ad8efe918f0c6e7f9bfd5bcb26a90915c966b8b85d30d2ae"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/facts.json": "3f1b39927899ccede01e8efdac9baa507dc1c69bb5392bbf8b04a3e41cf0d1ba"
   },
   "outputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/carousel.json": null,
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/notes.md": "c6df8f99dc81607974bdb168d65f1d4bf0d46bfb4255d8c867f524f84f44db39"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/notes.md": "7cb2c7297a35df2adb6c47e147d776213f02414ec14b763806b349facf7e7a27"
   },
-  "at": "2026-12-24T13:33:42+00:00",
-  "req": "build-20261224-184047-midday-2026-12-17-v2",
-  "attempt": "51594518125.1"
+  "at": "2026-12-24T15:20:30+00:00",
+  "req": "build-20261224-203644-midday-2026-12-17-v2",
+  "attempt": "51612341536.1"
 }
