@@ -44,7 +44,8 @@ RULES = """House rules for the cover (COVER-PLAYBOOK, condensed; the engine chec
 - An editor picture is either the BASE (coverTest.artwork.chose = it = art.src; mode keep|reimagine) or only TASTE (chose null,
   it may sit in a Seedream art.ref as inspiration, mode "own", coverTest.artwork.taste says what it lent). Never both.
 - The cover drives the story: its overall picture gives the context of the news (literal, a charged metaphor, or a mix).
-- Claim: ≤ 9 words, one tension word marked *like this*. Dek: ≤ 26 words in at most 2 sentences of ≤ 16 words, a child could
+- Claim: ≤ 9 words, one tension word marked *like this*, and it names a company, an index or a figure a reader can check
+  ("Sensex sinks for a *third* day", never a mood like "Three falls. Now the open."). Dek: ≤ 26 words in at most 2 sentences of ≤ 16 words, a child could
   repeat it. Every line a plain string.
 - Type ladder (the audit's gate): label 28 px, dek 44 px, claim 96 px or ONE hero size ≥ 118 px — no other sizes. Stacked
   blocks keep ≥ 32 px between them (label → claim → dek). Inks reach ≥ 4.5:1 on the ground (≥ 3:1 at 96 px and above).
