@@ -2000,3 +2000,13 @@ exports, made after a repair round, with only reader confusions left, finishes t
   a front page, and slides 4 and 7 were refused for a ground code itself had swapped, because the planned one breaks the no-earth rule. A calendar
   period is now one word to the copy check, the words stage reads its own body lines with it, and the colour gate expects the swapped ground.
 - **Check:** `engine/test_plain_terms.py`.
+
+## E-201 · 2026-12-24 · Every deep-dive plan paid for a second planner call
+
+- **Symptom:** four plan runs of midday-2026-12-21-v2 took 8 Sol calls, 158,218 tokens; the second call of the last run was bought for a
+  27-word dek, 43 words on slide 7 and one unexplained "lock-in".
+- **Cause:** the plan's draft body was counted and read for trade words, though the slide words call writes every body anew and is held to the
+  same rules. The limits were given as maximums, and the planner lands one or two words over them.
+- **Rule:** when only an unexplained trade word or an overlong draft body is left, the plan stands and the words call settles it. The planner
+  is asked for less than the limit (dek 22 words, heading 10). Any other fault still goes back, with these beside it.
+- **Check:** `engine/test_edition_plan.py`.

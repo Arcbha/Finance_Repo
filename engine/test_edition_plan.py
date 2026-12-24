@@ -171,3 +171,24 @@ def test_post_market_slide_two_is_the_close(root):
     assert "cite F91" in got[0] and "at most" in got[1]
     p["slides"][1].update(cite="F91", dek="Banks led the day")
     assert ep.check(POST, p, []) == []
+
+
+def test_what_the_slide_words_settle_never_buys_a_second_planner_call(root):
+    plan = {"slides": [{"n": 1}, {"n": 2}, {"n": 3}, {"n": 4, "heading": "NSE lock-in lifts on 24 Mar 2027", "dek": "Early owners can sell."},
+                       {"n": 5}, {"n": 6}, {"n": 7, "heading": "w " * 10, "dek": "w " * 24}]}
+    term = "slide 4: 'lock-in' unexplained ('NSE lock-in lifts') — say on this slide what it does, in plain words"
+    assert ep.left_to_words(plan, term)
+    assert ep.left_to_words(plan, "slide 4: 43 words on the slide (≤ 38) — shorten the dek or the items")
+    assert not ep.left_to_words(plan, "slide 7: 43 words on the slide (≤ 38) — shorten the dek or the items")       # the locked lines fill it
+    assert not ep.left_to_words(plan, term.replace("slide 4", "slide 1")) and not ep.left_to_words(plan, "slide 4: dek 2 sentences / 27 words")
+
+
+def test_the_draft_bodys_faults_ride_along_with_a_real_one(root, monkeypatch):
+    term = "slide 4: 'lock-in' unexplained ('NSE lock-in lifts') — say on this slide what it does, in plain words"
+    monkeypatch.setattr(ep, "blocking", lambda slug, plan: [])
+    monkeypatch.setattr(ep, "taste", lambda slug, plan: [])
+    plan = {"slides": [{"n": 1}, {"n": 4}], "deep": {}}
+    monkeypatch.setattr(ep, "asks", lambda slug: True)
+    monkeypatch.setattr(ep, "closing", lambda slug: False)
+    assert ep.check("x", plan, [term]) == []
+    assert ep.check("x", plan, [term, "slide 3: numbers not in fact"]) == [term, "slide 3: numbers not in fact"]
