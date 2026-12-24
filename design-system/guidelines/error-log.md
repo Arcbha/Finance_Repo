@@ -2377,3 +2377,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: the whole-name rule took the parent "Vedanta" for a short form. The plan asked for a table although the fact's only figure stood in the heading, and the writer was refused for printing it again.
 - Rule: a name after "carved out of", "demerged from" and the like, or before "demerger" and "split", is the parent and stays. A table with fewer than two figures left becomes a line of text before the writer is asked. A dek over its limit may lose its opening phrase or its closing reason.
 - Check: engine/test_plan_first_answer.py.
+
+## E-268 · 2026-12-24 · A plan stopped on taste, and stood on price targets the desk refuses
+- Symptom: test 49 (midday-2026-12-17-v2) stopped at the plan after two Sol calls, 21,168 tokens: 41 words of 38 on slide 7, a dek near its headline, and the rule that a sector post names 2 to 4 companies. Its cover and slide 3 stood on a broker's ₹300 target.
+- Cause: after the last call taste lines let a plan through, and word counts were left to the words call, but only when every finding was of the same kind. Nothing kept price targets out of the facts, though the desk refuses them on the finished post.
+- Rule: the last answer passes when each finding is either taste or the words call's to settle. A price target or its upside is held at the fact check and the extractor is asked for the broker's business forecast instead. A table the plan wrote itself stays as the stand-in.
+- Check: engine/test_plan_first_answer.py.

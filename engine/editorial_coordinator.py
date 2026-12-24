@@ -1138,7 +1138,7 @@ def plan_post(slug, *, write=True, context="production", replies=None):
             for x in problems:                                                 # needs anyway; it never buys a planner call alone
                 print(f"· plan note (not blocking): {x}")
             problems = []
-        if problems and calls >= guard.max_calls and all(SOFT.search(x) for x in problems):
+        if problems and calls >= guard.max_calls and all(SOFT.search(x) or (plan.get("deep") and edition_plan.left_to_words(plan, x)) for x in problems):
             # the last call's only problems are taste rules (2026-12-22 night: story variety, a dek echoing its headline):
             # they are reported, never a reason for the post to stop (test 11 run 3 stopped at the plan on them)
             for x in problems:

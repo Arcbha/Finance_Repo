@@ -154,9 +154,10 @@ def rows_or_line(s, pack):
         return False
     facts = " ".join(str(pack[c].get("text") or "") for c in cites(s) if c in pack)
     top = " ".join(str(x) for x in s["lockedCopy"].values()).replace("*", "")
-    own = " ".join(str(v) for r in s.get("rows") or [] if isinstance(r, dict) for v in r.values())       # the plan's own table with figures stays
-    if not facts or any(len(set(editorial.figures(t)) - set(editorial.figures(top))) >= 2 for t in (facts, own)):
+    if not facts or len(set(editorial.figures(facts)) - set(editorial.figures(top))) >= 2:
         return False
+    if len([r for r in s.get("rows") or [] if isinstance(r, dict) and r.get("name") and r.get("value")]) >= 2:
+        return False                            # the plan wrote its own table: it stands in when the writer's keeps failing (E-260)
     s["block"] = "para"
     s.pop("rows", None)
     return True
