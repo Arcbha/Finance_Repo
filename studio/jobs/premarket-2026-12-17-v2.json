@@ -32,19 +32,21 @@
       "main": {
         "session_pct": 1.0,
         "weekly_pct": 0.0,
-        "minutes": 1.7
+        "minutes": 1.6
       }
     },
     "tokens": {
       "input": 2,
-      "output": 11369,
+      "output": 10798,
       "cache_read": 0,
-      "cache_write": 12481,
-      "total": 23852
+      "cache_write": 12545,
+      "total": 23345
     },
-    "minutes": 1.7,
+    "minutes": 1.6,
     "failovers": 0,
-    "finished": "2026-12-24T07:00:43+00:00",
-    "kind": "premarket"
+    "finished": "2026-12-24T07:43:55+00:00",
+    "kind": "premarket",
+    "total_pct": 2.0,
+    "runs": 2
   }
 }

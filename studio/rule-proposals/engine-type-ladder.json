@@ -2,14 +2,13 @@
  "id": "engine-type-ladder",
  "kind": "engine",
  "gate": "Type ladder",
- "why": "'Type ladder' kept failing after 3+ fix rounds on 3 posts (evening-2026-12-19, premarket-2026-12-21, midday-2026-12-21): the agents can't clear it, so the engine or the check likely needs a fix. Last: 80px 'Gold slips'; 80px 'abroad,'; 80px 'rupee matters'; 80px 'at home'  → only 28 / 44 / 96 px and ONE hero size ≥ 118 on the cover (the carousel audit fails s",
+ "why": "'Type ladder' kept failing after 3+ fix rounds on 2 posts (premarket-2026-12-21, midday-2026-12-21): the agents can't clear it, so the engine or the check likely needs a fix. Last: 80px 'Gold slips'; 80px 'abroad,'; 80px 'rupee matters'; 80px 'at home'  → only 28 / 44 / 96 px and ONE hero size ≥ 118 on the cover (the carousel audit fails s",
  "posts": [
-  "evening-2026-12-19",
   "premarket-2026-12-21",
   "midday-2026-12-21"
  ],
  "status": "pending",
  "created": "2026-12-13T07:40:09Z",
  "action": "file an engine request in studio/requests.md for the next maintenance session",
- "updated": "2026-12-24T04:27:56Z"
+ "updated": "2026-12-24T07:45:30Z"
 }

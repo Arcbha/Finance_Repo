@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The cloud over the open",
+   "idea": "One enormous cloud hangs low over an empty meadow in the morning. The market's third losing day is the weather everyone walks into at the open.",
+   "beats": "Read the fall in the clear sky, meet the huge cloud below it, then see the small bright field it covers.",
+   "html": "a.html",
+   "artworkReference": "studio/editor-assets/premarket-2026-12-17-v2/cover-20261130-173110-shots-03-01.jpg",
+   "builtBy": "cover_build",
+   "src": "studio/posters/premarket-2026-12-17-v2-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "Three drops before the curtain",
+   "idea": "A heavy raspberry stage curtain hangs before the open. Its cloth sags in three swags, each lower than the last: three losing sessions, with the show about to start.",
+   "beats": "Read the third fall on the bare wall, follow the three swags stepping down, then notice the curtain is still closed.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/premarket-2026-12-17-v2-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/premarket-2026-12-17-v2-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "The editor's own picture carries the mood of the news in one look, and the claim is a figure readers can check. The curtain counts the three falls more literally, so it is a strong second."
+}

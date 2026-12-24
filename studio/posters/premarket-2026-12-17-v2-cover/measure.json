@@ -1,0 +1,119 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "17 December · Open",
+   "px": 28,
+   "l": 60,
+   "r": 359,
+   "t": 132,
+   "b": 166,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.214,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Sensex sinks 1.09%",
+   "px": 96,
+   "l": 60,
+   "r": 1020,
+   "t": 197,
+   "b": 293,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Wednesday was its third fall in a row.",
+   "px": 44,
+   "l": 60,
+   "r": 1020,
+   "t": 325,
+   "b": 378,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Early Nifty trade points lower for today.",
+   "px": 44,
+   "l": 60,
+   "r": 1020,
+   "t": 378,
+   "b": 431,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "cover-20261130-173110-shots-03-01-x2160.png",
+   "nat": [
+    1520,
+    840
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 3.21,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 60,
+   "r": 410.84375,
+   "t": 187,
+   "b": 303,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 410.84375,
+   "r": 651.453125,
+   "t": 187,
+   "b": 303,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 651.453125,
+   "r": 957.1875,
+   "t": 187,
+   "b": 303,
+   "family": "Inter",
+   "bridge": null
+  }
+ ],
+ "readerIssues": []
+}

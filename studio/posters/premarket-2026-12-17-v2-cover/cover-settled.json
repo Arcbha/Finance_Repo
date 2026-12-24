@@ -1,0 +1,187 @@
+{
+ "options": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The cloud over the open",
+   "idea": "One enormous cloud hangs low over an empty meadow in the morning. The market's third losing day is the weather everyone walks into at the open.",
+   "beats": "Read the fall in the clear sky, meet the huge cloud below it, then see the small bright field it covers.",
+   "alt": "A huge white cloud with grey undersides hanging low over a wide green-gold meadow, under a slate-blue morning sky.",
+   "art": {
+    "src": "studio/editor-assets/premarket-2026-12-17-v2/cover-20261130-173110-shots-03-01.jpg",
+    "position": "50% 0%"
+   },
+   "label": {
+    "text": "17 December · Open",
+    "x": 60,
+    "y": 132,
+    "size": 28,
+    "ink": "black"
+   },
+   "claim": {
+    "lines": [
+     "Sensex *sinks* 1.09%"
+    ],
+    "x": 60,
+    "y": 197,
+    "w": 960,
+    "size": 96,
+    "ink": "type",
+    "emph": "black"
+   },
+   "dek": {
+    "lines": [
+     "Wednesday was its third fall in a row.",
+     "Early Nifty trade points lower for today."
+    ],
+    "x": 60,
+    "y": 325,
+    "w": 960,
+    "size": 44,
+    "ink": "black"
+   },
+   "coverTest": {
+    "mode": "keep",
+    "language": {
+     "medium": "photoreal landscape, a single monumental cloud over open grass",
+     "kept": "the editor's whole picture: the cloud, the meadow, the light and the empty sky",
+     "fresh": "a one-line claim and a short dek held high in the sky, so the cloud stays the hero and reads as market weather"
+    },
+    "artwork": {
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
+     ],
+     "chose": "studio/editor-assets/premarket-2026-12-17-v2/cover-20261130-173110-shots-03-01.jpg",
+     "why": "It says 'gloomy backdrop before the open' without a chart, and its sky gives the type a calm field. The ribbon dancer (20261128-191440-shots-42) suits the news too, but her ribbons fill the frame and would run under the words.",
+     "taste": {
+      "from": "20261130-173110-shots-03",
+      "took": "the scale of one huge soft form over a small bright field, and the quiet sky above it"
+     }
+    }
+   },
+   "motion": {
+    "action": "The great cloud slowly swells outward and settles back in place, its grey undersides deepening and lightening with each breath, in a steady repeating cycle.",
+    "still": "The label, claim and dek, the sky behind them, the horizon and the camera stay still."
+   },
+   "echo": {
+    "element": "the huge white cloud",
+    "s3": "The cloud splits open and one broad sunbeam lands on a giant silicon wafer standing in the meadow."
+   }
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "Three drops before the curtain",
+   "idea": "A heavy raspberry stage curtain hangs before the open. Its cloth sags in three swags, each lower than the last: three losing sessions, with the show about to start.",
+   "beats": "Read the third fall on the bare wall, follow the three swags stepping down, then notice the curtain is still closed.",
+   "alt": "A heavy raspberry velvet curtain sagging in three swags that step down from left to right against a plain pale aqua wall.",
+   "art": {
+    "prompt": "Real studio photograph, vertical 4:5. A plain seamless pale aqua wall fills the whole upper half of the frame, completely empty and evenly lit. In the lower half, a monumental heavy raspberry velvet stage curtain hangs from a slim brass rail that sits just below the middle of the frame. The cloth sags in exactly three huge deep swags, stepping down from left to right, each swag clearly lower and heavier than the one before, with thick folds pooling at the bottom edge. Soft side daylight, rich velvet texture, crisp shadows in the folds, fine film grain, simple and sculptural, no people, no text, no letters, no logos",
+    "size": "1280x1600",
+    "position": "50% 50%"
+   },
+   "label": {
+    "text": "17 December · Open",
+    "x": 60,
+    "y": 150,
+    "size": 28,
+    "ink": "black"
+   },
+   "claim": {
+    "lines": [
+     "Sensex: *third*",
+     "fall in a row"
+    ],
+    "x": 60,
+    "y": 222,
+    "w": 960,
+    "size": 136,
+    "ink": "type",
+    "emph": "accent_text",
+    "plate": "base"
+   },
+   "dek": {
+    "lines": [
+     "It lost 922.59 points on Wednesday.",
+     "Early Nifty trade points lower today."
+    ],
+    "x": 60,
+    "y": 530,
+    "w": 960,
+    "size": 44,
+    "ink": "type",
+    "plate": "base"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "studio still-life photograph of real velvet at stage scale",
+     "kept": "one saturated sculptural object on a plain field, lit from the side",
+     "fresh": "a theatre curtain as the market open, with the three losing days built into how the cloth hangs"
+    },
+    "artwork": {
+     "offered": [
+      "20261128-191440-shots-42",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-25"
+     ],
+     "chose": null,
+     "why": "The wild option needs its own object. No offered picture shows both the count of three and the moment before an opening.",
+     "taste": {
+      "from": "20261128-191440-shots-25",
+      "took": "a single raspberry-pink object with sculpted folds and hard clean shadows on a cool plain ground"
+     }
+    }
+   },
+   "motion": {
+    "action": "The three heavy velvet swags slowly swell forward together as if a draught is behind them, then sink back into their folds, in a steady repeating cycle.",
+    "still": "The aqua wall, the brass rail, the label, claim and dek, and the camera stay still."
+   },
+   "echo": {
+    "element": "the raspberry velvet curtain",
+    "s3": "The curtain is pulled wide to one side by a brass cord, revealing a giant silicon wafer on a plinth."
+   }
+  }
+ ],
+ "chosen": "a",
+ "why": "The editor's own picture carries the mood of the news in one look, and the claim is a figure readers can check. The curtain counts the three falls more literally, so it is a strong second."
+}

@@ -1,11 +1,12 @@
 {
  "slug": "premarket-2026-12-17-v2",
- "rc": 1,
+ "rc": 2,
  "lines": [
-  "Writing: named, one home, no gloss · slide 1: the headline names nothing a reader can check — say who did what, with the name or the number (‘Three falls. Now the open.’)"
+  "art: ✗ Picture resolution: cover-20261130-173110-shots-03-01-x2160.png 1520×840 shown 1080×1350 (×3.21)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-ok only for a deliberate pixel/halftone look",
+  "art:   audit ledger: poster:premarket-2026-12-17-v2-cover run 1 · FAIL · 1 failed",
+  "art: ✗ studio/posters/premarket-2026-12-17-v2-cover/poster.png · studio/posters/premarket-2026-12-17-v2-cover/poster.jpg — fix the ✗ gates",
+  "art: COVER RENDER FAILED: poster.py render exit 1 — see studio/posters/premarket-2026-12-17-v2-cover/audit.txt"
  ],
- "stops": [
-  "Writing: named, one home, no gloss · slide 1: the headline names nothing a reader can check — say who did what, with the name or the number (‘Three falls. Now the open.’)"
- ],
- "seconds": 115
+ "stops": [],
+ "seconds": 22
 }

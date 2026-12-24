@@ -22,7 +22,7 @@
 
 ## Structure
 
-HOOK: Nifty slides before Thursday’s market open
+HOOK: Sensex sinks 1.09%
 LOCK-IN (proof): The Sensex lost 922.59 points from its previous close.
 BODY 1 — slides 3 — insight: The Apple deal backs memory chip production in the US, not production in India.
 REHOOK 1: For Indian chip stock investors, the deal points to where Apple is backing production.

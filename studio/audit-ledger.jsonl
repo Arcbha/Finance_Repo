@@ -1174,3 +1174,4 @@
 {"at": "2026-12-24T04:10:21Z", "kind": "carousel", "slug": "midday-2026-12-21-v2", "run": 14, "verdict": "FAIL", "spec": "e87974917de3", "fails": []}
 {"at": "2026-12-24T04:11:36Z", "kind": "carousel", "slug": "midday-2026-12-21-v2", "run": 15, "verdict": "PASS", "spec": "e87974917de3", "fails": []}
 {"at": "2026-12-24T04:27:56Z", "kind": "carousel", "slug": "midday-2026-12-21-v2", "run": 16, "verdict": "PASS", "spec": "e87974917de3", "fails": []}
+{"at": "2026-12-24T07:45:30Z", "kind": "poster", "slug": "premarket-2026-12-17-v2-cover", "run": 1, "verdict": "FAIL", "spec": "1de6988e617b", "fails": [{"gate": "Picture resolution", "got": "cover-20261130-173110-shots-03-01-x2160.png 1520×840 shown 1080×1350 (×3.21)  → a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COV", "want": ""}]}

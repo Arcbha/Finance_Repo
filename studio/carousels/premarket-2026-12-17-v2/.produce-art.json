@@ -1,0 +1,27 @@
+{
+  "step": "art",
+  "status": "failed",
+  "problems": [
+    "· a claim: emphasis accent_text reads 2.2:1 → black (4.9:1)",
+    "· a dek: type reads 4.5:1 on the art → black (5.8:1)",
+    "COVER RENDER FAILED: poster.py render exit 1 — see studio/posters/premarket-2026-12-17-v2-cover/audit.txt"
+  ],
+  "calls": [
+    {
+      "model": "seedream",
+      "seconds": 29.7,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-17-v2/carousel.json": "f6156deae35382e01b7e85ec422b27340c50a85ebeccf35a4f22ac2f9bd586aa",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-17-v2/.cover-pick": "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-17-v2/carousel.json": "f6156deae35382e01b7e85ec422b27340c50a85ebeccf35a4f22ac2f9bd586aa",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-17-v2/notes.md": "aefe129bf9aaa4ec137b0672f89cc53014ef3da7e9005239fed2cef092201d64"
+  },
+  "at": "2026-12-24T07:45:31+00:00",
+  "req": "build-20261224-130556-premarket-2026-12-17-v2",
+  "attempt": "51537433712.1"
+}

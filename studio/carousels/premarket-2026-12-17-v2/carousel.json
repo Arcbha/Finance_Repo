@@ -6,29 +6,30 @@
       "component": "HOOK",
       "cite": "F02",
       "who": "Indian investors",
-      "dek": "Weak global cues and steady selling set the backdrop for Indian investors.",
+      "dek": "Wednesday was its third fall in a row. Early Nifty trade points lower for today.",
       "picture": {
         "subject": "Nifty index board",
         "kind": "market",
         "why": "Shows the Indian index that fell on Wednesday."
       },
-      "title": "Nifty slides before Thursday’s market open",
-      "sub": "Weak global cues and steady selling set the backdrop for Indian investors.",
-      "fact": "F02 | Nifty 50 closed at 25666.70 on Wed 16 Dec 2026, down 233.90 points or 0.90%. | Indian retail investors tracking benchmark indices | S08 | M04 | OK · values -0.90% 0.90% 02 04 08 16 2 2026 233.90 25666.70 4 50 8 −0.90%",
+      "title": "Sensex sinks 1.09%",
+      "sub": "Wednesday was its third fall in a row. Early Nifty trade points lower for today.",
+      "fact": "F02 | Nifty 50 closed at 25666.70 on Wed 16 Dec 2026, down 233.90 points or 0.90%. | Indian retail investors tracking benchmark indices | S08 | M04 | OK · values -0.90% 0.90% 02 04 08 16 2 2026 233.90 25666.70 4 50 8 −0.90% · F01 | Sensex closed at 83537.32 on Wed 16 Dec 2026, down 922.59 points or 1.09%, its third straight losing session. | Indian retail investors tracking benchmark indices | S08 | M05 | OK · values -1.09% 01 05 08 1 1.09% 16 2026 5 8 83537.32 922.59 −1.09%",
       "layout": "full-bleed-caption",
       "medium": "chart",
       "palette": {
-        "ground": "#A9DFE6",
-        "accent": "#C2256B"
+        "ground": "#A9C0CC",
+        "accent": "#8A0F3F"
       },
       "chromeColors": {
-        "wm": "#221530",
-        "brand": "#221530",
-        "swipe": "#221530",
-        "wmBg": "#A9DFE6",
-        "swipeBg": "#A9DFE6"
+        "wm": "#12232B",
+        "brand": "#8A0F3F",
+        "swipe": "#12232B",
+        "wmBg": "#A9C0CC",
+        "swipeBg": "#A9C0CC"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-ground",
+      "poster": "premarket-2026-12-17-v2-cover"
     },
     {
       "type": "clip",
@@ -77,15 +78,15 @@
       "motif": "Market board",
       "builtBy": "slide_build",
       "palette": {
-        "ground": "#F8F9FB",
-        "accent": "#8A1650"
+        "ground": "#F8FAFB",
+        "accent": "#8A0F3F"
       },
       "chromeColors": {
-        "wm": "#221530",
-        "brand": "#8A1650",
-        "swipe": "#221530",
-        "wmBg": "#F8F9FB",
-        "swipeBg": "#F8F9FB"
+        "wm": "#12232B",
+        "brand": "#8A0F3F",
+        "swipe": "#12232B",
+        "wmBg": "#F8FAFB",
+        "swipeBg": "#F8FAFB"
       },
       "chromeBy": "engine-ground"
     },
@@ -125,21 +126,31 @@
       },
       "blockFixed": true,
       "kicker": "Apple–Micron deal",
-      "art": "Exterior of a modern semiconductor plant in Virginia, low glass and steel buildings, water towers, clear morning light, wet asphalt ground, wide realistic photo. No readable text, no numbers, no names, no logos.",
+      "art": "Close view of the huge white cloud: The cloud splits open and one broad sunbeam lands on a giant silicon wafer standing in the meadow. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: Exterior of a modern semiconductor plant in Virginia, low glass and steel buildings, water towers, clear morning light, wet asphalt ground, wide realistic photo. No readable text, no numbers, no names, no logos. No text, no letters, no logos.",
       "motif": "Memory chip wafer",
       "builtBy": "slide_build",
       "palette": {
-        "ground": "#EAF4CF",
-        "accent": "#C2256B"
+        "ground": "#CDEEF2",
+        "accent": "#0B5F5E"
       },
       "chromeColors": {
-        "wm": "#221530",
-        "brand": "#C2256B",
-        "swipe": "#221530",
-        "wmBg": "#EAF4CF",
-        "swipeBg": "#EAF4CF"
+        "wm": "#12232B",
+        "brand": "#0B5F5E",
+        "swipe": "#12232B",
+        "wmBg": "#CDEEF2",
+        "swipeBg": "#CDEEF2"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-ground",
+      "coverEcho": {
+        "element": "the huge white cloud",
+        "cover": "A huge white cloud with grey undersides hanging low over a wide green-gold meadow, under a slate-blue morning sky",
+        "s3": "The cloud splits open and one broad sunbeam lands on a giant silicon wafer standing in the meadow",
+        "context": "Apple and Micron expand memory chip deal"
+      },
+      "followCarrier": "the huge white cloud: The cloud splits open and one broad sunbeam lands on a giant silicon wafer standing in the meadow",
+      "artRefs": [
+        "studio/editor-assets/premarket-2026-12-17-v2/cover-20261130-173110-shots-03-01.jpg"
+      ]
     },
     {
       "type": "clip",
@@ -178,15 +189,15 @@
       "motif": "Bottle cap",
       "builtBy": "slide_build",
       "palette": {
-        "ground": "#DCF1F3",
-        "accent": "#0E6460"
+        "ground": "#EAF3CF",
+        "accent": "#0B5F5E"
       },
       "chromeColors": {
-        "wm": "#221530",
-        "brand": "#0E6460",
-        "swipe": "#221530",
-        "wmBg": "#DCF1F3",
-        "swipeBg": "#DCF1F3"
+        "wm": "#12232B",
+        "brand": "#0B5F5E",
+        "swipe": "#12232B",
+        "wmBg": "#EAF3CF",
+        "swipeBg": "#EAF3CF"
       },
       "chromeBy": "engine-ground"
     },
@@ -230,15 +241,15 @@
       "motif": "Dropper bottle",
       "builtBy": "slide_build",
       "palette": {
-        "ground": "#F8F9FB",
-        "accent": "#8A1650"
+        "ground": "#F8FAFB",
+        "accent": "#8A0F3F"
       },
       "chromeColors": {
-        "wm": "#221530",
-        "brand": "#8A1650",
-        "swipe": "#221530",
-        "wmBg": "#F8F9FB",
-        "swipeBg": "#F8F9FB"
+        "wm": "#12232B",
+        "brand": "#8A0F3F",
+        "swipe": "#12232B",
+        "wmBg": "#F8FAFB",
+        "swipeBg": "#F8FAFB"
       },
       "chromeBy": "engine-ground"
     },
@@ -278,15 +289,15 @@
       "motif": "kitchen counter",
       "builtBy": "slide_build",
       "palette": {
-        "ground": "#EAF4CF",
-        "accent": "#0E6460"
+        "ground": "#CDEEF2",
+        "accent": "#0B5F5E"
       },
       "chromeColors": {
-        "wm": "#221530",
-        "brand": "#0E6460",
-        "swipe": "#221530",
-        "wmBg": "#EAF4CF",
-        "swipeBg": "#EAF4CF"
+        "wm": "#12232B",
+        "brand": "#0B5F5E",
+        "swipe": "#12232B",
+        "wmBg": "#CDEEF2",
+        "swipeBg": "#CDEEF2"
       },
       "chromeBy": "engine-ground"
     },
@@ -309,15 +320,15 @@
       "layout": "centered-poster",
       "medium": "chart",
       "palette": {
-        "ground": "#DCF1F3",
-        "accent": "#8A1650"
+        "ground": "#EAF3CF",
+        "accent": "#8A0F3F"
       },
       "chromeColors": {
-        "wm": "#221530",
-        "brand": "#8A1650",
-        "swipe": "#221530",
-        "wmBg": "#DCF1F3",
-        "swipeBg": "#DCF1F3"
+        "wm": "#12232B",
+        "brand": "#8A0F3F",
+        "swipe": "#12232B",
+        "wmBg": "#EAF3CF",
+        "swipeBg": "#EAF3CF"
       },
       "chromeBy": "engine-ground"
     }
