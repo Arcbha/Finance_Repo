@@ -333,5 +333,141 @@
     }
    }
   ]
+ },
+ "slides-bd1b0f3aad44e0889f1b": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-24T07:25:54+00:00",
+  "req": "build-20261224-124522-evening-2026-12-21-v3",
+  "attempt": "51534969655.1",
+  "refused_reply": [
+   {
+    "6": {
+     "layout": "magazine-columns",
+     "kicker": "Margin gap",
+     "heading": "AE Group’s estimated profit share is higher",
+     "dek": "AE Group keeps more of its sales as profit on paper. Its shareholders cannot assume the gap will lift group profitability.",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "AE Group, estimated",
+       "value": "above 30% of sales"
+      },
+      {
+       "name": "Belrise, Q2 margin",
+       "value": "13.5% of sales"
+      },
+      {
+       "name": "Aercal, since 2022",
+       "change": "EBITDA up fourfold"
+      }
+     ],
+     "picture": {
+      "subject": "A factory floor assembling car parts, with a laptop showing a profit-margin spreadsheet beside a supervisor",
+      "kind": "place",
+      "why": "The margin gap is a factory-floor comparison between two manufacturers, not a chart on a screen.",
+      "medium": "clean editorial infographic photo, soft daylight, uncluttered"
+     },
+     "art": "Factory floor assembling car parts, rows of components, a laptop on a workbench beside a supervisor, soft daylight from high windows, clean flat editorial style, no text",
+     "motif": "compound workbench with parts laid out in two columns",
+     "answers": {
+      "what": "AE Group's estimated EBITDA margin is above 30%, while Belrise's manufacturing margin was 13.5% in the second quarter.",
+      "why": "Since CAPZA's investment in 2022, Aercal's EBITDA increased fourfold.",
+      "care": "AE Group shareholders should not assume the gap lifts group profitability.",
+      "compared_with": "Belrise's manufacturing margin of 13.5% in the second quarter.",
+      "fact": "F06"
+     }
+    }
+   },
+   {
+    "input_tokens": 394,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1280,
+    "output_tokens": 408,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-0df1bb04ac702dc96b31": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-24T07:26:00+00:00",
+  "req": "build-20261224-124522-evening-2026-12-21-v3",
+  "attempt": "51534969655.1",
+  "refused_reply": [
+   {
+    "6": {
+     "kicker": "Profit share",
+     "rows": [
+      {
+       "name": "AE Group, estimated profit margin",
+       "value": "above 30% of sales"
+      },
+      {
+       "name": "Belrise Industries, Q2 margin",
+       "value": "13.5% of sales"
+      }
+     ],
+     "block": "rows"
+    }
+   },
+   {
+    "input_tokens": 482,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 768,
+    "output_tokens": 58,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-bdaa557cba5aa304822f": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-24T07:26:04+00:00",
+  "req": "build-20261224-124522-evening-2026-12-21-v3",
+  "attempt": "51534969655.1",
+  "refused_reply": [
+   {
+    "6": {
+     "rows": [
+      {
+       "name": "AE Group, estimated",
+       "value": "above 30% of sales"
+      },
+      {
+       "name": "Belrise, Q2 margin",
+       "value": "13.5% of sales"
+      },
+      {
+       "name": "Since 2022 investor",
+       "value": "EBITDA up fourfold"
+      }
+     ],
+     "kicker": "Profit share"
+    }
+   },
+   {
+    "input_tokens": 433,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 768,
+    "output_tokens": 68,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
  }
 }

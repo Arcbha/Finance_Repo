@@ -2185,7 +2185,7 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - **Rule:** shared JSON is changed by code that reads and writes the file, never pasted from a tool's output.
 - **Check:** `engine/test_shared_json.py`: every tracked JSON in `studio/` and `studio/previews/`, `studio/schedule/` and `news/` parses.
 
-## E-222 · 2026-12-24 · A test post's cost note said $0.000 after two runs that had cost $0.004
+## E-230 · 2026-12-24 · A test post's cost note said $0.000 after two runs that had cost $0.004
 
 - **Symptom:** test 33 (premarket-2026-12-17-v2), second run: "Whole post, every run so far: DeepSeek $0.000". The token ledger was right.
 - **Cause:** two. Receipts file a "-v2" under its edition, so `post_budget.past` found no run of it (and gave its cost to the edition). And a DeepSeek balance that has not moved yet reads $0.00, which was taken as a bill.
@@ -2225,4 +2225,10 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Symptom: six saved writing sessions sent 24 slides back to DeepSeek; two went a third time.
 - Cause: "add “the world oil price” in the sentence that uses it" names the exact words, and code still asked for them. A figure in the plan's fixed headline and fixed dek was sent to a writer who may touch neither. "In the 12 months through November" was no period.
 - Rule: a finding that names its own remedy is settled by code (`engine/settle_words.py`) after each answer; a change that opens a new finding is taken back.
-- Check: engine/test_settle_words.py. The same sessions now send 17 slides back, none a third time.
+- Check: engine/test_settle_words.py. The same sessions now send 16 slides back, none a third time.
+
+## E-228 · 2026-12-24 · The cover call was paid, then its headline stopped the post at the dry run
+
+- **Symptom:** test 33's third run (premarket-2026-12-17-v2) passed slide words, copy, the Opus cover call and layout, then stopped at the dry run: option c's headline "Three falls. Now the open." names nothing a reader can check (gate "Writing: named, one home, no gloss").
+- **Cause:** the cover call's own validation (`creative_director.problems`) never read the option headlines against `editorial.headline_issues`; only the dry run did, after the call was paid and could no longer correct itself.
+- **Rule:** `creative_director.cover_headlines` holds every option's headline to the same check inside the cover call, so the call's correction settles it before layout and the dry run. Test: `engine/test_cover_headline.py`.
