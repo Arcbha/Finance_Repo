@@ -499,7 +499,8 @@ def test_a_refused_loop_gets_one_new_take_told_why(cover):
     (cover.d / ".repair-round.json").write_text(json.dumps({**state, "stages": {}}))
     read(cover, motion={"review": "fail: still torn"})
     got = rr.after_failure(SLUG, "review")
-    assert not got["retry"] and len(cover.ran) == 1 and "one was made for this build" in got["left"][0]["what"]
+    assert got["retry"] and len(cover.ran) == 1                      # the second refusal: a still cover, no third clip (E-202)
+    assert "clip" not in json.loads((cover.d / "carousel.json").read_text())["slides"][0]
 
 
 def test_a_take_that_fails_its_checks_puts_the_old_clip_back(cover, monkeypatch):

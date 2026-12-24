@@ -86,7 +86,21 @@ def words_on_slides(slug):
     return []
 
 
+def still_for_spent_clips(slug):
+    """two clips of this cover were bought and refused: its still takes their place, never a third (engine/still_cover.py, E-202)"""
+    import still_cover
+    pdir = ROOT / "studio/posters" / cover_slug(slug)
+    if not still_cover.spent(pdir):
+        return False
+    cj = folder(slug) / "carousel.json"
+    spec = json.loads(cj.read_text())
+    still_cover.settle(spec, pdir)
+    cj.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
+    return True
+
+
 def draft(slug):
+    still_for_spent_clips(slug)          # else the refused clip fails the render before the loop stage is reached
     if bad := words_on_slides(slug):
         print("\n".join(bad))
         return 1
@@ -212,10 +226,7 @@ def loop(slug):
     import still_cover
     cs = cover_slug(slug)
     cj = folder(slug) / "carousel.json"
-    if still_cover.spent(ROOT / "studio/posters" / cs):                       # two clips bought and refused: never a third (E-202)
-        spec = json.loads(cj.read_text())
-        still_cover.settle(spec, ROOT / "studio/posters" / cs)
-        cj.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
+    if still_for_spent_clips(slug):
         rc, tail = render(slug)
         bad = failing(slug, since=render.started) + crashed(slug, rc)
         print("\n".join(tail + bad) if bad else "still cover on slide 1: both clips were refused; open: the review's gates only")
