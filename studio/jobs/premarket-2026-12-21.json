@@ -61,14 +61,19 @@
       "stage": "blocked",
       "at": "2026-12-21T02:29:19Z",
       "note": "MANDATORY legibility: cover headline lines overlap and marks obstruct subtitle; slide 3 follow renders a raw list literal. Desk FAIL and blind read 3/5 after two rounds. Audit FAIL 7: Type ladder, Cover moves, Reader clarity (GIFT Nifty lacks two-source baseline), Spacing, Body block, Follow accent, Same artist. Eight exports saved; Flash stages USD 0.383, Seedream approx USD 0.15; repair handoff recovered via /tmp after approval request failed."
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-24T01:32:49Z",
+      "note": "stale: dated 2026-12-21, more than 3 days old, left blocked at desk (MANDATORY legibility: cover headline lines overlap and marks obstruct subtitle; slide 3 follow renders a raw list literal. Desk FAIL and blind read 3/5 after two rounds. Audit FAIL 7: Type ladder, Cov)"
     }
   ],
   "command": "/premarket 2026-12-21",
   "pipeline": "carousel",
-  "status": "blocked",
+  "status": "dead",
   "stage": "desk",
   "next": "final",
-  "updated": "2026-12-21T02:29:19Z",
+  "updated": "2026-12-24T01:32:49Z",
   "branch": "main",
   "where": "github",
   "agent": "flash",
@@ -100,5 +105,6 @@
     "failovers": 0,
     "finished": "2026-12-21T02:24:21+00:00",
     "kind": "premarket"
-  }
+  },
+  "dead_why": "stale: dated 2026-12-21, more than 3 days old, left blocked at desk (MANDATORY legibility: cover headline lines overlap and marks obstruct subtitle; slide 3 follow renders a raw list literal. Desk FAIL and blind read 3/5 after two rounds. Audit FAIL 7: Type ladder, Cov)"
 }
