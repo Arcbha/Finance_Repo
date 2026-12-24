@@ -89,7 +89,20 @@ def named_clauses(text, carry=False):
 def names(clause):
     # "Tuesday's" is a day, not an owner, and "AI" owns no figure: "Nvidia was one of the biggest drags, with shares of the
     # artificial intelligence (AI) chipmaker falling 5.3%" is Nvidia's fall (2026-12-23: the lead story's fact was dropped)
-    return {w.strip(".'’") for w in NAME.findall(clause) if re.sub(r"['’]s$", "", w.strip(".'’")) not in NOT_NAME | {"AI"}}
+    return {w.strip(".'’") for w in NAME.findall(clause) if re.sub(r"['’]s$", "", w.strip(".'’")) not in NOT_NAME | {"AI"} | MEASURES}
+
+
+# what is measured, never whose it is: "For the financial year 2027, it estimates revenue of €43 million, EBITDA of €14 million" lost its
+# company to a company called EBITDA, and a correct fact was dropped (evening-2026-12-21-v3, E-236). It must be the same measure instead
+MEASURES = {"EBITDA", "EBTIDA", "EBIT", "PAT", "PBT", "EPS", "AUM", "NPA", "NPAs", "GNPA", "NNPA", "CAGR", "GMV"}
+MEASURED = re.compile(r"\b(?:" + "|".join(sorted(MEASURES)) + r")\b")
+OTHER_MEASURE = re.compile(r"\b(?:revenue|turnover|sales|income|net profit|loss|debt|order book)s?\b", re.I)
+
+
+def same_measure(a, b):
+    """the clauses speak of the same EBITDA, PAT …; a source's EBITDA is never a post's revenue"""
+    mine, theirs = ({"EBITDA" if x == "EBTIDA" else x for x in MEASURED.findall(c)} for c in (a, b))
+    return bool(mine & theirs) if mine else not (theirs and OTHER_MEASURE.search(a) and not OTHER_MEASURE.search(b))
 
 
 # one name, many spellings (2026-12-18 discovery bench: 0 of 9 facts verified — the fact said "FIIs", the source "foreign
@@ -175,8 +188,8 @@ def same_number(a, b):
 def match(f, refs, strict=False):
     """the reference figures that state f's number — narrowed to f's own name when the number belongs to several names
     (strict: a named figure must be the same name's in the reference)"""
-    cands = [r for r in refs if same_number(r["num"], f["num"])]
-    named = [r for r in cands if f["names"] & r["names"]]
+    cands = [r for r in refs if same_number(r["num"], f["num"]) and (not strict or same_measure(f["clause"], r["clause"]))]
+    named = [r for r in cands if f["names"] & r["names"] or MEASURED.search(f["clause"]) and same_measure(f["clause"], r["clause"])]
     if strict and f["names"]:
         # the owner may be named a clause away in the source ("Foreign investors were net sellers, offloading ₹3,000 crore")
         return named

@@ -568,7 +568,7 @@ def review_findings(d, spec, export=""):
             continue
         out.append(finding(art_owner(d, spec, n, f"{line} {why}") if owner == "copy" and seen else owner, f"reader: “{line}” — {why}", n))
     given = finished_words(d, spec)
-    for r in cold_read.told_twice(rec):
+    for r in cold_read.told_twice(rec, d):
         told = str(r.get("figure", ""))
         fig = repair.numbers(told) if len(re.findall(r"[A-Za-z]{2,}", told)) <= 3 else set()     # a repeated idea names dates too
         at = [n for n in sorted({x for x in r.get("slides") or [] if isinstance(x, int)}, reverse=True)

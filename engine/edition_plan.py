@@ -24,7 +24,8 @@ The angle: {angle}
 These rules replace the roundup and pre-market rules above:
 - Every slide is about this one subject and adds a layer: 2 the number that makes it matter, 3 what happened, 4 how it works,
   5 what most coverage missed, 6 the evidence (history, peers, trend), 7 what it means and what to watch, with dates.
-- "picks" are the 3-6 facts the post stands on. A fact may carry two slides when each prints different figures from it.
+- "picks" are the 3-6 facts the post stands on. A fact carries a second slide only when
+  every other fact has a slide of its own, and then each prints different figures and makes a different point: name the deal once.
 - Pick a story shape and follow its spine: {shapes}. Resting, do not use: {resting}.
 - Every company by a name of two words or more, everywhere, the caption too ("Kalyan Jewellers", never "Kalyan").
   Initials every reader knows ("NSE") may stand for the long name once a slide has printed it in full.
@@ -216,6 +217,23 @@ def left_to_words(plan, problem):
     return top + BODY_ROOM <= int(m[3])
 
 
+def waiting(slug, plan):
+    """one fact on two slides while a confirmed fact has none: the reader hears the deal twice and the post stops at its last review
+    (evening-2026-12-21-v3: F01 on slides 2 and 4, three reviews, E-236)"""
+    import editorial_coordinator as ec
+    try:
+        facts = set(ec.fact_index((flow().ROOT / "studio/carousels" / slug / "notes.md").read_text()))
+    except OSError:
+        return []
+    told = {}
+    for s in plan["slides"][1:-1]:
+        told.setdefault(s.get("cite"), []).append(s["n"])
+    free = sorted(x for x in facts - set(told) if re.fullmatch(r"F(?!9\d)\d+", x))
+    twice = [(k, ns) for k, ns in told.items() if k in facts and len(ns) > 1]
+    return [f"slide {ns[-1]}: {k} is already slide {ns[0]}'s fact, and {', '.join(free[:3])} {'has' if len(free) == 1 else 'have'} no slide: tell one of those"
+            for k, ns in twice[:len(free)]]
+
+
 def blocking(slug, plan):
     from carousel import short_names
     deep, slides, out = plan["deep"], plan["slides"], []
@@ -228,6 +246,7 @@ def blocking(slug, plan):
     if deep.get("lens") == "stock" and not names:
         out.append("deep: companies must hold the company's full listed name")
     said = [(s["n"], x) for s in slides for x in lines(s)]
+    out += waiting(slug, plan)
     out += [x.replace("slide caption", "caption", 1) for x in short_names(names, said, str(plan.get("caption") or ""))]
     out += [f"slide {n}: \"{x}\" is an outline label, say what happened" for n, x in said if scaffold(x)]
     heads = {s["n"]: str(s.get("heading") or "").replace("*", "").strip() for s in slides}

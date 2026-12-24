@@ -426,7 +426,7 @@ def defects(data, gates=()):
 
 def save_defects(slug, data, gates=()):
     d = folder(slug)
-    found = defects({**data, "repeats": told_twice(data)} if reviewer_words.on(slug) else data, gates)
+    found = defects({**data, "repeats": told_twice(data, d)} if reviewer_words.on(slug) else data, gates)
     (d / "review.json").write_text(json.dumps({"slug": slug, "export": export_hash(d)[:16], "defects": found}, indent=1,
                                               ensure_ascii=False) + "\n")
     print(f"{len(found)} finding(s), by slide → studio/carousels/{slug}/review.json")
@@ -550,14 +550,30 @@ def save(slug, data, reader="unknown"):
     return rec
 
 
-def told_twice(rec):
+def introduces(s, phrase):
+    """the slide prints this only to say who a company is: "AE Group, a Spanish aircraft-parts maker" (every slide has to: a reader never guesses)"""
+    flat = lambda x: re.sub(r"[^a-z0-9,]+", " ", str(x or "").lower())  # noqa: E731
+    text = flat(" ".join(json.dumps(s[k], ensure_ascii=False) for k in ("heading", "dek", "copy", "rows", "items", "bullets") if s.get(k)))
+    p = re.sub(r"^(?:an?|the) ", "", flat(phrase).strip())
+    return bool(p) and not re.search(r"\d", p) and text.count(p) == 1 and bool(re.search(rf", (?:an?|the) {re.escape(p)}\b", text))
+
+
+def told_twice(rec, d=None):
     """the reader's repeats, without the two follow calls: the house puts one on slide 3 and one on the last slide of every post
     (engine/CAROUSEL.md § Slide 3), and the repair was asked to remove the one on slide 3 (premarket-2026-12-23, E-164). Nor the cover
     and the ONE body slide that tells its story: the cover previews it (the audit's own rule, editorial.post_repeat_issues; E-168)"""
     def preview(r):
         at = {x for x in r.get("slides") or [] if isinstance(x, int)}
         return len(at) == 2 and 1 in at
-    return [r for r in rec.get("repeats") or [] if not preview(r) and not re.match(r"\W*follow\b[^\d]*$", str(r.get("figure") or ""), re.I)]
+    slides = []
+    if d and (Path(d) / "carousel.json").is_file():
+        slides = json.loads((Path(d) / "carousel.json").read_text()).get("slides") or []
+
+    def telling(r):                                 # without the slides that only introduce the company by it (test 39, E-236)
+        at = [x for x in r.get("slides") or [] if not (isinstance(x, int) and 1 < x <= len(slides) and introduces(slides[x - 1], r.get("figure")))]
+        return r if len(at) == len(r.get("slides") or []) else {**r, "slides": at}
+    kept = [t for r in rec.get("repeats") or [] for t in [telling(r)] if t is r or len(t["slides"]) > 1]
+    return [r for r in kept if not preview(r) and not re.match(r"\W*follow\b[^\d]*$", str(r.get("figure") or ""), re.I)]
 
 
 def verdict(d, rec):
@@ -567,7 +583,7 @@ def verdict(d, rec):
             out.append(f"the reader could not say {k} in a sentence")
     for c in rec.get("confusions") or []:
         out.append(f"slide {c.get('slide')}: ‘{str(c.get('line', ''))[:60]}’ — {str(c.get('why', ''))[:90]}")
-    for r in told_twice(rec):
+    for r in told_twice(rec, d):
         out.append(f"slides {r.get('slides')}: {r.get('figure')} told twice")
     try:
         if int(rec.get("score") or 0) < PASS_SCORE:

@@ -137,3 +137,15 @@ def test_a_saved_second_review_with_only_confusions_is_not_bought_again(tmp_path
     assert (log.count("review") > before) == bool(paid)
     if not paid:
         assert rows[-1].step == "done" and rows[-1].status == "done"
+
+
+def test_saying_who_a_company_is_tells_nothing_twice(tmp_path):
+    """"AE Group, a Spanish aircraft-parts maker" on slide 2 was a repeat of slide 4's story (test 39, E-236)"""
+    import cold_read
+    told = {"repeats": [{"slides": [1, 2, 4], "figure": "Spanish aircraft-parts maker"}]}
+    slides = [{}, {"dek": "This would buy AE Group, a Spanish aircraft-parts maker."}, {}, {"copy": ["AE Group is a Spanish aircraft-parts maker."]}]
+    (tmp_path / "carousel.json").write_text(json.dumps({"slides": slides}))
+    assert cold_read.told_twice(told) and not cold_read.told_twice(told, tmp_path)
+    both = {"repeats": [{"slides": [2, 3, 4], "figure": "Spanish aircraft-parts maker"}]}
+    assert cold_read.told_twice(both, tmp_path)[0]["slides"] == [3, 4]
+    assert cold_read.told_twice({"repeats": [{"slides": [2, 4], "figure": "€90.82 million"}]}, tmp_path)
