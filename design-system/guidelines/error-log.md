@@ -2244,3 +2244,10 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - **Symptom:** test 33's fourth run (premarket-2026-12-17-v2) bought its cover options, took option a (the editor's 380×210 picture, mode keep) and stopped at the art stage: the cover render failed "Picture resolution", 1520×840 shown at 1080×1350 (needs a short side of 2160).
 - **Cause:** `engine/upscale.py --min-short` stopped at ×4, and `cover_build.sharpen` reused any `-x<need>.png` already there without checking its size. studio/UPSCALE.md step 2 (a second pass when ×4 is still short) was never in code.
 - **Rule:** past ×4 a second Real-ESRGAN pass runs on the first, brought down to a quarter of the target so it lands on it (max ×16); `sharpen` makes an existing copy again when it is short of the size. Test: `engine/test_upscale_passes.py`.
+
+## E-234 · 2026-12-24 · The first re-cut a review judged was refused, and the next one moved even more
+- Symptom: evening-2026-12-21-v3's bought wing rose through the dek. The review refused the cut to its turn, then the whole take, though a cut that
+  stops below the dek was free and never tried.
+- Cause: `engine/loop_cut.py` offered the cuts widest first, and a post ends with its still after two refusals.
+- Rule: the tamest first: up to the words, to the turn, the opening, the whole take last.
+- Check: `engine/test_loop_ghost.py`.
