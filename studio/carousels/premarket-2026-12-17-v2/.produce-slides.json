@@ -1,26 +1,22 @@
 {
   "step": "slides",
-  "status": "failed",
-  "problems": [
-    "slide 6 as written: {\"kicker\": \"Buyback price limit\", \"heading\": \"Patanjali Foods sets ₹400 buyback ceiling\", \"dek\": \"For Patanjali Foods shareholders, that’s above Wednesday’s close.\", \"copy\": [\"A buyback is a company buying back its own shares. Watch for the offer date in the coming days.\"]}",
-    "3 DeepSeek call(s), 4053 in / 1684 out → carousel.json",
-    "STILL FAILING (repair.py / a fix stage takes these): slide 6: ₹400 is already on slide 4: this slide looks ahead, so say what to watch and why, without that figure"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "deepseek",
-      "seconds": 13.7,
-      "rc": 3
+      "seconds": 7.2,
+      "rc": 0
     }
   ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-17-v2/facts.json": "c078df3c1a778559752f04d3d92133513f4862f59a0046524cddc2c971bc87a9",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-17-v2/carousel.json": "cb75f22d178cee0f639c74437ee9698e7487f1affc0497fd7394f37d92c335a3"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-17-v2/carousel.json": "1ef7e9672e38484e03f72b42e0044edc3256018c00d8e5a068b7ba1678d053da"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-17-v2/carousel.json": "cb75f22d178cee0f639c74437ee9698e7487f1affc0497fd7394f37d92c335a3"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-17-v2/carousel.json": "1ef7e9672e38484e03f72b42e0044edc3256018c00d8e5a068b7ba1678d053da"
   },
-  "at": "2026-12-24T05:17:39+00:00",
-  "req": "build-20261224-103419-premarket-2026-12-17-v2",
-  "attempt": "51515339975.1"
+  "at": "2026-12-24T06:16:11+00:00",
+  "req": "build-20261224-114120-premarket-2026-12-17-v2",
+  "attempt": "51524341989.1"
 }

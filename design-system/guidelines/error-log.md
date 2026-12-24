@@ -1973,6 +1973,16 @@ exports, made after a repair round, with only reader confusions left, finishes t
   post also takes up the last answer first.
 - **Check:** `engine/test_repair_round.py` (last two).
 
+## E-199 · 2026-12-24 · A corrected headline one line too long sent the flow reel back to the planner
+**Symptom.** The first live code-built reel (flow-2026-12-24, TCS) passed facts, words and layout, then stopped at the desk; the planner
+rebuilt it with 111 DeepSeek requests and 2.72M Sol tokens.
+**Cause.** The desk rightly asked for "other running costs" in the headline and sent one, but its first line had 38 characters against
+a limit of 32 the desk was never told. The code refused it and stopped. The words "running costs" were also the code's own.
+**Rule.** Code breaks a model's headline into lines; a line's length is never a reason to refuse it. A corrected headline that fails a real check
+is replaced by the code's own, and the desk judges that. The code's own headline names a band exactly as the chart does.
+**Check.** `test_the_desks_headline_is_broken_into_lines_or_replaced_by_code`, `test_the_codes_own_headline_fits_every_company_and_names_the_band`
+(engine/test_flow_build.py).
+
 ## E-196 · 2026-12-24 · "Revenue rose 5%" was refused as "% of what?", and the rule taught "1.3% of its value"
 - Symptom: test 21's sixth try (premarket-2026-12-18-v2): the desk's own replacement for slide 3, "Consulting revenue rose 5% in the quarter ended 30 November, …", was refused by the copy rule "% of what?". The same rule had pushed the writer to "Gold climbed 1.3% of its value from the earlier trading level", which the reader called muddled twice.
 - Cause: `carousel.english_problems` wanted the word "of" in every sentence with a %, so a move (rose 5%) counted as a share with no base.
@@ -2155,3 +2165,8 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
   opening. `poster.py loop` takes the first cut that passes its checks; a refusal by the review gets the next one (`motion.cut`); with no cut left
   the post keeps its still as needs-repair. No check was loosened. On the 31 clips saved in git, 23 have a cut that passes.
 - Check: `engine/test_loop_ghost.py`, `engine/test_repair_round.py`, `engine/test_still_cover.py`.
+
+## E-219 · 2026-12-24 · The closing headline's figure was refused on the slide that cannot change it
+- Symptom: test 33 (premarket-2026-12-17-v2) stopped at slide words after 3 DeepSeek requests: the plan's closing headline "Patanjali Foods sets ₹400 buyback ceiling" was refused because slide 4's body said "It offers up to ₹400 per share".
+- Cause: early_checks.closing put every repeated figure on the closing slide, but its headline and dek are the plan's; the words call may only rewrite bodies.
+- Rule: a figure the closing slide's headline or dek states, which the earlier slide holds only in a body line, goes back to that earlier slide ("leave it out of this slide's body"); a figure in both headlines stays a closing-slide problem. Test: engine/test_early_checks.py.

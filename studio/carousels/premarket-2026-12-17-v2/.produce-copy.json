@@ -1,0 +1,24 @@
+{
+  "step": "copy",
+  "status": "failed",
+  "problems": [
+    "✗ slide 4: ₹400 is in the closing slide's headline: leave it out of this slide's body and keep the rest of the line",
+    "4/5 slide(s) valid"
+  ],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 0.6,
+      "rc": 3
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-17-v2/carousel.json": "1ef7e9672e38484e03f72b42e0044edc3256018c00d8e5a068b7ba1678d053da"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-17-v2/carousel.json": "1ef7e9672e38484e03f72b42e0044edc3256018c00d8e5a068b7ba1678d053da"
+  },
+  "at": "2026-12-24T06:16:14+00:00",
+  "req": "build-20261224-114120-premarket-2026-12-17-v2",
+  "attempt": "51524341989.1"
+}

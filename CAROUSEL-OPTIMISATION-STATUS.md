@@ -1,7 +1,7 @@
 # Carousel optimisation: status
 
 Master plan: Archit's Carousel Optimisation Plan (2026-12-24). This file is how the work resumes after a restart. One editor: the
-"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 10:55 IST.
+"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 11:40 IST.
 
 ## Targets (per finished carousel, all attempts, repairs and restarts counted)
 
@@ -25,14 +25,14 @@ Sonnet full review about 48K; Opus cover call about 27K; DeepSeek facts + slide 
 
 | # | Point | Owner | State |
 |---|---|---|---|
-| 1 | Reconcile 543K (midday post) with the 662,840 that the 11 build receipts add up to | Shrink the Sonnet review and track post cost | open |
+| 1 | Reconcile 543K (midday post) with the 662,840 that the 11 build receipts add up to | Shrink the Sonnet review and track post cost | done: 662,840 is right (DeepSeek 72,802, Sol 158,218, Opus 27,433, Sonnet 404,387); step rows missed 3 Sonnet rechecks (53,139) and most DeepSeek calls (66,826). 535,547 since its last fresh start. studio/post-tokens.json has the right total |
 | 2 | Every compatible switch on together for the five validation posts | Optimise Sol, Sonnet and Opus usage | `validation` in model-routing.json names the posts and every list a post of its kind must be in; engine/test_validation_set.py fails a missing one. Pre-market: 14 phases + 4 trial lists, test 33 has all. Edition list to be filled by Cut midday and evening post costs |
 | 3 | Measured savings kept apart from estimates | this file | see the two lists below |
 | 4 | Finish in one build, without repeated repairs | Optimise Sol, Sonnet and Opus usage | attempts per finished post is the first number read after every build |
 | 5 | Cover motion reliable without buying repeated clips | Prepare tomorrow's 7:00 AM pre-market setup | open; 0 of the last 4 bought clips accepted |
-| 6 | The token ledger visible and correct in RM Inbox | Shrink the Sonnet review and track post cost | open |
+| 6 | The token ledger visible and correct in RM Inbox | Shrink the Sonnet review and track post cost | RM Inbox reads studio/post-tokens.json, which now holds the right totals |
 | 7 | Fresh unpublished stories, no waiting for publish times | Optimise Sol, Sonnet and Opus usage (order) | queue: test 33 premarket-2026-12-17-v2 → evening-2026-12-21-v3 (Belrise) → postmarket-2026-12-21-v2 → midday-2026-12-17-v2 → midday-2026-12-19-v2. Posts dated before 17 Dec are judged by older copy rules, so none are used |
-| 8 | Development-session consumption tracked apart; little reloading, polling and shell | Shrink the Sonnet review… (tracking); every thread | one scheduled check per build instead of polling |
+| 8 | Development-session consumption tracked apart; little reloading, polling and shell | Shrink the Sonnet review… (tracking); every thread | 21–24 Dec 10:45 IST: 1.23B tokens over 14 development sessions, 97 % of it rereading the conversation (PR 565 stores it apart from post costs). One scheduled check per build instead of polling |
 
 ### Measured savings (paid or recorded runs)
 
@@ -50,6 +50,10 @@ Sonnet full review about 48K; Opus cover call about 27K; DeepSeek facts + slide 
 - Deep-dive second Sol call skipped when the words call fixes the faults anyway (PR 537): one free replay.
 
 Test 33 is the first fresh paid post with all of these on together.
+
+### Test 33, first run (premarket-2026-12-17-v2, 10:44–10:47 IST)
+
+Stopped at slide words: 32,566 tokens (Sol 16,982 in 2 calls, DeepSeek 15,584 in 5), $0.003. The plan's closing headline printed ₹400, which slide 4's body also had, and the rule sent the fix only to the closing slide, which the words call may not change. Fixed in PR 563 (E-219). Compared with test 21's first fresh run (Sol 18,583 + 17,378 = 35,961 for plan and correction): Sol plan + correction 16,982, **measured −53 %** with 21_lean_plan. Rerun from slides after Belrise.
 
 ## Plan steps
 
@@ -86,7 +90,7 @@ Test 21 lane: 509 earlier-day intake · 516 market rows in the fact table · 522
 
 Review PASS (score 5, desk PASS, nothing open); stopped at the sign-off because a short look's empty answer wiped slide 3's sentence (fix and test 32 queued, sign-off only). Sonnet 52,094 in 3 short looks (26,062 for four slides, 13,846, 12,186; 6 requests); no Sol, Opus, DeepSeek, picture or clip. Before, tests 22–30: 6 full reviews ≈ 50K each.
 
-Test 32 (sign-off fix, PR 554) ended 09:58 IST: **done, publish ready, no open issues**, no model call, nothing bought. First post to finish clean. Whole post over tests 22–32: Sol 158,218 (8 calls), Sonnet ≥ 351,248 (12 calls, 3 rows without counts), Opus 27,433 (1), DeepSeek 5,976 (5 recorded; post_cost counts 21 requests), media $0.237: about 543,000 tokens, five times the target. Proves quality, not efficiency; does not count toward five fresh in a row. (post_cost.py also adds the original 21 Dec post's 3 production runs to this slug; left out here.)
+Test 32 (sign-off fix, PR 554) ended 09:58 IST: **done, publish ready, no open issues**, no model call, nothing bought. First post to finish clean. Whole post over tests 22–32: Sol 158,218 (8 calls), Sonnet ≥ 351,248 (12 calls, 3 rows without counts), Opus 27,433 (1), DeepSeek 5,976 (5 recorded; post_cost counts 21 requests), media $0.237: 662,840 tokens over 11 builds (corrected from 543K: step rows missed 3 Sonnet rechecks and most DeepSeek calls), six times the target. Proves quality, not efficiency; does not count toward five fresh in a row. (post_cost.py also adds the original 21 Dec post's 3 production runs to this slug; left out here.)
 
 ## Remaining issues, ranked by tokens
 

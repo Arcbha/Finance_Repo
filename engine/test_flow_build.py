@@ -231,6 +231,29 @@ def test_desk_fix_is_one_round(stage):
     assert fb.main(["run", SLUG]) == 1 and seen["desk"] == 2 and seen["render"] == 0
 
 
+@pytest.mark.parametrize("lines", [["Tata Consumer Products spends {fig}", "of every ₹100 on this one line"],      # 38 characters, limit 32
+                                   ["Tata Consumer spends ₹1", "of every ₹100"]])                               # a figure that is not the finding's
+def test_the_desks_headline_is_broken_into_lines_or_replaced_by_code(stage, lines):
+    """flow-2026-12-24: the desk's corrected headline was one line too long, and the reel went to the planner"""
+    d, seen, mp = stage
+    b, point = fb.figures(SLUG, reel())
+    fig = fb.money({**b["in"], **b["out"]}[point], b)
+    fix = {"verdict": "FIX", "problems": ["unclear"], "title": [x.format(fig=fig) for x in lines]}
+    mp.setattr(fb, "desk", judge(seen, fix, {"verdict": "PASS"}))
+    assert fb.main(["run", SLUG]) == 0 and seen["desk"] == 2 and seen["render"] == 1
+    title = fb.rj(d / "flow.json")["title"]
+    assert not fb.title_problems(title, "Tata Consumer", ["Tata Consumer"], point, b, 32) and fig in " ".join(title)
+
+
+def test_the_codes_own_headline_fits_every_company_and_names_the_band():
+    b = {**fb.bands(PACK, reel()["filing"], "B")}
+    for c in fb.rj(fb.ROOT / "studio/flowviz/recall.json")["companies"]:
+        for point in b["out"]:
+            t = fb.plain_title([fb.short(c["name"]), *c["match"]], point, b, 25)
+            assert len(t) <= 3 and max(map(len, t)) <= 25, t
+    assert "other running costs" in " ".join(fb.own_title("TCS", "running", b, 25))
+
+
 def test_a_wrong_figure_never_reaches_the_video(stage, capsys):
     d, seen, mp = stage
     mp.setattr(fb, "desk", judge(seen, {"verdict": "PASS", "figures_wrong": ["₹8.4 staff"]}))
