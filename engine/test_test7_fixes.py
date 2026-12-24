@@ -40,3 +40,16 @@ def test_follow_accent_ignores_the_follow_sentence_tail():
     import inspect
     src = inspect.getsource(carousel.follow_accent)
     assert "tail" in src and "w not in tail" in src
+
+
+def test_a_follow_line_the_whole_page_read_skips_is_still_found(tmp_path):
+    """slide 3 of midday-2026-12-17-v2 (E-300): plain bold type, skipped by the page read, "not found on the render\""""
+    import shutil
+    import pytest
+    pytest.importorskip("pytesseract")
+    if not shutil.which("tesseract"):
+        pytest.skip("no tesseract here")
+    d = tmp_path / "midday-2026-12-17-v2"
+    (d / "out").mkdir(parents=True)
+    shutil.copy(Path(__file__).parent / "fixtures/follow-line-missed.png", d / "out/03.png")
+    assert carousel.follow_accent(d) == []
