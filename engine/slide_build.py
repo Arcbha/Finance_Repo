@@ -248,7 +248,7 @@ def problems(n, s, prev, nxt, pack, allowed):
     if held:
         out.append(f"fact {', '.join(held)} is not verified by two sources: it never goes on screen")
     source = json.dumps([r.get("text") for r in rows] + [s.get("fact") or ""], ensure_ascii=False)
-    from editorial_coordinator import INDEX_NAME            # "Nifty 50" names an index, it is no figure (E-230)
+    from editorial_coordinator import INDEX_NAME            # "Nifty 50" names an index, it is no figure (E-260)
     new = repair.numbers(INDEX_NAME.sub(r"\1", json.dumps(public(s), ensure_ascii=False))) - repair.numbers(source)
     if new:
         out.append(f"figure(s) {sorted(new)[:4]} are not in this slide's fact rows")
@@ -428,7 +428,7 @@ def plain_terms(slug, spec, pack, allowed):
             return v if re.search(r"(?i)price[- ]to[- ]earnings", v) else re.sub(r"\bP/E\b", "price-to-earnings", v)
         return [plain(x) for x in v] if isinstance(v, list) else {k: plain(x) for k, x in v.items()} if isinstance(v, dict) else v
     for n, s in enumerate(spec["slides"][:-1], 1):
-        # "Q2 margin" for the fact's "in the second quarter": the 2 was refused as a figure the fact does not hold (test 36, E-230)
+        # "Q2 margin" for the fact's "in the second quarter": the 2 was refused as a figure the fact does not hold (test 36, E-260)
         told = {q for q, w in QUARTER.items() if re.search(rf"(?i)\b{w}[- ]quarter\b", str(s.get("fact") or "")) and f"Q{q}" not in str(s.get("fact"))}
         for k in ("heading", "dek", "copy", "rows", "bullets", "items", "lockedCopy") if told else ():
             if k in s:
@@ -680,7 +680,7 @@ def shorten(spec, n, check):
     over the limit (55 words of 50) and the post stopped (E-180)"""
     s = spec["slides"][n - 1]
     dek, spare = str(s.get("dek") or ""), re.compile(r" (?:on paper|currently|overall|as well|still)\b(?=[ .,;])")
-    if spare.search(dek):                   # one word over: the dek's empty words first (E-230, the reviewer's own dek in E-233)
+    if spare.search(dek):                   # one word over: the dek's empty words first (E-260, the reviewer's own dek in E-233)
         s["dek"] = spare.sub("", dek)
         if visible_words(s) <= copy_limit(s) and not check():
             if (s.get("lockedCopy") or {}).get("dek") == dek:
@@ -966,7 +966,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         if not fails and not (unclear and rnd == 0):
             break
     for n in sorted(fails or {}):          # the plan's own line passed Sol's checks: better than stopping the post (E-186)
-        s = spec["slides"][n - 1]              # its table or list too: tests 35 and 36 threw a good table away for three bad ones (E-230)
+        s = spec["slides"][n - 1]              # its table or list too: tests 35 and 36 threw a good table away for three bad ones (E-260)
         key = {"rows": "rows", "bullets": "bullets", "numbered": "items"}.get(s.get("block"), "copy")
         own = start[n].get(key)
         if s.get("lockedCopy") and start[n].get("block") in (s.get("block"), None, "") and own and own != s.get(key):

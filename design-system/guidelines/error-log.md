@@ -2227,7 +2227,7 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Rule: a finding that names its own remedy is settled by code (`engine/settle_words.py`) after each answer; a change that opens a new finding is taken back.
 - Check: engine/test_settle_words.py. The same sessions now send 16 slides back, none a third time.
 
-## E-230 · Three rewrites replaced a table that was already right (2026-12-24)
+## E-260 · Three rewrites replaced a table that was already right (2026-12-24)
 - **Symptom:** test 36 (evening-2026-12-21-v3) stopped on slide 6 alone: "figure(s) ['2', '2022'] are not in this slide's fact rows" and "'margin' unexplained". The plan's own table on that slide passed every check; only its picture prompt was missing.
 - **Cause:** the fallback to the plan's own words (E-186) covered paragraphs, not tables or lists. "Q2" was read as the figure 2, and "margin" behind a digit was not completed.
 - **Rule:** when rewrites keep failing, the plan's own body of any kind is used if it passes. A quarter is written in words when the fact says it in words.
