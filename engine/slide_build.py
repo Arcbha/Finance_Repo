@@ -323,7 +323,7 @@ def check_all(spec, nums, pack, allowed):
         if n_ > carousel.BODY_WORDS:
             bad.setdefault(n, []).append(f"{n_} words on the slide under the dek (≤ {carousel.BODY_WORDS})")
     if early_checks.on(spec.get("slug")):
-        for n, p in early_checks.words(sl).items():
+        for n, p in early_checks.words(sl, spec["slug"]).items():
             if n in nums:
                 bad.setdefault(n, []).extend(x for x in p if x not in bad.get(n, []))
         import clear_copy

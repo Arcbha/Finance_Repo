@@ -22,6 +22,8 @@ def copy_issues(lines):
         return len(line.split()) >= 5 and not re.search(r"%\s+vs\s+(?:open|previous close)", line, re.I)
 
     for i, line in enumerate(lines):
+        if re.search(r"%\s+vs open$", line, re.I):       # the post-market close's own row: its heading or dek must tell one of these moves (E-220)
+            continue
         if re.search(r"\b(?:heat leaves (?:the )?chips?|(?:the )?chip is cooling|(?:AI|tech) trade let go|trigger got stuck)\b", line, re.I):
             issues.append(f"replace the metaphor with who did what: {line[:65]}")
         if re.search(r"\b(?:the )?(?:Fed|Federal Reserve) is (?:the )?(?:(?:US|U\.S\.|America)[’']?s? )?central bank\b", line, re.I):
