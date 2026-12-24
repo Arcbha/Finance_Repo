@@ -110,3 +110,37 @@ Why: The figures and dates match the pack, but slide 4's headline can mislead an
 Cold read: FAIL — 3 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 3 fixes
+
+## Final · combined review (2026-12-24T04:07:45+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 4b22b90424ca6dfa
+
+- Fix slide 5: Replace the garbled body sentence about the 'whole dollar total' with a plain comparison against the other companies whose lock-ins end.
+
+Why: The figures and dates match the pack, but slide 5's body mixes a 'dollar total' with a rupee headline and calls companies 'unlocks', which a newcomer cannot easily follow.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 2 fixes
+
+## Final · combined review (2026-12-24T04:09:19+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 14d578aab2793c8f
+
+
+Why: Slide 5's figures match the confirmed facts and the garbled comparison is now plain; the only help offered is saying which prices the total uses.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-24T04:10:45+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 0a1a2d8cd92bb52a
+
+
+Why: Slide 5's ₹6.6 lakh crore matches F05, and the rewritten dek and body make clear what the total covers, when it was priced and that an unlock only permits selling.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS

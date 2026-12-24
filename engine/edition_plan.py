@@ -34,6 +34,11 @@ These rules replace the roundup and pre-market rules above:
   here. A rise or fall says from what and when in the same line ("up 552% on its IPO price"). "who" is a group with a name on that
   slide ("early owners of National Stock Exchange of India shares"), never bare "stockholders" or "early investors". A total that adds two
   companies comes after both were introduced. Each point is made on one slide only. An openLine is a whole plain sentence.
+- Count the words before you answer: a dek of 22 words at most in one or two sentences, a heading of 10 at most. The subject's own trade
+  word ("lock-in") stands in a heading or dek only where that same slide says what it does; elsewhere use plain words ("selling opens").
+- One currency for totals the reader compares: a part in ₹ after a whole in $ is lost, so say the whole in both when a FACT holds both,
+  or print no part "of the total". When one company has two dates, the second headline says it is the second or the larger one.
+  Start with the point itself, never with "here is the key point" or "the key thing is".
 - No headline that counts ("Three reasons", "Watch two dates"). No outline words as a headline or label ("The twist", "What to watch").
 Add to the JSON object:
  "deep": {{"lens": "<{lenses}>", "shape": "<shape>", "shapeWhy": "<why this story fits it, one line>",
@@ -169,7 +174,43 @@ def check(slug, plan, found):
     if not isinstance(plan.get("deep"), dict):
         return found + ["deep: the deep-dive part is missing"]
     must = found + blocking(slug, plan)
+    if must and all(left_to_words(plan, x) for x in must):
+        for x in must:
+            print(f"· plan note (the slide words settle it): {x}")
+        return []
     return must + ([MISSED + x for x in taste(slug, plan)] if must else [])
+
+
+UP = re.compile(r"(?i)\b(?:is|are|was|were)\s+(?:up|down)\s+(?:by\s+)?(?:about\s+)?\d[\d,.]*%")   # "fell 6%" is an event: its slide names the day
+BASE = re.compile(r"(?i)\b(?:from|over|above|below|against|since|on|in|than|after|before|versus|vs|year|month|week|quarter|today|yesterday|ago|listing|debut)\b")
+UNDER = re.compile(r"(?i)\b(?:above|below|under|over) (?:their|its|the) (?:ipo|issue|offer) price\b")
+
+
+def unsized(line):
+    """"is up 552%" with nothing it is measured from, "were below their IPO price" with no size or date: the first two confusions of every
+    review of midday-2026-12-21-v2 (E-204). Both stand in the locked heading or dek, where only the planner can put them right"""
+    for sent in re.split(r"(?<=[.!?])\s+", str(line)):
+        m = UP.search(sent)
+        if m and not BASE.search(sent[m.end():]) and not BASE.search(sent[:m.start()]):
+            return "starting point"
+        if UNDER.search(sent) and not re.search(r"\d", sent):
+            return "size or date"
+    return ""
+
+
+BODY_ROOM = 8                     # words the slide words call needs under a heading and dek
+
+
+def left_to_words(plan, problem):
+    """the slide words call writes every body anew under the plan's heading and dek and is held to the same two rules: a trade word is
+    explained on the slide, and the slide keeps its word limit. They bought a second planner call on every plan of midday-2026-12-21-v2
+    (18,000-20,000 tokens each, E-206). They still go back with a repair the plan needs anyway"""
+    m = re.match(r"slide ([2-7]): (?:'[^']+' unexplained|(\d+) words on the slide \(≤ (\d+)\))", problem)
+    if not m or not m[2]:
+        return bool(m)
+    s = next((x for x in plan["slides"] if x.get("n") == int(m[1])), {})
+    top = sum(len(str(s.get(k) or "").split()) for k in ("heading", "dek"))
+    return top + BODY_ROOM <= int(m[3])
 
 
 def blocking(slug, plan):
@@ -187,6 +228,8 @@ def blocking(slug, plan):
     out += [x.replace("slide caption", "caption", 1) for x in short_names(names, said, str(plan.get("caption") or ""))]
     out += [f"slide {n}: \"{x}\" is an outline label, say what happened" for n, x in said if scaffold(x)]
     heads = {s["n"]: str(s.get("heading") or "").replace("*", "").strip() for s in slides}
+    out += [f"slide {n}: \"{x}\" says no {what}: a move or a level needs both what it is measured from and its size or date"
+            for n, x in said for what in [unsized(x)] if what]
     for rule in shapes().get("headlineRest") or []:
         pat = re.compile(rule["pattern"], re.I)
         used = any(pat.search(str(s.get("heading") or s.get("title") or "").strip()) for o in earlier(slug, rule["rest"]) for s in o["slides"])

@@ -40,6 +40,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 import early_checks  # noqa: E402
+import post_state  # noqa: E402
 import reviewer_words  # noqa: E402
 LEDGER = ROOT / "studio/cold-read-ledger.jsonl"
 FROM = "2026-12-17"
@@ -137,6 +138,23 @@ def motion_part(slug):
     return pdir, MOTION.format(strip=(own / "loop-strip.jpg").relative_to(ROOT), action=mo["action"], still=mo.get("still", "—"))
 
 
+def clip_seen(pdir):
+    return hashlib.sha256((pdir / "loop-strip.jpg").read_bytes()).hexdigest()[:16]
+
+
+def standing_motion(slug, data):
+    """a clip that passed is not judged anew while it is the same clip: test 30 of midday-2026-12-21-v2 failed one that had passed three
+    times, and a second clip would have been bought (E-200)"""
+    got, mo = motion_part(slug), data.get("motion")
+    review = str((mo or {}).get("review") or "") if isinstance(mo, dict) else ""
+    if not got or not review or review.lower().startswith("pass"):
+        return
+    was = json.loads((got[0] / "poster.json").read_text()).get("motion") or {}
+    if was.get("reviewed") == clip_seen(got[0]) and str(was.get("review") or "").lower().startswith("pass"):
+        print(f"Cover loop: this same clip passed before; that look stands (now said: {review[:200]})")
+        data["motion"] = {"review": was["review"], "now": review[:300]}
+
+
 def save_motion(slug, mo):
     """PART 4's verdict → poster.json motion.review (read by the audit's "Cover motion reviewed")"""
     got = motion_part(slug)
@@ -145,7 +163,7 @@ def save_motion(slug, mo):
         return None
     pj = got[0] / "poster.json"
     p = json.loads(pj.read_text())
-    p.setdefault("motion", {})["review"] = review
+    p.setdefault("motion", {}).update(review=review, reviewed=clip_seen(got[0]))
     pj.write_text(json.dumps(p, indent=1, ensure_ascii=False) + "\n")
     return review
 
@@ -521,7 +539,8 @@ def parse(text):
 
 def save(slug, data, reader="unknown"):
     d = folder(slug)
-    rec = {"export": export_hash(d), "reader": reader, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), **data}
+    rec = {"export": export_hash(d), "reader": reader, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), **data,
+           **post_state.basis(d)}
     (d / "cold-read.json").write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n")
     row = {"slug": slug, "at": rec["at"], "reader": reader, "score": data.get("score"),
            "confusions": len(data.get("confusions") or []), "repeats": len(data.get("repeats") or []),
@@ -570,7 +589,7 @@ def problems(d):
         return ["no fresh read — run `python3 engine/cold_read.py run <slug>` after the final render"]
     if rec.get("export") != current:
         return ["the fresh read is for older exports — the slides changed since; run `cold_read.py run <slug>` again"]
-    return ["fresh reader: " + x for x in verdict(d, rec)]
+    return ["fresh reader: " + x for x in verdict(d, rec)] + post_state.stale_facts(d, rec)
 
 
 def applies(slug, spec):
@@ -631,6 +650,7 @@ def run(slug):
         paid_calls.settle(folder(slug), [key], False)         # unreadable: the same review may be asked again
         raise
     paid_calls.settle(folder(slug), [key], not both or bool(data.get("desk") and data.get("freshness")))
+    standing_motion(slug, data)
     rec = save(slug, data, reply.get("model", "claude"))
     bad = verdict(folder(slug), rec)
     print("\n".join(bad) if bad else f"Fresh read: PASS (score {rec.get('score')}) — {rec['what']}")
@@ -759,15 +779,22 @@ def main(argv):
         print("\n".join(bad) or "Fresh read: PASS")
         return 1 if bad else 0
     import paid_calls
-    import recheck                       # after a repair round the second review looks at the changed slides only
+    import recheck
     d = folder(slug)
     passed = d / ".review-passed.json"   # this build's review passed these very slides, but its run died before the stage was noted
     now = {"req": paid_calls.request_id(), "export": export_hash(d) if exports(d) else ""}        # as done: no second look (E-145)
     if now["req"] and now["export"] and passed.is_file() and json.loads(passed.read_text()) == now and not problems(d) and not audit_gate(d):
         print("The review of these slides already passed in this build: no call")
         return 0
-    job = recheck.due(slug)
-    code = recheck.run(slug, job) if job else run(slug)
+    step = post_state.decide(slug)
+    post_state.note(slug, step)
+    print(f"Review: {step['action']} · {step['why']}")
+    if step["action"] in post_state.FREE:
+        code = recheck.stand(slug, step)
+    else:
+        code = recheck.run(slug, step) if step["action"] == "changed" else run(slug)
+        if code in (0, 1):
+            post_state.looked(slug, step)
     if code == 0 and now["export"]:
         paid_calls.write_json(passed, now)
     return code

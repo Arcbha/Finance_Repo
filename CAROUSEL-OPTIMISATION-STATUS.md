@@ -1,7 +1,7 @@
 # Carousel optimisation: status
 
 Master plan: Archit's Carousel Optimisation Plan (2026-12-24). This file is how the work resumes after a restart. One editor: the
-"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 09:14 IST.
+"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 10:05 IST.
 
 ## Targets (per finished carousel, all attempts, repairs and restarts counted)
 
@@ -28,7 +28,7 @@ Sonnet full review about 48K; Opus cover call about 27K; DeepSeek facts + slide 
 | 1 Consumption tracking | Shrink the Sonnet review and track post cost | PR 544 open (after 537): `python3 engine/token_ledger.py <slug>` or `--all`; reproduces 610,746 (midday) and 243,841 (chips) from receipts. Also phase `21_small_review` (test slugs): review estimated 23K vs 47–51K, under 10K for a two-slide recheck; unmeasured. Measure on the next build that needs a review anyway, and compare its findings with the last large review |
 | 2 State across requests, repair logic | Stop stale audits and duplicate runs | PR 547 open (E-210, after 537): engine/post_state.py keeps each review's files, pictures and facts; code picks reuse, repair first, changed slides only, full review or hold, and writes the reason before any call; a changed fact cancels its approvals; circular repairs stop; no request bought twice. Free replay of three stories: 11 of 18 full reviews would not have been bought. Unmeasured paid |
 | 3 Sonnet reviews and repairs | Shrink the Sonnet review…; Cut midday and evening post costs (PR 537) | PR 537 open: no review bought again for an unchanged picture; deep-dive plans skip the second Sol call when the words call fixes the faults anyway (E-201; one free replay passes in one call, projection only) |
-| 4 Offline replay suite | Find the next token and call leaks | PR 538 open: `python3 engine/carousel_replay.py` (~2 min, network blocked): 15 past faults, 5 real writing sessions, 21 behaviour cases; 41 passed, 0 external or paid calls. Run after any engine change. Found E-204 (dropping a repeated figure left "AMD fell of its value") |
+| 4 Offline replay suite | Find the next token and call leaks | PR 538 open: `python3 engine/carousel_replay.py` (~2 min, network blocked): 15 past faults, 5 real writing sessions, 21 behaviour cases; 41 passed, 0 external or paid calls. Run after any engine change. E-212: a sentence pointing at the page ("Indian futures follow below") is refused in drafts, repairs and the review's words; GIFT Nifty line ends "previous close of 25,488.00 for these futures". Found E-204 (dropping a repeated figure left "AMD fell of its value") |
 | 5 Sol planning ≤ 25K | Optimise Sol, Sonnet and Opus usage | PR 540 open: Codex's 9K built-in prompt and tools off, a correction with only the refused parts (test 21's correction prompt 5,728 → 2,843 tokens before overhead); on for evening-2026-12-21-v3 |
 | 6 DeepSeek ≤ 25K | Find the next token and call leaks | PR 538 open: 24 Dec live first build 25,048 tokens in 7 requests (corrections 9,300 of 15,300 slide-word tokens); slide words capped at 3 requests, corrections carry only the wrong words; free facts-to-done rehearsal 4 requests. Unmeasured paid. Repairs: told a word limit a little under what fits, code drops a bracket or side clause before asking again (24 Dec slide 7, one word over, cost 2 extra requests); E-211 code re-lays the cover's two lines when one is too wide (24 Dec: 2 good answers refused). 24 Dec repair rounds: 5 requests, 4 refused. Unmeasured paid |
 | 7 One deterministic validator | Find the next token and call leaks | PR 538 open: `engine/copy_contract.py` is the one reading of the word rules (first drafts, repairs, replay); `python3 engine/copy_contract.py <slug>` checks a saved post free |
@@ -50,18 +50,33 @@ Test 21 lane: 509 earlier-day intake · 516 market rows in the fact table · 522
   sentence was refused by "% of what?" (PR 533).
 - Midday tests 22–30: a Sol correction on every plan; full reviews bought again after small repairs (PR 537 for the second).
 
+## Midday test 31 (midday-2026-12-21-v2, from saved work, ended 09:44 IST)
+
+Review PASS (score 5, desk PASS, nothing open); stopped at the sign-off because a short look's empty answer wiped slide 3's sentence (fix and test 32 queued, sign-off only). Sonnet 52,094 in 3 short looks (26,062 for four slides, 13,846, 12,186; 6 requests); no Sol, Opus, DeepSeek, picture or clip. Before, tests 22–30: 6 full reviews ≈ 50K each.
+
+Test 32 (sign-off fix, PR 554) ended 09:58 IST: **done, publish ready, no open issues**, no model call, nothing bought. First post to finish clean. Whole post over tests 22–32: Sol 158,218 (8 calls), Sonnet ≥ 351,248 (12 calls, 3 rows without counts), Opus 27,433 (1), DeepSeek 5,976 (5 recorded; post_cost counts 21 requests), media $0.237: about 543,000 tokens, five times the target. Proves quality, not efficiency; does not count toward five fresh in a row. (post_cost.py also adds the original 21 Dec post's 3 production runs to this slug; left out here.)
+
 ## Remaining issues, ranked by tokens
 
-1. Sonnet full reviews bought again (≈ 50K each): step 3, PR 537.
-2. Sol corrections (≈ 17K each, every midday plan): PR 540 here; deep-dive plan correction in edition_plan.py (midday thread).
-3. Codex's own prompt in every Sol call (9K): PR 540.
-4. Opus cover call 27K vs 20K: step 8.
-5. Cover clips refused (two takes, $0.09, then a still cover = needs-repair).
-6. Metering gaps: DeepSeek in slide stages, Sonnet short looks (step 1, PR 537 part).
+1. Sonnet reviews: 159.5K on the live post, 4× the target. Repeat reviews across requests (PR 547), review size (PR 544, phase 21_small_review), no review for an unchanged picture (PR 537).
+2. Sol plan: 35K a post, about 17K per correction (PR 540 phase 21_lean_plan; PR 537 deep-dive second call).
+3. Cover clips: 2 of 2 refused on the live post and on test 21 ($0.18 and $0.09 wasted). Candidate: free cover movement (18_free_motion) as the default once a test passes the review with it.
+4. Opus cover call 26.7K vs 20K (PR 540 phase 22_lean_opus).
+5. Likeness to recent posts is measured only at the review; code can measure it free at layout (live slide 2 close to midday-2026-12-11).
+6. Reader score 3 on the live post (pass 4).
+7. DeepSeek 31K / 17 requests: slide-word and repair caps in PR 538.
 
-## Live post premarket-2026-12-24 (token_ledger, 08:17 IST)
+## Live post premarket-2026-12-24 (finished 9:21 IST, needs-repair, not published)
 
-139,649 tokens over 3 builds: DeepSeek 29,315, Sol 34,940, Opus 26,679, Sonnet 48,715; $0.25. Not finished: the last build stopped at certify at 09:04 IST on the sameness review. Finished posts in a row within 110K: 0 of 5.
+6 build runs 7:08–9:21 IST. Desk, freshness and audit PASS; still cover; reader score 3 (pass 4). Does not count toward five in a row.
+
+| | DeepSeek | Sol | Opus | Sonnet | Total | Direct $ |
+|---|---:|---:|---:|---:|---:|---:|
+| 24 Dec live | 31,402 (17 req) | 34,940 (2) | 26,679 (1) | 159,542 (4 reviews: 48,715, 36,266, 74,561 for two) | 252,563 | 0.371 (10 pictures 0.194, 2 clips 0.177) |
+| vs test 21 (6 tries) | 68,430 | 52,443 | 26,812 | 96,156 | 243,841 | 0.25 |
+| Target | 25K | 25K | 20K | 40K | 110K | 0.20 |
+
+Waste: 2 refused clips unused ($0.177); slide 3's renewed picture needless (our layout cut the subject both times). Stops fixed: PRs 539 (E-198), 542 (E-201), 546 (E-202), 550 (E-203), 552 (E-204, open).
 
 ## Test spend (unpublished tests, direct API dollars)
 
@@ -69,5 +84,4 @@ Test 21: $0.26 over 6 attempts. Midday tests 22–30: $0.237. Seven-day tests to
 
 ## Next action
 
-Merge PRs 537, 538, 540 once the 7:00 post ends. Then test 21 from saved work: slide 4's prompt cleaned and one picture bought again,
-a new cover take, the review. Then step 8.
+537 and 547 merged. Midday test 32 done (09:58). Now 538, 540, 544; then test 21; then midday's paid Belrise story (fresh) after steps 1–4. Then test 21 from saved work (slide 4 picture cleaned and rebought, a new cover take, the review on the small review and repeat-review rules). Five-post validation after that.

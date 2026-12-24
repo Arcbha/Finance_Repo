@@ -1978,6 +1978,16 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - Cause: `carousel.english_problems` wanted the word "of" in every sentence with a %, so a move (rose 5%) counted as a share with no base.
 - Rule: a % right after a move word (rose, fell, gained, climbed, up, down …) says what moved and passes (`carousel.MOVED`). A bare "% " with no move and no "of" is still refused. Tests in engine/test_fresh_post.py.
 
+## E-200 · 2026-12-24 · New words that never reached the last slide bought a whole new review, which failed what had passed
+
+- **Symptom:** the ninth paid midday test cleared slides 7 and 8. The reviewer then asked for a new heading on the follow slide; code wrote it,
+  the slide still printed the old one, and a full review (50k tokens) raised four new points and failed the cover clip it had passed three times.
+- **Cause:** carousel.py prints the follow slide from `line` and `cta`; the repair changed `heading`. No export changed, so there was
+  nothing for the short second look, and the full one ran. A clip's verdict was asked again for the same clip.
+- **Rule:** a repair of the follow slide goes to the printed fields. A round that changes no export is no repair: its findings stand and no look
+  is bought. A clip that passed keeps that verdict while it is the same clip. A new request takes up a full last look too, not only a short one.
+- **Check:** `engine/test_repair_round.py` (last three).
+
 ## E-198 · 2026-12-24 · The 7:00 post stopped on "basis points", a term the writer had been told of and left
 
 - **Symptom:** premarket-2026-12-24, its first live run on the controller: nine stages done, then the dry run stopped the post, "slide 7: explain basis
@@ -1991,6 +2001,16 @@ exports, made after a repair round, with only reader confusions left, finishes t
   period is now one word to the copy check, the words stage reads its own body lines with it, and the colour gate expects the swapped ground.
 - **Check:** `engine/test_plain_terms.py`.
 
+## E-206 · 2026-12-24 · Every deep-dive plan paid for a second planner call
+
+- **Symptom:** four plan runs of midday-2026-12-21-v2 took 8 Sol calls, 158,218 tokens; the second call of the last run was bought for a
+  27-word dek, 43 words on slide 7 and one unexplained "lock-in".
+- **Cause:** the plan's draft body was counted and read for trade words, though the slide words call writes every body anew and is held to the
+  same rules. The limits were given as maximums, and the planner lands one or two words over them.
+- **Rule:** when only an unexplained trade word or an overlong draft body is left, the plan stands and the words call settles it. The planner
+  is asked for less than the limit (dek 22 words, heading 10). Any other fault still goes back, with these beside it.
+- **Check:** `engine/test_edition_plan.py`.
+
 ## E-201 · 2026-12-24 · "Regenerate the picture … Replace the body with …" belonged to nobody, so a post one repair away from done stopped
 
 - **Symptom:** the 7:00 post's review named three pictures or clips to renew (slide 3, slide 7, the cover clip) and the round bought none of them:
@@ -2002,6 +2022,25 @@ exports, made after a repair round, with only reader confusions left, finishes t
   leads with the cover's object. A new request repairs what the last round left, once, and then has only the changed slides looked at again.
 - **Check:** `engine/test_repair_round.py`, last five.
 
+## E-204 · 2026-12-24 · Every review of the midday test opened with the same gaps: "up 552%", "below their IPO price", "as the slide notes"
+
+- **Symptom:** the first review of midday-2026-12-21-v2 scored 3 and named a gain with no starting point, a price level with no size or date, and a
+  drafting note printed as copy. Each needed a repair and a second look.
+- **Cause:** the plan's checks read figures against facts, never whether a move says from what. The words check let a note about the slide pass.
+- **Rule:** on a deep dive a move names what it is measured from, and "below its IPO price" carries a number; the plan is refused otherwise. A line
+  that speaks of the slide or announces "the key point" is refused at the slide words stage.
+- **Check:** `engine/test_edition_plan.py`, `engine/test_clear_copy.py`.
+
+## E-210 · 2026-12-24 · Every new build request paid for a whole review before repairing what the last one had found
+- **Symptom:** 18 full Sonnet reviews on three test stories in one night. The exports show that 4 of them read slides nobody had touched since the last look,
+  and 7 more read a post where one to four slides had changed.
+- **Cause:** the round's record, which tells the short second look what changed, belonged to one build request. The next request knew nothing of the last look.
+- **Rule:** a review's record says which files, pictures and facts it judged (`cold_read.save` + `post_state.basis`). Code picks the next step from it and
+  writes the reason down before any call: reuse, repair first, changed slides, full review, or hold (`engine/post_state.py`). A changed fact cancels the
+  approval of the slides on it. A slide back at a refused version, or three looks of one engine without fewer findings, buys nothing more.
+  Two workers cannot buy one request twice, and a stage finished on one machine counts on another. A cover clip given up for a still
+  (01.mp4 → 01.png, the 24 December post's fifth run) is slide 1 changed, not another post.
+- **Check:** `engine/test_post_state.py`, `test_produce.py` (last), `python3 engine/post_state.py <slug>`.
 ## E-202 · 2026-12-24 · The layout cut the mitt out of its own picture, twice, and a third clip of a twice-refused cover would have been bought
 
 - **Symptom:** the 7:00 post's second look: slide 3 "cut-off orange sliver" (as in the first look, after a new picture), slide 7 half a banner at
@@ -2023,3 +2062,18 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - **Rule:** the same picture place named in both reviews is a shared name. A review that names neither still fails, and so does anything resting. The
   taste signal "Composition echo" stays as it was. Note for later: with a still cover, slide 2 is measured too; with a clip it is not (`echo`).
 - **Check:** `engine/test_sameness_names.py`.
+
+## E-204 · 2026-12-24 · A finished post was reported as a failed run
+
+- **Symptom:** the last run of premarket-2026-12-24 signed the post off ("done"), and its request said "failed: the studio run ended (success)
+  before completing the build stage", so its spend counted as a failed attempt.
+- **Cause:** a change request counted as built only when slide 1's file was newer than the run. A run that only had the last checks left makes none.
+- **Rule:** a post whose job was marked done during the run is found, new file or not.
+- **Check:** `engine/test_signed_off_revise.py`.
+
+## E-211 · 2026-12-24 · Score 5, nothing open, and the post still stopped: "describe slide3Visual"
+
+- **Symptom:** midday test 31 passed the review and failed the sign-off, because the review's sentence on slide 3's picture was empty.
+- **Cause:** a short look at slide 5 answers `"slide3": ""`, and `recheck.merged` let that empty answer replace the first look's sentence.
+- **Rule:** an empty `slide3` or `rule` in a short look says nothing and replaces nothing.
+- **Check:** `engine/test_recheck.py` (last).

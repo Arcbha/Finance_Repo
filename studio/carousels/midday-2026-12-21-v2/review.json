@@ -1,36 +1,5 @@
 {
  "slug": "midday-2026-12-21-v2",
- "export": "3fe570fbb47cb77f",
- "defects": [
-  {
-   "slide": 1,
-   "area": "motion",
-   "what": "fail: instead of a wide, steady sheet pouring over the gate, only thin streaks appear on its face and fade out again, with the first and last frames nearly dry at the top edge."
-  },
-  {
-   "slide": 4,
-   "area": "reader",
-   "what": "“NSE shareholders become free to sell on 24 Mar 2027”: Slide 3 said some NSE holders are free to sell from 21 Dec 2026, but this headline reads as if NSE shareholders only become free in March. I had to work out that it means the 'much larger batch'."
-  },
-  {
-   "slide": 4,
-   "area": "desk",
-   "what": "Replace the headline so it no longer reads as if no NSE shareholder can sell before March, since slide 3 shows a first batch opening on 21 Dec."
-  },
-  {
-   "slide": 5,
-   "area": "reader",
-   "what": "“about ₹6.6 lakh crore”: The overall total on slide 2 is in dollars ($103 billion) and this figure is in rupees, so I could not tell how big a share of the total these two are."
-  },
-  {
-   "slide": 6,
-   "area": "reader",
-   "what": "“It is also on the unlock list.”: No 'unlock list' was introduced earlier, so I had to guess that it means the 142 companies. The jump to Aditya Infotech also comes straight after a slide about NSE and SBI Funds, with nothing to set it up."
-  },
-  {
-   "slide": 8,
-   "area": "desk",
-   "what": "Widen the follow headline from NSE alone to the planned wording, because the post covers many companies."
-  }
- ]
+ "export": "0a1a2d8cd92bb52a",
+ "defects": []
 }

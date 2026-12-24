@@ -246,6 +246,16 @@ def first_slide(d):
     return next((f for f in (d / "out/01.png", d / "out/01.mp4") if f.exists()), None)
 
 
+def signed_off(slug, since):
+    """this run finished the post without a new cover file: only the last checks were left (premarket-2026-12-24 was done and its
+    request said "failed: ended before completing the build stage", E-204)"""
+    try:
+        job = json.loads((ROOT / "studio/jobs" / f"{slug}.json").read_text())
+        return job.get("status") == "done" and datetime.fromisoformat(job["updated"].replace("Z", "+00:00")).timestamp() >= since
+    except (OSError, ValueError, KeyError, AttributeError):
+        return False
+
+
 def output_of(kind, slug, since=None, ok=False):
     """(found, verdict line, preview path) for what the pipeline should have made"""
     if kind in ("resume", "continue"):
@@ -269,7 +279,7 @@ def output_of(kind, slug, since=None, ok=False):
         for k in ("carousel", "poster"):
             f, v, pv = output_of(k, slug)
             out = first_slide(ROOT / "studio/carousels" / slug) if k == "carousel" else ROOT / "studio/posters" / slug / "poster.jpg"
-            if f and out and (not since or out.stat().st_mtime >= since):
+            if f and out and (not since or out.stat().st_mtime >= since or k == "carousel" and signed_off(slug, since)):
                 return True, v, pv
         return False, "", ""
     if kind in ("carousel", "premarket", "postmarket", "midday", "evening"):
