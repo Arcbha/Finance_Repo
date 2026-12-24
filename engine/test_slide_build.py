@@ -284,3 +284,23 @@ def test_the_gift_nifty_line_is_never_the_one_to_go():
     s = {"type": "clip", "block": "para", "heading": "h", "dek": "", "copy": ["US chipmakers rallied for a second session on Thursday. " * 2 + "Buyers returned to beaten-down names.", gift]}
     assert slide_build.long_paragraph(s) and slide_build.shorten({"slides": [s]}, 1, lambda: slide_build.long_paragraph(s))
     assert "GIFT Nifty" in " ".join(s["copy"]) and "25,706.50" in " ".join(s["copy"])
+
+
+def test_a_picture_prompt_never_asks_for_readable_figures():
+    """premarket-2026-12-18-v2 slide 4: its picture showed invented stock names and prices (E-198)"""
+    got = slide_build.clean_art("A stock market trading screen displaying the Nifty 50 index level with surrounding trading activity. Glowing numbers on "
+                                "dark background. Dramatic lighting. Photographic style.")
+    asked = got.split("No readable text")[0]
+    assert "Nifty" not in got and "umbers" not in asked and "unlabelled" in got and "Dramatic lighting" in got and got.endswith("no logos.")
+    gold = slide_build.clean_art("Gold bars on a counter, soft light, shallow depth of field, no text, no numbers, no logos")
+    assert gold == "Gold bars on a counter, soft light, shallow depth of field. No readable text, no numbers, no names, no logos."
+    bank = slide_build.clean_art("A bank in London, low angle, no text or logos, photographic style.")
+    assert "photographic style" in bank and "screen" not in bank and slide_build.clean_art(bank) == bank
+    assert not slide_build.clean_art("")
+
+
+def test_a_kept_picture_prompt_is_left_alone():
+    """the picture bought for it is found by its prompt"""
+    spec = {"slides": [{"type": "cover"}, {"type": "clip", "art": "A trading screen with prices"}]}
+    slide_build.merge(spec, [2], {"2": {"heading": "x"}})
+    assert spec["slides"][1]["art"] == "A trading screen with prices"

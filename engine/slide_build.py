@@ -571,6 +571,26 @@ def heading_echo(s):
     return out
 
 
+PRINTS = re.compile(r"(?i)\b(?:display|show)(?:ing|s)? (?:the )?[^,.;]*?\b(?:index|indices|price|share|stock|ticker)s?(?: level| price| name| board)?s?\b")
+DIGITS = re.compile(r"(?i)\b(?:glowing |bright |green |red |live )?(?:numbers|figures|digits|prices|tickers|stock names)\b")
+SCREEN = re.compile(r"(?i)\b(?:screens?|monitors?|tickers?|terminals?|dashboards?|(?:index|price|stock|trading|share) boards?)\b")
+
+
+def clean_art(art):
+    """a picture prompt that asks for no readable names or figures: "displaying the Nifty 50 index level … Glowing numbers" bought a
+    screen of invented stock names and prices, and the desk refused the slide (premarket-2026-12-18-v2 slide 4, E-198). Read when the
+    words are written, never at the purchase: a changed prompt there would pay for a picture twice"""
+    head = re.sub(r"(?i),?\s*\b(?:with )?no (?:readable )?(?:text|letters|numbers|words|names|logos)\b(?:(?:,| or| and)+ (?:no )?(?:text|letters|numbers|words|names|logos)\b)*",
+                  "", str(art or "").strip()).strip(" ,")
+    screen = bool(SCREEN.search(head) or DIGITS.search(head))
+    if screen:
+        head = DIGITS.sub("unlabelled chart lines", PRINTS.sub("showing only an unlabelled candlestick chart", head))
+        head = head.rstrip(". ") + ". Every screen is out of focus and holds only plain chart shapes."
+    if not head:
+        return art
+    return head.rstrip(". ") + ". No readable text, no numbers, no names, no logos."
+
+
 def merge(spec, nums, answer):
     sl = spec["slides"]
     got = 0
@@ -594,6 +614,8 @@ def merge(spec, nums, answer):
             if isinstance(s.get(k), list):          # "change": null is no change, never a printed word
                 s[k] = [{x: v for x, v in r.items() if v is not None} if isinstance(r, dict) else r for r in s[k]]
         real_picture(s, had)
+        if s.get("art") and s["art"] != had["art"]:
+            s["art"] = clean_art(s["art"])
         if isinstance(s.get("copy"), list):
             s["copy"] = [of_what(x) for x in s["copy"]]
         if s.get("lockedCopy"):
