@@ -1,13 +1,17 @@
 """terms the render's Edition copy check wants explained are put right by code (E-198: the 7:00 post of 24 December stopped on
 "basis points", a term the writer had been told of and left)"""
+import json
 import sys
 from pathlib import Path
 
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import carousel  # noqa: E402
 import edition  # noqa: E402
 import fact_pack  # noqa: E402
+import slide_fields  # noqa: E402
+import voice  # noqa: E402
 
 
 @pytest.mark.parametrize("was, now", [
@@ -36,3 +40,19 @@ def test_words_that_no_longer_fit_are_taken_back():
     slides = [{"type": "cover"}, {"copy": ["Watch the Fed."]}, {"type": "end"}]
     assert edition.explain(slides, lambda n: ["too long"] if "(" in slides[1]["copy"][0] else []) == {}
     assert slides[1]["copy"] == ["Watch the Fed."]
+
+
+def test_a_calendar_period_is_not_a_copied_line():
+    page = {"page": voice.words("demand is expected to remain strong in the third quarter, the adviser said")}
+    assert voice.copied("The economy grew 4.3% in the third quarter.", page) == []
+    assert voice.copied("Demand is expected to remain strong.", page)
+
+
+def test_the_colour_plan_gate_takes_the_ground_the_earth_rule_made_us_build(tmp_path, monkeypatch):
+    d = tmp_path / "premarket-2026-12-24"
+    d.mkdir()
+    (d / "color.json").write_text(json.dumps({"ground": ["#FBFAFE", "#EDE6FB", "#FFE9DF"], "slides": {"1": {"palette": {"ground": "#FFE9DF"}}}}))
+    monkeypatch.setattr(carousel, "created_of", lambda *a: "2099-01-01T00:00:00Z")
+    assert slide_fields.safe_ground(d.name, json.loads((d / "color.json").read_text()), "#FFE9DF") == "#FBFAFE"
+    assert carousel.plan_problems(d, [{"palette": {"ground": "#FBFAFE"}}]) == []
+    assert carousel.plan_problems(d, [{"palette": {"ground": "#21123A"}}])

@@ -219,6 +219,8 @@ def plan_problems(d, slides):
         sp = s.get("palette") or {}
         if not pp.get("ground"):
             probs.append(f"slide {i}: not in the colorist's plan"); continue
+        import slide_fields                           # a planned ground the earth/noir gate refuses was built as the nearest approved
+        pp = {**pp, "ground": slide_fields.safe_ground(d.name, c, pp["ground"])} if delta_e(pp["ground"], sp.get("ground") or pp["ground"]) > 10 else pp
         for k in ("ground", "accent"):
             if pp.get(k) and sp.get(k) and delta_e(pp[k], sp[k]) > 10:
                 probs.append(f"slide {i} {k} {sp[k]} ≠ plan {pp[k]}")

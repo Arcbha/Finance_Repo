@@ -1986,4 +1986,7 @@ exports, made after a repair round, with only reader confusions left, finishes t
   than the slide had room for (38), so the writer had no way to obey.
 - **Rule:** code writes "25 basis points" as "0.25 percentage points", the same number in as many words, in the facts and on slides saved before. Any
   other term the dry run checks gets its bracket from code where it fits; what is left is a finding the writer must fix in the words stage.
+- **Two more stops stood behind it** (seen by running the dry run again before the restart): "in the third quarter" counted as a line copied from
+  a front page, and slides 4 and 7 were refused for a ground code itself had swapped, because the planned one breaks the no-earth rule. A calendar
+  period is now one word to the copy check, the words stage reads its own body lines with it, and the colour gate expects the swapped ground.
 - **Check:** `engine/test_plain_terms.py`.

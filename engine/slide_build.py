@@ -326,6 +326,12 @@ def check_all(spec, nums, pack, allowed):
         for n, p in early_checks.words(sl).items():
             if n in nums:
                 bad.setdefault(n, []).extend(x for x in p if x not in bad.get(n, []))
+        import clear_copy
+        import voice
+        pages = voice.corpus()
+        for n in nums:                                 # the body alone: the plan's heading and dek are not this call's to change
+            for _, x in voice.copied("\n".join(clear_copy.body(sl[n - 1])), pages):
+                bad.setdefault(n, []).append(f"“{x}” stands in a newspaper page we keep: say it in other words")
         import edition
         if edition.applies(spec["slug"], spec):         # the dry run stops the post on these: the writer gets its rounds first
             for n, t in edition.unexplained(sl):
