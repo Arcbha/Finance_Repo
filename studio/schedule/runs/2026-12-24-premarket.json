@@ -3,6 +3,8 @@
   "recurring": "premarket",
   "date": "2026-12-24",
   "slug": "premarket-2026-12-24",
-  "status": "started",
-  "started": "2026-12-24T07:02:48+05:30"
+  "status": "failed",
+  "started": "2026-12-24T07:02:48+05:30",
+  "finished": "2026-12-24T07:15:10+05:30",
+  "error": "rds in carousel.json / notes.md (python3 engine/preflight.py premarket-2026-12-24 lists them), then render; n CONTROLLER STOPPED: dry failed ✗ preflight (copy): Edition copy: slide 7: explain basis points at first use — fix these words in carousel.json / notes.md (python3 engine/preflight.py premarket-2026-12-24 lists them), then render; n. Finished stages are saved; Retry goes on from here."
 }

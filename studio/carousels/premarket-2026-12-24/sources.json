@@ -97,5 +97,66 @@
   "words": 189,
   "method": "plain",
   "sha": "9bb6940f317a"
+ },
+ {
+  "id": "S10",
+  "url": "https://economictimes.indiatimes.com/markets/stocks/news/sebi-approves-removal-of-additional-disclosure-framework-for-fpis-here-the-key-changes-investors-should-know/slideshow/136989090.cms",
+  "ok": false,
+  "why": "plain: only 0 words of story; browser: the page loaded but carried no article text"
+ },
+ {
+  "id": "S11",
+  "url": "https://www.livemint.com/news/us-news/russiaukraine-war-elon-musks-spacex-admits-to-throttling-starlink-explains-why-its-systems-restricted-drone-speed-11798073927828.html",
+  "ok": true,
+  "domain": "livemint.com",
+  "headline": "Russia-Ukraine war: Elon Musk's SpaceX admits to throttling Starlink, explains why its systems restricted drone speed",
+  "published": "2026-12-24T06:57:43+05:30",
+  "words": 717,
+  "method": "plain",
+  "sha": "c52205e4080e"
+ },
+ {
+  "id": "S12",
+  "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/stock-market-live-updates-dow-jones-nasdaq-sp-500-fed-inflation-data-nvidia-news-23rd-december-2026/liveblog/136985721.cms",
+  "ok": true,
+  "domain": "economictimes.indiatimes.com",
+  "headline": "US Market Highlights: US stocks end higher as Nvidia leads chip rally, inflation concerns keep markets choppy",
+  "published": "2026-12-23T18:51:49+05:30",
+  "words": 18,
+  "method": "browser",
+  "sha": "8c66f01864a8"
+ },
+ {
+  "id": "S13",
+  "url": "https://www.livemint.com/market/mufg-sees-us-two-year-yield-at-3-75-in-2027-on-fed-rate-cuts-11798058818579.html",
+  "ok": true,
+  "domain": "livemint.com",
+  "headline": "MUFG Sees US Two-Year Yield at 3.75% in 2027 on Fed Rate Cuts",
+  "published": "2026-12-24T02:16:58+05:30",
+  "words": 270,
+  "method": "plain",
+  "sha": "f6a0f2ca5965"
+ },
+ {
+  "id": "S14",
+  "url": "https://www.livemint.com/market/india-retains-top-rank-among-em-peers-as-rupee-equities-recover-in-november-11798016147530.html",
+  "ok": true,
+  "domain": "livemint.com",
+  "headline": "India retains top rank among EM peers as rupee, equities recover in November",
+  "published": "2026-12-24T06:01:00+05:30",
+  "words": 70,
+  "method": "browser",
+  "sha": "5fa8cb91f92a"
+ },
+ {
+  "id": "S15",
+  "url": "https://www.livemint.com/market/us-treasury-yields-advance-as-inflation-data-keeps-hike-bets-intact-11798054599061.html",
+  "ok": true,
+  "domain": "livemint.com",
+  "headline": "US Treasury yields advance as inflation data keeps hike bets intact",
+  "published": "2026-12-24T01:06:38+05:30",
+  "words": 598,
+  "method": "plain",
+  "sha": "30e4c6f00152"
  }
 ]
