@@ -685,10 +685,9 @@
    "audit": "FAIL",
    "slides": [
     {
-     "type": "video",
-     "src": "studio/previews/carousels/premarket-2026-12-24/01.mp4",
-     "poster": "studio/previews/carousels/premarket-2026-12-24/01.jpg",
-     "full": "studio/carousels/premarket-2026-12-24/out/01.mp4"
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-24/01.jpg",
+     "full": "studio/carousels/premarket-2026-12-24/out/01.png"
     },
     {
      "type": "image",
@@ -727,7 +726,7 @@
     }
    ],
    "caption": "Before the market opens, here's what US growth and India's bank funding shortage mean for the morning.",
-   "rendered": "2026-12-24T02:54:13Z",
+   "rendered": "2026-12-24T03:32:43Z",
    "created": "2026-12-24T01:39:28Z",
    "coverOptions": {
     "poster": "premarket-2026-12-24-cover",
@@ -756,7 +755,7 @@
     ]
    },
    "cost": {
-    "session_pct": 0.0,
+    "session_pct": 1.0,
     "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
@@ -764,32 +763,29 @@
     ],
     "by_account": {
      "main": {
-      "session_pct": 0.0,
+      "session_pct": 1.0,
       "weekly_pct": 0.0,
-      "minutes": 0.7
+      "minutes": 1.1
      }
     },
     "tokens": {
-     "input": 6,
-     "output": 5847,
-     "cache_read": 9285,
-     "cache_write": 21128,
-     "total": 36266
+     "input": 12,
+     "output": 8879,
+     "cache_read": 25940,
+     "cache_write": 39730,
+     "total": 74561
     },
-    "minutes": 0.7,
+    "minutes": 1.1,
     "failovers": 0,
-    "finished": "2026-12-24T02:55:00+00:00",
+    "finished": "2026-12-24T03:33:13+00:00",
     "kind": "revise",
-    "total_pct": 3.0,
-    "runs": 3
+    "total_pct": 4.0,
+    "runs": 4
    },
    "state": "needs-repair",
    "issues": [
-    "Pending review: cover motion",
-    "Pending review: visual freshness",
-    "desk: slide 1: Make a new take of the loop: the mitt stays facing front with the ball seated and visible in every frame, its fingers folding only slightly and opening again. It must not turn to show i",
-    "desk: slide 3: Recompose the picture so the whole mitt and ball sit fully inside the picture band in a new pose, replacing the cut-off orange edge at the foot. Keep the follow footer.",
-    "desk: slide 7: Remove the cut-off red banner pieces along the top edge of the picture, leaving clean sky above the building, with no lettering."
+    "Refused: Sameness review",
+    "✗ Sameness review"
    ]
   },
   {
