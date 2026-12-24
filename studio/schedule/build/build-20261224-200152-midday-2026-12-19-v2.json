@@ -39,9 +39,9 @@
     "kind": "midday"
   },
   "cost_note": [
-    "Whole post, every run so far: 1 worker stages · 0 Flash calls in them · $0.00 (yardstick $0.20 a post)",
-    "This run: 0 DeepSeek request(s) · 0 tokens · about $0.000",
-    "Whole post, every run so far — midday-2026-12-19-v2: DeepSeek $0.002 of $0.20 · tier normal"
+    "Whole post, every run so far: 1 worker stages \u00b7 0 Flash calls in them \u00b7 $0.00 (yardstick $0.20 a post)",
+    "This run: 0 DeepSeek request(s) \u00b7 0 tokens \u00b7 about $0.000",
+    "Whole post, every run so far \u2014 midday-2026-12-19-v2: DeepSeek $0.002 of $0.20 \u00b7 tier normal"
   ],
   "card": {
     "build": {
@@ -277,9 +277,9 @@
       }
     },
     "call_seconds": 182,
-    "audit": "—",
+    "audit": "\u2014",
     "cold_read": null,
-    "desk": "—",
+    "desk": "\u2014",
     "usd": 0.0,
     "consumption": {
       "measured": {},
@@ -288,7 +288,7 @@
         "codex session % (1 reading(s))"
       ]
     },
-    "requests": "deepseek 1 called, not metered · opus 1 called, not metered · sol 2 called, not metered"
+    "requests": "deepseek 1 called, not metered \u00b7 opus 1 called, not metered \u00b7 sol 2 called, not metered"
   },
   "post_total": {
     "runs": 8,
@@ -429,5 +429,6 @@
       "unread": 0
     }
   },
-  "error": "A provider was out: options waiting option a: Seedream failed — Seedream returned HTTP 403 · check BytePlus billing and available credits.. Work is saved, only this stage runs again. Retry after 03:13 IST."
+  "error": "A provider was out: options waiting option a: Seedream failed \u2014 Seedream returned HTTP 403 \u00b7 check BytePlus billing and available credits.. Work is saved, only this stage runs again. Retry after 03:13 IST.",
+  "kicked_at": "2026-12-25T04:54:08+05:30"
 }
