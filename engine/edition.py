@@ -173,7 +173,9 @@ def copy_errors(n, slide):
         re.IGNORECASE,
     ):
         errors.append(f"slide {n}: remove advice or certainty")
-    extra = {same_number(x) for x in NUMBER.findall(text)} - {same_number(x) for x in NUMBER.findall(slide["fact"])}
+    from editorial_coordinator import INDEX_NAME            # "Nifty 50" names an index, it is no figure (as slide_build reads it)
+    extra = ({same_number(x) for x in NUMBER.findall(INDEX_NAME.sub(r"\1", text))}
+             - {same_number(x) for x in NUMBER.findall(slide["fact"])})
     if extra:
         errors.append(f"slide {n}: numbers outside fact {sorted(extra)}")
     return errors

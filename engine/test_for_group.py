@@ -29,3 +29,9 @@ def test_for_as_a_plain_word_is_no_label():
     for dek in ("For the first time since 2019, banks cut rates.", "For now, Belrise Industries shareholders wait.",
                 "Fortis Healthcare rose 3%, its best day in a month."):
         assert not edition.FOR_GROUP.search(dek)
+
+
+def test_an_index_name_is_no_figure():
+    s = {"heading": "Nifty 50 fell 1.1% on Wednesday", "dek": "Traders saw the Nifty 50 slip.", "who": "traders",
+         "fact": "The Nifty fell 1.1% on Wednesday."}
+    assert not [e for e in edition.copy_errors(2, s) if "numbers outside fact" in e]
