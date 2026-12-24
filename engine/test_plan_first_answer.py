@@ -41,4 +41,7 @@ def test_a_figure_is_never_cut_out_of_the_middle_of_a_sentence():
     line = "November inflation reached 6.17% of prices measured a year earlier, above the RBI’s band for a second month."
     s = {"heading": "November inflation hits 6.17%", "dek": "", "block": "para", "copy": [line]}
     slide_build.heading_echo(s)
+    assert s["copy"] == ["November inflation was above the RBI’s band for a second month."]          # still a whole sentence (E-254)
+    s["copy"] = [line := "November inflation reached 6.17% of prices measured a year earlier, the RBI said."]
+    slide_build.heading_echo(s)
     assert s["copy"] == [line]
