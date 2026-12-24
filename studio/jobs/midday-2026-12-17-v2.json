@@ -6,13 +6,18 @@
       "stage": "start",
       "at": "2026-12-24T13:32:08Z",
       "note": "/midday 2026-12-17"
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-24T16:52:52Z",
+      "note": "stale: dated 2026-12-17, more than 3 days old, left open at start"
     }
   ],
   "command": "/midday 2026-12-17",
   "pipeline": "carousel",
-  "status": "open",
+  "status": "dead",
   "stage": "start",
-  "updated": "2026-12-24T13:32:08Z",
+  "updated": "2026-12-24T16:52:52Z",
   "branch": "main",
   "where": "github",
   "cost": {
@@ -40,5 +45,6 @@
     "failovers": 0,
     "finished": "2026-12-24T15:57:18+00:00",
     "kind": "midday"
-  }
+  },
+  "dead_why": "stale: dated 2026-12-17, more than 3 days old, left open at start"
 }
