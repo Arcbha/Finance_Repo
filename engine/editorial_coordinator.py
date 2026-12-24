@@ -222,7 +222,7 @@ def prompt_for(slug, problems=None, previous=None):
     if early_checks.on(slug):
         text = text.replace("company takes more than two story slides; the closing may look back at any of them.",
                             "company takes more than two story slides; the closing looks ahead and tells no earlier slide's story again.")
-        text += early_checks.plan_text(notes)
+        text += early_checks.plan_text(notes, slug)
     import codex_lean
     short = bool(problems and previous and isinstance(previous, dict)) and codex_lean.on(slug) and narrow(problems, previous)
     voice = ROOT / "studio/VOICE.md"

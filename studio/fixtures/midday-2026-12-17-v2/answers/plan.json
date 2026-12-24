@@ -1,0 +1,214 @@
+{
+ "slides": [
+  {
+   "n": 1,
+   "component": "HOOK",
+   "cite": "F01",
+   "who": "Gold-loan lenders",
+   "heading": "Gold-loan lenders shake as gold falls",
+   "dek": "Their safety net is the gold itself.",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "gold bangles on a pawn counter",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   }
+  },
+  {
+   "n": 2,
+   "component": "LOCK-IN",
+   "cite": "F01",
+   "who": "Gold-loan lenders",
+   "heading": "Gold-loan shares fell 7% to 17% this quarter",
+   "dek": "For gold-loan lenders that is a poor match for the Nifty's gain of about 16%. Why did they part ways?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "gold bangles in a steel tray",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "number",
+   "pays": "the size of the fall",
+   "openLine": "Why did they part ways?"
+  },
+  {
+   "n": 3,
+   "component": "BODY 1",
+   "cite": "F02",
+   "who": "Gold-loan lenders",
+   "heading": "Gold in India may drop around 10% this quarter",
+   "dek": "JPMorgan's estimate matters to gold-loan lenders: gold is their security. What does it do to lending?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a gold coin on a weighing scale",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "quote",
+   "pays": "the cause",
+   "openLine": "What does it do to lending?"
+  },
+  {
+   "n": 4,
+   "component": "REHOOK 1",
+   "cite": "F03",
+   "who": "Gold-loan lenders",
+   "heading": "Gold-loan lenders may grow just 3% this quarter",
+   "dek": "JPMorgan saw a much faster pace between April and September. What about unpaid loans?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a stack of blank loan forms",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "chart",
+   "pays": "slower lending",
+   "openLine": "What about unpaid loans?"
+  },
+  {
+   "n": 5,
+   "component": "BODY 2",
+   "cite": "F04",
+   "who": "Gold-loan lenders",
+   "heading": "Bad debt may cost gold-loan lenders 1.5% of loans",
+   "dek": "JPMorgan expects this cost to rise between October and March. Is gold still falling?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a steel locker drawer",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "versus",
+   "pays": "the cost",
+   "openLine": "Is gold still falling?"
+  },
+  {
+   "n": 6,
+   "component": "BODY 3",
+   "cite": "F05",
+   "who": "Gold-loan lenders",
+   "heading": "Ten grams of gold cost ₹1,26,494 on 17 December",
+   "dek": "Gold-loan lenders got one better day, a rise of 1.7%.",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a small gold bar on cloth",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "photo",
+   "pays": "where gold stands"
+  },
+  {
+   "n": 7,
+   "component": "CLOSING",
+   "cite": "F06",
+   "who": "Gold-loan lenders",
+   "heading": "The next clue comes from the US in January",
+   "dek": "Gold-loan lenders face an 83% chance of a rate rise there.",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a wall calendar beside a gold coin",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "sentence",
+   "pays": "the date to watch"
+  },
+  {
+   "n": 8,
+   "component": "CTA",
+   "dek": "Follow The Rupee Magazine to see what cheaper gold does to lenders."
+  }
+ ],
+ "structure": {
+  "HOOK": "Gold-loan lenders shake as gold falls",
+  "LOCK-IN": {
+   "type": "contrast",
+   "text": "Gold-loan shares fell 7% to 17% this quarter"
+  },
+  "BODY 1": {
+   "slides": [
+    3
+   ],
+   "insight": "The lender's safety net shrinks with the price"
+  },
+  "REHOOK 1": "Gold-loan lenders may grow just 3% this quarter",
+  "BODY 2": {
+   "slides": [
+    5,
+    6
+   ],
+   "insight": "Growth slows first, bad loans come later"
+  },
+  "CLOSING": "The next clue comes from the US in January",
+  "CTA": "Check the gold price before the lender"
+ },
+ "picks": [
+  {
+   "key": "F01",
+   "why": "explains the story"
+  },
+  {
+   "key": "F02",
+   "why": "explains the story"
+  },
+  {
+   "key": "F03",
+   "why": "explains the story"
+  },
+  {
+   "key": "F04",
+   "why": "explains the story"
+  },
+  {
+   "key": "F05",
+   "why": "explains the story"
+  },
+  {
+   "key": "F06",
+   "why": "explains the story"
+  }
+ ],
+ "caption": "When gold falls, the loan behind it shakes.",
+ "follow": {
+  "slide3": "Follow The Rupee Magazine for the metal behind the loan",
+  "last": "Check the gold price before the lender"
+ },
+ "deep": {
+  "lens": "sector",
+  "shape": "zoom",
+  "shapeWhy": "from the metal down to one loan",
+  "companies": [
+   "IIFL Finance Limited",
+   "Muthoot Finance Limited",
+   "Manappuram Finance Limited"
+  ],
+  "effect": {
+   "slide": 5,
+   "text": "Bad debt may cost gold-loan lenders 1.5% of loans"
+  },
+  "insight": {
+   "line": "The lender's safety net shrinks with the price",
+   "slide": 3
+  },
+  "dinnerNumber": {
+   "text": "7% to 17%",
+   "slide": 2
+  },
+  "rupeeMaths": {
+   "text": "₹1,26,494",
+   "slide": 6
+  },
+  "screenshot": {
+   "slide": 4,
+   "why": "growth before and after"
+  }
+ }
+}
