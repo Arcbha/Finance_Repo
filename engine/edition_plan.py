@@ -33,7 +33,8 @@ These rules replace the roundup and pre-market rules above:
 - A reader who sees only this post must never guess. The first time a company is printed, its slide says what it does and why it is
   here. A rise or fall says from what and when in the same line ("up 552% on its IPO price"). "who" is a group with a name on that
   slide ("early owners of National Stock Exchange of India shares"), never bare "stockholders" or "early investors". A total that adds two
-  companies comes after both were introduced. Each point is made on one slide only. An openLine is a whole plain sentence.
+  companies comes after both were introduced. Each point is made on one slide only, and each figure
+  is printed on one of slides 2-7 only, also when it means something else there (gold down 10%, loans up 10%). An openLine is a whole plain sentence.
 - Count the words before you answer: a dek of 22 words at most in one or two sentences, a heading of 10 at most. The subject's own trade
   word ("lock-in") stands in a heading or dek only where that same slide says what it does; elsewhere use plain words ("selling opens").
 - One currency for totals the reader compares: a part in ₹ after a whole in $ is lost, so say the whole in both when a FACT holds both,
@@ -230,6 +231,9 @@ def blocking(slug, plan):
     heads = {s["n"]: str(s.get("heading") or "").replace("*", "").strip() for s in slides}
     out += [f"slide {n}: \"{x}\" says no {what}: a move or a level needs both what it is measured from and its size or date"
             for n, x in said for what in [unsized(x)] if what]
+    # the slide words cannot change a planned heading or dek: found there, the post stopped for good (gold-loan rehearsal, E-220)
+    import editorial
+    out += editorial.post_repeat_issues([(s["n"], [str(s.get(k) or "") for k in ("heading", "dek")]) for s in slides if s["n"] in range(2, 8)])
     for rule in shapes().get("headlineRest") or []:
         pat = re.compile(rule["pattern"], re.I)
         used = any(pat.search(str(s.get("heading") or s.get("title") or "").strip()) for o in earlier(slug, rule["rest"]) for s in o["slides"])

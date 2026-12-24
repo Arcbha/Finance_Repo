@@ -335,7 +335,7 @@ def test_a_row_that_repeats_the_headline_goes_when_others_stay():
 
 
 def test_a_slide_hears_which_amounts_another_headline_prints_before_it_writes():
-    """premarket-2026-12-17-v2 (test 33, E-221): the closing headline said ₹400, slide 4's body repeated it, and two runs stopped"""
+    """premarket-2026-12-17-v2 (test 33, E-222): the closing headline said ₹400, slide 4's body repeated it, and two runs stopped"""
     def s(h, d="A line."):
         return {"heading": h, "dek": d, "lockedCopy": {"heading": h, "dek": d}, "block": "para"}
     spec = {"slides": [{}, s("Sensex falls again"), s("Patanjali approves buyback of up to ₹965 crore"),

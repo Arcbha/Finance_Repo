@@ -4,7 +4,7 @@
     python3 engine/audit_cases.py            run every case; exit 0 = all covered and passing
     python3 engine/audit_cases.py --list     which tests stand behind which case
 
-A test joins a case by naming it (R01 … R23) in its own source: docstring, a parameter's comment, or the comment line above it. Tests that
+A test joins a case by naming it (R01 …) in its own source: docstring, a parameter's comment, or the comment line above it. Tests that
 were there before the audit are named in KNOWN. A case with no test is printed as not covered and fails the run: it is never left out of
 the list. `rehearse.py --suite regression` runs this first. Free.
 """
@@ -38,7 +38,9 @@ CASES = {
     "R20": "a financial fact changed after approval: everything made from it is made again",
     "R21": "a cover clip refused twice: a still cover marked needs-repair, never a third clip",
     "R22": "the plan's own headline clashes with an earlier slide's body: the body changes, the words call can",
-    "R23": "a new slide makes a finished one wrong: the finished one is written again before the copy check",
+    "R23": "a cover clip that passed, judged again unchanged: the pass stands",
+    "R24": "a short second look leaves a field empty: the first look's words stay",
+    "R25": "a new slide makes a finished one wrong: the finished one is written again before the copy check",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -55,7 +57,9 @@ KNOWN = {
             "test_slides_last_round.py::test_a_post_asks_for_its_words_three_times_at_most"],
     "R21": ["test_still_cover.py::test_two_refused_clips_finish_with_the_still"],
     "R22": ["test_early_checks.py::test_a_figure_in_the_closing_headline_goes_back_to_the_earlier_body"],
-    "R23": ["test_slides_last_round.py::test_a_finished_slide_a_new_one_refuses_is_written_again"],
+    "R23": ["test_repair_round.py::test_a_clip_that_passed_is_not_failed_while_it_is_the_same_clip"],
+    "R24": ["test_recheck.py::test_a_look_that_says_nothing_of_slide_three_keeps_the_first_looks_sentence"],
+    "R25": ["test_slides_last_round.py::test_a_finished_slide_a_new_one_refuses_is_written_again"],
 }
 
 
@@ -71,7 +75,7 @@ def named(text):
                 a = min([n.lineno, *(d.lineno for d in n.decorator_list)]) - 1
                 while a and lines[a - 1].lstrip().startswith("#"):
                     a -= 1
-                for c in dict.fromkeys(re.findall(r"\bR(?:0[1-9]|1\d|2[01])\b", "\n".join(lines[a:n.end_lineno]))):
+                for c in dict.fromkeys(re.findall(r"\bR(?:0[1-9]|1\d|2[0-4])\b", "\n".join(lines[a:n.end_lineno]))):
                     got.setdefault(c, []).append(prefix + n.name)
     walk(ast.parse(text).body)
     return got

@@ -61,7 +61,7 @@ def closing(slides, by_slide=False):
     return [x for xs in out.values() for x in xs]
 
 
-def words(slides):
+def words(slides, slug=""):
     """{n: [problem]}: what slide_build.check_all does not ask the audit's functions yet (it reads writing, trade words and names itself)"""
     import allocation
     import carousel
@@ -74,7 +74,8 @@ def words(slides):
             out[n] = editorial.copy_issues(shown) + carousel.payment_problems(shown)
     for n, more in closing(slides, by_slide=True).items():
         out.setdefault(n, []).extend(more)
-    for n, more in allocation.strangers(slides).items():
+    # a deep dive tells one story: "a weak quarter" on slide 6 was called slide 2's (rehearsal of the gold-loan story, E-220)
+    for n, more in allocation.strangers(slides).items() if not slug or roundup(slug) else ():
         out.setdefault(n, []).extend(more)
     return {n: list(dict.fromkeys(p)) for n, p in out.items() if p}
 
@@ -89,11 +90,11 @@ def reader(text, slug):
     return text.replace(line, "\n" + HOUSE + line, 1) if roundup(slug) else text
 
 
-def plan_text(notes):
+def plan_text(notes, slug=""):
     """for the plan prompt: rules the engine tested and never said, and whose story each fact is"""
     import allocation
     return ("\nA dek adds something new: fewer than half of its headline's words come back in it. A number carries + or − only where the "
-            "fact itself signs it.") + allocation.text(notes)
+            "fact itself signs it.") + (allocation.text(notes) if not slug or roundup(slug) else "")
 
 
 def roundup(slug):

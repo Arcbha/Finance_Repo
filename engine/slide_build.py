@@ -323,7 +323,7 @@ def check_all(spec, nums, pack, allowed):
         if n_ > carousel.BODY_WORDS:
             bad.setdefault(n, []).append(f"{n_} words on the slide under the dek (≤ {carousel.BODY_WORDS})")
     if early_checks.on(spec.get("slug")):
-        for n, p in early_checks.words(sl).items():
+        for n, p in early_checks.words(sl, spec["slug"]).items():
             if n in nums:
                 bad.setdefault(n, []).extend(x for x in p if x not in bad.get(n, []))
         import clear_copy
@@ -404,7 +404,7 @@ def with_gift(slug, spec):
 def told_elsewhere(spec, n):
     """the amounts the plan's own headlines give another slide, which early_checks.closing would refuse in this body: a story slide
     leaves out the closing slide's, the closing slide every story slide's. Told with the first request, not after a refusal: slide 4 of
-    premarket-2026-12-17-v2 printed the closing headline's ₹400 and two runs stopped on it (E-221)"""
+    premarket-2026-12-17-v2 printed the closing headline's ₹400 and two runs stopped on it (E-222)"""
     import early_checks
     slides = spec["slides"]
     if len(slides) < 5 or not 1 < n < len(slides):

@@ -2134,6 +2134,13 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 **Rule.** A sentence never points at another part of the page. The first draft, a repair and the review's own wording are read alike.
 **Check.** Rule `points-at-the-page` in `engine/copy_contract.py`, with an entry in `engine/fixtures/replay/faults.json`.
 
+## E-220 · 2026-12-24 · Free rehearsals of three new stories stopped at the facts, each before a paid call
+
+- **Symptom:** the Rico Auto case fetched a US biotech's fall and two stock tips as extra sources. A stock post's cover label ("NSE: RICOAUTO") wrapped in its box, which buys a second Opus call. The gold-loan case planned the same figure in two headings, which the words call cannot change. It also lost the gold price forecast, and a headline with "7% to 17%" was refused.
+- **Cause:** "while" counted as a word that two stories share. "The brokerage estimates … 10%" was not matched to "JPMorgan estimates … 10%". "7-17%" was read as 7 and minus 17%. A sentence about the article's own company failed because it did not repeat the company's name.
+- **Rule:** joining words and number words are no shared subject; a broker only reports a figure; both ends of a range are figures; the company in the article's headline need not be named again; "to 150 basis points" is a level, 1.5%; a label's width counts its capitals; the plan check reads repeated figures across headings and deks.
+- **Check:** `engine/test_fig_meaning.py`, `engine/test_plain_terms.py`, `engine/test_edition_flow.py`; the saved stories midday-2026-12-17-v2 and midday-2026-12-19-v2 (`engine/edition_case.py run <slug>`).
+
 ## E-218 · 2026-12-24 · A Friday post promised "Tomorrow", and a word repaired late never reached its slide
 
 - **Symptom:** test 21 (premarket-2026-12-18-v2, a Friday): the follow slide's "Tomorrow brings Indian investors another look at chip stocks", when
@@ -2160,12 +2167,19 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: early_checks.closing put every repeated figure on the closing slide, but its headline and dek are the plan's; the words call may only rewrite bodies.
 - Rule: a figure the closing slide's headline or dek states, which the earlier slide holds only in a body line, goes back to that earlier slide ("leave it out of this slide's body"); a figure in both headlines stays a closing-slide problem. Test: engine/test_early_checks.py.
 
+## E-221 · 2026-12-24 · RM Inbox's list of posts was saved as cut-off tool output, and every cover pick stopped
+
+- **Symptom:** a free rehearsal stopped at the cover pick with "Expecting value: line 1 column 1". `studio/previews/index.json` on `main` began with "Warning: truncated output" and had lost most of its 32 reels and 72 carousels.
+- **Cause:** the hand-finished flow reel (PR 562) wrote the file from the shortened print of a command, not from the file.
+- **Rule:** shared JSON is changed by code that reads and writes the file, never pasted from a tool's output.
+- **Check:** `engine/test_shared_json.py`: every tracked JSON in `studio/` and `studio/previews/`, `studio/schedule/` and `news/` parses.
+
 ## E-220 · 2026-12-24 · A whole-post words run checked only the slides it wrote
 - Symptom: test 33's second run (premarket-2026-12-17-v2) rewrote slide 6 with one DeepSeek request and passed slide words, then the copy stage stopped the build: slide 4, written in the run before, now held the closing headline's ₹400 (E-219).
 - Cause: `slide_build.plan` checks only the slides it asks; a rule that reads two slides can refuse a slide finished earlier, and only the copy stage reads every slide.
 - Rule: a whole-post run (no slide numbers given) ends by checking every slide it wrote before, as the copy stage will, and writes again the ones refused now. Test: engine/test_slides_last_round.py.
 
-## E-221 · 2026-12-24 · The writer was never told which amount another headline had taken
+## E-222 · 2026-12-24 · The writer was never told which amount another headline had taken
 - Symptom: slide 4 of premarket-2026-12-17-v2 printed the closing headline's ₹400. Two runs stopped on it (E-219, E-220) and asked DeepSeek four times.
 - Cause: the plan's headlines are fixed before the words call, so the clash was known, but only the check after the answer said so.
 - Rule: the first request names, for each slide, the amounts another slide's locked headline or dek prints. Test: engine/test_slide_build.py (last).

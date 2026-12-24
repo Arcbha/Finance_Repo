@@ -393,3 +393,14 @@ def test_the_art_stage_never_buys_the_cover_call_again(root, slug, tmp_path):
     old = {"inputs": produce.digest(ins)}
     ins[1].write_text("HOOK: the cover's own words")
     assert produce.same_inputs(slug, st, ins, [], old, d)
+
+
+def test_a_joining_word_is_no_shared_subject(root):
+    """"while" and "loss" brought a US biotech and two stock tips into the facts call of a car-parts maker (E-220)"""
+    rows = [{"headline": "Fund buys the dip after massive loss while others sell", "links": ["https://a.example/1"]},
+            {"headline": "Rico Auto Industries wins an order", "links": ["https://a.example/2"]}]
+    f = ef.ROOT / "news/morning/2026-12-16/candidates.json"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps({"candidates": rows}))
+    sub = {"subject": "Rico Auto Industries: up 7%", "title": "Rico Auto up 7% while its profit was a loss"}
+    assert ef.related(sub, datetime(2026, 12, 16).date(), []) == ["https://a.example/2"]
