@@ -682,13 +682,12 @@
    "kind": "carousel",
    "title": "US grew 4.3%, just as markets expected",
    "theme": "",
-   "audit": "FAIL",
+   "audit": "PASS",
    "slides": [
     {
-     "type": "video",
-     "src": "studio/previews/carousels/premarket-2026-12-24/01.mp4",
-     "poster": "studio/previews/carousels/premarket-2026-12-24/01.jpg",
-     "full": "studio/carousels/premarket-2026-12-24/out/01.mp4"
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-24/01.jpg",
+     "full": "studio/carousels/premarket-2026-12-24/out/01.png"
     },
     {
      "type": "image",
@@ -727,7 +726,7 @@
     }
    ],
    "caption": "Before the market opens, here's what US growth and India's bank funding shortage mean for the morning.",
-   "rendered": "2026-12-24T02:36:31Z",
+   "rendered": "2026-12-24T03:32:43Z",
    "created": "2026-12-24T01:39:28Z",
    "coverOptions": {
     "poster": "premarket-2026-12-24-cover",
@@ -755,20 +754,8 @@
      }
     ]
    },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: visual freshness",
-    "Refused: Cover motion reviewed",
-    "art or engine: slide 3: desk: Recompose the picture so the whole mitt and ball show clearly in a new pose, fully inside the picture band, in place of the cut-off orange sliver. Keep the follow footer.",
-    "art or engine: slide 7: desk: Regenerate the picture with no lettering on the building or banner, removing 'FEDERAL BANAL BANK' and 'UNITED STATES FEDERAL BANK'. Replace the body with: 'Markets put 85",
-    "copy: slide 2: reader: “GIFT Nifty (overnight Nifty futures) was at 25,472.50, -0.06% vs previous close of 25,488.00 in futures.” — It jumps from US growth to Nifty futures without saying whether the ",
-    "copy: slide 7: reader: “Hotter-than-expected inflation left 85% odds of a January hike of at least 0.25 percentage points.” — It does not say which inflation or which month was hotter than expected, a",
-    "copy: slide 7: reader: “FEDERAL BANAL BANK” — The banner in the picture is garbled, and 'United States Federal Bank' on the building does not match the Fed described as the US central bank. [repair re",
-    "animation: slide 1: cover loop: fail: the mitt's fingers fold over the ball and reopen as planned against a still backdrop, but the cover shows faint see-through copies of the fingers and glove edge b",
-    "engine: still open: ✗ Cover motion reviewed"
-   ],
    "cost": {
-    "session_pct": 2.0,
+    "session_pct": 1.0,
     "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
@@ -776,25 +763,36 @@
     ],
     "by_account": {
      "main": {
-      "session_pct": 2.0,
+      "session_pct": 1.0,
       "weekly_pct": 0.0,
-      "minutes": 0.6
+      "minutes": 1.1
      }
     },
     "tokens": {
-     "input": 6,
-     "output": 4974,
-     "cache_read": 16827,
-     "cache_write": 26908,
-     "total": 48715
+     "input": 12,
+     "output": 8879,
+     "cache_read": 25940,
+     "cache_write": 39730,
+     "total": 74561
     },
-    "minutes": 0.6,
+    "minutes": 1.1,
     "failovers": 0,
-    "finished": "2026-12-24T02:35:05+00:00",
+    "finished": "2026-12-24T03:33:13+00:00",
     "kind": "revise",
-    "total_pct": 3.0,
-    "runs": 2
-   }
+    "total_pct": 4.0,
+    "runs": 4
+   },
+   "state": "needs-repair",
+   "issues": [
+    "fresh reader: slide 1: ‘India opens today with the news in hand.’ — I had to decode 'opens ... with the news in hand' as Indian markets starting trade already",
+    "fresh reader: slide 2: ‘Indian futures follow below.’ — It reads like a layout note, and I had to guess that it points to the GIFT Nifty figure in",
+    "fresh reader: slide 2: ‘-0.06% vs previous close of 25,488.00 in futures.’ — The trailing \"in futures\" is unclear, and I had to guess which close is being compared and",
+    "fresh reader: slide 3: ‘The RBI rejected the 182-day and 364-day offers to lend.’ — \"Offers to lend\" is hard to parse, no reason is given, and I had to guess that all bids fo",
+    "fresh reader: slide 3: ‘the government sought ₹8,000 crore through 91-day bills; the’ — The slide does not say why less than half was accepted or what that means for an investor.",
+    "fresh reader: slide 3: ‘Picture of a baseball glove and ball’ — I could not tell what it has to do with Treasury bills or the RBI rejecting bids.",
+    "fresh reader: reader score 3 < 4",
+    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the mitt swivels round on the wrist to show its back and hides the ball,"
+   ]
   },
   {
    "slug": "midday-2026-12-21-v2",
