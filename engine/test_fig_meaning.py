@@ -58,3 +58,41 @@ def test_a_sentence_about_the_articles_company_need_not_name_it():
     src = "# Rico Auto Industries stock in fast lane\n2026-12-16\n\nShipments are likely to return to normal sea-freight mode from the middle of Q3."
     assert fact_pack.stated("Rico Auto Industries shipments are likely to return to normal sea-freight mode from the middle of Q3", src)
     assert not fact_pack.stated("Rico Auto Industries shipments are likely to stay on air freight until the middle of next year", src)
+
+
+def test_a_measure_is_no_company_and_never_another_measure():
+    """a correct fact lost its company to one called EBITDA (E-236)"""
+    src = ("# Belrise buys AE Group\n\nAE Group delivered a revenue of €31.27 million in 2025.\n\nFor the financial year 2027, it estimates "
+           "revenue of €43 million, EBITDA of €14 million and margin of 32.6%.")
+    assert fm.backs("For financial year 2027, AE Group estimates revenue of €43 million, EBITDA of €14 million and a margin of 32.6%.", src)
+    assert not fm.backs("AE Group estimates revenue of €14 million.", src)
+    assert not fm.backs("AE Group estimates EBITDA of €43 million.", src)
+
+
+def backed(fact, src):
+    import fact_pack
+    return fm.backs(fact, src, fact_pack.NOT_FIGURES)
+
+
+def test_a_financial_year_is_neither_a_figure_nor_an_owner():
+    """two correct TCS facts of premarket-2026-12-24 were dropped over the "27" of FY2026-27 (E-237)"""
+    import fact_pack
+    assert fact_pack.norm_figs("a third interim dividend for FY2026-27") == set() == fact_pack.norm_figs("the financial year 2026-27")
+    assert fact_pack.norm_figs("inflation advanced 3.8% in the 12 months through November") == {("3.8", "%")}
+    src = "# IT firms report\n\nInfosys reported a profit of ₹731 crore in FY27."
+    assert backed("Infosys reported a profit of ₹731 crore in FY27", src)
+    assert not backed("Wipro reported a profit of ₹731 crore in FY27", src)          # FY27 backed any company before
+
+
+def test_respectively_gives_each_its_own_figure():
+    src = "# Wall Street gains\n\nThe Dow climbed 200 points, while the S&P 500 and Nasdaq Composite advanced 1.2% and 1.5%, respectively."
+    assert backed("The S&P 500 advanced 1.2%", src) and backed("The Nasdaq Composite advanced 1.5%", src)
+    assert not backed("The Nasdaq Composite advanced 1.2%", src)                    # the old reading
+
+
+def test_a_country_and_a_joined_name_are_the_same_owner():
+    assert backed("Swiss gold exports rose 16% in November", "# Gold\n\nMeanwhile, gold exports from Switzerland rose 16% in November.")
+    src = ("# Honasa order\n\nHonasaConsumer's September quarter performanceThe company, which owns The Derma Co., reported a consolidated "
+           "profit of ₹73.24 crore for the September quarter of FY27.")
+    assert backed("Honasa Consumer reported a consolidated profit of ₹73.24 crore for the September quarter of FY27", src)
+    assert backed("Battery Smart's revenue increased by 33%", "# Battery Smart raises funds\n\nFinancially, the company's revenue increased by 33%.")

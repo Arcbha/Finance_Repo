@@ -54,7 +54,8 @@ def folder(slug):
     return d
 
 
-NOT_FIGURES = re.compile(r"\b\d{1,2}\s?(?:st|nd|rd|th)?\s?(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b|"
+NOT_FIGURES = re.compile(r"\b(?:FY\s?)?20\d{2}[-–/]\d{2}\b(?!\s?(?:%|crore|cr\b|lakh))|\b(?:12|twelve) months (?:through|to|ended)\b|"      # "FY2026-27": two correct TCS facts went over a "27" (E-237)
+                         r"\b\d{1,2}\s?(?:st|nd|rd|th)?\s?(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b|"
                          r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s\d{1,2}\b|\b(?:19|20)\d{2}\b|"
                          r"(?:S&P|Nifty|Sensex|FTSE|Nikkei|Russell|Midcap|Smallcap)\s?(?:50|100|150|200|225|250|500|2000)\b(?![,.]\d)|\b\d{1,2}[:.]\d{2}\s?(?:IST|am|pm|ET|GMT)\b|"
                          r"\bQ[1-4]\b|\bFY\s?\d{2,4}\b|\b\d+(?:st|nd|rd|th)\b", re.I)
