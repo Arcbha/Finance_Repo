@@ -52,6 +52,9 @@ def test_a_verb_never_loses_its_figure():
     a = s("November inflation reached 6.17% of prices measured a year earlier, above the band for a second month.")
     slide_build.heading_echo(a)
     assert a["copy"] == ["November inflation was above the band for a second month."]
+    a = s("November inflation rose 6.17% from a year earlier, above the band for a second month.")
+    slide_build.heading_echo(a)
+    assert a["copy"] == ["November inflation was above the band for a second month."]
     for t in ("November inflation reached 6.17%, the RBI said on Friday.", "Prices hit 6.17% for a second month in a row."):
         b = s(t)
         slide_build.heading_echo(b)
