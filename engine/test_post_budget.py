@@ -5,9 +5,11 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
@@ -45,6 +47,25 @@ class Budget(unittest.TestCase):
         self.assertAlmostEqual(c["images"], 0.17)
         run["measurements"][0]["spend"] = None                                 # no balance reading → calibrated estimate
         self.assertAlmostEqual(post_budget.run_cost(run, f=0.5)["deepseek"], 0.10)
+
+    def test_a_zero_bill_for_real_requests_is_not_free(self):                 # E-222: the balance moves late, in whole cents
+        run = {"measurements": [{"model": "deepseek", "spend": 0.0, "requests": 5, "detail": {"input": 10**6, "cache_read": 0, "output": 0}}]}
+        c = post_budget.run_cost(run, f=0.5)
+        self.assertAlmostEqual(c["deepseek"], 0.10)
+        self.assertIsNone(c["deepseek_billed"])
+
+    def test_a_rebuild_is_counted_under_its_own_name(self):                   # E-222: the receipt files "-v2" under the edition
+        def run(at, spend):
+            return {"slug": "post-x", "at": at, "measurements": [{"model": "deepseek", "spend": spend, "requests": 1}]}
+        with tempfile.TemporaryDirectory() as t:
+            root = Path(t)
+            (root / "studio/schedule/build").mkdir(parents=True)
+            for name, slug in (("one", "post-x"), ("two", "post-x-v2"), ("three", "post-x-v2")):
+                (root / f"studio/schedule/build/{name}.json").write_text(json.dumps({"slug": slug}))
+            (root / "2026-12.json").write_text(json.dumps({"runs": {"one:1": run("1", 0.5), "two:1": run("2", 0.03), "three:1": run("3", 0.01)}}))
+            with patch.object(post_budget, "ROOT", root), patch.object(post_budget, "USAGE_DIR", root):
+                self.assertAlmostEqual(post_budget.past("post-x-v2"), 0.04)
+                self.assertAlmostEqual(post_budget.past("post-x"), 0.5)
 
     def test_optional_stage_names(self):
         self.assertTrue(post_budget.essential_stage("fix-a"))
