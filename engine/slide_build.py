@@ -56,7 +56,7 @@ Rules: each slide keeps its ROLE (e.g. "five moves" = a numbered list of five mo
 never one fact in its place; a heading says what happened and why it matters in plain words, the figure where it helps — not a
 data label; explain any term a 14-year-old would not know (ISDS, GIFT Nifty, buyback) or leave it out; count words over heading, dek and every row cell, item and bullet (respect each word_limit); every figure copied exactly from the slide's own fact rows (no rounding, no arithmetic, no figure from another row);
 keep a figure's sign and direction; one body block a slide (≤ 5 rows, 3–5 items or bullets, para ≤ 3 sentences); headings and body sentences say what happened, never what did not (no "not", "no one", "nothing");
-every % in the body says what it is a % of, with the word of ("lost 8% of its value on Tuesday"); the picture shows the real thing (the market, the company, the place, the product), never a metaphor; neighbouring slides never share a layout; follow the brief's picture idea when it gives one."""
+every % in the body says what it is a % of, with the word of ("lost 8% of its value on Tuesday"); the picture shows the real thing (the market, the company, the place, the product), never a metaphor, and never a page or sheet as its main subject (no picture may carry readable words, so it would be blank): for a filing, a deal or a target show the plant, machine or product it is about; neighbouring slides never share a layout; follow the brief's picture idea when it gives one."""
 
 
 def folder(slug):

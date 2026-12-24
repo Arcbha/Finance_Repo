@@ -634,15 +634,17 @@ def free_clip(d, slug, m, plate, sent):
     import hashlib
     import seedance
     import soft_motion
-    if m.get("avoid") or m.get("loop") not in LOOP_MODES or not soft_motion.on(slug):
+    if (m.get("avoid") and not m.get("free")) or m.get("loop") not in LOOP_MODES or not soft_motion.on(slug):
         return None
     said = (m.get("action"), m.get("still") or "")
-    if seedance.bought(d / "assets/seedance/loop.mp4", hashlib.sha256(sent.read_bytes()).hexdigest(),
+    if not m.get("free") and seedance.bought(d / "assets/seedance/loop.mp4", hashlib.sha256(sent.read_bytes()).hexdigest(),
                        [seedance.video_prompt(*said, short=x) for x in (True, False)]):
         return None
     out = d / "assets/soft/loop.mp4"
     made = soft_motion.make(plate, m.get("action"), out)
     print("  " + (f"free loop from the cover's own pixels · {made['action']}" if made.get("action") else f"no free loop: {made['why']}"))
+    if m.get("free") and not made.get("action"):       # asked for after the bought take was refused: never a reason to film again (E-233)
+        raise SystemExit(f"no free loop: {made['why']}")
     return (out, made) if made.get("action") else None
 
 

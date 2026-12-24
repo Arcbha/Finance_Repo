@@ -2244,3 +2244,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - **Symptom:** test 33's fourth run (premarket-2026-12-17-v2) bought its cover options, took option a (the editor's 380×210 picture, mode keep) and stopped at the art stage: the cover render failed "Picture resolution", 1520×840 shown at 1080×1350 (needs a short side of 2160).
 - **Cause:** `engine/upscale.py --min-short` stopped at ×4, and `cover_build.sharpen` reused any `-x<need>.png` already there without checking its size. studio/UPSCALE.md step 2 (a second pass when ×4 is still short) was never in code.
 - **Rule:** past ×4 a second Real-ESRGAN pass runs on the first, brought down to a quarter of the target so it lands on it (max ×16); `sharpen` makes an existing copy again when it is short of the size. Test: `engine/test_upscale_passes.py`.
+
+## E-233 · 2026-12-24 · A refused wing clip and a refused blank page were each asked for again
+
+- **Symptom:** test 37 (evening-2026-12-21-v3) stopped at its second review: the bought cover clip's wing swung over the dek in both cuts, and slide 7's blank sheet with a pen had been bought twice.
+- **Cause:** a refused bought clip went straight to the still cover, though code could move the wing from the cover's own pixels. The slide's picture was a document, and a document without readable words is a blank page; the second request repeated the first with the refusal added.
+- **Rule:** when no cut of a bought clip passes and `soft_motion` can move the subject, the free loop is made once (`motion.free`) before the still cover, and never leads to another purchase. A page refused as empty is replaced by the thing the news is about (`repair_round.other_subject`); the plan and slide prompts no longer ask for a page as the subject. Tests: `engine/test_still_cover.py`, `engine/test_repair_round.py`.
