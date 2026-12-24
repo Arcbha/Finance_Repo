@@ -1,0 +1,171 @@
+{
+ "counts": {
+  "full": 2
+ },
+ "decisions": [
+  {
+   "at": "2026-12-24T08:03:16+00:00",
+   "req": "build-20261224-130508-evening-2026-12-21-v3",
+   "attempt": "51539442796.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  },
+  {
+   "at": "2026-12-24T08:06:44+00:00",
+   "req": "build-20261224-130508-evening-2026-12-21-v3",
+   "attempt": "51539442796.1",
+   "action": "full",
+   "why": "most slides changed (1, 2, 3, 4, 5, 6, 7, 8)",
+   "slides": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-24T08:04:15+00:00",
+   "req": "build-20261224-130508-evening-2026-12-21-v3",
+   "attempt": "51539442796.1",
+   "action": "full",
+   "slides": [],
+   "engine": "de7cc6f34e2b",
+   "files": {
+    "01.mp4": "25c46b3d9451612ad7b78cbf379f662555040bac6d328df14d773050a4308693",
+    "02.png": "6dae7ae679270a1cdcc7b182bbd20f35fd429ccef264cf09e2ef6477f45a3c68",
+    "03.png": "cf68816a64e804ed917974a496b016eab1d42f79d383c110ef81b3a808e2ae81",
+    "04.png": "121f8f817f6040db764276efb55f0a050a26703972a4fbf0ad20de681af1847d",
+    "05.png": "3c84ef26a19e010f2094477d120a71aa81f4b3236bea4de8bf0a4aa418feac2f",
+    "06.png": "8ad253c2bbd3c4130d70e0d67f4d3545862f5c9998b562e8385823fb6876e562",
+    "07.png": "fe26d1b5725b2e9107b2f3df4c6aa1538cc81c14a8430d36b933b299f7234cbe",
+    "08.png": "8a4dd6f42b6ad5f1c299c384cb463bad68e41499df2aa013d4ed71cb9b0f6a12"
+   },
+   "blocking": [
+    {
+     "id": "s4-copy-repeat",
+     "slide": 4,
+     "what": "Cash payment, subject to price adjustment is told twice (slides [2, 4]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s4-copy-repeat",
+     "slide": 4,
+     "what": "Agreement to buy into aircraft manufacturing through the UK subsidiary is told twice (slides [3, 4]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s3-picture-desk",
+     "slide": 3,
+     "what": "desk: Redraw the picture to show the cover's winged car in a new pose beside the signing hand."
+    },
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: Remove the cropped orange sliver."
+    },
+    {
+     "id": "s4-copy-desk",
+     "slide": 4,
+     "what": "desk: Remove the unconfirmed European customers claim and the repeated cash details."
+    },
+    {
+     "id": "s5-copy-desk",
+     "slide": 5,
+     "what": "desk: Remove the unconfirmed reason for the share price rise."
+    },
+    {
+     "id": "s1-animation-cover-loop",
+     "slide": 1,
+     "what": "cover loop: fail: Instead of one wing gently flexing, an extra wing-like surface sprouts upward, crosses the subtitle text, then vanishes."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-24T08:07:43+00:00",
+   "req": "build-20261224-130508-evening-2026-12-21-v3",
+   "attempt": "51539442796.1",
+   "action": "full",
+   "slides": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "engine": "de7cc6f34e2b",
+   "files": {
+    "01.mp4": "6819ee0e87438713e9de8d6209fa14165c91e343a8fb287f506653b30c7f87ad",
+    "02.png": "9ca858cb7193dad7201bd7171708bc6d31328e4c62445ae5d4b68a5a5a6ffe55",
+    "03.png": "766fdef2c460616baa12ad21557f0c91b24c2b46dadaa37c2e743182cb583424",
+    "04.png": "ae525e46d8c71198ceab82f9c431f657da53c0934fe216b59429b65778c76646",
+    "05.png": "60f24d4b82e9c2d3ad8889f78825ee2fcfea982a17c8261cedebe3620789f320",
+    "06.png": "10e1e6b72a25bd689cfcb35b88cf13e8a0a68e8063fd224291f6fd26d418b7da",
+    "07.png": "c1ed754b58faa51c8eb4a77f7e7cb2163d38ec40e7ad8ea076a86420ce112293",
+    "08.png": "9a484aa5c1bab51f62e070319e29549eb93594195f7d975dd65d44fd7b933252"
+   },
+   "blocking": [
+    {
+     "id": "s4-copy-repeat",
+     "slide": 4,
+     "what": "Agreement to buy a Spanish aircraft-parts maker, taking Belrise beyond car parts is told twice (slides [1, 3, 4]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s4-copy-repeat",
+     "slide": 4,
+     "what": "AE Group makes aircraft structures in Spain is told twice (slides [2, 3, 4]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s6-copy-desk",
+     "slide": 6,
+     "what": "desk: Name the margin as EBITDA and explain it, because plain 'profit' misleads a first-time investor."
+    },
+    {
+     "id": "s1-animation-cover-loop",
+     "slide": 1,
+     "what": "cover loop: fail: A large wing swings steeply up into the dek, its orange tip covering words, instead of gently flexing."
+    }
+   ]
+  }
+ ],
+ "rounds": [
+  {
+   "at": "2026-12-24T08:06:44+00:00",
+   "req": "build-20261224-130508-evening-2026-12-21-v3",
+   "attempt": "51539442796.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: dek rewritten in the review's own words",
+    "slide 3: copy rewritten in the review's own words",
+    "slide 4: dek, copy rewritten in the review's own words",
+    "slide 5: dek rewritten in the review's own words",
+    "slide 6: heading rewritten in the review's own words",
+    "slide 7: dek rewritten in the review's own words",
+    "slide 8: dek rewritten in the review's own words",
+    "slide 6: heading rewritten",
+    "slide 3: a new picture",
+    "slide 7: a new picture",
+    "slide 1: a new take of the loop"
+   ],
+   "open": [],
+   "asked": true,
+   "files": {
+    "01.mp4": "6819ee0e87438713e9de8d6209fa14165c91e343a8fb287f506653b30c7f87ad",
+    "02.png": "9ca858cb7193dad7201bd7171708bc6d31328e4c62445ae5d4b68a5a5a6ffe55",
+    "03.png": "766fdef2c460616baa12ad21557f0c91b24c2b46dadaa37c2e743182cb583424",
+    "04.png": "ae525e46d8c71198ceab82f9c431f657da53c0934fe216b59429b65778c76646",
+    "05.png": "60f24d4b82e9c2d3ad8889f78825ee2fcfea982a17c8261cedebe3620789f320",
+    "06.png": "10e1e6b72a25bd689cfcb35b88cf13e8a0a68e8063fd224291f6fd26d418b7da",
+    "07.png": "c1ed754b58faa51c8eb4a77f7e7cb2163d38ec40e7ad8ea076a86420ce112293",
+    "08.png": "9a484aa5c1bab51f62e070319e29549eb93594195f7d975dd65d44fd7b933252"
+   }
+  }
+ ]
+}

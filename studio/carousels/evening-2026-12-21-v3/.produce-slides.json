@@ -1,26 +1,22 @@
 {
   "step": "slides",
-  "status": "failed",
-  "problems": [
-    "slide 6 as written: {\"kicker\": \"Profit share\", \"heading\": \"AE Group’s estimated profit share is higher\", \"dek\": \"AE Group keeps more of its sales as profit on paper. Belrise Industries shareholders cannot assume the gap will lift group profitability.\", \"rows\": [{\"name\": \"AE Group, estimated\", \"value\": \"above 30% of sales\"}, {\"name\": \"Belrise Industries, Q2 margin\", \"value\": \"13.5% of sales\"}, {\"name\": \"Since 2022 investor\", \"value\": \"EBITDA up fourfold\"}]}",
-    "3 DeepSeek call(s), 1309 in / 534 out → carousel.json",
-    "STILL FAILING (repair.py / a fix stage takes these): slide 6: figure(s) ['2', '2022'] are not in this slide's fact rows · 'margin' unexplained ('Belrise Industries, Q2 margin') — say on this slide what it does, in plain words"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "deepseek",
-      "seconds": 15.7,
-      "rc": 3
+      "seconds": 10.9,
+      "rc": 0
     }
   ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v3/facts.json": "4f5f9ba371a5007031be54588292aaea4416d059cdbbb635957fee3c77b35fe3",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v3/carousel.json": "a720b1db2b7dbae05dec4a1054dc3754fce380ffba144146f016fb72ba8d935e"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v3/carousel.json": "3fee173bfc2fdb54e85186db3bdbb6a374b3ef3df85b268b5d13c00928662f49"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v3/carousel.json": "a720b1db2b7dbae05dec4a1054dc3754fce380ffba144146f016fb72ba8d935e"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v3/carousel.json": "3fee173bfc2fdb54e85186db3bdbb6a374b3ef3df85b268b5d13c00928662f49"
   },
-  "at": "2026-12-24T07:26:09+00:00",
-  "req": "build-20261224-124522-evening-2026-12-21-v3",
-  "attempt": "51534969655.1"
+  "at": "2026-12-24T07:53:50+00:00",
+  "req": "build-20261224-130508-evening-2026-12-21-v3",
+  "attempt": "51539442796.1"
 }

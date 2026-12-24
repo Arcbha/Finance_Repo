@@ -243,7 +243,17 @@
     "baseball glove lying beside a large ball before a building, in a middle picture band (slide 3)",
     "bank counter with glass partition, clerk and customer in a top picture band (slide 5)",
     "two traders leaning into a wall of screens in a top picture band (slide 6)",
-    "columned central bank facade with a wide stair in a top picture band (slide 7)"
+    "columned central bank facade with a wide stair in a top picture band (slide 7)",
+    "document stack photo band across the upper slide",
+    "signing hand with pen picture band above headline",
+    "aircraft fuselage hangar photo strip at the foot",
+    "trading screen wall photo strip at the foot",
+    "factory conveyor with paper sheets picture band",
+    "blank lined sheet and pen picture band",
+    "hand signing a document across the upper picture band",
+    "headline and body over a full-width aircraft fuselage hangar photo at the foot",
+    "assembly line with loose sheets in a top picture band",
+    "blank lined sheet and pen on a desk in a top picture band"
    ],
    "concepts": [
     "frame",
@@ -1562,7 +1572,8 @@
     "headline and rows of figures over picture foot",
     "headline over big figures rows (slide 6)",
     "headline over two figure rows with percent growth (slide 6)",
-    "figure rows with growth"
+    "figure rows with growth",
+    "top photo of a stapled agreement above headline and two label-value rows"
    ],
    "concepts": [
     "foot",
@@ -9355,7 +9366,8 @@
   "E1018": {
    "name": "two-row data list with labels, large rupee values and thin rules",
    "aliases": [
-    "two-row data list with thin rules below the headline (slide 6)"
+    "two-row data list with thin rules below the headline (slide 6)",
+    "headline over two-row label and value list"
    ],
    "concepts": [
     "data",
@@ -9458,6 +9470,64 @@
     "corner",
     "cover",
     "shadow"
+   ]
+  },
+  "E1027": {
+   "name": "pink car with long aircraft wings on a flat ground line, lower cover",
+   "aliases": [
+    "pink hatchback fitted with long airliner wings, standing on a flat ground strip on the cover"
+   ],
+   "concepts": [
+    "aircraft",
+    "car",
+    "cover",
+    "flat",
+    "ground",
+    "line",
+    "long",
+    "pink",
+    "wing"
+   ]
+  },
+  "E1028": {
+   "name": "line-drawn airliner wing laid over a photograph",
+   "aliases": [],
+   "concepts": [
+    "airliner",
+    "laid",
+    "line-drawn",
+    "photo",
+    "wing"
+   ]
+  },
+  "E1029": {
+   "name": "headline and body over a full-width wall of market screens",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "full-width",
+    "headline",
+    "market",
+    "screen",
+    "wall"
+   ]
+  },
+  "E1030": {
+   "name": "two label-value rows with thin rules under a dek",
+   "aliases": [],
+   "concepts": [
+    "dek",
+    "label-value",
+    "rows",
+    "rul"
+   ]
+  },
+  "E1031": {
+   "name": "text-only follow slide",
+   "aliases": [],
+   "concepts": [
+    "follow",
+    "text-only"
    ]
   }
  },
@@ -11152,6 +11222,89 @@
     "shelf of security cameras filling the lower half (slide 6)",
     "printed line chart beside a laptop on a desk in a top picture band (slide 7)",
     "picture band alternating between top and foot across plain pale grounds"
+   ]
+  },
+  "evening-2026-12-21-v3": {
+   "elements": [
+    "E1027",
+    "E005",
+    "E087",
+    "E090",
+    "E117",
+    "E149",
+    "E159",
+    "E165",
+    "E172",
+    "E319",
+    "E320",
+    "E343",
+    "E358",
+    "E411",
+    "E416",
+    "E418",
+    "E456",
+    "E484",
+    "E486",
+    "E487",
+    "E504",
+    "E505",
+    "E506",
+    "E520",
+    "E537",
+    "E541",
+    "E547",
+    "E557",
+    "E558",
+    "E563",
+    "E566",
+    "E567",
+    "E568",
+    "E582",
+    "E583",
+    "E611",
+    "E619",
+    "E654",
+    "E655",
+    "E719",
+    "E721",
+    "E748",
+    "E758",
+    "E760",
+    "E766",
+    "E770",
+    "E782",
+    "E789",
+    "E796",
+    "E837",
+    "E838",
+    "E839",
+    "E840",
+    "E849",
+    "E851",
+    "E856",
+    "E932",
+    "E939",
+    "E941",
+    "E944",
+    "E951",
+    "E953",
+    "E1028",
+    "E171",
+    "E1029",
+    "E1030",
+    "E1031"
+   ],
+   "phrases": [
+    "pink hatchback fitted with long airliner wings, standing on a flat ground strip on the cover",
+    "hand signing a document across the upper picture band",
+    "line-drawn airliner wing laid over a photograph",
+    "top photo of a stapled agreement above headline and two label-value rows",
+    "headline and body over a full-width aircraft fuselage hangar photo at the foot",
+    "headline and body over a full-width wall of market screens",
+    "assembly line with loose sheets in a top picture band",
+    "blank lined sheet and pen on a desk in a top picture band",
+    "two label-value rows with thin rules under a dek",
+    "text-only follow slide"
    ]
   }
  }

@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The hatchback with a wing",
+   "idea": "An ordinary raspberry hatchback has grown one full-size aircraft wing. A car parts maker is moving into aircraft, told in one object.",
+   "beats": "See a familiar car, notice the huge aircraft wing on its side, read that Belrise Industries looks beyond car parts.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-21-v3-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2026-12-21-v3-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "Through the rim",
+   "idea": "Two gloved hands hold up a bare car wheel rim like a porthole, and an aircraft nose appears through it. The company literally looks beyond a car part.",
+   "beats": "See a metal car rim, look through its open centre, find an aircraft, read the claim.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-21-v3-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2026-12-21-v3-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "The winged hatchback reads faster at phone size: car plus aircraft wing, with no explanation needed. It leaves a clean field for the words, gives the loop one large, simple movement and offers slide 3 a clear next pose. Option c is a sound alternative, but the aircraft inside the rim is smaller and takes a second look."
+}

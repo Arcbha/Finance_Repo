@@ -1,0 +1,61 @@
+{
+ "slug": "evening-2026-12-21-v3",
+ "export": "761fb35918d49076",
+ "defects": [
+  {
+   "slide": 1,
+   "area": "motion",
+   "what": "fail: A large wing swings steeply up into the dek, its orange tip covering words, instead of gently flexing."
+  },
+  {
+   "slide": 3,
+   "area": "reader",
+   "what": "“The group would buy 100% of Audeline Investments”: 'The group' is unclear, since AE Group is also called a group in the same sentence and I had to work out that it means Belrise."
+  },
+  {
+   "slide": 3,
+   "area": "reader",
+   "what": "“That brings aircraft manufacturing into view for its shareholders.”: 'Into view' is a figure of speech, and I had to guess whether it means ownership, future earnings or only a possibility."
+  },
+  {
+   "slide": 3,
+   "area": "reader",
+   "what": "“Follow The Rupee Magazine for how aircraft orders become sales.”: Aircraft orders have not been mentioned, so this is a jump with nothing before it to set it up."
+  },
+  {
+   "slide": 4,
+   "area": "repeat",
+   "what": "Agreement to buy a Spanish aircraft-parts maker, taking Belrise beyond car parts told on slides [1, 3, 4]: Slide 4 retells the deal and the move beyond car parts, adding mainly the date and the name Aercal."
+  },
+  {
+   "slide": 4,
+   "area": "repeat",
+   "what": "AE Group makes aircraft structures in Spain told on slides [2, 3, 4]: The same description of AE Group is given three times."
+  },
+  {
+   "slide": 6,
+   "area": "reader",
+   "what": "“AE Group est. profit margin above 30%”: The slide does not say who estimated it, for what period, or what kind of profit it measures, so I can't tell if it compares fairly with 13.5%."
+  },
+  {
+   "slide": 6,
+   "area": "reader",
+   "what": "“Belrise Industries manufacturing profit margin, second quarter”: The year is not given, and 'manufacturing profit margin' is not explained."
+  },
+  {
+   "slide": 6,
+   "area": "reader",
+   "what": "“Belrise Industries shareholders cannot assume the gap will lift group profitability.”: No reason is given, such as AE Group's size or the cost of the deal, so I had to guess why."
+  },
+  {
+   "slide": 6,
+   "area": "desk",
+   "what": "Name the margin as EBITDA and explain it, because plain 'profit' misleads a first-time investor."
+  },
+  {
+   "slide": 7,
+   "area": "reader",
+   "what": "“[picture of a blank lined sheet and a pen]”: The picture is essentially an empty page and shows nothing about aerospace, defence or a sales target."
+  }
+ ]
+}

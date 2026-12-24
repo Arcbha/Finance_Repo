@@ -1,0 +1,148 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "One stock up 15.6% to ₹279 on 21 December 2026, its biggest single-day gain since listing: bright and open, but not a victory lap, because the deal is still pending.",
+  "news": "Belrise Industries agreed on 18 December 2026 to buy 100% of Audeline Investments, holding company of AE Group, for €90.82 million in cash, subject to price adjustments.",
+  "brand": "Clean ink contours and flat colour fills from the editor's bookmark 20261128-191440-shots-43; one large object on an open field.",
+  "sector": "Raspberry is the car side of the business, white with a tangerine tip is the aircraft side. Both are object paint, so the two businesses stay easy to tell apart.",
+  "moment": "Evening edition without dusk or noir: a clear aqua sky field, then cool paper, pale aqua and lilac inside.",
+  "hook_word": "'beyond' in raspberry-plum on aqua (about 5.4:1) and on lilac (about 6:1); the rest of the claim in ink."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0558",
+   "p0469"
+  ],
+  "how": "p0558: its aqua is lightened into the cover field, its raspberry is deepened for text and softened for car paint, its teal is darkened for rises, its amber is pushed to tangerine. p0469: the navy is greyed into the ink and the pale pink is cooled into lilac. No seed is copied whole."
+ },
+ "theme": "aqua-sky-raspberry-car",
+ "accent": "#CF2E6C",
+ "accent_text": "#9A1750",
+ "accent_hi": "#E0528A",
+ "counter": "#0B6B62",
+ "counter_text": "#0B6B62",
+ "counter_hi": "#168A7F",
+ "gain": "#0B6B62",
+ "loss": "#A8233F",
+ "ground": [
+  "#F7FAFC",
+  "#E2F5F6",
+  "#F1E8F7"
+ ],
+ "base": "#F7FAFC",
+ "type": "#17172E",
+ "type_soft": "#43465F",
+ "scrim": "rgba(247,250,252,0.92)",
+ "hairline": "rgba(23,23,46,0.16)",
+ "roles": {
+  "aqua": {
+   "hex": "#9ADFE6",
+   "role": "Cover a field: the open sky the car part maker is looking towards. Ink and accent_text only on it, never gain green as small text."
+  },
+  "lilac": {
+   "hex": "#E6D9F2",
+   "role": "Cover c seamless backdrop; its paler form #F1E8F7 is an inside ground."
+  },
+  "raspberry": {
+   "hex": "#CF2E6C",
+   "role": "Object paint for the car and the auto-parts side of any comparison. Text uses accent_text #9A1750."
+  },
+  "tangerine": {
+   "hex": "#FF9A3D",
+   "role": "Object paint only: the wing tip and small aircraft-side markers. Never text."
+  },
+  "teal": {
+   "hex": "#0B6B62",
+   "role": "Rises as text on pale grounds: +15.6% on slide 5."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#17172E",
+  "wordmark": "#17172E",
+  "date": "#17172E",
+  "note": "Ink chrome on every slide, no box behind it."
+ },
+ "explainer": {
+  "ground": [
+   "#F7FAFC",
+   "#E2F5F6"
+  ],
+  "type": "#17172E",
+  "type_soft": "#43465F",
+  "accent_role": "9A1750 for the key word and the car-parts side",
+  "counter_role": "0B6B62 for rises",
+  "hairline": "rgba(23,23,46,0.16)"
+ },
+ "seedream": "Contemporary editorial illustration, clean even dark-ink contour lines, flat colour fills with very light paper grain, one large object on a plain aqua #9ADFE6 field, raspberry #CF2E6C car paint, white and tangerine #FF9A3D aircraft paint, dark ink #17172E, no text, no letters, no logos",
+ "seedream_c": "Real studio photograph with a surreal cut-out collage twist, seamless pale lilac #E6D9F2 backdrop, soft even daylight, polished bare metal, crisp detail, raspberry and aqua accents only, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#9ADFE6",
+    "accent": "#9A1750"
+   },
+   "note": "Cover a: aqua field, raspberry car, white wing, ink type. Cover c: lilac #E6D9F2 backdrop, bare metal rim, ink type."
+  },
+  "2": {
+   "palette": {
+    "ground": "#F7FAFC",
+    "accent": "#9A1750"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#E2F5F6",
+    "accent": "#9A1750"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#F1E8F7",
+    "accent": "#9A1750"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#E2F5F6",
+    "accent": "#0B6B62"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#F7FAFC",
+    "accent": "#9A1750"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#F1E8F7",
+    "accent": "#9A1750"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#E2F5F6",
+    "accent": "#9A1750"
+   }
+  }
+ },
+ "rhythm": "1 aqua field · 2 cool paper · 3 pale aqua · 4 lilac · 5 pale aqua · 6 cool paper · 7 lilac · 8 pale aqua",
+ "rejected": "Butter yellow, periwinkle, blush pink, mint and dark teal grounds, and bright red, gold and royal blue accents: all sit on the recent sheet. Cream, tan and espresso: house rule. Navy aviation blue: the obvious choice, and too close to the recent midday post.",
+ "approved": [
+  "#17172E",
+  "#43465F",
+  "#9ADFE6",
+  "#E6D9F2",
+  "#F7FAFC",
+  "#E2F5F6",
+  "#F1E8F7",
+  "#CF2E6C",
+  "#9A1750",
+  "#FF9A3D",
+  "#0B6B62",
+  "#A8233F"
+ ],
+ "madeBy": "creative-director"
+}

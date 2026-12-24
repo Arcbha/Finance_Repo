@@ -726,6 +726,120 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-21-v3",
+   "kind": "carousel",
+   "title": "Belrise Industries looks beyond car parts",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2026-12-21-v3/01.mp4",
+     "poster": "studio/previews/carousels/evening-2026-12-21-v3/01.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v3/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v3/02.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v3/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v3/03.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v3/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v3/04.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v3/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v3/05.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v3/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v3/06.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v3/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v3/07.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v3/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v3/08.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v3/out/08.png"
+    }
+   ],
+   "caption": "Belrise Industries knows car parts, but what could Spanish aircraft panels add to the business?",
+   "rendered": "2026-12-24T08:06:44Z",
+   "created": "2026-12-24T06:32:42Z",
+   "postDate": "2026-12-21",
+   "coverOptions": {
+    "poster": "evening-2026-12-21-v3-cover",
+    "chosen": "a",
+    "why": "The winged hatchback reads faster at phone size: car plus aircraft wing, with no explanation needed. It leaves a clean field for the words, gives the loop one large, simple movement and offers slide 3 a clear next pose. Option c is a sound alternative, but the aircraft inside the rim is smaller and takes a second look.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The hatchback with a wing",
+      "idea": "An ordinary raspberry hatchback has grown one full-size aircraft wing. A car parts maker is moving into aircraft, told in one object.",
+      "beats": "See a familiar car, notice the huge aircraft wing on its side, read that Belrise Industries looks beyond car parts.",
+      "src": "studio/posters/evening-2026-12-21-v3-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Through the rim",
+      "idea": "Two gloved hands hold up a bare car wheel rim like a porthole, and an aircraft nose appears through it. The company literally looks beyond a car part.",
+      "beats": "See a metal car rim, look through its open centre, find an aircraft, read the claim.",
+      "src": "studio/posters/evening-2026-12-21-v3-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: cover motion",
+    "Pending review: visual freshness",
+    "slide 6 · reader: “Belrise Industries shareholders cannot assume the gap will lift group profitability.”: No reason is given, such as AE Group's size or the cost of the deal, so I had to guess why.",
+    "slide 6 · desk: Name the margin as EBITDA and explain it, because plain 'profit' misleads a first-time investor.",
+    "slide 7 · reader: “[picture of a blank lined sheet and a pen]”: The picture is essentially an empty page and shows nothing about aerospace, defence or a sales target."
+   ],
+   "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 3.0,
+      "weekly_pct": 0.0,
+      "minutes": 2.9
+     }
+    },
+    "tokens": {
+     "input": 10,
+     "output": 22978,
+     "cache_read": 0,
+     "cache_write": 54533,
+     "total": 77521
+    },
+    "minutes": 2.9,
+    "failovers": 0,
+    "finished": "2026-12-24T08:07:36+00:00",
+    "kind": "evening"
+   }
+  },
+  {
    "slug": "midday-2026-12-21-v2",
    "kind": "carousel",
    "title": "How much stock can 142 companies' owners unlock?",
@@ -1287,122 +1401,6 @@
     "total_pct": 28.0,
     "runs": 11
    }
-  },
-  {
-   "slug": "evening-2026-12-21",
-   "kind": "carousel",
-   "title": "Belrise plans ₹898 crore aircraft-parts deal",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21/01.jpg",
-     "full": "studio/carousels/evening-2026-12-21/out/01.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21/02.jpg",
-     "full": "studio/carousels/evening-2026-12-21/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21/03.jpg",
-     "full": "studio/carousels/evening-2026-12-21/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21/04.jpg",
-     "full": "studio/carousels/evening-2026-12-21/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21/05.jpg",
-     "full": "studio/carousels/evening-2026-12-21/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21/06.jpg",
-     "full": "studio/carousels/evening-2026-12-21/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21/07.jpg",
-     "full": "studio/carousels/evening-2026-12-21/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21/08.jpg",
-     "full": "studio/carousels/evening-2026-12-21/out/08.png"
-    }
-   ],
-   "caption": "Belrise signed an agreement for Spain’s Aercal aircraft-parts group. The deal awaits approvals.",
-   "rendered": "2026-12-21T15:37:53Z",
-   "created": "2026-12-21",
-   "coverOptions": {
-    "poster": "evening-2026-12-21-cover",
-    "chosen": "a",
-    "why": "The aircraft fuselage directly shows the acquired capability.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "Belrise plans ₹898 crore aircraft-parts deal",
-      "idea": "an orange aeroplane fuselage section alone in a grey storm field",
-      "beats": "Reimagines the isolated bus in the field as an aircraft fuselage",
-      "src": "studio/posters/evening-2026-12-21-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "Belrise plans ₹898 crore aircraft-parts deal",
-      "idea": "an orange motorbike frame whose shadow is an aeroplane",
-      "beats": "Transforms the buyer’s core product into an aviation acquisition visual",
-      "src": "studio/posters/evening-2026-12-21-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 4.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 4.0,
-      "weekly_pct": 0.0,
-      "minutes": 1.1
-     }
-    },
-    "tokens": {
-     "input": 8,
-     "output": 3170,
-     "cache_read": 134488,
-     "cache_write": 109024,
-     "total": 246690
-    },
-    "minutes": 1.1,
-    "failovers": 0,
-    "finished": "2026-12-21T15:37:56+00:00",
-    "kind": "revise",
-    "total_pct": 27.0,
-    "runs": 2
-   },
-   "state": "needs-repair",
-   "issues": [
-    "audit.txt is not PASS (run python3 engine/carousel.py evening-2026-12-21)",
-    "fresh reader: slide 3: ‘Belrise shares rose against the previous close on 21 Decembe’ — The deal was agreed on 18 December and the rise is on 21 December. Nothing explains the ga",
-    "fresh reader: slide 1: ‘Belrise plans ₹898 crore aircraft-parts deal’ — The headline says 'plans'; the subtitle says 'agreed' and 'cash'. The slides use ₹898 cror",
-    "fresh reader: slide 6: ‘Belrise offers 2.9 times Aercal's sales’ — The slide gives the multiple but no comparison for it. A newcomer cannot tell whether 2.9x",
-    "fresh reader: slide 5: ‘It plans to combine European aircraft expertise with lower-c’ — 'It' presumably means Belrise. The line does not say how a two-wheeler chassis maker's pro",
-    "fresh reader: slide 8: ‘Follow the deal beyond the headlines’ — The slide is a promotional follow card. It adds no information and nothing explains what '",
-    "fresh reader: reader score 3 < 4"
-   ]
   },
   {
    "slug": "premarket-2026-12-21-cover",

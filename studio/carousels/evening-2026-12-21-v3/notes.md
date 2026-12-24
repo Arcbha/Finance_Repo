@@ -19,7 +19,7 @@
 HOOK: Belrise Industries looks beyond car parts
 LOCK-IN (proof): The agreed cash price for the acquisition is €90.82 million, subject to adjustment.
 BODY 1 — slides 4, 5 — insight: Making aircraft panels and reaching European buyers are separate advantages; the share price proves neither has paid off.
-REHOOK 1: How could European customers and Indian factories fit together?
+REHOOK 1: That is the biggest single-day gain since Belrise Industries listed.
 BODY 2 — slides 6 — insight: The target's estimated margin is higher, but it is not a forecast for the combined business.
 CLOSING: Regulatory approvals are the next hurdle for shareholders.
 CTA: Follow The Rupee Magazine for the next aircraft deal update.

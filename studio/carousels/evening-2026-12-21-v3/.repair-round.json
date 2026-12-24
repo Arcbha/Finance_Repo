@@ -1,0 +1,65 @@
+{
+ "at": "2026-12-24T08:06:44+00:00",
+ "req": "build-20261224-130508-evening-2026-12-21-v3",
+ "attempt": "51539442796.1",
+ "asked": true,
+ "stages": {
+  "review": {
+   "status": "done",
+   "fixed": [
+    "slide 2: dek rewritten in the review's own words",
+    "slide 3: copy rewritten in the review's own words",
+    "slide 4: dek, copy rewritten in the review's own words",
+    "slide 5: dek rewritten in the review's own words",
+    "slide 6: heading rewritten in the review's own words",
+    "slide 7: dek rewritten in the review's own words",
+    "slide 8: dek rewritten in the review's own words",
+    "slide 6: heading rewritten",
+    "slide 3: a new picture",
+    "slide 7: a new picture",
+    "slide 1: a new take of the loop"
+   ],
+   "left": [
+    {
+     "owner": "copy",
+     "slide": 6,
+     "what": "reader: “AE Group's estimated profit share is higher” — 'Profit share' sounds like a split of profits, and the headline does not say what it is higher than. I had to use the rows below to work out that it means profit margin compared with Belrise. [repair refused: adds: 52 words on the slide (≤ 50); 'margin' unexplained ('Margin gap on paper') — say on this slide what it does, in plain words; adds: 51 words on the slide (≤ 50); a dek sentence of 20 words (≤ 16: a child reads it in one breath); dek 2 sentences / 27 words (≤ 2 / ≤ 26); name the affected group (who) in the headline, dek or copy; dek 2 sentence(s) / 27 words (≤ 2 / ≤ 26, ≤ 16 a sentence); slide 6: a dek sentence of 20 words (≤ 16: a child reads it in one breath); slide 6: dek 2 sentences / 27 words (≤ 2 / ≤ 26); slide 6: name th — the group is “shareholders”, in these words]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 6,
+     "what": "reader: “AE Group keeps more of its sales as profit on paper.” — 'On paper' has to be decoded, and the slide does not say who made the estimate. [repair refused: adds: 52 words on the slide (≤ 50); 'margin' unexplained ('Margin gap on paper') — say on this slide what it does, in plain words; adds: 51 words on the slide (≤ 50); a dek sentence of 20 words (≤ 16: a child reads it in one breath); dek 2 sentences / 27 words (≤ 2 / ≤ 26); name the affected group (who) in the headline, dek or copy; dek 2 sentence(s) / 27 words (≤ 2 / ≤ 26, ≤ 16 a sentence); slide 6: a dek sentence of 20 words (≤ 16: a child reads it in one breath); slide 6: dek 2 sentences / 27 words (≤ 2 / ≤ 26); slide 6: name th — the group is “shareholders”, in these words]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 6,
+     "what": "reader: “Belrise Industries manufacturing profit margin, second quarter” — The year is not given, and it is unclear what kind of profit margin this is or whether it compares like for like with AE Group's. [repair refused: adds: 52 words on the slide (≤ 50); 'margin' unexplained ('Margin gap on paper') — say on this slide what it does, in plain words; adds: 51 words on the slide (≤ 50); a dek sentence of 20 words (≤ 16: a child reads it in one breath); dek 2 sentences / 27 words (≤ 2 / ≤ 26); name the affected group (who) in the headline, dek or copy; dek 2 sentence(s) / 27 words (≤ 2 / ≤ 26, ≤ 16 a sentence); slide 6: a dek sentence of 20 words (≤ 16: a child reads it in one breath); slide 6: dek 2 sentences / 27 words (≤ 2 / ≤ 26); slide 6: name th — the group is “shareholders”, in these words]",
+     "drop": []
+    }
+   ],
+   "asked": true,
+   "retry": true,
+   "seen": {
+    "01.mp4": "25c46b3d9451612ad7b78cbf379f662555040bac6d328df14d773050a4308693",
+    "02.png": "6dae7ae679270a1cdcc7b182bbd20f35fd429ccef264cf09e2ef6477f45a3c68",
+    "03.png": "cf68816a64e804ed917974a496b016eab1d42f79d383c110ef81b3a808e2ae81",
+    "04.png": "121f8f817f6040db764276efb55f0a050a26703972a4fbf0ad20de681af1847d",
+    "05.png": "3c84ef26a19e010f2094477d120a71aa81f4b3236bea4de8bf0a4aa418feac2f",
+    "06.png": "8ad253c2bbd3c4130d70e0d67f4d3545862f5c9998b562e8385823fb6876e562",
+    "07.png": "fe26d1b5725b2e9107b2f3df4c6aa1538cc81c14a8430d36b933b299f7234cbe",
+    "08.png": "8a4dd6f42b6ad5f1c299c384cb463bad68e41499df2aa013d4ed71cb9b0f6a12"
+   },
+   "pictures": [
+    3,
+    7
+   ]
+  }
+ },
+ "bought": [
+  "clip",
+  "picture-3",
+  "picture-7"
+ ]
+}

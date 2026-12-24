@@ -4,10 +4,14 @@
   "6": {
    "what": "AE Group's estimated EBITDA margin is above 30%, while Belrise's manufacturing margin was 13.5% in the second quarter.",
    "why": "Since CAPZA's investment in 2022, Aercal's EBITDA increased fourfold.",
-   "care": "AE Group shareholders should not assume the gap lifts group profitability.",
+   "care": "AE Group shareholders cannot assume this gap will lift group profitability.",
    "compared_with": "Belrise's manufacturing margin of 13.5% in the second quarter.",
    "fact": "F06"
   }
  },
- "left": {}
+ "left": {
+  "6": [
+   "the slide does not say why: fact F06 gives the cause (“Since CAPZA's investment in 2022, Aercal's EBITDA increased fourfold”)"
+  ]
+ }
 }

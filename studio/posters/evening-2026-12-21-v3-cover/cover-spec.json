@@ -1,0 +1,193 @@
+{
+  "options": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The hatchback with a wing",
+      "idea": "An ordinary raspberry hatchback has grown one full-size aircraft wing. A car parts maker is moving into aircraft, told in one object.",
+      "beats": "See a familiar car, notice the huge aircraft wing on its side, read that Belrise Industries looks beyond car parts.",
+      "alt": "Illustration of a small raspberry hatchback on an aqua field with one long white aircraft wing with a tangerine tip extending from its side.",
+      "art": {
+        "prompt": "Contemporary editorial illustration with clean even dark-ink contour lines and flat colour fills, very light paper grain. A small ordinary raspberry-pink hatchback car stands at the lower left, seen in three-quarter view, with one enormous real aircraft wing growing out of its near side where the doors would be. The white wing sweeps across the lower right of the picture, broad and long, with visible panel lines, flaps, small rivets and an upturned tangerine tip. The car is tiny compared with the wing, wheels firmly on a thin strip of slightly deeper aqua ground. The car and the whole wing, including its tip, stay inside the lower 42 percent of the picture. The upper 58 percent is completely empty, one flat plain aqua colour, no clouds, no birds, no gradient. Palette: aqua, raspberry, white, tangerine, dark ink. Use the reference only for its line quality and flat colouring, not its people, setting or composition. No people, no text, no letters, no numbers, no logos, no badges, blank number plate.",
+        "ref": [
+          "studio/editor-assets/evening-2026-12-21-v3/taste-20261128-191440-shots-43-01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 100%"
+      },
+      "label": {
+        "text": "NSE: BELRISE",
+        "x": 60,
+        "y": 150,
+        "size": 28
+      },
+      "claim": {
+        "lines": [
+          "Belrise Industries",
+          "looks *beyond*",
+          "car parts"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 940,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "The Indian auto-parts maker has agreed",
+          "to buy a Spanish maker of aircraft parts.",
+          "Shares rose 15.6% on 21 December."
+        ],
+        "x": 60,
+        "y": 546,
+        "w": 940,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Clean-line editorial illustration with flat colour fills",
+          "kept": "The even ink contour, flat fills and calm everyday tone of the bookmark",
+          "fresh": "A new subject and composition: one car, one oversized aircraft wing, an open aqua field for the words"
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-22",
+            "20261130-173110-shots-24",
+            "20261130-173110-shots-25",
+            "20261130-173110-shots-26",
+            "20261130-173110-shots-27"
+          ],
+          "chose": null,
+          "why": "None of the offered pictures clearly shows a car part maker moving into aircraft. The cloud over a meadow (20261130-173110-shots-03) came closest, but it gives sky without a business. A new picture in the editor's line language tells the news at a glance.",
+          "taste": {
+            "from": "20261128-191440-shots-43",
+            "took": "Even ink contours, flat colour fills and an everyday scene treated with quiet humour"
+          }
+        }
+      },
+      "motion": {
+        "action": "The long white aircraft wing slowly flexes upward along its length and settles back down, its tangerine tip rising and dipping a little, in one smooth, steady, repeating cycle.",
+        "still": "The car, its wheels, the ground strip, the empty aqua field and all the text stay still."
+      },
+      "echo": {
+        "element": "The raspberry hatchback and its white aircraft wing",
+        "s3": "Seen from behind, the hatchback waits beside the unattached wing resting on workshop trestles: agreed, not yet joined."
+      }
+    },
+    {
+      "id": "c",
+      "kind": "wild",
+      "title": "Through the rim",
+      "idea": "Two gloved hands hold up a bare car wheel rim like a porthole, and an aircraft nose appears through it. The company literally looks beyond a car part.",
+      "beats": "See a metal car rim, look through its open centre, find an aircraft, read the claim.",
+      "alt": "Photo collage of two gloved hands holding a polished car wheel rim on a lilac backdrop, with the nose of a white aircraft visible through its centre.",
+      "art": {
+        "prompt": "Real studio photograph with a surreal cut-out collage twist. Two hands in plain raspberry-pink work gloves enter from the left and right edges and hold up one large polished bare aluminium car wheel rim, an open hoop with no spokes and no tyre, facing the camera. Through its open centre, like a porthole, we see the clean white nose and cockpit windows of a passenger aircraft against clear aqua sky. Outside the rim there is only a seamless plain pale lilac backdrop. The rim is centred horizontally, its centre at 58 percent of the picture height, and its diameter is about 36 percent of the picture height. The hands and rim stay between 41 and 77 percent of the picture height. The top 40 percent and the bottom 22 percent are completely empty plain lilac backdrop. Soft even daylight, crisp metal detail, gentle shadow. No faces, no text, no letters, no numbers, no logos, no airline markings.",
+        "ref": [],
+        "size": "1280x1600",
+        "position": "50% 50%"
+      },
+      "label": {
+        "text": "NSE: BELRISE",
+        "x": 60,
+        "y": 150,
+        "size": 28
+      },
+      "claim": {
+        "lines": [
+          "Belrise Industries",
+          "looks *beyond*",
+          "car parts"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 940,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "The Indian auto-parts maker has agreed",
+          "to buy a Spanish maker of aircraft parts.",
+          "Shares rose 15.6% on 21 December."
+        ],
+        "x": 60,
+        "y": 1084,
+        "w": 940,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Studio photograph with cut-out collage",
+          "kept": "One bold object on a plain coloured field, as in the taste sheet's object pictures",
+          "fresh": "A car rim used as a window onto an aircraft"
+        },
+        "artwork": {
+          "offered": [
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-25"
+          ],
+          "chose": null,
+          "why": "The wild option needs a photographic object that joins car and aircraft; the offered pictures do not show one.",
+          "taste": {
+            "from": "20261130-173110-shots-04",
+            "took": "A single everyday object shown large on a flat, cheerful colour field"
+          }
+        }
+      },
+      "motion": {
+        "action": "A broad band of soft light travels slowly around the polished metal rim, brightening its curved surface and fading, in one smooth, continuous, repeating cycle.",
+        "still": "The hands, the aircraft inside the rim, the lilac backdrop and all the text stay still."
+      },
+      "echo": {
+        "element": "The polished car wheel rim held by raspberry-gloved hands",
+        "s3": "The rim lies flat on a workbench as gloved hands set a small aircraft wing section inside it."
+      }
+    }
+  ],
+  "chosen": "a",
+  "why": "The winged hatchback reads faster at phone size: car plus aircraft wing, with no explanation needed. It leaves a clean field for the words, gives the loop one large, simple movement and offers slide 3 a clear next pose. Option c is a sound alternative, but the aircraft inside the rim is smaller and takes a second look."
+}
