@@ -3,12 +3,12 @@
   "kind": "midday",
   "note": "",
   "added": "2026-12-24T20:01:52+05:30",
-  "status": "limited",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
   "why": "TEST BUILD 48 (fresh past-day midday post, not for publishing): Vedanta Aluminium, a story not built before; measures first-run stops and one Sol and one Opus call after E-262 to E-265, every token switch on together; the studio takes the cover pick; dates fixed at the post's own day.",
-  "started": "2026-12-24T21:00:00+05:30",
-  "attempts": 2,
+  "started": "2026-12-24T21:35:54+05:30",
+  "attempts": 3,
   "provider": "studio",
   "retry_at": "2026-12-24T21:21:15+05:30",
   "finished": "2026-12-24T21:01:23+05:30",
@@ -428,6 +428,5 @@
       "commands_unread": 0,
       "unread": 0
     }
-  },
-  "error": "A provider was out: options waiting option a: Seedream failed — Seedream returned HTTP 403 · check BytePlus billing and available credits.. Work is saved, only this stage runs again. Retry after 21:21 IST."
+  }
 }
