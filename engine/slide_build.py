@@ -345,7 +345,8 @@ def plain_terms(slug, spec, pack, allowed):
     import edition
     import fact_pack
     import fig_meaning
-    done = []
+    import next_day
+    done = next_day.apply(spec["slides"], slug)
 
     def plain(v):
         if isinstance(v, str):

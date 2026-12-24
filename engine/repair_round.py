@@ -42,6 +42,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 import event_words  # noqa: E402
 import gift_nifty  # noqa: E402
+import next_day  # noqa: E402
 import paid_calls  # noqa: E402
 import repair  # noqa: E402
 import reviewer_words  # noqa: E402
@@ -618,6 +619,9 @@ def code_fixes(spec, found):
         for x in event_words.apply(spec["slides"], slug, slide_build.facts(slug), ours):
             n, _, what = x.partition(": ")
             out[int(n.split()[1])] = what
+    for x in next_day.apply(spec["slides"], slug, nums={f["slide"] for f in found}):      # saved slides from before the rule (E-216)
+        n, _, what = x.partition(": ")
+        out[int(n.split()[1])] = what
     for name in dict.fromkeys(m["name"] for f in found for m in [FULL_NAME.search(f["what"])] if m and f["what"].startswith("desk: ")):
         out.update({n: f"the full name {name}" for n in full_name(spec, name)})
     for f in found:

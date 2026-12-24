@@ -130,6 +130,20 @@ def turn_line(spec, name):
     return re.sub(r"\*[\^_]?([^*]+?)[\^_]?\*", r"\1", (body or [str(s.get("dek") or "")])[-1]).strip()
 
 
+def set_again(slug, fixed):
+    """slides whose words fix() just changed are set again: a render that starts at the review found the old words still in their
+    pictures ("Tomorrow" on screen, "Monday" in the saved words, E-216) → "" or why not. Only pages of engine/compose.py"""
+    import subprocess
+    d = ROOT / "studio/carousels" / slug
+    nums = sorted({int(m[1]) for x in fixed for m in [re.match(r"slide (\d+)\b", x)] if m and int(m[1]) > 1})
+    page = d / "build/slides.html"
+    if not nums or not page.is_file() or "engine/compose.py" not in page.read_text(errors="ignore")[:400]:
+        return ""
+    r = subprocess.run([sys.executable, str(ROOT / "engine/compose.py"), slug, "--slides", ",".join(map(str, nums))], cwd=ROOT, capture_output=True, text=True)
+    said = (r.stdout + r.stderr).strip()
+    return "" if not r.returncode or "nothing to compose" in said else said[-200:]
+
+
 def fix(slug):
     """the mechanical fixes, in place; returns what changed (one line each)"""
     import difflib

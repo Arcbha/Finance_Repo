@@ -38,5 +38,8 @@
   "fine": {"art": "A trading room at dusk, screens out of focus. No readable text, no numbers, no names, no logos."}},
  {"id": "a sentence that points at the page", "from": "premarket-2026-12-24, slide 2, the review's own words", "rule": "points-at-the-page",
   "slide": {"dek": "For Indian investors, this shows US demand. Indian futures follow below."},
-  "fine": {"dek": "For Indian investors, this shows how strong US demand is."}}
+  "fine": {"dek": "For Indian investors, this shows how strong US demand is."}},
+ {"id": "tomorrow on a Friday's follow slide", "from": "premarket-2026-12-18-v2, slide 8", "rule": "next-market-day", "slug": "premarket-2026-12-18", "end": true,
+  "slide": {"line": "Follow The Rupee Magazine for more global market cues", "cta": "Tomorrow brings Indian investors another look at chip stocks, gold and global rates."},
+  "fine": {"cta": "Monday brings Indian investors another look at chip stocks, gold and global rates."}}
 ]
