@@ -2071,6 +2071,16 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - **Rule:** a post whose job was marked done during the run is found, new file or not.
 - **Check:** `engine/test_signed_off_revise.py`.
 
+## E-205 · 2026-12-24 · Posts from the page builder look alike, and it was found out after the review was paid for
+
+- **Symptom:** six saved posts measured 0.74 to 0.85 against the last five posts (0.75 is an echo). The audit noted it as a taste signal, nobody
+  acted on it, and the sign-off could stop on it with every review already bought.
+- **Cause:** the page builder has few arrangements and nothing compared them with recent posts before the review.
+- **Rule:** before the first render's audit, code sets the slides with the picture above and below the words, measures both against recent posts
+  and moves as few pictures as bring the post under the limit (`engine/vary.py`, about 15 s, nothing bought). Slide 3 and reviewed posts stay as
+  they are. If a moved picture opens another gate, it goes back.
+- **Check:** `engine/test_vary.py`.
+
 ## E-211 · 2026-12-24 · Score 5, nothing open, and the post still stopped: "describe slide3Visual"
 
 - **Symptom:** midday test 31 passed the review and failed the sign-off, because the review's sentence on slide 3's picture was empty.
