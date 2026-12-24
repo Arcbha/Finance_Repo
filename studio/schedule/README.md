@@ -90,6 +90,7 @@ does the same from the chat.
 ## Tokens per finished post (Archit, 2026-12-24)
 
 `engine/token_ledger.py <slug>` (one post, attempt by attempt) · `--all` (the last 14 days and the run of finished posts within the target).
+`engine/dev_usage.py add <file>` · `report`: what the project's own sessions used while building the studio, kept apart in `studio/dev-usage.json` (measured per session, never per change; RM Inbox shows its `total`).
 `build_now.finish` writes `studio/post-tokens.json` after every build; RM Inbox → Studio → Analytics shows it. Targets for one finished
 post, failed attempts included: DeepSeek 25,000 · Sol 25,000 · Opus 20,000 · Sonnet 40,000 · all 110,000. Every receipt also says which
 engine version, commit and switches made it (`engine`, `commit`, `phases`).
