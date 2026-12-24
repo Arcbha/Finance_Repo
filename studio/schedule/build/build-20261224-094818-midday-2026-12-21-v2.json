@@ -3,8 +3,11 @@
   "kind": "midday",
   "note": "",
   "added": "2026-12-24T09:48:18+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
-  "why": "TEST BUILD 32 (past-day midday deep dive, not for publishing): the review of test 31 passed at score 5; only the sign-off is left. No model call, picture or clip planned."
+  "why": "TEST BUILD 32 (past-day midday deep dive, not for publishing): the review of test 31 passed at score 5; only the sign-off is left. No model call, picture or clip planned.",
+  "started": "2026-12-24T09:56:13+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
