@@ -181,6 +181,23 @@ def check(slug, plan, found):
     return must + ([MISSED + x for x in taste(slug, plan)] if must else [])
 
 
+UP = re.compile(r"(?i)\b(?:is|are|was|were)\s+(?:up|down)\s+(?:by\s+)?(?:about\s+)?\d[\d,.]*%")   # "fell 6%" is an event: its slide names the day
+BASE = re.compile(r"(?i)\b(?:from|over|above|below|against|since|on|in|than|after|before|versus|vs|year|month|week|quarter|today|yesterday|ago|listing|debut)\b")
+UNDER = re.compile(r"(?i)\b(?:above|below|under|over) (?:their|its|the) (?:ipo|issue|offer) price\b")
+
+
+def unsized(line):
+    """"is up 552%" with nothing it is measured from, "were below their IPO price" with no size or date: the first two confusions of every
+    review of midday-2026-12-21-v2 (E-204). Both stand in the locked heading or dek, where only the planner can put them right"""
+    for sent in re.split(r"(?<=[.!?])\s+", str(line)):
+        m = UP.search(sent)
+        if m and not BASE.search(sent[m.end():]) and not BASE.search(sent[:m.start()]):
+            return "starting point"
+        if UNDER.search(sent) and not re.search(r"\d", sent):
+            return "size or date"
+    return ""
+
+
 BODY_ROOM = 8                     # words the slide words call needs under a heading and dek
 
 
@@ -211,6 +228,8 @@ def blocking(slug, plan):
     out += [x.replace("slide caption", "caption", 1) for x in short_names(names, said, str(plan.get("caption") or ""))]
     out += [f"slide {n}: \"{x}\" is an outline label, say what happened" for n, x in said if scaffold(x)]
     heads = {s["n"]: str(s.get("heading") or "").replace("*", "").strip() for s in slides}
+    out += [f"slide {n}: \"{x}\" says no {what}: a move or a level needs both what it is measured from and its size or date"
+            for n, x in said for what in [unsized(x)] if what]
     for rule in shapes().get("headlineRest") or []:
         pat = re.compile(rule["pattern"], re.I)
         used = any(pat.search(str(s.get("heading") or s.get("title") or "").strip()) for o in earlier(slug, rule["rest"]) for s in o["slides"])

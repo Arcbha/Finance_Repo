@@ -2021,3 +2021,12 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - **Rule:** a desk fix is read order by order: a redraw is a picture, the rest is words. Lettering inside a picture is the picture's. Slide 3's brief
   leads with the cover's object. A new request repairs what the last round left, once, and then has only the changed slides looked at again.
 - **Check:** `engine/test_repair_round.py`, last five.
+
+## E-204 · 2026-12-24 · Every review of the midday test opened with the same gaps: "up 552%", "below their IPO price", "as the slide notes"
+
+- **Symptom:** the first review of midday-2026-12-21-v2 scored 3 and named a gain with no starting point, a price level with no size or date, and a
+  drafting note printed as copy. Each needed a repair and a second look.
+- **Cause:** the plan's checks read figures against facts, never whether a move says from what. The words check let a note about the slide pass.
+- **Rule:** on a deep dive a move names what it is measured from, and "below its IPO price" carries a number; the plan is refused otherwise. A line
+  that speaks of the slide or announces "the key point" is refused at the slide words stage.
+- **Check:** `engine/test_edition_plan.py`, `engine/test_clear_copy.py`.

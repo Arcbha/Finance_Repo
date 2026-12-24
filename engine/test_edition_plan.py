@@ -192,3 +192,11 @@ def test_the_draft_bodys_faults_ride_along_with_a_real_one(root, monkeypatch):
     monkeypatch.setattr(ep, "closing", lambda slug: False)
     assert ep.check("x", plan, [term]) == []
     assert ep.check("x", plan, [term, "slide 3: numbers not in fact"]) == [term, "slide 3: numbers not in fact"]
+
+
+@pytest.mark.parametrize("line,bad", [
+    ("Aditya Infotech, the CP Plus maker, is up 552%", True), ("Aditya Infotech is up 552% over its IPO price", False),
+    ("The shares rose 5% on Friday.", False), ("In the quarter, revenue rose 5%.", False), ("Shares were below their IPO price.", True),
+    ("On 17 Dec, shares were 7% below their IPO price.", False), ("About 90% of equity becomes saleable.", False)])
+def test_a_move_says_from_what_and_a_level_says_how_far(line, bad):
+    assert bool(ep.unsized(line)) == bad
