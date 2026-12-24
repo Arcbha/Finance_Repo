@@ -3,13 +3,13 @@
   "kind": "midday",
   "note": "",
   "added": "2026-12-24T22:19:46+05:30",
-  "status": "limited",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
   "why": "Test 51: test 50 again from the cover call after PR 608 (E-242, the dek moves with a re-set claim) and PR 606 (E-259, slides 6 and 7 corrected). Unpublished test post.",
   "controller_redo": "creative",
-  "started": "2026-12-25T03:06:04+05:30",
-  "attempts": 4,
+  "started": "2026-12-25T05:04:36+05:30",
+  "attempts": 5,
   "provider": "studio",
   "retry_at": "2026-12-25T04:27:22+05:30",
   "finished": "2026-12-25T03:07:30+05:30",
@@ -397,6 +397,5 @@
       "commands_unread": 0,
       "unread": 0
     }
-  },
-  "error": "A provider was out: options waiting option a: Seedream failed — Seedream returned HTTP 403 · check BytePlus billing and available credits.. Work is saved, only this stage runs again. Retry after 04:27 IST."
+  }
 }
