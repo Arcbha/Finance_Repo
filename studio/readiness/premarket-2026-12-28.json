@@ -1,12 +1,12 @@
 {
  "slug": "premarket-2026-12-28",
  "kind": "premarket",
- "at": "2026-12-24T12:54+05:30",
+ "at": "2026-12-25T00:39+05:30",
  "model_calls": 0,
  "commit": {
-  "sha": "29405b4",
-  "subject": "Merge claude/project-thread-763o9t (scheduled run)",
-  "date": "2026-12-24T07:20:52Z"
+  "sha": "e53701f",
+  "subject": "build-now: midday midday-2026-12-17-v2",
+  "date": "2026-12-25T00:37:42+05:30"
  },
  "deployed": {
   "PR 4 · execution limits (Sol/Sonnet/Opus)": true,
@@ -160,7 +160,7 @@
    "balance": {
     "balance": {
      "currency": "USD",
-     "total": "6.55"
+     "total": "6.52"
     }
    },
    "ok": true,
@@ -184,13 +184,13 @@
   "model_calls": 0,
   "closes": {
    "Nifty 50": {
-    "close": "25296.70",
-    "change": "-0.90%",
+    "close": "25280.40",
+    "change": "-0.96%",
     "date": "2026-12-24"
    },
    "Sensex": {
-    "close": "82267.94",
-    "change": "-0.84%",
+    "close": "82141.19",
+    "change": "-0.99%",
     "date": "2026-12-24"
    }
   },
