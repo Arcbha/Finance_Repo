@@ -84,7 +84,8 @@ Rules (the engine checks every one; a failure costs a repair call):
   second-last is the closing, no CTA line on it. {{FORMAT}}
 - Every number you print (heading, dek, rows, items, copy) is in that slide's cited fact as written or rounded from it; never add
   digits, never compute a new number. Each figure has one home in the post. A % change names its base ("vs previous close").
-- Every slide from 2 names its affected group (who) inside the heading, dek or copy, worked into the sentence, never as a label.
+- Every slide from 2 names its affected group (who) inside the heading, dek or copy, as the subject or object of a sentence
+  ("Bond investors lost …"); never as a label and never as an opening "For <group>, …".
 - The HOOK, LOCK-IN, REHOOK and CLOSING sentences appear word for word in the slide words you write.
 - Headlines: who did what, a name or a number a reader can check; never a mood or metaphor alone. Plain words for jargon,
   explained by what it did in this story. "this/that/it" only after the thing is named on the same slide.
