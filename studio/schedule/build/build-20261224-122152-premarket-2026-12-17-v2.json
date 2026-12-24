@@ -3,9 +3,12 @@
   "kind": "premarket",
   "note": "",
   "added": "2026-12-24T12:21:52+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
   "controller_redo": "slides",
-  "why": "TEST BUILD 33, third run (not for publishing): from slides on the saved facts and plan, after PR 568 (E-224: a whole-post words run checks the slides it wrote before) and PR 570 (E-222: the first slide words request names the figures other slides' fixed headlines print). Every new switch on; the studio takes the cover pick."
+  "why": "TEST BUILD 33, third run (not for publishing): from slides on the saved facts and plan, after PR 568 (E-224: a whole-post words run checks the slides it wrote before) and PR 570 (E-222: the first slide words request names the figures other slides' fixed headlines print). Every new switch on; the studio takes the cover pick.",
+  "started": "2026-12-24T12:25:15+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
