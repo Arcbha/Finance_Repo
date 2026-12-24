@@ -505,6 +505,22 @@ def test_a_refused_loop_gets_one_new_take_told_why(cover):
     assert "clip" not in json.loads((cover.d / "carousel.json").read_text())["slides"][0]
 
 
+def test_a_refused_bought_clip_is_cut_again_not_filmed_again(cover):
+    (cover.p / "loop.json").write_text(json.dumps({"engine": "seedance", "model": "seedance-1-0", "ok": True, "cuts_left": [1, 3]}))
+    read(cover, motion={"review": "fail: see-through fingers"})
+    got = rr.after_failure(SLUG, "review")
+    m = json.loads((cover.p / "poster.json").read_text())["motion"]
+    assert got["retry"] and cover.ran == [("poster.py", "loop")] and m["cut"] == 1
+    assert "avoid" not in m and m["action"] == "pages turn"          # the request that was paid for: its receipt answers (E-223)
+
+
+def test_a_refused_clip_without_another_cut_leaves_the_still(cover):
+    (cover.p / "loop.json").write_text(json.dumps({"engine": "seedance", "model": "seedance-1-0", "ok": True, "cuts_left": []}))
+    read(cover, motion={"review": "fail: the mitt turns round"})
+    assert rr.after_failure(SLUG, "review")["retry"] and not cover.ran
+    assert "clip" not in json.loads((cover.d / "carousel.json").read_text())["slides"][0]
+
+
 def test_a_take_that_fails_its_checks_puts_the_old_clip_back(cover, monkeypatch):
     clip = cover.p / "assets/seedance/loop.mp4"
     clip.parent.mkdir(parents=True)
@@ -542,8 +558,8 @@ def test_a_take_the_loop_stage_refused_is_replaced(cover):
     assert "opening pose" in json.loads((cover.p / "poster.json").read_text())["motion"]["avoid"]
 
 
-@pytest.mark.parametrize("loop", [None, {**LOOP, "ok": True}, {**LOOP, "seam": 1.0, "type_over_motion": 0.4}])
-def test_a_provider_error_or_words_on_the_motion_buy_no_take(cover, loop):
+@pytest.mark.parametrize("loop", [None, {**LOOP, "ok": True}, {**LOOP, "model": "seedance-1-0", "cuts_left": []}])
+def test_a_provider_error_or_a_clip_with_no_cut_left_buys_no_take(cover, loop):
     cover.d.joinpath("audit.txt").write_text(CLEAN)
     if loop:
         (cover.p / "loop.json").write_text(json.dumps(loop))

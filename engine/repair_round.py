@@ -293,14 +293,22 @@ def rebuild_cover(slug, pdir, pick, looped, refused=""):
 
 
 def new_take(pdir, refused):
-    """one more Seedance take of the same picture and action, told what was wrong with the last → "" or why not. poster.py's own
-    checks judge it; the reviewer looks at it again"""
+    """another loop for the refused one → "" or why not. A bought clip is cut another way for nothing and never filmed again
+    (engine/loop_cut.py, E-223); a free loop gives way to the first bought one, told what was wrong. poster.py's own checks judge it;
+    the reviewer looks at it again"""
     p = read(pdir / "poster.json")
     m = {k: v for k, v in (p.get("motion") or {}).items() if k not in ("review", "model_used")}
     if not m.get("action") or m.get("engine", "seedance") != "seedance":
         return "this loop is not a Seedance take"
     if still_cover.refusals(pdir, refused):
-        return "two clips of this cover were bought and refused"
+        return "two loops of this cover were refused"
+    if still_cover.filmed(pdir):
+        cut = still_cover.next_cut(pdir)
+        if cut is None:
+            return "no other cut of the bought clip passes the checks, and it is not filmed again"
+        p["motion"] = {**still_cover.note(m, refused), "cut": cut}
+        paid_calls.write_json(pdir / "poster.json", p)
+        return run_engine("poster.py", "loop", pdir.name)
     p["motion"] = {**still_cover.note(m, refused), "avoid": " ".join(refused.split())[:300]}
     if "too small" in refused and WIDER not in m["action"]:
         p["motion"]["action"] = f"{m['action'].strip().rstrip('.')}. {WIDER}"[:1500]
@@ -488,8 +496,8 @@ def loop_findings(pdir):
          "a band of the picture slid as one piece"),
         (bool(j.get("crossed")), "the subject rose or drifted into the words above it: it stays where it stands and only its own "
                                  "surface moves")) if hit]
-    if n("type_over_motion", 0) > P.TYPE_OVER_MOTION:      # the words stand on the moving part: another take moves there too
-        return [finding("art or engine", "cover loop: the words sit over the moving part", 1)]
+    if n("type_over_motion", 0) > P.TYPE_OVER_MOTION:      # another take moves there too: no cut is clear, so the still (E-223)
+        bad.append("the words sit over the moving part")
     return [finding("animation", "; ".join(bad) or "the camera moved or the clip did not open on the cover", 1)]
 
 
@@ -1276,7 +1284,7 @@ def loop_again(slug, d):
         if still_cover.settle(spec, pdir):
             still_cover.save(d, spec)
             render(slug)
-            return "a still cover: both clips were refused"
+            return "a still cover: no loop of it passed"
         return ""
     if said.lower().startswith("fail"):
         if "clip" in current(d).get("bought", []):
@@ -1383,9 +1391,10 @@ def after_failure(slug, stage, d=None):
         fixed += [f"slide {n}: {w}" for n, w in notes.items()]
         per_slide = {n: f for n, f in per_slide.items() if n not in whole}
     refused_clip = "; ".join(re.sub(r"^(cover loop|desk): (fail: ?)?", "", f["what"], flags=re.I) for f in clip[-1:])
-    if clip and still_cover.refusals(pdir, refused_clip) and still_cover.settle(spec, pdir, refused_clip):
+    no_cut = stage == "review" and still_cover.filmed(pdir) and still_cover.next_cut(pdir) is None
+    if clip and (no_cut or still_cover.refusals(pdir, refused_clip)) and still_cover.settle(spec, pdir, refused_clip):
         cj.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")          # this was the second clip: the still, no third
-        fixed.append("slide 1: a still cover, both clips were refused")
+        fixed.append("slide 1: a still cover, no loop of it passed")
         clip = []
     if second:
         left += [f for fs in (*per_slide.values(), *pictures.values(), clip) for f in fs]

@@ -45,7 +45,7 @@ CASES = {
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
-    "R10": ["test_loop_ghost.py::test_the_ghost_is_measured_before_the_dissolve"],
+    "R10": ["test_loop_ghost.py::test_only_a_take_that_comes_back_or_a_flow_is_dissolved"],
     "R14": ["test_reader_accept.py::test_figures_desk_freshness_and_the_rest_still_block"],
     "R15": ["test_repair_round.py::test_a_repair_that_opens_a_gate_is_taken_back"],
     "R16": ["test_repair_round.py::test_an_open_headline_keeps_its_figure"],

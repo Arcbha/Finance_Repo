@@ -2162,6 +2162,17 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: the call ran at the CLI's default thinking effort, and recent.jpg (2400 × 2120) went at full size, about 4,800 tokens where a 1.15 MP copy reads the same.
 - Rule: behind phase switch `22_lean_opus` (engine/creative_director.py), a sheet above 1.15 MP is sent as a resized copy and the call runs with `--effort medium` (claude_run.sh `CLAUDE_RUN_EFFORT`). The saved-answer key still names the original sheets, so a resume never buys the call again. On for test 21 until a measured run. Test: engine/test_lean_creative.py.
 
+## E-223 · 2026-12-24 · Good cover clips refused for our own cut, and each refusal bought another
+- Symptom: premarket-2026-12-24 went out with a still cover after two bought clips. The first showed the mitt folding over the ball just as
+  briefed; the review refused "faint see-through copies of the fingers". The balloon of 23 December was refused for the same double.
+- Cause: the loop dissolved its last 0.32 s into the opening. The check for a subject that had not come back (E-146) compared the
+  difference with the whole picture (17 %), so a mitt that fills 15 % of it always passed. The refusal then bought a new clip.
+- Rule: a bought clip is cut again, never filmed again. `engine/loop_cut.py`: a dissolve only when the subject is really back or the action
+  is a flow (water, smoke); else the take's own frames forward and back, to its turning point, whole, up to the words, or only its
+  opening. `poster.py loop` takes the first cut that passes its checks; a refusal by the review gets the next one (`motion.cut`); with no cut left
+  the post keeps its still as needs-repair. No check was loosened. On the 31 clips saved in git, 23 have a cut that passes.
+- Check: `engine/test_loop_ghost.py`, `engine/test_repair_round.py`, `engine/test_still_cover.py`.
+
 ## E-219 · 2026-12-24 · The closing headline's figure was refused on the slide that cannot change it
 - Symptom: test 33 (premarket-2026-12-17-v2) stopped at slide words after 3 DeepSeek requests: the plan's closing headline "Patanjali Foods sets ₹400 buyback ceiling" was refused because slide 4's body said "It offers up to ₹400 per share".
 - Cause: early_checks.closing put every repeated figure on the closing slide, but its headline and dek are the plan's; the words call may only rewrite bodies.
