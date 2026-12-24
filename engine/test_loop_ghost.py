@@ -57,7 +57,7 @@ def test_the_words_are_a_turning_point_and_no_cut_is_offered_twice():
 
 def test_a_cut_behind_the_words_is_refused_and_a_shorter_one_passes():
     yy, xx = np.mgrid[0:270, 0:216]
-    fr = [np.where(((yy - 190) ** 2 + (xx - 100) ** 2 < (45 + 1.4 * k) ** 2)[..., None], 40, 200).astype(np.float32).repeat(3, 2)
+    fr = [np.where(((yy - 200) ** 2 + (xx - 100) ** 2 < (75 + .9 * k) ** 2)[..., None], 40, 200).astype(np.float32).repeat(3, 2)
           for k in range(100)]                                      # a balloon that swells until it stands behind the words
     plate = fr[0]
     full = np.where(WORDS[..., None], 0, plate).astype(np.float32)
