@@ -2185,7 +2185,7 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - **Rule:** shared JSON is changed by code that reads and writes the file, never pasted from a tool's output.
 - **Check:** `engine/test_shared_json.py`: every tracked JSON in `studio/` and `studio/previews/`, `studio/schedule/` and `news/` parses.
 
-## E-222 · 2026-12-24 · A test post's cost note said $0.000 after two runs that had cost $0.004
+## E-230 · 2026-12-24 · A test post's cost note said $0.000 after two runs that had cost $0.004
 
 - **Symptom:** test 33 (premarket-2026-12-17-v2), second run: "Whole post, every run so far: DeepSeek $0.000". The token ledger was right.
 - **Cause:** two. Receipts file a "-v2" under its edition, so `post_budget.past` found no run of it (and gave its cost to the edition). And a DeepSeek balance that has not moved yet reads $0.00, which was taken as a bill.
@@ -2213,6 +2213,12 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - **Cause:** the name check knew one company per first word. A row's `note` was planned, counted and never drawn (compose.py prints name, value, change), so the explanation was lost. The affected group had to stand word for word on each slide.
 - **Rule:** what a check refuses and the writer may not touch is code's to put right, before the first call. A field the plan writes must have a cell that prints it.
 - **Check:** `engine/test_edition_plan.py` (the six tests of test 34).
+
+## E-229 · A company's short name stopped a paid run (2026-12-24)
+- **Symptom:** test 35 (evening-2026-12-21-v3) stopped at the slide words: "'Belrise' alone — write 'Belrise Industries'", in a row's label. Three calls had left it. The same slide said "AE Group keeps more of its sales as profit. Its shareholders …" and meant Belrise Industries' shareholders.
+- **Cause:** the check knew the exact words to write and still asked a model to write them.
+- **Rule:** a finding that names its own replacement is applied by code (`slide_build.whole_names`), never sent to a writer.
+- **Check:** `engine/test_edition_plan.py` (last).
 
 ## E-228 · 2026-12-24 · The cover call was paid, then its headline stopped the post at the dry run
 

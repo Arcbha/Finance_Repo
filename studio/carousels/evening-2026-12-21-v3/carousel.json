@@ -5,287 +5,263 @@
       "type": "cover",
       "component": "HOOK",
       "cite": "F01",
-      "who": "shareholders in the Indian auto-parts maker",
-      "dek": "For shareholders in the Indian auto-parts maker, the move brings aircraft production into view.",
+      "who": "its shareholders",
+      "dek": "The Indian auto-parts maker's move into aircraft manufacturing gives its shareholders a different business to understand.",
       "block": "para",
-      "copy": [
-        "The proposed purchase spans car parts and aircraft bodies."
-      ],
       "picture": {
-        "subject": "Aircraft fuselage panels alongside auto body parts",
+        "subject": "An aircraft fuselage beside a stamped car body panel",
         "kind": "product",
-        "why": "Shows the two kinds of manufacturing the proposed purchase would bring together."
+        "why": "Shows the two types of manufacturing behind the deal."
       },
-      "title": "What’s the price of Belrise Industries’ aircraft deal?",
-      "sub": "For shareholders in the Indian auto-parts maker, the move brings aircraft production into view.",
+      "title": "Belrise Industries looks beyond car parts",
+      "sub": "The Indian auto-parts maker's move into aircraft manufacturing gives its shareholders a different business to understand.",
       "fact": "F01 | On 18 December 2026, Belrise Industries agreed to buy 100% of Audeline Investments, the holding company of AE Group (Aercal), for €90.82 million in cash, subject to contractual price adjustments. | Investors tracking Belrise's aerospace and defence foray | S01 | — | OK · values 01 1 100% 18 2026 90.82",
       "layout": "full-bleed-caption",
-      "medium": "photo"
+      "medium": "photo",
+      "copy": [
+        "Start with the cash, then see what the deal could add."
+      ]
     },
     {
       "type": "clip",
       "component": "LOCK-IN",
       "cite": "F01",
-      "who": "Belrise Industries shareholders",
-      "dek": "Belrise Industries shareholders could see the final bill change under the contract.",
+      "who": "shareholders",
+      "dek": "The agreed cash price for the acquisition is €90.82 million, subject to adjustment. What does that cash buy for shareholders?",
       "block": "rows",
-      "rows": [
-        {
-          "name": "Audeline Investments",
-          "value": "100% of the company"
-        },
-        {
-          "name": "AE Group",
-          "value": "Spanish plane-parts maker"
-        }
-      ],
       "picture": {
-        "subject": "A signed share purchase agreement on a desk in front of a Spanish aerostructures factory floor",
-        "kind": "place",
-        "why": "The deal is a cash purchase of a holding company that owns a Spanish plane-parts maker; the factory is the asset being bought.",
-        "medium": "editorial photograph with a clean cut-out object overlay"
+        "subject": "The cash consideration section of the acquisition announcement",
+        "kind": "document",
+        "why": "Makes clear that the amount is an agreed deal price."
       },
-      "heading": "Belrise Industries agrees to pay €90.82 million",
+      "heading": "Belrise Industries puts cash behind its aircraft move",
       "fact": "F01 | On 18 December 2026, Belrise Industries agreed to buy 100% of Audeline Investments, the holding company of AE Group (Aercal), for €90.82 million in cash, subject to contractual price adjustments. | Investors tracking Belrise's aerospace and defence foray | S01 | — | OK · values 01 1 100% 18 2026 90.82",
       "slot": "data",
       "kind": "number",
-      "openLine": "A subsidiary signed the deal.",
-      "pays": "It gives the agreed cash price.",
-      "artFact": "Belrise Industries acquisition announcement showing the cash consideration: Makes the agreed cash price the visual anchor.",
+      "openLine": "What does that cash buy for shareholders?",
+      "pays": "It puts a price on the aircraft move.",
+      "artFact": "The cash consideration section of the acquisition announcement: Makes clear that the amount is an agreed deal price.",
       "layout": "annotated-object",
       "medium": "document",
       "lockedCopy": {
-        "heading": "Belrise Industries agrees to pay €90.82 million",
-        "dek": "Belrise Industries shareholders could see the final bill change under the contract."
+        "heading": "Belrise Industries puts cash behind its aircraft move",
+        "dek": "The agreed cash price for the acquisition is €90.82 million, subject to adjustment. What does that cash buy for shareholders?"
       },
       "blockFixed": true,
       "kicker": "The price tag",
       "art": "Signed share purchase agreement lying on a dark desk, a Spanish aerostructures factory floor softly out of focus behind it, cool morning light through high windows, shot at desk height visible. No readable text, no numbers, no names, no logos.",
       "motif": "The purchase agreement",
+      "builtBy": "slide_build",
+      "rows": [
+        {
+          "name": "Payment",
+          "value": "Cash"
+        },
+        {
+          "name": "Final price",
+          "value": "Can change under the agreement"
+        }
+      ]
+    },
+    {
+      "type": "clip",
+      "component": "REHOOK 1",
+      "cite": "F02",
+      "who": "its shareholders",
+      "dek": "The group would buy 100% of Audeline Investments, which owns Spanish aircraft structures maker AE Group. That brings aircraft manufacturing into view for its shareholders.",
+      "block": "para",
+      "picture": {
+        "subject": "Belrise UK Holdings subsidiary signing the share purchase agreement with CAPZA",
+        "kind": "document",
+        "why": "Shows the subsidiary signing the deal, which is the slide's fact.",
+        "medium": "document photo of the signed share purchase agreement and signing desk"
+      },
+      "heading": "Belrise Industries signs through its UK subsidiary",
+      "fact": "F02 | The acquisition will be carried out through Belrise UK Holdings, a step-down wholly owned subsidiary, which signed the share purchase agreement to acquire 100% of Audeline Investments from CAPZA. | Investors and shareholders of Belrise Industries | S01 | S03 | OK · values 01 02 03 1 100% 2 3",
+      "slot": "signature-follow",
+      "follow": "Follow The Rupee Magazine for how aircraft orders become sales.",
+      "kind": "steps",
+      "openLine": "How could European customers and Indian factories fit together?",
+      "pays": "It shows what the cash would buy.",
+      "artFact": "Ownership diagram linking Belrise Industries, Audeline Investments and AE Group: Shows the difference between the company being bought and the factory business it owns.",
+      "textOn": "plate",
+      "layout": "magazine-columns",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Belrise Industries signs through its UK subsidiary",
+        "dek": "The group would buy 100% of Audeline Investments, which owns Spanish aircraft structures maker AE Group. That brings aircraft manufacturing into view for its shareholders."
+      },
+      "blockFixed": true,
+      "copy": [
+        "Belrise UK Holdings, a wholly owned step-down subsidiary, signed the share purchase agreement with CAPZA."
+      ],
+      "line": "Follow The Rupee Magazine",
+      "kicker": "UK subsidiary route",
+      "art": "A hand signing a share purchase agreement on a desk, with a pen resting on the signature line, soft office window light, plain wooden table ground. No readable text, no numbers, no names, no logos.",
+      "motif": "agreement page",
       "builtBy": "slide_build"
     },
     {
       "type": "clip",
       "component": "BODY 1",
-      "cite": "F02",
-      "who": "Belrise Industries shareholders",
-      "dek": "For Belrise Industries shareholders, their company owns the buyer indirectly.",
-      "block": "rows",
-      "rows": [
-        {
-          "name": "Purchase",
-          "value": "Audeline Investments owns ae Group, a Spanish aircraft parts maker.",
-          "note": ""
-        },
-        {
-          "name": "Manufacturing",
-          "value": "The opportunity goes beyond buying a factory.",
-          "note": ""
-        }
-      ],
+      "cite": "F01",
+      "who": "its shareholders",
+      "dek": "The 18 December 2026 deal could give its shareholders exposure to European customers alongside Indian manufacturing.",
+      "block": "para",
       "picture": {
-        "subject": "AE Group aircraft parts factory",
+        "subject": "Belrise Industries and AE Group hangar with Spanish aircraft structures",
         "kind": "place",
-        "why": "Shows the operating business behind the holding company."
+        "why": "The deal brings aircraft manufacturing into the company's reach.",
+        "medium": "full-bleed photo of an aircraft structures hangar"
       },
-      "heading": "Belrise Industries’ subsidiary signs the purchase agreement",
-      "fact": "F02 | The acquisition will be carried out through Belrise UK Holdings, a step-down wholly owned subsidiary, which signed the share purchase agreement to acquire 100% of Audeline Investments from CAPZA. | Investors and shareholders of Belrise Industries | S01 | S03 | OK · values 01 02 03 1 100% 2 3",
-      "slot": "signature-follow",
-      "follow": "Follow The Rupee Magazine for the factory story behind the deal",
-      "line": "Follow The Rupee Magazine",
-      "kind": "document",
-      "openLine": "The opportunity goes beyond buying a factory.",
-      "pays": "It identifies the subsidiary and what it agreed to buy.",
-      "artFact": "AE Group aircraft parts factory: Shows the operating business behind the holding company.",
-      "textOn": "plate",
-      "layout": "full-bleed-caption",
+      "heading": "Belrise Industries agrees to buy into aircraft manufacturing",
+      "fact": "F01 | On 18 December 2026, Belrise Industries agreed to buy 100% of Audeline Investments, the holding company of AE Group (Aercal), for €90.82 million in cash, subject to contractual price adjustments. | Investors tracking Belrise's aerospace and defence foray | S01 | — | OK · values 01 1 100% 18 2026 90.82",
+      "kind": "photo",
+      "openLine": "How did the market react to the move?",
+      "pays": "It explains how the Spanish business could complement Indian manufacturing.",
+      "artFact": "Outer aircraft panels being fitted to a fuselage: Shows what aircraft skin means without an industry diagram.",
+      "layout": "stack-top-left",
       "medium": "photo",
       "lockedCopy": {
-        "heading": "Belrise Industries’ subsidiary signs the purchase agreement",
-        "dek": "For Belrise Industries shareholders, their company owns the buyer indirectly."
+        "heading": "Belrise Industries agrees to buy into aircraft manufacturing",
+        "dek": "The 18 December 2026 deal could give its shareholders exposure to European customers alongside Indian manufacturing."
       },
-      "blockFixed": true
+      "blockFixed": true,
+      "motif": "hangar frame",
+      "builtBy": "slide_build",
+      "copy": [
+        "Belrise Industries will pay the cash through its UK subsidiary.",
+        "The deal is subject to contractual price adjustments."
+      ],
+      "kicker": "Deal price",
+      "art": "A hangar floor with a partly assembled aircraft fuselage frame and dim work lights, Spanish industrial setting, wide view. No readable text, no numbers, no names, no logos."
     },
     {
       "type": "clip",
-      "component": "BODY 2",
-      "cite": "F08",
-      "who": "Belrise Industries shareholders",
-      "dek": "For Belrise Industries shareholders, aerospace and defence have 12 to 18 months to reach that target.",
-      "block": "rows",
-      "rows": [
-        {
-          "name": "Customer access",
-          "value": "European relationships could bring orders to Indian factories.",
-          "note": ""
-        },
-        {
-          "name": "Profit",
-          "value": "Sales alone won’t show how profitable those orders are.",
-          "note": ""
-        }
-      ],
+      "component": "BODY 1",
+      "cite": "F09",
+      "who": "shareholders",
+      "dek": "Shares closed at ₹279 on 21 December 2026 after shareholders welcomed the aerospace and defence expansion.",
+      "block": "para",
       "picture": {
-        "subject": "Aerospace and defence components on a display shelf at an auto-parts maker",
-        "kind": "product",
-        "why": "The target is about a product line; showing the parts makes the goal concrete.",
-        "medium": "editorial photograph, shallow depth of field"
+        "subject": "Belrise Industries share price board at close of Monday trading",
+        "kind": "market",
+        "why": "The closing price and the day's jump are the slide's news.",
+        "medium": "market photo of a stock price display"
       },
-      "heading": "Belrise Industries targets over 10% of manufacturing revenue",
-      "fact": "F08 | Belrise's aerospace and defence business has a medium-term target of over 10% of manufacturing revenue in 12 to 18 months. | Investors tracking Belrise's diversification | S03 | — | OK · values 03 08 10% 12 18 3 8",
-      "kind": "steps",
-      "openLine": "Sales alone won’t show how profitable those orders are.",
-      "pays": "It shows how customer access and Indian production could work together.",
-      "artFact": "Aircraft outer panels on a factory floor: Shows the aircraft skin that could add a new line of work.",
-      "layout": "annotated-object",
+      "heading": "Belrise Industries posts its biggest daily gain since listing",
+      "fact": "F09 | Belrise Industries shares closed at ₹279 on 21 December 2026, up 15.6%, the stock's biggest single-day gain since its listing. | Retail investors following the stock | S05 | — | OK · values +15.6% 05 09 15.6% 2026 21 5 9 ₹279",
+      "kind": "sentence",
+      "openLine": "How profitable is the aircraft business?",
+      "pays": "It shows how the shares responded to the expansion.",
+      "artFact": "Belrise Industries shares on the market close screen: Keeps the market reaction separate from the target's operating performance.",
+      "layout": "inset-zoom",
       "medium": "photo",
       "lockedCopy": {
-        "heading": "Belrise Industries targets over 10% of manufacturing revenue",
-        "dek": "For Belrise Industries shareholders, aerospace and defence have 12 to 18 months to reach that target."
+        "heading": "Belrise Industries posts its biggest daily gain since listing",
+        "dek": "Shares closed at ₹279 on 21 December 2026 after shareholders welcomed the aerospace and defence expansion."
       },
       "blockFixed": true,
-      "kicker": "Revenue target",
-      "items": [
-        "Aerospace and defence is the growth unit.",
-        "The goal is medium-term.",
-        "It is measured on manufacturing revenue."
+      "copy": [
+        "The stock jumped 15.6% from the previous close.",
+        "That is the biggest single-day gain since Belrise Industries listed."
       ],
-      "art": "Aerospace and defence components arranged on a steel shelf in a bright workshop, soft white light, shallow depth of field, no labels or text. No readable text, no numbers, no names, no logos.",
-      "motif": "The purchase agreement",
+      "kicker": "Monday's share move",
+      "art": "A stock exchange price display board at market close, ticking unlabelled chart lines shown only as abstract unlabelled chart lines, dark room, cool light. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "motif": "ticker glow",
       "builtBy": "slide_build"
     },
     {
       "type": "clip",
       "component": "BODY 2",
       "cite": "F06",
-      "who": "Belrise Industries shareholders",
-      "dek": "Belrise Industries shareholders saw a 13.5% manufacturing margin in the second quarter.",
+      "who": "shareholders",
+      "dek": "AE Group keeps more of its sales as profit on paper. Its shareholders cannot assume the gap will lift group profitability.",
       "block": "rows",
-      "rows": [
-        {
-          "name": "Profit measures",
-          "value": "EBITDA means profit before interest, tax and depreciation.",
-          "note": "Margin means profit as a share of sales."
-        },
-        {
-          "name": "Market reaction",
-          "value": "The share price shows how investors greeted the expansion.",
-          "note": ""
-        }
-      ],
       "picture": {
-        "subject": "AE Group aircraft structure manufacturing equipment",
-        "kind": "literal",
-        "why": "Connects the margin estimate to the manufacturing business behind it."
+        "subject": "Profit margin comparison for AE Group and Belrise Industries",
+        "kind": "document",
+        "why": "Keeps the estimate and the reported quarter labelled separately."
       },
-      "heading": "Ae Group’s estimated profit share tops 30%",
-      "fact": "F06 | AE Group's estimated EBITDA margin is above 30%, compared with Belrise's manufacturing margin of 13.5% in the second quarter. | Investors comparing profitability of the target and Belrise | S03 | — | OK · values 03 06 13.5% 3 30% 6",
-      "kind": "versus",
-      "openLine": "The share price shows how investors greeted the expansion.",
-      "pays": "It compares profitability rather than just sales.",
-      "artFact": "AE Group aircraft structure manufacturing equipment: Connects the margin estimate to the manufacturing business behind it.",
-      "layout": "stack-bottom",
-      "medium": "photo",
-      "lockedCopy": {
-        "heading": "Ae Group’s estimated profit share tops 30%",
-        "dek": "Belrise Industries shareholders saw a 13.5% manufacturing margin in the second quarter."
-      },
-      "blockFixed": true
-    },
-    {
-      "type": "clip",
-      "component": "BODY 2",
-      "cite": "F09",
-      "who": "Belrise Industries shareholders",
-      "dek": "Belrise Industries shareholders saw shares rise 15.6% vs previous close on 21 December 2026.",
-      "block": "rows",
-      "rows": [
-        {
-          "name": "Close",
-          "value": "₹279"
-        },
-        {
-          "name": "Move",
-          "value": "up 15.6%"
-        },
-        {
-          "name": "Trigger",
-          "value": "aerospace and defence expansion"
-        }
-      ],
-      "picture": {
-        "subject": "A trading screen showing a sharp jump in one stock, in an Indian brokerage office",
-        "kind": "market",
-        "why": "A single-day share move is a market event; the screen shows the real thing that moved.",
-        "medium": "editorial photograph framed inside a screen bezel"
-      },
-      "heading": "Belrise Industries shares post biggest gain since listing",
-      "fact": "F09 | Belrise Industries shares closed at ₹279 on 21 December 2026, up 15.6%, the stock's biggest single-day gain since its listing. | Retail investors following the stock | S05 | — | OK · values +15.6% 05 09 15.6% 2026 21 5 9 ₹279",
+      "heading": "AE Group’s estimated profit share is higher",
+      "fact": "F06 | AE Group's estimated EBITDA margin is above 30%, compared with Belrise's manufacturing profit margin of 13.5% in the second quarter. | Investors comparing profitability of the target and Belrise | S03 | — | OK · values 03 06 13.5% 3 30% 6",
       "kind": "chart",
-      "pays": "It quantifies the market’s reaction at the close.",
-      "artFact": "Belrise Industries closing stock quote for 21 December: Lets you see the market reaction in the actual closing quote.",
+      "pays": "It compares the target's estimated profitability with the buyer's manufacturing margin.",
+      "artFact": "Profit margin comparison for AE Group and Belrise Industries: Keeps the estimate and the reported quarter labelled separately.",
       "layout": "split-horizontal",
       "medium": "chart",
       "lockedCopy": {
-        "heading": "Belrise Industries shares post biggest gain since listing",
-        "dek": "Belrise Industries shareholders saw shares rise 15.6% vs previous close on 21 December 2026."
+        "heading": "AE Group’s estimated profit share is higher",
+        "dek": "AE Group keeps more of its sales as profit on paper. Its shareholders cannot assume the gap will lift group profitability."
       },
       "blockFixed": true,
-      "kicker": "The share price",
-      "art": "Close view of a trading terminal in an Indian brokerage office with one stock line rising sharply, warm indoor light, framed inside a monitor bezel. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
       "motif": "The purchase agreement",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "rows": [
+        {
+          "name": "AE Group estimated EBITDA margin",
+          "value": "Above 30%"
+        },
+        {
+          "name": "Belrise Industries manufacturing profit margin",
+          "value": "13.5%",
+          "change": "Second quarter"
+        },
+        {
+          "name": "EBITDA",
+          "value": "Profit before interest, tax and depreciation"
+        }
+      ]
     },
     {
       "type": "clip",
       "component": "CLOSING",
-      "cite": "F01",
-      "who": "Belrise Industries shareholders",
-      "dek": "For Belrise Industries shareholders, regulatory approvals and funding updates matter after the 18 December agreement.",
+      "cite": "F08",
+      "who": "shareholders",
+      "dek": "Regulatory approvals are the next hurdle for shareholders.",
       "block": "para",
-      "copy": [
-        "Watch whether regulators clear the cash payment.",
-        "Contractual price adjustments could still shift the final amount."
-      ],
       "picture": {
-        "subject": "The Belrise Industries plant gate in India, with a worker's shift change at dusk",
-        "kind": "place",
-        "why": "It shows the buyer's own factory while the reader keeps watch on the next steps",
-        "medium": "clean editorial photo, dusk light, no lettering in the art"
+        "subject": "Aerospace and defence revenue target document on a desk",
+        "kind": "document",
+        "why": "The medium-term target is the slide's fact.",
+        "medium": "document photo of a target sheet"
       },
-      "heading": "Belrise Industries still has deal steps ahead",
-      "fact": "F01 | On 18 December 2026, Belrise Industries agreed to buy 100% of Audeline Investments, the holding company of AE Group (Aercal), for €90.82 million in cash, subject to contractual price adjustments. | Investors tracking Belrise's aerospace and defence foray | S01 | — | OK · values 01 1 100% 18 2026 90.82",
-      "kind": "sentence",
-      "pays": "It separates the market reaction from the steps still ahead.",
-      "artFact": "Belrise Industries deal announcement dated 18 December: Anchors the next steps to the announcement of the agreement.",
+      "heading": "Belrise Industries sets an aerospace and defence sales target",
+      "fact": "F08 | Belrise's aerospace and defence business has a medium-term target of over 10% of manufacturing revenue in 12 to 18 months. | Investors tracking Belrise's diversification | S03 | — | OK · values 03 08 10% 12 18 3 8",
+      "kind": "document",
+      "pays": "It gives shareholders a milestone and a timeline for tracking the business.",
+      "artFact": "The acquisition announcement and its closing conditions: Separates the approval milestone from the sales goal.",
       "layout": "frame-in-frame",
       "medium": "document",
       "lockedCopy": {
-        "heading": "Belrise Industries still has deal steps ahead",
-        "dek": "For Belrise Industries shareholders, regulatory approvals and funding updates matter after the 18 December agreement."
+        "heading": "Belrise Industries sets an aerospace and defence sales target",
+        "dek": "Regulatory approvals are the next hurdle for shareholders."
       },
       "blockFixed": true,
-      "kicker": "What comes next",
-      "art": "Wide view of an Indian auto-parts factory gate at dusk, workers walking in through the entrance, warm sodium lights on, a few parked scooters; eye-level from across the road; no signs, letters or logos; concrete road and gate pillars. No readable text, no numbers, no names, no logos.",
-      "motif": "a factory gate at dusk",
-      "builtBy": "slide_build"
+      "motif": "target sheet",
+      "builtBy": "slide_build",
+      "copy": [
+        "Belrise Industries aims for aerospace and defence to make over 10% of manufacturing revenue in 12 to 18 months."
+      ],
+      "kicker": "Target and next hurdle",
+      "art": "A printed target sheet on a dark desk beside a pen, soft lamp light, plain ground, the page shows only blank ruled lines. No readable text, no numbers, no names, no logos."
     },
     {
       "type": "end",
-      "line": "Follow The Rupee Magazine for Belrise Industries deal updates",
+      "line": "Follow The Rupee Magazine for the next aircraft deal update.",
       "component": "CTA",
       "cite": "F01",
-      "who": "Belrise Industries shareholders",
-      "dek": "Belrise Industries shareholders can see what changes before the purchase closes.",
+      "who": "its shareholders",
+      "dek": "The next approval update matters to its shareholders.",
       "picture": {
-        "subject": "Aircraft fuselage under assembly",
+        "subject": "Aircraft fuselage panels on a factory floor",
         "kind": "product",
-        "why": "Keeps the follow slide tied to what the deal could add."
+        "why": "Returns to the product at the centre of the deal."
       },
-      "heading": "Follow The Rupee Magazine for Belrise Industries deal updates",
+      "heading": "Belrise Industries has an aircraft deal pending",
       "fact": "F01 | On 18 December 2026, Belrise Industries agreed to buy 100% of Audeline Investments, the holding company of AE Group (Aercal), for €90.82 million in cash, subject to contractual price adjustments. | Investors tracking Belrise's aerospace and defence foray | S01 | — | OK · values 01 1 100% 18 2026 90.82",
       "follow": true,
-      "cta": "Belrise Industries shareholders can see what changes before the purchase closes.",
+      "cta": "The next approval update matters to its shareholders.",
       "layout": "centered-poster",
       "medium": "collage"
     }
@@ -294,12 +270,11 @@
     "HOOK": 1,
     "LOCK-IN": 2,
     "BODY 1": [
-      3
-    ],
-    "REHOOK 1": null,
-    "BODY 2": [
       4,
-      5,
+      5
+    ],
+    "REHOOK 1": 3,
+    "BODY 2": [
       6
     ],
     "CLOSING": 7,
@@ -309,57 +284,57 @@
   "edition": "stock",
   "lens": "stock",
   "shape": "zoom",
-  "shapeWhy": "The cover frames the whole deal, then each slide zooms into a separate part of the story.",
+  "shapeWhy": "The cover shows the move beyond car parts; each slide zooms into a different piece of the deal.",
   "insight": {
-    "slide": 2,
-    "line": "The cash price buys access to European aircraft customers, not just aircraft skin manufacturing."
+    "line": "The group would buy 100% of Audeline Investments, which owns Spanish aircraft structures maker AE Group.",
+    "slide": 3
   },
   "screenshot": {
     "slide": 6,
-    "why": "It gives the company, date, closing price and comparison with the previous close."
+    "why": "It names both businesses, explains the profit terms and distinguishes an estimate from a reported quarter."
   },
   "dinnerNumber": {
-    "slide": 2,
     "text": "€90.82 million",
+    "slide": 2,
     "cite": "F01"
   },
   "rupeeMaths": {
-    "slide": 6,
-    "text": "A single share cost ₹279.",
+    "text": "Shares closed at ₹279 on 21 December 2026 after shareholders welcomed the aerospace and defence expansion.",
+    "slide": 5,
     "cite": "F09"
   },
   "practical": {
     "companies": [
       "Belrise Industries"
-    ],
-    "effectSlide": 7
+    ]
   },
-  "caption": "What would Belrise Industries get from making the outer shell of a plane?",
+  "caption": "Belrise Industries knows car parts, but what could Spanish aircraft panels add to the business?",
   "picks": [
     {
       "key": "F01",
-      "why": "The cash price shows the funding commitment before any adjustments."
+      "why": "The cash price shows what the move into aircraft parts would cost."
     },
     {
       "key": "F02",
-      "why": "The signing entity shows how Belrise Industries is buying the aircraft supplier."
+      "why": "The purchase agreement shows which company signs and what it buys."
     },
     {
       "key": "F06",
-      "why": "The margin gap shows why the target’s profitability matters, even before any gains from combining."
+      "why": "The margin comparison shows why aircraft parts could change the profit mix."
     },
     {
       "key": "F08",
-      "why": "The revenue target gives you a way to track the expansion."
+      "why": "The sales target gives shareholders a timeline for judging the expansion."
     },
     {
       "key": "F09",
-      "why": "The closing price shows how strongly the market reacted to the expansion."
+      "why": "The closing price shows how the market reacted to the aerospace expansion."
     }
   ],
   "plannedBy": "editorial-coordinator",
   "engineFields": true,
   "acronyms": [
+    "AE",
     "CAPZA"
   ]
 }

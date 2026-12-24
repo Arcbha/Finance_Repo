@@ -48,13 +48,13 @@ class Budget(unittest.TestCase):
         run["measurements"][0]["spend"] = None                                 # no balance reading → calibrated estimate
         self.assertAlmostEqual(post_budget.run_cost(run, f=0.5)["deepseek"], 0.10)
 
-    def test_a_zero_bill_for_real_requests_is_not_free(self):                 # E-222: the balance moves late, in whole cents
+    def test_a_zero_bill_for_real_requests_is_not_free(self):                 # E-230: the balance moves late, in whole cents
         run = {"measurements": [{"model": "deepseek", "spend": 0.0, "requests": 5, "detail": {"input": 10**6, "cache_read": 0, "output": 0}}]}
         c = post_budget.run_cost(run, f=0.5)
         self.assertAlmostEqual(c["deepseek"], 0.10)
         self.assertIsNone(c["deepseek_billed"])
 
-    def test_a_rebuild_is_counted_under_its_own_name(self):                   # E-222: the receipt files "-v2" under the edition
+    def test_a_rebuild_is_counted_under_its_own_name(self):                   # E-230: the receipt files "-v2" under the edition
         def run(at, spend):
             return {"slug": "post-x", "at": at, "measurements": [{"model": "deepseek", "spend": spend, "requests": 1}]}
         with tempfile.TemporaryDirectory() as t:

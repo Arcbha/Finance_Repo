@@ -16,11 +16,11 @@
 
 ## Structure
 
-HOOK: What’s the price of Belrise Industries’ aircraft deal?
-LOCK-IN (proof): The cash price buys access to European aircraft customers, not just aircraft skin manufacturing.
-BODY 1 — slides 3 — insight: The subsidiary signed for a holding company, which owns the aircraft parts maker.
-REHOOK 1: The opportunity goes beyond buying a factory.
-BODY 2 — slides 4, 5, 6 — insight: Customer access could pair with Indian production, but the target’s margin and the share price measure different things.
-CLOSING: Higher funding costs could eat into profit.
-CTA: Follow The Rupee Magazine for Belrise Industries deal updates
+HOOK: Belrise Industries looks beyond car parts
+LOCK-IN (proof): The agreed cash price for the acquisition is €90.82 million, subject to adjustment.
+BODY 1 — slides 4, 5 — insight: Making aircraft panels and reaching European buyers are separate advantages; the share price proves neither has paid off.
+REHOOK 1: How could European customers and Indian factories fit together?
+BODY 2 — slides 6 — insight: The target's estimated margin is higher, but it is not a forecast for the combined business.
+CLOSING: Regulatory approvals are the next hurdle for shareholders.
+CTA: Follow The Rupee Magazine for the next aircraft deal update.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓

@@ -58,6 +58,18 @@ def slide_word_limit(s):
     return LIMITS["explain_words"] if s.get("slot") in ("explainer", "proof", "signature-return", "data", "signature-follow") or str(s.get("component", "")).startswith("BODY") else LIMITS["slide_words"]
 
 
+LEGAL = re.compile(r"\s+(?:Ltd\.?|Limited|Pvt\.?|Private|\(India\)|India Ltd\.?)$", re.I)
+
+
+def alone(brand):
+    """a pattern for the first word of a company name of ≥ 2 words standing without the second ("Belrise manufacturing margin")"""
+    first, rest = brand.split()[:2]
+    # as the name is written, or in capitals: "drivers rent the battery" is a battery, not Battery Smart (E-168)
+    # "Belrise UK Holdings" is another company with its own full name, not Belrise Industries cut short (test 34, E-225)
+    other = r"(?!(?:\s+[A-Z][\w&]*){0,3}\s+(?:Holdings?|Group|Ltd|Limited|Inc|LLC|LLP|Plc|PLC|GmbH|Pvt|Private)\b)"
+    return re.compile(rf"\b(?:{re.escape(first)}|{re.escape(first.upper())})\b(?!['’]?s?\s+(?i:{re.escape(rest)})\b){other}")
+
+
 def short_names(companies, copy_by, caption):
     """the editor's rule is "Kalyan Jewellers, never Kalyan": a name of ≥ 2 words, not the legal name on every line. "Rico Auto
     Industries Ltd" everywhere read like a filing (editor 2026-12-16); the legal suffix may appear once. copy_by: (slide, line).
@@ -66,15 +78,11 @@ def short_names(companies, copy_by, caption):
     "Industries fell") is whole."""
     bad, copy_by = [], [(i, re.sub(r"\b(?:NSE|BSE):\s?[A-Z0-9&-]+", "", str(t))) for i, t in copy_by]
     for c in companies:
-        brand = re.sub(r"\s+(?:Ltd\.?|Limited|Pvt\.?|Private|\(India\)|India Ltd\.?)$", "", c, flags=re.I).strip()
+        brand = LEGAL.sub("", c).strip()
         if len(brand.split()) < 2:
             continue
         first, rest = brand.split()[:2]
-        # as the name is written, or in capitals: "drivers rent the battery" is a battery, not Battery Smart (E-168)
-        # "Belrise UK Holdings" is another company with its own full name, not Belrise Industries cut short (test 34, E-225)
-        other = r"(?!(?:\s+[A-Z][\w&]*){0,3}\s+(?:Holdings?|Group|Ltd|Limited|Inc|LLC|LLP|Plc|PLC|GmbH|Pvt|Private)\b)"
-        pat = re.compile(rf"\b(?:{re.escape(first)}|{re.escape(first.upper())})\b(?!['’]?s?\s+(?i:{re.escape(rest)})\b){other}")
-        legal = 0
+        pat, legal = alone(brand), 0
         for i, t in [*copy_by, ("caption", caption)]:
             whole = any(j == i and re.match(rf"\s*{re.escape(rest)}\b", str(x), re.I) for j, x in copy_by)
             if any(not (whole and not t[m.end():].strip()) for m in pat.finditer(t)):
