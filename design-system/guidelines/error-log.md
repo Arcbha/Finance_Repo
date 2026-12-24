@@ -2185,6 +2185,13 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - **Rule:** shared JSON is changed by code that reads and writes the file, never pasted from a tool's output.
 - **Check:** `engine/test_shared_json.py`: every tracked JSON in `studio/` and `studio/previews/`, `studio/schedule/` and `news/` parses.
 
+## E-222 · 2026-12-24 · A test post's cost note said $0.000 after two runs that had cost $0.004
+
+- **Symptom:** test 33 (premarket-2026-12-17-v2), second run: "Whole post, every run so far: DeepSeek $0.000". The token ledger was right.
+- **Cause:** two. Receipts file a "-v2" under its edition, so `post_budget.past` found no run of it (and gave its cost to the edition). And a DeepSeek balance that has not moved yet reads $0.00, which was taken as a bill.
+- **Rule:** a run belongs to the post its build request names; $0.00 for a run that sent requests is no bill, the price-table estimate stands in.
+- **Check:** `engine/test_post_budget.py` (a_zero_bill…, a_rebuild…).
+
 ## E-224 · 2026-12-24 · A whole-post words run checked only the slides it wrote
 - Symptom: test 33's second run (premarket-2026-12-17-v2) rewrote slide 6 with one DeepSeek request and passed slide words, then the copy stage stopped the build: slide 4, written in the run before, now held the closing headline's ₹400 (E-219).
 - Cause: `slide_build.plan` checks only the slides it asks; a rule that reads two slides can refuse a slide finished earlier, and only the copy stage reads every slide.

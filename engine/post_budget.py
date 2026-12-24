@@ -103,7 +103,8 @@ def run_cost(run, f=None):
             e = edition_budget.cost(m.get("detail") or {}) * f
             est += e
             calls += int(m.get("requests") or 0)
-            if m.get("spend") is not None:
+            # the balance moves in whole cents and late: $0.00 for a run that sent requests is a bill not in yet, not a free run (E-222)
+            if m.get("spend") is not None and (float(m["spend"]) > 0 or e == 0):
                 billed += float(m["spend"])
                 ds += float(m["spend"])
             else:
@@ -114,9 +115,16 @@ def run_cost(run, f=None):
     return {"deepseek": ds, "deepseek_billed": billed if has_bill else None, "deepseek_est": est, "images": images, "calls": calls}
 
 
+def post_of(key, run):
+    """the post a run worked on: receipts drop the "-v2" of a rebuild, its build request still names it (E-222)"""
+    import run_report
+    return run_report.post_of(key.rsplit(":", 1)[0], run, ROOT) or run.get("slug") or ""
+
+
 def past(slug):
     """DeepSeek USD already spent on this post by finished runs (billed where measured)"""
-    return sum(run_cost(r)["deepseek"] for _, r in _runs() if r.get("slug") == slug)
+    base = re.sub(r"-v\d+$", "", slug or "")
+    return sum(run_cost(r)["deepseek"] for k, r in _runs() if r.get("slug") in (slug, base) and post_of(k, r) == slug)
 
 
 def live_usage(path):
@@ -227,7 +235,7 @@ def report(month=None, last=None, as_json=False):
     for key, r in _runs():
         if month and not str(r.get("at", "")).startswith(month):
             continue
-        slug = r.get("slug") or ""
+        slug = post_of(key, r)
         c = run_cost(r)
         p = posts.setdefault(slug, {"slug": slug, "runs": 0, "deepseek": 0.0, "billed_runs": 0, "images": 0.0, "calls": 0,
                                     "status": "", "kind": r.get("kind")})
