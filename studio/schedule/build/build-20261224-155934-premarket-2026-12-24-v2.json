@@ -3,8 +3,11 @@
   "kind": "premarket",
   "note": "",
   "added": "2026-12-24T15:59:34+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
-  "why": "TEST BUILD 41, fresh validation post 2 (not for publishing): today's pre-market story built from scratch on the saved 24 Dec articles and GIFT reading, every compatible switch on, on main with PRs 582-589 (clearer first drafts E-238/E-241, facts kept E-237, Seedream balance waits E-240). The studio takes the cover pick. Seedream is out of credit: the run is expected to wait at the cover options and continue after a top-up."
+  "why": "TEST BUILD 41, fresh validation post 2 (not for publishing): today's pre-market story built from scratch on the saved 24 Dec articles and GIFT reading, every compatible switch on, on main with PRs 582-589 (clearer first drafts E-238/E-241, facts kept E-237, Seedream balance waits E-240). The studio takes the cover pick. Seedream is out of credit: the run is expected to wait at the cover options and continue after a top-up.",
+  "started": "2026-12-24T16:03:15+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
