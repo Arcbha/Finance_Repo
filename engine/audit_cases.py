@@ -4,7 +4,7 @@
     python3 engine/audit_cases.py            run every case; exit 0 = all covered and passing
     python3 engine/audit_cases.py --list     which tests stand behind which case
 
-A test joins a case by naming it (R01 … R22) in its own source: docstring, a parameter's comment, or the comment line above it. Tests that
+A test joins a case by naming it (R01 … R23) in its own source: docstring, a parameter's comment, or the comment line above it. Tests that
 were there before the audit are named in KNOWN. A case with no test is printed as not covered and fails the run: it is never left out of
 the list. `rehearse.py --suite regression` runs this first. Free.
 """
@@ -38,6 +38,7 @@ CASES = {
     "R20": "a financial fact changed after approval: everything made from it is made again",
     "R21": "a cover clip refused twice: a still cover marked needs-repair, never a third clip",
     "R22": "the plan's own headline clashes with an earlier slide's body: the body changes, the words call can",
+    "R23": "a new slide makes a finished one wrong: the finished one is written again before the copy check",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -54,6 +55,7 @@ KNOWN = {
             "test_slides_last_round.py::test_a_post_asks_for_its_words_three_times_at_most"],
     "R21": ["test_still_cover.py::test_two_refused_clips_finish_with_the_still"],
     "R22": ["test_early_checks.py::test_a_figure_in_the_closing_headline_goes_back_to_the_earlier_body"],
+    "R23": ["test_slides_last_round.py::test_a_finished_slide_a_new_one_refuses_is_written_again"],
 }
 
 

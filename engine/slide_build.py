@@ -401,6 +401,22 @@ def with_gift(slug, spec):
         gift_nifty.apply(slug, spec.get("slides") or [])
 
 
+def told_elsewhere(spec, n):
+    """the amounts the plan's own headlines give another slide, which early_checks.closing would refuse in this body: a story slide
+    leaves out the closing slide's, the closing slide every story slide's. Told with the first request, not after a refusal: slide 4 of
+    premarket-2026-12-17-v2 printed the closing headline's ₹400 and two runs stopped on it (E-221)"""
+    import early_checks
+    slides = spec["slides"]
+    if len(slides) < 5 or not 1 < n < len(slides):
+        return []
+
+    def top(s):
+        return {f for k in ("heading", "dek") if (s.get("lockedCopy") or {}).get(k) for f in early_checks.money(s["lockedCopy"][k])}
+    end = len(slides) - 1
+    others = [slides[end - 1]] if n < end else slides[1:end - 1]
+    return sorted(set().union(*map(top, others)) - top(slides[n - 1]))
+
+
 def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
     sl = spec["slides"]
     want = []
@@ -422,6 +438,8 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
             target = max(0, remaining - 4)
             row["body_target"] = target
             row["max_words_each_including_figures"] = {str(count): target // count for count in (3, 4, 5)}
+            if told := told_elsewhere(spec, n):
+                row["another_slide_prints_these_never_in_this_body"] = told
         if fails:
             named = " ".join(fails.get(n) or [])
             looks = re.search(r"(?i)layout|picture|art prompt|metaphor", named)

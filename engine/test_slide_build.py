@@ -333,3 +333,16 @@ def test_a_row_that_repeats_the_headline_goes_when_others_stay():
     s = {"heading": "Nasdaq Composite falls 349.60 points", "block": "rows", "rows": list(rows)}
     assert slide_build.heading_echo(s) and [r["name"] for r in s["rows"]] == ["Nasdaq close", "S&P 500"]
 
+
+def test_a_slide_hears_which_amounts_another_headline_prints_before_it_writes():
+    """premarket-2026-12-17-v2 (test 33, E-221): the closing headline said ₹400, slide 4's body repeated it, and two runs stopped"""
+    def s(h, d="A line."):
+        return {"heading": h, "dek": d, "lockedCopy": {"heading": h, "dek": d}, "block": "para"}
+    spec = {"slides": [{}, s("Sensex falls again"), s("Patanjali approves buyback of up to ₹965 crore"),
+                       s("Patanjali Foods sets ₹400 buyback ceiling"), {"type": "end"}]}
+    assert slide_build.told_elsewhere(spec, 2) == slide_build.told_elsewhere(spec, 3) == ["₹400"]
+    assert slide_build.told_elsewhere(spec, 4) == ["₹965"] and slide_build.told_elsewhere(spec, 5) == slide_build.told_elsewhere(spec, 1) == []
+    msg = slide_build.request(spec, [2, 3], {}, ["statement"], {}, slug="x")
+    assert msg.count("another_slide_prints_these_never_in_this_body") == 2
+    spec["slides"][2] = s("Patanjali offers ₹400 a share")            # its own headline prints it: nothing to leave out
+    assert slide_build.told_elsewhere(spec, 3) == []
