@@ -732,27 +732,59 @@ def fit_type(spec, color, slug, check):
     for i, o in enumerate(trial["options"]):
         if not any(b.startswith(f"{o.get('id')}: claim") for b in bad) or not (o.get("claim") or {}).get("lines"):
             continue
-        claim = dict(o["claim"])
+        claim, first = dict(o["claim"]), json.loads(json.dumps(o))
+        done = False
         for w in dict.fromkeys((claim.get("w"), W - SIDE - int(claim.get("x") or SIDE))):
             for size, n in CLAIM_SETS:
                 lines = broken(claim["lines"], n)
                 if not lines:
                     continue
-                o["claim"] = {**claim, "lines": lines, "size": size, **({"w": w} if w else {})}
-                one = json.loads(json.dumps({**trial, "options": [o]}))
-                if not [x for x in check(one) if x.startswith(f"{o.get('id')}:")] and not preflight(one, color, slug):
-                    o = trial["options"][i] = one["options"][0]
-                    print(f"· {o.get('id')} claim set again: {len(claim['lines'])} lines at {claim.get('size')} px → {n} at {o['claim']['size']} px")
+                for cand in restacked(first, {**claim, "lines": lines, "size": size, **({"w": w} if w else {})}):
+                    one = json.loads(json.dumps({**trial, "options": [cand]}))
+                    if not [x for x in check(one) if x.startswith(f"{o.get('id')}:")] and not preflight(one, color, slug):
+                        o = trial["options"][i] = one["options"][0]
+                        print(f"· {o.get('id')} claim set again: {len(claim['lines'])} lines at {claim.get('size')} px → {n} at "
+                              f"{o['claim']['size']} px")
+                        done = True
+                        break
+                if done:
                     break
-            else:
-                o["claim"] = claim
-                continue
-            break
+            if done:
+                break
+    if trial["options"] == spec["options"]:
+        return bad
+    # an option set again is kept even when another one still fails: the repair then asks about that one alone, and the good
+    # setting is not thrown away (test 50, midday-2026-12-17-v2: both refused although one had passed alone, E-242)
     left = preflight(trial, color, slug)
-    if not left and not check(trial):
-        spec["options"] = trial["options"]
-        return []
-    return bad
+    left += [x for x in check(trial) if x not in left]
+    spec["options"] = trial["options"]
+    return left
+
+
+def restacked(o, claim):
+    """the option with its claim set again (more or fewer lines), the blocks stacked on it moved with it so the gaps Opus gave
+    stay: first as it is, then the blocks under the claim pushed down, then the claim and the blocks above it pulled up. Test 50
+    (midday-2026-12-17-v2): "Manappuram Finance lends / against a moving / gold price" fits only on 4 lines at 96 px, and the
+    fourth line ran into the dek 36 px under it."""
+    old, new = box(o["claim"], "claim"), box(claim, "claim")
+    grow = new[3] - old[3]
+    yield {**o, "claim": claim}
+    if grow <= 0:
+        return
+    kinds = [k for k in ("label", "dek") if isinstance(o.get(k), dict) and "y" in o[k]]
+    below = [k for k in kinds if int(o[k]["y"]) >= old[1] + old[3] - 4]
+    above = [k for k in kinds if k not in below]
+    if below:
+        down = json.loads(json.dumps({**o, "claim": claim}))
+        for k in below:
+            down[k]["y"] = int(down[k]["y"]) + grow
+        if all(box(down[k], k)[1] + box(down[k], k)[3] <= H - FOOT for k in below):
+            yield down
+    up = json.loads(json.dumps({**o, "claim": {**claim, "y": int(claim.get("y") or 0) - grow}}))
+    for k in above:
+        up[k]["y"] = int(up[k]["y"]) - grow
+    if min([up["claim"]["y"]] + [up[k]["y"] for k in above]) >= BAND:
+        yield up
 
 
 def fit_and_check(d, spec, color, slug):
