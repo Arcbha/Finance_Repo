@@ -112,12 +112,42 @@
  {
   "id": "S11",
   "url": "https://economictimes.indiatimes.com/markets/stocks/sebis-big-rule-reset-fpi-relief-sme-ipo-overhaul-and-tighter-market-rules-explained/videoshow/137006526.cms",
+  "ok": false,
+  "why": "published 24 Dec 12:34, after this post's cutoff of 24 Dec 09:14 IST"
+ },
+ {
+  "id": "S12",
+  "url": "https://www.livemint.com/market/stock-market-news/bosch-shares-crash-6-after-bonus-shares-stock-split-record-date-opportunity-to-buy-or-wait-for-more-correction-11798085332663.html",
+  "ok": false,
+  "why": "published 24 Dec 10:12, after this post's cutoff of 24 Dec 09:14 IST"
+ },
+ {
+  "id": "S13",
+  "url": "https://www.livemint.com/market/stock-market-news/india-index-funds-outflows-2026-weak-equity-market-returns-11798092859730.html",
+  "ok": false,
+  "why": "published 24 Dec 13:29, after this post's cutoff of 24 Dec 09:14 IST"
+ },
+ {
+  "id": "S14",
+  "url": "https://www.livemint.com/market/stock-market-news/q3-results-preview-tcs-infosys-hcltech-techm-what-does-motilal-oswal-expects-in-q3-amid-rupee-appreciation-11798096168412.html",
+  "ok": false,
+  "why": "published 24 Dec 12:55, after this post's cutoff of 24 Dec 09:14 IST"
+ },
+ {
+  "id": "S15",
+  "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/us-stocks-open-subdued-after-inflation-data-ai-worries-linger/articleshow/136987580.cms",
   "ok": true,
   "domain": "economictimes.indiatimes.com",
-  "headline": "Sebi's big rule reset! FPI relief, SME IPO overhaul and tighter market rules explained",
-  "published": "2026-12-24T12:34:00+05:30",
-  "words": 59,
-  "method": "browser",
-  "sha": "fe02f7092e5e"
+  "headline": "US stocks seesaw as megacaps decline, defensive stocks gain; rate-hike bets remain intact",
+  "published": "2026-12-23T20:07:42+05:30",
+  "words": 520,
+  "method": "plain",
+  "sha": "0a9a592977aa"
+ },
+ {
+  "id": "S16",
+  "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/bengaluru-based-scripbox-wealth-managers-confidentially-files-ipo-papers-with-sebi/articleshow/137004458.cms",
+  "ok": false,
+  "why": "published 24 Dec 11:57, after this post's cutoff of 24 Dec 09:14 IST"
  }
 ]

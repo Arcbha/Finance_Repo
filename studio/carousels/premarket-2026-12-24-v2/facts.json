@@ -1,0 +1,421 @@
+{
+ "slug": "premarket-2026-12-24-v2",
+ "at": "2026-12-24T16:05:53",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "PhonePe reported a net profit of ₹201 crore in H1FY27, compared with a ₹1,684 crore loss in the same period of the previous financial year.",
+   "who": "Investors considering the IPO-bound fintech PhonePe.",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "1684cr",
+    "201cr",
+    "27"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "PhonePe's revenue grew 24.9% to ₹4,889 crore, with lending services' share of revenue nearly doubling from 9.49% to 18.45%.",
+   "who": "Investors tracking PhonePe's revenue mix before its listing.",
+   "sources": [
+    "S01"
+   ],
+   "compare": "Lending services were 9.49% of revenue versus 18.45%.",
+   "figures": [
+    "18.45%",
+    "24.9%",
+    "4889cr",
+    "9.49%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F03",
+   "text": "PhonePe's gross margin rose to ₹3,781 crore from ₹2,828 crore.",
+   "who": "Investors assessing PhonePe's profitability ahead of its IPO.",
+   "sources": [
+    "S01"
+   ],
+   "why": "Lending services' nearly doubled share helped drive the gross margin.",
+   "figures": [
+    "2828cr",
+    "3781cr"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F04",
+   "text": "PhonePe's IPO will be a complete offer for sale of 50,660,446 shares of face value Re 1 each, with no fresh issue.",
+   "who": "Retail investors looking to apply for the PhonePe IPO.",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "50660446"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F05",
+   "text": "RVNL's board approved an interim dividend of ₹1 per share (100% of Re 1 face value) for FY27, with a record date of Thursday, 31 December 2026.",
+   "who": "Existing shareholders eligible for the RVNL dividend.",
+   "sources": [
+    "S03"
+   ],
+   "why": "A board meeting approved the proposal to declare an interim dividend.",
+   "background": "RVNL is a Navratna railway PSU under the Ministry of Railways, listed on the NSE.",
+   "compare": "First dividend by RVNL in the current financial year 2026-27.",
+   "figures": [
+    "100%"
+   ],
+   "verified_in": [
+    "S03"
+   ],
+   "cited": [
+    "S03"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F06",
+   "text": "IRCON International's board approved an interim dividend of ₹2 per equity share (100% of ₹2 face value) for FY27, with a record date of Thursday, 31 December 2026.",
+   "who": "Shareholders of IRCON International.",
+   "sources": [
+    "S04"
+   ],
+   "why": "The board of directors approved the interim dividend and set the record date.",
+   "background": "IRCON is a Navratna railway PSU; its board approved the payout at a meeting on Thursday.",
+   "figures": [
+    "100%"
+   ],
+   "verified_in": [
+    "S04"
+   ],
+   "cited": [
+    "S04"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F07",
+   "text": "Indian Oil Corporation declared an interim dividend of ₹3 per equity share, 30% of the ₹10 face value, for FY27, with a record date of Wednesday, 30 December 2026.",
+   "who": "Shareholders of Indian Oil Corporation.",
+   "sources": [
+    "S05"
+   ],
+   "why": "The board of directors took the decision at a meeting on Wednesday, 23 December.",
+   "background": "Indian Oil Corporation is a state-owned oil marketing company listed on Indian exchanges.",
+   "figures": [
+    "10",
+    "30%"
+   ],
+   "verified_in": [
+    "S05"
+   ],
+   "cited": [
+    "S05"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F08",
+   "text": "Shivalik Bimetal Controls will issue bonus shares in the ratio of 2:1, with Thursday, 24 December 2026 as the record date.",
+   "who": "Shareholders of Shivalik Bimetal Controls.",
+   "sources": [
+    "S08"
+   ],
+   "background": "A 2:1 bonus gives two free shares for every one share held; Shivalik is a precision engineering company.",
+   "compare": "Fourth bonus issue by the company; last bonus was in October 2022 in a 1:2 ratio.",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S08"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F09",
+   "text": "Kairosoft AI Solutions set Thursday, 24 December 2026 as the record date for a rights issue of 9,46,36,480 equity shares at ₹5.25 apiece, raising up to ₹49.68 crore.",
+   "who": "Shareholders of Kairosoft AI Solutions.",
+   "sources": [
+    "S08"
+   ],
+   "compare": "Total raise of up to ₹49.68 crore.",
+   "figures": [
+    "49.68cr",
+    "5.25",
+    "94636480"
+   ],
+   "verified_in": [
+    "S08"
+   ],
+   "cited": [
+    "S08"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F10",
+   "text": "Spot gold was down 0.2% at $3,615.88 per ounce by 0030 GMT on Thursday, 24 December 2026, while US gold futures for February delivery rose 0.4% to $3,630.90.",
+   "who": "Investors tracking gold prices for portfolio positioning.",
+   "sources": [
+    "S02"
+   ],
+   "why": "Persistent US inflation fuelled bets on further Federal Reserve interest rate hikes next year.",
+   "figures": [
+    "0.2%",
+    "0.4%",
+    "0030",
+    "3615.88",
+    "3630.90"
+   ],
+   "verified_in": [
+    "S02"
+   ],
+   "cited": [
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F11",
+   "text": "US PCE inflation advanced 3.8% in the 12 months through November, after rising 3.9% in October, well above the Fed's target of 2%.",
+   "who": "Investors watching US inflation and Federal Reserve rate decisions.",
+   "sources": [
+    "S02"
+   ],
+   "why": "Monthly US inflation slowed against the backdrop of lower energy costs.",
+   "compare": "Up 3.8% against 3.9% in October.",
+   "figures": [
+    "2%",
+    "3.8%",
+    "3.9%"
+   ],
+   "verified_in": [
+    "S02"
+   ],
+   "cited": [
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F12",
+   "text": "Traders priced in an 86% chance of a US rate hike in January, up from 83% before the inflation data, per CME's FedWatch Tool.",
+   "who": "Investors positioning for US interest-rate moves.",
+   "sources": [
+    "S02"
+   ],
+   "why": "Government data showed inflation stayed stubbornly high last month.",
+   "figures": [
+    "83%",
+    "86%"
+   ],
+   "verified_in": [
+    "S02"
+   ],
+   "cited": [
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F13",
+   "text": "The Fed last raised its policy rate earlier this month to a range of 4.00%-4.25%.",
+   "who": "Investors tracking US borrowing costs and their effect on markets.",
+   "sources": [
+    "S02"
+   ],
+   "figures": [
+    "4.00%",
+    "4.25%"
+   ],
+   "verified_in": [
+    "S02"
+   ],
+   "cited": [
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F14",
+   "text": "Gold was on track for its biggest annual decline since 2013, having lost over 16% so far this year.",
+   "who": "Long-term gold investors reviewing the year's returns.",
+   "sources": [
+    "S02"
+   ],
+   "why": "Central banks around the world raised interest rates to combat inflation fuelled by the Middle East war.",
+   "background": "Gold is traditionally held as an inflation hedge, but higher rates raise returns on other assets.",
+   "compare": "Biggest annual fall since 2013; over 16% lost so far this year.",
+   "figures": [
+    "16%"
+   ],
+   "verified_in": [
+    "S02"
+   ],
+   "cited": [
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F15",
+   "text": "The Dow Jones Industrial Average rose 89.42 points, or 0.18%, to 49,870.65 on Wednesday, 23 December 2026.",
+   "who": "Indian retail investors tracking US markets",
+   "sources": [
+    "S15"
+   ],
+   "figures": [
+    "0.18%",
+    "49870.65",
+    "89.42pts"
+   ],
+   "verified_in": [
+    "S15"
+   ],
+   "cited": [
+    "S15"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F16",
+   "text": "The S&P 500 gained 7.23 points, or 0.10%, to 7,325.22 on Wednesday, 23 December 2026.",
+   "who": "Indian retail investors tracking US markets",
+   "sources": [
+    "S15"
+   ],
+   "figures": [
+    "0.10%",
+    "7.23pts",
+    "7325.22"
+   ],
+   "verified_in": [
+    "S15"
+   ],
+   "cited": [
+    "S15"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F17",
+   "text": "The Nasdaq Composite gained 58.08 points, or 0.24%, to 24,804.06 on Wednesday, 23 December 2026.",
+   "who": "Indian retail investors tracking US markets",
+   "sources": [
+    "S15"
+   ],
+   "figures": [
+    "0.24%",
+    "24804.06",
+    "58.08pts"
+   ],
+   "verified_in": [
+    "S15"
+   ],
+   "cited": [
+    "S15"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F18",
+   "text": "US monthly inflation slowed in November 2026 amid lower energy costs, but underlying price pressures persisted.",
+   "who": "Indian retail investors watching US rates",
+   "sources": [
+    "S15"
+   ],
+   "why": "Lower energy costs eased US monthly inflation in November, though underlying price pressures persisted.",
+   "background": "US monthly inflation is the change in consumer prices; the Federal Reserve watches it when setting interest rates.",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S15"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F19",
+   "text": "The US economy grew 4.3% in the third quarter of 2026, matching expectations.",
+   "who": "Indian retail investors watching US rates",
+   "sources": [
+    "S15"
+   ],
+   "figures": [
+    "4.3%"
+   ],
+   "verified_in": [
+    "S15"
+   ],
+   "cited": [
+    "S15"
+   ],
+   "status": "OK",
+   "reason": "article"
+  }
+ ],
+ "usage": {
+  "input_tokens": 5190,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1924,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ },
+ "usage_reserve": {
+  "input_tokens": 1276,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 513,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}

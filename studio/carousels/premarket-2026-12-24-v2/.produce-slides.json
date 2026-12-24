@@ -1,0 +1,26 @@
+{
+  "step": "slides",
+  "status": "failed",
+  "problems": [
+    "    return [(body, i) for i, x in enumerate(body) if isinstance(x, str)] * isinstance(body, list) + ([(s, \"dek\")] if isinstance(s.get(\"dek\"), str) else [])",
+    "                                  ^^^^^^^^^^^^^^^",
+    "TypeError: 'NoneType' object is not iterable"
+  ],
+  "calls": [
+    {
+      "model": "deepseek",
+      "seconds": 14.1,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24-v2/facts.json": "60e579079fa8a75f02ca16cf36d644950cc38529a37a3e47aebd07422b86fbad",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24-v2/carousel.json": "48cdcb74df9d392703f5ed2cc5dbbe1be5b549069bc96c01bf6a9c955b2c76a9"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24-v2/carousel.json": "48cdcb74df9d392703f5ed2cc5dbbe1be5b549069bc96c01bf6a9c955b2c76a9"
+  },
+  "at": "2026-12-24T10:37:40+00:00",
+  "req": "build-20261224-155934-premarket-2026-12-24-v2",
+  "attempt": "51565981417.1"
+}
