@@ -7,11 +7,11 @@
   "calls": [
     {
       "model": "seedream",
-      "seconds": 4.8,
+      "seconds": 4.0,
       "rc": 1
     }
   ],
-  "retry_at": "2026-12-24T15:34:27+00:00",
+  "retry_at": "2026-12-24T17:22:27+00:00",
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-21-v2/carousel.json": "a83da8123ecbcd301984fe3411fb69fb7e1197da7babcc607a2b14347b4b44bd",
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/postmarket-2026-12-21-v2-cover/cover-spec.json": "961d014c355fe9c12ccc91820175fa82114aac61ef8a605ced02425dde59a7c1"
@@ -19,8 +19,8 @@
   "outputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/postmarket-2026-12-21-v2-cover/concepts/concepts.json": null
   },
-  "at": "2026-12-24T14:54:27+00:00",
+  "at": "2026-12-24T16:02:27+00:00",
   "req": "build-20261224-192455-postmarket-2026-12-21-v2",
-  "attempt": "51608371946.1",
-  "waits": 3
+  "attempt": "51619742973.1",
+  "waits": 4
 }
