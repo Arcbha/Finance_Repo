@@ -2281,3 +2281,8 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - **Symptom:** the free rehearsal of postmarket-2026-12-21-v2 stopped at slides: "figure(s) 165.62, 923.50 are not in this slide's fact rows".
 - **Cause:** `INDEX_NAME` takes the number out of "Nifty 50", and it also took the 83 out of "Sensex 83,165.62". The slide check began using it in E-260.
 - **Rule:** an index number is never followed by more digits. Test: `engine/test_slides_last_round.py`.
+## E-238 · 2026-12-24 · Readers stumbled over wording the words stage let through
+- Symptom: four of Belrise's reader findings and several of the pre-market posts' were a table row that said nothing ("Final price: Can change under the agreement"), a quarter with no year, "wholly owned through other group companies", "the group" with two companies on the slide, "inflation rose 3.8%, after rising 3.9%" under "Inflation slows", and figures of speech ("into view", "news in hand").
+- Cause: nothing looked for them before the paid review.
+- Rule: code gives a quarter the year its fact states, writes an inflation rate as a rate and drops an empty row a table can spare (`settle_words.tidy`); the rest goes back with the writer's one correction (`clear_copy.one`), and the first request states the rule.
+- Check: engine/test_settle_words.py (last four).
