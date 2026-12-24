@@ -7,8 +7,8 @@ printed words of the others, and answers the same questions about them. What the
 stands. The merged answer is saved exactly where the full review saves it (cold-read.json, sameness.md, desk.md, motion.review), bound
 to the new exports, and judged by the same code.
 
-The full review runs instead when more than half of the slides changed, when there is no first review of the exports the round
-started from, or when the build has no combined review. cold_read.py run asks due() first.
+Which review runs, or none, is engine/post_state.py's choice; cold_read.py run asks it first. A new build request goes by the same
+rule: what the last review said about slides that have not changed since stands.
 
 Freshness is asked again only for a new picture: other words in the same layout show the same elements. Of the first review's
 elements the refused ones are dropped, the rest stay recorded for the post.
@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 import cold_read  # noqa: E402
 import paid_calls  # noqa: E402
+import post_state  # noqa: E402
 import repair_round  # noqa: E402
 import reviewer_words  # noqa: E402
 
@@ -82,21 +83,9 @@ def number(name):
 
 
 def due(slug):
-    """→ {"changed": [slides], "pictures": [slides], "old": the first review} when a second review may look at the changes only"""
-    d = ROOT / "studio/carousels" / slug
-    row = repair_round.current(d).get("stages", {}).get("review") or {}
-    before, old = row.get("seen") or {}, load(d / "cold-read.json")
-    if not (row.get("status") == "done" and row.get("retry") and before and old.get("export")) or not cold_read.combined(slug):
-        return None
-    if combined_hash(before) != old["export"]:              # not the exports that review saw
-        return None
-    now = repair_round.exported(d)
-    if set(now) != set(before):
-        return None
-    changed = sorted(number(k) for k in now if now[k] != before[k])
-    if not changed or len(changed) > len(now) // 2:
-        return None
-    return {"changed": changed, "pictures": [n for n in row.get("pictures") or [] if n in changed], "old": old}
+    """→ {"changed": [slides], "pictures": [slides], "old": the last review} when only the changes need a look (engine/post_state.py)"""
+    got = post_state.decide(slug)
+    return {k: got[k] for k in ("changed", "pictures", "old")} if got["action"] == "changed" else None
 
 
 def combined_hash(files):
@@ -139,8 +128,9 @@ def asked_before(old, changed):
 def since(slug, job):
     """what the round changed on these slides. The first review saw the rest of them: run 14 of premarket-2026-12-23 was stopped for a
     picture it had passed eight minutes earlier (E-183). A wrong or misleading line blocks wherever it stands"""
-    row = repair_round.current(ROOT / "studio/carousels" / slug).get("stages", {}).get("review") or {}
-    done = "; ".join(str(x) for x in row.get("fixed") or [])[:900]
+    d = ROOT / "studio/carousels" / slug
+    row = repair_round.current(d).get("stages", {}).get("review") or {}
+    done = "; ".join(post_state.fixed_since(d) or [str(x) for x in row.get("fixed") or []])[:900]
     return f"- changed since that review: {done}. It saw and passed the rest of these slides, " \
         f"{'the other pictures' if job['pictures'] else 'their pictures'} included: open that again only for a wrong figure, date or name, or for a line that misleads;\n" \
         if done else ""
@@ -287,7 +277,33 @@ def run(slug, job):
     paid_calls.settle(d, [key], bool(new.get("desk")))
     data, reader = merged(job["old"], new, job), reply.get("model", "claude")
     cold_read.standing_motion(slug, data)
-    rec = cold_read.save(slug, data, reader)
+    bad = judge(slug, data, reader, cold_read.save(slug, data, reader))
+    note(slug, "failed" if bad else "done", reply, reused, problems=bad, outputs=[f"studio/carousels/{slug}/cold-read.json"])
+    return 1 if bad else 0
+
+
+def stand(slug, decision):
+    """no call: the last review speaks for the slides it saw. The same exit codes as run()"""
+    d = ROOT / "studio/carousels" / slug
+    held = cold_read.audit_gate(d) + cold_read.money_gate(slug)
+    if held:
+        print("Review held (no call): " + "; ".join(held))
+        return 4
+    if decision["action"] == "reuse":
+        old = decision["old"]
+        bad = judge(slug, old, old.get("reader", "claude"), old)
+    elif decision["action"] == "hold":
+        bad = [f"held, no review bought: {decision['why']}"]
+    else:
+        bad = [f["what"] if not f.get("slide") else f"slide {f['slide']}: {f['what']}" for f in decision["open"]]
+    print("\n".join(bad) if decision["action"] != "reuse" else f"{len(bad)} finding(s) still open")
+    note(slug, "failed" if bad else "done", {}, True, problems=bad)
+    return 1 if bad else 0
+
+
+def judge(slug, data, reader, rec):
+    """one whole answer → everything it leaves open, each part saved where its gate reads it"""
+    d = ROOT / "studio/carousels" / slug
     reader_bad = cold_read.verdict(d, rec)
     bad = list(reader_bad)
     seen = cold_read.save_motion(slug, data.get("motion")) if "motion" in data else None
@@ -300,6 +316,5 @@ def run(slug, job):
     bad += [] if ok or fixes or reader_bad or gates else ["desk: no PASS"]
     if hasattr(cold_read, "save_defects"):
         cold_read.save_defects(slug, data, gates)
-    print("\n".join(bad) if bad else f"Second review: PASS (score {rec.get('score')})")
-    note(slug, "failed" if bad else "done", reply, reused, problems=bad, outputs=[f"studio/carousels/{slug}/cold-read.json"])
-    return 1 if bad else 0
+    print("\n".join(bad) if bad else f"Review: PASS (score {rec.get('score')})")
+    return bad
