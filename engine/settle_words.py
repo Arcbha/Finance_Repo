@@ -54,6 +54,69 @@ def once(s):
             yield s, "dek", probe["copy"][0]
 
 
+QUARTER = r"(?:(?:first|second|third|fourth)[- ]quarter|Q[1-4])"
+YEAR = re.compile(rf"(?i)\b({QUARTER})(?: \([^)]*\))? (?:of |in )?(?:the )?(?:(FY\s?\d{{2,4}}(?:[-–]\d{{2}})?)|(?:financial year|fiscal) (20\d{{2}}(?:[-–]\d{{2}})?)|(20\d{{2}}(?:[-–]\d{{2}})?))\b")
+ORDER = {"first": "1", "second": "2", "third": "3", "fourth": "4"}
+RISING = re.compile(r"(?i)\binflation (?:rose|advanced|increased|climbed|gained)(?: by)? (?=\d[\d.]*\s?% (?:in the|over|on the|year|from a year))")
+# rows a reader learns nothing from: "Final price: Can change under the agreement" (evening-2026-12-21-v3)
+VAGUE = re.compile(r"(?i)^(?:it )?(?:can|may|might|could|will) (?:still )?(?:change|vary|differ)\b|^(?:included|varies|applicable|as agreed|to be (?:decided|announced|confirmed)|"
+                   r"not (?:yet )?(?:known|disclosed|given|stated)|tba|tbd|pending)\.?$")
+
+
+def which(quarter):
+    return re.sub(r"\D", "", quarter) or ORDER[quarter.lower().split("-")[0].split()[0]]
+
+
+def years(source):
+    """{"2": "FY27"}: the year a fact gives each quarter it names; two years for one quarter tell nothing"""
+    out = {}
+    for q, a, b, c in YEAR.findall(str(source or "")):
+        out.setdefault(which(q), set()).add(a or (f"FY{b}" if b else c))
+    return {q: next(iter(y)) for q, y in out.items() if len(y) == 1}
+
+
+def clear(text, year):
+    """one line as a newcomer reads it: whose quarter, and an inflation rate that is a rate"""
+    # "inflation rose 3.8% … after rising 3.9%" under "Inflation slows" read as a contradiction (premarket-2026-12-24, slide 4)
+    new = RISING.sub(lambda m: ("I" if m[0][0] == "I" else "i") + "nflation was ", text)
+    if new != text:
+        new = re.sub(r", after (?:rising|advancing|increasing|climbing) (?=\d)", ", after ", new)
+    new = re.sub(r"(?i)\b(wholly|fully) owned through (?:other|its other|several|various) group (?:companies|firms|entities)\b", r"\1 owned", new)
+    if year and not re.search(r"\bFY\s?\d|\b20\d{2}\b", new):          # "… in the second quarter." → "… in the second quarter of FY27."
+        new = re.sub(rf"(?i)\b{QUARTER}(?=[.,;:)]|$)", lambda m: f"{m[0].replace('-', ' ')} of {year[which(m[0])]}" if which(m[0]) in year else m[0], new, count=1)
+    return new
+
+
+def tidy(spec, nums, check):
+    """wording readers stumbled over that needs no writer (E-238): a quarter gets the year its fact gives, an inflation rate "was" 3.8%,
+    an empty row leaves a table that can spare it. check(n) → what stops the stage: a change that opens something is taken back"""
+    out = []
+    for n in nums:
+        s = spec["slides"][n - 1]
+        year, before = years(s.get("fact")), set(check(n))
+        for k in ("heading", "dek", "copy", "bullets", "items", "rows"):
+            was = s.get(k)
+            if isinstance(was, str):
+                new = clear(was, year)
+            elif isinstance(was, list):
+                new = [clear(x, year) if isinstance(x, str) else {a: clear(b, year) if isinstance(b, str) else b for a, b in x.items()}
+                       if isinstance(x, dict) else x for x in was]
+                if k == "rows" and len(kept := [x for x in new if not (isinstance(x, dict) and VAGUE.search(str(x.get("value") or "")))]) >= 2:
+                    new = kept
+            else:
+                continue
+            if new == was:
+                continue
+            s[k] = new
+            if set(check(n)) - before:
+                s[k] = was
+                continue
+            if (s.get("lockedCopy") or {}).get(k) == was:
+                s["lockedCopy"][k] = new
+            out.append(f"slide {n}: a clearer {k}")
+    return out
+
+
 def settle(spec, nums, found):
     """found(n) → slide n's findings, the ones that stop the stage and the ones that only steer. → [what changed]"""
     out = []
