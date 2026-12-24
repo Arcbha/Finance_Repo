@@ -41,7 +41,8 @@
   "published": "2026-12-17T08:26:03+05:30",
   "words": 537,
   "method": "plain",
-  "sha": "c001f090263d"
+  "sha": "c001f090263d",
+  "reserve": true
  },
  {
   "id": "S05",
@@ -74,7 +75,8 @@
   "published": "2026-12-17T07:19:45+05:30",
   "words": 342,
   "method": "plain",
-  "sha": "5e813e3a6df3"
+  "sha": "5e813e3a6df3",
+  "reserve": true
  },
  {
   "id": "S08",
@@ -119,5 +121,51 @@
   "words": 57,
   "method": "browser",
   "sha": "f38d349b8803"
+ },
+ {
+  "id": "S12",
+  "url": "https://www.livemint.com/market/stock-market-news/patanjali-foods-shares-in-focus-what-investors-need-to-know-about-the-rs-965-crore-buyback-at-rs-400-per-share-11797443288839.html",
+  "ok": true,
+  "domain": "livemint.com",
+  "headline": "Patanjali Foods shares in focus: What investors need to know about the ₹965 crore buyback at ₹400 per share",
+  "published": "2026-12-16T23:43:31+05:30",
+  "words": 446,
+  "method": "plain",
+  "sha": "cce264faba3c"
+ },
+ {
+  "id": "S13",
+  "url": "https://www.livemint.com/market/stock-market-news/honasa-consumer-block-deal-peak-xv-sequoia-among-investors-likely-to-sell-10-stake-report-11797434390378.html",
+  "ok": true,
+  "domain": "livemint.com",
+  "headline": "Honasa Consumer block deal: Peak XV, Sequoia among investors likely to sell 10% stake: Report",
+  "published": "2026-12-16T21:02:32+05:30",
+  "words": 365,
+  "method": "plain",
+  "sha": "dd52181d121e"
+ },
+ {
+  "id": "S14",
+  "url": "https://www.livemint.com/market/stock-market-news/top-stocks-to-watch-today-jio-financial-hindalco-maruti-suzuki-shares-in-focus-on-thursday-dec-17-full-list-here-11797471172790.html",
+  "ok": false,
+  "why": "published 17 Dec 07:24, after this post's cutoff of 17 Dec 07:00 IST"
+ },
+ {
+  "id": "S15",
+  "url": "https://economictimes.indiatimes.com/markets/commodities/news/oil-prices-rise-as-middle-east-tanker-attacks-revive-supply-concerns/articleshow/136806816.cms",
+  "ok": false,
+  "why": "published 17 Dec 07:33, after this post's cutoff of 17 Dec 07:00 IST"
+ },
+ {
+  "id": "S16",
+  "url": "https://economictimes.indiatimes.com/markets/bonds/rbi-swaps-near-term-bonds-worth-rs-1-25-lakh-crore/articleshow/136806785.cms",
+  "ok": false,
+  "why": "published 17 Dec 07:34, after this post's cutoff of 17 Dec 07:00 IST"
+ },
+ {
+  "id": "S17",
+  "url": "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-jio-hindalco-share-price-17-december-2026/liveblog/136806568.cms",
+  "ok": false,
+  "why": "published 17 Dec 07:02, after this post's cutoff of 17 Dec 07:00 IST"
  }
 ]

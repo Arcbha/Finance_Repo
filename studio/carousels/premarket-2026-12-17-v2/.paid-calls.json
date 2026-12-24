@@ -1,0 +1,110 @@
+{
+ "facts-928cf7fe4f68a5494223": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-24T05:15:54+00:00",
+  "req": "build-20261224-103419-premarket-2026-12-17-v2",
+  "attempt": "51515339975.1",
+  "reply": {
+   "id": "3f0c7b5a-5d4e-4202-9eb1-bb418a513c14",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\n  \"facts\": [\n    {\n      \"id\": \"F01\",\n      \"text\": \"Sensex closed at 83537.32 on Wed 16 Dec 2026, down 922.59 points or 1.09%, its third straight losing session.\",\n      \"who\": \"Indian retail investors tracking benchmark indices\",\n      \"sources\": [\"S08\"],\n      \"why\": \"Weak global cues and sustained selling pressure in heavyweight stocks dragged the index lower\",\n      \"background\": \"The BSE Sensex is the 30-share benchmark index of the Bombay Stock Exchange\",\n      \"compare\": \"Previous close, extending a three-session losing streak\"\n    },\n    {\n      \"id\": \"F02\",\n      \"text\": \"Nifty 50 closed at 25666.70 on Wed 16 Dec 2026, down 233.90 points or 0.90%.\",\n      \"who\": \"Indian retail investors tracking benchmark indices\",\n      \"sources\": [\"S08\"],\n      \"why\": \"Markets witnessed a sharp sell-off amid weak global cues and sustained selling pressure\",\n      \"background\": \"The NSE Nifty 50 is the 50-stock benchmark index of the National Stock Exchange\",\n      \"compare\": \"Previous close, falling 233.90 points on the day\"\n    },\n    {\n      \"id\": \"F03\",\n      \"text\": \"Nasdaq Composite closed at 23448.50 on Wed 16 Dec 2026 as US stocks snapped a two-day losing streak.\",\n      \"who\": \"Indian investors watching US tech markets for cues\",\n      \"sources\": [\"S01\", \"S08\", \"S09\"],\n      \"why\": \"AI and semiconductor stocks rebounded as investors returned to beaten-down chipmakers\",\n      \"background\": \"The Nasdaq Composite is a US tech-heavy index tracked for global market cues\",\n      \"compare\": \"Snapped a two-day losing streak, up 1.5%\"\n    },\n    {\n      \"id\": \"F04\",\n      \"text\": \"S&P 500 closed at 6974.08 on Wed 16 Dec 2026, up 1.2%, snapping a two-day losing streak.\",\n      \"who\": \"Indian investors watching US markets for cues\",\n      \"sources\": [\"S01\", \"S09\"],\n      \"why\": \"AI and semiconductor shares rebounded, led by optimism over easing US-China chip trade curbs\",\n      \"background\": \"The S&P 500 is a benchmark index of 500 large US listed companies\",\n      \"compare\": \"Snapped a two-day losing streak, up 1.2%\"\n    },\n    {\n      \"id\": \"F05\",\n      \"text\": \"Dow Jones Industrial Average closed at 47916.42 on Wed 16 Dec 2026 after five consecutive sessions of losses.\",\n      \"who\": \"Indian investors watching US markets for cues\",\n      \"sources\": [\"S01\", \"S08\"],\n      \"why\": \"Wall Street benchmarks snapped their losing streak led by an AI rally\",\n      \"background\": \"The Dow Jones is a 30-stock US blue-chip index tracked for global cues\",\n      \"compare\": \"Snapped five consecutive sessions of losses\"\n    },\n    {\n      \"id\": \"F06\",\n      \"text\": \"Micron Technology and Apple announced an expanded long-term agreement involving around $8.5 billion in direct financial commitments to support LPDDR5X memory chip production in the US on Wed 16 Dec 2026.\",\n      \"who\": \"Indian retail investors in semiconductor and AI-linked stocks\",\n      \"sources\": [\"S01\", \"S02\"],\n      \"why\": \"The deal supports memory chip output at Micron's Manassas, Virginia facility\",\n      \"background\": \"Micron makes memory chips; Apple is a major customer for advanced memory components\",\n      \"compare\": \"Direct financial commitments of around $8.5 billion\"\n    }\n  ]\n}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 4595,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1230,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 401
+    }
+   }
+  }
+ },
+ "facts-reserve-96f7d77e823738ac2a13": {
+  "step": "facts-reserve",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-24T05:16:15+00:00",
+  "req": "build-20261224-103419-premarket-2026-12-17-v2",
+  "attempt": "51515339975.1",
+  "reply": {
+   "id": "98d04ff3-a325-48db-83a9-fd93d395482c",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"facts\":[{\"id\":\"F01\",\"text\":\"Patanjali Foods' board approved a share buyback of up to ₹965 crore at a maximum price of ₹400 per share through the open market route, announced on 16 December 2026.\",\"who\":\"Patanjali Foods shareholders\",\"sources\":[\"S12\"],\"why\":\"The company's board approved the buyback, as stated in its filing on 16 December 2026.\",\"background\":\"Patanjali Foods is a listed FMCG company; the buyback is open to eligible shareholders via BSE and NSE.\",\"compare\":\"₹400 per share vs Wednesday's closing price of ₹330 apiece\"},{\"id\":\"F02\",\"text\":\"Patanjali Foods' ₹400 buyback price indicates a 21.2% premium over the stock's Wednesday closing price of ₹330 apiece.\",\"who\":\"Patanjali Foods shareholders\",\"sources\":[\"S12\"],\"why\":\"\",\"background\":\"Patanjali Foods is a listed FMCG company; the buyback is open to eligible shareholders via BSE and NSE.\",\"compare\":\"Wednesday's closing price of ₹330 apiece\"},{\"id\":\"F03\",\"text\":\"Investors including Peak XV Partners, Sequoia Capital and Redwood Trust are likely to sell a combined 9.9% stake in Honasa Consumer through a block deal, reported on 16 December 2026.\",\"who\":\"Honasa Consumer shareholders\",\"sources\":[\"S13\"],\"why\":\"\",\"background\":\"Honasa Consumer is the parent company of Mamaearth, listed since November 2023.\",\"compare\":\"\"},{\"id\":\"F04\",\"text\":\"The Honasa Consumer block deal is estimated at around ₹1,600 crore with a floor price of ₹501 per share, a 5% discount to Wednesday's closing price, per a 16 December 2026 report.\",\"who\":\"Honasa Consumer shareholders\",\"sources\":[\"S13\"],\"why\":\"\",\"background\":\"Honasa Consumer is the parent company of Mamaearth, listed since November 2023.\",\"compare\":\"Wednesday's closing price\"},{\"id\":\"F05\",\"text\":\"Honasa Consumer reported a consolidated profit of ₹73.24 crore for the September quarter of FY27, up 86.72% year-on-year.\",\"who\":\"Honasa Consumer investors\",\"sources\":[\"S13\"],\"why\":\"\",\"background\":\"Honasa Consumer owns FMCG brands such as Mamaearth and The Derma Co.\",\"compare\":\"Profit of ₹39.2 crore in the July-September period a year ago\"},{\"id\":\"F06\",\"text\":\"Honasa Consumer's revenue from operations rose 35.9% to ₹731.18 crore in the September quarter of FY27.\",\"who\":\"Honasa Consumer investors\",\"sources\":[\"S13\"],\"why\":\"\",\"background\":\"Honasa Consumer owns FMCG brands such as Mamaearth and The Derma Co.\",\"compare\":\"₹538.06 crore in the corresponding quarter a year ago\"}]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 1467,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 635,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-04f5bfa0820176bab6d6": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-24T05:16:22+00:00",
+  "req": "build-20261224-103419-premarket-2026-12-17-v2",
+  "attempt": "51515339975.1",
+  "reply": "{\n  \"picks\": [\n    {\"key\": \"F01\", \"why\": \"Sets the backdrop for Indian shares before the open.\"},\n    {\"key\": \"F06\", \"why\": \"Shows where Apple is backing more memory chip production.\"},\n    {\"key\": \"F07\", \"why\": \"Shows how much Patanjali Foods has set aside for its own shares.\"},\n    {\"key\": \"F09\", \"why\": \"Flags a possible large share sale that Honasa shareholders will want to track.\"},\n    {\"key\": \"F08\", \"why\": \"Puts the buyback ceiling in context against Wednesday’s share price.\"}\n  ],\n  \"structure\": {\n    \"HOOK\": \"Nifty slides before Thursday’s market open\",\n    \"LOCK-IN\": {\n      \"type\": \"proof\",\n      \"text\": \"The Sensex lost 922.59 points from its previous close.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [3],\n      \"insight\": \"The Apple deal backs memory chip production in the US, not production in India.\"\n    },\n    \"REHOOK 1\": \"For Indian chip stock investors, the deal points to where Apple is backing production.\",\n    \"BODY 2\": {\n      \"slides\": [4, 5],\n      \"insight\": \"Patanjali Foods can buy its own shares, while some Honasa investors may sell theirs.\"\n    },\n    \"CLOSING\": \"Watch where Patanjali Foods trades against the ceiling, which is not a promised price.\",\n    \"CTA\": \"Follow The Rupee Magazine for the next market and buyback update.\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F02\",\n      \"who\": \"Indian investors\",\n      \"heading\": \"Nifty slides before Thursday’s market open\",\n      \"dek\": \"Weak global cues and steady selling set the backdrop for Indian investors.\",\n      \"picture\": {\n        \"subject\": \"Nifty index board\",\n        \"kind\": \"market\",\n        \"why\": \"Shows the Indian index that fell on Wednesday.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian investors\",\n      \"heading\": \"Sensex falls for a third straight session\",\n      \"dek\": \"The Sensex lost 922.59 points from its previous close. Indian investors saw selling in some of the biggest stocks.\",\n      \"block\": \"para\",\n      \"copy\": [\"Weak global cues also weighed on Wednesday’s close.\"],\n      \"picture\": {\n        \"subject\": \"Sensex trading board\",\n        \"kind\": \"market\",\n        \"why\": \"Shows the index behind Wednesday’s drop.\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F06\",\n      \"who\": \"Indian chip stock investors\",\n      \"heading\": \"Apple and Micron expand memory chip deal\",\n      \"dek\": \"For Indian chip stock investors, the deal points to where Apple is backing production. Around $8.5 billion in commitments support US output.\",\n      \"block\": \"para\",\n      \"copy\": [\"Follow The Rupee Magazine for chip deals and Indian market moves.\"],\n      \"picture\": {\n        \"subject\": \"Micron memory chip\",\n        \"kind\": \"product\",\n        \"why\": \"Shows what the expanded deal supports.\"\n      }\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F07\",\n      \"who\": \"Patanjali Foods shareholders\",\n      \"heading\": \"Patanjali Foods approves buyback of up to ₹965 crore\",\n      \"dek\": \"For Patanjali Foods shareholders, a buyback means the company buys its own shares.\",\n      \"block\": \"para\",\n      \"copy\": [\"The board approved purchases through the open market.\"],\n      \"picture\": {\n        \"subject\": \"Patanjali Foods buyback filing\",\n        \"kind\": \"document\",\n        \"why\": \"Shows the board’s approval.\"\n      }\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F09\",\n      \"who\": \"Honasa Consumer shareholders\",\n      \"heading\": \"Honasa Consumer investors may sell a 9.9% stake\",\n      \"dek\": \"Honasa Consumer shareholders could see a block deal, one large share sale agreed in advance.\",\n      \"block\": \"para\",\n      \"copy\": [\"Honasa Consumer owns Mamaearth.\"],\n      \"picture\": {\n        \"subject\": \"Mamaearth products\",\n        \"kind\": \"product\",\n        \"why\": \"Shows a brand owned by the company whose shares may change hands.\"\n      }\n    },\n    {\n      \"n\": 6,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F08\",\n      \"who\": \"Patanjali Foods shareholders\",\n      \"heading\": \"Patanjali Foods sets ₹400 buyback ceiling\",\n      \"dek\": \"For Patanjali Foods shareholders, that’s above Wednesday’s close.\",\n      \"block\": \"para\",\n      \"copy\": [\"Watch where Patanjali Foods trades against the ceiling, which is not a promised price.\"]\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CTA\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian investors\",\n      \"heading\": \"Follow The Rupee Magazine for the next market and buyback update.\",\n      \"dek\": \"Indian investors get the next market move in plain words.\",\n      \"picture\": {\n        \"subject\": \"Indian stock market trading screen\",\n        \"kind\": \"market\",\n        \"why\": \"Connects the follow line to Indian market coverage.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine for chip deals and Indian market moves.\",\n    \"last\": \"Follow The Rupee Magazine for the next market and buyback update.\"\n  },\n  \"caption\": \"Indian shares fell on Wednesday, but a US chip deal and a local buyback tell different stories before the open.\"\n}"
+ },
+ "plan-93d8b940d10d992f252f": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-24T05:17:04+00:00",
+  "req": "build-20261224-103419-premarket-2026-12-17-v2",
+  "attempt": "51515339975.1",
+  "reply": "{\n  \"slides\": [\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian investors\",\n      \"heading\": \"Sensex falls for a third straight session\",\n      \"dek\": \"The Sensex lost 922.59 points from its previous close. Indian investors saw selling in heavyweight stocks.\",\n      \"block\": \"para\",\n      \"copy\": [\"Weak global cues also weighed on Wednesday’s close.\"],\n      \"picture\": {\n        \"subject\": \"Sensex trading board\",\n        \"kind\": \"market\",\n        \"why\": \"Shows the index behind Wednesday’s drop.\"\n      }\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F07\",\n      \"who\": \"Patanjali Foods shareholders\",\n      \"heading\": \"Patanjali Foods approves buyback of up to ₹965 crore\",\n      \"dek\": \"For Patanjali Foods shareholders, the plan means the company would buy its own shares.\",\n      \"block\": \"para\",\n      \"copy\": [\"The board approved purchases through the open market.\"],\n      \"picture\": {\n        \"subject\": \"Patanjali Foods buyback filing\",\n        \"kind\": \"document\",\n        \"why\": \"Shows the board’s approval.\"\n      }\n    },\n    {\n      \"n\": 6,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F08\",\n      \"who\": \"Patanjali Foods shareholders\",\n      \"heading\": \"Patanjali Foods sets ₹400 buyback ceiling\",\n      \"dek\": \"For Patanjali Foods shareholders, that’s above Wednesday’s close.\",\n      \"block\": \"para\",\n      \"copy\": [\"Watch where Patanjali Foods trades against the ceiling, which is not a promised price.\"],\n      \"picture\": {\n        \"subject\": \"Patanjali Foods stock quote screen\",\n        \"kind\": \"market\",\n        \"why\": \"Shows where the shares trade relative to the buyback ceiling.\"\n      }\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CTA\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian investors\",\n      \"heading\": \"Follow The Rupee Magazine for Sensex moves and buyback terms.\",\n      \"dek\": \"We’ll unpack what changes at the open for Indian investors.\",\n      \"picture\": {\n        \"subject\": \"Indian stock market trading screen\",\n        \"kind\": \"market\",\n        \"why\": \"Connects the follow line to Indian market coverage.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine for chip deals and Indian market moves.\",\n    \"last\": \"Follow The Rupee Magazine for Sensex moves and buyback terms.\"\n  }\n}"
+ },
+ "slides-aa2255b10b7c0d9f85a3": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-24T05:17:26+00:00",
+  "req": "build-20261224-103419-premarket-2026-12-17-v2",
+  "attempt": "51515339975.1"
+ },
+ "slides-5e77863ea3570c9d2dc8": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-24T05:17:33+00:00",
+  "req": "build-20261224-103419-premarket-2026-12-17-v2",
+  "attempt": "51515339975.1"
+ },
+ "slides-a3967c5e4efaa4b63b67": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-24T05:17:36+00:00",
+  "req": "build-20261224-103419-premarket-2026-12-17-v2",
+  "attempt": "51515339975.1"
+ }
+}
