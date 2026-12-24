@@ -31,6 +31,16 @@ NAME = re.compile(r"\b[A-Z][\w&'’.-]*[A-Za-z0-9]|\b[A-Z]{2,}\b")
 UNIT = {"crore": "cr", "points": "pts", "billion": "bn", "million": "mn", "trillion": "tn"}
 
 
+RANGE = re.compile(r"(?<![\w.,\-–])([₹$€£]?)(\d[\d,]*(?:\.\d+)?)(?:-|\s?–\s?)(\d[\d,]*(?:\.\d+)?)(\s?(?:%|bps\b|crore\b|cr\b|lakh\b|billion\b|bn\b|million\b|mn\b|"
+                   r"trillion\b|tn\b|percentage points?\b))", re.I)
+
+
+def ranges(text):
+    """"declined 7-17%" → "declined 7% to 17%": read as "7" and "-17%", a headline with both ends was refused (rehearsal of the gold-loan
+    story, E-213)"""
+    return RANGE.sub(r"\1\2\4 to \1\3\4", str(text or ""))
+
+
 def rupees(text):
     """one way to write rupees everywhere: a fact with "Rs 2,629" and a plan asked for ₹ gave "Worked example (₹) uses … Rs 2,629" (E-180)"""
     return re.sub(r"\bRs\.?\s*(?=\d)", "₹", str(text or ""))
@@ -140,7 +150,7 @@ def direction(sign, clause, unit=""):
 def read(text, skip=None, carry=False):
     """[{num, unit, cur, dir, names, clause}] for every figure of the text (skip: a regex of non-figures, e.g. dates)"""
     out = []
-    for c, who in named_clauses(RUPEE.sub("₹", str(text or "")), carry):
+    for c, who in named_clauses(ranges(RUPEE.sub("₹", str(text or ""))), carry):
         cc = skip.sub(" ", c) if skip else c
         for sign, cur, num, unit in FIG.findall(cc):
             n = num.replace(",", "").rstrip(".")
@@ -227,10 +237,15 @@ def lower_openers(fact_text, source_text):
 TELLS = r"(?:analysis|report|note|study|estimates?|research|survey|data)"
 
 
+# "Global investment firm JPMorgan has warned", then "the brokerage estimates … 10%": the 10% is gold's, JPMorgan only says it (E-218)
+BROKER = r"(?:[Bb]rokerage(?: firm| house)?|[Bb]roking firm|[Ii]nvestment (?:firm|bank)|[Rr]atings? agency|[Rr]esearch (?:firm|house))"
+
+
 def tellers(source_text):
     """who only reports the figures ("according to an analysis by Nuvama Alternative …"): "Nuvama says" names no owner"""
     return {m[1] for m in re.finditer(rf"\b{TELLS} (?:by|from|of) (?:the )?([A-Z][\w&-]+)", source_text)} | \
-           {m[1] for m in re.finditer(rf"\b([A-Z][\w&-]+)['’]s {TELLS}\b", source_text)}
+           {m[1] for m in re.finditer(rf"\b([A-Z][\w&-]+)['’]s {TELLS}\b", source_text)} | \
+           {m[1] for m in re.finditer(rf"\b{BROKER} (?:the )?([A-Z][\w&-]+)", source_text)}
 
 
 def backs(fact_text, source_text, skip=None):

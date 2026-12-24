@@ -323,6 +323,12 @@ EVERY = set("""ipo ipos sebi share shares stock stocks market markets investor i
 company companies price prices today week month year january february march april june july august september october november
 december""".split())
 
+# words that tie a sentence together say nothing of its subject: "while" and "loss" brought a US biotech's fall and two stock tips into the
+# facts call of a car-parts maker (free rehearsal of 2026-12-24, E-218)
+FILLER = set("""while when after before about over under than then that this these those there their where which what with without from into
+until since still just more most much many some every other another again also amid only first last next today day days time times one two
+three four five six seven eight nine ten hundred thousand says said sees seen here why how""".split())
+
 
 def related(sub, day, have):
     """feed stories about the same subject, by the rule second_source.related uses: two shared words, one of them long"""
@@ -333,7 +339,7 @@ def related(sub, day, have):
     scored = []
     for name in ("post-candidates.json", "candidates.json"):
         for c in read(morning.OUT / day.isoformat() / name).get("candidates") or []:
-            same = mine & morning.tokens(c.get("headline", "") + " " + c.get("summary", ""))
+            same = (mine & morning.tokens(c.get("headline", "") + " " + c.get("summary", ""))) - FILLER
             if len(same) >= 2 and any(len(t) >= 5 for t in same - EVERY):
                 scored.append((len(same), c.get("links") or []))
     urls = [u for _, links in sorted(scored, key=lambda x: -x[0]) for u in links if u not in have]

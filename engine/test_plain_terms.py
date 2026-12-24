@@ -18,6 +18,7 @@ import voice  # noqa: E402
     ("a hike of at least 25 basis points at the Fed's meeting", "a hike of at least 0.25 percentage points at the Fed's meeting"),
     ("a 25-basis-point hike", "a 0.25 percentage point hike"), ("yields fell 7 bps", "yields fell 0.07 percentage points"),
     ("cuts of 25-50 bps", "cuts of 0.25-0.5 percentage points"), ("rose 100 basis points", "rose 1 percentage point"),
+    ("costs to rise to 150 basis points", "costs to rise to 1.5%"), ("rise to 25-50 bps", "rise to 0.25-0.5 percentage points"),
     ("the 25 biggest banks", "the 25 biggest banks")])
 def test_basis_points_are_percentage_points(was, now):
     assert fact_pack.plain_points(was) == now

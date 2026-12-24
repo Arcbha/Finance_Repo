@@ -130,7 +130,9 @@ def box(b, kind):
     n = len(b.get("lines") or [b.get("text", "")])
     lh = 1.0 if kind == "claim" else 1.2
     longest = max((len(str(x).replace("*", "")) for x in (b.get("lines") or [b.get("text", "")])), default=0)
-    w = int(b.get("w") or min(W - 2 * SIDE, round(longest * size * 0.58)))      # no width given: the text's own
+    # capitals are wider: "NSE: RICOAUTO" needed 220 px and got 211, wrapped, and would have bought a second Opus call (E-218)
+    caps = max((sum(c.isupper() for c in str(t)) / max(1, len(str(t))) for t in b.get("lines") or [b.get("text") or ""]), default=0)
+    w = int(b.get("w") or min(W - 2 * SIDE, round(longest * size * (0.58 + 0.12 * caps))))      # no width given: the text's own
     return int(b.get("x", 0)), int(b.get("y", 0)), w, int(n * size * lh)
 
 

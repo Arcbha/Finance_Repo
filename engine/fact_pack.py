@@ -63,7 +63,7 @@ NOT_FIGURES = re.compile(r"\b\d{1,2}\s?(?:st|nd|rd|th)?\s?(?:Jan|Feb|Mar|Apr|May
 def norm_figs(text):
     """the figures a reader would quote: dates, years, times, index names and ordinals are not figures"""
     out = set()
-    for sign, cur, num, unit in FIG.findall(NOT_FIGURES.sub(" ", text or "")):
+    for sign, cur, num, unit in FIG.findall(NOT_FIGURES.sub(" ", fig_meaning.ranges(text))):
         n = num.replace(",", "")
         if len(n.replace(".", "")) < 2 and not unit:      # lone digits ("3 banks") are not figures to check
             continue
@@ -84,6 +84,8 @@ def plain_points(text):
     def one(m):
         a, b = (f"{Decimal(x) / 100:f}" if x else "" for x in (m["a"], m["b"]))
         a, b = (x.rstrip("0").rstrip(".") if "." in x else x for x in (a, b))
+        if m["unit"].lower().startswith("b") and not b and re.search(r"(?i)\bto (?:about |around |nearly )?$", m.string[:m.start()]):
+            return a + "%"                                # "credit costs rise to 150 bps" is a level, 1.5%; a rise of 25 bps is 0.25 points
         noun = "" if re.match(r"\s+(?:hike|cut|rise|increase|move|reduction|drop|fall|jump|gap)\b", m.string[m.end():]) else "s"
         return f"{a}{m['to'] + b if b else ''} percentage point{'' if (b or a) == '1' else noun}"
     if not isinstance(text, str) or not POINTS.search(text):
@@ -96,7 +98,7 @@ def plain_rows(rows):
     slide 7 of midday-2026-12-21-v2 was refused twice for printing its own fact's price (E-214)"""
     import fig_meaning
     for r in rows:
-        if isinstance(r.get("text"), str) and (new := plain_points(fig_meaning.rupees(r["text"]))) != r["text"]:
+        if isinstance(r.get("text"), str) and (new := plain_points(fig_meaning.ranges(fig_meaning.rupees(r["text"])))) != r["text"]:
             r.update(text=new, figures=sorted("".join(x) for x in norm_figs(new)))
         for k in ("why", "background", "compare"):
             if r.get(k):
@@ -292,7 +294,9 @@ def stated(text, source):
     source, two sentences at most, holds four in five of its words and says yes or no, up or down, as it does (E-186)"""
     said = lambda t: set(re.findall(r"[a-z]{4,}", t.lower()))  # noqa: E731
     way = lambda t: tuple(bool(r.search(re.sub(r"\w-up\b", "", t))) for r in (fig_meaning.NEG, fig_meaning.UP, fig_meaning.DOWN))  # noqa: E731
-    want, parts = said(text), re.split(r"(?<=[.!?])\s+|\n+", source)
+    # the company the article is about is not named again in every sentence: "Shipments are likely to return to normal …" (E-218)
+    about = said(" ".join(re.findall(r"\b[A-Z][\w&-]+", source.split("\n", 1)[0]))) if source.startswith("# ") else set()
+    want, parts = said(text) - about, re.split(r"(?<=[.!?])\s+|\n+", source)
     return len(want) >= 6 and any(len(want & said(p)) >= 0.8 * len(want) and way(p) == way(text)
                                   for i in range(len(parts)) for p in (parts[i], " ".join(parts[i:i + 2])))
 

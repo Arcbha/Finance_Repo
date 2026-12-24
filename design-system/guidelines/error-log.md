@@ -2113,3 +2113,10 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 **Cause.** No rule read a sentence that talks about the page, and the reviewer's own words were printed as they came.
 **Rule.** A sentence never points at another part of the page. The first draft, a repair and the review's own wording are read alike.
 **Check.** Rule `points-at-the-page` in `engine/copy_contract.py`, with an entry in `engine/fixtures/replay/faults.json`.
+
+## E-218 · 2026-12-24 · Free rehearsals of three new stories stopped at the facts, each before a paid call
+
+- **Symptom:** the Rico Auto case fetched a US biotech's fall and two stock tips as extra sources. A stock post's cover label ("NSE: RICOAUTO") wrapped in its box, which buys a second Opus call. The gold-loan case planned the same figure in two headings, which the words call cannot change. It also lost the gold price forecast, and a headline with "7% to 17%" was refused.
+- **Cause:** "while" counted as a word that two stories share. "The brokerage estimates … 10%" was not matched to "JPMorgan estimates … 10%". "7-17%" was read as 7 and minus 17%. A sentence about the article's own company failed because it did not repeat the company's name.
+- **Rule:** joining words and number words are no shared subject; a broker only reports a figure; both ends of a range are figures; the company in the article's headline need not be named again; "to 150 basis points" is a level, 1.5%; a label's width counts its capitals; the plan check reads repeated figures across headings and deks.
+- **Check:** `engine/test_fig_meaning.py`, `engine/test_plain_terms.py`, `engine/test_edition_flow.py`; the saved stories midday-2026-12-17-v2 and midday-2026-12-19-v2 (`engine/edition_case.py run <slug>`).
