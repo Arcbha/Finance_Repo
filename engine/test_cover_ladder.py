@@ -38,3 +38,13 @@ def test_cover_spacing_catches_overlap():
                         "their gains</div></body></html>")
         probs = spacing.page_problems(page)
     assert any("overlap" in p for p in probs), probs
+
+
+def test_a_headline_ending_on_its_number_is_one_text():
+    """postmarket-2026-12-21-v2, 2026-12-24 (E-262): "Belrise jumps / 15.6%." asked Opus again for a 32 px gap inside the headline"""
+    import spacing
+    line = lambda text, y, fs=96, x=72: {"text": text, "fs": fs, "x0": x, "x1": 900, "y0": y, "y1": y + 96, "tx0": x, "tx1": 900}
+    probs = lambda *b: spacing.problems([{"slide": 1, "blocks": list(b), "gaps": spacing.blocks_to_gaps(list(b)), "layout": ""}])
+    assert probs(line("Belrise jumps", 200), line("15.6%.", 296)) == []
+    assert any("heading→figure" in p for p in probs(line("Belrise jumps", 200), line("15.6%", 296, fs=180)))     # a big figure of its own
+    assert any("overlap" in p for p in probs(line("Belrise jumps", 200), line("15.6%.", 250)))

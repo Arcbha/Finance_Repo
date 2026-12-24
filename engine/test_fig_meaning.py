@@ -96,3 +96,17 @@ def test_a_country_and_a_joined_name_are_the_same_owner():
            "profit of ₹73.24 crore for the September quarter of FY27.")
     assert backed("Honasa Consumer reported a consolidated profit of ₹73.24 crore for the September quarter of FY27", src)
     assert backed("Battery Smart's revenue increased by 33%", "# Battery Smart raises funds\n\nFinancially, the company's revenue increased by 33%.")
+
+
+def test_a_clause_without_a_name_is_about_the_headlines_subject():
+    """postmarket-2026-12-21-v2, 2026-12-24 (E-262): India's inflation was dropped because its sentence says only "retail inflation" """
+    art = "# India bonds tread water as traders weigh inflation\n2026-12-21\n\nRetail inflation accelerated to 6.17% in November."
+    assert fm.backs("India's retail inflation accelerated to 6.17%", art)
+    assert not fm.backs("Japan's retail inflation accelerated to 6.17%", art)
+
+
+def test_the_seller_does_not_take_the_price_over():
+    art = ("# Belrise jumps on Spanish deal\n2026-12-21\n\nBelrise Industries said it had agreed to acquire AE Group, a Spanish maker "
+           "of parts, from private equity firm CAPZA for approximately ₹900 crore.")
+    assert fm.backs("Belrise Industries agreed to buy AE Group for ₹900 crore", art)
+    assert not fm.backs("Infosys agreed to buy a rival for ₹900 crore", art)

@@ -376,7 +376,7 @@ def draft(slug, brief="", quotes=None, single_source=False, least=2):
     text = "".join(b.get("text", "") for b in r.get("content") or [] if b.get("type") == "text")
     m = re.search(r"\{.*\}", text, re.S)
     data = json.loads(m.group(0)) if m else {}
-    rows = check(data.get("facts") or [], {k: texts[k] for k in ids}, single_source, dates=least == 1)
+    rows = check(data.get("facts") or [], {k: texts[k] for k in ids}, single_source, dates=least == 1 or slug.startswith("postmarket-"))
     if clear:
         clear_copy.carry(rows, texts)
     plain_rows(rows)
