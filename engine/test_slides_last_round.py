@@ -76,3 +76,12 @@ def test_the_finished_slides_stay_and_only_the_open_one_is_asked_next_time(post)
     assert code == 3 and len(asked) == 2 and sl[1]["bullets"] == SHORT and "bullets" not in sl[2]
     code, asked = run([{"3": {**BODY, "bullets": SHORT}}])
     assert code == 0 and '"n": 2' not in asked[0]
+
+
+@pytest.mark.parametrize("line, want", [
+    ("Transport firms burn more fuel this week, which their owners feel first.", "Transport firms burn more fuel this week."),
+    ("Gold fell on Thursday in London, as the dollar rose 0.4%.", None), ("Oil makers earn more every week now, while demand may fall.", None),
+    ("Oil fell, as demand eased.", None),
+])
+def test_only_a_side_clause_without_a_figure_or_a_limit_goes(line, want):
+    assert sb.without_tail(line) == (want or line)

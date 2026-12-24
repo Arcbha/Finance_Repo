@@ -2031,6 +2031,7 @@ first live post of 24 December took four word requests; 9,300 of its 15,300 toke
 comparison joined to a fact later kept "Rs". A correction sent the whole first request again and got pictures, layouts and
 answers back for every slide. A repair read two thirds of the first draft's rules, so the render found the rest.
 **Rule.** A figure goes with the words that hang on it, or it stays and the writer rewords the line. A correction asks for the wrong words alone. The
-words stage asks three times at most. First draft, repair and replay read the same rules (`engine/copy_contract.py`).
+words stage asks three times at most. First draft, repair and replay read the same rules (`engine/copy_contract.py`). A repair is told a word limit a
+little under what fits: slide 7 of 24 December came back one word over and cost two more requests.
 **Check.** `python3 engine/carousel_replay.py` (free, no network): past faults, five saved writing sessions, 21 audit cases. A new failure
 becomes one entry in `engine/fixtures/replay/faults.json`.

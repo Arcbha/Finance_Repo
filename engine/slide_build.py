@@ -542,6 +542,15 @@ def long_paragraph(s):
     return n if n > grammar.PARA_LINES else 0
 
 
+TAIL = re.compile(r",\s+(?:which|as|while|after|with|amid|helped|leaving|adding|making)\s[^,.;\d]*(?=[.]?$)")
+
+
+def without_tail(x):
+    """the sentence without its last side clause ("…, which businesses feel first"); one with a figure or a limit in it stays"""
+    m = TAIL.search(x)
+    return x[:m.start()] + x[m.end():] if m and not LIMITS.search(m[0]) and len(x[:m.start()].split()) >= 5 else x
+
+
 def shorten(spec, n, check):
     """a body still too long after a fix call loses its least needed words by code: a bracketed aside, then whole sentences from the end.
     Only words the call added go; every check must pass on what is left. Paid midday test of 2026-12-24: four calls in a row came back
@@ -551,8 +560,11 @@ def shorten(spec, n, check):
     if key and isinstance(s.get(key), list) and all(isinstance(x, str) for x in s[key]):       # a list loses brackets, never an entry
         had = s[key]
         asides = sorted({m for x in had for m in re.findall(r"\s*\([^()]*\)", x)}, key=len)
-        for drop in [[a] for a in asides] + ([asides] if len(asides) > 1 else []):
-            s[key] = [functools.reduce(lambda x, a: x.replace(a, ""), drop, x) for x in had]
+        tries = [[functools.reduce(lambda x, a: x.replace(a, ""), drop, x) for x in had]
+                 for drop in [[a] for a in asides] + ([asides] if len(asides) > 1 else [])]
+        tries += [t for t in [[without_tail(x) for x in body] for body in [had, *tries[-1:]]] if t not in (had, *tries)]
+        for body in tries:
+            s[key] = body
             if visible_words(s) <= copy_limit(s) and not check():
                 print(f"slide {n}: shortened by code to {visible_words(s)} words")
                 return True
@@ -571,6 +583,7 @@ def shorten(spec, n, check):
         for i in range(len(keep) - 1, -1, -1):
             if len(keep) > 1 and not stays(keep[i]):
                 tries.append(keep[:i] + keep[i + 1:])
+    tries += [t for t in [[without_tail(x) for x in body] for body in [whole, bare]] if t not in (whole, bare)]
     left = list(bare)
     while (last := next((i for i in range(len(left) - 1, -1, -1) if not stays(left[i])), None)) is not None and len(left) > 1:
         left = left[:last] + left[last + 1:]              # one sentence was not enough: the next one goes too

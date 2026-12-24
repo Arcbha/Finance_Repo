@@ -775,6 +775,8 @@ def word_limits(room, may, body, entries, asked=0):
     """the most words each field may have, so that together they fit. Told one total for the slide, DeepSeek went over it in 8 of 9
     answers for slide 7 of premarket-2026-12-23; the first draft's calls get a number a field too (slide_build.length_note, E-168)"""
     out, parts = {}, max(1, entries) if body in may else 0
+    # a little less than fits: today's slide 7 came back one word over, and two more requests went to it (premarket-2026-12-24, E-204)
+    room -= 3 if room > 15 and not asked else 0
     if "heading" in may:
         out["heading"] = min(12, room) if not parts and "dek" not in may else 8
         room -= out["heading"]

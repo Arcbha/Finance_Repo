@@ -941,8 +941,8 @@ def test_a_refusal_names_every_fault_and_the_ask_names_the_figure(post, monkeypa
 # ---- run 10 of premarket-2026-12-23: slide 7's answers were 39 and 50 words where 38 fit (E-168)
 
 def test_every_field_gets_its_own_number_and_they_fit_together():
-    assert rr.word_limits(27, ["heading", "bullets"], "bullets", 3) == {"heading": 8, "bullets": "3 entries, each at most 6 words"}
-    assert rr.word_limits(42, ["dek", "copy"], "copy", 1) == {"dek": 20, "copy": 22}
+    assert rr.word_limits(27, ["heading", "bullets"], "bullets", 3) == {"heading": 8, "bullets": "3 entries, each at most 5 words"}
+    assert rr.word_limits(42, ["dek", "copy"], "copy", 1) == {"dek": 20, "copy": 19}
     assert rr.word_limits(30, ["heading"], "copy", 0) == {"heading": 12}
 
 
