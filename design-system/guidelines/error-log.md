@@ -1990,3 +1990,14 @@ exports, made after a repair round, with only reader confusions left, finishes t
   a front page, and slides 4 and 7 were refused for a ground code itself had swapped, because the planned one breaks the no-earth rule. A calendar
   period is now one word to the copy check, the words stage reads its own body lines with it, and the colour gate expects the swapped ground.
 - **Check:** `engine/test_plain_terms.py`.
+
+## E-201 · 2026-12-24 · "Regenerate the picture … Replace the body with …" belonged to nobody, so a post one repair away from done stopped
+
+- **Symptom:** the 7:00 post's review named three pictures or clips to renew (slide 3, slide 7, the cover clip) and the round bought none of them:
+  "art or engine", "other findings are open". The next request would have bought a clip and a whole new review first.
+- **Cause:** one desk fix held two orders, and the words "body" and "footer" in it read as a layout fault. Slide 3's brief led with a bank building
+  and named the cover's mitt last, so the picture showed the building. "Replace the body with '…'" was not taken as finished words, and the writer
+  went over the slide's words three times with the desk's own shorter line in front of it.
+- **Rule:** a desk fix is read order by order: a redraw is a picture, the rest is words. Lettering inside a picture is the picture's. Slide 3's brief
+  leads with the cover's object. A new request repairs what the last round left, once, and then has only the changed slides looked at again.
+- **Check:** `engine/test_repair_round.py`, last five.
