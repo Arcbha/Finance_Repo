@@ -2080,3 +2080,10 @@ exports, made after a repair round, with only reader confusions left, finishes t
   and moves as few pictures as bring the post under the limit (`engine/vary.py`, about 15 s, nothing bought). Slide 3 and reviewed posts stay as
   they are. If a moved picture opens another gate, it goes back.
 - **Check:** `engine/test_vary.py`.
+
+## E-211 · 2026-12-24 · Score 5, nothing open, and the post still stopped: "describe slide3Visual"
+
+- **Symptom:** midday test 31 passed the review and failed the sign-off, because the review's sentence on slide 3's picture was empty.
+- **Cause:** a short look at slide 5 answers `"slide3": ""`, and `recheck.merged` let that empty answer replace the first look's sentence.
+- **Rule:** an empty `slide3` or `rule` in a short look says nothing and replaces nothing.
+- **Check:** `engine/test_recheck.py` (last).

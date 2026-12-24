@@ -1,56 +1,58 @@
 {
-  "id": "midday-2026-12-21-v2",
-  "started": "2026-12-23T18:07:25Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-23T18:07:25Z",
-      "note": "/midday 2026-12-21"
-    },
-    {
-      "stage": "done",
-      "at": "2026-12-24T00:08:02Z",
-      "note": "controller"
-    }
+ "id": "midday-2026-12-21-v2",
+ "started": "2026-12-23T18:07:25Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-23T18:07:25Z",
+   "note": "/midday 2026-12-21"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-24T00:08:02Z",
+   "note": "controller"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-24T04:28:00Z",
+   "note": "controller"
+  }
+ ],
+ "command": "/midday 2026-12-21",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-24T04:28:00Z",
+ "branch": "main",
+ "where": "github",
+ "cost": {
+  "session_pct": 1.0,
+  "weekly_pct": 0.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/midday 2026-12-21",
-  "pipeline": "carousel",
-  "status": "done",
-  "stage": "done",
-  "updated": "2026-12-24T00:08:02Z",
-  "branch": "main",
-  "where": "github",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 1.0,
     "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 1.0,
-        "weekly_pct": 0.0,
-        "minutes": 0.7
-      }
-    },
-    "tokens": {
-      "input": 18,
-      "output": 6796,
-      "cache_read": 16228,
-      "cache_write": 29052,
-      "total": 52094
-    },
-    "minutes": 0.7,
-    "failovers": 0,
-    "finished": "2026-12-24T04:10:38+00:00",
-    "kind": "midday",
-    "total_pct": 8.0,
-    "runs": 6
+    "minutes": 0.7
+   }
   },
-  "publish": "needs-repair",
-  "issues": [
-    "fresh reader: slide 8: ‘We track how unlock dates change the market for IPO investor’ — 'Change the market' is vague, and the slides never show how an unlock changes anything for",
-    "fresh reader: slide 7: ‘Saleable shares were worth about ₹75,957 crore on 17 Dec.’ — The shares were not yet saleable on 17 Dec, so I had to infer that this means the shares t"
-  ]
+  "tokens": {
+   "input": 18,
+   "output": 6796,
+   "cache_read": 16228,
+   "cache_write": 29052,
+   "total": 52094
+  },
+  "minutes": 0.7,
+  "failovers": 0,
+  "finished": "2026-12-24T04:10:38+00:00",
+  "kind": "midday",
+  "total_pct": 8.0,
+  "runs": 6
+ },
+ "publish": "ready",
+ "issues": []
 }
