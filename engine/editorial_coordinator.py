@@ -312,10 +312,10 @@ def price_headlines(plan, notes):
 
 
 LONG_DEK = re.compile(r"slide (\d+): a dek sentence of \d+ words")
-JOINT = re.compile(r", (?:but|and|while|so) (?=(?:the|a|an|their|its|his|her|they|it|[A-Z])\b)")
+JOINT = re.compile(r"(?:, (?:but|and|while|so)| while) (?=(?:the|a|an|their|its|his|her|they|it|[A-Z])\b)")
 
 
-LEAD = re.compile(r"^(?:After|Before|By|On|In|At|With|During) [^,\d]{3,40}, (?=\w)")
+LEAD = re.compile(r"^(?:After|Before|By|On|In|At|With|During|Since) [^,\d]{3,40}, (?=\w)")
 REASON = re.compile(r"(?<!such)(?<!much)(?<!many)(?<!same)(?<!known) (?:as|because|while|after) [^,.;\d]{12,}(?=[.]?$)")
 
 

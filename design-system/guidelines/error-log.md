@@ -2391,6 +2391,11 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Rule: the last answer passes when each finding is either taste or the words call's to settle. A price target or its upside is held at the fact check and the extractor is asked for the broker's business forecast instead. A table the plan wrote itself stays as the stand-in.
 - Check: engine/test_plan_first_answer.py.
 
+## E-269 · 2026-12-24 · A second planning call for things code knows
+- Symptom: test 50 (midday-2026-12-17-v2) paid Sol 9,642 tokens for a second answer. Among the seven findings: "lens must be sector" and two deks one word over.
+- Cause: the planner wrote "Gold-loan lenders" as the lens although the subject was filed as a sector. The dek rules did not know "Since …" at the start, "while the …" without a comma, or "second half … than in the first half".
+- Rule: code sets the lens the subject was filed with, and shortens those three forms. The one finding left on that plan, a dek that repeats its headline and names nobody, still goes back.
+- Check: engine/test_edition_plan.py, engine/test_plan_first_answer.py.
 ## E-259 · 2026-12-24 · Our own findings led the writer to two false lines
 - Symptom: test 50 (midday-2026-12-17-v2) passed the slide words with "High gold prices drive the loan growth slump" (the facts say weak ones do) and "NIM (profit as a share of sales)". Slides 4, 6 and 7 were sent back although their first lines were right.
 - Cause: the glossary explained every "margin" as a share of sales, a lender's too. The one cause was offered to two slides, and the second was then told it repeated the first. Small figures of a cause ("1-2 quarters", "Stage 2") were asked for and refused. A cause the fact already gave was asked for again. No check read a level given in words.

@@ -108,7 +108,6 @@ def test_taste_never_buys_a_call_but_rides_along(root):
 @pytest.mark.parametrize("change,say", [
     (lambda p: p.pop("deep"), "deep-dive part is missing"),
     (lambda p: p["deep"].update(companies=[]), "full listed name"),
-    (lambda p: p["deep"].update(lens="macro"), "lens must be stock"),
     (lambda p: p["slides"][3].update(heading="Belrise earns 81% from bikes"), "slide 4: 'Belrise' alone"),
     (lambda p: p.update(caption="Belrise fell."), "caption: 'Belrise' alone"),
     (lambda p: p["slides"][5].update(heading="The twist"), "outline label")])
@@ -116,6 +115,12 @@ def test_what_would_block_the_audit_is_sent_back(root, change, say):
     p = deep_plan()
     change(p)
     assert say in " | ".join(ep.check(MID, p, []))
+
+
+def test_the_lens_the_subject_was_filed_with_is_set_by_code(root):
+    p = deep_plan()
+    p["deep"]["lens"] = "Two-wheeler parts makers"            # test 50 (E-269): "Gold-loan lenders" sent the whole plan back
+    assert ep.check(MID, p, []) == [] and p["deep"]["lens"] == "stock"
 
 
 def test_a_repair_can_replace_the_deep_part():
