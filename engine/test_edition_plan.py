@@ -200,3 +200,49 @@ def test_the_draft_bodys_faults_ride_along_with_a_real_one(root, monkeypatch):
     ("On 17 Dec, shares were 7% below their IPO price.", False), ("About 90% of equity becomes saleable.", False)])
 def test_a_move_says_from_what_and_a_level_says_how_far(line, bad):
     assert bool(ep.unsized(line)) == bad
+
+
+# test 34, the first paid Belrise run, 2026-12-24 (E-226)
+
+def test_another_companys_name_is_no_short_form():
+    import carousel
+    say = lambda x: carousel.short_names(["Belrise Industries"], [(3, x)], "")  # noqa: E731
+    assert not say("Buyer: Belrise UK Holdings") and say("Belrise signs") and say("Belrise bought UK plants")
+
+
+def test_a_two_letter_name_keeps_its_capitals():
+    import preflight
+    assert "AE" in preflight.notes_acronyms("| F01 | Belrise Industries agreed to buy the owner of AE Group for cash. | x | S01 |")
+
+
+def test_the_group_may_be_named_across_the_slide():
+    import edition
+    s = {"heading": "Belrise Industries agrees to pay €90.82 million", "dek": "Shareholders could see the final bill change.", "who": "Belrise Industries shareholders", "fact": "€90.82 million"}
+    named = lambda x: not any("affected group" in e for e in edition.copy_errors(2, x))  # noqa: E731
+    assert named(s) and not named({**s, "dek": "The final bill could change."})
+
+
+def test_the_group_is_not_repeated_under_a_heading_that_names_it():
+    slides = [{}, *({"heading": f"Belrise Industries does {i}", "dek": d} for i, d in enumerate(
+        ["Belrise Industries shareholders could see it change.", "For Belrise Industries shareholders, it is indirect.", "Belrise Industries shareholders saw a rise."]))]
+    slides.append({"heading": "AE Group earns more", "dek": "Belrise Industries shareholders gain."})
+    ep.plain_who(slides, ["Belrise Industries Ltd"])
+    assert [s["dek"] for s in slides[1:]] == ["Belrise Industries shareholders could see it change.", "For shareholders, it is indirect.",
+                                              "Shareholders saw a rise.", "Belrise Industries shareholders gain."]
+
+
+def test_a_row_note_reaches_a_printed_cell():
+    import editorial_coordinator as ec
+    assert ec.printed_rows([{"name": "A", "value": "EBITDA is profit.", "note": "Margin means profit as a share of sales."}, {"name": "B", "value": "₹279", "note": "up 15.6%"},
+                            {"name": "C", "value": "x", "note": ""}]) == [
+        {"name": "A", "value": "EBITDA is profit. Margin means profit as a share of sales."}, {"name": "B", "value": "₹279", "change": "up 15.6%"}, {"name": "C", "value": "x"}]
+
+
+def test_a_trade_word_in_a_locked_dek_gets_its_bracket():
+    import editorial
+    import slide_build as sb
+    dek = "Shareholders saw a 13.5% manufacturing margin in the second quarter."
+    spec = {"slides": [{}, {"dek": dek, "lockedCopy": {"dek": dek}}, {}]}
+    bad = lambda n: [x.split(": ", 1)[1] for x in editorial.jargon_issues([(2, spec["slides"][1]["dek"])])]  # noqa: E731
+    assert sb.bracket_jargon(spec, bad) and bad(2) == []
+    assert "margin (profit as a share of sales) in" in spec["slides"][1]["dek"] == spec["slides"][1]["lockedCopy"]["dek"]

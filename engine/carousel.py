@@ -73,9 +73,11 @@ def short_names(companies, copy_by, caption):
         # as the name is written, or in capitals: "drivers rent the battery" is a battery, not Battery Smart (E-168)
         pat = re.compile(rf"\b(?:{re.escape(first)}|{re.escape(first.upper())})\b(?!['’]?s?\s+(?i:{re.escape(rest)})\b)")
         legal = 0
+        # "Belrise UK Holdings" is another company's own name, no short form of Belrise Industries (test 34, E-226)
+        kin = re.compile(rf"{re.escape(first)}(?: [A-Z][\w&.-]*){{0,3}} (?:Holdings?|Investments?|Ventures|GmbH|LLC|PLC|Inc|BV)\b")
         for i, t in [*copy_by, ("caption", caption)]:
             whole = any(j == i and re.match(rf"\s*{re.escape(rest)}\b", str(x), re.I) for j, x in copy_by)
-            if any(not (whole and not t[m.end():].strip()) for m in pat.finditer(t)):
+            if any(not (whole and not t[m.end():].strip()) and not kin.match(t, m.start()) for m in pat.finditer(t)):
                 bad.append(f"slide {i}: '{first}' alone — write '{first} {rest}' ('{t[:40]}')")
             legal += len(re.findall(rf"\b{re.escape(brand)}\s+(?:Ltd\.?|Limited)\b", t, re.I)) if brand != c else 0
         if legal > 1:

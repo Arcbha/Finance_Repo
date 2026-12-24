@@ -2178,3 +2178,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Symptom: test 33's second run (premarket-2026-12-17-v2) rewrote slide 6 with one DeepSeek request and passed slide words, then the copy stage stopped the build: slide 4, written in the run before, now held the closing headline's ₹400 (E-219).
 - Cause: `slide_build.plan` checks only the slides it asks; a rule that reads two slides can refuse a slide finished earlier, and only the copy stage reads every slide.
 - Rule: a whole-post run (no slide numbers given) ends by checking every slide it wrote before, as the copy stage will, and writes again the ones refused now. Test: engine/test_slides_last_round.py.
+
+## E-226 · A paid deep dive stopped on words code could settle (2026-12-24)
+- **Symptom:** test 34 (evening-2026-12-21-v3, Belrise) stopped at the slide words after three calls. "Belrise UK Holdings", the buyer's own name, was refused as a short form of Belrise Industries; "margin" stood in the locked dek, which the writer may not change; "AE Group" was printed "Ae Group". Seven slides said "Belrise Industries shareholders", and teaser lines stood in table cells.
+- **Cause:** the name check knew one company per first word. A row's `note` was planned, counted and never drawn (compose.py prints name, value, change), so the explanation was lost. The affected group had to stand word for word on each slide.
+- **Rule:** what a check refuses and the writer may not touch is code's to put right, before the first call. A field the plan writes must have a cell that prints it.
+- **Check:** `engine/test_edition_plan.py` (the six tests of test 34).
