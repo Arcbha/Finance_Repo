@@ -146,6 +146,22 @@ def prepared(spec):
     return True
 
 
+def rows_or_line(s, pack):
+    """a table the plan asked for when the fact's figures already stand in the locked heading and dek has nothing left to print: the
+    writer filled it with "Index trackers · large estimated" (test 48, E-267). One line of text then. → True when changed"""
+    import editorial
+    if s.get("block") != "rows" or not s.get("lockedCopy") or s.get("comparison") or s.get("graphic") or any(c in MARKET_KEYS for c in cites(s)):
+        return False
+    facts = " ".join(str(pack[c].get("text") or "") for c in cites(s) if c in pack)
+    top = " ".join(str(x) for x in s["lockedCopy"].values()).replace("*", "")
+    own = " ".join(str(v) for r in s.get("rows") or [] if isinstance(r, dict) for v in r.values())       # the plan's own table with figures stays
+    if not facts or any(len(set(editorial.figures(t)) - set(editorial.figures(top))) >= 2 for t in (facts, own)):
+        return False
+    s["block"] = "para"
+    s.pop("rows", None)
+    return True
+
+
 def open_slides(spec, nums=None, overwrite=False):
     import compose
     sl = spec["slides"]
@@ -975,6 +991,8 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         s = spec["slides"][n - 1]
         if s.get("block") in ("numbered", "bullets") and not s.get("heading"):
             s["blockFixed"] = True                  # the planner's fixed block (post-market 6 and 7) survives the model
+        if rows_or_line(s, pack):
+            print(f"slide {n}: its fact has no figures left for a table, so the body is a line of text")
     calls, used, keys = 0, {"input": 0, "output": 0}, []
     unchanged, start = set(), {n: json.loads(json.dumps(spec["slides"][n - 1])) for n in todo}
     clear, unclear, said = clear_copy.on(slug), {}, {}      # unclear: clear_copy's lines; they steer one fix round, never fail the stage
