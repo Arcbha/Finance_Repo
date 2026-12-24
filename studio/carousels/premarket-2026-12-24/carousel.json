@@ -6,15 +6,15 @@
       "component": "HOOK",
       "cite": "F12",
       "who": "Indian investors",
-      "dek": "Indian investors start Thursday with fresh economic data from overseas.",
+      "dek": "That was July to September. India opens today with the news in hand.",
       "block": "para",
       "picture": {
         "subject": "Indian stock exchange trading terminals before the opening session",
         "kind": "market",
         "why": "Places the overnight economic development in the context of India's upcoming session."
       },
-      "title": "US economy expands ahead of India's market opening",
-      "sub": "Indian investors start Thursday with fresh economic data from overseas.",
+      "title": "US grew 4.3%, just as markets expected",
+      "sub": "That was July to September. India opens today with the news in hand.",
       "fact": "F12 | The US economy grew 4.3% in the third quarter of 2026, matching expectations. | Indian investors tracking global growth | S01 | S02 | OK · values 01 02 1 12 2 2026 4.3%",
       "layout": "full-bleed-caption",
       "medium": "chart",
@@ -25,6 +25,7 @@
         "ground": "#DCCFF7",
         "accent": "#FF6B2C"
       },
+      "poster": "premarket-2026-12-24-cover",
       "chromeColors": {
         "wm": "#21123A",
         "brand": "#21123A",
@@ -32,8 +33,10 @@
         "wmBg": "#DCCFF7",
         "swipeBg": "#DCCFF7"
       },
-      "chromeBy": "engine-ground",
-      "poster": "premarket-2026-12-24-cover"
+      "chromeBy": "engine-pixels",
+      "clip": {
+        "src": "studio/posters/premarket-2026-12-24-cover/loop.mp4"
+      }
     },
     {
       "type": "clip",
@@ -49,7 +52,7 @@
         "medium": "flat editorial illustration"
       },
       "heading": "US growth lands where markets expected",
-      "fact": "F12 | The US economy grew 4.3% in the third quarter of 2026, matching expectations. | Indian investors tracking global growth | S01 | S02 | OK · values 01 02 1 12 2 2026 4.3% · `F90` | GIFT Nifty was at 25,472.50 at 24-Dec-2026 07:06 IST, -0.06% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25472.50 25488.00 -0.06% 25,472.50 25,488.00",
+      "fact": "F12 | The US economy grew 4.3% in the third quarter of 2026, matching expectations. | Indian investors tracking global growth | S01 | S02 | OK · values 01 02 1 12 2 2026 4.3% · `F90` | GIFT Nifty was at 25,472.50 at 24-Dec-2026 07:50 IST, -0.06% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25472.50 25488.00 -0.06% 25,472.50 25,488.00",
       "slot": "data",
       "marketMoves": {
         "GIFT Nifty": {
@@ -83,21 +86,26 @@
         "ground": "#FBFAFE",
         "accent": "#A02E00"
       },
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-24/assets/seedream/premarket-2026-12-24-s2.png"
+      ],
+      "src": "studio/carousels/premarket-2026-12-24/build/slide-2.png",
+      "frame": 0,
       "chromeColors": {
         "wm": "#21123A",
         "brand": "#A02E00",
-        "swipe": "#21123A",
+        "swipe": "#000000",
         "wmBg": "#FBFAFE",
         "swipeBg": "#FBFAFE"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
       "component": "BODY 1",
       "cite": "F05",
       "who": "Indian bond market investors",
-      "dek": "Indian bond market investors buy bonds, which are loans to governments or companies. Wednesday's decision came amid a shortage of bank funds.",
+      "dek": "For Indian bond market investors, Treasury bills are short-term government loans. The RBI rejected 182-day and 364-day bids.",
       "block": "para",
       "picture": {
         "subject": "The Reserve Bank of India building in Mumbai",
@@ -126,25 +134,40 @@
       "line": "Follow The Rupee Magazine",
       "lockedCopy": {
         "heading": "RBI rejects bids for government bills",
-        "dek": "Indian bond market investors buy bonds, which are loans to governments or companies. Wednesday's decision came amid a shortage of bank funds."
+        "dek": "For Indian bond market investors, Treasury bills are short-term government loans. The RBI rejected 182-day and 364-day bids."
       },
       "blockFixed": true,
       "kicker": "RBI Bids",
-      "art": "Tall view of a grand stone central bank building in Mumbai with columns and a flagpole, morning light, flat editorial illustration, muted teal and rust palette",
+      "art": "Tall view of a grand stone central bank building in Mumbai with columns and a flagpole, morning light, flat editorial illustration, muted teal and rust palette The picture's main subject is the tangerine baseball mitt: Turned palm-down and closed on a table, balls lying uncaught beside it: the RBI refuses the bids. No text, no letters, no logos.",
       "motif": "flat editorial illustration, muted teal and rust",
       "builtBy": "slide_build",
       "palette": {
         "ground": "#EDE6FB",
         "accent": "#5B2BB0"
       },
+      "coverEcho": {
+        "element": "the tangerine baseball mitt",
+        "cover": "Studio photograph of a large tangerine leather baseball mitt raised from the bottom of the frame, a white ball resting in its pocket against a pale lavender backdrop",
+        "s3": "Turned palm-down and closed on a table, balls lying uncaught beside it: the RBI refuses the bids",
+        "context": "RBI rejects bids for government bills"
+      },
+      "followCarrier": "the tangerine baseball mitt: Turned palm-down and closed on a table, balls lying uncaught beside it: the RBI refuses the bids",
+      "artRefs": [
+        "studio/posters/premarket-2026-12-24-cover/assets/seedream/option-c.png"
+      ],
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-24/assets/seedream/premarket-2026-12-24-s3.png"
+      ],
+      "src": "studio/carousels/premarket-2026-12-24/build/slide-3.png",
+      "frame": 0,
       "chromeColors": {
         "wm": "#21123A",
         "brand": "#5B2BB0",
-        "swipe": "#21123A",
+        "swipe": "#54466E",
         "wmBg": "#EDE6FB",
         "swipeBg": "#EDE6FB"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -164,7 +187,7 @@
       "layout": "diagonal",
       "medium": "photo",
       "copy": [
-        "US inflation rose 3.8% in the 12 months through November, after rising 3.9% in October."
+        "US pce prices rose 3.8% in the 12 months through November, after rising 3.9% in October."
       ],
       "allocation": {
         "story": 5,
@@ -185,14 +208,19 @@
         "ground": "#FBFAFE",
         "accent": "#A02E00"
       },
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-24/assets/seedream/premarket-2026-12-24-s4.png"
+      ],
+      "src": "studio/carousels/premarket-2026-12-24/build/slide-4.png",
+      "frame": 0,
       "chromeColors": {
         "wm": "#21123A",
         "brand": "#A02E00",
-        "swipe": "#21123A",
+        "swipe": "#54466E",
         "wmBg": "#FBFAFE",
         "swipeBg": "#FBFAFE"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -233,6 +261,11 @@
         "ground": "#EDE6FB",
         "accent": "#5B2BB0"
       },
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-24/assets/seedream/premarket-2026-12-24-s5.png"
+      ],
+      "src": "studio/carousels/premarket-2026-12-24/build/slide-5.png",
+      "frame": 0,
       "chromeColors": {
         "wm": "#21123A",
         "brand": "#5B2BB0",
@@ -240,7 +273,7 @@
         "wmBg": "#EDE6FB",
         "swipeBg": "#EDE6FB"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -291,6 +324,11 @@
         "ground": "#FBFAFE",
         "accent": "#5B2BB0"
       },
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-24/assets/seedream/premarket-2026-12-24-s6.png"
+      ],
+      "src": "studio/carousels/premarket-2026-12-24/build/slide-6.png",
+      "frame": 0,
       "chromeColors": {
         "wm": "#21123A",
         "brand": "#5B2BB0",
@@ -298,7 +336,7 @@
         "wmBg": "#FBFAFE",
         "swipeBg": "#FBFAFE"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -341,6 +379,11 @@
         "ground": "#FBFAFE",
         "accent": "#A02E00"
       },
+      "seedreamAssets": [
+        "studio/carousels/premarket-2026-12-24/assets/seedream/premarket-2026-12-24-s7.png"
+      ],
+      "src": "studio/carousels/premarket-2026-12-24/build/slide-7.png",
+      "frame": 0,
       "chromeColors": {
         "wm": "#21123A",
         "brand": "#A02E00",
@@ -348,7 +391,7 @@
         "wmBg": "#FBFAFE",
         "swipeBg": "#FBFAFE"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "end",
@@ -372,6 +415,8 @@
         "ground": "#EDE6FB",
         "accent": "#5B2BB0"
       },
+      "src": "studio/carousels/premarket-2026-12-24/build/slide-8.png",
+      "frame": 0,
       "chromeColors": {
         "wm": "#21123A",
         "brand": "#5B2BB0",
@@ -379,7 +424,7 @@
         "wmBg": "#EDE6FB",
         "swipeBg": "#EDE6FB"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-pixels"
     }
   ],
   "structure": {

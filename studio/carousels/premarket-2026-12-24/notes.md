@@ -25,7 +25,7 @@
 
 ## Structure
 
-HOOK: US economy expands ahead of India's market opening
+HOOK: US grew 4.3%, just as markets expected
 LOCK-IN (proof): US growth lands where markets expected
 BODY 1 — slides 3 — insight: The RBI's borrowing auction reflects the shortage of available funds in Indian banks.
 REHOOK 1: For investors watching US rate policy, prices are still rising.
