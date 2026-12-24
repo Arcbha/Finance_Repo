@@ -3,15 +3,15 @@
   "kind": "midday",
   "note": "",
   "added": "2026-12-24T20:01:52+05:30",
-  "status": "running",
+  "status": "limited",
   "by": "chat",
   "controller_test": true,
   "why": "TEST BUILD 48 (fresh past-day midday post, not for publishing): Vedanta Aluminium, a story not built before; measures first-run stops and one Sol and one Opus call after E-262 to E-265, every token switch on together; the studio takes the cover pick; dates fixed at the post's own day.",
   "started": "2026-12-24T22:34:03+05:30",
   "attempts": 4,
   "provider": "studio",
-  "retry_at": "2026-12-24T22:17:15+05:30",
-  "finished": "2026-12-24T21:37:25+05:30",
+  "retry_at": "2026-12-24T23:55:25+05:30",
+  "finished": "2026-12-24T22:35:35+05:30",
   "cost": {
     "session_pct": 2.0,
     "weekly_pct": 0.0,
@@ -184,8 +184,8 @@
       }
     },
     "post": {
-      "attempts": 6,
-      "tests": 3,
+      "attempts": 7,
+      "tests": 4,
       "finished": false,
       "outcome": "",
       "slugs": [
@@ -207,7 +207,7 @@
         "clips": 5,
         "video_usd": 0.4415,
         "usd": 0.8055,
-        "minutes": 73.3
+        "minutes": 74.8
       },
       "unknown": [
         "3 build(s) steered by an agent whose own tokens and commands",
@@ -254,10 +254,10 @@
   "scorecard": {
     "slug": "midday-2026-12-19-v2",
     "run": "build-20261224-200152-midday-2026-12-19-v2",
-    "steps": 16,
+    "steps": 18,
     "first_pass": 12,
     "first_steps": 12,
-    "retries": 4,
+    "retries": 6,
     "fallbacks": 0,
     "flags": [],
     "providers": {
@@ -291,13 +291,13 @@
     "requests": "deepseek 1 called, not metered · opus 1 called, not metered · sol 2 called, not metered"
   },
   "post_total": {
-    "runs": 6,
-    "test_runs": 3,
+    "runs": 7,
+    "test_runs": 4,
     "finished": false,
     "phases": {
       "first-build": 3,
       "cover-selection": 1,
-      "continuation": 2
+      "continuation": 3
     },
     "unmetered_runs": 0,
     "providers": {
@@ -323,7 +323,7 @@
         "turns": 2,
         "tokens": 20229,
         "session_pct": 1.0,
-        "not_read": 5
+        "not_read": 6
       },
       "opus": {
         "calls": 2,
@@ -358,7 +358,7 @@
   },
   "tokens": {
     "lifetime": {
-      "attempts": 3,
+      "attempts": 4,
       "tokens": 55692,
       "models": {
         "opus": {
@@ -408,7 +408,7 @@
         0,
         0
       ],
-      "usd": 0.0018,
+      "usd": 0.0024,
       "commands": 0,
       "commands_unread": 0,
       "unread": 0
@@ -428,5 +428,6 @@
       "commands_unread": 0,
       "unread": 0
     }
-  }
+  },
+  "error": "A provider was out: options waiting option a: Seedream failed — Seedream returned HTTP 403 · check BytePlus billing and available credits.. Work is saved, only this stage runs again. Retry after 23:55 IST."
 }
