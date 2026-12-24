@@ -752,10 +752,7 @@ def register_clip(first, plate):
     return best[1], best[0]
 
 
-GHOST_MAX = 0.17               # a cycle's cut may differ from its opening in at most this share of the picture (accepted cycles: ≤ 0.15)
-KEPT_MIN = 15                  # frames of a take (0.6 s) worth keeping when its subject later moves into the words
-KEPT_SLOW = 1.25                # slower than this and the frames stand still between two steps (LOOP_ALIVE)
-KEPT_TOUCH = 0.02              # … and where the kept part ends: before the subject reaches any word
+KEPT_TOUCH = 0.02              # a subject behind this share of the bare words has reached them (E-159)
 CROSS_MAX = 0.18               # a moving subject may pass behind at most this share of bare words in any frame
 
 
@@ -802,7 +799,28 @@ def loop_unit(frames, mode="cycle", fps=25, slow=1.0):
     return unit, seam
 
 
-def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps, tail=8, mode="cycle", stats=None, bare=False):
+def cut_frames(frames, way, fps):
+    """the loop one of engine/loop_cut.py's cuts makes of these frames"""
+    import loop_cut
+    name, end = way
+    return loop_unit(frames, "cycle", fps)[0] if name == "dissolve" else loop_cut.back(frames[:end])
+
+
+def cut_passes(unit, full, plate, words, bare):
+    """cmd_loop's own checks of the motion, on small frames: is this cut worth writing?"""
+    import numpy as np
+    typed = np.abs(full - plate).max(2) > 10
+    grey = [np.where(typed, full.mean(2), f.mean(2)) for f in unit]
+    peak, mean = loop_motion(grey)
+    slide = loop_band_slide(grey)
+    moved = sum(np.abs(f - plate).max(2) for f in unit)
+    return (peak >= LOOP_PEAK and mean >= LOOP_MEAN and loop_alive(grey) >= LOOP_ALIVE and loop_rect_window(grey)[0] < 0.92
+            and not (slide[0] >= 0.35 and abs(slide[2]) + abs(slide[3]) >= 4) and not loop_is_push_in(grey)
+            and float((moved * typed).sum() / max(1.0, moved.sum())) <= TYPE_OVER_MOTION
+            and not (bare and max(changed_share(f, plate, words) for f in unit) > CROSS_MAX))
+
+
+def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps, tail=8, mode="cycle", stats=None, bare=False, action="", first=0):
     """every frame = the Seedance frame registered onto the plate, with the poster's type (words, their boxes, [data-static])
     laid back on top, still; cut into one seamless loop unit (loop_unit). Frame 0 is the finished poster.
     Returns (frame count, clip-vs-plate Δ at frame 0 after registration, seam ratio, type-over-motion share). stats takes the mode
@@ -842,27 +860,32 @@ def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps, ta
     for k in range(1, 3):
         reg[k] = plate + (reg[k] - plate) * (k / 3)
     reg[0] = plate.copy()
-    unit, seam = loop_unit(reg, mode, fps)
-    # the last frames of a cycle dissolve into the opening: a subject still far from it shows twice, see-through, and the seam reads
-    # perfect (E-146). Such a take plays forward and back instead, as most accepted loops do
-    ghost = changed_share(reg[len(unit) - 1][::4, ::4], reg[0][::4, ::4]) if mode == "cycle" else 0.0
-    if ghost > GHOST_MAX:
-        mode, (unit, seam) = "pingpong", loop_unit(reg, "pingpong", fps)
-    words = np.abs(full - plate).max(2)[::4, ::4] > 24
-    behind = lambda fs: [changed_share(f[::4, ::4], plate[::4, ::4], words) for f in fs]  # noqa: E731
-    cross, kept = max(behind(unit)), None
-    if bare and cross > CROSS_MAX:
-        # the take is good until its subject reaches the words: play that part forward and back, slowed to a calm pace. Two takes of
-        # premarket-2026-12-23's balloon took off through the headline and the post stopped; its first swell never does (E-159)
-        kept = next(k for k, x in enumerate(behind(reg)) if x > KEPT_TOUCH)
-        if kept >= KEPT_MIN:
-            unit, seam = loop_unit(reg[:kept], "pingpong", fps, slow=min(KEPT_SLOW, max(1.0, n / (2 * (kept - 1)))))
-            unit = unit * -(-n // len(unit))                    # a short swell goes round again until the loop has its seconds
-            mode, cross = "pingpong", max(behind(unit))
-        else:
-            kept = None
+    import loop_cut
+    small = [np.asarray(Image.fromarray(f.clip(0, 255).astype("uint8")).resize((216, 270)), np.float32) for f in reg]
+    s_full, s_plate = (np.asarray(Image.fromarray(x.astype("uint8")).resize((216, 270)), np.float32) for x in (full, plate))
+    words = np.abs(s_full - s_plate).max(2) > 24
+    behind = [changed_share(f, small[0], words) for f in small]
+    name, later = mode, []
+    if mode == "whole":
+        unit, seam = loop_unit(reg, mode, fps)
+        cross, ghost = max(behind), 0.0
+    else:
+        # one paid take, several free cuts: the first that passes every check below (engine/loop_cut.py, E-223)
+        clear = next((k for k, x in enumerate(behind) if x > KEPT_TOUCH), None) if bare else None
+        ways = loop_cut.options(small, action, mode, fps, clear)
+        good = [k for k in range(min(first, len(ways) - 1), len(ways))
+                if cut_passes(cut_frames(small, ways[k], fps), s_full, s_plate, words, bare)]
+        at = good[0] if good else min(first, len(ways) - 1)
+        name, later = ways[at][0], good[1:]
+        unit = cut_frames(reg, ways[at], fps)
+        mode = "cycle" if name == "dissolve" else "pingpong"
+        shown = small[: ways[at][1]]
+        ghost = changed_share(shown[len(unit) - 1], shown[0]) if name == "dissolve" else 0.0
+        cross = max(changed_share(f, small[0], words) for f in shown)
+        step = sorted(float(np.abs(y - x).mean()) for x, y in zip(shown, shown[1:]))
+        seam = float(np.abs(unit[-1][::6, ::6].mean(2) - unit[0][::6, ::6].mean(2)).mean()) / max(.05, step[len(step) // 2])
     if stats is not None:
-        stats.update(loop=mode, ghost=round(ghost, 3), cross=round(cross, 3), kept=kept)
+        stats.update(loop=mode, ghost=round(ghost, 3), cross=round(cross, 3), cut=name, cuts_left=later)
     # type over motion (E-091: "boxes for texts should be stationary in a way that it does not overlap with animation areas"):
     # share of the take's motion that happens under the type
     motion = np.zeros((h, w), np.float32)
@@ -968,7 +991,8 @@ def cmd_loop(slug, seconds=4.0, fps=25, free_ok=True):
                 clip, used, last_frame = seedance_clip(d, slug, m, sd_plate.relative_to(ROOT).as_posix())
                 if short_clip(slug):
                     seconds = min(seconds, float(round(clip_seconds(clip)) or seconds))
-            n, delta0, seam, under = composite_clip(clip, full, plate, td, w, h, seconds, fps, mode=m.get("loop", "cycle"), stats=stats, bare=bare)
+            n, delta0, seam, under = composite_clip(clip, full, plate, td, w, h, seconds, fps, mode=m.get("loop", "cycle"), stats=stats, bare=bare,
+                                                   action=m.get("action"), first=int(m.get("cut") or 0))
             m["model_used"], m["loop"] = used, stats["loop"]
             if not free:
                 bakeoff(d, slug, m, full, plate, w, h, seconds, fps)
@@ -1016,7 +1040,7 @@ def cmd_loop(slug, seconds=4.0, fps=25, free_ok=True):
         "band_slide": {"score": round(slide[0], 3), "band": slide[1], "dx": slide[2], "dy": slide[3]},
         "clip_delta0": None if delta0 is None else round(delta0, 1), "loop": m.get("loop", "cycle"),
         "seam": None if seam is None else round(seam, 2), "alive": round(alive, 3), "type_over_motion": round(under, 3),
-        "ghost": stats.get("ghost"), "cross": stats.get("cross"), "crossed": crossed, "kept_frames": stats.get("kept"),
+        "ghost": stats.get("ghost"), "cross": stats.get("cross"), "crossed": crossed, "cut": stats.get("cut"), "cuts_left": stats.get("cuts_left") or [],
         "unit_seconds": round(n / fps, 2), "ok": ok}) + "\n")
     import audit_learn
     audit_learn.after_audit("loop", slug)
@@ -1026,7 +1050,7 @@ def cmd_loop(slug, seconds=4.0, fps=25, free_ok=True):
         print(f"{'✓' if aligned else '✗'} {'the free loop' if free else 'Seedance clip'} matches the plate · Δ {delta0:.1f}"
               + ("" if aligned else " — the take reframed or restyled the picture: re-brief (camera locked, style kept) or fall back"))
     if seam is not None:
-        print(f"{'✓' if seamless else '✗'} seamless loop ({m.get('loop', 'cycle')}) · seam {seam:.1f}× the median frame step · unit {n / fps:.2f} s"
+        print(f"{'✓' if seamless else '✗'} seamless loop ({stats.get('cut') or m.get('loop', 'cycle')}) · seam {seam:.1f}× the median frame step · unit {n / fps:.2f} s"
               + ("" if seamless else " — the take never comes back to its opening: brief a REPEATING action (two full cycles in 4 s, "
                  "back at the start pose at the end) and take it once more, or use loop \"pingpong\" for an oscillation (E-091)"))
     print(f"{'✓' if lively else '✗'} moves the whole loop · {alive:.0%} of frames show visible motion · want ≥ {LOOP_ALIVE:.0%}"

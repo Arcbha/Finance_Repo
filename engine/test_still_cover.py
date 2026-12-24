@@ -46,11 +46,13 @@ def test_a_clip_that_never_came_still_stops_the_post(cover, monkeypatch):
     assert still_cover.finish(SLUG, cover.d) == "" and (cover.d / "carousel.json").read_text() == before
 
 
-def test_words_on_the_motion_bought_no_second_clip_so_the_post_stops(cover, monkeypatch):
+def test_words_on_the_motion_in_every_cut_finish_with_the_still(cover, monkeypatch):
+    """no other cut is clear and the clip is not bought again: the post finishes as needs-repair instead of stopping (E-223)"""
     cover.d.joinpath("audit.txt").write_text(CLEAN)
-    (cover.p / "loop.json").write_text(json.dumps({**SMALL, "type_over_motion": 0.4}))
+    (cover.p / "loop.json").write_text(json.dumps({**LOOP, "seam": 0.3, "model": "seedance-1-0", "cuts_left": [], "type_over_motion": 0.4}))
+    monkeypatch.setattr(rr, "render", lambda slug: [])
     rr.after_failure(SLUG, "loop", cover.d)
-    assert still_cover.finish(SLUG, cover.d) == ""
+    assert not cover.ran and "words sit over the moving part" in still_cover.finish(SLUG, cover.d)
 
 
 def test_another_open_gate_takes_the_still_back(cover, monkeypatch):
@@ -138,7 +140,7 @@ def test_the_same_refusal_after_a_crash_is_still_the_first(cover):
     set_motion(cover, refusals=["see-through fingers"])
     assert not still_cover.refusals(cover.p, "see-through  fingers") and not still_cover.spent(cover.p)
     assert rr.new_take(cover.p, "see-through fingers") == ""
-    assert "two clips" in rr.new_take(cover.p, "something else")
+    assert "two loops" in rr.new_take(cover.p, "something else")
 
 
 def test_a_desk_order_about_the_covers_clip_is_the_clips(cover):

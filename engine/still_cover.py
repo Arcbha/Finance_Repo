@@ -9,6 +9,8 @@ clips of a small kite, both were refused, and a post with nothing else wrong end
 Two ways there. finish(): poster.py refused the first take and the repair round's new one (clips_refused in the round's record).
 settle(): the *review* refused two, in one run or over several: `motion.refusals` in the cover's poster.json keeps each reason, so no run
 buys a third clip (premarket-2026-12-24, E-202). A provider that never delivered, a crash and any other open finding still stop the post.
+From E-223 a bought clip is never filmed again: a refusal gets another cut of it (engine/loop_cut.py), and the still comes when no cut is
+left or two loops were refused.
 No check of the clip is loosened: a refused clip is never shown, and the post is never "ready". Another cover pick, or a build request
 that names the loop stage (`controller_redo`), forgets the refusals and tries a clip again.
 """
@@ -55,10 +57,26 @@ def standing(pdir):
     return said[4:].lstrip(": ") if said.lower().startswith("fail") else ""
 
 
+def filmed(pdir):
+    """loop.json when slide 1's loop is a bought clip, else {}: its refusal gets another cut of it, never another clip (E-223)"""
+    try:
+        made = json.loads((Path(pdir) / "loop.json").read_text())
+    except (OSError, ValueError):
+        return {}
+    return made if made.get("engine") == "seedance" and made.get("model") not in (None, "soft-motion") else {}
+
+
+def next_cut(pdir):
+    """the number of the next cut of the bought clip (engine/loop_cut.py), or None. A loop made before E-223 starts at the first"""
+    made = filmed(pdir)
+    later = made.get("cuts_left", [0]) if made else []
+    return later[0] if later else None
+
+
 def spent(pdir):
-    """two clips of this cover were bought and refused: no third"""
+    """two loops of this cover were refused, or the one clip bought for it has no other cut left: no more"""
     now = standing(pdir)
-    return len(refusals(pdir, now)) + bool(now) >= 2
+    return len(refusals(pdir, now)) + bool(now) >= 2 or bool(now) and filmed(pdir) and next_cut(pdir) is None
 
 
 def note(motion, why):
@@ -75,7 +93,8 @@ def forget(pdir):
         p = json.loads(f.read_text())
     except (OSError, ValueError):
         return
-    if (p.get("motion") or {}).pop("refusals", None):
+    m = p.get("motion") or {}
+    if any([m.pop("refusals", None), m.pop("cut", None)]):
         paid_calls.write_json(f, p)
 
 
