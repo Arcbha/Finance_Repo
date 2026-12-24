@@ -118,9 +118,9 @@ def since(d, rec):
     """→ (slides drawn anew or resting on another fact, slides that show another picture), or None when that cannot be told"""
     import repair_round
     was, now, spec = files_of(d, rec), repair_round.exported(d), read(Path(d) / "carousel.json")
-    if not was or set(was) != set(now):
+    if not was or sorted(k[:2] for k in was) != sorted(k[:2] for k in now):
         return None
-    drawn = {int(k[:2]) for k in now if now[k] != was[k]}
+    drawn = {int(k[:2]) for k in now if now[k] != was.get(k)}        # 01.mp4 given up for 01.png is slide 1 changed, not another post
     pictures = {int(n) for n, v in looks_of(d, spec).items() if v != rec["looks"].get(n)} if rec.get("looks") else set()
     row = repair_round.current(d).get("stages", {}).get("review") or {}
     return drawn | on_facts(spec, moved_facts(d, rec)), (pictures | set(row.get("pictures") or [])) & drawn

@@ -181,3 +181,19 @@ def test_what_a_round_could_not_finish_on_a_slide_it_changed_stays_open(case):
     assert got["action"] == "repair" and [f["what"] for f in got["open"]] == ["desk: Name the lender in full"]
     draw(case, 2, b"and the lender")
     assert action() == "changed"
+
+
+def test_a_cover_clip_given_up_for_a_still_is_one_changed_slide(case):
+    """premarket-2026-12-24, fifth run: 01.mp4 became 01.png and the whole post was read again"""
+    clip, still = case.d / "out/01.mp4", case.d / "out/01.png"
+    still.unlink(missing_ok=True)
+    clip.write_bytes(b"clip")
+    case.answer = GOOD
+    run()
+    case.request("later")
+    clip.unlink()
+    draw(case, 1, b"still")
+    got = post_state.decide(SLUG)
+    assert (got["action"], got["changed"]) == ("changed", [1])
+    draw(case, 9, b"one more slide")
+    assert action() == "full"

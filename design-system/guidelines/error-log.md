@@ -2038,7 +2038,8 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - **Rule:** a review's record says which files, pictures and facts it judged (`cold_read.save` + `post_state.basis`). Code picks the next step from it and
   writes the reason down before any call: reuse, repair first, changed slides, full review, or hold (`engine/post_state.py`). A changed fact cancels the
   approval of the slides on it. A slide back at a refused version, or three looks of one engine without fewer findings, buys nothing more.
-  Two workers cannot buy one request twice, and a stage finished on one machine counts on another.
+  Two workers cannot buy one request twice, and a stage finished on one machine counts on another. A cover clip given up for a still
+  (01.mp4 → 01.png, the 24 December post's fifth run) is slide 1 changed, not another post.
 - **Check:** `engine/test_post_state.py`, `test_produce.py` (last), `python3 engine/post_state.py <slug>`.
 ## E-202 · 2026-12-24 · The layout cut the mitt out of its own picture, twice, and a third clip of a twice-refused cover would have been bought
 
