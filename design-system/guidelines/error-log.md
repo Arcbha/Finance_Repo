@@ -2360,3 +2360,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: `heading_echo` took the figure the heading prints out of a sentence that states a yearly rate.
 - Rule: the figure goes with its "from a year earlier": "inflation was above the band".
 - Check: engine/test_slide_answers.py (audit case R41).
+
+## E-257 · 2026-12-24 · A hung set-up left a request "running" for three hours
+- Symptom: test 47's machine lost both tries at installing its tools (19:41 to 19:51 IST); the request stayed "running", which blocks its retry for 3 hours. A 7:00 post would have waited as long.
+- Cause: `build_now.finish` stopped on a report: `carousel_usage` needs PIL, and PIL is one of the tools that never came.
+- Rule: no report stops `finish`; a studio step that was skipped means nothing ran, so the request is due again at once, then at the next half-hourly check, three times at most.
+- Check: engine/test_build_setup.py, audit case R45.
