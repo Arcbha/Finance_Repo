@@ -2179,6 +2179,17 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: `slide_build.plan` checks only the slides it asks; a rule that reads two slides can refuse a slide finished earlier, and only the copy stage reads every slide.
 - Rule: a whole-post run (no slide numbers given) ends by checking every slide it wrote before, as the copy stage will, and writes again the ones refused now. Test: engine/test_slides_last_round.py.
 
+## E-222 · 2026-12-24 · The writer was never told which amount another headline had taken
+- Symptom: slide 4 of premarket-2026-12-17-v2 printed the closing headline's ₹400. Two runs stopped on it (E-219, E-224) and asked DeepSeek four times.
+- Cause: the plan's headlines are fixed before the words call, so the clash was known, but only the check after the answer said so.
+- Rule: the first request names, for each slide, the amounts another slide's locked headline or dek prints. Test: engine/test_slide_build.py (last).
+
+## E-223 · 2026-12-24 · Test 34 stopped at slide words for three things no writer could put right
+- Symptom: evening-2026-12-21-v3, three DeepSeek requests, then "slide 3: 'Belrise' alone (Belrise UK Holdings)" and "slide 5: 54 words (≤ 50), 'margin' unexplained".
+- Cause: the subsidiary's own full name was read as Belrise Industries cut short. "Margin" stood in the plan's locked dek, the body had no room to explain it, and an "X is the …" sentence is refused too. Code shortened paragraphs and lists, never a table. The refused answers were thrown away, so the run could not be replayed.
+- Rule: a longer company name with its own Holdings, Group or Ltd is whole. Code writes "margin" as "profit margin". A row "Margin | what is left of each sale" explains it. A table over its room loses brackets, side clauses, then a row without a figure. Refused DeepSeek answers stay in the receipts under `refused_reply`, never used as an answer.
+- Test: engine/test_slide_build.py (last two), replay case R26.
+
 ## E-226 · A paid deep dive stopped on words code could settle (2026-12-24)
 - **Symptom:** test 34 (evening-2026-12-21-v3, Belrise) stopped at the slide words after three calls. "Belrise UK Holdings", the buyer's own name, was refused as a short form of Belrise Industries; "margin" stood in the locked dek, which the writer may not change; "AE Group" was printed "Ae Group". Seven slides said "Belrise Industries shareholders", and teaser lines stood in table cells.
 - **Cause:** the name check knew one company per first word. A row's `note` was planned, counted and never drawn (compose.py prints name, value, change), so the explanation was lost. The affected group had to stand word for word on each slide.

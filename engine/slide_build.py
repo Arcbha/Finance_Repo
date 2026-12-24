@@ -365,6 +365,12 @@ def bracket_jargon(spec, bad, deks=False):
     return out
 
 
+# "a 13.5% manufacturing margin" in the plan's locked dek: the words call may not touch the line, and no room was left to explain the term
+# in the body, so test 34 (evening-2026-12-21-v3) stopped after three requests. One plain word says it (E-223)
+MARGIN = re.compile(r"(?<!profit )(?<!Profit )(?<!interest )(?<!Interest )(?<!safety )(?<!EBITDA )(?<=[a-z%] )(margins?)\b"
+                    r"(?! (?:call|trading|fund|requirement|money|account|loan|of safety))(?! (?:money|call)s)")
+
+
 def plain_terms(slug, spec, pack, allowed):
     """terms the render's Edition copy check wants explained, put right by code (E-198) → [what changed]"""
     import edition
@@ -375,14 +381,14 @@ def plain_terms(slug, spec, pack, allowed):
 
     def plain(v):
         if isinstance(v, str):
-            v = fact_pack.plain_points(fig_meaning.rupees(v))
+            v = MARGIN.sub(r"profit \1", fact_pack.plain_points(fig_meaning.rupees(v)))
             return v if re.search(r"(?i)price[- ]to[- ]earnings", v) else re.sub(r"\bP/E\b", "price-to-earnings", v)
         return [plain(x) for x in v] if isinstance(v, list) else {k: plain(x) for k, x in v.items()} if isinstance(v, dict) else v
     for n, s in enumerate(spec["slides"][:-1], 1):
         for k in ("fact", "title", "heading", "dek", "sub", "copy", "rows", "bullets", "items", "lockedCopy"):
             if k in s and (new := plain(s[k])) != s[k]:
                 s[k] = new
-                done += [f"slide {n}: basis points, P/E or Rs in the house form"] if k != "fact" else []
+                done += [f"slide {n}: basis points, P/E, Rs or margin in the house form"] if k != "fact" else []
     if edition.applies(slug, spec):
         def bad(n):
             s = spec["slides"][n - 1]
@@ -427,6 +433,22 @@ def with_gift(slug, spec):
         gift_nifty.apply(slug, spec.get("slides") or [])
 
 
+def told_elsewhere(spec, n):
+    """the amounts the plan's own headlines give another slide, which early_checks.closing would refuse in this body: a story slide
+    leaves out the closing slide's, the closing slide every story slide's. Told with the first request, not after a refusal: slide 4 of
+    premarket-2026-12-17-v2 printed the closing headline's ₹400 and two runs stopped on it (E-222)"""
+    import early_checks
+    slides = spec["slides"]
+    if len(slides) < 5 or not 1 < n < len(slides):
+        return []
+
+    def top(s):
+        return {f for k in ("heading", "dek") if (s.get("lockedCopy") or {}).get(k) for f in early_checks.money(s["lockedCopy"][k])}
+    end = len(slides) - 1
+    others = [slides[end - 1]] if n < end else slides[1:end - 1]
+    return sorted(set().union(*map(top, others)) - top(slides[n - 1]))
+
+
 def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
     sl = spec["slides"]
     want = []
@@ -448,6 +470,8 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
             target = max(0, remaining - 4)
             row["body_target"] = target
             row["max_words_each_including_figures"] = {str(count): target // count for count in (3, 4, 5)}
+            if told := told_elsewhere(spec, n):
+                row["another_slide_prints_these_never_in_this_body"] = told
         if fails:
             named = " ".join(fails.get(n) or [])
             looks = re.search(r"(?i)layout|picture|art prompt|metaphor", named)
@@ -578,6 +602,30 @@ def without_tail(x):
     return x[:m.start()] + x[m.end():] if m and not LIMITS.search(m[0]) and len(x[:m.start()].split()) >= 5 else x
 
 
+def shorter_rows(n, s, check):
+    """a table over its room: brackets and side clauses go, then the last row that holds no figure and no limit, two rows at least stay"""
+    had = s["rows"]
+
+    def each(f, rows):
+        return [{k: f(v) if k in ("value", "change", "text") and isinstance(v, str) else v for k, v in r.items()} for r in rows]
+    tidy = each(lambda v: without_tail(re.sub(r"\s*\([^()]*\)", "", v)), had)
+    tries = [tidy]
+    for rows in (had, tidy):
+        spare = [i for i, r in enumerate(rows) if not re.search(r"\d", " ".join(map(str, r.values()))) and not LIMITS.search(" ".join(map(str, r.values())))]
+        left = rows
+        for i in reversed(spare):
+            if len(left) > 2:
+                left = left[:i] + left[i + 1:]
+                tries.append(left)
+    for rows in tries:
+        s["rows"] = rows
+        if rows != had and visible_words(s) <= copy_limit(s) and not check():
+            print(f"slide {n}: table shortened by code to {visible_words(s)} words")
+            return True
+    s["rows"] = had
+    return False
+
+
 def shorten(spec, n, check):
     """a body still too long after a fix call loses its least needed words by code: a bracketed aside, then whole sentences from the end.
     Only words the call added go; every check must pass on what is left. Paid midday test of 2026-12-24: four calls in a row came back
@@ -597,6 +645,8 @@ def shorten(spec, n, check):
                 return True
         s[key] = had
         return False
+    if s.get("block") == "rows" and isinstance(s.get("rows"), list) and all(isinstance(r, dict) for r in s["rows"]):
+        return shorter_rows(n, s, check)
     if s.get("block") != "para" or not isinstance(s.get("copy"), list) or not all(isinstance(x, str) for x in s["copy"]):
         return False
     import clear_copy

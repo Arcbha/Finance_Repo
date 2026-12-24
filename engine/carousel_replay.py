@@ -132,7 +132,8 @@ SPEC = ("slug", "title", "kind", "date", "structure", "story", "plannedBy", "sha
 
 def save(slug):
     d = ROOT / "studio/carousels" / slug
-    rows = [r["reply"] for r in json.loads((d / ".paid-calls.json").read_text()).values() if r.get("step") == "slides" and r.get("reply")]
+    rows = [r.get("reply") or r["refused_reply"] for r in json.loads((d / ".paid-calls.json").read_text()).values()
+            if r.get("step") == "slides" and (r.get("reply") or r.get("refused_reply"))]
     if not rows:
         raise SystemExit(f"{slug}: no saved DeepSeek reply of the words stage")
     spec, slides = json.loads((d / "carousel.json").read_text()), []
