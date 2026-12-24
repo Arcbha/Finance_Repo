@@ -1,0 +1,171 @@
+{
+ "slug": "postmarket-2026-12-21-v2",
+ "at": "2026-12-24T17:45:54",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "Patanjali Foods' board will meet on January 4, 2027, to consider revised terms for its share buyback.",
+   "who": "Patanjali Foods shareholders",
+   "sources": [
+    "S01"
+   ],
+   "why": "Buyback was put on hold on December 18 citing a sharp fall in share price.",
+   "background": "Patanjali Foods is an FMCG company; the buyback would be of fully paid-up equity shares.",
+   "compare": "The original buyback was approved by the board on December 16.",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F02",
+   "text": "Patanjali Foods had proposed to buy back shares worth up to ₹965 crore at a maximum price of ₹400 per share (compare: The buyback size equaled 9.98% of paid-up equity capital and free reserves).",
+   "who": "Patanjali Foods shareholders",
+   "sources": [
+    "S01"
+   ],
+   "background": "Patanjali Foods is an FMCG company; the buyback was proposed via the open market route.",
+   "compare": "The buyback size equaled 9.98% of paid-up equity capital and free reserves.",
+   "figures": [
+    "400",
+    "965cr"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "Patanjali Foods shares fell as much as 5.34% to a low of ₹294.60 on the BSE on Monday, December 21, 2026 (compare: The stock traded 1.45% lower at ₹306.90 at 10:36 AM).",
+   "who": "Patanjali Foods shareholders",
+   "sources": [
+    "S01"
+   ],
+   "background": "Patanjali Foods is an FMCG company whose buyback was approved on December 16 and held on December 18.",
+   "compare": "The stock traded 1.45% lower at ₹306.90 at 10:36 AM.",
+   "figures": [
+    "294.60",
+    "5.34%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F04",
+   "text": "Brent crude climbed 0.6% to $90.54 a barrel on Monday, December 21, 2026.",
+   "who": "Indian investors",
+   "sources": [
+    "S03",
+    "S04"
+   ],
+   "why": "Iran intensified attacks on shipping and Houthi rebels targeted a Saudi Arabian port.",
+   "figures": [
+    "0.6%",
+    "90.54"
+   ],
+   "verified_in": [
+    "S03"
+   ],
+   "cited": [
+    "S03",
+    "S04"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F05",
+   "text": "India's retail inflation accelerated to 6.17% in November 2026, exceeding the RBI's 2%-6% tolerance band for a second straight month.",
+   "who": "Indian investors and borrowers",
+   "sources": [
+    "S04"
+   ],
+   "why": "Elevated oil prices renewed concerns over India's import bill, rupee and inflation.",
+   "figures": [
+    "2%",
+    "6%",
+    "6.17%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S04"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F06",
+   "text": "Belrise Industries shares ended Monday's session, December 21, 2026, up 15.6% at ₹279, the stock's biggest single-day gain since listing.",
+   "who": "Belrise Industries shareholders",
+   "sources": [
+    "S06"
+   ],
+   "why": "Investors cheered the company's expansion into the aerospace and defence sectors.",
+   "figures": [
+    "15.6%",
+    "279"
+   ],
+   "verified_in": [
+    "S06"
+   ],
+   "cited": [
+    "S06"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F07",
+   "text": "Belrise Industries agreed to acquire Spanish aerostructures maker AE Group (Aercal) for approximately ₹900 crore in an all-cash deal.",
+   "who": "Belrise Industries shareholders",
+   "sources": [
+    "S06"
+   ],
+   "background": "AE Group is a Seville-based aerostructures manufacturer; the deal is via Belrise's UK subsidiary.",
+   "figures": [
+    "900cr"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S06"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F91",
+   "text": "Nifty 50 closed at 25,562.55, -0.65% vs open of 25,730.15; Sensex closed at 83,277.82, -0.40% vs open of 83,613.89; Bank Nifty closed at 62,906.95, -1.39% vs open of 63,796.15 (on 21 Dec 2026)",
+   "who": "Indian retail investors",
+   "status": "OK",
+   "reason": "market_data",
+   "verified_in": [
+    "session.json"
+   ]
+  }
+ ],
+ "usage": {
+  "input_tokens": 3553,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 784,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}

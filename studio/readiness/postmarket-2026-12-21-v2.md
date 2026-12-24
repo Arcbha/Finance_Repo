@@ -2,7 +2,7 @@
 
 **optimised trial** · model calls for this report: 0
 
-Deployed: `b9b3c67f` build-now: running build-20261224-173915-postmarket-2026-12-21-v2 (2026-12-24T17:44:15+05:30)
+Deployed: `726b3596` job postmarket-2026-12-21-v2: start — /postmarket 2026-12-21 (2026-12-24T17:45:20+05:30)
 
 ## Deployed pieces
 - ✓ PR 4 · execution limits (Sol/Sonnet/Opus)
@@ -50,7 +50,7 @@ Deployed: `b9b3c67f` build-now: running build-20261224-173915-postmarket-2026-12
 - provider missing → waiting-provider (no Sol/Claude coordinator)
 
 ## Providers
-- DeepSeek: key on · balance 6.54 USD · ok
+- DeepSeek: key off · balance —  · no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)
 - Claude tokens: CLAUDE_TOKEN_B
 - Codex: {"login": true}
 
@@ -67,4 +67,5 @@ Deployed: `b9b3c67f` build-now: running build-20261224-173915-postmarket-2026-12
 - none
 
 ## Warnings
+- DeepSeek: no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)
 - market data: before 16:00 IST: the post-market edition starts at 16:00 (mode enforce)

@@ -1,0 +1,453 @@
+{
+  "slug": "postmarket-2026-12-21-v2",
+  "slides": [
+    {
+      "type": "cover",
+      "component": "HOOK",
+      "cite": "F91",
+      "who": "Indian retail investors",
+      "dek": "Indian retail investors saw the broader market finish below its opening mark.",
+      "block": "para",
+      "copy": [
+        "The market close and individual stock moves can tell different stories."
+      ],
+      "picture": {
+        "subject": "An Indian stock exchange trading screen with all text and figures out of focus",
+        "kind": "market",
+        "why": "Places the broad market and individual shares in the same trading session."
+      },
+      "title": "Nifty fell, but Belrise shares jumped",
+      "sub": "Indian retail investors saw the broader market finish below its opening mark.",
+      "fact": "F91 | Nifty 50 closed at 25,562.55, -0.65% vs open of 25,730.15; Sensex closed at 83,277.82, -0.40% vs open of 83,613.89; Bank Nifty closed at 62,906.95, -1.39% vs open of 63,796.15 (on 21 Dec 2026) | Indian retail investors | exchange session data (Yahoo Finance) | — | OK · values -0.40% -0.65% -1.39% 0.40% 0.65% 1.39% 2026 21 25,562.55 25,730.15 50 62,906.95 63,796.15 83,277.82 83,613.89 91 −0.40% −0.65% −1.39%",
+      "layout": "full-bleed-caption",
+      "medium": "chart",
+      "palette": {
+        "ground": "#8EDCE4",
+        "accent": "#E23A7A"
+      },
+      "chromeColors": {
+        "wm": "#1B1430",
+        "brand": "#1B1430",
+        "swipe": "#1B1430",
+        "wmBg": "#8EDCE4",
+        "swipeBg": "#8EDCE4"
+      },
+      "chromeBy": "engine-ground",
+      "poster": "postmarket-2026-12-21-v2-cover"
+    },
+    {
+      "type": "clip",
+      "component": "LOCK-IN",
+      "cite": "F91",
+      "who": "Indian retail investors",
+      "dek": "Indian retail investors saw Nifty finish down 0.65% vs open.",
+      "block": "rows",
+      "picture": {
+        "subject": "the BSE closing bell screen and trading floor on Monday",
+        "kind": "market",
+        "why": "the three indices all fell from their opening levels, so the screen shows the close itself",
+        "medium": "editorial news illustration"
+      },
+      "heading": "Nifty, Sensex and Bank Nifty finish below their opens",
+      "fact": "F91 | Nifty 50 closed at 25,562.55, -0.65% vs open of 25,730.15; Sensex closed at 83,277.82, -0.40% vs open of 83,613.89; Bank Nifty closed at 62,906.95, -1.39% vs open of 63,796.15 (on 21 Dec 2026) · values -0.40% -0.65% -1.39% 0.40% 0.65% 1.39% 2026 21 25,562.55 25,730.15 50 62,906.95 63,796.15 83,277.82 83,613.89 91 −0.40% −0.65% −1.39%",
+      "allocation": {
+        "story": 4,
+        "primary": "F91",
+        "support": [],
+        "purpose": "the opening set-up: the strongest overnight fact and what it changes before 9:15"
+      },
+      "slot": "data",
+      "rows": [
+        {
+          "name": "Nifty 50",
+          "value": "25,562.55",
+          "change": "-0.65% vs open"
+        },
+        {
+          "name": "Sensex",
+          "value": "83,277.82",
+          "change": "-0.40% vs open"
+        },
+        {
+          "name": "Bank Nifty",
+          "value": "62,906.95",
+          "change": "-1.39% vs open"
+        }
+      ],
+      "copy": [
+        "Nifty 50 25,562.55 -0.65% vs open",
+        "Sensex 83,277.82 -0.40% vs open",
+        "Bank Nifty 62,906.95 -1.39% vs open"
+      ],
+      "labels": [
+        "Nifty 50 25,562.55 -0.65% vs open",
+        "Sensex 83,277.82 -0.40% vs open",
+        "Bank Nifty 62,906.95 -1.39% vs open"
+      ],
+      "lockedFields": [
+        "block",
+        "rows",
+        "copy",
+        "labels"
+      ],
+      "marketMoves": {
+        "Nifty 50": {
+          "cite": "F91",
+          "open": "25730.15",
+          "value": "25562.55"
+        },
+        "Sensex": {
+          "cite": "F91",
+          "open": "83613.89",
+          "value": "83277.82"
+        },
+        "Bank Nifty": {
+          "cite": "F91",
+          "open": "63796.15",
+          "value": "62906.95"
+        }
+      },
+      "layout": "corner-stack",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Nifty, Sensex and Bank Nifty finish below their opens",
+        "dek": "Indian retail investors saw Nifty finish down 0.65% vs open."
+      },
+      "blockFixed": true,
+      "kicker": "Market close",
+      "art": "wide view of an Indian stock exchange trading floor at close, large curved screen glowing over traders' desks, warm evening light on the screen, grounded on the floor. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "motif": "the closing bell",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#F8F6FC",
+        "accent": "#9B0F45"
+      },
+      "chromeColors": {
+        "wm": "#1B1430",
+        "brand": "#9B0F45",
+        "swipe": "#1B1430",
+        "wmBg": "#F8F6FC",
+        "swipeBg": "#F8F6FC"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 1",
+      "cite": "F04",
+      "who": "Indian investors",
+      "dek": "Indian investors saw the world oil price climb as Iran intensified attacks on shipping.",
+      "block": "para",
+      "copy": [
+        "Houthi rebels also targeted a Saudi Arabian port, pushing Brent up 0.6% on Monday. Your petrol and diesel bills could feel the heat."
+      ],
+      "picture": {
+        "subject": "an oil tanker on a busy shipping lane with port cranes behind",
+        "kind": "place",
+        "why": "attacks on shipping are the cause the fact gives for the oil price rise",
+        "medium": "editorial news illustration"
+      },
+      "heading": "Brent climbs to $90.54 a barrel",
+      "fact": "F04 | Brent crude climbed 0.6% to $90.54 a barrel on Monday, December 21, 2026. | Indian investors | S03 | — | OK · values +0.6% 0.6% 03 04 2026 21 3 4 90.54",
+      "allocation": {
+        "story": 2,
+        "primary": "F04",
+        "support": [],
+        "purpose": "the most important separate development"
+      },
+      "slot": "signature-follow",
+      "follow": "Follow The Rupee Magazine for what moves oil and shares.",
+      "line": "Follow The Rupee Magazine",
+      "textOn": "plate",
+      "layout": "split-horizontal",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Brent climbs to $90.54 a barrel",
+        "dek": "Indian investors saw the world oil price climb as Iran intensified attacks on shipping."
+      },
+      "blockFixed": true,
+      "kicker": "Crude oil",
+      "art": "large crude oil tanker moving through a narrow shipping lane at dusk, port cranes in soft focus behind, red-orange sky, steel deck catching light, no flags or lettering. No readable text, no numbers, no names, no logos.",
+      "motif": "oil drum",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#DDF3F5",
+        "accent": "#0B5654"
+      },
+      "chromeColors": {
+        "wm": "#1B1430",
+        "brand": "#0B5654",
+        "swipe": "#1B1430",
+        "wmBg": "#DDF3F5",
+        "swipeBg": "#DDF3F5"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F06",
+      "who": "Belrise Industries shareholders",
+      "dek": "Belrise Industries shareholders saw investors welcome the company's expansion into aerospace and defence.",
+      "block": "para",
+      "copy": [
+        "The stock ended up 15.6% on Monday, its biggest single-day gain since listing."
+      ],
+      "picture": {
+        "subject": "an aircraft fuselage section with rivet lines and a wing frame in a hangar",
+        "kind": "product",
+        "why": "the company's aerospace expansion is the reason the fact gives for the share gain",
+        "medium": "editorial news illustration"
+      },
+      "heading": "Belrise Industries shares close at ₹279",
+      "fact": "F06 | Belrise Industries shares ended Monday's session, December 21, 2026, up 15.6% at ₹279, the stock's biggest single-day gain since listing. | Belrise Industries shareholders | S06 | — | OK · values +15.6% 06 15.6% 2026 21 6 ₹279",
+      "allocation": {
+        "story": 3,
+        "primary": "F06",
+        "support": [],
+        "purpose": "a separate development, told once"
+      },
+      "layout": "centered-poster",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Belrise Industries shares close at ₹279",
+        "dek": "Belrise Industries shareholders saw investors welcome the company's expansion into aerospace and defence."
+      },
+      "blockFixed": true,
+      "kicker": "Belrise Industries",
+      "art": "aircraft wing frame and fuselage section inside a bright manufacturing hangar, technicians' tools on a bench, cool blue daylight or writing. No readable text, no numbers, no names, no logos.",
+      "motif": "rivet line",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#E6DFF6",
+        "accent": "#0B5654"
+      },
+      "chromeColors": {
+        "wm": "#1B1430",
+        "brand": "#0B5654",
+        "swipe": "#1B1430",
+        "wmBg": "#E6DFF6",
+        "swipeBg": "#E6DFF6"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F03",
+      "who": "Patanjali Foods shareholders",
+      "dek": "Patanjali Foods shareholders saw a low during the session, not a closing price.",
+      "block": "para",
+      "copy": [
+        "The snack maker's stock dropped as much as 5.34% of its value to that low on the BSE. By 10:36 AM it was 1.45% lower at ₹306.90."
+      ],
+      "picture": {
+        "subject": "bottles of edible oil and packaged staples on a shop shelf",
+        "kind": "product",
+        "why": "the company sells packaged food, and its stock move is the story here",
+        "medium": "editorial news illustration"
+      },
+      "heading": "Patanjali Foods shares touch ₹294.60 during trading",
+      "fact": "F03 | Patanjali Foods shares fell as much as 5.34% to a low of ₹294.60 on the BSE on Monday, December 21, 2026 (compare: The stock traded 1.45% lower at ₹306.90 at 10:36 AM). | Patanjali Foods shareholders | S01 | — | OK · values -1.45% 01 03 1 1.45% 10 2026 21 3 36 5.34% ₹294.60 ₹306.90 −1.45%",
+      "allocation": {
+        "story": 1,
+        "primary": "F03",
+        "support": [],
+        "purpose": "a separate development, told once"
+      },
+      "layout": "inset-zoom",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Patanjali Foods shares touch ₹294.60 during trading",
+        "dek": "Patanjali Foods shareholders saw a low during the session, not a closing price."
+      },
+      "blockFixed": true,
+      "kicker": "Patanjali Foods",
+      "art": "close view of cooking oil bottles and packs of staples lined on an Indian grocery shelf, warm shop light, clear labels without readable words, one focus bottle in front. No readable text, no numbers, no names, no logos.",
+      "motif": "oil bottle",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#F8F6FC",
+        "accent": "#9B0F45"
+      },
+      "chromeColors": {
+        "wm": "#1B1430",
+        "brand": "#9B0F45",
+        "swipe": "#1B1430",
+        "wmBg": "#F8F6FC",
+        "swipeBg": "#F8F6FC"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F02",
+      "who": "Patanjali Foods shareholders",
+      "dek": "Patanjali Foods shareholders saw a proposal for the company to buy back its own shares.",
+      "block": "numbered",
+      "items": [
+        "Purchases through the open market",
+        "Maximum price of ₹400 per share",
+        "Spending cap, not a final bill"
+      ],
+      "picture": {
+        "subject": "a plant for refining cooking oil with steel storage tanks",
+        "kind": "place",
+        "why": "the buyback is about an FMCG company's shares, so its plant stands for the business",
+        "medium": "editorial news illustration"
+      },
+      "heading": "Patanjali Foods proposes a ₹965 crore buyback cap",
+      "fact": "F02 | Patanjali Foods had proposed to buy back shares worth up to ₹965 crore at a maximum price of ₹400 per share (compare: The buyback size equaled 9.98% of paid-up equity capital and free reserves). | Patanjali Foods shareholders | S01 | — | OK · values 01 02 1 2 9.98% ₹400 ₹965",
+      "allocation": {
+        "story": 1,
+        "primary": "F02",
+        "support": [],
+        "purpose": "a separate development, told once"
+      },
+      "layout": "diagonal",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Patanjali Foods proposes a ₹965 crore buyback cap",
+        "dek": "Patanjali Foods shareholders saw a proposal for the company to buy back its own shares."
+      },
+      "blockFixed": true,
+      "kicker": "Patanjali Foods buyback",
+      "art": "wide shot of an edible oil refinery with steel storage tanks and pipes, early morning light, a worker's figure small in the frame, no signage or letters. No readable text, no numbers, no names, no logos.",
+      "motif": "storage tank",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#E6DFF6",
+        "accent": "#0B5654"
+      },
+      "chromeColors": {
+        "wm": "#1B1430",
+        "brand": "#0B5654",
+        "swipe": "#1B1430",
+        "wmBg": "#E6DFF6",
+        "swipeBg": "#E6DFF6"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "CLOSING",
+      "cite": "F04",
+      "who": "Indian investors",
+      "dek": "Indian investors can watch whether the world oil price stays high, as fuel could cost more.",
+      "block": "bullets",
+      "picture": {
+        "subject": "a fuel filling nozzle at an Indian petrol pump",
+        "kind": "product",
+        "why": "fuel prices are what the reader will feel next from a higher oil price",
+        "medium": "editorial news illustration"
+      },
+      "bullets": [
+        "Watch Brent crude stay above its Monday level.",
+        "Watch fuel pump prices for any rise."
+      ],
+      "heading": "Brent climbed as attacks disrupted shipping",
+      "fact": "F04 | Brent crude climbed 0.6% to $90.54 a barrel on Monday, December 21, 2026. | Indian investors | S03 | — | OK · values +0.6% 0.6% 03 04 2026 21 3 4 90.54",
+      "allocation": {
+        "story": 2,
+        "primary": "F04",
+        "support": [],
+        "purpose": "what to watch next in a story no other slide has told"
+      },
+      "layout": "statement",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Brent climbed as attacks disrupted shipping",
+        "dek": "Indian investors can watch whether the world oil price stays high, as fuel could cost more."
+      },
+      "blockFixed": true,
+      "kicker": "What to watch",
+      "art": "close shot of a petrol pump nozzle resting in its holster at a roadside Indian filling station, dusty evening light, meter in soft focus with no readable unlabelled chart lines. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "motif": "fuel nozzle",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#DDF3F5",
+        "accent": "#0B5654"
+      },
+      "chromeColors": {
+        "wm": "#1B1430",
+        "brand": "#0B5654",
+        "swipe": "#1B1430",
+        "wmBg": "#DDF3F5",
+        "swipeBg": "#DDF3F5"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "end",
+      "line": "Follow The Rupee Magazine to see where shares close.",
+      "component": "CTA",
+      "cite": "F91",
+      "who": "Indian retail investors",
+      "dek": "Indian retail investors get the market moves in plain words.",
+      "picture": {
+        "subject": "The exterior of an Indian stock exchange with signage out of frame",
+        "kind": "place",
+        "why": "Keeps the follow slide tied to the Indian market."
+      },
+      "heading": "Follow The Rupee Magazine to see where shares close.",
+      "fact": "F91 | Nifty 50 closed at 25,562.55, -0.65% vs open of 25,730.15; Sensex closed at 83,277.82, -0.40% vs open of 83,613.89; Bank Nifty closed at 62,906.95, -1.39% vs open of 63,796.15 (on 21 Dec 2026) | Indian retail investors | exchange session data (Yahoo Finance) | — | OK · values -0.40% -0.65% -1.39% 0.40% 0.65% 1.39% 2026 21 25,562.55 25,730.15 50 62,906.95 63,796.15 83,277.82 83,613.89 91 −0.40% −0.65% −1.39%",
+      "follow": true,
+      "cta": "Indian retail investors get the market moves in plain words.",
+      "layout": "centered-poster",
+      "medium": "collage",
+      "palette": {
+        "ground": "#F8F6FC",
+        "accent": "#9B0F45"
+      },
+      "chromeColors": {
+        "wm": "#1B1430",
+        "brand": "#9B0F45",
+        "swipe": "#1B1430",
+        "wmBg": "#F8F6FC",
+        "swipeBg": "#F8F6FC"
+      },
+      "chromeBy": "engine-ground"
+    }
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      3
+    ],
+    "REHOOK 1": null,
+    "BODY 2": [
+      4,
+      5,
+      6
+    ],
+    "CLOSING": 7,
+    "CTA": 8
+  },
+  "caption": "Nifty ended below its open, but not every share went the same way.",
+  "picks": [
+    {
+      "key": "F91",
+      "why": "Shows how the broad market and bank shares moved from the open."
+    },
+    {
+      "key": "F04",
+      "why": "Higher world oil prices could raise fuel costs for Indian companies."
+    },
+    {
+      "key": "F06",
+      "why": "Shows how investors reacted to Belrise's move into aerospace and defence."
+    },
+    {
+      "key": "F03",
+      "why": "Shows how far Patanjali Foods fell during trading, not where it closed."
+    },
+    {
+      "key": "F02",
+      "why": "Sets out how much Patanjali Foods proposed spending to buy its own shares."
+    }
+  ],
+  "plannedBy": "editorial-coordinator",
+  "engineFields": true
+}

@@ -1,0 +1,326 @@
+{
+ "facts-3d946dc9b3d4447aebe4": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-24T12:15:48+00:00",
+  "req": "build-20261224-173915-postmarket-2026-12-21-v2",
+  "attempt": "51582251107.1",
+  "reply": {
+   "id": "5ca20ad8-12ca-45a2-b5d1-8051e43a81c4",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"facts\":[{\"id\":\"F01\",\"text\":\"Patanjali Foods' board will meet on January 4, 2027, to consider revised terms for its share buyback.\",\"who\":\"Patanjali Foods shareholders\",\"sources\":[\"S01\"],\"why\":\"Buyback was put on hold on December 18 citing a sharp fall in share price.\",\"background\":\"Patanjali Foods is an FMCG company; the buyback would be of fully paid-up equity shares.\",\"compare\":\"The original buyback was approved by the board on December 16.\"},{\"id\":\"F02\",\"text\":\"Patanjali Foods had proposed to buy back shares worth up to ₹965 crore at a maximum price of ₹400 per share.\",\"who\":\"Patanjali Foods shareholders\",\"sources\":[\"S01\"],\"why\":\"\",\"background\":\"Patanjali Foods is an FMCG company; the buyback was proposed via the open market route.\",\"compare\":\"The buyback size equaled 9.98% of paid-up equity capital and free reserves.\"},{\"id\":\"F03\",\"text\":\"Patanjali Foods shares fell as much as 5.34% to a low of ₹294.60 on the BSE on Monday, December 21, 2026.\",\"who\":\"Patanjali Foods shareholders\",\"sources\":[\"S01\"],\"why\":\"The company put its ₹965 crore share buyback on hold.\",\"background\":\"Patanjali Foods is an FMCG company whose buyback was approved on December 16 and held on December 18.\",\"compare\":\"The stock traded 1.45% lower at ₹306.90 at 10:36 AM.\"},{\"id\":\"F04\",\"text\":\"Brent crude climbed 0.6% to $90.54 a barrel on Monday, December 21, 2026.\",\"who\":\"Indian investors\",\"sources\":[\"S03\",\"S04\"],\"why\":\"Iran intensified attacks on shipping and Houthi rebels targeted a Saudi Arabian port.\",\"background\":\"Brent is the global benchmark crude oil price that drives India's import bill.\",\"compare\":\"Brent rallied more than 6% last week.\"},{\"id\":\"F05\",\"text\":\"India's retail inflation accelerated to 6.17% in November 2026, exceeding the RBI's 2%-6% tolerance band for a second straight month.\",\"who\":\"Indian investors and borrowers\",\"sources\":[\"S04\"],\"why\":\"Elevated oil prices renewed concerns over India's import bill, rupee and inflation.\",\"background\":\"Retail inflation is the CPI measure the RBI targets within its 2%-6% band.\",\"compare\":\"It exceeded the RBI's 2%-6% tolerance band for a second straight month.\"},{\"id\":\"F06\",\"text\":\"Belrise Industries shares ended Monday's session, December 21, 2026, up 15.6% at ₹279, the stock's biggest single-day gain since listing.\",\"who\":\"Belrise Industries shareholders\",\"sources\":[\"S06\"],\"why\":\"Investors cheered the company's expansion into the aerospace and defence sectors.\",\"background\":\"Belrise Industries is an automotive component maker listed on Indian exchanges in May 2025.\",\"compare\":\"The stock is approximately 210% higher than its issue price of ₹90.\"},{\"id\":\"F07\",\"text\":\"Belrise Industries agreed to acquire Spanish aerostructures maker AE Group (Aercal) for approximately ₹900 crore in an all-cash deal.\",\"who\":\"Belrise Industries shareholders\",\"sources\":[\"S06\"],\"why\":\"\",\"background\":\"AE Group is a Seville-based aerostructures manufacturer; the deal is via Belrise's UK subsidiary.\",\"compare\":\"\"}]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 3553,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 784,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-58d02707531907315c0a": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-24T12:15:57+00:00",
+  "req": "build-20261224-173915-postmarket-2026-12-21-v2",
+  "attempt": "51582251107.1",
+  "reply": "{\n  \"picks\": [\n    {\"key\": \"F91\", \"why\": \"Shows how the broad market and bank shares moved from the open.\"},\n    {\"key\": \"F04\", \"why\": \"Higher world oil prices could raise fuel costs for Indian companies.\"},\n    {\"key\": \"F06\", \"why\": \"Shows how investors reacted to Belrise's move into aerospace and defence.\"},\n    {\"key\": \"F03\", \"why\": \"Shows how far Patanjali Foods fell during trading, not where it closed.\"},\n    {\"key\": \"F02\", \"why\": \"Sets out how much Patanjali Foods proposed spending to buy its own shares.\"}\n  ],\n  \"structure\": {\n    \"HOOK\": \"Nifty fell, but Belrise shares jumped\",\n    \"LOCK-IN\": {\n      \"type\": \"proof\",\n      \"text\": \"Indian retail investors saw Nifty finish down 0.65% vs open.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [3],\n      \"insight\": \"Shipping disruptions can matter to Indian investors through the world oil price.\"\n    },\n    \"REHOOK 1\": \"The oil move started with trouble at sea.\",\n    \"BODY 2\": {\n      \"slides\": [4, 5, 6],\n      \"insight\": \"Belrise's closing gain and Patanjali Foods' intraday low tell different stories; a proposed buyback is not a market price.\"\n    },\n    \"CLOSING\": \"Indian investors can watch whether shipping disruptions persist, because dearer oil could raise fuel costs.\",\n    \"CTA\": \"Follow The Rupee Magazine for the next market close.\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F91\",\n      \"who\": \"Indian retail investors\",\n      \"heading\": \"Nifty fell, but Belrise shares jumped\",\n      \"dek\": \"Indian retail investors saw the broader market finish below its opening mark.\",\n      \"block\": \"para\",\n      \"copy\": [\"The market close and individual stock moves can tell different stories.\"],\n      \"picture\": {\n        \"subject\": \"An Indian stock exchange trading screen with all text and figures out of focus\",\n        \"kind\": \"market\",\n        \"why\": \"Places the broad market and individual shares in the same trading session.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F91\",\n      \"who\": \"Indian retail investors\",\n      \"heading\": \"Nifty, Sensex and Bank Nifty finish below their opens\",\n      \"dek\": \"Indian retail investors saw Nifty finish down 0.65% vs open.\",\n      \"block\": \"rows\",\n      \"picture\": {\n        \"subject\": \"Stock exchange monitors with unreadable market displays\",\n        \"kind\": \"market\",\n        \"why\": \"Shows the market behind the exchange figures.\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F04\",\n      \"who\": \"Indian investors\",\n      \"heading\": \"Brent climbs to $90.54 a barrel\",\n      \"dek\": \"Indian investors saw the world oil price climb as Iran intensified attacks on shipping.\",\n      \"block\": \"para\",\n      \"copy\": [\"The oil move started with trouble at sea.\"],\n      \"picture\": {\n        \"subject\": \"A crude oil tanker at sea with no visible lettering\",\n        \"kind\": \"product\",\n        \"why\": \"Connects the oil price to the shipping disruption.\"\n      }\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F06\",\n      \"who\": \"Belrise Industries shareholders\",\n      \"heading\": \"Belrise Industries shares close at ₹279\",\n      \"dek\": \"Belrise Industries shareholders saw investors welcome the company's expansion into aerospace and defence.\",\n      \"block\": \"para\",\n      \"copy\": [\"It was the stock's biggest single-day gain since listing.\"],\n      \"picture\": {\n        \"subject\": \"An unmarked aircraft component\",\n        \"kind\": \"product\",\n        \"why\": \"Shows one of the sectors Belrise is expanding into.\"\n      }\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F03\",\n      \"who\": \"Patanjali Foods shareholders\",\n      \"heading\": \"Patanjali Foods shares touch ₹294.60 during trading\",\n      \"dek\": \"Patanjali Foods shareholders saw a low during the session, not a closing price.\",\n      \"block\": \"para\",\n      \"copy\": [\"The shares had traded above that low earlier in the morning.\"],\n      \"picture\": {\n        \"subject\": \"A BSE trading display with all text and figures blurred\",\n        \"kind\": \"market\",\n        \"why\": \"Shows the exchange where the shares hit their session low.\"\n      }\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F02\",\n      \"who\": \"Patanjali Foods shareholders\",\n      \"heading\": \"Patanjali Foods proposes a ₹965 crore buyback cap\",\n      \"dek\": \"Patanjali Foods shareholders saw a proposal for the company to buy back its own shares.\",\n      \"block\": \"numbered\",\n      \"items\": [\"Purchases through the open market\", \"Maximum price of ₹400 per share\", \"Spending cap, not a final bill\"],\n      \"picture\": {\n        \"subject\": \"Patanjali Foods cooking oil bottles turned away from the camera\",\n        \"kind\": \"product\",\n        \"why\": \"Shows a product made by the company behind the proposal.\"\n      }\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F04\",\n      \"who\": \"Indian investors\",\n      \"heading\": \"Oil shipping disruptions put fuel costs in focus\",\n      \"dek\": \"Indian investors can watch whether shipping disruptions persist, because dearer oil could raise fuel costs.\",\n      \"block\": \"bullets\",\n      \"items\": [\"Disruptions at sea\", \"The next move in oil\"],\n      \"picture\": {\n        \"subject\": \"An oil tanker approaching a port with no readable signage\",\n        \"kind\": \"place\",\n        \"why\": \"Shows where shipping disruptions can affect oil deliveries.\"\n      }\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F91\",\n      \"who\": \"Indian retail investors\",\n      \"heading\": \"Follow The Rupee Magazine for the next market close.\",\n      \"dek\": \"Indian retail investors get the market moves in plain words.\",\n      \"picture\": {\n        \"subject\": \"The exterior of an Indian stock exchange with signage out of frame\",\n        \"kind\": \"place\",\n        \"why\": \"Keeps the follow slide tied to the Indian market.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine for what moves oil and shares.\",\n    \"last\": \"Follow The Rupee Magazine for the next market close.\"\n  },\n  \"caption\": \"Nifty ended below its open, but not every share went the same way.\"\n}"
+ },
+ "plan-e825554de8c75c12aadc": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-24T12:16:43+00:00",
+  "req": "build-20261224-173915-postmarket-2026-12-21-v2",
+  "attempt": "51582251107.1",
+  "reply": "{\n  \"slides\": [\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F04\",\n      \"who\": \"Indian investors\",\n      \"heading\": \"Brent climbed as attacks disrupted shipping\",\n      \"dek\": \"Indian investors can watch whether the world oil price stays high, as fuel could cost more.\",\n      \"block\": \"bullets\",\n      \"items\": [\"Disruptions at sea\", \"The next move in oil\"],\n      \"picture\": {\n        \"subject\": \"An oil tanker approaching a port with no readable signage\",\n        \"kind\": \"place\",\n        \"why\": \"Shows where shipping disruptions can affect oil deliveries.\"\n      }\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F91\",\n      \"who\": \"Indian retail investors\",\n      \"heading\": \"Follow The Rupee Magazine to see where shares close.\",\n      \"dek\": \"Indian retail investors get the market moves in plain words.\",\n      \"picture\": {\n        \"subject\": \"The exterior of an Indian stock exchange with signage out of frame\",\n        \"kind\": \"place\",\n        \"why\": \"Keeps the follow slide tied to the Indian market.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine for what moves oil and shares.\",\n    \"last\": \"Follow The Rupee Magazine to see where shares close.\"\n  }\n}"
+ },
+ "slides-daf8ea8643d1417402be": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-24T12:17:02+00:00",
+  "req": "build-20261224-173915-postmarket-2026-12-21-v2",
+  "attempt": "51582251107.1",
+  "reply": [
+   {
+    "2": {
+     "layout": "corner-stack",
+     "kicker": "Market close",
+     "heading": "Nifty, Sensex and Bank Nifty finish below their opens",
+     "dek": "Indian retail investors saw Nifty finish down 0.65% vs open.",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "Nifty 50",
+       "value": "25,562.55",
+       "change": "-0.65% vs open"
+      },
+      {
+       "name": "Sensex",
+       "value": "83,277.82",
+       "change": "-0.40% vs open"
+      },
+      {
+       "name": "Bank Nifty",
+       "value": "62,906.95",
+       "change": "-1.39% vs open"
+      }
+     ],
+     "picture": {
+      "subject": "the BSE closing bell screen and trading floor on Monday",
+      "kind": "market",
+      "why": "the three indices all fell from their opening levels, so the screen shows the close itself",
+      "medium": "editorial news illustration"
+     },
+     "art": "wide view of an Indian stock exchange trading floor at close, large curved screen glowing over traders' desks, warm evening light, no readable text on the screen, grounded on the floor",
+     "motif": "the closing bell",
+     "answers": {
+      "what": "Nifty 50 closed at 25,562.55, Sensex at 83,277.82 and Bank Nifty at 62,906.95, each below its open on 21 December 2026",
+      "why": null,
+      "care": "retail investors' equity holdings sit in these indexes, and Bank Nifty fell the most of the three",
+      "compared_with": "each index's opening level",
+      "fact": "F91"
+     }
+    },
+    "3": {
+     "layout": "split-horizontal",
+     "kicker": "Crude oil",
+     "heading": "Brent climbs to $90.54 a barrel",
+     "dek": "Indian investors saw the world oil price climb as Iran intensified attacks on shipping.",
+     "block": "para",
+     "copy": [
+      "Houthi rebels also targeted a Saudi Arabian port, pushing Brent up 0.6% on Monday. Your petrol and diesel bills could feel the heat."
+     ],
+     "picture": {
+      "subject": "an oil tanker on a busy shipping lane with port cranes behind",
+      "kind": "place",
+      "why": "attacks on shipping are the cause the fact gives for the oil price rise",
+      "medium": "editorial news illustration"
+     },
+     "art": "large crude oil tanker moving through a narrow shipping lane at dusk, port cranes in soft focus behind, red-orange sky, steel deck catching light, no flags or lettering",
+     "motif": "oil drum",
+     "answers": {
+      "what": "Brent crude climbed 0.6% to $90.54 a barrel on Monday, 21 December 2026",
+      "why": "Iran intensified attacks on shipping and Houthi rebels targeted a Saudi Arabian port",
+      "care": "world oil price is the input for Indian fuel, which could cost more and add to household bills",
+      "compared_with": "the previous price level",
+      "fact": "F04"
+     }
+    },
+    "4": {
+     "layout": "centered-poster",
+     "kicker": "Belrise Industries",
+     "heading": "Belrise Industries shares close at ₹279",
+     "dek": "Belrise Industries shareholders saw investors welcome the company's expansion into aerospace and defence.",
+     "block": "para",
+     "copy": [
+      "The stock ended up 15.6% at ₹279 on Monday, its biggest single-day gain since listing."
+     ],
+     "picture": {
+      "subject": "an aircraft fuselage section with rivet lines and a wing frame in a hangar",
+      "kind": "product",
+      "why": "the company's aerospace expansion is the reason the fact gives for the share gain",
+      "medium": "editorial news illustration"
+     },
+     "art": "aircraft wing frame and fuselage section inside a bright manufacturing hangar, technicians' tools on a bench, cool blue daylight, no logos or writing",
+     "motif": "rivet line",
+     "answers": {
+      "what": "Belrise Industries shares ended Monday up 15.6% at ₹279, the stock's biggest single-day gain since listing",
+      "why": "investors cheered the company's expansion into aerospace and defence sectors",
+      "care": "shareholders saw the gain in one session, the largest the stock has had since listing",
+      "compared_with": "the previous close on 21 December 2026",
+      "fact": "F06"
+     }
+    },
+    "5": {
+     "layout": "inset-zoom",
+     "kicker": "Patanjali Foods",
+     "heading": "Patanjali Foods shares touch ₹294.60 during trading",
+     "dek": "Patanjali Foods shareholders saw a low during the session, not a closing price.",
+     "block": "para",
+     "copy": [
+      "The FMCG company's stock dropped as much as 5.34% to that low on the BSE. By 10:36 AM it was 1.45% lower at ₹306.90."
+     ],
+     "picture": {
+      "subject": "bottles of edible oil and packaged staples on a shop shelf",
+      "kind": "product",
+      "why": "the company sells packaged food, and its stock move is the story here",
+      "medium": "editorial news illustration"
+     },
+     "art": "close view of cooking oil bottles and packs of staples lined on an Indian grocery shelf, warm shop light, clear labels without readable words, one focus bottle in front",
+     "motif": "oil bottle",
+     "answers": {
+      "what": "Patanjali Foods shares fell as much as 5.34% to a low of ₹294.60 on the BSE on Monday, 21 December 2026",
+      "why": null,
+      "care": "shareholders should read the figure as a session low, while the stock was later 1.45% lower at ₹306.90",
+      "compared_with": "the previous close, with the 10:36 AM price down 1.45%",
+      "fact": "F03"
+     }
+    },
+    "6": {
+     "layout": "diagonal",
+     "kicker": "Patanjali Foods buyback",
+     "heading": "Patanjali Foods proposes a ₹965 crore buyback cap",
+     "dek": "Patanjali Foods shareholders saw a proposal for the company to buy back its own shares.",
+     "block": "numbered",
+     "items": [
+      "The company proposes to cap the buyback at ₹965 crore.",
+      "It plans to spend up to ₹400 per share.",
+      "That size equals 9.98% of paid-up equity capital and free reserves."
+     ],
+     "picture": {
+      "subject": "a plant for refining cooking oil with steel storage tanks",
+      "kind": "place",
+      "why": "the buyback is about an FMCG company's shares, so its plant stands for the business",
+      "medium": "editorial news illustration"
+     },
+     "art": "wide shot of an edible oil refinery with steel storage tanks and pipes, early morning light, a worker's figure small in the frame, no signage or letters",
+     "motif": "storage tank",
+     "answers": {
+      "what": "Patanjali Foods proposed a buyback of shares worth up to ₹965 crore at a maximum of ₹400 per share",
+      "why": null,
+      "care": "shareholders could sell back shares to the company if the proposal goes ahead, and ₹965 crore equals 9.98% of paid-up equity capital and free reserves",
+      "compared_with": "paid-up equity capital and free reserves",
+      "fact": "F02"
+     }
+    },
+    "7": {
+     "layout": "statement",
+     "kicker": "What to watch",
+     "heading": "Brent climbed as attacks disrupted shipping",
+     "dek": "Indian investors can watch whether the world oil price stays high, as fuel could cost more.",
+     "block": "bullets",
+     "bullets": [
+      "Watch Brent crude stay above its Monday level.",
+      "Watch fuel pump prices for any rise."
+     ],
+     "picture": {
+      "subject": "a fuel filling nozzle at an Indian petrol pump",
+      "kind": "product",
+      "why": "fuel prices are what the reader will feel next from a higher oil price",
+      "medium": "editorial news illustration"
+     },
+     "art": "close shot of a petrol pump nozzle resting in its holster at a roadside Indian filling station, dusty evening light, meter in soft focus with no readable digits",
+     "motif": "fuel nozzle",
+     "answers": {
+      "what": "Brent rose as attacks on shipping disrupted oil flows",
+      "why": "Iran intensified attacks on shipping and Houthi rebels targeted a Saudi Arabian port",
+      "care": "a higher world oil price could raise what Indian households pay for fuel",
+      "compared_with": null,
+      "fact": "F04"
+     }
+    }
+   },
+   {
+    "input_tokens": 2064,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 2047,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-474ba444afa076effb03": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-24T12:17:18+00:00",
+  "req": "build-20261224-173915-postmarket-2026-12-21-v2",
+  "attempt": "51582251107.1",
+  "reply": [
+   {
+    "5": {
+     "copy": [
+      "The snack maker's stock dropped as much as 5.34% of its value to that low on the BSE. By 10:36 AM it was 1.45% lower at ₹306.90."
+     ]
+    },
+    "6": {
+     "items": [
+      "The buyback is capped at ₹965 crore.",
+      "It comes at a maximum of ₹400 per share.",
+      "The size equals 9.98% of paid-up equity capital and free reserves."
+     ]
+    }
+   },
+   {
+    "input_tokens": 1372,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 512,
+    "output_tokens": 102,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-9f4e59718208d63ed2ad": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-24T12:17:27+00:00",
+  "req": "build-20261224-173915-postmarket-2026-12-21-v2",
+  "attempt": "51582251107.1",
+  "reply": [
+   {
+    "6": {
+     "items": [
+      "The company would buy its own shares in the market — a buyback.",
+      "It would offer a maximum of ₹400 per share.",
+      "That equals 9.98% of its paid-up equity capital and free reserves."
+     ]
+    }
+   },
+   {
+    "input_tokens": 614,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 768,
+    "output_tokens": 57,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "creative-85fd58642c7864b54ab2": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2026-12-24T12:17:45+00:00",
+  "req": "build-20261224-173915-postmarket-2026-12-21-v2",
+  "attempt": "51582251107.1",
+  "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"Post-market 21 Dec: Nifty 50 closed at 25,562.55, -0.65% vs its open. Sensex -0.40% and Bank Nifty -1.39% vs open. A soft sag, not a crash, so the field stays bright.\",\"news\":\"Belrise Industries closed up 15.6% at ₹279, its biggest single-day gain since listing: one strong leap above a sagging market.\",\"brand\":\"Editor bookmark 20261128-191440-shots-42 (dancer with looping ribbons; editor's note asks whether your portfolio is dancing to the news).\",\"sector\":\"No sector colour. Teal is the riser (Belrise, Brent up), raspberry is the faller (the indices, the Patanjali low).\",\"moment\":\"Post-market without dusk: flat, clear turquoise stage light, no gradient sky and no night.\",\"hook_word\":\"'jumps' sits in deep teal on turquoise (about 5.4:1); the rest of the claim is violet ink (about 11:1).\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0558\"],\"how\":\"p0558: turquoise 73D2DE lifted to 8EDCE4 as the cover field; raspberry D81159 softened to E23A7A for paint and deepened to 9B0F45 for text; teal 218380 darkened to 0B5654 for rises. Its yellow is dropped because yellow and gold were on recent posts. Lilac is added as the quiet partner.\"},\"theme\":\"turquoise-stage-raspberry-ribbon\",\"accent\":\"#E23A7A\",\"accent_text\":\"#9B0F45\",\"accent_hi\":\"#F0689A\",\"counter\":\"#12908A\",\"counter_text\":\"#0B5654\",\"counter_hi\":\"#3DB5AE\",\"gain\":\"#0B5654\",\"loss\":\"#9B0F45\",\"ground\":[\"#F8F6FC\",\"#E6DFF6\",\"#DDF3F5\"],\"base\":\"#F8F6FC\",\"type\":\"#1B1430\",\"type_soft\":\"#46405C\",\"scrim\":\"rgba(248,246,252,0.92)\",\"hairline\":\"rgba(27,20,48,0.16)\",\"roles\":{\"stage\":{\"hex\":\"#8EDCE4\",\"role\":\"Cover a FIELD and the stage paint in the series art; ink about 11:1, gain and loss text both above 5:1.\"},\"lilac_field\":{\"hex\":\"#D9CCF2\",\"role\":\"Cover c FIELD (seamless studio backdrop) and secondary art paint; ink above 11:1.\"},\"raspberry\":{\"hex\":\"#E23A7A\",\"role\":\"OBJECT paint only: the sagging ribbon or cushion that stands for the index. Never small text.\"},\"raspberry_text\":{\"hex\":\"#9B0F45\",\"role\":\"Every fall as text: -0.65%, -0.40%, -1.39% vs open, and the Patanjali low of ₹294.60.\"},\"teal\":{\"hex\":\"#12908A\",\"role\":\"OBJECT paint only: the dancer's costume or the coil spring, the thing that rises.\"},\"teal_text\":{\"hex\":\"#0B5654\",\"role\":\"Every rise as text: Belrise +15.6%, Brent +0.6%.\"}},\"chromeColors\":{\"swipe\":\"#1B1430\",\"wordmark\":\"#1B1430\",\"date\":\"#1B1430\",\"note\":\"Violet-ink chrome on every slide, with no box behind Swipe. Both cover fields are light enough for ink.\"},\"explainer\":{\"ground\":[\"#F8F6FC\",\"#DDF3F5\"],\"type\":\"#1B1430\",\"type_soft\":\"#46405C\",\"accent_role\":\"9B0F45 for falls\",\"counter_role\":\"0B5654 for rises\",\"hairline\":\"rgba(27,20,48,0.16)\"},\"seedream\":\"Flat contemporary editorial illustration, smooth simplified figure with long elegant limbs, clean curved shapes, broad looping ribbon, very light paper grain, no outlines, large areas of empty flat colour. Palette: turquoise #8EDCE4 field, deep teal #12908A, raspberry #E23A7A, soft lilac #B79BE8, violet ink #1B1430. No text, no letters, no logos.\",\"seedream_c\":\"Real studio still-life photograph, seamless pale lilac #D9CCF2 backdrop, one large soft key light from the left, crisp material detail, gentle contact shadow, teal enamel and raspberry fabric as the only strong colours. No text, no letters, no logos.\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#8EDCE4\",\"accent\":\"#E23A7A\"},\"note\":\"Cover a: turquoise stage, teal dancer, raspberry ribbon, ink type. Cover c: ground becomes lilac #D9CCF2 with a teal spring on a raspberry cushion.\"},\"2\":{\"palette\":{\"ground\":\"#F8F6FC\",\"accent\":\"#9B0F45\"}},\"3\":{\"palette\":{\"ground\":\"#DDF3F5\",\"accent\":\"#0B5654\"}},\"4\":{\"palette\":{\"ground\":\"#E6DFF6\",\"accent\":\"#0B5654\"}},\"5\":{\"palette\":{\"ground\":\"#F8F6FC\",\"accent\":\"#9B0F45\"}},\"6\":{\"palette\":{\"ground\":\"#E6DFF6\",\"accent\":\"#0B5654\"}},\"7\":{\"palette\":{\"ground\":\"#DDF3F5\",\"accent\":\"#0B5654\"}},\"8\":{\"palette\":{\"ground\":\"#F8F6FC\",\"accent\":\"#9B0F45\"}}},\"rhythm\":\"1 turquoise · 2 paper · 3 aqua wash · 4 lilac · 5 paper · 6 lilac · 7 aqua wash · 8 paper\",\"rejected\":\"Cream and butter yellow (evening 11 Dec), pale green and dark green (10 and 9 Dec), navy with gold (midday 11 Dec), and peach, pink and cobalt (evening 16 Dec) all rest. Saffron for Patanjali was rejected because it would be a third signal colour.\",\"approved\":[\"#1B1430\",\"#46405C\",\"#8EDCE4\",\"#D9CCF2\",\"#F8F6FC\",\"#E6DFF6\",\"#DDF3F5\",\"#E23A7A\",\"#9B0F45\",\"#12908A\",\"#0B5654\",\"#B79BE8\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The leap over the sagging ribbon\",\"idea\":\"One dancer leaps high while the broad ribbon in her hand sags to the floor. The ribbon is the Nifty slipping below its open; the leap is Belrise.\",\"beats\":\"Read the claim, see the leap, follow the ribbon down to the floor, then read the dek for the two facts.\",\"alt\":\"Illustration of a dancer in teal leaping across a turquoise stage while a wide raspberry ribbon trails from her hand and sags to the floor.\",\"art\":{\"prompt\":\"Flat contemporary editorial illustration, vertical 4:5 poster. One large stylised dancer with long elegant limbs, wearing a deep teal costume, caught in a high wide leap in the lower middle and right of the frame, legs stretched, one arm raised toward the upper right edge. From her other hand trails one very broad raspberry pink ribbon that sweeps left in a big curve and sags heavily down toward the floor, a single continuous band as wide as her torso. Soft lilac shadow shape on the floor beneath her. Plain flat turquoise #8EDCE4 background. The top 38 percent of the frame at left and centre is completely empty flat turquoise, and the bottom 18 percent is empty flat turquoise. The figure is an invented character with simplified features. Smooth curved shapes, no outlines, very light paper grain. No text, no letters, no logos, no numbers, no charts.\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-42/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"21 December · Close\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Nifty slips,\",\"Belrise *jumps*\",\"15.6%.\"],\"x\":60,\"y\":222,\"w\":800,\"size\":96,\"ink\":\"type\",\"emph\":\"gain\"},\"dek\":{\"lines\":[\"Nifty lost 0.65% from open to close.\",\"Belrise had its best day since listing.\"],\"x\":60,\"y\":1130,\"w\":900,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Flat editorial illustration with a dancer and one ribbon\",\"kept\":\"The bookmark's long-limbed dancer, looping ribbon and generous plain ground\",\"fresh\":\"One broad ribbon that sags like a tired index, a leap instead of a twirl, a turquoise stage, and clear space for the type\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"The dancer bookmark fits the news best, but its figure and ribbons fill the frame, so the claim would sit on busy art. It serves as taste, and the new picture leaves room for the words.\",\"taste\":{\"from\":\"20261128-191440-shots-42\",\"took\":\"The dancer with a looping ribbon on a plain ground, and the editor's note about a portfolio dancing to the news\"}}},\"motion\":{\"action\":\"The broad raspberry ribbon slowly swells and sinks along its whole length in one steady repeating wave while the dancer holds her leap.\",\"still\":\"The dancer's body, the turquoise ground, and the label, claim and dek fields stay still.\"},\"echo\":{\"element\":\"The teal dancer with the raspberry ribbon\",\"s3\":\"She stands braced on the floor, hauling the ribbon upward hand over hand, as Brent climbs.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"The spring on the sagging cushion\",\"idea\":\"A tall steel coil spring stands at full stretch on a cushion that sags under it. The cushion is the soft market; the spring is Belrise's jump.\",\"beats\":\"Read the claim, see the spring at full stretch, notice the cushion giving way beneath it, then read the dek.\",\"alt\":\"Studio photograph of a large teal coil spring standing upright on a sagging raspberry cushion against a pale lilac backdrop.\",\"art\":{\"prompt\":\"Real studio still-life photograph, vertical 4:5. One very large heavy-duty vehicle suspension coil spring in glossy deep teal enamel, standing upright and fully extended, placed right of centre in the middle of the frame. It stands on a wide, plump raspberry pink fabric cushion that sags deeply in the middle under the weight, with soft folds and visible weave. Seamless pale lilac #D9CCF2 backdrop and floor, one large soft key light from the left, gentle contact shadow, crisp metal highlights. The top 38 percent of the frame at left and centre is empty plain lilac backdrop, and the bottom 18 percent is empty plain lilac floor. Only these two objects. No text, no letters, no logos, no numbers, no people.\",\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"21 December · Close\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Nifty sags,\",\"Belrise *springs*\",\"up 15.6%.\"],\"x\":60,\"y\":222,\"w\":860,\"size\":96,\"ink\":\"type\",\"emph\":\"gain\"},\"dek\":{\"lines\":[\"Nifty lost 0.65% from open to close.\",\"Belrise had its best day since listing.\"],\"x\":60,\"y\":1130,\"w\":900,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Studio still-life photograph\",\"kept\":\"The taste sheet's single bold object on a clean coloured ground\",\"fresh\":\"An industrial spring on soft fabric, hard against soft, in teal and raspberry on lilac\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"The wild option is a new photograph, so no bookmark is used as its base.\",\"taste\":{\"from\":\"20261130-173110-shots-02\",\"took\":\"One oversized everyday object, lit cleanly and left alone on a plain ground\"}}},\"motion\":{\"action\":\"The large teal spring slowly compresses a little and stretches back to full height where it stands, in one steady repeating breath.\",\"still\":\"The lilac backdrop, the floor, and the label, claim and dek fields stay still.\"},\"echo\":{\"element\":\"The teal coil spring\",\"s3\":\"It lies tilted under a plain unmarked oil drum, pushing the drum upward, as Brent climbs.\"}}],\"chosen\":\"a\",\"why\":\"The dancer shows both halves of the news in one picture: the ribbon sags while she leaps. It also answers the editor's own note on the dancer bookmark, and a broad waving ribbon is a movement that films well.\"},\"strategy\":\"## Idea\\nA market that sagged and one share that leapt. The ribbon is the Nifty, the dancer is Belrise.\\n\\n## Why this picture tells the news\\n- Nifty closed 0.65% below its open, so the ribbon sags to the floor. It does not snap or crash.\\n- Belrise closed up 15.6% at ₹279, its biggest single-day gain since listing, so the dancer is at the top of her leap.\\n- The index figures are measured against the open, not the previous close. Every slide that uses them must say so.\\n\\n## Leader faces\\n- Baba Ramdev and Acharya Balkrishna, for Patanjali Foods. Use a real, credited photo of the two together on slide 6, the buyback slide.\\n- They stay off the cover because its claim is about Nifty and Belrise. Their faces there would suggest the jump was Patanjali's.\\n- No photo file came with this brief, so the engine needs to source one. Never render either man with AI.\\n\\n## Palette story\\n- Turquoise stage, violet ink, lilac and aqua papers. The recent creams, greens, navy and peach rest.\\n- Teal always means up. Raspberry always means down. Neither is used as decoration in text.\\n\\n## What each slide carries\\n- **2:** The ribbon alone, lying low. Three closes with their falls vs open, in raspberry text.\\n- **3:** The dancer returns, feet planted, hauling the ribbon up. Brent up 0.6% to $90.54, in teal.\\n- **4:** ₹279 as the hero number on lilac, +15.6% in teal, with a short curl of ribbon rising beside it.\\n- **5:** ₹294.60 in raspberry, labelled as the day's low on the BSE and not the close.\\n- **6:** The real leader photo. Up to ₹965 crore, at a maximum of ₹400 per share, described as a proposal.\\n- **7:** The ribbon stretched taut across the slide: will oil stay high?\\n- **8:** The ribbon at rest, quiet paper ground, the follow line.\\n\\n## Check before publishing\\n- The Iran shipping attacks (slides 3 and 7) and Belrise's aerospace and defence expansion (slide 4) are in the planner's lines but not in the verified facts. Source them or soften them.\"}"
+ },
+ "creative-6f7141a0b6b39ff6eb05": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2026-12-24T12:19:37+00:00",
+  "req": "build-20261224-173915-postmarket-2026-12-21-v2",
+  "attempt": "51582251107.1",
+  "reply": "{\"cover_spec\": {\"options\": [{\"id\": \"a\", \"claim\": {\"lines\": [\"Nifty slips,\", \"Belrise *jumps*\", \"by 15.6%.\"]}}]}}"
+ }
+}

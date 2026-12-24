@@ -1,0 +1,151 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Post-market 21 Dec: Nifty 50 closed at 25,562.55, -0.65% vs its open. Sensex -0.40% and Bank Nifty -1.39% vs open. A soft sag, not a crash, so the field stays bright.",
+  "news": "Belrise Industries closed up 15.6% at ₹279, its biggest single-day gain since listing: one strong leap above a sagging market.",
+  "brand": "Editor bookmark 20261128-191440-shots-42 (dancer with looping ribbons; editor's note asks whether your portfolio is dancing to the news).",
+  "sector": "No sector colour. Teal is the riser (Belrise, Brent up), raspberry is the faller (the indices, the Patanjali low).",
+  "moment": "Post-market without dusk: flat, clear turquoise stage light, no gradient sky and no night.",
+  "hook_word": "'jumps' sits in deep teal on turquoise (about 5.4:1); the rest of the claim is violet ink (about 11:1)."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0558"
+  ],
+  "how": "p0558: turquoise 73D2DE lifted to 8EDCE4 as the cover field; raspberry D81159 softened to E23A7A for paint and deepened to 9B0F45 for text; teal 218380 darkened to 0B5654 for rises. Its yellow is dropped because yellow and gold were on recent posts. Lilac is added as the quiet partner."
+ },
+ "theme": "turquoise-stage-raspberry-ribbon",
+ "accent": "#E23A7A",
+ "accent_text": "#9B0F45",
+ "accent_hi": "#F0689A",
+ "counter": "#12908A",
+ "counter_text": "#0B5654",
+ "counter_hi": "#3DB5AE",
+ "gain": "#0B5654",
+ "loss": "#9B0F45",
+ "ground": [
+  "#F8F6FC",
+  "#E6DFF6",
+  "#DDF3F5"
+ ],
+ "base": "#F8F6FC",
+ "type": "#1B1430",
+ "type_soft": "#46405C",
+ "scrim": "rgba(248,246,252,0.92)",
+ "hairline": "rgba(27,20,48,0.16)",
+ "roles": {
+  "stage": {
+   "hex": "#8EDCE4",
+   "role": "Cover a FIELD and the stage paint in the series art; ink about 11:1, gain and loss text both above 5:1."
+  },
+  "lilac_field": {
+   "hex": "#D9CCF2",
+   "role": "Cover c FIELD (seamless studio backdrop) and secondary art paint; ink above 11:1."
+  },
+  "raspberry": {
+   "hex": "#E23A7A",
+   "role": "OBJECT paint only: the sagging ribbon or cushion that stands for the index. Never small text."
+  },
+  "raspberry_text": {
+   "hex": "#9B0F45",
+   "role": "Every fall as text: -0.65%, -0.40%, -1.39% vs open, and the Patanjali low of ₹294.60."
+  },
+  "teal": {
+   "hex": "#12908A",
+   "role": "OBJECT paint only: the dancer's costume or the coil spring, the thing that rises."
+  },
+  "teal_text": {
+   "hex": "#0B5654",
+   "role": "Every rise as text: Belrise +15.6%, Brent +0.6%."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#1B1430",
+  "wordmark": "#1B1430",
+  "date": "#1B1430",
+  "note": "Violet-ink chrome on every slide, with no box behind Swipe. Both cover fields are light enough for ink."
+ },
+ "explainer": {
+  "ground": [
+   "#F8F6FC",
+   "#DDF3F5"
+  ],
+  "type": "#1B1430",
+  "type_soft": "#46405C",
+  "accent_role": "9B0F45 for falls",
+  "counter_role": "0B5654 for rises",
+  "hairline": "rgba(27,20,48,0.16)"
+ },
+ "seedream": "Flat contemporary editorial illustration, smooth simplified figure with long elegant limbs, clean curved shapes, broad looping ribbon, very light paper grain, no outlines, large areas of empty flat colour. Palette: turquoise #8EDCE4 field, deep teal #12908A, raspberry #E23A7A, soft lilac #B79BE8, violet ink #1B1430. No text, no letters, no logos.",
+ "seedream_c": "Real studio still-life photograph, seamless pale lilac #D9CCF2 backdrop, one large soft key light from the left, crisp material detail, gentle contact shadow, teal enamel and raspberry fabric as the only strong colours. No text, no letters, no logos.",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#8EDCE4",
+    "accent": "#E23A7A"
+   },
+   "note": "Cover a: turquoise stage, teal dancer, raspberry ribbon, ink type. Cover c: ground becomes lilac #D9CCF2 with a teal spring on a raspberry cushion."
+  },
+  "2": {
+   "palette": {
+    "ground": "#F8F6FC",
+    "accent": "#9B0F45"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#DDF3F5",
+    "accent": "#0B5654"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#E6DFF6",
+    "accent": "#0B5654"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#F8F6FC",
+    "accent": "#9B0F45"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#E6DFF6",
+    "accent": "#0B5654"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#DDF3F5",
+    "accent": "#0B5654"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#F8F6FC",
+    "accent": "#9B0F45"
+   }
+  }
+ },
+ "rhythm": "1 turquoise · 2 paper · 3 aqua wash · 4 lilac · 5 paper · 6 lilac · 7 aqua wash · 8 paper",
+ "rejected": "Cream and butter yellow (evening 11 Dec), pale green and dark green (10 and 9 Dec), navy with gold (midday 11 Dec), and peach, pink and cobalt (evening 16 Dec) all rest. Saffron for Patanjali was rejected because it would be a third signal colour.",
+ "approved": [
+  "#1B1430",
+  "#46405C",
+  "#8EDCE4",
+  "#D9CCF2",
+  "#F8F6FC",
+  "#E6DFF6",
+  "#DDF3F5",
+  "#E23A7A",
+  "#9B0F45",
+  "#12908A",
+  "#0B5654",
+  "#B79BE8"
+ ],
+ "madeBy": "creative-director"
+}

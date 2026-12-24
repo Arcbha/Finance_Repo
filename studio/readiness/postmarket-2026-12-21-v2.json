@@ -4,9 +4,9 @@
  "at": "2026-12-24T17:45+05:30",
  "model_calls": 0,
  "commit": {
-  "sha": "b9b3c67f",
-  "subject": "build-now: running build-20261224-173915-postmarket-2026-12-21-v2",
-  "date": "2026-12-24T17:44:15+05:30"
+  "sha": "726b3596",
+  "subject": "job postmarket-2026-12-21-v2: start — /postmarket 2026-12-21",
+  "date": "2026-12-24T17:45:20+05:30"
  },
  "deployed": {
   "PR 4 · execution limits (Sol/Sonnet/Opus)": true,
@@ -156,15 +156,9 @@
  },
  "providers": {
   "deepseek": {
-   "key": true,
-   "balance": {
-    "balance": {
-     "currency": "USD",
-     "total": "6.54"
-    }
-   },
-   "ok": true,
-   "note": ""
+   "key": false,
+   "ok": null,
+   "note": "no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)"
   },
   "claude": {
    "tokens": [
@@ -277,6 +271,7 @@
  "classification": "optimised trial",
  "not_active": [],
  "warnings": [
+  "DeepSeek: no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)",
   "market data: before 16:00 IST: the post-market edition starts at 16:00 (mode enforce)"
  ]
 }

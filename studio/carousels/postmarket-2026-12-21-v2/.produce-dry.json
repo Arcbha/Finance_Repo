@@ -1,0 +1,23 @@
+{
+  "step": "dry",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 106.6,
+      "rc": 0
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-21-v2/carousel.json": "c2d68db4ec51a816e3c4dccce7aec32e273236791340cfb19f204332ff700132",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/postmarket-2026-12-21-v2-cover/cover-spec.json": "d885c88888c9d46429ee84b90cfd3345b467101b850f0456d8c289f391ff9150",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-21-v2/color.json": "ac180a797ec7c15cec03eabd45836b9573abcd41689c3ae0727f58b762f38652"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-21-v2/.dry-run.json": "9d94625290a169ae102130523e500f37c1f19da3303cea46536878121f7ff86f"
+  },
+  "at": "2026-12-24T12:21:42+00:00",
+  "req": "build-20261224-173915-postmarket-2026-12-21-v2",
+  "attempt": "51582251107.1"
+}

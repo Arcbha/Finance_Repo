@@ -1,18 +1,44 @@
 {
- "id": "postmarket-2026-12-21-v2",
- "started": "2026-12-24T12:15:20Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-24T12:15:20Z",
-   "note": "/postmarket 2026-12-21"
+  "id": "postmarket-2026-12-21-v2",
+  "started": "2026-12-24T12:15:20Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-24T12:15:20Z",
+      "note": "/postmarket 2026-12-21"
+    }
+  ],
+  "command": "/postmarket 2026-12-21",
+  "pipeline": "carousel",
+  "status": "open",
+  "stage": "start",
+  "updated": "2026-12-24T12:15:20Z",
+  "branch": "main",
+  "where": "github",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 2.0,
+        "weekly_pct": 0.0,
+        "minutes": 1.8
+      }
+    },
+    "tokens": {
+      "input": 4,
+      "output": 12458,
+      "cache_read": 649,
+      "cache_write": 20953,
+      "total": 34064
+    },
+    "minutes": 1.8,
+    "failovers": 0,
+    "finished": "2026-12-24T12:19:46+00:00",
+    "kind": "postmarket"
   }
- ],
- "command": "/postmarket 2026-12-21",
- "pipeline": "carousel",
- "status": "open",
- "stage": "start",
- "updated": "2026-12-24T12:15:20Z",
- "branch": "main",
- "where": "github"
 }
