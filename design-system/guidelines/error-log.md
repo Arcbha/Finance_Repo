@@ -2071,9 +2071,65 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - **Rule:** a post whose job was marked done during the run is found, new file or not.
 - **Check:** `engine/test_signed_off_revise.py`.
 
+## E-205 · 2026-12-24 · Posts from the page builder look alike, and it was found out after the review was paid for
+
+- **Symptom:** six saved posts measured 0.74 to 0.85 against the last five posts (0.75 is an echo). The audit noted it as a taste signal, nobody
+  acted on it, and the sign-off could stop on it with every review already bought.
+- **Cause:** the page builder has few arrangements and nothing compared them with recent posts before the review.
+- **Rule:** before the first render's audit, code sets the slides with the picture above and below the words, measures both against recent posts
+  and moves as few pictures as bring the post under the limit (`engine/vary.py`, about 15 s, nothing bought). Slide 3 and reviewed posts stay as
+  they are. If a moved picture opens another gate, it goes back.
+- **Check:** `engine/test_vary.py`.
+
 ## E-211 · 2026-12-24 · Score 5, nothing open, and the post still stopped: "describe slide3Visual"
 
 - **Symptom:** midday test 31 passed the review and failed the sign-off, because the review's sentence on slide 3's picture was empty.
 - **Cause:** a short look at slide 5 answers `"slide3": ""`, and `recheck.merged` let that empty answer replace the first look's sentence.
 - **Rule:** an empty `slide3` or `rule` in a short look says nothing and replaces nothing.
 - **Check:** `engine/test_recheck.py` (last).
+
+## E-213 · 2026-12-24 · A bought picture showed invented stock names and prices
+**Symptom.** premarket-2026-12-18-v2, second review: "slide 4: replace or crop the picture so no stock name, price, change or index level is readable".
+**Cause.** Its prompt asked for them: "a trading screen displaying the Nifty 50 index level … Glowing numbers". The cover's prompt is checked for
+letters, a slide's was not.
+**Rule.** When the words call writes a picture prompt, code takes requests for names and figures out, asks for unlabelled chart shapes on any
+screen, and ends it on "No readable text, no numbers, no names, no logos". A prompt already saved keeps its wording, so its picture is not
+bought twice.
+**Check.** `engine/test_slide_build.py` (last two).
+
+## E-214 · 2026-12-24 · Code left "AMD fell of its value" on a slide, and corrections asked for far more than was wrong
+**Symptom.** The saved DeepSeek answers of five posts, played again through the words stage: "AMD fell of its value on Tuesday", "Nifty fell or
+0.38%", "0.25 percentage points, hundredths of a percentage point", and a slide refused twice for printing its own fact's ₹574. The
+first live post of 24 December took four word requests; 9,300 of its 15,300 tokens were corrections.
+**Cause.** The code that drops a figure told twice cut the number and left what hung on it, and took "50" in "Nifty 50" for the number behind it. A
+comparison joined to a fact later kept "Rs". A correction sent the whole first request again and got pictures, layouts and
+answers back for every slide. A repair read two thirds of the first draft's rules, so the render found the rest.
+**Rule.** A figure goes with the words that hang on it, or it stays and the writer rewords the line. A correction asks for the wrong words alone. The
+words stage asks three times at most. First draft, repair and replay read the same rules (`engine/copy_contract.py`). A repair is told a word limit a
+little under what fits: slide 7 of 24 December came back one word over and cost two more requests.
+**Check.** `python3 engine/carousel_replay.py` (free, no network): past faults, five saved writing sessions, 21 audit cases. A new failure
+becomes one entry in `engine/fixtures/replay/faults.json`.
+
+## E-215 · 2026-12-24 · A cover line two characters too wide was refused twice, and the two requests changed nothing
+**Symptom.** The fourth run of premarket-2026-12-24 asked DeepSeek twice for a clearer cover dek. Both answers were good and both were refused: "the new
+dek does not fit where the old one stood". The reader's question stayed open.
+**Cause.** Each printed line was measured on its own, although the first line had 14 characters free. The refusal gave no numbers.
+**Rule.** Code lays a cover dek out again over the lines it has before it refuses it, and a refusal for width says the limit and the length found.
+**Check.** `test_a_cover_dek_with_room_on_its_other_line_is_laid_out_again_by_code`.
+
+## E-212 · 2026-12-24 · Printed: "Indian futures follow below", a note to the layout, not to the reader
+**Symptom.** Slide 2 of premarket-2026-12-24 printed it because the review itself had proposed it. The fresh reader took it for a layout note, and
+stumbled over "previous close of 25,488.00 in futures" in the line under it.
+**Cause.** No rule read a sentence that talks about the page, and the reviewer's own words were printed as they came.
+**Rule.** A sentence never points at another part of the page. The first draft, a repair and the review's own wording are read alike.
+**Check.** Rule `points-at-the-page` in `engine/copy_contract.py`, with an entry in `engine/fixtures/replay/faults.json`.
+
+## E-217 · 2026-12-24 · Half of every Sol plan call was Codex's own prompt, and a two-line correction sent the whole plan again
+- Symptom: test 21's plan (premarket-2026-12-18-v2) took two Sol calls, 18,583 + 17,378 tokens, against Archit's target of 25,000 for planning. 9,216 tokens of each were Codex's built-in instructions, tool definitions and context blocks, though the call answers one JSON object from the prompt alone. The correction asked about two lines (slide 3's headline and the follow line) but sent all the rules, the house voice, the whole notes and the whole plan again.
+- Cause: the bare coordinator call kept Codex's default prompt and tools; `prompt_for` built every correction like a first call.
+- Rule: behind phase switch `21_lean_plan` (engine/codex_lean.py), the call replaces Codex's instructions with engine/prompts/codex-lean.md and turns the shell, image, permission, app, environment and collaboration blocks off. A lean call that fails for any reason except a usage limit is made once more as before. A correction carries only the refused slides and parts and the facts they cite (`editorial_coordinator.narrow` / `correction`); a problem that names no slide or part sends the whole plan back as before. Measured on test 21's saved correction: 5,728 → 2,843 prompt tokens before Codex's own share. Tests in engine/test_codex_lean.py.
+
+## E-216 · 2026-12-24 · The Opus cover call spent most of its output thinking and sent a 5 MP sheet
+- Symptom: test 21's one Opus cover call cost 26,812 tokens against the plan's 20,000: 15,763 in (brief plus three sheets inside the message) and 11,047 out, of which the JSON answer was only about 4,000.
+- Cause: the call ran at the CLI's default thinking effort, and recent.jpg (2400 × 2120) went at full size, about 4,800 tokens where a 1.15 MP copy reads the same.
+- Rule: behind phase switch `22_lean_opus` (engine/creative_director.py), a sheet above 1.15 MP is sent as a resized copy and the call runs with `--effort medium` (claude_run.sh `CLAUDE_RUN_EFFORT`). The saved-answer key still names the original sheets, so a resume never buys the call again. On for test 21 until a measured run. Test: engine/test_lean_creative.py.

@@ -29,9 +29,20 @@ rc=0
 if [ "${CODEX_RUN_BARE:-}" = 1 ]; then
   # Phase 7 P1 (the editorial coordinator): one structured answer from an empty folder — no AGENTS.md, no web, no writes
   bare=$(mktemp -d "${RUNNER_TEMP:-/tmp}/codex-bare.XXXXXX")
+  lean=()
+  # Archit's plan of 2026-12-24, step 5: no built-in instructions, tools or context blocks for a JSON-only call (engine/codex_lean.py)
+  [ "${CODEX_RUN_LEAN:-}" = 1 ] && mapfile -t lean < <(python3 engine/codex_lean.py)
   env -u GH_TOKEN codex -a never exec --model "$model" -c "model_reasoning_effort=\"$effort\"" --sandbox read-only \
-    --skip-git-repo-check -C "$bare" -c 'web_search="disabled"' -c 'agents.enabled=false' \
+    --skip-git-repo-check -C "$bare" -c 'web_search="disabled"' -c 'agents.enabled=false' "${lean[@]}" \
     --json --output-last-message "$log" - < "$prompt" > "$work/codex-studio-events.jsonl" 2> "$work/err.txt" || rc=$?
+  if [ "$rc" != 0 ] && [ "${#lean[@]}" -gt 0 ] && ! grep -qiE 'usage.limit.reached|rate.limit.(exceeded|reached)|hit your usage limit|out of credits' \
+      "$work/codex-studio-events.jsonl" "$work/err.txt"; then
+    echo "lean Sol call failed (exit $rc); once more without the lean settings" >&2
+    rc=0
+    env -u GH_TOKEN codex -a never exec --model "$model" -c "model_reasoning_effort=\"$effort\"" --sandbox read-only \
+      --skip-git-repo-check -C "$bare" -c 'web_search="disabled"' -c 'agents.enabled=false' \
+      --json --output-last-message "$log" - < "$prompt" > "$work/codex-studio-events.jsonl" 2> "$work/err.txt" || rc=$?
+  fi
 else
   env -u GH_TOKEN codex -a never exec --model "$model" -c "model_reasoning_effort=\"$effort\"" --sandbox workspace-write \
     -c 'sandbox_workspace_write.network_access=true' -c 'web_search="live"' -c 'agents.enabled=false' \

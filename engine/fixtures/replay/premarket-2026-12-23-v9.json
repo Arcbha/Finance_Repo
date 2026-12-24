@@ -1,0 +1,542 @@
+{
+ "slug": "premarket-2026-12-23-v9",
+ "live": {
+  "requests": 3,
+  "tokens": 10400
+ },
+ "spec": {
+  "slug": "premarket-2026-12-23-v9",
+  "structure": {
+   "HOOK": 1,
+   "LOCK-IN": 2,
+   "BODY 1": [
+    3
+   ],
+   "REHOOK 1": 4,
+   "BODY 2": [
+    5,
+    6
+   ],
+   "CLOSING": 7,
+   "CTA": 8
+  },
+  "plannedBy": "editorial-coordinator",
+  "caption": "Your market morning begins with a Nasdaq slide, an expensive defence IPO and a trade deal still taking shape.",
+  "picks": [
+   {
+    "key": "F12",
+    "why": "Renewed uncertainty around US technology stocks matters for Indian tech investors."
+   },
+   {
+    "key": "F03",
+    "why": "Sagar Defence's IPO valuation stands well above its listed peers."
+   },
+   {
+    "key": "F13",
+    "why": "Lower proposed US tariffs could ease pressure on Indian exporters."
+   },
+   {
+    "key": "F14",
+    "why": "Different tariff treatments determine how widely exporters could benefit."
+   },
+   {
+    "key": "F01",
+    "why": "Vedanta Aluminium shareholders have a newly approved offer to consider."
+   }
+  ],
+  "slides": [
+   {
+    "type": "cover",
+    "component": "HOOK",
+    "cite": "F12",
+    "who": "Indian investors",
+    "dek": "The US index lost 1.40% on Tuesday. Investors weigh it with company news.",
+    "picture": {
+     "subject": "Nasdaq MarketSite in New York at night",
+     "kind": "place",
+     "why": "Shows the overseas market behind the overnight development."
+    },
+    "title": "Nasdaq falls before India's trading day",
+    "sub": "The US index lost 1.40% on Tuesday. Investors weigh it with company news.",
+    "fact": "F12 | The Nasdaq Composite declined 349.60 points, or 1.40%, to 24,667.68 on 22 Dec 2026. | Investors tracking US stocks and Indian markets | S16 | — | OK · values 1.40% 12 16 2026 22 24,667.68 349.60",
+    "layout": "full-bleed-caption",
+    "medium": "chart",
+    "block": "para",
+    "copy": [
+     "US technology stocks are facing renewed uncertainty."
+    ],
+    "palette": {
+     "ground": "#D9CCF2",
+     "accent": "#FB7A4B"
+    },
+    "poster": "premarket-2026-12-23-v9-cover",
+    "chromeColors": {
+     "wm": "#14213A",
+     "brand": "#14213A",
+     "swipe": "#F8F7FC",
+     "wmBg": "#D9CCF2",
+     "swipeBg": "#43506A"
+    },
+    "chromeBy": "engine-pixels"
+   },
+   {
+    "type": "clip",
+    "component": "LOCK-IN",
+    "cite": "F12",
+    "who": "Indian tech stock holders",
+    "heading": "Nasdaq Composite falls 349.60 points",
+    "dek": "Indian tech stock holders face fresh uncertainty around AI after US chip export legislation passed.",
+    "block": "rows",
+    "fact": "F12 | The Nasdaq Composite declined 349.60 points, or 1.40%, to 24,667.68 on 22 Dec 2026. | Investors tracking US stocks and Indian markets | S16 | — | OK · values 1.40% 12 16 2026 22 24,667.68 349.60 · `F90` | GIFT Nifty was at 25,560.50 at 23-Dec-2026 02:44 IST, +0.28% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25560.50 25488.00 +0.28% 25,560.50 25,488.00",
+    "lockedCopy": {
+     "heading": "Nasdaq Composite falls 349.60 points",
+     "dek": "Indian tech stock holders face fresh uncertainty around AI after US chip export legislation passed."
+    },
+    "blockFixed": true,
+    "slot": "data"
+   },
+   {
+    "type": "clip",
+    "component": "BODY 1",
+    "cite": "F03",
+    "who": "IPO applicants",
+    "heading": "Sagar Defence IPO commands a premium",
+    "dek": "IPO applicants would pay considerably more for each rupee of earnings than buyers of listed peers.",
+    "block": "rows",
+    "fact": "F03 | Sagar Defence Engineering is valued at 246 times its FY26 price-to-earnings ratio at the upper end of its IPO price band, a premium of around two times listed defence companies' average P/E of 128 times, Elara Securities said on 22 Dec 2026. | Sagar Defence IPO applicants, Indian retail investors | S04 | — | OK · values 03 04 128 2026 22 246 26",
+    "follow": "Follow The Rupee Magazine for IPO valuations and market moves.",
+    "line": "Follow The Rupee Magazine",
+    "lockedCopy": {
+     "heading": "Sagar Defence IPO commands a premium",
+     "dek": "IPO applicants would pay considerably more for each rupee of earnings than buyers of listed peers."
+    },
+    "blockFixed": true,
+    "slot": "signature-follow"
+   },
+   {
+    "type": "clip",
+    "component": "REHOOK 1",
+    "cite": "F13",
+    "who": "Indian exporters",
+    "heading": "US additional duty may fall to 17%",
+    "dek": "Indian exporters could get tariff relief after India and the US substantially concluded trade talks.",
+    "block": "para",
+    "fact": "F13 | Under the proposed India-US interim trade agreement, the additional tariff on covered Indian goods could be reduced to 17% from 25%. | Indian exporters, especially in textiles, garments, leather and gems and jewellery | S15 | — | OK · values 13 15 17% 25%",
+    "lockedCopy": {
+     "heading": "US additional duty may fall to 17%",
+     "dek": "Indian exporters could get tariff relief after India and the US substantially concluded trade talks."
+    },
+    "blockFixed": true
+   },
+   {
+    "type": "clip",
+    "component": "BODY 2",
+    "cite": "F14",
+    "who": "Indian exporters",
+    "heading": "US duties could divide India’s exports into groups",
+    "dek": "Indian exporters face additional duties linked to a US investigation into excess manufacturing capacity.",
+    "block": "rows",
+    "fact": "F14 | Nearly 53% of India's exports to the US could attract an additional 17% duty, with around 40% potentially exempt and the remaining 7% facing separate duties under Section 232. | Indian exporters shipping to the United States | S15 | — | OK · values 14 15 17% 232 40% 53% 7%",
+    "lockedCopy": {
+     "heading": "US duties could divide India’s exports into groups",
+     "dek": "Indian exporters face additional duties linked to a US investigation into excess manufacturing capacity."
+    },
+    "blockFixed": true
+   },
+   {
+    "type": "clip",
+    "component": "BODY 2",
+    "cite": "F01",
+    "who": "Vedanta Aluminium shareholders",
+    "heading": "Vedanta Aluminium approves share buyback",
+    "dek": "Vedanta Aluminium shareholders can offer shares for the company to buy back through the stock exchange.",
+    "block": "rows",
+    "fact": "F01 | Vedanta Aluminium Metal approved a ₹3,400 crore share buyback at ₹425 per share on 22 Dec 2026, for up to 8 crore fully paid-up shares, via the tender offer route. | Vedanta Aluminium shareholders, Indian retail investors | S07 | — | OK · values 01 07 2026 22 8 ₹3,400 ₹425",
+    "lockedCopy": {
+     "heading": "Vedanta Aluminium approves share buyback",
+     "dek": "Vedanta Aluminium shareholders can offer shares for the company to buy back through the stock exchange."
+    },
+    "blockFixed": true
+   },
+   {
+    "type": "clip",
+    "component": "CLOSING",
+    "cite": "F13",
+    "who": "Indian exporters",
+    "heading": "India and the US have reached interim trade terms",
+    "dek": "Indian exporters still have to wait for the agreement to take effect.",
+    "block": "para",
+    "fact": "F13 | Under the proposed India-US interim trade agreement, the additional tariff on covered Indian goods could be reduced to 17% from 25%. | Indian exporters, especially in textiles, garments, leather and gems and jewellery | S15 | — | OK · values 13 15 17% 25%",
+    "lockedCopy": {
+     "heading": "India and the US have reached interim trade terms",
+     "dek": "Indian exporters still have to wait for the agreement to take effect."
+    },
+    "blockFixed": true
+   },
+   {
+    "type": "end",
+    "line": "Follow The Rupee Magazine for market moves before trading starts.",
+    "component": "CTA",
+    "cite": "F13",
+    "who": "Indian investors",
+    "dek": "Indian investors can keep track of export duties and company news.",
+    "picture": {
+     "subject": "Indian stock exchange market screens",
+     "kind": "market",
+     "why": "Connects the follow invitation with the next market morning."
+    },
+    "heading": "Follow The Rupee Magazine for market moves before trading starts.",
+    "fact": "F13 | Under the proposed India-US interim trade agreement, the additional tariff on covered Indian goods could be reduced to 17% from 25%. | Indian exporters, especially in textiles, garments, leather and gems and jewellery | S15 | — | OK · values 13 15 17% 25%",
+    "follow": true,
+    "cta": "Indian investors can keep track of export duties and company news.",
+    "layout": "centered-poster",
+    "medium": "collage",
+    "palette": {
+     "ground": "#F8F7FC",
+     "accent": "#A81E4B"
+    },
+    "src": "studio/carousels/premarket-2026-12-23-v9/build/slide-8.png",
+    "frame": 0,
+    "chromeColors": {
+     "wm": "#14213A",
+     "brand": "#A81E4B",
+     "swipe": "#43506A",
+     "wmBg": "#F8F7FC",
+     "swipeBg": "#F8F7FC"
+    },
+    "chromeBy": "engine-pixels"
+   }
+  ]
+ },
+ "files": {
+  "notes.md": "# Notes · premarket-2026-12-23-v9\n\n## Facts (one-call fact pack, engine/fact_pack.py: a figure printed in a fetched article, attributed to that article; only usable rows are listed)\n\n| key | fact (as it goes on screen) | who | source 1 | source 2 | status |\n|---|---|---|---|---|---|\n| F01 | Vedanta Aluminium Metal approved a ₹3,400 crore share buyback at ₹425 per share on 22 Dec 2026, for up to 8 crore fully paid-up shares, via the tender offer route. | Vedanta Aluminium shareholders, Indian retail investors | S07 | — | OK |\n| F02 | Vedanta Aluminium set 29 Dec 2026 as the record date for its ₹3,400 crore share buyback; the 22 Dec 2026 offer price of ₹425 is a 23.6% premium to the ₹343.75 closing price. | Vedanta Aluminium shareholders, Indian retail investors | S07 | — | OK |\n| F03 | Sagar Defence Engineering is valued at 246 times its FY26 price-to-earnings ratio at the upper end of its IPO price band, a premium of around two times listed defence companies' average P/E of 128 times, Elara Securities said on 22 Dec 2026. | Sagar Defence IPO applicants, Indian retail investors | S04 | — | OK |\n| F12 | The Nasdaq Composite declined 349.60 points, or 1.40%, to 24,667.68 on 22 Dec 2026. | Investors tracking US stocks and Indian markets | S16 | — | OK |\n| F13 | Under the proposed India-US interim trade agreement, the additional tariff on covered Indian goods could be reduced to 17% from 25%. | Indian exporters, especially in textiles, garments, leather and gems and jewellery | S15 | — | OK |\n| F14 | Nearly 53% of India's exports to the US could attract an additional 17% duty, with around 40% potentially exempt and the remaining 7% facing separate duties under Section 232. | Indian exporters shipping to the United States | S15 | — | OK |\n| F90 | GIFT Nifty was at 25,560.50 at 23-Dec-2026 02:44 IST, +0.28% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) | traders before the open | Groww market data | — | OK |\n\n- S04 — https://www.livemint.com/market/ipo/sebi-to-examine-fund-managers-compliance-with-mutual-fund-rules-in-sagar-defence-ipo-11797949089342.html\n- S07 — https://www.livemint.com/market/stock-market-news/vedanta-aluminium-share-buyback-anil-agarwal-s-firm-approves-rs-3-400-crore-plan-at-rs-425-apiece-check-record-date-11797936037138.html\n- S15 — https://www.livemint.com/news/world/why-us-trade-deal-may-offer-limited-relief-to-indian-exporters-know-section-301-duties-and-why-53-of-exports-face-them-11797959382911.html\n- S16 — https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/sp-500-nasdaq-open-lower-as-chip-export-control-bill-hits-ai-trade/articleshow/136955047.cms\n\n## Structure\n\nHOOK: Nasdaq falls before India's trading day\nLOCK-IN (proof): Indian tech stock holders face fresh uncertainty around AI after US chip export legislation passed.\nBODY 1 — slides 3 — insight: The earnings behind an IPO price help explain how expensive the shares are.\nREHOOK 1: Indian exporters could get tariff relief after India and the US substantially concluded trade talks.\nBODY 2 — slides 5, 6 — insight: The terms of trade agreements and company offers determine who benefits.\nCLOSING: Watch for both countries to complete their legal procedures.\nCTA: Follow The Rupee Magazine for market moves before trading starts.\n4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓\n",
+  "facts.json": "{\n \"slug\": \"premarket-2026-12-23-v9\",\n \"at\": \"2026-12-23T18:46:14\",\n \"facts\": [\n  {\n   \"id\": \"F01\",\n   \"text\": \"Vedanta Aluminium Metal approved a ₹3,400 crore share buyback at ₹425 per share on 22 Dec 2026, for up to 8 crore fully paid-up shares, via the tender offer route.\",\n   \"who\": \"Vedanta Aluminium shareholders, Indian retail investors\",\n   \"sources\": [\n    \"S06\",\n    \"S07\",\n    \"S08\"\n   ],\n   \"background\": \"Vedanta Aluminium Metal is Anil Agarwal-led India's largest aluminium producer; buyback is tender offer through stock exchange.\",\n   \"figures\": [\n    \"3400cr\",\n    \"425\",\n    \"8cr\"\n   ],\n   \"verified_in\": [\n    \"S07\"\n   ],\n   \"cited\": [\n    \"S06\",\n    \"S07\",\n    \"S08\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F02\",\n   \"text\": \"Vedanta Aluminium set 29 Dec 2026 as the record date for its ₹3,400 crore share buyback; the 22 Dec 2026 offer price of ₹425 is a 23.6% premium to the ₹343.75 closing price.\",\n   \"who\": \"Vedanta Aluminium shareholders, Indian retail investors\",\n   \"sources\": [\n    \"S06\",\n    \"S07\"\n   ],\n   \"background\": \"Record date determines which shareholders are eligible for the buyback; T+1 settlement makes 28 Dec 2026 the last date to buy.\",\n   \"figures\": [\n    \"23.6%\",\n    \"3400cr\",\n    \"343.75\",\n    \"425\"\n   ],\n   \"verified_in\": [\n    \"S07\"\n   ],\n   \"cited\": [\n    \"S06\",\n    \"S07\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F03\",\n   \"text\": \"Sagar Defence Engineering is valued at 246 times its FY26 price-to-earnings ratio at the upper end of its IPO price band, a premium of around two times listed defence companies' average P/E of 128 times, Elara Securities said on 22 Dec 2026.\",\n   \"who\": \"Sagar Defence IPO applicants, Indian retail investors\",\n   \"sources\": [\n    \"S04\"\n   ],\n   \"figures\": [\n    \"128\",\n    \"246\"\n   ],\n   \"verified_in\": [\n    \"S04\"\n   ],\n   \"cited\": [\n    \"S04\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F04\",\n   \"text\": \"Sebi is examining whether fund managers who bought Sagar Defence Engineering unlisted shares complied with mutual fund regulations, KVR Murthy said on 22 Dec 2026.\",\n   \"who\": \"Mutual fund investors and distributors, Sagar Defence IPO applicants\",\n   \"sources\": [\n    \"S04\",\n    \"S05\"\n   ],\n   \"background\": \"Sebi is India's markets regulator; mutual fund rules cover market abuse and conflicts of interest for AMCs and employees.\",\n   \"figures\": [],\n   \"verified_in\": [],\n   \"cited\": [\n    \"S04\",\n    \"S05\"\n   ],\n   \"status\": \"HOLD\",\n   \"reason\": \"no_checkable_figure\"\n  },\n  {\n   \"id\": \"F05\",\n   \"text\": \"Nasdaq closed at 24745.98 on Tue 22 Dec 2026.\",\n   \"who\": \"Indian retail investors tracking US markets\",\n   \"sources\": [\n    \"S09\"\n   ],\n   \"compare\": \"Snapped a four-session winning streak\",\n   \"figures\": [\n    \"24745.98\"\n   ],\n   \"verified_in\": [\n    \"M01\"\n   ],\n   \"cited\": [\n    \"S09\"\n   ],\n   \"status\": \"DROPPED\",\n   \"reason\": \"no_match\"\n  },\n  {\n   \"id\": \"F06\",\n   \"text\": \"S&P 500 closed at 7318.07 on Tue 22 Dec 2026.\",\n   \"who\": \"Indian retail investors tracking US markets\",\n   \"sources\": [\n    \"S09\"\n   ],\n   \"compare\": \"Snapped a four-session winning streak\",\n   \"figures\": [\n    \"7318.07\"\n   ],\n   \"verified_in\": [\n    \"M02\"\n   ],\n   \"cited\": [\n    \"S09\"\n   ],\n   \"status\": \"DROPPED\",\n   \"reason\": \"no_match\"\n  },\n  {\n   \"id\": \"F07\",\n   \"text\": \"The Indian markets regulator removed its additional disclosure framework for foreign portfolio investors in its board meeting on 22 Dec 2026.\",\n   \"who\": \"Foreign portfolio investors\",\n   \"sources\": [\n    \"S12\"\n   ],\n   \"why\": \"The regulator said the framework was unique to India and acted as an entry barrier for FPIs.\",\n   \"figures\": [],\n   \"verified_in\": [],\n   \"cited\": [\n    \"S12\"\n   ],\n   \"status\": \"HOLD\",\n   \"reason\": \"no_checkable_figure\"\n  },\n  {\n   \"id\": \"F08\",\n   \"text\": \"The Indian markets regulator approved a proposal on 22 Dec 2026 that promoters and share acquirers must give an undertaking that there is no other control directly or indirectly on account of shareholding.\",\n   \"who\": \"Promoters and acquirers of Indian listed companies\",\n   \"sources\": [\n    \"S12\"\n   ],\n   \"why\": \"The regulator said FPIs were unable to obtain disclosure from promoters who may have other arrangements.\",\n   \"background\": \"The regulator's board approved the undertaking requirement at its meeting on Tuesday.\",\n   \"figures\": [],\n   \"verified_in\": [],\n   \"cited\": [\n    \"S12\"\n   ],\n   \"status\": \"HOLD\",\n   \"reason\": \"no_checkable_figure\"\n  },\n  {\n   \"id\": \"F09\",\n   \"text\": \"Gold fell about 17% so far in 2026 and is on track for its worst year since 2013.\",\n   \"who\": \"Indian retail gold investors and jewellery buyers\",\n   \"sources\": [\n    \"S13\"\n   ],\n   \"why\": \"Energy prices stoked inflation concerns and reinforced bets the Federal Reserve would raise rates.\",\n   \"figures\": [\n    \"17%\"\n   ],\n   \"verified_in\": [],\n   \"cited\": [\n    \"S13\"\n   ],\n   \"status\": \"DROPPED\",\n   \"reason\": \"no_match\"\n  },\n  {\n   \"id\": \"F10\",\n   \"text\": \"Gold fell for a third straight session on Tuesday, 22 Dec 2026, to more than a three-week low.\",\n   \"who\": \"Indian retail gold investors and jewellery buyers\",\n   \"sources\": [\n    \"S14\"\n   ],\n   \"why\": \"High energy prices reinforced expectations of Federal Reserve interest rate hikes next year.\",\n   \"background\": \"Gold is a non-yielding asset that tends to weaken when interest rate expectations rise.\",\n   \"figures\": [],\n   \"verified_in\": [],\n   \"cited\": [\n    \"S14\"\n   ],\n   \"status\": \"HOLD\",\n   \"reason\": \"no_checkable_figure\"\n  },\n  {\n   \"id\": \"F11\",\n   \"text\": \"The US House of Representatives passed legislation that would give Congress greater oversight of advanced chip exports and require US allies to restrict additional sales of chipmaking equipment to China on 22 Dec 2026.\",\n   \"who\": \"Technology investors and Indian IT investors tracking US AI trade\",\n   \"sources\": [\n    \"S16\"\n   ],\n   \"why\": \"The House acted to introduce stricter requirements against technology reaching China through smuggling.\",\n   \"background\": \"The Bill would let Congress oversee chip exports and tighten restrictions on advanced semiconductor technology.\",\n   \"figures\": [],\n   \"verified_in\": [],\n   \"cited\": [\n    \"S16\"\n   ],\n   \"status\": \"HOLD\",\n   \"reason\": \"no_checkable_figure\"\n  },\n  {\n   \"id\": \"F12\",\n   \"text\": \"The Nasdaq Composite declined 349.60 points, or 1.40%, to 24,667.68 on 22 Dec 2026.\",\n   \"who\": \"Investors tracking US stocks and Indian markets\",\n   \"sources\": [\n    \"S16\"\n   ],\n   \"why\": \"Passage of US chip export legislation revived uncertainty around the artificial intelligence trade.\",\n   \"figures\": [\n    \"1.40%\",\n    \"24667.68\",\n    \"349.60pts\"\n   ],\n   \"verified_in\": [\n    \"S16\"\n   ],\n   \"cited\": [\n    \"S16\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F13\",\n   \"text\": \"Under the proposed India-US interim trade agreement, the additional tariff on covered Indian goods could be reduced to 17% from 25%.\",\n   \"who\": \"Indian exporters, especially in textiles, garments, leather and gems and jewellery\",\n   \"sources\": [\n    \"S15\"\n   ],\n   \"why\": \"India and the US substantially concluded negotiations for an interim Bilateral Trade Agreement on 14 December.\",\n   \"background\": \"The agreement is not yet in force; both countries must complete legal and domestic procedures.\",\n   \"figures\": [\n    \"17%\",\n    \"25%\"\n   ],\n   \"verified_in\": [\n    \"S15\"\n   ],\n   \"cited\": [\n    \"S15\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F14\",\n   \"text\": \"Nearly 53% of India's exports to the US could attract an additional 17% duty, with around 40% potentially exempt and the remaining 7% facing separate duties under Section 232.\",\n   \"who\": \"Indian exporters shipping to the United States\",\n   \"sources\": [\n    \"S15\"\n   ],\n   \"why\": \"The duty is linked to a US investigation into structural excess manufacturing capacity and related trade practices.\",\n   \"figures\": [\n    \"17%\",\n    \"232\",\n    \"40%\",\n    \"53%\",\n    \"7%\"\n   ],\n   \"verified_in\": [\n    \"S15\"\n   ],\n   \"cited\": [\n    \"S15\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  }\n ],\n \"usage\": {\n  \"input_tokens\": 5011,\n  \"cache_creation_input_tokens\": 0,\n  \"cache_read_input_tokens\": 128,\n  \"output_tokens\": 771,\n  \"service_tier\": \"standard\",\n  \"output_tokens_details\": {\n   \"thinking_tokens\": 0,\n   \"safety_tokens\": 0\n  }\n },\n \"usage_reserve\": {\n  \"input_tokens\": 3455,\n  \"cache_creation_input_tokens\": 0,\n  \"cache_read_input_tokens\": 0,\n  \"output_tokens\": 1008,\n  \"service_tier\": \"standard\",\n  \"output_tokens_details\": {\n   \"thinking_tokens\": 0,\n   \"safety_tokens\": 0\n  }\n }\n}\n",
+  "gift-nifty.json": "{\n  \"value\": \"25560.50\",\n  \"previousClose\": \"25488.00\",\n  \"change\": \"72.50\",\n  \"pct\": \"+0.28%\",\n  \"at\": \"23-Dec-2026 02:44\",\n  \"expiry\": \"\",\n  \"source\": \"Groww\",\n  \"key\": \"F90\",\n  \"url\": \"https://groww.in/indices/global-indices/sgx-nifty\"\n}\n",
+  "market-gate.json": "{\n \"kind\": \"premarket\",\n \"session\": \"2026-12-22\",\n \"checked\": \"2026-12-23T22:04+05:30\",\n \"mode\": \"observe\",\n \"model_calls\": 0,\n \"error\": \"RuntimeError: Nifty 50: ValueError no 22 Dec close (last rows: 21 Dec=25562.55, 22 Dec=null, 23 Dec=25526.0; market time 23 Dec 15:41 IST); Sensex: ValueError no 22 Dec close\",\n \"closes\": {},\n \"ok\": false,\n \"why\": \"no completed 22 Dec session yet for Nifty 50, Sensex\"\n}\n",
+  "cover-strategy.md": "## Idea\nA kite dives over an Indian city at dawn, and its string ends in a man's hand. The Nasdaq fell on Tuesday; Indian investors feel the tug before their own market opens.\n\n## Why this picture tells the news\n- The dive is the fall, the string is the link and the rooftop is home.\n- It makes no forecast. The kite is still held, so the cover does not say India will fall.\n- Kite flying is familiar to Indian readers, and no kite appears on the recent sheet.\n\n## Leader face\n- Vedanta → **Anil Agarwal**, one real photo, on slide 6 with the buyback. Set carousel.json leaderFace to Anil Agarwal.\n- He is not on the cover because the cover story is the Nasdaq, not Vedanta. Never render him with AI.\n\n## Palette\n- Lilac dawn (from p0467) and pale aqua (from p0041) replace the recent cobalt, butter, navy, sage and deep teal.\n- Coral is paint for the moving object only. Raspberry marks falls, teal marks trade terms, green marks a favourable figure.\n\n## What each slide carries\n- **2:** Nasdaq −349.60 points, −1.40%, to 24,667.68 in raspberry. A slack kite string can draw the drop.\n- **3:** The echo. The coral kite climbs far above plain kites: 246 times earnings against an average of 128 times for listed peers.\n- **4:** 25% to 17% in teal. Keep the word \"could\"; the cut is proposed.\n- **5:** Three groups of exports: nearly 53%, around 40% and the remaining 7%. Use three plain spools of string, one per group.\n- **6:** Anil Agarwal's photo, ₹3,400 crore, ₹425 a share, a 23.6% premium to the ₹343.75 close. Record date 29 December.\n- **7:** Interim terms reached but not yet in effect. A kite resting on the terrace, waiting for wind.\n- **8:** Clean paper ground and the follow line. No new picture.\n\n## Checks before publishing\n- The sky behind the type must come back empty and even. If the kite rises above y 740, regenerate rather than add a box.\n- Slides 4, 5 and 7 must not present the duty change as already in force.\n",
+  "edition-size.json": "{\n \"slides\": 8,\n \"stories\": 4,\n \"by\": \"engine/reserve_stories.py\"\n}\n"
+ },
+ "replies": [
+  {
+   "2": {
+    "layout": "split-vertical",
+    "kicker": "Nasdaq tumble",
+    "heading": "Nasdaq Composite falls 349.60 points",
+    "dek": "Indian tech stock holders face fresh uncertainty around AI after US chip export legislation passed.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Nasdaq close",
+      "value": "24,667.68",
+      "change": "down 1.40%"
+     },
+     {
+      "name": "Drop in points",
+      "value": "349.60",
+      "change": null
+     },
+     {
+      "name": "Session date",
+      "value": "22 Dec 2026",
+      "change": null
+     }
+    ],
+    "picture": {
+     "subject": "A steep downward line on a trading screen",
+     "kind": "literal",
+     "why": "It shows the point drop that worried tech investors",
+     "medium": "clean flat illustration"
+    },
+    "art": "A steep downward line over a dark trading screen, red candle bars fading into the background, cool blue light, plain dark ground, no text",
+    "motif": "falling line",
+    "answers": {
+     "what": "The Nasdaq Composite fell 349.60 points, or 1.40%, to 24,667.68.",
+     "why": "Passage of US chip export legislation revived uncertainty around the artificial intelligence trade.",
+     "care": "Indian tech stock holders face fresh uncertainty around AI.",
+     "compared_with": "previous close of 25,017.28 implied by the 349.60 point drop",
+     "fact": "F12"
+    }
+   },
+   "3": {
+    "layout": "split-horizontal",
+    "kicker": "Sagar Defence IPO",
+    "heading": "Sagar Defence IPO commands a premium",
+    "dek": "IPO applicants would pay considerably more for each rupee of earnings than buyers of listed peers.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Sagar Defence price-to-earnings",
+      "value": "246 times",
+      "change": "at upper band"
+     },
+     {
+      "name": "Listed defence average P/E",
+      "value": "128 times",
+      "change": null
+     },
+     {
+      "name": "Premium over peers",
+      "value": "around two times",
+      "change": null
+     }
+    ],
+    "picture": {
+     "subject": "A large price tag hanging above a small defence model",
+     "kind": "metaphor",
+     "why": "It shows applicants paying a much higher price for each rupee of earnings",
+     "medium": "clean flat illustration"
+    },
+    "art": "A large price tag dangling above a small scale model of a defence drone on a plain table, one lamp from the side, soft shadows, neutral grey ground, no text",
+    "motif": "price tag",
+    "answers": {
+     "what": "Sagar Defence Engineering is valued at 246 times its FY26 price-to-earnings ratio at the upper end of its IPO price band.",
+     "why": null,
+     "care": "IPO applicants would pay considerably more for each rupee of earnings than buyers of listed defence peers.",
+     "compared_with": "listed defence companies' average P/E of 128 times, a premium of around two times",
+     "fact": "F03"
+    }
+   },
+   "4": {
+    "layout": "annotated-object",
+    "kicker": "Interim trade terms",
+    "heading": "US additional duty may fall to 17%",
+    "dek": "Indian exporters could get tariff relief after India and the US substantially concluded trade talks.",
+    "block": "para",
+    "copy": [
+     "Talks concluded on 14 December. The 25% duty would ease to 17% after both sides finish legal and domestic steps."
+    ],
+    "picture": {
+     "subject": "A cargo container ship at a port",
+     "kind": "literal",
+     "why": "It shows goods heading to the US that would face the lower duty",
+     "medium": "clean flat illustration"
+    },
+    "art": "A cargo container ship docked at a port at dawn, cranes above, calm water, warm light, simple flat style, no text",
+    "motif": "cargo ship",
+    "answers": {
+     "what": "Under the proposed India-US interim trade agreement, the additional tariff on covered Indian goods could be reduced to 17% from 25%.",
+     "why": "India and the US substantially concluded negotiations for an interim Bilateral Trade Agreement on 14 December.",
+     "care": "Indian exporters could get tariff relief once the deal takes effect.",
+     "compared_with": "the earlier additional tariff of 25%",
+     "fact": "F13"
+    }
+   },
+   "5": {
+    "layout": "stack-bottom",
+    "kicker": "Export duty groups",
+    "heading": "US duties could divide India’s exports into groups",
+    "dek": "Indian exporters face additional duties linked to a US investigation into excess manufacturing capacity.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Exports facing 17% duty",
+      "value": "nearly 53%",
+      "change": null
+     },
+     {
+      "name": "Exports possibly exempt",
+      "value": "around 40%",
+      "change": null
+     },
+     {
+      "name": "Exports under Section 232 duties",
+      "value": "remaining 7%",
+      "change": null
+     }
+    ],
+    "picture": {
+     "subject": "Three groups of boxes on a factory floor",
+     "kind": "metaphor",
+     "why": "It shows India's exports being sorted into different duty groups",
+     "medium": "clean flat illustration"
+    },
+    "art": "Three groups of shipping boxes on a factory floor, one group labelled by colour bands only, overhead light, clean flat style, no text",
+    "motif": "sorted boxes",
+    "answers": {
+     "what": "Nearly 53% of India's exports to the US could attract an additional 17% duty, with around 40% potentially exempt and the remaining 7% facing separate duties under Section 232.",
+     "why": "The duty is linked to a US investigation into structural excess manufacturing capacity and related trade practices.",
+     "care": "Indian exporters face differing duty outcomes depending on which group their goods fall in.",
+     "compared_with": "India's total exports to the US",
+     "fact": "F14"
+    }
+   },
+   "6": {
+    "layout": "diagonal",
+    "kicker": "Vedanta buyback",
+    "heading": "Vedanta Aluminium approves share buyback",
+    "dek": "Vedanta Aluminium shareholders can offer shares for the company to buy back through the stock exchange.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "Buyback price per share",
+      "value": "₹425",
+      "change": null
+     },
+     {
+      "name": "Total buyback size",
+      "value": "₹3,400 crore",
+      "change": null
+     },
+     {
+      "name": "Shares offered for buyback",
+      "value": "up to 8 crore",
+      "change": null
+     }
+    ],
+    "picture": {
+     "subject": "A pile of metal ingots with a buyback arrow",
+     "kind": "literal",
+     "why": "It shows the aluminium company using its cash to buy back shares",
+     "medium": "clean flat illustration"
+    },
+    "art": "A neat stack of silver metal ingots on a plain floor, a curved arrow looping back toward the stack, soft side light, diagonal composition, no text",
+    "motif": "metal ingots",
+    "answers": {
+     "what": "Vedanta Aluminium Metal approved a ₹3,400 crore share buyback at ₹425 per share on 22 Dec 2026, for up to 8 crore fully paid-up shares, via the tender offer route.",
+     "why": null,
+     "care": "Vedanta Aluminium shareholders can offer shares for the company to buy back through the stock exchange.",
+     "compared_with": null,
+     "fact": "F01"
+    }
+   },
+   "7": {
+    "layout": "centered-poster",
+    "kicker": "Waiting on formalities",
+    "heading": "India and the US have reached interim trade terms",
+    "dek": "Indian exporters still have to wait for the agreement to take effect.",
+    "block": "para",
+    "copy": [
+     "Both countries must finish legal and domestic procedures before the reduced duty applies."
+    ],
+    "picture": {
+     "subject": "Two contract folders on a desk",
+     "kind": "literal",
+     "why": "It shows the deal is agreed but paperwork is still pending",
+     "medium": "clean flat illustration"
+    },
+    "art": "Two closed contract folders side by side on a wooden desk, a pen resting between them, warm window light, centered composition, no text",
+    "motif": "contract folders",
+    "answers": {
+     "what": "India and the US substantially concluded negotiations for an interim Bilateral Trade Agreement on 14 December.",
+     "why": null,
+     "care": "Indian exporters still have to wait for the agreement to take effect.",
+     "compared_with": null,
+     "fact": "F13"
+    }
+   }
+  },
+  {
+   "4": {
+    "layout": "statement",
+    "kicker": "Interim trade terms",
+    "block": "para",
+    "copy": [
+     "Both sides must finish their own legal steps first."
+    ],
+    "picture": {
+     "subject": "A cargo container ship at a port",
+     "kind": "literal",
+     "why": "It shows goods heading to the US that would face the lower duty",
+     "medium": "clean flat illustration"
+    },
+    "art": "A cargo container ship docked at a port at dawn, cranes above, calm water, warm light, simple flat style, no text",
+    "motif": "cargo ship",
+    "answers": {
+     "what": "The additional tariff on covered Indian goods could be reduced to 17% from 25% under the proposed interim agreement",
+     "why": "India and the US substantially concluded negotiations for an interim Bilateral Trade Agreement on 14 December",
+     "care": "Indian exporters could pay a lower duty on covered goods once the deal takes effect",
+     "compared_with": "The current 25% additional tariff",
+     "fact": "F13"
+    }
+   },
+   "5": {
+    "layout": "stack-bottom",
+    "kicker": "Export duty groups",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "India's US-bound exports facing the duty",
+      "value": "nearly 53%",
+      "change": null
+     },
+     {
+      "name": "India's US-bound exports possibly exempt",
+      "value": "around 40%",
+      "change": null
+     },
+     {
+      "name": "India's US-bound exports under Section 232 duties",
+      "value": "remaining 7%",
+      "change": null
+     }
+    ],
+    "picture": {
+     "subject": "India's US-bound export goods at a sorting line",
+     "kind": "literal",
+     "why": "It shows India's US-bound shipments being sorted into their duty groups",
+     "medium": "clean flat illustration"
+    },
+    "art": "A sorting line in a warehouse with Indian export crates splitting onto three parallel conveyor paths, overhead industrial light, clean flat style, no text or numbers",
+    "motif": "sorted boxes",
+    "answers": {
+     "what": "Duties could split India's US-bound exports into three groups: 17% duty, exempt, and Section 232 duties",
+     "why": "The duty is linked to a US investigation into structural excess manufacturing capacity and related trade practices",
+     "care": "Indian exporters can check which group their product falls in before pricing shipments",
+     "compared_with": "India's total exports to the US",
+     "fact": "F14"
+    }
+   },
+   "7": {
+    "layout": "timeline-rail",
+    "kicker": "Waiting on formalities",
+    "block": "para",
+    "copy": [
+     "On 14 December the two sides substantially concluded talks;",
+     "then both must finish legal and domestic steps.",
+     "Lower duty applies only once that is done."
+    ],
+    "picture": {
+     "subject": "Two contract folders on a desk",
+     "kind": "literal",
+     "why": "It shows the deal is agreed but paperwork is still pending",
+     "medium": "clean flat illustration"
+    },
+    "art": "Two closed contract folders side by side on a wooden desk, a pen resting between them, warm window light, centered composition, no text",
+    "motif": "contract folders",
+    "answers": {
+     "what": "India and the US have reached interim trade terms, with the duty cut not yet in force",
+     "why": "India and the US substantially concluded negotiations for an interim Bilateral Trade Agreement on 14 December",
+     "care": "Indian exporters must wait until both countries complete legal and domestic procedures",
+     "compared_with": null,
+     "fact": "F13"
+    }
+   }
+  },
+  {
+   "7": {
+    "layout": "stack-top-left",
+    "kicker": "Waiting on formalities",
+    "block": "para",
+    "copy": [
+     "Talks wrapped up, and the deal still awaits signed-off procedures.",
+     "Exporter relief is tied to that step."
+    ],
+    "picture": {
+     "subject": "Two contract folders on a desk",
+     "kind": "literal",
+     "why": "It shows the deal is agreed but paperwork is still pending",
+     "medium": "clean flat illustration"
+    },
+    "art": "Two closed contract folders side by side on a wooden desk, a pen resting between them, warm window light, centered composition, no text",
+    "motif": "contract folders",
+    "answers": {
+     "what": "India and the US substantially concluded interim trade talks, and the deal is waiting on formal legal and domestic procedures before it takes effect.",
+     "why": "Both countries must complete legal and domestic procedures before the interim agreement is in force.",
+     "care": "Indian exporters can expect the lower tariff only after those procedures finish.",
+     "compared_with": null,
+     "fact": "F13"
+    }
+   }
+  }
+ ]
+}

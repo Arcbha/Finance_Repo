@@ -19,6 +19,7 @@ briefs. A slide that already has a heading is left alone unless --overwrite. Sli
 (compose false, a clip src) are never touched. The follow lines stay the planner's (engine/follow.py check owns them).
 """
 import argparse
+import functools
 import json
 import re
 import subprocess
@@ -40,8 +41,7 @@ FIELDS = ("layout", "kicker", "heading", "dek", "block", "rows", "items", "bulle
 from carousel import slide_word_limit
 
 HEAD_WORDS, DEK_WORDS, DEK_SENT_WORDS, DEK_SENTS = 12, 26, 16, 2
-MAX_ROUNDS = 2
-LAST_ROUNDS = 2        # short extra calls for at most two slides that are still open, each told its exact length (E-153)
+MAX_ROUNDS = 2         # one answer for the whole post and at most two corrections: five answers never saved a slide three had not (E-214)
 OUTLETS = re.compile(r"\b(Economic Times|ET Markets|ET Now|Mint|Livemint|Moneycontrol|Reuters|Bloomberg|CNBC|Business Standard)\b")
 SYSTEM = """You write the slides of ONE Instagram carousel for Indian retail investors (The Rupee Magazine). Plain words a
 14-year-old follows; talk to one reader; no hype, no advice to buy or sell; never name a news outlet.
@@ -344,17 +344,19 @@ def plain_terms(slug, spec, pack, allowed):
     """terms the render's Edition copy check wants explained, put right by code (E-198) → [what changed]"""
     import edition
     import fact_pack
+    import fig_meaning
     done = []
 
     def plain(v):
         if isinstance(v, str):
-            return fact_pack.plain_points(v)
+            v = fact_pack.plain_points(fig_meaning.rupees(v))
+            return v if re.search(r"(?i)price[- ]to[- ]earnings", v) else re.sub(r"\bP/E\b", "price-to-earnings", v)
         return [plain(x) for x in v] if isinstance(v, list) else {k: plain(x) for k, x in v.items()} if isinstance(v, dict) else v
     for n, s in enumerate(spec["slides"][:-1], 1):
         for k in ("fact", "title", "heading", "dek", "sub", "copy", "rows", "bullets", "items", "lockedCopy"):
             if k in s and (new := plain(s[k])) != s[k]:
                 s[k] = new
-                done += [f"slide {n}: basis points as percentage points"] if k != "fact" else []
+                done += [f"slide {n}: basis points, P/E or Rs in the house form"] if k != "fact" else []
     if edition.applies(slug, spec):
         def bad(n):
             s = spec["slides"][n - 1]
@@ -420,8 +422,12 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
             row["body_target"] = target
             row["max_words_each_including_figures"] = {str(count): target // count for count in (3, 4, 5)}
         if fails:
-            row["current"] = {k: s.get(k) for k in FIELDS if s.get(k)}
+            named = " ".join(fails.get(n) or [])
+            looks = re.search(r"(?i)layout|picture|art prompt|metaphor", named)
+            row["current"] = {k: s.get(k) for k in FIELDS if s.get(k) and (looks or k not in ("layout", "picture", "art", "motif"))}
             row["fix"] = fails.get(n)
+            for k in () if looks else ("neighbour_layouts", "slot", "kind", "role"):
+                row.pop(k, None)
             row["trim_at_least"] = max(0, visible_words(s) - row["word_limit"] + 2)
             if spec.get("shape"):
                 from carousel import BODY_WORDS
@@ -432,6 +438,8 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
     used = {c for n in nums for c in cites(sl[n - 1])}
     clear = clear_copy.on(slug)
     table = [{"id": k, "text": v.get("text"), "status": v.get("status", "OK"), **(clear_copy.context(v) if clear else {})} for k, v in pack.items() if k in used or not used]
+    if fails and not any("current" in r and "layout" in r["current"] for r in want):
+        return fix_request(spec, nums, table, want, slug, clear)
     vis = "\n\n".join(brief[n] for n in nums if n in brief)
     from editorial_trial import voice_hints
     import edition_clock
@@ -445,6 +453,21 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
             f"Slides to {'fix (change only what each fix line names)' if fails else 'write'}:\n"
             f"{json.dumps(want, ensure_ascii=False, indent=0)}\n\nVisual brief:\n{vis or '(none: choose the picture yourself)'}\n\n"
             "Return the JSON object now.")
+
+
+def fix_request(spec, nums, table, want, slug, clear):
+    """a correction asks for the wrong words alone. The first request went out again whole, and the picture, its prompt, the layout and
+    five answers came back for every slide: the corrections of premarket-2026-12-24 took 9,300 of its 15,300 tokens (E-214)"""
+    import edition_clock
+    when = edition_clock.line(slug)
+    terms = clear_copy.words_text(spec, nums, {r["id"]: r for r in table}).removeprefix(clear_copy.WORD_RULES) if clear else ""
+    return ("CORRECTION. Change only what each fix line names. For each slide return only the fields you change: the body field of its block (`copy`, "
+            "`bullets`, `items` or `rows`, always the whole body), and `kicker`, `heading` or `dek` when a fix names it. Leave out every other field "
+            "and any `answers`: they stay as they are.\nWhat stands in keep_verbatim is locked. The figures and lines of heading and dek never come "
+            "back in the body. Count every word of the body: stay at or below body_target.\n"
+            f"{terms}{event_words.rules(slug, [x for n in nums for x in event_words.facts_of(spec['slides'][n - 1], {}, False)]) if event_words.on(slug) else ''}"
+            f"{when and when + chr(10)}Fact table:\n{json.dumps(table, ensure_ascii=False, indent=0)}\n\n"
+            f"Slides to fix:\n{json.dumps(want, ensure_ascii=False, indent=0)}\n\nVisual brief: unchanged.\nReturn the JSON object now.")
 
 
 def fit_body(s):
@@ -519,11 +542,34 @@ def long_paragraph(s):
     return n if n > grammar.PARA_LINES else 0
 
 
+TAIL = re.compile(r",\s+(?:which|as|while|after|with|amid|helped|leaving|adding|making)\s[^,.;\d]*(?=[.]?$)")
+
+
+def without_tail(x):
+    """the sentence without its last side clause ("…, which businesses feel first"); one with a figure or a limit in it stays"""
+    m = TAIL.search(x)
+    return x[:m.start()] + x[m.end():] if m and not LIMITS.search(m[0]) and len(x[:m.start()].split()) >= 5 else x
+
+
 def shorten(spec, n, check):
     """a body still too long after a fix call loses its least needed words by code: a bracketed aside, then whole sentences from the end.
     Only words the call added go; every check must pass on what is left. Paid midday test of 2026-12-24: four calls in a row came back
     over the limit (55 words of 50) and the post stopped (E-180)"""
     s = spec["slides"][n - 1]
+    key = {"bullets": "bullets", "numbered": "items"}.get(s.get("block"))
+    if key and isinstance(s.get(key), list) and all(isinstance(x, str) for x in s[key]):       # a list loses brackets, never an entry
+        had = s[key]
+        asides = sorted({m for x in had for m in re.findall(r"\s*\([^()]*\)", x)}, key=len)
+        tries = [[functools.reduce(lambda x, a: x.replace(a, ""), drop, x) for x in had]
+                 for drop in [[a] for a in asides] + ([asides] if len(asides) > 1 else [])]
+        tries += [t for t in [[without_tail(x) for x in body] for body in [had, *tries[-1:]]] if t not in (had, *tries)]
+        for body in tries:
+            s[key] = body
+            if visible_words(s) <= copy_limit(s) and not check():
+                print(f"slide {n}: shortened by code to {visible_words(s)} words")
+                return True
+        s[key] = had
+        return False
     if s.get("block") != "para" or not isinstance(s.get("copy"), list) or not all(isinstance(x, str) for x in s["copy"]):
         return False
     import clear_copy
@@ -537,6 +583,7 @@ def shorten(spec, n, check):
         for i in range(len(keep) - 1, -1, -1):
             if len(keep) > 1 and not stays(keep[i]):
                 tries.append(keep[:i] + keep[i + 1:])
+    tries += [t for t in [[without_tail(x) for x in body] for body in [whole, bare]] if t not in (whole, bare)]
     left = list(bare)
     while (last := next((i for i in range(len(left) - 1, -1, -1) if not stays(left[i])), None)) is not None and len(left) > 1:
         left = left[:last] + left[last + 1:]              # one sentence was not enough: the next one goes too
@@ -577,15 +624,25 @@ def cleaned(v):
 UNIT_AFTER = r"(?:\s*(?:%|per cent|points?|crore|lakh|bps|billion|million|trillion|bn|mn|cr))?(?:\s+(?:per|a|an)\s+(?:ounce|barrel|share|dollar|unit|tonne|kg|gram))?"
 
 
+OF_VALUE = re.compile(r"\s+of (?:its|their|the)(?: \w+){0,2} (?:value|price)\b", re.I)          # what of_what() adds behind the %
+BROKEN = re.compile(r"(?i)\b(?:fell|rose|lost|gained|dropped|climbed|slid|shed|jumped|is|was|were|at|to|by|near|around|about|up|down|and|or|than|from|"
+                    r"below|above|with|the|an?)(?:\s+(?:of|or|and|to(?=[,.;])|per)\b|\s*[,.;]|\s*$)|,\s+(?:of|or|and to|per)\b|\bof\s*[,.;]|\bof (?:of|on|in|at|to)\b|\bfrom to\b")
+
+
 def heading_echo(s):
     """a body line that repeats the heading's or dek's figure loses that figure (test 21, third try, 2026-12-24: five DeepSeek rounds
     wrote "to $3,706.70 per ounce" under the heading "Spot gold climbs to $3,706.70 per ounce" and the slides stage stopped, E-182).
     The words around it stay; a line left with too few words goes when another line remains. → what changed, in plain words"""
     import editorial
     top = {k for f in ("heading", "dek") for k in editorial.figures(" ".join(str(s.get(f) or "").replace("*", "").split()))}
-    if not top or not isinstance(s.get("copy"), list):
-        return []
     out, kept = [], []
+    rows = s.get("rows") if s.get("block") == "rows" and isinstance(s.get("rows"), list) else []
+    for r in [r for r in rows if isinstance(r, dict) and not r.get("change") and top & set(editorial.figures(str(r.get("value") or "")))]:
+        if len(s["rows"]) > 2 and len(str(r.get("name") or "").split()) + len(str(r["value"]).split()) >= 4:       # "Drop in points · 349.60"
+            s["rows"] = [x for x in s["rows"] if x is not r]
+            out.append(f"row “{r.get('name')} {r['value']}”")
+    if not top or not isinstance(s.get("copy"), list):
+        return out
     for line in s["copy"]:
         text = str(line)
         if re.search(r"%\s+vs\s+(?:open|previous close)", text, re.I):         # the market line the audit reads, as editorial.copy_issues
@@ -593,18 +650,53 @@ def heading_echo(s):
             continue
         new = text
         for m in reversed(list(re.finditer(r"(?<![\w.])([+-]?\d(?:,?\d)*(?:\.\d+)?)", text.replace("−", "-")))):
-            if not any(k in top for k in editorial.figures(text[m.start():m.end() + 12])):
+            unit = re.match(r"\s*(?:%|per cent|points?\b|crore\b|lakh\b|bps\b)?", text[m.end():], re.I)
+            if not any(k in top for k in editorial.figures(text[m.start():m.end() + unit.end()])):      # "Nifty 50 fell 97.35": 50 stays
                 continue
             tail = re.match(UNIT_AFTER, text[m.end():], re.I)
-            head = re.search(r"(?:\s+(?:to|at|of|near|around|about))?\s*(?:US\$|\$|₹|Rs\.?\s?)?$", text[:m.start()], re.I)
-            new = new[:head.start()] + new[m.end() + (tail.end() if tail else 0):]
+            head = re.search(r"(?:\s+(?:to|at|of|by|or|near|around|about))?\s*(?:US\$|\$|₹|Rs\.?\s?)?$", text[:m.start()], re.I)
+            start, end = head.start(), m.end() + (tail.end() if tail else 0)
+            rest = text[end:]
+            if (of := OF_VALUE.match(rest)) and "%" in text[m.end():end]:         # "fell 8% of its value on Tuesday" → "fell on Tuesday"
+                end += of.end()
+            elif two := re.match(r"\s*(?:,|\(|or|and)\s+(?=(?:US\$|\$|₹)?\d)", rest):      # "97.35 points or 0.38%" → "0.38%"
+                end += two.end()
+            elif (aside := re.search(r",\s*$", text[:start])) and (clause := re.match(r"(?:\s+[\w'’-]+){0,4}(?=[,.;])", rest)):
+                start, end = aside.start(), end + clause.end()                    # ", 20% of equity," → ","
+            new = new[:start] + (" " if new[end:end + 1].isalnum() or new[end:end + 1] in "₹$" else "") + new[end:]
         new = re.sub(r"\s+([,.;:])", r"\1", re.sub(r"\s{2,}", " ", new)).strip()
+        if new != text and BROKEN.search(new) and not BROKEN.search(text):      # "AMD fell of its value": the writer rewords it instead (E-214)
+            new = text
         if new != text:
             out.append(f"{text[:60]} → {new[:60]}")
         kept.append(new if new == text or len(new.split()) >= 5 else None)
     body = [x for x in kept if x]
     s["copy"] = body if body else [x for x in s["copy"]]
     return out
+
+
+PRINTS = re.compile(r"(?i)\b(?:display|show)(?:ing|s)? (?:the )?[^,.;]*?\b(?:index|indices|price|share|stock|ticker)s?(?: level| price| name| board)?s?\b")
+DIGITS = re.compile(r"(?i)\b(?:glowing |bright |green |red |live )?(?:numbers|figures|digits|prices|tickers|stock names)\b")
+SCREEN = re.compile(r"(?i)\b(?:screens?|monitors?|tickers?|terminals?|dashboards?|(?:index|price|stock|trading|share) boards?)\b")
+
+
+def clean_art(art):
+    """a picture prompt that asks for no readable names or figures: "displaying the Nifty 50 index level … Glowing numbers" bought a
+    screen of invented stock names and prices, and the desk refused the slide (premarket-2026-12-18-v2 slide 4, E-213). Read when the
+    words are written, never at the purchase: a changed prompt there would pay for a picture twice"""
+    head = re.sub(r"(?i),?\s*\b(?:with )?no (?:readable )?(?:text|letters|numbers|words|names|logos)\b(?:(?:,| or| and)+ (?:no )?(?:text|letters|numbers|words|names|logos)\b)*",
+                  "", str(art or "").strip()).strip(" ,")
+    if SCREEN.search(head) or DIGITS.search(head):
+        head = DIGITS.sub("unlabelled chart lines", PRINTS.sub("showing only an unlabelled candlestick chart", head))
+        head = head.rstrip(". ") + ". Every screen is out of focus and holds only plain chart shapes."
+    if not head:
+        return art
+    return head.rstrip(". ") + ". No readable text, no numbers, no names, no logos."
+
+
+def asks_for_text(art):
+    """a prompt that names figures, prices or stock names to be shown, whatever its last sentence forbids"""
+    return bool(PRINTS.search(str(art or "")) or re.search(r"(?i)\bglowing numbers\b", str(art or "")))
 
 
 def merge(spec, nums, answer):
@@ -630,6 +722,8 @@ def merge(spec, nums, answer):
             if isinstance(s.get(k), list):          # "change": null is no change, never a printed word
                 s[k] = [{x: v for x, v in r.items() if v is not None} if isinstance(r, dict) else r for r in s[k]]
         real_picture(s, had)
+        if s.get("art") and s["art"] != had["art"]:
+            s["art"] = clean_art(s["art"])
         if isinstance(s.get("copy"), list):
             s["copy"] = [of_what(x) for x in s["copy"]]
         if s.get("lockedCopy"):
@@ -686,16 +780,14 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
     calls, used, keys = 0, {"input": 0, "output": 0}, []
     unchanged, start = set(), {n: json.loads(json.dumps(spec["slides"][n - 1])) for n in todo}
     clear, unclear, said = clear_copy.on(slug), {}, {}      # unclear: clear_copy's lines; they steer one fix round, never fail the stage
-    for rnd in range(1 + MAX_ROUNDS + LAST_ROUNDS):
-        if rnd > MAX_ROUNDS and len(fails) > 2:
-            break
+    for rnd in range(1 + MAX_ROUNDS):
         ask_nums = todo if fails is None else sorted((set(fails) | (set(unclear) if rnd == 1 else set())) - unchanged)
         if not ask_nums:
             break
         before = {n: dict(spec["slides"][n - 1]) for n in ask_nums}
         why = fails if not unclear else {n: [*(fails or {}).get(n, []), *unclear.get(n, [])] for n in ask_nums}
-        if rnd > MAX_ROUNDS:
-            why = {n: [*fails[n], *length_note(slug, n, spec["slides"][n - 1])] for n in ask_nums}
+        if rnd:                                     # told its exact room at the first correction already (E-153)
+            why = {n: [*(why or {}).get(n, []), *length_note(slug, n, spec["slides"][n - 1])] for n in ask_nums}
         msg = request(spec, ask_nums, pack, allowed, brief, why, slug)
         if ask_fn:
             (answer, u), reused = ask_fn(msg), False
@@ -714,7 +806,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         plain_terms(slug, spec, pack, allowed)
         with_gift(slug, spec)
         was, fails = fails or {}, check_all(spec, todo, pack, allowed)
-        for n in [n for n, p in fails.items() if rnd and all(TOO_LONG.search(x) for x in p)]:
+        for n in [n for n, p in fails.items() if all(TOO_LONG.search(x) for x in p)]:
             if shorten(spec, n, lambda n=n: check_all(spec, todo, pack, allowed).get(n)):
                 fails = check_all(spec, todo, pack, allowed)
         if clear:

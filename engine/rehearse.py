@@ -80,6 +80,8 @@ def scratch(slug, keep=None, photo=True):
     rules.append("/studio/carousels/*/contact.jpg")                  # the recent-posts sheet shows the last PUBLISHED posts, whatever their age
     for p in {*dated[-RECENT:], slug}:
         rules += [f"/studio/carousels/{p}/**", f"/studio/posters/{p}*/**"]        # "/**": a folder rule loses to the file rules above
+    import sameness                                                  # the likeness to them is measured on their slides: without these no
+    rules += [f"/studio/carousels/{p}/out/*.png" for p in sameness.recent(slug, sameness.WINDOW)]      # rehearsal could show E-203
     git("sparse-checkout", "set", "--no-cone", "--stdin", cwd=sb, input="\n".join(rules) + "\n")
     r = git("checkout", "-q", "HEAD", cwd=sb)
     if r.returncode:
@@ -337,6 +339,8 @@ import repair_round as rr
 
 def other(line):                                                   # no longer than before: a slide can be full to its last word
     head, _, last = line.rstrip(".").rpartition(" ")
+    while head.split() and head.split()[-1].lower() in ("this", "that", "the", "a", "an", "of", "to", "in", "on", "than", "and", "or", "for", "by"):
+        head = head.rpartition(" ")[0]                             # "smaller than that total" → "smaller"
     return head + "." if len(head.split()) > 3 and last.isalpha() else line.rstrip(".") + " now."
 
 def send(message):

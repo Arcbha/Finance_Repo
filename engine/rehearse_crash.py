@@ -362,6 +362,7 @@ def written(post):
         raise SystemExit("the post holds no saved plan answer")
     body = ("copy", "bullets", "items", "rows")
     notes = (post / "notes.md").read_text()
+    raw = json.loads(json.dumps(plan))
     for p, s in zip(plan["slides"], spec["slides"]):
         first = {k: p.get(k) for k in ("heading", "dek")}
         for k in ("component", "cite", "who", "dek", "block"):
@@ -378,6 +379,8 @@ def written(post):
     plan["picks"] = spec["picks"]
     plan["structure"]["HOOK"] = plan["slides"][0]["heading"]
     plan["follow"] = {"slide3": spec["slides"][2]["follow"], "last": spec["slides"][-1].get("line") or spec["slides"][-1]["heading"]}
+    if not ec.validate(json.loads(json.dumps(raw)), len(spec["slides"]), notes, post.name):
+        plan = raw                              # the planner's own answer still passes: a repair may have written what no plan may (premarket-2026-12-24)
     words = {str(n): {k: s[k] for k in slide_build.FIELDS if s.get(k)} for n, s in enumerate(spec["slides"], 1) if s.get("builtBy") == "slide_build"}
     for w in words.values():                                             # the sentence code adds at every save is not the model's
         if w.get("copy"):

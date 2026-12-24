@@ -5,7 +5,7 @@
 
   premarket    every saved pre-market story: facts to done with its saved replies, the same story as a brand-new post with a repair round,
                and the check that runs before any picture is bought (engine/dry_run.py)
-  regression   the 16 cases of the audit of 22 and 23 December (engine/audit_cases.py), then the faults that stopped real builds: no leader, no photo, no picture, two refused clips, a failing review
+  regression   past faults, saved writing sessions and the 21 audit cases (engine/carousel_replay.py), then the faults that stopped real builds: no leader, no photo, no picture, two refused clips, a failing review
   recovery     a build killed at every paid answer and resumed (engine/rehearse_crash.py, about 15 minutes)
   editions     midday, evening and post-market on frozen inputs (engine/edition_case.py, when it is there)
 
@@ -50,7 +50,7 @@ def cases(suite, root=ROOT):
                     (f"{s}: new post with a repair", py("rehearse.py", s, "--fresh", "--review", "repair")),
                     (f"{s}: check before pictures", py("dry_run.py", s))]
     if suite in ("regression", "all"):
-        out.append(("the 16 audit cases", py("audit_cases.py")))
+        out.append(("past faults, sessions and audit cases", py("carousel_replay.py")))
     if suite in ("regression", "all") and have:
         out += [(f"{have[0]}: {what}", py("rehearse.py", have[0], "--fresh", *flags)) for what, flags in (
             ("the leader is never named", ("--fault", "leader")), ("no photo of the leader", ("--fault", "photo")),

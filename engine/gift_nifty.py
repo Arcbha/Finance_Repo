@@ -167,7 +167,8 @@ FULL = 186          # what three lines can hold at most: a repair may try it, th
 def whose_close(line):
     """the sentence saying whose previous close it prints. Beside a cover with Nifty's own close, two readers had to guess
     (run 12 of premarket-2026-12-23, E-179). "vs previous close" stays as the audit reads it"""
-    return line if "(overnight Nifty futures)" not in line or line.endswith(" in futures.") else line.rstrip(".") + " in futures."
+    return line if "(overnight Nifty futures)" not in line or line.endswith((" in futures.", " for these futures.")) \
+        else line.rstrip(".") + " for these futures."
 
 
 def after_open(slug, r):

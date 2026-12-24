@@ -22,7 +22,7 @@ def test_a_metaphor_never_replaces_the_planned_picture():
     assert s["picture"] == REAL and s["art"].startswith(REAL["subject"])
     assert merged({"picture": DREAM, "art": "a lamp"}, picture=None)["picture"] == DREAM        # nothing valid to keep: the check names it
     new = {**REAL, "subject": "the smelter"}
-    assert merged({"picture": new, "art": "smelter"}, art="ingots")["art"] == "smelter"
+    assert merged({"picture": new, "art": "smelter"}, art="ingots")["art"].startswith("smelter. No readable text")
 
 
 def test_a_neighbours_layout_is_never_taken():
