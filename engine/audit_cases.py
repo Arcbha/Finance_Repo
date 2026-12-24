@@ -44,6 +44,7 @@ CASES = {
     "R26": "words the plan fixed, a subsidiary's own name, a table over its room: code settles them, no request",
     "R27": "a cover headline with a mood and no news: the cover call puts it right, not the dry run",
     "R28": "a finding that names its own remedy: code applies it, no request",
+    "R29": "an editor picture under a quarter of the slide's size: enlarged twice before the cover is rendered",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -67,6 +68,7 @@ KNOWN = {
             "test_slide_build.py::test_a_table_over_its_room_loses_words_by_code_never_a_figure"],
     "R27": ["test_cover_headline.py::test_a_mood_headline_goes_back_to_the_cover_call"],
     "R28": ["test_settle_words.py::test_a_known_term_gets_its_bracket_once", "test_settle_words.py::test_a_figure_in_two_fixed_lines_leaves_the_second"],
+    "R29": ["test_upscale_passes.py::test_past_four_times_a_second_pass_reaches_the_size", "test_upscale_passes.py::test_an_older_copy_short_of_the_size_is_made_again"],
 }
 
 
