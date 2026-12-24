@@ -1978,6 +1978,16 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - Cause: `carousel.english_problems` wanted the word "of" in every sentence with a %, so a move (rose 5%) counted as a share with no base.
 - Rule: a % right after a move word (rose, fell, gained, climbed, up, down …) says what moved and passes (`carousel.MOVED`). A bare "% " with no move and no "of" is still refused. Tests in engine/test_fresh_post.py.
 
+## E-200 · 2026-12-24 · New words that never reached the last slide bought a whole new review, which failed what had passed
+
+- **Symptom:** the ninth paid midday test cleared slides 7 and 8. The reviewer then asked for a new heading on the follow slide; code wrote it,
+  the slide still printed the old one, and a full review (50k tokens) raised four new points and failed the cover clip it had passed three times.
+- **Cause:** carousel.py prints the follow slide from `line` and `cta`; the repair changed `heading`. No export changed, so there was
+  nothing for the short second look, and the full one ran. A clip's verdict was asked again for the same clip.
+- **Rule:** a repair of the follow slide goes to the printed fields. A round that changes no export is no repair: its findings stand and no look
+  is bought. A clip that passed keeps that verdict while it is the same clip. A new request takes up a full last look too, not only a short one.
+- **Check:** `engine/test_repair_round.py` (last three).
+
 ## E-198 · 2026-12-24 · The 7:00 post stopped on "basis points", a term the writer had been told of and left
 
 - **Symptom:** premarket-2026-12-24, its first live run on the controller: nine stages done, then the dry run stopped the post, "slide 7: explain basis
@@ -1991,6 +2001,16 @@ exports, made after a repair round, with only reader confusions left, finishes t
   period is now one word to the copy check, the words stage reads its own body lines with it, and the colour gate expects the swapped ground.
 - **Check:** `engine/test_plain_terms.py`.
 
+## E-206 · 2026-12-24 · Every deep-dive plan paid for a second planner call
+
+- **Symptom:** four plan runs of midday-2026-12-21-v2 took 8 Sol calls, 158,218 tokens; the second call of the last run was bought for a
+  27-word dek, 43 words on slide 7 and one unexplained "lock-in".
+- **Cause:** the plan's draft body was counted and read for trade words, though the slide words call writes every body anew and is held to the
+  same rules. The limits were given as maximums, and the planner lands one or two words over them.
+- **Rule:** when only an unexplained trade word or an overlong draft body is left, the plan stands and the words call settles it. The planner
+  is asked for less than the limit (dek 22 words, heading 10). Any other fault still goes back, with these beside it.
+- **Check:** `engine/test_edition_plan.py`.
+
 ## E-201 · 2026-12-24 · "Regenerate the picture … Replace the body with …" belonged to nobody, so a post one repair away from done stopped
 
 - **Symptom:** the 7:00 post's review named three pictures or clips to renew (slide 3, slide 7, the cover clip) and the round bought none of them:
@@ -2001,6 +2021,15 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - **Rule:** a desk fix is read order by order: a redraw is a picture, the rest is words. Lettering inside a picture is the picture's. Slide 3's brief
   leads with the cover's object. A new request repairs what the last round left, once, and then has only the changed slides looked at again.
 - **Check:** `engine/test_repair_round.py`, last five.
+
+## E-204 · 2026-12-24 · Every review of the midday test opened with the same gaps: "up 552%", "below their IPO price", "as the slide notes"
+
+- **Symptom:** the first review of midday-2026-12-21-v2 scored 3 and named a gain with no starting point, a price level with no size or date, and a
+  drafting note printed as copy. Each needed a repair and a second look.
+- **Cause:** the plan's checks read figures against facts, never whether a move says from what. The words check let a note about the slide pass.
+- **Rule:** on a deep dive a move names what it is measured from, and "below its IPO price" carries a number; the plan is refused otherwise. A line
+  that speaks of the slide or announces "the key point" is refused at the slide words stage.
+- **Check:** `engine/test_edition_plan.py`, `engine/test_clear_copy.py`.
 
 ## E-202 · 2026-12-24 · The layout cut the mitt out of its own picture, twice, and a third clip of a twice-refused cover would have been bought
 
