@@ -572,6 +572,10 @@ def sharpen(src, scale=2, slug=None):
     if short >= need:
         return src
     out = p.with_name(p.stem + f"-x{need}.png")
+    if out.is_file():                                    # an older one-pass copy short of the size is made again (E-232)
+        with Image.open(out) as im:
+            if min(im.size) < need:
+                out.unlink()
     if not out.is_file():
         import post_budget
         fast = "/assets/seedream/" in str(src) and need < 2 * short and post_budget.phase_on("14_fast_cover_upscale", slug)

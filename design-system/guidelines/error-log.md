@@ -2238,3 +2238,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - **Symptom:** test 33's third run (premarket-2026-12-17-v2) passed slide words, copy, the Opus cover call and layout, then stopped at the dry run: option c's headline "Three falls. Now the open." names nothing a reader can check (gate "Writing: named, one home, no gloss").
 - **Cause:** the cover call's own validation (`creative_director.problems`) never read the option headlines against `editorial.headline_issues`; only the dry run did, after the call was paid and could no longer correct itself.
 - **Rule:** `creative_director.cover_headlines` holds every option's headline to the same check inside the cover call, so the call's correction settles it before layout and the dry run. Test: `engine/test_cover_headline.py`.
+
+## E-232 · 2026-12-24 · A small editor picture was enlarged once and failed "Picture resolution"
+
+- **Symptom:** test 33's fourth run (premarket-2026-12-17-v2) bought its cover options, took option a (the editor's 380×210 picture, mode keep) and stopped at the art stage: the cover render failed "Picture resolution", 1520×840 shown at 1080×1350 (needs a short side of 2160).
+- **Cause:** `engine/upscale.py --min-short` stopped at ×4, and `cover_build.sharpen` reused any `-x<need>.png` already there without checking its size. studio/UPSCALE.md step 2 (a second pass when ×4 is still short) was never in code.
+- **Rule:** past ×4 a second Real-ESRGAN pass runs on the first, brought down to a quarter of the target so it lands on it (max ×16); `sharpen` makes an existing copy again when it is short of the size. Test: `engine/test_upscale_passes.py`.
