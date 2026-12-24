@@ -148,3 +148,11 @@ def test_an_error_in_the_polish_never_stops_a_paid_run(monkeypatch):
 def test_a_change_with_no_figure_leaves_the_row():
     assert sw.no_bare_move({"name": "October", "value": "3.9%", "change": "rose"}) == {"name": "October", "value": "3.9%"}
     assert sw.no_bare_move({"value": "3.9%", "change": "rose 0.2%"})["change"] == "rose 0.2%"
+
+
+def test_a_list_line_that_tells_the_heading_again_is_left_out():
+    s = {"block": "numbered", "heading": "Patanjali Foods proposes a ₹965 crore buyback cap",
+         "items": ["The buyback is capped at ₹965 crore.", "It pays at most ₹400 per share.", "That equals 9.98% of its capital."]}
+    assert [new for _, _, new in sw.without(s, "The buyback is capped at ₹965 crore.")] == [s["items"][1:]]
+    assert not list(sw.without(s, "It pays at most ₹400 per share."))                       # a figure of its own stays
+    assert not list(sw.without({**s, "items": s["items"][:2]}, "The buyback is capped at ₹965 crore."))      # two lines stay two

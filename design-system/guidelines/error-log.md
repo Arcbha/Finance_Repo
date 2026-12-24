@@ -2320,3 +2320,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: "Retail inflation accelerated to 6.17%" names no country in its sentence, so the figure had no owner; "acquire AE Group …, from CAPZA for ₹900 crore" gave the price to the seller; a board date counted as a fact for deep dives only. On the cover, the last line "15.6%." was measured as a big figure that needs 32 px above it.
 - Rule: a clause with no name belongs to the article's subject; "from X for ₹…" keeps the buyer; post-market facts with a date and no figure count too; two lines of one type size and left edge are one text, number or not (`spacing.one_text`).
 - Check: engine/test_fig_meaning.py, engine/test_cover_ladder.py.
+
+## E-253 · 2026-12-24 · Two true sentences and one repeated line cost test 42 its corrections
+- Symptom: postmarket-2026-12-21-v2 used all three slide-word requests; slide 6 then printed the plan's own thin labels.
+- Cause: "paid-up equity capital" was read as a move up and "dropped as much as 5.34%" as a share of nothing; a list line told the heading's ₹965 crore again, twice.
+- Rule: a word after a hyphen is no move; "as much as", "up to" and "X% lower" say what moved; code leaves out a list line whose only figures stand in the heading, when two lines remain.
+- Check: audit case R40; the saved session of that post.

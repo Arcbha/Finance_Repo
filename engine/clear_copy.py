@@ -58,7 +58,7 @@ PLAN_RULES = """- A fact's CONTEXT line (why, background, compare) is verified: 
 STOP = set("about after again also amid been before being could does each earlier every first from have here into its more most much "
            "over said says such than that their them then there these they this those through today under very were what when where "
            "which while will with would your indian india investors investor market markets shares share stocks stock".split())
-MOVE = re.compile(r"(?i)\b(?:rise|rises|rose|risen|fall|falls|fell|fallen|gain|gains|gained|drop|drops|dropped|jump\w*|slip\w*|sink|sinks|"
+MOVE = re.compile(r"(?i)(?<!-)\b(?:rise|rises|rose|risen|fall|falls|fell|fallen|gain|gains|gained|drop|drops|dropped|jump\w*|slip\w*|sink|sinks|"
                   r"sank|slid|slides?|plung\w*|surg\w*|climb\w*|shed|sheds|lost|loses|down|up|higher|lower|grew|grows|declin\w*|tumbl\w*)\b")
 PERIOD = re.compile(r"(?i)\b(?:vs|versus|from|against|than|since|compared|previous|prior|last|yesterday|overnight|a year|year-on-year|yoy|qoq|"
                     r"session|trade|after the close|(?:first|second|third|\w+th) day|quarter|month|week|annual\w*|in a day|on (?:mon|tues|wednes|thurs|fri|satur|sun)day|on \d{1,2} [A-Z][a-z]+|"

@@ -34,7 +34,13 @@ def test_a_move_in_points_and_percent_says_what_moved():
     import carousel
     s = {"type": "slide", "slot": "explainer"}
     for t in ("The Nasdaq Composite gained 58.08 points, or 0.24% from its previous close, to 24,804.06.", "The index fell 120 points (0.5%) on Wednesday.",
-              "The Nifty ended 0.24% above its previous close."):
+              "The Nifty ended 0.24% above its previous close.", "The stock dropped as much as 5.34% to that low. By 10:36 AM it was 1.45% lower."):
         assert not carousel.english_problems(s, [t]), t
     for t in ("The company now has 17% in hand today.", "The board approved ₹3, or 30% this year."):
         assert any("% of what" in b for b in carousel.english_problems(s, [t])), t
+
+
+def test_paid_up_capital_is_no_move():
+    import clear_copy
+    assert not clear_copy.MOVE.search("The size equals 9.98% of paid-up equity capital and free reserves.")
+    assert clear_copy.MOVE.search("The stock is up 3%.")
