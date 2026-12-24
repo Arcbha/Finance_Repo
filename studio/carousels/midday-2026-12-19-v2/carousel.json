@@ -40,14 +40,12 @@
       "block": "rows",
       "rows": [
         {
-          "name": "Index trackers",
-          "value": "large estimated",
-          "change": "buying by rule"
+          "name": "Buyers",
+          "value": "Funds copying FTSE indices"
         },
         {
-          "name": "Rank among inflows",
-          "value": "second-largest",
-          "change": "after Shriram Finance"
+          "name": "Trigger",
+          "value": "Shares added to index"
         }
       ],
       "picture": {
@@ -95,7 +93,7 @@
       "dek": "On Friday, shareholders who bought at listing on 15 June 2026 were down 33%.",
       "block": "para",
       "copy": [
-        "The stock was carved out of Vedanta Aluminium, which split into four companies, and began trading that June day."
+        "The stock was carved out of Vedanta, which split into four companies, and began trading that June day."
       ],
       "picture": {
         "subject": "Vedanta Aluminium Metal's aluminium plant with storage tanks and pipeline against a sky",

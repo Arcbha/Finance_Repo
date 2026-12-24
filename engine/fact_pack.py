@@ -351,6 +351,19 @@ def table(rows, texts_reg):
     return "\n".join(lines) + "\n"
 
 
+def numbered(facts):
+    """the answer's facts with F01, F02 … wherever an id is missing or used twice: eight good facts without ids stopped test 47 (E-266)"""
+    rows, taken = [f for f in facts or [] if isinstance(f, dict) and str(f.get("text") or "").strip()], set()
+    good = [str(f.get("id") or "") for f in rows]
+    free = (f"F{i:02d}" for i in range(1, 90) if f"F{i:02d}" not in good)
+    out = []
+    for f, fid in zip(rows, good):
+        fid = fid if re.fullmatch(r"F\d{1,2}", fid) and fid not in taken else next(free)
+        taken.add(fid)
+        out.append({**f, "id": fid})
+    return out
+
+
 def draft(slug, brief="", quotes=None, single_source=False, least=2):
     if quotes is None:
         import second_source
@@ -378,7 +391,7 @@ def draft(slug, brief="", quotes=None, single_source=False, least=2):
     text = "".join(b.get("text", "") for b in r.get("content") or [] if b.get("type") == "text")
     m = re.search(r"\{.*\}", text, re.S)
     data = json.loads(m.group(0)) if m else {}
-    rows = check(data.get("facts") or [], {k: texts[k] for k in ids}, single_source, dates=least == 1 or slug.startswith("postmarket-"))
+    rows = check(numbered(data.get("facts")), {k: texts[k] for k in ids}, single_source, dates=least == 1 or slug.startswith("postmarket-"))
     if clear:
         clear_copy.carry(rows, texts)
     plain_rows(rows)

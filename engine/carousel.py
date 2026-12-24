@@ -67,7 +67,12 @@ def alone(brand):
     # as the name is written, or in capitals: "drivers rent the battery" is a battery, not Battery Smart (E-168)
     # "Belrise UK Holdings" is another company with its own full name, not Belrise Industries cut short (test 34, E-225)
     other = r"(?!(?:\s+[A-Z][\w&]*){0,3}\s+(?:Holdings?|Group|Ltd|Limited|Inc|LLC|LLP|Plc|PLC|GmbH|Pvt|Private)\b)"
-    return re.compile(rf"\b(?:{re.escape(first)}|{re.escape(first.upper())})\b(?!['’]?s?\s+(?i:{re.escape(rest)})\b){other}")
+    # "carved out of Vedanta, which split into four" is the parent, a company of its own: code made it "carved out of Vedanta Aluminium"
+    # and the slide said something false (test 48, E-267)
+    parent = "".join(rf"(?<!{x} )" for x in ("carved out of", "demerged from", "split from", "spun off from", "spun out of", "separated from",
+                                             "hived off from", "parent", "parent company"))
+    split = r"(?!(?:['’]s)?,? (?:which |that )?(?:demerge|split|spin-?off|break-?up|restructuring))"
+    return re.compile(rf"\b{parent}(?:{re.escape(first)}|{re.escape(first.upper())})\b{split}(?!['’]?s?\s+(?i:{re.escape(rest)})\b){other}")
 
 
 def short_names(companies, copy_by, caption):

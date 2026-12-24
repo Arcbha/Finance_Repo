@@ -2366,3 +2366,14 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: `build_now.finish` stopped on a report: `carousel_usage` needs PIL, and PIL is one of the tools that never came.
 - Rule: no report stops `finish`; a studio step that was skipped means nothing ran, so the request is due again at once, then at the next half-hourly check, three times at most.
 - Check: engine/test_build_setup.py, audit case R45.
+## E-266 · 2026-12-24 · Eight good facts stopped a run because they had no numbers
+- Symptom: test 47 (midday-2026-12-17-v2) stopped at the facts with `KeyError: 'id'`, 2,754 DeepSeek tokens.
+- Cause: the answer left out the "id" of every fact, and the code took it for granted.
+- Rule: code numbers the facts itself where an id is missing, odd or used twice (`fact_pack.numbered`).
+- Check: engine/test_fact_index_drop.py.
+
+## E-267 · 2026-12-24 · Code put a false parent company on a slide, and a table without a figure
+- Symptom: test 48 (midday-2026-12-19-v2) reached the pictures on its first attempt, but slide 3 said the stock "was carved out of Vedanta Aluminium", which is the stock itself, and slide 2's table read "Index trackers · large estimated". Three deks were one or two words over their limit.
+- Cause: the whole-name rule took the parent "Vedanta" for a short form. The plan asked for a table although the fact's only figure stood in the heading, and the writer was refused for printing it again.
+- Rule: a name after "carved out of", "demerged from" and the like, or before "demerger" and "split", is the parent and stays. A table with fewer than two figures left becomes a line of text before the writer is asked. A dek over its limit may lose its opening phrase or its closing reason.
+- Check: engine/test_plan_first_answer.py.
