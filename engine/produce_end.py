@@ -99,6 +99,23 @@ def still_for_spent_clips(slug):
     return True
 
 
+def moved_apart(slug):
+    """slides that would look like a recent post's get their picture moved (engine/vary.py) → True when some were, and are set again"""
+    try:
+        import vary
+        said = vary.run(slug)
+    except (Exception, SystemExit) as exc:  # noqa: BLE001 — a help, never a stop: the audit measures the same thing afterwards
+        said = f"likeness not measured before the render: {type(exc).__name__}: {str(exc)[:160]}"
+    if said:
+        print(said)
+    if "picture moved" not in said:
+        return False
+    r = subprocess.run([sys.executable, str(ROOT / "engine/compose.py"), slug], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode:
+        print("compose: " + (r.stdout + r.stderr).strip()[-200:])
+    return True
+
+
 def draft(slug):
     still_for_spent_clips(slug)          # else the refused clip fails the render before the loop stage is reached
     if bad := words_on_slides(slug):
@@ -112,8 +129,17 @@ def draft(slug):
     import gift_nifty
     if gift_nifty.keep(slug):
         print(f"GIFT Nifty: the saved reading's `{gift_nifty.KEY}` row written back into notes.md")
+    cj = folder(slug) / "carousel.json"
+    before = cj.read_text()
+    moved = moved_apart(slug)
     rc, tail = render(slug)
     bad = failing(slug, since=render.started) + crashed(slug, rc)
+    if bad and moved:                        # a moved picture is never the reason a post stops
+        cj.write_text(before)
+        subprocess.run([sys.executable, str(ROOT / "engine/compose.py"), slug], cwd=ROOT, capture_output=True, text=True)
+        print("the pictures were put back where they stood: " + "; ".join(bad)[:200])
+        rc, tail = render(slug)
+        bad = failing(slug, since=render.started) + crashed(slug, rc)
     if bad:
         print("\n".join(tail + bad))
         return 1
