@@ -3,7 +3,7 @@
   "kind": "midday",
   "note": "",
   "added": "2026-12-24T20:01:52+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "chat",
   "controller_test": true,
   "why": "TEST BUILD 48 (fresh past-day midday post, not for publishing): Vedanta Aluminium, a story not built before; measures first-run stops and one Sol and one Opus call after E-262 to E-265, every token switch on together; the studio takes the cover pick; dates fixed at the post's own day.",
@@ -11,7 +11,7 @@
   "attempts": 6,
   "provider": "studio",
   "retry_at": "2026-12-25T03:13:07+05:30",
-  "finished": "2026-12-25T00:33:16+05:30",
+  "finished": "2026-12-25T05:00:19+05:30",
   "cost": {
     "session_pct": 2.0,
     "weekly_pct": 0.0,
@@ -47,8 +47,8 @@
     "build": {
       "run": "build-20261224-200152-midday-2026-12-19-v2",
       "slug": "midday-2026-12-19-v2",
-      "status": "limited",
-      "stopped": "",
+      "status": "failed",
+      "stopped": "options",
       "stages": {
         "readiness": "fresh",
         "market": "fresh",
@@ -60,7 +60,7 @@
         "creative": "fresh",
         "layout": "fresh",
         "dry": "fresh",
-        "options": "not reached",
+        "options": "failed",
         "pick": "not reached",
         "art": "not reached",
         "render": "not reached",
@@ -73,7 +73,7 @@
       "reach": 10,
       "first_pass": [
         7,
-        7
+        8
       ],
       "use": {
         "deepseek_calls": 1,
@@ -89,7 +89,7 @@
         "clips": 0,
         "video_usd": 0,
         "usd": 0.0006,
-        "minutes": 1.8
+        "minutes": 1.2
       },
       "floor": [
         "usd"
@@ -120,6 +120,10 @@
           "usd": 0
         },
         "dry": {
+          "tokens": 0,
+          "usd": 0
+        },
+        "options": {
           "tokens": 0,
           "usd": 0
         }
@@ -184,8 +188,8 @@
       }
     },
     "post": {
-      "attempts": 8,
-      "tests": 5,
+      "attempts": 9,
+      "tests": 6,
       "finished": false,
       "outcome": "",
       "slugs": [
@@ -207,7 +211,7 @@
         "clips": 5,
         "video_usd": 0.4415,
         "usd": 0.8055,
-        "minutes": 77.6
+        "minutes": 76.1
       },
       "unknown": [
         "3 build(s) steered by an agent whose own tokens and commands",
@@ -254,10 +258,10 @@
   "scorecard": {
     "slug": "midday-2026-12-19-v2",
     "run": "build-20261224-200152-midday-2026-12-19-v2",
-    "steps": 20,
+    "steps": 23,
     "first_pass": 12,
-    "first_steps": 12,
-    "retries": 8,
+    "first_steps": 13,
+    "retries": 10,
     "fallbacks": 0,
     "flags": [],
     "providers": {
@@ -291,13 +295,13 @@
     "requests": "deepseek 1 called, not metered · opus 1 called, not metered · sol 2 called, not metered"
   },
   "post_total": {
-    "runs": 8,
-    "test_runs": 5,
+    "runs": 9,
+    "test_runs": 6,
     "finished": false,
     "phases": {
       "first-build": 3,
       "cover-selection": 1,
-      "continuation": 4
+      "continuation": 5
     },
     "unmetered_runs": 0,
     "providers": {
@@ -323,7 +327,7 @@
         "turns": 2,
         "tokens": 20229,
         "session_pct": 1.0,
-        "not_read": 7
+        "not_read": 8
       },
       "opus": {
         "calls": 2,
@@ -358,7 +362,7 @@
   },
   "tokens": {
     "lifetime": {
-      "attempts": 5,
+      "attempts": 6,
       "tokens": 55692,
       "models": {
         "opus": {
@@ -408,7 +412,7 @@
         0,
         0
       ],
-      "usd": 0.003,
+      "usd": 0.0036,
       "commands": 0,
       "commands_unread": 0,
       "unread": 0
@@ -429,5 +433,6 @@
       "unread": 0
     }
   },
-  "kicked_at": "2026-12-25T04:54:08+05:30"
+  "kicked_at": "2026-12-25T04:54:08+05:30",
+  "error": "facts, plan, creative readiness done market done selection skipped facts skipped plan skipped slides skipped copy skipped creative skipped layout skipped dry skipped options failed option a: Seedream failed — Seedream returned HTTP 403 · check BytePlus billing and available credits.; the provider was still out after 5 waits"
 }
