@@ -1,0 +1,296 @@
+{
+ "slug": "premarket-2026-12-17-v2",
+ "at": "2026-12-24T10:45:59",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "Sensex closed at 83537.32 on Wed 16 Dec 2026, down 922.59 points or 1.09%, its third straight losing session.",
+   "who": "Indian retail investors tracking benchmark indices",
+   "sources": [
+    "S08"
+   ],
+   "why": "Weak global cues and sustained selling pressure in heavyweight stocks dragged the index lower",
+   "figures": [
+    "1.09%",
+    "83537.32",
+    "922.59pts"
+   ],
+   "verified_in": [
+    "S08",
+    "M05"
+   ],
+   "cited": [
+    "S08"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "Nifty 50 closed at 25666.70 on Wed 16 Dec 2026, down 233.90 points or 0.90%.",
+   "who": "Indian retail investors tracking benchmark indices",
+   "sources": [
+    "S08"
+   ],
+   "why": "Markets witnessed a sharp sell-off amid weak global cues and sustained selling pressure",
+   "compare": "Previous close, falling 233.90 points on the day",
+   "figures": [
+    "0.90%",
+    "233.90pts",
+    "25666.70"
+   ],
+   "verified_in": [
+    "S08",
+    "M04"
+   ],
+   "cited": [
+    "S08"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "Nasdaq Composite closed at 23448.50 on Wed 16 Dec 2026 as US stocks snapped a two-day losing streak.",
+   "who": "Indian investors watching US tech markets for cues",
+   "sources": [
+    "S01",
+    "S08",
+    "S09"
+   ],
+   "why": "AI and semiconductor stocks rebounded as investors returned to beaten-down chipmakers",
+   "figures": [
+    "23448.50"
+   ],
+   "verified_in": [
+    "M01"
+   ],
+   "cited": [
+    "S01",
+    "S08",
+    "S09"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F04",
+   "text": "S&P 500 closed at 6974.08 on Wed 16 Dec 2026, up 1.2%, snapping a two-day losing streak.",
+   "who": "Indian investors watching US markets for cues",
+   "sources": [
+    "S01",
+    "S09"
+   ],
+   "why": "AI and semiconductor shares rebounded, led by optimism over easing US-China chip trade curbs",
+   "figures": [
+    "1.2%",
+    "6974.08"
+   ],
+   "verified_in": [
+    "M02"
+   ],
+   "cited": [
+    "S01",
+    "S09"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F05",
+   "text": "Dow Jones Industrial Average closed at 47916.42 on Wed 16 Dec 2026 after five consecutive sessions of losses.",
+   "who": "Indian investors watching US markets for cues",
+   "sources": [
+    "S01",
+    "S08"
+   ],
+   "why": "Wall Street benchmarks snapped their losing streak led by an AI rally",
+   "compare": "Snapped five consecutive sessions of losses",
+   "figures": [
+    "47916.42"
+   ],
+   "verified_in": [
+    "M03"
+   ],
+   "cited": [
+    "S01",
+    "S08"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F06",
+   "text": "Micron Technology and Apple announced an expanded long-term agreement involving around $8.5 billion in direct financial commitments to support LPDDR5X memory chip production in the US on Wed 16 Dec 2026.",
+   "who": "Indian retail investors in semiconductor and AI-linked stocks",
+   "sources": [
+    "S01",
+    "S02"
+   ],
+   "why": "The deal supports memory chip output at Micron's Manassas, Virginia facility",
+   "background": "Micron makes memory chips; Apple is a major customer for advanced memory components",
+   "figures": [
+    "8.5billion"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01",
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F07",
+   "text": "Patanjali Foods' board approved a share buyback of up to ₹965 crore at a maximum price of ₹400 per share through the open market route, announced on 16 December 2026 (compare: ₹400 per share vs Wednesday's closing price of ₹330 apiece).",
+   "who": "Patanjali Foods shareholders",
+   "sources": [
+    "S12"
+   ],
+   "why": "The company's board approved the buyback, as stated in its filing on 16 December 2026.",
+   "compare": "₹400 per share vs Wednesday's closing price of ₹330 apiece",
+   "figures": [
+    "400",
+    "965cr"
+   ],
+   "verified_in": [
+    "S12"
+   ],
+   "cited": [
+    "S12"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F08",
+   "text": "Patanjali Foods' ₹400 buyback price indicates a 21.2% premium over the stock's Wednesday closing price of ₹330 apiece.",
+   "who": "Patanjali Foods shareholders",
+   "sources": [
+    "S12"
+   ],
+   "figures": [
+    "21.2%",
+    "330",
+    "400"
+   ],
+   "verified_in": [
+    "S12"
+   ],
+   "cited": [
+    "S12"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F09",
+   "text": "Investors including Peak XV Partners, Sequoia Capital and Redwood Trust are likely to sell a combined 9.9% stake in Honasa Consumer through a block deal, reported on 16 December 2026.",
+   "who": "Honasa Consumer shareholders",
+   "sources": [
+    "S13"
+   ],
+   "background": "Honasa Consumer is the parent company of Mamaearth, listed since November 2023.",
+   "figures": [
+    "9.9%"
+   ],
+   "verified_in": [
+    "S13"
+   ],
+   "cited": [
+    "S13"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F10",
+   "text": "The Honasa Consumer block deal is estimated at around ₹1,600 crore with a floor price of ₹501 per share, a 5% discount to Wednesday's closing price, per a 16 December 2026 report.",
+   "who": "Honasa Consumer shareholders",
+   "sources": [
+    "S13"
+   ],
+   "background": "Honasa Consumer is the parent company of Mamaearth, listed since November 2023.",
+   "figures": [
+    "1600cr",
+    "5%",
+    "501"
+   ],
+   "verified_in": [
+    "S13"
+   ],
+   "cited": [
+    "S13"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F11",
+   "text": "Honasa Consumer reported a consolidated profit of ₹73.24 crore for the September quarter of FY27, up 86.72% year-on-year.",
+   "who": "Honasa Consumer investors",
+   "sources": [
+    "S13"
+   ],
+   "background": "Honasa Consumer owns FMCG brands such as Mamaearth and The Derma Co.",
+   "figures": [
+    "73.24cr",
+    "86.72%"
+   ],
+   "verified_in": [
+    "S13"
+   ],
+   "cited": [
+    "S13"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F12",
+   "text": "Honasa Consumer's revenue from operations rose 35.9% to ₹731.18 crore in the September quarter of FY27 (compare: ₹538.06 crore in the corresponding quarter a year ago).",
+   "who": "Honasa Consumer investors",
+   "sources": [
+    "S13"
+   ],
+   "background": "Honasa Consumer owns FMCG brands such as Mamaearth and The Derma Co.",
+   "compare": "₹538.06 crore in the corresponding quarter a year ago",
+   "figures": [
+    "35.9%",
+    "731.18cr"
+   ],
+   "verified_in": [
+    "S13"
+   ],
+   "cited": [
+    "S13"
+   ],
+   "status": "OK",
+   "reason": "article"
+  }
+ ],
+ "usage": {
+  "input_tokens": 4595,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1230,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 401
+  }
+ },
+ "usage_reserve": {
+  "input_tokens": 1467,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 635,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "ok": false,
+ "spec": "a683558f15d825dc",
+ "verdict": "FIX",
+ "problems": [
+  "The headline says TCS spends ₹16.8 of every ₹100 on \"running costs\", but ₹16.8 is only the other running costs. Staff costs of ₹56.2 are shown separately, so a first-time investor could think ₹16.8 is the whole cost of running the company."
+ ],
+ "why": "The headline must say \"other running costs\" to match the chart label and bottom line and not understate what it costs to run the company.",
+ "title": [
+  "Tata Consultancy Services spends ₹16.8",
+  "of every ₹100 on other running costs"
+ ]
+}

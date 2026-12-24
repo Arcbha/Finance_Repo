@@ -1,0 +1,299 @@
+{
+  "slug": "flow-2026-12-24",
+  "kind": "flowviz",
+  "note": "",
+  "item": "2026-12-24-flowviz",
+  "prefer": "main",
+  "added": "2026-12-24T11:02:59+05:30",
+  "status": "done",
+  "by": "scheduler",
+  "kicked_at": "2026-12-24T11:03:06+05:30",
+  "started": "2026-12-24T11:07:48+05:30",
+  "attempts": 1,
+  "provider": "studio",
+  "role_models_used": {
+    "cold-reader": "sonnet"
+  },
+  "verdict": "PASS · flowviz · look A · checks ✓ · colour gate ✓ · layout ✓ · loop ✓",
+  "preview": "studio/previews/flow-2026-12-24.mp4",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner sol directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-24T11:29:59+05:30",
+  "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": null,
+        "weekly_pct": 0.0,
+        "minutes": 0.0
+      },
+      "B": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.1
+      }
+    },
+    "tokens": {
+      "input": 2,
+      "output": 846,
+      "cache_read": 0,
+      "cache_write": 3878,
+      "total": 4726
+    },
+    "minutes": 0.1,
+    "failovers": 1,
+    "finished": "2026-12-24T05:39:06+00:00",
+    "kind": "flowviz"
+  },
+  "cost_note": [
+    "Whole post, every run so far: 6 worker stages · 109 Flash calls in them · $0.05 (yardstick $0.20 a post)",
+    "This run: 111 DeepSeek request(s) · 1,306,782 tokens · about $0.047",
+    "Whole post, every run so far — flow-2026-12-24: DeepSeek $0.047 of $0.20 · tier normal"
+  ],
+  "scorecard": {
+    "slug": "flow-2026-12-24",
+    "run": "build-20261224-110259-flow-2026-12-24",
+    "steps": 4,
+    "first_pass": 3,
+    "first_steps": 4,
+    "retries": 0,
+    "fallbacks": 0,
+    "flags": [],
+    "providers": {
+      "deepseek": {
+        "calls": 111,
+        "tokens": 1306782,
+        "pct": 0.0,
+        "usd": 0.03,
+        "unread": 0
+      },
+      "claude": {
+        "calls": 1,
+        "tokens": 4726,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 0
+      },
+      "codex": {
+        "calls": 1,
+        "tokens": 2721237,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 1
+      }
+    },
+    "call_seconds": 0,
+    "audit": "PASS",
+    "cold_read": null,
+    "desk": "—",
+    "usd": 0.03,
+    "consumption": {
+      "measured": {
+        "deepseek tokens": 1306782,
+        "claude tokens": 4726,
+        "codex tokens": 2721237
+      },
+      "estimated": {
+        "deepseek USD": 0.03
+      },
+      "unavailable": [
+        "codex session % (1 reading(s))"
+      ]
+    },
+    "requests": "deepseek 111 metered, 109 in stage records ✗ · sol 1 metered, 0 in stage records ✗ · sonnet 1 metered, 0 in stage records ✗"
+  },
+  "post_total": {
+    "runs": 1,
+    "test_runs": 0,
+    "finished": false,
+    "phases": {
+      "first-build": 1
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "sonnet": {
+        "calls": 1,
+        "requests": 1,
+        "turns": 1,
+        "tokens": 4726
+      },
+      "claude": {
+        "calls": 1,
+        "requests": 1,
+        "turns": 1,
+        "tokens": 4726
+      },
+      "sol": {
+        "calls": 1,
+        "turns": 1,
+        "tokens": 2721237
+      },
+      "codex": {
+        "calls": 1,
+        "turns": 1,
+        "tokens": 2721237,
+        "not_read": 1
+      },
+      "deepseek": {
+        "requests": 111,
+        "tokens": 1306782,
+        "usd": 0.03
+      }
+    },
+    "over_target": [
+      "DeepSeek requests",
+      "DeepSeek tokens",
+      "tool calls by DeepSeek agents"
+    ]
+  },
+  "tokens": {
+    "lifetime": {
+      "attempts": 1,
+      "tokens": 4032745,
+      "models": {
+        "sonnet": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 4726,
+          "input": 2,
+          "cache_read": 0,
+          "cache_write": 3878,
+          "output": 846
+        },
+        "sol": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 2721237,
+          "input": 46285,
+          "cache_read": 2663095,
+          "cache_write": 0,
+          "output": 11857
+        },
+        "deepseek": {
+          "calls": 111,
+          "requests": 111,
+          "tokens": 1306782,
+          "input": 76120,
+          "cache_read": 1208960,
+          "cache_write": 0,
+          "output": 21702
+        }
+      },
+      "stages": {
+        "slides": {
+          "deepseek": 478
+        },
+        "review": {
+          "sonnet": 4726
+        },
+        "other: planner": {
+          "sol": 2721237
+        },
+        "worker: confirm": {
+          "deepseek": 168358
+        },
+        "worker: chart-reconcile": {
+          "deepseek": 698224
+        },
+        "worker: chart-balance-fix": {
+          "deepseek": 214806
+        },
+        "worker: desk": {
+          "deepseek": 88320
+        },
+        "worker: desk-takeaway": {
+          "deepseek": 79409
+        },
+        "worker: desk-final": {
+          "deepseek": 57187
+        }
+      },
+      "repair_tokens": 0,
+      "reviews": [
+        0,
+        0
+      ],
+      "usd": 0.0459,
+      "commands": 284,
+      "commands_unread": 0,
+      "unread": 0
+    },
+    "since_fresh": {
+      "attempts": 1,
+      "tokens": 4032745,
+      "models": {
+        "sonnet": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 4726,
+          "input": 2,
+          "cache_read": 0,
+          "cache_write": 3878,
+          "output": 846
+        },
+        "sol": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 2721237,
+          "input": 46285,
+          "cache_read": 2663095,
+          "cache_write": 0,
+          "output": 11857
+        },
+        "deepseek": {
+          "calls": 111,
+          "requests": 111,
+          "tokens": 1306782,
+          "input": 76120,
+          "cache_read": 1208960,
+          "cache_write": 0,
+          "output": 21702
+        }
+      },
+      "stages": {
+        "slides": {
+          "deepseek": 478
+        },
+        "review": {
+          "sonnet": 4726
+        },
+        "other: planner": {
+          "sol": 2721237
+        },
+        "worker: confirm": {
+          "deepseek": 168358
+        },
+        "worker: chart-reconcile": {
+          "deepseek": 698224
+        },
+        "worker: chart-balance-fix": {
+          "deepseek": 214806
+        },
+        "worker: desk": {
+          "deepseek": 88320
+        },
+        "worker: desk-takeaway": {
+          "deepseek": 79409
+        },
+        "worker: desk-final": {
+          "deepseek": 57187
+        }
+      },
+      "repair_tokens": 0,
+      "reviews": [
+        0,
+        0
+      ],
+      "usd": 0.0459,
+      "commands": 284,
+      "commands_unread": 0,
+      "unread": 0
+    }
+  }
+}

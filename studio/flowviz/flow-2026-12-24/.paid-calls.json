@@ -1,0 +1,67 @@
+{
+ "words-7b99b9ac9730560bdcba": {
+  "step": "words",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-24T05:38:51+00:00",
+  "req": "build-20261224-110259-flow-2026-12-24",
+  "attempt": "51518956781.1",
+  "reply": [
+   "{\"title\": [\"Tata Consultancy Services spends\", \"₹16.8 of every ₹100\", \"on running costs\"], \"about\": \"For every ₹100 that comes in at Tata Consultancy Services, ₹16.8 goes to running costs other than staff. The ₹100 also covers ₹56.2 for staff, ₹2 for depreciation and interest, and ₹6.3 for tax. Of that ₹100, ₹18.7 is left as profit.\"}",
+   {
+    "input_tokens": 342,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 97,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "desk-fb65615ca6ffd62bd673": {
+  "step": "desk",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-24T05:38:55+00:00",
+  "req": "build-20261224-110259-flow-2026-12-24",
+  "attempt": "51518956781.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"verdict\": \"FIX\", \"figures_wrong\": [], \"problems\": [\"The headline says TCS spends ₹16.8 of every ₹100 on \\\"running costs\\\", but ₹16.8 is only the other running costs. Staff costs of ₹56.2 are shown separately, so a first-time investor could think ₹16.8 is the whole cost of running the company.\"], \"title\": [\"Tata Consultancy Services spends ₹16.8\", \"of every ₹100 on other running costs\"], \"why\": \"The headline must say \\\"other running costs\\\" to match the chart label and bottom line and not understate what it costs to run the company.\"}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "turns": 1,
+       "requests": 1,
+       "minutes": 0.0,
+       "account": "main",
+       "outcome": "limited"
+      },
+      {
+       "tokens": {
+        "input": 2,
+        "output": 846,
+        "cache_read": 0,
+        "cache_write": 3878,
+        "total": 4726
+       },
+       "turns": 1,
+       "requests": 1,
+       "session_pct": 0.0,
+       "minutes": 0.1,
+       "account": "B",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 1
+    }
+   ]
+  }
+ }
+}

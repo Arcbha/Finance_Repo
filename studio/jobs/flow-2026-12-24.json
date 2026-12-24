@@ -1,0 +1,84 @@
+{
+  "id": "flow-2026-12-24",
+  "started": "2026-12-24T05:38:51Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-24T05:38:51Z",
+      "note": "/flowviz 2026-12-24"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-24T05:38:51Z"
+    },
+    {
+      "stage": "chart",
+      "at": "2026-12-24T05:38:55Z"
+    },
+    {
+      "stage": "chart-reconcile",
+      "at": "2026-12-24T05:44:09Z"
+    },
+    {
+      "stage": "desk",
+      "at": "2026-12-24T05:52:35Z",
+      "note": "Desk review requested a plain-language link between higher other running costs and lower operating profit"
+    },
+    {
+      "stage": "desk-takeaway",
+      "at": "2026-12-24T05:53:15Z",
+      "note": "Planner applied the desk-requested two-line footer after Flash reached its turn cap. Still layout PASS."
+    },
+    {
+      "stage": "desk-final",
+      "at": "2026-12-24T05:53:33Z",
+      "note": "PASS. Verified September comparison and revised footer on frame 60."
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-24T05:57:36Z",
+      "note": "Look A · Tata Consultancy Services · final render audit PASS and Flash desk PASS. Two-source September 2026 vs September 2025. Preview only. Flash stages: approximately /bin/bash.046."
+    }
+  ],
+  "command": "/flowviz 2026-12-24",
+  "pipeline": "reel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-24T05:57:36Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "flash",
+  "progress": "",
+  "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": null,
+        "weekly_pct": 0.0,
+        "minutes": 0.0
+      },
+      "B": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.1
+      }
+    },
+    "tokens": {
+      "input": 2,
+      "output": 846,
+      "cache_read": 0,
+      "cache_write": 3878,
+      "total": 4726
+    },
+    "minutes": 0.1,
+    "failovers": 1,
+    "finished": "2026-12-24T05:39:06+00:00",
+    "kind": "flowviz"
+  }
+}

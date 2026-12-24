@@ -1,7 +1,7 @@
 # Carousel optimisation: status
 
 Master plan: Archit's Carousel Optimisation Plan (2026-12-24). This file is how the work resumes after a restart. One editor: the
-"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 10:40 IST.
+"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 10:55 IST.
 
 ## Targets (per finished carousel, all attempts, repairs and restarts counted)
 
@@ -20,6 +20,36 @@ Finished = certified PASS. A needs-repair post does not count.
 
 Where the tokens go (test 21): Sol plan call 16–19K, of which 9,216 is Codex's own prompt and tools; each correction about 17K;
 Sonnet full review about 48K; Opus cover call about 27K; DeepSeek facts + slide words about 20–28K a fresh run.
+
+## Outside audit through PR 560 (Archit, 10:44 IST): eight points
+
+| # | Point | Owner | State |
+|---|---|---|---|
+| 1 | Reconcile 543K (midday post) with the 662,840 that the 11 build receipts add up to | Shrink the Sonnet review and track post cost | open |
+| 2 | Every compatible switch on together for the five validation posts | Optimise Sol, Sonnet and Opus usage | `validation` in model-routing.json names the posts and every list a post of its kind must be in; engine/test_validation_set.py fails a missing one. Pre-market: 14 phases + 4 trial lists, test 33 has all. Edition list to be filled by Cut midday and evening post costs |
+| 3 | Measured savings kept apart from estimates | this file | see the two lists below |
+| 4 | Finish in one build, without repeated repairs | Optimise Sol, Sonnet and Opus usage | attempts per finished post is the first number read after every build |
+| 5 | Cover motion reliable without buying repeated clips | Prepare tomorrow's 7:00 AM pre-market setup | open; 0 of the last 4 bought clips accepted |
+| 6 | The token ledger visible and correct in RM Inbox | Shrink the Sonnet review and track post cost | open |
+| 7 | Fresh unpublished stories, no waiting for publish times | Optimise Sol, Sonnet and Opus usage (order) | queue: test 33 premarket-2026-12-17-v2 → evening-2026-12-21-v3 (Belrise) → postmarket-2026-12-21-v2 → midday-2026-12-17-v2 → midday-2026-12-19-v2. Posts dated before 17 Dec are judged by older copy rules, so none are used |
+| 8 | Development-session consumption tracked apart; little reloading, polling and shell | Shrink the Sonnet review… (tracking); every thread | one scheduled check per build instead of polling |
+
+### Measured savings (paid or recorded runs)
+
+- Review after small repairs: midday test 31, 3 short looks 52,094 tokens in total (26,062 / 13,846 / 12,186), against about 50,000 for each full review in tests 22–30.
+- A resumed sign-off with nothing changed: test 32, 0 model calls, $0.
+- Lean Opus cover call (13_lean_creative, 23 Dec): 26,746 against 58,385.
+
+### Estimates (not yet measured on a paid run)
+
+- Lean Sol plan call (21_lean_plan): Codex's 9,216-token prompt and tools left out; test 21's correction prompt 5,728 → 2,843 tokens before overhead.
+- Lean Opus step 8 (22_lean_opus): about 18–20K from 26.8K.
+- Smaller Sonnet review (21_small_review): about 23K from 47–51K; under 10K for a two-slide recheck.
+- Repeat reviews across requests (PR 547): 11 of 18 full reviews avoided in a free replay of three stories.
+- Slide words capped at 3 DeepSeek requests, corrections with only the wrong words (PR 538).
+- Deep-dive second Sol call skipped when the words call fixes the faults anyway (PR 537): one free replay.
+
+Test 33 is the first fresh paid post with all of these on together.
 
 ## Plan steps
 

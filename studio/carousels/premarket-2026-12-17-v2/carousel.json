@@ -1,0 +1,275 @@
+{
+  "slug": "premarket-2026-12-17-v2",
+  "slides": [
+    {
+      "type": "cover",
+      "component": "HOOK",
+      "cite": "F02",
+      "who": "Indian investors",
+      "dek": "Weak global cues and steady selling set the backdrop for Indian investors.",
+      "picture": {
+        "subject": "Nifty index board",
+        "kind": "market",
+        "why": "Shows the Indian index that fell on Wednesday."
+      },
+      "title": "Nifty slides before Thursday’s market open",
+      "sub": "Weak global cues and steady selling set the backdrop for Indian investors.",
+      "fact": "F02 | Nifty 50 closed at 25666.70 on Wed 16 Dec 2026, down 233.90 points or 0.90%. | Indian retail investors tracking benchmark indices | S08 | M04 | OK · values -0.90% 0.90% 02 04 08 16 2 2026 233.90 25666.70 4 50 8 −0.90%",
+      "layout": "full-bleed-caption",
+      "medium": "chart"
+    },
+    {
+      "type": "clip",
+      "component": "LOCK-IN",
+      "cite": "F01",
+      "who": "Indian investors",
+      "dek": "The Sensex lost 922.59 points from its previous close. Indian investors saw selling in heavyweight stocks.",
+      "block": "para",
+      "copy": [
+        "Weak global cues and heavy selling dragged it lower.",
+        "GIFT Nifty (overnight Nifty futures) was at 25,684.00, -0.18% vs previous close of 25,729.50 for these futures."
+      ],
+      "picture": {
+        "subject": "Traders' screens on the BSE trading floor in Mumbai",
+        "kind": "market",
+        "why": "The falling index is real, and the trading floor shows the selling pressure",
+        "medium": "photo"
+      },
+      "heading": "Sensex falls for a third straight session",
+      "fact": "F01 | Sensex closed at 83537.32 on Wed 16 Dec 2026, down 922.59 points or 1.09%, its third straight losing session. | Indian retail investors tracking benchmark indices | S08 | M05 | OK · values -1.09% 01 05 08 1 1.09% 16 2026 5 8 83537.32 922.59 −1.09% · `F02` | Nifty 50 closed at 25666.70 on Wed 16 Dec 2026, down 233.90 points or 0.90%. · values -0.90% 0.90% 16 2026 233.90 25666.70 50 −0.90% · `F90` | GIFT Nifty was at 25,684.00 at 17-Dec-2026 06:40 IST, -0.18% vs previous close of 25,729.50 (NSE IX contract, from Mint market data) · values 25684.00 25729.50 -0.18% 25,684.00 25,729.50",
+      "allocation": {
+        "story": 1,
+        "primary": "F01",
+        "support": [
+          "F02"
+        ],
+        "purpose": "the opening set-up: the strongest overnight fact and what it changes before 9:15"
+      },
+      "slot": "data",
+      "marketMoves": {
+        "GIFT Nifty": {
+          "cite": "F90",
+          "previousClose": "25729.50",
+          "value": "25684.00"
+        }
+      },
+      "layout": "split-horizontal",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Sensex falls for a third straight session",
+        "dek": "The Sensex lost 922.59 points from its previous close. Indian investors saw selling in heavyweight stocks."
+      },
+      "blockFixed": true,
+      "kicker": "Sensex third fall",
+      "art": "Wide shot of a busy stock exchange trading floor in Mumbai, rows of dealers at terminals, red and green glow on monitors, cool overhead light, calm reflective floor, realistic photo. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "motif": "Market board",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 1",
+      "cite": "F06",
+      "who": "Indian chip stock investors",
+      "dek": "For Indian chip stock investors, the deal points to where Apple is backing production. Around $8.5 billion in commitments support US output.",
+      "block": "para",
+      "copy": [
+        "The money supports memory chip output at Micron's Manassas, Virginia facility."
+      ],
+      "picture": {
+        "subject": "Micron's Manassas, Virginia memory chip facility",
+        "kind": "place",
+        "why": "The deal's money goes to production at this real plant",
+        "medium": "photo"
+      },
+      "heading": "Apple and Micron expand memory chip deal",
+      "fact": "F06 | Micron Technology and Apple announced an expanded long-term agreement involving around $8.5 billion in direct financial commitments to support LPDDR5X memory chip production in the US on Wed 16 Dec 2026. | Indian retail investors in semiconductor and AI-linked stocks | S01 | — | OK · values 01 06 1 16 2026 5 6 8.5",
+      "allocation": {
+        "story": 2,
+        "primary": "F06",
+        "support": [],
+        "purpose": "the most important separate development"
+      },
+      "slot": "signature-follow",
+      "follow": "Follow The Rupee Magazine for chip deals and Indian market moves.",
+      "line": "Follow The Rupee Magazine",
+      "textOn": "plate",
+      "layout": "annotated-object",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Apple and Micron expand memory chip deal",
+        "dek": "For Indian chip stock investors, the deal points to where Apple is backing production. Around $8.5 billion in commitments support US output."
+      },
+      "blockFixed": true,
+      "kicker": "Apple–Micron deal",
+      "art": "Exterior of a modern semiconductor plant in Virginia, low glass and steel buildings, water towers, clear morning light, wet asphalt ground, wide realistic photo. No readable text, no numbers, no names, no logos.",
+      "motif": "Memory chip wafer",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F07",
+      "who": "Patanjali Foods shareholders",
+      "dek": "For Patanjali Foods shareholders, the plan means the company would buy its own shares.",
+      "block": "para",
+      "copy": [
+        "The board approved the buyback in a 16 December 2026 filing.",
+        "It offers up to ₹400 per share, against Wednesday's closing price of ₹330 apiece."
+      ],
+      "picture": {
+        "subject": "Patanjali Foods packaged products on a shop shelf",
+        "kind": "product",
+        "why": "The company is the subject of the buyback plan",
+        "medium": "photo"
+      },
+      "heading": "Patanjali Foods approves buyback of up to ₹965 crore",
+      "fact": "F07 | Patanjali Foods' board approved a share buyback of up to ₹965 crore at a maximum price of ₹400 per share through the open market route, announced on 16 December 2026 (compare: ₹400 per share vs Wednesday's closing price of ₹330 apiece). | Patanjali Foods shareholders | S12 | — | OK · values 07 12 16 2026 7 ₹330 ₹400 ₹965",
+      "allocation": {
+        "story": 3,
+        "primary": "F07",
+        "support": [],
+        "purpose": "a separate development, told once"
+      },
+      "layout": "stack-top-left",
+      "medium": "document",
+      "lockedCopy": {
+        "heading": "Patanjali Foods approves buyback of up to ₹965 crore",
+        "dek": "For Patanjali Foods shareholders, the plan means the company would buy its own shares."
+      },
+      "blockFixed": true,
+      "kicker": "Patanjali buyback plan",
+      "art": "Supermarket shelf lined with cooking oil bottles and food packets, warm aisle light, clean tile floor, shallow depth of field, realistic photo. No readable text, no numbers, no names, no logos.",
+      "motif": "Bottle cap",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F09",
+      "who": "Honasa Consumer shareholders",
+      "dek": "Honasa Consumer shareholders could see a block deal, one large share sale agreed in advance.",
+      "block": "para",
+      "copy": [
+        "Investors including Peak XV Partners, Sequoia Capital and Redwood Trust may sell the stake together.",
+        "The news was reported on 16 December 2026."
+      ],
+      "picture": {
+        "subject": "Mamaearth products on a store shelf",
+        "kind": "product",
+        "why": "Honasa Consumer is the parent company of the Mamaearth brand",
+        "medium": "photo"
+      },
+      "heading": "Honasa Consumer investors may sell a 9.9% stake",
+      "fact": "F09 | Investors including Peak XV Partners, Sequoia Capital and Redwood Trust are likely to sell a combined 9.9% stake in Honasa Consumer through a block deal, reported on 16 December 2026. | Honasa Consumer shareholders | S13 | — | OK · values 09 13 16 2026 9 9.9% · `F10` | The Honasa Consumer block deal is estimated at around ₹1,600 crore with a floor price of ₹501 per share, a 5% discount to Wednesday's closing price, per a 16 December 2026 report. · values 16 2026 5% ₹1,600 ₹501 · `F11` | Honasa Consumer reported a consolidated profit of ₹73.24 crore for the September quarter of FY27, up 86.72% year-on-year. · values +86.72% 27 86.72% ₹73.24",
+      "allocation": {
+        "story": 4,
+        "primary": "F09",
+        "support": [
+          "F10",
+          "F11"
+        ],
+        "purpose": "a separate development, told once"
+      },
+      "layout": "annotated-object",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Honasa Consumer investors may sell a 9.9% stake",
+        "dek": "Honasa Consumer shareholders could see a block deal, one large share sale agreed in advance."
+      },
+      "blockFixed": true,
+      "kicker": "Honasa stake sale",
+      "art": "Close shot of skincare bottles and personal care tubes on a bright retail shelf, soft daylight, clean white counter ground, realistic photo. No readable text, no numbers, no names, no logos.",
+      "motif": "Dropper bottle",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "CLOSING",
+      "cite": "F08",
+      "who": "Patanjali Foods shareholders",
+      "dek": "For Patanjali Foods shareholders, that’s above Wednesday’s close.",
+      "block": "para",
+      "copy": [
+        "Watch where Patanjali Foods trades against the ceiling, which is not a promised price."
+      ],
+      "picture": {
+        "subject": "Patanjali Foods stock quote screen",
+        "kind": "market",
+        "why": "Shows where the shares trade relative to the buyback ceiling."
+      },
+      "heading": "Patanjali Foods sets ₹400 buyback ceiling",
+      "fact": "F08 | Patanjali Foods' ₹400 buyback price indicates a 21.2% premium over the stock's Wednesday closing price of ₹330 apiece. | Patanjali Foods shareholders | S12 | — | OK · values 08 12 21.2% 8 ₹330 ₹400",
+      "allocation": {
+        "story": 3,
+        "primary": "F08",
+        "support": [],
+        "purpose": "what to watch next in a story no other slide has told"
+      },
+      "layout": "split-horizontal",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Patanjali Foods sets ₹400 buyback ceiling",
+        "dek": "For Patanjali Foods shareholders, that’s above Wednesday’s close."
+      },
+      "blockFixed": true
+    },
+    {
+      "type": "end",
+      "line": "Follow The Rupee Magazine for Sensex moves and buyback terms.",
+      "component": "CTA",
+      "cite": "F01",
+      "who": "Indian investors",
+      "dek": "We’ll unpack what changes at the open for Indian investors.",
+      "picture": {
+        "subject": "Indian stock market trading screen",
+        "kind": "market",
+        "why": "Connects the follow line to Indian market coverage."
+      },
+      "heading": "Follow The Rupee Magazine for Sensex moves and buyback terms.",
+      "fact": "F01 | Sensex closed at 83537.32 on Wed 16 Dec 2026, down 922.59 points or 1.09%, its third straight losing session. | Indian retail investors tracking benchmark indices | S08 | M05 | OK · values -1.09% 01 05 08 1 1.09% 16 2026 5 8 83537.32 922.59 −1.09%",
+      "follow": true,
+      "cta": "We’ll unpack what changes at the open for Indian investors.",
+      "layout": "centered-poster",
+      "medium": "chart"
+    }
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      3
+    ],
+    "REHOOK 1": null,
+    "BODY 2": [
+      4,
+      5
+    ],
+    "CLOSING": 6,
+    "CTA": 7
+  },
+  "caption": "Indian shares fell on Wednesday, but a US chip deal and a local buyback tell different stories before the open.",
+  "picks": [
+    {
+      "key": "F01",
+      "why": "Sets the backdrop for Indian shares before the open."
+    },
+    {
+      "key": "F06",
+      "why": "Shows where Apple is backing more memory chip production."
+    },
+    {
+      "key": "F07",
+      "why": "Shows how much Patanjali Foods has set aside for its own shares."
+    },
+    {
+      "key": "F09",
+      "why": "Flags a possible large share sale that Honasa shareholders will want to track."
+    },
+    {
+      "key": "F08",
+      "why": "Puts the buyback ceiling in context against Wednesday’s share price."
+    }
+  ],
+  "plannedBy": "editorial-coordinator",
+  "engineFields": true
+}
