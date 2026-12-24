@@ -6,10 +6,11 @@ Decision card of 2026-12-23, "Finish a post with a still cover when both animati
 needs-repair with the missing animation named. You decide whether to post it or ask for a new clip." Test 20 the same evening bought two
 clips of a small kite, both were refused, and a post with nothing else wrong ended with no post (E-165).
 
-Only the loop stage's own case: poster.py judged and refused the first take and the one new take of the repair round (clips_refused in
-the round's record), and nothing else is open. A provider that never delivered, a crash, any other finding and a clip the *review*
-refuses still stop the post. No check of the clip is loosened: a refused clip is never shown, and the post is never "ready".
-The next build request for the loop, or another cover pick, takes the waiver off first and tries a clip again.
+Two ways there. finish(): poster.py refused the first take and the repair round's new one (clips_refused in the round's record).
+settle(): the *review* refused two, in one run or over several: `motion.refusals` in the cover's poster.json keeps each reason, so no run
+buys a third clip (premarket-2026-12-24, E-202). A provider that never delivered, a crash and any other open finding still stop the post.
+No check of the clip is loosened: a refused clip is never shown, and the post is never "ready". Another cover pick, or a build request
+that names the loop stage (`controller_redo`), forgets the refusals and tries a clip again.
 """
 import json
 import sys
@@ -36,6 +37,69 @@ def clear(spec):
     return spec
 
 
+def refusals(pdir, now=""):
+    """why earlier clips of this cover were refused; `now`: the refusal being handled, which a run that died may have noted already"""
+    try:
+        got = (json.loads((Path(pdir) / "poster.json").read_text()).get("motion") or {}).get("refusals") or []
+    except (OSError, ValueError, AttributeError):
+        return []
+    return [x for x in got if x != " ".join(now.split())[:300]]
+
+
+def standing(pdir):
+    """the review's refusal of the clip that is there now, or "" """
+    try:
+        said = str((json.loads((Path(pdir) / "poster.json").read_text()).get("motion") or {}).get("review") or "")
+    except (OSError, ValueError, AttributeError):
+        return ""
+    return said[4:].lstrip(": ") if said.lower().startswith("fail") else ""
+
+
+def spent(pdir):
+    """two clips of this cover were bought and refused: no third"""
+    now = standing(pdir)
+    return len(refusals(pdir, now)) + bool(now) >= 2
+
+
+def note(motion, why):
+    """the motion block with one more refusal on it"""
+    why = " ".join(why.split())[:300]
+    return {**motion, "refusals": [x for x in motion.get("refusals") or [] if x != why] + [why]}
+
+
+def forget(pdir):
+    """a new clip was asked for by name"""
+    import paid_calls
+    f = Path(pdir) / "poster.json"
+    try:
+        p = json.loads(f.read_text())
+    except (OSError, ValueError):
+        return
+    if (p.get("motion") or {}).pop("refusals", None):
+        paid_calls.write_json(f, p)
+
+
+def waive(spec, why):
+    """the still in place of the clip, under this rule → False when the editor's own waiver stands"""
+    clear(spec)
+    if (spec.get("editorOverrides") or {}).get("stillCover"):
+        return False
+    spec["slides"][0].pop("clip", None)
+    spec["editorOverrides"] = {**(spec.get("editorOverrides") or {}), "stillCover": f"{RULE} · the second clip: {' '.join(why.split())[:200]}"}
+    return True
+
+
+def settle(spec, pdir, why=""):
+    """the second refusal: noted on the cover, and the still takes the clip's place (the caller saves the spec and renders)"""
+    import paid_calls
+    f = Path(pdir) / "poster.json"
+    p = json.loads(f.read_text())
+    why = why or standing(pdir) or (refusals(pdir) or [""])[-1]
+    p["motion"] = {k: v for k, v in note(p.get("motion") or {}, why).items() if k != "review"}
+    paid_calls.write_json(f, p)
+    return waive(spec, why)
+
+
 def issue(d):
     """the needs-repair line while the post shows its still cover under this rule, else "" """
     try:
@@ -57,12 +121,9 @@ def finish(slug, d):
     if row.get("status") != "done" or not row.get("clips_refused") or not left or any(f.get("owner") != "animation" for f in left):
         return ""
     before = (d / "carousel.json").read_text()
-    spec = clear(json.loads(before))
-    if (spec.get("editorOverrides") or {}).get("stillCover"):
+    spec = json.loads(before)
+    if not waive(spec, row["clips_refused"]):
         return ""                                  # the editor's own waiver: not this rule's to word
-    spec["slides"][0].pop("clip", None)
-    why = " ".join(row["clips_refused"].split())[:200]
-    spec["editorOverrides"] = {**(spec.get("editorOverrides") or {}), "stillCover": f"{RULE} · the second clip: {why}"}
     save(d, spec)
     if rr.render(slug):                            # any other gate open: the post stops, as it would have
         (d / "carousel.json").write_text(before)

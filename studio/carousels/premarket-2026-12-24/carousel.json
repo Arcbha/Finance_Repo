@@ -64,7 +64,7 @@
    "layout": "statement",
    "medium": "photo",
    "copy": [
-    "Data showed growth of 4.3% in the third quarter, matching expectations.",
+    "US economic output grew 4.3% in July to September, as expected.",
     "GIFT Nifty (overnight Nifty futures) was at 25,472.50, -0.06% vs previous close of 25,488.00 in futures."
    ],
    "allocation": {
@@ -94,7 +94,7 @@
    "chromeColors": {
     "wm": "#21123A",
     "brand": "#A02E00",
-    "swipe": "#000000",
+    "swipe": "#54466E",
     "wmBg": "#FBFAFE",
     "swipeBg": "#FBFAFE"
    },
@@ -121,7 +121,7 @@
    "layout": "stack-top-left",
    "medium": "document",
    "copy": [
-    "The RBI accepted ₹3,625 crore for 91-day bills, against ₹8,000 crore on offer."
+    "The government sought ₹8,000 crore through 91-day bills; the RBI accepted ₹3,625 crore."
    ],
    "allocation": {
     "story": 1,
@@ -187,7 +187,7 @@
    "layout": "diagonal",
    "medium": "photo",
    "copy": [
-    "US pce prices rose 3.8% in the 12 months through November, after rising 3.9% in October."
+    "PCE, a US consumer price gauge, rose 3.8% in the 12 months through November. The October reading was 3.9%."
    ],
    "allocation": {
     "story": 5,
@@ -269,7 +269,7 @@
    "chromeColors": {
     "wm": "#21123A",
     "brand": "#5B2BB0",
-    "swipe": "#21123A",
+    "swipe": "#54466E",
     "wmBg": "#EDE6FB",
     "swipeBg": "#EDE6FB"
    },
@@ -332,7 +332,7 @@
    "chromeColors": {
     "wm": "#21123A",
     "brand": "#5B2BB0",
-    "swipe": "#21123A",
+    "swipe": "#54466E",
     "wmBg": "#FBFAFE",
     "swipeBg": "#FBFAFE"
    },
@@ -391,7 +391,8 @@
    "chromeBy": "engine-pixels",
    "seedreamAssets": [
     "studio/carousels/premarket-2026-12-24/assets/seedream/premarket-2026-12-24-s7-118a35.png"
-   ]
+   ],
+   "cutAt": 66
   },
   {
    "type": "end",
@@ -420,7 +421,7 @@
    "chromeColors": {
     "wm": "#21123A",
     "brand": "#5B2BB0",
-    "swipe": "#21123A",
+    "swipe": "#54466E",
     "wmBg": "#EDE6FB",
     "swipeBg": "#EDE6FB"
    },
