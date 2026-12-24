@@ -300,10 +300,14 @@ def new_take(pdir, refused):
     m = {k: v for k, v in (p.get("motion") or {}).items() if k not in ("review", "model_used")}
     if not m.get("action") or m.get("engine", "seedance") != "seedance":
         return "this loop is not a Seedance take"
+    cut = still_cover.next_cut(pdir)
+    if still_cover.free_left(pdir) and (cut is None or still_cover.refusals(pdir, refused)):
+        p["motion"] = {**{k: v for k, v in still_cover.note(m, refused).items() if k not in ("avoid", "cut")}, "free": True}
+        paid_calls.write_json(pdir / "poster.json", p)
+        return run_engine("poster.py", "loop", pdir.name)
     if still_cover.refusals(pdir, refused):
         return "two loops of this cover were refused"
     if still_cover.filmed(pdir):
-        cut = still_cover.next_cut(pdir)
         if cut is None:
             return "no other cut of the bought clip passes the checks, and it is not filmed again"
         p["motion"] = {**still_cover.note(m, refused), "cut": cut}
@@ -332,6 +336,23 @@ STEADY = ("Keep it moving in every frame, from the first to the last: one contin
           "the end flowing back into the start")
 
 
+REFUSED = " This replaces a picture that was refused: "
+PAPER = re.compile(r"\b(?:documents?|sheets?|pages?|papers?|filings?|reports?|certificates?|agreements?|letters?)\b", re.I)
+EMPTY = re.compile(r"\b(?:blank|empty|shows? nothing)\b", re.I)
+
+
+def other_subject(s, refused):
+    """a page without readable words is an empty page however often it is drawn (test 37, slide 7: a blank ruled sheet was refused, and the
+    same request bought a second one, E-233): the next picture shows what the paper is about → the picture request, or "" to keep it"""
+    pic = s.get("picture") or {}
+    if not EMPTY.search(refused) or not (pic.get("kind") == "document" or PAPER.search(str(s.get("art")).split(REFUSED)[0])):
+        return ""
+    about = str(s.get("heading") or "").strip().rstrip(".")
+    return (f"The physical thing this news is about, large and whole in the frame: the product, machine, plant or workplace behind "
+            f"“{about}”. Editorial photograph, natural light, one clear subject. No sheet of paper, page, screen or desk. "
+            "No readable text, no numbers, no names, no logos.")
+
+
 def new_picture(slug, n, refused):
     """one new Seedream picture for slide n: its brief plus what was refused → "" or why not (the old picture is then kept)"""
     import slide_build
@@ -341,7 +362,7 @@ def new_picture(slug, n, refused):
     if n == 3 and isinstance(s.get("coverEcho"), dict) and s["coverEcho"].get("element") and s["coverEcho"].get("s3"):
         import slide_fields
         s["art"] = slide_fields.echo_art(s["art"], s["coverEcho"])
-    s["art"] = f"{s['art'].strip()[:5000]} This replaces a picture that was refused: {' '.join(refused.split())[:600]}"
+    s["art"] = other_subject(s, refused) or f"{s['art'].strip()[:5000]}{REFUSED}{' '.join(refused.split())[:600]}"
     s.pop("seedreamAssets", None)
     slide_build.save(slug, spec)
     why = "no new picture came"
@@ -1392,7 +1413,7 @@ def after_failure(slug, stage, d=None):
         per_slide = {n: f for n, f in per_slide.items() if n not in whole}
     refused_clip = "; ".join(re.sub(r"^(cover loop|desk): (fail: ?)?", "", f["what"], flags=re.I) for f in clip[-1:])
     no_cut = stage == "review" and still_cover.filmed(pdir) and still_cover.next_cut(pdir) is None
-    if clip and (no_cut or still_cover.refusals(pdir, refused_clip)) and still_cover.settle(spec, pdir, refused_clip):
+    if clip and not (stage == "review" and still_cover.free_left(pdir)) and (no_cut or still_cover.refusals(pdir, refused_clip)) and still_cover.settle(spec, pdir, refused_clip):
         cj.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")          # this was the second clip: the still, no third
         fixed.append("slide 1: a still cover, no loop of it passed")
         clip = []

@@ -1358,3 +1358,12 @@ def test_a_cover_dek_with_room_on_its_other_line_is_laid_out_again_by_code():
 def test_a_figure_never_ends_a_line_of_the_cover_dek():
     assert rr.refit(["Oil costs ₹5 lakh crore a year"], 2, 20) == ["Oil costs ₹5 lakh", "crore a year"]
     assert rr.refit(["It costs India ₹5 lakh"], 2, 18) == ["It costs", "India ₹5 lakh"]
+
+
+def test_a_blank_page_is_not_drawn_again(studio):
+    """test 37, slide 7: "a printed target sheet, only blank ruled lines" was refused as empty and bought a second time (E-233)"""
+    s = {"heading": "Belrise sets an aerospace sales target", "picture": {"kind": "document"}, "art": "A printed target sheet on a desk"}
+    got = rr.other_subject(s, "The picture is effectively empty")
+    assert "Belrise sets an aerospace sales target" in got and "target sheet" not in got
+    assert not rr.other_subject(s, "do not show a pen")
+    assert not rr.other_subject({**s, "picture": {"kind": "place"}, "art": "A factory floor"}, "the frame looks empty")

@@ -18,7 +18,7 @@ import subprocess
 PHASE = "18_free_motion"
 MODEL = "soft-motion"
 CLOTH = r"cloth|fabric|silk|drapes?|curtains?|flags?|banners?|ribbons?|sails?|tarpaulin"
-SWAY = r"balloon|trees?|plant|sapling|bush|crops?|wheat|stalks?|tent|canopy"
+SWAY = r"balloon|trees?|plant|sapling|bush|crops?|wheat|stalks?|tent|canopy|wings?"
 RIGID = r"\b(?:collid|crash|knock|hits?\b|break|snap|tear|burst|pops?\b|falls?\b|drops?\b|cut|opens?\b|flies|lifts? off|tak(?:es|ing) off|rises? out)"
 SMALL, LARGE = 0.08, 0.55      # share of the picture the subject may take: under it nobody sees it, over it no plain ground is left
 FPS, FRAMES = 25, 75           # one breath of 3 s, seamless by construction; slide 1 plays it back to back

@@ -74,7 +74,8 @@ Rules (the engine checks every one; a failure costs a repair call):
 - A dek is 1-2 sentences, EACH sentence ≤ 16 words, ≤ 26 words in all. Headline ≤ 12 words (cover ≤ 9).
 - follow.slide3 starts with "Follow The Rupee Magazine" and goes on in this post's own words, ≤ 12 words in all.
 - picture.kind is one of literal, place, leader, market, product, document, metaphor; "metaphor" only on slide 3 — every
-  other slide shows the real thing (the market, the company, its leader, the place, the product, the filing).
+  other slide shows the real thing (the market, the company, its leader, the place, the product). No picture may carry readable
+  words, so a filing, contract or target is shown by the plant, machine or product it is about, never by a page.
 - Slide 2 is the dense payoff: it prints the key figure of its cited fact. On a pre-market post the engine adds the GIFT Nifty
   line (fact F90, NSE market data) to slide 2 itself: never print GIFT Nifty figures anywhere, and keep slide 2's copy short.
 - Pre/post-market roundups go wide: each story slide (2 to the second-last minus one) cites a different fact, and no one

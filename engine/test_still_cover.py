@@ -146,3 +146,28 @@ def test_the_same_refusal_after_a_crash_is_still_the_first(cover):
 def test_a_desk_order_about_the_covers_clip_is_the_clips(cover):
     say = "Make a new take of the loop: the mitt stays facing front. It must not turn to show its back."
     assert rr.desk_orders(cover.d, spec_of(cover), 1, say) == [("animation", say)]
+
+
+def test_a_wing_moves_for_free_before_the_still(cover, monkeypatch):
+    """test 37's bought wing swung over the words in two cuts: code moves it from the cover's pixels, once, then the still (E-233)"""
+    import soft_motion
+    monkeypatch.setattr(soft_motion, "on", lambda slug: True)
+    (cover.p / "loop.json").write_text(json.dumps({"engine": "seedance", "model": "seedance-1-0", "cuts_left": []}))
+    wing = {"action": "The long white aircraft wing slowly flexes and settles.", "refusals": ["an extra wing sprouts"]}
+    set_motion(cover, **wing, review="fail: the wing covers the words")
+    assert still_cover.free_left(cover.p) and not still_cover.spent(cover.p)
+    assert rr.new_take(cover.p, "the wing covers the words") == ""
+    m = motion_of(cover)
+    assert m["free"] and len(m["refusals"]) == 2 and "avoid" not in m and "review" not in m and not still_cover.spent(cover.p)
+    (cover.p / "loop.json").write_text(json.dumps({"engine": "seedance", "model": "soft-motion"}))
+    (cover.p / "poster.json").write_text(json.dumps({"motion": {**m, "review": "fail: the car wobbles"}}))
+    assert not still_cover.free_left(cover.p) and still_cover.spent(cover.p)
+
+
+def test_a_free_loop_asked_for_never_films(tmp_path, monkeypatch):
+    import poster
+    import soft_motion
+    monkeypatch.setattr(soft_motion, "on", lambda slug: True)
+    monkeypatch.setattr(soft_motion, "make", lambda *a: {"why": "too small"})
+    with pytest.raises(SystemExit, match="no free loop"):
+        poster.free_clip(tmp_path, "a-cover", {"action": "The wing flexes", "loop": poster.LOOP_MODES[0] if not isinstance(poster.LOOP_MODES, dict) else next(iter(poster.LOOP_MODES)), "free": True}, "p", tmp_path / "s")
