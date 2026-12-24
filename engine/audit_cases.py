@@ -61,6 +61,9 @@ CASES = {
     "R43": "“declined 7%” is a figure, never a day in December, wherever dates are read",
     "R44": "a plan with one long dek sentence, or a term the post already used on its follow slide: settled without another plan call",
     "R45": "the build machine's set-up hangs before the studio starts: the request is due again at once, not after three hours",
+    "R46": "the first slide-words request names the figures the heading prints; a table row with a size and no figure is refused",
+    "R47": "a facts answer without numbers is numbered by code, and the paid answer is used",
+    "R48": "a parent company keeps its own name (“carved out of Vedanta”), and a table with no figures becomes a line of text",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -106,9 +109,13 @@ KNOWN = {
     "R42": ["test_slide_answers.py::test_a_saved_sentence_without_its_figure_is_written_again"],
     "R43": ["test_plan_first_answer.py::test_declined_is_no_month"],
     "R44": ["test_plan_first_answer.py::test_a_dek_sentence_past_its_words_is_settled_by_code",
+            "test_plan_first_answer.py::test_a_dek_loses_its_opening_or_its_reason_when_too_long",
             "test_plan_first_answer.py::test_the_follow_slide_does_not_explain_what_the_post_was_about"],
     "R45": ["test_build_setup.py::test_a_failed_set_up_is_tried_again_in_minutes", "test_build_setup.py::test_it_is_not_tried_for_ever",
             "test_build_setup.py::test_a_studio_step_that_failed_is_still_a_failure"],
+    "R46": ["test_slide_answers.py::test_the_first_request_names_the_figures_the_heading_prints", "test_slide_answers.py::test_a_row_with_a_size_and_no_figure_is_refused"],
+    "R47": ["test_fact_index_drop.py::test_facts_without_ids_are_numbered"],
+    "R48": ["test_plan_first_answer.py::test_a_parent_company_keeps_its_own_name", "test_plan_first_answer.py::test_no_table_without_figures"],
 }
 
 

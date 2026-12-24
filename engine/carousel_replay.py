@@ -137,12 +137,20 @@ def save(slug):
     if not rows:
         raise SystemExit(f"{slug}: no saved DeepSeek reply of the words stage")
     spec, slides = json.loads((d / "carousel.json").read_text()), []
+    planned = {}                                            # the plan's own body stands in when the rewrites fail, so the session needs it
+    for r in json.loads((d / ".paid-calls.json").read_text()).values():
+        if r.get("step") == "plan" and isinstance(r.get("reply"), str):
+            try:
+                planned.update({x["n"]: x for x in json.loads(r["reply"])["slides"]})
+            except (ValueError, KeyError, TypeError):
+                continue
     written = {str(n) for a, _ in rows for n in a}           # a slide finished in an earlier run is no part of these answers
     for n, s in enumerate(spec["slides"], 1):
         if s.get("builtBy") == "slide_build" and str(n) in written:
             s = {**{k: s[k] for k in PLANNED if k in s}, **(s.get("lockedCopy") or {})}
             if not s.get("blockFixed"):
                 s.pop("block", None)
+            s.update({k: v for k, v in planned.get(n, {}).items() if k in ("block", "copy", "rows", "items", "bullets")})
         slides.append({k: v for k, v in s.items() if k != "seedreamAssets"})
     count = lambda u: sum(int(u.get(k) or 0) for k in ("input_tokens", "cache_read_input_tokens", "output_tokens"))  # noqa: E731
     data = {"slug": slug, "live": {"requests": len(rows), "tokens": sum(count(u) for _, u in rows)},

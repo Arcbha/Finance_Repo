@@ -2366,6 +2366,13 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: `build_now.finish` stopped on a report: `carousel_usage` needs PIL, and PIL is one of the tools that never came.
 - Rule: no report stops `finish`; a studio step that was skipped means nothing ran, so the request is due again at once, then at the next half-hourly check, three times at most.
 - Check: engine/test_build_setup.py, audit case R45.
+
+## E-258 · 2026-12-24 · A table row that said "large estimated"
+- Symptom: test 48's slide 2 went on with "Index trackers · large estimated · buying by rule".
+- Cause: the heading printed $320 million; the row told it again, was refused twice, and the third time the writer put words where the figure had been.
+- Rule: the first request lists the figures the heading and dek print, the commonest correction of the saved runs. A row with a size and no figure is refused, and the plan's own rows stand in.
+- Check: audit case R46; the saved session of test 48.
+
 ## E-266 · 2026-12-24 · Eight good facts stopped a run because they had no numbers
 - Symptom: test 47 (midday-2026-12-17-v2) stopped at the facts with `KeyError: 'id'`, 2,754 DeepSeek tokens.
 - Cause: the answer left out the "id" of every fact, and the code took it for granted.
