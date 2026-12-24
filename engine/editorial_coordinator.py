@@ -223,9 +223,13 @@ def prompt_for(slug, problems=None, previous=None):
         text = text.replace("company takes more than two story slides; the closing may look back at any of them.",
                             "company takes more than two story slides; the closing looks ahead and tells no earlier slide's story again.")
         text += early_checks.plan_text(notes)
+    import codex_lean
+    short = bool(problems and previous and isinstance(previous, dict)) and codex_lean.on(slug) and narrow(problems, previous)
     voice = ROOT / "studio/VOICE.md"
-    if voice.is_file():
+    if voice.is_file() and not short:
         text += "\nHouse voice (learn the moves, never copy words):\n" + voice.read_text()[:3000]
+    if short:
+        return text + correction(slug, notes, problems, previous, short)
     ids = sorted(fact_index(notes))
     when = edition_clock.line(slug)
     text += (f"\n\nPOST: {slug}{when and chr(10) + when}\nVERIFIED FACT IDS (cite and pick only these, exactly as written): {', '.join(ids)}"
@@ -240,6 +244,41 @@ def prompt_for(slug, problems=None, previous=None):
         else:
             text += "\n\nYour last reply could not be read (" + problems[0] + "). Return the whole plan as one JSON object."
     return text
+
+
+PARTS = ("structure", "follow", "picks", "caption", "deep")
+
+
+def narrow(problems, previous):
+    """the slides and top-level parts the failed checks name → (slide numbers, part names), or None when a check names neither (then
+    the whole plan goes back, as before)"""
+    nums = {int(x) for p in problems for x in re.findall(r"\bslides? (\d+)", p)}
+    nums |= {int(x) for p in problems for x in re.findall(r"\bslides? \d+ and (\d+)", p)}
+    parts = {k for k in PARTS for p in problems if re.search(rf"\b{k}\b", p)}
+    have = {sl.get("n") for sl in previous.get("slides") or [] if isinstance(sl, dict)}
+    if not (nums & have or parts) or any(not re.search(r"\bslides? \d|" + "|".join(PARTS), p) for p in problems):
+        return None
+    return sorted(nums & have), sorted(parts)
+
+
+def correction(slug, notes, problems, previous, named):
+    """the lean correction (Archit's plan of 2026-12-24, step 5: "one targeted correction containing only rejected fields"): the
+    rules above, then only the refused slides and parts and the facts they cite, never the whole notes, the house voice or the rest of
+    the plan. Test 21's correction (2026-12-24) sent all of them again for two lines: 17,378 tokens."""
+    nums, parts = named
+    slides = [sl for sl in previous.get("slides") or [] if isinstance(sl, dict) and sl.get("n") in nums]
+    idx = fact_index(notes)
+    want = {c for sl in slides for c in codes_in(json.dumps(sl, ensure_ascii=False)) | {str(sl.get("cite") or "")}} & set(idx)
+    facts = "\n".join(idx[k].strip() for k in sorted(want))
+    when = edition_clock.line(slug)
+    part = {"slides": slides, **{k: previous[k] for k in parts if k in previous}}
+    return (f"\n\nPOST: {slug}{when and chr(10) + when}\nVERIFIED FACT IDS (cite and pick only these, exactly as written): "
+            f"{', '.join(sorted(idx))}\nTHE FACTS THESE PARTS CITE:\n{facts or '(none)'}"
+            "\n\nPARTS OF YOUR PLAN THAT FAILED THE CHECKS (the rest of the plan is kept as it is):\n"
+            + json.dumps(part, ensure_ascii=False, separators=(",", ":"))[:6000]
+            + "\n\nThe checks said:\n- " + "\n- ".join(problems[:20])
+            + "\nReturn ONLY these parts, corrected, as JSON: {\"slides\": [the whole corrected slide objects, with their n]}"
+            + "".join(f' plus "{k}"' for k in parts) + ". Change only what a check names.")
 
 
 def local_repairs(plan, problems, n, notes, slug, skeleton):
@@ -875,14 +914,17 @@ def call(text, provider, cfg, log_rows):
         t0 = time.time()
         if via_role_server(provider):           # inside a build the planner holds no keys: the role server makes the call
             import studio_role
-            got = studio_role.call_role_server("coordinator-call", json.dumps({"provider": provider, "prompt": text},
+            import codex_lean
+            got = studio_role.call_role_server("coordinator-call", json.dumps({"provider": provider, "prompt": text,
+                                                                               **({"lean": True} if codex_lean.on(cfg.get("slug")) else {})},
                                                                                ensure_ascii=False))
             rc = 75 if got.get("retry_at") else (1 if got.get("error") else 0)
             out.write_text(got.get("result") or "")
             error = str(got.get("error") or "")[:400]
             rows = got.get("usage") or []       # for this post's own rows; the account totals come from the build's measurement
         elif provider == "sol":
-            env = {**os.environ, "CODEX_RUN_BARE": "1", "RM_CODEX_ROLE": "editorial-coordinator",
+            import codex_lean
+            env = {**os.environ, "CODEX_RUN_BARE": "1", "RM_CODEX_ROLE": "editorial-coordinator", "CODEX_RUN_LEAN": str(int(codex_lean.on(cfg.get("slug")))),
                    "RM_CODEX_USAGE_LOG": os.environ.get("RM_CODEX_USAGE_LOG") or str(t / "usage.jsonl")}
             proc = subprocess.run(["bash", "engine/codex_run.sh", str(t / "prompt.md"), str(out), "low"], cwd=ROOT, env=env,
                                   capture_output=True, text=True, timeout=1500)
@@ -953,7 +995,7 @@ def plan_post(slug, *, write=True, context="production", replies=None):
         else:
             def send():
                 guard.before_call(providers[0])
-                return call(text, providers[0], cfg, log_rows)
+                return call(text, providers[0], {**cfg, "slug": slug}, log_rows)
             try:
                 if context == "production" and write:   # a crash after the planner answered replays the saved answer
                     reply, key, reused = paid_calls.ask(d, "plan", providers[0], text, send)

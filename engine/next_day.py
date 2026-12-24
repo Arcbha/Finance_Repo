@@ -1,5 +1,5 @@
 """engine/next_day.py — "tomorrow" on a day before the market is closed (test 21, premarket-2026-12-18-v2: a Friday post promised
-"Tomorrow brings Indian investors another look at chip stocks", and the next market day was Monday; E-216).
+"Tomorrow brings Indian investors another look at chip stocks", and the next market day was Monday; E-218).
 
 When the next NSE market day is not the next calendar day, code writes that day's name for "tomorrow": on the follow slide always, on a
 story slide when the sentence is about the market. A sentence whose own fact names the day after (its date, its weekday or "tomorrow")

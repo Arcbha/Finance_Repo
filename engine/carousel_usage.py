@@ -346,6 +346,8 @@ def record(request_id, request, directory, cost):
     for field in ("retry_of", "reference_actions", "origin_request"):
         if request.get(field):
             receipt[field] = request[field]
+    from token_ledger import stamp          # which engine and which switches made this post (Archit 2026-12-24)
+    receipt.update(stamp(ROOT, slug))
     from usage_report import save_receipt
     save_receipt(ROOT, key, receipt)
     if format_name not in {"carousel", "reel"} and not any(row.get("model") in ("seedream", "seedance") for row in measurements):

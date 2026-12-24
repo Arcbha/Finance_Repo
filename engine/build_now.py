@@ -465,6 +465,19 @@ def finish(rid, outcome):
                     fh.write("```\n" + text + "\n```\n")
     except Exception as exc:  # noqa: BLE001 — a report never fails a post
         print(f"· post total not recorded: {type(exc).__name__}: {exc}")
+    try:                        # Archit 2026-12-24: model tokens per finished post, attempt by attempt, for RM Inbox (engine/token_ledger.py)
+        import token_ledger
+        token_ledger.save(ROOT)
+        got = token_ledger.post(r["slug"], ROOT)
+        if got["attempts"]:
+            r["tokens"] = {k: got[k] for k in ("lifetime", "since_fresh")}
+            text = "\n".join(token_ledger.lines(got))
+            print(text)
+            if os.environ.get("GITHUB_STEP_SUMMARY"):
+                with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
+                    fh.write("\n" + text + "\n")
+    except Exception as exc:  # noqa: BLE001 — a report never fails a post
+        print(f"· token ledger not saved: {type(exc).__name__}: {exc}")
     wj(p, r)
     sync_schedule(r)
     print(f"{r['status']}: {r.get('verdict') or r.get('error', '')}")

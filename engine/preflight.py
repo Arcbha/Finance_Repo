@@ -132,7 +132,7 @@ def turn_line(spec, name):
 
 def set_again(slug, fixed):
     """slides whose words fix() just changed are set again: a render that starts at the review found the old words still in their
-    pictures ("Tomorrow" on screen, "Monday" in the saved words, E-216) → "" or why not. Only pages of engine/compose.py"""
+    pictures ("Tomorrow" on screen, "Monday" in the saved words, E-218) → "" or why not. Only pages of engine/compose.py"""
     import subprocess
     d = ROOT / "studio/carousels" / slug
     nums = sorted({int(m[1]) for x in fixed for m in [re.match(r"slide (\d+)\b", x)] if m and int(m[1]) > 1})

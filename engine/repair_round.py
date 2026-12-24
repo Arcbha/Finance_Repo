@@ -619,7 +619,7 @@ def code_fixes(spec, found):
         for x in event_words.apply(spec["slides"], slug, slide_build.facts(slug), ours):
             n, _, what = x.partition(": ")
             out[int(n.split()[1])] = what
-    for x in next_day.apply(spec["slides"], slug, nums={f["slide"] for f in found}):      # saved slides from before the rule (E-216)
+    for x in next_day.apply(spec["slides"], slug, nums={f["slide"] for f in found}):      # saved slides from before the rule (E-218)
         n, _, what = x.partition(": ")
         out[int(n.split()[1])] = what
     for name in dict.fromkeys(m["name"] for f in found for m in [FULL_NAME.search(f["what"])] if m and f["what"].startswith("desk: ")):
