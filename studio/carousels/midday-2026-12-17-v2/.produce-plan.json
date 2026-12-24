@@ -1,0 +1,26 @@
+{
+  "step": "plan",
+  "status": "failed",
+  "problems": [
+    "FAIL coordinator midday-2026-12-17-v2: 2 call(s), 2 problem(s) left — fix these lines only:",
+    "✗ slide 4: a dek sentence of 19 words (≤ 16: a child reads it in one breath)",
+    "✗ slide 8: 'gold loan' unexplained ('We’ll unpack borrowing costs for readers') — say on this slide what it does, in plain words"
+  ],
+  "calls": [
+    {
+      "model": "sol",
+      "seconds": 80.5,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/facts.json": "c43f39bd63a8a596ad8efe918f0c6e7f9bfd5bcb26a90915c966b8b85d30d2ae"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/carousel.json": null,
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/notes.md": "c6df8f99dc81607974bdb168d65f1d4bf0d46bfb4255d8c867f524f84f44db39"
+  },
+  "at": "2026-12-24T13:33:42+00:00",
+  "req": "build-20261224-184047-midday-2026-12-17-v2",
+  "attempt": "51594518125.1"
+}

@@ -1,0 +1,190 @@
+{
+ "slug": "midday-2026-12-17-v2",
+ "at": "2026-12-24T19:02:20",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "Gold-loan stocks fell 7% to 17% quarter-to-date, against the Nifty's gain of about 16% over the same period, as of 17 December 2026.",
+   "who": "Indian retail investors in gold-loan NBFC stocks",
+   "sources": [
+    "S01"
+   ],
+   "why": "JPMorgan flagged weak gold prices weighing on gold-loan lenders' growth, margins and asset quality.",
+   "figures": [
+    "16%",
+    "17%",
+    "7%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F02",
+   "text": "Gold AUM growth across NBFCs under JPMorgan's coverage is expected to moderate to 3% quarter-on-quarter in Q3 FY27.",
+   "who": "Investors tracking gold-loan NBFC loan book growth",
+   "sources": [
+    "S01"
+   ],
+   "why": "JPMorgan expects weak gold prices to weigh on growth and margins for 1-2 quarters.",
+   "background": "JPMorgan covers Muthoot Finance, Manappuram Finance and IIFL Finance; AUM is the gold-backed loan book.",
+   "figures": [
+    "3%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "JPMorgan expects credit costs at gold-loan NBFCs to rise to 1.5% in the second half of FY27, up 0.27 percentage points over the first half of FY27.",
+   "who": "Gold-loan NBFC investors watching asset quality",
+   "sources": [
+    "S01"
+   ],
+   "why": "JPMorgan sees higher Stage 2 and Stage 3 loans and higher loan-to-value ratios as gold prices fall.",
+   "figures": [
+    "0.27",
+    "1.5%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F04",
+   "text": "MCX gold rose 1.7% to ₹1,26,494 per 10 grams on 17 December 2026, an intraday price by 0454 GMT.",
+   "who": "Gold-loan borrowers and investors",
+   "sources": [
+    "S01"
+   ],
+   "why": "Bargain-hunting after a two-week low and a weaker dollar index supported gold prices on Thursday.",
+   "compare": "A two-week low touched in the previous session",
+   "figures": [
+    "0454",
+    "1.7%",
+    "10",
+    "126494"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F05",
+   "text": "Markets priced an 83% probability of a US Fed rate hike in January, per CME FedWatch, as of 17 December 2026.",
+   "who": "Gold-loan investors tracking gold price risk",
+   "sources": [
+    "S01"
+   ],
+   "why": "Strong US spending and persistent inflation kept expectations of another Fed rate increase in January.",
+   "figures": [
+    "83%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F06",
+   "text": "JPMorgan cut Manappuram Finance to Neutral from Overweight and cut its price target to ₹300 from ₹395.",
+   "who": "Manappuram Finance shareholders",
+   "sources": [
+    "S01"
+   ],
+   "why": "JPMorgan cited slower growth prospects for Manappuram Finance.",
+   "compare": "The prior price target of ₹395",
+   "figures": [
+    "300",
+    "395"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F07",
+   "text": "JPMorgan maintained Overweight on IIFL Finance with a target of ₹740 (39% upside) and on Muthoot Finance with a target of ₹3,200 (over 27% upside), as of 17 December 2026.",
+   "who": "IIFL Finance and Muthoot Finance shareholders",
+   "sources": [
+    "S01"
+   ],
+   "why": "JPMorgan views the recent share price correction as a buying opportunity in select gold lenders.",
+   "figures": [
+    "27%",
+    "3200",
+    "39%",
+    "740"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F08",
+   "text": "Gold prices, judged by the dollar index near a 21-month high, could fall around 10% quarter-on-quarter in the December quarter, JPMorgan estimates.",
+   "who": "Gold-loan borrowers facing top-up calls",
+   "sources": [
+    "S01"
+   ],
+   "why": "Stronger US dollar and Fed rate hike expectations weighed on gold prices, JPMorgan said.",
+   "compare": "A 21-month high, roughly, in the dollar index",
+   "figures": [
+    "10%",
+    "21"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  }
+ ],
+ "usage": {
+  "input_tokens": 1706,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1003,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}
