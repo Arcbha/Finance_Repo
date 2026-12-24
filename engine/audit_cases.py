@@ -52,6 +52,7 @@ CASES = {
     "R34": "a fact its article prints is kept: a measure, a year or a period is no company and no figure",
     "R35": "wording readers had to guess at (an empty row, whose quarter, which group): caught before the review",
     "R36": "a wording helper fails on a slide shape nobody saved: the writer's words stand and the run goes on",
+    "R37": "a paid answer in another wrapping, or cut off in one slide: its whole slides are used",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -86,6 +87,7 @@ KNOWN = {
     "R35": ["test_settle_words.py::test_a_quarter_gets_the_year_its_fact_gives", "test_settle_words.py::test_what_readers_had_to_decode_goes_back_once"],
     "R36": ["test_settle_words.py::test_a_table_takes_a_term_in_its_dek_and_never_crashes",
             "test_settle_words.py::test_an_error_in_the_polish_never_stops_a_paid_run"],
+    "R37": ["test_slide_answers.py::test_every_wrapping_gives_the_same_slides", "test_slide_answers.py::test_a_broken_answer_keeps_what_is_whole_or_says_what_it_was"],
 }
 
 

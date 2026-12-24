@@ -448,19 +448,51 @@ def plain_terms(slug, spec, pack, allowed):
     return list(dict.fromkeys(done))
 
 
+def slides_in(text):
+    """{n: fields} however the answer is wrapped: {"slides": {"2": …}}, {"2": …}, {"slides": [{"n": 2, …}]} or one bare slide. A correction of
+    premarket-2026-12-24-v2 came back without "slides" and 3,246 paid tokens were thrown away (E-251)"""
+    out = {}
+
+    def take(x):
+        if isinstance(x, list):
+            for y in x:
+                take(y)
+        elif isinstance(x, dict):
+            if str(x.get("n") or "").isdigit():
+                out.setdefault(str(x["n"]), {k: v for k, v in x.items() if k != "n"})
+                return
+            for k, v in x.items():
+                m = re.fullmatch(r"(?:slide[ _-]?)?(\d+)", str(k), re.I)
+                if m and isinstance(v, dict):
+                    out.setdefault(m[1], {a: b for a, b in v.items() if a != "n"})
+                elif k in ("slides", "fixes", "corrections"):
+                    take(v)
+    at, read = 0, json.JSONDecoder()
+    while (at := min((i for i in (text.find("{", at), text.find("[", at)) if i >= 0), default=-1)) >= 0:
+        try:
+            x, end = read.raw_decode(text, at)
+            take(x)
+            at = end
+        except ValueError:
+            at += 1
+    for m in re.finditer(r'"(\d+)"\s*:\s*(?=\{)', text) if not out else ():        # cut off or broken in one slide: the whole ones are kept
+        try:
+            out.setdefault(m[1], read.raw_decode(text, m.end())[0])
+        except ValueError:
+            continue
+    return out
+
+
 def ask(msg):
     """one tool-free DeepSeek call through the relay (the post budget holds there)"""
     import flash_agent
     r = flash_agent.call([{"role": "user", "content": msg}], SYSTEM, max_tokens=8000, draft_only=True, think=False)
     text = "".join(b.get("text", "") for b in r.get("content") or [] if b.get("type") == "text")
-    m = re.search(r"\{.*\}", text, re.S)
-    try:
-        data = json.loads(m.group(0)) if m else {}
-    except ValueError:
-        data = {}
-    if not data.get("slides"):
+    got, u = slides_in(text), r.get("usage") or {}
+    if not got:
         print(f"no slides in the answer (stop: {r.get('stop_reason')}, {len(text)} chars of text): {text[:200]!r}")
-    return data.get("slides") or {}, r.get("usage") or {}
+        u = {**u, "unreadable": text[:1500]}         # kept in the receipt: this answer's own words are how its cause is found
+    return got, u
 
 
 def gift_words(slug, n, s):
@@ -566,7 +598,8 @@ def fix_request(spec, nums, table, want, slug, clear):
             "back in the body. Count every word of the body: stay at or below body_target.\n"
             f"{terms}{event_words.rules(slug, [x for n in nums for x in event_words.facts_of(spec['slides'][n - 1], {}, False)]) if event_words.on(slug) else ''}"
             f"{when and when + chr(10)}Fact table:\n{json.dumps(table, ensure_ascii=False, indent=0)}\n\n"
-            f"Slides to fix:\n{json.dumps(want, ensure_ascii=False, indent=0)}\n\nVisual brief: unchanged.\nReturn the JSON object now.")
+            f"Slides to fix:\n{json.dumps(want, ensure_ascii=False, indent=0)}\n\nVisual brief: unchanged.\n"
+            f'Return the JSON object now: {{"slides": {{{", ".join(f"{chr(34)}{r["n"]}{chr(34)}: {{…}}" for r in want)}}}}}')
 
 
 def fit_body(s):

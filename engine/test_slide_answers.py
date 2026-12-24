@@ -1,0 +1,30 @@
+"""a paid answer is read however it is wrapped (E-251)"""
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import slide_build  # noqa: E402
+
+TWO, FOUR = {"copy": ["Oil fell."]}, {"kicker": "Gold prices"}
+
+
+def test_every_wrapping_gives_the_same_slides():
+    for text in (json.dumps({"slides": {"2": TWO, "4": FOUR}}), json.dumps({"2": TWO, "4": FOUR}), json.dumps({"slides": [{"n": 2, **TWO}, {"n": 4, **FOUR}]}),
+                 json.dumps([{"n": 2, **TWO}, {"n": 4, **FOUR}]), "```json\n" + json.dumps({"slide_2": TWO, "slide 4": FOUR}) + "\n```",
+                 json.dumps({"slides": {"2": TWO}}) + "\n" + json.dumps({"slides": {"4": FOUR}}), f'{json.dumps({"n": 2, **TWO})}\n{json.dumps({"n": 4, **FOUR})}'):
+        assert slide_build.slides_in(text) == {"2": TWO, "4": FOUR}, text
+
+
+def test_a_broken_answer_keeps_what_is_whole_or_says_what_it_was(monkeypatch):
+    import flash_agent
+    assert slide_build.slides_in('{"slides": {"2": {"rows": [{"name": "A", "value": "1"}], "copy": ') == {}
+    assert slide_build.slides_in(json.dumps({"slides": {"2": TWO, "4": FOUR}})[:-6]) == {"2": TWO}
+    monkeypatch.setattr(flash_agent, "call", lambda *a, **k: {"content": [{"type": "text", "text": "I cannot do that."}], "usage": {"output_tokens": 5}})
+    got, u = slide_build.ask("…")
+    assert got == {} and u["unreadable"] == "I cannot do that."
+
+
+def test_the_correction_names_the_shape_it_wants():
+    want = slide_build.fix_request({"slides": [{}] * 5}, [2, 4], [], [{"n": 2}, {"n": 4}], "", False)
+    assert want.endswith('{"slides": {"2": {…}, "4": {…}}}')

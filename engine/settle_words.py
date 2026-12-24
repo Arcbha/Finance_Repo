@@ -136,6 +136,12 @@ def right_way(row):
     return row if a == b or (had[1].lower() == "up") == (a > b) else {**row, "change": "vs" + str(row["change"]).strip()[had.end() + 5:]}
 
 
+def no_bare_move(row):
+    """"US PCE inflation, October · 3.9% · rose" under "US price growth slows": a change that is only a direction says nothing (test 41)"""
+    bare = re.fullmatch(r"(?i)(?:rose|fell|up|down|higher|lower|gained|increased|decreased|advanced)\.?", str(row.get("change") or "").strip())
+    return {k: v for k, v in row.items() if k != "change"} if bare else row
+
+
 def tidy(spec, nums, check):
     """wording readers stumbled over that needs no writer (E-238): a quarter gets the year its fact gives, an inflation rate "was" 3.8%,
     an empty row leaves a table that can spare it. check(n) → what stops the stage: a change that opens something is taken back"""
@@ -152,7 +158,7 @@ def tidy(spec, nums, check):
                 new = [clear(x, year, source) if isinstance(x, str) else {a: clear(b, year, source) if isinstance(b, str) else b for a, b in x.items()}
                        if isinstance(x, dict) else x for x in was]
                 if k == "rows":
-                    new = [right_way(x) if isinstance(x, dict) else x for x in new]
+                    new = [no_bare_move(right_way(x)) if isinstance(x, dict) else x for x in new]
                 if k == "rows" and len(kept := [x for x in new if not (isinstance(x, dict) and VAGUE.search(str(x.get("value") or "")))]) >= 2:
                     new = kept
             else:

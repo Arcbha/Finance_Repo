@@ -2302,3 +2302,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: `settle_words.cells` read the body lines of a table, which has none; no saved session had a term to explain on a table. Replaying its answers showed more: a change on a slide over its limit was always taken back, because "51 words" is another line than "53 words"; and "3.8%, up from 3.9%" passed the figure check.
 - Rule: helpers that only better the words run inside `settle_words.polish`: an error gives the writer's words back and is printed, the run goes on. A finding that shrank is no new finding (`opened`). A row's "up from" a higher figure becomes "vs". A year, a clock or a digit grouping the fact does not print follows the fact.
 - Check: engine/test_settle_words.py; the run's answers are the replay session premarket-2026-12-24-v2.
+
+## E-251 · 2026-12-24 · A paid correction came back and none of it was used
+- Symptom: test 41's second slide-word request (3,246 DeepSeek tokens) gave no slide; the plan's own lines stood in for slides 5 and 6.
+- Cause: the reader took only `{"slides": {…}}`. The short correction request never repeated that shape, and the answer's text was not kept, so what it said can't be known.
+- Rule: an answer is read however it is wrapped (`slide_build.slides_in`), whole slides of a broken one are kept, the correction names the shape it wants, and an unreadable answer's text stays in the receipt.
+- Check: engine/test_slide_answers.py.
