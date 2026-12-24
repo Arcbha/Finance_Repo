@@ -6,13 +6,18 @@
       "stage": "start",
       "at": "2026-12-24T12:15:20Z",
       "note": "/postmarket 2026-12-21"
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-24T12:44:39Z",
+      "note": "stale: dated 2026-12-21, more than 3 days old, left open at start"
     }
   ],
   "command": "/postmarket 2026-12-21",
   "pipeline": "carousel",
-  "status": "open",
+  "status": "dead",
   "stage": "start",
-  "updated": "2026-12-24T12:15:20Z",
+  "updated": "2026-12-24T12:44:39Z",
   "branch": "main",
   "where": "github",
   "cost": {
@@ -40,5 +45,6 @@
     "failovers": 0,
     "finished": "2026-12-24T12:19:46+00:00",
     "kind": "postmarket"
-  }
+  },
+  "dead_why": "stale: dated 2026-12-21, more than 3 days old, left open at start"
 }
