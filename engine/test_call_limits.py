@@ -74,7 +74,7 @@ class CreativeDirector(Isolated):
     def test_at_most_two_calls_then_the_step_fails(self):
         n = []
 
-        def fake(text, sheets, log_rows, model="opus", local_env=None):
+        def fake(text, sheets, log_rows, model="opus", local_env=None, **_):
             n.append(sheets)
             log_rows.append({"provider": "claude-opus", "rc": 0, "usage": [{"num_turns": 2}]})
             return "no json here"
