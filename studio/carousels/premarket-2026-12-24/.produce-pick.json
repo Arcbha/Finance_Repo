@@ -1,0 +1,23 @@
+{
+  "step": "pick",
+  "status": "parked",
+  "problems": [
+    "cover: options in RM Inbox, waiting for the editor's pick (parked, exit 75)"
+  ],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 0.4,
+      "rc": 75
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-24-cover/concepts/concepts.json": "9f085fbf9782d9473bf662ee62229e9f6a54abb1ce53d408478c7e02b1d8e122"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/.cover-pick": null
+  },
+  "at": "2026-12-24T02:20:14+00:00",
+  "req": "build-20261224-074312-premarket-2026-12-24",
+  "attempt": "51489556427.1"
+}

@@ -1,0 +1,61 @@
+{
+ "slug": "premarket-2026-12-24",
+ "answers": {
+  "2": {
+   "what": "US third-quarter growth came in at 4.3%, matching expectations.",
+   "why": "Data showed the US economy grew 4.3% in the third quarter, matching expectations.",
+   "care": "Tells Indian investors tracking global growth how US demand is doing.",
+   "compared_with": "Expectations.",
+   "fact": "F12"
+  },
+  "3": {
+   "what": "The RBI rejected bids for 182-day and 364-day Treasury bills and accepted only ₹3,625 crore for 91-day bills.",
+   "why": "The RBI rejected bids amid a liquidity crunch and a large government cash balance.",
+   "care": "Government borrowing costs and short-term bond yields may stay firm.",
+   "compared_with": "A notified ₹8,000 crore.",
+   "fact": "F05"
+  },
+  "4": {
+   "what": "US inflation rose 3.8% in the 12 months through November.",
+   "why": null,
+   "care": "Sticky inflation keeps expectations of a Fed hike alive.",
+   "compared_with": "3.9% in October.",
+   "fact": "F17"
+  },
+  "5": {
+   "what": "The banking system liquidity deficit stood at ₹3.52 lakh crore on 22 December 2026.",
+   "why": "Tax outflows and higher currency in circulation drove the liquidity deficit.",
+   "care": "Easier bank funding can cool short-term money market rates.",
+   "compared_with": "₹3.76 lakh crore a day earlier.",
+   "fact": "F06"
+  },
+  "6": {
+   "what": "India's corporate bond market grew from ₹17.5 lakh crore in FY15 to ₹61.5 lakh crore as of September 2026.",
+   "why": "The market expanded even as issuance stayed concentrated among highly rated borrowers.",
+   "care": "More bond supply gives investors choice, but mostly in highly rated names.",
+   "compared_with": "FY15 levels.",
+   "fact": "F07"
+  },
+  "7": {
+   "what": "Markets put 85% odds on a Fed rate hike of at least 25 basis points at the January meeting.",
+   "why": "Hotter-than-expected PCE inflation preserved expectations for Fed rate hikes.",
+   "care": "Higher US borrowing costs can lift global bond yields and weigh on Indian equities.",
+   "compared_with": "Odds priced by futures markets via CME FedWatch.",
+   "fact": "F18"
+  }
+ },
+ "left": {
+  "3": [
+   "the slide does not say why: fact F05 gives the cause (“The RBI rejected bids amid a liquidity crunch and a large government cash balance.”)"
+  ],
+  "4": [
+   "“US inflation rose 3.8% in the 12 months through November, af”: % move with no period; say since when or against what (vs previous close, from last year)"
+  ],
+  "6": [
+   "kicker “Corporate Bonds” belongs to another story: name this slide's own"
+  ],
+  "7": [
+   "“basis points” is never explained: add “hundredths of a percentage point” in the sentence that uses it"
+  ]
+ }
+}

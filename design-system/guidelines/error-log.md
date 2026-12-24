@@ -1978,7 +1978,20 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - Cause: `carousel.english_problems` wanted the word "of" in every sentence with a %, so a move (rose 5%) counted as a share with no base.
 - Rule: a % right after a move word (rose, fell, gained, climbed, up, down …) says what moved and passes (`carousel.MOVED`). A bare "% " with no move and no "of" is still refused. Tests in engine/test_fresh_post.py.
 
-## E-198 · 2026-12-24 · A bought picture showed invented stock names and prices
+## E-198 · 2026-12-24 · The 7:00 post stopped on "basis points", a term the writer had been told of and left
+
+- **Symptom:** premarket-2026-12-24, its first live run on the controller: nine stages done, then the dry run stopped the post, "slide 7: explain basis
+  points at first use". No picture had been bought.
+- **Cause:** the slide words stage only advised on unexplained terms, while the dry run refuses them. The plain words for the term took five more words
+  than the slide had room for (38), so the writer had no way to obey.
+- **Rule:** code writes "25 basis points" as "0.25 percentage points", the same number in as many words, in the facts and on slides saved before. Any
+  other term the dry run checks gets its bracket from code where it fits; what is left is a finding the writer must fix in the words stage.
+- **Two more stops stood behind it** (seen by running the dry run again before the restart): "in the third quarter" counted as a line copied from
+  a front page, and slides 4 and 7 were refused for a ground code itself had swapped, because the planned one breaks the no-earth rule. A calendar
+  period is now one word to the copy check, the words stage reads its own body lines with it, and the colour gate expects the swapped ground.
+- **Check:** `engine/test_plain_terms.py`.
+
+## E-203 · 2026-12-24 · A bought picture showed invented stock names and prices
 **Symptom.** premarket-2026-12-18-v2, second review: "slide 4: replace or crop the picture so no stock name, price, change or index level is readable".
 **Cause.** Its prompt asked for them: "a trading screen displaying the Nifty 50 index level … Glowing numbers". The cover's prompt is checked for
 letters, a slide's was not.

@@ -287,7 +287,7 @@ def test_the_gift_nifty_line_is_never_the_one_to_go():
 
 
 def test_a_picture_prompt_never_asks_for_readable_figures():
-    """premarket-2026-12-18-v2 slide 4: its picture showed invented stock names and prices (E-198)"""
+    """premarket-2026-12-18-v2 slide 4: its picture showed invented stock names and prices (E-203)"""
     got = slide_build.clean_art("A stock market trading screen displaying the Nifty 50 index level with surrounding trading activity. Glowing numbers on "
                                 "dark background. Dramatic lighting. Photographic style.")
     asked = got.split("No readable text")[0]
