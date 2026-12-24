@@ -145,6 +145,9 @@ def fix(slug):
     if new := sorted({*own, *(w for x in names for w in re.findall(r"\b[A-Z]{2,}\b", x))} - set(spec.get("acronyms") or ()) - carousel.ACRONYMS):
         spec["acronyms"] = sorted({*(spec.get("acronyms") or ()), *new})
         done.append("acronyms from the facts: " + ", ".join(new))
+    if grammar.applies(slug, spec) and spec.get("slides"):
+        import slide_build
+        done += slide_build.plain_terms(slug, spec, slide_build.facts(slug), slide_build.layouts())
     extra = spec.get("acronyms", ())
 
     def recap(text, extra):

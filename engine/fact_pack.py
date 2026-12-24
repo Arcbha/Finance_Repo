@@ -23,6 +23,7 @@ import re
 import sys
 import time
 from datetime import datetime
+from decimal import Decimal
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -68,6 +69,31 @@ def norm_figs(text):
             continue
         out.add((n, (unit or "").lower().replace("crore", "cr").replace("points", "pts")))
     return out
+
+
+POINTS = re.compile(r"(?i)(?P<a>\d+(?:\.\d+)?)(?:(?P<to>\s?[-–]\s?| to )(?P<b>\d+(?:\.\d+)?))?[\s-](?P<unit>bps?|basis[\s-]points?)\b")
+
+
+def plain_points(text):
+    """"25 basis points" → "0.25 percentage points": the same number in words that need no explaining. The plain term took five more
+    words than a slide had room for, so the writer left "basis points" unexplained and the 7:00 post stopped (E-198)"""
+    def one(m):
+        a, b = (f"{Decimal(x) / 100:f}" if x else "" for x in (m["a"], m["b"]))
+        a, b = (x.rstrip("0").rstrip(".") if "." in x else x for x in (a, b))
+        noun = "" if re.match(r"\s+(?:hike|cut|rise|increase|move|reduction|drop|fall|jump|gap)\b", m.string[m.end():]) else "s"
+        return f"{a}{m['to'] + b if b else ''} percentage point{'' if (b or a) == '1' else noun}"
+    return POINTS.sub(one, text) if isinstance(text, str) else text
+
+
+def plain_rows(rows):
+    """after check(): the article is searched for its own "25 basis points" first"""
+    for r in rows:
+        if isinstance(r.get("text"), str) and (new := plain_points(r["text"])) != r["text"]:
+            r.update(text=new, figures=sorted("".join(x) for x in norm_figs(new)))
+        for k in ("why", "background", "compare"):
+            if r.get(k):
+                r[k] = plain_points(r[k])
+    return rows
 
 
 def candidate_urls(slug, n):
@@ -340,6 +366,7 @@ def draft(slug, brief="", quotes=None, single_source=False, least=2):
     rows = check(data.get("facts") or [], {k: texts[k] for k in ids}, single_source, dates=least == 1)
     if clear:
         clear_copy.carry(rows, texts)
+    plain_rows(rows)
     paid_calls.settle(folder(slug), [key], bool(data.get("facts")))
     d = folder(slug)
     reg = json.loads((d / "sources.json").read_text())
@@ -397,6 +424,7 @@ def supplement(slug, links, rows, single_source):
     extra = check([{**f, "id": f"F{top + i:02d}"} for i, f in enumerate((f for f in got if isinstance(f, dict)), 1)], new, single_source)
     if clear:
         clear_copy.carry(extra, new)
+    plain_rows(extra)
     rows = [*rows, *extra]
     pack = json.loads((d / "facts.json").read_text())
     pack.update(facts=rows, usage_reserve=r.get("usage"))

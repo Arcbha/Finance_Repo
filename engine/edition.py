@@ -55,6 +55,57 @@ TERMS = {
     r"\b(?:QIP|qualified institutional placement)\b": r"institutional investors|large investors",
     r"\b(?:bond )?yields?\b": r"\breturns?\b|current price",
 }
+# the plain words code adds itself where TERMS finds a term unexplained; each satisfies its own TERMS pattern (E-198)
+PLAIN = dict(zip(TERMS, ("loans to a government or company", "the interest", "hundredths of a percentage point", "the US central bank",
+                         "shares sold to large investors", "the return at the current price")))
+# a bracket only fits after the whole noun: never inside "the Fed's meeting", "bond market" or "25 basis point rise"
+AFTER = r"(?=[.,;:]|$| (?:and|or|at|in|on|by|to|is|are|was|were|will|may|could|has|have|as|from|after|before|for|this|next|last)\b)"
+
+
+def unexplained(slides):
+    """(slide, term) for every TERMS word whose first slide leaves it unexplained"""
+    out, seen = [], set()
+    for n, s in enumerate(slides, 1):
+        if s.get("type") == "end":
+            continue
+        public = " ".join(grammar.words_of(s))
+        for term, meaning in TERMS.items():
+            hit = re.search(term, public, re.IGNORECASE)
+            if hit and term not in seen:
+                seen.add(term)
+                if not re.search(meaning, public, re.IGNORECASE):
+                    out.append((n, hit[0]))
+    return out
+
+
+def explain(slides, bad=None):
+    """the bracket a first use still needs, added in place → {slide: term}. The writer was told of "basis points" on
+    premarket-2026-12-24, left it, and the live post stopped at the dry run. bad(n) → the slide's problems: words that open a
+    new one are taken back"""
+    out, seen = {}, set()
+    for n, s in enumerate(slides, 1):
+        if s.get("type") == "end":
+            continue
+        for term, meaning in TERMS.items():
+            public = " ".join(grammar.words_of(s))
+            if term in seen or not re.search(term, public, re.IGNORECASE):
+                continue
+            seen.add(term)
+            if n == 1 or re.search(meaning, public, re.IGNORECASE):      # the cover is the cover builder's
+                continue
+            for box, key in [(s[k], i) for k in ("copy", "bullets", "items") if isinstance(s.get(k), list) for i in range(len(s[k]))] + [(s, "dek")]:
+                was = box[key] if box is not s else s.get("dek")
+                hit = re.search(term + AFTER, was, re.IGNORECASE) if isinstance(was, str) else None
+                if not hit or term.startswith(r"\b(?:bps") and hit[0].lower() in ("bp", "basis point"):
+                    continue
+                before = set(bad(n)) if bad else set()
+                box[key] = f"{was[:hit.end()]} ({PLAIN[term]}){was[hit.end():]}"
+                if bad and set(bad(n)) - before:
+                    box[key] = was
+                    continue
+                out[n] = hit[0]
+                break
+    return out
 
 
 def norm(text):
@@ -118,17 +169,10 @@ def problems(slug, spec, notes, measured=None):
     ):
         errors.append("unknown edition")
     stories = charts = 0
-    seen = set()
+    errors += [f"slide {n}: explain {t} at first use" for n, t in unexplained(slides)]
     for n, slide in enumerate(slides, 1):
         if slide.get("type") == "end":
             continue
-        public = " ".join(grammar.words_of(slide))
-        for term, meaning in TERMS.items():
-            hit = re.search(term, public, re.IGNORECASE)
-            if hit and term not in seen:
-                seen.add(term)
-                if not re.search(meaning, public, re.IGNORECASE):
-                    errors.append(f"slide {n}: explain {hit[0]} at first use")
         if (
             slide.get("fact")
             or slide.get("graphic")
