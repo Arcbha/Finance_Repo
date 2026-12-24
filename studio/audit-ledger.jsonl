@@ -1157,3 +1157,8 @@
 {"at": "2026-12-24T00:07:59Z", "kind": "carousel", "slug": "midday-2026-12-21-v2", "run": 9, "verdict": "PASS", "spec": "a401967566dc", "fails": []}
 {"at": "2026-12-24T00:36:13Z", "kind": "carousel", "slug": "midday-2026-12-21-v2", "run": 10, "verdict": "FAIL", "spec": "5c1aacda01f7", "fails": []}
 {"at": "2026-12-24T00:37:28Z", "kind": "carousel", "slug": "midday-2026-12-21-v2", "run": 11, "verdict": "FAIL", "spec": "39df8ff2c634", "fails": []}
+{"at": "2026-12-24T02:28:32Z", "kind": "poster", "slug": "premarket-2026-12-24-cover", "run": 1, "verdict": "PASS", "spec": "4f3af4bf1999", "fails": []}
+{"at": "2026-12-24T02:31:53Z", "kind": "carousel", "slug": "premarket-2026-12-24", "run": 1, "verdict": "FAIL", "spec": "97ae2bdf027e", "fails": []}
+{"at": "2026-12-24T02:33:04Z", "kind": "loop", "slug": "premarket-2026-12-24-cover", "run": 1, "verdict": "PASS", "spec": "4f3af4bf1999", "fails": []}
+{"at": "2026-12-24T02:34:10Z", "kind": "carousel", "slug": "premarket-2026-12-24", "run": 2, "verdict": "FAIL", "spec": "778f2420323c", "fails": []}
+{"at": "2026-12-24T02:36:27Z", "kind": "carousel", "slug": "premarket-2026-12-24", "run": 3, "verdict": "FAIL", "spec": "1697b67c0fba", "fails": [{"gate": "Cover motion reviewed", "got": "fail: the mitt's fingers fold over the ball and reopen as planned against a still backdrop, but the cover shows faint see-through copies of the fingers and glove edge beside the mitt, which read as half-objects left behind.", "want": "the reviewer looked at loop-strip.jpg at phone size and wrote poster.json motion.review \"pass: <what moves>\" — the named action reads, no hole, no half-object left behind, no moving ground (E-090)"}]}
