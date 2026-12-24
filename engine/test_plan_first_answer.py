@@ -115,3 +115,26 @@ def test_no_table_without_figures():
     two = {"cite": "F03", "block": "rows", "lockedCopy": {"heading": "Vedanta Aluminium falls below its peak"}}
     assert slide_build.rows_or_line(one, pack) and one["block"] == "para"
     assert not slide_build.rows_or_line(two, pack) and two["block"] == "rows"
+    own = {**one, "block": "rows", "rows": [{"name": "Buyers", "value": "Funds copying FTSE indices"}, {"name": "Trigger", "value": "Shares added to index"}]}
+    assert not slide_build.rows_or_line(own, pack) and own["rows"]             # the plan's own table can still stand in
+
+
+def test_a_price_target_never_reaches_the_plan():
+    """test 49 (E-268): three facts were brokers' price targets, which the desk refuses (SEBI)"""
+    import fact_pack
+    text = "JPMorgan cut its price target on Manappuram Finance to ₹300 from ₹395. It retained Muthoot Finance, implying over 27% upside. Loan growth may slow to 3%."
+    got = lambda t: fact_pack.check([{"text": t, "sources": ["S01"]}], {"S01": text}, True)[0]  # noqa: E731
+    assert (got("JPMorgan cut its price target on Manappuram Finance to ₹300 from ₹395.")["reason"]) == "price_target"
+    assert got("Muthoot Finance has over 27% upside.")["status"] != "OK"
+    assert got("Loan growth may slow to 3%.")["status"] == "OK"
+    assert not fact_pack.TARGET.search("The RBI's inflation target of 4%") and not fact_pack.TARGET.search("The company set a sales target of 5 lakh units")
+
+
+def test_a_last_plan_with_only_soft_findings_goes_on():
+    """test 49 (E-268): 41 words of 38 on a slide whose body the words call writes anew, beside two taste lines, stopped the post"""
+    import edition_plan
+    plan = {"deep": {}, "slides": [{"n": 7, "heading": "Gold could fall around 10% this quarter",
+                                    "dek": "Gold-loan investors can watch December lending terms as prices are forecast to fall from last quarter."}]}
+    left = ["slide 7: 41 words on the slide (≤ 38) — shorten the dek or the items", "slide 7: the dek repeats its headline (fall, quarter) — say",
+            "house style: deep: a sector or macro post names 2-4 listed companies it hits"]
+    assert all(ec.SOFT.search(x) or edition_plan.left_to_words(plan, x) for x in left)
