@@ -1,7 +1,7 @@
 {
  "slug": "midday-2026-12-19-v2",
  "live": {
-  "requests": 3,
+  "requests": 2,
   "tokens": 8982
  },
  "spec": {
@@ -90,7 +90,7 @@
     "who": "shareholders",
     "heading": "Vedanta Aluminium Metal could draw $320 million",
     "dek": "Shareholders could see estimated demand from FTSE trackers. The buying comes with a rule, not a vote of confidence.",
-    "block": "rows",
+    "block": "para",
     "fact": "F05 | Nuvama Alternative & Quantitative Research estimates passive funds tracking FTSE indices could buy approximately $320 million of Vedanta Aluminium Metal shares after the inclusion, the second-largest inflow from this month's Sensex and FTSE changes after Shriram Finance. | Vedanta Aluminium Metal shareholders | S01 | — | OK · values 01 05 1 320 5",
     "lockedCopy": {
      "heading": "Vedanta Aluminium Metal could draw $320 million",
@@ -99,15 +99,18 @@
     "blockFixed": true,
     "slot": "data",
     "kind": "number",
-    "rows": [
-     {
-      "name": "Buyers",
-      "value": "Funds copying FTSE indices"
-     },
-     {
-      "name": "Trigger",
-      "value": "Shares added to index"
-     }
+    "builtBy": "slide_build",
+    "layout": "stack-top-left",
+    "kicker": "Index fund demand",
+    "art": "Pot room of an aluminium smelter, long rows of electrolysis cells glowing orange, workers in silver protective suits walking the aisle, warm industrial light, wide composition. No readable text, no numbers, no names, no logos.",
+    "picture": {
+     "subject": "An aluminium smelter's pot room with rows of electrolysis cells and workers in protective gear",
+     "kind": "literal",
+     "why": "Shows the aluminium business that index funds would be buying shares in",
+     "medium": "Editorial photograph with bold graphic overlay"
+    },
+    "copy": [
+     "Funds that copy the index must buy the shares it adds."
     ]
    },
    {
@@ -175,16 +178,8 @@
     "component": "BODY 2",
     "cite": "F03",
     "who": "shareholders who bought near the peak",
-    "heading": "Vedanta Aluminium Metal falls below its June peak",
     "dek": "At Friday’s close, shareholders who bought near the peak were around 30% below June’s ₹538 high.",
     "block": "rows",
-    "fact": "F03 | Vedanta Aluminium Metal shares are around 30% below their 52-week high of ₹538, recorded in June 2026, and touched a 52-week low of ₹334.20 in October. | Vedanta Aluminium Metal shareholders | S01 | — | OK · values 01 03 1 2026 3 30% 52 ₹334.20 ₹538",
-    "lockedCopy": {
-     "heading": "Vedanta Aluminium Metal falls below its June peak",
-     "dek": "At Friday’s close, shareholders who bought near the peak were around 30% below June’s ₹538 high."
-    },
-    "blockFixed": true,
-    "kind": "chart",
     "rows": [
      {
       "name": "One-share example",
@@ -194,7 +189,41 @@
       "name": "The limit",
       "value": "An estimate isn't a price floor."
      }
-    ]
+    ],
+    "picture": {
+     "subject": "A stock candlestick chart climbing then falling on a trading terminal",
+     "kind": "market",
+     "why": "The slide is about the share price's fall from its June high",
+     "medium": "Editorial photograph with bold graphic overlay"
+    },
+    "heading": "Vedanta Aluminium Metal falls below its June peak",
+    "fact": "F03 | Vedanta Aluminium Metal shares are around 30% below their 52-week high of ₹538, recorded in June 2026, and touched a 52-week low of ₹334.20 in October. | Vedanta Aluminium Metal shareholders | S01 | — | OK · values 01 03 1 2026 3 30% 52 ₹334.20 ₹538",
+    "kind": "chart",
+    "pays": "Shows how far the price has moved, rather than treating ownership or expected flows as a floor.",
+    "artFact": "An equity price screen without readable labels or figures: Keeps the focus on the traded share price.",
+    "layout": "split-horizontal",
+    "medium": "chart",
+    "lockedCopy": {
+     "heading": "Vedanta Aluminium Metal falls below its June peak",
+     "dek": "At Friday’s close, shareholders who bought near the peak were around 30% below June’s ₹538 high."
+    },
+    "blockFixed": true,
+    "kicker": "Below June Peak",
+    "art": "Trading terminal screen with candlestick chart rising then declining, green and red candles, dark room, screen glow on desk, tight composition. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+    "motif": "Molten metal glow",
+    "builtBy": "slide_build",
+    "palette": {
+     "ground": "#CDEFF3",
+     "accent": "#8A0F45"
+    },
+    "chromeColors": {
+     "wm": "#1F1633",
+     "brand": "#8A0F45",
+     "swipe": "#1F1633",
+     "wmBg": "#CDEFF3",
+     "swipeBg": "#CDEFF3"
+    },
+    "chromeBy": "engine-ground"
    },
    {
     "type": "clip",
@@ -258,40 +287,6 @@
  },
  "replies": [
   {
-   "2": {
-    "layout": "stack-top-left",
-    "kicker": "FTSE Index Buying",
-    "heading": "Vedanta Aluminium Metal could draw $320 million",
-    "dek": "Shareholders could see estimated demand from FTSE trackers. The buying comes with a rule, not a vote of confidence.",
-    "block": "rows",
-    "rows": [
-     {
-      "name": "FTSE passive funds",
-      "value": "$320 million",
-      "change": "estimated"
-     },
-     {
-      "name": "Second-largest inflow",
-      "value": "after Shriram Finance",
-      "change": "this month's changes"
-     }
-    ],
-    "picture": {
-     "subject": "An aluminium smelter's pot room with rows of electrolysis cells and workers in protective gear",
-     "kind": "literal",
-     "why": "Shows the aluminium business that index funds would be buying shares in",
-     "medium": "Editorial photograph with bold graphic overlay"
-    },
-    "art": "Pot room of an aluminium smelter, long rows of electrolysis cells glowing orange, workers in silver protective suits walking the aisle, warm industrial light, wide composition",
-    "motif": "Molten metal glow",
-    "answers": {
-     "what": "Passive funds tracking FTSE indices could buy approximately $320 million of Vedanta Aluminium Metal shares after inclusion",
-     "why": "Index funds must buy in line with their portfolio requirements",
-     "care": "Estimated demand from index trackers is mechanical buying, not a view on the company",
-     "compared_with": "this month's Sensex and FTSE changes, after Shriram Finance",
-     "fact": "F05"
-    }
-   },
    "3": {
     "layout": "split-horizontal",
     "kicker": "Since Listing",
@@ -367,40 +362,6 @@
      "fact": "F09"
     }
    },
-   "6": {
-    "layout": "corner-stack",
-    "kicker": "Below June Peak",
-    "heading": "Vedanta Aluminium Metal falls below its June peak",
-    "dek": "At Friday’s close, shareholders who bought near the peak were around 30% below June’s ₹538 high.",
-    "block": "rows",
-    "rows": [
-     {
-      "name": "52-week high",
-      "value": "₹538",
-      "change": "recorded June 2026"
-     },
-     {
-      "name": "52-week low",
-      "value": "₹334.20",
-      "change": "touched October"
-     }
-    ],
-    "picture": {
-     "subject": "A stock candlestick chart climbing then falling on a trading terminal",
-     "kind": "market",
-     "why": "The slide is about the share price's fall from its June high",
-     "medium": "Editorial photograph with bold graphic overlay"
-    },
-    "art": "Trading terminal screen with candlestick chart rising then declining, green and red candles, dark room, screen glow on desk, tight composition, no readable text",
-    "motif": "Molten metal glow",
-    "answers": {
-     "what": "Vedanta Aluminium Metal shares are around 30% below their 52-week high of ₹538",
-     "why": null,
-     "care": "Shareholders who bought near the peak hold a loss measured from June's high",
-     "compared_with": "52-week high of ₹538 recorded in June 2026",
-     "fact": "F03"
-    }
-   },
    "7": {
     "layout": "centered-poster",
     "kicker": "Board Meeting",
@@ -428,59 +389,10 @@
    }
   },
   {
-   "2": {
-    "block": "rows",
-    "rows": [
-     {
-      "name": "Index trackers",
-      "value": "$320 million",
-      "change": "estimated buying"
-     },
-     {
-      "name": "Rank among inflows",
-      "value": "second-largest",
-      "change": "after Shriram Finance"
-     }
-    ],
-    "kicker": "Index Fund Demand"
-   },
    "4": {
     "block": "para",
     "copy": [
      "Designated persons are insiders barred from trading. This window runs from 18 December 2026 until 48 hours after the board-meeting outcome, up to and including 24 December 2026. Unlike index funds following their index, these insiders must sit out while the window is shut."
-    ]
-   },
-   "6": {
-    "block": "rows",
-    "rows": [
-     {
-      "name": "52-week high",
-      "value": "₹538",
-      "change": "recorded June 2026"
-     },
-     {
-      "name": "52-week low",
-      "value": "₹334.20",
-      "change": "touched October"
-     }
-    ],
-    "kicker": "Below June Peak"
-   }
-  },
-  {
-   "2": {
-    "kicker": "Index Fund Demand",
-    "rows": [
-     {
-      "name": "Index trackers",
-      "value": "large estimated",
-      "change": "buying by rule"
-     },
-     {
-      "name": "Rank among inflows",
-      "value": "second-largest",
-      "change": "after Shriram Finance"
-     }
     ]
    }
   }
