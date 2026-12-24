@@ -1973,6 +1973,16 @@ exports, made after a repair round, with only reader confusions left, finishes t
   post also takes up the last answer first.
 - **Check:** `engine/test_repair_round.py` (last two).
 
+## E-199 · 2026-12-24 · A corrected headline one line too long sent the flow reel back to the planner
+**Symptom.** The first live code-built reel (flow-2026-12-24, TCS) passed facts, words and layout, then stopped at the desk; the planner
+rebuilt it with 111 DeepSeek requests and 2.72M Sol tokens.
+**Cause.** The desk rightly asked for "other running costs" in the headline and sent one, but its first line had 38 characters against
+a limit of 32 the desk was never told. The code refused it and stopped. The words "running costs" were also the code's own.
+**Rule.** Code breaks a model's headline into lines; a line's length is never a reason to refuse it. A corrected headline that fails a real check
+is replaced by the code's own, and the desk judges that. The code's own headline names a band exactly as the chart does.
+**Check.** `test_the_desks_headline_is_broken_into_lines_or_replaced_by_code`, `test_the_codes_own_headline_fits_every_company_and_names_the_band`
+(engine/test_flow_build.py).
+
 ## E-196 · 2026-12-24 · "Revenue rose 5%" was refused as "% of what?", and the rule taught "1.3% of its value"
 - Symptom: test 21's sixth try (premarket-2026-12-18-v2): the desk's own replacement for slide 3, "Consulting revenue rose 5% in the quarter ended 30 November, …", was refused by the copy rule "% of what?". The same rule had pushed the writer to "Gold climbed 1.3% of its value from the earlier trading level", which the reader called muddled twice.
 - Cause: `carousel.english_problems` wanted the word "of" in every sentence with a %, so a move (rose 5%) counted as a share with no base.
