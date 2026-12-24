@@ -140,3 +140,14 @@ def test_a_dry_run_that_breaks_lets_the_post_go_on(tmp_path, monkeypatch):
     monkeypatch.setattr(dry_run, "STOPS", ["Two real sources · F90"])
     assert dry_run.main() == 1
     assert json.loads((tmp_path / "studio/carousels" / SLUG / ".dry-run.json").read_text())["stops"] == ["Two real sources · F90"]
+
+
+def test_a_figure_in_the_closing_headline_goes_back_to_the_earlier_body():
+    """test 33 (premarket-2026-12-17-v2, E-219): the plan's closing headline prints ₹400; slide 4 had it only in a body line, which
+    the words call writes, so slide 4 is asked to drop it, not the closing slide (its headline is the plan's)"""
+    s = slides({"heading": "Vedanta sets ₹400 buyback ceiling", "dek": "That is above Wednesday's close."})
+    s[2] = {"block": "para", "heading": "Vedanta approves a buyback", "copy": ["It offers up to ₹400 per share."]}
+    got = ck.words(s)
+    assert any("closing slide's headline" in x for x in got[3]) and not any("₹400" in x for x in got.get(5, []))
+    s[2]["heading"] = "Vedanta sets a ₹400 buyback"                 # both headlines: only the plan can change one
+    assert any("₹400 is already on slide 3" in x for x in ck.words(s)[5])
