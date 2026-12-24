@@ -681,15 +681,23 @@
  "recheck-1209a8582800f72443b8": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-23T23:51:01+00:00",
   "req": "build-20261224-051058-midday-2026-12-21-v2",
-  "attempt": "51465808677.1",
+  "attempt": "51465808677.1"
+ },
+ "recheck-7a302e1cec339e67d77b": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-24T00:06:58+00:00",
+  "req": "build-20261224-052555-midday-2026-12-21-v2",
+  "attempt": "51469127976.1",
   "reply": {
    "model": "sonnet",
    "results": [
-    "{\"what\": \"Lock-ins end for 142 recently listed companies between 21 Dec 2026 and 31 Mar 2027, letting early shareholders sell, with NSE and SBI Funds Management the two largest unlocks.\", \"why\": \"Early owners had to hold their shares for a minimum period set before listing, and those periods are now ending in stages.\", \"soWhat\": \"A lot of shares may become available to sell, but an unlock only permits selling, so actual sales depend on each holder's choice and on buyer demand and could be much smaller.\", \"confusions\": [], \"repeats\": [{\"slides\": [5, 7], \"figure\": \"Sales depend on holders' choice\", \"why\": \"Slide 5 already says each shareholder decides whether to sell, and slide 7 says it again.\"}, {\"slides\": [3, 8], \"figure\": \"Follow The Rupee Magazine\", \"why\": \"The request to follow for unlock dates appears on slide 3 and again on slide 8, with nothing new the second time.\"}], \"score\": 5}",
-    "{\"desk\": {\"figures\": [{\"slide\": 3, \"figure\": \"1.89 crore\", \"fact\": \"F03\", \"ok\": true}, {\"slide\": 3, \"figure\": \"21 Dec 2026\", \"fact\": \"F03\", \"ok\": true}, {\"slide\": 3, \"figure\": \"under 1%\", \"fact\": \"F03\", \"ok\": true}, {\"slide\": 5, \"figure\": \"₹6.6 lakh crore\", \"fact\": \"F05\", \"ok\": true}, {\"slide\": 6, \"figure\": \"552%\", \"fact\": \"F07\", \"ok\": true}, {\"slide\": 6, \"figure\": \"4 Feb 2027\", \"fact\": \"F07\", \"ok\": true}, {\"slide\": 6, \"figure\": \"2.36 crore\", \"fact\": \"F07\", \"ok\": true}, {\"slide\": 6, \"figure\": \"₹4,399\", \"fact\": \"F07\", \"ok\": true}, {\"slide\": 6, \"figure\": \"17 Dec\", \"fact\": \"F07\", \"ok\": true}, {\"slide\": 6, \"figure\": \"₹10,382 crore\", \"fact\": \"F07\", \"ok\": true}], \"fixes\": [], \"clearer\": [{\"slide\": 7, \"set\": {\"body\": [\"Saleable shares were worth about ₹75,957 crore on 17 Dec.\"]}}], \"slide3\": \"The picture shows a group of small figures seated in a wooden boat waiting behind a closed orange lock gate outside a large stone building, placed below the headline, dek and body and above the follow footer, and every line reads in full.\", \"voice\": \"PASS\", \"verdict\": \"PASS\", \"why\": \"Every figure and date on slides 3, 5 and 6 matches a confirmed fact and the last review's points are settled, leaving only an optional change on slide 7 to replace a repeated point.\"}}"
+    "{\"what\": \"Selling restrictions on SBI Funds Management shares lift on 18 Jan 2027, making 70% of the company's equity eligible for sale, worth about ₹75,957 crore at 17 Dec prices.\", \"why\": \"The lock-in, a minimum holding period set before listing (explained on slide 2), ends on that date, so shareholders are allowed to sell.\", \"soWhat\": \"A large block of shares could come up for sale from 18 Jan, though holders need not sell, and the stock was already 7% below its IPO price on 17 Dec.\", \"confusions\": [{\"slide\": 7, \"line\": \"Saleable shares were worth about ₹75,957 crore on 17 Dec.\", \"why\": \"The shares were not yet saleable on 17 Dec, so I had to infer that this means the shares that will become saleable on 18 Jan, valued at the 17 Dec price.\"}], \"repeats\": [], \"score\": 4}",
+    "{\"desk\": {\"figures\": [{\"slide\": 7, \"figure\": \"18 Jan 2027\", \"fact\": \"F04\", \"ok\": true}, {\"slide\": 7, \"figure\": \"70%\", \"fact\": \"F04\", \"ok\": true}, {\"slide\": 7, \"figure\": \"17 Dec\", \"fact\": \"F04\", \"ok\": true}, {\"slide\": 7, \"figure\": \"7% below IPO price\", \"fact\": \"F04\", \"ok\": true}, {\"slide\": 7, \"figure\": \"₹75,957 crore\", \"fact\": \"F04\", \"ok\": true}], \"fixes\": [], \"clearer\": [{\"slide\": 7, \"set\": {\"body\": [\"At 17 Dec prices, these shares were worth about ₹75,957 crore.\"]}}], \"voice\": \"PASS\", \"verdict\": \"PASS\", \"why\": \"Slide 7's figures and dates match F04 and the earlier repeat about holders' choice is gone; the only change offered makes clear that the value is at 17 Dec prices.\"}}"
    ],
    "usage": [
     {
@@ -697,15 +705,15 @@
       {
        "tokens": {
         "input": 6,
-        "output": 3766,
-        "cache_read": 7265,
-        "cache_write": 11950,
-        "total": 22987
+        "output": 1818,
+        "cache_read": 3497,
+        "cache_write": 7696,
+        "total": 13017
        },
        "turns": 2,
        "requests": 2,
        "session_pct": 0.0,
-       "minutes": 0.4,
+       "minutes": 0.2,
        "account": "main",
        "outcome": "ok"
       }

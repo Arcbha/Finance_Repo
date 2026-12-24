@@ -75,3 +75,14 @@ Why: Every figure and date on slides 3, 5 and 6 matches a confirmed fact and the
 Cold read: FAIL — 2 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-24T00:07:19+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 716de62aee2ca414
+
+
+Why: Slide 7's figures and dates match F04 and the earlier repeat about holders' choice is gone; the only change offered makes clear that the value is at 17 Dec prices.
+Cold read: FAIL — 2 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix

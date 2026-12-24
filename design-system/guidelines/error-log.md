@@ -1954,6 +1954,15 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - **Rule:** sentences are read line by line. The reviewer is also told the exact words the copy check refuses ("not", "never", "nothing", "no one").
 - **Check:** `engine/test_fresh_post.py`.
 
+## E-194 · 2026-12-24 · Score 5 and a desk PASS, stopped for one repeated point whose new sentence was already written
+
+- **Symptom:** the seventh paid midday test: reader score 3, 3, then 5 over three looks, desk PASS at the last. One repeat (slides 5 and 7) was
+  open, with the reviewer's finished sentence for slide 7 beside it, and the run ended there.
+- **Cause:** code could print the reviewer's words once after the repair round, never again. A new request would have bought a whole new review.
+- **Rule:** the words are printed again as long as each look leaves fewer findings than the one before. A new request on the same exports takes up
+  that last answer first. The follow slide's line may be reworded too. All of it is behind `20_reviewer_words`.
+- **Check:** `engine/test_repair_round.py`.
+
 ## E-196 · 2026-12-24 · "Revenue rose 5%" was refused as "% of what?", and the rule taught "1.3% of its value"
 - Symptom: test 21's sixth try (premarket-2026-12-18-v2): the desk's own replacement for slide 3, "Consulting revenue rose 5% in the quarter ended 30 November, …", was refused by the copy rule "% of what?". The same rule had pushed the writer to "Gold climbed 1.3% of its value from the earlier trading level", which the reader called muddled twice.
 - Cause: `carousel.english_problems` wanted the word "of" in every sentence with a %, so a move (rose 5%) counted as a share with no base.

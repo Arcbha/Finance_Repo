@@ -6,17 +6,22 @@
       "stage": "start",
       "at": "2026-12-23T18:07:25Z",
       "note": "/midday 2026-12-21"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-24T00:08:02Z",
+      "note": "controller"
     }
   ],
   "command": "/midday 2026-12-21",
   "pipeline": "carousel",
-  "status": "open",
-  "stage": "start",
-  "updated": "2026-12-23T18:07:25Z",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-24T00:08:02Z",
   "branch": "main",
   "where": "github",
   "cost": {
-    "session_pct": 2.0,
+    "session_pct": 0.0,
     "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
@@ -24,23 +29,28 @@
     ],
     "by_account": {
       "main": {
-        "session_pct": 2.0,
+        "session_pct": 0.0,
         "weekly_pct": 0.0,
-        "minutes": 1.7
+        "minutes": 0.2
       }
     },
     "tokens": {
-      "input": 18,
-      "output": 15367,
-      "cache_read": 40814,
-      "cache_write": 67310,
-      "total": 123509
+      "input": 6,
+      "output": 1818,
+      "cache_read": 3497,
+      "cache_write": 7696,
+      "total": 13017
     },
-    "minutes": 1.7,
+    "minutes": 0.2,
     "failovers": 0,
-    "finished": "2026-12-23T23:51:29+00:00",
+    "finished": "2026-12-24T00:07:14+00:00",
     "kind": "midday",
     "total_pct": 5.0,
-    "runs": 3
-  }
+    "runs": 4
+  },
+  "publish": "needs-repair",
+  "issues": [
+    "fresh reader: slide 8: ‘We track how unlock dates change the market for IPO investor’ — 'Change the market' is vague, and the slides never show how an unlock changes anything for",
+    "fresh reader: slide 7: ‘Saleable shares were worth about ₹75,957 crore on 17 Dec.’ — The shares were not yet saleable on 17 Dec, so I had to infer that this means the shares t"
+  ]
 }

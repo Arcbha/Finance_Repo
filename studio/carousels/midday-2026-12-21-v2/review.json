@@ -1,11 +1,11 @@
 {
  "slug": "midday-2026-12-21-v2",
- "export": "003aa3e38d31be5a",
+ "export": "716de62aee2ca414",
  "defects": [
   {
    "slide": 7,
-   "area": "repeat",
-   "what": "Sales depend on holders' choice told on slides [5, 7]: Slide 5 already says each shareholder decides whether to sell, and slide 7 says it again."
+   "area": "reader",
+   "what": "“Saleable shares were worth about ₹75,957 crore on 17 Dec.”: The shares were not yet saleable on 17 Dec, so I had to infer that this means the shares that will become saleable on 18 Jan, valued at the 17 Dec price."
   },
   {
    "slide": 8,
