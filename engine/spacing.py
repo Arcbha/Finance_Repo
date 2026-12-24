@@ -97,6 +97,13 @@ def sources(slug):
     return d, out
 
 
+def one_text(a, b):
+    """two lines of one text. A headline whose last line is only its number ("Belrise jumps / 15.6%.") is still one headline: read
+    as a figure of its own it lacked a gap, and Opus was asked again for 9,893 tokens (E-262)"""
+    ra, rb = ROLE(a["fs"], a["text"]), ROLE(b["fs"], b["text"])
+    return ra == rb in ("heading", "hero", "body") or "figure" in (ra, rb) and ROLE(a["fs"]) == ROLE(b["fs"]) and ra != rb
+
+
 def blocks_to_gaps(bl):
     bl = sorted(bl, key=lambda b: (b["y0"], b["x0"]))
     gaps = []
@@ -105,7 +112,7 @@ def blocks_to_gaps(bl):
         if not below:
             continue
         b = min(below, key=lambda b: b["y0"])
-        gaps.append({"from": a["text"], "to": b["text"], "pair": f"{ROLE(a['fs'], a['text'])}→{ROLE(b['fs'], b['text'])}", "same": ROLE(a["fs"], a["text"]) == ROLE(b["fs"], b["text"]) in ("heading", "hero", "body") and abs(a["fs"] - b["fs"]) < 2 and abs(a["x0"] - b["x0"]) < 6,
+        gaps.append({"from": a["text"], "to": b["text"], "pair": f"{ROLE(a['fs'], a['text'])}→{ROLE(b['fs'], b['text'])}", "same": one_text(a, b) and abs(a["fs"] - b["fs"]) < 2 and abs(a["x0"] - b["x0"]) < 6,
                      "gap": round(b["y0"] - a["y1"]), "fs": max(a["fs"], b["fs"]), "art": bool(a.get("svg") or b.get("svg"))})
     return gaps
 

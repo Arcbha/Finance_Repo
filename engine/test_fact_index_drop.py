@@ -29,3 +29,13 @@ def test_status_drop_still_removes():
 
 def test_source_link_is_not_a_fact():
     assert "S12" not in e.keys_of(NOTES)
+
+
+def test_a_post_market_fact_with_a_date_and_no_figure_counts():
+    """postmarket-2026-12-21-v2, 2026-12-24 (E-262): Patanjali's board date was held as "no checkable figure" """
+    import inspect
+    import fact_pack
+    text = "# Patanjali Foods shares jump\n2026-12-21\n\nThe board of Patanjali Foods will meet on January 4 to consider a buyback."
+    fact = {"text": "Patanjali Foods' board will meet on January 4 to consider a buyback.", "sources": ["S01"]}
+    assert fact_pack.check([fact], {"S01": text}, True, dates=True)[0]["status"] == "OK"
+    assert 'slug.startswith("postmarket-")' in inspect.getsource(fact_pack.draft)

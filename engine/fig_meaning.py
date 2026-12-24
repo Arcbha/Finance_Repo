@@ -26,7 +26,7 @@ NOT_NAME = {"The", "A", "An", "For", "In", "On", "At", "Its", "It", "This", "Tha
             "August", "September", "October", "November", "December", "IST", "Rs", "Cr", "Q1", "Q2", "Q3", "Q4", "IPO", "IPOs",
             "DRHP", "RHP", "OFS", "According", "While", "Based", "Together", "Between", "Having", "Unlike", "Among", "Around", "Not", "Another", "Several", "Other", "Most",
             "All", "Both", "But", "And", "However", "Meanwhile", "Also", "Here", "There", "They", "He", "She", "As", "Since", "Despite", "Although",
-            "Though", "About", "Nearly", "Almost", "Some", "Many", "More", "Is", "Are", "Can", "Will"}
+            "Though", "About", "Nearly", "Almost", "Some", "Many", "More", "Is", "Are", "Can", "Will", "Retail", "Consumer", "Wholesale", "Headline", "Core", "Inflation"}
 NAME = re.compile(r"\b[A-Z][\w&'’.-]*[A-Za-z0-9]|\b[A-Z]{2,}\b")
 UNIT = {"crore": "cr", "points": "pts", "billion": "bn", "million": "mn", "trillion": "tn"}
 
@@ -80,6 +80,12 @@ def named_clauses(text, carry=False):
             first = first or own
             # "Aditya Infotech, the company behind CP Plus, stands out with a 552% gain": the aside does not take the figure over
             n = own | said or (last | first if carry else last)
+            # "it had agreed to acquire AE Group, a Spanish maker, from CAPZA for ₹900 crore": the seller does not take the price over (E-262)
+            if carry and own and re.match(r"\W*from\b[^.;]*\bfor (?:about |approximately |around |nearly )?[₹$€£]", c, re.I):
+                n = n | last | first
+            if carry and not n:                 # "Retail inflation accelerated to 6.17%" in "India bonds tread water" is India's (E-262)
+                out.append((c, topic))
+                continue
             last = n
             out.append((c, n))
         before = (last | first if carry else last) or before

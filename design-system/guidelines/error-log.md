@@ -2314,3 +2314,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: the rule knew a move only when the % stood right after the verb (E-196).
 - Rule: "gained N points, or X%", "fell N points (X%)" and "X% above its previous close" say what moved.
 - Check: engine/test_slide_answers.py.
+
+## E-262 · 2026-12-24 · Four true facts lost, and Opus asked again for a gap inside its own headline
+- Symptom: test 42 (postmarket-2026-12-21-v2) kept four article facts, so two slides told Brent and two told Patanjali; its cover call was corrected once (9,893 Opus tokens) for a headline that was fine.
+- Cause: "Retail inflation accelerated to 6.17%" names no country in its sentence, so the figure had no owner; "acquire AE Group …, from CAPZA for ₹900 crore" gave the price to the seller; a board date counted as a fact for deep dives only. On the cover, the last line "15.6%." was measured as a big figure that needs 32 px above it.
+- Rule: a clause with no name belongs to the article's subject; "from X for ₹…" keeps the buyer; post-market facts with a date and no figure count too; two lines of one type size and left edge are one text, number or not (`spacing.one_text`).
+- Check: engine/test_fig_meaning.py, engine/test_cover_ladder.py.
