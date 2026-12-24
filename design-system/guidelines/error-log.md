@@ -2071,6 +2071,13 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - **Rule:** a post whose job was marked done during the run is found, new file or not.
 - **Check:** `engine/test_signed_off_revise.py`.
 
+## E-211 · 2026-12-24 · Score 5, nothing open, and the post still stopped: "describe slide3Visual"
+
+- **Symptom:** midday test 31 passed the review and failed the sign-off, because the review's sentence on slide 3's picture was empty.
+- **Cause:** a short look at slide 5 answers `"slide3": ""`, and `recheck.merged` let that empty answer replace the first look's sentence.
+- **Rule:** an empty `slide3` or `rule` in a short look says nothing and replaces nothing.
+- **Check:** `engine/test_recheck.py` (last).
+
 ## E-213 · 2026-12-24 · A bought picture showed invented stock names and prices
 **Symptom.** premarket-2026-12-18-v2, second review: "slide 4: replace or crop the picture so no stock name, price, change or index level is readable".
 **Cause.** Its prompt asked for them: "a trading screen displaying the Nifty 50 index level … Glowing numbers". The cover's prompt is checked for
@@ -2093,7 +2100,7 @@ little under what fits: slide 7 of 24 December came back one word over and cost 
 **Check.** `python3 engine/carousel_replay.py` (free, no network): past faults, five saved writing sessions, 21 audit cases. A new failure
 becomes one entry in `engine/fixtures/replay/faults.json`.
 
-## E-211 · 2026-12-24 · A cover line two characters too wide was refused twice, and the two requests changed nothing
+## E-215 · 2026-12-24 · A cover line two characters too wide was refused twice, and the two requests changed nothing
 **Symptom.** The fourth run of premarket-2026-12-24 asked DeepSeek twice for a clearer cover dek. Both answers were good and both were refused: "the new
 dek does not fit where the old one stood". The reader's question stayed open.
 **Cause.** Each printed line was measured on its own, although the first line had 14 characters free. The refusal gave no numbers.

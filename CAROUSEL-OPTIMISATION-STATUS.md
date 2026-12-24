@@ -1,7 +1,7 @@
 # Carousel optimisation: status
 
 Master plan: Archit's Carousel Optimisation Plan (2026-12-24). This file is how the work resumes after a restart. One editor: the
-"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 09:30 IST.
+"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 09:50 IST.
 
 ## Targets (per finished carousel, all attempts, repairs and restarts counted)
 
@@ -28,7 +28,7 @@ Sonnet full review about 48K; Opus cover call about 27K; DeepSeek facts + slide 
 | 1 Consumption tracking | Shrink the Sonnet review and track post cost | PR 544 open (after 537): `python3 engine/token_ledger.py <slug>` or `--all`; reproduces 610,746 (midday) and 243,841 (chips) from receipts. Also phase `21_small_review` (test slugs): review estimated 23K vs 47–51K, under 10K for a two-slide recheck; unmeasured. Measure on the next build that needs a review anyway, and compare its findings with the last large review |
 | 2 State across requests, repair logic | Stop stale audits and duplicate runs | PR 547 open (E-210, after 537): engine/post_state.py keeps each review's files, pictures and facts; code picks reuse, repair first, changed slides only, full review or hold, and writes the reason before any call; a changed fact cancels its approvals; circular repairs stop; no request bought twice. Free replay of three stories: 11 of 18 full reviews would not have been bought. Unmeasured paid |
 | 3 Sonnet reviews and repairs | Shrink the Sonnet review…; Cut midday and evening post costs (PR 537) | PR 537 open: no review bought again for an unchanged picture; deep-dive plans skip the second Sol call when the words call fixes the faults anyway (E-201; one free replay passes in one call, projection only) |
-| 4 Offline replay suite | Find the next token and call leaks | PR 538 open: `python3 engine/carousel_replay.py` (~2 min, network blocked): 15 past faults, 5 real writing sessions, 21 behaviour cases; 41 passed, 0 external or paid calls. Run after any engine change. Found E-204 (dropping a repeated figure left "AMD fell of its value") |
+| 4 Offline replay suite | Find the next token and call leaks | PR 538 open: `python3 engine/carousel_replay.py` (~2 min, network blocked): 15 past faults, 5 real writing sessions, 21 behaviour cases; 41 passed, 0 external or paid calls. Run after any engine change. E-212: a sentence pointing at the page ("Indian futures follow below") is refused in drafts, repairs and the review's words; GIFT Nifty line ends "previous close of 25,488.00 for these futures". Found E-204 (dropping a repeated figure left "AMD fell of its value") |
 | 5 Sol planning ≤ 25K | Optimise Sol, Sonnet and Opus usage | PR 540 open: Codex's 9K built-in prompt and tools off, a correction with only the refused parts (test 21's correction prompt 5,728 → 2,843 tokens before overhead); on for evening-2026-12-21-v3 |
 | 6 DeepSeek ≤ 25K | Find the next token and call leaks | PR 538 open: 24 Dec live first build 25,048 tokens in 7 requests (corrections 9,300 of 15,300 slide-word tokens); slide words capped at 3 requests, corrections carry only the wrong words; free facts-to-done rehearsal 4 requests. Unmeasured paid. Repairs: told a word limit a little under what fits, code drops a bracket or side clause before asking again (24 Dec slide 7, one word over, cost 2 extra requests); E-211 code re-lays the cover's two lines when one is too wide (24 Dec: 2 good answers refused). 24 Dec repair rounds: 5 requests, 4 refused. Unmeasured paid |
 | 7 One deterministic validator | Find the next token and call leaks | PR 538 open: `engine/copy_contract.py` is the one reading of the word rules (first drafts, repairs, replay); `python3 engine/copy_contract.py <slug>` checks a saved post free |
@@ -49,6 +49,10 @@ Test 21 lane: 509 earlier-day intake · 516 market rows in the fact table · 522
 - Test 21 try 6 ($0.001): `controller_redo loop` re-judged the saved clip without a new take (no change, no purchase); the desk's own
   sentence was refused by "% of what?" (PR 533).
 - Midday tests 22–30: a Sol correction on every plan; full reviews bought again after small repairs (PR 537 for the second).
+
+## Midday test 31 (midday-2026-12-21-v2, from saved work, ended 09:44 IST)
+
+Review PASS (score 5, desk PASS, nothing open); stopped at the sign-off because a short look's empty answer wiped slide 3's sentence (fix and test 32 queued, sign-off only). Sonnet 52,094 in 3 short looks (26,062 for four slides, 13,846, 12,186; 6 requests); no Sol, Opus, DeepSeek, picture or clip. Before, tests 22–30: 6 full reviews ≈ 50K each.
 
 ## Remaining issues, ranked by tokens
 
@@ -78,4 +82,4 @@ Test 21: $0.26 over 6 attempts. Midday tests 22–30: $0.237. Seven-day tests to
 
 ## Next action
 
-Merge order (slot free since 9:21 IST): 537 + midday test 31, then 547, 538, 540, 544. Then test 21 from saved work (slide 4 picture cleaned and rebought, a new cover take, the review on the small review and repeat-review rules). Five-post validation after that.
+537 and 547 merged. Midday test 32 (sign-off fix) holds the slot until about 10:05 IST; then 538, 540, 544. Then test 21 from saved work (slide 4 picture cleaned and rebought, a new cover take, the review on the small review and repeat-review rules). Five-post validation after that.

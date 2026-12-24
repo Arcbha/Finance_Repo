@@ -668,39 +668,10 @@
  "recheck-084046fb215b5e6d4cd0": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-24T00:36:17+00:00",
   "req": "build-20261224-054807-midday-2026-12-21-v2",
-  "attempt": "51473603807.1",
-  "reply": {
-   "model": "sonnet",
-   "results": [
-    "{\"what\": \"Lock-ins at 142 recently listed companies end between 21 Dec 2026 and 31 Mar 2027, including SBI Funds Management on 18 Jan 2027, when 70% of its equity (about ₹75,957 crore at 17 Dec prices) becomes saleable.\",\n\"why\": \"Lock-ins are minimum holding periods set before listing, and once they expire, founders and early backers are allowed to sell.\",\n\"soWhat\": \"As an Indian investor, I should watch these dates because many more shares could come up for sale, although an unlock does not mean holders will actually sell.\",\n\"confusions\": [{\"slide\": 8, \"line\": \"Follow The Rupee Magazine for NSE unlock dates\", \"why\": \"The carousel covers 142 companies and uses NSE for the exchange company itself, so I had to guess whether this means only NSE's own unlock dates or those of all companies listed on the NSE.\"}],\n\"repeats\": [],\n\"score\": 4}",
-    "{\"desk\": {\"figures\": [{\"slide\": 7, \"figure\": \"18 Jan 2027\", \"fact\": \"F04\", \"ok\": true}, {\"slide\": 7, \"figure\": \"70%\", \"fact\": \"F04\", \"ok\": true}, {\"slide\": 7, \"figure\": \"17 Dec\", \"fact\": \"F04\", \"ok\": true}, {\"slide\": 7, \"figure\": \"7%\", \"fact\": \"F04\", \"ok\": true}, {\"slide\": 7, \"figure\": \"₹75,957 crore\", \"fact\": \"F04\", \"ok\": true}], \"fixes\": [], \"clearer\": [{\"slide\": 8, \"set\": {\"headline\": \"Follow The Rupee Magazine for more unlock dates\"}}], \"voice\": \"PASS\", \"verdict\": \"PASS\", \"why\": \"Slide 7's figures and dates match F04 and both earlier unclear lines are settled; the only suggestion widens slide 8's NSE-only headline so newcomers aren't left guessing.\"}}"
-   ],
-   "usage": [
-    {
-     "attempts": [
-      {
-       "tokens": {
-        "input": 6,
-        "output": 1957,
-        "cache_read": 5440,
-        "cache_write": 9732,
-        "total": 17135
-       },
-       "turns": 2,
-       "requests": 2,
-       "session_pct": 1.0,
-       "minutes": 0.2,
-       "account": "main",
-       "outcome": "ok"
-      }
-     ],
-     "num_turns": 2
-    }
-   ]
-  }
+  "attempt": "51473603807.1"
  },
  "review-29d13b3908f013bb0349": {
   "step": "review",
@@ -731,6 +702,59 @@
        "session_pct": 1.0,
        "minutes": 0.6,
        "account": "B",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-aedd649512388a87f8b3": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-24T04:07:15+00:00",
+  "req": "build-20261224-092252-midday-2026-12-21-v2",
+  "attempt": "51505517042.1"
+ },
+ "recheck-12465f89efabb5628f43": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-24T04:08:52+00:00",
+  "req": "build-20261224-092252-midday-2026-12-21-v2",
+  "attempt": "51505517042.1"
+ },
+ "recheck-ea7890f8aaa796cadf66": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-24T04:10:26+00:00",
+  "req": "build-20261224-092252-midday-2026-12-21-v2",
+  "attempt": "51505517042.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Lock-ins at NSE, SBI Funds Management and other recently listed companies are ending, with NSE and SBI Funds together making about ₹6.6 lakh crore of shares eligible for sale, the most among companies unlocking by late March.\", \"why\": \"The minimum holding periods set before listing are expiring, so founders, early backers and other locked-in shareholders become free to sell.\", \"soWhat\": \"A lot of shares could become available to sell, but an unlock does not force anyone to, so actual sales may be much smaller than ₹6.6 lakh crore.\", \"confusions\": [], \"repeats\": [], \"score\": 5}",
+    "{\"desk\": {\"figures\": [{\"slide\": 5, \"figure\": \"₹6.6 lakh crore\", \"fact\": \"F05\", \"ok\": true}], \"fixes\": [], \"clearer\": [], \"slide3\": \"\", \"voice\": \"PASS\", \"verdict\": \"PASS\", \"why\": \"Slide 5's ₹6.6 lakh crore matches F05, and the rewritten dek and body make clear what the total covers, when it was priced and that an unlock only permits selling.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 6,
+        "output": 1212,
+        "cache_read": 3505,
+        "cache_write": 7463,
+        "total": 12186
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.1,
+       "account": "main",
        "outcome": "ok"
       }
      ],

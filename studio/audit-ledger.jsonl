@@ -1169,3 +1169,8 @@
 {"at": "2026-12-24T03:32:43Z", "kind": "carousel", "slug": "premarket-2026-12-24", "run": 7, "verdict": "FAIL", "spec": "314699a4a97a", "fails": []}
 {"at": "2026-12-24T03:34:14Z", "kind": "carousel", "slug": "premarket-2026-12-24", "run": 8, "verdict": "FAIL", "spec": "314699a4a97a", "fails": [{"gate": "Sameness review", "got": "measured close to midday-2026-12-11 (top-3 0.772) but the review names nothing they share — look again at slide 02 vs midday-2026-12-11 04; measured close to evening-2026-12-11 (top-3 0.744) but the review names nothing they share — look ag", "want": "the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back"}]}
 {"at": "2026-12-24T03:50:53Z", "kind": "carousel", "slug": "premarket-2026-12-24", "run": 9, "verdict": "PASS", "spec": "314699a4a97a", "fails": []}
+{"at": "2026-12-24T04:07:09Z", "kind": "carousel", "slug": "midday-2026-12-21-v2", "run": 12, "verdict": "FAIL", "spec": "0331a7721018", "fails": []}
+{"at": "2026-12-24T04:08:46Z", "kind": "carousel", "slug": "midday-2026-12-21-v2", "run": 13, "verdict": "FAIL", "spec": "01c5062acbbe", "fails": []}
+{"at": "2026-12-24T04:10:21Z", "kind": "carousel", "slug": "midday-2026-12-21-v2", "run": 14, "verdict": "FAIL", "spec": "e87974917de3", "fails": []}
+{"at": "2026-12-24T04:11:36Z", "kind": "carousel", "slug": "midday-2026-12-21-v2", "run": 15, "verdict": "PASS", "spec": "e87974917de3", "fails": []}
+{"at": "2026-12-24T04:27:56Z", "kind": "carousel", "slug": "midday-2026-12-21-v2", "run": 16, "verdict": "PASS", "spec": "e87974917de3", "fails": []}

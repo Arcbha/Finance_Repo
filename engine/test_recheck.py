@@ -148,3 +148,11 @@ def test_a_passed_second_review_is_not_followed_by_a_third_when_its_run_died(pos
     (post.d / "out/04.png").write_bytes(b"drawn again")
     run()
     assert len(post.sent) == 2
+
+
+def test_a_look_that_says_nothing_of_slide_three_keeps_the_first_looks_sentence():
+    """test 31 of midday-2026-12-21-v2 passed the review at score 5 and stopped at the end on "describe slide3Visual" (E-211)"""
+    old = {"export": "a", "desk": {"rule": "R", "slide3": "The boat waits behind the gate.", "figures": []}}
+    new = {"score": 5, "desk": {"slide3": "", "rule": "", "verdict": "PASS", "figures": []}}
+    out = recheck.merged(old, new, {"changed": [5], "pictures": []})
+    assert out["desk"]["slide3"] == "The boat waits behind the gate." and out["desk"]["rule"] == "R" and out["desk"]["verdict"] == "PASS"
