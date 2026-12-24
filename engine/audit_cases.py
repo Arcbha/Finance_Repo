@@ -61,6 +61,7 @@ CASES = {
     "R43": "“declined 7%” is a figure, never a day in December, wherever dates are read",
     "R44": "a plan with one long dek sentence, or a term the post already used on its follow slide: settled without another plan call",
     "R45": "the build machine's set-up hangs before the studio starts: the request is due again at once, not after three hours",
+    "R46": "the first slide-words request names the figures the heading prints; a table row with a size and no figure is refused",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -109,6 +110,7 @@ KNOWN = {
             "test_plan_first_answer.py::test_the_follow_slide_does_not_explain_what_the_post_was_about"],
     "R45": ["test_build_setup.py::test_a_failed_set_up_is_tried_again_in_minutes", "test_build_setup.py::test_it_is_not_tried_for_ever",
             "test_build_setup.py::test_a_studio_step_that_failed_is_still_a_failure"],
+    "R46": ["test_slide_answers.py::test_the_first_request_names_the_figures_the_heading_prints", "test_slide_answers.py::test_a_row_with_a_size_and_no_figure_is_refused"],
 }
 
 

@@ -201,6 +201,9 @@ def problems(n, s, prev, nxt, pack, allowed):
     for x in [s.get("heading"), s.get("dek"), *[y for k in ("copy", "items", "bullets") for y in s.get(k) or []]]:
         if isinstance(x, str) and (m := LOST_FIGURE.search(x)):
             out.append(f"“{x[:60]}” breaks off at “{m[0]}”: a figure is missing, write the sentence whole")
+    for r in s.get("rows") or [] if s.get("block") == "rows" else ():
+        if isinstance(r, dict) and SIZE_ONLY.search(str(r.get("value") or "").strip()):
+            out.append(f"row “{r.get('name')}: {r['value']}” gives a size without its figure: tell another fact of this slide's story, in words that say something")
     if s.get("layout") not in allowed:
         out.append(f"layout {s.get('layout')!r} is not one of the allowed layouts")
     for side, other in (("previous", prev), ("next", nxt)):
@@ -538,6 +541,21 @@ def told_elsewhere(spec, n):
     return sorted(set().union(*map(top, others)) - top(slides[n - 1]))
 
 
+def on_top(s):
+    """the figures this slide's fixed heading and dek print, as they stand there. A body that told one again was the commonest correction of
+    the saved runs (₹965 crore, $3,662.08, 6.17%, $320 million, ₹538): "never repeat the heading" did not name them (E-258)"""
+    import editorial
+    top = " ".join(str((s.get("lockedCopy") or {}).get(k) or "") for k in ("heading", "dek"))
+    unit = r"(?:\s?(?:%|per cent\b|crore\b|lakh\b|million\b|billion\b|trillion\b|points\b|bps\b))?"
+    return list(dict.fromkeys(m[0].strip() for m in re.finditer(r"(?:US\$|[₹$€£])?\d[\d,]*(?:\.\d+)?" + unit, top)
+                              if editorial.figures(m[0]) and not re.fullmatch(r"\d{1,2}|(?:19|20)\d{2}", m[0].strip())))          # a day or a year may stand again
+
+
+# a table cell that gives a size with no figure: "Index trackers · large estimated · buying by rule" (test 48, E-258)
+SIZE_ONLY = re.compile(r"(?i)^(?:an? )?(?:very |quite )?(?:large|small|big|huge|significant|substantial|sizeable|considerable|strong|weak|major|minor|modest|heavy)"
+                       r"(?: (?:estimated|expected|likely|amounts?|inflows?|demand|size|numbers?|buying|selling))?$")
+
+
 def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
     sl = spec["slides"]
     want = []
@@ -559,6 +577,8 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
             target = max(0, remaining - 4)
             row["body_target"] = target
             row["max_words_each_including_figures"] = {str(count): target // count for count in (3, 4, 5)}
+            if told := on_top(s):
+                row["heading_and_dek_print_these_never_in_this_body"] = told
             if told := told_elsewhere(spec, n):
                 row["another_slide_prints_these_never_in_this_body"] = told
         if fails:

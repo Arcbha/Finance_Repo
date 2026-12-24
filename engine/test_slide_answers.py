@@ -82,3 +82,16 @@ def test_a_saved_sentence_without_its_figure_is_written_again():
     assert any("a figure is missing" in p for p in slide_build.problems(4, s, None, None, {}, []))
     for t in ("Gold rose at the open, one of its best days.", "The cost of living rose 6.17% in November.", "Shares closed at ₹279 on Monday."):
         assert not any("a figure is missing" in p for p in slide_build.problems(4, {**s, "copy": [t]}, None, None, {}, []))
+
+
+def test_the_first_request_names_the_figures_the_heading_prints():
+    s = {"lockedCopy": {"heading": "Patanjali Foods pauses its ₹965 crore buyback", "dek": "Shares fell 5.34% on 22 December 2026 to ₹1,294.60."}}
+    assert slide_build.on_top(s) == ["₹965 crore", "5.34%", "₹1,294.60"]
+    spec = {"slides": [{}, {**s, "heading": "x", "slot": "data", "block": "para"}]}
+    assert "heading_and_dek_print_these_never_in_this_body" in slide_build.request(spec, [2], {}, [], {})
+
+
+def test_a_row_with_a_size_and_no_figure_is_refused():
+    row = lambda v: slide_build.problems(2, {"block": "rows", "rows": [{"name": "Index trackers", "value": v}]}, None, None, {}, [])  # noqa: E731
+    assert any("size without its figure" in p for p in row("large estimated"))
+    assert not any("size without its figure" in p for p in [*row("$320 million"), *row("Small retail shareholders"), *row("Strong quarter for exports")])
