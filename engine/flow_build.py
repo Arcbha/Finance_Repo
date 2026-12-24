@@ -217,7 +217,7 @@ def choose_look(slug, b_ok):
 
 
 # ---------------------------------------------------------------- words
-SAY = {"goods": ("spends", "on materials and goods"), "running": ("spends", "on running costs"), "staff": ("spends", "on staff"),
+SAY = {"goods": ("spends", "on materials and goods"), "running": ("spends", "on other running costs"), "staff": ("spends", "on staff"),
        "wear": ("spends", "on depreciation and interest"), "tax": ("pays", "in tax"), "oneoff": ("spends", "on one-offs"),
        "profit": ("keeps", "as profit"), "operating": ("keeps", "as operating profit")}
 
@@ -241,6 +241,17 @@ def wrap(text, width):
             lines.append("")
         lines[-1] = (lines[-1] + " " + w).strip()
     return lines
+
+
+def fit(lines, width):
+    """the same words, broken by code when a line is too long: a model does not count characters"""
+    return wrap(" ".join(lines), width) if any(len(x) > width for x in lines) else lines
+
+
+def plain_title(names, point, b, width):
+    """the code's own headline under the first name that keeps it to three lines (Tata Consultancy Services, else TCS)"""
+    tries = [own_title(n, point, b, width) for n in names]
+    return next((t for t in tries if len(t) <= 3), tries[0])
 
 
 def takeaway(point, b):
@@ -325,10 +336,11 @@ def words(slug, f, b, point, ask=ask_words):
     except Exception as e:  # noqa: BLE001 — the code's own lines are always there
         problems.append(f"words call: {type(e).__name__} {str(e)[:120]}")
     title = [str(x).strip() for x in data.get("title") or [] if str(x).strip()] if isinstance(data.get("title"), list) else []
+    title = fit(title, width)
     bad = title_problems(title, name, match, point, b, width)
     about = " ".join(str(data.get("about") or "").split())
     bad_about = about_problems(about, b)
-    out = {"title": own_title(name, point, b, width) if bad else title,
+    out = {"title": plain_title([name, *match], point, b, width) if bad else title,
            "about": own_about(name, b, f["pack"]["latest"]) if bad_about else about}
     record(slug, "words", "done", calls, problems + [f"title: {x}" for x in bad] + [f"about: {x}" for x in bad_about])
     return out
@@ -601,7 +613,10 @@ def build(slug, note=""):
             new = [str(x).strip() for x in verdict.get("title") or []] if isinstance(verdict.get("title"), list) else []
             width = 25 if b["look"] == "B" else 32
             match = next((c["match"] for c in rj(ROOT / "studio/flowviz/recall.json").get("companies", []) if c["symbol"] == f["symbol"]), [])
-            if again or not new or new == w["title"] or title_problems(new, name, match, point, b, width):
+            new = fit(new, width)
+            if new and title_problems(new, name, match, point, b, width):
+                new = plain_title([name, *match], point, b, width)      # the desk judges the code's own line instead
+            if again or not new or new == w["title"]:
                 raise Stop("desk failed: " + ("; ".join(verdict["problems"]) or str(verdict["why"])))
             w = {**w, "title": new}
     jobs("stage", slug, "desk", "--agent", "desk-editor", "--progress", "3/4")
