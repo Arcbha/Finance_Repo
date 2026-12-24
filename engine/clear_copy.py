@@ -40,7 +40,9 @@ When a fact has no why, never invent one.
 - kicker: 2–4 words naming this slide's own story, so a reader sees at once that the subject changed.
 - A term in "Terms to explain" is explained in a few plain words where it first appears, inside the sentence: "GIFT Nifty (overnight
   Nifty futures) was at …". Never a separate "X is the …" sentence. Any other abbreviation gets the same treatment.
-- A % move says since when: vs previous close, since last year, from what to what.
+- A % move says since when: vs previous close, since last year, from what to what. A quarter names its year.
+- Plain facts, no figure of speech ("into view", "news in hand"). Every table row states something definite. With two companies on a
+  slide, name the one you mean: never "the group" or "its".
 - The body never repeats a line or a figure of the heading or dek, nor of another slide.
 - "It", "they", "this" only after the thing is named on the same slide. A list item names its subject: never "Buyback price." alone.
 """
@@ -286,6 +288,12 @@ NOTE = re.compile(r"(?i)\bas (?:the|this) (?:slide|fact|note|pack|article)s? (?:
                   r"|\bhere(?: i|')s the (?:key|main|real) (?:point|thing|takeaway)\b")
 
 
+# readers' own words, 21-24 December: "a figure of speech, and I had to guess whether it means ownership or only a possibility" (E-238)
+DECODE = re.compile(r"(?i)\b(?:brings? .{3,40} into view|with the news in hand|keeps? in mind|yet to answer|feels? it first|already on paper|follows? below)\b")
+COMPANY = re.compile(r"\b(?:[A-Z][\w&]+ )+(?:Group|Holdings?|Industries|Investments?|Bank|Finance|Motors?|Ltd|Limited|Aluminium|Steel|Power|Consumer|Foods)\b")
+WHOSE = re.compile(r"^(?:The (?:group|company|firm)\b|Its\b)")
+
+
 def one(n, s, pack):
     """one slide on its own: period of a % move, the cause and comparison its fact offers, its label"""
     out, text = [], " ".join(lines(s))
@@ -312,7 +320,15 @@ def one(n, s, pack):
              and w.lower().rstrip("s") not in f"{text} {fact}".lower()]
     if other and sum(w[0].isupper() for w in re.findall(r"[A-Za-z]\w*", k)) - 1 >= len(other):      # "Acko IPO" over a tariff story
         out.append(f"kicker “{k}” belongs to another story: name this slide's own")
+    import settle_words
+    for r in s.get("rows") or [] if s.get("block") == "rows" else []:
+        if isinstance(r, dict) and settle_words.VAGUE.search(str(r.get("value") or "")):
+            out.append(f"row “{r.get('name')}: {r['value']}” tells the reader nothing: print what the fact says of it, or another row")
     for x in body(s):
+        if m := DECODE.search(x):
+            out.append(f"“{m[0]}” is a figure of speech readers had to decode: say plainly what happens")
+        if (m := WHOSE.search(x)) and len(set(COMPANY.findall(f"{s.get('heading')} {s.get('dek')} {x[:m.start()]}"))) > 1 and not COMPANY.search(x[:m.start()]):
+            out.append(f"“{m[0].strip()}”: more than one company is named on this slide, so say which")
         if s.get("block") in ("bullets", "numbered") and len(x.split()) <= 3 and not re.search(r"\d", x):
             out.append(f"item “{x}” is a label, not information: name whose, and what to look for")
     return out

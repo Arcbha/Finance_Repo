@@ -50,6 +50,7 @@ CASES = {
     "R32": "a bought cover clip refused over the words: the free movement comes before the still",
     "R33": "one idea on two slides, and the reviewer's new words drop it from one: that slide is repaired",
     "R34": "a fact its article prints is kept: a measure, a year or a period is no company and no figure",
+    "R35": "wording readers had to guess at (an empty row, whose quarter, which group): caught before the review",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -81,6 +82,7 @@ KNOWN = {
     "R33": ["test_repair_round.py::test_a_repeated_idea_belongs_to_the_slide_whose_new_words_drop_it"],
     "R34": ["test_fig_meaning.py::test_a_measure_is_no_company_and_never_another_measure",
             "test_fig_meaning.py::test_a_financial_year_is_neither_a_figure_nor_an_owner"],
+    "R35": ["test_settle_words.py::test_a_quarter_gets_the_year_its_fact_gives", "test_settle_words.py::test_what_readers_had_to_decode_goes_back_once"],
 }
 
 
