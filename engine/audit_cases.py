@@ -49,6 +49,7 @@ CASES = {
     "R31": "a refused blank page: another picture is asked for, not the same one again",
     "R32": "a bought cover clip refused over the words: the free movement comes before the still",
     "R33": "one idea on two slides, and the reviewer's new words drop it from one: that slide is repaired",
+    "R34": "a fact its article prints is kept: a measure, a year or a period is no company and no figure",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -78,6 +79,8 @@ KNOWN = {
     "R31": ["test_repair_round.py::test_a_blank_page_is_not_drawn_again"],
     "R32": ["test_still_cover.py::test_a_wing_moves_for_free_before_the_still"],
     "R33": ["test_repair_round.py::test_a_repeated_idea_belongs_to_the_slide_whose_new_words_drop_it"],
+    "R34": ["test_fig_meaning.py::test_a_measure_is_no_company_and_never_another_measure",
+            "test_fig_meaning.py::test_a_financial_year_is_neither_a_figure_nor_an_owner"],
 }
 
 

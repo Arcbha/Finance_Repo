@@ -21,7 +21,7 @@ CLAUSE = re.compile(r"(?<=[.!?;])\s+|\n|,\s|\s[—–]\s|\s(?:and|but|while|wher
 NOT_NAME = {"The", "A", "An", "For", "In", "On", "At", "Its", "It", "This", "That", "These", "Those", "Shares", "Stocks", "Stock",
             "Share", "Index", "Its", "Their", "Your", "You", "We", "Our", "What", "Why", "How", "When", "If", "So", "Then", "Up",
             "Down", "After", "Before", "Over", "Under", "From", "To", "Of", "By", "With", "Today", "Yesterday", "Tomorrow",
-            "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "Jan", "Feb", "Mar", "Apr", "May",
+            "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "Fiscal", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Jan", "Feb", "Mar", "Apr", "May",
             "Jun", "Jul", "Aug", "Sep", "Sept", "Oct", "Nov", "Dec", "January", "February", "March", "April", "June", "July",
             "August", "September", "October", "November", "December", "IST", "Rs", "Cr", "Q1", "Q2", "Q3", "Q4", "IPO", "IPOs",
             "DRHP", "RHP", "OFS", "According", "While", "Based", "Together", "Between", "Having", "Unlike", "Among", "Around", "Not", "Another", "Several", "Other", "Most",
@@ -86,10 +86,23 @@ def named_clauses(text, carry=False):
     return out
 
 
+# a period is no owner: "FY27" stood in for the company, so one company's FY27 figure backed another's and a right one was refused (E-237)
+PERIOD_NAME = re.compile(r"(?:Q[1-4])?FY\s?\d{2,4}(?:[-–/]\d{2})?|[QH][1-4]")
+# "the S&P 500 and Nasdaq Composite advanced 1.2% and 1.5%, respectively": read as 1.2% for the Nasdaq (premarket-2026-12-17-v2, E-237)
+WHO = r"((?:[A-Z][\w&.'’-]*)(?: (?:[A-Z][\w&.'’-]*|\d+))*)"
+PAIR = re.compile(WHO + r" and (?:the )?" + WHO + r" ((?:(?!and\b)[a-z]+ ){1,4})([+−–-]?[₹$€£]?\d[\d,.]*\s?(?:%|[a-z]+)?) and ([+−–-]?[₹$€£]?\d[\d,.]*\s?(?:%|[a-z]+)?),? respectively")
+
+
+def each_its_own(text):
+    return PAIR.sub(r"\1 \3\4, while \2 \3\5", text)
+
+
 def names(clause):
     # "Tuesday's" is a day, not an owner, and "AI" owns no figure: "Nvidia was one of the biggest drags, with shares of the
     # artificial intelligence (AI) chipmaker falling 5.3%" is Nvidia's fall (2026-12-23: the lead story's fact was dropped)
-    return {w.strip(".'’") for w in NAME.findall(clause) if re.sub(r"['’]s$", "", w.strip(".'’")) not in NOT_NAME | {"AI"} | MEASURES}
+    clause = re.sub(r"^\W*(?!Italy\b|Lilly\b)[A-Z][a-z]+ly(?=\W*$|,)", "", clause)                 # "Financially, the company's revenue …"
+    return {w.strip(".'’") for w in NAME.findall(clause) if re.sub(r"['’]s$", "", w.strip(".'’")) not in NOT_NAME | {"AI"} | MEASURES
+            and not PERIOD_NAME.fullmatch(re.sub(r"['’]s$", "", w.strip(".'’")))}
 
 
 # what is measured, never whose it is: "For the financial year 2027, it estimates revenue of €43 million, EBITDA of €14 million" lost its
@@ -114,7 +127,9 @@ ALIASES = {
     "nifty": ("nifty", "nifty50", "nifty 50", "nse nifty"),
     "sensex": ("sensex", "bse sensex", "s&p bse sensex"),
     "rbi": ("rbi", "reserve bank", "reserve bank of india"),
-    "us": ("us", "u.s", "u.s.", "united states", "america"),
+    "us": ("us", "u.s", "u.s.", "united states", "america", "american"),
+    "india": ("india", "indian"), "china": ("china", "chinese"), "japan": ("japan", "japanese"),       # "Swiss gold exports" (E-237)
+    "switzerland": ("switzerland", "swiss"), "russia": ("russia", "russian"), "europe": ("europe", "european"),
     "nasdaq": ("nasdaq", "nasdaq composite"),
     "dow": ("dow", "dow jones", "djia"),
     "s&p 500": ("s&p", "s&p 500", "s&p500"),
@@ -129,7 +144,8 @@ _ALIAS = {v: k for k, vs in ALIASES.items() for v in vs}
 def canon(names_, clause=""):
     """the canonical names of a clause: aliases folded, plurals and possessives dropped, phrases read from the clause"""
     out = set()
-    for n in names_:
+    # "HonasaConsumer's September quarter performance": an article's link text runs two words together
+    for n in [*names_, *(p for n in names_ for p in re.findall(r"[A-Z][a-z]{4,}", n) if re.fullmatch(r"(?:[A-Z][a-z]{4,}){2,}(?:['’]s)?", n))]:
         w = n.lower().strip(".'’")
         w = re.sub(r"['’]s$", "", w)
         out.add(_ALIAS.get(w) or _ALIAS.get(w[:-1] if w.endswith("s") and len(w) > 3 else w) or
@@ -163,7 +179,7 @@ def direction(sign, clause, unit=""):
 def read(text, skip=None, carry=False):
     """[{num, unit, cur, dir, names, clause}] for every figure of the text (skip: a regex of non-figures, e.g. dates)"""
     out = []
-    for c, who in named_clauses(ranges(RUPEE.sub("₹", str(text or ""))), carry):
+    for c, who in named_clauses(each_its_own(ranges(RUPEE.sub("₹", str(text or "")))), carry):
         cc = skip.sub(" ", c) if skip else c
         for sign, cur, num, unit in FIG.findall(cc):
             n = num.replace(",", "").rstrip(".")
