@@ -286,6 +286,7 @@ def run(slug, job):
         raise
     paid_calls.settle(d, [key], bool(new.get("desk")))
     data, reader = merged(job["old"], new, job), reply.get("model", "claude")
+    cold_read.standing_motion(slug, data)
     rec = cold_read.save(slug, data, reader)
     reader_bad = cold_read.verdict(d, rec)
     bad = list(reader_bad)

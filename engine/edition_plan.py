@@ -34,6 +34,9 @@ These rules replace the roundup and pre-market rules above:
   here. A rise or fall says from what and when in the same line ("up 552% on its IPO price"). "who" is a group with a name on that
   slide ("early owners of National Stock Exchange of India shares"), never bare "stockholders" or "early investors". A total that adds two
   companies comes after both were introduced. Each point is made on one slide only. An openLine is a whole plain sentence.
+- One currency for totals the reader compares: a part in ₹ after a whole in $ is lost, so say the whole in both when a FACT holds both,
+  or print no part "of the total". When one company has two dates, the second headline says it is the second or the larger one.
+  Start with the point itself, never with "here is the key point" or "the key thing is".
 - No headline that counts ("Three reasons", "Watch two dates"). No outline words as a headline or label ("The twist", "What to watch").
 Add to the JSON object:
  "deep": {{"lens": "<{lenses}>", "shape": "<shape>", "shapeWhy": "<why this story fits it, one line>",

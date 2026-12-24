@@ -52,6 +52,8 @@ def post(tmp_path, monkeypatch):
         (d / "audit.txt").write_text(seen.audit)
         return produce_end.failing(slug)
     monkeypatch.setattr(rr, "render", render)
+    seen.nothing_printed = rr.nothing_printed
+    monkeypatch.setattr(rr, "nothing_printed", lambda d, was: False)         # this render draws no picture
     return seen
 
 
@@ -1203,3 +1205,35 @@ def test_a_kept_cover_call_counts_as_the_poster_artists_stage(tmp_path, monkeypa
     assert studio_models.kept_creative("p")
     (d / ".produce-creative.json").write_text('{"status": "failed"}')
     assert not studio_models.kept_creative("p")
+
+
+def test_the_follow_slides_heading_is_changed_where_it_is_printed(post, own):
+    s = {"type": "end", "heading": "Follow The Rupee Magazine for deals", "line": "Follow The Rupee Magazine for deals", "dek": "We track deals.",
+         "cta": "We track deals.", "cite": "F05", "fact": FACT}
+    spec = {"slides": [{}, slide(), s]}
+    note, why = rr.one_answer(spec, 3, [rr.finding("copy", "desk: replace the headline", 3)], {"heading": "Follow The Rupee Magazine for share sales"}, {}, None)
+    assert not why and s["line"] == s["heading"] == "Follow The Rupee Magazine for share sales"
+
+
+def test_words_that_never_reach_the_picture_buy_no_second_look(post, own, monkeypatch):
+    finished(post, body=["Each old share is a smaller part of the company now."])
+    before = (post.d / "carousel.json").read_text()
+    monkeypatch.setattr(rr, "nothing_printed", post.nothing_printed)
+    got = rr.after_failure(SLUG, "review")
+    assert not got["retry"] and not got["fixed"] and "did not reach" in got["left"][0]["what"]
+    assert (post.d / "carousel.json").read_text() == before
+
+
+def test_a_clip_that_passed_is_not_failed_while_it_is_the_same_clip(tmp_path, monkeypatch):
+    import cold_read
+    (tmp_path / "loop-strip.jpg").write_bytes(b"one")
+    (tmp_path / "poster.json").write_text('{"motion": {"action": "water runs"}}')
+    monkeypatch.setattr(cold_read, "motion_part", lambda slug: (tmp_path, ""))
+    cold_read.save_motion(SLUG, {"review": "pass: water runs"})
+    data = {"motion": {"review": "fail: too thin"}}
+    cold_read.standing_motion(SLUG, data)
+    assert data["motion"]["review"] == "pass: water runs"
+    (tmp_path / "loop-strip.jpg").write_bytes(b"two")
+    data = {"motion": {"review": "fail: too thin"}}
+    cold_read.standing_motion(SLUG, data)
+    assert data["motion"]["review"] == "fail: too thin"
