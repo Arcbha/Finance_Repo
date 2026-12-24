@@ -253,7 +253,11 @@
     "hand signing a document across the upper picture band",
     "headline and body over a full-width aircraft fuselage hangar photo at the foot",
     "assembly line with loose sheets in a top picture band",
-    "blank lined sheet and pen on a desk in a top picture band"
+    "blank lined sheet and pen on a desk in a top picture band",
+    "top photo band of stacked agreement pages above headline",
+    "headline and body above a full-width hangar photo of a bare fuselage frame",
+    "top photo band of drawings on a factory assembly line",
+    "top photo band of a blank sheet and fountain pen on a desk"
    ],
    "concepts": [
     "frame",
@@ -4401,7 +4405,8 @@
   "E545": {
    "name": "one flat pale ground on every slide",
    "aliases": [
-    "flat pale grounds changing from slide to slide"
+    "flat pale grounds changing from slide to slide",
+    "flat pale grounds changing tint from slide to slide"
    ],
    "concepts": [
     "flat",
@@ -9367,7 +9372,8 @@
    "name": "two-row data list with labels, large rupee values and thin rules",
    "aliases": [
     "two-row data list with thin rules below the headline (slide 6)",
-    "headline over two-row label and value list"
+    "headline over two-row label and value list",
+    "two-row label and value list with thin rules"
    ],
    "concepts": [
     "data",
@@ -9475,7 +9481,8 @@
   "E1027": {
    "name": "pink car with long aircraft wings on a flat ground line, lower cover",
    "aliases": [
-    "pink hatchback fitted with long airliner wings, standing on a flat ground strip on the cover"
+    "pink hatchback fitted with long airliner wings, standing on a flat ground strip on the cover",
+    "pink hatchback fused with a huge airliner wing on a flat ground line, lower cover"
    ],
    "concepts": [
     "aircraft",
@@ -9502,7 +9509,9 @@
   },
   "E1029": {
    "name": "headline and body over a full-width wall of market screens",
-   "aliases": [],
+   "aliases": [
+    "headline and body above a photo strip of a market screen wall"
+   ],
    "concepts": [
     "body",
     "full-width",
@@ -9528,6 +9537,26 @@
    "concepts": [
     "follow",
     "text-only"
+   ]
+  },
+  "E1032": {
+   "name": "text-only follow slide",
+   "aliases": [],
+   "concepts": [
+    "follow",
+    "text-only"
+   ]
+  },
+  "E1033": {
+   "name": "photo of a signing hand with a drawn airliner overlaid across it",
+   "aliases": [],
+   "concepts": [
+    "airliner",
+    "hand",
+    "it",
+    "overlaid",
+    "photo",
+    "sign"
    ]
   }
  },
@@ -11227,6 +11256,7 @@
   "evening-2026-12-21-v3": {
    "elements": [
     "E1027",
+    "E122",
     "E005",
     "E087",
     "E090",
@@ -11288,23 +11318,22 @@
     "E944",
     "E951",
     "E953",
-    "E1028",
-    "E171",
+    "E1018",
+    "E1033",
     "E1029",
-    "E1030",
-    "E1031"
+    "E545"
    ],
    "phrases": [
-    "pink hatchback fitted with long airliner wings, standing on a flat ground strip on the cover",
-    "hand signing a document across the upper picture band",
-    "line-drawn airliner wing laid over a photograph",
-    "top photo of a stapled agreement above headline and two label-value rows",
-    "headline and body over a full-width aircraft fuselage hangar photo at the foot",
-    "headline and body over a full-width wall of market screens",
-    "assembly line with loose sheets in a top picture band",
-    "blank lined sheet and pen on a desk in a top picture band",
-    "two label-value rows with thin rules under a dek",
-    "text-only follow slide"
+    "pink hatchback fused with a huge airliner wing on a flat ground line, lower cover",
+    "headline top-left over art at the foot",
+    "top photo band of stacked agreement pages above headline",
+    "two-row label and value list with thin rules",
+    "photo of a signing hand with a drawn airliner overlaid across it",
+    "headline and body above a full-width hangar photo of a bare fuselage frame",
+    "headline and body above a photo strip of a market screen wall",
+    "top photo band of drawings on a factory assembly line",
+    "top photo band of a blank sheet and fountain pen on a desk",
+    "flat pale grounds changing tint from slide to slide"
    ]
   }
  }

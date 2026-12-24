@@ -2,25 +2,25 @@
   "step": "review",
   "status": "failed",
   "problems": [
-    "  slide 6 · reader: “Belrise Industries shareholders cannot assume the gap will lift group profitability.”: No reason is given, such as AE Group's size or the cost of the deal, so I had to guess why.",
-    "  slide 6 · desk: Name the margin as EBITDA and explain it, because plain 'profit' misleads a first-time investor.",
-    "  slide 7 · reader: “[picture of a blank lined sheet and a pen]”: The picture is essentially an empty page and shows nothing about aerospace, defence or a sales target."
+    "slide 6: ‘Belrise Industries manufacturing profit margin, second quart’ — It does not say whether this is an EBITDA margin like AE Group's, or which year's second q",
+    "slides [1, 2, 4]: Spanish aircraft-parts maker told twice",
+    "reader score 3 < 4"
   ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 59.2,
+      "seconds": 42.9,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v3/audit.txt": "fb3d5ce0b026bb13bbdc8fbec675a3c26ec54b52e81a50976d199bca9ea357cf"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v3/audit.txt": "56d9fca032b7b995b28f23f1fb7f5965a70f294571e8b9bedb5091d15dbd16ce"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v3/desk.md": "79ebf4ace6693cbafa0618eee8a236d0bb1fa62d3f9aed98b3afba97fbd4b0e3",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v3/cold-read.json": "de08442896cc66295932349f6595dc6fcf47268cc10fa698f40b0bdbd9ddba4d"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v3/desk.md": "b8f35fd684a8ccdc6f98aa8b607923405bb37a867d36b82d783f9de0dcbf0acb",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v3/cold-read.json": "320ebaa8f3d1c5e16528bfadc3c7475b40b98fc84c185d59ab1b0ea93ff4769c"
   },
-  "at": "2026-12-24T08:07:43+00:00",
-  "req": "build-20261224-130508-evening-2026-12-21-v3",
-  "attempt": "51539442796.1"
+  "at": "2026-12-24T09:43:14+00:00",
+  "req": "build-20261224-145810-evening-2026-12-21-v3",
+  "attempt": "51556795256.1"
 }

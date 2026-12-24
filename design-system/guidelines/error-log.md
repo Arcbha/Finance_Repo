@@ -2245,7 +2245,26 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - **Cause:** `engine/upscale.py --min-short` stopped at ×4, and `cover_build.sharpen` reused any `-x<need>.png` already there without checking its size. studio/UPSCALE.md step 2 (a second pass when ×4 is still short) was never in code.
 - **Rule:** past ×4 a second Real-ESRGAN pass runs on the first, brought down to a quarter of the target so it lands on it (max ×16); `sharpen` makes an existing copy again when it is short of the size. Test: `engine/test_upscale_passes.py`.
 
-## E-235 · 2026-12-24 · Seedream's empty balance failed the art stage instead of making it wait
+## E-233 · 2026-12-24 · A refused wing clip and a refused blank page were each asked for again
+
+- **Symptom:** test 37 (evening-2026-12-21-v3) stopped at its second review: the bought cover clip's wing swung over the dek in both cuts, and slide 7's blank sheet with a pen had been bought twice.
+- **Cause:** a refused bought clip went straight to the still cover, though code could move the wing from the cover's own pixels. The slide's picture was a document, and a document without readable words is a blank page; the second request repeated the first with the refusal added.
+- **Rule:** when no cut of a bought clip passes and `soft_motion` can move the subject, the free loop is made once (`motion.free`) before the still cover, and never leads to another purchase. A page refused as empty is replaced by the thing the news is about (`repair_round.other_subject`); the plan and slide prompts no longer ask for a page as the subject. The reviewer's own dek for slide 6 was one word over and its margin explanation went unread, so a model was about to be asked again: code now drops the dek's empty word, and "EBITDA margin is the sales share left after …" counts as an explanation. Tests: `engine/test_still_cover.py`, `engine/test_repair_round.py`, `engine/test_slide_build.py`, `engine/test_edition_plan.py`.
+
+## E-234 · 2026-12-24 · The first re-cut a review judged was refused, and the next one moved even more
+- Symptom: evening-2026-12-21-v3's bought wing rose through the dek. The review refused the cut to its turn, then the whole take, though a cut that
+  stops below the dek was free and never tried.
+- Cause: `engine/loop_cut.py` offered the cuts widest first, and a post ends with its still after two refusals.
+- Rule: the tamest first: up to the words, to the turn, the opening, the whole take last.
+- Check: `engine/test_loop_ghost.py`.
+
+## E-235 · 2026-12-24 · A repeated idea was laid on the wrong slide and stopped the post
+
+- **Symptom:** test 38 (evening-2026-12-21-v3) passed the desk, freshness and cover motion, and stopped on "holding company of AE Group" being told on slides 2 and 3.
+- **Cause:** a repeat always went to the later slide. The review had written slide 2 a new dek without the phrase, so its own words already settled the repeat, but nothing looked there.
+- **Rule:** a repeated idea belongs to the slide whose finished words from the review drop it (`repair_round.leaves_out`); code prints them. A reader complaint about slide 3's follow line, which no repair could reach, puts the plain "Follow The Rupee Magazine" there (`plain_follow`). Test: `engine/test_repair_round.py`.
+
+## E-237 · 2026-12-24 · Seedream's empty balance failed the art stage instead of making it wait
 
 - **Symptom:** test 33's fifth run (premarket-2026-12-17-v2) stopped at the art stage at 13:51 IST: "Seedream returned HTTP 403 · check BytePlus billing and available credits" for slides 3, 5 and 6, and the run counted as a failed attempt.
 - **Cause:** `provider_ready.OUTAGE` knew DeepSeek's empty balance (HTTP 402) but not Seedream's, which BytePlus sends as a 403 with a balance code; the stage read it as a failure of the work.

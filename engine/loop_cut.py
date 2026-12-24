@@ -5,8 +5,9 @@ of a second was dissolved into the opening, and wherever the subject had not com
 premarket-2026-12-24, the balloon of the day before). Each refusal bought another clip.
 
 Forward and back never does that: it starts on the finished cover, returns to it, and shows only frames of the take. So the cuts are,
-in order: the dissolve, only for a take that really comes back or a flow that cannot run backwards (water, smoke); up to its first
-turning point and back; the whole take and back; and only its opening, before a wild take leaves the brief or meets the words (E-159).
+in order: the dissolve, only for a take that really comes back or a flow that cannot run backwards (water, smoke); up to the
+frame where the subject meets the words (E-159); up to its first turning point; only its opening, before a wild take leaves the brief; and
+the whole take. The tamest come first: a wing that rose through the dek was refused, and the longer cut that followed it was too (E-234).
 poster.py uses the first cut that passes its own checks. A review that refuses one gets the next (`motion.cut`), for nothing. When no
 cut is left the post keeps its still cover (engine/still_cover.py): the same picture is never filmed twice.
 """
@@ -42,9 +43,9 @@ def options(small, action, mode, fps=25, clear=None):
             out.append(("dissolve", n))
     turn = next((k for k in range(MIN, n - 1) if ahead[k] >= .7 * peak and ahead[k] >= ahead[k + 1]), n - 1)
     half = next((k for k in range(MIN, n) if ch[k] >= .55 * peak), n - 1)
-    ways = [("to its turn and back", turn), ("there and back", n - 1), ("its opening and back", half)]
+    ways = [("to its turn and back", turn), ("its opening and back", half), ("there and back", n - 1)]
     if clear is not None and MIN < clear < n:
-        ways.insert(2, ("up to the words and back", clear - 1))
+        ways.insert(0, ("up to the words and back", clear - 1))
     for name, k in ways:
         near = 0 if "words" in name else 3            # one frame earlier may be what keeps the words clear
         if all(abs(k + 1 - x[1]) > near for x in out if x[0] != "dissolve"):

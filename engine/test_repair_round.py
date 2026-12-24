@@ -1358,3 +1358,28 @@ def test_a_cover_dek_with_room_on_its_other_line_is_laid_out_again_by_code():
 def test_a_figure_never_ends_a_line_of_the_cover_dek():
     assert rr.refit(["Oil costs ₹5 lakh crore a year"], 2, 20) == ["Oil costs ₹5 lakh", "crore a year"]
     assert rr.refit(["It costs India ₹5 lakh"], 2, 18) == ["It costs", "India ₹5 lakh"]
+
+
+def test_a_blank_page_is_not_drawn_again(studio):
+    """test 37, slide 7: "a printed target sheet, only blank ruled lines" was refused as empty and bought a second time (E-233)"""
+    s = {"heading": "Belrise sets an aerospace sales target", "picture": {"kind": "document"}, "art": "A printed target sheet on a desk"}
+    got = rr.other_subject(s, "The picture is effectively empty")
+    assert "Belrise sets an aerospace sales target" in got and "target sheet" not in got
+    assert not rr.other_subject(s, "do not show a pen")
+    assert not rr.other_subject({**s, "picture": {"kind": "place"}, "art": "A factory floor"}, "the frame looks empty")
+
+
+def test_a_repeated_idea_belongs_to_the_slide_whose_new_words_drop_it():
+    """test 38: "holding company of AE Group" on slides 2 and 3 was slide 3's to fix, while the review had written slide 2 without it (E-235)"""
+    s = {"block": "rows", "heading": "Cash behind the move", "dek": "This cash buys the holding company that sits above AE Group.", "rows": []}
+    told = "holding company of AE Group"
+    assert rr.leaves_out(s, {"dek": "This cash would buy into AE Group, a Spanish parts maker."}, told)
+    assert not rr.leaves_out(s, {"heading": "New"}, told) and not rr.leaves_out(s, None, told)
+
+
+def test_a_follow_line_nobody_follows_becomes_the_plain_one():
+    s = {"follow": "Follow The Rupee Magazine for how aircraft orders become sales."}
+    f = rr.finding("copy", "reader: “Follow The Rupee Magazine for how aircraft orders become sales.” — a jump", 3)
+    assert not rr.plain_follow(s, [rr.finding("copy", "reader: “Belrise signs” — who?", 3)], "evening-2026-12-21-v3")
+    assert rr.plain_follow(s, [f], "evening-2026-12-21-v3") and s["follow"] == "Follow The Rupee Magazine"
+    assert not rr.plain_follow(s, [f], "evening-2026-12-21-v3")

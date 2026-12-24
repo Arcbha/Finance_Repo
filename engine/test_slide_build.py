@@ -382,3 +382,10 @@ def test_a_short_name_with_its_s_becomes_the_whole_name():
     assert f("Investors cheered Belrise's expansion.") == "Investors cheered Belrise Industries' expansion."
     assert f("Rico’s plant opens", "Rico Auto") == "Rico Auto’s plant opens"
     assert f("Belrise Industries’ subsidiary signs") == "Belrise Industries’ subsidiary signs"
+
+
+def test_a_dek_one_word_over_loses_its_empty_word():
+    """27 words of 26 cost the reviewer's own dek its place and bought a DeepSeek request (test 37, E-233)"""
+    s = {"block": "rows", "dek": "Any lift to profit is still unproven for shareholders.", "rows": [{"name": "A", "value": "1"}]}
+    assert slide_build.TOO_LONG.search("dek 2 sentences / 27 words (≤ 2 / ≤ 26)")
+    assert slide_build.shorten({"slides": [s]}, 1, lambda: "still" in s["dek"]) and s["dek"] == "Any lift to profit is unproven for shareholders."

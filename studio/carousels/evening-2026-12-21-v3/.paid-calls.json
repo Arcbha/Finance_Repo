@@ -641,15 +641,23 @@
  "review-8b47a0600e69dba120b2": {
   "step": "review",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-24T08:06:52+00:00",
   "req": "build-20261224-130508-evening-2026-12-21-v3",
-  "attempt": "51539442796.1",
+  "attempt": "51539442796.1"
+ },
+ "review-be026f556e01e0ecfe7e": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-24T09:11:01+00:00",
+  "req": "build-20261224-140025-evening-2026-12-21-v3",
+  "attempt": "51551603766.1",
   "reply": {
    "model": "sonnet",
    "results": [
-    "{\"what\": \"Belrise Industries, an Indian auto-parts maker, agreed through its UK subsidiary to pay €90.82 million in cash, subject to adjustment, for the company that owns Spain's aircraft-structures maker AE Group, and its shares later rose 15.6% to ₹279.\",\n\"why\": \"The slides suggest Belrise wants to expand beyond car parts, with a target for aerospace and defence to be over 10% of manufacturing revenue in 12 to 18 months.\",\n\"soWhat\": \"As an investor, I could gain exposure to aircraft manufacturing through Belrise and track its sales target, but I shouldn't assume AE Group's higher estimated margin will lift group profits.\",\n\"confusions\": [\n{\"slide\": 3, \"line\": \"The group would buy 100% of Audeline Investments\", \"why\": \"'The group' is unclear, since AE Group is also called a group in the same sentence and I had to work out that it means Belrise.\"},\n{\"slide\": 3, \"line\": \"That brings aircraft manufacturing into view for its shareholders.\", \"why\": \"'Into view' is a figure of speech, and I had to guess whether it means ownership, future earnings or only a possibility.\"},\n{\"slide\": 3, \"line\": \"Follow The Rupee Magazine for how aircraft orders become sales.\", \"why\": \"Aircraft orders have not been mentioned, so this is a jump with nothing before it to set it up.\"},\n{\"slide\": 6, \"line\": \"AE Group est. profit margin above 30%\", \"why\": \"The slide does not say who estimated it, for what period, or what kind of profit it measures, so I can't tell if it compares fairly with 13.5%.\"},\n{\"slide\": 6, \"line\": \"Belrise Industries manufacturing profit margin, second quarter\", \"why\": \"The year is not given, and 'manufacturing profit margin' is not explained.\"},\n{\"slide\": 6, \"line\": \"Belrise Industries shareholders cannot assume the gap will lift group profitability.\", \"why\": \"No reason is given, such as AE Group's size or the cost of the deal, so I had to guess why.\"},\n{\"slide\": 7, \"line\": \"[picture of a blank lined sheet and a pen]\", \"why\": \"The picture is essentially an empty page and shows nothing about aerospace, defence or a sales target.\"}\n],\n\"repeats\": [\n{\"slides\": [1, 3, 4], \"figure\": \"Agreement to buy a Spanish aircraft-parts maker, taking Belrise beyond car parts\", \"why\": \"Slide 4 retells the deal and the move beyond car parts, adding mainly the date and the name Aercal.\"},\n{\"slides\": [2, 3, 4], \"figure\": \"AE Group makes aircraft structures in Spain\", \"why\": \"The same description of AE Group is given three times.\"}\n],\n\"score\": 3}",
-    "{\"freshness\":{\"elements\":[\"pink hatchback fitted with long airliner wings, standing on a flat ground strip on the cover\",\"hand signing a document across the upper picture band\",\"line-drawn airliner wing laid over a photograph\",\"top photo of a stapled agreement above headline and two label-value rows\",\"headline and body over a full-width aircraft fuselage hangar photo at the foot\",\"headline and body over a full-width wall of market screens\",\"assembly line with loose sheets in a top picture band\",\"blank lined sheet and pen on a desk in a top picture band\",\"two label-value rows with thin rules under a dek\",\"text-only follow slide\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"The winged car and aviation pictures read clearly apart from the recent posts.\"},\"desk\":{\"figures\":[],\"fixes\":[{\"slide\":6,\"change\":\"Name the margin as EBITDA and explain it, because plain 'profit' misleads a first-time investor.\",\"set\":{\"headline\":\"AE Group's estimated margin is above Belrise Industries' figure\",\"dek\":\"EBITDA margin is the sales share left after running costs, before interest, tax and write-downs. Any lift to Belrise Industries' group profit is still unproven for shareholders.\",\"body\":[{\"name\":\"AE Group est. EBITDA margin\",\"value\":\"above 30%\"},{\"name\":\"Belrise Industries manufacturing margin, second quarter\",\"value\":\"13.5%\"}]}}],\"clearer\":[{\"slide\":2,\"set\":{\"dek\":\"The agreed cash price for the acquisition is €90.82 million, subject to adjustment. For shareholders, this cash buys the holding company that sits above AE Group.\"}},{\"slide\":3,\"set\":{\"dek\":\"Belrise Industries would buy 100% of Audeline Investments, the holding company of AE Group. Its shareholders could gain an aircraft manufacturing business.\"}},{\"slide\":4,\"set\":{\"body\":[\"AE Group, also known as Aercal, makes aircraft structures in Spain.\",\"Aircraft structures are parts of a plane's frame, such as body and wing sections.\"]}}],\"slide3\":\"A hand signs a document behind the recurring airliner, supporting the signing story, and every line reads in full.\",\"rule\":\"I checked plain meaning hardest, and slide 6 breaks it by calling an EBITDA margin simply profit.\",\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Figures and dates match, but slide 6's margin label needs to be accurate and explained.\"},\"motion\":{\"review\":\"fail: A large wing swings steeply up into the dek, its orange tip covering words, instead of gently flexing.\"}}"
+    "{\n  \"what\": \"Belrise Industries, an Indian auto-parts maker, agreed through a UK subsidiary to buy the holding company of Spanish aircraft-structures maker AE Group for €90.82 million in cash (subject to adjustment), and its shares then rose 15.6% to ₹279.\",\n  \"why\": \"Belrise wants to expand beyond car parts into aerospace and defence, which it aims to make over 10% of manufacturing revenue in 12 to 18 months, and AE Group's estimated profit margin is above 30%.\",\n  \"soWhat\": \"Shareholders could gain a higher-margin aircraft business, but the final price can change and any lift to Belrise's group profit is still unproven.\",\n  \"confusions\": [\n    {\"slide\": 2, \"line\": \"this cash buys the holding company that sits above AE Group.\", \"why\": \"AE Group has not been introduced yet. I had to guess it is the Spanish aircraft-parts maker from slide 1, which is only confirmed on slide 4.\"},\n    {\"slide\": 3, \"line\": \"Follow The Rupee Magazine for how aircraft orders become sales.\", \"why\": \"Nothing before this mentions aircraft orders or any problem in turning them into sales, so it is a jump I could not follow.\"},\n    {\"slide\": 6, \"line\": \"Belrise Industries manufacturing profit margin, second quarter 13.5%\", \"why\": \"It is not said whether this is an EBITDA margin like AE Group's, so I had to guess the two figures can be compared. The year of the second quarter is also not given.\"}\n  ],\n  \"repeats\": [\n    {\"slides\": [2, 3], \"figure\": \"holding company of AE Group\", \"why\": \"Slide 2 says the cash buys the holding company above AE Group, and slide 3 says it again. Slide 3 adds the name, the 100% stake and the signing parties, but the holding-company point itself is not new.\"}\n  ],\n  \"score\": 3\n}",
+    "{\"freshness\":{\"elements\":[\"pink hatchback fused with a huge airliner wing on a flat ground line, lower cover\",\"headline top-left over art at the foot\",\"top photo band of stacked agreement pages above headline\",\"two-row label and value list with thin rules\",\"photo of a signing hand with a drawn airliner overlaid across it\",\"headline and body above a full-width hangar photo of a bare fuselage frame\",\"headline and body above a photo strip of a market screen wall\",\"top photo band of drawings on a factory assembly line\",\"top photo band of a blank sheet and fountain pen on a desk\",\"flat pale grounds changing tint from slide to slide\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"The car-wing hybrid and pale photo-led layout read clearly apart from the recent painted and character-led posts.\"},\"desk\":{\"figures\":[],\"fixes\":[],\"clearer\":[{\"slide\":2,\"set\":{\"dek\":\"The agreed cash price for the acquisition is €90.82 million, subject to adjustment. For shareholders, this cash would buy into AE Group, a Spanish aircraft-parts maker.\"}},{\"slide\":6,\"set\":{\"dek\":\"EBITDA margin is sales left after running costs, before interest, tax and write-downs. For shareholders, the two margins may be measured differently.\"}}],\"slide3\":\"A signing hand and contract, crossed by the cover's drawn airliner wings, support the signing headline, and every line reads in full.\",\"rule\":\"I checked figures and dates hardest; slides 1 to 7 match the confirmed facts as of 21 December 2026.\",\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures, dates and company names hold, with only two reader-help rewordings on slides 2 and 6.\"},\"motion\":{\"review\":\"pass: The wing and its orange tip gently sway and flex, while the car, ground and words stay still.\"}}"
    ],
    "usage": [
     {
@@ -657,15 +665,60 @@
       {
        "tokens": {
         "input": 4,
-        "output": 6087,
+        "output": 4636,
         "cache_read": 0,
-        "cache_write": 21015,
-        "total": 27106
+        "cache_write": 20658,
+        "total": 25298
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.6,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-acaec97cd4281fe17a1e": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-24T09:40:49+00:00",
+  "req": "build-20261224-145810-evening-2026-12-21-v3",
+  "attempt": "51556795256.1"
+ },
+ "recheck-34a0a7c2cabff7c2267b": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-24T09:42:33+00:00",
+  "req": "build-20261224-145810-evening-2026-12-21-v3",
+  "attempt": "51556795256.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Belrise Industries, an Indian auto-parts maker, agreed through its UK subsidiary to buy all of the company that holds AE Group, a Spanish aircraft-parts maker, for €90.82 million in cash, subject to possible price changes, and its shares jumped.\",\n  \"why\": \"Belrise wants a business beyond car parts, with aerospace and defence targeted to make over 10% of manufacturing revenue in 12 to 18 months, and AE Group's estimated margin of above 30% is higher than Belrise's 13.5%.\",\n  \"soWhat\": \"As an investor, I could be getting a company with a new and possibly more profitable line of business, but the deal is still pending and the two margins may not be comparable.\",\n  \"confusions\": [\n    {\"slide\": 2, \"line\": \"Can change under the agreement\", \"why\": \"It does not say what could change the price, in which direction or by how much.\"},\n    {\"slide\": 2, \"line\": \"For shareholders, this money would buy AE Group, a Spanish aircraft-parts maker.\", \"why\": \"I could not tell why this is specific to shareholders, or whether it is their money being spent.\"},\n    {\"slide\": 3, \"line\": \"For its shareholders: a holding company is one that owns another business.\", \"why\": \"A definition is framed as something for shareholders, and 'its' could mean Belrise, Audeline or AE Group.\"},\n    {\"slide\": 3, \"line\": \"wholly owned through other group companies\", \"why\": \"I had to guess that this means Belrise owns all of the UK company indirectly.\"},\n    {\"slide\": 6, \"line\": \"For shareholders, an estimate and one quarter's figure may differ in method.\", \"why\": \"I had to guess that this is a warning that the two margins may not be directly comparable.\"},\n    {\"slide\": 6, \"line\": \"Belrise Industries manufacturing profit margin, second quarter\", \"why\": \"It does not say whether this is an EBITDA margin like AE Group's, or which year's second quarter it is.\"}\n  ],\n  \"repeats\": [\n    {\"slides\": [1, 2, 4], \"figure\": \"Spanish aircraft-parts maker\", \"why\": \"Slide 2 repeats slide 1's description of the target, and slide 4 says it again with little new beyond the name Aercal and 'structures'.\"}\n  ],\n  \"score\": 3}",
+    "{\"desk\":{\"figures\":[{\"slide\":2,\"figure\":\"€90.82 million\",\"fact\":\"F01\",\"ok\":true},{\"slide\":3,\"figure\":\"100%\",\"fact\":\"F01\",\"ok\":true},{\"slide\":6,\"figure\":\"above 30%\",\"fact\":\"F06\",\"ok\":true},{\"slide\":6,\"figure\":\"13.5%\",\"fact\":\"F06\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":2,\"set\":{\"dek\":\"Belrise Industries would pay €90.82 million to acquire AE Group. Shareholders would own it through their company.\",\"body\":[\"Payment: Cash\",\"Final price: Adjustments in the agreement can change it\"]}},{\"slide\":3,\"set\":{\"dek\":\"Belrise Industries would buy 100% of Audeline Investments, which owns AE Group. Its shareholders would gain AE Group's business.\",\"body\":[\"Belrise Industries fully owns Belrise UK Holdings through other group companies. That UK company signed the purchase agreement with seller CAPZA.\"]}},{\"slide\":6,\"set\":{\"dek\":\"EBITDA margin: share of sales left after running costs, before interest, tax, write-downs. For shareholders, the gap is rough: one margin is estimated, another covers one quarter.\"}}],\"slide3\":\"A hand signs a document behind a drawn aircraft, above a clear headline and text, with every line reading in full.\",\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures match confirmed facts, earlier concerns are addressed, and the remaining points only need optional clearer wording.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 4786,
+        "cache_read": 0,
+        "cache_write": 10617,
+        "total": 15407
        },
        "turns": 2,
        "requests": 2,
        "session_pct": 1.0,
-       "minutes": 0.7,
+       "minutes": 0.5,
        "account": "main",
        "outcome": "ok"
       }
