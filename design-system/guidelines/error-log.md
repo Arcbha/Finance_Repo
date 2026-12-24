@@ -2269,3 +2269,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - **Symptom:** evening-2026-12-21-v3 stopped at its last review in tests 37, 38 and 39, each time on another repeat of the same deal.
 - **Cause:** the story had five confirmed facts for six slides. "AE Group estimates revenue of €43 million, EBITDA of €14 million" was dropped although the article prints it: the check took EBITDA for the company. The plan could use one fact twice without looking for a free one. The last repeat was only the phrase saying who AE Group is.
 - **Rule:** EBITDA, PAT, EPS and the like are measures, never owners, and must be the same measure in the source (`fig_meaning.same_measure`). A deep dive's fact gets a second slide only when no confirmed fact waits (`edition_plan.waiting`). A phrase that introduces a company is no repeat (`cold_read.introduces`). Tests: `engine/test_fig_meaning.py`, `engine/test_edition_plan.py`, `engine/test_reader_accept.py`.
+
+## E-237 · 2026-12-24 · Correct pre-market facts were dropped by the figure check
+- Symptom: of 23 facts dropped in the saved posts, three more were right as printed in their article: both TCS dividend facts of premarket-2026-12-24 and the Swiss gold exports of premarket-2026-12-18-v2.
+- Cause: "FY2026-27" was read as the figure 27; "FY27" counted as a company, so it could also back another company's figure; "advanced 1.2% and 1.5%, respectively" gave the first index's figure to the second; "Swiss" was not Switzerland.
+- Rule: a period is neither a figure nor an owner, "respectively" pairs each name with its own figure (`fig_meaning.each_its_own`), a country and its adjective are one owner.
+- Check: engine/test_fig_meaning.py (last four).
