@@ -1,7 +1,7 @@
 # Carousel optimisation: status
 
 Master plan: Archit's Carousel Optimisation Plan (2026-12-24). This file is how the work resumes after a restart. One editor: the
-"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 12:45 IST.
+"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 14:05 IST.
 
 ## Targets (per finished carousel, all attempts, repairs and restarts counted)
 
@@ -16,8 +16,8 @@ Finished = certified PASS. A needs-repair post does not count.
 | Story | Attempts | DeepSeek | Sol | Opus | Sonnet | Total | Media $ | Outcome |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | US chips, premarket-2026-12-18-v2 (test 21) | 6 | 68,430 | 52,443 (3 calls) | 26,812 (1) | 96,156 (2 full reviews) | 243,841 | 0.247 | stopped at review; cover clip refused |
-| Gift stocks, premarket-2026-12-17-v2 (test 33, every switch on) | 3 so far | 21,707 (9) | 16,982 (2) | 23,852 (1) | 0 | 62,541 | 0 | stopped at the dry run, before any purchase |
-| Belrise, evening-2026-12-21-v3 (test 34) | 1 so far | 13,423 (4) | 18,410 (2) | 0 | 0 | 31,833 | 0 | stopped at slide words; test 35 reruns from the plan |
+| Gift stocks, premarket-2026-12-17-v2 (test 33, every switch on) | 5 so far | 21,707 (9) | 16,982 (2) | 47,197 (2) | 0 | 85,886 | 0.024 | stopped at the art stage: Seedream HTTP 403 (BytePlus balance) |
+| Belrise, evening-2026-12-21-v3 (tests 34–37) | 4 so far | 33,415 | 36,163 (2 plans) | 22,775 (1) | 54,746 (2 small reviews) | 147,099 | 0.244 | test 37 reached the final review in one build; test 38 resumes from it |
 | Unlocks, midday-2026-12-21-v2 (tests 22–30) | 9 | ≥ 5,976 (repairs only metered) | 158,218 (8 calls) | 27,433 (1) | 299,154 (6 full) + 3 short looks unmetered | ≥ 490,781 | see card | done, needs repair |
 
 Where the tokens go (test 21): Sol plan call 16–19K, of which 9,216 is Codex's own prompt and tools; each correction about 17K;
@@ -44,11 +44,13 @@ Sonnet full review about 48K; Opus cover call about 27K; DeepSeek facts + slide 
 - Lean Sol plan (21_lean_plan): test 33 16,982 and test 34 18,410 for plan + correction, against test 21's 35,961: **−53 % and −49 %**.
 - Lean Opus step 8 (22_lean_opus): test 33's cover call 23,852 against test 21's 26,812: **−11 %**, short of the 18–20K estimate. Output was 11,369 of it, so the next cut is in what the call writes, not the pictures it reads.
 - Slide words after PRs 538, 568, 570 (test 33, third run): 2 DeepSeek requests, 2,737 tokens, passed first time.
+- Smaller Sonnet review (21_small_review), Belrise test 37: two whole reviews of 27,640 and 27,106 tokens, against an average of 49,473 for eight large ones: **−45 %**. Findings 18 and 12, of the same kinds. A two-slide recheck at the small size has not run yet.
+- One build from slide words to the final review (Belrise test 37): 84,579 tokens, 10 pictures $0.194, 1 clip $0.045, 0 AI shell calls, 15.5 minutes.
 
 ### Estimates (not yet measured on a paid run)
 
 - Lean Sol plan call (21_lean_plan): Codex's 9,216-token prompt and tools left out; test 21's correction prompt 5,728 → 2,843 tokens before overhead.
-- Smaller Sonnet review (21_small_review): about 23K from 47–51K; under 10K for a two-slide recheck.
+- Smaller Sonnet review: under 10K for a two-slide recheck (whole review measured above).
 - Repeat reviews across requests (PR 547): 11 of 18 full reviews avoided in a free replay of three stories.
 - Slide words capped at 3 DeepSeek requests, corrections with only the wrong words (PR 538).
 - Deep-dive second Sol call skipped when the words call fixes the faults anyway (PR 537): one free replay.
@@ -121,7 +123,9 @@ Waste: 2 refused clips unused ($0.177); slide 3's renewed picture needless (our 
 ### Test 33, second and third runs (11:41 and 12:22 IST)
 
 - Second run stopped at copy: the words call rewrote only slide 6, and slide 4, written before, was now refused. Fixed in PR 568 (E-224): a whole-post run checks the slides it wrote before and writes the refused ones again. PR 570 (E-222) also names other slides' fixed headline figures in the first request.
-- Third run passed slide words, copy, the Opus cover call and layout, then stopped at the dry run, before any picture was bought: option c's headline "Three falls. Now the open." names nothing a reader can check. The cover call's own checks never read the headlines. PR 574 (E-228) adds that check, so the call's correction settles it. Next: rerun from the cover call after Belrise (test 35).
+- Third run passed slide words, copy, the Opus cover call and layout, then stopped at the dry run, before any picture was bought: option c's headline "Three falls. Now the open." names nothing a reader can check. The cover call's own checks never read the headlines. PR 574 (E-228) adds that check, so the call's correction settles it. 
+- Fourth run (13:05): the cover call passed its new headline check first time (23,345 Opus tokens); dry run, options and pick passed; the art stage stopped on "Picture resolution": option a is the editor's 380×210 picture and the upscaler stopped at ×4. PR 579 (E-232) adds the second pass (380×210 → 3909×2160 in 2 min 18 s on 4 cores).
+- Fifth run (13:46): the cover passed; slides 3, 5 and 6 got HTTP 403 from Seedream ("check BytePlus billing and available credits"). Outside blocker, reported to the coordinator. Next: rerun from the art stage once BytePlus is topped up.
 - Whole post so far: 62,541 tokens over three runs, $0.004. DeepSeek 21,707 is under its 25K target with nothing left to write.
 
 ## Test spend (unpublished tests, direct API dollars)
@@ -130,4 +134,4 @@ Test 21: $0.26 over 6 attempts. Midday tests 22–30: $0.237. Seven-day tests to
 
 ## Next action
 
-Belrise from the plan (test 35, run by the midday thread) has the slot. Then test 33 from the cover call on PR 574. Then postmarket-2026-12-21-v2, midday-2026-12-17-v2, midday-2026-12-19-v2. Five fresh finished posts in a row are the bar.
+Blocked on BytePlus: Seedream answers HTTP 403 since about 13:46 IST, so no test that buys a picture can finish. Belrise test 38 (from the final review, repair keeps the old slide 7 picture if none comes) runs meanwhile. After the top-up: test 33 from the art stage, then postmarket-2026-12-21-v2, midday-2026-12-17-v2, midday-2026-12-19-v2. Five fresh finished posts in a row are the bar. 21_small_review: turn on for live posts after one more post confirms it.
