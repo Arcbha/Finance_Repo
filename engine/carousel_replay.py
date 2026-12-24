@@ -190,6 +190,8 @@ def session(path, env, tmp):
                        env={**env, "PYTHONPATH": env["PYTHONPATH"].replace(str(ROOT / "engine"), str(top / "engine"))}, timeout=600)
     row = next((json.loads(x[7:]) for x in r.stdout.splitlines() if x.startswith("REPLAY ")), None)
     out = {"slug": data["slug"], "live": data["live"], "log": r.stdout.strip().splitlines()[-12:]}
+    if broke := next((x for x in r.stdout.splitlines() if "settle_words.py failed" in x), ""):      # a paid run goes on without it (E-250)
+        return {**out, "why": broke[:200]}
     if row is None:
         return {**out, "why": "stopped: " + (r.stderr.strip().splitlines() or ["no output"])[-1][:200]}
     import call_limits

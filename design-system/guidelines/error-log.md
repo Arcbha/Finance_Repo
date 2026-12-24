@@ -2296,3 +2296,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: nothing looked for them before the paid review.
 - Rule: code gives a quarter the year its fact states, writes an inflation rate as a rate and drops an empty row a table can spare (`settle_words.tidy`); the rest goes back with the writer's one correction (`clear_copy.one`), and the first request states the rule.
 - Check: engine/test_settle_words.py (last four).
+
+## E-250 · 2026-12-24 · A wording helper crashed a paid run, and took its own good changes back
+- Symptom: test 41 (premarket-2026-12-24-v2) stopped at slide words with "'NoneType' object is not iterable", after 14,671 DeepSeek tokens.
+- Cause: `settle_words.cells` read the body lines of a table, which has none; no saved session had a term to explain on a table. Replaying its answers showed more: a change on a slide over its limit was always taken back, because "51 words" is another line than "53 words"; and "3.8%, up from 3.9%" passed the figure check.
+- Rule: helpers that only better the words run inside `settle_words.polish`: an error gives the writer's words back and is printed, the run goes on. A finding that shrank is no new finding (`opened`). A row's "up from" a higher figure becomes "vs". A year, a clock or a digit grouping the fact does not print follows the fact.
+- Check: engine/test_settle_words.py; the run's answers are the replay session premarket-2026-12-24-v2.

@@ -51,6 +51,7 @@ CASES = {
     "R33": "one idea on two slides, and the reviewer's new words drop it from one: that slide is repaired",
     "R34": "a fact its article prints is kept: a measure, a year or a period is no company and no figure",
     "R35": "wording readers had to guess at (an empty row, whose quarter, which group): caught before the review",
+    "R36": "a wording helper fails on a slide shape nobody saved: the writer's words stand and the run goes on",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -83,6 +84,8 @@ KNOWN = {
     "R34": ["test_fig_meaning.py::test_a_measure_is_no_company_and_never_another_measure",
             "test_fig_meaning.py::test_a_financial_year_is_neither_a_figure_nor_an_owner"],
     "R35": ["test_settle_words.py::test_a_quarter_gets_the_year_its_fact_gives", "test_settle_words.py::test_what_readers_had_to_decode_goes_back_once"],
+    "R36": ["test_settle_words.py::test_a_table_takes_a_term_in_its_dek_and_never_crashes",
+            "test_settle_words.py::test_an_error_in_the_polish_never_stops_a_paid_run"],
 }
 
 
