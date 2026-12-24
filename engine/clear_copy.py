@@ -43,6 +43,8 @@ When a fact has no why, never invent one.
 - A % move says since when: vs previous close, since last year, from what to what. A quarter names its year.
 - Plain facts, no figure of speech ("into view", "news in hand"). Every table row states something definite. With two companies on a
   slide, name the one you mean: never "the group" or "its".
+- The slide's group (who) stands inside a sentence as its subject or object ("Bond investors lost the 182-day auction"), never as an
+  opening "For <group>, …" or a label "Group: …".
 - The body never repeats a line or a figure of the heading or dek, nor of another slide.
 - "It", "they", "this" only after the thing is named on the same slide. A list item names its subject: never "Buyback price." alone.
 """
