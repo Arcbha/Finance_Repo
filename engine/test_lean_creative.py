@@ -105,7 +105,7 @@ def test_only_movements_that_passed_both_looks_are_shown(tmp_path, monkeypatch):
 
 
 def test_lean_opus_sends_small_sheets_and_a_medium_effort(monkeypatch, tmp_path):
-    """plan step 8 (E-206): a sheet above 1.15 MP travels as a smaller copy, one below as itself; effort medium"""
+    """plan step 8 (E-216): a sheet above 1.15 MP travels as a smaller copy, one below as itself; effort medium"""
     from PIL import Image
     big, small = tmp_path / "recent.jpg", tmp_path / "palette-seeds.jpg"
     Image.new("RGB", (2400, 2120), "white").save(big)

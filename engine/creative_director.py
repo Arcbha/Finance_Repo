@@ -540,7 +540,7 @@ LEAN_EFFORT = "medium"       # claude --effort: the cover call spent ~7,000 of i
 
 
 def lean_opus(slug):
-    """plan step 8 (E-206): the Opus cover call with smaller sheets and a medium thinking effort, per post (model-routing
+    """plan step 8 (E-216): the Opus cover call with smaller sheets and a medium thinking effort, per post (model-routing
     phase_slugs 22_lean_opus)"""
     import post_budget
     return bool(slug) and post_budget.phase_on(LEAN_PHASE, slug)

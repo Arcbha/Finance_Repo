@@ -3,22 +3,21 @@
 Reviewer: sonnet, blind (pictures only), in the same call as the fresh read (cold_read.py, Phase 8 P1).
 
 Elements:
-- photoreal miniature lock: slatted double gate holding back a pool, across the lower half of the cover
-- rowing boat full of small seated figurines on the pool behind the gate (cover and slide 3)
-- water trickling down the gate face in a looping cover
-- headline and dek stacked in open sky over a miniature scene
-- miniature gate and boat set in front of a building entrance with passers-by, as a middle band on slide 3
-- hand turning form pages beside stacked booklets, photo strip at the foot of slide 2
-- pinned blank notes and desk calendar on a corkboard, photo across the upper half of slide 4
-- paper stacks with rubber stamp and ink pad, photo across the upper half of slide 5
-- shelf of security cameras, photo filling the lower half of slide 6
-- lamp-lit desk with laptop and a printed line chart, photo across the upper half of slide 7
-- alternating photo-above and photo-below layouts on light grounds
-- radial glow blob in a corner of the follow slide
+- looping video cover over a photograph
+- headline top-left over art at the foot
+- miniature lock gate across the lower half of the cover and slide 3
+- wooden boat of tiny seated figures behind the lock gate
+- open ledger book photo at the foot with a hand turning a page (slide 2)
+- exchange-style building behind the lock gate in a middle picture band (slide 3)
+- pinned blank paper slips and desk calendar in a top picture band (slide 4)
+- rubber stamp, ink pad and paper stacks in a top picture band (slide 5)
+- shelf of security cameras filling the lower half (slide 6)
+- printed line chart beside a laptop on a desk in a top picture band (slide 7)
+- picture band alternating between top and foot across plain pale grounds
 
 Resting hits:
 - none
 
-Why: The miniature lock and boat with documentary desk photos does not repeat the illustrated or painted worlds in the recent posts, and no element is resting.
+Why: No element is resting, and the miniature lock gate with its boat gives this post a world unlike the recent ones.
 
 Verdict: PASS

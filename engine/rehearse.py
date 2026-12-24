@@ -337,6 +337,8 @@ import repair_round as rr
 
 def other(line):                                                   # no longer than before: a slide can be full to its last word
     head, _, last = line.rstrip(".").rpartition(" ")
+    while head.split() and head.split()[-1].lower() in ("this", "that", "the", "a", "an", "of", "to", "in", "on", "than", "and", "or", "for", "by"):
+        head = head.rpartition(" ")[0]                             # "smaller than that total" → "smaller"
     return head + "." if len(head.split()) > 3 and last.isalpha() else line.rstrip(".") + " now."
 
 def send(message):
@@ -415,6 +417,8 @@ def run(slug, new=False, review="pass", fault=None, until=None, keep=None, start
         source = slug
         report["slug"] = slug = fresh(sb, slug) if new else slug
         on_controller(sb, slug)
+        for name in ("cold-read.json", ".post-state.json", ".repair-round.json"):       # the last real build's looks: here the reviewer is asked
+            (sb / "studio/carousels" / slug / name).unlink(missing_ok=True)
         sys.path.insert(0, str(sb / "engine"))
         answer = creative_answer(sb, slug, leader=fault != "leader", source=source)
         studio = Studio(sb, slug, answer, review_answer(slug, review != "fail", reader_only=review == "reader"),
@@ -429,7 +433,6 @@ def run(slug, new=False, review="pass", fault=None, until=None, keep=None, start
         stages = produce.stages_for(slug)
         for st in stages[[s.name for s in stages].index(start):]:
             if st.name == "review" and review == "repair":
-                (sb / "studio/carousels" / slug / ".repair-round.json").unlink(missing_ok=True)      # the last real build's round
                 good, studio.review = studio.review, repair_findings(sb, slug, studio.review[0])
                 subprocess.run([sys.executable, *produce.fill("engine/cold_read.py run {slug}", slug).split()], cwd=sb, env=env, capture_output=True)
                 t0 = time.time()

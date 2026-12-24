@@ -1,26 +1,22 @@
 {
   "step": "review",
-  "status": "failed",
-  "problems": [
-    "  slide 5 · reader: “about ₹6.6 lakh crore”: The overall total on slide 2 is in dollars ($103 billion) and this figure is in rupees, so I could not tell how big a share of the total these two are.",
-    "  slide 6 · reader: “It is also on the unlock list.”: No 'unlock list' was introduced earlier, so I had to guess that it means the 142 companies. The jump to Aditya Infotech also comes straight after a slide about NSE and SBI Funds, with nothing to set it up.",
-    "  slide 8 · desk: Widen the follow headline from NSE alone to the planned wording, because the post covers many companies."
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 51.0,
-      "rc": 1
+      "seconds": 19.3,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/audit.txt": "ac5267fdcff2b829fbd9199c6cb12926020193097ffe5ebdda1be7cc7831a5ed"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/audit.txt": "17b8d3af15a92da31a71a31b0c455b941ee7f435797b641f5b70af66f7df06df"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/desk.md": "6905fbec5f4fd78abc5e8cc2b7357968ef6b0596c019fa736a07170779ef66c0",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/cold-read.json": "5425c4b01c4c86a8e4a9bc82fc9e510877fc738395fe02b587c2c26165127002"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/desk.md": "0ba5e9847f3e325a0a8296faa410713254afcb14c6d003fde5b7d957f6fde157",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/cold-read.json": "f375caea030811bde286d3be342d0095812f785457e1e1fbcf4ed3d9979812ec"
   },
-  "at": "2026-12-24T00:38:22+00:00",
-  "req": "build-20261224-054807-midday-2026-12-21-v2",
-  "attempt": "51473603807.1"
+  "at": "2026-12-24T04:10:45+00:00",
+  "req": "build-20261224-092252-midday-2026-12-21-v2",
+  "attempt": "51505517042.1"
 }

@@ -1,0 +1,505 @@
+{
+ "slug": "midday-2026-12-21-v2",
+ "live": {
+  "requests": 3,
+  "tokens": 13170
+ },
+ "spec": {
+  "slug": "midday-2026-12-21-v2",
+  "structure": {
+   "HOOK": 1,
+   "LOCK-IN": 2,
+   "BODY 1": [
+    3
+   ],
+   "REHOOK 1": null,
+   "BODY 2": [
+    4,
+    5,
+    6
+   ],
+   "CLOSING": 7,
+   "CTA": 8
+  },
+  "plannedBy": "editorial-coordinator",
+  "shape": "case-file",
+  "practical": {
+   "companies": [
+    "National Stock Exchange of India Limited",
+    "SBI Funds Management Limited",
+    "Aditya Infotech Limited"
+   ],
+   "effectSlide": 5
+  },
+  "edition": "explained",
+  "caption": "The IPO unlock calendar has a huge price tag, and early shareholders decide how much actually reaches the market.",
+  "picks": [
+   {
+    "key": "F01",
+    "why": "Sets the scale and timing of potential selling pressure across recently listed stocks."
+   },
+   {
+    "key": "F02",
+    "why": "Shows the largest upcoming unlock and how unlocked shares are valued."
+   },
+   {
+    "key": "F03",
+    "why": "Marks today's first opportunity to observe selling behaviour in NSE shares."
+   },
+   {
+    "key": "F05",
+    "why": "Explains why actual selling could be substantially smaller than headline unlock values."
+   },
+   {
+    "key": "F07",
+    "why": "Shows how large IPO gains create opportunities for early investors to book profits."
+   },
+   {
+    "key": "F04",
+    "why": "Shows why unlocks matter even when shares trade below their IPO price."
+   }
+  ],
+  "acronyms": [
+   "CP",
+   "INDO",
+   "MIM"
+  ],
+  "slides": [
+   {
+    "type": "cover",
+    "component": "HOOK",
+    "cite": "F01",
+    "who": "early owners",
+    "dek": "For early owners, the wait to sell ends in stages.",
+    "block": "para",
+    "picture": {
+     "subject": "An Indian stock market trading terminal displaying recently listed shares",
+     "kind": "market",
+     "why": "Introduces the market facing the upcoming shareholder lock-in expiries."
+    },
+    "title": "How much stock can 142 companies' owners unlock?",
+    "sub": "For early owners, the wait to sell ends in stages.",
+    "fact": "F01 | Pre-listing shareholder lock-ins worth $103 billion across 142 recently listed companies are scheduled to expire between 21 Dec 2026 and 31 Mar 2027, per Nuvama Alternative & Quantitative Research (Abhilash Pagaria). | Indian retail investors holding recently listed stocks | S01 | — | OK · values 01 1 103 142 2026 2027 21 31",
+    "layout": "full-bleed-caption",
+    "medium": "chart",
+    "copy": [
+     "The expiry calendar matters to buyers as well."
+    ],
+    "palette": {
+     "ground": "#C4E8F1",
+     "accent": "#F59A23"
+    },
+    "poster": "midday-2026-12-21-v2-cover",
+    "chromeColors": {
+     "wm": "#10283A",
+     "brand": "#10283A",
+     "swipe": "#10283A",
+     "wmBg": "#C4E8F1",
+     "swipeBg": "#EEF4C9"
+    },
+    "chromeBy": "engine-pixels",
+    "clip": {
+     "src": "studio/posters/midday-2026-12-21-v2-cover/loop.mp4"
+    }
+   },
+   {
+    "type": "clip",
+    "component": "LOCK-IN",
+    "cite": "F01",
+    "who": "early investors",
+    "heading": "$103 billion in shares become eligible for sale",
+    "dek": "Between 21 Dec 2026 and 31 Mar 2027, early investors get an exit window.",
+    "block": "para",
+    "fact": "F01 | Pre-listing shareholder lock-ins worth $103 billion across 142 recently listed companies are scheduled to expire between 21 Dec 2026 and 31 Mar 2027, per Nuvama Alternative & Quantitative Research (Abhilash Pagaria). | Indian retail investors holding recently listed stocks | S01 | — | OK · values 01 1 103 142 2026 2027 21 31",
+    "lockedCopy": {
+     "heading": "$103 billion in shares become eligible for sale",
+     "dek": "Between 21 Dec 2026 and 31 Mar 2027, early investors get an exit window."
+    },
+    "blockFixed": true,
+    "slot": "data",
+    "kind": "number"
+   },
+   {
+    "type": "clip",
+    "component": "BODY 1",
+    "cite": "F03",
+    "who": "stockholders",
+    "heading": "National Stock Exchange of India unlock covers around 1.89 crore shares",
+    "dek": "From 21 Dec 2026, stockholders in this first batch are free to sell.",
+    "block": "para",
+    "fact": "F03 | NSE's three-month lock-in on around 1.89 crore shares, less than 1% of its outstanding equity, expires on 21 Dec 2026. | Investors tracking NSE's first post-IPO supply test | S01 | — | OK · values 01 03 1 1% 1.89 2026 21 3",
+    "follow": "Follow The Rupee Magazine for the IPO unlock calendar",
+    "line": "Follow The Rupee Magazine",
+    "lockedCopy": {
+     "heading": "National Stock Exchange of India unlock covers around 1.89 crore shares",
+     "dek": "From 21 Dec 2026, stockholders in this first batch are free to sell."
+    },
+    "blockFixed": true,
+    "slot": "signature-follow",
+    "kind": "photo"
+   },
+   {
+    "type": "clip",
+    "component": "BODY 2",
+    "cite": "F02",
+    "who": "NSE investors",
+    "heading": "NSE shareholders become free to sell on 24 Mar 2027",
+    "dek": "For NSE investors, about 90% of equity becomes saleable. At ₹2,629 per share on 17 Dec, the shares are worth about ₹5.84 lakh crore.",
+    "block": "para",
+    "fact": "F02 | NSE's six-month lock-in on 222.04 crore shares, about 90% of its outstanding equity, expires on 24 Mar 2027; at ₹2,629 (17 Dec) those shares are worth about ₹5.84 lakh crore. | Traders and investors watching the NSE stock and Nifty sentiment | S01 | — | OK · values 01 02 1 17 2 2027 222.04 24 90% ₹2,629 ₹5.84",
+    "lockedCopy": {
+     "heading": "NSE shareholders become free to sell on 24 Mar 2027",
+     "dek": "For NSE investors, about 90% of equity becomes saleable. At ₹2,629 per share on 17 Dec, the shares are worth about ₹5.84 lakh crore."
+    },
+    "blockFixed": true,
+    "kind": "data-art"
+   },
+   {
+    "type": "clip",
+    "component": "BODY 2",
+    "cite": "F05",
+    "who": "retail investors",
+    "heading": "NSE and SBI Funds Management unlock about ₹6.6 lakh crore",
+    "dek": "For retail investors, here is the key point: an unlock only permits selling. Each shareholder decides whether to sell.",
+    "block": "para",
+    "fact": "F05 | The two largest unlocks — NSE and SBI Funds Management — together account for about ₹6.6 lakh crore worth of shares at the prices used in Nuvama's report. | Investors sizing the supply overhang in the 21 Dec 2026–31 Mar 2027 window | S01 | — | OK · values 01 05 1 2026 2027 21 31 5 ₹6.6",
+    "lockedCopy": {
+     "heading": "NSE and SBI Funds Management unlock about ₹6.6 lakh crore",
+     "dek": "For retail investors, here is the key point: an unlock only permits selling. Each shareholder decides whether to sell."
+    },
+    "blockFixed": true,
+    "kind": "document"
+   },
+   {
+    "type": "clip",
+    "component": "BODY 2",
+    "cite": "F07",
+    "who": "early investors",
+    "heading": "Aditya Infotech is up 552% over its IPO price",
+    "dek": "It is also on the unlock list. For early investors, restrictions lift on 4 Feb 2027.",
+    "block": "para",
+    "fact": "F07 | Aditya Infotech (CP Plus) is up 552% over its IPO price, with its lock-in on 2.36 crore shares, 20% of equity, expiring on 4 Feb 2027 and worth about ₹10,382 crore at ₹4,399 (17 Dec). | Retail investors holding multibagger IPO stocks | S01 | — | OK · values +552% 01 07 1 17 2.36 20% 2027 4 552% 7 ₹10,382 ₹4,399",
+    "lockedCopy": {
+     "heading": "Aditya Infotech is up 552% over its IPO price",
+     "dek": "It is also on the unlock list. For early investors, restrictions lift on 4 Feb 2027."
+    },
+    "blockFixed": true,
+    "kind": "chart"
+   },
+   {
+    "type": "clip",
+    "component": "CLOSING",
+    "cite": "F04",
+    "who": "stockholders",
+    "heading": "SBI Funds Management selling restrictions lift on 18 Jan 2027",
+    "dek": "For stockholders, 70% of equity becomes saleable. On 17 Dec, shares were 7% below their IPO price.",
+    "block": "para",
+    "fact": "F04 | SBI Funds Management's six-month lock-in on 142.78 crore shares, 70% of its outstanding equity, expires on 18 Jan 2027; at ₹532 (17 Dec) they are worth about ₹75,957 crore (compare: 7% below the Rs 574 IPO price as of 17 Dec 2026). | Unit holders and investors in asset-management stocks | S01 | — | OK · values 01 04 1 142.78 17 18 2026 2027 4 574 7% 70% ₹532 ₹75,957",
+    "lockedCopy": {
+     "heading": "SBI Funds Management selling restrictions lift on 18 Jan 2027",
+     "dek": "For stockholders, 70% of equity becomes saleable. On 17 Dec, shares were 7% below their IPO price."
+    },
+    "blockFixed": true,
+    "kind": "sentence"
+   },
+   {
+    "type": "end",
+    "line": "Follow The Rupee Magazine for NSE unlock dates",
+    "component": "CTA",
+    "cite": "F01",
+    "who": "IPO investors",
+    "dek": "We track when lock-ins end, so IPO investors know when more shares can be sold.",
+    "picture": {
+     "subject": "National Stock Exchange of India building in Mumbai",
+     "kind": "place",
+     "why": "Connects the follow invitation to the centre of the ongoing unlock calendar."
+    },
+    "heading": "Follow The Rupee Magazine for more unlock dates",
+    "fact": "F01 | Pre-listing shareholder lock-ins worth $103 billion across 142 recently listed companies are scheduled to expire between 21 Dec 2026 and 31 Mar 2027, per Nuvama Alternative & Quantitative Research (Abhilash Pagaria). | Indian retail investors holding recently listed stocks | S01 | — | OK · values 01 1 103 142 2026 2027 21 31",
+    "follow": true,
+    "cta": "We track when lock-ins end, so IPO investors know when more shares can be sold.",
+    "layout": "centered-poster",
+    "medium": "collage",
+    "palette": {
+     "ground": "#FAFCFC",
+     "accent": "#8A1F5C"
+    },
+    "src": "studio/carousels/midday-2026-12-21-v2/build/slide-8.png",
+    "frame": 0,
+    "chromeColors": {
+     "wm": "#10283A",
+     "brand": "#8A1F5C",
+     "swipe": "#3F5666",
+     "wmBg": "#FAFCFC",
+     "swipeBg": "#FAFCFC"
+    },
+    "chromeBy": "engine-pixels"
+   }
+  ]
+ },
+ "files": {
+  "notes.md": "# Notes · midday-2026-12-21-v2\n\n## Facts (one-call fact pack, engine/fact_pack.py: a figure printed in a fetched article, attributed to that article; only usable rows are listed)\n\n| key | fact (as it goes on screen) | who | source 1 | source 2 | status |\n|---|---|---|---|---|---|\n| F01 | Pre-listing shareholder lock-ins worth $103 billion across 142 recently listed companies are scheduled to expire between 21 Dec 2026 and 31 Mar 2027, per Nuvama Alternative & Quantitative Research (Abhilash Pagaria). | Indian retail investors holding recently listed stocks | S01 | — | OK |\n| F02 | NSE's six-month lock-in on 222.04 crore shares, about 90% of its outstanding equity, expires on 24 Mar 2027; at ₹2,629 (17 Dec) those shares are worth about ₹5.84 lakh crore. | Traders and investors watching the NSE stock and Nifty sentiment | S01 | — | OK |\n| F03 | NSE's three-month lock-in on around 1.89 crore shares, less than 1% of its outstanding equity, expires on 21 Dec 2026. | Investors tracking NSE's first post-IPO supply test | S01 | — | OK |\n| F04 | SBI Funds Management's six-month lock-in on 142.78 crore shares, 70% of its outstanding equity, expires on 18 Jan 2027; at ₹532 (17 Dec) they are worth about ₹75,957 crore (compare: 7% below the Rs 574 IPO price as of 17 Dec 2026). | Unit holders and investors in asset-management stocks | S01 | — | OK |\n| F05 | The two largest unlocks — NSE and SBI Funds Management — together account for about ₹6.6 lakh crore worth of shares at the prices used in Nuvama's report. | Investors sizing the supply overhang in the 21 Dec 2026–31 Mar 2027 window | S01 | — | OK |\n| F07 | Aditya Infotech (CP Plus) is up 552% over its IPO price, with its lock-in on 2.36 crore shares, 20% of equity, expiring on 4 Feb 2027 and worth about ₹10,382 crore at ₹4,399 (17 Dec). | Retail investors holding multibagger IPO stocks | S01 | — | OK |\n| F08 | Azad Engineering's lock-in on 1.18 crore shares, 20% of its equity, lifts on 29 Dec 2026, after the stock gained 420% over its IPO price of ₹524. | Retail investors in Azad Engineering and high-return IPOs | S01 | — | OK |\n| F09 | INDO-MIM faces a six-month lock-in expiry on 8 Feb 2027 for 28.62 crore shares, 58% of its outstanding equity, worth around ₹44,533 crore; it is up 221% from its IPO price. | Investors tracking the largest unlocks among outperformers | S01 | — | OK |\n| F10 | Urban Company's lock-in on 30.33 crore shares, 21% of its outstanding equity, expires on 17 Mar 2027; at ₹192 apiece they are worth about ₹5,823 crore, with the stock up 86% from its ₹103 IPO price. | Retail investors in new-age consumer tech listings | S01 | — | OK |\n| F11 | Dhoot Transmission faces a large unlock on 15 Feb 2027 when restrictions on 12.84 crore shares, 63% of its outstanding equity, lift; it is up 115% from its IPO price. | Investors assessing supply risk in mid-cap auto-component stocks | S01 | — | OK |\n| F12 | Manipal Health Enterprises' six-month lock-in on 34.47 crore shares, 26% of its outstanding equity, expires on 4 Feb 2027; at ₹784 a share they are worth about ₹27,024 crore. | Hospital-sector investors and retail investors in healthcare listings | S01 | — | OK |\n\n- S01 — https://economictimes.indiatimes.com/markets/ipos/fpos/103-billion-ipo-lock-in-expiry-dalal-street-faces-a-massive-supply-test-across-142-stocks/articleshow/136913422.cms\n\n## Structure\n\nHOOK: How much stock can 142 companies' owners unlock?\nLOCK-IN (double-down): Between 21 Dec 2026 and 31 Mar 2027, early investors get an exit window.\nBODY 1 — slides 3 — insight: An expiry creates the option to sell existing shares.\nREHOOK 1: These are shares of NSE, the exchange company itself. This first batch is under 1% of all its shares. A much larger batch follows.\nBODY 2 — slides 4, 5, 6 — insight: Unlock values depend on reference prices, while actual selling depends on ownership and investor incentives.\nCLOSING: Actual sales and buyer demand will reveal how much selling pressure reaches the market.\nCTA: Follow The Rupee Magazine for NSE unlock dates\n4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓\n",
+  "facts.json": "{\n \"slug\": \"midday-2026-12-21-v2\",\n \"at\": \"2026-12-24T03:51:20\",\n \"facts\": [\n  {\n   \"id\": \"F01\",\n   \"text\": \"Pre-listing shareholder lock-ins worth $103 billion across 142 recently listed companies are scheduled to expire between 21 Dec 2026 and 31 Mar 2027, per Nuvama Alternative & Quantitative Research (Abhilash Pagaria).\",\n   \"who\": \"Indian retail investors holding recently listed stocks\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"why\": \"Scheduled expiry of shareholder lock-ins in recently listed companies opens an exit window for early investors\",\n   \"figures\": [\n    \"103billion\",\n    \"142\"\n   ],\n   \"verified_in\": [\n    \"S01\"\n   ],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F02\",\n   \"text\": \"NSE's six-month lock-in on 222.04 crore shares, about 90% of its outstanding equity, expires on 24 Mar 2027; at ₹2,629 (17 Dec) those shares are worth about ₹5.84 lakh crore.\",\n   \"who\": \"Traders and investors watching the NSE stock and Nifty sentiment\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"figures\": [\n    \"222.04cr\",\n    \"2629\",\n    \"5.84lakh\",\n    \"90%\"\n   ],\n   \"verified_in\": [\n    \"S01\"\n   ],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F03\",\n   \"text\": \"NSE's three-month lock-in on around 1.89 crore shares, less than 1% of its outstanding equity, expires on 21 Dec 2026.\",\n   \"who\": \"Investors tracking NSE's first post-IPO supply test\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"figures\": [\n    \"1%\",\n    \"1.89cr\"\n   ],\n   \"verified_in\": [\n    \"S01\"\n   ],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F04\",\n   \"text\": \"SBI Funds Management's six-month lock-in on 142.78 crore shares, 70% of its outstanding equity, expires on 18 Jan 2027; at ₹532 (17 Dec) they are worth about ₹75,957 crore (compare: 7% below the Rs 574 IPO price as of 17 Dec 2026).\",\n   \"who\": \"Unit holders and investors in asset-management stocks\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"background\": \"SBI Funds Management is an asset manager; unlike NSE it traded 7% below its Rs 574 IPO price\",\n   \"compare\": \"7% below the Rs 574 IPO price as of 17 Dec 2026\",\n   \"figures\": [\n    \"142.78cr\",\n    \"532\",\n    \"70%\",\n    \"75957cr\"\n   ],\n   \"verified_in\": [\n    \"S01\"\n   ],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F05\",\n   \"text\": \"The two largest unlocks — NSE and SBI Funds Management — together account for about ₹6.6 lakh crore worth of shares at the prices used in Nuvama's report.\",\n   \"who\": \"Investors sizing the supply overhang in the 21 Dec 2026–31 Mar 2027 window\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"why\": \"Both companies' six-month lock-ins expire within the three-month calendar\",\n   \"background\": \"The actual quantum offered for sale could be substantially lower, as a sizable portion is held by promoters and groups\",\n   \"figures\": [\n    \"6.6lakh\"\n   ],\n   \"verified_in\": [\n    \"S01\"\n   ],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F06\",\n   \"text\": \"Not all shares leaving lock-in will be sold: a sizable portion is held by Promoter & Group, so the expiry is a supply overhang, not automatic selling pressure.\",\n   \"who\": \"Retail investors reading the unlock wall as a sell signal\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"why\": \"Nuvama says promoters and groups hold a sizable portion, and the expiry does not automatically mean selling\",\n   \"compare\": \"Total lock-up opening shares, versus the smaller portion actually for sale\",\n   \"figures\": [],\n   \"verified_in\": [],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"HOLD\",\n   \"reason\": \"no_checkable_figure\"\n  },\n  {\n   \"id\": \"F07\",\n   \"text\": \"Aditya Infotech (CP Plus) is up 552% over its IPO price, with its lock-in on 2.36 crore shares, 20% of equity, expiring on 4 Feb 2027 and worth about ₹10,382 crore at ₹4,399 (17 Dec).\",\n   \"who\": \"Retail investors holding multibagger IPO stocks\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"compare\": \"552% gain over its IPO price\",\n   \"figures\": [\n    \"10382cr\",\n    \"2.36cr\",\n    \"20%\",\n    \"4399\",\n    \"552%\"\n   ],\n   \"verified_in\": [\n    \"S01\"\n   ],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F08\",\n   \"text\": \"Azad Engineering's lock-in on 1.18 crore shares, 20% of its equity, lifts on 29 Dec 2026, after the stock gained 420% over its IPO price of ₹524.\",\n   \"who\": \"Retail investors in Azad Engineering and high-return IPOs\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"figures\": [\n    \"1.18cr\",\n    \"20%\",\n    \"420%\",\n    \"524\"\n   ],\n   \"verified_in\": [\n    \"S01\"\n   ],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F09\",\n   \"text\": \"INDO-MIM faces a six-month lock-in expiry on 8 Feb 2027 for 28.62 crore shares, 58% of its outstanding equity, worth around ₹44,533 crore; it is up 221% from its IPO price.\",\n   \"who\": \"Investors tracking the largest unlocks among outperformers\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"figures\": [\n    \"221%\",\n    \"28.62cr\",\n    \"44533cr\",\n    \"58%\"\n   ],\n   \"verified_in\": [\n    \"S01\"\n   ],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F10\",\n   \"text\": \"Urban Company's lock-in on 30.33 crore shares, 21% of its outstanding equity, expires on 17 Mar 2027; at ₹192 apiece they are worth about ₹5,823 crore, with the stock up 86% from its ₹103 IPO price.\",\n   \"who\": \"Retail investors in new-age consumer tech listings\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"figures\": [\n    \"103\",\n    \"192\",\n    \"21%\",\n    \"30.33cr\",\n    \"5823cr\",\n    \"86%\"\n   ],\n   \"verified_in\": [\n    \"S01\"\n   ],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F11\",\n   \"text\": \"Dhoot Transmission faces a large unlock on 15 Feb 2027 when restrictions on 12.84 crore shares, 63% of its outstanding equity, lift; it is up 115% from its IPO price.\",\n   \"who\": \"Investors assessing supply risk in mid-cap auto-component stocks\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"why\": \"A 63% equity lock-in expiry lands on a stock already up 115% from its IPO\",\n   \"figures\": [\n    \"115%\",\n    \"12.84cr\",\n    \"63%\"\n   ],\n   \"verified_in\": [\n    \"S01\"\n   ],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F12\",\n   \"text\": \"Manipal Health Enterprises' six-month lock-in on 34.47 crore shares, 26% of its outstanding equity, expires on 4 Feb 2027; at ₹784 a share they are worth about ₹27,024 crore.\",\n   \"who\": \"Hospital-sector investors and retail investors in healthcare listings\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"compare\": \"26% of outstanding equity, valued at the Rs 784 reference price\",\n   \"figures\": [\n    \"26%\",\n    \"27024cr\",\n    \"34.47cr\",\n    \"784\"\n   ],\n   \"verified_in\": [\n    \"S01\"\n   ],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  }\n ],\n \"usage\": {\n  \"input_tokens\": 222,\n  \"cache_creation_input_tokens\": 0,\n  \"cache_read_input_tokens\": 2304,\n  \"output_tokens\": 1971,\n  \"service_tier\": \"standard\",\n  \"output_tokens_details\": {\n   \"thinking_tokens\": 0,\n   \"safety_tokens\": 0\n  }\n }\n}\n",
+  "market-context.json": "{\n \"edition\": \"midday\",\n \"publication_date\": \"2026-12-21\",\n \"market_state\": \"open\",\n \"previous_trading_day\": \"2026-12-18\",\n \"last_session\": \"2026-12-18\",\n \"data_cutoff\": \"2026-12-21T12:30:00+05:30\",\n \"historical_replay\": true\n}\n",
+  "market-gate.json": "{\n \"kind\": \"midday\",\n \"ok\": true,\n \"mode\": \"none\",\n \"model_calls\": 0,\n \"session\": \"2026-12-18\",\n \"market_open\": true,\n \"closed_day\": false\n}\n",
+  "cover-strategy.md": "## Idea\nA lock-in is a lock, so the cover shows one. High water stands behind a big gate, the early owners wait in a boat on top, and the first water is coming over. The steps below say the rest comes in stages.\n\n## Why this picture tells the news\n- The water is the $103 billion of shares in 142 companies whose lock-ins expire between 21 Dec 2026 and 31 Mar 2027.\n- The gate is the selling restriction. An open gate allows a sale; it does not force one. Keep the scene calm: no flood, no wreck, no panic.\n- The boat holds the people in the story, the early owners.\n\nNo leader face: the story covers lock-in expiries across 142 companies, not one leader's decision, and Reliance is only a passing mention.\n\n## Palette story\n- Aqua field: clear midday light and open space for the question.\n- Tangerine: the gate, as object paint only. Turquoise: the held shares, as object paint only.\n- Plum: 'unlock', the unlock dates and key figures.\n- Pine for rises, rust for falls, used only where a price has moved.\n- The recent yellow, crimson, pink, navy, sage and deep teal all rest.\n\n## The series\n- **Slide 2:** the row of lock steps from above, still full. $103 billion is the one big figure, with the two dates at either end.\n- **Slide 3:** the gate returns in close-up with one small hatch open and a narrow jet. Around 1.89 crore shares is less than 1% of NSE's equity, so the release must look small.\n- **Slide 4:** the main gate standing open on 24 Mar 2027. About 90% of equity becomes eligible; ₹5.84 lakh crore is a reference value at the 17 Dec price, not expected sales.\n- **Slide 5:** two basins side by side, NSE much larger than SBI Funds Management, about ₹6.6 lakh crore together. Much of the water stays put, because eligible does not mean sold.\n- **Slide 6:** the boat riding high for Aditya Infotech, 552% above its IPO price, in pine. Date: 4 Feb 2027.\n- **Slide 7:** the water sitting below a mark on the wall for SBI Funds Management, 7% below its ₹574 IPO price as of 17 Dec, in rust. Date: 18 Jan 2027.\n- **Slide 8:** calm water and a closed gate on paper white, with the follow line.\n\nWrite company names in full in claims and deks. Any lettering or figure is set by the engine, never painted into a picture.\n",
+  "subject.json": "{\n \"slug\": \"midday-2026-12-21-v2\",\n \"id\": \"c1\",\n \"editor\": true,\n \"lens\": \"\",\n \"subject\": \"IPO lock-in expiry wall: $103 bn of pre-listing shares in 142 companies open between 21 Dec 2026 and 31 Mar 2027 — NSE's 222 crore shares (~90% of equity, ~Rs 5.84 lakh crore) alone; the mechanism is supply overhang, not forced selling\",\n \"title\": \"$103 billion of IPO lock-ins open by March\",\n \"angle\": \"Not 'market crash coming' — the unlock is a calendar and a valuation test: who is freeing (promoter vs PE/anchor), how much is actually for sale (Nuvama: a sizable portion is promoter & group), and which of the 142 names have already run 100–550% above their IPO price. The rupee maths: Rs 5.84 lakh crore for NSE at its 17 Dec price of Rs 2,629, and every unlock is valued at a date-stamped price, not at sale.\",\n \"why_today\": \"The window opens today: NSE's three-month lock-in on ~1.89 crore shares (under 1% of equity) expires 21 Dec, and Nuvama's calendar puts $103 bn of pre-listing shares across 142 companies in play through 31 Mar 2027; 18 Dec closes are in hand (Nifty 50 25,728.55) and the market's supply test is the question for the week.\",\n \"figures\": [\n  \"$103 bn, 142 companies, 21 Dec 2026–31 Mar 2027 (Nuvama Alternative & Quantitative Research, Abhilash Pagaria)\",\n  \"NSE 222.04 crore shares = ~90% of equity, 6-month lock-in 24 Mar 2027; at Rs 2,629 (17 Dec) ~Rs 5.84 lakh crore; +47% over IPO price Rs 1,785; 3-month lock-in ~1.89 crore shares (<1%) on 21 Dec\",\n  \"SBI Funds Management 142.78 crore shares = 70%, 18 Jan 2027; at Rs 532 (17 Dec) ~Rs 75,957 crore\",\n  \"KSH International 55% on 22 Dec (86% above IPO Rs 103); Azad Engineering 1.18 crore shares = 20% on 29 Dec (+420% over IPO Rs 524)\",\n  \"Aditya Infotech (+552%; 2.36 crore shares = 20%, 4 Feb; Rs 4,399 → ~Rs 10,382 crore); INDO-MIM (+221%; 28.62 crore shares = 58%, 8 Feb; ~Rs 44,533 crore); Molbio Diagnostics 4.22 crore shares = 37% on 15 Feb (+77%); Milky Mist 6.75 crore shares = 9% on 17 Feb (+117%); Bluestone Jewellery 3.08 crore shares = 20% on 15 Feb (+46%); Dhoot Transmission 12.84 crore shares = 63% on 15 Feb (+115%); Manipal Health 34.47 crore shares = 26% on 4 Feb\"\n ],\n \"urls\": [\n  \"https://economictimes.indiatimes.com/markets/ipos/fpos/103-billion-ipo-lock-in-expiry-dalal-street-faces-a-massive-supply-test-across-142-stocks/articleshow/136913422.cms\"\n ],\n \"note\": \"Monday 21 Dec 2026 midday. Subject: the IPO lock-in expiry wall — $103 bn of pre-listing shares in 142 companies open 21 Dec 2026–31 Mar 2027 (Nuvama, Pagaria). Menu run failed at 12:18; only the two menu candidates (HAL, Adani Enterprises) were verified there (news/inbox/menu-midday-2026-12-21/). All figures here verified in studio/carousels/midday-2026-12-21/notes.md (two sources each).\",\n \"ticker\": \"\",\n \"reserve\": [],\n \"session\": {\n  \"session\": \"2026-12-18\",\n  \"market_open\": true,\n  \"closed_day\": false\n }\n}\n"
+ },
+ "replies": [
+  {
+   "2": {
+    "layout": "statement",
+    "kicker": "The calendar",
+    "heading": "$103 billion in shares become eligible for sale",
+    "dek": "Between 21 Dec 2026 and 31 Mar 2027, early investors get an exit window.",
+    "block": "para",
+    "copy": [
+     "Lock-ins (minimum holding periods set before listing) end for 142 recently listed companies, so founders and early backers can sell."
+    ],
+    "picture": {
+     "subject": "A hand turning a calendar page to a marked month, share certificates stacked on a desk",
+     "kind": "document",
+     "why": "The unlock is a calendar event; the marked page is the window and the certificates are what becomes sellable.",
+     "medium": "photographic collage with warm window light"
+    },
+    "art": "Warm midday window light across a plain desk; a hand turns a paper calendar page to a row of boxes, one box circled in pencil; beside it a neat stack of share certificates with a ledger; shallow depth of field; muted cream and navy tones; no reading matter, no numerals or lettering anywhere",
+    "motif": "India's trading day, midday",
+    "answers": {
+     "what": "Scheduled expiry of shareholder lock-ins worth $103 billion across 142 recently listed companies between 21 Dec 2026 and 31 Mar 2027",
+     "why": "Scheduled expiry of shareholder lock-ins opens an exit window for early investors",
+     "care": "Early investors can sell; the supply of shares arriving may shape prices in recent listings",
+     "compared_with": null,
+     "fact": "F01"
+    }
+   },
+   "3": {
+    "layout": "stack-top-left",
+    "kicker": "NSE's small unlock",
+    "heading": "National Stock Exchange of India unlock covers around 1.89 crore shares",
+    "dek": "Today, stockholders gain the choice to sell, creating potential selling pressure.",
+    "block": "para",
+    "copy": [
+     "The first slice is tiny: the 1.89 crore shares are less than 1% of NSE's outstanding equity, so the weight on the share price is likely limited."
+    ],
+    "picture": {
+     "subject": "The National Stock Exchange of India building in Mumbai, its facade and trading entrance",
+     "kind": "place",
+     "why": "The unlock belongs to this exchange, so a real view of it anchors the story.",
+     "medium": "daytime architectural photograph, slightly low angle"
+    },
+    "art": "Midday sun on the exchange building in Mumbai; low angle up the glass and stone facade, flagpole and entrance canopy in view; palm fronds edging the frame; a few pedestrians blurred in passing; clean blue sky; realistic colour, no signage legible, no letters or numbers anywhere",
+    "motif": "India's trading day, midday",
+    "answers": {
+     "what": "NSE's three-month pre-listing lock-in on around 1.89 crore shares expires on 21 Dec 2026",
+     "why": null,
+     "care": "NSE stockholders can now sell those shares, which may add some selling pressure",
+     "compared_with": "less than 1% of NSE's outstanding equity",
+     "fact": "F03"
+    }
+   },
+   "4": {
+    "layout": "annotated-object",
+    "kicker": "The big one ahead",
+    "heading": "NSE selling restrictions lift on 24 Mar 2027",
+    "dek": "For NSE investors, about 90% of equity becomes eligible for sale. At ₹2,629 per share on 17 Dec, their reference value is about ₹5.84 lakh crore.",
+    "block": "para",
+    "copy": [
+     "The shares free up on 24 Mar 2027. Q3 lock-ins can trade from that date: 222.04 crore shares, about 90% of equity."
+    ],
+    "picture": {
+     "subject": "A single printed share certificate held up, its paper and seal in close-up",
+     "kind": "document",
+     "why": "The slide is about one huge block of shares becoming sellable; the certificate is that share.",
+     "medium": "close-up still life, soft daylight"
+    },
+    "art": "A cream share certificate held between two hands against a plain wall; macro focus on the embossed seal and fine paper texture; soft daylight from the left; the rest of the room falls away in blur; no lettering, no numbers, no logo visible",
+    "motif": "India's trading day, midday",
+    "answers": {
+     "what": "NSE's six-month lock-in on 222.04 crore shares, about 90% of its outstanding equity, expires on 24 Mar 2027",
+     "why": null,
+     "care": "About 90% of NSE equity becomes eligible for sale, so NSE investors face a large potential supply of shares",
+     "compared_with": "₹2,629 per share on 17 Dec, giving a reference value of about ₹5.84 lakh crore",
+     "fact": "F02"
+    }
+   },
+   "5": {
+    "layout": "split-horizontal",
+    "kicker": "Size vs actual selling",
+    "heading": "NSE and SBI Funds Management unlock about ₹6.6 lakh crore",
+    "dek": "For retail investors, actual sales could be smaller because promoters and groups hold sizable stakes.",
+    "block": "para",
+    "copy": [
+     "These two six-month lock-ins end inside the same three-month calendar. A large slice sits with promoters and groups who may keep holding, so shares actually offered may be far fewer."
+    ],
+    "picture": {
+     "subject": "A research desk with printed reports, a calculator and a mug, seen from above",
+     "kind": "document",
+     "why": "The figure comes from a research note; the annotated desk shows the report it rests on.",
+     "medium": "overhead desk photograph"
+    },
+    "art": "Overhead view of a wooden desk: a stack of printed research pages with a yellow highlighter line, a calculator, a stainless steel mug of chai and a pair of spectacles; warm midday light from a window at the top edge; the pages are blurred so no text reads; no numerals or logos",
+    "motif": "India's trading day, midday",
+    "answers": {
+     "what": "The two largest unlocks, NSE and SBI Funds Management, account for about ₹6.6 lakh crore worth of shares at Nuvama's prices",
+     "why": "Both companies' six-month lock-ins expire within the three-month calendar",
+     "care": "Retail investors may see less selling than the headline number suggests, because promoters and groups hold sizable stakes",
+     "compared_with": "prices used in Nuvama's report",
+     "fact": "F05"
+    }
+   },
+   "6": {
+    "layout": "diagonal",
+    "kicker": "Aditya Infotech",
+    "heading": "Aditya Infotech is up 552% from its IPO price",
+    "dek": "For early investors, restrictions lift on 4 Feb 2027, opening a chance to realise gains.",
+    "block": "para",
+    "copy": [
+     "The lock-in covers 2.36 crore shares, 20% of equity, worth about ₹10,382 crore at ₹4,399 on 17 Dec. Track whether holders sell into a 552% gain over the IPO price."
+    ],
+    "picture": {
+     "subject": "Rows of white CCTV cameras and recorders on a shop shelf, the product the company sells",
+     "kind": "product",
+     "why": "Aditya Infotech sells CP Plus security products; the cameras show the business behind the gain.",
+     "medium": "retail shelf photograph"
+    },
+    "art": "Close view along a shelf of white dome and bullet CCTV cameras and stacked recorders in a showroom; diagonal repetition of the domes toward the back; bright cool store lighting with warm reflections on the plastic; price tags turned so no numerals show; no brand marks or lettering",
+    "motif": "India's trading day, midday",
+    "answers": {
+     "what": "Aditya Infotech (CP Plus) is up 552% over its IPO price, with its lock-in on 2.36 crore shares expiring on 4 Feb 2027",
+     "why": null,
+     "care": "Early investors can sell into a 552% gain from the IPO price, so watch for selling pressure on the share",
+     "compared_with": "its IPO price",
+     "fact": "F07"
+    }
+   },
+   "7": {
+    "layout": "centered-poster",
+    "kicker": "SBI Funds Management",
+    "heading": "SBI Funds Management selling restrictions lift on 18 Jan 2027",
+    "dek": "For stockholders, 70% of equity becomes saleable. Shares were below their IPO price.",
+    "block": "para",
+    "copy": [
+     "At ₹532 on 17 Dec, the shares sit 7% below their ₹574 IPO price. Yet ₹75,957 crore of shares become sellable."
+    ],
+    "picture": {
+     "subject": "A fund manager's desk with a mutual fund factsheet and a laptop showing a plain line chart",
+     "kind": "document",
+     "why": "SBI Funds Management runs mutual funds; the desk is the business whose shares unlock.",
+     "medium": "evening desk photograph"
+    },
+    "art": "A quiet office desk at dusk: a printed factsheet with a plain red line chart, a laptop edge glowing, a pen and reading glasses; warm lamp light low on the wall; the chart is unlabelled so no words or figures show; calm, centered composition with empty wall above; no brands, no letters",
+    "motif": "India's trading day, midday",
+    "answers": {
+     "what": "SBI Funds Management's six-month lock-in on 142.78 crore shares, 70% of its outstanding equity, expires on 18 Jan 2027",
+     "why": null,
+     "care": "Stockholders face 70% of equity becoming saleable, and the shares traded below the IPO price",
+     "compared_with": "7% below the Rs 574 IPO price as of 17 Dec 2026; ₹532 on 17 Dec",
+     "fact": "F04"
+    }
+   }
+  },
+  {
+   "4": {
+    "layout": "split-vertical",
+    "kicker": "NSE share unlock",
+    "heading": "NSE selling restrictions lift on 24 Mar 2027",
+    "dek": "For NSE investors, about 90% of equity becomes eligible for sale. At ₹2,629 per share on 17 Dec, their reference value is about ₹5.84 lakh crore.",
+    "block": "para",
+    "copy": [
+     "A six-month lock-in expires on 222.04 crore shares that day."
+    ],
+    "picture": {
+     "subject": "A notice board on the exchange floor, one pin holding a single sheet",
+     "kind": "place",
+     "why": "The slide is about one dated event at the exchange; the notice board is where such dates are posted.",
+     "medium": "close-up still life, soft daylight"
+    },
+    "art": "A crowded exchange-floor notice board; one cream sheet pinned at eye level stands out, other papers curling at the edges; macro focus on the pin and paper grain; soft daylight from the left; no lettering, no numbers, no logos on any sheet",
+    "motif": "India's trading day, midday",
+    "answers": {
+     "what": "NSE's six-month lock-in on 222.04 crore shares expires on 24 Mar 2027.",
+     "why": null,
+     "care": "About 90% of NSE equity becomes eligible for sale; at ₹2,629 on 17 Dec those shares are worth about ₹5.84 lakh crore.",
+     "compared_with": "price of ₹2,629 on 17 Dec",
+     "fact": "F02"
+    }
+   },
+   "5": {
+    "layout": "split-horizontal",
+    "kicker": "Size vs selling",
+    "heading": "NSE and SBI Funds Management unlock about ₹6.6 lakh crore",
+    "dek": "For retail investors, actual sales could be smaller because promoters and groups hold sizable stakes.",
+    "block": "para",
+    "copy": [
+     "Neither lock-in is long-dated, so they then sell? Actual offered shares could be far fewer."
+    ],
+    "picture": {
+     "subject": "Two stacks of share transfer forms on a registrar's counter",
+     "kind": "document",
+     "why": "The slide is about how many shares are really put up for sale; the transfer forms are where that offer appears.",
+     "medium": "counter-level photograph"
+    },
+    "art": "A registrar's counter seen at a low angle: two neat stacks of printed forms, one tall and one short, beside a rubber stamp and ink pad; warm window light from the right; the top forms are out of focus so no words or figures read; no logos",
+    "motif": "India's trading day, midday",
+    "answers": {
+     "what": "The two largest unlocks, NSE and SBI Funds Management, are together worth about ₹6.6 lakh crore at the prices used in Nuvama's report.",
+     "why": "Both companies' six-month lock-ins expire within the three-month calendar.",
+     "care": "Actual shares offered for sale could be substantially lower, since a sizable portion is held by promoters and groups.",
+     "compared_with": "prices used in Nuvama's report",
+     "fact": "F05"
+    }
+   },
+   "6": {
+    "layout": "diagonal",
+    "kicker": "Aditya Infotech",
+    "heading": "Aditya Infotech is up 552% from its IPO price",
+    "dek": "For early investors, restrictions lift on 4 Feb 2027, opening a chance to realise gains.",
+    "block": "para",
+    "copy": [
+     "The lock-in covers 2.36 crore shares worth about ₹10,382 crore at ₹4,399 on 17 Dec."
+    ],
+    "picture": {
+     "subject": "Rows of white CCTV cameras and recorders on a shop shelf, the product the company sells",
+     "kind": "product",
+     "why": "Aditya Infotech sells CP Plus security products; the cameras show the business behind the gain.",
+     "medium": "retail shelf photograph"
+    },
+    "art": "Close view along a shelf of white dome and bullet CCTV cameras and stacked recorders in a showroom; diagonal repetition of the domes toward the back; bright cool store lighting with warm reflections on the plastic; price tags turned so no numerals show; no brand marks or lettering",
+    "motif": "India's trading day, midday",
+    "answers": {
+     "what": "Aditya Infotech's shares are up 552% over its IPO price.",
+     "why": null,
+     "care": "Its lock-in on 20% of equity expires on 4 Feb 2027, so early investors can sell into a gain.",
+     "compared_with": "its IPO price",
+     "fact": "F07"
+    }
+   },
+   "7": {
+    "layout": "centered-poster",
+    "kicker": "SBI Funds Management",
+    "heading": "For SBI Funds Management, shares unlock below their IPO price",
+    "dek": "For stockholders, 70% of equity becomes saleable. Shares were below their IPO price.",
+    "block": "para",
+    "copy": [
+     "The lock-in lifts 18 Jan 2027; 142.78 crore shares end 7% below the ₹574 IPO price."
+    ],
+    "picture": {
+     "subject": "A fund manager's desk with a mutual fund factsheet and a laptop showing a plain line chart",
+     "kind": "document",
+     "why": "SBI Funds Management runs mutual funds; the desk is the business whose shares unlock.",
+     "medium": "evening desk photograph"
+    },
+    "art": "A quiet office desk at dusk: a printed factsheet with a plain red line chart, a laptop edge glowing, a pen and reading glasses; warm lamp light low on the wall; the chart is unlabelled so no words or figures show; calm, centered composition with empty wall above; no brands, no letters",
+    "motif": "India's trading day, midday",
+    "answers": {
+     "what": "SBI Funds Management's six-month lock-in on 142.78 crore shares, 70% of equity, expires on 18 Jan 2027.",
+     "why": null,
+     "care": "The shares are worth about ₹75,957 crore and traded 7% below the ₹574 IPO price as of 17 Dec 2026.",
+     "compared_with": "the ₹574 IPO price as of 17 Dec 2026",
+     "fact": "F04"
+    }
+   }
+  },
+  {}
+ ]
+}

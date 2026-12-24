@@ -29,6 +29,7 @@ render worse, is rolled back. What is left is printed and saved, and the post wa
 """
 import contextlib
 import io
+import itertools
 import json
 import os
 import re
@@ -195,6 +196,19 @@ def line_max(lines):
     return max(len(str(x).replace("*", "")) for x in lines)
 
 
+def refit(lines, count, width):
+    """the same words over at most `count` lines of `width` characters, as even as they go, or None. A figure never ends a line, so
+    it stays with its unit"""
+    ws, best = " ".join(lines).split(), None
+    if any("*" in w for w in ws):
+        return None
+    for cuts in (c for k in range(count) for c in itertools.combinations(range(1, len(ws)), k)):
+        out = [" ".join(ws[a:b]) for a, b in zip((0, *cuts), (*cuts, len(ws)))]
+        if line_max(out) <= width and not any(re.search(r"\d$", x) for x in out[:-1]) and (best is None or line_max(out) < line_max(best)):
+            best = out
+    return best
+
+
 def cover_patch(s1, o, patch, sources):
     """→ (claim / dek lines to print, why refused): shape first, then the same figure and meaning checks as any slide"""
     now = cover_lines(o)
@@ -204,7 +218,14 @@ def cover_patch(s1, o, patch, sources):
         if not isinstance(v, list) or not v or not all(isinstance(x, str) and x.strip() for x in v):
             return None, f"{k} must be a list of lines"
         if len(v) > len(now[k]) or line_max(v) > line_max(now[k]):
-            return None, f"the new {k} does not fit where the old one stood"
+            # the 7:00 post of 24 December: a dek two characters too wide on its second line, with room on its first, was refused twice
+            laid = refit(v, len(now[k]), line_max(now[k])) if k == "dek" else None
+            if not laid:
+                long = max((x.replace("*", "") for x in v), key=len)
+                return None, f"the new {k} does not fit where the old one stood: at most {len(now[k])} line(s) of {line_max(now[k])} " \
+                             f"characters, and ‘{long}’ has {len(long)}"
+            patch = {**patch, k: laid}
+            v = laid
         if repair.numbers(now[k]) != repair.numbers(v):
             return None, f"the {k}'s figures changed"
     name = {"claim": "heading", "dek": "dek"}
@@ -487,12 +508,13 @@ def review_findings(d, spec, export=""):
     """the Sonnet review's findings on the slides as they are now; None when there is no verdict on them (the call failed).
     export: the exports the review saw, when a round has changed some of them since (carry_on)"""
     import cold_read
+    import post_state
     rec = read(Path(d) / "cold-read.json")
-    try:
-        if not rec or rec.get("export") != (export or cold_read.export_hash(Path(d))):
-            return None
-    except (OSError, ValueError):
+    if not export:
+        rec = post_state.standing(d, rec)               # what it said about slides changed since is for the next look
+    if not rec or export and rec.get("export") != export:
         return None
+    partial = bool(rec.get("partial"))
     S, out = spec["slides"], []
 
     def slide(n):
@@ -533,12 +555,16 @@ def review_findings(d, spec, export=""):
     for h in fresh.get("resting_hits") or []:
         out.append(finding(art_owner(d, spec, h.get("slide"), h.get("element")),
                            f"seen in recent posts: do not show {h.get('element')}; show {h.get('instead')}", h.get("slide")))
-    if fresh and not str(fresh.get("verdict", "")).upper().startswith("PASS") and not fresh.get("resting_hits"):
+    if fresh and not partial and not str(fresh.get("verdict", "")).upper().startswith("PASS") and not fresh.get("resting_hits"):
         out.append(finding("art or engine", f"freshness: {fresh.get('why') or 'no PASS'}"))
     motion = str((rec.get("motion") or {}).get("review") or "") if isinstance(rec.get("motion"), dict) else ""
     if motion and not motion.lower().startswith("pass"):
         out.append(finding("animation", f"cover loop: {motion}", 1))
-    if not any(f["owner"] == "copy" for f in out):       # a low mark with nothing named to rewrite is the story, not a line
+    if partial:                                         # on a slide the last round changed, only what that round could not settle stands
+        out = [f for f in out if not post_state.settled(rec, f)]
+        if not out:
+            return None
+    if not partial and not any(f["owner"] == "copy" for f in out):       # a low mark with nothing named to rewrite is the story, not a line
         out += [finding("plan", x) for x in cold_read.verdict(Path(d), {**rec, "confusions": [], "repeats": []})]
         if desk and not desk.get("fixes") and not (str(desk.get("verdict", "")).upper().startswith("PASS")
                                                    and str(desk.get("voice", "")).upper().startswith("PASS")):
@@ -684,7 +710,14 @@ def complaints(spec, n, pack):
     if event_words.on(spec.get("slug")):
         # the finding quotes the line: keyed without the quote, a line only reworded is the same finding
         got += [re.sub(r"^“.*?”: ", "", x) for x in event_words.read(S, spec["slug"], pack, [n]).get(n, [])]
-    return {re.sub(r"\d[\d,.]*", "#", x): x for x in got}
+    out = {re.sub(r"\d[\d,.]*", "#", x): x for x in got}
+    # the rest of the first draft's rules, keyed without quotes: a repair read two thirds of them and the render found the others (E-214)
+    import copy_contract
+    import editorial
+    known = {*got, *(x.removeprefix(f"slide {n}: ") for x in writing(spec, n).values())}
+    rest = [x for x in copy_contract.slide_lines(spec, n, pack) if x not in known]
+    rest += [x for x in editorial.writing_issues(spec) if f" already said on slide {n} " in x]          # this slide took another's figure
+    return {**{"contract " + re.sub(r"\d[\d,.]*|[‘“][^’”]*[’”]|'[^']*'", "#", x): x for x in rest}, **out}
 
 
 def writing(spec, n):
@@ -768,6 +801,8 @@ def word_limits(room, may, body, entries, asked=0):
     """the most words each field may have, so that together they fit. Told one total for the slide, DeepSeek went over it in 8 of 9
     answers for slide 7 of premarket-2026-12-23; the first draft's calls get a number a field too (slide_build.length_note, E-168)"""
     out, parts = {}, max(1, entries) if body in may else 0
+    # a little less than fits: today's slide 7 came back one word over, and two more requests went to it (premarket-2026-12-24, E-214)
+    room -= 3 if room > 15 and not asked else 0
     if "heading" in may:
         out["heading"] = min(12, room) if not parts and "dek" not in may else 8
         room -= out["heading"]
@@ -1036,6 +1071,18 @@ def finished_words(d, spec):
     return out
 
 
+# the follow slide is printed by carousel.py from `line` and `cta`, not from the fields a repair writes
+FOLLOW = {"heading": "line", "dek": "cta"}
+
+
+def follow_fields(s, changed):
+    """a new heading or line on the follow slide goes to the field that is printed too"""
+    if s.get("type") == "end":
+        for k in changed:
+            if s.get(FOLLOW.get(k)):
+                s[FOLLOW[k]] = s[k]
+
+
 def print_reviewer_words(d, spec, per_slide):
     """the review's finished words go on the slide by code, through every check a model's answer passes → ({slide: note}, slides all
     settled). Test 26 (midday-2026-12-21-v2) had them quoted in the request to DeepSeek, and got back "On 21 Dec 2026, stockholders can
@@ -1044,8 +1091,9 @@ def print_reviewer_words(d, spec, per_slide):
     pack, notes, whole = slide_build.facts(Path(d).name), {}, set()
     for n, patch in sorted(finished_words(d, spec).items()):
         s = spec["slides"][n - 1]
-        if s.get("type") == "end" and s.get("cta") and patch.get("dek") == s.get("dek") != s["cta"]:    # set before this fix, never printed
-            s["cta"] = s["dek"]
+        late = [k for k in FOLLOW if s.get("type") == "end" and s.get(FOLLOW[k]) and patch.get(k) == s.get(k) != s[FOLLOW[k]]]
+        if late:                                                           # set before this fix, never printed
+            follow_fields(s, late)
             notes[n] = "the follow slide prints the review's own line"
             whole.add(n)
         patch = {k: v for k, v in patch.items() if v != s.get(k)}
@@ -1114,13 +1162,19 @@ def one_answer(spec, n, found, patch, pack, cover):
     before, old = {**complaints(spec, n, pack), **writing(spec, n)}, json.loads(json.dumps(s))
     new = repair.numbers(clean) - repair.numbers(printed(s)) - repair.numbers(sources)
     repair.apply(s, clean)
-    if s.get("type") == "end" and "dek" in clean and s.get("cta"):         # the follow slide prints its line from `cta` (compose.py)
-        s["cta"] = s["dek"]
+    follow_fields(s, clean)
     for fid, text in more.items():             # the figure's own fact goes on the slide's record, as gift_nifty.py does with F90
         if new & repair.numbers(text):
             add_fact(s, fid, text)
-    lost = repair.numbers(printed(old)) - repair.numbers(printed(s)) - drop
-    worse = [x for k, x in sorted({**complaints(spec, n, pack), **writing(spec, n)}.items()) if k not in before]
+    if "copy" in clean:
+        slide_build.heading_echo(s)
+    lost_now = lambda: repair.numbers(printed(old)) - repair.numbers(printed(s)) - drop  # noqa: E731
+    worse_now = lambda: [x for k, x in sorted({**complaints(spec, n, pack), **writing(spec, n)}.items()) if k not in before]  # noqa: E731
+    worse = worse_now()
+    # only too long: code cuts it, as in the first draft. "41 words on the slide (≤ 38)" bought two more requests (midday-2026-12-21-v2, E-214)
+    if worse and all(slide_build.TOO_LONG.search(x) for x in worse) and slide_build.shorten(spec, n, lambda: worse_now() or lost_now()):
+        worse = []
+    lost = lost_now()
     kept = [f for f in found if f["drop"] and set(f["drop"]) & repair.numbers(printed(s))]
     # every fault at once: told only "40 words", the next answer still printed the figure that had to go (E-166)
     why = "; ".join([f"lost figure(s) {sorted(lost)[:3]}"] * bool(lost) + ["adds: " + "; ".join(worse)[:400]] * bool(worse)
@@ -1415,6 +1469,10 @@ def after_failure(slug, stage, d=None):
             render(slug)
             renewed = []
             fixed, left = [], [finding("engine", f"the repair was taken back, it opened: {'; '.join(new)[:200]}")] + found
+        elif stage == "review" and nothing_printed(d, seen):   # every export as it was: a second look would judge the same post again
+            cj.write_text(before)                                  # (test 30, midday-2026-12-21-v2: 50k tokens for new findings, E-200)
+            saved.back()
+            renewed, fixed, left = [], [], [{**f, "what": f"{f['what']} [the new words did not reach the printed slide]"} for f in found]
         else:
             left += [finding("layout" if repair.kind(r.lstrip("✗ ").strip()) == "mechanical" else "engine", f"still open: {r}")
                      for r in now if not any(r.lstrip("✗ ").strip() in f["what"] for f in left)]
@@ -1427,6 +1485,8 @@ def after_failure(slug, stage, d=None):
         give_back_review(slug, d)               # no second review follows to sign it off again
     save(d, stage, {"status": "done", **mark, **{k: out[k] for k in ("fixed", "left", "asked", "retry")}, "seen": seen, "pictures": renewed,
                     **({"clips_refused": clips_refused} if clips_refused else {})})
+    import post_state
+    post_state.repaired(d, stage, out)
     shutil.rmtree(start_dir(d), ignore_errors=True)
     return out
 
@@ -1449,13 +1509,21 @@ def second_due(d):
     return bool(notes) and not blocking([f for n, fs in per_slide.items() if n not in whole for f in fs])
 
 
+def same_exports(d, last):
+    """the last answer read these very files, all of them"""
+    import recheck
+    now = exported(d)
+    return bool(now) and recheck.combined_hash(now) == last.get("export")
+
+
 def take_up(d):
     """a new build request on a post whose last look at these very exports wrote out all that is still open: that answer is used, not a
     whole new review bought (50k tokens, with other findings and another round) → its findings, or []"""
     d = Path(d)
     got = read(state_file(d))
     row = (got.get("stages") or {}).get("review") or {}
-    if current(d).get("stages") or not (reviewer_words.on(d.name) and row.get("second") and read(d / "cold-read.json").get("recheck")):
+    last = read(d / "cold-read.json")
+    if current(d).get("stages") or not (reviewer_words.on(d.name) and row.get("second")) or not (last.get("recheck") or same_exports(d, last)):
         return []
     paid_calls.write_json(state_file(d), {**paid_calls.stamp(), "asked": True, "bought": [],
                                           "stages": {"review": {k: v for k, v in row.items() if k != "open"}}})        # its own first go
@@ -1486,6 +1554,11 @@ def exported(d):
         return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in cold_read.exports(Path(d))}
     except (OSError, ValueError):
         return {}
+
+
+def nothing_printed(d, seen):
+    """the round rendered the post and every export is the file the review saw"""
+    return bool(seen) and exported(d) == seen
 
 
 def blocking(left):

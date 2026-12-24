@@ -52,6 +52,8 @@ def post(tmp_path, monkeypatch):
         (d / "audit.txt").write_text(seen.audit)
         return produce_end.failing(slug)
     monkeypatch.setattr(rr, "render", render)
+    seen.nothing_printed = rr.nothing_printed
+    monkeypatch.setattr(rr, "nothing_printed", lambda d, was: False)         # this render draws no picture
     return seen
 
 
@@ -315,7 +317,7 @@ def test_cover_and_slide_words_share_the_one_call(cover):
 
 @pytest.mark.parametrize("patch", [
     {"claim": ["Capri Global *raises*", "₹4,500 crore"]}, {"claim": ["Capri Global *raises*", "new money"]},      # figures stay
-    {"dek": ["Old owners of the lender now hold a smaller part."]}, {"dek": ["Old owners", "hold less."]},           # it must fit
+    {"dek": ["Old owners of the lender now hold a smaller part."]}, {"dek": ["Old owners of the lender", "now hold less of it."]},   # it must fit
     {"art": {"prompt": "a coin"}}, {"dek": "Old owners hold less."}, {"dek": []}, {}])
 def test_a_cover_answer_that_breaks_the_rules_changes_nothing(cover, patch):
     before = {p.name: p.read_bytes() for p in cover.p.iterdir() if p.is_file()}
@@ -687,7 +689,7 @@ def test_a_missing_picture_is_not_sent_to_the_copy_call(post):
     assert not post.asked and r["left"][0]["owner"] != "copy"
 
 
-GIFT = "GIFT Nifty (overnight Nifty futures) was at 25,547.00, +0.23% vs previous close of 25,488.00 in futures."
+GIFT = "GIFT Nifty (overnight Nifty futures) was at 25,547.00, +0.23% vs previous close of 25,488.00 for these futures."
 
 
 def test_the_gift_nifty_sentence_is_codes_and_survives_a_new_fact(post, monkeypatch):
@@ -853,6 +855,18 @@ def test_a_rewrite_that_is_only_too_long_gets_a_third_short_try(post, monkeypatc
     assert words(post)[1]["copy"] == ["Each old share is a smaller part now."]
 
 
+def test_a_rewrite_a_few_words_too_long_is_cut_by_code(post, monkeypatch):
+    desk(post, "Say plainly what a share sale does.")
+    tries(post, monkeypatch, {"2": {"set": {"copy": ["Each old share is a smaller part of the company now. Holders own less of every later rupee of profit the company makes."]}}})
+    import slide_build as sb
+    monkeypatch.setattr(rr, "complaints", lambda spec, n, pack: {
+        "long": f"{sb.visible_words(x)} words on the slide (≤ 38)" for x in [spec["slides"][n - 1]] if sb.visible_words(x) > 30})
+    monkeypatch.setattr(sb, "copy_limit", lambda s: 30)
+    got = rr.after_failure(SLUG, "review")
+    assert got["retry"] and len(post.asked) == 1
+    assert words(post)[1]["copy"] == ["Each old share is a smaller part of the company now."]
+
+
 def test_the_desks_wording_and_the_readers_repeat_are_one_ask(post):
     read(post, repeats=[{"slides": [2, 3], "figure": "₹800", "why": "twice"}],
          desk={"verdict": "FIX", "voice": "PASS", "figures": [], "fixes": [{"slide": 2, "change": "Set the headline to 'Shares sold at ₹800'."}]})
@@ -929,8 +943,8 @@ def test_a_refusal_names_every_fault_and_the_ask_names_the_figure(post, monkeypa
 # ---- run 10 of premarket-2026-12-23: slide 7's answers were 39 and 50 words where 38 fit (E-168)
 
 def test_every_field_gets_its_own_number_and_they_fit_together():
-    assert rr.word_limits(27, ["heading", "bullets"], "bullets", 3) == {"heading": 8, "bullets": "3 entries, each at most 6 words"}
-    assert rr.word_limits(42, ["dek", "copy"], "copy", 1) == {"dek": 20, "copy": 22}
+    assert rr.word_limits(27, ["heading", "bullets"], "bullets", 3) == {"heading": 8, "bullets": "3 entries, each at most 5 words"}
+    assert rr.word_limits(42, ["dek", "copy"], "copy", 1) == {"dek": 20, "copy": 19}
     assert rr.word_limits(30, ["heading"], "copy", 0) == {"heading": 12}
 
 
@@ -1001,7 +1015,7 @@ def test_the_dek_gives_way_when_the_desks_bullets_do_not_fit_beside_it(monkeypat
 
 
 def test_a_finding_on_codes_sentence_is_settled_by_code_or_left(monkeypatch):
-    s = {"block": "para", "marketMoves": {"GIFT Nifty": {}}, "copy": ["Brent rose.", GIFT.replace(" in futures", "")]}
+    s = {"block": "para", "marketMoves": {"GIFT Nifty": {}}, "copy": ["Brent rose.", GIFT.replace(" for these futures", "")]}
     spec, f = {"slides": [{}, s]}, rr.finding("copy", "reader: “GIFT Nifty (overnight Nifty futures) was at …” — whose close?", 2)
     assert rr.code_fixes(spec, [f]) and s["copy"][1] == GIFT and not rr.still_wrong(spec, 2, f)
     assert not rr.code_fixes(spec, [f])
@@ -1206,6 +1220,48 @@ def test_a_kept_cover_call_counts_as_the_poster_artists_stage(tmp_path, monkeypa
     assert not studio_models.kept_creative("p")
 
 
+def test_the_follow_slides_heading_is_changed_where_it_is_printed(post, own):
+    s = {"type": "end", "heading": "Follow The Rupee Magazine for deals", "line": "Follow The Rupee Magazine for deals", "dek": "We track deals.",
+         "cta": "We track deals.", "cite": "F05", "fact": FACT}
+    spec = {"slides": [{}, slide(), s]}
+    note, why = rr.one_answer(spec, 3, [rr.finding("copy", "desk: replace the headline", 3)], {"heading": "Follow The Rupee Magazine for share sales"}, {}, None)
+    assert not why and s["line"] == s["heading"] == "Follow The Rupee Magazine for share sales"
+
+
+def test_words_that_never_reach_the_picture_buy_no_second_look(post, own, monkeypatch):
+    finished(post, body=["Each old share is a smaller part of the company now."])
+    before = (post.d / "carousel.json").read_text()
+    monkeypatch.setattr(rr, "nothing_printed", post.nothing_printed)
+    got = rr.after_failure(SLUG, "review")
+    assert not got["retry"] and not got["fixed"] and "did not reach" in got["left"][0]["what"]
+    assert (post.d / "carousel.json").read_text() == before
+
+
+def test_a_clip_that_passed_is_not_failed_while_it_is_the_same_clip(tmp_path, monkeypatch):
+    import cold_read
+    (tmp_path / "loop-strip.jpg").write_bytes(b"one")
+    (tmp_path / "poster.json").write_text('{"motion": {"action": "water runs"}}')
+    monkeypatch.setattr(cold_read, "motion_part", lambda slug: (tmp_path, ""))
+    cold_read.save_motion(SLUG, {"review": "pass: water runs"})
+    data = {"motion": {"review": "fail: too thin"}}
+    cold_read.standing_motion(SLUG, data)
+    assert data["motion"]["review"] == "pass: water runs"
+    (tmp_path / "loop-strip.jpg").write_bytes(b"two")
+    data = {"motion": {"review": "fail: too thin"}}
+    cold_read.standing_motion(SLUG, data)
+    assert data["motion"]["review"] == "fail: too thin"
+
+
+def test_the_short_look_records_its_tokens(monkeypatch):
+    import recheck
+    import step_result
+    rows = []
+    monkeypatch.setattr(step_result, "record", lambda slug, r: rows.append(r))
+    recheck.note(SLUG, "done", {"model": "sonnet", "usage": [{"attempts": [{"tokens": {"total": 9000, "output": 700}, "requests": 2}]}]}, False)
+    recheck.note(SLUG, "failed", {}, False, error="no answer")
+    assert rows[0].calls[0]["tokens"] == 9000 and rows[0].calls[0]["requests"] == 2 and rows[1].calls[0]["rc"] == 1
+
+
 # ---- E-201 (premarket-2026-12-24, 7:00 post): one desk fix with two orders in it, and a request that goes on from what is left
 
 def bought(post, *nums):
@@ -1271,3 +1327,18 @@ def test_slide_3s_brief_leads_with_the_covers_object():
     once = slide_fields.echo_art("Tall view of a bank. The picture's main subject is the old thing. No text, no letters, no logos.", echo)
     assert once.startswith("Close view of the mitt: closed on a table.") and "Tall view of a bank." in once and "old thing" not in once
     assert slide_fields.echo_art(once, echo) == once
+
+
+def test_a_cover_dek_with_room_on_its_other_line_is_laid_out_again_by_code():
+    old = ["That was July to September.", "India opens today with the news in hand."]      # premarket-2026-12-24, refused twice, 2 requests
+    o = {"claim": {"lines": ["The US economy grew"]}, "dek": {"lines": old}}
+    new, why = rr.cover_patch({"fact": ""}, o, {"dek": ["That was July to September.", "India starts trading knowing the US figure."]}, [])
+    assert not why and " ".join(new["dek"]) == "That was July to September. India starts trading knowing the US figure."
+    assert len(new["dek"]) == 2 and rr.line_max(new["dek"]) <= rr.line_max(old)
+    new, why = rr.cover_patch({"fact": ""}, o, {"dek": ["That was July to September.", "India starts trading already knowing the US figure for " + "growth " * 5]}, [])
+    assert new is None and "2 line(s) of 40 characters" in why
+
+
+def test_a_figure_never_ends_a_line_of_the_cover_dek():
+    assert rr.refit(["Oil costs ₹5 lakh crore a year"], 2, 20) == ["Oil costs ₹5 lakh", "crore a year"]
+    assert rr.refit(["It costs India ₹5 lakh"], 2, 18) == ["It costs", "India ₹5 lakh"]

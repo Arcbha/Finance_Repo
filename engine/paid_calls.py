@@ -16,6 +16,8 @@ inside this same request still is. Pictures and clips keep their own receipts be
 
   studio/carousels/<slug>/.paid-calls.json      committed with the post · python3 engine/paid_calls.py <slug> prints it
 """
+import contextlib
+import fcntl
 import json
 import os
 import sys
@@ -83,6 +85,20 @@ def load(d):
         return {}
 
 
+@contextlib.contextmanager
+def changing(d):
+    """one process at a time reads and rewrites a post's ledger: two that asked at once both found no row, and both paid"""
+    at = Path(tempfile.gettempdir()) / f"paid-calls-{sha256(str(Path(d).resolve()).encode()).hexdigest()[:16]}.lock"
+    with at.open("w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
+def put(d, key, row):
+    with changing(d):
+        write_json(ledger(d), {**load(d), key: row})
+
+
 def key_of(step, provider, request, files=()):
     pictures = [sha256(Path(f).read_bytes()).hexdigest() for f in files if Path(f).is_file()]
     return f"{step}-" + sha256(json.dumps([provider, request, pictures], ensure_ascii=False).encode()).hexdigest()[:20]
@@ -94,29 +110,30 @@ def ask(d, step, provider, request, send, files=()):
     key = key_of(step, provider, request, files)
     if not d.is_dir():
         return send(), key, False
-    rows = load(d)
-    row = rows.get(key) or {}
-    fresh = os.environ.get("RM_PAID_FRESH") == "1" and row.get("req") != request_id()
-    if row.get("status") == "answered" and not fresh:
-        print(f"{step}: the {provider} reply saved at {row.get('at')} is reused, no call", file=sys.stderr)
-        return row["reply"], key, True
-    if row.get("status") == "sent" and not dead(row):
-        raise Unresolved(f"{step}: this {provider} request already left at {row.get('at')} and its outcome is unknown; "
-                         "not sent again in this run")
-    sent = {"step": step, "provider": provider, "status": "sent", **stamp(),
-            **({"resent_after": row["at"]} if row.get("status") == "sent" else {})}
-    write_json(ledger(d), {**rows, key: sent})
+    with changing(d):
+        rows = load(d)
+        row = rows.get(key) or {}
+        fresh = os.environ.get("RM_PAID_FRESH") == "1" and row.get("req") != request_id()
+        if row.get("status") == "answered" and not fresh:
+            print(f"{step}: the {provider} reply saved at {row.get('at')} is reused, no call", file=sys.stderr)
+            return row["reply"], key, True
+        if row.get("status") == "sent" and not dead(row):
+            raise Unresolved(f"{step}: this {provider} request already left at {row.get('at')} and its outcome is unknown; "
+                             "not sent again in this run")
+        sent = {"step": step, "provider": provider, "status": "sent", **stamp(),
+                **({"resent_after": row["at"]} if row.get("status") == "sent" else {})}
+        write_json(ledger(d), {**rows, key: sent})
     try:
         reply = send()
     except RuntimeError as exc:             # the provider said no (limit, error reply): nothing was delivered
-        write_json(ledger(d), {**load(d), key: {**sent, "status": "failed", "error": type(exc).__name__}})
+        put(d, key, {**sent, "status": "failed", "error": type(exc).__name__})
         raise
     except Exception as exc:
         # an HTTP status is an answer too; a gateway timeout, a timeout or a dropped connection is not
         if getattr(exc, "code", None) not in (None, 502, 504):
-            write_json(ledger(d), {**load(d), key: {**sent, "status": "failed", "error": f"HTTP {exc.code}"}})
+            put(d, key, {**sent, "status": "failed", "error": f"HTTP {exc.code}"})
         raise
-    write_json(ledger(d), {**load(d), key: {**sent, "status": "answered", "reply": reply}})
+    put(d, key, {**sent, "status": "answered", "reply": reply})
     if d.parent == ROOT / "studio/carousels":
         import run_save
         run_save.push(d.name)               # the machine may go before the run's last step saves it
@@ -127,18 +144,19 @@ def settle(d, keys, ok):
     """the step is over and the engine judged its replies (the first answer and its repairs together): refused ones are never
     replayed, accepted ones stay until a newer set of the same step is accepted"""
     d = Path(d)
-    rows = load(d)
-    keys = [k for k in keys if k in rows]
-    if not keys:
-        return
-    steps = {rows[k]["step"] for k in keys}
-    for k, r in rows.items():
-        if r.get("status") != "answered" or r["step"] not in steps or (ok and k in keys):
-            continue
-        if ok or k in keys:
-            r.update(status="superseded" if ok else "rejected")
-            r.pop("reply", None)
-    write_json(ledger(d), rows)
+    with changing(d):
+        rows = load(d)
+        keys = [k for k in keys if k in rows]
+        if not keys:
+            return
+        steps = {rows[k]["step"] for k in keys}
+        for k, r in rows.items():
+            if r.get("status") != "answered" or r["step"] not in steps or (ok and k in keys):
+                continue
+            if ok or k in keys:
+                r.update(status="superseded" if ok else "rejected")
+                r.pop("reply", None)
+        write_json(ledger(d), rows)
 
 
 if __name__ == "__main__":

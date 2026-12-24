@@ -50,7 +50,7 @@ elif [ -n "${CLAUDE_RUN_STREAM:-}" ]; then
 fi
 # CLAUDE_RUN_MAX_TURNS (engine/call_limits.py, PR 4): a structured call has a hard turn cap, so it can never become an agent loop
 [ -n "${CLAUDE_RUN_MAX_TURNS:-}" ] && ALLOW+=(--max-turns "$CLAUDE_RUN_MAX_TURNS")
-# CLAUDE_RUN_EFFORT (plan step 8, E-206): claude --effort for one structured call (the lean Opus cover call sets medium)
+# CLAUDE_RUN_EFFORT (plan step 8, E-216): claude --effort for one structured call (the lean Opus cover call sets medium)
 [ -n "${CLAUDE_RUN_EFFORT:-}" ] && ALLOW+=(--effort "$CLAUDE_RUN_EFFORT")
 STREAM_PY="$PWD/engine/claude_stream.py"
 declare -A TOK=( [A]="${CLAUDE_TOKEN_A:-}" [B]="${CLAUDE_TOKEN_B:-}" [main]="${OAUTH_SECRET:-${KEY_SECRET:-}}" )
