@@ -2308,3 +2308,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: the reader took only `{"slides": {…}}`. The short correction request never repeated that shape, and the answer's text was not kept, so what it said can't be known.
 - Rule: an answer is read however it is wrapped (`slide_build.slides_in`), whole slides of a broken one are kept, the correction names the shape it wants, and an unreadable answer's text stays in the receipt.
 - Check: engine/test_slide_answers.py.
+
+## E-252 · 2026-12-24 · "% of what?" asked of a move given in points and percent
+- Symptom: "gained 58.08 points, or 0.24% from its previous close" was sent back twice in test 41; with that false finding on the slide, code could not settle its length either.
+- Cause: the rule knew a move only when the % stood right after the verb (E-196).
+- Rule: "gained N points, or X%", "fell N points (X%)" and "X% above its previous close" say what moved.
+- Check: engine/test_slide_answers.py.
