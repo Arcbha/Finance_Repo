@@ -44,7 +44,7 @@ def test_a_finding_says_rule_field_value_and_limit():
 
 
 def test_a_repair_reads_the_first_drafts_rules():
-    """a repair read `problems` and the writing rules only: a figure of another slide came back from the render's audit"""
+    """a repair read `problems` and the writing rules only: a trade word it brought in came back from the render's audit"""
     import repair_round as rr
     slide = lambda n, body, **k: {"type": "clip", "component": f"BODY {n}", "block": "para", "cite": ["F01"], "fact": "Oil rose 4% to $91 a barrel.",  # noqa: E731
                                   "heading": f"Oil story {n} for Acme", "dek": "Acme drivers pay more.", "who": "Acme drivers", "copy": [body], **k}
@@ -52,5 +52,5 @@ def test_a_repair_reads_the_first_drafts_rules():
                                     slide(3, "Watch the next session."), {"type": "end"}]}
     pack = {"F01": {"id": "F01", "text": "Oil rose 4% to $91 a barrel.", "status": "OK"}}
     before = rr.complaints(spec, 3, pack).keys()
-    spec["slides"][2]["copy"] = ["Oil rose 4% on Tuesday."]
-    assert rr.complaints(spec, 3, pack).keys() - before
+    spec["slides"][2]["copy"] = ["Acme's P/E ratio moves with it."]
+    assert [x for k, x in rr.complaints(spec, 3, pack).items() if k not in before and "p/e" in x]
