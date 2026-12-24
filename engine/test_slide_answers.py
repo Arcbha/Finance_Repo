@@ -71,3 +71,11 @@ def test_inflation_is_a_rate_and_needs_no_of():
     import clear_copy
     assert not carousel.english_problems({"type": "slide", "slot": "explainer"}, ["Retail inflation accelerated to 6.17% in November."])
     assert clear_copy.PERIOD.search("Gold has lost about 15% this year.")
+
+
+def test_a_saved_sentence_without_its_figure_is_written_again():
+    """test 44 asked for the slide words again and got test 43's broken sentence back: the redo found the slide finished (E-255)"""
+    s = {"heading": "November inflation hits 6.17%", "block": "para", "copy": ["November inflation reached of prices measured a year earlier."]}
+    assert any("a figure is missing" in p for p in slide_build.problems(4, s, None, None, {}, []))
+    for t in ("Gold rose at the open, one of its best days.", "The cost of living rose 6.17% in November.", "Shares closed at ₹279 on Monday."):
+        assert not any("a figure is missing" in p for p in slide_build.problems(4, {**s, "copy": [t]}, None, None, {}, []))
