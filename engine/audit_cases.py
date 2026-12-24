@@ -64,6 +64,8 @@ CASES = {
     "R46": "the first slide-words request names the figures the heading prints; a table row with a size and no figure is refused",
     "R47": "a facts answer without numbers is numbered by code, and the paid answer is used",
     "R48": "a parent company keeps its own name (“carved out of Vedanta”), and a table with no figures becomes a line of text",
+    "R49": "a last plan with only taste and word-count findings goes on, and a broker's price target never reaches the plan",
+    "R50": "a level in words is never turned round, a lender's margin is no share of sales, one cause is asked of one slide",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -116,6 +118,10 @@ KNOWN = {
     "R46": ["test_slide_answers.py::test_the_first_request_names_the_figures_the_heading_prints", "test_slide_answers.py::test_a_row_with_a_size_and_no_figure_is_refused"],
     "R47": ["test_fact_index_drop.py::test_facts_without_ids_are_numbered"],
     "R48": ["test_plan_first_answer.py::test_a_parent_company_keeps_its_own_name", "test_plan_first_answer.py::test_no_table_without_figures"],
+    "R49": ["test_plan_first_answer.py::test_a_last_plan_with_only_soft_findings_goes_on", "test_plan_first_answer.py::test_a_price_target_never_reaches_the_plan"],
+    "R50": ["test_slide_answers.py::test_a_level_is_never_turned_round", "test_slide_answers.py::test_a_lenders_margin_is_no_share_of_sales",
+            "test_slide_answers.py::test_a_cause_is_asked_of_one_slide_and_never_when_the_fact_says_it", "test_slide_answers.py::test_a_small_figure_of_the_cause_may_be_printed",
+            "test_slide_answers.py::test_the_posts_own_subject_makes_no_two_lines_the_same"],
 }
 
 

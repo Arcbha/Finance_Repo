@@ -1,0 +1,449 @@
+{
+ "slug": "midday-2026-12-17-v2",
+ "live": {
+  "requests": 3,
+  "tokens": 11335
+ },
+ "spec": {
+  "slug": "midday-2026-12-17-v2",
+  "structure": {
+   "HOOK": 1,
+   "LOCK-IN": 2,
+   "BODY 1": [
+    4
+   ],
+   "REHOOK 1": 3,
+   "BODY 2": [
+    5,
+    6
+   ],
+   "CLOSING": 7,
+   "CTA": 8
+  },
+  "plannedBy": "editorial-coordinator",
+  "shape": "zoom",
+  "practical": {
+   "companies": [
+    "Manappuram Finance"
+   ],
+   "effectSlide": 5
+  },
+  "edition": "explained",
+  "caption": "Gold can bounce today and still leave gold-loan lenders with less room to recover their money.",
+  "picks": [
+   {
+    "key": "F01",
+    "why": "A weaker December quarter would leave lenders less room to recover unpaid loans."
+   },
+   {
+    "key": "F05",
+    "why": "The intraday rebound shows why today's gold price and the quarterly outlook can differ."
+   },
+   {
+    "key": "F07",
+    "why": "Slower expected growth explains the lower rating for Manappuram Finance."
+   },
+   {
+    "key": "F03",
+    "why": "Higher expected loan losses show how cheaper gold could hurt earnings."
+   },
+   {
+    "key": "F04",
+    "why": "The sector's slide against a rising Nifty puts the sell-off in perspective."
+   },
+   {
+    "key": "F02",
+    "why": "The growth forecast gives shareholders a benchmark for the next quarterly updates."
+   }
+  ],
+  "slides": [
+   {
+    "type": "cover",
+    "component": "HOOK",
+    "cite": "F07",
+    "who": "its shareholders",
+    "dek": "The gold-loan lender faces slower expected growth, which matters to its shareholders.",
+    "block": "para",
+    "copy": [
+     "The jewellery stays in the vault, but its value doesn't stand still."
+    ],
+    "picture": {
+     "subject": "Gold bangles in a lender's vault tray",
+     "kind": "product",
+     "why": "Shows the jewellery that backs the loan."
+    },
+    "title": "Manappuram Finance lends against a moving gold price",
+    "sub": "The gold-loan lender faces slower expected growth, which matters to its shareholders.",
+    "fact": "F07 | JPMorgan downgraded Manappuram Finance to Neutral from Overweight, citing slower growth prospects. | Manappuram Finance shareholders | S01 | — | OK · values 01 07 1 7",
+    "layout": "full-bleed-caption",
+    "medium": "photo"
+   },
+   {
+    "type": "clip",
+    "component": "LOCK-IN",
+    "cite": "F01",
+    "who": "Gold-loan lenders",
+    "heading": "Gold could fall around 10% from September quarter levels",
+    "dek": "Gold-loan lenders could have a thinner cushion behind their loans in the December quarter.",
+    "block": "bullets",
+    "fact": "F01 | JPMorgan estimates domestic gold prices could decline around 10% quarter-on-quarter during the December quarter. | Gold-loan lenders | S01 | — | OK · values -10% 01 1 10% −10%",
+    "lockedCopy": {
+     "heading": "Gold could fall around 10% from September quarter levels",
+     "dek": "Gold-loan lenders could have a thinner cushion behind their loans in the December quarter."
+    },
+    "blockFixed": true,
+    "slot": "data",
+    "kind": "number",
+    "items": [
+     "A stronger dollar weighs on gold.",
+     "Pledged jewellery could be worth less.",
+     "Did gold fall again today?"
+    ]
+   },
+   {
+    "type": "clip",
+    "component": "REHOOK 1",
+    "cite": "F05",
+    "who": "gold borrowers",
+    "heading": "Manappuram Finance gets a gold-price reprieve",
+    "dek": "A rebound buys gold borrowers some breathing room. Its shareholders still face the weaker quarterly outlook.",
+    "block": "para",
+    "fact": "F05 | On the MCX, gold prices rose 1.7% to ₹1,26,494 per 10 grams on 17 December 2026. | Gold-loan lenders and borrowers | S01 | — | OK · values +1.7% 01 05 1 1.7% 10 17 2026 5 ₹1,26,494",
+    "follow": "Follow The Rupee Magazine to see what backs gold loans",
+    "line": "Follow The Rupee Magazine",
+    "lockedCopy": {
+     "heading": "Manappuram Finance gets a gold-price reprieve",
+     "dek": "A rebound buys gold borrowers some breathing room. Its shareholders still face the weaker quarterly outlook."
+    },
+    "blockFixed": true,
+    "slot": "signature-follow",
+    "kind": "photo",
+    "copy": [
+     "Price check: At today's intraday quote, 10 grams of gold cost ₹1,26,494."
+    ]
+   },
+   {
+    "type": "clip",
+    "component": "BODY 1",
+    "cite": "F07",
+    "who": "its shareholders",
+    "heading": "Manappuram Finance gets a lower rating",
+    "dek": "Slower expected growth matters to its shareholders. A smaller buffer can leave borrowers topping up or facing an auction.",
+    "block": "para",
+    "fact": "F07 | JPMorgan downgraded Manappuram Finance to Neutral from Overweight, citing slower growth prospects. | Manappuram Finance shareholders | S01 | — | OK · values 01 07 1 7",
+    "lockedCopy": {
+     "heading": "Manappuram Finance gets a lower rating",
+     "dek": "Slower expected growth matters to its shareholders. A smaller buffer can leave borrowers topping up or facing an auction."
+    },
+    "blockFixed": true,
+    "kind": "steps",
+    "copy": [
+     "The lender advances only part of the jewellery's value, so the buffer shrinks when gold falls."
+    ]
+   },
+   {
+    "type": "clip",
+    "component": "BODY 2",
+    "cite": "F03",
+    "who": "gold-loan lenders",
+    "heading": "Loan loss costs could climb to 1.5%",
+    "dek": "In FY27, gold-loan lenders could face higher costs in the second half than the first.",
+    "block": "bullets",
+    "fact": "F03 | JPMorgan expects credit costs to rise to 1.5% in the second half of FY27, an increase of 0.27 percentage points over the first half. | Gold-loan lenders | S01 | — | OK · values 0.27 01 03 1 1.5% 27 3",
+    "lockedCopy": {
+     "heading": "Loan loss costs could climb to 1.5%",
+     "dek": "In FY27, gold-loan lenders could face higher costs in the second half than the first."
+    },
+    "blockFixed": true,
+    "kind": "sentence",
+    "items": [
+     "An auction can cover the debt.",
+     "Any shortfall can eat into profit.",
+     "Share prices tell a separate story."
+    ]
+   },
+   {
+    "type": "clip",
+    "component": "BODY 2",
+    "cite": "F04",
+    "who": "investors in gold-loan stocks",
+    "heading": "Gold-loan shares fall 7% to 17% this quarter",
+    "dek": "Unlike investors in gold-loan stocks, Nifty investors gained about 16% since the quarter began.",
+    "block": "para",
+    "fact": "F04 | Gold-loan lender shares had declined 7% to 17% quarter-to-date, versus the Nifty's approximately 16% gain over the same period. | Investors in gold-loan stocks | S01 | — | OK · values +16% -7% 01 04 1 16% 17% 4 7% −7%",
+    "lockedCopy": {
+     "heading": "Gold-loan shares fall 7% to 17% this quarter",
+     "dek": "Unlike investors in gold-loan stocks, Nifty investors gained about 16% since the quarter began."
+    },
+    "blockFixed": true,
+    "kind": "chart",
+    "copy": [
+     "The broader market rose over the same stretch."
+    ]
+   },
+   {
+    "type": "clip",
+    "component": "CLOSING",
+    "cite": "F02",
+    "who": "gold-loan lenders",
+    "heading": "Loan balances could grow 3% versus the previous quarter",
+    "dek": "In Q3 FY27, gold-loan lenders may see slower growth in lending against pledged gold.",
+    "block": "para",
+    "fact": "F02 | Gold AUM growth across the NBFCs under JPMorgan's coverage is seen moderating to 3% quarter-on-quarter in Q3 FY27. | Gold-loan lenders | S01 | — | OK · values 01 02 1 2 27 3 3%",
+    "lockedCopy": {
+     "heading": "Loan balances could grow 3% versus the previous quarter",
+     "dek": "In Q3 FY27, gold-loan lenders may see slower growth in lending against pledged gold."
+    },
+    "blockFixed": true,
+    "kind": "number",
+    "copy": [
+     "Watch whether gold-loan lenders can keep growing without lending a bigger share of the gold's value."
+    ]
+   },
+   {
+    "type": "end",
+    "line": "Follow The Rupee Magazine for more on gold loans",
+    "component": "CTA",
+    "cite": "F07",
+    "who": "its shareholders",
+    "dek": "Its shareholders can see how gold backs a loan.",
+    "copy": [
+     "Follow The Rupee Magazine for more on gold loans"
+    ],
+    "picture": {
+     "subject": "A gold chain on a lender's appraisal pad",
+     "kind": "product",
+     "why": "Returns to the jewellery behind the gold loan."
+    },
+    "heading": "Manappuram Finance links jewellery to borrowing",
+    "fact": "F07 | JPMorgan downgraded Manappuram Finance to Neutral from Overweight, citing slower growth prospects. | Manappuram Finance shareholders | S01 | — | OK · values 01 07 1 7",
+    "follow": true,
+    "cta": "Its shareholders can see how gold backs a loan.",
+    "layout": "centered-poster",
+    "medium": "collage"
+   }
+  ]
+ },
+ "files": {
+  "notes.md": "# Notes · midday-2026-12-17-v2\n\n## Facts (one-call fact pack, engine/fact_pack.py: a figure printed in a fetched article, attributed to that article; only usable rows are listed)\n\n| key | fact (as it goes on screen) | who | source 1 | source 2 | status |\n|---|---|---|---|---|---|\n| F01 | JPMorgan estimates domestic gold prices could decline around 10% quarter-on-quarter during the December quarter. | Gold-loan lenders | S01 | — | OK |\n| F02 | Gold AUM growth across the NBFCs under JPMorgan's coverage is seen moderating to 3% quarter-on-quarter in Q3 FY27. | Gold-loan lenders | S01 | — | OK |\n| F03 | JPMorgan expects credit costs to rise to 1.5% in the second half of FY27, an increase of 0.27 percentage points over the first half. | Gold-loan lenders | S01 | — | OK |\n| F04 | Gold-loan lender shares had declined 7% to 17% quarter-to-date, versus the Nifty's approximately 16% gain over the same period. | Investors in gold-loan stocks | S01 | — | OK |\n| F05 | On the MCX, gold prices rose 1.7% to ₹1,26,494 per 10 grams on 17 December 2026. | Gold-loan lenders and borrowers | S01 | — | OK |\n| F06 | Markets were pricing in an 83% probability of a US rate hike in January. | Gold-loan lenders and investors | S01 | — | OK |\n| F07 | JPMorgan downgraded Manappuram Finance to Neutral from Overweight, citing slower growth prospects. | Manappuram Finance shareholders | S01 | — | OK |\n\n- S01 — https://www.livemint.com/market/stock-market-news/gold-rates-fluctuations-impact-iifl-finance-vs-muthoot-vs-manappuram-shares-jpmorgan-warns-of-worst-quarter-in-20-yrs-11797486913725.html\n\n## Structure\n\nHOOK: Manappuram Finance lends against a moving gold price\nLOCK-IN (contrast): Gold could fall around 10% in the December quarter versus the September quarter.\nBODY 1 — slides 4 — insight: The loan balance doesn't fall with the gold price, so the lender's buffer shrinks.\nREHOOK 1: A rebound buys gold borrowers some breathing room.\nBODY 2 — slides 5, 6 — insight: The risk isn't just slower lending: losses can eat into profit, while the shares can lag a rising market.\nCLOSING: Watch whether gold-loan lenders can keep growing without lending a bigger share of the gold's value.\nCTA: Follow The Rupee Magazine for more on gold loans\n4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓\n",
+  "facts.json": "{\n \"slug\": \"midday-2026-12-17-v2\",\n \"at\": \"2026-12-24T21:22:51\",\n \"facts\": [\n  {\n   \"id\": \"F01\",\n   \"text\": \"JPMorgan estimates domestic gold prices could decline around 10% quarter-on-quarter during the December quarter.\",\n   \"who\": \"Gold-loan lenders\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"why\": \"JPMorgan cites a stronger US dollar, inflation concerns and expected US Fed rate hike\",\n   \"background\": \"JPMorgan is a global investment bank covering Indian gold-loan NBFCs\",\n   \"compare\": \"gold prices in the September quarter\",\n   \"figures\": [\n    \"10%\"\n   ],\n   \"verified_in\": [\n    \"S01\"\n   ],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F02\",\n   \"text\": \"Gold AUM growth across the NBFCs under JPMorgan's coverage is seen moderating to 3% quarter-on-quarter in Q3 FY27.\",\n   \"who\": \"Gold-loan lenders\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"why\": \"JPMorgan expects weak gold prices to weigh on loan growth over the next 1-2 quarters\",\n   \"figures\": [\n    \"3%\"\n   ],\n   \"verified_in\": [\n    \"S01\"\n   ],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F03\",\n   \"text\": \"JPMorgan expects credit costs to rise to 1.5% in the second half of FY27, an increase of 0.27 percentage points over the first half.\",\n   \"who\": \"Gold-loan lenders\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"why\": \"JPMorgan anticipates higher Stage 2 and Stage 3 loans alongside higher loan-to-value ratios\",\n   \"figures\": [\n    \"0.27\",\n    \"1.5%\"\n   ],\n   \"verified_in\": [\n    \"S01\"\n   ],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F04\",\n   \"text\": \"Gold-loan lender shares had declined 7% to 17% quarter-to-date, versus the Nifty's approximately 16% gain over the same period.\",\n   \"who\": \"Investors in gold-loan stocks\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"why\": \"JPMorgan points to weak gold prices hitting growth, NIM and asset quality\",\n   \"figures\": [\n    \"16%\",\n    \"17%\",\n    \"7%\"\n   ],\n   \"verified_in\": [\n    \"S01\"\n   ],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F05\",\n   \"text\": \"On the MCX, gold prices rose 1.7% to ₹1,26,494 per 10 grams on 17 December 2026.\",\n   \"who\": \"Gold-loan lenders and borrowers\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"why\": \"bargain-hunting after prices hit a two-week low in the previous session\",\n   \"background\": \"MCX is the Multi Commodity Exchange, where Indian gold prices are set\",\n   \"compare\": \"the previous session's two-week low\",\n   \"figures\": [\n    \"1.7%\",\n    \"10\",\n    \"126494\"\n   ],\n   \"verified_in\": [\n    \"S01\"\n   ],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F06\",\n   \"text\": \"Markets were pricing in an 83% probability of a US rate hike in January.\",\n   \"who\": \"Gold-loan lenders and investors\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"figures\": [\n    \"83%\"\n   ],\n   \"verified_in\": [\n    \"S01\"\n   ],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F07\",\n   \"text\": \"JPMorgan downgraded Manappuram Finance to Neutral from Overweight, citing slower growth prospects.\",\n   \"who\": \"Manappuram Finance shareholders\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"why\": \"JPMorgan cites Manappuram's slower growth prospects\",\n   \"compare\": \"its earlier Overweight rating\",\n   \"figures\": [],\n   \"verified_in\": [\n    \"S01\"\n   ],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"stated\"\n  }\n ],\n \"usage\": {\n  \"input_tokens\": 1738,\n  \"cache_creation_input_tokens\": 0,\n  \"cache_read_input_tokens\": 0,\n  \"output_tokens\": 873,\n  \"service_tier\": \"standard\",\n  \"output_tokens_details\": {\n   \"thinking_tokens\": 0,\n   \"safety_tokens\": 0\n  }\n }\n}\n",
+  "market-context.json": "{\n \"edition\": \"midday\",\n \"publication_date\": \"2026-12-17\",\n \"market_state\": \"open\",\n \"previous_trading_day\": \"2026-12-16\",\n \"last_session\": \"2026-12-16\",\n \"data_cutoff\": \"2026-12-17T12:30:00+05:30\",\n \"historical_replay\": true\n}\n",
+  "market-gate.json": "{\n \"kind\": \"midday\",\n \"ok\": true,\n \"mode\": \"none\",\n \"model_calls\": 0,\n \"session\": \"2026-12-16\",\n \"market_open\": true,\n \"closed_day\": false\n}\n",
+  "subject.json": "{\n \"slug\": \"midday-2026-12-17-v2\",\n \"id\": \"c1\",\n \"editor\": false,\n \"lens\": \"sector\",\n \"subject\": \"Gold-loan lenders (Muthoot Finance, Manappuram Finance, IIFL Finance)\",\n \"title\": \"Gold-loan lenders: when gold falls, the loan book shakes\",\n \"angle\": \"A gold loan is a bet on the metal's price: the lender lends a share of the gold's value, so a price drop shrinks the cushion, forces top-ups or auctions and raises credit costs. No headline explained that chain.\",\n \"why_today\": \"JPMorgan's warning came out this morning, with gold-loan stocks down 7-17% this quarter while the Nifty is up about 16%; MCX gold bounced 1.7% to Rs 1,26,494 per 10 g.\",\n \"figures\": [\n  \"Gold-loan stocks down 7-17% quarter-to-date vs Nifty about +16% (Mint, 17 Dec 2026)\",\n  \"Gold AUM growth seen at 3% QoQ in Q3 FY27 vs 10% in H1; credit costs 150 bps in H2 FY27, up 27 bps (JPMorgan via Mint, 17 Dec 2026)\",\n  \"MCX gold Rs 1,26,494 per 10 g, +1.7% on the day; 83% priced chance of a US Fed hike in January (Mint, 17 Dec 2026)\"\n ],\n \"urls\": [\n  \"https://www.livemint.com/market/stock-market-news/gold-rates-fluctuations-impact-iifl-finance-vs-muthoot-vs-manappuram-shares-jpmorgan-warns-of-worst-quarter-in-20-yrs-11797486913725.html\"\n ],\n \"note\": \"\",\n \"ticker\": \"\",\n \"reserve\": [\n  {\n   \"id\": \"c2\",\n   \"lens\": \"macro\",\n   \"subject\": \"Crude oil to India's 10-year bond yield\",\n   \"title\": \"How $88 oil ends up in your loan EMI\",\n   \"cover_claim\": \"Oil rises, your EMI follows\",\n   \"why_today\": \"Brent is up 5.5% in two sessions to about $88 and India's 10-year benchmark yield moved to 7.2355% from 7.2115% this morning.\",\n   \"angle\": \"The step-by-step chain from a barrel of oil to the import bill, the rupee, retail inflation, the RBI's next move, the 10-year yield and finally home and car loan rates, using today's numbers.\",\n   \"not_a_repeat\": \"Not the Brent/Hormuz tanker headline from pre-market, and not the 2026-12-14 CPI and RBI 6% line or the 2026-12-11 bond deep dive; it covers only the oil-to-yield link and what it does to a borrower.\",\n   \"figures\": [\n    \"Brent about $88 a barrel, up 5.5% since Tuesday's close (ET, 17 Dec 2026)\",\n    \"India 6.94% 2036 benchmark yield 7.2355% at 09:50 IST vs 7.2115% on Wednesday; 5-year swap 6.4350%, +4 bps (ET, 17 Dec 2026)\",\n    \"November retail inflation 6.17%, above the RBI's 2-6% band; RBI has hiked 75 bps over two meetings (ET, 17 Dec 2026)\"\n   ],\n   \"sources\": [\n    {\n     \"outlet\": \"Economic Times\",\n     \"url\": \"https://economictimes.indiatimes.com/markets/bonds/india-bonds-slip-as-brent-surges-5-5-in-two-sessions-fans-inflation-worries/articleshow/136810686.cms\"\n    }\n   ],\n   \"sources_note\": \"Second source PENDING: the ET piece is a Reuters wire; a Mint or other outlet must carry the Brent move and yield. Check Brent and the 10-year close on CCIL/NSE. Confirm India's crude import share from PPAC. No rate-path forecast.\",\n   \"rank\": 2\n  },\n  {\n   \"id\": \"c3\",\n   \"lens\": \"stock\",\n   \"subject\": \"Unichem Laboratories\",\n   \"title\": \"Unichem jumps 13% on an FDA letter\",\n   \"cover_claim\": \"One FDA word, a 13% jump\",\n   \"why_today\": \"Unichem shares rose about 13% in today's session after the USFDA rated its Goa plant inspection VAI, with an intraday high of Rs 529.85.\",\n   \"angle\": \"What VAI means in plain words (problems found, no formal action), why a plant that supplies the US lives or dies on it, and why the December recall of one tablet in the US still matters.\",\n   \"not_a_repeat\": \"No pharma pick in pre- or post-market today and no pharma deep dive in the last seven days; no overlap with the evening edition.\",\n   \"figures\": [\n    \"Shares up 13%, open Rs 475, intraday high Rs 529.85; +13.13% in a week, +19.25% YTD (Mint, 17 Dec 2026)\",\n    \"USFDA classified the Goa (Pilerne) inspection of 21-26 Sep 2026 as VAI; EIR received (Mint, 17 Dec 2026)\",\n    \"Class II voluntary recall of Amiodarone 200 mg by the US subsidiary on 11 Dec after a foreign object was found in a tablet (Mint, 17 Dec 2026)\"\n   ],\n   \"sources\": [\n    {\n     \"outlet\": \"Mint\",\n     \"url\": \"https://www.livemint.com/market/stock-market-news/unichem-labs-share-price-jumps-13-as-usfda-gives-vai-status-to-goa-plant-experts-see-further-upside-check-key-levels-11797484037580.html\"\n    }\n   ],\n   \"sources_note\": \"Second source PENDING: Unichem's BSE/NSE exchange filing for the VAI classification and EIR (a search found only the Sept 2026 observations, so the VAI claim is unconfirmed). Confirm the recall class on the USFDA enforcement report. Skip the analyst support/resistance levels as advice.\",\n   \"rank\": 3\n  },\n  {\n   \"id\": \"c4\",\n   \"lens\": \"stock\",\n   \"subject\": \"Siemens India\",\n   \"title\": \"Siemens India: 94 times earnings, 12% in three days\",\n   \"cover_claim\": \"Siemens ran 12%, then gave it back\",\n   \"why_today\": \"Siemens India rose for a fourth straight session, about 12% in three sessions, hit Rs 4,063 and gave most of the gain back.\",\n   \"angle\": \"What the company earns from its three segments, what its Rs 45,000 crore order book is worth, and what a 94x earnings multiple assumes.\",\n   \"not_a_repeat\": \"Not covered by pre- or post-market picks; the recent deep dives covered other sectors (GAIL, Rico Auto, jewellery, AJAX); no overlap with the evening edition.\",\n   \"figures\": [\n    \"Four sessions up, about 12% over three sessions; high Rs 4,063 after an open of Rs 3,800 (Mint, 17 Dec 2026)\",\n    \"FY26 revenue mix: Smart Infrastructure 55%, Digital Industries 23%, Mobility 21%; order book Rs 45,000 crore as of March 2026 (Mint, 17 Dec 2026)\",\n    \"P/E about 94x; parent Siemens AG holds 75% (Mint, 17 Dec 2026)\"\n   ],\n   \"sources\": [\n    {\n     \"outlet\": \"Mint\",\n     \"url\": \"https://www.livemint.com/market/stock-market-news/siemens-share-price-extends-rally-for-fourth-session-gains-12-whats-driving-the-stock-key-levels-to-watch-targets-11797487261690.html\"\n    }\n   ],\n   \"sources_note\": \"Second source PENDING: Siemens Ltd's own BSE/NSE filing or annual report for the order book, revenue mix, 75% holding and P/E. Verify closes on NSE and Yahoo (.NS). Exclude the SBI Securities levels as advice.\",\n   \"rank\": 4\n  }\n ],\n \"session\": {\n  \"session\": \"2026-12-16\",\n  \"market_open\": true,\n  \"closed_day\": false\n }\n}\n"
+ },
+ "replies": [
+  {
+   "2": {
+    "layout": "cards-grid",
+    "kicker": "Gold price outlook",
+    "heading": "Gold could fall around 10% from September quarter levels",
+    "dek": "Gold-loan lenders could have a thinner cushion behind their loans in the December quarter.",
+    "block": "bullets",
+    "bullets": [
+     "A stronger US dollar and inflation worries press on gold prices.",
+     "Expected rate-rise plans from the Fed (the US central bank) also weigh on gold.",
+     "JPMorgan is a global investment bank that covers India's gold-loan lenders."
+    ],
+    "picture": {
+     "subject": "Gold jewellery and coins in a bank locker tray, beside a loan agreement on a table",
+     "kind": "literal",
+     "why": "The jewellery is the collateral behind gold-loan lending, so it shows the price risk on those loans.",
+     "medium": "photo illustration with clean graphic card overlays"
+    },
+    "art": "Gold jewellery, coins and ingots arranged in a locker tray, a lender's loan file beside them, soft daylight from a window, shallow depth of field, dark clean table surface, editorial photo look, no text or logos",
+    "motif": "gold ornament on a dark card grid",
+    "answers": {
+     "what": "JPMorgan estimates domestic gold prices could decline around 10% quarter-on-quarter during the December quarter.",
+     "why": "JPMorgan cites a stronger US dollar, inflation concerns and expected US Fed rate hike.",
+     "care": "Gold-loan lenders could have a thinner cushion behind their loans in the December quarter.",
+     "compared_with": "gold prices in the September quarter",
+     "fact": "F01"
+    }
+   },
+   "3": {
+    "layout": "full-bleed-caption",
+    "kicker": "Gold rebound today",
+    "heading": "Manappuram Finance gets a gold-price reprieve",
+    "dek": "A rebound buys gold borrowers some breathing room. Its shareholders still face the weaker quarterly outlook.",
+    "block": "para",
+    "copy": [
+     "On the MCX (Multi Commodity Exchange, where Indian gold prices are set), gold rose 1.7% to ₹1,26,494 per 10 grams on 17 December 2026.",
+     "Buyers stepped in after prices hit a two-week low in the previous session."
+    ],
+    "picture": {
+     "subject": "A gold-loan branch counter with pledged gold ornaments being weighed and sealed in a tray",
+     "kind": "place",
+     "why": "The weighing counter is where gold borrowers hand over ornaments, so it shows who the rebound helps.",
+     "medium": "candid documentary photo with caption band"
+    },
+    "art": "Gold ornaments being weighed on a jeweller's scale at a gold-loan branch counter, a staff member's hands placing a necklace in a tray, warm indoor store lighting, clean counter surface, documentary photography, no text or logos",
+    "motif": "gold ornament on a dark card grid",
+    "answers": {
+     "what": "Gold on the MCX rose 1.7% to ₹1,26,494 per 10 grams on 17 December 2026.",
+     "why": "bargain-hunting after prices hit a two-week low in the previous session",
+     "care": "A rebound buys gold borrowers some breathing room; Manappuram's shareholders still face the weaker quarterly outlook.",
+     "compared_with": "the previous session's two-week low",
+     "fact": "F05"
+    }
+   },
+   "4": {
+    "layout": "split-horizontal",
+    "kicker": "Rating downgrade",
+    "heading": "Manappuram Finance gets a lower rating",
+    "dek": "Slower expected growth matters to its shareholders. A smaller buffer can leave borrowers topping up or facing an auction.",
+    "block": "para",
+    "copy": [
+     "JPMorgan cut Manappuram Finance to Neutral from Overweight, its earlier rating, citing slower growth prospects.",
+     "When gold prices fall, the loan amount a pledged ornament can support shrinks."
+    ],
+    "picture": {
+     "subject": "A row of pledged gold ornaments stored in a lender's strongroom vault",
+     "kind": "place",
+     "why": "The vault holds the collateral whose value sets how much borrowers can be lent against it.",
+     "medium": "photo with split-panel graphic treatment"
+    },
+    "art": "Rows of small sealed packets of gold ornaments on steel shelves inside a lender's strongroom, cool overhead light, steel door edge in the foreground, deep focus, clean documentary style, no text or logos",
+    "motif": "gold ornament on a dark card grid",
+    "answers": {
+     "what": "JPMorgan downgraded Manappuram Finance to Neutral from Overweight, citing slower growth prospects.",
+     "why": "JPMorgan cites Manappuram's slower growth prospects.",
+     "care": "Slower expected growth matters to its shareholders; a smaller buffer can leave borrowers topping up or facing an auction.",
+     "compared_with": "its earlier Overweight rating",
+     "fact": "F07"
+    }
+   },
+   "5": {
+    "layout": "split-vertical",
+    "kicker": "Loan loss outlook",
+    "heading": "Loan loss costs could climb to 1.5%",
+    "dek": "In FY27, gold-loan lenders could face higher costs in the second half than the first.",
+    "block": "bullets",
+    "bullets": [
+     "JPMorgan sees loan loss costs rising 0.27 percentage points over the first half.",
+     "Higher Stage 2 and Stage 3 loans (loans showing stress) are behind the estimate.",
+     "Higher loan-to-value ratios (the share borrowed against gold) are another reason."
+    ],
+    "picture": {
+     "subject": "A risk team reviewing loan files at a desk with a laptop and gold ornament samples",
+     "kind": "place",
+     "why": "The desk review is where lenders flag stressed gold loans before costs rise.",
+     "medium": "photo with vertical split graphic"
+    },
+    "art": "Two banking staff at a desk reviewing loan folders beside a glass display of gold ornaments, laptop showing generic charts, soft office light, over-the-shoulder angle, documentary photo style, no text or logos",
+    "motif": "gold ornament on a dark card grid",
+    "answers": {
+     "what": "JPMorgan expects credit costs to rise to 1.5% in the second half of FY27, an increase of 0.27 percentage points over the first half.",
+     "why": "JPMorgan anticipates higher Stage 2 and Stage 3 loans alongside higher loan-to-value ratios.",
+     "care": "Gold-loan lenders could face higher costs in the second half of FY27 than the first.",
+     "compared_with": "the first half of FY27",
+     "fact": "F03"
+    }
+   },
+   "6": {
+    "layout": "stack-bottom",
+    "kicker": "Share price gap",
+    "heading": "Gold-loan shares fall 7% to 17% this quarter",
+    "dek": "Unlike investors in gold-loan stocks, Nifty investors gained about 16% since the quarter began.",
+    "block": "para",
+    "copy": [
+     "JPMorgan points to weak gold prices hitting growth, NIM (net interest margin, what lenders earn on loans minus what they pay), and asset quality."
+    ],
+    "picture": {
+     "subject": "A trading screen on a broker's desk showing candlestick charts, trader's hand on a keyboard",
+     "kind": "market",
+     "why": "The screen is where the gap between gold-loan stocks and the Nifty shows up for investors.",
+     "medium": "photo with bottom caption band"
+    },
+    "art": "Close-up of a trading terminal with candlestick charts glowing on a dark screen, a trader's hand on a keyboard, blue screen light on the desk, shallow depth of field, clean editorial photo, no readable text or logos",
+    "motif": "gold ornament on a dark card grid",
+    "answers": {
+     "what": "Gold-loan lender shares had declined 7% to 17% quarter-to-date, versus the Nifty's approximately 16% gain over the same period.",
+     "why": "JPMorgan points to weak gold prices hitting growth, NIM and asset quality.",
+     "care": "Gold-loan stock investors lost ground while Nifty investors gained about 16% since the quarter began.",
+     "compared_with": "the Nifty's approximately 16% gain over the same period",
+     "fact": "F04"
+    }
+   },
+   "7": {
+    "layout": "centered-poster",
+    "kicker": "Loan growth estimate",
+    "heading": "Loan balances could grow 3% versus the previous quarter",
+    "dek": "In Q3 FY27, gold-loan lenders may see slower growth in lending against pledged gold.",
+    "block": "para",
+    "copy": [
+     "JPMorgan expects weak gold prices to weigh on loan growth over the next 1-2 quarters."
+    ],
+    "picture": {
+     "subject": "Gold ornaments on a jewellery shop counter, a customer handing over a necklace for a loan",
+     "kind": "product",
+     "why": "The pledged ornament is the business whose growth JPMorgan expects to slow.",
+     "medium": "centered poster photo with clean margin"
+    },
+    "art": "A single gold necklace and bangles arranged on a cream jewellery counter, soft warm spotlight, clean minimal composition centered in frame, shallow depth of field, no text or logos",
+    "motif": "gold ornament on a dark card grid",
+    "answers": {
+     "what": "Gold AUM growth across the NBFCs under JPMorgan's coverage is seen moderating to 3% quarter-on-quarter in Q3 FY27.",
+     "why": "JPMorgan expects weak gold prices to weigh on loan growth over the next 1-2 quarters.",
+     "care": "Gold-loan lenders may see slower growth in lending against pledged gold in Q3 FY27.",
+     "compared_with": "the previous quarter",
+     "fact": "F02"
+    }
+   }
+  },
+  {
+   "2": {
+    "bullets": [
+     "A stronger US dollar presses on gold prices.",
+     "Inflation worries and expected Fed rate rises also weigh.",
+     "JPMorgan covers India's gold-loan lenders."
+    ]
+   },
+   "3": {
+    "kicker": "Gold rebound on MCX",
+    "copy": [
+     "Bargain-hunting lifted MCX gold 1.7% to ₹1,26,494 per 10 grams on 17 December 2026, after a two-week low."
+    ]
+   },
+   "4": {
+    "kicker": "Rating cut on Manappuram",
+    "copy": [
+     "JPMorgan cut Manappuram Finance to Neutral from Overweight, citing its slower growth prospects."
+    ]
+   },
+   "5": {
+    "kicker": "Rising loan loss costs",
+    "bullets": [
+     "Higher Stage 2 and Stage 3 loans, showing stress, drive costs up.",
+     "Higher loan-to-value ratios add to the pressure.",
+     "The increase is 0.27 percentage points over the first half."
+    ]
+   },
+   "6": {
+    "kicker": "Share price gap",
+    "heading": "Weak gold prices hit growth and asset quality",
+    "copy": [
+     "JPMorgan says weak gold prices hit growth, NIM (profit as a share of sales), and asset quality."
+    ]
+   },
+   "7": {
+    "kicker": "Loan growth estimate",
+    "copy": [
+     "JPMorgan expects weak gold prices to weigh on loan growth for the next 1-2 quarters."
+    ]
+   }
+  },
+  {
+   "5": {
+    "bullets": [
+     "More loans slip into Stage 2 and Stage 3.",
+     "Higher loan-to-value ratios press costs too."
+    ]
+   },
+   "7": {
+    "copy": [
+     "High gold prices drive the loan growth slump."
+    ]
+   }
+  }
+ ]
+}

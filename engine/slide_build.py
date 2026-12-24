@@ -300,9 +300,43 @@ def problems(n, s, prev, nxt, pack, allowed):
                 if isinstance(v, list) else str(v)
             for why in fig_meaning.compare(text, refs):
                 out.append(f"{f}: {why}")
+    out += turned(s, pack)
     if OUTLETS.search(json.dumps(public(s), ensure_ascii=False)):
         out.append("names a news outlet")
     return out
+
+
+# a level in words: "weak gold prices" of the facts came back as "High gold prices drive the loan growth slump" (test 50, E-259). The figure
+# checks read numbers alone
+LEVEL = re.compile(r"(?i)\b(weak(?:er)?|low(?:er)?|falling|soft(?:er)?|high(?:er)?|strong(?:er)?|rising|firm(?:er)?) "
+                   r"((?:[a-z]+ ){0,2}?(?:prices?|demand|rupee|dollar|yields?|rates?|growth|costs?|inflation|sales|exports?|imports?))\b")
+LOW = ("weak", "low", "fall", "soft")
+WRONG_NIM = re.compile(r"(?i)\b(?:NIMs?|net interest margins?)\b[^.;]{0,30}profit as a share of (?:its |their )?sales")
+
+
+def levels(text):
+    return {(m[2].lower().removesuffix("s"), m[1].lower().startswith(LOW)): m[0] for m in LEVEL.finditer(str(text or ""))}
+
+
+def turned(s, pack):
+    """a level the facts give the other way round, and a lender's margin explained as a seller's"""
+    told = levels(" . ".join(str(r.get(k) or "") for r in pack.values() for k in ("text", *clear_copy.CONTEXT)))
+    text = " . ".join(clear_copy.lines(s))
+    out = [f"“{say}”: the facts say “{told[what, not low]}”" for (what, low), say in levels(text).items()
+           if (what, not low) in told and (what, low) not in told]
+    if WRONG_NIM.search(text):
+        out.append("a net interest margin is what a lender earns on loans minus what it pays, never a share of sales")
+    return out
+
+
+def context_figures(s, pack):
+    """the small figures of a cause the slide is asked to tell ("Stage 2 loans", "the next 1-2 quarters"): fact_pack kept that line because its
+    article says it, and the slide was refused for printing it (test 50, E-259). They join the values of the slide's fact, which the render reads"""
+    import edition
+    line = " ".join(v for c in cites(s) if c in pack for v in clear_copy.context(pack[c]).values())
+    new = [x for x in dict.fromkeys(edition.NUMBER.findall(line)) if x not in str(s.get("fact") or "").split()]
+    if new and s.get("fact"):
+        s["fact"] += ("" if " · values " in s["fact"] else " · values") + " " + " ".join(new)
 
 
 def blame(issue, slides):
@@ -733,6 +767,7 @@ TIGHT = [(re.compile(a, re.I), b) for a, b in (
     (r"\bsince the (?:year began|(?:start|beginning) of (?:the|this) year)\b", "this year"), (r"\bin order to\b", "to"), (r"\ba total of (?=[₹$€£\d])", ""),
     (r"\bdue to the fact that\b", "because"), (r"\bas well as\b", "and"),
     (r"\b(?<=second )(half\b.* than) in the first half\b", r"\1 the first"),
+    (r"^the (?:increase|rise|gain) is (?=\d)", "Up "), (r"^the (?:decrease|fall|drop|decline) is (?=\d)", "Down "),
     (r"\bahead of (?=(?:[\w'’-]+ ){0,3}(?:data|figures|results|earnings|meeting|decision|budget|vote|holidays?|report)\b)", "before "))]
 
 
@@ -1017,7 +1052,12 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
             print(f"slide {n}: its fact has no figures left for a table, so the body is a line of text")
     calls, used, keys = 0, {"input": 0, "output": 0}, []
     unchanged, start = set(), {n: json.loads(json.dumps(spec["slides"][n - 1])) for n in todo}
-    clear, unclear, said = clear_copy.on(slug), {}, {}      # unclear: clear_copy's lines; they steer one fix round, never fail the stage
+    clear, unclear, said = clear_copy.on(slug), {}, {}
+    if clear:
+        for n in todo:
+            context_figures(spec["slides"][n - 1], pack)
+        pack = clear_copy.told_once(spec["slides"], pack)
+    # unclear: clear_copy's lines; they steer one fix round, never fail the stage
     for rnd in range(1 + MAX_ROUNDS):
         ask_nums = todo if fails is None else sorted((set(fails) | (set(unclear) if rnd == 1 else set())) - unchanged)
         if not ask_nums:

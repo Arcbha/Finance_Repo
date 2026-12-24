@@ -171,7 +171,13 @@ def pack_rows(slug):
 # ------------------------------------------------------------------ prompts
 def explain(text):
     """the glossary terms a text uses, with the plain words to explain them by"""
-    return {t: p for t, p in terms().items() if find(t, text)}
+    gloss = terms()
+    return {t: p for t, p in gloss.items() if find(t, text) and not inside(t, text, gloss)}
+
+
+def inside(term, text, gloss):
+    """"margin" in "net interest margin", "Nifty" in "GIFT Nifty": the longer term is the one to explain"""
+    return any(term != u and term.lower() in u.lower() and find(u, text) for u in gloss)
 
 
 def find(term, text):
@@ -217,21 +223,25 @@ def is_gift(line):
     return line.startswith("GIFT Nifty")          # engine/gift_nifty.py's own sentence: market data, not a draft line
 
 
-def same(a, b):
+def same(a, b, subject=frozenset()):
     """two lines that say the same thing: most of the shorter one's words are in the other, or a long identical line"""
-    x, y = topic(a), topic(b)
+    x, y = topic(a) - subject, topic(b) - subject
     return min(len(x), len(y)) >= 3 and len(x & y) >= 0.75 * min(len(x), len(y)) and not (figs(a) ^ figs(b) and figs(a) and figs(b))
 
 
 def repeats(slides):
     """{n: [problem]}: a heading or line told again on a later slide, a body that says its own heading, dek or figure again"""
     out, seen = {}, []
+    # the post's own subject stands on most slides ("gold", "loan"): sharing it makes no two lines the same (test 50, E-259)
+    own = [topic(" ".join(lines(s))) for s in slides]
+    subject = {w for w in set().union(*own) if sum(w in x for x in own) > len(slides) / 2} if len(slides) >= 5 else set()
     for n, s in enumerate(slides, 1):
+        locked = {str(v) for v in (s.get("lockedCopy") or {}).values()}          # the plan's line: the words call may not change it
         ls = [x for x in lines(s) if not is_gift(x)]
         head = [str(x) for x in (s.get("heading"), s.get("dek")) if x]
         for x in ls:
             for m, y in seen:
-                if same(x, y):
+                if x not in locked and same(x, y, subject):
                     out.setdefault(n, []).append(f"“{x[:60]}” says slide {m} again (“{y[:50]}”): say something new")
                     break
         rows = s.get("block") == "rows"
@@ -269,8 +279,8 @@ def unexplained(slides, names=()):
         for t, plain in gloss.items():
             if t in done or not find(t, text):
                 continue
-            if any(t != u and t.lower() in u.lower() and find(u, text) for u in gloss):
-                continue                          # "Nifty" inside "GIFT Nifty": the longer term is the one to explain
+            if inside(t, text, gloss):
+                continue
             if n == 1:
                 continue                          # the cover raises the question; slide 2 on explains it
             done.add(t)
@@ -296,6 +306,25 @@ COMPANY = re.compile(r"\b(?:[A-Z][\w&]+ )+(?:Group|Holdings?|Industries|Investme
 WHOSE = re.compile(r"^(?:The (?:group|company|firm)\b|Its\b)")
 
 
+# "JPMorgan cites Manappuram's slower growth prospects" adds only "cites" to a fact that ends "citing slower growth prospects" (E-259)
+TELLS = re.compile(r"(?i)\b(?:cit(?:es?|ed|ing)|says?|said|expect\w*|anticipat\w*|estimat\w*|points? to|pointed to|believes?|sees?)\b")
+
+
+def told_once(slides, pack):
+    """two facts can carry one cause ("weak gold prices weigh on growth, NIM and asset quality"; "… on loan growth"): the first slide that
+    tells it keeps it. Offered to both, the second was asked for a new line twice and turned it round (test 50, E-259) → the pack"""
+    pack, seen = dict(pack), []
+    for s in slides[1:-1]:
+        for c in cited(s):
+            why = (pack.get(c) or {}).get("why")
+            has = topic(TELLS.sub(" ", why or ""))
+            if why and any(c != k and len(has & w) >= max(4, 0.5 * min(len(has), len(w))) for k, w in seen):
+                pack[c] = {k: v for k, v in pack[c].items() if k != "why"}
+            elif why:
+                seen.append((c, has))
+    return pack
+
+
 def one(n, s, pack):
     """one slide on its own: period of a % move, the cause and comparison its fact offers, its label"""
     out, text = [], " ".join(lines(s))
@@ -310,7 +339,7 @@ def one(n, s, pack):
     fact = " ".join(str(r.get("text") or "") for r in rows)
     here = content(text)
     for r in rows:
-        why = content(r.get("why")) - content(r.get("text"))
+        why = content(TELLS.sub(" ", r.get("why") or "")) - content(r.get("text"))
         if why and len(why & here) < max(1, round(0.25 * len(why))):
             out.append(f"the slide does not say why: fact {r['id']} gives the cause (“{r['why'][:90]}”)")
         cmp_ = r.get("compare") or ""

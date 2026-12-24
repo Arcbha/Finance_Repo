@@ -95,3 +95,47 @@ def test_a_row_with_a_size_and_no_figure_is_refused():
     row = lambda v: slide_build.problems(2, {"block": "rows", "rows": [{"name": "Index trackers", "value": v}]}, None, None, {}, [])  # noqa: E731
     assert any("size without its figure" in p for p in row("large estimated"))
     assert not any("size without its figure" in p for p in [*row("$320 million"), *row("Small retail shareholders"), *row("Strong quarter for exports")])
+
+
+GOLD = {"F02": {"id": "F02", "text": "Gold loan growth is seen moderating to 3% in Q3 FY27.", "why": "JPMorgan expects weak gold prices to weigh on loan growth over the next 1-2 quarters"},
+        "F04": {"id": "F04", "text": "Gold-loan lender shares had declined 7% to 17% quarter-to-date.", "why": "JPMorgan points to weak gold prices hitting growth, NIM and asset quality"},
+        "F07": {"id": "F07", "text": "JPMorgan downgraded Manappuram Finance to Neutral, citing slower growth prospects.", "why": "JPMorgan cites Manappuram's slower growth prospects"}}
+
+
+def test_a_level_is_never_turned_round():
+    """test 50 printed "High gold prices drive the loan growth slump"; its facts say weak ones do (E-259)"""
+    say = lambda t: slide_build.turned({"block": "para", "copy": [t]}, GOLD)  # noqa: E731
+    assert any("weak gold prices" in p for p in say("High gold prices drive the loan growth slump."))
+    assert not say("Low gold prices slow loan growth.") and not say("Higher interest rates press on lenders.")
+
+
+def test_a_lenders_margin_is_no_share_of_sales():
+    import clear_copy
+    assert slide_build.turned({"block": "para", "copy": ["Weak gold prices hit NIM (profit as a share of sales)."]}, {})
+    right = [{}, {"heading": "x", "copy": ["Weak gold prices hit NIM (net interest margin, what lenders earn on loans minus what they pay)."], "block": "para"}]
+    assert not clear_copy.unexplained(right)
+    assert "margin" not in clear_copy.explain("the net interest margin fell") and "margin" in clear_copy.explain("its margin fell")
+
+
+def test_a_cause_is_asked_of_one_slide_and_never_when_the_fact_says_it():
+    import clear_copy
+    spec = [{}, {"cite": "F04"}, {"cite": "F02"}, {"cite": "F07"}, {}]
+    pack = clear_copy.told_once(spec, GOLD)
+    assert "why" in pack["F04"] and "why" not in pack["F02"] and "why" in GOLD["F02"]
+    s = {"heading": "Manappuram Finance gets a lower rating", "block": "para", "cite": "F07", "copy": ["JPMorgan cut it to Neutral."]}
+    assert not any("does not say why" in p for p in clear_copy.one(4, s, GOLD))
+
+
+def test_a_small_figure_of_the_cause_may_be_printed():
+    s = {"cite": "F02", "fact": "F02 | Gold loan growth is seen moderating to 3% · values 3%", "heading": "x", "block": "para", "copy": ["Weak gold prices may slow lending for the next 1-2 quarters."]}
+    asked = lambda: [p for p in slide_build.problems(3, s, None, None, GOLD, []) if "fact" in p and ("figure(s)" in p or "outside" in p)]  # noqa: E731
+    assert asked()
+    slide_build.context_figures(s, GOLD)
+    assert not asked()
+
+
+def test_the_posts_own_subject_makes_no_two_lines_the_same():
+    import clear_copy
+    heads = ["Gold loan shares fall this quarter", "Gold loan lenders keep a thinner cushion this quarter", "Gold loan costs climb", "Gold loan auctions cover debt", "Gold loan borrowers wait"]
+    assert not clear_copy.repeats([{"heading": h} for h in heads])
+    assert clear_copy.repeats([{"heading": h} for h in [*heads, "Gold loan lenders keep a much thinner cushion"]])
