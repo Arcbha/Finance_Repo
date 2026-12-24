@@ -371,13 +371,52 @@ MARGIN = re.compile(r"(?<!profit )(?<!Profit )(?<!interest )(?<!Interest )(?<!sa
                     r"(?! (?:call|trading|fund|requirement|money|account|loan|of safety))(?! (?:money|call)s)")
 
 
+# a first word that is an everyday word or a whole business house: "State governments", "the Adani group" are no short names. The check
+# still asks the writer about these
+SHARED = set("state bank indian india national life general united power oil coal union central new one great eastern western northern "
+             "southern steel gold premier star sun max apollo tata adani reliance bajaj mahindra aditya birla godrej jindal hinduja".split())
+
+
+def whole_names(spec):
+    """"Belrise manufacturing profit margin" → "Belrise Industries manufacturing profit margin": three calls left the short name in a row's
+    label and test 35 stopped on it. And "its shareholders" under a heading that names only another company belong to the post's own:
+    "AE Group keeps more of its sales as profit. Its shareholders …" meant Belrise Industries' (E-229) → [what changed]"""
+    import carousel
+    brands = [b for c in (spec.get("practical") or {}).get("companies") or [] if len((b := carousel.LEGAL.sub("", str(c)).strip()).split()) > 1]
+    out = []
+
+    def whole(v):
+        if isinstance(v, str):
+            for b in brands:
+                if b.split()[0].lower() not in SHARED:       # "Vedanta Oil" and "the Belrise group" name something else
+                    v = re.sub(carousel.alone(b).pattern + r"(?!\s+(?:[A-Z]|(?:group|family|companies|promoters?)\b))", " ".join(b.split()[:2]), v)
+            return v
+        return [whole(x) for x in v] if isinstance(v, list) else {k: whole(x) for k, x in v.items()} if isinstance(v, dict) else v
+    for n, s in enumerate(spec["slides"][:-1], 1):
+        if n == 1:
+            continue                            # the cover's lines are the cover call's
+        for k in ("kicker", "heading", "dek", "copy", "rows", "bullets", "items", "lockedCopy"):
+            if k in s and (new := whole(s[k])) != s[k]:
+                s[k] = new
+                out.append(f"slide {n}: a company's whole name")
+        dek, short = str(s.get("dek") or ""), " ".join(brands[0].split()[:2]) if len(brands) == 1 else ""
+        its = re.search(r"\b[Ii]ts (shareholders|investors)\b", dek) if short else None
+        if its and re.search(r"\b[A-Z][\w&]* (?:Group|Holdings?|Investments)\b", str(s.get("heading") or "")) \
+                and short not in f"{s.get('heading')} {dek[:its.start()]}":
+            s["dek"] = f"{dek[:its.start()]}{short} {its[1]}{dek[its.end():]}"
+            if (s.get("lockedCopy") or {}).get("dek") == dek:
+                s["lockedCopy"]["dek"] = s["dek"]
+            out.append(f"slide {n}: whose {its[1]}")
+    return out
+
+
 def plain_terms(slug, spec, pack, allowed):
     """terms the render's Edition copy check wants explained, put right by code (E-198) → [what changed]"""
     import edition
     import fact_pack
     import fig_meaning
     import next_day
-    done = next_day.apply(spec["slides"], slug)
+    done = next_day.apply(spec["slides"], slug) + whole_names(spec)
 
     def plain(v):
         if isinstance(v, str):
