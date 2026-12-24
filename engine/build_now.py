@@ -360,6 +360,9 @@ def save_card(rid, r):
         print(f"· card not made: {type(exc).__name__}: {exc}")
 
 
+SETUP_TRIES = 3
+
+
 def finish(rid, outcome):
     p = Q / f"{rid}.json"
     r = json.loads(p.read_text())
@@ -385,7 +388,13 @@ def finish(rid, outcome):
                      error=f"{pause.rstrip('.')} · Retry after {retry_at:%H:%M} IST.")
         elif state.get("error"):
             r.update(status="failed", error=state["error"])
-    if r["status"] == "running":
+    if r["status"] == "running" and outcome == "skipped" and r.get("setup_failed", 0) < SETUP_TRIES:
+        # the tools never came up (a hung apt mirror), so the studio step was skipped: nothing ran, nothing was bought. The first retry is
+        # due at once, so the workflow's last step starts it on a fresh machine; later ones wait for the half-hourly check (E-257)
+        retry_at = datetime.now(IST) + timedelta(minutes=5 if r.get("setup_failed") else 0)
+        r.update(status="limited", setup_failed=r.get("setup_failed", 0) + 1, retry_at=retry_at.isoformat(timespec="seconds"),
+                 error=f"The build machine's set-up failed before the studio started. Nothing was bought. Retry after {retry_at:%H:%M} IST.")
+    elif r["status"] == "running":
         reset = Path("/tmp/codex_studio_reset")
         if reset.is_file():
             try:
@@ -434,8 +443,8 @@ def finish(rid, outcome):
     try:
         from carousel_usage import record
         record(rid, r, Path(os.environ.get("RUNNER_TEMP", "/tmp")), _cost_file())
-    except (OSError, ValueError, TypeError, KeyError) as exc:
-        print(f"· analytics not recorded: {type(exc).__name__}")
+    except Exception as exc:  # noqa: BLE001 — a report never fails a post: PIL was missing and test 47 stayed "running" for hours (E-257)
+        print(f"· analytics not recorded: {type(exc).__name__}: {exc}")
     note = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "run-cost-note"      # spend beside the error, never inside it
     if note.is_file() and note.read_text().strip():
         r["cost_note"] = [x.strip() for x in note.read_text().splitlines() if x.strip()][:6]

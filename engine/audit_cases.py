@@ -60,6 +60,7 @@ CASES = {
     "R42": "a redo of the slide words opens a saved slide whose sentence lost its figure, though every older check passes it",
     "R43": "“declined 7%” is a figure, never a day in December, wherever dates are read",
     "R44": "a plan with one long dek sentence, or a term the post already used on its follow slide: settled without another plan call",
+    "R45": "the build machine's set-up hangs before the studio starts: the request is due again at once, not after three hours",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -106,6 +107,8 @@ KNOWN = {
     "R43": ["test_plan_first_answer.py::test_declined_is_no_month"],
     "R44": ["test_plan_first_answer.py::test_a_dek_sentence_past_its_words_is_settled_by_code",
             "test_plan_first_answer.py::test_the_follow_slide_does_not_explain_what_the_post_was_about"],
+    "R45": ["test_build_setup.py::test_a_failed_set_up_is_tried_again_in_minutes", "test_build_setup.py::test_it_is_not_tried_for_ever",
+            "test_build_setup.py::test_a_studio_step_that_failed_is_still_a_failure"],
 }
 
 
