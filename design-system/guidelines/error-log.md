@@ -2264,6 +2264,11 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - **Cause:** a repeat always went to the later slide. The review had written slide 2 a new dek without the phrase, so its own words already settled the repeat, but nothing looked there.
 - **Rule:** a repeated idea belongs to the slide whose finished words from the review drop it (`repair_round.leaves_out`); code prints them. A reader complaint about slide 3's follow line, which no repair could reach, puts the plain "Follow The Rupee Magazine" there (`plain_follow`). Test: `engine/test_repair_round.py`.
 
+## E-240 · 2026-12-24 · Seedream's empty balance failed the art stage instead of making it wait
+
+- **Symptom:** test 33's fifth run (premarket-2026-12-17-v2) stopped at the art stage at 13:51 IST: "Seedream returned HTTP 403 · check BytePlus billing and available credits" for slides 3, 5 and 6, and the run counted as a failed attempt.
+- **Cause:** `provider_ready.OUTAGE` knew DeepSeek's empty balance (HTTP 402) but not Seedream's, which BytePlus sends as a 403 with a balance code; the stage read it as a failure of the work.
+- **Rule:** the balance wording `seedream.py` prints for that 403 is an outage: the stage waits and runs again alone after a top-up (the growing pauses of `WAITS_MIN`), with no new attempt. A 403 for model activation or permissions stays a failure. Test: `engine/test_provider_wait.py`.
 ## E-236 · 2026-12-24 · Correct facts were dropped, so one fact filled two slides and every review found it told twice
 
 - **Symptom:** evening-2026-12-21-v3 stopped at its last review in tests 37, 38 and 39, each time on another repeat of the same deal.

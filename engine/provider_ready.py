@@ -48,6 +48,7 @@ OUTAGE = re.compile(
     r"reached (its|their) limits?\b|\bat its (usage )?limit\b|accounts are unavailable|budget_exhausted"
     r"|HTTP (Error )?(402|408|425|429|5\d\d)\b|\(HTTP (402|408|425|429|5\d\d)\)"
     r"|could not be reached|did not answer|took longer than 20 minutes|outcome is unknown|no task id came back"
+    r"|check BytePlus billing and available credits"  # the balance ran out (HTTP 403, E-240): a top-up, then the stage alone runs
     r"|made the picture but its download failed"      # paid, its link saved: the next try fetches it, nothing is bought
     r"|upstream completion unknown|completion unknown|\btimed out\b|\bTimeoutError\b|\bURLError\b|\bConnection(Refused|Reset|Aborted)?Error\b"
     r"|\bRemoteDisconnected\b|: limit$", re.I | re.M)

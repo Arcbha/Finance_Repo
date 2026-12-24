@@ -18,9 +18,11 @@ OUT = ["Seedance: Seedance returned HTTP 429 · check the project's rate limit o
        "RuntimeError: Flash timeout, upstream completion unknown. No automatic replay.", "DeepSeek Flash did not answer (HTTP 402)",
        "option a: Seedream failed — Seedream did not answer after the request was sent.",
        "option a: Seedream failed — Seedream made the picture but its download failed 4 times (IncompleteRead); the link is kept in the sent note.",
+       "slide 3: Seedream failed: Seedream returned HTTP 403 · check BytePlus billing and available credits.",
        "paid_calls.Unresolved: slides: this deepseek request already left at 09:00 and its outcome is unknown; not sent again in this run"]
 OURS = ["slide 4: 40 words on the slide (≤ 38)", "✗ seamless loop (cycle) · seam 4.1×", "Seedream returned HTTP 400.",
-        "slide 5: 503 words", "Seedream returned HTTP 401 · check the repository secret.", "slide 2: the 5 % limit is reached at ₹429",
+        "slide 5: 503 words", "Seedream returned HTTP 401 · check the repository secret.",
+        "Seedream returned HTTP 403 · check BytePlus billing, model activation and project permissions.", "slide 2: the 5 % limit is reached at ₹429",
         "Review held (no call): audit.txt is not PASS", "Claude sonnet cold-reader did not complete. Check the Claude account pool."]
 
 
