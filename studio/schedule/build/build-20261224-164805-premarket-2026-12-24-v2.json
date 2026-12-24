@@ -3,7 +3,7 @@
   "kind": "premarket",
   "note": "",
   "added": "2026-12-24T16:48:05+05:30",
-  "status": "running",
+  "status": "limited",
   "by": "chat",
   "controller_test": true,
   "controller_redo": "slides",
@@ -11,8 +11,8 @@
   "started": "2026-12-24T17:11:38+05:30",
   "attempts": 2,
   "provider": "studio",
-  "retry_at": "2026-12-24T17:06:11+05:30",
-  "finished": "2026-12-24T16:56:20+05:30",
+  "retry_at": "2026-12-24T17:33:02+05:30",
+  "finished": "2026-12-24T17:13:11+05:30",
   "cost": {
     "session_pct": 1.0,
     "weekly_pct": 0.0,
@@ -41,7 +41,7 @@
   },
   "cost_note": [
     "Whole post, every run so far: 1 worker stages · 0 Flash calls in them · $0.00 (yardstick $0.20 a post)",
-    "This run: 2 DeepSeek request(s) · 9,188 tokens · about $0.001",
+    "This run: 0 DeepSeek request(s) · 0 tokens · about $0.000",
     "Whole post, every run so far — premarket-2026-12-24-v2: DeepSeek $0.005 of $0.20 · tier normal"
   ],
   "card": {
@@ -56,7 +56,7 @@
         "selection": "reused",
         "facts": "reused",
         "plan": "reused",
-        "slides": "fresh",
+        "slides": "reused",
         "copy": "fresh",
         "creative": "fresh",
         "layout": "fresh",
@@ -70,34 +70,30 @@
         "certify": "not reached",
         "done": "not reached"
       },
-      "began": "slides",
+      "began": "copy",
       "reach": 10,
       "first_pass": [
-        5,
-        5
+        4,
+        4
       ],
       "use": {
-        "deepseek_calls": 2,
-        "deepseek_tokens": 9188,
+        "deepseek_calls": 0,
+        "deepseek_tokens": 0,
         "sol_calls": 0,
         "opus_calls": 1,
         "review_calls": 0,
-        "claude_pct": 1.0,
+        "claude_pct": null,
         "codex_pct": 0,
         "commands": 0,
         "pictures": 0,
         "pictures_usd": 0,
         "clips": 0,
         "video_usd": 0,
-        "usd": 0.0014,
-        "minutes": 4.4
+        "usd": 0,
+        "minutes": 1.6
       },
       "floor": [],
       "per": {
-        "slides": {
-          "tokens": 9188,
-          "usd": 0.0014
-        },
         "copy": {
           "tokens": 0,
           "usd": 0
@@ -117,64 +113,56 @@
       }
     },
     "previous": {
-      "run": "build-20261224-122152-premarket-2026-12-17-v2",
-      "slug": "premarket-2026-12-17-v2",
+      "run": "build-20261224-042835-premarket-2026-12-18-v2",
+      "slug": "premarket-2026-12-18-v2",
       "status": "failed",
-      "stopped": "dry",
+      "stopped": "loop",
       "stages": {
         "readiness": "fresh",
         "market": "fresh",
         "selection": "reused",
         "facts": "reused",
         "plan": "reused",
-        "slides": "fresh",
+        "slides": "reused",
         "copy": "fresh",
-        "creative": "fresh",
+        "creative": "reused",
         "layout": "fresh",
-        "dry": "failed",
-        "options": "not reached",
-        "pick": "not reached",
-        "art": "not reached",
-        "render": "not reached",
-        "loop": "not reached",
-        "review": "not reached",
+        "dry": "fresh",
+        "options": "fresh",
+        "pick": "fresh",
+        "art": "fresh",
+        "render": "fresh",
+        "loop": "failed",
+        "review": "failed",
         "certify": "not reached",
         "done": "not reached"
       },
-      "began": "slides",
-      "reach": 9,
+      "began": "copy",
+      "reach": 14,
       "first_pass": [
-        4,
-        5
+        7,
+        9
       ],
       "use": {
-        "deepseek_calls": 2,
-        "deepseek_tokens": 2737,
+        "deepseek_calls": 3,
+        "deepseek_tokens": 8492,
         "sol_calls": 0,
-        "opus_calls": 1,
-        "review_calls": 0,
-        "claude_pct": 1.0,
+        "opus_calls": 0,
+        "review_calls": 1,
+        "claude_pct": 0.0,
         "codex_pct": 0,
         "commands": 0,
-        "pictures": 0,
-        "pictures_usd": 0,
-        "clips": 0,
-        "video_usd": 0,
-        "usd": 0.0003,
-        "minutes": 7.8
+        "pictures": 8,
+        "pictures_usd": 0.158,
+        "clips": 2,
+        "video_usd": 0.0892,
+        "usd": 0.2487,
+        "minutes": 13.5
       },
       "floor": [],
       "per": {
-        "slides": {
-          "tokens": 2737,
-          "usd": 0.0003
-        },
         "copy": {
           "tokens": 0,
-          "usd": 0
-        },
-        "creative": {
-          "tokens": 23852,
           "usd": 0
         },
         "layout": {
@@ -184,12 +172,36 @@
         "dry": {
           "tokens": 0,
           "usd": 0
+        },
+        "options": {
+          "tokens": 0,
+          "usd": 0.048
+        },
+        "pick": {
+          "tokens": 0,
+          "usd": 0
+        },
+        "art": {
+          "tokens": 0,
+          "usd": 0.11
+        },
+        "render": {
+          "tokens": 0,
+          "usd": 0
+        },
+        "loop": {
+          "tokens": 0,
+          "usd": 0.0892
+        },
+        "review": {
+          "tokens": 48330,
+          "usd": 0
         }
       }
     },
     "post": {
-      "attempts": 8,
-      "tests": 2,
+      "attempts": 9,
+      "tests": 3,
       "finished": false,
       "outcome": "",
       "slugs": [
@@ -210,7 +222,7 @@
         "clips": 2,
         "video_usd": 0.1766,
         "usd": 0.3706,
-        "minutes": 43.5
+        "minutes": 42.2
       },
       "unknown": [
         "1 build(s) whose Codex share"
@@ -219,8 +231,8 @@
         "codex_pct"
       ]
     },
-    "verdict": "Inconclusive",
-    "why": "got 1 step(s) further, dearer over the 2 paid step(s) both ran",
+    "verdict": "Regressed",
+    "why": "stopped 4 step(s) earlier, no paid step ran in both, so cost can't be compared",
     "per_finished": {
       "days": 7,
       "finished": 1,
@@ -254,10 +266,10 @@
   "scorecard": {
     "slug": "premarket-2026-12-24-v2",
     "run": "build-20261224-164805-premarket-2026-12-24-v2",
-    "steps": 8,
+    "steps": 10,
     "first_pass": 8,
     "first_steps": 8,
-    "retries": 0,
+    "retries": 2,
     "fallbacks": 0,
     "flags": [],
     "providers": {
@@ -265,13 +277,6 @@
         "calls": 1,
         "tokens": 24091,
         "pct": 1.0,
-        "usd": 0.0,
-        "unread": 0
-      },
-      "deepseek": {
-        "calls": 2,
-        "tokens": 9188,
-        "pct": 0.0,
         "usd": 0.0,
         "unread": 0
       }
@@ -282,25 +287,22 @@
     "desk": "—",
     "usd": 0.0,
     "consumption": {
-      "measured": {
-        "deepseek tokens": 9188,
-        "claude tokens": 24091,
-        "claude session %": 1.0
-      },
+      "measured": {},
       "estimated": {},
       "unavailable": [
         "codex session % (1 reading(s))"
       ]
     },
-    "requests": "deepseek 2 = 2 · opus 1 = 1"
+    "requests": "opus 1 called, not metered"
   },
   "post_total": {
-    "runs": 8,
-    "test_runs": 2,
+    "runs": 9,
+    "test_runs": 3,
     "finished": false,
     "phases": {
       "first-build": 4,
-      "cover-selection": 4
+      "cover-selection": 4,
+      "continuation": 1
     },
     "unmetered_runs": 0,
     "providers": {
@@ -328,7 +330,7 @@
         "turns": 4,
         "tokens": 52478,
         "session_pct": 2.0,
-        "not_read": 7
+        "not_read": 8
       },
       "deepseek": {
         "requests": 22,
@@ -361,7 +363,7 @@
   },
   "tokens": {
     "lifetime": {
-      "attempts": 2,
+      "attempts": 3,
       "tokens": 65488,
       "models": {
         "sol": {
@@ -400,10 +402,13 @@
           "sol": 17538
         },
         "slides": {
-          "deepseek": 14956
+          "deepseek": 5768
         },
         "creative": {
           "opus": 24091
+        },
+        "not placed": {
+          "deepseek": 9188
         }
       },
       "repair_tokens": 0,
@@ -411,13 +416,13 @@
         0,
         0
       ],
-      "usd": 0.0047,
+      "usd": 0.0033,
       "commands": 0,
       "commands_unread": 0,
       "unread": 0
     },
     "since_fresh": {
-      "attempts": 2,
+      "attempts": 3,
       "tokens": 65488,
       "models": {
         "sol": {
@@ -456,10 +461,13 @@
           "sol": 17538
         },
         "slides": {
-          "deepseek": 14956
+          "deepseek": 5768
         },
         "creative": {
           "opus": 24091
+        },
+        "not placed": {
+          "deepseek": 9188
         }
       },
       "repair_tokens": 0,
@@ -467,10 +475,11 @@
         0,
         0
       ],
-      "usd": 0.0047,
+      "usd": 0.0033,
       "commands": 0,
       "commands_unread": 0,
       "unread": 0
     }
-  }
+  },
+  "error": "A provider was out: options waiting option a: Seedream failed — Seedream returned HTTP 403 · check BytePlus billing and available credits.. Work is saved, only this stage runs again. Retry after 17:33 IST."
 }
