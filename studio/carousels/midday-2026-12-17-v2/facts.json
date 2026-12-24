@@ -1,37 +1,39 @@
 {
  "slug": "midday-2026-12-17-v2",
- "at": "2026-12-24T19:02:20",
+ "at": "2026-12-24T20:06:59",
  "facts": [
   {
-   "id": "F01",
-   "text": "Gold-loan stocks fell 7% to 17% quarter-to-date, against the Nifty's gain of about 16% over the same period, as of 17 December 2026.",
-   "who": "Indian retail investors in gold-loan NBFC stocks",
+   "text": "Gold-loan lender shares had declined 7% to 17% quarter-to-date, significantly underperforming the Nifty's approximately 16% gain over the same period.",
+   "who": "Indian retail investors holding gold-loan stocks",
    "sources": [
     "S01"
    ],
-   "why": "JPMorgan flagged weak gold prices weighing on gold-loan lenders' growth, margins and asset quality.",
+   "why": "Weak gold prices weighed on growth, margins and asset quality of gold-loan lenders, JPMorgan said.",
+   "background": "Gold-loan lenders lend against gold; JPMorgan covers Muthoot Finance, Manappuram Finance and IIFL Finance.",
    "figures": [
     "16%",
     "17%",
     "7%"
    ],
-   "verified_in": [],
+   "verified_in": [
+    "S01"
+   ],
    "cited": [
     "S01"
    ],
-   "status": "DROPPED",
-   "reason": "no_match"
+   "status": "OK",
+   "reason": "article"
   },
   {
-   "id": "F02",
-   "text": "Gold AUM growth across NBFCs under JPMorgan's coverage is expected to moderate to 3% quarter-on-quarter in Q3 FY27.",
-   "who": "Investors tracking gold-loan NBFC loan book growth",
+   "text": "JPMorgan expects gold AUM growth across the NBFCs under its coverage to moderate to 3% quarter-on-quarter in Q3 FY27, compared with 10% quarter-on-quarter during the first half of FY27.",
+   "who": "Indian retail investors in gold-loan NBFCs",
    "sources": [
     "S01"
    ],
-   "why": "JPMorgan expects weak gold prices to weigh on growth and margins for 1-2 quarters.",
-   "background": "JPMorgan covers Muthoot Finance, Manappuram Finance and IIFL Finance; AUM is the gold-backed loan book.",
+   "why": "Stronger US dollar, inflation concerns and expected US Fed rate hike in January.",
+   "background": "JPMorgan covers gold-loan NBFCs including Muthoot Finance, Manappuram Finance and IIFL Finance.",
    "figures": [
+    "10%",
     "3%"
    ],
    "verified_in": [
@@ -44,13 +46,12 @@
    "reason": "article"
   },
   {
-   "id": "F03",
-   "text": "JPMorgan expects credit costs at gold-loan NBFCs to rise to 1.5% in the second half of FY27, up 0.27 percentage points over the first half of FY27.",
-   "who": "Gold-loan NBFC investors watching asset quality",
+   "text": "JPMorgan expects credit costs to rise to 1.5% in the second half of FY27, an increase of 0.27 percentage points over the first half.",
+   "who": "Indian retail investors in gold-loan NBFCs",
    "sources": [
     "S01"
    ],
-   "why": "JPMorgan sees higher Stage 2 and Stage 3 loans and higher loan-to-value ratios as gold prices fall.",
+   "why": "JPMorgan cited an expected increase in Stage 2 and Stage 3 loans and higher loan-to-value ratios.",
    "figures": [
     "0.27",
     "1.5%"
@@ -65,16 +66,15 @@
    "reason": "article"
   },
   {
-   "id": "F04",
-   "text": "MCX gold rose 1.7% to ₹1,26,494 per 10 grams on 17 December 2026, an intraday price by 0454 GMT.",
-   "who": "Gold-loan borrowers and investors",
+   "text": "On the MCX, gold prices rose 1.7% to ₹1,26,494 per 10 grams on 17 December 2026.",
+   "who": "Indian retail investors tracking gold prices",
    "sources": [
     "S01"
    ],
-   "why": "Bargain-hunting after a two-week low and a weaker dollar index supported gold prices on Thursday.",
-   "compare": "A two-week low touched in the previous session",
+   "why": "Bargain-hunting after a two-week low and a softer dollar supported gold, the report said.",
+   "background": "MCX is India's multi-commodity exchange; its gold price is quoted per 10 grams.",
+   "compare": "A two-week low in the previous session",
    "figures": [
-    "0454",
     "1.7%",
     "10",
     "126494"
@@ -89,13 +89,12 @@
    "reason": "article"
   },
   {
-   "id": "F05",
-   "text": "Markets priced an 83% probability of a US Fed rate hike in January, per CME FedWatch, as of 17 December 2026.",
-   "who": "Gold-loan investors tracking gold price risk",
+   "text": "Markets were pricing in an 83% probability of a US rate hike in January, according to the CME FedWatch Tool.",
+   "who": "Indian retail investors tracking global interest rates",
    "sources": [
     "S01"
    ],
-   "why": "Strong US spending and persistent inflation kept expectations of another Fed rate increase in January.",
+   "why": "US retail sales were unchanged in November while spending elsewhere stayed strong, the report said.",
    "figures": [
     "83%"
    ],
@@ -109,14 +108,12 @@
    "reason": "article"
   },
   {
-   "id": "F06",
-   "text": "JPMorgan cut Manappuram Finance to Neutral from Overweight and cut its price target to ₹300 from ₹395.",
-   "who": "Manappuram Finance shareholders",
+   "text": "JPMorgan downgraded Manappuram Finance to Neutral from Overweight, citing slower growth prospects, and cut its price target to ₹300 from ₹395.",
+   "who": "Manappuram Finance shareholders and retail investors",
    "sources": [
     "S01"
    ],
    "why": "JPMorgan cited slower growth prospects for Manappuram Finance.",
-   "compare": "The prior price target of ₹395",
    "figures": [
     "300",
     "395"
@@ -131,16 +128,14 @@
    "reason": "article"
   },
   {
-   "id": "F07",
-   "text": "JPMorgan maintained Overweight on IIFL Finance with a target of ₹740 (39% upside) and on Muthoot Finance with a target of ₹3,200 (over 27% upside), as of 17 December 2026.",
-   "who": "IIFL Finance and Muthoot Finance shareholders",
+   "text": "JPMorgan maintained its Overweight rating on IIFL Finance with a price target of ₹740, indicating 39% upside potential.",
+   "who": "IIFL Finance shareholders and retail investors",
    "sources": [
     "S01"
    ],
-   "why": "JPMorgan views the recent share price correction as a buying opportunity in select gold lenders.",
+   "why": "JPMorgan said the recent decline in gold-loan stocks created an attractive buying opportunity.",
+   "background": "IIFL Finance is a gold-loan NBFC; JPMorgan sees the recent share price correction as an opportunity.",
    "figures": [
-    "27%",
-    "3200",
     "39%",
     "740"
    ],
@@ -154,17 +149,16 @@
    "reason": "article"
   },
   {
-   "id": "F08",
-   "text": "Gold prices, judged by the dollar index near a 21-month high, could fall around 10% quarter-on-quarter in the December quarter, JPMorgan estimates.",
-   "who": "Gold-loan borrowers facing top-up calls",
+   "text": "JPMorgan retained its Overweight recommendation on Muthoot Finance with a target price of ₹3,200, implying an over 27% upside.",
+   "who": "Muthoot Finance shareholders and retail investors",
    "sources": [
     "S01"
    ],
-   "why": "Stronger US dollar and Fed rate hike expectations weighed on gold prices, JPMorgan said.",
-   "compare": "A 21-month high, roughly, in the dollar index",
+   "why": "JPMorgan said the recent decline in gold-loan stocks created an attractive buying opportunity.",
+   "background": "Muthoot Finance is a gold-loan NBFC; JPMorgan remains constructive on the gold-lending sector long term.",
    "figures": [
-    "10%",
-    "21"
+    "27%",
+    "3200"
    ],
    "verified_in": [
     "S01"
@@ -177,10 +171,10 @@
   }
  ],
  "usage": {
-  "input_tokens": 1706,
+  "input_tokens": 170,
   "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "output_tokens": 1003,
+  "cache_read_input_tokens": 1536,
+  "output_tokens": 1048,
   "service_tier": "standard",
   "output_tokens_details": {
    "thinking_tokens": 0,
