@@ -1,12 +1,15 @@
 | key | fact (as it goes on screen) | who | source 1 | source 2 | status |
 |---|---|---|---|---|---|
-| F01 | Patanjali Foods' board will meet on January 4, 2027, to consider revised terms for its share buyback. | Patanjali Foods shareholders | S01 | — | HOLD |
-| F02 | Patanjali Foods had proposed to buy back shares worth up to ₹965 crore at a maximum price of ₹400 per share (compare: The buyback size equaled 9.98% of paid-up equity capital and free reserves). | Patanjali Foods shareholders | S01 | — | OK |
-| F03 | Patanjali Foods shares fell as much as 5.34% to a low of ₹294.60 on the BSE on Monday, December 21, 2026 (compare: The stock traded 1.45% lower at ₹306.90 at 10:36 AM). | Patanjali Foods shareholders | S01 | — | OK |
-| F04 | Brent crude climbed 0.6% to $90.54 a barrel on Monday, December 21, 2026. | Indian investors | S03 | — | OK |
-| F05 | India's retail inflation accelerated to 6.17% in November 2026, exceeding the RBI's 2%-6% tolerance band for a second straight month. | Indian investors and borrowers | S04 | — | DROPPED |
-| F06 | Belrise Industries shares ended Monday's session, December 21, 2026, up 15.6% at ₹279, the stock's biggest single-day gain since listing. | Belrise Industries shareholders | S06 | — | OK |
-| F07 | Belrise Industries agreed to acquire Spanish aerostructures maker AE Group (Aercal) for approximately ₹900 crore in an all-cash deal. | Belrise Industries shareholders | S06 | — | DROPPED |
+| F01 | Retail inflation accelerated to 6.17% in November, exceeding the RBI's 2%-6% tolerance band for a second straight month. | Indian bond investors and savers | S04 | — | OK |
+| F02 | Brent crude climbed 0.6% to $90.54 a barrel on Monday, 21 December 2026 (compare: After rallying more than 6% last week). | Indian importers and bond traders | S03 | — | OK |
+| F03 | Patanjali Foods put its ₹965 crore share buyback on hold on 18 December 2026. | Patanjali Foods shareholders | S01 | — | OK |
+| F04 | Patanjali Foods' board will meet on 4 January 2027 to consider revised terms for the share buyback. | Patanjali Foods shareholders | S01 | — | OK |
+| F05 | Patanjali Foods had proposed to buy back shares worth up to ₹965 crore at a maximum price of ₹400 per share (compare: Up to 2.41 crore shares, or 2.22% of paid-up equity capital as of 15 December 2026). | Patanjali Foods shareholders | S01 | — | OK |
+| F06 | Belrise Industries shares ended Monday's session on 21 December 2026 up 15.6% at ₹279, the stock's biggest single-day gain since listing. | Belrise Industries investors | S06 | — | OK |
+| F07 | Belrise Industries agreed to acquire AE Group (Aercal), a Spanish aerostructures manufacturer, for approximately ₹900 crore in an all-cash deal. | Belrise Industries investors | S06 | — | OK |
+| F08 | Pernod Ricard India confidentially filed its draft IPO papers with Sebi and the BSE and NSE on 21 December 2026. | Investors in Indian alcoholic beverages | S07 | — | OK |
+| F09 | Gold has lost about 15% this year, heading for its worst annual performance since 2013. | Gold investors | S05 | — | OK |
+| F10 | Spot gold rose 0.1% to $3,662.08 an ounce on 21 December 2026. | Gold investors | S05 | — | OK |
 
 - S01 — https://www.livemint.com/market/stock-market-news/patanjali-foods-shares-hit-fresh-52-week-low-as-rs-965-crore-buyback-put-on-hold-check-next-board-meeting-date-11797830091507.html
 - S02 — https://economictimes.indiatimes.com/markets/stocks/news/patanjali-foods-among-7-stocks-that-hit-52-week-low-and-slipped-up-to-24-in-a-month/slideshow/136921105.cms
