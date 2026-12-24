@@ -1,69 +1,41 @@
 {
- "at": "2026-12-24T02:36:31+00:00",
- "req": "build-20261224-075112-premarket-2026-12-24",
- "attempt": "51490722590.1",
+ "at": "2026-12-24T03:32:43+00:00",
+ "req": "build-20261224-085351-premarket-2026-12-24",
+ "attempt": "51500084696.1",
  "asked": true,
  "stages": {
   "review": {
    "status": "done",
    "fixed": [
-    "slide 3: dek rewritten",
-    "slide 4: copy rewritten"
+    "slide 2: dek rewritten in the review's own words",
+    "slide 3: dek, copy rewritten in the review's own words",
+    "slide 5: dek rewritten in the review's own words",
+    "slide 6: rows rewritten in the review's own words"
    ],
    "left": [
     {
-     "owner": "art or engine",
-     "slide": 3,
-     "what": "desk: Recompose the picture so the whole mitt and ball show clearly in a new pose, fully inside the picture band, in place of the cut-off orange sliver. Keep the follow footer.",
-     "drop": []
-    },
-    {
-     "owner": "art or engine",
-     "slide": 7,
-     "what": "desk: Regenerate the picture with no lettering on the building or banner, removing 'FEDERAL BANAL BANK' and 'UNITED STATES FEDERAL BANK'. Replace the body with: 'Markets put 85% odds on a January hike of at least 0.25 percentage points.'",
-     "drop": []
-    },
-    {
      "owner": "copy",
      "slide": 2,
-     "what": "reader: “GIFT Nifty (overnight Nifty futures) was at 25,472.50, -0.06% vs previous close of 25,488.00 in futures.” — It jumps from US growth to Nifty futures without saying whether the two are connected, and the trailing 'in futures' is hard to parse.",
+     "what": "reader: “GIFT Nifty (overnight Nifty futures) was at 25,472.50, -0.06% vs previous close of 25,488.00 in futures.” — It jumps from US growth to an Indian futures level without saying whether the two are connected, and the trailing 'in futures' is hard to parse.",
      "drop": []
     },
     {
      "owner": "copy",
-     "slide": 7,
-     "what": "reader: “Hotter-than-expected inflation left 85% odds of a January hike of at least 0.25 percentage points.” — It does not say which inflation or which month was hotter than expected, and it seems to clash with slide 4, where US inflation slows. [repair refused: adds: 43 words on the slide (≤ 38)]",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 7,
-     "what": "reader: “FEDERAL BANAL BANK” — The banner in the picture is garbled, and 'United States Federal Bank' on the building does not match the Fed described as the US central bank. [repair refused: adds: 43 words on the slide (≤ 38)]",
-     "drop": []
-    },
-    {
-     "owner": "animation",
      "slide": 1,
-     "what": "cover loop: fail: the mitt's fingers fold over the ball and reopen as planned against a still backdrop, but the cover shows faint see-through copies of the fingers and glove edge beside the mitt, which read as half-objects left behind. [no new clip: other findings are open]",
-     "drop": []
-    },
-    {
-     "owner": "engine",
-     "slide": null,
-     "what": "still open: ✗ Cover motion reviewed",
+     "what": "reader: “India opens today with the news in hand.” — I had to decode 'opens ... with the news in hand' as Indian markets starting trade already knowing the US figure. [repair refused: the new dek does not fit where the old one stood]",
      "drop": []
     }
    ],
    "asked": true,
-   "retry": false,
+   "retry": true,
    "seen": {
-    "01.mp4": "2a2c3583244c102d0cc11069b8b3618f75c1ff5a151cbdbc675d5d114a9bdda8",
-    "02.png": "a8e1ab50d49765a0cb4d4c38406a180f95d92b6f9f67bdc166d9bad273d5c26d",
-    "03.png": "6d60650702cfa83439c37648328d8422656c01e07ed915173fc48ab8aaa0fbc6",
-    "04.png": "5549398ecf7d421ff2e8b5786ec4d06937f62f1dbe0515d3b3edace212fcf363",
-    "05.png": "cd0fdefda6e1155c7bfc92662a49d8fd970dd09ba737982a1eaffe02016565b0",
-    "06.png": "9211d20a1ae9d6610000fbe01a202dba35cb6a60a67cc16496f96ae397f5214b",
-    "07.png": "1f1374f01a7128f5b1517a53eea7c230b4e5f9545d75ab5034e54c3e2b66a4db",
+    "01.png": "c9eb8f01e7318faf967a1cb8ed2eb24fdc6801462fcc866ce67853eea255a665",
+    "02.png": "4001604013dd47232a2d7257691753cb689f8a717297d9b4e95f9f7ec608a8a4",
+    "03.png": "5a219b248306d373df23850d793ade291748dd559763f0f3ff907f6b92d5591e",
+    "04.png": "4f77a474f779c530621d49fc365d68b70fba6ec248c85efed818efd08d0180a5",
+    "05.png": "d2f17d036d44e91e553ca94e7fdc830f60cc027afefb7329d568ae5fc38688f9",
+    "06.png": "4977bffe07851d899b7fb7f5d9e58a4992f1e6a97d168cb7869f421b660db8e7",
+    "07.png": "e623d4bc48c87da70b7e0dd4389ff820835260d7b8b128efba0ea14006ec1502",
     "08.png": "389482f3207682719318280b4c0061e749f639dfb15e52342726ba5a9420c1cb"
    },
    "pictures": []

@@ -44,6 +44,7 @@ import gift_nifty  # noqa: E402
 import paid_calls  # noqa: E402
 import repair  # noqa: E402
 import reviewer_words  # noqa: E402
+import still_cover  # noqa: E402
 
 STAGES = ("render", "loop", "review")
 BODY = {"rows": "rows", "numbered": "items", "bullets": "bullets", "para": "copy"}
@@ -138,12 +139,15 @@ def art_owner(d, spec, n, said):
 
 # "Regenerate the picture with no lettering …": an order for the picture itself, whatever else its sentence names ("the picture band")
 REDRAW = re.compile(r"(?i)^(?:please )?(?:regenerate|recompose|redraw|repaint|remake|redo|replace|swap|change|make)\b(?:(?!\b(?:dek|body|head\w+|words?|lines?|text|type|caption|footer)\b)[^.]){0,25}?\b(?:picture|image|photo|art|artwork|illustration)\b")
+CLIP = re.compile(r"\b(loop|clip|animation|take|motion)\b", re.I)       # on slide 1: the cover's clip, not a layout fault (E-202)
 ORDER = re.compile(r"(?<=[.!?;])\s+(?=[A-Z])|(?<=[.!?]['\"’”])\s+(?=[A-Z])")
 
 
 def desk_orders(d, spec, n, change):
     """one desk fix → [(owner, order)]. "Regenerate the picture … Replace the body with: '…'" is a picture and a rewrite; read as one, the
     word "body" made it nobody's, and the 7:00 post of 24 December stopped with garbled lettering code could have replaced (E-201)"""
+    if n == 1 and CLIP.search(change) and spec["slides"][0].get("clip"):
+        return [("animation", change)]
     owner = words_owner(d, spec, n)
     parts = [x for x in ORDER.split(change) if x.strip()]
     draw = [x for x in parts if REDRAW.search(x)]
@@ -273,7 +277,9 @@ def new_take(pdir, refused):
     m = {k: v for k, v in (p.get("motion") or {}).items() if k not in ("review", "model_used")}
     if not m.get("action") or m.get("engine", "seedance") != "seedance":
         return "this loop is not a Seedance take"
-    p["motion"] = {**m, "avoid": " ".join(refused.split())[:300]}
+    if still_cover.refusals(pdir, refused):
+        return "two clips of this cover were bought and refused"
+    p["motion"] = {**still_cover.note(m, refused), "avoid": " ".join(refused.split())[:300]}
     if "too small" in refused and WIDER not in m["action"]:
         p["motion"]["action"] = f"{m['action'].strip().rstrip('.')}. {WIDER}"[:1500]
     if "dies out" in refused and STEADY not in p["motion"]["action"]:
@@ -1219,6 +1225,13 @@ def loop_again(slug, d):
         return ""
     pdir = poster_dir(d, read(d / "carousel.json"))
     said = str((read(pdir / "poster.json").get("motion") or {}).get("review") or "")
+    if still_cover.spent(pdir):
+        spec = read(d / "carousel.json")
+        if still_cover.settle(spec, pdir):
+            still_cover.save(d, spec)
+            render(slug)
+            return "a still cover: both clips were refused"
+        return ""
     if said.lower().startswith("fail"):
         if "clip" in current(d).get("bought", []):
             return ""
@@ -1323,6 +1336,11 @@ def after_failure(slug, stage, d=None):
         changed |= set(notes)
         fixed += [f"slide {n}: {w}" for n, w in notes.items()]
         per_slide = {n: f for n, f in per_slide.items() if n not in whole}
+    refused_clip = "; ".join(re.sub(r"^(cover loop|desk): (fail: ?)?", "", f["what"], flags=re.I) for f in clip[-1:])
+    if clip and still_cover.refusals(pdir, refused_clip) and still_cover.settle(spec, pdir, refused_clip):
+        cj.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")          # this was the second clip: the still, no third
+        fixed.append("slide 1: a still cover, both clips were refused")
+        clip = []
     if second:
         left += [f for fs in (*per_slide.values(), *pictures.values(), clip) for f in fs]
         per_slide, pictures, clip = {}, {}, []
@@ -1345,7 +1363,6 @@ def after_failure(slug, stage, d=None):
     left, renewed = pictures_again(d, slug, stage, pictures, bool(clip) and "clip" in current(d).get("bought", []), left)
     changed |= set(renewed)
     fixed += [f"slide {n}: a new picture" for n in renewed]
-    refused_clip = "; ".join(re.sub(r"^cover loop: (fail: ?)?", "", f["what"], flags=re.I) for f in clip)
     if clip and (blocking(left) or "clip" in current(d).get("bought", [])):
         left, clip = left + [{**f, "what": f["what"] + " [no new clip: " + ("one was made for this build" if not blocking(left) else
                                                                               "other findings are open") + "]"} for f in clip], []

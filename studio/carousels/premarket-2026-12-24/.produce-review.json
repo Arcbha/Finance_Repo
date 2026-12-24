@@ -1,30 +1,31 @@
 {
   "step": "review",
-  "status": "failed",
-  "problems": [
-    "art or engine: slide 3: desk: Recompose the picture so the whole mitt and ball show clearly in a new pose, fully inside the picture band, in place of the cut-off orange sliver. Keep the follow footer.",
-    "art or engine: slide 7: desk: Regenerate the picture with no lettering on the building or banner, removing 'FEDERAL BANAL BANK' and 'UNITED STATES FEDERAL BANK'. Replace the body with: 'Markets put 85% odds on a January hike of at least 0.25 percentage points.'",
-    "copy: slide 2: reader: “GIFT Nifty (overnight Nifty futures) was at 25,472.50, -0.06% vs previous close of 25,488.00 in futures.” — It jumps from US growth to Nifty futures without saying whether the two are connected, and the trailing 'in futures' is hard to parse.",
-    "copy: slide 7: reader: “Hotter-than-expected inflation left 85% odds of a January hike of at least 0.25 percentage points.” — It does not say which inflation or which month was hotter than expected, and it seems to clash with slide 4, where US inflation slows. [repair refused: adds: 43 words on the slide (≤ 38)]",
-    "copy: slide 7: reader: “FEDERAL BANAL BANK” — The banner in the picture is garbled, and 'United States Federal Bank' on the building does not match the Fed described as the US central bank. [repair refused: adds: 43 words on the slide (≤ 38)]",
-    "animation: slide 1: cover loop: fail: the mitt's fingers fold over the ball and reopen as planned against a still backdrop, but the cover shows faint see-through copies of the fingers and glove edge beside the mitt, which read as half-objects left behind. [no new clip: other findings are open]",
-    "engine: still open: ✗ Cover motion reviewed"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 55.4,
+      "seconds": 37.1,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/audit.txt": "e78e41cb61cd602719248cd7ba9cfa704a6f4eb74292e2e5fa991120f3d5a4f8"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/audit.txt": "4e82d25ac00334990e937f4a5d1aef883b79d422f9c82589e7350c089a03c5d2"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/desk.md": "c9463b98c3cf67c5b5ed5374f4b902a95c50cc7da7de16a70e97cc2d77ca9f5b",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/cold-read.json": "eda7bb3843ce1a61d90e2dabbe10772956ff20e44e104c8248b1a667b5570e32"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/desk.md": "3205b69b491fd5b5d2e8722f27e3c448d7e2afb299e1e67ebca0959afb8e9c24",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24/cold-read.json": "11c849430072b2bde86de24e6537b06147157c80f0f7cabd8bdf89eadfb69865"
   },
-  "at": "2026-12-24T02:35:12+00:00",
-  "req": "build-20261224-075112-premarket-2026-12-24",
-  "attempt": "51490722590.1"
+  "at": "2026-12-24T03:33:20+00:00",
+  "req": "build-20261224-085351-premarket-2026-12-24",
+  "attempt": "51500084696.1",
+  "needs_repair": [
+    "slide 1: ‘India opens today with the news in hand.’ — I had to decode 'opens ... with the news in hand' as Indian markets starting trade already",
+    "slide 2: ‘Indian futures follow below.’ — It reads like a layout note, and I had to guess that it points to the GIFT Nifty figure in",
+    "slide 2: ‘-0.06% vs previous close of 25,488.00 in futures.’ — The trailing \"in futures\" is unclear, and I had to guess which close is being compared and",
+    "slide 3: ‘The RBI rejected the 182-day and 364-day offers to lend.’ — \"Offers to lend\" is hard to parse, no reason is given, and I had to guess that all bids fo",
+    "slide 3: ‘the government sought ₹8,000 crore through 91-day bills; the’ — The slide does not say why less than half was accepted or what that means for an investor.",
+    "slide 3: ‘Picture of a baseball glove and ball’ — I could not tell what it has to do with Treasury bills or the RBI rejecting bids.",
+    "reader score 3 < 4"
+  ]
 }

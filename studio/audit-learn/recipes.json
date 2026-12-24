@@ -11383,6 +11383,44 @@
      "to": "Shows the global oil supply behind the price rise, the thing Indian fuel bills d"
     }
    ]
+  },
+  {
+   "post": "premarket-2026-12-24",
+   "kind": "carousel",
+   "at": "2026-12-24T02:54:10Z",
+   "changed": 6,
+   "changes": [
+    {
+     "path": "slides[2].art",
+     "from": "Tall view of a grand stone central bank building in Mumbai with columns and a fl",
+     "to": "Close view of the tangerine baseball mitt: Turned palm-down and closed on a tabl"
+    },
+    {
+     "path": "slides[2].seedreamAssets[0]",
+     "from": "studio/carousels/premarket-2026-12-24/assets/seedream/premarket-2026-12-24-s3.pn",
+     "to": "studio/carousels/premarket-2026-12-24/assets/seedream/premarket-2026-12-24-s3-4d"
+    },
+    {
+     "path": "slides[6].art",
+     "from": "Centered view of a marble federal bank building in Washington, steps and columns",
+     "to": "Centered view of a marble federal bank building in Washington, steps and columns"
+    },
+    {
+     "path": "slides[6].chromeColors.swipe",
+     "from": "#21123A",
+     "to": "#54466E"
+    },
+    {
+     "path": "slides[6].copy[0]",
+     "from": "Hotter-than-expected inflation left 85% odds of a January hike of at least 0.25 ",
+     "to": "Markets put 85% odds on a January hike of at least 0.25 percentage points."
+    },
+    {
+     "path": "slides[6].seedreamAssets[0]",
+     "from": "studio/carousels/premarket-2026-12-24/assets/seedream/premarket-2026-12-24-s7.pn",
+     "to": "studio/carousels/premarket-2026-12-24/assets/seedream/premarket-2026-12-24-s7-11"
+    }
+   ]
   }
  ]
 }

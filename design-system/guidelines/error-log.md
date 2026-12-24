@@ -2030,3 +2030,15 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - **Rule:** on a deep dive a move names what it is measured from, and "below its IPO price" carries a number; the plan is refused otherwise. A line
   that speaks of the slide or announces "the key point" is refused at the slide words stage.
 - **Check:** `engine/test_edition_plan.py`, `engine/test_clear_copy.py`.
+
+## E-202 · 2026-12-24 · The layout cut the mitt out of its own picture, twice, and a third clip of a twice-refused cover would have been bought
+
+- **Symptom:** the 7:00 post's second look: slide 3 "cut-off orange sliver" (as in the first look, after a new picture), slide 7 half a banner at
+  the top edge, the cover clip refused again. Slide 4 was about to print "US pce prices".
+- **Cause:** `compose.py` cut every picture at its middle. Slide 3's bought picture held the mitt and ball whole, below the middle, so any new
+  picture would have been refused too. Refused clips were counted per build request only, so the next request started at none.
+- **Rule:** the cut follows the cover's coloured object on slide 3 and quiet rows elsewhere, near the middle (`crop_at`); `cutAt` on a slide sets
+  it by hand. Refusals of a cover's clips are kept on its `motion.refusals`: after two, whoever refused them, the still cover (needs-repair)
+  and no purchase, until another cover is picked or `controller_redo` names `loop`. A desk order about slide 1's clip is the clip's. A word in
+  capitals inside a fact's own sentence (PCE) keeps its capitals.
+- **Check:** `engine/test_picture_crop.py`, `engine/test_still_cover.py` (last four).
