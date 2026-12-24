@@ -1,0 +1,27 @@
+{
+  "step": "creative",
+  "status": "failed",
+  "problems": [
+    "✗ a: claim — a line sets 975 px wide in a 950 px block (measured in the browser): shorten the line, give it width or a smaller size",
+    "✗ c: claim — a line sets 975 px wide in a 950 px block (measured in the browser): shorten the line, give it width or a smaller size",
+    "creative repair rejected: 4 new problem(s) — a: Type ladder — 92px 'Manappuram Finance lends'; a: Type ladder — claim 92 px: 96 (heading) or one hero size ≥ 118; c: Type ladder — 92px 'Manappuram Finance lends'"
+  ],
+  "calls": [
+    {
+      "model": "claude-opus",
+      "seconds": 125.8,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/carousel.json": "9cd9d7465861f21ca4b19d864e875d006521ddabc5aa0d3ce6e08a8f8651f085",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/notes.md": "072fe9efe04d3e33c054fd46f81f2818e1689cd513872789c0b1a4a235468d29"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-17-v2-cover/cover-spec.json": null,
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/color.json": null
+  },
+  "at": "2026-12-24T15:57:20+00:00",
+  "req": "build-20261224-211246-midday-2026-12-17-v2",
+  "attempt": "51618243562.1"
+}

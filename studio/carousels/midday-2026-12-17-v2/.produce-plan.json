@@ -1,26 +1,22 @@
 {
   "step": "plan",
-  "status": "failed",
-  "problems": [
-    "✗ slide 7: 41 words on the slide (≤ 38) — shorten the dek or the items",
-    "✗ slide 7: the dek repeats its headline (fall, quarter) — say what it means for the reader instead",
-    "✗ house style: deep: a sector or macro post names 2-4 listed companies it hits and prints the effect on their profit"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "sol",
-      "seconds": 90.4,
-      "rc": 1
+      "seconds": 97.7,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/facts.json": "3f1b39927899ccede01e8efdac9baa507dc1c69bb5392bbf8b04a3e41cf0d1ba"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/facts.json": "274d3d95d4d444ef5a6ad9235c4d9c06a7b3b02a5d09dbd46fb811bb7607f7d5"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/carousel.json": null,
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/notes.md": "7cb2c7297a35df2adb6c47e147d776213f02414ec14b763806b349facf7e7a27"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/carousel.json": "96470305b837e571276d6b44969de13a3db32eed505d8ef81ce09629f302c71b",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/notes.md": "072fe9efe04d3e33c054fd46f81f2818e1689cd513872789c0b1a4a235468d29"
   },
-  "at": "2026-12-24T15:20:30+00:00",
-  "req": "build-20261224-203644-midday-2026-12-17-v2",
-  "attempt": "51612341536.1"
+  "at": "2026-12-24T15:54:30+00:00",
+  "req": "build-20261224-211246-midday-2026-12-17-v2",
+  "attempt": "51618243562.1"
 }

@@ -1,0 +1,58 @@
+{
+ "slug": "midday-2026-12-17-v2",
+ "answers": {
+  "2": {
+   "what": "JPMorgan estimates domestic gold prices could decline around 10% quarter-on-quarter during the December quarter.",
+   "why": "JPMorgan cites a stronger US dollar, inflation concerns and expected US Fed rate hike.",
+   "care": "Gold-loan lenders could have a thinner cushion behind their loans in the December quarter.",
+   "compared_with": "gold prices in the September quarter",
+   "fact": "F01"
+  },
+  "3": {
+   "what": "Gold on the MCX rose 1.7% to ₹1,26,494 per 10 grams on 17 December 2026.",
+   "why": "bargain-hunting after prices hit a two-week low in the previous session",
+   "care": "A rebound buys gold borrowers some breathing room; Manappuram's shareholders still face the weaker quarterly outlook.",
+   "compared_with": "the previous session's two-week low",
+   "fact": "F05"
+  },
+  "4": {
+   "what": "JPMorgan downgraded Manappuram Finance to Neutral from Overweight, citing slower growth prospects.",
+   "why": "JPMorgan cites Manappuram's slower growth prospects.",
+   "care": "Slower expected growth matters to its shareholders; a smaller buffer can leave borrowers topping up or facing an auction.",
+   "compared_with": "its earlier Overweight rating",
+   "fact": "F07"
+  },
+  "5": {
+   "what": "JPMorgan expects credit costs to rise to 1.5% in the second half of FY27, an increase of 0.27 percentage points over the first half.",
+   "why": "JPMorgan anticipates higher Stage 2 and Stage 3 loans alongside higher loan-to-value ratios.",
+   "care": "Gold-loan lenders could face higher costs in the second half of FY27 than the first.",
+   "compared_with": "the first half of FY27",
+   "fact": "F03"
+  },
+  "6": {
+   "what": "Gold-loan lender shares had declined 7% to 17% quarter-to-date, versus the Nifty's approximately 16% gain over the same period.",
+   "why": "JPMorgan points to weak gold prices hitting growth, NIM and asset quality.",
+   "care": "Gold-loan stock investors lost ground while Nifty investors gained about 16% since the quarter began.",
+   "compared_with": "the Nifty's approximately 16% gain over the same period",
+   "fact": "F04"
+  },
+  "7": {
+   "what": "Gold AUM growth across the NBFCs under JPMorgan's coverage is seen moderating to 3% quarter-on-quarter in Q3 FY27.",
+   "why": "JPMorgan expects weak gold prices to weigh on loan growth over the next 1-2 quarters.",
+   "care": "Gold-loan lenders may see slower growth in lending against pledged gold in Q3 FY27.",
+   "compared_with": "the previous quarter",
+   "fact": "F02"
+  }
+ },
+ "left": {
+  "3": [
+   "the slide does not say why: fact F05 gives the cause (“bargain-hunting after prices hit a two-week low in the previous session”)"
+  ],
+  "4": [
+   "the slide does not say why: fact F07 gives the cause (“JPMorgan cites Manappuram's slower growth prospects”)"
+  ],
+  "6": [
+   "“Gold-loan shares fall 7% to 17% this quarter” says slide 2 again (“Gold-loan lenders could have a thinner cushion beh”): say something new"
+  ]
+ }
+}
