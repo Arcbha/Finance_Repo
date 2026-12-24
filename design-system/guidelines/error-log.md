@@ -2159,3 +2159,8 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Symptom: test 33 (premarket-2026-12-17-v2) stopped at slide words after 3 DeepSeek requests: the plan's closing headline "Patanjali Foods sets ₹400 buyback ceiling" was refused because slide 4's body said "It offers up to ₹400 per share".
 - Cause: early_checks.closing put every repeated figure on the closing slide, but its headline and dek are the plan's; the words call may only rewrite bodies.
 - Rule: a figure the closing slide's headline or dek states, which the earlier slide holds only in a body line, goes back to that earlier slide ("leave it out of this slide's body"); a figure in both headlines stays a closing-slide problem. Test: engine/test_early_checks.py.
+
+## E-220 · 2026-12-24 · A whole-post words run checked only the slides it wrote
+- Symptom: test 33's second run (premarket-2026-12-17-v2) rewrote slide 6 with one DeepSeek request and passed slide words, then the copy stage stopped the build: slide 4, written in the run before, now held the closing headline's ₹400 (E-219).
+- Cause: `slide_build.plan` checks only the slides it asks; a rule that reads two slides can refuse a slide finished earlier, and only the copy stage reads every slide.
+- Rule: a whole-post run (no slide numbers given) ends by checking every slide it wrote before, as the copy stage will, and writes again the ones refused now. Test: engine/test_slides_last_round.py.

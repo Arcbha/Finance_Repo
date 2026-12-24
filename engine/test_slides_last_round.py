@@ -85,3 +85,17 @@ def test_the_finished_slides_stay_and_only_the_open_one_is_asked_next_time(post)
 ])
 def test_only_a_side_clause_without_a_figure_or_a_limit_goes(line, want):
     assert sb.without_tail(line) == (want or line)
+
+
+def test_a_finished_slide_a_new_one_refuses_is_written_again(post, monkeypatch):
+    """test 33 (premarket-2026-12-17-v2, E-220): slide 6 was written and passed, but the rule that reads two slides (E-219) now
+    refused slide 4, written in the run before; the whole-post run checked only slide 6 and the copy stage stopped the build"""
+    spec = json.loads((post / "carousel.json").read_text())
+    spec["slides"][1].update(BODY, bullets=["Oil hit $91 today.", "Fuel may follow.", "Watch pump prices."], builtBy="slide_build")
+    (post / "carousel.json").write_text(json.dumps(spec))
+    monkeypatch.setattr(sb, "check_all", lambda sp, nums, pack, allowed: {
+        n: ["$91 is in the closing slide's headline: leave it out of this slide's body"] for n in nums
+        if n == 2 and "$91" in " ".join(sp["slides"][1].get("bullets") or [])})
+    code, asked = run([{"3": {**BODY, "bullets": SHORT}}, {"2": {"bullets": SHORT}}])
+    sl = json.loads((post / "carousel.json").read_text())["slides"]
+    assert code == 0 and len(asked) == 2 and sl[1]["bullets"] == SHORT and sl[2]["bullets"] == SHORT
