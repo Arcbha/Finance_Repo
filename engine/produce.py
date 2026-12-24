@@ -46,6 +46,12 @@ def may_retry(old, free):
     return bool(free and old.get("attempt") and paid_calls.attempt() and old["attempt"] != paid_calls.attempt())
 
 
+def placed(hashes):
+    """a stage's digests by their place in the repository: the same files on another machine (a chat, GitHub, a rehearsal) are the same
+    files. By full path a stale stage never matched there and ran again, and with it everything after it"""
+    return {re.sub(r"^.*?/(?=(?:studio|news)/)", "", k): v for k, v in (hashes or {}).items()}
+
+
 def checkpoint(d, name, inputs, outputs, action, free=False):
     """Persist intent before dispatch. An interrupted call requires reconciliation, never a blind retry."""
     state = d / f".produce-{name}.json"
@@ -64,7 +70,7 @@ def checkpoint(d, name, inputs, outputs, action, free=False):
     waits = old.get("waits", 0) if old.get("req") == paid_calls.request_id() else 0
     if old.get("status") == "waiting" or old.get("status") in ("failed", "blocked") and may_retry(old, free):
         old = {}             # the provider never did this stage's work: it runs again, and only it. Answers that did come are saved
-    if old.get("inputs") == before and old.get("outputs") == digest(outputs) and old.get("status") != "parked":
+    if "inputs" in old and placed(old["inputs"]) == placed(before) and placed(old.get("outputs")) == placed(digest(outputs)) and old.get("status") != "parked":
         if old["status"] == "done":
             return StepResult(name, "skipped")
         return StepResult(name, "blocked", old["problems"])
@@ -265,10 +271,10 @@ def same_inputs(slug, st, ins, outs, old, d):
             later |= {str((d / fill(o, slug)).resolve()) for o in x.outputs}
         seen = seen or x.name == st.name
     pure = [p for p in ins if p not in outs and str(p) not in later and p.name not in SHARED]
-    was = old.get("inputs") or {}
+    was = placed(old.get("inputs"))
     if not pure or not was:
         return True
-    now = digest(pure)
+    now = placed(digest(pure))
     return all(was.get(k) == v for k, v in now.items() if k in was)
 
 
