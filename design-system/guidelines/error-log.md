@@ -2001,7 +2001,7 @@ exports, made after a repair round, with only reader confusions left, finishes t
   period is now one word to the copy check, the words stage reads its own body lines with it, and the colour gate expects the swapped ground.
 - **Check:** `engine/test_plain_terms.py`.
 
-## E-201 · 2026-12-24 · Every deep-dive plan paid for a second planner call
+## E-203 · 2026-12-24 · Every deep-dive plan paid for a second planner call
 
 - **Symptom:** four plan runs of midday-2026-12-21-v2 took 8 Sol calls, 158,218 tokens; the second call of the last run was bought for a
   27-word dek, 43 words on slide 7 and one unexplained "lock-in".
@@ -2010,3 +2010,14 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - **Rule:** when only an unexplained trade word or an overlong draft body is left, the plan stands and the words call settles it. The planner
   is asked for less than the limit (dek 22 words, heading 10). Any other fault still goes back, with these beside it.
 - **Check:** `engine/test_edition_plan.py`.
+
+## E-201 · 2026-12-24 · "Regenerate the picture … Replace the body with …" belonged to nobody, so a post one repair away from done stopped
+
+- **Symptom:** the 7:00 post's review named three pictures or clips to renew (slide 3, slide 7, the cover clip) and the round bought none of them:
+  "art or engine", "other findings are open". The next request would have bought a clip and a whole new review first.
+- **Cause:** one desk fix held two orders, and the words "body" and "footer" in it read as a layout fault. Slide 3's brief led with a bank building
+  and named the cover's mitt last, so the picture showed the building. "Replace the body with '…'" was not taken as finished words, and the writer
+  went over the slide's words three times with the desk's own shorter line in front of it.
+- **Rule:** a desk fix is read order by order: a redraw is a picture, the rest is words. Lettering inside a picture is the picture's. Slide 3's brief
+  leads with the cover's object. A new request repairs what the last round left, once, and then has only the changed slides looked at again.
+- **Check:** `engine/test_repair_round.py`, last five.

@@ -43,7 +43,7 @@ def test_slide_three_passes_its_gate_and_an_old_echo_goes(monkeypatch):
     assert s3["coverEcho"]["element"] == "the microchip" and "followStyle" not in s3
     first = s3["art"]
     slide_fields.cover_echo(spec, {**option, "echo": {"element": "the kettle", "s3": "steaming on a ledge"}})
-    assert "microchip" not in s3["art"] and s3["art"].startswith("A photograph of a port") and first != s3["art"]
+    assert "microchip" not in s3["art"] and s3["art"].count("A photograph of a port") == 1 and first != s3["art"]
     slide_fields.cover_echo(spec, {"title": "Chai chip", "alt": option["alt"]})          # an answer without `echo` still passes
     assert carousel.follow3_problems(SLUG, spec["slides"]) == []
 

@@ -331,6 +331,10 @@
     {
      "slug": "midday-2026-12-18",
      "date": "2026-12-18"
+    },
+    {
+     "slug": "premarket-2026-12-24",
+     "date": "2026-12-24"
     }
    ],
    "last_trending": "2026-12-24",
@@ -6219,7 +6223,12 @@
     "Coolors: Trending"
    ],
    "likes": "23.2K",
-   "used_by": [],
+   "used_by": [
+    {
+     "slug": "premarket-2026-12-24",
+     "date": "2026-12-24"
+    }
+   ],
    "source": {
     "name": "Coolors",
     "page": "Trending",
