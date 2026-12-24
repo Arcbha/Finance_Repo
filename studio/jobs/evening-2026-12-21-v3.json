@@ -1,52 +1,67 @@
 {
-  "id": "evening-2026-12-21-v3",
-  "started": "2026-12-24T06:32:42Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-24T06:32:42Z",
-      "note": "/evening 2026-12-21"
-    },
-    {
-      "stage": "dead",
-      "at": "2026-12-24T07:49:40Z",
-      "note": "stale: dated 2026-12-21, more than 3 days old, left open at start"
-    }
+ "id": "evening-2026-12-21-v3",
+ "started": "2026-12-24T06:32:42Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-24T06:32:42Z",
+   "note": "/evening 2026-12-21"
+  },
+  {
+   "stage": "dead",
+   "at": "2026-12-24T07:49:40Z",
+   "note": "stale: dated 2026-12-21, more than 3 days old, left open at start"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-24T10:08:29Z",
+   "note": "controller"
+  }
+ ],
+ "command": "/evening 2026-12-21",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-24T10:08:29Z",
+ "branch": "main",
+ "where": "github",
+ "dead_why": "stale: dated 2026-12-21, more than 3 days old, left open at start",
+ "cost": {
+  "session_pct": 1.0,
+  "weekly_pct": 0.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/evening 2026-12-21",
-  "pipeline": "carousel",
-  "status": "dead",
-  "stage": "start",
-  "updated": "2026-12-24T07:49:40Z",
-  "branch": "main",
-  "where": "github",
-  "dead_why": "stale: dated 2026-12-21, more than 3 days old, left open at start",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 1.0,
     "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 1.0,
-        "weekly_pct": 0.0,
-        "minutes": 1.0
-      }
-    },
-    "tokens": {
-      "input": 8,
-      "output": 9221,
-      "cache_read": 0,
-      "cache_write": 21143,
-      "total": 30372
-    },
-    "minutes": 1.0,
-    "failovers": 0,
-    "finished": "2026-12-24T09:43:07+00:00",
-    "kind": "evening",
-    "total_pct": 4.0,
-    "runs": 3
-  }
+    "minutes": 1.0
+   }
+  },
+  "tokens": {
+   "input": 8,
+   "output": 9221,
+   "cache_read": 0,
+   "cache_write": 21143,
+   "total": 30372
+  },
+  "minutes": 1.0,
+  "failovers": 0,
+  "finished": "2026-12-24T09:43:07+00:00",
+  "kind": "evening",
+  "total_pct": 4.0,
+  "runs": 3
+ },
+ "publish": "needs-repair",
+ "issues": [
+  "fresh reader: slide 2: ‘Can change under the agreement’ — It does not say what could change the price, in which direction or by how much.",
+  "fresh reader: slide 2: ‘For shareholders, this money would buy AE Group, a Spanish a’ — I could not tell why this is specific to shareholders, or whether it is their money being ",
+  "fresh reader: slide 3: ‘For its shareholders: a holding company is one that owns ano’ — A definition is framed as something for shareholders, and 'its' could mean Belrise, Audeli",
+  "fresh reader: slide 3: ‘wholly owned through other group companies’ — I had to guess that this means Belrise owns all of the UK company indirectly.",
+  "fresh reader: slide 6: ‘For shareholders, an estimate and one quarter's figure may d’ — I had to guess that this is a warning that the two margins may not be directly comparable.",
+  "fresh reader: slide 6: ‘Belrise Industries manufacturing profit margin, second quart’ — It does not say whether this is an EBITDA margin like AE Group's, or which year's second q",
+  "fresh reader: reader score 3 < 4"
+ ]
 }
