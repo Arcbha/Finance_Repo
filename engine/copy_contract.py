@@ -44,6 +44,7 @@ RULES = (
      "the term explained where it is first used", False),
     ("currency-mix", r"both in dollars and in rupees", None, "one currency, or the other in brackets", False),
     ("session-close", r"session has not closed", None, "the last session that has closed", False),
+    ("next-market-day", r"says tomorrow, when", None, "the next market day by name", True),
     ("event-wording", r"record date|not a cost; write|declared, not paid|issue price or price band|the fact compares with|"
                       r"approved or planned|proposed, not in force", None, "what the fact says happened", False),
     ("advice", r"advice or certainty", None, "no advice, no certainty", False),
@@ -99,11 +100,12 @@ def slide_lines(spec, n, pack, advice=False):
     import edition
     import event_words
     import editorial
+    import next_day
     import slide_build
     import voice
     slides, slug = spec["slides"], spec.get("slug") or ""
     s = slides[n - 1]
-    got = own_rules(n, s)
+    got = own_rules(n, s) + next_day.read(s, slug)
     if s.get("type") != "end":
         got = slide_build.check_all(spec, [n], pack, slide_build.layouts()).get(n, []) + got
         got += [x.split(": ", 1)[-1] for x in edition.copy_errors(n, {**s, "fact": s.get("fact") or ""})]
