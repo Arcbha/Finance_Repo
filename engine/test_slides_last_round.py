@@ -22,7 +22,7 @@ def post(tmp_path, monkeypatch):
     monkeypatch.setattr(sb, "folder", lambda slug: tmp_path)
     monkeypatch.setattr(clear_copy, "on", lambda slug: False)
     monkeypatch.setattr(sb, "check_all", lambda sp, nums, pack, allowed: {
-        n: ["too long"] for n in nums if sb.visible_words(sp["slides"][n - 1]) > sb.copy_limit(sp["slides"][n - 1])
+        n: ["40 words on the slide"] for n in nums if sb.visible_words(sp["slides"][n - 1]) > sb.copy_limit(sp["slides"][n - 1])
         or not sp["slides"][n - 1].get("bullets")})
     return tmp_path
 
@@ -37,10 +37,36 @@ def run(answers):
 
 
 def test_a_long_slide_gets_its_exact_length(post):
-    longer = [{"3": {"bullets": [f"{w} {x}" for x in LONG]}} for w in ("Now", "Still", "Yet")]
-    code, asked = run([{"2": {**BODY, "bullets": SHORT}, "3": {**BODY, "bullets": LONG}}, *longer[:2], {"3": {"bullets": SHORT}}])
-    assert code == 0 and len(asked) == 4
-    assert "exactly 3 bullets, each at most" in asked[3] and "exactly 3 bullets, each at most" not in asked[2]
+    longer = {"3": {"bullets": [f"Now {x}" for x in LONG]}}
+    code, asked = run([{"2": {**BODY, "bullets": SHORT}, "3": {**BODY, "bullets": LONG}}, longer, {"3": {"bullets": SHORT}}])
+    assert code == 0 and len(asked) == 3
+    assert "exactly 3 bullets, each at most" in asked[1] and "exactly 3 bullets, each at most" not in asked[0]
+
+
+def test_a_post_asks_for_its_words_three_times_at_most(post):
+    """five requests a post is the target for facts, words and repairs together (Archit's plan of 2026-12-24, step 6)"""
+    code, asked = run([{"2": {**BODY, "bullets": SHORT}, "3": {**BODY, "bullets": LONG}},
+                       *({"3": {"bullets": [f"{w} {x}" for x in LONG]}} for w in ("Now", "Still", "Yet"))])
+    assert code == 3 and len(asked) == 3
+
+
+def test_a_correction_carries_no_picture_and_no_first_brief(post):
+    code, asked = run([{"2": {**BODY, "bullets": SHORT}, "3": {**BODY, "bullets": LONG}}, {"3": {"bullets": SHORT}}])
+    assert code == 0 and "a tanker" not in asked[1] and "Allowed layouts" not in asked[1] and len(asked[1]) < 0.8 * len(asked[0])
+
+
+def test_a_list_loses_its_brackets_before_a_call_is_made(post):
+    """"Brent (the world oil price)" was explained on slide 2 already; slide 7 stood one word over"""
+    long = ["Oil (what a refiner buys by the barrel) costs more.", "Fuel may follow.", "Watch pump prices."]
+    sl = json.loads((post / "carousel.json").read_text())["slides"][2]
+    limit = sb.visible_words({**sl, "bullets": long}) - 3
+    sb.copy_limit, had = (lambda s: limit), sb.copy_limit
+    try:
+        code, asked = run([{"2": {**BODY, "bullets": SHORT}, "3": {**BODY, "bullets": long}}])
+    finally:
+        sb.copy_limit = had
+    assert code == 0 and len(asked) == 1
+    assert json.loads((post / "carousel.json").read_text())["slides"][2]["bullets"][0] == "Oil costs more."
 
 
 def test_the_finished_slides_stay_and_only_the_open_one_is_asked_next_time(post):

@@ -74,6 +74,10 @@ def norm_figs(text):
 POINTS = re.compile(r"(?i)(?P<a>\d+(?:\.\d+)?)(?:(?P<to>\s?[-–]\s?| to )(?P<b>\d+(?:\.\d+)?))?[\s-](?P<unit>bps?|basis[\s-]points?)\b")
 
 
+# the writer's own explanation of the term that is gone: "0.25 percentage points, hundredths of a percentage point, at 85%" (E-204)
+GLOSS = re.compile(r"(?i)(?:,\s*|\s*\()(?:or )?(?:one )?hundredths? of (?:a|one) (?:percentage point|per cent|percent)(?:\)|,|(?=[.;]|$))")
+
+
 def plain_points(text):
     """"25 basis points" → "0.25 percentage points": the same number in words that need no explaining. The plain term took five more
     words than a slide had room for, so the writer left "basis points" unexplained and the 7:00 post stopped (E-198)"""
@@ -82,13 +86,17 @@ def plain_points(text):
         a, b = (x.rstrip("0").rstrip(".") if "." in x else x for x in (a, b))
         noun = "" if re.match(r"\s+(?:hike|cut|rise|increase|move|reduction|drop|fall|jump|gap)\b", m.string[m.end():]) else "s"
         return f"{a}{m['to'] + b if b else ''} percentage point{'' if (b or a) == '1' else noun}"
-    return POINTS.sub(one, text) if isinstance(text, str) else text
+    if not isinstance(text, str) or not POINTS.search(text):
+        return text
+    return GLOSS.sub("", POINTS.sub(one, text))
 
 
 def plain_rows(rows):
-    """after check(): the article is searched for its own "25 basis points" first"""
+    """after check(): the article is searched for its own "25 basis points" first. "Rs 574" of a comparison joined later is ₹574 too:
+    slide 7 of midday-2026-12-21-v2 was refused twice for printing its own fact's price (E-204)"""
+    import fig_meaning
     for r in rows:
-        if isinstance(r.get("text"), str) and (new := plain_points(r["text"])) != r["text"]:
+        if isinstance(r.get("text"), str) and (new := plain_points(fig_meaning.rupees(r["text"]))) != r["text"]:
             r.update(text=new, figures=sorted("".join(x) for x in norm_figs(new)))
         for k in ("why", "background", "compare"):
             if r.get(k):

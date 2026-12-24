@@ -1,0 +1,406 @@
+{
+ "slug": "premarket-2026-12-22",
+ "live": {
+  "requests": 3,
+  "tokens": 8560
+ },
+ "spec": {
+  "slug": "premarket-2026-12-22",
+  "structure": {
+   "HOOK": 1,
+   "LOCK-IN": 2,
+   "BODY 1": [
+    3
+   ],
+   "REHOOK 1": null,
+   "BODY 2": [
+    4,
+    5,
+    6
+   ],
+   "CLOSING": 7,
+   "CTA": 8
+  },
+  "plannedBy": "editorial-coordinator",
+  "caption": "The chip selloff has reached Asia, and rising oil prices bring another set of worries closer to India.",
+  "picks": [
+   {
+    "key": "F06",
+    "why": "Shows how chip export restrictions are affecting global technology stocks."
+   },
+   {
+    "key": "F08",
+    "why": "Shows the semiconductor selloff spreading into Asian markets."
+   },
+   {
+    "key": "F11",
+    "why": "Rising crude prices could increase India's import costs."
+   },
+   {
+    "key": "F12",
+    "why": "Proposed tariffs could affect Indian exporters' competitiveness."
+   },
+   {
+    "key": "F04",
+    "why": "Highlights Vedanta Aluminium's share price reaction on buyback announcement day."
+   }
+  ],
+  "slides": [
+   {
+    "type": "cover",
+    "component": "HOOK",
+    "cite": "F08",
+    "who": "Indian investors",
+    "dek": "AMD fell 8%. South Korea's Kospi fell 2.2%; Asia traded on Tuesday.",
+    "block": "para",
+    "picture": {
+     "subject": "South Korean stock exchange trading screens",
+     "kind": "market",
+     "why": "Places the overnight semiconductor selloff in an actual Asian market."
+    },
+    "title": "Chip selloff reaches Asia as markets react",
+    "sub": "AMD fell 8%. South Korea's Kospi fell 2.2%; Asia traded on Tuesday.",
+    "fact": "F08 | South Korea's Kospi declined 2.2% to 5,173.41 on Tue 22 Dec 2026 as chip stocks came under pressure. | Asian equity investors | S12 | — | OK · values -2.2% 08 12 2.2% 2026 22 5,173.41 −2.2% · F06 | Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the chip export-curb selloff. | Global equity investors | S10 | — | OK · values -8% 06 10 2026 22 8% −8%",
+    "layout": "full-bleed-caption",
+    "medium": "photo",
+    "poster": "premarket-2026-12-22-cover",
+    "coverTest": {
+     "mode": "own",
+     "language": {
+      "medium": "photograph of a handmade clay and metal miniature set",
+      "kept": "the taste sheet's tactile 3D characters, single bright object colour and plain backdrop",
+      "fresh": "a shop shutter as the market open and microchips as the thing arriving at the door, neither of which is on the recent sheet"
+     },
+     "artwork": {
+      "offered": [
+       "20261126-214040-shots",
+       "20261128-191440-shots-03",
+       "20261128-191440-shots-05",
+       "20261128-191440-shots-09",
+       "20261128-191440-shots-10",
+       "20261128-191440-shots-11",
+       "20261128-191440-shots-14",
+       "20261128-191440-shots-17",
+       "20261128-191440-shots-21",
+       "20261128-191440-shots-22",
+       "20261128-191440-shots-26",
+       "20261128-191440-shots-27",
+       "20261128-191440-shots-29",
+       "20261128-191440-shots-31",
+       "20261128-191440-shots-33",
+       "20261128-191440-shots-34",
+       "20261128-191440-shots-38",
+       "20261128-191440-shots-42",
+       "20261128-191440-shots-43",
+       "20261128-191440-shots-47",
+       "20261130-173110-shots-01",
+       "20261130-173110-shots-03",
+       "20261130-173110-shots-04",
+       "20261130-173110-shots-05",
+       "20261130-173110-shots-06",
+       "20261130-173110-shots-07",
+       "20261130-173110-shots-08",
+       "20261130-173110-shots-10",
+       "20261130-173110-shots-11",
+       "20261130-173110-shots-12",
+       "20261130-173110-shots-13",
+       "20261130-173110-shots-14",
+       "20261130-173110-shots-16",
+       "20261130-173110-shots-17",
+       "20261130-173110-shots-18",
+       "20261130-173110-shots-22",
+       "20261130-173110-shots-24",
+       "20261130-173110-shots-25",
+       "20261130-173110-shots-26",
+       "20261130-173110-shots-27"
+      ],
+      "chose": null,
+      "why": "No offered picture shows chips arriving at a market that is still shut, so the wild option builds that scene and borrows only the tactile 3D character feel.",
+      "taste": {
+       "from": "20261130-173110-shots-30",
+       "took": "the rounded handmade 3D character with a comic expression, lit softly against a plain backdrop"
+      }
+     },
+     "base": "studio/posters/premarket-2026-12-22-cover/assets/seedream/option-c-d7c954-x2160.png"
+    },
+    "clip": {
+     "src": "studio/posters/premarket-2026-12-22-cover/loop.mp4"
+    },
+    "copy": [
+     "Chip stocks, crude oil and trade."
+    ],
+    "chromeColors": {
+     "wm": "#24123F",
+     "brand": "#24123F",
+     "swipe": "#F8F5FC",
+     "wmBg": "#E3D5F5",
+     "swipeBg": "#5B4A73"
+    },
+    "chromeBy": "engine-pixels"
+   },
+   {
+    "type": "clip",
+    "component": "LOCK-IN",
+    "cite": "F06",
+    "who": "Global equity investors",
+    "heading": "AMD shares sink 8% vs previous close",
+    "dek": "Global equity investors saw chip export curbs spark a selloff.",
+    "block": "para",
+    "fact": "F06 | Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the chip export-curb selloff. | Global equity investors | S10 | — | OK · values -8% 06 10 2026 22 8% −8% · `F90` | GIFT Nifty was at 25,476.00 at 23-Dec-2026 17:31 IST, -0.05% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25476.00 25488.00 -0.05% 25,476.00 25,488.00",
+    "lockedCopy": {
+     "heading": "AMD shares sink 8% vs previous close",
+     "dek": "Global equity investors saw chip export curbs spark a selloff."
+    },
+    "blockFixed": true,
+    "slot": "data"
+   },
+   {
+    "type": "clip",
+    "component": "BODY 1",
+    "cite": "F08",
+    "who": "Asian equity investors",
+    "heading": "South Korea's Kospi stock index falls 2.2% vs previous close",
+    "dek": "Asian equity investors felt the pressure as chip stocks weakened.",
+    "block": "para",
+    "fact": "F08 | South Korea's Kospi declined 2.2% to 5,173.41 on Tue 22 Dec 2026 as chip stocks came under pressure. | Asian equity investors | S12 | — | OK · values -2.2% 08 12 2.2% 2026 22 5,173.41 −2.2%",
+    "follow": "Follow The Rupee Magazine for overnight moves that reach India",
+    "line": "Follow The Rupee Magazine",
+    "lockedCopy": {
+     "heading": "South Korea's Kospi stock index falls 2.2% vs previous close",
+     "dek": "Asian equity investors felt the pressure as chip stocks weakened."
+    },
+    "blockFixed": true,
+    "slot": "signature-follow"
+   },
+   {
+    "type": "clip",
+    "component": "BODY 2",
+    "cite": "F01",
+    "who": "Vedanta Aluminium shareholders",
+    "heading": "Vedanta Aluminium approves ₹3,400 crore buyback",
+    "dek": "Vedanta Aluminium shareholders on the 29 December record date could qualify.",
+    "block": "para",
+    "fact": "F01 | Vedanta Aluminium approved a ₹3,400 crore share buyback at ₹425 per share on Tue 22 Dec 2026. | Vedanta Aluminium shareholders and Indian retail investors | S14 | — | OK · values 01 14 2026 22 ₹3,400 ₹425 · `F02` | Vedanta Aluminium set a record date of Tue 29 Dec 2026 for its ₹3,400 crore buyback of up to 8 crore shares. · values 2026 29 8 ₹3,400",
+    "lockedCopy": {
+     "heading": "Vedanta Aluminium approves ₹3,400 crore buyback",
+     "dek": "Vedanta Aluminium shareholders on the 29 December record date could qualify."
+    },
+    "blockFixed": true
+   },
+   {
+    "type": "clip",
+    "component": "BODY 2",
+    "cite": "F12",
+    "who": "Indian exporters",
+    "heading": "US tariff proposal puts Indian exports at risk",
+    "dek": "About 53% of India's exports to the US may face an extra 17% duty. Indian exporters could face tougher competition.",
+    "block": "para",
+    "fact": "F12 | About 53% of India's exports to the US may face an extra 17% duty under the proposed Section 301 tariff measures, per a report cited on Tue 22 Dec 2026. | Indian exporters and retail investors | S20 | — | OK · values 12 17% 20 2026 22 301 53%",
+    "lockedCopy": {
+     "heading": "US tariff proposal puts Indian exports at risk",
+     "dek": "About 53% of India's exports to the US may face an extra 17% duty. Indian exporters could face tougher competition."
+    },
+    "blockFixed": true
+   },
+   {
+    "type": "clip",
+    "component": "BODY 2",
+    "cite": "F04",
+    "who": "Vedanta Aluminium shareholders",
+    "heading": "Vedanta Aluminium shares slip 0.39% vs previous close",
+    "dek": "Vedanta Aluminium shareholders saw the stock close at ₹343.75.",
+    "block": "para",
+    "fact": "F04 | Vedanta Aluminium shares closed 0.39% lower at ₹343.75 on Tue 22 Dec 2026. | Vedanta Aluminium shareholders | S13 | S14 | OK · values -0.39% 0.39% 04 13 14 2026 22 ₹343.75 −0.39%",
+    "lockedCopy": {
+     "heading": "Vedanta Aluminium shares slip 0.39% vs previous close",
+     "dek": "Vedanta Aluminium shareholders saw the stock close at ₹343.75."
+    },
+    "blockFixed": true
+   },
+   {
+    "type": "clip",
+    "component": "CLOSING",
+    "cite": "F11",
+    "who": "Indian investors",
+    "heading": "Brent crude puts India's import bill in focus",
+    "dek": "Indian investors could see higher oil costs squeeze company profits.",
+    "block": "bullets",
+    "fact": "F11 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions. | Indian retail investors and importers | S12 | — | OK · values 11 12 2026 22 91",
+    "lockedCopy": {
+     "heading": "Brent crude puts India's import bill in focus",
+     "dek": "Indian investors could see higher oil costs squeeze company profits."
+    },
+    "blockFixed": true
+   },
+   {
+    "type": "end",
+    "line": "Follow The Rupee Magazine for India's next market cues",
+    "cta": "Indian investors get the overnight market stories explained in everyday words.",
+    "component": "CTA",
+    "cite": "F08",
+    "who": "Indian investors",
+    "dek": "Indian investors get the overnight market stories explained in everyday words.",
+    "picture": {
+     "subject": "Indian stock market trading screen",
+     "kind": "market",
+     "why": "Connects the follow invitation to the reader's next market session."
+    },
+    "heading": "Follow The Rupee Magazine for India's next market cues",
+    "fact": "F08 | South Korea's Kospi declined 2.2% to 5,173.41 on Tue 22 Dec 2026 as chip stocks came under pressure. | Asian equity investors | S12 | — | OK · values -2.2% 08 12 2.2% 2026 22 5,173.41 −2.2%",
+    "layout": "stack-bottom",
+    "medium": "collage",
+    "src": "studio/carousels/premarket-2026-12-22/build/slide-8.png",
+    "frame": 0,
+    "follow": true,
+    "palette": {
+     "ground": "#E9DFF7",
+     "accent": "#F47A3C"
+    },
+    "chromeColors": {
+     "wm": "#24123F",
+     "brand": "#A81750",
+     "swipe": "#5B4A73",
+     "wmBg": "#E9DFF7",
+     "swipeBg": "#E9DFF7"
+    },
+    "chromeBy": "engine-pixels"
+   }
+  ]
+ },
+ "files": {
+  "notes.md": "# Notes · premarket-2026-12-22\n\n## Facts (one-call fact pack, engine/fact_pack.py: a figure printed in a fetched article, attributed to that article; only usable rows are listed)\n\n| key | fact (as it goes on screen) | who | source 1 | source 2 | status |\n|---|---|---|---|---|---|\n| F01 | Vedanta Aluminium approved a ₹3,400 crore share buyback at ₹425 per share on Tue 22 Dec 2026. | Vedanta Aluminium shareholders and Indian retail investors | S14 | — | OK |\n| F02 | Vedanta Aluminium set a record date of Tue 29 Dec 2026 for its ₹3,400 crore buyback of up to 8 crore shares. | Vedanta Aluminium shareholders | S14 | — | OK |\n| F04 | Vedanta Aluminium shares closed 0.39% lower at ₹343.75 on Tue 22 Dec 2026. | Vedanta Aluminium shareholders | S13 | S14 | OK |\n| F06 | Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the chip export-curb selloff. | Global equity investors | S10 | — | OK |\n| F07 | Broadcom shares shed 5.2% on Tue 22 Dec 2026 amid the semiconductor selloff. | Global equity investors | S10 | — | OK |\n| F08 | South Korea's Kospi declined 2.2% to 5,173.41 on Tue 22 Dec 2026 as chip stocks came under pressure. | Asian equity investors | S12 | — | OK |\n| F09 | Japan's Nikkei 225 fell 0.7% to 61,013.60 on Tue 22 Dec 2026. | Asian equity investors | S12 | — | OK |\n| F10 | Nasdaq 100 futures fell 1% on Tue 22 Dec 2026 as chip stocks slid on China curbs. | Global equity investors | S12 | — | OK |\n| F11 | Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions. | Indian retail investors and importers | S12 | — | OK |\n| F12 | About 53% of India's exports to the US may face an extra 17% duty under the proposed Section 301 tariff measures, per a report cited on Tue 22 Dec 2026. | Indian exporters and retail investors | S20 | — | OK |\n| F13 | About 40% of India's exports to the US are expected to be exempted from additional tariffs under the proposed interim trade deal, per a report cited on Tue 22 Dec 2026. | Indian exporters and retail investors | S20 | — | OK |\n| F90 | GIFT Nifty was at 25,476.00 at 23-Dec-2026 17:31 IST, -0.05% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) | traders before the open | Groww market data | — | OK |\n\n- S10 — https://www.livemint.com/market/stock-market-news/us-markets-today-nvidia-falls-5-amd-drops-8-as-chip-export-curbs-trigger-ai-stock-selloff-nasdaq-100-sinks-2-11797954495485.html\n- S12 — https://www.livemint.com/market/stock-market-news/us-markets-today-nasdaq-futures-fall-1-as-chip-stocks-slide-on-china-curbs-crude-oil-fuels-inflation-worries-11797936098448.html\n- S13 — https://www.livemint.com/market/stock-market-news/vedanta-aluminium-share-buyback-stock-repurchase-plan-size-per-share-price-and-record-date-full-details-11797955024073.html\n- S14 — https://www.livemint.com/market/stock-market-news/vedanta-aluminium-share-buyback-anil-agarwal-s-firm-approves-rs-3-400-crore-plan-at-rs-425-apiece-check-record-date-11797936037138.html\n- S20 — https://www.livemint.com/news/world/why-us-trade-deal-may-offer-limited-relief-to-indian-exporters-know-section-301-duties-and-why-53-of-exports-face-them-11797959382911.html\n\n## Structure\n\nHOOK: Chip selloff reaches Asia as markets react\nLOCK-IN (proof): Global equity investors saw chip export curbs spark a selloff.\nBODY 1 — slides 3 — insight: Falling South Korean stocks show how semiconductor worries travel between markets.\nREHOOK 1: Asian chip stocks came under pressure.\nBODY 2 — slides 4, 5, 6 — insight: Indian companies face separate pressures from imported oil, proposed tariffs and company-specific developments.\nCLOSING: Indian investors could see higher oil costs squeeze company profits.\nCTA: Follow The Rupee Magazine for India's next market cues\n4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓\n",
+  "facts.json": "{\n \"slug\": \"premarket-2026-12-22\",\n \"at\": \"2026-12-23T00:52:53\",\n \"facts\": [\n  {\n   \"id\": \"F01\",\n   \"text\": \"Vedanta Aluminium approved a ₹3,400 crore share buyback at ₹425 per share on Tue 22 Dec 2026.\",\n   \"who\": \"Vedanta Aluminium shareholders and Indian retail investors\",\n   \"sources\": [\n    \"S13\",\n    \"S14\",\n    \"S15\"\n   ],\n   \"figures\": [\n    \"3400cr\",\n    \"425\"\n   ],\n   \"verified_in\": [\n    \"S14\"\n   ],\n   \"cited\": [\n    \"S13\",\n    \"S14\",\n    \"S15\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F02\",\n   \"text\": \"Vedanta Aluminium set a record date of Tue 29 Dec 2026 for its ₹3,400 crore buyback of up to 8 crore shares.\",\n   \"who\": \"Vedanta Aluminium shareholders\",\n   \"sources\": [\n    \"S13\",\n    \"S14\",\n    \"S15\"\n   ],\n   \"figures\": [\n    \"3400cr\",\n    \"8cr\"\n   ],\n   \"verified_in\": [\n    \"S14\"\n   ],\n   \"cited\": [\n    \"S13\",\n    \"S14\",\n    \"S15\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F03\",\n   \"text\": \"Vedanta Aluminium's ₹425 buyback price is a 23.6% premium to the stock's closing price on Tue 22 Dec 2026.\",\n   \"who\": \"Vedanta Aluminium shareholders\",\n   \"sources\": [\n    \"S13\",\n    \"S14\"\n   ],\n   \"figures\": [\n    \"23.6%\",\n    \"425\"\n   ],\n   \"verified_in\": [],\n   \"cited\": [\n    \"S13\",\n    \"S14\"\n   ],\n   \"status\": \"DROPPED\",\n   \"reason\": \"no_match\"\n  },\n  {\n   \"id\": \"F04\",\n   \"text\": \"Vedanta Aluminium shares closed 0.39% lower at ₹343.75 on Tue 22 Dec 2026.\",\n   \"who\": \"Vedanta Aluminium shareholders\",\n   \"sources\": [\n    \"S13\",\n    \"S14\"\n   ],\n   \"figures\": [\n    \"0.39%\",\n    \"343.75\"\n   ],\n   \"verified_in\": [\n    \"S13\",\n    \"S14\"\n   ],\n   \"cited\": [\n    \"S13\",\n    \"S14\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"corroborated\"\n  },\n  {\n   \"id\": \"F05\",\n   \"text\": \"Nvidia shares fell 5.3% on Tue 22 Dec 2026 as chip stocks sold off on proposed US chip export curbs to China.\",\n   \"who\": \"Global equity investors and Indian retail investors tracking AI stocks\",\n   \"sources\": [\n    \"S10\"\n   ],\n   \"figures\": [\n    \"5.3%\"\n   ],\n   \"verified_in\": [],\n   \"cited\": [\n    \"S10\"\n   ],\n   \"status\": \"DROPPED\",\n   \"reason\": \"no_match\"\n  },\n  {\n   \"id\": \"F06\",\n   \"text\": \"Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026 amid the chip export-curb selloff.\",\n   \"who\": \"Global equity investors\",\n   \"sources\": [\n    \"S10\"\n   ],\n   \"figures\": [\n    \"8%\"\n   ],\n   \"verified_in\": [\n    \"S10\"\n   ],\n   \"cited\": [\n    \"S10\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F07\",\n   \"text\": \"Broadcom shares shed 5.2% on Tue 22 Dec 2026 amid the semiconductor selloff.\",\n   \"who\": \"Global equity investors\",\n   \"sources\": [\n    \"S10\"\n   ],\n   \"figures\": [\n    \"5.2%\"\n   ],\n   \"verified_in\": [\n    \"S10\"\n   ],\n   \"cited\": [\n    \"S10\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F08\",\n   \"text\": \"South Korea's Kospi declined 2.2% to 5,173.41 on Tue 22 Dec 2026 as chip stocks came under pressure.\",\n   \"who\": \"Asian equity investors\",\n   \"sources\": [\n    \"S12\"\n   ],\n   \"figures\": [\n    \"2%\",\n    \"5173.41\"\n   ],\n   \"verified_in\": [\n    \"S12\"\n   ],\n   \"cited\": [\n    \"S12\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F09\",\n   \"text\": \"Japan's Nikkei 225 fell 0.7% to 61,013.60 on Tue 22 Dec 2026.\",\n   \"who\": \"Asian equity investors\",\n   \"sources\": [\n    \"S12\"\n   ],\n   \"figures\": [\n    \"0.7%\",\n    \"61013.60\"\n   ],\n   \"verified_in\": [\n    \"S12\"\n   ],\n   \"cited\": [\n    \"S12\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F10\",\n   \"text\": \"Nasdaq 100 futures fell 1% on Tue 22 Dec 2026 as chip stocks slid on China curbs.\",\n   \"who\": \"Global equity investors\",\n   \"sources\": [\n    \"S12\"\n   ],\n   \"figures\": [\n    \"1%\",\n    \"100\"\n   ],\n   \"verified_in\": [\n    \"S12\"\n   ],\n   \"cited\": [\n    \"S12\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F11\",\n   \"text\": \"Brent crude climbed above $91 a barrel on Tue 22 Dec 2026, extending gains for the fifth session on Middle East tensions.\",\n   \"who\": \"Indian retail investors and importers\",\n   \"sources\": [\n    \"S12\"\n   ],\n   \"figures\": [\n    \"91\"\n   ],\n   \"verified_in\": [\n    \"S12\"\n   ],\n   \"cited\": [\n    \"S12\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F12\",\n   \"text\": \"About 53% of India's exports to the US may face an extra 17% duty under the proposed Section 301 tariff measures, per a report cited on Tue 22 Dec 2026.\",\n   \"who\": \"Indian exporters and retail investors\",\n   \"sources\": [\n    \"S20\",\n    \"S21\"\n   ],\n   \"figures\": [\n    \"17%\",\n    \"301\",\n    \"53%\"\n   ],\n   \"verified_in\": [\n    \"S20\"\n   ],\n   \"cited\": [\n    \"S20\",\n    \"S21\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F13\",\n   \"text\": \"About 40% of India's exports to the US are expected to be exempted from additional tariffs under the proposed interim trade deal, per a report cited on Tue 22 Dec 2026.\",\n   \"who\": \"Indian exporters and retail investors\",\n   \"sources\": [\n    \"S20\",\n    \"S21\"\n   ],\n   \"figures\": [\n    \"40%\"\n   ],\n   \"verified_in\": [\n    \"S20\"\n   ],\n   \"cited\": [\n    \"S20\",\n    \"S21\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F14\",\n   \"text\": \"India and the US announced the substantial conclusion of negotiations for an interim Bilateral Trade Agreement on 14 Dec 2026.\",\n   \"who\": \"Indian exporters and retail investors\",\n   \"sources\": [\n    \"S20\",\n    \"S21\"\n   ],\n   \"figures\": [],\n   \"verified_in\": [],\n   \"cited\": [\n    \"S20\",\n    \"S21\"\n   ],\n   \"status\": \"HOLD\",\n   \"reason\": \"no_checkable_figure\"\n  }\n ],\n \"usage\": {\n  \"input_tokens\": 4877,\n  \"cache_creation_input_tokens\": 0,\n  \"cache_read_input_tokens\": 128,\n  \"output_tokens\": 997,\n  \"service_tier\": \"standard\",\n  \"output_tokens_details\": {\n   \"thinking_tokens\": 0,\n   \"safety_tokens\": 0\n  }\n }\n}\n",
+  "gift-nifty.json": "{\n  \"value\": \"25476.00\",\n  \"previousClose\": \"25488.00\",\n  \"change\": \"-12.00\",\n  \"pct\": \"-0.05%\",\n  \"at\": \"23-Dec-2026 17:31\",\n  \"expiry\": \"\",\n  \"source\": \"Groww\",\n  \"key\": \"F90\",\n  \"url\": \"https://groww.in/indices/global-indices/sgx-nifty\"\n}\n",
+  "market-gate.json": "{\n \"kind\": \"premarket\",\n \"session\": \"2026-12-22\",\n \"checked\": \"2026-12-23T18:30+05:30\",\n \"mode\": \"observe\",\n \"model_calls\": 0,\n \"error\": \"RuntimeError: Nifty 50: ValueError no 22 Dec close (last rows: 21 Dec=25562.55, 22 Dec=null, 23 Dec=25526.0; market time 23 Dec 15:41 IST); Sensex: ValueError no 22 Dec close\",\n \"closes\": {},\n \"ok\": false,\n \"why\": \"no completed 22 Dec session yet for Nifty 50, Sensex\"\n}\n",
+  "cover-strategy.md": "## Idea\nIndia's market is a shop that has not opened, and the chip selloff is already at the shutter.\n\n## Why this picture tells the news\n- Microchips name the cause, their slide shows the fall and the lowered shutter shows the time of day.\n- The shopkeeper is surprised, not ruined. GIFT Nifty was up 0.33%, so the cover must not promise an Indian fall.\n\n## Leader face\n- Anil Agarwal (Vedanta), one real photo, on slide 4 with the buyback. Never AI-rendered.\n- He stays off the cover because the lead news is the chip selloff, and his face there would suggest Vedanta caused it.\n- Record him in carousel.json leaderFace.\n\n## Palette story\n- Lilac is first light, tangerine is India's shutter and aubergine is the chips and the ink.\n- Raspberry marks falls only and pine marks rises only. Tangerine is never small text.\n- Teal, leaf green, butter yellow, navy with red, and cobalt rest after the last five posts.\n\n## The series\n- 2: one cracked aubergine chip on pearl, with AMD -8% in raspberry. Broadcom -5.2% can support it.\n- 3: character echo. The same clay shopkeeper, key in pocket, braces both hands against a leaning stack of chips. Kospi -2.2% to 5,173.41.\n- 4: Agarwal's photo on orchid, with ₹3,400 crore and ₹425 per share. Add the 29 December record date.\n- 5: tangerine parcels waiting at a half-lowered shutter. Say 'about 53%' and 'may face', because the duty is only proposed.\n- 6: a quiet pearl slide with one aluminium ingot, ₹343.75 and -0.39% in raspberry.\n- 7: a tangerine oil drum on the same ramp. Brent above $91, fifth session of gains.\n- 8: the shutter fully raised, warm light and the shopkeeper at his open door.\n\n## Check before publishing\n- Date: the label follows the post date, 22 December, but the facts include 22 December closes and a GIFT Nifty reading from 23 December, 01:23 IST. If this runs before the 23 December open, change both labels to '23 December · Open'.\n- Picture: the top 54% of cover c must come back as bare wall. Reject any render with chips or a signboard behind the type.\n- Chips: reject any render with marks that look like letters or a brand.\n"
+ },
+ "replies": [
+  {},
+  {
+   "2": {
+    "layout": "diagonal",
+    "kicker": "US tech slump",
+    "block": "para",
+    "copy": [
+     "Chip makers outside the US could also slip.",
+     "Watch Nifty 50 open for early direction."
+    ],
+    "picture": {
+     "subject": "AMD semiconductor chip",
+     "kind": "literal",
+     "why": "Shows the chip at the centre of the export-curb selloff.",
+     "medium": "photo-real editorial still"
+    },
+    "art": "A single semiconductor chip in macro focus, angled across a dark teal ground, cool rim light from the left, shallow depth of field, no text.",
+    "motif": "microchip on dark teal ground"
+   },
+   "3": {
+    "layout": "split-vertical",
+    "kicker": "Crude climbs",
+    "block": "para",
+    "copy": [
+     "Asian chip investors watched stocks slide together.",
+     "Oil also rose, so costs may rise too."
+    ],
+    "picture": {
+     "subject": "South Korean semiconductor manufacturing facility",
+     "kind": "literal",
+     "why": "Links the Kospi fall to Korea's chip industry.",
+     "medium": "photo-real editorial still"
+    },
+    "art": "A clean-room wafer line inside an East Asian chip plant, overhead strip lighting, blue-white glow, workers in suits blurred in the background, no text.",
+    "motif": "oil barrel at dawn"
+   },
+   "4": {
+    "layout": "centered-poster",
+    "kicker": "Lower circuit",
+    "block": "para",
+    "copy": [
+     "A buyback is the company buying its own shares from investors.",
+     "The price offered is ₹425 per share."
+    ],
+    "picture": {
+     "subject": "Vedanta Aluminium share buyback announcement",
+     "kind": "literal",
+     "why": "Shows the approved buyback terms being released.",
+     "medium": "photo-real editorial still"
+    },
+    "art": "An aluminium ingot stack in a smelter hall, warm orange glow from a furnace door behind, cool steel in front, no text.",
+    "motif": "market board"
+   },
+   "5": {
+    "layout": "frame-in-frame",
+    "kicker": "Acko IPO",
+    "block": "para",
+    "copy": [
+     "Higher duty could make Indian goods costlier in America."
+    ],
+    "picture": {
+     "subject": "Shipping containers carrying exports at an Indian port",
+     "kind": "literal",
+     "why": "Makes the tariff exposure visible through exported goods.",
+     "medium": "photo-real editorial still"
+    },
+    "art": "Stacked export containers at an Indian port seen through a doorway frame, early morning haze, cranes behind, no text.",
+    "motif": "glass doorway"
+   },
+   "6": {
+    "layout": "diagonal",
+    "kicker": "Buyback date",
+    "block": "para",
+    "copy": [
+     "The buyback plan was approved this week.",
+     "Shareholders should read the full terms before deciding."
+    ],
+    "picture": {
+     "subject": "Vedanta Aluminium manufacturing plant",
+     "kind": "literal",
+     "why": "Identifies the Indian business behind the price move.",
+     "medium": "photo-real editorial still"
+    },
+    "art": "An aluminium smelter at night, orange glow spilling from the pot room windows, dark sky, wide shot, no text.",
+    "motif": "smelter glow"
+   },
+   "7": {
+    "layout": "stack-top-left",
+    "kicker": "What to watch",
+    "block": "bullets",
+    "bullets": [
+     "Brent crude holds above $91",
+     "Chip shares across Asia",
+     "US tariff proposal"
+    ],
+    "picture": {
+     "subject": "Crude oil storage tanks at an Indian refinery",
+     "kind": "literal",
+     "why": "Ties overnight oil prices to domestic costs.",
+     "medium": "photo-real editorial still"
+    },
+    "art": "Oil storage tanks at an Indian refinery at dusk, purple-orange sky, pump silhouettes in the foreground, no text.",
+    "motif": "fuel pump at dusk"
+   }
+  },
+  {
+   "2": {
+    "layout": "diagonal",
+    "kicker": "US tech slump",
+    "block": "para",
+    "copy": [
+     "Chip makers outside the US could also slip.",
+     "Watch the market open for early direction."
+    ],
+    "picture": {
+     "subject": "AMD semiconductor chip",
+     "kind": "literal",
+     "why": "Shows the chip at the centre of the export-curb selloff.",
+     "medium": "photo-real editorial still"
+    },
+    "art": "A single semiconductor chip in macro focus, angled across a dark teal ground, cool rim light from the left, shallow depth of field, no text.",
+    "motif": "microchip on dark teal ground"
+   }
+  }
+ ],
+ "left": {
+  "7": "two of the three saved bullets tell other slides' stories, in every answer"
+ }
+}

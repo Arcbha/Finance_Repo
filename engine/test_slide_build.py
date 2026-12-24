@@ -1,5 +1,7 @@
 """Phase 2 (engine/slide_build.py) and Phase 3 (engine/fact_pack.py) checks — no network, DeepSeek mocked."""
 import json
+
+import pytest
 import shutil
 import subprocess
 import sys
@@ -304,3 +306,30 @@ def test_a_kept_picture_prompt_is_left_alone():
     spec = {"slides": [{"type": "cover"}, {"type": "clip", "art": "A trading screen with prices"}]}
     slide_build.merge(spec, [2], {"2": {"heading": "x"}})
     assert spec["slides"][1]["art"] == "A trading screen with prices"
+
+
+@pytest.mark.parametrize("heading, line, want", [
+    ("AMD falls 8% in chip selloff", "AMD fell 8% of its value on Tuesday amid the wider selloff.", "AMD fell on Tuesday amid the wider selloff."),
+    ("Nifty slips 97.35 points", "Nifty 50 fell 97.35 points or 0.38% to 25,465.20 on Tuesday.", "Nifty 50 fell 0.38% to 25,465.20 on Tuesday."),
+    ("Nifty slips 0.38%", "Nifty 50 fell 97.35 points or 0.38% to 25,465.20 on Tuesday.", "Nifty 50 fell 97.35 points to 25,465.20 on Tuesday."),
+    ("70% saleable, 20% soon", "The lock-in covers 2.36 crore shares, 20% of equity, worth more now.", "The lock-in covers 2.36 crore shares, worth more now."),
+    ("Shares close 7% below", "At ₹532 the shares sit 7% below their ₹574 IPO price.", "At ₹532 the shares sit below their ₹574 IPO price."),
+])
+def test_a_figure_taken_out_leaves_a_whole_sentence(heading, line, want):
+    """code left "AMD fell of its value" and "Nifty fell or 0.38%" on premarket-2026-12-23 (found by carousel_replay.py, E-204)"""
+    s = {"heading": heading, "copy": [line]}
+    slide_build.heading_echo(s)
+    assert s["copy"] == [want]
+
+
+def test_a_sentence_that_would_break_keeps_its_figure():
+    s = {"heading": "Yield at 6.85%", "copy": ["The yield moved from 6.85% to 6.91% over the week."]}
+    slide_build.heading_echo(s)
+    assert "from to" not in s["copy"][0]
+
+
+def test_a_row_that_repeats_the_headline_goes_when_others_stay():
+    rows = [{"name": "Nasdaq close", "value": "24,667.68", "change": "down 1.40%"}, {"name": "Drop in points", "value": "349.60"}, {"name": "S&P 500", "value": "6,012.10"}]
+    s = {"heading": "Nasdaq Composite falls 349.60 points", "block": "rows", "rows": list(rows)}
+    assert slide_build.heading_echo(s) and [r["name"] for r in s["rows"]] == ["Nasdaq close", "S&P 500"]
+

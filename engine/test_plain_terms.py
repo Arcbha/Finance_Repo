@@ -56,3 +56,16 @@ def test_the_colour_plan_gate_takes_the_ground_the_earth_rule_made_us_build(tmp_
     assert slide_fields.safe_ground(d.name, json.loads((d / "color.json").read_text()), "#FFE9DF") == "#FBFAFE"
     assert carousel.plan_problems(d, [{"palette": {"ground": "#FBFAFE"}}]) == []
     assert carousel.plan_problems(d, [{"palette": {"ground": "#21123A"}}])
+
+
+def test_the_explanation_goes_with_the_term():
+    """"0.25 percentage points, hundredths of a percentage point, at 85%" (premarket-2026-12-24, slide 7, E-204)"""
+    import fact_pack
+    assert fact_pack.plain_points("a hike of at least 25 basis points, hundredths of a percentage point, at 85%.") == \
+        "a hike of at least 0.25 percentage points at 85%."
+    assert fact_pack.plain_points("a hike of 25 basis points (hundredths of a percentage point).") == "a hike of 0.25 percentage points."
+
+
+def test_a_facts_rupees_are_written_as_on_the_slide():
+    import fact_pack
+    assert fact_pack.plain_rows([{"text": "Shares trade 7% below the Rs 574 IPO price."}])[0]["text"] == "Shares trade 7% below the ₹574 IPO price."

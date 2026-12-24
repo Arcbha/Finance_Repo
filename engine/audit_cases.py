@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""engine/audit_cases.py — the 16 cases of Archit's audit of the 22 and 23 December posts, one test or more behind each (2026-12-23).
+"""engine/audit_cases.py — the 16 cases of Archit's audit of the 22 and 23 December posts and the five of his plan of 24 December, one test or more behind each.
 
     python3 engine/audit_cases.py            run every case; exit 0 = all covered and passing
     python3 engine/audit_cases.py --list     which tests stand behind which case
 
-A test joins a case by naming it (R01 … R16) in its own source: docstring, a parameter's comment, or the comment line above it. Tests that
+A test joins a case by naming it (R01 … R21) in its own source: docstring, a parameter's comment, or the comment line above it. Tests that
 were there before the audit are named in KNOWN. A case with no test is printed as not covered and fails the run: it is never left out of
 the list. `rehearse.py --suite regression` runs this first. Free.
 """
@@ -32,6 +32,11 @@ CASES = {
     "R14": "all slides made but the desk says no: needs repair, not finished",
     "R15": "a repair that breaks another required rule: taken back",
     "R16": "an approved figure changed by a word repair: refused",
+    "R17": "a build that dies after an answer or a picture arrived: neither is bought again",
+    "R18": "two workers ask for the same picture or build: one request",
+    "R19": "corrections that go round in circles: they stop, and what is left is reported",
+    "R20": "a financial fact changed after approval: everything made from it is made again",
+    "R21": "a cover clip refused twice: a still cover marked needs-repair, never a third clip",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -39,6 +44,14 @@ KNOWN = {
     "R14": ["test_reader_accept.py::test_figures_desk_freshness_and_the_rest_still_block"],
     "R15": ["test_repair_round.py::test_a_repair_that_opens_a_gate_is_taken_back"],
     "R16": ["test_repair_round.py::test_an_open_headline_keeps_its_figure"],
+    "R17": ["test_failure_paths.py::test_crash_after_opus_answered_asks_opus_once",
+            "test_failure_paths.py::test_seedream_crash_before_the_rename_keeps_the_picture",
+            "test_failure_paths.py::test_seedance_crash_while_rendering_picks_the_same_task_up"],
+    "R18": ["test_seedream.py::SeedreamTest::test_deduplicate_concurrent_workers_and_reject_stale_prompt",
+            "test_failure_paths.py::test_same_build_sent_twice_runs_once"],
+    "R19": ["test_repair_round.py::test_two_refusals_end_it", "test_repair_round.py::test_a_second_failure_ends_the_run",
+            "test_slides_last_round.py::test_a_post_asks_for_its_words_three_times_at_most"],
+    "R21": ["test_still_cover.py::test_two_refused_clips_finish_with_the_still"],
 }
 
 
@@ -54,7 +67,7 @@ def named(text):
                 a = min([n.lineno, *(d.lineno for d in n.decorator_list)]) - 1
                 while a and lines[a - 1].lstrip().startswith("#"):
                     a -= 1
-                for c in dict.fromkeys(re.findall(r"\bR(?:0[1-9]|1[0-6])\b", "\n".join(lines[a:n.end_lineno]))):
+                for c in dict.fromkeys(re.findall(r"\bR(?:0[1-9]|1\d|2[01])\b", "\n".join(lines[a:n.end_lineno]))):
                     got.setdefault(c, []).append(prefix + n.name)
     walk(ast.parse(text).body)
     return got
@@ -71,7 +84,7 @@ def tests(engine=ENGINE):
     for c, ids in KNOWN.items():
         for i in ids:
             f, name = i.split("::", 1)
-            if i not in out[c] and (engine / f).is_file() and re.search(rf"def {name}\(", (engine / f).read_text()):
+            if i not in out[c] and (engine / f).is_file() and re.search(rf"def {name.split('::')[-1]}\(", (engine / f).read_text()):
                 out[c].append(i)
     return out
 

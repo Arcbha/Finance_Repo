@@ -652,7 +652,13 @@ def complaints(spec, n, pack):
     if event_words.on(spec.get("slug")):
         # the finding quotes the line: keyed without the quote, a line only reworded is the same finding
         got += [re.sub(r"^“.*?”: ", "", x) for x in event_words.read(S, spec["slug"], pack, [n]).get(n, [])]
-    return {re.sub(r"\d[\d,.]*", "#", x): x for x in got}
+    out = {re.sub(r"\d[\d,.]*", "#", x): x for x in got}
+    # the rest of the first draft's rules, keyed without quotes: a repair read two thirds of them and the render found the others (E-204)
+    import copy_contract
+    import editorial
+    rest = [x for x in copy_contract.slide_lines(spec, n, pack) if x not in got]
+    rest += [x for x in editorial.writing_issues(spec) if f" already said on slide {n} " in x]          # this slide took another's figure
+    return {**{"contract " + re.sub(r"\d[\d,.]*|[‘“][^’”]*[’”]|'[^']*'", "#", x): x for x in rest}, **out}
 
 
 def writing(spec, n):

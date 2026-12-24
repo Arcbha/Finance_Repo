@@ -1999,3 +1999,15 @@ letters, a slide's was not.
 screen, and ends it on "No readable text, no numbers, no names, no logos". A prompt already saved keeps its wording, so its picture is not
 bought twice.
 **Check.** `engine/test_slide_build.py` (last two).
+
+## E-204 · 2026-12-24 · Code left "AMD fell of its value" on a slide, and corrections asked for far more than was wrong
+**Symptom.** The saved DeepSeek answers of five posts, played again through the words stage: "AMD fell of its value on Tuesday", "Nifty fell or
+0.38%", "0.25 percentage points, hundredths of a percentage point", and a slide refused twice for printing its own fact's ₹574. The
+first live post of 24 December took four word requests; 9,300 of its 15,300 tokens were corrections.
+**Cause.** The code that drops a figure told twice cut the number and left what hung on it, and took "50" in "Nifty 50" for the number behind it. A
+comparison joined to a fact later kept "Rs". A correction sent the whole first request again and got pictures, layouts and
+answers back for every slide. A repair read two thirds of the first draft's rules, so the render found the rest.
+**Rule.** A figure goes with the words that hang on it, or it stays and the writer rewords the line. A correction asks for the wrong words alone. The
+words stage asks three times at most. First draft, repair and replay read the same rules (`engine/copy_contract.py`).
+**Check.** `python3 engine/carousel_replay.py` (free, no network): past faults, five saved writing sessions, 21 audit cases. A new failure
+becomes one entry in `engine/fixtures/replay/faults.json`.
