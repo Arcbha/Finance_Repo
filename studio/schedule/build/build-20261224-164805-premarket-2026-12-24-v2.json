@@ -3,9 +3,12 @@
   "kind": "premarket",
   "note": "",
   "added": "2026-12-24T16:48:05+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
   "controller_redo": "slides",
-  "why": "TEST BUILD 41, second run (not for publishing): from slides on the saved facts and plan, after PR 590 (E-250: settle_words no longer crashes on a slide with no body). The saved slide answer is reused. Expected to wait at the cover options until Seedream is topped up."
+  "why": "TEST BUILD 41, second run (not for publishing): from slides on the saved facts and plan, after PR 590 (E-250: settle_words no longer crashes on a slide with no body). The saved slide answer is reused. Expected to wait at the cover options until Seedream is topped up.",
+  "started": "2026-12-24T16:51:55+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
