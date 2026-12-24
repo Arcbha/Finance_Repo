@@ -1,7 +1,7 @@
 # Carousel optimisation: status
 
 Master plan: Archit's Carousel Optimisation Plan (2026-12-24). This file is how the work resumes after a restart. One editor: the
-"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 17:10 IST.
+"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 19:25 IST.
 
 ## Targets (per finished carousel, all attempts, repairs and restarts counted)
 
@@ -18,6 +18,7 @@ Finished = certified PASS. A needs-repair post does not count.
 | US chips, premarket-2026-12-18-v2 (test 21) | 6 | 68,430 | 52,443 (3 calls) | 26,812 (1) | 96,156 (2 full reviews) | 243,841 | 0.247 | stopped at review; cover clip refused |
 | Gift stocks, premarket-2026-12-17-v2 (test 33, every switch on) | 5 so far | 21,707 (9) | 16,982 (2) | 47,197 (2) | 0 | 85,886 | 0.024 | stopped at the art stage: Seedream HTTP 403 (BytePlus balance) |
 | Belrise, evening-2026-12-21-v3 (tests 34–40) | 7 | 33,415 (15) | 36,163 (2 plans) | 22,775 (1) | 110,416 (5 looks) | 202,769 | 0.244 | done, needs repair (does not count): a dropped fact made two slides repeat (E-236) |
+| Post-market rebuilt, postmarket-2026-12-21-v2 (tests 42–44) | 3 so far | 27,683 (8) | 16,890–17,400 a plan | 34,064 (2) | 0 | — | — | waits at the cover options for Seedream; a slides redo on PR 598 is queued |
 | Today's story rebuilt, premarket-2026-12-24-v2 (test 41, every switch on) | 2 so far | 23,859 (5) | 17,538 (2) | 24,091 (1) | 0 | 65,488 | 0.005 | facts, plan, slide words, copy, cover call, layout, dry run passed; waits at the cover options for Seedream |
 | Unlocks, midday-2026-12-21-v2 (tests 22–30) | 9 | ≥ 5,976 (repairs only metered) | 158,218 (8 calls) | 27,433 (1) | 299,154 (6 full) + 3 short looks unmetered | ≥ 490,781 | see card | done, needs repair |
 
@@ -48,6 +49,9 @@ Sonnet full review about 48K; Opus cover call about 27K; DeepSeek facts + slide 
 - Smaller Sonnet review (21_small_review), Belrise test 37: two whole reviews of 27,640 and 27,106 tokens, against an average of 49,473 for eight large ones: **−45 %**. Findings 18 and 12, of the same kinds. A two-slide recheck at the small size has not run yet.
 - An empty Seedream balance now parks the build at the stage that buys (test 41, 16:56 IST: "options waiting … retry after 17:06"), with no failed attempt counted (E-240).
 - First drafts (PRs 585–587, E-238/E-241): no dek opens with "For <group>," any more (it stood on 23 of 131 story slides in 10 of 22 posts since 17 Dec); a quarter names its year, an empty row is dropped, "wholly owned" for the owner path. Replay: every saved session needs 2 slide-word requests. Paid measure at test 41's first review.
+- Slide words after PRs 590–598 (E-250–E-255): free replay of every saved session needs 2 requests (test 41's and 43's paid runs took 2 and 3); an unreadable answer is kept whole; "0.24% from its previous close" no longer refused. Replay suite 68 of 68.
+- Sol plan (PR 596, E-263, midday thread): the last twelve plan runs all needed a second Sol call; replayed on the saved plans, test 43's first answer now passes alone. Paid measure pending.
+- spacing.py (E-262): a two-line headline ending in a number no longer gives a needless finding, which cost test 42 a second Opus call of 9,893 tokens.
 - One build from slide words to the final review (Belrise test 37): 84,579 tokens, 10 pictures $0.194, 1 clip $0.045, 0 AI shell calls, 15.5 minutes.
 
 ### Estimates (not yet measured on a paid run)
