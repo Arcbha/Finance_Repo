@@ -374,7 +374,16 @@ def fill_end(spec):
     return [(len(spec["slides"]), "cta", dek)]
 
 
-ECHO = " The picture's main subject is "
+ECHO = " The picture's main subject is "              # briefs written before E-201 ended with it
+BEHIND = " Behind it, small and out of focus: "
+
+
+def echo_art(art, echo):
+    """slide 3's brief with the cover's object first. "Tall view of a grand bank building … The picture's main subject is the mitt" got the
+    building, and a sliver of the mitt at the cut edge (premarket-2026-12-24, E-201)"""
+    scene = str(art).split(ECHO)[0].split(BEHIND)[-1].split(" No text, no letters")[0].strip().rstrip(".")
+    return (f"Close view of {echo['element']}: {echo['s3'].rstrip('.')}. It is the one large subject, whole and in the middle of the frame, with empty "
+            f"space on every side and nothing cut off.{BEHIND}{scene}. No text, no letters, no logos.")
 
 
 def cover_echo(spec, option, picture=""):
@@ -397,7 +406,7 @@ def cover_echo(spec, option, picture=""):
     for k in ("followStyle", "followPointer", "followArrow", "followArrowTip"):   # an older story's follow form
         s3.pop(k, None)
     if s3.get("art"):
-        s3["art"] = str(s3["art"]).split(ECHO)[0].rstrip() + ECHO + f"{element}: {new}. No text, no letters, no logos."
+        s3["art"] = echo_art(s3["art"], s3["coverEcho"])
         s3["artRefs"] = [picture] if picture else []
     return json.dumps(s3, sort_keys=True) != before
 

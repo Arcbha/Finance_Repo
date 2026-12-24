@@ -542,7 +542,8 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=Non
         if st.name in redo:
             (d / f".produce-{st.name}.json").unlink(missing_ok=True)
         later = () if always or st.name == DRY.name else [x.name for x in stages[i + 1:] if x.name not in keep]
-        if st.name == "review" and repair is repair_round and not upstream_ran:
+        carried = rr.carry_on(slug, d) if st.name == "review" and repair is repair_round and not upstream_ran and st.name not in redo else []
+        if st.name == "review" and repair is repair_round and not upstream_ran and not carried:
             try:
                 took = rr.loop_again(slug, d)
             except Exception as exc:  # noqa: BLE001 — the review's own gate then says what is open
@@ -554,6 +555,8 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=Non
         if kept is None and st.name == "review" and repair is repair_round and not upstream_ran and st.name not in redo and \
                 (state_of(d, st.name).get("status") == "failed" or state_of(d, st.name).get("needs_repair")) and (left := rr.take_up(d)):
             kept = StepResult(st.name, "failed", left)
+        if carried:                                       # the last request's leftovers go straight to the round (E-201)
+            kept = StepResult(st.name, "failed", carried)
         r = kept or run_stage(slug, st, runner, d, reuse=(not upstream_ran or st.name in keep) and not always and st.name not in redo,
                               fresh=st.name in redo, on_dispatch=lambda: outdate(d, later, st.name))
         out.append(r)

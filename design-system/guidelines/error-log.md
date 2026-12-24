@@ -2000,3 +2000,43 @@ exports, made after a repair round, with only reader confusions left, finishes t
   a front page, and slides 4 and 7 were refused for a ground code itself had swapped, because the planned one breaks the no-earth rule. A calendar
   period is now one word to the copy check, the words stage reads its own body lines with it, and the colour gate expects the swapped ground.
 - **Check:** `engine/test_plain_terms.py`.
+
+## E-203 · 2026-12-24 · Every deep-dive plan paid for a second planner call
+
+- **Symptom:** four plan runs of midday-2026-12-21-v2 took 8 Sol calls, 158,218 tokens; the second call of the last run was bought for a
+  27-word dek, 43 words on slide 7 and one unexplained "lock-in".
+- **Cause:** the plan's draft body was counted and read for trade words, though the slide words call writes every body anew and is held to the
+  same rules. The limits were given as maximums, and the planner lands one or two words over them.
+- **Rule:** when only an unexplained trade word or an overlong draft body is left, the plan stands and the words call settles it. The planner
+  is asked for less than the limit (dek 22 words, heading 10). Any other fault still goes back, with these beside it.
+- **Check:** `engine/test_edition_plan.py`.
+
+## E-201 · 2026-12-24 · "Regenerate the picture … Replace the body with …" belonged to nobody, so a post one repair away from done stopped
+
+- **Symptom:** the 7:00 post's review named three pictures or clips to renew (slide 3, slide 7, the cover clip) and the round bought none of them:
+  "art or engine", "other findings are open". The next request would have bought a clip and a whole new review first.
+- **Cause:** one desk fix held two orders, and the words "body" and "footer" in it read as a layout fault. Slide 3's brief led with a bank building
+  and named the cover's mitt last, so the picture showed the building. "Replace the body with '…'" was not taken as finished words, and the writer
+  went over the slide's words three times with the desk's own shorter line in front of it.
+- **Rule:** a desk fix is read order by order: a redraw is a picture, the rest is words. Lettering inside a picture is the picture's. Slide 3's brief
+  leads with the cover's object. A new request repairs what the last round left, once, and then has only the changed slides looked at again.
+- **Check:** `engine/test_repair_round.py`, last five.
+
+## E-204 · 2026-12-24 · Every review of the midday test opened with the same gaps: "up 552%", "below their IPO price", "as the slide notes"
+
+- **Symptom:** the first review of midday-2026-12-21-v2 scored 3 and named a gain with no starting point, a price level with no size or date, and a
+  drafting note printed as copy. Each needed a repair and a second look.
+- **Cause:** the plan's checks read figures against facts, never whether a move says from what. The words check let a note about the slide pass.
+- **Rule:** on a deep dive a move names what it is measured from, and "below its IPO price" carries a number; the plan is refused otherwise. A line
+  that speaks of the slide or announces "the key point" is refused at the slide words stage.
+- **Check:** `engine/test_edition_plan.py`, `engine/test_clear_copy.py`.
+
+## E-210 · 2026-12-24 · Every new build request paid for a whole review before repairing what the last one had found
+- **Symptom:** 18 full Sonnet reviews on three test stories in one night. The exports show that 4 of them read slides nobody had touched since the last look,
+  and 7 more read a post where one to four slides had changed.
+- **Cause:** the round's record, which tells the short second look what changed, belonged to one build request. The next request knew nothing of the last look.
+- **Rule:** a review's record says which files, pictures and facts it judged (`cold_read.save` + `post_state.basis`). Code picks the next step from it and
+  writes the reason down before any call: reuse, repair first, changed slides, full review, or hold (`engine/post_state.py`). A changed fact cancels the
+  approval of the slides on it. A slide back at a refused version, or three looks of one engine without fewer findings, buys nothing more.
+  Two workers cannot buy one request twice, and a stage finished on one machine counts on another.
+- **Check:** `engine/test_post_state.py`, `test_produce.py` (last), `python3 engine/post_state.py <slug>`.

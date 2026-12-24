@@ -6,7 +6,7 @@ for the 23 December pre-market post, most of them of slides nobody had touched. 
 which files, pictures and facts it judged, and code picks the next step from that, with its reason written down before any paid call:
 
   reuse    nothing the last look judged has changed: its verdict and open findings stand                    no call
-  repair   some slides changed, but findings on unchanged slides still stop the post: they come first       no call
+  repair   some slides changed, but findings of the last look are still open: they come first               no call
   changed  the changed slides, and slides whose verified fact changed, are looked at (engine/recheck.py)    one short call
   full     no usable review yet, another story or cover, other review rules, or most slides changed         one full call
   hold     a slide is back to a version a review refused, or three looks of this engine left as many
@@ -131,18 +131,37 @@ def standing(d, rec):
     got = since(d, rec) if rec else None
     if got is None:
         return None
-    changed = got[0]
-    if not changed:
+    if not got[0]:
         return rec
+    left = left_open(d, got[0])
+    changed = got[0] - set(left)
 
     def kept(rows):
         return [x for x in rows or [] if isinstance(x, dict) and x.get("slide") not in changed]
     desk, fresh = (rec.get(k) if isinstance(rec.get(k), dict) else {} for k in ("desk", "freshness"))
-    out = {**rec, "partial": sorted(changed), "confusions": kept(rec.get("confusions")),
+    out = {**rec, "partial": sorted(got[0]), "left": left, "confusions": kept(rec.get("confusions")),
            "repeats": [r for r in rec.get("repeats") or [] if isinstance(r, dict) and not changed & set(r.get("slides") or [])],
            "desk": {**desk, "fixes": kept(desk.get("fixes")), "figures": kept(desk.get("figures"))},
            "freshness": {**fresh, "resting_hits": kept(fresh.get("resting_hits"))}}
     return {k: v for k, v in out.items() if k != "motion"} if 1 in changed else out
+
+
+def left_open(d, changed):
+    """{slide: [what]} that the last round changed in part and drew, and that still looks as it left it: a refused picture beside new words"""
+    import repair_round
+    row = (read(state_file(d)).get("rounds") or [{}])[-1]
+    now, out = repair_round.exported(d), {}
+    for f in row.get("open") or []:
+        name = next((k for k in now if f["slide"] in changed and int(k[:2]) == f["slide"]), None)
+        if name and (row.get("files") or {}).get(name) == now[name]:
+            out.setdefault(f["slide"], []).append(f["what"])
+    return out
+
+
+def settled(rec, f):
+    """a finding of the last look that the round after it dealt with, on a slide it could not finish"""
+    said = rec.get("left", {}).get(f.get("slide"))
+    return said is not None and not any(re.sub(r"^\w[\w ]*: (?:fail: )?", "", f["what"])[:40] in x for x in said)
 
 
 def blockers(d):
@@ -213,9 +232,9 @@ def decide(slug):
     if old.get("looks") and 1 in pictures:
         return go("full", "another cover was chosen", changed, pictures)
     names = ", ".join(map(str, sorted(changed)))
-    open_ = [f for f in blockers(d) or [] if f.get("slide") not in changed]
+    open_ = blockers(d) or []
     if open_:
-        return go("repair", f"slides {names} changed, but {len(open_)} finding(s) on unchanged slides still stop the post", changed, pictures, open_)
+        return go("repair", f"slides {names} changed, but {len(open_)} finding(s) of the last look are still open", changed, pictures, open_)
     held = refused_before(d, state, changed) or stuck(state)
     if held:
         return go("hold", held, changed, pictures)
@@ -251,7 +270,9 @@ def looked(slug, decision):
 def repaired(d, stage, out):
     """a repair round ended: what it fixed since the last look tells the next one what to look for"""
     state = read(state_file(d))
-    row = {**paid_calls.stamp(), "stage": stage, "fixed": out["fixed"], "left": [finding_id(f) for f in out["left"]], "asked": out["asked"]}
+    import repair_round
+    left = [{"id": finding_id(f), "slide": f.get("slide"), "what": f["what"][:300]} for f in repair_round.blocking(out["left"]) if f.get("slide")]
+    row = {**paid_calls.stamp(), "stage": stage, "fixed": out["fixed"], "open": left, "asked": out["asked"], "files": repair_round.exported(d)}
     paid_calls.write_json(state_file(d), {**state, "rounds": [*state.get("rounds", []), row][-KEEP:]})
 
 

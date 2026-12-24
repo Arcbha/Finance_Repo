@@ -167,3 +167,17 @@ def test_two_workers_that_ask_at_once_pay_once(tmp_path):
     [t.start() for t in crew]
     [t.join() for t in crew]
     assert len(sent) == 1 and len(refused) == 5
+
+
+def test_what_a_round_could_not_finish_on_a_slide_it_changed_stays_open(case):
+    """slide 2 got its new words but kept a refused picture: the picture comes before the next look, the words are not written again"""
+    case.answer = {**BAD, "desk": {**BAD["desk"], "fixes": [{"slide": 2, "change": "say what got smaller"}, {"slide": 2, "change": "Name the lender in full"}]}}
+    run()
+    draw(case, 2, b"new words")
+    left = [rr.finding("copy", "desk: Name the lender in full [repair refused: too long]", 2)]
+    post_state.repaired(case.d, "review", {"fixed": ["slide 2: body"], "left": left, "asked": True})
+    case.request("later")
+    got = post_state.decide(SLUG)
+    assert got["action"] == "repair" and [f["what"] for f in got["open"]] == ["desk: Name the lender in full"]
+    draw(case, 2, b"and the lender")
+    assert action() == "changed"

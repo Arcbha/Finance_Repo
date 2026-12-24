@@ -154,6 +154,9 @@ and slide words come from `produce.py run <slug> copy` before the planner starts
   nothing is left; the same request's automatic retry never buys it again.
   Desk wording is held against the slide's facts and word limit before the call. After a words-only round with findings still open,
   the freshness PASS it retired is put back; with any new picture, layout, colour or clip it stays "pending review" and blocks (E-174).
+- **Which review** (`engine/post_state.py`, 2026-12-24): what a look settled holds across build requests. Same files and facts → the verdict is
+  reused, no call. Findings of the last look still open → they are repaired first, no call. Then the changed slides only. A full review comes
+  first, after another cover or story, or when most slides changed. `controller_redo` "review" always buys a full one.
 - **Second review** (`engine/recheck.py`, 2026-12-23): after a repair round Sonnet gets the pictures of the changed slides and the
   printed words of the others; the first review stands for what did not change. More than half of the slides changed → the full review.
 - **Provider outage** (`provider_ready.outage`, 2026-12-23): a paid stage the provider never answered is `waiting`, not failed. The
