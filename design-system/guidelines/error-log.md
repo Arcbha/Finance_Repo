@@ -2001,7 +2001,7 @@ exports, made after a repair round, with only reader confusions left, finishes t
   period is now one word to the copy check, the words stage reads its own body lines with it, and the colour gate expects the swapped ground.
 - **Check:** `engine/test_plain_terms.py`.
 
-## E-203 · 2026-12-24 · Every deep-dive plan paid for a second planner call
+## E-206 · 2026-12-24 · Every deep-dive plan paid for a second planner call
 
 - **Symptom:** four plan runs of midday-2026-12-21-v2 took 8 Sol calls, 158,218 tokens; the second call of the last run was bought for a
   27-word dek, 43 words on slide 7 and one unexplained "lock-in".
@@ -2062,3 +2062,11 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - **Rule:** the same picture place named in both reviews is a shared name. A review that names neither still fails, and so does anything resting. The
   taste signal "Composition echo" stays as it was. Note for later: with a still cover, slide 2 is measured too; with a clip it is not (`echo`).
 - **Check:** `engine/test_sameness_names.py`.
+
+## E-204 · 2026-12-24 · A finished post was reported as a failed run
+
+- **Symptom:** the last run of premarket-2026-12-24 signed the post off ("done"), and its request said "failed: the studio run ended (success)
+  before completing the build stage", so its spend counted as a failed attempt.
+- **Cause:** a change request counted as built only when slide 1's file was newer than the run. A run that only had the last checks left makes none.
+- **Rule:** a post whose job was marked done during the run is found, new file or not.
+- **Check:** `engine/test_signed_off_revise.py`.

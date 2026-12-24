@@ -3,7 +3,7 @@
   "kind": "revise",
   "note": "Cover option c",
   "added": "2026-12-24T09:15:34+05:30",
-  "status": "failed",
+  "status": "done",
   "by": "chat",
   "item": "2026-12-24-premarket",
   "controller_keep": "creative",
@@ -11,7 +11,6 @@
   "started": "2026-12-24T09:18:47+05:30",
   "attempts": 1,
   "provider": "studio",
-  "error": "The studio run ended (success) before completing the build stage.",
   "coordinator_used": "planner+flash",
   "coordinator_note": "Planner controller directed the run; DeepSeek Flash did the work.",
   "finished": "2026-12-24T09:21:06+05:30",
@@ -24,7 +23,7 @@
     "build": {
       "run": "build-20261224-091534-premarket-2026-12-24",
       "slug": "premarket-2026-12-24",
-      "status": "failed",
+      "status": "done",
       "stopped": "",
       "stages": {
         "readiness": "fresh",
@@ -292,5 +291,8 @@
       "DeepSeek requests",
       "Sonnet review calls"
     ]
-  }
+  },
+  "verdict": "PASS",
+  "preview": "studio/carousels/premarket-2026-12-24/contact.jpg",
+  "corrected": "The studio run ended (success) before completing the build stage. Corrected: the post was signed off in this run (E-204)."
 }
