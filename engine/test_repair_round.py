@@ -494,7 +494,7 @@ def test_a_refused_loop_gets_one_new_take_told_why(cover):
     got = rr.after_failure(SLUG, "review")
     assert got["retry"] and not cover.asked and cover.ran == [("poster.py", "loop")]
     assert json.loads((cover.p / "poster.json").read_text())["motion"] == \
-        {"action": "pages turn", "still": "the desk", "avoid": "a torn strip at the left"}
+        {"action": "pages turn", "still": "the desk", "avoid": "a torn strip at the left", "refusals": ["a torn strip at the left"]}
     state = json.loads((cover.d / ".repair-round.json").read_text())
     (cover.d / ".repair-round.json").write_text(json.dumps({**state, "stages": {}}))
     read(cover, motion={"review": "fail: still torn"})

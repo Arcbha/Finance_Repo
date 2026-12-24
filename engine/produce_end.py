@@ -211,13 +211,21 @@ def chosen(slug):
 def loop(slug):
     import still_cover
     cs = cover_slug(slug)
+    cj = folder(slug) / "carousel.json"
+    if still_cover.spent(ROOT / "studio/posters" / cs):                       # two clips bought and refused: never a third (E-202)
+        spec = json.loads(cj.read_text())
+        still_cover.settle(spec, ROOT / "studio/posters" / cs)
+        cj.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
+        rc, tail = render(slug)
+        bad = failing(slug, since=render.started) + crashed(slug, rc)
+        print("\n".join(tail + bad) if bad else "still cover on slide 1: both clips were refused; open: the review's gates only")
+        return 1 if bad else 0
     (ROOT / "studio/posters" / cs / "loop.json").unlink(missing_ok=True)      # a refused take of an earlier run says nothing about this one
     r = subprocess.run([sys.executable, str(ROOT / "engine/poster.py"), "loop", cs], cwd=ROOT, capture_output=True, text=True)
     if r.returncode:
         said = (r.stdout + r.stderr).strip().splitlines()      # every failed check, not the last five lines (which were all ✓)
         print("\n".join([ln for ln in said if ln.lstrip().startswith("✗")] or said[-5:]) or f"poster.py loop exit {r.returncode}")
         return 1
-    cj = folder(slug) / "carousel.json"
     spec = json.loads(cj.read_text())
     still_cover.clear(spec)                                                   # an earlier run finished with the still
     spec["slides"][0]["clip"] = {"src": f"studio/posters/{cs}/loop.mp4"}
