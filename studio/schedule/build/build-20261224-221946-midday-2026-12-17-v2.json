@@ -3,9 +3,12 @@
   "kind": "midday",
   "note": "",
   "added": "2026-12-24T22:19:46+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
   "why": "Test 51: test 50 again from the cover call after PR 608 (E-242, the dek moves with a re-set claim) and PR 606 (E-259, slides 6 and 7 corrected). Unpublished test post.",
-  "controller_redo": "creative"
+  "controller_redo": "creative",
+  "started": "2026-12-24T22:23:45+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
