@@ -1,0 +1,491 @@
+{
+ "slug": "premarket-2026-12-24-v2",
+ "live": {
+  "requests": 1,
+  "tokens": 5768
+ },
+ "spec": {
+  "slug": "premarket-2026-12-24-v2",
+  "structure": {
+   "HOOK": 1,
+   "LOCK-IN": 2,
+   "BODY 1": [
+    3
+   ],
+   "REHOOK 1": null,
+   "BODY 2": [
+    4,
+    5,
+    6
+   ],
+   "CLOSING": 7,
+   "CTA": 8
+  },
+  "plannedBy": "editorial-coordinator",
+  "caption": "US inflation cooled, gold moved both ways and PhonePe turned a profit. Here's what changed before India's market open.",
+  "picks": [
+   {
+    "key": "F11",
+    "why": "US inflation eased but remains above target, keeping US rates relevant before India's open."
+   },
+   {
+    "key": "F01",
+    "why": "PhonePe's swing to profit changes what potential IPO investors see in its results."
+   },
+   {
+    "key": "F10",
+    "why": "Spot gold and futures moved in opposite directions overnight."
+   },
+   {
+    "key": "F17",
+    "why": "Wednesday's Nasdaq close gives Indian tech investors a Wall Street reference point."
+   },
+   {
+    "key": "F07",
+    "why": "Indian Oil shareholders have a declared payout and a record date to track."
+   }
+  ],
+  "acronyms": [
+   "CME",
+   "GMT",
+   "IRCON",
+   "PCE",
+   "RVNL"
+  ],
+  "slides": [
+   {
+    "type": "cover",
+    "component": "HOOK",
+    "cite": "F11",
+    "who": "Indian investors",
+    "dek": "Indian investors start the day with a cooler reading from the US central bank’s preferred gauge.",
+    "picture": {
+     "subject": "Fuel pumps at a US petrol station",
+     "kind": "place",
+     "why": "Fuel anchors the energy-cost backdrop without showing price signs."
+    },
+    "title": "US inflation eases but stays above target",
+    "sub": "Indian investors start the day with a cooler reading from the US central bank’s preferred gauge.",
+    "fact": "F11 | US PCE inflation advanced 3.8% in the 12 months through November, after rising 3.9% in October, well above the Fed's target of 2%. | Investors watching US inflation and Federal Reserve rate decisions. | S02 | — | OK · values +3.8% 02 11 12 2 2% 3.8% 3.9%",
+    "layout": "full-bleed-caption",
+    "medium": "photo"
+   },
+   {
+    "type": "statement",
+    "text": "",
+    "component": "LOCK-IN",
+    "cite": "F11",
+    "who": "Indian investors",
+    "dek": "Lower energy costs helped cool monthly inflation, but Indian investors still have US rates to track.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "November inflation",
+      "value": "3.8%",
+      "change": "vs a year earlier"
+     },
+     {
+      "name": "US central bank target",
+      "value": "2%"
+     }
+    ],
+    "picture": {
+     "subject": "An unbranded fuel nozzle at a US petrol station",
+     "kind": "literal",
+     "why": "It shows the energy angle without duplicating the figures."
+    },
+    "heading": "US price growth slows in November",
+    "fact": "F11 | US PCE inflation advanced 3.8% in the 12 months through November, after rising 3.9% in October, well above the Fed's target of 2%. | Investors watching US inflation and Federal Reserve rate decisions. | S02 | — | OK · values +3.8% 02 11 12 2 2% 3.8% 3.9% · `F12` | Traders priced in an 86% chance of a US rate hike in January, up from 83% before the inflation data, per CME's FedWatch Tool. · values 83% 86% · `F13` | The Fed last raised its policy rate earlier this month to a range of 4.00%-4.25%. · values -4.25% 4.00% 4.25% −4.25% · `F90` | GIFT Nifty was at 25,472.50 at 24-Dec-2026 07:50 IST, -0.06% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) · values 25472.50 25488.00 -0.06% 25,472.50 25,488.00",
+    "allocation": {
+     "story": 5,
+     "primary": "F11",
+     "support": [
+      "F12",
+      "F13"
+     ],
+     "purpose": "the opening set-up: the strongest overnight fact and what it changes before 9:15"
+    },
+    "slot": "data",
+    "marketMoves": {
+     "GIFT Nifty": {
+      "cite": "F90",
+      "previousClose": "25488.00",
+      "value": "25472.50"
+     }
+    },
+    "copy": [
+     "GIFT Nifty (overnight Nifty futures) was at 25,472.50, -0.06% vs previous close of 25,488.00."
+    ],
+    "layout": "stack-bottom",
+    "medium": "photo"
+   },
+   {
+    "type": "statement",
+    "text": "",
+    "component": "BODY 1",
+    "cite": "F01",
+    "who": "IPO investors",
+    "dek": "IPO investors now have a first-half turnaround to weigh.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "First-half net profit",
+      "value": "₹201 crore"
+     },
+     {
+      "name": "Same half last year",
+      "value": "₹1,684 crore loss"
+     }
+    ],
+    "copy": [
+     "The profit tells you more when you put it beside last year's loss."
+    ],
+    "picture": {
+     "subject": "A phone being used to pay at an Indian shop counter",
+     "kind": "product",
+     "why": "It shows the payments business with the screen turned away."
+    },
+    "heading": "PhonePe turns a profit before its IPO",
+    "fact": "F01 | PhonePe reported a net profit of ₹201 crore in H1FY27, compared with a ₹1,684 crore loss in the same period of the previous financial year. | Investors considering the IPO-bound fintech PhonePe. | S01 | — | OK · values 01 1 27 ₹1,684 ₹201 · `F04` | PhonePe's IPO will be a complete offer for sale of 50,660,446 shares of face value Re 1 each, with no fresh issue. · values 1 50,660,446",
+    "allocation": {
+     "story": 1,
+     "primary": "F01",
+     "support": [
+      "F04"
+     ],
+     "purpose": "the most important separate development"
+    },
+    "slot": "signature-follow",
+    "follow": "Follow The Rupee Magazine for what changed before the open",
+    "line": "Follow The Rupee Magazine",
+    "textOn": "plate",
+    "layout": "annotated-object",
+    "medium": "photo"
+   },
+   {
+    "type": "statement",
+    "text": "",
+    "component": "BODY 2",
+    "cite": "F10",
+    "who": "Gold investors",
+    "dek": "Gold investors saw different moves for immediate purchase and for delivery in February.",
+    "block": "para",
+    "copy": [
+     "Spot gold traded at $3,615.88 per ounce as bets on higher US rates gathered steam."
+    ],
+    "picture": {
+     "subject": "Unmarked gold bars on a bullion counter",
+     "kind": "product",
+     "why": "The bars show the metal behind both prices."
+    },
+    "heading": "Spot gold slips as US futures rise",
+    "fact": "F10 | Spot gold was down 0.2% at $3,615.88 per ounce by 0030 GMT on Thursday, 24 December 2026, while US gold futures for February delivery rose 0.4% to $3,630.90. | Investors tracking gold prices for portfolio positioning. | S02 | — | OK · values +0.4% -0.2% 0.2% 0.4% 0030 02 10 2 2026 24 3,615.88 3,630.90 30 −0.2% · `F14` | Gold was on track for its biggest annual decline since 2013, having lost over 16% so far this year. · values -16% 16% 2013 −16%",
+    "allocation": {
+     "story": 4,
+     "primary": "F10",
+     "support": [
+      "F14"
+     ],
+     "purpose": "a separate development, told once"
+    },
+    "layout": "centered-poster",
+    "medium": "photo"
+   },
+   {
+    "type": "statement",
+    "text": "",
+    "component": "BODY 2",
+    "cite": "F17",
+    "who": "Indian tech investors",
+    "dek": "Indian tech investors have a US market move to compare with local tech shares.",
+    "block": "para",
+    "copy": [
+     "The Nasdaq Composite gained 0.24% vs previous close."
+    ],
+    "picture": {
+     "subject": "The Nasdaq MarketSite exterior with signage out of frame",
+     "kind": "place",
+     "why": "It locates the US market behind the move."
+    },
+    "heading": "Nasdaq rises at Wednesday's close",
+    "fact": "F17 | The Nasdaq Composite gained 58.08 points, or 0.24%, to 24,804.06 on Wednesday, 23 December 2026. | Indian retail investors tracking US markets | S15 | — | OK · values +0.24% 0.24% 15 17 2026 23 24,804.06 58.08 · `F15` | The Dow Jones Industrial Average rose 89.42 points, or 0.18%, to 49,870.65 on Wednesday, 23 December 2026. · values +0.18% 0.18% 2026 23 49,870.65 89.42 · `F16` | The S&P 500 gained 7.23 points, or 0.10%, to 7,325.22 on Wednesday, 23 December 2026. · values +0.10% 0.10% 2026 23 500 7,325.22 7.23",
+    "allocation": {
+     "story": 6,
+     "primary": "F17",
+     "support": [
+      "F15",
+      "F16"
+     ],
+     "purpose": "a separate development, told once"
+    },
+    "layout": "full-bleed-caption",
+    "medium": "3d"
+   },
+   {
+    "type": "statement",
+    "text": "",
+    "component": "BODY 2",
+    "cite": "F07",
+    "who": "Indian Oil shareholders",
+    "dek": "Indian Oil shareholders must already have shares in their accounts on the record date.",
+    "block": "para",
+    "copy": [
+     "The record date is Wednesday, 30 December 2026."
+    ],
+    "picture": {
+     "subject": "An Indian Oil refinery with no visible signage",
+     "kind": "place",
+     "why": "It shows the operations behind the payout."
+    },
+    "heading": "Indian Oil declares ₹3 dividend per share",
+    "fact": "F07 | Indian Oil Corporation declared an interim dividend of ₹3 per equity share, 30% of the ₹10 face value, for FY27, with a record date of Wednesday, 30 December 2026. | Shareholders of Indian Oil Corporation. | S05 | — | OK · values 05 07 2026 27 30 30% 5 7 ₹10 ₹3 · `F05` | RVNL's board approved an interim dividend of ₹1 per share (100% of Re 1 face value) for FY27, with a record date of Thursday, 31 December 2026. · values 1 100% 2026 27 31 ₹1 · `F06` | IRCON International's board approved an interim dividend of ₹2 per equity share (100% of ₹2 face value) for FY27, with a record date of Thursday, 31 December 2026. · values 100% 2026 27 31 ₹2",
+    "allocation": {
+     "story": 2,
+     "primary": "F07",
+     "support": [
+      "F05",
+      "F06"
+     ],
+     "purpose": "a separate development, told once"
+    },
+    "layout": "stack-bottom",
+    "medium": "engraving"
+   },
+   {
+    "type": "statement",
+    "text": "",
+    "component": "CLOSING",
+    "cite": "F09",
+    "who": "Kairosoft shareholders",
+    "dek": "Kairosoft shareholders can check eligibility today: the record date is Thursday, 24 December 2026.",
+    "block": "para",
+    "copy": [
+     "Watch whose shares are already in the account: that decides who qualifies for the offer."
+    ],
+    "picture": {
+     "subject": "The Kairosoft AI Solutions office entrance with signage out of frame",
+     "kind": "place",
+     "why": "It shows the company behind the share offer rather than a filing."
+    },
+    "heading": "Kairosoft AI Solutions sets rights issue record date",
+    "fact": "F09 | Kairosoft AI Solutions set Thursday, 24 December 2026 as the record date for a rights issue of 9,46,36,480 equity shares at ₹5.25 apiece, raising up to ₹49.68 crore. | Shareholders of Kairosoft AI Solutions. | S08 | — | OK · values 08 09 2026 24 8 9 9,46,36,480 ₹49.68 ₹5.25",
+    "allocation": {
+     "story": 3,
+     "primary": "F09",
+     "support": [],
+     "purpose": "what to watch next in a story no other slide has told"
+    },
+    "layout": "corner-stack",
+    "medium": "collage"
+   },
+   {
+    "type": "end",
+    "line": "Follow The Rupee Magazine for Nasdaq updates before the bell",
+    "component": "CTA",
+    "cite": "F17",
+    "who": "Indian investors",
+    "dek": "Indian investors can catch up on US shares before trading starts here.",
+    "picture": {
+     "subject": "An Indian stock exchange entrance with signage out of frame",
+     "kind": "market",
+     "why": "It brings the focus back to the Indian market open."
+    },
+    "heading": "Follow The Rupee Magazine for Nasdaq updates before the bell",
+    "fact": "F17 | The Nasdaq Composite gained 58.08 points, or 0.24%, to 24,804.06 on Wednesday, 23 December 2026. | Indian retail investors tracking US markets | S15 | — | OK · values +0.24% 0.24% 15 17 2026 23 24,804.06 58.08",
+    "follow": true,
+    "cta": "Indian investors can catch up on US shares before trading starts here.",
+    "layout": "centered-poster",
+    "medium": "chart"
+   }
+  ]
+ },
+ "files": {
+  "notes.md": "# Notes · premarket-2026-12-24-v2\n\n## Facts (one-call fact pack, engine/fact_pack.py: a figure printed in a fetched article, attributed to that article; only usable rows are listed)\n\n| key | fact (as it goes on screen) | who | source 1 | source 2 | status |\n|---|---|---|---|---|---|\n| F01 | PhonePe reported a net profit of ₹201 crore in H1FY27, compared with a ₹1,684 crore loss in the same period of the previous financial year. | Investors considering the IPO-bound fintech PhonePe. | S01 | — | OK |\n| F04 | PhonePe's IPO will be a complete offer for sale of 50,660,446 shares of face value Re 1 each, with no fresh issue. | Retail investors looking to apply for the PhonePe IPO. | S01 | — | OK |\n| F05 | RVNL's board approved an interim dividend of ₹1 per share (100% of Re 1 face value) for FY27, with a record date of Thursday, 31 December 2026. | Existing shareholders eligible for the RVNL dividend. | S03 | — | OK |\n| F06 | IRCON International's board approved an interim dividend of ₹2 per equity share (100% of ₹2 face value) for FY27, with a record date of Thursday, 31 December 2026. | Shareholders of IRCON International. | S04 | — | OK |\n| F07 | Indian Oil Corporation declared an interim dividend of ₹3 per equity share, 30% of the ₹10 face value, for FY27, with a record date of Wednesday, 30 December 2026. | Shareholders of Indian Oil Corporation. | S05 | — | OK |\n| F09 | Kairosoft AI Solutions set Thursday, 24 December 2026 as the record date for a rights issue of 9,46,36,480 equity shares at ₹5.25 apiece, raising up to ₹49.68 crore. | Shareholders of Kairosoft AI Solutions. | S08 | — | OK |\n| F10 | Spot gold was down 0.2% at $3,615.88 per ounce by 0030 GMT on Thursday, 24 December 2026, while US gold futures for February delivery rose 0.4% to $3,630.90. | Investors tracking gold prices for portfolio positioning. | S02 | — | OK |\n| F11 | US PCE inflation advanced 3.8% in the 12 months through November, after rising 3.9% in October, well above the Fed's target of 2%. | Investors watching US inflation and Federal Reserve rate decisions. | S02 | — | OK |\n| F12 | Traders priced in an 86% chance of a US rate hike in January, up from 83% before the inflation data, per CME's FedWatch Tool. | Investors positioning for US interest-rate moves. | S02 | — | OK |\n| F13 | The Fed last raised its policy rate earlier this month to a range of 4.00%-4.25%. | Investors tracking US borrowing costs and their effect on markets. | S02 | — | OK |\n| F14 | Gold was on track for its biggest annual decline since 2013, having lost over 16% so far this year. | Long-term gold investors reviewing the year's returns. | S02 | — | OK |\n| F15 | The Dow Jones Industrial Average rose 89.42 points, or 0.18%, to 49,870.65 on Wednesday, 23 December 2026. | Indian retail investors tracking US markets | S15 | — | OK |\n| F16 | The S&P 500 gained 7.23 points, or 0.10%, to 7,325.22 on Wednesday, 23 December 2026. | Indian retail investors tracking US markets | S15 | — | OK |\n| F17 | The Nasdaq Composite gained 58.08 points, or 0.24%, to 24,804.06 on Wednesday, 23 December 2026. | Indian retail investors tracking US markets | S15 | — | OK |\n| F19 | The US economy grew 4.3% in the third quarter of 2026, matching expectations. | Indian retail investors watching US rates | S15 | — | OK |\n| F90 | GIFT Nifty was at 25,472.50 at 24-Dec-2026 07:50 IST, -0.06% vs previous close of 25,488.00 (NSE IX contract, from Groww market data) | traders before the open | Groww market data | — | OK |\n\n- S01 — https://www.livemint.com/market/ipo/how-ipo-bound-phonepe-become-a-profitable-fintech-firm-in-h-1fy27-check-expected-timeline-issue-size-dividend-policy-11798103459881.html\n- S02 — https://economictimes.indiatimes.com/markets/commodities/news/gold-subdued-as-us-inflation-data-fuels-fed-rate-hike-bets/articleshow/137000720.cms\n- S03 — https://www.livemint.com/market/stock-market-news/rvnl-dividend-railway-company-announces-rs-1-payout-per-share-check-record-date-and-payment-date-11798107864781.html\n- S04 — https://www.livemint.com/market/stock-market-news/ircon-dividend-out-navratna-railway-psu-declares-payout-check-record-date-amount-stock-return-and-other-details-11798101860310.html\n- S05 — https://www.livemint.com/market/stock-market-news/indian-oil-corporation-dividend-2026-psu-stock-announces-interim-payout-heres-amount-record-date-history-returns-11798093424539.html\n- S08 — https://www.livemint.com/market/stock-market-news/corporate-actions-today-two-stocks-turn-ex-bonus-ex-rights-on-december-24-check-details-11798084900996.html\n- S15 — https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/us-stocks-open-subdued-after-inflation-data-ai-worries-linger/articleshow/136987580.cms\n\n## Structure\n\nHOOK: US inflation eases but stays above target\nLOCK-IN (contrast): Lower energy costs helped cool monthly inflation, but Indian investors still have US rates to track.\nBODY 1 — slides 3 — insight: The year-ago loss gives PhonePe's profit more meaning than the profit figure alone.\nREHOOK 1: The profit tells you more when you put it beside last year's loss.\nBODY 2 — slides 4, 5, 6 — insight: Spot gold and futures showed different moves, the Nasdaq close offers a comparison for Indian tech, and Indian Oil's dividend has its own eligibility date.\nCLOSING: Watch whose shares are already in the account: that decides who qualifies for the offer.\nCTA: Follow The Rupee Magazine for the next market open\n4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓\n",
+  "facts.json": "{\n \"slug\": \"premarket-2026-12-24-v2\",\n \"at\": \"2026-12-24T16:05:53\",\n \"facts\": [\n  {\n   \"id\": \"F01\",\n   \"text\": \"PhonePe reported a net profit of ₹201 crore in H1FY27, compared with a ₹1,684 crore loss in the same period of the previous financial year.\",\n   \"who\": \"Investors considering the IPO-bound fintech PhonePe.\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"figures\": [\n    \"1684cr\",\n    \"201cr\",\n    \"27\"\n   ],\n   \"verified_in\": [\n    \"S01\"\n   ],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F02\",\n   \"text\": \"PhonePe's revenue grew 24.9% to ₹4,889 crore, with lending services' share of revenue nearly doubling from 9.49% to 18.45%.\",\n   \"who\": \"Investors tracking PhonePe's revenue mix before its listing.\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"compare\": \"Lending services were 9.49% of revenue versus 18.45%.\",\n   \"figures\": [\n    \"18.45%\",\n    \"24.9%\",\n    \"4889cr\",\n    \"9.49%\"\n   ],\n   \"verified_in\": [],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"DROPPED\",\n   \"reason\": \"no_match\"\n  },\n  {\n   \"id\": \"F03\",\n   \"text\": \"PhonePe's gross margin rose to ₹3,781 crore from ₹2,828 crore.\",\n   \"who\": \"Investors assessing PhonePe's profitability ahead of its IPO.\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"why\": \"Lending services' nearly doubled share helped drive the gross margin.\",\n   \"figures\": [\n    \"2828cr\",\n    \"3781cr\"\n   ],\n   \"verified_in\": [],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"DROPPED\",\n   \"reason\": \"no_match\"\n  },\n  {\n   \"id\": \"F04\",\n   \"text\": \"PhonePe's IPO will be a complete offer for sale of 50,660,446 shares of face value Re 1 each, with no fresh issue.\",\n   \"who\": \"Retail investors looking to apply for the PhonePe IPO.\",\n   \"sources\": [\n    \"S01\"\n   ],\n   \"figures\": [\n    \"50660446\"\n   ],\n   \"verified_in\": [\n    \"S01\"\n   ],\n   \"cited\": [\n    \"S01\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F05\",\n   \"text\": \"RVNL's board approved an interim dividend of ₹1 per share (100% of Re 1 face value) for FY27, with a record date of Thursday, 31 December 2026.\",\n   \"who\": \"Existing shareholders eligible for the RVNL dividend.\",\n   \"sources\": [\n    \"S03\"\n   ],\n   \"why\": \"A board meeting approved the proposal to declare an interim dividend.\",\n   \"background\": \"RVNL is a Navratna railway PSU under the Ministry of Railways, listed on the NSE.\",\n   \"compare\": \"First dividend by RVNL in the current financial year 2026-27.\",\n   \"figures\": [\n    \"100%\"\n   ],\n   \"verified_in\": [\n    \"S03\"\n   ],\n   \"cited\": [\n    \"S03\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F06\",\n   \"text\": \"IRCON International's board approved an interim dividend of ₹2 per equity share (100% of ₹2 face value) for FY27, with a record date of Thursday, 31 December 2026.\",\n   \"who\": \"Shareholders of IRCON International.\",\n   \"sources\": [\n    \"S04\"\n   ],\n   \"why\": \"The board of directors approved the interim dividend and set the record date.\",\n   \"background\": \"IRCON is a Navratna railway PSU; its board approved the payout at a meeting on Thursday.\",\n   \"figures\": [\n    \"100%\"\n   ],\n   \"verified_in\": [\n    \"S04\"\n   ],\n   \"cited\": [\n    \"S04\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F07\",\n   \"text\": \"Indian Oil Corporation declared an interim dividend of ₹3 per equity share, 30% of the ₹10 face value, for FY27, with a record date of Wednesday, 30 December 2026.\",\n   \"who\": \"Shareholders of Indian Oil Corporation.\",\n   \"sources\": [\n    \"S05\"\n   ],\n   \"why\": \"The board of directors took the decision at a meeting on Wednesday, 23 December.\",\n   \"background\": \"Indian Oil Corporation is a state-owned oil marketing company listed on Indian exchanges.\",\n   \"figures\": [\n    \"10\",\n    \"30%\"\n   ],\n   \"verified_in\": [\n    \"S05\"\n   ],\n   \"cited\": [\n    \"S05\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F08\",\n   \"text\": \"Shivalik Bimetal Controls will issue bonus shares in the ratio of 2:1, with Thursday, 24 December 2026 as the record date.\",\n   \"who\": \"Shareholders of Shivalik Bimetal Controls.\",\n   \"sources\": [\n    \"S08\"\n   ],\n   \"background\": \"A 2:1 bonus gives two free shares for every one share held; Shivalik is a precision engineering company.\",\n   \"compare\": \"Fourth bonus issue by the company; last bonus was in October 2022 in a 1:2 ratio.\",\n   \"figures\": [],\n   \"verified_in\": [],\n   \"cited\": [\n    \"S08\"\n   ],\n   \"status\": \"HOLD\",\n   \"reason\": \"no_checkable_figure\"\n  },\n  {\n   \"id\": \"F09\",\n   \"text\": \"Kairosoft AI Solutions set Thursday, 24 December 2026 as the record date for a rights issue of 9,46,36,480 equity shares at ₹5.25 apiece, raising up to ₹49.68 crore.\",\n   \"who\": \"Shareholders of Kairosoft AI Solutions.\",\n   \"sources\": [\n    \"S08\"\n   ],\n   \"compare\": \"Total raise of up to ₹49.68 crore.\",\n   \"figures\": [\n    \"49.68cr\",\n    \"5.25\",\n    \"94636480\"\n   ],\n   \"verified_in\": [\n    \"S08\"\n   ],\n   \"cited\": [\n    \"S08\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F10\",\n   \"text\": \"Spot gold was down 0.2% at $3,615.88 per ounce by 0030 GMT on Thursday, 24 December 2026, while US gold futures for February delivery rose 0.4% to $3,630.90.\",\n   \"who\": \"Investors tracking gold prices for portfolio positioning.\",\n   \"sources\": [\n    \"S02\"\n   ],\n   \"why\": \"Persistent US inflation fuelled bets on further Federal Reserve interest rate hikes next year.\",\n   \"figures\": [\n    \"0.2%\",\n    \"0.4%\",\n    \"0030\",\n    \"3615.88\",\n    \"3630.90\"\n   ],\n   \"verified_in\": [\n    \"S02\"\n   ],\n   \"cited\": [\n    \"S02\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F11\",\n   \"text\": \"US PCE inflation advanced 3.8% in the 12 months through November, after rising 3.9% in October, well above the Fed's target of 2%.\",\n   \"who\": \"Investors watching US inflation and Federal Reserve rate decisions.\",\n   \"sources\": [\n    \"S02\"\n   ],\n   \"why\": \"Monthly US inflation slowed against the backdrop of lower energy costs.\",\n   \"compare\": \"Up 3.8% against 3.9% in October.\",\n   \"figures\": [\n    \"2%\",\n    \"3.8%\",\n    \"3.9%\"\n   ],\n   \"verified_in\": [\n    \"S02\"\n   ],\n   \"cited\": [\n    \"S02\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F12\",\n   \"text\": \"Traders priced in an 86% chance of a US rate hike in January, up from 83% before the inflation data, per CME's FedWatch Tool.\",\n   \"who\": \"Investors positioning for US interest-rate moves.\",\n   \"sources\": [\n    \"S02\"\n   ],\n   \"why\": \"Government data showed inflation stayed stubbornly high last month.\",\n   \"figures\": [\n    \"83%\",\n    \"86%\"\n   ],\n   \"verified_in\": [\n    \"S02\"\n   ],\n   \"cited\": [\n    \"S02\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F13\",\n   \"text\": \"The Fed last raised its policy rate earlier this month to a range of 4.00%-4.25%.\",\n   \"who\": \"Investors tracking US borrowing costs and their effect on markets.\",\n   \"sources\": [\n    \"S02\"\n   ],\n   \"figures\": [\n    \"4.00%\",\n    \"4.25%\"\n   ],\n   \"verified_in\": [\n    \"S02\"\n   ],\n   \"cited\": [\n    \"S02\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F14\",\n   \"text\": \"Gold was on track for its biggest annual decline since 2013, having lost over 16% so far this year.\",\n   \"who\": \"Long-term gold investors reviewing the year's returns.\",\n   \"sources\": [\n    \"S02\"\n   ],\n   \"why\": \"Central banks around the world raised interest rates to combat inflation fuelled by the Middle East war.\",\n   \"background\": \"Gold is traditionally held as an inflation hedge, but higher rates raise returns on other assets.\",\n   \"compare\": \"Biggest annual fall since 2013; over 16% lost so far this year.\",\n   \"figures\": [\n    \"16%\"\n   ],\n   \"verified_in\": [\n    \"S02\"\n   ],\n   \"cited\": [\n    \"S02\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F15\",\n   \"text\": \"The Dow Jones Industrial Average rose 89.42 points, or 0.18%, to 49,870.65 on Wednesday, 23 December 2026.\",\n   \"who\": \"Indian retail investors tracking US markets\",\n   \"sources\": [\n    \"S15\"\n   ],\n   \"figures\": [\n    \"0.18%\",\n    \"49870.65\",\n    \"89.42pts\"\n   ],\n   \"verified_in\": [\n    \"S15\"\n   ],\n   \"cited\": [\n    \"S15\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F16\",\n   \"text\": \"The S&P 500 gained 7.23 points, or 0.10%, to 7,325.22 on Wednesday, 23 December 2026.\",\n   \"who\": \"Indian retail investors tracking US markets\",\n   \"sources\": [\n    \"S15\"\n   ],\n   \"figures\": [\n    \"0.10%\",\n    \"7.23pts\",\n    \"7325.22\"\n   ],\n   \"verified_in\": [\n    \"S15\"\n   ],\n   \"cited\": [\n    \"S15\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F17\",\n   \"text\": \"The Nasdaq Composite gained 58.08 points, or 0.24%, to 24,804.06 on Wednesday, 23 December 2026.\",\n   \"who\": \"Indian retail investors tracking US markets\",\n   \"sources\": [\n    \"S15\"\n   ],\n   \"figures\": [\n    \"0.24%\",\n    \"24804.06\",\n    \"58.08pts\"\n   ],\n   \"verified_in\": [\n    \"S15\"\n   ],\n   \"cited\": [\n    \"S15\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  },\n  {\n   \"id\": \"F18\",\n   \"text\": \"US monthly inflation slowed in November 2026 amid lower energy costs, but underlying price pressures persisted.\",\n   \"who\": \"Indian retail investors watching US rates\",\n   \"sources\": [\n    \"S15\"\n   ],\n   \"why\": \"Lower energy costs eased US monthly inflation in November, though underlying price pressures persisted.\",\n   \"background\": \"US monthly inflation is the change in consumer prices; the Federal Reserve watches it when setting interest rates.\",\n   \"figures\": [],\n   \"verified_in\": [],\n   \"cited\": [\n    \"S15\"\n   ],\n   \"status\": \"HOLD\",\n   \"reason\": \"no_checkable_figure\"\n  },\n  {\n   \"id\": \"F19\",\n   \"text\": \"The US economy grew 4.3% in the third quarter of 2026, matching expectations.\",\n   \"who\": \"Indian retail investors watching US rates\",\n   \"sources\": [\n    \"S15\"\n   ],\n   \"figures\": [\n    \"4.3%\"\n   ],\n   \"verified_in\": [\n    \"S15\"\n   ],\n   \"cited\": [\n    \"S15\"\n   ],\n   \"status\": \"OK\",\n   \"reason\": \"article\"\n  }\n ],\n \"usage\": {\n  \"input_tokens\": 5190,\n  \"cache_creation_input_tokens\": 0,\n  \"cache_read_input_tokens\": 0,\n  \"output_tokens\": 1924,\n  \"service_tier\": \"standard\",\n  \"output_tokens_details\": {\n   \"thinking_tokens\": 0,\n   \"safety_tokens\": 0\n  }\n },\n \"usage_reserve\": {\n  \"input_tokens\": 1276,\n  \"cache_creation_input_tokens\": 0,\n  \"cache_read_input_tokens\": 0,\n  \"output_tokens\": 513,\n  \"service_tier\": \"standard\",\n  \"output_tokens_details\": {\n   \"thinking_tokens\": 0,\n   \"safety_tokens\": 0\n  }\n }\n}\n",
+  "gift-nifty.json": "{\n  \"value\": \"25472.50\",\n  \"previousClose\": \"25488.00\",\n  \"change\": \"-15.50\",\n  \"pct\": \"-0.06%\",\n  \"at\": \"24-Dec-2026 07:50\",\n  \"expiry\": \"\",\n  \"source\": \"Groww\",\n  \"key\": \"F90\",\n  \"url\": \"https://groww.in/indices/global-indices/sgx-nifty\",\n  \"note\": \"FRESH TEST (validation post 2): the reading the 24 Dec post recorded (premarket-2026-12-24 gift-nifty.json, Groww 07:50 IST); a reading taken now would be after that day's open\"\n}\n",
+  "market-context.json": "{\n \"edition\": \"premarket\",\n \"publication_date\": \"2026-12-24\",\n \"market_state\": \"pre_open\",\n \"previous_trading_day\": \"2026-12-23\",\n \"last_session\": \"2026-12-23\",\n \"data_cutoff\": \"2026-12-24T09:14:00+05:30\",\n \"historical_replay\": false\n}\n",
+  "market-gate.json": "{\n \"kind\": \"premarket\",\n \"session\": \"2026-12-23\",\n \"checked\": \"2026-12-24T09:14+05:30\",\n \"mode\": \"observe\",\n \"model_calls\": 0,\n \"closes\": {\n  \"Nifty 50\": {\n   \"close\": \"25526.00\",\n   \"change\": \"+0.24%\",\n   \"date\": \"2026-12-23\"\n  },\n  \"Sensex\": {\n   \"close\": \"82965.33\",\n   \"change\": \"+0.16%\",\n   \"date\": \"2026-12-23\"\n  }\n },\n \"ok\": true\n}\n",
+  "edition-size.json": "{\n \"slides\": 8,\n \"stories\": 7,\n \"by\": \"engine/reserve_stories.py\"\n}\n"
+ },
+ "replies": [
+  {
+   "2": {
+    "layout": "diagonal",
+    "kicker": "US Inflation",
+    "heading": "US price growth slows in November",
+    "dek": "Lower energy costs helped cool monthly inflation, but Indian investors still have US rates to track.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "PCE inflation (12 months through November 2026)",
+      "value": "3.8%",
+      "change": "up from 3.9% in October 2026"
+     },
+     {
+      "name": "Fed target",
+      "value": "2%"
+     },
+     {
+      "name": "US rate hike chance, January 2027",
+      "value": "86%",
+      "change": "up from 83% before the inflation data"
+     }
+    ],
+    "answers": {
+     "what": "US PCE inflation was 3.8% in the 12 months through November 2026, after 3.9% in October 2026.",
+     "why": "Monthly US inflation slowed against the backdrop of lower energy costs.",
+     "care": "Indian investors still face an 86% priced chance of a US rate hike in January, up from 83% before the data.",
+     "compared_with": "3.9% in October 2026 and the Fed's 2% target.",
+     "fact": "F11"
+    },
+    "picture": {
+     "subject": "US central bank headquarters in Washington, seen from outside",
+     "kind": "place",
+     "why": "The Fed is the institution whose target and rate bets the slide explains.",
+     "medium": "photo"
+    },
+    "art": "Stone neoclassical headquarters of a central bank in Washington, low winter morning light, wide diagonal composition, street in front, clear sky, no signs, no letters.",
+    "motif": "diagonal light band"
+   },
+   "3": {
+    "layout": "stack-top-left",
+    "kicker": "PhonePe IPO",
+    "heading": "PhonePe turns a profit before its IPO",
+    "dek": "IPO investors now have a first-half turnaround to weigh.",
+    "block": "rows",
+    "rows": [
+     {
+      "name": "PhonePe net profit, H1FY27",
+      "value": "₹201 crore"
+     },
+     {
+      "name": "PhonePe net loss, H1FY26",
+      "value": "₹1,684 crore"
+     },
+     {
+      "name": "PhonePe IPO shares",
+      "value": "5,06,60,446",
+      "change": "offer for sale, no fresh issue"
+     }
+    ],
+    "answers": {
+     "what": "PhonePe earned a net profit of ₹201 crore in H1FY27 after a ₹1,684 crore loss a year earlier.",
+     "why": null,
+     "care": "IPO investors can weigh a first-half profit, earned before the offer.",
+     "compared_with": "The ₹1,684 crore loss in H1FY26.",
+     "fact": "F01"
+    },
+    "picture": {
+     "subject": "a person holding a phone and looking at a payment app screen",
+     "kind": "product",
+     "why": "PhonePe is a payments app, and the reader's money moves through that phone.",
+     "medium": "photo"
+    },
+    "art": "Close-up of hands holding a smartphone at a small Indian street shop counter, warm afternoon light, shallow depth of field, stack composed to the top left, no readable text on screen.",
+    "motif": "diagonal light band"
+   },
+   "4": {
+    "layout": "inset-zoom",
+    "kicker": "Gold Split",
+    "heading": "Spot gold slips as US futures rise",
+    "dek": "Gold investors saw different moves for immediate purchase and for delivery in February.",
+    "block": "para",
+    "copy": [
+     "Spot gold fell 0.2% to $3,615.88 per ounce by 0030 GMT on Thursday. February futures gained 0.4% to $3,630.90.",
+     "Betting on more Federal Reserve (US central bank) rate hikes, gold investors sold immediate gold and bought February futures."
+    ],
+    "answers": {
+     "what": "Spot gold fell 0.2% to $3,615.88 per ounce, while US February futures rose 0.4% to $3,630.90.",
+     "why": "Persistent US inflation fuelled bets on further Fed interest rate hikes next year.",
+     "care": "Indian gold investors should compare the same kind of gold: spot for today, futures for February 2027.",
+     "compared_with": "The morning's move in spot against futures for February delivery.",
+     "fact": "F10"
+    },
+    "picture": {
+     "subject": "small gold bars stacked on a jeweller's counter",
+     "kind": "product",
+     "why": "Gold is the asset two prices moved in opposite directions.",
+     "medium": "photo"
+    },
+    "art": "Rows of small yellow gold bars on a dark jeweller's tray, inset close-up inside a wider counter view, warm tungsten light, no stamps, no letters.",
+    "motif": "diagonal light band"
+   },
+   "5": {
+    "layout": "centered-poster",
+    "kicker": "Nasdaq Close",
+    "heading": "Nasdaq rises at Wednesday's close",
+    "dek": "Indian tech investors have a US market move to compare with local tech shares.",
+    "block": "para",
+    "copy": [
+     "The Nasdaq Composite, a US list of mainly technology stocks, gained 58.08 points, or 0.24%, to 24,804.06 on Wednesday. The Dow Jones Industrial Average rose 89.42 points, or 0.18%, to 49,870.65.",
+     "Indian tech investors can set that 0.24% rise against their own technology shares."
+    ],
+    "answers": {
+     "what": "The Nasdaq Composite gained 58.08 points, or 0.24%, to 24,804.06 on Wednesday, 23 December 2026.",
+     "why": null,
+     "care": "Indian tech investors get a US technology benchmark at Wednesday's close to compare with local tech shares.",
+     "compared_with": "The previous session's close of the index.",
+     "fact": "F17"
+    },
+    "picture": {
+     "subject": "the Nasdaq MarketSite building in Times Square, New York",
+     "kind": "place",
+     "why": "It is the exchange floor where the listed technology stocks trade.",
+     "medium": "photo"
+    },
+    "art": "Curved glass corner tower of a stock exchange building in New York at dusk, wet street reflections, centred poster composition, blank screen, no letters or logos.",
+    "motif": "diagonal light band"
+   },
+   "6": {
+    "layout": "full-bleed-caption",
+    "kicker": "Indian Oil Dividend",
+    "heading": "Indian Oil declares ₹3 dividend per share",
+    "dek": "Indian Oil shareholders must already have shares in their accounts on the record date.",
+    "block": "para",
+    "copy": [
+     "The board declared an interim dividend of ₹3 per equity share, 30% of the ₹10 face value (the price printed on the share), for FY27 on Wednesday, 23 December. The record date is Wednesday, 30 December 2026."
+    ],
+    "answers": {
+     "what": "Indian Oil Corporation declared an interim dividend of ₹3 per equity share, 30% of ₹10 face value.",
+     "why": "The board of directors took the decision at a meeting on Wednesday, 23 December.",
+     "care": "Indian Oil shareholders must already hold the shares on the record date of Wednesday, 30 December 2026 to receive the dividend.",
+     "compared_with": "The ₹10 face value printed on the share.",
+     "fact": "F07"
+    },
+    "picture": {
+     "subject": "an Indian Oil petrol filling station with its fuel pumps",
+     "kind": "place",
+     "why": "The fuel pump is the company's own business, and the dividend comes from that business.",
+     "medium": "photo"
+    },
+    "art": "A fuel station forecourt with pumps and a canopy at midday, full-bleed outdoor light, concrete ground, plain blank canopy, no letters or logos.",
+    "motif": "diagonal light band"
+   },
+   "7": {
+    "layout": "quote-portrait",
+    "kicker": "Kairosoft Rights",
+    "heading": "Kairosoft AI Solutions sets rights issue record date",
+    "dek": "Kairosoft shareholders can check eligibility today: the record date is Thursday, 24 December 2026.",
+    "block": "para",
+    "copy": [
+     "Kairosoft AI Solutions will issue 9,46,36,480 equity shares at ₹5.25 each, raising up to ₹49.68 crore. Shareholders should check their demat accounts for these shares."
+    ],
+    "answers": {
+     "what": "Kairosoft AI Solutions set Thursday, 24 December 2026 as the record date for a rights issue of 9,46,36,480 shares at ₹5.25 each.",
+     "why": null,
+     "care": "Kairosoft shareholders should check eligibility today and act before the issue closes.",
+     "compared_with": "The total raise of up to ₹49.68 crore.",
+     "fact": "F09"
+    },
+    "picture": {
+     "subject": "a shareholder checking a demat account on a laptop",
+     "kind": "literal",
+     "why": "The reader's next step is checking their own demat account.",
+     "medium": "photo"
+    },
+    "art": "Person seated at a desk holding a laptop showing a blank account page, soft window light, quote-portrait framing with room beside the face, no readable text.",
+    "motif": "diagonal light band"
+   }
+  }
+ ]
+}

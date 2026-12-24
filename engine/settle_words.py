@@ -5,6 +5,7 @@ Six saved writing sessions, played again (carousel_replay.py, 2026-12-24), asked
 finding itself gave; "according to CME FedWatch", an abbreviation nobody needs; a kicker of another story; and a figure that stood in the
 plan's fixed headline and again in its fixed dek, which the writer may not touch (E-231). slide_build.plan calls settle() after every answer.
 A change stays only when it opens no new finding."""
+import json
 import re
 
 TERM = re.compile(r"^“(.+?)” is never explained: add “(.+?)” in the sentence that uses it")
@@ -13,10 +14,27 @@ KICKER = re.compile(r"^kicker “.+?” belongs to another story")
 BODY = {"para": "copy", "bullets": "bullets", "numbered": "items"}
 
 
+def opened(before, now):
+    """what a change made worse. "53 words on the slide" that is 51 now, or a list of refused figures one shorter, is no new finding: the bare
+    comparison of the lines took every good change back on a slide that was over its limit too (test 41's replay, E-250)"""
+    out, form = [], lambda x: re.sub(r"[\d.,]+", "#", re.sub(r"\[[^\]]*\]", "[]", x))  # noqa: E731
+    was = {}
+    for x in before:
+        was.setdefault(form(x), []).append(x)
+    listed = lambda x: set(re.findall(r"'([^']*)'", (re.search(r"\[[^\]]*\]", x) or [""])[0]))  # noqa: E731
+    size = lambda x: float((re.search(r"\d+", x) or ["0"])[0])  # noqa: E731
+    for x in now:
+        old = was.get(form(x))
+        if x in before or old and any(listed(x) <= listed(o) and size(re.sub(r"\[[^\]]*\]", "", x)) <= size(re.sub(r"\[[^\]]*\]", "", o)) for o in old):
+            continue
+        out.append(x)
+    return out
+
+
 def cells(s):
     """the lines of a slide code may add to or cut: (box, key), the body before the dek"""
-    body = s.get(BODY.get(s.get("block"), ""))
-    return [(body, i) for i, x in enumerate(body) if isinstance(x, str)] * isinstance(body, list) + ([(s, "dek")] if isinstance(s.get("dek"), str) else [])
+    body = s.get(BODY.get(s.get("block"), ""))                  # a table has no lines to add to (test 41 crashed here, E-250)
+    return ([(body, i) for i, x in enumerate(body) if isinstance(x, str)] if isinstance(body, list) else []) + ([(s, "dek")] if isinstance(s.get("dek"), str) else [])
 
 
 def bracket(s, term, plain):
@@ -37,9 +55,25 @@ def unsourced(s, ab):
             yield box, key, says.sub("", box[key])
 
 
+MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+
+
+def as_told(text, source):
+    """a year the fact leaves out goes ("a hike in January 2027" for the fact's "in January": the 2027 was refused as a figure), and so does
+    a wire's clock ("by 0030 GMT")"""
+    told = {x.replace(",", ""): x for x in re.findall(r"\d[\d,]*,\d{3}\b(?:\.\d+)?", source)}      # "5,06,60,446" for the fact's 50,660,446
+    text = re.sub(r"\d[\d,]*,\d{3}\b(?:\.\d+)?", lambda m: told.get(m[0].replace(",", ""), m[0]), text)
+    if re.search(r"(?i)\b(?:previous|last|prior) (?:financial )?year\b|\byear (?:ago|earlier)\b", source):     # its FY27 beside "the previous year"
+        for y in set(re.findall(r"FY\s?(?:20)?(\d\d)\b(?![-–])", source)):
+            text = re.sub(rf"(?:\bin )?\b(?:[HQ][1-4]\s?)?FY\s?(?:20)?{int(y) - 1:02}\b", lambda m: m[0] if m[0].removeprefix("in ") in source else "a year earlier", text)
+    text = re.sub(r"(?:,? (?:by|at|as of|as at))? \d{4} GMT\b", "", text)
+    return re.sub(rf"\b({MONTHS}),? (20\d\d)\b", lambda m: m[1] if m[1] in source and not re.search(rf"{m[1]},? {m[2]}", source)
+                  else m[0], text)
+
+
 def own_kicker(s):
     """the names a slide's headline opens on: "Advanced Micro Devices falls 8%" → "Advanced Micro Devices" """
-    m = re.match(r"(?:[A-Z][\w&.-]*(?:['’]s)?\s+){1,4}", str(s.get("heading") or "") + " ")
+    m = re.match(r"(?:[A-Z][\w&.-]*(?:['’]s)?\s+){2,4}", str(s.get("heading") or "") + " ")
     if m:
         yield s, "kicker", re.sub(r"['’]s$", "", m[0].strip())
 
@@ -75,9 +109,10 @@ def years(source):
     return {q: next(iter(y)) for q, y in out.items() if len(y) == 1}
 
 
-def clear(text, year):
+def clear(text, year, source=""):
     """one line as a newcomer reads it: whose quarter, and an inflation rate that is a rate"""
     # "inflation rose 3.8% … after rising 3.9%" under "Inflation slows" read as a contradiction (premarket-2026-12-24, slide 4)
+    text = as_told(text, source) if source else text
     new = RISING.sub(lambda m: ("I" if m[0][0] == "I" else "i") + "nflation was ", text)
     if new != text:
         new = re.sub(r", after (?:rising|advancing|increasing|climbing) (?=\d)", ", after ", new)
@@ -87,20 +122,37 @@ def clear(text, year):
     return new
 
 
+MOVED = re.compile(r"(?i)^(up|down)(?= from ([₹$€£]?)([\d,]+(?:\.\d+)?)\s?(%|crore|lakh|million|billion)?(?!\w))")
+
+
+def right_way(row):
+    """{"value": "3.8%", "change": "up from 3.9%"} → "vs 3.9%": both figures were the fact's, the word was not, and the figure check let it
+    pass because the source says "advanced" (test 41, E-250). "vs" claims no direction, so no check has to know a rate from a rise"""
+    had = MOVED.search(str(row.get("change") or "").strip())
+    now = re.fullmatch(r"([₹$€£]?)([\d,]+(?:\.\d+)?)\s?(%|crore|lakh|million|billion)?", str(row.get("value") or "").strip())
+    if not had or not now or (had[2], had[4]) != (now[1], now[3]):
+        return row
+    a, b = (float(x.replace(",", "")) for x in (now[2], had[3]))
+    return row if a == b or (had[1].lower() == "up") == (a > b) else {**row, "change": "vs" + str(row["change"]).strip()[had.end() + 5:]}
+
+
 def tidy(spec, nums, check):
     """wording readers stumbled over that needs no writer (E-238): a quarter gets the year its fact gives, an inflation rate "was" 3.8%,
     an empty row leaves a table that can spare it. check(n) → what stops the stage: a change that opens something is taken back"""
     out = []
     for n in nums:
         s = spec["slides"][n - 1]
-        year, before = years(s.get("fact")), set(check(n))
+        source = str(s.get("fact") or "")
+        year, before = years(source), set(check(n))
         for k in ("heading", "dek", "copy", "bullets", "items", "rows"):
             was = s.get(k)
             if isinstance(was, str):
-                new = clear(was, year)
+                new = clear(was, year, source)
             elif isinstance(was, list):
-                new = [clear(x, year) if isinstance(x, str) else {a: clear(b, year) if isinstance(b, str) else b for a, b in x.items()}
+                new = [clear(x, year, source) if isinstance(x, str) else {a: clear(b, year, source) if isinstance(b, str) else b for a, b in x.items()}
                        if isinstance(x, dict) else x for x in was]
+                if k == "rows":
+                    new = [right_way(x) if isinstance(x, dict) else x for x in new]
                 if k == "rows" and len(kept := [x for x in new if not (isinstance(x, dict) and VAGUE.search(str(x.get("value") or "")))]) >= 2:
                     new = kept
             else:
@@ -108,13 +160,26 @@ def tidy(spec, nums, check):
             if new == was:
                 continue
             s[k] = new
-            if set(check(n)) - before:
+            if opened(before, check(n)):
                 s[k] = was
                 continue
             if (s.get("lockedCopy") or {}).get(k) == was:
                 s["lockedCopy"][k] = new
             out.append(f"slide {n}: a clearer {k}")
     return out
+
+
+def polish(spec, nums, stops, found):
+    """tidy, then settle. Both only better words the writer already gave: an error in here gives those words back and is reported, it never
+    stops a paid run again (test 41, E-250)"""
+    kept = {n: json.dumps(spec["slides"][n - 1], ensure_ascii=False) for n in nums}
+    try:
+        return tidy(spec, nums, stops) + settle(spec, nums, found)
+    except Exception as e:  # noqa: BLE001
+        for n, s in kept.items():
+            spec["slides"][n - 1].clear()
+            spec["slides"][n - 1].update(json.loads(s))
+        return [f"nothing, settle_words.py failed and the writer's words stand: {type(e).__name__}: {e}"]
 
 
 def settle(spec, nums, found):
@@ -139,7 +204,7 @@ def settle(spec, nums, found):
             for box, key, new in tries:
                 was, box[key] = box[key], new
                 now = set(found(n))
-                if say in now or now - before:
+                if say in now or opened(before, now):
                     box[key] = was
                     continue
                 if key == "dek" and (s.get("lockedCopy") or {}).get("dek") == was:
