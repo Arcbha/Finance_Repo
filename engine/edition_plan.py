@@ -33,7 +33,7 @@ These rules replace the roundup and pre-market rules above:
 - A reader who sees only this post must never guess. The first time a company is printed, its slide says what it does and why it is
   here. A rise or fall says from what and when in the same line ("up 552% on its IPO price"). "who" is a group with a name on that
   slide ("early owners of National Stock Exchange of India shares"), never bare "stockholders" or "early investors". Where the heading
-  names the company, the dek says "shareholders" or "its shareholders": never the same "<company> shareholders" on slide after slide,
+  names the company, the dek says "shareholders" ("its shareholders" only of the company named just before): never the same "<company> shareholders" on slide after slide,
   never "For <group>," as an opening. A total that adds two
   companies comes after both were introduced. Each point is made on one slide only, and each figure
   is printed on one of slides 2-7 only, also when it means something else there (gold down 10%, loans up 10%). An openLine is a whole plain sentence.
