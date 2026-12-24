@@ -2244,3 +2244,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - **Symptom:** test 33's fourth run (premarket-2026-12-17-v2) bought its cover options, took option a (the editor's 380×210 picture, mode keep) and stopped at the art stage: the cover render failed "Picture resolution", 1520×840 shown at 1080×1350 (needs a short side of 2160).
 - **Cause:** `engine/upscale.py --min-short` stopped at ×4, and `cover_build.sharpen` reused any `-x<need>.png` already there without checking its size. studio/UPSCALE.md step 2 (a second pass when ×4 is still short) was never in code.
 - **Rule:** past ×4 a second Real-ESRGAN pass runs on the first, brought down to a quarter of the target so it lands on it (max ×16); `sharpen` makes an existing copy again when it is short of the size. Test: `engine/test_upscale_passes.py`.
+
+## E-235 · 2026-12-24 · Seedream's empty balance failed the art stage instead of making it wait
+
+- **Symptom:** test 33's fifth run (premarket-2026-12-17-v2) stopped at the art stage at 13:51 IST: "Seedream returned HTTP 403 · check BytePlus billing and available credits" for slides 3, 5 and 6, and the run counted as a failed attempt.
+- **Cause:** `provider_ready.OUTAGE` knew DeepSeek's empty balance (HTTP 402) but not Seedream's, which BytePlus sends as a 403 with a balance code; the stage read it as a failure of the work.
+- **Rule:** the balance wording `seedream.py` prints for that 403 is an outage: the stage waits and runs again alone after a top-up (the growing pauses of `WAITS_MIN`), with no new attempt. A 403 for model activation or permissions stays a failure. Test: `engine/test_provider_wait.py`.
