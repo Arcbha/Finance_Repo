@@ -1977,3 +1977,13 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - Symptom: test 21's sixth try (premarket-2026-12-18-v2): the desk's own replacement for slide 3, "Consulting revenue rose 5% in the quarter ended 30 November, …", was refused by the copy rule "% of what?". The same rule had pushed the writer to "Gold climbed 1.3% of its value from the earlier trading level", which the reader called muddled twice.
 - Cause: `carousel.english_problems` wanted the word "of" in every sentence with a %, so a move (rose 5%) counted as a share with no base.
 - Rule: a % right after a move word (rose, fell, gained, climbed, up, down …) says what moved and passes (`carousel.MOVED`). A bare "% " with no move and no "of" is still refused. Tests in engine/test_fresh_post.py.
+
+## E-198 · 2026-12-24 · The 7:00 post stopped on "basis points", a term the writer had been told of and left
+
+- **Symptom:** premarket-2026-12-24, its first live run on the controller: nine stages done, then the dry run stopped the post, "slide 7: explain basis
+  points at first use". No picture had been bought.
+- **Cause:** the slide words stage only advised on unexplained terms, while the dry run refuses them. The plain words for the term took five more words
+  than the slide had room for (38), so the writer had no way to obey.
+- **Rule:** code writes "25 basis points" as "0.25 percentage points", the same number in as many words, in the facts and on slides saved before. Any
+  other term the dry run checks gets its bracket from code where it fits; what is left is a finding the writer must fix in the words stage.
+- **Check:** `engine/test_plain_terms.py`.
