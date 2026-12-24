@@ -1,26 +1,26 @@
 {
   "step": "review",
-  "status": "failed",
-  "problems": [
-    "  slide 8 · reader: “We track how unlock dates change the market for IPO investors.”: 'Change the market' is vague, and the slides never show how an unlock changes anything for prices or investors.",
-    "slide 8: ‘We track how unlock dates change the market for IPO investor’ — 'Change the market' is vague, and the slides never show how an unlock changes anything for",
-    "slides [5, 7]: Sales depend on holders' choice told twice"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 36.7,
+      "seconds": 21.4,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/audit.txt": "7c305658f1a8993a21aea82acd522fdff5ba1d649c8ef93a283c1000739dcd6b"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/audit.txt": "be032d89d3debfb022ec47a2703df79e1d60a5dce44786c4db7e50af787870dc"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/desk.md": "001e078c51d4d93792963d2ee4fd61527d183c3a1b1b0d693398b001f28277ce",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/cold-read.json": "7d4e26a0d8ec57b1405876d9db3863487257a2726640e235bb67ec5ab9520a20"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/desk.md": "f4a4a56b819901ebc74cf50cba460432f4dc365955cb141e7667aa51e7ad14f4",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-21-v2/cold-read.json": "92d24320f654681371b4775800df99f0ec4f10b1bf88c38c7545489edf798ffe"
   },
-  "at": "2026-12-23T23:51:37+00:00",
-  "req": "build-20261224-051058-midday-2026-12-21-v2",
-  "attempt": "51465808677.1"
+  "at": "2026-12-24T00:07:19+00:00",
+  "req": "build-20261224-052555-midday-2026-12-21-v2",
+  "attempt": "51469127976.1",
+  "needs_repair": [
+    "slide 8: ‘We track how unlock dates change the market for IPO investor’ — 'Change the market' is vague, and the slides never show how an unlock changes anything for",
+    "slide 7: ‘Saleable shares were worth about ₹75,957 crore on 17 Dec.’ — The shares were not yet saleable on 17 Dec, so I had to infer that this means the shares t"
+  ]
 }

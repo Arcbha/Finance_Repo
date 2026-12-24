@@ -682,7 +682,7 @@
    "kind": "carousel",
    "title": "How much stock can 142 companies' owners unlock?",
    "theme": "",
-   "audit": "FAIL",
+   "audit": "PASS",
    "slides": [
     {
      "type": "video",
@@ -727,7 +727,7 @@
     }
    ],
    "caption": "The IPO unlock calendar has a huge price tag, and early shareholders decide how much actually reaches the market.",
-   "rendered": "2026-12-23T23:51:00Z",
+   "rendered": "2026-12-24T00:06:58Z",
    "created": "2026-12-23T18:07:25Z",
    "postDate": "2026-12-21",
    "coverOptions": {
@@ -786,10 +786,8 @@
    },
    "state": "needs-repair",
    "issues": [
-    "Pending review: visual freshness",
-    "slide 8 · reader: “We track how unlock dates change the market for IPO investors.”: 'Change the market' is vague, and the slides never show how an unlock changes anything for prices or investors.",
-    "slide 8: ‘We track how unlock dates change the market for IPO investor’ — 'Change the market' is vague, and the slides never show how an unlock changes anything for",
-    "slides [5, 7]: Sales depend on holders' choice told twice"
+    "fresh reader: slide 8: ‘We track how unlock dates change the market for IPO investor’ — 'Change the market' is vague, and the slides never show how an unlock changes anything for",
+    "fresh reader: slide 7: ‘Saleable shares were worth about ₹75,957 crore on 17 Dec.’ — The shares were not yet saleable on 17 Dec, so I had to infer that this means the shares t"
    ]
   },
   {
