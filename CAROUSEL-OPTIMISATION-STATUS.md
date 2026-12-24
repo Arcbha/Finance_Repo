@@ -1,7 +1,7 @@
 # Carousel optimisation: status
 
 Master plan: Archit's Carousel Optimisation Plan (2026-12-24). This file is how the work resumes after a restart. One editor: the
-"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 08:20 IST (step 1 entry 08:17).
+"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 08:52 IST.
 
 ## Targets (per finished carousel, all attempts, repairs and restarts counted)
 
@@ -28,10 +28,10 @@ Sonnet full review about 48K; Opus cover call about 27K; DeepSeek facts + slide 
 | 1 Consumption tracking | Shrink the Sonnet review and track post cost | PR 544 open (after 537): `python3 engine/token_ledger.py <slug>` or `--all`; reproduces 610,746 (midday) and 243,841 (chips) from receipts. Also phase `21_small_review` (test slugs): review estimated 23K vs 47–51K, under 10K for a two-slide recheck; unmeasured. Measure on the next build that needs a review anyway, and compare its findings with the last large review |
 | 2 State across requests, repair logic | Stop stale audits and duplicate runs | open |
 | 3 Sonnet reviews and repairs | Shrink the Sonnet review…; Cut midday and evening post costs (PR 537) | PR 537 open: no review bought again for an unchanged picture; deep-dive plans skip the second Sol call when the words call fixes the faults anyway (E-201; one free replay passes in one call, projection only) |
-| 4 Offline replay suite | Find the next token and call leaks | open |
+| 4 Offline replay suite | Find the next token and call leaks | PR 538 open: `python3 engine/carousel_replay.py` (~2 min, network blocked): 15 past faults, 5 real writing sessions, 21 behaviour cases; 41 passed, 0 external or paid calls. Run after any engine change. Found E-204 (dropping a repeated figure left "AMD fell of its value") |
 | 5 Sol planning ≤ 25K | Optimise Sol, Sonnet and Opus usage | PR 540 open: Codex's 9K built-in prompt and tools off, a correction with only the refused parts (test 21's correction prompt 5,728 → 2,843 tokens before overhead); on for evening-2026-12-21-v3 |
-| 6 DeepSeek ≤ 25K | Find the next token and call leaks | open |
-| 7 One deterministic validator | Find the next token and call leaks | open |
+| 6 DeepSeek ≤ 25K | Find the next token and call leaks | PR 538 open: 24 Dec live first build 25,048 tokens in 7 requests (corrections 9,300 of 15,300 slide-word tokens); slide words capped at 3 requests, corrections carry only the wrong words; free facts-to-done rehearsal 4 requests. Unmeasured paid. Next: repair round's DeepSeek requests (up to 3 each) |
+| 7 One deterministic validator | Find the next token and call leaks | PR 538 open: `engine/copy_contract.py` is the one reading of the word rules (first drafts, repairs, replay); `python3 engine/copy_contract.py <slug>` checks a saved post free |
 | 8 Opus and media | Optimise Sol, Sonnet and Opus usage | PR 540 open: sheets above 1.15 MP resized (recent.jpg was ~4,800 tokens), `--effort medium` (≈ 7K of 11K output was thinking); expected ≈ 18–20K from 26.8K, on for test 21. Pictures and clips already never bought twice (paid_calls, Seedream links) |
 | Five-post validation | Optimise Sol, Sonnet and Opus usage | after 1–8 |
 
