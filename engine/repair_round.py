@@ -534,6 +534,13 @@ def editable(s, figure):
     return bool(figure) and figure <= repair.numbers(text)
 
 
+def leaves_out(s, patch, told):
+    """the slide says this idea now and would not with the new words"""
+    words = set(re.findall(r"[a-z]{2,}", told.lower())) - {"of", "the", "an", "and", "in", "to", "for", "is", "its", "by", "on", "at", "with"}
+    has = lambda x: words <= set(re.findall(r"[a-z]{2,}", json.dumps(x, ensure_ascii=False).lower()))  # noqa: E731
+    return bool(patch and words) and has(printed(s)) and not has({**printed(s), **patch})
+
+
 def review_findings(d, spec, export=""):
     """the Sonnet review's findings on the slides as they are now; None when there is no verdict on them (the call failed).
     export: the exports the review saw, when a round has changed some of them since (carry_on)"""
@@ -560,11 +567,14 @@ def review_findings(d, spec, export=""):
             out.append(finding("picture", f"reader: “{line}” — {why}", n))      # lettering inside the picture: no words of ours to rewrite
             continue
         out.append(finding(art_owner(d, spec, n, f"{line} {why}") if owner == "copy" and seen else owner, f"reader: “{line}” — {why}", n))
+    given = finished_words(d, spec)
     for r in cold_read.told_twice(rec):
         told = str(r.get("figure", ""))
         fig = repair.numbers(told) if len(re.findall(r"[A-Za-z]{2,}", told)) <= 3 else set()     # a repeated idea names dates too
         at = [n for n in sorted({x for x in r.get("slides") or [] if isinstance(x, int)}, reverse=True)
               if n > 1 and words_owner(d, spec, n) == "copy" and slide(n).get("type") != "end" and (not fig or editable(slide(n), fig))]
+        if not fig:                             # the review's own new line takes the idea off one of them: that slide is the one (E-235)
+            at.sort(key=lambda n: not leaves_out(slide(n), given.get(n), told))
         out.append(finding("copy" if at else "plan", f"{r.get('figure')} is told twice (slides {r.get('slides')}): remove it here and "
                            "say something new from the slide's facts", at[0] if at else None, fig if at else ()))
     desk = rec.get("desk") if isinstance(rec.get("desk"), dict) else {}

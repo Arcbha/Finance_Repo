@@ -2257,3 +2257,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: `engine/loop_cut.py` offered the cuts widest first, and a post ends with its still after two refusals.
 - Rule: the tamest first: up to the words, to the turn, the opening, the whole take last.
 - Check: `engine/test_loop_ghost.py`.
+
+## E-235 · 2026-12-24 · A repeated idea was laid on the wrong slide and stopped the post
+
+- **Symptom:** test 38 (evening-2026-12-21-v3) passed the desk, freshness and cover motion, and stopped on "holding company of AE Group" being told on slides 2 and 3.
+- **Cause:** a repeat always went to the later slide. The review had written slide 2 a new dek without the phrase, so its own words already settled the repeat, but nothing looked there.
+- **Rule:** a repeated idea belongs to the slide whose finished words from the review drop it (`repair_round.leaves_out`); code prints them. Test: `engine/test_repair_round.py`.
