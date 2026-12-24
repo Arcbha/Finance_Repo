@@ -316,7 +316,7 @@ def test_a_kept_picture_prompt_is_left_alone():
     ("Shares close 7% below", "At ₹532 the shares sit 7% below their ₹574 IPO price.", "At ₹532 the shares sit below their ₹574 IPO price."),
 ])
 def test_a_figure_taken_out_leaves_a_whole_sentence(heading, line, want):
-    """code left "AMD fell of its value" and "Nifty fell or 0.38%" on premarket-2026-12-23 (found by carousel_replay.py, E-204)"""
+    """code left "AMD fell of its value" and "Nifty fell or 0.38%" on premarket-2026-12-23 (found by carousel_replay.py, E-214)"""
     s = {"heading": heading, "copy": [line]}
     slide_build.heading_echo(s)
     assert s["copy"] == [want]

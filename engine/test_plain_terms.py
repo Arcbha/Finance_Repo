@@ -59,7 +59,7 @@ def test_the_colour_plan_gate_takes_the_ground_the_earth_rule_made_us_build(tmp_
 
 
 def test_the_explanation_goes_with_the_term():
-    """"0.25 percentage points, hundredths of a percentage point, at 85%" (premarket-2026-12-24, slide 7, E-204)"""
+    """"0.25 percentage points, hundredths of a percentage point, at 85%" (premarket-2026-12-24, slide 7, E-214)"""
     import fact_pack
     assert fact_pack.plain_points("a hike of at least 25 basis points, hundredths of a percentage point, at 85%.") == \
         "a hike of at least 0.25 percentage points at 85%."

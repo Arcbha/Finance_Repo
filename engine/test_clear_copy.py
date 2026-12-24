@@ -161,3 +161,9 @@ def test_a_table_row_draws_one_rule():
     css = (Path(cc.__file__).parent / "runtime/grammar.css").read_text()
     row = css.split(".g-rows>div{")[1].split("}")[0]
     assert "border-bottom" in row and "display:contents" not in row
+
+
+def test_a_drafting_note_is_no_copy():
+    s = {"heading": "Two companies unlock ₹6.6 lakh crore", "dek": "Owners choose.", "block": "para", "copy": ["Actual sales could be far smaller, as the slide notes."]}
+    assert any("drafting note" in p for p in cc.one(5, s, {}))
+    assert not any("drafting note" in p for p in cc.one(5, {**s, "copy": ["Actual sales could be far smaller."]}, {}))

@@ -280,11 +280,18 @@ def unexplained(slides, names=()):
     return out
 
 
+# a drafting note or an announcement printed as copy (midday-2026-12-21-v2, first review: "Actual sales could be far smaller, as the slide notes.")
+NOTE = re.compile(r"(?i)\bas (?:the|this) (?:slide|fact|note|pack|article)s? (?:notes?|says?|shows?|states?)\b|\b(?:the|this) slide (?:notes|says|shows)\b"
+                  r"|\bhere(?: i|')s the (?:key|main|real) (?:point|thing|takeaway)\b")
+
+
 def one(n, s, pack):
     """one slide on its own: period of a % move, the cause and comparison its fact offers, its label"""
     out, text = [], " ".join(lines(s))
     ls = [x for x in lines(s) if not is_gift(x)]
     plain = " ".join(ls)
+    if m := NOTE.search(plain):
+        out.append(f"“{m[0]}” is a drafting note, not copy: start with the point itself")
     moved = next((x for x in ls if "%" in x and MOVE.search(re.sub(r"(?i)\b(?:up|down) to\b", " ", x))), None)
     if moved and not PERIOD.search(plain):
         out.append(f"“{moved[:60]}”: % move with no period; say since when or against what (vs previous close, from last year)")

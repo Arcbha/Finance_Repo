@@ -74,7 +74,7 @@ def norm_figs(text):
 POINTS = re.compile(r"(?i)(?P<a>\d+(?:\.\d+)?)(?:(?P<to>\s?[-–]\s?| to )(?P<b>\d+(?:\.\d+)?))?[\s-](?P<unit>bps?|basis[\s-]points?)\b")
 
 
-# the writer's own explanation of the term that is gone: "0.25 percentage points, hundredths of a percentage point, at 85%" (E-204)
+# the writer's own explanation of the term that is gone: "0.25 percentage points, hundredths of a percentage point, at 85%" (E-214)
 GLOSS = re.compile(r"(?i)(?:,\s*|\s*\()(?:or )?(?:one )?hundredths? of (?:a|one) (?:percentage point|per cent|percent)(?:\)|,|(?=[.;]|$))")
 
 
@@ -93,7 +93,7 @@ def plain_points(text):
 
 def plain_rows(rows):
     """after check(): the article is searched for its own "25 basis points" first. "Rs 574" of a comparison joined later is ₹574 too:
-    slide 7 of midday-2026-12-21-v2 was refused twice for printing its own fact's price (E-204)"""
+    slide 7 of midday-2026-12-21-v2 was refused twice for printing its own fact's price (E-214)"""
     import fig_meaning
     for r in rows:
         if isinstance(r.get("text"), str) and (new := plain_points(fig_meaning.rupees(r["text"]))) != r["text"]:

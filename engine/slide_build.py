@@ -41,7 +41,7 @@ FIELDS = ("layout", "kicker", "heading", "dek", "block", "rows", "items", "bulle
 from carousel import slide_word_limit
 
 HEAD_WORDS, DEK_WORDS, DEK_SENT_WORDS, DEK_SENTS = 12, 26, 16, 2
-MAX_ROUNDS = 2         # one answer for the whole post and at most two corrections: five answers never saved a slide three had not (E-204)
+MAX_ROUNDS = 2         # one answer for the whole post and at most two corrections: five answers never saved a slide three had not (E-214)
 OUTLETS = re.compile(r"\b(Economic Times|ET Markets|ET Now|Mint|Livemint|Moneycontrol|Reuters|Bloomberg|CNBC|Business Standard)\b")
 SYSTEM = """You write the slides of ONE Instagram carousel for Indian retail investors (The Rupee Magazine). Plain words a
 14-year-old follows; talk to one reader; no hype, no advice to buy or sell; never name a news outlet.
@@ -457,7 +457,7 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
 
 def fix_request(spec, nums, table, want, slug, clear):
     """a correction asks for the wrong words alone. The first request went out again whole, and the picture, its prompt, the layout and
-    five answers came back for every slide: the corrections of premarket-2026-12-24 took 9,300 of its 15,300 tokens (E-204)"""
+    five answers came back for every slide: the corrections of premarket-2026-12-24 took 9,300 of its 15,300 tokens (E-214)"""
     import edition_clock
     when = edition_clock.line(slug)
     terms = clear_copy.words_text(spec, nums, {r["id"]: r for r in table}).removeprefix(clear_copy.WORD_RULES) if clear else ""
@@ -665,7 +665,7 @@ def heading_echo(s):
                 start, end = aside.start(), end + clause.end()                    # ", 20% of equity," → ","
             new = new[:start] + (" " if new[end:end + 1].isalnum() or new[end:end + 1] in "₹$" else "") + new[end:]
         new = re.sub(r"\s+([,.;:])", r"\1", re.sub(r"\s{2,}", " ", new)).strip()
-        if new != text and BROKEN.search(new) and not BROKEN.search(text):      # "AMD fell of its value": the writer rewords it instead (E-204)
+        if new != text and BROKEN.search(new) and not BROKEN.search(text):      # "AMD fell of its value": the writer rewords it instead (E-214)
             new = text
         if new != text:
             out.append(f"{text[:60]} → {new[:60]}")
