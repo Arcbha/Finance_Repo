@@ -3,8 +3,11 @@
   "kind": "postmarket",
   "note": "",
   "added": "2026-12-24T17:39:15+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
-  "why": "TEST BUILD 42 (fresh past-day postmarket post, not for publishing): a fresh story from facts to the cover, then it waits at the picture step until Seedream answers, every token switch on together; the studio takes the cover pick; dates fixed at the post's own day."
+  "why": "TEST BUILD 42 (fresh past-day postmarket post, not for publishing): a fresh story from facts to the cover, then it waits at the picture step until Seedream answers, every token switch on together; the studio takes the cover pick; dates fixed at the post's own day.",
+  "started": "2026-12-24T17:44:14+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
