@@ -3,9 +3,12 @@
   "kind": "midday",
   "note": "",
   "added": "2026-12-24T21:12:46+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
   "why": "TEST BUILD 50 (fresh past-day midday post, not for publishing): gold-loan lenders from new facts without price targets (E-268), every token switch on together; the studio takes the cover pick; dates fixed at the post's own day.",
-  "controller_redo": "facts"
+  "controller_redo": "facts",
+  "started": "2026-12-24T21:21:33+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
