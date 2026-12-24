@@ -8,7 +8,8 @@ against a pinned SHA-256. If it can't be had, falls back to Lanczos + unsharp an
     python3 engine/upscale.py setup                          # fetch + verify the model (studio:setup does this)
     python3 engine/upscale.py <in> [-o out.png] [--min-short 1350 | --scale 2|4] [--lanczos]
                                                              # default out: <in stem>-x4.png beside the input
-Output is never larger than needed: --min-short N scales just enough for the short side to reach N (max ×4).
+Output is never larger than needed: --min-short N scales just enough for the short side to reach N (max ×16: past ×4 a
+second Real-ESRGAN pass runs on the first, studio/UPSCALE.md step 2).
 
 Video (editor 2026-12-01: "Upscale images and use" — for images, videos, carousels and reels; SOP studio/UPSCALE.md):
     python3 engine/upscale.py <clip.mp4|mov|webm> [-o out.mp4] [--min-short 1080 | --scale 2] [--model]
@@ -76,7 +77,7 @@ def upscale(src, dst=None, scale=None, min_short=None, lanczos=False):
     import numpy as np
     im = Image.open(src); im.load()
     w, h = im.size
-    f = scale or (max(1.0, min(4.0, min_short / min(w, h))) if min_short else 4.0)
+    f = scale or (max(1.0, min(16.0, min_short / min(w, h))) if min_short else 4.0)
     tw, th = round(w * f), round(h * f)
     dst = Path(dst) if dst else Path(src).with_name(f"{Path(src).stem}-x{f:g}.png")
     alpha = im.getchannel("A") if im.mode in ("RGBA", "LA") else None
@@ -85,8 +86,17 @@ def upscale(src, dst=None, scale=None, min_short=None, lanczos=False):
     if f <= 1.0:
         big, how = rgb, "unchanged (already big enough)"
     elif not lanczos and setup(quiet=True):
-        big = Image.fromarray(esrgan_x4(np.asarray(rgb))).resize((tw, th), Image.LANCZOS)
-        how = "Real-ESRGAN x4plus" + ("" if f == 4 else f" → Lanczos to ×{f:.2f}")
+        big = Image.fromarray(esrgan_x4(np.asarray(rgb)))
+        how = "Real-ESRGAN x4plus"
+        if f > 4:
+            # a second pass on the first (UPSCALE.md step 2). premarket-2026-12-17-v2: a 380×210 editor picture came out
+            # 1520×840 for a 2160 px cover and failed "Picture resolution" (E-232). The first pass is brought down to a
+            # quarter of the target first, so the second ×4 lands on it: a third of the tiles of a full second pass
+            mid = big.resize((max(1, round(tw / 4)), max(1, round(th / 4))), Image.LANCZOS)
+            big = Image.fromarray(esrgan_x4(np.asarray(mid)))
+            how += " ×2 passes"
+        big = big.resize((tw, th), Image.LANCZOS)
+        how += "" if f in (4, 16) else f" → Lanczos to ×{f:.2f}"
     else:
         big = rgb.resize((tw, th), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=2, percent=80, threshold=2))
     if alpha is not None:
