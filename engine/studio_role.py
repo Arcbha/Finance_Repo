@@ -456,7 +456,8 @@ class RoleServer(socketserver.UnixStreamServer):
         from step_result import usage_rows
         detail = {}
         try:
-            result = creative_director.run_vision(text, sheets, self.env, detail, "opus", inline=job.get("inline") is True)
+            result = creative_director.run_vision(text, sheets, self.env, detail, "opus", inline=job.get("inline") is True,
+                                                  lean=creative_director.lean_opus(self.slug))
             return {"model": "opus", "result": result, "usage": usage_rows(detail)}
         except RoleFailure as exc:
             return {"error": str(exc), "retry_at": exc.retry_at, "provider": exc.provider, "usage": usage_rows(detail)}

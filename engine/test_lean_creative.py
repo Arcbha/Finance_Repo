@@ -102,3 +102,30 @@ def test_only_movements_that_passed_both_looks_are_shown(tmp_path, monkeypatch):
     post("evening-2099-01-04", True, "pass: it swells")
     post("premarket-2099-01-05", True, "pass: it swells")
     assert cd.worked_motions("premarket-2099-01-05") == ["- the cloth of evening-2099-01-04 swells", "- the cloth of midday-2099-01-01 swells"]
+
+
+def test_lean_opus_sends_small_sheets_and_a_medium_effort(monkeypatch, tmp_path):
+    """plan step 8 (E-206): a sheet above 1.15 MP travels as a smaller copy, one below as itself; effort medium"""
+    from PIL import Image
+    big, small = tmp_path / "recent.jpg", tmp_path / "palette-seeds.jpg"
+    Image.new("RGB", (2400, 2120), "white").save(big)
+    Image.new("RGB", (1080, 960), "white").save(small)
+    seen = {}
+
+    def fake(folder, name, model, text, env, tools=None, budget=0, detail=None):
+        msgs = json.loads(Path(env["CLAUDE_RUN_STREAM"]).read_text())
+        seen.update(env=env, images=[(i["label"], Image.open(i["path"]).size, i["path"]) for i in msgs[0]["images"]])
+        return "ok"
+    monkeypatch.setattr(studio_role, "run_claude", fake)
+    assert cd.run_vision("b", [str(big), str(small)], {}, {}, inline=True, lean=True) == "ok"
+    (l1, s1, p1), (l2, s2, p2) = seen["images"]
+    assert l1 == "recent.jpg" and s1[0] * s1[1] <= cd.LEAN_PIXELS and abs(s1[0] / s1[1] - 2400 / 2120) < 0.01 and p1 != str(big)
+    assert l2 == "palette-seeds.jpg" and s2 == (1080, 960) and p2 == str(small)
+    assert seen["env"]["CLAUDE_RUN_EFFORT"] == "medium"
+    cd.run_vision("b", [str(small)], {}, {}, inline=True)
+    assert "CLAUDE_RUN_EFFORT" not in seen["env"]                         # off: the call is unchanged
+
+
+def test_lean_opus_is_on_for_test_21_only():
+    assert cd.lean_opus("premarket-2026-12-18-v2")
+    assert not cd.lean_opus("premarket-2026-12-24") and not cd.lean_opus(None)
