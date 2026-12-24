@@ -3,14 +3,14 @@
   "kind": "postmarket",
   "note": "",
   "added": "2026-12-24T19:24:55+05:30",
-  "status": "limited",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
   "why": "TEST BUILD 46 (fresh past-day postmarket post, not for publishing): slide 4 only, whose sentence lost its figure (PR 598 now opens it); keeps the paid cover answer, every token switch on together; the studio takes the cover pick; dates fixed at the post's own day.",
   "controller_redo": "slides",
   "controller_keep": "creative",
-  "started": "2026-12-24T20:23:09+05:30",
-  "attempts": 3,
+  "started": "2026-12-24T21:30:58+05:30",
+  "attempts": 4,
   "provider": "studio",
   "retry_at": "2026-12-24T21:04:27+05:30",
   "finished": "2026-12-24T20:24:37+05:30",
@@ -341,6 +341,5 @@
       "commands_unread": 0,
       "unread": 0
     }
-  },
-  "error": "A provider was out: options waiting option a: Seedream failed — Seedream returned HTTP 403 · check BytePlus billing and available credits.. Work is saved, only this stage runs again. Retry after 21:04 IST."
+  }
 }
