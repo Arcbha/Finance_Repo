@@ -15,7 +15,8 @@
     "soft radial glow on the closing follow slide",
     "soft radial glow on the closing ground",
     "radial glow on the closing follow slide",
-    "radial glow blob in a corner of the follow slide"
+    "radial glow blob in a corner of the follow slide",
+    "soft radial gradient ground on the closing follow slide"
    ],
    "concepts": [
     "corner",
@@ -229,7 +230,12 @@
     "pinned blank paper slips and desk calendar in a top picture band (slide 4)",
     "rubber stamp, ink pad and paper stacks in a top picture band (slide 5)",
     "printed line chart beside a laptop on a desk in a top picture band (slide 7)",
-    "picture band alternating between top and foot across plain pale grounds"
+    "picture band alternating between top and foot across plain pale grounds",
+    "factory floor with robot arms in a wide picture band at the foot",
+    "colonnaded central bank facade in a wide picture band",
+    "cropped sliver of the mitt poking up at the foot of the picture band (slide 3)",
+    "bank teller counter scene in a top picture band above headline and body",
+    "traders at a wall of screens in a top picture band"
    ],
    "concepts": [
     "frame",
@@ -9296,6 +9302,67 @@
     "scene",
     "sky",
     "stack"
+   ]
+  },
+  "E1015": {
+   "name": "hand-held baseball mitt cradling a ball, rising from the bottom edge of the cover",
+   "aliases": [],
+   "concepts": [
+    "baseball",
+    "cover",
+    "cradl",
+    "disc",
+    "edge",
+    "hand-held",
+    "mitt",
+    "ris"
+   ]
+  },
+  "E1016": {
+   "name": "plain seamless studio backdrop behind a single prop on the cover",
+   "aliases": [],
+   "concepts": [
+    "backdrop",
+    "cover",
+    "plain",
+    "prop",
+    "seamles",
+    "single",
+    "studio"
+   ]
+  },
+  "E1017": {
+   "name": "supermarket aisle in one-point perspective filling the lower half",
+   "aliases": [],
+   "concepts": [
+    "aisle",
+    "fill",
+    "one-point",
+    "perspective",
+    "supermarket"
+   ]
+  },
+  "E1018": {
+   "name": "two-row data list with labels, large rupee values and thin rules",
+   "aliases": [],
+   "concepts": [
+    "data",
+    "label",
+    "list",
+    "rul",
+    "rupee",
+    "two-row",
+    "valu"
+   ]
+  },
+  "E1019": {
+   "name": "pediment-and-columns building front with a hanging banner (slide 7)",
+   "aliases": [],
+   "concepts": [
+    "banner",
+    "build",
+    "hang",
+    "pediment-and-column"
    ]
   }
  },

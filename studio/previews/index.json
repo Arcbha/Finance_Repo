@@ -680,18 +680,54 @@
   {
    "slug": "premarket-2026-12-24",
    "kind": "carousel",
-   "title": "premarket-2026-12-24",
+   "title": "US grew 4.3%, just as markets expected",
    "theme": "",
-   "audit": "CHOOSE",
+   "audit": "FAIL",
    "slides": [
     {
+     "type": "video",
+     "src": "studio/previews/carousels/premarket-2026-12-24/01.mp4",
+     "poster": "studio/previews/carousels/premarket-2026-12-24/01.jpg",
+     "full": "studio/carousels/premarket-2026-12-24/out/01.mp4"
+    },
+    {
      "type": "image",
-     "src": "studio/posters/premarket-2026-12-24-cover/concepts/c.jpg",
-     "full": "studio/posters/premarket-2026-12-24-cover/concepts/c.jpg"
+     "src": "studio/previews/carousels/premarket-2026-12-24/02.jpg",
+     "full": "studio/carousels/premarket-2026-12-24/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-24/03.jpg",
+     "full": "studio/carousels/premarket-2026-12-24/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-24/04.jpg",
+     "full": "studio/carousels/premarket-2026-12-24/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-24/05.jpg",
+     "full": "studio/carousels/premarket-2026-12-24/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-24/06.jpg",
+     "full": "studio/carousels/premarket-2026-12-24/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-24/07.jpg",
+     "full": "studio/carousels/premarket-2026-12-24/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-24/08.jpg",
+     "full": "studio/carousels/premarket-2026-12-24/out/08.png"
     }
    ],
    "caption": "Before the market opens, here's what US growth and India's bank funding shortage mean for the morning.",
-   "rendered": "2026-12-24T02:20:14Z",
+   "rendered": "2026-12-24T02:36:31Z",
    "created": "2026-12-24T01:39:28Z",
    "coverOptions": {
     "poster": "premarket-2026-12-24-cover",
@@ -718,6 +754,46 @@
       "slides": []
      }
     ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "Refused: Cover motion reviewed",
+    "art or engine: slide 3: desk: Recompose the picture so the whole mitt and ball show clearly in a new pose, fully inside the picture band, in place of the cut-off orange sliver. Keep the follow footer.",
+    "art or engine: slide 7: desk: Regenerate the picture with no lettering on the building or banner, removing 'FEDERAL BANAL BANK' and 'UNITED STATES FEDERAL BANK'. Replace the body with: 'Markets put 85",
+    "copy: slide 2: reader: “GIFT Nifty (overnight Nifty futures) was at 25,472.50, -0.06% vs previous close of 25,488.00 in futures.” — It jumps from US growth to Nifty futures without saying whether the ",
+    "copy: slide 7: reader: “Hotter-than-expected inflation left 85% odds of a January hike of at least 0.25 percentage points.” — It does not say which inflation or which month was hotter than expected, a",
+    "copy: slide 7: reader: “FEDERAL BANAL BANK” — The banner in the picture is garbled, and 'United States Federal Bank' on the building does not match the Fed described as the US central bank. [repair re",
+    "animation: slide 1: cover loop: fail: the mitt's fingers fold over the ball and reopen as planned against a still backdrop, but the cover shows faint see-through copies of the fingers and glove edge b",
+    "engine: still open: ✗ Cover motion reviewed"
+   ],
+   "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 2.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.6
+     }
+    },
+    "tokens": {
+     "input": 6,
+     "output": 4974,
+     "cache_read": 16827,
+     "cache_write": 26908,
+     "total": 48715
+    },
+    "minutes": 0.6,
+    "failovers": 0,
+    "finished": "2026-12-24T02:35:05+00:00",
+    "kind": "revise",
+    "total_pct": 3.0,
+    "runs": 2
    }
   },
   {
