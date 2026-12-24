@@ -44,7 +44,8 @@ RULES = """House rules for the cover (COVER-PLAYBOOK, condensed; the engine chec
 - An editor picture is either the BASE (coverTest.artwork.chose = it = art.src; mode keep|reimagine) or only TASTE (chose null,
   it may sit in a Seedream art.ref as inspiration, mode "own", coverTest.artwork.taste says what it lent). Never both.
 - The cover drives the story: its overall picture gives the context of the news (literal, a charged metaphor, or a mix).
-- Claim: ≤ 9 words, one tension word marked *like this*. Dek: ≤ 26 words in at most 2 sentences of ≤ 16 words, a child could
+- Claim: ≤ 9 words, one tension word marked *like this*, and it names a company, an index or a figure a reader can check
+  ("Sensex sinks for a *third* day", never a mood like "Three falls. Now the open."). Dek: ≤ 26 words in at most 2 sentences of ≤ 16 words, a child could
   repeat it. Every line a plain string.
 - Type ladder (the audit's gate): label 28 px, dek 44 px, claim 96 px or ONE hero size ≥ 118 px — no other sizes. Stacked
   blocks keep ≥ 32 px between them (label → claim → dek). Inks reach ≥ 4.5:1 on the ground (≥ 3:1 at 96 px and above).
@@ -345,6 +346,32 @@ def named_inks(reply):
     return done
 
 
+def cover_headlines(spec, slug):
+    """every option's headline must name something a reader can check (a figure, a company, an index), as the dry run's
+    writing gate asks of the picked cover. Test 33 (premarket-2026-12-17-v2) paid for the cover call, then stopped at the
+    dry run on option c's "Three falls. Now the open." (E-228): held here, the call's own correction settles it."""
+    import editorial
+    import grammar as G
+
+    def text(b):
+        b = b if isinstance(b, dict) else {}
+        return [str(t) for t in (b.get("lines") or ([b["text"]] if b.get("text") else []))]
+
+    cj = ROOT / "studio/carousels" / slug / "carousel.json"
+    car = json.loads(cj.read_text()) if cj.is_file() else {}
+    slides = [s for s in car.get("slides") or [] if isinstance(s, dict)]
+    lines = [str(w) for s in slides for w in G.words_of({k: s.get(k) for k in G.PUBLIC if s.get(k) is not None})]
+    lines += [str(s["fact"]) for s in slides if s.get("fact")]
+    comps = (car.get("practical") or {}).get("companies") or []
+    out = []
+    for o in spec.get("options") or []:
+        head = " ".join(text(o.get("claim")))
+        own = text(o.get("label")) + text(o.get("dek"))
+        out += [f"{o.get('id')}: " + why.replace("slide 1: the headline", "the cover headline", 1)
+                for why in editorial.headline_issues([(1, head)], own + [head] + lines, comps)]
+    return out
+
+
 def problems(reply, slug):
     """every engine check the answer can be held to before anything is bought"""
     import cover_build
@@ -373,6 +400,7 @@ def problems(reply, slug):
             out.append(f"{o.get('id')}: cover figure(s) {', '.join(missing)} match no confirmed fact in notes.md — print only "
                        "figures from the confirmed facts above, as written there")
     out += edition_plan.cover_names(slug, reply)         # a company by its full name, before the pictures are bought
+    out += cover_headlines(spec, slug)                   # who did what, held here and not first at the dry run (E-228)
     import leaders                                       # test 15 (2026-12-22): options failed on this after Opus had answered
     d = ROOT / "studio/carousels" / slug
     ok, why = leaders.strategy(d, reply["strategy"])
