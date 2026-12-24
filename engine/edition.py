@@ -35,7 +35,8 @@ Rules the editor enforces (studio/COPY-LESSONS.md):
 - "this", "that", "it" only after the thing is named in the same slide. Name the expense, never "paid this".
 - A percentage change names its base: "vs previous close", "vs open", "from Rs 627 crore a year ago".
 - Company: its short name of two words or more ("Rico Auto"), the legal "Ltd" form at most once in the post.
-- Work the affected group (who) into the sentence naturally; never as a label ("Indian investors: ...").
+- Work the affected group (who) into the sentence as its subject or object ("Bond investors lost the 182-day auction");
+  never as a label ("Indian investors: ...") and never as an opening "For Indian investors, ...".
 - Each next sentence answers the question the previous one raised. Cut any line that repeats the headline.
 For example, a bond is a loan. A coupon is interest on its face value. A US rate rise need not change
 Indian home loans. Distinguish percentage points from percent. Keep each paragraph <=18 words.
@@ -134,13 +135,29 @@ def source_ok(slide, notes):
     )
 
 
+# "For Indian bond market investors, Treasury bills are …": the group bolted on in front of a sentence about something else. The
+# who rule made it the easy way out, and 10 of 22 posts from 17 Dec opened deks with it; 4 of Belrise's 7 reader findings stood on
+# such lines (evening-2026-12-21-v3, E-241)
+FOR_GROUP = re.compile(r"(?:^|[.!?;]\s+)For (?:its |their |the |all |every )?(?:[^,.;:]{0,60}?\b)?(?:shareholders?|investors?|holders?|owners?|"
+                       r"traders?|buyers?|savers?|customers?|lenders?|borrowers?|depositors?|participants?|stockholders?|watchers?|"
+                       r"people|families|households|workers|employees|users|exporters|importers|companies|banks|funds)\b[^,.;:]{0,30}[,:]")
+
+
+def group_named(who, slide):
+    """all the group's words stand on the slide, apart or together: "Belrise Industries agrees to pay" · "Shareholders could see the
+    bill change" (test 34, E-227)"""
+    said = norm(" ".join([slide.get("heading", ""), slide.get("dek", ""), *grammar.words_of(slide.get("copy", []))]))
+    return bool(who) and all(re.search(r"(?<!\w)" + re.escape(w) + r"(?!\w)", said) for w in who.split())
+
+
 def copy_errors(n, slide):
     errors = grammar.dek_problems(n, slide, None)
     who = norm(slide.get("who", ""))
-    said = norm(" ".join([slide.get("heading", ""), slide.get("dek", ""), *grammar.words_of(slide.get("copy", []))]))
-    # its words may stand apart: "Belrise Industries agrees to pay" · "Shareholders could see the bill change" (test 34, E-227)
-    if n > 1 and (not who or not all(re.search(r"(?<!\w)" + re.escape(w) + r"(?!\w)", said) for w in who.split())):
+    if n > 1 and not group_named(who, slide):
         errors.append(f"slide {n}: name the affected group (who) in the headline, dek or copy")
+    if n > 1 and FOR_GROUP.search(slide.get("dek", "") or ""):
+        errors.append(f"slide {n}: the group goes inside the sentence as its subject or object ('Bond investors lost …'), "
+                      f"never as an opening 'For …,': {FOR_GROUP.search(slide['dek'])[0].strip(' .;')[:60]}")
     if n > 1 and who and re.search(r"(?i)(?:^|[.;]\s*)" + re.escape(slide.get("who", "").strip()) + r"\s*:", slide.get("dek", "")):
         errors.append(f"slide {n}: work '{slide['who']}' into the sentence, never as a label '{slide['who']}:'")
     title = slide.get("title" if n == 1 else "heading", "")

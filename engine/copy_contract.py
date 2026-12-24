@@ -49,7 +49,7 @@ RULES = (
                       r"approved or planned|proposed, not in force", None, "what the fact says happened", False),
     ("advice", r"advice or certainty", None, "no advice, no certainty", False),
     ("outlet", r"names a news outlet", None, "no news outlet", False),
-    ("who", r"affected group|as a label", None, "the people it concerns, inside a sentence", False),
+    ("who", r"affected group|as a label|never as an opening .For", None, "the people it concerns, inside a sentence", False),
     ("negative", r"says what did not happen", None, "what happened", False),
     ("names-nothing", r"headline names nothing|name the thing first|ends on ‘this/that’|not a full sentence|replace the metaphor", None,
      "who did what, by name", False),
