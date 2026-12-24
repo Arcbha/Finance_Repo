@@ -190,12 +190,13 @@
       "dek": "For Patanjali Foods shareholders, that’s above Wednesday’s close.",
       "block": "para",
       "copy": [
-        "Watch where Patanjali Foods trades against the ceiling, which is not a promised price."
+        "A buyback is the company buying back its own shares: the price sits 21.2% above Wednesday's close."
       ],
       "picture": {
-        "subject": "Patanjali Foods stock quote screen",
-        "kind": "market",
-        "why": "Shows where the shares trade relative to the buyback ceiling."
+        "subject": "Patanjali Foods retail packs on a shop counter",
+        "kind": "product",
+        "why": "Shows the listed company and its corner-shop customers",
+        "medium": "photographic"
       },
       "heading": "Patanjali Foods sets ₹400 buyback ceiling",
       "fact": "F08 | Patanjali Foods' ₹400 buyback price indicates a 21.2% premium over the stock's Wednesday closing price of ₹330 apiece. | Patanjali Foods shareholders | S12 | — | OK · values 08 12 21.2% 8 ₹330 ₹400",
@@ -211,7 +212,11 @@
         "heading": "Patanjali Foods sets ₹400 buyback ceiling",
         "dek": "For Patanjali Foods shareholders, that’s above Wednesday’s close."
       },
-      "blockFixed": true
+      "blockFixed": true,
+      "kicker": "Buyback price",
+      "art": "Row of unlabelled cooking-oil pouches and spice packs on a neighbourhood shop counter, warm morning light, shallow depth of field, plain ground. No readable text, no numbers, no names, no logos.",
+      "motif": "kitchen counter",
+      "builtBy": "slide_build"
     },
     {
       "type": "end",

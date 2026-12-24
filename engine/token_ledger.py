@@ -10,7 +10,7 @@ scorecard (post_cost.py, run_report.py) already hold every number; this reads th
 
 A build is one receipt (request id : attempt). Everything is recomputed from the receipts, so running it twice adds nothing.
 Pictures and clips are dollars, never model tokens. An unread meter is named in `unknown`, never counted as zero. What the project's
-threads use while developing is metered nowhere in the repository: the report says so instead of guessing.
+threads use while developing is not in it: engine/dev_usage.py keeps that apart.
 
 save → studio/post-tokens.json (RM Inbox → Analytics reads it); build_now.finish writes it after every build.
 """
@@ -211,7 +211,7 @@ def overview(root=HERE, days=14, now=None):
             price[f"{path}{' tests' if test else ''}"] = {
                 "posts": len(mine), "finished": ok, "attempts": t["attempts"], "tokens": t["tokens"], "usd": t["usd"],
                 "per_finished": round(t["tokens"] / ok) if ok else None, "attempts_per_finished": round(t["attempts"] / ok, 1) if ok else None}
-    return {"version": 1, "days": days, "target": {**TARGET, "attempts": ATTEMPTS, "review": REVIEW, "recheck": RECHECK, "usd": USD},
+    return {"version": 1, "at": max((str(p["attempts"][-1]["at"]) for p in posts), default=None), "days": days, "target": {**TARGET, "attempts": ATTEMPTS, "review": REVIEW, "recheck": RECHECK, "usd": USD},
             "price": price, "streak": streak(posts), "posts": posts}
 
 
@@ -272,7 +272,7 @@ def lines(got):
     gone = sorted({u for a in got["attempts"] for u in a["unknown"]})
     out += ["", *([f"+? = not everything was read: {'; '.join(gone)}"] if gone else []),
             *([f"No receipt, usage unknown: {', '.join(got['no_receipt'])}"] if got["no_receipt"] else []),
-            "Pictures and clips are in the dollars. Development by the project's threads is not metered here."]
+            "Pictures and clips are in the dollars. Development is counted apart: engine/dev_usage.py report."]
     return out
 
 

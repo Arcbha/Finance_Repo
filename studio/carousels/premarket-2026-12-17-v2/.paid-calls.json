@@ -106,5 +106,83 @@
   "at": "2026-12-24T05:17:36+00:00",
   "req": "build-20261224-103419-premarket-2026-12-17-v2",
   "attempt": "51515339975.1"
+ },
+ "slides-b9b8598fa2547fea7974": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-24T06:16:04+00:00",
+  "req": "build-20261224-114120-premarket-2026-12-17-v2",
+  "attempt": "51524341989.1",
+  "reply": [
+   {
+    "6": {
+     "layout": "split-horizontal",
+     "kicker": "Buyback price",
+     "heading": "Patanjali Foods sets ₹400 buyback ceiling",
+     "dek": "For Patanjali Foods shareholders, that’s above Wednesday’s close.",
+     "block": "para",
+     "copy": [
+      "A buyback is the company buying back its own shares. It sits 21.2% above ₹330, Wednesday's close.",
+      "The record date is not in this story."
+     ],
+     "picture": {
+      "subject": "Patanjali Foods retail packs on a shop counter",
+      "kind": "product",
+      "why": "Shows the listed company and its corner-shop customers",
+      "medium": "photographic"
+     },
+     "art": "Row of unlabelled cooking-oil pouches and spice packs on a neighbourhood shop counter, warm morning light, shallow depth of field, plain ground",
+     "motif": "kitchen counter",
+     "answers": {
+      "what": "Patanjali Foods set a ₹400 buyback price.",
+      "why": null,
+      "care": "The offer is 21.2% above Wednesday's close of ₹330 a share.",
+      "compared_with": "Wednesday's closing price of ₹330 apiece",
+      "fact": "F08"
+     }
+    }
+   },
+   {
+    "input_tokens": 708,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1024,
+    "output_tokens": 307,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-045fdb745af6229ba2d7": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-24T06:16:08+00:00",
+  "req": "build-20261224-114120-premarket-2026-12-17-v2",
+  "attempt": "51524341989.1",
+  "reply": [
+   {
+    "6": {
+     "copy": [
+      "A buyback is the company buying back its own shares: the ₹400 price sits 21.2% above Wednesday's close.",
+      "Watch for the record date — the day the shares must be in your account."
+     ]
+    }
+   },
+   {
+    "input_tokens": 397,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 896,
+    "output_tokens": 54,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
  }
 }
