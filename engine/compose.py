@@ -257,18 +257,24 @@ def who_is_it(pic):
     return ""
 
 
-def section(s, n, N, color, d):
-    custom = d / "build" / f"custom-{n}.html"
-    if custom.exists():
-        return custom.read_text()
-    T = tokens(color, s, n)
-    style = (f"--g-ground:{T['ground']};--g-ink:{T['ink']};--g-soft:{T['soft']};--g-accent:{T['accent']};--g-rule:{T['rule']}")
+def arranged(s):
+    """the arrangement a slide is really set in: its layout's, unless its words need the full width"""
     comp = "poster" if s.get("type") == "end" else (s.get("composition") if s.get("composition") in set(COMPOSITION.values())
                                                      else COMPOSITION.get(s.get("layout"), "top"))
     if comp in ("right", "left") and (s.get("block") in ("rows", "para") or longest(s) > 14 or len(str(s.get("dek", "")).split()) > 22):
         comp = "top"                                  # a rows table or a long line needs the full width (gate "Paragraphs": ≤ 3 lines)
     if comp == "numeral" and not s.get("numeral"):
         comp = "top"
+    return comp
+
+
+def section(s, n, N, color, d):
+    custom = d / "build" / f"custom-{n}.html"
+    if custom.exists():
+        return custom.read_text()
+    T = tokens(color, s, n)
+    style = (f"--g-ground:{T['ground']};--g-ink:{T['ink']};--g-soft:{T['soft']};--g-accent:{T['accent']};--g-rule:{T['rule']}")
+    comp = arranged(s)
     pic = picture(s, d)
     if s.get("seedreamAssets") and not pic:             # a slide never prints a blank where its picture belongs (test 18, slide 4)
         sys.exit(f"slide {n}: its picture can't be used: {s['seedreamAssets'][0]} is missing or no .png, .jpg or .webp file")
