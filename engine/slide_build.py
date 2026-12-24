@@ -341,7 +341,7 @@ def check_all(spec, nums, pack, allowed):
 
 
 # "a 13.5% manufacturing margin" in the plan's locked dek: the words call may not touch the line, and no room was left to explain the term
-# in the body, so test 34 (evening-2026-12-21-v3) stopped after three requests. One plain word says it (E-223)
+# in the body, so test 34 (evening-2026-12-21-v3) stopped after three requests. One plain word says it (E-225)
 MARGIN = re.compile(r"(?<!profit )(?<!Profit )(?<!interest )(?<!Interest )(?<!safety )(?<!EBITDA )(?<=[a-z%] )(margins?)\b"
                     r"(?! (?:call|trading|fund|requirement|money|account|loan|of safety))(?! (?:money|call)s)")
 

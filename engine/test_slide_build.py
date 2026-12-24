@@ -349,7 +349,7 @@ def test_a_slide_hears_which_amounts_another_headline_prints_before_it_writes():
 
 
 def test_words_a_plan_locks_do_not_stop_a_post():
-    """test 34 (evening-2026-12-21-v3, E-223): "margin" in the locked dek, a subsidiary's own name, and a table over its room"""
+    """test 34 (evening-2026-12-21-v3, E-225): "margin" in the locked dek, a subsidiary's own name, and a table over its room"""
     import carousel
     import editorial
     m = lambda x: slide_build.MARGIN.sub(r"profit \1", x)  # noqa: E731

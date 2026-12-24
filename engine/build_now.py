@@ -248,7 +248,7 @@ def first_slide(d):
 
 def signed_off(slug, since):
     """this run finished the post without a new cover file: only the last checks were left (premarket-2026-12-24 was done and its
-    request said "failed: ended before completing the build stage", E-204)"""
+    request said "failed: ended before completing the build stage", E-226)"""
     try:
         job = json.loads((ROOT / "studio/jobs" / f"{slug}.json").read_text())
         return job.get("status") == "done" and datetime.fromisoformat(job["updated"].replace("Z", "+00:00")).timestamp() >= since
