@@ -1,7 +1,7 @@
 # Carousel optimisation: status
 
 Master plan: Archit's Carousel Optimisation Plan (2026-12-24). This file is how the work resumes after a restart. One editor: the
-"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 11:40 IST.
+"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 12:45 IST.
 
 ## Targets (per finished carousel, all attempts, repairs and restarts counted)
 
@@ -16,6 +16,8 @@ Finished = certified PASS. A needs-repair post does not count.
 | Story | Attempts | DeepSeek | Sol | Opus | Sonnet | Total | Media $ | Outcome |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | US chips, premarket-2026-12-18-v2 (test 21) | 6 | 68,430 | 52,443 (3 calls) | 26,812 (1) | 96,156 (2 full reviews) | 243,841 | 0.247 | stopped at review; cover clip refused |
+| Gift stocks, premarket-2026-12-17-v2 (test 33, every switch on) | 3 so far | 21,707 (9) | 16,982 (2) | 23,852 (1) | 0 | 62,541 | 0 | stopped at the dry run, before any purchase |
+| Belrise, evening-2026-12-21-v3 (test 34) | 1 so far | 13,423 (4) | 18,410 (2) | 0 | 0 | 31,833 | 0 | stopped at slide words; test 35 reruns from the plan |
 | Unlocks, midday-2026-12-21-v2 (tests 22–30) | 9 | ≥ 5,976 (repairs only metered) | 158,218 (8 calls) | 27,433 (1) | 299,154 (6 full) + 3 short looks unmetered | ≥ 490,781 | see card | done, needs repair |
 
 Where the tokens go (test 21): Sol plan call 16–19K, of which 9,216 is Codex's own prompt and tools; each correction about 17K;
@@ -39,11 +41,13 @@ Sonnet full review about 48K; Opus cover call about 27K; DeepSeek facts + slide 
 - Review after small repairs: midday test 31, 3 short looks 52,094 tokens in total (26,062 / 13,846 / 12,186), against about 50,000 for each full review in tests 22–30.
 - A resumed sign-off with nothing changed: test 32, 0 model calls, $0.
 - Lean Opus cover call (13_lean_creative, 23 Dec): 26,746 against 58,385.
+- Lean Sol plan (21_lean_plan): test 33 16,982 and test 34 18,410 for plan + correction, against test 21's 35,961: **−53 % and −49 %**.
+- Lean Opus step 8 (22_lean_opus): test 33's cover call 23,852 against test 21's 26,812: **−11 %**, short of the 18–20K estimate. Output was 11,369 of it, so the next cut is in what the call writes, not the pictures it reads.
+- Slide words after PRs 538, 568, 570 (test 33, third run): 2 DeepSeek requests, 2,737 tokens, passed first time.
 
 ### Estimates (not yet measured on a paid run)
 
 - Lean Sol plan call (21_lean_plan): Codex's 9,216-token prompt and tools left out; test 21's correction prompt 5,728 → 2,843 tokens before overhead.
-- Lean Opus step 8 (22_lean_opus): about 18–20K from 26.8K.
 - Smaller Sonnet review (21_small_review): about 23K from 47–51K; under 10K for a two-slide recheck.
 - Repeat reviews across requests (PR 547): 11 of 18 full reviews avoided in a free replay of three stories.
 - Slide words capped at 3 DeepSeek requests, corrections with only the wrong words (PR 538).
@@ -114,10 +118,16 @@ Test 32 (sign-off fix, PR 554) ended 09:58 IST: **done, publish ready, no open i
 
 Waste: 2 refused clips unused ($0.177); slide 3's renewed picture needless (our layout cut the subject both times). Stops fixed: PRs 539 (E-198), 542 (E-201), 546 (E-202), 550 (E-203), 552 (E-204, open).
 
+### Test 33, second and third runs (11:41 and 12:22 IST)
+
+- Second run stopped at copy: the words call rewrote only slide 6, and slide 4, written before, was now refused. Fixed in PR 568 (E-224): a whole-post run checks the slides it wrote before and writes the refused ones again. PR 570 (E-222) also names other slides' fixed headline figures in the first request.
+- Third run passed slide words, copy, the Opus cover call and layout, then stopped at the dry run, before any picture was bought: option c's headline "Three falls. Now the open." names nothing a reader can check. The cover call's own checks never read the headlines. PR 574 (E-228) adds that check, so the call's correction settles it. Next: rerun from the cover call after Belrise (test 35).
+- Whole post so far: 62,541 tokens over three runs, $0.004. DeepSeek 21,707 is under its 25K target with nothing left to write.
+
 ## Test spend (unpublished tests, direct API dollars)
 
 Test 21: $0.26 over 6 attempts. Midday tests 22–30: $0.237. Seven-day tests total on the card: $1.78.
 
 ## Next action
 
-537 and 547 merged. Midday test 32 done (09:58). Now 538, 540, 544; then fresh posts: premarket-2026-12-17-v2 (a past Thursday, the 17 Dec post's saved articles and GIFT reading; every new switch on) after a free rehearsal, and midday's paid Belrise story. These start the five-post validation. Then test 21 from saved work (slide 4 picture cleaned and rebought, a new cover take, the review on the small review and repeat-review rules). Five-post validation after that.
+Belrise from the plan (test 35, run by the midday thread) has the slot. Then test 33 from the cover call on PR 574. Then postmarket-2026-12-21-v2, midday-2026-12-17-v2, midday-2026-12-19-v2. Five fresh finished posts in a row are the bar.
