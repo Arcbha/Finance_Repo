@@ -291,6 +291,20 @@ def test_changed_cover_pick_reruns_nothing_before_it(tmp_path, monkeypatch):
     assert log == ["readiness", "market"]
 
 
+def test_a_changed_fact_makes_everything_after_it_again(tmp_path, monkeypatch):
+    """R20: an approval belongs to the facts it was given for (Archit's plan of 2026-12-24, step 2 and 3)"""
+    d, log = tree(tmp_path), []
+    runner = fake(d, log=log)
+    produce.run(SLUG, runner, d)
+    log.clear()
+    start_run(monkeypatch, "2", "build-2")
+    f = d / "facts.json"
+    f.write_text(f.read_text() + "\n")                          # another digest: what the stage saved is not what it made
+    produce.run(SLUG, runner, d)
+    assert {"plan", "slides", "review", "certify"} <= set(log), log
+
+
+
 def test_run_that_dies_after_a_redo_does_not_leave_old_slides_in_use(tmp_path, monkeypatch):
     d, log = tree(tmp_path), []
     base = fake(d, log=log)

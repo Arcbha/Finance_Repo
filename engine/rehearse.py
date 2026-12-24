@@ -337,6 +337,8 @@ import repair_round as rr
 
 def other(line):                                                   # no longer than before: a slide can be full to its last word
     head, _, last = line.rstrip(".").rpartition(" ")
+    while head.split() and head.split()[-1].lower() in ("this", "that", "the", "a", "an", "of", "to", "in", "on", "than", "and", "or", "for", "by"):
+        head = head.rpartition(" ")[0]                             # "smaller than that total" → "smaller"
     return head + "." if len(head.split()) > 3 and last.isalpha() else line.rstrip(".") + " now."
 
 def send(message):

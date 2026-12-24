@@ -2077,3 +2077,39 @@ exports, made after a repair round, with only reader confusions left, finishes t
 - **Cause:** a short look at slide 5 answers `"slide3": ""`, and `recheck.merged` let that empty answer replace the first look's sentence.
 - **Rule:** an empty `slide3` or `rule` in a short look says nothing and replaces nothing.
 - **Check:** `engine/test_recheck.py` (last).
+
+## E-213 · 2026-12-24 · A bought picture showed invented stock names and prices
+**Symptom.** premarket-2026-12-18-v2, second review: "slide 4: replace or crop the picture so no stock name, price, change or index level is readable".
+**Cause.** Its prompt asked for them: "a trading screen displaying the Nifty 50 index level … Glowing numbers". The cover's prompt is checked for
+letters, a slide's was not.
+**Rule.** When the words call writes a picture prompt, code takes requests for names and figures out, asks for unlabelled chart shapes on any
+screen, and ends it on "No readable text, no numbers, no names, no logos". A prompt already saved keeps its wording, so its picture is not
+bought twice.
+**Check.** `engine/test_slide_build.py` (last two).
+
+## E-214 · 2026-12-24 · Code left "AMD fell of its value" on a slide, and corrections asked for far more than was wrong
+**Symptom.** The saved DeepSeek answers of five posts, played again through the words stage: "AMD fell of its value on Tuesday", "Nifty fell or
+0.38%", "0.25 percentage points, hundredths of a percentage point", and a slide refused twice for printing its own fact's ₹574. The
+first live post of 24 December took four word requests; 9,300 of its 15,300 tokens were corrections.
+**Cause.** The code that drops a figure told twice cut the number and left what hung on it, and took "50" in "Nifty 50" for the number behind it. A
+comparison joined to a fact later kept "Rs". A correction sent the whole first request again and got pictures, layouts and
+answers back for every slide. A repair read two thirds of the first draft's rules, so the render found the rest.
+**Rule.** A figure goes with the words that hang on it, or it stays and the writer rewords the line. A correction asks for the wrong words alone. The
+words stage asks three times at most. First draft, repair and replay read the same rules (`engine/copy_contract.py`). A repair is told a word limit a
+little under what fits: slide 7 of 24 December came back one word over and cost two more requests.
+**Check.** `python3 engine/carousel_replay.py` (free, no network): past faults, five saved writing sessions, 21 audit cases. A new failure
+becomes one entry in `engine/fixtures/replay/faults.json`.
+
+## E-215 · 2026-12-24 · A cover line two characters too wide was refused twice, and the two requests changed nothing
+**Symptom.** The fourth run of premarket-2026-12-24 asked DeepSeek twice for a clearer cover dek. Both answers were good and both were refused: "the new
+dek does not fit where the old one stood". The reader's question stayed open.
+**Cause.** Each printed line was measured on its own, although the first line had 14 characters free. The refusal gave no numbers.
+**Rule.** Code lays a cover dek out again over the lines it has before it refuses it, and a refusal for width says the limit and the length found.
+**Check.** `test_a_cover_dek_with_room_on_its_other_line_is_laid_out_again_by_code`.
+
+## E-212 · 2026-12-24 · Printed: "Indian futures follow below", a note to the layout, not to the reader
+**Symptom.** Slide 2 of premarket-2026-12-24 printed it because the review itself had proposed it. The fresh reader took it for a layout note, and
+stumbled over "previous close of 25,488.00 in futures" in the line under it.
+**Cause.** No rule read a sentence that talks about the page, and the reviewer's own words were printed as they came.
+**Rule.** A sentence never points at another part of the page. The first draft, a repair and the review's own wording are read alike.
+**Check.** Rule `points-at-the-page` in `engine/copy_contract.py`, with an entry in `engine/fixtures/replay/faults.json`.

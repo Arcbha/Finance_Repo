@@ -29,6 +29,7 @@ render worse, is rolled back. What is left is printed and saved, and the post wa
 """
 import contextlib
 import io
+import itertools
 import json
 import os
 import re
@@ -195,6 +196,19 @@ def line_max(lines):
     return max(len(str(x).replace("*", "")) for x in lines)
 
 
+def refit(lines, count, width):
+    """the same words over at most `count` lines of `width` characters, as even as they go, or None. A figure never ends a line, so
+    it stays with its unit"""
+    ws, best = " ".join(lines).split(), None
+    if any("*" in w for w in ws):
+        return None
+    for cuts in (c for k in range(count) for c in itertools.combinations(range(1, len(ws)), k)):
+        out = [" ".join(ws[a:b]) for a, b in zip((0, *cuts), (*cuts, len(ws)))]
+        if line_max(out) <= width and not any(re.search(r"\d$", x) for x in out[:-1]) and (best is None or line_max(out) < line_max(best)):
+            best = out
+    return best
+
+
 def cover_patch(s1, o, patch, sources):
     """→ (claim / dek lines to print, why refused): shape first, then the same figure and meaning checks as any slide"""
     now = cover_lines(o)
@@ -204,7 +218,14 @@ def cover_patch(s1, o, patch, sources):
         if not isinstance(v, list) or not v or not all(isinstance(x, str) and x.strip() for x in v):
             return None, f"{k} must be a list of lines"
         if len(v) > len(now[k]) or line_max(v) > line_max(now[k]):
-            return None, f"the new {k} does not fit where the old one stood"
+            # the 7:00 post of 24 December: a dek two characters too wide on its second line, with room on its first, was refused twice
+            laid = refit(v, len(now[k]), line_max(now[k])) if k == "dek" else None
+            if not laid:
+                long = max((x.replace("*", "") for x in v), key=len)
+                return None, f"the new {k} does not fit where the old one stood: at most {len(now[k])} line(s) of {line_max(now[k])} " \
+                             f"characters, and ‘{long}’ has {len(long)}"
+            patch = {**patch, k: laid}
+            v = laid
         if repair.numbers(now[k]) != repair.numbers(v):
             return None, f"the {k}'s figures changed"
     name = {"claim": "heading", "dek": "dek"}
@@ -689,7 +710,14 @@ def complaints(spec, n, pack):
     if event_words.on(spec.get("slug")):
         # the finding quotes the line: keyed without the quote, a line only reworded is the same finding
         got += [re.sub(r"^“.*?”: ", "", x) for x in event_words.read(S, spec["slug"], pack, [n]).get(n, [])]
-    return {re.sub(r"\d[\d,.]*", "#", x): x for x in got}
+    out = {re.sub(r"\d[\d,.]*", "#", x): x for x in got}
+    # the rest of the first draft's rules, keyed without quotes: a repair read two thirds of them and the render found the others (E-214)
+    import copy_contract
+    import editorial
+    known = {*got, *(x.removeprefix(f"slide {n}: ") for x in writing(spec, n).values())}
+    rest = [x for x in copy_contract.slide_lines(spec, n, pack) if x not in known]
+    rest += [x for x in editorial.writing_issues(spec) if f" already said on slide {n} " in x]          # this slide took another's figure
+    return {**{"contract " + re.sub(r"\d[\d,.]*|[‘“][^’”]*[’”]|'[^']*'", "#", x): x for x in rest}, **out}
 
 
 def writing(spec, n):
@@ -773,6 +801,8 @@ def word_limits(room, may, body, entries, asked=0):
     """the most words each field may have, so that together they fit. Told one total for the slide, DeepSeek went over it in 8 of 9
     answers for slide 7 of premarket-2026-12-23; the first draft's calls get a number a field too (slide_build.length_note, E-168)"""
     out, parts = {}, max(1, entries) if body in may else 0
+    # a little less than fits: today's slide 7 came back one word over, and two more requests went to it (premarket-2026-12-24, E-214)
+    room -= 3 if room > 15 and not asked else 0
     if "heading" in may:
         out["heading"] = min(12, room) if not parts and "dek" not in may else 8
         room -= out["heading"]
@@ -1136,8 +1166,15 @@ def one_answer(spec, n, found, patch, pack, cover):
     for fid, text in more.items():             # the figure's own fact goes on the slide's record, as gift_nifty.py does with F90
         if new & repair.numbers(text):
             add_fact(s, fid, text)
-    lost = repair.numbers(printed(old)) - repair.numbers(printed(s)) - drop
-    worse = [x for k, x in sorted({**complaints(spec, n, pack), **writing(spec, n)}.items()) if k not in before]
+    if "copy" in clean:
+        slide_build.heading_echo(s)
+    lost_now = lambda: repair.numbers(printed(old)) - repair.numbers(printed(s)) - drop  # noqa: E731
+    worse_now = lambda: [x for k, x in sorted({**complaints(spec, n, pack), **writing(spec, n)}.items()) if k not in before]  # noqa: E731
+    worse = worse_now()
+    # only too long: code cuts it, as in the first draft. "41 words on the slide (≤ 38)" bought two more requests (midday-2026-12-21-v2, E-214)
+    if worse and all(slide_build.TOO_LONG.search(x) for x in worse) and slide_build.shorten(spec, n, lambda: worse_now() or lost_now()):
+        worse = []
+    lost = lost_now()
     kept = [f for f in found if f["drop"] and set(f["drop"]) & repair.numbers(printed(s))]
     # every fault at once: told only "40 words", the next answer still printed the figure that had to go (E-166)
     why = "; ".join([f"lost figure(s) {sorted(lost)[:3]}"] * bool(lost) + ["adds: " + "; ".join(worse)[:400]] * bool(worse)
