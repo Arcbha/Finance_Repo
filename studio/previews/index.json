@@ -849,30 +849,30 @@
    "cost": {
     "session_pct": 1.0,
     "weekly_pct": 0.0,
-    "account": "main",
+    "account": "B",
     "accounts": [
-     "main"
+     "B"
     ],
     "by_account": {
-     "main": {
+     "B": {
       "session_pct": 1.0,
       "weekly_pct": 0.0,
-      "minutes": 1.5
+      "minutes": 1.3
      }
     },
     "tokens": {
-     "input": 8,
-     "output": 12935,
+     "input": 16,
+     "output": 12171,
      "cache_read": 0,
-     "cache_write": 42115,
-     "total": 55058
+     "cache_write": 39725,
+     "total": 51912
     },
-    "minutes": 1.5,
+    "minutes": 1.3,
     "failovers": 0,
-    "finished": "2026-12-25T03:57:27+00:00",
+    "finished": "2026-12-25T13:21:25+00:00",
     "kind": "midday",
-    "total_pct": 3.0,
-    "runs": 2
+    "total_pct": 4.0,
+    "runs": 3
    },
    "state": "needs-repair",
    "issues": [
