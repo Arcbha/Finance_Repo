@@ -1,37 +1,52 @@
 {
-  "export": "062bcfc0c55f671aeb15d8abf78b5067c38a1835ff25daafd1d795c985477d8f",
+  "export": "7f8aca24b4f735a4add581e5a4771baefb1a6f8872bc75a39c4a35c5042146eb",
   "reader": "sonnet",
-  "at": "2026-12-25T05:07:39+00:00",
-  "what": "JPMorgan lowered its rating on Manappuram Finance, a company that appears to lend against gold, from Overweight to Neutral.",
-  "why": "JPMorgan sees slower growth for the company, with weaker gold prices expected to hurt gold lenders' loan growth, lending margins and repayments.",
-  "soWhat": "As an investor, I should expect JPMorgan to see Manappuram only matching its peers rather than beating them, and watch gold prices and loan growth if I hold gold-loan stocks.",
-  "score": 4,
+  "at": "2026-12-25T12:02:58+00:00",
+  "what": "On 17 December, JPMorgan downgraded Manappuram Finance, a gold-loan lender, from Overweight to Neutral, while gold rose 1.7% that day.",
+  "why": "JPMorgan sees slower growth ahead, as expected weaker gold prices could hurt gold-loan lenders' loan growth, margins, repayments and the cover from pledged gold.",
+  "soWhat": "As an investor, I should be more cautious about Manappuram and other gold-loan stocks, because JPMorgan now expects Manappuram only to match its peers and one day's rise in gold does not change its weaker price forecast.",
+  "score": 3,
   "confusions": [
     {
-      "slide": 7,
-      "line": "In Q3 FY27, gold-loan lenders may grow lending against pledged gold more slowly.",
-      "why": "'Q3 FY27' is not explained in months, and 'more slowly' has no earlier growth rate to compare with the 3%."
+      "slide": 1,
+      "line": "rating to Neutral",
+      "why": "At this point I did not know what Neutral or Overweight means for the stock; it is only explained on slide 4."
     },
     {
-      "slide": 1,
-      "line": "rating to Neutral from Overweight.",
-      "why": "Slide 1 does not say what Neutral or Overweight means, so a newcomer has to guess that this is a downgrade in how the stock is expected to perform until slide 4 explains it."
+      "slide": 3,
+      "line": "Gold rose today, helping Manappuram Finance borrowers",
+      "why": "The slide says their pledged gold is worth more, but not what they gain from that. I had to guess whether they can borrow more or are less likely to have their gold auctioned."
     }
   ],
-  "repeats": [],
+  "repeats": [
+    {
+      "slides": [
+        3,
+        3
+      ],
+      "figure": "helping Manappuram Finance borrowers / This helps gold borrowers",
+      "why": "The line under the headline says again that borrowers are helped before adding anything new."
+    }
+  ],
   "desk": {
     "rule": "I checked the cover payoff hardest; slide 1 omits the downgrade that slide 4 reveals.",
     "figures": [
       {
-        "slide": 1,
-        "figure": "17 December",
-        "fact": "F07",
-        "ok": true
-      },
-      {
         "slide": 2,
         "figure": "around 10%",
         "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "1.5%",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "0.27 percentage points",
+        "fact": "F03",
         "ok": true
       },
       {
@@ -51,32 +66,21 @@
         "figure": "17 December 2026",
         "fact": "F05",
         "ok": true
-      },
-      {
-        "slide": 5,
-        "figure": "1.5%",
-        "fact": "F03",
-        "ok": true
-      },
-      {
-        "slide": 5,
-        "figure": "0.27 percentage points",
-        "fact": "F03",
-        "ok": true
       }
     ],
     "fixes": [],
     "clearer": [
       {
-        "slide": 7,
+        "slide": 3,
         "set": {
-          "dek": "JPMorgan sees gold-loan lenders' growth slowing in October to December."
+          "dek": "For gold borrowers, costlier pledged gold can ease the risk of auction. JPMorgan still expects weaker prices."
         }
       }
     ],
+    "slide3": "A gold jhumka sits upright on the magenta cushion in a close, warm-toned band above the headline and text, with every line reading in full.",
     "voice": "PASS",
     "verdict": "PASS",
-    "why": "The cover names the rating change accurately, and the checked figures and periods match the confirmed facts."
+    "why": "Figures, date and company name match the pack, and the slide 1 wording concern is settled."
   },
   "freshness": {
     "elements": [
@@ -95,28 +99,26 @@
     "why": "The cushioned earring and photo-led bands read clearly differently from the recent illustrated and text-card posts."
   },
   "motion": {
-    "review": "pass: The cushion gently swells and sinks with the earring riding it; text stays still, though the earring nearly touches the dek at peak."
+    "review": "pass: The cushion gently swells and sinks with the earring riding on it, while backdrop and text stay still."
   },
   "recheck": {
     "slides": [
-      1
+      1,
+      3
     ],
     "own": [
-      2,
-      3,
-      4,
-      5
+      7
     ],
-    "first": "4bf4905cbe113a4f"
+    "first": "062bcfc0c55f671a"
   },
   "files": {
-    "01.mp4": "46b4a4c6ba626b4adf150e422503d5b1dd26cf1129de2a0f7e9f92e7474a9a17",
+    "01.mp4": "5ef4ebb0d998dc81a00669b265f5880bc72e5b7a927881563c46fe1a4cf83591",
     "02.png": "9fc1fcba800a332a8050cffcb139d17c8cf94696f62d181d57435562a1c75ccc",
     "03.png": "9d45f92310269321761411a19427ddcf8568e4c0879e03f93f942177ad616989",
     "04.png": "13e36539a9a26a23dd594465beabb0b76564a5a15a215d868406ff12df893d6a",
     "05.png": "57a0a82f8d3a5c8afdc554a947f9e4e6c73276f6c814195c25773a482cec4fa9",
     "06.png": "856c69963d094902863ffa700ddc30ab8d1b36ed50039e910d5a4d115e9132ce",
-    "07.png": "3b4a151eb167658a7bbbb7319fc0cf82e53b69ddd5e3da245f269ba1a66e776e",
+    "07.png": "a57f88dc0a511945888484868c06c30f2847b91216e2474e4e5da1405cba37c9",
     "08.png": "a626a23629ef3de13cded98771080d58b052ea4a422c550889e0da3241cc10cb"
   },
   "looks": {

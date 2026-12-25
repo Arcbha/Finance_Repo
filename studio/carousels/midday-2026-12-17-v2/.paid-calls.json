@@ -473,47 +473,10 @@
  "repair-round-5d21b45fcaf25d1eb0cc": {
   "step": "repair-round",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T05:05:29+00:00",
   "req": "build-20261225-100600-midday-2026-12-17-v2",
-  "attempt": "51728218984.1",
-  "reply": [
-   {
-    "1": {
-     "set": {
-      "claim": [
-       "JPMorgan cuts",
-       "Manappuram",
-       "Finance to",
-       "*Neutral*"
-      ],
-      "dek": [
-       "JPMorgan lowered Manappuram Finance's rating",
-       "to Neutral from Overweight, citing slower growth."
-      ]
-     },
-     "why": "Cover now names the rating change and the company, and the dek states the move from Overweight to Neutral."
-    },
-    "7": {
-     "set": {
-      "dek": "In the October-December quarter, gold-loan lenders may grow lending against pledged gold at a slower pace than before.",
-      "copy": []
-     },
-     "why": "Dek explains the quarter in months and compares the pace with earlier growth; the copy line repeats the dek's point, so it is dropped."
-    }
-   },
-   {
-    "input_tokens": 761,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 384,
-    "output_tokens": 150,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51728218984.1"
  },
  "repair-round-again-9675aaffddfb8c3dcc57": {
   "step": "repair-round-again",
@@ -564,15 +527,61 @@
  "recheck-4231d495f88cba29ac1d": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T05:07:12+00:00",
   "req": "build-20261225-100600-midday-2026-12-17-v2",
-  "attempt": "51728218984.1",
+  "attempt": "51728218984.1"
+ },
+ "repair-round-0ff7585ee41960c90986": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T12:00:25+00:00",
+  "req": "build-20261225-171342-midday-2026-12-17-v2",
+  "attempt": "51781225891.1",
+  "reply": [
+   {
+    "1": {
+     "set": {
+      "claim": [
+       "JPMorgan cuts",
+       "Manappuram",
+       "Finance",
+       "rating to *Neutral*"
+      ],
+      "dek": [
+       "JPMorgan lowered Manappuram Finance's",
+       "rating, a downgrade from Overweight."
+      ]
+     },
+     "why": "The dek now says the move is a downgrade, so readers need not guess what Neutral means, and the claim still names JPMorgan, Manappuram Finance and Neutral."
+    }
+   },
+   {
+    "input_tokens": 428,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 95,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "recheck-81172bb53cc6656926e3": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T12:02:25+00:00",
+  "req": "build-20261225-171342-midday-2026-12-17-v2",
+  "attempt": "51781225891.1",
   "reply": {
    "model": "sonnet",
    "results": [
-    "{\"what\":\"JPMorgan lowered its rating on Manappuram Finance, a company that appears to lend against gold, from Overweight to Neutral.\",\"why\":\"JPMorgan sees slower growth for the company, with weaker gold prices expected to hurt gold lenders' loan growth, lending margins and repayments.\",\"soWhat\":\"As an investor, I should expect JPMorgan to see Manappuram only matching its peers rather than beating them, and watch gold prices and loan growth if I hold gold-loan stocks.\",\"confusions\":[{\"slide\":1,\"line\":\"rating to Neutral from Overweight.\",\"why\":\"Slide 1 does not say what Neutral or Overweight means, so a newcomer has to guess that this is a downgrade in how the stock is expected to perform until slide 4 explains it.\"}],\"repeats\":[],\"score\":4}",
-    "{\"desk\":{\"figures\":[{\"slide\":1,\"figure\":\"17 December\",\"fact\":\"F07\",\"ok\":true},{\"slide\":2,\"figure\":\"around 10%\",\"fact\":\"F01\",\"ok\":true},{\"slide\":3,\"figure\":\"1.7%\",\"fact\":\"F05\",\"ok\":true},{\"slide\":3,\"figure\":\"₹1,26,494 per 10 grams\",\"fact\":\"F05\",\"ok\":true},{\"slide\":3,\"figure\":\"17 December 2026\",\"fact\":\"F05\",\"ok\":true},{\"slide\":5,\"figure\":\"1.5%\",\"fact\":\"F03\",\"ok\":true},{\"slide\":5,\"figure\":\"0.27 percentage points\",\"fact\":\"F03\",\"ok\":true}],\"fixes\":[],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"The cover names the rating change accurately, and the checked figures and periods match the confirmed facts.\"},\"motion\":{\"review\":\"pass: The cushion gently swells and sinks with the earring riding it; text stays still, though the earring nearly touches the dek at peak.\"}}"
+    "{\"what\": \"On 17 December, JPMorgan downgraded Manappuram Finance, a gold-loan lender, from Overweight to Neutral, while gold rose 1.7% that day.\", \"why\": \"JPMorgan sees slower growth ahead, as expected weaker gold prices could hurt gold-loan lenders' loan growth, margins, repayments and the cover from pledged gold.\", \"soWhat\": \"As an investor, I should be more cautious about Manappuram and other gold-loan stocks, because JPMorgan now expects Manappuram only to match its peers and one day's rise in gold does not change its weaker price forecast.\", \"confusions\": [{\"slide\": 1, \"line\": \"rating to Neutral\", \"why\": \"At this point I did not know what Neutral or Overweight means for the stock; it is only explained on slide 4.\"}, {\"slide\": 3, \"line\": \"Gold rose today, helping Manappuram Finance borrowers\", \"why\": \"The slide says their pledged gold is worth more, but not what they gain from that. I had to guess whether they can borrow more or are less likely to have their gold auctioned.\"}], \"repeats\": [{\"slides\": [3, 3], \"figure\": \"helping Manappuram Finance borrowers / This helps gold borrowers\", \"why\": \"The line under the headline says again that borrowers are helped before adding anything new.\"}], \"score\": 3}",
+    "{\"desk\":{\"figures\":[{\"slide\":3,\"figure\":\"1.7%\",\"fact\":\"F05\",\"ok\":true},{\"slide\":3,\"figure\":\"₹1,26,494 per 10 grams\",\"fact\":\"F05\",\"ok\":true},{\"slide\":3,\"figure\":\"17 December 2026\",\"fact\":\"F05\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":3,\"set\":{\"dek\":\"For gold borrowers, costlier pledged gold can ease the risk of auction. JPMorgan still expects weaker prices.\"}}],\"slide3\":\"A gold jhumka sits upright on the magenta cushion in a close, warm-toned band above the headline and text, with every line reading in full.\",\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures, date and company name match the pack, and the slide 1 wording concern is settled.\"},\"motion\":{\"review\":\"pass: The cushion gently swells and sinks with the earring riding on it, while backdrop and text stay still.\"}}"
    ],
    "usage": [
     {
@@ -580,15 +589,15 @@
       {
        "tokens": {
         "input": 4,
-        "output": 2609,
+        "output": 3525,
         "cache_read": 0,
-        "cache_write": 8291,
-        "total": 10904
+        "cache_write": 10523,
+        "total": 14052
        },
        "turns": 2,
        "requests": 2,
        "session_pct": 0.0,
-       "minutes": 0.3,
+       "minutes": 0.4,
        "account": "main",
        "outcome": "ok"
       }

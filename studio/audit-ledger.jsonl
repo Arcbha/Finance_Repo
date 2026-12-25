@@ -1228,3 +1228,6 @@
 {"at": "2026-12-25T11:54:07Z", "kind": "poster", "slug": "midday-2026-12-20-v2-cover", "run": 2, "verdict": "PASS", "spec": "7772d757a00f", "fails": []}
 {"at": "2026-12-25T11:54:51Z", "kind": "loop", "slug": "midday-2026-12-20-v2-cover", "run": 3, "verdict": "PASS", "spec": "3656532f342c", "fails": []}
 {"at": "2026-12-25T11:55:42Z", "kind": "carousel", "slug": "midday-2026-12-20-v2", "run": 8, "verdict": "FAIL", "spec": "2dd5f82462bf", "fails": []}
+{"at": "2026-12-25T12:00:46Z", "kind": "poster", "slug": "midday-2026-12-17-v2-cover", "run": 5, "verdict": "PASS", "spec": "911e964babda", "fails": []}
+{"at": "2026-12-25T12:01:15Z", "kind": "loop", "slug": "midday-2026-12-17-v2-cover", "run": 5, "verdict": "PASS", "spec": "439c8cc55e53", "fails": []}
+{"at": "2026-12-25T12:02:20Z", "kind": "carousel", "slug": "midday-2026-12-17-v2", "run": 6, "verdict": "FAIL", "spec": "5a86363d1d69", "fails": []}
