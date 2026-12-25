@@ -2,9 +2,10 @@
  "schema": 1,
  "totals": {
   "ADAPTED": 1,
+  "DEFERRED": 1,
   "IMPLEMENTED": 1,
   "REVIEWED": 2,
-  "SUBMITTED": 2
+  "SUBMITTED": 1
  },
  "findings": [
   {
@@ -217,15 +218,15 @@
    "title": "The figure check takes a nearby capitalised word as the owner",
    "area": "engine/fig_meaning.py",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "DEFERRED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "DEFERRED",
+   "reason": "Assigned back to Account 2 to build; judged when the answer arrives",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T18:04:38+00:00",
-   "updated_at": "2026-12-25T18:06:07+00:00",
+   "updated_at": "2026-12-25T18:13:25+00:00",
    "revision": 2,
    "key": "cdb9262a3f30669a",
    "files": {
@@ -240,6 +241,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T18:04:38+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "DEFERRED",
+     "at": "2026-12-25T18:13:25+00:00",
+     "by": "account-1"
     }
    ]
   }
