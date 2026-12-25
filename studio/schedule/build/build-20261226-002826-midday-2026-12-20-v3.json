@@ -1,10 +1,13 @@
 {
- "slug": "midday-2026-12-20-v3",
- "kind": "midday",
- "note": "Editor's story link: https://economictimes.indiatimes.com/markets/stocks/news/nse-investor-base-crosses-14-crore-adds-1-crore-in-8-months-registered-accounts-top-28-crore/articleshow/136872411.cms",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-26T00:28:26+05:30",
- "status": "pending",
- "why": "RESERVE weekend test 1, attempt 2: a count in words and in digits is one count (E-391); the saved plan is used again without a call (E-396). Rehearsed free from facts to done with the model's own facts and plan."
+  "slug": "midday-2026-12-20-v3",
+  "kind": "midday",
+  "note": "Editor's story link: https://economictimes.indiatimes.com/markets/stocks/news/nse-investor-base-crosses-14-crore-adds-1-crore-in-8-months-registered-accounts-top-28-crore/articleshow/136872411.cms",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-26T00:28:26+05:30",
+  "status": "running",
+  "why": "RESERVE weekend test 1, attempt 2: a count in words and in digits is one count (E-391); the saved plan is used again without a call (E-396). Rehearsed free from facts to done with the model's own facts and plan.",
+  "started": "2026-12-26T00:50:55+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
