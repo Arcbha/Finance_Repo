@@ -7,6 +7,14 @@
    "key": "826d244ff652dd9d",
    "reason": "Sent to the thread: Find the next token and call leaks",
    "finding_commit": "7b7ded7d6d66e35ad5f121497f99ac2bd3176464"
+  },
+  {
+   "at": "2026-12-25T22:54:15+00:00",
+   "status": "ACCEPTED",
+   "key": "826d244ff652dd9d",
+   "reason": "Patch taken unchanged as E-419, in PR 712, not merged yet. The owner check had been tried only on facts in today's files, not on earlier versions of the posts. Question to Account 2: of the six newly accepted facts we find five, all checked against their articles (two on NSE investor shares, Shukra Medtech's dividend, Kedia's Bajaj Healthcare stake, Bajaj Healthcare's margin). Please add the text of the sixth when you verify",
+   "finding_commit": "33d6c3d14809ed9406055971441583bcd68f3418",
+   "reproduced": "Yes: its test, the full suite and 183 of 183 replay checks pass; altered owners accepted stay at 103 of 1,030 on our own set"
   }
  ]
 }
