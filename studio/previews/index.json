@@ -768,121 +768,9 @@
  ],
  "carousels": [
   {
-   "slug": "midday-2026-12-20-v2",
-   "kind": "carousel",
-   "title": "Lupin Ltd agrees $40 million Brazil sale",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v2/01.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v2/out/01.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v2/02.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v2/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v2/03.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v2/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v2/04.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v2/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v2/05.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v2/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v2/06.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v2/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v2/07.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v2/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v2/08.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v2/out/08.png"
-    }
-   ],
-   "caption": "Lupin Ltd has agreed to sell a Brazilian business, but the price and the cash tell different stories.",
-   "rendered": "2026-12-25T10:26:42Z",
-   "created": "2026-12-25T06:07:56Z",
-   "postDate": "2026-12-20",
-   "coverOptions": {
-    "poster": "midday-2026-12-20-v2-cover",
-    "chosen": "a",
-    "why": "Option a tells both halves of the news in one gesture: the bunch is sold and one stem stays. The flower belongs to the company's name, and the wide sway should read on a phone. Option c is clear and tactile, but it shows only the separation.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The lupin handover",
-      "idea": "Lupin is also the name of a flower. One hand passes a big bunch of lupins to another and keeps a single stem: the Brazilian subsidiary is sold, a local affiliate stays.",
-      "beats": "Read the sale and the price, see the bunch change hands, then notice the one stem held back.",
-      "src": "studio/posters/midday-2026-12-20-v2-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The capsule comes apart",
-      "idea": "A real studio photograph: two hands draw apart one oversized capsule, half green and half yellow. A medicine business is being separated from its parent.",
-      "beats": "See the giant capsule opening between two people, then read who is selling and for how much.",
-      "src": "studio/posters/midday-2026-12-20-v2-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "state": "needs-repair",
-   "issues": [
-    "Refused: Sameness review",
-    "✗ Sameness review"
-   ],
-   "cost": {
-    "session_pct": 2.0,
-    "weekly_pct": 1.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 2.0,
-      "weekly_pct": 1.0,
-      "minutes": 1.2
-     }
-    },
-    "tokens": {
-     "input": 12,
-     "output": 10987,
-     "cache_read": 0,
-     "cache_write": 34016,
-     "total": 45015
-    },
-    "minutes": 1.2,
-    "failovers": 0,
-    "finished": "2026-12-25T10:27:06+00:00",
-    "kind": "midday",
-    "total_pct": 3.0,
-    "runs": 2
-   }
-  },
-  {
    "slug": "midday-2026-12-17-v2",
    "kind": "carousel",
-   "title": "JPMorgan cuts Manappuram Finance to Neutral",
+   "title": "JPMorgan cuts Manappuram Finance rating to Neutral",
    "theme": "",
    "audit": "FAIL",
    "slides": [
@@ -929,7 +817,7 @@
     }
    ],
    "caption": "Gold can bounce today and still leave gold-loan lenders with less room to recover their money.",
-   "rendered": "2026-12-25T05:07:11Z",
+   "rendered": "2026-12-25T12:02:24Z",
    "created": "2026-12-24T13:32:08Z",
    "postDate": "2026-12-17",
    "coverOptions": {
@@ -969,30 +857,146 @@
      "main": {
       "session_pct": 0.0,
       "weekly_pct": 0.0,
-      "minutes": 0.3
+      "minutes": 0.4
      }
     },
     "tokens": {
      "input": 4,
-     "output": 2609,
+     "output": 3525,
      "cache_read": 0,
-     "cache_write": 8291,
-     "total": 10904
+     "cache_write": 10523,
+     "total": 14052
     },
-    "minutes": 0.3,
+    "minutes": 0.4,
     "failovers": 0,
-    "finished": "2026-12-25T05:07:35+00:00",
+    "finished": "2026-12-25T12:02:53+00:00",
     "kind": "midday",
     "total_pct": 7.0,
-    "runs": 5
+    "runs": 6
    },
    "state": "needs-repair",
    "issues": [
     "Pending review: cover motion",
     "Pending review: visual freshness",
-    "slide 7 · reader: “In Q3 FY27, gold-loan lenders may grow lending against pledged gold more slowly.”: 'Q3 FY27' is not explained in months, and 'more slowly' has no earlier growth rate to compare with",
-    "slide 7: ‘In Q3 FY27, gold-loan lenders may grow lending against pledg’ — 'Q3 FY27' is not explained in months, and 'more slowly' has no earlier growth rate to comp",
-    "slide 1: ‘rating to Neutral from Overweight.’ — Slide 1 does not say what Neutral or Overweight means, so a newcomer has to guess that thi"
+    "slide 3: ‘Gold rose today, helping Manappuram Finance borrowers’ — The slide says their pledged gold is worth more, but not what they gain from that. I had t",
+    "slides [3, 3]: helping Manappuram Finance borrowers / This helps gold borrowers told twice",
+    "reader score 3 < 4"
+   ]
+  },
+  {
+   "slug": "midday-2026-12-20-v2",
+   "kind": "carousel",
+   "title": "Lupin Ltd agrees $40 million Brazil unit sale",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-20-v2/01.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/02.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/03.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/04.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/05.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/06.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/07.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/08.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/08.png"
+    }
+   ],
+   "caption": "Lupin Ltd has agreed to sell a Brazilian business, but the price and the cash tell different stories.",
+   "rendered": "2026-12-25T11:55:45Z",
+   "created": "2026-12-25T06:07:56Z",
+   "postDate": "2026-12-20",
+   "coverOptions": {
+    "poster": "midday-2026-12-20-v2-cover",
+    "chosen": "a",
+    "why": "Option a tells both halves of the news in one gesture: the bunch is sold and one stem stays. The flower belongs to the company's name, and the wide sway should read on a phone. Option c is clear and tactile, but it shows only the separation.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The lupin handover",
+      "idea": "Lupin is also the name of a flower. One hand passes a big bunch of lupins to another and keeps a single stem: the Brazilian subsidiary is sold, a local affiliate stays.",
+      "beats": "Read the sale and the price, see the bunch change hands, then notice the one stem held back.",
+      "src": "studio/posters/midday-2026-12-20-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The capsule comes apart",
+      "idea": "A real studio photograph: two hands draw apart one oversized capsule, half green and half yellow. A medicine business is being separated from its parent.",
+      "beats": "See the giant capsule opening between two people, then read who is selling and for how much.",
+      "src": "studio/posters/midday-2026-12-20-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.3
+     }
+    },
+    "tokens": {
+     "input": 4,
+     "output": 2252,
+     "cache_read": 0,
+     "cache_write": 7820,
+     "total": 10076
+    },
+    "minutes": 0.3,
+    "failovers": 0,
+    "finished": "2026-12-25T11:56:05+00:00",
+    "kind": "midday",
+    "total_pct": 5.0,
+    "runs": 4
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: cover motion",
+    "Pending review: visual freshness",
+    "1 finding(s), by slide → studio/carousels/midday-2026-12-20-v2/review.json",
+    "slide 8 · repeat: Lupin will still serve Brazil through an affiliate told on slides [1, 5, 8]: Slide 1 says it, slide 5 tells it again with little beyond a definition of affiliate, and slide 8's headl",
+    "slides [1, 5, 8]: Lupin will still serve Brazil through an affiliate told twice"
    ]
   },
   {

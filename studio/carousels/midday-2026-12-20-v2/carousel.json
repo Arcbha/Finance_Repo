@@ -12,7 +12,7 @@
         "kind": "literal",
         "why": "Start with the seller's business before moving into its Brazilian operations."
       },
-      "title": "Lupin Ltd agrees $40 million Brazil sale",
+      "title": "Lupin Ltd agrees $40 million Brazil unit sale",
       "sub": "Part is paid upfront, the rest over two years. Lupin Ltd will still serve Brazil through a local affiliate.",
       "fact": "F01 | Lupin Ltd agreed to sell its Brazilian subsidiary Medquimica Industria Farmaceutica Ltda to Biolab Farma Genericos Ltda, a wholly owned subsidiary of Biolab & Co, for $40 million on a cash-free and debt-free basis (announced 20 December 2026). | Lupin shareholders and Indian pharma investors | S01 | — | OK · values 01 1 20 2026 40",
       "layout": "full-bleed-caption",
@@ -29,7 +29,10 @@
         "wmBg": "#A9E3E0",
         "swipeBg": "#A9E3E0"
       },
-      "chromeBy": "engine-pixels"
+      "chromeBy": "engine-pixels",
+      "clip": {
+        "src": "studio/posters/midday-2026-12-20-v2-cover/loop.mp4"
+      }
     },
     {
       "type": "clip",
@@ -39,7 +42,7 @@
       "dek": "The agreed price is $40 million. On a cash-free, debt-free basis, neither cash nor debt moves with the business.",
       "block": "para",
       "copy": [
-        "Lupin Ltd has owned its Brazilian arm, Medquimica, since 2015. For Lupin Ltd shareholders, the buyer is Biolab Farma Genericos Ltda."
+        "Lupin Ltd has owned its Brazilian arm, Medquimica, since 2015. Shareholders now have a buyer for it: Biolab Farma Genericos Ltda."
       ],
       "picture": {
         "subject": "A pharma plant's medicine production line in Brazil",
@@ -209,7 +212,7 @@
       "dek": "Lupin Ltd is selling Medquimica, and Brazilian customers will have a dedicated affiliate serving them.",
       "block": "para",
       "copy": [
-        "After the divestment, Lupin's Brazilian market presence continues through that local company."
+        "An affiliate is a linked company. Lupin Ltd will use one to serve Brazilian customers."
       ],
       "picture": {
         "subject": "A pharmacy counter in Brazil with a local affiliate sign",
@@ -358,7 +361,7 @@
       "component": "CTA",
       "cite": "F05",
       "who": "Indian pharma investors",
-      "dek": "Indian pharma investors can see what stays local.",
+      "dek": "Indian pharma investors can watch for clearance from Brazil's antitrust body.",
       "picture": {
         "subject": "A Brazilian pharmacy shelf with packaging turned away",
         "kind": "place",
@@ -367,7 +370,7 @@
       "heading": "Lupin Ltd keeps serving Brazil",
       "fact": "F05 | After the divestment, Lupin will continue to serve the Brazilian market through a dedicated local affiliate. | Lupin shareholders and Brazilian customers | S01 | — | OK · values 01 05 1 5",
       "follow": true,
-      "cta": "Indian pharma investors can see what stays local.",
+      "cta": "Indian pharma investors can watch for clearance from Brazil's antitrust body.",
       "layout": "centered-poster",
       "medium": "collage",
       "palette": {
@@ -379,7 +382,7 @@
       "chromeColors": {
         "wm": "#1C1A4A",
         "brand": "#0B6B4F",
-        "swipe": "#1C1A4A",
+        "swipe": "#45437A",
         "wmBg": "#F7FBFC",
         "swipeBg": "#F7FBFC"
       },
@@ -455,8 +458,5 @@
   "artShelf": {
     "bookmark": "none",
     "why": "The flowers and hands of shots-13 fit the news best, but they fill the frame, so type would sit on busy art, and its peach field is resting after the 16 December post. The other pictures considered do not show a sale or a handover."
-  },
-  "editorOverrides": {
-    "stillCover": "both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the words sit over the moving part"
   }
 }

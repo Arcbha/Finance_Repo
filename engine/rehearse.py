@@ -25,6 +25,7 @@ bought, pushed or published. A stage that fails is reported and worked round, so
                              kept, as on GitHub; from `copy` the art stage sets them again and hides an old page — test 20, E-160)
       --redo [stages]        the next build request itself (produce.py run, --redo=stages) on the saved verdicts and rounds: what it
                              takes up, repairs and asks for
+      --carry <stages>       with --redo: finished stages kept although one before re-ran (the request's controller_keep)
       --keep <dir>           leave the scratch copy there to look at (else it is removed)
       --json <file>          the report as data
 
@@ -437,7 +438,7 @@ def work_round(sb, slug, stage, answer):
             a.write_text(re.sub(r"^FAIL", "PASS", t))
 
 
-def run(slug, new=False, review="pass", fault=None, until=None, keep=None, start=FROM, redo=None):
+def run(slug, new=False, review="pass", fault=None, until=None, keep=None, start=FROM, redo=None, carry=""):
     os.environ.update(REQ="rehearsal", GITHUB_RUN_ID="1", GITHUB_RUN_ATTEMPT="1")       # a build of its own: no half-sent request of the last one
     sb = scratch(slug, keep, photo=fault != "photo")
     studio = None
@@ -460,7 +461,7 @@ def run(slug, new=False, review="pass", fault=None, until=None, keep=None, start
         if not (sb / f"studio/jobs/{slug}.json").is_file():
             print("no job record: " + (r.stderr or r.stdout).strip()[-200:])
         if redo is not None:
-            return request(sb, slug, redo, studio, env, report)
+            return request(sb, slug, redo, carry, studio, env, report)
         stages = produce.stages_for(slug)
         for st in stages[[s.name for s in stages].index(start):]:
             if st.name == "review" and review == "repair":
@@ -543,7 +544,8 @@ def same_machine(sb, slug, env):
     the post is rendered once as it stands and the saved records take these files' hashes in place of GitHub's"""
     import recheck
     d = sb / "studio/carousels" / slug
-    now = lambda: {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((d / "out").glob("*.png"))}  # noqa: E731
+    import cold_read
+    now = lambda: {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in cold_read.exports(d)}  # noqa: E731
     old = now()
     subprocess.run([sys.executable, "engine/carousel.py", slug], cwd=sb, env=env, capture_output=True)
     new = now()
@@ -559,12 +561,12 @@ def same_machine(sb, slug, env):
             os.utime(f, (was.st_atime, was.st_mtime))
 
 
-def request(sb, slug, redo, studio, env, report):
+def request(sb, slug, redo, carry, studio, env, report):
     """the next build request as GitHub runs it: produce.py itself with the post's saved verdicts, rounds and receipts. The stage by stage
     rehearsal asks for a whole new review, so it never showed what a resume would take up, repair or pay for (E-319)"""
     same_machine(sb, slug, env)
     t0 = time.time()
-    cmd = [sys.executable, "engine/produce.py", "run", slug, *([f"--redo={redo}"] if redo else [])]
+    cmd = [sys.executable, "engine/produce.py", "run", slug, *([f"--redo={redo}"] if redo else []), *([f"--keep={carry}"] if carry else [])]
     r = subprocess.run(cmd, cwd=sb, capture_output=True, text=True, env={**env, "PATH": f"{Path(sys.executable).parent}:{env.get('PATH', '')}"})
     asked = [c[0] for c in studio.calls]
     print("\n".join(x[:420] for x in r.stdout.splitlines()[-60:]) + r.stderr[-1500:])
@@ -644,10 +646,11 @@ def main():
     ap.add_argument("--until")
     ap.add_argument("--from", dest="start", default=FROM)
     ap.add_argument("--redo", nargs="?", const="")
+    ap.add_argument("--carry", default="")
     ap.add_argument("--keep")
     ap.add_argument("--json")
     a = ap.parse_args()
-    rep = run(a.slug, a.fresh, a.review, a.fault, a.until, a.keep, a.start, a.redo)
+    rep = run(a.slug, a.fresh, a.review, a.fault, a.until, a.keep, a.start, a.redo, a.carry)
     if a.json:
         Path(a.json).write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n")
     bad = [s["stage"] for s in rep["stages"] if not s["ok"]]

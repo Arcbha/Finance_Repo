@@ -1,16 +1,11 @@
 {
  "slug": "midday-2026-12-20-v2",
- "export": "c045d05c15145d63",
+ "export": "7e57485be309f0e9",
  "defects": [
   {
-   "slide": 2,
-   "area": "reader",
-   "what": "“For Lupin Ltd shareholders, the buyer is Biolab Farma Genericos Ltda.”: I could not tell why the buyer is described as being the buyer \"for Lupin Ltd shareholders\". It reads as if shareholders are involved in the purchase or there is a different buyer for someone else, and I had to guess it simply "
-  },
-  {
    "slide": 8,
-   "area": "reader",
-   "what": "“Indian pharma investors can see what stays local.”: I had to guess what 'what stays local' means, possibly the Brazil affiliate, and why that matters to Indian investors."
+   "area": "repeat",
+   "what": "Lupin will still serve Brazil through an affiliate told on slides [1, 5, 8]: Slide 1 says it, slide 5 tells it again with little beyond a definition of affiliate, and slide 8's headline repeats it once more."
   }
  ]
 }

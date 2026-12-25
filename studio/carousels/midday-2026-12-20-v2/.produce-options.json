@@ -1,22 +1,22 @@
 {
-  "step": "options",
-  "status": "done",
-  "problems": [],
-  "calls": [
-    {
-      "model": "seedream",
-      "seconds": 49.6,
-      "rc": 0
-    }
-  ],
-  "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v2/carousel.json": "362659077d2c9d8da47afdad5896eaa70977a3360c338a3918486caca14ece6b",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-20-v2-cover/cover-spec.json": "c4a6355b2fd80df75be594ae8ff19a811680b5061b1b3c3b90f89cf1ec4b4b18"
-  },
-  "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-20-v2-cover/concepts/concepts.json": "40b2945781c0bb79bc80c74f13811ef156096289e1b491aa3470cc46a96f9649"
-  },
-  "at": "2026-12-25T10:17:50+00:00",
-  "req": "build-20261225-153333-midday-2026-12-20-v2",
-  "attempt": "51768391540.1"
+ "step": "options",
+ "status": "done",
+ "problems": [],
+ "calls": [
+  {
+   "model": "seedream",
+   "seconds": 49.6,
+   "rc": 0
+  }
+ ],
+ "inputs": {
+  "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v2/carousel.json": "362659077d2c9d8da47afdad5896eaa70977a3360c338a3918486caca14ece6b",
+  "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-20-v2-cover/cover-spec.json": "5c975461718f6ea7821952c2b949a498519a8032ed2a0f8bf63d420bbd598471"
+ },
+ "outputs": {
+  "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-20-v2-cover/concepts/concepts.json": "40b2945781c0bb79bc80c74f13811ef156096289e1b491aa3470cc46a96f9649"
+ },
+ "at": "2026-12-25T10:17:50+00:00",
+ "req": "build-20261225-153333-midday-2026-12-20-v2",
+ "attempt": "51768391540.1"
 }

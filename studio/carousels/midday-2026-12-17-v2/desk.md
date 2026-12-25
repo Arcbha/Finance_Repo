@@ -77,3 +77,14 @@ Why: The cover names the rating change accurately, and the checked figures and p
 Cold read: FAIL — 2 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-25T12:03:03+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 7f8aca24b4f735a4
+
+
+Why: Figures, date and company name match the pack, and the slide 1 wording concern is settled.
+Cold read: FAIL — 4 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
