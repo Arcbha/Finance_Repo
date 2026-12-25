@@ -1,10 +1,9 @@
 {
  "schema": 1,
  "totals": {
-  "ADAPTED": 1,
   "CLOSED": 32,
   "DEFERRED": 6,
-  "IMPLEMENTED": 1,
+  "IMPLEMENTED": 2,
   "SUBMITTED": 2,
   "WITHDRAWN": 1
  },
@@ -254,15 +253,17 @@
    "title": "A plan reported by one unnamed person is printed as something that will happen",
    "area": "engine/meaning_words.py, engine/slide_build.py",
    "priority": "P2",
-   "status": "ADAPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ADAPTED",
    "reason": "Patch taken with three changes: The RBI also matches the RBI, Vedanta also matches Vedanta Ltd, and a line that states its condition first may stand (E-417, not merged yet). Not taken: printing that a plan is only reported when a fact rests on one unnamed person, as one line is too little to base a wording rule on",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    707
+   ],
+   "outcome": "The line on slide 7 of evening-2026-12-21-v5 itself is not rewritten yet; that post stays unpublished until it is",
    "related": null,
    "submitted_at": "2026-12-25T22:03:13+00:00",
-   "updated_at": "2026-12-25T22:22:06+00:00",
+   "updated_at": "2026-12-25T22:35:09+00:00",
    "revision": 1,
    "key": "9e5bce52cb7e2d33",
    "files": {
@@ -287,6 +288,11 @@
     {
      "status": "ADAPTED",
      "at": "2026-12-25T22:22:06+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-25T22:35:09+00:00",
      "by": "account-1"
     }
    ]

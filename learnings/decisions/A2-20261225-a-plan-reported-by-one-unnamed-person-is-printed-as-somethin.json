@@ -15,6 +15,16 @@
    "reason": "Patch taken with three changes: The RBI also matches the RBI, Vedanta also matches Vedanta Ltd, and a line that states its condition first may stand (E-417, not merged yet). Not taken: printing that a plan is only reported when a fact rests on one unnamed person, as one line is too little to base a wording rule on",
    "finding_commit": "aec6b5298caabaedda03cd7167d2d2a0b17598b3",
    "reproduced": "Yes. Of 389 printed slide fields it refuses only the RBI line; full suite and 177 of 177 replay checks pass"
+  },
+  {
+   "at": "2026-12-25T22:35:09+00:00",
+   "status": "IMPLEMENTED",
+   "key": "9e5bce52cb7e2d33",
+   "reason": "Patch taken with three changes (E-417, engine/test_plan_told_as_sure.py)",
+   "finding_commit": "49b8af7671e9be16f61ec089032c4a151c0590ea",
+   "pr": "707",
+   "commit": "bc904e86",
+   "outcome": "The line on slide 7 of evening-2026-12-21-v5 itself is not rewritten yet; that post stays unpublished until it is"
   }
  ]
 }
