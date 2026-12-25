@@ -1,0 +1,126 @@
+{
+ "slug": "midday-2026-12-20-v2",
+ "at": "2026-12-25T11:59:53",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "Lupin Ltd agreed on 20 December 2026 to sell its Brazilian subsidiary Medquimica Industria Farmaceutica Ltda to Biolab Farma Genericos Ltda, a wholly owned subsidiary of Biolab & Co, for $40 million.",
+   "who": "Lupin shareholders and Indian retail investors",
+   "sources": [
+    "S01"
+   ],
+   "background": "Lupin is a global pharma major; Medquimica has been part of the Lupin Group since 2015.",
+   "figures": [
+    "40million"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "Lupin's $40 million consideration for Medquimica is on a cash-free and debt-free basis.",
+   "who": "Lupin shareholders and Indian retail investors",
+   "sources": [
+    "S01"
+   ],
+   "background": "The sale was agreed with Biolab Farma Genericos Ltda, subsidiary of Biolab & Co.",
+   "figures": [
+    "40million"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "Lupin said the $40 million consideration is payable partly upfront, with the balance to be paid in tranches over the next two years, subject to customary working capital and net debt adjustments.",
+   "who": "Lupin shareholders and Indian retail investors",
+   "sources": [
+    "S01"
+   ],
+   "background": "Terms are set out in Lupin's exchange filing on 20 December 2026.",
+   "figures": [
+    "40million"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F04",
+   "text": "The Medquimica sale, announced on 20 December 2026, involves Lupin subsidiaries Nanomi B V and Lupin Atlantis Holdings S A and is subject to customary conditions, including approval by Brazil's Administrative Council for Economic Defense (CADE).",
+   "who": "Lupin shareholders and Indian retail investors",
+   "sources": [
+    "S01"
+   ],
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F05",
+   "text": "Medquimica's portfolio spans over-the-counter medicines, branded generics, hospital products, generics and dietary supplements.",
+   "who": "Lupin shareholders and Indian retail investors",
+   "sources": [
+    "S01"
+   ],
+   "background": "Medquimica has been part of the Lupin Group since 2015.",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  },
+  {
+   "id": "F06",
+   "text": "After the Medquimica divestment announced on 20 December 2026, Lupin will continue to serve the Brazilian market through a dedicated local affiliate.",
+   "who": "Lupin shareholders and Indian retail investors",
+   "sources": [
+    "S01"
+   ],
+   "background": "Lupin is a global pharma major; Medquimica was its Brazilian subsidiary.",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  }
+ ],
+ "usage": {
+  "input_tokens": 203,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1024,
+  "output_tokens": 617,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}

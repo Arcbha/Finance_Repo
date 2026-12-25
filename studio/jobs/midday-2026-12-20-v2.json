@@ -1,0 +1,24 @@
+{
+  "id": "midday-2026-12-20-v2",
+  "started": "2026-12-25T06:07:56Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-25T06:07:56Z",
+      "note": "/midday 2026-12-20"
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-25T06:18:56Z",
+      "note": "stale: dated 2026-12-20, more than 3 days old, left open at start"
+    }
+  ],
+  "command": "/midday 2026-12-20",
+  "pipeline": "carousel",
+  "status": "dead",
+  "stage": "start",
+  "updated": "2026-12-25T06:18:56Z",
+  "branch": "main",
+  "where": "github",
+  "dead_why": "stale: dated 2026-12-20, more than 3 days old, left open at start"
+}

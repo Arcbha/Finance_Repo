@@ -2561,3 +2561,15 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: no check read the period a change is counted over. The checks on direction, unit and day ran while slide words were written, and not on the cover, at the render or at the sign-off.
 - Rule: a % keeps the period its fact gives (year to date, since listing, year on year, week, month). "Since listing" for a year-to-date fact is put right by code on slides and cover; anything else goes back to the writer. One function (claims.slide) now judges figures at the plan, the slide words, the cover, the render and the sign-off, and --force does not pass over it.
 - Check: engine/test_change_period.py, case R67. All 13 saved posts with a fact table and all 24 saved cover options: only this post is refused.
+## E-311 · 2026-12-25 · A free cover movement promised that code could not make
+- Symptom: post-market (test 56) had its bought clip refused. A free rehearsal of the next run spent the repair round on a free movement, failed, took every repair back and stopped.
+- Cause: the free movement counted as available whenever the action named something soft. This ribbon can only move 4.1 % of the picture, 6.25 % is needed.
+- Rule: a free movement is available only when code can really make it from the saved cover picture. Otherwise the still cover stands at once and the post finishes as needs-repair.
+- The rehearsal also filmed a stand-in clip where the real call hands the saved one back; it now reuses it like the real call.
+- Check: engine/test_still_cover.py, engine/test_model_budget.py.
+
+## E-312 · 2026-12-25 · Three true facts of five held because of the article's own date
+- Symptom: the first story of validation window V1 (Lupin sells Medquimica) stopped at the fact check: "only 2 are printed in a fetched article". The regulator's approval, "part of Lupin since 2015" and the local affiliate that stays were all held.
+- Cause: the fact call ends each sentence with ", as of 20 December 2026". A fact without a figure must be found in the article's own sentence, and no sentence prints that date.
+- Rule: the day the article came out is taken off the end before the sentence is looked for. Any other date, and any date that says when something happens, still has to be in the article.
+- Check: engine/test_fact_own_day.py. Of 20 held facts saved from earlier posts, only these three change.

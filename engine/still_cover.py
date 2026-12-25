@@ -86,7 +86,7 @@ def free_left(pdir):
     the picture stands (engine/soft_motion.py): once, before the still (test 37's wing swung over the words, E-233)"""
     import soft_motion
     m = motion(pdir)
-    return bool(filmed(pdir) and not m.get("free") and soft_motion.on(Path(pdir).name) and soft_motion.kind(m.get("action"))[0])
+    return bool(filmed(pdir) and not m.get("free") and soft_motion.on(Path(pdir).name) and soft_motion.possible(pdir, m.get("action")))
 
 
 def spent(pdir):

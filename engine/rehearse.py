@@ -267,7 +267,11 @@ class Studio:
                 return {"error": "stand-in: Seedream refused the picture"}
             return self.seedream.generate(self.sb, self.work, "stand-in", self.slug, ask, post_kind=self.slug.split("-")[0])
         if role == "seedance-video":
-            return self.seedance.generate(self.sb, self.work, "stand-in", self.slug, json.loads(brief))
+            ask = json.loads(brief)
+            if not self.dull and (kept := self.kept_clip(ask)):
+                self.calls[-1] = ("seedance-reused", len(brief))         # the real call hands the saved clip back too: nothing is bought
+                return kept
+            return self.seedance.generate(self.sb, self.work, "stand-in", self.slug, ask)
         if role == "cold-reader":
             parts, whole = self.review
             return {"model": "stand-in", "results": parts, "result": whole}
@@ -284,6 +288,19 @@ class Studio:
         im.save(b, "PNG")
         return {"data": [{"b64_json": base64.b64encode(b.getvalue()).decode(), "size": payload["size"]}],
                 "usage": {"generated_images": 1, "output_tokens": 1}}
+
+    def kept_clip(self, ask):
+        """the post's own clip when seedance.py would hand it back unpaid (same plate, same prompt), else {} (E-311)"""
+        import hashlib
+        import seedance
+        out = self.sb / "studio/posters" / str(ask.get("poster")) / "assets/seedance" / (ask.get("name", "loop") + ".mp4")
+        said, plate = (ask.get("action"), ask.get("still") or "", ask.get("avoid") or ""), self.sb / str(ask.get("plate"))
+        if not plate.is_file():
+            return {}
+        meta = seedance.bought(out, hashlib.sha256(plate.read_bytes()).hexdigest(),
+                               [seedance.video_prompt(*said, short=x) for x in (True, False)], ask.get("model") or seedance.FAST)
+        return {"model": meta["model"], "path": out.relative_to(self.sb).as_posix(), "reused": True,
+                "last_frame": meta["model"] in seedance.LAST_FRAME} if meta else {}
 
     def video(self, root, directory, key, slug, spec, **_):
         """the cover's own plate with two soft discs circling where no words sit: the length, size and path of a real clip, moving
@@ -555,7 +572,7 @@ def over_budget(stage, asked):
     import call_limits
     allowed = call_limits.POST_CALLS.get(stage, {})
     return [f"{stage}: {n} {role} call(s), the plan allows {allowed.get(ASKS.get(role, role), 0)}" for role, n in asked.items()
-            if role not in PICTURES and n > allowed.get(ASKS.get(role, role), 0)]
+            if role not in (*PICTURES, "seedance-reused") and n > allowed.get(ASKS.get(role, role), 0)]
 
 
 def verdict(report):
