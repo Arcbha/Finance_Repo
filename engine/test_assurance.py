@@ -149,3 +149,12 @@ def test_code_settles_an_unbacked_line_without_another_call():
     assert claims.settle(s, [LUPIN], "Lupin has agreed to sell its Brazilian subsidiary") and s["copy"] == ["Lupin has agreed to sell its Brazilian subsidiary."]
     good = {"block": "para", "copy": ["Lupin has agreed to sell its Brazilian subsidiary."]}
     assert claims.settle(good, [LUPIN]) == [] and good["copy"] == ["Lupin has agreed to sell its Brazilian subsidiary."]
+
+
+def test_what_a_reader_keeps_in_mind_is_no_promise():
+    """the old pre-market post of 23 December was refused for "the figure owners keep in mind", in three replays (E-329)"""
+    article = "The company will buy back shares at Rs 425 each. The stock closed at Rs 343.75."
+    fine = ("The buyback price is higher than the last close, which is the figure owners keep in mind.", "Shareholders keep an eye on the record date.",
+            "The buyback keeps the focus on cash.", "Owners keep the buyback price in view.")
+    assert not any("promises more" in x for line in fine for x in found(line, article))
+    assert any("promises more" in x for x in found("Shareholders keep their dividend in full.", article))
