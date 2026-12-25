@@ -2762,3 +2762,13 @@ look A was all that was left.
 - Cause: in the fact, the clause after the list took the list's last name (Absolut) as the owner of "20 sites", while the article gave them to Pernod, so the strict owner check refused it. And the "can't stand alone" filter refused any sentence with "advert…", meant for the page's "Advertisement" label, so both article sentences that say the filing were out.
 - Rule: an example list ("including", "such as", "like", "among them" followed by bare names) owns no figure after it; the owner before the list comes back at the first clause that is not a bare name. "advert…" marks page furniture only when no lower-case word stands right before it ("a newspaper advertisement" is article text).
 - Check: engine/test_example_list_owner.py (owner after a list, a changed count still refused, the advertisement sentence taken by own_words).
+
+## E-345 · 2026-12-25 · The earring rose over a word of the finished cover
+- Symptom: gold loans (midday-2026-12-17-v2) passed every check, reader 5, and its video showed the earring behind "to" for a moment. The poster kept `motion.cut` 1, chosen after the review refused cut 0 under the old words. Under the new words cut 0 clears every word and passes all motion checks; it was never tried.
+- Rule: a cover rebuilt with new words measures the cuts of its clip from the first again.
+- Check: engine/test_repair_round.py (`test_new_cover_words_get_the_first_cut_of_the_clip_again`).
+
+## E-346 · 2026-12-25 · Two lines "rewritten" that never changed, and two looks paid on them
+- Symptom: Vedanta (midday-2026-12-19-v2) finished needs-repair although the review had written both open lines. The table entry "Stock joining FTSE indices" was dropped, because a repair could change a row's name only. The explanation of face value made slide 5 one word too long, and code cut exactly that sentence off again. Both counted as fixed; two looks (about 20,700 tokens) judged the same words.
+- Rule: a repair that leaves the printed words as they were is refused and goes to the writer with the reason. A table entry without a figure may be reworded; one with a figure stays the fact's.
+- Check: engine/test_repair_round.py (`test_words_cut_back_to_the_old_ones_are_no_repair`, `test_a_table_entry_in_words_can_be_said_more_clearly_and_a_figure_stays_the_facts`).

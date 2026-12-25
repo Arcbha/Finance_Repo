@@ -198,6 +198,11 @@ def check_patch(s, patch, sources, unlock=(), drop=(), shorter=False):
                 if not isinstance(name, str) or not name.strip():
                     return None, "a row lost its name"
                 rows.append({**old, "name": name.strip()})
+                # a value with a figure is the fact's; one in words only may be said more clearly. "Shares in index" stood through six looks
+                # because the clearer "Stock joining FTSE indices" was dropped here without a word (midday-2026-12-19-v2, E-346)
+                was, said = old.get("value"), new.get("value")
+                if all(isinstance(x, str) and x.strip() and not re.search(r"\d", x) for x in (was, said)):
+                    rows[-1]["value"] = said.strip()
             clean[k] = rows
         else:
             return None, f"field {k!r} may not change"
