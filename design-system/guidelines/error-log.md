@@ -3092,6 +3092,25 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: every slide must name whom it concerns, and the easy way is to make them the subject of the company's or the index's own move.
 - Rule: name the company or index that moved; the group stands with what changes for it. A headline goes to the slide words call, never to a second plan call.
 - Check: engine/test_whose_move.py (`test_the_company_s_or_index_s_move_is_not_the_reader_s`).
+
+## E-415 · 2026-12-26 · The next live post would have been compared only with unpublished tests
+- Symptom: since the likeness list holds the unpublished test posts (E-336), the last five posts for premarket-2026-12-28 were all tests. Every post made for the feed had dropped out, so repeating their looks would have passed, while a likeness to an unpublished test would have been refused.
+- Cause: every rotation window (likeness, palette, headline font, cover layout) read the whole list. E-401 had put this right for the artwork share alone.
+- Rule: `carousel.before` is the one place that says which posts come before a post. A live post is held against the feed, meaning every post not marked as a test (`unpublished_tests`, the definition of E-401), also one held back after it was built for its live date, such as premarket-2026-12-24; a test is held against every post, as before.
+- Check: engine/test_live_window.py.
+
+## E-416 · 2026-12-26 · A post its reader gave 5 of 5 was stopped for a line that had not changed
+- Symptom: evening-2026-12-19-v2, slide 6. The reader asked how the day's fall related to the paused buyback; the repair answered it in the body. The next look read the slide without a question, and the desk still asked to replace the dek because it "still reads exactly as the last review flagged it".
+- Cause: the desk was given the reader's old question with the quoted line, and not told that the answer stood beside it. The reply of the look before was thrown away, so nobody could tell what it had asked for.
+- Rule: the desk is told when a quoted line stands on purpose. A fix whose only ground is that a line the reader once asked about is unchanged does not count when the reader of the same look follows the slide. What the desk itself asked for, a figure without its fact and any other ground still count. A replaced look keeps its reply (`earlier_reply`).
+- Check: engine/test_answered_beside.py.
+
+## E-417 · 2026-12-26 · A plan told by one person was printed as something that will happen
+- Symptom: slide 7 of evening-2026-12-21-v5 said "The RBI will favour these VRR loans"; its fact says the RBI "plans to prioritise" them, by one unnamed person. No check and no paid look named it (Account 2).
+- Cause: "will" for "plans to" was refused only where the slide kept its source's own verb.
+- Rule: the actor is compared too: a named actor whose source says plans, may, could or expects to, and never says will, is not told as certain, whatever the verb.
+- Check: engine/test_plan_told_as_sure.py.
+
 ## E-402 · 2026-12-26 · The reader and the desk asked for opposite things
 - Symptom: on slide 4 of postmarket-2026-12-16-v2 the reader stopped at "Oil and US bond yields rebounded", code dropped the line, the desk asked for it back, and the next look began again: seven attempts. The review's "Its price falls when yields rise" was refused as no explanation of a yield, though the reader had asked for exactly that.
 - Rule: a point the desk once refused the slide for lacking is never dropped for failing the reader; the review's new wording of it is printed. A yield is explained by what it does to the price in the order "price falls when yields rise"; the bare "Yields rise when prices fall" is not enough.
@@ -3101,17 +3120,6 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2026-12-25-v2 stopped after three calls on one dek of 18 words where 16 are allowed: "For FY26, the company's profit as a share of sales …", on a slide whose table prints FY26.
 - Rule: a dek that is only too long loses an opening date by code when the slide prints that date elsewhere.
 - Check: engine/test_dek_opening.py.
-
-## E-416 · 2026-12-26 · A post its reader gave 5 of 5 was stopped for a line that had not changed
-- Symptom: evening-2026-12-19-v2, slide 6. The reader asked how the day's fall related to the paused buyback; the repair answered it in the body. The next look read the slide without a question, and the desk still asked to replace the dek because it "still reads exactly as the last review flagged it".
-- Cause: the desk was given the reader's old question with the quoted line, and not told that the answer stood beside it. The reply of the look before was thrown away, so nobody could tell what it had asked for.
-- Rule: the desk is told when a quoted line stands on purpose. A fix whose only ground is that a line the reader once asked about is unchanged does not count when the reader of the same look follows the slide. What the desk itself asked for, a figure without its fact and any other ground still count. A replaced look keeps its reply (`earlier_reply`).
-- Check: engine/test_answered_beside.py.
-## E-415 · 2026-12-26 · The next live post would have been compared only with unpublished tests
-- Symptom: since the likeness list holds the unpublished test posts (E-336), the last five posts for premarket-2026-12-28 were all tests. Every post made for the feed had dropped out, so repeating their looks would have passed, while a likeness to an unpublished test would have been refused.
-- Cause: every rotation window (likeness, palette, headline font, cover layout) read the whole list. E-401 had put this right for the artwork share alone.
-- Rule: `carousel.before` is the one place that says which posts come before a post. A live post is held against the feed, meaning every post not marked as a test (`unpublished_tests`, the definition of E-401), also one held back after it was built for its live date, such as premarket-2026-12-24; a test is held against every post, as before.
-- Check: engine/test_live_window.py.
 ## E-404 · 2026-12-26 · Code bent the review's own sentence and the reader stopped at the result
 - Symptom: Patanjali's second attempt (evening-2026-12-19-v2) ended at reader 5 with the desk still asking for one dek: "What matters to shareholders: Friday, 18 December brought a 0.51% fall …". The review had written "For shareholders, Friday, 18 December brought …"; the rest was code's, made to satisfy the rule that every slide names its affected group. Three slides of the post opened with it.
 - Rule: when the group is named on the slide or on another slide of the post, an opening "For <group>," simply goes. A slide repaired in the review's words need not name the group again (`whoTold`). First drafts still must.
