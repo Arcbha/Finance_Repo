@@ -5,8 +5,11 @@
   "by": "chat",
   "controller_test": true,
   "added": "2026-12-26T00:28:27+05:30",
-  "status": "pending",
+  "status": "running",
   "why": "VALIDATION V1 story 5 of 5, attempt 5: one spelling of rupees and a long line left to the slide words (E-395); the saved plan is used again without a call (E-396).",
   "controller_keep": "creative",
-  "kicked_at": "2026-12-26T00:54:13+05:30"
+  "kicked_at": "2026-12-26T00:54:13+05:30",
+  "started": "2026-12-26T01:09:10+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
