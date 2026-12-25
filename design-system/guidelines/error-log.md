@@ -2435,3 +2435,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: a new cover line could hold no more characters than the longest old one, 16, although its block had room for 17 at that size.
 - Rule: a cover line may use the width its block has.
 - Check: engine/test_repair_round.py.
+
+## E-304 · 2026-12-25 · The review refused a post over a date the repair moved, a percentage its own prices denied, and today's calendar
+- Symptom: midday-2026-12-19-v2 failed its second review. "Down 33% in 2026, after listing on 15 June" had become "On 15 June 2026, shareholders were down 33%"; "around 30% below ₹538" stood beside a close of ₹349.80, which is 35% below; and a meeting on 22 December had "already passed" for a post of 19 December.
+- Cause: the figure check read number, unit and direction but never the day; the fact check compared a figure with the article, never with the company's own prices; only the desk's half of the review was told the edition's day.
+- Rule: a move counted from a day is never told as a move of that day. A distance from a high or low that is more than 3 points off the company's own close loses its percentage and keeps its prices. The blind reader reads on the post's day.
+- Check: engine/test_fig_meaning.py, engine/test_trial_facts.py, engine/test_edition_clock.py.

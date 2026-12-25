@@ -513,7 +513,7 @@ def frames(d):
 
 def brief(slug, both=False):
     d = folder(slug)
-    text = early_checks.reader(BRIEF, slug).format(files="\n".join(f"- {f.relative_to(ROOT)}" for f in frames(d)))
+    text = reviewer_words.reader(early_checks.reader(BRIEF, slug), slug).format(files="\n".join(f"- {f.relative_to(ROOT)}" for f in frames(d)))
     part = fresh_part(slug) if both else None
     if part:
         text = text.replace("Do not open any other file,", "Do not open any other file (exceptions: PARTS 2 to 4 below),") + part

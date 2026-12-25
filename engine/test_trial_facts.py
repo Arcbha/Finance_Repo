@@ -92,3 +92,14 @@ def test_codex_login_falls_back_to_the_planner_home_and_secret(tmp_path):
     (tmp_path / "codex-live-home").unlink()
     got = studio_role.codex_login({"RUNNER_TEMP": str(tmp_path), "CODEX_AUTH_JSON": json.dumps({"tokens": {"access_token": "s"}})})
     assert got["tokens"]["access_token"] == "s"
+
+
+def test_a_distance_from_the_peak_agrees_with_the_companys_own_close():
+    """test 52 (E-304): ₹349.80 is 35% below ₹538, the article said around 30%"""
+    peak = "Acme Metal shares are around 30% below their 52-week high of ₹538, recorded in June 2026."
+    row = lambda t: {"text": t, "status": "OK", "figures": []}  # noqa: E731
+    out = fact_pack.own_prices([row("Acme Metal shares closed at ₹349.80 on Friday."), row(peak)])[1]
+    assert out["text"] == "Acme Metal shares are below their 52-week high of ₹538, recorded in June 2026."
+    assert "30%" not in out["figures"] and "538" in " ".join(out["figures"])
+    assert fact_pack.own_prices([row("Acme Metal shares closed at ₹376.60 on Friday."), row(peak)])[1]["text"] == peak
+    assert fact_pack.own_prices([row("Other Metal shares closed at ₹349.80 on Friday."), row(peak)])[1]["text"] == peak

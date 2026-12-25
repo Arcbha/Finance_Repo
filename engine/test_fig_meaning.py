@@ -110,3 +110,12 @@ def test_the_seller_does_not_take_the_price_over():
            "of parts, from private equity firm CAPZA for approximately ₹900 crore.")
     assert fm.backs("Belrise Industries agreed to buy AE Group for ₹900 crore", art)
     assert not fm.backs("Infosys agreed to buy a rival for ₹900 crore", art)
+
+
+def test_a_fall_since_listing_is_no_fall_of_the_listing_day():
+    """midday-2026-12-19-v2, test 52 (E-304): the repair's own line"""
+    fact = ["Vedanta Aluminium Metal shares are down 33% year-to-date in 2026, after listing on 15 June 2026 following the demerger."]
+    assert fm.compare("On 15 June 2026, Vedanta Aluminium Metal shareholders were down 33%.", fact)
+    assert not fm.compare("Shareholders who bought at listing on 15 June 2026 are down 33%.", fact)
+    assert not fm.compare("The shares are down 33% since listing on 15 June 2026.", fact)
+    assert not fm.compare("The shares fell 4.19% on 18 December.", ["The shares closed at ₹349.80 on 18 December 2026, down 4.19%."])

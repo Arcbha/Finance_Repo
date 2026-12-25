@@ -41,6 +41,14 @@ def desk(text, slug):
     return text
 
 
+def reader(text, slug):
+    """the blind reading's day: "Read on 25 December, the 22 December meeting has already passed" was held against a post of 19 December
+    (test 52, E-304). The desk's part already had the day, the reader's did not"""
+    day = re.search(r"20\d\d-\d\d-\d\d", slug) if on(slug) else None
+    return text.replace("You have never seen this story.", "You have never seen this story. It came out on " + day[0] +
+                        " and you read it that day, whatever today is.", 1) if day else text
+
+
 def pack_head(slug):
     day = re.search(r"20\d\d-\d\d-\d\d", slug) if on(slug) else None
     return [f"Edition day: {day[0]}. Judge every date as of that day."] if day else []
