@@ -39,6 +39,21 @@ def test_what_the_article_says_may_be_said(line, article):
     assert not found(line, article)
 
 
+CASH = ("# Banks short of cash\n2026-12-21\n\nThe RBI kept the repo rate at 6% this month. Banks provide eligible government securities as collateral "
+        "and must repay the borrowed funds at the end of the agreed period.")
+
+
+@pytest.mark.parametrize("line", [
+    "The repo rate is unchanged at 6%.",
+    "Banks hand over government bonds, which are loans, as a guarantee.",
+    "A loan secured by property costs less than one without it.",
+])
+def test_a_rate_left_alone_and_a_pledge_are_no_promise(line):
+    """rehearsal of evening-2026-12-21-v5: the plain words for collateral were refused twice, so the post stopped at its slide words"""
+    assert not found(line, CASH)
+    assert found("Your deposits are guaranteed.", CASH) and found("Banks keep their funding.", CASH)
+
+
 def test_so_needs_a_cause_the_article_gives():
     assert any("cause" in x for x in found("The buyer is a wholly owned subsidiary of Biolab & Co, so Lupin agreed to sell its Brazilian subsidiary.", LUPIN))
     assert not found("Savers moved money into mutual funds, so deposits fell.", BANK)
@@ -80,11 +95,10 @@ def test_a_deal_keeps_no_date_its_article_does_not_give():
 
 
 def test_the_words_step_asks_what_the_dry_run_would_refuse():
-    import inspect
-
     import slide_build
-    code = inspect.getsource(slide_build.check_all)
-    assert "group_named" in code and "claims.stronger" in code and "advice or certainty" in code
+    s = {"type": "clip", "who": "shareholders", "fact": "Lupin sold a unit.", "heading": "Lupin sells a unit", "dek": "A buyer takes it.", "copy": ["Lupin sold it. Buy now."]}
+    said = " ".join(slide_build.edition_faults(2, s))
+    assert "affected group (shareholders)" in said and "advice or certainty" in said
 
 
 def test_the_reviewer_is_not_told_a_nearby_line_is_the_cause(monkeypatch):

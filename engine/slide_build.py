@@ -134,6 +134,26 @@ def missing_body(s):
     return not isinstance(body, list) or not body or not all(body)
 
 
+# faults of a planned dek itself, as edition.copy_errors words them; the body can't put these right
+LINE_FAULT = re.compile(r"a dek sentence of \d+ words|dek \d+ sentences / \d+ words|dek repeats headline|the group goes inside the sentence|never as a label")
+
+
+def edition_faults(n, s):
+    """what the dry run (edition.copy_errors) will refuse on slide n; its figures are checked in problems() already"""
+    import edition
+    locked = "dek" in (s.get("lockedCopy") or {})
+    out = []
+    for x in edition.copy_errors(n, {**s, "fact": s.get("fact") or ""}) if n > 1 and s.get("type") != "end" and s.get("who") else ():
+        x = x.split(": ", 1)[1]
+        if "numbers outside fact" in x or "`dek`" in x or locked and LINE_FAULT.search(x):
+            continue
+        if x.startswith("name the affected group"):
+            x = (f"name the affected group ({s['who']}) in a sentence of the body, as the people it affects (they decided nothing unless the fact "
+                 "says so): the heading and dek leave it out")
+        out.append(x)
+    return out
+
+
 def prepared(spec):
     """Coordinator supplies editorial copy before composition. Keep it immutable."""
     if spec.get("plannedBy") != "editorial-coordinator":
@@ -392,12 +412,8 @@ def check_all(spec, nums, pack, allowed):
             for n, t in edition.unexplained(sl):
                 if n in nums:
                     bad.setdefault(n, []).append(f"explain {t} at first use, in the sentence that uses it, or write it in plain words")
-            for n in nums:                              # Lupin's third run paid for the cover call and then stopped on this (E-317)
-                s = sl[n - 1]
-                if n > 1 and s.get("type") != "end" and s.get("who") and not edition.group_named(edition.norm(s["who"]), s):
-                    bad.setdefault(n, []).append(f"name the affected group ({s['who']}) in a sentence of the body, as the people it affects (they decided nothing unless the fact says so): the heading and dek leave it out")
-                if n > 1 and s.get("type") != "end" and s.get("fact"):
-                    bad.setdefault(n, []).extend(x.split(": ", 1)[1] for x in edition.copy_errors(n, s) if "advice or certainty" in x)
+            for n in nums:                              # every word rule of the dry run, before the cover call is paid for (E-317, E-326)
+                bad.setdefault(n, []).extend(x for x in edition_faults(n, sl[n - 1]) if x not in bad.get(n, []))
         import claims
         import fact_pack
         articles = list(fact_pack.source_texts(spec["slug"]).values())
@@ -887,7 +903,7 @@ def cleaned(v):
         return [x for x in map(cleaned, v) if x not in (None, "", [], {})]
     if isinstance(v, str):
         import fig_meaning
-        return None if v.strip().lower() in ("none", "null", "n/a", "-", "—") else fig_meaning.rupees(v)
+        return None if v.strip().lower() in ("none", "null", "n/a", "-", "—") else fig_meaning.ranges(fig_meaning.rupees(v))
     return v
 
 
