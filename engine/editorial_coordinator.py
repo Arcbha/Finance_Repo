@@ -349,6 +349,44 @@ def short_deks(plan, problems, again):
     return plan, problems
 
 
+# faults of one line's wording under a right fact: the slide words call, which writes that slide next anyway, writes the line too
+REWORD = ((re.compile(r"a dek sentence of \d+ words|dek \d+ sentences / \d+ words|the dek repeats its headline|name the affected group|"
+                      r"the group goes inside the sentence"), "dek"),
+          (re.compile(r"the headline names nothing a reader can check"), "heading"),
+          (re.compile(r"[‘“](?P<said>[^’”]{12,})[’”] is a standalone definition"), ""))
+
+
+def left_to_words(plan, problems, slug, n):
+    """the first plan's faults, when every one is wording the slide words call can put right → {slide: {field: [why]}}, else None. In 18 of 19
+    saved builds the first plan bought a second Sol call, 7,400 to 9,700 tokens on 24 December, often for one dek (E-310). A wrong fact, story,
+    picture plan or closing line is the planner's, and so are the cover's words"""
+    import codex_lean
+    import post_budget
+    if not codex_lean.on(slug) or not post_budget.phase_on("2_slide_build", slug):
+        return None
+    out = {}
+    for x in problems:
+        if x.startswith(("clarity: ", "house style: ")) or plan.get("deep") and edition_plan.left_to_words(plan, x):
+            continue                                        # a taste note, or a rule on the body that call writes and is held to
+        m = re.match(r"slide (\d+): ", x)
+        k = int(m[1]) if m else 0
+        s = next((y for y in plan["slides"] if y.get("n") == k), None)
+        hit = next(((f, h) for pat, f in REWORD if (h := pat.search(x))), None)
+        if not s or not 1 < k < n or not hit:
+            return None
+        field = hit[0] or next((f for f in ("dek", "heading") if hit[1]["said"].rstrip(".…") in str(s.get(f) or "").replace("*", "")), "")
+        if not field or not s.get("cite"):
+            return None
+        out.setdefault(k, {}).setdefault(field, []).append(x[m.end():])
+    return out
+
+
+def still_open(slides, problems):
+    """the preflight reads the merged plan again: what it says of a line the words call is about to write is no new fault"""
+    left = {k: s["reword"] for k, s in enumerate(slides, 1) if s.get("reword")}
+    return [p for p in problems if not ((m := re.search(r"\bslide (\d+): ", p)) and int(m[1]) in left and any(pat.search(p) for pat, _ in REWORD))]
+
+
 def local_repairs(plan, problems, n, notes, slug, skeleton):
     """fixes that need no model call (GPT: repair only the invalid fields): a pick no slide cites is dropped when ≥ 3 picks
     stay, and a price move takes the level its own fact prints. Every other word or figure goes back to the planner."""
@@ -929,8 +967,10 @@ def merge(slug, plan, d):
         if s.get("heading") and p["n"] > 1 and s["heading"] != p.get("heading") and not (fact and str(s.get("fact") or "").startswith(fact)):
             for k in ("art", "artRefs", "seedreamAssets", "kicker"):       # the label too: "Acko IPO" stood over a tariff story
                 s.pop(k, None)
-        for k in ("rows", "items", "bullets", "copy"):
+        for k in ("rows", "items", "bullets", "copy", "reword"):
             s.pop(k, None)
+        if p.get("reword"):
+            s["reword"] = p["reword"]
         for k in EDITORIAL:
             if k in p and p[k] not in (None, "", []):
                 s[k] = printed_rows(p[k]) if k == "rows" else p[k]
@@ -1156,6 +1196,16 @@ def plan_post(slug, *, write=True, context="production", replies=None):
             for x in problems:
                 print(f"· plan note (not blocking): {x}")
             problems = []
+        for x in plan.get("slides") or []:
+            x.pop("reword", None)
+        words = left_to_words(plan, problems, slug, n) if problems and calls == 1 else None
+        if words is not None:
+            for k, fields in words.items():
+                next(x for x in plan["slides"] if x["n"] == k)["reword"] = fields
+                print(f"· slide {k}: its {' and '.join(fields)} left to the slide words call, no second plan call")
+            for x in problems:
+                print(f"· plan note (not blocking): {x}")
+            problems = []
         if problems:
             continue
         if not write:
@@ -1167,6 +1217,8 @@ def plan_post(slug, *, write=True, context="production", replies=None):
         every = [f"{g}: {p}" for g, v in found.items() for p in v]
         LEFT[:] = [p for p in every if BUILDER.search(p)]
         problems = [p for p in every if not BUILDER.search(p)]
+        if words:
+            problems = still_open(plan["slides"], problems)
         if not problems:
             break
     if keys:
@@ -1457,7 +1509,8 @@ def production_plan(slug, force=False):
         if not force and (folder / "carousel.json").is_file() and (folder / "notes.md").is_file() and (
                 marker.read_text().strip() == plan_key(slug, folder)):
             checks = preflight.check(slug) or {}
-            if not any(not BUILDER.search(f"{g}: {p}") for g, lines in checks.items() for p in lines):
+            bad = [x for g, lines in checks.items() for p in lines if not BUILDER.search(x := f"{g}: {p}")]
+            if not (bad and still_open(json.loads((folder / "carousel.json").read_text()).get("slides") or [], bad)):
                 sr.record(slug, sr.StepResult("plan", "skipped"))
                 print("Reused unchanged coordinator plan; preflight passed.")
                 return [], 0
