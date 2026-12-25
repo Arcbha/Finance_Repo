@@ -361,33 +361,52 @@ def dated(text, source):
                                        for s in re.split(r"(?<=[.!?])\s+|\n+", source))
 
 
-AS_OF = re.compile(r",?\s+(?:(?:as of|(?:as )?(?:reported|stated|announced|disclosed|filed) on|dated)|(?<=agreed )on|(?<=said )on)\s+"
-                   r"(\d{1,2})\s+([A-Z][a-z]+)\s+(\d{4})\b,?")
+AS_OF = re.compile(r"(,?)\s+(?:as of|dated|(?:(?:as )?(?:reported|stated|announced|disclosed) )?on)\s+(?:[A-Z][a-z]+day,?\s+)?"
+                   r"(\d{1,2})\s+([A-Z][a-z]+)\s+(\d{4})\b(,?)")
 
 
 def without_own_day(text, source):
-    """the fact without "as of 20 December 2026" or ", announced on 20 December 2026," when that is the day its article came out: the fact
-    call adds that date by itself, no sentence of the article prints it, and story 1 of window V1 stopped on it twice (E-312, E-313). Any
-    other date stays and has to be found"""
+    """the fact without "as of 20 December 2026", ", announced on 20 December 2026," or "on 20 December 2026" when that is the day its
+    article came out and the article does not print it: the fact call adds that date by itself, and story 1 of window V1 stopped on it
+    twice (E-312, E-313). The fact also goes on the slide without it. Any other date stays and has to be found"""
     at = published(source)
-    own = lambda m: at and (int(m[1]), m[2][:3].lower(), int(m[3])) == (at.day, MONTHS[at.month - 1], at.year)  # noqa: E731
-    return AS_OF.sub(lambda m: "" if own(m) else m[0], text)
+    if not at or (at.day, MONTHS[at.month - 1]) in days_in(source.split("\n", 2)[-1]):
+        return text
+    own = lambda m: (int(m[2]), m[3][:3].lower(), int(m[4])) == (at.day, MONTHS[at.month - 1], at.year)  # noqa: E731
+    return AS_OF.sub(lambda m: ("" if m[1] else m[5]) if own(m) else m[0], text)
+
+
+def same_days(text, part, at):
+    """every day and year the fact names stands in this passage: printed there, as the weekday it was within a week of the article, or, for a
+    year, the article's own ("November 2026" for "November", "Tuesday, 22 Dec 2026" for "On Tuesday", E-314)"""
+    low, have = part.lower(), days_in(part)
+    if at:
+        have = have | {(d.day, MONTHS[d.month - 1]) for k in range(-7, 8) for d in [date.fromordinal(at.toordinal() + k)] if WEEK[d.weekday()] in low}
+    years = set(re.findall(r"\b(?:19|20)\d\d\b", text)) - set(re.findall(r"\b(?:19|20)\d\d\b", part)) - ({str(at.year)} if at else set())
+    return days_in(text) <= have and not years
 
 
 def stated(text, source):
     """a fact without a figure ("not all of these shares will come for sale, promoters hold a sizable portion"): one passage of the
-    source, two sentences at most, holds four in five of its words and says yes or no, up or down, as it does (E-186)"""
-    text = without_own_day(text, source)
+    source, two sentences at most, holds four in five of its words, names its days and says yes or no, up or down, as it does (E-186)"""
+    at = published(source)
     said = lambda t: set(re.findall(r"[a-z]{4,}", t.lower()))  # noqa: E731
     way = lambda t: tuple(bool(r.search(re.sub(r"\w-up\b", "", t))) for r in (fig_meaning.NEG, fig_meaning.UP, fig_meaning.DOWN))  # noqa: E731
     # the company the article is about is not named again in every sentence: "Shipments are likely to return to normal …" (E-220)
     about = said(" ".join(re.findall(r"\b[A-Z][\w&-]+", source.split("\n", 1)[0]))) if source.startswith("# ") else set()
-    full, parts = said(text), re.split(r"(?<=[.!?])\s+|\n+", source)
+    full, parts = said(DATE.sub(" ", text)) - set(WEEK), re.split(r"(?<=[.!?])\s+|\n+", source)
     # the headline's own news ("Pernod Ricard India has confidentially filed draft IPO papers") is all company and headline words: with
     # those taken off too little was left to look for, and the post lost its main fact (E-307). It is then looked for with them
-    wants, years = [w for w in (full - about, full) if len(w) >= 6], set(re.findall(r"\b(?:19|20)\d\d\b", text))
-    return any(len(want & said(p)) >= 0.8 * len(want) and way(p) == way(text) and years <= set(re.findall(r"\b(?:19|20)\d\d\b", p))
-               for want in wants for i in range(len(parts)) for p in (parts[i], " ".join(parts[i:i + 2])))
+    wants = [w for w in (full - about, full) if len(w) >= 6]
+    for want in wants:
+        for i, part in enumerate(parts):
+            # yes or no is read in the sentence that holds most of the fact: "without mentioning any further details" in the next one
+            # denied that Pernod Ricard India had filed its papers (E-314)
+            for p, near in ((part, part), (" ".join(parts[i:i + 2]), max(parts[i:i + 2], key=lambda x: len(want & said(x))))):
+                if len(want & said(p)) >= 0.8 * len(want) and way(text)[0] == way(near)[0] and way(text)[1:] in (way(p)[1:], way(near)[1:]) \
+                        and same_days(text, p, at):
+                    return True
+    return False
 
 
 # a broker's price target or the upside it implies never goes on a slide (desk-editor rule "Safe", SEBI): test 49's plan built three slides
@@ -433,8 +452,10 @@ def check(facts, texts, single_source=False, dates=False):
         if not figs and dates and any(dated(f.get("text", ""), texts[s]) for s in cited):
             backing = [s for s in cited if dated(f.get("text", ""), texts[s])]
             status, reason = "OK", "dated"
-        elif not figs and dates and any(stated(f["text"], texts[s]) for s in cited):
-            backing = [s for s in cited if stated(f["text"], texts[s])]
+        elif not figs and dates and (told := next(((x, s) for s in cited for x in (f["text"], without_own_day(f["text"], texts[s]))
+                                                   if stated(x, texts[s])), None)):
+            f["text"] = told[0]
+            backing = [s for s in cited if s == told[1] or stated(told[0], texts[s])]
             status, reason = "OK", "stated"
         elif not figs:
             status, reason = ("HOLD" if cited else "DROPPED"), "no_checkable_figure"

@@ -2581,3 +2581,9 @@ look A was all that was left.
 - Cause: E-312 took the article's own day off only at the end of a sentence, and the fact prompt itself asks for a date on every fact. "Sells its Brazilian arm" was not read as a deal, so the approval it still needs was not kept either.
 - Rule: the article's own day is taken off wherever it stands as a reporting date. The prompt says not to add it. The sale of a subsidiary, arm, unit, division or stake is a deal, and keeps the approval it still needs.
 - Check: engine/test_fact_own_day.py; both saved answers of story 1 now give 5 and 6 usable facts.
+
+## E-314 · 2026-12-25 · True facts held over the article's own year, weekday or the sentence next door
+- Symptom: a free check of the next validation story and of every fact held so far found more true sentences held: "in November 2026" where the article prints "in November", "on Tuesday, 22 Dec 2026" where it prints "On Tuesday", and Pernod Ricard's main news, because the next sentence says "without mentioning any further details".
+- Cause: each year had to be printed in the same sentence, and a "without" anywhere in a two-sentence passage counted as a denial of the whole passage.
+- Rule: the article's own year and a weekday within a week of it count as printed. Yes or no is read in the sentence that holds most of the fact. A day the article never prints is taken out of the fact, so it does not reach the slide either ("filed on 21 December" when the article does not say when).
+- Check: engine/test_fact_own_day.py. Over all saved posts eight held facts pass now, each read against its article, and none that passed is held.

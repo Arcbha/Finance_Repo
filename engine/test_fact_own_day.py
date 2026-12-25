@@ -20,13 +20,36 @@ def status(text, page=PAGE):
 
 
 def test_the_articles_own_day_does_not_hold_a_true_sentence():
-    assert status(f"{STAYS}, as of 20 December 2026.") == ("OK", f"{STAYS}, as of 20 December 2026.")
+    assert status(f"{STAYS}, as of 20 December 2026.") == ("OK", f"{STAYS}.")          # and is printed without it
     assert status(f"{STAYS}, as reported on 20 December 2026.")[0] == "OK"
 
 
 def test_the_day_may_stand_anywhere_in_the_sentence():
     assert status("After the divestment announced on 20 December 2026, Lupin will continue to serve the Brazilian market through a dedicated local affiliate.")[0] == "OK"
     assert status("After the divestment announced on 14 December 2026, Lupin will continue to serve the Brazilian market through a dedicated local affiliate.")[0] == "HOLD"
+
+
+def test_a_date_the_article_never_prints_does_not_reach_the_slide():
+    page = PAGE + "\nThe company has filed its draft papers confidentially with the market regulator."
+    assert status("The company filed its draft papers confidentially with the market regulator on 20 December 2026.", page) == \
+        ("OK", "The company filed its draft papers confidentially with the market regulator.")
+
+
+def test_the_articles_own_year_and_weekday_are_not_missing():
+    """answers of 23 and 24 December: "in November 2026" for "in November", "on Tuesday, 22 Dec 2026" for "On Tuesday" (E-314)"""
+    page = ("# Gold\n2026-12-22T21:00:00+05:30\n\nOn Tuesday, gold fell for a third straight session to more than a three-week low. "
+            "Monthly inflation slowed in November amid lower energy costs, but underlying price pressures persisted.")
+    assert status("Gold fell for a third straight session on Tuesday, 22 Dec 2026, to more than a three-week low.", page)[0] == "OK"
+    assert status("Monthly inflation slowed in November 2026 amid lower energy costs, but underlying price pressures persisted.", page)[0] == "OK"
+    assert status("Monthly inflation slowed in November 2025 amid lower energy costs, but underlying price pressures persisted.", page)[0] == "HOLD"
+    assert status("Gold fell for a third straight session on Friday, 18 Dec 2026, to more than a three-week low.", page)[0] == "HOLD"
+
+
+def test_a_denial_in_the_next_sentence_is_not_the_facts():
+    page = ("# Papers\n2026-12-21T13:00:00+05:30\n\nThe company has filed its draft papers confidentially with market regulator Sebi. It filed them with "
+            "both stock exchanges for its proposed mainboard offering, without mentioning any further details.")
+    assert status("The company has filed draft papers confidentially with regulator Sebi and both exchanges for a proposed mainboard offering.", page)[0] == "OK"
+    assert status("The company has not filed draft papers confidentially with regulator Sebi and both exchanges for a proposed mainboard offering.", page)[0] == "HOLD"
 
 
 def test_a_sale_of_a_subsidiary_keeps_the_approval_it_still_needs():
