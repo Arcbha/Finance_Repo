@@ -2462,8 +2462,22 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: each fact carries its why, background and comparison, checked against its article, and the slide writer is told to use them. The desk's pack printed the fact alone.
 - Rule: whatever the writer may use, the desk and the repair writer read too, marked as verified and as printing no new figure.
 - Check: engine/test_clear_copy.py.
+## E-270 · 2026-12-25 · A ribbon over half the headline line passed every check of the clip, twice paid for at the review
+- Symptom: postmarket-2026-12-21-v2's ribbon rose through the headline and midday-2026-12-17-v2's earring stood over a word of the dek. Both clips
+  passed `poster.py loop`; Sonnet refused them, about 27,000 tokens a look.
+- Cause: the check took the covered share of all the words on the cover (13 % and 1 %, against 18 %). One lost line hides in that.
+- Rule: each printed line is judged by itself. A cut that covers more than 35 % of one line is refused by code; the "up to the words" cuts end
+  before the subject covers one word, or 5 % of a line. On both saved clips the first cut now keeps the lines readable, for nothing.
+- Limit: a small overlap still reaches the review (a silver ribbon behind 23 % of a last line passed it on midday-2026-12-19-v2).
+- Check: `engine/test_loop_ghost.py`.
 
 ## E-244 · 2026-12-25 · A cover headline that tells no event
 - Symptom: test 57 (gold loans): all three Sonnet reviews refused the cover "Manappuram Finance lends against a moving gold price" (about 27K tokens a review); the event, JPMorgan cutting the stock to Neutral, was in the facts.
 - Cause: the cover call's own checks asked only that the claim names something a reader can check (E-228); a standing state names a company and passed.
 - Rule: `creative_director.says_what_changed` holds every option's claim to a figure or a word for a move, call or deal, before any picture is bought, and the prompt asks for it. On 69 saved cover titles it flags 5, each a state or a mood ("Trump pulls the strings", "Pre-market news: all you need to know."). Tests: test_cover_headline.
+
+## E-307 · 2026-12-25 · The fact check held a story's main news and every "per cent"
+- Symptom: a free check of two new stories lost four right facts: Pernod Ricard India's confidential IPO filing, its possible $1 billion raise, Lupin's inhaler cutting emissions "by over 90 per cent", and how long Lupin has owned Medquimica.
+- Cause: a fact without a figure was compared after taking off the headline's own words, which left the headline's news too short to look for; "90 per cent" was read as a bare 90; "it might raise $1 billion … by the French parent" was given to "French". A year in such a fact was never compared.
+- Rule: "per cent" is %. "It" is the company before it. A fact without a figure may be found with the headline's words, and its years must stand in the same passage.
+- Check: engine/test_fig_meaning.py, engine/test_trial_facts.py.
