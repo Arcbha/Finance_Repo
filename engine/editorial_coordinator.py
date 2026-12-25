@@ -359,6 +359,50 @@ REWORD = ((re.compile(r"a dek sentence of \d+ words|dek \d+ sentences / \d+ word
           (re.compile(r"[‘“](?P<said>[^’”]{12,})[’”] is a standalone definition"), ""))
 
 
+BODY = ("rows", "items", "bullets", "copy")
+NOTES = ("house style: ", "clarity: ")
+
+
+def body_to_words(plan, problems, n, again, slug):
+    """a fault that stands in a slide's body alone: the slide words call writes that body from the same fact under the same rules, so the body goes
+    and the planner is not asked again. Kept only when it closes a fault and what shows instead is wording that call settles
+    (E-367, Account 2) → (plan, problems)"""
+    import codex_lean
+    import post_budget
+    if not codex_lean.on(slug) or not post_budget.phase_on("2_slide_build", slug):
+        return plan, problems
+    hard = lambda ps: [p for p in ps if not p.startswith(NOTES)]  # noqa: E731  (a taste note counts neither way)
+    for k in sorted({int(m[1]) for p in hard(problems) if (m := re.match(r"slide (\d+): ", p)) and 1 < int(m[1]) < n}):
+        trial = json.loads(json.dumps(plan))
+        x = next((x for x in trial["slides"] if x.get("n") == k), {})
+        if not x.get("cite") or not any([x.pop(f, None) for f in BODY]):
+            continue
+        now = [p for p in again(trial) if not re.match(rf"slide {k}: \w+ with \d+ items", p)]
+        new = set(hard(now)) - set(problems)
+        if len(hard(now)) - len(new) < len(hard(problems)) and all(any(pat.search(p) for pat, _ in REWORD) for p in new):
+            print(f"· slide {k}: its body is left to the slide words call, no second plan call: {[p for p in problems if p not in now][0][:120]}")
+            plan, problems = trial, now
+    return plan, problems
+
+
+EXPLAIN = re.compile(r"\bexplain .+ at first use")
+
+
+def terms_to_words(plan, slug, n):
+    """a trade word no line explains is found only once the plan is merged; it bought postmarket-2026-12-16-v2 a second Sol call (7,251 tokens).
+    The slide words call writes that dek again instead (E-367, Account 2)"""
+    import codex_lean
+    import edition
+    import post_budget
+    if not codex_lean.on(slug) or not post_budget.phase_on("2_slide_build", slug) or not edition.applies(slug, {}):
+        return
+    for k, term in edition.unexplained(plan["slides"][:n - 1]):
+        x = plan["slides"][k - 1]
+        if k > 1 and x.get("dek") and x.get("cite"):
+            x.setdefault("reword", {}).setdefault("dek", []).append(f"explain {term} at first use, in the sentence that uses it, or write it in plain words")
+            print(f"· slide {k}: {term} is left to the slide words call to explain, no second plan call")
+
+
 def left_to_words(plan, problems, slug, n):
     """the first plan's faults, when every one is wording the slide words call can put right → {slide: {field: [why]}}, else None. In 18 of 19
     saved builds the first plan bought a second Sol call, 7,400 to 9,700 tokens on 24 December, often for one dek (E-310). A wrong fact, story,
@@ -387,7 +431,7 @@ def left_to_words(plan, problems, slug, n):
 def still_open(slides, problems):
     """the preflight reads the merged plan again: what it says of a line the words call is about to write is no new fault"""
     left = {k: s["reword"] for k, s in enumerate(slides, 1) if s.get("reword")}
-    return [p for p in problems if not ((m := re.search(r"\bslide (\d+): ", p)) and int(m[1]) in left and any(pat.search(p) for pat, _ in REWORD))]
+    return [p for p in problems if not ((m := re.search(r"\bslide (\d+): ", p)) and int(m[1]) in left and (EXPLAIN.search(p) or any(pat.search(p) for pat, _ in REWORD)))]
 
 
 def local_repairs(plan, problems, n, notes, slug, skeleton):
@@ -1222,6 +1266,8 @@ def plan_post(slug, *, write=True, context="production", replies=None):
                 print(f"· put right by code: slide {x.get('n')}: {why}")
         problems = validate(plan, n, notes, slug, spec.get("slides"))
         plan, problems = local_repairs(plan, problems, n, notes, slug, spec.get("slides"))
+        if calls == 1:
+            plan, problems = body_to_words(plan, problems, n, lambda p: validate(p, n, notes, slug, spec.get("slides")), slug)
         previous = plan
         if problems and all(x.startswith("clarity: ") for x in problems):     # a repeated line rides along with a repair the plan
             for x in problems:                                                 # needs anyway; it never buys a planner call alone
@@ -1247,6 +1293,8 @@ def plan_post(slug, *, write=True, context="production", replies=None):
             continue
         if not write:
             break
+        if calls == 1:
+            terms_to_words(plan, slug, n)
         merge(slug, plan, d)
         for line in preflight.fix(slug):
             print(f"· preflight fixed {line}")
@@ -1254,7 +1302,7 @@ def plan_post(slug, *, write=True, context="production", replies=None):
         every = [f"{g}: {p}" for g, v in found.items() for p in v]
         LEFT[:] = [p for p in every if BUILDER.search(p)]
         problems = [p for p in every if not BUILDER.search(p)]
-        if words:
+        if calls == 1:
             problems = still_open(plan["slides"], problems)
         if not problems:
             break

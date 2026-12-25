@@ -1,4 +1,6 @@
 """E-361 to E-363: what still sent a first plan back for a second paid Sol call although code could settle it (the saved plans of 25 December)"""
+import pytest
+
 import edition
 import edition_clock
 import edition_plan
@@ -49,3 +51,40 @@ def test_a_slide_without_its_block_gets_one(monkeypatch):
     found = ec.validate({"slides": slides}, 5, "- `F01` Lupin Ltd agreed to sell its Brazilian subsidiary.", "x")
     assert [s.get("block") for s in slides[1:4]] == ["para", "bullets", "table"]
     assert [x for x in found if "block must be" in x] == [x for x in found if x.startswith("slide 4: block must be")]
+
+
+@pytest.fixture
+def words_call(monkeypatch):
+    import codex_lean
+    import post_budget
+    monkeypatch.setattr(codex_lean, "on", lambda slug: True)
+    monkeypatch.setattr(post_budget, "phase_on", lambda phase, slug: True)
+
+
+def three(**over):
+    return {"slides": [{"n": 1, "heading": "h", "dek": "d"}, {"n": 2, "cite": "F04", "heading": "Carlsberg closes its IPO", "dek": "It closed on Monday.",
+                                                              "block": "para", "copy": ["At the top a share was offered at ₹425."], **over}, {"n": 3, "dek": "end"}]}
+
+
+def test_a_fault_in_the_body_alone_goes_to_the_slide_words_call(words_call):
+    wrong = "slide 2: numbers not in fact `F04`: ['₹425']"
+    rule = lambda p: [wrong] if p["slides"][1].get("copy") else ["slide 2: a dek sentence of 17 words (≤ 16)", "slide 2: para with 0 items", "house style: x"]
+    p, left = ec.body_to_words(three(), [wrong], 3, rule, "x")
+    assert "copy" not in p["slides"][1] and left == ["slide 2: a dek sentence of 17 words (≤ 16)", "house style: x"]
+
+
+def test_a_body_stays_when_leaving_it_out_opens_or_closes_nothing_else(words_call, monkeypatch):
+    wrong, story = "slide 2: numbers not in fact `F04`: ['₹425']", "slide 2: F04 is already slide 3's fact"
+    assert ec.body_to_words(three(), [wrong], 3, lambda p: [wrong] if p["slides"][1].get("copy") else [story], "x") == (three(), [wrong])
+    assert ec.body_to_words(three(), [story], 3, lambda p: [story], "x") == (three(), [story])          # the fault is the heading's or the story's
+    import post_budget
+    monkeypatch.setattr(post_budget, "phase_on", lambda phase, slug: False)                               # nobody would write the body again
+    assert ec.body_to_words(three(), [wrong], 3, lambda p: [], "x") == (three(), [wrong])
+
+
+def test_a_trade_word_to_explain_opens_that_dek_and_only_that_dek(words_call):
+    p = three(dek="A bond yield is the return on a government bond.")
+    ec.terms_to_words(p, "postmarket-2026-12-16-v2", 3)
+    assert list(p["slides"][1]["reword"]) == ["dek"] and p["slides"][1]["reword"]["dek"][0].startswith("explain bond at first use")
+    said = [f"Edition copy: slide {k}: explain bond at first use" for k in (1, 2)] + ["Edition copy: slide 2: another story"]
+    assert ec.still_open(p["slides"], said) == [said[0], said[2]]

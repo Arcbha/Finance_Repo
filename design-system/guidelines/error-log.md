@@ -2927,3 +2927,9 @@ a loss in crore against a loss per ₹100.
 - Cause: GitHub starts no workflow for a merge made by a bot.
 - Rule: every three hours the workflow looks whether the engine or the list moved since the scorecard, and replays only then. The case list reads this log by itself from E-330 on, and an entry that names no test fails the suite.
 - Check: engine/test_replay_history.py (`test_the_timer_replays_only_when_the_scorecard_is_behind`), engine/test_audit_cases.py (`test_every_logged_failure_names_a_test_that_is_there`).
+
+## E-367 · 2026-12-26 · A second plan call for words another call writes anyway
+- Symptom: with its other faults settled, a first plan still went back to Sol for a wrong figure or too many words in one slide's body, or for a trade word nobody explained (7,251 tokens on the post-market story of 16 December).
+- Cause: the slide words call writes that body and may write that line, but the plan was refused before it ran; the trade word was looked for only after the plan was merged. Found by Account 2.
+- Rule: a body whose faults are its own is left to the slide words call, and so is the line with the unexplained word. A wrong story, headline, picture plan or cover still goes back.
+- Check: engine/test_plan_second_call.py (`test_a_fault_in_the_body_alone_goes_to_the_slide_words_call`, `test_a_trade_word_to_explain_opens_that_dek_and_only_that_dek`).
