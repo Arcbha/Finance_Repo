@@ -308,6 +308,16 @@ def clone(into, depth=("--depth", "1")):
     return into
 
 
+def on_main(commit):
+    """True when this commit is part of main. Fetches the history only, no files"""
+    if not re.fullmatch(r"[0-9a-f]{7,40}", commit):
+        return False
+    with tempfile.TemporaryDirectory() as d:
+        git(d, "init", "-q", "--bare")
+        git(d, "fetch", "-q", "--no-tags", "--filter=tree:0", remote(), "main")
+        return not git(d, "merge-base", "--is-ancestor", commit, "FETCH_HEAD", ok=False).returncode
+
+
 def put(path, data):
     """Whole file or nothing"""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -464,8 +474,8 @@ def decide(fid, key, new, reason, **more):
     """Account 1. `key` proves which version was judged"""
     if new not in A1_STATUS:
         raise Refused(f"account-1 does not set {new}")
-    if new == "IMPLEMENTED" and not more.get("pr"):
-        raise Refused("IMPLEMENTED needs --pr, the merged pull request")
+    if new == "IMPLEMENTED" and not more.get("pr") and not on_main(more.get("commit") or ""):
+        raise Refused("IMPLEMENTED needs --pr, the merged pull request, or --commit, a commit that is on main")
 
     def change(top):
         if ID.fullmatch(fid) and (top / "findings" / f"{fid}.md").is_file():

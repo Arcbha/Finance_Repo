@@ -131,6 +131,24 @@ def life(tmp, pr="701"):
     return fid, key
 
 
+def test_a_fix_without_a_pull_request_needs_a_commit_on_main(branch):
+    fid, key = L.submit(draft(branch))
+    L.decide(fid, key, "ACCEPTED", "sound")
+    work = branch / "work"
+    sh(branch, "clone", "-q", str(branch / "remote.git"), str(work))
+    made = []
+    for name in ("main", "side"):
+        sh(work, "checkout", "-q", "-b", name)
+        sh(work, "-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-q", "--allow-empty", "-m", name)
+        sh(work, "push", "-q", "origin", name)
+        made.append(sh(work, "rev-parse", "HEAD").strip())
+    for bad in ({}, {"commit": made[1]}, {"commit": "abcdef1"}, {"commit": "main"}):
+        with pytest.raises(L.Refused, match="IMPLEMENTED needs"):
+            L.decide(fid, key, "IMPLEMENTED", "merged by the schedule", **bad)
+    L.decide(fid, key, "IMPLEMENTED", "merged by the schedule", commit=made[0][:8])
+    assert L.status(fresh(branch) / "learnings", fid) == "IMPLEMENTED"
+
+
 def test_the_whole_life_of_a_finding_and_a_regression(branch):
     fid, key = life(branch)
     assert [x["id"] for x in L.check(fresh(branch), "account-2")["look"]] == [fid] and not L.check(fresh(branch))["look"]
