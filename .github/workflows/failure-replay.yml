@@ -1,0 +1,87 @@
+# Every failed carousel build of the past, played again on the engine that main holds now (Archit 2026-12-25: historical failure
+# recovery benchmark; engine/replay_history.py). Free: no provider key is given to any step, pictures and answers are saved ones.
+# It runs after a change to the engine; while one run is on, only the newest change waits. The scorecard goes to
+# studio/benchmarks/history.json, which RM Inbox → Analytics shows.
+name: failure-replay
+on:
+  push:
+    branches: [main]
+    paths: ["engine/*.py", "engine/*.json", "engine/runtime/**", "studio/glossary.json", "studio/model-routing.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: failure-replay
+  cancel-in-progress: false
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 600, filter: "blob:none", sparse-checkout: "engine\nstudio/schedule", lfs: false }
+      - run: python3 engine/replay_history.py collect
+      - uses: actions/upload-artifact@v4
+        with: { name: list, path: engine/fixtures/replay/history.json, retention-days: 3 }
+  replay:
+    needs: list
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: { part: [1, 2, 3, 4] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, lfs: false, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: pip }
+      - uses: actions/download-artifact@v4
+        with: { name: list, path: engine/fixtures/replay }
+      - name: Tools
+        run: |
+          # a slow apt mirror is dropped after 15 s and every download gets a limit and one more try, as in build-now.yml (E-144, E-161;
+          # 2026-12-24: this step hung for over 12 minutes and held a finished fix)
+          printf 'Acquire::http::Timeout "15";\nAcquire::https::Timeout "15";\nAcquire::Retries "4";\nDPkg::Lock::Timeout "60";\n' | sudo tee /etc/apt/apt.conf.d/99-rm >/dev/null
+          clear_apt() { sudo pkill -9 -x apt-get || true; sudo pkill -9 -x dpkg || true; sudo dpkg --configure -a || true; }
+          try() { timeout -k 10 "$1" "${@:2}" || { echo "::warning::set-up: ${*:2} failed or hung, trying once more" >&2; clear_apt; sleep 5; timeout -k 10 "$1" "${@:2}"; }; }
+          try 90 sudo apt-get update -qq
+          try 150 sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+          try 180 pip install -q -r requirements-studio.txt pytest pyyaml
+          timeout -k 10 150 python -m playwright install --with-deps chromium >/dev/null || { clear_apt; try 120 python -m playwright install chromium >/dev/null; }
+      - name: Replay
+        run: python -W ignore engine/carousel_replay.py --only history --shard ${{ matrix.part }}/4 --jobs 3 --json part-${{ matrix.part }}.json || test -s part-${{ matrix.part }}.json
+      - uses: actions/upload-artifact@v4
+        with: { name: "part-${{ matrix.part }}", path: "part-*.json", retention-days: 3 }
+  scorecard:
+    needs: replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 1, filter: "blob:none", sparse-checkout: "engine\nstudio/benchmarks", lfs: false, persist-credentials: false }
+      - uses: actions/download-artifact@v4
+        with: { name: list, path: engine/fixtures/replay }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "part-*", path: parts, merge-multiple: true }
+      - name: Scorecard
+        id: card
+        run: python3 engine/replay_history.py merge parts/part-*.json | tee -a "$GITHUB_STEP_SUMMARY"; echo "rc=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+      - name: Save to main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "rm-studio[bot]"
+          git config user.email "rm-studio-bot@users.noreply.github.com"
+          git add engine/fixtures/replay/history.json studio/benchmarks/history.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "failure replay: $(date +%F)"
+          url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          for i in 1 2 3 4; do
+            git push -q "$url" HEAD:main && break
+            git pull -q --rebase "$url" main; sleep $((i*3))
+          done
+      - name: A cleared failure came back
+        if: steps.card.outputs.rc != '0'
+        run: exit 1

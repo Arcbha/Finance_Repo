@@ -2657,6 +2657,7 @@ look A was all that was left.
 - Cause: a fact's day was only compared with its article, never with the trading calendar.
 - Rule: a price closes, opens or moves only on a day the market traded, and never after its article came out. Where the article's own time shows which session had just ended, code puts that day in. Otherwise the fact is held ("market_shut").
 - Check: engine/test_session_day.py, case R72. On every article saved in the studio the rule changes no true sentence.
+
 ## E-331 · 2026-12-25 · A validation story could start without its switches
 - Symptom: Account 2 found premarket-2026-12-28-v2 (V1 story 4) in none of the switch lists. engine/enrol.py copies settings only to a live date, never a -v2 copy, so the paid build would have run the old planner path.
 - Cause: being a validation story was a promise in the status file, not something the build checked. test_validation_set only checks the slugs already declared.
@@ -2680,3 +2681,9 @@ look A was all that was left.
 - Cause: "still" was read as a promise. The free rehearsal used words written by hand, so it never met the writer's own. Nothing asked whether the named group really decided or reacted.
 - Rule: "will still" and "will keep serving" are no promises. A group decides or reacts only when a sentence of the article says that group did (`claims.decided`). Code settles all three cases itself (`claims.settle`): the group "sees" the sale, a false "so" becomes two sentences, an unbacked promise goes. A redo does this before it asks anybody. A rehearsal of slide words replays the last paid answers, never hand-written ones.
 - Check: engine/test_assurance.py; the three saved answers of that run now pass after two rounds.
+
+## E-325 · 2026-12-25 · The failure replay reported repairs nobody had made
+- Symptom: two false results before any was published. The first full run printed PASS with all 84 replays broken by their own set-up. The second counted 22 of 96 old failures as cleared; 9 of those were days a picture provider was out, which the stand-in picture passed. 15 answers nobody had saved, or articles the replay could not read, were listed as another finding.
+- Cause: anything that no longer stopped counted as a repair, and anything that stopped counted as a finding, without asking whether the engine or the stand-in decided it.
+- Rule: a replay is `cleared` only when the engine passes the stage on that build's own files. A provider's outage, an answer that was not saved and a finding about the real clip are counted apart, and a replay that breaks fails the run.
+- Check: engine/test_replay_history.py, case R73.

@@ -1,0 +1,67 @@
+"""engine/replay_history.py: what a replayed failure counts as, and that the scorecard never hides a step back (error-log E-325)"""
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import replay_history as rh  # noqa: E402
+
+ROW = {"id": "build-20261225-1", "slug": "midday-2026-12-20-v2", "at": "2026-12-25T12:41:00+05:30", "stage": "dry", "outage": False, "commit": "x", "testable": True,
+       "cause": "✗ preflight (copy): Edition copy: slide 2: name the affected group (who) in the headline, dek or copy"}
+
+
+def test_each_result_of_a_replay():
+    said = ["✗ Edition copy: slide 2: name the affected group (who) in the headline"]
+    assert rh.judge(ROW, "", []) == rh.judge(ROW, "render", ["x"]) == "cleared"
+    assert rh.judge(ROW, "copy", said) == "earlier"                  # refused before that stage: nothing more is bought for it
+    assert rh.judge(ROW, "dry", said) == "open"
+    assert rh.judge(ROW, "dry", ["✗ slide 5: 42 words on the slide"]) == "other"
+    assert rh.judge({**ROW, "stage": "review"}, "review", ["reader score 3"]) == "review"
+
+
+def test_a_stand_in_is_never_counted_as_a_repair_or_a_new_fault():
+    """the first full run counted nine provider outages as cleared, and answers nobody had saved as another finding"""
+    out = {**ROW, "stage": "options", "outage": True}
+    assert rh.judge(out, "", []) == "outage" and rh.judge(out, "options", ["a: claim too wide"]) == "other"
+    plan = {**ROW, "stage": "plan"}
+    lost = ["that build never got a plan answer, so nothing can stand in for it"]
+    assert rh.judge(plan, "plan", lost) == "untested"
+    assert rh.judge({**ROW, "stage": "facts"}, "plan", lost) == "cleared"    # the stage it had stopped at did run and pass
+    assert rh.judge({**ROW, "stage": "facts"}, "facts", ["Fact pack could not draft (fewer than two sources fetched)"]) == "untested"
+    assert rh.judge({**ROW, "stage": "loop"}, "loop", ["16% of the motion is under words"]) == "untested"
+    assert rh.judge({**ROW, "stage": "review"}, "review", ["reader score 3"]) == "review"
+
+
+def test_the_stage_is_the_one_the_record_names():
+    assert rh.stage_of({"card": {"build": {"stopped": "dry"}}, "error": "facts failed"}) == "dry"
+    assert rh.stage_of({"error": "facts done plan done slides failed slide 3 as written"}) == "slides"
+    assert rh.stage_of({"error": "CONTROLLER STOPPED: options failed · a: claim"}) == "options"
+    assert rh.stage_of({"error": "The assigned poster-artist stage did not complete."}) == ""
+
+
+def card(original, completed, before=None, fast=False, **more):
+    return rh.score([ROW], [{"id": ROW["id"], "original": original, "completed": completed, "stopped_at": "", "lines": [], **more}], fast, before or {})
+
+
+def test_the_two_figures_stay_apart_and_a_step_back_is_named():
+    good = card("cleared", False)
+    assert good["original"]["cleared"] == 1 and good["completed_posts"] == [] and not good["worse"]
+    assert card("cleared", True)["completed_posts"] == ["midday-2026-12-20-v2"]
+    assert card("open", False, good)["worse"] == [ROW["id"]]
+    assert card("cleared", False, card("cleared", True))["worse"] == [ROW["id"]]
+    assert card("open", False, card("open", False))["worse"] == []
+
+
+def test_a_fast_run_keeps_the_last_full_runs_word_on_the_whole_post():
+    assert card("cleared", False, card("cleared", True), fast=True)["completed_builds"] == 1
+
+
+def test_a_replay_that_broke_is_no_result():
+    """the first full run printed PASS with 84 of 84 replays broken by their own set-up"""
+    assert card("untested", False, broken=True)["broken"] == [ROW["id"]]
+
+
+def test_the_list_holds_pointers_only():
+    """the repository is public: a build is named by its commit, no article or model answer is copied"""
+    for r in json.loads(rh.INDEX.read_text())["builds"]:
+        assert set(r) == {"id", "slug", "at", "stage", "commit", "cause", "outage", "testable"} and len(r["cause"]) <= 400

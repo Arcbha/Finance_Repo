@@ -3,6 +3,7 @@
 
     python3 engine/carousel_replay.py                 faults, saved writing sessions and the audit cases · about 2 minutes
     python3 engine/carousel_replay.py --only faults|sessions|cases      one part
+    python3 engine/carousel_replay.py --only history [--story TEXT] [--jobs 3] [--fast]    every failed build on today's engine
     python3 engine/carousel_replay.py --json FILE     the report as data
     python3 engine/carousel_replay.py --save <slug>   keep a post's saved DeepSeek replies as a session (facts and replies, no pictures)
 
@@ -13,6 +14,9 @@
              stage of today's code gets the same answers; it has to finish within call_limits.POST_CALLS["slides"] requests. "left" names
              the slides whose saved answers never fitted, with the reason
   cases      engine/audit_cases.py: the behaviour cases (crash, two workers, a repeated repair, changed facts …) and their tests
+  history    engine/replay_history.py: every carousel build that failed since 22 December, from its own commit. Two figures, the original
+             stop cleared and the whole post finished → studio/benchmarks/history.json. About an hour, so it runs only when asked for;
+             it fails when a build that was cleared stops again
 
 Everything runs without provider keys and behind a fence: a connection to anything but this machine is refused and counted, and one
 is enough to fail the run. Exit 0 = all passed, no connection tried, nothing paid.
@@ -68,7 +72,7 @@ def fenced(tmp):
         (tools / name).chmod(0o755)
     log = Path(tmp) / "escaped.log"
     log.touch()
-    env = {k: v for k, v in os.environ.items() if not SECRET.search(k) and not re.fullmatch(r"(?i)(?:https?|all)_proxy", k)}
+    env = {k: v for k, v in os.environ.items() if not SECRET.search(k) and not k.startswith("GIT_CONFIG_") and not re.fullmatch(r"(?i)(?:https?|all)_proxy", k)}
     return {**env, "PYTHONPATH": os.pathsep.join([str(fence), str(ROOT / "engine")]), "PATH": f"{tools}{os.pathsep}{env.get('PATH', '')}",
             "RM_FENCE_LOG": str(log), "PYTHONWARNINGS": "ignore"}, log
 
@@ -231,7 +235,11 @@ def inside(only):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--only", choices=("faults", "sessions", "cases"))
+    ap.add_argument("--only", choices=("faults", "sessions", "cases", "history"))
+    ap.add_argument("--story", default="", help="history: only the builds whose id holds this")
+    ap.add_argument("--jobs", type=int, default=3)
+    ap.add_argument("--shard", default="", help="history: 2/4 = the second of four parts")
+    ap.add_argument("--fast", action="store_true", help="history: only the stage each build stopped at")
     ap.add_argument("--json", dest="report")
     ap.add_argument("--save")
     ap.add_argument("--inside", action="store_true", help=argparse.SUPPRESS)
@@ -250,7 +258,13 @@ def main(argv=None):
     with tempfile.TemporaryDirectory(prefix="replay-") as tmp:
         env, log = fenced(tmp)
         env["RM_REPLAY_TMP"] = tmp
-        if a.only != "cases":
+        if a.only == "history":
+            import replay_history
+            card = replay_history.run(env, a.story, a.jobs, a.fast, a.shard)
+            data = {"history": card}
+            tell(not card["worse"] and not card["broken"], f"history · {replay_history.headline(card)}" + (": worse than last time: " + ", ".join(card["worse"]) if card["worse"] else "")
+                 + (": the replay itself broke for " + ", ".join(card["broken"]) if card["broken"] else ""))
+        elif a.only != "cases":
             r = subprocess.run([sys.executable, __file__, "--inside", *(["--only", a.only] if a.only else [])], cwd=ROOT, env=env,
                                capture_output=True, text=True)
             row = next((x[6:] for x in r.stdout.splitlines() if x.startswith("PARTS ")), None)

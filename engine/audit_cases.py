@@ -88,6 +88,7 @@ CASES = {
     "R70": "a kind of business, an unnamed business and a range are read for what they are, so a true plan passes",
     "R71": "code's record-date wording keeps the company and the affected group of the sentence it replaces",
     "R72": "a price on a day the market was shut is put on the session that was meant, or held",
+    "R73": "an old failure counts as cleared only when the engine passes it, never because of a stand-in or an outage",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -180,6 +181,7 @@ KNOWN = {
             "test_event_words.py::test_an_oil_companys_own_rise_is_no_guess"],
     "R72": ["test_session_day.py::test_a_close_on_a_holiday_gets_the_session_that_was_meant", "test_session_day.py::test_a_day_the_calendar_cannot_settle_is_held",
             "test_session_day.py::test_the_fact_table_prints_the_right_day", "test_session_day.py::test_a_true_day_and_any_other_date_stay"],
+    "R73": ["test_replay_history.py::test_a_stand_in_is_never_counted_as_a_repair_or_a_new_fault", "test_replay_history.py::test_a_replay_that_broke_is_no_result"],
 }
 
 
