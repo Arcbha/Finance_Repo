@@ -53,21 +53,14 @@ index c17fad85..ad7c2adc 100644
                  "lines": [re.sub(r"/\S*/(?=studio/|engine/)", "", " ".join(x.split()))[:260] for x in (first[1] if first else [])]}
      finally:
 diff --git a/engine/test_replay_history.py b/engine/test_replay_history.py
-index 9d10604c..0ef261a4 100644
+index 9d10604c..351f3695 100644
 --- a/engine/test_replay_history.py
 +++ b/engine/test_replay_history.py
-@@ -19,6 +19,7 @@ def test_each_result_of_a_replay():
+@@ -19,6 +19,16 @@ def test_each_result_of_a_replay():
      echo = 'slide 3 as written: {"kicker": "Overnight futures", "heading": "GIFT Nifty moves above"}'
      assert rh.judge({**ROW, "cause": echo}, "dry", [echo, "slide 3: 42 words on the slide"]) == "other"
      assert rh.judge({**ROW, "stage": "review"}, "review", ["reader score 3"]) == "review"
 +    assert rh.judge({**ROW, "stage": "review"}, "", []) == "cleared" and rh.judge({**ROW, "stage": "review"}, "", [], looked=False) == "review"
- 
- 
- def test_a_stand_in_is_never_counted_as_a_repair_or_a_new_fault():
-@@ -122,3 +123,12 @@ def test_the_stop_is_where_the_build_ended():
-     card = {"build": {"stopped": "loop"}}
-     assert rh.stage_of({"card": card, "error": "repair done review done certify failed ✗ Sameness review"}) == "certify"
-     assert rh.stage_of({"card": card, "error": "the action dies out"}) == rh.stage_of({"card": card, "error": "art failed, then again"}) == "loop"
 +
 +
 +def test_the_second_look_is_not_the_first_one_handed_back(tmp_path):
@@ -77,3 +70,6 @@ index 9d10604c..0ef261a4 100644
 +    rh.unlooked(tmp_path)
 +    assert list(json.loads((tmp_path / ".paid-calls.json").read_text())["calls"]) == ["plan-1"] and not (tmp_path / "cold-read.json").exists()
 +    rh.unlooked(tmp_path / "nothing")
+ 
+ 
+ def test_a_stand_in_is_never_counted_as_a_repair_or_a_new_fault():

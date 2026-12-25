@@ -6,8 +6,8 @@
   "CLOSED": 4,
   "DEFERRED": 5,
   "IMPLEMENTED": 6,
-  "REVIEWED": 9,
-  "SUBMITTED": 1,
+  "REVIEWED": 8,
+  "SUBMITTED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -1021,7 +1021,7 @@
    "title": "The failure replay stops finished posts on picture names it made up",
    "area": "engine/replay_history.py",
    "priority": "P2",
-   "status": "REVIEWED",
+   "status": "SUBMITTED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -1029,9 +1029,9 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T19:10:19+00:00",
-   "updated_at": "2026-12-25T19:12:44+00:00",
-   "revision": 1,
-   "key": "71f8c8afafb95712",
+   "updated_at": "2026-12-25T19:23:44+00:00",
+   "revision": 2,
+   "key": "0703a1da4c03e6de",
    "files": {
     "patches": [
      "proposed-patches/A2-20261225-the-failure-replay-stops-finished-posts-on-picture-names-it/replay-names.patch"
@@ -1050,6 +1050,11 @@
      "status": "REVIEWED",
      "at": "2026-12-25T19:12:44+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-25T19:23:44+00:00",
+     "by": "account-2"
     }
    ]
   },

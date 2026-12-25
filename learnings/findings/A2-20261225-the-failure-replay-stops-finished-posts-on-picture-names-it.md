@@ -7,8 +7,8 @@ category: measurement
 main_commit: c7e3bbcf
 status: open
 created: 2026-12-25T19:10:19+00:00
-updated: 2026-12-25T19:10:19+00:00
-revision: 1
+updated: 2026-12-25T19:23:44+00:00
+revision: 2
 ---
 ## Problem
 `replay_history.py` lets a stand-in reviewer name the pictures "rehearsal stand-in picture 1" to "6". The likeness check then asks the review to name what the post shares with older posts that measure close to it. Made-up names share nothing, so the review stage fails with "0 findings".
