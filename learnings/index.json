@@ -4,9 +4,8 @@
   "ACCEPTED": 4,
   "ADAPTED": 2,
   "CLOSED": 10,
-  "DEFERRED": 5,
+  "DEFERRED": 6,
   "IMPLEMENTED": 4,
-  "REVIEWED": 1,
   "SUBMITTED": 4,
   "VERIFIED": 6,
   "WITHDRAWN": 1
@@ -1555,15 +1554,15 @@
    "title": "The GIFT Nifty sentence does not say why it is on the slide",
    "area": "engine/gift_nifty.py",
    "priority": "P2",
-   "status": "REVIEWED",
+   "status": "DEFERRED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "DEFERRED",
+   "reason": "The wording is untested and only a paid review can show whether it helps; revisit with the next pre-market build",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T19:48:47+00:00",
-   "updated_at": "2026-12-25T19:59:58+00:00",
+   "updated_at": "2026-12-25T20:27:53+00:00",
    "revision": 1,
    "key": "73a8f939f0cc1655",
    "files": {},
@@ -1576,6 +1575,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-25T19:59:58+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "DEFERRED",
+     "at": "2026-12-25T20:27:53+00:00",
      "by": "account-1"
     }
    ]

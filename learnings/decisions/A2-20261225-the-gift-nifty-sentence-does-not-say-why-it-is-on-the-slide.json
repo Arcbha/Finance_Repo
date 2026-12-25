@@ -7,6 +7,14 @@
    "key": "73a8f939f0cc1655",
    "reason": "Sent to the thread: Find the next token and call leaks",
    "finding_commit": "97a60eac911622dfb195dedbc49507c353dcfdec"
+  },
+  {
+   "at": "2026-12-25T20:27:53+00:00",
+   "status": "DEFERRED",
+   "key": "73a8f939f0cc1655",
+   "reason": "The wording is untested and only a paid review can show whether it helps; revisit with the next pre-market build",
+   "finding_commit": "56479bc4f3482124eea18fdf52c9e47cae8c269c",
+   "revisit": "2026-12-28"
   }
  ]
 }
