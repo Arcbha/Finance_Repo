@@ -8,6 +8,15 @@
    "reason": "Being fixed in the thread: Find the next token and call leaks",
    "finding_commit": "993272b447cf7738ae15e4deda02ebf8cad58a76",
    "reproduced": "yes, on main 288d2650 with our own lines: 'said on Saturday that profit rose' becomes Friday; 'gained approval on Sunday' becomes Friday"
+  },
+  {
+   "at": "2026-12-25T18:33:41+00:00",
+   "status": "ADAPTED",
+   "key": "120e39a6d133264e",
+   "reason": "The patch adds exceptions to a rule that was too wide. Ours turns it round: a day is checked only when a listed share, an index or the rupee moved and the day belongs to that verb.",
+   "finding_commit": "700ffa47b508eb486c690322d120f61333a8dc27",
+   "reproduced": "yes, with our own lines and by reading the submitted test, on main 288d2650",
+   "overlap": "PR 645"
   }
  ]
 }

@@ -1,9 +1,9 @@
 {
  "schema": 1,
  "totals": {
-  "ADAPTED": 1,
+  "ADAPTED": 2,
   "DEFERRED": 1,
-  "REVIEWED": 2,
+  "REVIEWED": 1,
   "SUBMITTED": 12,
   "VERIFIED": 1
  },
@@ -13,15 +13,15 @@
    "title": "A correct weekday or date is changed to another trading day",
    "area": "engine/fact_pack.py",
    "priority": "P0",
-   "status": "REVIEWED",
+   "status": "ADAPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ADAPTED",
+   "reason": "The patch adds exceptions to a rule that was too wide. Ours turns it round: a day is checked only when a listed share, an index or the rupee moved and the day belongs to that verb.",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T17:58:31+00:00",
-   "updated_at": "2026-12-25T17:59:50+00:00",
+   "updated_at": "2026-12-25T18:33:41+00:00",
    "revision": 1,
    "key": "120e39a6d133264e",
    "files": {
@@ -41,6 +41,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-25T17:59:50+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ADAPTED",
+     "at": "2026-12-25T18:33:41+00:00",
      "by": "account-1"
     }
    ]
@@ -590,6 +595,78 @@
      "by": "account-2"
     }
    ]
+  }
+ ],
+ "assignments": [
+  {
+   "id": "A1-20261225-company-owner-check-from-one-list-of-entities-per-article",
+   "title": "Company-owner check from one list of entities per article",
+   "area": "engine/fig_meaning.py",
+   "priority": "P1",
+   "status": "ASSIGNED",
+   "owner": "account-2",
+   "finding": null,
+   "assigned_at": "2026-12-25T18:13:22+00:00"
+  },
+  {
+   "id": "A1-20261225-inventory-of-dead-switches-and-tools-only-scripts",
+   "title": "Inventory of dead switches and tools-only scripts",
+   "area": "studio/model-routing.json",
+   "priority": "P3",
+   "status": "ASSIGNED",
+   "owner": "account-2",
+   "finding": null,
+   "assigned_at": "2026-12-25T18:16:44+00:00"
+  },
+  {
+   "id": "A1-20261225-name-invented-text-or-scenery-in-a-bought-cover-clip",
+   "title": "Name invented text or scenery in a bought cover clip",
+   "area": "engine/poster.py",
+   "priority": "P1",
+   "status": "ASSIGNED",
+   "owner": "account-2",
+   "finding": null,
+   "assigned_at": "2026-12-25T18:16:34+00:00"
+  },
+  {
+   "id": "A1-20261225-one-word-check-for-drafts-plans-and-saved-posts",
+   "title": "One word check for drafts, plans and saved posts",
+   "area": "engine/copy_contract.py",
+   "priority": "P2",
+   "status": "ASSIGNED",
+   "owner": "account-2",
+   "finding": null,
+   "assigned_at": "2026-12-25T18:16:42+00:00"
+  },
+  {
+   "id": "A1-20261225-read-the-first-days-of-the-wake-trial",
+   "title": "Read the first days of the wake trial",
+   "area": "tools/wake-trial/trial_report.py",
+   "priority": "P2",
+   "status": "ASSIGNED",
+   "owner": "account-2",
+   "finding": null,
+   "assigned_at": "2026-12-25T18:16:47+00:00"
+  },
+  {
+   "id": "A1-20261225-rehearse-later-stages-for-a-post-that-was-never-rendered",
+   "title": "Rehearse later stages for a post that was never rendered",
+   "area": "engine/rehearse.py",
+   "priority": "P1",
+   "status": "ASSIGNED",
+   "owner": "account-2",
+   "finding": null,
+   "assigned_at": "2026-12-25T18:16:36+00:00"
+  },
+  {
+   "id": "A1-20261225-step-rows-miss-model-calls-that-the-receipts-count",
+   "title": "Step rows miss model calls that the receipts count",
+   "area": "engine/run_report.py",
+   "priority": "P2",
+   "status": "ASSIGNED",
+   "owner": "account-2",
+   "finding": null,
+   "assigned_at": "2026-12-25T18:16:39+00:00"
   }
  ]
 }
