@@ -668,6 +668,12 @@ def review_findings(d, spec, export=""):
               if n > 1 and words_owner(d, spec, n) == "copy" and slide(n).get("type") != "end" and (not fig or editable(slide(n), fig))]
         if not fig:                             # the review's own new line takes the idea off one of them: that slide is the one (E-235)
             at.sort(key=lambda n: not leaves_out(slide(n), given.get(n), told))
+        if at and fig and len(re.findall(r"(?<![\d.,])" + re.escape(max(fig, key=len)) + r"(?![\d]|[.,]\d)", json.dumps(printed(slide(at[0])), ensure_ascii=False).replace(",", ""))) == 1 \
+                and {x for x in r.get("slides") or []} == {at[0]} and fig & repair.numbers(slide(at[0]).get("heading")):
+            # the headline alone prints it: the body tells the same idea without it. Asked to remove it, the writer took the stake itself off
+            # the slide, and the next look asked how large it is (midday-2026-12-19-v2, E-375)
+            out.append(finding("copy", f"the body says the headline again ({told}): keep the headline as it is and let the body say something else", at[0]))
+            continue
         out.append(finding("copy" if at else "plan", f"{r.get('figure')} is told twice (slides {r.get('slides')}): remove it here and "
                            "say something new from the slide's facts", at[0] if at else None, fig if at else ()))
     desk = rec.get("desk") if isinstance(rec.get("desk"), dict) else {}

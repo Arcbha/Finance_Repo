@@ -810,6 +810,44 @@ def draft(slug, brief="", quotes=None, single_source=False, least=2):
     return rows
 
 
+def saved_rows(slug):
+    """the facts of the last attempt, before a new draft writes over them"""
+    try:
+        return json.loads((folder(slug) / "facts.json").read_text()).get("facts") or []
+    except (OSError, ValueError):
+        return []
+
+
+def top_up(slug, rows, before, need):
+    """a deep dive short of its facts gets them without another call: first the facts an earlier draft of the same article had, checked
+    again, then the article's own sentences. evening-2026-12-21-v5 stopped on "4 of 5" twice: the second draft left out a good fact of
+    the first (E-374) → all rows, facts.json and facts.md written"""
+    ok = lambda: [r for r in rows if r.get("status") == "OK"]  # noqa: E731
+    if len(ok()) >= need:
+        return rows
+    texts = independent_sources(source_texts(slug))
+    plain = [{"text": x, "sources": [sid], "own_sentence": True} for sid, t in texts.items() for x in sentences(t)[2 if t.startswith("# ") else 1:]
+             if 9 <= len(x.split()) <= 32 and names(x[1:]) and x.endswith(".") and x.count("“") == x.count("”") and x.count('"') % 2 == 0
+             and not ALONE.search(x) and not GLUED.search(x) and not TARGET.search(x)]
+    for f in [*({k: v for k, v in r.items() if k not in ("status", "reason", "id")} for r in before if r.get("status") == "OK"), *plain]:
+        if len(ok()) >= need:
+            break
+        mine = content(f.get("text") or "")
+        if len(mine) < 5 or any(len(mine & content(r["text"])) >= 0.5 * min(len(mine), len(content(r["text"])) or 1) for r in ok()):
+            continue
+        fid = f"F{max([int(re.sub(r'[^0-9]', '', r['id']) or 0) for r in rows], default=0) + 1:02d}"
+        got = check([{**f, "id": fid, "sources": f.get("cited") or f.get("sources") or []}], texts, True, dates=True)[0]
+        if got["status"] == "OK":
+            rows = [*rows, got]
+            print(f"{fid} added without a call: {got['text'][:90]}")
+    d = folder(slug)
+    pack = json.loads((d / "facts.json").read_text())
+    pack["facts"] = rows
+    (d / "facts.json").write_text(json.dumps(pack, indent=1, ensure_ascii=False) + "\n")
+    (d / "facts.md").write_text(table(rows, json.loads((d / "sources.json").read_text())))
+    return rows
+
+
 def sent_ids(slug):
     """the source ids the first extraction read: the articles whose text is on disk (sources() / refreshed() write no other)"""
     return list(source_texts(slug))

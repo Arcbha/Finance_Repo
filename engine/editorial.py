@@ -300,8 +300,8 @@ def jargon_issues(copy_by):
                     continue
                 # "A bond yield is the return on a government bond. Yields rise when prices fall." explains yields: the same word, its longer
                 # name told first (postmarket-2026-12-16-v2, whose dek was locked, so no rewrite could clear it; E-348)
-                word = re.sub(r"s$", "", term)
-                if any(m == n and re.match(rf"\W*(?:an? |the )?(?:[a-z-]+ ){{0,2}}{re.escape(word)}s? (?:is|are|means?) (?!\S*\d)(?:the|a|an|what|how) (?!\w+(?:est|er)\b|most |least )[^\d]+$", s) and len(s.split()) >= 6
+                word = re.sub(r"s$", "", term).split()[-1] if term in ("bond yield", "yields") else re.sub(r"s$", "", term)
+                if any(m == n and re.match(rf"(?:.*[;:,] (?:and )?(?:its|their) |\W*(?:an? |the )?(?:[a-z-]+ ){{0,2}}){re.escape(word)}s? (?:is|are|means?) (?!\S*\d)(?:the|a|an|what|how) (?!(?:high|low|great|large|small|bigg?|weak|strong|steep|fast|slow)(?:est|er)\b|best |worst |same |most |least )[^\d]+$", s) and len(s.split()) >= 6
                        for m, s in sents):
                     continue
                 out.append(f"slide {n}: '{term}' unexplained ('{sent[:40]}') — say on this slide what it does, in plain words")

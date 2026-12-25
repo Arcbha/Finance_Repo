@@ -539,6 +539,16 @@ def run(slug, new=False, review="pass", fault=None, until=None, keep=None, start
             shutil.rmtree(sb.parent, ignore_errors=True)
 
 
+def file_sets(x):
+    """every {slide file: hash} in a record. The look before the last repair saw other slides than stand there now: with only today's set
+    signed again, that look matched nothing and the rehearsal bought a whole review the real build does not (E-376)"""
+    if isinstance(x, dict):
+        if x and all(isinstance(v, str) and re.fullmatch(r"[0-9a-f]{64}", v) and re.match(r"\d\d\.", str(k)) for k, v in x.items()):
+            return [x]
+        return [y for v in x.values() for y in file_sets(v)]
+    return [y for v in x for y in file_sets(v)] if isinstance(x, list) else []
+
+
 def same_machine(sb, slug, env):
     """this container's fonts and browser give every slide other bytes than GitHub's, so the saved look seemed to be of other slides:
     the post is rendered once as it stands and the saved records take these files' hashes in place of GitHub's"""
@@ -551,8 +561,11 @@ def same_machine(sb, slug, env):
     new = now()
     if not old or old.keys() != new.keys():
         return
-    swap = {**{old[k]: new[k] for k in old}, recheck.combined_hash(old): recheck.combined_hash(new)}
-    for f in (d / x for x in ("cold-read.json", ".post-state.json", ".repair-round.json")):
+    records = [d / x for x in ("cold-read.json", ".post-state.json", ".repair-round.json")]
+    one = {old[k]: new[k] for k in old}
+    swap = {**one, **{recheck.combined_hash(x): recheck.combined_hash({k: one.get(v, v) for k, v in x.items()})
+                      for x in [old, *(y for f in records if f.is_file() for y in file_sets(json.loads(f.read_text())))]}}
+    for f in records:
         if f.is_file():
             said, was = f.read_text(), f.stat()
             for a, b in swap.items():

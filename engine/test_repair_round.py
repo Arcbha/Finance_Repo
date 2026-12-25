@@ -1630,3 +1630,19 @@ def test_the_eighth_definition_proposed_by_the_review_is_not_asked_for_either(po
     assert not any(f.get("worn") for f in asked())
     look("Your slice is your part of the company.")
     assert any(f.get("worn") for f in asked()) and not any(f["what"].startswith("desk: ") for f in asked())
+
+
+def test_a_figure_only_the_headline_prints_stays_there(post, own):
+    """the body told the headline again without its 11.3%; asked to "remove 11.3%", the writer took it off the headline (E-375)"""
+    spec = json.loads((post.d / "carousel.json").read_text())
+    spec["slides"][1].update(heading="Small holders own 11.3% of Acme Steel", dek="They held it at the end of September.", copy=["Small holders own part of Acme Steel."])
+    (post.d / "carousel.json").write_text(json.dumps(spec, ensure_ascii=False))
+    look = lambda: read(post, score=3, confusions=[], repeats=[{"slides": [2, 2], "figure": "11.3%", "why": "again"}],  # noqa: E731
+                        desk={"verdict": "FIX", "figures": [], "clearer": [], "fixes": []})
+    look()
+    f = [x for x in rr.review_findings(post.d, spec) if x["slide"] == 2]
+    assert f and not any(x["drop"] for x in f) and "keep the headline" in f[0]["what"]
+    spec["slides"][1]["copy"] = ["Their 11.3% is a small part."]                 # printed twice: one goes
+    (post.d / "carousel.json").write_text(json.dumps(spec, ensure_ascii=False))
+    look()
+    assert any(x["drop"] == ["11.3"] for x in rr.review_findings(post.d, spec) if x["slide"] == 2)
