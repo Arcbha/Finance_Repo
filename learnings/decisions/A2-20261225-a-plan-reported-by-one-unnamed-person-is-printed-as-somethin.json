@@ -7,6 +7,14 @@
    "key": "9e5bce52cb7e2d33",
    "reason": "Sent to the thread: Find the next token and call leaks",
    "finding_commit": "ed17a8a0805d0d348f8d7537e0596b1614a45abd"
+  },
+  {
+   "at": "2026-12-25T22:22:06+00:00",
+   "status": "ADAPTED",
+   "key": "9e5bce52cb7e2d33",
+   "reason": "Patch taken with three changes: The RBI also matches the RBI, Vedanta also matches Vedanta Ltd, and a line that states its condition first may stand (E-417, not merged yet). Not taken: printing that a plan is only reported when a fact rests on one unnamed person, as one line is too little to base a wording rule on",
+   "finding_commit": "aec6b5298caabaedda03cd7167d2d2a0b17598b3",
+   "reproduced": "Yes. Of 389 printed slide fields it refuses only the RBI line; full suite and 177 of 177 replay checks pass"
   }
  ]
 }
