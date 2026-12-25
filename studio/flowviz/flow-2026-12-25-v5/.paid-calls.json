@@ -1,0 +1,24 @@
+{
+ "words-08b14d3a63993956a490": {
+  "step": "words",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T20:28:48+00:00",
+  "req": "build-20261226-004330-flow-2026-12-25-v5",
+  "attempt": "51842981475.1",
+  "reply": [
+   "{\"title\": [\"Eternal keeps ₹3.12\", \"of every ₹100 in sales\", \"as operating profit\"], \"about\": \"For every ₹100 of sales, Eternal spends ₹60.49 on materials and goods and ₹31.64 on other running costs. Staff costs are ₹4.75 per ₹100 of sales. Operating profit comes to ₹3.12 per ₹100 of sales.\"}",
+   {
+    "input_tokens": 348,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 84,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ }
+}
