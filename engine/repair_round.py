@@ -269,6 +269,29 @@ def cover_full_name(o, found, pack):
     return out
 
 
+def cover_own_words(d, o):
+    """the headline and dek the review itself wrote for the cover → {field: lines} in the cover's own seat, with the accent on the word that
+    had it. A headline that lost that word, or does not fit, is left to the words call (E-341)"""
+    desk = read(Path(d) / "cold-read.json").get("desk")
+    given = {}
+    for f in [x for k in ("clearer", "fixes") for x in ((desk if isinstance(desk, dict) else {}).get(k) or []) if isinstance(x, dict)]:
+        if f.get("slide") == 1 and isinstance(f.get("set"), dict):
+            given.update({k: v for k, v in f["set"].items() if isinstance(v, str) and v.strip()})
+    out = {}
+    for k, name in (("claim", "headline"), ("dek", "dek")):
+        text, was = given.get(name), " ".join(cover_lines(o).get(k) or [])
+        star = re.search(r"\*([^*]+)\*", was)
+        if not text or text == was.replace("*", ""):
+            continue
+        if star:
+            text, hits = re.subn(rf"(?<!\w){re.escape(star[1])}(?!\w)", star[0], text, count=1)
+            if not hits or " " in star[1]:
+                continue
+        if block := seat(o[k], k, [text]):
+            out[k] = block["lines"]
+    return out
+
+
 def cover_patch(s1, o, patch, sources, companies=()):
     """→ (claim / dek lines to print, why refused): shape first, then the same figure and meaning checks as any slide"""
     now = cover_lines(o)
@@ -1263,6 +1286,19 @@ def group_inside(dek, who):
     return f"What matters to {who}: {rest[0].upper() + rest[1:]}" if len(re.findall(r"[.!?](?:\s|$)", rest)) == 1 else dek
 
 
+FOLLOW_WORDS = 24                                  # carousel.follow_problems: one line and the follow
+
+
+def on_follow_slide(s, dek):
+    """whole sentences only, as many as the follow slide holds beside its follow line: one word over cost the round its other repairs too
+    (midday-2026-12-20-v2, E-341)"""
+    from carousel import words
+    parts = re.split(r"(?<=[.!?])\s+", dek.strip())
+    while len(parts) > 1 and words(f"{s.get('line', '')} {' '.join(parts)}") > FOLLOW_WORDS:
+        parts.pop()
+    return " ".join(parts)
+
+
 def one_answer(spec, n, found, patch, pack, cover, theirs=False):
     """one slide's answer, checked and put on the slide → (what changed, why it was refused). theirs: the review's own words, written with
     every confirmed fact beside it. Its "closed at ₹349.80 on 18 December" was refused because slide 6 cites another fact, and the
@@ -1295,6 +1331,8 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
             patch = {**patch, "dek": f"For {who}, {rest[0].lower() + rest[1:] if small else rest}"}
         if theirs and isinstance(patch.get("dek"), str):
             patch = {**patch, "dek": group_inside(patch["dek"], who)}
+            if s.get("type") == "end":
+                patch["dek"] = on_follow_slide(s, patch["dek"])
         # "fell 8%" without "of what" is code's to finish, as in the first draft: slide 3 lost three answers to it (E-166)
         patch = {k: slide_build.of_what(v) if k == "dek" else [slide_build.of_what(x) for x in v] if k == body and isinstance(v, list) else v
                  for k, v in patch.items()}
@@ -1535,6 +1573,13 @@ def after_failure(slug, stage, d=None):
         changed |= set(notes)
         fixed += [f"slide {n}: {w}" for n, w in notes.items()]
         per_slide = {n: f for n, f in per_slide.items() if n not in whole}
+        if cover and 1 in per_slide and (own := cover_own_words(d, cover["option"])):
+            note, why = one_answer(spec, 1, per_slide[1], own, slide_build.facts(slug), cover)
+            print("slide 1: the review's own words " + (f"refused ({why})" if why else "printed"))
+            if not why:
+                changed.add(1)
+                fixed.append(f"slide 1: {note}")
+                cover_done = per_slide.pop(1)
         if cover and 1 in per_slide and (named := cover_full_name(cover["option"], per_slide[1], slide_build.facts(slug))):
             note, why = one_answer(spec, 1, per_slide[1], named, slide_build.facts(slug), cover)
             print("slide 1: the full company name " + (f"refused ({why})" if why else "written by code"))
