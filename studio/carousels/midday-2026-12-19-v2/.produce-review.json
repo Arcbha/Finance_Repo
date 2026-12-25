@@ -1,25 +1,26 @@
 {
   "step": "review",
-  "status": "done",
-  "problems": [],
+  "status": "failed",
+  "problems": [
+    "slides [5, 5]: 11.3% told twice",
+    "reader score 3 < 4",
+    "desk: slide 5: Replace the broken body sentence, which lacks its figures, with a plain explanation of who counts as small."
+  ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 24.4,
+      "seconds": 24.3,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/audit.txt": "2eefeea660634d7fefcb18a94cf4d48d0a7631823296800ec604cb6402b77c5b"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/audit.txt": "c464f8d5498f50f0b2f3933f6d67a42640bde7ff04ff604c738ff1b805b23ee6"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/desk.md": "a67a67d283f3a4d74f2c241365628c6bf0e7889187e7b3173c4ae9bec3fae100",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/cold-read.json": "8343334168a87d70e29c30fe6df92fc893810682e099bc942d234a9298ea550c"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/desk.md": "17ed1fa9461a3d10fb5a1253a7ecbd4442e8151b6b0ce8069fe4cdb53dcda6a1",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/cold-read.json": "580edbe1eefda13ad86fcd39018e3bf4b2780134d673acc08470dc2aa0aa42bd"
   },
-  "at": "2026-12-25T15:04:52+00:00",
-  "req": "build-20261225-200126-midday-2026-12-19-v2",
-  "attempt": "51803295331.1",
-  "needs_repair": [
-    "slide 5: ‘Small here means up to ₹2 lakh of face value.’ — The slide explains face value but never gives this share's face value, so I can't tell how"
-  ]
+  "at": "2026-12-25T15:38:41+00:00",
+  "req": "build-20261225-205335-midday-2026-12-19-v2",
+  "attempt": "51807639528.1"
 }

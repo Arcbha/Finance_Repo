@@ -294,64 +294,18 @@
  "repair-round-fb86935984dac56446d9": {
   "step": "repair-round",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T15:01:53+00:00",
   "req": "build-20261225-200126-midday-2026-12-19-v2",
-  "attempt": "51803295331.1",
-  "reply": [
-   {
-    "5": {
-     "set": {
-      "copy": [
-       "Small here means holding shares whose total printed value, not market price, is up to ₹2 lakh."
-      ]
-     },
-     "why": "Replaces the unexplained term face value with plain words and the ₹2 lakh figure unchanged."
-    }
-   },
-   {
-    "input_tokens": 528,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 384,
-    "output_tokens": 59,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51803295331.1"
  },
  "repair-round-again-6352148b52635cb11570": {
   "step": "repair-round-again",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T15:01:57+00:00",
   "req": "build-20261225-200126-midday-2026-12-19-v2",
-  "attempt": "51803295331.1",
-  "reply": [
-   {
-    "5": {
-     "set": {
-      "copy": [
-       "Small here means holding shares with a total value printed on them of up to ₹2 lakh."
-      ]
-     },
-     "why": "Replaces the unexplained term with plain words saying it is the printed value, not market price; 16 words is within the copy limit."
-    }
-   },
-   {
-    "input_tokens": 230,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 768,
-    "output_tokens": 62,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51803295331.1"
  },
  "recheck-b9ffdf808cf8e76bad3a": {
   "step": "recheck",
@@ -364,15 +318,85 @@
  "recheck-9abe3c1454f0d509115b": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T15:04:29+00:00",
   "req": "build-20261225-200126-midday-2026-12-19-v2",
-  "attempt": "51803295331.1",
+  "attempt": "51803295331.1"
+ },
+ "repair-round-c377dd3987dc3c4a118b": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T15:37:09+00:00",
+  "req": "build-20261225-205335-midday-2026-12-19-v2",
+  "attempt": "51807639528.1",
+  "reply": [
+   {
+    "5": {
+     "set": {
+      "copy": [
+       "Nearly 20 lakh small investors together held 11.3% of Vedanta Aluminium Metal. They are those who hold up to ₹2 lakh in the company."
+      ]
+     },
+     "why": "Drops the face value term and its definition, gives the 11.3% stake in everyday words, and removes the banned ₹2 lakh figure."
+    }
+   },
+   {
+    "input_tokens": 561,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 80,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "repair-round-again-4ebfb5c6ae84eda905a9": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T15:37:13+00:00",
+  "req": "build-20261225-205335-midday-2026-12-19-v2",
+  "attempt": "51807639528.1",
+  "reply": [
+   {
+    "5": {
+     "set": {
+      "copy": [
+       "Nearly 20 lakh small investors together held 11.3% of Vedanta Aluminium Metal."
+      ]
+     },
+     "why": "Drops the ₹2 lakh figure that the refusal flagged and the face value explanation the reader couldn't use, keeping the stake and holder counts."
+    }
+   },
+   {
+    "input_tokens": 259,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 768,
+    "output_tokens": 64,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "recheck-25c8710af5b24a131055": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T15:38:18+00:00",
+  "req": "build-20261225-205335-midday-2026-12-19-v2",
+  "attempt": "51807639528.1",
   "reply": {
    "model": "sonnet",
    "results": [
-    "{\"what\": \"Vedanta Aluminium Metal's shares are down 33% since listing in June, index-tracking funds may buy about $320 million of them, and its board will consider a buyback on 22 December.\", \"why\": \"The expected buying comes from the stock joining FTSE indices that some funds copy, but the slides don't explain why the share price fell.\", \"soWhat\": \"As a shareholder, I should watch for the index-fund buying and the buyback decision, though neither is shown to guarantee that the price will steady.\", \"confusions\": [{\"slide\": 5, \"line\": \"Small here means up to ₹2 lakh of face value.\", \"why\": \"The slide explains face value but never gives this share's face value, so I can't tell how many shares or how much money at market price still counts as a small investor.\"}], \"repeats\": [], \"score\": 4}",
-    "{\"desk\": {\"figures\": [{\"slide\": 5, \"figure\": \"11.3%\", \"fact\": \"F09\", \"ok\": true}, {\"slide\": 5, \"figure\": \"20 lakh\", \"fact\": \"F09\", \"ok\": true}, {\"slide\": 5, \"figure\": \"₹2 lakh\", \"fact\": \"F09\", \"ok\": true}], \"fixes\": [], \"clearer\": [{\"slide\": 5, \"set\": {\"body\": [\"Small here means up to ₹2 lakh of face value, a fixed amount per share.\", \"The same shares can have a different value at market price.\"]}}], \"voice\": \"PASS\", \"verdict\": \"PASS\", \"why\": \"Slide 5 matches F09, and the rewritten face value explanation settles the last review's concern.\"}}"
+    "{\"what\": \"Vedanta Aluminium Metal, whose shares are down 33% since listing in June, may see about $320 million of buying from index-tracking funds, and its board meets on 22 December to consider a share buyback.\", \"why\": \"The expected buying would come from funds that copy FTSE indices if the stock is added to them, though the slides do not clearly say why the share price fell.\", \"soWhat\": \"As a small investor, I would watch for the index inclusion and the buyback decision, which could matter to the share price, while remembering that the stock is well below its June peak.\", \"confusions\": [{\"slide\": 5, \"line\": \"Nearly small investors together held of Vedanta Aluminium Metal.\", \"why\": \"The sentence is broken: the number after 'Nearly' and the stake after 'held' are missing, so I had to guess that it means about 20 lakh investors held 11.3%.\"}], \"repeats\": [{\"slides\": [5, 5], \"figure\": \"11.3%\", \"why\": \"The last paragraph restates the headline and the line under it, with the figures missing and nothing new added.\"}], \"score\": 3}",
+    "{\"desk\":{\"figures\":[{\"slide\":5,\"figure\":\"11.3%\",\"fact\":\"F09\",\"ok\":true},{\"slide\":5,\"figure\":\"Nearly 20 lakh\",\"fact\":\"F09\",\"ok\":true},{\"slide\":5,\"figure\":\"end of September\",\"fact\":\"F09\",\"ok\":true}],\"fixes\":[{\"slide\":5,\"change\":\"Replace the broken body sentence, which lacks its figures, with a plain explanation of who counts as small.\",\"set\":{\"body\":[\"Here, small means holding up to ₹2 lakh in face value. Face value is a share's fixed base amount.\"]}}],\"clearer\":[],\"voice\":\"FAIL\",\"verdict\":\"FIX\",\"why\":\"Slide 5's body sentence is broken, with both figures missing.\"}}"
    ],
    "usage": [
     {
@@ -380,10 +404,10 @@
       {
        "tokens": {
         "input": 4,
-        "output": 1863,
+        "output": 1668,
         "cache_read": 0,
-        "cache_write": 6798,
-        "total": 8665
+        "cache_write": 6861,
+        "total": 8533
        },
        "turns": 2,
        "requests": 2,

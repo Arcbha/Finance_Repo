@@ -5,3 +5,5 @@
 {"at": "2026-12-25T13:13:30Z", "stage": "slide-build", "agent": "engine+deepseek", "calls": 2, "input": 2448, "output": 314, "status": "ok", "notes": "3 slide(s) written"}
 {"at": "2026-12-25T15:01:57Z", "stage": "repair-round", "agent": "engine+deepseek", "calls": 1, "input": 528, "output": 59, "status": "left", "notes": "slide 5: adds: 'Small here means holding shares whose total printed value, n' says what did not happen: say what did"}
 {"at": "2026-12-25T15:02:01Z", "stage": "repair-round-again", "agent": "engine+deepseek", "calls": 1, "input": 230, "output": 62, "status": "ok", "notes": "slide 5: copy rewritten"}
+{"at": "2026-12-25T15:37:13Z", "stage": "repair-round", "agent": "engine+deepseek", "calls": 1, "input": 561, "output": 80, "status": "left", "notes": "slide 5: the figure is still there: 2"}
+{"at": "2026-12-25T15:37:16Z", "stage": "repair-round-again", "agent": "engine+deepseek", "calls": 1, "input": 259, "output": 64, "status": "ok", "notes": "slide 5: copy rewritten"}

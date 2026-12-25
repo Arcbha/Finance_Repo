@@ -1,11 +1,21 @@
 {
  "slug": "midday-2026-12-19-v2",
- "export": "2c32ccf647bf9b5f",
+ "export": "2a6133ffac7b8f1a",
  "defects": [
   {
    "slide": 5,
    "area": "reader",
-   "what": "“Small here means up to ₹2 lakh of face value.”: The slide explains face value but never gives this share's face value, so I can't tell how many shares or how much money at market price still counts as a small investor."
+   "what": "“Nearly small investors together held of Vedanta Aluminium Metal.”: The sentence is broken: the number after 'Nearly' and the stake after 'held' are missing, so I had to guess that it means about 20 lakh investors held 11.3%."
+  },
+  {
+   "slide": 5,
+   "area": "repeat",
+   "what": "11.3% told on slides [5, 5]: The last paragraph restates the headline and the line under it, with the figures missing and nothing new added."
+  },
+  {
+   "slide": 5,
+   "area": "desk",
+   "what": "Replace the broken body sentence, which lacks its figures, with a plain explanation of who counts as small."
   }
  ]
 }

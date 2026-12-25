@@ -128,3 +128,15 @@ Why: Slide 5 matches F09, and the rewritten face value explanation settles the l
 Cold read: FAIL — 1 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-25T15:38:40+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 2a6133ffac7b8f1a
+
+- Fix slide 5: Replace the broken body sentence, which lacks its figures, with a plain explanation of who counts as small.
+
+Why: Slide 5's body sentence is broken, with both figures missing.
+Cold read: FAIL — 3 problem(s) in cold-read.json
+Voice: FAIL
+Verdict: 2 fixes

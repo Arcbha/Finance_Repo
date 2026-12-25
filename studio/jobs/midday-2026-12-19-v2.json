@@ -46,22 +46,22 @@
       "main": {
         "session_pct": 0.0,
         "weekly_pct": 0.0,
-        "minutes": 0.4
+        "minutes": 0.2
       }
     },
     "tokens": {
-      "input": 8,
-      "output": 3867,
+      "input": 4,
+      "output": 1668,
       "cache_read": 0,
-      "cache_write": 13694,
-      "total": 17569
+      "cache_write": 6861,
+      "total": 8533
     },
-    "minutes": 0.4,
+    "minutes": 0.2,
     "failovers": 0,
-    "finished": "2026-12-25T15:04:46+00:00",
+    "finished": "2026-12-25T15:38:34+00:00",
     "kind": "midday",
     "total_pct": 4.0,
-    "runs": 5
+    "runs": 6
   },
   "dead_why": "stale: dated 2026-12-19, more than 3 days old, left open at start",
   "publish": "needs-repair",

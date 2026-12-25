@@ -772,7 +772,7 @@
    "kind": "carousel",
    "title": "Can index buying steady Vedanta Aluminium Metal?",
    "theme": "",
-   "audit": "PASS",
+   "audit": "FAIL",
    "slides": [
     {
      "type": "video",
@@ -817,7 +817,7 @@
     }
    ],
    "caption": "Funds could buy Vedanta Aluminium Metal without taking a view on the business.",
-   "rendered": "2026-12-25T15:04:28Z",
+   "rendered": "2026-12-25T15:38:16Z",
    "created": "2026-12-24T14:43:05Z",
    "postDate": "2026-12-19",
    "coverOptions": {
@@ -857,26 +857,29 @@
      "main": {
       "session_pct": 0.0,
       "weekly_pct": 0.0,
-      "minutes": 0.4
+      "minutes": 0.2
      }
     },
     "tokens": {
-     "input": 8,
-     "output": 3867,
+     "input": 4,
+     "output": 1668,
      "cache_read": 0,
-     "cache_write": 13694,
-     "total": 17569
+     "cache_write": 6861,
+     "total": 8533
     },
-    "minutes": 0.4,
+    "minutes": 0.2,
     "failovers": 0,
-    "finished": "2026-12-25T15:04:46+00:00",
+    "finished": "2026-12-25T15:38:34+00:00",
     "kind": "midday",
     "total_pct": 4.0,
-    "runs": 5
+    "runs": 6
    },
    "state": "needs-repair",
    "issues": [
-    "fresh reader: slide 5: ‘Small here means up to ₹2 lakh of face value.’ — The slide explains face value but never gives this share's face value, so I can't tell how"
+    "Pending review: visual freshness",
+    "slides [5, 5]: 11.3% told twice",
+    "reader score 3 < 4",
+    "desk: slide 5: Replace the broken body sentence, which lacks its figures, with a plain explanation of who counts as small."
    ]
   },
   {
