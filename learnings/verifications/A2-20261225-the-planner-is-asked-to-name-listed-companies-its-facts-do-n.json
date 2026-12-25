@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-the-planner-is-asked-to-name-listed-companies-its-facts-do-n",
+ "history": [
+  {
+   "at": "2026-12-25T20:20:46+00:00",
+   "status": "VERIFIED",
+   "main_commit": "af40b05dcc14face6d37695b18146204f2373cd1",
+   "reason": "Replay of the saved plans of evening-2026-12-21-v5 on this commit: the note now asks only for companies the facts name, none from general knowledge, and for the group hit when there are none. Still open, as Account 1 says: the note appears even when the facts name no company. It stops nothing by itself. Measured saving: none.",
+   "after": 3
+  }
+ ]
+}
