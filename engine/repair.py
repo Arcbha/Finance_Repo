@@ -225,6 +225,10 @@ def check_patch(s, patch, sources, unlock=(), drop=(), shorter=False):
                 was, said = old.get("value"), new.get("value")
                 if all(isinstance(x, str) and x.strip() and not re.search(r"\d", x) for x in (was, said)):
                     rows[-1]["value"] = said.strip()
+                # the words under a figure too: "above reported FY26" stood beside a dek the review wrote for "EBITDA margin, FY26" (E-433)
+                was, said = old.get("change"), new.get("change")
+                if all(isinstance(x, str) and x.strip() for x in (was, said)) and not lost_figures(was, said):
+                    rows[-1]["change"] = said.strip()
             clean[k] = rows
         else:
             return None, f"field {k!r} may not change"

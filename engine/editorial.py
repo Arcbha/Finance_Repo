@@ -214,6 +214,11 @@ def definition_issues(slide_lines, terms):
     return list(dict.fromkeys(out))
 
 
+def asked_for(body, slides):
+    """the slide's lines without the explanation the review itself wrote out because its reader did not know the term (E-433)"""
+    return [(n, [" ".join(x for x in _sentences(str(t).replace("*", "")) if x not in (slides[n - 1].get("explains") or [])) for t in lines]) for n, lines in body]
+
+
 def post_repeat_issues(slide_lines, skip=()):
     """a figure has ONE home in the post. The same figure (with its unit) on two body slides is a repeat the reader pays for twice;
     the cover may preview one figure, the last two slides may not restate a body figure."""
@@ -356,7 +361,7 @@ def writing_issues(spec, slides=None, cover_texts=()):
     all_lines = [w for _, ws in per_slide for w in ws] + [str(s["fact"]) for s in slides if s.get("fact")]
     terms = glossary_terms()
     body = [(n, ws) for n, ws in per_slide if slides[n - 1].get("type") not in ("end", "meme")]
-    return list(dict.fromkeys(headline_issues(heads, all_lines, comps) + referent_issues(body) + definition_issues(body, terms)
+    return list(dict.fromkeys(headline_issues(heads, all_lines, comps) + referent_issues(body) + definition_issues(asked_for(body, slides), terms)
                               + post_repeat_issues(body, skip={1})))
 
 
