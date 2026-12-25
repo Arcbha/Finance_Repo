@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The lupin handover",
+   "idea": "Lupin is also the name of a flower. One hand passes a big bunch of lupins to another and keeps a single stem: the Brazilian subsidiary is sold, a local affiliate stays.",
+   "beats": "Read the sale and the price, see the bunch change hands, then notice the one stem held back.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-20-v2-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-20-v2-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The capsule comes apart",
+   "idea": "A real studio photograph: two hands draw apart one oversized capsule, half green and half yellow. A medicine business is being separated from its parent.",
+   "beats": "See the giant capsule opening between two people, then read who is selling and for how much.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-20-v2-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-20-v2-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "Option a tells both halves of the news in one gesture: the bunch is sold and one stem stays. The flower belongs to the company's name, and the wide sway should read on a phone. Option c is clear and tactile, but it shows only the separation."
+}

@@ -1,0 +1,61 @@
+{
+ "slug": "midday-2026-12-20-v2-cover",
+ "title": "",
+ "story": "midday-2026-12-20-v2",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "carousel": "midday-2026-12-20-v2",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "created": "2026-12-20",
+ "references": [],
+ "concepts": [],
+ "moves": [],
+ "newMove": "",
+ "fonts": {
+  "display": "Inter",
+  "body": "Inter"
+ },
+ "layers": [],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "$40",
+   "cite": "notes.md F01"
+  }
+ ],
+ "coverTest": {
+  "mode": "own",
+  "language": {
+   "medium": "Flat editorial illustration with large rounded shapes and light grain",
+   "kept": "The bookmark's hands-and-flowers gesture, its simple shapes and its single plain field",
+   "fresh": "Lupin spires instead of mixed blooms, two people instead of one gesture, one stem held back, an aqua field and a quiet upper half for type"
+  },
+  "artwork": {
+   "offered": [
+    "20261130-173110-shots-13",
+    "20261130-173110-shots-03",
+    "20261130-173110-shots-18",
+    "20261128-191440-shots-10",
+    "20261128-191440-shots-09"
+   ],
+   "chose": null,
+   "why": "The flowers and hands of shots-13 fit the news best, but they fill the frame, so type would sit on busy art, and its peach field is resting after the 16 December post. The other pictures considered do not show a sale or a handover.",
+   "taste": {
+    "from": "20261130-173110-shots-13",
+    "took": "Hands with a bunch of flowers, drawn in flat simple shapes on one plain colour"
+   }
+  },
+  "base": "studio/posters/midday-2026-12-20-v2-cover/assets/seedream/option-a-x2160.png"
+ },
+ "motion": {
+  "engine": "seedance",
+  "action": "The large bunch of violet lupin spires sways slowly left and right from the stems held in the hand, leaves swelling gently with it, in one smooth, steady, repeating breath.",
+  "still": "The hands, the sleeves, the single kept stem, the empty aqua field and all text stay still."
+ },
+ "seedreamAsset": "studio/posters/midday-2026-12-20-v2-cover/assets/seedream/option-a.png",
+ "chosenOption": "a"
+}

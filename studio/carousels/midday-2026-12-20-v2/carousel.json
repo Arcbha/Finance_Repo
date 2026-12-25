@@ -6,14 +6,14 @@
       "component": "HOOK",
       "cite": "F01",
       "who": "shareholders",
-      "dek": "The Indian drugmaker's shareholders have a sale agreement to unpack.",
+      "dek": "Part is paid upfront, the rest over two years. Lupin Ltd will still serve Brazil through a local affiliate.",
       "picture": {
         "subject": "The Indian drugmaker's pharmaceutical production line",
         "kind": "literal",
         "why": "Start with the seller's business before moving into its Brazilian operations."
       },
-      "title": "What changes in Brazil for Lupin Ltd?",
-      "sub": "The Indian drugmaker's shareholders have a sale agreement to unpack.",
+      "title": "Lupin Ltd agrees $40 million Brazil sale",
+      "sub": "Part is paid upfront, the rest over two years. Lupin Ltd will still serve Brazil through a local affiliate.",
       "fact": "F01 | Lupin Ltd agreed to sell its Brazilian subsidiary Medquimica Industria Farmaceutica Ltda to Biolab Farma Genericos Ltda, a wholly owned subsidiary of Biolab & Co, for $40 million on a cash-free and debt-free basis (announced 20 December 2026). | Lupin shareholders and Indian pharma investors | S01 | — | OK · values 01 1 20 2026 40",
       "layout": "full-bleed-caption",
       "medium": "photo",
@@ -21,24 +21,25 @@
         "ground": "#A9E3E0",
         "accent": "#9B1560"
       },
+      "poster": "midday-2026-12-20-v2-cover",
       "chromeColors": {
         "wm": "#1C1A4A",
-        "brand": "#9B1560",
+        "brand": "#1C1A4A",
         "swipe": "#1C1A4A",
         "wmBg": "#A9E3E0",
         "swipeBg": "#A9E3E0"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
       "component": "LOCK-IN",
       "cite": "F01",
       "who": "shareholders",
-      "dek": "The agreed price is $40 million on a cash-free, debt-free basis.",
+      "dek": "The agreed price is $40 million. On a cash-free, debt-free basis, neither cash nor debt moves with the business.",
       "block": "para",
       "copy": [
-        "Shareholders in Lupin Ltd back a sale of its Brazilian arm to Biolab Farma Genericos Ltda, a business held since 2015."
+        "Lupin Ltd has owned its Brazilian arm, Medquimica, since 2015. For Lupin Ltd shareholders, the buyer is Biolab Farma Genericos Ltda."
       ],
       "picture": {
         "subject": "A pharma plant's medicine production line in Brazil",
@@ -57,7 +58,7 @@
       "medium": "photo",
       "lockedCopy": {
         "heading": "Lupin Ltd agrees sale of Brazilian subsidiary",
-        "dek": "The agreed price is $40 million on a cash-free, debt-free basis."
+        "dek": "The agreed price is $40 million. On a cash-free, debt-free basis, neither cash nor debt moves with the business."
       },
       "blockFixed": true,
       "kicker": "Lupin's Brazil sale",
@@ -68,21 +69,26 @@
         "ground": "#F7FBFC",
         "accent": "#9B1560"
       },
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-20-v2/assets/seedream/midday-2026-12-20-v2-s2.png"
+      ],
+      "src": "studio/carousels/midday-2026-12-20-v2/build/slide-2.png",
+      "frame": 0,
       "chromeColors": {
         "wm": "#1C1A4A",
         "brand": "#9B1560",
-        "swipe": "#1C1A4A",
+        "swipe": "#45437A",
         "wmBg": "#F7FBFC",
         "swipeBg": "#F7FBFC"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
       "component": "REHOOK 1",
       "cite": "F04",
       "who": "shareholders",
-      "dek": "The Brazilian subsidiary brings shareholders exposure to pharmacy shelves and hospital supplies.",
+      "dek": "Lupin Ltd shareholders are parting with a business that makes pharmacy and hospital products.",
       "block": "para",
       "copy": [
         "Medquimica's portfolio includes over-the-counter medicines, branded generics, hospital products, generics and dietary supplements."
@@ -96,7 +102,7 @@
       "heading": "Medquimica Industria Farmaceutica Ltda makes medicines",
       "fact": "F04 | Medquimica's portfolio spans over-the-counter medicines, branded generics, hospital products, generics and dietary supplements. | Lupin shareholders and Brazilian market watchers | S01 | — | OK · values 01 04 1 4 2015",
       "slot": "signature-follow",
-      "follow": "Follow The Rupee Magazine to trace where sale money goes.",
+      "follow": "Follow The Rupee Magazine",
       "line": "Follow The Rupee Magazine",
       "kind": "photo",
       "openLine": "The price tag leaves out when the money comes in.",
@@ -107,32 +113,47 @@
       "medium": "photo",
       "lockedCopy": {
         "heading": "Medquimica Industria Farmaceutica Ltda makes medicines",
-        "dek": "The Brazilian subsidiary brings shareholders exposure to pharmacy shelves and hospital supplies."
+        "dek": "Lupin Ltd shareholders are parting with a business that makes pharmacy and hospital products."
       },
       "blockFixed": true,
       "kicker": "Medquimica's medicine range",
-      "art": "Pharmacy shelves stocked with medicine boxes and bottles, a hospital supply cabinet beside them, soft daylight, clean and orderly. No readable text, no numbers, no names, no logos.",
+      "art": "Close view of The bunch of violet lupins: The lupins stand upright in a large medicine bottle on a pharmacy shelf, among plain cartons and blister packs. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: Pharmacy shelves stocked with medicine boxes and bottles, a hospital supply cabinet beside them, soft daylight, clean and orderly. No readable text, no numbers, no names, no logos. No text, no letters, no logos.",
       "motif": "Pharmacy shelves",
       "builtBy": "slide_build",
       "palette": {
         "ground": "#EEE8FB",
         "accent": "#0B6B4F"
       },
+      "coverEcho": {
+        "element": "The bunch of violet lupins",
+        "cover": "Illustration of a hand in a coral sleeve passing a large bunch of violet lupin flowers to a hand in an indigo sleeve, while keeping one stem, on a plain aqua background",
+        "s3": "The lupins stand upright in a large medicine bottle on a pharmacy shelf, among plain cartons and blister packs",
+        "context": "Medquimica Industria Farmaceutica Ltda makes medicines"
+      },
+      "followCarrier": "The bunch of violet lupins: The lupins stand upright in a large medicine bottle on a pharmacy shelf, among plain cartons and blister packs",
+      "artRefs": [
+        "studio/posters/midday-2026-12-20-v2-cover/assets/seedream/option-a.png"
+      ],
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-20-v2/assets/seedream/midday-2026-12-20-v2-s3.png"
+      ],
+      "src": "studio/carousels/midday-2026-12-20-v2/build/slide-3.png",
+      "frame": 0,
       "chromeColors": {
         "wm": "#1C1A4A",
         "brand": "#0B6B4F",
-        "swipe": "#1C1A4A",
+        "swipe": "#45437A",
         "wmBg": "#EEE8FB",
         "swipeBg": "#EEE8FB"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
       "component": "BODY 1",
       "cite": "F02",
       "who": "shareholders",
-      "dek": "The balance comes in instalments over the next two years. Shareholders can't count the full price as cash at the start.",
+      "dek": "Shareholders see part paid first, with the rest in instalments over the next two years.",
       "block": "bullets",
       "picture": {
         "subject": "A payment schedule table on an office desk",
@@ -142,8 +163,8 @@
       },
       "bullets": [
         "Part of the price is paid upfront.",
-        "Working capital can adjust the price.",
-        "Net debt can adjust it too."
+        "Working capital, money for daily operations, can adjust the price.",
+        "Net debt, borrowings minus cash, can adjust it too."
       ],
       "heading": "Lupin Ltd gets only part upfront",
       "fact": "F02 | The $40 million consideration is payable partly upfront, with the balance to be paid in tranches over the next two years, subject to customary working capital and net debt adjustments, Lupin said in an exchange filing. | Lupin shareholders | S01 | — | OK · values 01 02 1 2 40",
@@ -155,7 +176,7 @@
       "medium": "photo",
       "lockedCopy": {
         "heading": "Lupin Ltd gets only part upfront",
-        "dek": "The balance comes in instalments over the next two years. Shareholders can't count the full price as cash at the start."
+        "dek": "Shareholders see part paid first, with the rest in instalments over the next two years."
       },
       "blockFixed": true,
       "kicker": "Payment schedule",
@@ -166,24 +187,29 @@
         "ground": "#DDF4F2",
         "accent": "#9B1560"
       },
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-20-v2/assets/seedream/midday-2026-12-20-v2-s4.png"
+      ],
+      "src": "studio/carousels/midday-2026-12-20-v2/build/slide-4.png",
+      "frame": 0,
       "chromeColors": {
         "wm": "#1C1A4A",
         "brand": "#9B1560",
-        "swipe": "#1C1A4A",
+        "swipe": "#45437A",
         "wmBg": "#DDF4F2",
         "swipeBg": "#DDF4F2"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
       "component": "BODY 1",
       "cite": "F05",
       "who": "Brazilian customers",
-      "dek": "Brazilian customers will still be served through a separate local company after the transaction.",
+      "dek": "Lupin Ltd is selling Medquimica, and Brazilian customers will have a dedicated affiliate serving them.",
       "block": "para",
       "copy": [
-        "After the divestment, Lupin will continue to serve the Brazilian market through a dedicated local affiliate. Brazilian customers keep their supply."
+        "After the divestment, Lupin's Brazilian market presence continues through that local company."
       ],
       "picture": {
         "subject": "A pharmacy counter in Brazil with a local affiliate sign",
@@ -201,7 +227,7 @@
       "medium": "archive",
       "lockedCopy": {
         "heading": "Lupin Ltd keeps an affiliate in Brazil",
-        "dek": "Brazilian customers will still be served through a separate local company after the transaction."
+        "dek": "Lupin Ltd is selling Medquimica, and Brazilian customers will have a dedicated affiliate serving them."
       },
       "blockFixed": true,
       "kicker": "Brazil after the sale",
@@ -212,14 +238,19 @@
         "ground": "#F7FBFC",
         "accent": "#0B6B4F"
       },
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-20-v2/assets/seedream/midday-2026-12-20-v2-s5.png"
+      ],
+      "src": "studio/carousels/midday-2026-12-20-v2/build/slide-5.png",
+      "frame": 0,
       "chromeColors": {
         "wm": "#1C1A4A",
         "brand": "#0B6B4F",
-        "swipe": "#1C1A4A",
+        "swipe": "#45437A",
         "wmBg": "#F7FBFC",
         "swipeBg": "#F7FBFC"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -237,7 +268,7 @@
         "why": "The buyer's facility shows the company making the purchase.",
         "medium": "Photograph"
       },
-      "heading": "Biolab Farma Genericos Ltda is the direct buyer",
+      "heading": "Biolab Farma Genericos Ltda is the buyer",
       "fact": "F01 | Lupin Ltd agreed to sell its Brazilian subsidiary Medquimica Industria Farmaceutica Ltda to Biolab Farma Genericos Ltda, a wholly owned subsidiary of Biolab & Co, for $40 million on a cash-free and debt-free basis (announced 20 December 2026). | Lupin shareholders and Indian pharma investors | S01 | — | OK · values 01 1 20 2026 40 2015",
       "kind": "data-art",
       "pays": "It identifies which company sits on the other side of the transaction.",
@@ -245,7 +276,7 @@
       "layout": "diagonal",
       "medium": "3d",
       "lockedCopy": {
-        "heading": "Biolab Farma Genericos Ltda is the direct buyer",
+        "heading": "Biolab Farma Genericos Ltda is the buyer",
         "dek": "The announcement shows shareholders who owns the drug company making the purchase."
       },
       "blockFixed": true,
@@ -257,14 +288,19 @@
         "ground": "#EEE8FB",
         "accent": "#9B1560"
       },
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-20-v2/assets/seedream/midday-2026-12-20-v2-s6.png"
+      ],
+      "src": "studio/carousels/midday-2026-12-20-v2/build/slide-6.png",
+      "frame": 0,
       "chromeColors": {
         "wm": "#1C1A4A",
         "brand": "#9B1560",
-        "swipe": "#1C1A4A",
+        "swipe": "#45437A",
         "wmBg": "#EEE8FB",
         "swipeBg": "#EEE8FB"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -302,6 +338,11 @@
         "ground": "#DDF4F2",
         "accent": "#9B1560"
       },
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-20-v2/assets/seedream/midday-2026-12-20-v2-s7.png"
+      ],
+      "src": "studio/carousels/midday-2026-12-20-v2/build/slide-7.png",
+      "frame": 0,
       "chromeColors": {
         "wm": "#1C1A4A",
         "brand": "#9B1560",
@@ -309,7 +350,7 @@
         "wmBg": "#DDF4F2",
         "swipeBg": "#DDF4F2"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "end",
@@ -333,6 +374,8 @@
         "ground": "#F7FBFC",
         "accent": "#0B6B4F"
       },
+      "src": "studio/carousels/midday-2026-12-20-v2/build/slide-8.png",
+      "frame": 0,
       "chromeColors": {
         "wm": "#1C1A4A",
         "brand": "#0B6B4F",
@@ -340,7 +383,7 @@
         "wmBg": "#F7FBFC",
         "swipeBg": "#F7FBFC"
       },
-      "chromeBy": "engine-ground"
+      "chromeBy": "engine-pixels"
     }
   ],
   "structure": {
@@ -408,5 +451,12 @@
   "engineFields": true,
   "acronyms": [
     "CADE"
-  ]
+  ],
+  "artShelf": {
+    "bookmark": "none",
+    "why": "The flowers and hands of shots-13 fit the news best, but they fill the frame, so type would sit on busy art, and its peach field is resting after the 16 December post. The other pictures considered do not show a sale or a handover."
+  },
+  "editorOverrides": {
+    "stillCover": "both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the words sit over the moving part"
+  }
 }

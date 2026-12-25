@@ -1,0 +1,111 @@
+{
+  "export": "c045d05c15145d63751d8b709b70425a433b4ad3104c72b37935837dd46601cc",
+  "reader": "sonnet",
+  "at": "2026-12-25T10:27:08+00:00",
+  "what": "Lupin agreed to sell Medquimica, its Brazilian drug subsidiary owned since 2015, to Biolab Farma Genericos for $40 million, paid partly upfront and the rest over two years.",
+  "why": "The slides give no reason for the sale; they only set out the terms, the buyer, the approval needed and that Lupin will keep serving Brazil through a local affiliate.",
+  "soWhat": "As an investor, I would expect Lupin to receive up to about $40 million in stages, subject to adjustments and Brazil's antitrust approval, while still keeping a presence in that market.",
+  "score": 4,
+  "confusions": [
+    {
+      "slide": 8,
+      "line": "Indian pharma investors can see what stays local.",
+      "why": "I had to guess what 'what stays local' means, possibly the Brazil affiliate, and why that matters to Indian investors."
+    },
+    {
+      "slide": 2,
+      "line": "For Lupin Ltd shareholders, the buyer is Biolab Farma Genericos Ltda.",
+      "why": "I could not tell why the buyer is described as being the buyer \"for Lupin Ltd shareholders\". It reads as if shareholders are involved in the purchase or there is a different buyer for someone else, and I had to guess it simply means Biolab is buying Medquimica."
+    }
+  ],
+  "repeats": [],
+  "desk": {
+    "rule": "I checked clarity hardest, and slide 3's dek broke it by suggesting shareholders gain exposure from a business being sold.",
+    "slide3": "Painted lupin spikes before blurred pharmacy shelves repeat the cover's flowers above the words, and every line reads in full.",
+    "figures": [
+      {
+        "slide": 2,
+        "figure": "$40 million",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "2015",
+        "fact": "F01",
+        "ok": true
+      }
+    ],
+    "fixes": [],
+    "clearer": [
+      {
+        "slide": 8,
+        "set": {
+          "dek": "For Indian pharma investors: Lupin Ltd keeps serving Brazil through a local affiliate."
+        }
+      },
+      {
+        "slide": 2,
+        "set": {
+          "body": [
+            "Lupin Ltd has owned its Brazilian arm, Medquimica, since 2015. Shareholders now have a buyer for it: Biolab Farma Genericos Ltda."
+          ]
+        }
+      }
+    ],
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Figures, names and buyer match the pack; only the shareholder phrasing about the buyer could read more clearly."
+  },
+  "freshness": {
+    "elements": [
+      "two hands passing a flower bouquet, flat illustration, lower half of cover",
+      "date kicker above a three-line headline, upper left of cover",
+      "white text box laid over the cover art",
+      "cleanroom production line photo in an upper band above headline",
+      "painted lupin spikes over a blurred pharmacy shelf strip",
+      "headline over a three-row ruled list on a light ground",
+      "ledger sheet photo strip at the foot",
+      "pharmacy counter handover photo in an upper band",
+      "headline and body above a factory yard photo at the foot",
+      "office tower and tree photo in an upper band"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "Nothing is resting, and the lupin bouquet world reads clearly apart from the recent posts."
+  },
+  "recheck": {
+    "slides": [
+      2
+    ],
+    "first": "190bd06b154d3d52"
+  },
+  "files": {
+    "01.png": "4a1189e05369126298001a88fc2e003a0111a476fa463a2346659c87c5ec547d",
+    "02.png": "0f3c6c24f81e1e2b8dda6229c26f4f375c8bf8f5af53990b11586e98da8b42fc",
+    "03.png": "d58d04fce80b178a8e31794b96e990d7b4ba363a85e8e3174055fe7463a5911d",
+    "04.png": "fd508485658a12f80d88f9fbfa2936cd1e50735c0e9ae6f0436414d8e46f9e5c",
+    "05.png": "6ccfbfa41f6c0d2eb53b725d372ce40f7776a679ae89ee9bae9a9ea7cc347bac",
+    "06.png": "cdb6cbbd3ecd7d61616d5acf57b575942e8a608444ecaad25e0a4b6383d08606",
+    "07.png": "8770b1759e07adc3c32ec630f44b0881bece782eebe5f86178fca4901698c438",
+    "08.png": "e14b6f3f0bdc2e7de6f76c65e176a0a39000652d448255b7f90354186e5f06f1"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "9c22369e3bdce37c",
+    "3": "657aee271fee12c9",
+    "4": "71bc04682c0789e8",
+    "5": "2cebd41b5ec27ea0",
+    "6": "295737c83b9e1fe9",
+    "7": "7d32b1ae37740802",
+    "8": "61288a98ce917158"
+  },
+  "facts": {
+    "F01": "ef530a27265c2373",
+    "F02": "ff98a3c6cde7fc44",
+    "F03": "e6391c0a4a12665a",
+    "F04": "5ebbe2d46b139838",
+    "F05": "1b44804e663c51ba"
+  },
+  "rules": 1
+}
