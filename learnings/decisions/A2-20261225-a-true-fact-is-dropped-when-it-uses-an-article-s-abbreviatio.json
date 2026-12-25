@@ -7,6 +7,13 @@
    "key": "f5b1cce79cd820c6",
    "reason": "Sent to the thread: Find the next token and call leaks",
    "finding_commit": "467996d88e1b84443ce2becd1f6f56ecb4080d79"
+  },
+  {
+   "at": "2026-12-25T20:27:42+00:00",
+   "status": "ACCEPTED",
+   "key": "f5b1cce79cd820c6",
+   "reason": "Taken as sent; in PR 693, not merged yet",
+   "finding_commit": "1c3b333b7c1858d46e7f6c5e7fb333a8c8f602dd"
   }
  ]
 }
