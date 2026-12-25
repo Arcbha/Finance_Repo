@@ -1,0 +1,189 @@
+{
+  "export": "7384d00fe4a95565b8851fc10628cc3bdd72b2f0909c26029534579f222cc6e4",
+  "reader": "sonnet",
+  "at": "2026-12-25T21:58:49+00:00",
+  "what": "NSE, the stock exchange, now has more than 14 crore registered investors, with the latest 1 crore joining in eight months.",
+  "why": "The slides give no real reason; they only say more people are joining the share market as part of a years-long rise in registrations.",
+  "soWhat": "I am part of a fast-growing and younger pool of investors, and individuals own about a fifth of NSE-listed market value directly and through mutual funds, but the slides don't say what I should do with this.",
+  "confusions": [
+    {
+      "slide": 3,
+      "line": "The middle age was 38 years in FY20. Now 37.6% of registered investors are below 30, as of October 2026.",
+      "why": "It gives the old median age and then switches to the share of investors under 30, so the two cannot be compared. 'Middle age' also reads like the life stage, and FY20 is not explained."
+    },
+    {
+      "slide": 3,
+      "line": "Follow The Rupee Magazine to understand who owns listed shares.",
+      "why": "A sign-off appears in the middle of the story and raises ownership, which nothing before it had set up, so I wondered if the carousel had ended."
+    },
+    {
+      "slide": 4,
+      "line": "Total client codes (each broker's investor account) rose from 27 crore in September 2026, so one person can hold several.",
+      "why": "The sentence says what the figure rose from but not what it rose to, so I had to take that from the headline. 'So one person can hold several' does not follow from the rise."
+    },
+    {
+      "slide": 5,
+      "line": "In rupees: add up what all the shares held by holders of NSE-listed shares are worth.",
+      "why": "The wording is circular ('shares held by holders of ... shares'), and I had to reread it to see that it means the total value of all listed shares."
+    },
+    {
+      "slide": 5,
+      "line": "NSE-listed shares reach ₹508.3 lakh crore in value",
+      "why": "The story jumps from investor numbers and accounts to market value without saying how they are connected."
+    },
+    {
+      "slide": 6,
+      "line": "Registrations grew at a compound annual growth rate of 24.3% since end-FY21.",
+      "why": "'Compound annual growth rate' and 'end-FY21' are not explained for a newcomer."
+    },
+    {
+      "slide": 8,
+      "line": "NSE investors can see how mutual funds fit into the ownership count.",
+      "why": "I could not tell whether this promises a future post, points back to slide 7 or refers to something investors can check themselves."
+    }
+  ],
+  "repeats": [
+    {
+      "slides": [
+        1,
+        2
+      ],
+      "figure": "1 crore in eight months; 14 crore investors",
+      "why": "Slide 2 tells the cover's news again and adds only that the investors are Indian retail investors and that the exchange says more people are joining."
+    },
+    {
+      "slides": [
+        1,
+        6
+      ],
+      "figure": "1 crore in six to eight months",
+      "why": "The pace of adding a crore is told again, with only the lower end of six months being new."
+    }
+  ],
+  "score": 3,
+  "freshness": {
+    "elements": [
+      "painted crowd holding an orange cloth overhead, filling the cover's lower half",
+      "looping video cover over a painted illustration",
+      "kicker date line above a three-line headline, upper left",
+      "picture band along the foot of the slide under text",
+      "picture band across the top under the wordmark",
+      "centred headline and body with round badge under the picture, slide 3",
+      "candid photo of people at everyday tasks on body slides",
+      "dusk office tower photo band at the foot, slide 5",
+      "text-only closing slide with logo lockup"
+    ],
+    "resting_hits": [
+      {
+        "slide": 8,
+        "element": "text-only closing slide with logo lockup",
+        "instead": "Close on the cover's crowd folding the orange cloth, with the words above."
+      }
+    ],
+    "verdict": "FAIL",
+    "why": "Slide 8 repeats the resting text-only closing slide with logo lockup."
+  },
+  "desk": {
+    "figures": [],
+    "fixes": [
+      {
+        "slide": 2,
+        "change": "Replace the repeated cover news with the regional split, and give the exchange's full name.",
+        "set": {
+          "headline": "North India supplied 40% of NSE's latest additions",
+          "dek": "National Stock Exchange of India now has more than 14 crore Indian retail investors registered.",
+          "body": [
+            "North India made up 40% of the 1 crore added in eight months."
+          ]
+        }
+      },
+      {
+        "slide": 5,
+        "change": "Remove the circular wording and connect market value to the investor story.",
+        "set": {
+          "dek": "Investor growth came alongside market growth. This totals what holders of NSE-listed shares own.",
+          "body": [
+            "That total is called market capitalisation.",
+            "It grew 14.7% a year over the five years to December 17, 2026."
+          ]
+        }
+      },
+      {
+        "slide": 6,
+        "change": "Replace the queue picture with one showing recognisably Indian people registering in an Indian setting."
+      }
+    ],
+    "clearer": [
+      {
+        "slide": 3,
+        "set": {
+          "body": [
+            "The median, or midpoint, age was 38 years in financial year FY20.",
+            "As of October 2026, 37.6% of registered NSE investors are below 30."
+          ]
+        }
+      },
+      {
+        "slide": 4,
+        "set": {
+          "body": [
+            "Client codes are investor accounts with brokers.",
+            "They rose from 27 crore in September 2026 to 28 crore by December 17, 2026."
+          ]
+        }
+      },
+      {
+        "slide": 6,
+        "set": {
+          "body": [
+            "Registrations grew 24.3% a year, compounded, since financial year FY21 ended.",
+            "Adding a crore now takes six to eight months."
+          ]
+        }
+      },
+      {
+        "slide": 8,
+        "set": {
+          "dek": "NSE investors, remember: the individual ownership count includes shares held through mutual funds."
+        }
+      }
+    ],
+    "slide3": "A young woman grips the cover's orange cloth in a top band, and every centred line below reads in full.",
+    "rule": "Full listed names were checked hardest; slides 1 to 8 never spell out National Stock Exchange of India.",
+    "voice": "PASS",
+    "verdict": "FIX",
+    "why": "Figures and dates hold, but slide 2 repeats the cover, slide 5 is circular, and slide 6's picture misfits India."
+  },
+  "motion": {
+    "review": "pass: The orange cloth ripples gently along its folds, while the crowd, background and text hold still."
+  },
+  "files": {
+    "01.mp4": "5a9d8628762dc6a24229529907ca09db16a2c4d05ac6fd16f9e1012b9e765b11",
+    "02.png": "dc17c24df15d9d0b948d5794742c977cc32d0c6533bbc41221acb1236964aee0",
+    "03.png": "8a5cf6d43b3e09eaaa0f276f3e4b6053c8c77384e585b922ae92b55cbc5309ee",
+    "04.png": "6b663bf699db6e96914defef2151552b698e007ba442d0f47bd10ad4fcf00004",
+    "05.png": "8e4379aed8de5e132d7f74b342fe056d8048706d1a26b9b180aefea6bf95f2e2",
+    "06.png": "0f2d35687a83d846766305edb8db5544ad6d286be80ae091982733ddd227bded",
+    "07.png": "06136ccf2361b4ec41ff9b25ab75fde648ade513efc6b1c6f5b389cd1129bba6",
+    "08.png": "75353cc5453974818f4540c0e9c5b949d092dca28dadfd3f37dfa1767fa719da"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "e96ec999c3f7db83",
+    "3": "1bb7beb04067c18f",
+    "4": "0ddc867af5dfc229",
+    "5": "108fe09632734511",
+    "6": "c550c21d50504a4e",
+    "7": "5ff81e198134330d",
+    "8": "45c21fc6a5cdf6a6"
+  },
+  "facts": {
+    "F01": "e66b443f87cec310",
+    "F02": "95e3d93868a9689b",
+    "F03": "872428776b547ac4",
+    "F05": "d0cbfacbab563d8f",
+    "F09": "f68a8bbf860c9054",
+    "F10": "dfe672cfec8e9aa1"
+  },
+  "rules": 1
+}

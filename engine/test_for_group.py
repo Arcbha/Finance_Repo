@@ -53,3 +53,18 @@ def test_a_group_in_the_reviews_own_words_goes_inside_too():
     said = group_inside("For gold borrowers, costlier pledged gold can ease the risk of auction. JPMorgan still expects weaker prices.", "borrowers")
     assert said.startswith("What matters to gold borrowers: Costlier pledged gold") and said.endswith("weaker prices.")
     assert not [e for e in errs("Gold rose today", said, "gold borrowers") if "opening" in e]
+
+
+def test_a_group_the_post_names_elsewhere_is_not_forced_into_the_line():
+    """"What matters to shareholders: Friday brought a 0.51% fall" was code's sentence, and the reader stopped at it (evening-2026-12-19-v2, E-404)"""
+    from repair_round import group_inside, group_told
+    here = {"heading": "Patanjali Foods closed at ₹311.40 on Friday", "copy": ["Friday’s close was below the buyback price."]}
+    line = "For shareholders, Friday, 18 December brought a 0.51% fall from Thursday’s ₹313 close."
+    told = {"slides": [{"title": "₹965 crore on hold", "dek": "Shareholders now have to wait."}, here]}
+    alone = {"slides": [{"title": "₹965 crore on hold", "dek": "The company will wait."}, here]}
+    assert group_inside(line, "shareholders", told, 2) == "Friday, 18 December brought a 0.51% fall from Thursday’s ₹313 close."
+    assert group_inside(line, "shareholders", alone, 2).startswith("What matters to shareholders: Friday")
+    assert group_told(told, 2, "shareholders") and not group_told(alone, 2, "shareholders")
+    s = {**here, "dek": "Friday brought a fall.", "who": "shareholders", "fact": "₹311.40"}
+    assert any("affected group" in x for x in edition.copy_errors(2, s))
+    assert not any("affected group" in x for x in edition.copy_errors(2, {**s, "whoTold": True}))

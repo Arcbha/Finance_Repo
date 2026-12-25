@@ -6658,6 +6658,29 @@
      "to": "#BFEAE6"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-20-v3",
+   "kind": "carousel",
+   "at": "2026-12-25T21:55:58Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[4].layout",
+     "from": "split-horizontal",
+     "to": "diagonal"
+    },
+    {
+     "path": "slides[5].layout",
+     "from": "full-bleed-caption",
+     "to": "stack-top-left"
+    },
+    {
+     "path": "slides[6].layout",
+     "from": "quote-portrait",
+     "to": "diagonal"
+    }
+   ]
   }
  ],
  "Text fits its box": [

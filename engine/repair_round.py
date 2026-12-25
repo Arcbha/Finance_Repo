@@ -1408,10 +1408,31 @@ def print_reviewer_words(d, spec, per_slide):
         if not why:
             notes[n] = "; ".join(x for x in (notes.get(n), note + " in the review's own words") if x)
             whole |= set() if rest else {n}
+    for n, s in enumerate(spec["slides"], 1) if notes else ():     # a look is bought anyway: code's old opening goes with it (E-404)
+        m = re.match(r"What matters to ([^:]{3,60}): (?=\S)", str(s.get("dek") or ""))
+        if m and (group_told(spec, n, m[1]) or group_named_here(s, s["dek"][m.end():], m[1])):
+            same = (s.get("lockedCopy") or {}).get("dek") == s["dek"]
+            s["dek"], s["whoTold"] = s["dek"][m.end():], True
+            if same:
+                s["lockedCopy"]["dek"] = s["dek"]
+            notes[n] = "; ".join(x for x in (notes.get(n), "the dek's “What matters to …” opening goes") if x)
+            whole |= {n} if n not in per_slide else set()
     return notes, whole
 
 
-def group_inside(dek, who):
+def group_named_here(s, dek, who):
+    import edition
+    return edition.group_named(edition.norm(who), {**s, "dek": dek})
+
+
+def group_told(spec, n, who):
+    """another slide of the post names the group, so this one need not be bent to do it (E-404)"""
+    import grammar
+    others = [slide.get(f) for k, slide in enumerate(spec["slides"], 1) if k != n for f in ("title", "heading", "dek", "copy", "items", "bullets", "line")]
+    return group_named_here({}, " · ".join(map(str, grammar.words_of(others))), who)
+
+
+def group_inside(dek, who, spec=None, n=0):
     """the review's own "For Indian pharma investors: Lupin Ltd keeps serving Brazil …" with the group inside the sentence, as the who
     rule wants it. The line was right and was refused for its opening alone, twice, so the reader's question stood through three looks
     and the post ended needs-repair (midday-2026-12-20-v2, E-319)"""
@@ -1424,6 +1445,10 @@ def group_inside(dek, who):
     if not m:
         return dek
     rest = dek[m.end():]
+    # "What matters to shareholders: Friday brought a 0.51% fall" says of a price what the review never said, and the reader stopped at it.
+    # With the group named on the slide or on another one, the opening just goes (evening-2026-12-19-v2, E-404)
+    if spec and (group_told(spec, n, who or m[1]) or group_named_here(spec["slides"][n - 1], rest, who or m[1])):
+        return rest[0].upper() + rest[1:]
     return f"What matters to {who if m[1].lower() == who.lower() else m[1]}: {rest[0].upper() + rest[1:]}"
 
 
@@ -1470,7 +1495,7 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
     every confirmed fact beside it. Its "closed at ₹349.80 on 18 December" was refused because slide 6 cites another fact, and the
     writer model asked instead got the slide refused again (test 52, E-305)"""
     import slide_build
-    s = spec["slides"][n - 1]
+    s, who = spec["slides"][n - 1], ""
     if n == 1:
         now = cover_lines(cover["option"])
         patch = {k: v for k, v in patch.items() if v != now.get(k)} if isinstance(patch, dict) else None
@@ -1496,7 +1521,7 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
             small = re.match(r"(The|A|An|This|It|Its|Their|Your|Shares|New|Rising)\b", rest)
             patch = {**patch, "dek": f"For {who}, {rest[0].lower() + rest[1:] if small else rest}"}
         if theirs and isinstance(patch.get("dek"), str):
-            patch = {**patch, "dek": group_inside(patch["dek"], who)}
+            patch = {**patch, "dek": group_inside(patch["dek"], who, spec, n)}
             if s.get("type") == "end":
                 patch["dek"] = on_follow_slide(s, patch["dek"])
         # "fell 8%" without "of what" is code's to finish, as in the first draft: slide 3 lost three answers to it (E-166)
@@ -1525,6 +1550,8 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
     before, old = {**complaints(spec, n, pack), **writing(spec, n)}, json.loads(json.dumps(s))
     new = repair.numbers(clean) - repair.numbers(printed(s)) - repair.numbers(sources)
     repair.apply(s, clean)
+    if theirs and who and group_told(spec, n, who):
+        s["whoTold"] = True                    # read by edition.copy_errors
     follow_fields(s, clean)
     for fid, text in more.items():             # the figure's own fact goes on the slide's record, as gift_nifty.py does with F90
         if new & repair.numbers(text):

@@ -1,32 +1,54 @@
 {
- "at": "2026-12-25T20:53:08+00:00",
- "req": "build-20261226-015105-midday-2026-12-20-v3",
- "attempt": "51845411386.1",
- "asked": false,
+ "at": "2026-12-25T22:00:02+00:00",
+ "req": "build-20261226-023043-midday-2026-12-20-v3",
+ "attempt": "51853029797.1",
+ "asked": true,
  "stages": {
-  "render": {
+  "review": {
    "status": "done",
    "fixed": [
-    "slide 1: chrome ink #000000 on the header band (10.0:1), footer left off: no ink reads on the picture there"
+    "slide 3: the follow line in its plain form; copy rewritten in the review's own words",
+    "slide 2: dek rewritten in the review's own words",
+    "slide 5: dek, copy rewritten in the review's own words",
+    "slide 6: copy rewritten in the review's own words",
+    "slide 8: dek rewritten in the review's own words"
    ],
    "left": [
     {
      "owner": "art or engine",
-     "slide": null,
-     "what": "Artwork 60/40 · artwork share 30% of the last 10 posts (want ≥ 60%): this post takes a bookmark picture (74 unused; schedule.py art taste/auto/choose → art use)",
+     "slide": 8,
+     "what": "seen in recent posts: do not show text-only closing slide with logo lockup; show Close on the cover's crowd folding the orange cloth, with the words above.",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 4,
+     "what": "reader: “Total client codes (each broker's investor account) rose from 27 crore in September 2026, so one person can hold several.” — The sentence says what the figure rose from but not what it rose to, so I had to take that from the headline. 'So one person can hold several' does not follow from the rise. [repair refused: adds: 28 crore appears in both ‘NSE trading accounts cross 28 crore’ and ‘Total client codes with the National Stock E’]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 2,
+     "what": "desk: Replace the repeated cover news with the regional split, and give the exchange's full name. [repair refused: paragraph repair must preserve nonempty lines]",
+     "drop": []
+    },
+    {
+     "owner": "picture",
+     "slide": 6,
+     "what": "desk: Replace the queue picture with one showing recognisably Indian people registering in an Indian setting. [no new picture: other findings are open]",
      "drop": []
     }
    ],
-   "asked": false,
+   "asked": true,
    "retry": false,
    "seen": {
-    "01.png": "92e59638b75c0178d006b9d2d932171aa5bb9441e195c3ffc680d8a5f1a86c43",
+    "01.mp4": "5a9d8628762dc6a24229529907ca09db16a2c4d05ac6fd16f9e1012b9e765b11",
     "02.png": "dc17c24df15d9d0b948d5794742c977cc32d0c6533bbc41221acb1236964aee0",
     "03.png": "8a5cf6d43b3e09eaaa0f276f3e4b6053c8c77384e585b922ae92b55cbc5309ee",
     "04.png": "6b663bf699db6e96914defef2151552b698e007ba442d0f47bd10ad4fcf00004",
-    "05.png": "ddb37d447237172e1de0ae8e1f2a776c5b739967ea2d457417af682e1fcf0908",
-    "06.png": "429dd0e3eea81948035f14e14297cf6993c34d399708cec2e4481083d798ca1b",
-    "07.png": "21144cbbf3e6cb85ad6e4c2acb49c5a2fee18003335073e972d2932afae53b3d",
+    "05.png": "8e4379aed8de5e132d7f74b342fe056d8048706d1a26b9b180aefea6bf95f2e2",
+    "06.png": "0f2d35687a83d846766305edb8db5544ad6d286be80ae091982733ddd227bded",
+    "07.png": "06136ccf2361b4ec41ff9b25ab75fde648ade513efc6b1c6f5b389cd1129bba6",
     "08.png": "75353cc5453974818f4540c0e9c5b949d092dca28dadfd3f37dfa1767fa719da"
    },
    "pictures": []

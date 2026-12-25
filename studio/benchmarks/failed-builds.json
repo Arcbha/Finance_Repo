@@ -1200,6 +1200,16 @@
    "cause": "studio/previews/carousels/midday-2026-12-20-v3/ (8 slides) + studio/previews/index.json; ✗ Header contrast (pixels); ✗ Artwork 60/40 repair failed left: art or engine: Artwork 60/40 · artwork share 30% of the last 10 posts (want ≥ 60%): this post takes a bookmark picture (74 unused; schedule.py art taste/auto/choose → art use) ◌ Cover moves ✗ Artwork 60/40 ◌ Sameness review",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-015108-evening-2026-12-25-v2",
+   "slug": "evening-2026-12-25-v2",
+   "at": "2026-12-26T02:51:57+05:30",
+   "stage": "slides",
+   "commit": "ac14d8b9a8ecb2b29efd759e1e205a03e9361b4f",
+   "cause": "slide 5 as written: {\"kicker\": \"Two margin measures\", \"heading\": \"EQT-backed Straive reports a higher adjusted profit margin\", \"dek\": \"For FY26, the company's profit as a share of sales was higher on",
+   "outage": false,
+   "testable": true
   }
  ]
 }
