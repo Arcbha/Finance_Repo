@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-a-repeated-figure-is-cut-from-sentences-that-need-it",
+ "history": [
+  {
+   "at": "2026-12-25T19:24:55+00:00",
+   "status": "VERIFIED",
+   "main_commit": "43fa35e6ebcf50f20afae5ca4defc4586f92a210",
+   "reason": "Rerun on this commit with actual saved slides (echo_sweep.py): 492 slides, 13 changed, against 33 on the first merge examined and 15 after E-387. All 13 were read: each figure removed is still in that slide's heading or dek, and no sentence is broken. The last broken line ('The counts all of the tax', midday-2026-12-01 slide 3) is now left whole. test_a2_figure_removal.py passes. Not proven: a new paid build. Measured saving: none in tokens.",
+   "after": 4
+  }
+ ]
+}
