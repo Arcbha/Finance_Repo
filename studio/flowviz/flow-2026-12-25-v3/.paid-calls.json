@@ -1,0 +1,24 @@
+{
+ "words-339840a6c2485d2ba4d5": {
+  "step": "words",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T18:31:39+00:00",
+  "req": "build-20261225-232842-flow-2026-12-25-v3",
+  "attempt": "51828932979.1",
+  "reply": [
+   "{\"title\": [\"Vodafone Idea loses ₹50.3\", \"for every ₹100 that comes in\"], \"about\": \"For every ₹100 of sales, Vodafone Idea spends ₹53 on other running costs and ₹5.1 on staff. Depreciation, interest and other charges take ₹92.2, and the company ends with a loss of ₹50.3. The loss was ₹48.7 a year ago, and the company's customers and investors are the ones who feel it.\"}",
+   {
+    "input_tokens": 323,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 106,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ }
+}
