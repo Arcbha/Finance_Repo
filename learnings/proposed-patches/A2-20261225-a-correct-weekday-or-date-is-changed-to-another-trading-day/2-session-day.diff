@@ -1,0 +1,38 @@
+diff -ru -x __pycache__ a/engine/fact_pack.py b/engine/fact_pack.py
+--- a/engine/fact_pack.py	2026-12-25 17:57:16.840728483 +0000
++++ b/engine/fact_pack.py	2026-12-25 17:57:16.860904613 +0000
+@@ -431,6 +431,12 @@
+ SPECIAL = re.compile(r"(?i)\bmuhurat|\bspecial (?:live )?(?:trading )?session|\bbudget day")
+ 
+ 
++# "₹" alone is a profit, a plant or a tax take: a price needs a traded thing. A day beside "said" is the day it was said
++PRICED = re.compile(MARKET.pattern.removesuffix("|₹"), re.I)
++SPOKEN = re.compile(r"(?i)\b(?:said|says|told|announced|informed|reported|disclosed|approv\w+|signed|clear(?:ed|ance)|filed|launched)(?: \w+){0,3}? (?:on|late|early)?\s*$")
++OPEN_ANY_DAY = re.compile(r"(?i)\b(?:dubai|abu dhabi|saudi|tadawul|gulf|israel\w*|egypt\w*|bitcoin|crypto\w*|ether(?:eum)?|futures|retail (?:market|price)s?|jewell\w+)\b")
++
++
+ def last_shut(source):
+     """the last session that was over when the article came out, by the trading calendar; None while a session ran or without a time"""
+     import market_gate
+@@ -454,10 +460,10 @@
+     printed, meant, out, end = days_in(source.split("\n", 2)[-1]), last_shut(source), "", 0
+     for part in CLAUSE.finditer(text):
+         said = part[0]                                    # one clause: "lifts on 29 December, after the stock gained 420%" dates no price
+-        if not (TRADED.search(said) and MARKET.search(text)) or NOT_TRADED.search(said):
++        if not (TRADED.search(said) and PRICED.search(text)) or NOT_TRADED.search(said) or OPEN_ANY_DAY.search(said):
+             continue
+         for m in TRADE_DAY.finditer(said):
+-            if OTHER_DAY.search(said[:m.start()]):
++            if OTHER_DAY.search(said[:m.start()]) or SPOKEN.search(said[:m.start()]):
+                 continue
+             d, mon, y = m["d"] or m["d2"], m["m"] or m["m2"], m["y"] or m["y2"]
+             ahead = False
+@@ -472,6 +478,8 @@
+             else:
+                 want = next(i for i, w in enumerate(WEEK) if w.startswith(m["w"].lower()))
+                 day, own = date.fromordinal(at.toordinal() - (at.weekday() - want) % 7), False
++            if d and not own and day < at and re.search(rf"(?i)\blast {WEEK[day.weekday()]}\b", source):      # the article says "last Friday": that day it is
++                continue
+             if not own and 4 <= (at - day).days <= 7:
+                 # nobody writes "on Friday" on a Thursday for a day six days ago. The day after the article is what was typed: shut, so no close
+                 after = date.fromordinal(day.toordinal() + 7)
