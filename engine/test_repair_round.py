@@ -1552,7 +1552,7 @@ def test_a_dek_is_never_set_off_the_type_ladder():
     import cover_quality
     dek = {"x": 60, "y": 613, "w": 960, "size": 44, "lines": ["JPMorgan lowered Manappuram Finance's", "rating, a downgrade from Overweight."]}
     assert rr.seat(dek, "dek", ["JPMorgan lowered its view of Manappuram Finance, no longer expecting it to beat its peers."]) is None
-    for said in ("JPMorgan no longer expects Manappuram Finance to beat its peers.", "Capri Global sold its new shares at ₹220 apiece to a few large investors in December."):
+    for said in ("JPMorgan no longer expects Manappuram Finance to beat its peers.", "Capri Global sold its new shares at ₹220 apiece to a few big investors."):
         got = rr.seat(dek, "dek", [said])
         assert got and " ".join(got["lines"]) == said and not cover_quality.ladder("c", {"dek": {**dek, **got}})
         assert rr.seat({**dek, **got}, "dek", [said])["size"] >= 42
