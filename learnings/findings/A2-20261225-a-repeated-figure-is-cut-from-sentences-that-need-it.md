@@ -7,8 +7,8 @@ category: financial accuracy
 main_commit: 288d2650
 status: open
 created: 2026-12-25T17:58:28+00:00
-updated: 2026-12-25T17:58:28+00:00
-revision: 1
+updated: 2026-12-25T18:05:56+00:00
+revision: 2
 ---
 ## Problem
 When a slide's heading or second line already has a figure, `slide_build.heading_echo` deletes that figure from the body. It does this even where the sentence cannot stand without it, and it reads "₹1 lakh crore" as "₹1 lakh" plus a loose "crore". The slide then prints a broken or false line.
@@ -33,6 +33,8 @@ When a slide's heading or second line already has a figure, `slide_build.heading
 The first case reached a paid look, which failed it (8,533 Sonnet tokens). Saved posts hold about 50 lines with "lakh crore".
 
 **Already covered elsewhere:** E-349 refuses such a hole in a repair, not in the first slide words. E-378 and E-382 in open PR 677 cover "crossed as of" and "worth rupees". The Vedanta line and all "lakh crore" lines still break with PR 677 applied (branch head 1597635d).
+**Revision 2, checked on your branch at 6894ddc7, before the merge.** All my cases for this finding pass. I also ran `heading_echo` on the actual saved words of 493 slides. It changed 33 slides before your fix and 15 after. One changed line is still broken: midday-2026-12-01 slide 3, "The 27% counts all of the tax" becomes "The counts all of the tax". A figure straight after "The" that is followed by a verb is the subject and cannot leave (`may_go`, the `OWNER_WORD` branch). The other 14 changes read whole or drop a whole line.
+
 ## Root cause
 The figure is cut first, and a list of known broken endings is then searched. Every new verb needs a new entry. "Lakh crore" is missing from the unit pattern.
 ## Reproduction

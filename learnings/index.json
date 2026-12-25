@@ -1,9 +1,9 @@
 {
  "schema": 1,
  "totals": {
-  "ADAPTED": 2,
+  "ADAPTED": 1,
   "REVIEWED": 1,
-  "SUBMITTED": 3
+  "SUBMITTED": 4
  },
  "findings": [
   {
@@ -90,7 +90,7 @@
    "title": "A repeated figure is cut from sentences that need it",
    "area": "engine/slide_build.py",
    "priority": "P0",
-   "status": "ADAPTED",
+   "status": "SUBMITTED",
    "owner": "account-1",
    "decision": "ADAPTED",
    "reason": "Our fix (E-387) cuts a figure only where the sentence is whole without it, so no list of verbs is needed. Taken from the patch: lakh crore is one unit.",
@@ -98,15 +98,19 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T17:58:28+00:00",
-   "updated_at": "2026-12-25T18:01:41+00:00",
-   "revision": 1,
-   "key": "816a65bf000ebbb8",
+   "updated_at": "2026-12-25T18:05:56+00:00",
+   "revision": 2,
+   "key": "8a52b5e3e3f61006",
    "files": {
     "tests": [
      "tests/A2-20261225-a-repeated-figure-is-cut-from-sentences-that-need-it/test_a2_figure_removal.py"
     ],
     "patches": [
      "proposed-patches/A2-20261225-a-repeated-figure-is-cut-from-sentences-that-need-it/1-figure-removal.diff"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261225-a-repeated-figure-is-cut-from-sentences-that-need-it/echo_results.json",
+     "benchmarks/A2-20261225-a-repeated-figure-is-cut-from-sentences-that-need-it/echo_sweep.py"
     ]
    },
    "events": [
@@ -124,6 +128,11 @@
      "status": "ADAPTED",
      "at": "2026-12-25T18:01:41+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-25T18:05:56+00:00",
+     "by": "account-2"
     }
    ]
   },

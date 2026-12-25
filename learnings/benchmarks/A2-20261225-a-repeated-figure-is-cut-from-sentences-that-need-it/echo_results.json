@@ -1,0 +1,18 @@
+{
+ "inputs": "actual saved words of 493 slides",
+ "before": {
+  "commit": "1597635d",
+  "slides_changed": 33
+ },
+ "after": {
+  "commit": "6894ddc7",
+  "slides_changed": 15,
+  "lines_left_broken": 1,
+  "broken": {
+   "post": "midday-2026-12-01",
+   "slide": 3,
+   "was": "The 27% counts all of the tax, before refunds.",
+   "now": "The counts all of the tax, before refunds."
+  }
+ }
+}
