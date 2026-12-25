@@ -7,9 +7,11 @@ category: preventable production failure
 main_commit: bfa97944
 status: open
 created: 2026-12-25T20:20:40+00:00
-updated: 2026-12-25T20:20:40+00:00
-revision: 1
+updated: 2026-12-25T20:43:40+00:00
+revision: 2
 ---
+**Update, 26 December 02:15 IST: PR 691 (E-399) answers this post another way.** Replayed on main 4f4f59f7 with the actual saved slide: the reviewer's dek is now printed with the lost clause put back ("This one is repaid in 2036; its yield is the return."), and slide 4 has no open finding. A tested patch that takes the year out instead is attached as a reserve. It is not needed now. Use it only if a slide with a locked headline stops again on a year.
+
 ## Problem
 The reviewer asked one thing of slide 4: say what "2036" means. The answer needs a sentence, the slide is at its 50-word limit, and the headline that still says "2036" may not be changed. Every repair is refused and the build stops. Another attempt starts from the same place.
 
@@ -37,6 +39,6 @@ Then the normal recheck judges it. Never do this to an amount, a percentage or a
 ## Risks
 The headline becomes less exact: it no longer says which bond. The body should then name it, or the fact should stay general. Whether a reader accepts it needs a real review.
 ## Offline test results
-Replay only. No patch. **Tried and dropped:** joining DeepSeek's extra line to the paragraph. Both answers then pass, but code shortens the slide to 50 words by cutting exactly the added explanation, so the question stays open behind a "rewritten" note.
+The reserve patch: on the saved post the repair step ends with nothing open. Full suite on 259bf3c8: 1,895 passed, 3 skipped. Of 274 different saved reader questions, this is the only one of its kind, so its reach is small. It was not tested together with PR 691. **Tried and dropped:** joining DeepSeek's extra line to the paragraph. Both answers then pass, but code shortens the slide to 50 words by cutting exactly the added explanation, so the question stays open behind a "rewritten" note.
 ## Related
 E-195, E-347, E-385.

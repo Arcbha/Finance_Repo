@@ -1,0 +1,147 @@
+diff --git a/engine/repair_round.py b/engine/repair_round.py
+index 5360696..91fab22 100644
+--- a/engine/repair_round.py
++++ b/engine/repair_round.py
+@@ -1507,6 +1507,54 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
+     return f"{', '.join(clean)} rewritten", ""
+ 
+ 
++# "what 2036 refers to", "explain what 2036 means": the reader stops at a year that only names a thing ("the 2036 bond")
++ASKS_YEAR = re.compile(r"(?i)\b(?:what|explain)\s+(?:the\s+)?['\"‘“]?(20\d\d)['\"’”]?(?:\s+(?:refers?|means?|stands|is)\b|\s*[.,;]|$)")
++
++
++def without_year_name(line, year, fact):
++    """"as 2036 bond yield rises" → "as India's bond yield rises": the year goes, and the owner the fact gives that very thing takes its place.
++    A year behind "in", "by" or a month is a date, never a name, and stays"""
++    owner = re.search(rf"((?:[A-Z][\w&.-]*\s)*[A-Z][\w&.-]*['’]s)\s+(?:[^\s,;.]\S*\s+){{0,3}}{year}\s+([a-z]+)", fact)
++
++    def put(m):
++        before, noun = line[:m.start()].split(), m["noun"]
++        last = before[-1].lower().strip("“\"'(") if before else ""
++        if not re.search(rf"\b{year}\s+{re.escape(noun)}", fact) or re.fullmatch(r"in|by|of|from|since|until|till|to|for|and|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*|\d+,?", last):
++            return m[0]
++        if owner and owner[2] == noun and not re.search(r"['’]s$|^(?:the|a|an|this|that|its|their|his|her)$", last):
++            return f"{owner[1]} {noun}"
++        return noun if before else noun[0].upper() + noun[1:]
++    return re.sub(rf"\b{year}\s+(?P<noun>[a-z]+)", put, line)
++
++
++def year_name_gone(d, spec, n, found):
++    """the last way out, free: the reader asks what a year in a thing's name means, and the slide has no room to say it. Nobody needs the year
++    for this story, so it goes, in the locked headline too → what changed. postmarket-2026-12-16-v2 stopped on "2036 bond yield" with two
++    explanations refused and its headline locked. Only a year still to come: this year's is a date. Every other figure stays"""
++    import slide_build
++    s, asked = spec["slides"][n - 1], [ASKS_YEAR.search(f["what"]) for f in found]
++    day = re.search(r"(20\d\d)-\d\d-\d\d", str(spec.get("slug") or Path(d).name))
++    if n < 2 or not found or not all(asked) or len({m[1] for m in asked}) > 1 or not day or int(asked[0][1]) < int(day[1]) + 2:
++        return ""
++    # the desk may ask for more in the same breath: then its own words for the rest must stand on the slide already
++    body, year = BODY.get(s.get("block"), "copy"), asked[0][1]
++    given = finished_words(d, spec).get(n, {}).get(body)
++    if given and repair.flat(json.dumps(given, ensure_ascii=False)) != repair.flat(json.dumps(s.get(body), ensure_ascii=False)):
++        return ""
++    fact, patch = str(s.get("fact") or ""), {}
++    for k in ("heading", "dek", *([body] if body == "copy" else [])):
++        now = s.get(k)
++        new = [without_year_name(x, year, fact) for x in now] if isinstance(now, list) else without_year_name(now, year, fact) if isinstance(now, str) else now
++        if new != now:
++            patch[k] = new
++    if not patch:
++        return ""
++    asks = finding("copy", "desk: replace the " + " and the ".join({"heading": "headline", "dek": "dek"}.get(k, "body") for k in patch), n, {year})
++    note, why = one_answer(spec, n, [*found, asks], patch, slide_build.facts(Path(d).name), None)
++    print(f"slide {n}: the year {year} the reader asks about " + (f"stays ({why})" if why else "is taken out by code"))
++    return "" if why else f"{note} without the year {year}"
++
++
+ # ---- the pieces that touch the build (replaced in the tests)
+ 
+ def compose_slides(slug, nums):
+@@ -1730,7 +1778,10 @@ def after_failure(slug, stage, d=None):
+         left += [f for fs in (*pictures.values(), clip) for f in fs]
+         pictures, clip = {}, []
+     if per_slide and current(d).get("asked"):
+-        left += [f for fs in per_slide.values() for f in fs]
++        freed = {n: note for n, fs in per_slide.items() if stage == "review" and (note := year_name_gone(d, spec, n, fs))}
++        changed |= set(freed)
++        fixed += [f"slide {n}: {w}" for n, w in freed.items()]
++        left += [f for n, fs in per_slide.items() if n not in freed for f in fs]
+     elif per_slide:
+         save(d, stage, {"status": "running", **paid_calls.stamp()}, asked=True)      # before it leaves: at most one a request
+         asked = True
+@@ -1738,6 +1789,8 @@ def after_failure(slug, stage, d=None):
+             done, refused = copy_fixes(d, spec, per_slide, cover)
+         except Exception as exc:  # noqa: BLE001 — no answer: the round ends with what code fixed
+             done, refused = {}, {n: f"no answer ({type(exc).__name__})" for n in per_slide}
++        freed = {n: note for n in refused if stage == "review" and (note := year_name_gone(d, spec, n, per_slide[n]))}
++        done, refused = {**done, **{n: "; ".join(x for x in (done.get(n), w) if x) for n, w in freed.items()}}, {n: w for n, w in refused.items() if n not in freed}
+         changed |= set(done)
+         fixed += [f"slide {n}: {w}" for n, w in done.items()]
+         left += [{**f, "what": f"{f['what']} [repair refused: {refused[n]}]"} for n, fs in per_slide.items() if n in refused for f in fs]
+@@ -1849,6 +1902,10 @@ def second_due(d):
+         per_slide.setdefault(f["slide"], []).append(f)
+     with contextlib.redirect_stdout(io.StringIO()):
+         notes, whole = print_reviewer_words(d, spec, per_slide)
++        for n in [n for n in per_slide if n not in whole]:
++            if note := year_name_gone(d, spec, n, per_slide[n]):
++                notes[n] = note
++                whole.add(n)
+     return bool(notes) and not blocking([f for n, fs in per_slide.items() if n not in whole for f in fs])
+ 
+ 
+diff --git a/engine/test_repair_round.py b/engine/test_repair_round.py
+index 50d070d..cb62dbe 100644
+--- a/engine/test_repair_round.py
++++ b/engine/test_repair_round.py
+@@ -1686,3 +1686,51 @@ def test_the_desks_own_telling_of_the_move_is_no_next_definition(post, own):
+     assert not worn()
+     look("FIX", "A slice is your part of the company.")                      # a definition again, without the slide's figure
+     assert worn()
++
++
++BOND = "F11 | India's benchmark 6.94% 2036 bond yield ended at 7.2115% on 16 December 2026, about 0.02 percentage points higher than Tuesday's close"
++ASKED = ["reader: “India's 2036 government bond” — The slide never says what 2036 refers to, so I had to guess.",
++         "desk: Add that oil and US bond yields rose, and explain what 2036 means."]
++
++
++def bond_slide(**new):
++    s = {"type": "clip", "heading": "Indian bondholders lose value as 2036 bond yield rises", "dek": "A bond is a loan; its yield is the return. Yields rise when prices fall.",
++         "block": "para", "copy": ["The yield rose about 0.02 percentage points to 7.2115% on 16 December."], "fact": BOND, "who": "Indian bondholders"}
++    s["lockedCopy"] = {"heading": s["heading"], "dek": s["dek"]}
++    return {"slug": "postmarket-2026-12-16-v2", "slides": [{"type": "cover"}, {**s, **new}, {"type": "end"}]}
++
++
++def year_gone(d, spec, asked=ASKED):
++    return rr.year_name_gone(d, spec, 2, [rr.finding("copy", x, 2) for x in asked])
++
++
++def test_a_year_in_a_name_goes_when_the_reader_asks_and_no_explanation_fits(tmp_path):
++    """postmarket-2026-12-16-v2 stopped on one word of a locked headline, on a full slide, with two explanations refused"""
++    spec = bond_slide()
++    assert "heading" in year_gone(tmp_path, spec)
++    s = spec["slides"][1]
++    assert s["heading"] == s["lockedCopy"]["heading"] == "Indian bondholders lose value as India's bond yield rises"
++    assert "7.2115%" in s["copy"][0] and "0.02" in s["copy"][0]
++    spec = bond_slide(copy=["On 16 December, India's 2036 bond yield rose about 0.02 percentage points to 7.2115%."])
++    assert year_gone(tmp_path, spec) and spec["slides"][1]["copy"][0].startswith("On 16 December, India's bond yield rose")
++
++
++@pytest.mark.parametrize("new, asked", [
++    ({}, ["reader: “2036 bond yield” — I do not know who sets it."]),                                 # another question
++    ({}, [*ASKED, "reader: “its yield is the return” — of what?"]),                                   # a second question stays open
++    ({}, ["desk: Explain what 7.2115% means."]),                                                      # an amount is never taken out
++    ({"copy": ["The yield rose to 7.2115%. The loan is repaid in 2036."]}, ASKED),                    # a date: the year would still stand
++    ({"heading": "Indian bondholders lose value as 2026 bond yield rises", "fact": BOND.replace("2036", "2026")}, ["reader: what 2026 means"]),
++    ({"fact": BOND.replace("2036 ", "")}, ASKED)])                                                    # the fact does not use it as a name
++def test_a_year_stays_in_every_other_case(tmp_path, new, asked):
++    spec = bond_slide(**new)
++    was = json.dumps(spec)
++    assert not year_gone(tmp_path, spec, asked) and json.dumps(spec) == was
++
++
++def test_the_desks_other_words_must_stand_first(tmp_path):
++    """"add that oil rose, and explain 2036": with the oil sentence refused, taking the year out would hide half of the request"""
++    body = "Oil and US bond yields rebounded. The yield rose about 0.02 percentage points to 7.2115% on 16 December."
++    (tmp_path / "cold-read.json").write_text(json.dumps({"desk": {"verdict": "FIX", "fixes": [{"slide": 2, "change": "Add oil.", "set": {"body": [body]}}]}}))
++    assert not year_gone(tmp_path, bond_slide())
++    assert year_gone(tmp_path, bond_slide(copy=[body]))
