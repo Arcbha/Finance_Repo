@@ -37,3 +37,4 @@
 {"slug": "postmarket-2026-12-16-v2", "at": "2026-12-25T15:16:09Z", "calls": 2, "failed": 0, "fallbacks": 0, "open_problems": 0, "attempts": [{"provider": "sol", "rc": 0, "seconds": 43}, {"provider": "sol", "rc": 0, "seconds": 9}]}
 {"slug": "evening-2026-12-21-v5", "at": "2026-12-25T17:29:09Z", "calls": 2, "failed": 0, "fallbacks": 0, "open_problems": 0, "attempts": [{"provider": "sol", "rc": 0, "seconds": 45}, {"provider": "sol", "rc": 0, "seconds": 25}]}
 {"slug": "midday-2026-12-20-v3", "at": "2026-12-25T18:15:29Z", "calls": 2, "failed": 0, "fallbacks": 0, "open_problems": 2, "attempts": [{"provider": "sol", "rc": 0, "seconds": 56}, {"provider": "sol", "rc": 0, "seconds": 14}]}
+{"slug": "evening-2026-12-21-v5", "at": "2026-12-25T18:46:52Z", "calls": 2, "failed": 0, "fallbacks": 0, "open_problems": 3, "attempts": [{"provider": "sol", "rc": 0, "seconds": 51}, {"provider": "sol", "rc": 0, "seconds": 32}]}
