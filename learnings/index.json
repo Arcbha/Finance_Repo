@@ -1,9 +1,10 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 3,
+  "ACCEPTED": 2,
   "CLOSED": 10,
   "DEFERRED": 4,
+  "IMPLEMENTED": 1,
   "REVIEWED": 7,
   "SUBMITTED": 8,
   "WITHDRAWN": 1
@@ -877,15 +878,17 @@
    "title": "Merging PR 683 and PR 688 together undoes part of PR 683, and a refused plan is bought again",
    "area": "engine/editorial_coordinator.py",
    "priority": "P1",
-   "status": "ACCEPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ACCEPTED",
    "reason": "Taken as recommended, with added tests for a second and a reused answer",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    688
+   ],
+   "outcome": "Merged in PR 688; paid-build result not measured yet",
    "related": null,
    "submitted_at": "2026-12-25T19:09:50+00:00",
-   "updated_at": "2026-12-25T19:59:09+00:00",
+   "updated_at": "2026-12-25T19:59:12+00:00",
    "revision": 1,
    "key": "dd4ed8ef64a8d44b",
    "files": {
@@ -922,6 +925,11 @@
     {
      "status": "ACCEPTED",
      "at": "2026-12-25T19:59:09+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-25T19:59:12+00:00",
      "by": "account-1"
     }
    ]
