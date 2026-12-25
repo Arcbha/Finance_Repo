@@ -1,0 +1,108 @@
+diff --git a/engine/editorial_coordinator.py b/engine/editorial_coordinator.py
+index fbee30b..d4f7572 100644
+--- a/engine/editorial_coordinator.py
++++ b/engine/editorial_coordinator.py
+@@ -388,11 +388,33 @@ def still_open(slides, problems):
+     return [p for p in problems if not ((m := re.search(r"\bslide (\d+): ", p)) and int(m[1]) in left and any(pat.search(p) for pat, _ in REWORD))]
+ 
+ 
++def write_digits(plan, notes):
++    """"NSE adds a crore people" → "NSE adds 1 crore people", where the slide's own fact holds that figure → the slides changed"""
++    import claims
++    keys, done = fact_index(notes), []
++    for x in (plan.get("slides") or [])[1:]:
++        if x.get("cite") not in keys or not SPELLED.search(printed(x)):
++            continue
++        told = nums(in_digits(claims.bare(fact_text(notes, x["cite"]))))         # never the "02" of its source "S02"
++
++        def put(v):
++            if isinstance(v, str):
++                return SPELLED_COUNT.sub(lambda m: f"{WORD_NUMBER[(m[1] or m[2]).lower()]} " if str(WORD_NUMBER[(m[1] or m[2]).lower()]) in told else m[0], v)
++            return [put(y) for y in v] if isinstance(v, list) else {k: put(y) for k, y in v.items()} if isinstance(v, dict) else v
++        new = {k: put(x[k]) for k in ("heading", "dek", "copy", "rows", "items", "bullets") if x.get(k)}
++        if any(x[k] != v for k, v in new.items()):
++            x.update(new)
++            done.append(x["n"])
++    return done
++
++
+ def local_repairs(plan, problems, n, notes, slug, skeleton):
+     """fixes that need no model call (GPT: repair only the invalid fields): a pick no slide cites is dropped when ≥ 3 picks
+     stay, and a price move takes the level its own fact prints. Every other word or figure goes back to the planner."""
+     if any("names nothing a reader can check" in p for p in problems) and price_headlines(plan, notes):
+         problems = validate(plan, n, notes, slug, skeleton)
++    if any("write figures as digits" in p for p in problems) and write_digits(plan, notes):
++        problems = validate(plan, n, notes, slug, skeleton)
+     if any(map(LONG_DEK.match, problems)):
+         plan, problems = short_deks(plan, problems, lambda p: validate(p, n, notes, slug, skeleton))
+     unused = [m[1] for p in problems for m in [re.match(r"picks: (.+) picked but on no slide", p)] if m]
+@@ -569,6 +591,19 @@ SPELLED = re.compile(r"(?i)\b(?:a|one|two|three|four|five|six|seven|eight|nine|t
+                      r"sixty|seventy|eighty|ninety)[\s-]+(?:hundred|thousand|lakh|crore|million|billion|trillion)\b")
+ 
+ 
++WORD_NUMBER = dict(zip("a one two three four five six seven eight nine ten eleven twelve fifteen twenty thirty forty fifty sixty seventy eighty ninety".split(),
++                       (1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 20, 30, 40, 50, 60, 70, 80, 90)))
++SPELLED_COUNT = re.compile(r"(?i)(?<![\w-])(?:(a|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|"
++                           r"eighty|ninety)[\s-]+(?=(?:hundred|thousand|lakh|crore|million|billion|trillion)\b)|(one|two|three|four|five|six|seven|eight|nine|ten|"
++                           r"eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[\s-]+(?=(?:day|week|month|quarter|year|session)s?\b))")
++
++
++def in_digits(text):
++    """"adding one crore investors in eight months" → "adding 1 crore investors in 8 months": a slide must write figures as digits, and "8" was
++    then refused because the fact spells it. midday-2026-12-20-v3 stopped at its plan on that after two Sol calls (20,161 tokens)"""
++    return SPELLED_COUNT.sub(lambda m: f"{WORD_NUMBER[(m[1] or m[2]).lower()]} ", str(text or ""))
++
++
+ def keys_of(notes):
+     """the verified fact IDs — a cite must be one of them exactly"""
+     return set(fact_index(notes))
+@@ -602,7 +637,7 @@ def fact_with_values(line):
+     the fact: its own sign, or its own direction word next to a % figure ("down ~33%" → −33%, "33% lower" → −33%). A sign is
+     never added against the fact or flipped (O11; GPT review 2026-12-19: every relaxed rule has an opposing test)."""
+     import edition
+-    vals = set(nums(line))
++    vals = set(nums(line)) | nums(in_digits(line))
+     for x in edition.NUMBER.findall(line or ""):
+         if x[:1] in "+−-":
+             vals.add(x)
+@@ -757,7 +792,7 @@ def validate(plan, n, notes, slug="", skeleton=None):
+         if st != "confirmed" and figs:
+             out.append(f"slide {k}: fact `{cite}` is {st} in the notes — say what happened, print none of its figures "
+                        f"({', '.join(sorted(figs))})")
+-        extra = nums(shown) - nums(fig_meaning.ranges(fact_text(notes, cite))) - nums(" ".join(s.get("worked") or []))      # claims.set_right() worked it out
++        extra = nums(shown) - nums(fig_meaning.ranges(in_digits(fact_text(notes, cite)))) - nums(" ".join(s.get("worked") or []))      # claims.set_right() worked it out
+         if extra:
+             out.append(f"slide {k}: numbers not in fact `{cite}`: {sorted(extra)} — print only numbers that fact holds")
+         else:                       # the engine's own copy checks, exactly as the audit runs them (who, dek length, headline, advice)
+diff --git a/engine/test_plan_digits.py b/engine/test_plan_digits.py
+new file mode 100644
+index 0000000..5386e99
+--- /dev/null
++++ b/engine/test_plan_digits.py
+@@ -0,0 +1,26 @@
++"""A figure the fact spells out may be printed in digits, and code writes the digits itself (midday-2026-12-20-v3). Nothing paid."""
++import pytest
++
++import editorial_coordinator as ec
++
++FACT = "| `F01` | NSE's investor base crossed 14 crore on December 17, 2026, adding one crore investors in eight months. | Investors | S02 | — | OK |"
++
++
++@pytest.mark.parametrize("said,digits", [
++    ("adding one crore investors in eight months", "adding 1 crore investors in 8 months"), ("a crore people", "1 crore people"),
++    ("a three-month low", "a 3 month low"), ("one of the banks", "one of the banks"), ("a month ago", "a month ago"),
++    ("phone eight monthly", "phone eight monthly"), ("no-one day", "no-one day")])
++def test_only_a_count_of_something_is_read_as_a_figure(said, digits):
++    assert ec.in_digits(said) == digits
++
++
++def test_the_fact_s_own_figure_passes_in_digits_and_another_does_not():
++    told = ec.nums(ec.in_digits(FACT))
++    assert {"1", "8", "14"} <= told and "9" not in told and "7" not in told
++    assert " 8" in ec.fact_with_values(FACT).split(" · values ")[1]
++
++
++def test_code_writes_the_digits_only_where_the_fact_holds_them():
++    plan = {"slides": [{"n": 1}, {"n": 2, "cite": "F01", "heading": "NSE adds a crore people in eight months", "dek": "Two crore more are waiting."}, {"n": 3}]}
++    assert ec.write_digits(plan, FACT) == [2]
++    assert plan["slides"][1]["heading"] == "NSE adds 1 crore people in 8 months" and plan["slides"][1]["dek"] == "Two crore more are waiting."
