@@ -214,3 +214,4 @@ def test_a_held_post_never_reads_ready(tmp_path, monkeypatch):
     got = {e["slug"]: e for e in json.loads((tmp_path / "studio/previews/index.json").read_text())["carousels"]}
     assert got["premarket-2026-12-24"]["state"] == "needs-repair" and got["premarket-2026-12-24"]["issues"][0] == "DO NOT PUBLISH: GIFT Nifty error"
     assert got["other"]["state"] == "ready"
+    assert jobs.held("premarket-2026-12-24-v3") == "GIFT Nifty error" and jobs.held("premarket-2026-12-24") and not jobs.held("premarket-2026-12-23")

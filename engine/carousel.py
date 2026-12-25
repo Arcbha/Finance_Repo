@@ -3112,6 +3112,11 @@ def preview(slug, d, spec, files, ok):
     old = next((e for e in idx.get("carousels", []) if e["slug"] == slug), None)
     if old and old.get("cost") and not entry.get("cost"):
         entry["cost"] = old["cost"]                 # the Claude session % stays on the post when it is re-rendered (editor 2026-12-01)
+    import jobs
+    why = jobs.held(slug)
+    if why:                                         # a re-render keeps the editor's hold on the card (Account 2 review of PR 640)
+        entry["state"], entry["issues"] = "needs-repair", [f"DO NOT PUBLISH: {why}", *[i for i in (old or {}).get("issues") or []
+                                                                                       if not str(i).startswith("DO NOT PUBLISH")]][:12]
     idx["carousels"] = [e for e in idx.get("carousels", []) if e["slug"] != slug] + [entry]
     idx["carousels"].sort(key=lambda e: e["rendered"], reverse=True)
     idx_p.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")

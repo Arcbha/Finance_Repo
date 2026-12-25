@@ -125,11 +125,13 @@ def taken_over(jid, held=""):
 
 
 def held(slug):
-    """the reason a post must not be published, from studio/publish-hold.json ({slug: reason}); "" when it may be"""
+    """the reason a post must not be published, from studio/publish-hold.json ({slug: reason}); "" when it may be. A redo (-v2, -v3)
+    of a held post is held too: it carries the same story and data (the saved -v2 of 24 Dec prints the same stale close; Account 2)."""
     try:
-        return str((json.loads((ROOT / "studio/publish-hold.json").read_text()).get("posts") or {}).get(slug) or "")
+        posts = json.loads((ROOT / "studio/publish-hold.json").read_text()).get("posts") or {}
     except (OSError, ValueError, AttributeError):
         return ""
+    return str(posts.get(slug) or posts.get(re.sub(r"-v\d+$", "", str(slug))) or "")
 
 
 def publish_state(slug, state, issues=()):
