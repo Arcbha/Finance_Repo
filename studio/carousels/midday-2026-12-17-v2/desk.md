@@ -25,3 +25,30 @@ Why: The cover metaphor confuses, and slide 3 overstates the gold rise as a comp
 Cold read: FAIL — 10 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 3 fixes
+
+## Final · combined review (2026-12-25T04:19:52+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: c7fd674860051ad8
+
+- Fix slide 1: Replace the metaphor 'gold that moves' with 'gold whose price moves', so nobody pictures gold being carried.
+- Fix slide 3: No fact shows Manappuram itself got a lift; headline the gold rise and drop the repeated growth line.
+
+Why: The cover metaphor confuses, and slide 3 overstates the gold rise as a company lift.
+Cold read: FAIL — 10 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 3 fixes
+
+## Final · combined review (2026-12-25T04:22:49+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 4bf4905cbe113a4f
+
+- Fix slide 1: Name the change on the cover: JPMorgan lowered Manappuram Finance's rating from Overweight to Neutral.
+- Fix slide 3: Reword so gold does not seem to rise only for Manappuram borrowers, and link to the forecast fall.
+- Fix slide 2: State the period and comparison, and remove the ambiguous phrase 'this fall'.
+
+Why: The cover hides the news, and slides 2 and 3 can confuse a first-time investor.
+Cold read: FAIL — 11 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 4 fixes

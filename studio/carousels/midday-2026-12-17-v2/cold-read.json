@@ -1,147 +1,167 @@
 {
-  "export": "c7fd674860051ad8be22c192aa588a52b59b2901a7190b7f1b6253d54b4493ef",
+  "export": "4bf4905cbe113a4f97b45ae9acc5d07bf72ad7f33867306fd8f6bc878a40c3eb",
   "reader": "sonnet",
-  "at": "2026-12-25T03:43:32+00:00",
-  "what": "JPMorgan downgraded gold-loan lender Manappuram Finance from Overweight to Neutral, with gold expected to fall about 10% even though it rose 1.7% on 17 December.",
-  "why": "A stronger US dollar, inflation worries and expected US rate rises could push gold down, which JPMorgan says would hurt lenders' growth, profit margins and repayments.",
-  "soWhat": "If I own Manappuram or other gold-loan shares I should expect slower growth and more bad-loan risk, and if I have borrowed against gold a price fall could force me to repay part or face an auction.",
+  "at": "2026-12-25T04:22:45+00:00",
+  "what": "JPMorgan downgraded Manappuram Finance, a gold-loan lender, from Overweight to Neutral, and gold-loan shares have fallen this quarter even though gold rose 1.7% on 17 December.",
+  "why": "The slides say weaker gold prices, pressured by a stronger US dollar, inflation worries and expected US rate rises, could slow loan growth, squeeze lending margins and hurt repayments.",
+  "soWhat": "If I own Manappuram or other gold-loan shares, I should watch gold prices, because a fall could mean slower growth, more bad loans and lower profit.",
   "confusions": [
     {
       "slide": 1,
-      "line": "lends against gold that moves",
-      "why": "This is a metaphor I had to decode. I guessed 'moves' means the gold price changes, but it could mean the gold is physically moved."
+      "line": "Manappuram Finance lends against gold whose price moves",
+      "why": "The headline does not say what happened. I had to guess that a moving gold price is a risk to the lender."
     },
     {
       "slide": 2,
-      "line": "Gold-loan lenders could have less spare gold value protecting loans this December quarter.",
-      "why": "'Spare gold value protecting loans' is never explained. I had to guess it means the gap between what the pledged gold is worth and the amount lent."
+      "line": "Gold could fall around 10% from September quarter levels",
+      "why": "It is not clear over what period the fall happens, or whether 'September quarter levels' means the average or the closing price."
     },
     {
       "slide": 2,
-      "line": "This is JPMorgan's estimate.",
-      "why": "'This' does not say which claim it means: the 10% fall, the causes or the effect on lenders."
+      "line": "JPMorgan's estimate is for this fall.",
+      "why": "'This fall' can be read as the price drop or as the autumn season. The source of the 10% forecast is also only clear after rereading."
     },
     {
       "slide": 3,
-      "line": "Manappuram Finance gets a gold-price lift",
-      "why": "It jumps from a predicted gold fall to a lift for the company. The slide shows gold rising but no change in Manappuram's shares or business."
+      "line": "Gold rose today for Manappuram Finance borrowers",
+      "why": "It reads as if gold rose only for these borrowers. It also follows a slide about gold falling, with nothing to connect the two."
+    },
+    {
+      "slide": 3,
+      "line": "Follow The Rupee Magazine to see what backs gold loans",
+      "why": "It looks like an ending in the middle of the story. The slides have already said that pledged gold backs these loans."
     },
     {
       "slide": 4,
-      "line": "If gold falls, borrowers may repay part or face auction.",
-      "why": "The slides have not explained why a price fall would require a borrower to repay part of the loan early. The line also appears suddenly after a point about shareholders."
+      "line": "Cheaper gold covers less of a loan, so borrowers may repay part or face auction.",
+      "why": "It jumps from a shareholder rating to borrower repayment, just after a slide saying gold rose. I had to work out that 'auction' means the pledged gold is sold."
     },
     {
       "slide": 5,
-      "line": "Bad-loan costs could climb to 1.5%",
-      "why": "It does not say 1.5% of what, so I cannot tell how large the cost is."
+      "line": "Bad-loan costs could climb to 1.5% of loans",
+      "why": "It does not say who made this estimate. 'Bad-loan costs' as a share of loans is also not explained."
+    },
+    {
+      "slide": 5,
+      "line": "The rise would be 0.27 percentage points over the first half.",
+      "why": "I had to decode that this compares the second half of FY27 with the first half. It could also be read as a rise happening during the first half."
     },
     {
       "slide": 7,
-      "line": "Watch whether gold-loan lenders can grow without giving bigger loans for the same gold.",
-      "why": "Nothing earlier said that lenders have been giving bigger loans for the same gold, or why that matters for growth."
-    },
-    {
-      "slide": 7,
-      "line": "Loan balances could grow 3% versus the previous quarter",
-      "why": "The next line calls this slower growth, but no earlier growth figure is given to compare it with."
+      "line": "In Q3 FY27, gold-loan lenders may grow lending against pledged gold more slowly.",
+      "why": "'Q3 FY27' is not explained in months, and 'more slowly' has no earlier growth rate to compare with the 3%."
     }
   ],
   "repeats": [
     {
       "slides": [
-        1,
-        3,
-        4
+        4,
+        5
       ],
-      "figure": "slower expected growth",
-      "why": "Slide 3 repeats the cover's point with nothing new, and slide 4 gives it again as the reason for the rating change."
+      "figure": "auction of pledged gold",
+      "why": "Slide 5 explains again that unpaid loans can lead to the gold being auctioned."
+    },
+    {
+      "slides": [
+        3,
+        8
+      ],
+      "figure": "Follow The Rupee Magazine",
+      "why": "The follow request appears twice, and the first one interrupts the story."
     }
   ],
   "score": 3,
   "freshness": {
     "elements": [
-      "single gold jhumka earring on a tufted velvet cushion, cover and slide 3",
-      "headline and dek over a plain studio ground above the object",
-      "photo band of gold coins, bars and chains in a tray",
-      "headline, dek and ruled three-bullet list",
-      "full-width photo in the upper half above headline and body",
-      "vault wall of bagged gold ornaments",
+      "gold jhumka earring upright on a plump velvet cushion, cover foot",
+      "headline and dek top-left over a studio still life",
+      "top picture band above headline and copy",
+      "tray of gold coins, bangles and bars",
+      "headline over a three-row list block on a light ground",
+      "vault racks of tagged jewellery pouches",
       "narrow text column beside a tall photo of two women at a desk",
-      "hand typing on a keyboard before market screens",
-      "bangles and pendant chains arranged as a still life"
+      "hand typing before trading screens",
+      "gold rings, chain and pendant arranged on a pale tabletop"
     ],
     "resting_hits": [],
     "verdict": "PASS",
-    "why": "The photographic cushion-and-gold world reads clearly apart from the recent illustrated posts."
+    "why": "The cushioned earring and photo-led bands read clearly differently from the recent illustrated and text-card posts."
   },
   "desk": {
     "figures": [],
     "fixes": [
       {
         "slide": 1,
-        "change": "Replace the metaphor 'gold that moves' with 'gold whose price moves', so nobody pictures gold being carried."
+        "change": "Name the change on the cover: JPMorgan lowered Manappuram Finance's rating from Overweight to Neutral."
       },
       {
         "slide": 3,
-        "change": "No fact shows Manappuram itself got a lift; headline the gold rise and drop the repeated growth line.",
+        "change": "Reword so gold does not seem to rise only for Manappuram borrowers, and link to the forecast fall.",
         "set": {
-          "headline": "Gold rose today for Manappuram Finance borrowers",
-          "dek": "Today's rise gives gold borrowers some breathing room. Their pledged gold is worth more."
+          "headline": "Gold rose today, helping Manappuram Finance borrowers",
+          "dek": "This helps gold borrowers, though JPMorgan still expects weaker prices. Their pledged gold is worth more today.",
+          "body": [
+            "Gold rose 1.7% to ₹1,26,494 per 10 grams on 17 December 2026. This price is from MCX, India's Multi Commodity Exchange."
+          ]
+        }
+      },
+      {
+        "slide": 2,
+        "change": "State the period and comparison, and remove the ambiguous phrase 'this fall'.",
+        "set": {
+          "headline": "Gold could fall around 10% this December quarter",
+          "dek": "JPMorgan sees October–December gold prices below July–September levels. Gold-loan lenders' pledged gold could cover less.",
+          "body": [
+            "A stronger US dollar presses on gold.",
+            "Inflation worries and expected US rate rises weigh too.",
+            "The forecast is for Indian gold prices."
+          ]
         }
       }
     ],
     "clearer": [
       {
-        "slide": 2,
-        "set": {
-          "dek": "Gold-loan lenders' pledged gold could cover less of their loans this quarter.",
-          "body": [
-            "A stronger US dollar presses on gold prices.",
-            "Inflation worries and expected Fed (the US central bank) rate rises also weigh.",
-            "The 10% fall is JPMorgan's estimate."
-          ]
-        }
-      },
-      {
         "slide": 4,
         "set": {
-          "dek": "This lower view matters to its shareholders. Cheaper gold covers less of a loan, so borrowers may repay part or face auction."
+          "dek": "This lower view matters to its shareholders. JPMorgan now sees weaker growth prospects for the company."
         }
       },
       {
         "slide": 5,
         "set": {
-          "headline": "Bad-loan costs could climb to 1.5% of loans"
+          "headline": "JPMorgan sees bad-loan costs at 1.5%",
+          "dek": "Gold-loan lenders could lose more to unpaid loans between October and March.",
+          "body": [
+            "Bad-loan cost is the share of loans lost to non-payment.",
+            "Lenders can auction pledged gold when borrowers fail to repay.",
+            "That is 0.27 percentage points above April to September."
+          ]
         }
       },
       {
         "slide": 7,
         "set": {
-          "dek": "In Q3 FY27, gold-loan lenders may grow lending against pledged gold more slowly.",
-          "body": [
-            "Watch whether gold-loan lenders can keep adding loans if gold prices weaken."
-          ]
+          "dek": "JPMorgan sees gold-loan lenders' growth slowing in October to December."
         }
       }
     ],
-    "slide3": "The earring sits upright on the magenta cushion above the words, and every line reads in full.",
-    "rule": "I checked one clear, supported claim per slide; slide 3's company 'gold-price lift' goes beyond the gold-price fact.",
+    "slide3": "The cover's earring and cushion return in a tighter crop, barely re-posed, above fully readable text and footer.",
+    "rule": "I checked the cover payoff hardest; slide 1 omits the downgrade that slide 4 reveals.",
     "voice": "PASS",
     "verdict": "FIX",
-    "why": "The cover metaphor confuses, and slide 3 overstates the gold rise as a company lift."
+    "why": "The cover hides the news, and slides 2 and 3 can confuse a first-time investor."
   },
   "motion": {
-    "review": "pass: The cushion gently swells and settles with the earring riding on it, while backdrop and text stay still."
+    "review": "pass: The cushion swells and sinks with the earring riding it; the earring's tip briefly reaches the dek text."
   },
   "files": {
-    "01.mp4": "9e7f4340b8aa54543fbc4ae5194f84bfaae8aba5435a5daa9b0ae1f161693e1d",
-    "02.png": "103b693f7186643ceda95d4b1a85f4c97cac65afcb8bb344190e37009d59a6c2",
-    "03.png": "9d8ce3f142ea26951b44b7e293b899f2d42950255fc52b65f3bdb49bdb9dfcd0",
-    "04.png": "f5a921b45b500ae4bae97fc3b75ead405acc2189291fbafb6035a542ea246969",
-    "05.png": "e896e7766a3e10fb835d071cb59d82260eb49e41151cafb07c711804428acbbb",
+    "01.mp4": "02b70022263864de6d05368fbdc5b4a8a7914b431aea8d09da90c14ce81ccd3d",
+    "02.png": "3c65830b7e381ffd2f9832eac45175b87d86722db7a36e355f1a203f6249cc56",
+    "03.png": "d951b94c6046afbd7cfbcab7441af6e10dd2c26dad5ac9354ceba2f96bf92a86",
+    "04.png": "22c8c3ae2ef7089c9eae046d0fd0432bbf484f55bf364716e7d0e0e8299913c6",
+    "05.png": "26294d3eaf120c97249b73bd7a7585f299a6106a4cbdf098dae636ceb4e35608",
     "06.png": "856c69963d094902863ffa700ddc30ab8d1b36ed50039e910d5a4d115e9132ce",
-    "07.png": "242b11fcca66eedfd19c9ad300bcc8cd81b135bfa179c156ca4243e59d7f2a6c",
+    "07.png": "3b4a151eb167658a7bbbb7319fc0cf82e53b69ddd5e3da245f269ba1a66e776e",
     "08.png": "a626a23629ef3de13cded98771080d58b052ea4a422c550889e0da3241cc10cb"
   },
   "looks": {

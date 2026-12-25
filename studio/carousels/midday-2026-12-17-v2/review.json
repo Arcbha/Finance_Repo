@@ -1,61 +1,71 @@
 {
  "slug": "midday-2026-12-17-v2",
- "export": "c7fd674860051ad8",
+ "export": "4bf4905cbe113a4f",
  "defects": [
   {
    "slide": 1,
    "area": "reader",
-   "what": "“lends against gold that moves”: This is a metaphor I had to decode. I guessed 'moves' means the gold price changes, but it could mean the gold is physically moved."
+   "what": "“Manappuram Finance lends against gold whose price moves”: The headline does not say what happened. I had to guess that a moving gold price is a risk to the lender."
   },
   {
    "slide": 1,
    "area": "desk",
-   "what": "Replace the metaphor 'gold that moves' with 'gold whose price moves', so nobody pictures gold being carried."
+   "what": "Name the change on the cover: JPMorgan lowered Manappuram Finance's rating from Overweight to Neutral."
   },
   {
    "slide": 2,
    "area": "reader",
-   "what": "“Gold-loan lenders could have less spare gold value protecting loans this December quarter.”: 'Spare gold value protecting loans' is never explained. I had to guess it means the gap between what the pledged gold is worth and the amount lent."
+   "what": "“Gold could fall around 10% from September quarter levels”: It is not clear over what period the fall happens, or whether 'September quarter levels' means the average or the closing price."
   },
   {
    "slide": 2,
    "area": "reader",
-   "what": "“This is JPMorgan's estimate.”: 'This' does not say which claim it means: the 10% fall, the causes or the effect on lenders."
+   "what": "“JPMorgan's estimate is for this fall.”: 'This fall' can be read as the price drop or as the autumn season. The source of the 10% forecast is also only clear after rereading."
+  },
+  {
+   "slide": 2,
+   "area": "desk",
+   "what": "State the period and comparison, and remove the ambiguous phrase 'this fall'."
   },
   {
    "slide": 3,
    "area": "reader",
-   "what": "“Manappuram Finance gets a gold-price lift”: It jumps from a predicted gold fall to a lift for the company. The slide shows gold rising but no change in Manappuram's shares or business."
+   "what": "“Gold rose today for Manappuram Finance borrowers”: It reads as if gold rose only for these borrowers. It also follows a slide about gold falling, with nothing to connect the two."
+  },
+  {
+   "slide": 3,
+   "area": "reader",
+   "what": "“Follow The Rupee Magazine to see what backs gold loans”: It looks like an ending in the middle of the story. The slides have already said that pledged gold backs these loans."
   },
   {
    "slide": 3,
    "area": "desk",
-   "what": "No fact shows Manappuram itself got a lift; headline the gold rise and drop the repeated growth line."
+   "what": "Reword so gold does not seem to rise only for Manappuram borrowers, and link to the forecast fall."
   },
   {
    "slide": 4,
    "area": "reader",
-   "what": "“If gold falls, borrowers may repay part or face auction.”: The slides have not explained why a price fall would require a borrower to repay part of the loan early. The line also appears suddenly after a point about shareholders."
-  },
-  {
-   "slide": 4,
-   "area": "repeat",
-   "what": "slower expected growth told on slides [1, 3, 4]: Slide 3 repeats the cover's point with nothing new, and slide 4 gives it again as the reason for the rating change."
+   "what": "“Cheaper gold covers less of a loan, so borrowers may repay part or face auction.”: It jumps from a shareholder rating to borrower repayment, just after a slide saying gold rose. I had to work out that 'auction' means the pledged gold is sold."
   },
   {
    "slide": 5,
    "area": "reader",
-   "what": "“Bad-loan costs could climb to 1.5%”: It does not say 1.5% of what, so I cannot tell how large the cost is."
+   "what": "“Bad-loan costs could climb to 1.5% of loans”: It does not say who made this estimate. 'Bad-loan costs' as a share of loans is also not explained."
+  },
+  {
+   "slide": 5,
+   "area": "reader",
+   "what": "“The rise would be 0.27 percentage points over the first half.”: I had to decode that this compares the second half of FY27 with the first half. It could also be read as a rise happening during the first half."
+  },
+  {
+   "slide": 5,
+   "area": "repeat",
+   "what": "auction of pledged gold told on slides [4, 5]: Slide 5 explains again that unpaid loans can lead to the gold being auctioned."
   },
   {
    "slide": 7,
    "area": "reader",
-   "what": "“Watch whether gold-loan lenders can grow without giving bigger loans for the same gold.”: Nothing earlier said that lenders have been giving bigger loans for the same gold, or why that matters for growth."
-  },
-  {
-   "slide": 7,
-   "area": "reader",
-   "what": "“Loan balances could grow 3% versus the previous quarter”: The next line calls this slower growth, but no earlier growth figure is given to compare it with."
+   "what": "“In Q3 FY27, gold-loan lenders may grow lending against pledged gold more slowly.”: 'Q3 FY27' is not explained in months, and 'more slowly' has no earlier growth rate to compare with the 3%."
   }
  ]
 }
