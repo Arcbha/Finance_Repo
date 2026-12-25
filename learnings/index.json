@@ -3,8 +3,8 @@
  "totals": {
   "ADAPTED": 1,
   "IMPLEMENTED": 1,
-  "REVIEWED": 1,
-  "SUBMITTED": 3
+  "REVIEWED": 2,
+  "SUBMITTED": 2
  },
  "findings": [
   {
@@ -180,7 +180,7 @@
    "title": "The bond explanation contradicts the bond it explains",
    "area": "engine/edition.py",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -188,7 +188,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T18:04:41+00:00",
-   "updated_at": "2026-12-25T18:04:41+00:00",
+   "updated_at": "2026-12-25T18:13:02+00:00",
    "revision": 1,
    "key": "1434294e1ba7e264",
    "files": {
@@ -204,6 +204,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T18:04:41+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-25T18:13:02+00:00",
+     "by": "account-1"
     }
    ]
   },
