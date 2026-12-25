@@ -181,7 +181,7 @@ KNOWN = {
             "test_event_words.py::test_an_oil_companys_own_rise_is_no_guess"],
     "R72": ["test_session_day.py::test_a_close_on_a_holiday_gets_the_session_that_was_meant", "test_session_day.py::test_a_day_the_calendar_cannot_settle_is_held",
             "test_session_day.py::test_the_fact_table_prints_the_right_day", "test_session_day.py::test_a_true_day_and_any_other_date_stay"],
-    "R73": ["test_replay_history.py::test_a_stand_in_is_never_counted_as_a_repair_or_a_new_fault", "test_replay_history.py::test_a_replay_that_broke_is_no_result"],
+    "R73": ["test_replay_history.py::test_a_build_is_judged_on_its_own_words", "test_replay_history.py::test_a_stand_in_is_never_counted_as_a_repair_or_a_new_fault", "test_replay_history.py::test_a_replay_that_broke_is_no_result"],
 }
 
 

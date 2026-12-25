@@ -24,12 +24,33 @@ def test_a_stand_in_is_never_counted_as_a_repair_or_a_new_fault():
     out = {**ROW, "stage": "options", "outage": True}
     assert rh.judge(out, "", []) == "outage" and rh.judge(out, "options", ["a: claim too wide"]) == "other"
     plan = {**ROW, "stage": "plan"}
-    lost = ["that build never got a plan answer, so nothing can stand in for it"]
-    assert rh.judge(plan, "plan", lost) == "untested"
+    lost = ["the plan answer of that build was not saved, so nothing can stand in for it"]
+    assert rh.judge(plan, "plan", lost) == "unsaved"
     assert rh.judge({**ROW, "stage": "facts"}, "plan", lost) == "cleared"    # the stage it had stopped at did run and pass
     assert rh.judge({**ROW, "stage": "facts"}, "facts", ["Fact pack could not draft (fewer than two sources fetched)"]) == "untested"
     assert rh.judge({**ROW, "stage": "loop"}, "loop", ["16% of the motion is under words"]) == "untested"
     assert rh.judge({**ROW, "stage": "review"}, "review", ["reader score 3"]) == "review"
+
+
+def test_a_build_is_judged_on_its_own_words(tmp_path):
+    """Lupin's fourth run counted as cleared, and its post as finished, on the words of its third run"""
+    slide = lambda x: [{"2": {"copy": [x]}}, {"input_tokens": 1}]  # noqa: E731
+    calls = {"a": {"step": "slides", "status": "answered", "req": "another", "at": "1", "reply": slide("theirs")},
+             "c": {"step": "slides", "status": "rejected", "req": ROW["id"], "at": "3", "refused_reply": slide("second")},
+             "b": {"step": "slides", "status": "rejected", "req": ROW["id"], "at": "2", "refused_reply": slide("first")},
+             "d": {"step": "plan", "status": "answered", "req": "another", "at": "1", "reply": "{}"}}
+    (tmp_path / ".paid-calls.json").write_text(json.dumps({"calls": calls}))
+    got, review = rh.answers(tmp_path, ROW, tmp_path / "own")
+    assert ["first" in got["words"][0], "second" in got["words"][1], len(got["words"])] == [True, True, 2] and "plan" not in got and review is None
+
+
+def test_older_refused_words_come_from_the_builds_own_print(tmp_path):
+    said = 'slide 3 as written: {"kicker": "Gold", "copy": ["Gold rose {again}."]} · left'
+    rows = [{"run": "another", "error": said.replace("Gold", "Oil")}, {"run": ROW["id"], "error": said}]
+    (tmp_path / "steps.jsonl").write_text("\n".join(map(json.dumps, rows)))
+    assert rh.written(tmp_path, ROW["id"])["3"]["kicker"] == "Gold"
+    (tmp_path / "steps.jsonl").write_text(json.dumps({"run": ROW["id"], "error": said[:60]}))
+    assert rh.written(tmp_path, ROW["id"]) == {}                            # half an answer is not the answer
 
 
 def test_the_stage_is_the_one_the_record_names():

@@ -18,7 +18,8 @@ Two figures, never added together:
                 other     it stops there on another finding (a newer rule, or an answer only a model can give)
                 review    it reaches the review: only a new paid review can tell
                 outage    a provider was out that day and the stage passes with a stand-in. The engine did not fix that, so it is not `cleared`
-                untested  no fair replay: the old planner, an answer or article that was not saved, or a finding about the real clip
+                unsaved   the model's answer it stopped on was never saved, or only in part
+                untested  no fair replay for another reason: the old planner, an article that was not saved, or a finding about the real clip
   completed   the whole post then reaches `done` with stand-in pictures, clip and a passing review. It proves what code refuses, not
               how good the real pictures or a real review would be
 --fast stops after the original stage: no picture stage, for a run after every change.
@@ -50,10 +51,11 @@ SINCE = "20261222"                                      # the first day a build 
 KINDS = ("premarket", "midday", "evening", "postmarket")
 NAMES = ("facts", "plan", "slides", "copy", "creative", "layout", "dry", "options", "pick", "art", "render", "loop", "review", "certify", "done")
 WRITING = NAMES[:4]
-ANSWERS = {"facts": "facts", "facts-reserve": "facts", "plan": "plan", "slides": "words"}
+ANSWERS = {"facts": "facts", "facts-reserve": "facts", "plan": "plan", "slides": "words", "creative": "creative"}
 OUTAGE = re.compile(r"HTTP 403|HTTP 429|provider was out|could not complete the image request|Seedream's answer ar", re.I)
-UNSAVED = re.compile(r"so nothing can stand in for it|fewer than two sources fetched")      # what a replay lacks, not what a post got wrong
-RESULTS = ("cleared", "earlier", "open", "other", "review", "outage", "untested")
+UNSAVED = re.compile(r"so nothing can stand in for it")                     # what a replay lacks, not what a post got wrong
+UNREAD = re.compile(r"fewer than two sources fetched")
+RESULTS = ("cleared", "earlier", "open", "other", "review", "outage", "unsaved", "untested")
 LIMIT_S = 20 * 60
 
 
@@ -160,21 +162,46 @@ def lay(row, sb):
     return d
 
 
+def said(row):
+    """a paid answer as its receipt keeps it: `reply` when the engine took it, `refused_reply` when it did not (kept since E-223)"""
+    return row.get("reply") or row.get("refused_reply")
+
+
+def written(d, build):
+    """the slides a build printed as it gave up ("slide 3 as written: {…}"), from before refused answers were kept. The accepted ones are
+    in carousel.json already. {} when a line was cut short: half an answer is not the answer"""
+    out, cut = {}, set()
+    for x in (d / "steps.jsonl").read_text().splitlines() if (d / "steps.jsonl").is_file() else ():
+        row = json.loads(x)
+        if row.get("run") != build:
+            continue
+        for text in [str(row.get("error") or ""), *map(str, row.get("problems") or [])]:      # the same line, cut at different lengths
+            for m in re.finditer(r"slide (\d+) as written: (?=\{)", text):
+                try:                                  # the print leaves the picture's prompt out
+                    out[m[1]] = {"art": "the slide's subject in soft daylight", **json.JSONDecoder().raw_decode(text[m.end():])[0]}
+                except ValueError:
+                    cut.add(m[1])
+    return {} if cut - set(out) else out
+
+
 def answers(d, row, into):
-    """the model answers that build got, in their order, as engine/edition_case.py's files; another run's when it got none of a kind"""
+    """the model answers THIS build got, in their order, taken or refused, as engine/edition_case.py's files. Never another run's: Lupin's
+    fourth run passed on its third run's words (E-325)"""
     calls = read(d / ".paid-calls.json")
-    rows = sorted((v for v in calls.get("calls", calls).values() if v.get("status") == "answered" and v.get("reply")), key=lambda v: str(v.get("at") or ""))
+    rows = sorted((v for v in calls.get("calls", calls).values() if v.get("req") == row["id"] and said(v)), key=lambda v: str(v.get("at") or ""))
     into.mkdir(parents=True)
     out = {}
-    for step, kind in ANSWERS.items():
-        mine = [v for v in rows if v["step"] == step]
-        for v in [v for v in mine if v.get("req") == row["id"]] or mine[-3:]:
-            out.setdefault(kind, []).append(v["reply"]["content"][0]["text"] if kind == "facts" else
-                                            json.dumps({"slides": v["reply"][0]}, ensure_ascii=False) if kind == "words" else v["reply"])
+    for v in rows:
+        kind, got = ANSWERS.get(v["step"]), said(v)
+        if kind:
+            out.setdefault(kind, []).append(got["content"][0]["text"] if kind == "facts" else
+                                            json.dumps({"slides": got[0]}, ensure_ascii=False) if kind == "words" else got)
+    if "words" not in out and (last := written(d, row["id"])):
+        out["words"] = [json.dumps({"slides": last}, ensure_ascii=False)]
     for kind, texts in out.items():
-        for n, t in enumerate(texts, 1):
+        for n, t in enumerate(texts, 1) if kind != "creative" else ():
             (into / f"{kind}{'' if n == 1 else f'-{n}'}.json").write_text(t)
-    review = [v["reply"] for v in rows if v["step"] == "review" and v.get("req") == row["id"]]
+    review = [v["reply"] for v in rows if v["step"] == "review" and v.get("reply")]
     return out, review[-1] if review else None
 
 
@@ -200,7 +227,9 @@ def judge(row, failed, lines):
     """→ the original blocker's result from the first stage that failed ("" = none did)"""
     if not failed or NAMES.index(failed) > NAMES.index(row["stage"]):
         return "outage" if row["outage"] else "cleared"
-    if any(UNSAVED.search(x) and not UNSAVED.search(row["cause"]) for x in lines) or failed == row["stage"] == "loop":
+    if any(UNSAVED.search(x) for x in lines):
+        return "unsaved"
+    if any(UNREAD.search(x) for x in lines) and not UNREAD.search(row["cause"]) or failed == row["stage"] == "loop":
         return "untested"                             # the stand-in stopped it, not the engine (E-325)
     if failed == "review":
         return "review"
@@ -241,17 +270,18 @@ def one(row, fast=False, keep=None):
         ec.offline_web(sb)
         ec.own_faces(sb)
         sys.path.insert(0, str(sb / "engine"))
-        relay, plans = ec.Relay(work / "answers"), list(got.get("plan") or ["{}"])
+        relay, plans, opus = ec.Relay(work / "answers"), list(got.get("plan") or ["{}"]), list(got.get("creative") or [])
         studio = rh.Studio(sb, slug, rh.creative_answer(sb, slug), rh.review_answer(slug, True))
         good, others = studio.review, studio.reply
         if review and row["stage"] == "review":
             studio.review = (review["results"], review.get("result") or "") if isinstance(review, dict) and review.get("results") else good
 
         def reply(role, brief):
-            if role != "coordinator-call":
+            queue = {"coordinator-call": plans, "creative-call": opus}.get(role)
+            if not queue:
                 return others(role, brief)
             studio.calls.append((role, len(brief)))
-            return {"model": "stand-in", "result": ec.take(plans)}
+            return {"model": "stand-in", "result": ec.take(queue)}
         studio.reply = reply
         import produce
         env = {**rh.clean_env(studio.sock), "RM_CASE": str(work), "RM_FLASH_RELAY": relay.url}
@@ -262,8 +292,9 @@ def one(row, fast=False, keep=None):
         stages = [s for s in produce.stages_for(slug) if s.name in todo]
         while stages:
             st = stages.pop(0)
-            if (need := {"facts": "facts", "plan": "plan", "slides": "words"}.get(st.name)) and need not in got:
-                first = first or (st.name, [f"that build never got a {st.name} answer, so nothing can stand in for it"])
+            need = ANSWERS.get(st.name)               # past the stop, a cover plan may be a stand-in: only "whole post finished" rests on it
+            if need and need not in got and (need != "creative" or st.name == row["stage"]):
+                first = first or (st.name, [f"the {st.name} answer of that build was not saved, so nothing can stand in for it"])
                 break
             cmd = [produce.fill(x, slug) for x in st.cmd]
             cmd[0] = sys.executable if cmd[0] == "python3" else cmd[0]
@@ -329,7 +360,7 @@ def score(rows, results, fast, before):
         out.append({"slug": row["slug"], "at": row["at"], "stage": row["stage"], "outage": row["outage"], "cause": row["cause"][:200], **g})
     ids = {g["id"] for g in out}
     out = sorted([r for r in was.values() if r["id"] not in ids] + out, key=lambda r: r["id"])
-    fair = [r for r in out if r["original"] != "untested"]
+    fair = [r for r in out if r["original"] not in ("unsaved", "untested")]
     newest = {r["slug"]: r for r in out}
     worse = [r["id"] for r in out if was.get(r["id"], {}).get("original") in ("cleared", "earlier") and r["original"] in ("open", "other")
              or not fast and was.get(r["id"], {}).get("completed") and not r["completed"]]
@@ -345,7 +376,7 @@ def score(rows, results, fast, before):
 def headline(card):
     o = card["original"]
     return (f"{card['builds_failed']} failed builds of {card['posts']} posts · original stop: {o['cleared']} cleared, {o['earlier']} now stopped earlier and free, "
-            f"{o['open']} open, {o['other']} on another finding, {o['review']} need a paid review, {o['outage']} provider outages, {o['untested']} no fair replay · "
+            f"{o['open']} open, {o['other']} on another finding, {o['review']} need a paid review, {o['outage']} provider outages, {o['unsaved']} whose answer was not saved, {o['untested']} no fair replay · "
             f"whole post finished offline: {card['completed_builds']} builds, {len(card['completed_posts'])} of {card['posts']} posts")
 
 

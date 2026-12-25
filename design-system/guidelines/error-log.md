@@ -2685,5 +2685,6 @@ look A was all that was left.
 ## E-325 · 2026-12-25 · The failure replay reported repairs nobody had made
 - Symptom: two false results before any was published. The first full run printed PASS with all 84 replays broken by their own set-up. The second counted 22 of 96 old failures as cleared; 9 of those were days a picture provider was out, which the stand-in picture passed. 15 answers nobody had saved, or articles the replay could not read, were listed as another finding.
 - Cause: anything that no longer stopped counted as a repair, and anything that stopped counted as a finding, without asking whether the engine or the stand-in decided it.
-- Rule: a replay is `cleared` only when the engine passes the stage on that build's own files. A provider's outage, an answer that was not saved and a finding about the real clip are counted apart, and a replay that breaks fails the run.
+- Also: a third count, sent out before it was caught, gave builds without a saved answer another run's words: Lupin's fourth attempt read as cleared, and its post as finished.
+- Rule: a replay is `cleared` only when the engine passes the stage on that build's own files and its own model answers, taken or refused; a build whose answer was not saved is counted as `unsaved`. A provider's outage, an answer that was not saved and a finding about the real clip are counted apart, and a replay that breaks fails the run.
 - Check: engine/test_replay_history.py, case R73.
