@@ -162,6 +162,13 @@ HOME = {"indian", "india's", "retail", "small", "individual", "ordinary", "every
 OTHERS = r"(?:foreign|overseas|global|institutional|big|large|us|american|chinese|professional|anchor)"
 
 
+# "Shareholders' shares fell 0.51%", "Indian retail investors finish below the open": the company's price and the indices' close, told of the reader
+# to name the affected group (evening-2026-12-19-v2, postmarket-2026-12-16-v2; Account 2). "Investors closed positions" and "investors lost" are theirs
+_READERS = r"(?:(?:share|stock)holders|investors|traders|holders)"
+NOT_THEIRS = re.compile(rf"(?i)\b{_READERS}(?:['’] (?:shares?|stock)(?: price)? (?:fell|falls?|rose|rises?|lost|gain(?:s|ed)|closed|ended|drop(?:s|ped)|slipped|jumped|climbed|slid)\b|"
+                        rf" (?:finish(?:ed)?|closed?|ended?|opened?) (?:the (?:day|session|week) )?(?:below|above|lower|higher|down|up|at|flat|near)\b)")
+
+
 def group_named(who, slide):
     """all the group's words stand on the slide, apart or together: "Belrise Industries agrees to pay" · "Shareholders could see the
     bill change" (test 34, E-227). "Indian retail investors" are named by "investors" or "investor", never by "foreign investors" (E-377)"""
@@ -180,6 +187,10 @@ def copy_errors(n, slide):
     if n > 1 and FOR_GROUP.search(slide.get("dek", "") or ""):
         errors.append(f"slide {n}: the group goes inside the sentence as its subject or object ('Bond investors lost …'), "
                       f"never as an opening 'For …,': {FOR_GROUP.search(slide['dek'])[0].strip(' .;')[:60]}")
+    for k in ("heading", "dek", "copy", "items", "bullets", "rows"):
+        if n > 1 and (m := NOT_THEIRS.search("\n".join(map(str, grammar.words_of([slide.get(k)]))))):
+            errors.append(f"slide {n}: the {'headline gives the group' if k == 'heading' else 'group goes inside the sentence with what changes for it, not with'} the company's or the "
+                          f"index's own move ({m[0]!r}): say whose price or index moved")
     if n > 1 and who and re.search(r"(?i)(?:^|[.;]\s*)" + re.escape(slide.get("who", "").strip()) + r"\s*:", slide.get("dek", "")):
         errors.append(f"slide {n}: work '{slide['who']}' into the sentence, never as a label '{slide['who']}:'")
     title = slide.get("title" if n == 1 else "heading", "")

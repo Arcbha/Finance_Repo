@@ -3080,3 +3080,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: once palettes.json held the test posts (E-336), "Artwork 60/40" read 20% where the feed stood at 80%, and a free rehearsal of evening-2026-12-19-v2 was refused for a cover bought hours earlier.
 - Rule: the 60/40 share counts posts of the feed; posts whose build requests are marked as tests are left out. A live post without the editor's artwork counts as before.
 - Check: engine/test_artwork_share.py.
+
+## E-414 · 2026-12-26 · The reader was told to have moved where the share or the index did
+- Symptom: "Shareholders' shares fell 0.51%", "Indian retail investors finish below the open across three indices" (evening-2026-12-19-v2, postmarket-2026-12-16-v2; the paid reader stopped on both; found by Account 2).
+- Cause: every slide must name whom it concerns, and the easy way is to make them the subject of the company's or the index's own move.
+- Rule: name the company or index that moved; the group stands with what changes for it. A headline goes to the slide words call, never to a second plan call.
+- Check: engine/test_whose_move.py (`test_the_company_s_or_index_s_move_is_not_the_reader_s`).

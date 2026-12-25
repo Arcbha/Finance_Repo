@@ -145,7 +145,7 @@ def edition_faults(n, s):
     out = []
     for x in edition.copy_errors(n, {**s, "fact": s.get("fact") or ""}) if n > 1 and s.get("type") != "end" and s.get("who") else ():
         x = x.split(": ", 1)[1]
-        if "numbers outside fact" in x or "`dek`" in x or locked and LINE_FAULT.search(x):
+        if "numbers outside fact" in x or "`dek`" in x or locked and LINE_FAULT.search(x) or "headline gives the group" in x and "heading" in (s.get("lockedCopy") or {}):
             continue
         if x.startswith("name the affected group"):
             x = (f"name the affected group ({s['who']}) in a sentence of the body, as the people it affects (they decided nothing unless the fact "
