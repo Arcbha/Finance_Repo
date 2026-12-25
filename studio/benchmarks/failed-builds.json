@@ -1170,6 +1170,26 @@
    "cause": "rom the slide's facts copy: slide 2: desk: Name certificates of deposit, explain them, and turn the fragment row into a clear one. copy: slide 4: desk: Add the two-week period, explain repo and VRR, and remove points repeated on slides 5 and 6. copy: slide 5: desk: Stop repeating the 14-day and 28-day terms already printed on slide 4. [say it without 14, 28: another slide already prints it]",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-002828-postmarket-2026-12-16-v2",
+   "slug": "postmarket-2026-12-16-v2",
+   "at": "2026-12-26T01:31:09+05:30",
+   "stage": "",
+   "commit": "bfa97944cd13030f5b3c98f144c0eee93af36222",
+   "cause": "air failed left: copy: slide 4: reader: “India's 2036 government bond” — The slide never says what 2036 refers to, so I had to guess it is the year the loan is repaid. [repair refused: paragraph repair must preserve nonempty lines] copy: slide 4: desk: Add that oil and US bond yields rose, and explain what 2036 means. [repair refused: paragraph repair must preserve nonempty lines]",
+   "outage": false,
+   "testable": false
+  },
+  {
+   "id": "build-20261226-002829-evening-2026-12-19-v2",
+   "slug": "evening-2026-12-19-v2",
+   "at": "2026-12-26T01:53:00+05:30",
+   "stage": "review",
+   "commit": "9f52031d534f2a43ad9568a04d1ef817b20cba47",
+   "cause": "slides [4, 4]: BSE and NSE through the stock market told twice; slides [6, 6]: previous close of ₹313 told twice; reader score 3 < 4",
+   "outage": false,
+   "testable": true
   }
  ]
 }
