@@ -1230,6 +1230,36 @@
    "cause": "dline. 'So one person can hold several' does not copy: slide 2: desk: Replace the repeated cover news with the regional split, and give the exchange's full name. [repair refused: paragraph repair must preserve nonempty lines] picture: slide 6: desk: Replace the queue picture with one showing recognisably Indian people registering in an Indian setting. [no new picture: other findings are open]",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-023044-midday-2026-12-25-v6",
+   "slug": "midday-2026-12-25-v6",
+   "at": "2026-12-26T03:40:42+05:30",
+   "stage": "facts",
+   "commit": "70e5b1b85f254e9087eb786eb23cd370d91fd1eb",
+   "cause": "F01 added without a call: Mumbai: India’s consumer goods companies are heading into 2027 facing a tougher test of vo; F02 added without a call: The goods and services tax (GST) cuts announced in Septe",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-023045-evening-2026-12-24-v2",
+   "slug": "evening-2026-12-24-v2",
+   "at": "2026-12-26T03:47:58+05:30",
+   "stage": "plan",
+   "commit": "9cfd0c6bf5460604fb8dfc7c3ad9fcca6d3d6398",
+   "cause": "✗ slide 8: 'IPO' alone — write 'IPO investors' ('Follow The Rupee Magazine to see where I'); ✗ caption: 'IPO' alone — write 'IPO investors' ('A fintech can turn a profit without gett'); ✗ house style:",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-025756-evening-2026-12-25-v2",
+   "slug": "evening-2026-12-25-v2",
+   "at": "2026-12-26T04:02:56+05:30",
+   "stage": "slides",
+   "commit": "fc8e26364ef440481b6636e3a8b03a862871c066",
+   "cause": "slide 5 as written: {\"kicker\": \"Straive's two margins\", \"heading\": \"EQT-backed Straive reports a higher adjusted profit margin\", \"dek\": \"Its profit margin, the profit left as a share of sales, was 25.",
+   "outage": false,
+   "testable": true
   }
  ]
 }
