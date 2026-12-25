@@ -1,0 +1,57 @@
+1 both body-length
+7 both dek-length
+2 both names-nothing
+2 both other
+2 both unexplained-term
+14 both who
+1 contract only body-length
+1 contract only copied-line
+1 contract only dek-length
+6 contract only figure-outside-facts
+1 contract only figure-repeated
+2 contract only missing-field
+5 contract only negative
+1 contract only other-story
+2 contract only unexplained-term
+1 plan only body-length
+14 plan only other
+1 plan only picture-plan
+1 plan only unexplained-term
+95 slides
+evening-2026-12-21-v3 3 CONTRACT body-length | 41 words on the slide (≤ 38)
+evening-2026-12-21-v3 5 CONTRACT negative | 'The close shows enthusiasm, not earnings. How profitable is ' says what did not happen: say what did
+evening-2026-12-21-v4 2 CONTRACT negative | 'The company’s latest step is about paperwork, not payment.' says what did not happen: say what did
+evening-2026-12-21-v4 4 CONTRACT negative | 'The proposed sale would not fund the business that makes the' says what did not happen: say what did
+evening-2026-12-21-v4 6 PLAN other | numbers not in fact `F04`: ['₹425'] — print only numbers that fact holds
+evening-2026-12-21-v4 6 CONTRACT figure-outside-facts | numbers outside fact ['₹425']
+evening-2026-12-21-v4 6 CONTRACT dek-length | a dek sentence of 17 words (≤ 16: a child reads it in one breath)
+evening-2026-12-21-v4 7 PLAN other | numbers not in fact `F05`: ['2026', '21'] — print only numbers that fact holds
+evening-2026-12-21-v4 7 CONTRACT figure-outside-facts | numbers outside fact ['2026', '21']
+evening-2026-12-21-v5 5 PLAN other | numbers not in fact `F01`: ['2026'] — print only numbers that fact holds
+evening-2026-12-21-v5 5 CONTRACT figure-outside-facts | numbers outside fact ['2026']
+evening-2026-12-21-v5 6 PLAN other | F02 is already slide 2's fact, and F06 has no slide: tell one of those
+midday-2026-12-17-v2 2 PLAN other | the dek repeats its headline (around, fall, quarter) — say what it means for the reader instead
+midday-2026-12-17-v2 2 CONTRACT figure-repeated | 10 % appears in both ‘Gold could fall around 10% from September qu’ and ‘Gold could fall around 10% in the December q’
+midday-2026-12-17-v2 7 PLAN unexplained-term | 'gold loan' unexplained ('Gold loan books could grow just 3%') — say on this slide what it does, in plain words
+midday-2026-12-19-v2 4 PLAN other | F05 is already slide 2's fact, and F02, F07 have no slide: tell one of those
+midday-2026-12-19-v2 5 CONTRACT negative | 'The size of their stake tells you nothing about where the sh' says what did not happen: say what did
+midday-2026-12-20-v2 2 PLAN other | block must be one of rows, numbered, bullets, para
+midday-2026-12-20-v2 2 CONTRACT missing-field | block None is not one of rows, numbered, bullets, para
+midday-2026-12-20-v2 6 PLAN other | block must be one of rows, numbered, bullets, para
+midday-2026-12-20-v2 6 CONTRACT missing-field | block None is not one of rows, numbered, bullets, para
+midday-2026-12-20-v2 7 PLAN other | numbers not in fact `F03`: ['21'] — print only numbers that fact holds
+midday-2026-12-20-v2 7 CONTRACT figure-outside-facts | numbers outside fact ['21']
+midday-2026-12-21-v2 7 PLAN other | "For stockholders, restrictions lift on 70% of outstanding equity. Shares were below their IPO price on the reference date." says no size or date: a move or a level needs both what it is measured from and its size or date
+postmarket-2026-12-16-v2 4 CONTRACT unexplained-term | explain bond at first use, in the sentence that uses it, or write it in plain words
+postmarket-2026-12-21-v2 2 CONTRACT figure-outside-facts | numbers outside fact ['1.39%']
+premarket-2026-12-17-v2 2 PLAN body-length | 51 words on the slide (≤ 50) — shorten the dek or the items
+premarket-2026-12-17-v2 6 PLAN picture-plan | picture plan needs subject and kind
+premarket-2026-12-17-v2 6 CONTRACT negative | 'Watch where Patanjali Foods trades against the ceiling, whic' says what did not happen: say what did
+premarket-2026-12-22 2 CONTRACT other-story | ‘The pressure could reach Indian technology shares through gl’ belongs to another slide's story — say something about this slide's own fact
+premarket-2026-12-22 7 PLAN other | main fact F11 is already slide 4's — give this slide its own: F09
+premarket-2026-12-23 6 PLAN other | tells slide 5's story again while another waits — cite F09
+premarket-2026-12-23 7 PLAN other | main fact F12 is already slide 2's — give this slide its own: F09
+premarket-2026-12-23-v9 2 CONTRACT figure-outside-facts | numbers outside fact ['−1.40%']
+premarket-2026-12-23-v9 4 CONTRACT copied-line | “india us trade deal” stands in a newspaper page we keep: say it in other words
+premarket-2026-12-23-v9 7 PLAN other | main fact F13 is already slide 4's — give this slide its own: F02
+premarket-2026-12-24 3 CONTRACT unexplained-term | explain bond at first use, in the sentence that uses it, or write it in plain words

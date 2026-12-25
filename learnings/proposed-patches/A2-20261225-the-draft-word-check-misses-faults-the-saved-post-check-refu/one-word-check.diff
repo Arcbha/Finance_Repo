@@ -1,0 +1,201 @@
+diff --git a/engine/copy_contract.py b/engine/copy_contract.py
+index 6b33c793..13b92c1f 100644
+--- a/engine/copy_contract.py
++++ b/engine/copy_contract.py
+@@ -95,8 +95,9 @@ def own_rules(n, s):
+     return out
+ 
+ 
+-def slide_lines(spec, n, pack, advice=False):
+-    """every rule read on slide n → the sentences, each once. advice: clear_copy's lines too, which steer a writer and stop nothing"""
++def slide_lines(spec, n, pack, advice=False, own=None):
++    """every rule read on slide n → the sentences, each once. advice: clear_copy's lines too, which steer a writer and stop nothing.
++    own: slide_build.own_checks' lines when the caller has read them already"""
+     import edition
+     import event_words
+     import editorial
+@@ -107,7 +108,7 @@ def slide_lines(spec, n, pack, advice=False):
+     s = slides[n - 1]
+     got = own_rules(n, s) + next_day.read(s, slug)
+     if s.get("type") != "end":
+-        got = slide_build.check_all(spec, [n], pack, slide_build.layouts()).get(n, []) + got
++        got = (slide_build.own_checks(spec, [n], pack, slide_build.layouts()).get(n, []) if own is None else own) + got
+         got += [x.split(": ", 1)[-1] for x in edition.copy_errors(n, {**s, "fact": s.get("fact") or ""})]
+         got += event_words.read(slides, slug, pack, [n]).get(n, []) if event_words.on(slug) else []
+     prefix = f"slide {n}: "
+@@ -121,6 +122,38 @@ def slide_lines(spec, n, pack, advice=False):
+     return list(dict.fromkeys(got))
+ 
+ 
++def locked_only(s, f):
++    """a finding that stands wholly in the plan's locked heading or dek: the words call may not touch it"""
++    import slide_build
++    locked = {k: text_of(v).replace("*", "") for k, v in (s.get("lockedCopy") or {}).items()}
++    if "dek" in locked and slide_build.LINE_FAULT.search(f["say"]):
++        return True
++    if f["rule"] in ("names-nothing", "heading-length") and "heading" in locked and f["field"] in ("heading", ""):
++        return True
++    quoted = [next(x for x in m if x).rstrip("…").replace("*", "") for m in QUOTE.findall(f["say"])]
++    return bool(quoted) and all(any(q[:40] in v for v in locked.values()) for q in quoted)
++
++
++def draft_lines(spec, n, pack, own):
++    """the single check as the words call reads it: `own` (slide_build.own_checks) in its own wording, then every other rule's line that
++    `own` has not told yet and that this call may put right"""
++    s = spec["slides"][n - 1]
++    if s.get("type") == "end":
++        return own
++    twice = ("who", "heading-length", "dek-length", "line-repeated")          # worded once by `own` and once by the dry run
++    told = {(f["rule"], f["field"]) for f in (finding(n, s, x) for x in own) if f["rule"] in twice}
++    out = list(own)
++    for x in slide_lines(spec, n, pack, own=own):
++        f = finding(n, s, x)
++        if f["rule"] == "who" and not s.get("who") or "numbers outside fact" in x:
++            continue                            # no group in the plan: its own check asks for one, this call could only invent it. Figures:
++                                                # `own` reads them against the cited rows, before the slide's `fact` is filled in
++        if x in out or (f["rule"], f["field"]) in told or f["rule"] in ("missing-field", "layout-repeat") or locked_only(s, f):
++            continue
++        out.append(x)
++    return out
++
++
+ def finding(n, s, say):
+     """one sentence as data: which rule, which field, what stands there and what may"""
+     say = re.sub(rf"^slide {n}: ", "", str(say))
+diff --git a/engine/slide_build.py b/engine/slide_build.py
+index cb92e184..931db1e6 100644
+--- a/engine/slide_build.py
++++ b/engine/slide_build.py
+@@ -370,6 +370,15 @@ def body_words(s):
+ 
+ 
+ def check_all(spec, nums, pack, allowed):
++    """{n: [line]}: what the words call still has to put right. Every word rule is read by copy_contract, so a draft is refused for what the
++    dry run, a repair and the audit refuse; only a fault standing wholly in the plan's locked heading or dek is left to the plan"""
++    import copy_contract
++    own = own_checks(spec, nums, pack, allowed)
++    return {n: lines for n in nums if (lines := copy_contract.draft_lines(spec, n, pack, own.get(n, [])))}
++
++
++def own_checks(spec, nums, pack, allowed):
++    """the rules this file and the audit's text gates hold; copy_contract.slide_lines reads them with all the others"""
+     sl = spec["slides"]
+     bad = {}
+     for n in nums:
+diff --git a/engine/test_one_word_check.py b/engine/test_one_word_check.py
+new file mode 100644
+index 00000000..8b67e396
+--- /dev/null
++++ b/engine/test_one_word_check.py
+@@ -0,0 +1,72 @@
++"""One word check (copy_contract.slide_lines) for drafts, repairs and saved posts: what a repair or the audit refuses, the draft is refused for."""
++import copy
++import json
++
++import carousel_replay
++import copy_contract
++import pytest
++import slide_build
++
++CASES = {c["id"]: c for c in json.loads((carousel_replay.SAVED / "faults.json").read_text())}
++
++
++@pytest.fixture
++def drafts(monkeypatch):
++    """the replay's fault runner, reading the draft check in place of the saved-post check"""
++    def read(spec, nums, pack=None, advice=False):
++        bad = slide_build.check_all(spec, nums, pack or {}, slide_build.layouts())
++        return [copy_contract.finding(n, spec["slides"][n - 1], x) for n, lines in bad.items() for x in lines]
++    monkeypatch.setattr(copy_contract, "read", read)
++    return carousel_replay.fault
++
++
++FOLLOW = {i for i, c in CASES.items() if c["rule"] in ("follow-field", "next-market-day")}      # the last slide: code writes it, no words call does
++
++
++@pytest.mark.parametrize("case", [i for i in CASES if i not in FOLLOW])
++def test_a_draft_is_refused_for_every_replay_fault(case, drafts):
++    assert drafts(CASES[case]) == ""
++
++
++def slide(**new):
++    return {"type": "clip", "layout": "stack-bottom", "block": "para", "cite": "F01", "who": "shareholders", "heading": "Micron shares fall 12% on Thursday",
++            "dek": "Shareholders saw the memory chip maker lose value.", "copy": ["The drop came after its results."], "art": "a memory chip on a desk",
++            "picture": {"subject": "memory chip", "kind": "product", "why": "its product"}, "fact": "Micron fell 12% on Thursday after its results.", **new}
++
++
++def lines(s):
++    spec = {"slug": "premarket-2026-12-24", "slides": [{"type": "cover"}, s, {"type": "end"}]}
++    pack = {"F01": {"id": "F01", "text": "Micron fell 12% on Thursday after its results.", "status": "OK"}}
++    return slide_build.check_all(spec, [2], pack, slide_build.layouts()).get(2, []), copy_contract.slide_lines(spec, 2, pack)
++
++
++def rules(s, say):
++    return [copy_contract.finding(2, s, x)["rule"] for x in say]
++
++
++def test_a_sentence_that_points_at_the_page_is_refused_in_the_draft():
++    s = slide(copy=["The drop came after its results. Details follow below."])
++    draft, saved = lines(s)
++    assert "points-at-the-page" in rules(s, draft) and "points-at-the-page" in rules(s, saved)
++
++
++def test_a_line_the_plan_locked_is_left_to_the_plan_and_still_refused_when_saved():
++    dek = "For shareholders, the memory chip maker lost value."
++    s = slide(dek=dek, lockedCopy={"dek": dek})
++    draft, saved = lines(s)
++    assert "who" not in rules(s, draft) and "who" in rules(s, saved)
++    s = slide(dek=dek)
++    assert "who" in rules(s, lines(s)[0])
++
++
++def test_one_fault_is_told_once():
++    s = slide(heading="Micron")
++    draft, _ = lines(s)
++    seen = [(f["rule"], f["field"]) for f in (copy_contract.finding(2, s, x) for x in draft) if f["rule"] != "other"]
++    assert len(seen) == len(set(seen))
++
++
++def test_reading_changes_nothing():
++    s = slide()
++    was = copy.deepcopy(s)
++    assert lines(s)[0] == [] and s == was
+diff --git a/engine/voice.py b/engine/voice.py
+index 4f84b4e4..7cc7b703 100644
+--- a/engine/voice.py
++++ b/engine/voice.py
+@@ -19,6 +19,7 @@ Commands
+   status                  one-line summary (used by rules_check and the app)
+ """
+ import argparse
++import functools
+ import json
+ import re
+ import sys
+@@ -98,16 +99,23 @@ def as_names(ws):
+     return out
+ 
+ 
++@functools.lru_cache(maxsize=512)
++def page_runs(ws):
++    """one page's runs of six and of four words: a page is read again for every slide of every try, and its words never change"""
++    ws = as_names(list(ws))
++    return grams(ws, RUN_ANY), grams(ws, RUN)
++
++
+ def copied(text, corp=None):
+     """runs shared with an uploaded page: 4 words with ≥ 2 content words, or any 6 words. Returns [(id, phrase)]."""
+     corp = corpus() if corp is None else corp
+     ws, hits, seen = as_names(words(text)), [], set()
+     mine4, mine6 = grams(ws, RUN), grams(ws, RUN_ANY)
+     for cid, cw in corp.items():
+-        cw = as_names(cw)
+-        for g in mine6 & grams(cw, RUN_ANY):
++        six, four = page_runs(tuple(cw))
++        for g in mine6 & six:
+             seen.add((cid, g))
+-        for g in mine4 & grams(cw, RUN):
++        for g in mine4 & four:
+             if sum(1 for x in g if x not in STOP and not x.isdigit() and "_" not in x) >= RUN_CONTENT:
+                 seen.add((cid, g))
+     for cid, g in sorted(seen):
