@@ -1,11 +1,7 @@
 {
  "slug": "midday-2026-12-20-v2",
- "rc": 1,
- "lines": [
-  "preflight (copy): Edition copy: slide 2: name the affected group (who) in the headline, dek or copy — fix these words in carousel.json / notes.md (python3 engine/preflight.py midday-2026-12-20-v2 lists them), then render; nothing was rendered"
- ],
- "stops": [
-  "✗ preflight (copy): Edition copy: slide 2: name the affected group (who) in the headline, dek or copy — fix these words in carousel.json / notes.md (python3 engine/preflight.py midday-2026-12-20-v2 lists them), then render; nothing was rendered"
- ],
- "seconds": 51
+ "rc": 0,
+ "lines": [],
+ "stops": [],
+ "seconds": 110
 }

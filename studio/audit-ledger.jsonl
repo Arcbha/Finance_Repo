@@ -1215,3 +1215,10 @@
 {"at": "2026-12-25T05:05:51Z", "kind": "poster", "slug": "midday-2026-12-17-v2-cover", "run": 4, "verdict": "PASS", "spec": "911e964babda", "fails": []}
 {"at": "2026-12-25T05:06:16Z", "kind": "loop", "slug": "midday-2026-12-17-v2-cover", "run": 4, "verdict": "PASS", "spec": "6a765b464f0e", "fails": []}
 {"at": "2026-12-25T05:07:08Z", "kind": "carousel", "slug": "midday-2026-12-17-v2", "run": 5, "verdict": "FAIL", "spec": "97e7f4231fa7", "fails": []}
+{"at": "2026-12-25T10:18:08Z", "kind": "poster", "slug": "midday-2026-12-20-v2-cover", "run": 1, "verdict": "PASS", "spec": "7772d757a00f", "fails": []}
+{"at": "2026-12-25T10:21:31Z", "kind": "carousel", "slug": "midday-2026-12-20-v2", "run": 1, "verdict": "FAIL", "spec": "3ef64c92bb8b", "fails": []}
+{"at": "2026-12-25T10:22:26Z", "kind": "loop", "slug": "midday-2026-12-20-v2-cover", "run": 1, "verdict": "FAIL", "spec": "7772d757a00f", "fails": [{"gate": "Loop type clear", "got": "type over motion 0.23", "want": ""}]}
+{"at": "2026-12-25T10:23:15Z", "kind": "carousel", "slug": "midday-2026-12-20-v2", "run": 2, "verdict": "FAIL", "spec": "8367f7f3d694", "fails": []}
+{"at": "2026-12-25T10:25:15Z", "kind": "carousel", "slug": "midday-2026-12-20-v2", "run": 3, "verdict": "FAIL", "spec": "25306cdd9bbd", "fails": []}
+{"at": "2026-12-25T10:26:42Z", "kind": "carousel", "slug": "midday-2026-12-20-v2", "run": 4, "verdict": "FAIL", "spec": "575b357f76ba", "fails": []}
+{"at": "2026-12-25T10:27:54Z", "kind": "carousel", "slug": "midday-2026-12-20-v2", "run": 5, "verdict": "FAIL", "spec": "575b357f76ba", "fails": [{"gate": "Sameness review", "got": "measured close to evening-2026-12-11 (top-3 0.794) but the review names nothing they share — look again at slide 03 vs evening-2026-12-11 03", "want": "the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back"}]}

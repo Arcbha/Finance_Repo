@@ -1,0 +1,181 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "20 December · Midday",
+   "px": 28,
+   "l": 60,
+   "r": 392,
+   "t": 150,
+   "b": 184,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.214,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Lupin Ltd agrees",
+   "px": 96,
+   "l": 60,
+   "r": 1020,
+   "t": 222,
+   "b": 318,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "$40 million",
+   "px": 96,
+   "l": 60,
+   "r": 1020,
+   "t": 318,
+   "b": 414,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Brazil sale",
+   "px": 96,
+   "l": 60,
+   "r": 1020,
+   "t": 414,
+   "b": 510,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Part is paid upfront, the rest over",
+   "px": 44,
+   "l": 60,
+   "r": 1020,
+   "t": 546,
+   "b": 599,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "two years. Lupin Ltd will still serve",
+   "px": 44,
+   "l": 60,
+   "r": 1020,
+   "t": 599,
+   "b": 652,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Brazil through a local affiliate.",
+   "px": 44,
+   "l": 60,
+   "r": 1020,
+   "t": 652,
+   "b": 705,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 60,
+   "r": 793.921875,
+   "t": 212,
+   "b": 328,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 60,
+   "r": 561.328125,
+   "t": 308,
+   "b": 424,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 60,
+   "r": 328.84375,
+   "t": 404,
+   "b": 520,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 328.84375,
+   "r": 513.328125,
+   "t": 404,
+   "b": 520,
+   "family": "Inter",
+   "bridge": 4.5
+  }
+ ],
+ "readerIssues": []
+}

@@ -1,0 +1,159 @@
+{
+ "options": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The lupin handover",
+   "idea": "Lupin is also the name of a flower. One hand passes a big bunch of lupins to another and keeps a single stem: the Brazilian subsidiary is sold, a local affiliate stays.",
+   "beats": "Read the sale and the price, see the bunch change hands, then notice the one stem held back.",
+   "alt": "Illustration of a hand in a coral sleeve passing a large bunch of violet lupin flowers to a hand in an indigo sleeve, while keeping one stem, on a plain aqua background.",
+   "art": {
+    "prompt": "Flat contemporary editorial illustration, vertical 4:5. In the lower 42 percent of the frame, a large hand with a coral sleeve enters from the left edge and passes a big full bunch of tall violet and pink lupin flower spires with deep green palm-shaped leaves to an open hand with an indigo sleeve entering from the right edge. The coral-sleeved person's second hand, low at the left, keeps one single lupin stem. The bunch is the largest thing in the picture, wide and generous, its flower tips stopping well below the middle of the frame. Large simple rounded shapes, clean edges, light paper grain, natural hands with five fingers. The entire upper 56 percent is completely empty flat clear aqua, no pattern, no shadow, no objects. Even midday light. No text, no letters, no logos.",
+    "ref": [
+     "studio/editor-assets/midday-2026-12-20-v2/taste-20261130-173110-shots-13-01.jpg"
+    ],
+    "size": "1280x1600",
+    "position": "50% 100%"
+   },
+   "label": {
+    "text": "20 December · Midday",
+    "x": 60,
+    "y": 150,
+    "size": 28,
+    "ink": "type"
+   },
+   "claim": {
+    "lines": [
+     "Lupin Ltd agrees",
+     "$40 million",
+     "Brazil *sale*"
+    ],
+    "x": 60,
+    "y": 222,
+    "w": 960,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "Part is paid upfront, the rest over",
+     "two years. Lupin Ltd will still serve",
+     "Brazil through a local affiliate."
+    ],
+    "x": 60,
+    "y": 546,
+    "w": 960,
+    "size": 44,
+    "ink": "type",
+    "plate": "base"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Flat editorial illustration with large rounded shapes and light grain",
+     "kept": "The bookmark's hands-and-flowers gesture, its simple shapes and its single plain field",
+     "fresh": "Lupin spires instead of mixed blooms, two people instead of one gesture, one stem held back, an aqua field and a quiet upper half for type"
+    },
+    "artwork": {
+     "offered": [
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-18",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-09"
+     ],
+     "chose": null,
+     "why": "The flowers and hands of shots-13 fit the news best, but they fill the frame, so type would sit on busy art, and its peach field is resting after the 16 December post. The other pictures considered do not show a sale or a handover.",
+     "taste": {
+      "from": "20261130-173110-shots-13",
+      "took": "Hands with a bunch of flowers, drawn in flat simple shapes on one plain colour"
+     }
+    }
+   },
+   "motion": {
+    "action": "The large bunch of violet lupin spires sways slowly left and right from the stems held in the hand, leaves swelling gently with it, in one smooth, steady, repeating breath.",
+    "still": "The hands, the sleeves, the single kept stem, the empty aqua field and all text stay still."
+   },
+   "echo": {
+    "element": "The bunch of violet lupins",
+    "s3": "The lupins stand upright in a large medicine bottle on a pharmacy shelf, among plain cartons and blister packs."
+   }
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "The capsule comes apart",
+   "idea": "A real studio photograph: two hands draw apart one oversized capsule, half green and half yellow. A medicine business is being separated from its parent.",
+   "beats": "See the giant capsule opening between two people, then read who is selling and for how much.",
+   "alt": "Studio photograph of two hands pulling apart an oversized green and yellow capsule against a pale lilac background.",
+   "art": {
+    "prompt": "Real studio still-life photograph, vertical 4:5. In the upper half of the frame, below a clear strip at the very top, two human hands, one in a coral sleeve from the left edge and one in an indigo sleeve from the right edge, hold the two separated halves of one oversized glossy medicine capsule the size of a melon. The left half is deep green, the right half is clear yellow, with a small clean gap between them and both halves empty. The capsule is the largest object, sharp and tactile, with a soft window reflection along its curve. Natural hands with five fingers. The top 10 percent and the entire lower 50 percent are completely empty seamless pale lilac backdrop, with no table edge and no shadow there. Soft even daylight, real camera look. No text, no letters, no logos.",
+    "ref": [],
+    "size": "1280x1600",
+    "position": "50% 0%"
+   },
+   "label": {
+    "text": "20 December · Midday",
+    "x": 60,
+    "y": 712,
+    "size": 28,
+    "ink": "black"
+   },
+   "claim": {
+    "lines": [
+     "Lupin Ltd *sells*",
+     "Brazil arm",
+     "for $40 million"
+    ],
+    "x": 60,
+    "y": 780,
+    "w": 960,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "Part of the money comes upfront.",
+     "The rest follows over two years."
+    ],
+    "x": 60,
+    "y": 1104,
+    "w": 960,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Studio still-life photograph with one oversized prop",
+     "kept": "The taste sheet's habit of one bold object on one clean colour",
+     "fresh": "A giant two-colour capsule opened by two people, on lilac, with the type below the picture"
+    },
+    "artwork": {
+     "offered": [
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-01"
+     ],
+     "chose": null,
+     "why": "This option needs a photographed medicine object, and none of the offered pictures shows one.",
+     "taste": {
+      "from": "20261130-173110-shots-04",
+      "took": "A single everyday object shown large and glossy on a flat bright colour"
+     }
+    }
+   },
+   "motion": {
+    "action": "The two hands slowly tilt the big capsule halves up and back down together, so a soft band of light slides along the glossy curves in a steady repeating cycle.",
+    "still": "The lilac backdrop, the sleeves at the frame edges and all text stay still."
+   },
+   "echo": {
+    "element": "The oversized green and yellow capsule",
+    "s3": "The capsule, now closed, stands upright on a pharmacy shelf between plain medicine boxes and a hospital tray."
+   }
+  }
+ ],
+ "chosen": "a",
+ "why": "Option a tells both halves of the news in one gesture: the bunch is sold and one stem stays. The flower belongs to the company's name, and the wide sway should read on a phone. Option c is clear and tactile, but it shows only the separation."
+}

@@ -278,7 +278,12 @@
     "full red-screen trading photo in the top band",
     "leaping dancer trailing a long wavy ribbon, centre of cover, flat illustration",
     "dancer holding a vertical ribbon, cropped in the picture band",
-    "top picture band above headline and copy"
+    "top picture band above headline and copy",
+    "cleanroom production line photo in an upper band above headline",
+    "ledger sheet photo strip at the foot",
+    "pharmacy counter handover photo in an upper band",
+    "headline and body above a factory yard photo at the foot",
+    "office tower and tree photo in an upper band"
    ],
    "concepts": [
     "frame",
@@ -676,7 +681,8 @@
     "headline over a two-row ruled list on a light ground",
     "headline over a two-row list with hairline rules",
     "numbered three-row list with hairlines",
-    "numbered three-row list under hairline rules"
+    "numbered three-row list under hairline rules",
+    "headline over a three-row ruled list on a light ground"
    ],
    "concepts": [
     "block",
@@ -4751,7 +4757,8 @@
    "name": "kicker line above a two-line headline in the upper left",
    "aliases": [
     "kicker line above a three-line headline in the upper left",
-    "kicker line above a two-line headline in the upper left of the cover"
+    "kicker line above a two-line headline in the upper left of the cover",
+    "date kicker above a three-line headline, upper left of cover"
    ],
    "concepts": [
     "above",
@@ -5038,7 +5045,8 @@
     "gold serif headline over photo cover",
     "big headline on photo cover",
     "serif headline on cover",
-    "headline in white box over picture on cover"
+    "headline in white box over picture on cover",
+    "white text box laid over the cover art"
    ],
    "concepts": [
     "cover",
@@ -9760,6 +9768,32 @@
     "tagg",
     "vault"
    ]
+  },
+  "E1046": {
+   "name": "two hands passing a flower bouquet, flat illustration, lower half of cover",
+   "aliases": [],
+   "concepts": [
+    "bouquet",
+    "cover",
+    "flat",
+    "flower",
+    "hand",
+    "illustration",
+    "pass"
+   ]
+  },
+  "E1047": {
+   "name": "painted lupin spikes over a blurred pharmacy shelf strip",
+   "aliases": [],
+   "concepts": [
+    "blurr",
+    "lupin",
+    "paint",
+    "pharmacy",
+    "shelf",
+    "spik",
+    "strip"
+   ]
   }
  },
  "posts": {
@@ -11861,6 +11895,95 @@
     "narrow text column beside a tall photo of two women at a desk",
     "hand typing before trading screens",
     "gold rings, chain and pendant arranged on a pale tabletop"
+   ]
+  },
+  "midday-2026-12-20-v2": {
+   "elements": [
+    "E1046",
+    "E573",
+    "E598",
+    "E005",
+    "E087",
+    "E090",
+    "E117",
+    "E149",
+    "E159",
+    "E165",
+    "E172",
+    "E319",
+    "E320",
+    "E343",
+    "E358",
+    "E411",
+    "E416",
+    "E418",
+    "E456",
+    "E484",
+    "E486",
+    "E487",
+    "E504",
+    "E505",
+    "E506",
+    "E520",
+    "E537",
+    "E541",
+    "E547",
+    "E557",
+    "E558",
+    "E563",
+    "E566",
+    "E567",
+    "E568",
+    "E582",
+    "E583",
+    "E611",
+    "E619",
+    "E654",
+    "E655",
+    "E719",
+    "E721",
+    "E748",
+    "E758",
+    "E760",
+    "E766",
+    "E770",
+    "E782",
+    "E789",
+    "E796",
+    "E837",
+    "E838",
+    "E839",
+    "E840",
+    "E849",
+    "E851",
+    "E856",
+    "E932",
+    "E939",
+    "E941",
+    "E944",
+    "E951",
+    "E953",
+    "E1047",
+    "E039",
+    "E008",
+    "E269",
+    "E271",
+    "E300",
+    "E301",
+    "E518",
+    "E981"
+   ],
+   "phrases": [
+    "two hands passing a flower bouquet, flat illustration, lower half of cover",
+    "date kicker above a three-line headline, upper left of cover",
+    "white text box laid over the cover art",
+    "cleanroom production line photo in an upper band above headline",
+    "painted lupin spikes over a blurred pharmacy shelf strip",
+    "headline over a three-row ruled list on a light ground",
+    "ledger sheet photo strip at the foot",
+    "pharmacy counter handover photo in an upper band",
+    "headline and body above a factory yard photo at the foot",
+    "office tower and tree photo in an upper band"
    ]
   }
  }
