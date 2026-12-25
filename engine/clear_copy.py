@@ -366,7 +366,7 @@ def told_once(slides, pack):
 
 
 COUNT = {w: str(i) for i, w in enumerate("one two three four five six seven eight nine ten eleven twelve".split(), 1)}
-SPAN = re.compile(rf"(?i)\b(\d+|{'|'.join(COUNT)})(?:(?:-?(?:day|week|month|year)s?)?(?:-? (?:to|or|and) |[-–])(\d+|{'|'.join(COUNT)}))?[- ](day|week|month|year)s?\b(?![- ](?:high|low|old)\b)")
+SPAN = re.compile(rf"(?i)\b(\d+|{'|'.join(COUNT)})(?:(?:[- ]?(?:day|week|month|year)s?)?(?:-? (?:to|or|and) |[-–])(\d+|{'|'.join(COUNT)}))?[- ](day|week|month|year)s?\b(?![- ](?:high|low|old)\b)")
 
 
 def spans(text):
@@ -379,7 +379,7 @@ def spans(text):
     return out
 
 
-def spans_twice(slides, pack):
+def spans_elsewhere(slides, pack):
     """a length of time told on two story slides: the slide whose own fact does not give it, else the later one, leaves it out. The figure
     rules skip small counts, and the first reader of evening-2026-12-21-v5 raised "14 and 28 days" and "two- or three-month" on slides 4 and 5"""
     seen, out = {}, {}
@@ -393,8 +393,13 @@ def spans_twice(slides, pack):
         home = (own or [at[0][0]])[0]
         for n, say in at:
             if n != home:
-                out.setdefault(n, []).append(f"“{say}” is told on slide {home} too: leave it there and tell this slide's own fact")
+                out.setdefault(n, {})[k] = (say, home)
     return out
+
+
+def spans_twice(slides, pack):
+    return {n: [f"“{say}” is told on slide {home} too: leave it there and tell this slide's own fact" for say, home in x.values()]
+            for n, x in spans_elsewhere(slides, pack).items()}
 
 
 def one(n, s, pack):

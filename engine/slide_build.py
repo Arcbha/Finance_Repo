@@ -682,7 +682,7 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
                 row["trim_at_least"] = max(row["trim_at_least"], body_words(s) - BODY_WORDS + 2 if body_words(s) > BODY_WORDS else 0)
             if s.get("lockedCopy"):
                 row["body_target"] = max(0, row["remaining_body_words"] - 4)
-            if (keep := must_stay(s)) and any(TOO_LONG.search(x) for x in fails.get(n) or []):
+            if (keep := must_stay(s, clear_copy.spans_elsewhere(sl[:-1], pack).get(n))) and any(TOO_LONG.search(x) for x in fails.get(n) or []):
                 row["must_stay_in_the_body"] = keep
                 if (top := row.get("body_target") or 0) >= 12:
                     row["body_words_at_least"] = top * 2 // 3
@@ -713,16 +713,18 @@ KEEP = ("A slide with must_stay_in_the_body was right and only too long. Shorten
         "with its explanation, and the body keeps at least body_words_at_least words. A body cut down to fragments is a fault too.\n")
 
 
-def must_stay(s):
+def must_stay(s, elsewhere=None):
     """what a reader needs of a body that is only too long: its spelled-out abbreviations, its lengths of time and the line that says what a
     trade word is. Told the limit alone, the writer cut 46 words to 18 and "variable-rate repo (VRR)", "over the past two weeks" and
-    "certificates of deposit" went: the first paid review asked for all three (evening-2026-12-21-v5, E-400)"""
+    "certificates of deposit" went: the first paid review asked for all three (evening-2026-12-21-v5, E-400).
+    Not what the heading or the dek prints, nor a length of time another slide tells (elsewhere): the same request asks for those to go"""
     import editorial
     key = {"bullets": "bullets", "numbered": "items", "rows": "rows"}.get(s.get("block"), "copy")
     lines = [x if isinstance(x, str) else " ".join(str(v) for v in x.values() if isinstance(v, str)) for x in s.get(key) or [] if isinstance(x, (str, dict))]
     text = " . ".join(lines)
     out = [m[0].strip() for m in re.finditer(r"(?:\b[\w-]+ ){1,4}\([A-Z][A-Za-z]{1,5}\)", text)]
-    out += [say for say in clear_copy.spans(text).values()]
+    gone = {*clear_copy.spans(f"{s.get('heading')} . {s.get('dek')}"), *(elsewhere or {})}
+    out += [say for k, say in clear_copy.spans(text).items() if k not in gone]
     terms = json.loads((ROOT / "studio/glossary.json").read_text())["terms"]
     for line in (x for l in lines for x in re.split(r"(?<=[.!?])\s+", l)):
         if any(re.search(rf"(?i)\b{re.escape(t)}s? (?:(?:is|are|means?) (?!\S*\d)|{editorial.DOES})", line) for t in terms) or \
@@ -932,9 +934,10 @@ def length_note(slug, n, s):
     room = copy_limit(s) - visible_words(dict(s, block=None)) - gift_words(slug, n, s)
     if visible_words(s) <= copy_limit(s) or room < 6:
         return []
+    bare = "" if must_stay(s) else "; leave out explanations in brackets"            # not beside "variable-rate repo (VRR) stays" (E-400)
     if s.get("block") == "bullets":
-        return [f"exactly 3 bullets, each at most {room // 3} words, every word counted; leave out explanations in brackets"]
-    return [f"the whole body at most {room} words, every word counted; leave out explanations in brackets"]
+        return [f"exactly 3 bullets, each at most {room // 3} words, every word counted{bare}"]
+    return [f"the whole body at most {room} words, every word counted{bare}"]
 
 
 def cleaned(v):
