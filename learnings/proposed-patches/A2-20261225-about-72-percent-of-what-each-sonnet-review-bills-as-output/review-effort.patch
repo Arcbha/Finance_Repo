@@ -1,0 +1,46 @@
+diff --git a/engine/studio_role.py b/engine/studio_role.py
+index 4663f044..351549d5 100644
+--- a/engine/studio_role.py
++++ b/engine/studio_role.py
+@@ -291,6 +291,16 @@ def where(exc):
+     return f"{type(exc).__name__} at {Path(frame.filename).name}:{frame.lineno}"
+ 
+ 
++REVIEW_EFFORT_PHASE = "24_low_effort_review"
++
++
++def review_effort(slug):
++    """a trial, per post: `claude --effort low` for the Sonnet review and its rechecks. About 72 % of a review's billed output
++    never appears in its answer. Off (no post listed), the call is unchanged."""
++    import post_budget
++    return {"CLAUDE_RUN_EFFORT": "low"} if slug and post_budget.phase_on(REVIEW_EFFORT_PHASE, slug) else {}
++
++
+ class RoleServer(socketserver.UnixStreamServer):
+     def __init__(self, path, slug, prior_models, request_kind=None, cover_only=False):
+         if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug):
+@@ -513,7 +523,7 @@ class RoleServer(socketserver.UnixStreamServer):
+             try:
+                 run_claude(self.directory, "editorial-review", "sonnet", "(the messages are in CLAUDE_RUN_STREAM)",
+                            {**self.env, "CLAUDE_RUN_STREAM": str(stream), **call_limits.call_env("review"),
+-                            "CLAUDE_RUN_MAX_TURNS": "1"}, tools=[], budget=900, detail=detail)
++                            "CLAUDE_RUN_MAX_TURNS": "1", **review_effort(self.slug)}, tools=[], budget=900, detail=detail)
+             except RoleFailure as exc:
+                 return {"error": str(exc), "retry_at": exc.retry_at, "provider": exc.provider, "usage": usage_rows(detail)}
+             except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+diff --git a/engine/test_inline_review.py b/engine/test_inline_review.py
+index 45851e72..c89d6965 100644
+--- a/engine/test_inline_review.py
++++ b/engine/test_inline_review.py
+@@ -116,6 +116,11 @@ def test_role_server_sends_no_tools_and_refuses_other_folders(post, monkeypatch,
+     assert reply["results"] == ["a", "b"] and reply["usage"][0]["attempts"][0]["requests"] == 2
+     assert got["tools"] == [] and got["env"]["CLAUDE_RUN_MAX_TURNS"] == "1"
+     assert Path(got["messages"][0]["images"][0]["path"]).is_absolute()
++    assert "CLAUDE_RUN_EFFORT" not in got["env"]                          # no post listed: the call is unchanged
++    import post_budget
++    monkeypatch.setattr(post_budget, "phase_on", lambda phase, slug: phase == studio_role.REVIEW_EFFORT_PHASE and slug == "p")
++    studio_role.RoleServer.run_review(server, json.dumps(ok))
++    assert got["env"]["CLAUDE_RUN_EFFORT"] == "low" and got["env"]["CLAUDE_RUN_MAX_TURNS"] == "1"
+     ok["messages"][0]["images"][0]["path"] = "studio/carousels/p/../../../ledger.jsonl"
+     (tmp_path / "ledger.jsonl").write_text("x")
+     assert "own files" in studio_role.RoleServer.run_review(server, json.dumps(ok))["error"]

@@ -1,0 +1,25 @@
+review   2026-12-24 evening-2026-12-21-v3      billed  4636  answer  3434 characters, at most about 1144 tokens
+review   2026-12-25 evening-2026-12-21-v4      billed  6093  answer  5605 characters, at most about 1868 tokens
+review   2026-12-25 midday-2026-12-17-v2       billed  5861  answer  5608 characters, at most about 1869 tokens
+review   2026-12-25 midday-2026-12-19-v2       billed  6626  answer  5663 characters, at most about 1887 tokens
+review   2026-12-25 midday-2026-12-20-v2       billed  5166  answer  4902 characters, at most about 1634 tokens
+review   2026-12-24 midday-2026-12-21-v2       billed  5566  answer  3984 characters, at most about 1328 tokens
+review   2026-12-25 postmarket-2026-12-16-v2   billed  6287  answer  4876 characters, at most about 1625 tokens
+review   2026-12-25 postmarket-2026-12-21-v2   billed  4612  answer  2865 characters, at most about  955 tokens
+review   2026-12-23 premarket-2026-12-18-v2    billed  4981  answer  3892 characters, at most about 1297 tokens
+review   2026-12-23 premarket-2026-12-22       billed  5557  answer  5420 characters, at most about 1806 tokens
+review   2026-12-23 premarket-2026-12-23       billed  4367  answer  3491 characters, at most about 1163 tokens
+review   2026-12-24 premarket-2026-12-24       billed  4805  answer  4476 characters, at most about 1492 tokens
+== review: 12 answers, billed 64,557 (median 5,362), answers about 18,068, unseen about 72 %, 3,874 a call
+
+recheck  2026-12-24 evening-2026-12-21-v3      billed  4786  answer  3410 characters, at most about 1136 tokens
+recheck  2026-12-25 evening-2026-12-21-v4      billed  1086  answer   740 characters, at most about  246 tokens
+recheck  2026-12-25 midday-2026-12-17-v2       billed  1073  answer   748 characters, at most about  249 tokens
+recheck  2026-12-25 midday-2026-12-19-v2       billed  1930  answer  1714 characters, at most about  571 tokens
+recheck  2026-12-25 midday-2026-12-20-v2       billed  2252  answer  1359 characters, at most about  453 tokens
+recheck  2026-12-24 midday-2026-12-21-v2       billed  1212  answer   938 characters, at most about  312 tokens
+recheck  2026-12-25 postmarket-2026-12-16-v2   billed  2840  answer  1300 characters, at most about  433 tokens
+recheck  2026-12-23 premarket-2026-12-23       billed  2251  answer  2454 characters, at most about  818 tokens
+recheck  2026-12-24 premarket-2026-12-24       billed  4074  answer  3575 characters, at most about 1191 tokens
+== recheck: 9 answers, billed 21,504 (median 2,251), answers about 5,409, unseen about 75 %, 1,788 a call
+
