@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-a-post-that-was-never-rendered-can-be-rehearsed-to-the-end",
+ "history": [
+  {
+   "at": "2026-12-25T22:44:41+00:00",
+   "status": "VERIFIED",
+   "main_commit": "43d4b52cbb00e183591b25e3b10973c5e1c7c5c7",
+   "reason": "Smaller effect than the finding expected. 12 posts as saved before any render, rehearsed with the network blocked, against the rehearsal file from before: 6 reach the end, 2 before; the crash for missing pictures goes from 2 to 0. The other stops stay at the same stage (creative 3, render 1, facts 1); two of them may be limits of the rehearsal, a missing saved cover answer and article links that could not be read. All 7,160 saved files keep their checksum. Facts, plan and slide words are actual saved answers; the review is a stand-in everywhere, and some covers and pictures are too. So reaching the end does not mean ready to publish. Measured token saving: none.",
+   "after": 3
+  }
+ ]
+}
