@@ -1030,6 +1030,16 @@
    "cause": "Use a verified Seedream source from studio/carousels/midday-2026-12-19-v2/assets/seedream.",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261225-185553-evening-2026-12-21-v4",
+   "slug": "evening-2026-12-21-v4",
+   "at": "2026-12-25T19:16:39+05:30",
+   "stage": "review",
+   "commit": "e6b03bd5302f844e3d5e9f20d801da6c897de364",
+   "cause": "slide 4: ‘Pernod Ricard India applicants would buy the parent’s shares’ — At first read, \"the parent's shares\" sounded like shares in the French parent company. I h; slides [2, 4]: Parent is selling s",
+   "outage": false,
+   "testable": true
   }
  ]
 }
