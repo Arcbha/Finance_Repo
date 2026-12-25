@@ -2537,3 +2537,10 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: any fault in the first plan went back to Sol, also a dek of 18 words, a dek that repeats its headline or a definition glued to it. The slide words call writes those slides next anyway, but found the headline and dek locked.
 - Rule: when every fault is the wording of a headline or dek on slides 2 to the last but one, the line is left open with its fault named, and the slide words call writes it under the same checks. A wrong fact, story, picture plan, closing line or cover line still goes to the planner.
 - Check: engine/test_plan_wording.py. Replay of six saved first answers from 24 December: three need no second call, one of them already by earlier fixes.
+
+## E-311 · 2026-12-25 · A free cover movement promised that code could not make
+- Symptom: post-market (test 56) had its bought clip refused. A free rehearsal of the next run spent the repair round on a free movement, failed, took every repair back and stopped.
+- Cause: the free movement counted as available whenever the action named something soft. This ribbon can only move 4.1 % of the picture, 6.25 % is needed.
+- Rule: a free movement is available only when code can really make it from the saved cover picture. Otherwise the still cover stands at once and the post finishes as needs-repair.
+- The rehearsal also filmed a stand-in clip where the real call hands the saved one back; it now reuses it like the real call.
+- Check: engine/test_still_cover.py, engine/test_model_budget.py.

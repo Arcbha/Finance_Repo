@@ -46,6 +46,7 @@ def test_run_stage_uses_that_environment(tmp_path, monkeypatch):
 
 def test_the_rehearsal_refuses_a_call_outside_the_plan():
     assert rehearse.over_budget("creative", {"creative-call": 2, "seedream-image": 2}) == []
+    assert rehearse.over_budget("loop", {"seedance-reused": 1}) == []          # the post's own clip handed back: nothing bought (E-311)
     assert rehearse.over_budget("review", {"cold-reader": 2}) == ["review: 2 cold-reader call(s), the plan allows 1"]
     assert rehearse.over_budget("layout", {"creative-call": 1}) == ["layout: 1 creative-call call(s), the plan allows 0"]
 
