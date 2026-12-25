@@ -40,6 +40,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
+import clear_copy  # noqa: E402
 import event_words  # noqa: E402
 import gift_nifty  # noqa: E402
 import next_day  # noqa: E402
@@ -901,6 +902,9 @@ def request(spec, per_slide, pack, cover=None, again=None):
             rows[-1]["word_limits"] = word_limits(rows[-1]["words_for_may_change"], rows[-1]["may_change"], body,
                                                   len([x for x in s.get(body) or [] if x != kept]),
                                                   asked_lines(s, found)[0] if asked_lines(s, found)[1] > 0 else 0)
+        around = [v for c in slide_build.cites(s) if c in pack for v in clear_copy.context(pack[c]).values()] if clear_copy.on(spec.get("slug") or "") else []
+        if around:                              # the desk reads them too (cold_read.desk_context)
+            rows[-1]["verified_background"] = around
         gone = sorted({x for f in found for x in f["drop"]})
         if gone:
             rows[-1]["must_not_print"] = gone
