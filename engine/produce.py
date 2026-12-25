@@ -523,7 +523,7 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=Non
         import repair_round as rr
         rr.resume(d or ROOT / "studio/carousels" / slug)
     out = []
-    layout_ok, upstream_ran = False, False
+    layout_ok, upstream_ran, ran = False, False, set()
     d = Path(d or ROOT / "studio/carousels" / slug)
     # a redo is done once per build request: when that run dies and is taken up again, the stages it redid stay done
     redo = tuple(x for x in redo if not redone(d, x))
@@ -556,7 +556,9 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=Non
                 print(took)
         kept = reviewed_after_repair(slug, st, d) if st.name == "review" and repair is repair_round and not upstream_ran and \
             st.name not in redo and state_of(d, st.name).get("status") == "failed" else None
-        if kept is None and st.name == "review" and repair is repair_round and not upstream_ran and st.name not in redo and \
+        # a cover loop made again changes no slide's words: the finished lines the last look wrote go on before the next look is paid for,
+        # so one look judges both (midday-2026-12-20-v2, E-319)
+        if kept is None and st.name == "review" and repair is repair_round and ran <= {"loop"} and st.name not in redo and \
                 (state_of(d, st.name).get("status") == "failed" or state_of(d, st.name).get("needs_repair")) and (left := rr.take_up(d)):
             kept = StepResult(st.name, "failed", left)
         if carried:                                       # the last request's leftovers go straight to the round (E-201)
@@ -588,7 +590,9 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=Non
             out += [r] if r.status == "done" else []
         if repair is repair_round and r.status == "done":
             rr.settled(d, st.name)
-        upstream_ran = upstream_ran or (r.status == "done" and not always and st.name != DRY.name)
+        if r.status == "done" and not always and st.name != DRY.name:
+            upstream_ran = True
+            ran.add(st.name)
         if st.name == "layout":
             layout_ok = r.status in ("done", "skipped")
         if r.status not in ("done", "skipped") or st.name == stop_after:

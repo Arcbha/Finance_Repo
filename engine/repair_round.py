@@ -1252,6 +1252,17 @@ def print_reviewer_words(d, spec, per_slide):
     return notes, whole
 
 
+def group_inside(dek, who):
+    """the review's own "For Indian pharma investors: Lupin Ltd keeps serving Brazil …" with the group inside the sentence, as the who
+    rule wants it. The line was right and was refused for its opening alone, twice, so the reader's question stood through three looks
+    and the post ended needs-repair (midday-2026-12-20-v2, E-319)"""
+    m = re.match(rf"(?:For (?:the )?)?{re.escape(who)}\s*[:,]\s+(?=\S)", dek, re.I) if who else None
+    if not m or not (dek.lower().startswith("for ") or ":" in m[0]):
+        return dek
+    rest = dek[m.end():]
+    return f"What matters to {who}: {rest[0].upper() + rest[1:]}" if len(re.findall(r"[.!?](?:\s|$)", rest)) == 1 else dek
+
+
 def one_answer(spec, n, found, patch, pack, cover, theirs=False):
     """one slide's answer, checked and put on the slide → (what changed, why it was refused). theirs: the review's own words, written with
     every confirmed fact beside it. Its "closed at ₹349.80 on 18 December" was refused because slide 6 cites another fact, and the
@@ -1282,6 +1293,8 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
             rest = patch["dek"][len(who) + 2:]
             small = re.match(r"(The|A|An|This|It|Its|Their|Your|Shares|New|Rising)\b", rest)
             patch = {**patch, "dek": f"For {who}, {rest[0].lower() + rest[1:] if small else rest}"}
+        if theirs and isinstance(patch.get("dek"), str):
+            patch = {**patch, "dek": group_inside(patch["dek"], who)}
         # "fell 8%" without "of what" is code's to finish, as in the first draft: slide 3 lost three answers to it (E-166)
         patch = {k: slide_build.of_what(v) if k == "dek" else [slide_build.of_what(x) for x in v] if k == body and isinstance(v, list) else v
                  for k, v in patch.items()}

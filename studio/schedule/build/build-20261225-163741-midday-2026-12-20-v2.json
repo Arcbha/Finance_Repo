@@ -1,0 +1,11 @@
+{
+  "slug": "midday-2026-12-20-v2",
+  "kind": "midday",
+  "note": "Editor's story link: https://www.livemint.com/news/india/lupin-sells-brazilian-arm-medquimica-for-40-million-heres-what-changes-11797745950491.html",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-25T16:37:41+05:30",
+  "status": "pending",
+  "controller_redo": "loop",
+  "why": "VALIDATION V1 story 1 of 5, attempt 6 (fresh past-day midday post, unpublished): only the cover loop again, moved by code for nothing, then the last look's own lines printed and one look at slides 1, 2 and 8 (about 10,000 Sonnet tokens). After E-319. Attempt 5 stopped at certify on the likeness wording. 108,423 tokens and $0.206 so far. The exact request was rehearsed free (rehearse.py --redo loop): done, ready, no picture or clip bought."
+}
