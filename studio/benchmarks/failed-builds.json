@@ -1140,6 +1140,16 @@
    "cause": "slide 4 · desk: Add that oil and US bond yields rose, and explain what 2036 means.; slide 4: ‘India's 2036 government bond’ — The slide never says what 2036 refers to, so I had to guess it is the ye",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261225-232859-evening-2026-12-21-v5",
+   "slug": "evening-2026-12-21-v5",
+   "at": "2026-12-26T00:17:02+05:30",
+   "stage": "plan",
+   "commit": "e9aec78e6c4f44869521dc5b397cc73c43782f1c",
+   "cause": "✗ slide 6: a dek sentence of 18 words (≤ 16: a child reads it in one breath); ✗ house style: deep: rupeeMaths text must be printed word for word on the slide it names, with ₹; ✗ house style: deep: a s",
+   "outage": false,
+   "testable": true
   }
  ]
 }
