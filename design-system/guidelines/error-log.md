@@ -2453,3 +2453,8 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: each fact carries its why, background and comparison, checked against its article, and the slide writer is told to use them. The desk's pack printed the fact alone.
 - Rule: whatever the writer may use, the desk and the repair writer read too, marked as verified and as printing no new figure.
 - Check: engine/test_clear_copy.py.
+
+## E-244 · 2026-12-25 · A cover headline that tells no event
+- Symptom: test 57 (gold loans): all three Sonnet reviews refused the cover "Manappuram Finance lends against a moving gold price" (about 27K tokens a review); the event, JPMorgan cutting the stock to Neutral, was in the facts.
+- Cause: the cover call's own checks asked only that the claim names something a reader can check (E-228); a standing state names a company and passed.
+- Rule: `creative_director.says_what_changed` holds every option's claim to a figure or a word for a move, call or deal, before any picture is bought, and the prompt asks for it. On 69 saved cover titles it flags 5, each a state or a mood ("Trump pulls the strings", "Pre-market news: all you need to know."). Tests: test_cover_headline.
