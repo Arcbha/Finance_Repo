@@ -25,7 +25,7 @@ WORDS = np.zeros((270, 216), bool)
 WORDS[30:60, 40:160] = True
 
 
-def names(fr, action="the mitt folds", mode="cycle", clear=None):
+def names(fr, action="the mitt folds", mode="cycle", clear=()):
     return [x[0] for x in loop_cut.options(fr, action, mode, 25, clear)]
 
 
@@ -48,7 +48,7 @@ def test_a_cut_shows_the_takes_own_frames_and_starts_and_ends_at_the_cover():
 def test_the_words_are_a_turning_point_and_no_cut_is_offered_twice():
     fr = take(120)
     clear = next(k for k, f in enumerate(fr) if poster.changed_share(f, fr[0], WORDS) > poster.KEPT_TOUCH)
-    ways = loop_cut.options(fr, "the balloon swells", "cycle", 25, clear)
+    ways = loop_cut.options(fr, "the balloon swells", "cycle", 25, [clear])
     kept = dict(ways)["up to the words and back"]
     assert kept == clear and max(poster.changed_share(f, fr[0], WORDS) for f in fr[:kept]) <= poster.KEPT_TOUCH
     ends = [e for _, e in ways]
@@ -57,8 +57,24 @@ def test_the_words_are_a_turning_point_and_no_cut_is_offered_twice():
 
 def test_the_cut_that_spares_the_words_comes_before_the_wider_ones():
     """evening-2026-12-21-v3: a wing rose through the dek in the first cut, and the second was the whole take (E-234)"""
-    order = names(take(120), "the wing flexes", clear=20)
+    order = names(take(120), "the wing flexes", clear=[20])
     assert order[0] == "up to the words and back" and order[-1] == "there and back"
+
+
+def test_one_covered_word_or_line_is_seen_though_most_words_are_free():
+    """midday-2026-12-17-v2: an earring over one word was 1 % of all the words; postmarket-2026-12-21-v2: a ribbon behind half a line, 13 %"""
+    words = np.zeros((270, 216), bool)
+    for y in (20, 40, 60, 80, 100, 120, 140, 160):
+        words[y:y + 8, 20:200] = True
+    lines = poster.word_lines(words)
+    assert len(lines) == 8
+    still = np.full((270, 216, 3), 200.0, np.float32)
+    earring, ribbon = still.copy(), still.copy()
+    earring[158:200, 100:114] = 40
+    ribbon[158:200, 60:170] = 40
+    assert poster.word_covered(earring, still, words, lines) and not poster.word_covered(still, still, words, lines)
+    assert poster.LINE_TOUCH < poster.line_covered(earring, still, words) < poster.LINE_MAX < poster.line_covered(ribbon, still, words)
+    assert poster.changed_share(ribbon, still, words) < poster.CROSS_MAX
 
 
 def test_a_cut_behind_the_words_is_refused_and_a_shorter_one_passes(monkeypatch):

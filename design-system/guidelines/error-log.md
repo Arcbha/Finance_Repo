@@ -2457,3 +2457,11 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: each fact carries its why, background and comparison, checked against its article, and the slide writer is told to use them. The desk's pack printed the fact alone.
 - Rule: whatever the writer may use, the desk and the repair writer read too, marked as verified and as printing no new figure.
 - Check: engine/test_clear_copy.py.
+## E-270 · 2026-12-25 · A ribbon over half the headline line passed every check of the clip, twice paid for at the review
+- Symptom: postmarket-2026-12-21-v2's ribbon rose through the headline and midday-2026-12-17-v2's earring stood over a word of the dek. Both clips
+  passed `poster.py loop`; Sonnet refused them, about 27,000 tokens a look.
+- Cause: the check took the covered share of all the words on the cover (13 % and 1 %, against 18 %). One lost line hides in that.
+- Rule: each printed line is judged by itself. A cut that covers more than 35 % of one line is refused by code; the "up to the words" cuts end
+  before the subject covers one word, or 5 % of a line. On both saved clips the first cut now keeps the lines readable, for nothing.
+- Limit: a small overlap still reaches the review (a silver ribbon behind 23 % of a last line passed it on midday-2026-12-19-v2).
+- Check: `engine/test_loop_ghost.py`.

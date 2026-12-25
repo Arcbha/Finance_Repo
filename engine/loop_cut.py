@@ -30,8 +30,9 @@ def shares(small):
     return np.array([(np.abs(f - small[0]).mean(2) > 24).mean() for f in small])
 
 
-def options(small, action, mode, fps=25, clear=None):
-    """[(name, frames of the take)] to try, first choice first. clear: how many frames pass before the subject reaches a word"""
+def options(small, action, mode, fps=25, clear=()):
+    """[(name, frames of the take)] to try, first choice first. clear: how many frames pass before the subject
+    covers one word, and before it covers part of a line: the earlier one comes first"""
     n, ch = len(small), shares(small)
     peak, out = float(ch.max()), []
     ahead = np.convolve(np.pad(ch, 2, mode="edge"), np.ones(5) / 5, "valid")
@@ -44,8 +45,7 @@ def options(small, action, mode, fps=25, clear=None):
     turn = next((k for k in range(MIN, n - 1) if ahead[k] >= .7 * peak and ahead[k] >= ahead[k + 1]), n - 1)
     half = next((k for k in range(MIN, n) if ch[k] >= .55 * peak), n - 1)
     ways = [("to its turn and back", turn), ("its opening and back", half), ("there and back", n - 1)]
-    if clear is not None and MIN < clear < n:
-        ways.insert(0, ("up to the words and back", clear - 1))
+    ways = [("up to the words and back", k - 1) for k in sorted({k for k in clear if k is not None and MIN < k < n})] + ways
     for name, k in ways:
         near = 0 if "words" in name else 3            # one frame earlier may be what keeps the words clear
         if all(abs(k + 1 - x[1]) > near for x in out if x[0] != "dissolve"):
