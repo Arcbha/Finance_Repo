@@ -5,8 +5,8 @@
   "ADAPTED": 4,
   "CLOSED": 4,
   "DEFERRED": 3,
-  "REVIEWED": 5,
-  "SUBMITTED": 9,
+  "REVIEWED": 6,
+  "SUBMITTED": 8,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -557,7 +557,7 @@
    "title": "Free cover movement no longer works for the wing cover",
    "area": "engine/soft_motion.py",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -565,7 +565,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T18:28:18+00:00",
-   "updated_at": "2026-12-25T18:28:18+00:00",
+   "updated_at": "2026-12-25T19:11:20+00:00",
    "revision": 1,
    "key": "2d68e5dfa9fda3a2",
    "files": {
@@ -578,6 +578,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T18:28:18+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-25T19:11:20+00:00",
+     "by": "account-1"
     }
    ]
   },
