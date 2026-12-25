@@ -1,0 +1,38 @@
+[
+ {
+  "post": "evening-2026-12-21-v3",
+  "redo": "slides",
+  "before": "crash: no exports in out/",
+  "after": "done, 0 paid; the clip was refused, so it ended on the still cover as needs-repair"
+ },
+ {
+  "post": "midday-2026-12-20-v2",
+  "redo": "slides",
+  "before": "not run before the patch",
+  "after": "done, 0 paid"
+ },
+ {
+  "post": "postmarket-2026-12-16-v2",
+  "redo": "slides",
+  "before": "not run before the patch in this test; it is the post the assignment names",
+  "after": "first real stop, at slides: slide 3's saved words are refused"
+ },
+ {
+  "post": "evening-2026-12-21-v3",
+  "redo": "facts",
+  "before": "not run before the patch",
+  "after": "facts done; stops at plan, refused on F01 told twice and facts without a slide"
+ },
+ {
+  "post": "midday-2026-12-20-v2",
+  "redo": "facts",
+  "before": "not run before the patch",
+  "after": "facts done; stops at plan, refused on F01 told twice and F06 without a slide"
+ },
+ {
+  "post": "midday-2026-12-17-v2",
+  "redo": "facts",
+  "before": "not run before the patch",
+  "after": "facts done; stops at plan because no plan answer was saved (a limit of the rehearsal)"
+ }
+]
