@@ -2418,3 +2418,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: a cover answer was checked for length, figures and meaning, but its company names only at the render, where a round that touched the cover goes back whole.
 - Rule: a cover answer that cuts a company's name is refused by itself, before the cover is set again; the other repairs stand.
 - Check: engine/test_repair_round.py.
+
+## E-302 · 2026-12-25 · Finished work gave up while waiting for a top-up
+- Symptom: three test posts with words and covers done went to "failed" in the night after five waits on Seedream's HTTP 403 (no credit). Nothing would have picked them up after a top-up.
+- Cause: an empty balance was waited for like a busy server: about five hours, then the stage failed.
+- Rule: an empty balance is tried again every three hours, for five days. A refused try costs nothing.
+- Check: engine/test_provider_wait.py.
