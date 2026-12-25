@@ -103,4 +103,4 @@ version of a finding: at most every three hours, at once for a P0 or a safety pr
    `CAROUSEL-OPTIMISATION-STATUS.md`, open pull requests)? Prefer one structural fix over an exception.
 5. Accepted or adapted work goes the normal way: branch, regression test, pull request, checks, merge.
 6. Record it: `decide <ID> --key <key> --status ACCEPTED|ADAPTED|DEFERRED|REJECTED --reason … --reproduced … --overlap …`,
-   and after the merge `--status IMPLEMENTED --pr … --commit … --outcome …` (once more when the outcome is measured later). `--revisit <date>` brings a deferred finding back.
+   and after the merge `--status IMPLEMENTED --pr … --commit … --outcome …` (once more when the outcome is measured later; `--status CLOSED --outcome …` when it is closed by then). `--revisit <date>` brings a deferred finding back.
