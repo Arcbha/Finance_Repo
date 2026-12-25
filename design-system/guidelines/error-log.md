@@ -2581,3 +2581,9 @@ look A was all that was left.
 - Cause: E-312 took the article's own day off only at the end of a sentence, and the fact prompt itself asks for a date on every fact. "Sells its Brazilian arm" was not read as a deal, so the approval it still needs was not kept either.
 - Rule: the article's own day is taken off wherever it stands as a reporting date. The prompt says not to add it. The sale of a subsidiary, arm, unit, division or stake is a deal, and keeps the approval it still needs.
 - Check: engine/test_fact_own_day.py; both saved answers of story 1 now give 5 and 6 usable facts.
+
+## E-249 · 2026-12-25 · E-247 hid a second purchase in one request; a retry was read as a fresh start
+- Symptom: with E-247, a request whose two attempts both bought pictures showed one purchase ($0.20 for $0.40); a request's first attempt read "resume", so "since its last fresh start" lost tokens; a stage row with no time raised KeyError and dropped a post's dollars (premarket-2026-12-21, postmarket-2026-12-18 showed $0).
+- Cause: E-247 moved the request's whole spend to one attempt and zeroed the rest, instead of measuring each attempt by itself; run_report read rows by request name only.
+- Rule: every attempt is measured from its own receipt and the step rows between the previous attempt's receipt and its own (run_report.window/rows_of). Nothing is zeroed. Media dollars equal the receipts' on every retried request (conservation test). Account 2 patch 09.
+- Check: engine/test_token_ledger.py (each attempt its own spend, retry not fresh, one clock, timeless row, receipts conservation).
