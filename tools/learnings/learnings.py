@@ -38,7 +38,7 @@ FROM = {                                                        # status: the st
     **{j: ("SUBMITTED", "REVIEWED", "REOPENED", *JUDGED) for j in JUDGED},
     "IMPLEMENTED": ("ACCEPTED", "ADAPTED", "IMPLEMENTED"),       # again: a later measured outcome
     "VERIFIED": ("IMPLEMENTED",),
-    "CLOSED": ("VERIFIED", "REJECTED"),
+    "CLOSED": ("VERIFIED", "REJECTED", "ACCEPTED"),              # ACCEPTED: advice with nothing to build, closed by Account 1 only
     "REOPENED": ("IMPLEMENTED", "VERIFIED", "CLOSED"),
 }
 A1_STATUS, A2_STATUS = ("REVIEWED", *JUDGED, "IMPLEMENTED", "CLOSED"), ("VERIFIED", "REOPENED")
