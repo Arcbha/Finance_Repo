@@ -2587,3 +2587,17 @@ look A was all that was left.
 - Cause: E-247 moved the request's whole spend to one attempt and zeroed the rest, instead of measuring each attempt by itself; run_report read rows by request name only.
 - Rule: every attempt is measured from its own receipt and the step rows between the previous attempt's receipt and its own (run_report.window/rows_of). Nothing is zeroed. Media dollars equal the receipts' on every retried request (conservation test). Account 2 patch 09.
 - Check: engine/test_token_ledger.py (each attempt its own spend, retry not fresh, one clock, timeless row, receipts conservation).
+## E-314 · 2026-12-25 · True facts held over the article's own year, weekday or the sentence next door
+- Symptom: a free check of the next validation story and of every fact held so far found more true sentences held: "in November 2026" where the article prints "in November", "on Tuesday, 22 Dec 2026" where it prints "On Tuesday", and Pernod Ricard's main news, because the next sentence says "without mentioning any further details".
+- Cause: each year had to be printed in the same sentence, and a "without" anywhere in a two-sentence passage counted as a denial of the whole passage.
+- Rule: the article's own year and a weekday within a week of it count as printed. Yes or no is read in the sentence that holds most of the fact. A day the article never prints is taken out of the fact, so it does not reach the slide either ("filed on 21 December" when the article does not say when).
+- Check: engine/test_fact_own_day.py. Over all saved posts eight held facts pass now, each read against its article, and none that passed is held.
+
+## E-315 · 2026-12-25 · The fact check judged wording, not support
+- Symptom: E-312, E-313 and E-314 each freed one form of words, and the next one would have stopped a paid build again (Archit, 25 December: fix it structurally).
+- Cause: a fact without a figure had to resemble a sentence of the article. One that did not was held, whether the article supported it or not. The same test let a wrong company through when enough other words matched.
+- Rule: such a fact passes as written only when one passage holds four in five of its words, every name in the same order, every day and year, the same yes or no, and is as certain as the fact. Otherwise the article's own nearest sentence takes its place, if it holds at least half of the fact and one of its names, stands on its own, names no outlet and is not told by another fact. Without such a sentence the fact stays held.
+- So a wording costs no fact, and a false claim is replaced by what the article says.
+- Check: engine/test_fact_own_day.py, with six false claims (who did what, another company, year, day, the opposite, surer than the article).
+- Pre-market drafts follow the same rule where an article's own figure is accepted. On seven saved pre-market posts eleven more facts pass, none is lost.
+- Account 2's review (25 December): a weekday is the one in the week up to the article, never the next; a rumour, a denial or a refusal does not confirm an approval; buyer and seller may not change places, in facts with a figure too (`fact_pack.swapped`). No saved fact changes its status.
