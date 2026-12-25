@@ -62,7 +62,7 @@ NEWS = ("Kaveri Foods said on Saturday that its quarterly profit rose 9% to ₹3
 
 @pytest.mark.parametrize("x", NEWS)
 def test_the_day_of_the_news_is_never_moved(monkeypatch, x):
-    """my first fix moved "said on Saturday" to Friday: any "rose" beside a ₹ was read as a price (Account 2, E-386)"""
+    """my first fix moved "said on Saturday" to Friday: any "rose" beside a ₹ was read as a price (Account 2, E-366)"""
     monkeypatch.setattr(market_gate, "holidays", lambda: HOLIDAYS)
     assert day(x, f"# X\n{SUNDAY}\n\n{x}") == (x, "")
 

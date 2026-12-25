@@ -431,7 +431,7 @@ SPECIAL = re.compile(r"(?i)\bmuhurat|\bspecial (?:live )?(?:trading )?session|\b
 
 
 # whose day it is: an exchange-traded thing, then its verb, then the day ("The rupee closed at 92.93 on Friday"), or the day first ("On Friday, the
-# rupee closed"). A day beside "said" or "gained approval" is the day of the news, whatever rose in it, and "₹" is no market (Account 2, E-386)
+# rupee closed"). A day beside "said" or "gained approval" is the day of the news, whatever rose in it, and "₹" is no market (Account 2, E-366)
 LISTED = r"\b(?:rupee|nifty|sensex|shares?|stocks?|scrip|counter|ind(?:ex|ices)|dalal street|stock markets?|markets?)\b"
 OWN_FIGURE = r"(?:profits?|losses|revenues?|sales|income|earnings|margins?|collections?|exports?|imports?|deposits?|loans?|orders?|share of|market share|capitali[sz]ation)"
 TELLS = r"(?:sa(?:id|ys?)|told|announc\w+|inform\w+|report\w+|disclos\w+|approv\w+|clear(?:ed|ance)|sign(?:ed|s)|fil(?:ed|es)|launch\w*|agreed|acquir\w+|bought|sold|issued|allotted|decided|met)"

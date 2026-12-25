@@ -2874,7 +2874,7 @@ look A was all that was left.
 - Rule: at the third failure code removes that sentence when at least eight words and a figure remain; else the writer replaces it as before (E-347).
 - Check: engine/test_repair_round.py.
 
-## E-386 · 2026-12-25 · A true announcement day moved to a trading day
+## E-366 · 2026-12-25 · A true announcement day moved to a trading day
 - Symptom: `fact_pack.session_day` (E-324) turned "said on Saturday that its quarterly profit rose 9% to ₹310 crore" into "said on Friday", and "gained approval on Sunday" into "on Friday", without a word. A close "last Friday" became Thursday's. No printed post had it. Found by Account 2.
 - Cause: any "rose" or "gained" beside a ₹ sign counted as a price, and any day in that clause as its session. The scan that had cleared the change skipped 342 of 481 saved files, because their date stands in another form.
 - Rule: a day is put on the trading calendar only when a listed share, an index or the rupee is what moved and the day belongs to that verb. The day of an announcement, an approval, a foreign weekend market or a special session stays. When the article says "last Friday", it is that Friday.
