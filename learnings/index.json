@@ -1,10 +1,10 @@
 {
  "schema": 1,
  "totals": {
+  "ACCEPTED": 1,
   "CLOSED": 25,
   "DEFERRED": 6,
   "IMPLEMENTED": 5,
-  "REVIEWED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -1172,15 +1172,15 @@
    "title": "Making the reader group the subject gives lines that are not true of it",
    "area": "engine/slide_build.py, planner prompt",
    "priority": "P3",
-   "status": "REVIEWED",
+   "status": "ACCEPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ACCEPTED",
+   "reason": "The two shapes named are refused in plan, slide words and sign-off (E-414). The odd For phrase, who had the spending limit, and founders and unlocks are not covered",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T20:43:37+00:00",
-   "updated_at": "2026-12-25T20:51:07+00:00",
+   "updated_at": "2026-12-25T21:38:11+00:00",
    "revision": 1,
    "key": "2ecd66078ae18dcc",
    "files": {},
@@ -1193,6 +1193,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-25T20:51:07+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ACCEPTED",
+     "at": "2026-12-25T21:38:11+00:00",
      "by": "account-1"
     }
    ]
