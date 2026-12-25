@@ -328,3 +328,20 @@ def test_a_bond_is_explained_by_its_own_borrower():
     assert "government bonds (loans to a government)" in said("Funds sold government bonds on Tuesday.")
     assert "Corporate bonds (loans to a company)" in said("Corporate bonds were sold on Tuesday.")
     assert "bonds (loans to a government or company)" in said("Funds sold bonds on Tuesday.")
+
+
+def test_a_count_in_words_and_in_digits_is_one_count():
+    """the plan of midday-2026-12-20-v3 stopped between "a crore people in eight months" and "1 crore people in 8 months" (E-391)"""
+    pack = {"F01": {"text": "NSE's investor base crossed 14 crore, adding one crore investors in eight months."}}
+    for heading in ("NSE adds a crore people in eight months", "NSE adds 1 crore people in 8 months"):
+        s = {"cite": "F01", "heading": heading, "copy": ["8 months for a crore people."]}
+        claims.set_right(s, pack)
+        assert s["heading"] == "NSE adds 1 crore people in eight months"
+        assert s["copy"] == ["Eight months for 1 crore people."] and s.get("worked") == ["1"]
+    for text in ("NSE adds a crore people in 9 months", "Sales rose 8% in 18 months", "Half a crore people joined"):
+        s = {"cite": "F01", "heading": text}
+        claims.set_right(s, {"F01": {"text": "Sales rose 8% in eight months."}})
+        assert s["heading"] == text
+    s = {"cite": "F01", "heading": "Profit doubles in 8 months"}
+    claims.set_right(s, {"F01": {"text": "Profit doubled in 8 months, after eight months of losses."}})
+    assert s["heading"] == "Profit doubles in 8 months"

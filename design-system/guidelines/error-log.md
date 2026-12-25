@@ -2907,3 +2907,8 @@ a loss in crore against a loss per ₹100.
 - Symptom: the bracket code adds contradicted the words before it, on postmarket-2026-12-16-v2 slide 4.
 - Rule: a bond named by its borrower is explained by that borrower only.
 - Check: engine/test_assurance.py, test_a_bond_is_explained_by_its_own_borrower.
+
+## E-391 · 2026-12-25 · "A crore people in eight months" and "1 crore people in 8 months" were both refused
+- Symptom: midday-2026-12-20-v3 stopped at the plan: the first answer spelled a size, its correction wrote a length of time in digits that the fact spells.
+- Rule: code sets the count as the fact has it: sizes in digits, lengths of time in the fact's own word. No planner call is bought for a spelling.
+- Check: engine/test_assurance.py, test_a_count_in_words_and_in_digits_is_one_count.
