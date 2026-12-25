@@ -1,28 +1,24 @@
 {
-  "export": "2a6133ffac7b8f1ad9ec35db5614debb77c24d30a2ed07f2cdb096f9ebaa7090",
+  "export": "24d02f0b2f5f38f65163195158f978e957729cb451df33c826ff106f4fc73162",
   "reader": "sonnet",
-  "at": "2026-12-25T15:38:36+00:00",
-  "what": "Vedanta Aluminium Metal, whose shares are down 33% since listing in June, may see about $320 million of buying from index-tracking funds, and its board meets on 22 December to consider a share buyback.",
-  "why": "The expected buying would come from funds that copy FTSE indices if the stock is added to them, though the slides do not clearly say why the share price fell.",
-  "soWhat": "As a small investor, I would watch for the index inclusion and the buyback decision, which could matter to the share price, while remembering that the stock is well below its June peak.",
+  "at": "2026-12-25T16:49:12+00:00",
+  "what": "Vedanta Aluminium Metal shares are down 33% since their June 2026 listing, index-tracking funds may buy about $320 million of the stock, and the board meets on 22 December to consider a buyback.",
+  "why": "The possible buying comes from funds that copy FTSE indices if the stock is added to them, but the slides I have do not explain why the share price fell.",
+  "soWhat": "As a small shareholder I could see index-fund buying and possibly a buyback offer, though neither is shown here to be certain to lift the price.",
   "score": 3,
   "confusions": [
     {
       "slide": 5,
-      "line": "Nearly small investors together held of Vedanta Aluminium Metal.",
-      "why": "The sentence is broken: the number after 'Nearly' and the stake after 'held' are missing, so I had to guess that it means about 20 lakh investors held 11.3%."
-    }
-  ],
-  "repeats": [
+      "line": "Small here means owning up to ₹2 lakh of the company's share capital.",
+      "why": "I could not tell whether ₹2 lakh means the market value of the shares, the amount paid for them or their face value. 'Share capital' is not explained, so I had to guess who counts as a small investor."
+    },
     {
-      "slides": [
-        5,
-        5
-      ],
-      "figure": "11.3%",
-      "why": "The last paragraph restates the headline and the line under it, with the figures missing and nothing new added."
+      "slide": 5,
+      "line": "Nearly 20 lakh small retail shareholders held this together at the end of September 2026.",
+      "why": "'Held this together' is awkward. I had to reread it to work out that 'this' means the 11.3% stake, held between them."
     }
   ],
+  "repeats": [],
   "desk": {
     "rule": "I checked figures and dates hardest: slide 3 misdates the 33% fall, and slide 6's 30% conflicts with the close.",
     "slide3": "A large silver aluminium coil fills the picture band above the headline, text and follow footer, with every line reading in full.",
@@ -53,26 +49,32 @@
       },
       {
         "slide": 5,
-        "figure": "end of September",
+        "figure": "end of September 2026",
+        "fact": "F09",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "₹2 lakh",
         "fact": "F09",
         "ok": true
       }
     ],
-    "fixes": [
+    "fixes": [],
+    "clearer": [
       {
         "slide": 5,
-        "change": "Replace the broken body sentence, which lacks its figures, with a plain explanation of who counts as small.",
         "set": {
+          "dek": "Nearly 20 lakh small retail shareholders together owned that stake as September 2026 ended.",
           "body": [
-            "Here, small means holding up to ₹2 lakh in face value. Face value is a share's fixed base amount."
+            "Small means owning up to ₹2 lakh in shares, counted at face value."
           ]
         }
       }
     ],
-    "clearer": [],
-    "voice": "FAIL",
-    "verdict": "FIX",
-    "why": "Slide 5's body sentence is broken, with both figures missing."
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Figures match F09, the stake appears once, and the picture suits the slide."
   },
   "freshness": {
     "elements": [
@@ -95,14 +97,14 @@
     "slides": [
       5
     ],
-    "first": "2c32ccf647bf9b5f"
+    "first": "73ff13bc25b6b6ec"
   },
   "files": {
     "01.mp4": "f3985310fb99227febb13c2ac236ee6e15aed191dac7d451d634bd3d6d201bbb",
     "02.png": "ec6b95376f0edbb8b02acf95d34db3d5fbd17c1770abad640aae665673a972cb",
     "03.png": "0408b8408482f3f570d584d388ba27e02dba45f5c5bb883d41150df6a2354002",
     "04.png": "7b0c56d1df0fdbf6fc3b43e913673b362166f10999544fc876eae71b397e0a01",
-    "05.png": "1c6aba8f339e47a1ddafd4ed930208c1001c0edf9c702d3acbdcb0554bdfdefe",
+    "05.png": "a07a0fbd86c1d1fa999714d3937b90be35341388c40b3fd1dc85747fb40e0454",
     "06.png": "660ae74b25c270a729bc7f2a7213b55c6f01f3c1f18e527743ed51cad548ded0",
     "07.png": "3aac29ae974636de7319108443c83869df3361a055a5f0981162880382e3aa04",
     "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"

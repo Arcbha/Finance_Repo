@@ -768,6 +768,120 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-19-v2",
+   "kind": "carousel",
+   "title": "Can index buying steady Vedanta Aluminium Metal?",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-19-v2/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-19-v2/01.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v2/02.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v2/03.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v2/04.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v2/05.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v2/06.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v2/07.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v2/08.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v2/out/08.png"
+    }
+   ],
+   "caption": "Funds could buy Vedanta Aluminium Metal without taking a view on the business.",
+   "rendered": "2026-12-25T16:48:52Z",
+   "created": "2026-12-24T14:43:05Z",
+   "postDate": "2026-12-19",
+   "coverOptions": {
+    "poster": "midday-2026-12-19-v2-cover",
+    "chosen": "a",
+    "why": "Option a asks the planner's question in one picture: a person trying to stay steady on aluminium. It has a human figure, a large and simple ribbon movement, and a clear field for the full company name. Option c has the sharper pun, but it is colder and depends on the reader noticing the ruler.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The balancing act",
+      "idea": "A performer balances on one foot on top of a huge aluminium coil, holding its loose end as a long silver ribbon. The metal is the stock, the wobble is the question: can index buying steady it?",
+      "beats": "Read the question, see the lone figure on the round coil, then follow the silver ribbon and feel that the balance could go either way.",
+      "src": "studio/posters/midday-2026-12-19-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Propped by the rule",
+      "idea": "A sagging sheet of aluminium is held up by one oversized ruler. Index funds buy because a rule tells them to, so the prop is literally a rule.",
+      "beats": "See the metal sag, notice that a ruler is holding it, then read the $320 million line underneath.",
+      "src": "studio/posters/midday-2026-12-19-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.2
+     }
+    },
+    "tokens": {
+     "input": 4,
+     "output": 1668,
+     "cache_read": 0,
+     "cache_write": 6861,
+     "total": 8533
+    },
+    "minutes": 0.2,
+    "failovers": 0,
+    "finished": "2026-12-25T15:38:34+00:00",
+    "kind": "midday",
+    "total_pct": 4.0,
+    "runs": 6
+   },
+   "state": "needs-repair",
+   "issues": [
+    "fresh reader: slide 5: ‘Small here means owning up to ₹2 lakh of the company's share’ — I could not tell whether ₹2 lakh means the market value of the shares, the amount paid for",
+    "fresh reader: slide 5: ‘Nearly 20 lakh small retail shareholders held this together ’ — 'Held this together' is awkward. I had to reread it to work out that 'this' means the 11.3",
+    "fresh reader: reader score 3 < 4"
+   ]
+  },
+  {
    "slug": "postmarket-2026-12-16-v2",
    "kind": "carousel",
    "title": "Bank Nifty drops furthest: 0.79%",
@@ -880,121 +994,6 @@
     "copy: slide 4: reader: “A bond yield is the return on a government bond (loans to a government or company).” — The bracket says a government bond is a loan to a government or a company, so I could not",
     "copy: slide 4: reader: “Yields rose as oil and US Treasury yields rebounded.” — It does not say which yields rose first (presumably Indian government bond yields), by how much or when, or why oil woul",
     "copy: slide 4: desk: Fix the muddled bond definition; say which yield rose, when, how much and to what. [repair refused: adds: 'yields' unexplained ('Bond yields rise') — say on this slide what it doe"
-   ]
-  },
-  {
-   "slug": "midday-2026-12-19-v2",
-   "kind": "carousel",
-   "title": "Can index buying steady Vedanta Aluminium Metal?",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "video",
-     "src": "studio/previews/carousels/midday-2026-12-19-v2/01.mp4",
-     "poster": "studio/previews/carousels/midday-2026-12-19-v2/01.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v2/out/01.mp4"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v2/02.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v2/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v2/03.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v2/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v2/04.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v2/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v2/05.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v2/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v2/06.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v2/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v2/07.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v2/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v2/08.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v2/out/08.png"
-    }
-   ],
-   "caption": "Funds could buy Vedanta Aluminium Metal without taking a view on the business.",
-   "rendered": "2026-12-25T15:38:16Z",
-   "created": "2026-12-24T14:43:05Z",
-   "postDate": "2026-12-19",
-   "coverOptions": {
-    "poster": "midday-2026-12-19-v2-cover",
-    "chosen": "a",
-    "why": "Option a asks the planner's question in one picture: a person trying to stay steady on aluminium. It has a human figure, a large and simple ribbon movement, and a clear field for the full company name. Option c has the sharper pun, but it is colder and depends on the reader noticing the ruler.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The balancing act",
-      "idea": "A performer balances on one foot on top of a huge aluminium coil, holding its loose end as a long silver ribbon. The metal is the stock, the wobble is the question: can index buying steady it?",
-      "beats": "Read the question, see the lone figure on the round coil, then follow the silver ribbon and feel that the balance could go either way.",
-      "src": "studio/posters/midday-2026-12-19-v2-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "Propped by the rule",
-      "idea": "A sagging sheet of aluminium is held up by one oversized ruler. Index funds buy because a rule tells them to, so the prop is literally a rule.",
-      "beats": "See the metal sag, notice that a ruler is holding it, then read the $320 million line underneath.",
-      "src": "studio/posters/midday-2026-12-19-v2-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 0.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 0.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.2
-     }
-    },
-    "tokens": {
-     "input": 4,
-     "output": 1668,
-     "cache_read": 0,
-     "cache_write": 6861,
-     "total": 8533
-    },
-    "minutes": 0.2,
-    "failovers": 0,
-    "finished": "2026-12-25T15:38:34+00:00",
-    "kind": "midday",
-    "total_pct": 4.0,
-    "runs": 6
-   },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: visual freshness",
-    "slides [5, 5]: 11.3% told twice",
-    "reader score 3 < 4",
-    "desk: slide 5: Replace the broken body sentence, which lacks its figures, with a plain explanation of who counts as small."
    ]
   },
   {

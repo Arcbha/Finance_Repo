@@ -326,33 +326,10 @@
  "repair-round-c377dd3987dc3c4a118b": {
   "step": "repair-round",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T15:37:09+00:00",
   "req": "build-20261225-205335-midday-2026-12-19-v2",
-  "attempt": "51807639528.1",
-  "reply": [
-   {
-    "5": {
-     "set": {
-      "copy": [
-       "Nearly 20 lakh small investors together held 11.3% of Vedanta Aluminium Metal. They are those who hold up to ₹2 lakh in the company."
-      ]
-     },
-     "why": "Drops the face value term and its definition, gives the 11.3% stake in everyday words, and removes the banned ₹2 lakh figure."
-    }
-   },
-   {
-    "input_tokens": 561,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 384,
-    "output_tokens": 80,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51807639528.1"
  },
  "repair-round-again-4ebfb5c6ae84eda905a9": {
   "step": "repair-round-again",
@@ -388,15 +365,63 @@
  "recheck-25c8710af5b24a131055": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T15:38:18+00:00",
   "req": "build-20261225-205335-midday-2026-12-19-v2",
-  "attempt": "51807639528.1",
+  "attempt": "51807639528.1"
+ },
+ "repair-round-6f34cb9931d22913340e": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T16:46:53+00:00",
+  "req": "build-20261225-214905-midday-2026-12-19-v2",
+  "attempt": "51816373049.1",
+  "reply": [
+   {
+    "5": {
+     "set": {
+      "heading": "Small investors together hold a stake in Vedanta Aluminium Metal",
+      "copy": [
+       "A large number of everyday savers own a piece of Vedanta Aluminium Metal, each holding a small share."
+      ]
+     },
+     "why": "Removes the broken line and the repeated 11.3% figure, and says what the stake means for the reader in one plain sentence without a figure."
+    }
+   },
+   {
+    "input_tokens": 588,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 85,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "recheck-aedd34a3078b421231ad": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-25T16:47:42+00:00",
+  "req": "build-20261225-214905-midday-2026-12-19-v2",
+  "attempt": "51816373049.1"
+ },
+ "recheck-3a879ff6aa4b487019e1": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T16:48:53+00:00",
+  "req": "build-20261225-214905-midday-2026-12-19-v2",
+  "attempt": "51816373049.1",
   "reply": {
    "model": "sonnet",
    "results": [
-    "{\"what\": \"Vedanta Aluminium Metal, whose shares are down 33% since listing in June, may see about $320 million of buying from index-tracking funds, and its board meets on 22 December to consider a share buyback.\", \"why\": \"The expected buying would come from funds that copy FTSE indices if the stock is added to them, though the slides do not clearly say why the share price fell.\", \"soWhat\": \"As a small investor, I would watch for the index inclusion and the buyback decision, which could matter to the share price, while remembering that the stock is well below its June peak.\", \"confusions\": [{\"slide\": 5, \"line\": \"Nearly small investors together held of Vedanta Aluminium Metal.\", \"why\": \"The sentence is broken: the number after 'Nearly' and the stake after 'held' are missing, so I had to guess that it means about 20 lakh investors held 11.3%.\"}], \"repeats\": [{\"slides\": [5, 5], \"figure\": \"11.3%\", \"why\": \"The last paragraph restates the headline and the line under it, with the figures missing and nothing new added.\"}], \"score\": 3}",
-    "{\"desk\":{\"figures\":[{\"slide\":5,\"figure\":\"11.3%\",\"fact\":\"F09\",\"ok\":true},{\"slide\":5,\"figure\":\"Nearly 20 lakh\",\"fact\":\"F09\",\"ok\":true},{\"slide\":5,\"figure\":\"end of September\",\"fact\":\"F09\",\"ok\":true}],\"fixes\":[{\"slide\":5,\"change\":\"Replace the broken body sentence, which lacks its figures, with a plain explanation of who counts as small.\",\"set\":{\"body\":[\"Here, small means holding up to ₹2 lakh in face value. Face value is a share's fixed base amount.\"]}}],\"clearer\":[],\"voice\":\"FAIL\",\"verdict\":\"FIX\",\"why\":\"Slide 5's body sentence is broken, with both figures missing.\"}}"
+    "{\"what\": \"Vedanta Aluminium Metal shares are down 33% since their June 2026 listing, index-tracking funds may buy about $320 million of the stock, and the board meets on 22 December to consider a buyback.\", \"why\": \"The possible buying comes from funds that copy FTSE indices if the stock is added to them, but the slides I have do not explain why the share price fell.\", \"soWhat\": \"As a small shareholder I could see index-fund buying and possibly a buyback offer, though neither is shown here to be certain to lift the price.\", \"confusions\": [{\"slide\": 5, \"line\": \"Small here means owning up to ₹2 lakh of the company's share capital.\", \"why\": \"I could not tell whether ₹2 lakh means the market value of the shares, the amount paid for them or their face value. 'Share capital' is not explained, so I had to guess who counts as a small investor.\"}, {\"slide\": 5, \"line\": \"Nearly 20 lakh small retail shareholders held this together at the end of September 2026.\", \"why\": \"'Held this together' is awkward. I had to reread it to work out that 'this' means the 11.3% stake, held between them.\"}], \"repeats\": [], \"score\": 3}",
+    "{\"desk\":{\"figures\":[{\"slide\":5,\"figure\":\"11.3%\",\"fact\":\"F09\",\"ok\":true},{\"slide\":5,\"figure\":\"Nearly 20 lakh\",\"fact\":\"F09\",\"ok\":true},{\"slide\":5,\"figure\":\"end of September 2026\",\"fact\":\"F09\",\"ok\":true},{\"slide\":5,\"figure\":\"₹2 lakh\",\"fact\":\"F09\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":5,\"set\":{\"dek\":\"Nearly 20 lakh small retail shareholders together owned that stake as September 2026 ended.\",\"body\":[\"Small means owning up to ₹2 lakh in shares, counted at face value.\"]}}],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures match F09, the stake appears once, and the picture suits the slide.\"}}"
    ],
    "usage": [
     {
@@ -404,14 +429,14 @@
       {
        "tokens": {
         "input": 4,
-        "output": 1668,
+        "output": 1930,
         "cache_read": 0,
-        "cache_write": 6861,
-        "total": 8533
+        "cache_write": 7007,
+        "total": 8941
        },
        "turns": 2,
        "requests": 2,
-       "session_pct": 0.0,
+       "session_pct": 1.0,
        "minutes": 0.2,
        "account": "main",
        "outcome": "ok"

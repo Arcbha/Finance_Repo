@@ -1,21 +1,16 @@
 {
  "slug": "midday-2026-12-19-v2",
- "export": "2a6133ffac7b8f1a",
+ "export": "24d02f0b2f5f38f6",
  "defects": [
   {
    "slide": 5,
    "area": "reader",
-   "what": "“Nearly small investors together held of Vedanta Aluminium Metal.”: The sentence is broken: the number after 'Nearly' and the stake after 'held' are missing, so I had to guess that it means about 20 lakh investors held 11.3%."
+   "what": "“Small here means owning up to ₹2 lakh of the company's share capital.”: I could not tell whether ₹2 lakh means the market value of the shares, the amount paid for them or their face value. 'Share capital' is not explained, so I had to guess who counts as a small investor."
   },
   {
    "slide": 5,
-   "area": "repeat",
-   "what": "11.3% told on slides [5, 5]: The last paragraph restates the headline and the line under it, with the figures missing and nothing new added."
-  },
-  {
-   "slide": 5,
-   "area": "desk",
-   "what": "Replace the broken body sentence, which lacks its figures, with a plain explanation of who counts as small."
+   "area": "reader",
+   "what": "“Nearly 20 lakh small retail shareholders held this together at the end of September 2026.”: 'Held this together' is awkward. I had to reread it to work out that 'this' means the 11.3% stake, held between them."
   }
  ]
 }

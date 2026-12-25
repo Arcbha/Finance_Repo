@@ -2,7 +2,7 @@
  "counts": {
   "full": 2,
   "reuse": 1,
-  "changed": 9
+  "changed": 11
  },
  "decisions": [
   {
@@ -134,6 +134,26 @@
    "at": "2026-12-25T15:38:16+00:00",
    "req": "build-20261225-205335-midday-2026-12-19-v2",
    "attempt": "51807639528.1",
+   "action": "changed",
+   "why": "slides 5 changed since the last look",
+   "slides": [
+    5
+   ]
+  },
+  {
+   "at": "2026-12-25T16:47:41+00:00",
+   "req": "build-20261225-214905-midday-2026-12-19-v2",
+   "attempt": "51816373049.1",
+   "action": "changed",
+   "why": "slides 5 changed since the last look",
+   "slides": [
+    5
+   ]
+  },
+  {
+   "at": "2026-12-25T16:48:52+00:00",
+   "req": "build-20261225-214905-midday-2026-12-19-v2",
+   "attempt": "51816373049.1",
    "action": "changed",
    "why": "slides 5 changed since the last look",
    "slides": [
@@ -434,6 +454,59 @@
      "what": "desk: Replace the broken body sentence, which lacks its figures, with a plain explanation of who counts as small."
     }
    ]
+  },
+  {
+   "at": "2026-12-25T16:48:04+00:00",
+   "req": "build-20261225-214905-midday-2026-12-19-v2",
+   "attempt": "51816373049.1",
+   "action": "changed",
+   "slides": [
+    5
+   ],
+   "engine": "82a1d5146cb6",
+   "files": {
+    "01.mp4": "f3985310fb99227febb13c2ac236ee6e15aed191dac7d451d634bd3d6d201bbb",
+    "02.png": "ec6b95376f0edbb8b02acf95d34db3d5fbd17c1770abad640aae665673a972cb",
+    "03.png": "0408b8408482f3f570d584d388ba27e02dba45f5c5bb883d41150df6a2354002",
+    "04.png": "7b0c56d1df0fdbf6fc3b43e913673b362166f10999544fc876eae71b397e0a01",
+    "05.png": "14363f792387c244ad0c7bc26eb3313557e3e340329b89d671c81e12a8dca701",
+    "06.png": "660ae74b25c270a729bc7f2a7213b55c6f01f3c1f18e527743ed51cad548ded0",
+    "07.png": "3aac29ae974636de7319108443c83869df3361a055a5f0981162880382e3aa04",
+    "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"
+   },
+   "blocking": [
+    {
+     "id": "s5-copy-repeat",
+     "slide": 5,
+     "what": "Small investors own part of Vedanta Aluminium Metal is told twice (slides [5, 5]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s5-copy-desk",
+     "slide": 5,
+     "what": "desk: State the 11.3% stake once, and replace the repetitive body with who counts as small."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T16:49:15+00:00",
+   "req": "build-20261225-214905-midday-2026-12-19-v2",
+   "attempt": "51816373049.1",
+   "action": "changed",
+   "slides": [
+    5
+   ],
+   "engine": "82a1d5146cb6",
+   "files": {
+    "01.mp4": "f3985310fb99227febb13c2ac236ee6e15aed191dac7d451d634bd3d6d201bbb",
+    "02.png": "ec6b95376f0edbb8b02acf95d34db3d5fbd17c1770abad640aae665673a972cb",
+    "03.png": "0408b8408482f3f570d584d388ba27e02dba45f5c5bb883d41150df6a2354002",
+    "04.png": "7b0c56d1df0fdbf6fc3b43e913673b362166f10999544fc876eae71b397e0a01",
+    "05.png": "a07a0fbd86c1d1fa999714d3937b90be35341388c40b3fd1dc85747fb40e0454",
+    "06.png": "660ae74b25c270a729bc7f2a7213b55c6f01f3c1f18e527743ed51cad548ded0",
+    "07.png": "3aac29ae974636de7319108443c83869df3361a055a5f0981162880382e3aa04",
+    "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"
+   },
+   "blocking": []
   }
  ],
  "rounds": [
@@ -674,6 +747,48 @@
     "03.png": "0408b8408482f3f570d584d388ba27e02dba45f5c5bb883d41150df6a2354002",
     "04.png": "7b0c56d1df0fdbf6fc3b43e913673b362166f10999544fc876eae71b397e0a01",
     "05.png": "1c6aba8f339e47a1ddafd4ed930208c1001c0edf9c702d3acbdcb0554bdfdefe",
+    "06.png": "660ae74b25c270a729bc7f2a7213b55c6f01f3c1f18e527743ed51cad548ded0",
+    "07.png": "3aac29ae974636de7319108443c83869df3361a055a5f0981162880382e3aa04",
+    "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"
+   }
+  },
+  {
+   "at": "2026-12-25T16:47:41+00:00",
+   "req": "build-20261225-214905-midday-2026-12-19-v2",
+   "attempt": "51816373049.1",
+   "stage": "review",
+   "fixed": [
+    "slide 5: heading, copy rewritten"
+   ],
+   "open": [],
+   "asked": true,
+   "files": {
+    "01.mp4": "f3985310fb99227febb13c2ac236ee6e15aed191dac7d451d634bd3d6d201bbb",
+    "02.png": "ec6b95376f0edbb8b02acf95d34db3d5fbd17c1770abad640aae665673a972cb",
+    "03.png": "0408b8408482f3f570d584d388ba27e02dba45f5c5bb883d41150df6a2354002",
+    "04.png": "7b0c56d1df0fdbf6fc3b43e913673b362166f10999544fc876eae71b397e0a01",
+    "05.png": "14363f792387c244ad0c7bc26eb3313557e3e340329b89d671c81e12a8dca701",
+    "06.png": "660ae74b25c270a729bc7f2a7213b55c6f01f3c1f18e527743ed51cad548ded0",
+    "07.png": "3aac29ae974636de7319108443c83869df3361a055a5f0981162880382e3aa04",
+    "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"
+   }
+  },
+  {
+   "at": "2026-12-25T16:48:52+00:00",
+   "req": "build-20261225-214905-midday-2026-12-19-v2",
+   "attempt": "51816373049.1",
+   "stage": "review",
+   "fixed": [
+    "slide 5: heading, dek, copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "f3985310fb99227febb13c2ac236ee6e15aed191dac7d451d634bd3d6d201bbb",
+    "02.png": "ec6b95376f0edbb8b02acf95d34db3d5fbd17c1770abad640aae665673a972cb",
+    "03.png": "0408b8408482f3f570d584d388ba27e02dba45f5c5bb883d41150df6a2354002",
+    "04.png": "7b0c56d1df0fdbf6fc3b43e913673b362166f10999544fc876eae71b397e0a01",
+    "05.png": "a07a0fbd86c1d1fa999714d3937b90be35341388c40b3fd1dc85747fb40e0454",
     "06.png": "660ae74b25c270a729bc7f2a7213b55c6f01f3c1f18e527743ed51cad548ded0",
     "07.png": "3aac29ae974636de7319108443c83869df3361a055a5f0981162880382e3aa04",
     "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"

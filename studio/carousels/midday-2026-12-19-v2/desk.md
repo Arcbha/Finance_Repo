@@ -140,3 +140,26 @@ Why: Slide 5's body sentence is broken, with both figures missing.
 Cold read: FAIL — 3 problem(s) in cold-read.json
 Voice: FAIL
 Verdict: 2 fixes
+
+## Final · combined review (2026-12-25T16:48:04+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 73ff13bc25b6b6ec
+
+- Fix slide 5: State the 11.3% stake once, and replace the repetitive body with who counts as small.
+
+Why: Slide 5 never gives the stake's size or says who counts as small, and its body repeats the headline.
+Cold read: FAIL — 4 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 2 fixes
+
+## Final · combined review (2026-12-25T16:49:15+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 24d02f0b2f5f38f6
+
+
+Why: Figures match F09, the stake appears once, and the picture suits the slide.
+Cold read: FAIL — 3 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix

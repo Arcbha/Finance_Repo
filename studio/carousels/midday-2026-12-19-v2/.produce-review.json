@@ -1,26 +1,27 @@
 {
   "step": "review",
-  "status": "failed",
-  "problems": [
-    "slides [5, 5]: 11.3% told twice",
-    "reader score 3 < 4",
-    "desk: slide 5: Replace the broken body sentence, which lacks its figures, with a plain explanation of who counts as small."
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 24.3,
+      "seconds": 22.8,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/audit.txt": "c464f8d5498f50f0b2f3933f6d67a42640bde7ff04ff604c738ff1b805b23ee6"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/audit.txt": "44256e858f023249f9d43efeeb1365e828ef8f79aed6395ff85ab9249b343f20"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/desk.md": "17ed1fa9461a3d10fb5a1253a7ecbd4442e8151b6b0ce8069fe4cdb53dcda6a1",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/cold-read.json": "580edbe1eefda13ad86fcd39018e3bf4b2780134d673acc08470dc2aa0aa42bd"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/desk.md": "d874d0a80f99d29e0af5183cac128b12a431f22ad3bb87dbbbac0c7e4497d0d0",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/cold-read.json": "1ba1c75adaa299067e33d5bc161805842cb991be7f97490e33938c07a6bbc02e"
   },
-  "at": "2026-12-25T15:38:41+00:00",
-  "req": "build-20261225-205335-midday-2026-12-19-v2",
-  "attempt": "51807639528.1"
+  "at": "2026-12-25T16:49:15+00:00",
+  "req": "build-20261225-214905-midday-2026-12-19-v2",
+  "attempt": "51816373049.1",
+  "needs_repair": [
+    "slide 5: ‘Small here means owning up to ₹2 lakh of the company's share’ — I could not tell whether ₹2 lakh means the market value of the shares, the amount paid for",
+    "slide 5: ‘Nearly 20 lakh small retail shareholders held this together ’ — 'Held this together' is awkward. I had to reread it to work out that 'this' means the 11.3",
+    "reader score 3 < 4"
+  ]
 }
