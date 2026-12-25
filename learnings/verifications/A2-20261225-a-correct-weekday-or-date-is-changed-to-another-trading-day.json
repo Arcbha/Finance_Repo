@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-a-correct-weekday-or-date-is-changed-to-another-trading-day",
+ "history": [
+  {
+   "at": "2026-12-25T19:03:06+00:00",
+   "status": "VERIFIED",
+   "main_commit": "e9aec78e6c4f44869521dc5b397cc73c43782f1c",
+   "reason": "Engine at main e9aec78e. All eight cases of the finding pass; the six about days that date no Indian price failed on 529e2bed. Actual saved inputs: 297 article sentences that name a weekday and 191 saved facts, none changed (none was changed before the fix either, so this shows no harm, not a gain). Synthetic checks: a Nifty, rupee or listed-share move put on a weekend or a holiday is still corrected, and Bitcoin, Nikkei, car sales and a SEBI fine keep their day. No token saving measured or claimed. One separate fault remains, with a patch, in a-weekday-is-changed-while-its-date-stays.",
+   "after": 3
+  }
+ ]
+}
