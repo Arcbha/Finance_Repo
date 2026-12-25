@@ -5,7 +5,7 @@
   "DEFERRED": 1,
   "IMPLEMENTED": 1,
   "REVIEWED": 2,
-  "SUBMITTED": 7
+  "SUBMITTED": 8
  },
  "findings": [
   {
@@ -245,6 +245,35 @@
     {
      "status": "SUBMITTED",
      "at": "2026-12-25T18:28:03+00:00",
+     "by": "account-2"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261225-every-repository-session-re-reads-47-kb-of-agents-md-most-of",
+   "title": "Every repository session re-reads 47 KB of AGENTS.md, most of it for posts it is not making",
+   "area": "AGENTS.md",
+   "priority": "P2",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-25T18:28:13+00:00",
+   "updated_at": "2026-12-25T18:28:13+00:00",
+   "revision": 1,
+   "key": "1a43cd8df3784b42",
+   "files": {
+    "patches": [
+     "proposed-patches/A2-20261225-every-repository-session-re-reads-47-kb-of-agents-md-most-of/shorter-agents.patch"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-25T18:28:13+00:00",
      "by": "account-2"
     }
    ]
