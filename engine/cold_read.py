@@ -504,6 +504,8 @@ def save_fresh(slug, fr, reader):
     """the freshness half of a combined reply → the ledger + sameness.md; the engine's gate rows"""
     sys.path.insert(0, str(ROOT / "engine"))
     import sameness
+    f = ROOT / "studio/carousels" / slug / "carousel.json"
+    fr = sameness.house_end(fr, json.loads(f.read_text()) if f.is_file() else {})
     els = [str(e).replace(";", ",").strip() for e in (fr.get("elements") or []) if str(e).strip()]
     if not els:
         return [("Sameness review", False, "the combined reviewer named no elements", "")]

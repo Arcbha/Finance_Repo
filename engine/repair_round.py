@@ -47,6 +47,7 @@ import next_day  # noqa: E402
 import paid_calls  # noqa: E402
 import repair  # noqa: E402
 import reviewer_words  # noqa: E402
+import sameness  # noqa: E402
 import still_cover  # noqa: E402
 
 STAGES = ("render", "loop", "review")
@@ -428,6 +429,7 @@ STEADY = ("Keep it moving in every frame, from the first to the last: one contin
           "the end flowing back into the start")
 
 
+TOLD_BEFORE = re.compile(r"(?i)\brepeat|\btold (?:again|twice|on slides)|\bonce more\b|\balready (?:told|said)")
 REFUSED = " This replaces a picture that was refused: "
 PAPER = re.compile(r"\b(?:documents?|sheets?|pages?|papers?|filings?|reports?|certificates?|agreements?|letters?)\b", re.I)
 EMPTY = re.compile(r"\b(?:blank|empty|shows? nothing)\b", re.I)
@@ -702,7 +704,7 @@ def review_findings(d, spec, export=""):
                 continue
             ok = n != 1 and words_owner(d, spec, n) == "copy" and editable(slide(n), fig)
             out.append(finding("copy" if ok else "facts", f"desk: {f.get('figure')} has no confirmed fact: remove it", n, fig if ok else ()))
-    fresh = rec.get("freshness") if isinstance(rec.get("freshness"), dict) else {}
+    fresh = sameness.house_end(rec.get("freshness") if isinstance(rec.get("freshness"), dict) else {}, spec)
     for h in fresh.get("resting_hits") or []:
         out.append(finding(art_owner(d, spec, h.get("slide"), h.get("element")),
                            f"seen in recent posts: do not show {h.get('element')}; show {h.get('instead')}", h.get("slide")))
@@ -1544,7 +1546,12 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
     drop = {x for f in found for x in f["drop"]}
     more = named_facts(s, found + ([{"what": json.dumps(patch, ensure_ascii=False)}] if theirs and patch else []), pack)
     sources = [pack[c].get("text") or "" for c in slide_build.cites(s) if c in pack] + [s.get("fact") or ""]
-    clean, why = repair.check_patch(s, patch, sources + list(more.values()), opened(s, found), drop, shorter=True)
+    # a locked headline the review tells another fact in: its old figure is not lost while the slide still prints it ("NSE adds 1 crore people
+    # in eight months" → the regional split, with the 1 crore in the body, was refused, midday-2026-12-20-v3, E-405)
+    stays = repair.numbers(printed({**s, **patch})) if theirs and isinstance(patch, dict) else set()
+    if theirs and "heading" in (patch or {}) and any(TOLD_BEFORE.search(f["what"]) for f in found):      # the finding is that another slide has them
+        drop = drop | repair.numbers(str(s.get("heading") or ""))
+    clean, why = repair.check_patch(s, patch, sources + list(more.values()), opened(s, found), drop | stays, shorter=True)
     if why:
         return "", why
     before, old = {**complaints(spec, n, pack), **writing(spec, n)}, json.loads(json.dumps(s))

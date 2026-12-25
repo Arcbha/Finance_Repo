@@ -3100,3 +3100,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: Patanjali's second attempt (evening-2026-12-19-v2) ended at reader 5 with the desk still asking for one dek: "What matters to shareholders: Friday, 18 December brought a 0.51% fall …". The review had written "For shareholders, Friday, 18 December brought …"; the rest was code's, made to satisfy the rule that every slide names its affected group. Three slides of the post opened with it.
 - Rule: when the group is named on the slide or on another slide of the post, an opening "For <group>," simply goes. A slide repaired in the review's words need not name the group again (`whoTold`). First drafts still must.
 - Check: engine/test_for_group.py.
+
+## E-405 · 2026-12-26 · Four points of one first look that the engine had made or could not take
+- Symptom: midday-2026-12-20-v3 stopped after its first look with four points open. "Client codes rose from 27 crore in September 2026" gave no end (code had cut "to 28 crore" because the headline prints it, and refused the review's full line for the same reason). The review's new headline for a slide that repeated the cover was refused for losing the cover's figure. "Text-only closing slide with logo lockup" failed the freshness half. The queue in an Indian story did not look Indian, since nothing in its order said so.
+- Rule: a "from X to Y" keeps both ends under a headline that gives Y. A headline the review calls repeated may drop its figure. The closing slide's house design is no likeness. A picture with people in an Indian story says so when its order is written, never at the purchase.
+- Check: engine/test_first_look_points.py.

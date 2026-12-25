@@ -1046,7 +1046,7 @@ def heading_echo(s):
         new, whole = text, True
         for m in reversed(list(re.finditer(r"(?<![\w.])([+-]?\d(?:,?\d)*(?:\.\d+)?)", text.replace("−", "-")))):
             unit = re.match(r"\s*(?:%|per cent|points?\b|lakh crore\b|crore\b|lakh\b|bps\b)?", text[m.end():], re.I)
-            if not any(k in top for k in editorial.figures(text[m.start():m.end() + unit.end()])):      # "Nifty 50 fell 97.35": 50 stays
+            if not any(k in top - editorial.reached(text) for k in editorial.figures(text[m.start():m.end() + unit.end()])):      # "Nifty 50 fell 97.35": 50 stays
                 continue
             tail = re.match(UNIT_AFTER, text[m.end():], re.I)
             head = re.search(r"(?:\s+(?:to|at|of|by|or|near|around|about))?\s*(?:US\$|\$|₹|Rs\.?\s?)?$", text[:m.start()], re.I)
@@ -1084,6 +1084,22 @@ def heading_echo(s):
 PRINTS = re.compile(r"(?i)\b(?:display|show)(?:ing|s)? (?:the )?[^,.;]*?\b(?:index|indices|price|share|stock|ticker)s?(?: level| price| name| board)?s?\b")
 DIGITS = re.compile(r"(?i)\b(?:glowing |bright |green |red |live )?(?:numbers|figures|digits|prices|tickers|stock names)\b")
 SCREEN = re.compile(r"(?i)\b(?:screens?|monitors?|tickers?|terminals?|dashboards?|(?:index|price|stock|trading|share) boards?)\b")
+
+
+PEOPLE = re.compile(r"(?i)\b(?:people|persons?|m[ae]n|wom[ae]n|crowds?|queues?|customers?|workers?|staff|employees?|investors?|traders?|farmers?|students?|"
+                    r"famil(?:y|ies)|couples?|shoppers?|tellers?|buyers?|adults?|bankers?|engineers?|passengers?|drivers?|shopkeepers?|officials?|faces?)\b")
+ELSEWHERE = re.compile(r"\b(?:US|U\.S\.|UK|USA?|EU|Fed|Federal Reserve|Wall Street|New York|London|China|Chinese|Japan(?:ese)?|Tokyo|Korea[n]?|Seoul|Taiwan(?:ese)?|"
+                       r"Europe(?:an)?|America[n]?|Germany|German|France|French|Brazil(?:ian)?|Russia[n]?|Iran(?:ian)?|Gulf|Dubai|Saudi|Singapore|Hong Kong|"
+                       r"Vietnam(?:ese)?|African?|Israeli?|Australian?|Canada|Canadian)\b")
+
+
+def people_of_here(art, s):
+    """a scene with people says who they are: nothing in "people standing in a neat line outside a canopy" did, and the desk refused the queue
+    of an Indian story for people who did not look Indian (midday-2026-12-20-v3 slide 6, E-405). A slide about another country stays as it is"""
+    told = " ".join(str(s.get(k) or "") for k in ("heading", "dek", "copy", "fact")) + " " + str(art or "")
+    if not art or not PEOPLE.search(art) or re.search(r"\bIndian?\b", art) or ELSEWHERE.search(told):
+        return art
+    return re.sub(r"\. No readable text, ", ". The people are Indian, in an everyday Indian setting. No readable text, ", art, count=1)
 
 
 def clean_art(art):
@@ -1163,7 +1179,7 @@ def merge(spec, nums, answer):
                 s[k] = [{x: v for x, v in r.items() if v is not None} if isinstance(r, dict) else r for r in s[k]]
         real_picture(s, had)
         if s.get("art") and s["art"] != had["art"]:
-            s["art"] = clean_art(s["art"])
+            s["art"] = people_of_here(clean_art(s["art"]), s)
         if isinstance(s.get("copy"), list):
             s["copy"] = [of_what(x) for x in s["copy"]]
         without_follow(s)
