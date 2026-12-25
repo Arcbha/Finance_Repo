@@ -1420,6 +1420,31 @@ def on_follow_slide(s, dek):
     return " ".join(parts)
 
 
+UNEXPLAINED = re.compile(r"[‘'](\w+)[’'] unexplained|explain (\w+) at first use")
+
+
+def with_meaning(old, new, worse):
+    """the review's new line with the clause that explained the word it still uses → versions to try, the fullest first. "A bond is a loan;
+    this one is repaid in 2036. Yields rise when prices fall." answered the reader and lost "its yield is the return" on the way: it was
+    refused, and so were two paid rewrites after it (postmarket-2026-12-16-v2, E-399)"""
+    terms = {(a or b).lower().rstrip("s") for x in worse for a, b in UNEXPLAINED.findall(x)}
+    if not terms or any(not UNEXPLAINED.search(x) for x in worse) or not isinstance(old, str):
+        return []
+    lines, out = re.split(r"(?<=[.!?])\s+", new.strip()), []
+    for clause in re.split(r"[;.!?]\s*", old):
+        if not (hit := [x for x in terms if re.search(rf"\b{x}s?\b", clause, re.I)]) or not re.search(r"\b(?:is|are|means?)\b", clause):
+            continue
+        clause = clause.strip()
+        at = next((i for i, x in enumerate(lines) if re.search(rf"\b{hit[0]}s?\b", x, re.I)), len(lines))
+        if at and re.match(r"(?i)(?:its|their)\b", clause):          # it points at what stands before it, so it stays in that sentence
+            before = re.sub(r";\s+(\w)", lambda m: ". " + m[1].upper(), lines[at - 1].rstrip("."))
+            head = [*lines[:at - 1], before + "; " + clause[:1].lower() + clause[1:] + "."]
+        else:
+            head = [*lines[:at], clause[:1].upper() + clause[1:] + "."]
+        out += [" ".join([*head, *lines[at:]])] + ([" ".join(head)] if 0 < at < len(lines) else [])
+    return out
+
+
 def one_answer(spec, n, found, patch, pack, cover, theirs=False):
     """one slide's answer, checked and put on the slide → (what changed, why it was refused). theirs: the review's own words, written with
     every confirmed fact beside it. Its "closed at ₹349.80 on 18 December" was refused because slide 6 cites another fact, and the
@@ -1492,6 +1517,14 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
     # only too long: code cuts it, as in the first draft. "41 words on the slide (≤ 38)" bought two more requests (midday-2026-12-21-v2, E-214)
     if worse and all(slide_build.TOO_LONG.search(x) for x in worse) and slide_build.shorten(spec, n, lambda: worse_now() or lost_now()):
         worse = []
+    if worse and theirs and "dek" in clean:           # the review's line is right and only took the meaning of a word off the slide
+        for dek in with_meaning(old.get("dek"), clean["dek"], worse):
+            s["dek"] = dek
+            now = worse_now()
+            if not now and not lost_now():
+                worse = now
+                break
+            s["dek"] = clean["dek"]
     if not worse and printed(s) == printed(old):      # cut back to the very words that were there: nothing was repaired, and no look may be
         # paid on it. Vedanta's two unclear lines were "rewritten" like that and looked at twice (midday-2026-12-19-v2, E-346)
         spec["slides"][n - 1] = old
@@ -1522,8 +1555,10 @@ def mechanical(slug):
 
 
 def render(slug):
-    """one render + audit → its open ✗ rows"""
+    """one render + audit → its open ✗ rows. The script map first: a repaired slide may have been the one that carried its rehook (E-399)"""
+    import preflight
     import produce_end
+    preflight.structure_lines(slug)
     rc, _ = produce_end.render(slug)
     return produce_end.failing(slug, since=produce_end.render.started) + produce_end.crashed(slug, rc)
 

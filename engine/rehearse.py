@@ -252,6 +252,36 @@ def seen_before(sb, slug):
         return []
 
 
+SHARED = """import sys; sys.path.insert(0, "engine")
+import json, sameness
+L, slug = sameness.ledger(), sys.argv[1]
+rest = sameness.resting(slug)
+free = lambda o: [sameness.name(L, e) for e in L["posts"].get(o, {}).get("elements", []) if e not in rest]
+print(json.dumps([x[0] for o, *_ in sameness.asked(slug)[:3] for x in [free(o)] if x]))"""
+
+
+def shared_names(sb, slug):
+    """what the real reviewer is asked to do for each pair code measured close (cold_read.ECHO): name something both posts have. The
+    stand-in named nothing, so a post that would pass was refused for free (midday-2026-12-20-v3, E-399). Only what is not resting: a
+    pair that shares nothing else stays refused, as in a real build"""
+    r = subprocess.run([sys.executable, "-c", SHARED, slug], cwd=sb, capture_output=True, text=True)
+    try:
+        return json.loads(r.stdout.strip().splitlines()[-1])
+    except (IndexError, ValueError):
+        return []
+
+
+def named(review, names):
+    """the stand-in review with those names among its elements"""
+    parts, whole = review
+    if not names:
+        return review
+    later, whole = json.loads(parts[1]), json.loads(whole)
+    for x in (later, whole):
+        x["freshness"]["elements"] = [*x["freshness"]["elements"], *(n for n in names if n not in x["freshness"]["elements"])]
+    return [parts[0], json.dumps(later)], json.dumps(whole)
+
+
 def review_answer(slug, passing, reader_only=False, phrases=()):
     base = {"what": "Chip shares fell overnight and the fall reached Asian markets before India opened.",
             "why": "New limits on selling chips abroad made investors expect lower sales for chip makers.",
@@ -325,7 +355,7 @@ class Studio:
                 return kept
             return self.seedance.generate(self.sb, self.work, "stand-in", self.slug, ask)
         if role == "cold-reader":
-            parts, whole = self.review
+            parts, whole = named(self.review, shared_names(self.sb, self.slug))
             return {"model": "stand-in", "results": parts, "result": whole}
         return {"error": f"the rehearsal has no stand-in for {role}: no paid call is expected here"}
 

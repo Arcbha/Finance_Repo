@@ -2780,6 +2780,12 @@ look A was all that was left.
 - Rule: `engine/clip_invention.py` compares the take as bought (assets/seedance/loop.mp4) with loop-plate.png, both without our words: colours the picture has nowhere, drawing where it was empty, and five-letter words read alike in the same place in two frames. The loop prints it and saves it in loop.json `invents`; it reports and stops nothing until measured on new takes. From Account 2's finding A2-20261225-a-bought-cover-clip-can-invent-lettering-and-scenery-that-no, written anew (frames picked by ffmpeg: OpenCV's seek and upscale lost the lettering).
 - Check: engine/test_clip_invention.py. On the 35 saved takes: Pernod named for both, 34 clean (nearest: 5.4 % new colour against 8 %).
 
+## E-339 · 2026-12-25 · On a centred slide the list words stood far from their dots and numbers
+- Symptom (Account 2 finding A2-20261225-on-a-centred-slide-the-bullet-dots-stand-far-from-their-word, reproduced on the saved slide): evening-2026-12-21-v5 slide 4 ("poster" composition) showed the dots at the left edge and each line centred, 228-276 px from its dot; a numbered list stood 418-425 px from its numbers. The paid review passed it.
+- Cause: `.cz-text.center` centres everything inside; dots and numbers are placed from the left, and only the dek and paragraph had their own rule.
+- Rule: on a centred slide a bullet or numbered list is set from the left; heading and dek stay centred (compose.py CSS).
+- Check: engine/test_centred_lists.py measures the gap in Chromium (bullets < 60 px, numbers < 120 px; before the fix 228-425 px).
+
 ## E-338 · 2026-12-25 · Bought slide pictures held invented words and share prices
 - Symptom (Account 2 finding A2-20261225-bought-slide-pictures-can-hold-invented-words-and-prices, reproduced): premarket-2026-12-18-v2 slide 4's picture showed "NIFTY 50" and share prices in a post that said 25,660.25; premarket-2026-12-24 slides 2 and 7 "BUILD A STRONGER TOMORROW" and "FEDERAL BANAL BANK"; premarket-2026-12-22 slide 3 a headline. The paid review caught some, not all.
 - Cause: the picture order asks for no text; nothing read the picture that came back.
@@ -3021,6 +3027,10 @@ a loss in crore against a loss per ₹100.
 - Rule: one function, slide_build.put_right, runs the same repairs on refused saved slides at the copy check, the retry and the picture stage. A slide that passes is never touched, and a repair that opens a new finding is taken back.
 - Check: engine/test_saved_words.py.
 
+## E-399 · 2026-12-26 · Two finished posts stopped on their own bookkeeping
+- Symptom: banks' cash (evening-2026-12-21-v5) had five slides printed in the review's own words, free, and lost them all: the notes still named the rehook one of them had carried ("Script rulebook"). 14 crore investors (midday-2026-12-20-v3) stopped on a "Swipe →" no ink could make readable over a crowd, and the free rehearsal then refused it because the stand-in reviewer named nothing a measured pair shares.
+- Rule: every render of a repair round first points the notes' HOOK and REHOOK lines at the words now printed. A cover whose foot reads below 3:1 in every approved ink goes without the cue; a box there stays refused (E-092). The stand-in reviewer names a shared, not resting element for each measured pair, as the real one is asked to. The export's rulebook check reads every line a grammar slide prints, rows and bullets too, as the preflight does. A review's line that answers the reader but takes a word's meaning off the slide (postmarket-2026-12-16-v2, "its yield is the return") gets that clause back by code.
+- Check: engine/test_structure_after_repair.py.
 ## E-368 · 2026-12-26 · A right figure with one wrong word beside it passed
 - Symptom: of 911 true facts and 603 true slide lines changed in one detail ("net profit" for "revenue", October for November, "lakh" for "crore"), 219 and 262 passed. No published post is known to carry one. Found by Account 2.
 - Cause: figures were matched by number, unit, sign and owner. The words that say what a figure measures, when, and how sure it is were compared with nothing.

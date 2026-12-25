@@ -337,6 +337,8 @@ def fill_chrome(d, slides, slug=""):
         brand = acc if isinstance(acc, str) and acc.upper() in approved and p10(acc, px) >= 4.5 else out["wm"]
         s["chromeColors"] = {"wm": out["wm"], "brand": brand.upper(), "swipe": out["swipe"],
                              "wmBg": out["wmBg"], "swipeBg": out["swipeBg"]}
+        if i == 1 and pic is not None and p10(out["swipe"], im[REGIONS["swipe"][1]:REGIONS["swipe"][3], REGIONS["swipe"][0]:REGIONS["swipe"][2]].reshape(-1, 3)) < 3:
+            s["swipe"] = False                                    # no ink reads on a crowded foot and a box is refused there (E-399)
         s["chromeBy"] = "engine" + ("-pixels" if pic is not None else "-ground")
         changed.append((i, "chromeColors", s["chromeColors"]))
     return changed

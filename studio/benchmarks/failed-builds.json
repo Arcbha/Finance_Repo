@@ -1150,6 +1150,26 @@
    "cause": "✗ slide 6: a dek sentence of 18 words (≤ 16: a child reads it in one breath); ✗ house style: deep: rupeeMaths text must be printed word for word on the slide it names, with ₹; ✗ house style: deep: a s",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-002826-midday-2026-12-20-v3",
+   "slug": "midday-2026-12-20-v3",
+   "at": "2026-12-26T01:02:50+05:30",
+   "stage": "render",
+   "commit": "55046df1e007ec702b97cf8af54d6440bfb1d907",
+   "cause": "✓ preview → studio/previews/carousels/midday-2026-12-20-v3/ (8 slides) + studio/previews/index.json; ✗ Text contrast; ✗ Header contrast (pixels) repair failed left: layout: still open: ✗ Header contrast (pixels) ✗ Header contrast (pixels) ◌ Cover moves ◌ Sameness review",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-002827-evening-2026-12-21-v5",
+   "slug": "evening-2026-12-21-v5",
+   "at": "2026-12-26T01:23:41+05:30",
+   "stage": "review",
+   "commit": "7d4a8fdac8cef4b002415777fb109e434277a28d",
+   "cause": "rom the slide's facts copy: slide 2: desk: Name certificates of deposit, explain them, and turn the fragment row into a clear one. copy: slide 4: desk: Add the two-week period, explain repo and VRR, and remove points repeated on slides 5 and 6. copy: slide 5: desk: Stop repeating the 14-day and 28-day terms already printed on slide 4. [say it without 14, 28: another slide already prints it]",
+   "outage": false,
+   "testable": true
   }
  ]
 }
