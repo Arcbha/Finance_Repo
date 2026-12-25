@@ -2686,3 +2686,14 @@ look A was all that was left.
 - Cause: `sameness.PLACES` knew "top" and "upper half" only. Free movement knew no flowers and moved what stands behind the words too. The who rule had no way to take a right line with a wrong opening. A redo of the loop judged the refused clip again, read the older review as a refusal, and asked for a new look before printing the lines the last one had written.
 - Rule: a band, strip or third counts as a place. A soft subject never moves behind the words, nor where it leaves the picture (`soft_motion.under_words`, `from_edge`). The group goes inside the sentence by code (`repair_round.group_inside`). A take refused in every cut is not judged again (`still_cover.free_first`), an older PASS is pending until the next look, and saved lines go on before that look.
 - Check: engine/test_soft_motion.py, test_sameness_names.py, test_for_group.py, test_end_stage_pending.py, test_loop_then_words.py. Before a redo is queued: `python3 engine/rehearse.py <slug> --redo <stages>` runs the exact next request on the saved verdicts, for nothing.
+
+## E-340 · 2026-12-25 · Finished lines that no later build would print, and code that broke its own rule
+- Symptom: gold loans (midday-2026-12-17-v2) ended with one reader question whose new line the review had written. It was refused by a rule fixed since, and every new request bought a whole new look instead. Vedanta (midday-2026-12-19-v2) had "33% since listing" put right by code as "For shareholders, the stock was down 33% this year.", which the render then refused.
+- Cause: `repair_round.take_up` only knew posts with a second round behind them. `claims.right_span` opened with the group, against `edition.FOR_GROUP`.
+- Rule: a post with any finished round is taken up from its saved look when the review's own lines settle what blocks; what has no line gets the request's one words call. A line code writes passes the same rules as a writer's.
+- Check: engine/test_repair_round.py (one round behind it), engine/test_change_period.py (who rule).
+
+## E-341 · 2026-12-25 · One word too many on the last slide took back three good repairs
+- Symptom: the free rehearsal of Lupin's seventh attempt: the review's new last line made 25 words on a slide of 24, and "Follow slide" took the lines for slides 5 and 8 back. Its headline for the cover waited for a model call.
+- Rule: on the follow slide whole sentences are kept while they fit. The review's own cover headline or dek is set by code in the seat of the old one, accent on the same word.
+- Check: engine/test_repair_round.py. `rehearse.py <slug> --redo` showed it before a cent was spent.
