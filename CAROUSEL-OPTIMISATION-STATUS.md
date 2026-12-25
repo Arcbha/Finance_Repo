@@ -23,9 +23,40 @@ evening post costs") and the leaks thread ("Find the next token and call leaks")
 | B3 | P1 | this thread | Opus cover call over 20K | creative_director | 5 calls 24 Dec: 22,648–24,171 (12.1–12.6K in, 10.5–11.9K out, answer ≈ 3.5K, ≈ 7K thinking); medium effort cut nothing | next validation post's cover call ≤ 20K with the cover passing its checks first time | merged (PR 615, E-243, phase 23_low_effort_opus) | measure on the first fresh post |
 | FE-1 | P0 | leaks thread | Financial and editorial integrity (entity, period, unit, derived %, conditions) | claims.py (new), fact_pack, slide_build, editorial_coordinator, edition, repair, preflight | Belrise never states the approvals its article names; Vedanta slide 6 prints 30 % where its prices give 35 %; AE Group's margin put on Belrise; a 10:36 AM price called a close | test_claims.py, replay R56–R59, no false alarm on saved posts | PR 617 (E-291), PR 610 merged | package findings on claims, figures and copy go to the leaks thread |
 | B5 | P0 | this thread | Five-post validation window | model-routing validation | none finished yet | 5 fresh certified posts in a row, averages in targets | not started | declare window (commit, switches, stories) once B2 and B3 merge |
-| B6 | P1 | this thread | Account 2's package: decision table | — | not received | every finding accept/adapt/resolved/defer/reject with reason and test | waiting | integrate when the coordinator relays it |
+| B6 | P1 | this thread | Account 2's package: decision table | — | received 10:25 IST | every finding decided (table below) | 01–05 in PR 624; 06 with the leaks thread | merge 624, then 06 |
 | B8 | P1 | this thread | Cover headline that tells no event | creative_director | gold loans: 3 Sonnet reviews refused "Manappuram Finance lends against a moving gold price" | test_cover_headline; 5 of 69 saved cover titles flagged, each a state or mood | PR 618 (E-244) | merge; first cover call shows no extra correction |
 | B7 | P2 | this thread | Step rows miss calls the receipts count | run_report, token_ledger | midday-2026-12-21-v2: receipts 662,840 vs step rows 542,875 (DeepSeek facts/slides not in rows; 3 Sonnet runs short by 23K, 13K, 17K) | receipts stay the source; rows only place tokens by stage | open | low: receipts are complete |
+
+## Account 2 package (25 Dec 10:25 IST): decisions
+
+Package checksums OK (SHA256SUMS). All six patches apply unchanged on main cc52b007; full engine suite with all six: 1,464 passed,
+3 skipped (Chromium env vars). The package's one skipped test (test_test7_fixes.py:51, needs Tesseract) runs and passes here, so it
+does not lower confidence. No token saving is claimed for any patch.
+
+| ID | Finding | Decision | Evidence / test | PR | Remaining risk |
+|---|---|---|---|---|---|
+| B1 / Patch 06 | PR 617 puts another company's % on a true line (Vedanta vs Vedanta Aluminium Metal); "more than 30%" rewritten | accept the fault: reproduced on cc52b007 (12% → "about 33%", set_right writes it into the heading); fix owned by the leaks thread, which found it general (any shared word: Tata Motors / Tata Motors Passenger Vehicles) | own_prices.py, test_own_prices_owner | leaks thread PR, pending | builds held until merged |
+| A1 / 01 | audit says two sources for one-article facts | accept | test_source_count | 624 | low |
+| A2 / 02 | close beside a second date unchecked | accept | test_close_second_date | 624 | low |
+| A3 / 03 | figure under the wrong company (fact vs article) | accept; complements PR 617 (slide vs fact) | test_owner_holes; altered facts 343 → 142 of 1,209 | 624 | may hold a true fact; watch HOLD/DROPPED in 3 builds |
+| A4 / 04 | wrong day or FY passes | accept | test_fact_dates; 27 → 6 of 37, 9 → 1 of 10 | 624 | same as A3 |
+| A5 / 05 | cut-off facts answer stops every retry | accept | test_facts_in, cutoff.py | 624 | shorter fact list possible |
+| A7 | reworded true facts dropped | resolved upstream (PR 617) | — | — | — |
+| A8 / 07 | every slide prints its reader group | defer: needs a paid comparison and Archit's view on P17 | — | — | — |
+| A9 | 2027 NSE holidays missing | accept, data only; dates must come from NSE's circular (nseindia.com is outside this network) | rules_check warns | backlog S6 | first 2027 holiday |
+| A10 | Monday's pre-market copies premarket-2026-12-24's switches (6 savings off) | confirmed (`controller.carry_on.premarket`); adapt: point it to premarket-2026-12-24-v2 only if test 41 certifies before Sun 27 Dec 22:00 IST, else leave | enrol.py | — | live post without the savings |
+| DEFERRED.md holds | round-limit, cover-words, slide-words, plan-line-fix, editor-edit, picture size, enrolment stop, attempt caps | agree with every hold; enrolment stop taken up as S2 (retry once, then stop) | — | — | — |
+
+## SIMPLIFICATION.md → backlog (S1–S6)
+
+| ID | Pri | Item | When |
+|---|---|---|---|
+| S1 | P1 | One settings profile per edition (`profiles` read by post_budget.phase_on before the lists; equality test over every saved slug; lists deleted a release later; check RM Inbox reads no phase list first) | after validation V1, not during it |
+| S2 | P0 | A failed enrolment for a kind in `carry_on` retries once, then stops (exit 1), never falls to the planner | now, small |
+| S3 | P2 | Editions onto the controller one by one, then refuse a carousel build off it | after each edition's clean finish |
+| S4 | P2 | copy_contract.slide_lines as the one word check for drafts and the plan (compare in replay first) | after V1 |
+| S5 | P3 | Delete dead switches 0_budget, 1_repair_engine, the empty 2_slide_build list; tools-only scripts to a folder | any quiet time |
+| S6 | P1 | 2027 NSE holidays from the circular | before 1 Jan |
 
 ## Token reconciliation (25 Dec, studio/post-tokens.json against receipts)
 
