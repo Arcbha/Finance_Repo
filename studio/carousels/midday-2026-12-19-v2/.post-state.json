@@ -1,6 +1,7 @@
 {
  "counts": {
-  "full": 2
+  "full": 2,
+  "reuse": 1
  },
  "decisions": [
   {
@@ -25,6 +26,14 @@
     6,
     7
    ]
+  },
+  {
+   "at": "2026-12-25T04:47:15+00:00",
+   "req": "build-20261225-094500-midday-2026-12-19-v2",
+   "attempt": "51725356361.1",
+   "action": "reuse",
+   "why": "nothing changed since the review of 2026-12-25T03:57",
+   "slides": []
   }
  ],
  "looks": [
@@ -130,6 +139,42 @@
     "05.png": "b5662c30e6898a39b62d98cddb6f85793d94475de93c4463714c8ae897697b67",
     "06.png": "e69c057c33c2ca8f68c05f656ae99c7d234c03df4044c2cf3996e76f644f77e0",
     "07.png": "1e47b67ab94582197cffd0e69e8a9fb9b4a32e4bd438d0a712b8fce27a2e401a",
+    "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"
+   }
+  },
+  {
+   "at": "2026-12-25T04:48:55+00:00",
+   "req": "build-20261225-094500-midday-2026-12-19-v2",
+   "attempt": "51725356361.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: dek, rows rewritten in the review's own words",
+    "slide 4: dek, copy rewritten in the review's own words",
+    "slide 5: copy rewritten in the review's own words",
+    "slide 6: dek, copy rewritten in the review's own words",
+    "slide 7: dek rewritten in the review's own words"
+   ],
+   "open": [
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: Stop dating the 33% fall to listing day, and give Vedanta Limited its full name. [repair refused: adds: 'Vedanta' alone — write 'Vedanta Aluminium' ('The demerger split Vedanta into four com'); name the affected group (who) in the headline, dek or copy; slide 3: name the affected group (who) i"
+    },
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: 33% has no confirmed fact: remove it [repair refused: adds: 'Vedanta' alone — write 'Vedanta Aluminium' ('The demerger split Vedanta into four com'); name the affected group (who) in the headline, dek or copy; slide 3: name the affected group (who) in the headline, dek or copy — the group is “"
+    }
+   ],
+   "asked": true,
+   "files": {
+    "01.mp4": "8b4078a8329f0d508b196a82c8266071699eb064d44f0cf39f5191159ccc8937",
+    "02.png": "5c31509868d481acf43e4b31e7ca5ee9908817778d110bcbb945b69fa5f69472",
+    "03.png": "911c6121f8cca6908e4f113af055a74f1ed71bd0aa0aba632a5557d504a617ff",
+    "04.png": "7b0c56d1df0fdbf6fc3b43e913673b362166f10999544fc876eae71b397e0a01",
+    "05.png": "550ae769cbea452975510364e0104d166b94831c53c15ed17c21f608b64fcf06",
+    "06.png": "660ae74b25c270a729bc7f2a7213b55c6f01f3c1f18e527743ed51cad548ded0",
+    "07.png": "3aac29ae974636de7319108443c83869df3361a055a5f0981162880382e3aa04",
     "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"
    }
   }
