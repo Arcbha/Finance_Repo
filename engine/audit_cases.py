@@ -194,6 +194,26 @@ KNOWN = {
 }
 
 
+LOG = ENGINE.parent / "design-system/guidelines/error-log.md"
+SINCE = 330                   # from here on the error log is the list: an entry is a case, and the tests it names are its cover
+
+
+def logged(text, engine=ENGINE):
+    """{"E-340": (title, [pytest ids])} from the error log. Archit 2026-12-25: "every failure becomes a permanent regression case"; typed in by
+    hand, the list was 22 failures behind by the evening. An entry that names no test that is there has none, and test_audit_cases.py fails on it"""
+    files = {f.name: f.read_text() for f in engine.glob("test_*.py")}
+    out = {}
+    for m in re.finditer(r"(?ms)^## (E-(\d+))\b[ ·]*(?:[\d-]{10}[ ·]*)?([^\n]*)\n(.*?)(?=^## |\Z)", text):
+        if int(m[2]) < SINCE:
+            continue
+        names = [n for n in dict.fromkeys(re.findall(r"\btest_\w+(?!\.py)\b(?!\.py)", m[4])) if f"{n}.py" not in files]
+        by_name = [f"{f}::{n}" for n in names for f, body in files.items() if re.search(rf"(?m)^def {n}\(", body)]      # one in a class: its file
+        whole = [f for f in dict.fromkeys(re.findall(r"\btest_\w+\.py\b", m[4])) if f in files and not any(i.startswith(f + "::") for i in by_name)]
+        was = out.get(m[1], (m[3], []))
+        out[m[1]] = (was[0], [*dict.fromkeys(was[1] + by_name + whole)])
+    return out
+
+
 def named(text):
     """{case: [test names]} of one test file: a case counts for the function whose own lines name it"""
     lines, got = text.splitlines(), {}
@@ -224,11 +244,15 @@ def tests(engine=ENGINE):
         for i in ids:
             if i not in out[c] and (engine == ENGINE or there(i, engine)):
                 out[c].append(i)
+    if engine == ENGINE:
+        out |= {c: ids for c, (_, ids) in logged(LOG.read_text()).items()}
     return out
 
 
 def there(i, engine=ENGINE):
-    f, name = i.split("::", 1)
+    f, _, name = i.partition("::")
+    if not name:
+        return (engine / f).is_file()
     return (engine / f).is_file() and bool(re.search(rf"def {name.split('::')[-1]}\(", (engine / f).read_text()))
 
 
@@ -253,18 +277,19 @@ def failed(ids, engine=ENGINE):
 
 def main():
     have = tests()
+    cases = CASES | {c: what for c, (what, _) in logged(LOG.read_text()).items() if c in have}
     if "--list" in sys.argv[1:]:
-        for c, what in CASES.items():
+        for c, what in cases.items():
             print(f"{c} · {what}\n    " + ("\n    ".join(have[c]) or "not covered yet"))
         return 0
     bad = failed(sorted({i for ids in have.values() for i in ids}))
     ok = 0
-    for c, what in CASES.items():
+    for c, what in cases.items():
         why = [f"{i}: {bad[k]}" for i in have[c] for k in bad if i == k or i.startswith(k + "::")]
         ok += bool(have[c]) and not why
         print(f"{'✓' if have[c] and not why else '✗'} {c} · {what}" + ("" if have[c] else " · not covered yet") + "".join(f"\n    {w}" for w in why))
-    print(f"{'PASS' if ok == len(CASES) else 'FAIL'} · {ok} of {len(CASES)} audit cases covered and passing · 0 paid")
-    return 0 if ok == len(CASES) else 1
+    print(f"{'PASS' if ok == len(cases) else 'FAIL'} · {ok} of {len(cases)} audit cases covered and passing · 0 paid")
+    return 0 if ok == len(cases) else 1
 
 
 if __name__ == "__main__":

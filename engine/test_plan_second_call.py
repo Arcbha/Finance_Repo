@@ -1,0 +1,51 @@
+"""E-361 to E-363: what still sent a first plan back for a second paid Sol call although code could settle it (the saved plans of 25 December)"""
+import edition
+import edition_clock
+import edition_plan
+import editorial_coordinator as ec
+import fig_meaning
+
+BAND = "F04 | Carlsberg India's IPO closed on 21 December 2026 at a price band of ₹404-425 per share. | Retail investors | S01 | — | OK |"
+
+
+def test_the_upper_end_of_a_price_band_is_a_figure_of_its_fact():
+    s = {"heading": "Carlsberg India closes its IPO", "dek": "Applicants bid for existing shares.", "who": "applicants",
+         "copy": ["At the top of the price range, a share was offered at ₹425."], "fact": ec.fact_with_values(BAND)}
+    assert not [x for x in edition.copy_errors(6, s) if "numbers outside" in x]
+    assert [x for x in edition.copy_errors(6, {**s, "copy": ["A share was offered at ₹452."]}) if "₹452" in x]
+
+
+def test_only_a_range_of_prices_is_read_as_one():
+    assert fig_meaning.ranges("a band of ₹404-425 per share") == "a band of ₹404 to ₹425 per share"
+    assert fig_meaning.ranges("₹1.5-2 lakh") == "₹1.5 lakh to ₹2 lakh"
+    for as_is in ("₹500-10-2026", "in 2026-27", "₹10-15k"):
+        assert fig_meaning.ranges(as_is) == as_is
+
+
+def test_the_posts_own_week_may_be_named(monkeypatch):
+    monkeypatch.setattr(edition_clock, "saved", lambda slug: {"publication_date": "2026-12-23"})
+    for text in ("In the week starting 21 December, approval is next.", "Offers in the week of 21 December 2026.", "The week of December 23, 2026", "in the week from 28 December"):
+        assert ec.own_week("x", text), text
+    for text in ("In the week starting 14 December", "The offer closed on 21 December 2026.", "The week of 21 December 2025", "week of 21 crore shares"):
+        assert not ec.own_week("x", text), text
+
+
+def test_a_company_with_no_share_is_told_as_its_sector(monkeypatch):
+    monkeypatch.setattr(edition_plan, "subject", lambda slug: {"ticker": "", "lens": ""})
+    monkeypatch.setattr(edition_plan, "waiting", lambda slug, plan: [])
+    plan = {"deep": {"lens": "stock", "companies": ["Pernod Ricard India"]}, "slides": [{"n": 1, "heading": "Who gets the money?"}]}
+    assert not [x for x in edition_plan.blocking("evening-2026-12-21-v4", plan) if "lens" in x] and plan["deep"]["lens"] == "sector"
+    monkeypatch.setattr(edition_plan, "subject", lambda slug: {"ticker": "LUPIN", "lens": ""})
+    plan["deep"]["lens"] = "stock"
+    edition_plan.blocking("midday-2026-12-20-v2", plan)
+    assert plan["deep"]["lens"] == "stock"
+
+
+def test_a_slide_without_its_block_gets_one(monkeypatch):
+    """the slide words call writes the body, so a plan that forgot the block's name bought a second call for nothing (E-364)"""
+    monkeypatch.setattr(ec.post_budget, "phase_on", lambda phase, slug=None: phase == "2_slide_build")
+    slides = [{"n": 1}, {"n": 2, "cite": "F01", "heading": "Lupin sells its unit"}, {"n": 3, "cite": "F01", "items": ["a", "b", "c"]},
+              {"n": 4, "cite": "F01", "block": "table"}, {"n": 5}]
+    found = ec.validate({"slides": slides}, 5, "- `F01` Lupin Ltd agreed to sell its Brazilian subsidiary.", "x")
+    assert [s.get("block") for s in slides[1:4]] == ["para", "bullets", "table"]
+    assert [x for x in found if "block must be" in x] == [x for x in found if x.startswith("slide 4: block must be")]

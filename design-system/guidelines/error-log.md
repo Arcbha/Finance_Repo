@@ -2902,3 +2902,28 @@ a loss in crore against a loss per ₹100.
 - Symptom: Account 2's finding 3 on PR 650: "Regulators approved the purchase" became "Regulators saw the purchase" where the article says the Competition Commission cleared it. The other way round, "subject to approval by the regulator" backed a finished approval.
 - Rule: an approval in the article's other words, or by the body it names, stands. One that is only awaited is none. Code never rewords an approval, a vote or a refusal: unbacked, the whole sentence goes.
 - Check: engine/test_assurance.py.
+## E-361 · 2026-12-25 · The top of a price band was no figure of its fact
+- Symptom: Pernod's first plan was sent back for a second paid Sol call over "₹425"; its fact prints "₹404-425 per share".
+- Cause: a range was read only with a unit after it, so the second price had no ₹.
+- Check: engine/test_plan_second_call.py (`test_the_upper_end_of_a_price_band_is_a_figure_of_its_fact`, `test_only_a_range_of_prices_is_read_as_one`).
+
+## E-362 · 2026-12-25 · The post's own week refused as a figure
+- Symptom: "in the week starting 21 December" on a closing slide bought a second plan call on Lupin and Pernod. The slide has to say when, and its fact says "this week".
+- Rule: code vouches for the Monday of the post's week, the post's day and the next Monday, only in "the week of/starting …". Any other date stays its fact's.
+- Check: engine/test_plan_second_call.py (`test_the_posts_own_week_may_be_named`).
+
+## E-363 · 2026-12-25 · Sol asked again for a word code knows
+- Symptom: "no NSE symbol is known for this subject, so lens is sector or macro" was a planner's fault to put right.
+- Rule: a subject with no share is filed as its sector by code, and the request no longer offers "stock".
+- Check: engine/test_plan_second_call.py (`test_a_company_with_no_share_is_told_as_its_sector`).
+
+## E-364 · 2026-12-25 · A forgotten block name bought a plan call
+- Symptom: Lupin's plan left out `block` on two slides whose body the slide words call writes anyway.
+- Rule: code names it from what the slide holds, else a paragraph. A wrong name is still refused.
+- Check: engine/test_plan_second_call.py (`test_a_slide_without_its_block_gets_one`).
+
+## E-365 · 2026-12-25 · The failure replay slept through the evening's fixes
+- Symptom: the last scorecard was from 21:09 IST, though the engine changed several times after it.
+- Cause: GitHub starts no workflow for a merge made by a bot.
+- Rule: every three hours the workflow looks whether the engine or the list moved since the scorecard, and replays only then. The case list reads this log by itself from E-330 on, and an entry that names no test fails the suite.
+- Check: engine/test_replay_history.py (`test_the_timer_replays_only_when_the_scorecard_is_behind`), engine/test_audit_cases.py (`test_every_logged_failure_names_a_test_that_is_there`).

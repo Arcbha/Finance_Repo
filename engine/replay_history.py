@@ -5,6 +5,7 @@ failure recovery benchmark"). It is the `history` part of engine/carousel_replay
     python3 engine/carousel_replay.py --only history [--story <text>] [--jobs 3] [--fast]    replay and write the scorecard
     python3 engine/replay_history.py collect                                                add the builds that failed since
     python3 engine/replay_history.py merge <report.json> …                                  the reports of --shard 1/4 … 4/4 → the scorecard
+    python3 engine/replay_history.py due                                                    why the scorecard is behind main, or nothing
     python3 engine/replay_history.py one <build id> [--fast] [--keep <dir>]                  one build, with what stopped it
 
 A build is kept as the commit GitHub saved it in, never as a copy: its articles, facts, market readings and model answers are in the
@@ -418,9 +419,24 @@ def keep(rows, results, fast):
     return card
 
 
+ENGINE = ("engine/*.py", "engine/*.json", "engine/runtime", "studio/glossary.json", "studio/model-routing.json")     # what the workflow's push watches
+
+
+def due():
+    """→ why the scorecard is behind main, or "". GitHub starts no workflow for a merge a bot made, and most builds' fixes land that way: on
+    25 December the evening's engine changes went in that way and none was replayed (E-365)"""
+    card, rows = read(SCORE), read(INDEX).get("builds") or []
+    r = git("diff", "--name-only", str(card.get("engine")), "HEAD", "--", *ENGINE) if card.get("engine") else None
+    if r is None or r.returncode:
+        return "no scorecard to compare with"
+    changed = [f for f in r.stdout.split() if not Path(f).name.startswith("test_")]
+    new = len(rows) - card.get("builds_failed", 0)
+    return " · ".join(filter(None, [f"{len(changed)} engine file(s) changed since {card['engine']}" if changed else "", f"{new} new failed build(s)" if new > 0 else ""]))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=("collect", "one", "merge"))
+    ap.add_argument("cmd", choices=("collect", "one", "merge", "due"))
     ap.add_argument("id", nargs="*")
     ap.add_argument("--fast", action="store_true")
     ap.add_argument("--keep")
@@ -428,6 +444,9 @@ def main():
     if a.cmd == "collect":
         rows = collect()
         print(f"{len(rows)} failed builds of {len({r['slug'] for r in rows})} posts, {sum(r['testable'] for r in rows)} can be replayed → {INDEX.relative_to(ROOT)}")
+        return
+    if a.cmd == "due":
+        print(due())
         return
     if a.cmd == "merge":                              # the shards' --json reports → one scorecard; exit 1 when something got worse
         parts = [read(f)["history"] for f in a.id]

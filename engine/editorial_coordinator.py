@@ -29,6 +29,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +40,7 @@ import clear_copy  # noqa: E402  (first drafts a newcomer can follow; its switch
 import event_words  # noqa: E402
 import fig_meaning  # noqa: E402
 import paid_calls  # noqa: E402
+import post_budget  # noqa: E402
 import call_limits  # noqa: E402  (PR 4: the plan step's call cap and fallback rule)
 import edition_plan  # noqa: E402  (what a deep dive or post-market plan carries beyond this one; nothing for other editions)
 
@@ -602,7 +604,7 @@ def fact_with_values(line):
     the fact: its own sign, or its own direction word next to a % figure ("down ~33%" → −33%, "33% lower" → −33%). A sign is
     never added against the fact or flipped (O11; GPT review 2026-12-19: every relaxed rule has an opposing test)."""
     import edition
-    vals = set(nums(line))
+    vals = nums(line) | nums(fig_meaning.ranges(line))         # "₹404-425" holds ₹425 too (E-361)
     for x in edition.NUMBER.findall(line or ""):
         if x[:1] in "+−-":
             vals.add(x)
@@ -709,6 +711,30 @@ HELPERS = set("could would should will from with into over after before while th
 SOFT = re.compile(r"the dek repeats its headline|^house style: |^clarity: |^slide [2-7]: '[^']+' unexplained")
 
 
+WEEK = re.compile(r"(?i)\bweek (?:of|starting|beginning|from)(?: on)?(?: (?:mon|tues|wednes|thurs|fri|satur|sun)day,?)? (\d{1,2}(?:st|nd|rd|th)? [a-z]+(?: \d{4})?|[a-z]+ \d{1,2}(?:, \d{4})?)(?!\w)")
+
+
+def own_week(slug, text):
+    """the dates of "the week starting 21 December" when that is the post's own week: a closing line has to say when, its fact says "this
+    week", and two plans of four bought a second Sol call for it (E-362). Any other date stays its fact's"""
+    day = (edition_clock.saved(slug) or edition_clock.build(slug) or {}).get("publication_date") if slug else ""
+    if not day:
+        return []
+    day, out = date.fromisoformat(day), []
+    monday = day - timedelta(days=day.weekday())
+    for m in WEEK.finditer(str(text or "").replace("*", "")):
+        said = re.sub(r"(?<=\d)(?:st|nd|rd|th)\b|,", "", m[1])
+        for f in ("%d %B %Y", "%d %b %Y", "%B %d %Y", "%b %d %Y"):
+            try:
+                when = datetime.strptime(said if re.search(r"\d{4}", said) else f"{said} {day.year}", f).date()
+            except ValueError:
+                continue
+            if when in (monday, day, monday + timedelta(days=7)):          # a Sunday's post looks at the week that starts tomorrow
+                out.append(m[1])
+            break
+    return out
+
+
 def validate(plan, n, notes, slug="", skeleton=None):
     """the plan's problems, each tagged with where it is ("slide 4: …", "structure: …", "follow: …", "picks: …") so a repair asks
     for those fields only. Content checks the engine can make without a render: exact fact IDs, every printed number in its
@@ -738,6 +764,8 @@ def validate(plan, n, notes, slug="", skeleton=None):
         if cite not in keys:
             out.append(f"slide {k}: cite '{cite}' is not a verified fact ID (one of the backticked keys in notes.md)")
             continue
+        if not s.get("block") and post_budget.phase_on("2_slide_build", slug):       # the slide words call writes this body anyway (E-364)
+            s["block"] = "rows" if s.get("rows") else "bullets" if s.get("items") or s.get("bullets") else "para"
         if s.get("block") not in BLOCKS:
             out.append(f"slide {k}: block must be one of {', '.join(BLOCKS)}")
         elif s["block"] in ("numbered", "bullets") and k <= n - 2:      # grammar.py "Body block" (test 7: bullets with 2 items)
@@ -757,6 +785,8 @@ def validate(plan, n, notes, slug="", skeleton=None):
         if st != "confirmed" and figs:
             out.append(f"slide {k}: fact `{cite}` is {st} in the notes — say what happened, print none of its figures "
                        f"({', '.join(sorted(figs))})")
+        if dates := own_week(slug, printed(s)):                    # code vouches for the post's own week, on the slide and in every later check
+            s["worked"] = sorted({*(s.get("worked") or []), *dates})
         extra = nums(shown) - nums(fig_meaning.ranges(fact_text(notes, cite))) - nums(" ".join(s.get("worked") or []))      # claims.set_right() worked it out
         if extra:
             out.append(f"slide {k}: numbers not in fact `{cite}`: {sorted(extra)} — print only numbers that fact holds")

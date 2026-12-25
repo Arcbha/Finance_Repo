@@ -122,3 +122,16 @@ def test_the_stop_is_where_the_build_ended():
     card = {"build": {"stopped": "loop"}}
     assert rh.stage_of({"card": card, "error": "repair done review done certify failed ✗ Sameness review"}) == "certify"
     assert rh.stage_of({"card": card, "error": "the action dies out"}) == rh.stage_of({"card": card, "error": "art failed, then again"}) == "loop"
+
+
+def test_the_timer_replays_only_when_the_scorecard_is_behind(monkeypatch):
+    files, rows, now = [""], [1], {"engine": "abc", "builds_failed": 1}
+    monkeypatch.setattr(rh, "read", lambda p: now if p == rh.SCORE else {"builds": rows})
+    monkeypatch.setattr(rh, "git", lambda *a, **k: type("R", (), {"returncode": 0, "stdout": files[0]}))
+    assert rh.due() == ""
+    files[0] = "engine/test_claims.py\n"
+    assert rh.due() == ""                                         # a test alone changes no result
+    files[0] = "engine/claims.py\nengine/test_claims.py\n"
+    assert rh.due() == "1 engine file(s) changed since abc"
+    files[0], rows[:] = "", [1, 2]
+    assert rh.due() == "1 new failed build(s)"

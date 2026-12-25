@@ -145,7 +145,7 @@ def rules(slug):
         context.append(f"The editor's note, follow it: {sub['note']}")
     return DEEP_RULES.format(
         subject=sub.get("subject", ""), angle=sub.get("angle") or "explain what happened, how it works and what it changes",
-        context="\n".join(context), resting=", ".join(sorted(rest)) or "none", lenses=sub.get("lens") or "stock|sector|macro",
+        context="\n".join(context), resting=", ".join(sorted(rest)) or "none", lenses=sub.get("lens") or ("stock|sector|macro" if sub.get("ticker") else "sector|macro"),
         shapes="; ".join(f"{k} ({v['spine']})" for k, v in sh["shapes"].items() if v["for"] == "deep dive" and k not in rest),
         kinds="|".join(sh["kinds"]))
 
@@ -240,6 +240,8 @@ def blocking(slug, plan):
     lens = subject(slug).get("lens")
     if lens:                      # the subject was filed with its lens; the planner's own word for it is no reason to ask again (E-269)
         deep["lens"] = lens
+    elif deep.get("lens") == "stock" and not subject(slug).get("ticker"):
+        deep["lens"] = "sector"   # an unlisted company has no share to follow: code knows it, no planner is asked (E-363)
     if deep.get("lens") not in ("stock", "sector", "macro"):
         out.append("deep: lens must be stock, sector or macro")
     if deep.get("lens") == "stock" and not subject(slug).get("ticker"):
