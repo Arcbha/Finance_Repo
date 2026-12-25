@@ -358,7 +358,7 @@ def test_a_band_that_took_in_a_thin_line_says_so_wherever_it_is_named():
 
 
 def test_last_years_loss_is_per_100_of_the_same_thing():
-    """Vodafone Idea: other income was negative this quarter, so ₹100 is sales alone; last year's loss is per ₹100 of sales too (E-390)"""
+    """Vodafone Idea: other income was negative this quarter, so ₹100 is sales alone; last year's loss is per ₹100 of sales too (E-410)"""
     q = {"revenue": 100.0, "staff": 20.0, "depreciation": 40.0, "finance": 40.0, "total_expenses": 150.0, "pbt": -52.0,
          "net_profit": -52.0, "materials": None}
     b = fb.bands({"latest": "Sep 2026"}, {"quarters": {"Sep 2026": q, "Sep 2025": {**q, "pbt": -30.0, "net_profit": -30.0}}}, "A")
