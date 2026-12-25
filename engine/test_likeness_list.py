@@ -83,3 +83,25 @@ def test_lupin_is_not_refused_once_the_passed_posts_join_the_list(monkeypatch):
     rest = S.resting(slug)
     mine = S.window_ids(L, [slug] + S.recent(slug, S.WINDOW))[slug]
     assert len(mine) <= 12 and not [e for e in mine if e in rest]
+
+
+def test_a_saved_link_counts_only_where_the_post_names_that_shape():
+    """Account 2, revision 2: links saved before E-336 came back once a window post really used the element"""
+    L = small()
+    streak = L["posts"]["old-a"]["elements"][0]
+    L["posts"]["new-1"]["elements"].append(streak)                       # an old all-ledger link
+    L["posts"]["new-3"] = {"phrases": ["ribbon of light across the sky"], "elements": [streak]}
+    S.match(L, "ribbon of light across the sky", create=True)
+    L["elements"][streak]["aliases"].append("ribbon of light across the sky")
+    got = S.window_ids(L, ["new-1", "new-3"])
+    assert streak in got["new-3"] and streak not in got["new-1"]
+
+
+def test_a_real_repeated_look_still_rests(monkeypatch):
+    L = small()
+    for p in ("new-3", "new-4"):
+        L["posts"][p] = {"phrases": ["duotone portrait of a person"], "elements": [S.match(L, "duotone portrait of a person", create=True)[0]]}
+    monkeypatch.setattr(S, "ledger", lambda: L)
+    monkeypatch.setattr(S, "recent", lambda slug, n: ["new-2", "new-3", "new-4"][-n:])
+    face = L["posts"]["new-2"]["elements"][0]
+    assert face in S.resting("next") and len(set(S.resting("next")[face])) == 3

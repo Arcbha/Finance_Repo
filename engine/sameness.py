@@ -245,7 +245,12 @@ def window_ids(L, posts):
     elements and one word ("band") made a post rest on shapes nobody had shown for weeks."""
     mine = {p: own(L, p) for p in posts}
     used = {e for ids in mine.values() for e in ids}
-    return {p: list(dict.fromkeys(mine[p] + [e for e in L["posts"].get(p, {}).get("elements", []) if e in used])) for p in posts}
+
+    def named(p, e):                          # a saved link counts only where one of the post's own phrases names that shape
+        shape = anchor(L["elements"].get(e, {}).get("name", ""))
+        return bool(shape) and any(shape in concepts(ph) for ph in L["posts"].get(p, {}).get("phrases") or [])
+    return {p: list(dict.fromkeys(mine[p] + [e for e in L["posts"].get(p, {}).get("elements", []) if e in used and named(p, e)]))
+            for p in posts}
 
 
 # the slide grammar (E-101, FIRM since 14 Dec) puts every slide's words and picture in fixed zones and every cover moves: an element that
