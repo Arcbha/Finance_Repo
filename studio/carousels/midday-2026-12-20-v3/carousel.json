@@ -51,8 +51,8 @@
         "why": "Shows the new retail investor the exchange says is joining",
         "medium": "photo"
       },
-      "heading": "NSE adds 1 crore people in eight months",
-      "fact": "F01 | NSE's unique registered investor base crossed 14 crore on December 17, 2026, adding one crore investors in eight months. | Indian retail investors | S01 | — | OK · values 01 1 14 17 2026 1",
+      "heading": "North India supplied 40% of NSE's latest additions",
+      "fact": "F01 | NSE's unique registered investor base crossed 14 crore on December 17, 2026, adding one crore investors in eight months. | Indian retail investors | S01 | — | OK · values 01 1 14 17 2026 1 · `F13` | North India accounted for 40% of the latest one crore NSE investor additions, with Uttar Pradesh contributing 14.3% and Maharashtra 10.7% of the additions. · values 10.7% 14.3% 40%",
       "slot": "data",
       "kind": "number",
       "openLine": "The age of the person in the middle has changed too.",
@@ -61,7 +61,7 @@
       "layout": "stack-top-left",
       "medium": "photo",
       "lockedCopy": {
-        "heading": "NSE adds 1 crore people in eight months",
+        "heading": "North India supplied 40% of NSE's latest additions",
         "dek": "National Stock Exchange of India now has more than 14 crore Indian retail investors registered."
       },
       "blockFixed": true,
@@ -85,7 +85,8 @@
         "wmBg": "#F8FAFA",
         "swipeBg": "#F8FAFA"
       },
-      "chromeBy": "engine-pixels"
+      "chromeBy": "engine-pixels",
+      "whoTold": true
     },
     {
       "type": "clip",
@@ -160,7 +161,7 @@
       "dek": "NSE investors can register with multiple brokers, and each broker can give them a separate code.",
       "block": "para",
       "copy": [
-        "Total client codes (each broker's investor account) rose from 27 crore in September 2026, so one person can hold several."
+        "Client codes are investor accounts with brokers. They rose from 27 crore in September 2026 to 28 crore by December 17, 2026."
       ],
       "picture": {
         "subject": "A broker's branch desk where a person signs up for a trading account",
@@ -201,7 +202,8 @@
         "wmBg": "#F8FAFA",
         "swipeBg": "#F8FAFA"
       },
-      "chromeBy": "engine-pixels"
+      "chromeBy": "engine-pixels",
+      "whoTold": true
     },
     {
       "type": "clip",
@@ -283,16 +285,13 @@
       },
       "blockFixed": true,
       "kicker": "Years of growth",
-      "art": "People standing in a neat line outside a simple canopy at an outdoor registration camp, a staff table at the front, bright midday light, trees and a wide pavement, candid documentary photo. No readable text, no numbers, no names, no logos.",
+      "art": "People standing in a neat line outside a simple canopy at an outdoor registration camp, a staff table at the front, bright midday light, trees and a wide pavement, candid documentary photo. No readable text, no numbers, no names, no logos. This replaces a picture that was refused: desk: Replace the queue picture with one showing recognisably Indian people registering in an Indian setting.",
       "motif": "a line that keeps growing",
       "builtBy": "slide_build",
       "palette": {
         "ground": "#F8FAFA",
         "accent": "#075C4B"
       },
-      "seedreamAssets": [
-        "studio/carousels/midday-2026-12-20-v3/assets/seedream/midday-2026-12-20-v3-s6.png"
-      ],
       "src": "studio/carousels/midday-2026-12-20-v3/build/slide-6.png",
       "frame": 0,
       "chromeColors": {
@@ -302,7 +301,10 @@
         "wmBg": "#F8FAFA",
         "swipeBg": "#F8FAFA"
       },
-      "chromeBy": "engine-pixels"
+      "chromeBy": "engine-pixels",
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-20-v3/assets/seedream/midday-2026-12-20-v3-s6-68f15b.png"
+      ]
     },
     {
       "type": "clip",

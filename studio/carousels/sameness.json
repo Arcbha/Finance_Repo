@@ -10724,6 +10724,28 @@
     "tight",
     "zone"
    ]
+  },
+  "E1122": {
+   "name": "queue of people at an outdoor registration table",
+   "aliases": [],
+   "concepts": [
+    "figure",
+    "outdoor",
+    "queue",
+    "registration",
+    "table"
+   ]
+  },
+  "E1123": {
+   "name": "open canopy on poles over seated clerks",
+   "aliases": [],
+   "concepts": [
+    "canopy",
+    "clerk",
+    "open",
+    "pol",
+    "seat"
+   ]
   }
  },
  "posts": {
@@ -13113,6 +13135,31 @@
     "monitor with candlestick chart beside a glass of tea",
     "still life of blank flour sacks, tins and grain bowls",
     "large light-ground picture block paired with bold headline and detail text"
+   ]
+  },
+  "midday-2026-12-20-v3": {
+   "elements": [
+    "E1119",
+    "E433",
+    "E573",
+    "E041",
+    "E039",
+    "E1120",
+    "E008",
+    "E1122",
+    "E1123"
+   ],
+   "phrases": [
+    "painted crowd holding an orange cloth overhead, filling the cover's lower half",
+    "looping video cover over a painted illustration",
+    "kicker date line above a three-line headline, upper left",
+    "picture band along the foot of the slide under text",
+    "picture band across the top under the wordmark",
+    "centred headline and body with round badge under the picture, slide 3",
+    "candid photo of people at everyday tasks on body slides",
+    "dusk office tower photo band at the foot, slide 5",
+    "queue of people at an outdoor registration table",
+    "open canopy on poles over seated clerks"
    ]
   }
  }

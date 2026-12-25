@@ -83,10 +83,35 @@
     "07.png": "06136ccf2361b4ec41ff9b25ab75fde648ade513efc6b1c6f5b389cd1129bba6",
     "08.png": "ab42ccd3f8e466547f4837d619f2af9519d904700dc205de4303a6d3740788fe"
    }
+  },
+  {
+   "at": "2026-12-25T22:47:57+00:00",
+   "req": "build-20261226-034521-midday-2026-12-20-v3",
+   "attempt": "51859167402.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: heading rewritten in the review's own words",
+    "slide 4: copy rewritten in the review's own words",
+    "slide 6: a new picture"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "5a9d8628762dc6a24229529907ca09db16a2c4d05ac6fd16f9e1012b9e765b11",
+    "02.png": "dbae959983f86ac637fc2e4c0268930eddeffe9d710c224d3b55843f75508812",
+    "03.png": "bd6a74d292260a26c644582ef06e3c8e2db2cc1146f5fa9fd419fc40c86029d5",
+    "04.png": "4b3d3943dff2382310527e184557ade60b0ea7e0fbac183a26e414f1451cbe87",
+    "05.png": "58706d09fa5a39a458fe2aace69c4e0c570c94a13e32bc16ca1083000fdf8f03",
+    "06.png": "1b74e212670e3e6849d0b879e650ad4bc7fbc4cd0bf25f7e0f77224a5fe72a47",
+    "07.png": "06136ccf2361b4ec41ff9b25ab75fde648ade513efc6b1c6f5b389cd1129bba6",
+    "08.png": "ab42ccd3f8e466547f4837d619f2af9519d904700dc205de4303a6d3740788fe"
+   }
   }
  ],
  "counts": {
-  "full": 1
+  "full": 1,
+  "repair": 1,
+  "changed": 1
  },
  "decisions": [
   {
@@ -96,6 +121,37 @@
    "action": "full",
    "why": "first review of this post",
    "slides": []
+  },
+  {
+   "at": "2026-12-25T22:46:37+00:00",
+   "req": "build-20261226-034521-midday-2026-12-20-v3",
+   "attempt": "51859167402.1",
+   "action": "repair",
+   "why": "slides 2, 3, 5, 6, 8 changed, but 2 finding(s) of the last look are still open",
+   "slides": [
+    2,
+    3,
+    5,
+    6,
+    8
+   ]
+  },
+  {
+   "at": "2026-12-25T22:47:58+00:00",
+   "req": "build-20261226-034521-midday-2026-12-20-v3",
+   "attempt": "51859167402.1",
+   "action": "changed",
+   "why": "slides 2, 3, 4, 5, 6, 8 changed since the last look; 2, 3, 4, 5, 8 in its own words",
+   "slides": [
+    6
+   ],
+   "own": [
+    2,
+    3,
+    4,
+    5,
+    8
+   ]
   }
  ],
  "looks": [
@@ -136,6 +192,38 @@
      "id": "s8-art or engine-seen-in-recent-posts",
      "slide": 8,
      "what": "seen in recent posts: do not show text-only closing slide with logo lockup; show Close on the cover's crowd folding the orange cloth, with the words above."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T22:48:33+00:00",
+   "req": "build-20261226-034521-midday-2026-12-20-v3",
+   "attempt": "51859167402.1",
+   "action": "changed",
+   "slides": [
+    6
+   ],
+   "engine": "b944ad36ed19",
+   "files": {
+    "01.mp4": "5a9d8628762dc6a24229529907ca09db16a2c4d05ac6fd16f9e1012b9e765b11",
+    "02.png": "dbae959983f86ac637fc2e4c0268930eddeffe9d710c224d3b55843f75508812",
+    "03.png": "bd6a74d292260a26c644582ef06e3c8e2db2cc1146f5fa9fd419fc40c86029d5",
+    "04.png": "4b3d3943dff2382310527e184557ade60b0ea7e0fbac183a26e414f1451cbe87",
+    "05.png": "58706d09fa5a39a458fe2aace69c4e0c570c94a13e32bc16ca1083000fdf8f03",
+    "06.png": "1b74e212670e3e6849d0b879e650ad4bc7fbc4cd0bf25f7e0f77224a5fe72a47",
+    "07.png": "06136ccf2361b4ec41ff9b25ab75fde648ade513efc6b1c6f5b389cd1129bba6",
+    "08.png": "ab42ccd3f8e466547f4837d619f2af9519d904700dc205de4303a6d3740788fe"
+   },
+   "blocking": [
+    {
+     "id": "s6-copy-desk",
+     "slide": 6,
+     "what": "desk: Remove the background-only 'six to eight months' figure, and replace the unnamed 'latest milestone' dek."
+    },
+    {
+     "id": "s6-facts-desk",
+     "slide": 6,
+     "what": "desk: six to eight months has no confirmed fact: remove it"
     }
    ]
   }

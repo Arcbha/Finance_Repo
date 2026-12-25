@@ -1,58 +1,35 @@
 {
- "at": "2026-12-25T22:00:02+00:00",
- "req": "build-20261226-023043-midday-2026-12-20-v3",
- "attempt": "51853029797.1",
- "asked": true,
+ "at": "2026-12-25T22:47:57+00:00",
+ "req": "build-20261226-034521-midday-2026-12-20-v3",
+ "attempt": "51859167402.1",
+ "asked": false,
  "stages": {
   "review": {
    "status": "done",
    "fixed": [
-    "slide 3: the follow line in its plain form; copy rewritten in the review's own words",
-    "slide 2: dek rewritten in the review's own words",
-    "slide 5: dek, copy rewritten in the review's own words",
-    "slide 6: copy rewritten in the review's own words",
-    "slide 8: dek rewritten in the review's own words"
+    "slide 2: heading rewritten in the review's own words",
+    "slide 4: copy rewritten in the review's own words",
+    "slide 6: a new picture"
    ],
-   "left": [
-    {
-     "owner": "art or engine",
-     "slide": 8,
-     "what": "seen in recent posts: do not show text-only closing slide with logo lockup; show Close on the cover's crowd folding the orange cloth, with the words above.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 4,
-     "what": "reader: “Total client codes (each broker's investor account) rose from 27 crore in September 2026, so one person can hold several.” — The sentence says what the figure rose from but not what it rose to, so I had to take that from the headline. 'So one person can hold several' does not follow from the rise. [repair refused: adds: 28 crore appears in both ‘NSE trading accounts cross 28 crore’ and ‘Total client codes with the National Stock E’]",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 2,
-     "what": "desk: Replace the repeated cover news with the regional split, and give the exchange's full name. [repair refused: paragraph repair must preserve nonempty lines]",
-     "drop": []
-    },
-    {
-     "owner": "picture",
-     "slide": 6,
-     "what": "desk: Replace the queue picture with one showing recognisably Indian people registering in an Indian setting. [no new picture: other findings are open]",
-     "drop": []
-    }
-   ],
-   "asked": true,
-   "retry": false,
+   "left": [],
+   "asked": false,
+   "retry": true,
    "seen": {
     "01.mp4": "5a9d8628762dc6a24229529907ca09db16a2c4d05ac6fd16f9e1012b9e765b11",
-    "02.png": "dc17c24df15d9d0b948d5794742c977cc32d0c6533bbc41221acb1236964aee0",
-    "03.png": "8a5cf6d43b3e09eaaa0f276f3e4b6053c8c77384e585b922ae92b55cbc5309ee",
+    "02.png": "a8c568507c1dcbcaf1625fc29e3907c1fd23146b30d4a3cbbbfc23b0e2b53180",
+    "03.png": "bd6a74d292260a26c644582ef06e3c8e2db2cc1146f5fa9fd419fc40c86029d5",
     "04.png": "6b663bf699db6e96914defef2151552b698e007ba442d0f47bd10ad4fcf00004",
-    "05.png": "8e4379aed8de5e132d7f74b342fe056d8048706d1a26b9b180aefea6bf95f2e2",
-    "06.png": "0f2d35687a83d846766305edb8db5544ad6d286be80ae091982733ddd227bded",
+    "05.png": "58706d09fa5a39a458fe2aace69c4e0c570c94a13e32bc16ca1083000fdf8f03",
+    "06.png": "2fa40128d62cce4199c3d11b3561e6cf7f3a6d82566253a432e77a79390f093e",
     "07.png": "06136ccf2361b4ec41ff9b25ab75fde648ade513efc6b1c6f5b389cd1129bba6",
-    "08.png": "75353cc5453974818f4540c0e9c5b949d092dca28dadfd3f37dfa1767fa719da"
+    "08.png": "ab42ccd3f8e466547f4837d619f2af9519d904700dc205de4303a6d3740788fe"
    },
-   "pictures": []
+   "pictures": [
+    6
+   ]
   }
  },
- "bought": []
+ "bought": [
+  "picture-6"
+ ]
 }
