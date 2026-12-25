@@ -6,7 +6,7 @@
   "DEFERRED": 4,
   "IMPLEMENTED": 7,
   "REVIEWED": 6,
-  "SUBMITTED": 3,
+  "SUBMITTED": 4,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -301,6 +301,31 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-25T19:59:22+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261225-a-reader-s-question-about-one-word-stops-a-post-when-its-hea",
+   "title": "A reader's question about one word stops a post when its headline is locked and the slide is full",
+   "area": "engine/repair_round.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-25T20:20:40+00:00",
+   "updated_at": "2026-12-25T20:20:40+00:00",
+   "revision": 1,
+   "key": "0494435215429b15",
+   "files": {},
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-25T20:20:40+00:00",
+     "by": "account-2"
     }
    ]
   },
