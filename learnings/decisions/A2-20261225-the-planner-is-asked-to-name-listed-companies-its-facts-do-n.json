@@ -14,6 +14,16 @@
    "key": "a9ca771da7851ace",
    "reason": "Taken in part: the prompt and the note ask only for companies a fact names, and for the group hit when there are none. The rule still counts fewer than two companies as a note",
    "finding_commit": "e57e9644d7a3103133ae590bf2e04c7e7f5dce04"
+  },
+  {
+   "at": "2026-12-25T19:59:43+00:00",
+   "status": "IMPLEMENTED",
+   "key": "a9ca771da7851ace",
+   "reason": "Taken in part: the prompt and the note ask only for companies a fact names, and for the group hit when there are none. The rule still counts fewer than two companies as a note",
+   "finding_commit": "251b90ea7156f392a355a3ec1bd01fe0b8faf435",
+   "pr": "688",
+   "commit": "af40b05d",
+   "outcome": "Merged in PR 688, in part"
   }
  ]
 }

@@ -2,10 +2,9 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 2,
-  "ADAPTED": 1,
   "CLOSED": 10,
   "DEFERRED": 4,
-  "IMPLEMENTED": 6,
+  "IMPLEMENTED": 7,
   "REVIEWED": 2,
   "SUBMITTED": 7,
   "WITHDRAWN": 1
@@ -1441,15 +1440,17 @@
    "title": "The planner is asked to name listed companies its facts do not name",
    "area": "engine/edition_plan.py",
    "priority": "P2",
-   "status": "ADAPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ADAPTED",
    "reason": "Taken in part: the prompt and the note ask only for companies a fact names, and for the group hit when there are none. The rule still counts fewer than two companies as a note",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    688
+   ],
+   "outcome": "Merged in PR 688, in part",
    "related": null,
    "submitted_at": "2026-12-25T19:04:33+00:00",
-   "updated_at": "2026-12-25T19:59:41+00:00",
+   "updated_at": "2026-12-25T19:59:43+00:00",
    "revision": 1,
    "key": "a9ca771da7851ace",
    "files": {
@@ -1471,6 +1472,11 @@
     {
      "status": "ADAPTED",
      "at": "2026-12-25T19:59:41+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-25T19:59:43+00:00",
      "by": "account-1"
     }
    ]
