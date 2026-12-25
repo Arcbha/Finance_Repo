@@ -1046,7 +1046,7 @@ def heading_echo(s):
         new, whole = text, True
         for m in reversed(list(re.finditer(r"(?<![\w.])([+-]?\d(?:,?\d)*(?:\.\d+)?)", text.replace("−", "-")))):
             unit = re.match(r"\s*(?:%|per cent|points?\b|lakh crore\b|crore\b|lakh\b|bps\b)?", text[m.end():], re.I)
-            if not any(k in top for k in editorial.figures(text[m.start():m.end() + unit.end()])):      # "Nifty 50 fell 97.35": 50 stays
+            if not any(k in top - editorial.reached(text) for k in editorial.figures(text[m.start():m.end() + unit.end()])):      # "Nifty 50 fell 97.35": 50 stays
                 continue
             tail = re.match(UNIT_AFTER, text[m.end():], re.I)
             head = re.search(r"(?:\s+(?:to|at|of|by|or|near|around|about))?\s*(?:US\$|\$|₹|Rs\.?\s?)?$", text[:m.start()], re.I)

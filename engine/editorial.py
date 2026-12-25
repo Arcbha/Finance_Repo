@@ -14,6 +14,15 @@ def figures(line):
         yield abs(value), "" if unit.startswith("point") else unit
 
 
+FROM_TO = re.compile(r"(?i)\bfrom\s+(?:(?:US\$|\$|₹|Rs\.?\s?)?\d[\d,.]*[^.;]{0,60}?)\s+to\s+((?:US\$|\$|₹|Rs\.?\s?)?\d[\d,]*(?:\.\d+)?(?:\s*(?:%|per cent|points?\b|lakh crore\b|crore\b|lakh\b|bps\b))?)")
+
+
+def reached(line):
+    """the figures a "from X to Y" arrives at: Y needs its X beside it, so it may stand under a headline that gives Y alone. Cut to
+    "rose from 27 crore in September 2026", the reader asked what it rose to (midday-2026-12-20-v3, E-405)"""
+    return {k for m in FROM_TO.finditer(str(line)) for k in figures(m[1])}
+
+
 def copy_issues(lines):
     lines = [" ".join(str(t).replace("*", "").split()) for t in lines if t]
     issues = []
@@ -29,6 +38,8 @@ def copy_issues(lines):
         if re.search(r"\b(?:the )?(?:Fed|Federal Reserve) is (?:the )?(?:(?:US|U\.S\.|America)[’']?s? )?central bank\b", line, re.I):
             issues.append("remove the detached Fed definition or connect its rate decision to the market move")
         for key in figures(line):
+            if key in seen and key in reached(line):
+                continue
             previous = seen.get(key)
             if previous is not None and previous != i and (prose(line) or prose(lines[previous])):
                 issues.append(f"{key[0]} {key[1]} appears in both ‘{lines[previous][:44]}’ and ‘{line[:44]}’")
