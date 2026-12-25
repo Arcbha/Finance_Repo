@@ -273,7 +273,12 @@
     "photo band across the upper half above headline and body",
     "trading monitors photo band",
     "man checking his phone photo band",
-    "stacked metal rods photo band"
+    "stacked metal rods photo band",
+    "leaping dancer trailing a long ribbon over a flat oval shadow on the cover",
+    "full red-screen trading photo in the top band",
+    "leaping dancer trailing a long wavy ribbon, centre of cover, flat illustration",
+    "dancer holding a vertical ribbon, cropped in the picture band",
+    "top picture band above headline and copy"
    ],
    "concepts": [
     "frame",
@@ -307,7 +312,8 @@
     "real rupee coin on a gravel mountain path with chalk roll line",
     "round logo medallion under the body on slide 4",
     "open ledger book photo at the foot with a hand turning a page (slide 2)",
-    "open tray of gold coins, bars and bangles"
+    "open tray of gold coins, bars and bangles",
+    "tray of gold coins, bangles and bars"
    ],
    "concepts": [
     "coin",
@@ -668,7 +674,9 @@
     "numbered three-row list under the headline (slide 4)",
     "numbered three-row list",
     "headline over a two-row ruled list on a light ground",
-    "headline over a two-row list with hairline rules"
+    "headline over a two-row list with hairline rules",
+    "numbered three-row list with hairlines",
+    "numbered three-row list under hairline rules"
    ],
    "concepts": [
     "block",
@@ -708,7 +716,8 @@
     "plain pale paper slide with headline over body",
     "headline over body text stack",
     "cover still poster headline stacked top-left (no loop)",
-    "centred headline and body column over a bare ground"
+    "centred headline and body column over a bare ground",
+    "centred headline and body under a grocery counter photo"
    ],
    "concepts": [
     "block",
@@ -1289,7 +1298,9 @@
     "headline top-left over paragraph over art bleeding bottom-right",
     "headline over body over art at the foot",
     "headline top-left over art at the foot (cover)",
-    "headline top-left over open backdrop above the art"
+    "headline top-left over open backdrop above the art",
+    "headline top-left over art with two-line note at the foot",
+    "headline top-left above the dancer, two-line note at the foot"
    ],
    "concepts": [
     "art",
@@ -2216,7 +2227,9 @@
     "small centred portrait with a name label (slide 5)",
     "centred upright portrait card with name kicker beneath (slide 5)",
     "centred portrait photo with a name label above the headline",
-    "small centred portrait with a name kicker under it (slide 5)"
+    "small centred portrait with a name kicker under it (slide 5)",
+    "centred cut-out portrait above a named kicker",
+    "small centred portrait block above a name kicker"
    ],
    "concepts": [
     "brimm",
@@ -4722,7 +4735,9 @@
   },
   "E572": {
    "name": "hairline rule over three stacked market data rows",
-   "aliases": [],
+   "aliases": [
+    "three stacked market data rows under hairline rules"
+   ],
    "concepts": [
     "data",
     "hairline",
@@ -5065,7 +5080,9 @@
   },
   "E603": {
    "name": "follow slide with brand lockup and plain headline",
-   "aliases": [],
+   "aliases": [
+    "large follow headline with seal and wordmark lockup"
+   ],
    "concepts": [
     "brand",
     "follow",
@@ -6154,7 +6171,9 @@
   },
   "E741": {
    "name": "bullet list with hairlines",
-   "aliases": [],
+   "aliases": [
+    "bulleted watch list spaced between hairlines"
+   ],
    "concepts": [
     "bullet",
     "hairlin",
@@ -6316,7 +6335,8 @@
     "bullet list divided by hairline rules under the headline",
     "three bulleted rows divided by hairline rules (slide 7)",
     "three bullet rows divided by hairline rules",
-    "headline, dek and ruled three-bullet list"
+    "headline, dek and ruled three-bullet list",
+    "bulleted three-row list under hairline rules"
    ],
    "concepts": [
     "bullet",
@@ -8973,7 +8993,9 @@
   },
   "E988": {
    "name": "centred text stack over a bare lower half (slide 4)",
-   "aliases": [],
+   "aliases": [
+    "centred text stack with round seal below"
+   ],
    "concepts": [
     "bare",
     "centr",
@@ -9591,7 +9613,8 @@
   "E1034": {
    "name": "gold jhumka earring resting on a plump velvet cushion, on cover and slide 3",
    "aliases": [
-    "single gold jhumka earring on a tufted velvet cushion, cover and slide 3"
+    "single gold jhumka earring on a tufted velvet cushion, cover and slide 3",
+    "gold jhumka earring upright on a plump velvet cushion, cover foot"
    ],
    "concepts": [
     "cover",
@@ -9629,7 +9652,8 @@
   "E1037": {
    "name": "hands typing at a keyboard before market screens",
    "aliases": [
-    "hand typing on a keyboard before market screens"
+    "hand typing on a keyboard before market screens",
+    "hand typing before trading screens"
    ],
    "concepts": [
     "before",
@@ -9642,7 +9666,9 @@
   },
   "E1038": {
    "name": "gold chain and rings still life",
-   "aliases": [],
+   "aliases": [
+    "gold rings, chain and pendant arranged on a pale tabletop"
+   ],
    "concepts": [
     "chain",
     "disc",
@@ -9685,6 +9711,54 @@
     "lockup",
     "logo",
     "text-only"
+   ]
+  },
+  "E1042": {
+   "name": "three-row market data table with hairlines",
+   "aliases": [],
+   "concepts": [
+    "data",
+    "hairlin",
+    "market",
+    "table",
+    "three-row"
+   ]
+  },
+  "E1043": {
+   "name": "painted dancer composited over a tanker port photo",
+   "aliases": [
+    "tanker head-on in a port channel behind a painted dancer"
+   ],
+   "concepts": [
+    "composit",
+    "dancer",
+    "paint",
+    "photo",
+    "port",
+    "tanker"
+   ]
+  },
+  "E1044": {
+   "name": "headline and dek top-left over a studio still life",
+   "aliases": [],
+   "concepts": [
+    "dek",
+    "headline",
+    "life",
+    "still",
+    "studio",
+    "top-left"
+   ]
+  },
+  "E1045": {
+   "name": "vault racks of tagged jewellery pouches",
+   "aliases": [],
+   "concepts": [
+    "jewellery",
+    "pouch",
+    "rack",
+    "tagg",
+    "vault"
    ]
   }
  },
@@ -11464,100 +11538,6 @@
     "flat pale grounds changing tint from slide to slide"
    ]
   },
-  "midday-2026-12-17-v2": {
-   "elements": [
-    "E1034",
-    "E1025",
-    "E005",
-    "E006",
-    "E087",
-    "E090",
-    "E117",
-    "E149",
-    "E159",
-    "E165",
-    "E172",
-    "E270",
-    "E319",
-    "E320",
-    "E343",
-    "E358",
-    "E411",
-    "E416",
-    "E418",
-    "E456",
-    "E462",
-    "E484",
-    "E486",
-    "E487",
-    "E504",
-    "E505",
-    "E506",
-    "E520",
-    "E537",
-    "E541",
-    "E547",
-    "E557",
-    "E558",
-    "E563",
-    "E566",
-    "E567",
-    "E568",
-    "E582",
-    "E583",
-    "E601",
-    "E611",
-    "E619",
-    "E654",
-    "E655",
-    "E668",
-    "E719",
-    "E721",
-    "E723",
-    "E748",
-    "E758",
-    "E760",
-    "E766",
-    "E770",
-    "E782",
-    "E789",
-    "E796",
-    "E808",
-    "E837",
-    "E838",
-    "E839",
-    "E840",
-    "E849",
-    "E851",
-    "E856",
-    "E932",
-    "E936",
-    "E937",
-    "E939",
-    "E941",
-    "E944",
-    "E948",
-    "E949",
-    "E951",
-    "E953",
-    "E756",
-    "E1035",
-    "E283",
-    "E1037",
-    "E1039"
-   ],
-   "phrases": [
-    "single gold jhumka earring on a tufted velvet cushion, cover and slide 3",
-    "headline and dek over a plain studio ground above the object",
-    "photo band of gold coins, bars and chains in a tray",
-    "headline, dek and ruled three-bullet list",
-    "full-width photo in the upper half above headline and body",
-    "vault wall of bagged gold ornaments",
-    "narrow text column beside a tall photo of two women at a desk",
-    "hand typing on a keyboard before market screens",
-    "bangles and pendant chains arranged as a still life"
-   ]
-  },
   "midday-2026-12-19-v2": {
    "elements": [
     "E005",
@@ -11670,6 +11650,217 @@
     "man checking his phone photo band",
     "stacked metal rods photo band",
     "text-only follow slide with logo lockup"
+   ]
+  },
+  "postmarket-2026-12-21-v2": {
+   "elements": [
+    "E005",
+    "E087",
+    "E090",
+    "E117",
+    "E149",
+    "E159",
+    "E165",
+    "E172",
+    "E319",
+    "E320",
+    "E343",
+    "E358",
+    "E411",
+    "E416",
+    "E418",
+    "E456",
+    "E484",
+    "E486",
+    "E487",
+    "E504",
+    "E505",
+    "E506",
+    "E520",
+    "E537",
+    "E541",
+    "E547",
+    "E557",
+    "E558",
+    "E563",
+    "E566",
+    "E567",
+    "E568",
+    "E582",
+    "E583",
+    "E611",
+    "E619",
+    "E654",
+    "E655",
+    "E719",
+    "E721",
+    "E748",
+    "E758",
+    "E760",
+    "E766",
+    "E770",
+    "E782",
+    "E789",
+    "E796",
+    "E837",
+    "E838",
+    "E839",
+    "E840",
+    "E849",
+    "E851",
+    "E856",
+    "E932",
+    "E939",
+    "E941",
+    "E944",
+    "E951",
+    "E953",
+    "E122",
+    "E572",
+    "E1043",
+    "E041",
+    "E249",
+    "E018",
+    "E095",
+    "E096",
+    "E106",
+    "E107",
+    "E113",
+    "E118",
+    "E251",
+    "E308",
+    "E317",
+    "E482",
+    "E633",
+    "E634",
+    "E635",
+    "E636",
+    "E637",
+    "E638",
+    "E639",
+    "E640",
+    "E647",
+    "E750",
+    "E759",
+    "E761",
+    "E783",
+    "E785",
+    "E792",
+    "E806",
+    "E812",
+    "E814",
+    "E922",
+    "E924",
+    "E925",
+    "E927",
+    "E039",
+    "E756"
+   ],
+   "phrases": [
+    "leaping dancer trailing a long wavy ribbon, centre of cover, flat illustration",
+    "headline top-left above the dancer, two-line note at the foot",
+    "photo band across the upper half above headline and body",
+    "three stacked market data rows under hairline rules",
+    "tanker head-on in a port channel behind a painted dancer",
+    "dancer holding a vertical ribbon, cropped in the picture band",
+    "centred headline and body under a grocery counter photo",
+    "small centred portrait block above a name kicker",
+    "numbered three-row list under hairline rules",
+    "bulleted three-row list under hairline rules"
+   ]
+  },
+  "midday-2026-12-17-v2": {
+   "elements": [
+    "E1034",
+    "E1044",
+    "E005",
+    "E087",
+    "E090",
+    "E117",
+    "E149",
+    "E159",
+    "E165",
+    "E172",
+    "E319",
+    "E320",
+    "E343",
+    "E358",
+    "E411",
+    "E416",
+    "E418",
+    "E456",
+    "E484",
+    "E486",
+    "E487",
+    "E504",
+    "E505",
+    "E506",
+    "E520",
+    "E537",
+    "E541",
+    "E547",
+    "E557",
+    "E558",
+    "E563",
+    "E566",
+    "E567",
+    "E568",
+    "E582",
+    "E583",
+    "E611",
+    "E619",
+    "E654",
+    "E655",
+    "E719",
+    "E721",
+    "E748",
+    "E758",
+    "E760",
+    "E766",
+    "E770",
+    "E782",
+    "E789",
+    "E796",
+    "E837",
+    "E838",
+    "E839",
+    "E840",
+    "E849",
+    "E851",
+    "E856",
+    "E932",
+    "E939",
+    "E941",
+    "E944",
+    "E951",
+    "E953",
+    "E006",
+    "E270",
+    "E462",
+    "E601",
+    "E668",
+    "E723",
+    "E808",
+    "E936",
+    "E937",
+    "E948",
+    "E949",
+    "E039",
+    "E1045",
+    "E283",
+    "E1037",
+    "E1038"
+   ],
+   "phrases": [
+    "gold jhumka earring upright on a plump velvet cushion, cover foot",
+    "headline and dek top-left over a studio still life",
+    "top picture band above headline and copy",
+    "tray of gold coins, bangles and bars",
+    "headline over a three-row list block on a light ground",
+    "vault racks of tagged jewellery pouches",
+    "narrow text column beside a tall photo of two women at a desk",
+    "hand typing before trading screens",
+    "gold rings, chain and pendant arranged on a pale tabletop"
    ]
   }
  }

@@ -12,7 +12,7 @@
         "kind": "product",
         "why": "Shows the jewellery that backs the loan."
       },
-      "title": "Manappuram Finance lends against gold that moves",
+      "title": "Manappuram Finance lends against gold whose price moves",
       "sub": "The gold-loan lender faces slower expected growth, which matters to its shareholders.",
       "fact": "F07 | JPMorgan downgraded Manappuram Finance to Neutral from Overweight, citing slower growth prospects. | Manappuram Finance shareholders | S01 | — | OK · values 01 07 1 7",
       "layout": "full-bleed-caption",
@@ -39,7 +39,7 @@
       "component": "LOCK-IN",
       "cite": "F01",
       "who": "Gold-loan lenders",
-      "dek": "Gold-loan lenders could have less spare gold value protecting loans this December quarter.",
+      "dek": "Gold-loan lenders' pledged gold could cover less of their loans this quarter.",
       "block": "bullets",
       "picture": {
         "subject": "Gold jewellery and coins in a bank locker tray, beside a loan agreement on a table",
@@ -49,8 +49,8 @@
       },
       "bullets": [
         "A stronger US dollar presses on gold prices.",
-        "Inflation worries and expected Fed (the US central bank) rate rises also weigh.",
-        "This is JPMorgan's estimate."
+        "Inflation worries and expected Fed (US central bank) rate rises weigh too.",
+        "JPMorgan's estimate is for this fall."
       ],
       "heading": "Gold could fall around 10% from September quarter levels",
       "fact": "F01 | JPMorgan estimates domestic gold prices could decline around 10% quarter-on-quarter during the December quarter. | Gold-loan lenders | S01 | — | OK · values -10% 01 1 10% −10%",
@@ -63,7 +63,7 @@
       "medium": "chart",
       "lockedCopy": {
         "heading": "Gold could fall around 10% from September quarter levels",
-        "dek": "Gold-loan lenders could have less spare gold value protecting loans this December quarter."
+        "dek": "Gold-loan lenders' pledged gold could cover less of their loans this quarter."
       },
       "blockFixed": true,
       "kicker": "Gold price outlook",
@@ -93,7 +93,7 @@
       "component": "REHOOK 1",
       "cite": "F05",
       "who": "gold borrowers",
-      "dek": "Today's rise gives gold borrowers some breathing room. The lender’s shareholders still face slower expected growth.",
+      "dek": "Today's rise gives gold borrowers some breathing room. Their pledged gold is worth more.",
       "block": "para",
       "copy": [
         "On the MCX (Multi Commodity Exchange, where gold contracts trade), gold rose 1.7% to ₹1,26,494 per 10 grams on 17 December 2026."
@@ -104,7 +104,7 @@
         "why": "The weighing counter is where gold borrowers hand over ornaments, so it shows who the rebound helps.",
         "medium": "candid documentary photo with caption band"
       },
-      "heading": "Manappuram Finance gets a gold-price lift",
+      "heading": "Gold rose today for Manappuram Finance borrowers",
       "fact": "F05 | On the MCX, gold prices rose 1.7% to ₹1,26,494 per 10 grams on 17 December 2026. | Gold-loan lenders and borrowers | S01 | — | OK · values +1.7% 01 05 1 1.7% 10 17 2026 5 ₹1,26,494",
       "slot": "signature-follow",
       "follow": "Follow The Rupee Magazine to see what backs gold loans",
@@ -117,8 +117,8 @@
       "layout": "full-bleed-caption",
       "medium": "3d",
       "lockedCopy": {
-        "heading": "Manappuram Finance gets a gold-price lift",
-        "dek": "Today's rise gives gold borrowers some breathing room. The lender’s shareholders still face slower expected growth."
+        "heading": "Gold rose today for Manappuram Finance borrowers",
+        "dek": "Today's rise gives gold borrowers some breathing room. Their pledged gold is worth more."
       },
       "blockFixed": true,
       "kicker": "Gold rebound today",
@@ -133,7 +133,7 @@
         "element": "The gold jhumka earring on the magenta velvet cushion",
         "cover": "Studio photograph of one large gold bell-shaped jhumka earring sinking into a plump magenta velvet cushion on a pale aqua background",
         "s3": "Seen from the side, the cushion has puffed up and lifts the earring high: some breathing room",
-        "context": "Manappuram Finance gets a gold-price lift"
+        "context": "Gold rose today for Manappuram Finance borrowers"
       },
       "followCarrier": "The gold jhumka earring on the magenta velvet cushion: Seen from the side, the cushion has puffed up and lifts the earring high: some breathing room",
       "artRefs": [
@@ -158,7 +158,7 @@
       "component": "BODY 1",
       "cite": "F07",
       "who": "its shareholders",
-      "dek": "This lower view matters to its shareholders. If gold falls, borrowers may repay part or face auction.",
+      "dek": "This lower view matters to its shareholders. Cheaper gold covers less of a loan, so borrowers may repay part or face auction.",
       "block": "para",
       "copy": [
         "JPMorgan moved Manappuram Finance from Overweight (likely to beat peers) to Neutral (likely to match them), citing slower growth prospects."
@@ -179,7 +179,7 @@
       "medium": "photo",
       "lockedCopy": {
         "heading": "Manappuram Finance gets a lower rating",
-        "dek": "This lower view matters to its shareholders. If gold falls, borrowers may repay part or face auction."
+        "dek": "This lower view matters to its shareholders. Cheaper gold covers less of a loan, so borrowers may repay part or face auction."
       },
       "blockFixed": true,
       "kicker": "Rating downgrade",
@@ -222,7 +222,7 @@
         "Any shortfall after the auction can eat into profit.",
         "The rise would be 0.27 percentage points over the first half."
       ],
-      "heading": "Bad-loan costs could climb to 1.5%",
+      "heading": "Bad-loan costs could climb to 1.5% of loans",
       "fact": "F03 | JPMorgan expects credit costs to rise to 1.5% in the second half of FY27, an increase of 0.27 percentage points over the first half. | Gold-loan lenders | S01 | — | OK · values 0.27 01 03 1 1.5% 27 3",
       "kind": "sentence",
       "openLine": "Share prices tell a separate story.",
@@ -231,7 +231,7 @@
       "layout": "split-vertical",
       "medium": "photo",
       "lockedCopy": {
-        "heading": "Bad-loan costs could climb to 1.5%",
+        "heading": "Bad-loan costs could climb to 1.5% of loans",
         "dek": "Gold-loan lenders could lose more to unpaid loans in FY27's second half."
       },
       "blockFixed": true,
@@ -312,10 +312,10 @@
       "component": "CLOSING",
       "cite": "F02",
       "who": "gold-loan lenders",
-      "dek": "In Q3 FY27, gold-loan lenders may see slower growth in lending against pledged gold.",
+      "dek": "In Q3 FY27, gold-loan lenders may grow lending against pledged gold more slowly.",
       "block": "para",
       "copy": [
-        "Watch whether gold-loan lenders can grow without giving bigger loans for the same gold."
+        "Watch whether gold-loan lenders can keep adding loans if gold prices weaken."
       ],
       "picture": {
         "subject": "Gold ornaments on a jewellery shop counter, a customer handing over a necklace for a loan",
@@ -332,7 +332,7 @@
       "medium": "photo",
       "lockedCopy": {
         "heading": "Loan balances could grow 3% versus the previous quarter",
-        "dek": "In Q3 FY27, gold-loan lenders may see slower growth in lending against pledged gold."
+        "dek": "In Q3 FY27, gold-loan lenders may grow lending against pledged gold more slowly."
       },
       "blockFixed": true,
       "kicker": "Loan growth estimate",

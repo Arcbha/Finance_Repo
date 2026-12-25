@@ -396,48 +396,34 @@
  "repair-round-cafb7222da9f174ba699": {
   "step": "repair-round",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T03:40:24+00:00",
   "req": "build-20261224-221946-midday-2026-12-17-v2",
-  "attempt": "51716934344.1",
-  "reply": [
-   {
-    "1": {
-     "set": {
-      "claim": [
-       "Manappuram",
-       "Finance lends",
-       "against gold",
-       "whose value *moves*"
-      ],
-      "dek": [
-       "The gold-loan lender faces slower expected",
-       "growth, which matters to its shareholders."
-      ]
-     },
-     "why": "Plain wording that pledged gold's value keeps changing, within the 16- and 42-character line limits."
-    }
-   },
-   {
-    "input_tokens": 433,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 384,
-    "output_tokens": 76,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51716934344.1"
  },
  "repair-round-again-2916a163cad3de4441f6": {
   "step": "repair-round-again",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T03:40:29+00:00",
   "req": "build-20261224-221946-midday-2026-12-17-v2",
-  "attempt": "51716934344.1",
+  "attempt": "51716934344.1"
+ },
+ "review-33cc5b7a09008e6d14a2": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-25T03:42:39+00:00",
+  "req": "build-20261224-221946-midday-2026-12-17-v2",
+  "attempt": "51716934344.1"
+ },
+ "repair-round-b1879228e8f461725150": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T04:20:01+00:00",
+  "req": "build-20261225-091716-midday-2026-12-17-v2",
+  "attempt": "51722751676.1",
   "reply": [
    {
     "1": {
@@ -446,21 +432,31 @@
        "Manappuram",
        "Finance lends",
        "against *gold*",
-       "that moves"
+       "whose price moves"
       ],
       "dek": [
        "The gold-loan lender faces slower expected",
        "growth, which matters to its shareholders."
       ]
      },
-     "why": "Plainer cover wording fits 4 lines of 16 characters and keeps gold as the stressed word."
+     "why": "Replaces the metaphor with 'whose price moves'; the rest fits line_max."
+    },
+    "2": {
+     "set": {
+      "bullets": [
+       "A stronger US dollar presses on gold prices.",
+       "Inflation worries and expected Fed rate rises also weigh.",
+       "JPMorgan estimates this 10% fall quarter-on-quarter."
+      ]
+     },
+     "why": "Explains the shortfall in plain words and says whose estimate it is."
     }
    },
    {
-    "input_tokens": 158,
+    "input_tokens": 775,
     "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 768,
-    "output_tokens": 72,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 133,
     "service_tier": "standard",
     "output_tokens_details": {
      "thinking_tokens": 0,
@@ -469,18 +465,52 @@
    }
   ]
  },
- "review-33cc5b7a09008e6d14a2": {
+ "repair-round-again-c1724787869a498c122a": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T04:20:06+00:00",
+  "req": "build-20261225-091716-midday-2026-12-17-v2",
+  "attempt": "51722751676.1",
+  "reply": [
+   {
+    "2": {
+     "set": {
+      "bullets": [
+       "A stronger US dollar presses on gold prices.",
+       "Inflation worries and expected Fed (US central bank) rate rises weigh too.",
+       "JPMorgan's estimate is for this fall."
+      ],
+      "dek": "Lenders hold gold against loans; if gold falls, it covers less of each loan."
+     },
+     "why": "Explains the gold-value gap in the dek and makes JPMorgan's estimate name the fall, without repeating 10%."
+    }
+   },
+   {
+    "input_tokens": 635,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 100,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "review-1bab9edeaa4953ebdb44": {
   "step": "review",
   "provider": "claude-sonnet",
   "status": "answered",
-  "at": "2026-12-25T03:42:39+00:00",
-  "req": "build-20261224-221946-midday-2026-12-17-v2",
-  "attempt": "51716934344.1",
+  "at": "2026-12-25T04:21:57+00:00",
+  "req": "build-20261225-091716-midday-2026-12-17-v2",
+  "attempt": "51722751676.1",
   "reply": {
    "model": "sonnet",
    "results": [
-    "{\"what\": \"JPMorgan downgraded gold-loan lender Manappuram Finance from Overweight to Neutral, with gold expected to fall about 10% even though it rose 1.7% on 17 December.\", \"why\": \"A stronger US dollar, inflation worries and expected US rate rises could push gold down, which JPMorgan says would hurt lenders' growth, profit margins and repayments.\", \"soWhat\": \"If I own Manappuram or other gold-loan shares I should expect slower growth and more bad-loan risk, and if I have borrowed against gold a price fall could force me to repay part or face an auction.\", \"confusions\": [{\"slide\": 1, \"line\": \"lends against gold that moves\", \"why\": \"This is a metaphor I had to decode. I guessed 'moves' means the gold price changes, but it could mean the gold is physically moved.\"}, {\"slide\": 2, \"line\": \"Gold-loan lenders could have less spare gold value protecting loans this December quarter.\", \"why\": \"'Spare gold value protecting loans' is never explained. I had to guess it means the gap between what the pledged gold is worth and the amount lent.\"}, {\"slide\": 2, \"line\": \"This is JPMorgan's estimate.\", \"why\": \"'This' does not say which claim it means: the 10% fall, the causes or the effect on lenders.\"}, {\"slide\": 3, \"line\": \"Manappuram Finance gets a gold-price lift\", \"why\": \"It jumps from a predicted gold fall to a lift for the company. The slide shows gold rising but no change in Manappuram's shares or business.\"}, {\"slide\": 4, \"line\": \"If gold falls, borrowers may repay part or face auction.\", \"why\": \"The slides have not explained why a price fall would require a borrower to repay part of the loan early. The line also appears suddenly after a point about shareholders.\"}, {\"slide\": 5, \"line\": \"Bad-loan costs could climb to 1.5%\", \"why\": \"It does not say 1.5% of what, so I cannot tell how large the cost is.\"}, {\"slide\": 7, \"line\": \"Watch whether gold-loan lenders can grow without giving bigger loans for the same gold.\", \"why\": \"Nothing earlier said that lenders have been giving bigger loans for the same gold, or why that matters for growth.\"}, {\"slide\": 7, \"line\": \"Loan balances could grow 3% versus the previous quarter\", \"why\": \"The next line calls this slower growth, but no earlier growth figure is given to compare it with.\"}], \"repeats\": [{\"slides\": [1, 3, 4], \"figure\": \"slower expected growth\", \"why\": \"Slide 3 repeats the cover's point with nothing new, and slide 4 gives it again as the reason for the rating change.\"}], \"score\": 3}",
-    "{\"freshness\":{\"elements\":[\"single gold jhumka earring on a tufted velvet cushion, cover and slide 3\",\"headline and dek over a plain studio ground above the object\",\"photo band of gold coins, bars and chains in a tray\",\"headline, dek and ruled three-bullet list\",\"full-width photo in the upper half above headline and body\",\"vault wall of bagged gold ornaments\",\"narrow text column beside a tall photo of two women at a desk\",\"hand typing on a keyboard before market screens\",\"bangles and pendant chains arranged as a still life\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"The photographic cushion-and-gold world reads clearly apart from the recent illustrated posts.\"},\"desk\":{\"figures\":[],\"fixes\":[{\"slide\":1,\"change\":\"Replace the metaphor 'gold that moves' with 'gold whose price moves', so nobody pictures gold being carried.\"},{\"slide\":3,\"change\":\"No fact shows Manappuram itself got a lift; headline the gold rise and drop the repeated growth line.\",\"set\":{\"headline\":\"Gold rose today for Manappuram Finance borrowers\",\"dek\":\"Today's rise gives gold borrowers some breathing room. Their pledged gold is worth more.\"}}],\"clearer\":[{\"slide\":2,\"set\":{\"dek\":\"Gold-loan lenders' pledged gold could cover less of their loans this quarter.\",\"body\":[\"A stronger US dollar presses on gold prices.\",\"Inflation worries and expected Fed (the US central bank) rate rises also weigh.\",\"The 10% fall is JPMorgan's estimate.\"]}},{\"slide\":4,\"set\":{\"dek\":\"This lower view matters to its shareholders. Cheaper gold covers less of a loan, so borrowers may repay part or face auction.\"}},{\"slide\":5,\"set\":{\"headline\":\"Bad-loan costs could climb to 1.5% of loans\"}},{\"slide\":7,\"set\":{\"dek\":\"In Q3 FY27, gold-loan lenders may grow lending against pledged gold more slowly.\",\"body\":[\"Watch whether gold-loan lenders can keep adding loans if gold prices weaken.\"]}}],\"slide3\":\"The earring sits upright on the magenta cushion above the words, and every line reads in full.\",\"rule\":\"I checked one clear, supported claim per slide; slide 3's company 'gold-price lift' goes beyond the gold-price fact.\",\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"The cover metaphor confuses, and slide 3 overstates the gold rise as a company lift.\"},\"motion\":{\"review\":\"pass: The cushion gently swells and settles with the earring riding on it, while backdrop and text stay still.\"}}"
+    "{\"what\": \"JPMorgan downgraded Manappuram Finance, a gold-loan lender, from Overweight to Neutral, and gold-loan shares have fallen this quarter even though gold rose 1.7% on 17 December.\", \"why\": \"The slides say weaker gold prices, pressured by a stronger US dollar, inflation worries and expected US rate rises, could slow loan growth, squeeze lending margins and hurt repayments.\", \"soWhat\": \"If I own Manappuram or other gold-loan shares, I should watch gold prices, because a fall could mean slower growth, more bad loans and lower profit.\", \"confusions\": [{\"slide\": 1, \"line\": \"Manappuram Finance lends against gold whose price moves\", \"why\": \"The headline does not say what happened. I had to guess that a moving gold price is a risk to the lender.\"}, {\"slide\": 2, \"line\": \"Gold could fall around 10% from September quarter levels\", \"why\": \"It is not clear over what period the fall happens, or whether 'September quarter levels' means the average or the closing price.\"}, {\"slide\": 2, \"line\": \"JPMorgan's estimate is for this fall.\", \"why\": \"'This fall' can be read as the price drop or as the autumn season. The source of the 10% forecast is also only clear after rereading.\"}, {\"slide\": 3, \"line\": \"Gold rose today for Manappuram Finance borrowers\", \"why\": \"It reads as if gold rose only for these borrowers. It also follows a slide about gold falling, with nothing to connect the two.\"}, {\"slide\": 3, \"line\": \"Follow The Rupee Magazine to see what backs gold loans\", \"why\": \"It looks like an ending in the middle of the story. The slides have already said that pledged gold backs these loans.\"}, {\"slide\": 4, \"line\": \"Cheaper gold covers less of a loan, so borrowers may repay part or face auction.\", \"why\": \"It jumps from a shareholder rating to borrower repayment, just after a slide saying gold rose. I had to work out that 'auction' means the pledged gold is sold.\"}, {\"slide\": 5, \"line\": \"Bad-loan costs could climb to 1.5% of loans\", \"why\": \"It does not say who made this estimate. 'Bad-loan costs' as a share of loans is also not explained.\"}, {\"slide\": 5, \"line\": \"The rise would be 0.27 percentage points over the first half.\", \"why\": \"I had to decode that this compares the second half of FY27 with the first half. It could also be read as a rise happening during the first half.\"}, {\"slide\": 7, \"line\": \"In Q3 FY27, gold-loan lenders may grow lending against pledged gold more slowly.\", \"why\": \"'Q3 FY27' is not explained in months, and 'more slowly' has no earlier growth rate to compare with the 3%.\"}], \"repeats\": [{\"slides\": [4, 5], \"figure\": \"auction of pledged gold\", \"why\": \"Slide 5 explains again that unpaid loans can lead to the gold being auctioned.\"}, {\"slides\": [3, 8], \"figure\": \"Follow The Rupee Magazine\", \"why\": \"The follow request appears twice, and the first one interrupts the story.\"}], \"score\": 3}",
+    "{\"freshness\":{\"elements\":[\"gold jhumka earring upright on a plump velvet cushion, cover foot\",\"headline and dek top-left over a studio still life\",\"top picture band above headline and copy\",\"tray of gold coins, bangles and bars\",\"headline over a three-row list block on a light ground\",\"vault racks of tagged jewellery pouches\",\"narrow text column beside a tall photo of two women at a desk\",\"hand typing before trading screens\",\"gold rings, chain and pendant arranged on a pale tabletop\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"The cushioned earring and photo-led bands read clearly differently from the recent illustrated and text-card posts.\"},\"desk\":{\"figures\":[],\"fixes\":[{\"slide\":1,\"change\":\"Name the change on the cover: JPMorgan lowered Manappuram Finance's rating from Overweight to Neutral.\"},{\"slide\":3,\"change\":\"Reword so gold does not seem to rise only for Manappuram borrowers, and link to the forecast fall.\",\"set\":{\"headline\":\"Gold rose today, helping Manappuram Finance borrowers\",\"dek\":\"This helps gold borrowers, though JPMorgan still expects weaker prices. Their pledged gold is worth more today.\",\"body\":[\"Gold rose 1.7% to ₹1,26,494 per 10 grams on 17 December 2026. This price is from MCX, India's Multi Commodity Exchange.\"]}},{\"slide\":2,\"change\":\"State the period and comparison, and remove the ambiguous phrase 'this fall'.\",\"set\":{\"headline\":\"Gold could fall around 10% this December quarter\",\"dek\":\"JPMorgan sees October–December gold prices below July–September levels. Gold-loan lenders' pledged gold could cover less.\",\"body\":[\"A stronger US dollar presses on gold.\",\"Inflation worries and expected US rate rises weigh too.\",\"The forecast is for Indian gold prices.\"]}}],\"clearer\":[{\"slide\":4,\"set\":{\"dek\":\"This lower view matters to its shareholders. JPMorgan now sees weaker growth prospects for the company.\"}},{\"slide\":5,\"set\":{\"headline\":\"JPMorgan sees bad-loan costs at 1.5%\",\"dek\":\"Gold-loan lenders could lose more to unpaid loans between October and March.\",\"body\":[\"Bad-loan cost is the share of loans lost to non-payment.\",\"Lenders can auction pledged gold when borrowers fail to repay.\",\"That is 0.27 percentage points above April to September.\"]}},{\"slide\":7,\"set\":{\"dek\":\"JPMorgan sees gold-loan lenders' growth slowing in October to December.\"}}],\"slide3\":\"The cover's earring and cushion return in a tighter crop, barely re-posed, above fully readable text and footer.\",\"rule\":\"I checked the cover payoff hardest; slide 1 omits the downgrade that slide 4 reveals.\",\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"The cover hides the news, and slides 2 and 3 can confuse a first-time investor.\"},\"motion\":{\"review\":\"pass: The cushion swells and sinks with the earring riding it; the earring's tip briefly reaches the dek text.\"}}"
    ],
    "usage": [
     {
@@ -488,15 +518,15 @@
       {
        "tokens": {
         "input": 4,
-        "output": 6587,
+        "output": 5861,
         "cache_read": 0,
-        "cache_write": 20963,
-        "total": 27554
+        "cache_write": 21186,
+        "total": 27051
        },
        "turns": 2,
        "requests": 2,
-       "session_pct": 0.0,
-       "minutes": 0.8,
+       "session_pct": 3.0,
+       "minutes": 0.7,
        "account": "main",
        "outcome": "ok"
       }

@@ -726,6 +726,237 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-17-v2",
+   "kind": "carousel",
+   "title": "Manappuram Finance lends against gold whose price moves",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-17-v2/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-17-v2/01.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v2/02.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v2/03.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v2/04.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v2/05.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v2/06.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v2/07.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v2/08.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v2/out/08.png"
+    }
+   ],
+   "caption": "Gold can bounce today and still leave gold-loan lenders with less room to recover their money.",
+   "rendered": "2026-12-25T04:21:48Z",
+   "created": "2026-12-24T13:32:08Z",
+   "postDate": "2026-12-17",
+   "coverOptions": {
+    "poster": "midday-2026-12-17-v2-cover",
+    "chosen": "c",
+    "why": "It shows the business at a glance: jewellery pledged, with a soft margin underneath. The same cushion explains slide 2's thinner buffer and slide 3's reprieve, its movement is one large simple swell, and the top of the frame is free for the claim.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The gold ribbon dance",
+      "idea": "A lender dances with a wide gold ribbon that will not hold still. She has loan money in one hand and the moving gold price in the other.",
+      "beats": "Read the company name, land on 'moving', then follow the gold ribbon down to the dancer keeping her balance.",
+      "src": "studio/posters/midday-2026-12-17-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Gold on a soft cushion",
+      "idea": "One oversized gold earring, the pledged jewellery, sits on a velvet cushion that keeps rising and sinking. The cushion is the lender's safety margin, and it moves with the gold price.",
+      "beats": "Read the company name, land on 'moving', then see the heavy gold pressing into the cushion that has to hold it.",
+      "src": "studio/posters/midday-2026-12-17-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 3.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.7
+     }
+    },
+    "tokens": {
+     "input": 4,
+     "output": 5861,
+     "cache_read": 0,
+     "cache_write": 21186,
+     "total": 27051
+    },
+    "minutes": 0.7,
+    "failovers": 0,
+    "finished": "2026-12-25T04:22:41+00:00",
+    "kind": "midday",
+    "total_pct": 7.0,
+    "runs": 4
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: cover motion",
+    "Pending review: visual freshness",
+    "slide 5 · repeat: auction of pledged gold told on slides [4, 5]: Slide 5 explains again that unpaid loans can lead to the gold being auctioned.",
+    "slide 7 · reader: “In Q3 FY27, gold-loan lenders may grow lending against pledged gold more slowly.”: 'Q3 FY27' is not explained in months, and 'more slowly' has no earlier growth rate to compare with",
+    "FLAG over-target: review 3.0 % > 2.0 %"
+   ]
+  },
+  {
+   "slug": "postmarket-2026-12-21-v2",
+   "kind": "carousel",
+   "title": "Nifty slips, Belrise jumps by 15.6%.",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/postmarket-2026-12-21-v2/01.mp4",
+     "poster": "studio/previews/carousels/postmarket-2026-12-21-v2/01.jpg",
+     "full": "studio/carousels/postmarket-2026-12-21-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-21-v2/02.jpg",
+     "full": "studio/carousels/postmarket-2026-12-21-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-21-v2/03.jpg",
+     "full": "studio/carousels/postmarket-2026-12-21-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-21-v2/04.jpg",
+     "full": "studio/carousels/postmarket-2026-12-21-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-21-v2/05.jpg",
+     "full": "studio/carousels/postmarket-2026-12-21-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-21-v2/06.jpg",
+     "full": "studio/carousels/postmarket-2026-12-21-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-21-v2/07.jpg",
+     "full": "studio/carousels/postmarket-2026-12-21-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-21-v2/08.jpg",
+     "full": "studio/carousels/postmarket-2026-12-21-v2/out/08.png"
+    }
+   ],
+   "caption": "Banks fell hardest from the open, but one company’s shares had their best day since listing.",
+   "rendered": "2026-12-25T04:12:26Z",
+   "created": "2026-12-24T12:15:20Z",
+   "coverOptions": {
+    "poster": "postmarket-2026-12-21-v2-cover",
+    "chosen": "a",
+    "why": "The dancer shows both halves of the news in one picture: the ribbon sags while she leaps. It also answers the editor's own note on the dancer bookmark, and a broad waving ribbon is a movement that films well.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The leap over the sagging ribbon",
+      "idea": "One dancer leaps high while the broad ribbon in her hand sags to the floor. The ribbon is the Nifty slipping below its open; the leap is Belrise.",
+      "beats": "Read the claim, see the leap, follow the ribbon down to the floor, then read the dek for the two facts.",
+      "src": "studio/posters/postmarket-2026-12-21-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The spring on the sagging cushion",
+      "idea": "A tall steel coil spring stands at full stretch on a cushion that sags under it. The cushion is the soft market; the spring is Belrise's jump.",
+      "beats": "Read the claim, see the spring at full stretch, notice the cushion giving way beneath it, then read the dek.",
+      "src": "studio/posters/postmarket-2026-12-21-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: cover motion",
+    "Pending review: visual freshness",
+    "slide 3 · desk: Redo or recrop the picture so the cut-off black shapes above the ribbon disappear, keeping dancer and tanker.",
+    "slide 5 · desk: Replace the dek: the pack supports neither a defence expansion nor investors welcoming it.",
+    "slide 7 · reader: “Higher interest rates can make zero-interest gold less attractive”: A jump the earlier lines did not set up: no slide says interest rates are high or rising, so I had to guess that "
+   ],
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 1.2
+     }
+    },
+    "tokens": {
+     "input": 8,
+     "output": 10870,
+     "cache_read": 0,
+     "cache_write": 42044,
+     "total": 52922
+    },
+    "minutes": 1.2,
+    "failovers": 0,
+    "finished": "2026-12-25T04:13:08+00:00",
+    "kind": "postmarket",
+    "total_pct": 3.0,
+    "runs": 2
+   }
+  },
+  {
    "slug": "midday-2026-12-19-v2",
    "kind": "carousel",
    "title": "Can index buying steady Vedanta Aluminium Metal?",
@@ -838,122 +1069,6 @@
     "kind": "midday",
     "total_pct": 3.0,
     "runs": 2
-   }
-  },
-  {
-   "slug": "midday-2026-12-17-v2",
-   "kind": "carousel",
-   "title": "Manappuram Finance lends against gold that moves",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "video",
-     "src": "studio/previews/carousels/midday-2026-12-17-v2/01.mp4",
-     "poster": "studio/previews/carousels/midday-2026-12-17-v2/01.jpg",
-     "full": "studio/carousels/midday-2026-12-17-v2/out/01.mp4"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-17-v2/02.jpg",
-     "full": "studio/carousels/midday-2026-12-17-v2/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-17-v2/03.jpg",
-     "full": "studio/carousels/midday-2026-12-17-v2/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-17-v2/04.jpg",
-     "full": "studio/carousels/midday-2026-12-17-v2/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-17-v2/05.jpg",
-     "full": "studio/carousels/midday-2026-12-17-v2/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-17-v2/06.jpg",
-     "full": "studio/carousels/midday-2026-12-17-v2/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-17-v2/07.jpg",
-     "full": "studio/carousels/midday-2026-12-17-v2/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-17-v2/08.jpg",
-     "full": "studio/carousels/midday-2026-12-17-v2/out/08.png"
-    }
-   ],
-   "caption": "Gold can bounce today and still leave gold-loan lenders with less room to recover their money.",
-   "rendered": "2026-12-25T03:42:26Z",
-   "created": "2026-12-24T13:32:08Z",
-   "postDate": "2026-12-17",
-   "coverOptions": {
-    "poster": "midday-2026-12-17-v2-cover",
-    "chosen": "c",
-    "why": "It shows the business at a glance: jewellery pledged, with a soft margin underneath. The same cushion explains slide 2's thinner buffer and slide 3's reprieve, its movement is one large simple swell, and the top of the frame is free for the claim.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The gold ribbon dance",
-      "idea": "A lender dances with a wide gold ribbon that will not hold still. She has loan money in one hand and the moving gold price in the other.",
-      "beats": "Read the company name, land on 'moving', then follow the gold ribbon down to the dancer keeping her balance.",
-      "src": "studio/posters/midday-2026-12-17-v2-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "Gold on a soft cushion",
-      "idea": "One oversized gold earring, the pledged jewellery, sits on a velvet cushion that keeps rising and sinking. The cushion is the lender's safety margin, and it moves with the gold price.",
-      "beats": "Read the company name, land on 'moving', then see the heavy gold pressing into the cushion that has to hold it.",
-      "src": "studio/posters/midday-2026-12-17-v2-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: cover motion",
-    "Pending review: visual freshness",
-    "slide 5 · reader: “Bad-loan costs could climb to 1.5%”: It does not say 1.5% of what, so I cannot tell how large the cost is.",
-    "slide 7 · reader: “Watch whether gold-loan lenders can grow without giving bigger loans for the same gold.”: Nothing earlier said that lenders have been giving bigger loans for the same gold, or why t",
-    "slide 7 · reader: “Loan balances could grow 3% versus the previous quarter”: The next line calls this slower growth, but no earlier growth figure is given to compare it with."
-   ],
-   "cost": {
-    "session_pct": 1.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 1.0,
-      "weekly_pct": 0.0,
-      "minutes": 1.6
-     }
-    },
-    "tokens": {
-     "input": 8,
-     "output": 14198,
-     "cache_read": 0,
-     "cache_write": 42280,
-     "total": 56486
-    },
-    "minutes": 1.6,
-    "failovers": 0,
-    "finished": "2026-12-25T03:43:28+00:00",
-    "kind": "midday",
-    "total_pct": 4.0,
-    "runs": 3
    }
   },
   {

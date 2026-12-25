@@ -197,3 +197,43 @@ def test_a_cover_clip_given_up_for_a_still_is_one_changed_slide(case):
     assert (got["action"], got["changed"]) == ("changed", [1])
     draw(case, 9, b"one more slide")
     assert action() == "full"
+
+
+def test_slides_in_the_reviews_own_words_are_read_as_words(case):
+    """midday-2026-12-19-v2, test 52 (E-305): one wrong slide, five more changed to the reviewer's own lines, a second full review"""
+    case.answer = BAD
+    run()
+    for n in range(2, 8):
+        draw(case, n, b"repaired %d" % n)
+    own = [f"slide {n}: dek, copy rewritten in the review's own words" for n in (2, 4, 5, 7)]
+    post_state.repaired(case.d, "review", {"fixed": [*own, "slide 3: dek rewritten", "slide 6: copy rewritten"], "left": [], "asked": True})
+    got = post_state.decide(SLUG)
+    assert (got["action"], got["changed"], got["own"]) == ("changed", [3, 6], [2, 4, 5, 7])
+    case.answer = GOOD
+    assert run() == 0 and len(case.full) == 1
+    brief, = case.sent
+    assert "cold-read/03.png" in brief and "cold-read/04.png" not in brief and "slide(s) 2, 4, 5, 7 print the finished words" in brief
+    assert json.loads((case.d / "cold-read.json").read_text())["desk"]["fixes"] == []           # settled in its own words
+
+
+def test_own_words_alone_still_get_one_look_at_what_was_wrong(case):
+    case.answer = BAD
+    run()
+    for n in (2, 4):
+        draw(case, n, b"repaired %d" % n)
+    fixed = [f"slide {n}: dek rewritten in the review's own words" for n in (2, 4)]
+    post_state.repaired(case.d, "review", {"fixed": fixed, "left": [], "asked": False})
+    got = post_state.decide(SLUG)
+    assert (got["changed"], got["own"]) == ([2], [4])
+    draw(case, 4, b"drawn again by something else")
+    assert 4 in post_state.decide(SLUG)["changed"]
+
+
+def test_a_slide_the_writer_also_touched_is_looked_at(case):
+    case.answer = BAD
+    run()
+    for n in (2, 4):
+        draw(case, n, b"repaired %d" % n)
+    fixed = ["slide 2: dek rewritten in the review's own words", "slide 4: dek rewritten in the review's own words", "slide 4: copy rewritten"]
+    post_state.repaired(case.d, "review", {"fixed": fixed, "left": [], "asked": True})
+    assert 4 in post_state.decide(SLUG)["changed"]

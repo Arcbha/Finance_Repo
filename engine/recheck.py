@@ -85,7 +85,7 @@ def number(name):
 def due(slug):
     """→ {"changed": [slides], "pictures": [slides], "old": the last review} when only the changes need a look (engine/post_state.py)"""
     got = post_state.decide(slug)
-    return {k: got[k] for k in ("changed", "pictures", "old")} if got["action"] == "changed" else None
+    return {k: got[k] for k in ("changed", "own", "pictures", "old")} if got["action"] == "changed" else None
 
 
 def combined_hash(files):
@@ -136,6 +136,13 @@ def since(slug, job):
         if done else ""
 
 
+def own_words(job):
+    """slides that print the last review's own words: their figures are checked, their pictures are not sent"""
+    n = ", ".join(map(str, job.get("own") or []))
+    return f"- slide(s) {n} print the finished words that review wrote, given above as words: check their figures too, and name them only " \
+        "for a wrong figure, date or name, or for a line that misleads;\n" if n else ""
+
+
 def parts(slug, job, attached):
     """(the blind reading, everything after it, [(label, picture)] for each). attached: the pictures travel in the message
     (cold_read's inline review); else the prompt names the files to Read"""
@@ -163,7 +170,7 @@ def parts(slug, job, attached):
         more.append(("Recent posts", recent))
         keys.append("freshness")
     pack = cold_read.desk_pack(slug)
-    rest += reviewer_words.desk(DESK, slug).format(these=these, changes=since(slug, job), asked=asked_before(job["old"], n),
+    rest += reviewer_words.desk(DESK, slug).format(these=these, changes=since(slug, job) + own_words(job), asked=asked_before(job["old"], n),
                         pack=": the pack is at the end of this message" if attached else f": now Read {rel(pack)}")
     if motion_open(slug):
         strip = d / "cold-read/loop-strip.jpg"
@@ -187,7 +194,7 @@ def motion_open(slug):
 
 def merged(old, new, job):
     """the first review where nothing changed, the new one where something did"""
-    changed = set(job["changed"])
+    changed = {*job["changed"], *job.get("own", ())}
 
     def kept(rows):
         return [x for x in rows or [] if isinstance(x, dict) and x.get("slide") not in changed]
@@ -210,7 +217,7 @@ def merged(old, new, job):
         out["freshness"] = was
     if isinstance(new.get("motion"), dict):
         out["motion"] = new["motion"]
-    return {**out, "recheck": {"slides": sorted(changed), "first": str(old.get("export"))[:16]}}
+    return {**out, "recheck": {"slides": sorted(job["changed"]), **({"own": job["own"]} if job.get("own") else {}), "first": str(old.get("export"))[:16]}}
 
 
 class Refused(RuntimeError):
