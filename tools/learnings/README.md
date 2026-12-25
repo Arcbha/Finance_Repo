@@ -91,8 +91,8 @@ once as a stranger would. A key that did get out must be replaced at once; delet
 
 ## Account 1: when a finding arrives
 
-`learnings-check.yml` compares the branch with the decisions, with no model, and comments on the learnings pull request once per new
-version of a finding. Only that wakes a session.
+`learnings-check.yml` compares the branch with the decisions, with no model, and comments on pull request 680 once per new
+version of a finding: at most every three hours, at once for a P0 or a safety problem. Only that wakes a session.
 
 1. `python3 tools/learnings/learnings.py check`, then `show <ID>` for each one listed. After an earlier decision `show` prints only what changed.
    Never read the other findings.
