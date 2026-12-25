@@ -1,12 +1,12 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 1,
+  "ACCEPTED": 2,
   "ADAPTED": 1,
   "DEFERRED": 2,
   "IMPLEMENTED": 1,
   "REVIEWED": 7,
-  "SUBMITTED": 3,
+  "SUBMITTED": 2,
   "VERIFIED": 1,
   "WITHDRAWN": 1
  },
@@ -450,15 +450,15 @@
    "title": "Keeping the planner's own slide words no longer saves tokens worth a switch",
    "area": "engine/slide_build.py",
    "priority": "P3",
-   "status": "SUBMITTED",
+   "status": "ACCEPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ACCEPTED",
+   "reason": "Agreed: this step is not built for tokens. Nothing to change in the code.",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T18:28:21+00:00",
-   "updated_at": "2026-12-25T18:28:21+00:00",
+   "updated_at": "2026-12-25T18:40:20+00:00",
    "revision": 1,
    "key": "9799408d20ec03b8",
    "files": {},
@@ -467,6 +467,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T18:28:21+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "ACCEPTED",
+     "at": "2026-12-25T18:40:20+00:00",
+     "by": "account-1"
     }
    ]
   },
