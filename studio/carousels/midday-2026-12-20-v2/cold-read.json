@@ -1,18 +1,12 @@
 {
-  "export": "98defb2b3ab76eb814ad546c60fa9b9e925431e71b7bdbef70b64ac5da3036f0",
+  "export": "7e57485be309f0e9f66c3d98efa247c2d221d4993829c237da4d9f72554a376b",
   "reader": "sonnet",
-  "at": "2026-12-25T11:23:22+00:00",
-  "what": "Lupin Ltd has agreed to sell its Brazilian subsidiary, Medquimica, to Biolab Farma Genericos for $40 million, paid partly upfront and the rest over two years, subject to Brazil's competition approval.",
-  "why": "The slides do not say why Lupin is selling; they only set out the terms, the buyer and the approval needed.",
-  "soWhat": "As an Indian pharma investor, I should expect Lupin to give up Medquimica for staged payments while still serving Brazil through a local affiliate.",
-  "score": 4,
-  "confusions": [
-    {
-      "slide": 1,
-      "line": "Lupin Ltd agrees $40 million Brazil sale",
-      "why": "\"Brazil sale\" does not say what is being sold, so I had to guess it was a Brazilian business until slide 2 named the subsidiary."
-    }
-  ],
+  "at": "2026-12-25T11:56:09+00:00",
+  "what": "Lupin agreed to sell its Brazil unit for $40 million, with part paid upfront and the rest over two years.",
+  "why": "The slides give no reason for the sale; they only explain the payment terms, the buyer, the approval needed and that Lupin will still serve Brazil through an affiliate.",
+  "soWhat": "As an Indian pharma investor, I should expect the money in stages and watch for Brazil's antitrust body to clear the deal, while Lupin keeps a presence in that market.",
+  "score": 5,
+  "confusions": [],
   "repeats": [
     {
       "slides": [
@@ -20,8 +14,8 @@
         5,
         8
       ],
-      "figure": "Lupin Ltd will still serve Brazil through a local affiliate",
-      "why": "The point is told on slide 1 and again on slides 5 and 8, with nothing materially new."
+      "figure": "Lupin will still serve Brazil through an affiliate",
+      "why": "Slide 1 says it, slide 5 tells it again with little beyond a definition of affiliate, and slide 8's headline repeats it once more."
     }
   ],
   "desk": {
@@ -39,34 +33,26 @@
         "figure": "two years",
         "fact": "F02",
         "ok": true
+      },
+      {
+        "slide": 1,
+        "figure": "20 December",
+        "fact": "F01",
+        "ok": true
       }
     ],
     "fixes": [],
     "clearer": [
       {
-        "slide": 1,
-        "set": {
-          "headline": "Lupin Ltd agrees $40 million Brazil unit sale"
-        }
-      },
-      {
-        "slide": 5,
-        "set": {
-          "body": [
-            "An affiliate is a linked company. Lupin Ltd will use one to serve Brazilian customers."
-          ]
-        }
-      },
-      {
         "slide": 8,
         "set": {
-          "dek": "Indian pharma investors can watch for clearance from Brazil's antitrust body. Lupin Ltd awaits that approval."
+          "headline": "Lupin Ltd awaits a decision from Brazil"
         }
       }
     ],
     "voice": "PASS",
     "verdict": "PASS",
-    "why": "Slide 1's figures, date and company name match the pack, with no hype or advice."
+    "why": "Slide 1 matches the confirmed facts, and its new headline makes clear that a Brazil unit is being sold."
   },
   "freshness": {
     "elements": [
@@ -86,27 +72,27 @@
     "why": "Nothing is resting, and the lupin bouquet world reads clearly apart from the recent posts."
   },
   "motion": {
-    "review": "pass: The lupin spires sway gently, most visibly the single left stem, while text and background stay still."
+    "review": "pass: The lupin spires sway and swell slightly in the hands, while the text and background stay still."
   },
   "recheck": {
     "slides": [
       1
     ],
     "own": [
-      2,
+      5,
       8
     ],
-    "first": "c045d05c15145d63"
+    "first": "98defb2b3ab76eb8"
   },
   "files": {
-    "01.mp4": "53b66de985a360dd8fe9a2f8babdf506615f6cd7d1bb962e9f207be3e863b85b",
+    "01.mp4": "6cc3f04dde191f8d64362fc94f24769b35a36566b4298c0f3eba3807c7592585",
     "02.png": "b19da8cc022f27ffca855d4b987a90d06dc2171a98ec88e1075a7545668e840f",
     "03.png": "d58d04fce80b178a8e31794b96e990d7b4ba363a85e8e3174055fe7463a5911d",
     "04.png": "fd508485658a12f80d88f9fbfa2936cd1e50735c0e9ae6f0436414d8e46f9e5c",
-    "05.png": "6ccfbfa41f6c0d2eb53b725d372ce40f7776a679ae89ee9bae9a9ea7cc347bac",
+    "05.png": "7ded798d158976822f34d48c3ec3f26b308a23c322ff502c98fed63dc9f429af",
     "06.png": "cdb6cbbd3ecd7d61616d5acf57b575942e8a608444ecaad25e0a4b6383d08606",
     "07.png": "8770b1759e07adc3c32ec630f44b0881bece782eebe5f86178fca4901698c438",
-    "08.png": "dd19ceeae224fb892bb8dad910f030029e996343eeb3324c1895b29c7b6a6eb6"
+    "08.png": "cf06cc130eb2aada347f81cc5dd2d46d7f3eac37dfe3c7443ed741b8fc3e361a"
   },
   "looks": {
     "1": "ac8d8342bbb2362d",

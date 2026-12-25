@@ -617,11 +617,12 @@ def span(text, refs):
 
 def right_span(text, refs):
     """the text with "since listing" told as "this year", where that puts it right. "Shareholders who bought at listing were down 33%" gives
-    buyers a loss no fact gives them: "For shareholders, the stock was down 33% this year"."""
+    buyers a loss no fact gives them: "The stock was down 33% this year for shareholders"."""
     def buyers(m):
-        first = "For" if not text[:m.start()].strip() or text[:m.start()].rstrip()[-1] in ".!?" else "for"
+        first = "The" if not text[:m.start()].strip() or text[:m.start()].rstrip()[-1] in ".!?" else "the"
         whose = f"{m[1]}{m[2].lower()}" if m[1] else m[2].lower()       # "Vedanta shareholders who bought …" keeps its company (E-323)
-        return f"{first} {whose}, the stock {'is' if m[3].lower() == 'are' else 'was'} {m[4].lower()} {m[5]} this year"
+        # the group stands at the end: the who rule refuses an opening "For shareholders, …", so the line stopped the render (E-340)
+        return f"{first} stock {'is' if m[3].lower() == 'are' else 'was'} {m[4].lower()} {m[5]} this year for {whose}"
     text = text if isinstance(text, str) else ""
     new = BUYERS.sub(buyers, LISTED.sub("this year", text))
     wrong = lambda x: span(x, refs) or fig_meaning.moved_day(x, refs)  # noqa: E731
