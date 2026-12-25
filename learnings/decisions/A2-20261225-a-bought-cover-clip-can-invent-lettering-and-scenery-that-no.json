@@ -7,6 +7,16 @@
    "key": "4282053fd72da8d5",
    "reason": "Sent to the thread: Optimise Sol, Sonnet and Opus usage",
    "finding_commit": "4a39d140cc326cd2c7180e604ad7e96886a9d6aa"
+  },
+  {
+   "at": "2026-12-25T19:20:52+00:00",
+   "status": "ACCEPTED",
+   "key": "4282053fd72da8d5",
+   "reason": "Read, then written anew in engine/clip_invention.py with the same method; wired as a report line and loop.json 'invents', no stop (PR 690, E-337).",
+   "finding_commit": "1cadb0a189d93b2012d21d22f113a8d713ee054b",
+   "reproduced": "35 saved takes on main: Pernod named for lettering (workLiro!, worrLiro!) and 29% new colour; 34 clean, nearest 5.4%.",
+   "overlap": "none",
+   "pr": "690"
   }
  ]
 }

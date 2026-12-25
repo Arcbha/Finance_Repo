@@ -1,12 +1,12 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 1,
+  "ACCEPTED": 2,
   "ADAPTED": 1,
   "CLOSED": 4,
   "DEFERRED": 5,
   "IMPLEMENTED": 6,
-  "REVIEWED": 10,
+  "REVIEWED": 9,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -15,15 +15,17 @@
    "title": "A bought cover clip can invent lettering and scenery that no check names",
    "area": "engine/poster.py",
    "priority": "P1",
-   "status": "REVIEWED",
+   "status": "ACCEPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
-   "prs": [],
+   "decision": "ACCEPTED",
+   "reason": "Read, then written anew in engine/clip_invention.py with the same method; wired as a report line and loop.json 'invents', no stop (PR 690, E-337).",
+   "prs": [
+    690
+   ],
    "outcome": null,
    "related": "A1-20261225-name-invented-text-or-scenery-in-a-bought-cover-clip",
    "submitted_at": "2026-12-25T19:03:13+00:00",
-   "updated_at": "2026-12-25T19:11:36+00:00",
+   "updated_at": "2026-12-25T19:20:52+00:00",
    "revision": 1,
    "key": "4282053fd72da8d5",
    "files": {
@@ -47,6 +49,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-25T19:11:36+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ACCEPTED",
+     "at": "2026-12-25T19:20:52+00:00",
      "by": "account-1"
     }
    ]
