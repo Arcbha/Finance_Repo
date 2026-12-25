@@ -17,6 +17,16 @@
    "finding_commit": "1a033ce626e2a7e3c1d6121b06c84de6d10d2be4",
    "reproduced": "yes, on main 288d2650",
    "overlap": "PR 677"
+  },
+  {
+   "at": "2026-12-25T18:12:33+00:00",
+   "status": "IMPLEMENTED",
+   "key": "5d48a92511d79791",
+   "reason": "Merged",
+   "finding_commit": "acd37ffdaa3b4354fceb39d5726af5bdc4a0b7ea",
+   "pr": "677",
+   "commit": "60c5162816",
+   "outcome": "Full suite passed. No paid build on it yet."
   }
  ]
 }
