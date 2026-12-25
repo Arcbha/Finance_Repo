@@ -124,6 +124,14 @@ def taken_over(jid, held=""):
     return ""
 
 
+def held(slug):
+    """the reason a post must not be published, from studio/publish-hold.json ({slug: reason}); "" when it may be"""
+    try:
+        return str((json.loads((ROOT / "studio/publish-hold.json").read_text()).get("posts") or {}).get(slug) or "")
+    except (OSError, ValueError, AttributeError):
+        return ""
+
+
 def publish_state(slug, state, issues=()):
     """built → needs-repair | ready → published, on the post's card in studio/previews/index.json (RM Inbox → Studio)"""
     p = ROOT / "studio/previews/index.json"
@@ -134,6 +142,9 @@ def publish_state(slug, state, issues=()):
     e = next((x for x in idx.get("carousels", []) if x.get("slug") == slug), None)
     if e is None:
         return
+    why = held(slug)
+    if why and state != "published":               # never "ready": the editor held this post back (Archit 2026-12-25)
+        state, issues = "needs-repair", [f"DO NOT PUBLISH: {why}", *issues]
     e["state"] = state
     e["issues"] = [str(i)[:200] for i in issues][:12]
     p.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")
