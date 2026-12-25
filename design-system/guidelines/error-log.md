@@ -2641,3 +2641,9 @@ look A was all that was left.
 - Cause: the words step did not ask the dry run's group rule, and no check compared a promise with the article.
 - Rule: `slide_build.check_all` asks for the group (Account 2's patch 12; lists count too) and `claims.stronger` refuses a promise or a "so" the article does not back, before the cover call.
 - Check: engine/test_assurance.py. On every saved post with its articles only the three faulty Lupin slides are refused.
+
+## E-318 · 2026-12-25 · The new promise check refused a true line, and a false one passed beside it
+- Symptom: Lupin's fourth run stopped at the slide words. "Brazilian customers will still be served through a separate local company" was refused three times although the article backs it. Asked to name its affected group, slide 2 wrote "Shareholders in Lupin Ltd back a sale", which no article says, and passed.
+- Cause: "still" was read as a promise. The free rehearsal used words written by hand, so it never met the writer's own. Nothing asked whether the named group really decided or reacted.
+- Rule: "will still" and "will keep serving" are no promises. A group decides or reacts only when a sentence of the article says that group did (`claims.decided`). Code settles all three cases itself (`claims.settle`): the group "sees" the sale, a false "so" becomes two sentences, an unbacked promise goes. A redo does this before it asks anybody. A rehearsal of slide words replays the last paid answers, never hand-written ones.
+- Check: engine/test_assurance.py; the three saved answers of that run now pass after two rounds.
