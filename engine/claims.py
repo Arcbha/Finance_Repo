@@ -220,10 +220,50 @@ def right_share(part, why):
     return right[1] if right and right[1] != "0%" and (" below: " in why) == down else ""
 
 
+SMALL = dict(zip("two three four five six seven eight nine ten eleven twelve".split(), range(2, 13)))
+SPAN = r"(?:days?|weeks?|months?|years?|quarters?|sessions?|hours?|minutes?|times)"
+SIZE = r"(?:lakh crore|lakh|crore|million|billion|trillion)"
+
+
+def as_told(text, fact):
+    """one count, two spellings: the fact says "in eight months" and the slide "8 months", or the slide "a crore people". The spelled size was
+    refused, its correction "8 months" was refused as a figure the fact lacks, and the post stopped at the plan (midday-2026-12-20-v3,
+    E-391). A length of time takes the fact's own word, a size takes digits → (text, the sizes now in digits that the fact spells)"""
+    had, digits = str(text or ""), []
+    for word, n in SMALL.items():
+        for unit in {m[1].lower() for m in re.finditer(rf"(?i)\b{word}[ -]({SPAN})\b", fact)}:
+            if not re.search(rf"(?i)(?<![\d.,]){n}[ -]{unit}\b", fact):
+                had = re.sub(rf"(?i)(?<![\d.,₹$-]){n}([ -]){unit}\b", lambda m: ("%s" % (word.capitalize() if not had[:m.start()].strip() else word)) + m[1] + m[0].split(m[1], 1)[1], had)
+
+    def size(m):
+        n = 1 if m[1].lower() in ("a", "one") else SMALL[m[1].lower()]
+        if re.search(rf"(?i)\b(?:{'a|one' if n == 1 else m[1]}) {m[2]}\b", fact):
+            digits.append(str(n))
+        elif not re.search(rf"(?<![\d.,]){n} {m[2]}\b", fact):
+            return m[0]                                                        # nothing in the fact backs it: the check says so
+        return f"{n} {m[2]}"
+    return re.sub(rf"(?i)(?<!half )(?<!quarter of )\b(a|one|{'|'.join(SMALL)}) ({SIZE})\b", size, had), digits
+
+
 def set_right(s, pack):
     """the plan's own heading or dek carries the wrong distance and no words call may change those lines: code prints the one its two prices
     give and adds it to the slide's fact, where the render looks figures up → [what changed]"""
     every, out = [r.get("text") or "" for r in pack.values()], []
+    fact = str(s.get("fact") or (pack.get(str(s.get("cite") or "")) or {}).get("text") or "")
+    for box, k in [(s, k) for k in ("heading", "dek", "openLine") if isinstance(s.get(k), str)] + [
+            (s[k], i) for k in ("copy", "bullets", "items") if isinstance(s.get(k), list) for i, x in enumerate(s[k]) if isinstance(x, str)]:
+        new, digits = as_told(box[k], fact)
+        if new == box[k]:
+            continue
+        out.append(f"“{box[k]}” counts as its fact does: “{new}”")
+        box[k] = new
+        if box is s and (s.get("lockedCopy") or {}).get(k):
+            s["lockedCopy"][k] = new
+        for n in digits:
+            if s.get("fact"):
+                s["fact"] += ("" if " · values " in s["fact"] else " · values") + " " + n
+            else:
+                s["worked"] = sorted({*(s.get("worked") or []), n})
     for k in ("copy", "bullets"):
         for i, x in enumerate(s[k] if isinstance(s.get(k), list) else []):
             if x and (new := right_span(x, every)) not in ("", x):

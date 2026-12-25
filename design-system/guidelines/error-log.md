@@ -2914,3 +2914,53 @@ a loss in crore against a loss per ₹100.
 - Symptom: Account 2's finding 3 on PR 650: "Regulators approved the purchase" became "Regulators saw the purchase" where the article says the Competition Commission cleared it. The other way round, "subject to approval by the regulator" backed a finished approval.
 - Rule: an approval in the article's other words, or by the body it names, stands. One that is only awaited is none. Code never rewords an approval, a vote or a refusal: unbacked, the whole sentence goes.
 - Check: engine/test_assurance.py.
+
+## E-389 · 2026-12-25 · A figure that is its sentence's subject was still cut
+- Symptom: Account 2 on 493 saved slides after E-387: under "Tax take is 27%", "The 27% counts all of the tax" became "The counts all of the tax".
+- Rule: behind "the", "this" or "its" a repeated figure goes only when a thing it sizes follows ("the 8% rise", "the ₹341 crore order"). Before a verb it is the subject and stays.
+- Check: engine/test_assurance.py, test_a_figure_that_is_the_subject_stays.
+
+## E-390 · 2026-12-25 · "Government bonds (loans to a government or company)"
+- Symptom: the bracket code adds contradicted the words before it, on postmarket-2026-12-16-v2 slide 4.
+- Rule: a bond named by its borrower is explained by that borrower only.
+- Check: engine/test_assurance.py, test_a_bond_is_explained_by_its_own_borrower.
+
+## E-391 · 2026-12-25 · "A crore people in eight months" and "1 crore people in 8 months" were both refused
+- Symptom: midday-2026-12-20-v3 stopped at the plan: the first answer spelled a size, its correction wrote a length of time in digits that the fact spells.
+- Rule: code sets the count as the fact has it: sizes in digits, lengths of time in the fact's own word. No planner call is bought for a spelling.
+- Check: engine/test_assurance.py, test_a_count_in_words_and_in_digits_is_one_count.
+
+## E-392 · 2026-12-25 · A price beside its own move stopped the slide words
+- Symptom: since E-387 two saved answers of postmarket-2026-12-21-v2 failed the free replay: "ended up 15.6% at ₹279" kept the ₹279 its heading prints, and the repeat check refused it.
+- Rule: a price that follows its own move ("up 15.6% at ₹279") may go when the heading prints it. A price a sale or payment is made at stays.
+- Check: engine/test_assurance.py, test_a_price_beside_its_move_may_go; engine/carousel_replay.py --only sessions.
+
+## E-393 · 2026-12-25 · The review's finished words were thrown away for being two lines
+- Symptom: Account 2's finding on midday-2026-12-19-v2: two sentences for a slide of one paragraph were refused, a paid rewrite broke the slide and another look was bought.
+- Rule: the review's two sentences are joined into the one paragraph and pass every check. The writer's own answers keep the strict count.
+- Check: engine/test_repair_round.py, test_the_reviews_two_sentences_are_one_paragraph.
+
+## E-394 · 2026-12-26 · The desk asked for a cause, and the rule against an eighth definition threw its words away
+- Symptom: postmarket-2026-12-16-v2, slide 4: the desk refused the slide without the reason bonds fell and wrote the finished body. Three earlier lines on bonds had failed, so code dropped that body and the post could never pass.
+- Rule: a refusal's finished body that tells the slide's own move with its figure, without the words the reader stopped at, is printed. A definition is still not.
+- Check: engine/test_repair_round.py, test_the_desks_own_telling_of_the_move_is_no_next_definition.
+
+## E-395 · 2026-12-26 · "₹6.7 trillion" and "6.7 trillion rupees" were two figures to the plan check
+- Symptom: evening-2026-12-21-v5 bought a second plan answer over three such sums, then stopped on one dek of 18 words the slide words call may shorten.
+- Rule: the plan check reads both sides through one spelling of rupees. Wording left after the last planner call goes to the slide words call, as it does after the first.
+- Check: engine/test_plan_first_answer.py, test_one_sum_in_rupees_two_ways_of_writing_it.
+
+## E-396 · 2026-12-26 · A refused plan was bought again after its check was corrected
+- Symptom: after each fix to a check the next attempt paid for the same plan again, 10,000 to 20,000 tokens.
+- Rule: the last run's refused plan answers are judged by today's checks before any call; when they pass they are used. New facts, or a request for a new plan, still buy one.
+- Check: engine/test_plan_first_answer.py, test_a_refused_plan_that_passes_todays_checks_is_not_bought_again.
+
+## E-397 · 2026-12-26 · A strip of ground held a wing still
+- Symptom: Account 2's finding: the wing cover of evening-2026-12-21-v3 had free movement before PR 652 and none after it, so the next such cover would buy a clip.
+- Rule: a strip that reaches both sides of the picture is ground and holds nothing; a subject that runs out on one side is held there.
+- Check: test_soft_motion.py, test_a_strip_of_ground_at_the_side_holds_nothing and test_the_saved_wing_cover_moves_without_a_bought_clip.
+
+## E-398 · 2026-12-26 · Saved slides never got the free word repairs
+- Symptom: Account 2's finding on 69 saved failed builds: slides a newer rule refuses stopped the copy or picture stage, or were paid for again, for words code mends in a new answer.
+- Rule: one function, slide_build.put_right, runs the same repairs on refused saved slides at the copy check, the retry and the picture stage. A slide that passes is never touched, and a repair that opens a new finding is taken back.
+- Check: engine/test_saved_words.py.

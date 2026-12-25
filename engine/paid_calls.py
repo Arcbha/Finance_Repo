@@ -162,6 +162,17 @@ def settle(d, keys, ok):
         write_json(ledger(d), rows)
 
 
+def restore(d, key):
+    """a refused answer that today's checks accept is an answer again → its key"""
+    with changing(d):
+        rows = load(d)
+        if "refused_reply" in rows.get(key, {}):
+            rows[key]["reply"] = rows[key].pop("refused_reply")
+            rows[key]["status"] = "answered"
+            write_json(ledger(d), rows)
+    return key
+
+
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         sys.exit(__doc__)

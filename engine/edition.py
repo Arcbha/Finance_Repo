@@ -65,6 +65,15 @@ TERMS = {
 # the plain words code adds itself where TERMS finds a term unexplained; each satisfies its own TERMS pattern (E-198)
 PLAIN = dict(zip(TERMS, ("loans to a government or company", "the interest", "hundredths of a percentage point", "the US central bank",
                          "shares sold to large investors", "the return at the current price")))
+
+
+
+def meant(term, before):
+    """the bracket for this use: the bond's own name says who borrows, so "government bonds" are no loans to a company (E-390)"""
+    kind = re.search(r"(?i)\b(government|govt|sovereign|treasury|state|corporate|company)(?:['’]s)?\s+$", before) if PLAIN[term] == PLAIN[r"\bbonds?\b"] else None
+    return PLAIN[term] if not kind else "loans to a company" if kind[1].lower() in ("corporate", "company") else "loans to a government"
+
+
 # a bracket only fits after the whole noun: never inside "the Fed's meeting", "bond market" or "25 basis point rise"
 AFTER = r"(?=[.,;:]|$| (?:and|or|at|in|on|by|to|is|are|was|were|will|may|could|has|have|as|from|after|before|for|this|next|last)\b)"
 
@@ -106,7 +115,7 @@ def explain(slides, bad=None):
                 if not hit or term.startswith(r"\b(?:bps") and hit[0].lower() in ("bp", "basis point"):
                     continue
                 before = set(bad(n)) if bad else set()
-                box[key] = f"{was[:hit.end()]} ({PLAIN[term]}){was[hit.end():]}"
+                box[key] = f"{was[:hit.end()]} ({meant(term, was[:hit.start()])}){was[hit.end():]}"
                 if bad and set(bad(n)) - before:
                     box[key] = was
                     continue
