@@ -19,7 +19,7 @@
 HOOK: Can index buying steady Vedanta Aluminium Metal?
 LOCK-IN (magic-box): The buying comes with a rule, not a vote of confidence.
 BODY 1 — slides 3, 4 — insight: The fall since listing and the rule behind index buying answer different questions.
-REHOOK 1: The clue is in what index funds have to copy.
+REHOOK 1: Designated insiders and their immediate relatives must wait until 48 hours after the outcome.
 BODY 2 — slides 5, 6 — insight: Small shareholders have a stake in the outcome, but estimated buying does not set a floor.
 CLOSING: The board could clear a proposal, but no purchase is confirmed.
 CTA: Follow The Rupee Magazine for the buyback decision in plain English.

@@ -1,0 +1,81 @@
+{
+ "slug": "midday-2026-12-19-v2",
+ "export": "4cfe507ab14c4736",
+ "defects": [
+  {
+   "slide": 2,
+   "area": "reader",
+   "what": "“Shareholders could see estimated demand from FTSE trackers.”: \"See estimated demand\" is unclear, and FTSE and \"trackers\" are not explained here. I had to work out that funds may buy about $320 million of the shares."
+  },
+  {
+   "slide": 2,
+   "area": "reader",
+   "what": "“Shares added to index”: It does not say which FTSE index or when the shares are added, so I can't tell whether the buying is still to come."
+  },
+  {
+   "slide": 3,
+   "area": "reader",
+   "what": "“On 15 June 2026, shareholders who bought at listing were down 33%.”: The next line says trading began that same June day, so it reads as a 33% fall on the first day. The cover says the fall is since listing."
+  },
+  {
+   "slide": 3,
+   "area": "desk",
+   "what": "33% does not match a confirmed fact (named: F01)"
+  },
+  {
+   "slide": 3,
+   "area": "desk",
+   "what": "Stop dating the 33% fall to listing day, and give Vedanta Limited its full name."
+  },
+  {
+   "slide": 4,
+   "area": "reader",
+   "what": "“closes its trading window”: The term is not explained directly. It could sound as if nobody can trade the shares."
+  },
+  {
+   "slide": 4,
+   "area": "reader",
+   "what": "“consider a share buyback”: The buyback appears with no setup after the index story and the price fall, and the term is not explained until slide 7 loosely calls it a buyback of company shares."
+  },
+  {
+   "slide": 4,
+   "area": "reader",
+   "what": "“must wait until 48 hours after the outcome”: It does not say what they must wait to do. I had to guess it means trading the company's shares."
+  },
+  {
+   "slide": 5,
+   "area": "reader",
+   "what": "“investors whose own share capital in the company is up to ₹2 lakh”: \"Share capital\" is not explained. I can't tell whether it means market value, money invested or face value."
+  },
+  {
+   "slide": 6,
+   "area": "reader",
+   "what": "“At Friday's close, shareholders who bought near the peak were around 30% below June's ₹538 high.”: The Friday is undated and the closing price is not given. A 30% fall from the peak also sits oddly beside the 33% fall since listing."
+  },
+  {
+   "slide": 6,
+   "area": "reader",
+   "what": "“In October, one share touched a 52-week low of ₹334.20.”: A 52-week low is puzzling for a stock listed only in June, and \"one share touched\" sounds like a single share rather than the share price."
+  },
+  {
+   "slide": 6,
+   "area": "desk",
+   "what": "30% does not match a confirmed fact (named: F03)"
+  },
+  {
+   "slide": 6,
+   "area": "desk",
+   "what": "Drop the 30% figure, since a ₹349.80 close sits about 35% below ₹538. Date the close."
+  },
+  {
+   "slide": 7,
+   "area": "reader",
+   "what": "“Shareholders still await the meeting”: Read on 25 December, the 22 December meeting has already passed, so I don't know what was decided."
+  },
+  {
+   "slide": 7,
+   "area": "repeat",
+   "what": "Board to consider a share buyback told on slides [4, 7]: Slide 7 adds the meeting and announcement dates, but the main point that the board will consider a buyback was already told on slide 4."
+  }
+ ]
+}

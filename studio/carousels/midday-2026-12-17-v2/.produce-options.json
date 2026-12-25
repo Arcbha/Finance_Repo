@@ -1,26 +1,22 @@
 {
-  "step": "options",
-  "status": "waiting",
-  "problems": [
-    "option a: Seedream failed — Seedream returned HTTP 403 · check BytePlus billing and available credits."
-  ],
-  "calls": [
-    {
-      "model": "seedream",
-      "seconds": 4.2,
-      "rc": 1
-    }
-  ],
-  "retry_at": "2026-12-24T17:57:11+00:00",
-  "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/carousel.json": "2f4093e53c702ff01ad137d08265acfa492c70386affd0e8d52d7e3f452d08ba",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-17-v2-cover/cover-spec.json": "891f5652ce48c8877b341659f9c1f8c1c200a3d2e5e909f4652ab5bc0b0e66f1"
-  },
-  "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-17-v2-cover/concepts/concepts.json": null
-  },
-  "at": "2026-12-24T17:37:11+00:00",
-  "req": "build-20261224-221946-midday-2026-12-17-v2",
-  "attempt": "51635299537.1",
-  "waits": 2
+ "step": "options",
+ "status": "done",
+ "problems": [],
+ "calls": [
+  {
+   "model": "seedream",
+   "seconds": 48.7,
+   "rc": 0
+  }
+ ],
+ "inputs": {
+  "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/carousel.json": "9da55403c44289b103a5e2042a9ef4b40a52ad9c3ef4328781d78184512d9e13",
+  "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-17-v2-cover/cover-spec.json": "3cd365f33176ac968e6b0e9e5febf8f2bac87caa9c5fb280b2575374100c9600"
+ },
+ "outputs": {
+  "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-17-v2-cover/concepts/concepts.json": "edeca459b2db269a5cbe94c6721fb8bc92ebff9932409cd62ad66b1495e54ee5"
+ },
+ "at": "2026-12-25T03:33:05+00:00",
+ "req": "build-20261224-221946-midday-2026-12-17-v2",
+ "attempt": "51716934344.1"
 }

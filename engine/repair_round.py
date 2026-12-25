@@ -197,6 +197,14 @@ def line_max(lines):
     return max(len(str(x).replace("*", "")) for x in lines)
 
 
+def room(block):
+    """the characters a line of this cover block may hold: as many as its longest line has now, or as many as its width takes at its size.
+    midday-2026-12-17-v2: “whose price moves” (17) was refused beside “against a moving” (16) in a block with room for 17, and the second
+    answer, “gold that moves”, was the one the desk then refused (E-303)"""
+    w, size = block.get("w"), block.get("size")
+    return max(line_max(block["lines"]), int(w / (0.56 * size)) if isinstance(w, (int, float)) and size else 0)
+
+
 def refit(lines, count, width):
     """the same words over at most `count` lines of `width` characters, as even as they go, or None. A figure never ends a line, so
     it stays with its unit"""
@@ -210,7 +218,7 @@ def refit(lines, count, width):
     return best
 
 
-def cover_patch(s1, o, patch, sources):
+def cover_patch(s1, o, patch, sources, companies=()):
     """→ (claim / dek lines to print, why refused): shape first, then the same figure and meaning checks as any slide"""
     now = cover_lines(o)
     if not isinstance(patch, dict) or not patch or set(patch) - set(now):
@@ -218,12 +226,12 @@ def cover_patch(s1, o, patch, sources):
     for k, v in patch.items():
         if not isinstance(v, list) or not v or not all(isinstance(x, str) and x.strip() for x in v):
             return None, f"{k} must be a list of lines"
-        if len(v) > len(now[k]) or line_max(v) > line_max(now[k]):
+        if len(v) > len(now[k]) or line_max(v) > room(o[k]):
             # the 7:00 post of 24 December: a dek two characters too wide on its second line, with room on its first, was refused twice
-            laid = refit(v, len(now[k]), line_max(now[k])) if k == "dek" else None
+            laid = refit(v, len(now[k]), room(o[k])) if k == "dek" else None
             if not laid:
                 long = max((x.replace("*", "") for x in v), key=len)
-                return None, f"the new {k} does not fit where the old one stood: at most {len(now[k])} line(s) of {line_max(now[k])} " \
+                return None, f"the new {k} does not fit where the old one stood: at most {len(now[k])} line(s) of {room(o[k])} " \
                              f"characters, and ‘{long}’ has {len(long)}"
             patch = {**patch, k: laid}
             v = laid
@@ -235,6 +243,10 @@ def cover_patch(s1, o, patch, sources):
     _, why = repair.check_patch({**old, "fact": s1.get("fact")}, {k: v for k, v in new.items() if v != old[k]}, sources)
     if why:
         return None, why
+    from carousel import short_names                 # the audit's own rule, before the round is rendered: there it cost every other repair (E-301)
+    short = lambda t: short_names(companies, [(1, x) for x in t.values()], "")  # noqa: E731
+    if (cut := short(new)) and not short(old):
+        return None, re.sub(r"^slide 1: ", "", cut[0])
     import edition
 
     def wrong(t):
@@ -871,7 +883,7 @@ def request(spec, per_slide, pack, cover=None, again=None):
         if n == 1:
             now = cover_lines(cover["option"])
             rows.append({"n": 1, "findings": what, "may_change": list(now), "slide": now, "facts": fact_rows(s, pack),
-                         "line_max": {k: line_max(v) for k, v in now.items()}, "picture": cover["option"].get("alt") or ""})
+                         "line_max": {k: room(cover["option"][k]) for k in now}, "picture": cover["option"].get("alt") or ""})
             if again:
                 rows[-1].update(your_answer=again[n][0], refused=again[n][1])
             continue
@@ -1184,7 +1196,8 @@ def one_answer(spec, n, found, patch, pack, cover):
     if n == 1:
         now = cover_lines(cover["option"])
         patch = {k: v for k, v in patch.items() if v != now.get(k)} if isinstance(patch, dict) else None
-        clean, why = cover_patch(s, cover["option"], patch, [x for x in fact_rows(s, pack) + [s.get("fact")] if x])
+        clean, why = cover_patch(s, cover["option"], patch, [x for x in fact_rows(s, pack) + [s.get("fact")] if x],
+                                 (spec.get("practical") or {}).get("companies") or [])
         if why:
             return "", why
         for k, v in clean.items():

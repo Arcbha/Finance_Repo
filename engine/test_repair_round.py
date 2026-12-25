@@ -328,6 +328,19 @@ def test_a_cover_answer_that_breaks_the_rules_changes_nothing(cover, patch):
     assert before == {p.name: p.read_bytes() for p in cover.p.iterdir() if p.is_file()}
 
 
+def test_a_cover_line_that_cuts_a_company_name_costs_only_itself(cover):
+    """rehearsal of midday-2026-12-19-v2 (E-301): the render found "Vedanta" alone, and a new clip and slide 5's words went back with it"""
+    cj = cover.d / "carousel.json"
+    spec = json.loads(cj.read_text())
+    cj.write_text(json.dumps({**spec, "practical": {"companies": ["Capri Global Capital Limited"]}}))
+    read(cover, confusions=[{"slide": 1, "line": "Old owners now hold a smaller part.", "why": "part of what?"},
+                            {"slide": 2, "line": "Your slice of the company gets smaller.", "why": "which slice?"}])
+    cover.answer = {"1": {"set": {"claim": ["Now Capri *raises*", "₹3,500 crore"]}}, "2": {"set": {"copy": ["Each old share is a smaller part now."]}}}
+    got = rr.after_failure(SLUG, "review")
+    assert "'Capri' alone" in " ".join(f["what"] for f in got["left"]) and cover.option()["claim"]["lines"] == CLAIM
+    assert words(cover)[1]["copy"] == ["Each old share is a smaller part now."]
+
+
 def test_a_new_clip_is_never_bought_for_words(cover, monkeypatch):
     monkeypatch.setattr(rr, "clip_is_paid", lambda pdir: False)
     read(cover, confusions=[{"slide": 1, "line": "Old owners now hold a smaller part.", "why": "part of what?"},
@@ -1383,3 +1396,13 @@ def test_a_follow_line_nobody_follows_becomes_the_plain_one():
     assert not rr.plain_follow(s, [rr.finding("copy", "reader: “Belrise signs” — who?", 3)], "evening-2026-12-21-v3")
     assert rr.plain_follow(s, [f], "evening-2026-12-21-v3") and s["follow"] == "Follow The Rupee Magazine"
     assert not rr.plain_follow(s, [f], "evening-2026-12-21-v3")
+
+
+def test_a_cover_line_may_use_the_width_its_block_has():
+    """test 51's review (E-303): the clear line was one character over the old one's and refused; the block had room for it"""
+    o = {"claim": {"lines": ["Manappuram", "Finance lends", "against a *moving*", "gold price"], "w": 960, "size": 96}}
+    new = {"claim": ["Manappuram", "Finance lends", "against *gold*", "whose price moves"]}
+    assert rr.cover_patch({"fact": ""}, o, new, [])[0] == new
+    assert "17 characters" in rr.cover_patch({"fact": ""}, o, {"claim": ["Manappuram", "Finance lends", "against *gold*", "whose price keeps moving"]}, [])[1]
+    o["claim"].pop("w")
+    assert "16 characters" in rr.cover_patch({"fact": ""}, o, new, [])[1]

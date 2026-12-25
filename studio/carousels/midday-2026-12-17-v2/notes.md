@@ -16,10 +16,10 @@
 
 ## Structure
 
-HOOK: Manappuram Finance lends against a moving gold price
+HOOK: Manappuram Finance lends against gold that moves
 LOCK-IN (contrast): Gold could fall around 10% in the December quarter versus the September quarter.
 BODY 1 — slides 4 — insight: The loan balance doesn't fall with the gold price, so the lender's buffer shrinks.
-REHOOK 1: A rebound buys gold borrowers some breathing room.
+REHOOK 1: Today's rise gives gold borrowers some breathing room.
 BODY 2 — slides 5, 6 — insight: The risk isn't just slower lending: losses can eat into profit, while the shares can lag a rising market.
 CLOSING: Watch whether gold-loan lenders can keep growing without lending a bigger share of the gold's value.
 CTA: Follow The Rupee Magazine for more on gold loans

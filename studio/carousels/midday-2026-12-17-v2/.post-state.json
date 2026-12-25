@@ -1,0 +1,146 @@
+{
+ "counts": {
+  "full": 2
+ },
+ "decisions": [
+  {
+   "at": "2026-12-25T03:39:03+00:00",
+   "req": "build-20261224-221946-midday-2026-12-17-v2",
+   "attempt": "51716934344.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  },
+  {
+   "at": "2026-12-25T03:42:26+00:00",
+   "req": "build-20261224-221946-midday-2026-12-17-v2",
+   "attempt": "51716934344.1",
+   "action": "full",
+   "why": "most slides changed (1, 2, 3, 4, 5, 6, 7)",
+   "slides": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-25T03:40:18+00:00",
+   "req": "build-20261224-221946-midday-2026-12-17-v2",
+   "attempt": "51716934344.1",
+   "action": "full",
+   "slides": [],
+   "engine": "d45e9def6b9e",
+   "files": {
+    "01.mp4": "49cc8051bf4f8d43d14014db4b85c1895bbb55da4bef8d24ce2d07ce940737fb",
+    "02.png": "d498f5af814d16ab3ce09fbae3df5b17d09e1fadda74ef2753b66bd279e137fa",
+    "03.png": "cfcabcd824ff763166a37e5fa81d13cfcdbedfb89be9d7b7989a0ee79b0ee392",
+    "04.png": "8dc354897b8bada0e4ac847bc7bc994ce1bd3409d342f568feaab3f3c831114a",
+    "05.png": "183476273f910463afdc8d166d6ae59df4acb445cc09822ff79534ede29f18c5",
+    "06.png": "cb55b569e75f8f7a966d43a0f8da5b1b0090cc1b2d524096087d1a69da0c1e9c",
+    "07.png": "6e257857a6fb333e55b06661f70c432fc0a1b1fe97eaf7749f9e044c41a03395",
+    "08.png": "a626a23629ef3de13cded98771080d58b052ea4a422c550889e0da3241cc10cb"
+   },
+   "blocking": [
+    {
+     "id": "s2-copy-desk",
+     "slide": 2,
+     "what": "desk: Credit the forecast to JPMorgan, replace the cushion metaphor and drop the unclear coverage line."
+    },
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: Tone down \"reprieve\" for a single day's rise, and stop saying MCX sets Indian gold prices."
+    },
+    {
+     "id": "s1-copy-desk",
+     "slide": 1,
+     "what": "desk: Replace \"a moving gold price\" with plainer cover wording: the value of pledged gold keeps changing."
+    },
+    {
+     "id": "s1-animation-cover-loop",
+     "slide": 1,
+     "what": "cover loop: fail: The cushion and earring visibly rise and settle, but at the peak the earring covers the subheading's words."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T03:43:37+00:00",
+   "req": "build-20261224-221946-midday-2026-12-17-v2",
+   "attempt": "51716934344.1",
+   "action": "full",
+   "slides": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "engine": "d45e9def6b9e",
+   "files": {
+    "01.mp4": "9e7f4340b8aa54543fbc4ae5194f84bfaae8aba5435a5daa9b0ae1f161693e1d",
+    "02.png": "103b693f7186643ceda95d4b1a85f4c97cac65afcb8bb344190e37009d59a6c2",
+    "03.png": "9d8ce3f142ea26951b44b7e293b899f2d42950255fc52b65f3bdb49bdb9dfcd0",
+    "04.png": "f5a921b45b500ae4bae97fc3b75ead405acc2189291fbafb6035a542ea246969",
+    "05.png": "e896e7766a3e10fb835d071cb59d82260eb49e41151cafb07c711804428acbbb",
+    "06.png": "856c69963d094902863ffa700ddc30ab8d1b36ed50039e910d5a4d115e9132ce",
+    "07.png": "242b11fcca66eedfd19c9ad300bcc8cd81b135bfa179c156ca4243e59d7f2a6c",
+    "08.png": "a626a23629ef3de13cded98771080d58b052ea4a422c550889e0da3241cc10cb"
+   },
+   "blocking": [
+    {
+     "id": "s3-copy-repeat",
+     "slide": 3,
+     "what": "slower expected growth is told twice (slides [1, 3, 4]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s1-copy-desk",
+     "slide": 1,
+     "what": "desk: Replace the metaphor 'gold that moves' with 'gold whose price moves', so nobody pictures gold being carried."
+    },
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: No fact shows Manappuram itself got a lift; headline the gold rise and drop the repeated growth line."
+    }
+   ]
+  }
+ ],
+ "rounds": [
+  {
+   "at": "2026-12-25T03:42:26+00:00",
+   "req": "build-20261224-221946-midday-2026-12-17-v2",
+   "attempt": "51716934344.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: dek, bullets rewritten in the review's own words",
+    "slide 3: heading, dek, copy rewritten in the review's own words",
+    "slide 4: dek, copy rewritten in the review's own words",
+    "slide 5: heading, dek, bullets rewritten in the review's own words",
+    "slide 6: copy rewritten in the review's own words",
+    "slide 7: copy rewritten in the review's own words",
+    "slide 1: cover claim: “Manappuram Finance lends against a moving gold price” → “Manappuram Finance lends against gold that moves”",
+    "slide 1: a new take of the loop"
+   ],
+   "open": [],
+   "asked": true,
+   "files": {
+    "01.mp4": "9e7f4340b8aa54543fbc4ae5194f84bfaae8aba5435a5daa9b0ae1f161693e1d",
+    "02.png": "103b693f7186643ceda95d4b1a85f4c97cac65afcb8bb344190e37009d59a6c2",
+    "03.png": "9d8ce3f142ea26951b44b7e293b899f2d42950255fc52b65f3bdb49bdb9dfcd0",
+    "04.png": "f5a921b45b500ae4bae97fc3b75ead405acc2189291fbafb6035a542ea246969",
+    "05.png": "e896e7766a3e10fb835d071cb59d82260eb49e41151cafb07c711804428acbbb",
+    "06.png": "856c69963d094902863ffa700ddc30ab8d1b36ed50039e910d5a4d115e9132ce",
+    "07.png": "242b11fcca66eedfd19c9ad300bcc8cd81b135bfa179c156ca4243e59d7f2a6c",
+    "08.png": "a626a23629ef3de13cded98771080d58b052ea4a422c550889e0da3241cc10cb"
+   }
+  }
+ ]
+}

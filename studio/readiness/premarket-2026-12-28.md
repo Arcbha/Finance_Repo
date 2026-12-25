@@ -1,8 +1,8 @@
-# Readiness · premarket-2026-12-28 · 2026-12-24T12:54+05:30
+# Readiness · premarket-2026-12-28 · 2026-12-25T00:39+05:30
 
 **optimised trial** · model calls for this report: 0
 
-Deployed: `29405b4` Merge claude/project-thread-763o9t (scheduled run) (2026-12-24T07:20:52Z)
+Deployed: `e53701f` build-now: midday midday-2026-12-17-v2 (2026-12-25T00:37:42+05:30)
 
 ## Deployed pieces
 - ✓ PR 4 · execution limits (Sol/Sonnet/Opus)
@@ -50,12 +50,12 @@ Deployed: `29405b4` Merge claude/project-thread-763o9t (scheduled run) (2026-12-
 - provider missing → waiting-provider (no Sol/Claude coordinator)
 
 ## Providers
-- DeepSeek: key on · balance 6.55 USD · ok
+- DeepSeek: key on · balance 6.52 USD · ok
 - Claude tokens: configured in build-now
 - Codex: {"login": true}
 
 ## Market data
-- session 2026-12-24 · mode observe · in: Nifty 50 25296.70 (-0.90%), Sensex 82267.94 (-0.84%)
+- session 2026-12-24 · mode observe · in: Nifty 50 25280.40 (-0.96%), Sensex 82141.19 (-0.99%)
 
 ## Limits
 - plan: ['sol', 'claude-sonnet'] ≤ 2 calls, ≤ 1 turns

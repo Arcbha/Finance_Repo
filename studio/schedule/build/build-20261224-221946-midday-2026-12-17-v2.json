@@ -3,18 +3,18 @@
   "kind": "midday",
   "note": "",
   "added": "2026-12-24T22:19:46+05:30",
-  "status": "limited",
+  "status": "failed",
   "by": "chat",
   "controller_test": true,
   "why": "Test 51: test 50 again from the cover call after PR 608 (E-242, the dek moves with a re-set claim) and PR 606 (E-259, slides 6 and 7 corrected). Unpublished test post.",
   "controller_redo": "creative",
-  "started": "2026-12-24T23:06:04+05:30",
-  "attempts": 2,
+  "started": "2026-12-25T09:01:02+05:30",
+  "attempts": 6,
   "provider": "studio",
-  "retry_at": "2026-12-24T23:27:11+05:30",
-  "finished": "2026-12-24T23:07:19+05:30",
+  "retry_at": "2026-12-25T07:45:57+05:30",
+  "finished": "2026-12-25T09:13:51+05:30",
   "cost": {
-    "session_pct": 2.0,
+    "session_pct": 1.0,
     "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
@@ -22,36 +22,36 @@
     ],
     "by_account": {
       "main": {
-        "session_pct": 2.0,
+        "session_pct": 1.0,
         "weekly_pct": 0.0,
-        "minutes": 1.5
+        "minutes": 1.6
       }
     },
     "tokens": {
-      "input": 2,
-      "output": 10943,
+      "input": 8,
+      "output": 14198,
       "cache_read": 0,
-      "cache_write": 12117,
-      "total": 23062
+      "cache_write": 42280,
+      "total": 56486
     },
-    "minutes": 1.5,
+    "minutes": 1.6,
     "failovers": 0,
-    "finished": "2026-12-24T16:57:07+00:00",
+    "finished": "2026-12-25T03:43:28+00:00",
     "kind": "midday",
-    "total_pct": 3.0,
-    "runs": 2
+    "total_pct": 4.0,
+    "runs": 3
   },
   "cost_note": [
-    "Whole post, every run so far: 1 worker stages · 0 Flash calls in them · $0.00 (yardstick $0.20 a post)",
-    "This run: 0 DeepSeek request(s) · 0 tokens · about $0.000",
+    "Whole post, every run so far: 3 worker stages · 0 Flash calls in them · $0.00 (yardstick $0.20 a post)",
+    "This run: 2 DeepSeek request(s) · 1,891 tokens · about $0.000",
     "Whole post, every run so far — midday-2026-12-17-v2: DeepSeek $0.004 of $0.20 · tier normal"
   ],
   "card": {
     "build": {
       "run": "build-20261224-221946-midday-2026-12-17-v2",
       "slug": "midday-2026-12-17-v2",
-      "status": "limited",
-      "stopped": "",
+      "status": "failed",
+      "stopped": "review",
       "stages": {
         "readiness": "fresh",
         "market": "fresh",
@@ -63,36 +63,36 @@
         "creative": "fresh",
         "layout": "fresh",
         "dry": "fresh",
-        "options": "not reached",
-        "pick": "not reached",
-        "art": "not reached",
-        "render": "not reached",
-        "loop": "not reached",
-        "review": "not reached",
+        "options": "fresh",
+        "pick": "fresh",
+        "art": "fresh",
+        "render": "fresh",
+        "loop": "fresh",
+        "review": "failed",
         "certify": "not reached",
         "done": "not reached"
       },
       "began": "creative",
-      "reach": 10,
+      "reach": 15,
       "first_pass": [
-        3,
-        3
+        8,
+        9
       ],
       "use": {
-        "deepseek_calls": 0,
-        "deepseek_tokens": 0,
+        "deepseek_calls": 2,
+        "deepseek_tokens": 1891,
         "sol_calls": 0,
         "opus_calls": 1,
-        "review_calls": 0,
+        "review_calls": 2,
         "claude_pct": null,
         "codex_pct": 0,
         "commands": 0,
-        "pictures": 0,
-        "pictures_usd": 0,
-        "clips": 0,
-        "video_usd": 0,
-        "usd": 0,
-        "minutes": 1.2
+        "pictures": 8,
+        "pictures_usd": 0.158,
+        "clips": 1,
+        "video_usd": 0.0446,
+        "usd": 0.2028,
+        "minutes": 12.8
       },
       "floor": [],
       "per": {
@@ -107,13 +107,37 @@
         "dry": {
           "tokens": 0,
           "usd": 0
+        },
+        "options": {
+          "tokens": 0,
+          "usd": 0.048
+        },
+        "pick": {
+          "tokens": 0,
+          "usd": 0
+        },
+        "art": {
+          "tokens": 0,
+          "usd": 0.11
+        },
+        "render": {
+          "tokens": 0,
+          "usd": 0
+        },
+        "loop": {
+          "tokens": 0,
+          "usd": 0.0446
+        },
+        "review": {
+          "tokens": 56486,
+          "usd": 0
         }
       }
     },
     "previous": null,
     "post": {
-      "attempts": 10,
-      "tests": 6,
+      "attempts": 14,
+      "tests": 10,
       "finished": false,
       "outcome": "",
       "slugs": [
@@ -122,20 +146,20 @@
         "midday-2026-12-17-v2"
       ],
       "use": {
-        "deepseek_calls": 7,
-        "deepseek_tokens": 22265,
+        "deepseek_calls": 9,
+        "deepseek_tokens": 24156,
         "sol_calls": 6,
         "opus_calls": 4,
-        "review_calls": 6,
-        "claude_pct": 115.0,
+        "review_calls": 8,
+        "claude_pct": 116.0,
         "codex_pct": 2.0,
         "commands": 0,
-        "pictures": 9,
-        "pictures_usd": 0.192,
-        "clips": 2,
-        "video_usd": 0.1766,
-        "usd": 0.3686,
-        "minutes": 141.3
+        "pictures": 17,
+        "pictures_usd": 0.35,
+        "clips": 3,
+        "video_usd": 0.2212,
+        "usd": 0.5712,
+        "minutes": 215.7
       },
       "unknown": [
         "4 build(s) steered by an agent whose own tokens and commands",
@@ -156,8 +180,8 @@
       "started": 16,
       "usd": {
         "finished": 0,
-        "unfinished": 5.664,
-        "tests": 2.096
+        "unfinished": 5.005,
+        "tests": 2.298
       },
       "usd_per_finished": null,
       "claude_pct_per_finished": null
@@ -182,57 +206,89 @@
   "scorecard": {
     "slug": "midday-2026-12-17-v2",
     "run": "build-20261224-221946-midday-2026-12-17-v2",
-    "steps": 8,
-    "first_pass": 6,
-    "first_steps": 6,
-    "retries": 2,
+    "steps": 31,
+    "first_pass": 16,
+    "first_steps": 18,
+    "retries": 13,
     "fallbacks": 0,
     "flags": [],
     "providers": {
       "claude": {
-        "calls": 1,
-        "tokens": 23062,
-        "pct": 2.0,
+        "calls": 2,
+        "tokens": 56486,
+        "pct": 1.0,
         "usd": 0.0,
+        "unread": 0
+      },
+      "seedream": {
+        "calls": 8,
+        "tokens": 64000,
+        "pct": 0.0,
+        "usd": 0.158,
+        "unread": 0
+      },
+      "deepseek": {
+        "calls": 2,
+        "tokens": 1891,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 0
+      },
+      "seedance": {
+        "calls": 1,
+        "tokens": 44590,
+        "pct": 0.0,
+        "usd": 0.0446,
         "unread": 0
       }
     },
     "call_seconds": 94,
-    "audit": "—",
-    "cold_read": null,
-    "desk": "—",
-    "usd": 0.0,
+    "audit": "FAIL",
+    "cold_read": 3,
+    "desk": "FIX",
+    "usd": 0.203,
     "consumption": {
-      "measured": {},
-      "estimated": {},
+      "measured": {
+        "deepseek tokens": 1891,
+        "claude tokens": 56486,
+        "claude session %": 1.0,
+        "seedream tokens": 64000,
+        "seedance tokens": 44590
+      },
+      "estimated": {
+        "seedream USD": 0.158,
+        "seedance USD": 0.0446
+      },
       "unavailable": [
         "codex session % (1 reading(s))"
       ]
     },
-    "requests": "opus 1 called, not metered"
+    "requests": "deepseek 2 = 2 · opus 1 called, not metered · seedance 1 metered · seedream 8 = 8 · sonnet 2 = 2"
   },
   "post_total": {
-    "runs": 10,
-    "test_runs": 6,
+    "runs": 14,
+    "test_runs": 10,
     "finished": false,
     "phases": {
       "first-build": 7,
       "cover-selection": 1,
-      "continuation": 2
+      "continuation": 6
     },
     "unmetered_runs": 0,
     "providers": {
       "sonnet": {
-        "calls": 14,
-        "tokens": 7886316,
-        "session_pct": 72.403
+        "calls": 16,
+        "requests": 4,
+        "turns": 4,
+        "tokens": 7942802,
+        "session_pct": 73.403
       },
       "claude": {
-        "calls": 29,
-        "requests": 2,
-        "turns": 3,
-        "tokens": 39852947,
-        "session_pct": 115.0
+        "calls": 31,
+        "requests": 6,
+        "turns": 7,
+        "tokens": 39909433,
+        "session_pct": 116.0
       },
       "haiku": {
         "calls": 10,
@@ -244,7 +300,7 @@
         "turns": 6,
         "tokens": 62168,
         "session_pct": 2.0,
-        "not_read": 9
+        "not_read": 13
       },
       "opus": {
         "calls": 4,
@@ -254,17 +310,17 @@
         "session_pct": 13.0
       },
       "seedream": {
-        "calls": 9,
-        "tokens": 72000,
-        "usd": 0.192
+        "calls": 17,
+        "tokens": 136000,
+        "usd": 0.35
       },
       "claude-other": {
         "calls": 1
       },
       "seedance": {
-        "calls": 2,
-        "tokens": 176540,
-        "usd": 0.1766
+        "calls": 3,
+        "tokens": 221130,
+        "usd": 0.2212
       },
       "sol": {
         "calls": 6,
@@ -272,8 +328,8 @@
         "tokens": 62168
       },
       "deepseek": {
-        "requests": 7,
-        "tokens": 22265
+        "requests": 9,
+        "tokens": 24156
       }
     },
     "over_target": [
@@ -286,8 +342,8 @@
   },
   "tokens": {
     "lifetime": {
-      "attempts": 6,
-      "tokens": 139428,
+      "attempts": 10,
+      "tokens": 197805,
       "models": {
         "sol": {
           "calls": 6,
@@ -299,13 +355,13 @@
           "output": 10477
         },
         "deepseek": {
-          "calls": 7,
-          "requests": 7,
-          "tokens": 22265,
-          "input": 10103,
-          "cache_read": 5504,
+          "calls": 9,
+          "requests": 9,
+          "tokens": 24156,
+          "input": 10694,
+          "cache_read": 6656,
           "cache_write": 0,
-          "output": 6658
+          "output": 6806
         },
         "opus": {
           "calls": 3,
@@ -315,6 +371,15 @@
           "cache_read": 649,
           "cache_write": 32723,
           "output": 21617
+        },
+        "sonnet": {
+          "calls": 2,
+          "requests": 4,
+          "tokens": 56486,
+          "input": 8,
+          "cache_read": 0,
+          "cache_write": 42280,
+          "output": 14198
         }
       },
       "stages": {
@@ -329,21 +394,27 @@
         },
         "creative": {
           "opus": 54995
+        },
+        "review": {
+          "sonnet": 56486
+        },
+        "repair": {
+          "deepseek": 1891
         }
       },
-      "repair_tokens": 0,
+      "repair_tokens": 5586,
       "reviews": [
-        0,
+        12,
         0
       ],
-      "usd": 0.0041,
+      "usd": 1.2209,
       "commands": 0,
       "commands_unread": 0,
       "unread": 0
     },
     "since_fresh": {
-      "attempts": 3,
-      "tokens": 89792,
+      "attempts": 7,
+      "tokens": 148169,
       "models": {
         "opus": {
           "calls": 3,
@@ -364,13 +435,22 @@
           "output": 3796
         },
         "deepseek": {
-          "calls": 4,
-          "requests": 4,
-          "tokens": 13946,
-          "input": 8057,
-          "cache_read": 2432,
+          "calls": 6,
+          "requests": 6,
+          "tokens": 15837,
+          "input": 8648,
+          "cache_read": 3584,
           "cache_write": 0,
-          "output": 3457
+          "output": 3605
+        },
+        "sonnet": {
+          "calls": 2,
+          "requests": 4,
+          "tokens": 56486,
+          "input": 8,
+          "cache_read": 0,
+          "cache_write": 42280,
+          "output": 14198
         }
       },
       "stages": {
@@ -385,18 +465,28 @@
         },
         "creative": {
           "opus": 54995
+        },
+        "review": {
+          "sonnet": 56486
+        },
+        "repair": {
+          "deepseek": 1891
         }
       },
-      "repair_tokens": 0,
+      "repair_tokens": 5586,
       "reviews": [
-        0,
+        12,
         0
       ],
-      "usd": 0.0027,
+      "usd": 1.2195,
       "commands": 0,
       "commands_unread": 0,
       "unread": 0
     }
   },
-  "error": "A provider was out: options waiting option a: Seedream failed — Seedream returned HTTP 403 · check BytePlus billing and available credits.. Work is saved, only this stage runs again. Retry after 23:27 IST."
+  "kicked_at": "2026-12-25T08:53:08+05:30",
+  "role_models_used": {
+    "cold-reader": "sonnet"
+  },
+  "error": "lained.; slide 7 · reader: “gold-loan lenders may see slower growth in lending against pledged gold”: The 3% figure has no earlier growth rate repair done review failed slide 5 · reader: “Bad-loan costs could climb to 1.5%”: It does not say 1.5% of what, so I cannot tell how large the cost is.; slide 7 · reader: “Watch whether gold-loan lenders can grow without g"
 }

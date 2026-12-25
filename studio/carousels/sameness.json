@@ -257,7 +257,23 @@
     "top photo band of stacked agreement pages above headline",
     "headline and body above a full-width hangar photo of a bare fuselage frame",
     "top photo band of drawings on a factory assembly line",
-    "top photo band of a blank sheet and fountain pen on a desk"
+    "top photo band of a blank sheet and fountain pen on a desk",
+    "top photo band above headline and body",
+    "photo band of gold coins, bars and chains in a tray",
+    "full-width photo in the upper half above headline and body",
+    "dancing performer waving a long metal ribbon atop a rolled coil, on the cover",
+    "flowing ribbon wave across the cover below the dek",
+    "top photo band over headline and body",
+    "trading screens desk photo in the top band",
+    "man checking phone on a street in the top band",
+    "candlestick chart monitor in the top band",
+    "stacked metal rods in the top band",
+    "painted performer waving a long metal ribbon atop a rolled coil, cover",
+    "close crop of a rolled metal coil in the upper picture band",
+    "photo band across the upper half above headline and body",
+    "trading monitors photo band",
+    "man checking his phone photo band",
+    "stacked metal rods photo band"
    ],
    "concepts": [
     "frame",
@@ -290,7 +306,8 @@
     "gold bar on ledger",
     "real rupee coin on a gravel mountain path with chalk roll line",
     "round logo medallion under the body on slide 4",
-    "open ledger book photo at the foot with a hand turning a page (slide 2)"
+    "open ledger book photo at the foot with a hand turning a page (slide 2)",
+    "open tray of gold coins, bars and bangles"
    ],
    "concepts": [
     "coin",
@@ -649,7 +666,9 @@
     "headline over two horizontal bars on a light ground (slide 2)",
     "picture strip above headline over three-row rate list (slide 3)",
     "numbered three-row list under the headline (slide 4)",
-    "numbered three-row list"
+    "numbered three-row list",
+    "headline over a two-row ruled list on a light ground",
+    "headline over a two-row list with hairline rules"
    ],
    "concepts": [
     "block",
@@ -1010,7 +1029,9 @@
     "giant numeral bleed with percent items beside the photo (slide 5)",
     "chairman character in a red face at a factory gate pallet",
     "thin water streams running down the gate face in a looping cover",
-    "water trickling down the gate face in a looping cover"
+    "water trickling down the gate face in a looping cover",
+    "small rectangular portrait photo centred below the list",
+    "small centred portrait photo below the list"
    ],
    "concepts": [
     "disc",
@@ -2532,7 +2553,9 @@
    "name": "plain rectangular text panel across the middle or upper part of a photograph",
    "aliases": [
     "tall picture panel on the right beside text",
-    "tall picture panel beside text"
+    "tall picture panel beside text",
+    "split layout: text column beside a tall photo of two women over papers",
+    "narrow text column beside a tall photo of two women at a desk"
    ],
    "concepts": [
     "middle",
@@ -3485,7 +3508,9 @@
     "looping video cover over a scene of balloon and grass",
     "looping video cover over a photographic scene",
     "looping video cover over a miniature diorama",
-    "looping video cover of water running down the gate"
+    "looping video cover of water running down the gate",
+    "looping video cover over a studio still life",
+    "looping video cover of an illustrated scene"
    ],
    "concepts": [
     "cover",
@@ -6290,7 +6315,8 @@
     "bulleted rows divided by hairline rules under a headline",
     "bullet list divided by hairline rules under the headline",
     "three bulleted rows divided by hairline rules (slide 7)",
-    "three bullet rows divided by hairline rules"
+    "three bullet rows divided by hairline rules",
+    "headline, dek and ruled three-bullet list"
    ],
    "concepts": [
     "bullet",
@@ -9455,7 +9481,10 @@
   },
   "E1025": {
    "name": "cover headline and dek stacked above a single large object on a plain ground",
-   "aliases": [],
+   "aliases": [
+    "headline top-left above a centred object on the cover",
+    "headline and dek over a plain studio ground above the object"
+   ],
    "concepts": [
     "above",
     "cover",
@@ -9557,6 +9586,105 @@
     "overlaid",
     "photo",
     "sign"
+   ]
+  },
+  "E1034": {
+   "name": "gold jhumka earring resting on a plump velvet cushion, on cover and slide 3",
+   "aliases": [
+    "single gold jhumka earring on a tufted velvet cushion, cover and slide 3"
+   ],
+   "concepts": [
+    "cover",
+    "cushion",
+    "earr",
+    "gold",
+    "jhumka",
+    "plump",
+    "rest",
+    "velvet"
+   ]
+  },
+  "E1035": {
+   "name": "vault wall of bagged jewellery packets",
+   "aliases": [
+    "vault wall of bagged gold ornaments"
+   ],
+   "concepts": [
+    "bagg",
+    "jewellery",
+    "packet",
+    "vault",
+    "wall"
+   ]
+  },
+  "E1036": {
+   "name": "hairline-ruled bullet list",
+   "aliases": [],
+   "concepts": [
+    "bullet",
+    "hairline-rul",
+    "list"
+   ]
+  },
+  "E1037": {
+   "name": "hands typing at a keyboard before market screens",
+   "aliases": [
+    "hand typing on a keyboard before market screens"
+   ],
+   "concepts": [
+    "before",
+    "hand",
+    "keyboard",
+    "market",
+    "screen",
+    "typ"
+   ]
+  },
+  "E1038": {
+   "name": "gold chain and rings still life",
+   "aliases": [],
+   "concepts": [
+    "chain",
+    "disc",
+    "gold",
+    "life",
+    "still"
+   ]
+  },
+  "E1039": {
+   "name": "bangles and pendant chains arranged as a still life",
+   "aliases": [],
+   "concepts": [
+    "arrang",
+    "bangl",
+    "chain",
+    "life",
+    "pendant",
+    "still"
+   ]
+  },
+  "E1040": {
+   "name": "giant rolled metal coil, cropped by the frame, on slides 1 and 3",
+   "aliases": [],
+   "concepts": [
+    "coil",
+    "cropp",
+    "frame",
+    "giant",
+    "metal",
+    "roll"
+   ]
+  },
+  "E1041": {
+   "name": "text-only closing slide with logo lockup",
+   "aliases": [
+    "text-only follow slide with logo lockup"
+   ],
+   "concepts": [
+    "clos",
+    "lockup",
+    "logo",
+    "text-only"
    ]
   }
  },
@@ -11334,6 +11462,214 @@
     "top photo band of drawings on a factory assembly line",
     "top photo band of a blank sheet and fountain pen on a desk",
     "flat pale grounds changing tint from slide to slide"
+   ]
+  },
+  "midday-2026-12-17-v2": {
+   "elements": [
+    "E1034",
+    "E1025",
+    "E005",
+    "E006",
+    "E087",
+    "E090",
+    "E117",
+    "E149",
+    "E159",
+    "E165",
+    "E172",
+    "E270",
+    "E319",
+    "E320",
+    "E343",
+    "E358",
+    "E411",
+    "E416",
+    "E418",
+    "E456",
+    "E462",
+    "E484",
+    "E486",
+    "E487",
+    "E504",
+    "E505",
+    "E506",
+    "E520",
+    "E537",
+    "E541",
+    "E547",
+    "E557",
+    "E558",
+    "E563",
+    "E566",
+    "E567",
+    "E568",
+    "E582",
+    "E583",
+    "E601",
+    "E611",
+    "E619",
+    "E654",
+    "E655",
+    "E668",
+    "E719",
+    "E721",
+    "E723",
+    "E748",
+    "E758",
+    "E760",
+    "E766",
+    "E770",
+    "E782",
+    "E789",
+    "E796",
+    "E808",
+    "E837",
+    "E838",
+    "E839",
+    "E840",
+    "E849",
+    "E851",
+    "E856",
+    "E932",
+    "E936",
+    "E937",
+    "E939",
+    "E941",
+    "E944",
+    "E948",
+    "E949",
+    "E951",
+    "E953",
+    "E756",
+    "E1035",
+    "E283",
+    "E1037",
+    "E1039"
+   ],
+   "phrases": [
+    "single gold jhumka earring on a tufted velvet cushion, cover and slide 3",
+    "headline and dek over a plain studio ground above the object",
+    "photo band of gold coins, bars and chains in a tray",
+    "headline, dek and ruled three-bullet list",
+    "full-width photo in the upper half above headline and body",
+    "vault wall of bagged gold ornaments",
+    "narrow text column beside a tall photo of two women at a desk",
+    "hand typing on a keyboard before market screens",
+    "bangles and pendant chains arranged as a still life"
+   ]
+  },
+  "midday-2026-12-19-v2": {
+   "elements": [
+    "E005",
+    "E087",
+    "E090",
+    "E117",
+    "E149",
+    "E159",
+    "E165",
+    "E172",
+    "E319",
+    "E320",
+    "E343",
+    "E358",
+    "E411",
+    "E416",
+    "E418",
+    "E456",
+    "E484",
+    "E486",
+    "E487",
+    "E504",
+    "E505",
+    "E506",
+    "E520",
+    "E537",
+    "E541",
+    "E547",
+    "E557",
+    "E558",
+    "E563",
+    "E566",
+    "E567",
+    "E568",
+    "E582",
+    "E583",
+    "E611",
+    "E619",
+    "E654",
+    "E655",
+    "E719",
+    "E721",
+    "E748",
+    "E758",
+    "E760",
+    "E766",
+    "E770",
+    "E782",
+    "E789",
+    "E796",
+    "E837",
+    "E838",
+    "E839",
+    "E840",
+    "E849",
+    "E851",
+    "E856",
+    "E932",
+    "E939",
+    "E941",
+    "E944",
+    "E951",
+    "E953",
+    "E433",
+    "E039",
+    "E096",
+    "E018",
+    "E095",
+    "E106",
+    "E107",
+    "E113",
+    "E118",
+    "E249",
+    "E251",
+    "E308",
+    "E317",
+    "E482",
+    "E633",
+    "E634",
+    "E635",
+    "E636",
+    "E637",
+    "E638",
+    "E639",
+    "E640",
+    "E647",
+    "E750",
+    "E759",
+    "E761",
+    "E783",
+    "E785",
+    "E792",
+    "E806",
+    "E812",
+    "E814",
+    "E922",
+    "E924",
+    "E925",
+    "E927",
+    "E1041"
+   ],
+   "phrases": [
+    "painted performer waving a long metal ribbon atop a rolled coil, cover",
+    "looping video cover of an illustrated scene",
+    "close crop of a rolled metal coil in the upper picture band",
+    "photo band across the upper half above headline and body",
+    "headline over a two-row list with hairline rules",
+    "small centred portrait photo below the list",
+    "trading monitors photo band",
+    "man checking his phone photo band",
+    "stacked metal rods photo band",
+    "text-only follow slide with logo lockup"
    ]
   }
  }

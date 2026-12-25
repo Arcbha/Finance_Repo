@@ -2418,3 +2418,20 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: a listed test that could not be found was left out without a word, so a renamed or removed test only made its case weaker.
 - Rule: a test listed for a case has to exist. One that is missing fails the case and is named.
 - Check: engine/test_audit_cases.py.
+## E-301 · 2026-12-24 · One bad cover line threw away the whole repair
+- Symptom: a free rehearsal of midday-2026-12-19-v2 with a failing review ended needs-repair. The new cover line split "Vedanta Aluminium"; the render refused it, and slide 5's new words and the new clip were put back with it.
+- Cause: a cover answer was checked for length, figures and meaning, but its company names only at the render, where a round that touched the cover goes back whole.
+- Rule: a cover answer that cuts a company's name is refused by itself, before the cover is set again; the other repairs stand.
+- Check: engine/test_repair_round.py.
+
+## E-302 · 2026-12-25 · Finished work gave up while waiting for a top-up
+- Symptom: three test posts with words and covers done went to "failed" in the night after five waits on Seedream's HTTP 403 (no credit). Nothing would have picked them up after a top-up.
+- Cause: an empty balance was waited for like a busy server: about five hours, then the stage failed.
+- Rule: an empty balance is tried again every three hours, for five days. A refused try costs nothing.
+- Check: engine/test_provider_wait.py.
+
+## E-303 · 2026-12-25 · The repair refused the clear cover line for one character
+- Symptom: the first paid review of midday-2026-12-17-v2 asked for a plainer cover. "Against gold whose price moves" was refused, "against gold that moves" went on the cover, and the second review refused that.
+- Cause: a new cover line could hold no more characters than the longest old one, 16, although its block had room for 17 at that size.
+- Rule: a cover line may use the width its block has.
+- Check: engine/test_repair_round.py.

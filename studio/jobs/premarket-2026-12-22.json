@@ -175,13 +175,18 @@
       "stage": "blocked",
       "at": "2026-12-22T16:22:19Z",
       "note": "Cover C selected and exported (8 slides, animated cover peak 26%, mean 12.6%). Audit FAIL: Cover motion reviewed and Sameness review require a vision-capable reader; Flash cannot access images. Cold read and desk final remain held. Flash $0.053 this resume; Seedance ~$0.09."
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-25T01:32:57Z",
+      "note": "stale: dated 2026-12-22, more than 3 days old, left blocked at cover-loop (Cover C selected and exported (8 slides, animated cover peak 26%, mean 12.6%). Audit FAIL: Cover motion reviewed and Sameness review require a vision-capable reader; Flash cannot access images. Cold r)"
     }
   ],
   "command": "/premarket 2026-12-22",
   "pipeline": "carousel",
-  "status": "blocked",
+  "status": "dead",
   "stage": "cover-loop",
-  "updated": "2026-12-22T16:22:19Z",
+  "updated": "2026-12-25T01:32:57Z",
   "branch": "main",
   "where": "github",
   "agent": "engine",
@@ -223,5 +228,6 @@
     "no fresh read — run `python3 engine/cold_read.py run <slug>` after the final render"
   ],
   "next": "Final export with verified motion metrics; visual reader blocked",
-  "blocked": "Cover C selected and exported (8 slides, animated cover peak 26%, mean 12.6%). Audit FAIL: Cover motion reviewed and Sameness review require a vision-capable reader; Flash cannot access images. Cold read and desk final remain held. Flash $0.053 this resume; Seedance ~$0.09."
+  "blocked": "Cover C selected and exported (8 slides, animated cover peak 26%, mean 12.6%). Audit FAIL: Cover motion reviewed and Sameness review require a vision-capable reader; Flash cannot access images. Cold read and desk final remain held. Flash $0.053 this resume; Seedance ~$0.09.",
+  "dead_why": "stale: dated 2026-12-22, more than 3 days old, left blocked at cover-loop (Cover C selected and exported (8 slides, animated cover peak 26%, mean 12.6%). Audit FAIL: Cover motion reviewed and Sameness review require a vision-capable reader; Flash cannot access images. Cold r)"
 }

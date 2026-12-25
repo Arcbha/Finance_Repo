@@ -1,0 +1,176 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "NSE: VAML",
+   "px": 28,
+   "l": 60,
+   "r": 230,
+   "t": 132,
+   "b": 166,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.214,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Can index buying",
+   "px": 96,
+   "l": 60,
+   "r": 1020,
+   "t": 197,
+   "b": 293,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "steady Vedanta",
+   "px": 96,
+   "l": 60,
+   "r": 1020,
+   "t": 293,
+   "b": 389,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Aluminium Metal?",
+   "px": 96,
+   "l": 60,
+   "r": 1020,
+   "t": 389,
+   "b": 485,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Index trackers may buy about $320 million.",
+   "px": 44,
+   "l": 60,
+   "r": 1020,
+   "t": 517,
+   "b": 570,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Shares are down 33% since listing in June.",
+   "px": 44,
+   "l": 60,
+   "r": 1020,
+   "t": 570,
+   "b": 623,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "option-a-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 60,
+   "r": 835.921875,
+   "t": 187,
+   "b": 303,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 60,
+   "r": 369.734375,
+   "t": 283,
+   "b": 399,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 369.734375,
+   "r": 764.703125,
+   "t": 283,
+   "b": 399,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 60,
+   "r": 875.921875,
+   "t": 379,
+   "b": 495,
+   "family": "Inter",
+   "bridge": 4.5
+  }
+ ],
+ "readerIssues": []
+}

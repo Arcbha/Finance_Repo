@@ -1,0 +1,27 @@
+
+## Final · combined review (2026-12-25T03:40:17+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: f1a7be992c422656
+
+- Fix slide 2: Credit the forecast to JPMorgan, replace the cushion metaphor and drop the unclear coverage line.
+- Fix slide 3: Tone down "reprieve" for a single day's rise, and stop saying MCX sets Indian gold prices.
+- Fix slide 1: Replace "a moving gold price" with plainer cover wording: the value of pledged gold keeps changing.
+
+Why: Figures match, but slide 2 lacks clear attribution and slide 3 overstates a one-day rise.
+Cold read: FAIL — 14 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 4 fixes
+
+## Final · combined review (2026-12-25T03:43:37+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: c7fd674860051ad8
+
+- Fix slide 1: Replace the metaphor 'gold that moves' with 'gold whose price moves', so nobody pictures gold being carried.
+- Fix slide 3: No fact shows Manappuram itself got a lift; headline the gold rise and drop the repeated growth line.
+
+Why: The cover metaphor confuses, and slide 3 overstates the gold rise as a company lift.
+Cold read: FAIL — 10 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 3 fixes

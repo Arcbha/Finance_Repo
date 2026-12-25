@@ -1,0 +1,26 @@
+{
+  "step": "review",
+  "status": "failed",
+  "problems": [
+    "  slide 6 · desk: Drop the 30% figure, since a ₹349.80 close sits about 35% below ₹538. Date the close.",
+    "  slide 7 · reader: “Shareholders still await the meeting”: Read on 25 December, the 22 December meeting has already passed, so I don't know what was decided.",
+    "  slide 7 · repeat: Board to consider a share buyback told on slides [4, 7]: Slide 7 adds the meeting and announcement dates, but the main point that the board will consider a buyback was already told on slide 4."
+  ],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 60.5,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/audit.txt": "6ae3e6fe658aede789ee4df84c66a35ea3f4917c651ab10a6b02197c5e93cb6d"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/desk.md": "b390091db9027dcce9bad0b847b265884becde4cec38c10c86c32c08df1ffe96",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/cold-read.json": "90e73194799f7e13ecbfc834c658e1aaa334a1ad87821f722aafedd6055ddfdf"
+  },
+  "at": "2026-12-25T03:57:33+00:00",
+  "req": "build-20261225-090143-midday-2026-12-19-v2",
+  "attempt": "51719276434.1"
+}

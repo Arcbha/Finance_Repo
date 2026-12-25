@@ -53,10 +53,17 @@ OUTAGE = re.compile(
     r"|upstream completion unknown|completion unknown|\btimed out\b|\bTimeoutError\b|\bURLError\b|\bConnection(Refused|Reset|Aborted)?Error\b"
     r"|\bRemoteDisconnected\b|: limit$", re.I | re.M)
 WAITS_MIN = (10, 20, 40, 80, 160)      # a provider that names no reset time: about five hours in all, then the stage has failed
+CREDIT = re.compile(r"check BytePlus billing and available credits|\bHTTP 402\b|insufficient balance", re.I)
+CREDIT_MIN, CREDIT_WAITS = 180, 40    # an empty balance ends when someone tops it up: then every three hours, five days in all (E-302)
 
 
 def outage(text: str) -> bool:
     return bool(OUTAGE.search(text or ""))
+
+
+def waits_left(n: int, text: str) -> bool:
+    """may a stage wait for the n-th time?"""
+    return n <= (CREDIT_WAITS if CREDIT.search(text or "") else len(WAITS_MIN))
 
 
 def reset_file() -> Path:
@@ -73,7 +80,7 @@ def wait_until(n: int) -> str:
             return at.isoformat(timespec="seconds")
     except (OSError, ValueError):
         pass
-    return (now + timedelta(minutes=WAITS_MIN[min(n, len(WAITS_MIN)) - 1])).isoformat(timespec="seconds")
+    return (now + timedelta(minutes=WAITS_MIN[n - 1] if n <= len(WAITS_MIN) else CREDIT_MIN)).isoformat(timespec="seconds")
 
 
 def alert(slug: str, why: str) -> None:

@@ -90,6 +90,22 @@ def test_waiting_ends_after_five_tries_and_a_new_request_starts_over(ci, tmp_pat
     assert produce.run(SLUG, runner, d)[-1].status == "waiting"
 
 
+def test_an_empty_balance_waits_for_the_top_up(ci, tmp_path):
+    """24 December: four posts with their words and covers done gave up on Seedream's HTTP 403 after five hours, in the night (E-302)"""
+    d, log = tree(tmp_path), []
+    runner, state = out_at(d, "options", log, "option a: Seedream failed — Seedream returned HTTP 403 · check BytePlus billing and available credits.")
+    for n in range(9):
+        ci.setenv("GITHUB_RUN_ID", str(n))
+        row = produce.run(SLUG, runner, d)[-1]
+        assert row.status == "waiting"
+    wait = datetime.fromisoformat(row.retry_at) - datetime.now(timezone.utc)
+    assert 175 < wait.total_seconds() / 60 < 181
+    state["out"] = False
+    ci.setenv("GITHUB_RUN_ID", "10")
+    assert produce.run(SLUG, runner, d)[-1].status == "done"
+    assert not provider_ready.waits_left(41, "Seedream returned HTTP 403 · check BytePlus billing and available credits.")
+
+
 def test_the_providers_own_reset_time_is_used(ci):
     provider_ready.reset_file().write_text("2099-01-05T05:00:00+05:30\n")
     assert provider_ready.wait_until(1) == "2099-01-04T23:30:00+00:00"
