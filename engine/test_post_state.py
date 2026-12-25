@@ -10,7 +10,7 @@ import recheck
 import repair_round as rr
 from test_recheck import FIRST, GOOD, SLUG, post, run  # noqa: F401 — fixture
 
-BAD = {**GOOD, "desk": {"verdict": "FIX", "voice": "PASS", "figures": [], "fixes": [{"slide": 2, "change": "say what got smaller"}]}}
+BAD = {**GOOD, "desk": {**GOOD["desk"], "verdict": "FIX", "figures": [], "fixes": [{"slide": 2, "change": "say what got smaller"}]}}
 
 
 @pytest.fixture
@@ -237,3 +237,20 @@ def test_a_slide_the_writer_also_touched_is_looked_at(case):
     fixed = ["slide 2: dek rewritten in the review's own words", "slide 4: dek rewritten in the review's own words", "slide 4: copy rewritten"]
     post_state.repaired(case.d, "review", {"fixed": fixed, "left": [], "asked": True})
     assert 4 in post_state.decide(SLUG)["changed"]
+
+
+def test_the_sentence_on_slide_3_survives_its_own_words(case):
+    """test 57 (midday-2026-12-17-v2): slide 3 printed the review's words, the short look dropped the sentence on its picture and the post
+    the desk had passed stopped as failed (E-309)"""
+    old = {"desk": {"slide3": "A gold tray sits above the words.", "rule": "r"}}
+    new = {"desk": {"verdict": "PASS", "slide3": ""}}
+    job = {"changed": [1], "own": [3], "pictures": []}
+    assert recheck.merged(old, new, job)["desk"]["slide3"] == "A gold tray sits above the words."
+    assert not recheck.merged(old, new, {**job, "changed": [3], "own": []})["desk"].get("slide3")        # looked at again: its own answer
+
+
+def test_a_lost_sentence_on_slide_3_is_asked_for_in_the_next_look(case):
+    case.answer = {**GOOD, "desk": {**GOOD["desk"], "slide3": ""}}
+    run()
+    draw(case, 2, b"new words")
+    assert post_state.decide(SLUG)["changed"] == [2, 3]

@@ -169,3 +169,33 @@ def test_the_close_slides_sentence_may_tell_one_of_its_rows():
     row = "Bank Nifty 62,923.50 -1.37% vs open"
     assert editorial.copy_issues(["Bank Nifty lost 1.37% from its open today.", row]) == []
     assert editorial.copy_issues(["Bank Nifty lost 1.37% from its open today.", "Banks were down 1.37% by the close of trade."])
+
+
+def test_a_broken_routing_file_stops_an_edition_and_never_falls_to_the_planner(tmp_path, monkeypatch):
+    """S2 (Account 2's simplification audit, 25 Dec): enrol.py's failure used to be a warning, and the post then took the old planner
+    path. A carousel edition now exits 2 (studio_run.sh retries once, then stops); any other slug exits 1 and goes on as before"""
+    import enrol
+    (tmp_path / "studio").mkdir()
+    (tmp_path / "studio/model-routing.json").write_text("{ broken")
+    monkeypatch.setattr(enrol, "ROOT", tmp_path)
+    for slug, code in (("premarket-2099-01-05", 2), ("evening-2099-01-05", 2), ("flow-2099-01-05", 1), ("none", 1)):
+        with pytest.raises(SystemExit) as e:
+            enrol.main([slug])
+        assert e.value.code == code, slug
+
+
+def test_studio_run_stops_after_two_failed_enrolments(tmp_path):
+    """the shell side of S2: exit 2 twice → exit 1 before the market gate or any planner"""
+    import os
+    import subprocess
+    script = (ROOT / "engine/studio_run.sh").read_text()
+    head = script[:script.index("# P0-B (2026-12-21): market data")]
+    (tmp_path / "engine").mkdir()
+    (tmp_path / "engine/enrol.py").write_text("import sys; open('calls', 'a').write('x'); sys.exit(2)\n")
+    (tmp_path / "run.sh").write_text(head + "echo REACHED\n")
+    r = subprocess.run(["bash", "run.sh"], cwd=tmp_path, capture_output=True, text=True, env={"SLUG": "premarket-2099-01-05",
+                                                                                            "ENROL_RETRY_S": "0", "PATH": os.environ["PATH"]})
+    assert r.returncode == 1 and "REACHED" not in r.stdout and (tmp_path / "calls").read_text() == "xx"
+    (tmp_path / "engine/enrol.py").write_text("import sys; sys.exit(1)\n")
+    r = subprocess.run(["bash", "run.sh"], cwd=tmp_path, capture_output=True, text=True, env={"SLUG": "flow-2099-01-05", "PATH": os.environ["PATH"]})
+    assert r.returncode == 0 and "REACHED" in r.stdout

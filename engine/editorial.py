@@ -49,6 +49,10 @@ def market_issues(slug, slide, lines):
         if not isinstance(row, dict) or not re.search(r"\bF\d+\b", str(row.get("cite", ""))):
             issues.append(f"{name}: supply a cited marketMoves row")
             continue
+        if pre and row.get("levelOnly"):                 # no confirmed previous close: the level stands alone, no move (E-294)
+            if not any(name in " ".join(x.split()) and Decimal(str(row.get("value"))) in [v for v, unit in figures(x) if not unit] for x in lines):
+                issues.append(f"{name}: show {row.get('value')}")
+            continue
         base = "previousClose" if pre else "open"
         try:
             start, end = (Decimal(str(row[k]).replace(",", "")) for k in (base, "value"))

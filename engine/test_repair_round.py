@@ -1440,3 +1440,43 @@ def test_a_figure_the_desk_keeps_in_its_own_line_is_not_ordered_out(post, line, 
     got = [f for f in rr.review_findings(post.d, spec) if f["slide"] == 2]
     assert any("Say what" in f["what"] for f in got)                          # the slide keeps a finding either way
     assert any("no confirmed fact" in f["what"] for f in got) is not stays
+
+
+def dancer():
+    return {"claim": {"lines": ["Nifty slips,", "Belrise *jumps*", "by 15.6%."], "x": 60, "y": 222, "w": 800, "size": 96},
+            "dek": {"lines": ["Nifty lost 0.65% from open to close.", "Belrise had its best day since listing."], "x": 60, "y": 1130, "w": 900, "size": 44}}
+
+
+ORDER = "desk: In the cover headline and note, name the company in full: Belrise Industries, replacing the short Belrise."
+
+
+def test_code_writes_the_full_name_on_the_cover_and_measures_the_line():
+    """test 56, slide 1 of postmarket-2026-12-21-v2: the model's line was refused for 50 characters where the frame has room (E-309)"""
+    o, pack = dancer(), {"F03": {"text": "Belrise Industries closed up 15.6%."}}
+    got = rr.cover_full_name(o, [rr.finding("copy", ORDER, 1)], pack)
+    assert got["claim"] == ["Nifty slips,", "Belrise Industries", "*jumps* by 15.6%."]
+    assert got["dek"] == ["Nifty lost 0.65% from open to close.", "Belrise Industries had its best day since listing."]
+    block = rr.seat(o["dek"], "dek", got["dek"])
+    assert block["w"] <= 960 and 40 <= block["size"] < 44
+
+
+@pytest.mark.parametrize("order,fact", [
+    (ORDER, "Belrise closed up 15.6%."),                                                      # no fact holds the full name
+    (ORDER, "Belrise Industries closed up 15.6%, Belrise Holdings owns 60%."),                # two companies start with this word
+    ("desk: Say what Belrise Industries did.", "Belrise Industries closed up 15.6%.")])        # nobody asked for the full name
+def test_code_leaves_a_name_it_cannot_be_sure_of(order, fact):
+    assert rr.cover_full_name(dancer(), [rr.finding("copy", order, 1)], {"F03": {"text": fact}}) == {}
+
+
+def test_a_cover_line_too_wide_for_the_frame_is_still_refused():
+    assert rr.seat(dancer()["claim"], "claim", ["Nifty slips while Belrise Industries climbs", "by", "15.6% on the day it bought a Spanish company"]) is None
+
+
+def test_a_period_in_plain_months_is_no_lost_figure():
+    """test 54, slide 7 of midday-2026-12-17-v2: the reader asked what Q3 FY27 is, and its plain words were refused (E-309)"""
+    import repair
+    old = "In Q3 FY27, lenders may grow 3% more slowly."
+    assert repair.lost_figures(old, "Lenders may grow 3% more slowly in October to December.") == set()
+    assert repair.lost_figures(old, "Lenders may grow 3% more slowly in July to September.") == {"27"}     # another quarter
+    assert repair.lost_figures(old, "Lenders may grow more slowly in October to December.") == {"3"}
+    assert repair.lost_figures("H2 FY27 costs are 27% higher", "Costs are higher in October to March") == {"27"}

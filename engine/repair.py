@@ -91,6 +91,20 @@ def numbers(x):
     return set(n.replace(",", "") for n in NUM.findall(json.dumps(x, ensure_ascii=False)))
 
 
+# India's financial year runs April to March: "Q3 FY27" is October to December. "H2" is October to March
+SPAN = {"Q1": ("apr", "jun"), "Q2": ("jul", "sep"), "Q3": ("oct", "dec"), "Q4": ("jan", "mar"), "H1": ("apr", "sep"), "H2": ("oct", "mar")}
+PERIOD = re.compile(r"\b(?P<part>Q[1-4]|H[12])[ -]?FY ?(?:20)?\d\d\b")
+
+
+def lost_figures(old, new):
+    """the figures of the old words the new ones no longer print. A period code told in its own months ("Q3 FY27" → "October to December")
+    is the same period in plain words, not a lost figure; other months leave it lost (E-309)"""
+    said = json.dumps(new, ensure_ascii=False)
+    months = [tuple(x[:3].lower() for x in m) for m in re.findall(r"\b((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*)(?: ?[–-] ?| to | and )([A-Z][a-z]{2,})\b", said)]
+    plain = PERIOD.sub(lambda m: "" if SPAN[m["part"]] in months else m[0], json.dumps(old, ensure_ascii=False))
+    return numbers(plain) - numbers(new)
+
+
 def figures(text):
     """{(sign, currency, number, unit)} — a figure keeps its sign, currency and unit"""
     out = set()
@@ -168,7 +182,7 @@ def check_patch(s, patch, sources, unlock=(), drop=(), shorter=False):
         if k in (s.get("lockedCopy") or {}) and v != s.get(k):
             if k not in unlock:
                 return None, f"field {k!r} is locked"
-            if numbers(s.get(k)) - numbers(v) - set(drop):
+            if lost_figures(s.get(k), v) - set(drop):
                 return None, f"field {k!r} lost a figure"
         if k == "copy" and (not isinstance(v, list) or not v or not (len(v) == len(s.get(k) or []) or shorter and len(v) < len(s.get(k) or []))
                             or not all(isinstance(line, str) and line.strip() for line in v)):
