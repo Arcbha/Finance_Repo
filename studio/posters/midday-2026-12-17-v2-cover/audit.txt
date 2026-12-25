@@ -11,10 +11,10 @@
 ✓ Credit: no photo
 ✓ Size 4:5: 1080×1350
 ✓ One focal point: 0 data-hero
-✓ Depth (not flat): flat 45% · cinema 3.41
+✓ Depth (not flat): flat 43% · cinema 3.42
 ✓ Grid crop: all text ≥ 54 px from the sides
 ✓ Carousel chrome zones: top bar + footer left to the carousel
-◦ Cover budget: 18 words · 7 groups  → taste signal: fix it or say in notes.md why the poster is better without it · studio/COVER-PLAYBOOK.md §6: ≤ 12 words in ≤ 3 groups (cards and object print as data-t=object)
+◦ Cover budget: 19 words · 7 groups  → taste signal: fix it or say in notes.md why the poster is better without it · studio/COVER-PLAYBOOK.md §6: ≤ 12 words in ≤ 3 groups (cards and object print as data-t=object)
 ◦ Cover test: missing/low: claim, tension, focal, oneThing, gap, typePx ? (≥ 120), contrast ? (≥ 7), score 0/5  → taste signal: fix it or say in notes.md why the poster is better without it · studio/COVER-PLAYBOOK.md — the carousel copies this block into its coverTest
 ◦ Cover story: missing: story.news, story.shows, story.why, story.mode (literal|metaphor|mix)  → taste signal: fix it or say in notes.md why the poster is better without it · studio/COVER-PLAYBOOK.md §8: the cover's picture comes from the news that follows; references lend the treatment only
 ✓ Cover route: None · last: midday-2026-12-21-cover abstract, evening-2026-12-21-cover direct
@@ -23,4 +23,4 @@
 ◦ Data becomes a world: missing: place, number, headline, no concept invented from the story alone (concepts[].from = "story")  → taste signal: fix it or say in notes.md why the poster is better without it · COVER-PLAYBOOK §10: the artist invents the picture from the story's own numbers — coverTest.world {place: what the market/company is in this picture, number: the headline number drawn as a physical thing, props: the other news as objects, headline: how the picture alone tells the claim} and ≥ 1 concept made from the story with no reference
 ◦ Taste references: none  → taste signal: fix it or say in notes.md why the poster is better without it · learn mode starts from ≥ 1 studied reference card (references/index.json, tag poster) or an image path
 ◦ New move: none declared  → taste signal: fix it or say in notes.md why the poster is better without it · every poster adds one move no earlier poster used (python3 engine/poster.py check <slug>), listed in moves[]
-✓ Rotation: vs postmarket-2026-12-21-v2-cover: different
+✓ Rotation: vs midday-2026-12-20-v2-cover: different
