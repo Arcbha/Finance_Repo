@@ -584,7 +584,8 @@ def stated(text, source):
 # a sentence of the article that can't stand alone on a slide or in a fact table
 ALONE = re.compile(r"(?i)^(?:it|its|they|their|he|she|his|her|this|that|these|those|such|and|but|also|however|meanwhile|here|there|if so|the (?:company|firm|group|stock|move|development|deal|former|latter)s?)\b|"
                    r"\b(?:I|we|our|us|you|your|my)\b|\b(?:today|yesterday|tomorrow|tonight|(?:last|this|next) (?:week|month|quarter|year)|earlier|so far|(?:mon|tues|wednes|thurs|fri|satur|sun)day)\b|"
-                   r"\b(?:read|click|subscribe|disclaimer|advert\w*|recommendations?|investors? should|should (?:you|investors))\b|\?|"
+                   r"\b(?:read|click|subscribe|disclaimer|recommendations?|investors? should|should (?:you|investors))\b|\?|"
+                   r"(?<![a-z] )\badvert\w*|"     # the page's "Advertisement", never "according to a newspaper advertisement by the company" (E-334)
                    r"\b(?:Economic Times|ET|Mint|Livemint|Moneycontrol|Reuters|Bloomberg|CNBC|PTI|Business Standard)\b(?! Emerging)")
 GLUED = re.compile(r"[a-z]{3,}[.”\"]?(?:The|It|In|This|What|How|Also|On|For|Is|Are|Last)\b|[.!?][”\"]?[A-Z]")
 
