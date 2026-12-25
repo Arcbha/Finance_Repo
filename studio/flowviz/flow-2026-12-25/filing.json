@@ -1,0 +1,84 @@
+{
+ "by": "flow-build",
+ "name": "Adani Enterprises",
+ "symbol": "ADANIENT",
+ "pack": {
+  "symbol": "ADANIENT",
+  "basis": "consolidated",
+  "unit": "₹ crore",
+  "source": {
+   "name": "Screener.in · ADANIENT · quarterly results (consolidated)",
+   "url": "https://www.screener.in/company/ADANIENT/consolidated/#quarters"
+  },
+  "quarters": {
+   "Sep 2026": {
+    "revenue": 37216.0,
+    "expenses": 31707.0,
+    "expense_lines": {
+     "Material Cost": 24077.0,
+     "Employee Cost": 1098.0,
+     "Other Expenses": 6532.0
+    },
+    "operating_profit": 5509.0,
+    "other_income": 807.0,
+    "interest": 2296.0,
+    "depreciation": 2018.0,
+    "pbt": 2002.0,
+    "net_profit": 1221.0,
+    "per_100": {
+     "expenses": 85.2,
+     "Material Cost": 64.7,
+     "Employee Cost": 3.0,
+     "Other Expenses": 17.6,
+     "operating_profit": 14.8,
+     "net_profit": 3.3
+    }
+   },
+   "Sep 2025": {
+    "revenue": 21249.0,
+    "expenses": 17942.0,
+    "expense_lines": {
+     "Material Cost": 10136.0,
+     "Employee Cost": 898.0,
+     "Other Expenses": 6909.0
+    },
+    "operating_profit": 3307.0,
+    "other_income": 4179.0,
+    "interest": 1711.0,
+    "depreciation": 1377.0,
+    "pbt": 4398.0,
+    "net_profit": 3414.0,
+    "per_100": {
+     "expenses": 84.4,
+     "Material Cost": 47.7,
+     "Employee Cost": 4.2,
+     "Other Expenses": 32.5,
+     "operating_profit": 15.6,
+     "net_profit": 16.1
+    }
+   }
+  },
+  "latest": "Sep 2026"
+ },
+ "filing": {
+  "unit": "crore",
+  "page": 8,
+  "column": 1,
+  "quarters": {
+   "Sep 2026": {
+    "revenue": 37215.62,
+    "staff": 1098.04,
+    "depreciation": 2017.6,
+    "pbt": 2002.02,
+    "net_profit": 1220.99,
+    "finance": 2296.42,
+    "total_expenses": 36021.09,
+    "other_income": 807.49,
+    "materials": 24076.93
+   }
+  },
+  "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/6bae5601-0b61-4304-9d0a-b849f2aa7b17.pdf",
+  "read": "text and scan"
+ },
+ "tried": []
+}
