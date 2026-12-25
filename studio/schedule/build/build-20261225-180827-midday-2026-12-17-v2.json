@@ -1,10 +1,13 @@
 {
- "slug": "midday-2026-12-17-v2",
- "kind": "midday",
- "note": "",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-25T18:08:27+05:30",
- "status": "pending",
- "why": "Validation, gold loans (unpublished): E-342, the review's own slide 3 line is printed and the cover's Overweight goes to the writer with its plain words. Rehearsed free: one words call, one look."
+  "slug": "midday-2026-12-17-v2",
+  "kind": "midday",
+  "note": "",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-25T18:08:27+05:30",
+  "status": "running",
+  "why": "Validation, gold loans (unpublished): E-342, the review's own slide 3 line is printed and the cover's Overweight goes to the writer with its plain words. Rehearsed free: one words call, one look.",
+  "started": "2026-12-25T18:30:35+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
