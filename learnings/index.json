@@ -1,11 +1,11 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 4,
+  "ACCEPTED": 5,
   "CLOSED": 10,
   "DEFERRED": 4,
   "IMPLEMENTED": 7,
-  "REVIEWED": 7,
+  "REVIEWED": 6,
   "SUBMITTED": 2,
   "WITHDRAWN": 1
  },
@@ -694,15 +694,17 @@
    "title": "Bought slide pictures can hold invented words and prices",
    "area": "engine/carousel.py",
    "priority": "P1",
-   "status": "REVIEWED",
+   "status": "ACCEPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
-   "prs": [],
+   "decision": "ACCEPTED",
+   "reason": "Report first, as proposed: slide_build.lettering reads each bought slide picture whose order asks for no text, prints it and keeps picture-text.json (PR 690, E-338). The replacement purchase waits for measured reports on new pictures.",
+   "prs": [
+    690
+   ],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T19:48:44+00:00",
-   "updated_at": "2026-12-25T20:00:04+00:00",
+   "updated_at": "2026-12-25T20:12:51+00:00",
    "revision": 1,
    "key": "43a1d859c7079157",
    "files": {
@@ -720,6 +722,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-25T20:00:04+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ACCEPTED",
+     "at": "2026-12-25T20:12:51+00:00",
      "by": "account-1"
     }
    ]

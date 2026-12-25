@@ -7,6 +7,16 @@
    "key": "43a1d859c7079157",
    "reason": "Sent to the thread: Optimise Sol, Sonnet and Opus usage",
    "finding_commit": "eda454df4c9ecfd8685ea72d4e0833e639b41154"
+  },
+  {
+   "at": "2026-12-25T20:12:51+00:00",
+   "status": "ACCEPTED",
+   "key": "43a1d859c7079157",
+   "reason": "Report first, as proposed: slide_build.lettering reads each bought slide picture whose order asks for no text, prints it and keeps picture-text.json (PR 690, E-338). The replacement purchase waits for measured reports on new pictures.",
+   "finding_commit": "f7a198b1368eed75347cdedba3a2da2eef7254a5",
+   "reproduced": "419 saved pictures on main: 10 flagged, 9 real lettering (your 8 plus midday-2026-12-18 slide 3), 1 texture (premarket-2026-12-09 slide 5m).",
+   "overlap": "same module as the clip check (PR 690)",
+   "pr": "690"
   }
  ]
 }
