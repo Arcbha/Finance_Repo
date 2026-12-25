@@ -1,10 +1,13 @@
 {
- "slug": "midday-2026-12-19-v2",
- "kind": "midday",
- "note": "",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-25T19:20:33+05:30",
- "status": "pending",
- "why": "Validation, Vedanta Aluminium (unpublished): E-344. Prints the review's own three lines, then one look at those slides. Rehearsed free, picture sources included."
+  "slug": "midday-2026-12-19-v2",
+  "kind": "midday",
+  "note": "",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-25T19:20:33+05:30",
+  "status": "running",
+  "why": "Validation, Vedanta Aluminium (unpublished): E-344. Prints the review's own three lines, then one look at those slides. Rehearsed free, picture sources included.",
+  "started": "2026-12-25T19:38:21+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
