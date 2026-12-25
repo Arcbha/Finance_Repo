@@ -3,11 +3,10 @@
  "totals": {
   "ACCEPTED": 3,
   "ADAPTED": 1,
-  "CLOSED": 18,
+  "CLOSED": 24,
   "DEFERRED": 6,
   "IMPLEMENTED": 2,
   "REVIEWED": 1,
-  "VERIFIED": 6,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -16,8 +15,8 @@
    "title": "A bought cover clip can invent lettering and scenery that no check names",
    "area": "engine/poster.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Read, then written anew in engine/clip_invention.py with the same method; wired as a report line and loop.json 'invents', no stop (PR 690, E-337).",
    "prs": [
@@ -26,7 +25,7 @@
    "outcome": "report line and loop.json invents",
    "related": "A1-20261225-name-invented-text-or-scenery-in-a-bought-cover-clip",
    "submitted_at": "2026-12-25T19:03:13+00:00",
-   "updated_at": "2026-12-25T20:54:39+00:00",
+   "updated_at": "2026-12-25T21:00:55+00:00",
    "revision": 1,
    "key": "4282053fd72da8d5",
    "files": {
@@ -66,6 +65,11 @@
      "status": "VERIFIED",
      "at": "2026-12-25T20:54:39+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-25T21:00:55+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -74,8 +78,8 @@
    "title": "A busy cover can never pass because its Swipe word has no way out",
    "area": "engine/autofix.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Same cause found and fixed independently before the finding arrived: when the best approved ink on the cover's foot reads below 3:1, swipe is set false, in autofix.py and slide_fields.py (E-399).",
    "prs": [
@@ -84,7 +88,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T19:56:41+00:00",
-   "updated_at": "2026-12-25T20:55:09+00:00",
+   "updated_at": "2026-12-25T21:00:55+00:00",
    "revision": 1,
    "key": "e44454ef83b78c0f",
    "files": {
@@ -123,6 +127,11 @@
      "status": "VERIFIED",
      "at": "2026-12-25T20:55:09+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-25T21:00:55+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -347,8 +356,8 @@
    "title": "A reader's question about one word stops a post when its headline is locked and the slide is full",
    "area": "engine/repair_round.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Solved another way: the review's own line is kept and gets back what a yield is. The reserve patch is not needed",
    "prs": [
@@ -357,7 +366,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T20:20:40+00:00",
-   "updated_at": "2026-12-25T20:55:05+00:00",
+   "updated_at": "2026-12-25T21:00:55+00:00",
    "revision": 2,
    "key": "9acdccba8b3da0f7",
    "files": {
@@ -395,6 +404,11 @@
      "status": "VERIFIED",
      "at": "2026-12-25T20:55:05+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-25T21:00:55+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -818,8 +832,8 @@
    "title": "Bought slide pictures can hold invented words and prices",
    "area": "engine/carousel.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Report first, as proposed: slide_build.lettering reads each bought slide picture whose order asks for no text, prints it and keeps picture-text.json (PR 690, E-338). The replacement purchase waits for measured reports on new pictures.",
    "prs": [
@@ -828,7 +842,7 @@
    "outcome": "report line and picture-text.json",
    "related": null,
    "submitted_at": "2026-12-25T19:48:44+00:00",
-   "updated_at": "2026-12-25T20:54:36+00:00",
+   "updated_at": "2026-12-25T21:00:55+00:00",
    "revision": 1,
    "key": "43a1d859c7079157",
    "files": {
@@ -862,6 +876,11 @@
      "status": "VERIFIED",
      "at": "2026-12-25T20:54:36+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-25T21:00:55+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -1679,15 +1698,15 @@
    "title": "The flow reel joins two large costs into one band called etc",
    "area": "engine/flow_build.py",
    "priority": "P3",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Both points right. E-390: two bands unless one is under ₹1; year-ago figures use the same base. Commit ad7101e2 is waiting for its merge; Vodafone Idea is rebuilt as flow-2026-12-25-v6.",
    "prs": [],
    "outcome": "flow-2026-12-25-v6 (Vodafone Idea) passed first time, with depreciation (46.3) and interest and other (45.9) as separate bands",
    "related": null,
    "submitted_at": "2026-12-25T19:05:34+00:00",
-   "updated_at": "2026-12-25T20:55:02+00:00",
+   "updated_at": "2026-12-25T21:00:55+00:00",
    "revision": 1,
    "key": "c58ca10b4cf83fed",
    "files": {},
@@ -1716,6 +1735,11 @@
      "status": "VERIFIED",
      "at": "2026-12-25T20:55:02+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-25T21:00:55+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -1806,8 +1830,8 @@
    "title": "The likeness check compares posts with a list that stopped growing",
    "area": "engine/carousel.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Revision 2's rule taken in PR 685: in window_ids a saved link counts only where one of the post's own phrases names that shape; test added (a real repeated look still rests).",
    "prs": [
@@ -1816,7 +1840,7 @@
    "outcome": "list written on every pass and backfilled; shape links windowed and named; old merges redone once",
    "related": null,
    "submitted_at": "2026-12-25T18:28:06+00:00",
-   "updated_at": "2026-12-25T20:54:33+00:00",
+   "updated_at": "2026-12-25T21:00:55+00:00",
    "revision": 2,
    "key": "42b29f0639663780",
    "files": {
@@ -1860,6 +1884,11 @@
      "status": "VERIFIED",
      "at": "2026-12-25T20:54:33+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-25T21:00:55+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -1974,6 +2003,78 @@
      "by": "account-1"
     }
    ]
+  }
+ ],
+ "assignments": [
+  {
+   "id": "A1-20261225-company-owner-check-from-one-list-of-entities-per-article",
+   "title": "Company-owner check from one list of entities per article",
+   "area": "engine/fig_meaning.py",
+   "priority": "P1",
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261225-the-figure-check-takes-a-nearby-capitalised-word-as-the-owne",
+   "assigned_at": "2026-12-25T18:13:22+00:00"
+  },
+  {
+   "id": "A1-20261225-inventory-of-dead-switches-and-tools-only-scripts",
+   "title": "Inventory of dead switches and tools-only scripts",
+   "area": "studio/model-routing.json",
+   "priority": "P3",
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261225-six-settings-and-two-scripts-that-nothing-in-the-engine-uses",
+   "assigned_at": "2026-12-25T18:16:44+00:00"
+  },
+  {
+   "id": "A1-20261225-name-invented-text-or-scenery-in-a-bought-cover-clip",
+   "title": "Name invented text or scenery in a bought cover clip",
+   "area": "engine/poster.py",
+   "priority": "P1",
+   "status": "DONE",
+   "owner": null,
+   "finding": "A2-20261225-a-bought-cover-clip-can-invent-lettering-and-scenery-that-no",
+   "assigned_at": "2026-12-25T18:16:34+00:00"
+  },
+  {
+   "id": "A1-20261225-one-word-check-for-drafts-plans-and-saved-posts",
+   "title": "One word check for drafts, plans and saved posts",
+   "area": "engine/copy_contract.py",
+   "priority": "P2",
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261225-the-draft-word-check-misses-faults-the-saved-post-check-refu",
+   "assigned_at": "2026-12-25T18:16:42+00:00"
+  },
+  {
+   "id": "A1-20261225-read-the-first-days-of-the-wake-trial",
+   "title": "Read the first days of the wake trial",
+   "area": "tools/wake-trial/trial_report.py",
+   "priority": "P2",
+   "status": "ASSIGNED",
+   "owner": "account-2",
+   "finding": null,
+   "assigned_at": "2026-12-25T18:16:47+00:00"
+  },
+  {
+   "id": "A1-20261225-rehearse-later-stages-for-a-post-that-was-never-rendered",
+   "title": "Rehearse later stages for a post that was never rendered",
+   "area": "engine/rehearse.py",
+   "priority": "P1",
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261225-a-post-that-was-never-rendered-can-be-rehearsed-to-the-end",
+   "assigned_at": "2026-12-25T18:16:36+00:00"
+  },
+  {
+   "id": "A1-20261225-step-rows-miss-model-calls-that-the-receipts-count",
+   "title": "Step rows miss model calls that the receipts count",
+   "area": "engine/run_report.py",
+   "priority": "P2",
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261225-deepseek-calls-the-receipts-count-have-no-step-row-or-a-row",
+   "assigned_at": "2026-12-25T18:16:39+00:00"
   }
  ]
 }
