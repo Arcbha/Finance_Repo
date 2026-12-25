@@ -14,6 +14,16 @@
    "key": "dbb417ea4508b761",
    "reason": "Taken as sent; in PR 693, not merged yet. 159 of 159 replay checks pass with it",
    "finding_commit": "f72a68341e044bbfa57e39df9c0e8ece6c0cb3d8"
+  },
+  {
+   "at": "2026-12-25T21:38:02+00:00",
+   "status": "IMPLEMENTED",
+   "key": "dbb417ea4508b761",
+   "reason": "Taken as sent; error entries E-410 to E-413",
+   "finding_commit": "7d0d86bc31b0fc202acae716a49d2a7d7e9d6ceb",
+   "pr": "693",
+   "commit": "7cf5e92c",
+   "outcome": "No paid build has used it yet"
   }
  ]
 }
