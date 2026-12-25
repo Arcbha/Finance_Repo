@@ -1,0 +1,315 @@
+{
+  "slug": "midday-2026-12-25-v3",
+  "slides": [
+    {
+      "type": "cover",
+      "component": "HOOK",
+      "cite": "F01",
+      "who": "its shareholders",
+      "dek": "The listed TVS Group company faces a rule breach allegation that its shareholders need to understand.",
+      "picture": {
+        "subject": "Sundaram-Clayton Ltd premises with signage out of frame",
+        "kind": "place",
+        "why": "Shows the listed company at the centre of the notice."
+      },
+      "title": "How long did Sundaram-Clayton Ltd’s payroll arrangement last?",
+      "sub": "The listed TVS Group company faces a rule breach allegation that its shareholders need to understand.",
+      "fact": "F01 | The Securities and Exchange Board of India has told Sundaram-Clayton Ltd, a TVS Group company, that it broke listing rules by enrolling an executive from TVS Motor Co.'s payroll for 15 months as its company secretary. | Sundaram-Clayton Ltd investors and TVS Group shareholders | S01 | — | OK · values 01 1 15",
+      "layout": "centered-poster",
+      "medium": "photo"
+    },
+    {
+      "type": "clip",
+      "component": "LOCK-IN",
+      "cite": "F01",
+      "who": "Sundaram-Clayton Ltd investors",
+      "dek": "Sundaram-Clayton Ltd investors face a listing rules allegation. The employment agreement came later.",
+      "block": "para",
+      "copy": [
+        "Sebi says the TVS Group company ran a payroll lapse of 15 months."
+      ],
+      "picture": {
+        "subject": "The Sundaram-Clayton foundry floor in Chennai, with cast metal parts on a rack",
+        "kind": "place",
+        "why": "The regulator's listing-rules notice concerns this TVS Group company, so the picture shows the company's real plant.",
+        "medium": "photograph"
+      },
+      "heading": "Sebi flags Sundaram-Clayton Ltd’s secretary appointment",
+      "fact": "F01 | The Securities and Exchange Board of India has told Sundaram-Clayton Ltd, a TVS Group company, that it broke listing rules by enrolling an executive from TVS Motor Co.'s payroll for 15 months as its company secretary. | Sundaram-Clayton Ltd investors and TVS Group shareholders | S01 | — | OK · values 01 1 15",
+      "slot": "data",
+      "kind": "number",
+      "openLine": "The employment agreement came later.",
+      "pays": "Pins down how long the secretary was on another company’s payroll.",
+      "artFact": "TVS Motor Co. premises without visible signage: Shows the company whose payroll the secretary was on.",
+      "layout": "split-horizontal",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Sebi flags Sundaram-Clayton Ltd’s secretary appointment",
+        "dek": "Sundaram-Clayton Ltd investors face a listing rules allegation. The employment agreement came later."
+      },
+      "blockFixed": true,
+      "kicker": "Sebi notice",
+      "art": "Sundaram-Clayton foundry floor in Chennai, cast metal brake drums and aluminium parts stacked on a steel rack, warm overhead industrial light, wide shot, real factory ground. No readable text, no numbers, no names, no logos.",
+      "motif": "paper notice pinned to a foundry column",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "REHOOK 1",
+      "cite": "F05",
+      "who": "its shareholders",
+      "dek": "The missing employment agreement matters to its shareholders because Dev Kishan had already served as secretary.",
+      "block": "para",
+      "copy": [
+        "Sebi's notice records that the company paid Kishan until March 2026.",
+        "An employment agreement with Sundaram-Clayton Ltd arrived on 29 March."
+      ],
+      "picture": {
+        "subject": "A company secretary's desk in an Indian office with a plain desk diary and fountain pen",
+        "kind": "place",
+        "why": "The slide is about the secretary's employment terms, so the picture shows where the secretary works.",
+        "medium": "photograph"
+      },
+      "heading": "Sundaram-Clayton Ltd had no agreement with Kishan until 29 March",
+      "fact": "F05 | Paid Kishan’s salary until March 2026, and that no employment agreement existed between Kishan and Sundaram-Clayton until 29 March. | Sundaram-Clayton shareholders and TVS Motor Corp. shareholders | S01 | — | OK · values 01 05 1 2026 29 5",
+      "slot": "signature-follow",
+      "follow": "Follow The Rupee Magazine to see how boards appoint company secretaries.",
+      "line": "Follow The Rupee Magazine",
+      "kind": "sentence",
+      "openLine": "The agreement did not settle how the board brought him back.",
+      "pays": "Dates the employment agreement gap.",
+      "artFact": "An empty chair in a boardroom: Represents the employment agreement that was missing.",
+      "textOn": "plate",
+      "layout": "full-bleed-caption",
+      "medium": "3d",
+      "lockedCopy": {
+        "heading": "Sundaram-Clayton Ltd had no agreement with Kishan until 29 March",
+        "dek": "The missing employment agreement matters to its shareholders because Dev Kishan had already served as secretary."
+      },
+      "blockFixed": true,
+      "kicker": "Payroll and agreement",
+      "art": "Close view of an Indian company secretary's desk, leather diary, fountain pen, file folders stacked, late afternoon window light, shallow depth of field, real office ground. No readable text, no numbers, no names, no logos.",
+      "motif": "paper notice pinned to a foundry column",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "reword": {
+        "dek": [
+          "a dek sentence of 18 words (≤ 16: a child reads it in one breath)"
+        ]
+      },
+      "component": "BODY 1",
+      "cite": "F03",
+      "who": "its shareholders",
+      "dek": "Sebi’s notice tells its shareholders the board did not ask its appointments and pay committee for a recommendation.",
+      "block": "para",
+      "copy": [
+        "The appointment process is under scrutiny while the regulator considers action."
+      ],
+      "picture": {
+        "subject": "Sundaram-Clayton Ltd’s boardroom without any readable material",
+        "kind": "literal",
+        "why": "Shows the setting for the board process described in the notice."
+      },
+      "heading": "Sundaram-Clayton Ltd reinstated Kishan on 30 March 2026",
+      "fact": "F03 | The Sebi notice said the board did not seek the nomination and remuneration committee's recommendation when it reinstated Dev Kishan on 30 March 2026. | Sundaram-Clayton board and shareholders | S01 | — | OK · values 01 03 1 2026 3 30",
+      "kind": "steps",
+      "openLine": "The appointment process is under scrutiny while the regulator considers action.",
+      "pays": "Identifies the recommendation the board did not seek.",
+      "artFact": "Sundaram-Clayton Ltd’s boardroom without any readable material: Shows the setting for the board process described in the notice.",
+      "layout": "split-vertical",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Sundaram-Clayton Ltd reinstated Kishan on 30 March 2026"
+      },
+      "blockFixed": true
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F04",
+      "who": "its shareholders",
+      "dek": "For now, its shareholders have a proposal, not an order removing Dev Kishan.",
+      "block": "para",
+      "copy": [
+        "Sebi may start proceedings under the Sebi Act, the regulator’s law.",
+        "Those could direct Dev Kishan’s removal from the company secretary post."
+      ],
+      "picture": {
+        "subject": "A regulator's hearing room in Mumbai with chairs and a long table before a session",
+        "kind": "place",
+        "why": "The notice comes from the market regulator, so the picture shows the room where such proceedings are heard.",
+        "medium": "photograph"
+      },
+      "heading": "Sundaram-Clayton Ltd gets 60 days to seek settlement",
+      "fact": "F04 | Sebi said it may start proceedings under the Sebi Act, \"inter-alia directing removal of Shri PD Dev Kishan\" from the post of company secretary, even as it gave Sundaram-Clayton 60 days to apply for a settlement. | Sundaram-Clayton shareholders and the company secretary | S01 | — | OK · values 01 04 1 4 60",
+      "kind": "document",
+      "openLine": "Possible removal concerns the secretary’s post, not the board seat a director later left.",
+      "pays": "Shows why the proposed action is not a final removal order.",
+      "artFact": "The securities regulator’s office exterior without visible signs: Identifies the body considering action without showing the notice.",
+      "layout": "split-vertical",
+      "medium": "archive",
+      "lockedCopy": {
+        "heading": "Sundaram-Clayton Ltd gets 60 days to seek settlement",
+        "dek": "For now, its shareholders have a proposal, not an order removing Dev Kishan."
+      },
+      "blockFixed": true,
+      "kicker": "Settlement window",
+      "art": "An Indian market regulator's hearing room in Mumbai, long wooden table, empty chairs, blinds half drawn, cool daylight, quiet documentary mood, real interior ground. No readable text, no numbers, no names, no logos.",
+      "motif": "paper notice pinned to a foundry column",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F07",
+      "who": "its shareholders",
+      "dek": "On Thursday, 24 December, he blamed Lakshmi Venu for weak performance, giving its shareholders his account.",
+      "block": "para",
+      "copy": [
+        "R.",
+        "Anandakrishnan was a non-executive, non-independent director of the company.",
+        "Lakshmi Venu became Sundaram-Clayton's managing director in May 2022."
+      ],
+      "picture": {
+        "subject": "Sundaram-Clayton's boardroom table and windows in Chennai",
+        "kind": "place",
+        "why": "The director resigned from this company's board, so the picture shows the boardroom he left.",
+        "medium": "photograph"
+      },
+      "heading": "Sundaram-Clayton Ltd director R. Anandakrishnan resigns",
+      "fact": "F07 | R. Anandakrishnan, a non-executive, non-independent director of Sundaram-Clayton, resigned on Thursday, 24 December 2026, blaming Lakshmi Venu for what he called the company's subdued performance. | Sundaram-Clayton shareholders and board | S01 | — | OK · values 01 07 1 2026 24 7 2022",
+      "kind": "photo",
+      "pays": "Identifies the director who left and separates his criticism from an earnings finding.",
+      "artFact": "R. Anandakrishnan in an uncaptioned portrait: Shows the director who resigned and made the criticism.",
+      "layout": "quote-portrait",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Sundaram-Clayton Ltd director R. Anandakrishnan resigns",
+        "dek": "On Thursday, 24 December, he blamed Lakshmi Venu for weak performance, giving its shareholders his account."
+      },
+      "blockFixed": true,
+      "kicker": "Director resigns",
+      "art": "Sundaram-Clayton boardroom in Chennai, polished long table, leather chairs, tall windows with green trees, soft morning light, wide angle, real interior ground. No readable text, no numbers, no names, no logos.",
+      "motif": "paper notice pinned to a foundry column",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "CLOSING",
+      "cite": "F06",
+      "who": "its shareholders",
+      "dek": "Lakshmi Venu seeks an equal share of family assets, a separate issue for its shareholders.",
+      "block": "bullets",
+      "picture": {
+        "subject": "Madras High Court exterior with no legible signs",
+        "kind": "place",
+        "why": "Shows where the family asset dispute is due to be heard."
+      },
+      "heading": "Sundaram-Clayton Ltd faces a separate family dispute",
+      "fact": "F06 | The next hearing in the Madras High Court case over the Venu Srinivasan family branch's assets of over ₹2.5 trillion is on 7 January 2027. | TVS Group shareholders and the Venu Srinivasan family | S01 | — | OK · values 01 06 1 2027 6 7 ₹2.5",
+      "kind": "map",
+      "pays": "Separates the next court hearing from the director’s criticism and the regulator’s proposed action.",
+      "artFact": "Madras High Court exterior with no legible signs: Shows where the family asset dispute is due to be heard.",
+      "layout": "stack-bottom",
+      "medium": "engraving",
+      "lockedCopy": {
+        "heading": "Sundaram-Clayton Ltd faces a separate family dispute",
+        "dek": "Lakshmi Venu seeks an equal share of family assets, a separate issue for its shareholders."
+      },
+      "blockFixed": true
+    },
+    {
+      "type": "end",
+      "line": "Follow The Rupee Magazine for the next board decision explained.",
+      "component": "CTA",
+      "cite": "F04",
+      "who": "its shareholders",
+      "dek": "Its shareholders still await a final order.",
+      "picture": {
+        "subject": "Sundaram-Clayton Ltd’s office entrance with signage out of frame",
+        "kind": "place",
+        "why": "Keeps the follow slide tied to the company."
+      },
+      "heading": "Sundaram-Clayton Ltd’s secretary decision is pending",
+      "fact": "F04 | Sebi said it may start proceedings under the Sebi Act, \"inter-alia directing removal of Shri PD Dev Kishan\" from the post of company secretary, even as it gave Sundaram-Clayton 60 days to apply for a settlement. | Sundaram-Clayton shareholders and the company secretary | S01 | — | OK · values 01 04 1 4 60",
+      "follow": true,
+      "cta": "Its shareholders still await a final order.",
+      "layout": "centered-poster",
+      "medium": "collage"
+    }
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      4
+    ],
+    "REHOOK 1": 3,
+    "BODY 2": [
+      5,
+      6
+    ],
+    "CLOSING": 7,
+    "CTA": 8
+  },
+  "postDate": "2026-12-25",
+  "edition": "explained",
+  "lens": "sector",
+  "shape": "zoom",
+  "shapeWhy": "Start with the payroll arrangement, then look separately at the agreement, board process, proposed action and court hearing.",
+  "insight": {
+    "line": "The agreement did not settle how the board brought him back.",
+    "slide": 3
+  },
+  "screenshot": {
+    "slide": 5,
+    "why": "It names the company, gives the settlement application window and makes clear that removal has not been ordered."
+  },
+  "dinnerNumber": {
+    "text": "15 months",
+    "slide": 2,
+    "cite": "F01"
+  },
+  "practical": {
+    "companies": [
+      "Sundaram-Clayton Ltd",
+      "TVS Motor Co."
+    ],
+    "effectSlide": 6
+  },
+  "caption": "At Sundaram-Clayton Ltd, who paid the company secretary is only part of the story.",
+  "picks": [
+    {
+      "key": "F01",
+      "why": "Shows how long the payroll arrangement that Sebi flagged lasted."
+    },
+    {
+      "key": "F05",
+      "why": "Separates the executive’s appointment from when he had an employment agreement."
+    },
+    {
+      "key": "F03",
+      "why": "Identifies the board process Sebi says was skipped at reinstatement."
+    },
+    {
+      "key": "F04",
+      "why": "Distinguishes possible removal from the time allowed to apply for settlement."
+    },
+    {
+      "key": "F07",
+      "why": "Adds a director’s departure without treating his performance criticism as an earnings finding."
+    },
+    {
+      "key": "F06",
+      "why": "Dates the next hearing in the separate family asset dispute."
+    }
+  ],
+  "plannedBy": "editorial-coordinator",
+  "engineFields": true,
+  "acronyms": [
+    "PD",
+    "TVS"
+  ]
+}

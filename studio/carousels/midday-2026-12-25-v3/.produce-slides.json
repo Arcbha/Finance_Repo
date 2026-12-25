@@ -1,0 +1,26 @@
+{
+  "step": "slides",
+  "status": "failed",
+  "problems": [
+    "slide 7 as written: {\"kicker\": \"Family dispute\", \"heading\": \"Sundaram-Clayton Ltd faces a separate family dispute\", \"dek\": \"Lakshmi Venu seeks an equal share of family assets, a separate issue for its shareholders.\", \"bullets\": [\"Madras High Court case covers family branch assets of over ₹2.5 trillion.\", \"Assets include three publicly traded companies.\", \"Next hearing is on 7 January 2027.\"]}",
+    "3 DeepSeek call(s), 4675 in / 2420 out → carousel.json",
+    "STILL FAILING (repair.py / a fix stage takes these): slide 4: 'Sebi’s notice says the board did not seek the appointments a' says what did not happen: say what did; slide 7: 47 words on the slide (≤ 38)"
+  ],
+  "calls": [
+    {
+      "model": "deepseek",
+      "seconds": 50.6,
+      "rc": 3
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v3/facts.json": "a052fdbf767d91aed8664f94760119eb6a4edd78eb51b6fafbf7c4850905062c",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v3/carousel.json": "da415bae73ccfe8e6ff05613208e498d618dacf247a6abb008f0dbe15b054a30"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v3/carousel.json": "da415bae73ccfe8e6ff05613208e498d618dacf247a6abb008f0dbe15b054a30"
+  },
+  "at": "2026-12-25T23:05:19+00:00",
+  "req": "build-20261226-034523-midday-2026-12-25-v3",
+  "attempt": "51860586184.1"
+}

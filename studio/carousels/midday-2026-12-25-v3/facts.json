@@ -1,0 +1,146 @@
+{
+ "slug": "midday-2026-12-25-v3",
+ "at": "2026-12-26T04:33:23",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "The Securities and Exchange Board of India has told Sundaram-Clayton Ltd, a TVS Group company, that it broke listing rules by enrolling an executive from TVS Motor Co.'s payroll for 15 months as its company secretary.",
+   "who": "Sundaram-Clayton Ltd investors and TVS Group shareholders",
+   "sources": [
+    "S01"
+   ],
+   "compare": "15 months of payroll lapse",
+   "figures": [
+    "15"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "The Sebi notice, dated 16 December 2026, said that company secretary P. D. Dev Kishan was not a whole-time employee of Sundaram-Clayton between 13 December 2024 and 29 March 2026, as mandated by the listing rules.",
+   "who": "Sundaram-Clayton shareholders and company secretary candidates",
+   "sources": [
+    "S01"
+   ],
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F03",
+   "text": "The Sebi notice said the board did not seek the nomination and remuneration committee's recommendation when it reinstated Dev Kishan on 30 March 2026.",
+   "who": "Sundaram-Clayton board and shareholders",
+   "sources": [
+    "S01"
+   ],
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "dated"
+  },
+  {
+   "id": "F04",
+   "text": "Sebi said it may start proceedings under the Sebi Act, \"inter-alia directing removal of Shri PD Dev Kishan\" from the post of company secretary, even as it gave Sundaram-Clayton 60 days to apply for a settlement.",
+   "who": "Sundaram-Clayton shareholders and the company secretary",
+   "sources": [
+    "S01"
+   ],
+   "why": "The regulator proposed action that could lead to his removal from the post",
+   "compare": "60 days for a settlement application",
+   "figures": [
+    "60"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F05",
+   "text": "Paid Kishan’s salary until March 2026, and that no employment agreement existed between Kishan and Sundaram-Clayton until 29 March.",
+   "who": "Sundaram-Clayton shareholders and TVS Motor Corp. shareholders",
+   "sources": [
+    "S01"
+   ],
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "own_words",
+   "asked": "According to the Sebi notice, Sundaram-Clayton admitted in a 28 September letter that TVS Motor Corp. paid Dev Kishan's salary until March 2026, and that no employment agreement existed between Dev Kishan and Sundaram-Clayton until 29 March."
+  },
+  {
+   "id": "F06",
+   "text": "The next hearing in the Madras High Court case over the Venu Srinivasan family branch's assets of over ₹2.5 trillion is on 7 January 2027.",
+   "who": "TVS Group shareholders and the Venu Srinivasan family",
+   "sources": [
+    "S01"
+   ],
+   "background": "Lakshmi Venu seeks to split the family branch's assets, including three publicly traded companies; Lakshmi Venu sought an equal share of the TVS Group assets",
+   "figures": [
+    "2.5trillion"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F07",
+   "text": "R. Anandakrishnan, a non-executive, non-independent director of Sundaram-Clayton, resigned on Thursday, 24 December 2026, blaming Lakshmi Venu for what he called the company's subdued performance.",
+   "who": "Sundaram-Clayton shareholders and board",
+   "sources": [
+    "S01"
+   ],
+   "background": "Sundaram-Clayton is a listed TVS Group company; Lakshmi Venu became its managing director in May 2022; He said Lakshmi Venu was diverted by prolonged promoter differences",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "dated"
+  }
+ ],
+ "usage": {
+  "input_tokens": 1725,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 1087,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}
