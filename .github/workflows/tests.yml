@@ -4,7 +4,7 @@ name: tests
 on:
   pull_request:
     branches: [main]
-    paths: ["engine/**", "scripts/**", ".github/workflows/**", "studio/model-routing.json", "requirements*.txt"]
+    paths: ["engine/**", "scripts/**", "tools/learnings/**", ".github/workflows/**", "studio/model-routing.json", "requirements*.txt"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,6 +35,6 @@ jobs:
           try 180 pip install -q -r requirements-studio.txt pytest pyyaml
           timeout -k 10 150 python -m playwright install --with-deps chromium >/dev/null || { clear_apt; try 120 python -m playwright install chromium >/dev/null; }
       - name: Engine tests
-        run: python -m pytest -q engine -p no:cacheprovider
+        run: python -m pytest -q engine tools/learnings -p no:cacheprovider
       - name: Rules check
         run: python3 engine/rules_check.py
