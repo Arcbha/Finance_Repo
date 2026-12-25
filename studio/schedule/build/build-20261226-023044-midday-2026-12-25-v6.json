@@ -1,10 +1,13 @@
 {
- "slug": "midday-2026-12-25-v6",
- "kind": "midday",
- "note": "Editor's story link: https://www.livemint.com/industry/rising-costs-cautious-consumers-fmcg-makers-face-a-testing-2027-11797746785222.html",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-26T02:30:44+05:30",
- "status": "pending",
- "why": "RESERVE weekend test 5, attempt 1: Q3 of the rolling queue, FMCG makers in 2027."
+  "slug": "midday-2026-12-25-v6",
+  "kind": "midday",
+  "note": "Editor's story link: https://www.livemint.com/industry/rising-costs-cautious-consumers-fmcg-makers-face-a-testing-2027-11797746785222.html",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-26T02:30:44+05:30",
+  "status": "running",
+  "why": "RESERVE weekend test 5, attempt 1: Q3 of the rolling queue, FMCG makers in 2027.",
+  "started": "2026-12-26T03:35:39+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
