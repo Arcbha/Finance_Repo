@@ -1239,9 +1239,23 @@ def versions(line, lines):
     return [x for x in lines if len(of(x) & of(line)) >= 2]
 
 
+def asked_before(d, n, line):
+    """an earlier look's desk refused this slide for want of this very point: taken off again, it would refuse again. The reader stopped at
+    "Oil and US bond yields rebounded", code dropped it, the desk asked for it back, and so on (postmarket-2026-12-16-v2, E-402)"""
+    try:
+        rows = [json.loads(x) for x in (Path(d) / "steps.jsonl").read_text().splitlines() if x.strip()]
+    except (OSError, ValueError):
+        return False
+    said = {str(p) for r in rows if r.get("step") == "review" for p in r.get("problems") or []}
+    return any(m and re.search(r"\b(?:add|say|state|name|give) that\b|\bomits?\b|\bmissing\b", p, re.I) and versions(line, [m[1]])
+               for p in said for m in [re.match(rf"desk: slide {n}: (.+)", p, re.S)])
+
+
 def desk_tells_it(d, s, n, line):
     """the desk refuses the slide and wrote its body out: the slide's own move with the fact's figure, without the words the reader stopped at.
     That is the story again and no next definition, and the desk's verdict cannot pass without it (postmarket-2026-12-16-v2, E-394)"""
+    if asked_before(d, n, line):
+        return True
     desk, body = read(Path(d) / "cold-read.json").get("desk"), BODY.get(s.get("block"), "copy")
     if body != "copy" or not isinstance(desk, dict) or desk.get("verdict") != "FIX":
         return False

@@ -60,7 +60,8 @@ TERMS = {
     r"\b(?:bps?|basis points?)\b": r"percentage point",
     r"\b(?:the fed|federal reserve)\b": r"central bank",
     r"\b(?:QIP|qualified institutional placement)\b": r"institutional investors|large investors",
-    r"\b(?:bond )?yields?\b": r"\breturns?\b|current price",
+    # …or what it does to the price: two reviews of one slide wrote that line and code refused it for want of "return" (E-402)
+    r"\b(?:bond )?yields?\b": r"\breturns?\b|current price|\bprices? falls? when (?:its |bond )?yields? rise",
 }
 # the plain words code adds itself where TERMS finds a term unexplained; each satisfies its own TERMS pattern (E-198)
 PLAIN = dict(zip(TERMS, ("loans to a government or company", "the interest", "hundredths of a percentage point", "the US central bank",

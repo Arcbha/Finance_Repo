@@ -3073,7 +3073,7 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Check: engine/test_meaning_words.py (`test_a_sum_with_a_hyphen_keeps_its_unit`, `test_growth_may_itself_be_lower`).
 ## E-400 · 2026-12-26 · A length correction cut the explanations, and code emptied a table
 - Symptom: the writer's first answer for evening-2026-12-21-v5 was clear and 20 words too long; told the limit alone, it came back with 18 words of 46, without "variable-rate repo (VRR)", "two weeks" and "certificates of deposit". Code then took the table's only amount. The first paid review (27,211 tokens) asked for all of it. Both found by Account 2.
-- Rule: a correction for length names what must stay (spelled-out abbreviations, lengths of time, the line that says what a trade word is) and a lower bound. A table never loses its last amount to code, a plan's table of words alone becomes a sentence, and a length of time is told on one slide.
+- Rule: a correction for length names what must stay (spelled-out abbreviations, lengths of time, the line that says what a trade word is) and a lower bound; it never asks for what the heading prints or another slide tells, nor to "leave out explanations in brackets" beside it. A table never loses its last amount to code, a plan's table of words alone becomes a sentence, and a length of time is told on one slide.
 - Check: engine/test_must_stay.py, engine/test_tables_and_spans.py.
 
 ## E-401 · 2026-12-26 · Unpublished test posts pushed the artwork share below 60%
@@ -3086,3 +3086,12 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: every slide must name whom it concerns, and the easy way is to make them the subject of the company's or the index's own move.
 - Rule: name the company or index that moved; the group stands with what changes for it. A headline goes to the slide words call, never to a second plan call.
 - Check: engine/test_whose_move.py (`test_the_company_s_or_index_s_move_is_not_the_reader_s`).
+## E-402 · 2026-12-26 · The reader and the desk asked for opposite things
+- Symptom: on slide 4 of postmarket-2026-12-16-v2 the reader stopped at "Oil and US bond yields rebounded", code dropped the line, the desk asked for it back, and the next look began again: seven attempts. The review's "Its price falls when yields rise" was refused as no explanation of a yield, though the reader had asked for exactly that.
+- Rule: a point the desk once refused the slide for lacking is never dropped for failing the reader; the review's new wording of it is printed. A yield is explained by what it does to the price in the order "price falls when yields rise"; the bare "Yields rise when prices fall" is not enough.
+- Check: engine/test_yield_told_by_price.py.
+
+## E-403 · 2026-12-26 · Two words too many stopped the words stage
+- Symptom: evening-2026-12-25-v2 stopped after three calls on one dek of 18 words where 16 are allowed: "For FY26, the company's profit as a share of sales …", on a slide whose table prints FY26.
+- Rule: a dek that is only too long loses an opening date by code when the slide prints that date elsewhere.
+- Check: engine/test_dek_opening.py.

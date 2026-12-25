@@ -1,0 +1,59 @@
+{
+ "slug": "evening-2026-12-25-v2",
+ "answers": {
+  "2": {
+   "what": "Straive filed a draft red herring prospectus for a ₹3,000 crore IPO that is entirely an offer for sale (existing owners selling their shares).",
+   "why": "Existing EQT-backed shareholders are selling their shares; the sale has no fresh issue of shares.",
+   "care": "If the offer sells, the money goes to existing shareholders, and the sale still needs Sebi clearance.",
+   "compared_with": "The full ₹3,000 crore issue is an offer for sale, not fresh capital.",
+   "fact": "F01"
+  },
+  "3": {
+   "what": "Axis Capital, BofA Securities India, Goldman Sachs (India) Securities and IIFL Capital Services are the book-running lead managers to Straive's IPO.",
+   "why": "Book-running lead managers handle the IPO's allotment and listing process.",
+   "care": "People applying for Straive shares rely on these firms for allotment and listing.",
+   "compared_with": null,
+   "fact": "F13"
+  },
+  "4": {
+   "what": "SPI Global Content Holding and Starnmeer BV will sell shares worth up to ₹2,051 crore and ₹949 crore, respectively.",
+   "why": "The selling shareholders are two EQT-backed entities offloading their stake.",
+   "care": "Buyers of Straive shares pay the selling shareholders, and the company receives none of the proceeds.",
+   "compared_with": null,
+   "fact": "F02"
+  },
+  "5": {
+   "what": "Straive's EBITDA margin (profit before interest, tax and depreciation as a share of sales) was 23.09% in FY26, while its adjusted EBITDA margin was 25.11%.",
+   "why": null,
+   "care": "Investors can compare the two profit measures before weighing Straive shares.",
+   "compared_with": "The adjusted margin is above the reported margin.",
+   "fact": "F04"
+  },
+  "6": {
+   "what": "Straive reported revenue from operations of ₹3,482.79 crore in FY26, up 20.34% from the previous year.",
+   "why": "Its AI-focused repositioning since EQT's 2021 acquisition drove the growth.",
+   "care": "Investors judging Straive's growth can compare the 20.34% rise with the previous year's revenue.",
+   "compared_with": "Growth over the previous year's revenue.",
+   "fact": "F03"
+  },
+  "7": {
+   "what": "For the six months ended September 30, 2026, the Americas accounted for 66.99% of Straive's revenue, Europe 28.36% and other geographies 4.65%.",
+   "why": null,
+   "care": "The Americas share is the revenue base investors tracking Straive weigh most.",
+   "compared_with": "Europe and other geographies at smaller shares of revenue.",
+   "fact": "F06"
+  }
+ },
+ "left": {
+  "2": [
+   "“EQT” is an abbreviation nobody explains: say what it is in a few words, or leave it out",
+   "the figure has nothing to size it: fact F01 gives the comparison (“The full ₹3,000 crore issue is an OFS, not fresh capital”)"
+  ],
+  "4": [
+   "“SPI” is an abbreviation nobody explains: say what it is in a few words, or leave it out"
+  ],
+  "5": [
+   "“Reported 23.09% profit as a share of sales” repeats this slide's own heading or dek: use the line for the why or the comparison"
+  ]
+ }
+}
