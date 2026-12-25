@@ -1,10 +1,13 @@
 {
- "slug": "postmarket-2026-12-16-v2",
- "kind": "postmarket",
- "note": "",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-25T22:37:05+05:30",
- "status": "pending",
- "why": "VALIDATION V1 story 3 of 5, attempt 4: slides 3 and 4 take the review's own wording, which our word checks refused (E-373). No picture or clip; one short look at the changed slides. Rehearsed free to done."
+  "slug": "postmarket-2026-12-16-v2",
+  "kind": "postmarket",
+  "note": "",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-25T22:37:05+05:30",
+  "status": "running",
+  "why": "VALIDATION V1 story 3 of 5, attempt 4: slides 3 and 4 take the review's own wording, which our word checks refused (E-373). No picture or clip; one short look at the changed slides. Rehearsed free to done.",
+  "started": "2026-12-25T22:47:35+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
