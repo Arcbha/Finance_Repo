@@ -1,0 +1,62 @@
+{
+ "date": "2026-12-19",
+ "edition": "evening",
+ "status": "building",
+ "made": "2026-12-19T18:05:00+05:30",
+ "decide_by": "2026-12-19T19:30:00+05:30",
+ "top": "c2",
+ "by": "flash picks 2026-12-19",
+ "note": "Saturday build. Markets shut: latest trading date is Friday 18 Dec (Sensex/Nifty close); 19 Dec is a Saturday, so any 'as of' figure is Friday's close. No editor request in news/inbox/evening-2026-12-19/. Today's builds checked for overlap: morning post-market picks (BOJ hike/stocks, gold-loan flows, etc.), midday 2026-12-19 (c1..c5) and the 18 Dec midday/evening menus; this menu avoids all of them and the 17 Dec trade-pact menu (see not_a_repeat on c4).",
+ "excluded": [
+  {
+   "subject": "Patanjali Foods buyback on hold",
+   "why": "best of the rest: outranks all candidates on hard numbers (filing-level detail: max Rs 400, 40% first half), but it is already the lead post-market pick of the morning 2026-12-19 build (post-candidates.md line 80); kept as c2 in case the editor wants a full buyback explainer instead"
+  },
+  {
+   "subject": "INDIA-US farm tariff quotas (apples, soya oil, animal feed)",
+   "why": "c4 only if not_a_repeat passes; 12-17 evening and 12-15 evening already did trade pacts, same macro frame"
+  },
+  {
+   "subject": "Rakesh Gangwal / Adani airline venture talks",
+   "why": "Reuters-sourced speculative talks, no numbers to build a data brief on yet"
+  },
+  {
+   "subject": "POWERGRID Rs 440 crore data centre, Shalimar Paints/Infra.Market Rs 4,054 cr share swap, Bitcoin -50% in 2026",
+   "why": "backup ideas; POWERGRID too small, share swap too thin in readable copy, Bitcoin has been done"
+  }
+ ],
+ "candidates": [
+  {
+   "id": "c2",
+   "lens": "stock",
+   "rank": 2,
+   "subject": "Patanjali Foods puts its Rs 965 crore buyback on hold hours after the market rout - the buyback that got paused after three days",
+   "title": "Patanjali Foods buyback shock: Rs 965 crore repurchase put on hold - what happens to a buyback the board approved but won't start",
+   "why_today": "Saturday 19 Dec afternoon: Mint 16:44 'Patanjali Foods buyback shock... put on hold - What went wrong?' and BusinessLine 12:03 same day; company decision dated 18 Dec (exchange filing). Friday 18 Dec close Rs 311.40 (NSE, -0.51%), BSE Rs 311.25.",
+   "angle": "A buyback is a promise with a price. When the stock fell 40%+ in 2026, a Rs 400 cap became a bad deal for the company and the board backtracked on a decision taken two days earlier: what SEBI rules say about a buyback once approved, how the number maths works, and what it does to the stock's floor.",
+   "not_a_repeat": "Patanjali is the lead post-market pick in the 19 Dec morning build (post-candidates.md) - overlap flagged; the evening brief would go deeper (rule 15, utilisation limits, mechanics) rather than a headline recap.",
+   "figures": [
+    "Rs 965 crore buyback approved 16 Dec; max price Rs 400; 2.41 crore shares, 2.22% of equity",
+    "75% of offer size / Rs 723.75 crore utilisation, 40% / Rs 386 crore first half, 66 working days window under SEBI Regulation 15",
+    "18 Dec decision: no further action on the buyback for now (BSE filing)",
+    "NSE close Fri 18 Dec Rs 311.40 (-0.51%); BSE Rs 311.25; -44% YTD, -22% in the month; market cap Rs 33,884 crore; promoters excluded from buyback"
+   ],
+   "sources": [
+    {
+     "outlet": "Livemint (fetchable HTML; headline 'What went wrong? Stock down 42% in 2026 YTD')",
+     "url": "https://www.livemint.com/market/stock-market-news/patanjali-foods-buyback-shock-rs-965-crore-share-repurchase-put-on-hold-what-went-wrong-stock-down-42-in-2026-ytd-11797676832844.html"
+    },
+    {
+     "outlet": "The Hindu BusinessLine (12:03 IST, 19 Dec)",
+     "url": "https://www.thehindubusinessline.com/markets/patanjali-foods-to-revisit-terms-of-965-cr-worth-share-buyback-plan-due-to-fall-in-share-price/article71834263.ece"
+    },
+    {
+     "outlet": "BSE/NSE exchange filing 18 Dec 'no further action' (primary; needs careful fetch - bseindia.com does not render for engine/article.py)",
+     "url": "https://www.bseindia.com/"
+    }
+   ],
+   "risk": "The YTD-return figure differs by outlet (Mint 42% vs 44%) - use the verified filing/price numbers, two sources each."
+  }
+ ],
+ "chosen": "c2"
+}
