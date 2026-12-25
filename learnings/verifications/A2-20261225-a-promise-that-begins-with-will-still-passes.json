@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-a-promise-that-begins-with-will-still-passes",
+ "history": [
+  {
+   "at": "2026-12-25T20:21:04+00:00",
+   "status": "VERIFIED",
+   "main_commit": "af40b05dcc14face6d37695b18146204f2373cd1",
+   "reason": "Its five cases, synthetic lines on an actual saved article, pass on this commit; three failed before. The three false promises are refused and the true lines still pass. No published post had this fault, so nothing is claimed for live builds. Measured saving: none.",
+   "after": 3
+  }
+ ]
+}

@@ -4,10 +4,10 @@
   "ACCEPTED": 5,
   "CLOSED": 10,
   "DEFERRED": 4,
-  "IMPLEMENTED": 4,
+  "IMPLEMENTED": 3,
   "REVIEWED": 6,
   "SUBMITTED": 4,
-  "VERIFIED": 3,
+  "VERIFIED": 4,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -261,8 +261,8 @@
    "title": "A promise that begins with will still passes",
    "area": "engine/claims.py",
    "priority": "P2",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ACCEPTED",
    "reason": "Taken as sent",
    "prs": [
@@ -271,7 +271,7 @@
    "outcome": "Merged in PR 688",
    "related": null,
    "submitted_at": "2026-12-25T18:28:11+00:00",
-   "updated_at": "2026-12-25T19:59:22+00:00",
+   "updated_at": "2026-12-25T20:21:04+00:00",
    "revision": 1,
    "key": "5ed1afc2b8299f50",
    "files": {
@@ -302,6 +302,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-25T19:59:22+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-25T20:21:04+00:00",
+     "by": "account-2"
     }
    ]
   },
