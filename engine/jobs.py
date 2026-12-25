@@ -36,7 +36,7 @@ on WHICH branch, and what the next step was.
 
 A job is never resumed past a gate that needs the editor: those are `block`ed, and /resume reports them instead.
 """
-import argparse, json, os, re, subprocess, sys
+import argparse, json, os, re, subprocess, sys, time
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -47,6 +47,7 @@ STALL_MIN = int(os.environ.get("RM_JOB_STALL_MIN", "60"))   # a chat job untouch
 MAX_CONTINUES = 3
 BUILD = ROOT / "studio/schedule/build"
 FETCH_S = int(os.environ.get("RM_JOB_FETCH_S", "25"))
+FETCH_STRICT_S = int(os.environ.get("RM_JOB_FETCH_STRICT_S", "150"))    # autoqueue: a full answer, or an error (25 Dec 2026)
 
 
 def now():
@@ -213,43 +214,124 @@ def scan_git():
     return scan
 
 
-def remote_jobs():
-    """the newest copy of every job on any claude/* branch or main (fetched from GitHub)"""
+RECENT_DAYS = int(os.environ.get("RM_JOB_RECENT_DAYS", "7"))     # a branch untouched longer holds no job worth continuing
+
+
+def scan_fetch(scan, wait):
+    """→ the refs to read, with every studio/jobs file of them present in the scan repo. Four small fetches (about 4 s for 217 branches,
+    25 Dec 2026) in place of one depth-1 fetch of every branch's whole tree (over 4 min): the branch tips' commits alone
+    (GitHub allows only the tree:0 filter); then the root trees of branches touched in the last RECENT_DAYS, without blobs, in one
+    request; then the job files those trees name, in one request. Raises subprocess.TimeoutExpired or FetchFailed."""
+    end = time.monotonic() + wait
+    left = lambda: max(1.0, end - time.monotonic())  # noqa: E731
+
+    def run(*a, check=True):
+        got = subprocess.run(["git", "--git-dir", str(scan), *a], cwd=ROOT, capture_output=True, text=True, timeout=left())
+        if check and got.returncode:
+            raise FetchFailed(f"git {a[0]} failed ({got.returncode}): {got.stderr.strip()[-300:]}")
+        return got
+
+    for k, v in (("extensions.partialclone", "origin"), ("remote.origin.promisor", "true")):
+        run("config", k, v)
+    want = "-c", "fetch.negotiationAlgorithm=noop", "fetch", "-q", "--no-tags", "--no-write-fetch-head"
+    run("fetch", "-q", "--depth=1", "--filter=tree:0", "origin", "+refs/heads/claude/*:refs/remotes/origin/claude/*",
+        "+refs/heads/main:refs/remotes/origin/main")
+    cut = time.time() - RECENT_DAYS * 86400
+    rows = [r.split() for r in run("for-each-ref", "--format=%(committerdate:unix) %(refname:short) %(tree)", "refs/remotes/origin/claude",
+                                   "refs/remotes/origin/main").stdout.splitlines()]
+    recent = [(ref, tree) for when, ref, tree in rows if int(when) >= cut or ref == "origin/main"]
+    trees = sorted({t for _, t in recent})        # asked for whether present or not: a presence check would fetch them one by one
+    if trees:
+        run(*want, "--filter=blob:none", "origin", *trees)
+    blobs = sorted({row.split()[2] for ref, _ in recent for row in run("ls-tree", f"{ref}:studio/jobs", check=False).stdout.splitlines()})
+    if blobs:
+        run(*want, "origin", *blobs)
+    return [ref for ref, _ in recent]
+
+
+class FetchFailed(RuntimeError):
+    """the branch fetch did not finish: the job list is incomplete, so "no stopped chats" would be a guess"""
+
+
+def remote_jobs(strict=False):
+    """the newest copy of every job on any claude/* branch or main (fetched from GitHub). strict (autoqueue): a fetch that times out or
+    fails raises FetchFailed instead of reading the refs it already had. 25 Dec 2026 (Account 2): GitHub's restart of stopped chats
+    timed out at 25 s on ~200 claude/* branches and then printed "QUEUED 0", so no chat stopped by the usage limit was continued.
+    Only the job files are read, so the fetch leaves blobs behind (--filter=blob:none); a job file is fetched when shown."""
     # audit 2026-11-28: a cloud checkout is shallow, and a full fetch of every claude/* branch took ~60 s (and 3 GB) — longer
     # than the SessionStart hook's timeout, so the hook never printed the open jobs. Only the branch tips are read here
     # (ls-tree + show), so a shallow checkout fetches them at depth 1 into its own scan repo; the fetch is time-boxed (the
     # refs already fetched are used after that).
     scan = scan_git()
     g = (lambda *a: subprocess.run(["git", "--git-dir", str(scan), *a], capture_output=True, text=True)) if scan else git
+    wait = FETCH_STRICT_S if strict else FETCH_S
+    refs = None
     try:
-        subprocess.run(["git", *(["--git-dir", str(scan)] if scan else []), "fetch", "-q", *(["--depth=1"] if scan else []), "origin",
-                        "+refs/heads/claude/*:refs/remotes/origin/claude/*", "+refs/heads/main:refs/remotes/origin/main"],
-                       cwd=ROOT, capture_output=True, text=True, timeout=FETCH_S)
+        if scan:
+            refs = scan_fetch(scan, wait)
+        else:
+            got = subprocess.run(["git", "fetch", "-q", "origin", "+refs/heads/claude/*:refs/remotes/origin/claude/*",
+                                  "+refs/heads/main:refs/remotes/origin/main"], cwd=ROOT, capture_output=True, text=True, timeout=wait)
+            if strict and got.returncode:
+                raise FetchFailed(f"git fetch failed ({got.returncode}): {got.stderr.strip()[-300:]}")
     except subprocess.TimeoutExpired:
-        print(f"(jobs: GitHub fetch took > {FETCH_S} s — showing the branches already fetched)", file=sys.stderr)
-    refs = g("for-each-ref", "--format=%(refname:short)", "refs/remotes/origin/claude", "refs/remotes/origin/main").stdout.split()
-    out = {}
+        if strict:
+            raise FetchFailed(f"git fetch of the claude/* branches took > {wait} s") from None
+        print(f"(jobs: GitHub fetch took > {wait} s — showing the branches already fetched)", file=sys.stderr)
+    except FetchFailed:
+        if strict:
+            raise
+        print("(jobs: GitHub fetch failed — showing the branches already fetched)", file=sys.stderr)
+    if refs is None:
+        refs = g("for-each-ref", "--format=%(refname:short)", "refs/remotes/origin/claude", "refs/remotes/origin/main").stdout.split()
+    # one `git show` per job per branch was ~30,000 processes for 217 branches (over 4 min of CPU, 25 Dec 2026): the files are listed
+    # per branch and every distinct file is read once through one `cat-file --batch`
+    where = {}
     for ref in refs:
-        names = g("ls-tree", "--name-only", f"{ref}:studio/jobs").stdout.split()
-        for n in names:
-            if not n.endswith(".json") or n == "autoresume.json":
-                continue
-            r = g("show", f"{ref}:studio/jobs/{n}")
-            try:
-                j = json.loads(r.stdout)
-            except Exception:
-                continue
-            j["_ref"] = ref
-            out.setdefault(j["id"], []).append(j)
+        for row in g("ls-tree", f"{ref}:studio/jobs").stdout.splitlines():
+            meta, _, n = row.partition("\t")
+            if n.endswith(".json") and n != "autoresume.json" and len(meta.split()) == 3:
+                where.setdefault(meta.split()[2], []).append(ref)
+    out = {}
+    for oid, text in read_blobs(scan, list(where)).items():
+        try:
+            j = json.loads(text)
+        except ValueError:
+            continue
+        if not isinstance(j, dict) or "id" not in j:
+            continue
+        for ref in where[oid]:
+            out.setdefault(j["id"], []).append({**j, "_ref": ref})
     return out
 
 
-def all_jobs(fetch=True):
+def read_blobs(scan, oids):
+    """{oid: text} through one `git cat-file --batch`; an object not present is left out"""
+    if not oids:
+        return {}
+    got = subprocess.run(["git", *(["--git-dir", str(scan)] if scan else []), "cat-file", "--batch"], cwd=ROOT, capture_output=True,
+                         input=("\n".join(oids) + "\n").encode())
+    out, buf, i = {}, got.stdout, 0
+    for oid in oids:
+        nl = buf.find(b"\n", i)
+        if nl < 0:
+            break
+        head = buf[i:nl].split()
+        i = nl + 1
+        if len(head) < 3 or head[1] == b"missing":
+            continue
+        size = int(head[2])
+        out[oid] = buf[i:i + size].decode("utf-8", "replace")
+        i += size + 1
+    return out
+
+
+def all_jobs(fetch=True, strict=False):
     merged = {}
     for i, j in local_jobs().items():
         merged.setdefault(i, []).append(j | {"_ref": "local"})
     if fetch:
-        for i, js in remote_jobs().items():
+        for i, js in remote_jobs(strict).items():
             merged.setdefault(i, []).extend(js)
     return {i: max(js, key=lambda j: (ts(j.get("updated", "")), j.get("_ref") == "local")) for i, js in merged.items()}
 
@@ -592,7 +674,13 @@ def main():
         else:
             print("NONE" + (f" (still running elsewhere, lease {LEASE_MIN} min: " + ", ".join(j["id"] for j in open_) + ")" if open_ else ""))
     elif a.cmd == "autoqueue":
-        print(f"QUEUED {autoqueue(all_jobs(not a.no_fetch))}")
+        try:
+            jobs = all_jobs(not a.no_fetch, strict=True)
+        except FetchFailed as e:        # never "QUEUED 0" on a list it could not read (25 Dec 2026)
+            print(f"::error::jobs.py autoqueue: {e}; stopped chats are unknown, nothing queued. Raise RM_JOB_FETCH_STRICT_S or rerun.",
+                  file=sys.stderr)
+            sys.exit(3)
+        print(f"QUEUED {autoqueue(jobs)}")
     elif a.cmd == "pickdue":
         # 2026-12-17 (evening-2026-12-17 waited 100 min, not 60): the cover auto-pick and the stall retry only ran on the hourly
         # schedule.yml / 2-hourly kick, so a pick fell due between clocks. build-now's half-hourly gate (:11/:41, already billed)

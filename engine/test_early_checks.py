@@ -199,3 +199,26 @@ def test_studio_run_stops_after_two_failed_enrolments(tmp_path):
     (tmp_path / "engine/enrol.py").write_text("import sys; sys.exit(1)\n")
     r = subprocess.run(["bash", "run.sh"], cwd=tmp_path, capture_output=True, text=True, env={"SLUG": "flow-2099-01-05", "PATH": os.environ["PATH"]})
     assert r.returncode == 0 and "REACHED" in r.stdout
+
+
+def test_the_stopped_chat_scan_reads_job_files_in_one_batch_and_fails_loudly(tmp_path, monkeypatch, capsys):
+    """25 Dec 2026 (Account 2): the restart of stopped chats timed out at 25 s and printed "QUEUED 0"; one `git show` per job per
+    branch was ~30,000 processes. Files are read through one cat-file --batch, and autoqueue exits 3 when the scan can't finish."""
+    import subprocess
+    import sys
+    import jobs
+    g = tmp_path / "g"
+    subprocess.run(["git", "init", "-q", str(g)], check=True)
+    (g / "a.json").write_text('{"id": "x"}')
+    subprocess.run(["git", "-C", str(g), "add", "a.json"], check=True)
+    oid = subprocess.run(["git", "-C", str(g), "hash-object", "a.json"], capture_output=True, text=True).stdout.strip()
+    monkeypatch.setattr(jobs, "ROOT", g)
+    assert jobs.read_blobs(g / ".git", [oid, "0" * 40]) == {oid: '{"id": "x"}'}
+
+    def boom(fetch=True, strict=False):
+        raise jobs.FetchFailed("git fetch of the claude/* branches took > 150 s")
+    monkeypatch.setattr(jobs, "all_jobs", boom)
+    monkeypatch.setattr(sys, "argv", ["jobs.py", "autoqueue"])
+    with pytest.raises(SystemExit) as e:
+        jobs.main()
+    assert e.value.code == 3 and "QUEUED" not in capsys.readouterr().out

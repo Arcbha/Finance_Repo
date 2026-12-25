@@ -2581,3 +2581,9 @@ look A was all that was left.
 - Cause: E-312 took the article's own day off only at the end of a sentence, and the fact prompt itself asks for a date on every fact. "Sells its Brazilian arm" was not read as a deal, so the approval it still needs was not kept either.
 - Rule: the article's own day is taken off wherever it stands as a reporting date. The prompt says not to add it. The sale of a subsidiary, arm, unit, division or stake is a deal, and keeps the approval it still needs.
 - Check: engine/test_fact_own_day.py; both saved answers of story 1 now give 5 and 6 usable facts.
+
+## E-330 · 2026-12-25 · Stopped chats were never restarted: the scan gave up and said "none"
+- Symptom: after today's usage limit, the hourly restart of stopped chats printed "QUEUED 0" while chat jobs sat open (Account 2, scheduling/DEFECT-stopped-chats).
+- Cause: jobs.py fetched every claude/* branch's whole tree at depth 1 (over 4 min for 217 branches), was cut off at 25 s, then read the refs it had and reported nothing to restart; reading them was one `git show` per job per branch (~30,000 processes).
+- Rule: the scan fetches the branch tips' commits (tree:0), then in one request the root trees of branches touched in the last 7 days (no blobs), then in one request their job files, and reads them through one `cat-file --batch`: about 8 s in all. autoqueue never prints "QUEUED 0" on a list it could not read: a fetch that fails or passes 150 s exits 3 with an ::error:: line.
+- Check: engine/test_early_checks.py (batch read, loud failure).
