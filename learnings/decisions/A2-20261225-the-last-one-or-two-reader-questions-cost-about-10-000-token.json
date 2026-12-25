@@ -7,6 +7,15 @@
    "key": "95c7588131287fda",
    "reason": "Sent to the thread: Optimise Sol, Sonnet and Opus usage. Changing what blocks a post is the owner of the project to decide; nothing changes until then",
    "finding_commit": "d4709f40881a4b6ae8b03919c7805b3da359afa2"
+  },
+  {
+   "at": "2026-12-25T23:34:19+00:00",
+   "status": "DEFERRED",
+   "key": "95c7588131287fda",
+   "reason": "Waits for the project owner, who has an open question on the same choice; it lowers the editorial standard slightly",
+   "finding_commit": "85431d4dcc62697201057c0197cf9994a124bf40",
+   "reproduced": "Recounted from the same six posts: 11 follow-up looks, 111,389 tokens, 2 passed. Of their 17 questions 5 had the right meaning, 3 a wrong meaning or none, 9 were figures, dates or misleading lines. Only 2 looks had right-meaning questions alone, so the measured saving is 19,770 tokens, about 18 percent of the upper bound",
+   "revisit": "2026-12-27"
   }
  ]
 }
