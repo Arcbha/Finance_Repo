@@ -1,0 +1,17 @@
+{
+ "Nifty 50": {
+  "open": "25791.15",
+  "value": "25666.70",
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ENSEI?interval=1d&period1=1797359400&period2=1797445800"
+ },
+ "Sensex": {
+  "open": "84124.57",
+  "value": "83537.32",
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EBSESN?interval=1d&period1=1797359400&period2=1797445800"
+ },
+ "Bank Nifty": {
+  "open": "63753.00",
+  "value": "63250.95",
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ENSEBANK?interval=1d&period1=1797359400&period2=1797445800"
+ }
+}

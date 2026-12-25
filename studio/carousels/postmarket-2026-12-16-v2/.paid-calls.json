@@ -1,0 +1,376 @@
+{
+ "facts-e52c806d6283fc51625f": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T15:14:53+00:00",
+  "req": "build-20261225-203925-postmarket-2026-12-16-v2",
+  "attempt": "51804880076.1",
+  "reply": {
+   "id": "e4ab6312-bb73-43c7-86ff-aeb303615414",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"facts\": [{\"id\": \"F01\", \"text\": \"The US Federal Reserve raised its benchmark interest rate by 25 basis points on December 9, taking the target range to 4-4.25 per cent\", \"who\": \"Indian retail investors tracking global rates and gold\", \"sources\": [\"S01\"], \"why\": \"the US Fed raised rates amid elevated inflation while economic activity kept expanding\", \"background\": \"The Fed sets US interest rates; higher rates lift the dollar and Treasury yields\", \"compare\": \"target range of 4-4.25 per cent\"}, {\"id\": \"F02\", \"text\": \"US producer prices fell 0.1 per cent month-on-month in November 2026\", \"who\": \"Indian retail investors watching US inflation and Fed cues\", \"sources\": [\"S01\"], \"why\": \"the article does not give a cause\", \"background\": \"The PPI tracks wholesale inflation in the world's largest economy\", \"compare\": \"market expectations of a 0.2 per cent decline\"}, {\"id\": \"F03\", \"text\": \"Gold has declined around 14% in 2026, heading for its first annual fall in four years and its worst since 2013\", \"who\": \"Indian retail investors holding gold\", \"sources\": [\"S03\"], \"why\": \"a stronger US dollar, elevated Treasury yields and Federal Reserve rate hike expectations weakened gold's appeal\", \"background\": \"Gold is a safe-haven asset; it surged more than 60% in 2025 before this correction\", \"compare\": \"a gain of more than 60% in 2025\"}, {\"id\": \"F04\", \"text\": \"Spot gold fell 0.6% to $3,682.05 per ounce on 16 December 2026\", \"who\": \"Indian retail investors tracking gold prices\", \"sources\": [\"S03\"], \"why\": \"expectations of further US interest rate increases weighed on non-yielding bullion\", \"background\": \"Spot gold is the global benchmark price for immediate delivery\", \"compare\": \"the article does not state a prior level for this move\"}, {\"id\": \"F05\", \"text\": \"MCX gold fell 1% to ₹1,26,006 per 10 grams on 16 December 2026\", \"who\": \"Indian retail investors trading gold on MCX\", \"sources\": [\"S03\"], \"why\": \"expectations of further US interest rate increases weighed on non-yielding bullion\", \"background\": \"MCX gold is the domestic exchange-traded price for gold in India\", \"compare\": \"the article does not state a prior level for this move\"}, {\"id\": \"F06\", \"text\": \"MCX silver declined 2% to ₹1,48,922 per kg on 16 December 2026\", \"who\": \"Indian retail investors trading silver on MCX\", \"sources\": [\"S03\"], \"why\": \"the article does not give a separate cause for silver's move\", \"background\": \"MCX silver is the domestic exchange-traded price for silver in India\", \"compare\": \"the article does not state a prior level for this move\"}, {\"id\": \"F07\", \"text\": \"Indian Railways recorded freight loading of 1.12 billion tonnes during April-November FY27\", \"who\": \"Indian retail investors tracking Railways and infrastructure\", \"sources\": [\"S04\"], \"why\": \"domestic container and coal loading and steel-plant raw material movement reported growth\", \"background\": \"Indian Railways is the country's national transporter; freight loading is a key operating metric\", \"compare\": \"1.07 billion tonnes in the corresponding period last year\"}, {\"id\": \"F08\", \"text\": \"Indian Railways' November freight loading stood at 140.63 million tonnes, a 3.63% year-on-year increase\", \"who\": \"Indian retail investors tracking Railways and infrastructure\", \"sources\": [\"S04\"], \"why\": \"the article does not give a cause\", \"background\": \"Monthly loading data is a gauge of the Railways' freight demand\", \"compare\": \"a 3.63% year-on-year increase\"}, {\"id\": \"F09\", \"text\": \"Indian Railways' FY27 budget pegged the operating ratio at 98.4%, compared with a revised estimate of 98.82% for FY26\", \"who\": \"Indian retail investors tracking Railways finances\", \"sources\": [\"S04\"], \"why\": \"the railways has remained under pressure from rising salary, pension and maintenance liabilities\", \"background\": \"Operating ratio measures working expenditure against traffic earnings; 98% leaves just ₹2 surplus per ₹100\", \"compare\": \"a revised estimate of 98.82% for FY26\"}, {\"id\": \"F10\", \"text\": \"Indian Railways aims to bring its operating ratio below 98% in the FY28 budget\", \"who\": \"Indian retail investors tracking Railways finances\", \"sources\": [\"S04\"], \"why\": \"the railways hopes for faster freight and passenger earnings growth and tighter control over operating expenditure\", \"background\": \"A lower operating ratio means more of every ₹100 earned is kept as operating surplus\", \"compare\": \"the FY27 budget pegged it at 98.4%\"}, {\"id\": \"F11\", \"text\": \"India's benchmark 6.94% 2036 bond yield ended at 7.2115% on 16 December 2026, about 2 bps higher than Tuesday's close\", \"who\": \"Indian retail investors in debt and bond funds\", \"sources\": [\"S06\"], \"why\": \"a rebound in crude oil prices and US Treasury yields sapped the recent bullish momentum\", \"background\": \"Bond yields move inversely to prices; the benchmark is a 2036 government bond\", \"compare\": \"Tuesday's close, after falling to a three-week low\"}, {\"id\": \"F12\", \"text\": \"Brent crude rose 1.5% to $84 a barrel in Asian trade on 16 December 2026\", \"who\": \"Indian retail investors tracking oil-sensitive stocks and bonds\", \"sources\": [\"S06\", \"S07\"], \"why\": \"data showed an unexpected drawdown in US oil inventories\", \"background\": \"India is the world's third-largest oil importer and consumer, highly sensitive to crude swings\", \"compare\": \"a rebound from four-month lows\"}, {\"id\": \"F13\", \"text\": \"Prasaditya ARC filed its draft red herring prospectus with Sebi to raise up to Rs 500 crore through an IPO\", \"who\": \"Indian retail investors considering the IPO\", \"sources\": [\"S08\"], \"why\": \"the company is seeking a maiden public issue\", \"background\": \"Prasaditya ARC buys stressed loans from lenders and recovers or restructures them\", \"compare\": \"the article does not state a prior level\"}, {\"id\": \"F14\", \"text\": \"Prasaditya ARC reported an AUM CAGR of 63.94% and revenue CAGR of 43.82% between fiscal 2024 and fiscal 2026\", \"who\": \"Indian retail investors considering the IPO\", \"sources\": [\"S08\"], \"why\": \"the company claims to be the fastest growing ARC among peers in AUM and revenue growth\", \"background\": \"An asset reconstruction company buys non-performing loans from banks and other lenders\", \"compare\": \"between fiscal 2024 and fiscal 2026\"}]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 3954,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 1582,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "facts-reserve-1ef23ef8283bb8b2410e": {
+  "step": "facts-reserve",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T15:15:03+00:00",
+  "req": "build-20261225-203925-postmarket-2026-12-16-v2",
+  "attempt": "51804880076.1",
+  "reply": {
+   "id": "9f642db1-b048-4e55-8097-b00c42723916",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\n  \"facts\": [\n    {\n      \"id\": \"F01\",\n      \"text\": \"GAIL (India) Ltd has declared an interim dividend of ₹5 per equity share for FY27, equivalent to 50% of the share's face value, with December 22, 2026 set as the record date.\",\n      \"who\": \"GAIL shareholders\",\n      \"sources\": [\"S11\"],\n      \"why\": \"GAIL's Board of Directors approved the interim dividend at a meeting held on Wednesday.\",\n      \"background\": \"GAIL (India) Ltd is a state-owned Maharatna company; the dividend is 50% of the ₹10 face value.\",\n      \"compare\": \"Previous interim dividend of ₹5 per share in February 2026\"\n    },\n    {\n      \"id\": \"F02\",\n      \"text\": \"JPMorgan has downgraded GAIL (India) Ltd shares to Neutral, citing the risk of margin pressure in its gas trading, petrochemical and LPG businesses amid lower crude oil prices.\",\n      \"who\": \"GAIL investors\",\n      \"sources\": [\"S11\"],\n      \"why\": \"Lower crude oil prices are seen pressuring margins in gas trading, petrochemical and LPG businesses.\",\n      \"background\": \"JPMorgan is a global brokerage; GAIL is a state-owned Maharatna gas utility.\",\n      \"compare\": \"Prior rating not stated in the article\"\n    },\n    {\n      \"id\": \"F03\",\n      \"text\": \"MCX gold was around 30% below its 2026 peak as of December 16, while MCX silver had fallen approximately 61% from its record high.\",\n      \"who\": \"Indian bullion investors\",\n      \"sources\": [\"S12\"],\n      \"why\": \"A stronger US dollar, elevated bond yields and profit-booking pushed precious metals lower.\",\n      \"background\": \"MCX is India's commodity exchange; gold is quoted per 10 grams and silver per kilogram.\",\n      \"compare\": \"2026 peak levels for MCX gold and silver\"\n    },\n    {\n      \"id\": \"F04\",\n      \"text\": \"COMEX gold was down around 34% from its January peak of nearly $5,595 per ounce, while COMEX silver had declined approximately 65% from levels above $120 per ounce.\",\n      \"who\": \"Global bullion investors\",\n      \"sources\": [\"S12\"],\n      \"why\": \"A stronger US dollar and elevated bond yields reduced the appeal of non-yielding gold and silver.\",\n      \"background\": \"COMEX is the New York commodities exchange; gold and silver are quoted per ounce.\",\n      \"compare\": \"January peak of nearly $5,595 per ounce for gold\"\n    },\n    {\n      \"id\": \"F05\",\n      \"text\": \"Shukra Medtech's board will meet on December 23 to consider issuing bonus shares and declaring a dividend of ₹0.50 per share, subject to shareholders' approval.\",\n      \"who\": \"Shukra Medtech shareholders\",\n      \"sources\": [\"S14\"],\n      \"why\": \"The company filed a regulatory notice of the board meeting to consider the proposals.\",\n      \"background\": \"Shukra Medtech is an NSE-listed company; the proposed bonus issue would be funded by capitalising reserves.\",\n      \"compare\": \"Previous close of ₹107.85 on Tuesday\"\n    },\n    {\n      \"id\": \"F06\",\n      \"text\": \"Vijay Kedia and Kedia Securities acquired a combined 2.9% stake, or 9.79 lakh shares, in Bajaj Healthcare through bulk deals on December 15, 2026, for approximately ₹38.5 crore.\",\n      \"who\": \"Bajaj Healthcare investors\",\n      \"sources\": [\"S15\"],\n      \"why\": \"Veteran investor Vijay Kedia and his firm bought shares through bulk deals.\",\n      \"background\": \"Bajaj Healthcare is a small-cap pharmaceutical company listed on the BSE.\",\n      \"compare\": \"Swastik Capital sold 7.82 lakh shares, a 2.32% stake, for ₹30.84 crore\"\n    },\n    {\n      \"id\": \"F07\",\n      \"text\": \"Bajaj Healthcare's EBITDA margin expanded to 18.2% from 17.8% in the previous quarter, and profit after tax increased 26.9% year-on-year to ₹14.1 crore.\",\n      \"who\": \"Bajaj Healthcare investors\",\n      \"sources\": [\"S15\"],\n      \"why\": \"\",\n      \"background\": \"Bajaj Healthcare is a small-cap pharmaceutical company; the figures are from its quarterly results.\",\n      \"compare\": \"EBITDA margin of 17.8% in the previous quarter\"\n    }\n  ]\n}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 4272,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 1007,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-8cc1afc5444c6221f2de": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-25T15:15:11+00:00",
+  "req": "build-20261225-203925-postmarket-2026-12-16-v2",
+  "attempt": "51804880076.1",
+  "reply": "{\n  \"picks\": [\n    {\"key\": \"F91\", \"why\": \"The close shows which of the major indices fell most from the open.\"},\n    {\"key\": \"F01\", \"why\": \"The US rate rise gives investors context for higher American borrowing costs.\"},\n    {\"key\": \"F11\", \"why\": \"Higher government bond yields mean lower prices for bonds investors already hold.\"},\n    {\"key\": \"F12\", \"why\": \"Dearer crude could raise costs for Indian businesses that rely on oil.\"},\n    {\"key\": \"F15\", \"why\": \"The record date decides which GAIL shareholders qualify for the dividend.\"}\n  ],\n  \"structure\": {\n    \"HOOK\": \"Bank Nifty falls more than Nifty and Sensex\",\n    \"LOCK-IN\": {\n      \"type\": \"proof\",\n      \"text\": \"Bank Nifty ended -0.79% vs open, the biggest drop of the three.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [4],\n      \"insight\": \"A higher yield means a lower price for the bond you already hold.\"\n    },\n    \"REHOOK 1\": \"The US central bank raised rates while inflation was still high and the economy kept growing.\",\n    \"BODY 2\": {\n      \"slides\": [5, 6],\n      \"insight\": \"Crude can change what businesses pay, while a record date decides who gets a declared payout.\"\n    },\n    \"CLOSING\": \"The next detail IPO investors will want is the price they would pay.\",\n    \"CTA\": \"Follow The Rupee Magazine to see what moves bonds next.\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F91\",\n      \"who\": \"investors in bank stocks\",\n      \"heading\": \"Bank Nifty falls more than Nifty and Sensex\",\n      \"dek\": \"From the open, investors in bank stocks had the steepest drop among the three benchmarks.\",\n      \"picture\": {\"subject\": \"Equity trading screens at the market close\", \"kind\": \"market\", \"why\": \"Shows the trading session without readable screen text.\"}\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F91\",\n      \"who\": \"Indian retail investors\",\n      \"heading\": \"Indian retail investors finish below the open across three indices\",\n      \"dek\": \"Bank Nifty ended -0.79% vs open, the biggest drop of the three.\",\n      \"block\": \"rows\",\n      \"picture\": {\"subject\": \"Index monitors on an Indian trading desk\", \"kind\": \"market\", \"why\": \"Sets the scene for the closing figures without displaying readable text.\"}\n    },\n    {\n      \"n\": 3,\n      \"component\": \"REHOOK 1\",\n      \"cite\": \"F01\",\n      \"who\": \"US borrowers\",\n      \"heading\": \"Fed raises benchmark rate for US borrowers\",\n      \"dek\": \"The US central bank raised rates while inflation was still high and the economy kept growing.\",\n      \"block\": \"para\",\n      \"copy\": [\"Follow The Rupee Magazine to see where US rates go next.\"],\n      \"picture\": {\"subject\": \"An upward step made from stacks of unmarked coins\", \"kind\": \"metaphor\", \"why\": \"Makes the rate increase visible without a chart or labels.\"}\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F11\",\n      \"who\": \"Indian bondholders\",\n      \"heading\": \"Indian bondholders lose value as yields rise\",\n      \"dek\": \"A bond yield is the return on a government bond; higher yields mean lower bond prices.\",\n      \"block\": \"para\",\n      \"copy\": [\"Rebounding crude and returns on US government bonds pushed Indian bond prices lower.\"],\n      \"picture\": {\"subject\": \"Indian government bond trading terminal\", \"kind\": \"market\", \"why\": \"Shows where government bonds trade, with the display out of focus.\"}\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F12\",\n      \"who\": \"Indian oil importers\",\n      \"heading\": \"Brent rebounds to $84 a barrel in Asian trade\",\n      \"dek\": \"Brent is the world oil price; a rise could raise costs for Indian oil importers.\",\n      \"block\": \"para\",\n      \"copy\": [\"US oil stocks fell unexpectedly, helping crude rebound from four-month lows.\"],\n      \"picture\": {\"subject\": \"Crude oil tanker unloading at an import terminal\", \"kind\": \"literal\", \"why\": \"Shows the cargo Indian importers pay for.\"}\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F15\",\n      \"who\": \"GAIL shareholders\",\n      \"heading\": \"GAIL declares ₹5 per share for GAIL shareholders\",\n      \"dek\": \"The record date is December 22, the day that decides who qualifies.\",\n      \"block\": \"numbered\",\n      \"items\": [\"Interim dividend\", \"Shares already in your account qualify\", \"Shares bought that day arrive late\"],\n      \"picture\": {\"subject\": \"A GAIL natural gas pipeline facility\", \"kind\": \"place\", \"why\": \"Shows the dividend payer’s business without readable signage.\"}\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F13\",\n      \"who\": \"IPO investors\",\n      \"heading\": \"Prasaditya ARC files for its first public share sale\",\n      \"dek\": \"The next detail IPO investors will want is the price they would pay.\",\n      \"block\": \"bullets\",\n      \"items\": [\"Buys loans lenders struggle to recover\", \"Recovers or restructures those loans\"],\n      \"picture\": {\"subject\": \"An office workstation used for loan recovery\", \"kind\": \"literal\", \"why\": \"Shows the work behind the proposed share sale without readable paperwork.\"}\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F11\",\n      \"who\": \"bond fund investors\",\n      \"heading\": \"Follow The Rupee Magazine to see what moves bonds next.\",\n      \"dek\": \"Higher yields can mean lower prices for bonds that bond fund investors already own.\",\n      \"picture\": {\"subject\": \"Government bond dealing desk\", \"kind\": \"market\", \"why\": \"Keeps the follow slide tied to bonds rather than a generic graphic.\"}\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine to see where US rates go next.\",\n    \"last\": \"Follow The Rupee Magazine to see what moves bonds next.\"\n  },\n  \"caption\": \"Bank shares had the roughest session of the three benchmarks, but shares weren’t the only market that fell.\"\n}"
+ },
+ "plan-0aa89c73fd3dba1e0fb6": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-25T15:15:56+00:00",
+  "req": "build-20261225-203925-postmarket-2026-12-16-v2",
+  "attempt": "51804880076.1",
+  "reply": "{\n  \"slides\": [\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F11\",\n      \"who\": \"Indian bondholders\",\n      \"heading\": \"Indian bondholders lose value as government bond prices fall\",\n      \"dek\": \"A bond yield is the return on a government bond. Yields rise when prices fall.\",\n      \"block\": \"para\",\n      \"copy\": [\"Rebounding crude and returns on US government bonds pushed Indian bond prices lower.\"],\n      \"picture\": {\n        \"subject\": \"Indian government bond trading terminal\",\n        \"kind\": \"market\",\n        \"why\": \"Shows where government bonds trade, with the display out of focus.\"\n      }\n    }\n  ]\n}"
+ },
+ "slides-bf3465603058f5f5e5dd": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-25T15:16:11+00:00",
+  "req": "build-20261225-203925-postmarket-2026-12-16-v2",
+  "attempt": "51804880076.1",
+  "refused_reply": [
+   {
+    "2": {
+     "layout": "cards-grid",
+     "kicker": "Close versus open",
+     "heading": "Indian retail investors finish below the open across three indices",
+     "dek": "Bank Nifty ended -0.79% vs open, the biggest drop of the three.",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "Nifty 50",
+       "value": "25,666.70",
+       "change": "-0.48% vs open"
+      },
+      {
+       "name": "Sensex",
+       "value": "83,537.32",
+       "change": "-0.70% vs open"
+      },
+      {
+       "name": "Bank Nifty",
+       "value": "63,250.95",
+       "change": "-0.79% vs open"
+      }
+     ],
+     "answers": {
+      "what": "Nifty 50, Sensex and Bank Nifty all closed below their opening levels on 16 December 2026.",
+      "why": null,
+      "care": "Holdings lost a little value during the day compared with the opening level.",
+      "compared_with": "Each index's opening level that day.",
+      "fact": "F91"
+     },
+     "picture": {
+      "subject": "The NSE and BSE trading floors in Mumbai during the day's session",
+      "kind": "place",
+      "why": "The story is the three indices closing lower; the trading floor is where that happened.",
+      "medium": "photograph"
+     },
+     "art": "Wide photograph of an Indian stock exchange trading floor, traders at desks with monitors, view angled down the hall, afternoon light through tall windows, plain concrete and glass ground, no readable screens.",
+     "motif": "trading screen glow"
+    },
+    "3": {
+     "layout": "quote-portrait",
+     "kicker": "US rate rise",
+     "heading": "Fed raises benchmark rate for US borrowers",
+     "dek": "The US central bank raised rates while inflation was still high and the economy kept growing.",
+     "block": "para",
+     "copy": [
+      "On December 9 the US Fed, the American central bank, lifted its rate to a 4% to 4.25% range. US borrowers pay more on loans."
+     ],
+     "answers": {
+      "what": "The US Federal Reserve raised its benchmark interest rate by 0.25 percentage points on December 9, to a 4% to 4.25% range.",
+      "why": "Inflation was still elevated while economic activity kept expanding.",
+      "care": "US loans cost more, which can feed back to Indian markets and the rupee.",
+      "compared_with": null,
+      "fact": "F01"
+     },
+     "picture": {
+      "subject": "The Federal Reserve building in Washington with its entrance columns",
+      "kind": "place",
+      "why": "The rate decision came from the US central bank, whose building marks it.",
+      "medium": "photograph"
+     },
+     "art": "Photograph of a neoclassical central bank building in Washington, tall stone columns and steps, low winter sun raking across the facade, clear grey sky, plain stone ground, no flag or sign text.",
+     "motif": "marble columns"
+    },
+    "4": {
+     "layout": "stack-top-left",
+     "kicker": "Bond prices slip",
+     "heading": "Indian bondholders lose value as government bond prices fall",
+     "dek": "A bond yield is the return on a government bond (loans to a government or company). Yields rise when prices fall.",
+     "block": "para",
+     "copy": [
+      "India's benchmark 6.94% 2036 bond yield ended at 7.2115% on 16 December, about 0.02 percentage points above Tuesday's close, as crude and US Treasury yields rebounded."
+     ],
+     "answers": {
+      "what": "India's benchmark 6.94% 2036 bond yield ended at 7.2115% on 16 December 2026, about 0.02 percentage points higher than Tuesday's close.",
+      "why": "A rebound in crude oil prices and US Treasury yields sapped recent bullish momentum.",
+      "care": "Bondholders' holdings lost value, since yields move inversely to prices.",
+      "compared_with": "Tuesday's close, after the yield had fallen to a three-week low.",
+      "fact": "F11"
+     },
+     "picture": {
+      "subject": "A stack of Indian government bond certificates on a trading desk",
+      "kind": "document",
+      "why": "The story is the government bond whose yield rose; the bond certificates are the product.",
+      "medium": "photograph"
+     },
+     "art": "Close-up photograph of a thick stack of bond certificates tied with ribbon on a wooden desk, a pair of reading glasses beside them, warm desk lamp light from the left, dark wood ground, no readable print.",
+     "motif": "ribboned paperwork"
+    },
+    "5": {
+     "layout": "inset-zoom",
+     "kicker": "Crude oil rebound",
+     "heading": "Brent rebounds to $84 a barrel in Asian trade",
+     "dek": "Brent is the world oil price; a rise could raise costs for Indian oil importers.",
+     "block": "para",
+     "copy": [
+      "Brent rose 1.5% to $84 a barrel on 16 December, from four-month lows, after data showed an unexpected drop in US oil stockpiles. India is the world's third-largest oil importer."
+     ],
+     "answers": {
+      "what": "Brent crude rose 1.5% to $84 a barrel in Asian trade on 16 December 2026.",
+      "why": "Data showed an unexpected drawdown in US oil inventories.",
+      "care": "Dearer crude could raise costs for Indian oil importers, since India is a large oil importer.",
+      "compared_with": "A rebound from four-month lows.",
+      "fact": "F12"
+     },
+     "picture": {
+      "subject": "An oil storage tank farm and pipeline at an Indian port terminal",
+      "kind": "place",
+      "why": "The story is the price of crude India imports; the terminal is where that oil arrives.",
+      "medium": "photograph"
+     },
+     "art": "Aerial photograph of white cylindrical oil storage tanks and pipelines at a port terminal, a tanker ship berthed beside them, hazy morning light, asphalt and water ground, no logos.",
+     "motif": "pipeline lines"
+    },
+    "6": {
+     "layout": "diagonal",
+     "kicker": "GAIL interim dividend",
+     "heading": "GAIL declares ₹5 per share for GAIL shareholders",
+     "dek": "The record date is December 22, the day that decides who qualifies.",
+     "block": "numbered",
+     "items": [
+      "GAIL (India) Ltd declared an interim dividend of ₹5 per equity share for FY27.",
+      "That equals 50% of the share's face value, the price printed on the share.",
+      "GAIL's board approved it on Wednesday. GAIL paid ₹5 per share in February 2026."
+     ],
+     "answers": {
+      "what": "GAIL (India) Ltd declared an interim dividend of ₹5 per equity share for FY27, with 22 December 2026 as the record date.",
+      "why": "GAIL's Board of Directors approved the interim dividend at a meeting held on Wednesday.",
+      "care": "GAIL shareholders who already hold the shares on the record date get ₹5 per share.",
+      "compared_with": "Previous interim dividend of ₹5 per share in February 2026.",
+      "fact": "F15"
+     },
+     "picture": {
+      "subject": "A GAIL gas pipeline compressor station with yellow pipes crossing the ground",
+      "kind": "place",
+      "why": "The dividend comes from a gas company; its pipeline station is the real thing behind the payout.",
+      "medium": "photograph"
+     },
+     "art": "Photograph of a gas pipeline compressor station, thick yellow pipes running low across gravel, steel valves and gauges in foreground, golden afternoon light, gravel ground, no signs or logos.",
+     "motif": "yellow pipe runs"
+    },
+    "7": {
+     "layout": "centered-poster",
+     "kicker": "Prasaditya ARC filing",
+     "heading": "Prasaditya ARC files for its first public share sale",
+     "dek": "The next detail IPO investors will want is the price they would pay.",
+     "block": "bullets",
+     "bullets": [
+      "Prasaditya ARC filed draft papers with Sebi for an IPO of up to ₹500 crore.",
+      "Prasaditya ARC buys stressed loans from lenders and recovers them.",
+      "IPO investors can watch for the price band next."
+     ],
+     "answers": {
+      "what": "Prasaditya ARC filed its draft red herring prospectus with Sebi to raise up to ₹500 crore through an IPO.",
+      "why": "The company is seeking a maiden public issue.",
+      "care": "IPO investors can look at a new listing candidate but the price is still to come.",
+      "compared_with": null,
+      "fact": "F13"
+     },
+     "picture": {
+      "subject": "A Prasaditya ARC office desk area with file boxes of loan documents",
+      "kind": "product",
+      "why": "The company's business is buying stressed loans; its office and loan files show what it does.",
+      "medium": "photograph"
+     },
+     "art": "Photograph of an asset reconstruction company office, shelves of cardboard file boxes and stacked folders on a desk, an analyst's lamp, cool office light, carpet ground, no readable labels.",
+     "motif": "boxed files"
+    }
+   },
+   {
+    "input_tokens": 2472,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 2156,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-c7a948644ed9ebf4db9f": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-25T15:16:37+00:00",
+  "req": "build-20261225-203925-postmarket-2026-12-16-v2",
+  "attempt": "51804880076.1",
+  "refused_reply": [
+   {
+    "3": {
+     "copy": [
+      "On December 9 the US Fed, the US central bank, lifted its target range to 4% to 4.25%. US borrowers could pay more on loans."
+     ]
+    },
+    "4": {
+     "copy": [
+      "India's benchmark 6.94% 2036 government bond yielded 7.2115% on 16 December, 0.02 percentage points above Tuesday's close, as crude rose."
+     ]
+    },
+    "5": {
+     "copy": [
+      "Brent rose 1.5% on 16 December from four-month lows, after data showed an unexpected drop in US oil stockpiles."
+     ]
+    },
+    "6": {
+     "items": [
+      "GAIL (India) Ltd declared an interim dividend for FY27.",
+      "That equals 50% of the share's face value, the price printed on the share.",
+      "The board approved it on Wednesday; the previous interim dividend came in February 2026."
+     ]
+    },
+    "7": {
+     "bullets": [
+      "Filed draft papers with Sebi for a ₹500 crore IPO.",
+      "It buys stressed loans from lenders.",
+      "Investors can watch for the price band."
+     ]
+    }
+   },
+   {
+    "input_tokens": 2772,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 283,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-64062200a813cb1a6009": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-25T15:16:52+00:00",
+  "req": "build-20261225-203925-postmarket-2026-12-16-v2",
+  "attempt": "51804880076.1",
+  "refused_reply": [
+   {
+    "3": {
+     "copy": [
+      "On December 9 the Fed, the US central bank, set its target range at 4% to 4.25%. US borrowers could pay more."
+     ]
+    },
+    "4": {
+     "copy": [
+      "India's benchmark 2036 government bond yield ended at 7.2115% on 16 December, 0.02 percentage points above Tuesday's close. A yield is the return on a government bond."
+     ]
+    },
+    "6": {
+     "items": [
+      "GAIL (India) Ltd declared an interim dividend for FY27.",
+      "It equals 50% of the share's face value, the price printed on the share.",
+      "The board approved it on Wednesday. The previous interim dividend came in February 2026."
+     ]
+    },
+    "7": {
+     "bullets": [
+      "Filed draft papers with Sebi.",
+      "A ₹500 crore IPO is planned.",
+      "Its business buys stressed loans; the price band matters."
+     ]
+    }
+   },
+   {
+    "input_tokens": 2200,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 188,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ }
+}

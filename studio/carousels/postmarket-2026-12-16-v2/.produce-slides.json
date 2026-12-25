@@ -1,0 +1,26 @@
+{
+  "step": "slides",
+  "status": "failed",
+  "problems": [
+    "slide 4 as written: {\"kicker\": \"Bond prices slip\", \"heading\": \"Indian bondholders lose value as government bond prices fall\", \"dek\": \"A bond yield is the return on a government bond (loans to a government or company). Yields rise when prices fall.\", \"copy\": [\"India's benchmark 2036 government bond yield ended at 7.2115% on 16 December, 0.02 percentage points above Tuesday's close. A yield is the return on a government bond.\"]}",
+    "3 DeepSeek call(s), 7444 in / 2627 out → carousel.json",
+    "STILL FAILING (repair.py / a fix stage takes these): slide 4: 58 words on the slide (≤ 50) · 'yields' unexplained ('Yields rise when prices fall.') — say on this slide what it does, in plain words"
+  ],
+  "calls": [
+    {
+      "model": "deepseek",
+      "seconds": 59.6,
+      "rc": 3
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/facts.json": "1383b44b63c815411b80ac96cee2400c3028f5c28f53caff11d15bf35ea9e852",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/carousel.json": "106b8e358d627a521474ffe62eeb33f45616c3acc6d27eb7da3fb7ee6f6594ae"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/carousel.json": "106b8e358d627a521474ffe62eeb33f45616c3acc6d27eb7da3fb7ee6f6594ae"
+  },
+  "at": "2026-12-25T15:17:10+00:00",
+  "req": "build-20261225-203925-postmarket-2026-12-16-v2",
+  "attempt": "51804880076.1"
+}

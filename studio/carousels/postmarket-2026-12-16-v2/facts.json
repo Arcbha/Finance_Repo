@@ -1,0 +1,477 @@
+{
+ "slug": "postmarket-2026-12-16-v2",
+ "at": "2026-12-25T20:45:02",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "The US Federal Reserve raised its benchmark interest rate by 0.25 percentage points on December 9, taking the target range to 4% to 4.25%",
+   "who": "Indian retail investors tracking global rates and gold",
+   "sources": [
+    "S01"
+   ],
+   "why": "the US Fed raised rates amid elevated inflation while economic activity kept expanding",
+   "figures": [
+    "0.25",
+    "4%",
+    "4.25%"
+   ],
+   "verified_in": [
+    "S01",
+    "S03"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "corroborated"
+  },
+  {
+   "id": "F02",
+   "text": "US producer prices fell 0.1% month-on-month in November 2026",
+   "who": "Indian retail investors watching US inflation and Fed cues",
+   "sources": [
+    "S01"
+   ],
+   "compare": "market expectations of a 0.2 per cent decline",
+   "figures": [
+    "0.1%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "Gold has declined around 14% in 2026, heading for its first annual fall in four years and its worst since 2013",
+   "who": "Indian retail investors holding gold",
+   "sources": [
+    "S03"
+   ],
+   "why": "a stronger US dollar, elevated Treasury yields and Federal Reserve rate hike expectations weakened gold's appeal",
+   "figures": [
+    "14%"
+   ],
+   "verified_in": [
+    "S03"
+   ],
+   "cited": [
+    "S03"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F04",
+   "text": "Spot gold fell 0.6% to $3,682.05 per ounce on 16 December 2026",
+   "who": "Indian retail investors tracking gold prices",
+   "sources": [
+    "S03"
+   ],
+   "why": "expectations of further US interest rate increases weighed on non-yielding bullion",
+   "figures": [
+    "0.6%",
+    "3682.05"
+   ],
+   "verified_in": [
+    "S03"
+   ],
+   "cited": [
+    "S03"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F05",
+   "text": "MCX gold fell 1% to ₹1,26,006 per 10 grams on 16 December 2026",
+   "who": "Indian retail investors trading gold on MCX",
+   "sources": [
+    "S03"
+   ],
+   "why": "expectations of further US interest rate increases weighed on non-yielding bullion",
+   "background": "MCX gold is the domestic exchange-traded price for gold in India",
+   "figures": [
+    "1%",
+    "10",
+    "126006"
+   ],
+   "verified_in": [
+    "S03"
+   ],
+   "cited": [
+    "S03"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F06",
+   "text": "MCX silver declined 2% to ₹1,48,922 per kg on 16 December 2026",
+   "who": "Indian retail investors trading silver on MCX",
+   "sources": [
+    "S03"
+   ],
+   "figures": [
+    "148922",
+    "2%"
+   ],
+   "verified_in": [
+    "S03"
+   ],
+   "cited": [
+    "S03"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F07",
+   "text": "Indian Railways recorded freight loading of 1.12 billion tonnes during April-November FY27 (compare: 1.07 billion tonnes in the corresponding period last year).",
+   "who": "Indian retail investors tracking Railways and infrastructure",
+   "sources": [
+    "S04"
+   ],
+   "why": "domestic container and coal loading and steel-plant raw material movement reported growth",
+   "background": "Indian Railways is the country's national transporter; freight loading is a key operating metric",
+   "compare": "1.07 billion tonnes in the corresponding period last year",
+   "figures": [
+    "1.12billion"
+   ],
+   "verified_in": [
+    "S04"
+   ],
+   "cited": [
+    "S04"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F08",
+   "text": "Indian Railways' November freight loading stood at 140.63 million tonnes, a 3.63% year-on-year increase",
+   "who": "Indian retail investors tracking Railways and infrastructure",
+   "sources": [
+    "S04"
+   ],
+   "figures": [
+    "140.63million",
+    "3.63%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S04"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F09",
+   "text": "Indian Railways' FY27 budget pegged the operating ratio at 98.4%, compared with a revised estimate of 98.82% for FY26",
+   "who": "Indian retail investors tracking Railways finances",
+   "sources": [
+    "S04"
+   ],
+   "why": "the railways has remained under pressure from rising salary, pension and maintenance liabilities",
+   "figures": [
+    "98.4%",
+    "98.82%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S04"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F10",
+   "text": "Indian Railways aims to bring its operating ratio below 98% in the FY28 budget",
+   "who": "Indian retail investors tracking Railways finances",
+   "sources": [
+    "S04"
+   ],
+   "why": "the railways hopes for faster freight and passenger earnings growth and tighter control over operating expenditure",
+   "figures": [
+    "98%"
+   ],
+   "verified_in": [
+    "S04"
+   ],
+   "cited": [
+    "S04"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F11",
+   "text": "India's benchmark 6.94% 2036 bond yield ended at 7.2115% on 16 December 2026, about 0.02 percentage points higher than Tuesday's close",
+   "who": "Indian retail investors in debt and bond funds",
+   "sources": [
+    "S06"
+   ],
+   "why": "a rebound in crude oil prices and US Treasury yields sapped the recent bullish momentum",
+   "background": "Bond yields move inversely to prices; the benchmark is a 2036 government bond",
+   "compare": "Tuesday's close, after falling to a three-week low",
+   "figures": [
+    "0.02",
+    "6.94%",
+    "7.2115%"
+   ],
+   "verified_in": [
+    "S06"
+   ],
+   "cited": [
+    "S06"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F12",
+   "text": "Brent crude rose 1.5% to $84 a barrel in Asian trade on 16 December 2026",
+   "who": "Indian retail investors tracking oil-sensitive stocks and bonds",
+   "sources": [
+    "S06",
+    "S07"
+   ],
+   "why": "data showed an unexpected drawdown in US oil inventories",
+   "background": "India is the world's third-largest oil importer and consumer, highly sensitive to crude swings",
+   "compare": "a rebound from four-month lows",
+   "figures": [
+    "1.5%",
+    "84"
+   ],
+   "verified_in": [
+    "S06"
+   ],
+   "cited": [
+    "S06",
+    "S07"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F13",
+   "text": "Prasaditya ARC filed its draft red herring prospectus with Sebi to raise up to ₹500 crore through an IPO",
+   "who": "Indian retail investors considering the IPO",
+   "sources": [
+    "S08"
+   ],
+   "why": "the company is seeking a maiden public issue",
+   "background": "Prasaditya ARC buys stressed loans from lenders and recovers or restructures them",
+   "figures": [
+    "500cr"
+   ],
+   "verified_in": [
+    "S08"
+   ],
+   "cited": [
+    "S08"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F14",
+   "text": "Prasaditya ARC reported an AUM CAGR of 63.94% and revenue CAGR of 43.82% between fiscal 2024 and fiscal 2026",
+   "who": "Indian retail investors considering the IPO",
+   "sources": [
+    "S08"
+   ],
+   "why": "the company claims to be the fastest growing ARC among peers in AUM and revenue growth",
+   "background": "An asset reconstruction company buys non-performing loans from banks and other lenders",
+   "figures": [
+    "43.82%",
+    "63.94%"
+   ],
+   "verified_in": [
+    "S08"
+   ],
+   "cited": [
+    "S08"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F15",
+   "text": "GAIL (India) Ltd has declared an interim dividend of ₹5 per equity share for FY27, equivalent to 50% of the share's face value, with December 22, 2026 set as the record date.",
+   "who": "GAIL shareholders",
+   "sources": [
+    "S11"
+   ],
+   "compare": "Previous interim dividend of ₹5 per share in February 2026",
+   "figures": [
+    "50%"
+   ],
+   "verified_in": [
+    "S11"
+   ],
+   "cited": [
+    "S11"
+   ],
+   "status": "OK",
+   "reason": "article",
+   "background": "GAIL's Board of Directors approved the interim dividend at a meeting held on Wednesday."
+  },
+  {
+   "id": "F16",
+   "text": "JPMorgan has downgraded GAIL (India) Ltd shares to Neutral, citing the risk of margin pressure in its gas trading, petrochemical and LPG businesses amid lower crude oil prices.",
+   "who": "GAIL investors",
+   "sources": [
+    "S11"
+   ],
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S11"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F17",
+   "text": "MCX gold was around 30% below its 2026 peak as of December 16, while MCX silver had fallen approximately 61% from its record high.",
+   "who": "Indian bullion investors",
+   "sources": [
+    "S12"
+   ],
+   "why": "A stronger US dollar, elevated bond yields and profit-booking pushed precious metals lower.",
+   "compare": "2026 peak levels for MCX gold and silver",
+   "figures": [
+    "30%",
+    "61%"
+   ],
+   "verified_in": [
+    "S12"
+   ],
+   "cited": [
+    "S12"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F18",
+   "text": "COMEX gold was down around 34% from its January peak of nearly $5,595 per ounce, while COMEX silver had declined approximately 65% from levels above $120 per ounce.",
+   "who": "Global bullion investors",
+   "sources": [
+    "S12"
+   ],
+   "why": "A stronger US dollar and elevated bond yields reduced the appeal of non-yielding gold and silver.",
+   "figures": [
+    "120",
+    "34%",
+    "5595",
+    "65%"
+   ],
+   "verified_in": [
+    "S12"
+   ],
+   "cited": [
+    "S12"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F19",
+   "text": "Shukra Medtech's board will meet on December 23 to consider issuing bonus shares and declaring a dividend of ₹0.50 per share, subject to shareholders' approval.",
+   "who": "Shukra Medtech shareholders",
+   "sources": [
+    "S14"
+   ],
+   "background": "Shukra Medtech is an NSE-listed company; the proposed bonus issue would be funded by capitalising reserves; The company filed a regulatory notice of the board meeting to consider the proposals.",
+   "figures": [
+    "0.50"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S14"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F20",
+   "text": "Vijay Kedia and Kedia Securities acquired a combined 2.9% stake, or 9.79 lakh shares, in Bajaj Healthcare through bulk deals on December 15, 2026, for approximately ₹38.5 crore.",
+   "who": "Bajaj Healthcare investors",
+   "sources": [
+    "S15"
+   ],
+   "why": "Veteran investor Vijay Kedia and his firm bought shares through bulk deals.",
+   "background": "Bajaj Healthcare is a small-cap pharmaceutical company listed on the BSE.",
+   "figures": [
+    "2.9%",
+    "38.5cr",
+    "9.79lakh"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S15"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F21",
+   "text": "Bajaj Healthcare's EBITDA margin expanded to 18.2% from 17.8% in the previous quarter, and profit after tax increased 26.9% year-on-year to ₹14.1 crore.",
+   "who": "Bajaj Healthcare investors",
+   "sources": [
+    "S15"
+   ],
+   "background": "Bajaj Healthcare is a small-cap pharmaceutical company; the figures are from its quarterly results.",
+   "figures": [
+    "14.1cr",
+    "17.8%",
+    "18.2%",
+    "26.9%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S15"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F91",
+   "text": "Nifty 50 closed at 25,666.70, -0.48% vs open of 25,791.15; Sensex closed at 83,537.32, -0.70% vs open of 84,124.57; Bank Nifty closed at 63,250.95, -0.79% vs open of 63,753.00 (on 16 Dec 2026)",
+   "who": "Indian retail investors",
+   "status": "OK",
+   "reason": "market_data",
+   "verified_in": [
+    "session.json"
+   ]
+  }
+ ],
+ "usage": {
+  "input_tokens": 3954,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 1582,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ },
+ "usage_reserve": {
+  "input_tokens": 4272,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 1007,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}
