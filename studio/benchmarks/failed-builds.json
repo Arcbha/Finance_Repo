@@ -1210,6 +1210,26 @@
    "cause": "slide 5 as written: {\"kicker\": \"Two margin measures\", \"heading\": \"EQT-backed Straive reports a higher adjusted profit margin\", \"dek\": \"For FY26, the company's profit as a share of sales was higher on",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-020930-evening-2026-12-19-v2",
+   "slug": "evening-2026-12-19-v2",
+   "at": "2026-12-26T03:19:14+05:30",
+   "stage": "review",
+   "commit": "0528c38ef538b23b7d870ce181d7c969106cffc7",
+   "cause": "1 finding(s), by slide → studio/carousels/evening-2026-12-19-v2/review.json; slide 6 · desk: Replace the unclear dek, which still reads exactly as the last review flagged it.; desk: slide 6: Replace",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-023043-midday-2026-12-20-v3",
+   "slug": "midday-2026-12-20-v3",
+   "at": "2026-12-26T03:30:10+05:30",
+   "stage": "review",
+   "commit": "3e2331d7c679a55d9c988e7a2fa8dddc842a79fa",
+   "cause": "dline. 'So one person can hold several' does not copy: slide 2: desk: Replace the repeated cover news with the regional split, and give the exchange's full name. [repair refused: paragraph repair must preserve nonempty lines] picture: slide 6: desk: Replace the queue picture with one showing recognisably Indian people registering in an Indian setting. [no new picture: other findings are open]",
+   "outage": false,
+   "testable": true
   }
  ]
 }

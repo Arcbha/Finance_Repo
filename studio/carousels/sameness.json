@@ -10710,6 +10710,20 @@
     "photo",
     "task"
    ]
+  },
+  "E1121": {
+   "name": "tight crop of the cover's bag as a middle picture band",
+   "aliases": [],
+   "concepts": [
+    "bag",
+    "cover",
+    "crop",
+    "middle",
+    "photo",
+    "s",
+    "tight",
+    "zone"
+   ]
   }
  },
  "posts": {
@@ -13035,38 +13049,6 @@
     "large follow headline over a seal and signature row"
    ]
   },
-  "evening-2026-12-19-v2": {
-   "elements": [
-    "E1068",
-    "E1069",
-    "E622",
-    "E433",
-    "E249",
-    "E096",
-    "E1118",
-    "E039",
-    "E880",
-    "E1070",
-    "E1071",
-    "E1072",
-    "E1073"
-   ],
-   "phrases": [
-    "large cloth tote bag hanging from a wall hook",
-    "three small seated people on a bench looking up at a giant object",
-    "painted illustration cover with headline top-left and side text column",
-    "looping video cover of a swelling bag",
-    "centred rectangular portrait photo above a name caption and headline",
-    "tight crop of the cover's bag as a middle picture band",
-    "headline and body over a full-width photo band at the foot",
-    "trading floor with rows of lit monitors",
-    "food factory worker loading a tray into an oven",
-    "photo band across the top over the headline",
-    "monitor with candlestick chart beside a glass of tea",
-    "still life of blank flour sacks, tins and grain bowls",
-    "large light-ground picture block paired with bold headline and detail text"
-   ]
-  },
   "postmarket-2026-12-16-v2": {
    "elements": [
     "E1055",
@@ -13099,6 +13081,38 @@
     "tall photo column on the right beside headline and bullet list",
     "desk lamp over stacked file trays in a dim office",
     "large text-only follow slide with logo lockup and takeaway line"
+   ]
+  },
+  "evening-2026-12-19-v2": {
+   "elements": [
+    "E1068",
+    "E1069",
+    "E622",
+    "E433",
+    "E249",
+    "E096",
+    "E1121",
+    "E039",
+    "E880",
+    "E1070",
+    "E1071",
+    "E1072",
+    "E1073"
+   ],
+   "phrases": [
+    "large cloth tote bag hanging from a wall hook",
+    "three small seated people on a bench looking up at a giant object",
+    "painted illustration cover with headline top-left and side text column",
+    "looping video cover of a swelling bag",
+    "centred rectangular portrait photo above a name caption and headline",
+    "tight crop of the cover's bag as a middle picture band",
+    "headline and body over a full-width photo band at the foot",
+    "trading floor with rows of lit monitors",
+    "food factory worker loading a tray into an oven",
+    "photo band across the top over the headline",
+    "monitor with candlestick chart beside a glass of tea",
+    "still life of blank flour sacks, tins and grain bowls",
+    "large light-ground picture block paired with bold headline and detail text"
    ]
   }
  }
