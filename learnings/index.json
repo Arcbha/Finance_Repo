@@ -579,10 +579,10 @@
     677,
     683
    ],
-   "outcome": "evening-2026-12-21-v5 finished on attempt 6 (26 December, 02:33 IST): desk PASS, reader 4, 129,024 tokens over all attempts, $0.17. Every figure of the story stands on its slides",
+   "outcome": "evening-2026-12-21-v5 ended as needs-repair, not clean, with one reader question open on slide 3; one more short check is coming. The fix itself held: attempt 6 was the first paid build with it",
    "related": null,
    "submitted_at": "2026-12-25T17:58:28+00:00",
-   "updated_at": "2026-12-25T21:11:16+00:00",
+   "updated_at": "2026-12-25T22:35:51+00:00",
    "revision": 2,
    "key": "8a52b5e3e3f61006",
    "files": {
@@ -636,6 +636,11 @@
     {
      "status": "CLOSED",
      "at": "2026-12-25T21:11:16+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-25T22:35:51+00:00",
      "by": "account-1"
     }
    ]
