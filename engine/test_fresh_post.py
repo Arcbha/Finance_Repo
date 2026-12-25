@@ -208,6 +208,15 @@ def test_a_redo_rewrites_only_the_slide_whose_words_fail(monkeypatch):
     assert slide_build.plan("x", ask_fn=answer) == 0
     assert asked == [([3], {3: ["old words"]})] and slides[2]["copy"] == ["new"] and slides[2]["heading"] == "Slide 3" and slides[3]["copy"] == ["old"]
     assert slide_build.plan("x", ask_fn=answer) == 0 and len(asked) == 1          # all pass: nothing is asked
+    # one call is made anyway, so a line only the reader check stumbles on goes with it; alone it costs no call (E-317)
+    monkeypatch.setattr(slide_build.clear_copy, "on", lambda slug: True)
+    monkeypatch.setattr(slide_build.clear_copy, "told_once", lambda s, pack: pack)
+    monkeypatch.setattr(slide_build.clear_copy, "read", lambda s, pack, nums, slug="": {2: ["unclear"]} if 2 in nums and slides[1]["copy"] == ["fine"] else {})
+    assert slide_build.plan("x", ask_fn=answer) == 0 and len(asked) == 1
+    slides[2]["copy"] = ["old"]
+    answer = lambda msg: ({"2": {"copy": ["clear"]}, "3": {"copy": ["new"]}}, {})                      # noqa: E731
+    assert slide_build.plan("x", ask_fn=answer) == 0
+    assert asked[1:] == [([2, 3], {2: ["unclear"], 3: ["old words"]})] and slides[1]["copy"] == ["clear"]
 
 
 def test_a_bullets_first_word_is_no_name_for_the_headline():

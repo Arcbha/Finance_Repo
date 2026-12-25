@@ -364,6 +364,7 @@ def dated(text, source):
 
 AS_OF = re.compile(r"(,?)\s+(?:as of|dated|(?:(?:as )?(?:reported|stated|announced|disclosed) )?on)\s+(?:[A-Z][a-z]+day,?\s+)?"
                    r"(\d{1,2})\s+([A-Z][a-z]+)\s+(\d{4})\b(,?)")
+IN_BRACKETS = re.compile(r"(\s+)\((?:announced|reported|disclosed|stated|as of|dated)\s+(?:on\s+)?(\d{1,2})\s+([A-Z][a-z]+)\s+(\d{4})\)")
 
 
 def without_own_day(text, source):
@@ -374,6 +375,7 @@ def without_own_day(text, source):
     if not at or (at.day, MONTHS[at.month - 1]) in days_in(source.split("\n", 2)[-1]):
         return text
     own = lambda m: (int(m[2]), m[3][:3].lower(), int(m[4])) == (at.day, MONTHS[at.month - 1], at.year)  # noqa: E731
+    text = IN_BRACKETS.sub(lambda m: "" if own(m) else m[0], text)
     return AS_OF.sub(lambda m: ("" if m[1] else m[5]) if own(m) else m[0], text)
 
 
@@ -627,10 +629,14 @@ def own_prices(rows):
 def check(facts, texts, single_source=False, dates=False):
     """each fact's figures against the fetched texts: sources that print every figure of the row. dates: a deep dive also stands on
     what comes next and when, so a fact with a date and no figure counts once a source prints it (rehearsal of 2026-12-23)"""
+    import claims
     texts = independent_sources(texts)
     out = []
     for f in facts:
         f = {**f, "text": fig_meaning.rupees(f.get("text"))}
+        # "agreed on 20 December 2026" when the article only came out that day: a deal keeps no date its article does not give (E-316)
+        if claims.DEAL.search(f["text"] or "") and (home := next((texts[s] for s in f.get("sources") or [] if s in texts), "")):
+            f["text"] = without_own_day(f["text"], home)
         figs = norm_figs(f.get("text", ""))
         # a source backs the row only if it says the same thing: sign, unit, currency, direction and whose figure it is
         # (2026-12-18 review: "+5%" was accepted when both sources printed "−5%")

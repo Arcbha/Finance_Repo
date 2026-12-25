@@ -1,0 +1,6 @@
+{
+ "note": "Posts the editor held back. engine/jobs.py publish_state never marks them ready; RM Inbox → Studio shows the reason first.",
+ "posts": {
+  "premarket-2026-12-24": "Archit 25 Dec: GIFT Nifty error. Slide 2 compares with a stale previous close (25,488.00, FE-2). Keep unpublished; never re-render it to publish."
+ }
+}
