@@ -28,3 +28,19 @@ def test_a_name_shared_further_along_does_not_carry_the_figure():
     src = "# Honasa stake sale\n\nPeak XV Partners and Sequoia Capital are likely to sell a 9.9% stake in Honasa Consumer."
     assert backs("Peak XV Partners and Sequoia Capital are likely to sell a 9.9% stake in Honasa Consumer.", src)
     assert not backs("Nasdaq and Sequoia Capital are likely to sell a 9.9% stake in Honasa Consumer.", src)
+
+
+SEBI = ("# SEBI resets SME IPO rules\n\nSEBI has approved a proposal to tighten norms on issue proceeds. It has mandated appointment of a monitoring agency (MA) "
+        "for all issuances. Currently, MAs are only appointed when a fund raise via an initial public offering (IPO), qualified institutional placement (QIP) "
+        "or a preferential issue is over ₹100 crore. "
+        "As per the ANI report, the minimum number of allottees in an SME IPO is increased from 200 to 500.")
+OTHER = "Shares of small and medium enterprise (SME) firms rose."                        # another article of the post spells it out
+
+
+def test_letters_for_common_words_do_not_take_a_rule_from_the_regulator():
+    """premarket-2026-12-22 and premarket-2026-12-23-v9: "IPO", "SME" and the agency that passed it on stood as the owners of SEBI's own limits"""
+    told = lambda fact: fig_meaning.backs(fact, SEBI, fact_pack.NOT_FIGURES, (SEBI, OTHER))  # noqa: E731
+    assert told("SEBI mandated a monitoring agency for all issuances; previously, they were required only for IPOs, QIPs or preferential issues over ₹100 crore.")
+    assert told("SEBI raised the minimum number of allottees in an SME IPO from 200 to 500.")
+    assert not told("SEBI raised the minimum number of allottees in an SME IPO from 200 to 600.")
+    assert not told("Honasa raised the minimum number of allottees in an SME IPO from 200 to 500.")

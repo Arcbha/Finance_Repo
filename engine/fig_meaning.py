@@ -379,6 +379,10 @@ MONTHS_RUN = re.compile(rf"\b(?:{'|'.join(PERIOD_MONTHS)})\s?[-–]\s?(?:{'|'.jo
 PLACES = {"india", "china", "japan", "switzerland", "russia", "europe", "us", "asia", "asian", "global"}
 
 
+# "As per the ANI report, the minimum number … is increased": who passes the news on is not whom it is about
+AS_TOLD = re.compile(rf"\b(?:[Aa]s per|[Aa]ccording to|[Cc]iting) (?:the |an? )?[A-Z][\w&-]+ {TELLS}\b")
+
+
 class Entities:
     """who one article names, read once from the article itself: a capital counts as a name where a sentence is already running, or where
     no article of the post writes the word small ("Further, the board …", "Profit after tax …" name nobody). `articles`: the post's other
@@ -387,6 +391,9 @@ class Entities:
     def __init__(self, source_text, articles=()):
         self.small = set(re.findall(r"(?<![\w-])[a-z]{3,}(?![\w-])", "\n".join([source_text, *map(str, articles)])))
         self.running = {m[1] for m in re.finditer(r"(?<=[a-z,] )([A-Z][a-z]{2,})(?![\w&])", source_text)}
+        # "a preferential issue is over ₹100 crore" beside "(IPO)" and "(QIP)": letters for common words name nobody here either, so the
+        # sentence goes on about Sebi, who made the rule
+        self.letters = {y for t in (source_text, *map(str, articles)) for x in plain_short_forms(t) for y in (x.lower(), x.lower() + "s")}
         self.text = self.plain(source_text)
         m = re.match(r"# (\w{3,})\b", self.text)
         self.matter = m[1].lower() if m and m[1].lower() in self.small and m[1] not in self.running else ""
@@ -401,7 +408,7 @@ class Entities:
     def owners(self):
         """[(sentence, its own names, whom it may go on about)]. A sentence that names nobody, or says "the company" or "its", goes on about
         the ones just named or the one the article is mostly about ("… followed the company's announcement that it had agreed to buy …")"""
-        rows = [(x, canon(names(VENUE.sub("", x)), x)) for x in SENTENCE.split(self.text) if x.strip()]
+        rows = [(x, canon(names(AS_TOLD.sub("", VENUE.sub("", x))), x) - self.letters) for x in SENTENCE.split(self.text) if x.strip()]
         seen = Counter(n for _, own in rows for n in own - PLACES - VENUES)
         most = max(seen.values(), default=0)
         about = {n for n, k in seen.items() if k >= max(3, .6 * most)} | (rows[0][1] if self.text.startswith("# ") else set())
