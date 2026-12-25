@@ -5,7 +5,7 @@
   "DEFERRED": 1,
   "IMPLEMENTED": 1,
   "REVIEWED": 2,
-  "SUBMITTED": 8
+  "SUBMITTED": 9
  },
  "findings": [
   {
@@ -245,6 +245,35 @@
     {
      "status": "SUBMITTED",
      "at": "2026-12-25T18:28:03+00:00",
+     "by": "account-2"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261225-a-slide-gives-an-effect-no-article-gives",
+   "title": "A slide gives an effect no article gives",
+   "area": "engine/claims.py",
+   "priority": "P2",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-25T18:28:16+00:00",
+   "updated_at": "2026-12-25T18:28:16+00:00",
+   "revision": 1,
+   "key": "6d422c07865fe091",
+   "files": {
+    "benchmarks": [
+     "benchmarks/A2-20261225-a-slide-gives-an-effect-no-article-gives/effect_lines.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-25T18:28:16+00:00",
      "by": "account-2"
     }
    ]
