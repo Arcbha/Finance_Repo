@@ -1,0 +1,38 @@
+--- a/engine/repair_round.py
++++ b/engine/repair_round.py
+@@ -1404,6 +1404,8 @@
+         rest = {}
+         if why and len(patch) > 1:
+             note, why, rest = by_field(spec, n, mine, patch, pack, why, True)
++        if SAME_OPENING in (why, *rest.values()) and per_slide.get(n):      # the writer model gets the reason with the finding
++            per_slide[n] = [{**f, "what": f"{f['what']} ({SAME_OPENING})"} if i == 0 else f for i, f in enumerate(per_slide[n])]
+         print(f"slide {n}: the review's own words " + (f"refused ({why})" if why else f"printed{'; not ' + str(rest) if rest else ''}"))
+         if not why:
+             notes[n] = "; ".join(x for x in (notes.get(n), note + " in the review's own words") if x)
+@@ -1430,6 +1432,17 @@
+ FOLLOW_WORDS = 24                                  # carousel.follow_problems: one line and the follow
+ 
+ 
++OPENING = "What matters to "
++SAME_OPENING = ("the reader stopped at a dek that opens with 'What matters to …:'. Say it as one plain sentence with the group as the subject "
++                "of a verb that is true of it, and what the point has to do with this story")
++
++
++def same_opening(old, new):
++    """the slide already opens with code's "What matters to <group>:" and the review's next line would get the same opening: the reader stopped
++    at it, the desk wrote "For shareholders, …" again, and code turned that into the refused opening again (evening-2026-12-19-v2)"""
++    return str(old or "").startswith(OPENING) and new.startswith(OPENING)
++
++
+ def on_follow_slide(s, dek):
+     """whole sentences only, as many as the follow slide holds beside its follow line: one word over cost the round its other repairs too
+     (midday-2026-12-20-v2, E-341)"""
+@@ -1497,6 +1510,8 @@
+             patch = {**patch, "dek": f"For {who}, {rest[0].lower() + rest[1:] if small else rest}"}
+         if theirs and isinstance(patch.get("dek"), str):
+             patch = {**patch, "dek": group_inside(patch["dek"], who)}
++            if same_opening(s.get("dek"), patch["dek"]):
++                return "", SAME_OPENING
+             if s.get("type") == "end":
+                 patch["dek"] = on_follow_slide(s, patch["dek"])
+         # "fell 8%" without "of what" is code's to finish, as in the first draft: slide 3 lost three answers to it (E-166)
