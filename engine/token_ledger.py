@@ -202,11 +202,13 @@ def overview(root=HERE, days=14, now=None):
     post_cost.ROOT = root
     runs, now = post_cost.receipts(), now or datetime.now().astimezone()
     since = (now - timedelta(days=days)).isoformat()
-    slugs = set()
+    slugs, reels = set(), set()
     for k, r in runs.items():
         if post_cost.within(r.get("at"), since, None):
             slug = run_report.post_of(k.rsplit(":", 1)[0], r, root)
-            if slug and not slug.startswith(("menu-", "flow-")) and (root / "studio/carousels" / slug).is_dir():
+            if slug and slug.startswith("flow-") and (root / "studio/flowviz" / slug).is_dir():
+                reels.add(slug)                                     # a reel is benchmarked apart: never in the carousel price or streak
+            elif slug and not slug.startswith(("menu-", "flow-")) and (root / "studio/carousels" / slug).is_dir():
                 slugs.add(slug)
     family = {}
     for s in slugs:
@@ -231,7 +233,25 @@ def overview(root=HERE, days=14, now=None):
                 "posts": len(mine), "finished": ok, "attempts": t["attempts"], "tokens": t["tokens"], "usd": t["usd"],
                 "per_finished": round(t["tokens"] / ok) if ok else None, "attempts_per_finished": round(t["attempts"] / ok, 1) if ok else None}
     return {"version": 1, "at": max((str(p["attempts"][-1]["at"]) for p in posts), default=None), "days": days, "target": {**TARGET, "attempts": ATTEMPTS, "review": REVIEW, "recheck": RECHECK, "usd": USD},
-            "price": price, "streak": streak(posts), "posts": posts}
+            "price": price, "streak": streak(posts), "posts": posts, "reels": reel_bench(reels, root, runs)}
+
+
+def reel_bench(slugs, root, runs):
+    """reels on their own benchmark (Archit 2026-12-25 23:11: "separate reel and carousel performance benchmarks"): no carousel target is
+    applied to them; each reel with its attempts, tokens by model and dollars, and the price of a finished one"""
+    posts = []
+    for s in sorted(slugs):
+        got = post(s, root, runs)
+        if got["attempts"]:
+            posts.append({"slug": s, "outcome": got["outcome"], "attempts": got["attempts"], "lifetime": got["lifetime"],
+                          "test": got["attempts"][-1]["test"]})
+    posts.sort(key=lambda p: str(p["attempts"][-1]["at"]), reverse=True)
+    ok = sum(p["outcome"] == "publishable" for p in posts)
+    t = sums([a for p in posts for a in p["attempts"]])
+    return {"price": {"posts": len(posts), "finished": ok, "attempts": t["attempts"], "tokens": t["tokens"], "usd": t["usd"],
+                      "models": {m: v["tokens"] for m, v in t["models"].items()},
+                      "per_finished": round(t["tokens"] / ok) if ok else None, "attempts_per_finished": round(t["attempts"] / ok, 1) if ok else None},
+            "posts": posts}
 
 
 def streak(posts):
@@ -250,7 +270,7 @@ def streak(posts):
 def slim(got):
     """what the dashboard needs: small enough to load on a phone"""
     keep = ("run", "at", "status", "start", "kind", "waited", "first_pass", "stopped", "tokens", "stages", "repair_tokens", "reviews", "minutes", "engine", "unknown")
-    for p in got["posts"]:
+    for p in [*got["posts"], *got.get("reels", {}).get("posts", [])]:
         p["attempts"] = [{**{k: a.get(k) for k in keep if a.get(k) not in (None, "", [], {})}, "usd": a["usd"].get("total")} for a in p["attempts"]]
     return got
 
@@ -313,6 +333,17 @@ def overview_lines(got):
         more = " +?" if t["unread"] else ""
         out.append(f"| {p['slug']}{' (test)' if p['test'] else ''} | {p['outcome'] or 'not finished'} | {t['attempts']} | {t['tokens']:,}{more} | "
                    f"{f['tokens']:,} in {f['attempts']} | {t['usd']:.3f} |")
+    r = got.get("reels") or {}
+    if r.get("posts"):
+        pr = r["price"]
+        out += ["", f"Reels (own benchmark, no carousel target): {pr['posts']} reel(s), {pr['finished']} finished, {pr['attempts']} attempt(s), "
+                f"{pr['tokens']:,} model tokens, ${pr['usd']:.3f}" + (f", {pr['per_finished']:,} per finished reel" if pr["per_finished"] else ""), "",
+                "| Reel | Outcome | Attempts | Tokens | DeepSeek | Sol | Sonnet | $ |", "|---|---|---|---|---|---|---|---|"]
+        for p in r["posts"]:
+            t, m = p["lifetime"], p["lifetime"]["models"]
+            n = lambda k: f"{m.get(k, {}).get('tokens', 0):,}"  # noqa: E731,B023
+            out.append(f"| {p['slug']}{' (test)' if p['test'] else ''} | {p['outcome'] or 'not finished'} | {t['attempts']} | {t['tokens']:,}"
+                       f"{' +?' if t['unread'] else ''} | {n('deepseek')} | {n('sol')} | {n('sonnet')} | {t['usd']:.3f} |")
     return out
 
 

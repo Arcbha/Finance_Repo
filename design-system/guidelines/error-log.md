@@ -2763,6 +2763,12 @@ look A was all that was left.
 - Rule: an example list ("including", "such as", "like", "among them" followed by bare names) owns no figure after it; the owner before the list comes back at the first clause that is not a bare name. "advert…" marks page furniture only when no lower-case word stands right before it ("a newspaper advertisement" is article text).
 - Check: engine/test_example_list_owner.py (owner after a list, a changed count still refused, the advertisement sentence taken by own_words).
 
+## E-335 · 2026-12-25 · Every finished flow reel read as needs-repair, and reels had no benchmark of their own
+- Symptom: `token_ledger.py flow-2026-12-25` said needs-repair for a reel whose build said PASS (look A, colour, layout, loop). The ledger's overview left reels out altogether, so reel cost could only be told from each build request by hand.
+- Cause: `post_cost.outcome` looked for every post's PASS in studio/carousels/<slug>/audit.txt; a flow reel writes it in studio/flowviz/<slug>/audit.txt.
+- Rule: each pipeline's verdict is read from its own folder (post_cost.AUDITS). Reels have their own benchmark in the ledger (`reels`: attempts, tokens by model, dollars, price of a finished reel) and never join the carousel price, streak or 110,000 target.
+- Check: engine/test_token_ledger.py (a flow reel judged by its own audit; reels never in the carousel figures).
+
 ## E-345 · 2026-12-25 · The earring rose over a word of the finished cover
 - Symptom: gold loans (midday-2026-12-17-v2) passed every check, reader 5, and its video showed the earring behind "to" for a moment. The poster kept `motion.cut` 1, chosen after the review refused cut 0 under the old words. Under the new words cut 0 clears every word and passes all motion checks; it was never tried.
 - Rule: a cover rebuilt with new words measures the cuts of its clip from the first again.
