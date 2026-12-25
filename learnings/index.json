@@ -2,10 +2,10 @@
  "schema": 1,
  "totals": {
   "ADAPTED": 1,
-  "DEFERRED": 1,
+  "DEFERRED": 2,
   "IMPLEMENTED": 1,
   "REVIEWED": 7,
-  "SUBMITTED": 5,
+  "SUBMITTED": 4,
   "VERIFIED": 1,
   "WITHDRAWN": 1
  },
@@ -347,15 +347,15 @@
    "title": "Every repository session re-reads 47 KB of AGENTS.md, most of it for posts it is not making",
    "area": "AGENTS.md",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "DEFERRED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "DEFERRED",
+   "reason": "Waits until no edition uses the old planner path, and for Archit's yes, since it changes his rules file",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T18:28:13+00:00",
-   "updated_at": "2026-12-25T18:28:13+00:00",
+   "updated_at": "2026-12-25T18:40:15+00:00",
    "revision": 1,
    "key": "1a43cd8df3784b42",
    "files": {
@@ -368,6 +368,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T18:28:13+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "DEFERRED",
+     "at": "2026-12-25T18:40:15+00:00",
+     "by": "account-1"
     }
    ]
   },

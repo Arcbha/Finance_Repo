@@ -1,0 +1,13 @@
+{
+ "finding": "A2-20261225-every-repository-session-re-reads-47-kb-of-agents-md-most-of",
+ "history": [
+  {
+   "at": "2026-12-25T18:40:15+00:00",
+   "status": "DEFERRED",
+   "key": "1a43cd8df3784b42",
+   "reason": "Waits until no edition uses the old planner path, and for Archit's yes, since it changes his rules file",
+   "finding_commit": "e8995a7d3cc4bc68f7ac26b9f714d5e38df46615",
+   "revisit": "2027-01-02"
+  }
+ ]
+}
