@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-a-figure-the-fact-spells-out-cannot-pass-the-plan-in-words-o",
+ "history": [
+  {
+   "at": "2026-12-25T19:28:18+00:00",
+   "status": "VERIFIED",
+   "main_commit": "43fa35e6ebcf50f20afae5ca4defc4586f92a210",
+   "reason": "Replayed twice, separately, on this commit with the actual saved planner answers and every provider blocked. The first answer of midday-2026-12-20-v3 now passes; code writes '1 crore' itself. Over 19 saved builds, 4 first plans pass alone (3 before) and 13 builds pass on their saved answers (9 before). Measured on the saved receipts: that build's second call was 8,330 tokens and would not be needed. Not proven: a finished paid build; one is running.",
+   "after": 3
+  }
+ ]
+}
