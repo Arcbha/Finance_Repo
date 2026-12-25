@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-the-length-correction-strips-the-explanations-that-the-first",
+ "history": [
+  {
+   "at": "2026-12-25T21:04:27+00:00",
+   "status": "REOPENED",
+   "main_commit": "b911669a33510cbbb9b7037e1d99a78416901d9b",
+   "reason": "The request to the writer now contradicts itself. Read from the request main builds for the actual saved post evening-2026-12-21-v5: (1) length_note still says 'leave out explanations in brackets' and at most 8 words a bullet, beside the new line that 'variable-rate repo (VRR)' must stay. (2) Slide 5 must keep 'two to three months', which its own heading prints and the same request bans from the body. (3) Slides 4 and 5 are both told to keep 14 and 28 days, though a length of time may be told on one slide only; spans() reads '14 days and 28 days' as two spans, so the repeat is not seen. Smaller: 'certificates of deposit' is never named as something to keep, 'over the past two weeks' is cut by code before the correction, and 'GAIL (India)' is taken for an abbreviation. Good: no true line newly refused in 20 replayed builds. No paid reply to the new wording is saved, so whether explanations survive is unknown. Smallest repair: drop the brackets sentence when something must stay, take out of the must-stay list what the heading prints or another slide keeps, and read '14 days and 28 days' as one span. Priority P2.",
+   "after": 3
+  }
+ ]
+}

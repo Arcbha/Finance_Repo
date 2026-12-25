@@ -5,7 +5,7 @@
   "ADAPTED": 1,
   "CLOSED": 24,
   "DEFERRED": 6,
-  "IMPLEMENTED": 1,
+  "REOPENED": 1,
   "REVIEWED": 1,
   "VERIFIED": 1,
   "WITHDRAWN": 1
@@ -1789,8 +1789,8 @@
    "title": "The length correction strips the explanations that the first draft had",
    "area": "engine/slide_build.py",
    "priority": "P1",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "REOPENED",
+   "owner": "account-1",
    "decision": "ADAPTED",
    "reason": "The correction now names what must stay and a lower bound; an unexplained abbreviation does not stop the words stage",
    "prs": [
@@ -1799,7 +1799,7 @@
    "outcome": "No paid build has met it yet",
    "related": null,
    "submitted_at": "2026-12-25T20:01:06+00:00",
-   "updated_at": "2026-12-25T20:51:43+00:00",
+   "updated_at": "2026-12-25T21:04:27+00:00",
    "revision": 2,
    "key": "3dfc819da29eee72",
    "files": {
@@ -1828,6 +1828,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-25T20:51:43+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "REOPENED",
+     "at": "2026-12-25T21:04:27+00:00",
+     "by": "account-2"
     }
    ]
   },
