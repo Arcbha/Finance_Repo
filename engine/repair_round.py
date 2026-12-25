@@ -1233,6 +1233,21 @@ def versions(line, lines):
     return [x for x in lines if len(of(x) & of(line)) >= 2]
 
 
+def desk_tells_it(d, s, n, line):
+    """the desk refuses the slide and wrote its body out: the slide's own move with the fact's figure, without the words the reader stopped at.
+    That is the story again and no next definition, and the desk's verdict cannot pass without it (postmarket-2026-12-16-v2, E-394)"""
+    desk, body = read(Path(d) / "cold-read.json").get("desk"), BODY.get(s.get("block"), "copy")
+    if body != "copy" or not isinstance(desk, dict) or desk.get("verdict") != "FIX":
+        return False
+    for f in desk.get("fixes") or []:
+        given = (f.get("set") or {}).get("body") if isinstance(f, dict) and f.get("slide") == n and isinstance(f.get("set"), dict) else None
+        text = " ".join(map(str, given)) if isinstance(given, list) else str(given or "")
+        now = repair.numbers(" ".join(map(str, s.get("copy") or [])))
+        if repair.numbers(text) & now & repair.numbers(str(s.get("fact") or "")) and repair.flat(line) not in repair.flat(text):
+            return True
+    return False
+
+
 def replaced_not_explained(d, spec, found):
     """a finding on a line that keeps failing asks for another point instead of another explanation, and its figure may go with it"""
     import slide_build
@@ -1249,7 +1264,7 @@ def replaced_not_explained(d, spec, found):
         # the line itself, or the explanation the review now proposes: after a broken sentence it wrote the eighth definition (E-349)
         again = [line, *(x for x in written.get(n, {}).get(BODY.get(s.get("block"), "copy")) or [] if isinstance(x, str))]
         failed = max((versions(x, old[n]) for x in again), key=len)
-        if len(failed) < WORN:
+        if len(failed) < WORN or desk_tells_it(d, s, n, line):
             continue
         alone = len(fact_rows(s, slide_build.facts(Path(d).name))) < 2
         f["what"] = (f"{f['what']} [{len(failed)} versions of this line failed. Do not explain it again: leave out its term and its definition, "

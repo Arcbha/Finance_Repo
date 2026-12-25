@@ -1669,3 +1669,20 @@ def test_the_reviews_two_sentences_are_one_paragraph():
     note, why = rr.one_answer(mine, 2, [rr.finding("copy", "desk: replace the body", 2)], two, {}, None, theirs=True)
     assert not why and mine["slides"][1]["copy"] == ["Small here means a small holding. Face value is a fixed amount per share."]
     assert rr.one_answer(writer, 2, [rr.finding("copy", "desk: replace the body", 2)], two, {}, None)[1]        # the writer keeps the strict count
+
+
+def test_the_desks_own_telling_of_the_move_is_no_next_definition(post, own):
+    """three failed lines on bonds, and the desk refused the slide until its cause stood there: its finished body was thrown away and the
+    post could never pass (postmarket-2026-12-16-v2, E-394)"""
+    old = ["Your slice is a part of the company.", "Each slice of the company shrinks.", "A slice means a part of the company."]
+    (post.d / "steps.jsonl").write_text("".join(json.dumps({"step": "review", "problems": [f"slide 2: ‘{x}’ — what?"]}, ensure_ascii=False) + "\n" for x in old))
+    spec = json.loads((post.d / "carousel.json").read_text())
+    s = spec["slides"][1]
+    s["copy"], s["fact"] = ["Your slice of the company shrinks by 4.2%."], "Each holder's slice of the company shrinks by 4.2%."
+    look = lambda verdict, body: read(post, score=4, confusions=[{"slide": 2, "line": s["copy"][0], "why": "what?"}],  # noqa: E731
+                                      desk={"verdict": verdict, "figures": [], "clearer": [], "fixes": [{"slide": 2, "change": "Say why.", "set": {"body": [body]}}]})
+    worn = lambda: any(f.get("worn") for f in rr.review_findings(post.d, spec) if f["slide"] == 2)  # noqa: E731
+    look("FIX", "New shares cut each slice of the company by 4.2%.")
+    assert not worn()
+    look("FIX", "A slice is your part of the company.")                      # a definition again, without the slide's figure
+    assert worn()

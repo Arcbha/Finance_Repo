@@ -751,13 +751,13 @@ def validate(plan, n, notes, slug="", skeleton=None):
                 out.append(f"slide {k}: {f} is missing")
         if SPELLED.search(printed(s)):
             out.append(f"slide {k}: write figures as digits (\"{SPELLED.search(printed(s))[0]}\"), so they can be checked")
-        shown = fig_meaning.ranges(printed(s))                     # code writes a fact's "15-20%" as "15% to 20%"; the plan's is read alike (E-322)
+        shown = edition.in_rupees(fig_meaning.ranges(printed(s)))                     # code writes a fact's "15-20%" as "15% to 20%"; the plan's is read alike (E-322)
         figs = nums(INDEX_NAME.sub(r"\1", shown))           # "Nifty 50" names an index, it is no figure
         st = status.get(cite, "confirmed")
         if st != "confirmed" and figs:
             out.append(f"slide {k}: fact `{cite}` is {st} in the notes — say what happened, print none of its figures "
                        f"({', '.join(sorted(figs))})")
-        extra = nums(shown) - nums(fig_meaning.ranges(fact_text(notes, cite))) - nums(" ".join(s.get("worked") or []))      # claims.set_right() worked it out
+        extra = nums(shown) - nums(edition.in_rupees(fig_meaning.ranges(fact_text(notes, cite)))) - nums(" ".join(s.get("worked") or []))      # claims.set_right() worked it out
         if extra:
             out.append(f"slide {k}: numbers not in fact `{cite}`: {sorted(extra)} — print only numbers that fact holds")
         else:                       # the engine's own copy checks, exactly as the audit runs them (who, dek length, headline, advice)
@@ -1110,6 +1110,55 @@ def via_role_server(provider):
 LEFT = []   # the last run's problems that belong to the builders (slide-3 art fields): reported, never sent back to the planner
 
 
+def refused_yet_fine(slug, d, n, notes, skeleton):
+    """the last run's refused plan answers, when today's checks accept them → [(receipt key, reply)], else []. Code learns to settle a line
+    (E-391, E-395), and the next attempt bought the same plan again: 20,485 tokens on evening-2026-12-21-v5. Only while no
+    facts were gathered since, and never when the plan is asked for afresh; every check runs again on what is taken"""
+    rows = sorted(((k, r) for k, r in paid_calls.load(d).items() if r.get("step") == "plan"), key=lambda x: x[1].get("at", ""))
+    from datetime import datetime, timedelta, timezone
+    ist = timezone(timedelta(hours=5, minutes=30))
+    clock = lambda x: datetime.fromisoformat(x) if "+" in x[10:] else datetime.fromisoformat(x).replace(tzinfo=ist)  # noqa: E731 (facts.json: IST)
+    try:
+        read = clock(json.loads((d / "facts.json").read_text())["at"])
+        last = rows[-1][1]
+        if os.environ.get("RM_PAID_FRESH") == "1":
+            return []
+        rows = [(k, r) for k, r in rows if (r.get("req"), r.get("attempt")) == (last.get("req"), last.get("attempt"))]
+        if clock(rows[0][1]["at"]) < read:
+            return []
+    except (OSError, ValueError, KeyError, IndexError, TypeError):
+        return []
+    chain, plan = [], None
+    for k, r in rows:
+        if r.get("status") != "rejected" or not isinstance(r.get("refused_reply"), str):
+            break
+        try:
+            got = parse(r["refused_reply"])
+        except ValueError:
+            break
+        plan = patch_plan(plan, got) if plan and len(got.get("slides") or []) < n else got
+        put_right(plan, slug, notes, quiet=True)
+        problems = validate(plan, n, notes, slug, skeleton)
+        plan, problems = local_repairs(plan, problems, n, notes, slug, skeleton)
+        chain.append((k, r["refused_reply"]))
+        if not problems or left_to_words(plan, problems, slug, n) is not None:
+            return chain
+    return []
+
+
+def put_right(plan, slug, notes, quiet=False):
+    """what code settles in a plan before it is judged"""
+    import claims
+    say = (lambda x: None) if quiet else print
+    if event_words.on(slug):
+        for x in event_words.apply(plan.get("slides") or [], slug, fact_index(notes)):
+            say(f"· wording put right by code: {x}")
+    table = {k: {"text": claims.bare(v)} for k, v in fact_index(notes).items()}
+    for x in (plan.get("slides") or [])[:-1]:
+        for why in claims.set_right(x, table) if isinstance(x, dict) else []:
+            say(f"· put right by code: slide {x.get('n')}: {why}")
+
+
 def plan_post(slug, *, write=True, context="production", replies=None):
     """→ (plan, problems, calls, responses). replies: recorded responses replayed instead of calls (the regression set)."""
     import preflight
@@ -1126,10 +1175,19 @@ def plan_post(slug, *, write=True, context="production", replies=None):
     guard = call_limits.Guard(slug, "plan", cfg["max_calls"])   # PR 4: the cap lives in code; config may only lower it
     if replies is not None:                        # a replay asks nobody: every recorded reply is read, also from the 3-call days
         guard.max_calls = max(guard.max_calls, len(replies))
-    calls = 0
+    calls, saved = 0, None
     while calls < guard.max_calls:
         text = prompt_for(slug, problems, previous)
-        if replies is not None:
+        if saved is None:
+            saved = refused_yet_fine(slug, d, n, notes, spec.get("slides")) if (
+                replies is None and write and context == "production") else []
+        if saved:                                     # paid for before; it is judged again and costs no call
+            key, reply = saved.pop(0)
+            keys.append(paid_calls.restore(d, key))
+            calls -= 1
+            log_rows.append({"provider": providers[0], "role": "editorial-coordinator", "rc": 0, "seconds": 0, "usage": [], "reused": True})
+            print("· a plan answer refused before passes today's checks: used again, no call")
+        elif replies is not None:
             if not replies:
                 break
             reply = replies.pop(0)
@@ -1182,14 +1240,7 @@ def plan_post(slug, *, write=True, context="production", replies=None):
             if isinstance(x, dict):
                 x.pop("worked", None)                                  # only code may say it worked a figure out
         plan = patch_plan(previous, got) if previous and len(got.get("slides") or []) < n else got
-        if event_words.on(slug):
-            for x in event_words.apply(plan.get("slides") or [], slug, fact_index(notes)):
-                print(f"· wording put right by code: {x}")
-        import claims
-        table = {k: {"text": claims.bare(v)} for k, v in fact_index(notes).items()}
-        for x in (plan.get("slides") or [])[:-1]:
-            for why in claims.set_right(x, table) if isinstance(x, dict) else []:
-                print(f"· put right by code: slide {x.get('n')}: {why}")
+        put_right(plan, slug, notes)
         problems = validate(plan, n, notes, slug, spec.get("slides"))
         plan, problems = local_repairs(plan, problems, n, notes, slug, spec.get("slides"))
         previous = plan
@@ -1205,7 +1256,7 @@ def plan_post(slug, *, write=True, context="production", replies=None):
             problems = []
         for x in plan.get("slides") or []:
             x.pop("reword", None)
-        words = left_to_words(plan, problems, slug, n) if problems and calls == 1 else None
+        words = left_to_words(plan, problems, slug, n) if problems else None
         if words is not None:
             for k, fields in words.items():
                 next(x for x in plan["slides"] if x["n"] == k)["reword"] = fields

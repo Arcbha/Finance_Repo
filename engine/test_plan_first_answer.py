@@ -150,3 +150,38 @@ def test_a_last_plan_with_only_soft_findings_goes_on():
     left = ["slide 7: 41 words on the slide (≤ 38) — shorten the dek or the items", "slide 7: the dek repeats its headline (fall, quarter) — say",
             "house style: deep: a sector or macro post names 2-4 listed companies it hits"]
     assert all(ec.SOFT.search(x) or edition_plan.left_to_words(plan, x) for x in left)
+
+
+def test_a_refused_plan_that_passes_todays_checks_is_not_bought_again(tmp_path, monkeypatch):
+    """evening-2026-12-21-v5 paid 20,485 tokens for a plan the next engine fix accepts; the next attempt would have paid again (E-396)"""
+    import json
+    import paid_calls
+    monkeypatch.delenv("RM_PAID_FRESH", raising=False)
+    first, second = {"slides": [{"n": 1}, {"n": 2, "heading": "bad"}]}, {"slides": [{"n": 2, "heading": "good"}]}
+    row = lambda at, reply: {"step": "plan", "provider": "sol", "status": "rejected", "at": at, "req": "b1", "attempt": "1", "refused_reply": json.dumps(reply)}  # noqa: E731
+    book = {"plan-a": row("2026-12-25T18:45:25+00:00", first), "plan-b": row("2026-12-25T18:46:18+00:00", second)}
+    (tmp_path / ".paid-calls.json").write_text(json.dumps(book))
+    facts = lambda at: (tmp_path / "facts.json").write_text(json.dumps({"at": at}))  # noqa: E731
+    monkeypatch.setattr(ec, "validate", lambda plan, *a, **k: [] if plan["slides"][1]["heading"] == "good" else ["slide 2: cite 'x' is not a verified fact"])
+    keys = lambda: [k for k, _ in ec.refused_yet_fine("x", tmp_path, 2, "", None)]  # noqa: E731
+    facts("2026-12-26T00:15:23")                                            # India's time, two seconds before the first call
+    assert keys() == ["plan-a", "plan-b"]
+    monkeypatch.setenv("RM_PAID_FRESH", "1")
+    assert keys() == []                                                     # the request asks for a new plan
+    monkeypatch.delenv("RM_PAID_FRESH")
+    facts("2026-12-26T00:40:00")                                            # new facts since
+    assert keys() == []
+    facts("2026-12-26T00:15:23")
+    monkeypatch.setattr(ec, "validate", lambda *a, **k: ["slide 2: cite 'x' is not a verified fact"])
+    assert keys() == []                                                     # still refused: a new call is due
+    assert paid_calls.restore(tmp_path, "plan-b") == "plan-b"
+    assert paid_calls.load(tmp_path)["plan-b"]["status"] == "answered" and "reply" in paid_calls.load(tmp_path)["plan-b"]
+
+
+def test_one_sum_in_rupees_two_ways_of_writing_it():
+    """"₹6.7 trillion" was refused beside "6.7 trillion rupees" on three slides (evening-2026-12-21-v5, E-395)"""
+    notes = "# notes\n\n- `F10` Certificates of deposit worth 6.7 trillion rupees are due by March 31.\n"
+    said = lambda h: [x for x in ec.validate({"slides": [{"n": 1}, {"n": 2, "cite": "F10", "heading": h, "dek": "Banks must repay."}, {"n": 3}, {"n": 4}]}, 4, notes)  # noqa: E731
+                      if "numbers not in fact" in x]
+    assert not said("₹6.7 trillion in deposits comes due") and not said("Deposits of Rs 6.7 trillion come due")
+    assert said("₹6.9 trillion in deposits comes due") and said("$6.7 trillion in deposits comes due")
