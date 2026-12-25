@@ -1,12 +1,12 @@
 {
  "slug": "midday-2026-12-20-v2",
  "kind": "midday",
- "at": "2026-12-25T17:23+05:30",
+ "at": "2026-12-25T18:26+05:30",
  "model_calls": 0,
  "commit": {
-  "sha": "1647dad2",
-  "subject": "build-now: running build-20261225-171242-midday-2026-12-20-v2",
-  "date": "2026-12-25T17:22:43+05:30"
+  "sha": "35d8bd29",
+  "subject": "build-now: running build-20261225-180727-midday-2026-12-20-v2",
+  "date": "2026-12-25T18:25:00+05:30"
  },
  "deployed": {
   "PR 4 · execution limits (Sol/Sonnet/Opus)": true,

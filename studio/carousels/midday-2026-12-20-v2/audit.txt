@@ -1,5 +1,5 @@
-FAIL — 2 gate(s) · 0 refused, 2 pending review
-carousel midday-2026-12-20-v2 · 8 slides · colour aqua-lupin-handover · 2026-12-25 11:55 UTC
+PASS
+carousel midday-2026-12-20-v2 · 8 slides · colour aqua-lupin-handover · 2026-12-25 12:57 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the midday format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
@@ -24,7 +24,7 @@ carousel midday-2026-12-20-v2 · 8 slides · colour aqua-lupin-handover · 2026-
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
 ✓ Cover moves · peak 7% · mean 5.3% of the frame moves · want slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
 ✓ Cover motion honest · seedance · action: The spires sway and swell gently from their foot where they stand, in one steady repeating breath; what holds it follows a little, everything else stays still. · window 0.569 · slide 0.0 · want `poster.py loop` passed with a named physical action (poster.json motion.action), no cut-out window and no band of the picture sliding as one piece — Seedance first, code only for separate cut-outs (E-090, SHAPES §5)
-◌ Cover motion reviewed · no motion.review · pending end stage — do it once every ✗ gate passes, not before · want the reviewer looked at loop-strip.jpg at phone size and wrote poster.json motion.review "pass: <what moves>" — the named action reads, no hole, no half-object left behind, no moving ground (E-090)
+✓ Cover motion reviewed · pass: The lupin spires sway and swell slightly in the hands, while the text and background stay still. · want the reviewer looked at loop-strip.jpg at phone size and wrote poster.json motion.review "pass: <what moves>" — the named action reads, no hole, no half-object left behind, no moving ground (E-090)
 ✓ Cover loops seamlessly · seam 1.57× · alive 0.987 · type over motion 0.03 · slide 1 9.0 s · want slide 1 = the cover's seamless loop unit (`poster.py loop` with the seam fix) played back to back to ≈ 8 s with no frozen hold; seam ≤ 2.5× a frame step, motion in ≥ 80 % of frames, ≤ 15 % of the motion under the words and their boxes (E-091)
 ◦ Depth (not flat) · slide 3 flat 57% · cinema 1.81; slide 4 flat 68% · cinema 0.51; slide 8 flat 72% · cinema 1.10 · taste signal — fix it or say in notes.md why the post is better without it · every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Reader clarity · copy and market comparisons checked · want state the event, keep each figure in one place and label the comparison base
@@ -91,7 +91,7 @@ carousel midday-2026-12-20-v2 · 8 slides · colour aqua-lupin-handover · 2026-
 ✓ Caption · hook: Lupin Ltd has agreed to sell a Brazilian business, but the price and the cash tell different stories. · want carousel.json caption: first sentence ≤ 125 chars that makes the reader want the next line (tension, the number, you), then the story in plain lines, the save/share nudge, the one-line disclaimer; never sources, image/art credits, licence notes, paths or links (editor 2026-12-13)
 ✓ Fresh build · no slide pages · want page structure overlap ≤ 0.4 with each of the last 6 posts: write this post's slide pages from scratch, never from another post's build (E-077)
 ◦ Composition echo · looks like evening-2026-12-11 (top-3 0.782, slide 03 ≈ its 03 0.81) · taste signal — fix it or say in notes.md why the post is better without it · measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
-◌ Sameness review · no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record) · pending end stage — do it once every ✗ gate passes, not before · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
+✓ Sameness review · PASS · 73 elements, none resting (0 resting) · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 ✓ No sound · video slides carry a silent track only · want no music or sound in a carousel: the editor adds music in Instagram (editor 2026-11-29); video slides keep a SILENT track so the share sheet accepts them
 ✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop
 ✓ End card clean · brand only · want no third-party marks

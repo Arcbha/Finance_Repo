@@ -1231,3 +1231,4 @@
 {"at": "2026-12-25T12:00:46Z", "kind": "poster", "slug": "midday-2026-12-17-v2-cover", "run": 5, "verdict": "PASS", "spec": "911e964babda", "fails": []}
 {"at": "2026-12-25T12:01:15Z", "kind": "loop", "slug": "midday-2026-12-17-v2-cover", "run": 5, "verdict": "PASS", "spec": "439c8cc55e53", "fails": []}
 {"at": "2026-12-25T12:02:20Z", "kind": "carousel", "slug": "midday-2026-12-17-v2", "run": 6, "verdict": "FAIL", "spec": "5a86363d1d69", "fails": []}
+{"at": "2026-12-25T12:57:17Z", "kind": "carousel", "slug": "midday-2026-12-20-v2", "run": 9, "verdict": "PASS", "spec": "2dd5f82462bf", "fails": []}

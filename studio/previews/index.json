@@ -888,7 +888,7 @@
    "kind": "carousel",
    "title": "Lupin Ltd agrees $40 million Brazil unit sale",
    "theme": "",
-   "audit": "FAIL",
+   "audit": "PASS",
    "slides": [
     {
      "type": "video",
@@ -990,14 +990,8 @@
     "total_pct": 5.0,
     "runs": 4
    },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: cover motion",
-    "Pending review: visual freshness",
-    "1 finding(s), by slide → studio/carousels/midday-2026-12-20-v2/review.json",
-    "slide 8 · repeat: Lupin will still serve Brazil through an affiliate told on slides [1, 5, 8]: Slide 1 says it, slide 5 tells it again with little beyond a definition of affiliate, and slide 8's headl",
-    "slides [1, 5, 8]: Lupin will still serve Brazil through an affiliate told twice"
-   ]
+   "state": "ready",
+   "issues": []
   },
   {
    "slug": "postmarket-2026-12-21-v2",
