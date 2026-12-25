@@ -5,9 +5,9 @@
   "ADAPTED": 1,
   "CLOSED": 18,
   "DEFERRED": 6,
-  "IMPLEMENTED": 7,
+  "IMPLEMENTED": 6,
   "REVIEWED": 1,
-  "VERIFIED": 1,
+  "VERIFIED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -803,8 +803,8 @@
    "title": "Bought slide pictures can hold invented words and prices",
    "area": "engine/carousel.py",
    "priority": "P1",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ACCEPTED",
    "reason": "Report first, as proposed: slide_build.lettering reads each bought slide picture whose order asks for no text, prints it and keeps picture-text.json (PR 690, E-338). The replacement purchase waits for measured reports on new pictures.",
    "prs": [
@@ -813,7 +813,7 @@
    "outcome": "report line and picture-text.json",
    "related": null,
    "submitted_at": "2026-12-25T19:48:44+00:00",
-   "updated_at": "2026-12-25T20:23:54+00:00",
+   "updated_at": "2026-12-25T20:54:36+00:00",
    "revision": 1,
    "key": "43a1d859c7079157",
    "files": {
@@ -842,6 +842,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-25T20:23:54+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-25T20:54:36+00:00",
+     "by": "account-2"
     }
    ]
   },

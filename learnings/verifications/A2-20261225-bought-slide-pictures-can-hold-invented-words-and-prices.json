@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-bought-slide-pictures-can-hold-invented-words-and-prices",
+ "history": [
+  {
+   "at": "2026-12-25T20:54:36+00:00",
+   "status": "VERIFIED",
+   "main_commit": "4f4f59f7b433cb578d1a6598679790aa4569286d",
+   "reason": "Report only, as merged. 416 actual saved pictures: 10 named, 9 real and 1 false (premarket-2026-12-09 slide 5, a pile of grain read as '2.22,'). All 8 real cases of the finding are named, and one more (midday-2026-12-18 slide 3). The report does not stop or replace a picture, so an invented price can still reach the review. Pictures not named were not all checked by eye.",
+   "after": 3
+  }
+ ]
+}
