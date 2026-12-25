@@ -370,6 +370,15 @@ def body_words(s):
 
 
 def check_all(spec, nums, pack, allowed):
+    """{n: [line]}: what the words call still has to put right. Every word rule is read by copy_contract, so a draft is refused for what the
+    dry run, a repair and the audit refuse; only a fault standing wholly in the plan's locked heading or dek is left to the plan"""
+    import copy_contract
+    own = own_checks(spec, nums, pack, allowed)
+    return {n: lines for n in nums if (lines := copy_contract.draft_lines(spec, n, pack, own.get(n, [])))}
+
+
+def own_checks(spec, nums, pack, allowed):
+    """the rules this file and the audit's text gates hold; copy_contract.slide_lines reads them with all the others"""
     sl = spec["slides"]
     bad = {}
     for n in nums:

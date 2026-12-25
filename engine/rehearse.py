@@ -182,8 +182,48 @@ def creative_answer(sb, slug, leader=True, source=None):
     p = max(plans, key=lambda x: (x.parent.name == f"{slug}-cover", dated(x), x.stat().st_mtime))
     post = sb / "studio/carousels" / p.parent.name.removesuffix("-cover")
     spec, color = json.loads(p.read_text()), json.loads((post / "color.json").read_text())
+    if post.name not in (slug, source):
+        own_words(spec, sb / "studio/carousels" / slug)
     plan = (post / "cover-strategy.md").read_text() if (post / "cover-strategy.md").is_file() else "Stand-in strategy."
     return relabel(spec, color, plan, slug, leader, sb / "studio/carousels" / slug)
+
+
+def wrapped(text, wide, most):
+    """text in at most `most` lines of `wide` characters, none of them a lone short word; [] when it needs more"""
+    import textwrap
+    text = re.sub(r"(?<=\d) (?=(?:lakh|crore|million|billion|trillion|points?)\b)", "\u00a0", text)         # a sum stays on one line
+    for w in range(wide, 7, -1):
+        lines = [x.replace("\u00a0", " ") for x in textwrap.wrap(text, w, break_long_words=False)]
+        if len(lines) > most:
+            break
+        if len(lines) == 1 or len(lines[-1]) >= 0.4 * max(map(len, lines)):
+            return lines
+    lines = [x.replace("\u00a0", " ") for x in textwrap.wrap(text, wide, break_long_words=False)]
+    return lines if len(lines) <= most else []
+
+
+def own_words(spec, post):
+    """another post's cover plan stands in for a post that never had one: its picture and places stay, the words are this post's own. With the
+    other story's figures on it every such rehearsal stopped at "match no confirmed fact", which no live answer had written"""
+    f = post / "carousel.json"
+    import creative_director as cd
+    slides = json.loads(f.read_text())["slides"] if f.is_file() else [{}]
+    head, deks = slides[0], []
+    titles = [x.strip(" .") for s in slides[:-1] for x in [str(s.get("title") or s.get("heading") or "")] if x.strip()]
+    titles = [x for x in titles if cd.says_what_changed(x)]          # a live cover must tell an event: the post's first line that does, and fits
+    for x in [*(head.get("copy") or []), head.get("dek"), head.get("sub")]:
+        deks += [y for y in re.split(r"(?<=[.!?])\s+", str(x or "")) if len(y.split()) >= 4]
+    for o in spec["options"]:
+        c, d = o["claim"], o.get("dek")
+        sizes = dict.fromkeys((int(c["size"]), 118, 96))                 # the type ladder's own sizes
+        size, lines = next(((z, x) for t in titles for z in sizes if (x := wrapped(t, int(c["w"] / (0.54 * z)), max(4, len(c["lines"]))))), (0, []))
+        if not lines:
+            continue
+        first, _, last = lines[-1].rpartition(" ")
+        c.update(size=size, lines=[*lines[:-1], f"{first} *{last}*".strip()])
+        if d and (fits := next((x for y in deks if (x := wrapped(y, int(d["w"] / (0.5 * d["size"])), 3))), None)):
+            d["lines"] = fits
+            d["y"] = max(int(d["y"]), round(c["y"] + 1.06 * size * len(lines) + 40))
 
 
 def relabel(spec, color, plan, slug, leader, post):
@@ -555,6 +595,8 @@ def same_machine(sb, slug, env):
     import recheck
     d = sb / "studio/carousels" / slug
     import cold_read
+    if not any((d / "out").glob("*.png")):          # never rendered: no look of it is saved, so there is nothing to carry over
+        return
     now = lambda: {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in cold_read.exports(d)}  # noqa: E731
     old = now()
     subprocess.run([sys.executable, "engine/carousel.py", slug], cwd=sb, env=env, capture_output=True)
@@ -574,18 +616,78 @@ def same_machine(sb, slug, env):
             os.utime(f, (was.st_atime, was.st_mtime))
 
 
+KINDS = {"facts": "facts", "facts-reserve": "facts", "plan": "plan", "slides": "words"}
+
+
+def last_answers(d, into):
+    """what the post's fact, plan and slide-word calls were last answered, by its own newest build that asked each: taken or refused, in their
+    order, as edition_case.Relay reads them → {kind: [answer]}"""
+    f = d / ".paid-calls.json"
+    calls = json.loads(f.read_text()) if f.is_file() else {}
+    rows = sorted((v for v in calls.get("calls", calls).values() if v.get("step") in KINDS and (v.get("reply") or v.get("refused_reply"))),
+                  key=lambda v: str(v.get("at") or ""))
+    newest = {KINDS[v["step"]]: v.get("req") for v in rows}
+    out = {}
+    for v in rows:
+        kind, got = KINDS[v["step"]], v.get("reply") or v.get("refused_reply")
+        if v.get("req") == newest[kind]:
+            out.setdefault(kind, []).append(got["content"][0]["text"] if kind == "facts" else json.dumps({"slides": got[0]}, ensure_ascii=False) if kind == "words" else got)
+    into.mkdir(parents=True, exist_ok=True)
+    for kind in ("facts", "words"):
+        for n, x in enumerate(out.get(kind) or (), 1):
+            (into / f"{kind}{'' if n == 1 else f'-{n}'}.json").write_text(x)
+    return out
+
+
+def saved_pages(d):
+    """the articles as the post's own build read them, for edition_case's saved web"""
+    out = {}
+    for r in json.loads((d / "sources.json").read_text()) if (d / "sources.json").is_file() else ():
+        f = d / "sources" / f"{r['id']}.md"
+        if r.get("ok") and f.is_file():
+            out[r["url"]] = {k: r.get(k) for k in ("headline", "published", "domain", "words")} | {"paragraphs": f.read_text().partition("\n\n")[2].strip().split("\n\n")}
+    return {"read": out, "fetch": {}}
+
+
 def request(sb, slug, redo, carry, studio, env, report):
     """the next build request as GitHub runs it: produce.py itself with the post's saved verdicts, rounds and receipts. The stage by stage
     rehearsal asks for a whole new review, so it never showed what a resume would take up, repair or pay for (E-319)"""
+    import edition_case as ec
     same_machine(sb, slug, env)
+    d, case = sb / "studio/carousels" / slug, studio.work / "case"
+    got = last_answers(d, case / "answers")             # a post stopped at its facts or its words is written again from what it was told then
+    ec.write(case / "web.json", saved_pages(d))
+    ec.offline_web(sb)
+    relay, others, plans = ec.Relay(case / "answers"), studio.reply, list(got.get("plan") or [])
+
+    def reply(role, brief):
+        if role != "coordinator-call" or not plans:
+            return others(role, brief)
+        studio.calls.append((role, len(brief)))
+        return {"model": "stand-in", "result": ec.take(plans)}
+    studio.reply = reply
+    env = {**env, "RM_FLASH_RELAY": relay.url, "RM_CASE": str(case)}
+    report["stand_ins"] = {k: len(got.get(k) or ()) for k in ("facts", "plan", "words")}
+    print("stand-ins from this post's own last answers: " + ", ".join(f"{n} {k}" for k, n in report["stand_ins"].items()))
+    try:
+        return asked_again(sb, slug, redo, carry, studio, env, report, relay)
+    finally:
+        relay.close()
+
+
+def asked_again(sb, slug, redo, carry, studio, env, report, relay):
     t0 = time.time()
     cmd = [sys.executable, "engine/produce.py", "run", slug, *([f"--redo={redo}"] if redo else []), *([f"--keep={carry}"] if carry else [])]
     r = subprocess.run(cmd, cwd=sb, capture_output=True, text=True, env={**env, "PATH": f"{Path(sys.executable).parent}:{env.get('PATH', '')}"})
-    asked = [c[0] for c in studio.calls]
+    asked = [c[0] for c in [*relay.calls, *studio.calls]]
     print("\n".join(x[:420] for x in r.stdout.splitlines()[-60:]) + r.stderr[-1500:])
     report["stages"].append({"stage": "request", "ok": r.returncode == 0, "rc": r.returncode, "seconds": round(time.time() - t0),
                              "asked": {a: asked.count(a) for a in dict.fromkeys(asked)}})
     print("asked: " + (", ".join(f"{n}× {a}" for a, n in report["stages"][-1]["asked"].items()) or "nobody"))
+    lacks = [what for kind, what in (("facts", "fact pack"), ("plan", "plan"), ("words", "slide words")) if not report["stand_ins"][kind]]
+    if r.returncode and lacks:                      # a stage that had to be written anew and nobody could answer is no fault of the post
+        report["lacks"] = lacks
+        print(f"the post holds no saved {' or '.join(lacks)}: a stop at that stage is the rehearsal's, not the post's")
     if r.returncode == 0:                           # the build's last check, after `done`: it stopped a finished post (E-344)
         last = subprocess.run([sys.executable, "-c", SOURCES, slug, str(t0), str(studio.work)], cwd=sb, capture_output=True, text=True, env=env)
         report["stages"].append({"stage": "picture sources", "ok": last.returncode == 0, "rc": last.returncode, "seconds": 0, "asked": {},

@@ -695,7 +695,7 @@ def check(facts, texts, single_source=False, dates=False):
         figs = norm_figs(f.get("text", ""))
         # a source backs the row only if it says the same thing: sign, unit, currency, direction and whose figure it is
         # (2026-12-18 review: "+5%" was accepted when both sources printed "−5%")
-        backing = [sid for sid, t in texts.items() if figs and fig_meaning.backs(f.get("text", ""), t, NOT_FIGURES)]
+        backing = [sid for sid, t in texts.items() if figs and fig_meaning.backs(f.get("text", ""), t, NOT_FIGURES, texts.values())]
         cited = list(dict.fromkeys(s for s in f.get("sources") or [] if s in texts))
         backing = [sid for sid in backing if not swapped(f.get("text", ""), texts[sid])]       # right price, wrong seller
         # one article often gives the figure and another the day ("announced on Friday"): any source the row cites may carry the date

@@ -95,8 +95,9 @@ def own_rules(n, s):
     return out
 
 
-def slide_lines(spec, n, pack, advice=False):
-    """every rule read on slide n → the sentences, each once. advice: clear_copy's lines too, which steer a writer and stop nothing"""
+def slide_lines(spec, n, pack, advice=False, own=None):
+    """every rule read on slide n → the sentences, each once. advice: clear_copy's lines too, which steer a writer and stop nothing.
+    own: slide_build.own_checks' lines when the caller has read them already"""
     import edition
     import event_words
     import editorial
@@ -107,7 +108,7 @@ def slide_lines(spec, n, pack, advice=False):
     s = slides[n - 1]
     got = own_rules(n, s) + next_day.read(s, slug)
     if s.get("type") != "end":
-        got = slide_build.check_all(spec, [n], pack, slide_build.layouts()).get(n, []) + got
+        got = (slide_build.own_checks(spec, [n], pack, slide_build.layouts()).get(n, []) if own is None else own) + got
         got += [x.split(": ", 1)[-1] for x in edition.copy_errors(n, {**s, "fact": s.get("fact") or ""})]
         got += event_words.read(slides, slug, pack, [n]).get(n, []) if event_words.on(slug) else []
     prefix = f"slide {n}: "
@@ -119,6 +120,38 @@ def slide_lines(spec, n, pack, advice=False):
         import clear_copy
         got += clear_copy.read(slides, pack, [n], slug).get(n, [])
     return list(dict.fromkeys(got))
+
+
+def locked_only(s, f):
+    """a finding that stands wholly in the plan's locked heading or dek: the words call may not touch it"""
+    import slide_build
+    locked = {k: text_of(v).replace("*", "") for k, v in (s.get("lockedCopy") or {}).items()}
+    if "dek" in locked and slide_build.LINE_FAULT.search(f["say"]):
+        return True
+    if f["rule"] in ("names-nothing", "heading-length") and "heading" in locked and f["field"] in ("heading", ""):
+        return True
+    quoted = [next(x for x in m if x).rstrip("…").replace("*", "") for m in QUOTE.findall(f["say"])]
+    return bool(quoted) and all(any(q[:40] in v for v in locked.values()) for q in quoted)
+
+
+def draft_lines(spec, n, pack, own):
+    """the single check as the words call reads it: `own` (slide_build.own_checks) in its own wording, then every other rule's line that
+    `own` has not told yet and that this call may put right"""
+    s = spec["slides"][n - 1]
+    if s.get("type") == "end":
+        return own
+    twice = ("who", "heading-length", "dek-length", "line-repeated")          # worded once by `own` and once by the dry run
+    told = {(f["rule"], f["field"]) for f in (finding(n, s, x) for x in own) if f["rule"] in twice}
+    out = list(own)
+    for x in slide_lines(spec, n, pack, own=own):
+        f = finding(n, s, x)
+        if f["rule"] == "who" and not s.get("who") or "numbers outside fact" in x:
+            continue                            # no group in the plan: its own check asks for one, this call could only invent it. Figures:
+                                                # `own` reads them against the cited rows, before the slide's `fact` is filled in
+        if x in out or (f["rule"], f["field"]) in told or f["rule"] in ("missing-field", "layout-repeat") or locked_only(s, f):
+            continue
+        out.append(x)
+    return out
 
 
 def finding(n, s, say):
