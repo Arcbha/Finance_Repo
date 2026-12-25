@@ -32,19 +32,21 @@
       "main": {
         "session_pct": 1.0,
         "weekly_pct": 0.0,
-        "minutes": 1.4
+        "minutes": 0.6
       }
     },
     "tokens": {
-      "input": 2,
-      "output": 8984,
+      "input": 4,
+      "output": 4904,
       "cache_read": 0,
-      "cache_write": 12050,
-      "total": 21036
+      "cache_write": 22303,
+      "total": 27211
     },
-    "minutes": 1.4,
+    "minutes": 0.6,
     "failovers": 0,
-    "finished": "2026-12-25T17:31:11+00:00",
-    "kind": "evening"
+    "finished": "2026-12-25T19:51:24+00:00",
+    "kind": "evening",
+    "total_pct": 2.0,
+    "runs": 2
   }
 }

@@ -35,221 +35,34 @@
  "plan-b6b603a1acd0589ef447": {
   "step": "plan",
   "provider": "sol",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T17:27:55+00:00",
   "req": "build-20261225-223706-evening-2026-12-21-v5",
-  "attempt": "51821322588.1",
-  "reply": "{\n  \"picks\": [\n    {\"key\":\"F02\",\"why\":\"The size and rarity of the cash shortfall put bank funding costs in focus.\"},\n    {\"key\":\"F04\",\"why\":\"The talks show how heavily the RBI is focusing on state-run banks’ repayment plans.\"},\n    {\"key\":\"F03\",\"why\":\"Recent RBI lending shows how banks got cash to handle tax outflows.\"},\n    {\"key\":\"F01\",\"why\":\"The repayment amount is large, but the stated dates don’t support a forward calendar.\"},\n    {\"key\":\"F05\",\"why\":\"The reported preference points to temporary RBI lending rather than other cash tools.\"}\n  ],\n  \"structure\":{\n    \"HOOK\":\"Why is the RBI asking banks about repayments?\",\n    \"LOCK-IN\":{\"type\":\"proof\",\"text\":\"India’s banks were short by more than ₹3 trillion last week.\"},\n    \"BODY 1\":{\"slides\":[4],\"insight\":\"RBI loans help banks absorb cash outflows, but the loans themselves come due.\"},\n    \"REHOOK 1\":\"Replacing old borrowing and getting cash today are separate problems.\",\n    \"BODY 2\":{\"slides\":[5,6],\"insight\":\"The maturity total needs a valid calendar, while the cash deficit already has a historical benchmark.\"},\n    \"CLOSING\":\"Watch the repayment dates: getting cash for longer could ease pressure on bank funding costs.\",\n    \"CTA\":\"Follow The Rupee Magazine to unpack bank funding costs.\"\n  },\n  \"slides\":[\n    {\n      \"n\":1,\"component\":\"HOOK\",\"cite\":\"F04\",\"who\":\"India’s banks\",\n      \"heading\":\"Why is the RBI asking banks about repayments?\",\n      \"dek\":\"India’s banks need cash when bulk deposits come due.\",\n      \"block\":\"para\",\"copy\":[\"The Reserve Bank of India manages how much cash is available to lenders.\"],\n      \"picture\":{\"subject\":\"Reserve Bank of India headquarters exterior\",\"kind\":\"place\",\"why\":\"Shows the institution holding the talks, with signage out of frame.\"}\n    },\n    {\n      \"n\":2,\"component\":\"LOCK-IN\",\"cite\":\"F02\",\"who\":\"India’s banks\",\n      \"heading\":\"RBI faces a banking cash shortfall\",\n      \"dek\":\"India’s banks were short by more than ₹3 trillion last week.\",\n      \"block\":\"para\",\"copy\":[\"The shortage made lenders’ repayment plans worth a closer look.\"],\n      \"picture\":{\"subject\":\"An Indian bank’s cash operations counter\",\"kind\":\"literal\",\"why\":\"Makes the cash shortage tangible without using charts or readable text.\"},\n      \"kind\":\"number\",\"openLine\":\"The shortage made lenders’ repayment plans worth a closer look.\",\"pays\":\"It gives the scale of the cash pressure behind the talks.\"\n    },\n    {\n      \"n\":3,\"component\":\"REHOOK 1\",\"cite\":\"F04\",\"who\":\"state-run lenders\",\n      \"heading\":\"RBI holds separate talks with lenders\",\n      \"dek\":\"Mostly state-run lenders had to explain how they’d replace borrowing that was coming due.\",\n      \"block\":\"para\",\"copy\":[\"Replacing old borrowing and getting cash today are separate problems.\"],\n      \"picture\":{\"subject\":\"Two water tanks connected by a pipe\",\"kind\":\"metaphor\",\"why\":\"Distinguishes getting cash now from replacing borrowing later, without labels.\"},\n      \"kind\":\"sentence\",\"openLine\":\"Replacing old borrowing and getting cash today are separate problems.\",\"pays\":\"It identifies who was called in and what was discussed.\"\n    },\n    {\n      \"n\":4,\"component\":\"BODY 1\",\"cite\":\"F03\",\"who\":\"banks handling tax outflows\",\n      \"heading\":\"RBI lends cash to cover tax outflows\",\n      \"dek\":\"The short-term loans helped banks handling tax outflows, but the money had to be repaid.\",\n      \"block\":\"para\",\"copy\":[\"Banks also owe cash when the deposits they borrowed through come due.\"],\n      \"picture\":{\"subject\":\"Cash bundles at an Indian bank’s operations desk\",\"kind\":\"literal\",\"why\":\"Shows the cash banks need to meet outflows, with currency text out of focus.\"},\n      \"kind\":\"steps\",\"openLine\":\"Banks also owe cash when the deposits they borrowed through come due.\",\"pays\":\"It explains how RBI lending addresses the immediate cash need.\"\n    },\n    {\n      \"n\":5,\"component\":\"BODY 2\",\"cite\":\"F01\",\"who\":\"holders of certificates of deposit\",\n      \"heading\":\"Banks owe ₹6.7 trillion as certificates mature\",\n      \"dek\":\"Banks repay holders of certificates of deposit when these fixed-term borrowings end.\",\n      \"block\":\"para\",\"copy\":[\"The stated March 31, 2026 end date has passed, so the total can’t establish what’s due next.\"],\n      \"picture\":{\"subject\":\"An Indian bank treasury desk with unreadable screens\",\"kind\":\"literal\",\"why\":\"Shows where the bank manages borrowing and repayment schedules.\"},\n      \"kind\":\"data-art\",\"openLine\":\"The stated March 31, 2026 end date has passed, so the total can’t establish what’s due next.\",\"pays\":\"It explains the other repayment and flags why the stated total can’t date it.\"\n    },\n    {\n      \"n\":6,\"component\":\"BODY 2\",\"cite\":\"F02\",\"who\":\"Indian banks\",\n      \"heading\":\"RBI faces a cash gap last seen years ago\",\n      \"dek\":\"Indian banks last faced a shortage this severe nearly three years ago.\",\n      \"block\":\"para\",\"copy\":[\"Strong loan growth added pressure alongside tax payments and subdued government spending.\"],\n      \"picture\":{\"subject\":\"An Indian money market dealing room\",\"kind\":\"market\",\"why\":\"Shows the market where banks obtain short-term cash, with screens blurred.\"},\n      \"kind\":\"chart\",\"pays\":\"It gives a historical benchmark for the cash strain without relying on the maturity calendar.\"\n    },\n    {\n      \"n\":7,\"component\":\"CLOSING\",\"cite\":\"F05\",\"who\":\"banks replacing bulk deposits\",\n      \"heading\":\"RBI plans loans with different repayment dates\",\n      \"dek\":\"The reported plan would give banks replacing bulk deposits a choice of borrowing periods.\",\n      \"block\":\"para\",\"copy\":[\"Watch the repayment dates: getting cash for longer could ease pressure on bank funding costs.\"],\n      \"picture\":{\"subject\":\"Reserve Bank of India building entrance\",\"kind\":\"place\",\"why\":\"Shows where the funding decision sits, without visible signage.\"},\n      \"kind\":\"photo\",\"pays\":\"It connects the severity of the shortage to the reported choice of lending periods.\"\n    },\n    {\n      \"n\":8,\"component\":\"CTA\",\"cite\":\"F05\",\"who\":\"banks\",\n      \"heading\":\"Follow The Rupee Magazine to unpack bank funding costs.\",\n      \"dek\":\"Next, see how banks get cash when deposits come due.\",\n      \"picture\":{\"subject\":\"An Indian bank branch counter\",\"kind\":\"place\",\"why\":\"Keeps the final slide grounded in bank deposits, with no readable signage.\"}\n    }\n  ],\n  \"follow\":{\n    \"slide3\":\"Follow The Rupee Magazine to see how banks replace deposits.\",\n    \"last\":\"Follow The Rupee Magazine to unpack bank funding costs.\"\n  },\n  \"caption\":\"A bank can borrow cash today and still have deposits to repay tomorrow.\",\n  \"deep\":{\n    \"lens\":\"macro\",\n    \"shape\":\"zoom\",\n    \"shapeWhy\":\"The cover shows the repayment problem, then each slide zooms in on a separate part of the cash timeline.\",\n    \"companies\":[],\n    \"effect\":{\"slide\":7,\"text\":\"Watch the repayment dates: getting cash for longer could ease pressure on bank funding costs.\"},\n    \"insight\":{\"slide\":3,\"line\":\"Replacing old borrowing and getting cash today are separate problems.\"},\n    \"dinnerNumber\":{\"slide\":2,\"text\":\"more than ₹3 trillion\"},\n    \"rupeeMaths\":{\"slide\":5,\"text\":\"Banks owe ₹6.7 trillion as certificates mature\"},\n    \"screenshot\":{\"slide\":5,\"why\":\"It shows the reported amount, explains what banks repay and flags why the date cannot be used for upcoming repayments.\"}\n  }\n}"
+  "attempt": "51821322588.1"
  },
  "plan-f2c522db5487be9f7a7d": {
   "step": "plan",
   "provider": "sol",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T17:28:42+00:00",
   "req": "build-20261225-223706-evening-2026-12-21-v5",
-  "attempt": "51821322588.1",
-  "reply": "{\n  \"slides\": [\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F02\",\n      \"who\": \"India’s banks\",\n      \"heading\": \"RBI faces a banking cash shortfall\",\n      \"dek\": \"India’s banks were short by more than 3 trillion rupees last week.\",\n      \"block\": \"para\",\n      \"copy\": [\"The shortage made lenders’ repayment plans worth a closer look.\"],\n      \"picture\": {\n        \"subject\": \"An Indian bank’s cash operations counter\",\n        \"kind\": \"literal\",\n        \"why\": \"Makes the cash shortage tangible without using charts or readable text.\"\n      },\n      \"kind\": \"number\",\n      \"openLine\": \"The shortage made lenders’ repayment plans worth a closer look.\",\n      \"pays\": \"It gives the scale of the cash pressure behind the talks.\"\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F01\",\n      \"who\": \"holders of certificates of deposit\",\n      \"heading\": \"Banks had 6.7 trillion rupees in certificates due\",\n      \"dek\": \"Banks repay holders of certificates of deposit when these fixed-term borrowings end.\",\n      \"block\": \"para\",\n      \"copy\": [\"The stated March 31, 2026 end date has passed, so the total can’t establish what’s due next.\"],\n      \"picture\": {\n        \"subject\": \"An Indian bank treasury desk with unreadable screens\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows where the bank manages borrowing and repayment schedules.\"\n      },\n      \"kind\": \"data-art\",\n      \"openLine\": \"The stated March 31, 2026 end date has passed, so the total can’t establish what’s due next.\",\n      \"pays\": \"It explains the other repayment and flags why the stated total can’t date it.\"\n    }\n  ],\n  \"deep\": {\n    \"lens\": \"macro\",\n    \"shape\": \"zoom\",\n    \"shapeWhy\": \"The cover shows the repayment problem, then each slide zooms in on a separate part of the cash timeline.\",\n    \"companies\": [],\n    \"effect\": {\n      \"slide\": 7,\n      \"text\": \"Watch the repayment dates: getting cash for longer could ease pressure on bank funding costs.\"\n    },\n    \"insight\": {\n      \"slide\": 3,\n      \"line\": \"Replacing old borrowing and getting cash today are separate problems.\"\n    },\n    \"dinnerNumber\": {\n      \"slide\": 2,\n      \"text\": \"more than 3 trillion rupees\"\n    },\n    \"rupeeMaths\": {\n      \"slide\": 5,\n      \"text\": \"Banks had 6.7 trillion rupees in certificates due\"\n    },\n    \"screenshot\": {\n      \"slide\": 5,\n      \"why\": \"It shows the reported amount, explains what banks repay and flags why the date cannot be used for upcoming repayments.\"\n    }\n  }\n}"
+  "attempt": "51821322588.1"
  },
  "slides-a2e1daadec9432f2a60c": {
   "step": "slides",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T17:29:12+00:00",
   "req": "build-20261225-223706-evening-2026-12-21-v5",
-  "attempt": "51821322588.1",
-  "reply": [
-   {
-    "2": {
-     "layout": "stack-top-left",
-     "kicker": "Cash shortfall",
-     "heading": "RBI faces a banking cash shortfall",
-     "dek": "India’s banks were short by more than 3 trillion rupees last week.",
-     "block": "para",
-     "copy": [
-      "Fast lending, tax payments and low government spending drained cash. The gap matches nearly three-year-old levels."
-     ],
-     "picture": {
-      "subject": "A bank counter with a teller and a queue of customers",
-      "kind": "place",
-      "why": "A bank branch shows where the cash shortage is felt.",
-      "medium": "editorial photograph with warm evening light"
-     },
-     "art": "A busy bank counter with a teller behind glass and a queue of customers, low warm evening light through windows, shot from a slight angle, grounded on a stone floor, natural colours, no text or logos.",
-     "motif": "cash counting",
-     "answers": {
-      "what": "India's banking-system liquidity deficit widened to more than 3 trillion rupees last week.",
-      "why": "Robust credit growth, recent tax outflows and subdued government spending added to liquidity pressures.",
-      "care": "It changes how easily banks can lend and manage repayments.",
-      "compared_with": "Levels last seen nearly three years back",
-      "fact": "F02"
-     }
-    },
-    "3": {
-     "layout": "stack-bottom",
-     "kicker": "RBI talks",
-     "heading": "RBI holds separate talks with lenders",
-     "dek": "Mostly state-run lenders had to explain how they’d replace borrowing that was coming due.",
-     "block": "para",
-     "copy": [
-      "The central bank called the meetings because large bulk deposits mature before the financial year-end and could tighten cash further."
-     ],
-     "picture": {
-      "subject": "A meeting room with two bank officials across a table",
-      "kind": "place",
-      "why": "The talks happened between the central bank and state-run lenders.",
-      "medium": "editorial photograph with soft interior light"
-     },
-     "art": "Two bank officials sitting across a polished wooden table in a quiet meeting room, papers and a glass of water between them, soft window light from the left, viewed from a low angle, no text or logos.",
-     "motif": "handshake",
-     "answers": {
-      "what": "The RBI held several one-on-one discussions with lenders, mainly state-run banks, on tight liquidity and plans to roll over maturing certificates of deposit.",
-      "why": "Concerns that large volumes of bulk deposits maturing before the financial year-end could strain banking system liquidity further.",
-      "care": "Lenders must show how they will replace maturing bulk deposits.",
-      "compared_with": null,
-      "fact": "F04"
-     }
-    },
-    "4": {
-     "layout": "centered-poster",
-     "kicker": "RBI lending",
-     "heading": "RBI lends cash to cover tax outflows",
-     "dek": "The short-term loans helped banks handling tax outflows, but the money had to be repaid.",
-     "block": "para",
-     "copy": [
-      "Over the past two weeks, the RBI put in nearly 5 trillion rupees through 14-day and 28-day variable-rate repo operations, so banks could pay tax dues."
-     ],
-     "picture": {
-      "subject": "An RBI building entrance with a guard and a queue of people",
-      "kind": "place",
-      "why": "The central bank's short-term lending is the story.",
-      "medium": "editorial photograph with soft late-afternoon light"
-     },
-     "art": "The entrance of a large stone central bank building with a guard and a few people waiting outside, late-afternoon light, low angle, grounded on a paved walkway, no text or logos.",
-     "motif": "cash counting",
-     "answers": {
-      "what": "The RBI injected nearly 5 trillion rupees through longer-term 14-day and 28-day variable-rate repo operations over the past two weeks.",
-      "why": null,
-      "care": "Banks got short-term cash to cover tax outflows, but it must be repaid.",
-      "compared_with": null,
-      "fact": "F03"
-     }
-    },
-    "5": {
-     "layout": "split-horizontal",
-     "kicker": "Certificates due",
-     "heading": "Banks had 6.7 trillion rupees in certificates due",
-     "dek": "Banks repay holders of certificates of deposit when these fixed-term borrowings end.",
-     "block": "para",
-     "copy": [
-      "Certificates of deposit (fixed-term bank borrowings) worth 6.7 trillion rupees mature from December 21 to March 31, 2026, when cash usually tightens."
-     ],
-     "picture": {
-      "subject": "A bank vault door with stacks of deposit receipts",
-      "kind": "place",
-      "why": "Certificates of deposit are bank borrowings that end in repayment.",
-      "medium": "editorial photograph with cool light"
-     },
-     "art": "A heavy bank vault door slightly open with stacks of paper receipts beside it, cool blue light from a ceiling lamp, shot from the side, grounded on a marble floor, no text or logos.",
-     "motif": "calendar",
-     "answers": {
-      "what": "Certificates of deposit worth 6.7 trillion rupees are due to mature between December 21 and March 31, 2026.",
-      "why": "Cash conditions typically tighten in that period.",
-      "care": "Banks must repay holders when these fixed-term borrowings end.",
-      "compared_with": "6.7 trillion rupees of CDs maturing in that window",
-      "fact": "F01"
-     }
-    },
-    "6": {
-     "layout": "full-bleed-caption",
-     "kicker": "Cash gap",
-     "heading": "RBI faces a cash gap last seen years ago",
-     "dek": "Indian banks last faced a shortage this severe nearly three years ago.",
-     "block": "para",
-     "copy": [
-      "Lenders are pulling more money out than they take in. Fast loans, tax payments and slow government spending widened the gap."
-     ],
-     "picture": {
-      "subject": "A bank's cash counter with a queue of customers",
-      "kind": "place",
-      "why": "The shortage is felt at the counter where banks lend.",
-      "medium": "editorial photograph with warm indoor light"
-     },
-     "art": "A bank cash counter seen from behind a queue of customers, teller handing over cash, warm indoor light, shallow depth of field, grounded on a tiled floor, no text or logos.",
-     "motif": "cash counting",
-     "answers": {
-      "what": "India's banking-system liquidity deficit widened to more than 3 trillion rupees last week, reaching levels last seen nearly three years back.",
-      "why": null,
-      "care": "Indian banks face a cash gap that makes lending harder.",
-      "compared_with": "Levels last seen nearly three years back",
-      "fact": "F02"
-     }
-    },
-    "7": {
-     "layout": "centered-poster",
-     "kicker": "VRR plan",
-     "heading": "RBI plans loans with different repayment dates",
-     "dek": "The reported plan would give banks replacing bulk deposits a choice of borrowing periods.",
-     "block": "para",
-     "copy": [
-      "Variable-rate repo operations lend cash for set periods. The RBI is said to prefer these over other tools."
-     ],
-     "picture": {
-      "subject": "A bank manager's desk with loan papers and a calendar",
-      "kind": "place",
-      "why": "The choice of borrowing periods is the story.",
-      "medium": "editorial photograph with soft daylight"
-     },
-     "art": "A bank manager's desk with loan papers and a wall calendar showing blank squares, soft daylight from a window, viewed from above at an angle, grounded on a wooden desk, no text or logos.",
-     "motif": "calendar",
-     "answers": {
-      "what": "The RBI plans to prioritise variable-rate repo operations of varying maturities over other tools to manage upcoming CD redemptions.",
-      "why": null,
-      "care": "Banks replacing bulk deposits would get a choice of borrowing periods.",
-      "compared_with": null,
-      "fact": "F05"
-     }
-    }
-   },
-   {
-    "input_tokens": 1825,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 1152,
-    "output_tokens": 1862,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51821322588.1"
  },
  "slides-844279a2d8e0e14a9306": {
   "step": "slides",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T17:29:29+00:00",
   "req": "build-20261225-223706-evening-2026-12-21-v5",
-  "attempt": "51821322588.1",
-  "reply": [
-   {
-    "4": {
-     "copy": [
-      "Over the past two weeks, the RBI put nearly 5 trillion rupees into banks through 14-day and 28-day variable-rate repo operations."
-     ]
-    }
-   },
-   {
-    "input_tokens": 528,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 640,
-    "output_tokens": 39,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51821322588.1"
  },
  "creative-c172e42dd290d9e1c34b": {
   "step": "creative",
@@ -263,19 +76,320 @@
  "plan-db5627882ccf873a815b": {
   "step": "plan",
   "provider": "sol",
-  "status": "rejected",
+  "status": "answered",
   "at": "2026-12-25T18:45:25+00:00",
   "req": "build-20261225-232859-evening-2026-12-21-v5",
   "attempt": "51830731355.1",
-  "refused_reply": "{\n  \"picks\": [\n    {\"key\":\"F01\",\"why\":\"The repayment total and window show how much bank funding is coming due.\"},\n    {\"key\":\"F04\",\"why\":\"The talks show which lenders the RBI asked about replacing maturing funding.\"},\n    {\"key\":\"F03\",\"why\":\"Recent RBI lending shows how banks got cash to cover tax outflows.\"},\n    {\"key\":\"F05\",\"why\":\"Banks want cash for longer, but the longer loans aren’t confirmed.\"},\n    {\"key\":\"F02\",\"why\":\"The cash shortfall shows how tight funding was before the repayments.\"},\n    {\"key\":\"F06\",\"why\":\"The RBI’s preferred tool shapes what bank funding desks watch next.\"}\n  ],\n  \"structure\": {\n    \"HOOK\":\"How much bank funding is the RBI watching?\",\n    \"LOCK-IN\":{\"type\":\"proof\",\"text\":\"Next comes how the RBI checked banks’ plans to replace that funding.\"},\n    \"BODY 1\":{\"slides\":[4],\"insight\":\"RBI loans can cover a cash gap without replacing the deposit funding that is coming due.\"},\n    \"REHOOK 1\":\"Next comes how RBI loans help banks while they arrange replacement funding.\",\n    \"BODY 2\":{\"slides\":[5,6],\"insight\":\"Banks want longer loans, but even a historically large cash gap doesn’t make those loans a certainty.\"},\n    \"CLOSING\":\"Bank funding teams will watch how long the RBI lends as bulk deposits come due.\",\n    \"CTA\":\"Follow The Rupee Magazine to see how banks replace deposits.\"\n  },\n  \"slides\":[\n    {\n      \"n\":1,\"component\":\"HOOK\",\"cite\":\"F01\",\"who\":\"banks\",\n      \"heading\":\"How much bank funding is the RBI watching?\",\n      \"dek\":\"When bulk deposits come due, banks have to pay investors back.\",\n      \"block\":\"para\",\"copy\":[\"The repayment dates tell you when banks need the cash.\"],\n      \"picture\":{\"subject\":\"An Indian bank branch\",\"kind\":\"place\",\"why\":\"Starts with the lenders that owe the money, shown without readable signage.\"}\n    },\n    {\n      \"n\":2,\"component\":\"LOCK-IN\",\"cite\":\"F01\",\"who\":\"bank treasury teams\",\n      \"heading\":\"₹6.7 trillion in bank deposits comes due\",\n      \"dek\":\"That’s money bank treasury teams must repay. Next comes how the RBI checked banks’ plans to replace that funding.\",\n      \"block\":\"rows\",\"rows\":[\n        {\"name\":\"Repayment window\",\"value\":\"December 21 to March 31\"},\n        {\"name\":\"Deposits due\",\"value\":\"Certificates of deposit\",\"note\":\"Fixed-term bank funding\"}\n      ],\n      \"picture\":{\"subject\":\"Banknotes at a bank cash counter\",\"kind\":\"literal\",\"why\":\"Shows money due back to deposit buyers, with no readable lettering.\"},\n      \"kind\":\"number\",\n      \"openLine\":\"Next comes how the RBI checked banks’ plans to replace that funding.\",\n      \"pays\":\"Puts a rupee total and dates on the repayments\"\n    },\n    {\n      \"n\":3,\"component\":\"REHOOK 1\",\"cite\":\"F04\",\"who\":\"mostly state-run lenders\",\n      \"heading\":\"RBI questions lenders about replacing deposits\",\n      \"dek\":\"The central bank met mostly state-run lenders separately to discuss how they’d raise new money.\",\n      \"block\":\"para\",\"copy\":[\"Next comes how RBI loans help banks while they arrange replacement funding.\"],\n      \"picture\":{\"subject\":\"Two staff members across a meeting table in a bank office\",\"kind\":\"literal\",\"why\":\"Illustrates a one-on-one discussion without implying an image of the actual meeting.\"},\n      \"kind\":\"photo\",\n      \"openLine\":\"Next comes how RBI loans help banks while they arrange replacement funding.\",\n      \"pays\":\"Shows how the RBI checked individual lenders’ plans\"\n    },\n    {\n      \"n\":4,\"component\":\"BODY 1\",\"cite\":\"F03\",\"who\":\"banks facing tax outflows\",\n      \"heading\":\"RBI lends nearly ₹5 trillion over two weeks\",\n      \"dek\":\"Temporary cash helped banks facing tax outflows. The loan terms explain why banks are asking for more time.\",\n      \"block\":\"bullets\",\"items\":[\n        \"Banks borrow cash against securities.\",\n        \"Banks bid for the interest rate.\",\n        \"Cash is due after 14 or 28 days.\"\n      ],\n      \"picture\":{\"subject\":\"Bank dealing desks with screens out of focus\",\"kind\":\"market\",\"why\":\"Shows where bank staff arrange short-term borrowing.\"},\n      \"kind\":\"steps\",\n      \"openLine\":\"The loan terms explain why banks are asking for more time.\",\n      \"pays\":\"Explains how temporary RBI cash covers a funding gap\"\n    },\n    {\n      \"n\":5,\"component\":\"BODY 2\",\"cite\":\"F05\",\"who\":\"some bank treasurers\",\n      \"heading\":\"Some banks expect two- to three-month cash loans\",\n      \"dek\":\"A longer term would give some bank treasurers more time before they have to repay.\",\n      \"block\":\"para\",\"copy\":[\"Longer loans aren’t confirmed. The size of last week’s cash gap explains the urgency.\"],\n      \"picture\":{\"subject\":\"A bank treasurer at a dealing desk\",\"kind\":\"literal\",\"why\":\"Shows the people managing the timing of bank repayments.\"},\n      \"kind\":\"sentence\",\n      \"openLine\":\"The size of last week’s cash gap explains the urgency.\",\n      \"pays\":\"Shows how much longer some banks expect to borrow\"\n    },\n    {\n      \"n\":6,\"component\":\"BODY 2\",\"cite\":\"F02\",\"who\":\"Indian banks\",\n      \"heading\":\"India’s bank cash gap exceeds ₹3 trillion\",\n      \"dek\":\"Indian banks needed more cash than was available last week, a gap last seen nearly three years ago.\",\n      \"block\":\"bullets\",\"items\":[\n        \"Borrowers took out more loans.\",\n        \"Tax payments drew cash out.\",\n        \"Government spending stayed subdued.\"\n      ],\n      \"picture\":{\"subject\":\"Banknotes being counted at a bank cash desk\",\"kind\":\"literal\",\"why\":\"Makes the cash side of the shortfall concrete without readable text.\"},\n      \"kind\":\"data-art\",\n      \"pays\":\"Shows how unusual the shortfall was and what contributed to it\"\n    },\n    {\n      \"n\":7,\"component\":\"CLOSING\",\"cite\":\"F06\",\"who\":\"bank funding teams\",\n      \"heading\":\"RBI plans to favour loans of varying lengths\",\n      \"dek\":\"Bank funding teams will watch how long the RBI lends as bulk deposits come due.\",\n      \"block\":\"para\",\"copy\":[\"Loan lengths affect when banks must borrow again and what they may pay.\"],\n      \"picture\":{\"subject\":\"Reserve Bank of India headquarters\",\"kind\":\"place\",\"why\":\"Shows the institution choosing how long to lend, without readable signage.\"},\n      \"kind\":\"sentence\",\n      \"pays\":\"Identifies the planned response and why loan length matters for funding costs\"\n    },\n    {\n      \"n\":8,\"component\":\"CTA\",\"cite\":\"F04\",\"who\":\"bank depositors\",\n      \"heading\":\"Follow The Rupee Magazine to see how banks replace deposits.\",\n      \"dek\":\"The next update will help bank depositors understand where lenders get replacement cash.\",\n      \"picture\":{\"subject\":\"A customer at an Indian bank deposit counter\",\"kind\":\"literal\",\"why\":\"Connects the next update to people who put money in banks.\"}\n    }\n  ],\n  \"follow\":{\n    \"slide3\":\"Follow The Rupee Magazine to see how banks raise cash.\",\n    \"last\":\"Follow The Rupee Magazine to see how banks replace deposits.\"\n  },\n  \"caption\":\"When bulk deposits come due, where do banks get the money to repay them?\",\n  \"deep\":{\n    \"lens\":\"sector\",\n    \"shape\":\"zoom\",\n    \"shapeWhy\":\"Start with the repayment bill, then zoom into lenders’ plans, temporary loans and the next funding decision.\",\n    \"companies\":[],\n    \"effect\":{\"slide\":7,\"text\":\"Loan lengths affect when banks must borrow again and what they may pay.\"},\n    \"insight\":{\"slide\":3,\"line\":\"The central bank met mostly state-run lenders separately to discuss how they’d raise new money.\"},\n    \"dinnerNumber\":{\"slide\":2,\"text\":\"₹6.7 trillion\"},\n    \"rupeeMaths\":{\"slide\":2,\"text\":\"₹6.7 trillion in bank deposits comes due\"},\n    \"screenshot\":{\"slide\":2,\"why\":\"It gives the rupee amount, the repayment dates and the type of deposit in one place.\"}\n  }\n}"
+  "reply": "{\n  \"picks\": [\n    {\"key\":\"F01\",\"why\":\"The repayment total and window show how much bank funding is coming due.\"},\n    {\"key\":\"F04\",\"why\":\"The talks show which lenders the RBI asked about replacing maturing funding.\"},\n    {\"key\":\"F03\",\"why\":\"Recent RBI lending shows how banks got cash to cover tax outflows.\"},\n    {\"key\":\"F05\",\"why\":\"Banks want cash for longer, but the longer loans aren’t confirmed.\"},\n    {\"key\":\"F02\",\"why\":\"The cash shortfall shows how tight funding was before the repayments.\"},\n    {\"key\":\"F06\",\"why\":\"The RBI’s preferred tool shapes what bank funding desks watch next.\"}\n  ],\n  \"structure\": {\n    \"HOOK\":\"How much bank funding is the RBI watching?\",\n    \"LOCK-IN\":{\"type\":\"proof\",\"text\":\"Next comes how the RBI checked banks’ plans to replace that funding.\"},\n    \"BODY 1\":{\"slides\":[4],\"insight\":\"RBI loans can cover a cash gap without replacing the deposit funding that is coming due.\"},\n    \"REHOOK 1\":\"Next comes how RBI loans help banks while they arrange replacement funding.\",\n    \"BODY 2\":{\"slides\":[5,6],\"insight\":\"Banks want longer loans, but even a historically large cash gap doesn’t make those loans a certainty.\"},\n    \"CLOSING\":\"Bank funding teams will watch how long the RBI lends as bulk deposits come due.\",\n    \"CTA\":\"Follow The Rupee Magazine to see how banks replace deposits.\"\n  },\n  \"slides\":[\n    {\n      \"n\":1,\"component\":\"HOOK\",\"cite\":\"F01\",\"who\":\"banks\",\n      \"heading\":\"How much bank funding is the RBI watching?\",\n      \"dek\":\"When bulk deposits come due, banks have to pay investors back.\",\n      \"block\":\"para\",\"copy\":[\"The repayment dates tell you when banks need the cash.\"],\n      \"picture\":{\"subject\":\"An Indian bank branch\",\"kind\":\"place\",\"why\":\"Starts with the lenders that owe the money, shown without readable signage.\"}\n    },\n    {\n      \"n\":2,\"component\":\"LOCK-IN\",\"cite\":\"F01\",\"who\":\"bank treasury teams\",\n      \"heading\":\"₹6.7 trillion in bank deposits comes due\",\n      \"dek\":\"That’s money bank treasury teams must repay. Next comes how the RBI checked banks’ plans to replace that funding.\",\n      \"block\":\"rows\",\"rows\":[\n        {\"name\":\"Repayment window\",\"value\":\"December 21 to March 31\"},\n        {\"name\":\"Deposits due\",\"value\":\"Certificates of deposit\",\"note\":\"Fixed-term bank funding\"}\n      ],\n      \"picture\":{\"subject\":\"Banknotes at a bank cash counter\",\"kind\":\"literal\",\"why\":\"Shows money due back to deposit buyers, with no readable lettering.\"},\n      \"kind\":\"number\",\n      \"openLine\":\"Next comes how the RBI checked banks’ plans to replace that funding.\",\n      \"pays\":\"Puts a rupee total and dates on the repayments\"\n    },\n    {\n      \"n\":3,\"component\":\"REHOOK 1\",\"cite\":\"F04\",\"who\":\"mostly state-run lenders\",\n      \"heading\":\"RBI questions lenders about replacing deposits\",\n      \"dek\":\"The central bank met mostly state-run lenders separately to discuss how they’d raise new money.\",\n      \"block\":\"para\",\"copy\":[\"Next comes how RBI loans help banks while they arrange replacement funding.\"],\n      \"picture\":{\"subject\":\"Two staff members across a meeting table in a bank office\",\"kind\":\"literal\",\"why\":\"Illustrates a one-on-one discussion without implying an image of the actual meeting.\"},\n      \"kind\":\"photo\",\n      \"openLine\":\"Next comes how RBI loans help banks while they arrange replacement funding.\",\n      \"pays\":\"Shows how the RBI checked individual lenders’ plans\"\n    },\n    {\n      \"n\":4,\"component\":\"BODY 1\",\"cite\":\"F03\",\"who\":\"banks facing tax outflows\",\n      \"heading\":\"RBI lends nearly ₹5 trillion over two weeks\",\n      \"dek\":\"Temporary cash helped banks facing tax outflows. The loan terms explain why banks are asking for more time.\",\n      \"block\":\"bullets\",\"items\":[\n        \"Banks borrow cash against securities.\",\n        \"Banks bid for the interest rate.\",\n        \"Cash is due after 14 or 28 days.\"\n      ],\n      \"picture\":{\"subject\":\"Bank dealing desks with screens out of focus\",\"kind\":\"market\",\"why\":\"Shows where bank staff arrange short-term borrowing.\"},\n      \"kind\":\"steps\",\n      \"openLine\":\"The loan terms explain why banks are asking for more time.\",\n      \"pays\":\"Explains how temporary RBI cash covers a funding gap\"\n    },\n    {\n      \"n\":5,\"component\":\"BODY 2\",\"cite\":\"F05\",\"who\":\"some bank treasurers\",\n      \"heading\":\"Some banks expect two- to three-month cash loans\",\n      \"dek\":\"A longer term would give some bank treasurers more time before they have to repay.\",\n      \"block\":\"para\",\"copy\":[\"Longer loans aren’t confirmed. The size of last week’s cash gap explains the urgency.\"],\n      \"picture\":{\"subject\":\"A bank treasurer at a dealing desk\",\"kind\":\"literal\",\"why\":\"Shows the people managing the timing of bank repayments.\"},\n      \"kind\":\"sentence\",\n      \"openLine\":\"The size of last week’s cash gap explains the urgency.\",\n      \"pays\":\"Shows how much longer some banks expect to borrow\"\n    },\n    {\n      \"n\":6,\"component\":\"BODY 2\",\"cite\":\"F02\",\"who\":\"Indian banks\",\n      \"heading\":\"India’s bank cash gap exceeds ₹3 trillion\",\n      \"dek\":\"Indian banks needed more cash than was available last week, a gap last seen nearly three years ago.\",\n      \"block\":\"bullets\",\"items\":[\n        \"Borrowers took out more loans.\",\n        \"Tax payments drew cash out.\",\n        \"Government spending stayed subdued.\"\n      ],\n      \"picture\":{\"subject\":\"Banknotes being counted at a bank cash desk\",\"kind\":\"literal\",\"why\":\"Makes the cash side of the shortfall concrete without readable text.\"},\n      \"kind\":\"data-art\",\n      \"pays\":\"Shows how unusual the shortfall was and what contributed to it\"\n    },\n    {\n      \"n\":7,\"component\":\"CLOSING\",\"cite\":\"F06\",\"who\":\"bank funding teams\",\n      \"heading\":\"RBI plans to favour loans of varying lengths\",\n      \"dek\":\"Bank funding teams will watch how long the RBI lends as bulk deposits come due.\",\n      \"block\":\"para\",\"copy\":[\"Loan lengths affect when banks must borrow again and what they may pay.\"],\n      \"picture\":{\"subject\":\"Reserve Bank of India headquarters\",\"kind\":\"place\",\"why\":\"Shows the institution choosing how long to lend, without readable signage.\"},\n      \"kind\":\"sentence\",\n      \"pays\":\"Identifies the planned response and why loan length matters for funding costs\"\n    },\n    {\n      \"n\":8,\"component\":\"CTA\",\"cite\":\"F04\",\"who\":\"bank depositors\",\n      \"heading\":\"Follow The Rupee Magazine to see how banks replace deposits.\",\n      \"dek\":\"The next update will help bank depositors understand where lenders get replacement cash.\",\n      \"picture\":{\"subject\":\"A customer at an Indian bank deposit counter\",\"kind\":\"literal\",\"why\":\"Connects the next update to people who put money in banks.\"}\n    }\n  ],\n  \"follow\":{\n    \"slide3\":\"Follow The Rupee Magazine to see how banks raise cash.\",\n    \"last\":\"Follow The Rupee Magazine to see how banks replace deposits.\"\n  },\n  \"caption\":\"When bulk deposits come due, where do banks get the money to repay them?\",\n  \"deep\":{\n    \"lens\":\"sector\",\n    \"shape\":\"zoom\",\n    \"shapeWhy\":\"Start with the repayment bill, then zoom into lenders’ plans, temporary loans and the next funding decision.\",\n    \"companies\":[],\n    \"effect\":{\"slide\":7,\"text\":\"Loan lengths affect when banks must borrow again and what they may pay.\"},\n    \"insight\":{\"slide\":3,\"line\":\"The central bank met mostly state-run lenders separately to discuss how they’d raise new money.\"},\n    \"dinnerNumber\":{\"slide\":2,\"text\":\"₹6.7 trillion\"},\n    \"rupeeMaths\":{\"slide\":2,\"text\":\"₹6.7 trillion in bank deposits comes due\"},\n    \"screenshot\":{\"slide\":2,\"why\":\"It gives the rupee amount, the repayment dates and the type of deposit in one place.\"}\n  }\n}"
  },
  "plan-c51495dcc096367da0b7": {
   "step": "plan",
   "provider": "sol",
-  "status": "rejected",
+  "status": "answered",
   "at": "2026-12-25T18:46:18+00:00",
   "req": "build-20261225-232859-evening-2026-12-21-v5",
   "attempt": "51830731355.1",
-  "refused_reply": "{\n  \"slides\": [\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F01\",\n      \"who\": \"bank treasury teams\",\n      \"heading\": \"Bank deposits worth 6.7 trillion rupees come due\",\n      \"dek\": \"That’s money bank treasury teams must repay. Next comes how the RBI checked banks’ plans to replace that funding.\",\n      \"block\": \"rows\",\n      \"rows\": [\n        {\"name\": \"Repayment window\", \"value\": \"December 21 to March 31\"},\n        {\"name\": \"Deposits due\", \"value\": \"Certificates of deposit\", \"note\": \"Fixed-term bank funding\"}\n      ],\n      \"picture\": {\n        \"subject\": \"Banknotes at a bank cash counter\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows money due back to deposit buyers, with no readable lettering.\"\n      },\n      \"kind\": \"number\",\n      \"openLine\": \"Next comes how the RBI checked banks’ plans to replace that funding.\",\n      \"pays\": \"Puts a rupee total and dates on the repayments\"\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F03\",\n      \"who\": \"banks facing tax outflows\",\n      \"heading\": \"RBI lends nearly 5 trillion rupees\",\n      \"dek\": \"Temporary cash helped banks facing tax outflows. The loan terms explain why banks are asking for more time.\",\n      \"block\": \"bullets\",\n      \"items\": [\n        \"Banks borrow cash against securities.\",\n        \"Banks bid for the interest rate.\",\n        \"Cash is due after 14 or 28 days.\"\n      ],\n      \"picture\": {\n        \"subject\": \"Bank dealing desks with screens out of focus\",\n        \"kind\": \"market\",\n        \"why\": \"Shows where bank staff arrange short-term borrowing.\"\n      },\n      \"kind\": \"steps\",\n      \"openLine\": \"The loan terms explain why banks are asking for more time.\",\n      \"pays\": \"Explains how temporary RBI cash covers a funding gap\"\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F05\",\n      \"who\": \"some bank treasurers\",\n      \"heading\": \"Some banks expect two- to three-month loans from RBI\",\n      \"dek\": \"A longer term would give some bank treasurers more time before they have to repay.\",\n      \"block\": \"para\",\n      \"copy\": [\"Longer loans aren’t confirmed. The size of last week’s cash gap explains the urgency.\"],\n      \"picture\": {\n        \"subject\": \"A bank treasurer at a dealing desk\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows the people managing the timing of bank repayments.\"\n      },\n      \"kind\": \"sentence\",\n      \"openLine\": \"The size of last week’s cash gap explains the urgency.\",\n      \"pays\": \"Shows how much longer some banks expect to borrow\"\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F02\",\n      \"who\": \"Indian banks\",\n      \"heading\": \"India’s bank cash gap exceeds 3 trillion rupees\",\n      \"dek\": \"Indian banks needed more cash than was available last week, a gap last seen nearly three years ago.\",\n      \"block\": \"bullets\",\n      \"items\": [\n        \"Borrowers took out more loans.\",\n        \"Tax payments drew cash out.\",\n        \"Government spending stayed subdued.\"\n      ],\n      \"picture\": {\n        \"subject\": \"Banknotes being counted at a bank cash desk\",\n        \"kind\": \"literal\",\n        \"why\": \"Makes the cash side of the shortfall concrete without readable text.\"\n      },\n      \"kind\": \"data-art\",\n      \"pays\": \"Shows how unusual the shortfall was and what contributed to it\"\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F04\",\n      \"who\": \"bank depositors\",\n      \"heading\": \"Follow The Rupee Magazine for the next RBI funding update.\",\n      \"dek\": \"The next update will help bank depositors understand where lenders get replacement cash.\",\n      \"picture\": {\n        \"subject\": \"A customer at an Indian bank deposit counter\",\n        \"kind\": \"literal\",\n        \"why\": \"Connects the next update to people who put money in banks.\"\n      }\n    }\n  ],\n  \"deep\": {\n    \"lens\": \"sector\",\n    \"shape\": \"zoom\",\n    \"shapeWhy\": \"Start with the repayment bill, then zoom into lenders’ plans, temporary loans and the next funding decision.\",\n    \"companies\": [],\n    \"effect\": {\n      \"slide\": 7,\n      \"text\": \"Loan lengths affect when banks must borrow again and what they may pay.\"\n    },\n    \"insight\": {\n      \"slide\": 3,\n      \"line\": \"The central bank met mostly state-run lenders separately to discuss how they’d raise new money.\"\n    },\n    \"dinnerNumber\": {\n      \"slide\": 2,\n      \"text\": \"6.7 trillion rupees\"\n    },\n    \"rupeeMaths\": {\n      \"slide\": 2,\n      \"text\": \"Bank deposits worth 6.7 trillion rupees come due\"\n    },\n    \"screenshot\": {\n      \"slide\": 2,\n      \"why\": \"It gives the rupee amount, the repayment dates and the type of deposit in one place.\"\n    }\n  },\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine to see how banks raise cash.\",\n    \"last\": \"Follow The Rupee Magazine for the next RBI funding update.\"\n  }\n}"
+  "reply": "{\n  \"slides\": [\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F01\",\n      \"who\": \"bank treasury teams\",\n      \"heading\": \"Bank deposits worth 6.7 trillion rupees come due\",\n      \"dek\": \"That’s money bank treasury teams must repay. Next comes how the RBI checked banks’ plans to replace that funding.\",\n      \"block\": \"rows\",\n      \"rows\": [\n        {\"name\": \"Repayment window\", \"value\": \"December 21 to March 31\"},\n        {\"name\": \"Deposits due\", \"value\": \"Certificates of deposit\", \"note\": \"Fixed-term bank funding\"}\n      ],\n      \"picture\": {\n        \"subject\": \"Banknotes at a bank cash counter\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows money due back to deposit buyers, with no readable lettering.\"\n      },\n      \"kind\": \"number\",\n      \"openLine\": \"Next comes how the RBI checked banks’ plans to replace that funding.\",\n      \"pays\": \"Puts a rupee total and dates on the repayments\"\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F03\",\n      \"who\": \"banks facing tax outflows\",\n      \"heading\": \"RBI lends nearly 5 trillion rupees\",\n      \"dek\": \"Temporary cash helped banks facing tax outflows. The loan terms explain why banks are asking for more time.\",\n      \"block\": \"bullets\",\n      \"items\": [\n        \"Banks borrow cash against securities.\",\n        \"Banks bid for the interest rate.\",\n        \"Cash is due after 14 or 28 days.\"\n      ],\n      \"picture\": {\n        \"subject\": \"Bank dealing desks with screens out of focus\",\n        \"kind\": \"market\",\n        \"why\": \"Shows where bank staff arrange short-term borrowing.\"\n      },\n      \"kind\": \"steps\",\n      \"openLine\": \"The loan terms explain why banks are asking for more time.\",\n      \"pays\": \"Explains how temporary RBI cash covers a funding gap\"\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F05\",\n      \"who\": \"some bank treasurers\",\n      \"heading\": \"Some banks expect two- to three-month loans from RBI\",\n      \"dek\": \"A longer term would give some bank treasurers more time before they have to repay.\",\n      \"block\": \"para\",\n      \"copy\": [\"Longer loans aren’t confirmed. The size of last week’s cash gap explains the urgency.\"],\n      \"picture\": {\n        \"subject\": \"A bank treasurer at a dealing desk\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows the people managing the timing of bank repayments.\"\n      },\n      \"kind\": \"sentence\",\n      \"openLine\": \"The size of last week’s cash gap explains the urgency.\",\n      \"pays\": \"Shows how much longer some banks expect to borrow\"\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F02\",\n      \"who\": \"Indian banks\",\n      \"heading\": \"India’s bank cash gap exceeds 3 trillion rupees\",\n      \"dek\": \"Indian banks needed more cash than was available last week, a gap last seen nearly three years ago.\",\n      \"block\": \"bullets\",\n      \"items\": [\n        \"Borrowers took out more loans.\",\n        \"Tax payments drew cash out.\",\n        \"Government spending stayed subdued.\"\n      ],\n      \"picture\": {\n        \"subject\": \"Banknotes being counted at a bank cash desk\",\n        \"kind\": \"literal\",\n        \"why\": \"Makes the cash side of the shortfall concrete without readable text.\"\n      },\n      \"kind\": \"data-art\",\n      \"pays\": \"Shows how unusual the shortfall was and what contributed to it\"\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F04\",\n      \"who\": \"bank depositors\",\n      \"heading\": \"Follow The Rupee Magazine for the next RBI funding update.\",\n      \"dek\": \"The next update will help bank depositors understand where lenders get replacement cash.\",\n      \"picture\": {\n        \"subject\": \"A customer at an Indian bank deposit counter\",\n        \"kind\": \"literal\",\n        \"why\": \"Connects the next update to people who put money in banks.\"\n      }\n    }\n  ],\n  \"deep\": {\n    \"lens\": \"sector\",\n    \"shape\": \"zoom\",\n    \"shapeWhy\": \"Start with the repayment bill, then zoom into lenders’ plans, temporary loans and the next funding decision.\",\n    \"companies\": [],\n    \"effect\": {\n      \"slide\": 7,\n      \"text\": \"Loan lengths affect when banks must borrow again and what they may pay.\"\n    },\n    \"insight\": {\n      \"slide\": 3,\n      \"line\": \"The central bank met mostly state-run lenders separately to discuss how they’d raise new money.\"\n    },\n    \"dinnerNumber\": {\n      \"slide\": 2,\n      \"text\": \"6.7 trillion rupees\"\n    },\n    \"rupeeMaths\": {\n      \"slide\": 2,\n      \"text\": \"Bank deposits worth 6.7 trillion rupees come due\"\n    },\n    \"screenshot\": {\n      \"slide\": 2,\n      \"why\": \"It gives the rupee amount, the repayment dates and the type of deposit in one place.\"\n    }\n  },\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine to see how banks raise cash.\",\n    \"last\": \"Follow The Rupee Magazine for the next RBI funding update.\"\n  }\n}"
+ },
+ "slides-52903546942efd4b7c87": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T19:40:27+00:00",
+  "req": "build-20261226-002827-evening-2026-12-21-v5",
+  "attempt": "51837410829.1",
+  "reply": [
+   {
+    "2": {
+     "layout": "split-horizontal",
+     "kicker": "Deposits coming due",
+     "heading": "Bank deposits worth 6.7 trillion rupees come due",
+     "dek": "That’s money bank treasury teams must repay. Next comes how the RBI checked banks’ plans to replace that funding.",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "Certificates of deposit",
+       "value": "6.7 trillion rupees ($72.6 billion)",
+       "change": "maturing Dec 21–Mar 31"
+      },
+      {
+       "name": "Buyers of these deposits",
+       "value": "companies and other bulk savers"
+      },
+      {
+       "name": "Due to",
+       "value": "bank treasury teams"
+      },
+      {
+       "name": "Seen",
+       "value": "depository data"
+      }
+     ],
+     "picture": {
+      "subject": "A bank treasury desk counting deposit certificates before they mature",
+      "kind": "literal",
+      "why": "Shows the deposit funding that banks must repay when the certificates come due.",
+      "medium": "photo"
+     },
+     "art": "Bank treasury desk in a large Indian bank, staff member handling bundles of deposit certificates and a thick ledger, wall clock showing late afternoon, warm overhead bank lighting, polished wooden counter, wide horizontal framing.",
+     "motif": "",
+     "answers": {
+      "what": "Certificates of deposit worth 6.7 trillion rupees mature between December 21 and March 31.",
+      "why": null,
+      "care": "Bank treasury teams must repay this money and find new funding.",
+      "compared_with": null,
+      "fact": "F01"
+     }
+    },
+    "3": {
+     "layout": "stack-top-left",
+     "kicker": "RBI meets lenders",
+     "heading": "RBI questions lenders about replacing deposits",
+     "dek": "The central bank met mostly state-run lenders separately to discuss how they’d raise new money.",
+     "block": "para",
+     "copy": [
+      "These one-on-one talks with bank treasurers centred on tight liquidity and their plans to roll over maturing deposits, with three treasury officials briefing reporters on Monday."
+     ],
+     "picture": {
+      "subject": "A state-run bank branch counters where treasury officials meet",
+      "kind": "place",
+      "why": "Places the reader in the state-run bank that the RBI sat down with.",
+      "medium": "photo"
+     },
+     "art": "Exterior of a large Indian state-run bank branch, glass entrance with teller counters visible inside, morning light, pedestrians on the pavement, deep vertical frame.",
+     "motif": "",
+     "answers": {
+      "what": "The RBI held several one-on-one discussions with lenders, mainly state-run banks, on tight liquidity and plans to roll over maturing CDs.",
+      "why": "The RBI consulted lenders on refinancing plans amid concern over the large volume of maturing bulk deposits.",
+      "care": "The RBI is checking how banks plan to replace the money that is leaving.",
+      "compared_with": null,
+      "fact": "F04"
+     }
+    },
+    "4": {
+     "layout": "centered-poster",
+     "kicker": "RBI cash support",
+     "heading": "RBI lends nearly 5 trillion rupees",
+     "dek": "Temporary cash helped banks facing tax outflows. The loan terms explain why banks are asking for more time.",
+     "block": "bullets",
+     "bullets": [
+      "The RBI injected nearly 5 trillion rupees over the past two weeks.",
+      "The money went out through variable-rate repo (VRR) operations, short loans priced by auction.",
+      "VRR loans here ran for 14 days and 28 days.",
+      "Tax outflows drained the cash banks use day to day."
+     ],
+     "picture": {
+      "subject": "The RBI building in Mumbai where the long-term loan operations are decided",
+      "kind": "place",
+      "why": "The central bank building is where banks get the short-term liquidity they need.",
+      "medium": "photo"
+     },
+     "art": "RBI headquarters building in Mumbai, colonnaded stone facade and bronze gates, late-afternoon sun raking across the front, palms and passing traffic at street level, centered poster framing.",
+     "motif": "",
+     "answers": {
+      "what": "The RBI injected nearly 5 trillion rupees through longer-term VRR operations over the past two weeks.",
+      "why": "The RBI acted to help banks absorb tax-related outflows.",
+      "care": "Short-term cash helps banks meet payment needs, though the loans must be repaid.",
+      "compared_with": null,
+      "fact": "F03"
+     }
+    },
+    "5": {
+     "layout": "stack-bottom",
+     "kicker": "Longer loans sought",
+     "heading": "Some banks expect two- to three-month loans from RBI",
+     "dek": "A longer term would give some bank treasurers more time before they have to repay.",
+     "block": "para",
+     "copy": [
+      "Banks have asked the RBI for more VRR cash and some expect it to run two to three months, longer than the 14-day and 28-day operations already used."
+     ],
+     "picture": {
+      "subject": "Bank workers at a counter preparing to send cash requests to the central bank",
+      "kind": "literal",
+      "why": "Shows the banks asking the RBI for longer-term liquidity.",
+      "medium": "photo"
+     },
+     "art": "Inside a bank back office, two employees preparing cash and payment requests at a desk, bundles of notes and a large ledger, warm fluorescent light, close medium shot, bottom-weighted framing.",
+     "motif": "",
+     "answers": {
+      "what": "Banks have sought more VRR operations, with some expecting two- to three-month liquidity injections in the coming weeks.",
+      "why": null,
+      "care": "A longer loan window gives treasurers more time before repayment.",
+      "compared_with": "the 14-day and 28-day VRR operations already injected",
+      "fact": "F05"
+     }
+    },
+    "6": {
+     "layout": "full-bleed-caption",
+     "kicker": "Cash gap widens",
+     "heading": "India’s bank cash gap exceeds 3 trillion rupees",
+     "dek": "Last week the gap between cash banks needed and cash available was the widest in nearly three years.",
+     "block": "bullets",
+     "bullets": [
+      "Strong credit growth and recent tax outflows added to the pressure.",
+      "Subdued government spending left less cash in the system.",
+      "The gap is the difference between what banks need and the cash available."
+     ],
+     "picture": {
+      "subject": "A busy bank counter handling high volumes of cash withdrawals and transfers",
+      "kind": "literal",
+      "why": "Shows the cash shortage banks face as deposits mature and payments go out.",
+      "medium": "photo"
+     },
+     "art": "Busy Indian bank cash counter, queue of customers, teller handling bundles of rupee notes, cash counting machine, bright interior lighting, full-bleed wide frame.",
+     "motif": "",
+     "answers": {
+      "what": "India's banking-system liquidity deficit widened to more than 3 trillion rupees last week.",
+      "why": "Robust credit growth, recent tax outflows and subdued government spending added to liquidity pressures.",
+      "care": "A wider deficit means banks have less spare cash to lend.",
+      "compared_with": "levels last seen nearly three years back",
+      "fact": "F02"
+     }
+    },
+    "7": {
+     "layout": "split-horizontal",
+     "kicker": "RBI plans next",
+     "heading": "RBI plans to favour loans of varying lengths",
+     "dek": "Bank funding teams will watch how long the RBI lends as bulk deposits come due.",
+     "block": "para",
+     "copy": [
+      "The RBI would rather use VRR operations of varying maturities than other liquidity tools while certificates of deposit are redeemed."
+     ],
+     "picture": {
+      "subject": "An RBI monetary policy meeting room where liquidity tools are chosen",
+      "kind": "place",
+      "why": "The room where the central bank decides how it lends to banks.",
+      "medium": "photo"
+     },
+     "art": "RBI boardroom, long polished conference table and leather chairs, large window with Mumbai skyline, soft daylight, wide horizontal frame.",
+     "motif": "",
+     "answers": {
+      "what": "The RBI plans to prioritise VRRs of varying maturities over other tools to manage upcoming CD redemptions.",
+      "why": "The RBI aims to manage upcoming CD redemptions without other liquidity tools.",
+      "care": "Bank funding teams will watch how long the RBI lends during these redemptions.",
+      "compared_with": null,
+      "fact": "F06"
+     }
+    }
+   },
+   {
+    "input_tokens": 2548,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 1955,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-1ecd44f54ec139477c7c": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T19:40:50+00:00",
+  "req": "build-20261226-002827-evening-2026-12-21-v5",
+  "attempt": "51837410829.1",
+  "reply": [
+   {
+    "2": {
+     "rows": [
+      {
+       "name": "Certificates",
+       "value": "maturing",
+       "change": "Dec 21–Mar 31"
+      },
+      {
+       "name": "Total",
+       "value": "6.7 trillion rupees ($72.6 billion)"
+      },
+      {
+       "name": "Paying",
+       "value": "bank treasuries"
+      }
+     ]
+    },
+    "3": {
+     "copy": [
+      "These one-on-one talks with bank treasurers centred on tight liquidity and refinancing plans amid concern over the large volume of maturing deposits."
+     ]
+    },
+    "4": {
+     "bullets": [
+      "Repo loans ran 14 and 28 days.",
+      "Banks want two- or three-month cash.",
+      "Tax outflows shrank bank cash."
+     ]
+    },
+    "5": {
+     "copy": [
+      "Past VRR operations ran 14 and 28 days. Some banks now expect longer loans."
+     ]
+    },
+    "6": {
+     "dek": "The gap between what banks need and cash available was the widest in nearly three years.",
+     "bullets": [
+      "Strong credit growth added pressure.",
+      "Recent tax outflows added pressure.",
+      "Subdued government spending left less cash."
+     ]
+    },
+    "7": {
+     "copy": [
+      "VRRs of varying maturities will take priority over other tools as deposits mature."
+     ]
+    }
+   },
+   {
+    "input_tokens": 2744,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 236,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "review-878c4f540deda184502d": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T19:50:47+00:00",
+  "req": "build-20261226-002827-evening-2026-12-21-v5",
+  "attempt": "51837410829.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Indian banks are short of cash by more than ₹3 trillion, and the RBI has been asking lenders, mostly state-run ones, how they will replace ₹6.7 trillion of deposits coming due between 21 December and 31 March.\",\n\"why\": \"The slides blame strong credit growth, recent tax outflows and subdued government spending for leaving banks with less cash.\",\n\"soWhat\": \"I am guessing that the RBI will keep lending to banks, possibly for longer periods, so they can repay these deposits, but the slides do not say what this means for my deposit rates, loans or investments.\",\n\"confusions\": [\n{\"slide\": 2, \"line\": \"Certificates / maturing / Dec 21–Mar 31\", \"why\": \"The headline says 'bank deposits' and the table says 'Certificates'. It never says these are certificates of deposit or what they are.\"},\n{\"slide\": 2, \"line\": \"Paying / bank treasuries\", \"why\": \"The table row reads like a fragment. I had to work out that it means bank treasury teams are the ones repaying, and 'treasury' is not explained.\"},\n{\"slide\": 4, \"line\": \"RBI lends nearly 5 trillion rupees\", \"why\": \"It does not say when or over what period. It is also larger than the 3 trillion shortfall, and the slides do not explain how the two fit together.\"},\n{\"slide\": 4, \"line\": \"The loan terms explain why banks are asking for more time.\", \"why\": \"No earlier slide said banks were asking for more time, so this is a jump.\"},\n{\"slide\": 4, \"line\": \"Repo loans ran 14 and 28 days.\", \"why\": \"'Repo' is never explained.\"},\n{\"slide\": 5, \"line\": \"Past VRR operations ran 14 and 28 days.\", \"why\": \"'VRR' is never expanded or explained. I had to guess it is the same as the repo loans on slide 4.\"},\n{\"slide\": 7, \"line\": \"RBI plans to favour loans of varying lengths\", \"why\": \"It is unclear what these loans are favoured over, or whether this means the two- to three-month loans that banks want.\"},\n{\"slide\": 7, \"line\": \"bulk deposits come due\", \"why\": \"'Bulk deposits' is a new term. I cannot tell if these are the 'certificates' on slide 2.\"},\n{\"slide\": 7, \"line\": \"VRRs of varying maturities will take priority over other tools as deposits mature.\", \"why\": \"'VRRs' is unexplained and the 'other tools' are never named.\"}\n],\n\"repeats\": [\n{\"slides\": [4, 5], \"figure\": \"14 and 28 days\", \"why\": \"The same loan lengths are told twice with nothing new the second time.\"},\n{\"slides\": [4, 5], \"figure\": \"two- or three-month\", \"why\": \"Slide 4 says banks want this term, and slide 5 largely repeats it as banks expecting it.\"},\n{\"slides\": [4, 6], \"figure\": \"Tax outflows\", \"why\": \"Tax outflows are given as a cause twice on slide 4 and again on slide 6.\"}\n],\n\"score\": 3}",
+    "{\"freshness\":{\"elements\":[\"painted man pulling out huge empty pockets like wings, centred under the cover headline\",\"headline top-left over art at the foot\",\"looping video cover of a painted figure on a flat ground\",\"two label-and-value rows between thin rules above a photo\",\"period clerks' office photo with desk lamp across the lower half\",\"painted man's head in profile before a bank branch front\",\"follow line under a picture band\",\"stone colonnade facade photo band across the top\",\"centred headline over three ruled bullet rows\",\"small round seal centred at the foot\",\"hands counting notes and writing, photo across the foot\",\"photo band across the top over the headline\",\"crowded bank counter queue photo\",\"empty boardroom with city window photo across the upper half\",\"large follow headline over a seal and signature row\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"The empty-pockets cover and photo-led inner slides read as a new post; only common layouts recur.\"},\"desk\":{\"figures\":[],\"fixes\":[{\"slide\":2,\"change\":\"Name certificates of deposit, explain them, and turn the fragment row into a clear one.\",\"set\":{\"headline\":\"Bank deposit certificates worth 6.7 trillion rupees come due\",\"dek\":\"Bank treasury teams, which manage money, must repay these certificates of deposit. Banks sell them to raise funds.\",\"body\":[{\"name\":\"Certificates of deposit\",\"value\":\"maturing\",\"change\":\"Dec 21–Mar 31\"},{\"name\":\"Repaid by\",\"value\":\"banks\"}]}},{\"slide\":4,\"change\":\"Add the two-week period, explain repo and VRR, and remove points repeated on slides 5 and 6.\",\"set\":{\"headline\":\"RBI lends nearly 5 trillion rupees in two weeks\",\"dek\":\"This temporary cash helped banks facing tax outflows.\",\"body\":[\"In a repo, banks pledge securities to borrow cash from the RBI.\",\"These variable-rate repo (VRR) loans ran 14 and 28 days.\",\"Banks have asked the RBI for more of them.\"]}},{\"slide\":5,\"change\":\"Stop repeating the 14-day and 28-day terms already printed on slide 4.\",\"set\":{\"body\":[\"Some banks expect this longer-term cash from the RBI in the coming weeks.\"]}}],\"clearer\":[{\"slide\":6,\"set\":{\"dek\":\"Last week’s gap between cash needed and cash available was the widest in nearly three years.\"}},{\"slide\":7,\"set\":{\"dek\":\"Bank funding teams will watch these loan terms as certificates of deposit come due.\",\"body\":[\"The RBI will favour these VRR loans over its other cash tools.\"]}}],\"slide3\":\"The cover's man, now in profile outside a bank, supports the lender talks; all lines read in full.\",\"rule\":\"I checked repeated figures hardest; 14 and 28 days appear on both slides 4 and 5.\",\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Figures match, but certificates and repo terms are unexplained, and slides 4 and 5 repeat each other.\"},\"motion\":{\"review\":\"pass: The orange pocket cloth ripples gently along its folds while the headline and background stay still.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 4904,
+        "cache_read": 0,
+        "cache_write": 22303,
+        "total": 27211
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.6,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
  }
 }

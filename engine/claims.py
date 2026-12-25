@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
 import fig_meaning  # noqa: E402
+import meaning_words  # noqa: E402
 
 # words of a company's name that name no company on their own
 COMMON = set("group industries finance financial bank limited ltd india indian holding holdings investment investments motor motors metal metals steel power "
@@ -220,10 +221,50 @@ def right_share(part, why):
     return right[1] if right and right[1] != "0%" and (" below: " in why) == down else ""
 
 
+SMALL = dict(zip("two three four five six seven eight nine ten eleven twelve".split(), range(2, 13)))
+SPAN = r"(?:days?|weeks?|months?|years?|quarters?|sessions?|hours?|minutes?|times)"
+SIZE = r"(?:lakh crore|lakh|crore|million|billion|trillion)"
+
+
+def as_told(text, fact):
+    """one count, two spellings: the fact says "in eight months" and the slide "8 months", or the slide "a crore people". The spelled size was
+    refused, its correction "8 months" was refused as a figure the fact lacks, and the post stopped at the plan (midday-2026-12-20-v3,
+    E-391). A length of time takes the fact's own word, a size takes digits → (text, the sizes now in digits that the fact spells)"""
+    had, digits = str(text or ""), []
+    for word, n in SMALL.items():
+        for unit in {m[1].lower() for m in re.finditer(rf"(?i)\b{word}[ -]({SPAN})\b", fact)}:
+            if not re.search(rf"(?i)(?<![\d.,]){n}[ -]{unit}\b", fact):
+                had = re.sub(rf"(?i)(?<![\d.,₹$-]){n}([ -]){unit}\b", lambda m: ("%s" % (word.capitalize() if not had[:m.start()].strip() else word)) + m[1] + m[0].split(m[1], 1)[1], had)
+
+    def size(m):
+        n = 1 if m[1].lower() in ("a", "one") else SMALL[m[1].lower()]
+        if re.search(rf"(?i)\b(?:{'a|one' if n == 1 else m[1]}) {m[2]}\b", fact):
+            digits.append(str(n))
+        elif not re.search(rf"(?<![\d.,]){n} {m[2]}\b", fact):
+            return m[0]                                                        # nothing in the fact backs it: the check says so
+        return f"{n} {m[2]}"
+    return re.sub(rf"(?i)(?<!half )(?<!quarter of )\b(a|one|{'|'.join(SMALL)}) ({SIZE})\b", size, had), digits
+
+
 def set_right(s, pack):
     """the plan's own heading or dek carries the wrong distance and no words call may change those lines: code prints the one its two prices
     give and adds it to the slide's fact, where the render looks figures up → [what changed]"""
     every, out = [r.get("text") or "" for r in pack.values()], []
+    fact = str(s.get("fact") or (pack.get(str(s.get("cite") or "")) or {}).get("text") or "")
+    for box, k in [(s, k) for k in ("heading", "dek", "openLine") if isinstance(s.get(k), str)] + [
+            (s[k], i) for k in ("copy", "bullets", "items") if isinstance(s.get(k), list) for i, x in enumerate(s[k]) if isinstance(x, str)]:
+        new, digits = as_told(box[k], fact)
+        if new == box[k]:
+            continue
+        out.append(f"“{box[k]}” counts as its fact does: “{new}”")
+        box[k] = new
+        if box is s and (s.get("lockedCopy") or {}).get(k):
+            s["lockedCopy"][k] = new
+        for n in digits:
+            if s.get("fact"):
+                s["fact"] += ("" if " · values " in s["fact"] else " · values") + " " + n
+            else:
+                s["worked"] = sorted({*(s.get("worked") or []), n})
     for k in ("copy", "bullets"):
         for i, x in enumerate(s[k] if isinstance(s.get(k), list) else []):
             if x and (new := right_span(x, every)) not in ("", x):
@@ -382,7 +423,7 @@ def forecast(s, rows):
 
 # ------------------------------------------------------------------ which quarter a figure is of
 PROMISE = re.compile(r"(?i)\b(?:keeps?(?! (?:\w+ing|less|more|fewer)\b)|retains?|(?:stays?|remains?) (?:safe|secure|protected|available|the same|unchanged|unaffected)|continues? to (?:get|receive|have)|"
-                     r"will (?:not lose|keep(?! \w+ing\b)|always)|won['’]t (?:lose|change|be)|no (?:change|impact|disruption|effect|risk)|unaffected|unchanged|safe|secured?|protect(?:s|ed)|"
+                     r"will (?:not lose|keep(?! \w+ing\b)|always|still (?:get|receive|have|pay|buy|be (?:able|sold|available)))|won['’]t (?:lose|change|be)|no (?:change|impact|disruption|effect|risk)|unaffected|unchanged|safe|secured?|protect(?:s|ed)|"
                      r"guarantee[ds]?|ensures?|assure[ds]?|always|never|without (?:any )?(?:risk|loss|disruption))\b")
 OPEN = re.compile(r"(?i)^\W*(?:watch|see|next|ask|check|track|if|will|can|does|do|is|are)\b|\bwhether\b|\?")
 KEPT = re.compile(PROMISE.pattern + r"|(?i:\bcontinu\w*|\bmaintain\w*|\bcommit\w*|\bkept\b|\bheld\b|\bleft\b|\bretained\b)")
@@ -662,7 +703,15 @@ def slide(s, rows, pack, fields=("kicker", "title", "heading", "dek", "rows", "i
     for k in fields:
         if text := field_text(s.get(k)):
             out += [f"{k}: {x}" for x in fig_meaning.compare(text, refs) + owner(text, refs, every, head) + not_close(text, refs) + quarter(text, refs) + span(text, refs) + [why for _, why, bad in distance(text, every, head) if bad]]
+            told = refs + [str(r.get(x) or "") for r in rows for x in ("why", "background", "compare")]
+            out += [f"{k}: {x}" for x in meaning_words.swapped(text, told, edition_year(pack), slide=True, head=k in ("heading", "rows"), table=every)]
     return out + forecast(s, rows)
+
+
+def edition_year(pack):
+    """the year most of the post's facts speak of: a date on a slide seldom prints its own"""
+    years = re.findall(r"\b20\d\d\b", " ".join(str(r.get("text") or "") for r in pack.values()))
+    return int(max(years, key=years.count)) if years else None
 
 
 NOT_AS_FACT = "says more than its fact"            # preflight.financial knows these lines by it: no sign-off passes over one

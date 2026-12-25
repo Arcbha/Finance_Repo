@@ -5,6 +5,7 @@ failure recovery benchmark"). It is the `history` part of engine/carousel_replay
     python3 engine/carousel_replay.py --only history [--story <text>] [--jobs 3] [--fast]    replay and write the scorecard
     python3 engine/replay_history.py collect                                                add the builds that failed since
     python3 engine/replay_history.py merge <report.json> …                                  the reports of --shard 1/4 … 4/4 → the scorecard
+    python3 engine/replay_history.py due                                                    why the scorecard is behind main, or nothing
     python3 engine/replay_history.py one <build id> [--fast] [--keep <dir>]                  one build, with what stopped it
 
 A build is kept as the commit GitHub saved it in, never as a copy: its articles, facts, market readings and model answers are in the
@@ -225,10 +226,25 @@ def same(now, then):
     return m.size >= 24
 
 
-def judge(row, failed, lines):
-    """→ the original blocker's result from the first stage that failed ("" = none did)"""
+def unlooked(d):
+    """the review just told leaves the post: the second look asked for the same pages, and paid_calls handed the first answer back, so no
+    build with a saved review could show whether the rest of its post would finish"""
+    f = d / ".paid-calls.json"
+    data = read(f)
+    calls = data.get("calls", data)
+    for k in [k for k, v in calls.items() if isinstance(v, dict) and v.get("step") == "review"]:
+        del calls[k]
+    if f.is_file():
+        f.write_text(json.dumps(data))
+    for old in ("cold-read.json", ".post-state.json", ".repair-round.json"):
+        (d / old).unlink(missing_ok=True)
+
+
+def judge(row, failed, lines, looked=True):
+    """→ the original blocker's result from the first stage that failed ("" = none did). looked: the build's own review was read again; a
+    stand-in's PASS never says that a review finding is gone"""
     if not failed or NAMES.index(failed) > NAMES.index(row["stage"]):
-        return "outage" if row["outage"] else "cleared"
+        return "outage" if row["outage"] else "cleared" if looked or row["stage"] != "review" else "review"
     if any(UNSAVED.search(x) for x in lines):
         return "unsaved"
     if any(UNREAD.search(x) for x in lines) and not UNREAD.search(row["cause"]) or failed == "loop":
@@ -273,7 +289,7 @@ def one(row, fast=False, keep=None):
         ec.own_faces(sb)
         sys.path.insert(0, str(sb / "engine"))
         relay, plans, opus = ec.Relay(work / "answers"), list(got.get("plan") or ["{}"]), list(got.get("creative") or [])
-        studio = rh.Studio(sb, slug, rh.creative_answer(sb, slug), rh.review_answer(slug, True))
+        studio = rh.Studio(sb, slug, rh.creative_answer(sb, slug), rh.review_answer(slug, True, phrases=rh.seen_before(sb, slug)))
         good, others = studio.review, studio.reply
         if review and row["stage"] == "review":
             studio.review = (review["results"], review.get("result") or "") if isinstance(review, dict) and review.get("results") else good
@@ -315,9 +331,10 @@ def one(row, fast=False, keep=None):
             first = first or (st.name, lines)
             if not reviewed or fast:
                 break
+            unlooked(d)
             studio.review = good                      # the saved review is told; whether the rest of the post would finish is the second figure
             stages.insert(0, st)
-        original = judge(row, *(first or ("", [])))
+        original = judge(row, *(first or ("", [])), looked=bool(review))
         return {"id": row["id"], "original": original, "completed": "done" in done, "stopped_at": first[0] if first else "", "passed": done,
                 "lines": [re.sub(r"/\S*/(?=studio/|engine/)", "", " ".join(x.split()))[:260] for x in (first[1] if first else [])]}
     finally:
@@ -418,9 +435,24 @@ def keep(rows, results, fast):
     return card
 
 
+ENGINE = ("engine/*.py", "engine/*.json", "engine/runtime", "studio/glossary.json", "studio/model-routing.json")     # what the workflow's push watches
+
+
+def due():
+    """→ why the scorecard is behind main, or "". GitHub starts no workflow for a merge a bot made, and most builds' fixes land that way: on
+    25 December the evening's engine changes went in that way and none was replayed (E-365)"""
+    card, rows = read(SCORE), read(INDEX).get("builds") or []
+    r = git("diff", "--name-only", str(card.get("engine")), "HEAD", "--", *ENGINE) if card.get("engine") else None
+    if r is None or r.returncode:
+        return "no scorecard to compare with"
+    changed = [f for f in r.stdout.split() if not Path(f).name.startswith("test_")]
+    new = len(rows) - card.get("builds_failed", 0)
+    return " · ".join(filter(None, [f"{len(changed)} engine file(s) changed since {card['engine']}" if changed else "", f"{new} new failed build(s)" if new > 0 else ""]))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=("collect", "one", "merge"))
+    ap.add_argument("cmd", choices=("collect", "one", "merge", "due"))
     ap.add_argument("id", nargs="*")
     ap.add_argument("--fast", action="store_true")
     ap.add_argument("--keep")
@@ -428,6 +460,9 @@ def main():
     if a.cmd == "collect":
         rows = collect()
         print(f"{len(rows)} failed builds of {len({r['slug'] for r in rows})} posts, {sum(r['testable'] for r in rows)} can be replayed → {INDEX.relative_to(ROOT)}")
+        return
+    if a.cmd == "due":
+        print(due())
         return
     if a.cmd == "merge":                              # the shards' --json reports → one scorecard; exit 1 when something got worse
         parts = [read(f)["history"] for f in a.id]

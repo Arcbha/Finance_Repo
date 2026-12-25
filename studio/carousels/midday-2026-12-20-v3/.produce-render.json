@@ -1,0 +1,23 @@
+{
+  "step": "render",
+  "status": "failed",
+  "problems": [
+    "layout: still open: ✗ Header contrast (pixels)"
+  ],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 122.7,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v3/carousel.json": "c09d387bdf97fd1f574a32e5986425581e6e90cccf42b0b1e1613df1ed8f45aa"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v3/audit.txt": "beb2a3b7b83847ac75a62da609d09ae60c70d6a4b24164b21caa38dc55880fa5"
+  },
+  "at": "2026-12-25T19:31:47+00:00",
+  "req": "build-20261226-002826-midday-2026-12-20-v3",
+  "attempt": "51835165606.1"
+}

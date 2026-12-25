@@ -29,6 +29,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +40,7 @@ import clear_copy  # noqa: E402  (first drafts a newcomer can follow; its switch
 import event_words  # noqa: E402
 import fig_meaning  # noqa: E402
 import paid_calls  # noqa: E402
+import post_budget  # noqa: E402
 import call_limits  # noqa: E402  (PR 4: the plan step's call cap and fallback rule)
 import edition_plan  # noqa: E402  (what a deep dive or post-market plan carries beyond this one; nothing for other editions)
 
@@ -357,6 +359,50 @@ REWORD = ((re.compile(r"a dek sentence of \d+ words|dek \d+ sentences / \d+ word
           (re.compile(r"[‘“](?P<said>[^’”]{12,})[’”] is a standalone definition"), ""))
 
 
+BODY = ("rows", "items", "bullets", "copy")
+NOTES = ("house style: ", "clarity: ")
+
+
+def body_to_words(plan, problems, n, again, slug, say=print):
+    """a fault that stands in a slide's body alone: the slide words call writes that body from the same fact under the same rules, so the body goes
+    and the planner is not asked again. Kept only when it closes a fault and what shows instead is wording that call settles
+    (E-367, Account 2) → (plan, problems)"""
+    import codex_lean
+    import post_budget
+    if not codex_lean.on(slug) or not post_budget.phase_on("2_slide_build", slug):
+        return plan, problems
+    hard = lambda ps: [p for p in ps if not p.startswith(NOTES)]  # noqa: E731  (a taste note counts neither way)
+    for k in sorted({int(m[1]) for p in hard(problems) if (m := re.match(r"slide (\d+): ", p)) and 1 < int(m[1]) < n}):
+        trial = json.loads(json.dumps(plan))
+        x = next((x for x in trial["slides"] if x.get("n") == k), {})
+        if not x.get("cite") or not any([x.pop(f, None) for f in BODY]):
+            continue
+        now = [p for p in again(trial) if not re.match(rf"slide {k}: \w+ with \d+ items", p)]
+        new = set(hard(now)) - set(problems)
+        if len(hard(now)) - len(new) < len(hard(problems)) and all(any(pat.search(p) for pat, _ in REWORD) for p in new):
+            say(f"· slide {k}: its body is left to the slide words call, no second plan call: {[p for p in problems if p not in now][0][:120]}")
+            plan, problems = trial, now
+    return plan, problems
+
+
+EXPLAIN = re.compile(r"\bexplain .+ at first use")
+
+
+def terms_to_words(plan, slug, n):
+    """a trade word no line explains is found only once the plan is merged; it bought postmarket-2026-12-16-v2 a second Sol call (7,251 tokens).
+    The slide words call writes that dek again instead (E-367, Account 2)"""
+    import codex_lean
+    import edition
+    import post_budget
+    if not codex_lean.on(slug) or not post_budget.phase_on("2_slide_build", slug) or not edition.applies(slug, {}):
+        return
+    for k, term in edition.unexplained(plan["slides"][:n - 1]):
+        x = plan["slides"][k - 1]
+        if k > 1 and x.get("dek") and x.get("cite"):
+            x.setdefault("reword", {}).setdefault("dek", []).append(f"explain {term} at first use, in the sentence that uses it, or write it in plain words")
+            print(f"· slide {k}: {term} is left to the slide words call to explain, no second plan call")
+
+
 def left_to_words(plan, problems, slug, n):
     """the first plan's faults, when every one is wording the slide words call can put right → {slide: {field: [why]}}, else None. In 18 of 19
     saved builds the first plan bought a second Sol call, 7,400 to 9,700 tokens on 24 December, often for one dek (E-310). A wrong fact, story,
@@ -385,7 +431,7 @@ def left_to_words(plan, problems, slug, n):
 def still_open(slides, problems):
     """the preflight reads the merged plan again: what it says of a line the words call is about to write is no new fault"""
     left = {k: s["reword"] for k, s in enumerate(slides, 1) if s.get("reword")}
-    return [p for p in problems if not ((m := re.search(r"\bslide (\d+): ", p)) and int(m[1]) in left and any(pat.search(p) for pat, _ in REWORD))]
+    return [p for p in problems if not ((m := re.search(r"\bslide (\d+): ", p)) and int(m[1]) in left and (EXPLAIN.search(p) or any(pat.search(p) for pat, _ in REWORD)))]
 
 
 def local_repairs(plan, problems, n, notes, slug, skeleton):
@@ -602,7 +648,7 @@ def fact_with_values(line):
     the fact: its own sign, or its own direction word next to a % figure ("down ~33%" → −33%, "33% lower" → −33%). A sign is
     never added against the fact or flipped (O11; GPT review 2026-12-19: every relaxed rule has an opposing test)."""
     import edition
-    vals = set(nums(line))
+    vals = nums(line) | nums(fig_meaning.ranges(line))         # "₹404-425" holds ₹425 too (E-361)
     for x in edition.NUMBER.findall(line or ""):
         if x[:1] in "+−-":
             vals.add(x)
@@ -709,6 +755,30 @@ HELPERS = set("could would should will from with into over after before while th
 SOFT = re.compile(r"the dek repeats its headline|^house style: |^clarity: |^slide [2-7]: '[^']+' unexplained")
 
 
+WEEK = re.compile(r"(?i)\bweek (?:of|starting|beginning|from)(?: on)?(?: (?:mon|tues|wednes|thurs|fri|satur|sun)day,?)? (\d{1,2}(?:st|nd|rd|th)? [a-z]+(?: \d{4})?|[a-z]+ \d{1,2}(?:, \d{4})?)(?!\w)")
+
+
+def own_week(slug, text):
+    """the dates of "the week starting 21 December" when that is the post's own week: a closing line has to say when, its fact says "this
+    week", and two plans of four bought a second Sol call for it (E-362). Any other date stays its fact's"""
+    day = (edition_clock.saved(slug) or edition_clock.build(slug) or {}).get("publication_date") if slug else ""
+    if not day:
+        return []
+    day, out = date.fromisoformat(day), []
+    monday = day - timedelta(days=day.weekday())
+    for m in WEEK.finditer(str(text or "").replace("*", "")):
+        said = re.sub(r"(?<=\d)(?:st|nd|rd|th)\b|,", "", m[1])
+        for f in ("%d %B %Y", "%d %b %Y", "%B %d %Y", "%b %d %Y"):
+            try:
+                when = datetime.strptime(said if re.search(r"\d{4}", said) else f"{said} {day.year}", f).date()
+            except ValueError:
+                continue
+            if when in (monday, day, monday + timedelta(days=7)):          # a Sunday's post looks at the week that starts tomorrow
+                out.append(m[1])
+            break
+    return out
+
+
 def validate(plan, n, notes, slug="", skeleton=None):
     """the plan's problems, each tagged with where it is ("slide 4: …", "structure: …", "follow: …", "picks: …") so a repair asks
     for those fields only. Content checks the engine can make without a render: exact fact IDs, every printed number in its
@@ -738,6 +808,8 @@ def validate(plan, n, notes, slug="", skeleton=None):
         if cite not in keys:
             out.append(f"slide {k}: cite '{cite}' is not a verified fact ID (one of the backticked keys in notes.md)")
             continue
+        if not s.get("block") and post_budget.phase_on("2_slide_build", slug):       # the slide words call writes this body anyway (E-364)
+            s["block"] = "rows" if s.get("rows") else "bullets" if s.get("items") or s.get("bullets") else "para"
         if s.get("block") not in BLOCKS:
             out.append(f"slide {k}: block must be one of {', '.join(BLOCKS)}")
         elif s["block"] in ("numbered", "bullets") and k <= n - 2:      # grammar.py "Body block" (test 7: bullets with 2 items)
@@ -749,15 +821,17 @@ def validate(plan, n, notes, slug="", skeleton=None):
         for f in ("heading", "dek"):
             if not str(s.get(f) or "").strip():
                 out.append(f"slide {k}: {f} is missing")
+        if dates := own_week(slug, printed(s)):                    # code vouches for the post's own week, on the slide and in every later check
+            s["worked"] = sorted({*(s.get("worked") or []), *dates})
         if SPELLED.search(printed(s)):
             out.append(f"slide {k}: write figures as digits (\"{SPELLED.search(printed(s))[0]}\"), so they can be checked")
-        shown = fig_meaning.ranges(printed(s))                     # code writes a fact's "15-20%" as "15% to 20%"; the plan's is read alike (E-322)
+        shown = edition.in_rupees(fig_meaning.ranges(printed(s)))                     # code writes a fact's "15-20%" as "15% to 20%"; the plan's is read alike (E-322)
         figs = nums(INDEX_NAME.sub(r"\1", shown))           # "Nifty 50" names an index, it is no figure
         st = status.get(cite, "confirmed")
         if st != "confirmed" and figs:
             out.append(f"slide {k}: fact `{cite}` is {st} in the notes — say what happened, print none of its figures "
                        f"({', '.join(sorted(figs))})")
-        extra = nums(shown) - nums(fig_meaning.ranges(fact_text(notes, cite))) - nums(" ".join(s.get("worked") or []))      # claims.set_right() worked it out
+        extra = nums(shown) - nums(edition.in_rupees(fig_meaning.ranges(fact_text(notes, cite)))) - nums(" ".join(s.get("worked") or []))      # claims.set_right() worked it out
         if extra:
             out.append(f"slide {k}: numbers not in fact `{cite}`: {sorted(extra)} — print only numbers that fact holds")
         else:                       # the engine's own copy checks, exactly as the audit runs them (who, dek length, headline, advice)
@@ -1110,6 +1184,56 @@ def via_role_server(provider):
 LEFT = []   # the last run's problems that belong to the builders (slide-3 art fields): reported, never sent back to the planner
 
 
+def refused_yet_fine(slug, d, n, notes, skeleton):
+    """the last run's refused plan answers, when today's checks accept them → [(receipt key, reply)], else []. Code learns to settle a line
+    (E-391, E-395), and the next attempt bought the same plan again: 20,485 tokens on evening-2026-12-21-v5. Only while no
+    facts were gathered since, and never when the plan is asked for afresh; every check runs again on what is taken"""
+    rows = sorted(((k, r) for k, r in paid_calls.load(d).items() if r.get("step") == "plan"), key=lambda x: x[1].get("at", ""))
+    from datetime import datetime, timedelta, timezone
+    ist = timezone(timedelta(hours=5, minutes=30))
+    clock = lambda x: datetime.fromisoformat(x) if "+" in x[10:] else datetime.fromisoformat(x).replace(tzinfo=ist)  # noqa: E731 (facts.json: IST)
+    try:
+        read = clock(json.loads((d / "facts.json").read_text())["at"])
+        last = rows[-1][1]
+        if os.environ.get("RM_PAID_FRESH") == "1":
+            return []
+        rows = [(k, r) for k, r in rows if (r.get("req"), r.get("attempt")) == (last.get("req"), last.get("attempt"))]
+        if clock(rows[0][1]["at"]) < read:
+            return []
+    except (OSError, ValueError, KeyError, IndexError, TypeError):
+        return []
+    chain, plan = [], None
+    for k, r in rows:
+        if r.get("status") != "rejected" or not isinstance(r.get("refused_reply"), str):
+            break
+        try:
+            got = parse(r["refused_reply"])
+        except ValueError:
+            break
+        plan = patch_plan(plan, got) if plan and len(got.get("slides") or []) < n else got
+        put_right(plan, slug, notes, quiet=True)
+        problems = validate(plan, n, notes, slug, skeleton)
+        plan, problems = local_repairs(plan, problems, n, notes, slug, skeleton)
+        plan, problems = body_to_words(plan, problems, n, lambda p: validate(p, n, notes, slug, skeleton), slug, say=lambda x: None)
+        chain.append((k, r["refused_reply"]))
+        if not problems or left_to_words(plan, problems, slug, n) is not None:
+            return chain
+    return []
+
+
+def put_right(plan, slug, notes, quiet=False):
+    """what code settles in a plan before it is judged"""
+    import claims
+    say = (lambda x: None) if quiet else print
+    if event_words.on(slug):
+        for x in event_words.apply(plan.get("slides") or [], slug, fact_index(notes)):
+            say(f"· wording put right by code: {x}")
+    table = {k: {"text": claims.bare(v)} for k, v in fact_index(notes).items()}
+    for x in (plan.get("slides") or [])[:-1]:
+        for why in claims.set_right(x, table) if isinstance(x, dict) else []:
+            say(f"· put right by code: slide {x.get('n')}: {why}")
+
+
 def plan_post(slug, *, write=True, context="production", replies=None):
     """→ (plan, problems, calls, responses). replies: recorded responses replayed instead of calls (the regression set)."""
     import preflight
@@ -1126,10 +1250,19 @@ def plan_post(slug, *, write=True, context="production", replies=None):
     guard = call_limits.Guard(slug, "plan", cfg["max_calls"])   # PR 4: the cap lives in code; config may only lower it
     if replies is not None:                        # a replay asks nobody: every recorded reply is read, also from the 3-call days
         guard.max_calls = max(guard.max_calls, len(replies))
-    calls = 0
+    calls, saved = 0, None
     while calls < guard.max_calls:
         text = prompt_for(slug, problems, previous)
-        if replies is not None:
+        if saved is None:
+            saved = refused_yet_fine(slug, d, n, notes, spec.get("slides")) if (
+                replies is None and write and context == "production") else []
+        if saved:                                     # paid for before; it is judged again and costs no call
+            key, reply = saved.pop(0)
+            keys.append(paid_calls.restore(d, key))
+            calls -= 1
+            log_rows.append({"provider": providers[0], "role": "editorial-coordinator", "rc": 0, "seconds": 0, "usage": [], "reused": True})
+            print("· a plan answer refused before passes today's checks: used again, no call")
+        elif replies is not None:
             if not replies:
                 break
             reply = replies.pop(0)
@@ -1182,16 +1315,10 @@ def plan_post(slug, *, write=True, context="production", replies=None):
             if isinstance(x, dict):
                 x.pop("worked", None)                                  # only code may say it worked a figure out
         plan = patch_plan(previous, got) if previous and len(got.get("slides") or []) < n else got
-        if event_words.on(slug):
-            for x in event_words.apply(plan.get("slides") or [], slug, fact_index(notes)):
-                print(f"· wording put right by code: {x}")
-        import claims
-        table = {k: {"text": claims.bare(v)} for k, v in fact_index(notes).items()}
-        for x in (plan.get("slides") or [])[:-1]:
-            for why in claims.set_right(x, table) if isinstance(x, dict) else []:
-                print(f"· put right by code: slide {x.get('n')}: {why}")
+        put_right(plan, slug, notes)
         problems = validate(plan, n, notes, slug, spec.get("slides"))
         plan, problems = local_repairs(plan, problems, n, notes, slug, spec.get("slides"))
+        plan, problems = body_to_words(plan, problems, n, lambda p: validate(p, n, notes, slug, spec.get("slides")), slug)
         previous = plan
         if problems and all(x.startswith("clarity: ") for x in problems):     # a repeated line rides along with a repair the plan
             for x in problems:                                                 # needs anyway; it never buys a planner call alone
@@ -1205,7 +1332,7 @@ def plan_post(slug, *, write=True, context="production", replies=None):
             problems = []
         for x in plan.get("slides") or []:
             x.pop("reword", None)
-        words = left_to_words(plan, problems, slug, n) if problems and calls == 1 else None
+        words = left_to_words(plan, problems, slug, n) if problems else None
         if words is not None:
             for k, fields in words.items():
                 next(x for x in plan["slides"] if x["n"] == k)["reword"] = fields
@@ -1217,6 +1344,7 @@ def plan_post(slug, *, write=True, context="production", replies=None):
             continue
         if not write:
             break
+        terms_to_words(plan, slug, n)
         merge(slug, plan, d)
         for line in preflight.fix(slug):
             print(f"· preflight fixed {line}")
@@ -1224,8 +1352,7 @@ def plan_post(slug, *, write=True, context="production", replies=None):
         every = [f"{g}: {p}" for g, v in found.items() for p in v]
         LEFT[:] = [p for p in every if BUILDER.search(p)]
         problems = [p for p in every if not BUILDER.search(p)]
-        if words:
-            problems = still_open(plan["slides"], problems)
+        problems = still_open(plan["slides"], problems)              # after any answer, also a second or a reused one (E-367)
         if not problems:
             break
     if keys:

@@ -1,0 +1,81 @@
+{
+ "slug": "evening-2026-12-21-v5",
+ "export": "0a173f03fe989dae",
+ "defects": [
+  {
+   "slide": 2,
+   "area": "reader",
+   "what": "“Certificates / maturing / Dec 21–Mar 31”: The headline says 'bank deposits' and the table says 'Certificates'. It never says these are certificates of deposit or what they are."
+  },
+  {
+   "slide": 2,
+   "area": "reader",
+   "what": "“Paying / bank treasuries”: The table row reads like a fragment. I had to work out that it means bank treasury teams are the ones repaying, and 'treasury' is not explained."
+  },
+  {
+   "slide": 2,
+   "area": "desk",
+   "what": "Name certificates of deposit, explain them, and turn the fragment row into a clear one."
+  },
+  {
+   "slide": 4,
+   "area": "reader",
+   "what": "“RBI lends nearly 5 trillion rupees”: It does not say when or over what period. It is also larger than the 3 trillion shortfall, and the slides do not explain how the two fit together."
+  },
+  {
+   "slide": 4,
+   "area": "reader",
+   "what": "“The loan terms explain why banks are asking for more time.”: No earlier slide said banks were asking for more time, so this is a jump."
+  },
+  {
+   "slide": 4,
+   "area": "reader",
+   "what": "“Repo loans ran 14 and 28 days.”: 'Repo' is never explained."
+  },
+  {
+   "slide": 4,
+   "area": "desk",
+   "what": "Add the two-week period, explain repo and VRR, and remove points repeated on slides 5 and 6."
+  },
+  {
+   "slide": 5,
+   "area": "reader",
+   "what": "“Past VRR operations ran 14 and 28 days.”: 'VRR' is never expanded or explained. I had to guess it is the same as the repo loans on slide 4."
+  },
+  {
+   "slide": 5,
+   "area": "repeat",
+   "what": "14 and 28 days told on slides [4, 5]: The same loan lengths are told twice with nothing new the second time."
+  },
+  {
+   "slide": 5,
+   "area": "repeat",
+   "what": "two- or three-month told on slides [4, 5]: Slide 4 says banks want this term, and slide 5 largely repeats it as banks expecting it."
+  },
+  {
+   "slide": 5,
+   "area": "desk",
+   "what": "Stop repeating the 14-day and 28-day terms already printed on slide 4."
+  },
+  {
+   "slide": 6,
+   "area": "repeat",
+   "what": "Tax outflows told on slides [4, 6]: Tax outflows are given as a cause twice on slide 4 and again on slide 6."
+  },
+  {
+   "slide": 7,
+   "area": "reader",
+   "what": "“RBI plans to favour loans of varying lengths”: It is unclear what these loans are favoured over, or whether this means the two- to three-month loans that banks want."
+  },
+  {
+   "slide": 7,
+   "area": "reader",
+   "what": "“bulk deposits come due”: 'Bulk deposits' is a new term. I cannot tell if these are the 'certificates' on slide 2."
+  },
+  {
+   "slide": 7,
+   "area": "reader",
+   "what": "“VRRs of varying maturities will take priority over other tools as deposits mature.”: 'VRRs' is unexplained and the 'other tools' are never named."
+  }
+ ]
+}

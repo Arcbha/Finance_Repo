@@ -302,3 +302,58 @@ def test_the_regulator_is_the_body_the_article_names(line):
     assert "saw" not in s["copy"][0] and "approved" in s["copy"][0]
     s = {"block": "para", "copy": ["The market regulator has approved the merger."], "fact": ""}
     assert claims.stronger(s, ["# X\n2026-12-20T10:00:00+05:30\n\nThe two banks want to merge."])
+
+
+def test_a_figure_that_is_the_subject_stays():
+    """Account 2 on the saved midday-2026-12-01: "The 27% counts all of the tax" lost its subject (E-389)"""
+    import slide_build
+    def body(heading, line):
+        s = {"heading": heading, "dek": "", "block": "para", "copy": [line]}
+        slide_build.heading_echo(s)
+        return s["copy"][0]
+    for h, x in (("Rents climb 8%", "The 8% covers homes only, not offices or shops."), ("Tax take is 27%", "The 27% counts all of the tax paid this year."),
+                 ("Fund returns 12%", "That 12% came mostly from two bank shares."), ("Duty of 17%", "This 17% cuts the price gap with rivals.")):
+        assert body(h, x) == x
+    assert body("Fuel rises 8%", "The 8% rise hurt airlines more than railways.") == "The rise hurt airlines more than railways."
+    assert body("Voltamp gets ₹341.5 crore order", "The ₹341.5 crore export order is due in 16 months.") == "The export order is due in 16 months."
+
+
+def test_a_bond_is_explained_by_its_own_borrower():
+    """"government bonds (loans to a government or company)" on postmarket-2026-12-16-v2 (E-390)"""
+    def said(line):
+        s = [{"type": "cover"}, {"type": "slide", "copy": [line]}]
+        edition.explain(s)
+        assert not any("bond" in t for _, t in edition.unexplained(s))
+        return s[1]["copy"][0]
+    assert "government bonds (loans to a government)" in said("Funds sold government bonds on Tuesday.")
+    assert "Corporate bonds (loans to a company)" in said("Corporate bonds were sold on Tuesday.")
+    assert "bonds (loans to a government or company)" in said("Funds sold bonds on Tuesday.")
+
+
+def test_a_count_in_words_and_in_digits_is_one_count():
+    """the plan of midday-2026-12-20-v3 stopped between "a crore people in eight months" and "1 crore people in 8 months" (E-391)"""
+    pack = {"F01": {"text": "NSE's investor base crossed 14 crore, adding one crore investors in eight months."}}
+    for heading in ("NSE adds a crore people in eight months", "NSE adds 1 crore people in 8 months"):
+        s = {"cite": "F01", "heading": heading, "copy": ["8 months for a crore people."]}
+        claims.set_right(s, pack)
+        assert s["heading"] == "NSE adds 1 crore people in eight months"
+        assert s["copy"] == ["Eight months for 1 crore people."] and s.get("worked") == ["1"]
+    for text in ("NSE adds a crore people in 9 months", "Sales rose 8% in 18 months", "Half a crore people joined"):
+        s = {"cite": "F01", "heading": text}
+        claims.set_right(s, {"F01": {"text": "Sales rose 8% in eight months."}})
+        assert s["heading"] == text
+    s = {"cite": "F01", "heading": "Profit doubles in 8 months"}
+    claims.set_right(s, {"F01": {"text": "Profit doubled in 8 months, after eight months of losses."}})
+    assert s["heading"] == "Profit doubles in 8 months"
+
+
+def test_a_price_beside_its_move_may_go():
+    """the saved postmarket-2026-12-21-v2 stopped at slide words: "up 15.6% at ₹279 on Monday" kept the heading's price (E-392)"""
+    import slide_build
+    def body(line):
+        s = {"heading": "Belrise Industries shares close at ₹279", "dek": "", "block": "para", "copy": [line]}
+        slide_build.heading_echo(s)
+        return s["copy"][0]
+    assert body("The stock ended up 15.6% at ₹279 on Monday, its biggest gain since listing.") == "The stock ended up 15.6% on Monday, its biggest gain since listing."
+    for line in ("The company sold new shares at ₹279 to large funds.", "Each holder was paid at ₹279 a share in cash."):
+        assert body(line) == line

@@ -2903,11 +2903,18 @@ a loss in crore against a loss per ₹100.
 - Rule: a second figure joined to the first without a verb of its own takes the first one's direction.
 - Check: engine/test_assurance.py.
 
+## E-390 · 2026-12-26 · Two of the largest costs shared one band called "etc."
+**Symptom.** Vodafone Idea's reel drew one ₹92 band, "Depreciation, interest, etc.", and hid that interest alone takes ₹45 of every ₹100. Found by Account 2.
+**Cause.** The two lines were added before the size of each was looked at. Also, last year's loss was per ₹100 of sales and other income while this year's was per ₹100 of sales.
+**Rule.** Depreciation and interest are two bands unless one is under ₹1 of ₹100; a year-ago figure is per ₹100 of the same thing as this quarter's.
+**Check.** `test_a_band_that_took_in_a_thin_line_says_so_wherever_it_is_named`, `test_last_years_loss_is_per_100_of_the_same_thing` (engine/test_flow_build.py).
+
 ## E-389 · 2026-12-26 · A stray space in a filing's text layer refused a true company
 **Symptom.** Nykaa's own September 2026 filing was refused: "revenue matches but not total_expenses".
 **Cause.** Its text layer prints "TOT AL EXPENSES", and "61 .63" for 61.63, which also shifts every later column.
 **Rule.** The reader mends a split "total" and a figure split before its decimals; the figure must still equal Screener's, so nothing is loosened.
-**Check.** `test_a_poor_text_layer_still_reads` (engine/test_flow_build.py). Captions: `test_every_caption_sentence_states_a_figure`.
+**Also.** Eternal's scanned page reads "1.146" for 1,146 and hid the staff cost: three digits after a point are thousands, since results print two decimals.
+**Check.** `test_a_poor_text_layer_still_reads`, `test_a_misread_thousands_comma_is_read_as_one` (engine/test_flow_build.py). Captions: `test_every_caption_sentence_states_a_figure`.
 
 ## E-387 · 2026-12-25 · Removing a repeated figure deleted one the sentence needed
 - Symptom: evening-2026-12-21-v5: "Certificates of deposit worth rupees mature". Account 2's finding 1; Archit held the story until it was fixed.
@@ -2920,3 +2927,99 @@ a loss in crore against a loss per ₹100.
 - Symptom: Account 2's finding 3 on PR 650: "Regulators approved the purchase" became "Regulators saw the purchase" where the article says the Competition Commission cleared it. The other way round, "subject to approval by the regulator" backed a finished approval.
 - Rule: an approval in the article's other words, or by the body it names, stands. One that is only awaited is none. Code never rewords an approval, a vote or a refusal: unbacked, the whole sentence goes.
 - Check: engine/test_assurance.py.
+## E-361 · 2026-12-25 · The top of a price band was no figure of its fact
+- Symptom: Pernod's first plan was sent back for a second paid Sol call over "₹425"; its fact prints "₹404-425 per share".
+- Cause: a range was read only with a unit after it, so the second price had no ₹.
+- Check: engine/test_plan_second_call.py (`test_the_upper_end_of_a_price_band_is_a_figure_of_its_fact`, `test_only_a_range_of_prices_is_read_as_one`).
+
+## E-362 · 2026-12-25 · The post's own week refused as a figure
+- Symptom: "in the week starting 21 December" on a closing slide bought a second plan call on Lupin and Pernod. The slide has to say when, and its fact says "this week".
+- Rule: code vouches for the Monday of the post's week, the post's day and the next Monday, only in "the week of/starting …". Any other date stays its fact's.
+- Check: engine/test_plan_second_call.py (`test_the_posts_own_week_may_be_named`).
+
+## E-363 · 2026-12-25 · Sol asked again for a word code knows
+- Symptom: "no NSE symbol is known for this subject, so lens is sector or macro" was a planner's fault to put right.
+- Rule: a subject with no share is filed as its sector by code, and the request no longer offers "stock".
+- Check: engine/test_plan_second_call.py (`test_a_company_with_no_share_is_told_as_its_sector`).
+
+## E-364 · 2026-12-25 · A forgotten block name bought a plan call
+- Symptom: Lupin's plan left out `block` on two slides whose body the slide words call writes anyway.
+- Rule: code names it from what the slide holds, else a paragraph. A wrong name is still refused.
+- Check: engine/test_plan_second_call.py (`test_a_slide_without_its_block_gets_one`).
+
+## E-365 · 2026-12-25 · The failure replay slept through the evening's fixes
+- Symptom: the last scorecard was from 21:09 IST, though the engine changed several times after it.
+- Cause: GitHub starts no workflow for a merge made by a bot.
+- Rule: every three hours the workflow looks whether the engine or the list moved since the scorecard, and replays only then. The case list reads this log by itself from E-330 on, and an entry that names no test fails the suite.
+- Check: engine/test_replay_history.py (`test_the_timer_replays_only_when_the_scorecard_is_behind`), engine/test_audit_cases.py (`test_every_logged_failure_names_a_test_that_is_there`).
+
+## E-367 · 2026-12-26 · A second plan call for words another call writes anyway
+- Symptom: with its other faults settled, a first plan still went back to Sol for a wrong figure or too many words in one slide's body, or for a trade word nobody explained (7,251 tokens on the post-market story of 16 December).
+- Cause: the slide words call writes that body and may write that line, but the plan was refused before it ran; the trade word was looked for only after the plan was merged. Found by Account 2.
+- Rule: a body whose faults are its own is left to the slide words call, and so is the line with the unexplained word. A wrong story, headline, picture plan or cover still goes back.
+- Again (Account 2): the merged plan was read with that allowance only after a first answer, so wording left after a second or reused one would have bought another plan. It now holds after every answer.
+- Check: engine/test_plan_second_call.py (`test_a_fault_in_the_body_alone_goes_to_the_slide_words_call`, `test_a_trade_word_to_explain_opens_that_dek_and_only_that_dek`, `test_wording_left_after_a_second_or_a_reused_answer_passes_the_merged_plan_too`).
+
+## E-389 · 2026-12-25 · A figure that is its sentence's subject was still cut
+- Symptom: Account 2 on 493 saved slides after E-387: under "Tax take is 27%", "The 27% counts all of the tax" became "The counts all of the tax".
+- Rule: behind "the", "this" or "its" a repeated figure goes only when a thing it sizes follows ("the 8% rise", "the ₹341 crore order"). Before a verb it is the subject and stays.
+- Check: engine/test_assurance.py, test_a_figure_that_is_the_subject_stays.
+
+## E-390 · 2026-12-25 · "Government bonds (loans to a government or company)"
+- Symptom: the bracket code adds contradicted the words before it, on postmarket-2026-12-16-v2 slide 4.
+- Rule: a bond named by its borrower is explained by that borrower only.
+- Check: engine/test_assurance.py, test_a_bond_is_explained_by_its_own_borrower.
+
+## E-391 · 2026-12-25 · "A crore people in eight months" and "1 crore people in 8 months" were both refused
+- Symptom: midday-2026-12-20-v3 stopped at the plan: the first answer spelled a size, its correction wrote a length of time in digits that the fact spells.
+- Rule: code sets the count as the fact has it: sizes in digits, lengths of time in the fact's own word. No planner call is bought for a spelling.
+- Check: engine/test_assurance.py, test_a_count_in_words_and_in_digits_is_one_count.
+
+## E-392 · 2026-12-25 · A price beside its own move stopped the slide words
+- Symptom: since E-387 two saved answers of postmarket-2026-12-21-v2 failed the free replay: "ended up 15.6% at ₹279" kept the ₹279 its heading prints, and the repeat check refused it.
+- Rule: a price that follows its own move ("up 15.6% at ₹279") may go when the heading prints it. A price a sale or payment is made at stays.
+- Check: engine/test_assurance.py, test_a_price_beside_its_move_may_go; engine/carousel_replay.py --only sessions.
+
+## E-393 · 2026-12-25 · The review's finished words were thrown away for being two lines
+- Symptom: Account 2's finding on midday-2026-12-19-v2: two sentences for a slide of one paragraph were refused, a paid rewrite broke the slide and another look was bought.
+- Rule: the review's two sentences are joined into the one paragraph and pass every check. The writer's own answers keep the strict count.
+- Check: engine/test_repair_round.py, test_the_reviews_two_sentences_are_one_paragraph.
+
+## E-394 · 2026-12-26 · The desk asked for a cause, and the rule against an eighth definition threw its words away
+- Symptom: postmarket-2026-12-16-v2, slide 4: the desk refused the slide without the reason bonds fell and wrote the finished body. Three earlier lines on bonds had failed, so code dropped that body and the post could never pass.
+- Rule: a refusal's finished body that tells the slide's own move with its figure, without the words the reader stopped at, is printed. A definition is still not.
+- Check: engine/test_repair_round.py, test_the_desks_own_telling_of_the_move_is_no_next_definition.
+
+## E-395 · 2026-12-26 · "₹6.7 trillion" and "6.7 trillion rupees" were two figures to the plan check
+- Symptom: evening-2026-12-21-v5 bought a second plan answer over three such sums, then stopped on one dek of 18 words the slide words call may shorten.
+- Rule: the plan check reads both sides through one spelling of rupees. Wording left after the last planner call goes to the slide words call, as it does after the first.
+- Check: engine/test_plan_first_answer.py, test_one_sum_in_rupees_two_ways_of_writing_it.
+
+## E-396 · 2026-12-26 · A refused plan was bought again after its check was corrected
+- Symptom: after each fix to a check the next attempt paid for the same plan again, 10,000 to 20,000 tokens.
+- Rule: the last run's refused plan answers are judged by today's checks before any call; when they pass they are used. New facts, or a request for a new plan, still buy one.
+- Check: engine/test_plan_first_answer.py, test_a_refused_plan_that_passes_todays_checks_is_not_bought_again.
+
+## E-397 · 2026-12-26 · A strip of ground held a wing still
+- Symptom: Account 2's finding: the wing cover of evening-2026-12-21-v3 had free movement before PR 652 and none after it, so the next such cover would buy a clip.
+- Rule: a strip that reaches both sides of the picture is ground and holds nothing; a subject that runs out on one side is held there.
+- Check: test_soft_motion.py, test_a_strip_of_ground_at_the_side_holds_nothing and test_the_saved_wing_cover_moves_without_a_bought_clip.
+
+## E-398 · 2026-12-26 · Saved slides never got the free word repairs
+- Symptom: Account 2's finding on 69 saved failed builds: slides a newer rule refuses stopped the copy or picture stage, or were paid for again, for words code mends in a new answer.
+- Rule: one function, slide_build.put_right, runs the same repairs on refused saved slides at the copy check, the retry and the picture stage. A slide that passes is never touched, and a repair that opens a new finding is taken back.
+- Check: engine/test_saved_words.py.
+
+## E-368 · 2026-12-26 · A right figure with one wrong word beside it passed
+- Symptom: of 911 true facts and 603 true slide lines changed in one detail ("net profit" for "revenue", October for November, "lakh" for "crore"), 219 and 262 passed. No published post is known to carry one. Found by Account 2.
+- Cause: figures were matched by number, unit, sign and owner. The words that say what a figure measures, when, and how sure it is were compared with nothing.
+- Rule: a word is refused when the source says its opposite and never the word itself; with both words or neither the check says nothing. A plan told as settled, a wrong month, count, weekday or unit is refused the same way. After: 132 and 144 pass. The first version also refused five true lines from saved drafts ("whether the board approves", "up 552% from its IPO price", "before Thursday's open", "bets on higher US rates", "the top lender" of a share that is down); those forms are free now.
+- Also: "will still get every medicine" is a promise again, "will still need approval" is not.
+- Check: engine/test_meaning_words.py, engine/test_still_promises.py.
+
+## E-369 · 2026-12-26 · The weekday was corrected and its date was not
+- Symptom: "on Friday, December 25" became "on Thursday, December 25" when a price stood on a closed day. No post printed it. Found by Account 2.
+- Cause: only the day-first form was read as one day. Our articles write the month first 51 times.
+- Rule: weekday and date move together, in the order the fact uses.
+- Also: the failure replay gave its stand-in review made-up picture names and read the same saved review twice, so finished builds counted as unfinished. It now uses the names the real review saved, and a stand-in's pass is never a cleared review.
+- Check: engine/test_month_first_day.py, engine/test_replay_history.py (`test_the_second_look_is_not_the_first_one_handed_back`).

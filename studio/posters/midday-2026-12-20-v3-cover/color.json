@@ -1,0 +1,154 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "A milestone, not a price move: 14 crore registered investors, one crore of them added in eight months. The mood is open, bright and public.",
+  "news": "Midday 20 Dec: NSE's unique registered investor base crossed 14 crore on December 17, 2026; median age is 33, down from 38 in FY20.",
+  "brand": "Editor bookmark 20261130-173110-shots-26 (a packed pattern of flat, bold faces) lends the crowd and its hard colour blocking; its yellow and red do not come along.",
+  "sector": "Tangerine is the thing people share: the big cloth on the cover, the held part in every later chart. It is object paint, never small text.",
+  "moment": "Midday: flat, clear, shadowless daylight on an aqua field, with no dusk and no gradient.",
+  "hook_word": "'crosses' in plum on aqua (about 6:1); the rest of the claim in aubergine ink (about 11:1)."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0007",
+   "p0025",
+   "p0458"
+  ],
+  "how": "p0007: the pale aqua A8DADC made cleaner and greener as 9EDDDC for the cover field, then thinned to CDEDEB and E0F4F3 for the slides. p0025: the burnt orange E76F51 pushed brighter to tangerine F9743A. p0458: the wine 810B38 turned toward magenta as plum 8A1550 for emphasis. The seeds' navy, red, gold and beige are left out."
+ },
+ "theme": "aqua-commons-tangerine-cloth",
+ "accent": "#F9743A",
+ "accent_text": "#8A1550",
+ "accent_hi": "#B0246B",
+ "counter": "#075C4B",
+ "counter_text": "#075C4B",
+ "counter_hi": "#0B7A64",
+ "gain": "#075C4B",
+ "loss": "#A3262A",
+ "ground": [
+  "#F8FAFA",
+  "#E0F4F3",
+  "#CDEDEB"
+ ],
+ "base": "#F8FAFA",
+ "type": "#1B1733",
+ "type_soft": "#4B4766",
+ "scrim": "rgba(248,250,250,0.92)",
+ "hairline": "rgba(27,23,51,0.16)",
+ "roles": {
+  "aqua": {
+   "hex": "#9EDDDC",
+   "role": "cover a FIELD: the flat midday sky behind the type; ink and plum both pass on it"
+  },
+  "aqua_mist": {
+   "hex": "#CDEDEB",
+   "role": "cover c backdrop and the strongest inner-slide ground"
+  },
+  "tangerine": {
+   "hex": "#F9743A",
+   "role": "OBJECT paint only: the shared cloth, the highlighted bar or segment in charts; never body text"
+  },
+  "plum": {
+   "hex": "#8A1550",
+   "role": "the emphasised word and the key figure on each slide; also clothing in the crowd"
+  },
+  "green": {
+   "hex": "#075C4B",
+   "role": "rises as text, and a clothing colour in the crowd"
+  },
+  "brick": {
+   "hex": "#A3262A",
+   "role": "falls as text only; the lower median age is not a loss and stays plum"
+  }
+ },
+ "chromeColors": {
+  "swipe": "#1B1733",
+  "wordmark": "#1B1733",
+  "date": "#1B1733",
+  "note": "Ink chrome on every slide, with no box behind it. All grounds are light enough for ink."
+ },
+ "explainer": {
+  "ground": [
+   "#F8FAFA",
+   "#E0F4F3"
+  ],
+  "type": "#1B1733",
+  "type_soft": "#4B4766",
+  "accent_role": "8A1550 for key figures, F9743A for filled shapes",
+  "counter_role": "075C4B for rises",
+  "hairline": "rgba(27,23,51,0.16)"
+ },
+ "seedream": "Flat bold editorial illustration, thick confident dark aubergine contours, hard-edged colour blocks, light screenprint grain, simplified expressive faces, limited palette of clear aqua, tangerine, plum, deep green and white, even midday light, no gradients, no text, no letters, no logos",
+ "seedream_c": "Real studio still-life photograph, seamless pale aqua backdrop, soft even daylight, crisp paper texture, gentle contact shadow, tangerine and plum accents, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#9EDDDC",
+    "accent": "#F9743A"
+   },
+   "note": "cover a: flat aqua sky, tangerine cloth, ink type. cover c: aqua-mist backdrop, tangerine register cover, ink type."
+  },
+  "2": {
+   "palette": {
+    "ground": "#F8FAFA",
+    "accent": "#8A1550"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#CDEDEB",
+    "accent": "#F9743A"
+   },
+   "note": "echo slide: the cloth returns"
+  },
+  "4": {
+   "palette": {
+    "ground": "#F8FAFA",
+    "accent": "#8A1550"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#E0F4F3",
+    "accent": "#075C4B"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#F8FAFA",
+    "accent": "#075C4B"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#CDEDEB",
+    "accent": "#F9743A"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#E0F4F3",
+    "accent": "#8A1550"
+   }
+  }
+ },
+ "rhythm": "1 aqua · 2 paper · 3 aqua mist · 4 paper · 5 pale aqua · 6 paper · 7 aqua mist · 8 pale aqua",
+ "rejected": "Butter yellow, blush pink, pale periwinkle blue, sage green and dark teal grounds, because the recent posts used them. Gold and scarlet accents rest too. The bookmark's yellow field was dropped for the same reason.",
+ "approved": [
+  "#1B1733",
+  "#4B4766",
+  "#9EDDDC",
+  "#CDEDEB",
+  "#E0F4F3",
+  "#F8FAFA",
+  "#F9743A",
+  "#8A1550",
+  "#B0246B",
+  "#075C4B",
+  "#0B7A64",
+  "#A3262A"
+ ],
+ "madeBy": "creative-director"
+}

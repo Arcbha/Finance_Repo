@@ -435,17 +435,6 @@
   {
    "post": "premarket-2026-12-18",
    "kind": "carousel",
-   "at": "2026-12-18T04:12:13Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
-   "post": "premarket-2026-12-18",
-   "kind": "carousel",
    "at": "2026-12-18T04:17:38Z",
    "changed": 5,
    "changes": [
@@ -667,6 +656,74 @@
      "path": "slides[7].chromeColors.swipe",
      "from": "#10283A",
      "to": "#3F5666"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-21-v5",
+   "kind": "carousel",
+   "at": "2026-12-25T19:53:30Z",
+   "changed": 22,
+   "changes": [
+    {
+     "path": "slides[1].dek",
+     "from": "Bank treasury teams, which manage money, must repay these certificates of deposi",
+     "to": "That’s money bank treasury teams must repay. Next comes how the RBI checked bank"
+    },
+    {
+     "path": "slides[1].heading",
+     "from": "Bank deposit certificates worth 6.7 trillion rupees come due",
+     "to": "Bank deposits worth 6.7 trillion rupees come due"
+    },
+    {
+     "path": "slides[1].lockedCopy.dek",
+     "from": "Bank treasury teams, which manage money, must repay these certificates of deposi",
+     "to": "That’s money bank treasury teams must repay. Next comes how the RBI checked bank"
+    },
+    {
+     "path": "slides[1].lockedCopy.heading",
+     "from": "Bank deposit certificates worth 6.7 trillion rupees come due",
+     "to": "Bank deposits worth 6.7 trillion rupees come due"
+    },
+    {
+     "path": "slides[1].rows[0].name",
+     "from": "Certificates of deposit",
+     "to": "Certificates"
+    },
+    {
+     "path": "slides[1].rows[1].name",
+     "from": "Repaid by",
+     "to": "Paying"
+    },
+    {
+     "path": "slides[1].rows[1].value",
+     "from": "banks",
+     "to": "bank treasuries"
+    },
+    {
+     "path": "slides[2].chromeColors.brand",
+     "from": "#1F1A3D",
+     "to": "#9A3412"
+    },
+    {
+     "path": "slides[2].chromeColors.swipe",
+     "from": "#1F1A3D",
+     "to": "#4A4468"
+    },
+    {
+     "path": "slides[3].bullets[0]",
+     "from": "In a repo, banks pledge securities to borrow cash from the RBI.",
+     "to": "Repo loans ran 14 and 28 days."
+    },
+    {
+     "path": "slides[3].bullets[1]",
+     "from": "These variable-rate repo (VRR) loans ran 14 and 28 days.",
+     "to": "Banks want two- or three-month cash."
+    },
+    {
+     "path": "slides[3].bullets[2]",
+     "from": "Banks have asked the RBI for more of them.",
+     "to": "Tax outflows shrank bank cash."
     }
    ]
   }
@@ -2514,24 +2571,6 @@
  ],
  "Text contrast": [
   {
-   "post": "midday-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T17:45:25Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.swipeBg",
-     "from": null,
-     "to": "#D4A72C"
-    },
-    {
-     "path": "slides[0].chromeColors.wmBg",
-     "from": null,
-     "to": "#F6F5F0"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-18",
    "kind": "carousel",
    "at": "2026-12-18T03:45:28Z",
@@ -2690,6 +2729,29 @@
      "path": "slides[0].chromeColors.wmBg",
      "from": null,
      "to": "#DDE7E9"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-20-v3",
+   "kind": "carousel",
+   "at": "2026-12-25T19:32:41Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#1B1733",
+     "to": "#000000"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#075C4B",
+     "to": "#000000"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": "#1B1733",
+     "to": "#000000"
     }
    ]
   }

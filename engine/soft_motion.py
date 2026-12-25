@@ -97,9 +97,12 @@ def under_words(img, poster):
 
 
 def from_edge(mask):
-    """0…1 weight that is 0 at the picture's sides when the subject runs out of them: an arm that holds the flowers stays put there"""
+    """0…1 weight that is 0 at the picture's sides when the subject runs out of them: an arm that holds the flowers stays put there.
+    Rows that reach both sides are a strip of ground caught in the cut-out, no arm: it held the whole wing cover still
+    (evening-2026-12-21-v3, E-397)"""
     import numpy as np
-    if not (mask[:, :2].any() or mask[:, -2:].any()):
+    left, right = mask[:, :2].any(1), mask[:, -2:].any(1)
+    if not (left ^ right).any() or (left & right).any() and (left ^ right).sum() <= (left & right).sum():
         return np.ones((H, W), np.float32)
     x = np.arange(W)
     return np.repeat(ease(np.minimum(x, W - 1 - x) / (W * .35))[None, :], H, 0)

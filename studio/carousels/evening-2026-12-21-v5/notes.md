@@ -12,3 +12,14 @@
 | F06 | The RBI plans to prioritise VRRs of varying maturities over other tools to manage upcoming CD redemptions, a person familiar with the central bank's thinking said. | Indian bank treasuries and money-market participants | S01 | — | OK |
 
 - S01 — https://www.livemint.com/news/rbi-discusses-liquidity-strain-ahead-of-heavy-bulk-deposit-maturities-bankers-say-11797843991032.html
+
+## Structure
+
+HOOK: Banks run over ₹3 trillion short of cash
+LOCK-IN (proof): Next comes how the RBI checked banks’ plans to replace that funding.
+BODY 1 — slides 4 — insight: RBI loans can cover a cash gap without replacing the deposit funding that is coming due.
+REHOOK 1: Next comes how the RBI checked banks’ plans to replace that funding.
+BODY 2 — slides 5, 6 — insight: Banks want longer loans, but even a historically large cash gap doesn’t make those loans a certainty.
+CLOSING: Bank funding teams will watch how long the RBI lends as bulk deposits come due.
+CTA: Follow The Rupee Magazine to see how banks replace deposits.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓

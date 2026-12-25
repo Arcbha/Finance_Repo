@@ -93,6 +93,7 @@ def numbers(text):
     text = re.sub(r"(?<=\d) ?([.,]) ?(?=\d)", r"\1", text)
     if re.search(r"\d\)?\s{3,}\(?\d", text):          # columns set apart by wide gaps: one space is inside a figure
         text = re.sub(r"(?<=\d) (\d\d)(?=\)?(?:\s{2}|$))", r".\1", text)
+    text = re.sub(r"(?<![\d.,])([1-9]\d{0,2})\.(\d{3})(?![\d.,])", r"\1,\2", text)      # 1.146 is a misread 1,146: results print 2 decimals
     text = re.sub(r"\d{1,3}(?:[.,]\d{2,3})+[.,]\d{1,2}(?![\d.,])", lambda m: re.sub(r"[.,](?=.*[.,])", "", m.group()).replace(",", "."), text)
     for m in NUM.findall(text):
         raw = m.replace(",", "").replace(" ", "")

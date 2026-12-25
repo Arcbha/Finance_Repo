@@ -33,6 +33,8 @@ UNIT = {"crore": "cr", "points": "pts", "billion": "bn", "million": "mn", "trill
 
 RANGE = re.compile(r"(?<![\w.,\-–])([₹$€£]?)(\d[\d,]*(?:\.\d+)?)(?:-|\s?–\s?)(\d[\d,]*(?:\.\d+)?)(\s?(?:%|bps\b|crore\b|cr\b|lakh\b|billion\b|bn\b|million\b|mn\b|"
                    r"trillion\b|tn\b|percentage points?\b))", re.I)
+# "a price band of ₹404-425 per share": the sign stands once, and "₹425" was no figure of the fact (E-361)
+PRICES = re.compile(r"(?<![\w.,\-–])([₹$€£])(\d[\d,]*(?:\.\d+)?)(?:-|\s?–\s?)(\d[\d,]*(?:\.\d+)?)(?![\d%a-z-]|[.,]\d)", re.I)
 
 
 # half the outlets print "over 90 per cent": read as a bare 90, it backed no fact that says 90% (E-307)
@@ -42,7 +44,7 @@ PER_CENT = re.compile(r"(\d)\s?(?:per\s?cent|pct)\b(?!age)", re.I)
 def ranges(text):
     """"declined 7-17%" → "declined 7% to 17%": read as "7" and "-17%", a headline with both ends was refused (rehearsal of the gold-loan
     story, E-220)"""
-    return RANGE.sub(r"\1\2\4 to \1\3\4", PER_CENT.sub(r"\1%", str(text or "")))
+    return PRICES.sub(r"\1\2 to \1\3", RANGE.sub(r"\1\2\4 to \1\3\4", PER_CENT.sub(r"\1%", str(text or ""))))
 
 
 def rupees(text):
