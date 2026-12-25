@@ -1746,6 +1746,12 @@ def same_exports(d, last):
     return bool(now) and recheck.combined_hash(now) == last.get("export")
 
 
+REWRITES = ("repair_round.py", "cover_build.py", "slide_build.py", "clear_copy.py")      # what decides whether new words are written and stay
+
+
+ASKED = ".open-lines-asked.json"
+
+
 def take_up(d):
     """a new build request on a post whose last look at these very exports wrote out all that is still open: that answer is used, not a
     whole new review bought (50k tokens, with other findings and another round) → its findings, or []. Also after a first round only: gold
@@ -1761,7 +1767,20 @@ def take_up(d):
     if second_due(d):
         return [f["what"] for f in review_findings(d, read(d / "carousel.json"))]
     paid_calls.write_json(state_file(d), got)
-    return []
+    # no line written for it, but only words are open: the request's one words call may settle them, about 500 tokens. Once for the same
+    # findings and the same engine: gold loans' clearer cover was written, taken back by a fault fixed since, and nothing asked again (E-344)
+    found = review_findings(d, read(d / "carousel.json")) or [] if same_exports(d, last) else []
+    if not found or any(f["owner"] != "copy" for f in found):
+        return []
+    import hashlib
+    basis = hashlib.sha256(json.dumps([sorted(f["what"] for f in found), *((ROOT / "engine" / n).read_text() for n in REWRITES)]).encode()).hexdigest()
+    if read(d / ASKED).get("basis") == basis:
+        print("review: the same open lines and the same engine as last time: no words call is asked again")
+        return []
+    paid_calls.write_json(d / ASKED, {**paid_calls.stamp(), "basis": basis})
+    paid_calls.write_json(state_file(d), {**paid_calls.stamp(), "asked": False, "bought": [],
+                                          "stages": {}})         # a round of its own
+    return [f["what"] for f in found]
 
 
 def named_slides(d, rows):

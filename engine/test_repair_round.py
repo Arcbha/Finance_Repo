@@ -1520,3 +1520,28 @@ def test_the_reviews_own_headline_is_set_in_the_covers_seat(tmp_path, headline, 
          "dek": {"lines": ["Part is paid upfront."], "x": 60, "y": 546, "w": 960, "size": 44}}
     got = rr.cover_own_words(tmp_path, o)
     assert (" ".join(got["claim"]) == " ".join(lines)) if lines else got == {}
+
+
+def test_a_finished_post_asks_for_its_open_lines_once_and_again_only_after_a_change(post, own, monkeypatch):
+    """gold loans ended with one unclear cover line the review wrote no words for; no later request asked anybody (E-344)"""
+    import recheck
+    finished(post, body=["Each old share is a smaller part of the company now."])
+    rr.after_failure(SLUG, "review")
+    now = lambda: recheck.combined_hash(rr.exported(post.d))  # noqa: E731
+    rec = json.loads((post.d / "cold-read.json").read_text())
+    rec["desk"].update(clearer=[], fixes=[])
+    rec["confusions"] = [{"slide": 3, "line": words(post)[2]["dek"], "why": "the term is not explained"}]
+    (post.d / "cold-read.json").write_text(json.dumps({**rec, "repeats": [], "export": now()}))
+    monkeypatch.setenv("REQ", "build-2")
+    before = len(post.asked)
+    post.answer = {"3": {"set": {"dek": "For Capri shareholders, the price of each new share was ₹220."}}}
+    saved = rr.state_file(post.d).read_text()
+    assert rr.take_up(post.d)
+    got = rr.after_failure(SLUG, "review")
+    assert got["retry"] and len(post.asked) == before + 1, got
+    rr.state_file(post.d).write_text(saved)                         # it changed nothing: the same lines are open for the next request
+    (post.d / "cold-read.json").write_text(json.dumps({**rec, "repeats": [], "export": now()}))
+    monkeypatch.setenv("REQ", "build-3")
+    assert rr.take_up(post.d) == [] and len(post.asked) == before + 1
+    monkeypatch.setattr(rr, "REWRITES", rr.REWRITES[:1])            # the engine that writes them is another one now
+    assert rr.take_up(post.d)

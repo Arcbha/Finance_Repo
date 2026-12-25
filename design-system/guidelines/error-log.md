@@ -2738,3 +2738,8 @@ look A was all that was left.
 - Symptom: gold loans (midday-2026-12-17-v2) finished needs-repair on "rating to Neutral". The writer had answered "no longer expecting it to beat its peers", and the cover was rebuilt with it. The builder found the new words needed 96 px of room, not 108, and moved the picture. The bought clip no longer matched its frame, so the cover went back to the old words.
 - Rule: a cover rebuilt with new words keeps its picture where the finished page has it, as long as every line still stands on calm ground there. Only then is another place tried.
 - Check: engine/test_cover_build.py (`test_new_words_leave_the_picture_where_its_clip_was_filmed`).
+
+## E-344 · 2026-12-25 · A finished post was failed for showing its leader, and open lines nobody could reopen
+- Symptom: Vedanta (midday-2026-12-19-v2) passed certify and done, then the build failed on "Use a verified Seedream source": slide 2 holds a real photo of its leader, as the house rule asks. The free rehearsal ended at `done` and never ran that check. Gold loans, finished as needs-repair, could not go on either: the review had written no line for its open finding, so a new request asked nobody and stopped at certify.
+- Rule: a photo saved by engine/leaders.py and recorded in `leaderFace` is a verified source. A new request on a finished post asks for its open lines in one words call, once for the same lines and the same engine. A rehearsal of a request runs the picture source check too. "Face value" is in the glossary.
+- Check: engine/test_seedream.py, engine/test_repair_round.py, engine/rehearse.py (`picture sources`).

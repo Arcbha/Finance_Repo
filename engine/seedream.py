@@ -409,6 +409,18 @@ def require_cover_art(root, spec, folder, slug):
         require_asset(root, cover_source(root, spec, folder), folder)
 
 
+def leader_photo(root, name, carousel, spec):
+    """a real photo of a business leader, as the house rule asks (E-097): the file engine/leaders.py saved, recorded in `leaderFace` and
+    named after a person of studio/leaders.json. Vedanta's finished post was failed for not being generated (midday-2026-12-19-v2, E-344)"""
+    import compose
+    if not isinstance(name, str) or not compose.who_is_it(name):
+        return False
+    faces = json.loads(spec.read_text()).get("leaderFace") or []
+    path = (root / name).resolve()
+    return path.is_file() and any(path == (carousel / str(x.get("photo"))).resolve() for x in (faces if isinstance(faces, list) else [faces])
+                                  if isinstance(x, dict))
+
+
 def verify_build(root, request, directory):
     """Require provider-produced artwork for new covers and newly rendered picture slides."""
     from build_now import cover_checkpoint
@@ -449,7 +461,8 @@ def verify_build(root, request, directory):
             if rendered and (new_carousel or selecting) and requires_art and not (paths or editor_art):
                 raise ImageError(f"Slide {index} needs its Seedream artwork sources in seedreamAssets.")
             for name in paths:
-                require_asset(root, name, carousel / "assets/seedream")
+                if not leader_photo(root, name, carousel, spec):
+                    require_asset(root, name, carousel / "assets/seedream")
 
 
 def budget(value):

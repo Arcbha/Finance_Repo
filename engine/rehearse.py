@@ -573,11 +573,21 @@ def request(sb, slug, redo, carry, studio, env, report):
     report["stages"].append({"stage": "request", "ok": r.returncode == 0, "rc": r.returncode, "seconds": round(time.time() - t0),
                              "asked": {a: asked.count(a) for a in dict.fromkeys(asked)}})
     print("asked: " + (", ".join(f"{n}× {a}" for a, n in report["stages"][-1]["asked"].items()) or "nobody"))
+    if r.returncode == 0:                           # the build's last check, after `done`: it stopped a finished post (E-344)
+        last = subprocess.run([sys.executable, "-c", SOURCES, slug, str(t0), str(studio.work)], cwd=sb, capture_output=True, text=True, env=env)
+        report["stages"].append({"stage": "picture sources", "ok": last.returncode == 0, "rc": last.returncode, "seconds": 0, "asked": {},
+                                 "stopped_by": [last.stderr.strip().splitlines()[-1][:300]] if last.returncode and last.stderr.strip() else []})
+        print("picture sources: " + ("ok" if last.returncode == 0 else "refused, " + " ".join(report["stages"][-1]["stopped_by"])))
+        report["paid_pictures"], report["ok"] = studio.bought(), last.returncode == 0
+        return report
     report["paid_pictures"] = studio.bought()
     report["ok"] = r.returncode == 0
     return report
 
 
+SOURCES = ("import sys, datetime; sys.path.insert(0, 'engine'); import seedream; from pathlib import Path; s = sys.argv[1]; "
+           "seedream.verify_build(Path.cwd(), {'slug': s, 'kind': s.split('-')[0], "
+           "'started': datetime.datetime.fromtimestamp(float(sys.argv[2])).astimezone().isoformat()}, Path(sys.argv[3]))")
 READER = ("import sys; sys.path.insert(0, 'engine'); import reader_accept as ra; got = ra.accept(sys.argv[1]); "
           "r, b = ra.check(sys.argv[1]); print('\\n'.join(got or ['blocks: ' + x for x in b])); sys.exit(0 if got else 1)")
 STILL = ("import sys; sys.path.insert(0, 'engine'); import repair_round as rr, still_cover as sc; s = sys.argv[1]; d = rr.folder(s); "
