@@ -31,6 +31,14 @@
    "key": "3dfc819da29eee72",
    "reason": "Sent to the thread: Cut midday and evening post costs",
    "finding_commit": "9b89041c01a1351ef318c9616cefafe29f82479e"
+  },
+  {
+   "at": "2026-12-25T21:12:18+00:00",
+   "status": "ACCEPTED",
+   "key": "3dfc819da29eee72",
+   "reason": "All three points of the reopening are right and fixed as proposed, in PR 699, not merged yet",
+   "finding_commit": "9e6db3d8e99367fae7d9fc69cbf335320a78efa0",
+   "reproduced": "Read in slide_build.py on main; two new tests"
   }
  ]
 }
