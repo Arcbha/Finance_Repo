@@ -167,3 +167,25 @@ def test_a_drafting_note_is_no_copy():
     s = {"heading": "Two companies unlock ₹6.6 lakh crore", "dek": "Owners choose.", "block": "para", "copy": ["Actual sales could be far smaller, as the slide notes."]}
     assert any("drafting note" in p for p in cc.one(5, s, {}))
     assert not any("drafting note" in p for p in cc.one(5, {**s, "copy": ["Actual sales could be far smaller."]}, {}))
+
+
+def test_the_desk_reads_the_verified_background_the_writer_was_told_to_use(tmp_path, monkeypatch):
+    """postmarket-2026-12-21-v2, test 53 (E-306): three lines of the articles were refused as unverified"""
+    import json
+
+    import cold_read
+    d = tmp_path / "studio/carousels/postmarket-2026-12-21-v2"
+    d.mkdir(parents=True)
+    (d / "facts.json").write_text(json.dumps({"facts": [
+        {"id": "F06", "status": "OK", "text": "Belrise Industries shares closed up 15.6% at ₹279.", "why": "Investors cheered the company's expansion into aerospace and defence."},
+        {"id": "F08", "status": "HOLD", "text": "A held fact.", "why": "Never shown."}]}))
+    (d / "notes.md").write_text("| key | fact | who | sources | cmp | status |\n|---|---|---|---|---|---|\n"
+                                "| F06 | Belrise Industries shares closed up 15.6% at ₹279. | investors | S06 | — | OK |\n")
+    (d / "carousel.json").write_text(json.dumps({"slides": [{"type": "cover"}, {"type": "end"}]}))
+    monkeypatch.setattr(cold_read, "ROOT", tmp_path)
+    monkeypatch.setattr(cc, "ROOT", tmp_path)
+    monkeypatch.setattr(cc, "on", lambda slug: True)
+    text = cold_read.desk_pack(d.name).read_text()
+    assert "cheered the company's expansion into aerospace and defence" in text and "Never shown" not in text
+    monkeypatch.setattr(cc, "on", lambda slug: False)
+    assert "cheered" not in cold_read.desk_pack(d.name).read_text()

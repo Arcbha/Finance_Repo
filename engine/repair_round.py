@@ -40,6 +40,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
+import clear_copy  # noqa: E402
 import event_words  # noqa: E402
 import gift_nifty  # noqa: E402
 import next_day  # noqa: E402
@@ -901,6 +902,9 @@ def request(spec, per_slide, pack, cover=None, again=None):
             rows[-1]["word_limits"] = word_limits(rows[-1]["words_for_may_change"], rows[-1]["may_change"], body,
                                                   len([x for x in s.get(body) or [] if x != kept]),
                                                   asked_lines(s, found)[0] if asked_lines(s, found)[1] > 0 else 0)
+        around = [v for c in slide_build.cites(s) if c in pack for v in clear_copy.context(pack[c]).values()] if clear_copy.on(spec.get("slug") or "") else []
+        if around:                              # the desk reads them too (cold_read.desk_context)
+            rows[-1]["verified_background"] = around
         gone = sorted({x for f in found for x in f["drop"]})
         if gone:
             rows[-1]["must_not_print"] = gone
@@ -1031,14 +1035,14 @@ def untouched(old, new, found):
     return ""
 
 
-def by_field(spec, n, found, patch, pack, why):
+def by_field(spec, n, found, patch, pack, why, theirs=False):
     """the second answer is refused as a whole: the fields that pass on their own are kept, body first. Run 2 of premarket-2026-12-23
     threw away a clear new paragraph because the dek beside it had lost a figure. A finding that names a figure to remove still needs
     the whole answer (one_answer refuses while the figure stands). → (what changed, why nothing did, {field still refused: why})"""
     notes, rest, todo = [], {}, sorted(patch, key=lambda k: k in ("heading", "dek"))
     for _ in range(2):                          # a shorter body makes room for the dek refused before it (slide 5, run 10, E-168)
         for k in list(todo):
-            note, no = one_answer(spec, n, found, {k: patch[k]}, pack, None)
+            note, no = one_answer(spec, n, found, {k: patch[k]}, pack, None, theirs)
             if not no:
                 notes.append(note)
                 todo.remove(k)
@@ -1178,10 +1182,10 @@ def print_reviewer_words(d, spec, per_slide):
         # a figure these words leave out was left out by the desk, which had the facts beside it
         gone = repair.numbers(printed(s)) - repair.numbers(after)
         mine = per_slide.get(n, []) + [finding("copy", "desk: replace the " + " and the ".join({"heading": "headline", "dek": "dek"}.get(k, "body") for k in patch), n, gone)]
-        note, why = one_answer(spec, n, mine, patch, pack, None)
+        note, why = one_answer(spec, n, mine, patch, pack, None, True)
         rest = {}
         if why and len(patch) > 1:
-            note, why, rest = by_field(spec, n, mine, patch, pack, why)
+            note, why, rest = by_field(spec, n, mine, patch, pack, why, True)
         print(f"slide {n}: the review's own words " + (f"refused ({why})" if why else f"printed{'; not ' + str(rest) if rest else ''}"))
         if not why:
             notes[n] = "; ".join(x for x in (notes.get(n), note + " in the review's own words") if x)
@@ -1189,8 +1193,10 @@ def print_reviewer_words(d, spec, per_slide):
     return notes, whole
 
 
-def one_answer(spec, n, found, patch, pack, cover):
-    """one slide's answer, checked and put on the slide → (what changed, why it was refused)"""
+def one_answer(spec, n, found, patch, pack, cover, theirs=False):
+    """one slide's answer, checked and put on the slide → (what changed, why it was refused). theirs: the review's own words, written with
+    every confirmed fact beside it. Its "closed at ₹349.80 on 18 December" was refused because slide 6 cites another fact, and the
+    writer model asked instead got the slide refused again (test 52, E-305)"""
     import slide_build
     s = spec["slides"][n - 1]
     if n == 1:
@@ -1230,7 +1236,7 @@ def one_answer(spec, n, found, patch, pack, cover):
             if new != old and not (body == "copy" and 0 < new <= max(old, 2)):
                 return "", f"{body} must be a list of {old} entries"
     drop = {x for f in found for x in f["drop"]}
-    more = named_facts(s, found, pack)
+    more = named_facts(s, found + ([{"what": json.dumps(patch, ensure_ascii=False)}] if theirs and patch else []), pack)
     sources = [pack[c].get("text") or "" for c in slide_build.cites(s) if c in pack] + [s.get("fact") or ""]
     clean, why = repair.check_patch(s, patch, sources + list(more.values()), opened(s, found), drop, shorter=True)
     if why:

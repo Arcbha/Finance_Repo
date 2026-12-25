@@ -2441,3 +2441,15 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: the figure check read number, unit and direction but never the day; the fact check compared a figure with the article, never with the company's own prices; only the desk's half of the review was told the edition's day.
 - Rule: a move counted from a day is never told as a move of that day. A distance from a high or low that is more than 3 points off the company's own close loses its percentage and keeps its prices. The blind reader reads on the post's day.
 - Check: engine/test_fig_meaning.py, engine/test_trial_facts.py, engine/test_edition_clock.py.
+
+## E-305 · 2026-12-25 · One wrong slide cost a second full review
+- Symptom: Belrise needed five Sonnet looks (110,416 tokens), three of them full. The first review of midday-2026-12-19-v2 found one wrong slide, and the second look was again a full one (27,798 tokens), which then refused two slides the first had passed.
+- Cause: the review also writes clearer lines for slides that are not wrong; printing them changed most slides, and "most slides changed" bought a full review. Where such a line used a figure of another confirmed fact ("closed at ₹349.80 on 18 December") code refused it, and the writer model asked instead wrote the lines that were refused.
+- Rule: a slide that prints the last look's own words, untouched since, is read as words and its figures checked; only the other changed slides are sent as pictures. The review's own words may use any confirmed fact, which then goes on the slide's record.
+- Check: engine/test_post_state.py, engine/test_repair_round.py.
+
+## E-306 · 2026-12-25 · The desk refused verified lines it was never shown
+- Symptom: the first review of postmarket-2026-12-21-v2 refused three slides for "unverified" lines: investors welcoming a move into defence, costly oil straining the import bill, and Regulation 15. All three stand in the articles. The repair took them out, and a second full review followed.
+- Cause: each fact carries its why, background and comparison, checked against its article, and the slide writer is told to use them. The desk's pack printed the fact alone.
+- Rule: whatever the writer may use, the desk and the repair writer read too, marked as verified and as printing no new figure.
+- Check: engine/test_clear_copy.py.

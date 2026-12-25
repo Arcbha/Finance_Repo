@@ -168,6 +168,17 @@ def save_motion(slug, mo):
     return review
 
 
+def desk_context(slug):
+    """{fact: its why, background and comparison}, each found in the fact's own article (clear_copy.carry). The slide writer is told to use
+    them and the desk never saw them: it refused "investors welcomed the expansion into aerospace and defence", "costly oil strained the
+    import bill" and Regulation 15 as unverified, all three in the articles (test 53, E-306)"""
+    import clear_copy
+    if not clear_copy.on(slug):
+        return {}
+    return {r["id"]: [f"  {k}: {v}" for k, v in clear_copy.context(r).items()]
+            for r in clear_copy.pack_rows(slug) if r.get("id")}
+
+
 def desk_pack(slug):
     """PR 4: what the desk needs and the blind reader must not see first, in a file read only for part 3"""
     sys.path.insert(0, str(ROOT / "engine"))
@@ -178,8 +189,14 @@ def desk_pack(slug):
     idx, status = ec.fact_index(ec.numbered(notes)), ec.fact_status(ec.numbered(notes))
     spec = json.loads((d / "carousel.json").read_text())
     lines = [f"# Desk pack — {slug}", *reviewer_words.pack_head(slug), "", "## Confirmed facts (only these may print a figure)"]
+    around = desk_context(slug)
+    if any(around.values()):
+        lines.append("A why, background or compare line under a fact is verified in the fact's own article: a slide may say it, its figures are not printed.")
     flat = {k: " ".join(str(v).split()) for k, v in idx.items()}
-    lines += [f"- {k}: {flat[k][:260]}" for k in idx if status.get(k, "confirmed") == "confirmed"] or ["- none"]
+    for k in idx:
+        if status.get(k, "confirmed") == "confirmed":
+            lines += [f"- {k}: {flat[k][:260]}", *around.get(k, [])]
+    lines += [] if lines[-1].startswith(("- F", "  ")) else ["- none"]
     other = [f"- {k} ({status[k]}): {flat[k][:200]}" for k in idx if status.get(k, "confirmed") != "confirmed"]
     if other:
         lines += ["", "## Not confirmed (may say what happened, never print its numbers)", *other]
