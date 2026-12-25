@@ -2475,3 +2475,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Symptom: test 57 (gold loans): all three Sonnet reviews refused the cover "Manappuram Finance lends against a moving gold price" (about 27K tokens a review); the event, JPMorgan cutting the stock to Neutral, was in the facts.
 - Cause: the cover call's own checks asked only that the claim names something a reader can check (E-228); a standing state names a company and passed.
 - Rule: `creative_director.says_what_changed` holds every option's claim to a figure or a word for a move, call or deal, before any picture is bought, and the prompt asks for it. On 69 saved cover titles it flags 5, each a state or a mood ("Trump pulls the strings", "Pre-market news: all you need to know."). Tests: test_cover_headline.
+
+## E-307 · 2026-12-25 · The fact check held a story's main news and every "per cent"
+- Symptom: a free check of two new stories lost four right facts: Pernod Ricard India's confidential IPO filing, its possible $1 billion raise, Lupin's inhaler cutting emissions "by over 90 per cent", and how long Lupin has owned Medquimica.
+- Cause: a fact without a figure was compared after taking off the headline's own words, which left the headline's news too short to look for; "90 per cent" was read as a bare 90; "it might raise $1 billion … by the French parent" was given to "French". A year in such a fact was never compared.
+- Rule: "per cent" is %. "It" is the company before it. A fact without a figure may be found with the headline's words, and its years must stand in the same passage.
+- Check: engine/test_fig_meaning.py, engine/test_trial_facts.py.
