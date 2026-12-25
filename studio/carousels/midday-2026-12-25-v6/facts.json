@@ -1,0 +1,51 @@
+{
+ "slug": "midday-2026-12-25-v6",
+ "at": "2026-12-26T03:40:34",
+ "facts": [
+  {
+   "text": "Mumbai: India’s consumer goods companies are heading into 2027 facing a tougher test of volume growth and profitability than they anticipated a year ago.",
+   "sources": [
+    "S01"
+   ],
+   "own_sentence": true,
+   "id": "F01",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  },
+  {
+   "text": "The goods and services tax (GST) cuts announced in September 2025 had raised hopes of a sustained recovery in 2026.",
+   "sources": [
+    "S01"
+   ],
+   "own_sentence": true,
+   "id": "F02",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  }
+ ],
+ "usage": {
+  "input_tokens": 631,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 5,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}

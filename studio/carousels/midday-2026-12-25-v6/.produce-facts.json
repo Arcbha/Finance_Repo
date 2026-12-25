@@ -1,0 +1,27 @@
+{
+  "step": "facts",
+  "status": "failed",
+  "problems": [
+    "F01 added without a call: Mumbai: India’s consumer goods companies are heading into 2027 facing a tougher test of vo",
+    "F02 added without a call: The goods and services tax (GST) cuts announced in September 2025 had raised hopes of a su",
+    "Fact pack drafted 2 rows but only 2 are printed in a fetched article (used as printed, attributed to it) (studio/carousels/midday-2026-12-25-v6/facts.md). Run ONE facts stage of at most 10 calls that fills the gap from those articles and writes notes.md; then use the article's figure or a reserve story, never a longer search."
+  ],
+  "calls": [
+    {
+      "model": "deepseek",
+      "seconds": 13.8,
+      "rc": 3
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v6/subject.json": "d008f912c032778b4225939840753fddaceb3b4bbff5b79f39463ec91db4cc78"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v6/facts.json": "2c668ee3010768643c2af6931ddb0a430e5c1ee6cfe6602ac0066ae217e544c8",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v6/notes.md": null,
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v6/subject.json": "d008f912c032778b4225939840753fddaceb3b4bbff5b79f39463ec91db4cc78"
+  },
+  "at": "2026-12-25T22:10:34+00:00",
+  "req": "build-20261226-023044-midday-2026-12-25-v6",
+  "attempt": "51854262411.1"
+}
