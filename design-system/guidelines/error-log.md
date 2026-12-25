@@ -2768,6 +2768,11 @@ look A was all that was left.
 - Cause: (1) the rotation memory was written only by a full render that passed; a controller post passes later, at certify (`--audit`). (2) `record` linked every element anywhere in the ledger with the same defining shape, so Lupin's 10 phrases became 73 elements. (3) "band" in "a top picture band" counted as a streak, and through that alias a tanker, ingots and a fuel nozzle had merged into "speed streaks across the frame". (4) Elements that name only the slide grammar's fixed structure (headline over body, text card over a picture band, the video cover) rested, though the grammar (E-101) puts them on every slide.
 - Rule: every pass writes the rotation memory (`carousel.remember`). A shared shape links only to an element a recent post used itself (`window_ids`). A picture band or strip is a zone (`ZONE`), and a phrase merges only into an element whose defining shape it names; old merges that break this are taken out once (`unzone`, run on load). An element that names only the house structure does not rest (`pictured`); layout repeats stay with "Layout rotation" and "Composition echo", and the reviewer's own resting hits and the editor's flags still stop a post. Account 2's proposal to make the measured overlap a note only was not taken.
 - Check: engine/test_likeness_list.py (7 tests). On the saved ledger with the four passed posts added: 3 of 14 posts rest, each on one element that is a real repeated look (a duotone portrait); was 8 of 14 on 55–67 elements. With the backfilled list (nine passed posts since 17 Dec): 0 of 18.
+## E-335 · 2026-12-25 · Every finished flow reel read as needs-repair, and reels had no benchmark of their own
+- Symptom: `token_ledger.py flow-2026-12-25` said needs-repair for a reel whose build said PASS (look A, colour, layout, loop). The ledger's overview left reels out altogether, so reel cost could only be told from each build request by hand.
+- Cause: `post_cost.outcome` looked for every post's PASS in studio/carousels/<slug>/audit.txt; a flow reel writes it in studio/flowviz/<slug>/audit.txt.
+- Rule: each pipeline's verdict is read from its own folder (post_cost.AUDITS). Reels have their own benchmark in the ledger (`reels`: attempts, tokens by model, dollars, price of a finished reel) and never join the carousel price, streak or 110,000 target.
+- Check: engine/test_token_ledger.py (a flow reel judged by its own audit; reels never in the carousel figures).
 
 ## E-345 · 2026-12-25 · The earring rose over a word of the finished cover
 - Symptom: gold loans (midday-2026-12-17-v2) passed every check, reader 5, and its video showed the earring behind "to" for a moment. The poster kept `motion.cut` 1, chosen after the review refused cut 0 under the old words. Under the new words cut 0 clears every word and passes all motion checks; it was never tried.
@@ -2896,6 +2901,12 @@ a loss in crore against a loss per ₹100.
 - Symptom: free case evening-2026-12-19-v2: "declined around 6% over the past week and 22% over the past month" did not back "declined 22% over the past month".
 - Rule: a second figure joined to the first without a verb of its own takes the first one's direction.
 - Check: engine/test_assurance.py.
+
+## E-389 · 2026-12-26 · A stray space in a filing's text layer refused a true company
+**Symptom.** Nykaa's own September 2026 filing was refused: "revenue matches but not total_expenses".
+**Cause.** Its text layer prints "TOT AL EXPENSES", and "61 .63" for 61.63, which also shifts every later column.
+**Rule.** The reader mends a split "total" and a figure split before its decimals; the figure must still equal Screener's, so nothing is loosened.
+**Check.** `test_a_poor_text_layer_still_reads` (engine/test_flow_build.py). Captions: `test_every_caption_sentence_states_a_figure`.
 
 ## E-387 · 2026-12-25 · Removing a repeated figure deleted one the sentence needed
 - Symptom: evening-2026-12-21-v5: "Certificates of deposit worth rupees mature". Account 2's finding 1; Archit held the story until it was fixed.

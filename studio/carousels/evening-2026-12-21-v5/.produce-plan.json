@@ -1,22 +1,26 @@
 {
   "step": "plan",
-  "status": "done",
-  "problems": [],
+  "status": "failed",
+  "problems": [
+    "✗ slide 6: a dek sentence of 18 words (≤ 16: a child reads it in one breath)",
+    "✗ house style: deep: rupeeMaths text must be printed word for word on the slide it names, with ₹",
+    "✗ house style: deep: a sector or macro post names 2-4 listed companies it hits and prints the effect on their profit"
+  ],
   "calls": [
     {
       "model": "sol",
-      "seconds": 74.8,
-      "rc": 0
+      "seconds": 87.2,
+      "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/facts.json": "8f794ffd8256f588035ba21c95d42d56471aad80e422b257dd364a066825905f"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/facts.json": "5b6454f1b691c8d621d5f434eca950ec8ed00146a54bec685039e471dbf505d4"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/carousel.json": "dd7e8a065fe4f88e4c993cb954646cad7213092f193d9093e24fd03e4adf4058",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/notes.md": "1571d4256aba7f6cc66e77cf1ad0eecdbfd72742f340f169e15715ae3a775163"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/carousel.json": "b432ac5d7c39efc70b01fa0b5a140f7545ccff7875f0b6c1c538bd5970ed1924",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/notes.md": "aaa6e2ded227db6695eb334ab108fd11e32f09855299f42194b72f13e3165863"
   },
-  "at": "2026-12-25T17:29:09+00:00",
-  "req": "build-20261225-223706-evening-2026-12-21-v5",
-  "attempt": "51821322588.1"
+  "at": "2026-12-25T18:46:52+00:00",
+  "req": "build-20261225-232859-evening-2026-12-21-v5",
+  "attempt": "51830731355.1"
 }

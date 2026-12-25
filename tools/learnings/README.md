@@ -25,7 +25,7 @@ Findings are named `A2-…`, assignments `A1-…`. Account 1 alone changes produ
 | ACCEPTED, ADAPTED, DEFERRED, REJECTED | Account 1, `decide` | a reason |
 | IMPLEMENTED | Account 1, `decide` | the merged pull request |
 | VERIFIED | Account 2, `verify --result pass` | the commit of main it was checked on, and what was seen |
-| CLOSED | the check, by rule | VERIFIED, or REJECTED for a week without new evidence |
+| CLOSED | the check, by rule, or Account 1 | VERIFIED, or REJECTED for a week without new evidence. Account 1 closes accepted advice that needs no change to the code |
 | REOPENED | Account 2, `verify --result fail` or `reopen` | new evidence, from a commit of main not judged before |
 | WITHDRAWN | Account 2, `withdraw` | |
 

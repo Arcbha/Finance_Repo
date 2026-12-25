@@ -126,11 +126,21 @@ def is_test(run):
 def outcome(slug):
     """"publishable" (job done, engine audit PASS) · "needs-repair" (done with open findings: a still cover, reader confusions, a forced
     close) · "" (not done). Only the first is a finished post (Archit's audit, 2026-12-23: never count needs-repair as a success)"""
-    job, audit = rj(ROOT / "studio/jobs" / f"{slug}.json", {}), ROOT / "studio/carousels" / slug / "audit.txt"
+    job, audit = rj(ROOT / "studio/jobs" / f"{slug}.json", {}), audit_of(slug)
     if job.get("status") != "done":
         return ""
     ok = audit.is_file() and audit.read_text(errors="ignore").startswith("PASS")
     return "publishable" if ok and job.get("publish") != "needs-repair" else "needs-repair"
+
+
+# where each pipeline writes its own verdict: a flow reel's PASS sits in studio/flowviz, never in studio/carousels (E-335)
+AUDITS = (("flow-", "studio/flowviz/{}/audit.txt"), ("", "studio/carousels/{}/audit.txt"))
+
+
+def audit_of(slug):
+    for prefix, where in AUDITS:
+        if slug.startswith(prefix):
+            return ROOT / where.format(slug)
 
 
 def finished(slug):
