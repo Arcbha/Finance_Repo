@@ -1,0 +1,79 @@
+diff --git a/engine/replay_history.py b/engine/replay_history.py
+index c17fad85..ad7c2adc 100644
+--- a/engine/replay_history.py
++++ b/engine/replay_history.py
+@@ -225,10 +225,25 @@ def same(now, then):
+     return m.size >= 24
+ 
+ 
+-def judge(row, failed, lines):
+-    """→ the original blocker's result from the first stage that failed ("" = none did)"""
++def unlooked(d):
++    """the review just told leaves the post: the second look asked for the same pages, and paid_calls handed the first answer back, so no
++    build with a saved review could show whether the rest of its post would finish"""
++    f = d / ".paid-calls.json"
++    data = read(f)
++    calls = data.get("calls", data)
++    for k in [k for k, v in calls.items() if isinstance(v, dict) and v.get("step") == "review"]:
++        del calls[k]
++    if f.is_file():
++        f.write_text(json.dumps(data))
++    for old in ("cold-read.json", ".post-state.json", ".repair-round.json"):
++        (d / old).unlink(missing_ok=True)
++
++
++def judge(row, failed, lines, looked=True):
++    """→ the original blocker's result from the first stage that failed ("" = none did). looked: the build's own review was read again; a
++    stand-in's PASS never says that a review finding is gone"""
+     if not failed or NAMES.index(failed) > NAMES.index(row["stage"]):
+-        return "outage" if row["outage"] else "cleared"
++        return "outage" if row["outage"] else "cleared" if looked or row["stage"] != "review" else "review"
+     if any(UNSAVED.search(x) for x in lines):
+         return "unsaved"
+     if any(UNREAD.search(x) for x in lines) and not UNREAD.search(row["cause"]) or failed == "loop":
+@@ -273,7 +288,7 @@ def one(row, fast=False, keep=None):
+         ec.own_faces(sb)
+         sys.path.insert(0, str(sb / "engine"))
+         relay, plans, opus = ec.Relay(work / "answers"), list(got.get("plan") or ["{}"]), list(got.get("creative") or [])
+-        studio = rh.Studio(sb, slug, rh.creative_answer(sb, slug), rh.review_answer(slug, True))
++        studio = rh.Studio(sb, slug, rh.creative_answer(sb, slug), rh.review_answer(slug, True, phrases=rh.seen_before(sb, slug)))
+         good, others = studio.review, studio.reply
+         if review and row["stage"] == "review":
+             studio.review = (review["results"], review.get("result") or "") if isinstance(review, dict) and review.get("results") else good
+@@ -315,9 +330,10 @@ def one(row, fast=False, keep=None):
+             first = first or (st.name, lines)
+             if not reviewed or fast:
+                 break
++            unlooked(d)
+             studio.review = good                      # the saved review is told; whether the rest of the post would finish is the second figure
+             stages.insert(0, st)
+-        original = judge(row, *(first or ("", [])))
++        original = judge(row, *(first or ("", [])), looked=bool(review))
+         return {"id": row["id"], "original": original, "completed": "done" in done, "stopped_at": first[0] if first else "", "passed": done,
+                 "lines": [re.sub(r"/\S*/(?=studio/|engine/)", "", " ".join(x.split()))[:260] for x in (first[1] if first else [])]}
+     finally:
+diff --git a/engine/test_replay_history.py b/engine/test_replay_history.py
+index 9d10604c..0ef261a4 100644
+--- a/engine/test_replay_history.py
++++ b/engine/test_replay_history.py
+@@ -19,6 +19,7 @@ def test_each_result_of_a_replay():
+     echo = 'slide 3 as written: {"kicker": "Overnight futures", "heading": "GIFT Nifty moves above"}'
+     assert rh.judge({**ROW, "cause": echo}, "dry", [echo, "slide 3: 42 words on the slide"]) == "other"
+     assert rh.judge({**ROW, "stage": "review"}, "review", ["reader score 3"]) == "review"
++    assert rh.judge({**ROW, "stage": "review"}, "", []) == "cleared" and rh.judge({**ROW, "stage": "review"}, "", [], looked=False) == "review"
+ 
+ 
+ def test_a_stand_in_is_never_counted_as_a_repair_or_a_new_fault():
+@@ -122,3 +123,12 @@ def test_the_stop_is_where_the_build_ended():
+     card = {"build": {"stopped": "loop"}}
+     assert rh.stage_of({"card": card, "error": "repair done review done certify failed ✗ Sameness review"}) == "certify"
+     assert rh.stage_of({"card": card, "error": "the action dies out"}) == rh.stage_of({"card": card, "error": "art failed, then again"}) == "loop"
++
++
++def test_the_second_look_is_not_the_first_one_handed_back(tmp_path):
++    """build-20261225-091716: the saved review was told, then the same answer came back from the receipts in place of the stand-in's"""
++    (tmp_path / ".paid-calls.json").write_text(json.dumps({"calls": {"review-1": {"step": "review", "reply": {}}, "plan-1": {"step": "plan", "reply": "{}"}}}))
++    (tmp_path / "cold-read.json").write_text("{}")
++    rh.unlooked(tmp_path)
++    assert list(json.loads((tmp_path / ".paid-calls.json").read_text())["calls"]) == ["plan-1"] and not (tmp_path / "cold-read.json").exists()
++    rh.unlooked(tmp_path / "nothing")
