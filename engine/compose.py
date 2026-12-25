@@ -169,17 +169,22 @@ def block(s, T):
 PARA_BOX, PARA_PX = 880, 30                    # .g-para in engine/runtime/grammar.css
 
 
+def text_px(text, size, weight, spacing=0):
+    """how wide a line of Inter is, in the slide's own font; 0 when no font can be read here. spacing: CSS letter-spacing in em"""
+    try:
+        from PIL import ImageFont
+        font = ImageFont.truetype(str(ROOT / "engine/runtime/fonts/Inter-Variable.woff2"), size)
+        font.set_variation_by_axes([weight])
+    except (ImportError, OSError, NotImplementedError):
+        return 0
+    return font.getlength(text) + spacing * size * len(text)
+
+
 def para_lines(text):
     """the lines a composed paragraph takes, measured in the slide's own font. 176 characters took four lines where 186 can fit in three
     (premarket-2026-12-18-v2 slide 6, E-188): counting letters is no measure"""
     text = str(text).replace("*", "")
-    try:
-        from PIL import ImageFont
-        font = ImageFont.truetype(str(ROOT / "engine/runtime/fonts/Inter-Variable.woff2"), PARA_PX)
-        font.set_variation_by_axes([400])
-        wide = font.getlength
-    except (ImportError, OSError, NotImplementedError):          # no font reader here: the old estimate, about 62 characters a line
-        wide = lambda x: len(x) * PARA_BOX / 60  # noqa: E731
+    wide = lambda x: text_px(x, PARA_PX, 400) or len(x) * PARA_BOX / 60  # noqa: E731 — no font reader here: about 62 characters a line
     lines, cur = 1, ""
     for word in text.split():
         if cur and wide(f"{cur} {word}") > PARA_BOX:
