@@ -2,9 +2,14 @@
 
 Plan: Archit's Account 1 brief (25 Dec 09:32 IST), on top of the Carousel Optimisation Plan (24 Dec). This file is the one backlog
 and the handoff. One editor: the "Optimise Sol, Sonnet and Opus usage" thread (primary); the midday thread ("Cut midday and
-evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-25 15:30 IST.
+evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-25 18:30 IST.
 
 ## Handoff (read first)
+
+- 25 Dec 18:30 IST: Lupin at attempt 7 (128,982 tokens, over the 110,000 target), attempt 8 queued by the midday thread after
+  PR 657 (E-342). Story 2 (Pernod) running since 18:20 on main with PRs 654 (the review sees the slides code measured alike,
+  E-332) and 655 (late stories skipped before counting, E-333). Reserves declared: 5 in PR 655, 4 more in PR 659 (held until the
+  queued builds end). Pre-market 21 Dec left out: its GIFT Nifty level is approximate.
 
 - 25 Dec 15:30 IST: V1 story 1 (Lupin) at attempt 4, 60,406 tokens, about $0.002, no picture bought (log below). Main has 634, 637, 640,
   642, 643, 644, 647; 646 (validation gate) next. Story 2 (Pernod) and 3 (post-market, 16 Dec if 18 Dec is thin) follow Lupin,
@@ -41,11 +46,11 @@ evening post costs") and the leaks thread ("Find the next token and call leaks")
 - Stories, in order (fresh: no build of these slugs before; unpublished):
   1. midday-2026-12-20-v2 · Lupin sells Medquimica ($40M, Brazil approval pending) · seeded by the midday thread
   2. evening-2026-12-21-v4 · Pernod Ricard India files IPO papers · seeded by the midday thread
-  3. postmarket-2026-12-18-v2 · the 18 Dec session from saved candidates · seeded by the midday thread
+  3. postmarket-2026-12-16-v2 · the 16 Dec session (25 of 25 candidates in time; 18 Dec had 8, so it was replaced as Archit allowed, 13:54 IST) · PR 655
   4. premarket-2026-12-28-v2 · test copy of Monday's 07:00 story with that morning's GIFT Nifty reading (no past day has a sound
      reading: 21 Dec has no previous close, 10–16 Dec have no source link, and Groww's previous close stayed 25,488.00 from
      23 Dec 02:44 to 24 Dec 07:50, FE-2)
-  5. one more story, chosen when 1–3 have run
+  5. evening-2026-12-21-v5 · banks' cash shortage before bulk deposit maturities (Mint) · declared in PR 655
 - Counting: every failed attempt, retry, correction, fallback and restart in the window; tokens over certified posts (undefined
   with none); cache reads once; provider waits apart; needs-repair, blocked or incomplete = not passed; failed stories stay listed.
 
@@ -58,6 +63,9 @@ evening post costs") and the leaks thread ("Find the next token and call leaks")
 | 1.3 | midday-2026-12-20-v2 from facts | build-20261225-121401 | PRs 636, 637 | a GitHub set-up failure (technical wait, re-ran), then stopped at the free dry run: slide 2 named no affected group. Nothing bought | 50,590 (54,318 over 1.1–1.3) | PR 643 (midday thread: reviewer checks a why can be the fact's cause; Vedanta's Friday date passes); PR 634 (patch 10, claims.owner patch 13, E-322) |
 | 1.4 | midday-2026-12-20-v2 from slides, creative kept | build-20261225-150142 | PRs 634, 640, 643 | stopped at slide words after 3 DeepSeek calls, about $0.001, no picture: the new promise check refused a true line on slide 5; a false line ("Shareholders in Lupin Ltd back a sale") passed | 6,088 (60,406 over 1.1–1.4) | midday thread fixes both on the saved replies |
 | 1.5 | midday-2026-12-20-v2 from slides (words settled by code, E-318) | build-20261225-153333 | PRs 644, 646 | desk PASS, reader 4, freshness PASS; stopped at certify on the likeness gate (the review wrote "upper band", the engine knows only "top") | 48,017 (108,423 over 1.1–1.5; Sonnet 45,015; $0.206) | midday thread E-319: band words, soft cover subjects held still under the words, the review's own line on the last slide |
+| 1.6 | midday-2026-12-20-v2, cover loop again + one look at slides 1, 2, 8 | build-20261225-163741 | E-319 | review failed: the Brazil affiliate point told on slides 1, 5 and 8; the reader guessed what "stays local" means | 10,483 Sonnet (118,906 over 1.1–1.6) | midday thread E-340, E-341: the last look's lines printed by code |
+| 1.7 | midday-2026-12-20-v2, nothing made again, one look at slides 1, 5, 8 | build-20261225-171242 | E-340, E-341 | desk PASS, reader 5; review failed on slide 8 repeating slides 1 and 5 (the reviewer was shown a follow-slide headline that is never printed) | 10,076 Sonnet (128,982 over 1.1–1.7; $0.206) | PR 657 (E-342); attempt 8 queued 18:09 IST |
+| 2.1 | evening-2026-12-21-v4 (Pernod Ricard India IPO papers) | build-20261225-181658 | main ff529032 (PRs 654, 655, 657 in) | running since 18:20 IST | — | — |
 
 Story 1 has used 5 attempts, so the 1.5-attempt average is already missed for V1. Merged during the window, each with free replay
 and full suite: 634 (leaks), 637 (midday), 640 (publish hold, E-246 class: premarket-2026-12-24 and every -vN of it stay unpublished),
