@@ -4,7 +4,8 @@
   "CLOSED": 32,
   "DEFERRED": 6,
   "IMPLEMENTED": 2,
-  "SUBMITTED": 2,
+  "REVIEWED": 1,
+  "SUBMITTED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2339,7 +2340,7 @@
    "title": "True facts about a SEBI rule are dropped since the owner of a figure is read from one article's names",
    "area": "engine/fig_meaning.py",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -2347,7 +2348,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T22:20:05+00:00",
-   "updated_at": "2026-12-25T22:20:05+00:00",
+   "updated_at": "2026-12-25T22:35:25+00:00",
    "revision": 1,
    "key": "826d244ff652dd9d",
    "files": {
@@ -2360,6 +2361,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T22:20:05+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-25T22:35:25+00:00",
+     "by": "account-1"
     }
    ]
   }
