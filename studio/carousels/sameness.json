@@ -260,7 +260,20 @@
     "top photo band of a blank sheet and fountain pen on a desk",
     "top photo band above headline and body",
     "photo band of gold coins, bars and chains in a tray",
-    "full-width photo in the upper half above headline and body"
+    "full-width photo in the upper half above headline and body",
+    "dancing performer waving a long metal ribbon atop a rolled coil, on the cover",
+    "flowing ribbon wave across the cover below the dek",
+    "top photo band over headline and body",
+    "trading screens desk photo in the top band",
+    "man checking phone on a street in the top band",
+    "candlestick chart monitor in the top band",
+    "stacked metal rods in the top band",
+    "painted performer waving a long metal ribbon atop a rolled coil, cover",
+    "close crop of a rolled metal coil in the upper picture band",
+    "photo band across the upper half above headline and body",
+    "trading monitors photo band",
+    "man checking his phone photo band",
+    "stacked metal rods photo band"
    ],
    "concepts": [
     "frame",
@@ -653,7 +666,9 @@
     "headline over two horizontal bars on a light ground (slide 2)",
     "picture strip above headline over three-row rate list (slide 3)",
     "numbered three-row list under the headline (slide 4)",
-    "numbered three-row list"
+    "numbered three-row list",
+    "headline over a two-row ruled list on a light ground",
+    "headline over a two-row list with hairline rules"
    ],
    "concepts": [
     "block",
@@ -1014,7 +1029,9 @@
     "giant numeral bleed with percent items beside the photo (slide 5)",
     "chairman character in a red face at a factory gate pallet",
     "thin water streams running down the gate face in a looping cover",
-    "water trickling down the gate face in a looping cover"
+    "water trickling down the gate face in a looping cover",
+    "small rectangular portrait photo centred below the list",
+    "small centred portrait photo below the list"
    ],
    "concepts": [
     "disc",
@@ -3492,7 +3509,8 @@
     "looping video cover over a photographic scene",
     "looping video cover over a miniature diorama",
     "looping video cover of water running down the gate",
-    "looping video cover over a studio still life"
+    "looping video cover over a studio still life",
+    "looping video cover of an illustrated scene"
    ],
    "concepts": [
     "cover",
@@ -9644,6 +9662,30 @@
     "pendant",
     "still"
    ]
+  },
+  "E1040": {
+   "name": "giant rolled metal coil, cropped by the frame, on slides 1 and 3",
+   "aliases": [],
+   "concepts": [
+    "coil",
+    "cropp",
+    "frame",
+    "giant",
+    "metal",
+    "roll"
+   ]
+  },
+  "E1041": {
+   "name": "text-only closing slide with logo lockup",
+   "aliases": [
+    "text-only follow slide with logo lockup"
+   ],
+   "concepts": [
+    "clos",
+    "lockup",
+    "logo",
+    "text-only"
+   ]
   }
  },
  "posts": {
@@ -11514,6 +11556,120 @@
     "narrow text column beside a tall photo of two women at a desk",
     "hand typing on a keyboard before market screens",
     "bangles and pendant chains arranged as a still life"
+   ]
+  },
+  "midday-2026-12-19-v2": {
+   "elements": [
+    "E005",
+    "E087",
+    "E090",
+    "E117",
+    "E149",
+    "E159",
+    "E165",
+    "E172",
+    "E319",
+    "E320",
+    "E343",
+    "E358",
+    "E411",
+    "E416",
+    "E418",
+    "E456",
+    "E484",
+    "E486",
+    "E487",
+    "E504",
+    "E505",
+    "E506",
+    "E520",
+    "E537",
+    "E541",
+    "E547",
+    "E557",
+    "E558",
+    "E563",
+    "E566",
+    "E567",
+    "E568",
+    "E582",
+    "E583",
+    "E611",
+    "E619",
+    "E654",
+    "E655",
+    "E719",
+    "E721",
+    "E748",
+    "E758",
+    "E760",
+    "E766",
+    "E770",
+    "E782",
+    "E789",
+    "E796",
+    "E837",
+    "E838",
+    "E839",
+    "E840",
+    "E849",
+    "E851",
+    "E856",
+    "E932",
+    "E939",
+    "E941",
+    "E944",
+    "E951",
+    "E953",
+    "E433",
+    "E039",
+    "E096",
+    "E018",
+    "E095",
+    "E106",
+    "E107",
+    "E113",
+    "E118",
+    "E249",
+    "E251",
+    "E308",
+    "E317",
+    "E482",
+    "E633",
+    "E634",
+    "E635",
+    "E636",
+    "E637",
+    "E638",
+    "E639",
+    "E640",
+    "E647",
+    "E750",
+    "E759",
+    "E761",
+    "E783",
+    "E785",
+    "E792",
+    "E806",
+    "E812",
+    "E814",
+    "E922",
+    "E924",
+    "E925",
+    "E927",
+    "E1041"
+   ],
+   "phrases": [
+    "painted performer waving a long metal ribbon atop a rolled coil, cover",
+    "looping video cover of an illustrated scene",
+    "close crop of a rolled metal coil in the upper picture band",
+    "photo band across the upper half above headline and body",
+    "headline over a two-row list with hairline rules",
+    "small centred portrait photo below the list",
+    "trading monitors photo band",
+    "man checking his phone photo band",
+    "stacked metal rods photo band",
+    "text-only follow slide with logo lockup"
    ]
   }
  }

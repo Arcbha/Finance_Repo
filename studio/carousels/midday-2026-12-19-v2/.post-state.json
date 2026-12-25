@@ -1,0 +1,137 @@
+{
+ "counts": {
+  "full": 2
+ },
+ "decisions": [
+  {
+   "at": "2026-12-25T03:54:41+00:00",
+   "req": "build-20261225-090143-midday-2026-12-19-v2",
+   "attempt": "51719276434.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  },
+  {
+   "at": "2026-12-25T03:56:33+00:00",
+   "req": "build-20261225-090143-midday-2026-12-19-v2",
+   "attempt": "51719276434.1",
+   "action": "full",
+   "why": "most slides changed (2, 3, 4, 5, 6, 7)",
+   "slides": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-25T03:55:39+00:00",
+   "req": "build-20261225-090143-midday-2026-12-19-v2",
+   "attempt": "51719276434.1",
+   "action": "full",
+   "slides": [],
+   "engine": "bcca9669c5a3",
+   "files": {
+    "01.mp4": "8b4078a8329f0d508b196a82c8266071699eb064d44f0cf39f5191159ccc8937",
+    "02.png": "1cc1684e51059bbf073469ab70b946771a2ecad68434bfed3563ab3f27459e9c",
+    "03.png": "d5e05820d6e1e0fd41af184bd1b4ab8d89cb4feb8e870456258db63607e66a7e",
+    "04.png": "8b77bbe2fad6ff5175b5c79cd7c63f7b2ea3b31a8ec8e9a24b81af8a9f054a10",
+    "05.png": "3a3b4387439214ce5d46555d40cdf933d3f91502e15e89a4fac29317e1117d20",
+    "06.png": "c634933996c9b883558a5954405b7de0f5377d81e20c36f973cabc2f7b1d8553",
+    "07.png": "f329a5b7a88ba7d3d979664c94bb012b72e5d444a76c7f4436fd59b4580cd3c9",
+    "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"
+   },
+   "blocking": [
+    {
+     "id": "s4-copy-desk",
+     "slide": 4,
+     "what": "desk: Replace the forced index-fund comparison with when the window shut, why, and when it reopens."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T03:57:33+00:00",
+   "req": "build-20261225-090143-midday-2026-12-19-v2",
+   "attempt": "51719276434.1",
+   "action": "full",
+   "slides": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "engine": "bcca9669c5a3",
+   "files": {
+    "01.mp4": "8b4078a8329f0d508b196a82c8266071699eb064d44f0cf39f5191159ccc8937",
+    "02.png": "7702644c1be56184d588a275b9d8906f4891d7af449f1085e4614cf06e64c9cd",
+    "03.png": "911c6121f8cca6908e4f113af055a74f1ed71bd0aa0aba632a5557d504a617ff",
+    "04.png": "80dfc51cee9990cd3028a060b6b4d7197a58a9ea90d24452e10c2437766bd096",
+    "05.png": "b5662c30e6898a39b62d98cddb6f85793d94475de93c4463714c8ae897697b67",
+    "06.png": "e69c057c33c2ca8f68c05f656ae99c7d234c03df4044c2cf3996e76f644f77e0",
+    "07.png": "1e47b67ab94582197cffd0e69e8a9fb9b4a32e4bd438d0a712b8fce27a2e401a",
+    "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"
+   },
+   "blocking": [
+    {
+     "id": "s4-copy-repeat",
+     "slide": 4,
+     "what": "Board to consider a share buyback is told twice (slides [4, 7]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: Stop dating the 33% fall to listing day, and give Vedanta Limited its full name."
+    },
+    {
+     "id": "s6-copy-desk",
+     "slide": 6,
+     "what": "desk: Drop the 30% figure, since a ₹349.80 close sits about 35% below ₹538. Date the close."
+    },
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: 33% has no confirmed fact: remove it"
+    },
+    {
+     "id": "s6-copy-desk",
+     "slide": 6,
+     "what": "desk: 30% has no confirmed fact: remove it"
+    }
+   ]
+  }
+ ],
+ "rounds": [
+  {
+   "at": "2026-12-25T03:56:33+00:00",
+   "req": "build-20261225-090143-midday-2026-12-19-v2",
+   "attempt": "51719276434.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: dek, rows rewritten in the review's own words",
+    "slide 4: dek, copy rewritten in the review's own words",
+    "slide 5: copy rewritten in the review's own words",
+    "slide 7: dek rewritten in the review's own words",
+    "slide 3: dek rewritten",
+    "slide 6: copy rewritten"
+   ],
+   "open": [],
+   "asked": true,
+   "files": {
+    "01.mp4": "8b4078a8329f0d508b196a82c8266071699eb064d44f0cf39f5191159ccc8937",
+    "02.png": "7702644c1be56184d588a275b9d8906f4891d7af449f1085e4614cf06e64c9cd",
+    "03.png": "911c6121f8cca6908e4f113af055a74f1ed71bd0aa0aba632a5557d504a617ff",
+    "04.png": "80dfc51cee9990cd3028a060b6b4d7197a58a9ea90d24452e10c2437766bd096",
+    "05.png": "b5662c30e6898a39b62d98cddb6f85793d94475de93c4463714c8ae897697b67",
+    "06.png": "e69c057c33c2ca8f68c05f656ae99c7d234c03df4044c2cf3996e76f644f77e0",
+    "07.png": "1e47b67ab94582197cffd0e69e8a9fb9b4a32e4bd438d0a712b8fce27a2e401a",
+    "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"
+   }
+  }
+ ]
+}

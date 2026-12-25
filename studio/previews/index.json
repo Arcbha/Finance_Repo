@@ -726,6 +726,121 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-19-v2",
+   "kind": "carousel",
+   "title": "Can index buying steady Vedanta Aluminium Metal?",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-19-v2/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-19-v2/01.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v2/02.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v2/03.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v2/04.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v2/05.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v2/06.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v2/07.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v2/08.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v2/out/08.png"
+    }
+   ],
+   "caption": "Funds could buy Vedanta Aluminium Metal without taking a view on the business.",
+   "rendered": "2026-12-25T03:56:33Z",
+   "created": "2026-12-24T14:43:05Z",
+   "postDate": "2026-12-19",
+   "coverOptions": {
+    "poster": "midday-2026-12-19-v2-cover",
+    "chosen": "a",
+    "why": "Option a asks the planner's question in one picture: a person trying to stay steady on aluminium. It has a human figure, a large and simple ribbon movement, and a clear field for the full company name. Option c has the sharper pun, but it is colder and depends on the reader noticing the ruler.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The balancing act",
+      "idea": "A performer balances on one foot on top of a huge aluminium coil, holding its loose end as a long silver ribbon. The metal is the stock, the wobble is the question: can index buying steady it?",
+      "beats": "Read the question, see the lone figure on the round coil, then follow the silver ribbon and feel that the balance could go either way.",
+      "src": "studio/posters/midday-2026-12-19-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Propped by the rule",
+      "idea": "A sagging sheet of aluminium is held up by one oversized ruler. Index funds buy because a rule tells them to, so the prop is literally a rule.",
+      "beats": "See the metal sag, notice that a ruler is holding it, then read the $320 million line underneath.",
+      "src": "studio/posters/midday-2026-12-19-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "slide 6 · desk: Drop the 30% figure, since a ₹349.80 close sits about 35% below ₹538. Date the close.",
+    "slide 7 · reader: “Shareholders still await the meeting”: Read on 25 December, the 22 December meeting has already passed, so I don't know what was decided.",
+    "slide 7 · repeat: Board to consider a share buyback told on slides [4, 7]: Slide 7 adds the meeting and announcement dates, but the main point that the board will consider a buyback was already told o"
+   ],
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 1.5
+     }
+    },
+    "tokens": {
+     "input": 8,
+     "output": 12935,
+     "cache_read": 0,
+     "cache_write": 42115,
+     "total": 55058
+    },
+    "minutes": 1.5,
+    "failovers": 0,
+    "finished": "2026-12-25T03:57:27+00:00",
+    "kind": "midday",
+    "total_pct": 3.0,
+    "runs": 2
+   }
+  },
+  {
    "slug": "midday-2026-12-17-v2",
    "kind": "carousel",
    "title": "Manappuram Finance lends against gold that moves",
@@ -1668,124 +1783,6 @@
     "finished": "2026-12-19T18:20:41+00:00",
     "kind": "evening"
    }
-  },
-  {
-   "slug": "midday-2026-12-19",
-   "kind": "carousel",
-   "title": "Vedanta Aluminium Metal joins a FTSE Russell index, 33% down in 2026",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "video",
-     "src": "studio/previews/carousels/midday-2026-12-19/01.mp4",
-     "poster": "studio/previews/carousels/midday-2026-12-19/01.jpg",
-     "full": "studio/carousels/midday-2026-12-19/out/01.mp4"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19/02.jpg",
-     "full": "studio/carousels/midday-2026-12-19/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19/03.jpg",
-     "full": "studio/carousels/midday-2026-12-19/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19/04.jpg",
-     "full": "studio/carousels/midday-2026-12-19/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19/05.jpg",
-     "full": "studio/carousels/midday-2026-12-19/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19/06.jpg",
-     "full": "studio/carousels/midday-2026-12-19/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19/07.jpg",
-     "full": "studio/carousels/midday-2026-12-19/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19/08.jpg",
-     "full": "studio/carousels/midday-2026-12-19/out/08.png"
-    }
-   ],
-   "caption": "Vedanta Aluminium's shares are down about 33% in 2026 and join a FTSE Russell global index. Nuvama estimates ~$320 million of index-fund buying. Board meets 22 December on a buyback.",
-   "rendered": "2026-12-19T09:10:02Z",
-   "created": "2026-12-19T07:08:17Z",
-   "postDate": "2026-12-19",
-   "coverOptions": {
-    "poster": "midday-2026-12-19-cover",
-    "chosen": "a",
-    "why": "Option a keeps the editor's bookmark hand (brush ink on cold aluminium ground) and puts the literal event on screen: the chairman holding the ingot while the claim says the shares fell 33% and index funds must still buy. Option c is colder and clearer about the mechanism but carries no face.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The red-faced chairman",
-      "idea": "Anil Agarwal, reimagined in the editor's brush hand, holds one aluminium ingot against flat cold aluminium ground.",
-      "beats": "the editor's brush hand on cold aluminium, the chairman's face and the ingot he holds; the claim sits on plain ground",
-      "src": "studio/posters/midday-2026-12-19-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The index board takes a new name",
-      "idea": "A split-flap departure board with one row mid-flip and a red lamp lit beside it.",
-      "beats": "wholly new medium: a real split-flap departure board, one row mid-flip with a red lamp lit",
-      "src": "studio/posters/midday-2026-12-19-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 16.0,
-    "weekly_pct": 2.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 16.0,
-      "weekly_pct": 2.0,
-      "minutes": 43.5
-     }
-    },
-    "tokens": {
-     "input": 96,
-     "output": 26804,
-     "cache_read": 4014582,
-     "cache_write": 252765,
-     "total": 4294247
-    },
-    "minutes": 43.5,
-    "failovers": 0,
-    "finished": "2026-12-19T09:15:50+00:00",
-    "kind": "revise",
-    "total_pct": 37.0,
-    "runs": 2
-   },
-   "state": "needs-repair",
-   "issues": [
-    "Script rulebook · rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “Nuvama's $320 million is an estimate, not a disclosed number”; rulebook: the `REHOOK 2` sentence isn't in the",
-    "Type case · 8: 'Vedanta Aluminium joins a FTSE Russell i'; 7: 'Also ahead: the FTSE Russell inclusion d'; 8: 'Vedanta Aluminium joins a FTSE Russell i'",
-    "Type ladder · slide 1: 116px 'Vedanta fell 33%. Index ', 34px 'Index-fund weight is not'",
-    "Spacing · slide 1: text outside the safe area (72–1020 px of 1080) — “Vedanta fell 33%.”: rewrap or shorten",
-    "Edition copy · slide 2: numbers outside fact ['15', '2025', '31']; slide 2: comparison labels or bar widths differ from rows; slide 3: name the affected group (who) in the headline, dek or copy; slide",
-    "Follow on slide 3 · slide 3 has no `followCarrier` (the object the \"Follow The Rupee Magazine\" line sits on or in — a tag, a stamp, a ticket; a plain sentence footer is V-01)",
-    "Sameness review · review is older than the latest render — review again"
-   ]
   },
   {
    "slug": "postmarket-2026-12-18",
