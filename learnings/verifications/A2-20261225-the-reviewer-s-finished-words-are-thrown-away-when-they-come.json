@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-the-reviewer-s-finished-words-are-thrown-away-when-they-come",
+ "history": [
+  {
+   "at": "2026-12-25T19:28:21+00:00",
+   "status": "VERIFIED",
+   "main_commit": "43fa35e6ebcf50f20afae5ca4defc4586f92a210",
+   "reason": "Offline, actual saved review: the two-line correction for midday-2026-12-19-v2 slide 5 is refused on ed020ec8 and printed on this commit. 48 other saved corrections give the same result on both (19 printed, 25 already there, 4 refused), on slides in their final state. Limit: code then shortens the words to fit and drops the second sentence. Measured saving: none yet, no later paid build has used it.",
+   "after": 3
+  }
+ ]
+}
