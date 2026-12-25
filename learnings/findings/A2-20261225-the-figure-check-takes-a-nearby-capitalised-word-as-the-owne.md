@@ -7,11 +7,11 @@ category: reliability and financial accuracy
 main_commit: e9aec78e
 status: open
 created: 2026-12-25T18:04:38+00:00
-updated: 2026-12-25T19:01:42+00:00
-revision: 3
+updated: 2026-12-25T19:32:27+00:00
+revision: 4
 related: A1-20261225-company-owner-check-from-one-list-of-entities-per-article
 ---
-Revision 3, with a tested patch. Answers the assignment A1-20261225-company-owner-check-from-one-list-of-entities-per-article.
+**This is the finished answer, ready to judge.** The decision of 19:11 UTC waited for it, but the tested patch was already attached. Revision 4 adds the full suite on newer main. It answers the assignment A1-20261225-company-owner-check-from-one-list-of-entities-per-article.
 
 ## Problem
 `fig_meaning` decides whose figure it is from nearby capitalised words. True facts are dropped, and some facts given to the wrong owner pass.
@@ -51,6 +51,6 @@ It replaces `subject_near`. No ignore list was extended. It has one short list o
 - In a very short article a person named just before "the company" can still pass as the owner.
 - I tuned on the first two rows, so trust the third row most.
 ## Offline test results
-13 new cases. Six fail on main and all pass with the patch. True facts newly refused: none. Full engine suite on e9aec78e: 1,754 passed, 3 skipped, 1 failed. The one failure, `test_cover_spacing_catches_overlap`, comes from linked folders in my copy and is there without the patch.
+13 new cases. Six fail on main and all pass with the patch. True facts newly refused: none. Full engine suite on e9aec78e: 1,754 passed, 3 skipped, 1 failed. The one failure, `test_cover_spacing_catches_overlap`, comes from linked folders in my copy and is there without the patch. In a second, separate copy on 43fa35e6, with `article-letters.patch` applied first, the full suite gives 1,858 passed, 3 skipped, no failure. The patch also applies alone to 43fa35e6.
 ## Related
-E-220, E-236, E-237, E-262, E-322, E-370. Works beside "A right figure with one wrong word beside it passes"; both change `fact_pack.check` in different places.
+E-220, E-236, E-237, E-262, E-322, E-370. Works beside "A right figure with one wrong word beside it passes"; both change `fact_pack.check` in different places. Apply after A2-20261225-a-true-fact-is-dropped-when-it-uses-an-article-s-abbreviatio when both are taken.
