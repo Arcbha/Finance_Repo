@@ -280,7 +280,7 @@ def set_right(s, pack):
                 s["fact"] += ("" if " · values " in s["fact"] else " · values") + " " + n
             else:
                 s["worked"] = sorted({*(s.get("worked") or []), n})
-    out += planned(s, fact)
+    out += planned(s, fact) + companys_own(s)
     for k in ("copy", "bullets"):
         for i, x in enumerate(s[k] if isinstance(s.get(k), list) else []):
             if x and (new := right_span(x, every)) not in ("", x):
@@ -330,6 +330,26 @@ def not_roundabout(slides):
         count.setdefault((m[1], m[2]), []).append(m)
     return {pair for pair, ms in count.items() if len(ms) >= 3 and facts.strip() and f"{pair[0]}'s {pair[1]}".lower() not in facts
             and pair[1] not in facts}
+
+
+NOT_THEIRS = re.compile(r"\b(?:[Ii]ts |[Tt]he |[A-Z]\w+(?:[’']s)? )?(?:(?:[Ss]hare|[Ss]tock)?holders|[Ii]nvestors|[Oo]wners) (?:got|received|earned|made|took home) "
+                        r"(₹[\d.,]+(?: (?:lakh )?crore| lakh)?) (?:in|of|as) (?:reported )?((?:[a-z-]+ )?(?:revenue|sales|turnover)|net (?:profit|income))\b")
+
+
+def companys_own(s):
+    """"Its shareholders got ₹4,889 crore in reported revenue": revenue and profit are the company's, nobody was paid them. The line had to
+    name its readers and gave them the company's sales (evening-2026-12-24-v2, E-436) → [what changed]"""
+    out = []
+    for box, k in [(s, k) for k in ("heading", "dek") if isinstance(s.get(k), str)] + [
+            (s[k], i) for k in ("copy", "bullets", "items") if isinstance(s.get(k), list) for i, x in enumerate(s[k]) if isinstance(x, str)]:
+        new = NOT_THEIRS.sub(lambda m: ("The company" if not m.start() or m.string[:m.start()].rstrip()[-1:] in ".!?" else "the company") + f" reported {m[1]} in {m[2]}", box[k])
+        if new != box[k]:
+            out.append(f"“{box[k]}” gives the company's own figure to its owners: “{new}”")
+            box[k] = new
+            s["whoTold"] = True                        # the group it named by force stands on the other slides (edition.copy_errors)
+            if box is s and (s.get("lockedCopy") or {}).get(k):
+                s["lockedCopy"][k] = new
+    return out
 
 
 def described_once(spec, todo=None):
