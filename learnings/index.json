@@ -210,12 +210,14 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T18:04:38+00:00",
-   "updated_at": "2026-12-25T18:04:38+00:00",
-   "revision": 1,
-   "key": "48c2dda17f983c01",
+   "updated_at": "2026-12-25T18:06:07+00:00",
+   "revision": 2,
+   "key": "cdb9262a3f30669a",
    "files": {
     "benchmarks": [
-     "benchmarks/A2-20261225-the-figure-check-takes-a-nearby-capitalised-word-as-the-owne/ownership_results.json"
+     "benchmarks/A2-20261225-the-figure-check-takes-a-nearby-capitalised-word-as-the-owne/altered_owner.py",
+     "benchmarks/A2-20261225-the-figure-check-takes-a-nearby-capitalised-word-as-the-owne/ownership_results.json",
+     "benchmarks/A2-20261225-the-figure-check-takes-a-nearby-capitalised-word-as-the-owne/true_facts_refused.py"
     ]
    },
    "events": [

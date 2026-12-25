@@ -7,8 +7,8 @@ category: reliability and financial accuracy
 main_commit: 288d2650
 status: open
 created: 2026-12-25T18:04:38+00:00
-updated: 2026-12-25T18:04:38+00:00
-revision: 1
+updated: 2026-12-25T18:06:07+00:00
+revision: 2
 ---
 ## Problem
 `fig_meaning` decides whose figure it is from nearby capitalised words. This fails in both directions: true facts are dropped, and some facts given to the wrong owner pass.
