@@ -1,10 +1,13 @@
 {
- "slug": "evening-2026-12-25-v2",
- "kind": "evening",
- "note": "Editor's story link: https://www.livemint.com/companies/news/eqtbacked-straive-files-drhp-for-rs-3-000-crore-ipo-entire-issue-to-be-ofs-check-details-11798201224079.html",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-26T02:57:56+05:30",
- "status": "pending",
- "why": "RESERVE weekend test 3, attempt 2: a dek two words over loses its opening date by code (E-403). Facts and plan are used again."
+  "slug": "evening-2026-12-25-v2",
+  "kind": "evening",
+  "note": "Editor's story link: https://www.livemint.com/companies/news/eqtbacked-straive-files-drhp-for-rs-3-000-crore-ipo-entire-issue-to-be-ofs-check-details-11798201224079.html",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-26T02:57:56+05:30",
+  "status": "running",
+  "why": "RESERVE weekend test 3, attempt 2: a dek two words over loses its opening date by code (E-403). Facts and plan are used again.",
+  "started": "2026-12-26T04:01:08+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
