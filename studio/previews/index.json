@@ -772,7 +772,7 @@
    "kind": "carousel",
    "title": "JPMorgan cuts Manappuram Finance rating to Neutral",
    "theme": "",
-   "audit": "FAIL",
+   "audit": "PASS",
    "slides": [
     {
      "type": "video",
@@ -817,7 +817,7 @@
     }
    ],
    "caption": "Gold can bounce today and still leave gold-loan lenders with less room to recover their money.",
-   "rendered": "2026-12-25T12:02:24Z",
+   "rendered": "2026-12-25T13:04:31Z",
    "created": "2026-12-24T13:32:08Z",
    "postDate": "2026-12-17",
    "coverOptions": {
@@ -876,11 +876,7 @@
    },
    "state": "needs-repair",
    "issues": [
-    "Pending review: cover motion",
-    "Pending review: visual freshness",
-    "slide 3: ‘Gold rose today, helping Manappuram Finance borrowers’ — The slide says their pledged gold is worth more, but not what they gain from that. I had t",
-    "slides [3, 3]: helping Manappuram Finance borrowers / This helps gold borrowers told twice",
-    "reader score 3 < 4"
+    "fresh reader: slide 1: ‘rating to Neutral’ — At this point I did not know what Neutral or Overweight means for the stock; it is only ex"
    ]
   },
   {

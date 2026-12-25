@@ -88,3 +88,25 @@ Why: Figures, date and company name match the pack, and the slide 1 wording conc
 Cold read: FAIL — 4 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-25T13:03:33+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 93c0281df6d49456
+
+
+Why: Slide 3's figures and date match F05, and the rewritten dek explains how dearer gold helps borrowers.
+Cold read: FAIL — 2 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-25T13:04:52+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 7dbe244be509990f
+
+
+Why: The rewritten dek settles the unclear auction line, and the figures and date match F05.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix

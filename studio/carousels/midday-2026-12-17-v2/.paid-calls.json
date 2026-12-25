@@ -535,33 +535,48 @@
  "repair-round-0ff7585ee41960c90986": {
   "step": "repair-round",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T12:00:25+00:00",
   "req": "build-20261225-171342-midday-2026-12-17-v2",
-  "attempt": "51781225891.1",
+  "attempt": "51781225891.1"
+ },
+ "recheck-81172bb53cc6656926e3": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-25T12:02:25+00:00",
+  "req": "build-20261225-171342-midday-2026-12-17-v2",
+  "attempt": "51781225891.1"
+ },
+ "repair-round-f0b90040439b374c3e34": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T13:01:50+00:00",
+  "req": "build-20261225-180827-midday-2026-12-17-v2",
+  "attempt": "51788618121.1",
   "reply": [
    {
     "1": {
      "set": {
       "claim": [
        "JPMorgan cuts",
+       "rating on",
        "Manappuram",
-       "Finance",
-       "rating to *Neutral*"
+       "Finance"
       ],
       "dek": [
-       "JPMorgan lowered Manappuram Finance's",
-       "rating, a downgrade from Overweight."
+       "JPMorgan lowered its view of Manappuram Finance, no longer expecting it to beat its peers."
       ]
      },
-     "why": "The dek now says the move is a downgrade, so readers need not guess what Neutral means, and the claim still names JPMorgan, Manappuram Finance and Neutral."
+     "why": "Removes the unexplained ratings jargon while keeping the company name, the cut and the meaning."
     }
    },
    {
-    "input_tokens": 428,
+    "input_tokens": 442,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 384,
-    "output_tokens": 95,
+    "output_tokens": 74,
     "service_tier": "standard",
     "output_tokens_details": {
      "thinking_tokens": 0,
@@ -570,18 +585,26 @@
    }
   ]
  },
- "recheck-81172bb53cc6656926e3": {
+ "recheck-81831b17bae701f13393": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-25T13:03:06+00:00",
+  "req": "build-20261225-180827-midday-2026-12-17-v2",
+  "attempt": "51788618121.1"
+ },
+ "recheck-b27175a02af058b57b24": {
   "step": "recheck",
   "provider": "claude-sonnet",
   "status": "answered",
-  "at": "2026-12-25T12:02:25+00:00",
-  "req": "build-20261225-171342-midday-2026-12-17-v2",
-  "attempt": "51781225891.1",
+  "at": "2026-12-25T13:04:32+00:00",
+  "req": "build-20261225-180827-midday-2026-12-17-v2",
+  "attempt": "51788618121.1",
   "reply": {
    "model": "sonnet",
    "results": [
-    "{\"what\": \"On 17 December, JPMorgan downgraded Manappuram Finance, a gold-loan lender, from Overweight to Neutral, while gold rose 1.7% that day.\", \"why\": \"JPMorgan sees slower growth ahead, as expected weaker gold prices could hurt gold-loan lenders' loan growth, margins, repayments and the cover from pledged gold.\", \"soWhat\": \"As an investor, I should be more cautious about Manappuram and other gold-loan stocks, because JPMorgan now expects Manappuram only to match its peers and one day's rise in gold does not change its weaker price forecast.\", \"confusions\": [{\"slide\": 1, \"line\": \"rating to Neutral\", \"why\": \"At this point I did not know what Neutral or Overweight means for the stock; it is only explained on slide 4.\"}, {\"slide\": 3, \"line\": \"Gold rose today, helping Manappuram Finance borrowers\", \"why\": \"The slide says their pledged gold is worth more, but not what they gain from that. I had to guess whether they can borrow more or are less likely to have their gold auctioned.\"}], \"repeats\": [{\"slides\": [3, 3], \"figure\": \"helping Manappuram Finance borrowers / This helps gold borrowers\", \"why\": \"The line under the headline says again that borrowers are helped before adding anything new.\"}], \"score\": 3}",
-    "{\"desk\":{\"figures\":[{\"slide\":3,\"figure\":\"1.7%\",\"fact\":\"F05\",\"ok\":true},{\"slide\":3,\"figure\":\"₹1,26,494 per 10 grams\",\"fact\":\"F05\",\"ok\":true},{\"slide\":3,\"figure\":\"17 December 2026\",\"fact\":\"F05\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":3,\"set\":{\"dek\":\"For gold borrowers, costlier pledged gold can ease the risk of auction. JPMorgan still expects weaker prices.\"}}],\"slide3\":\"A gold jhumka sits upright on the magenta cushion in a close, warm-toned band above the headline and text, with every line reading in full.\",\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures, date and company name match the pack, and the slide 1 wording concern is settled.\"},\"motion\":{\"review\":\"pass: The cushion gently swells and sinks with the earring riding on it, while backdrop and text stay still.\"}}"
+    "{\"what\": \"JPMorgan downgraded Manappuram Finance from Overweight to Neutral, although gold rose 1.7% on 17 December, which helps its borrowers for now.\", \"why\": \"JPMorgan expects weaker gold prices, which could slow gold-loan lenders' growth, squeeze their lending margins, hurt repayments and leave pledged gold covering less of each loan.\", \"soWhat\": \"If I hold Manappuram or other gold-loan shares, one day's rise in gold does not remove the risk JPMorgan sees from falling prices and slower growth.\", \"confusions\": [], \"repeats\": [], \"score\": 5}",
+    "{\"desk\":{\"figures\":[{\"slide\":3,\"figure\":\"1.7%\",\"fact\":\"F05\",\"ok\":true},{\"slide\":3,\"figure\":\"₹1,26,494 per 10 grams\",\"fact\":\"F05\",\"ok\":true},{\"slide\":3,\"figure\":\"17 December 2026\",\"fact\":\"F05\",\"ok\":true}],\"fixes\":[],\"clearer\":[],\"slide3\":\"A gold jhumka over a magenta cushion sits above the headline, dek, price line and follow footer, all reading in full.\",\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"The rewritten dek settles the unclear auction line, and the figures and date match F05.\"}}"
    ],
    "usage": [
     {
@@ -589,15 +612,15 @@
       {
        "tokens": {
         "input": 4,
-        "output": 3525,
+        "output": 1534,
         "cache_read": 0,
-        "cache_write": 10523,
-        "total": 14052
+        "cache_write": 7893,
+        "total": 9431
        },
        "turns": 2,
        "requests": 2,
-       "session_pct": 0.0,
-       "minutes": 0.4,
+       "session_pct": 1.0,
+       "minutes": 0.2,
        "account": "main",
        "outcome": "ok"
       }

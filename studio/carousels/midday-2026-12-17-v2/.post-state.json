@@ -2,7 +2,7 @@
  "counts": {
   "full": 3,
   "reuse": 2,
-  "changed": 2
+  "changed": 4
  },
  "decisions": [
   {
@@ -88,6 +88,26 @@
    ],
    "own": [
     7
+   ]
+  },
+  {
+   "at": "2026-12-25T13:03:05+00:00",
+   "req": "build-20261225-180827-midday-2026-12-17-v2",
+   "attempt": "51788618121.1",
+   "action": "changed",
+   "why": "slides 3 changed since the last look",
+   "slides": [
+    3
+   ]
+  },
+  {
+   "at": "2026-12-25T13:04:32+00:00",
+   "req": "build-20261225-180827-midday-2026-12-17-v2",
+   "attempt": "51788618121.1",
+   "action": "changed",
+   "why": "slides 3 changed since the last look",
+   "slides": [
+    3
    ]
   }
  ],
@@ -270,6 +290,48 @@
      "what": "helping Manappuram Finance borrowers / This helps gold borrowers is told twice (slides [3, 3]): remove it here and say something new from the slide's facts"
     }
    ]
+  },
+  {
+   "at": "2026-12-25T13:03:33+00:00",
+   "req": "build-20261225-180827-midday-2026-12-17-v2",
+   "attempt": "51788618121.1",
+   "action": "changed",
+   "slides": [
+    3
+   ],
+   "engine": "fb6bf3f2485e",
+   "files": {
+    "01.mp4": "5ef4ebb0d998dc81a00669b265f5880bc72e5b7a927881563c46fe1a4cf83591",
+    "02.png": "9fc1fcba800a332a8050cffcb139d17c8cf94696f62d181d57435562a1c75ccc",
+    "03.png": "8dda6fb9214f853dcffbc3b73a1b964661b207013f690edd92b5544382e6fd7a",
+    "04.png": "13e36539a9a26a23dd594465beabb0b76564a5a15a215d868406ff12df893d6a",
+    "05.png": "57a0a82f8d3a5c8afdc554a947f9e4e6c73276f6c814195c25773a482cec4fa9",
+    "06.png": "856c69963d094902863ffa700ddc30ab8d1b36ed50039e910d5a4d115e9132ce",
+    "07.png": "a57f88dc0a511945888484868c06c30f2847b91216e2474e4e5da1405cba37c9",
+    "08.png": "a626a23629ef3de13cded98771080d58b052ea4a422c550889e0da3241cc10cb"
+   },
+   "blocking": []
+  },
+  {
+   "at": "2026-12-25T13:04:52+00:00",
+   "req": "build-20261225-180827-midday-2026-12-17-v2",
+   "attempt": "51788618121.1",
+   "action": "changed",
+   "slides": [
+    3
+   ],
+   "engine": "fb6bf3f2485e",
+   "files": {
+    "01.mp4": "5ef4ebb0d998dc81a00669b265f5880bc72e5b7a927881563c46fe1a4cf83591",
+    "02.png": "9fc1fcba800a332a8050cffcb139d17c8cf94696f62d181d57435562a1c75ccc",
+    "03.png": "a224919d76647790e575d041b49e2ad0a1893d820c36cfc00f5bc1746178779e",
+    "04.png": "13e36539a9a26a23dd594465beabb0b76564a5a15a215d868406ff12df893d6a",
+    "05.png": "57a0a82f8d3a5c8afdc554a947f9e4e6c73276f6c814195c25773a482cec4fa9",
+    "06.png": "856c69963d094902863ffa700ddc30ab8d1b36ed50039e910d5a4d115e9132ce",
+    "07.png": "a57f88dc0a511945888484868c06c30f2847b91216e2474e4e5da1405cba37c9",
+    "08.png": "a626a23629ef3de13cded98771080d58b052ea4a422c550889e0da3241cc10cb"
+   },
+   "blocking": []
   }
  ],
  "rounds": [
@@ -368,6 +430,48 @@
     "01.mp4": "5ef4ebb0d998dc81a00669b265f5880bc72e5b7a927881563c46fe1a4cf83591",
     "02.png": "9fc1fcba800a332a8050cffcb139d17c8cf94696f62d181d57435562a1c75ccc",
     "03.png": "9d45f92310269321761411a19427ddcf8568e4c0879e03f93f942177ad616989",
+    "04.png": "13e36539a9a26a23dd594465beabb0b76564a5a15a215d868406ff12df893d6a",
+    "05.png": "57a0a82f8d3a5c8afdc554a947f9e4e6c73276f6c814195c25773a482cec4fa9",
+    "06.png": "856c69963d094902863ffa700ddc30ab8d1b36ed50039e910d5a4d115e9132ce",
+    "07.png": "a57f88dc0a511945888484868c06c30f2847b91216e2474e4e5da1405cba37c9",
+    "08.png": "a626a23629ef3de13cded98771080d58b052ea4a422c550889e0da3241cc10cb"
+   }
+  },
+  {
+   "at": "2026-12-25T13:03:05+00:00",
+   "req": "build-20261225-180827-midday-2026-12-17-v2",
+   "attempt": "51788618121.1",
+   "stage": "review",
+   "fixed": [
+    "slide 3: dek rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": true,
+   "files": {
+    "01.mp4": "5ef4ebb0d998dc81a00669b265f5880bc72e5b7a927881563c46fe1a4cf83591",
+    "02.png": "9fc1fcba800a332a8050cffcb139d17c8cf94696f62d181d57435562a1c75ccc",
+    "03.png": "8dda6fb9214f853dcffbc3b73a1b964661b207013f690edd92b5544382e6fd7a",
+    "04.png": "13e36539a9a26a23dd594465beabb0b76564a5a15a215d868406ff12df893d6a",
+    "05.png": "57a0a82f8d3a5c8afdc554a947f9e4e6c73276f6c814195c25773a482cec4fa9",
+    "06.png": "856c69963d094902863ffa700ddc30ab8d1b36ed50039e910d5a4d115e9132ce",
+    "07.png": "a57f88dc0a511945888484868c06c30f2847b91216e2474e4e5da1405cba37c9",
+    "08.png": "a626a23629ef3de13cded98771080d58b052ea4a422c550889e0da3241cc10cb"
+   }
+  },
+  {
+   "at": "2026-12-25T13:04:31+00:00",
+   "req": "build-20261225-180827-midday-2026-12-17-v2",
+   "attempt": "51788618121.1",
+   "stage": "review",
+   "fixed": [
+    "slide 3: dek rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "5ef4ebb0d998dc81a00669b265f5880bc72e5b7a927881563c46fe1a4cf83591",
+    "02.png": "9fc1fcba800a332a8050cffcb139d17c8cf94696f62d181d57435562a1c75ccc",
+    "03.png": "a224919d76647790e575d041b49e2ad0a1893d820c36cfc00f5bc1746178779e",
     "04.png": "13e36539a9a26a23dd594465beabb0b76564a5a15a215d868406ff12df893d6a",
     "05.png": "57a0a82f8d3a5c8afdc554a947f9e4e6c73276f6c814195c25773a482cec4fa9",
     "06.png": "856c69963d094902863ffa700ddc30ab8d1b36ed50039e910d5a4d115e9132ce",

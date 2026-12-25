@@ -1,33 +1,19 @@
 {
-  "export": "7f8aca24b4f735a4add581e5a4771baefb1a6f8872bc75a39c4a35c5042146eb",
+  "export": "7dbe244be509990f935643a1ec321cc9a3f08e3b614f47b958888896d1a0c350",
   "reader": "sonnet",
-  "at": "2026-12-25T12:02:58+00:00",
-  "what": "On 17 December, JPMorgan downgraded Manappuram Finance, a gold-loan lender, from Overweight to Neutral, while gold rose 1.7% that day.",
-  "why": "JPMorgan sees slower growth ahead, as expected weaker gold prices could hurt gold-loan lenders' loan growth, margins, repayments and the cover from pledged gold.",
-  "soWhat": "As an investor, I should be more cautious about Manappuram and other gold-loan stocks, because JPMorgan now expects Manappuram only to match its peers and one day's rise in gold does not change its weaker price forecast.",
-  "score": 3,
+  "at": "2026-12-25T13:04:49+00:00",
+  "what": "JPMorgan downgraded Manappuram Finance from Overweight to Neutral, although gold rose 1.7% on 17 December, which helps its borrowers for now.",
+  "why": "JPMorgan expects weaker gold prices, which could slow gold-loan lenders' growth, squeeze their lending margins, hurt repayments and leave pledged gold covering less of each loan.",
+  "soWhat": "If I hold Manappuram or other gold-loan shares, one day's rise in gold does not remove the risk JPMorgan sees from falling prices and slower growth.",
+  "score": 5,
   "confusions": [
     {
       "slide": 1,
       "line": "rating to Neutral",
       "why": "At this point I did not know what Neutral or Overweight means for the stock; it is only explained on slide 4."
-    },
-    {
-      "slide": 3,
-      "line": "Gold rose today, helping Manappuram Finance borrowers",
-      "why": "The slide says their pledged gold is worth more, but not what they gain from that. I had to guess whether they can borrow more or are less likely to have their gold auctioned."
     }
   ],
-  "repeats": [
-    {
-      "slides": [
-        3,
-        3
-      ],
-      "figure": "helping Manappuram Finance borrowers / This helps gold borrowers",
-      "why": "The line under the headline says again that borrowers are helped before adding anything new."
-    }
-  ],
+  "repeats": [],
   "desk": {
     "rule": "I checked the cover payoff hardest; slide 1 omits the downgrade that slide 4 reveals.",
     "figures": [
@@ -69,18 +55,11 @@
       }
     ],
     "fixes": [],
-    "clearer": [
-      {
-        "slide": 3,
-        "set": {
-          "dek": "For gold borrowers, costlier pledged gold can ease the risk of auction. JPMorgan still expects weaker prices."
-        }
-      }
-    ],
-    "slide3": "A gold jhumka sits upright on the magenta cushion in a close, warm-toned band above the headline and text, with every line reading in full.",
+    "clearer": [],
+    "slide3": "A gold jhumka over a magenta cushion sits above the headline, dek, price line and follow footer, all reading in full.",
     "voice": "PASS",
     "verdict": "PASS",
-    "why": "Figures, date and company name match the pack, and the slide 1 wording concern is settled."
+    "why": "The rewritten dek settles the unclear auction line, and the figures and date match F05."
   },
   "freshness": {
     "elements": [
@@ -98,23 +77,16 @@
     "verdict": "PASS",
     "why": "The cushioned earring and photo-led bands read clearly differently from the recent illustrated and text-card posts."
   },
-  "motion": {
-    "review": "pass: The cushion gently swells and sinks with the earring riding on it, while backdrop and text stay still."
-  },
   "recheck": {
     "slides": [
-      1,
       3
     ],
-    "own": [
-      7
-    ],
-    "first": "062bcfc0c55f671a"
+    "first": "93c0281df6d49456"
   },
   "files": {
     "01.mp4": "5ef4ebb0d998dc81a00669b265f5880bc72e5b7a927881563c46fe1a4cf83591",
     "02.png": "9fc1fcba800a332a8050cffcb139d17c8cf94696f62d181d57435562a1c75ccc",
-    "03.png": "9d45f92310269321761411a19427ddcf8568e4c0879e03f93f942177ad616989",
+    "03.png": "a224919d76647790e575d041b49e2ad0a1893d820c36cfc00f5bc1746178779e",
     "04.png": "13e36539a9a26a23dd594465beabb0b76564a5a15a215d868406ff12df893d6a",
     "05.png": "57a0a82f8d3a5c8afdc554a947f9e4e6c73276f6c814195c25773a482cec4fa9",
     "06.png": "856c69963d094902863ffa700ddc30ab8d1b36ed50039e910d5a4d115e9132ce",
