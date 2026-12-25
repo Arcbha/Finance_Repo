@@ -1,16 +1,21 @@
 {
-  "export": "194706a16dd8177b119da784e6a92de146dee4dfd44d9a6f393f9a6dd2e012f1",
+  "export": "dd4e86157b0f493e9dd61b01cedaf2a2a3166a95e9b9e5b6f215f0af87171913",
   "reader": "sonnet",
-  "at": "2026-12-25T18:22:08+00:00",
-  "what": "On 16 December, the yield on India's government bond due in 2036 rose about 0.02 percentage points to 7.2115%, which means its price fell.",
-  "why": "The slides give no cause for the rise in yield; slide 4 only explains that yields rise when bond prices fall.",
-  "soWhat": "If I already own this bond, or possibly a bond fund holding it, my investment is now worth slightly less.",
-  "score": 4,
+  "at": "2026-12-25T21:12:25+00:00",
+  "what": "The yield on India's government bond maturing in 2036 rose about 0.02 percentage points to 7.2115% on 16 December, ending recent bond gains.",
+  "why": "The slide says oil prices and US bond yields rebounded, though it does not explain how either pushes up the Indian yield.",
+  "soWhat": "If I hold this bond, or possibly a bond fund that owns it, my holding is probably worth a little less, even though the slide calls the yield the return.",
+  "score": 3,
   "confusions": [
     {
       "slide": 4,
-      "line": "India's 2036 government bond",
-      "why": "The slide never says what 2036 refers to, so I had to guess it is the year the loan is repaid."
+      "line": "Indian bondholders lose value as 2036 bond yield rises",
+      "why": "The next line says the yield is the return, so I could not see why a higher return makes holders lose value. The slide never says that bond prices fall when yields rise, and that only appears on slide 8."
+    },
+    {
+      "slide": 4,
+      "line": "Oil and US bond yields rebounded, ending recent bond gains.",
+      "why": "I had to guess why dearer oil or higher US yields would hurt Indian government bonds."
     }
   ],
   "repeats": [
@@ -87,12 +92,6 @@
       },
       {
         "slide": 4,
-        "figure": "16 December",
-        "fact": "F11",
-        "ok": true
-      },
-      {
-        "slide": 4,
         "figure": "0.02 percentage points",
         "fact": "F11",
         "ok": true
@@ -102,31 +101,35 @@
         "figure": "7.2115%",
         "fact": "F11",
         "ok": true
-      }
-    ],
-    "fixes": [
+      },
       {
         "slide": 4,
-        "change": "Add that oil and US bond yields rose, and explain what 2036 means.",
-        "set": {
-          "dek": "A bond is a loan; this one is repaid in 2036. Yields rise when prices fall.",
-          "body": [
-            "Oil and US bond yields rebounded, ending recent bond gains. The yield rose about 0.02 percentage points to 7.2115% on 16 December."
-          ]
-        }
+        "figure": "16 December",
+        "fact": "F11",
+        "ok": true
       }
     ],
+    "fixes": [],
     "clearer": [
       {
         "slide": 2,
         "set": {
           "dek": "Bank Nifty had the biggest drop of the three from its opening level."
         }
+      },
+      {
+        "slide": 4,
+        "set": {
+          "dek": "This 2036 bond is a loan to India's government. Its price falls when yields rise.",
+          "body": [
+            "Oil and US bond yields rebounded, cooling demand and ending recent bond gains. The yield rose about 0.02 percentage points to 7.2115% on 16 December."
+          ]
+        }
       }
     ],
     "voice": "PASS",
-    "verdict": "FIX",
-    "why": "Slide 4 still omits the oil and US yield rise the last review asked for."
+    "verdict": "PASS",
+    "why": "Figures and date match F11; the clearer wording explains why rising yields hurt bondholders."
   },
   "freshness": {
     "elements": [
@@ -154,13 +157,13 @@
     "slides": [
       4
     ],
-    "first": "eda3c690e9a35b6c"
+    "first": "b1d77d028d981ede"
   },
   "files": {
     "01.mp4": "7dadcc98e3bf583033054e3b541314acbb2623cace71383bc0290e316426b23c",
     "02.png": "bc7a5ffb5cffab159d0d7138a81db3106ba544099ee8f5795d832dfc05b6276b",
     "03.png": "e48ccaa1867e5779898031498d06153a85fa8e4bcb00043bf0635752c63fa3f1",
-    "04.png": "c757a48728b8c0696b26d39865dfb679c1c03f368f8c3bf6cf8e5e6320fce9d3",
+    "04.png": "8a6dd30ce78b8e0db4fe8af3dc7b3fe2d973e862bc9ede91281ab6c052e6af13",
     "05.png": "62cc9dea694f333dbb58fffa95713c24a1862cb5ea0bb19716ee63bbe3f4fae7",
     "06.png": "02d7eebf114efe36f3fbe770813f65d35b40ef3de1815c8b812bcd9d5b806bb8",
     "07.png": "55c7945f2d33e1c99ddc74cfa190540cd94a9171db905899e5316df24e93a6ec",

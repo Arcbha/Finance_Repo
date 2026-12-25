@@ -169,11 +169,53 @@
     "07.png": "55c7945f2d33e1c99ddc74cfa190540cd94a9171db905899e5316df24e93a6ec",
     "08.png": "025d15a3a6c40f0333bd99bea932c6c8ab0e4cf94846bdf86c4593ea3b4f08c6"
    }
+  },
+  {
+   "at": "2026-12-25T21:10:20+00:00",
+   "req": "build-20261226-015107-postmarket-2026-12-16-v2",
+   "attempt": "51847900590.1",
+   "stage": "review",
+   "fixed": [
+    "slide 4: dek rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "7dadcc98e3bf583033054e3b541314acbb2623cace71383bc0290e316426b23c",
+    "02.png": "bc7a5ffb5cffab159d0d7138a81db3106ba544099ee8f5795d832dfc05b6276b",
+    "03.png": "e48ccaa1867e5779898031498d06153a85fa8e4bcb00043bf0635752c63fa3f1",
+    "04.png": "4d6041a84a63560678bba48580c4dc8f29edb8732ba71afba42dccd8dbbde21e",
+    "05.png": "62cc9dea694f333dbb58fffa95713c24a1862cb5ea0bb19716ee63bbe3f4fae7",
+    "06.png": "02d7eebf114efe36f3fbe770813f65d35b40ef3de1815c8b812bcd9d5b806bb8",
+    "07.png": "55c7945f2d33e1c99ddc74cfa190540cd94a9171db905899e5316df24e93a6ec",
+    "08.png": "025d15a3a6c40f0333bd99bea932c6c8ab0e4cf94846bdf86c4593ea3b4f08c6"
+   }
+  },
+  {
+   "at": "2026-12-25T21:12:02+00:00",
+   "req": "build-20261226-015107-postmarket-2026-12-16-v2",
+   "attempt": "51847900590.1",
+   "stage": "review",
+   "fixed": [
+    "slide 4: dek rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "7dadcc98e3bf583033054e3b541314acbb2623cace71383bc0290e316426b23c",
+    "02.png": "bc7a5ffb5cffab159d0d7138a81db3106ba544099ee8f5795d832dfc05b6276b",
+    "03.png": "e48ccaa1867e5779898031498d06153a85fa8e4bcb00043bf0635752c63fa3f1",
+    "04.png": "8a6dd30ce78b8e0db4fe8af3dc7b3fe2d973e862bc9ede91281ab6c052e6af13",
+    "05.png": "62cc9dea694f333dbb58fffa95713c24a1862cb5ea0bb19716ee63bbe3f4fae7",
+    "06.png": "02d7eebf114efe36f3fbe770813f65d35b40ef3de1815c8b812bcd9d5b806bb8",
+    "07.png": "55c7945f2d33e1c99ddc74cfa190540cd94a9171db905899e5316df24e93a6ec",
+    "08.png": "025d15a3a6c40f0333bd99bea932c6c8ab0e4cf94846bdf86c4593ea3b4f08c6"
+   }
   }
  ],
  "counts": {
   "full": 1,
-  "changed": 3
+  "changed": 5
  },
  "decisions": [
   {
@@ -217,6 +259,26 @@
    "at": "2026-12-25T18:21:39+00:00",
    "req": "build-20261225-232021-postmarket-2026-12-16-v2",
    "attempt": "51827734401.1",
+   "action": "changed",
+   "why": "slides 4 changed since the last look",
+   "slides": [
+    4
+   ]
+  },
+  {
+   "at": "2026-12-25T21:10:21+00:00",
+   "req": "build-20261226-015107-postmarket-2026-12-16-v2",
+   "attempt": "51847900590.1",
+   "action": "changed",
+   "why": "slides 4 changed since the last look",
+   "slides": [
+    4
+   ]
+  },
+  {
+   "at": "2026-12-25T21:12:02+00:00",
+   "req": "build-20261226-015107-postmarket-2026-12-16-v2",
+   "attempt": "51847900590.1",
    "action": "changed",
    "why": "slides 4 changed since the last look",
    "slides": [
@@ -336,6 +398,48 @@
      "what": "desk: Add that oil and US bond yields rose, and explain what 2036 means."
     }
    ]
+  },
+  {
+   "at": "2026-12-25T21:10:53+00:00",
+   "req": "build-20261226-015107-postmarket-2026-12-16-v2",
+   "attempt": "51847900590.1",
+   "action": "changed",
+   "slides": [
+    4
+   ],
+   "engine": "faf04efb8008",
+   "files": {
+    "01.mp4": "7dadcc98e3bf583033054e3b541314acbb2623cace71383bc0290e316426b23c",
+    "02.png": "bc7a5ffb5cffab159d0d7138a81db3106ba544099ee8f5795d832dfc05b6276b",
+    "03.png": "e48ccaa1867e5779898031498d06153a85fa8e4bcb00043bf0635752c63fa3f1",
+    "04.png": "4d6041a84a63560678bba48580c4dc8f29edb8732ba71afba42dccd8dbbde21e",
+    "05.png": "62cc9dea694f333dbb58fffa95713c24a1862cb5ea0bb19716ee63bbe3f4fae7",
+    "06.png": "02d7eebf114efe36f3fbe770813f65d35b40ef3de1815c8b812bcd9d5b806bb8",
+    "07.png": "55c7945f2d33e1c99ddc74cfa190540cd94a9171db905899e5316df24e93a6ec",
+    "08.png": "025d15a3a6c40f0333bd99bea932c6c8ab0e4cf94846bdf86c4593ea3b4f08c6"
+   },
+   "blocking": []
+  },
+  {
+   "at": "2026-12-25T21:12:35+00:00",
+   "req": "build-20261226-015107-postmarket-2026-12-16-v2",
+   "attempt": "51847900590.1",
+   "action": "changed",
+   "slides": [
+    4
+   ],
+   "engine": "faf04efb8008",
+   "files": {
+    "01.mp4": "7dadcc98e3bf583033054e3b541314acbb2623cace71383bc0290e316426b23c",
+    "02.png": "bc7a5ffb5cffab159d0d7138a81db3106ba544099ee8f5795d832dfc05b6276b",
+    "03.png": "e48ccaa1867e5779898031498d06153a85fa8e4bcb00043bf0635752c63fa3f1",
+    "04.png": "8a6dd30ce78b8e0db4fe8af3dc7b3fe2d973e862bc9ede91281ab6c052e6af13",
+    "05.png": "62cc9dea694f333dbb58fffa95713c24a1862cb5ea0bb19716ee63bbe3f4fae7",
+    "06.png": "02d7eebf114efe36f3fbe770813f65d35b40ef3de1815c8b812bcd9d5b806bb8",
+    "07.png": "55c7945f2d33e1c99ddc74cfa190540cd94a9171db905899e5316df24e93a6ec",
+    "08.png": "025d15a3a6c40f0333bd99bea932c6c8ab0e4cf94846bdf86c4593ea3b4f08c6"
+   },
+   "blocking": []
   }
  ]
 }

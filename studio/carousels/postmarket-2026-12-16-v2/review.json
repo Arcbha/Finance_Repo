@@ -1,16 +1,16 @@
 {
  "slug": "postmarket-2026-12-16-v2",
- "export": "194706a16dd8177b",
+ "export": "dd4e86157b0f493e",
  "defects": [
   {
    "slide": 4,
    "area": "reader",
-   "what": "“India's 2036 government bond”: The slide never says what 2036 refers to, so I had to guess it is the year the loan is repaid."
+   "what": "“Indian bondholders lose value as 2036 bond yield rises”: The next line says the yield is the return, so I could not see why a higher return makes holders lose value. The slide never says that bond prices fall when yields rise, and that only appears on slide 8."
   },
   {
    "slide": 4,
-   "area": "desk",
-   "what": "Add that oil and US bond yields rose, and explain what 2036 means."
+   "area": "reader",
+   "what": "“Oil and US bond yields rebounded, ending recent bond gains.”: I had to guess why dearer oil or higher US yields would hurt Indian government bonds."
   }
  ]
 }
