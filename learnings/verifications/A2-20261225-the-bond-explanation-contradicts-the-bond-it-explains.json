@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-the-bond-explanation-contradicts-the-bond-it-explains",
+ "history": [
+  {
+   "at": "2026-12-25T19:24:33+00:00",
+   "status": "VERIFIED",
+   "main_commit": "43fa35e6ebcf50f20afae5ca4defc4586f92a210",
+   "reason": "Rerun on this commit, synthetic lines: 'government bonds' and 'sovereign bonds' get '(loans to a government)', 'corporate bonds' get '(loans to a company)', plain 'bonds' keep both. The contradiction is gone. My own test expected slightly different words ('the government', 'companies'); the merged wording is correct, so those three text differences are not faults. Measured saving: none claimed.",
+   "after": 3
+  }
+ ]
+}
