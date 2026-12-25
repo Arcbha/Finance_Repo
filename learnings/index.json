@@ -1,12 +1,12 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 4,
+  "ACCEPTED": 5,
   "ADAPTED": 2,
   "CLOSED": 16,
   "DEFERRED": 6,
   "IMPLEMENTED": 4,
-  "REVIEWED": 4,
+  "REVIEWED": 3,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -1200,15 +1200,17 @@
    "title": "On a centred slide the bullet dots stand far from their words",
    "area": "engine/compose.py",
    "priority": "P2",
-   "status": "REVIEWED",
+   "status": "ACCEPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
-   "prs": [],
+   "decision": "ACCEPTED",
+   "reason": "Same one-line rule, written here, with a test that measures the gap in Chromium instead of reading the CSS text.",
+   "prs": [
+    694
+   ],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T20:01:04+00:00",
-   "updated_at": "2026-12-25T20:28:21+00:00",
+   "updated_at": "2026-12-25T20:29:44+00:00",
    "revision": 1,
    "key": "305de9430f4c791d",
    "files": {
@@ -1228,6 +1230,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-25T20:28:21+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ACCEPTED",
+     "at": "2026-12-25T20:29:44+00:00",
      "by": "account-1"
     }
    ]

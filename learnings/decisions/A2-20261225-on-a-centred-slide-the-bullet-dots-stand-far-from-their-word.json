@@ -7,6 +7,16 @@
    "key": "305de9430f4c791d",
    "reason": "Sent to the thread: Optimise Sol, Sonnet and Opus usage",
    "finding_commit": "1286fde509149a3fb6d628da4aea8ffb0409616c"
+  },
+  {
+   "at": "2026-12-25T20:29:44+00:00",
+   "status": "ACCEPTED",
+   "key": "305de9430f4c791d",
+   "reason": "Same one-line rule, written here, with a test that measures the gap in Chromium instead of reading the CSS text.",
+   "finding_commit": "6929aae8963fa8c63814c7c68197552ca0878575",
+   "reproduced": "Saved slide 04.png: dots at the edge, words 228-276 px away; numbered lists 418-425 px in the measured test before the fix.",
+   "overlap": "none",
+   "pr": "694"
   }
  ]
 }
