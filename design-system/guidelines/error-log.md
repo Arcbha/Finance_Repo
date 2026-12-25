@@ -2780,6 +2780,12 @@ look A was all that was left.
 - Rule: `engine/clip_invention.py` compares the take as bought (assets/seedance/loop.mp4) with loop-plate.png, both without our words: colours the picture has nowhere, drawing where it was empty, and five-letter words read alike in the same place in two frames. The loop prints it and saves it in loop.json `invents`; it reports and stops nothing until measured on new takes. From Account 2's finding A2-20261225-a-bought-cover-clip-can-invent-lettering-and-scenery-that-no, written anew (frames picked by ffmpeg: OpenCV's seek and upscale lost the lettering).
 - Check: engine/test_clip_invention.py. On the 35 saved takes: Pernod named for both, 34 clean (nearest: 5.4 % new colour against 8 %).
 
+## E-420 · 2026-12-26 · Picture orders with people named no country, and the review refused a queue that didn't look Indian
+- Symptom (Account 2 finding A2-20261225-orders-for-pictures-of-people-do-not-say-that-the-scene-is-i, reproduced): midday-2026-12-20-v3 slide 6 was refused because its queue didn't look Indian. In December's saved posts, 21 of 39 picture orders with people named no place and no other country.
+- Cause: the words call writes the order from the slide's fact; nothing set the place when the fact itself was Indian.
+- Rule: `slide_build.in_india` adds "Set in India, with Indian people and everyday Indian surroundings." to an order with people that names no place, unless the order or the slide's words name another country (US/UK in capitals only). Added when the words are written, beside clean_art, never at the purchase, so no bought picture is paid for twice. Whether the image model follows it is not yet measured.
+- Check: engine/test_slide_build.py.
+
 ## E-339 · 2026-12-25 · On a centred slide the list words stood far from their dots and numbers
 - Symptom (Account 2 finding A2-20261225-on-a-centred-slide-the-bullet-dots-stand-far-from-their-word, reproduced on the saved slide): evening-2026-12-21-v5 slide 4 ("poster" composition) showed the dots at the left edge and each line centred, 228-276 px from its dot; a numbered list stood 418-425 px from its numbers. The paid review passed it.
 - Cause: `.cz-text.center` centres everything inside; dots and numbers are placed from the left, and only the dek and paragraph had their own rule.
@@ -2920,13 +2926,13 @@ a loss in crore against a loss per ₹100.
 - Rule: a second figure joined to the first without a verb of its own takes the first one's direction.
 - Check: engine/test_assurance.py.
 
-## E-410 · 2026-12-26 · Two of the largest costs shared one band called "etc."
+## E-430 · 2026-12-26 · Two of the largest costs shared one band called "etc."
 **Symptom.** Vodafone Idea's reel drew one ₹92 band, "Depreciation, interest, etc.", and hid that interest alone takes ₹45 of every ₹100. Found by Account 2.
 **Cause.** The two lines were added before the size of each was looked at. Also, last year's loss was per ₹100 of sales and other income while this year's was per ₹100 of sales.
 **Rule.** Depreciation and interest are two bands unless one is under ₹1 of ₹100; a year-ago figure is per ₹100 of the same thing as this quarter's.
 **Check.** `test_a_band_that_took_in_a_thin_line_says_so_wherever_it_is_named`, `test_last_years_loss_is_per_100_of_the_same_thing` (engine/test_flow_build.py).
 
-## E-411 · 2026-12-26 · A stray space in a filing's text layer refused a true company
+## E-431 · 2026-12-26 · A stray space in a filing's text layer refused a true company
 **Symptom.** Nykaa's own September 2026 filing was refused: "revenue matches but not total_expenses".
 **Cause.** Its text layer prints "TOT AL EXPENSES", and "61 .63" for 61.63, which also shifts every later column.
 **Rule.** The reader mends a split "total" and a figure split before its decimals; the figure must still equal Screener's, so nothing is loosened.

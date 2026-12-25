@@ -1,0 +1,35 @@
+{
+ "facts-48017c684d98cf75c783": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-25T22:10:31+00:00",
+  "req": "build-20261226-023044-midday-2026-12-25-v6",
+  "attempt": "51854262411.1",
+  "refused_reply": {
+   "id": "d2799be6-a48c-47b9-ba53-c041dd180767",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"facts\": []}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 631,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 5,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ }
+}

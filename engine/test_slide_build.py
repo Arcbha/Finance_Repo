@@ -402,3 +402,23 @@ def test_the_follow_line_is_never_the_body_of_slide_3():
     for keep in ({"type": "end", "follow": True, "copy": [line]}, {"type": "clip", "follow": "own", "copy": [line]},
                  {"type": "clip", "follow": line, "copy": ["Lenders follow the central bank."]}):
         assert not sb.without_follow(keep) and keep["copy"]
+
+
+def test_a_picture_of_people_with_no_place_is_set_in_india():
+    """Account 2's finding (E-420): midday-2026-12-20-v3 slide 6's queue was refused for not looking Indian; 21 of 39 orders with
+    people in December named no place. Another country in the order or the slide's words keeps its own place; set once only."""
+    queue = "A long queue of people outside a bank branch at dawn. No readable text, no numbers, no names, no logos."
+    got = slide_build.in_india(queue, {"headline": "Banks run short of cash", "dek": "Let us look at why"})
+    assert got.endswith(slide_build.SET_IN_INDIA) and slide_build.in_india(got, {}) == got
+    assert slide_build.in_india("Workers at a chip plant", {"headline": "US tariffs hit chipmakers"}) == "Workers at a chip plant"
+    assert slide_build.in_india("Workers at a plant", {"headline": "U.S. tariffs"}) == "Workers at a plant"
+    assert slide_build.in_india("A pharmacy counter in Brazil, staff handing medicine", {}).endswith("medicine")
+    assert slide_build.in_india("Busy Indian bank cash counter, queue of customers", {}).endswith("customers")
+    assert slide_build.in_india("Gold bars on a counter", {}) == "Gold bars on a counter"            # no people, no setting
+
+
+def test_the_setting_is_added_only_when_the_words_change_the_order():
+    """the purchase never sees a changed order of a picture already bought: in_india runs beside clean_art, only on new words"""
+    src = Path(slide_build.__file__).read_text()
+    assert 's["art"] = in_india(clean_art(s["art"]), s)' in src
+    assert src.count("in_india(") == 2                         # the definition and that one call
