@@ -7,6 +7,13 @@
    "key": "dbb417ea4508b761",
    "reason": "Sent to the thread: Find the next token and call leaks",
    "finding_commit": "aa3f66b590bbe5abf8f2f45286e171b8c5e9c295"
+  },
+  {
+   "at": "2026-12-25T20:27:45+00:00",
+   "status": "ACCEPTED",
+   "key": "dbb417ea4508b761",
+   "reason": "Taken as sent; in PR 693, not merged yet. 159 of 159 replay checks pass with it",
+   "finding_commit": "f72a68341e044bbfa57e39df9c0e8ece6c0cb3d8"
   }
  ]
 }
