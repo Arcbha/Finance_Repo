@@ -300,3 +300,15 @@ def test_yields_are_explained_by_the_sentence_that_explains_a_bond_yield():
     for bare in (["Yields rise when prices fall."], ["The bond yield is 7.2% now. Yields rose."],
                  ["The bond yield is the highest since last May. Yields rose again."], ["Margins fell on Friday.", "A bond yield is the return on a government bond."]):
         assert said(*bare), bare
+
+
+def test_a_post_planned_now_is_judged_by_the_rules_of_now():
+    """postmarket-2026-12-16-v2 was planned on 25 December and read by the rules of 16 December (E-371)"""
+    import carousel
+    import cold_read
+    import grammar
+    now, then = {"plannedBy": "editorial-coordinator"}, {}
+    slug = "postmarket-2026-12-16-v2"
+    assert carousel.writing_rules(slug, now) and cold_read.applies(slug, now)
+    assert not carousel.writing_rules("postmarket-2026-12-16", then) and not cold_read.applies("postmarket-2026-12-16", then)
+    assert grammar.post_date(slug, now) == "2026-12-16" and grammar.rules_date("premarket-2026-12-24", now) == "2026-12-24"

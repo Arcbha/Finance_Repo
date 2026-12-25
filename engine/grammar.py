@@ -132,6 +132,16 @@ def post_date(slug, spec):
     return m.group(1) if m else "9999-12-31"
 
 
+RULES_FROM = "2026-12-22"       # the day the editorial coordinator began to plan posts
+
+
+def rules_date(slug, spec):
+    """the day whose writing rules judge a post. A post planned now about an older session is new work: postmarket-2026-12-16-v2, built on
+    25 December, was read by the rules of 16 December, which skip the headline and dek and ask for no fresh reader (E-371)"""
+    day = post_date(slug, spec)
+    return max(day, RULES_FROM) if spec.get("plannedBy") == "editorial-coordinator" else day
+
+
 def applies(slug, spec):
     return post_date(slug, spec) >= FROM and not spec.get("grammarGrandfathered")
 

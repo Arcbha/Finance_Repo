@@ -2788,3 +2788,23 @@ look A was all that was left.
 - Symptom: postmarket-2026-12-16-v2 stopped at the slide words. Its locked dek said "A bond yield is the return on a government bond … Yields rise when prices fall." The check treats "bond yield" and "yields" as two terms, so the second one failed, and no rewrite may touch a locked dek.
 - Rule: a sentence of the same slide that says what the longer term is also explains its short form. A figure or a record ("is the highest since May") explains nothing.
 - Check: engine/test_edition_plan.py (`test_yields_are_explained_by_the_sentence_that_explains_a_bond_yield`).
+
+## E-349 · 2026-12-25 · A sentence with a hole where its figure was
+- Symptom: midday-2026-12-19-v2, slide 5. Asked for another point and told to print no figure again, the writer answered "Nearly small investors together held of Vedanta Aluminium Metal." Every check passed it and a paid look failed it. The slide has only one fact, so there was no other point to give. The review then proposed the eighth definition.
+- Rule: a rewrite with a hole where the fact has a figure is refused by code (`repair.figure_cut_out`). A slide with one fact is asked what its headline means for the reader. A definition the review proposes counts among the versions that failed.
+- Check: engine/test_repair_round.py (`test_a_sentence_with_a_hole_where_its_figure_was_is_refused`, `test_the_eighth_definition_proposed_by_the_review_is_not_asked_for_either`). Over 3,170 printed lines of saved posts it names only the broken one.
+
+## E-370 · 2026-12-25 · The main fact dropped over a bracketed abbreviation
+- Symptom: evening-2026-12-21-v5 stopped at the facts. "The RBI has injected nearly 5 trillion rupees through … 28-day variable-rate repo operations" stands in the article almost word for word, but the article adds "(VRR)". The check read VRR as a company that owns the figure. It also never read "5 trillion" as a figure at all.
+- Rule: an abbreviation of the common words before it is nobody's name. A whole number of trillions is a figure.
+- Check: engine/test_fig_meaning.py (last two tests).
+
+## E-371 · 2026-12-25 · A post built now judged by old rules
+- Symptom: postmarket-2026-12-16-v2, planned on 25 December, was read by the rules of 16 December. The final check skipped its headlines and deks, so it called "bond yield" unexplained after all pictures were bought. No fresh reader would have been asked for either.
+- Rule: a post the coordinator plans is judged by today's writing rules, whatever session it is about (`grammar.rules_date`).
+- Check: engine/test_edition_plan.py (`test_a_post_planned_now_is_judged_by_the_rules_of_now`).
+
+## E-372 · 2026-12-25 · The follow line printed twice on slide 3, its story missing
+- Symptom: postmarket-2026-12-16-v2, slide 3. The writer gave the follow line as the slide's body, and code printed it again below.
+- Rule: a follow line in the body is taken out by code, the empty body goes back to the writer, and the request says who prints the line.
+- Check: engine/test_slide_build.py (`test_the_follow_line_is_never_the_body_of_slide_3`).

@@ -1228,7 +1228,8 @@ def versions(line, lines):
 
 def replaced_not_explained(d, spec, found):
     """a finding on a line that keeps failing asks for another point instead of another explanation, and its figure may go with it"""
-    old = worn(d)
+    import slide_build
+    old, written = worn(d), finished_words(d, spec)
     for f in found:
         n = f["slide"]
         if n not in old or f["owner"] != "copy" or not f["what"].startswith("reader: “"):
@@ -1238,13 +1239,22 @@ def replaced_not_explained(d, spec, found):
         body = json.dumps(s.get(BODY.get(s.get("block"), "copy")) or "", ensure_ascii=False)
         if repair.flat(line) not in repair.flat(body):
             continue                                # the headline and the dek carry the slide: only a body line gives way
-        failed = versions(line, old[n])
+        # the line itself, or the explanation the review now proposes: after a broken sentence it wrote the eighth definition (E-349)
+        again = [line, *(x for x in written.get(n, {}).get(BODY.get(s.get("block"), "copy")) or [] if isinstance(x, str))]
+        failed = max((versions(x, old[n]) for x in again), key=len)
         if len(failed) < WORN:
             continue
+        alone = len(fact_rows(s, slide_build.facts(Path(d).name))) < 2
         f["what"] = (f"{f['what']} [{len(failed)} versions of this line failed. Do not explain it again: leave out its term and its definition, "
-                     "and give the body one other point of this slide's facts in everyday words]")
+                     + ("and say in one whole everyday sentence, with no figure, what the headline means for the reader" if alone else
+                        "and give the body one other point of this slide's facts in everyday words") + "]")
         f["drop"] = sorted({*f["drop"], *(repair.numbers(line) - repair.numbers([s.get("heading"), s.get("dek")]))})
         f["worn"] = True
+        # the review's other notes on the same body ask for the explanation again, or for a fact the slide does not have
+        found = [x for x in found if x["slide"] != n or not (x["what"].startswith("desk: ") and set(written.get(n, {})) == {BODY.get(s.get("block"), "copy")})]
+        for x in found if alone else []:
+            if x["slide"] == n and "say something new from the slide's facts" in x["what"]:
+                x["what"] = x["what"].split(": remove it here")[0] + ": remove it here"
     return found
 
 

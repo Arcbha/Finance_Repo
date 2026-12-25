@@ -34,7 +34,7 @@ import clear_copy  # noqa: E402
 import edition_clock  # noqa: E402
 import fig_meaning  # noqa: E402
 
-FIG = re.compile(r"([+\-−–]?)\s?([₹$]?)\s?(\d[\d,]*(?:\.\d+)?)\s?(%|bps|cr\b|crore|lakh|bn\b|billion|mn\b|million|pts|points|tn\b)?", re.I)
+FIG = re.compile(r"([+\-−–]?)\s?([₹$]?)\s?(\d[\d,]*(?:\.\d+)?)\s?(%|bps|cr\b|crore|lakh|bn\b|billion|mn\b|million|pts|points|tn\b|trillion)?", re.I)
 SOURCE_PARA_CHARS = 2600      # per source: its number-bearing paragraphs, so the one call stays small
 ONE_STORY_CHARS = 9000        # a deep dive stands on one or two articles: the call reads them whole (E-175)
 MAX_SOURCES = 10

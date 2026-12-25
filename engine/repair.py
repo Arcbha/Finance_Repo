@@ -172,6 +172,28 @@ def unlocked(s, lines):
     return out
 
 
+NEEDS_FIGURE = r"nearly|almost|around|approximately|roughly|over|under|about|up to|at least|more than|less than"
+JOINS = r"of|in|on|at|by|to|from|per|for|and|with|as|than"
+FIGURE = r"(?:₹|\$|rs\.? ?)?\d[\d.,]*%?(?: ?(?:lakh|crore|million|billion|trillion|percentage points?|per cent|percent))*"
+
+
+def figure_cut_out(text, sources):
+    """the place where a sentence of the fact had a figure and this one has a hole: told to print the slide's figures nowhere, the writer
+    answered "Nearly small investors together held of Vedanta Aluminium Metal." (midday-2026-12-19-v2, E-349). A figure left out of a
+    sentence that still stands ("the shares fell on Friday") is no hole"""
+    low = " ".join(str(text).lower().split())
+    for src in sources:
+        for m in re.finditer(rf"\b(?=([a-z]+(?: to| least| than)?) {FIGURE} ([a-z]+))", " ".join(str(src).lower().split())):
+            a, b = m[1], m[2]
+            words = a.split()[-1:] if not re.fullmatch(NEEDS_FIGURE, a) else [a]
+            if b in ("lakh", "crore") or not re.search(rf"\b{re.escape(words[0])} {re.escape(b)}\b", low):
+                continue
+            if re.fullmatch(r"nearly|almost|approximately|roughly", words[0]) or re.fullmatch(rf"{JOINS}|{NEEDS_FIGURE}", words[0]) and re.fullmatch(JOINS, b) \
+                    or b == "of" and re.fullmatch(r"held|holds?|owns?|owned|bought|buys?|sold|sells?|raised|acquired", words[0]):
+                return f"{words[0]} … {b}"
+    return ""
+
+
 def check_patch(s, patch, sources, unlock=(), drop=(), shorter=False):
     """(clean patch, problem) — only word fields, figures locked. unlock: locked fields a failing check names (unlocked());
     their words may change, their figures may not go, except the ones a finding asks to remove (drop). shorter: a paragraph may lose a line (its caller checks the figures)"""
@@ -209,6 +231,10 @@ def check_patch(s, patch, sources, unlock=(), drop=(), shorter=False):
     new_nums = numbers(clean) - numbers(public(s)) - numbers(sources)
     if new_nums:
         return None, f"new figure(s) {sorted(new_nums)[:4]} not in the slide or its fact"
+    hole = next((h for v in clean.values() for x in (v if isinstance(v, list) else [v]) if isinstance(x, str)
+                 and (h := figure_cut_out(x, sources))), "")
+    if hole:
+        return None, f"the sentence has a hole where a figure was (“{hole}”): write a whole sentence that needs no figure"
     meaning = meaning_problem(s, clean, sources)
     if meaning:
         return None, meaning

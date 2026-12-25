@@ -134,3 +134,22 @@ def test_it_is_the_company_before_it():
            "as much as $1 billion entirely through an offer for sale by the French parent.")
     assert fm.backs("Pernod Ricard India might raise as much as $1 billion", art)
     assert not fm.backs("Carlsberg might raise as much as $1 billion", art)
+
+
+def test_an_abbreviation_of_common_words_owns_no_figure():
+    """"variable-rate repo (VRR) operations": the RBI's 28-day operations became VRR's, and the main fact of evening-2026-12-21-v5 was
+    dropped as printed nowhere (E-370)"""
+    import fact_pack
+    import fig_meaning as fm
+    said = "The RBI has injected nearly 5 trillion rupees through 14-day and 28-day variable-rate repo (VRR) operations over the past two weeks."
+    backs = lambda x: fm.backs(x, said, fact_pack.NOT_FIGURES)  # noqa: E731
+    assert backs("The RBI has injected nearly 5 trillion rupees through 14-day and 28-day variable-rate repo operations.")
+    assert not backs("The SBI has injected nearly 5 trillion rupees through 14-day and 28-day variable-rate repo operations.")
+    assert not backs("The RBI has injected nearly 5 trillion rupees through 14-day and 91-day variable-rate repo operations.")
+    assert "RBI" in fm.names("the Reserve Bank of India (RBI) sold bonds") and "GTRI" in fm.names("Global Trade Research Initiative (GTRI) said")
+    assert "OFS" not in fm.names("an offer for sale (OFS) by Acme")
+
+
+def test_a_whole_number_of_trillions_is_a_figure_to_check():
+    import fact_pack
+    assert ("5", "trillion") in fact_pack.norm_figs("The RBI injected nearly 5 trillion rupees.")

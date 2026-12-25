@@ -389,3 +389,16 @@ def test_a_dek_one_word_over_loses_its_empty_word():
     s = {"block": "rows", "dek": "Any lift to profit is still unproven for shareholders.", "rows": [{"name": "A", "value": "1"}]}
     assert slide_build.TOO_LONG.search("dek 2 sentences / 27 words (≤ 2 / ≤ 26)")
     assert slide_build.shorten({"slides": [s]}, 1, lambda: "still" in s["dek"]) and s["dek"] == "Any lift to profit is unproven for shareholders."
+
+
+def test_the_follow_line_is_never_the_body_of_slide_3():
+    """printed by code below the body, it stood on the slide twice and the story was gone (postmarket-2026-12-16-v2, E-372)"""
+    import slide_build as sb
+    line = "Follow The Rupee Magazine to see where US rates go next."
+    s = {"type": "clip", "block": "para", "follow": line, "copy": [line]}
+    assert sb.without_follow(s) and s["copy"] == [] and sb.missing_body(s)
+    s = {"type": "clip", "block": "para", "follow": line, "copy": ["The central bank raised its rate.", "Follow The Rupee Magazine for more."]}
+    assert sb.without_follow(s) and s["copy"] == ["The central bank raised its rate."]
+    for keep in ({"type": "end", "follow": True, "copy": [line]}, {"type": "clip", "follow": "own", "copy": [line]},
+                 {"type": "clip", "follow": line, "copy": ["Lenders follow the central bank."]}):
+        assert not sb.without_follow(keep) and keep["copy"]

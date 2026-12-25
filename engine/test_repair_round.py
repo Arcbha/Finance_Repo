@@ -1602,3 +1602,31 @@ def test_a_line_that_failed_three_times_is_replaced_and_not_explained_again(post
     post.answer = {"2": {"set": {"copy": ["The money goes to the company."]}}}
     rr.after_failure(SLUG, "review")
     assert post.asked and words(post)[1]["copy"] != ["Your slice is your share of the company."]       # not the next explanation
+
+
+def test_a_sentence_with_a_hole_where_its_figure_was_is_refused():
+    """"Nearly small investors together held of Vedanta Aluminium Metal." reached a paid look (midday-2026-12-19-v2, E-349)"""
+    fact = ["Nearly 20 lakh small retail shareholders collectively held 11.3% of Vedanta Aluminium Metal, up to ₹2 lakh in value.",
+            "The shares rose 4.2% to ₹120.5 on Friday, and Acme raised ₹500 crore from 12 funds."]
+    for bad in ("Nearly small investors together held of Vedanta Aluminium Metal.", "The shares rose to on Friday.", "Small investors hold shares up to in value.",
+                "Acme raised from funds, and small holders held of Vedanta."):
+        assert repair.figure_cut_out(bad, fact), bad
+    for good in ("Small shareholders together held a part of Vedanta Aluminium Metal.", "The shares rose on Friday.", "Acme raised money from several funds.",
+                 "Nearly 20 lakh small shareholders held 11.3% of it.", "Every small holder owns a slice of the company."):
+        assert not repair.figure_cut_out(good, fact), good
+
+
+def test_the_eighth_definition_proposed_by_the_review_is_not_asked_for_either(post, own):
+    """the reader failed a broken line, and the review proposed another explanation of the term three others had failed on (E-349)"""
+    old = ["Your slice is a part of the company.", "Each slice of the company shrinks.", "A slice means a part of the company."]
+    (post.d / "steps.jsonl").write_text("".join(json.dumps({"step": "review", "problems": [f"slide 2: ‘{x}’ — what?"]}, ensure_ascii=False) + "\n" for x in old))
+    spec = json.loads((post.d / "carousel.json").read_text())
+    spec["slides"][1]["copy"] = ["Money moves quickly these days."]
+    (post.d / "carousel.json").write_text(json.dumps(spec, ensure_ascii=False))
+    look = lambda body: read(post, score=3, confusions=[{"slide": 2, "line": "Money moves quickly these days.", "why": "what money?"}],  # noqa: E731
+                             desk={"verdict": "FIX", "figures": [], "clearer": [], "fixes": [{"slide": 2, "change": "Explain it.", "set": {"body": [body]}}]})
+    asked = lambda: [f for f in rr.review_findings(post.d, spec) if f["slide"] == 2]  # noqa: E731
+    look("The money goes to the seller.")
+    assert not any(f.get("worn") for f in asked())
+    look("Your slice is your part of the company.")
+    assert any(f.get("worn") for f in asked()) and not any(f["what"].startswith("desk: ") for f in asked())

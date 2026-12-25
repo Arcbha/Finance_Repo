@@ -1383,6 +1383,11 @@ def grammar_post_date(slug, spec):
     return grammar.post_date(slug, spec)
 
 
+def writing_rules(slug, spec):
+    import grammar
+    return grammar.rules_date(slug, spec) >= WRITING_FROM
+
+
 def header_band_ink(path):
     from PIL import Image, ImageFilter
     import numpy as np
@@ -2313,7 +2318,7 @@ def audit(slug, d, spec, slides, theme, meas):
     check("Reader clarity", not reader_errors, "; ".join(reader_errors) or "copy and market comparisons checked",
           "state the event, keep each figure in one place and label the comparison base")
     # ---- post-level writing rules (editor 2026-12-16, E-105): general rules, not phrase lists, from posts dated 2026-12-17
-    if grammar_post_date(slug, spec) >= WRITING_FROM:
+    if writing_rules(slug, spec):
         from editorial import writing_issues
         wr_bad = writing_issues(spec, slides, [x["text"] for x in SHOT_TXT.get(0, [])])
         check("Writing: named, one home, no gloss", not wr_bad, "; ".join(wr_bad[:5]) or "every headline names a fact, each figure once, no dangling 'this', no glued definition",
@@ -2369,7 +2374,7 @@ def audit(slug, d, spec, slides, theme, meas):
         for i_, s_ in enumerate(slides, 1):
             # the headline, dek and body blocks too, in reading order: without them a term explained on slide 2 counted as new on the
             # last slide, after every picture was made (E-175)
-            if grammar_post_date(slug, spec) >= WRITING_FROM:
+            if writing_rules(slug, spec):
                 copy_by += [(i_, str(x).replace("*", "")) for x in words_of([s_.get(k) for k in ("kicker", "heading", "dek", "rows", "items", "bullets")])]
             copy_by += [(i_, str(x).replace("*", "")) for x in (s_.get("copy") or [])]
             copy_by += [(i_, str(s_.get(k, ""))) for k in ("title", "sub", "kicker", "line", "cta") if s_.get(k)]
@@ -2378,7 +2383,7 @@ def audit(slug, d, spec, slides, theme, meas):
         # full company names: "Kalyan Jewellers", never "Kalyan" — on slides, the cover and the caption (SCRIPT-RULEBOOK §12)
         cos = [c for c in ((spec.get("practical") or {}).get("companies") or []) if len(c.split()) > 1]
         fn_bad = []
-        new_rules = grammar_post_date(slug, spec) >= WRITING_FROM
+        new_rules = writing_rules(slug, spec)
         for c in cos:
             if new_rules:
                 fn_bad += short_names([c], copy_by, cap_txt)
