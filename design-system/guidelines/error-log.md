@@ -2619,6 +2619,11 @@ look A was all that was left.
 - Cause: no later step may change a planned heading or dek, but "no figure of speech", "who made the forecast" and "of what, from what" were told only to the slide-words call; the session rule asked for "Friday's close" with no date.
 - Rule: the plan call hears those rules (clear_copy.PLAN_RULES); a slide naming the last session's weekday gives its date once, only when a fact gives that date (else the figure check refuses the date; Account 2's review); four glossary terms added. Account 2 patch 11, unchanged. Unproven until a fresh paid post's first review.
 - Check: engine/test_clear_copy.py (planner hears the rules).
+## E-249 · 2026-12-25 · E-247 hid a second purchase in one request; a retry was read as a fresh start
+- Symptom: with E-247, a request whose two attempts both bought pictures showed one purchase ($0.20 for $0.40); a request's first attempt read "resume", so "since its last fresh start" lost tokens; a stage row with no time raised KeyError and dropped a post's dollars (premarket-2026-12-21, postmarket-2026-12-18 showed $0).
+- Cause: E-247 moved the request's whole spend to one attempt and zeroed the rest, instead of measuring each attempt by itself; run_report read rows by request name only.
+- Rule: every attempt is measured from its own receipt and the step rows between the previous attempt's receipt and its own (run_report.window/rows_of). Nothing is zeroed. Media dollars equal the receipts' on every retried request (conservation test). Account 2 patch 09.
+- Check: engine/test_token_ledger.py (each attempt its own spend, retry not fresh, one clock, timeless row, receipts conservation).
 ## E-314 · 2026-12-25 · True facts held over the article's own year, weekday or the sentence next door
 - Symptom: a free check of the next validation story and of every fact held so far found more true sentences held: "in November 2026" where the article prints "in November", "on Tuesday, 22 Dec 2026" where it prints "On Tuesday", and Pernod Ricard's main news, because the next sentence says "without mentioning any further details".
 - Cause: each year had to be printed in the same sentence, and a "without" anywhere in a two-sentence passage counted as a denial of the whole passage.
