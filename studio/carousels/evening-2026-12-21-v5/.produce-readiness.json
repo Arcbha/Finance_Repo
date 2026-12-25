@@ -5,15 +5,15 @@
   "calls": [
     {
       "model": "none",
-      "seconds": 0.3,
+      "seconds": 0.2,
       "rc": 0
     }
   ],
   "inputs": {},
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/readiness/evening-2026-12-21-v5.json": "e20fa0043b304f9333ca1be0aeaf085f04f1c335e179cd953c37c2ce6b9e38a6"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/readiness/evening-2026-12-21-v5.json": "9f37572f89fb7676fbe223a15ebdc77241a7455ef38f426b53311b3b6167209d"
   },
-  "at": "2026-12-25T18:45:17+00:00",
-  "req": "build-20261225-232859-evening-2026-12-21-v5",
-  "attempt": "51830731355.1"
+  "at": "2026-12-25T19:40:21+00:00",
+  "req": "build-20261226-002827-evening-2026-12-21-v5",
+  "attempt": "51837410829.1"
 }

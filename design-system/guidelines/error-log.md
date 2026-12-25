@@ -2971,3 +2971,8 @@ a loss in crore against a loss per ₹100.
 - Symptom: Account 2's finding on 69 saved failed builds: slides a newer rule refuses stopped the copy or picture stage, or were paid for again, for words code mends in a new answer.
 - Rule: one function, slide_build.put_right, runs the same repairs on refused saved slides at the copy check, the retry and the picture stage. A slide that passes is never touched, and a repair that opens a new finding is taken back.
 - Check: engine/test_saved_words.py.
+
+## E-399 · 2026-12-26 · Two finished posts stopped on their own bookkeeping
+- Symptom: banks' cash (evening-2026-12-21-v5) had five slides printed in the review's own words, free, and lost them all: the notes still named the rehook one of them had carried ("Script rulebook"). 14 crore investors (midday-2026-12-20-v3) stopped on a "Swipe →" no ink could make readable over a crowd, and the free rehearsal then refused it because the stand-in reviewer named nothing a measured pair shares.
+- Rule: every render of a repair round first points the notes' HOOK and REHOOK lines at the words now printed. A cover whose foot reads below 3:1 in every approved ink goes without the cue; a box there stays refused (E-092). The stand-in reviewer names a shared, not resting element for each measured pair, as the real one is asked to.
+- Check: engine/test_structure_after_repair.py.

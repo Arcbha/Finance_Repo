@@ -1,0 +1,176 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "21 December · Evening",
+   "px": 28,
+   "l": 60,
+   "r": 412,
+   "t": 132,
+   "b": 166,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.214,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Banks run over",
+   "px": 96,
+   "l": 60,
+   "r": 1000,
+   "t": 197,
+   "b": 293,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "₹3 trillion short",
+   "px": 96,
+   "l": 60,
+   "r": 1000,
+   "t": 293,
+   "b": 389,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "of cash",
+   "px": 96,
+   "l": 60,
+   "r": 1000,
+   "t": 389,
+   "b": 485,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "The RBI is asking how they will",
+   "px": 44,
+   "l": 60,
+   "r": 1000,
+   "t": 517,
+   "b": 570,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "repay big deposits coming due.",
+   "px": 44,
+   "l": 60,
+   "r": 1000,
+   "t": 570,
+   "b": 623,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "option-a-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 60,
+   "r": 728.6875,
+   "t": 187,
+   "b": 303,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 60,
+   "r": 496.453125,
+   "t": 283,
+   "b": 399,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 496.453125,
+   "r": 736.0625,
+   "t": 283,
+   "b": 399,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 60,
+   "r": 388.84375,
+   "t": 379,
+   "b": 495,
+   "family": "Inter",
+   "bridge": 4.5
+  }
+ ],
+ "readerIssues": []
+}

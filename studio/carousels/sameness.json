@@ -290,7 +290,10 @@
     "picture band across the top over headline, body and follow line",
     "photo band across the top over headline and copy (slides 2, 3, 4, 5)",
     "office floor of screens photo band",
-    "headline and numbered three-row list over a photo strip at the foot"
+    "headline and numbered three-row list over a photo strip at the foot",
+    "follow line under a picture band",
+    "stone colonnade facade photo band across the top",
+    "small round seal centred at the foot"
    ],
    "concepts": [
     "frame",
@@ -369,7 +372,8 @@
     "early-morning financial district skyline",
     "rooftop skyline with water tanks and two lit windows along the foot of the cover",
     "apartment rooftops with water tanks and lit windows along the cover foot",
-    "glass office towers at dusk"
+    "glass office towers at dusk",
+    "empty boardroom with city window photo across the upper half"
    ],
    "concepts": [
     "bars",
@@ -3540,7 +3544,8 @@
     "looping video cover of water running down the gate",
     "looping video cover over a studio still life",
     "looping video cover of an illustrated scene",
-    "looping video cover with a soft object breathing"
+    "looping video cover with a soft object breathing",
+    "looping video cover of a painted figure on a flat ground"
    ],
    "concepts": [
     "cover",
@@ -5100,7 +5105,8 @@
   "E603": {
    "name": "follow slide with brand lockup and plain headline",
    "aliases": [
-    "large follow headline with seal and wordmark lockup"
+    "large follow headline with seal and wordmark lockup",
+    "large follow headline over a seal and signature row"
    ],
    "concepts": [
     "brand",
@@ -6355,7 +6361,8 @@
     "three bulleted rows divided by hairline rules (slide 7)",
     "three bullet rows divided by hairline rules",
     "headline, dek and ruled three-bullet list",
-    "bulleted three-row list under hairline rules"
+    "bulleted three-row list under hairline rules",
+    "centred headline over three ruled bullet rows"
    ],
    "concepts": [
     "bullet",
@@ -9966,6 +9973,84 @@
     "office",
     "stack",
     "tray"
+   ]
+  },
+  "E1062": {
+   "name": "painted man pulling out huge empty pockets like wings, centred under the cover headline",
+   "aliases": [],
+   "concepts": [
+    "centr",
+    "cover",
+    "empty",
+    "figure",
+    "headline",
+    "huge",
+    "out",
+    "paint",
+    "pocket",
+    "pull",
+    "wing"
+   ]
+  },
+  "E1063": {
+   "name": "two label-and-value rows between thin rules above a photo",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "between",
+    "label-and-value",
+    "photo",
+    "rows",
+    "rul"
+   ]
+  },
+  "E1064": {
+   "name": "period clerks' office photo with desk lamp across the lower half",
+   "aliases": [],
+   "concepts": [
+    "clerk",
+    "desk",
+    "lamp",
+    "office",
+    "period",
+    "photo"
+   ]
+  },
+  "E1065": {
+   "name": "painted man's head in profile before a bank branch front",
+   "aliases": [],
+   "concepts": [
+    "bank",
+    "before",
+    "branch",
+    "figure",
+    "head",
+    "paint",
+    "profile",
+    "s"
+   ]
+  },
+  "E1066": {
+   "name": "hands counting notes and writing, photo across the foot",
+   "aliases": [],
+   "concepts": [
+    "count",
+    "foot",
+    "hand",
+    "not",
+    "photo",
+    "writ"
+   ]
+  },
+  "E1067": {
+   "name": "crowded bank counter queue photo",
+   "aliases": [],
+   "concepts": [
+    "bank",
+    "counter",
+    "crowd",
+    "photo",
+    "queue"
    ]
   }
  },

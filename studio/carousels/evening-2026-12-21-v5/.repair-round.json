@@ -1,0 +1,127 @@
+{
+ "at": "2026-12-25T19:53:33+00:00",
+ "req": "build-20261226-002827-evening-2026-12-21-v5",
+ "attempt": "51837410829.1",
+ "asked": false,
+ "stages": {
+  "review": {
+   "status": "done",
+   "fixed": [],
+   "left": [
+    {
+     "owner": "engine",
+     "slide": null,
+     "what": "the repair was taken back, it opened: ✗ Script rulebook",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 2,
+     "what": "reader: “Certificates / maturing / Dec 21–Mar 31” — The headline says 'bank deposits' and the table says 'Certificates'. It never says these are certificates of deposit or what they are.",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 2,
+     "what": "reader: “Paying / bank treasuries” — The table row reads like a fragment. I had to work out that it means bank treasury teams are the ones repaying, and 'treasury' is not explained.",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 4,
+     "what": "reader: “RBI lends nearly 5 trillion rupees” — It does not say when or over what period. It is also larger than the 3 trillion shortfall, and the slides do not explain how the two fit together.",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 4,
+     "what": "reader: “The loan terms explain why banks are asking for more time.” — No earlier slide said banks were asking for more time, so this is a jump.",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 4,
+     "what": "reader: “Repo loans ran 14 and 28 days.” — 'Repo' is never explained.",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 5,
+     "what": "reader: “Past VRR operations ran 14 and 28 days.” — 'VRR' is never expanded or explained. I had to guess it is the same as the repo loans on slide 4.",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 7,
+     "what": "reader: “RBI plans to favour loans of varying lengths” — It is unclear what these loans are favoured over, or whether this means the two- to three-month loans that banks want.",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 7,
+     "what": "reader: “bulk deposits come due” — 'Bulk deposits' is a new term. I cannot tell if these are the 'certificates' on slide 2.",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 7,
+     "what": "reader: “VRRs of varying maturities will take priority over other tools as deposits mature.” — 'VRRs' is unexplained and the 'other tools' are never named.",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 5,
+     "what": "14 and 28 days is told twice (slides [4, 5]): remove it here and say something new from the slide's facts",
+     "drop": [
+      "14",
+      "28"
+     ]
+    },
+    {
+     "owner": "copy",
+     "slide": 4,
+     "what": "two- or three-month is told twice (slides [4, 5]): remove it here and say something new from the slide's facts",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 6,
+     "what": "Tax outflows is told twice (slides [4, 6]): remove it here and say something new from the slide's facts",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 2,
+     "what": "desk: Name certificates of deposit, explain them, and turn the fragment row into a clear one.",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 4,
+     "what": "desk: Add the two-week period, explain repo and VRR, and remove points repeated on slides 5 and 6.",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 5,
+     "what": "desk: Stop repeating the 14-day and 28-day terms already printed on slide 4. [say it without 14, 28: another slide already prints it]",
+     "drop": []
+    }
+   ],
+   "asked": false,
+   "retry": false,
+   "seen": {
+    "01.mp4": "babd3a1b85e98acb11aa0ac2c112ff0e813759543831c5f7cf8aa9f87cc2da04",
+    "02.png": "167d4cbfc901838880ab4682648766fa10716570998d67bd0e74692be561f36f",
+    "03.png": "65233bd59b0103b57f0f568ddb3bcf34c6ea0192a49190e4857595aa90650304",
+    "04.png": "110fbb5604467f29ff5392da78d117cb8baf19d9e18cf15d3747520151ad65de",
+    "05.png": "32dc6b8b33dfd13b7c6c2eb354e3ca1bc121c8412aad50404caf2972d3dc7b2d",
+    "06.png": "e6a48fd10468cf7e643fdcf37b2db8845b464581f7797cb07e4ce150a61cd69d",
+    "07.png": "28104b1ebf5b0fc9047a04dc6317b2c5783dbace5c175e6d48851ceec9a12a7d",
+    "08.png": "3b9c45b2a3b94a2d2d0adf7c4955b7f7d5663741f02db9cbbfd801a5194a54d0"
+   },
+   "pictures": []
+  }
+ },
+ "bought": []
+}

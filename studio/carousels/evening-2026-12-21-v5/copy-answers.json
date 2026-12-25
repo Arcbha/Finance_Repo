@@ -2,47 +2,54 @@
  "slug": "evening-2026-12-21-v5",
  "answers": {
   "2": {
-   "what": "India's banking-system liquidity deficit widened to more than 3 trillion rupees last week.",
-   "why": "Robust credit growth, recent tax outflows and subdued government spending added to liquidity pressures.",
-   "care": "It changes how easily banks can lend and manage repayments.",
-   "compared_with": "Levels last seen nearly three years back",
-   "fact": "F02"
+   "what": "Certificates of deposit worth 6.7 trillion rupees mature between December 21 and March 31.",
+   "why": null,
+   "care": "Bank treasury teams must repay this money and find new funding.",
+   "compared_with": null,
+   "fact": "F01"
   },
   "3": {
-   "what": "The RBI held several one-on-one discussions with lenders, mainly state-run banks, on tight liquidity and plans to roll over maturing certificates of deposit.",
-   "why": "Concerns that large volumes of bulk deposits maturing before the financial year-end could strain banking system liquidity further.",
-   "care": "Lenders must show how they will replace maturing bulk deposits.",
+   "what": "The RBI held several one-on-one discussions with lenders, mainly state-run banks, on tight liquidity and plans to roll over maturing CDs.",
+   "why": "The RBI consulted lenders on refinancing plans amid concern over the large volume of maturing bulk deposits.",
+   "care": "The RBI is checking how banks plan to replace the money that is leaving.",
    "compared_with": null,
    "fact": "F04"
   },
   "4": {
-   "what": "The RBI injected nearly 5 trillion rupees through longer-term 14-day and 28-day variable-rate repo operations over the past two weeks.",
-   "why": null,
-   "care": "Banks got short-term cash to cover tax outflows, but it must be repaid.",
+   "what": "The RBI injected nearly 5 trillion rupees through longer-term VRR operations over the past two weeks.",
+   "why": "The RBI acted to help banks absorb tax-related outflows.",
+   "care": "Short-term cash helps banks meet payment needs, though the loans must be repaid.",
    "compared_with": null,
    "fact": "F03"
   },
   "5": {
-   "what": "Certificates of deposit worth 6.7 trillion rupees are due to mature between December 21 and March 31, 2026.",
-   "why": "Cash conditions typically tighten in that period.",
-   "care": "Banks must repay holders when these fixed-term borrowings end.",
-   "compared_with": "6.7 trillion rupees of CDs maturing in that window",
-   "fact": "F01"
+   "what": "Banks have sought more VRR operations, with some expecting two- to three-month liquidity injections in the coming weeks.",
+   "why": null,
+   "care": "A longer loan window gives treasurers more time before repayment.",
+   "compared_with": "the 14-day and 28-day VRR operations already injected",
+   "fact": "F05"
   },
   "6": {
-   "what": "India's banking-system liquidity deficit widened to more than 3 trillion rupees last week, reaching levels last seen nearly three years back.",
-   "why": null,
-   "care": "Indian banks face a cash gap that makes lending harder.",
-   "compared_with": "Levels last seen nearly three years back",
+   "what": "India's banking-system liquidity deficit widened to more than 3 trillion rupees last week.",
+   "why": "Robust credit growth, recent tax outflows and subdued government spending added to liquidity pressures.",
+   "care": "A wider deficit means banks have less spare cash to lend.",
+   "compared_with": "levels last seen nearly three years back",
    "fact": "F02"
   },
   "7": {
-   "what": "The RBI plans to prioritise variable-rate repo operations of varying maturities over other tools to manage upcoming CD redemptions.",
-   "why": null,
-   "care": "Banks replacing bulk deposits would get a choice of borrowing periods.",
+   "what": "The RBI plans to prioritise VRRs of varying maturities over other tools to manage upcoming CD redemptions.",
+   "why": "The RBI aims to manage upcoming CD redemptions without other liquidity tools.",
+   "care": "Bank funding teams will watch how long the RBI lends during these redemptions.",
    "compared_with": null,
-   "fact": "F05"
+   "fact": "F06"
   }
  },
- "left": {}
+ "left": {
+  "5": [
+   "“VRR” is an abbreviation nobody explains: say what it is in a few words, or leave it out"
+  ],
+  "7": [
+   "the slide does not say why: fact F06 gives the cause (“The RBI aims to manage upcoming CD redemptions without other liquidity tools.”)"
+  ]
+ }
 }

@@ -1522,8 +1522,10 @@ def mechanical(slug):
 
 
 def render(slug):
-    """one render + audit → its open ✗ rows"""
+    """one render + audit → its open ✗ rows. The script map first: a repaired slide may have been the one that carried its rehook (E-399)"""
+    import preflight
     import produce_end
+    preflight.structure_lines(slug)
     rc, _ = produce_end.render(slug)
     return produce_end.failing(slug, since=produce_end.render.started) + produce_end.crashed(slug, rc)
 
