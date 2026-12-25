@@ -35,11 +35,11 @@
  "plan-d0bde00f219633450804": {
   "step": "plan",
   "provider": "sol",
-  "status": "rejected",
+  "status": "answered",
   "at": "2026-12-25T18:14:14+00:00",
   "req": "build-20261225-232020-midday-2026-12-20-v3",
   "attempt": "51826349050.1",
-  "refused_reply": "{\n  \"picks\": [\n    {\"key\": \"F01\", \"why\": \"Shows how quickly the exchange is adding registered investors.\"},\n    {\"key\": \"F05\", \"why\": \"Shows how the typical age of registered investors has shifted.\"},\n    {\"key\": \"F02\", \"why\": \"Explains why account totals don't tell you how many people registered.\"},\n    {\"key\": \"F09\", \"why\": \"Separates the value of listed shares from money raised by companies.\"},\n    {\"key\": \"F03\", \"why\": \"Puts the latest registration milestone in a longer growth trend.\"},\n    {\"key\": \"F10\", \"why\": \"Gives you a baseline for how much of the market individuals own.\"}\n  ],\n  \"structure\": {\n    \"HOOK\": \"National Stock Exchange of India registers how many investors?\",\n    \"LOCK-IN\": {\n      \"type\": \"proof\",\n      \"text\": \"More than 14 crore Indian retail investors are registered with NSE.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [3],\n      \"insight\": \"The age of the person in the middle has shifted, not just the size of the register.\"\n    },\n    \"REHOOK 1\": \"Counting accounts instead of people gives you a different total.\",\n    \"BODY 2\": {\n      \"slides\": [4, 5, 6],\n      \"insight\": \"An account count, the value of listed shares and the growth in unique registrations measure different things.\"\n    },\n    \"CLOSING\": \"The next ownership update will show whether individuals hold a bigger share of listed equity.\",\n    \"CTA\": \"Follow The Rupee Magazine to unpack market ownership.\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian retail investors\",\n      \"heading\": \"National Stock Exchange of India registers how many investors?\",\n      \"dek\": \"Indian retail investors can trade shares on the exchange and become shareholders.\",\n      \"block\": \"para\",\n      \"copy\": [\"Start with people, not trading accounts.\"],\n      \"picture\": {\n        \"subject\": \"National Stock Exchange of India building\",\n        \"kind\": \"place\",\n        \"why\": \"Opens the zoom at the exchange itself, with signage out of frame.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian retail investors\",\n      \"heading\": \"NSE adds a crore people in eight months\",\n      \"dek\": \"More than 14 crore Indian retail investors are registered with NSE.\",\n      \"block\": \"para\",\n      \"copy\": [\"The age of the person in the middle has changed too.\"],\n      \"picture\": {\n        \"subject\": \"Retail investors using trading phones\",\n        \"kind\": \"literal\",\n        \"why\": \"Zooms from the exchange to the people it counts, with screens turned away.\"\n      },\n      \"kind\": \"number\",\n      \"openLine\": \"The age of the person in the middle has changed too.\",\n      \"pays\": \"Answers the cover with the number of people registered.\"\n    },\n    {\n      \"n\": 3,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F05\",\n      \"who\": \"registered NSE investors\",\n      \"heading\": \"NSE's median investor age falls to 33\",\n      \"dek\": \"Line up registered NSE investors by age and the person in the middle is younger.\",\n      \"block\": \"para\",\n      \"copy\": [\"Counting accounts instead of people gives you a different total.\"],\n      \"picture\": {\n        \"subject\": \"A line of investors of different ages\",\n        \"kind\": \"metaphor\",\n        \"why\": \"Makes the middle of an age-ordered line easy to picture.\"\n      },\n      \"kind\": \"chart\",\n      \"openLine\": \"Counting accounts instead of people gives you a different total.\",\n      \"pays\": \"Shows where the middle of the age range now sits.\"\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F02\",\n      \"who\": \"NSE investors\",\n      \"heading\": \"NSE trading accounts cross 28 crore\",\n      \"dek\": \"NSE investors can register with multiple brokers, and each broker can give them a separate code.\",\n      \"block\": \"para\",\n      \"copy\": [\"Account totals don't tell you what listed shares are worth.\"],\n      \"picture\": {\n        \"subject\": \"An investor using separate devices for broker accounts\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows how separate broker registrations can belong to the same person, without readable screens.\"\n      },\n      \"kind\": \"steps\",\n      \"openLine\": \"Account totals don't tell you what listed shares are worth.\",\n      \"pays\": \"Explains why the account total can exceed the headcount.\"\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F09\",\n      \"who\": \"holders of NSE-listed shares\",\n      \"heading\": \"NSE-listed shares reach ₹508.3 lakh crore in value\",\n      \"dek\": \"In rupees: add up what all the shares held by holders of NSE-listed shares are worth.\",\n      \"block\": \"para\",\n      \"copy\": [\"That total isn't company profit or fresh funding. Registration growth has a separate history.\"],\n      \"picture\": {\n        \"subject\": \"A market terminal showing share prices out of focus\",\n        \"kind\": \"market\",\n        \"why\": \"Moves the zoom from broker accounts to the prices used to value listed shares.\"\n      },\n      \"kind\": \"sentence\",\n      \"openLine\": \"Registration growth has a separate history.\",\n      \"pays\": \"Shows what the rupee total measures and what it doesn't.\"\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F03\",\n      \"who\": \"people registering with NSE\",\n      \"heading\": \"NSE registrations reach 3.5 times their end-FY21 level\",\n      \"dek\": \"The latest milestone is part of a years-long increase in people registering with NSE.\",\n      \"block\": \"para\",\n      \"copy\": [\"The comparison counts people, not broker codes.\"],\n      \"picture\": {\n        \"subject\": \"An NSE broker's investor registration desk\",\n        \"kind\": \"place\",\n        \"why\": \"Brings the zoom back to where investor registrations happen, with forms turned over.\"\n      },\n      \"kind\": \"chart\",\n      \"pays\": \"Puts the increase in registered people against its earlier level.\"\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F10\",\n      \"who\": \"individual investors\",\n      \"heading\": \"Individual investors own 19.5% of NSE-listed equity\",\n      \"dek\": \"The September 30, 2026 snapshot counts what people hold directly and through mutual funds.\",\n      \"block\": \"para\",\n      \"copy\": [\"The next ownership update will show whether individuals hold a bigger share of listed equity.\"],\n      \"picture\": {\n        \"subject\": \"An individual investor viewing a portfolio\",\n        \"kind\": \"literal\",\n        \"why\": \"Ends the zoom on ownership, with no readable details on the screen.\"\n      },\n      \"kind\": \"photo\",\n      \"pays\": \"Gives the ownership baseline to compare with the next update.\"\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F10\",\n      \"who\": \"NSE investors\",\n      \"heading\": \"Follow The Rupee Magazine to unpack market ownership.\",\n      \"dek\": \"NSE investors can see how mutual funds fit into the ownership count.\",\n      \"picture\": {\n        \"subject\": \"An investor checking mutual fund holdings on a phone\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows the kind of holding the follow line promises to explain, without readable screen text.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine to understand who owns listed shares.\",\n    \"last\": \"Follow The Rupee Magazine to unpack market ownership.\"\n  },\n  \"caption\": \"The number of people who register to trade and the number of accounts they open tell different stories.\",\n  \"deep\": {\n    \"lens\": \"macro\",\n    \"shape\": \"zoom\",\n    \"shapeWhy\": \"Start at the exchange, then zoom into who registers, how accounts are counted and what people own.\",\n    \"companies\": [],\n    \"effect\": {\n      \"slide\": 5,\n      \"text\": \"That total isn't company profit or fresh funding.\"\n    },\n    \"insight\": {\n      \"line\": \"Counting accounts instead of people gives you a different total.\",\n      \"slide\": 3\n    },\n    \"dinnerNumber\": {\n      \"text\": \"More than 14 crore\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"NSE-listed shares reach ₹508.3 lakh crore in value\",\n      \"slide\": 5\n    },\n    \"screenshot\": {\n      \"slide\": 4,\n      \"why\": \"It gives the account total and explains why it isn't a headcount.\"\n    }\n  }\n}"
+  "reply": "{\n  \"picks\": [\n    {\"key\": \"F01\", \"why\": \"Shows how quickly the exchange is adding registered investors.\"},\n    {\"key\": \"F05\", \"why\": \"Shows how the typical age of registered investors has shifted.\"},\n    {\"key\": \"F02\", \"why\": \"Explains why account totals don't tell you how many people registered.\"},\n    {\"key\": \"F09\", \"why\": \"Separates the value of listed shares from money raised by companies.\"},\n    {\"key\": \"F03\", \"why\": \"Puts the latest registration milestone in a longer growth trend.\"},\n    {\"key\": \"F10\", \"why\": \"Gives you a baseline for how much of the market individuals own.\"}\n  ],\n  \"structure\": {\n    \"HOOK\": \"National Stock Exchange of India registers how many investors?\",\n    \"LOCK-IN\": {\n      \"type\": \"proof\",\n      \"text\": \"More than 14 crore Indian retail investors are registered with NSE.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [3],\n      \"insight\": \"The age of the person in the middle has shifted, not just the size of the register.\"\n    },\n    \"REHOOK 1\": \"Counting accounts instead of people gives you a different total.\",\n    \"BODY 2\": {\n      \"slides\": [4, 5, 6],\n      \"insight\": \"An account count, the value of listed shares and the growth in unique registrations measure different things.\"\n    },\n    \"CLOSING\": \"The next ownership update will show whether individuals hold a bigger share of listed equity.\",\n    \"CTA\": \"Follow The Rupee Magazine to unpack market ownership.\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian retail investors\",\n      \"heading\": \"National Stock Exchange of India registers how many investors?\",\n      \"dek\": \"Indian retail investors can trade shares on the exchange and become shareholders.\",\n      \"block\": \"para\",\n      \"copy\": [\"Start with people, not trading accounts.\"],\n      \"picture\": {\n        \"subject\": \"National Stock Exchange of India building\",\n        \"kind\": \"place\",\n        \"why\": \"Opens the zoom at the exchange itself, with signage out of frame.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian retail investors\",\n      \"heading\": \"NSE adds a crore people in eight months\",\n      \"dek\": \"More than 14 crore Indian retail investors are registered with NSE.\",\n      \"block\": \"para\",\n      \"copy\": [\"The age of the person in the middle has changed too.\"],\n      \"picture\": {\n        \"subject\": \"Retail investors using trading phones\",\n        \"kind\": \"literal\",\n        \"why\": \"Zooms from the exchange to the people it counts, with screens turned away.\"\n      },\n      \"kind\": \"number\",\n      \"openLine\": \"The age of the person in the middle has changed too.\",\n      \"pays\": \"Answers the cover with the number of people registered.\"\n    },\n    {\n      \"n\": 3,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F05\",\n      \"who\": \"registered NSE investors\",\n      \"heading\": \"NSE's median investor age falls to 33\",\n      \"dek\": \"Line up registered NSE investors by age and the person in the middle is younger.\",\n      \"block\": \"para\",\n      \"copy\": [\"Counting accounts instead of people gives you a different total.\"],\n      \"picture\": {\n        \"subject\": \"A line of investors of different ages\",\n        \"kind\": \"metaphor\",\n        \"why\": \"Makes the middle of an age-ordered line easy to picture.\"\n      },\n      \"kind\": \"chart\",\n      \"openLine\": \"Counting accounts instead of people gives you a different total.\",\n      \"pays\": \"Shows where the middle of the age range now sits.\"\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F02\",\n      \"who\": \"NSE investors\",\n      \"heading\": \"NSE trading accounts cross 28 crore\",\n      \"dek\": \"NSE investors can register with multiple brokers, and each broker can give them a separate code.\",\n      \"block\": \"para\",\n      \"copy\": [\"Account totals don't tell you what listed shares are worth.\"],\n      \"picture\": {\n        \"subject\": \"An investor using separate devices for broker accounts\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows how separate broker registrations can belong to the same person, without readable screens.\"\n      },\n      \"kind\": \"steps\",\n      \"openLine\": \"Account totals don't tell you what listed shares are worth.\",\n      \"pays\": \"Explains why the account total can exceed the headcount.\"\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F09\",\n      \"who\": \"holders of NSE-listed shares\",\n      \"heading\": \"NSE-listed shares reach ₹508.3 lakh crore in value\",\n      \"dek\": \"In rupees: add up what all the shares held by holders of NSE-listed shares are worth.\",\n      \"block\": \"para\",\n      \"copy\": [\"That total isn't company profit or fresh funding. Registration growth has a separate history.\"],\n      \"picture\": {\n        \"subject\": \"A market terminal showing share prices out of focus\",\n        \"kind\": \"market\",\n        \"why\": \"Moves the zoom from broker accounts to the prices used to value listed shares.\"\n      },\n      \"kind\": \"sentence\",\n      \"openLine\": \"Registration growth has a separate history.\",\n      \"pays\": \"Shows what the rupee total measures and what it doesn't.\"\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F03\",\n      \"who\": \"people registering with NSE\",\n      \"heading\": \"NSE registrations reach 3.5 times their end-FY21 level\",\n      \"dek\": \"The latest milestone is part of a years-long increase in people registering with NSE.\",\n      \"block\": \"para\",\n      \"copy\": [\"The comparison counts people, not broker codes.\"],\n      \"picture\": {\n        \"subject\": \"An NSE broker's investor registration desk\",\n        \"kind\": \"place\",\n        \"why\": \"Brings the zoom back to where investor registrations happen, with forms turned over.\"\n      },\n      \"kind\": \"chart\",\n      \"pays\": \"Puts the increase in registered people against its earlier level.\"\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F10\",\n      \"who\": \"individual investors\",\n      \"heading\": \"Individual investors own 19.5% of NSE-listed equity\",\n      \"dek\": \"The September 30, 2026 snapshot counts what people hold directly and through mutual funds.\",\n      \"block\": \"para\",\n      \"copy\": [\"The next ownership update will show whether individuals hold a bigger share of listed equity.\"],\n      \"picture\": {\n        \"subject\": \"An individual investor viewing a portfolio\",\n        \"kind\": \"literal\",\n        \"why\": \"Ends the zoom on ownership, with no readable details on the screen.\"\n      },\n      \"kind\": \"photo\",\n      \"pays\": \"Gives the ownership baseline to compare with the next update.\"\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F10\",\n      \"who\": \"NSE investors\",\n      \"heading\": \"Follow The Rupee Magazine to unpack market ownership.\",\n      \"dek\": \"NSE investors can see how mutual funds fit into the ownership count.\",\n      \"picture\": {\n        \"subject\": \"An investor checking mutual fund holdings on a phone\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows the kind of holding the follow line promises to explain, without readable screen text.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine to understand who owns listed shares.\",\n    \"last\": \"Follow The Rupee Magazine to unpack market ownership.\"\n  },\n  \"caption\": \"The number of people who register to trade and the number of accounts they open tell different stories.\",\n  \"deep\": {\n    \"lens\": \"macro\",\n    \"shape\": \"zoom\",\n    \"shapeWhy\": \"Start at the exchange, then zoom into who registers, how accounts are counted and what people own.\",\n    \"companies\": [],\n    \"effect\": {\n      \"slide\": 5,\n      \"text\": \"That total isn't company profit or fresh funding.\"\n    },\n    \"insight\": {\n      \"line\": \"Counting accounts instead of people gives you a different total.\",\n      \"slide\": 3\n    },\n    \"dinnerNumber\": {\n      \"text\": \"More than 14 crore\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"NSE-listed shares reach ₹508.3 lakh crore in value\",\n      \"slide\": 5\n    },\n    \"screenshot\": {\n      \"slide\": 4,\n      \"why\": \"It gives the account total and explains why it isn't a headcount.\"\n    }\n  }\n}"
  },
  "plan-844b147620c1c7f01bc7": {
   "step": "plan",
@@ -49,5 +49,220 @@
   "req": "build-20261225-232020-midday-2026-12-20-v3",
   "attempt": "51826349050.1",
   "refused_reply": "{\n  \"slides\": [\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian retail investors\",\n      \"heading\": \"NSE adds 1 crore people in 8 months\",\n      \"dek\": \"More than 14 crore Indian retail investors are registered with NSE.\",\n      \"block\": \"para\",\n      \"copy\": [\"The age of the person in the middle has changed too.\"],\n      \"picture\": {\n        \"subject\": \"Retail investors using trading phones\",\n        \"kind\": \"literal\",\n        \"why\": \"Zooms from the exchange to the people it counts, with screens turned away.\"\n      },\n      \"kind\": \"number\",\n      \"openLine\": \"The age of the person in the middle has changed too.\",\n      \"pays\": \"Answers the cover with the number of people registered.\"\n    }\n  ],\n  \"deep\": {\n    \"lens\": \"macro\",\n    \"shape\": \"zoom\",\n    \"shapeWhy\": \"Start at the exchange, then zoom into who registers, how accounts are counted and what people own.\",\n    \"companies\": [],\n    \"effect\": {\n      \"slide\": 5,\n      \"text\": \"That total isn't company profit or fresh funding.\"\n    },\n    \"insight\": {\n      \"line\": \"Counting accounts instead of people gives you a different total.\",\n      \"slide\": 3\n    },\n    \"dinnerNumber\": {\n      \"text\": \"More than 14 crore\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"NSE-listed shares reach ₹508.3 lakh crore in value\",\n      \"slide\": 5\n    },\n    \"screenshot\": {\n      \"slide\": 4,\n      \"why\": \"It gives the account total and explains why it isn't a headcount.\"\n    }\n  }\n}"
+ },
+ "slides-810e499d87a91a152933": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T19:22:18+00:00",
+  "req": "build-20261226-002826-midday-2026-12-20-v3",
+  "attempt": "51835165606.1",
+  "reply": [
+   {
+    "2": {
+     "layout": "stack-top-left",
+     "kicker": "Investor numbers",
+     "heading": "NSE adds 1 crore people in eight months",
+     "dek": "More than 14 crore Indian retail investors are registered with NSE.",
+     "block": "para",
+     "copy": [
+      "The exchange said growing participation in shares is pulling in first-time investors. It took it over 25 years to reach four crore by March 2021."
+     ],
+     "picture": {
+      "subject": "A first-time investor at a home desk, phone showing a trading app, morning light",
+      "kind": "place",
+      "why": "Shows the new retail investor the exchange says is joining",
+      "medium": "photo"
+     },
+     "art": "A young woman in her twenties sitting at a simple desk by a window, looking at a phone held in both hands, a notebook and cup beside her, soft morning light, plain wall behind, candid documentary photo, shallow depth of field, no text or logos",
+     "motif": "a single phone screen lighting a face",
+     "answers": {
+      "what": "NSE's unique registered investor base crossed 14 crore on December 17, 2026.",
+      "why": "Investor participation in equities has been expanding, the exchange said.",
+      "care": "More first-time investors are entering the listed-share market through NSE.",
+      "compared_with": "Over 25 years to reach four crore by March 2021; one crore added in eight months.",
+      "fact": "F01"
+     }
+    },
+    "3": {
+     "layout": "stack-bottom",
+     "kicker": "Investor age",
+     "heading": "NSE's median investor age falls to 33",
+     "dek": "Line up registered NSE investors by age and the person in the middle is younger.",
+     "block": "para",
+     "copy": [
+      "The middle age was 38 years in FY20. Now 37.6% of registered investors are below 30, as of October 2026."
+     ],
+     "picture": {
+      "subject": "A group of young adults on a college campus looking at a phone together",
+      "kind": "place",
+      "why": "Shows the younger first-time investors behind the falling median age",
+      "medium": "photo"
+     },
+     "art": "Three or four college-age students outdoors on a campus walkway, one holding a phone that the others lean in to see, late afternoon sunlight, trees and brick buildings softly out of focus behind, natural candid photo, no text or logos",
+     "motif": "a phone passed between friends",
+     "answers": {
+      "what": "The median age of NSE's registered investors declined to 33 years from 38 years in FY20.",
+      "why": "A growing number of first-time, younger investors are entering the market.",
+      "care": "Today's market has a younger cadre of retail investors registered with NSE.",
+      "compared_with": "38 years in FY20.",
+      "fact": "F05"
+     }
+    },
+    "4": {
+     "layout": "centered-poster",
+     "kicker": "Trading codes",
+     "heading": "NSE trading accounts cross 28 crore",
+     "dek": "NSE investors can register with multiple brokers, and each broker can give them a separate code.",
+     "block": "para",
+     "copy": [
+      "Total client codes (each broker's investor account) rose from 27 crore in September 2026, so one person can hold several."
+     ],
+     "picture": {
+      "subject": "A broker's branch desk where a person signs up for a trading account",
+      "kind": "place",
+      "why": "Shows where each client code is opened with a trading member",
+      "medium": "photo"
+     },
+     "art": "Close view of a person at a broker's service counter filling in forms while a staff member sits across, a small office with glass partitions in the background, warm indoor light, candid documentary photo, no readable text or logos",
+     "motif": "a pen on an account form",
+     "answers": {
+      "what": "Total client codes registered with NSE crossed 28 crore as of December 17, 2026.",
+      "why": "Investors can register with multiple trading members, the exchange said.",
+      "care": "The count of codes is larger than the count of people, as one investor may hold several.",
+      "compared_with": "27 crore in September 2026.",
+      "fact": "F02"
+     }
+    },
+    "5": {
+     "layout": "full-bleed-caption",
+     "kicker": "Market value",
+     "heading": "NSE-listed shares reach ₹508.3 lakh crore in value",
+     "dek": "In rupees: add up what all the shares held by holders of NSE-listed shares are worth.",
+     "block": "para",
+     "copy": [
+      "That is market capitalisation (the total value of listed shares). It grew at 14.7% a year over five years to December 17, 2026."
+     ],
+     "picture": {
+      "subject": "The NSE exchange building exterior in Mumbai with its tower",
+      "kind": "place",
+      "why": "Shows the exchange where the listed companies' shares trade",
+      "medium": "photo"
+     },
+     "art": "Exterior of a modern stock exchange tower in a Mumbai business district seen from street level at dusk, glass and steel facade lit from inside, traffic trails blurred in front, wide-angle architectural photo, no text or logos",
+     "motif": "a tower of glass at dusk",
+     "answers": {
+      "what": "Market capitalisation of NSE-listed companies reached ₹508.3 lakh crore over the five years ended December 17, 2026.",
+      "why": null,
+      "care": "The total worth of shares people hold on NSE has grown steadily over five years.",
+      "compared_with": "CAGR over the five years ended December 17, 2026, at 14.7%.",
+      "fact": "F09"
+     }
+    },
+    "6": {
+     "layout": "split-horizontal",
+     "kicker": "Years of growth",
+     "heading": "NSE registrations reach 3.5 times their end-FY21 level",
+     "dek": "The latest milestone is part of a years-long increase in people registering with NSE.",
+     "block": "para",
+     "copy": [
+      "Registrations grew at a compound annual growth rate of 24.3% since end-FY21. Adding a crore now takes six to eight months."
+     ],
+     "picture": {
+      "subject": "A queue of people outside an NSE registration camp",
+      "kind": "place",
+      "why": "Shows the steady flow of people registering with the exchange",
+      "medium": "photo"
+     },
+     "art": "People standing in a neat line outside a simple canopy at an outdoor registration camp, a staff table at the front, bright midday light, trees and a wide pavement, candid documentary photo, no text or logos",
+     "motif": "a line that keeps growing",
+     "answers": {
+      "what": "Since the end of FY21, NSE's registered investor base has expanded 3.5 times.",
+      "why": null,
+      "care": "The number of people registering with NSE has risen many times over five years.",
+      "compared_with": "The end-FY21 base; CAGR of 24.3%.",
+      "fact": "F03"
+     }
+    },
+    "7": {
+     "layout": "quote-portrait",
+     "kicker": "Who owns shares",
+     "heading": "Individual investors own 19.5% of NSE-listed equity",
+     "dek": "The September 30, 2026 snapshot counts what people hold directly and through mutual funds.",
+     "block": "para",
+     "copy": [
+      "So about a fifth of all NSE-listed share value sits with people like you, held directly or through mutual funds."
+     ],
+     "picture": {
+      "subject": "A middle-aged investor at a kitchen table reviewing a mutual fund statement on a phone",
+      "kind": "place",
+      "why": "Shows the individual investor whose holdings the 19.5% counts",
+      "medium": "photo"
+     },
+     "art": "A middle-aged man at a kitchen table holding a phone and a folded paper statement, a cup of tea beside him, soft window light from the left, home background blurred, candid documentary photo, no readable text or logos",
+     "motif": "a phone and a tea cup at the table",
+     "answers": {
+      "what": "Individual investors, directly and through mutual funds, accounted for 19.5% of the total market capitalisation of NSE-listed companies as of September 30, 2026.",
+      "why": null,
+      "care": "People like you own about a fifth of NSE-listed share value, directly or via mutual funds.",
+      "compared_with": null,
+      "fact": "F10"
+     }
+    }
+   },
+   {
+    "input_tokens": 2238,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 2015,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-5497ca801653f6cad085": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T19:22:36+00:00",
+  "req": "build-20261226-002826-midday-2026-12-20-v3",
+  "attempt": "51835165606.1",
+  "reply": [
+   {
+    "2": {
+     "copy": [
+      "The exchange said more people are joining the share market."
+     ]
+    },
+    "7": {
+     "copy": [
+      "So about a fifth of the listed market value belongs to individuals."
+     ]
+    }
+   },
+   {
+    "input_tokens": 1009,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 45,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "creative-b16aecc5e73943e7e71a": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2026-12-25T19:22:59+00:00",
+  "req": "build-20261226-002826-midday-2026-12-20-v3",
+  "attempt": "51835165606.1",
+  "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A milestone, not a price move: 14 crore registered investors, one crore of them added in eight months. The mood is open, bright and public.\",\"news\":\"Midday 20 Dec: NSE's unique registered investor base crossed 14 crore on December 17, 2026; median age is 33, down from 38 in FY20.\",\"brand\":\"Editor bookmark 20261130-173110-shots-26 (a packed pattern of flat, bold faces) lends the crowd and its hard colour blocking; its yellow and red do not come along.\",\"sector\":\"Tangerine is the thing people share: the big cloth on the cover, the held part in every later chart. It is object paint, never small text.\",\"moment\":\"Midday: flat, clear, shadowless daylight on an aqua field, with no dusk and no gradient.\",\"hook_word\":\"'crosses' in plum on aqua (about 6:1); the rest of the claim in aubergine ink (about 11:1).\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0007\",\"p0025\",\"p0458\"],\"how\":\"p0007: the pale aqua A8DADC made cleaner and greener as 9EDDDC for the cover field, then thinned to CDEDEB and E0F4F3 for the slides. p0025: the burnt orange E76F51 pushed brighter to tangerine F9743A. p0458: the wine 810B38 turned toward magenta as plum 8A1550 for emphasis. The seeds' navy, red, gold and beige are left out.\"},\"theme\":\"aqua-commons-tangerine-cloth\",\"accent\":\"#F9743A\",\"accent_text\":\"#8A1550\",\"accent_hi\":\"#B0246B\",\"counter\":\"#075C4B\",\"counter_text\":\"#075C4B\",\"counter_hi\":\"#0B7A64\",\"gain\":\"#075C4B\",\"loss\":\"#A3262A\",\"ground\":[\"#F8FAFA\",\"#E0F4F3\",\"#CDEDEB\"],\"base\":\"#F8FAFA\",\"type\":\"#1B1733\",\"type_soft\":\"#4B4766\",\"scrim\":\"rgba(248,250,250,0.92)\",\"hairline\":\"rgba(27,23,51,0.16)\",\"roles\":{\"aqua\":{\"hex\":\"#9EDDDC\",\"role\":\"cover a FIELD: the flat midday sky behind the type; ink and plum both pass on it\"},\"aqua_mist\":{\"hex\":\"#CDEDEB\",\"role\":\"cover c backdrop and the strongest inner-slide ground\"},\"tangerine\":{\"hex\":\"#F9743A\",\"role\":\"OBJECT paint only: the shared cloth, the highlighted bar or segment in charts; never body text\"},\"plum\":{\"hex\":\"#8A1550\",\"role\":\"the emphasised word and the key figure on each slide; also clothing in the crowd\"},\"green\":{\"hex\":\"#075C4B\",\"role\":\"rises as text, and a clothing colour in the crowd\"},\"brick\":{\"hex\":\"#A3262A\",\"role\":\"falls as text only; the lower median age is not a loss and stays plum\"}},\"chromeColors\":{\"swipe\":\"#1B1733\",\"wordmark\":\"#1B1733\",\"date\":\"#1B1733\",\"note\":\"Ink chrome on every slide, with no box behind it. All grounds are light enough for ink.\"},\"explainer\":{\"ground\":[\"#F8FAFA\",\"#E0F4F3\"],\"type\":\"#1B1733\",\"type_soft\":\"#4B4766\",\"accent_role\":\"8A1550 for key figures, F9743A for filled shapes\",\"counter_role\":\"075C4B for rises\",\"hairline\":\"rgba(27,23,51,0.16)\"},\"seedream\":\"Flat bold editorial illustration, thick confident dark aubergine contours, hard-edged colour blocks, light screenprint grain, simplified expressive faces, limited palette of clear aqua, tangerine, plum, deep green and white, even midday light, no gradients, no text, no letters, no logos\",\"seedream_c\":\"Real studio still-life photograph, seamless pale aqua backdrop, soft even daylight, crisp paper texture, gentle contact shadow, tangerine and plum accents, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#9EDDDC\",\"accent\":\"#F9743A\"},\"note\":\"cover a: flat aqua sky, tangerine cloth, ink type. cover c: aqua-mist backdrop, tangerine register cover, ink type.\"},\"2\":{\"palette\":{\"ground\":\"#F8FAFA\",\"accent\":\"#8A1550\"}},\"3\":{\"palette\":{\"ground\":\"#CDEDEB\",\"accent\":\"#F9743A\"},\"note\":\"echo slide: the cloth returns\"},\"4\":{\"palette\":{\"ground\":\"#F8FAFA\",\"accent\":\"#8A1550\"}},\"5\":{\"palette\":{\"ground\":\"#E0F4F3\",\"accent\":\"#075C4B\"}},\"6\":{\"palette\":{\"ground\":\"#F8FAFA\",\"accent\":\"#075C4B\"}},\"7\":{\"palette\":{\"ground\":\"#CDEDEB\",\"accent\":\"#F9743A\"}},\"8\":{\"palette\":{\"ground\":\"#E0F4F3\",\"accent\":\"#8A1550\"}}},\"rhythm\":\"1 aqua · 2 paper · 3 aqua mist · 4 paper · 5 pale aqua · 6 paper · 7 aqua mist · 8 pale aqua\",\"rejected\":\"Butter yellow, blush pink, pale periwinkle blue, sage green and dark teal grounds, because the recent posts used them. Gold and scarlet accents rest too. The bookmark's yellow field was dropped for the same reason.\",\"approved\":[\"#1B1733\",\"#4B4766\",\"#9EDDDC\",\"#CDEDEB\",\"#E0F4F3\",\"#F8FAFA\",\"#F9743A\",\"#8A1550\",\"#B0246B\",\"#075C4B\",\"#0B7A64\",\"#A3262A\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"Many hands, one cloth\",\"idea\":\"A dense crowd of ordinary Indians holds one enormous tangerine cloth over their heads. The cloth is the market they share, and the crowd is the news: 14 crore registered investors.\",\"beats\":\"The big claim reads first on empty aqua. The eye drops to the tangerine cloth, then to the many different faces and hands holding it up.\",\"alt\":\"Illustration of a packed crowd of Indian men and women of different ages holding one huge tangerine cloth above their heads under a flat aqua sky.\",\"art\":{\"prompt\":\"Flat bold editorial illustration, vertical 4:5. The upper 62 percent of the frame is completely empty, flat, clear aqua #9EDDDC sky with no clouds and no objects. In the lower 38 percent, a dense crowd of ordinary Indian people, men and women, mostly young adults with a few older people, seen from the chest up and facing us, all raise their hands to hold up one single enormous plain tangerine #F9743A cloth. The cloth stretches across almost the full width just above their heads in one broad soft billow with a few large simple folds, its top edge staying below the empty sky area. Varied simplified expressive faces, varied hair, glasses, a turban, a headscarf, clothes in plum, deep green, white and dark aubergine. Thick confident dark contours, hard-edged colour blocks, light screenprint grain, even midday light, no gradients. Fictional people only, no text, no letters, no logos, no flags, no emblems.\",\"ref\":[\"studio/artwork/bm-20261130-173110-shots-26/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"20 December · Midday\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"NSE *crosses*\",\"14 crore\",\"investors\"],\"x\":60,\"y\":220,\"w\":920,\"size\":132,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"One crore people joined in eight months.\",\"Each is registered to trade shares.\"],\"x\":60,\"y\":656,\"w\":920,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Flat, bold-contour editorial illustration with screenprint grain\",\"kept\":\"The bookmark's packed crowd of simplified faces and its hard colour blocking\",\"fresh\":\"The faces become one crowd doing one shared action, under a large empty aqua field, in a new palette\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"The closest fits are 20261130-173110-shots-26 (many faces) and 20261128-191440-shots-43 (commuters). Both fill the frame edge to edge, so the claim would sit on faces, and neither shows people sharing one thing. The first works better as taste.\",\"taste\":{\"from\":\"20261130-173110-shots-26\",\"took\":\"The crowd of flat, bold, simplified faces and the hard colour blocks; not its yellow ground or its layout\"}}},\"motion\":{\"action\":\"The huge tangerine cloth slowly swells upward in the crowd's raised hands and settles back into its soft folds, in one smooth, steady, repeating breath.\",\"still\":\"The aqua sky, all the text fields and the people's faces stay still; the cloth stays below the words.\"},\"echo\":{\"element\":\"The huge tangerine cloth and the crowd holding it\",\"s3\":\"Seen from the side, a young woman at the middle pulls the cloth taut between older and younger holders.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"The register fills up\",\"idea\":\"A thick investor register lies open, its pages tiled with passport-style portraits. One large page is lifting, so the book reads as a list of people that keeps growing.\",\"beats\":\"The claim reads first on the clear backdrop. Then comes the open register, then the surprise that every entry on its pages is a person.\",\"alt\":\"Studio photograph of a thick open register with a tangerine cover, its pages covered in rows of small passport-style portraits and one large page curling upward.\",\"art\":{\"prompt\":\"Real studio still-life photograph, vertical 4:5. The upper 50 percent of the frame is an empty seamless pale aqua #CDEDEB backdrop. In the lower half, one very thick oversized open register book with a tangerine cloth cover lies on a pale aqua surface, seen from the front and slightly above, filling almost the full width. Its white pages are tiled with neat rows of small passport-style portrait photographs of many different fictional Indian adults, mostly young, on plain plum, green and white backgrounds. One large right-hand page is lifted in a graceful curve, staying within the lower half of the frame. Soft even daylight, crisp paper texture, gentle contact shadow, sharp focus. Fictional people only, no text, no letters, no numbers, no logos, no stamps.\",\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"20 December · Midday\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"NSE *crosses*\",\"14 crore investors\"],\"x\":60,\"y\":222,\"w\":920,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"One crore people joined in eight months.\",\"The base is 3.5 times its end-FY21 size.\"],\"x\":60,\"y\":454,\"w\":920,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Studio still-life photograph\",\"kept\":\"One bold object on a clean, single-colour backdrop\",\"fresh\":\"A register whose entries are faces, so the count is shown as people\"},\"artwork\":{\"offered\":[\"20261130-173110-shots-26\",\"20261128-191440-shots-43\",\"20261130-173110-shots-13\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"This is the photographic option. The offered pictures nearest to the subject are illustrations or abstract patterns, and none shows a register or a count of people.\",\"taste\":{\"from\":\"20261130-173110-shots-04\",\"took\":\"A single object shown large on one flat, bright colour\"}}},\"motion\":{\"action\":\"The one large lifted page of the register slowly rises a little higher and sinks back in its curve, in a smooth, steady, repeating wave.\",\"still\":\"The backdrop, the text fields, the book's cover and all the other pages stay still.\"},\"echo\":{\"element\":\"The open register with the tangerine cover\",\"s3\":\"Stands upright, opened at its exact middle page, where one large portrait of a young adult looks out.\"}}],\"chosen\":\"a\",\"why\":\"Option a shows the news at a glance: a great many people holding one thing together. It has the larger claim, a clear empty field for the type and one big, simple cloth movement. Option c is a sound literal backup, but its small portraits are harder to read on a phone and riskier to render cleanly.\"},\"strategy\":\"## The idea\\n**Many hands, one cloth.** NSE's registered investor base has crossed 14 crore. The cover shows that as a crowd holding up one huge tangerine cloth: many people, one shared market.\\n\\n## Why this picture tells the news\\n- The story is about people, so people fill the picture. No coins, screens or arrows.\\n- The cloth stands for the market they share. It does not claim that every registered investor owns shares; the dek says 'registered to trade'.\\n- The claim answers the planner's question directly: 14 crore, crossed on December 17, 2026.\\n\\n## Palette story\\n- **Aqua** is the open midday field. It rests the yellow, pink, sage, periwinkle and dark teal grounds of recent posts.\\n- **Tangerine** is only ever the shared thing: the cloth, then the highlighted part of a chart.\\n- **Plum** marks the tension word and key figures. **Aubergine ink** carries all reading text.\\n- Green is for rises and brick for falls. The lower median age is not a loss, so it stays plum.\\n\\n## What each slide carries\\n- **2:** 1 crore added in eight months. A tangerine strip joins a larger cloth; plum figure.\\n- **3 (echo):** The cloth seen from the side, a young woman at its middle. Median age 33, against 38 in FY20.\\n- **4:** One person holds two cloth corners, showing how one investor can have several codes. 28 crore codes are not 28 crore people.\\n- **5:** ₹508.3 lakh crore as the hero figure on a calm ground, with no crowd.\\n- **6:** Two cloth lengths, 1 against 3.5, drawn to scale from end-FY21.\\n- **7:** One wide cloth with 19.5% in tangerine and the rest pale. Date it September 30, 2026 and say it includes mutual funds.\\n- **8:** The cloth folded and at rest beside the follow line.\\n\\n## Guardrails\\n- Say 'registered investors', not 'active traders'.\\n- Keep the cloth below the words on the cover and in the loop.\\n- Use the crowd on slides 1 and 3 only, so it stays special.\"}"
  }
 }

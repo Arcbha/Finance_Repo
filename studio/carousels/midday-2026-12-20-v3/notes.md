@@ -18,3 +18,14 @@
 | F14 | The share of the top 50 districts in new NSE registrations declined from 38.7% in FY22 to 36.6% during the first eight months of FY27 (April-November 2026), while the next 50 districts rose 1.7 percentage points to 15.5%. | Indian retail investors | S01 | — | OK |
 
 - S01 — https://economictimes.indiatimes.com/markets/stocks/news/nse-investor-base-crosses-14-crore-adds-1-crore-in-8-months-registered-accounts-top-28-crore/articleshow/136872411.cms
+
+## Structure
+
+HOOK: NSE crosses 14 crore investors
+LOCK-IN (proof): More than 14 crore Indian retail investors are registered with NSE.
+BODY 1 — slides 3 — insight: The age of the person in the middle has shifted, not just the size of the register.
+REHOOK 1: The middle age was 38 years in FY20. Now 37.6% of registered investors are below 30, as of October 2026.
+BODY 2 — slides 4, 5, 6 — insight: An account count, the value of listed shares and the growth in unique registrations measure different things.
+CLOSING: The next ownership update will show whether individuals hold a bigger share of listed equity.
+CTA: Follow The Rupee Magazine to unpack market ownership.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓

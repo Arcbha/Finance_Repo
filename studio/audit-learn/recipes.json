@@ -2514,24 +2514,6 @@
  ],
  "Text contrast": [
   {
-   "post": "midday-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T17:45:25Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.swipeBg",
-     "from": null,
-     "to": "#D4A72C"
-    },
-    {
-     "path": "slides[0].chromeColors.wmBg",
-     "from": null,
-     "to": "#F6F5F0"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-18",
    "kind": "carousel",
    "at": "2026-12-18T03:45:28Z",
@@ -2690,6 +2672,29 @@
      "path": "slides[0].chromeColors.wmBg",
      "from": null,
      "to": "#DDE7E9"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-20-v3",
+   "kind": "carousel",
+   "at": "2026-12-25T19:32:41Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#1B1733",
+     "to": "#000000"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#075C4B",
+     "to": "#000000"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": "#1B1733",
+     "to": "#000000"
     }
    ]
   }

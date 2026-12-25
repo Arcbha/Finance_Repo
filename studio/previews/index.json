@@ -44,90 +44,6 @@
    }
   },
   {
-   "slug": "flow-2026-12-25-v3",
-   "title": "Vodafone Idea loses ₹50.3 for every ₹100 that comes in",
-   "angle": "For every ₹100 of sales, Vodafone Idea spends ₹53 on other running costs and ₹5.1 on staff. Depreciation, interest and other charges take ₹92.2, and the company ends with a loss of ₹50.3. The loss was ₹48.7 a year ago, and the company's customers and investors are the ones who feel it.",
-   "theme": "flowviz",
-   "captions": "none",
-   "moves": 0,
-   "duration": 11.5,
-   "timing": "loop",
-   "audit": "PASS",
-   "critic": "—",
-   "mp4": "studio/previews/flow-2026-12-25-v3.mp4",
-   "poster": "studio/previews/flow-2026-12-25-v3.jpg",
-   "mb": 1.8,
-   "rendered": "2026-12-25T18:36:25Z",
-   "cost": {
-    "session_pct": 0.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 0.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.1
-     }
-    },
-    "tokens": {
-     "input": 2,
-     "output": 478,
-     "cache_read": 0,
-     "cache_write": 3810,
-     "total": 4290
-    },
-    "minutes": 0.1,
-    "failovers": 0,
-    "finished": "2026-12-25T18:31:49+00:00",
-    "kind": "flowviz"
-   }
-  },
-  {
-   "slug": "flow-2026-12-25-v2",
-   "title": "Asian Paints keeps ₹15.6 of every ₹100 as operating profit",
-   "angle": "For every ₹100 of sales, Asian Paints spends ₹60.3 on materials and goods, ₹16.3 on other running costs and ₹7.8 on staff. What is left as operating profit is ₹15.6 from each ₹100 of sales. This covers the money that comes in and goes out for the company.",
-   "theme": "flowviz",
-   "captions": "none",
-   "moves": 0,
-   "duration": 6.25,
-   "timing": "loop",
-   "audit": "PASS",
-   "critic": "—",
-   "mp4": "studio/previews/flow-2026-12-25-v2.mp4",
-   "poster": "studio/previews/flow-2026-12-25-v2.jpg",
-   "mb": 0.4,
-   "rendered": "2026-12-25T18:00:54Z",
-   "cost": {
-    "session_pct": 0.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 0.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.1
-     }
-    },
-    "tokens": {
-     "input": 2,
-     "output": 302,
-     "cache_read": 0,
-     "cache_write": 3813,
-     "total": 4117
-    },
-    "minutes": 0.1,
-    "failovers": 0,
-    "finished": "2026-12-25T17:58:26+00:00",
-    "kind": "flowviz"
-   }
-  },
-  {
    "slug": "flow-2026-12-24",
    "title": "Tata Consultancy Services spends ₹17.1 of every ₹100 on other running costs",
    "angle": "For every ₹100 that comes in at Tata Consultancy Services, ₹57.2 goes on staff and ₹17.1 on other running costs, leaving an operating profit of ₹25.7 of the ₹100 — down from ₹27.3 a year earlier.",
@@ -852,6 +768,118 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-20-v3",
+   "kind": "carousel",
+   "title": "NSE crosses 14 crore investors",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v3/01.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v3/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v3/02.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v3/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v3/03.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v3/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v3/04.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v3/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v3/05.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v3/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v3/06.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v3/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v3/07.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v3/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v3/08.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v3/out/08.png"
+    }
+   ],
+   "caption": "The number of people who register to trade and the number of accounts they open tell different stories.",
+   "rendered": "2026-12-25T19:32:41Z",
+   "created": "2026-12-25T18:14:01Z",
+   "postDate": "2026-12-20",
+   "coverOptions": {
+    "poster": "midday-2026-12-20-v3-cover",
+    "chosen": "a",
+    "why": "Option a shows the news at a glance: a great many people holding one thing together. It has the larger claim, a clear empty field for the type and one big, simple cloth movement. Option c is a sound literal backup, but its small portraits are harder to read on a phone and riskier to render cleanly.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Many hands, one cloth",
+      "idea": "A dense crowd of ordinary Indians holds one enormous tangerine cloth over their heads. The cloth is the market they share, and the crowd is the news: 14 crore registered investors.",
+      "beats": "The big claim reads first on empty aqua. The eye drops to the tangerine cloth, then to the many different faces and hands holding it up.",
+      "src": "studio/posters/midday-2026-12-20-v3-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The register fills up",
+      "idea": "A thick investor register lies open, its pages tiled with passport-style portraits. One large page is lifting, so the book reads as a list of people that keeps growing.",
+      "beats": "The claim reads first on the clear backdrop. Then comes the open register, then the surprise that every entry on its pages is a person.",
+      "src": "studio/posters/midday-2026-12-20-v3-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: cover animation",
+    "Pending review: visual freshness",
+    "Refused: Header contrast (pixels)",
+    "layout: still open: ✗ Header contrast (pixels)"
+   ],
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 1.3
+     }
+    },
+    "tokens": {
+     "input": 2,
+     "output": 9252,
+     "cache_read": 0,
+     "cache_write": 12497,
+     "total": 21751
+    },
+    "minutes": 1.3,
+    "failovers": 0,
+    "finished": "2026-12-25T19:24:21+00:00",
+    "kind": "midday"
+   }
+  },
+  {
    "slug": "postmarket-2026-12-16-v2",
    "kind": "carousel",
    "title": "Bank Nifty drops furthest: 0.79%",
@@ -1299,116 +1327,6 @@
    "issues": [
     "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the words sit over the moving part"
    ]
-  },
-  {
-   "slug": "midday-2026-12-20-v2",
-   "kind": "carousel",
-   "title": "Lupin Ltd agrees $40 million Brazil unit sale",
-   "theme": "",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "video",
-     "src": "studio/previews/carousels/midday-2026-12-20-v2/01.mp4",
-     "poster": "studio/previews/carousels/midday-2026-12-20-v2/01.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v2/out/01.mp4"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v2/02.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v2/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v2/03.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v2/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v2/04.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v2/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v2/05.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v2/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v2/06.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v2/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v2/07.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v2/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v2/08.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v2/out/08.png"
-    }
-   ],
-   "caption": "Lupin Ltd has agreed to sell a Brazilian business, but the price and the cash tell different stories.",
-   "rendered": "2026-12-25T11:55:45Z",
-   "created": "2026-12-25T06:07:56Z",
-   "postDate": "2026-12-20",
-   "coverOptions": {
-    "poster": "midday-2026-12-20-v2-cover",
-    "chosen": "a",
-    "why": "Option a tells both halves of the news in one gesture: the bunch is sold and one stem stays. The flower belongs to the company's name, and the wide sway should read on a phone. Option c is clear and tactile, but it shows only the separation.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The lupin handover",
-      "idea": "Lupin is also the name of a flower. One hand passes a big bunch of lupins to another and keeps a single stem: the Brazilian subsidiary is sold, a local affiliate stays.",
-      "beats": "Read the sale and the price, see the bunch change hands, then notice the one stem held back.",
-      "src": "studio/posters/midday-2026-12-20-v2-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The capsule comes apart",
-      "idea": "A real studio photograph: two hands draw apart one oversized capsule, half green and half yellow. A medicine business is being separated from its parent.",
-      "beats": "See the giant capsule opening between two people, then read who is selling and for how much.",
-      "src": "studio/posters/midday-2026-12-20-v2-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 1.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 1.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.3
-     }
-    },
-    "tokens": {
-     "input": 4,
-     "output": 2252,
-     "cache_read": 0,
-     "cache_write": 7820,
-     "total": 10076
-    },
-    "minutes": 0.3,
-    "failovers": 0,
-    "finished": "2026-12-25T11:56:05+00:00",
-    "kind": "midday",
-    "total_pct": 5.0,
-    "runs": 4
-   },
-   "state": "ready",
-   "issues": []
   },
   {
    "slug": "postmarket-2026-12-21-v2",
