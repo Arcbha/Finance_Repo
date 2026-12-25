@@ -1,10 +1,13 @@
 {
- "slug": "midday-2026-12-20-v3",
- "kind": "midday",
- "note": "Editor's story link: https://economictimes.indiatimes.com/markets/stocks/news/nse-investor-base-crosses-14-crore-adds-1-crore-in-8-months-registered-accounts-top-28-crore/articleshow/136872411.cms",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-26T04:25:05+05:30",
- "status": "pending",
- "why": "attempt 6: slide 6 in the review's own words. One short look."
+  "slug": "midday-2026-12-20-v3",
+  "kind": "midday",
+  "note": "Editor's story link: https://economictimes.indiatimes.com/markets/stocks/news/nse-investor-base-crosses-14-crore-adds-1-crore-in-8-months-registered-accounts-top-28-crore/articleshow/136872411.cms",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-26T04:25:05+05:30",
+  "status": "running",
+  "why": "attempt 6: slide 6 in the review's own words. One short look.",
+  "started": "2026-12-26T05:20:02+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
