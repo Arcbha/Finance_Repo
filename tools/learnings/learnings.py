@@ -10,7 +10,9 @@ Account 2 (findings, tests, patches, benchmarks, verifications)
     learnings.py withdraw <ID>
     learnings.py verify <ID> --result pass|fail --main-commit SHA --evidence "..."       after IMPLEMENTED
     learnings.py reopen <ID> --main-commit SHA --evidence "..."                          a regression of an implemented fix
-Account 1 (decisions, implementation)
+Account 1 (assignments, decisions, implementation)
+    learnings.py assign <draft.md>          an offline problem for Account 2; it answers with  submit --related <that ID>
+    learnings.py cancel <ID>                takes an assignment back
     learnings.py decide <ID> --key K --status REVIEWED|ACCEPTED|ADAPTED|DEFERRED|REJECTED|IMPLEMENTED|CLOSED --reason "..."
                         [--reproduced "..."] [--overlap "..."] [--pr N] [--commit SHA] [--outcome "..."] [--revisit YYYY-MM-DD]
 Both
@@ -29,7 +31,7 @@ from secret_scan import KINDS  # noqa: E402
 
 BRANCH, TOP = "learnings", "learnings"
 ATTACH = {"tests": "tests", "patches": "proposed-patches", "benchmarks": "benchmarks"}
-A2_DIRS, A1_DIRS = ("findings", *ATTACH.values(), "verifications"), ("decisions",)
+A2_DIRS, A1_DIRS = ("findings", *ATTACH.values(), "verifications"), ("decisions", "assignments")
 JUDGED = ("ACCEPTED", "ADAPTED", "DEFERRED", "REJECTED")
 FROM = {                                                        # status: the statuses it may follow
     "REVIEWED": ("SUBMITTED", "REVIEWED", "DEFERRED", "REOPENED"),
@@ -42,8 +44,10 @@ FROM = {                                                        # status: the st
 A1_STATUS, A2_STATUS = ("REVIEWED", *JUDGED, "IMPLEMENTED", "CLOSED"), ("VERIFIED", "REOPENED")
 SEVERITY = ("P0", "P1", "P2", "P3")
 SECTIONS = ("Problem", "Evidence", "Reproduction", "Recommendation")
+TASK_SECTIONS = ("Problem", "Context", "Acceptance", "Limits")
 ID = re.compile(r"A2-\d{8}-[a-z0-9]+(?:-[a-z0-9]+)*")
 SUFFIXES = {".md", ".json", ".txt", ".patch", ".diff", ".csv", ".py"}
+TASK_ID = re.compile(ID.pattern.replace("A2", "A1", 1))
 MAX_FILE, MAX_FINDING, MAX_ID = 200_000, 1_000_000, 72
 CLAIM_HOURS, REJECTED_DAYS = 24, 7
 PAUSE = 1.0                      # seconds before a lost race is tried again; doubles each time
@@ -101,8 +105,21 @@ def key_of(top, fid):
     return h.hexdigest()[:16]
 
 
-def findings(top):
-    return sorted(p.stem for p in (top / "findings").glob("*.md"))
+def findings(top, folder="findings"):
+    return sorted(p.stem for p in (top / folder).glob("*.md"))
+
+
+def assignment(top, tid):
+    """(fields, status, answering finding): ASSIGNED until a finding answers it, DELIVERED while that is judged and built, then DONE"""
+    f = parse((top / "assignments" / f"{tid}.md").read_text(encoding="utf-8"))[0]
+    if f.get("status") == "cancelled":
+        return f, "CANCELLED", None
+    for fid in findings(top):
+        if parse((top / "findings" / f"{fid}.md").read_text(encoding="utf-8"))[0].get("related") == tid:
+            seen = [e["status"] for e in events(top, fid)]
+            if seen[-1] != "WITHDRAWN" and [x for x in seen if x in JUDGED][-1:] != ["REJECTED"]:
+                return f, "DONE" if seen[-1] in ("VERIFIED", "CLOSED") else "DELIVERED", fid
+    return f, "ASSIGNED", None
 
 
 def record(top, folder, fid):
@@ -162,10 +179,15 @@ def build_index(top):
             "revision": int(f.get("revision", 1)), "key": key_of(top, fid),
             "files": {k: [str(p.relative_to(top)) for p in v] for k, v in attachments(top, fid).items() if v},
             "events": [{k: e[k] for k in ("status", "at", "by") if e.get(k)} for e in ev]})
+    tasks = []
+    for tid in findings(top, "assignments"):
+        f, now, fid = assignment(top, tid)
+        tasks.append({"id": tid, "title": f.get("title"), "area": f.get("area"), "priority": f.get("severity"), "status": now,
+                      "owner": {"ASSIGNED": "account-2", "DELIVERED": "account-1"}.get(now), "finding": fid, "assigned_at": f.get("created")})
     totals = {}
     for x in rows:
         totals[x["status"]] = totals.get(x["status"], 0) + 1
-    return json.dumps({"schema": 1, "totals": dict(sorted(totals.items())), "findings": rows}, indent=1, ensure_ascii=False) + "\n"
+    return json.dumps({"schema": 1, "totals": dict(sorted(totals.items())), "findings": rows, "assignments": tasks}, indent=1, ensure_ascii=False) + "\n"
 
 
 # ---------- safety ----------
@@ -201,12 +223,13 @@ def problems(repo):
             size[sub[1]] = size.get(sub[1], 0) + p.stat().st_size
             if len(sub) < 3 or not (top / "findings" / f"{sub[1]}.md").is_file():
                 out.append((s, "belongs to no finding"))
-        elif sub[0] == "findings":
+        elif sub[0] in ("findings", "assignments"):
+            task = sub[0] == "assignments"
             try:
                 fid, (f, body) = p.stem, parse(text)
-                bad = faults(f, body)
-                if len(sub) != 2 or p.suffix != ".md" or not ID.fullmatch(fid) or f.get("id") != fid:
-                    bad.append("file name and id must match, as A2-YYYYMMDD-short-name")
+                bad = faults(f, body, TASK_SECTIONS if task else SECTIONS, ("open", "cancelled" if task else "withdrawn"))
+                if len(sub) != 2 or p.suffix != ".md" or not (TASK_ID if task else ID).fullmatch(fid) or f.get("id") != fid:
+                    bad.append(f"file name and id must match, as {'A1' if task else 'A2'}-YYYYMMDD-short-name")
                 out += [(s, b) for b in bad]
             except (Refused, ValueError) as e:
                 out.append((s, str(e)))
@@ -228,14 +251,14 @@ def record_ok(text, sub, p):
         return False
 
 
-def faults(f, body):
+def faults(f, body, sections=SECTIONS, states=("open", "withdrawn")):
     out = [f"field missing: {k}" for k in ("title", "area", "severity", "main_commit") if not f.get(k)]
     if f.get("severity") and f["severity"] not in SEVERITY:
         out.append("severity is P0, P1, P2 or P3")
     if f.get("main_commit") and not re.fullmatch(r"[0-9a-f]{7,40}", f["main_commit"]):
         out.append("main_commit is the commit of main it was seen on")
-    if f.get("status", "open") not in ("open", "withdrawn"):
-        out.append("status is open or withdrawn")
+    if f.get("status", "open") not in states:
+        out.append(f"status is {' or '.join(states)}")
     for k in ("created", "updated"):
         try:
             dt.datetime.fromisoformat(f.get(k, stamp()))
@@ -243,7 +266,7 @@ def faults(f, body):
             out.append(f"{k} is a time")
     if not re.fullmatch(r"\d+", f.get("revision", "1")):
         out.append("revision is a number")
-    return out + [f"section missing or empty: ## {s}" for s in SECTIONS if not re.search(rf"^## {s}[ \t]*\n+(?!## )\s*\S", body, re.M)]
+    return out + [f"section missing or empty: ## {s}" for s in sections if not re.search(rf"^## {s}[ \t]*\n+(?!## )\s*\S", body, re.M)]
 
 
 def words(s):
@@ -255,12 +278,12 @@ def problem_text(body):
     return m[1] if m else ""
 
 
-def twin(top, title, body, skip=()):
-    """An existing finding that says the same thing, or None"""
+def twin(top, title, body, folder="findings"):
+    """An existing finding (or assignment) that says the same thing, or None"""
     mine = words(title + " " + problem_text(body))
-    for fid in findings(top):
-        f, b = parse((top / "findings" / f"{fid}.md").read_text(encoding="utf-8"))
-        if fid in skip or f.get("status") == "withdrawn":
+    for fid in findings(top, folder):
+        f, b = parse((top / folder / f"{fid}.md").read_text(encoding="utf-8"))
+        if f.get("status") in ("withdrawn", "cancelled"):
             continue
         theirs = words(f["title"] + " " + problem_text(b))
         if squash(f["title"]).lower() == squash(title).lower() or (mine and len(mine & theirs) / len(mine | theirs) >= 0.7):
@@ -330,18 +353,54 @@ def stamp():
     return dt.datetime.now(UTC).isoformat(timespec="seconds")
 
 
+def new_id(who, title):
+    slug = "-".join(re.findall(r"[a-z0-9]+", title.lower()))
+    if not slug:
+        raise Refused("the title needs some plain letters or numbers")
+    return f"{who}-{stamp()[:10].replace('-', '')}-{slug}"[:MAX_ID].rstrip("-")
+
+
+def assign(draft):
+    """Account 1 hands an offline problem to Account 2"""
+    fields, body = parse(Path(draft).read_text(encoding="utf-8"))
+    bad = faults(fields, body, TASK_SECTIONS)
+    if bad:
+        raise Refused("draft not complete:\n" + "\n".join(f"  {b}" for b in bad))
+    tid = new_id("A1", fields["title"])
+
+    def change(top):
+        same = tid if (top / "assignments" / f"{tid}.md").is_file() else twin(top, fields["title"], body, "assignments")
+        if same:
+            raise Refused(f"already assigned as {same}; cancel that one first, or give this one a more specific title")
+        put(top / "assignments" / f"{tid}.md", compose({"id": tid, **{k: v for k, v in fields.items() if k not in VOLATILE | {"id", "status"}},
+                                                        "status": "open", "created": stamp()}, body))
+        return tid
+    return write("account-1", change, f"assign {tid}")
+
+
+def cancel(tid):
+    def change(top):
+        p = top / "assignments" / f"{tid}.md"
+        if not TASK_ID.fullmatch(tid) or not p.is_file():
+            raise Refused(f"no assignment {tid}")
+        f, body = parse(p.read_text(encoding="utf-8"))
+        put(p, compose({**f, "status": "cancelled", "updated": stamp()}, body))
+    return write("account-1", change, f"cancel {tid}")
+
+
 def submit(draft, files=None, update=None, base=None, related=None):
     fields, body = parse(Path(draft).read_text(encoding="utf-8"))
     bad = faults(fields, body)
     if bad:
         raise Refused("draft not complete:\n" + "\n".join(f"  {b}" for b in bad))
-    slug = "-".join(re.findall(r"[a-z0-9]+", fields["title"].lower()))
-    fid = update or f"A2-{stamp()[:10].replace('-', '')}-{slug}"[:MAX_ID].rstrip("-")
+    fid = update or new_id("A2", fields["title"])
     if not ID.fullmatch(fid):
-        raise Refused("the title needs some plain letters or numbers")
+        raise Refused(f"not a finding id: {fid[:80]!r}")
     loads = {(ATTACH[k], Path(p).name): Path(p).read_bytes() for k, ps in (files or {}).items() for p in ps or ()}
 
     def change(top):
+        if related and not any((top / d / f"{related}.md").is_file() for d in ("findings", "assignments")):
+            raise Refused(f"no finding or assignment {related}")
         old = top / "findings" / f"{fid}.md"
         if update:
             if not old.is_file():
@@ -470,10 +529,22 @@ def check(repo, who="account-1", now=None):
                 look.append({"id": fid, "key": key_of(top, fid), "why": why, "since": events(top, fid)[-1]["at"]})
         except (Refused, ValueError, KeyError, IndexError, TypeError):
             pass                                    # listed under problems
+    for tid in findings(top, "assignments") if who == "account-2" else ():
+        try:
+            f, now_at, _ = assignment(top, tid)
+            if TASK_ID.fullmatch(tid) and now_at == "ASSIGNED":
+                look.append({"id": tid, "key": "-", "why": "assigned to you", "since": f["created"]})
+        except (Refused, ValueError, KeyError, IndexError, TypeError):
+            pass
     return {"look": look, "settle": settle, "problems": [{"path": p, "why": w} for p, w in bad]}
 
 
 def show(fid):
+    if TASK_ID.fullmatch(fid):
+        with tempfile.TemporaryDirectory() as d:
+            p = clone(Path(d) / "b") / TOP / "assignments" / f"{fid}.md"
+            print(p.read_text(encoding="utf-8") if p.is_file() else f"no assignment {fid}")
+        return
     if not ID.fullmatch(fid):
         raise Refused(f"not a finding id: {fid[:80]!r}")
     with tempfile.TemporaryDirectory() as d:
@@ -505,6 +576,8 @@ def main(argv=None):
         s.add_argument(f"--{k}", nargs="*", default=[])
     s.add_argument("--update"); s.add_argument("--base"); s.add_argument("--related")
     sub.add_parser("withdraw").add_argument("id")
+    sub.add_parser("assign").add_argument("draft")
+    sub.add_parser("cancel").add_argument("id")
     c = sub.add_parser("check"); c.add_argument("--json", action="store_true"); c.add_argument("--dir", help="a checkout of the branch")
     c.add_argument("--for", dest="who", default="account-1", choices=("account-1", "account-2"))
     v = sub.add_parser("verify"); v.add_argument("--result", required=True, choices=("pass", "fail"))
@@ -523,6 +596,10 @@ def main(argv=None):
             print(f"published {fid} · key {key}")
         elif a.cmd == "withdraw":
             withdraw(a.id); print(f"withdrawn {a.id}")
+        elif a.cmd == "assign":
+            print(f"assigned {assign(a.draft)}")
+        elif a.cmd == "cancel":
+            cancel(a.id); print(f"cancelled {a.id}")
         elif a.cmd == "decide":
             decide(a.id, a.key, a.status, a.reason, **{k: getattr(a, k) for k in ("reproduced", "overlap", "pr", "commit", "outcome", "revisit")})
             print(f"{a.id} is {a.status}")

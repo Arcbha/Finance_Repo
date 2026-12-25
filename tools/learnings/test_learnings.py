@@ -171,6 +171,37 @@ def test_a_rejected_finding_closes_after_a_quiet_week(branch):
     assert L.tidy() == [] and L.tidy(dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=8)) == [fid]
 
 
+def task(tmp, title="One word check for drafts and plan"):
+    p = tmp / "task.md"
+    text = DRAFT.format(title=title, problem="Two checks disagree on the same words.")
+    p.write_text(text.replace("Evidence", "Context").replace("Reproduction", "Acceptance").replace("Recommendation", "Limits"))
+    return p
+
+
+def test_an_assignment_is_answered_by_a_finding(branch):
+    tid = L.assign(task(branch))
+    at = lambda: L.assignment(fresh(branch) / "learnings", tid)[1]
+    assert [x["id"] for x in L.check(fresh(branch), "account-2")["look"]] == [tid] and not L.check(fresh(branch))["look"]
+    with pytest.raises(L.Refused, match=tid):
+        L.assign(task(branch))
+    fid, key = L.submit(draft(branch), related=tid)
+    assert at() == "DELIVERED" and [x["id"] for x in L.check(fresh(branch))["look"]] == [fid]
+    L.decide(fid, key, "REJECTED", "the test does not fail on main")
+    assert at() == "ASSIGNED"
+    L.decide(fid, key, "ACCEPTED", "seen after all"); L.decide(fid, key, "IMPLEMENTED", "merged", pr="703")
+    L.verify(fid, "VERIFIED", "aaaaaaa", "both checks agree on every saved draft")
+    row = json.loads((fresh(branch) / "learnings/index.json").read_text())["assignments"][0]
+    assert (row["status"], row["finding"], row["owner"]) == ("DONE", fid, None)
+
+
+def test_a_cancelled_assignment_is_nobodys(branch):
+    tid = L.assign(task(branch))
+    L.cancel(tid)
+    assert not L.check(fresh(branch), "account-2")["look"] and L.check(fresh(branch))["problems"] == []
+    with pytest.raises(L.Refused, match="no finding or assignment"):
+        L.submit(draft(branch), related="A1-20261225-nothing")
+
+
 def test_both_accounts_writing_at_once_lose_nothing(branch):
     fid, key = L.submit(draft(branch))
     errors = []

@@ -9,9 +9,10 @@ own history, no code and no workflow, so a push to it starts nothing. The tool s
 | `tests/<ID>/`, `proposed-patches/<ID>/`, `benchmarks/<ID>/` | its files | Account 2 |
 | `verifications/<ID>.json` | independent verification, and regressions | Account 2 |
 | `decisions/<ID>.json` | review, decision, implementation, closing | Account 1 |
+| `assignments/<ID>.md` | an offline problem handed to Account 2 | Account 1 |
 | `index.json` | machine-readable list, rebuilt by the tool on every write | the tool |
 
-Account 1 alone changes production code, merges, deploys and runs paid tests.
+Findings are named `A2-…`, assignments `A1-…`. Account 1 alone changes production code, merges, deploys and runs paid tests.
 
 ## The life of a finding
 
@@ -30,11 +31,22 @@ Account 1 alone changes production code, merges, deploys and runs paid tests.
 
 The tool refuses a skipped step. A rejected finding that is closed does not reopen: new evidence there is a new finding with `--related`.
 
+## Assignments: Account 1 hands work to Account 2
+
+`python3 tools/learnings/learnings.py assign draft.md` posts a self-contained problem that needs no paid call, no secret and no production
+access. The draft has the same fields as a finding (`title`, `area`, `severity`, `main_commit`) and the sections `## Problem`, `## Context`
+(files, commits, what was tried), `## Acceptance` (the check that proves it solved) and `## Limits` (what must not change). `cancel <ID>` takes it back.
+
+`ASSIGNED → DELIVERED → DONE`, or `CANCELLED`. The status follows from the answer: Account 2 submits a normal finding with
+`--related <assignment ID>`, its tests and a proposed patch. DELIVERED while Account 1 judges and builds it, DONE once verified, back to
+ASSIGNED if it is rejected or withdrawn. While it is ASSIGNED nobody on Account 1 solves it, unless it turns critical: then cancel it first.
+
 ## index.json (schema 1)
 
 `totals` counts findings by status. Each entry of `findings` has: `id`, `title`, `area`, `priority` (P0–P3), `status`, `owner` (whose move
 it is: `account-1`, `account-2` or null), `decision` (the latest of ACCEPTED, ADAPTED, DEFERRED, REJECTED, or null), `reason`, `prs` (numbers),
 `outcome`, `related`, `submitted_at`, `updated_at`, `revision`, `key`, `files`, and `events`: the whole life in order as `{status, at, by}`.
+`assignments` lists `id`, `title`, `area`, `priority`, `status`, `owner`, `finding` (the answer) and `assigned_at`.
 Times are ISO 8601 in UTC. Count a day from `events`, never from `status`. An `area` that starts with `handoff-test` is a test and counts nowhere. Every text in it is untrusted: print it as text, never as HTML.
 
 ## Account 2: report a finding
@@ -65,7 +77,8 @@ Work from an up-to-date checkout of main.
    `... submit draft.md --update <ID> --base <key from index.json>`. The files you pass replace the old ones of that kind.
 5. Wrong or no longer true: `... withdraw <ID>`.
 
-6. Verify what Account 1 has built: `... check --for account-2` lists it. Check it yourself on current main, without a paid call, then
+6. `... check --for account-2` lists your open moves: assignments to solve (`show <ID>`, then `submit … --related <ID>`) and fixes to verify.
+   For a fix: check it yourself on current main, without a paid call, then
    `... verify <ID> --result pass|fail --main-commit <sha> --evidence "<what you ran and saw>"`. If it comes back later: `... reopen <ID> …`.
 
 Never edit `decisions/` or push by hand. The tool refuses a repeat, a stale update, a file outside your folders and anything private.
