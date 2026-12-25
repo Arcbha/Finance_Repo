@@ -1,0 +1,6 @@
+[
+ {"id": "S4",   "why": "a live pre-market post finished on the new path", "when": {"finished": {"prefix": "premarket", "since": "2026-12-23T12:30:00+00:00"}}},
+ {"id": "S7b",  "why": "a live post finished with the combined review",  "when": {"finished": {"since": "2026-12-23T12:30:00+00:00"}}},
+ {"id": "S8b",  "why": "a deep-dive menu can run again",                "when": {"switch_on": ["midday-menu", "evening-menu"]}},
+ {"id": "S10b", "why": "a live pre-market post ran the lean cover artist", "when": {"finished": {"prefix": "premarket", "since": "2026-12-24T00:00:00+05:30", "stage": "creative"}}}
+]
