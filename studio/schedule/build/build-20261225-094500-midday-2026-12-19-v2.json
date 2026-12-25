@@ -3,8 +3,11 @@
   "kind": "midday",
   "note": "",
   "added": "2026-12-25T09:45:00+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
-  "why": "TEST BUILD 55 (fresh past-day midday post, not for publishing): E-304: the reviewer's own words go on slides 2 to 7; the blind reader reads on the post's day; only the changed slides are looked at, every token switch on together; the studio takes the cover pick; dates fixed at the post's own day."
+  "why": "TEST BUILD 55 (fresh past-day midday post, not for publishing): E-304: the reviewer's own words go on slides 2 to 7; the blind reader reads on the post's day; only the changed slides are looked at, every token switch on together; the studio takes the cover pick; dates fixed at the post's own day.",
+  "started": "2026-12-25T10:07:12+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
