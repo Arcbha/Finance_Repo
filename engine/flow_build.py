@@ -43,8 +43,8 @@ Return ONE JSON object, no prose: {"title": ["line 1", "line 2"], "about": "…"
 title: the finding named below, as one plain sentence over 2 lines (3 at most), each line within the length given. Name the
 company the way people say it. Carry the finding's own ₹ figure exactly as given, once, and no other figure except ₹100.
 Present tense, simple words a 12-year-old follows, no advice, no hype, no question, no full stop.
-about: 2 or 3 plain sentences that explain the flow and who it touches, using only the figures given, exactly as given.
-Never explain a cause: the figures do not say why."""
+about: 2 or 3 plain sentences that explain the flow, using only the figures given, exactly as given. Every sentence states a
+figure. Never explain a cause, and never say who feels it or what it means: the figures do not show that."""
 
 
 class Stop(Exception):
@@ -108,7 +108,7 @@ def facts(slug, note=""):
             spare, why = spare or out, "look A would run a third day and look B does not fit this company"
         tried.append(f"{c['symbol']}: {why}")
         print(f"flow facts · {tried[-1]}")
-    return keep(slug, {**spare, "tried": tried}) if spare else None     # a third A day beats a reel from the planner
+    return keep(slug, {**spare, "tried": [t for t in tried if not t.startswith(spare["symbol"] + ":")]}) if spare else None     # a third A day beats a reel from the planner
 
 
 def shown(b):
@@ -333,7 +333,9 @@ def title_problems(lines, name, match, point, b, width):
 def about_problems(text, b):
     known = [100.0, *b["in"].values(), *b["out"].values(), *b["was"].values(), *map(float, b["crore"].values())]
     out = [f"{x:g} is not a figure of this chart" for x in figures_in(re.sub(r"\b20\d{2}\b", "", text)) if x not in known]
+    bare = [x for x in re.split(r"(?<=[.!?])\s+", text) if x and not re.search(r"\d", x)]
     return out + (["advice, hype or markup"] if HYPE.search(text) or "<" in text else []) + \
+        [f"no figure backs: {x[:60]}" for x in bare] + \
         ([] if 40 <= len(text) <= 420 else ["40 to 420 characters"])
 
 

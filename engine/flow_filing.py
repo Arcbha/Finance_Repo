@@ -48,7 +48,7 @@ ROWS = {
     "finance": r"finance\s+costs?|interest\s+(?:and|expense|cost)",
     "depreciation": r"depreciation",
     "exchange": r"derivative|exchange\s+(?:difference|\(?gain|\(?loss)",
-    "total_expenses": r"total\s+(?:expenses?|expenditure)",
+    "total_expenses": r"tot\s?al\s+(?:ex[po]enses?|expenditure)",
     "pbt": r"before\s+(?:tax|exceptional)",
     "tax": r"total\s+tax\s+expenses?|tax\s+expenses?",
     "net_profit": r"(?:pro\w+|loss)[\W\w]{0,3}(?:loss\W+)?\s*(?:for\s+the\s+\w|after\s+tax)",
@@ -104,7 +104,8 @@ def numbers(text):
 def table(page, side="after"):
     """{row name: [[figures], …]} of one page. A label's figures sit after it on its line, or alone on one of the next two lines;
     side "before": the table prints this quarter to the left of the label; side "above": the figures sit on the line before it"""
-    rows, lines = {}, page.splitlines()
+    # a poor text layer splits a figure before its decimals ("61 .63"), which would shift every column after it
+    rows, lines = {}, re.sub(r"(?<=\d) (?=\.\d)", "", page).splitlines()
     for i, line in enumerate(lines):
         for key, pat in ROWS.items():
             m = re.search(pat, line, re.I)
