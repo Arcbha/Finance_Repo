@@ -5,7 +5,7 @@
   "DEFERRED": 1,
   "IMPLEMENTED": 1,
   "REVIEWED": 2,
-  "SUBMITTED": 11
+  "SUBMITTED": 12
  },
  "findings": [
   {
@@ -274,6 +274,36 @@
     {
      "status": "SUBMITTED",
      "at": "2026-12-25T18:28:16+00:00",
+     "by": "account-2"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261225-a-words-only-read-before-the-artwork-is-not-worth-building",
+   "title": "A words-only read before the artwork is not worth building",
+   "area": "engine/cold_read.py",
+   "priority": "P3",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-25T18:28:24+00:00",
+   "updated_at": "2026-12-25T18:28:24+00:00",
+   "revision": 1,
+   "key": "0bd160c09b2d380e",
+   "files": {
+    "benchmarks": [
+     "benchmarks/A2-20261225-a-words-only-read-before-the-artwork-is-not-worth-building/count_labels.py",
+     "benchmarks/A2-20261225-a-words-only-read-before-the-artwork-is-not-worth-building/trial-labels.csv"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-25T18:28:24+00:00",
      "by": "account-2"
     }
    ]
