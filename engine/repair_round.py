@@ -952,13 +952,22 @@ def word_limits(room, may, body, entries, asked=0):
     return out
 
 
+def in_plain_words(what):
+    """a term the reader did not know, with the house's plain words for it (studio/glossary.json): asked only to "explain Overweight", the
+    writer moved the word about, and the next look asked again (midday-2026-12-17-v2, E-342)"""
+    if not what.startswith("reader: "):
+        return what
+    known = [f"{term} = {plain}" for term, plain in clear_copy.explain(what).items()]
+    return what + (f" [plain words: {'; '.join(known[:3])}. Say it with these instead of the term]" if known else "")
+
+
 def request(spec, per_slide, pack, cover=None, again=None):
     """again: {slide: (its refused patch, why)} for the second try"""
     import slide_build
     rows = []
     for n, found in sorted(per_slide.items()):
         s = spec["slides"][n - 1]
-        what = [f["what"] for f in found]
+        what = [in_plain_words(f["what"]) for f in found]
         if n > 1:
             what = desk_settled(what, s, found, pack)
         else:
@@ -1207,6 +1216,8 @@ def finished_words(d, spec):
         patch = {{"headline": "heading", "body": body}.get(k, k): v for k, v in given.items() if k in ("headline", "heading", "dek", "body") and v}
         if body in patch and isinstance(patch[body], str):
             patch[body] = [patch[body]]
+        if s.get("type") == "end" and "rupee magazine" not in str(patch.get("heading") or "").lower():
+            patch.pop("heading", None)              # the follow slide's headline is the follow line: another headline would take it off (E-342)
         if patch:
             out[n] = {**out.get(n, {}), **patch}
     return out
@@ -1279,11 +1290,16 @@ def group_inside(dek, who):
     """the review's own "For Indian pharma investors: Lupin Ltd keeps serving Brazil …" with the group inside the sentence, as the who
     rule wants it. The line was right and was refused for its opening alone, twice, so the reader's question stood through three looks
     and the post ended needs-repair (midday-2026-12-20-v2, E-319)"""
-    m = re.match(rf"(?:For (?:the )?)?{re.escape(who)}\s*[:,]\s+(?=\S)", dek, re.I) if who else None
-    if not m or not (dek.lower().startswith("for ") or ":" in m[0]):
+    import edition
+    m = re.match(rf"(?:For (?:the )?)?({re.escape(who)})\s*[:,]\s+(?=\S)", dek, re.I) if who else None
+    if m and not (dek.lower().startswith("for ") or ":" in m[0]):
+        m = None
+    if not m and (named := edition.FOR_GROUP.match(dek)):              # the group in the review's own words: "For gold borrowers, …" (E-342)
+        m = re.match(r"For ([^,:]+)[,:]\s+(?=\S)", dek[:named.end() + 2])
+    if not m:
         return dek
     rest = dek[m.end():]
-    return f"What matters to {who}: {rest[0].upper() + rest[1:]}" if len(re.findall(r"[.!?](?:\s|$)", rest)) == 1 else dek
+    return f"What matters to {who if m[1].lower() == who.lower() else m[1]}: {rest[0].upper() + rest[1:]}"
 
 
 FOLLOW_WORDS = 24                                  # carousel.follow_problems: one line and the follow

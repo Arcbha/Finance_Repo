@@ -46,3 +46,10 @@ def test_the_reviews_own_opening_goes_inside_the_sentence():
     assert group_inside("Gold loan borrowers: the lender may sell the gold.", "gold loan borrowers").startswith("What matters to gold loan borrowers: The")
     for kept in ("Bond investors lost two offers.", "Bond investors, who bid high, lost.", "For now, bond investors wait."):
         assert group_inside(kept, "bond investors") == kept
+
+
+def test_a_group_in_the_reviews_own_words_goes_inside_too():
+    from repair_round import group_inside
+    said = group_inside("For gold borrowers, costlier pledged gold can ease the risk of auction. JPMorgan still expects weaker prices.", "borrowers")
+    assert said.startswith("What matters to gold borrowers: Costlier pledged gold") and said.endswith("weaker prices.")
+    assert not [e for e in errs("Gold rose today", said, "gold borrowers") if "opening" in e]
