@@ -3095,3 +3095,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2026-12-25-v2 stopped after three calls on one dek of 18 words where 16 are allowed: "For FY26, the company's profit as a share of sales …", on a slide whose table prints FY26.
 - Rule: a dek that is only too long loses an opening date by code when the slide prints that date elsewhere.
 - Check: engine/test_dek_opening.py.
+
+## E-415 · 2026-12-26 · The next live post would have been compared only with posts nobody saw
+- Symptom: since the likeness list holds the unpublished test posts (E-336), the last five posts for premarket-2026-12-28 were all tests. The 24 December post readers saw had dropped out, so repeating its look would have passed, while a likeness to an unpublished test would have been refused.
+- Cause: every rotation window (likeness, palette, headline font, cover layout) read the whole list. E-401 had put this right for the artwork share alone.
+- Rule: `carousel.before` is the one place that says which posts come before a post. A live post is held against the feed; a test is held against every post, as before.
+- Check: engine/test_live_window.py.

@@ -61,10 +61,12 @@ def base(x):
 
 
 def recent(slug, n):
-    """the last n OTHER published posts, oldest → newest (palettes.json is written when a post passes)"""
+    """the last n OTHER posts, oldest → newest (palettes.json is written when a post passes): a live post's are those of the feed, a
+    test's are all (carousel.before, E-415)"""
+    import carousel
     reg = json.loads(PALETTE_REG.read_text()) if PALETTE_REG.exists() else {}
     keep = {}
-    for k in reg:                                  # a -v2 rebuild replaces its draft: one post, the newest version
+    for k in carousel.before(slug, reg):           # a -v2 rebuild replaces its draft: one post, the newest version
         if base(k) != base(slug):
             keep.pop(base(k), None); keep[base(k)] = k
     return list(keep.values())[-n:]
