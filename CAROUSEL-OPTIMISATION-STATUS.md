@@ -2,9 +2,14 @@
 
 Plan: Archit's Account 1 brief (25 Dec 09:32 IST), on top of the Carousel Optimisation Plan (24 Dec). This file is the one backlog
 and the handoff. One editor: the "Optimise Sol, Sonnet and Opus usage" thread (primary); the midday thread ("Cut midday and
-evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-25 19:25 IST.
+evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-25 20:40 IST.
 
 ## Handoff (read first)
+
+- 25 Dec 20:40 IST: story 2 (Pernod) ended needs-repair (still cover; reader 5), 127,399 tokens, $0.197, 3 attempts: not counted as
+  passed. Story 3 (postmarket-2026-12-16-v2) queued 20:39. NSE 2027 holidays in (PR 667). Failure replay's first valid scorecard
+  (leaks thread, studio/benchmarks/history.json): 102 failed builds of 14 posts, 19 cleared, 1 of 14 posts finishing offline by
+  latest attempt; earlier 15 of 97 / 2 of 13 are withdrawn.
 
 - 25 Dec 19:25 IST: story 1 (Lupin) FINISHED clean at 18:27: ready, desk PASS, reader 5, 128,982 tokens over 8 attempts, $0.206.
   Story 2 (Pernod) at attempt 2: 102,457 tokens, $0.197, stopped at review on slide 4 wording and the clip; attempt 3 after the
@@ -71,6 +76,7 @@ evening post costs") and the leaks thread ("Find the next token and call leaks")
 | 1.7 | midday-2026-12-20-v2, nothing made again, one look at slides 1, 5, 8 | build-20261225-171242 | E-340, E-341 | desk PASS, reader 5; review failed on slide 8 repeating slides 1 and 5 (the reviewer was shown a follow-slide headline that is never printed) | 10,076 Sonnet (128,982 over 1.1–1.7; $0.206) | PR 657 (E-342); attempt 8 queued 18:09 IST |
 | 2.1 | evening-2026-12-21-v4 (Pernod Ricard India IPO papers) | build-20261225-181658 | main ff529032 (PRs 654, 655, 657) | failed at facts: 4 of 6 usable; the 20 sites after a brand list were read as Absolut's, and the filing sentence refused for the word "advertisement" | 2,539 DeepSeek | PR 663 (E-334): on the saved draft 6 of 6 |
 | 2.2 | evening-2026-12-21-v4 from facts | build-20261225-185553 | PR 663 | first pass through facts, plan, slides, creative, pictures (2 options + 6, $0.15) and render; desk PASS on figures, reader 4; clip refused (25% of the motion under words, want ≤ 15%); after one repair the review still failed slide 4: "the parent's shares" read as the French parent's stock, and slide 4 repeats slide 2's offer for sale | 99,918 (102,457 over 2.1–2.2; Sonnet 45,031, Opus 21,688, Sol 19,937; $0.197) | midday thread E-343 (cover words keep the bought clip), E-344 (one words call for open reader lines); attempt 3 after a free rehearsal |
+| 2.3 | evening-2026-12-21-v4, nothing made again; slide 4's open line printed by code, one look | build-20261225-200451 | E-344 (rehearsed --redo: PASS, 0 paid) | done, reader 5, every word check passed; **needs-repair**: both cuts of the one bought cover clip were refused, so the cover is a still (Archit's 23 Dec rule). The take was right to be refused: Seedance invented a meadow, sky and made-up lettering behind the headline, which showed as 25% of the motion under the words | 24,942 Sonnet (127,399 over 2.1–2.3; $0.197) | gap noted: no check names invented text or scenery in a take; only motion-under-words caught it. A held-still-under-words cut was tried offline and dropped: it would have let that take through |
 
 Story 1 has used 5 attempts, so the 1.5-attempt average is already missed for V1. Merged during the window, each with free replay
 and full suite: 634 (leaks), 637 (midday), 640 (publish hold, E-246 class: premarket-2026-12-24 and every -vN of it stay unpublished),
