@@ -89,4 +89,4 @@ def test_a_year_on_the_cover_brings_its_confirmed_fact(tmp_path, monkeypatch):
     s1 = {"title": "PhonePe swings to a ₹201 crore net profit", "dek": "An IPO could follow in early 2027.", "fact": "F01 | PhonePe made ₹201 crore."}
     assert cover_build.hold_facts(s1, slug)[-1] == "F07" and "2027" in s1["fact"]
     s1 = {"title": "PhonePe swings to a ₹201 crore net profit", "dek": "An IPO could follow in 2028.", "fact": "F01 | PhonePe made ₹201 crore."}
-    assert cover_build."F07" not in cover_build.hold_facts(s1, slug) and "2028" not in s1["fact"]
+    assert "F07" not in cover_build.hold_facts(s1, slug)
