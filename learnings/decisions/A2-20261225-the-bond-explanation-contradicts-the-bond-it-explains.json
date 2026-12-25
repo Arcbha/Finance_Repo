@@ -7,6 +7,14 @@
    "key": "1434294e1ba7e264",
    "reason": "Sent to the thread: Cut midday and evening post costs",
    "finding_commit": "ccb7a9e70a8fa2b018f4ecff261fb5ced0ebb506"
+  },
+  {
+   "at": "2026-12-25T18:59:04+00:00",
+   "status": "ADAPTED",
+   "key": "1434294e1ba7e264",
+   "reason": "E-390: the bracket follows the bond's own name, so government bonds are loans to a government and corporate bonds loans to a company.",
+   "finding_commit": "c55bb6fe5b2f7899d041cb7a84ab508ea2c9597a",
+   "reproduced": "yes"
   }
  ]
 }
