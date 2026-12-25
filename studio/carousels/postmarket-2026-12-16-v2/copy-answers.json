@@ -1,0 +1,55 @@
+{
+ "slug": "postmarket-2026-12-16-v2",
+ "answers": {
+  "2": {
+   "what": "Nifty 50, Sensex and Bank Nifty all closed below their opening levels on 16 December 2026.",
+   "why": null,
+   "care": "Holdings lost a little value during the day compared with the opening level.",
+   "compared_with": "Each index's opening level that day.",
+   "fact": "F91"
+  },
+  "3": {
+   "what": "The US Federal Reserve raised its benchmark interest rate by 0.25 percentage points on December 9, to a 4% to 4.25% range.",
+   "why": "Inflation was still elevated while economic activity kept expanding.",
+   "care": "US loans cost more, which can feed back to Indian markets and the rupee.",
+   "compared_with": null,
+   "fact": "F01"
+  },
+  "4": {
+   "what": "India's benchmark 6.94% 2036 bond yield ended at 7.2115% on 16 December 2026, about 0.02 percentage points higher than Tuesday's close.",
+   "why": "A rebound in crude oil prices and US Treasury yields sapped recent bullish momentum.",
+   "care": "Bondholders' holdings lost value, since yields move inversely to prices.",
+   "compared_with": "Tuesday's close, after the yield had fallen to a three-week low.",
+   "fact": "F11"
+  },
+  "5": {
+   "what": "Brent crude rose 1.5% to $84 a barrel in Asian trade on 16 December 2026.",
+   "why": "Data showed an unexpected drawdown in US oil inventories.",
+   "care": "Dearer crude could raise costs for Indian oil importers, since India is a large oil importer.",
+   "compared_with": "A rebound from four-month lows.",
+   "fact": "F12"
+  },
+  "6": {
+   "what": "GAIL (India) Ltd declared an interim dividend of ₹5 per equity share for FY27, with 22 December 2026 as the record date.",
+   "why": "GAIL's Board of Directors approved the interim dividend at a meeting held on Wednesday.",
+   "care": "GAIL shareholders who already hold the shares on the record date get ₹5 per share.",
+   "compared_with": "Previous interim dividend of ₹5 per share in February 2026.",
+   "fact": "F15"
+  },
+  "7": {
+   "what": "Prasaditya ARC filed its draft red herring prospectus with Sebi to raise up to ₹500 crore through an IPO.",
+   "why": "The company is seeking a maiden public issue.",
+   "care": "IPO investors can look at a new listing candidate but the price is still to come.",
+   "compared_with": null,
+   "fact": "F13"
+  }
+ },
+ "left": {
+  "4": [
+   "the slide does not say why: fact F11 gives the cause (“a rebound in crude oil prices and US Treasury yields sapped the recent bullish momentum”)"
+  ],
+  "7": [
+   "“ARC” is an abbreviation nobody explains: say what it is in a few words, or leave it out"
+  ]
+ }
+}

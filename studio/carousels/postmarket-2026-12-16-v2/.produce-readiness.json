@@ -1,0 +1,19 @@
+{
+  "step": "readiness",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 0.1,
+      "rc": 0
+    }
+  ],
+  "inputs": {},
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/readiness/postmarket-2026-12-16-v2.json": "05448be930d4991f7446dac5f521b061f60d74e72aa427c46d15c06b39b1ef98"
+  },
+  "at": "2026-12-25T15:14:27+00:00",
+  "req": "build-20261225-203925-postmarket-2026-12-16-v2",
+  "attempt": "51804880076.1"
+}

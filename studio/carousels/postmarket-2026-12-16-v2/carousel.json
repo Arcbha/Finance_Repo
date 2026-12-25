@@ -1,0 +1,356 @@
+{
+  "slug": "postmarket-2026-12-16-v2",
+  "slides": [
+    {
+      "type": "cover",
+      "component": "HOOK",
+      "cite": "F91",
+      "who": "investors in bank stocks",
+      "dek": "From the open, investors in bank stocks had the steepest drop among the three benchmarks.",
+      "picture": {
+        "subject": "Equity trading screens at the market close",
+        "kind": "market",
+        "why": "Shows the trading session without readable screen text."
+      },
+      "title": "Bank Nifty falls more than Nifty and Sensex",
+      "sub": "From the open, investors in bank stocks had the steepest drop among the three benchmarks.",
+      "fact": "F91 | Nifty 50 closed at 25,666.70, -0.48% vs open of 25,791.15; Sensex closed at 83,537.32, -0.70% vs open of 84,124.57; Bank Nifty closed at 63,250.95, -0.79% vs open of 63,753.00 (on 16 Dec 2026) | Indian retail investors | exchange session data (Yahoo Finance) | — | OK · values -0.48% -0.70% -0.79% 0.48% 0.70% 0.79% 16 2026 25,666.70 25,791.15 50 63,250.95 63,753.00 83,537.32 84,124.57 91 −0.48% −0.70% −0.79%",
+      "layout": "full-bleed-caption",
+      "medium": "chart"
+    },
+    {
+      "type": "clip",
+      "component": "LOCK-IN",
+      "cite": "F91",
+      "who": "Indian retail investors",
+      "dek": "Bank Nifty ended -0.79% vs open, the biggest drop of the three.",
+      "block": "rows",
+      "picture": {
+        "subject": "The NSE and BSE trading floors in Mumbai during the day's session",
+        "kind": "place",
+        "why": "The story is the three indices closing lower; the trading floor is where that happened.",
+        "medium": "photograph"
+      },
+      "heading": "Indian retail investors finish below the open across three indices",
+      "fact": "F91 | Nifty 50 closed at 25,666.70, -0.48% vs open of 25,791.15; Sensex closed at 83,537.32, -0.70% vs open of 84,124.57; Bank Nifty closed at 63,250.95, -0.79% vs open of 63,753.00 (on 16 Dec 2026) · values -0.48% -0.70% -0.79% 0.48% 0.70% 0.79% 16 2026 25,666.70 25,791.15 50 63,250.95 63,753.00 83,537.32 84,124.57 91 −0.48% −0.70% −0.79%",
+      "allocation": {
+        "story": 8,
+        "primary": "F91",
+        "support": [],
+        "purpose": "the opening set-up: the strongest overnight fact and what it changes before 9:15"
+      },
+      "slot": "data",
+      "rows": [
+        {
+          "name": "Nifty 50",
+          "value": "25,666.70",
+          "change": "-0.48% vs open"
+        },
+        {
+          "name": "Sensex",
+          "value": "83,537.32",
+          "change": "-0.70% vs open"
+        },
+        {
+          "name": "Bank Nifty",
+          "value": "63,250.95",
+          "change": "-0.79% vs open"
+        }
+      ],
+      "copy": [
+        "Nifty 50 25,666.70 -0.48% vs open",
+        "Sensex 83,537.32 -0.70% vs open",
+        "Bank Nifty 63,250.95 -0.79% vs open"
+      ],
+      "labels": [
+        "Nifty 50 25,666.70 -0.48% vs open",
+        "Sensex 83,537.32 -0.70% vs open",
+        "Bank Nifty 63,250.95 -0.79% vs open"
+      ],
+      "lockedFields": [
+        "block",
+        "rows",
+        "copy",
+        "labels"
+      ],
+      "marketMoves": {
+        "Nifty 50": {
+          "cite": "F91",
+          "open": "25791.15",
+          "value": "25666.70"
+        },
+        "Sensex": {
+          "cite": "F91",
+          "open": "84124.57",
+          "value": "83537.32"
+        },
+        "Bank Nifty": {
+          "cite": "F91",
+          "open": "63753.00",
+          "value": "63250.95"
+        }
+      },
+      "layout": "cards-grid",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Indian retail investors finish below the open across three indices",
+        "dek": "Bank Nifty ended -0.79% vs open, the biggest drop of the three."
+      },
+      "blockFixed": true,
+      "kicker": "Close versus open",
+      "art": "Wide photograph of an Indian stock exchange trading floor, traders at desks with monitors, view angled down the hall, afternoon light through tall windows, plain concrete and glass ground, no readable screens. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "motif": "trading screen glow",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "REHOOK 1",
+      "cite": "F01",
+      "who": "US borrowers",
+      "dek": "The US central bank raised rates while inflation was still high and the economy kept growing.",
+      "block": "para",
+      "copy": [
+        "Follow The Rupee Magazine to see where US rates go next."
+      ],
+      "picture": {
+        "subject": "The Federal Reserve building in Washington with its entrance columns",
+        "kind": "place",
+        "why": "The rate decision came from the US central bank, whose building marks it.",
+        "medium": "photograph"
+      },
+      "heading": "Fed raises benchmark rate for US borrowers",
+      "fact": "F01 | The US Federal Reserve raised its benchmark interest rate by 0.25 percentage points on December 9, taking the target range to 4% to 4.25% | Indian retail investors tracking global rates and gold | S01 | S03 | OK · values 0.25 01 03 1 3 4% 4.25% 9",
+      "allocation": {
+        "story": 1,
+        "primary": "F01",
+        "support": [],
+        "purpose": "the most important separate development"
+      },
+      "slot": "signature-follow",
+      "follow": "Follow The Rupee Magazine to see where US rates go next.",
+      "line": "Follow The Rupee Magazine",
+      "textOn": "plate",
+      "layout": "quote-portrait",
+      "medium": "3d",
+      "lockedCopy": {
+        "heading": "Fed raises benchmark rate for US borrowers",
+        "dek": "The US central bank raised rates while inflation was still high and the economy kept growing."
+      },
+      "blockFixed": true,
+      "kicker": "US rate rise",
+      "art": "Photograph of a neoclassical central bank building in Washington, tall stone columns and steps, low winter sun raking across the facade, clear grey sky, plain stone ground, no flag or sign text. No readable text, no numbers, no names, no logos.",
+      "motif": "marble columns",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 1",
+      "cite": "F11",
+      "who": "Indian bondholders",
+      "dek": "A bond yield is the return on a government bond (loans to a government or company). Yields rise when prices fall.",
+      "block": "para",
+      "copy": [
+        "Rebounding crude and returns on US government bonds pushed Indian bond prices lower."
+      ],
+      "picture": {
+        "subject": "Indian government bond trading terminal",
+        "kind": "market",
+        "why": "Shows where government bonds trade, with the display out of focus."
+      },
+      "heading": "Indian bondholders lose value as government bond prices fall",
+      "fact": "F11 | India's benchmark 6.94% 2036 bond yield ended at 7.2115% on 16 December 2026, about 0.02 percentage points higher than Tuesday's close | Indian retail investors in debt and bond funds | S06 | — | OK · values 0.02 06 11 16 2026 2036 6 6.94% 7.2115%",
+      "allocation": {
+        "story": 5,
+        "primary": "F11",
+        "support": [],
+        "purpose": "a separate development, told once"
+      },
+      "layout": "split-horizontal",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Indian bondholders lose value as government bond prices fall",
+        "dek": "A bond yield is the return on a government bond (loans to a government or company). Yields rise when prices fall."
+      },
+      "blockFixed": true
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F12",
+      "who": "Indian oil importers",
+      "dek": "Brent is the world oil price; a rise could raise costs for Indian oil importers.",
+      "block": "para",
+      "copy": [
+        "Brent rose 1.5% on 16 December from four-month lows, after data showed an unexpected drop in US oil stockpiles."
+      ],
+      "picture": {
+        "subject": "An oil storage tank farm and pipeline at an Indian port terminal",
+        "kind": "place",
+        "why": "The story is the price of crude India imports; the terminal is where that oil arrives.",
+        "medium": "photograph"
+      },
+      "heading": "Brent rebounds to $84 a barrel in Asian trade",
+      "fact": "F12 | Brent crude rose 1.5% to $84 a barrel in Asian trade on 16 December 2026 | Indian retail investors tracking oil-sensitive stocks and bonds | S06 | — | OK · values +1.5% 06 1.5% 12 16 2026 6 84",
+      "allocation": {
+        "story": 6,
+        "primary": "F12",
+        "support": [],
+        "purpose": "a separate development, told once"
+      },
+      "layout": "inset-zoom",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Brent rebounds to $84 a barrel in Asian trade",
+        "dek": "Brent is the world oil price; a rise could raise costs for Indian oil importers."
+      },
+      "blockFixed": true,
+      "kicker": "Crude oil rebound",
+      "art": "Aerial photograph of white cylindrical oil storage tanks and pipelines at a port terminal, a tanker ship berthed beside them, hazy morning light, asphalt and water ground. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "motif": "pipeline lines",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F15",
+      "who": "GAIL shareholders",
+      "dek": "The record date is December 22, the day that decides who qualifies.",
+      "block": "numbered",
+      "items": [
+        "Interim dividend",
+        "Shares already in your account qualify",
+        "Shares bought that day arrive late"
+      ],
+      "picture": {
+        "subject": "A GAIL gas pipeline compressor station with yellow pipes crossing the ground",
+        "kind": "place",
+        "why": "The dividend comes from a gas company; its pipeline station is the real thing behind the payout.",
+        "medium": "photograph"
+      },
+      "heading": "GAIL declares ₹5 per share for GAIL shareholders",
+      "fact": "F15 | GAIL (India) Ltd has declared an interim dividend of ₹5 per equity share for FY27, equivalent to 50% of the share's face value, with December 22, 2026 set as the record date. | GAIL shareholders | S11 | — | OK · values 11 15 2026 22 27 50% ₹5 · `F07` | Indian Railways recorded freight loading of 1.12 billion tonnes during April-November FY27 (compare: 1.07 billion tonnes in the corresponding period last year). · values 1.07 1.12 27 · `F10` | Indian Railways aims to bring its operating ratio below 98% in the FY28 budget · values 28 98%",
+      "allocation": {
+        "story": 4,
+        "primary": "F15",
+        "support": [
+          "F07",
+          "F10"
+        ],
+        "purpose": "a separate development, told once"
+      },
+      "layout": "diagonal",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "GAIL declares ₹5 per share for GAIL shareholders",
+        "dek": "The record date is December 22, the day that decides who qualifies."
+      },
+      "blockFixed": true,
+      "kicker": "GAIL interim dividend",
+      "art": "Photograph of a gas pipeline compressor station, thick yellow pipes running low across gravel, steel valves and gauges in foreground, golden afternoon light, gravel ground, no signs or logos. No readable text, no numbers, no names, no logos.",
+      "motif": "yellow pipe runs",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "CLOSING",
+      "cite": "F13",
+      "who": "IPO investors",
+      "dek": "The next detail IPO investors will want is the price they would pay.",
+      "block": "bullets",
+      "picture": {
+        "subject": "A Prasaditya ARC office desk area with file boxes of loan documents",
+        "kind": "product",
+        "why": "The company's business is buying stressed loans; its office and loan files show what it does.",
+        "medium": "photograph"
+      },
+      "bullets": [
+        "Buys loans lenders struggle to recover",
+        "Recovers or restructures those loans"
+      ],
+      "heading": "Prasaditya ARC files for its first public share sale",
+      "fact": "F13 | Prasaditya ARC filed its draft red herring prospectus with Sebi to raise up to ₹500 crore through an IPO | Indian retail investors considering the IPO | S08 | — | OK · values 08 13 8 ₹500 · `F14` | Prasaditya ARC reported an AUM CAGR of 63.94% and revenue CAGR of 43.82% between fiscal 2024 and fiscal 2026 · values 2024 2026 43.82% 63.94%",
+      "allocation": {
+        "story": 7,
+        "primary": "F13",
+        "support": [
+          "F14"
+        ],
+        "purpose": "what to watch next in a story no other slide has told"
+      },
+      "layout": "split-vertical",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Prasaditya ARC files for its first public share sale",
+        "dek": "The next detail IPO investors will want is the price they would pay."
+      },
+      "blockFixed": true,
+      "kicker": "Prasaditya ARC filing",
+      "art": "Photograph of an asset reconstruction company office, shelves of cardboard file boxes and stacked folders on a desk, an analyst's lamp, cool office light, carpet ground, no readable labels. No readable text, no numbers, no names, no logos.",
+      "motif": "boxed files",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "end",
+      "line": "Follow The Rupee Magazine to see what moves bonds next.",
+      "component": "CTA",
+      "cite": "F11",
+      "who": "bond fund investors",
+      "dek": "Higher yields can mean lower prices for bonds that bond fund investors already own.",
+      "picture": {
+        "subject": "Government bond dealing desk",
+        "kind": "market",
+        "why": "Keeps the follow slide tied to bonds rather than a generic graphic."
+      },
+      "heading": "Follow The Rupee Magazine to see what moves bonds next.",
+      "fact": "F11 | India's benchmark 6.94% 2036 bond yield ended at 7.2115% on 16 December 2026, about 0.02 percentage points higher than Tuesday's close | Indian retail investors in debt and bond funds | S06 | — | OK · values 0.02 06 11 16 2026 2036 6 6.94% 7.2115%",
+      "follow": true,
+      "cta": "Higher yields can mean lower prices for bonds that bond fund investors already own.",
+      "layout": "centered-poster",
+      "medium": "chart"
+    }
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      4
+    ],
+    "REHOOK 1": 3,
+    "BODY 2": [
+      5,
+      6
+    ],
+    "CLOSING": 7,
+    "CTA": 8
+  },
+  "caption": "Bank shares had the roughest session of the three benchmarks, but shares weren’t the only market that fell.",
+  "picks": [
+    {
+      "key": "F91",
+      "why": "The close shows which of the major indices fell most from the open."
+    },
+    {
+      "key": "F01",
+      "why": "The US rate rise gives investors context for higher American borrowing costs."
+    },
+    {
+      "key": "F11",
+      "why": "Higher government bond yields mean lower prices for bonds investors already hold."
+    },
+    {
+      "key": "F12",
+      "why": "Dearer crude could raise costs for Indian businesses that rely on oil."
+    },
+    {
+      "key": "F15",
+      "why": "The record date decides which GAIL shareholders qualify for the dividend."
+    }
+  ],
+  "plannedBy": "editorial-coordinator",
+  "engineFields": true,
+  "acronyms": [
+    "ARC",
+    "COMEX",
+    "GAIL"
+  ]
+}
