@@ -1,7 +1,7 @@
 {
  "about": "Every carousel build since 22 December 2026 whose record in studio/schedule/build says failed or dead (a provider was out), replayed free on the engine of this commit",
- "engine": "4a25a5c66",
- "at": "2026-12-25T13:36:10Z",
+ "engine": "6a06ce6ae",
+ "at": "2026-12-25T13:57:30Z",
  "full": true,
  "tools": [
   "ffmpeg",
@@ -9,17 +9,17 @@
   "pdftotext"
  ],
  "original": {
-  "cleared": 20,
+  "cleared": 21,
   "earlier": 29,
-  "open": 5,
+  "open": 4,
   "other": 6,
-  "review": 9,
+  "review": 10,
   "outage": 9,
   "unsaved": 9,
   "untested": 15
  },
- "builds_failed": 102,
- "builds_fair": 78,
+ "builds_failed": 103,
+ "builds_fair": 79,
  "completed_builds": 5,
  "completed_posts": [
   "premarket-2026-12-24-v2"
@@ -28,17 +28,14 @@
  "broken": [],
  "worse": [],
  "better": [
-  "build-20261223-190343-premarket-2026-12-23-v9",
-  "build-20261223-210430-premarket-2026-12-23-v9",
-  "build-20261224-032647-premarket-2026-12-18-v2"
+  "build-20261225-181658-evening-2026-12-21-v4"
  ],
  "still_stops": {
   "options": 1,
   "render": 2,
   "slides": 3,
   "dry": 3,
-  "copy": 1,
-  "facts": 1
+  "copy": 1
  },
  "builds": [
   {
@@ -128,7 +125,7 @@
     "fresh sources: 1 of 7 link(s) read",
     "Fact pack could not draft (fewer than two sources fetched — run `fact_pack.py sources` first); run one capped facts stage."
    ],
-   "seconds": 54
+   "seconds": 46
   },
   {
    "slug": "premarket-2026-12-22",
@@ -144,7 +141,7 @@
    "lines": [
     "the plan answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 41
+   "seconds": 44
   },
   {
    "slug": "premarket-2026-12-22",
@@ -163,7 +160,7 @@
    "lines": [
     "✗ cover-spec.json:"
    ],
-   "seconds": 47
+   "seconds": 60
   },
   {
    "slug": "premarket-2026-12-22",
@@ -179,7 +176,7 @@
    "lines": [
     "the slides answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 68
+   "seconds": 61
   },
   {
    "slug": "premarket-2026-12-22",
@@ -195,7 +192,7 @@
    "lines": [
     "✗ cover-spec.json:"
    ],
-   "seconds": 49
+   "seconds": 65
   },
   {
    "slug": "premarket-2026-12-22",
@@ -211,7 +208,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 1: dek 3 sentences / 14 words (≤ 2 / ≤ 26) | Headline + dek: slide 1: dek 3 sentences / 14 words (≤ 2 / ≤ 26) — fix these words in carousel.json / notes.md (python3 engine/preflight.py premarket-2026-12-22 lists them), t"
    ],
-   "seconds": 64
+   "seconds": 81
   },
   {
    "slug": "premarket-2026-12-22",
@@ -227,7 +224,7 @@
    "lines": [
     "✗ Business face · Vedanta: leaderFace {person, slide, photo (file in the post's assets/), source URL} — or a list / {people: [...]} for several faces — missing · want the story names a famous business with public-facing leaders (studio/leaders.json): show a re"
    ],
-   "seconds": 115
+   "seconds": 119
   },
   {
    "slug": "premarket-2026-12-22",
@@ -243,7 +240,7 @@
    "lines": [
     "✗ slide 7: ‘Chip shares across Asia’ belongs to another slide's story — say something about this slide's own fact"
    ],
-   "seconds": 60
+   "seconds": 53
   },
   {
    "slug": "premarket-2026-12-23-v9",
@@ -269,7 +266,7 @@
     "4 picture(s) made",
     "slide 3: no picture while its words fail — 'No bill yet, so nothing changes today.' says what did not happen: say what did"
    ],
-   "seconds": 69
+   "seconds": 83
   },
   {
    "slug": "premarket-2026-12-23-v9",
@@ -295,7 +292,7 @@
     "4 picture(s) made",
     "slide 3: no picture while its words fail — 'No bill yet, so nothing changes today.' says what did not happen: say what did"
    ],
-   "seconds": 78
+   "seconds": 89
   },
   {
    "slug": "premarket-2026-12-23-v9",
@@ -320,7 +317,7 @@
     "4 picture(s) made",
     "slide 3: no picture while its words fail — 'No bill yet, so nothing changes today.' says what did not happen: say what did"
    ],
-   "seconds": 69
+   "seconds": 62
   },
   {
    "slug": "premarket-2026-12-23",
@@ -375,7 +372,7 @@
     "✗ slide 6: 343.75 appears in both ‘Vedanta Aluminium shares closed at ₹343.75’ and ‘The stock ended Tuesday at ₹343.75, down 0.3’ · 0.39 % appears in both ‘Vedanta Aluminium shareholders saw a fall of’ and ‘The stock ended Tuesday at ₹343.75, down 0.3’",
     "✗ slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
    ],
-   "seconds": 39
+   "seconds": 41
   },
   {
    "slug": "premarket-2026-12-22",
@@ -391,7 +388,7 @@
    "lines": [
     "✗ slide 7: ‘Chip shares across Asia’ belongs to another slide's story — say something about this slide's own fact"
    ],
-   "seconds": 50
+   "seconds": 45
   },
   {
    "slug": "premarket-2026-12-23",
@@ -410,7 +407,7 @@
     "✗ slide 6: 343.75 appears in both ‘Vedanta Aluminium shares closed at ₹343.75’ and ‘The stock ended Tuesday at ₹343.75, down 0.3’ · 0.39 % appears in both ‘Vedanta Aluminium shareholders saw a fall of’ and ‘The stock ended Tuesday at ₹343.75, down 0.3’",
     "✗ slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
    ],
-   "seconds": 39
+   "seconds": 45
   },
   {
    "slug": "premarket-2026-12-22",
@@ -426,7 +423,7 @@
    "lines": [
     "✗ slide 7: ‘Chip shares across Asia’ belongs to another slide's story — say something about this slide's own fact"
    ],
-   "seconds": 42
+   "seconds": 46
   },
   {
    "slug": "premarket-2026-12-23",
@@ -442,7 +439,7 @@
    "lines": [
     "the slides answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 39
+   "seconds": 45
   },
   {
    "slug": "premarket-2026-12-23-v9",
@@ -461,7 +458,7 @@
    "lines": [
     "✗ visible on a phone · peak 6% · mean 4.6% · want ≥ 6% peak and ≥ 2.5% mean — make the action bigger or longer: the object does its thing across a real area"
    ],
-   "seconds": 165
+   "seconds": 195
   },
   {
    "slug": "premarket-2026-12-23",
@@ -477,7 +474,7 @@
    "lines": [
     "the slides answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 39
+   "seconds": 41
   },
   {
    "slug": "premarket-2026-12-23-v9",
@@ -495,7 +492,7 @@
    "lines": [
     "✗ visible on a phone · peak 6% · mean 4.6% · want ≥ 6% peak and ≥ 2.5% mean — make the action bigger or longer: the object does its thing across a real area"
    ],
-   "seconds": 140
+   "seconds": 182
   },
   {
    "slug": "premarket-2026-12-23",
@@ -515,7 +512,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 7: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For Indian retail investors, — fix these words in carousel.json / notes.md (python3 engine/preflight"
    ],
-   "seconds": 89
+   "seconds": 83
   },
   {
    "slug": "premarket-2026-12-23",
@@ -531,7 +528,7 @@
    "lines": [
     "✗ slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
    ],
-   "seconds": 40
+   "seconds": 44
   },
   {
    "slug": "premarket-2026-12-23-v9",
@@ -549,7 +546,7 @@
    "lines": [
     "✗ visible on a phone · peak 6% · mean 4.6% · want ≥ 6% peak and ≥ 2.5% mean — make the action bigger or longer: the object does its thing across a real area"
    ],
-   "seconds": 131
+   "seconds": 143
   },
   {
    "slug": "premarket-2026-12-23",
@@ -578,7 +575,7 @@
     "✗ slide 6: “The buyback price is higher than today's close, which is the figure owners keep ” promises more than the article: say only what the fact says",
     "✗ slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
    ],
-   "seconds": 39
+   "seconds": 40
   },
   {
    "slug": "premarket-2026-12-23-v9",
@@ -595,7 +592,7 @@
     "✗ slide 2: 349.60 appears in both ‘Nasdaq Composite falls 349.60 points’ and ‘Drop in points 349.60’",
     "✗ slide 3: 'p/e' unexplained ('Listed defence average P/E') — say on this slide what it does, in plain words"
    ],
-   "seconds": 42
+   "seconds": 45
   },
   {
    "slug": "premarket-2026-12-23",
@@ -612,7 +609,7 @@
     "✗ slide 6: “The buyback price is higher than today's close, which is the figure owners keep ” promises more than the article: say only what the fact says",
     "✗ slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
    ],
-   "seconds": 39
+   "seconds": 42
   },
   {
    "slug": "premarket-2026-12-18-v2",
@@ -656,7 +653,7 @@
    "lines": [
     "✗ slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
    ],
-   "seconds": 42
+   "seconds": 46
   },
   {
    "slug": "midday-2026-12-21-v2",
@@ -674,7 +671,7 @@
    "lines": [
     "the plan answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 39
+   "seconds": 41
   },
   {
    "slug": "premarket-2026-12-23",
@@ -690,7 +687,7 @@
    "lines": [
     "✗ slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
    ],
-   "seconds": 39
+   "seconds": 43
   },
   {
    "slug": "premarket-2026-12-18-v2",
@@ -710,7 +707,7 @@
     "✗ a: cover figure(s) 3.8%, 2% match no confirmed fact in notes.md — print only figures from the confirmed facts above, as written there",
     "✗ c: cover figure(s) 3.8%, 3.9%, 2% match no confirmed fact in notes.md — print only figures from the confirmed facts above, as written there"
    ],
-   "seconds": 45
+   "seconds": 44
   },
   {
    "slug": "premarket-2026-12-23",
@@ -726,7 +723,7 @@
    "lines": [
     "✗ slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
    ],
-   "seconds": 41
+   "seconds": 46
   },
   {
    "slug": "midday-2026-12-21-v2",
@@ -742,7 +739,7 @@
    "lines": [
     "the slides answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 38
+   "seconds": 41
   },
   {
    "slug": "premarket-2026-12-23",
@@ -770,7 +767,7 @@
     "slide 7 · repeat: $91 told on slides [2, 7]: Brent above $91 is told again. Slide 7 adds which company costs to watch, but 'Oil prices stayed above $91 a barrel' gives nothing new.",
     "slide 7 · desk: Replace the headline with \"Costlier crude puts company costs in focus\" and the dek with \"Indian retail investors can watch which businesses depend on oil.\" Replace the three bullets with \"Transport firms burn fuel made from crude.\", \"Paint make"
    ],
-   "seconds": 232
+   "seconds": 315
   },
   {
    "slug": "premarket-2026-12-18-v2",
@@ -793,7 +790,7 @@
     "2 DeepSeek call(s), 2 in / 2 out → carousel.json",
     "STILL FAILING (repair.py / a fix stage takes these): slide 5: layout split-horizontal repeats the next slide's"
    ],
-   "seconds": 43
+   "seconds": 42
   },
   {
    "slug": "premarket-2026-12-23",
@@ -825,7 +822,7 @@
    "lines": [
     "the slides answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 38
+   "seconds": 40
   },
   {
    "slug": "premarket-2026-12-23",
@@ -841,7 +838,7 @@
    "lines": [
     "✗ slide 3: 8 % appears in both ‘Advanced Micro Devices falls 8% in chip sell’ and ‘Indian investors tracking US tech stocks saw’"
    ],
-   "seconds": 40
+   "seconds": 45
   },
   {
    "slug": "premarket-2026-12-18-v2",
@@ -865,7 +862,7 @@
     "done"
    ],
    "lines": [],
-   "seconds": 440
+   "seconds": 383
   },
   {
    "slug": "premarket-2026-12-23",
@@ -893,7 +890,7 @@
    "lines": [
     "the plan answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 40
+   "seconds": 41
   },
   {
    "slug": "midday-2026-12-21-v2",
@@ -912,7 +909,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 4: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For NSE investors, | Edition copy: slide 5: the group goes inside the sentence as its subject or obj"
    ],
-   "seconds": 65
+   "seconds": 93
   },
   {
    "slug": "premarket-2026-12-18-v2",
@@ -932,7 +929,7 @@
    "lines": [
     "✗ type sits clear of the motion · 16% of the motion is under words or their boxes · want ≤ 15% — move the text boxes off the moving object, or move the action away from them (E-091)"
    ],
-   "seconds": 145
+   "seconds": 127
   },
   {
    "slug": "midday-2026-12-21-v2",
@@ -951,7 +948,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 4: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For NSE investors, | Edition copy: slide 5: the group goes inside the sentence as its subject or obj"
    ],
-   "seconds": 71
+   "seconds": 76
   },
   {
    "slug": "premarket-2026-12-18-v2",
@@ -971,7 +968,7 @@
    "lines": [
     "✗ type sits clear of the motion · 16% of the motion is under words or their boxes · want ≤ 15% — move the text boxes off the moving object, or move the action away from them (E-091)"
    ],
-   "seconds": 140
+   "seconds": 158
   },
   {
    "slug": "midday-2026-12-21-v2",
@@ -990,7 +987,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 4: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For NSE investors, | Edition copy: slide 5: the group goes inside the sentence as its subject or obj"
    ],
-   "seconds": 64
+   "seconds": 78
   },
   {
    "slug": "midday-2026-12-21-v2",
@@ -1009,7 +1006,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 4: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For NSE investors, | Edition copy: slide 5: the group goes inside the sentence as its subject or obj"
    ],
-   "seconds": 66
+   "seconds": 63
   },
   {
    "slug": "midday-2026-12-21-v2",
@@ -1028,7 +1025,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 4: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For NSE investors, | Edition copy: slide 5: the group goes inside the sentence as its subject or obj"
    ],
-   "seconds": 69
+   "seconds": 78
   },
   {
    "slug": "premarket-2026-12-24",
@@ -1045,7 +1042,7 @@
     "✗ preflight (copy): Edition copy: slide 2: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For Indian investors tracking global growth, | Edition copy: slide 4: the group goes inside the sent",
     "stopped before any picture is bought: ✗ preflight (copy): Edition copy: slide 2: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For Indian investors tracking global growth, | Edition copy: s"
    ],
-   "seconds": 101
+   "seconds": 114
   },
   {
    "slug": "premarket-2026-12-24",
@@ -1064,7 +1061,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 2: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For Indian investors tracking global growth, | Edition copy: slide 3: the group goes inside the sent"
    ],
-   "seconds": 64
+   "seconds": 81
   },
   {
    "slug": "premarket-2026-12-24",
@@ -1083,7 +1080,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 2: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For Indian investors tracking global growth, | Edition copy: slide 3: the group goes inside the sent"
    ],
-   "seconds": 67
+   "seconds": 66
   },
   {
    "slug": "premarket-2026-12-24",
@@ -1099,7 +1096,7 @@
    "lines": [
     "✗ slide 2: the paragraph runs to 4 lines, more than its three lines hold: say it in at most 160 characters"
    ],
-   "seconds": 42
+   "seconds": 44
   },
   {
    "slug": "midday-2026-12-21-v2",
@@ -1118,7 +1115,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 4: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For NSE investors, | Edition copy: slide 6: the group goes inside the sentence as its subject or obj"
    ],
-   "seconds": 65
+   "seconds": 72
   },
   {
    "slug": "premarket-2026-12-17-v2",
@@ -1139,9 +1136,9 @@
     "slide 4 as written: {\"kicker\": \"Patanjali buyback plan\", \"heading\": \"Patanjali Foods approves buyback of up to ₹965 crore\", \"dek\": \"For Patanjali Foods shareholders, the plan means the company would buy its own shares.\", \"copy\": [\"The board approved the buybac",
     "1 DeepSeek call(s), 1 in / 1 out → carousel.json",
     "STILL FAILING (repair.py / a fix stage takes these): slide 4: ₹400 is in the closing slide's headline: leave it out of this slide's body and keep the rest of the line",
-    "slides: the deepseek reply saved at 2026-12-25T13:21:26+00:00 is reused, no call"
+    "slides: the deepseek reply saved at 2026-12-25T13:46:31+00:00 is reused, no call"
    ],
-   "seconds": 43
+   "seconds": 52
   },
   {
    "slug": "premarket-2026-12-17-v2",
@@ -1179,7 +1176,7 @@
     "2 DeepSeek call(s), 2 in / 2 out → carousel.json",
     "STILL FAILING (repair.py / a fix stage takes these): slide 5: no art prompt · ‘EBITDA means profit before interest, tax and depreciati’ is a standalone definition — explain ebitda by what it did in this story, or write the plain words instead"
    ],
-   "seconds": 47
+   "seconds": 46
   },
   {
    "slug": "premarket-2026-12-17-v2",
@@ -1196,7 +1193,7 @@
     "✗ preflight (copy): Edition copy: slide 3: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For Indian chip stock investors, | Edition copy: slide 4: the group goes inside the sentence as its ",
     "stopped before any picture is bought: ✗ preflight (copy): Edition copy: slide 3: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For Indian chip stock investors, | Edition copy: slide 4: the "
    ],
-   "seconds": 98
+   "seconds": 108
   },
   {
    "slug": "evening-2026-12-21-v3",
@@ -1216,7 +1213,7 @@
     "✗ a: cover figure(s) 3.8%, 2% match no confirmed fact in notes.md — print only figures from the confirmed facts above, as written there",
     "✗ c: cover figure(s) 3.8%, 3.9%, 2% match no confirmed fact in notes.md — print only figures from the confirmed facts above, as written there"
    ],
-   "seconds": 45
+   "seconds": 62
   },
   {
    "slug": "evening-2026-12-21-v3",
@@ -1255,7 +1252,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 2: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For shareholders, | Edition copy: slide 5: the group goes inside the sentence as its subject or obje"
    ],
-   "seconds": 64
+   "seconds": 68
   },
   {
    "slug": "premarket-2026-12-17-v2",
@@ -1273,7 +1270,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 3: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For Indian chip stock investors, | Edition copy: slide 4: the group goes inside the sentence as its "
    ],
-   "seconds": 77
+   "seconds": 86
   },
   {
    "slug": "premarket-2026-12-17-v2",
@@ -1291,7 +1288,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 3: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For Indian chip stock investors, | Edition copy: slide 4: the group goes inside the sentence as its "
    ],
-   "seconds": 77
+   "seconds": 91
   },
   {
    "slug": "evening-2026-12-21-v3",
@@ -1307,7 +1304,7 @@
    "lines": [
     "✗ slide 6: 51 words on the slide (≤ 50)"
    ],
-   "seconds": 39
+   "seconds": 40
   },
   {
    "slug": "evening-2026-12-21-v3",
@@ -1326,7 +1323,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 2: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For shareholders, | Edition copy: slide 3: the group goes inside the sentence as its subject or obje"
    ],
-   "seconds": 70
+   "seconds": 69
   },
   {
    "slug": "premarket-2026-12-24-v2",
@@ -1351,7 +1348,7 @@
    "lines": [
     "✗ Follow accent · slide 3: \"Follow The Rupee Magazine\" not found on the render · want \"Follow The Rupee Magazine\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27)"
    ],
-   "seconds": 411
+   "seconds": 492
   },
   {
    "slug": "premarket-2026-12-24-v2",
@@ -1374,7 +1371,7 @@
     "done"
    ],
    "lines": [],
-   "seconds": 345
+   "seconds": 458
   },
   {
    "slug": "postmarket-2026-12-21-v2",
@@ -1394,7 +1391,7 @@
    "lines": [
     "✗ preflight (financial): slide 5: says more than its fact: copy: “By 10:36 am it was 1.45% lower at ₹306.90.” gives 1.45% to another name than its fact does (“2026 (compare: The stock traded 1.45% lower at ₹306.90 at 10:36 AM).”); slide 5: says more than its f"
    ],
-   "seconds": 98
+   "seconds": 91
   },
   {
    "slug": "postmarket-2026-12-21-v2",
@@ -1420,7 +1417,7 @@
     "4 picture(s) made",
     "slide 4: no picture while its words fail — “November inflation reached of prices measured a year earlier” breaks off at “reached of”: a figure is missing, write the sentence whole"
    ],
-   "seconds": 73
+   "seconds": 79
   },
   {
    "slug": "postmarket-2026-12-21-v2",
@@ -1446,7 +1443,7 @@
     "4 picture(s) made",
     "slide 4: no picture while its words fail — “November inflation reached of prices measured a year earlier” breaks off at “reached of”: a figure is missing, write the sentence whole"
    ],
-   "seconds": 70
+   "seconds": 77
   },
   {
    "slug": "midday-2026-12-17-v2",
@@ -1462,7 +1459,7 @@
    "lines": [
     "the plan answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 38
+   "seconds": 43
   },
   {
    "slug": "postmarket-2026-12-21-v2",
@@ -1485,7 +1482,7 @@
     "done"
    ],
    "lines": [],
-   "seconds": 339
+   "seconds": 297
   },
   {
    "slug": "midday-2026-12-17-v2",
@@ -1503,7 +1500,7 @@
    "lines": [
     "the plan answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 41
+   "seconds": 43
   },
   {
    "slug": "midday-2026-12-19-v2",
@@ -1529,7 +1526,7 @@
     "slide 3: no picture while its words fail — dek: “shareholders who bought at listing on 15 June 2026 were down 33%.” counts 33% since listing; its fact counts it this year",
     "slide 6: no picture while its words fail — dek: “30% below June’s ₹538 high”: a close of ₹349.80 against ₹538 is 35% below: print about 35%, or the two prices alone"
    ],
-   "seconds": 68
+   "seconds": 77
   },
   {
    "slug": "midday-2026-12-17-v2",
@@ -1547,7 +1544,7 @@
    "lines": [
     "the slides answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 40
+   "seconds": 45
   },
   {
    "slug": "midday-2026-12-17-v2",
@@ -1563,7 +1560,7 @@
    "lines": [
     "the creative answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 38
+   "seconds": 40
   },
   {
    "slug": "midday-2026-12-17-v2",
@@ -1591,7 +1588,7 @@
     "slide 7 · reader: “Watch whether gold-loan lenders can grow without giving bigger loans for the same gold.”: Nothing earlier said that lenders have been giving bigger loans for the same gold, or why that matters for growth.",
     "slide 7 · reader: “Loan balances could grow 3% versus the previous quarter”: The next line calls this slower growth, but no earlier growth figure is given to compare it with."
    ],
-   "seconds": 260
+   "seconds": 320
   },
   {
    "slug": "midday-2026-12-19-v2",
@@ -1608,7 +1605,7 @@
     "✗ slide 3: dek: says the 33% move happened on 15 June; the source counts it from the start on that day until later · dek: “shareholders who bought at listing were down 33%.” counts 33% since listing; its fact counts it this year",
     "✗ slide 6: dek: “30% below June’s ₹538 high”: a close of ₹349.80 against ₹538 is 35% below: print about 35%, or the two prices alone"
    ],
-   "seconds": 39
+   "seconds": 44
   },
   {
    "slug": "postmarket-2026-12-21-v2",
@@ -1636,7 +1633,7 @@
     "slide 5 · desk: Replace the dek: the pack supports neither a defence expansion nor investors welcoming it.",
     "slide 7 · reader: “Higher interest rates can make zero-interest gold less attractive”: A jump the earlier lines did not set up: no slide says interest rates are high or rising, so I had to guess that this is why gold is down about 15% this year."
    ],
-   "seconds": 212
+   "seconds": 274
   },
   {
    "slug": "midday-2026-12-17-v2",
@@ -1664,7 +1661,7 @@
     "slide 5 · repeat: auction of pledged gold told on slides [4, 5]: Slide 5 explains again that unpaid loans can lead to the gold being auctioned.",
     "slide 7 · reader: “In Q3 FY27, gold-loan lenders may grow lending against pledged gold more slowly.”: 'Q3 FY27' is not explained in months, and 'more slowly' has no earlier growth rate to compare with the 3%."
    ],
-   "seconds": 224
+   "seconds": 197
   },
   {
    "slug": "premarket-2026-12-24-v2",
@@ -1687,7 +1684,7 @@
     "done"
    ],
    "lines": [],
-   "seconds": 380
+   "seconds": 449
   },
   {
    "slug": "midday-2026-12-19-v2",
@@ -1703,7 +1700,7 @@
    "lines": [
     "✗ slide 3: dek: says the 33% move happened on 15 June; the source counts it from the start on that day until later · dek: “shareholders who bought at listing were down 33%.” counts 33% since listing; its fact counts it this year"
    ],
-   "seconds": 39
+   "seconds": 43
   },
   {
    "slug": "postmarket-2026-12-21-v2",
@@ -1731,7 +1728,7 @@
     "Do not start the freshness agent or the desk-editor's final for this post: fix these findings in one round, re-render, then run this review once more.",
     "0 finding(s), by slide → studio/carousels/postmarket-2026-12-21-v2/review.json"
    ],
-   "seconds": 199
+   "seconds": 275
   },
   {
    "slug": "midday-2026-12-17-v2",
@@ -1759,7 +1756,7 @@
     "Do not start the freshness agent or the desk-editor's final for this post: fix these findings in one round, re-render, then run this review once more.",
     "0 finding(s), by slide → studio/carousels/midday-2026-12-17-v2/review.json"
    ],
-   "seconds": 207
+   "seconds": 190
   },
   {
    "slug": "midday-2026-12-20-v2",
@@ -1777,7 +1774,7 @@
    "lines": [
     "the plan answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 41
+   "seconds": 43
   },
   {
    "slug": "midday-2026-12-20-v2",
@@ -1795,7 +1792,7 @@
    "lines": [
     "the plan answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 38
+   "seconds": 40
   },
   {
    "slug": "midday-2026-12-20-v2",
@@ -1812,7 +1809,7 @@
     "✗ preflight (copy): Edition copy: slide 2: name the affected group (who) in the headline, dek or copy — fix these words in carousel.json / notes.md (python3 engine/preflight.py midday-2026-12-20-v2 lists them), then render; nothing was rendered",
     "stopped before any picture is bought: ✗ preflight (copy): Edition copy: slide 2: name the affected group (who) in the headline, dek or copy — fix these words in carousel.json / notes.md (python3 engine/preflight.py midday-2026-12-20-v2 lists them), then render"
    ],
-   "seconds": 95
+   "seconds": 122
   },
   {
    "slug": "midday-2026-12-20-v2",
@@ -1840,7 +1837,7 @@
     "done"
    ],
    "lines": [],
-   "seconds": 407
+   "seconds": 361
   },
   {
    "slug": "midday-2026-12-20-v2",
@@ -1868,7 +1865,7 @@
     "Do not start the freshness agent or the desk-editor's final for this post: fix these findings in one round, re-render, then run this review once more.",
     "0 finding(s), by slide → studio/carousels/midday-2026-12-20-v2/review.json"
    ],
-   "seconds": 261
+   "seconds": 325
   },
   {
    "slug": "midday-2026-12-20-v2",
@@ -1896,7 +1893,7 @@
     "Do not start the freshness agent or the desk-editor's final for this post: fix these findings in one round, re-render, then run this review once more.",
     "0 finding(s), by slide → studio/carousels/midday-2026-12-20-v2/review.json"
    ],
-   "seconds": 203
+   "seconds": 273
   },
   {
    "slug": "midday-2026-12-20-v2",
@@ -1924,7 +1921,7 @@
     "Do not start the freshness agent or the desk-editor's final for this post: fix these findings in one round, re-render, then run this review once more.",
     "0 finding(s), by slide → studio/carousels/midday-2026-12-20-v2/review.json"
    ],
-   "seconds": 197
+   "seconds": 257
   },
   {
    "slug": "midday-2026-12-17-v2",
@@ -1952,7 +1949,7 @@
     "Do not start the freshness agent or the desk-editor's final for this post: fix these findings in one round, re-render, then run this review once more.",
     "0 finding(s), by slide → studio/carousels/midday-2026-12-17-v2/review.json"
    ],
-   "seconds": 200
+   "seconds": 175
   },
   {
    "slug": "evening-2026-12-21-v4",
@@ -1961,18 +1958,44 @@
    "outage": false,
    "cause": "fresh sources: 2 of 2 link(s) read; 6 fact(s): 4 OK · 1 HOLD · 1 dropped · 1 DeepSeek call (1725 in, 814 out) → facts.json, facts.md; Fact pack drafted 6 rows but only 4 are printed in a fetched artic",
    "id": "build-20261225-181658-evening-2026-12-21-v4",
-   "original": "open",
+   "original": "cleared",
    "completed": false,
-   "stopped_at": "facts",
-   "passed": [],
-   "lines": [
-    "2 source(s) in studio/carousels/evening-2026-12-21-v4/sources (0 refused)",
-    "fresh sources: 2 of 2 link(s) read",
-    "6 fact(s): 4 OK · 1 HOLD · 1 dropped · 1 DeepSeek call (1725 in, 814 out) → facts.json, facts.md",
-    "Fact pack drafted 6 rows but only 4 are printed in a fetched article (used as printed, attributed to it) (studio/carousels/evening-2026-12-21-v4/facts.md). Run ONE facts stage of at most 10 calls that fills the gap from those articles and writes notes.md; then",
-    "facts: the deepseek reply saved at 2026-12-25T12:51:19+00:00 is reused, no call"
+   "stopped_at": "plan",
+   "passed": [
+    "facts"
    ],
-   "seconds": 42
+   "lines": [
+    "the plan answer of that build was not saved, so nothing can stand in for it"
+   ],
+   "seconds": 44
+  },
+  {
+   "slug": "midday-2026-12-19-v2",
+   "at": "2026-12-25T18:52:27+05:30",
+   "stage": "review",
+   "outage": false,
+   "cause": "Use a verified Seedream source from studio/carousels/midday-2026-12-19-v2/assets/seedream.",
+   "id": "build-20261225-183827-midday-2026-12-19-v2",
+   "original": "review",
+   "completed": false,
+   "stopped_at": "review",
+   "passed": [
+    "copy",
+    "dry",
+    "render",
+    "loop"
+   ],
+   "lines": [
+    "· rehearsal stand-in picture 4 of midday-2026-12-19-v2 → E1048 (same as E1048 “rehearsal stand-in picture 1 of midday-2026-12-19-v2” (1.00))",
+    "· rehearsal stand-in picture 5 of midday-2026-12-19-v2 → E1048 (same as E1048 “rehearsal stand-in picture 1 of midday-2026-12-19-v2” (1.00))",
+    "· rehearsal stand-in picture 6 of midday-2026-12-19-v2 → E1048 (same as E1048 “rehearsal stand-in picture 1 of midday-2026-12-19-v2” (1.00))",
+    "✓ 1 elements recorded for midday-2026-12-19-v2 (a wrong merge: re-record that phrase with a trailing ! to keep it separate)",
+    "Freshness review recorded (blind, same call) — Sameness review: FAIL · measured close to evening-2026-12-11 (top-3 0.757) but the review names nothing they share — look again at slide 05 vs evening-2026-12-11 06; measured close to evening-2026-12-16 (top-3 0.7",
+    "Desk final recorded (same call) — PASS",
+    "Do not start the freshness agent or the desk-editor's final for this post: fix these findings in one round, re-render, then run this review once more.",
+    "0 finding(s), by slide → studio/carousels/midday-2026-12-19-v2/review.json"
+   ],
+   "seconds": 255
   }
  ]
 }

@@ -615,9 +615,9 @@
    "id": "build-20261224-085351-premarket-2026-12-24",
    "slug": "premarket-2026-12-24",
    "at": "2026-12-24T09:04:23+05:30",
-   "stage": "certify",
+   "stage": "review",
    "commit": "8dca692e1a535045ebf251ce932de58d7404686e",
-   "cause": "✗ Sameness review. Finished stages are saved; Retry goes on from here.",
+   "cause": "-2026-12-11 (top-3 0.77 review done needs-repair (fresh reader only): slide 1: ‘India opens today with the news in hand.’ — I had to decode 'opens ... with the news in hand' as Indian markets starting trade already; needs-repair (fresh certify failed ✗ Sameness review CONTROLLER STOPPED: certify failed ✗ Sameness review. Finished stages are saved; Retry goes on from here.",
    "outage": false,
    "testable": true
   },
@@ -975,9 +975,9 @@
    "id": "build-20261225-153333-midday-2026-12-20-v2",
    "slug": "midday-2026-12-20-v2",
    "at": "2026-12-25T15:58:04+05:30",
-   "stage": "certify",
+   "stage": "loop",
    "commit": "6107362a7a0f181afcfd55196ef74fde1f032e7d",
-   "cause": "✗ Sameness review",
+   "cause": "o guess what 'what stays local' means, possibly the Brazil affiliate, and why that ; slide 2: ‘For Lupin Ltd shareholders, the buy review done needs-repair (fresh reader only): slide 8: ‘Indian pharma investors can see what stays local.’ — I had to guess what 'what stays local' means, possibly the Brazil affiliate, and why that ; needs-repai certify failed ✗ Sameness review",
    "outage": false,
    "testable": true
   },
@@ -1018,6 +1018,16 @@
    "stage": "facts",
    "commit": "ea587a74ac2ed66f89ef0ce8c75a9c82e55b9b2b",
    "cause": "fresh sources: 2 of 2 link(s) read; 6 fact(s): 4 OK · 1 HOLD · 1 dropped · 1 DeepSeek call (1725 in, 814 out) → facts.json, facts.md; Fact pack drafted 6 rows but only 4 are printed in a fetched artic",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261225-183827-midday-2026-12-19-v2",
+   "slug": "midday-2026-12-19-v2",
+   "at": "2026-12-25T18:52:27+05:30",
+   "stage": "review",
+   "commit": "1bd7dc7ea68dbfd5012aed44d8e832459344bfc5",
+   "cause": "Use a verified Seedream source from studio/carousels/midday-2026-12-19-v2/assets/seedream.",
    "outage": false,
    "testable": true
   }
