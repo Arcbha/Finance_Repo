@@ -2,10 +2,10 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 2,
-  "ADAPTED": 4,
+  "ADAPTED": 5,
   "CLOSED": 4,
   "DEFERRED": 5,
-  "REVIEWED": 12,
+  "REVIEWED": 11,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -614,15 +614,15 @@
    "title": "Free cover movement no longer works for the wing cover",
    "area": "engine/soft_motion.py",
    "priority": "P2",
-   "status": "REVIEWED",
+   "status": "ADAPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ADAPTED",
+   "reason": "E-397: a strip that reaches both sides is ground, so the subject is not held; Lupin's flowers still are.",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T18:28:18+00:00",
-   "updated_at": "2026-12-25T19:11:20+00:00",
+   "updated_at": "2026-12-25T19:20:31+00:00",
    "revision": 1,
    "key": "2d68e5dfa9fda3a2",
    "files": {
@@ -639,6 +639,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-25T19:11:20+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ADAPTED",
+     "at": "2026-12-25T19:20:31+00:00",
      "by": "account-1"
     }
    ]
