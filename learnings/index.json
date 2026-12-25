@@ -1,11 +1,11 @@
 {
  "schema": 1,
  "totals": {
-  "ADAPTED": 2,
+  "ADAPTED": 3,
   "CLOSED": 2,
   "DEFERRED": 2,
   "IMPLEMENTED": 1,
-  "REVIEWED": 6,
+  "REVIEWED": 5,
   "SUBMITTED": 5,
   "VERIFIED": 1,
   "WITHDRAWN": 1
@@ -65,15 +65,15 @@
    "title": "A figure the fact spells out cannot pass the plan in words or in digits",
    "area": "engine/editorial_coordinator.py",
    "priority": "P1",
-   "status": "REVIEWED",
+   "status": "ADAPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ADAPTED",
+   "reason": "E-391: code writes the fact's spelled count as digits in the plan and keeps the fact's own wording.",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T18:27:58+00:00",
-   "updated_at": "2026-12-25T18:40:03+00:00",
+   "updated_at": "2026-12-25T18:59:06+00:00",
    "revision": 1,
    "key": "2a07f9a107923141",
    "files": {
@@ -90,6 +90,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-25T18:40:03+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ADAPTED",
+     "at": "2026-12-25T18:59:06+00:00",
      "by": "account-1"
     }
    ]

@@ -8,6 +8,14 @@
    "reason": "Sent to the thread: Cut midday and evening post costs",
    "finding_commit": "a4473f8f14d01471e555382db36ab450666722ee",
    "overlap": "the same stop was just fixed there on the 14 crore investors story"
+  },
+  {
+   "at": "2026-12-25T18:59:06+00:00",
+   "status": "ADAPTED",
+   "key": "2a07f9a107923141",
+   "reason": "E-391: code writes the fact's spelled count as digits in the plan and keeps the fact's own wording.",
+   "finding_commit": "e937b3e8c087d56a8d85bda3fbd5121f3ccba271",
+   "reproduced": "yes, on the saved answers; the first plan passes"
   }
  ]
 }
