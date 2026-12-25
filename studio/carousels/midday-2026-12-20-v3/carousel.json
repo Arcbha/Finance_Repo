@@ -29,7 +29,8 @@
     "wmBg": "#9EDDDC",
     "swipeBg": "#F9743A"
    },
-   "chromeBy": "engine-pixels"
+   "chromeBy": "engine-pixels",
+   "swipe": false
   },
   {
    "type": "clip",
@@ -77,7 +78,7 @@
    "chromeColors": {
     "wm": "#1B1733",
     "brand": "#8A1550",
-    "swipe": "#0B7A64",
+    "swipe": "#4B4766",
     "wmBg": "#F8FAFA",
     "swipeBg": "#F8FAFA"
    },
@@ -141,8 +142,8 @@
    "frame": 0,
    "chromeColors": {
     "wm": "#1B1733",
-    "brand": "#1B1733",
-    "swipe": "#1B1733",
+    "brand": "#8A1550",
+    "swipe": "#4B4766",
     "wmBg": "#CDEDEB",
     "swipeBg": "#CDEDEB"
    },
@@ -193,7 +194,7 @@
    "chromeColors": {
     "wm": "#1B1733",
     "brand": "#8A1550",
-    "swipe": "#1B1733",
+    "swipe": "#4B4766",
     "wmBg": "#F8FAFA",
     "swipeBg": "#F8FAFA"
    },
@@ -244,7 +245,7 @@
    "chromeColors": {
     "wm": "#1B1733",
     "brand": "#075C4B",
-    "swipe": "#1B1733",
+    "swipe": "#4B4766",
     "wmBg": "#E0F4F3",
     "swipeBg": "#E0F4F3"
    },
@@ -294,7 +295,7 @@
    "chromeColors": {
     "wm": "#1B1733",
     "brand": "#075C4B",
-    "swipe": "#1B1733",
+    "swipe": "#4B4766",
     "wmBg": "#F8FAFA",
     "swipeBg": "#F8FAFA"
    },
@@ -343,8 +344,8 @@
    "frame": 0,
    "chromeColors": {
     "wm": "#1B1733",
-    "brand": "#1B1733",
-    "swipe": "#1B1733",
+    "brand": "#8A1550",
+    "swipe": "#4B4766",
     "wmBg": "#CDEDEB",
     "swipeBg": "#CDEDEB"
    },
@@ -377,7 +378,7 @@
    "chromeColors": {
     "wm": "#1B1733",
     "brand": "#8A1550",
-    "swipe": "#1B1733",
+    "swipe": "#4B4766",
     "wmBg": "#E0F4F3",
     "swipeBg": "#E0F4F3"
    },

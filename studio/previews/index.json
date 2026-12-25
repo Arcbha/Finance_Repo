@@ -44,90 +44,6 @@
    }
   },
   {
-   "slug": "flow-2026-12-25-v5",
-   "title": "Eternal keeps ₹3.12 of every ₹100 in sales as operating profit",
-   "angle": "For every ₹100 of sales, Eternal spends ₹60.49 on materials and goods and ₹31.64 on other running costs. Staff costs are ₹4.75 per ₹100 of sales. Operating profit comes to ₹3.12 per ₹100 of sales.",
-   "theme": "flowviz",
-   "captions": "none",
-   "moves": 0,
-   "duration": 6.25,
-   "timing": "loop",
-   "audit": "PASS",
-   "critic": "—",
-   "mp4": "studio/previews/flow-2026-12-25-v5.mp4",
-   "poster": "studio/previews/flow-2026-12-25-v5.jpg",
-   "mb": 0.4,
-   "rendered": "2026-12-25T20:31:01Z",
-   "cost": {
-    "session_pct": 0.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 0.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.1
-     }
-    },
-    "tokens": {
-     "input": 2,
-     "output": 409,
-     "cache_read": 0,
-     "cache_write": 3830,
-     "total": 4241
-    },
-    "minutes": 0.1,
-    "failovers": 0,
-    "finished": "2026-12-25T20:29:00+00:00",
-    "kind": "flowviz"
-   }
-  },
-  {
-   "slug": "flow-2026-12-25-v4",
-   "title": "Nykaa keeps ₹8.73 of every ₹100 as operating profit",
-   "angle": "Nykaa takes in ₹100 of sales. It spends ₹54.04 on materials and goods, ₹29.91 on other running costs and ₹7.32 on staff. That leaves ₹8.73 as operating profit.",
-   "theme": "flowviz",
-   "captions": "none",
-   "moves": 0,
-   "duration": 6.25,
-   "timing": "loop",
-   "audit": "PASS",
-   "critic": "—",
-   "mp4": "studio/previews/flow-2026-12-25-v4.mp4",
-   "poster": "studio/previews/flow-2026-12-25-v4.jpg",
-   "mb": 0.4,
-   "rendered": "2026-12-25T19:06:38Z",
-   "cost": {
-    "session_pct": 0.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 0.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.1
-     }
-    },
-    "tokens": {
-     "input": 2,
-     "output": 462,
-     "cache_read": 0,
-     "cache_write": 3822,
-     "total": 4286
-    },
-    "minutes": 0.1,
-    "failovers": 0,
-    "finished": "2026-12-25T19:03:55+00:00",
-    "kind": "flowviz"
-   }
-  },
-  {
    "slug": "flow-2026-12-24",
    "title": "Tata Consultancy Services spends ₹17.1 of every ₹100 on other running costs",
    "angle": "For every ₹100 that comes in at Tata Consultancy Services, ₹57.2 goes on staff and ₹17.1 on other running costs, leaving an operating profit of ₹25.7 of the ₹100 — down from ₹27.3 a year earlier.",
@@ -852,6 +768,118 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-20-v3",
+   "kind": "carousel",
+   "title": "NSE crosses 14 crore investors",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v3/01.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v3/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v3/02.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v3/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v3/03.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v3/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v3/04.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v3/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v3/05.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v3/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v3/06.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v3/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v3/07.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v3/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v3/08.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v3/out/08.png"
+    }
+   ],
+   "caption": "The number of people who register to trade and the number of accounts they open tell different stories.",
+   "rendered": "2026-12-25T20:53:08Z",
+   "created": "2026-12-25T18:14:01Z",
+   "postDate": "2026-12-20",
+   "coverOptions": {
+    "poster": "midday-2026-12-20-v3-cover",
+    "chosen": "a",
+    "why": "Option a shows the news at a glance: a great many people holding one thing together. It has the larger claim, a clear empty field for the type and one big, simple cloth movement. Option c is a sound literal backup, but its small portraits are harder to read on a phone and riskier to render cleanly.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Many hands, one cloth",
+      "idea": "A dense crowd of ordinary Indians holds one enormous tangerine cloth over their heads. The cloth is the market they share, and the crowd is the news: 14 crore registered investors.",
+      "beats": "The big claim reads first on empty aqua. The eye drops to the tangerine cloth, then to the many different faces and hands holding it up.",
+      "src": "studio/posters/midday-2026-12-20-v3-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The register fills up",
+      "idea": "A thick investor register lies open, its pages tiled with passport-style portraits. One large page is lifting, so the book reads as a list of people that keeps growing.",
+      "beats": "The claim reads first on the clear backdrop. Then comes the open register, then the surprise that every entry on its pages is a person.",
+      "src": "studio/posters/midday-2026-12-20-v3-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 1.3
+     }
+    },
+    "tokens": {
+     "input": 2,
+     "output": 9252,
+     "cache_read": 0,
+     "cache_write": 12497,
+     "total": 21751
+    },
+    "minutes": 1.3,
+    "failovers": 0,
+    "finished": "2026-12-25T19:24:21+00:00",
+    "kind": "midday"
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: cover animation",
+    "Pending review: visual freshness",
+    "Refused: Artwork 60/40",
+    "art or engine: Artwork 60/40 · artwork share 30% of the last 10 posts (want ≥ 60%): this post takes a bookmark picture (74 unused; schedule.py art taste/auto/choose → art use)"
+   ]
+  },
+  {
    "slug": "evening-2026-12-19-v2",
    "kind": "carousel",
    "title": "Patanjali Foods pauses its ₹965-crore buyback",
@@ -1198,118 +1226,6 @@
     "kind": "evening",
     "total_pct": 2.0,
     "runs": 2
-   }
-  },
-  {
-   "slug": "midday-2026-12-20-v3",
-   "kind": "carousel",
-   "title": "NSE crosses 14 crore investors",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v3/01.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v3/out/01.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v3/02.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v3/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v3/03.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v3/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v3/04.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v3/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v3/05.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v3/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v3/06.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v3/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v3/07.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v3/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v3/08.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v3/out/08.png"
-    }
-   ],
-   "caption": "The number of people who register to trade and the number of accounts they open tell different stories.",
-   "rendered": "2026-12-25T19:32:41Z",
-   "created": "2026-12-25T18:14:01Z",
-   "postDate": "2026-12-20",
-   "coverOptions": {
-    "poster": "midday-2026-12-20-v3-cover",
-    "chosen": "a",
-    "why": "Option a shows the news at a glance: a great many people holding one thing together. It has the larger claim, a clear empty field for the type and one big, simple cloth movement. Option c is a sound literal backup, but its small portraits are harder to read on a phone and riskier to render cleanly.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "Many hands, one cloth",
-      "idea": "A dense crowd of ordinary Indians holds one enormous tangerine cloth over their heads. The cloth is the market they share, and the crowd is the news: 14 crore registered investors.",
-      "beats": "The big claim reads first on empty aqua. The eye drops to the tangerine cloth, then to the many different faces and hands holding it up.",
-      "src": "studio/posters/midday-2026-12-20-v3-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The register fills up",
-      "idea": "A thick investor register lies open, its pages tiled with passport-style portraits. One large page is lifting, so the book reads as a list of people that keeps growing.",
-      "beats": "The claim reads first on the clear backdrop. Then comes the open register, then the surprise that every entry on its pages is a person.",
-      "src": "studio/posters/midday-2026-12-20-v3-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: cover animation",
-    "Pending review: visual freshness",
-    "Refused: Header contrast (pixels)",
-    "layout: still open: ✗ Header contrast (pixels)"
-   ],
-   "cost": {
-    "session_pct": 1.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 1.0,
-      "weekly_pct": 0.0,
-      "minutes": 1.3
-     }
-    },
-    "tokens": {
-     "input": 2,
-     "output": 9252,
-     "cache_read": 0,
-     "cache_write": 12497,
-     "total": 21751
-    },
-    "minutes": 1.3,
-    "failovers": 0,
-    "finished": "2026-12-25T19:24:21+00:00",
-    "kind": "midday"
    }
   },
   {

@@ -2758,17 +2758,6 @@
  ],
  "Header contrast (pixels)": [
   {
-   "post": "midday-2026-12-19",
-   "kind": "carousel",
-   "at": "2026-12-19T08:54:17Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-19",
    "kind": "carousel",
    "at": "2026-12-19T18:11:15Z",
@@ -2967,6 +2956,19 @@
      "path": "slides[5].medium",
      "from": "document",
      "to": "editor-art"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-20-v3",
+   "kind": "carousel",
+   "at": "2026-12-25T20:53:08Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[0].swipe",
+     "from": null,
+     "to": "False"
     }
    ]
   }

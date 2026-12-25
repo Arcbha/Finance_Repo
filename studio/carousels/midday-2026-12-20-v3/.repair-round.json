@@ -1,33 +1,32 @@
 {
- "at": "2026-12-25T19:32:42+00:00",
- "req": "build-20261226-002826-midday-2026-12-20-v3",
- "attempt": "51835165606.1",
+ "at": "2026-12-25T20:53:08+00:00",
+ "req": "build-20261226-015105-midday-2026-12-20-v3",
+ "attempt": "51845411386.1",
  "asked": false,
  "stages": {
   "render": {
    "status": "done",
    "fixed": [
-    "slide 1: chrome ink #000000 on the header band (10.0:1), footer #000000",
-    "slide 1: chrome ink #000000 on the header band (10.0:1), footer #000000"
+    "slide 1: chrome ink #000000 on the header band (10.0:1), footer left off: no ink reads on the picture there"
    ],
    "left": [
     {
-     "owner": "layout",
+     "owner": "art or engine",
      "slide": null,
-     "what": "still open: ✗ Header contrast (pixels)",
+     "what": "Artwork 60/40 · artwork share 30% of the last 10 posts (want ≥ 60%): this post takes a bookmark picture (74 unused; schedule.py art taste/auto/choose → art use)",
      "drop": []
     }
    ],
    "asked": false,
    "retry": false,
    "seen": {
-    "01.png": "d636212a4603487eac8c57bdda9c2247d178a04307abdffa720b13cf1040a824",
+    "01.png": "92e59638b75c0178d006b9d2d932171aa5bb9441e195c3ffc680d8a5f1a86c43",
     "02.png": "dc17c24df15d9d0b948d5794742c977cc32d0c6533bbc41221acb1236964aee0",
-    "03.png": "5928566777ecaa88c713af5c777312f22cbdfd6cb6317c8d517f911dcf85ae59",
+    "03.png": "8a5cf6d43b3e09eaaa0f276f3e4b6053c8c77384e585b922ae92b55cbc5309ee",
     "04.png": "6b663bf699db6e96914defef2151552b698e007ba442d0f47bd10ad4fcf00004",
     "05.png": "ddb37d447237172e1de0ae8e1f2a776c5b739967ea2d457417af682e1fcf0908",
     "06.png": "429dd0e3eea81948035f14e14297cf6993c34d399708cec2e4481083d798ca1b",
-    "07.png": "b4ef54849b107ea3709486dffde242309ec0e79b66a8a10ecd0987705a23600a",
+    "07.png": "21144cbbf3e6cb85ad6e4c2acb49c5a2fee18003335073e972d2932afae53b3d",
     "08.png": "75353cc5453974818f4540c0e9c5b949d092dca28dadfd3f37dfa1767fa719da"
    },
    "pictures": []
