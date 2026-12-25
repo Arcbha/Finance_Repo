@@ -5,8 +5,8 @@
   "CLOSED": 10,
   "DEFERRED": 4,
   "IMPLEMENTED": 7,
-  "REVIEWED": 1,
-  "SUBMITTED": 7,
+  "REVIEWED": 2,
+  "SUBMITTED": 6,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -524,7 +524,7 @@
    "title": "A true fact is dropped when it uses an article's abbreviation such as NBFCs",
    "area": "engine/fig_meaning.py",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -532,7 +532,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T19:23:40+00:00",
-   "updated_at": "2026-12-25T19:23:40+00:00",
+   "updated_at": "2026-12-25T19:59:49+00:00",
    "revision": 1,
    "key": "f5b1cce79cd820c6",
    "files": {
@@ -549,6 +549,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T19:23:40+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-25T19:59:49+00:00",
+     "by": "account-1"
     }
    ]
   },
