@@ -1,11 +1,11 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 3,
+  "ACCEPTED": 2,
   "ADAPTED": 1,
   "CLOSED": 25,
   "DEFERRED": 6,
-  "IMPLEMENTED": 1,
+  "IMPLEMENTED": 2,
   "REVIEWED": 1,
   "WITHDRAWN": 1
  },
@@ -664,15 +664,17 @@
    "title": "A true fact is dropped when it uses an article's abbreviation such as NBFCs",
    "area": "engine/fig_meaning.py",
    "priority": "P1",
-   "status": "ACCEPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ACCEPTED",
    "reason": "Taken as sent; in PR 693, not merged yet",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    693
+   ],
+   "outcome": "No paid build has used it yet",
    "related": null,
    "submitted_at": "2026-12-25T19:23:40+00:00",
-   "updated_at": "2026-12-25T20:27:42+00:00",
+   "updated_at": "2026-12-25T21:37:58+00:00",
    "revision": 1,
    "key": "f5b1cce79cd820c6",
    "files": {
@@ -698,6 +700,11 @@
     {
      "status": "ACCEPTED",
      "at": "2026-12-25T20:27:42+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-25T21:37:58+00:00",
      "by": "account-1"
     }
    ]

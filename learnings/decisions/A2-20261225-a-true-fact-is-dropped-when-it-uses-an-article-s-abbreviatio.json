@@ -14,6 +14,16 @@
    "key": "f5b1cce79cd820c6",
    "reason": "Taken as sent; in PR 693, not merged yet",
    "finding_commit": "1c3b333b7c1858d46e7f6c5e7fb333a8c8f602dd"
+  },
+  {
+   "at": "2026-12-25T21:37:58+00:00",
+   "status": "IMPLEMENTED",
+   "key": "f5b1cce79cd820c6",
+   "reason": "Taken as sent; error entries E-410 to E-413",
+   "finding_commit": "9d59974238cac0409af0f37ba46aea1e87ff2882",
+   "pr": "693",
+   "commit": "7cf5e92c",
+   "outcome": "No paid build has used it yet"
   }
  ]
 }
