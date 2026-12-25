@@ -1,0 +1,47 @@
+diff --git a/engine/fig_meaning.py b/engine/fig_meaning.py
+index 681dc6a8..ae715eb2 100644
+--- a/engine/fig_meaning.py
++++ b/engine/fig_meaning.py
+@@ -333,6 +333,13 @@ def short_forms(source_text):
+     return out
+ 
+ 
++def plain_short_forms(source_text):
++    """{"NBFC"}: letters the source gives to common words. A fact that uses the letters alone names nobody either:
++    "growth across the NBFCs" kept an owner called NBFC after the source's own bracket lost it (E-370)"""
++    said = {m[2] for m in SHORT_FOR.finditer(source_text) if own_short_form(m) != m[0]}
++    return {x for x in said - MEASURES if x.lower() not in _ALIAS}
++
++
+ OPENS = re.compile(r"(?:(?<=[.!?;] )|^)([A-Z][\w-]*)(?![\w&]| [A-Z])\b", re.M)          # "S&P" is a name, no small "s"
+ 
+ 
+@@ -377,6 +384,8 @@ def backs(fact_text, source_text, skip=None):
+     """a source backs a fact when it prints every figure of the fact saying the same thing (sign, unit, currency, direction),
+     and names whoever the fact's figure belongs to"""
+     fact_text, source_text = str(fact_text or ""), str(source_text or "")
++    for short in plain_short_forms(source_text):
++        fact_text = re.sub(rf"\b{short}s?\b", short.lower(), fact_text)
+     for full, short in short_forms(source_text).items():
+         for name in (full, re.sub(r"\s+(?:Limited|Ltd\.?)$", "", full)):       # a post writes "Hindustan Aeronautics", without "Limited"
+             fact_text, source_text = fact_text.replace(name, short), source_text.replace(name, short)
+diff --git a/engine/test_fig_meaning.py b/engine/test_fig_meaning.py
+index ec55e25f..1427938c 100644
+--- a/engine/test_fig_meaning.py
++++ b/engine/test_fig_meaning.py
+@@ -153,3 +153,15 @@ def test_an_abbreviation_of_common_words_owns_no_figure():
+ def test_a_whole_number_of_trillions_is_a_figure_to_check():
+     import fact_pack
+     assert ("5", "trillion") in fact_pack.norm_figs("The RBI injected nearly 5 trillion rupees.")
++
++
++def test_letters_the_article_gives_to_common_words_own_no_figure_in_the_fact_either():
++    """midday-2026-12-17-v2: since E-370 the article's own "(NBFCs)" was nobody's name, but the fact's bare "NBFCs" still was, and a fact
++    that repeats the article was dropped"""
++    source = ("Global investment firm JPMorgan has warned on gold loans. JPMorgan expects gold AUM growth across the non-banking financial "
++              "companies (NBFCs) under its coverage to moderate to 3% quarter-on-quarter in Q3 FY27, compared with 10% in the first half.")
++    assert fm.backs("JPMorgan expects gold AUM growth across the NBFCs under its coverage to moderate to 3% quarter-on-quarter in Q3 FY27, "
++                    "compared with 10% in the first half.", source)
++    assert not fm.backs("JPMorgan expects gold AUM growth across the NBFCs under its coverage to moderate to 4% quarter-on-quarter.", source)
++    assert not fm.backs("Muthoot expects NBFCs to raise ₹275 crore.", "AGI Infra raised ₹275 crore. Non-banking financial companies (NBFCs) lend.")
++    assert fm.plain_short_forms("the Reserve Bank of India (RBI) and foreign portfolio investors (FPIs)") == set()
