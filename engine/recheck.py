@@ -147,7 +147,7 @@ def parts(slug, job, attached):
     def rel(p):
         return str(Path(p).relative_to(ROOT))
     how = ", attached above." if attached else " (Read each file, no other until told):\n" + "\n".join(f"- {rel(frames[i])}" for i in n)
-    first = READ.format(total=len(frames), these=these, how=how, others=words(slug, n),
+    first = reviewer_words.reader(READ, slug).format(total=len(frames), these=these, how=how, others=words(slug, n),
                         after="Reply with " if attached else "Your answer starts with this reading: ")
     shown = [(f"Slide {i}", frames[i]) for i in n]
     rest, more, keys = "", [], ["desk"]
