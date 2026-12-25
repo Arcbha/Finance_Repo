@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-orders-for-pictures-of-people-do-not-say-that-the-scene-is-i",
+ "history": [
+  {
+   "at": "2026-12-25T22:18:01+00:00",
+   "status": "VERIFIED",
+   "main_commit": "0c199afbc03753201effdd15d5ed7a250d6723b8",
+   "reason": "Run on 113 actual saved picture orders from December: 16 get the India line, among them slides 2, 3, 4, 6 and 7 of the affected post, whose slide 6 the review refused. Two of the 16 are doubtful, because the slide is about a foreign company and names no country: Accenture's consulting office (premarket-2026-12-18-v2 slide 3) and Biolab Farma's factory (midday-2026-12-20-v2 slide 6). The line is added when words are written, not at the purchase. Not proven: that the image model follows it; no picture was bought. Measured token saving: none.",
+   "after": 4
+  }
+ ]
+}

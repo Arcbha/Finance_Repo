@@ -3,10 +3,10 @@
  "totals": {
   "CLOSED": 25,
   "DEFERRED": 6,
-  "IMPLEMENTED": 3,
+  "IMPLEMENTED": 2,
   "REVIEWED": 1,
   "SUBMITTED": 1,
-  "VERIFIED": 5,
+  "VERIFIED": 6,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -1540,8 +1540,8 @@
    "title": "Orders for pictures of people do not say that the scene is in India",
    "area": "engine/slide_build.py (clean_art)",
    "priority": "P2",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ADAPTED",
    "reason": "Own wording of the rule (E-420): the place line is added when an order has people and names no place, unless the order or the slide's words name another country. It goes in when the words are written, so no bought picture changes",
    "prs": [
@@ -1550,7 +1550,7 @@
    "outcome": "Whether the image model follows it is not measured yet",
    "related": null,
    "submitted_at": "2026-12-25T22:03:45+00:00",
-   "updated_at": "2026-12-25T22:16:35+00:00",
+   "updated_at": "2026-12-25T22:18:01+00:00",
    "revision": 1,
    "key": "baeed3c30f46a9b3",
    "files": {},
@@ -1579,6 +1579,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-25T22:16:35+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-25T22:18:01+00:00",
+     "by": "account-2"
     }
    ]
   },
