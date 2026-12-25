@@ -88,3 +88,8 @@ def test_a_reviewers_line_is_held_to_the_same_period():
     s = {"heading": "Vedanta Aluminium Metal falls", "dek": "Shares are down 33% this year.", "fact": YTD}
     assert "since listing" in repair.meaning_problem(s, {"dek": "Shareholders who bought at listing on 15 June 2026 are down 33%."}, [YTD])
     assert not repair.meaning_problem(s, {"dek": "The stock has lost 33% this year."}, [YTD])
+
+
+def test_the_buyers_company_stays_in_the_sentence():
+    said = claims.right_span("Vedanta Aluminium shareholders who bought at listing are down 33%.", [YTD])
+    assert said == "For Vedanta Aluminium shareholders, the stock is down 33% this year."

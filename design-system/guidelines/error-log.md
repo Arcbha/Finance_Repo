@@ -2646,6 +2646,17 @@ look A was all that was left.
 - Pre-market drafts follow the same rule where an article's own figure is accepted. On seven saved pre-market posts eleven more facts pass, none is lost.
 - Account 2's review (25 December): a weekday is the one in the week up to the article, never the next; a rumour, a denial or a refusal does not confirm an approval; buyer and seller may not change places, in facts with a figure too (`fact_pack.swapped`). No saved fact changes its status.
 
+## E-323 · 2026-12-25 · Code's own wording cut a company out of its sentence
+- Symptom: "Indian Oil shareholders must hold the share by 30 December" was printed as "Indian Oil the record date is 30 December". Where the slide named its affected group only there, the plan was sent back as well. Found by Account 2 (patch 14); Monday's top story is next week's record dates.
+- Cause: the correction in event_words.fix replaced from the word "shareholders" on, without reading who stood before it. Two others had the same fault: "Indian Oil raises prices" became "Indian Oil could raise prices", and "Vedanta shareholders who bought at listing" lost its company in claims.right_span.
+- Rule: code replaces a clause only when it has read its whole subject, and the new wording keeps the company and the slide's affected group. A clause it can't read whole goes to the writer with the reason.
+- Check: engine/test_event_words.py, engine/test_change_period.py, case R71.
+
+## E-324 · 2026-12-25 · A close dated on a holiday passed as a fact
+- Symptom: an article of Thursday 24 December, 18:13, says the rupee "closed at 92.93 per dollar on Friday". Friday was a holiday, and the fact check answered OK because the article says so. Found by Account 2.
+- Cause: a fact's day was only compared with its article, never with the trading calendar.
+- Rule: a price closes, opens or moves only on a day the market traded, and never after its article came out. Where the article's own time shows which session had just ended, code puts that day in. Otherwise the fact is held ("market_shut").
+- Check: engine/test_session_day.py, case R72. On every article saved in the studio the rule changes no true sentence.
 ## E-331 · 2026-12-25 · A validation story could start without its switches
 - Symptom: Account 2 found premarket-2026-12-28-v2 (V1 story 4) in none of the switch lists. engine/enrol.py copies settings only to a live date, never a -v2 copy, so the paid build would have run the old planner path.
 - Cause: being a validation story was a promise in the status file, not something the build checked. test_validation_set only checks the slugs already declared.
