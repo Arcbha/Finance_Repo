@@ -1,0 +1,25 @@
+{
+ "inputs": "actual saved facts and articles, 16 posts",
+ "saved_facts": 191,
+ "accepted_before": 165,
+ "refused_though_one_cited_article_prints_every_figure": 13,
+ "altered_owner": {
+  "inputs": "actual facts with the opening name replaced (synthetic alteration)",
+  "altered": 88,
+  "accepted": 18,
+  "same_owner_or_neutral": 4,
+  "wrong_owner_accepted": 14
+ },
+ "rejected_experiment": {
+  "change": "lower-case sentence openers that the saved articles also write in small letters",
+  "accepted_true_facts": [
+   165,
+   167
+  ],
+  "one_word_swaps_accepted": [
+   "224 of 403",
+   "236 of 407"
+  ],
+  "verdict": "not proposed: 2 true facts gained, 14 new false acceptances"
+ }
+}

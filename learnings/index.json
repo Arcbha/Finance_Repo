@@ -3,7 +3,7 @@
  "totals": {
   "ADAPTED": 2,
   "REVIEWED": 1,
-  "SUBMITTED": 1
+  "SUBMITTED": 2
  },
  "findings": [
   {
@@ -155,7 +155,35 @@
      "by": "account-2"
     }
    ]
+  },
+  {
+   "id": "A2-20261225-the-figure-check-takes-a-nearby-capitalised-word-as-the-owne",
+   "title": "The figure check takes a nearby capitalised word as the owner",
+   "area": "engine/fig_meaning.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-25T18:04:38+00:00",
+   "updated_at": "2026-12-25T18:04:38+00:00",
+   "revision": 1,
+   "key": "48c2dda17f983c01",
+   "files": {
+    "benchmarks": [
+     "benchmarks/A2-20261225-the-figure-check-takes-a-nearby-capitalised-word-as-the-owne/ownership_results.json"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-25T18:04:38+00:00",
+     "by": "account-2"
+    }
+   ]
   }
- ],
- "assignments": []
+ ]
 }
