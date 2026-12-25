@@ -22,7 +22,7 @@ import os
 import re
 import sys
 import time
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -283,6 +283,72 @@ DATE = re.compile(r"\b(?:(\d{1,2})(?:st|nd|rd|th)?\s+(Jan|Feb|Mar|Apr|May|Jun|Ju
                   r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:uary|ruary|ch|il|e|y|ust|t|tember|ober|ember)?\.?\s+(\d{1,2})(?:st|nd|rd|th)?)\b", re.I)
 
 
+WEEK = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+MONTHS = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
+NUMERIC_DATE = re.compile(r"\b(\d{1,2})[/.-](\d{1,2})[/.-](?:20)?\d{2}\b|\b20\d{2}-(\d{2})-(\d{2})\b")
+WEEKDAY = re.compile(r"\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?:day|sday|nesday|rsday|urday)?,?\s+(?:(\d{1,2})(?:st|nd|rd|th)?\s+(" + MONTH + r")|(" + MONTH
+                     + r")\s+(\d{1,2})),?(?:\s+(20\d{2}))?\b", re.I)
+SPAN = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?\s?(?:[-–,&]|to|and)\s?(\d{1,2})(?:st|nd|rd|th)?\s+(" + MONTH + r")\b|\b(" + MONTH
+                  + r")\s+(\d{1,2})(?:st|nd|rd|th)?\s?(?:[-–,&]|to|and)\s?(\d{1,2})\b(?!\s?(?:%|crore|lakh|million|billion))", re.I)
+YEAR_OF = re.compile(r"\bFY\s?(?:20)?(\d{2})(?:[-–/](\d{2}))?\b|\b20(\d{2})[-–/](\d{2})\b|\b(?:financial|fiscal)(?: year)? (?:20)(\d{2})\b(?![-–/])", re.I)
+
+
+def published(source):
+    m = re.search(r"^(\d{4}-\d{2}-\d{2})", source.partition("\n")[2]) if source.startswith("# ") else None
+    try:
+        return date.fromisoformat(m[1]) if m else None
+    except ValueError:
+        return None
+
+
+def days_in(text):
+    got = {(int(a or d), (b or c).lower()) for a, b, c, d in DATE.findall(text)}
+    for a, b, m, n, c, d in SPAN.findall(text):
+        got |= {(int(x), (m or n)[:3].lower()) for x in (a or c, b or d)}
+    for d, m, m2, d2 in NUMERIC_DATE.findall(text):
+        if 1 <= int(m or m2) <= 12:
+            got.add((int(d or d2), MONTHS[int(m or m2) - 1]))
+    return got
+
+
+def fiscal_years(text):
+    """FY27, FY2027, FY2026-27, 2026-27 and "financial year 2027" are all 27"""
+    return {int(m[2] or m[1] or m[4] or m[5]) for m in YEAR_OF.finditer(text)}
+
+
+def dated_as(text, source):
+    """every day and fiscal year the fact names is the source's: printed there, the day it was published, a weekday it names within a week
+    of that day, or the fiscal year then running. The figures alone were compared, so "On 19 December 2026" passed for the 18th and FY26
+    for FY27. A source without its own date judges by the days it prints, if any"""
+    at = published(source)
+    for w, d, m, m2, d2, y in WEEKDAY.findall(text):               # "Friday, 19 December 2026" is a Saturday
+        try:
+            when = date(int(y) if y else at.year, MONTHS.index((m or m2)[:3].lower()) + 1, int(d or d2)) if y or at else None
+        except ValueError:
+            return False
+        if when and (y or abs((when - at).days) < 150) and WEEK[when.weekday()][:3] != w.lower():
+            return False
+    want, years = days_in(text), fiscal_years(text)
+    if want:
+        have = days_in(source)
+        if not have and not at:                           # nothing to judge the day by
+            return True
+        if at:
+            low = source.lower()
+            near = {at.toordinal() + k for k in range(-7, 8) if k == 0 or WEEK[(at.weekday() + k) % 7] in low
+                    or k == -1 and "yesterday" in low or k == 1 and "tomorrow" in low}
+            have |= {(d.day, MONTHS[d.month - 1]) for d in map(date.fromordinal, near)}
+        if not want <= have:
+            return False
+    if years:
+        have = fiscal_years(source)
+        if at:
+            have.add((at.year + (at.month > 3)) % 100)
+        return years <= have
+    return True
+
+
+
 def dated(text, source):
     """a fact whose only number is a date ("results on 5 February 2027"): one sentence of the source prints every date and at least
     half of the fact's other words"""
@@ -344,6 +410,9 @@ def check(facts, texts, single_source=False, dates=False):
         # (2026-12-18 review: "+5%" was accepted when both sources printed "−5%")
         backing = [sid for sid, t in texts.items() if figs and fig_meaning.backs(f.get("text", ""), t, NOT_FIGURES)]
         cited = list(dict.fromkeys(s for s in f.get("sources") or [] if s in texts))
+        # one article often gives the figure and another the day ("announced on Friday"): any source the row cites may carry the date
+        undated = bool(backing) and not any(dated_as(f.get("text", ""), texts[sid]) for sid in dict.fromkeys([*backing, *cited]))
+        backing = [] if undated else backing
         # Two supplied IDs alone cannot verify prose. Keep it for editorial review.
         if not figs and dates and any(dated(f.get("text", ""), texts[s]) for s in cited):
             backing = [s for s in cited if dated(f.get("text", ""), texts[s])]
@@ -361,6 +430,8 @@ def check(facts, texts, single_source=False, dates=False):
             status, reason = "OK", "article"
         elif backing:
             status, reason = "HOLD", "single_match"
+        elif undated:
+            status, reason = "HOLD", "date_not_in_source"
         else:
             status, reason = "DROPPED", "no_match"
         if status == "OK" and TARGET.search(f.get("text", "")):
@@ -379,6 +450,32 @@ def table(rows, texts_reg):
     lines.append("")
     lines += [f"- {sid} — {u}" for sid, u in url.items() if u]
     return "\n".join(lines) + "\n"
+
+
+def facts_in(text):
+    """the facts of an answer, also of one cut off or broken in one place: its whole facts are kept. It used to raise before the answer was
+    settled, so every retry replayed the same broken answer and stopped again"""
+    from json_mend import mend
+    m = re.search(r"\{.*\}", text, re.S)
+    try:
+        data = json.loads(m.group(0)) if m else {}
+    except ValueError:
+        data = mend(m.group(0)) or {}
+    got = data.get("facts")
+    if not isinstance(got, list):
+        got, read, at = [], json.JSONDecoder(), text.find("{") + 1
+        while (at := text.find("{", at)) >= 0:                  # every "{" after the first opens a fact
+            try:
+                x, at = read.raw_decode(text, at)
+                got.append(x)
+            except ValueError:
+                at += 1
+    out = []
+    for f in got:
+        if isinstance(f, dict) and isinstance(f.get("text"), str) and f["text"].strip():
+            src = f.get("sources")
+            out.append({**f, "sources": [x for x in ([src] if isinstance(src, str) else src if isinstance(src, list) else []) if isinstance(x, str)]})
+    return out
 
 
 def numbered(facts):
@@ -418,7 +515,7 @@ def draft(slug, brief="", quotes=None, single_source=False, least=2):
     import paid_calls                       # a crash between the answer and notes.md replays the saved answer
     r, key, _ = paid_calls.ask(folder(slug), "facts", "deepseek", [SYSTEM, msg], lambda: flash_agent.call(
         [{"role": "user", "content": msg}], SYSTEM, max_tokens=6000, draft_only=True, think=False))
-    text = "".join(b.get("text", "") for b in r.get("content") or [] if b.get("type") == "text")
+    text = json.dumps({"facts": facts_in("".join(b.get("text", "") for b in r.get("content") or [] if b.get("type") == "text"))}, ensure_ascii=False)
     m = re.search(r"\{.*\}", text, re.S)
     data = json.loads(m.group(0)) if m else {}
     rows = check(numbered(data.get("facts")), {k: texts[k] for k in ids}, single_source, dates=least == 1 or slug.startswith("postmarket-"))
@@ -474,11 +571,7 @@ def supplement(slug, links, rows, single_source):
            + "\n\nReturn the JSON object now.")
     r, key, _ = paid_calls.ask(d, "facts-reserve", "deepseek", [SYSTEM, msg], lambda: flash_agent.call(
         [{"role": "user", "content": msg}], SYSTEM, max_tokens=3000, draft_only=True, think=False))
-    m = re.search(r"\{.*\}", "".join(b.get("text", "") for b in r.get("content") or [] if b.get("type") == "text"), re.S)
-    try:
-        got = (json.loads(m.group(0)) if m else {}).get("facts") or []
-    except ValueError:
-        got = []
+    got = facts_in("".join(b.get("text", "") for b in r.get("content") or [] if b.get("type") == "text"))
     paid_calls.settle(d, [key], bool(got))
     top = max([int(re.sub(r"\D", "", x["id"]) or 0) for x in rows], default=0)
     extra = check([{**f, "id": f"F{top + i:02d}"} for i, f in enumerate((f for f in got if isinstance(f, dict)), 1)], new, single_source)
