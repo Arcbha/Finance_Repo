@@ -1,0 +1,355 @@
+{
+ "facts-04f148260ef931376cb7": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T20:08:28+00:00",
+  "req": "build-20261226-002829-evening-2026-12-19-v2",
+  "attempt": "51840667590.1",
+  "reply": {
+   "id": "4d43fd0f-dd10-41be-a5b8-cd695411e4bd",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"facts\":[{\"id\":\"F01\",\"text\":\"Patanjali Foods has put its proposed Rs 965-crore share buyback on hold and will revisit its terms, citing volatility and a decline in the share price.\",\"who\":\"Patanjali Foods shareholders\",\"sources\":[\"S01\",\"S02\"],\"why\":\"The buyback committee and board cited volatility and a decline in the share price.\",\"background\":\"Patanjali Foods is an Indian packaged foods company; the buyback was approved on 16 December 2026.\",\"compare\":\"The Rs 965-crore buyback approved on 16 December 2026\"},{\"id\":\"F02\",\"text\":\"On 16 December 2026, Patanjali Foods' board approved a buyback of fully paid-up equity shares of face value Rs 2 each at a maximum price of Rs 400 per share, through the open market route on the BSE and the National Stock Exchange.\",\"who\":\"Patanjali Foods shareholders\",\"sources\":[\"S01\",\"S02\"],\"why\":\"\",\"background\":\"Patanjali Foods is an Indian packaged foods company; the buyback was to run on BSE and NSE.\",\"compare\":\"\"},{\"id\":\"F03\",\"text\":\"At the maximum buyback price and size, Patanjali Foods could repurchase up to 2.41 crore equity shares, representing 2.22% of its fully paid-up equity share capital as of 15 December 2026.\",\"who\":\"Patanjali Foods shareholders\",\"sources\":[\"S01\",\"S02\"],\"why\":\"\",\"background\":\"Patanjali Foods is an Indian packaged foods company; the buyback was approved on 16 December 2026.\",\"compare\":\"2.22% of fully paid-up equity share capital as of 15 December 2026\"},{\"id\":\"F04\",\"text\":\"The maximum buyback size of Rs 965 crore represented 9.98% of the aggregate of Patanjali Foods' fully paid-up equity share capital and free reserves, based on its latest audited standalone and consolidated financial statements as of 31 March 2026.\",\"who\":\"Patanjali Foods shareholders\",\"sources\":[\"S01\",\"S02\"],\"why\":\"\",\"background\":\"Patanjali Foods is an Indian packaged foods company; the cap is measured against capital plus free reserves.\",\"compare\":\"9.98% of capital plus free reserves\"},{\"id\":\"F05\",\"text\":\"Under the proposed structure, Patanjali Foods was required to utilise at least 75% of the maximum buyback size, amounting to Rs 723.75 crore, towards the buyback, and at least 40% of the maximum size, or Rs 386 crore, during the initial half of the 66 working days from the opening of the buyback.\",\"who\":\"Patanjali Foods shareholders\",\"sources\":[\"S01\",\"S02\"],\"why\":\"\",\"background\":\"Buyback rules require minimum deployment of the maximum buyback size within set timelines.\",\"compare\":\"The Rs 965 crore maximum buyback size\"},{\"id\":\"F06\",\"text\":\"Patanjali Foods shares settled at Rs 311.40 apiece on the NSE on Friday, 18 December 2026, down 0.51% from the previous close of Rs 313.\",\"who\":\"Patanjali Foods investors\",\"sources\":[\"S01\",\"S02\"],\"why\":\"\",\"background\":\"Patanjali Foods is an Indian packaged foods company; NSE is the National Stock Exchange.\",\"compare\":\"The previous close of Rs 313\"},{\"id\":\"F07\",\"text\":\"Patanjali Foods shares have fallen approximately 44% so far in 2026, according to NSE data.\",\"who\":\"Patanjali Foods investors\",\"sources\":[\"S01\",\"S02\"],\"why\":\"\",\"background\":\"Patanjali Foods is an Indian packaged foods company; the fall is measured on the NSE.\",\"compare\":\"The start of 2026\"},{\"id\":\"F08\",\"text\":\"Patanjali Foods' market capitalisation stood at Rs 33,884 crore.\",\"who\":\"Patanjali Foods investors\",\"sources\":[\"S01\",\"S02\"],\"why\":\"\",\"background\":\"Patanjali Foods is an Indian packaged foods company; market capitalisation is the value of all its shares.\",\"compare\":\"\"},{\"id\":\"F09\",\"text\":\"The promoters, members of the promoter group and persons in control of Patanjali Foods were not eligible to participate in the proposed buyback.\",\"who\":\"Patanjali Foods promoters and shareholders\",\"sources\":[\"S01\",\"S02\"],\"why\":\"\",\"background\":\"Patanjali Foods is an Indian packaged foods company; the proposed buyback was approved on 16 December 2026.\",\"compare\":\"\"},{\"id\":\"F10\",\"text\":\"Patanjali Foods said it will inform the stock exchanges about the date of the board meeting, its outcome and the revised buyback terms in due course.\",\"who\":\"Patanjali Foods shareholders\",\"sources\":[\"S01\",\"S02\"],\"why\":\"\",\"background\":\"Patanjali Foods is an Indian packaged foods company; the board must approve any revised buyback terms.\",\"compare\":\"\"}]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 2611,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 1113,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-ab0082bd13d6c1b591b7": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-25T20:08:35+00:00",
+  "req": "build-20261226-002829-evening-2026-12-19-v2",
+  "attempt": "51840667590.1",
+  "reply": "{\n  \"picks\": [\n    {\"key\": \"F01\", \"why\": \"The pause puts the proposed cash outlay and its terms back in play.\"},\n    {\"key\": \"F03\", \"why\": \"The original share count shows how much of the company the plan could cover.\"},\n    {\"key\": \"F02\", \"why\": \"The old price cap explains why shareholders were never promised that price.\"},\n    {\"key\": \"F09\", \"why\": \"The exclusion tells you which owners could not sell under the proposal.\"},\n    {\"key\": \"F06\", \"why\": \"Friday’s close is the latest market price available on Saturday.\"}\n  ],\n  \"structure\": {\n    \"HOOK\": \"How big was Patanjali Foods’ paused buyback?\",\n    \"LOCK-IN\": {\n      \"type\": \"contrast\",\n      \"text\": \"Its shareholders had a proposed spending limit, not a promise of spending.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [4],\n      \"insight\": \"An open-market price cap limits what the company can pay; it does not fix what a seller receives.\"\n    },\n    \"REHOOK 1\": \"The share count depended on how much the company paid per share.\",\n    \"BODY 2\": {\n      \"slides\": [5, 6],\n      \"insight\": \"The proposal excluded certain owners, and Friday’s traded price was separate from the company’s proposed terms.\"\n    },\n    \"CLOSING\": \"Revised terms will tell shareholders how much cash the company could spend and on what conditions.\",\n    \"CTA\": \"Follow The Rupee Magazine to decode revised buyback terms.\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F01\",\n      \"who\": \"Its shareholders\",\n      \"heading\": \"How big was Patanjali Foods’ paused buyback?\",\n      \"dek\": \"Its shareholders must wait after the Indian packaged foods maker put its plan to repurchase its own shares on hold.\",\n      \"block\": \"para\",\n      \"copy\": [\"The board cited a falling share price and sharp price swings.\"],\n      \"picture\": {\n        \"subject\": \"Unlabelled packaged foods on a production line\",\n        \"kind\": \"product\",\n        \"why\": \"Shows what the company makes without readable packaging.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F01\",\n      \"who\": \"Its shareholders\",\n      \"heading\": \"Patanjali Foods set a ₹965 crore ceiling\",\n      \"dek\": \"Its shareholders had a proposed spending limit, not a promise of spending.\",\n      \"block\": \"para\",\n      \"copy\": [\"The original plan shows how many shares that budget could cover.\"],\n      \"picture\": {\n        \"subject\": \"Indian rupee banknotes with all print out of focus\",\n        \"kind\": \"literal\",\n        \"why\": \"Makes the proposed cash outlay tangible.\"\n      },\n      \"kind\": \"number\",\n      \"openLine\": \"The original plan shows how many shares that budget could cover.\",\n      \"pays\": \"Gives the proposed maximum cash outlay\"\n    },\n    {\n      \"n\": 3,\n      \"component\": \"REHOOK 1\",\n      \"cite\": \"F03\",\n      \"who\": \"shareholders\",\n      \"heading\": \"Patanjali Foods could repurchase 2.41 crore shares\",\n      \"dek\": \"At the proposed maximum price and spend, shareholders could see 2.22% of fully paid shares bought back, using 15 December’s count.\",\n      \"block\": \"para\",\n      \"copy\": [\"The share count depended on how much the company paid per share.\"],\n      \"picture\": {\n        \"subject\": \"A section of identical counters lifted from a larger grid\",\n        \"kind\": \"metaphor\",\n        \"why\": \"Shows a slice being removed from the total without suggesting an exact scale.\"\n      },\n      \"kind\": \"data-art\",\n      \"openLine\": \"The share count depended on how much the company paid per share.\",\n      \"pays\": \"Shows how much of the company the original budget could cover\"\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F02\",\n      \"who\": \"shareholders\",\n      \"heading\": \"Patanjali Foods planned to buy through stock exchanges\",\n      \"dek\": \"Price example: At ₹400 a share, shareholders would get the most allowed under the proposal. Actual trades could go lower.\",\n      \"block\": \"para\",\n      \"copy\": [\"Trading through an exchange did not make every owner eligible to sell into the buyback.\"],\n      \"picture\": {\n        \"subject\": \"A stock exchange trading screen with all text and figures blurred\",\n        \"kind\": \"market\",\n        \"why\": \"Shows where the purchases would have taken place.\"\n      },\n      \"kind\": \"steps\",\n      \"openLine\": \"Trading through an exchange did not make every owner eligible to sell into the buyback.\",\n      \"pays\": \"Explains how the price cap would work in actual trades\"\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F09\",\n      \"who\": \"promoters\",\n      \"heading\": \"Patanjali Foods excluded promoters from the proposal\",\n      \"dek\": \"People who control the company and members of the promoter group could not sell into the buyback either.\",\n      \"block\": \"para\",\n      \"copy\": [\"Friday’s market close gives you a separate price for the shares.\"],\n      \"picture\": {\n        \"subject\": \"Patanjali Foods packaged goods on a factory conveyor with labels turned away\",\n        \"kind\": \"product\",\n        \"why\": \"Identifies the business whose controlling owners were excluded.\"\n      },\n      \"kind\": \"sentence\",\n      \"openLine\": \"Friday’s market close gives you a separate price for the shares.\",\n      \"pays\": \"Names the owners who could not participate\"\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F06\",\n      \"who\": \"shareholders\",\n      \"heading\": \"Patanjali Foods closed at ₹311.40 on Friday\",\n      \"dek\": \"On 18 December, shareholders’ shares finished down 0.51% vs the previous close of ₹313 on the National Stock Exchange.\",\n      \"block\": \"para\",\n      \"copy\": [\"The exchange close was a market price, not a buyback offer.\"],\n      \"picture\": {\n        \"subject\": \"An exchange terminal with a price trace and no legible labels\",\n        \"kind\": \"market\",\n        \"why\": \"Shows a traded price rather than a proposed purchase term.\"\n      },\n      \"kind\": \"chart\",\n      \"pays\": \"Gives the last traded price before the Saturday market break\"\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F01\",\n      \"who\": \"shareholders\",\n      \"heading\": \"Patanjali Foods will revisit the buyback terms\",\n      \"dek\": \"Revised terms will tell shareholders how much cash the company could spend and on what conditions.\",\n      \"block\": \"para\",\n      \"copy\": [\"The pause alone does not change profit from selling packaged foods.\"],\n      \"picture\": {\n        \"subject\": \"An unmarked boardroom table at a packaged foods company\",\n        \"kind\": \"place\",\n        \"why\": \"Focuses on the decision still to be made.\"\n      },\n      \"kind\": \"photo\",\n      \"pays\": \"Separates the next cash decision from Friday’s traded price\"\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F01\",\n      \"who\": \"shareholders\",\n      \"heading\": \"Follow The Rupee Magazine to decode revised buyback terms.\",\n      \"dek\": \"Patanjali Foods shareholders can see which proposed conditions actually change.\",\n      \"picture\": {\n        \"subject\": \"Unlabelled Patanjali Foods packages at the end of a conveyor\",\n        \"kind\": \"product\",\n        \"why\": \"Keeps the final slide tied to the business.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine for buyback price caps.\",\n    \"last\": \"Follow The Rupee Magazine to decode revised buyback terms.\"\n  },\n  \"caption\": \"The Patanjali Foods buyback had a spending limit, but that didn’t mean the company would spend it all.\",\n  \"deep\": {\n    \"lens\": \"sector\",\n    \"shape\": \"zoom\",\n    \"shapeWhy\": \"Open on the full paused proposal, then zoom into its size, trading rules, eligibility and Friday’s price.\",\n    \"companies\": [\"Patanjali Foods\"],\n    \"effect\": {\n      \"slide\": 7,\n      \"text\": \"The pause alone does not change profit from selling packaged foods.\"\n    },\n    \"insight\": {\n      \"line\": \"Its shareholders had a proposed spending limit, not a promise of spending.\",\n      \"slide\": 2\n    },\n    \"dinnerNumber\": {\n      \"text\": \"₹965 crore\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"Price example: At ₹400 a share, shareholders would get the most allowed under the proposal.\",\n      \"slide\": 4\n    },\n    \"screenshot\": {\n      \"slide\": 4,\n      \"why\": \"It names the company and shows why the maximum price was not a guaranteed payout.\"\n    }\n  }\n}"
+ },
+ "plan-a3b33b4008e2bdceeda0": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-25T20:09:35+00:00",
+  "req": "build-20261226-002829-evening-2026-12-19-v2",
+  "attempt": "51840667590.1",
+  "reply": "{\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F01\",\n      \"who\": \"Its shareholders\",\n      \"heading\": \"How big was Patanjali Foods’ paused buyback?\",\n      \"dek\": \"The Indian packaged foods maker planned to buy back its own shares. Its shareholders now have to wait.\",\n      \"block\": \"para\",\n      \"copy\": [\"The board cited a falling share price and sharp price swings.\"],\n      \"picture\": {\n        \"subject\": \"Unlabelled packaged foods on a production line\",\n        \"kind\": \"product\",\n        \"why\": \"Shows what the company makes without readable packaging.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F01\",\n      \"who\": \"Its shareholders\",\n      \"heading\": \"Patanjali Foods set a ₹965-crore ceiling\",\n      \"dek\": \"Its shareholders had a proposed spending limit, not a promise of spending.\",\n      \"block\": \"para\",\n      \"copy\": [\"The original plan shows how many shares that budget could cover.\"],\n      \"picture\": {\n        \"subject\": \"Indian rupee banknotes with all print out of focus\",\n        \"kind\": \"literal\",\n        \"why\": \"Makes the proposed cash outlay tangible.\"\n      },\n      \"kind\": \"number\",\n      \"openLine\": \"The original plan shows how many shares that budget could cover.\",\n      \"pays\": \"Gives the proposed maximum cash outlay\"\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F09\",\n      \"who\": \"promoters\",\n      \"heading\": \"Patanjali Foods excluded promoters from the proposal\",\n      \"dek\": \"Promoter group members and anyone in control of the company couldn't sell into the buyback either.\",\n      \"block\": \"para\",\n      \"copy\": [\"Friday’s market close gives you a separate price for the shares.\"],\n      \"picture\": {\n        \"subject\": \"Patanjali Foods packaged goods on a factory conveyor with labels turned away\",\n        \"kind\": \"product\",\n        \"why\": \"Identifies the business whose controlling owners were excluded.\"\n      },\n      \"kind\": \"sentence\",\n      \"openLine\": \"Friday’s market close gives you a separate price for the shares.\",\n      \"pays\": \"Names the owners who could not participate\"\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F06\",\n      \"who\": \"shareholders\",\n      \"heading\": \"Patanjali Foods closed at ₹311.40 on Friday\",\n      \"dek\": \"On 18 December, shareholders’ shares fell 0.51% vs the previous close of ₹313.\",\n      \"block\": \"para\",\n      \"copy\": [\"The National Stock Exchange close was a market price, not a buyback offer.\"],\n      \"picture\": {\n        \"subject\": \"An exchange terminal with a price trace and no legible labels\",\n        \"kind\": \"market\",\n        \"why\": \"Shows a traded price rather than a proposed purchase term.\"\n      },\n      \"kind\": \"chart\",\n      \"pays\": \"Gives the last traded price before the Saturday market break\"\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F05\",\n      \"who\": \"shareholders\",\n      \"heading\": \"Patanjali Foods must meet spending rules for a buyback\",\n      \"dek\": \"Any revised budget would tell shareholders what the minimum spend is based on.\",\n      \"block\": \"para\",\n      \"copy\": [\"Buyback rules require the company to spend a minimum portion of its budget within set timelines.\"],\n      \"picture\": {\n        \"subject\": \"An unmarked boardroom table at a packaged foods company\",\n        \"kind\": \"place\",\n        \"why\": \"Shows where the company would consider a revised budget.\"\n      },\n      \"kind\": \"photo\",\n      \"pays\": \"Distinguishes the market price from the spending rules any revised plan would face\"\n    }\n  ],\n  \"deep\": {\n    \"lens\": \"sector\",\n    \"shape\": \"zoom\",\n    \"shapeWhy\": \"Open on the full paused proposal, then zoom into its size, trading rules, eligibility and Friday’s price.\",\n    \"companies\": [\"Patanjali Foods\"],\n    \"effect\": {\n      \"slide\": 7,\n      \"text\": \"Buyback rules require the company to spend a minimum portion of its budget within set timelines.\"\n    },\n    \"insight\": {\n      \"line\": \"Its shareholders had a proposed spending limit, not a promise of spending.\",\n      \"slide\": 2\n    },\n    \"dinnerNumber\": {\n      \"text\": \"₹965-crore\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"Price example: At ₹400 a share, shareholders would get the most allowed under the proposal.\",\n      \"slide\": 4\n    },\n    \"screenshot\": {\n      \"slide\": 4,\n      \"why\": \"It names the company and shows why the maximum price was not a guaranteed payout.\"\n    }\n  }\n}"
+ },
+ "slides-f9b37cf78ca902be9dec": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T20:10:10+00:00",
+  "req": "build-20261226-002829-evening-2026-12-19-v2",
+  "attempt": "51840667590.1",
+  "reply": [
+   {
+    "2": {
+     "layout": "quote-portrait",
+     "kicker": "Buyback on hold",
+     "heading": "Patanjali Foods set a ₹965-crore ceiling",
+     "dek": "Its shareholders had a proposed spending limit, not a promise of spending.",
+     "block": "para",
+     "copy": [
+      "The packaged foods company put its planned buyback on hold and will revisit the terms.",
+      "Withdrawal followed volatility and a decline in the share price since the plan won approval on 16 December."
+     ],
+     "answers": {
+      "what": "Patanjali Foods put its proposed ₹965-crore buyback on hold and will revisit terms.",
+      "why": "Cited volatility and a decline in the share price.",
+      "care": "Shareholders waiting to sell into the buyback face uncertainty on price and timing.",
+      "compared_with": "The ₹965-crore buyback approved on 16 December 2026",
+      "fact": "F01"
+     },
+     "picture": {
+      "subject": "Patanjali Foods shop shelves stacked with packaged foods",
+      "kind": "product",
+      "why": "The packaged foods company whose buyback has stalled is the retailer readers know, and the shelves make the Rs 965-crore plan concrete.",
+      "medium": "clean editorial still-life, natural daylight"
+     },
+     "art": "A row of grocery store shelves stocked with packets of biscuits, noodles and cooking oil; warm afternoon light falls from a side window, wood floor below, shot close at eye level; no labels, no words, no logos.",
+     "motif": "A sealed packet with a question mark stitched in thread"
+    },
+    "3": {
+     "layout": "diagonal",
+     "kicker": "How many shares",
+     "heading": "Patanjali Foods could repurchase 2.41 crore shares",
+     "dek": "Shareholders could see 2.22% of fully paid shares bought back, using 15 December’s count.",
+     "block": "para",
+     "copy": [
+      "At the board’s maximum price, that is the buyback’s size.",
+      "The percentage counts shares, not the value of anyone’s spending."
+     ],
+     "answers": {
+      "what": "At the maximum buyback price and size, Patanjali Foods could repurchase up to 2.41 crore equity shares.",
+      "why": null,
+      "care": "It shows shareholders how large the buyback was meant to be.",
+      "compared_with": "Fully paid-up equity share capital as of 15 December 2026, making up 2.22%",
+      "fact": "F03"
+     },
+     "picture": {
+      "subject": "Patanjali Foods biscuits and snacks on a kitchen counter",
+      "kind": "product",
+      "why": "The products Patanjali Foods sells are the company behind the share count, and a close-up gives the number a face.",
+      "medium": "editorial food still-life, soft daylight"
+     },
+     "art": "A kitchen counter with a bowl of wheat flour, a packet of biscuits and a bottle of mustard oil; soft daylight from the left, marble slope below; top three-quarter view; no packaging text, no logos.",
+     "motif": "A circle of dots with a few missing"
+    },
+    "4": {
+     "layout": "stack-bottom",
+     "kicker": "The ₹400 cap",
+     "heading": "Patanjali Foods planned to buy through stock exchanges",
+     "dek": "Price example: At ₹400 a share, shareholders would get the most allowed under the proposal. Actual trades could go lower.",
+     "block": "para",
+     "copy": [
+      "Patanjali Foods intended to buy on BSE and NSE through the stock market.",
+      "That method means trades at market prices under the cap."
+     ],
+     "answers": {
+      "what": "On 16 December 2026, the board approved a buyback of equity shares of face value ₹2 at a maximum price of ₹400 per share.",
+      "why": null,
+      "care": "Shareholders selling in the buyback would receive no more than ₹400 a share under the terms.",
+      "compared_with": null,
+      "fact": "F02"
+     },
+     "picture": {
+      "subject": "Trading screen on a BSE and NSE exchange hall floor",
+      "kind": "market",
+      "why": "The open-market route on the BSE and NSE is where the share purchase would happen.",
+      "medium": "editorial photo, wide-angle"
+     },
+     "art": "Rows of trading desks in an exchange hall with monitors showing uncaptioned charts, cold blue light overhead, a polished floor leading toward a glass wall; sea of green and red flashes; no readable tickers or logos.",
+     "motif": "A price tag with a hard ceiling line"
+    },
+    "5": {
+     "layout": "annotated-object",
+     "kicker": "Promoters kept out",
+     "heading": "Patanjali Foods excluded promoters from the proposal",
+     "dek": "Promoter group members and anyone in control of the company couldn't sell into the buyback either.",
+     "block": "para",
+     "copy": [
+      "Promoters are the people who founded or run the company.",
+      "The rule leaves the buyback to public shareholders and passes up the promoter group’s holdings."
+     ],
+     "answers": {
+      "what": "Promoters, promoter group members and persons in control of Patanjali Foods were not eligible to participate in the proposed buyback.",
+      "why": null,
+      "care": "Promoter-held shares stay untouched, so the buyback would go to public shareholders.",
+      "compared_with": null,
+      "fact": "F09"
+     },
+     "picture": {
+      "subject": "Patanjali Foods factory line packing biscuits and flour",
+      "kind": "place",
+      "why": "The company behind the buyback is the plant and the products it makes, and a side view invites labels.",
+      "medium": "editorial reportage photo, factory interior"
+     },
+     "art": "A side view, across the workbench of a biscuit making line, of a worker in white gloves and a hairnet lifting a tray out of the oven; warm fluorescent ceiling lights, metal floor; slightly behind the worker a line of silver tins, no branding, no words anywhere.",
+     "motif": "Two outlines turned away from a central circle"
+    },
+    "6": {
+     "layout": "split-horizontal",
+     "kicker": "Friday’s close",
+     "heading": "Patanjali Foods closed at ₹311.40 on Friday",
+     "dek": "On 18 December, shareholders’ shares fell 0.51% vs the previous close of ₹313.",
+     "block": "para",
+     "copy": [
+      "The decline is from Thursday’s ₹313 close.",
+      "The company called that weakness a reason for the hold."
+     ],
+     "answers": {
+      "what": "Patanjali Foods shares settled at ₹311.40 apiece on the NSE on Friday, 18 December 2026.",
+      "why": null,
+      "care": "Shareholders see the dip that the company cited for the hold.",
+      "compared_with": "Previous close of ₹313, a 0.51% drop",
+      "fact": "F06"
+     },
+     "picture": {
+      "subject": "Indian stock market screen with a single share line",
+      "kind": "market",
+      "why": "The falling share price is the number the company blamed for the hold.",
+      "medium": "editorial photo, close-up"
+     },
+     "art": "A broker’s monitor in an uneventful office showing a single descending price line graph, early morning light, desk keyboard and a chai glass at the edge; tilt-shift close-up, no numerals or company logos.",
+     "motif": "A jagged line sloping down over soft grey"
+    },
+    "7": {
+     "layout": "centered-poster",
+     "kicker": "What comes next",
+     "heading": "Patanjali Foods must meet spending rules for a buyback",
+     "dek": "Any revised budget would tell shareholders what the minimum spend is based on.",
+     "block": "para",
+     "copy": [
+      "The rules tied to the old budget no longer bind.",
+      "Watch for the new size, price and dates."
+     ],
+     "answers": {
+      "what": "The buyback rules attached to the proposed budget required at least 75% of the maximum size to be spent, and 40% within the first half of the 66 working days.",
+      "why": "The company has now put the buyback on hold, so any revived terms will set new minimums.",
+      "care": "Shareholders should wait for the revised terms to see how much, when and at what price the company has committed to spend.",
+      "compared_with": null,
+      "fact": "F05"
+     },
+     "picture": {
+      "subject": "Patanjali Foods grocery aisle end cap with cooking oil and flour",
+      "kind": "product",
+      "why": "The company whose spending rules come next is the grocery aisle where its products sit.",
+      "medium": "editorial still-life"
+     },
+     "art": "A supermarket end-cap display of polished stainless pots of oil beside stacked bags of flour and pulses, clean neutral background, soft studio light from the right, light floor below; no price tags, no letters on labels, no logos.",
+     "motif": "An hourglass mid-turn with the sand line"
+    }
+   },
+   {
+    "input_tokens": 2341,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 2121,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-1f98b790ddfdc795c1cb": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T20:10:34+00:00",
+  "req": "build-20261226-002829-evening-2026-12-19-v2",
+  "attempt": "51840667590.1",
+  "reply": [
+   {
+    "2": {
+     "copy": [
+      "The buyback committee and board cited volatility and a decline in the share price, and will revisit the terms."
+     ]
+    },
+    "3": {
+     "copy": [
+      "At the board’s maximum price, that is the buyback’s size.",
+      "The percentage measures the share count."
+     ]
+    },
+    "6": {
+     "copy": [
+      "The decline is from Thursday’s close.",
+      "The company cited weakness as a reason for the hold."
+     ]
+    }
+   },
+   {
+    "input_tokens": 1598,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 127,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "creative-be4521bd5dd2e26c6c3d": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2026-12-25T20:10:55+00:00",
+  "req": "build-20261226-002829-evening-2026-12-19-v2",
+  "attempt": "51840667590.1",
+  "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"Patanjali Foods closed at ₹311.40 on 18 December, down 0.51% on the day and about 44% lower so far in 2026. The mood is a wait, not a crash, so the field is calm and only the falls turn raspberry.\",\"news\":\"The proposed ₹965-crore buyback is on hold and its terms will be revisited.\",\"brand\":\"Editor bookmark 20261128-191440-shots-10 lends its storybook drawing, fine contour lines and quiet human scale. Its earthy colours are left behind.\",\"sector\":\"Packaged foods and grocery shopping: tangerine is the shopping bag, used as object paint only.\",\"moment\":\"Evening edition, shown as clear, cool, even light. No dusk gradient and no dark ground.\",\"hook_word\":\"'pauses' in raspberry on aqua, about 5.3:1; the rest of the claim in plum ink, about 11:1.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0583\",\"p0464\"],\"how\":\"p0583: the aqua is deepened and greyed to A9E6E8 for the cover field, and its pink is pushed to lilac for the alternate cover and inner slides. p0464: the salmon orange is warmed to F7894A for the bag. Plum ink, raspberry and deep teal are added for legible type.\"},\"theme\":\"aqua-wait-tangerine-bag\",\"accent\":\"#F7894A\",\"accent_text\":\"#A3195B\",\"accent_hi\":\"#D6337F\",\"counter\":\"#0B6B62\",\"counter_text\":\"#0B6B62\",\"counter_hi\":\"#12897D\",\"gain\":\"#0B6B62\",\"loss\":\"#A3195B\",\"ground\":[\"#F7FCFC\",\"#D9F3F3\",\"#F1E6F5\"],\"base\":\"#F7FCFC\",\"type\":\"#2A1B3D\",\"type_soft\":\"#574A6B\",\"scrim\":\"rgba(247,252,252,0.92)\",\"hairline\":\"rgba(42,27,61,0.16)\",\"roles\":{\"aqua\":{\"hex\":\"#A9E6E8\",\"role\":\"Cover a field: the flat, empty wall behind the bag. Plum ink reads at about 11:1.\"},\"lilac\":{\"hex\":\"#DCCBF0\",\"role\":\"Cover c field: the seamless studio backdrop. Plum ink reads at about 10:1.\"},\"tangerine\":{\"hex\":\"#F7894A\",\"role\":\"Object paint only: the shopping bag, the purse and small echoes of them. Never text.\"},\"raspberry\":{\"hex\":\"#A3195B\",\"role\":\"The tension word and every fall as text (0.51% on the day, about 44% in 2026).\"},\"teal\":{\"hex\":\"#0B6B62\",\"role\":\"Plan figures and rules as text: the ceiling, the maximum price and the minimum spend.\"}},\"chromeColors\":{\"swipe\":\"#2A1B3D\",\"wordmark\":\"#2A1B3D\",\"date\":\"#2A1B3D\",\"note\":\"Plum ink chrome on every slide, with no box behind Swipe.\"},\"explainer\":{\"ground\":[\"#F7FCFC\",\"#D9F3F3\"],\"type\":\"#2A1B3D\",\"type_soft\":\"#574A6B\",\"accent_role\":\"A3195B for falls and the pause\",\"counter_role\":\"0B6B62 for plan figures and rules\",\"hairline\":\"rgba(42,27,61,0.16)\"},\"seedream\":\"Contemporary storybook editorial illustration, fine plum contour lines, flat gouache colour with light paper grain, clear aqua field, one tangerine hero object, small lilac and raspberry accents, even cool light, generous empty space, no text, no letters, no logos\",\"seedream_c\":\"Real studio still-life photograph, seamless lilac backdrop, one large tangerine fabric object, polished steel, soft directional light, crisp cloth texture, clean contact shadow, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#A9E6E8\",\"accent\":\"#F7894A\"},\"note\":\"Cover a: aqua field, tangerine bag, plum type. Cover c: lilac DCCBF0 field, tangerine purse, plum type.\"},\"2\":{\"palette\":{\"ground\":\"#F7FCFC\",\"accent\":\"#0B6B62\"}},\"3\":{\"palette\":{\"ground\":\"#D9F3F3\",\"accent\":\"#F7894A\"},\"note\":\"The bag returns, open and seen from above.\"},\"4\":{\"palette\":{\"ground\":\"#F1E6F5\",\"accent\":\"#0B6B62\"}},\"5\":{\"palette\":{\"ground\":\"#F7FCFC\",\"accent\":\"#A3195B\"},\"note\":\"Real leader photo in natural colour.\"},\"6\":{\"palette\":{\"ground\":\"#F1E6F5\",\"accent\":\"#A3195B\"}},\"7\":{\"palette\":{\"ground\":\"#D9F3F3\",\"accent\":\"#0B6B62\"}},\"8\":{\"palette\":{\"ground\":\"#F7FCFC\",\"accent\":\"#A3195B\"}}},\"rhythm\":\"1 aqua · 2 paper · 3 pale aqua · 4 lilac · 5 paper · 6 lilac · 7 pale aqua · 8 paper\",\"rejected\":\"Cream and yellow with red (11 December evening), navy and pale blue (11 December midday), mint and leaf green (10 December), dark teal (9 December), and cobalt with peach and pink (16 December) all rest. Saffron as a field was refused as too obvious for this company.\",\"approved\":[\"#2A1B3D\",\"#574A6B\",\"#A9E6E8\",\"#DCCBF0\",\"#F7894A\",\"#A3195B\",\"#D6337F\",\"#0B6B62\",\"#12897D\",\"#F7FCFC\",\"#D9F3F3\",\"#F1E6F5\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The shopping bag on the hook\",\"idea\":\"A buyback is a company going shopping for its own shares. Here the enormous shopping bag has been hung up on a hook, and small shareholders sit below it, waiting.\",\"beats\":\"Read the pause and its size in the claim, see the giant bag hung up unused, then find the tiny people waiting on the bench.\",\"alt\":\"Illustration of a huge tangerine cloth shopping bag hanging from a wall hook while three small people wait on a bench below, against a plain aqua wall.\",\"art\":{\"prompt\":\"Contemporary storybook editorial illustration, vertical 4:5, fine plum contour lines, flat gouache colour with subtle paper grain. A plain, flat, empty aqua wall (#A9E6E8) fills the whole frame. In the lower right, one enormous tangerine cloth shopping bag hangs by its two handles from a single sturdy steel wall hook. The hook sits just below 40 percent of the frame height; the bag fills the right half from there down to about 83 percent of the height, with deep soft folds and a few plain cream paper sheets peeking from its top. At the bottom left, in the lowest quarter, three small anonymous Indian adults in lilac, plum and raspberry everyday clothes sit patiently on a simple long bench, looking up at the bag, tiny beside it. The entire top 40 percent of the frame is completely empty flat aqua. The left side between 40 and 65 percent of the height is also completely empty flat aqua. Even cool light, calm and gently funny. No text, no letters, no numbers, no logos, no watermark\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-10/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"19 December · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Patanjali Foods\",\"*pauses* its\",\"₹965-crore buyback\"],\"x\":60,\"y\":222,\"w\":960,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"The foods maker\",\"planned to buy\",\"back its shares.\",\"Shareholders\",\"now have to wait.\"],\"x\":60,\"y\":560,\"w\":400,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Storybook editorial illustration in gouache with fine contour lines\",\"kept\":\"The drawn line, soft human scale and quiet patience of the bookmark\",\"fresh\":\"A new scene, a giant bag on a hook, and a clear aqua and tangerine palette instead of earth tones\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"None of the offered pictures shows a purchase put on hold. Using one as the base would decorate the news instead of telling it, so the closest drawing language guides a new picture.\",\"taste\":{\"from\":\"20261128-191440-shots-10\",\"took\":\"Storybook figure drawing, fine contour lines, matte colour and an unhurried mood\"}}},\"motion\":{\"action\":\"The large tangerine cloth bag slowly swells along its folds and settles back where it hangs, in one steady repeating breath.\",\"still\":\"The hook, the bench, the people, the aqua wall and all text fields stay still.\"},\"echo\":{\"element\":\"The giant tangerine shopping bag\",\"s3\":\"Lies open on a table, seen from above, with one thin bundle of blank share papers inside.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"The purse tied shut\",\"idea\":\"The buyback budget is a swollen cloth purse on a steel kitchen scale. It has been measured, but a tied ribbon keeps it closed.\",\"beats\":\"See the fat purse on the scale, notice the knot holding it shut, then read who paused what and how large it was.\",\"alt\":\"Studio photograph of a large tangerine fabric purse tied shut with a raspberry ribbon, sitting on a steel kitchen scale against a lilac backdrop.\",\"art\":{\"prompt\":\"Real studio still-life photograph, vertical 4:5, seamless plain lilac backdrop and surface (#DCCBF0). In the upper half of the frame, between 11 and 53 percent of the height and centred, one very large plump tangerine cotton drawstring purse sits on the wide flat pan of a low polished steel kitchen scale with a blank unmarked face. The purse is full and rounded, its neck tied firmly shut with a broad raspberry ribbon in a neat knot. Crisp woven cloth texture, deep soft folds, soft directional light from the left, clean short contact shadow. The entire lower 45 percent of the frame is completely empty smooth lilac. No people, no coins, no text, no letters, no numbers, no logos, no watermark\",\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"19 December · Evening\",\"x\":60,\"y\":752,\"size\":28},\"claim\":{\"lines\":[\"Patanjali Foods\",\"*pauses* its\",\"₹965-crore buyback\"],\"x\":60,\"y\":822,\"w\":960,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"It planned to buy back its own shares.\",\"Its shareholders now have to wait.\"],\"x\":60,\"y\":1146,\"w\":900,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Studio still-life photograph\",\"kept\":\"One bold everyday object on a flat, saturated field\",\"fresh\":\"A tied purse on a kitchen scale, in lilac and tangerine, with the type below the picture\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"The wild option needs a photographed object that says a budget is closed for now, and no offered picture shows that.\",\"taste\":{\"from\":\"20261130-173110-shots-04\",\"took\":\"A single everyday object given full attention on a flat, bright colour field\"}}},\"motion\":{\"action\":\"The plump tangerine purse slowly swells and settles in place on the scale, its folds opening and softening in one steady repeating breath.\",\"still\":\"The scale, the knot, the lilac ground and all text fields stay still.\"},\"echo\":{\"element\":\"The tangerine drawstring purse\",\"s3\":\"Stands untied, seen from the side, as a hand lifts one thin bundle of blank share papers beside it.\"}}],\"chosen\":\"a\",\"why\":\"Option a tells the whole story in one look: shopping for shares, the large size, the pause and the people waiting. Option c shows the closed budget well but leaves the shareholders out.\"},\"strategy\":\"## Idea\\nA buyback is a company shopping for its own shares. Patanjali Foods has hung up the shopping bag, and its shareholders wait below.\\n\\n## Why this picture tells the news\\n- The giant bag gives the size, the hook gives the pause and the bench gives the wait.\\n- The claim replaces the planner's question with what happened and keeps its answer, ₹965 crore, in view.\\n- No offered artwork shows a purchase on hold, so shots-10 lends only its drawing language.\\n\\n## Leader face\\n- Baba Ramdev: use a real, licensed photo on slide 5, never an AI likeness. Record him as leaderFace in carousel.json.\\n- Keep the caption to his name. The verified facts do not state his role or shareholding, so do not imply either.\\n- The cover stays with the bag because the news is the paused plan, not something he said or did.\\n\\n## Palette story\\n- Aqua is the calm wall of waiting; tangerine is the bag and never text.\\n- Raspberry marks the pause and the falls; deep teal marks the plan's figures and rules.\\n- Recent cream, yellow, mint, navy and dark teal grounds rest.\\n\\n## The series\\n- 2: ₹965 crore as the hero figure, with a small tangerine bag-handle detail. Call it a ceiling, not a promise.\\n- 3: The bag returns open, seen from above, with one thin bundle inside: up to 2.41 crore shares, or 2.22%.\\n- 4: Lilac ground, with the ₹400 maximum price in teal. Make clear it was a limit.\\n- 5: Baba Ramdev's real photo beside the promoter exclusion, on clean paper.\\n- 6: ₹311.40 in ink, with the 0.51% fall in raspberry. Keep this slide mostly type.\\n- 7: The minimum-spend rule in teal, using only the verified 75% and ₹723.75 crore figures.\\n- 8: Quiet paper ground, a tangerine accent and the follow line. Do not repeat the cover scene.\"}"
+ },
+ "review-523bb2624b860538e828": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T20:20:16+00:00",
+  "req": "build-20261226-002829-evening-2026-12-19-v2",
+  "attempt": "51840667590.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Patanjali Foods has put on hold its planned buyback of its own shares, worth up to ₹965 crore, and says it will revisit the terms.\",\n \"why\": \"The slides only say the company cited 'weakness' as a reason for the hold, without saying what was weak.\",\n \"soWhat\": \"If I hold the shares, I can't sell into this buyback for now and would have to wait for revised terms, which may or may not change the price or budget.\",\n \"confusions\": [\n  {\"slide\": 2, \"line\": \"Its shareholders had a proposed spending limit, not a promise of spending.\", \"why\": \"Shareholders don't have a spending limit, the company does. I had to guess this means ₹965 crore was the most the company might spend.\"},\n  {\"slide\": 3, \"line\": \"At the board's maximum price, that is the buyback's size.\", \"why\": \"The maximum price has not been stated, and 'that' is unclear. I had to work out that it means the 2.41 crore share count.\"},\n  {\"slide\": 3, \"line\": \"The percentage measures the share count.\", \"why\": \"I couldn't tell what distinction this is making. It seems to mean 2.22% is a share of the number of shares, not of money, but that is a guess.\"},\n  {\"slide\": 3, \"line\": \"Follow The Rupee Magazine for buyback price caps.\", \"why\": \"No price cap has been mentioned or explained, so the line comes out of nowhere.\"},\n  {\"slide\": 4, \"line\": \"Price example: At ₹400 a share, shareholders would get the most allowed under the proposal. Actual trades could go lower.\", \"why\": \"It never plainly says ₹400 is the maximum price. 'Example' makes it sound hypothetical, and 'trades could go lower' doesn't say whether that means the buying price.\"},\n  {\"slide\": 5, \"line\": \"The rule leaves the buyback to public shareholders and passes up the promoter group's holdings.\", \"why\": \"No rule was introduced, since the headline says the company excluded promoters. 'Passes up' is an odd phrase that I had to decode as 'does not buy'.\"},\n  {\"slide\": 6, \"line\": \"Patanjali Foods closed at ₹311.40 on Friday\", \"why\": \"The next line says 'On 18 December' and a later one says the fall is from Thursday's close. I couldn't tell whether ₹311.40 and the 0.51% fall belong to Thursday the 18th or Friday the 19th.\"},\n  {\"slide\": 6, \"line\": \"The company cited weakness as a reason for the hold.\", \"why\": \"It doesn't say weakness in what: the share price, the market or the business. This is the only reason given for the pause.\"},\n  {\"slide\": 7, \"line\": \"Patanjali Foods must meet spending rules for a buyback\", \"why\": \"The spending rules are never stated, so I don't know what the company must do.\"},\n  {\"slide\": 7, \"line\": \"Any revised budget would tell shareholders what the minimum spend is based on.\", \"why\": \"A minimum spend was never introduced, and I couldn't follow what it is 'based on' or why it matters.\"},\n  {\"slide\": 7, \"line\": \"The rules tied to the old budget no longer bind.\", \"why\": \"Neither the rules nor whom they bound has been explained. This also seems to jump from the headline saying rules must be met.\"},\n  {\"slide\": 8, \"line\": \"Patanjali Foods shareholders can see which proposed conditions actually change.\", \"why\": \"It is unclear whether this means the changes can be seen now or in a future post by following the page.\"}\n ],\n \"repeats\": [],\n \"score\": 2}",
+    "{\"freshness\":{\"elements\":[\"large cloth tote bag hanging from a wall hook\",\"three small seated people on a bench looking up at a giant object\",\"painted illustration cover with headline top-left and side text column\",\"looping video cover of a swelling bag\",\"centred rectangular portrait photo above a name caption and headline\",\"tight crop of the cover's bag as a middle picture band\",\"headline and body over a full-width photo band at the foot\",\"trading floor with rows of lit monitors\",\"food factory worker loading a tray into an oven\",\"photo band across the top over the headline\",\"monitor with candlestick chart beside a glass of tea\",\"still life of blank flour sacks, tins and grain bowls\",\"large light-ground picture block paired with bold headline and detail text\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"The hanging bag, waiting bench and photo bands read as a distinct post beside recent ones.\"},\"desk\":{\"figures\":[],\"fixes\":[{\"slide\":6,\"change\":\"Replace the vague 'weakness' with the confirmed reasons, and make the comparison day clear.\",\"set\":{\"body\":[\"Friday’s fall is measured against Thursday’s close.\",\"The company cited volatility and a share price decline for the hold.\"]}},{\"slide\":7,\"change\":\"State the actual minimum spending rules, in past tense because the buyback is on hold.\",\"set\":{\"headline\":\"Patanjali Foods had to spend at least ₹723.75 crore\",\"dek\":\"For shareholders, that was 75% of the proposed maximum buyback size.\",\"body\":[\"At least ₹386 crore, or 40%, was due in the first half of the buyback period.\"]}},{\"slide\":4,\"change\":\"Say plainly that ₹400 was the maximum buying price.\",\"set\":{\"dek\":\"Under the proposal, shareholders could get at most ₹400 a share. Actual buying prices could be lower.\"}}],\"clearer\":[{\"slide\":2,\"set\":{\"dek\":\"For shareholders, this was the most the company proposed to spend buying back shares.\"}},{\"slide\":3,\"set\":{\"body\":[\"That assumes the company spends the full budget at its highest approved price.\",\"The percentage compares those shares with all fully paid shares.\"]}},{\"slide\":5,\"set\":{\"body\":[\"Promoters are the people who founded or run the company.\",\"The proposal left the buyback to public shareholders, excluding the promoter group’s holdings.\"]}},{\"slide\":8,\"set\":{\"dek\":\"Patanjali Foods shareholders can follow our updates once the company announces revised terms.\"}}],\"slide3\":\"A close crop of the cover's orange bag, now open, separates the share count text from the fully readable follow footer.\",\"rule\":\"I checked facts hardest, and slide 6's 'weakness' blurred the confirmed reasons: volatility and a share price decline.\",\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Figures and dates hold, but slides 4, 6 and 7 leave key terms or reasons unclear.\"},\"motion\":{\"review\":\"pass: The orange bag gently swells and lifts on its hook, then settles, while text, bench and wall stay still.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 6080,
+        "cache_read": 0,
+        "cache_write": 23893,
+        "total": 29977
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.7,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-f17727c1ed50c80c3970": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T20:22:05+00:00",
+  "req": "build-20261226-002829-evening-2026-12-19-v2",
+  "attempt": "51840667590.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Patanjali Foods put its planned buyback of up to ₹965 crore on hold and says it will revisit the terms.\", \"why\": \"The company cited market volatility and a fall in its share price.\", \"soWhat\": \"As a shareholder I can't count on this buyback, at up to ₹400 a share, for now, and should wait for revised terms.\", \"confusions\": [{\"slide\": 6, \"line\": \"On 18 December, shareholders’ shares fell 0.51% vs the previous close of ₹313.\", \"why\": \"\\\"Shareholders’ shares\\\" is odd wording, and I had to guess it simply means the Patanjali Foods share price.\"}, {\"slide\": 6, \"line\": \"The company cited volatility and a share price decline for the hold.\", \"why\": \"\\\"The hold\\\" can read as holding shares, so I had to link it back to slide 1 to see it means the buyback pause. It also sits right after a small 0.51% fall, which may or may not be the decline meant.\"}, {\"slide\": 7, \"line\": \"Patanjali Foods had to spend at least ₹723.75 crore\", \"why\": \"\\\"Had to\\\" does not say under which rule or commitment, or whether this still applies now that the buyback is paused.\"}, {\"slide\": 7, \"line\": \"At least ₹386 crore, or 40%, was due in the first half of the buyback period.\", \"why\": \"It does not say what the 40% is of: the ₹965-crore maximum or the ₹723.75-crore minimum.\"}], \"repeats\": [{\"slides\": [4, 4], \"figure\": \"BSE and NSE through the stock market\", \"why\": \"The body repeats the headline's point about buying through stock exchanges, adding only the exchange names.\"}, {\"slides\": [6, 6], \"figure\": \"previous close of ₹313\", \"why\": \"\\\"Measured against Thursday’s close\\\" says again that the fall is against the previous close.\"}], \"score\": 3}",
+    "{\"desk\":{\"figures\":[{\"slide\":4,\"figure\":\"₹400 a share\",\"fact\":\"F02\",\"ok\":true},{\"slide\":6,\"figure\":\"₹311.40\",\"fact\":\"F06\",\"ok\":true},{\"slide\":6,\"figure\":\"18 December (Friday)\",\"fact\":\"F06\",\"ok\":true},{\"slide\":6,\"figure\":\"0.51%\",\"fact\":\"F06\",\"ok\":true},{\"slide\":6,\"figure\":\"₹313\",\"fact\":\"F06\",\"ok\":true},{\"slide\":7,\"figure\":\"₹723.75 crore\",\"fact\":\"F05\",\"ok\":true},{\"slide\":7,\"figure\":\"75%\",\"fact\":\"F05\",\"ok\":true},{\"slide\":7,\"figure\":\"₹386 crore\",\"fact\":\"F05\",\"ok\":true},{\"slide\":7,\"figure\":\"40%\",\"fact\":\"F05\",\"ok\":true},{\"slide\":2,\"figure\":\"₹965-crore\",\"fact\":\"F01\",\"ok\":true},{\"slide\":3,\"figure\":\"2.41 crore shares\",\"fact\":\"F03\",\"ok\":true},{\"slide\":3,\"figure\":\"2.22%\",\"fact\":\"F03\",\"ok\":true},{\"slide\":3,\"figure\":\"15 December\",\"fact\":\"F03\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":4,\"set\":{\"body\":[\"In practice, the company would purchase shares on BSE and NSE like other buyers.\"]}},{\"slide\":6,\"set\":{\"dek\":\"For shareholders, Friday, 18 December brought a 0.51% fall from Thursday’s ₹313 close.\",\"body\":[\"The drop compares closing prices on the National Stock Exchange.\",\"Patanjali Foods paused its plan to buy back shares, citing volatility and a share price decline.\"]}},{\"slide\":7,\"set\":{\"headline\":\"Patanjali Foods’ proposal required spending at least ₹723.75 crore\",\"dek\":\"For shareholders: that was 75% of the proposed maximum buyback size.\",\"body\":[\"At least ₹386 crore, 40% of that maximum, was due in the buyback’s first half.\"]}}],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures and dates match the pack; the remaining issues are wording clarity, covered under clearer.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 4434,
+        "cache_read": 0,
+        "cache_write": 10462,
+        "total": 14900
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.5,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ }
+}

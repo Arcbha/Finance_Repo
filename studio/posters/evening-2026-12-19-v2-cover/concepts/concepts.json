@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The shopping bag on the hook",
+   "idea": "A buyback is a company going shopping for its own shares. Here the enormous shopping bag has been hung up on a hook, and small shareholders sit below it, waiting.",
+   "beats": "Read the pause and its size in the claim, see the giant bag hung up unused, then find the tiny people waiting on the bench.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-19-v2-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2026-12-19-v2-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The purse tied shut",
+   "idea": "The buyback budget is a swollen cloth purse on a steel kitchen scale. It has been measured, but a tied ribbon keeps it closed.",
+   "beats": "See the fat purse on the scale, notice the knot holding it shut, then read who paused what and how large it was.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-19-v2-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2026-12-19-v2-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "Option a tells the whole story in one look: shopping for shares, the large size, the pause and the people waiting. Option c shows the closed budget well but leaves the shareholders out."
+}

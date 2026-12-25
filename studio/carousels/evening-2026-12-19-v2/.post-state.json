@@ -1,0 +1,134 @@
+{
+ "counts": {
+  "full": 1,
+  "changed": 1
+ },
+ "decisions": [
+  {
+   "at": "2026-12-25T20:20:03+00:00",
+   "req": "build-20261226-002829-evening-2026-12-19-v2",
+   "attempt": "51840667590.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  },
+  {
+   "at": "2026-12-25T20:22:04+00:00",
+   "req": "build-20261226-002829-evening-2026-12-19-v2",
+   "attempt": "51840667590.1",
+   "action": "changed",
+   "why": "slides 2, 3, 4, 5, 6, 7, 8 changed since the last look; 2, 3, 5, 8 in its own words",
+   "slides": [
+    4,
+    6,
+    7
+   ],
+   "own": [
+    2,
+    3,
+    5,
+    8
+   ]
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-25T20:21:06+00:00",
+   "req": "build-20261226-002829-evening-2026-12-19-v2",
+   "attempt": "51840667590.1",
+   "action": "full",
+   "slides": [],
+   "engine": "003bad2e8afa",
+   "files": {
+    "01.mp4": "15cd72e09c699f9ee0e03f6cb1f137db53cf4f58ad3ce3f0b81a4e69f13a7d88",
+    "02.png": "8bb3d7ba10448e6257bdb9766d37bc38df3b60412b0aca263624c01aa36207be",
+    "03.png": "ec9a39d1c899d18561428db3574396feae5024c19bde9c9ae84f9bae1c52a4fb",
+    "04.png": "4b2e058db0d4db926896372166cd3be7a8fdaafdc5fdf6e3177b386eb6b810ac",
+    "05.png": "48084e37ce65dac716ff7babe68723317954946507b5cebd0c6a3630a080a994",
+    "06.png": "ab37bbf4509e02f873a70f9cbc310694c4602ec2661d35a9276738406f8636c0",
+    "07.png": "d5a05ed38314ca306e837cf3471d167a9aa90c4a5f4df3ac6d7b5e105d58d783",
+    "08.png": "bd9aa1e47cf79e598e7b9ac4fb15ecd732ad133b23b6a9690c8d3658b93310e6"
+   },
+   "blocking": [
+    {
+     "id": "s6-copy-desk",
+     "slide": 6,
+     "what": "desk: Replace the vague 'weakness' with the confirmed reasons, and make the comparison day clear."
+    },
+    {
+     "id": "s7-copy-desk",
+     "slide": 7,
+     "what": "desk: State the actual minimum spending rules, in past tense because the buyback is on hold."
+    },
+    {
+     "id": "s4-copy-desk",
+     "slide": 4,
+     "what": "desk: Say plainly that ₹400 was the maximum buying price."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T20:22:43+00:00",
+   "req": "build-20261226-002829-evening-2026-12-19-v2",
+   "attempt": "51840667590.1",
+   "action": "changed",
+   "slides": [
+    4,
+    6,
+    7
+   ],
+   "engine": "003bad2e8afa",
+   "files": {
+    "01.mp4": "15cd72e09c699f9ee0e03f6cb1f137db53cf4f58ad3ce3f0b81a4e69f13a7d88",
+    "02.png": "a2084669c4f063c8ad9a0d5b82c4599112f593da95028a1a941c6de05141a8fb",
+    "03.png": "5e5d236b2b6e9d34d73b85bfc1e848e7c1f90e40f5093387a38c692e3aad6869",
+    "04.png": "7a9dbc6eb899623c8179a5bef60287ef39246f149ded74685aa9a530bfd7323c",
+    "05.png": "df4aaf813c3d99a38fdfab30fb0fa8e73834f359a837f2048e6c72e1f4c9e3bd",
+    "06.png": "22c4d812832ddda30b1698937897112908cfb606db0b986748353dba927afd73",
+    "07.png": "1d0d4501bc55ba0a0a011250794072a21a699045eaee70eec4f8d1b273028827",
+    "08.png": "99a6f481662c356054169f66a79d3bd860e67db92d5887cd178d49812681e7f7"
+   },
+   "blocking": [
+    {
+     "id": "s4-copy-repeat",
+     "slide": 4,
+     "what": "BSE and NSE through the stock market is told twice (slides [4, 4]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s6-copy-repeat",
+     "slide": 6,
+     "what": "previous close of ₹313 is told twice (slides [6, 6]): remove it here and say something new from the slide's facts"
+    }
+   ]
+  }
+ ],
+ "rounds": [
+  {
+   "at": "2026-12-25T20:22:04+00:00",
+   "req": "build-20261226-002829-evening-2026-12-19-v2",
+   "attempt": "51840667590.1",
+   "stage": "review",
+   "fixed": [
+    "slide 3: the follow line in its plain form; copy rewritten in the review's own words",
+    "slide 2: dek rewritten in the review's own words",
+    "slide 4: dek rewritten in the review's own words",
+    "slide 5: copy rewritten in the review's own words",
+    "slide 6: copy rewritten in the review's own words",
+    "slide 7: heading, dek, copy rewritten in the review's own words",
+    "slide 8: dek rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "15cd72e09c699f9ee0e03f6cb1f137db53cf4f58ad3ce3f0b81a4e69f13a7d88",
+    "02.png": "a2084669c4f063c8ad9a0d5b82c4599112f593da95028a1a941c6de05141a8fb",
+    "03.png": "5e5d236b2b6e9d34d73b85bfc1e848e7c1f90e40f5093387a38c692e3aad6869",
+    "04.png": "7a9dbc6eb899623c8179a5bef60287ef39246f149ded74685aa9a530bfd7323c",
+    "05.png": "df4aaf813c3d99a38fdfab30fb0fa8e73834f359a837f2048e6c72e1f4c9e3bd",
+    "06.png": "22c4d812832ddda30b1698937897112908cfb606db0b986748353dba927afd73",
+    "07.png": "1d0d4501bc55ba0a0a011250794072a21a699045eaee70eec4f8d1b273028827",
+    "08.png": "99a6f481662c356054169f66a79d3bd860e67db92d5887cd178d49812681e7f7"
+   }
+  }
+ ]
+}
