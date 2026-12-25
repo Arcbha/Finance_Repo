@@ -35,7 +35,7 @@ def own(names):
 
 def bare(fact):
     """the fact's sentence without the table's furniture: its key, who it matters to, and the list of values the audit reads"""
-    parts = re.split(r" · values [^`]*", str(fact or ""))
+    parts = re.split(r" · values (?:(?! · [A-Z]\d{1,3} \| )[^`])*", str(fact or ""))          # the cover's `fact` holds two table rows (E-320)
     return " ".join(re.sub(r"^[|\s]*`?[A-Za-z][\w.-]{0,30}`?\s*\| (.*?)(?: \| .*)?$", r"\1", re.sub(r"^\s*[-*]\s+\**`?[A-Z]{1,3}\d{1,3}\b`?\**:?\s*", "", x.strip(" ·"))) for x in parts)
 
 
@@ -68,6 +68,11 @@ SAYS = re.compile(r"\b[A-Z][\w&.-]*(?: (?:& )?[A-Z][\w&.-]*)* (?=(?:says?|said|e
 OF_IT = re.compile(r"(?i)^\W*(?:its|their)\b")
 
 
+# "Belrise Industries is buying a business that sold €25.74 million a year": the figure is the business's, which the line leaves unnamed. The heading has to name it (E-322)
+DESCRIBED = r"(?i)\b(?:an?|another|the)\s+(?:[\w'’-]+\s+){0,4}?(?:business|company|firm|maker|group|unit|arm|lender|bank|supplier|producer|developer|operator|rival|target|subsidiary)\s+" \
+            r"(?:that|which|whose|with|earning|making|selling|worth)\b[^,;]*?"
+
+
 def owner(text, refs, pack_texts, subject=""):
     """text: one field of a slide, a line per row or sentence. refs: the slide's own facts. subject: the slide's heading, whose company a line
     without a name speaks of. A figure is refused when the fact gives it to a name the line does not speak of, and the line's own name
@@ -85,12 +90,16 @@ def owner(text, refs, pack_texts, subject=""):
         if not mine or f["unit"] == "" and not f["cur"]:              # a bare number ("364-day bills") has no owner to mix up
             continue
         found, fine = [], False
+        described = re.search(DESCRIBED + re.escape(f["num"]), f["clause"].replace(",", ""))
         me = runs(subject) if mine is about else runs(f["clause"])
         for named, figures in facts:
             for r in figures:
                 if r["unit"] != f["unit"] or not fig_meaning.same_number(r["num"], f["num"]):
                     continue
                 theirs = own(r["names"]) & known
+                if described and theirs & about and not mine & theirs:
+                    fine = True
+                    continue
                 rival = any(mine & r2["names"] and r2["unit"] == r["unit"] and r2["num"] != r["num"] and not theirs & r2["names"] for r2 in figures)
                 if len(me) == 1 and len(it := runs(r["clause"])) == 1 and mine & theirs and not same_company(me[0], it[0], loose=True) \
                         and any(me[0] in x and it[0] in x for x in together):
@@ -215,7 +224,18 @@ def set_right(s, pack):
     """the plan's own heading or dek carries the wrong distance and no words call may change those lines: code prints the one its two prices
     give and adds it to the slide's fact, where the render looks figures up → [what changed]"""
     every, out = [r.get("text") or "" for r in pack.values()], []
+    for k in ("copy", "bullets"):
+        for i, x in enumerate(s[k] if isinstance(s.get(k), list) else []):
+            if x and (new := right_span(x, every)) not in ("", x):
+                s[k][i] = new
+                out.append(f"“{x}” now says this year, as its fact does")
     for k in ("heading", "dek"):
+        text = right_span(s.get(k), every)
+        if text != s.get(k) and text:
+            out.append(f"“{s[k]}” now says this year, as its fact does")
+            s[k] = text
+            if (s.get("lockedCopy") or {}).get(k):
+                s["lockedCopy"][k] = text
         text = str(s.get(k) or "")
         for part, why, bad in distance(text, every, str(s.get("heading") or "")):
             right = right_share(part, why) if bad else ""
@@ -226,7 +246,11 @@ def set_right(s, pack):
                 s["lockedCopy"][k] = s[k]
             if s.get("fact") and right not in s["fact"]:
                 s["fact"] += ("" if " · values " in s["fact"] else " · values") + " " + right
+            elif not s.get("fact"):                    # a plan's slide has no fact line yet: the plan check and merge() read it here
+                s["worked"] = sorted({*(s.get("worked") or []), right})
             out.append(f"{part} is {right} by its own two prices")
+    if any("now says this year" in x for x in out):                    # the slide's label and its named group told the listing too
+        s.update({k: v for k, v in (("kicker", LISTED.sub("This year", str(s.get("kicker") or ""))), ("who", WHO_BOUGHT.sub(r"\1", str(s.get("who") or "")))) if v})
     return out
 
 
@@ -445,6 +469,57 @@ def right_quarter(rows, texts):
     return rows
 
 
+# ------------------------------------------------------------------ over which time a change ran
+SPANS = {
+    "since listing": re.compile(r"(?i)\bsince (?:(?:its|the|their) )?(?:(?:stock |market |trading )?(?:listing|debut|ipo)\b|it (?:listed|debuted))|\b(?:from|below|above|over|under|than|against|on) (?:its|the|their) (?:listing|debut)(?:[- ]day)? price\b|\b(?:bought|buying|invested|got in) (?:in |at |on )?(?:the |its )?(?:listing|ipo|debut)\b"),
+    "this year": re.compile(r"(?i)\byear[- ]to[- ]date\b|\bytd\b|\bthis year\b|\bso far in 20\d\d\b|\bsince (?:january|(?:the )?(?:start|beginning) of (?:the year|20\d\d))\b"),
+    "from a year earlier": re.compile(r"(?i)\byear[- ](?:on|over)[- ]year\b|\byoy\b|\b(?:from|than|over|against|compared (?:with|to)) (?:a|the same (?:period|quarter|month)(?: of)?(?: the)?(?: a)?|last|the previous) year(?:[- ](?:ago|earlier|before))?\b"),
+    "this week": re.compile(r"(?i)\b(?:this|for the|in the|over the|last|past) week\b|\bweekly\b"),
+    "this month": re.compile(r"(?i)\b(?:this|for the|in the|over the|last|past) month\b|\bmonthly\b|\bmonth[- ](?:on|over)[- ]month\b"),
+}
+RECORD = re.compile(r"(?i)\b(?:best|worst|biggest|largest|highest|lowest|first|sharpest|steepest|strongest|weakest|most|longest)\b")      # "best day since listing" dates the record
+DATED = r"\b(?: (?:in|on) (?:\d{1,2} )?" + MON + r"(?: \d{1,2}\b,?)?(?: 20\d\d)?)?"
+LISTED = re.compile(r"(?i)\bsince (?:(?:its|the|their) )?(?:(?:stock |market |trading )?(?:listing|debut|ipo)|it (?:listed|debuted))" + DATED + r"|\bfrom (?:its|the|their) (?:listing|debut)(?:[- ]day)? price\b")   # "33% below its debut price" is left to the writer
+
+BUYERS = re.compile(rf"(?i)(?:\bon \d{{1,2}} {MON}(?: 20\d\d)?, )?\b(shareholders|investors|holders) who bought (?:in |at |on )?(?:the |its )?(?:listing|ipo|debut){DATED} (are|were) (down|up) (\d[\d.]*%)")
+
+WHO_BOUGHT = re.compile(r"(?i)\b(shareholders|investors|holders) who bought (?:in |at |on )?(?:the |its )?(?:listing|ipo|debut)\b.*")
+
+
+def spans(text):
+    """[(figure, {over which time})] for every % change of the text; its own clause speaks first, then the sentence when it holds one %"""
+    from fact_pack import NOT_FIGURES
+    out = []
+    for sent in SENTENCES.split(str(text or "")):
+        figs = [f for f in fig_meaning.read(sent, NOT_FIGURES) if f["unit"] == "%"]
+        for f in figs:
+            told = lambda x: {k for k, r in SPANS.items() if not (k == "since listing" and RECORD.search(x)) and r.search(x)}  # noqa: E731
+            out.append((f, told(f["clause"]) or (told(sent) if len(figs) == 1 else set())))
+    return out
+
+
+def span(text, refs):
+    """"down 33% since listing" for a fact that says "down 33% year-to-date": the share had lost 29.5% since its listing (E-320)"""
+    theirs, out = [x for t in refs for x in spans(bare(t))], []
+    for f, mine in spans(text):
+        same = [s for r, s in theirs if fig_meaning.same_number(r["num"], f["num"])]
+        if mine and same and all(same) and not any(mine & s for s in same):
+            out.append(f"“{f['clause'][:80]}” counts {f['num']}% {min(mine)}; its fact counts it {min(set().union(*same))}")
+    return out
+
+
+def right_span(text, refs):
+    """the text with "since listing" told as "this year", where that puts it right. "Shareholders who bought at listing were down 33%" gives
+    buyers a loss no fact gives them: "For shareholders, the stock was down 33% this year"."""
+    def buyers(m):
+        first = "For" if not text[:m.start()].strip() or text[:m.start()].rstrip()[-1] in ".!?" else "for"
+        return f"{first} {m[1].lower()}, the stock {'is' if m[2].lower() == 'are' else 'was'} {m[3].lower()} {m[4]} this year"
+    text = text if isinstance(text, str) else ""
+    new = BUYERS.sub(buyers, LISTED.sub("this year", text))
+    wrong = lambda x: span(x, refs) or fig_meaning.moved_day(x, refs)  # noqa: E731
+    return new if new != text and wrong(text) and not wrong(new) and "this year this year" not in new else text
+
+
 def slide(s, rows, pack, fields=("kicker", "title", "heading", "dek", "rows", "items", "bullets", "copy")):
     """[problem] of one slide against the facts it cites (rows) and the whole table (pack)"""
     if not rows:
@@ -452,8 +527,11 @@ def slide(s, rows, pack, fields=("kicker", "title", "heading", "dek", "rows", "i
     refs, every, head, out = [r.get("text") or "" for r in rows] + [str(s.get("fact") or "")], [r.get("text") or "" for r in pack.values()], str(s.get("heading") or ""), []
     for k in fields:
         if text := field_text(s.get(k)):
-            out += [f"{k}: {x}" for x in owner(text, refs, every, head) + not_close(text, refs) + quarter(text, refs) + [why for _, why, bad in distance(text, every, head) if bad]]
+            out += [f"{k}: {x}" for x in fig_meaning.compare(text, refs) + owner(text, refs, every, head) + not_close(text, refs) + quarter(text, refs) + span(text, refs) + [why for _, why, bad in distance(text, every, head) if bad]]
     return out + forecast(s, rows)
+
+
+NOT_AS_FACT = "says more than its fact"            # preflight.financial knows these lines by it: no sign-off passes over one
 
 
 def against(slug, spec):
@@ -464,7 +542,7 @@ def against(slug, spec):
         return []
     import slide_build
     pack = slide_build.facts(slug)
-    out = [f"slide {n}: {x}" for n, s in enumerate(spec["slides"][:-1], 1) for x in slide(s, [pack[c] for c in slide_build.cites(s) if c in pack], pack)]
+    out = [f"slide {n}: {NOT_AS_FACT}: {x}" for n, s in enumerate(spec["slides"][:-1], 1) for x in slide(s, [pack[c] for c in slide_build.cites(s) if c in pack], pack)]
     need = condition(spec["slides"], pack)
     return out + [need] if need else out
 

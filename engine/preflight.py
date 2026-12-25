@@ -275,7 +275,7 @@ def copy_blockers(problems):
 
 
 def financial(problems):
-    return [p for v in problems.values() for p in v if re.search(r"numbers? outside fact|missing approved fact|cite must match", p)]
+    return [p for v in problems.values() for p in v if re.search(r"numbers? outside fact|missing approved fact|cite must match|says more than its fact", p)]
 
 
 def main():
