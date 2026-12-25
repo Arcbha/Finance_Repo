@@ -1,0 +1,13 @@
+{
+ "finding": "A2-20261225-a-weekday-is-changed-while-its-date-stays",
+ "history": [
+  {
+   "at": "2026-12-25T19:11:23+00:00",
+   "status": "REVIEWED",
+   "key": "9939d95e761830ef",
+   "reason": "Sent to the thread: Find the next token and call leaks",
+   "finding_commit": "0f2f73727ea0bd74ea9b6e45d584fe734a09a3c9",
+   "overlap": "PR 682 changed session_day after the commit this was seen on"
+  }
+ ]
+}
