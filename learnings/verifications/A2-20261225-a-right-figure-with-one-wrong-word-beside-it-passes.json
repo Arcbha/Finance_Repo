@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-a-right-figure-with-one-wrong-word-beside-it-passes",
+ "history": [
+  {
+   "at": "2026-12-25T20:24:31+00:00",
+   "status": "VERIFIED",
+   "main_commit": "259bf3c8acab15b712270a2a60a80828dfab4244",
+   "reason": "Reduced, not solved. Synthetic errors in actual saved lines: accepted wrong lines fall from 219 to 132 of 911 facts and from 265 to 151 of 616 slide lines. Most that still pass are a wrong direction (57 of 105 on slides) and a plan told as settled (30 of 35). True lines newly refused, actual saved: 2, midday-2026-12-15 slide 6 (20-day average) and evening-2026-12-18 slide 5 (October CPI against September). None of 157 saved facts, 206 first fact rows or 142 first slide drafts. Measured token saving: none.",
+   "after": 3
+  }
+ ]
+}
