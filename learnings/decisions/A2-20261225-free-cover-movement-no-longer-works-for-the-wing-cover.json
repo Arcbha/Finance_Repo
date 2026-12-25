@@ -15,6 +15,16 @@
    "reason": "E-397: a strip that reaches both sides is ground, so the subject is not held; Lupin's flowers still are.",
    "finding_commit": "cbb4c0ff16f4071ec4e7aa8253a0669cacde4288",
    "reproduced": "yes"
+  },
+  {
+   "at": "2026-12-25T19:20:47+00:00",
+   "status": "IMPLEMENTED",
+   "key": "2d68e5dfa9fda3a2",
+   "reason": "Merged, E-397",
+   "finding_commit": "7a470446cac3cd0bd6bcfebf3c3fd56c506e00bd",
+   "pr": "683",
+   "commit": "f9adf6c22",
+   "outcome": "Full suite passed on GitHub. Paid builds are running."
   }
  ]
 }
