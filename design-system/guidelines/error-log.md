@@ -3095,3 +3095,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2026-12-25-v2 stopped after three calls on one dek of 18 words where 16 are allowed: "For FY26, the company's profit as a share of sales …", on a slide whose table prints FY26.
 - Rule: a dek that is only too long loses an opening date by code when the slide prints that date elsewhere.
 - Check: engine/test_dek_opening.py.
+
+## E-416 · 2026-12-26 · A post its reader gave 5 of 5 was stopped for a line that had not changed
+- Symptom: evening-2026-12-19-v2, slide 6. The reader asked how the day's fall related to the paused buyback; the repair answered it in the body. The next look read the slide without a question, and the desk still asked to replace the dek because it "still reads exactly as the last review flagged it".
+- Cause: the desk was given the reader's old question with the quoted line, and not told that the answer stood beside it. The reply of the look before was thrown away, so nobody could tell what it had asked for.
+- Rule: the desk is told when a quoted line stands on purpose. A fix whose only ground is that a line the reader once asked about is unchanged does not count when the reader of the same look follows the slide. What the desk itself asked for, a figure without its fact and any other ground still count. A replaced look keeps its reply (`earlier_reply`).
+- Check: engine/test_answered_beside.py.

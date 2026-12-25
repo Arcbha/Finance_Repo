@@ -15,6 +15,7 @@ elements the refused ones are dropped, the rest stay recorded for the post.
 """
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -118,13 +119,52 @@ def words(slug, skip):
     return "\n".join(out) or "(none)"
 
 
-def asked_before(old, changed):
-    """the first review's findings on the changed slides, for the desk (which knows the story), never for the blind reader"""
-    out = [f"slide {c.get('slide')}: unclear “{c.get('line')}”" for c in old.get("confusions") or [] if c.get("slide") in changed]
+def asked_before(old, changed, now=None):
+    """the first review's findings on the changed slides, for the desk (which knows the story), never for the blind reader. now: the words
+    of those slides today; a quoted line that still stands was answered beside it"""
+    def stands(c):
+        line = repair_round.repair.flat(str(c.get("line") or ""))
+        return bool(line) and line in repair_round.repair.flat(" ".join(map(str, now.get(c.get("slide"), ()))))
+    now = now or {}
+    out = [f"slide {c.get('slide')}: unclear “{c.get('line')}”" + (" (the reader's question; that line stands on purpose, other words on the slide were "
+           "rewritten to answer it, and your reading above says whether they do)" if stands(c) else "")
+           for c in old.get("confusions") or [] if c.get("slide") in changed]
     out += [f"{r.get('figure')} told twice (slides {r.get('slides')})" for r in cold_read.told_twice(old)]
     desk = old.get("desk") if isinstance(old.get("desk"), dict) else {}
     out += [f"slide {f.get('slide')}: {f.get('change')}" for f in desk.get("fixes") or [] if isinstance(f, dict)]
     return "; ".join(out)[:1500] or "nothing in words"
+
+
+def printed_now(d, nums):
+    """{slide: its printed values today}"""
+    slides = load(d / "carousel.json").get("slides") or []
+    return {n: [x for v in repair_round.printed(slides[n - 1]).values() for x in (v if isinstance(v, list) else [v])] for n in nums if 1 < n <= len(slides)}
+
+
+UNCHANGED = re.compile(r"(?i)\b(?:still (?:reads|stands|says|prints)|unchanged|has(?: not|n['’]t) changed|same (?:words|line))\b[^.]*\breview\b|"
+                       r"\breview\b[^.]*\b(?:still (?:reads|stands|says|prints)|unchanged|has(?: not|n['’]t) changed|same (?:words|line))\b")
+
+
+def answered_beside(old, new, changed):
+    """a desk fix whose only ground is that a line the READER once asked about has not changed, when the reader of this same look follows
+    the slide: the question was answered beside the line. "Replace the unclear dek, which still reads exactly as the last review flagged
+    it" stopped a post its reader had just given 5 of 5 (evening-2026-12-19-v2, E-416). A line the desk itself asked for, a figure
+    without its fact, or any other ground still counts → the notes of what was let go"""
+    desk = new.get("desk") if isinstance(new.get("desk"), dict) else {}
+    fixes = [f for f in desk.get("fixes") or [] if isinstance(f, dict)]
+    was = old.get("desk") if isinstance(old.get("desk"), dict) else {}
+    on = lambda rows, n: any(isinstance(x, dict) and x.get("slide") == n for x in rows or [])  # noqa: E731
+    gone = [f for f in fixes if (n := f.get("slide")) in changed and UNCHANGED.search(str(f.get("change") or ""))
+            and len(re.findall(r"[.!?](?:\s|$)", str(f["change"]).strip())) <= 1
+            and on(old.get("confusions"), n) and not on(was.get("fixes"), n) and not on(new.get("confusions"), n)
+            and not any(n in (r.get("slides") or []) for r in new.get("repeats") or [] if isinstance(r, dict))
+            and not any(isinstance(x, dict) and x.get("slide") == n and not x.get("ok") for x in desk.get("figures") or [])]
+    if gone:
+        desk["fixes"] = [f for f in fixes if f not in gone]
+        desk["answered"] = gone
+        if not desk["fixes"] and str(desk.get("voice", "")).upper().startswith("PASS"):
+            desk["verdict"] = "PASS"
+    return [f"slide {f['slide']}: the reader follows it now, so an unchanged line is no finding" for f in gone]
 
 
 def since(slug, job):
@@ -172,7 +212,7 @@ def parts(slug, job, attached):
         more.append(("Recent posts", recent))
         keys.append("freshness")
     pack = cold_read.desk_pack(slug)
-    rest += reviewer_words.desk(DESK, slug).format(these=these, changes=since(slug, job) + own_words(job), asked=asked_before(job["old"], n),
+    rest += reviewer_words.desk(DESK, slug).format(these=these, changes=since(slug, job) + own_words(job), asked=asked_before(job["old"], n, printed_now(d, n)),
                         pack=": the pack is at the end of this message" if attached else f": now Read {rel(pack)}")
     if motion_open(slug):
         strip = d / "cold-read/loop-strip.jpg"
@@ -289,6 +329,8 @@ def run(slug, job):
         paid_calls.settle(d, [key], False)                   # unreadable: it may be asked again
         raise
     paid_calls.settle(d, [key], bool(new.get("desk")))
+    for x in answered_beside(job["old"], new, job["changed"]):
+        print(x)
     data, reader = merged(job["old"], new, job), reply.get("model", "claude")
     cold_read.standing_motion(slug, data)
     bad = judge(slug, data, reader, cold_read.save(slug, data, reader))
