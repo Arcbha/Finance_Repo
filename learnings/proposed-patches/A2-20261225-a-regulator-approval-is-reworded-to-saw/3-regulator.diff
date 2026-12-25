@@ -1,0 +1,36 @@
+diff -ru -x __pycache__ a/engine/claims.py b/engine/claims.py
+--- a/engine/claims.py	2026-12-25 17:57:16.976475563 +0000
++++ b/engine/claims.py	2026-12-25 17:57:16.994584087 +0000
+@@ -400,7 +400,11 @@
+ DECIDED = re.compile(rf"(?i)\b(?P<who>{CROWD})\b(?:\s+(?:in|of|at)(?:\s+[A-Z][\w&.-]*){{1,5}})?(?:\s+(?:have|has|had|also|now|already|will|are|is|were|was))*\s+"
+                      r"(?P<did>back(?:s|ed|ing)?|approv(?:e|es|ed|ing)|support(?:s|ed|ing)?|endors(?:e|es|ed|ing)|vot(?:e|es|ed|ing)|agree(?:s|d|ing)?|accept(?:s|ed|ing)?|"
+                      r"welcom(?:e|es|ed|ing)|cheer(?:s|ed|ing)?|reject(?:s|ed|ing)?|oppos(?:e|es|ed|ing)|demand(?:s|ed|ing)?)\b")
+-SAME_DEED = (("back", "appro", "suppo", "endor", "vote", "votin", "agree", "accep"), ("welco", "cheer"), ("rejec", "oppos"), ("deman",))
++SAME_DEED = (("back", "appro", "clear", "nod", "suppo", "endor", "vote", "votin", "agree", "accep"), ("welco", "cheer"), ("rejec", "oppos"), ("deman",))
++
++
++# a slide says "the regulator", the article names it
++REGULATORS = re.compile(r"(?i:regulator|watchdog|central bank|competition commission)|\b(?:SEBI|Sebi|CCI|RBI|IRDAI|Irdai|PFRDA|TRAI|Trai|DGCA|CADE|FDA|USFDA|SEC|FTC|NCLT|Fed)\b")
+ 
+ 
+ def decided(line, source):
+@@ -410,7 +414,8 @@
+         return ""
+     who, did = m["who"].lower().rstrip("s"), m["did"].lower()
+     deeds = next((d for d in SAME_DEED if any(did.startswith(x) for x in d)), (did[:5],))
+-    said = any(who in x.lower() and any(re.search(rf"(?i)\b{d}", x) for d in deeds) for x in source)
++    named = REGULATORS if who == "regulator" else re.compile(re.escape(who), re.I)
++    said = any(named.search(x) and any(re.search(rf"(?i)\b{d}", x) for d in deeds) for x in source)
+     return "" if said else m["who"]
+ 
+ 
+@@ -460,7 +465,8 @@
+ 
+     def seen(x):                        # "Shareholders in Lupin back a sale" → "see a sale": true whoever decided
+         m = DECIDED.search(x) if isinstance(x, str) and decided(x, source) else None
+-        if not m or not re.match(r"\s+(?:an?|the|its|their|this)\b", x[m.end("did"):]) or m["did"].lower().endswith("ing"):
++        if not m or not re.match(r"\s+(?:an?|the|its|their|this)\b", x[m.end("did"):]) or m["did"].lower().endswith("ing") \
++                or m["who"].lower().startswith("regulator") or re.search(r"(?i)\b(?:have|has|had|will|is|are|was|were)\s+(?:\w+ly )?$", x[:m.start("did")]):
+             return x
+         done.append(f"“{x[:60]}” lets {m['who'].lower()} decide, so they see it instead")
+         return x[:m.start("did")] + ("saw" if m["did"].lower().endswith("ed") else "see") + x[m.end("did"):]
