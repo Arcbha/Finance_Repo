@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-most-second-planner-calls-fix-faults-that-code-or-the-slide",
+ "history": [
+  {
+   "at": "2026-12-25T20:24:28+00:00",
+   "status": "VERIFIED",
+   "main_commit": "259bf3c8acab15b712270a2a60a80828dfab4244",
+   "reason": "Offline replay of actual saved planner answers: 9 of 18 first plans pass alone and 13 of 18 builds pass, against 4 and 13 of 19 on main before PR 688 (one paid answer has left the set since; it failed before too). Measured: five more first plans need no second call. Estimated only: about 8,000 to 10,000 tokens for each such build. No paid build confirms a saving yet. The full suite was not rerun on this commit.",
+   "after": 3
+  }
+ ]
+}
