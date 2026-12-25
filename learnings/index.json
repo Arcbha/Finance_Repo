@@ -4,8 +4,7 @@
   "CLOSED": 32,
   "DEFERRED": 6,
   "IMPLEMENTED": 2,
-  "REVIEWED": 1,
-  "SUBMITTED": 1,
+  "REVIEWED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -531,7 +530,7 @@
    "title": "A repair cuts the review's own sentence to make room for a word's meaning",
    "area": "engine/repair_round.py",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -539,7 +538,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T22:17:12+00:00",
-   "updated_at": "2026-12-25T22:17:12+00:00",
+   "updated_at": "2026-12-25T22:35:28+00:00",
    "revision": 1,
    "key": "cc274c043585da93",
    "files": {
@@ -559,6 +558,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T22:17:12+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-25T22:35:28+00:00",
+     "by": "account-1"
     }
    ]
   },
