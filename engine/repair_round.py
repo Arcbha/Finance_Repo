@@ -219,12 +219,14 @@ def refit(lines, count, width):
     return best
 
 
-FACE = {"claim": (800, -.03, 1), "dek": (500, 0, .9)}      # weight, letter-spacing (cover_build.page), and how far code may shrink the size
+# weight, letter-spacing (cover_build.page), and the smallest size code may set: gate "Type ladder" holds a dek at 44, give or take 2. A dek set at
+# 41 px read well and took the whole repair back (midday-2026-12-17-v2, E-343)
+FACE = {"claim": (800, -.03, 999), "dek": (500, 0, 42)}
 
 
 def seat(block, k, lines):
     """the block that prints these words on as many lines as it has now, measured in the cover's own font: over the frame's whole width,
-    and a dek up to a tenth smaller. → {"lines", "w", "size"}, or None when they do not fit. Counting letters refused "Belrise Industries
+    and a dek down to 42 px. → {"lines", "w", "size"}, or None when they do not fit. Counting letters refused "Belrise Industries
     had its best day since listing." in a cover with room for it (test 56, E-309)"""
     from compose import text_px
     from cover_build import W
@@ -240,7 +242,7 @@ def seat(block, k, lines):
     ways = [t for t in ways if not any(re.search(r"\d$", x) for x in t[:-1])]
     whole = [t for t in ways if all(re.search(r"[.!?,;:]$", x) for x in t)]        # each line a phrase of its own reads best
     for some in (whole, ways):
-        for at in range(int(size), int(-(-size * least // 1)) - 1, -1):
+        for at in range(int(size), min(int(size), least) - 1, -1):
             best = min(some, key=lambda t: max(px(x, at) for x in t), default=None)
             if best and (need := max(px(x, at) for x in best)) <= wide:
                 return {"lines": best, "w": max(int(w), min(int(wide), int(need) + 8)), "size": at}
