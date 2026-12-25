@@ -1,16 +1,11 @@
 {
  "slug": "postmarket-2026-12-16-v2",
- "export": "dd4e86157b0f493e",
+ "export": "5477bde808b1bfa6",
  "defects": [
   {
    "slide": 4,
    "area": "reader",
-   "what": "“Indian bondholders lose value as 2036 bond yield rises”: The next line says the yield is the return, so I could not see why a higher return makes holders lose value. The slide never says that bond prices fall when yields rise, and that only appears on slide 8."
-  },
-  {
-   "slide": 4,
-   "area": "reader",
-   "what": "“Oil and US bond yields rebounded, ending recent bond gains.”: I had to guess why dearer oil or higher US yields would hurt Indian government bonds."
+   "what": "“Oil prices and US yields rebounded, cooling Indian bond demand and ending recent gains.”: The slide does not say why higher oil prices or US yields reduce demand for Indian bonds, or what had gained; I had to infer that 'recent gains' meant bond prices."
   }
  ]
 }

@@ -69,3 +69,25 @@ Why: Figures and date match F11; the clearer wording explains why rising yields 
 Cold read: FAIL — 3 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-25T22:25:50+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 5424361b8a8dcbaf
+
+
+Why: Figures and date match F11, and the dek now explains why bondholders lose value.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-25T22:27:08+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 5477bde808b1bfa6
+
+
+Why: Slide 4's figures and date match F11, and the rewritten line states the cause accurately.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix

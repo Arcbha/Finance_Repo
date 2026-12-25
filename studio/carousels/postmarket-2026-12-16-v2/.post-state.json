@@ -211,11 +211,53 @@
     "07.png": "55c7945f2d33e1c99ddc74cfa190540cd94a9171db905899e5316df24e93a6ec",
     "08.png": "025d15a3a6c40f0333bd99bea932c6c8ab0e4cf94846bdf86c4593ea3b4f08c6"
    }
+  },
+  {
+   "at": "2026-12-25T22:25:23+00:00",
+   "req": "build-20261226-025755-postmarket-2026-12-16-v2",
+   "attempt": "51856368522.1",
+   "stage": "review",
+   "fixed": [
+    "slide 4: dek, copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "7dadcc98e3bf583033054e3b541314acbb2623cace71383bc0290e316426b23c",
+    "02.png": "bc7a5ffb5cffab159d0d7138a81db3106ba544099ee8f5795d832dfc05b6276b",
+    "03.png": "e48ccaa1867e5779898031498d06153a85fa8e4bcb00043bf0635752c63fa3f1",
+    "04.png": "ccb50b20d7cde5d1a0ab6d9dc779dcef9d5dfc0961c1f7225c114fb166dca026",
+    "05.png": "62cc9dea694f333dbb58fffa95713c24a1862cb5ea0bb19716ee63bbe3f4fae7",
+    "06.png": "02d7eebf114efe36f3fbe770813f65d35b40ef3de1815c8b812bcd9d5b806bb8",
+    "07.png": "55c7945f2d33e1c99ddc74cfa190540cd94a9171db905899e5316df24e93a6ec",
+    "08.png": "025d15a3a6c40f0333bd99bea932c6c8ab0e4cf94846bdf86c4593ea3b4f08c6"
+   }
+  },
+  {
+   "at": "2026-12-25T22:26:42+00:00",
+   "req": "build-20261226-025755-postmarket-2026-12-16-v2",
+   "attempt": "51856368522.1",
+   "stage": "review",
+   "fixed": [
+    "slide 4: copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "7dadcc98e3bf583033054e3b541314acbb2623cace71383bc0290e316426b23c",
+    "02.png": "bc7a5ffb5cffab159d0d7138a81db3106ba544099ee8f5795d832dfc05b6276b",
+    "03.png": "e48ccaa1867e5779898031498d06153a85fa8e4bcb00043bf0635752c63fa3f1",
+    "04.png": "554e6f3114597b8f1e9ab6146ec7fd392500dd69d8819930c24a5befda3a1d60",
+    "05.png": "62cc9dea694f333dbb58fffa95713c24a1862cb5ea0bb19716ee63bbe3f4fae7",
+    "06.png": "02d7eebf114efe36f3fbe770813f65d35b40ef3de1815c8b812bcd9d5b806bb8",
+    "07.png": "55c7945f2d33e1c99ddc74cfa190540cd94a9171db905899e5316df24e93a6ec",
+    "08.png": "025d15a3a6c40f0333bd99bea932c6c8ab0e4cf94846bdf86c4593ea3b4f08c6"
+   }
   }
  ],
  "counts": {
   "full": 1,
-  "changed": 5
+  "changed": 7
  },
  "decisions": [
   {
@@ -279,6 +321,26 @@
    "at": "2026-12-25T21:12:02+00:00",
    "req": "build-20261226-015107-postmarket-2026-12-16-v2",
    "attempt": "51847900590.1",
+   "action": "changed",
+   "why": "slides 4 changed since the last look",
+   "slides": [
+    4
+   ]
+  },
+  {
+   "at": "2026-12-25T22:25:23+00:00",
+   "req": "build-20261226-025755-postmarket-2026-12-16-v2",
+   "attempt": "51856368522.1",
+   "action": "changed",
+   "why": "slides 4 changed since the last look",
+   "slides": [
+    4
+   ]
+  },
+  {
+   "at": "2026-12-25T22:26:42+00:00",
+   "req": "build-20261226-025755-postmarket-2026-12-16-v2",
+   "attempt": "51856368522.1",
    "action": "changed",
    "why": "slides 4 changed since the last look",
    "slides": [
@@ -434,6 +496,48 @@
     "02.png": "bc7a5ffb5cffab159d0d7138a81db3106ba544099ee8f5795d832dfc05b6276b",
     "03.png": "e48ccaa1867e5779898031498d06153a85fa8e4bcb00043bf0635752c63fa3f1",
     "04.png": "8a6dd30ce78b8e0db4fe8af3dc7b3fe2d973e862bc9ede91281ab6c052e6af13",
+    "05.png": "62cc9dea694f333dbb58fffa95713c24a1862cb5ea0bb19716ee63bbe3f4fae7",
+    "06.png": "02d7eebf114efe36f3fbe770813f65d35b40ef3de1815c8b812bcd9d5b806bb8",
+    "07.png": "55c7945f2d33e1c99ddc74cfa190540cd94a9171db905899e5316df24e93a6ec",
+    "08.png": "025d15a3a6c40f0333bd99bea932c6c8ab0e4cf94846bdf86c4593ea3b4f08c6"
+   },
+   "blocking": []
+  },
+  {
+   "at": "2026-12-25T22:25:50+00:00",
+   "req": "build-20261226-025755-postmarket-2026-12-16-v2",
+   "attempt": "51856368522.1",
+   "action": "changed",
+   "slides": [
+    4
+   ],
+   "engine": "15ab28281e30",
+   "files": {
+    "01.mp4": "7dadcc98e3bf583033054e3b541314acbb2623cace71383bc0290e316426b23c",
+    "02.png": "bc7a5ffb5cffab159d0d7138a81db3106ba544099ee8f5795d832dfc05b6276b",
+    "03.png": "e48ccaa1867e5779898031498d06153a85fa8e4bcb00043bf0635752c63fa3f1",
+    "04.png": "ccb50b20d7cde5d1a0ab6d9dc779dcef9d5dfc0961c1f7225c114fb166dca026",
+    "05.png": "62cc9dea694f333dbb58fffa95713c24a1862cb5ea0bb19716ee63bbe3f4fae7",
+    "06.png": "02d7eebf114efe36f3fbe770813f65d35b40ef3de1815c8b812bcd9d5b806bb8",
+    "07.png": "55c7945f2d33e1c99ddc74cfa190540cd94a9171db905899e5316df24e93a6ec",
+    "08.png": "025d15a3a6c40f0333bd99bea932c6c8ab0e4cf94846bdf86c4593ea3b4f08c6"
+   },
+   "blocking": []
+  },
+  {
+   "at": "2026-12-25T22:27:09+00:00",
+   "req": "build-20261226-025755-postmarket-2026-12-16-v2",
+   "attempt": "51856368522.1",
+   "action": "changed",
+   "slides": [
+    4
+   ],
+   "engine": "15ab28281e30",
+   "files": {
+    "01.mp4": "7dadcc98e3bf583033054e3b541314acbb2623cace71383bc0290e316426b23c",
+    "02.png": "bc7a5ffb5cffab159d0d7138a81db3106ba544099ee8f5795d832dfc05b6276b",
+    "03.png": "e48ccaa1867e5779898031498d06153a85fa8e4bcb00043bf0635752c63fa3f1",
+    "04.png": "554e6f3114597b8f1e9ab6146ec7fd392500dd69d8819930c24a5befda3a1d60",
     "05.png": "62cc9dea694f333dbb58fffa95713c24a1862cb5ea0bb19716ee63bbe3f4fae7",
     "06.png": "02d7eebf114efe36f3fbe770813f65d35b40ef3de1815c8b812bcd9d5b806bb8",
     "07.png": "55c7945f2d33e1c99ddc74cfa190540cd94a9171db905899e5316df24e93a6ec",

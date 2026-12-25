@@ -5,23 +5,21 @@
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 33.2,
+      "seconds": 27.0,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/audit.txt": "26d24f529fb29c9efd0126f0ceea8f91f9f2fa9631235326aaddacaec270936d"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/audit.txt": "674c4c36c3ec83dedc02ecbe0d3a159d24ae16f16bd32a72ef5f391e60c07737"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/desk.md": "e96edeb733f83e807dfa300087e4d131e39c67152ebd5073d5c6003bd67dbc99",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/cold-read.json": "af06d13996ef9476e0951c49bc90383fe30acf439721abc671511953df2303b1"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/desk.md": "63e2d3496a79c9826c2447f67b54db7b16436ef57ade5356473bc28ffb411e8e",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/cold-read.json": "4388c31b16e9c8b759fc941f2f64886432e2443969c1dd7ddf31dd60758a0f19"
   },
-  "at": "2026-12-25T21:12:35+00:00",
-  "req": "build-20261226-015107-postmarket-2026-12-16-v2",
-  "attempt": "51847900590.1",
+  "at": "2026-12-25T22:27:09+00:00",
+  "req": "build-20261226-025755-postmarket-2026-12-16-v2",
+  "attempt": "51856368522.1",
   "needs_repair": [
-    "slide 4: ‘Indian bondholders lose value as 2036 bond yield rises’ — The next line says the yield is the return, so I could not see why a higher return makes h",
-    "slide 4: ‘Oil and US bond yields rebounded, ending recent bond gains.’ — I had to guess why dearer oil or higher US yields would hurt Indian government bonds.",
-    "reader score 3 < 4"
+    "slide 4: ‘Oil prices and US yields rebounded, cooling Indian bond dema’ — The slide does not say why higher oil prices or US yields reduce demand for Indian bonds, "
   ]
 }
