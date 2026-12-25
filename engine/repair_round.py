@@ -1452,6 +1452,10 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
             old, new = len(s.get(body) or []), len(patch[body]) if isinstance(patch[body], list) else 0
             if new != old and not (body == "copy" and 0 < new <= max(old, 2)):
                 return "", f"{body} must be a list of {old} entries"
+            # the review's two sentences for a slide of one paragraph are that paragraph: refused for their count, its finished words were
+            # dropped and a paid rewrite broke the slide (midday-2026-12-19-v2, Account 2's finding, E-393)
+            if theirs and body == "copy" and old == 1 and new == 2 and all(isinstance(x, str) and x.strip() for x in patch[body]):
+                patch = {**patch, body: [" ".join(x.strip() for x in patch[body])]}
     drop = {x for f in found for x in f["drop"]}
     more = named_facts(s, found + ([{"what": json.dumps(patch, ensure_ascii=False)}] if theirs and patch else []), pack)
     sources = [pack[c].get("text") or "" for c in slide_build.cites(s) if c in pack] + [s.get("fact") or ""]

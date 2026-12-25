@@ -940,6 +940,9 @@ def may_go(before, gone, after):
         return True                                                             # "97.35 points or 0.38%" · "sit 7% below their issue price"
     if re.match(r"\s*to\b", gone) and re.search(rf"(?i)\b{MOVED} (?:by )?[₹$]?\d[^,;]*$", before):          # "rose 1.3% to $3,706" keeps its move
         return True
+    # "ended up 15.6% at ₹279 on Monday": the move says it all, the price beside it only repeats the heading (E-392)
+    if re.match(r"\s*at\b", gone) and re.search(rf"(?i)\b(?:up|down|higher|lower|{MOVED})(?: by)? \d[\d.]*%$", before):
+        return bool(re.match(r"(?:[,.;]|$|(?:on|in|after|as|and|from|when|while)\b)", after))
     if STANDS_WITHOUT.search(before):
         return not re.match(r"(?i)(?:[a-z]*rupees|dollars|times|shares|of (?!its|their|the)|to\b(?! (?:its|their|the|a)\b)|more|less|higher|lower|and\b|or\b)", after)
     if OWNER_WORD.search(before):

@@ -345,3 +345,15 @@ def test_a_count_in_words_and_in_digits_is_one_count():
     s = {"cite": "F01", "heading": "Profit doubles in 8 months"}
     claims.set_right(s, {"F01": {"text": "Profit doubled in 8 months, after eight months of losses."}})
     assert s["heading"] == "Profit doubles in 8 months"
+
+
+def test_a_price_beside_its_move_may_go():
+    """the saved postmarket-2026-12-21-v2 stopped at slide words: "up 15.6% at ₹279 on Monday" kept the heading's price (E-392)"""
+    import slide_build
+    def body(line):
+        s = {"heading": "Belrise Industries shares close at ₹279", "dek": "", "block": "para", "copy": [line]}
+        slide_build.heading_echo(s)
+        return s["copy"][0]
+    assert body("The stock ended up 15.6% at ₹279 on Monday, its biggest gain since listing.") == "The stock ended up 15.6% on Monday, its biggest gain since listing."
+    for line in ("The company sold new shares at ₹279 to large funds.", "Each holder was paid at ₹279 a share in cash."):
+        assert body(line) == line

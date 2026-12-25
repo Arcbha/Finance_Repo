@@ -2917,3 +2917,13 @@ a loss in crore against a loss per ₹100.
 - Symptom: midday-2026-12-20-v3 stopped at the plan: the first answer spelled a size, its correction wrote a length of time in digits that the fact spells.
 - Rule: code sets the count as the fact has it: sizes in digits, lengths of time in the fact's own word. No planner call is bought for a spelling.
 - Check: engine/test_assurance.py, test_a_count_in_words_and_in_digits_is_one_count.
+
+## E-392 · 2026-12-25 · A price beside its own move stopped the slide words
+- Symptom: since E-387 two saved answers of postmarket-2026-12-21-v2 failed the free replay: "ended up 15.6% at ₹279" kept the ₹279 its heading prints, and the repeat check refused it.
+- Rule: a price that follows its own move ("up 15.6% at ₹279") may go when the heading prints it. A price a sale or payment is made at stays.
+- Check: engine/test_assurance.py, test_a_price_beside_its_move_may_go; engine/carousel_replay.py --only sessions.
+
+## E-393 · 2026-12-25 · The review's finished words were thrown away for being two lines
+- Symptom: Account 2's finding on midday-2026-12-19-v2: two sentences for a slide of one paragraph were refused, a paid rewrite broke the slide and another look was bought.
+- Rule: the review's two sentences are joined into the one paragraph and pass every check. The writer's own answers keep the strict count.
+- Check: engine/test_repair_round.py, test_the_reviews_two_sentences_are_one_paragraph.
