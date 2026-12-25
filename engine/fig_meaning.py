@@ -35,10 +35,14 @@ RANGE = re.compile(r"(?<![\w.,\-–])([₹$€£]?)(\d[\d,]*(?:\.\d+)?)(?:-|\s?�
                    r"trillion\b|tn\b|percentage points?\b))", re.I)
 
 
+# half the outlets print "over 90 per cent": read as a bare 90, it backed no fact that says 90% (E-307)
+PER_CENT = re.compile(r"(\d)\s?(?:per\s?cent|pct)\b(?!age)", re.I)
+
+
 def ranges(text):
     """"declined 7-17%" → "declined 7% to 17%": read as "7" and "-17%", a headline with both ends was refused (rehearsal of the gold-loan
     story, E-220)"""
-    return RANGE.sub(r"\1\2\4 to \1\3\4", str(text or ""))
+    return RANGE.sub(r"\1\2\4 to \1\3\4", PER_CENT.sub(r"\1%", str(text or "")))
 
 
 def rupees(text):
@@ -62,6 +66,7 @@ VENUE = re.compile(r"\b(?:on|at) (?:the )?(?:NSE|BSE)\b(?!['’]s)|\bUS dollars?
 
 
 VENUES = {"bse", "nse", "exchange"}
+IT = re.compile(r"\W*(?:(?:that|and|but|which|while)\s+)*(?:it|they)\b", re.I)
 
 
 def named_clauses(text, carry=False):
@@ -80,6 +85,8 @@ def named_clauses(text, carry=False):
             first = first or own
             # "Aditya Infotech, the company behind CP Plus, stands out with a 552% gain": the aside does not take the figure over
             n = own | said or (last | first if carry else last)
+            if carry and own and IT.match(c):       # "that it might raise as much as $1 billion through a sale by the French parent" (E-307)
+                n = n | last | first
             # "it had agreed to acquire AE Group, a Spanish maker, from CAPZA for ₹900 crore": the seller does not take the price over (E-262)
             if carry and own and re.match(r"\W*from\b[^.;]*\bfor (?:about |approximately |around |nearly )?[₹$€£]", c, re.I):
                 n = n | last | first

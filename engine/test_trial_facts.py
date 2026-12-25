@@ -103,3 +103,13 @@ def test_a_distance_from_the_peak_agrees_with_the_companys_own_close():
     assert "35%" in out["figures"] and "30%" not in out["figures"] and "538" in " ".join(out["figures"])
     assert fact_pack.own_prices([row("Acme Metal shares closed at ₹376.60 on Friday."), row(peak)])[1]["text"] == peak
     assert fact_pack.own_prices([row("Other Metal shares closed at ₹349.80 on Friday."), row(peak)])[1]["text"] == peak
+
+
+def test_the_headlines_own_news_is_a_stated_fact():
+    """E-307: all its words are the company's and the headline's, so nothing was left to look for and the main fact was held"""
+    art = ("# Pernod Ricard India confidentially files IPO papers with Sebi\n\nThe Indian subsidiary of Pernod Ricard has filed its draft IPO "
+           "papers confidentially with market regulator Sebi. Medquimica has been part of the Lupin Group since 2015.")
+    assert fact_pack.stated("Pernod Ricard India has confidentially filed draft IPO papers with Sebi", art)
+    assert not fact_pack.stated("Pernod Ricard India has not filed draft IPO papers with Sebi", art)
+    assert fact_pack.stated("Medquimica has been part of the Lupin Group since 2015", art)
+    assert not fact_pack.stated("Medquimica has been part of the Lupin Group since 2016", art)

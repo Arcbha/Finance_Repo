@@ -119,3 +119,18 @@ def test_a_fall_since_listing_is_no_fall_of_the_listing_day():
     assert not fm.compare("Shareholders who bought at listing on 15 June 2026 are down 33%.", fact)
     assert not fm.compare("The shares are down 33% since listing on 15 June 2026.", fact)
     assert not fm.compare("The shares fell 4.19% on 18 December.", ["The shares closed at ₹349.80 on 18 December 2026, down 4.19%."])
+
+
+def test_per_cent_in_words_is_a_percentage():
+    """the free fact check of the Lupin story, 2026-12-25 (E-307)"""
+    art = "# Lupin launches an inhaler\n\nThe inhaler is estimated to reduce emissions by over 90 per cent. Lupin's margin rose 12 percentage points."
+    assert fm.backs("Lupin's inhaler is estimated to reduce emissions by over 90%", art)
+    assert not fm.backs("Lupin's margin rose 12%", art)
+
+
+def test_it_is_the_company_before_it():
+    """Pernod Ricard India's IPO (E-307): the French parent in the same clause took the amount over"""
+    art = ("# Pernod Ricard India files IPO papers\n\nThe Pernod subsidiary was preparing to file documents for an IPO and that it might raise "
+           "as much as $1 billion entirely through an offer for sale by the French parent.")
+    assert fm.backs("Pernod Ricard India might raise as much as $1 billion", art)
+    assert not fm.backs("Carlsberg might raise as much as $1 billion", art)

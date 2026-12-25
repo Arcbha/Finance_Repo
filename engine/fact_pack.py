@@ -300,9 +300,12 @@ def stated(text, source):
     way = lambda t: tuple(bool(r.search(re.sub(r"\w-up\b", "", t))) for r in (fig_meaning.NEG, fig_meaning.UP, fig_meaning.DOWN))  # noqa: E731
     # the company the article is about is not named again in every sentence: "Shipments are likely to return to normal …" (E-220)
     about = said(" ".join(re.findall(r"\b[A-Z][\w&-]+", source.split("\n", 1)[0]))) if source.startswith("# ") else set()
-    want, parts = said(text) - about, re.split(r"(?<=[.!?])\s+|\n+", source)
-    return len(want) >= 6 and any(len(want & said(p)) >= 0.8 * len(want) and way(p) == way(text)
-                                  for i in range(len(parts)) for p in (parts[i], " ".join(parts[i:i + 2])))
+    full, parts = said(text), re.split(r"(?<=[.!?])\s+|\n+", source)
+    # the headline's own news ("Pernod Ricard India has confidentially filed draft IPO papers") is all company and headline words: with
+    # those taken off too little was left to look for, and the post lost its main fact (E-307). It is then looked for with them
+    wants, years = [w for w in (full - about, full) if len(w) >= 6], set(re.findall(r"\b(?:19|20)\d\d\b", text))
+    return any(len(want & said(p)) >= 0.8 * len(want) and way(p) == way(text) and years <= set(re.findall(r"\b(?:19|20)\d\d\b", p))
+               for want in wants for i in range(len(parts)) for p in (parts[i], " ".join(parts[i:i + 2])))
 
 
 # a broker's price target or the upside it implies never goes on a slide (desk-editor rule "Safe", SEBI): test 49's plan built three slides

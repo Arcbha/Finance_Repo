@@ -2,25 +2,26 @@
   "step": "review",
   "status": "failed",
   "problems": [
-    "  slide 3 · desk: Redo or recrop the picture so the cut-off black shapes above the ribbon disappear, keeping dancer and tanker.",
-    "  slide 5 · desk: Replace the dek: the pack supports neither a defence expansion nor investors welcoming it.",
-    "  slide 7 · reader: “Higher interest rates can make zero-interest gold less attractive”: A jump the earlier lines did not set up: no slide says interest rates are high or rising, so I had to guess that this is why gold is down about 15% this year."
+    "copy: slide 1: desk: In the cover headline and note, name the company in full: Belrise Industries, replacing the short Belrise. [repair refused: the new dek does not fit where the old one stood: at most 2 line(s) of 39 characters, and ‘Belrise Industries had its best day since listing.’ has 50]",
+    "picture: slide 3: desk: Redo or recrop the picture so the cut-off black shapes above the ribbon disappear, keeping dancer and tanker. [no new picture: other findings are open]",
+    "animation: slide 1: cover loop: fail: the ribbon leaps into large broken curls over the headline, and the dancer's arm changes pose. [no new clip: other findings are open]",
+    "engine: still open: ✗ Cover motion reviewed"
   ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 48.2,
+      "seconds": 3.4,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-21-v2/audit.txt": "10a1527a07d0bdb23dfd129f31156d3b2c06ad519fb23a5452dcf6231bc86455"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-21-v2/audit.txt": "756459677795bc1052c68f35caeff79e38afc6e6b2f3ad82cdd5e5650f0a280c"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-21-v2/desk.md": "ef4917a803adf5aca5daa5e1eb4681e70362598269e29f674ef6b439ebe80f5b",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-21-v2/desk.md": "1551f79342c2c6aae84050c61a8d18cd847de2140bec2b1f6058407945d84252",
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-21-v2/cold-read.json": "70862e5ec1b4c3b4c542c2af2272e64c5b5116c6915734e652060fcc690b11f1"
   },
-  "at": "2026-12-25T04:13:14+00:00",
-  "req": "build-20261225-090243-postmarket-2026-12-21-v2",
-  "attempt": "51720763058.1"
+  "at": "2026-12-25T04:56:04+00:00",
+  "req": "build-20261225-100500-postmarket-2026-12-21-v2",
+  "attempt": "51727412761.1"
 }
