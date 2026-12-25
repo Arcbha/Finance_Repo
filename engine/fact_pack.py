@@ -361,9 +361,22 @@ def dated(text, source):
                                        for s in re.split(r"(?<=[.!?])\s+|\n+", source))
 
 
+AS_OF = re.compile(r",?\s+(?:as of|as (?:reported|stated|said|announced) on|reported on)\s+(\d{1,2})\s+([A-Z][a-z]+)\s+(\d{4})(?=[.\s]*$)")
+
+
+def without_own_day(text, source):
+    """the fact without ", as of 20 December 2026" at its end when that is the day its article came out: the fact call adds that date by
+    itself, no sentence of the article prints it, and story 1 of window V1 lost three true facts of five to it (E-312). Any other date
+    stays and has to be found"""
+    m, at = AS_OF.search(text), published(source)
+    same = m and at and (int(m[1]), m[2][:3].lower(), int(m[3])) == (at.day, MONTHS[at.month - 1].lower(), at.year)
+    return text[:m.start()].rstrip() + "." if same else text
+
+
 def stated(text, source):
     """a fact without a figure ("not all of these shares will come for sale, promoters hold a sizable portion"): one passage of the
     source, two sentences at most, holds four in five of its words and says yes or no, up or down, as it does (E-186)"""
+    text = without_own_day(text, source)
     said = lambda t: set(re.findall(r"[a-z]{4,}", t.lower()))  # noqa: E731
     way = lambda t: tuple(bool(r.search(re.sub(r"\w-up\b", "", t))) for r in (fig_meaning.NEG, fig_meaning.UP, fig_meaning.DOWN))  # noqa: E731
     # the company the article is about is not named again in every sentence: "Shipments are likely to return to normal …" (E-220)
