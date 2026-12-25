@@ -1,16 +1,14 @@
 {
  "slug": "evening-2026-12-21-v5",
- "at": "2026-12-25T22:57:53",
+ "at": "2026-12-26T00:15:23",
  "facts": [
   {
    "id": "F01",
-   "text": "Certificates of deposit (CDs) worth 6.7 trillion rupees ($72.6 billion) are due to mature between December 21 and March 31, 2026, a period when cash conditions typically tighten.",
-   "who": "Indian retail investors in banks and debt funds",
+   "text": "Certificates of deposit (CDs) worth 6.7 trillion rupees ($72.6 billion) are due to mature between December 21 and March 31, depository data showed.",
+   "who": "Indian bank treasuries and depositors tracking liquidity",
    "sources": [
     "S01"
    ],
-   "why": "Depository data showed large CD volumes maturing before the financial year-end.",
-   "compare": "6.7 trillion rupees of CDs maturing in that window",
    "figures": [
     "6.7trillion",
     "72.6billion"
@@ -27,11 +25,12 @@
   {
    "id": "F02",
    "text": "India's banking-system liquidity deficit widened to more than 3 trillion rupees last week, reaching levels last seen nearly three years back.",
-   "who": "Indian retail investors tracking bank funding costs",
+   "who": "Indian banks and money-market traders",
    "sources": [
     "S01"
    ],
    "why": "Robust credit growth, recent tax outflows and subdued government spending added to liquidity pressures.",
+   "background": "The liquidity deficit is the gap between what banks need and the cash available in the banking system.",
    "figures": [
     "3trillion"
    ],
@@ -46,11 +45,12 @@
   },
   {
    "id": "F03",
-   "text": "The RBI has injected nearly 5 trillion rupees through longer-term 14-day and 28-day variable-rate repo (VRR) operations over the past two weeks to help banks absorb tax-related outflows.",
-   "who": "Indian retail investors and bank depositors",
+   "text": "The RBI has injected nearly 5 trillion rupees through longer-term 14-day and 28-day variable-rate repo (VRR) operations over the past two weeks.",
+   "who": "Indian banks facing tax-related outflows",
    "sources": [
     "S01"
    ],
+   "why": "The RBI acted to help banks absorb tax-related outflows.",
    "figures": [
     "14",
     "28",
@@ -67,12 +67,12 @@
   },
   {
    "id": "F04",
-   "text": "The RBI has held several one-on-one discussions with lenders, mainly state-run banks, over the past few days on tight liquidity conditions and plans to roll over maturing certificates of deposit.",
-   "who": "Indian retail investors and bank customers",
+   "text": "The RBI has held several one-on-one discussions with lenders over the past few days, mainly state-run banks, on tight liquidity conditions and plans to roll over maturing certificates of deposit, three treasury officials said on Monday.",
+   "who": "State-run bank treasuries",
    "sources": [
     "S01"
    ],
-   "why": "Concerns that large volumes of bulk deposits maturing before the financial year-end could strain banking system liquidity further.",
+   "why": "The RBI consulted lenders on refinancing plans amid concern over large volume of maturing bulk deposits.",
    "figures": [],
    "verified_in": [
     "S01"
@@ -85,11 +85,30 @@
   },
   {
    "id": "F05",
-   "text": "The RBI plans to prioritise VRRs of varying maturities over other tools to manage upcoming CD redemptions, a person familiar with the central bank's thinking said.",
-   "who": "Indian retail investors in banks and debt funds",
+   "text": "Banks have sought more such VRR operations, with some expecting two- to three-month liquidity injections in the coming weeks.",
+   "who": "Indian banks and money-market traders",
    "sources": [
     "S01"
    ],
+   "compare": "the 14-day and 28-day VRR operations already injected",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  },
+  {
+   "id": "F06",
+   "text": "The RBI plans to prioritise VRRs of varying maturities over other tools to manage upcoming CD redemptions, a person familiar with the central bank's thinking said.",
+   "who": "Indian bank treasuries and money-market participants",
+   "sources": [
+    "S01"
+   ],
+   "why": "The RBI aims to manage upcoming CD redemptions without other liquidity tools.",
    "figures": [],
    "verified_in": [
     "S01"
@@ -105,7 +124,7 @@
   "input_tokens": 186,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 768,
-  "output_tokens": 650,
+  "output_tokens": 686,
   "service_tier": "standard",
   "output_tokens_details": {
    "thinking_tokens": 0,
