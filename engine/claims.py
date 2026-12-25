@@ -357,6 +357,50 @@ def forecast(s, rows):
 
 
 # ------------------------------------------------------------------ which quarter a figure is of
+PROMISE = re.compile(r"(?i)\b(?:keeps?(?! \w+ing\b)|retains?|(?:stays?|remains?) (?:safe|secure|protected|available|the same|unchanged|unaffected)|continues? to (?:get|receive|have)|"
+                     r"will (?:still|not lose|keep|always)|won['’]t (?:lose|change|be)|no (?:change|impact|disruption|effect|risk)|unaffected|unchanged|safe|secured?|protect(?:s|ed)|"
+                     r"guarantee[ds]?|ensures?|assure[ds]?|always|never|without (?:any )?(?:risk|loss|disruption))\b")
+OPEN = re.compile(r"(?i)^\W*(?:watch|see|next|ask|check|track|if|will|can|does|do|is|are)\b|\bwhether\b|\?")
+KEPT = re.compile(PROMISE.pattern + r"|(?i:\bcontinu\w*|\bmaintain\w*|\bcommit\w*)")
+SOME = re.compile(r"(?i)\b(?:select|some|certain|partly|partial\w*|limited)\b")
+SO = re.compile(r"(?i)[,;] (?:so|which is why|that is why|therefore)\s")
+
+
+def stronger(s, articles):
+    """a body line that promises, or gives a cause, the article does not. "Brazilian customers keep their supply" against "plan to
+    collaborate to ensure continued access to select Lupin medicines"; "The buyer is a subsidiary of Biolab, so Lupin agreed to divest"
+    against an article that joins the two nowhere (E-317). The review found such lines after every picture was bought"""
+    import clear_copy
+    import fact_pack
+    if not articles:
+        return []
+    source = [x for a in articles for x in fact_pack.sentences(a)]
+    pairs = [" ".join(source[i:i + 2]) for i in range(len(source))]
+    near = lambda words, group: max(group, key=lambda x: len(words & clear_copy.content(x)), default="")  # noqa: E731
+    out = []
+    for line in (x for text in clear_copy.body(s) for x in fact_pack.sentences(str(text).replace("*", ""))):
+        if OPEN.search(line) or clear_copy.is_gift(line):
+            continue
+        want = clear_copy.content(PROMISE.sub(" ", line))
+        if PROMISE.search(line) and want:
+            best = near(clear_copy.content(line), source)
+            held = clear_copy.content(best)
+            unsure = [w for r in (fact_pack.MAYBE, SOME) if (w := r.search(best)) and not r.search(line)]
+            if len(want & held) < 0.6 * len(want) or unsure or not KEPT.search(best):
+                out.append(f"“{line[:80]}” promises more than the article: say only what the fact says"
+                           + (f", as unsure as “{best[:140]}”" if unsure and len(want & held) >= 0.6 * len(want) else ""))
+        parts = SO.split(line, maxsplit=1)
+        if len(parts) == 2 and min(len(clear_copy.content(x)) for x in parts) >= 2:
+            told = clear_copy.content(parts[1])
+            event = near(told, source)
+            if len(told & clear_copy.content(event)) >= 0.7 * len(told):      # what follows "so" is the article's own news, not what it means for the reader
+                first = clear_copy.content(parts[0])
+                if not any(clear_copy.REASON.search(p) and len(told & clear_copy.content(p)) >= 0.6 * len(told) and len(first & clear_copy.content(p)) >= 0.6 * len(first)
+                           for p in pairs):
+                    out.append(f"“{line[:80]}” gives a cause the article does not: tell the two apart, without “so”")
+    return out
+
+
 ORDER = {"first": 1, "second": 2, "third": 3, "fourth": 4, "last": 4, "1st": 1, "2nd": 2, "3rd": 3, "4th": 4}
 MONTH = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
 MON = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*"

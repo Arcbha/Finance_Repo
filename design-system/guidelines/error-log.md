@@ -2596,3 +2596,15 @@ look A was all that was left.
 - Check: engine/test_fact_own_day.py, with six false claims (who did what, another company, year, day, the opposite, surer than the article).
 - Pre-market drafts follow the same rule where an article's own figure is accepted. On seven saved pre-market posts eleven more facts pass, none is lost.
 - Account 2's review (25 December): a weekday is the one in the week up to the article, never the next; a rumour, a denial or a refusal does not confirm an approval; buyer and seller may not change places, in facts with a figure too (`fact_pack.swapped`). No saved fact changes its status.
+
+## E-316 · 2026-12-25 · A line beside the fact was called its cause
+- Symptom: November's inflation was put down to December's oil prices; Lupin's sale got "Lupin agreed to divest its Brazilian arm" as its own reason, and a slide then wrote "The buyer is a subsidiary, so Lupin agreed to divest". A deal also carried the article's own day as the day it was agreed.
+- Cause: a why was kept once the article held its words anywhere. Nobody asked whether the article gives it as the reason for this fact.
+- Rule: a why stays only when its passage speaks of the fact and joins the two (`clear_copy.gives_reason`). Otherwise it is background, and a why that says the fact again goes. Saved packs pass the same check when the words are written. A deal keeps no date its article does not print.
+- Check: engine/test_assurance.py. On the saved posts 21 whys changed place or went.
+
+## E-317 · 2026-12-25 · Lupin's third run paid for the cover call before its words were checked
+- Symptom: midday-2026-12-20-v2 stopped at the free dry run because slide 2 never named its affected group, after 21,973 Opus tokens. Slide 5 also promised "Brazilian customers keep their supply", which the article does not say.
+- Cause: the words step did not ask the dry run's group rule, and no check compared a promise with the article.
+- Rule: `slide_build.check_all` asks for the group (Account 2's patch 12; lists count too) and `claims.stronger` refuses a promise or a "so" the article does not back, before the cover call.
+- Check: engine/test_assurance.py. On every saved post with its articles only the three faulty Lupin slides are refused.
