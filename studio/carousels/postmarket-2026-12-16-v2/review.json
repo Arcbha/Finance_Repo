@@ -1,51 +1,16 @@
 {
  "slug": "postmarket-2026-12-16-v2",
- "export": "b3b1b03b56aebc87",
+ "export": "eda3c690e9a35b6c",
  "defects": [
   {
-   "slide": 2,
-   "area": "reader",
-   "what": "“Indian retail investors finish below the open across three indices”: Investors do not finish below an open, indices do. I had to guess that it means the three indices fell, and nothing on the slide shows how retail investors were affected."
-  },
-  {
-   "slide": 2,
-   "area": "desk",
-   "what": "Indices close below the open, investors do not; correct the headline."
-  },
-  {
-   "slide": 3,
-   "area": "reader",
-   "what": "“The target range is now 4% to 4.25% of overnight US lending.”: It reads as if 4% to 4.25% is a share of all overnight lending. I had to guess that it means the interest rate charged on overnight loans."
-  },
-  {
    "slide": 4,
    "area": "reader",
-   "what": "“A bond yield is the return on a government bond (loans to a government or company).”: The bracket says a government bond is a loan to a government or a company, so I could not tell whether it defines government bonds or bonds in general."
-  },
-  {
-   "slide": 4,
-   "area": "reader",
-   "what": "“Yields rose as oil and US Treasury yields rebounded.”: It does not say which yields rose first (presumably Indian government bond yields), by how much or when, or why oil would push them up."
+   "what": "“Oil prices and US yields made bonds less attractive.”: It does not say whether oil prices and US yields went up or down, so I had to guess that both rose. It also does not explain how either one makes Indian bonds less attractive."
   },
   {
    "slide": 4,
    "area": "desk",
-   "what": "Fix the muddled bond definition; say which yield rose, when, how much and to what."
-  },
-  {
-   "slide": 6,
-   "area": "reader",
-   "what": "“Shares bought that day arrive late”: It does not say what they are late for. I had to guess that shares bought on 22 December do not qualify for the dividend."
-  },
-  {
-   "slide": 6,
-   "area": "desk",
-   "what": "Use the full company name, drop the doubled GAIL, and say who qualifies by December 22."
-  },
-  {
-   "slide": 7,
-   "area": "reader",
-   "what": "“Prasaditya ARC files for its first public share sale”: ARC is never expanded. The bullets describe buying and recovering bad loans but do not say that this is what ARC means."
+   "what": "Say that oil and US yields rose; shorten the headline to stay within 50 words."
   }
  ]
 }

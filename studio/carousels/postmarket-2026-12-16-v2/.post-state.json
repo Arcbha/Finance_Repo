@@ -77,10 +77,55 @@
     "07.png": "55c7945f2d33e1c99ddc74cfa190540cd94a9171db905899e5316df24e93a6ec",
     "08.png": "025d15a3a6c40f0333bd99bea932c6c8ab0e4cf94846bdf86c4593ea3b4f08c6"
    }
+  },
+  {
+   "at": "2026-12-25T17:20:03+00:00",
+   "req": "build-20261225-223705-postmarket-2026-12-16-v2",
+   "attempt": "51820274081.1",
+   "stage": "review",
+   "fixed": [
+    "slide 3: copy rewritten in the review's own words",
+    "slide 4: dek, copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "7dadcc98e3bf583033054e3b541314acbb2623cace71383bc0290e316426b23c",
+    "02.png": "bc7a5ffb5cffab159d0d7138a81db3106ba544099ee8f5795d832dfc05b6276b",
+    "03.png": "e48ccaa1867e5779898031498d06153a85fa8e4bcb00043bf0635752c63fa3f1",
+    "04.png": "f1599b269a746f5b80fec9c8b88fc8af3ce4e94e2763741c3bdaa3cc87df5c4b",
+    "05.png": "62cc9dea694f333dbb58fffa95713c24a1862cb5ea0bb19716ee63bbe3f4fae7",
+    "06.png": "61bdb470ad5c0f2f86237cf27db73cf158660ba0732a8aedf7fa38105a1daacf",
+    "07.png": "55c7945f2d33e1c99ddc74cfa190540cd94a9171db905899e5316df24e93a6ec",
+    "08.png": "025d15a3a6c40f0333bd99bea932c6c8ab0e4cf94846bdf86c4593ea3b4f08c6"
+   }
+  },
+  {
+   "at": "2026-12-25T17:22:11+00:00",
+   "req": "build-20261225-223705-postmarket-2026-12-16-v2",
+   "attempt": "51820274081.1",
+   "stage": "review",
+   "fixed": [
+    "slide 6: items rewritten in the review's own words",
+    "slide 4: heading, copy rewritten"
+   ],
+   "open": [],
+   "asked": true,
+   "files": {
+    "01.mp4": "7dadcc98e3bf583033054e3b541314acbb2623cace71383bc0290e316426b23c",
+    "02.png": "bc7a5ffb5cffab159d0d7138a81db3106ba544099ee8f5795d832dfc05b6276b",
+    "03.png": "e48ccaa1867e5779898031498d06153a85fa8e4bcb00043bf0635752c63fa3f1",
+    "04.png": "f4e01a203bf8248ec1e5c80d7a0b3fad75d3f78b596f0e295ae17d9de1d20b07",
+    "05.png": "62cc9dea694f333dbb58fffa95713c24a1862cb5ea0bb19716ee63bbe3f4fae7",
+    "06.png": "02d7eebf114efe36f3fbe770813f65d35b40ef3de1815c8b812bcd9d5b806bb8",
+    "07.png": "55c7945f2d33e1c99ddc74cfa190540cd94a9171db905899e5316df24e93a6ec",
+    "08.png": "025d15a3a6c40f0333bd99bea932c6c8ab0e4cf94846bdf86c4593ea3b4f08c6"
+   }
   }
  ],
  "counts": {
-  "full": 1
+  "full": 1,
+  "changed": 2
  },
  "decisions": [
   {
@@ -90,6 +135,35 @@
    "action": "full",
    "why": "first review of this post",
    "slides": []
+  },
+  {
+   "at": "2026-12-25T17:20:04+00:00",
+   "req": "build-20261225-223705-postmarket-2026-12-16-v2",
+   "attempt": "51820274081.1",
+   "action": "changed",
+   "why": "slides 2, 3, 4, 6, 7 changed since the last look; 3, 7 in its own words",
+   "slides": [
+    2,
+    4,
+    6
+   ],
+   "own": [
+    3,
+    7
+   ]
+  },
+  {
+   "at": "2026-12-25T17:22:11+00:00",
+   "req": "build-20261225-223705-postmarket-2026-12-16-v2",
+   "attempt": "51820274081.1",
+   "action": "changed",
+   "why": "slides 4, 6 changed since the last look; 6 in its own words",
+   "slides": [
+    4
+   ],
+   "own": [
+    6
+   ]
   }
  ],
  "looks": [
@@ -125,6 +199,56 @@
      "id": "s2-copy-desk",
      "slide": 2,
      "what": "desk: Indices close below the open, investors do not; correct the headline."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T17:20:46+00:00",
+   "req": "build-20261225-223705-postmarket-2026-12-16-v2",
+   "attempt": "51820274081.1",
+   "action": "changed",
+   "slides": [
+    2,
+    4,
+    6
+   ],
+   "engine": "4ae66b6ea345",
+   "files": {
+    "01.mp4": "7dadcc98e3bf583033054e3b541314acbb2623cace71383bc0290e316426b23c",
+    "02.png": "bc7a5ffb5cffab159d0d7138a81db3106ba544099ee8f5795d832dfc05b6276b",
+    "03.png": "e48ccaa1867e5779898031498d06153a85fa8e4bcb00043bf0635752c63fa3f1",
+    "04.png": "f1599b269a746f5b80fec9c8b88fc8af3ce4e94e2763741c3bdaa3cc87df5c4b",
+    "05.png": "62cc9dea694f333dbb58fffa95713c24a1862cb5ea0bb19716ee63bbe3f4fae7",
+    "06.png": "61bdb470ad5c0f2f86237cf27db73cf158660ba0732a8aedf7fa38105a1daacf",
+    "07.png": "55c7945f2d33e1c99ddc74cfa190540cd94a9171db905899e5316df24e93a6ec",
+    "08.png": "025d15a3a6c40f0333bd99bea932c6c8ab0e4cf94846bdf86c4593ea3b4f08c6"
+   },
+   "blocking": []
+  },
+  {
+   "at": "2026-12-25T17:22:44+00:00",
+   "req": "build-20261225-223705-postmarket-2026-12-16-v2",
+   "attempt": "51820274081.1",
+   "action": "changed",
+   "slides": [
+    4
+   ],
+   "engine": "4ae66b6ea345",
+   "files": {
+    "01.mp4": "7dadcc98e3bf583033054e3b541314acbb2623cace71383bc0290e316426b23c",
+    "02.png": "bc7a5ffb5cffab159d0d7138a81db3106ba544099ee8f5795d832dfc05b6276b",
+    "03.png": "e48ccaa1867e5779898031498d06153a85fa8e4bcb00043bf0635752c63fa3f1",
+    "04.png": "f4e01a203bf8248ec1e5c80d7a0b3fad75d3f78b596f0e295ae17d9de1d20b07",
+    "05.png": "62cc9dea694f333dbb58fffa95713c24a1862cb5ea0bb19716ee63bbe3f4fae7",
+    "06.png": "02d7eebf114efe36f3fbe770813f65d35b40ef3de1815c8b812bcd9d5b806bb8",
+    "07.png": "55c7945f2d33e1c99ddc74cfa190540cd94a9171db905899e5316df24e93a6ec",
+    "08.png": "025d15a3a6c40f0333bd99bea932c6c8ab0e4cf94846bdf86c4593ea3b4f08c6"
+   },
+   "blocking": [
+    {
+     "id": "s4-copy-desk",
+     "slide": 4,
+     "what": "desk: Say that oil and US yields rose; shorten the headline to stay within 50 words."
     }
    ]
   }

@@ -12,3 +12,26 @@ Why: Figures and dates hold, but slides 2, 4 and 6 need clearer, more exact word
 Cold read: FAIL — 7 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 4 fixes
+
+## Final · combined review (2026-12-25T17:20:46+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: f414e404815a39dc
+
+
+Why: Figures and dates match the pack, and the last review's requests are settled.
+Cold read: FAIL — 3 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-25T17:22:43+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: eda3c690e9a35b6c
+
+- Fix slide 4: Say that oil and US yields rose; shorten the headline to stay within 50 words.
+
+Why: Slide 4's figures match, but its cause line omits that oil prices and US yields rose.
+Cold read: FAIL — 2 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 2 fixes

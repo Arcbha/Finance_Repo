@@ -565,36 +565,51 @@
  "repair-round-0e93924e986449918df0": {
   "step": "repair-round",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T16:41:35+00:00",
   "req": "build-20261225-214904-postmarket-2026-12-16-v2",
-  "attempt": "51814983992.1",
+  "attempt": "51814983992.1"
+ },
+ "repair-round-again-3d3be1e45961c72a9f4d": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "superseded",
+  "at": "2026-12-25T16:41:40+00:00",
+  "req": "build-20261225-214904-postmarket-2026-12-16-v2",
+  "attempt": "51814983992.1"
+ },
+ "recheck-edf853c9f1e54142b624": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-25T17:20:06+00:00",
+  "req": "build-20261225-223705-postmarket-2026-12-16-v2",
+  "attempt": "51820274081.1"
+ },
+ "repair-round-b102b2c3f2eac24940d6": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T17:20:53+00:00",
+  "req": "build-20261225-223705-postmarket-2026-12-16-v2",
+  "attempt": "51820274081.1",
   "reply": [
    {
-    "3": {
-     "set": {
-      "copy": [
-       "The Fed raised its rate by 0.25 percentage points on December 9.",
-       "The target range is now 4% to 4.25% for overnight US loans."
-      ]
-     },
-     "why": "Says the range is the interest rate for overnight loans, not a share of lending."
-    },
     "4": {
      "set": {
-      "dek": "The return on government bonds is what holders earn. When oil and US rates rebounded, Indian yields rose.",
+      "heading": "India's 2036 bond yield rises to 7.2115%",
       "copy": [
        "On 16 December, India's 2036 government bond yield rose about 0.02 percentage points to 7.2115%."
       ]
      },
-     "why": "Defines the return simply and says US bond returns and oil rebounded that day, lifting Indian government yields."
+     "why": "Drops the unexplained oil and US yield line, keeping the figure and the fact that prices fell."
     }
    },
    {
-    "input_tokens": 962,
+    "input_tokens": 567,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 512,
-    "output_tokens": 169,
+    "output_tokens": 82,
     "service_tier": "standard",
     "output_tokens_details": {
      "thinking_tokens": 0,
@@ -603,39 +618,30 @@
    }
   ]
  },
- "repair-round-again-3d3be1e45961c72a9f4d": {
+ "repair-round-again-fdffd49201d5a57ad803": {
   "step": "repair-round-again",
   "provider": "deepseek",
   "status": "answered",
-  "at": "2026-12-25T16:41:40+00:00",
-  "req": "build-20261225-214904-postmarket-2026-12-16-v2",
-  "attempt": "51814983992.1",
+  "at": "2026-12-25T17:20:57+00:00",
+  "req": "build-20261225-223705-postmarket-2026-12-16-v2",
+  "attempt": "51820274081.1",
   "reply": [
    {
-    "3": {
-     "set": {
-      "copy": [
-       "The Fed raised its benchmark rate by 0.25 percentage points on December 9.",
-       "The target range is now 4% to 4.25% interest on overnight US loans."
-      ]
-     },
-     "why": "Names what the range is a rate for, without '% of', and keeps every figure and the raised direction."
-    },
     "4": {
      "set": {
-      "dek": "The return on a government bond is the interest it pays. On 16 December India's 2036 yield rose as oil and US government bond returns rebounded.",
+      "heading": "Indian bondholders see value fall as India's 2036 bond yield rises",
       "copy": [
-       "On 16 December, India's 2036 government bond yield rose about 0.02 percentage points to 7.2115%."
+       "On 16 December, India's 2036 government bond yield rose about 0.02 percentage points to 7.2115%. Oil prices and US yields made bonds less attractive."
       ]
      },
-     "why": "Explains a bond in plain words in the same sentence, names the Indian yield that rose with date, size and level, and says what the US yields are."
+     "why": "Adds Indian bondholders to heading and replaces the confusing explanation with one everyday sentence."
     }
    },
    {
-    "input_tokens": 971,
+    "input_tokens": 239,
     "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 768,
-    "output_tokens": 187,
+    "cache_read_input_tokens": 1024,
+    "output_tokens": 88,
     "service_tier": "standard",
     "output_tokens_details": {
      "thinking_tokens": 0,
@@ -643,5 +649,42 @@
     }
    }
   ]
+ },
+ "recheck-ed0c5051b299eaa6f7b1": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T17:22:13+00:00",
+  "req": "build-20261225-223705-postmarket-2026-12-16-v2",
+  "attempt": "51820274081.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"On 16 December, the yield on India's 2036 government bond rose about 0.02 percentage points to 7.2115%, which means its price fell.\", \"why\": \"The slide says oil prices and US yields made bonds less attractive.\", \"soWhat\": \"If I already own this bond, or a bond fund that holds it, its value has probably slipped a little.\", \"confusions\": [{\"slide\": 4, \"line\": \"Oil prices and US yields made bonds less attractive.\", \"why\": \"It does not say whether oil prices and US yields went up or down, so I had to guess that both rose. It also does not explain how either one makes Indian bonds less attractive.\"}], \"repeats\": [], \"score\": 3}",
+    "{\"desk\":{\"figures\":[{\"slide\":4,\"figure\":\"2036\",\"fact\":\"F11\",\"ok\":true},{\"slide\":4,\"figure\":\"16 December\",\"fact\":\"F11\",\"ok\":true},{\"slide\":4,\"figure\":\"0.02 percentage points\",\"fact\":\"F11\",\"ok\":true},{\"slide\":4,\"figure\":\"7.2115%\",\"fact\":\"F11\",\"ok\":true}],\"fixes\":[{\"slide\":4,\"change\":\"Say that oil and US yields rose; shorten the headline to stay within 50 words.\",\"set\":{\"headline\":\"Indian bondholders lose value as 2036 bond yield rises\",\"body\":[\"On 16 December, India's 2036 government bond yield rose about 0.02 percentage points to 7.2115%. Costlier oil and higher US yields made these bonds less attractive.\"]}}],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Slide 4's figures match, but its cause line omits that oil prices and US yields rose.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2785,
+        "cache_read": 0,
+        "cache_write": 8161,
+        "total": 10950
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
  }
 }

@@ -2,26 +2,25 @@
   "step": "review",
   "status": "failed",
   "problems": [
-    "copy: slide 3: reader: “The target range is now 4% to 4.25% of overnight US lending.” — It reads as if 4% to 4.25% is a share of all overnight lending. I had to guess that it means the interest rate charged on overnight loans. [repair refused: adds: % of what? 'The target range is now 4% to 4.25% inte' (name it with the word of: “17% of …”)]",
-    "copy: slide 4: reader: “A bond yield is the return on a government bond (loans to a government or company).” — The bracket says a government bond is a loan to a government or a company, so I could not tell whether it defines government bonds or bonds in general. [repair refused: adds: 'yields' unexplained ('Bond yields rise') — say on this slide what it does, in plain words; explain bond at first use, in the sentence that uses it, or write it in plain words]",
-    "copy: slide 4: reader: “Yields rose as oil and US Treasury yields rebounded.” — It does not say which yields rose first (presumably Indian government bond yields), by how much or when, or why oil would push them up. [repair refused: adds: 'yields' unexplained ('Bond yields rise') — say on this slide what it does, in plain words; explain bond at first use, in the sentence that uses it, or write it in plain words]",
-    "copy: slide 4: desk: Fix the muddled bond definition; say which yield rose, when, how much and to what. [repair refused: adds: 'yields' unexplained ('Bond yields rise') — say on this slide what it does, in plain words; explain bond at first use, in the sentence that uses it, or write it in plain words]"
+    "slide 4: ‘Oil prices and US yields made bonds less attractive.’ — It does not say whether oil prices and US yields went up or down, so I had to guess that b",
+    "reader score 3 < 4",
+    "desk: slide 4: Say that oil and US yields rose; shorten the headline to stay within 50 words."
   ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 63.1,
+      "seconds": 32.6,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/audit.txt": "bc6e4e414f1cb8b7bc6b40daa56d4361c3b30667780dccd51b9ff3035ef02064"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/audit.txt": "c73b59cd83138957f2e2d97d45eb813854e8331f343dc86e244d8decaa4ce8cb"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/desk.md": "93ac22ff78771897989bbab26be4a5b4aaedadb17791f12175c063bf7c4cca36",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/cold-read.json": "eef15c7a04ef3d234851e0e6b31861df836441cb0ed92b52702d382b76337585"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/desk.md": "29d7a49cd84e6b8bed4d883de99fb04480ccbc88be0b25233cb53778d3215ee1",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/cold-read.json": "691403eb8e69c05fb27ba668e3b49fd16e53b32f0cfc79bada755c1ad2a27766"
   },
-  "at": "2026-12-25T16:41:26+00:00",
-  "req": "build-20261225-214904-postmarket-2026-12-16-v2",
-  "attempt": "51814983992.1"
+  "at": "2026-12-25T17:22:44+00:00",
+  "req": "build-20261225-223705-postmarket-2026-12-16-v2",
+  "attempt": "51820274081.1"
 }
