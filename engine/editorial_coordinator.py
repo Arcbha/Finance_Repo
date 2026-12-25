@@ -329,7 +329,7 @@ def short_deks(plan, problems, again):
     for n in [int(m[1]) for m in map(LONG_DEK.match, problems) if m]:
         x = next((s for s in plan["slides"] if s.get("n") == n), None)
         was = str((x or {}).get("dek") or "")
-        sents = re.split(r"(?<=[.!?])\s+", was)
+        sents = re.split(r"(?<=[.!?])(?!\s+[a-z])\s+", was)
         i = max(range(len(sents)), key=lambda k: len(sents[k].split()))
         one = slide_build.tight(sents[i])
         tries = [one, slide_build.without_tail(one)]
@@ -588,7 +588,7 @@ HEDGE = re.compile(r"(?i)\b(?:once|will|could|may|might|would|after|when|if|unti
 
 
 def sentences_of(slide):
-    return [x for _, t in segments(slide) for x in re.split(r"(?<=[.!?;])\s+", t) if x.strip()]
+    return [x for _, t in segments(slide) for x in re.split(r"(?<=[.!?;])(?!(?<!;)\s+[a-z])\s+", t) if x.strip()]
 
 
 def contradictions(plan, notes):

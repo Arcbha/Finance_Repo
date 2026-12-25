@@ -1466,7 +1466,10 @@ def negative_lines(s):
         return []
     cp = [str(x) for x in (s.get("copy") or [])]
     heads = [s.get(k) for k in ("title", "kicker", "sub", "text", "line", "label")] + cp[:2] + [x for x in cp[2:] if len(x.split()) <= 12]
-    return [t for h in heads if h and NEG.search(t := str(h).replace("*", ""))]
+    # the rule is for headlines (T59). A body line may say what did not happen when that is the slide's own fact: "the board did not
+    # seek the committee's recommendation" was refused three times, and the writer turned it into "skipped a committee's approval" (E-441)
+    body = {str(x) for x in cp if x not in (s.get("heading"), s.get("dek"))} if s.get("heading") and NEG.search(str(s.get("fact") or "")) else set()
+    return [t for h in heads if h and str(h) not in body and NEG.search(t := str(h).replace("*", ""))]
 
 
 # a % that is a move says what moved and is no "% of what?" (test 21, sixth try, 2026-12-24: the desk's own sentence "Consulting

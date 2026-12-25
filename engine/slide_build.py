@@ -154,6 +154,20 @@ def edition_faults(n, s):
     return out
 
 
+LIST_WORDS = 18                          # three entries of six words, the least a list says anything in
+
+
+def room_for_list(s):
+    """a planned second line that leaves a list under 18 words is opened, so the words call writes it shorter in the same request. The
+    plan's check counts only entries the plan wrote itself: a 15-word line left three bullets 15 words, and no answer could fit (E-442)"""
+    if s.get("block") not in ("bullets", "numbered") or not s.get("dek") or not missing_body(s) or "dek" in (s.get("reword") or {}):
+        return
+    top = visible_words({**s, "block": None})
+    most = copy_limit(s) - LIST_WORDS - words([s.get("heading") or s.get("line")])
+    if copy_limit(s) - top < LIST_WORDS and most >= 5:
+        s.setdefault("reword", {})["dek"] = [f"say it in at most {most} words: the list below needs the room"]
+
+
 def prepared(spec):
     """Coordinator supplies editorial copy before composition. Keep it immutable."""
     if spec.get("plannedBy") != "editorial-coordinator":
@@ -162,6 +176,7 @@ def prepared(spec):
         if s.get("type") == "statement" and not s.get("text") and s.get("compose") is not False:
             s["type"] = "clip"
             s.pop("text", None)
+        room_for_list(s)
         s["lockedCopy"] = {k: s[k] for k in ("heading", "dek") if s.get(k) and k not in (s.get("reword") or {})}      # E-310: the plan left it open
         if s.get("block") in BLOCKS:
             s["blockFixed"] = True
@@ -258,7 +273,7 @@ def problems(n, s, prev, nxt, pack, allowed):
     elif words(s["heading"]) > HEAD_WORDS:
         out.append(f"heading {words(s['heading'])} words (≤ {HEAD_WORDS})")
     dek = s.get("dek") or ""
-    sents = [x for x in re.split(r"(?<=[.!?])\s+", dek.strip()) if x]
+    sents = [x for x in re.split(r"(?<=[.!?])(?!\s+[a-z])\s+", dek.strip()) if x]
     if not dek:
         out.append("no dek")
     elif len(sents) > DEK_SENTS or words(dek) > DEK_WORDS or any(len(x.split()) > DEK_SENT_WORDS for x in sents):
@@ -726,7 +741,7 @@ def must_stay(s, elsewhere=None):
     gone = {*clear_copy.spans(f"{s.get('heading')} . {s.get('dek')}"), *(elsewhere or {})}
     out += [say for k, say in clear_copy.spans(text).items() if k not in gone]
     terms = json.loads((ROOT / "studio/glossary.json").read_text())["terms"]
-    for line in (x for l in lines for x in re.split(r"(?<=[.!?])\s+", l)):
+    for line in (x for l in lines for x in re.split(r"(?<=[.!?])(?!\s+[a-z])\s+", l)):
         if any(re.search(rf"(?i)\b{re.escape(t)}s? (?:(?:is|are|means?) (?!\S*\d)|{editorial.DOES})", line) for t in terms) or \
                 len(line.split()) >= 6 and re.match(r"(?:An? )?[\w-]+(?: [\w-]+){0,2} (?:is|are|means) (?:an? |money |what )(?!\S*\d)", line):
             out.append(f"the meaning told in “{line}”")
@@ -778,7 +793,7 @@ def of_what(text):
     calls in a row left it out. Only a one-figure fall with no other base in its sentence; the figure and its sign stay (E-147)"""
     if not isinstance(text, str):
         return text
-    parts = re.split(r"(?<=[.!?])\s+", text)
+    parts = re.split(r"(?<=[.!?])(?!\s+[a-z])\s+", text)
     return " ".join(LOST.sub(r"lost \1 of its value", x) if x.count("%") == 1 and not OTHER_BASE.search(x) else x for x in parts)
 
 
@@ -916,7 +931,7 @@ def shorten(spec, n, check):
         return False
     import clear_copy
     stays = lambda x: LIMITS.search(x) or clear_copy.is_gift(x)  # noqa: E731  (the GIFT Nifty line is the desk's order)
-    whole = [x for line in s["copy"] for x in re.split(r"(?<=[.!?])\s+", line.strip()) if x]
+    whole = [x for line in s["copy"] for x in re.split(r"(?<=[.!?])(?!\s+[a-z])\s+", line.strip()) if x]
     bare = [re.sub(r"\s*\([^()]*\)", "", x) for x in whole]
     asides = sorted({m for x in whole for m in re.findall(r"\s*\([^()]*\)", x)}, key=len)
     tries = [t for t in [[tight(x) for x in whole]] if t != whole]

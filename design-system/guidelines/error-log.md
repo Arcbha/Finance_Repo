@@ -3129,6 +3129,27 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: letters that one of the post's articles gives to common words name nobody, and neither does the agency in "as per the ANI report".
 - Check: engine/test_owner_holes.py (`test_letters_for_common_words_do_not_take_a_rule_from_the_regulator`).
 
+## E-440 · 2026-12-26 · A fact lost who did it, and a draft slide named the wrong payer
+- Symptom: midday-2026-12-25-v3 (unpublished) had the fact "Paid Kishan's salary until March 2026 …", and its draft slide said Sundaram-Clayton paid him. The article says TVS Motor Corp. did.
+- Cause: the article was cut into sentences after "Corp.". The true fact then matched no sentence, and the tail of the cut one took its place with a capital letter in front.
+- Rule: no sentence ends before a small letter, nor at Corp., Pvt., Bros., Mrs. or an initial, where facts, slide words and repairs are cut. A piece that opens on a small letter never becomes a fact.
+- Check: engine/test_whole_sentence.py (`test_the_fact_keeps_who_paid`, `test_the_tail_of_a_cut_sentence_never_becomes_a_fact`).
+
+## E-441 · 2026-12-26 · A true negative was refused three times
+- Symptom: the same post: the fact "the board did not seek the committee's recommendation" could not be told on its slide, and the writer turned it into "skipped a committee's approval".
+- Rule: "Say what happened" (T59) is about headlines. A body line may say what did not happen when the slide's own fact says so; headlines and second lines stay refused.
+- Check: engine/test_whole_sentence.py (`test_a_body_may_tell_a_fact_that_is_a_negative`).
+
+## E-442 · 2026-12-26 · The plan left three bullets no room
+- Symptom: slide 7 of the same post came back with 47 words of 38 three times. Its planned headline and second line took 23, so three bullets had 15.
+- Rule: a planned second line that leaves a list under 18 words is opened, and the first words request writes it shorter. No extra call.
+- Check: engine/test_whole_sentence.py (`test_a_long_second_line_leaves_room_for_the_list`).
+
+## E-443 · 2026-12-26 · A busy git counted as a broken replay
+- Symptom: the recovery card of 04:50 IST listed one build as broken: "Another git process seems to be running".
+- Rule: that build is tried again after a short wait, twice at most.
+- Check: engine/test_whole_sentence.py (`test_a_busy_git_is_no_broken_replay`).
+
 ## E-402 · 2026-12-26 · The reader and the desk asked for opposite things
 - Symptom: on slide 4 of postmarket-2026-12-16-v2 the reader stopped at "Oil and US bond yields rebounded", code dropped the line, the desk asked for it back, and the next look began again: seven attempts. The review's "Its price falls when yields rise" was refused as no explanation of a yield, though the reader had asked for exactly that.
 - Rule: a point the desk once refused the slide for lacking is never dropped for failing the reader; the review's new wording of it is printed. A yield is explained by what it does to the price in the order "price falls when yields rise"; the bare "Yields rise when prices fall" is not enough.
