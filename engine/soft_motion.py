@@ -6,7 +6,7 @@ chips that melted. Cloth, a balloon or a tree only has to breathe where it stand
 smooth bend of the finished plate, so nothing melts, doubles, leaves or loses sharpness, and the last frame flows into the first.
 
 This is not the sliding crop E-090 rules out: no piece is cut out and nothing travels. The subject bends most in its middle and not at
-all where it stands; the plain ground around it stretches by the same few pixels. A rigid thing beside it is held still.
+all where it stands, nor behind the words; the plain ground around it stretches by the same few pixels. A rigid thing beside it is held still.
 
 It is used only when the cover's own action names a soft thing first, code finds that thing alone on a plain ground, and it is large
 enough to see. poster.py judges the result with every check a bought clip gets, and the Sonnet review looks at it. Anything else, and
@@ -14,11 +14,12 @@ any refusal, goes to Seedance as before.
 """
 import re
 import subprocess
+from pathlib import Path
 
 PHASE = "18_free_motion"
 MODEL = "soft-motion"
 CLOTH = r"cloth|fabric|silk|drapes?|curtains?|flags?|banners?|ribbons?|sails?|tarpaulin"
-SWAY = r"balloon|trees?|plant|sapling|bush|crops?|wheat|stalks?|tent|canopy|wings?"
+SWAY = r"balloon|trees?|plants?|flowers?|blossoms?|bouquet|spires?|stems?|leaves|branch(?:es)?|reeds?|grass(?:es)?|sapling|bush|crops?|wheat|stalks?|tent|canopy|wings?"
 RIGID = r"\b(?:collid|crash|knock|hits?\b|break|snap|tear|burst|pops?\b|falls?\b|drops?\b|cut|opens?\b|flies|lifts? off|tak(?:es|ing) off|rises? out)"
 SMALL, LARGE = 0.08, 0.55      # share of the picture the subject may take: under it nobody sees it, over it no plain ground is left
 FPS, FRAMES = 25, 75           # one breath of 3 s, seamless by construction; slide 1 plays it back to back
@@ -74,6 +75,36 @@ def held(img, mask):
     return far * far * (3 - 2 * far)
 
 
+def ease(x):
+    import numpy as np
+    x = np.clip(x, 0, 1).astype(np.float32)
+    return x * x * (3 - 2 * x)
+
+
+def under_words(img, poster):
+    """0…1 weight that is 0 behind the words and their boxes and grows back over 40 px, so what reaches up behind them never moves
+    there. The lupins of midday-2026-12-20-v2 stood behind the dek's box: 23 % of a bought clip's motion was under it, in every cut
+    (E-319). poster: the finished cover with its words on, or None"""
+    import cv2
+    import numpy as np
+    if poster is None:
+        return np.ones((H, W), np.float32)
+    full = cv2.resize(poster, (img.shape[1], img.shape[0]), interpolation=cv2.INTER_AREA)
+    typed = (cv2.absdiff(full, img).max(2) > 10).astype("uint8") * 255
+    typed = (cv2.resize(typed, (W, H), interpolation=cv2.INTER_AREA) > 60).astype("uint8")
+    typed = cv2.morphologyEx(typed, cv2.MORPH_CLOSE, np.ones((9, 9)))
+    return ease(cv2.distanceTransform(1 - typed, cv2.DIST_L2, 5) / 40) if typed.any() else np.ones((H, W), np.float32)
+
+
+def from_edge(mask):
+    """0…1 weight that is 0 at the picture's sides when the subject runs out of them: an arm that holds the flowers stays put there"""
+    import numpy as np
+    if not (mask[:, :2].any() or mask[:, -2:].any()):
+        return np.ones((H, W), np.float32)
+    x = np.arange(W)
+    return np.repeat(ease(np.minimum(x, W - 1 - x) / (W * .35))[None, :], H, 0)
+
+
 def bend(how, mask, hold, t, amp):
     """the displacement (dx, dy) at phase t of the loop, zero at t = 0: a wave that runs along the cloth, or a sway and a breath from
     the foot up"""
@@ -121,11 +152,13 @@ def make(plate, action, out):
     if not how:
         return {"why": word}
     img = cv2.imread(str(plate))
+    beside = Path(plate).parent / "poster.png"
+    words = under_words(img, cv2.imread(str(beside)) if beside.is_file() else None)
     mask = subject(img, many=how == "cloth")
     share = float(mask.mean())
     if not SMALL <= share <= LARGE:
         return {"why": f"the {word} takes {share:.0%} of the picture, wanted {SMALL:.0%} to {LARGE:.0%}"}
-    hold = held(img, mask) if how == "cloth" else np.ones((H, W), np.float32)
+    hold = words * (held(img, mask) if how == "cloth" else from_edge(mask))
     for amp in STEPS[how]:
         grey = [cv2.cvtColor(f, cv2.COLOR_BGR2GRAY) for f in frames(img, how, mask, hold, amp, size=(216, 270))]
         peak, mean = poster.loop_motion(grey)
@@ -148,15 +181,17 @@ def make(plate, action, out):
         p.stdin.close()
     if p.returncode:
         return {"why": "ffmpeg could not write the free loop"}
-    does = "ripples softly along its folds" if how == "cloth" else "sways and swells gently from its foot"
-    return {"action": f"The {word} {does} where it stands, in one steady repeating breath; everything else stays still.",
+    many = word.endswith("s") and word != "canvas"
+    does = (("ripple softly along their folds" if how == "cloth" else "sway and swell gently from their foot") if many
+            else "ripples softly along its folds" if how == "cloth" else "sways and swells gently from its foot")
+    rest = "what holds it follows a little, everything else" if hold[:, 0].max() == 0 else "everything else"
+    return {"action": f"The {word} {does} where {'they stand' if many else 'it stands'}, in one steady repeating breath; {rest} stays still.",
             "seconds": FRAMES / FPS, "bend": amp, "peak": round(peak, 3)}
 
 
 def possible(pdir, action):
     """can code move this cover's subject at all? About two seconds, nothing written. Without a saved plate only the action's words can
     tell (test 56, 2026-12-25: a ribbon was promised a free loop code could not make, and the repair round was spent on it, E-311)"""
-    from pathlib import Path
     plate = Path(pdir) / "loop-plate.png"
     if not kind(action)[0]:
         return False

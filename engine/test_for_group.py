@@ -35,3 +35,14 @@ def test_an_index_name_is_no_figure():
     s = {"heading": "Nifty 50 fell 1.1% on Wednesday", "dek": "Traders saw the Nifty 50 slip.", "who": "traders",
          "fact": "The Nifty fell 1.1% on Wednesday."}
     assert not [e for e in edition.copy_errors(2, s) if "numbers outside fact" in e]
+
+
+def test_the_reviews_own_opening_goes_inside_the_sentence():
+    """a right line was refused twice for "For <group>:" alone (midday-2026-12-20-v2, E-319)"""
+    from repair_round import group_inside
+    said = group_inside("For Indian pharma investors: Lupin Ltd keeps serving Brazil through a local affiliate.", "Indian pharma investors")
+    assert said == "What matters to Indian pharma investors: Lupin Ltd keeps serving Brazil through a local affiliate."
+    assert not errs("Lupin Ltd keeps serving Brazil", said, "Indian pharma investors")
+    assert group_inside("Gold loan borrowers: the lender may sell the gold.", "gold loan borrowers").startswith("What matters to gold loan borrowers: The")
+    for kept in ("Bond investors lost two offers.", "Bond investors, who bid high, lost.", "For now, bond investors wait."):
+        assert group_inside(kept, "bond investors") == kept

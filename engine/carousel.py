@@ -1933,7 +1933,8 @@ GATE_TIERS = json.loads((ROOT / "studio/gates.json").read_text()) if (ROOT / "st
 # without the loop and the review), but they leave the ✗ fix list (autofix.failing, audit_learn) until their stage comes.
 END_STAGE_PENDING = {
     "Cover moves": ("slide 1 is a still",),
-    "Sameness review": ("no sameness.md",),
+    # an old PASS after a new cover loop waits for the next look too: as ✗ it stopped the loop stage just before that look (E-319)
+    "Sameness review": ("no sameness.md", "review is older than the latest render"),
     "Cover motion reviewed": ("no motion.review",),   # the review looks at the loop after it is shot (produce_end.py, cold_read)
 }
 
@@ -1946,7 +1947,7 @@ def end_stage_pending(name, seen):
     parts = [p.strip() for p in str(seen).split(";") if p.strip()]
     # test 17 (2026-12-22): with no review yet, the measured echo ("measured close to <post> … the review names nothing they
     # share") is the review's own question — the combined review answers it after the render
-    ok_parts = ("no sameness.md", "no elements recorded", "slide 1 is a still", "no motion.review", "measured close to")
+    ok_parts = ("no sameness.md", "no elements recorded", "slide 1 is a still", "no motion.review", "measured close to", "review is older than the latest render")
     return any(str(seen).startswith(m) for m in marks) and all(p.startswith(ok_parts) for p in parts)
 
 

@@ -89,6 +89,19 @@ def free_left(pdir):
     return bool(filmed(pdir) and not m.get("free") and soft_motion.on(Path(pdir).name) and soft_motion.possible(pdir, m.get("action")))
 
 
+def free_first(pdir):
+    """the loop stage starts on a take poster.py's checks refused in every cut → code moves the subject at once where it can. Judged
+    again first, the same clip failed the same check and used up the stage's repair round (midday-2026-12-20-v2, E-319)"""
+    import paid_calls
+    if filmed(pdir).get("ok") is not False or next_cut(pdir) is not None or not free_left(pdir):
+        return False
+    f = Path(pdir) / "poster.json"
+    p = json.loads(f.read_text())
+    p["motion"]["free"] = True
+    paid_calls.write_json(f, p)
+    return True
+
+
 def spent(pdir):
     """two loops of this cover were refused, or the one clip bought for it has no other cut left: no more"""
     now = standing(pdir)
