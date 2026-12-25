@@ -2594,3 +2594,4 @@ look A was all that was left.
 - Rule: such a fact passes as written only when one passage holds four in five of its words, every name in the same order, every day and year, the same yes or no, and is as certain as the fact. Otherwise the article's own nearest sentence takes its place, if it holds at least half of the fact and one of its names, stands on its own, names no outlet and is not told by another fact. Without such a sentence the fact stays held.
 - So a wording costs no fact, and a false claim is replaced by what the article says.
 - Check: engine/test_fact_own_day.py, with six false claims (who did what, another company, year, day, the opposite, surer than the article).
+- Pre-market drafts follow the same rule where an article's own figure is accepted. On seven saved pre-market posts eleven more facts pass, none is lost.

@@ -2,6 +2,8 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import claims  # noqa: E402
 import fact_pack  # noqa: E402
@@ -128,3 +130,17 @@ def test_a_sentence_that_cannot_stand_alone_is_not_used():
         "Lupin said yesterday it will build the Pune plant with bank loans and reserves.",
         "Lupin will build the Pune plant with bank loans, ET reported on Friday."))
     assert row("Lupin plans on constructing the Pune plant using bank loans plus reserves.", page)["status"] == "HOLD"
+
+
+def test_a_pre_market_draft_uses_the_same_rule(tmp_path, monkeypatch):
+    """most facts refused for having no figure were pre-market ones: Monday's 7:00 post reads them by the same rule"""
+    seen = {}
+    monkeypatch.setattr(fact_pack, "source_texts", lambda slug: {"S01": DEAL, "S02": PAGE})
+    monkeypatch.setattr(fact_pack, "check", lambda facts, texts, single_source=False, dates=False: seen.update(dates=dates) or sys.exit("seen"))
+    monkeypatch.setattr(fact_pack, "folder", lambda slug: tmp_path)
+    import paid_calls
+    monkeypatch.setattr(paid_calls, "ask", lambda *a, **k: ({"content": [{"type": "text", "text": '{"facts": []}'}]}, "k", True))
+    for article, want in ((True, True), (False, False)):
+        with pytest.raises(SystemExit):
+            fact_pack.draft("premarket-2026-12-28", quotes=[], single_source=article)
+        assert seen["dates"] is want

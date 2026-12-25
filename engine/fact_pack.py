@@ -634,7 +634,7 @@ def draft(slug, brief="", quotes=None, single_source=False, least=2):
     text = json.dumps({"facts": facts_in("".join(b.get("text", "") for b in r.get("content") or [] if b.get("type") == "text"))}, ensure_ascii=False)
     m = re.search(r"\{.*\}", text, re.S)
     data = json.loads(m.group(0)) if m else {}
-    rows = check(numbered(data.get("facts")), {k: texts[k] for k in ids}, single_source, dates=least == 1 or slug.startswith("postmarket-"))
+    rows = check(numbered(data.get("facts")), {k: texts[k] for k in ids}, single_source, dates=least == 1 or single_source or slug.startswith("postmarket-"))
     if clear:
         clear_copy.carry(rows, texts)
     import claims
