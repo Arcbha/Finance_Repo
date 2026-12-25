@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-a-weekday-is-changed-while-its-date-stays",
+ "history": [
+  {
+   "at": "2026-12-25T20:20:43+00:00",
+   "status": "VERIFIED",
+   "main_commit": "af40b05dcc14face6d37695b18146204f2373cd1",
+   "reason": "The three failing cases of the finding (synthetic lines modelled on the saved 'Friday, December 25') pass on this commit: weekday and date move together, and a date the article prints is held. They failed on 43fa35e6. Not proven: a live edition. Measured saving: none claimed.",
+   "after": 3
+  }
+ ]
+}
