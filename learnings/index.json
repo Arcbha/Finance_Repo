@@ -4,8 +4,8 @@
   "ADAPTED": 1,
   "DEFERRED": 1,
   "IMPLEMENTED": 1,
-  "REVIEWED": 4,
-  "SUBMITTED": 8,
+  "REVIEWED": 5,
+  "SUBMITTED": 7,
   "VERIFIED": 1,
   "WITHDRAWN": 1
  },
@@ -454,7 +454,7 @@
    "title": "Most second planner calls fix faults that code or the slide words call can settle",
    "area": "engine/editorial_coordinator.py",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -462,7 +462,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T18:28:01+00:00",
-   "updated_at": "2026-12-25T18:28:01+00:00",
+   "updated_at": "2026-12-25T18:40:08+00:00",
    "revision": 1,
    "key": "4fe7d5fe7c09ecba",
    "files": {
@@ -481,6 +481,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T18:28:01+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-25T18:40:08+00:00",
+     "by": "account-1"
     }
    ]
   },

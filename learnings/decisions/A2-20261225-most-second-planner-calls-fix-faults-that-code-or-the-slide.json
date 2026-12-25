@@ -1,0 +1,13 @@
+{
+ "finding": "A2-20261225-most-second-planner-calls-fix-faults-that-code-or-the-slide",
+ "history": [
+  {
+   "at": "2026-12-25T18:40:08+00:00",
+   "status": "REVIEWED",
+   "key": "4fe7d5fe7c09ecba",
+   "reason": "Sent to the thread: Find the next token and call leaks",
+   "finding_commit": "c7726e4ee79a2614a67ad9177b8152aaecaf8e95",
+   "overlap": "that thread's next pull request is about these calls"
+  }
+ ]
+}
