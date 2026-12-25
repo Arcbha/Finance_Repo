@@ -5,7 +5,7 @@
   "CLOSED": 34,
   "DEFERRED": 6,
   "IMPLEMENTED": 1,
-  "SUBMITTED": 1,
+  "REVIEWED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2113,7 +2113,7 @@
    "title": "The last one or two reader questions cost about 10,000 tokens a look and rarely end",
    "area": "engine/cold_read.py, engine/recheck.py, engine/repair_round.py",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -2121,7 +2121,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T22:46:33+00:00",
-   "updated_at": "2026-12-25T22:46:33+00:00",
+   "updated_at": "2026-12-25T23:07:22+00:00",
    "revision": 1,
    "key": "95c7588131287fda",
    "files": {
@@ -2134,6 +2134,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T22:46:33+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-25T23:07:22+00:00",
+     "by": "account-1"
     }
    ]
   },
