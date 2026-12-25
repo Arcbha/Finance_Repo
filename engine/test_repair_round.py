@@ -1427,3 +1427,16 @@ def test_a_cover_line_may_use_the_width_its_block_has():
     assert "17 characters" in rr.cover_patch({"fact": ""}, o, {"claim": ["Manappuram", "Finance lends", "against *gold*", "whose price keeps moving"]}, [])[1]
     o["claim"].pop("w")
     assert "16 characters" in rr.cover_patch({"fact": ""}, o, new, [])[1]
+
+
+@pytest.mark.parametrize("line,fact,stays", [
+    ("Capri Global sold the shares at ₹220 each.", "F05", True),              # the desk's own line keeps a confirmed figure
+    ("Capri Global sold the shares to big funds.", "F05", False),             # its line drops the figure: it still has to go
+    ("Capri Global sold the shares at ₹220 each.", "none", False)])           # no fact holds it: its line cannot save it
+def test_a_figure_the_desk_keeps_in_its_own_line_is_not_ordered_out(post, line, fact, stays):
+    read(post, desk={"verdict": "FIX", "voice": "PASS", "fixes": [{"slide": 2, "change": "Say what ₹220 is.", "set": {"dek": line}}],
+                     "figures": [{"slide": 2, "figure": "₹220", "fact": fact, "ok": False}]})
+    spec = json.loads((post.d / "carousel.json").read_text())
+    got = [f for f in rr.review_findings(post.d, spec) if f["slide"] == 2]
+    assert any("Say what" in f["what"] for f in got)                          # the slide keeps a finding either way
+    assert any("no confirmed fact" in f["what"] for f in got) is not stays

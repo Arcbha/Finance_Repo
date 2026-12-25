@@ -2481,3 +2481,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: a fact without a figure was compared after taking off the headline's own words, which left the headline's news too short to look for; "90 per cent" was read as a bare 90; "it might raise $1 billion … by the French parent" was given to "French". A year in such a fact was never compared.
 - Rule: "per cent" is %. "It" is the company before it. A fact without a figure may be found with the headline's words, and its years must stand in the same passage.
 - Check: engine/test_fig_meaning.py, engine/test_trial_facts.py.
+
+## E-308 · 2026-12-25 · The desk's own corrected line was refused for the figure it corrected
+- Symptom: Vedanta Aluminium (test 55) stopped on slide 3 alone. The desk had rewritten "On 15 June 2026 … were down 33%" as "Shareholders who bought at listing on 15 June 2026 are down 33%", and its line was refused with "the figure is still there: 33".
+- Cause: the desk also marks the figure in the old line as wrong, and every marked figure had to leave the slide, whatever the desk's new line said.
+- Rule: a figure stays when the desk's new line keeps it and the fact it names is confirmed and holds it. Without either, it still goes.
+- Check: engine/test_repair_round.py.

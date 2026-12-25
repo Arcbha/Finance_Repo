@@ -559,6 +559,7 @@ def review_findings(d, spec, export=""):
     export: the exports the review saw, when a round has changed some of them since (carry_on)"""
     import cold_read
     import post_state
+    import slide_build
     rec = read(Path(d) / "cold-read.json")
     if not export:
         rec = post_state.standing(d, rec)               # what it said about slides changed since is for the next look
@@ -599,9 +600,15 @@ def review_findings(d, spec, export=""):
         change = own_words(change, twice) if twice else change
         note = f" [say it without {', '.join(sorted(twice))}: another slide already prints it]" if twice else ""
         out += [finding(who, f"desk: {order}{note if who != 'picture' else ''}", n) for who, order in desk_orders(d, spec, n, change)]
+    pack = slide_build.facts(Path(d).name) if desk.get("figures") else {}
     for f in desk.get("figures") or []:
         if isinstance(f, dict) and (not f.get("ok") or str(f.get("fact", "none")).strip().lower() in ("", "none")):
             fig, n = repair.numbers(str(f.get("figure", ""))), f.get("slide")
+            fact = str((pack.get(str(f.get("fact"))) or {}).get("text") or "")
+            if fig and fig <= repair.numbers(fact) and any(fig <= repair.numbers(x["set"]) for x in desk.get("fixes") or [] if x.get("slide") == n and x.get("set")):
+                # the desk kept a confirmed figure in its own new line: it was the old line that told it wrongly. "are down 33%" in the desk's
+                # words was refused for the 33% it had marked under them (test 55, E-308). Its fix above stands as this slide's finding
+                continue
             ok = n != 1 and words_owner(d, spec, n) == "copy" and editable(slide(n), fig)
             out.append(finding("copy" if ok else "facts", f"desk: {f.get('figure')} has no confirmed fact: remove it", n, fig if ok else ()))
     fresh = rec.get("freshness") if isinstance(rec.get("freshness"), dict) else {}
