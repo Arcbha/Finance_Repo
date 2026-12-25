@@ -32,9 +32,12 @@ def clusters(slug):
     name = "post-candidates.json" if slug.startswith("postmarket-") else "candidates.json"
     f = ROOT / "news/morning" / (m.group(1) if m else "") / name
     try:
-        return [c.get("links") or [] for c in json.loads(f.read_text()).get("candidates") or []]
+        cands = json.loads(f.read_text()).get("candidates") or []
     except (OSError, ValueError):
         return []
+    import edition_clock
+    # E-333: a story whose one article came out after the post's cutoff is no reserve; it would be read and refused
+    return [c.get("links") or [] for c in cands if len(c.get("links") or []) > 1 or not edition_clock.too_new(slug, c.get("newest"))]
 
 
 def stories(rows, reg, ranked):
