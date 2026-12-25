@@ -153,3 +153,15 @@ def test_an_abbreviation_of_common_words_owns_no_figure():
 def test_a_whole_number_of_trillions_is_a_figure_to_check():
     import fact_pack
     assert ("5", "trillion") in fact_pack.norm_figs("The RBI injected nearly 5 trillion rupees.")
+
+
+def test_letters_the_article_gives_to_common_words_own_no_figure_in_the_fact_either():
+    """midday-2026-12-17-v2: since E-370 the article's own "(NBFCs)" was nobody's name, but the fact's bare "NBFCs" still was, and a fact
+    that repeats the article was dropped"""
+    source = ("Global investment firm JPMorgan has warned on gold loans. JPMorgan expects gold AUM growth across the non-banking financial "
+              "companies (NBFCs) under its coverage to moderate to 3% quarter-on-quarter in Q3 FY27, compared with 10% in the first half.")
+    assert fm.backs("JPMorgan expects gold AUM growth across the NBFCs under its coverage to moderate to 3% quarter-on-quarter in Q3 FY27, "
+                    "compared with 10% in the first half.", source)
+    assert not fm.backs("JPMorgan expects gold AUM growth across the NBFCs under its coverage to moderate to 4% quarter-on-quarter.", source)
+    assert not fm.backs("Muthoot expects NBFCs to raise ₹275 crore.", "AGI Infra raised ₹275 crore. Non-banking financial companies (NBFCs) lend.")
+    assert fm.plain_short_forms("the Reserve Bank of India (RBI) and foreign portfolio investors (FPIs)") == set()

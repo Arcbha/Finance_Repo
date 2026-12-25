@@ -19,6 +19,7 @@ Commands
   status                  one-line summary (used by rules_check and the app)
 """
 import argparse
+import functools
 import json
 import re
 import sys
@@ -98,16 +99,23 @@ def as_names(ws):
     return out
 
 
+@functools.lru_cache(maxsize=512)
+def page_runs(ws):
+    """one page's runs of six and of four words: a page is read again for every slide of every try, and its words never change"""
+    ws = as_names(list(ws))
+    return grams(ws, RUN_ANY), grams(ws, RUN)
+
+
 def copied(text, corp=None):
     """runs shared with an uploaded page: 4 words with ≥ 2 content words, or any 6 words. Returns [(id, phrase)]."""
     corp = corpus() if corp is None else corp
     ws, hits, seen = as_names(words(text)), [], set()
     mine4, mine6 = grams(ws, RUN), grams(ws, RUN_ANY)
     for cid, cw in corp.items():
-        cw = as_names(cw)
-        for g in mine6 & grams(cw, RUN_ANY):
+        six, four = page_runs(tuple(cw))
+        for g in mine6 & six:
             seen.add((cid, g))
-        for g in mine4 & grams(cw, RUN):
+        for g in mine4 & four:
             if sum(1 for x in g if x not in STOP and not x.isdigit() and "_" not in x) >= RUN_CONTENT:
                 seen.add((cid, g))
     for cid, g in sorted(seen):
