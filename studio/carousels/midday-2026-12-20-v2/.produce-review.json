@@ -2,25 +2,25 @@
   "step": "review",
   "status": "failed",
   "problems": [
-    "  slide 8 · repeat: Lupin Ltd will still serve Brazil through a local affiliate told on slides [1, 5, 8]: The point is told on slide 1 and again on slides 5 and 8, with nothing materially new.",
-    "slide 1: ‘Lupin Ltd agrees $40 million Brazil sale’ — \"Brazil sale\" does not say what is being sold, so I had to guess it was a Brazilian busine",
-    "slides [1, 5, 8]: Lupin Ltd will still serve Brazil through a local affiliate told twice"
+    "1 finding(s), by slide → studio/carousels/midday-2026-12-20-v2/review.json",
+    "  slide 8 · repeat: Lupin will still serve Brazil through an affiliate told on slides [1, 5, 8]: Slide 1 says it, slide 5 tells it again with little beyond a definition of affiliate, and slide 8's headline repeats it once more.",
+    "slides [1, 5, 8]: Lupin will still serve Brazil through an affiliate told twice"
   ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 33.2,
+      "seconds": 27.5,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v2/audit.txt": "1673103f69851e682b10b5feb736b4e1593469f6b110847878e8fd13623d33a8"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v2/audit.txt": "c083d0eb7f2ea4c6088b9633f8e2486e96df43baaae40e34b51a4c6941cf317e"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v2/desk.md": "11bcad9be11895bba8f07405dfa18eec7d8bf831440ae893ae36e6e5a0d2d5a8",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v2/cold-read.json": "2b0afc937e07eac8b16d8dac0da2f2321fb466374890acb024ad72e3582cfdb7"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v2/desk.md": "e8806aeaefec461a48b26fa727293707919eccdba0a5b8d63fc21f3593504853",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v2/cold-read.json": "1328f67bb6dddd2b61a8598d7939800e5da8e41a3719776f99a0cd35dcde1231"
   },
-  "at": "2026-12-25T11:23:26+00:00",
-  "req": "build-20261225-163741-midday-2026-12-20-v2",
-  "attempt": "51776331405.1"
+  "at": "2026-12-25T11:56:13+00:00",
+  "req": "build-20261225-171242-midday-2026-12-20-v2",
+  "attempt": "51780459668.1"
 }

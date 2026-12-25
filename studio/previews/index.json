@@ -770,7 +770,7 @@
   {
    "slug": "midday-2026-12-20-v2",
    "kind": "carousel",
-   "title": "Lupin Ltd agrees $40 million Brazil sale",
+   "title": "Lupin Ltd agrees $40 million Brazil unit sale",
    "theme": "",
    "audit": "FAIL",
    "slides": [
@@ -817,7 +817,7 @@
     }
    ],
    "caption": "Lupin Ltd has agreed to sell a Brazilian business, but the price and the cash tell different stories.",
-   "rendered": "2026-12-25T11:22:53Z",
+   "rendered": "2026-12-25T11:55:45Z",
    "created": "2026-12-25T06:07:56Z",
    "postDate": "2026-12-20",
    "coverOptions": {
@@ -857,30 +857,30 @@
      "main": {
       "session_pct": 1.0,
       "weekly_pct": 0.0,
-      "minutes": 0.4
+      "minutes": 0.3
      }
     },
     "tokens": {
      "input": 4,
-     "output": 2708,
+     "output": 2252,
      "cache_read": 0,
-     "cache_write": 7771,
-     "total": 10483
+     "cache_write": 7820,
+     "total": 10076
     },
-    "minutes": 0.4,
+    "minutes": 0.3,
     "failovers": 0,
-    "finished": "2026-12-25T11:23:19+00:00",
+    "finished": "2026-12-25T11:56:05+00:00",
     "kind": "midday",
-    "total_pct": 4.0,
-    "runs": 3
+    "total_pct": 5.0,
+    "runs": 4
    },
    "state": "needs-repair",
    "issues": [
     "Pending review: cover motion",
     "Pending review: visual freshness",
-    "slide 8 · repeat: Lupin Ltd will still serve Brazil through a local affiliate told on slides [1, 5, 8]: The point is told on slide 1 and again on slides 5 and 8, with nothing materially new.",
-    "slide 1: ‘Lupin Ltd agrees $40 million Brazil sale’ — \"Brazil sale\" does not say what is being sold, so I had to guess it was a Brazilian busine",
-    "slides [1, 5, 8]: Lupin Ltd will still serve Brazil through a local affiliate told twice"
+    "1 finding(s), by slide → studio/carousels/midday-2026-12-20-v2/review.json",
+    "slide 8 · repeat: Lupin will still serve Brazil through an affiliate told on slides [1, 5, 8]: Slide 1 says it, slide 5 tells it again with little beyond a definition of affiliate, and slide 8's headl",
+    "slides [1, 5, 8]: Lupin will still serve Brazil through an affiliate told twice"
    ]
   },
   {

@@ -532,15 +532,23 @@
  "recheck-586cf8814cee4bba17e5": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T11:22:54+00:00",
   "req": "build-20261225-163741-midday-2026-12-20-v2",
-  "attempt": "51776331405.1",
+  "attempt": "51776331405.1"
+ },
+ "recheck-755c7f329325592fedbb": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T11:55:46+00:00",
+  "req": "build-20261225-171242-midday-2026-12-20-v2",
+  "attempt": "51780459668.1",
   "reply": {
    "model": "sonnet",
    "results": [
-    "{\"what\": \"Lupin Ltd has agreed to sell its Brazilian subsidiary, Medquimica, to Biolab Farma Genericos for $40 million, paid partly upfront and the rest over two years, subject to Brazil's competition approval.\", \"why\": \"The slides do not say why Lupin is selling; they only set out the terms, the buyer and the approval needed.\", \"soWhat\": \"As an Indian pharma investor, I should expect Lupin to give up Medquimica for staged payments while still serving Brazil through a local affiliate.\", \"confusions\": [{\"slide\": 1, \"line\": \"Lupin Ltd agrees $40 million Brazil sale\", \"why\": \"\\\"Brazil sale\\\" does not say what is being sold, so I had to guess it was a Brazilian business until slide 2 named the subsidiary.\"}], \"repeats\": [{\"slides\": [1, 5, 8], \"figure\": \"Lupin Ltd will still serve Brazil through a local affiliate\", \"why\": \"The point is told on slide 1 and again on slides 5 and 8, with nothing materially new.\"}], \"score\": 4}",
-    "{\"desk\":{\"figures\":[{\"slide\":1,\"figure\":\"$40 million\",\"fact\":\"F01\",\"ok\":true},{\"slide\":1,\"figure\":\"two years\",\"fact\":\"F02\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":1,\"set\":{\"headline\":\"Lupin Ltd agrees $40 million Brazil unit sale\"}},{\"slide\":5,\"set\":{\"body\":[\"An affiliate is a linked company. Lupin Ltd will use one to serve Brazilian customers.\"]}},{\"slide\":8,\"set\":{\"dek\":\"Indian pharma investors can watch for clearance from Brazil's antitrust body. Lupin Ltd awaits that approval.\"}}],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 1's figures, date and company name match the pack, with no hype or advice.\"},\"motion\":{\"review\":\"pass: The lupin spires sway gently, most visibly the single left stem, while text and background stay still.\"}}"
+    "{\"what\": \"Lupin agreed to sell its Brazil unit for $40 million, with part paid upfront and the rest over two years.\",\n  \"why\": \"The slides give no reason for the sale; they only explain the payment terms, the buyer, the approval needed and that Lupin will still serve Brazil through an affiliate.\",\n  \"soWhat\": \"As an Indian pharma investor, I should expect the money in stages and watch for Brazil's antitrust body to clear the deal, while Lupin keeps a presence in that market.\",\n  \"confusions\": [],\n  \"repeats\": [{\"slides\": [1, 5, 8], \"figure\": \"Lupin will still serve Brazil through an affiliate\", \"why\": \"Slide 1 says it, slide 5 tells it again with little beyond a definition of affiliate, and slide 8's headline repeats it once more.\"}],\n  \"score\": 5}",
+    "{\"desk\": {\"figures\": [{\"slide\": 1, \"figure\": \"$40 million\", \"fact\": \"F01\", \"ok\": true}, {\"slide\": 1, \"figure\": \"two years\", \"fact\": \"F02\", \"ok\": true}, {\"slide\": 1, \"figure\": \"20 December\", \"fact\": \"F01\", \"ok\": true}], \"fixes\": [], \"clearer\": [{\"slide\": 8, \"set\": {\"headline\": \"Lupin Ltd awaits a decision from Brazil\"}}], \"voice\": \"PASS\", \"verdict\": \"PASS\", \"why\": \"Slide 1 matches the confirmed facts, and its new headline makes clear that a Brazil unit is being sold.\"}, \"motion\": {\"review\": \"pass: The lupin spires sway and swell slightly in the hands, while the text and background stay still.\"}}"
    ],
    "usage": [
     {
@@ -548,15 +556,15 @@
       {
        "tokens": {
         "input": 4,
-        "output": 2708,
+        "output": 2252,
         "cache_read": 0,
-        "cache_write": 7771,
-        "total": 10483
+        "cache_write": 7820,
+        "total": 10076
        },
        "turns": 2,
        "requests": 2,
        "session_pct": 1.0,
-       "minutes": 0.4,
+       "minutes": 0.3,
        "account": "main",
        "outcome": "ok"
       }
