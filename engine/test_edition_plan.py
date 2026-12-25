@@ -289,3 +289,14 @@ def test_no_fact_is_told_twice_while_another_waits(root):
     assert any("F03 has no slide" in x for x in ep.check(MID, p, []))
     (ef.folder(MID) / "notes.md").write_text(notes({k: v for k, v in FACTS.items() if k != "F03"}))
     assert not ep.waiting(MID, p)                                    # a thin story may use one twice
+
+
+def test_yields_are_explained_by_the_sentence_that_explains_a_bond_yield():
+    """postmarket-2026-12-16-v2, slide 4: the locked dek explained it, the check did not see it and three rewrites could not help (E-348)"""
+    import editorial
+    said = lambda *x: [i for i in editorial.jargon_issues([(4, line) for line in x] + [(8, "Follow for more")]) if i.startswith("slide 4")]  # noqa: E731
+    assert not said("A bond yield is the return on a government bond (loans to a government or company). Yields rise when prices fall.")
+    assert not said("Margins fell on Friday.", "A net interest margin is what a bank keeps after paying its depositors.")
+    for bare in (["Yields rise when prices fall."], ["The bond yield is 7.2% now. Yields rose."],
+                 ["The bond yield is the highest since last May. Yields rose again."], ["Margins fell on Friday.", "A bond yield is the return on a government bond."]):
+        assert said(*bare), bare

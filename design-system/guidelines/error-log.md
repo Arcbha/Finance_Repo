@@ -2783,3 +2783,8 @@ look A was all that was left.
 - **Cause:** a replay has no paid clip; only a build that had itself stopped at the clip was treated so.
 - **Rule:** a replay that stops at the clip says nothing about the post: no fair replay.
 - **Check:** `engine/test_replay_history.py`.
+
+## E-348 · 2026-12-25 · "Yields" called unexplained right after the slide explained a bond yield
+- Symptom: postmarket-2026-12-16-v2 stopped at the slide words. Its locked dek said "A bond yield is the return on a government bond … Yields rise when prices fall." The check treats "bond yield" and "yields" as two terms, so the second one failed, and no rewrite may touch a locked dek.
+- Rule: a sentence of the same slide that says what the longer term is also explains its short form. A figure or a record ("is the highest since May") explains nothing.
+- Check: engine/test_edition_plan.py (`test_yields_are_explained_by_the_sentence_that_explains_a_bond_yield`).
