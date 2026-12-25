@@ -33,6 +33,13 @@ ROSE = re.compile(rf"(?i)\b{OIL}\b(?:(?! and )[^.;:])*?\b(?:lifted|raised|increa
                   rf"{'|'.join(UP)})\b (?:[\w'’-]+ ){{0,3}}?{COST}\b")
 HOLD = re.compile(rf"\b(?:(?:[Ss]hareholders|[Ii]nvestors|[Hh]olders|[Oo]wners|[Yy]ou) )?(?:must|need to|have to|should) (?:(?:hold|own|have)\b[^.;,]*? "
                   rf"(?:by|before|until|till)|buy\b[^.;,]*? (?:by|on|before|until|till)) (?P<date>{DATE})")
+# who a sentence speaks of, from its clause's start to the verb: "Indian Oil shareholders", "Shareholders of Vedanta", "All eligible investors".
+# Code may only rewrite a clause whose whole subject it has read; the rest is the writer's (E-323)
+GROUP = r"(?:[Ss]hareholders|[Ii]nvestors|[Hh]olders|[Oo]wners|[Ss]tockholders|[Yy]ou)"
+OPENER = r"(?:[Ss]o|[Aa]nd|[Bb]ut|[Bb]ecause|[Ww]hile|[Tt]hat|[Tt]his means|[Tt]hen|[Hh]ere,?)"
+NAMED = r"[A-Z][\w&.'’-]*(?: (?:&|and|of|[A-Z][\w&.'’-]*))*"
+WHO = re.compile(rf"(?P<lead>(?:{OPENER} )*)(?P<who>(?:(?:[Aa]ll|[Ee]xisting|[Ee]ligible|[Rr]etail|[Tt]he|[Cc]urrent) )*(?:(?!{GROUP}\b)(?P<name>{NAMED}) )?{GROUP}(?: (?:of|in) (?P<of>{NAMED}))?)?\s*")
+TO_GET = re.compile(r" (?:to (?:get|receive|earn|qualify|claim|be eligible)|for the)\b[^.;,]*")
 BUY_BY = re.compile(rf"(?i)\bbuy(?:ing)?\b[^.;]*? (?:by|on|before|until|till) (?P<date>{DATE})")
 TODAYS = re.compile(r"(?i)(?<!before )(?<!until )(?<!after )(?<!till )(?<!watch )(?<!into )(?<!for )(?<!by )(?<!at )\btoday[’']s (clos(?:e|ing (?:price|level)))\b")
 CLOSED_TODAY = re.compile(r"\b((?:closed|ended|settled|finished)\b(?:(?! (?:on|yesterday)\b)[^.;,?]){0,40}?) today\b")
@@ -118,15 +125,31 @@ def fix(text, slug, facts):
         text = CLOSED_TODAY.sub(lambda m: f"{m[1]} on {day}", text)
     known = record_days(facts)
 
-    def held(m):
-        if day_of(m["date"]) not in known:
-            return m[0]
-        start = not text[:m.start()].strip() or text[:m.start()].rstrip()[-1] in ".!?"
-        return ("The" if start else "the") + f" record date is {m['date']}"
-    text = HOLD.sub(held, text)
+    out, at = "", 0
+    for m in HOLD.finditer(text):
+        verb = m.start() + re.search(r"\b(?:must|need to|have to|should) ", m[0]).start()
+        begin = max([at, *(x.end() for x in re.finditer(r"[.!?;:,]\s+|\n", text[:verb]))])
+        who = WHO.fullmatch(text[begin:verb])
+        tail = TO_GET.match(text, m.end())
+        end = tail.end() if tail else m.end()
+        if day_of(m["date"]) not in known or not who or not re.match(r"\s*(?:$|[.!?;,)]|(?:but|so)\b)", text[end:]):
+            continue                                                    # check() tells the writer
+        lead = who["lead"]
+        first = not lead and (not text[:begin].strip() or text[:begin].rstrip()[-1] in ".!?")
+        whom = f" for {who['who'][0].lower() + who['who'][1:] if not who['name'] else who['who']}" if who["name"] or who["of"] else ""
+        if not whom and (share := re.search(rf"\b(?:hold|own|have|buy) (?:the )?({NAMED}(?:['’]s)? (?:shares?|stock))\b", m[0])):
+            whom = f" for {share[1]}"                                    # "You must hold Indian Oil shares by 30 December"
+        out += text[at:begin] + lead + ("The" if first else "the") + f" record date{whom}{tail[0] if tail else ''} is {m['date']}"
+        at = end
+    text = out + text[at:]
     if not costs_known(facts):
-        text = RAISES.sub(lambda m: m[0] if re.search(rf"(?i)\b{HEDGE}\b", m[1]) else f"{m[1]} could {UP[m[2].lower()]}", text)
+        text = RAISES.sub(lambda m: m[0] if re.search(rf"(?i)\b{HEDGE}\b", m[1]) or company(text, m.start()) else f"{m[1]} could {UP[m[2].lower()]}", text)
     return text
+
+
+def company(text, at):
+    """the oil word at this place belongs to a company's name (Indian Oil, Oil India, Crude Carriers): what it raised is no guess about a cost"""
+    return bool(re.search(r"[A-Z][\w&'’-]* $", text[:at]) and text[at:at + 3] == "Oil" or re.match(r"(?:Oil|Crude|Brent) (?!Crude\b)[A-Z]", text[at:]))
 
 
 def check(lines, slug, facts):
@@ -140,7 +163,7 @@ def check(lines, slug, facts):
         m = HOLD.search(x) or BUY_BY.search(x)
         if m and day_of(m["date"]) in known:
             out.append(f"“{cut}”: that is the record date, not the last day to buy; write “the record date is {m['date']}”")
-        if (m := ROSE.search(x)) and not re.search(rf"(?i)\b{HEDGE}\b", m[0]) and not costs_known(facts):
+        if (m := ROSE.search(x)) and not re.search(rf"(?i)\b{HEDGE}\b", m[0]) and not company(x, m.start()) and not costs_known(facts):
             out.append(f"“{cut}”: the facts give the oil price, not a cost; write “could raise”")
         if re.search(r"(?i)\bdividends?\b", x) and re.search(r"(?i)\bpaid\b|\bpays\b|\breceived\b", x) and re.search(r"(?i)\bdividends?\b", fact) \
                 and not re.search(r"(?i)\bpa(?:id|ys|yment|yable|yout)\b|\breceived\b", fact):
@@ -183,6 +206,18 @@ def fix_value(v, slug, facts):
     return fix(v, slug, facts)
 
 
+def keep_group(s, k, new):
+    """the slide's only mention of its affected group stood in the words that were replaced, and the plan was sent back for it (rehearsal of
+    28 December's pre-market, found by Account 2)"""
+    import edition
+    who = str(s.get("who") or "").strip()
+    named = lambda v: edition.group_named(edition.norm(who), {**s, "heading": s.get("heading") or s.get("title") or "", "copy": s.get("copy") or [], k: v})  # noqa: E731
+    if not who or not named(s[k]) or named(new):
+        return new
+    put = lambda v: re.sub(r"(?i)\b(the record date)(?: for [^.;,]*?)? is\b", lambda m: f"{m[1]} for {who if who[:2].isupper() or ' ' in who and who[0].isupper() else who[0].lower() + who[1:]} is", v, count=1) if isinstance(v, str) else v  # noqa: E731
+    return [put(x) for x in new] if isinstance(new, list) else put(new)
+
+
 def apply(slides, slug, pack, nums=None):
     """code's corrections on the printed words → ["slide n: “old” → “new”"]; a locked heading or dek keeps its lock in step"""
     done = []
@@ -192,6 +227,7 @@ def apply(slides, slug, pack, nums=None):
         facts = facts_of(s, pack)
         for k in WORDS:
             if s.get(k) and (new := fix_value(s[k], slug, facts)) != s[k]:
+                new = keep_group(s, k, new)
                 pairs = zip(s[k], new) if isinstance(new, list) else [(s[k], new)]
                 done += [f"slide {n}: “{a}” → “{b}”" for a, b in pairs if a != b]
                 s[k] = new
