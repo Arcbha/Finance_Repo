@@ -46,7 +46,7 @@ These rules replace the roundup and pre-market rules above:
 - No headline that counts ("Three reasons", "Watch two dates"). No outline words as a headline or label ("The twist", "What to watch").
 Add to the JSON object:
  "deep": {{"lens": "<{lenses}>", "shape": "<shape>", "shapeWhy": "<why this story fits it, one line>",
-   "companies": ["<each listed company the post names, its full listed name>"],
+   "companies": ["<each listed company the post names, its full listed name; only companies a fact names>"],
    "effect": {{"slide": n, "text": "<the words on that slide that say what it does to profit, margins, earnings or funding costs>"}},
    "insight": {{"line": "<the non-obvious point>", "slide": <2 or 3>}},
    "dinnerNumber": {{"text": "<the one figure a reader repeats tonight, as printed on its slide>", "slide": n}},
@@ -286,7 +286,7 @@ def taste(slug, plan):
         if not on_slide(plan, deep.get(k) or {}) or (k == "rupeeMaths" and "₹" not in deep[k]["text"]):
             out.append(f"deep: {k} text must be printed word for word on the slide it names" + (", with ₹" if k == "rupeeMaths" else ""))
     if deep.get("lens") in ("sector", "macro") and (len(deep.get("companies") or []) < 2 or not on_slide(plan, deep.get("effect") or {})):
-        out.append("deep: a sector or macro post names 2-4 listed companies it hits and prints the effect on their profit")
+        out.append("deep: a sector or macro post names the listed companies its facts name (2-4, none from general knowledge; with none, the group it hits) and prints the effect a fact states")
     return out
 
 

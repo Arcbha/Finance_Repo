@@ -88,3 +88,34 @@ def test_a_trade_word_to_explain_opens_that_dek_and_only_that_dek(words_call):
     assert list(p["slides"][1]["reword"]) == ["dek"] and p["slides"][1]["reword"]["dek"][0].startswith("explain bond at first use")
     said = [f"Edition copy: slide {k}: explain bond at first use" for k in (1, 2)] + ["Edition copy: slide 2: another story"]
     assert ec.still_open(p["slides"], said) == [said[0], said[2]]
+
+
+@pytest.mark.parametrize("before", ["second", "reused"])
+def test_wording_left_after_a_second_or_a_reused_answer_passes_the_merged_plan_too(words_call, monkeypatch, tmp_path, before):
+    """PR 683 leaves wording to the slide words call after any answer; read only after a first one, evening-2026-12-21-v5 would have been bought again"""
+    import json
+    import preflight
+    d = tmp_path / "studio/carousels/x"
+    d.mkdir(parents=True)
+    monkeypatch.setattr(ec, "ROOT", tmp_path)
+    monkeypatch.setattr(ec, "config", lambda: {"order": ["sol"], "max_calls": 2})
+    monkeypatch.setattr(ec, "slide_count", lambda slug, spec: 3)
+    monkeypatch.setattr(ec, "prompt_for", lambda *a: "")
+    monkeypatch.setattr(ec, "record", lambda *a, **k: None)
+    monkeypatch.setattr(ec, "merge", lambda *a: None)
+    story, dek = "slide 2: F04 is already slide 3's fact", "slide 2: a dek sentence of 18 words (≤ 16: a child reads it in one breath)"
+    monkeypatch.setattr(ec, "validate", lambda p, *a, **k: [story] if p["slides"][1]["heading"] == "twice" else [dek])
+    monkeypatch.setattr(preflight, "fix", lambda slug: [])
+    monkeypatch.setattr(preflight, "check", lambda slug: {"Edition copy": [dek]})
+    first, second = json.dumps(three(heading="twice")), json.dumps(three())
+    if before == "second":
+        plan, problems, calls, _ = ec.plan_post("x", context="replay", replies=[first, second])
+        assert calls == 2
+    else:
+        monkeypatch.setattr(ec, "refused_yet_fine", lambda *a: [("k1", first), ("k2", second)])
+        monkeypatch.setattr(ec.paid_calls, "restore", lambda d, key: key)
+        monkeypatch.setattr(ec.paid_calls, "ask", lambda *a: pytest.fail("bought again"))
+        monkeypatch.setattr(ec.paid_calls, "settle", lambda *a: None)
+        plan, problems, calls, _ = ec.plan_post("x")
+        assert calls == 0
+    assert not problems and list(plan["slides"][1]["reword"]) == ["dek"]

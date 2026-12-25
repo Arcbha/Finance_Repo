@@ -19,6 +19,7 @@ def test_each_result_of_a_replay():
     echo = 'slide 3 as written: {"kicker": "Overnight futures", "heading": "GIFT Nifty moves above"}'
     assert rh.judge({**ROW, "cause": echo}, "dry", [echo, "slide 3: 42 words on the slide"]) == "other"
     assert rh.judge({**ROW, "stage": "review"}, "review", ["reader score 3"]) == "review"
+    assert rh.judge({**ROW, "stage": "review"}, "", []) == "cleared" and rh.judge({**ROW, "stage": "review"}, "", [], looked=False) == "review"
 
 
 def test_a_stand_in_is_never_counted_as_a_repair_or_a_new_fault():
@@ -135,3 +136,12 @@ def test_the_timer_replays_only_when_the_scorecard_is_behind(monkeypatch):
     assert rh.due() == "1 engine file(s) changed since abc"
     files[0], rows[:] = "", [1, 2]
     assert rh.due() == "1 new failed build(s)"
+
+
+def test_the_second_look_is_not_the_first_one_handed_back(tmp_path):
+    """build-20261225-091716: the saved review was told, then the same answer came back from the receipts in place of the stand-in's"""
+    (tmp_path / ".paid-calls.json").write_text(json.dumps({"calls": {"review-1": {"step": "review", "reply": {}}, "plan-1": {"step": "plan", "reply": "{}"}}}))
+    (tmp_path / "cold-read.json").write_text("{}")
+    rh.unlooked(tmp_path)
+    assert list(json.loads((tmp_path / ".paid-calls.json").read_text())["calls"]) == ["plan-1"] and not (tmp_path / "cold-read.json").exists()
+    rh.unlooked(tmp_path / "nothing")

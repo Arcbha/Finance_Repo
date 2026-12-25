@@ -226,10 +226,25 @@ def same(now, then):
     return m.size >= 24
 
 
-def judge(row, failed, lines):
-    """→ the original blocker's result from the first stage that failed ("" = none did)"""
+def unlooked(d):
+    """the review just told leaves the post: the second look asked for the same pages, and paid_calls handed the first answer back, so no
+    build with a saved review could show whether the rest of its post would finish"""
+    f = d / ".paid-calls.json"
+    data = read(f)
+    calls = data.get("calls", data)
+    for k in [k for k, v in calls.items() if isinstance(v, dict) and v.get("step") == "review"]:
+        del calls[k]
+    if f.is_file():
+        f.write_text(json.dumps(data))
+    for old in ("cold-read.json", ".post-state.json", ".repair-round.json"):
+        (d / old).unlink(missing_ok=True)
+
+
+def judge(row, failed, lines, looked=True):
+    """→ the original blocker's result from the first stage that failed ("" = none did). looked: the build's own review was read again; a
+    stand-in's PASS never says that a review finding is gone"""
     if not failed or NAMES.index(failed) > NAMES.index(row["stage"]):
-        return "outage" if row["outage"] else "cleared"
+        return "outage" if row["outage"] else "cleared" if looked or row["stage"] != "review" else "review"
     if any(UNSAVED.search(x) for x in lines):
         return "unsaved"
     if any(UNREAD.search(x) for x in lines) and not UNREAD.search(row["cause"]) or failed == "loop":
@@ -274,7 +289,7 @@ def one(row, fast=False, keep=None):
         ec.own_faces(sb)
         sys.path.insert(0, str(sb / "engine"))
         relay, plans, opus = ec.Relay(work / "answers"), list(got.get("plan") or ["{}"]), list(got.get("creative") or [])
-        studio = rh.Studio(sb, slug, rh.creative_answer(sb, slug), rh.review_answer(slug, True))
+        studio = rh.Studio(sb, slug, rh.creative_answer(sb, slug), rh.review_answer(slug, True, phrases=rh.seen_before(sb, slug)))
         good, others = studio.review, studio.reply
         if review and row["stage"] == "review":
             studio.review = (review["results"], review.get("result") or "") if isinstance(review, dict) and review.get("results") else good
@@ -316,9 +331,10 @@ def one(row, fast=False, keep=None):
             first = first or (st.name, lines)
             if not reviewed or fast:
                 break
+            unlooked(d)
             studio.review = good                      # the saved review is told; whether the rest of the post would finish is the second figure
             stages.insert(0, st)
-        original = judge(row, *(first or ("", [])))
+        original = judge(row, *(first or ("", [])), looked=bool(review))
         return {"id": row["id"], "original": original, "completed": "done" in done, "stopped_at": first[0] if first else "", "passed": done,
                 "lines": [re.sub(r"/\S*/(?=studio/|engine/)", "", " ".join(x.split()))[:260] for x in (first[1] if first else [])]}
     finally:

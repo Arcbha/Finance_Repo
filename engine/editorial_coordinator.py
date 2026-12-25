@@ -363,7 +363,7 @@ BODY = ("rows", "items", "bullets", "copy")
 NOTES = ("house style: ", "clarity: ")
 
 
-def body_to_words(plan, problems, n, again, slug):
+def body_to_words(plan, problems, n, again, slug, say=print):
     """a fault that stands in a slide's body alone: the slide words call writes that body from the same fact under the same rules, so the body goes
     and the planner is not asked again. Kept only when it closes a fault and what shows instead is wording that call settles
     (E-367, Account 2) → (plan, problems)"""
@@ -380,7 +380,7 @@ def body_to_words(plan, problems, n, again, slug):
         now = [p for p in again(trial) if not re.match(rf"slide {k}: \w+ with \d+ items", p)]
         new = set(hard(now)) - set(problems)
         if len(hard(now)) - len(new) < len(hard(problems)) and all(any(pat.search(p) for pat, _ in REWORD) for p in new):
-            print(f"· slide {k}: its body is left to the slide words call, no second plan call: {[p for p in problems if p not in now][0][:120]}")
+            say(f"· slide {k}: its body is left to the slide words call, no second plan call: {[p for p in problems if p not in now][0][:120]}")
             plan, problems = trial, now
     return plan, problems
 
@@ -1214,6 +1214,7 @@ def refused_yet_fine(slug, d, n, notes, skeleton):
         put_right(plan, slug, notes, quiet=True)
         problems = validate(plan, n, notes, slug, skeleton)
         plan, problems = local_repairs(plan, problems, n, notes, slug, skeleton)
+        plan, problems = body_to_words(plan, problems, n, lambda p: validate(p, n, notes, slug, skeleton), slug, say=lambda x: None)
         chain.append((k, r["refused_reply"]))
         if not problems or left_to_words(plan, problems, slug, n) is not None:
             return chain
@@ -1317,8 +1318,7 @@ def plan_post(slug, *, write=True, context="production", replies=None):
         put_right(plan, slug, notes)
         problems = validate(plan, n, notes, slug, spec.get("slides"))
         plan, problems = local_repairs(plan, problems, n, notes, slug, spec.get("slides"))
-        if calls == 1:
-            plan, problems = body_to_words(plan, problems, n, lambda p: validate(p, n, notes, slug, spec.get("slides")), slug)
+        plan, problems = body_to_words(plan, problems, n, lambda p: validate(p, n, notes, slug, spec.get("slides")), slug)
         previous = plan
         if problems and all(x.startswith("clarity: ") for x in problems):     # a repeated line rides along with a repair the plan
             for x in problems:                                                 # needs anyway; it never buys a planner call alone
@@ -1344,8 +1344,7 @@ def plan_post(slug, *, write=True, context="production", replies=None):
             continue
         if not write:
             break
-        if calls == 1:
-            terms_to_words(plan, slug, n)
+        terms_to_words(plan, slug, n)
         merge(slug, plan, d)
         for line in preflight.fix(slug):
             print(f"· preflight fixed {line}")
@@ -1353,8 +1352,7 @@ def plan_post(slug, *, write=True, context="production", replies=None):
         every = [f"{g}: {p}" for g, v in found.items() for p in v]
         LEFT[:] = [p for p in every if BUILDER.search(p)]
         problems = [p for p in every if not BUILDER.search(p)]
-        if calls == 1:
-            problems = still_open(plan["slides"], problems)
+        problems = still_open(plan["slides"], problems)              # after any answer, also a second or a reused one (E-367)
         if not problems:
             break
     if keys:
