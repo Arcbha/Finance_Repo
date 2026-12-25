@@ -77,3 +77,11 @@ def test_a_deal_keeps_no_date_its_article_does_not_give():
     assert "20 December 2026" in ask("Lupin agreed on 20 December 2026 to sell its Brazilian subsidiary to Biolab Farma for $40 million.", told)["text"]
     price = "# Lupin shares\n2026-12-21T16:00:00+05:30\n\nLupin shares closed at ₹2,100 on Monday."
     assert "21 December 2026" in ask("Lupin shares closed at ₹2,100 on 21 December 2026.", price)["text"]
+
+
+def test_the_words_step_asks_what_the_dry_run_would_refuse():
+    import inspect
+
+    import slide_build
+    code = inspect.getsource(slide_build.check_all)
+    assert "group_named" in code and "claims.stronger" in code and "advice or certainty" in code

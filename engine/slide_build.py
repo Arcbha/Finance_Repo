@@ -410,6 +410,8 @@ def check_all(spec, nums, pack, allowed):
                 s = sl[n - 1]
                 if n > 1 and s.get("type") != "end" and s.get("who") and not edition.group_named(edition.norm(s["who"]), s):
                     bad.setdefault(n, []).append(f"name the affected group ({s['who']}) in a sentence of the body: the heading and dek leave it out")
+                if n > 1 and s.get("type") != "end" and s.get("fact"):
+                    bad.setdefault(n, []).extend(x.split(": ", 1)[1] for x in edition.copy_errors(n, s) if "advice or certainty" in x)
         import claims
         import fact_pack
         articles = list(fact_pack.source_texts(spec["slug"]).values())
