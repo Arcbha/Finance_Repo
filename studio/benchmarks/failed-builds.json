@@ -615,9 +615,9 @@
    "id": "build-20261224-085351-premarket-2026-12-24",
    "slug": "premarket-2026-12-24",
    "at": "2026-12-24T09:04:23+05:30",
-   "stage": "review",
+   "stage": "certify",
    "commit": "8dca692e1a535045ebf251ce932de58d7404686e",
-   "cause": "-2026-12-11 (top-3 0.77 review done needs-repair (fresh reader only): slide 1: ‘India opens today with the news in hand.’ — I had to decode 'opens ... with the news in hand' as Indian markets starting trade already; needs-repair (fresh certify failed ✗ Sameness review CONTROLLER STOPPED: certify failed ✗ Sameness review. Finished stages are saved; Retry goes on from here.",
+   "cause": "✗ Sameness review. Finished stages are saved; Retry goes on from here.",
    "outage": false,
    "testable": true
   },
@@ -975,9 +975,9 @@
    "id": "build-20261225-153333-midday-2026-12-20-v2",
    "slug": "midday-2026-12-20-v2",
    "at": "2026-12-25T15:58:04+05:30",
-   "stage": "loop",
+   "stage": "certify",
    "commit": "6107362a7a0f181afcfd55196ef74fde1f032e7d",
-   "cause": "o guess what 'what stays local' means, possibly the Brazil affiliate, and why that ; slide 2: ‘For Lupin Ltd shareholders, the buy review done needs-repair (fresh reader only): slide 8: ‘Indian pharma investors can see what stays local.’ — I had to guess what 'what stays local' means, possibly the Brazil affiliate, and why that ; needs-repai certify failed ✗ Sameness review",
+   "cause": "✗ Sameness review",
    "outage": false,
    "testable": true
   },
