@@ -667,7 +667,7 @@ def problems(d):
 def applies(slug, spec):
     sys.path.insert(0, str(ROOT / "engine"))
     import grammar
-    return grammar.post_date(slug, spec) >= FROM
+    return grammar.rules_date(slug, spec) >= FROM
 
 
 def run(slug):

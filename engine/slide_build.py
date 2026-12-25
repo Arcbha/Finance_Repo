@@ -637,6 +637,8 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
         import allocation
         if allocation.support(s):
             row["more_facts_of_this_story"] = allocation.support(s)          # fill a thin slide with these, never with another slide's story
+        if s.get("follow") and s.get("type") != "end":
+            row["printed_below_the_body_by_code"] = f"{s['follow']} (never write a follow line: the body tells this slide's story)"
         if s.get("lockedCopy"):
             row["keep_verbatim"] = s["lockedCopy"]
             remaining = max(0, row["word_limit"] - visible_words(dict(s, block=None)) - gift_words(slug, n, s))
@@ -991,6 +993,18 @@ def asks_for_text(art):
     return bool(PRINTS.search(str(art or "")) or re.search(r"(?i)\bglowing numbers\b", str(art or "")))
 
 
+def without_follow(s):
+    """slide 3's follow line is printed by code under its body. The writer gave it as the body as well: it stood there twice, in two
+    colours, and the slide said nothing about its story (postmarket-2026-12-16-v2, E-372)"""
+    said = str(s.get("follow") or "")
+    if s.get("type") == "end" or not said.lower().startswith("follow the rupee magazine"):
+        return False
+    had = [k for k in ("copy", "bullets") if isinstance(s.get(k), list) and any(isinstance(x, str) and x.lower().startswith("follow the rupee magazine") for x in s[k])]
+    for k in had:
+        s[k] = [x for x in s[k] if not (isinstance(x, str) and x.lower().startswith("follow the rupee magazine"))]
+    return bool(had)
+
+
 def merge(spec, nums, answer):
     sl = spec["slides"]
     got = 0
@@ -1018,6 +1032,7 @@ def merge(spec, nums, answer):
             s["art"] = clean_art(s["art"])
         if isinstance(s.get("copy"), list):
             s["copy"] = [of_what(x) for x in s["copy"]]
+        without_follow(s)
         if s.get("lockedCopy"):
             fit_body(s)
         s["builtBy"] = "slide_build"
@@ -1048,6 +1063,8 @@ def log_row(slug, stage, calls, usage, status, notes):
 def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
     spec = load(slug)
     coordinated = prepared(spec)
+    if any([without_follow(s) for s in spec["slides"]]):
+        save(slug, spec)
     pack, allowed = facts(slug), layouts()
     todo, fails = open_slides(spec, nums, overwrite), None
     import claims

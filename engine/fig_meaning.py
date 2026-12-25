@@ -126,7 +126,22 @@ def each_its_own(text):
 KIND = re.compile(r"\b[A-Z][a-z]+(?:-[a-z]+)+\b")
 
 
+SHORT_FOR = re.compile(r"((?:\b[\w-]+ ){1,6})\(([A-Z]{2,6})s?\)")
+
+
+def own_short_form(m):
+    """"variable-rate repo (VRR) operations": the letters stand for the common words before them, so they are nobody's name and the figure
+    stays the RBI's (evening-2026-12-21-v5: the main fact was dropped, E-370). "Reserve Bank of India (RBI)" is a name and stays"""
+    said = re.findall(r"[A-Za-z]+", m[1])
+    for k in range(len(said)):
+        tail = [w for w in said[k:] if w.lower() not in ("of", "and", "the", "for", "in", "to")]
+        if "".join(w[0] for w in tail).upper() == m[2] and all(w.islower() for w in tail[1:]):
+            return m[1]
+    return m[0]
+
+
 def names(clause):
+    clause = SHORT_FOR.sub(own_short_form, clause)
     # "Tuesday's" is a day, not an owner, and "AI" owns no figure: "Nvidia was one of the biggest drags, with shares of the
     # artificial intelligence (AI) chipmaker falling 5.3%" is Nvidia's fall (2026-12-23: the lead story's fact was dropped)
     clause = KIND.sub(" ", clause)
