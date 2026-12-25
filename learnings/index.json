@@ -4,8 +4,8 @@
   "ADAPTED": 1,
   "DEFERRED": 1,
   "IMPLEMENTED": 1,
-  "REVIEWED": 3,
-  "SUBMITTED": 9,
+  "REVIEWED": 4,
+  "SUBMITTED": 8,
   "VERIFIED": 1,
   "WITHDRAWN": 1
  },
@@ -596,7 +596,7 @@
    "title": "The reviewer's finished words are thrown away when they come as two lines for a one-paragraph slide",
    "area": "engine/repair_round.py",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -604,7 +604,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T18:28:08+00:00",
-   "updated_at": "2026-12-25T18:28:08+00:00",
+   "updated_at": "2026-12-25T18:40:06+00:00",
    "revision": 1,
    "key": "3e89d3b97c07ede6",
    "files": {
@@ -617,6 +617,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T18:28:08+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-25T18:40:06+00:00",
+     "by": "account-1"
     }
    ]
   }
