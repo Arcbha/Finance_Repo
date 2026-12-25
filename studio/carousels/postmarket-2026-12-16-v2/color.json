@@ -1,0 +1,148 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "A soft red day, not a crash: all three benchmarks closed below their open and Bank Nifty fell furthest. The light stays bright and the weight sits in one object.",
+  "news": "Post-market 16 Dec, vs open: Nifty 50 25,666.70 (-0.48%), Sensex 83,537.32 (-0.70%), Bank Nifty 63,250.95 (-0.79%).",
+  "brand": "Editor bookmark 20261128-191440-shots-42 (dancer with sweeping ribbons on a pale ground), noted by the editor for portfolios dancing to news.",
+  "sector": "Orchid marks the banks, as object paint only: the broad ribbon on cover a, the cushion on cover c.",
+  "moment": "Post-market without dusk: an even, pale lilac studio light.",
+  "hook_word": "'hardest' and 'furthest' sit in raspberry on lilac at about 5:1; the rest of the claim is plum ink at about 11:1."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0465",
+   "p0469",
+   "p0468"
+  ],
+  "how": "p0465: its hot pink is cooled and greyed into orchid E07CC4, and its blush becomes orchid mist F8E3F3. p0469: its navy is pushed to plum ink 25143D. p0468: its mint is cooled to aqua mist DDF1F1 and deepened to 0A6152 for rises. The lilac field DCCBF5 is our own bridge between the pink and the plum."
+ },
+ "theme": "lilac-studio-orchid-weight",
+ "accent": "#E07CC4",
+ "accent_text": "#A3174F",
+ "accent_hi": "#C93A78",
+ "counter": "#0A6152",
+ "counter_text": "#0A6152",
+ "counter_hi": "#168573",
+ "gain": "#0A6152",
+ "loss": "#A3174F",
+ "ground": [
+  "#FBF9FE",
+  "#F8E3F3",
+  "#DDF1F1"
+ ],
+ "base": "#FBF9FE",
+ "type": "#25143D",
+ "type_soft": "#56456F",
+ "scrim": "rgba(251,249,254,0.92)",
+ "hairline": "rgba(37,20,61,0.16)",
+ "roles": {
+  "lilac": {
+   "hex": "#DCCBF5",
+   "role": "The cover field for both options, and the picture ground when the cover's object returns on slide 3."
+  },
+  "orchid": {
+   "hex": "#E07CC4",
+   "role": "OBJECT paint only: the bank ribbon or the cushion. Never used for text."
+  },
+  "raspberry": {
+   "hex": "#A3174F",
+   "role": "Every fall as text (-0.48%, -0.70%, -0.79%) and the claim's tension word."
+  },
+  "deep_aqua": {
+   "hex": "#0A6152",
+   "role": "Rises and payouts as text: Brent +1.5%, the GAIL ₹5 dividend."
+  },
+  "plum": {
+   "hex": "#25143D",
+   "role": "All main type, and the darkest paint in the pictures."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#25143D",
+  "wordmark": "#25143D",
+  "date": "#25143D",
+  "note": "Plum chrome on every slide, with no box behind Swipe. The top 124 px of both covers is plain lilac."
+ },
+ "explainer": {
+  "ground": [
+   "#FBF9FE",
+   "#DDF1F1"
+  ],
+  "type": "#25143D",
+  "type_soft": "#56456F",
+  "accent_role": "A3174F for falls",
+  "counter_role": "0A6152 for rises",
+  "hairline": "rgba(37,20,61,0.16)"
+ },
+ "seedream": "Flat gouache editorial illustration, long sweeping curves, smooth simplified figure, crisp edges with light paper grain, plain pale lilac ground, orchid pink, deep plum, aqua and white paint, generous empty space, no text, no letters, no logos",
+ "seedream_c": "Real studio still-life photograph, plain seamless pale lilac backdrop, large soft side light, gentle shadows, tactile satin and enamelled steel, orchid pink, deep plum and pale aqua, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#DCCBF5",
+    "accent": "#E07CC4"
+   },
+   "note": "Both covers: lilac field, orchid object, plum type, raspberry tension word."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FBF9FE",
+    "accent": "#A3174F"
+   },
+   "note": "Three falls in raspberry, with Bank Nifty the largest."
+  },
+  "3": {
+   "palette": {
+    "ground": "#DCCBF5",
+    "accent": "#E07CC4"
+   },
+   "note": "The cover's object returns in a new action."
+  },
+  "4": {
+   "palette": {
+    "ground": "#F8E3F3",
+    "accent": "#A3174F"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#DDF1F1",
+    "accent": "#0A6152"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#FBF9FE",
+    "accent": "#0A6152"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#F8E3F3",
+    "accent": "#A3174F"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#DDF1F1",
+    "accent": "#A3174F"
+   }
+  }
+ },
+ "rhythm": "1 lilac · 2 paper · 3 lilac · 4 orchid mist · 5 aqua mist · 6 paper · 7 orchid mist · 8 aqua mist",
+ "rejected": "Butter yellow, peach, pale leaf green, deep teal and cobalt, because the recent posts used them as grounds. Crimson and gold accents rest for the same reason. Earth and noir seeds (p0038, p0001, p0458) are out by house rule.",
+ "approved": [
+  "#25143D",
+  "#56456F",
+  "#DCCBF5",
+  "#E07CC4",
+  "#A3174F",
+  "#0A6152",
+  "#FBF9FE",
+  "#F8E3F3",
+  "#DDF1F1"
+ ],
+ "madeBy": "creative-director"
+}

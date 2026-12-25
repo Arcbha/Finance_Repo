@@ -1,0 +1,227 @@
+{
+  "options": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The heaviest ribbon",
+      "idea": "A banker dances with three ribbons, one for each benchmark. Two dip a little; the broad orchid one, the banks, sags all the way to the floor.",
+      "beats": "Read the claim, see the low dancer, then follow the widest ribbon down to the floor.",
+      "alt": "Illustration of a banker in a plum pinstripe suit in a low dancing lunge, holding three ribbons. The broad orchid ribbon sags to the floor while two thinner ones stay higher.",
+      "art": {
+        "prompt": "Flat gouache editorial illustration, vertical 4:5. The upper 57 percent of the frame is completely empty, plain, even pale lilac. All drawing stays in the lower 40 percent. There, one banker in a deep plum pinstripe suit and white shirt holds a wide, low dancing lunge, body stretched horizontally, arms spread low, face simplified and calm. From the hands flow three ribbons: a thin white ribbon and a thin aqua ribbon in shallow curves, and one very broad satin orchid pink ribbon, by far the largest shape, sagging in a deep heavy curve down to the floor across the right half. Long sweeping curves, crisp edges, light paper grain, plain lilac floor. No text, no letters, no logos",
+        "ref": [
+          "studio/editor-assets/postmarket-2026-12-16-v2/taste-20261128-191440-shots-42-01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 50%"
+      },
+      "label": {
+        "text": "16 December · Close",
+        "x": 60,
+        "y": 150,
+        "size": 28
+      },
+      "claim": {
+        "lines": [
+          "Bank Nifty",
+          "sinks *hardest*,",
+          "down 0.79%"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 960,
+        "size": 120,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "From open to close, it lost more than",
+          "the Nifty 50 and the Sensex."
+        ],
+        "x": 60,
+        "y": 622,
+        "w": 960,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Flat gouache editorial illustration",
+          "kept": "The bookmark's sweeping ribbon curves, single dancing figure and pale open ground.",
+          "fresh": "A banker in a low lunge, three ribbons standing for three indices, one far heavier than the others, on a lilac field."
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-22",
+            "20261130-173110-shots-24",
+            "20261130-173110-shots-25",
+            "20261130-173110-shots-26",
+            "20261130-173110-shots-27"
+          ],
+          "chose": null,
+          "why": "The ribbon dancer (shots-42) is the closest fit and carries the editor's own note about portfolios dancing to news. Its ribbons fill the frame, so our type would sit on busy art, and nothing in it says banks or shows one fall deeper than the others.",
+          "taste": {
+            "from": "20261128-191440-shots-42",
+            "took": "The dancing figure, the long ribbon curves and the pale open ground."
+          }
+        }
+      },
+      "motion": {
+        "action": "The broad orchid ribbon sways slowly up and down from the banker's hand in one smooth, steady, repeating wave, its lowest fold resting on the floor.",
+        "still": "The lilac field, the label, claim and dek, the banker's body and the two thin ribbons stay still."
+      },
+      "echo": {
+        "element": "The banker with the broad orchid ribbon",
+        "s3": "Stands upright on tiptoe, raising the orchid ribbon one step higher overhead as the Fed lifts its rate."
+      }
+    },
+    {
+      "id": "c",
+      "kind": "wild",
+      "title": "The safe that sank",
+      "idea": "Three weights rest on one soft cushion. The bank safe sinks deepest, so the comparison between the three benchmarks is visible before a word is read.",
+      "beats": "Read the claim, see the safe deep in the satin, notice the two lighter weights, then read their figures below.",
+      "alt": "Studio photograph of a plum steel safe sunk deep into a large orchid satin cushion, with two smaller aqua weights beside it making shallower dents.",
+      "art": {
+        "prompt": "Real studio still-life photograph, vertical 4:5, plain seamless pale lilac backdrop. The top 34 percent of the frame is empty, even lilac. In the middle, between 36 and 78 percent of the height, one huge plump orchid pink satin cushion spans almost the full width. A heavy deep plum enamelled steel bank safe with a plain round dial without markings has sunk very deep into the cushion right of centre, with satin folds swelling up around it. To the left, two smaller plain pale aqua steel cubes rest on the same cushion, one making a slight dent and the other a medium dent. The bottom 20 percent is empty, smooth lilac floor with no objects and only a faint shadow directly under the cushion. Large soft side light, tactile fabric, sharp focus. No text, no letters, no numbers, no logos",
+        "ref": [],
+        "size": "1280x1600",
+        "position": "50% 50%"
+      },
+      "label": {
+        "text": "16 December · Close",
+        "x": 60,
+        "y": 150,
+        "size": 28
+      },
+      "claim": {
+        "lines": [
+          "Bank Nifty drops",
+          "*furthest*: 0.79%"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 960,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "From the open, the Nifty 50 lost 0.48%.",
+          "The Sensex lost 0.70%."
+        ],
+        "x": 60,
+        "y": 1130,
+        "w": 960,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Studio still-life photograph",
+          "kept": "The taste sheet's single bold object on a plain coloured ground.",
+          "fresh": "A bank safe sinking into satin, with depth of dent as the comparison."
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-22",
+            "20261130-173110-shots-24",
+            "20261130-173110-shots-25",
+            "20261130-173110-shots-26",
+            "20261130-173110-shots-27"
+          ],
+          "chose": null,
+          "why": "This is the wild option, so it uses a new photograph. No offered picture shows a bank object or three unequal drops.",
+          "taste": {
+            "from": "20261130-173110-shots-02",
+            "took": "One tactile object, lit simply on a plain ground."
+          }
+        }
+      },
+      "motion": {
+        "action": "The orchid satin cushion slowly swells around the safe and settles back into its deep dent, in one steady repeating breath.",
+        "still": "The lilac backdrop and floor, the label, claim and dek stay still; the safe and the two cubes keep their places on the cushion."
+      },
+      "echo": {
+        "element": "The plum bank safe",
+        "s3": "Stands clear of the cushion on a single raised lilac step, door ajar, as the Fed lifts its rate."
+      }
+    }
+  ],
+  "chosen": "c",
+  "why": "The safe says banks at once, and the three dents show the ranking without explanation. The picture sits clear of both text fields, and the cushion's slow swell is one large, simple movement. Option a is closer to the editor's bookmark, but its ribbons need the claim to explain them."
+}

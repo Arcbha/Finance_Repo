@@ -31,7 +31,7 @@
 
 ## Structure
 
-HOOK: Bank Nifty falls more than Nifty and Sensex
+HOOK: Bank Nifty drops furthest: 0.79%
 LOCK-IN (proof): Bank Nifty ended -0.79% vs open, the biggest drop of the three.
 BODY 1 — slides 4 — insight: A higher yield means a lower price for the bond you already hold.
 REHOOK 1: The US central bank raised rates while inflation was still high and the economy kept growing.

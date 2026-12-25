@@ -1,0 +1,137 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "16 December · Close",
+   "px": 28,
+   "l": 60,
+   "r": 375,
+   "t": 150,
+   "b": 184,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.214,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Bank Nifty drops",
+   "px": 96,
+   "l": 60,
+   "r": 1020,
+   "t": 222,
+   "b": 318,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "furthest: 0.79%",
+   "px": 96,
+   "l": 60,
+   "r": 1020,
+   "t": 318,
+   "b": 414,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "From the open, the Nifty 50 lost 0.48%.",
+   "px": 44,
+   "l": 60,
+   "r": 1020,
+   "t": 1130,
+   "b": 1183,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "The Sensex lost 0.70%.",
+   "px": 44,
+   "l": 60,
+   "r": 1020,
+   "t": 1183,
+   "b": 1236,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-c-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 60,
+   "r": 800.921875,
+   "t": 212,
+   "b": 328,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 60,
+   "r": 426.96875,
+   "t": 308,
+   "b": 424,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 426.96875,
+   "r": 773.8125,
+   "t": 308,
+   "b": 424,
+   "family": "Inter",
+   "bridge": null
+  }
+ ],
+ "readerIssues": []
+}
