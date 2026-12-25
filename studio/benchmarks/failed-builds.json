@@ -1190,6 +1190,16 @@
    "cause": "slides [4, 4]: BSE and NSE through the stock market told twice; slides [6, 6]: previous close of ₹313 told twice; reader score 3 < 4",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-015105-midday-2026-12-20-v3",
+   "slug": "midday-2026-12-20-v3",
+   "at": "2026-12-26T02:23:14+05:30",
+   "stage": "render",
+   "commit": "ec009f06f501fc87d80d9997a39fa6d566452c30",
+   "cause": "studio/previews/carousels/midday-2026-12-20-v3/ (8 slides) + studio/previews/index.json; ✗ Header contrast (pixels); ✗ Artwork 60/40 repair failed left: art or engine: Artwork 60/40 · artwork share 30% of the last 10 posts (want ≥ 60%): this post takes a bookmark picture (74 unused; schedule.py art taste/auto/choose → art use) ◌ Cover moves ✗ Artwork 60/40 ◌ Sameness review",
+   "outage": false,
+   "testable": true
   }
  ]
 }
