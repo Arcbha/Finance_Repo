@@ -756,6 +756,38 @@ def register_clip(first, plate):
 
 KEPT_TOUCH = 0.02              # a subject behind this share of the bare words has reached them (E-159)
 CROSS_MAX = 0.18               # a moving subject may pass behind at most this share of bare words in any frame
+LINE_TOUCH = 0.05              # … or behind this share of one line: an earring over one word of the dek (midday-2026-12-17-v2, E-270)
+LINE_MAX = 0.35                # and no line may lose more than this: the ribbon the review refused twice stood behind 54 % of one
+
+
+def word_lines(words):
+    """[(first row, last row + 1)] of the printed lines in a mask of the words"""
+    rows, out, k = words.any(1), [], 0
+    while k < len(rows):
+        end = k
+        while end < len(rows) and rows[end]:
+            end += 1
+        if words[k:end].sum() >= 30:
+            out.append((k, end))
+        k = max(end, k + 1)
+    return out
+
+
+def line_covered(a, b, words, lines=None):
+    """the most of any one line that the subject stands behind: a share of all the words hides a covered last line (E-270)"""
+    return max((changed_share(a[y:e], b[y:e], words[y:e]) for y, e in (word_lines(words) if lines is None else lines)), default=0.0)
+
+
+def word_covered(a, b, words, lines, cell=12):
+    """a whole word-sized piece of a line stands over the moving subject"""
+    import numpy as np
+    hit = (np.abs(a - b).mean(2) > 24) & words
+    for y, e in lines:
+        for x in range(0, words.shape[1] - cell + 1, cell // 2):
+            ink = words[y:e, x:x + cell].sum()
+            if ink >= 12 and hit[y:e, x:x + cell].sum() > ink / 2:
+                return True
+    return False
 
 
 def changed_share(a, b, mask=None):
@@ -811,7 +843,7 @@ def cut_frames(frames, way, fps):
 def cut_passes(unit, full, plate, words, bare):
     """cmd_loop's own checks of the motion, on small frames: is this cut worth writing?"""
     import numpy as np
-    typed = np.abs(full - plate).max(2) > 10
+    typed, rows = np.abs(full - plate).max(2) > 10, word_lines(words)
     grey = [np.where(typed, full.mean(2), f.mean(2)) for f in unit]
     peak, mean = loop_motion(grey)
     slide = loop_band_slide(grey)
@@ -819,7 +851,8 @@ def cut_passes(unit, full, plate, words, bare):
     return (peak >= LOOP_PEAK and mean >= LOOP_MEAN and loop_alive(grey) >= LOOP_ALIVE and loop_rect_window(grey)[0] < 0.92
             and not (slide[0] >= 0.35 and abs(slide[2]) + abs(slide[3]) >= 4) and not loop_is_push_in(grey)
             and float((moved * typed).sum() / max(1.0, moved.sum())) <= TYPE_OVER_MOTION
-            and not (bare and max(changed_share(f, plate, words) for f in unit) > CROSS_MAX))
+            and not (bare and (max(changed_share(f, plate, words) for f in unit) > CROSS_MAX
+                               or max(line_covered(f, plate, words, rows) for f in unit) > LINE_MAX)))
 
 
 def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps, tail=8, mode="cycle", stats=None, bare=False, action="", first=0):
@@ -866,14 +899,18 @@ def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps, ta
     small = [np.asarray(Image.fromarray(f.clip(0, 255).astype("uint8")).resize((216, 270)), np.float32) for f in reg]
     s_full, s_plate = (np.asarray(Image.fromarray(x.astype("uint8")).resize((216, 270)), np.float32) for x in (full, plate))
     words = np.abs(s_full - s_plate).max(2) > 24
+    rows = word_lines(words)
     behind = [changed_share(f, small[0], words) for f in small]
+    on_line = [line_covered(f, small[0], words, rows) for f in small]
     name, later = mode, []
     if mode == "whole":
         unit, seam = loop_unit(reg, mode, fps)
-        cross, ghost = max(behind), 0.0
+        cross, line, ghost = max(behind), max(on_line), 0.0
     else:
         # one paid take, several free cuts: the first that passes every check below (engine/loop_cut.py, E-223)
-        clear = next((k for k, x in enumerate(behind) if x > KEPT_TOUCH), None) if bare else None
+        clear = [next((k for k in range(len(small)) if met(k)), None) for met in (
+            lambda k: word_covered(small[k], small[0], words, rows),
+            lambda k: behind[k] > KEPT_TOUCH or on_line[k] > LINE_TOUCH)] if bare else []
         ways = loop_cut.options(small, action, mode, fps, clear)
         good = [k for k in range(min(first, len(ways) - 1), len(ways))
                 if cut_passes(cut_frames(small, ways[k], fps), s_full, s_plate, words, bare)]
@@ -883,11 +920,11 @@ def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps, ta
         mode = "cycle" if name == "dissolve" else "pingpong"
         shown = small[: ways[at][1]]
         ghost = changed_share(shown[len(unit) - 1], shown[0]) if name == "dissolve" else 0.0
-        cross = max(changed_share(f, small[0], words) for f in shown)
+        cross, line = max(behind[: len(shown)]), max(on_line[: len(shown)])
         step = sorted(float(np.abs(y - x).mean()) for x, y in zip(shown, shown[1:]))
         seam = float(np.abs(unit[-1][::6, ::6].mean(2) - unit[0][::6, ::6].mean(2)).mean()) / max(.05, step[len(step) // 2])
     if stats is not None:
-        stats.update(loop=mode, ghost=round(ghost, 3), cross=round(cross, 3), cut=name, cuts_left=later)
+        stats.update(loop=mode, ghost=round(ghost, 3), cross=round(cross, 3), line=round(line, 3), cut=name, cuts_left=later)
     # type over motion (E-091: "boxes for texts should be stationary in a way that it does not overlap with animation areas"):
     # share of the take's motion that happens under the type
     motion = np.zeros((h, w), np.float32)
@@ -1032,7 +1069,7 @@ def cmd_loop(slug, seconds=4.0, fps=25, free_ok=True):
     progresses = retrace >= 0.16 or pingpong     # a pingpong is an oscillation by design (sway, bob, flicker): it may mirror
     seamless = seam is None or seam <= SEAM_MAX
     lively = not new or alive >= LOOP_ALIVE
-    crossed = bare and stats.get("cross", 0) > CROSS_MAX
+    crossed = bare and (stats.get("cross", 0) > CROSS_MAX or stats.get("line", 0) > LINE_MAX)
     clear = under <= TYPE_OVER_MOTION and not crossed
     honest = not (new and (window or sliding))
     ok = ok0 and moves and not push_in and progresses and honest and aligned and seamless and lively and clear
@@ -1042,7 +1079,7 @@ def cmd_loop(slug, seconds=4.0, fps=25, free_ok=True):
         "band_slide": {"score": round(slide[0], 3), "band": slide[1], "dx": slide[2], "dy": slide[3]},
         "clip_delta0": None if delta0 is None else round(delta0, 1), "loop": m.get("loop", "cycle"),
         "seam": None if seam is None else round(seam, 2), "alive": round(alive, 3), "type_over_motion": round(under, 3),
-        "ghost": stats.get("ghost"), "cross": stats.get("cross"), "crossed": crossed, "cut": stats.get("cut"), "cuts_left": stats.get("cuts_left") or [],
+        "ghost": stats.get("ghost"), "cross": stats.get("cross"), "line": stats.get("line"), "crossed": crossed, "cut": stats.get("cut"), "cuts_left": stats.get("cuts_left") or [],
         "unit_seconds": round(n / fps, 2), "ok": ok}) + "\n")
     import audit_learn
     audit_learn.after_audit("loop", slug)
@@ -1059,7 +1096,7 @@ def cmd_loop(slug, seconds=4.0, fps=25, free_ok=True):
           + ("" if lively else " — the action dies out or is too small (the Scotch: only a flame flickered): the hero object "
              "moves continuously across a real area — liquid swirls and laps, steam keeps rising, the figure keeps swaying (E-091)"))
     print(f"{'✓' if clear else '✗'} type sits clear of the motion · {under:.0%} of the motion is under words or their boxes · want ≤ {TYPE_OVER_MOTION:.0%}"
-          + (f" · the subject passes behind {stats['cross']:.0%} of the words, want ≤ {CROSS_MAX:.0%}" if crossed else "")
+          + (f" · the subject passes behind {stats['cross']:.0%} of the words (want ≤ {CROSS_MAX:.0%}) and {stats['line']:.0%} of one line (want ≤ {LINE_MAX:.0%})" if crossed else "")
           + ("" if clear else " — move the text boxes off the moving object, or move the action away from them (E-091)"))
     print(f"{'✓' if moves else '✗'} visible on a phone · peak {peak:.0%} · mean {mean:.1%} · want ≥ {LOOP_PEAK:.0%} peak and ≥ {LOOP_MEAN:.1%} mean"
           + ("" if moves else " — make the action bigger or longer: the object does its thing across a real area"))

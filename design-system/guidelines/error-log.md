@@ -2441,3 +2441,12 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: the figure check read number, unit and direction but never the day; the fact check compared a figure with the article, never with the company's own prices; only the desk's half of the review was told the edition's day.
 - Rule: a move counted from a day is never told as a move of that day. A distance from a high or low that is more than 3 points off the company's own close loses its percentage and keeps its prices. The blind reader reads on the post's day.
 - Check: engine/test_fig_meaning.py, engine/test_trial_facts.py, engine/test_edition_clock.py.
+
+## E-270 · 2026-12-25 · A ribbon over half the headline line passed every check of the clip, twice paid for at the review
+- Symptom: postmarket-2026-12-21-v2's ribbon rose through the headline and midday-2026-12-17-v2's earring stood over a word of the dek. Both clips
+  passed `poster.py loop`; Sonnet refused them, about 27,000 tokens a look.
+- Cause: the check took the covered share of all the words on the cover (13 % and 1 %, against 18 %). One lost line hides in that.
+- Rule: each printed line is judged by itself. A cut that covers more than 35 % of one line is refused by code; the "up to the words" cuts end
+  before the subject covers one word, or 5 % of a line. On both saved clips the first cut now keeps the lines readable, for nothing.
+- Limit: a small overlap still reaches the review (a silver ribbon behind 23 % of a last line passed it on midday-2026-12-19-v2).
+- Check: `engine/test_loop_ghost.py`.
