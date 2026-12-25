@@ -3085,3 +3085,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: on slide 4 of postmarket-2026-12-16-v2 the reader stopped at "Oil and US bond yields rebounded", code dropped the line, the desk asked for it back, and the next look began again: seven attempts. The review's "Its price falls when yields rise" was refused as no explanation of a yield, though the reader had asked for exactly that.
 - Rule: a point the desk once refused the slide for lacking is never dropped for failing the reader; the review's new wording of it is printed. A yield is explained by what it does to the price in the order "price falls when yields rise"; the bare "Yields rise when prices fall" is not enough.
 - Check: engine/test_yield_told_by_price.py.
+
+## E-403 · 2026-12-26 · Two words too many stopped the words stage
+- Symptom: evening-2026-12-25-v2 stopped after three calls on one dek of 18 words where 16 are allowed: "For FY26, the company's profit as a share of sales …", on a slide whose table prints FY26.
+- Rule: a dek that is only too long loses an opening date by code when the slide prints that date elsewhere.
+- Check: engine/test_dek_opening.py.
