@@ -2,11 +2,11 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 4,
-  "ADAPTED": 1,
+  "ADAPTED": 2,
   "CLOSED": 10,
   "DEFERRED": 4,
   "IMPLEMENTED": 4,
-  "REVIEWED": 3,
+  "REVIEWED": 2,
   "SUBMITTED": 4,
   "VERIFIED": 6,
   "WITHDRAWN": 1
@@ -1457,15 +1457,15 @@
    "title": "The figure check takes a nearby capitalised word as the owner",
    "area": "engine/fig_meaning.py",
    "priority": "P1",
-   "status": "REVIEWED",
+   "status": "ADAPTED",
    "owner": "account-1",
-   "decision": "DEFERRED",
-   "reason": "Assigned to Account 2 to build; judged when the answer arrives",
+   "decision": "ADAPTED",
+   "reason": "As sent it newly refused two true facts of midday-2026-12-20-v3, because in an article about NSE itself the exchange was treated as a venue only; corrected with two tests, in PR 693, not merged yet",
    "prs": [],
    "outcome": null,
    "related": "A1-20261225-company-owner-check-from-one-list-of-entities-per-article",
    "submitted_at": "2026-12-25T18:04:38+00:00",
-   "updated_at": "2026-12-25T19:59:51+00:00",
+   "updated_at": "2026-12-25T20:27:48+00:00",
    "revision": 4,
    "key": "6c95edd619434123",
    "files": {
@@ -1501,6 +1501,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-25T19:59:51+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ADAPTED",
+     "at": "2026-12-25T20:27:48+00:00",
      "by": "account-1"
     }
    ]
