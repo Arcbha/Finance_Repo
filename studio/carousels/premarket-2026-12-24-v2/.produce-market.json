@@ -5,7 +5,7 @@
   "calls": [
     {
       "model": "none",
-      "seconds": 0.3,
+      "seconds": 0.4,
       "rc": 0
     }
   ],
@@ -13,7 +13,7 @@
   "outputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-24-v2/market-gate.json": "9d678b7b246a5b948e1cbea751a23386a3e008c010460ba6a590a6fa42bd3ddb"
   },
-  "at": "2026-12-24T18:57:32+00:00",
-  "req": "build-20261224-164805-premarket-2026-12-24-v2",
-  "attempt": "51647677199.1"
+  "at": "2026-12-25T04:33:18+00:00",
+  "req": "build-20261225-093402-premarket-2026-12-24-v2",
+  "attempt": "51724238650.1"
 }
