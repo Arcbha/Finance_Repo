@@ -1,26 +1,25 @@
 {
   "step": "review",
-  "status": "failed",
-  "problems": [
-    "1 finding(s), by slide → studio/carousels/evening-2026-12-19-v2/review.json",
-    "  slide 6 · desk: Replace the unclear dek, which still reads exactly as the last review flagged it.",
-    "desk: slide 6: Replace the unclear dek, which still reads exactly as the last review flagged it."
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 28.6,
+      "seconds": 33.8,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-19-v2/audit.txt": "daabafaa0778085dd0bb29cccbce18cc6142023d97642cca5449c3e914530c9c"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-19-v2/audit.txt": "746e99fd7ce31229a428fe3a566d6a6f539072fb5b655535333f2a1f0e4115d9"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-19-v2/desk.md": "9438ce03699c6000f075c53d4c8e0bee3dbf88fd128b59da70e2be78fab5ab90",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-19-v2/cold-read.json": "ddc1e20e62293e45731fb27804f4eb1dcae166cecc610c0d5bf582026748d307"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-19-v2/desk.md": "56449fb2351efa0c0c424957e05f08bacce3f93dbdc7f6bf28ff9fe2b88206c3",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-19-v2/cold-read.json": "f0d97389b7e484829716199fbe98450134e8d7430351414f95fe9e38730329c8"
   },
-  "at": "2026-12-25T21:49:05+00:00",
-  "req": "build-20261226-020930-evening-2026-12-19-v2",
-  "attempt": "51852073531.1"
+  "at": "2026-12-25T22:41:51+00:00",
+  "req": "build-20261226-032604-evening-2026-12-19-v2",
+  "attempt": "51858420342.1",
+  "needs_repair": [
+    "slide 7: ‘At least ₹386 crore, 40% of that maximum, was due in the buy’ — I had to guess that \"first half\" means the first half of the buyback's running period, sin"
+  ]
 }

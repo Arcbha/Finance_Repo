@@ -39,7 +39,7 @@
       "component": "LOCK-IN",
       "cite": "F01",
       "who": "Its shareholders",
-      "dek": "What matters to shareholders: This was the most the company proposed to spend buying back shares.",
+      "dek": "This was the most the company proposed to spend buying back shares.",
       "block": "para",
       "copy": [
         "The packaged foods company put its planned buyback on hold and will revisit the terms."
@@ -61,7 +61,7 @@
       "medium": "photo",
       "lockedCopy": {
         "heading": "Patanjali Foods set a ₹965-crore ceiling",
-        "dek": "What matters to shareholders: This was the most the company proposed to spend buying back shares."
+        "dek": "This was the most the company proposed to spend buying back shares."
       },
       "blockFixed": true,
       "kicker": "Buyback on hold",
@@ -84,7 +84,8 @@
         "wmBg": "#F7FCFC",
         "swipeBg": "#F7FCFC"
       },
-      "chromeBy": "engine-pixels"
+      "chromeBy": "engine-pixels",
+      "whoTold": true
     },
     {
       "type": "clip",
@@ -260,7 +261,7 @@
       "component": "BODY 2",
       "cite": "F06",
       "who": "shareholders",
-      "dek": "What matters to shareholders: Friday, 18 December brought a 0.51% fall from Thursday’s ₹313 close.",
+      "dek": "The stock slipped 0.51% on Friday, 18 December, from Thursday’s ₹313 close.",
       "block": "para",
       "copy": [
         "Friday’s closing price was below the highest price proposed for the buyback."
@@ -280,7 +281,7 @@
       "medium": "chart",
       "lockedCopy": {
         "heading": "Patanjali Foods closed at ₹311.40 on Friday",
-        "dek": "What matters to shareholders: Friday, 18 December brought a 0.51% fall from Thursday’s ₹313 close."
+        "dek": "The stock slipped 0.51% on Friday, 18 December, from Thursday’s ₹313 close."
       },
       "blockFixed": true,
       "kicker": "Friday’s close",
@@ -303,14 +304,15 @@
         "wmBg": "#F1E6F5",
         "swipeBg": "#F1E6F5"
       },
-      "chromeBy": "engine-pixels"
+      "chromeBy": "engine-pixels",
+      "whoTold": true
     },
     {
       "type": "clip",
       "component": "CLOSING",
       "cite": "F05",
       "who": "shareholders",
-      "dek": "What matters to shareholders: That was 75% of the proposed maximum buyback size.",
+      "dek": "That was 75% of the proposed maximum buyback size.",
       "block": "para",
       "copy": [
         "At least ₹386 crore, 40% of that maximum, was due in the buyback’s first half."
@@ -330,7 +332,7 @@
       "medium": "photo",
       "lockedCopy": {
         "heading": "Patanjali Foods’ proposal required spending at least ₹723.75 crore",
-        "dek": "What matters to shareholders: That was 75% of the proposed maximum buyback size."
+        "dek": "That was 75% of the proposed maximum buyback size."
       },
       "blockFixed": true,
       "kicker": "What comes next",
@@ -353,7 +355,8 @@
         "wmBg": "#D9F3F3",
         "swipeBg": "#D9F3F3"
       },
-      "chromeBy": "engine-pixels"
+      "chromeBy": "engine-pixels",
+      "whoTold": true
     },
     {
       "type": "end",

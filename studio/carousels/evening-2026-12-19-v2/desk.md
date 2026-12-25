@@ -46,3 +46,14 @@ Why: Figures and dates are correct, but the dek flagged as unclear last review i
 Cold read: PASS
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-25T22:41:51+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 61319d88fe454c1d
+
+
+Why: Figures match the pack, and both flagged dek openings are gone from slides 2 and 7.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix

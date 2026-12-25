@@ -1,52 +1,61 @@
 {
-  "id": "evening-2026-12-19-v2",
-  "started": "2026-12-25T20:08:24Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-25T20:08:24Z",
-      "note": "/evening 2026-12-19"
-    },
-    {
-      "stage": "dead",
-      "at": "2026-12-25T20:36:26Z",
-      "note": "stale: dated 2026-12-19, more than 3 days old, left open at start"
-    }
+ "id": "evening-2026-12-19-v2",
+ "started": "2026-12-25T20:08:24Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-25T20:08:24Z",
+   "note": "/evening 2026-12-19"
+  },
+  {
+   "stage": "dead",
+   "at": "2026-12-25T20:36:26Z",
+   "note": "stale: dated 2026-12-19, more than 3 days old, left open at start"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-25T22:42:37Z",
+   "note": "controller"
+  }
+ ],
+ "command": "/evening 2026-12-19",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-25T22:42:37Z",
+ "branch": "main",
+ "where": "github",
+ "cost": {
+  "session_pct": 0.0,
+  "weekly_pct": 0.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/evening 2026-12-19",
-  "pipeline": "carousel",
-  "status": "dead",
-  "stage": "start",
-  "updated": "2026-12-25T20:36:26Z",
-  "branch": "main",
-  "where": "github",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 0.0,
     "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 0.0,
-        "weekly_pct": 0.0,
-        "minutes": 0.5
-      }
-    },
-    "tokens": {
-      "input": 8,
-      "output": 4147,
-      "cache_read": 0,
-      "cache_write": 15716,
-      "total": 19871
-    },
-    "minutes": 0.5,
-    "failovers": 0,
-    "finished": "2026-12-25T21:48:53+00:00",
-    "kind": "evening",
-    "total_pct": 4.0,
-    "runs": 2
+    "minutes": 0.5
+   }
   },
-  "dead_why": "stale: dated 2026-12-19, more than 3 days old, left open at start"
+  "tokens": {
+   "input": 8,
+   "output": 4147,
+   "cache_read": 0,
+   "cache_write": 15716,
+   "total": 19871
+  },
+  "minutes": 0.5,
+  "failovers": 0,
+  "finished": "2026-12-25T21:48:53+00:00",
+  "kind": "evening",
+  "total_pct": 4.0,
+  "runs": 2
+ },
+ "dead_why": "stale: dated 2026-12-19, more than 3 days old, left open at start",
+ "publish": "needs-repair",
+ "issues": [
+  "fresh reader: slide 7: ‘At least ₹386 crore, 40% of that maximum, was due in the buy’ — I had to guess that \"first half\" means the first half of the buyback's running period, sin"
+ ]
 }
