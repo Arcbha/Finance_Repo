@@ -2942,3 +2942,8 @@ a loss in crore against a loss per ₹100.
 - Symptom: after each fix to a check the next attempt paid for the same plan again, 10,000 to 20,000 tokens.
 - Rule: the last run's refused plan answers are judged by today's checks before any call; when they pass they are used. New facts, or a request for a new plan, still buy one.
 - Check: engine/test_plan_first_answer.py, test_a_refused_plan_that_passes_todays_checks_is_not_bought_again.
+
+## E-397 · 2026-12-26 · A strip of ground held a wing still
+- Symptom: Account 2's finding: the wing cover of evening-2026-12-21-v3 had free movement before PR 652 and none after it, so the next such cover would buy a clip.
+- Rule: a strip that reaches both sides of the picture is ground and holds nothing; a subject that runs out on one side is held there.
+- Check: test_soft_motion.py, test_a_strip_of_ground_at_the_side_holds_nothing and test_the_saved_wing_cover_moves_without_a_bought_clip.
