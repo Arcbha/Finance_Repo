@@ -8,6 +8,13 @@
    "reason": "Assigned back to Account 2 to build; judged when the answer arrives",
    "finding_commit": "55e1e6e8e4b7961460d6dbfd266b767af2fd032f",
    "overlap": "Owner here: Find the next token and call leaks"
+  },
+  {
+   "at": "2026-12-25T19:11:30+00:00",
+   "status": "DEFERRED",
+   "key": "f08f56dded833479",
+   "reason": "Assigned to Account 2 to build; judged when the answer arrives",
+   "finding_commit": "af9339a92b46b6ee765c2882f797bf9ac3b58477"
   }
  ]
 }
