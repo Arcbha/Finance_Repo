@@ -768,6 +768,115 @@
  ],
  "carousels": [
   {
+   "slug": "postmarket-2026-12-16-v2",
+   "kind": "carousel",
+   "title": "Bank Nifty drops furthest: 0.79%",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/postmarket-2026-12-16-v2/01.mp4",
+     "poster": "studio/previews/carousels/postmarket-2026-12-16-v2/01.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-16-v2/02.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-16-v2/03.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-16-v2/04.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-16-v2/05.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-16-v2/06.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-16-v2/07.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-16-v2/08.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16-v2/out/08.png"
+    }
+   ],
+   "caption": "Bank shares had the roughest session of the three benchmarks, but shares weren’t the only market that fell.",
+   "rendered": "2026-12-25T23:20:50Z",
+   "created": "2026-12-25T15:14:26Z",
+   "coverOptions": {
+    "poster": "postmarket-2026-12-16-v2-cover",
+    "chosen": "c",
+    "why": "The safe says banks at once, and the three dents show the ranking without explanation. The picture sits clear of both text fields, and the cushion's slow swell is one large, simple movement. Option a is closer to the editor's bookmark, but its ribbons need the claim to explain them.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The heaviest ribbon",
+      "idea": "A banker dances with three ribbons, one for each benchmark. Two dip a little; the broad orchid one, the banks, sags all the way to the floor.",
+      "beats": "Read the claim, see the low dancer, then follow the widest ribbon down to the floor.",
+      "src": "studio/posters/postmarket-2026-12-16-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The safe that sank",
+      "idea": "Three weights rest on one soft cushion. The bank safe sinks deepest, so the comparison between the three benchmarks is visible before a word is read.",
+      "beats": "Read the claim, see the safe deep in the satin, notice the two lighter weights, then read their figures below.",
+      "src": "studio/posters/postmarket-2026-12-16-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.4
+     }
+    },
+    "tokens": {
+     "input": 8,
+     "output": 3931,
+     "cache_read": 0,
+     "cache_write": 16314,
+     "total": 20253
+    },
+    "minutes": 0.4,
+    "failovers": 0,
+    "finished": "2026-12-25T22:27:00+00:00",
+    "kind": "postmarket",
+    "total_pct": 8.0,
+    "runs": 6
+   },
+   "state": "ready",
+   "issues": []
+  },
+  {
    "slug": "midday-2026-12-20-v3",
    "kind": "carousel",
    "title": "NSE crosses 14 crore investors",
@@ -992,117 +1101,6 @@
    "state": "needs-repair",
    "issues": [
     "fresh reader: slide 7: ‘At least ₹386 crore, 40% of that maximum, was due in the buy’ — I had to guess that \"first half\" means the first half of the buyback's running period, sin"
-   ]
-  },
-  {
-   "slug": "postmarket-2026-12-16-v2",
-   "kind": "carousel",
-   "title": "Bank Nifty drops furthest: 0.79%",
-   "theme": "",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "video",
-     "src": "studio/previews/carousels/postmarket-2026-12-16-v2/01.mp4",
-     "poster": "studio/previews/carousels/postmarket-2026-12-16-v2/01.jpg",
-     "full": "studio/carousels/postmarket-2026-12-16-v2/out/01.mp4"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/postmarket-2026-12-16-v2/02.jpg",
-     "full": "studio/carousels/postmarket-2026-12-16-v2/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/postmarket-2026-12-16-v2/03.jpg",
-     "full": "studio/carousels/postmarket-2026-12-16-v2/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/postmarket-2026-12-16-v2/04.jpg",
-     "full": "studio/carousels/postmarket-2026-12-16-v2/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/postmarket-2026-12-16-v2/05.jpg",
-     "full": "studio/carousels/postmarket-2026-12-16-v2/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/postmarket-2026-12-16-v2/06.jpg",
-     "full": "studio/carousels/postmarket-2026-12-16-v2/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/postmarket-2026-12-16-v2/07.jpg",
-     "full": "studio/carousels/postmarket-2026-12-16-v2/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/postmarket-2026-12-16-v2/08.jpg",
-     "full": "studio/carousels/postmarket-2026-12-16-v2/out/08.png"
-    }
-   ],
-   "caption": "Bank shares had the roughest session of the three benchmarks, but shares weren’t the only market that fell.",
-   "rendered": "2026-12-25T22:26:42Z",
-   "created": "2026-12-25T15:14:26Z",
-   "coverOptions": {
-    "poster": "postmarket-2026-12-16-v2-cover",
-    "chosen": "c",
-    "why": "The safe says banks at once, and the three dents show the ranking without explanation. The picture sits clear of both text fields, and the cushion's slow swell is one large, simple movement. Option a is closer to the editor's bookmark, but its ribbons need the claim to explain them.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The heaviest ribbon",
-      "idea": "A banker dances with three ribbons, one for each benchmark. Two dip a little; the broad orchid one, the banks, sags all the way to the floor.",
-      "beats": "Read the claim, see the low dancer, then follow the widest ribbon down to the floor.",
-      "src": "studio/posters/postmarket-2026-12-16-v2-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The safe that sank",
-      "idea": "Three weights rest on one soft cushion. The bank safe sinks deepest, so the comparison between the three benchmarks is visible before a word is read.",
-      "beats": "Read the claim, see the safe deep in the satin, notice the two lighter weights, then read their figures below.",
-      "src": "studio/posters/postmarket-2026-12-16-v2-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 1.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 1.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.4
-     }
-    },
-    "tokens": {
-     "input": 8,
-     "output": 3931,
-     "cache_read": 0,
-     "cache_write": 16314,
-     "total": 20253
-    },
-    "minutes": 0.4,
-    "failovers": 0,
-    "finished": "2026-12-25T22:27:00+00:00",
-    "kind": "postmarket",
-    "total_pct": 8.0,
-    "runs": 6
-   },
-   "state": "needs-repair",
-   "issues": [
-    "fresh reader: slide 4: ‘Oil prices and US yields rebounded, cooling Indian bond dema’ — The slide does not say why higher oil prices or US yields reduce demand for Indian bonds, "
    ]
   },
   {

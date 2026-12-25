@@ -39,7 +39,7 @@
       "component": "LOCK-IN",
       "cite": "F91",
       "who": "Indian retail investors",
-      "dek": "Bank Nifty ended -0.79% vs open, the biggest drop of the three.",
+      "dek": "Bank Nifty had the biggest drop of the three from its opening level.",
       "block": "rows",
       "picture": {
         "subject": "The NSE and BSE trading floors in Mumbai during the day's session",
@@ -110,7 +110,7 @@
       "medium": "chart",
       "lockedCopy": {
         "heading": "Indian retail investors see three indices close below the open",
-        "dek": "Bank Nifty ended -0.79% vs open, the biggest drop of the three."
+        "dek": "Bank Nifty had the biggest drop of the three from its opening level."
       },
       "blockFixed": true,
       "kicker": "Close versus open",
@@ -133,7 +133,8 @@
         "wmBg": "#FBF9FE",
         "swipeBg": "#FBF9FE"
       },
-      "chromeBy": "engine-pixels"
+      "chromeBy": "engine-pixels",
+      "whoTold": true
     },
     {
       "type": "clip",
@@ -211,7 +212,7 @@
       "dek": "This 2036 bond is a loan to India's government. Its price falls when yields rise.",
       "block": "para",
       "copy": [
-        "Oil prices and US yields rebounded, cooling Indian bond demand and ending recent gains. The yield rose about 0.02 percentage points to 7.2115% on 16 December."
+        "Costlier oil and higher US yields curbed Indian bond buying, ending a price rally. The yield rose about 0.02 percentage points to 7.2115% on 16 December."
       ],
       "picture": {
         "subject": "The Reserve Bank of India building in Mumbai, where government bonds are issued and traded",

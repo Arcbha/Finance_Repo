@@ -5,21 +5,18 @@
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 27.0,
-      "rc": 1
+      "seconds": 38.3,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/audit.txt": "674c4c36c3ec83dedc02ecbe0d3a159d24ae16f16bd32a72ef5f391e60c07737"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/audit.txt": "41f3967e159a63c5f94ffa499c582f488da86f58bad31d779efffa4076206d78"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/desk.md": "63e2d3496a79c9826c2447f67b54db7b16436ef57ade5356473bc28ffb411e8e",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/cold-read.json": "4388c31b16e9c8b759fc941f2f64886432e2443969c1dd7ddf31dd60758a0f19"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/desk.md": "d266f733eebc7e195c0e7e588ed0b34de09f48d265f6b5494d74590ea4d07257",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/cold-read.json": "0f72e39bc0546ac2d081cc13c969b9e84698bc18ea651e2d0f70e841c21123b5"
   },
-  "at": "2026-12-25T22:27:09+00:00",
-  "req": "build-20261226-025755-postmarket-2026-12-16-v2",
-  "attempt": "51856368522.1",
-  "needs_repair": [
-    "slide 4: ‘Oil prices and US yields rebounded, cooling Indian bond dema’ — The slide does not say why higher oil prices or US yields reduce demand for Indian bonds, "
-  ]
+  "at": "2026-12-25T23:21:29+00:00",
+  "req": "build-20261226-041616-postmarket-2026-12-16-v2",
+  "attempt": "51862447869.1"
 }

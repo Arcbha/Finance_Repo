@@ -1,18 +1,12 @@
 {
-  "export": "5477bde808b1bfa6bc024ddd9bea1fb622589b8a071553633abac42c9652d518",
+  "export": "bd4a04e76e8ce45d0e2f608e33e217093efebbe6bceea5e14f68f5974be869bb",
   "reader": "sonnet",
-  "at": "2026-12-25T22:27:02+00:00",
-  "what": "The yield on India's 2036 government bond rose about 0.02 percentage points to 7.2115% on 16 December, which means its price fell.",
-  "why": "Oil prices and US yields bounced back up, which cooled demand for Indian bonds and ended their recent gains.",
-  "soWhat": "If I hold this bond, or possibly a bond fund that owns it, its value has slipped a little.",
+  "at": "2026-12-25T23:21:19+00:00",
+  "what": "On 16 December the Nifty 50, Sensex and Bank Nifty all closed below their opening levels, with Bank Nifty falling the most, and the yield on a 2036 Indian government bond rose to 7.2115%.",
+  "why": "The bond yield rose because costlier oil and higher US yields curbed buying of Indian bonds, while slide 2 gives no reason for the index falls.",
+  "soWhat": "If I hold this government bond its market price has slipped, and the three indices ended the day weaker than they began it.",
   "score": 4,
-  "confusions": [
-    {
-      "slide": 4,
-      "line": "Oil prices and US yields rebounded, cooling Indian bond demand and ending recent gains.",
-      "why": "The slide does not say why higher oil prices or US yields reduce demand for Indian bonds, or what had gained; I had to infer that 'recent gains' meant bond prices."
-    }
-  ],
+  "confusions": [],
   "repeats": [
     {
       "slides": [
@@ -20,23 +14,7 @@
         2
       ],
       "figure": "0.79%",
-      "why": "The cover already says Bank Nifty fell the furthest, by 0.79%, and slide 2 says it again in both the subheading and the table."
-    },
-    {
-      "slides": [
-        1,
-        2
-      ],
-      "figure": "0.48%",
-      "why": "The Nifty 50's fall from the open is on the cover and repeated in the slide 2 table, which adds only the closing level."
-    },
-    {
-      "slides": [
-        1,
-        2
-      ],
-      "figure": "0.70%",
-      "why": "The Sensex's fall is on the cover and repeated in the slide 2 table, which adds only the closing level."
+      "why": "The slide 2 line saying Bank Nifty had the biggest drop from its opening level repeats the slide 1 headline and adds nothing new, and the three percentage falls are also shown again, though with closing levels added."
     }
   ],
   "desk": {
@@ -109,21 +87,13 @@
       {
         "slide": 2,
         "set": {
-          "dek": "Bank Nifty had the biggest drop of the three from its opening level."
-        }
-      },
-      {
-        "slide": 4,
-        "set": {
-          "body": [
-            "Costlier oil and higher US yields curbed Indian bond buying, ending a price rally. The yield rose about 0.02 percentage points to 7.2115% on 16 December."
-          ]
+          "dek": "Bank Nifty tracks bank shares. The open is where each index started on Wednesday."
         }
       }
     ],
     "voice": "PASS",
     "verdict": "PASS",
-    "why": "Slide 4's figures and date match F11, and the rewritten line states the cause accurately."
+    "why": "Figures match confirmed facts, and slide 4's rewritten copy settles the last review's clarity concern."
   },
   "freshness": {
     "elements": [
@@ -149,15 +119,16 @@
   },
   "recheck": {
     "slides": [
+      2,
       4
     ],
-    "first": "5424361b8a8dcbaf"
+    "first": "5477bde808b1bfa6"
   },
   "files": {
     "01.mp4": "7dadcc98e3bf583033054e3b541314acbb2623cace71383bc0290e316426b23c",
-    "02.png": "bc7a5ffb5cffab159d0d7138a81db3106ba544099ee8f5795d832dfc05b6276b",
+    "02.png": "4410af4e69c1256660fc612cfb6151ac68921aef50ebb82d4da510b47bd327ab",
     "03.png": "e48ccaa1867e5779898031498d06153a85fa8e4bcb00043bf0635752c63fa3f1",
-    "04.png": "554e6f3114597b8f1e9ab6146ec7fd392500dd69d8819930c24a5befda3a1d60",
+    "04.png": "506b25b755689b977cf49dda11848030b0e6b71e8225ac3faf396a5323d55264",
     "05.png": "62cc9dea694f333dbb58fffa95713c24a1862cb5ea0bb19716ee63bbe3f4fae7",
     "06.png": "02d7eebf114efe36f3fbe770813f65d35b40ef3de1815c8b812bcd9d5b806bb8",
     "07.png": "55c7945f2d33e1c99ddc74cfa190540cd94a9171db905899e5316df24e93a6ec",

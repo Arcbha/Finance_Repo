@@ -1,22 +1,10 @@
 {
-  "step": "done",
-  "status": "done",
-  "problems": [],
-  "calls": [
-    {
-      "model": "none",
-      "seconds": 1.2,
-      "rc": 0
-    }
-  ],
+  "status": "running",
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/audit.txt": "8192bc99f2e980f19ddaa4a1ff078555cee75d053e7676351e5ef12a0ec24e05",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/desk.md": "63e2d3496a79c9826c2447f67b54db7b16436ef57ade5356473bc28ffb411e8e"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/audit.txt": "183020ba1f2aba2cf6579228ac705bff1af6697bf8494e8b737cf25b7f97a14c",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/desk.md": "d266f733eebc7e195c0e7e588ed0b34de09f48d265f6b5494d74590ea4d07257"
   },
-  "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/jobs/postmarket-2026-12-16-v2.json": "f4a89c83041361b364bbd2562fa04f554be5e0244c61b54c07f95d7b36a29fe0"
-  },
-  "at": "2026-12-25T22:27:54+00:00",
-  "req": "build-20261226-025755-postmarket-2026-12-16-v2",
-  "attempt": "51856368522.1"
+  "at": "2026-12-25T23:22:22+00:00",
+  "req": "build-20261226-041616-postmarket-2026-12-16-v2",
+  "attempt": "51862447869.1"
 }

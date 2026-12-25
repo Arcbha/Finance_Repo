@@ -91,3 +91,14 @@ Why: Slide 4's figures and date match F11, and the rewritten line states the cau
 Cold read: FAIL — 1 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-25T23:21:28+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: bd4a04e76e8ce45d
+
+
+Why: Figures match confirmed facts, and slide 4's rewritten copy settles the last review's clarity concern.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS
