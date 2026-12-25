@@ -276,3 +276,29 @@ def test_an_approval_that_is_only_awaited_is_none():
     claims.settle(s, [only])
     assert "saw" not in s["copy"][0] and "approved" not in s["copy"][0]
     assert not any("decide or react" in x for x in found("Regulators will approve or refuse the purchase.", only))
+
+
+def test_lakh_crore_is_one_unit_and_account_twos_lines_keep_their_figures():
+    """finding A2-20261225-a-repeated-figure-is-cut-from-sentences-that-need-it, the saved Vedanta line among them (E-387)"""
+    import slide_build
+    def body(heading, line, dek=""):
+        s = {"heading": heading, "dek": dek, "block": "para", "copy": [line]}
+        slide_build.heading_echo(s)
+        return s["copy"][0]
+    for h, x in (("Small investors held 11.3% of Vedanta Aluminium Metal", "Nearly 20 lakh small investors together held 11.3% of Vedanta Aluminium Metal."),
+                 ("Banks bid for the ₹1 lakh crore", "The RBI will inject ₹1 lakh crore into the banking system."),
+                 ("Tax take rises to ₹1.9 lakh crore", "The government collected ₹1.9 lakh crore in GST during November alone."),
+                 ("Sale raises $1.5 billion", "The parent takes $1.5 billion from the sale of its shares.")):
+        assert body(h, x, "Nearly 20 lakh small holders shared that stake.") == x
+    assert body("Market cap hits ₹6.68 lakh crore", "NSE's market value has climbed to ₹6.68 lakh crore this week alone.") == "NSE's market value has climbed this week alone."
+    assert body("Banks need ₹3.06 lakh crore", "Banks were short of ₹3.06 lakh crore on Thursday as taxes were paid.") == "Banks were short on Thursday as taxes were paid."
+
+
+@pytest.mark.parametrize("line", ["The regulator approved the ₹720 crore IPO.", "The market regulator has approved the IPO, so shares can be sold."])
+def test_the_regulator_is_the_body_the_article_names(line):
+    """finding A2-20261225-a-regulator-approval-is-reworded-to-saw (E-388)"""
+    s = {"block": "para", "copy": [line], "fact": ""}
+    claims.settle(s, ["# X\n2026-12-20T10:00:00+05:30\n\nSEBI approved the ₹720 crore IPO of Acme Gold on Thursday. CCI cleared the merger."])
+    assert "saw" not in s["copy"][0] and "approved" in s["copy"][0]
+    s = {"block": "para", "copy": ["The market regulator has approved the merger."], "fact": ""}
+    assert claims.stronger(s, ["# X\n2026-12-20T10:00:00+05:30\n\nThe two banks want to merge."])
