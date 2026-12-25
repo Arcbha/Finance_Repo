@@ -4,9 +4,8 @@
   "ACCEPTED": 1,
   "ADAPTED": 4,
   "CLOSED": 4,
-  "DEFERRED": 4,
+  "DEFERRED": 5,
   "REVIEWED": 13,
-  "SUBMITTED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -497,15 +496,15 @@
    "title": "About 72 percent of what each Sonnet review bills as output is not in its answer",
    "area": "token economics, independent review",
    "priority": "P3",
-   "status": "SUBMITTED",
+   "status": "DEFERRED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "DEFERRED",
+   "reason": "Held as the finding itself advises: a lower-effort review needs a paid comparison first, and only after first-pass faults are settled. Later owner: Optimise Sol, Sonnet and Opus usage",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T19:11:55+00:00",
-   "updated_at": "2026-12-25T19:11:55+00:00",
+   "updated_at": "2026-12-25T19:12:56+00:00",
    "revision": 1,
    "key": "6f83491f91b1f434",
    "files": {
@@ -522,6 +521,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T19:11:55+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "DEFERRED",
+     "at": "2026-12-25T19:12:56+00:00",
+     "by": "account-1"
     }
    ]
   },
