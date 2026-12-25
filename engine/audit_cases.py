@@ -75,6 +75,10 @@ CASES = {
     "R57": "a price of the trading day is never a close, also with a second date beside it",
     "R58": "a distance from a high is worked out from its two prices (₹349.80 is 35% below ₹538)",
     "R59": "what a deal still needs is kept in the source's words, never invented, and told on a slide",
+    "R60": "an estimate, a target or a could is never printed as if it had happened",
+    "R61": "a cover that prints one figure twice is put right or stopped before its pictures are bought",
+    "R62": "GIFT Nifty's move is never printed from a previous close that is not the last one",
+    "R63": "a name inside a longer one is another company: its price never corrects or carries the other's figure",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -140,6 +144,16 @@ KNOWN = {
     "R57": ["test_claims.py::test_a_second_date_does_not_hide_a_price_of_the_day"],
     "R58": ["test_claims.py::test_a_distance_is_worked_out_from_its_two_prices", "test_claims.py::test_the_plans_own_line_is_put_right_by_code", "test_trial_facts.py::test_a_distance_from_the_peak_agrees_with_the_companys_own_close"],
     "R59": ["test_claims.py::test_a_deals_condition_is_kept_in_the_sources_words", "test_claims.py::test_a_slide_says_what_the_deal_still_needs"],
+    "R60": ["test_claims.py::test_a_forecast_is_never_told_as_a_fact"],
+    "R61": ["test_cover_figure_once.py::test_the_target_is_named_and_its_figure_told_once",
+            "test_cover_figure_once.py::test_another_figure_is_left_alone_and_a_repeat_is_named",
+            "test_cover_figure_once.py::test_the_dry_run_stops_on_words_no_picture_changes"],
+    "R62": ["test_gift_old_close.py::test_the_same_close_over_a_later_close_is_an_old_one",
+            "test_gift_old_close.py::test_slide_two_prints_the_level_alone"],
+    "R63": ["test_one_company.py::test_another_companys_close_changes_nothing",
+            "test_one_company.py::test_the_line_speaks_for_itself_before_its_heading",
+            "test_one_company.py::test_more_than_is_true_when_it_is_more",
+            "test_one_company.py::test_a_figure_does_not_pass_to_the_company_with_the_shorter_name"],
 }
 
 

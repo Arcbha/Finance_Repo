@@ -313,32 +313,22 @@ def stated(text, source):
 TARGET = re.compile(r"\b(?:price target|target price|share target|target of (?:₹|Rs))|\bupside (?:potential|of)\b|\d%\s+upside", re.I)
 
 
-CLOSED = re.compile(r"(?i)\b(?:closed|ended|settled)\s+(?:at|on)\s+₹\s?(\d[\d,]*(?:\.\d+)?)")
-OFF_PEAK = re.compile(r"(?i)(?:\b(?:around|about|nearly|almost|roughly|over|more than)\s+)?(?P<pct>\d+(?:\.\d+)?)%\s+(?P<way>below|under|above|over)\s+"
-                      r"(?P<rest>(?:[\w'’-]+\s+){0,6}(?:high|peak|low)\s+of\s+₹\s?(?P<level>\d[\d,]*(?:\.\d+)?))")
-
-
-SUBJECT = re.compile(r"(?:[A-Z][\w&.'’-]*\s+)+")
-
-
 def own_prices(rows):
     """a distance from a high or low that the same company's own close contradicts gets the percentage of its two prices: "around 30% below
     their 52-week high of ₹538" beside a close of ₹349.80 is "about 35% below" (test 52, E-304, E-291). With two different closes, or the
-    wrong way round, the percentage goes and the prices stay"""
-    num = lambda x: float(x.replace(",", ""))  # noqa: E731
+    wrong way round, the percentage goes and the prices stay. claims.distance decides whose close it is (E-295)"""
+    import claims
     ok = [r for r in rows if r.get("status") == "OK"]
+    every = [r.get("text") or "" for r in ok]
     for r in ok:
-        m = OFF_PEAK.search(r.get("text") or "")
-        who = SUBJECT.match(r.get("text") or "")
-        near = [num(c) for o in ok if (o.get("text") or "").startswith(who[0]) for c in CLOSED.findall(o["text"])] if who else []
-        if not m or not near or not num(m["level"]):
-            continue
-        said = num(m["pct"]) * (-1 if m["way"].lower() in ("below", "under") else 1)
-        if all(abs((c / num(m["level"]) - 1) * 100 - said) > 3 for c in near):
-            gap = (near[-1] / num(m["level"]) - 1) * 100          # worked out from the two prices; the wrong way round there is nothing to print
-            right = f"about {abs(gap):.0f}% " if len(set(near)) == 1 and gap * said > 0 and abs(gap) >= 1 else ""
-            text = r["text"][:m.start()] + f"{right}{m['way']} {m['rest']}" + r["text"][m.end():]
-            r.update(text=text, figures=sorted("".join(x) for x in norm_figs(text)), dropped_figure=f"{m['pct']}%: its own close says otherwise")
+        for part, why, bad in claims.distance(r.get("text"), every):
+            if not bad:
+                continue
+            right, said = claims.right_share(part, why), part.split(" ", 1)
+            at = r["text"].index(part)
+            head = re.sub(r"(?i)\b(?:around|about|nearly|almost|roughly|over|more than|at least)\s+$", "", r["text"][:at])
+            text = head + (f"about {right} " if right else "") + said[1] + r["text"][at + len(part):]
+            r.update(text=text, figures=sorted("".join(x) for x in norm_figs(text)), dropped_figure=f"{said[0]}: its own close says otherwise")
     return rows
 
 
