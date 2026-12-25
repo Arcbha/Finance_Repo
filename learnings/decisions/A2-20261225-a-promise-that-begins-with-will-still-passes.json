@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-a-promise-that-begins-with-will-still-passes",
+ "history": [
+  {
+   "at": "2026-12-25T18:40:13+00:00",
+   "status": "REVIEWED",
+   "key": "5ed1afc2b8299f50",
+   "reason": "Sent to the thread: Find the next token and call leaks",
+   "finding_commit": "8d67e74b571820800fbbefae172d6146bd3a1e89"
+  }
+ ]
+}

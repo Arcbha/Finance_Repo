@@ -4,8 +4,8 @@
   "ADAPTED": 1,
   "DEFERRED": 1,
   "IMPLEMENTED": 1,
-  "REVIEWED": 6,
-  "SUBMITTED": 6,
+  "REVIEWED": 7,
+  "SUBMITTED": 5,
   "VERIFIED": 1,
   "WITHDRAWN": 1
  },
@@ -98,7 +98,7 @@
    "title": "A promise that begins with will still passes",
    "area": "engine/claims.py",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -106,7 +106,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T18:28:11+00:00",
-   "updated_at": "2026-12-25T18:28:11+00:00",
+   "updated_at": "2026-12-25T18:40:13+00:00",
    "revision": 1,
    "key": "5ed1afc2b8299f50",
    "files": {
@@ -122,6 +122,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T18:28:11+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-25T18:40:13+00:00",
+     "by": "account-1"
     }
    ]
   },
