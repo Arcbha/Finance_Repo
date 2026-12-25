@@ -1,0 +1,27 @@
+{
+  "step": "dry",
+  "status": "failed",
+  "problems": [
+    "✗ preflight (copy): Edition copy: slide 2: name the affected group (who) in the headline, dek or copy — fix these words in carousel.json / notes.md (python3 engine/preflight.py midday-2026-12-20-v2 lists them), then render; nothing was rendered",
+    "dry run midday-2026-12-20-v2: 1 problem(s) before any picture is bought · 51 s · 0 bought",
+    "stopped before any picture is bought: ✗ preflight (copy): Edition copy: slide 2: name the affected group (who) in the headline, dek or copy — fix these words in carousel.json / notes.md (python3 engine/preflight.py midday-2026-12-20-v2 lists them), then render; nothing was rendered"
+  ],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 52.9,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v2/carousel.json": "38ae9597990914526d321681b19603d6590d8aecbb5134573e4fef9e809ee2c6",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-20-v2-cover/cover-spec.json": "0ffcc329238f811616ab37566e91cae4cc33e956b6486bec79fc2504c9c64190",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v2/color.json": "c1354a78b70632b5ce5a47fbc816f7c9a6ce57d5ce2c16a69cc614f4d42a2b09"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v2/.dry-run.json": "bcf2dec85063a3e4486a7b4e825954a020e4b3d6f10a91d7210090e12a4e23e2"
+  },
+  "at": "2026-12-25T07:10:51+00:00",
+  "req": "build-20261225-121401-midday-2026-12-20-v2",
+  "attempt": "51744081013.1"
+}

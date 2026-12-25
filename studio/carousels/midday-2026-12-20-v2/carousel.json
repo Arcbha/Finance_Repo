@@ -1,0 +1,412 @@
+{
+  "slug": "midday-2026-12-20-v2",
+  "slides": [
+    {
+      "type": "cover",
+      "component": "HOOK",
+      "cite": "F01",
+      "who": "shareholders",
+      "dek": "The Indian drugmaker's shareholders have a sale agreement to unpack.",
+      "picture": {
+        "subject": "The Indian drugmaker's pharmaceutical production line",
+        "kind": "literal",
+        "why": "Start with the seller's business before moving into its Brazilian operations."
+      },
+      "title": "What changes in Brazil for Lupin Ltd?",
+      "sub": "The Indian drugmaker's shareholders have a sale agreement to unpack.",
+      "fact": "F01 | Lupin Ltd agreed to sell its Brazilian subsidiary Medquimica Industria Farmaceutica Ltda to Biolab Farma Genericos Ltda, a wholly owned subsidiary of Biolab & Co, for $40 million on a cash-free and debt-free basis (announced 20 December 2026). | Lupin shareholders and Indian pharma investors | S01 | — | OK · values 01 1 20 2026 40",
+      "layout": "full-bleed-caption",
+      "medium": "photo",
+      "palette": {
+        "ground": "#A9E3E0",
+        "accent": "#9B1560"
+      },
+      "chromeColors": {
+        "wm": "#1C1A4A",
+        "brand": "#9B1560",
+        "swipe": "#1C1A4A",
+        "wmBg": "#A9E3E0",
+        "swipeBg": "#A9E3E0"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "LOCK-IN",
+      "cite": "F01",
+      "who": "shareholders",
+      "dek": "The agreed price is $40 million on a cash-free, debt-free basis.",
+      "block": "para",
+      "copy": [
+        "Lupin agreed the divestment of its Brazilian arm to Biolab Farma Genericos Ltda, giving up a business it has owned since 2015."
+      ],
+      "picture": {
+        "subject": "A pharma plant's medicine production line in Brazil",
+        "kind": "place",
+        "why": "The plant is what the sale is about, showing the real asset changing hands.",
+        "medium": "Photograph"
+      },
+      "heading": "Lupin Ltd agrees sale of Brazilian subsidiary",
+      "fact": "F01 | Lupin Ltd agreed to sell its Brazilian subsidiary Medquimica Industria Farmaceutica Ltda to Biolab Farma Genericos Ltda, a wholly owned subsidiary of Biolab & Co, for $40 million on a cash-free and debt-free basis (announced 20 December 2026). | Lupin shareholders and Indian pharma investors | S01 | — | OK · values 01 1 20 2026 40 2015",
+      "slot": "data",
+      "kind": "number",
+      "openLine": "The business matters to shareholders beyond the price.",
+      "pays": "It puts a value on the agreement introduced on the cover.",
+      "artFact": "An unlabelled medicine packaging line in Brazil: Keep the price attached to the operation being sold.",
+      "layout": "split-horizontal",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Lupin Ltd agrees sale of Brazilian subsidiary",
+        "dek": "The agreed price is $40 million on a cash-free, debt-free basis."
+      },
+      "blockFixed": true,
+      "kicker": "Lupin's Brazil sale",
+      "art": "A medicine production line inside a pharmaceutical plant in Brazil, workers in cleanroom suits, bright overhead light, reflected light off stainless steel. No readable text, no numbers, no names, no logos.",
+      "motif": "Pharmaceutical plant",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#F7FBFC",
+        "accent": "#9B1560"
+      },
+      "chromeColors": {
+        "wm": "#1C1A4A",
+        "brand": "#9B1560",
+        "swipe": "#1C1A4A",
+        "wmBg": "#F7FBFC",
+        "swipeBg": "#F7FBFC"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "REHOOK 1",
+      "cite": "F04",
+      "who": "shareholders",
+      "dek": "The Brazilian subsidiary brings shareholders exposure to pharmacy shelves and hospital supplies.",
+      "block": "para",
+      "copy": [
+        "Medquimica's portfolio includes over-the-counter medicines, branded generics, hospital products, generics and dietary supplements."
+      ],
+      "picture": {
+        "subject": "Pharmacy shelves and hospital supply cabinets",
+        "kind": "product",
+        "why": "The shelves show the products the subsidiary makes, the real things shareholders are exposed to.",
+        "medium": "Photograph"
+      },
+      "heading": "Medquimica Industria Farmaceutica Ltda makes medicines",
+      "fact": "F04 | Medquimica's portfolio spans over-the-counter medicines, branded generics, hospital products, generics and dietary supplements. | Lupin shareholders and Brazilian market watchers | S01 | — | OK · values 01 04 1 4 2015",
+      "slot": "signature-follow",
+      "follow": "Follow The Rupee Magazine to trace where sale money goes.",
+      "line": "Follow The Rupee Magazine",
+      "kind": "photo",
+      "openLine": "The price tag leaves out when the money comes in.",
+      "pays": "It shows what the Brazilian business actually makes.",
+      "artFact": "Unlabelled pharmacy blister packs and hospital medicine vials: Show the range without relying on brand labels.",
+      "textOn": "plate",
+      "layout": "frame-in-frame",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Medquimica Industria Farmaceutica Ltda makes medicines",
+        "dek": "The Brazilian subsidiary brings shareholders exposure to pharmacy shelves and hospital supplies."
+      },
+      "blockFixed": true,
+      "kicker": "Medquimica's medicine range",
+      "art": "Pharmacy shelves stocked with medicine boxes and bottles, a hospital supply cabinet beside them, soft daylight, clean and orderly. No readable text, no numbers, no names, no logos.",
+      "motif": "Pharmacy shelves",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#EEE8FB",
+        "accent": "#0B6B4F"
+      },
+      "chromeColors": {
+        "wm": "#1C1A4A",
+        "brand": "#0B6B4F",
+        "swipe": "#1C1A4A",
+        "wmBg": "#EEE8FB",
+        "swipeBg": "#EEE8FB"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 1",
+      "cite": "F02",
+      "who": "shareholders",
+      "dek": "The balance comes in instalments over the next two years. Shareholders can't count the full price as cash at the start.",
+      "block": "bullets",
+      "picture": {
+        "subject": "A payment schedule table on an office desk",
+        "kind": "document",
+        "why": "The schedule shows the instalment plan that decides when cash arrives.",
+        "medium": "Photograph"
+      },
+      "bullets": [
+        "Part of the $40 million is paid upfront.",
+        "Working capital adjustments may change the price.",
+        "Net debt adjustments are part of the price."
+      ],
+      "heading": "Lupin Ltd gets only part upfront",
+      "fact": "F02 | The $40 million consideration is payable partly upfront, with the balance to be paid in tranches over the next two years, subject to customary working capital and net debt adjustments, Lupin said in an exchange filing. | Lupin shareholders | S01 | — | OK · values 01 02 1 2 40",
+      "kind": "steps",
+      "openLine": "The payment terms don't settle Brazil's future.",
+      "pays": "It explains when the seller gets paid and why the final amount can change.",
+      "artFact": "The drugmaker's boxed medicine inventory, with all labels turned away: Make stock tangible as an item that can affect the final payment.",
+      "layout": "stack-top-left",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Lupin Ltd gets only part upfront",
+        "dek": "The balance comes in instalments over the next two years. Shareholders can't count the full price as cash at the start."
+      },
+      "blockFixed": true,
+      "kicker": "Payment schedule",
+      "art": "A payment schedule table on a desk beside a calculator and pen, warm office light, close-up on the rows. No readable text, no numbers, no names, no logos.",
+      "motif": "Payment schedule",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#DDF4F2",
+        "accent": "#9B1560"
+      },
+      "chromeColors": {
+        "wm": "#1C1A4A",
+        "brand": "#9B1560",
+        "swipe": "#1C1A4A",
+        "wmBg": "#DDF4F2",
+        "swipeBg": "#DDF4F2"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 1",
+      "cite": "F05",
+      "who": "Brazilian customers",
+      "dek": "Brazilian customers will still be served through a separate local company after the transaction.",
+      "block": "para",
+      "copy": [
+        "After the divestment, Lupin will continue to serve the Brazilian market through a dedicated local affiliate. Brazilian customers keep their supply."
+      ],
+      "picture": {
+        "subject": "A pharmacy counter in Brazil with a local affiliate sign",
+        "kind": "place",
+        "why": "The pharmacy counter shows the local service that continues after the sale.",
+        "medium": "Photograph"
+      },
+      "heading": "Lupin Ltd keeps an affiliate in Brazil",
+      "fact": "F05 | After the divestment, Lupin will continue to serve the Brazilian market through a dedicated local affiliate. | Lupin shareholders and Brazilian customers | S01 | — | OK · values 01 05 1 5",
+      "kind": "map",
+      "openLine": "The business changing hands goes to a different group.",
+      "pays": "It shows why selling the subsidiary does not mean leaving the country.",
+      "artFact": "An unlabelled map of Brazil with an inset of a local pharmaceutical distribution site: Keep the continued presence anchored in Brazil.",
+      "layout": "map-callouts",
+      "medium": "archive",
+      "lockedCopy": {
+        "heading": "Lupin Ltd keeps an affiliate in Brazil",
+        "dek": "Brazilian customers will still be served through a separate local company after the transaction."
+      },
+      "blockFixed": true,
+      "kicker": "Brazil after the sale",
+      "art": "A pharmacy counter in a Brazilian neighbourhood, staff handing medicine to a customer, warm afternoon light, street visible through the glass. No readable text, no numbers, no names, no logos.",
+      "motif": "Local pharmacy counter",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#F7FBFC",
+        "accent": "#0B6B4F"
+      },
+      "chromeColors": {
+        "wm": "#1C1A4A",
+        "brand": "#0B6B4F",
+        "swipe": "#1C1A4A",
+        "wmBg": "#F7FBFC",
+        "swipeBg": "#F7FBFC"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F01",
+      "who": "shareholders",
+      "dek": "The announcement shows shareholders who owns the drug company making the purchase.",
+      "block": "para",
+      "copy": [
+        "The buyer is a wholly owned subsidiary of Biolab & Co, so Lupin agreed to divest its Brazilian arm to Biolab Farma Genericos Ltda."
+      ],
+      "picture": {
+        "subject": "Biolab's drug manufacturing facility",
+        "kind": "place",
+        "why": "The buyer's facility shows the company making the purchase.",
+        "medium": "Photograph"
+      },
+      "heading": "Biolab Farma Genericos Ltda is the direct buyer",
+      "fact": "F01 | Lupin Ltd agreed to sell its Brazilian subsidiary Medquimica Industria Farmaceutica Ltda to Biolab Farma Genericos Ltda, a wholly owned subsidiary of Biolab & Co, for $40 million on a cash-free and debt-free basis (announced 20 December 2026). | Lupin shareholders and Indian pharma investors | S01 | — | OK · values 01 1 20 2026 40 2015",
+      "kind": "data-art",
+      "pays": "It identifies which company sits on the other side of the transaction.",
+      "artFact": "The buyer's pharmaceutical production equipment without readable markings: Show the operating business behind the buyer's legal name.",
+      "layout": "diagonal",
+      "medium": "3d",
+      "lockedCopy": {
+        "heading": "Biolab Farma Genericos Ltda is the direct buyer",
+        "dek": "The announcement shows shareholders who owns the drug company making the purchase."
+      },
+      "blockFixed": true,
+      "kicker": "Who is buying",
+      "art": "A generic drug manufacturing facility with storage tanks and a packaging hall, bright industrial lighting, the buyer's plant. No readable text, no numbers, no names, no logos.",
+      "motif": "Buyer's facility",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#EEE8FB",
+        "accent": "#9B1560"
+      },
+      "chromeColors": {
+        "wm": "#1C1A4A",
+        "brand": "#9B1560",
+        "swipe": "#1C1A4A",
+        "wmBg": "#EEE8FB",
+        "swipeBg": "#EEE8FB"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "CLOSING",
+      "cite": "F03",
+      "who": "shareholders",
+      "dek": "Shareholders have to wait for the regulator to clear the transaction.",
+      "block": "para",
+      "copy": [
+        "Brazil's Administrative Council for Economic Defense, the country's antitrust body, must approve the sale. Customary conditions also apply."
+      ],
+      "picture": {
+        "subject": "Brazil's competition regulator office building",
+        "kind": "place",
+        "why": "The regulator's building shows the body whose approval still has to be met.",
+        "medium": "Photograph"
+      },
+      "heading": "Lupin Ltd needs Brazil's competition clearance",
+      "fact": "F03 | The sale involves Lupin subsidiaries Nanomi B V and Lupin Atlantis Holdings S A and is subject to customary conditions, including approval by Brazil's Administrative Council for Economic Defense (CADE). | Lupin shareholders and deal watchers | S01 | — | OK · values 01 03 1 3",
+      "kind": "sentence",
+      "pays": "It explains what must happen before the named buyer can take over.",
+      "artFact": "The exterior of Brazil's competition authority building with signage out of frame: Show the place associated with the decision still ahead.",
+      "layout": "corner-stack",
+      "medium": "engraving",
+      "lockedCopy": {
+        "heading": "Lupin Ltd needs Brazil's competition clearance",
+        "dek": "Shareholders have to wait for the regulator to clear the transaction."
+      },
+      "blockFixed": true,
+      "kicker": "Brazil's competition watchdog",
+      "art": "The exterior of a government competition regulator office in Brazil, modern facade, daytime light, people walking past. No readable text, no numbers, no names, no logos.",
+      "motif": "Regulator's building",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#DDF4F2",
+        "accent": "#9B1560"
+      },
+      "chromeColors": {
+        "wm": "#1C1A4A",
+        "brand": "#9B1560",
+        "swipe": "#1C1A4A",
+        "wmBg": "#DDF4F2",
+        "swipeBg": "#DDF4F2"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "end",
+      "line": "Follow The Rupee Magazine as we track drugmakers' deals.",
+      "component": "CTA",
+      "cite": "F05",
+      "who": "Indian pharma investors",
+      "dek": "Indian pharma investors can see what stays local.",
+      "picture": {
+        "subject": "A Brazilian pharmacy shelf with packaging turned away",
+        "kind": "place",
+        "why": "End at the customer side of the Brazilian business."
+      },
+      "heading": "Lupin Ltd keeps serving Brazil",
+      "fact": "F05 | After the divestment, Lupin will continue to serve the Brazilian market through a dedicated local affiliate. | Lupin shareholders and Brazilian customers | S01 | — | OK · values 01 05 1 5",
+      "follow": true,
+      "cta": "Indian pharma investors can see what stays local.",
+      "layout": "centered-poster",
+      "medium": "collage",
+      "palette": {
+        "ground": "#F7FBFC",
+        "accent": "#0B6B4F"
+      },
+      "chromeColors": {
+        "wm": "#1C1A4A",
+        "brand": "#0B6B4F",
+        "swipe": "#1C1A4A",
+        "wmBg": "#F7FBFC",
+        "swipeBg": "#F7FBFC"
+      },
+      "chromeBy": "engine-ground"
+    }
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      4,
+      5
+    ],
+    "REHOOK 1": 3,
+    "BODY 2": [
+      6
+    ],
+    "CLOSING": 7,
+    "CTA": 8
+  },
+  "postDate": "2026-12-20",
+  "edition": "explained",
+  "lens": "sector",
+  "shape": "panorama",
+  "shapeWhy": "One continuous scene moves from the seller's production line through the sale to the Brazilian pharmacy shelf.",
+  "insight": {
+    "line": "The price tag leaves out when the money comes in.",
+    "slide": 3
+  },
+  "screenshot": {
+    "slide": 4,
+    "why": "It names the seller and explains why the full price isn't available upfront."
+  },
+  "dinnerNumber": {
+    "text": "$40 million",
+    "slide": 2,
+    "cite": "F01"
+  },
+  "practical": {
+    "companies": [
+      "Lupin Limited"
+    ],
+    "effectSlide": 4
+  },
+  "caption": "Lupin Ltd has agreed to sell a Brazilian business, but the price and the cash tell different stories.",
+  "picks": [
+    {
+      "key": "F01",
+      "why": "The agreed price sets the starting point for understanding what the sale brings in."
+    },
+    {
+      "key": "F02",
+      "why": "Staged payments separate the headline price from the cash available at the start."
+    },
+    {
+      "key": "F03",
+      "why": "Brazilian competition approval is a condition the deal still has to meet."
+    },
+    {
+      "key": "F04",
+      "why": "The product range shows which business is changing hands."
+    },
+    {
+      "key": "F05",
+      "why": "A retained affiliate means the sale is not a full exit from Brazil."
+    }
+  ],
+  "plannedBy": "editorial-coordinator",
+  "engineFields": true,
+  "acronyms": [
+    "CADE"
+  ]
+}
