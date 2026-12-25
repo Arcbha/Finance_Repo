@@ -7,6 +7,7 @@
   "DEFERRED": 6,
   "IMPLEMENTED": 4,
   "REVIEWED": 3,
+  "SUBMITTED": 1,
   "VERIFIED": 1,
   "WITHDRAWN": 1
  },
@@ -1060,6 +1061,31 @@
      "status": "CLOSED",
      "at": "2026-12-25T18:40:30+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261225-making-the-reader-group-the-subject-gives-lines-that-are-not",
+   "title": "Making the reader group the subject gives lines that are not true of it",
+   "area": "engine/slide_build.py, planner prompt",
+   "priority": "P3",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-25T20:43:37+00:00",
+   "updated_at": "2026-12-25T20:43:37+00:00",
+   "revision": 1,
+   "key": "2ecd66078ae18dcc",
+   "files": {},
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-25T20:43:37+00:00",
+     "by": "account-2"
     }
    ]
   },
