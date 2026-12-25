@@ -1,0 +1,13 @@
+{
+ "finding": "A2-20261225-a-repeated-figure-is-cut-from-sentences-that-need-it",
+ "history": [
+  {
+   "at": "2026-12-25T17:59:36+00:00",
+   "status": "REVIEWED",
+   "key": "816a65bf000ebbb8",
+   "reason": "Being fixed in the thread: Cut midday and evening post costs",
+   "finding_commit": "2d8dd16e52561413fbd6e1a9eb04c115942525f1",
+   "reproduced": "yes, on main 288d2650 with our own lines: 'will lend crore to lenders', 'own of the firm', 'worth rupees fall due'"
+  }
+ ]
+}
