@@ -2594,3 +2594,9 @@ look A was all that was left.
 - Cause: the fact call ends each sentence with ", as of 20 December 2026". A fact without a figure must be found in the article's own sentence, and no sentence prints that date.
 - Rule: the day the article came out is taken off the end before the sentence is looked for. Any other date, and any date that says when something happens, still has to be in the article.
 - Check: engine/test_fact_own_day.py. Of 20 held facts saved from earlier posts, only these three change.
+
+## E-313 · 2026-12-25 · The same story held again: the article's date in the middle of a sentence
+- Symptom: V1 story 1, attempt 2, had 4 usable facts of the 5 it needs. "The Medquimica sale, announced on 20 December 2026, involves ..." and "After the divestment announced on 20 December 2026, ..." were held.
+- Cause: E-312 took the article's own day off only at the end of a sentence, and the fact prompt itself asks for a date on every fact. "Sells its Brazilian arm" was not read as a deal, so the approval it still needs was not kept either.
+- Rule: the article's own day is taken off wherever it stands as a reporting date. The prompt says not to add it. The sale of a subsidiary, arm, unit, division or stake is a deal, and keeps the approval it still needs.
+- Check: engine/test_fact_own_day.py; both saved answers of story 1 now give 5 and 6 usable facts.

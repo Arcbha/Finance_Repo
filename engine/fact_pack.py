@@ -41,7 +41,7 @@ MAX_SOURCES = 10
 SYSTEM = """You build the fact table of one Instagram carousel for Indian retail investors (The Rupee Magazine).
 You get numbered source texts (S01, S02 …). Return ONLY JSON: {"facts": [{"id": "F01", "text": "<the fact as it would go on
 screen, with its figure, unit and date>", "who": "<who it matters to>", "sources": ["S01", "S04"]}]}.
-Rules: every figure copied exactly as a source prints it (no rounding, no arithmetic, no new figure); a fact names its date, a quarter its year ("second quarter of FY27") when the source gives it;
+Rules: every figure copied exactly as a source prints it (no rounding, no arithmetic, no new figure); a fact names its date, a quarter its year ("second quarter of FY27") when the source gives it, and never adds the article's own date to a sentence that prints none;
 Prefer claims independently supported by two stories. Write one claim per row, with the company, metric and period.
 Do not bundle several companies or unrelated figures. Cite every supporting source. Return fewer than 6 facts if needed.
 At most 14 facts. No unsupported claims. Leave out brokers' price targets and the upside they imply; take what the broker says about the
@@ -361,16 +361,17 @@ def dated(text, source):
                                        for s in re.split(r"(?<=[.!?])\s+|\n+", source))
 
 
-AS_OF = re.compile(r",?\s+(?:as of|as (?:reported|stated|said|announced) on|reported on)\s+(\d{1,2})\s+([A-Z][a-z]+)\s+(\d{4})(?=[.\s]*$)")
+AS_OF = re.compile(r",?\s+(?:(?:as of|(?:as )?(?:reported|stated|announced|disclosed|filed) on|dated)|(?<=agreed )on|(?<=said )on)\s+"
+                   r"(\d{1,2})\s+([A-Z][a-z]+)\s+(\d{4})\b,?")
 
 
 def without_own_day(text, source):
-    """the fact without ", as of 20 December 2026" at its end when that is the day its article came out: the fact call adds that date by
-    itself, no sentence of the article prints it, and story 1 of window V1 lost three true facts of five to it (E-312). Any other date
-    stays and has to be found"""
-    m, at = AS_OF.search(text), published(source)
-    same = m and at and (int(m[1]), m[2][:3].lower(), int(m[3])) == (at.day, MONTHS[at.month - 1].lower(), at.year)
-    return text[:m.start()].rstrip() + "." if same else text
+    """the fact without "as of 20 December 2026" or ", announced on 20 December 2026," when that is the day its article came out: the fact
+    call adds that date by itself, no sentence of the article prints it, and story 1 of window V1 stopped on it twice (E-312, E-313). Any
+    other date stays and has to be found"""
+    at = published(source)
+    own = lambda m: at and (int(m[1]), m[2][:3].lower(), int(m[3])) == (at.day, MONTHS[at.month - 1], at.year)  # noqa: E731
+    return AS_OF.sub(lambda m: "" if own(m) else m[0], text)
 
 
 def stated(text, source):

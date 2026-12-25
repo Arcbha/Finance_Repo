@@ -242,7 +242,7 @@ def set_right(s, pack):
 
 
 # ------------------------------------------------------------------ what a deal still needs
-DEAL = re.compile(r"(?i)\b(?:agree[ds]? to (?:buy|acquire|sell|merge|take)|to (?:buy|acquire|merge)|acquisition|acquir\w+|merger|share purchase agreement|stake sale|takeover|demerger)\b")
+DEAL = re.compile(r"(?i)\b(?:sell(?:s|ing)?\b[^.;]{0,60}?\b(?:subsidiary|arm|unit|division|stake)|agree[ds]? (?:on \d{1,2} \w+(?: \d{4})? )?to (?:buy|acquire|sell|merge|take)|to (?:buy|acquire|merge)|acquisition|acquir\w+|merger|share purchase agreement|stake sale|takeover|demerger)\b")
 NEEDS = re.compile(r"(?i)\b(?:subject to|conditional (?:on|upon)|pending|awaits?|awaiting|needs?|requires?)\b[^.;]{0,120}?\b(?:approvals?|clearances?|closing conditions|conditions precedent|authori[sz]ations?|"
                    r"consents?|nod)\b")
 SAID = re.compile(r"(?i)\b(?:approv\w+|clearances?|conditions?|authori[sz]\w+|consents?|regulators?|nod|subject to)\b")
