@@ -5,7 +5,7 @@
   "CLOSED": 10,
   "DEFERRED": 4,
   "REVIEWED": 8,
-  "SUBMITTED": 5,
+  "SUBMITTED": 6,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -599,6 +599,36 @@
      "status": "DEFERRED",
      "at": "2026-12-25T19:12:56+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261225-bought-slide-pictures-can-hold-invented-words-and-prices",
+   "title": "Bought slide pictures can hold invented words and prices",
+   "area": "engine/carousel.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-25T19:48:44+00:00",
+   "updated_at": "2026-12-25T19:48:44+00:00",
+   "revision": 1,
+   "key": "43a1d859c7079157",
+   "files": {
+    "benchmarks": [
+     "benchmarks/A2-20261225-bought-slide-pictures-can-hold-invented-words-and-prices/picture_lettering.py",
+     "benchmarks/A2-20261225-bought-slide-pictures-can-hold-invented-words-and-prices/read_saved_pictures.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-25T19:48:44+00:00",
+     "by": "account-2"
     }
    ]
   },
