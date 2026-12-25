@@ -1406,6 +1406,8 @@ def print_reviewer_words(d, spec, per_slide):
         rest = {}
         if why and len(patch) > 1:
             note, why, rest = by_field(spec, n, mine, patch, pack, why, True)
+        if rest and not why and all(only_told_above(x, s) for x in rest.values()):
+            rest = {}                          # its headline says it now: the old line below stands beside it (E-405)
         print(f"slide {n}: the review's own words " + (f"refused ({why})" if why else f"printed{'; not ' + str(rest) if rest else ''}"))
         if not why:
             notes[n] = "; ".join(x for x in (notes.get(n), note + " in the review's own words") if x)
@@ -1420,6 +1422,15 @@ def print_reviewer_words(d, spec, per_slide):
             notes[n] = "; ".join(x for x in (notes.get(n), "the dek's “What matters to …” opening goes") if x)
             whole |= {n} if n not in per_slide else set()
     return notes, whole
+
+
+def only_told_above(why, s):
+    """a line of the review's own is left out only for the figure its headline or dek prints, also in the review's words"""
+    import editorial
+    top = {str(v) for k in ("heading", "dek") for v, _ in editorial.figures(str(s.get(k) or ""))}
+    faults = [x for x in str(why).removeprefix("adds: ").split("; ") if x]
+    got = [re.match(r"([\d.]+) \S* ?appears in both ", x) for x in faults]
+    return bool(got) and all(m and m[1] in top for m in got)
 
 
 def group_named_here(s, dek, who):

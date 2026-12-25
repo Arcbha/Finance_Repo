@@ -74,3 +74,11 @@ def test_a_headline_the_review_calls_repeated_may_tell_another_fact():
     new, src = {"heading": "North India supplied 40% of NSE's latest additions"}, ["North India accounted for 40% of the latest one crore NSE investor additions."]
     assert repair.check_patch(s, new, src, ("heading",), ())[1]
     assert not repair.check_patch(s, new, src, ("heading",), repair.numbers(s["heading"]))[1]
+
+
+def test_a_body_that_only_says_its_new_headline_again_is_settled():
+    s = {"heading": "North India supplied 40% of NSE's latest additions", "dek": "NSE has more than 14 crore investors."}
+    both = "adds: 40 % appears in both ‘North India supplied 40% of NSE's latest add’ and ‘North India made up 40% of the 1 crore added’"
+    assert repair_round.only_told_above(both, s)
+    for other in ("adds: 1 crore appears in both ‘NSE adds’ and ‘North India’", both + "; 52 words on the slide (≤ 50)", "lost figure(s) ['38']", ""):
+        assert not repair_round.only_told_above(other, s)
