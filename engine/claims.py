@@ -381,11 +381,13 @@ def forecast(s, rows):
 
 
 # ------------------------------------------------------------------ which quarter a figure is of
-PROMISE = re.compile(r"(?i)\b(?:keeps?(?! \w+ing\b)|retains?|(?:stays?|remains?) (?:safe|secure|protected|available|the same|unchanged|unaffected)|continues? to (?:get|receive|have)|"
+PROMISE = re.compile(r"(?i)\b(?:keeps?(?! (?:\w+ing|less|more|fewer)\b)|retains?|(?:stays?|remains?) (?:safe|secure|protected|available|the same|unchanged|unaffected)|continues? to (?:get|receive|have)|"
                      r"will (?:not lose|keep(?! \w+ing\b)|always)|won['’]t (?:lose|change|be)|no (?:change|impact|disruption|effect|risk)|unaffected|unchanged|safe|secured?|protect(?:s|ed)|"
                      r"guarantee[ds]?|ensures?|assure[ds]?|always|never|without (?:any )?(?:risk|loss|disruption))\b")
 OPEN = re.compile(r"(?i)^\W*(?:watch|see|next|ask|check|track|if|will|can|does|do|is|are)\b|\bwhether\b|\?")
-KEPT = re.compile(PROMISE.pattern + r"|(?i:\bcontinu\w*|\bmaintain\w*|\bcommit\w*)")
+KEPT = re.compile(PROMISE.pattern + r"|(?i:\bcontinu\w*|\bmaintain\w*|\bcommit\w*|\bkept\b|\bheld\b|\bleft\b|\bretained\b)")
+# what a borrower hands over, not a promise: "government bonds as a guarantee", "a loan secured by property" (E-326)
+PLEDGE = re.compile(r"(?i)\bas (?:a |the |their )?(?:guarantee|security)\b|\bsecured (?:(?:by|against|on|with)\b|(?:loans?|debt|bonds?|credit|lending|lenders?|borrow\w*)\b)")
 SOME = re.compile(r"(?i)\b(?:select|some|certain|partly|partial\w*|limited)\b")
 SO = re.compile(r"(?i)[,;] (?:so|which is why|that is why|therefore)\s")
 
@@ -426,8 +428,9 @@ def stronger(s, articles):
             out.append(f"“{line[:80]}” lets {who.lower()} decide or react, and the article says nothing of it: name them as the people it affects")
         if OPEN.search(line) or clear_copy.is_gift(line):
             continue
-        want = clear_copy.content(PROMISE.sub(" ", line))
-        if PROMISE.search(line) and want:
+        plain = PLEDGE.sub(" ", line)
+        want = clear_copy.content(PROMISE.sub(" ", plain))
+        if PROMISE.search(plain) and want:
             best = near(clear_copy.content(line), source)
             held = clear_copy.content(best)
             unsure = [w for r in (fact_pack.MAYBE, SOME) if (w := r.search(best)) and not r.search(line)]
