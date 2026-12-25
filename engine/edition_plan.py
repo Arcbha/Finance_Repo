@@ -46,7 +46,7 @@ These rules replace the roundup and pre-market rules above:
 - No headline that counts ("Three reasons", "Watch two dates"). No outline words as a headline or label ("The twist", "What to watch").
 Add to the JSON object:
  "deep": {{"lens": "<{lenses}>", "shape": "<shape>", "shapeWhy": "<why this story fits it, one line>",
-   "companies": ["<each listed company the post names, its full listed name; only companies a fact names>"],
+   "companies": ["<the company the post is about and each listed company it names, by full name; only companies a fact names, never a group of people>"],
    "effect": {{"slide": n, "text": "<the words on that slide that say what it does to profit, margins, earnings or funding costs>"}},
    "insight": {{"line": "<the non-obvious point>", "slide": <2 or 3>}},
    "dinnerNumber": {{"text": "<the one figure a reader repeats tonight, as printed on its slide>", "slide": n}},
@@ -234,6 +234,37 @@ def waiting(slug, plan):
             for k, ns in twice[:len(free)]]
 
 
+PEOPLE = re.compile(r"\b(?:share|stock)?(?:holders|investors|owners|traders|buyers|sellers|savers|customers|users|lenders|borrowers|depositors|"
+                    r"exporters|importers|workers|employees|households|families|banks|funds)\b")
+
+
+def ours_only(deep):
+    """a group of people is no company: "IPO investors and retail investors tracking PhonePe", filed under companies because the rule asked
+    for "the group it hits", was taken for a company name, and each "IPO" in the post for that name cut short. Two Sol calls could not
+    answer it (evening-2026-12-24-v2, E-418)"""
+    names = [c for c in deep.get("companies") or [] if isinstance(c, str) and c.strip()]
+    people = [c for c in names if PEOPLE.search(c)]          # written small: "Bharat Traders Ltd" stays a company
+    if people:
+        deep["companies"] = [c for c in names if c not in people]
+        deep["group"] = deep.get("group") or people[0]
+
+
+def too_few(slug, deep):
+    """does a sector or macro post name fewer companies than its facts give it? A post about one company, listed or not, names that one"""
+    names = deep.get("companies") or []
+    if len(names) >= 2:
+        return False
+    from carousel import LEGAL
+    sub = subject(slug)
+    if names and LEGAL.sub("", str(names[0])).split()[0].lower() in f"{sub.get('subject', '')} {sub.get('title', '')}".lower():
+        return False
+    import editorial_coordinator as ec
+    notes = flow().ROOT / "studio/carousels" / slug / "notes.md"
+    told = " ".join(map(str, ec.fact_index(notes.read_text()).values())) if notes.is_file() else ""
+    given = set(re.findall(r"([A-Z][\w&.-]*(?: [A-Z][\w&.-]*)*) (?:Ltd|Limited)\b", told))
+    return len(names) < min(2, len(given)) or not (names or deep.get("group"))
+
+
 def blocking(slug, plan):
     from carousel import short_names
     deep, slides, out = plan["deep"], plan["slides"], []
@@ -246,6 +277,7 @@ def blocking(slug, plan):
         out.append("deep: lens must be stock, sector or macro")
     if deep.get("lens") == "stock" and not subject(slug).get("ticker"):
         out.append("deep: no NSE symbol is known for this subject, so lens is sector or macro")
+    ours_only(deep)
     names = [c for c in deep.get("companies") or [] if isinstance(c, str) and c.strip()]
     if deep.get("lens") == "stock" and not names:
         out.append("deep: companies must hold the company's full listed name")
@@ -285,8 +317,8 @@ def taste(slug, plan):
     for k in ("dinnerNumber", "rupeeMaths"):
         if not on_slide(plan, deep.get(k) or {}) or (k == "rupeeMaths" and "₹" not in deep[k]["text"]):
             out.append(f"deep: {k} text must be printed word for word on the slide it names" + (", with ₹" if k == "rupeeMaths" else ""))
-    if deep.get("lens") in ("sector", "macro") and (len(deep.get("companies") or []) < 2 or not on_slide(plan, deep.get("effect") or {})):
-        out.append("deep: a sector or macro post names the listed companies its facts name (2-4, none from general knowledge; with none, the group it hits) and prints the effect a fact states")
+    if deep.get("lens") in ("sector", "macro") and (too_few(slug, deep) or not on_slide(plan, deep.get("effect") or {})):
+        out.append("deep: a sector or macro post names the listed companies its facts name (up to 4, none from general knowledge; with none, `deep.group`: whom it hits) and prints the effect a fact states")
     return out
 
 
