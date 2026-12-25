@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-a-true-fact-is-dropped-when-it-uses-an-article-s-abbreviatio",
+ "history": [
+  {
+   "at": "2026-12-25T22:20:08+00:00",
+   "status": "VERIFIED",
+   "main_commit": "43d4b52cbb00e183591b25e3b10973c5e1c7c5c7",
+   "reason": "Only this change switched on and off, over 384 actual saved facts and their articles: 2 come back, both true (one JPMorgan fact on NBFCs in two wordings). None is newly refused and nothing wrong is newly accepted. The finding expected 4; true facts on SEBI's IPO and SME rules are still dropped, now by the owner rule of the same pull request, which has its own new record. Measured token saving: none.",
+   "after": 3
+  }
+ ]
+}
