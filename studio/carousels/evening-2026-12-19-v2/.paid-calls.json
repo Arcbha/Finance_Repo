@@ -318,15 +318,31 @@
  "recheck-f17727c1ed50c80c3970": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T20:22:05+00:00",
   "req": "build-20261226-002829-evening-2026-12-19-v2",
-  "attempt": "51840667590.1",
+  "attempt": "51840667590.1"
+ },
+ "recheck-a18f116b4299aa5e5a5a": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-25T21:47:03+00:00",
+  "req": "build-20261226-020930-evening-2026-12-19-v2",
+  "attempt": "51852073531.1"
+ },
+ "recheck-986f2cd739b920345699": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T21:48:37+00:00",
+  "req": "build-20261226-020930-evening-2026-12-19-v2",
+  "attempt": "51852073531.1",
   "reply": {
    "model": "sonnet",
    "results": [
-    "{\"what\": \"Patanjali Foods put its planned buyback of up to ₹965 crore on hold and says it will revisit the terms.\", \"why\": \"The company cited market volatility and a fall in its share price.\", \"soWhat\": \"As a shareholder I can't count on this buyback, at up to ₹400 a share, for now, and should wait for revised terms.\", \"confusions\": [{\"slide\": 6, \"line\": \"On 18 December, shareholders’ shares fell 0.51% vs the previous close of ₹313.\", \"why\": \"\\\"Shareholders’ shares\\\" is odd wording, and I had to guess it simply means the Patanjali Foods share price.\"}, {\"slide\": 6, \"line\": \"The company cited volatility and a share price decline for the hold.\", \"why\": \"\\\"The hold\\\" can read as holding shares, so I had to link it back to slide 1 to see it means the buyback pause. It also sits right after a small 0.51% fall, which may or may not be the decline meant.\"}, {\"slide\": 7, \"line\": \"Patanjali Foods had to spend at least ₹723.75 crore\", \"why\": \"\\\"Had to\\\" does not say under which rule or commitment, or whether this still applies now that the buyback is paused.\"}, {\"slide\": 7, \"line\": \"At least ₹386 crore, or 40%, was due in the first half of the buyback period.\", \"why\": \"It does not say what the 40% is of: the ₹965-crore maximum or the ₹723.75-crore minimum.\"}], \"repeats\": [{\"slides\": [4, 4], \"figure\": \"BSE and NSE through the stock market\", \"why\": \"The body repeats the headline's point about buying through stock exchanges, adding only the exchange names.\"}, {\"slides\": [6, 6], \"figure\": \"previous close of ₹313\", \"why\": \"\\\"Measured against Thursday’s close\\\" says again that the fall is against the previous close.\"}], \"score\": 3}",
-    "{\"desk\":{\"figures\":[{\"slide\":4,\"figure\":\"₹400 a share\",\"fact\":\"F02\",\"ok\":true},{\"slide\":6,\"figure\":\"₹311.40\",\"fact\":\"F06\",\"ok\":true},{\"slide\":6,\"figure\":\"18 December (Friday)\",\"fact\":\"F06\",\"ok\":true},{\"slide\":6,\"figure\":\"0.51%\",\"fact\":\"F06\",\"ok\":true},{\"slide\":6,\"figure\":\"₹313\",\"fact\":\"F06\",\"ok\":true},{\"slide\":7,\"figure\":\"₹723.75 crore\",\"fact\":\"F05\",\"ok\":true},{\"slide\":7,\"figure\":\"75%\",\"fact\":\"F05\",\"ok\":true},{\"slide\":7,\"figure\":\"₹386 crore\",\"fact\":\"F05\",\"ok\":true},{\"slide\":7,\"figure\":\"40%\",\"fact\":\"F05\",\"ok\":true},{\"slide\":2,\"figure\":\"₹965-crore\",\"fact\":\"F01\",\"ok\":true},{\"slide\":3,\"figure\":\"2.41 crore shares\",\"fact\":\"F03\",\"ok\":true},{\"slide\":3,\"figure\":\"2.22%\",\"fact\":\"F03\",\"ok\":true},{\"slide\":3,\"figure\":\"15 December\",\"fact\":\"F03\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":4,\"set\":{\"body\":[\"In practice, the company would purchase shares on BSE and NSE like other buyers.\"]}},{\"slide\":6,\"set\":{\"dek\":\"For shareholders, Friday, 18 December brought a 0.51% fall from Thursday’s ₹313 close.\",\"body\":[\"The drop compares closing prices on the National Stock Exchange.\",\"Patanjali Foods paused its plan to buy back shares, citing volatility and a share price decline.\"]}},{\"slide\":7,\"set\":{\"headline\":\"Patanjali Foods’ proposal required spending at least ₹723.75 crore\",\"dek\":\"For shareholders: that was 75% of the proposed maximum buyback size.\",\"body\":[\"At least ₹386 crore, 40% of that maximum, was due in the buyback’s first half.\"]}}],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures and dates match the pack; the remaining issues are wording clarity, covered under clearer.\"}}"
+    "{\"what\": \"Patanjali Foods put its planned buyback of up to ₹965 crore on hold, and its shares closed at ₹311.40 on Friday, 18 December, down 0.51% and below the proposed buyback ceiling of ₹400 a share.\", \"why\": \"The slides give no reason for the pause, saying only that the company will revisit the buyback terms.\", \"soWhat\": \"As a shareholder I would have to wait for revised terms, and should not count on the earlier ₹400 ceiling as a price I will get.\", \"confusions\": [], \"repeats\": [], \"score\": 5}",
+    "{\"desk\":{\"figures\":[{\"slide\":6,\"figure\":\"₹311.40\",\"fact\":\"F06\",\"ok\":true},{\"slide\":6,\"figure\":\"18 December\",\"fact\":\"F06\",\"ok\":true},{\"slide\":6,\"figure\":\"0.51%\",\"fact\":\"F06\",\"ok\":true},{\"slide\":6,\"figure\":\"₹313\",\"fact\":\"F06\",\"ok\":true}],\"fixes\":[{\"slide\":6,\"change\":\"Replace the unclear dek, which still reads exactly as the last review flagged it.\",\"set\":{\"dek\":\"For shareholders, the stock slipped 0.51% on Friday, 18 December, from Thursday’s ₹313 close.\"}}],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Figures and dates are correct, but the dek flagged as unclear last review is unchanged.\"}}"
    ],
    "usage": [
     {
@@ -334,15 +350,15 @@
       {
        "tokens": {
         "input": 4,
-        "output": 4434,
+        "output": 1730,
         "cache_read": 0,
-        "cache_write": 10462,
-        "total": 14900
+        "cache_write": 7098,
+        "total": 8832
        },
        "turns": 2,
        "requests": 2,
-       "session_pct": 1.0,
-       "minutes": 0.5,
+       "session_pct": 0.0,
+       "minutes": 0.2,
        "account": "main",
        "outcome": "ok"
       }
