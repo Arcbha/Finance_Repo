@@ -1,5 +1,37 @@
 {
  "schema": 1,
- "totals": {},
- "findings": []
+ "totals": {
+  "SUBMITTED": 1
+ },
+ "findings": [
+  {
+   "id": "A2-20261225-handoff-test-one-please-ignore",
+   "title": "Handoff test one, please ignore",
+   "area": "handoff-test",
+   "priority": "P3",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-25T17:55:23+00:00",
+   "updated_at": "2026-12-25T17:55:23+00:00",
+   "revision": 1,
+   "key": "5192f0b9bacda734",
+   "files": {
+    "benchmarks": [
+     "benchmarks/A2-20261225-handoff-test-one-please-ignore/b.json"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-25T17:55:23+00:00",
+     "by": "account-2"
+    }
+   ]
+  }
+ ]
 }
