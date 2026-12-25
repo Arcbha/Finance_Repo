@@ -1,8 +1,8 @@
-# Readiness · premarket-2026-12-28 · 2026-12-25T00:39+05:30
+# Readiness · premarket-2026-12-28 · 2026-12-25T13:08+05:30
 
 **optimised trial** · model calls for this report: 0
 
-Deployed: `e53701f` build-now: midday midday-2026-12-17-v2 (2026-12-25T00:37:42+05:30)
+Deployed: `6c93804` build-now: midday midday-2026-12-20-v2 (2026-12-25T12:41:02+05:30)
 
 ## Deployed pieces
 - ✓ PR 4 · execution limits (Sol/Sonnet/Opus)
@@ -55,7 +55,7 @@ Deployed: `e53701f` build-now: midday midday-2026-12-17-v2 (2026-12-25T00:37:42+
 - Codex: {"login": true}
 
 ## Market data
-- session 2026-12-24 · mode observe · in: Nifty 50 25280.40 (-0.96%), Sensex 82141.19 (-0.99%)
+- session 2026-12-24 · mode observe · in: Nifty 50 25280.40 (-0.96%), Sensex 82179.20 (-0.95%)
 
 ## Limits
 - plan: ['sol', 'claude-sonnet'] ≤ 2 calls, ≤ 1 turns
