@@ -1,12 +1,12 @@
 {
  "slug": "premarket-2026-12-28",
  "kind": "premarket",
- "at": "2026-12-25T13:08+05:30",
+ "at": "2026-12-26T00:26+05:30",
  "model_calls": 0,
  "commit": {
-  "sha": "6c93804",
-  "subject": "build-now: midday midday-2026-12-20-v2",
-  "date": "2026-12-25T12:41:02+05:30"
+  "sha": "e9aec78",
+  "subject": "build-now: evening evening-2026-12-21-v5",
+  "date": "2026-12-26T00:17:13+05:30"
  },
  "deployed": {
   "PR 4 · execution limits (Sol/Sonnet/Opus)": true,
@@ -160,7 +160,7 @@
    "balance": {
     "balance": {
      "currency": "USD",
-     "total": "6.52"
+     "total": "6.42"
     }
    },
    "ok": true,
