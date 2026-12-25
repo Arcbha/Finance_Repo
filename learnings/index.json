@@ -1,11 +1,11 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 2,
+  "ACCEPTED": 3,
   "CLOSED": 10,
   "DEFERRED": 4,
   "IMPLEMENTED": 1,
-  "REVIEWED": 7,
+  "REVIEWED": 6,
   "SUBMITTED": 8,
   "WITHDRAWN": 1
  },
@@ -528,15 +528,15 @@
    "title": "A weekday is changed while its date stays",
    "area": "engine/fact_pack.py",
    "priority": "P1",
-   "status": "REVIEWED",
+   "status": "ACCEPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ACCEPTED",
+   "reason": "Taken as sent",
    "prs": [],
    "outcome": null,
    "related": "A2-20261225-a-correct-weekday-or-date-is-changed-to-another-trading-day",
    "submitted_at": "2026-12-25T19:03:10+00:00",
-   "updated_at": "2026-12-25T19:11:23+00:00",
+   "updated_at": "2026-12-25T19:59:15+00:00",
    "revision": 1,
    "key": "9939d95e761830ef",
    "files": {
@@ -556,6 +556,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-25T19:11:23+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ACCEPTED",
+     "at": "2026-12-25T19:59:15+00:00",
      "by": "account-1"
     }
    ]

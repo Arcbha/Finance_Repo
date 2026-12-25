@@ -8,6 +8,13 @@
    "reason": "Sent to the thread: Find the next token and call leaks",
    "finding_commit": "0f2f73727ea0bd74ea9b6e45d584fe734a09a3c9",
    "overlap": "PR 682 changed session_day after the commit this was seen on"
+  },
+  {
+   "at": "2026-12-25T19:59:15+00:00",
+   "status": "ACCEPTED",
+   "key": "9939d95e761830ef",
+   "reason": "Taken as sent",
+   "finding_commit": "162469c66324335148ad04006681a081679ccdc0"
   }
  ]
 }
