@@ -32,6 +32,14 @@
    "key": "3e89d3b97c07ede6",
    "reason": "independently verified",
    "finding_commit": "20e0cee9f8b79cc3b6b47c54df7f47609854944b"
+  },
+  {
+   "at": "2026-12-25T21:11:19+00:00",
+   "status": "CLOSED",
+   "key": "3e89d3b97c07ede6",
+   "reason": "First finished paid build with the fix",
+   "finding_commit": "ac109f0861eb629d477661607bc0943da67256aa",
+   "outcome": "evening-2026-12-21-v5 finished on attempt 6 (26 December, 02:33 IST): desk PASS, reader 4, 129,024 tokens over all attempts, $0.17. Five slides kept the review's own words, which attempt 5 had lost over the script notes (E-399, PR 691)"
   }
  ]
 }
