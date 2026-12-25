@@ -6,8 +6,8 @@
   "CLOSED": 2,
   "DEFERRED": 2,
   "IMPLEMENTED": 1,
-  "REVIEWED": 3,
-  "SUBMITTED": 5,
+  "REVIEWED": 4,
+  "SUBMITTED": 4,
   "VERIFIED": 1,
   "WITHDRAWN": 1
  },
@@ -572,7 +572,7 @@
    "title": "Saved slides that a newer rule refuses never get the free code repairs",
    "area": "engine/slide_build.py",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -580,7 +580,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T18:52:59+00:00",
-   "updated_at": "2026-12-25T18:52:59+00:00",
+   "updated_at": "2026-12-25T19:00:33+00:00",
    "revision": 1,
    "key": "829471bad2baa3d8",
    "files": {
@@ -600,6 +600,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T18:52:59+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-25T19:00:33+00:00",
+     "by": "account-1"
     }
    ]
   },
