@@ -3,8 +3,11 @@
   "kind": "evening",
   "note": "Editor's story link: https://www.livemint.com/news/rbi-discusses-liquidity-strain-ahead-of-heavy-bulk-deposit-maturities-bankers-say-11797843991032.html",
   "added": "2026-12-25T21:03:50+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
-  "why": "VALIDATION V1 story 5 of 5 (fresh past-day evening post, unpublished): banks' cash shortage ahead of heavy bulk-deposit maturities (Mint). Main with PRs 654-672. Every validation switch on; studio takes the cover pick."
+  "why": "VALIDATION V1 story 5 of 5 (fresh past-day evening post, unpublished): banks' cash shortage ahead of heavy bulk-deposit maturities (Mint). Main with PRs 654-672. Every validation switch on; studio takes the cover pick.",
+  "started": "2026-12-25T21:26:36+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
