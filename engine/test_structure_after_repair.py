@@ -10,6 +10,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 import autofix  # noqa: E402
+import cold_read  # noqa: E402
 import preflight  # noqa: E402
 import rehearse  # noqa: E402
 import repair_round  # noqa: E402
@@ -108,3 +109,23 @@ def test_nothing_is_added_for_another_fault_or_without_a_meaning():
     old, new = "A bond is a loan; its yield is the return.", "This one is repaid in 2036. Yields rise."
     assert repair_round.with_meaning(old, new, [*WORSE, "41 words on the slide (≤ 38)"]) == []
     assert repair_round.with_meaning("Bond yields rose on Tuesday.", new, WORSE) == []
+
+
+def review_of(tmp_path, monkeypatch, slides):
+    d = tmp_path / "x"
+    d.mkdir()
+    s = {"type": "slide", "block": "para", "heading": "Foods closed at ₹311.40", "dek": "Shares fell 0.51% from the close of ₹313.", "copy": ["The fall is measured against Thursday."]}
+    (d / "cold-read.json").write_text(json.dumps({"what": "a", "why": "b", "soWhat": "c", "export": "e", "score": 3, "confusions": [], "repeats": [{"slides": slides, "figure": "close of ₹313", "why": "again"}], "desk": {}}))
+    monkeypatch.setattr(repair_round, "words_owner", lambda *_: "copy")
+    monkeypatch.setattr(cold_read, "money_gate", lambda _: [])
+    return repair_round.review_findings(d, {"slides": [{"type": "cover"}, dict(s), dict(s)]}, "e")
+
+
+def test_a_repeat_inside_one_slide_leaves_the_figure_there_once(tmp_path, monkeypatch):
+    got = [f for f in review_of(tmp_path, monkeypatch, [3, 3]) if "twice" in f["what"]]
+    assert [(f["slide"], f["drop"]) for f in got] == [(3, [])] and "say it once" in got[0]["what"]
+
+
+def test_a_repeat_across_slides_still_goes_from_one(tmp_path, monkeypatch):
+    got = [f for f in review_of(tmp_path, monkeypatch, [2, 3]) if "twice" in f["what"]]
+    assert got[0]["slide"] == 3 and "313" in got[0]["drop"]
