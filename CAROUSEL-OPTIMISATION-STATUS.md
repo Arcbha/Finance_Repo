@@ -8,8 +8,13 @@ evening post costs") and the leaks thread ("Find the next token and call leaks")
 
 - 25 Dec 23:40 IST: NEW BRIEF (Archit 23:11): continuous production loop through 26 Dec, reels back in scope, targets five
   certified carousels and two reels. Rolling queue of 18 stories below (10 fresh from 24–25 Dec, 8 past reserves), all declared.
-  Continuation: chat turns resume by themselves; GitHub's :11/:41 retry timer fired only 3 times on 25 Dec, so this thread checks
-  hourly overnight for parked or pending requests.
+  Continuation by code only (Archit 23:23: no recurring Claude chat): each build-now run starts the next waiting request itself
+  (45 of 49 runs on 25 Dec), every automerge re-checks the queue, plus schedule.yml :17 and build-now :11/:41 timers (GitHub fired
+  6 of 24 and 4 of 48 on 25 Dec) and the RM kick tasks. Gap: a request parked at a limit at a quiet hour waits for the next timer
+  that fires or the next push; the wake trial from 26 Dec measures it.
+  HOLD: evening-2026-12-21-v5 (banks' cash, RBI) until Account 2 finding 1 (removing repetition must never delete an essential
+  figure) is fixed by the midday thread. Findings 2 (calendar must not move announcement dates, PR 645) and 3 (approvals not
+  weakened, PR 650): leaks/midday threads per the coordinator.
 
 - 25 Dec 21:40 IST: stories 3 and 5 stopped on engine faults (rows 3.1, 3.2, 5.1), all fixed on the midday thread's PR 673
   (E-349 and the three causes). Next in the slot: story 5 from facts, story 3 after its bought pictures, then Vedanta. Scorecard so
