@@ -21,6 +21,27 @@
     "07.png": "b4ef54849b107ea3709486dffde242309ec0e79b66a8a10ecd0987705a23600a",
     "08.png": "75353cc5453974818f4540c0e9c5b949d092dca28dadfd3f37dfa1767fa719da"
    }
+  },
+  {
+   "at": "2026-12-25T20:53:08+00:00",
+   "req": "build-20261226-015105-midday-2026-12-20-v3",
+   "attempt": "51845411386.1",
+   "stage": "render",
+   "fixed": [
+    "slide 1: chrome ink #000000 on the header band (10.0:1), footer left off: no ink reads on the picture there"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.png": "8dd81e609d9d89a1604645862ab9f548edf6519d1ecfd01736bc488d19f8d17c",
+    "02.png": "dc17c24df15d9d0b948d5794742c977cc32d0c6533bbc41221acb1236964aee0",
+    "03.png": "8a5cf6d43b3e09eaaa0f276f3e4b6053c8c77384e585b922ae92b55cbc5309ee",
+    "04.png": "6b663bf699db6e96914defef2151552b698e007ba442d0f47bd10ad4fcf00004",
+    "05.png": "ddb37d447237172e1de0ae8e1f2a776c5b739967ea2d457417af682e1fcf0908",
+    "06.png": "429dd0e3eea81948035f14e14297cf6993c34d399708cec2e4481083d798ca1b",
+    "07.png": "21144cbbf3e6cb85ad6e4c2acb49c5a2fee18003335073e972d2932afae53b3d",
+    "08.png": "75353cc5453974818f4540c0e9c5b949d092dca28dadfd3f37dfa1767fa719da"
+   }
   }
  ]
 }

@@ -364,16 +364,32 @@ def art_used_by():
     return out
 
 
+def unpublished_tests():
+    """the posts whose build requests are marked as tests: nobody publishes them"""
+    import validation_gate
+    out = set()
+    for f in (ROOT / "studio/schedule/build").glob("*.json"):
+        try:
+            r = json.loads(f.read_text())
+        except ValueError:
+            continue
+        if isinstance(r, dict) and r.get("slug") and validation_gate.is_test(r):
+            out.add(r["slug"])
+    return out
+
+
 def artwork_share(slug, slides):
-    """(share incl. this post, uses_now, window posts) — editor 2026-11-30: 60 % of posts use the editor's artwork, 40 % our own"""
+    """(share incl. this post, uses_now, window posts) — editor 2026-11-30: 60 % of posts use the editor's artwork, 40 % our own.
+    The share is of the editor's feed: seven unpublished test posts in the window took it from 90 % to 20 %, and every next post, its cover
+    long bought, would have been refused for it (evening-2026-12-19-v2, E-401)"""
     used = art_used_by()
     blob = _post_blob(slug, slides)
     now = any(i in blob for i in used.get(slug, []))
     reg = json.loads(PALETTE_REG.read_text()) if PALETTE_REG.exists() else {}
-    keep = {}
+    keep, tests = {}, unpublished_tests()
     for k in reg:
         b = re.sub(r"-v\d+$", "", k)
-        if not same_post(k, slug):
+        if k not in tests and not same_post(k, slug):
             keep.pop(b, None); keep[b] = k
     prev = list(keep.values())[-(ART_WINDOW - 1):]
     n_used = sum(1 for p in prev if used.get(p)) + (1 if now else 0)

@@ -1,0 +1,95 @@
+{
+ "by": "flow-build",
+ "name": "Vodafone Idea",
+ "symbol": "IDEA",
+ "pack": {
+  "symbol": "IDEA",
+  "basis": "consolidated",
+  "unit": "₹ crore",
+  "source": {
+   "name": "Screener.in · IDEA · quarterly results (consolidated)",
+   "url": "https://www.screener.in/company/IDEA/consolidated/#quarters"
+  },
+  "quarters": {
+   "Sep 2026": {
+    "revenue": 11884.0,
+    "expenses": 6903.0,
+    "expense_lines": {
+     "Material Cost": 33.0,
+     "Employee Cost": 608.0,
+     "Other Expenses": 6262.0
+    },
+    "operating_profit": 4981.0,
+    "other_income": -86.0,
+    "interest": 5351.0,
+    "depreciation": 5505.0,
+    "pbt": -5961.0,
+    "net_profit": -5975.0,
+    "per_100": {
+     "expenses": 58.1,
+     "Material Cost": 0.3,
+     "Employee Cost": 5.1,
+     "Other Expenses": 52.7,
+     "operating_profit": 41.9,
+     "net_profit": -50.3
+    }
+   },
+   "Sep 2025": {
+    "revenue": 11195.0,
+    "expenses": 6511.0,
+    "expense_lines": {
+     "Material Cost": 1.0,
+     "Employee Cost": 607.0,
+     "Other Expenses": 5903.0
+    },
+    "operating_profit": 4684.0,
+    "other_income": 140.0,
+    "interest": 4784.0,
+    "depreciation": 5567.0,
+    "pbt": -5527.0,
+    "net_profit": -5524.0,
+    "per_100": {
+     "expenses": 58.2,
+     "Material Cost": 0.0,
+     "Employee Cost": 5.4,
+     "Other Expenses": 52.7,
+     "operating_profit": 41.8,
+     "net_profit": -49.3
+    }
+   }
+  },
+  "latest": "Sep 2026"
+ },
+ "filing": {
+  "unit": "crore",
+  "page": 5,
+  "column": 1,
+  "quarters": {
+   "Sep 2026": {
+    "revenue": 11884.0,
+    "staff": 608.0,
+    "depreciation": 5505.0,
+    "pbt": -5961.0,
+    "net_profit": -5975.0,
+    "finance": 5351.0,
+    "total_expenses": 17759.0,
+    "other_income": null,
+    "materials": null
+   },
+   "Sep 2025": {
+    "revenue": 11195.0,
+    "staff": 607.0,
+    "depreciation": 5568.0,
+    "pbt": -5527.0,
+    "net_profit": -5524.0,
+    "finance": 4784.0,
+    "total_expenses": 16862.0,
+    "other_income": null,
+    "materials": 0.0
+   }
+  },
+  "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/d95882d2-bd35-4059-acb3-56d68126144a.pdf",
+  "read": "text and scan"
+ },
+ "tried": []
+}

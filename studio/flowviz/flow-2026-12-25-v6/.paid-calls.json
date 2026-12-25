@@ -1,0 +1,60 @@
+{
+ "words-7167df2d963885d81aae": {
+  "step": "words",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T20:38:43+00:00",
+  "req": "build-20261226-004332-flow-2026-12-25-v6",
+  "attempt": "51843926894.1",
+  "reply": [
+   "{\"title\": [\"Vodafone Idea loses ₹50.3\", \"for every ₹100 that comes in\"], \"about\": \"For every ₹100 of sales, other running costs take ₹53 and staff takes ₹5.1. Depreciation takes ₹46.3 and interest and other costs take ₹45.9. The loss is ₹50.3 for every ₹100 that comes in, against ₹49.3 a year ago.\"}",
+   {
+    "input_tokens": 343,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 92,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "desk-730e2eb9c84f65531a72": {
+  "step": "desk",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T20:38:46+00:00",
+  "req": "build-20261226-004332-flow-2026-12-25-v6",
+  "attempt": "51843926894.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"verdict\": \"PASS\", \"figures_wrong\": [], \"problems\": [], \"why\": \"The figures, period, basis and year-ago comparison match the verified data, the flows add up to ₹150.3, and all text is readable with no advice, prediction or unsupported cause.\"}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 2,
+        "output": 619,
+        "cache_read": 0,
+        "cache_write": 3839,
+        "total": 4460
+       },
+       "turns": 1,
+       "requests": 1,
+       "session_pct": 0.0,
+       "minutes": 0.1,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 1
+    }
+   ]
+  }
+ }
+}

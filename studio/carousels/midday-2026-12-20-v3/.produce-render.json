@@ -2,22 +2,22 @@
   "step": "render",
   "status": "failed",
   "problems": [
-    "layout: still open: ✗ Header contrast (pixels)"
+    "art or engine: Artwork 60/40 · artwork share 30% of the last 10 posts (want ≥ 60%): this post takes a bookmark picture (74 unused; schedule.py art taste/auto/choose → art use)"
   ],
   "calls": [
     {
       "model": "none",
-      "seconds": 122.7,
+      "seconds": 166.6,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v3/carousel.json": "c09d387bdf97fd1f574a32e5986425581e6e90cccf42b0b1e1613df1ed8f45aa"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v3/carousel.json": "3f24ff7a8f04f8186a7fd87fe8dc60ab1b1a491f3c6ad4d277fbfa4daebcd886"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v3/audit.txt": "beb2a3b7b83847ac75a62da609d09ae60c70d6a4b24164b21caa38dc55880fa5"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v3/audit.txt": "ffa0fab13e5dc1b659d08348f70d98cd204a57cb8146aeddf5579bc321ca0c9a"
   },
-  "at": "2026-12-25T19:31:47+00:00",
-  "req": "build-20261226-002826-midday-2026-12-20-v3",
-  "attempt": "51835165606.1"
+  "at": "2026-12-25T20:51:54+00:00",
+  "req": "build-20261226-015105-midday-2026-12-20-v3",
+  "attempt": "51845411386.1"
 }

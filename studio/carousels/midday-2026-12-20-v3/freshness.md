@@ -1,20 +1,20 @@
 # Freshness · midday-2026-12-20-v3
 
-Compared with the last post: **evening-2026-12-16**. Written by engine/carousel.py on every render.
+Compared with the last post: **midday-2026-12-19-v2**. Written by engine/carousel.py on every render.
 
 ## Post vs last post
 | | last post | this post | fresh? |
 |---|---|---|---|
 | Headline face | — | — | ✗ same |
 | Body face | — | — | = fixed by the editor (roster.fixed.body) |
-| Slide 1 | — | `None` #9EDDDC / #F9743A | ✓ |
-| Slide 2 | `None` #EAF0FB / #B0142F | `None` #F8FAFA / #8A1550 | ✓ ground ΔE 7 · accent ΔE 34 |
-| Slide 3 | `None` #FDE6EA / #1B44C2 | `None` #CDEDEB / #F9743A | ✓ ground ΔE 20 · accent ΔE 128 |
-| Slide 4 | `None` #EAF0FB / #B0142F | `None` #F8FAFA / #8A1550 | ✓ ground ΔE 7 · accent ΔE 34 |
-| Slide 5 | `None` #FDE6EA / #B0142F | `None` #E0F4F3 / #075C4B | ✓ ground ΔE 16 · accent ΔE 90 |
-| Slide 6 | `None` #EAF0FB / #1B44C2 | `None` #F8FAFA / #075C4B | ✓ ground ΔE 7 · accent ΔE 96 |
-| Slide 7 | `None` #FDE6EA / #B0142F | `None` #CDEDEB / #F9743A | ✓ ground ΔE 20 · accent ΔE 39 |
-| Slide 8 | `None` #EAF0FB / #1B44C2 | `None` #E0F4F3 / #8A1550 | ✓ ground ΔE 8 · accent ΔE 67 |
+| Slide 1 | `None` #8FDCE4 / #D4286A | `None` #9EDDDC / #F9743A | ✓ ground ΔE 6 · accent ΔE 55 |
+| Slide 2 | `None` #FAFBFD / #0B5F59 | `None` #F8FAFA / #8A1550 | ✓ ground ΔE 1 · accent ΔE 76 |
+| Slide 3 | `None` #CDEFF3 / #8A0F45 | `None` #CDEDEB / #F9743A | ✓ ground ΔE 3 · accent ΔE 63 |
+| Slide 4 | `None` #E9F8FA / #D4286A | `None` #F8FAFA / #8A1550 | ✓ ground ΔE 5 · accent ΔE 26 |
+| Slide 5 | `None` #FAFBFD / #D4286A | `None` #E0F4F3 / #075C4B | ✓ ground ΔE 8 · accent ΔE 96 |
+| Slide 6 | `None` #CDEFF3 / #8A0F45 | `None` #F8FAFA / #075C4B | ✓ ground ΔE 12 · accent ΔE 79 |
+| Slide 7 | `None` #E9F8FA / #D4286A | `None` #CDEDEB / #F9743A | ✓ ground ΔE 8 · accent ΔE 55 |
+| Slide 8 | `None` #FAFBFD / #8A0F45 | `None` #E0F4F3 / #8A1550 | ✗ ground ΔE 8 · accent ΔE 6 |
 
 ## Slide to slide (the swipe must change ground, medium or scale)
 | swipe | from | to | ground ΔE | accent ΔE |

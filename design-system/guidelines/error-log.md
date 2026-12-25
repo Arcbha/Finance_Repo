@@ -3030,7 +3030,9 @@ a loss in crore against a loss per ₹100.
 ## E-399 · 2026-12-26 · Two finished posts stopped on their own bookkeeping
 - Symptom: banks' cash (evening-2026-12-21-v5) had five slides printed in the review's own words, free, and lost them all: the notes still named the rehook one of them had carried ("Script rulebook"). 14 crore investors (midday-2026-12-20-v3) stopped on a "Swipe →" no ink could make readable over a crowd, and the free rehearsal then refused it because the stand-in reviewer named nothing a measured pair shares.
 - Rule: every render of a repair round first points the notes' HOOK and REHOOK lines at the words now printed. A cover whose foot reads below 3:1 in every approved ink goes without the cue; a box there stays refused (E-092). The stand-in reviewer names a shared, not resting element for each measured pair, as the real one is asked to. The export's rulebook check reads every line a grammar slide prints, rows and bullets too, as the preflight does. A review's line that answers the reader but takes a word's meaning off the slide (postmarket-2026-12-16-v2, "its yield is the return") gets that clause back by code.
+A figure told twice inside one slide but printed once stays there once (evening-2026-12-19-v2).
 - Check: engine/test_structure_after_repair.py.
+
 ## E-368 · 2026-12-26 · A right figure with one wrong word beside it passed
 - Symptom: of 911 true facts and 603 true slide lines changed in one detail ("net profit" for "revenue", October for November, "lakh" for "crore"), 219 and 262 passed. No published post is known to carry one. Found by Account 2.
 - Cause: figures were matched by number, unit, sign and owner. The words that say what a figure measures, when, and how sure it is were compared with nothing.
@@ -3069,3 +3071,12 @@ a loss in crore against a loss per ₹100.
 - Cause: a hyphen hid the unit, and "growth" counted as a rise.
 - Rule: a unit may follow a hyphen; growth has no direction of its own.
 - Check: engine/test_meaning_words.py (`test_a_sum_with_a_hyphen_keeps_its_unit`, `test_growth_may_itself_be_lower`).
+## E-400 · 2026-12-26 · A length correction cut the explanations, and code emptied a table
+- Symptom: the writer's first answer for evening-2026-12-21-v5 was clear and 20 words too long; told the limit alone, it came back with 18 words of 46, without "variable-rate repo (VRR)", "two weeks" and "certificates of deposit". Code then took the table's only amount. The first paid review (27,211 tokens) asked for all of it. Both found by Account 2.
+- Rule: a correction for length names what must stay (spelled-out abbreviations, lengths of time, the line that says what a trade word is) and a lower bound. A table never loses its last amount to code, a plan's table of words alone becomes a sentence, and a length of time is told on one slide.
+- Check: engine/test_must_stay.py, engine/test_tables_and_spans.py.
+
+## E-401 · 2026-12-26 · Unpublished test posts pushed the artwork share below 60%
+- Symptom: once palettes.json held the test posts (E-336), "Artwork 60/40" read 20% where the feed stood at 80%, and a free rehearsal of evening-2026-12-19-v2 was refused for a cover bought hours earlier.
+- Rule: the 60/40 share counts posts of the feed; posts whose build requests are marked as tests are left out. A live post without the editor's artwork counts as before.
+- Check: engine/test_artwork_share.py.
