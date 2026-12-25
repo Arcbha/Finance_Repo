@@ -197,6 +197,8 @@ def test_the_planner_hears_the_rules_its_locked_lines_are_judged_by():
     import event_words
     for rule in ("no figure of speech", "after the cover no question", "names who made it", "the level\n  before it", "has introduced it"):
         assert rule in cc.PLAN_RULES, rule
-    assert '"Friday, 18 December"' in event_words.rules("midday-2026-12-19-v2", ["Shares closed lower"])
+    assert '"Friday, 18 December"' in event_words.rules("midday-2026-12-19-v2", ["Shares closed lower on Fri 18 Dec 2026"])
+    # a fact without the date: no date asked for, or the figure check refuses the "18" (Account 2 review, 2026-12-25)
+    assert "18 December" not in event_words.rules("midday-2026-12-19-v2", ["Shares closed lower"])
     assert "Each slide that names that day" not in event_words.rules("postmarket-2026-12-21-v2", ["Shares closed lower"])
     assert {"asset quality", "step-down subsidiary", "Overweight"} <= set(cc.terms())

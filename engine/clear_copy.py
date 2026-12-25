@@ -53,7 +53,7 @@ PLAN_RULES = """- A fact's CONTEXT line (why, background, compare) is verified: 
   headline again. Where a fact has no why, do not suggest one.
 - When a slide starts an unrelated story, its headline names the new company or body and what it did, so it reads alone.
 - Your headings and deks are printed as they stand; no later step may change them. So in them: no figure of speech ("a thinner cushion",
-  "a reprieve", "on paper"), and after the cover no question. A forecast names who made it. A share or a rise names what it is a share of and the level
+  "a reprieve", "on paper"), and after the cover no question. A forecast names who made it. A share or a rise names what it is a share of and, when its fact gives it, the level
   before it. A company, event or cause appears only if this slide or an earlier one has introduced it; so does the follow line's subject.
 - No two slides share a headline or dek idea; the closing names what to watch and why it matters, not the earlier headlines.
 """

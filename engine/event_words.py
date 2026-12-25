@@ -79,7 +79,9 @@ def rules(slug, facts):
     text = " ".join(str(x) for x in facts)
     out = [line for _, when, line in EVENTS if re.search(when, text)]
     day = last_session(slug)
-    out += [SESSION.format(day=day) + f" Each slide that names that day gives its date once: \"{day}, {session_date(slug)}\"."] if day else []
+    told = day and re.search(rf"\b{session_date(slug).split()[0]} {session_date(slug).split()[1][:3]}", text)
+    # the date only when a fact gives it: the figure check refuses a "18" its fact lacks (Account 2 review of PR 638, 2026-12-25)
+    out += [SESSION.format(day=day) + (f" Each slide that names that day gives its date once: \"{day}, {session_date(slug)}\"." if told else "")] if day else []
     return "Wording of market events:\n" + "".join(f"- {x}\n" for x in out) if out else ""
 
 

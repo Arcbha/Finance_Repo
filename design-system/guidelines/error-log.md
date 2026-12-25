@@ -2585,5 +2585,5 @@ look A was all that was left.
 ## E-248 · 2026-12-25 · The planner never heard the rules its fixed lines are judged by
 - Symptom: of the 35 lines the fresh reader quoted as unclear in the four first reviews of 24-25 Dec (Belrise, post-market, gold loans, Vedanta), 24 were the plan's own headings and deks ("a thinner cushion", "a reprieve", no forecaster, 3% growth with no earlier rate, "Friday" with no date). Account 2, FIRST-PASS.md.
 - Cause: no later step may change a planned heading or dek, but "no figure of speech", "who made the forecast" and "of what, from what" were told only to the slide-words call; the session rule asked for "Friday's close" with no date.
-- Rule: the plan call hears those rules (clear_copy.PLAN_RULES); a slide naming the last session's weekday gives its date once; four glossary terms added. Account 2 patch 11, unchanged. Unproven until a fresh paid post's first review.
+- Rule: the plan call hears those rules (clear_copy.PLAN_RULES); a slide naming the last session's weekday gives its date once, only when a fact gives that date (else the figure check refuses the date; Account 2's review); four glossary terms added. Account 2 patch 11, unchanged. Unproven until a fresh paid post's first review.
 - Check: engine/test_clear_copy.py (planner hears the rules).
