@@ -1,50 +1,29 @@
 {
- "at": "2026-12-25T04:48:55+00:00",
- "req": "build-20261225-094500-midday-2026-12-19-v2",
- "attempt": "51725356361.1",
- "asked": true,
+ "at": "2026-12-25T13:21:06+00:00",
+ "req": "build-20261225-183827-midday-2026-12-19-v2",
+ "attempt": "51790037617.1",
+ "asked": false,
  "stages": {
   "review": {
    "status": "done",
+   "second": true,
+   "open": 2,
    "fixed": [
-    "slide 2: dek, rows rewritten in the review's own words",
-    "slide 4: dek, copy rewritten in the review's own words",
-    "slide 5: copy rewritten in the review's own words",
-    "slide 6: dek, copy rewritten in the review's own words",
-    "slide 7: dek rewritten in the review's own words"
+    "slide 2: rows rewritten in the review's own words",
+    "slide 3: dek rewritten in the review's own words",
+    "slide 5: copy rewritten in the review's own words"
    ],
-   "left": [
-    {
-     "owner": "copy",
-     "slide": 3,
-     "what": "reader: “On 15 June 2026, shareholders who bought at listing were down 33%.” — The next line says trading began that same June day, so it reads as a 33% fall on the first day. The cover says the fall is since listing. [repair refused: adds: 'Vedanta' alone — write 'Vedanta Aluminium' ('The demerger split Vedanta into four com'); name the affected group (who) in the headline, dek or copy; slide 3: name the affected group (who) in the headline, dek or copy — the group is “shareholders who bought at listing”, in these words]",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 3,
-     "what": "desk: Stop dating the 33% fall to listing day, and give Vedanta Limited its full name. [repair refused: adds: 'Vedanta' alone — write 'Vedanta Aluminium' ('The demerger split Vedanta into four com'); name the affected group (who) in the headline, dek or copy; slide 3: name the affected group (who) in the headline, dek or copy — the group is “shareholders who bought at listing”, in these words]",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 3,
-     "what": "desk: 33% has no confirmed fact: remove it [repair refused: adds: 'Vedanta' alone — write 'Vedanta Aluminium' ('The demerger split Vedanta into four com'); name the affected group (who) in the headline, dek or copy; slide 3: name the affected group (who) in the headline, dek or copy — the group is “shareholders who bought at listing”, in these words]",
-     "drop": [
-      "33"
-     ]
-    }
-   ],
-   "asked": true,
-   "retry": false,
+   "left": [],
+   "asked": false,
+   "retry": true,
    "seen": {
-    "01.mp4": "8b4078a8329f0d508b196a82c8266071699eb064d44f0cf39f5191159ccc8937",
-    "02.png": "7702644c1be56184d588a275b9d8906f4891d7af449f1085e4614cf06e64c9cd",
-    "03.png": "911c6121f8cca6908e4f113af055a74f1ed71bd0aa0aba632a5557d504a617ff",
-    "04.png": "80dfc51cee9990cd3028a060b6b4d7197a58a9ea90d24452e10c2437766bd096",
-    "05.png": "b5662c30e6898a39b62d98cddb6f85793d94475de93c4463714c8ae897697b67",
-    "06.png": "e69c057c33c2ca8f68c05f656ae99c7d234c03df4044c2cf3996e76f644f77e0",
-    "07.png": "1e47b67ab94582197cffd0e69e8a9fb9b4a32e4bd438d0a712b8fce27a2e401a",
+    "01.mp4": "f3985310fb99227febb13c2ac236ee6e15aed191dac7d451d634bd3d6d201bbb",
+    "02.png": "70a9b6a5ed02e26748915552b3bbf4f6cf242e2d1c67942e592c7358bd74f1d1",
+    "03.png": "11a39dd0ae13c75178862e9f1c1c95281ede484e1fbaab06a338ff86530adcce",
+    "04.png": "7b0c56d1df0fdbf6fc3b43e913673b362166f10999544fc876eae71b397e0a01",
+    "05.png": "c51f43efcc5adae25278329aea7a1ec381f0346441edaca0fc4f8f7235d2477e",
+    "06.png": "660ae74b25c270a729bc7f2a7213b55c6f01f3c1f18e527743ed51cad548ded0",
+    "07.png": "3aac29ae974636de7319108443c83869df3361a055a5f0981162880382e3aa04",
     "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"
    },
    "pictures": []

@@ -53,292 +53,26 @@
  "slides-4017287792d9f1d97e09": {
   "step": "slides",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-24T14:44:50+00:00",
   "req": "build-20261224-200152-midday-2026-12-19-v2",
-  "attempt": "51606261088.1",
-  "reply": [
-   {
-    "2": {
-     "layout": "stack-top-left",
-     "kicker": "FTSE Index Buying",
-     "heading": "Vedanta Aluminium Metal could draw $320 million",
-     "dek": "Shareholders could see estimated demand from FTSE trackers. The buying comes with a rule, not a vote of confidence.",
-     "block": "rows",
-     "rows": [
-      {
-       "name": "FTSE passive funds",
-       "value": "$320 million",
-       "change": "estimated"
-      },
-      {
-       "name": "Second-largest inflow",
-       "value": "after Shriram Finance",
-       "change": "this month's changes"
-      }
-     ],
-     "picture": {
-      "subject": "An aluminium smelter's pot room with rows of electrolysis cells and workers in protective gear",
-      "kind": "literal",
-      "why": "Shows the aluminium business that index funds would be buying shares in",
-      "medium": "Editorial photograph with bold graphic overlay"
-     },
-     "art": "Pot room of an aluminium smelter, long rows of electrolysis cells glowing orange, workers in silver protective suits walking the aisle, warm industrial light, wide composition",
-     "motif": "Molten metal glow",
-     "answers": {
-      "what": "Passive funds tracking FTSE indices could buy approximately $320 million of Vedanta Aluminium Metal shares after inclusion",
-      "why": "Index funds must buy in line with their portfolio requirements",
-      "care": "Estimated demand from index trackers is mechanical buying, not a view on the company",
-      "compared_with": "this month's Sensex and FTSE changes, after Shriram Finance",
-      "fact": "F05"
-     }
-    },
-    "3": {
-     "layout": "split-horizontal",
-     "kicker": "Since Listing",
-     "heading": "Vedanta Aluminium Metal slips after its market debut",
-     "dek": "On Friday, shareholders who bought at listing on 15 June 2026 were down 33%.",
-     "block": "para",
-     "copy": [
-      "The stock was carved out of Vedanta, which split into four companies, and began trading that June day."
-     ],
-     "picture": {
-      "subject": "Vedanta Aluminium Metal's aluminium plant with storage tanks and pipeline against a sky",
-      "kind": "place",
-      "why": "Shows the company's actual business after the demerger",
-      "medium": "Editorial photograph with bold graphic overlay"
-     },
-     "art": "Large aluminium plant with cylindrical storage tanks and pipelines, industrial yard, overcast sky, wide shot from outside the gate, cool daylight",
-     "motif": "Molten metal glow",
-     "answers": {
-      "what": "Vedanta Aluminium Metal shares are down 33% year-to-date in 2026",
-      "why": "The company listed on 15 June 2026 after Vedanta's demerger into four companies",
-      "care": "Shareholders who bought at listing hold a loss measured from the first day of trading",
-      "compared_with": "listing on 15 June 2026",
-      "fact": "F01"
-     }
-    },
-    "4": {
-     "layout": "stack-bottom",
-     "kicker": "Insider Trading Window",
-     "heading": "Vedanta Aluminium Metal closes its trading window",
-     "dek": "Unlike index funds following their index, designated insiders must sit out while the window is shut.",
-     "block": "para",
-     "copy": [
-      "Designated persons are insiders barred from trading during closed windows. The window shuts from 18 December 2026 until 48 hours after the board's outcome, up to 24 December 2026."
-     ],
-     "picture": {
-      "subject": "A trading desk screen showing stock charts in a dim office",
-      "kind": "literal",
-      "why": "The closed window bars insiders from buying or selling shares",
-      "medium": "Editorial photograph with bold graphic overlay"
-     },
-     "art": "Trading desk with multiple screens showing line charts, empty chair, dim office at dusk, screen glow, close side view, no readable text",
-     "motif": "Molten metal glow",
-     "answers": {
-      "what": "Vedanta Aluminium Metal closed its trading window for designated persons and immediate relatives",
-      "why": "Background: designated persons are insiders barred from trading during closed windows",
-      "care": "Designated insiders must wait until 48 hours after the board outcome, up to 24 December 2026",
-      "compared_with": "the open trading window before 18 December",
-      "fact": "F07"
-     }
-    },
-    "5": {
-     "layout": "full-bleed-caption",
-     "kicker": "Retail Shareholders",
-     "heading": "Small investors held 11.3% of Vedanta Aluminium Metal",
-     "dek": "Nearly 20 lakh small retail shareholders shared that stake at the end of September.",
-     "block": "para",
-     "copy": [
-      "Small holders are counted as those with authorised share capital up to ₹2 lakh."
-     ],
-     "picture": {
-      "subject": "A small investor checking his phone outside a brokerage office",
-      "kind": "literal",
-      "why": "Shows everyday retail shareholders who hold the stock",
-      "medium": "Editorial photograph with bold graphic overlay"
-     },
-     "art": "Middle-aged man in a shirt checking a smartphone outside a brokerage office window, street in the background, morning light, candid medium shot, no readable text",
-     "motif": "Molten metal glow",
-     "answers": {
-      "what": "Nearly 20 lakh small retail shareholders collectively held 11.3% of Vedanta Aluminium Metal at the end of the September 2026 quarter",
-      "why": null,
-      "care": "Small investors together own 11.3% of the company's shareholding",
-      "compared_with": "the total shareholding at end-September 2026",
-      "fact": "F09"
-     }
-    },
-    "6": {
-     "layout": "corner-stack",
-     "kicker": "Below June Peak",
-     "heading": "Vedanta Aluminium Metal falls below its June peak",
-     "dek": "At Friday’s close, shareholders who bought near the peak were around 30% below June’s ₹538 high.",
-     "block": "rows",
-     "rows": [
-      {
-       "name": "52-week high",
-       "value": "₹538",
-       "change": "recorded June 2026"
-      },
-      {
-       "name": "52-week low",
-       "value": "₹334.20",
-       "change": "touched October"
-      }
-     ],
-     "picture": {
-      "subject": "A stock candlestick chart climbing then falling on a trading terminal",
-      "kind": "market",
-      "why": "The slide is about the share price's fall from its June high",
-      "medium": "Editorial photograph with bold graphic overlay"
-     },
-     "art": "Trading terminal screen with candlestick chart rising then declining, green and red candles, dark room, screen glow on desk, tight composition, no readable text",
-     "motif": "Molten metal glow",
-     "answers": {
-      "what": "Vedanta Aluminium Metal shares are around 30% below their 52-week high of ₹538",
-      "why": null,
-      "care": "Shareholders who bought near the peak hold a loss measured from June's high",
-      "compared_with": "52-week high of ₹538 recorded in June 2026",
-      "fact": "F03"
-     }
-    },
-    "7": {
-     "layout": "centered-poster",
-     "kicker": "Board Meeting",
-     "heading": "Vedanta Aluminium Metal board meets on 22 December",
-     "dek": "Shareholders will learn whether the board approves a buyback, where the company buys its own shares.",
-     "block": "para",
-     "copy": [
-      "The company told exchanges on 17 December 2026 it will consider the proposal."
-     ],
-     "picture": {
-      "subject": "Vedanta Aluminium Metal's aluminium billets stacked at a plant yard",
-      "kind": "product",
-      "why": "Shows the product whose shares the company may buy back",
-      "medium": "Editorial photograph with bold graphic overlay"
-     },
-     "art": "Stacked silver aluminium billets in a plant yard, neat rows, forklift in the background, late afternoon light, low angle",
-     "motif": "Molten metal glow",
-     "answers": {
-      "what": "Vedanta Aluminium Metal's board will meet on 22 December 2026 to consider a proposal to buy back fully paid-up equity shares",
-      "why": "The company proposed a share buyback under SEBI rules",
-      "care": "Shareholders will learn whether the company buys back its own shares",
-      "compared_with": "no buyback currently announced",
-      "fact": "F06"
-     }
-    }
-   },
-   {
-    "input_tokens": 2798,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 512,
-    "output_tokens": 1975,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51606261088.1"
  },
  "slides-bed46ecf2e3179ccb417": {
   "step": "slides",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-24T14:45:11+00:00",
   "req": "build-20261224-200152-midday-2026-12-19-v2",
-  "attempt": "51606261088.1",
-  "reply": [
-   {
-    "2": {
-     "block": "rows",
-     "rows": [
-      {
-       "name": "Index trackers",
-       "value": "$320 million",
-       "change": "estimated buying"
-      },
-      {
-       "name": "Rank among inflows",
-       "value": "second-largest",
-       "change": "after Shriram Finance"
-      }
-     ],
-     "kicker": "Index Fund Demand"
-    },
-    "4": {
-     "block": "para",
-     "copy": [
-      "Designated persons are insiders barred from trading. This window runs from 18 December 2026 until 48 hours after the board-meeting outcome, up to and including 24 December 2026. Unlike index funds following their index, these insiders must sit out while the window is shut."
-     ]
-    },
-    "6": {
-     "block": "rows",
-     "rows": [
-      {
-       "name": "52-week high",
-       "value": "₹538",
-       "change": "recorded June 2026"
-      },
-      {
-       "name": "52-week low",
-       "value": "₹334.20",
-       "change": "touched October"
-      }
-     ],
-     "kicker": "Below June Peak"
-    }
-   },
-   {
-    "input_tokens": 1467,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 640,
-    "output_tokens": 188,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51606261088.1"
  },
  "slides-f3ed5967c2bf2283d140": {
   "step": "slides",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-24T14:45:25+00:00",
   "req": "build-20261224-200152-midday-2026-12-19-v2",
-  "attempt": "51606261088.1",
-  "reply": [
-   {
-    "2": {
-     "kicker": "Index Fund Demand",
-     "rows": [
-      {
-       "name": "Index trackers",
-       "value": "large estimated",
-       "change": "buying by rule"
-      },
-      {
-       "name": "Rank among inflows",
-       "value": "second-largest",
-       "change": "after Shriram Finance"
-      }
-     ]
-    }
-   },
-   {
-    "input_tokens": 693,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 640,
-    "output_tokens": 69,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51606261088.1"
  },
  "creative-5bd3cd77df32baa1231f": {
   "step": "creative",
@@ -463,5 +197,157 @@
     }
    }
   ]
+ },
+ "slides-ff8b55b3da428ae5afac": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T13:13:17+00:00",
+  "req": "build-20261225-183827-midday-2026-12-19-v2",
+  "attempt": "51790037617.1",
+  "reply": [
+   {
+    "2": {
+     "kicker": "Passive Funds",
+     "rows": [
+      {
+       "name": "Buyers",
+       "value": "Funds copying the FTSE list"
+      },
+      {
+       "name": "Trigger",
+       "value": "Shares in index"
+      }
+     ]
+    },
+    "3": {
+     "dek": "Listed on 15 June 2026, the stock is down 33% this year."
+    },
+    "5": {
+     "copy": [
+      "Small here means holding shares with a face value of up to ₹2 lakh. Face value is the price printed on the share, not its market price."
+     ]
+    }
+   },
+   {
+    "input_tokens": 1479,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 157,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-de219197addc2061b21d": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T13:13:24+00:00",
+  "req": "build-20261225-183827-midday-2026-12-19-v2",
+  "attempt": "51790037617.1",
+  "reply": [
+   {
+    "2": {
+     "kicker": "Index Funds",
+     "heading": "Vedanta Aluminium Metal could draw $320 million",
+     "dek": "FTSE indices are share lists that some funds copy. Shareholders could see these funds buy after inclusion.",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "Buyers",
+       "value": "Funds tracking the FTSE list"
+      },
+      {
+       "name": "Trigger",
+       "value": "Shares in index"
+      }
+     ]
+    },
+    "5": {
+     "heading": "Small investors held 11.3% of Vedanta Aluminium Metal",
+     "dek": "Nearly 20 lakh small retail shareholders shared that stake at the end of September.",
+     "block": "para",
+     "copy": [
+      "Small investors are those whose authorised share capital is up to ₹2 lakh. That means the most shares their company may issue."
+     ]
+    }
+   },
+   {
+    "input_tokens": 969,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 768,
+    "output_tokens": 157,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "recheck-cb0fa8c38b785f068e46": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-25T13:16:29+00:00",
+  "req": "build-20261225-183827-midday-2026-12-19-v2",
+  "attempt": "51790037617.1"
+ },
+ "recheck-0da6483175806fcae265": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-25T13:18:03+00:00",
+  "req": "build-20261225-183827-midday-2026-12-19-v2",
+  "attempt": "51790037617.1"
+ },
+ "recheck-88bacc264c6e040b105d": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-25T13:19:35+00:00",
+  "req": "build-20261225-183827-midday-2026-12-19-v2",
+  "attempt": "51790037617.1"
+ },
+ "recheck-a4142a3e16a6aa7ef070": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T13:21:07+00:00",
+  "req": "build-20261225-183827-midday-2026-12-19-v2",
+  "attempt": "51790037617.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Vedanta Aluminium Metal, which was carved out of Vedanta Limited and began trading on 15 June 2026, has seen its shares fall 33%, including a 4.19% drop on 18 December.\", \"why\": \"The slides do not say why the shares fell; they only show the fall alongside possible index-fund buying and an upcoming board meeting on a buyback.\", \"soWhat\": \"If I hold the stock I have likely seen its value drop, and possible index-fund buying or a buyback are things to watch, though neither is shown to guarantee a recovery.\", \"confusions\": [{\"slide\": 3, \"line\": \"Shareholders have seen the stock fall 33% in 2026.\", \"why\": \"The stock only began trading in June 2026, so I had to guess what the fall \\\"in 2026\\\" is measured from; slide 1's \\\"since listing\\\" suggests it is from the debut.\"}], \"repeats\": [{\"slides\": [1, 3], \"figure\": \"33%\", \"why\": \"Slide 1 already says shares are down 33% since listing, and slide 3 gives the same fall again.\"}, {\"slides\": [1, 3], \"figure\": \"June listing\", \"why\": \"Slide 1 already says the company listed in June; slide 3 adds only the exact date.\"}], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":3,\"figure\":\"33% in 2026\",\"fact\":\"F01\",\"ok\":true},{\"slide\":3,\"figure\":\"4.19% on 18 December\",\"fact\":\"F02\",\"ok\":true},{\"slide\":3,\"figure\":\"four companies\",\"fact\":\"F01\",\"ok\":true},{\"slide\":3,\"figure\":\"15 June 2026\",\"fact\":\"F01\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":3,\"set\":{\"dek\":\"Shareholders have seen the stock fall 33% in 2026, the year it listed. It lost 4.19% of its value on 18 December.\"}}],\"slide3\":\"A rolled aluminium sheet in a bay sits above the headline, text and follow footer, all fully readable.\",\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 3's figures, dates and names match the pack, with no hype, advice or source named.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2301,
+        "cache_read": 0,
+        "cache_write": 7968,
+        "total": 10273
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
+       "account": "B",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
  }
 }

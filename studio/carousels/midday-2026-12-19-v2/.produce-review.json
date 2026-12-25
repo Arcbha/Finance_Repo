@@ -1,26 +1,27 @@
 {
   "step": "review",
-  "status": "failed",
-  "problems": [
-    "copy: slide 3: reader: “On 15 June 2026, shareholders who bought at listing were down 33%.” — The next line says trading began that same June day, so it reads as a 33% fall on the first day. The cover says the fall is since listing. [repair refused: adds: 'Vedanta' alone — write 'Vedanta Aluminium' ('The demerger split Vedanta into four com'); name the affected group (who) in the headline, dek or copy; slide 3: name the affected group (who) in the headline, dek or copy — the group is “shareholders who bought at listing”, in these words]",
-    "copy: slide 3: desk: Stop dating the 33% fall to listing day, and give Vedanta Limited its full name. [repair refused: adds: 'Vedanta' alone — write 'Vedanta Aluminium' ('The demerger split Vedanta into four com'); name the affected group (who) in the headline, dek or copy; slide 3: name the affected group (who) in the headline, dek or copy — the group is “shareholders who bought at listing”, in these words]",
-    "copy: slide 3: desk: 33% has no confirmed fact: remove it [repair refused: adds: 'Vedanta' alone — write 'Vedanta Aluminium' ('The demerger split Vedanta into four com'); name the affected group (who) in the headline, dek or copy; slide 3: name the affected group (who) in the headline, dek or copy — the group is “shareholders who bought at listing”, in these words]"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 2.8,
+      "seconds": 25.1,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/audit.txt": "dcfdb4f2f83f9bd594283988a4f19eaffc9ead6bc01d9f1691200a44e51f95cd"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/audit.txt": "2a02d825bc89c9e3c7d12f341e3234d879dcc67f24f21c4291ad9b4abc5f1dae"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/desk.md": "50d0c3e9e600f48436b53eb27b3c10a7bfeb9a5e5cefca60b9aff05bc1aeae10",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/cold-read.json": "90e73194799f7e13ecbfc834c658e1aaa334a1ad87821f722aafedd6055ddfdf"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/desk.md": "47d324edfca4bf88942b18a4bcee485b1b09e11f756b3d8f73fbed2ed4718ab3",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/cold-read.json": "e799467f9ab2ba8411fba62c819a1f19a45a880e0efdbd4b8844b1db6c5fa09d"
   },
-  "at": "2026-12-25T04:47:18+00:00",
-  "req": "build-20261225-094500-midday-2026-12-19-v2",
-  "attempt": "51725356361.1"
+  "at": "2026-12-25T13:21:31+00:00",
+  "req": "build-20261225-183827-midday-2026-12-19-v2",
+  "attempt": "51790037617.1",
+  "needs_repair": [
+    "slide 2: ‘Trigger Shares in index’ — I had to guess that this means the funds buy once the stock is added to a FTSE index. The ",
+    "slide 5: ‘Small here means holding shares with a total face value of u’ — \"Face value\" is not explained, so a newcomer may take it to mean the market value of the s",
+    "slide 3: ‘Shareholders have seen the stock fall 33% in 2026.’ — The stock only began trading in June 2026, so I had to guess what the fall \"in 2026\" is me"
+  ]
 }
