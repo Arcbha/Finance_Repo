@@ -17,6 +17,16 @@
    "finding_commit": "700ffa47b508eb486c690322d120f61333a8dc27",
    "reproduced": "yes, with our own lines and by reading the submitted test, on main 288d2650",
    "overlap": "PR 645"
+  },
+  {
+   "at": "2026-12-25T18:33:44+00:00",
+   "status": "IMPLEMENTED",
+   "key": "120e39a6d133264e",
+   "reason": "Merged, E-366",
+   "finding_commit": "77091ef046ebb04179bb8fb259749cd145ff8621",
+   "pr": "682",
+   "commit": "c7e3bbcf0",
+   "outcome": "8 submitted cases and 21 of our own pass. Over 22,021 sentences of 553 saved files the old rule touched 7, the new one none. Full suite: 1,723 passed, 3 skipped."
   }
  ]
 }
