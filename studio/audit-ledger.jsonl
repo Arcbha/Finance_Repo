@@ -1199,3 +1199,9 @@
 {"at": "2026-12-25T03:53:50Z", "kind": "loop", "slug": "midday-2026-12-19-v2-cover", "run": 1, "verdict": "PASS", "spec": "b74424a9f2f5", "fails": []}
 {"at": "2026-12-25T03:54:36Z", "kind": "carousel", "slug": "midday-2026-12-19-v2", "run": 2, "verdict": "FAIL", "spec": "c56ae9017bcd", "fails": []}
 {"at": "2026-12-25T03:56:30Z", "kind": "carousel", "slug": "midday-2026-12-19-v2", "run": 3, "verdict": "FAIL", "spec": "b77e50820781", "fails": []}
+{"at": "2026-12-25T04:05:22Z", "kind": "poster", "slug": "postmarket-2026-12-21-v2-cover", "run": 1, "verdict": "PASS", "spec": "231997f81760", "fails": []}
+{"at": "2026-12-25T04:08:04Z", "kind": "carousel", "slug": "postmarket-2026-12-21-v2", "run": 1, "verdict": "FAIL", "spec": "6927f7146e88", "fails": []}
+{"at": "2026-12-25T04:09:01Z", "kind": "loop", "slug": "postmarket-2026-12-21-v2-cover", "run": 1, "verdict": "PASS", "spec": "231997f81760", "fails": []}
+{"at": "2026-12-25T04:09:52Z", "kind": "carousel", "slug": "postmarket-2026-12-21-v2", "run": 2, "verdict": "FAIL", "spec": "337ef8273496", "fails": []}
+{"at": "2026-12-25T04:11:34Z", "kind": "loop", "slug": "postmarket-2026-12-21-v2-cover", "run": 2, "verdict": "PASS", "spec": "17f04da794c6", "fails": []}
+{"at": "2026-12-25T04:12:23Z", "kind": "carousel", "slug": "postmarket-2026-12-21-v2", "run": 3, "verdict": "FAIL", "spec": "d65399e92782", "fails": []}

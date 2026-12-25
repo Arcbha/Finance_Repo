@@ -1,15 +1,12 @@
 {
   "step": "options",
-  "status": "failed",
-  "problems": [
-    "option a: Seedream failed — Seedream returned HTTP 403 · check BytePlus billing and available credits.",
-    "the provider was still out after 5 waits"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "seedream",
-      "seconds": 3.8,
-      "rc": 1
+      "seconds": 55.6,
+      "rc": 0
     }
   ],
   "inputs": {
@@ -17,9 +14,9 @@
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/postmarket-2026-12-21-v2-cover/cover-spec.json": "961d014c355fe9c12ccc91820175fa82114aac61ef8a605ced02425dde59a7c1"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/postmarket-2026-12-21-v2-cover/concepts/concepts.json": null
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/postmarket-2026-12-21-v2-cover/concepts/concepts.json": "c2ece31a16194432c68d314df626297167d83ac696e366cf96395f977cf70e70"
   },
-  "at": "2026-12-24T21:32:37+00:00",
-  "req": "build-20261224-192455-postmarket-2026-12-21-v2",
-  "attempt": "51669834364.1"
+  "at": "2026-12-25T04:05:06+00:00",
+  "req": "build-20261225-090243-postmarket-2026-12-21-v2",
+  "attempt": "51720763058.1"
 }

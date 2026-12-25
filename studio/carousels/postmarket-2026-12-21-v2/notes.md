@@ -25,7 +25,7 @@
 
 ## Structure
 
-HOOK: Indian shares slip as banks lag
+HOOK: Nifty slips, Belrise jumps by 15.6%.
 LOCK-IN (proof): Indian retail investors saw Bank Nifty close 1.39% below its open.
 BODY 1 — slides 4 — insight: Inflation above the RBI’s band matters for what savings can buy.
 REHOOK 1: A pricier barrel could mean a bigger import bill.
