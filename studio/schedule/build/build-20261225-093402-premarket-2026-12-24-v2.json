@@ -3,9 +3,12 @@
   "kind": "premarket",
   "note": "",
   "added": "2026-12-25T09:34:02+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
   "why": "Test 41 again from the cover options: it ran out of waits on the Seedream balance 403 (5 waits, 24 Dec); BytePlus is topped up and Seedream answered test 51 at 09:00 IST. Stages from options to done have not run on this post. Unpublished test post.",
-  "controller_redo": "options"
+  "controller_redo": "options",
+  "started": "2026-12-25T09:59:11+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
