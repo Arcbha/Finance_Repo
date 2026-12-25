@@ -539,7 +539,8 @@
     "photo band across the top over headline and copy (slides 2, 3, 4, 5)",
     "headline and numbered three-row list over a photo strip at the foot",
     "follow line under a picture band",
-    "headline and body over a full-width photo band at the foot"
+    "headline and body over a full-width photo band at the foot",
+    "picture band across the top under the wordmark"
    ],
    "concepts": [
     "block",
@@ -638,7 +639,9 @@
     "small round seal centred at the foot",
     "open ledger book photo at the foot",
     "open ledger book at the foot",
-    "open ledger book photo at the foot with a hand turning a page (slide 2)"
+    "open ledger book photo at the foot with a hand turning a page (slide 2)",
+    "centred headline and body with round badge under the picture, slide 3",
+    "dusk office tower photo band at the foot, slide 5"
    ],
    "concepts": [
     "block",
@@ -3451,7 +3454,8 @@
     "looping video cover of an illustrated scene",
     "looping video cover with a soft object breathing",
     "looping video cover of a painted figure on a flat ground",
-    "looping video cover of a swelling bag"
+    "looping video cover of a swelling bag",
+    "looping video cover over a painted illustration"
    ],
    "concepts": [
     "cover",
@@ -4692,7 +4696,8 @@
    "aliases": [
     "kicker line above a three-line headline in the upper left",
     "kicker line above a two-line headline in the upper left of the cover",
-    "date kicker above a three-line headline, upper left of cover"
+    "date kicker above a three-line headline, upper left of cover",
+    "kicker date line above a three-line headline, upper left"
    ],
    "concepts": [
     "above",
@@ -10677,6 +10682,33 @@
     "s",
     "tight",
     "zone"
+   ]
+  },
+  "E1119": {
+   "name": "painted crowd holding an orange cloth overhead, filling the cover's lower half",
+   "aliases": [],
+   "concepts": [
+    "cloth",
+    "cover",
+    "crowd",
+    "fill",
+    "hold",
+    "orange",
+    "overhead",
+    "paint",
+    "s"
+   ]
+  },
+  "E1120": {
+   "name": "candid photo of people at everyday tasks on body slides",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "candid",
+    "everyday",
+    "figure",
+    "photo",
+    "task"
    ]
   }
  },

@@ -1,0 +1,27 @@
+{
+  "step": "review",
+  "status": "failed",
+  "problems": [
+    "art or engine: slide 8: seen in recent posts: do not show text-only closing slide with logo lockup; show Close on the cover's crowd folding the orange cloth, with the words above.",
+    "copy: slide 4: reader: “Total client codes (each broker's investor account) rose from 27 crore in September 2026, so one person can hold several.” — The sentence says what the figure rose from but not what it rose to, so I had to take that from the headline. 'So one person can hold several' does not follow from the rise. [repair refused: adds: 28 crore appears in both ‘NSE trading accounts cross 28 crore’ and ‘Total client codes with the National Stock E’]",
+    "copy: slide 2: desk: Replace the repeated cover news with the regional split, and give the exchange's full name. [repair refused: paragraph repair must preserve nonempty lines]",
+    "picture: slide 6: desk: Replace the queue picture with one showing recognisably Indian people registering in an Indian setting. [no new picture: other findings are open]"
+  ],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 77.2,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v3/audit.txt": "935aa43dd432c67968884a62b71473bb8a602656a4e33bda52ce594f9b2c2c77"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v3/desk.md": "e15b8ab18d0ff9ed59c1e1a51bb2834917e4e68c8b79eed4e8bb52ba1d7400af",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v3/cold-read.json": "db57f5fb8a2a9d04678edfd9d07408180c2f25db607f6d3f30af7d2a7be2a1fd"
+  },
+  "at": "2026-12-25T21:58:56+00:00",
+  "req": "build-20261226-023043-midday-2026-12-20-v3",
+  "attempt": "51853029797.1"
+}
