@@ -244,5 +244,16 @@
    ]
   }
  ],
- "assignments": []
+ "assignments": [
+  {
+   "id": "A1-20261225-company-owner-check-from-one-list-of-entities-per-article",
+   "title": "Company-owner check from one list of entities per article",
+   "area": "engine/fig_meaning.py",
+   "priority": "P1",
+   "status": "ASSIGNED",
+   "owner": "account-2",
+   "finding": null,
+   "assigned_at": "2026-12-25T18:13:22+00:00"
+  }
+ ]
 }
