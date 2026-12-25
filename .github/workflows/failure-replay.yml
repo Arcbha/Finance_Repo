@@ -45,7 +45,7 @@ jobs:
           clear_apt() { sudo pkill -9 -x apt-get || true; sudo pkill -9 -x dpkg || true; sudo dpkg --configure -a || true; }
           try() { timeout -k 10 "$1" "${@:2}" || { echo "::warning::set-up: ${*:2} failed or hung, trying once more" >&2; clear_apt; sleep 5; timeout -k 10 "$1" "${@:2}"; }; }
           try 90 sudo apt-get update -qq
-          try 150 sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+          try 150 sudo apt-get install -y -qq --no-install-recommends ffmpeg tesseract-ocr poppler-utils >/dev/null    # as a build has them: E-327
           try 180 pip install -q -r requirements-studio.txt pytest pyyaml
           timeout -k 10 150 python -m playwright install --with-deps chromium >/dev/null || { clear_apt; try 120 python -m playwright install chromium >/dev/null; }
       - name: Replay

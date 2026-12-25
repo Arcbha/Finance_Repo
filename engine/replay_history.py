@@ -349,6 +349,7 @@ def child(row, fast, env):
 
 def score(rows, results, fast, before):
     """the scorecard: builds by result, posts finished, and what got better or worse since the last one"""
+    before = before if before.get("tools") == list(TOOLS) else {}    # a card made without a build's tools is nothing to compare with (E-327)
     was = {r["id"]: r for r in before.get("builds") or []}
     by = {r["id"]: r for r in rows}
     out = []
@@ -365,7 +366,7 @@ def score(rows, results, fast, before):
     worse = [r["id"] for r in out if was.get(r["id"], {}).get("original") in ("cleared", "earlier") and r["original"] in ("open", "other")
              or not fast and was.get(r["id"], {}).get("completed") and not r["completed"]]
     return {"about": "Every carousel build since 22 December 2026 whose record in studio/schedule/build says failed or dead (a provider was out), replayed free on the engine of this commit", "engine": git("rev-parse", "--short=9", "HEAD").stdout.strip(),
-            "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "full": not fast,
+            "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "full": not fast, "tools": list(TOOLS),
             "original": {k: sum(r["original"] == k for r in out) for k in RESULTS}, "builds_failed": len(out), "builds_fair": len(fair),
             "completed_builds": sum(r["completed"] for r in out),
             "completed_posts": sorted(s for s, r in newest.items() if r["completed"]), "posts": len(newest),
@@ -380,8 +381,19 @@ def headline(card):
             f"whole post finished offline: {card['completed_builds']} builds, {len(card['completed_posts'])} of {card['posts']} posts")
 
 
+TOOLS = ("ffmpeg", "tesseract", "pdftotext")
+
+
+def tools():
+    """the programs a build has and a replay needs: without them its own checks refuse a good post, and that is no result"""
+    lost = [t for t in TOOLS if not shutil.which(t)]
+    if lost:
+        raise SystemExit("✗ the replay needs " + ", ".join(lost) + ", as a build has: nothing was replayed")
+
+
 def run(env, story="", jobs=3, fast=False, shard=""):
     """→ the scorecard; env: carousel_replay.fenced()'s, so a replay cannot reach a provider"""
+    tools()
     rows = read(INDEX).get("builds") or []
     want = [r for r in rows if story in r["id"]]
     if shard:                                         # "2/4": every fourth build from the second, for four machines at once

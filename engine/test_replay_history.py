@@ -94,3 +94,23 @@ def test_the_list_holds_pointers_only():
     """the repository is public: a build is named by its commit, no article or model answer is copied"""
     for r in json.loads(rh.INDEX.read_text())["builds"]:
         assert set(r) == {"id", "slug", "at", "stage", "commit", "cause", "outage", "testable"} and len(r["cause"]) <= 400
+
+
+def test_no_scorecard_from_a_machine_without_a_builds_tools(monkeypatch):
+    """GitHub's first scorecard: no text reader there, so every post that reached the render was refused by our own gate (E-327)"""
+    import pytest
+    monkeypatch.setattr(rh.shutil, "which", lambda t: None if t == "tesseract" else "/usr/bin/" + t)
+    with pytest.raises(SystemExit, match="tesseract"):
+        rh.run({})
+
+
+def test_the_replay_installs_what_a_build_installs():
+    flows = rh.ROOT / ".github/workflows"
+    packages = [set(next(x for x in (flows / f).read_text().splitlines() if "--no-install-recommends" in x and "ffmpeg" in x)
+                    .split("--no-install-recommends")[1].split(">")[0].split()) for f in ("build-now.yml", "failure-replay.yml")]
+    assert packages[0] <= packages[1]
+
+
+def test_a_card_made_without_a_builds_tools_is_nothing_to_compare_with():
+    wrong = {k: v for k, v in card("earlier", True).items() if k != "tools"}
+    assert card("other", False, wrong)["worse"] == [] and card("other", False, card("earlier", True))["worse"] == [ROW["id"]]
