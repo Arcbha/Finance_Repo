@@ -89,6 +89,8 @@ def facts(slug):
     if not p.exists() and (folder(slug) / "notes.md").exists():
         fact_pack.parse(slug)
     rows = json.loads(p.read_text()).get("facts", []) if p.exists() else []
+    texts = fact_pack.source_texts(slug)
+    rows = [clear_copy.own_reason(dict(r), texts) for r in rows]
     pack = {r["id"]: r for r in fact_pack.plain_rows(rows) if r.get("id")}      # a pack saved before E-198 still says basis points
     return {**market_rows(slug, pack), **pack}
 
@@ -390,6 +392,18 @@ def check_all(spec, nums, pack, allowed):
             for n, t in edition.unexplained(sl):
                 if n in nums:
                     bad.setdefault(n, []).append(f"explain {t} at first use, in the sentence that uses it, or write it in plain words")
+            for n in nums:                              # Lupin's third run paid for the cover call and then stopped on this (E-317)
+                s = sl[n - 1]
+                if n > 1 and s.get("type") != "end" and s.get("who") and not edition.group_named(edition.norm(s["who"]), s):
+                    bad.setdefault(n, []).append(f"name the affected group ({s['who']}) in a sentence of the body: the heading and dek leave it out")
+                if n > 1 and s.get("type") != "end" and s.get("fact"):
+                    bad.setdefault(n, []).extend(x.split(": ", 1)[1] for x in edition.copy_errors(n, s) if "advice or certainty" in x)
+        import claims
+        import fact_pack
+        articles = list(fact_pack.source_texts(spec["slug"]).values())
+        for n in nums:
+            bad.setdefault(n, []).extend(claims.stronger(sl[n - 1], articles))
+        bad = {n: p for n, p in bad.items() if p}
     return bad
 
 
@@ -1029,6 +1043,11 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
             if shorten(spec, n, lambda n=n: check_all(spec, ours, pack, allowed).get(n)):       # only too long: code cuts it, no call
                 save(slug, spec)
                 todo.remove(n)
+        fails = {n: fails[n] for n in todo}
+        if todo and clear_copy.on(slug):            # the call is made anyway: what the reader would stumble on elsewhere goes with it (E-317)
+            for n, p in clear_copy.read(spec["slides"], pack, ours, slug).items():
+                fails[n] = [*fails.get(n, []), *p]
+            todo = sorted(fails)
         for n in todo:
             print(f"slide {n} is written again: {fails[n][0]}")
     if not todo:
