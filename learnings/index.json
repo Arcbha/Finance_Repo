@@ -1,10 +1,9 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 1,
   "CLOSED": 25,
   "DEFERRED": 6,
-  "IMPLEMENTED": 4,
+  "IMPLEMENTED": 5,
   "REVIEWED": 1,
   "WITHDRAWN": 1
  },
@@ -1825,17 +1824,18 @@
    "title": "The length correction strips the explanations that the first draft had",
    "area": "engine/slide_build.py",
    "priority": "P1",
-   "status": "ACCEPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ACCEPTED",
    "reason": "All three points of the reopening are right and fixed as proposed, in PR 699, not merged yet",
    "prs": [
-    695
+    695,
+    699
    ],
-   "outcome": "No paid build has met it yet",
+   "outcome": "No paid build has used it yet",
    "related": null,
    "submitted_at": "2026-12-25T20:01:06+00:00",
-   "updated_at": "2026-12-25T21:12:18+00:00",
+   "updated_at": "2026-12-25T21:38:08+00:00",
    "revision": 2,
    "key": "3dfc819da29eee72",
    "files": {
@@ -1878,6 +1878,11 @@
     {
      "status": "ACCEPTED",
      "at": "2026-12-25T21:12:18+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-25T21:38:08+00:00",
      "by": "account-1"
     }
    ]

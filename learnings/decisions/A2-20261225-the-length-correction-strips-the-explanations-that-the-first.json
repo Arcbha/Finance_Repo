@@ -39,6 +39,16 @@
    "reason": "All three points of the reopening are right and fixed as proposed, in PR 699, not merged yet",
    "finding_commit": "9e6db3d8e99367fae7d9fc69cbf335320a78efa0",
    "reproduced": "Read in slide_build.py on main; two new tests"
+  },
+  {
+   "at": "2026-12-25T21:38:08+00:00",
+   "status": "IMPLEMENTED",
+   "key": "3dfc819da29eee72",
+   "reason": "The three points of the reopening are fixed as proposed, with two tests",
+   "finding_commit": "e6331bfaa6c845c162c81228d74ab6e2a5550d90",
+   "pr": "699",
+   "commit": "2a57adc0",
+   "outcome": "No paid build has used it yet"
   }
  ]
 }
