@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-code-can-leave-a-table-without-an-amount-and-nothing-sees-a",
+ "history": [
+  {
+   "at": "2026-12-25T21:04:24+00:00",
+   "status": "VERIFIED",
+   "main_commit": "b911669a33510cbbb9b7037e1d99a78416901d9b",
+   "reason": "Replay of 20 builds with their actual saved answers, before and after PR 695. evening-2026-12-21-v5 slide 2 now keeps the row 'Total, 72.6 billion dollars'; its table had no amount before. The finished slides of the other 19 builds are unchanged, and no true line is newly refused in 253 finished slides and 142 writer answers. Number of writer calls equal in 19 builds; the 20th asks for one more, only because its saved reply is a table where the new code wants a sentence. Measured token saving: none. No paid build has met it yet.",
+   "after": 3
+  }
+ ]
+}
