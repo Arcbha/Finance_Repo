@@ -164,7 +164,11 @@ def fix(slug):
         done.append("acronyms from the facts: " + ", ".join(new))
     if grammar.applies(slug, spec) and spec.get("slides"):
         import slide_build
-        done += slide_build.plain_terms(slug, spec, slide_build.facts(slug), slide_build.layouts())
+        pack = slide_build.facts(slug)
+        done += slide_build.plain_terms(slug, spec, pack, slide_build.layouts())
+        # words written before engine/claims.py was there reach the render as they are: what code can put right never stops it (E-291)
+        import claims
+        done += claims.saved(spec, pack, lambda n: not slide_build.check_all(spec, [n], pack, slide_build.layouts()))
     extra = spec.get("acronyms", ())
 
     def recap(text, extra):

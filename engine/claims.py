@@ -245,6 +245,15 @@ def add_condition(spec, pack, fine):
     return 0
 
 
+def saved(spec, pack, fine):
+    """a post whose words are written: its wrong distances and its missing condition put right → [what changed]"""
+    slides = spec["slides"]
+    out = [f"slide {n}: {x}" for n, s in enumerate(slides[:-1], 1) if n > 1 for x in set_right(s, pack)]
+    if any(s.get("builtBy") == "slide_build" for s in slides) and (n := add_condition(spec, pack, fine)):
+        out.append(f"slide {n}: what the deal still needs, in the source's words")
+    return out
+
+
 def field_text(v):
     return "\n".join(" ".join(str(x) for x in (i.values() if isinstance(i, dict) else [i]) if x) for i in v) if isinstance(v, list) else str(v or "")
 

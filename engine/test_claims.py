@@ -85,3 +85,11 @@ def test_the_plans_own_line_is_put_right_by_code():
     assert claims.set_right(s, {"F02": {"text": METAL[0]}})
     assert "around 35% below June's ₹538 high" in s["dek"] == s["lockedCopy"]["dek"] and s["fact"].endswith("₹538 35%")
     assert not claims.set_right(s, {"F02": {"text": METAL[0]}})
+
+
+def test_a_saved_post_is_put_right_before_the_render():
+    """midday-2026-12-19-v2 stood at its repair with "30%" in a locked line: the render would have stopped on it first"""
+    spec = {"slides": [{"title": "x"}, {"cite": "F03", "heading": "Acme Metal falls", "dek": "It is 30% below its ₹538 high."}, {"heading": "Follow"}]}
+    pack = {"F02": {"text": METAL[0]}, "F03": {"text": "Acme Metal is below its high of ₹538."}}
+    assert claims.saved(spec, pack, lambda n: True) and "35% below" in spec["slides"][1]["dek"]
+    assert not claims.saved(spec, pack, lambda n: True)
