@@ -3117,6 +3117,12 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: a group of people is moved to `deep.group` by code and is never a company name. A post about one company names that one; a sector post still names those its facts give.
 - Check: engine/test_group_is_no_company.py.
 
+## E-419 · 2026-12-26 · True facts about a SEBI rule were dropped by the new owner check
+- Symptom: since E-410, "the minimum number of allottees in an SME IPO rises from 200 to 500" and three more true facts of premarket-2026-12-22 and premarket-2026-12-23-v9 were refused (Account 2). They stood in facts saved in earlier versions of those posts, which the check had not been tried on.
+- Cause: a sentence that states a rule rarely repeats the regulator. It names "IPO", "SME", "QIP" or the news agency, and those counted as the owner of the figure.
+- Rule: letters that one of the post's articles gives to common words name nobody, and neither does the agency in "as per the ANI report".
+- Check: engine/test_owner_holes.py (`test_letters_for_common_words_do_not_take_a_rule_from_the_regulator`).
+
 ## E-402 · 2026-12-26 · The reader and the desk asked for opposite things
 - Symptom: on slide 4 of postmarket-2026-12-16-v2 the reader stopped at "Oil and US bond yields rebounded", code dropped the line, the desk asked for it back, and the next look began again: seven attempts. The review's "Its price falls when yields rise" was refused as no explanation of a yield, though the reader had asked for exactly that.
 - Rule: a point the desk once refused the slide for lacking is never dropped for failing the reader; the review's new wording of it is printed. A yield is explained by what it does to the price in the order "price falls when yields rise"; the bare "Yields rise when prices fall" is not enough.
