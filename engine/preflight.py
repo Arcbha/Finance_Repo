@@ -145,11 +145,44 @@ def set_again(slug, fixed):
     return "" if not r.returncode or "nothing to compose" in said else said[-200:]
 
 
-def fix(slug):
-    """the mechanical fixes, in place; returns what changed (one line each)"""
+def structure_lines(slug, spec=None):
+    """the notes' HOOK and REHOOK lines name what the slides print now → what changed. A repair round needs it too: the review's own words
+    took the rehook off a slide, the map still named it, and the whole repair was taken back (evening-2026-12-21-v5, E-399)"""
     import difflib
     import grammar
     import script_check
+    d = ROOT / "studio/carousels" / slug
+    np_, cj, done = d / "notes.md", d / "carousel.json", []
+    if not np_.exists() or spec is None and not cj.exists():
+        return []
+    spec = spec if spec is not None else json.loads(cj.read_text())
+    notes = np_.read_text()
+    said = " ".join(public_text(sl) for sl in spec.get("slides") or []).replace("*", "")
+    # line by line: a headline has no full stop, and joined to the paragraph under it the map named a sentence no slide prints (E-193)
+    sentences = [x.strip() for sl in spec.get("slides") or [] for line in grammar.words_of(sl)
+                 for x in re.split(r"(?<=[.!?])\s+|\n", line.replace("*", "")) if len(x.strip()) > 12]
+    sn = script_check._norm(said)
+    for k in ("HOOK", "REHOOK 1", "REHOOK 2"):
+        m = re.search(rf"^({k}\b[^:\n]*:\s*)(.+)$", notes, re.M)
+        if not m or script_check._norm(m.group(2).strip('"“”')) in sn:
+            continue
+        best = max(sentences, key=lambda x: difflib.SequenceMatcher(None, x.lower(), m.group(2).lower()).ratio(), default="")
+        if best and difflib.SequenceMatcher(None, best.lower(), m.group(2).lower()).ratio() >= 0.55:
+            notes = notes[:m.start(2)] + best + notes[m.end(2):]
+            done.append(f"notes.md {k}: now the slide's own sentence “{best[:50]}”")
+        elif k != "HOOK" and spec.get("plannedBy") == "editorial-coordinator" and (own_line := turn_line(spec, k)):
+            # the plan's rehook sentence was on the slide until the slide-words call rewrote that slide (test 15's saved work,
+            # rehearsed 2026-12-23): the map names the line that now stands in its place
+            notes = notes[:m.start(2)] + own_line + notes[m.end(2):]
+            done.append(f"notes.md {k}: now the turn printed on the slides “{own_line[:50]}”")
+    if notes != np_.read_text():
+        np_.write_text(notes)
+    return done
+
+
+def fix(slug):
+    """the mechanical fixes, in place; returns what changed (one line each)"""
+    import grammar
     d = ROOT / "studio/carousels" / slug
     cj = d / "carousel.json"
     if not cj.exists():
@@ -215,30 +248,7 @@ def fix(slug):
             done.append("slide 1 fact: now holds " + ", ".join(got))
     if done:
         cj.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
-    np_ = d / "notes.md"
-    if np_.exists():
-        notes = np_.read_text()
-        said = " ".join(public_text(sl) for sl in spec.get("slides") or []).replace("*", "")
-        # line by line: a headline has no full stop, and joined to the paragraph under it the map named a sentence no slide prints (E-193)
-        sentences = [x.strip() for sl in spec.get("slides") or [] for line in grammar.words_of(sl)
-                     for x in re.split(r"(?<=[.!?])\s+|\n", line.replace("*", "")) if len(x.strip()) > 12]
-        sn = script_check._norm(said)
-        for k in ("HOOK", "REHOOK 1", "REHOOK 2"):
-            m = re.search(rf"^({k}\b[^:\n]*:\s*)(.+)$", notes, re.M)
-            if not m or script_check._norm(m.group(2).strip('"“”')) in sn:
-                continue
-            best = max(sentences, key=lambda x: difflib.SequenceMatcher(None, x.lower(), m.group(2).lower()).ratio(), default="")
-            if best and difflib.SequenceMatcher(None, best.lower(), m.group(2).lower()).ratio() >= 0.55:
-                notes = notes[:m.start(2)] + best + notes[m.end(2):]
-                done.append(f"notes.md {k}: now the slide's own sentence “{best[:50]}”")
-            elif k != "HOOK" and spec.get("plannedBy") == "editorial-coordinator" and (own_line := turn_line(spec, k)):
-                # the plan's rehook sentence was on the slide until the slide-words call rewrote that slide (test 15's saved work,
-                # rehearsed 2026-12-23): the map names the line that now stands in its place
-                notes = notes[:m.start(2)] + own_line + notes[m.end(2):]
-                done.append(f"notes.md {k}: now the turn printed on the slides “{own_line[:50]}”")
-        if notes != np_.read_text():
-            np_.write_text(notes)
-    return done
+    return done + structure_lines(slug, spec)
 
 
 def visual(slug):
