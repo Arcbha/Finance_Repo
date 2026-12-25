@@ -2772,3 +2772,10 @@ look A was all that was left.
 - Symptom: Vedanta (midday-2026-12-19-v2) finished needs-repair although the review had written both open lines. The table entry "Stock joining FTSE indices" was dropped, because a repair could change a row's name only. The explanation of face value made slide 5 one word too long, and code cut exactly that sentence off again. Both counted as fixed; two looks (about 20,700 tokens) judged the same words.
 - Rule: a repair that leaves the printed words as they were is refused and goes to the writer with the reason. A table entry without a figure may be reworded; one with a figure stays the fact's.
 - Check: engine/test_repair_round.py (`test_words_cut_back_to_the_old_ones_are_no_repair`, `test_a_table_entry_in_words_can_be_said_more_clearly_and_a_figure_stays_the_facts`).
+
+## E-360 · 2026-12-25 · A stand-in clip's fault counted as an earlier stop
+
+- **Symptom:** the scorecard filed a build that had ended at the review as "now stopped earlier, free", because the replay's stand-in cover clip moved under the words.
+- **Cause:** a replay has no paid clip; only a build that had itself stopped at the clip was treated so.
+- **Rule:** a replay that stops at the clip says nothing about the post: no fair replay.
+- **Check:** `engine/test_replay_history.py`.

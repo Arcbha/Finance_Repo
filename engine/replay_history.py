@@ -231,7 +231,7 @@ def judge(row, failed, lines):
         return "outage" if row["outage"] else "cleared"
     if any(UNSAVED.search(x) for x in lines):
         return "unsaved"
-    if any(UNREAD.search(x) for x in lines) and not UNREAD.search(row["cause"]) or failed == row["stage"] == "loop":
+    if any(UNREAD.search(x) for x in lines) and not UNREAD.search(row["cause"]) or failed == "loop":
         return "untested"                             # the stand-in stopped it, not the engine (E-325)
     if failed == "review":
         return "review"
