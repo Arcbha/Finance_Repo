@@ -7,6 +7,13 @@
    "key": "47121bd7585c7ee7",
    "reason": "Sent to the thread: Optimise Sol, Sonnet and Opus usage",
    "finding_commit": "27332e0d12d8f4908c7a4a1b14297ef8c466d4cc"
+  },
+  {
+   "at": "2026-12-25T19:59:46+00:00",
+   "status": "ACCEPTED",
+   "key": "47121bd7585c7ee7",
+   "reason": "Under test in the thread that owns rehearse.py; not merged yet",
+   "finding_commit": "0053134308379cd42aa0f902cbf06305ae772d5a"
   }
  ]
 }
