@@ -98,3 +98,40 @@ def test_the_reviewer_is_not_told_a_nearby_line_is_the_cause(monkeypatch):
     monkeypatch.setattr(clear_copy, "pack_rows", lambda slug: [row])
     monkeypatch.setattr(fact_pack, "source_texts", lambda slug: {"S01": page})
     assert [x.strip().split(":")[0] for x in cold_read.desk_context("x")["F01"]] == ["background"]
+
+
+def test_a_true_line_in_other_words_is_no_promise():
+    """Lupin's fourth run stopped on the first line, which the article backs (E-318)"""
+    page = LUPIN + " Following the divestment, Lupin will continue to serve the Brazilian market through a dedicated local affiliate."
+    assert not found("Brazilian customers will still be served through a separate local company after the sale.", page)
+    assert not found("After the divestment, Lupin will keep serving the Brazilian market through a dedicated local affiliate.", page)
+    assert found("Brazilian customers keep their supply.", page)
+
+
+VOTE = "# Merger vote\n2026-12-20\n\nShareholders approved the merger with 92% of votes. Investors cheered the plan and the stock rose 4%."
+
+
+@pytest.mark.parametrize("line, article, wrong", [
+    ("Shareholders in Lupin Ltd back a sale of its Brazilian arm.", LUPIN, True),
+    ("Investors welcomed the Brazilian sale.", LUPIN, True),
+    ("Shareholders backed the merger.", VOTE, False),
+    ("Investors cheered the plan.", VOTE, False),
+    ("Shareholders rejected the merger.", VOTE, True),
+    ("Shareholders give up a business Lupin has owned since 2015.", LUPIN, False),
+    ("The bank backs its customers.", BANK, False),
+])
+def test_the_group_decides_only_what_the_article_says_it_decided(line, article, wrong):
+    assert any("decide or react" in x for x in found(line, article)) is wrong
+
+
+def test_code_settles_an_unbacked_line_without_another_call():
+    s = {"block": "para", "copy": ["Lupin has agreed to sell its Brazilian subsidiary. Brazilian customers keep their supply."]}
+    assert claims.settle(s, [LUPIN]) and s["copy"] == ["Lupin has agreed to sell its Brazilian subsidiary."]
+    s = {"block": "para", "copy": ["Shareholders in Lupin Ltd back a sale of its Brazilian arm to Biolab Farma."]}
+    assert claims.settle(s, [LUPIN]) and s["copy"] == ["Shareholders in Lupin Ltd see a sale of its Brazilian arm to Biolab Farma."]
+    s = {"block": "para", "copy": ["Biolab Farma is owned by Biolab & Co, so Lupin agreed to sell its Brazilian subsidiary."]}
+    assert claims.settle(s, [LUPIN]) and s["copy"] == ["Biolab Farma is owned by Biolab & Co. Lupin agreed to sell its Brazilian subsidiary."]
+    s = {"block": "para", "copy": ["Brazilian customers keep their supply."]}
+    assert claims.settle(s, [LUPIN], "Lupin has agreed to sell its Brazilian subsidiary") and s["copy"] == ["Lupin has agreed to sell its Brazilian subsidiary."]
+    good = {"block": "para", "copy": ["Lupin has agreed to sell its Brazilian subsidiary."]}
+    assert claims.settle(good, [LUPIN]) == [] and good["copy"] == ["Lupin has agreed to sell its Brazilian subsidiary."]
