@@ -311,6 +311,45 @@ def set_right(s, pack):
     return out
 
 
+# ------------------------------------------------------------------ who stands behind a company, told once
+DESCRIBED_BY = re.compile(r"(?<![\w-])(?<!\b[Aa] )(?<!\b[Aa]n )(?<!\b[Tt]he )([A-Z][\w&.’']*(?: [A-Z][\w&.’']*)?-(?:backed|owned|led|controlled|promoted|based|headquartered|listed)) (?=([A-Z][\w&’']+))")
+STUTTER = re.compile(r"\b([A-Z][\w&]+)-(?:backed|owned|led|controlled|promoted) (?=\1\b)")
+
+
+def described_once(spec, todo=None):
+    """"EQT-backed Straive" stood in every headline and most deks of one post, although the name alone is enough once a slide has said who
+    backs it (E-408): the cover and the first inner slide keep the description, later slides print the name → [what changed]"""
+    slides, met, out = spec.get("slides") or [], set(), []
+
+    def told(text, n):
+        def drop(m):
+            pair = (m[1], m[2])
+            if n == 1 or pair not in met:
+                if n > 1:
+                    met.add(pair)
+                return m[0]
+            return ""
+        return DESCRIBED_BY.sub(drop, STUTTER.sub("", text))
+
+    for n, s in enumerate(slides, 1):
+        if not isinstance(s, dict):
+            continue
+        fine, before = todo is None or n in todo, len(out)
+        for box, k in [(s, k) for k in ("heading", "title", "dek") if isinstance(s.get(k), str)] + [
+                (s[k], i) for k in ("copy", "bullets", "items") if isinstance(s.get(k), list) for i, x in enumerate(s[k]) if isinstance(x, str)]:
+            new = told(box[k], n)                       # read on every slide, so an untouched slide still counts as the first telling
+            if new == box[k] or not fine:
+                continue
+            out.append(f"slide {n}: “{box[k]}” now reads “{new}”")
+            box[k] = new
+            if box is s and (s.get("lockedCopy") or {}).get(k):
+                s["lockedCopy"][k] = new
+        if len(out) > before:                           # the plan's own notes on the slide name the same people as the lines it prints
+            s.update({k: DESCRIBED_BY.sub("", s[k]) for k in ("who", "openLine") if isinstance(s.get(k), str)
+                      and s[k] not in " ".join(str(s.get(f) or "") for f in ("heading", "dek", "copy"))})
+    return out
+
+
 # ------------------------------------------------------------------ what a deal still needs
 DEAL = re.compile(r"(?i)\b(?:sell(?:s|ing)?\b[^.;]{0,60}?\b(?:subsidiary|arm|unit|division|stake)|agree[ds]? (?:on \d{1,2} \w+(?: \d{4})? )?to (?:buy|acquire|sell|merge|take)|to (?:buy|acquire|merge)|acquisition|acquir\w+|merger|share purchase agreement|stake sale|takeover|demerger)\b")
 NEEDS = re.compile(r"(?i)\b(?:subject to|conditional (?:on|upon)|pending|awaits?|awaiting|needs?|requires?)\b[^.;]{0,120}?\b(?:approvals?|clearances?|closing conditions|conditions precedent|authori[sz]ations?|"

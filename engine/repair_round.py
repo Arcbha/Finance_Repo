@@ -703,6 +703,8 @@ def review_findings(d, spec, export=""):
                 # the desk kept a confirmed figure in its own new line: it was the old line that told it wrongly. "are down 33%" in the desk's
                 # words was refused for the 33% it had marked under them (test 55, E-308). Its fix above stands as this slide's finding
                 continue
+            if not fig and gone_with_its_fix(slide(n), n, str(f.get("figure") or ""), desk.get("fixes")):
+                continue
             ok = n != 1 and words_owner(d, spec, n) == "copy" and editable(slide(n), fig)
             out.append(finding("copy" if ok else "facts", f"desk: {f.get('figure')} has no confirmed fact: remove it", n, fig if ok else ()))
     fresh = sameness.house_end(rec.get("freshness") if isinstance(rec.get("freshness"), dict) else {}, spec)
@@ -1441,6 +1443,22 @@ def only_told_above(why, s):
 def group_named_here(s, dek, who):
     import edition
     return edition.group_named(edition.norm(who), {**s, "dek": dek})
+
+
+def gone_with_its_fix(s, n, figure, fixes):
+    """the desk refuses "six to eight months" and gives, in the same answer, the slide's new lines without it. The refusal was sent to the
+    facts, where nothing can be done about it, and the build stopped although the desk's own fix settles it (E-409)"""
+    said = lambda v: " ".join(str(v).lower().split())  # noqa: E731
+    given = {}
+    for x in fixes or []:
+        if isinstance(x, dict) and x.get("slide") == n and isinstance(x.get("set"), dict):
+            given.update(x["set"])
+    if not given or not figure.strip() or not isinstance(s, dict):
+        return False
+    after = {**{k: s.get(k) for k in ("kicker", "heading", "title", "dek", "rows", "items", "bullets", "copy", "caption")}, **given}
+    if "body" in given:                                              # the review calls a slide's body block "body", whatever its kind
+        after.update({k: None for k in ("rows", "items", "bullets", "copy")})
+    return said(figure) in said(s) and said(figure) not in said(after)
 
 
 def group_told(spec, n, who):
