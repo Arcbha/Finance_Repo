@@ -89,6 +89,8 @@ CASES = {
     "R71": "code's record-date wording keeps the company and the affected group of the sentence it replaces",
     "R72": "a price on a day the market was shut is put on the session that was meant, or held",
     "R73": "an old failure counts as cleared only when the engine passes it, never because of a stand-in or an outage",
+    "R74": "the words step refuses what the dry run would, and a pledge or an unchanged rate is no promise",
+    "R75": "a range, a firm's name and a replaced fact keep the meaning the article gives them",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -182,6 +184,11 @@ KNOWN = {
     "R72": ["test_session_day.py::test_a_close_on_a_holiday_gets_the_session_that_was_meant", "test_session_day.py::test_a_day_the_calendar_cannot_settle_is_held",
             "test_session_day.py::test_the_fact_table_prints_the_right_day", "test_session_day.py::test_a_true_day_and_any_other_date_stay"],
     "R73": ["test_replay_history.py::test_a_build_is_judged_on_its_own_words", "test_replay_history.py::test_a_stand_in_is_never_counted_as_a_repair_or_a_new_fault", "test_replay_history.py::test_a_replay_that_broke_is_no_result"],
+    "R74": ["test_words_match_dry_run.py::test_a_group_no_line_names_goes_back_to_the_writer", "test_words_match_dry_run.py::test_an_open_dek_is_held_to_the_dry_runs_rules",
+            "test_words_match_dry_run.py::test_the_writer_is_not_asked_to_change_a_locked_dek", "test_assurance.py::test_a_rate_left_alone_and_a_pledge_are_no_promise"],
+    "R75": ["test_range_as_written.py::test_a_range_is_read_as_its_fact_stores_it", "test_range_as_written.py::test_another_range_is_still_refused",
+            "test_speaker_with_ampersand.py::test_a_named_speaker_is_found_anywhere_in_the_article", "test_fact_own_day.py::test_a_replacement_keeps_the_facts_own_date",
+            "test_fact_own_day.py::test_a_close_sentence_may_still_stand_in_without_the_date"],
 }
 
 

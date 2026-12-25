@@ -417,8 +417,8 @@ def patch_plan(previous, part):
 
 
 def parse(text):
-    from fig_meaning import rupees
-    text = rupees(text)
+    from fig_meaning import ranges, rupees
+    text = ranges(rupees(text))              # a fact's "15-20%" is stored as "15% to 20%": the plan's own "15-20%" was refused (E-220 left it out)
     if "{" not in text:
         raise ValueError("no JSON in the reply")
     try:

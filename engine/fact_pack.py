@@ -492,7 +492,7 @@ def sentences(source):
     return [x.strip() for x in re.split(r"(?<!\bRs\.)(?<!\bNo\.)(?<!\bvs\.)(?<!\bDr\.)(?<!\bMr\.)(?<!\bMs\.)(?<!\bU\.S\.)(?<!\bLtd\.)(?<!\bInc\.)(?<!\bCo\.)(?<=[.!?])\s+|\n+", source) if x.strip()]
 
 
-SPEAKER = re.compile(r"^((?:[A-Z][\w&.-]*\s+){1,4})(?:said|says|noted|notes|believes|expects|sees)\b")
+SPEAKER = re.compile(r"^((?:[A-Z][\w&.-]*\s+(?:(?:&|and|of)\s+)?){1,5})(?:said|says|noted|notes|believes|expects|sees)\b")
 
 
 def same_order(who, passage, title):
@@ -589,6 +589,7 @@ def own_words(text, source, used):
     tells it (that would put one fact on two slides). "" when there is none: the fact stays held. Every sentence of an article is
     supported by it, so a wording never stops a post again, and a false claim is replaced by what the article says (E-315)"""
     want, who = content(text), {w.lower() for w in names(text)}
+    figures = set(re.findall(r"\d+(?:[.,]\d+)*", text))                  # a sentence without the fact's own figure or date has to hold more of it
     best = (0, "")
     for x in sentences(source)[2 if source.startswith("# ") else 0:]:
         x = re.sub(r"^(?:[A-Z]{4,}[A-Z ,]*: |(?:However|Meanwhile|Also|But|And|Separately),? )", "", x)      # a dateline, a link to the line before
@@ -596,9 +597,12 @@ def own_words(text, source, used):
         mine = content(x)
         if not 7 <= len(x.split()) <= 45 or not names(x[1:]) or x.count("“") != x.count("”") or x.count('"') % 2 or not x.endswith((".", "”", '"')):
             continue
+        held = len(want & mine) / max(1, len(want))
+        if held < 0.6 and figures - set(re.findall(r"\d+(?:[.,]\d+)*", x)):
+            continue
         if ALONE.search(x) or GLUED.search(x) or not who & {w.lower() for w in names(x)} or any(len(mine & content(u)) >= 0.6 * min(len(mine), len(content(u)) or 1) for u in used):
             continue
-        best = max(best, (len(want & mine) / max(1, len(want)), x))
+        best = max(best, (held, x))
     return best[1] if best[0] >= 0.5 else ""
 
 
