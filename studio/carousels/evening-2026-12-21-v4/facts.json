@@ -1,0 +1,137 @@
+{
+ "slug": "evening-2026-12-21-v4",
+ "at": "2026-12-25T18:21:26",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "Pernod Ricard India, the Indian subsidiary of French spirits major Pernod Ricard, has filed its draft IPO papers confidentially with Sebi, as well as stock exchanges BSE and NSE, for a proposed mainboard initial public offering, according to a newspaper advertisement published by the company.",
+   "who": "Indian retail investors tracking new listings",
+   "sources": [
+    "S01"
+   ],
+   "background": "Pernod Ricard India is the local arm of French spirits group Pernod Ricard and makes Absolut Vodka and Jameson whiskey.",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F02",
+   "text": "Pernod Ricard's India unit might raise as much as $1 billion entirely through an offer for sale by the French parent, according to a report published last week.",
+   "who": "Investors weighing the size of the Pernod Ricard India IPO",
+   "sources": [
+    "S01"
+   ],
+   "background": "An offer for sale means selling shareholders, not the company, receive the IPO proceeds.",
+   "figures": [
+    "1billion"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "Pernod Ricard has operated in India for more than 30 years and employs more than 1,300 people.",
+   "who": "Investors assessing the scale of Pernod Ricard's Indian business",
+   "sources": [
+    "S01"
+   ],
+   "background": "Pernod Ricard is a French spirits major whose Indian unit sells whisky, vodka and premium international spirits.",
+   "figures": [
+    "1300",
+    "30"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F04",
+   "text": "Pernod Ricard in India sells 32 brands, including Royal Stag, Blenders Pride, Imperial Blue, 100 Pipers, Chivas Regal, Jameson and Absolut, and has a production network comprising 20 sites, according to its website.",
+   "who": "Investors reviewing the company's brand portfolio and manufacturing footprint",
+   "sources": [
+    "S01"
+   ],
+   "background": "Pernod Ricard India is the Indian subsidiary of French spirits major Pernod Ricard, known for Absolut Vodka.",
+   "figures": [
+    "100",
+    "20",
+    "32"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F05",
+   "text": "Carlsberg India, a 100% subsidiary of Denmark's Carlsberg Group, is in the middle of an IPO that closes on 21 December 2026 and entirely comprises an offer for sale through which promoter South Asian Breweries will sell up to 8.64 crore equity shares, with the price band fixed at ₹404-425 per share.",
+   "who": "Investors comparing Pernod Ricard India's listing with a peer alcohol IPO",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "100%",
+    "404",
+    "425",
+    "8.64cr"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F06",
+   "text": "Three mainboard and three SME initial public offerings are scheduled to open in the week of 21 December 2026, collectively seeking to raise ₹4,089 crore, after seven mainboard and six SME IPOs raised a combined ₹8,600 crore last week.",
+   "who": "Investors tracking primary market supply around the Pernod Ricard India filing",
+   "sources": [
+    "S01"
+   ],
+   "compare": "The prior week, when Rs 8,600 crore was raised across 13 IPOs.",
+   "figures": [
+    "4089cr",
+    "8600cr"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  }
+ ],
+ "usage": {
+  "input_tokens": 1725,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 814,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}
