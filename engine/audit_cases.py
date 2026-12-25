@@ -91,6 +91,7 @@ CASES = {
     "R73": "an old failure counts as cleared only when the engine passes it, never because of a stand-in or an outage",
     "R74": "the words step refuses what the dry run would, and a pledge or an unchanged rate is no promise",
     "R75": "a range, a firm's name and a replaced fact keep the meaning the article gives them",
+    "R76": "what a reader keeps in mind is no promise of the company",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -189,6 +190,7 @@ KNOWN = {
     "R75": ["test_range_as_written.py::test_a_range_is_read_as_its_fact_stores_it", "test_range_as_written.py::test_another_range_is_still_refused",
             "test_speaker_with_ampersand.py::test_a_named_speaker_is_found_anywhere_in_the_article", "test_fact_own_day.py::test_a_replacement_keeps_the_facts_own_date",
             "test_fact_own_day.py::test_a_close_sentence_may_still_stand_in_without_the_date"],
+    "R76": ["test_assurance.py::test_what_a_reader_keeps_in_mind_is_no_promise"],
 }
 
 

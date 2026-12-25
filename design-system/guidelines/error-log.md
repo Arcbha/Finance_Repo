@@ -2725,6 +2725,13 @@ look A was all that was left.
 - **Rule:** a build's stop is the last stage its record says failed.
 - **Check:** `engine/test_replay_history.py`, test_the_stop_is_where_the_build_ended.
 
+## E-329 · 2026-12-25 · "Keep in mind" read as a promise
+
+- **Symptom:** the replay refused "which is the figure owners keep in mind" as a line that promises more than its article.
+- **Cause:** the promise check takes any "keep" for a company's assurance; there it is the reader's attention.
+- **Rule:** keeping something in mind, in view, in focus, an eye on it or track of it promises nothing.
+- **Check:** `claims.HEED`; `engine/test_assurance.py`, replay case R76.
+
 ## E-340 · 2026-12-25 · Finished lines that no later build would print, and code that broke its own rule
 - Symptom: gold loans (midday-2026-12-17-v2) ended with one reader question whose new line the review had written. It was refused by a rule fixed since, and every new request bought a whole new look instead. Vedanta (midday-2026-12-19-v2) had "33% since listing" put right by code as "For shareholders, the stock was down 33% this year.", which the render then refused.
 - Cause: `repair_round.take_up` only knew posts with a second round behind them. `claims.right_span` opened with the group, against `edition.FOR_GROUP`.

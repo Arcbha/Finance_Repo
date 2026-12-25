@@ -388,6 +388,9 @@ OPEN = re.compile(r"(?i)^\W*(?:watch|see|next|ask|check|track|if|will|can|does|d
 KEPT = re.compile(PROMISE.pattern + r"|(?i:\bcontinu\w*|\bmaintain\w*|\bcommit\w*|\bkept\b|\bheld\b|\bleft\b|\bretained\b)")
 # what a borrower hands over, not a promise: "government bonds as a guarantee", "a loan secured by property" (E-326)
 PLEDGE = re.compile(r"(?i)\bas (?:a |the |their )?(?:guarantee|security)\b|\bsecured (?:(?:by|against|on|with)\b|(?:loans?|debt|bonds?|credit|lending|lenders?|borrow\w*)\b)")
+# where a reader's attention goes, not a promise: "the figure owners keep in mind", "keeps the focus on margins" (E-329)
+HEED = re.compile(r"(?i)\bkeep(?:s|ing)?\s+(?:(?:[\w’'%₹.,-]+\s+){0,4}?in (?:mind|view|sight|focus)\b|(?:close )?(?:track|tabs|watch)\b|(?:an?|one|both|their|a close)\s+(?:close\s+)?eyes?\b|"
+                  r"(?:the |their |its )?(?:focus|spotlight|attention)\b)")
 SOME = re.compile(r"(?i)\b(?:select|some|certain|partly|partial\w*|limited)\b")
 SO = re.compile(r"(?i)[,;] (?:so|which is why|that is why|therefore)\s")
 
@@ -428,7 +431,7 @@ def stronger(s, articles):
             out.append(f"“{line[:80]}” lets {who.lower()} decide or react, and the article says nothing of it: name them as the people it affects")
         if OPEN.search(line) or clear_copy.is_gift(line):
             continue
-        plain = PLEDGE.sub(" ", line)
+        plain = HEED.sub(" ", PLEDGE.sub(" ", line))
         want = clear_copy.content(PROMISE.sub(" ", plain))
         if PROMISE.search(plain) and want:
             best = near(clear_copy.content(line), source)
