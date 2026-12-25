@@ -2581,3 +2581,9 @@ look A was all that was left.
 - Cause: E-312 took the article's own day off only at the end of a sentence, and the fact prompt itself asks for a date on every fact. "Sells its Brazilian arm" was not read as a deal, so the approval it still needs was not kept either.
 - Rule: the article's own day is taken off wherever it stands as a reporting date. The prompt says not to add it. The sale of a subsidiary, arm, unit, division or stake is a deal, and keeps the approval it still needs.
 - Check: engine/test_fact_own_day.py; both saved answers of story 1 now give 5 and 6 usable facts.
+
+## E-248 · 2026-12-25 · The planner never heard the rules its fixed lines are judged by
+- Symptom: of the 35 lines the fresh reader quoted as unclear in the four first reviews of 24-25 Dec (Belrise, post-market, gold loans, Vedanta), 24 were the plan's own headings and deks ("a thinner cushion", "a reprieve", no forecaster, 3% growth with no earlier rate, "Friday" with no date). Account 2, FIRST-PASS.md.
+- Cause: no later step may change a planned heading or dek, but "no figure of speech", "who made the forecast" and "of what, from what" were told only to the slide-words call; the session rule asked for "Friday's close" with no date.
+- Rule: the plan call hears those rules (clear_copy.PLAN_RULES); a slide naming the last session's weekday gives its date once; four glossary terms added. Account 2 patch 11, unchanged. Unproven until a fresh paid post's first review.
+- Check: engine/test_clear_copy.py (planner hears the rules).

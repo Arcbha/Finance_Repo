@@ -67,12 +67,19 @@ def last_session(slug):
     return market_gate.previous_market_day(date.fromisoformat(m[2])).strftime("%A")
 
 
+def session_date(slug):
+    """"18 December" of that weekday: a reader who opens the post later cannot place a bare "Friday" (first review, 2026-12-25)"""
+    import market_gate
+    day = market_gate.previous_market_day(date.fromisoformat(re.match(r"\w+-(\d{4}-\d{2}-\d{2})", str(slug))[1]))
+    return f"{day.day} {day:%B}"
+
+
 def rules(slug, facts):
     """the prompt lines for the events these facts hold"""
     text = " ".join(str(x) for x in facts)
     out = [line for _, when, line in EVENTS if re.search(when, text)]
     day = last_session(slug)
-    out += [SESSION.format(day=day)] if day else []
+    out += [SESSION.format(day=day) + f" Each slide that names that day gives its date once: \"{day}, {session_date(slug)}\"."] if day else []
     return "Wording of market events:\n" + "".join(f"- {x}\n" for x in out) if out else ""
 
 

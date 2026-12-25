@@ -189,3 +189,14 @@ def test_the_desk_reads_the_verified_background_the_writer_was_told_to_use(tmp_p
     assert "cheered the company's expansion into aerospace and defence" in text and "Never shown" not in text
     monkeypatch.setattr(cc, "on", lambda slug: False)
     assert "cheered" not in cold_read.desk_pack(d.name).read_text()
+
+
+def test_the_planner_hears_the_rules_its_locked_lines_are_judged_by():
+    """first reviews of 24-25 December: 24 of the 35 lines a reader could not follow were the plan's own headings and deks, which no later step
+    may change, while "no figure of speech" was told only to the slide-words call"""
+    import event_words
+    for rule in ("no figure of speech", "after the cover no question", "names who made it", "the level\n  before it", "has introduced it"):
+        assert rule in cc.PLAN_RULES, rule
+    assert '"Friday, 18 December"' in event_words.rules("midday-2026-12-19-v2", ["Shares closed lower"])
+    assert "Each slide that names that day" not in event_words.rules("postmarket-2026-12-21-v2", ["Shares closed lower"])
+    assert {"asset quality", "step-down subsidiary", "Overweight"} <= set(cc.terms())
