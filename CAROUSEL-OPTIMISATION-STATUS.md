@@ -2,9 +2,13 @@
 
 Plan: Archit's Account 1 brief (25 Dec 09:32 IST), on top of the Carousel Optimisation Plan (24 Dec). This file is the one backlog
 and the handoff. One editor: the "Optimise Sol, Sonnet and Opus usage" thread (primary); the midday thread ("Cut midday and
-evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-25 11:10 IST.
+evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-25 15:30 IST.
 
 ## Handoff (read first)
+
+- 25 Dec 15:30 IST: V1 story 1 (Lupin) at attempt 4, 60,406 tokens, about $0.002, no picture bought (log below). Main has 634, 637, 640,
+  642, 643, 644, 647; 646 (validation gate) next. Story 2 (Pernod) and 3 (post-market, 16 Dec if 18 Dec is thin) follow Lupin,
+  each after a free rehearsal of every later stage. Story 4 needs Monday's GIFT Nifty reading.
 
 - 25 Dec ~11:10 IST: main has PRs 620 (one-company %), 624 (Account 2 01–05), 626 (enrol stop), 627 (cover name, quarters), 628 (spend once).
 - Archit's 10:47 list: 1–3 with the leaks and midday threads (629 open: Vedanta parent name, quarters); 4, 5, 7 done (PR 628, rm-inbox 93).
@@ -50,7 +54,16 @@ evening post costs") and the leaks thread ("Find the next token and call leaks")
 | # | Story | Request | Engine | Result | Tokens | Change after it |
 |---|---|---|---|---|---|---|
 | 1.1 | midday-2026-12-20-v2 | build-20261225-113314 | a0e82a21 | failed at facts: 3 true facts with no figure held (", as of 20 December 2026" added by the call) | 1,756 DeepSeek | PR 632: E-311 (refused clip → still cover, checked first), E-312 (article's own day taken off before the look) |
-| 1.2 | midday-2026-12-20-v2 from facts | (midday thread) | PR 632 | running | | |
+| 1.2 | midday-2026-12-20-v2 from facts | build-20261225-114858 | PR 632 | failed at facts: a true fact held over the article's own year/weekday | 1,972 DeepSeek (3,728 over 1.1–1.2) | PR 636 (E-313), then PR 637 (E-314, E-315: support, not wording) |
+| 1.3 | midday-2026-12-20-v2 from facts | build-20261225-121401 | PRs 636, 637 | a GitHub set-up failure (technical wait, re-ran), then stopped at the free dry run: slide 2 named no affected group. Nothing bought | 50,590 (54,318 over 1.1–1.3) | PR 643 (midday thread: reviewer checks a why can be the fact's cause; Vedanta's Friday date passes); PR 634 (patch 10, claims.owner patch 13, E-322) |
+| 1.4 | midday-2026-12-20-v2 from slides, creative kept | build-20261225-150142 | PRs 634, 640, 643 | stopped at slide words after 3 DeepSeek calls, about $0.001, no picture: the new promise check refused a true line on slide 5; a false line ("Shareholders in Lupin Ltd back a sale") passed | 6,088 (60,406 over 1.1–1.4) | midday thread fixes both on the saved replies |
+
+Story 1 has used 4 attempts, so the 1.5-attempt average is already missed for V1. Merged during the window, each with free replay
+and full suite: 634 (leaks), 637 (midday), 640 (publish hold, E-246 class: premarket-2026-12-24 and every -vN of it stay unpublished),
+642 (key scan), 643 (midday), 644 (patches 11 and 09, stopped-chat restart E-248/E-249/E-330), 647 (seven-day log-only scheduler
+trial, 26 Dec – 1 Jan, ends 2 Jan). PR 646 (E-331): a test build of an edition not declared in `validation`, or missing any list,
+refuses to start before anything is bought; story 4 (premarket-2026-12-28-v2) was in no list and is now declared with story
+premarket-2026-12-17-v2's 20 lists. The words-only trial (leaks thread, $0.05 cap) is outside V1.
 
 ## Account 2 package (25 Dec 10:25 IST): decisions
 

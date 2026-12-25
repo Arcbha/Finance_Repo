@@ -2657,6 +2657,11 @@ look A was all that was left.
 - Cause: a fact's day was only compared with its article, never with the trading calendar.
 - Rule: a price closes, opens or moves only on a day the market traded, and never after its article came out. Where the article's own time shows which session had just ended, code puts that day in. Otherwise the fact is held ("market_shut").
 - Check: engine/test_session_day.py, case R72. On every article saved in the studio the rule changes no true sentence.
+## E-331 · 2026-12-25 · A validation story could start without its switches
+- Symptom: Account 2 found premarket-2026-12-28-v2 (V1 story 4) in none of the switch lists. engine/enrol.py copies settings only to a live date, never a -v2 copy, so the paid build would have run the old planner path.
+- Cause: being a validation story was a promise in the status file, not something the build checked. test_validation_set only checks the slugs already declared.
+- Rule: a test build of a carousel edition (controller_test, or a reason starting TEST BUILD, REHEARSAL or VALIDATION) starts only if its slug is declared in validation.slugs and is in every list validation.lists names for its kind. Otherwise studio_run.sh stops before any model call and names the missing lists. `validation_gate.py --add <slug>` declares a story with a declared sibling's switches. Live builds are untouched.
+- Check: engine/test_validation_gate.py. Every test build of an edition since the validation set began (24 Dec, 34 requests) passes; the 22–23 Dec ones, run before it, would have been stopped.
 ## E-316 · 2026-12-25 · A line beside the fact was called its cause
 - Symptom: November's inflation was put down to December's oil prices; Lupin's sale got "Lupin agreed to divest its Brazilian arm" as its own reason, and a slide then wrote "The buyer is a subsidiary, so Lupin agreed to divest". A deal also carried the article's own day as the day it was agreed.
 - Cause: a why was kept once the article held its words anywhere. Nobody asked whether the article gives it as the reason for this fact.
@@ -2669,3 +2674,9 @@ look A was all that was left.
 - Cause: the words step did not ask the dry run's group rule, and no check compared a promise with the article.
 - Rule: `slide_build.check_all` asks for the group (Account 2's patch 12; lists count too) and `claims.stronger` refuses a promise or a "so" the article does not back, before the cover call.
 - Check: engine/test_assurance.py. On every saved post with its articles only the three faulty Lupin slides are refused.
+
+## E-318 · 2026-12-25 · The new promise check refused a true line, and a false one passed beside it
+- Symptom: Lupin's fourth run stopped at the slide words. "Brazilian customers will still be served through a separate local company" was refused three times although the article backs it. Asked to name its affected group, slide 2 wrote "Shareholders in Lupin Ltd back a sale", which no article says, and passed.
+- Cause: "still" was read as a promise. The free rehearsal used words written by hand, so it never met the writer's own. Nothing asked whether the named group really decided or reacted.
+- Rule: "will still" and "will keep serving" are no promises. A group decides or reacts only when a sentence of the article says that group did (`claims.decided`). Code settles all three cases itself (`claims.settle`): the group "sees" the sale, a false "so" becomes two sentences, an unbacked promise goes. A redo does this before it asks anybody. A rehearsal of slide words replays the last paid answers, never hand-written ones.
+- Check: engine/test_assurance.py; the three saved answers of that run now pass after two rounds.

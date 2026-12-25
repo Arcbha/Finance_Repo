@@ -382,12 +382,31 @@ def forecast(s, rows):
 
 # ------------------------------------------------------------------ which quarter a figure is of
 PROMISE = re.compile(r"(?i)\b(?:keeps?(?! \w+ing\b)|retains?|(?:stays?|remains?) (?:safe|secure|protected|available|the same|unchanged|unaffected)|continues? to (?:get|receive|have)|"
-                     r"will (?:still|not lose|keep|always)|won['’]t (?:lose|change|be)|no (?:change|impact|disruption|effect|risk)|unaffected|unchanged|safe|secured?|protect(?:s|ed)|"
+                     r"will (?:not lose|keep(?! \w+ing\b)|always)|won['’]t (?:lose|change|be)|no (?:change|impact|disruption|effect|risk)|unaffected|unchanged|safe|secured?|protect(?:s|ed)|"
                      r"guarantee[ds]?|ensures?|assure[ds]?|always|never|without (?:any )?(?:risk|loss|disruption))\b")
 OPEN = re.compile(r"(?i)^\W*(?:watch|see|next|ask|check|track|if|will|can|does|do|is|are)\b|\bwhether\b|\?")
 KEPT = re.compile(PROMISE.pattern + r"|(?i:\bcontinu\w*|\bmaintain\w*|\bcommit\w*)")
 SOME = re.compile(r"(?i)\b(?:select|some|certain|partly|partial\w*|limited)\b")
 SO = re.compile(r"(?i)[,;] (?:so|which is why|that is why|therefore)\s")
+
+
+CROWD = r"(?:share|stock|unit|bond|policy)?holders|investors|customers|lenders|borrowers|depositors|employees|workers|farmers|patients|regulators?"
+# "shareholders back a sale" when no article speaks of a vote: the slide has to name its group, and a writer made it act (E-318)
+DECIDED = re.compile(rf"(?i)\b(?P<who>{CROWD})\b(?:\s+(?:in|of|at)(?:\s+[A-Z][\w&.-]*){{1,5}})?(?:\s+(?:have|has|had|also|now|already|will|are|is|were|was))*\s+"
+                     r"(?P<did>back(?:s|ed|ing)?|approv(?:e|es|ed|ing)|support(?:s|ed|ing)?|endors(?:e|es|ed|ing)|vot(?:e|es|ed|ing)|agree(?:s|d|ing)?|accept(?:s|ed|ing)?|"
+                     r"welcom(?:e|es|ed|ing)|cheer(?:s|ed|ing)?|reject(?:s|ed|ing)?|oppos(?:e|es|ed|ing)|demand(?:s|ed|ing)?)\b")
+SAME_DEED = (("back", "appro", "suppo", "endor", "vote", "votin", "agree", "accep"), ("welco", "cheer"), ("rejec", "oppos"), ("deman",))
+
+
+def decided(line, source):
+    """the group a line lets decide or react, when no sentence of the article says that group did"""
+    m = DECIDED.search(line)
+    if not m:
+        return ""
+    who, did = m["who"].lower().rstrip("s"), m["did"].lower()
+    deeds = next((d for d in SAME_DEED if any(did.startswith(x) for x in d)), (did[:5],))
+    said = any(who in x.lower() and any(re.search(rf"(?i)\b{d}", x) for d in deeds) for x in source)
+    return "" if said else m["who"]
 
 
 def stronger(s, articles):
@@ -403,6 +422,8 @@ def stronger(s, articles):
     near = lambda words, group: max(group, key=lambda x: len(words & clear_copy.content(x)), default="")  # noqa: E731
     out = []
     for line in (x for text in clear_copy.body(s) for x in fact_pack.sentences(str(text).replace("*", ""))):
+        if who := decided(line, source):
+            out.append(f"“{line[:80]}” lets {who.lower()} decide or react, and the article says nothing of it: name them as the people it affects")
         if OPEN.search(line) or clear_copy.is_gift(line):
             continue
         want = clear_copy.content(PROMISE.sub(" ", line))
@@ -423,6 +444,45 @@ def stronger(s, articles):
                            for p in pairs):
                     out.append(f"“{line[:80]}” gives a cause the article does not: tell the two apart, without “so”")
     return out
+
+
+def settle(s, articles, fact=""):
+    """what `stronger` refuses, put right without a call: the sentence goes when the body still says something, a false "so" becomes two
+    sentences, and a body of one such sentence gives way to its fact → [what was done]"""
+    import fact_pack
+    done, source = [], [x for a in articles for x in fact_pack.sentences(a)]
+
+    def seen(x):                        # "Shareholders in Lupin back a sale" → "see a sale": true whoever decided
+        m = DECIDED.search(x) if isinstance(x, str) and decided(x, source) else None
+        if not m or not re.match(r"\s+(?:an?|the|its|their|this)\b", x[m.end("did"):]) or m["did"].lower().endswith("ing"):
+            return x
+        done.append(f"“{x[:60]}” lets {m['who'].lower()} decide, so they see it instead")
+        return x[:m.start("did")] + ("saw" if m["did"].lower().endswith("ed") else "see") + x[m.end("did"):]
+    for k in ("copy", "bullets", "items"):
+        if isinstance(s.get(k), list):
+            s[k] = [seen(x) for x in s[k]]
+    if s.get("block") != "para" or not isinstance(s.get("copy"), list) or not all(isinstance(x, str) for x in s["copy"]) or not stronger(s, articles):
+        return done
+    judge = lambda x: stronger({"block": "para", "copy": [x]}, articles)  # noqa: E731
+    left = []
+    for x in (y for text in s["copy"] for y in fact_pack.sentences(text)):
+        if judge(x) and len(parts := SO.split(x, maxsplit=1)) == 2:
+            two = [parts[0].rstrip(" .") + ".", parts[1][:1].upper() + parts[1][1:]]
+            if not any(judge(y) for y in two):
+                left += two
+                done.append(f"“{x[:60]}” said as two facts")
+                continue
+        if judge(x):
+            done.append(f"“{x[:60]}” left out: the article does not say it")
+        else:
+            left.append(x)
+    fact = " ".join(str(fact).split())
+    if not left and fact and len(fact.split()) <= 25 and not judge(fact):
+        left = [fact.rstrip(" .") + "."]
+    if not left:
+        return []
+    s["copy"] = [" ".join(left)]
+    return done
 
 
 ORDER = {"first": 1, "second": 2, "third": 3, "fourth": 4, "last": 4, "1st": 1, "2nd": 2, "3rd": 3, "4th": 4}

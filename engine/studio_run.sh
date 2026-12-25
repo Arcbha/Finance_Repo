@@ -28,6 +28,9 @@ case "${KIND:-}" in premarket|postmarket)
 esac
 grc=0; python3 engine/market_gate.py gate "${KIND:-}" "${SLUG:-}" || grc=$?
 [ "$grc" -eq 0 ] || exit 1
+# 25 Dec (Account 2, URGENT-1): a marked test build of an edition whose slug misses a validation switch list stops here, before
+# anything is bought, rather than run the old planner path (premarket-2026-12-28-v2 was in none)
+python3 engine/validation_gate.py "${SLUG:-none}" || exit 1
 mode=$(python3 -c 'import json;print((json.load(open("studio/model-routing.json")).get("primary") or {}).get("mode",""))')
 if [ "$mode" = planner ]; then
   rc=0; bash engine/planner_studio_run.sh || rc=$?

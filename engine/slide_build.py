@@ -395,7 +395,7 @@ def check_all(spec, nums, pack, allowed):
             for n in nums:                              # Lupin's third run paid for the cover call and then stopped on this (E-317)
                 s = sl[n - 1]
                 if n > 1 and s.get("type") != "end" and s.get("who") and not edition.group_named(edition.norm(s["who"]), s):
-                    bad.setdefault(n, []).append(f"name the affected group ({s['who']}) in a sentence of the body: the heading and dek leave it out")
+                    bad.setdefault(n, []).append(f"name the affected group ({s['who']}) in a sentence of the body, as the people it affects (they decided nothing unless the fact says so): the heading and dek leave it out")
                 if n > 1 and s.get("type") != "end" and s.get("fact"):
                     bad.setdefault(n, []).extend(x.split(": ", 1)[1] for x in edition.copy_errors(n, s) if "advice or certainty" in x)
         import claims
@@ -1034,9 +1034,17 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
     coordinated = prepared(spec)
     pack, allowed = facts(slug), layouts()
     todo, fails = open_slides(spec, nums, overwrite), None
+    import claims
+    import fact_pack
+    articles = list(fact_pack.source_texts(slug).values())
     if not todo:            # words written under older checks: the redo finds them finished and the copy stage refuses them, for ever (E-135)
         ours = [n for n in open_slides(spec, nums, overwrite=True)
                 if spec["slides"][n - 1].get("builtBy") == "slide_build"]          # merge keeps the planner's locked heading and dek
+        for n in ours:                                  # what code can put right costs no call (E-318)
+            told = next((pack[c]["text"] for c in cites(spec["slides"][n - 1]) if c in pack), "")
+            if mended := claims.settle(spec["slides"][n - 1], articles, told):
+                print("\n".join(f"slide {n}: put right by code: {x}" for x in mended))
+                save(slug, spec)
         fails = check_all(spec, ours, pack, allowed)
         todo = sorted(fails)
         for n in [n for n in todo if all(TOO_LONG.search(x) for x in fails[n])]:
@@ -1062,7 +1070,6 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
             s["blockFixed"] = True                  # the planner's fixed block (post-market 6 and 7) survives the model
         if rows_or_line(s, pack):
             print(f"slide {n}: its fact has no figures left for a table, so the body is a line of text")
-    import claims
     for n in todo:
         for x in claims.set_right(spec["slides"][n - 1], pack):
             print(f"slide {n}: put right by code: {x}")
@@ -1094,6 +1101,9 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         merge(spec, ask_nums, answer)
         for n in ask_nums:
             for x in claims.set_right(spec["slides"][n - 1], pack):         # the writer's own lines too (E-320)
+                print(f"slide {n}: put right by code: {x}")
+            told = next((pack[c]["text"] for c in cites(spec["slides"][n - 1]) if c in pack), "")
+            for x in claims.settle(spec["slides"][n - 1], articles, told):
                 print(f"slide {n}: put right by code: {x}")
             for x in heading_echo(spec["slides"][n - 1]):
                 print(f"slide {n}: heading figure dropped from the body by code: {x}")
