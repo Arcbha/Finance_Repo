@@ -355,7 +355,7 @@ def short_deks(plan, problems, again):
 # faults of one line's wording under a right fact: the slide words call, which writes that slide next anyway, writes the line too
 REWORD = ((re.compile(r"a dek sentence of \d+ words|dek \d+ sentences / \d+ words|the dek repeats its headline|name the affected group|"
                       r"the group goes inside the sentence"), "dek"),
-          (re.compile(r"the headline names nothing a reader can check"), "heading"),
+          (re.compile(r"the headline (?:names nothing a reader can check|gives the group)"), "heading"),
           (re.compile(r"[‘“](?P<said>[^’”]{12,})[’”] is a standalone definition"), ""))
 
 
