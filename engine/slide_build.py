@@ -808,7 +808,7 @@ def real_picture(s, had):
 LIMITS = re.compile(r"(?i)\b(?:not|never|no|may|might|could|but|however|although|unless|only|estimates?|expects?|about|so far)\b|n't")
 
 
-TOO_LONG = re.compile(r"words on the slide|three lines hold|dek [12] sentence(?:s|\(s\))? / \d+ words")
+TOO_LONG = re.compile(r"words on the slide|three lines hold|a dek sentence of \d+ words|dek [12] sentence(?:s|\(s\))? / \d+ words")
 
 
 def long_paragraph(s):
@@ -870,6 +870,9 @@ def shorter_rows(n, s, check):
     return False
 
 
+WHEN_FIRST = re.compile(r"(?:For|In|On|By|At the end of) ((?:the )?(?:H[12] |Q[1-4] )?(?:FY ?\d\d|20\d\d|\d{1,2} [A-Z][a-z]+|[A-Z][a-z]+ \d{1,2}|(?:Mon|Tues|Wednes|Thurs|Fri)day)), (?=\w)")
+
+
 def shorten(spec, n, check):
     """a body still too long after a fix call loses its least needed words by code: a bracketed aside, then whole sentences from the end.
     Only words the call added go; every check must pass on what is left. Paid midday test of 2026-12-24: four calls in a row came back
@@ -881,6 +884,15 @@ def shorten(spec, n, check):
         if visible_words(s) <= copy_limit(s) and not check():
             if (s.get("lockedCopy") or {}).get("dek") == dek:
                 s["lockedCopy"]["dek"] = s["dek"]
+            return True
+        s["dek"] = dek
+    # "For FY26, the company's profit … than reported" was two words over, three calls in a row, on a slide whose table prints FY26 (E-403)
+    if (when := WHEN_FIRST.match(dek)) and when[1].lower() in json.dumps({k: s.get(k) for k in FIELDS if k != "dek"}, ensure_ascii=False).lower():
+        s["dek"] = dek[when.end()].upper() + dek[when.end() + 1:]
+        if not check():
+            if (s.get("lockedCopy") or {}).get("dek") == dek:
+                s["lockedCopy"]["dek"] = s["dek"]
+            print(f"slide {n}: the dek's opening “{when[0].strip()}” goes, the slide prints it anyway")
             return True
         s["dek"] = dek
     key = {"bullets": "bullets", "numbered": "items"}.get(s.get("block"))
