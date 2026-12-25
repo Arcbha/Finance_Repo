@@ -1,0 +1,24 @@
+{
+ "words-103bb4560ac5f69f8082": {
+  "step": "words",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T17:58:16+00:00",
+  "req": "build-20261225-231535-flow-2026-12-25-v2",
+  "attempt": "51824941828.1",
+  "reply": [
+   "{\"title\": [\"Asian Paints keeps ₹15.6\", \"of every ₹100 as\", \"operating profit\"], \"about\": \"For every ₹100 of sales, Asian Paints spends ₹60.3 on materials and goods, ₹16.3 on other running costs and ₹7.8 on staff. What is left as operating profit is ₹15.6 from each ₹100 of sales. This covers the money that comes in and goes out for the company.\"}",
+   {
+    "input_tokens": 322,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 98,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ }
+}
