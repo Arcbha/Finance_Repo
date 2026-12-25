@@ -6,7 +6,7 @@
   "CLOSED": 2,
   "DEFERRED": 3,
   "REVIEWED": 4,
-  "SUBMITTED": 6,
+  "SUBMITTED": 7,
   "VERIFIED": 2,
   "WITHDRAWN": 1
  },
@@ -822,6 +822,31 @@
     {
      "status": "SUBMITTED",
      "at": "2026-12-25T19:01:42+00:00",
+     "by": "account-2"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261225-the-flow-reel-joins-two-large-costs-into-one-band-called-etc",
+   "title": "The flow reel joins two large costs into one band called etc",
+   "area": "engine/flow_build.py",
+   "priority": "P3",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-25T19:05:34+00:00",
+   "updated_at": "2026-12-25T19:05:34+00:00",
+   "revision": 1,
+   "key": "c58ca10b4cf83fed",
+   "files": {},
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-25T19:05:34+00:00",
      "by": "account-2"
     }
    ]
