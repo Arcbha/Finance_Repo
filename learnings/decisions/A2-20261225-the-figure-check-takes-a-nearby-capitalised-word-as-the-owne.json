@@ -40,6 +40,13 @@
    "pr": "693",
    "commit": "7cf5e92c",
    "outcome": "Wrong owners accepted 189 before, 87 after, of 911; over 234 saved facts nothing newly refused and five true ones come back"
+  },
+  {
+   "at": "2026-12-25T22:22:40+00:00",
+   "status": "CLOSED",
+   "key": "6c95edd619434123",
+   "reason": "independently verified",
+   "finding_commit": "c8f14350e2144ec5e1f00533dca2a17713cea888"
   }
  ]
 }

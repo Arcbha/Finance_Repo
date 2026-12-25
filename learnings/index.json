@@ -2,11 +2,10 @@
  "schema": 1,
  "totals": {
   "ADAPTED": 1,
-  "CLOSED": 25,
+  "CLOSED": 32,
   "DEFERRED": 6,
   "IMPLEMENTED": 1,
   "SUBMITTED": 2,
-  "VERIFIED": 7,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -742,8 +741,8 @@
    "title": "A true fact is dropped when it uses an article's abbreviation such as NBFCs",
    "area": "engine/fig_meaning.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Taken as sent; in PR 693, not merged yet",
    "prs": [
@@ -752,7 +751,7 @@
    "outcome": "No paid build has used it yet",
    "related": null,
    "submitted_at": "2026-12-25T19:23:40+00:00",
-   "updated_at": "2026-12-25T22:20:08+00:00",
+   "updated_at": "2026-12-25T22:22:40+00:00",
    "revision": 1,
    "key": "f5b1cce79cd820c6",
    "files": {
@@ -789,6 +788,11 @@
      "status": "VERIFIED",
      "at": "2026-12-25T22:20:08+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-25T22:22:40+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -1052,8 +1056,8 @@
    "title": "Code turns the reviewer's line back into the opening the reader refused",
    "area": "engine/repair_round.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Same fault found from the build's own log; fixed by code instead of asking the writer.",
    "prs": [
@@ -1062,7 +1066,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T22:03:10+00:00",
-   "updated_at": "2026-12-25T22:17:42+00:00",
+   "updated_at": "2026-12-25T22:22:40+00:00",
    "revision": 1,
    "key": "9b507e5ba5c0ec83",
    "files": {
@@ -1098,6 +1102,11 @@
      "status": "VERIFIED",
      "at": "2026-12-25T22:17:42+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-25T22:22:40+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -1311,8 +1320,8 @@
    "title": "Making the reader group the subject gives lines that are not true of it",
    "area": "engine/slide_build.py, planner prompt",
    "priority": "P3",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "The two shapes named are refused in plan, slide words and sign-off (E-414). The odd For phrase, who had the spending limit, and founders and unlocks are not covered",
    "prs": [
@@ -1321,7 +1330,7 @@
    "outcome": "On 725 saved slides it refuses one, the faulty line itself. No paid build has used it yet",
    "related": null,
    "submitted_at": "2026-12-25T20:43:37+00:00",
-   "updated_at": "2026-12-25T22:17:45+00:00",
+   "updated_at": "2026-12-25T22:22:40+00:00",
    "revision": 1,
    "key": "2ecd66078ae18dcc",
    "files": {},
@@ -1350,6 +1359,11 @@
      "status": "VERIFIED",
      "at": "2026-12-25T22:17:45+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-25T22:22:40+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -1550,8 +1564,8 @@
    "title": "Orders for pictures of people do not say that the scene is in India",
    "area": "engine/slide_build.py (clean_art)",
    "priority": "P2",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Own wording of the rule (E-420): the place line is added when an order has people and names no place, unless the order or the slide's words name another country. It goes in when the words are written, so no bought picture changes",
    "prs": [
@@ -1560,7 +1574,7 @@
    "outcome": "Whether the image model follows it is not measured yet",
    "related": null,
    "submitted_at": "2026-12-25T22:03:45+00:00",
-   "updated_at": "2026-12-25T22:18:01+00:00",
+   "updated_at": "2026-12-25T22:22:40+00:00",
    "revision": 1,
    "key": "baeed3c30f46a9b3",
    "files": {},
@@ -1594,6 +1608,11 @@
      "status": "VERIFIED",
      "at": "2026-12-25T22:18:01+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-25T22:22:40+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -1770,8 +1789,8 @@
    "title": "The draft word check misses faults the saved-post check refuses",
    "area": "engine/slide_build.py",
    "priority": "P2",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Taken as sent; in PR 693, not merged yet. 159 of 159 replay checks pass with it",
    "prs": [
@@ -1780,7 +1799,7 @@
    "outcome": "No paid build has used it yet",
    "related": "A1-20261225-one-word-check-for-drafts-plans-and-saved-posts",
    "submitted_at": "2026-12-25T19:48:41+00:00",
-   "updated_at": "2026-12-25T22:17:48+00:00",
+   "updated_at": "2026-12-25T22:22:40+00:00",
    "revision": 1,
    "key": "dbb417ea4508b761",
    "files": {
@@ -1820,6 +1839,11 @@
      "status": "VERIFIED",
      "at": "2026-12-25T22:17:48+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-25T22:22:40+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -1887,8 +1911,8 @@
    "title": "The figure check takes a nearby capitalised word as the owner",
    "area": "engine/fig_meaning.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "As sent it newly refused two true facts of midday-2026-12-20-v3, because in an article about NSE itself the exchange was treated as a venue only; corrected with two tests, in PR 693, not merged yet",
    "prs": [
@@ -1897,7 +1921,7 @@
    "outcome": "Wrong owners accepted 189 before, 87 after, of 911; over 234 saved facts nothing newly refused and five true ones come back",
    "related": "A1-20261225-company-owner-check-from-one-list-of-entities-per-article",
    "submitted_at": "2026-12-25T18:04:38+00:00",
-   "updated_at": "2026-12-25T22:13:34+00:00",
+   "updated_at": "2026-12-25T22:22:40+00:00",
    "revision": 4,
    "key": "6c95edd619434123",
    "files": {
@@ -1949,6 +1973,11 @@
      "status": "VERIFIED",
      "at": "2026-12-25T22:13:34+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-25T22:22:40+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -2042,8 +2071,8 @@
    "title": "The length correction strips the explanations that the first draft had",
    "area": "engine/slide_build.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "All three points of the reopening are right and fixed as proposed, in PR 699, not merged yet",
    "prs": [
@@ -2053,7 +2082,7 @@
    "outcome": "No paid build has used it yet",
    "related": null,
    "submitted_at": "2026-12-25T20:01:06+00:00",
-   "updated_at": "2026-12-25T22:11:44+00:00",
+   "updated_at": "2026-12-25T22:22:40+00:00",
    "revision": 2,
    "key": "3dfc819da29eee72",
    "files": {
@@ -2107,6 +2136,11 @@
      "status": "VERIFIED",
      "at": "2026-12-25T22:11:44+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-25T22:22:40+00:00",
+     "by": "account-1"
     }
    ]
   },

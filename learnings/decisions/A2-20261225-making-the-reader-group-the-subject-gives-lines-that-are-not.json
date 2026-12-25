@@ -24,6 +24,13 @@
    "pr": "700",
    "commit": "865dc5ab",
    "outcome": "On 725 saved slides it refuses one, the faulty line itself. No paid build has used it yet"
+  },
+  {
+   "at": "2026-12-25T22:22:40+00:00",
+   "status": "CLOSED",
+   "key": "2ecd66078ae18dcc",
+   "reason": "independently verified",
+   "finding_commit": "c8f14350e2144ec5e1f00533dca2a17713cea888"
   }
  ]
 }

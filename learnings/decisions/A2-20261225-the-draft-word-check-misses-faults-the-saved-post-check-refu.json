@@ -24,6 +24,13 @@
    "pr": "693",
    "commit": "7cf5e92c",
    "outcome": "No paid build has used it yet"
+  },
+  {
+   "at": "2026-12-25T22:22:40+00:00",
+   "status": "CLOSED",
+   "key": "dbb417ea4508b761",
+   "reason": "independently verified",
+   "finding_commit": "c8f14350e2144ec5e1f00533dca2a17713cea888"
   }
  ]
 }
