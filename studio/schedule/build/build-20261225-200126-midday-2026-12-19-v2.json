@@ -1,10 +1,13 @@
 {
- "slug": "midday-2026-12-19-v2",
- "kind": "midday",
- "note": "",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-25T20:01:26+05:30",
- "status": "pending",
- "why": "Validation, Vedanta Aluminium (unpublished): E-346. The two open lines never reached the slides; now the table entry is printed and the writer is asked once for a shorter face value line, then one look. Rehearsed free."
+  "slug": "midday-2026-12-19-v2",
+  "kind": "midday",
+  "note": "",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-25T20:01:26+05:30",
+  "status": "running",
+  "why": "Validation, Vedanta Aluminium (unpublished): E-346. The two open lines never reached the slides; now the table entry is printed and the writer is asked once for a shorter face value line, then one look. Rehearsed free.",
+  "started": "2026-12-25T20:30:35+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
