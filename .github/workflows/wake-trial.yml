@@ -1,0 +1,55 @@
+# Seven-day LOG-ONLY trial of the zero-token clock (tools/wake-trial/README.md). It decides, writes one log row and stops.
+# It cannot act: the token below is read-only, no secret is used, and it has no step that queues, pushes, starts a workflow or calls a model.
+# To end the trial: delete this file and tools/wake-trial/. It also stops by itself after TRIAL_ENDS.
+name: wake-trial
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['studio/schedule/**', 'studio/jobs/**']
+  schedule:
+    - cron: '4,14,24,34,44,54 * * * *'      # GitHub drops many of these; the report measures how many
+permissions:
+  contents: read
+concurrency:
+  group: wake-trial                         # its own group: it never holds or cancels a build
+  cancel-in-progress: false
+env:
+  TRIAL_ENDS: '2027-01-02'                  # installed 25 Dec 2026; seven full days 26 Dec - 1 Jan, IST. SET ON INSTALL: the day after the seventh full day, IST (YYYY-MM-DD)
+  TZ: Asia/Kolkata
+jobs:
+  log:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - id: on
+        run: if [[ "$(date +%F)" < "$TRIAL_ENDS" ]]; then echo "go=yes" >> "$GITHUB_OUTPUT"; else echo "The trial ended on $TRIAL_ENDS. Nothing was checked."; fi
+      - uses: actions/checkout@v4
+        if: steps.on.outputs.go == 'yes'
+        with:
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            /engine/*.py
+            /tools/wake-trial/
+            /studio/schedule/
+            /studio/jobs/
+            /studio/token-plan/
+            /studio/post-tokens.json
+          sparse-checkout-cone-mode: false
+          lfs: false
+          persist-credentials: false
+      - name: Decide and log, nothing else
+        if: steps.on.outputs.go == 'yes'
+        env: { READ_TOKEN: '${{ github.token }}', WHY: '${{ github.event_name }}' }
+        run: |
+          mkdir -p "$RUNNER_TEMP/row"
+          git remote set-url origin "https://x-access-token:${READ_TOKEN}@github.com/${GITHUB_REPOSITORY}"     # read-only; works if the repository turns private
+          if ! python3 -B tools/wake-trial/branch_jobs.py . > "$RUNNER_TEMP/jobs.json"; then echo '{}' > "$RUNNER_TEMP/jobs.json"; WHY="$WHY, branches not read"; fi
+          git remote set-url origin "https://github.com/${GITHUB_REPOSITORY}"
+          python3 -B tools/wake-trial/trial_log.py . --jobs "$RUNNER_TEMP/jobs.json" --why "$WHY" --out "$RUNNER_TEMP/row/row.json"
+          jq -r '"### \(.verdict) at \(.at)", (.actions[]|"- \(.verdict): \(.do) (\(.why))"), (.differences[]|"- DIFFERENCE \(.)")' "$RUNNER_TEMP/row/row.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: steps.on.outputs.go == 'yes'
+        with: { name: 'wake-row-${{ github.run_id }}-${{ github.run_attempt }}', path: '${{ runner.temp }}/row/row.json', retention-days: 21 }
