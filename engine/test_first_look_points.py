@@ -51,21 +51,6 @@ def test_every_other_likeness_still_counts():
     assert sameness.house_end(fresh((2, "logo lockup")), {"slides": SPEC["slides"][:2]})["verdict"] == "FAIL"
 
 
-def test_people_in_an_indian_story_are_named_so_once():
-    art = slide_build.clean_art("People standing in a neat line outside a canopy at an outdoor registration camp, candid documentary photo")
-    s = {"heading": "NSE registrations reach 3.5 times their end-FY21 level", "fact": "NSE's registered investor base has expanded 3.5 times."}
-    got = slide_build.people_of_here(art, s)
-    assert "The people are Indian" in got and got.endswith("No readable text, no numbers, no names, no logos.")
-    assert slide_build.people_of_here(got, s) == got
-
-
-def test_other_countries_and_scenes_without_people_stay():
-    art = slide_build.clean_art("Traders at a row of desks, evening light")
-    assert slide_build.people_of_here(art, {"heading": "Wall Street ends lower", "fact": "The S&P 500 fell 1%."}) == art
-    tower = slide_build.clean_art("Exterior of a modern stock exchange tower at dusk")
-    assert slide_build.people_of_here(tower, {"heading": "NSE-listed shares reach a record"}) == tower
-
-
 def test_a_headline_the_review_calls_repeated_may_tell_another_fact():
     found = [{"what": "desk: Replace the repeated cover news with the regional split"}]
     assert any(repair_round.TOLD_BEFORE.search(f["what"]) for f in found)

@@ -2780,6 +2780,12 @@ look A was all that was left.
 - Rule: `engine/clip_invention.py` compares the take as bought (assets/seedance/loop.mp4) with loop-plate.png, both without our words: colours the picture has nowhere, drawing where it was empty, and five-letter words read alike in the same place in two frames. The loop prints it and saves it in loop.json `invents`; it reports and stops nothing until measured on new takes. From Account 2's finding A2-20261225-a-bought-cover-clip-can-invent-lettering-and-scenery-that-no, written anew (frames picked by ffmpeg: OpenCV's seek and upscale lost the lettering).
 - Check: engine/test_clip_invention.py. On the 35 saved takes: Pernod named for both, 34 clean (nearest: 5.4 % new colour against 8 %).
 
+## E-420 · 2026-12-26 · Picture orders with people named no country, and the review refused a queue that didn't look Indian
+- Symptom (Account 2 finding A2-20261225-orders-for-pictures-of-people-do-not-say-that-the-scene-is-i, reproduced): midday-2026-12-20-v3 slide 6 was refused because its queue didn't look Indian. In December's saved posts, 21 of 39 picture orders with people named no place and no other country.
+- Cause: the words call writes the order from the slide's fact; nothing set the place when the fact itself was Indian.
+- Rule: `slide_build.in_india` adds "Set in India, with Indian people and everyday Indian surroundings." to an order with people that names no place, unless the order or the slide's words name another country (US/UK in capitals only). Added when the words are written, beside clean_art, never at the purchase, so no bought picture is paid for twice. Whether the image model follows it is not yet measured.
+- Check: engine/test_slide_build.py.
+
 ## E-339 · 2026-12-25 · On a centred slide the list words stood far from their dots and numbers
 - Symptom (Account 2 finding A2-20261225-on-a-centred-slide-the-bullet-dots-stand-far-from-their-word, reproduced on the saved slide): evening-2026-12-21-v5 slide 4 ("poster" composition) showed the dots at the left edge and each line centred, 228-276 px from its dot; a numbered list stood 418-425 px from its numbers. The paid review passed it.
 - Cause: `.cz-text.center` centres everything inside; dots and numbers are placed from the left, and only the dek and paragraph had their own rule.
@@ -3103,5 +3109,5 @@ A figure told twice inside one slide but printed once stays there once (evening-
 
 ## E-405 · 2026-12-26 · Four points of one first look that the engine had made or could not take
 - Symptom: midday-2026-12-20-v3 stopped after its first look with four points open. "Client codes rose from 27 crore in September 2026" gave no end (code had cut "to 28 crore" because the headline prints it, and refused the review's full line for the same reason). The review's new headline for a slide that repeated the cover was refused for losing the cover's figure. "Text-only closing slide with logo lockup" failed the freshness half. The queue in an Indian story did not look Indian, since nothing in its order said so.
-- Rule: a "from X to Y" keeps both ends under a headline that gives Y. A headline the review calls repeated may drop its figure. The closing slide's house design is no likeness. A picture with people in an Indian story says so when its order is written, never at the purchase.
+- Rule: a "from X to Y" keeps both ends under a headline that gives Y. A headline the review calls repeated may drop its figure. The closing slide's house design is no likeness. (People in an Indian story: E-420.)
 - Check: engine/test_first_look_points.py.

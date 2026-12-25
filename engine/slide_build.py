@@ -1086,22 +1086,6 @@ DIGITS = re.compile(r"(?i)\b(?:glowing |bright |green |red |live )?(?:numbers|fi
 SCREEN = re.compile(r"(?i)\b(?:screens?|monitors?|tickers?|terminals?|dashboards?|(?:index|price|stock|trading|share) boards?)\b")
 
 
-PEOPLE = re.compile(r"(?i)\b(?:people|persons?|m[ae]n|wom[ae]n|crowds?|queues?|customers?|workers?|staff|employees?|investors?|traders?|farmers?|students?|"
-                    r"famil(?:y|ies)|couples?|shoppers?|tellers?|buyers?|adults?|bankers?|engineers?|passengers?|drivers?|shopkeepers?|officials?|faces?)\b")
-ELSEWHERE = re.compile(r"\b(?:US|U\.S\.|UK|USA?|EU|Fed|Federal Reserve|Wall Street|New York|London|China|Chinese|Japan(?:ese)?|Tokyo|Korea[n]?|Seoul|Taiwan(?:ese)?|"
-                       r"Europe(?:an)?|America[n]?|Germany|German|France|French|Brazil(?:ian)?|Russia[n]?|Iran(?:ian)?|Gulf|Dubai|Saudi|Singapore|Hong Kong|"
-                       r"Vietnam(?:ese)?|African?|Israeli?|Australian?|Canada|Canadian)\b")
-
-
-def people_of_here(art, s):
-    """a scene with people says who they are: nothing in "people standing in a neat line outside a canopy" did, and the desk refused the queue
-    of an Indian story for people who did not look Indian (midday-2026-12-20-v3 slide 6, E-405). A slide about another country stays as it is"""
-    told = " ".join(str(s.get(k) or "") for k in ("heading", "dek", "copy", "fact")) + " " + str(art or "")
-    if not art or not PEOPLE.search(art) or re.search(r"\bIndian?\b", art) or ELSEWHERE.search(told):
-        return art
-    return re.sub(r"\. No readable text, ", ". The people are Indian, in an everyday Indian setting. No readable text, ", art, count=1)
-
-
 def clean_art(art):
     """a picture prompt that asks for no readable names or figures: "displaying the Nifty 50 index level … Glowing numbers" bought a
     screen of invented stock names and prices, and the desk refused the slide (premarket-2026-12-18-v2 slide 4, E-213). Read when the
@@ -1114,6 +1098,28 @@ def clean_art(art):
     if not head:
         return art
     return head.rstrip(". ") + ". No readable text, no numbers, no names, no logos."
+
+
+PEOPLE = re.compile(r"(?i)\b(?:people|person|man|men|woman|women|workers?|crowd|queue|traders?|investors?|customers?|famil(?:y|ies)|shoppers?|farmers?"
+                    r"|employees?|bankers?|officials?|staff|drivers?|commuters?|child(?:ren)?|couple|students?|patients?|buyers?|sellers?|vendors?)\b")
+IN_INDIA = re.compile(r"(?i)\b(?:india|indian|mumbai|delhi|bengaluru|bangalore|chennai|kolkata|hyderabad|pune|ahmedabad|dalal street|rupees?)\b")
+ABROAD = re.compile(r"(?i)\b(?:america|american|china|chinese|japan|japanese|europe|european|britain|british|england|london|germany|german"
+                    r"|france|french|wall street|new york|nasdaq|federal reserve|korea|korean|taiwan|singapore|dubai|uae|switzerland|swiss"
+                    r"|russia|russian|ukraine|israel|iran|saudi|gulf|australia|canada|brazil|africa|vietnam|bangladesh|pakistan|sri lanka|nepal)\b"
+                    r"|(?-i:\bU\.S\.|\bUSA?\b|\bUK\b)")          # the country names in capitals only: "let us look" is no place
+SET_IN_INDIA = "Set in India, with Indian people and everyday Indian surroundings."
+
+
+def in_india(art, slide):
+    """a picture order with people that names no country is set in India: the review refused midday-2026-12-20-v3 slide 6's queue
+    because it didn't look Indian, and 21 of 39 December orders with people named no place (Account 2's finding, E-420).
+    A slide whose words or order name another country keeps its own place. Read when the words are written,
+    never at the purchase, so no picture is paid for twice."""
+    art = str(art or "")
+    words = " ".join(str(v) for k, v in (slide or {}).items() if k not in ("art", "picture") and isinstance(v, (str, list, dict)))
+    if not art or not PEOPLE.search(art) or IN_INDIA.search(art) or ABROAD.search(art) or ABROAD.search(words):
+        return art
+    return art.rstrip(" .") + ". " + SET_IN_INDIA
 
 
 def lettering(slug, n, path):
@@ -1179,7 +1185,7 @@ def merge(spec, nums, answer):
                 s[k] = [{x: v for x, v in r.items() if v is not None} if isinstance(r, dict) else r for r in s[k]]
         real_picture(s, had)
         if s.get("art") and s["art"] != had["art"]:
-            s["art"] = people_of_here(clean_art(s["art"]), s)
+            s["art"] = in_india(clean_art(s["art"]), s)
         if isinstance(s.get("copy"), list):
             s["copy"] = [of_what(x) for x in s["copy"]]
         without_follow(s)
