@@ -2,10 +2,9 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 2,
-  "ADAPTED": 1,
   "CLOSED": 10,
   "DEFERRED": 4,
-  "IMPLEMENTED": 5,
+  "IMPLEMENTED": 6,
   "REVIEWED": 3,
   "SUBMITTED": 7,
   "WITHDRAWN": 1
@@ -428,15 +427,17 @@
    "title": "A right figure with one wrong word beside it passes",
    "area": "engine/fact_pack.py",
    "priority": "P1",
-   "status": "ADAPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ADAPTED",
    "reason": "On saved drafts the first version refused five true lines, such as whether the board approves, or the top lender of a share that is down; corrected and tested",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    688
+   ],
+   "outcome": "Altered facts accepted 219 before, 132 after, of 911; altered slide lines 262 and 144, of 603. True lines refused: 0 of 324 facts, 0 of 883 slide fields, 1 of 342 in older posts",
    "related": null,
    "submitted_at": "2026-12-25T18:28:03+00:00",
-   "updated_at": "2026-12-25T19:59:35+00:00",
+   "updated_at": "2026-12-25T19:59:38+00:00",
    "revision": 1,
    "key": "9e31c6f06edeec14",
    "files": {
@@ -470,6 +471,11 @@
     {
      "status": "ADAPTED",
      "at": "2026-12-25T19:59:35+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-25T19:59:38+00:00",
      "by": "account-1"
     }
    ]
