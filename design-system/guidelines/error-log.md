@@ -2441,3 +2441,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: the figure check read number, unit and direction but never the day; the fact check compared a figure with the article, never with the company's own prices; only the desk's half of the review was told the edition's day.
 - Rule: a move counted from a day is never told as a move of that day. A distance from a high or low that is more than 3 points off the company's own close loses its percentage and keeps its prices. The blind reader reads on the post's day.
 - Check: engine/test_fig_meaning.py, engine/test_trial_facts.py, engine/test_edition_clock.py.
+
+## E-291 · 2026-12-25 · A post could be right in every digit and still tell it wrong
+- Symptom: the finished Belrise Industries post (evening-2026-12-21-v3) never said its purchase needs approvals, which the article states with Spain's Ministry of Commerce and Ministry of Defence. Vedanta Aluminium's slide printed "around 30% below June's ₹538 high" beside a close of ₹349.80, which is 35%. Tried on purpose, "Belrise Industries keeps a margin above 30%" passed, although that is AE Group's figure, and so did "closed at ₹306.90" for a price of 10:36 AM.
+- Cause: a fact without a figure was held back, so the plan never saw the condition. A figure whose owner did not match any name in its fact was let through. A second date with a close in the same fact switched off the check on prices of the day.
+- Rule: engine/claims.py reads each slide against its facts for owner, kind of price, distance and condition. A deal's condition is kept in the source's own sentence, and code adds its short form when no slide says it. Code works a distance out from its two prices. The plan, the slide words, the repairs, the render and the sign-off read the same checks. Nothing is added that the source does not say.
+- Check: engine/test_claims.py, replay cases R56 to R59; `python3 engine/claims.py <slug>` reads a saved post free.

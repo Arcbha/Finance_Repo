@@ -1,0 +1,87 @@
+"""engine/claims.py: whose figure, what kind of price, what it works out to, what a deal still needs (Archit's brief of 25 December, E-291)"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import claims  # noqa: E402
+import edition  # noqa: E402
+
+MARGIN = "AE Group's estimated EBITDA margin is above 30%, compared with Belrise Industries' manufacturing margin of 13.5% in the second quarter."
+CLOSE = "Belrise Industries shares closed at ₹279 on 21 December 2026, up 15.6%."
+CHIP = "Shares of Micron fell 5% on 17 December."
+PACK = [MARGIN, CLOSE, CHIP]
+METAL = ["Acme Metal shares closed at ₹349.80 on the BSE on 18 December 2026.", "Tata Steel closed at ₹150 on 18 December."]
+SPAIN = ("The indicative time period for completion of the acquisition is approximately six months, subject to regulatory and contractual approvals, "
+         "including foreign investment authorisations from Spain's Ministry of Commerce and Ministry of Defence.")
+
+
+def test_a_right_number_under_the_wrong_company():
+    wrong = lambda t, fact=MARGIN, head="": claims.owner(t, [fact], PACK, head)  # noqa: E731
+    assert wrong("Belrise Industries keeps a margin above 30%.") and wrong("AE Group's margin is 13.5%.")
+    assert wrong("Micron jumped 15.6%.", CLOSE) and wrong("The stock jumped 15.6%.", CLOSE, "Micron posts a gain")
+    assert not wrong("AE Group's margin is above 30%.") and not wrong("Its margin of 13.5% trails AE Group's.", head="Belrise Industries' margin")
+    assert not wrong("AE Group est. EBITDA margin above 30%\nBelrise Industries margin 13.5%")
+    assert not wrong("The stock jumped 15.6%.", CLOSE, "Belrise Industries posts its biggest gain")
+
+
+def test_who_only_estimates_a_figure_does_not_own_it():
+    fact = "JPMorgan estimates domestic gold prices could decline around 10% during the December quarter."
+    assert not claims.owner("Manappuram Finance watches: gold could fall around 10%.", [fact], [fact, "JPMorgan cut Manappuram Finance to Neutral."])
+
+
+def test_a_second_date_does_not_hide_a_price_of_the_day():
+    two = ["Shares traded at ₹306.90 at 10:36 AM on 21 December, after closing at ₹311.40 on 18 December."]
+    assert claims.not_close("The stock closed at ₹306.90 on 21 December.", two)
+    assert claims.not_close("Shares ended at ₹306.90, below ₹311.40.", two)
+    for fine in ("The stock closed at ₹311.40 on 18 December.", "It traded at ₹306.90 by 10:36 AM.", "At ₹306.90 it was below the previous close."):
+        assert not claims.not_close(fine, two)
+    assert not claims.not_close("The stock closed at ₹306.90.", ["It touched ₹306.90 in early trade and closed at ₹306.90."])
+
+
+def test_a_distance_is_worked_out_from_its_two_prices():
+    said = lambda t: [why for _, why, bad in claims.distance(t, METAL) if bad]  # noqa: E731
+    assert not said("Acme Metal is around 35% below its ₹538 high.")
+    assert "35% below" in said("Acme Metal is around 30% below its 52-week high of ₹538.")[0]
+    assert said("Acme Metal is 35% above its ₹538 high.")
+    assert not said("Zenith Foods is 30% below its ₹538 high.")               # no close of that company: nothing to judge it by
+
+
+def deal():
+    return [{"id": "F01", "status": "OK", "verified_in": ["S01"], "text": "Acme agreed to buy 100% of Iberia Parts for €90 million."},
+            {"id": "F04", "status": "HOLD", "cited": ["S01"], "text": "Completion is expected in about six months, subject to regulatory approvals."}]
+
+
+def test_a_deals_condition_is_kept_in_the_sources_words():
+    rows = claims.keep_condition(deal(), {"S01": f"# Acme to buy Iberia Parts\n\nShares rose. {SPAIN} The company gave no other date."})
+    assert rows[1]["status"] == "OK" and rows[1]["text"] == SPAIN and len(rows) == 2
+    # nothing is invented: a source without a condition adds none, and another article's condition is not this deal's
+    assert claims.keep_condition(deal(), {"S01": "# Acme to buy Iberia Parts\n\nShares rose 5%."}) == deal()
+    assert claims.keep_condition(deal(), {"S01": "# Acme to buy Iberia Parts\n\nShares rose.", "S02": f"# Other deal\n\n{SPAIN}"}) == deal()
+    # in a roundup the deal's own fact carries it, so no story is counted twice
+    roundup = claims.keep_condition(deal()[:1], {"S01": f"# Acme to buy Iberia Parts\n\n{SPAIN}"}, deep=False)
+    assert len(roundup) == 1 and roundup[0]["background"] == SPAIN and roundup[0]["text"] == deal()[0]["text"]
+
+
+def test_a_slide_says_what_the_deal_still_needs():
+    pack = {r["id"]: r for r in claims.keep_condition(deal(), {"S01": f"# Acme to buy Iberia Parts\n\n{SPAIN}"})}
+    spec = {"slides": [{"title": "Acme agrees to buy a Spanish maker"}, {"cite": "F01", "heading": "Acme agrees to buy Iberia Parts", "block": "para", "copy": ["It pays cash."]}, {"heading": "Follow"}]}
+    assert claims.condition(spec["slides"], pack)
+    assert claims.add_condition(spec, pack, lambda n: True) == 2
+    assert spec["slides"][1]["copy"][-1] == "The deal is still subject to regulatory and contractual approvals."
+    assert not claims.condition(spec["slides"], pack) and claims.add_condition(spec, pack, lambda n: True) == 0
+    assert claims.short_condition("It is subject to approval from the Competition Commission of India, it said.") == \
+        "The deal is still subject to approval from the Competition Commission of India."
+    assert claims.short_condition("The merger is pending shareholder approval.") == "The deal is still waiting for shareholder approval."
+
+
+def test_the_sign_off_reads_the_same_checks(monkeypatch):
+    monkeypatch.setattr(claims, "against", lambda slug, spec: ["slide 2: x"])
+    assert "slide 2: x" in edition.problems("midday-2026-12-26", {"slides": [{"type": "end"}]}, "")
+
+
+def test_the_plans_own_line_is_put_right_by_code():
+    dek = "At Friday's close, buyers near the peak were around 30% below June's ₹538 high."
+    s = {"heading": "Acme Metal falls below its June peak", "dek": dek, "lockedCopy": {"dek": dek}, "fact": "F03 | Acme Metal is below its high of ₹538 · values ₹538"}
+    assert claims.set_right(s, {"F02": {"text": METAL[0]}})
+    assert "around 35% below June's ₹538 high" in s["dek"] == s["lockedCopy"]["dek"] and s["fact"].endswith("₹538 35%")
+    assert not claims.set_right(s, {"F02": {"text": METAL[0]}})
