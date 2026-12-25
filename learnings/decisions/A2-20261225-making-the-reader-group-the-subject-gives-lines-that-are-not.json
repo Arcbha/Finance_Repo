@@ -14,6 +14,16 @@
    "key": "2ecd66078ae18dcc",
    "reason": "The two shapes named are refused in plan, slide words and sign-off (E-414). The odd For phrase, who had the spending limit, and founders and unlocks are not covered",
    "finding_commit": "8b0744f8daf5cc0e1d9194a284c7200ec94d1e49"
+  },
+  {
+   "at": "2026-12-25T21:55:22+00:00",
+   "status": "IMPLEMENTED",
+   "key": "2ecd66078ae18dcc",
+   "reason": "The two shapes named are refused in plan, slide words and sign-off (E-414, engine/test_whose_move.py). The other three reader questions are not covered",
+   "finding_commit": "44db4208846f696d26c10d3d3e8cbd6b6e30b34b",
+   "pr": "700",
+   "commit": "865dc5ab",
+   "outcome": "On 725 saved slides it refuses one, the faulty line itself. No paid build has used it yet"
   }
  ]
 }
