@@ -339,7 +339,7 @@ def whole_messages(slug, both):
     first = swap(early_checks.reader(BRIEF, slug), (", in order (Read each file):\n{files}\nDo not open any other file, search the web or run commands. Judge",
                          ", attached above in order under their slide numbers. Judge")).replace("{{", "{").replace("}}", "}")
     out = [{"text": first, "images": [{"label": f"Slide {int(f.stem)}", "path": str(f.relative_to(ROOT))} for f in frames(d)]}]
-    part = fresh_part(slug, rebuild=True) if both else None
+    part = fresh_part(slug, rebuild=True, inline=True) if both else None
     if not part:
         return out
     key = ("Add one more key to the same JSON object:", "Key of this answer's JSON object:")
@@ -355,6 +355,9 @@ def whole_messages(slug, both):
                   'figure in code, so list in "figures" ONLY the ones you judge wrong, "ok": false, or leave the list empty;'),
                  ('"fact": "F01 or none", "ok": true', '"fact": "F01 or none", "ok": false'), key).replace("{{", "{").replace("}}", "}")
     pictures = [{"label": "Recent posts", "path": str(attached(recent, d / "cold-read", 1680).relative_to(ROOT))}]
+    pairs = d / "cold-read" / "measured-pairs.jpg"
+    if "Measured pairs" in text and pairs.is_file():
+        pictures.append({"label": "Measured pairs", "path": str(pairs.relative_to(ROOT))})
     keys = ["freshness", "desk"]
     mp = motion_part(slug)
     if mp:
@@ -456,7 +459,27 @@ def save_defects(slug, data, gates=()):
     return found
 
 
-def fresh_part(slug, rebuild=False):
+ECHO = """
+Code measured this post's composition, with no words, close to posts you will see on the recent sheet: {pairs}. {where}
+For each pair, name as one of your elements what the two slides share, in plain words that fit both (a layout or a picture's place
+counts: "photo band across the top over the headline"). If that element is in the resting list, it is a resting hit."""
+
+
+def echo_part(slug, inline=False):
+    """the measured pairs the freshness half must answer, and their side-by-side sheet (free, engine/sameness.py) → (text, sheet) or ("", None)"""
+    sys.path.insert(0, str(ROOT / "engine"))
+    import sameness
+    pairs = sameness.asked(slug)[:3]
+    if not pairs:
+        return "", None
+    sheet = sameness.pair_sheet(slug, pairs, folder(slug) / "cold-read" / "measured-pairs.jpg")
+    said = "; ".join(f"this post's slide {int(a)} against {o} slide {int(b)} (measured {s})" for o, _, a, b, s in pairs)
+    where = ('The sheet "Measured pairs" above shows each pair, this post on the left.' if inline else
+             f"You may also Read {sheet.relative_to(ROOT)}: each pair side by side, this post on the left.") if sheet else ""
+    return ECHO.format(pairs=said, where=where), sheet
+
+
+def fresh_part(slug, rebuild=False, inline=False):
     sys.path.insert(0, str(ROOT / "engine"))
     import sameness
     d = ROOT / "studio/carousels" / slug
@@ -470,9 +493,11 @@ def fresh_part(slug, rebuild=False):
     for p in sameness.recent(slug, 10):
         ids += [e for e in L["posts"].get(p, {}).get("elements", []) if e not in ids]
     rest = sameness.resting(slug)
-    return FRESH.format(recent=(d / "recent.jpg").relative_to(ROOT),
+    part = FRESH.format(recent=(d / "recent.jpg").relative_to(ROOT),
                         vocab="; ".join(sameness.name(L, e) for e in ids[:80]) or "(none yet)",
                         rest="; ".join(sameness.name(L, e) for e in rest) or "(none)")
+    asked, _ = echo_part(slug, inline)
+    return part.replace("\nAdd one more key to the same JSON object:", asked + "\nAdd one more key to the same JSON object:", 1) if asked else part
 
 
 def save_fresh(slug, fr, reader):
