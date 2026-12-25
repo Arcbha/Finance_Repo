@@ -114,3 +114,10 @@ def test_the_replay_installs_what_a_build_installs():
 def test_a_card_made_without_a_builds_tools_is_nothing_to_compare_with():
     wrong = {k: v for k, v in card("earlier", True).items() if k != "tools"}
     assert card("other", False, wrong)["worse"] == [] and card("other", False, card("earlier", True))["worse"] == [ROW["id"]]
+
+
+def test_the_stop_is_where_the_build_ended():
+    """Lupin's fifth attempt: its card kept the cover clip its repair had got past, and the stand-in clip then counted as a repair (E-328)"""
+    card = {"build": {"stopped": "loop"}}
+    assert rh.stage_of({"card": card, "error": "repair done review done certify failed ✗ Sameness review"}) == "certify"
+    assert rh.stage_of({"card": card, "error": "the action dies out"}) == rh.stage_of({"card": card, "error": "art failed, then again"}) == "loop"

@@ -2718,6 +2718,13 @@ look A was all that was left.
 - **Rule:** a replay runs with every tool a build has, or it gives no result; a scorecard made without them is not compared with.
 - **Check:** `replay_history.tools`; `engine/test_replay_history.py` compares the two workflows' packages.
 
+## E-328 · 2026-12-25 · A build counted as repaired at a stage it had already passed
+
+- **Symptom:** the failure scorecard called Lupin's fifth attempt cleared at the cover clip, and a stand-in clip had cleared it. The build had ended at the sign-off.
+- **Cause:** the build card keeps the first stop of a run; a repair round got past it, and `stage_of` took the card's word before the record's last one.
+- **Rule:** a build's stop is the last stage its record says failed.
+- **Check:** `engine/test_replay_history.py`, test_the_stop_is_where_the_build_ended.
+
 ## E-340 · 2026-12-25 · Finished lines that no later build would print, and code that broke its own rule
 - Symptom: gold loans (midday-2026-12-17-v2) ended with one reader question whose new line the review had written. It was refused by a rule fixed since, and every new request bought a whole new look instead. Vedanta (midday-2026-12-19-v2) had "33% since listing" put right by code as "For shareholders, the stock was down 33% this year.", which the render then refused.
 - Cause: `repair_round.take_up` only knew posts with a second round behind them. `claims.right_span` opened with the group, against `edition.FOR_GROUP`.

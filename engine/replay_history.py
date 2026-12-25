@@ -77,7 +77,9 @@ def stage_of(record):
     named = ((record.get("card") or {}).get("build") or {}).get("stopped")
     said = re.findall(r"CONTROLLER STOPPED: (\w+) failed", str(record.get("error") or "")) or \
         [w for w in re.findall(r"\b(\w+) (?:failed|waiting)\b", str(record.get("error") or "")) if w in NAMES]
-    return named if named in NAMES else said[-1] if said and said[-1] in NAMES else ""
+    last = said[-1] if said and said[-1] in NAMES else ""
+    # a card keeps the stop its repair round got past; what the record says last is where the build ended (E-328)
+    return last if last and (named not in NAMES or NAMES.index(last) > NAMES.index(named)) else named if named in NAMES else ""
 
 
 def cause(record, stage):
