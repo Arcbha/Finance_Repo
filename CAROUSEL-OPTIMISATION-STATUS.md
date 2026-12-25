@@ -45,6 +45,13 @@ evening post costs") and the leaks thread ("Find the next token and call leaks")
 - Counting: every failed attempt, retry, correction, fallback and restart in the window; tokens over certified posts (undefined
   with none); cache reads once; provider waits apart; needs-repair, blocked or incomplete = not passed; failed stories stay listed.
 
+### V1 log (every attempt counts)
+
+| # | Story | Request | Engine | Result | Tokens | Change after it |
+|---|---|---|---|---|---|---|
+| 1.1 | midday-2026-12-20-v2 | build-20261225-113314 | a0e82a21 | failed at facts: 3 true facts with no figure held (", as of 20 December 2026" added by the call) | 1,756 DeepSeek | PR 632: E-311 (refused clip → still cover, checked first), E-312 (article's own day taken off before the look) |
+| 1.2 | midday-2026-12-20-v2 from facts | (midday thread) | PR 632 | running | | |
+
 ## Account 2 package (25 Dec 10:25 IST): decisions
 
 Package checksums OK (SHA256SUMS). All six patches apply unchanged on main cc52b007; full engine suite with all six: 1,464 passed,
