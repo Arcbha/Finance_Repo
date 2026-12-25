@@ -3,9 +3,12 @@
   "kind": "midday",
   "note": "Editor's story link: https://www.livemint.com/news/india/lupin-sells-brazilian-arm-medquimica-for-40-million-heres-what-changes-11797745950491.html",
   "added": "2026-12-25T12:14:01+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
   "controller_redo": "facts",
-  "why": "VALIDATION V1 story 1 of 5, attempt 3 (fresh past-day midday post, unpublished): from facts, after E-313 (the article's own date is taken off anywhere in a sentence and no longer asked for; a sale keeps the approval it needs). Counted against Archit's targets."
+  "why": "VALIDATION V1 story 1 of 5, attempt 3 (fresh past-day midday post, unpublished): from facts, after E-313 (the article's own date is taken off anywhere in a sentence and no longer asked for; a sale keeps the approval it needs). Counted against Archit's targets.",
+  "started": "2026-12-25T12:22:52+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
