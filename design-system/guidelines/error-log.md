@@ -2646,6 +2646,11 @@ look A was all that was left.
 - Pre-market drafts follow the same rule where an article's own figure is accepted. On seven saved pre-market posts eleven more facts pass, none is lost.
 - Account 2's review (25 December): a weekday is the one in the week up to the article, never the next; a rumour, a denial or a refusal does not confirm an approval; buyer and seller may not change places, in facts with a figure too (`fact_pack.swapped`). No saved fact changes its status.
 
+## E-331 · 2026-12-25 · A validation story could start without its switches
+- Symptom: Account 2 found premarket-2026-12-28-v2 (V1 story 4) in none of the switch lists. engine/enrol.py copies settings only to a live date, never a -v2 copy, so the paid build would have run the old planner path.
+- Cause: being a validation story was a promise in the status file, not something the build checked. test_validation_set only checks the slugs already declared.
+- Rule: a test build of a carousel edition (controller_test, or a reason starting TEST BUILD, REHEARSAL or VALIDATION) starts only if its slug is declared in validation.slugs and is in every list validation.lists names for its kind. Otherwise studio_run.sh stops before any model call and names the missing lists. `validation_gate.py --add <slug>` declares a story with a declared sibling's switches. Live builds are untouched.
+- Check: engine/test_validation_gate.py. Every test build of an edition since the validation set began (24 Dec, 34 requests) passes; the 22–23 Dec ones, run before it, would have been stopped.
 ## E-316 · 2026-12-25 · A line beside the fact was called its cause
 - Symptom: November's inflation was put down to December's oil prices; Lupin's sale got "Lupin agreed to divest its Brazilian arm" as its own reason, and a slide then wrote "The buyer is a subsidiary, so Lupin agreed to divest". A deal also carried the article's own day as the day it was agreed.
 - Cause: a why was kept once the article held its words anywhere. Nobody asked whether the article gives it as the reason for this fact.
