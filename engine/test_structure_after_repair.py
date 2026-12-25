@@ -101,8 +101,7 @@ def test_the_reviews_line_keeps_the_meaning_it_took_off():
     old = "A bond is a loan; its yield is the return. Yields rise when prices fall."
     new = "A bond is a loan; this one is repaid in 2036. Yields rise when prices fall."
     assert repair_round.with_meaning(old, new, WORSE) == [
-        "A bond is a loan. This one is repaid in 2036; its yield is the return. Yields rise when prices fall.",
-        "A bond is a loan. This one is repaid in 2036; its yield is the return."]
+        "A bond is a loan. This one is repaid in 2036; its yield is the return. Yields rise when prices fall."]           # never without a sentence of the review's own (E-406)
 
 
 def test_nothing_is_added_for_another_fault_or_without_a_meaning():

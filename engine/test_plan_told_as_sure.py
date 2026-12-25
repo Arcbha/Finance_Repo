@@ -25,3 +25,15 @@ def test_the_short_company_name_and_a_condition():
     told = ["Vedanta Ltd plans to split the unit once lenders approve."]
     assert meaning_words.swapped("Vedanta will divide the unit in March.", told)
     assert meaning_words.swapped("Once lenders approve, Vedanta will divide the unit.", told) == []
+
+
+def test_code_prints_the_sources_own_hedge():
+    """E-406: the finished slide's line gets "plans to" for nothing; a line with nothing to put right stays"""
+    import claims
+    assert meaning_words.as_planned("The RBI will favour these VRR loans over its other cash tools.", [RBI]) == "The RBI plans to favour these VRR loans over its other cash tools."
+    for line in ("Bank funding teams will watch these loan terms.", "The RBI plans to favour these VRR loans.", "The RBI will not comment."):
+        assert meaning_words.as_planned(line, [RBI]) == line
+    odd = ["Vedanta is likely to split the unit in March."]
+    assert "will" in meaning_words.as_planned("Vedanta will split the unit in March.", odd)          # "Vedanta likely to split" is no sentence
+    s = {"heading": "RBI plans to favour loans", "dek": "Banks will watch.", "copy": ["The RBI will favour these VRR loans."], "fact": RBI}
+    assert claims.planned(s, RBI) and s["copy"] == ["The RBI plans to favour these VRR loans."] and not claims.planned(s, RBI)

@@ -61,7 +61,7 @@ TERMS = {
     r"\b(?:the fed|federal reserve)\b": r"central bank",
     r"\b(?:QIP|qualified institutional placement)\b": r"institutional investors|large investors",
     # …or what it does to the price: two reviews of one slide wrote that line and code refused it for want of "return" (E-402)
-    r"\b(?:bond )?yields?\b": r"\breturns?\b|current price|\bprices? falls? when (?:its |bond )?yields? rise",
+    r"\b(?:bond )?yields?\b": r"\breturns?\b|current price|\bprices? falls? when (?:its |bond )?yields? rise|\bhigher (?:bond )?yields? (?:can )?means? lower (?:bond )?prices?",
 }
 # the plain words code adds itself where TERMS finds a term unexplained; each satisfies its own TERMS pattern (E-198)
 PLAIN = dict(zip(TERMS, ("loans to a government or company", "the interest", "hundredths of a percentage point", "the US central bank",
@@ -170,10 +170,21 @@ NOT_THEIRS = re.compile(rf"(?i)\b{_READERS}(?:['’] (?:shares?|stock)(?: price)
                         rf" (?:finish(?:ed)?|closed?|ended?|opened?) (?:the (?:day|session|week) )?(?:below|above|lower|higher|down|up|at|flat|near)\b)")
 
 
+DOING = re.compile(r"(?i)^((?:[\w’'-]+ ){0,3}?(?:[\w’'-]+s|people) )(?:who|that|with|[a-z]{3,}ing)\b.*$")
+
+
+def group_core(who):
+    """the people themselves: "investors weighing EQT-backed Straive shares" are investors. Asked for the whole phrase, a slide with a table
+    failed six answers (evening-2026-12-25-v2, E-407)"""
+    m = DOING.match(str(who or "").strip())
+    return m[1].strip() if m else str(who or "")
+
+
 def group_named(who, slide):
     """all the group's words stand on the slide, apart or together: "Belrise Industries agrees to pay" · "Shareholders could see the
     bill change" (test 34, E-227). "Indian retail investors" are named by "investors" or "investor", never by "foreign investors" (E-377)"""
     said = norm(" ".join([slide.get("heading", ""), slide.get("dek", ""), *grammar.words_of([slide.get(k) for k in ("copy", "items", "bullets", "rows")])]))
+    who = group_core(who)
     core = [w for w in who.split() if w not in HOME]
     if len(core) == 1 and len(who.split()) > 1 and core[0].endswith("s"):
         return bool(re.search(rf"(?<!\w)(?<!-){re.escape(core[0][:-1])}s?(?!\w)", re.sub(rf"\b{OTHERS}(?: \w+)? {re.escape(core[0][:-1])}s?\b", " ", said)))
