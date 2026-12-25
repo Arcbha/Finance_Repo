@@ -128,7 +128,9 @@ def test_no_table_without_figures():
     assert slide_build.rows_or_line(one, pack) and one["block"] == "para"
     assert not slide_build.rows_or_line(two, pack) and two["block"] == "rows"
     own = {**one, "block": "rows", "rows": [{"name": "Buyers", "value": "Funds copying FTSE indices"}, {"name": "Trigger", "value": "Shares added to index"}]}
-    assert not slide_build.rows_or_line(own, pack) and own["rows"]             # the plan's own table can still stand in
+    assert slide_build.rows_or_line(own, pack) and own["block"] == "para"        # printed, this table confused the reader of midday-2026-12-19-v2
+    own = {**one, "block": "rows", "rows": [{"name": "Buyers", "value": "Funds copying FTSE indices"}, {"name": "June high", "value": "₹538"}]}
+    assert not slide_build.rows_or_line(own, pack) and own["rows"]             # the plan's own table with a figure can still stand in
 
 
 def test_a_price_target_never_reaches_the_plan():
