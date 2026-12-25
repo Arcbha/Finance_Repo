@@ -2,9 +2,13 @@
 
 Plan: Archit's Account 1 brief (25 Dec 09:32 IST), on top of the Carousel Optimisation Plan (24 Dec). This file is the one backlog
 and the handoff. One editor: the "Optimise Sol, Sonnet and Opus usage" thread (primary); the midday thread ("Cut midday and
-evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-25 18:30 IST.
+evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-25 19:25 IST.
 
 ## Handoff (read first)
+
+- 25 Dec 19:25 IST: story 1 (Lupin) FINISHED clean at 18:27: ready, desk PASS, reader 5, 128,982 tokens over 8 attempts, $0.206.
+  Story 2 (Pernod) at attempt 2: 102,457 tokens, $0.197, stopped at review on slide 4 wording and the clip; attempt 3 after the
+  midday thread's E-343/E-344 runs end. Then story 3 (postmarket-2026-12-16-v2) and story 5.
 
 - 25 Dec 18:30 IST: Lupin at attempt 7 (128,982 tokens, over the 110,000 target), attempt 8 queued by the midday thread after
   PR 657 (E-342). Story 2 (Pernod) running since 18:20 on main with PRs 654 (the review sees the slides code measured alike,
@@ -65,7 +69,8 @@ evening post costs") and the leaks thread ("Find the next token and call leaks")
 | 1.5 | midday-2026-12-20-v2 from slides (words settled by code, E-318) | build-20261225-153333 | PRs 644, 646 | desk PASS, reader 4, freshness PASS; stopped at certify on the likeness gate (the review wrote "upper band", the engine knows only "top") | 48,017 (108,423 over 1.1–1.5; Sonnet 45,015; $0.206) | midday thread E-319: band words, soft cover subjects held still under the words, the review's own line on the last slide |
 | 1.6 | midday-2026-12-20-v2, cover loop again + one look at slides 1, 2, 8 | build-20261225-163741 | E-319 | review failed: the Brazil affiliate point told on slides 1, 5 and 8; the reader guessed what "stays local" means | 10,483 Sonnet (118,906 over 1.1–1.6) | midday thread E-340, E-341: the last look's lines printed by code |
 | 1.7 | midday-2026-12-20-v2, nothing made again, one look at slides 1, 5, 8 | build-20261225-171242 | E-340, E-341 | desk PASS, reader 5; review failed on slide 8 repeating slides 1 and 5 (the reviewer was shown a follow-slide headline that is never printed) | 10,076 Sonnet (128,982 over 1.1–1.7; $0.206) | PR 657 (E-342); attempt 8 queued 18:09 IST |
-| 2.1 | evening-2026-12-21-v4 (Pernod Ricard India IPO papers) | build-20261225-181658 | main ff529032 (PRs 654, 655, 657 in) | running since 18:20 IST | — | — |
+| 2.1 | evening-2026-12-21-v4 (Pernod Ricard India IPO papers) | build-20261225-181658 | main ff529032 (PRs 654, 655, 657) | failed at facts: 4 of 6 usable; the 20 sites after a brand list were read as Absolut's, and the filing sentence refused for the word "advertisement" | 2,539 DeepSeek | PR 663 (E-334): on the saved draft 6 of 6 |
+| 2.2 | evening-2026-12-21-v4 from facts | build-20261225-185553 | PR 663 | first pass through facts, plan, slides, creative, pictures (2 options + 6, $0.15) and render; desk PASS on figures, reader 4; clip refused (25% of the motion under words, want ≤ 15%); after one repair the review still failed slide 4: "the parent's shares" read as the French parent's stock, and slide 4 repeats slide 2's offer for sale | 99,918 (102,457 over 2.1–2.2; Sonnet 45,031, Opus 21,688, Sol 19,937; $0.197) | midday thread E-343 (cover words keep the bought clip), E-344 (one words call for open reader lines); attempt 3 after a free rehearsal |
 
 Story 1 has used 5 attempts, so the 1.5-attempt average is already missed for V1. Merged during the window, each with free replay
 and full suite: 634 (leaks), 637 (midday), 640 (publish hold, E-246 class: premarket-2026-12-24 and every -vN of it stay unpublished),
