@@ -8,6 +8,15 @@
    "reason": "Being fixed in the thread: Cut midday and evening post costs",
    "finding_commit": "65202e5a58887da8c86d6ad27a356392a466c57a",
    "reproduced": "yes, on main 288d2650 with our own lines: 'The regulator saw the share sale', 'has saw the share sale'"
+  },
+  {
+   "at": "2026-12-25T18:01:43+00:00",
+   "status": "ADAPTED",
+   "key": "5d48a92511d79791",
+   "reason": "Our fix (E-388) matches a regulator to the body the article names, and code never rewords an approval, vote or refusal. An approval that is only awaited no longer backs a finished one.",
+   "finding_commit": "1a033ce626e2a7e3c1d6121b06c84de6d10d2be4",
+   "reproduced": "yes, on main 288d2650",
+   "overlap": "PR 677"
   }
  ]
 }

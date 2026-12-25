@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "totals": {
-  "ADAPTED": 1,
-  "REVIEWED": 2,
+  "ADAPTED": 2,
+  "REVIEWED": 1,
   "SUBMITTED": 1
  },
  "findings": [
@@ -48,15 +48,15 @@
    "title": "A regulator approval is reworded to saw",
    "area": "engine/claims.py",
    "priority": "P0",
-   "status": "REVIEWED",
+   "status": "ADAPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ADAPTED",
+   "reason": "Our fix (E-388) matches a regulator to the body the article names, and code never rewords an approval, vote or refusal. An approval that is only awaited no longer backs a finished one.",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T17:58:35+00:00",
-   "updated_at": "2026-12-25T17:59:38+00:00",
+   "updated_at": "2026-12-25T18:01:43+00:00",
    "revision": 1,
    "key": "5d48a92511d79791",
    "files": {
@@ -76,6 +76,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-25T17:59:38+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ADAPTED",
+     "at": "2026-12-25T18:01:43+00:00",
      "by": "account-1"
     }
    ]
