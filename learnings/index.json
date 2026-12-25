@@ -1,10 +1,11 @@
 {
  "schema": 1,
  "totals": {
+  "ADAPTED": 1,
   "CLOSED": 25,
   "DEFERRED": 6,
   "IMPLEMENTED": 6,
-  "REVIEWED": 3,
+  "REVIEWED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -1004,15 +1005,15 @@
    "title": "Code turns the reviewer's line back into the opening the reader refused",
    "area": "engine/repair_round.py",
    "priority": "P1",
-   "status": "REVIEWED",
+   "status": "ADAPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ADAPTED",
+   "reason": "Same fault found from the build's own log; fixed by code instead of asking the writer.",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T22:03:10+00:00",
-   "updated_at": "2026-12-25T22:05:02+00:00",
+   "updated_at": "2026-12-25T22:07:56+00:00",
    "revision": 1,
    "key": "9b507e5ba5c0ec83",
    "files": {
@@ -1032,6 +1033,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-25T22:05:02+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ADAPTED",
+     "at": "2026-12-25T22:07:56+00:00",
      "by": "account-1"
     }
    ]
