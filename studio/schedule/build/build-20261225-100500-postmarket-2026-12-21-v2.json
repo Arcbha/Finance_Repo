@@ -3,8 +3,11 @@
   "kind": "postmarket",
   "note": "",
   "added": "2026-12-25T10:05:00+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
-  "why": "TEST BUILD 56 (fresh past-day postmarket post, not for publishing): E-305 and E-306: the desk reads the verified background, its own words are not looked at again as pictures; free cover movement instead of the refused clip, every token switch on together; the studio takes the cover pick; dates fixed at the post's own day."
+  "why": "TEST BUILD 56 (fresh past-day postmarket post, not for publishing): E-305 and E-306: the desk reads the verified background, its own words are not looked at again as pictures; free cover movement instead of the refused clip, every token switch on together; the studio takes the cover pick; dates fixed at the post's own day.",
+  "started": "2026-12-25T10:24:39+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
