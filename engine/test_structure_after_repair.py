@@ -91,3 +91,20 @@ def test_the_stand_in_names_what_a_measured_pair_shares(monkeypatch):
     assert rehearse.named(review, []) == review
     monkeypatch.setattr(subprocess, "run", lambda *a, **k: types.SimpleNamespace(stdout="", returncode=1))
     assert rehearse.shared_names(ROOT, "x") == []
+
+
+WORSE = ["'yields' unexplained ('Bond yields rise') — say on this slide what it does", "explain Yields at first use, in the sentence that uses it"]
+
+
+def test_the_reviews_line_keeps_the_meaning_it_took_off():
+    old = "A bond is a loan; its yield is the return. Yields rise when prices fall."
+    new = "A bond is a loan; this one is repaid in 2036. Yields rise when prices fall."
+    assert repair_round.with_meaning(old, new, WORSE) == [
+        "A bond is a loan. This one is repaid in 2036; its yield is the return. Yields rise when prices fall.",
+        "A bond is a loan. This one is repaid in 2036; its yield is the return."]
+
+
+def test_nothing_is_added_for_another_fault_or_without_a_meaning():
+    old, new = "A bond is a loan; its yield is the return.", "This one is repaid in 2036. Yields rise."
+    assert repair_round.with_meaning(old, new, [*WORSE, "41 words on the slide (≤ 38)"]) == []
+    assert repair_round.with_meaning("Bond yields rose on Tuesday.", new, WORSE) == []

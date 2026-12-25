@@ -2105,7 +2105,8 @@ def audit(slug, d, spec, slides, theme, meas):
         import script_check as scc
         nt = (d / "notes.md").read_text() if (d / "notes.md").exists() else ""
         burnt = [str(x) for s in slides for x in (s.get("copy") or [])]
-        burnt += [str(s.get(k, "")) for s in slides if s.get("block") for k in ("heading", "dek")]   # grammar slides (E-101) print the plan's heading + dek, not `copy`
+        import grammar
+        burnt += [line for s in slides if s.get("block") for line in grammar.words_of(s)]   # everything a grammar slide prints, its rows and bullets too (E-101, E-399)
         burnt += [s.get(k, "") for s in slides if s["type"] in ("cover", "end") and (s.get("clip") or s.get("poster")) for k in ("kicker", "title", "sub", "line", "cta")]
         copy = " ".join(x["text"] for m in meas for x in m) + " " + " ".join(burnt).replace("*", "")
         rb = scc.rulebook(nt, copy)
