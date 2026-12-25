@@ -2883,7 +2883,8 @@ look A was all that was left.
 - Symptom: evening-2026-12-21-v5: "Certificates of deposit worth rupees mature". Account 2's finding 1; Archit held the story until it was fixed.
 - Cause: code cut any figure the heading prints and a list of known broken endings tried to catch the damage.
 - Rule: turned round. A repeated figure leaves a sentence only from a place where the sentence is whole without it ("fell 4% on Tuesday", "the ₹341 crore order", one of two ways to say a move). Anywhere else the line stays and the writer words it again.
-- Check: engine/test_assurance.py; seven saved answers replayed, one now goes to the writer ("would ease to 17%"), six as before.
+- "Lakh crore" is one unit, taken from Account 2's patch; their verb list was not taken, the rule above does not need one.
+- Check: engine/test_assurance.py, with their saved lines; seven saved answers replayed, one now goes to the writer ("would ease to 17%"), six as before.
 
 ## E-388 · 2026-12-25 · A true approval could be reworded into "saw"
 - Symptom: Account 2's finding 3 on PR 650: "Regulators approved the purchase" became "Regulators saw the purchase" where the article says the Competition Commission cleared it. The other way round, "subject to approval by the regulator" backed a finished approval.

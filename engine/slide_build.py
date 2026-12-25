@@ -909,7 +909,7 @@ def cleaned(v):
     return v
 
 
-UNIT_AFTER = r"(?:\s*(?:%|per cent|points?|crore|lakh|bps|billion|million|trillion|bn|mn|cr))?(?:\s+(?:per|a|an)\s+(?:ounce|barrel|share|dollar|unit|tonne|kg|gram))?"
+UNIT_AFTER = r"(?:\s*(?:%|(?:per cent|points?|lakh crore|crore|lakh|bps|billion|million|trillion|bn|mn|cr)\b))?(?:\s+(?:rupees|dollars|euros)\b)?(?:\s+(?:per|a|an)\s+(?:ounce|barrel|share|dollar|unit|tonne|kg|gram))?"
 
 
 BARE_MONEY = re.compile(r"(?i)(?<!\d)(?<!lakh)(?<!crore)(?<!million)(?<!billion)(?<!trillion)\s(?:rupees|dollars)\b")
@@ -923,7 +923,7 @@ BROKEN = re.compile(r"(?i)\b(?:fell|rose|lost|gained|dropped|climbed|slid|shed|j
 
 
 MOVED = r"(?:rose|rises?|fell|falls?|climb(?:ed|s)?|drop(?:ped|s)?|declined?|slid|slipped|slumped|sank|jump(?:ed|s)?|surged|soared|rall(?:ied|ies)|advanced|gained|eased|dipped|plunged|tumbled|rebounded|recovered|retreated|weakened|strengthened)"
-STANDS_WITHOUT = re.compile(rf"(?i)\b{MOVED}(?: (?:further|again|back|slightly|sharply|together|only))?$")      # "fell 4% on Tuesday" → "fell on Tuesday"
+STANDS_WITHOUT = re.compile(rf"(?i)\b{MOVED}(?: (?:further|again|back|slightly|sharply|together|only))?$|\bshort(?: of)?$")      # "fell 4% on Tuesday" → "fell on Tuesday"
 OWNER_WORD = re.compile(r"(?i)\b(?:the|its|their|his|her|this|that|a|an)$")                                  # "the ₹341 crore order" → "the order"
 LEVEL_WORD = re.compile(r"(?i)\b(?:reached|hit|touched)$")                                                  # the sentence is finished below
 
@@ -964,7 +964,7 @@ def heading_echo(s):
             continue
         new, whole = text, True
         for m in reversed(list(re.finditer(r"(?<![\w.])([+-]?\d(?:,?\d)*(?:\.\d+)?)", text.replace("−", "-")))):
-            unit = re.match(r"\s*(?:%|per cent|points?\b|crore\b|lakh\b|bps\b)?", text[m.end():], re.I)
+            unit = re.match(r"\s*(?:%|per cent|points?\b|lakh crore\b|crore\b|lakh\b|bps\b)?", text[m.end():], re.I)
             if not any(k in top for k in editorial.figures(text[m.start():m.end() + unit.end()])):      # "Nifty 50 fell 97.35": 50 stays
                 continue
             tail = re.match(UNIT_AFTER, text[m.end():], re.I)
