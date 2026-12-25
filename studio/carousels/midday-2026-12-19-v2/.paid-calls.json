@@ -360,39 +360,10 @@
  "repair-round-ff9d46cd246acca410be": {
   "step": "repair-round",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T03:55:43+00:00",
   "req": "build-20261225-090143-midday-2026-12-19-v2",
-  "attempt": "51719276434.1",
-  "reply": [
-   {
-    "3": {
-     "set": {
-      "dek": "On 15 June 2026, shareholders who bought at listing were down 33%."
-     },
-     "why": "Gives Friday its date by tying the drop to the listing date and removes the unclear 'Friday' reference."
-    },
-    "6": {
-     "set": {
-      "copy": [
-       "In October, one share touched a 52-week low of ₹334.20."
-      ]
-     },
-     "why": "Labels ₹334.20 as the 52-week low, so it can be read against the June peak."
-    }
-   },
-   {
-    "input_tokens": 710,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 384,
-    "output_tokens": 107,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51719276434.1"
  },
  "review-51c9d03f85d1a55956f6": {
   "step": "review",
@@ -430,5 +401,67 @@
     }
    ]
   }
+ },
+ "repair-round-1aa501ec52e9595d6b74": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T04:47:25+00:00",
+  "req": "build-20261225-094500-midday-2026-12-19-v2",
+  "attempt": "51725356361.1",
+  "reply": [
+   {
+    "3": {
+     "set": {
+      "dek": "The shares were carved out of Vedanta Limited and started trading on 15 June 2026.",
+      "copy": []
+     },
+     "why": "Drops the 33% figure and the listing-day fall wording, keeps the demerger and June date, and uses the full company name."
+    }
+   },
+   {
+    "input_tokens": 558,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 72,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "repair-round-again-bca4667775049a433d7b": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T04:47:29+00:00",
+  "req": "build-20261225-094500-midday-2026-12-19-v2",
+  "attempt": "51725356361.1",
+  "reply": [
+   {
+    "3": {
+     "set": {
+      "dek": "The shares were carved out of Vedanta Limited and started trading on 15 June 2026.",
+      "copy": [
+       "The demerger split Vedanta into four companies."
+      ]
+     },
+     "why": "Removes the unconfirmed 33% and the listing-day dating, keeps full company name, one copy line and word limits."
+    }
+   },
+   {
+    "input_tokens": 251,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 768,
+    "output_tokens": 74,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
  }
 }
