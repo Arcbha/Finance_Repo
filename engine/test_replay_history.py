@@ -31,6 +31,7 @@ def test_a_stand_in_is_never_counted_as_a_repair_or_a_new_fault():
     assert rh.judge({**ROW, "stage": "facts"}, "plan", lost) == "cleared"    # the stage it had stopped at did run and pass
     assert rh.judge({**ROW, "stage": "facts"}, "facts", ["Fact pack could not draft (fewer than two sources fetched)"]) == "untested"
     assert rh.judge({**ROW, "stage": "loop"}, "loop", ["16% of the motion is under words"]) == "untested"
+    assert rh.judge({**ROW, "stage": "review"}, "loop", ["25% of the motion is under words"]) == "untested"    # its own clip had passed (E-360)
     assert rh.judge({**ROW, "stage": "review"}, "review", ["reader score 3"]) == "review"
 
 
