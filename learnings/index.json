@@ -2,11 +2,11 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 3,
-  "ADAPTED": 1,
+  "ADAPTED": 2,
   "CLOSED": 18,
   "DEFERRED": 6,
   "IMPLEMENTED": 5,
-  "REVIEWED": 4,
+  "REVIEWED": 3,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -336,15 +336,15 @@
    "title": "A reader's question about one word stops a post when its headline is locked and the slide is full",
    "area": "engine/repair_round.py",
    "priority": "P1",
-   "status": "REVIEWED",
+   "status": "ADAPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ADAPTED",
+   "reason": "Solved another way: the review's own line is kept and gets back what a yield is. The reserve patch is not needed",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T20:20:40+00:00",
-   "updated_at": "2026-12-25T20:51:04+00:00",
+   "updated_at": "2026-12-25T20:51:35+00:00",
    "revision": 2,
    "key": "9acdccba8b3da0f7",
    "files": {
@@ -366,6 +366,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-25T20:51:04+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ADAPTED",
+     "at": "2026-12-25T20:51:35+00:00",
      "by": "account-1"
     }
    ]
