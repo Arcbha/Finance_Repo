@@ -7,6 +7,8 @@ on:
   push:
     branches: [main]
     paths: ["engine/*.py", "engine/*.json", "engine/runtime/**", "studio/glossary.json", "studio/model-routing.json"]
+  schedule:
+    - cron: "50 */3 * * *"      # a merge made by a bot starts no workflow: every three hours the list job looks whether the scorecard is behind (E-365)
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,14 +19,18 @@ jobs:
   list:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs: { due: "${{ steps.due.outputs.why }}" }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main, fetch-depth: 600, filter: "blob:none", sparse-checkout: "engine\nstudio/schedule\nstudio/benchmarks", lfs: false }
       - run: python3 engine/replay_history.py collect
+      - id: due
+        run: echo "why=$(python3 engine/replay_history.py due)" | tee -a "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with: { name: list, path: studio/benchmarks/failed-builds.json, retention-days: 3 }
   replay:
     needs: list
+    if: needs.list.outputs.due != '' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:

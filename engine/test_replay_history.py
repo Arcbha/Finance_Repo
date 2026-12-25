@@ -19,6 +19,7 @@ def test_each_result_of_a_replay():
     echo = 'slide 3 as written: {"kicker": "Overnight futures", "heading": "GIFT Nifty moves above"}'
     assert rh.judge({**ROW, "cause": echo}, "dry", [echo, "slide 3: 42 words on the slide"]) == "other"
     assert rh.judge({**ROW, "stage": "review"}, "review", ["reader score 3"]) == "review"
+    assert rh.judge({**ROW, "stage": "review"}, "", []) == "cleared" and rh.judge({**ROW, "stage": "review"}, "", [], looked=False) == "review"
 
 
 def test_a_stand_in_is_never_counted_as_a_repair_or_a_new_fault():
@@ -122,3 +123,25 @@ def test_the_stop_is_where_the_build_ended():
     card = {"build": {"stopped": "loop"}}
     assert rh.stage_of({"card": card, "error": "repair done review done certify failed ✗ Sameness review"}) == "certify"
     assert rh.stage_of({"card": card, "error": "the action dies out"}) == rh.stage_of({"card": card, "error": "art failed, then again"}) == "loop"
+
+
+def test_the_timer_replays_only_when_the_scorecard_is_behind(monkeypatch):
+    files, rows, now = [""], [1], {"engine": "abc", "builds_failed": 1}
+    monkeypatch.setattr(rh, "read", lambda p: now if p == rh.SCORE else {"builds": rows})
+    monkeypatch.setattr(rh, "git", lambda *a, **k: type("R", (), {"returncode": 0, "stdout": files[0]}))
+    assert rh.due() == ""
+    files[0] = "engine/test_claims.py\n"
+    assert rh.due() == ""                                         # a test alone changes no result
+    files[0] = "engine/claims.py\nengine/test_claims.py\n"
+    assert rh.due() == "1 engine file(s) changed since abc"
+    files[0], rows[:] = "", [1, 2]
+    assert rh.due() == "1 new failed build(s)"
+
+
+def test_the_second_look_is_not_the_first_one_handed_back(tmp_path):
+    """build-20261225-091716: the saved review was told, then the same answer came back from the receipts in place of the stand-in's"""
+    (tmp_path / ".paid-calls.json").write_text(json.dumps({"calls": {"review-1": {"step": "review", "reply": {}}, "plan-1": {"step": "plan", "reply": "{}"}}}))
+    (tmp_path / "cold-read.json").write_text("{}")
+    rh.unlooked(tmp_path)
+    assert list(json.loads((tmp_path / ".paid-calls.json").read_text())["calls"]) == ["plan-1"] and not (tmp_path / "cold-read.json").exists()
+    rh.unlooked(tmp_path / "nothing")
