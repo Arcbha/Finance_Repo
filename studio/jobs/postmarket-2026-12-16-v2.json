@@ -31,22 +31,22 @@
       "main": {
         "session_pct": 1.0,
         "weekly_pct": 0.0,
-        "minutes": 0.8
+        "minutes": 0.3
       }
     },
     "tokens": {
-      "input": 8,
-      "output": 7004,
+      "input": 4,
+      "output": 2840,
       "cache_read": 0,
-      "cache_write": 19317,
-      "total": 26329
+      "cache_write": 8082,
+      "total": 10926
     },
-    "minutes": 0.8,
+    "minutes": 0.3,
     "failovers": 0,
-    "finished": "2026-12-25T17:22:35+00:00",
+    "finished": "2026-12-25T18:22:03+00:00",
     "kind": "postmarket",
-    "total_pct": 4.0,
-    "runs": 3
+    "total_pct": 5.0,
+    "runs": 4
   },
   "dead_why": "stale: dated 2026-12-16, more than 3 days old, left open at start"
 }

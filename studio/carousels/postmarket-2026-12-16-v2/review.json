@@ -1,16 +1,16 @@
 {
  "slug": "postmarket-2026-12-16-v2",
- "export": "eda3c690e9a35b6c",
+ "export": "194706a16dd8177b",
  "defects": [
   {
    "slide": 4,
    "area": "reader",
-   "what": "“Oil prices and US yields made bonds less attractive.”: It does not say whether oil prices and US yields went up or down, so I had to guess that both rose. It also does not explain how either one makes Indian bonds less attractive."
+   "what": "“India's 2036 government bond”: The slide never says what 2036 refers to, so I had to guess it is the year the loan is repaid."
   },
   {
    "slide": 4,
    "area": "desk",
-   "what": "Say that oil and US yields rose; shorten the headline to stay within 50 words."
+   "what": "Add that oil and US bond yields rose, and explain what 2036 means."
   }
  ]
 }

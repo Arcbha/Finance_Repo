@@ -2,25 +2,25 @@
   "step": "review",
   "status": "failed",
   "problems": [
-    "slide 4: ‘Oil prices and US yields made bonds less attractive.’ — It does not say whether oil prices and US yields went up or down, so I had to guess that b",
-    "reader score 3 < 4",
-    "desk: slide 4: Say that oil and US yields rose; shorten the headline to stay within 50 words."
+    "  slide 4 · desk: Add that oil and US bond yields rose, and explain what 2036 means.",
+    "slide 4: ‘India's 2036 government bond’ — The slide never says what 2036 refers to, so I had to guess it is the year the loan is rep",
+    "desk: slide 4: Add that oil and US bond yields rose, and explain what 2036 means."
   ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 32.6,
+      "seconds": 34.3,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/audit.txt": "c73b59cd83138957f2e2d97d45eb813854e8331f343dc86e244d8decaa4ce8cb"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/audit.txt": "de0039ee01fd8ec52ef54ff808853c88e161fdef09fb01def998f3da97c76b59"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/desk.md": "29d7a49cd84e6b8bed4d883de99fb04480ccbc88be0b25233cb53778d3215ee1",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/cold-read.json": "691403eb8e69c05fb27ba668e3b49fd16e53b32f0cfc79bada755c1ad2a27766"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/desk.md": "024a35a26d358750e21d9fb4c8ab6567afbc8eb3bb536b107fb2436c8e7c72b0",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/cold-read.json": "e83e413eb94e1beb313cd834b161b7fdb78008f12082888d90a169ba37c09508"
   },
-  "at": "2026-12-25T17:22:44+00:00",
-  "req": "build-20261225-223705-postmarket-2026-12-16-v2",
-  "attempt": "51820274081.1"
+  "at": "2026-12-25T18:22:13+00:00",
+  "req": "build-20261225-232021-postmarket-2026-12-16-v2",
+  "attempt": "51827734401.1"
 }
