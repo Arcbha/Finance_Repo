@@ -106,3 +106,25 @@ Why: Slide 3's figures, dates and company names match the pack, with no hype, ad
 Cold read: FAIL — 2 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-25T15:03:25+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 083c01de1f43e62b
+
+
+Why: Figures, period and company name match F09; only the face-value explanation could be clearer.
+Cold read: FAIL — 2 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-25T15:04:52+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 2c32ccf647bf9b5f
+
+
+Why: Slide 5 matches F09, and the rewritten face value explanation settles the last review's concern.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix

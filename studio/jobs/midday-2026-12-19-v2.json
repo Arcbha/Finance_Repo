@@ -1,67 +1,71 @@
 {
-  "id": "midday-2026-12-19-v2",
-  "started": "2026-12-24T14:43:05Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-24T14:43:05Z",
-      "note": "/midday 2026-12-19"
-    },
-    {
-      "stage": "dead",
-      "at": "2026-12-24T16:52:52Z",
-      "note": "stale: dated 2026-12-19, more than 3 days old, left open at start"
-    },
-    {
-      "stage": "done",
-      "at": "2026-12-25T13:22:18Z",
-      "note": "controller"
-    },
-    {
-      "stage": "done",
-      "at": "2026-12-25T14:12:41Z",
-      "note": "controller"
-    }
+ "id": "midday-2026-12-19-v2",
+ "started": "2026-12-24T14:43:05Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-24T14:43:05Z",
+   "note": "/midday 2026-12-19"
+  },
+  {
+   "stage": "dead",
+   "at": "2026-12-24T16:52:52Z",
+   "note": "stale: dated 2026-12-19, more than 3 days old, left open at start"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-25T13:22:18Z",
+   "note": "controller"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-25T14:12:41Z",
+   "note": "controller"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-25T15:05:43Z",
+   "note": "controller"
+  }
+ ],
+ "command": "/midday 2026-12-19",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-25T15:05:43Z",
+ "branch": "main",
+ "where": "github",
+ "cost": {
+  "session_pct": 0.0,
+  "weekly_pct": 0.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/midday 2026-12-19",
-  "pipeline": "carousel",
-  "status": "done",
-  "stage": "done",
-  "updated": "2026-12-25T14:12:41Z",
-  "branch": "main",
-  "where": "github",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 0.0,
     "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 0.0,
-        "weekly_pct": 0.0,
-        "minutes": 0.6
-      }
-    },
-    "tokens": {
-      "input": 8,
-      "output": 5039,
-      "cache_read": 0,
-      "cache_write": 15650,
-      "total": 20697
-    },
-    "minutes": 0.6,
-    "failovers": 0,
-    "finished": "2026-12-25T14:11:56+00:00",
-    "kind": "midday",
-    "total_pct": 4.0,
-    "runs": 4
+    "minutes": 0.6
+   }
   },
-  "dead_why": "stale: dated 2026-12-19, more than 3 days old, left open at start",
-  "publish": "needs-repair",
-  "issues": [
-    "fresh reader: slide 2: ‘Trigger Shares in index’ — I had to guess that this means the funds buy once the stock is added to a FTSE index. The ",
-    "fresh reader: slide 5: ‘Small here means holding shares with a total face value of u’ — \"Face value\" is not explained, so a newcomer may take it to mean the market value of the s"
-  ]
+  "tokens": {
+   "input": 8,
+   "output": 5039,
+   "cache_read": 0,
+   "cache_write": 15650,
+   "total": 20697
+  },
+  "minutes": 0.6,
+  "failovers": 0,
+  "finished": "2026-12-25T14:11:56+00:00",
+  "kind": "midday",
+  "total_pct": 4.0,
+  "runs": 4
+ },
+ "dead_why": "stale: dated 2026-12-19, more than 3 days old, left open at start",
+ "publish": "needs-repair",
+ "issues": [
+  "fresh reader: slide 5: ‘Small here means up to ₹2 lakh of face value.’ — The slide explains face value but never gives this share's face value, so I can't tell how"
+ ]
 }

@@ -2,7 +2,7 @@
  "counts": {
   "full": 2,
   "reuse": 1,
-  "changed": 6
+  "changed": 8
  },
  "decisions": [
   {
@@ -104,6 +104,30 @@
    "why": "slides 3 changed since the last look",
    "slides": [
     3
+   ]
+  },
+  {
+   "at": "2026-12-25T15:03:00+00:00",
+   "req": "build-20261225-200126-midday-2026-12-19-v2",
+   "attempt": "51803295331.1",
+   "action": "changed",
+   "why": "slides 2, 3, 5 changed since the last look; 2, 3 in its own words",
+   "slides": [
+    5
+   ],
+   "own": [
+    2,
+    3
+   ]
+  },
+  {
+   "at": "2026-12-25T15:04:28+00:00",
+   "req": "build-20261225-200126-midday-2026-12-19-v2",
+   "attempt": "51803295331.1",
+   "action": "changed",
+   "why": "slides 5 changed since the last look",
+   "slides": [
+    5
    ]
   }
  ],
@@ -326,6 +350,48 @@
     "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"
    },
    "blocking": []
+  },
+  {
+   "at": "2026-12-25T15:03:25+00:00",
+   "req": "build-20261225-200126-midday-2026-12-19-v2",
+   "attempt": "51803295331.1",
+   "action": "changed",
+   "slides": [
+    5
+   ],
+   "engine": "40bc8dae9a69",
+   "files": {
+    "01.mp4": "f3985310fb99227febb13c2ac236ee6e15aed191dac7d451d634bd3d6d201bbb",
+    "02.png": "ec6b95376f0edbb8b02acf95d34db3d5fbd17c1770abad640aae665673a972cb",
+    "03.png": "0408b8408482f3f570d584d388ba27e02dba45f5c5bb883d41150df6a2354002",
+    "04.png": "7b0c56d1df0fdbf6fc3b43e913673b362166f10999544fc876eae71b397e0a01",
+    "05.png": "bd80d2a9338be2ae9481a4cf7d97402b0f14c774e3821d45a7b6daf9a16fae82",
+    "06.png": "660ae74b25c270a729bc7f2a7213b55c6f01f3c1f18e527743ed51cad548ded0",
+    "07.png": "3aac29ae974636de7319108443c83869df3361a055a5f0981162880382e3aa04",
+    "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"
+   },
+   "blocking": []
+  },
+  {
+   "at": "2026-12-25T15:04:52+00:00",
+   "req": "build-20261225-200126-midday-2026-12-19-v2",
+   "attempt": "51803295331.1",
+   "action": "changed",
+   "slides": [
+    5
+   ],
+   "engine": "40bc8dae9a69",
+   "files": {
+    "01.mp4": "f3985310fb99227febb13c2ac236ee6e15aed191dac7d451d634bd3d6d201bbb",
+    "02.png": "ec6b95376f0edbb8b02acf95d34db3d5fbd17c1770abad640aae665673a972cb",
+    "03.png": "0408b8408482f3f570d584d388ba27e02dba45f5c5bb883d41150df6a2354002",
+    "04.png": "7b0c56d1df0fdbf6fc3b43e913673b362166f10999544fc876eae71b397e0a01",
+    "05.png": "4b8d2f18edb648201760efdbf646c5b314c89821f41fa96d5b207f64121aa600",
+    "06.png": "660ae74b25c270a729bc7f2a7213b55c6f01f3c1f18e527743ed51cad548ded0",
+    "07.png": "3aac29ae974636de7319108443c83869df3361a055a5f0981162880382e3aa04",
+    "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"
+   },
+   "blocking": []
   }
  ],
  "rounds": [
@@ -501,6 +567,50 @@
     "03.png": "d4eb7fc4ed9758d4e19f042c89e3f59f4e65b4e24574458b70ce84ef6c0c6860",
     "04.png": "7b0c56d1df0fdbf6fc3b43e913673b362166f10999544fc876eae71b397e0a01",
     "05.png": "c51f43efcc5adae25278329aea7a1ec381f0346441edaca0fc4f8f7235d2477e",
+    "06.png": "660ae74b25c270a729bc7f2a7213b55c6f01f3c1f18e527743ed51cad548ded0",
+    "07.png": "3aac29ae974636de7319108443c83869df3361a055a5f0981162880382e3aa04",
+    "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"
+   }
+  },
+  {
+   "at": "2026-12-25T15:03:00+00:00",
+   "req": "build-20261225-200126-midday-2026-12-19-v2",
+   "attempt": "51803295331.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: rows rewritten in the review's own words",
+    "slide 3: dek rewritten in the review's own words",
+    "slide 5: copy rewritten"
+   ],
+   "open": [],
+   "asked": true,
+   "files": {
+    "01.mp4": "f3985310fb99227febb13c2ac236ee6e15aed191dac7d451d634bd3d6d201bbb",
+    "02.png": "ec6b95376f0edbb8b02acf95d34db3d5fbd17c1770abad640aae665673a972cb",
+    "03.png": "0408b8408482f3f570d584d388ba27e02dba45f5c5bb883d41150df6a2354002",
+    "04.png": "7b0c56d1df0fdbf6fc3b43e913673b362166f10999544fc876eae71b397e0a01",
+    "05.png": "bd80d2a9338be2ae9481a4cf7d97402b0f14c774e3821d45a7b6daf9a16fae82",
+    "06.png": "660ae74b25c270a729bc7f2a7213b55c6f01f3c1f18e527743ed51cad548ded0",
+    "07.png": "3aac29ae974636de7319108443c83869df3361a055a5f0981162880382e3aa04",
+    "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"
+   }
+  },
+  {
+   "at": "2026-12-25T15:04:28+00:00",
+   "req": "build-20261225-200126-midday-2026-12-19-v2",
+   "attempt": "51803295331.1",
+   "stage": "review",
+   "fixed": [
+    "slide 5: copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "f3985310fb99227febb13c2ac236ee6e15aed191dac7d451d634bd3d6d201bbb",
+    "02.png": "ec6b95376f0edbb8b02acf95d34db3d5fbd17c1770abad640aae665673a972cb",
+    "03.png": "0408b8408482f3f570d584d388ba27e02dba45f5c5bb883d41150df6a2354002",
+    "04.png": "7b0c56d1df0fdbf6fc3b43e913673b362166f10999544fc876eae71b397e0a01",
+    "05.png": "4b8d2f18edb648201760efdbf646c5b314c89821f41fa96d5b207f64121aa600",
     "06.png": "660ae74b25c270a729bc7f2a7213b55c6f01f3c1f18e527743ed51cad548ded0",
     "07.png": "3aac29ae974636de7319108443c83869df3361a055a5f0981162880382e3aa04",
     "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"

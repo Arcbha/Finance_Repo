@@ -1,16 +1,11 @@
 {
  "slug": "midday-2026-12-19-v2",
- "export": "68f89322f1d463e2",
+ "export": "2c32ccf647bf9b5f",
  "defects": [
-  {
-   "slide": 2,
-   "area": "reader",
-   "what": "“Trigger Shares in index”: I had to guess that this means the funds buy once the stock is added to a FTSE index. The slide does not say which index, when it will be added, or whether it already has been."
-  },
   {
    "slide": 5,
    "area": "reader",
-   "what": "“Small here means holding shares with a total face value of up to ₹2 lakh.”: \"Face value\" is not explained, so a newcomer may take it to mean the market value of the shares and misread who counts as a small investor."
+   "what": "“Small here means up to ₹2 lakh of face value.”: The slide explains face value but never gives this share's face value, so I can't tell how many shares or how much money at market price still counts as a small investor."
   }
  ]
 }

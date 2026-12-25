@@ -5,22 +5,21 @@
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 29.0,
+      "seconds": 24.4,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/audit.txt": "25edc69d2c04c5a490d6d524602dd6e5394baa7bbbcdc0b9ffa6c222d434bcc0"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/audit.txt": "2eefeea660634d7fefcb18a94cf4d48d0a7631823296800ec604cb6402b77c5b"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/desk.md": "42453959fdb315b51d49fb9e0e9185abc7b2a8fd56e1381a6edfc5fdda36ba07",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/cold-read.json": "fe9788bb342b6068de8bdd656c2cc3c058727077ec833c2d985a08d03cb25114"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/desk.md": "a67a67d283f3a4d74f2c241365628c6bf0e7889187e7b3173c4ae9bec3fae100",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/cold-read.json": "8343334168a87d70e29c30fe6df92fc893810682e099bc942d234a9298ea550c"
   },
-  "at": "2026-12-25T14:12:01+00:00",
-  "req": "build-20261225-192033-midday-2026-12-19-v2",
-  "attempt": "51796824558.1",
+  "at": "2026-12-25T15:04:52+00:00",
+  "req": "build-20261225-200126-midday-2026-12-19-v2",
+  "attempt": "51803295331.1",
   "needs_repair": [
-    "slide 2: ‘Trigger Shares in index’ — I had to guess that this means the funds buy once the stock is added to a FTSE index. The ",
-    "slide 5: ‘Small here means holding shares with a total face value of u’ — \"Face value\" is not explained, so a newcomer may take it to mean the market value of the s"
+    "slide 5: ‘Small here means up to ₹2 lakh of face value.’ — The slide explains face value but never gives this share's face value, so I can't tell how"
   ]
 }

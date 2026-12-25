@@ -1,35 +1,22 @@
 {
-  "export": "68f89322f1d463e2fd5d3889072b521eabb93ba243cea58609c3813936046c46",
+  "export": "2c32ccf647bf9b5fd935b8766fecd496c084a30d777ced14fbee488643498209",
   "reader": "sonnet",
-  "at": "2026-12-25T14:11:58+00:00",
-  "what": "Vedanta Aluminium Metal shares fell 4.19% on 18 December, leaving them down 33% in 2026, the year they began trading after being carved out of Vedanta Limited.",
-  "why": "Slide 3 and the other slides give no reason for the fall; they only explain that the company was separated from Vedanta Limited and listed on 15 June 2026.",
-  "soWhat": "If I held the shares I would be sitting on a weaker stock, and I would watch for possible index-fund buying and the board's buyback decision on 22 December.",
+  "at": "2026-12-25T15:04:48+00:00",
+  "what": "Vedanta Aluminium Metal's shares are down 33% since listing in June, index-tracking funds may buy about $320 million of them, and its board will consider a buyback on 22 December.",
+  "why": "The expected buying comes from the stock joining FTSE indices that some funds copy, but the slides don't explain why the share price fell.",
+  "soWhat": "As a shareholder, I should watch for the index-fund buying and the buyback decision, though neither is shown to guarantee that the price will steady.",
   "score": 4,
   "confusions": [
     {
-      "slide": 2,
-      "line": "Trigger Shares in index",
-      "why": "I had to guess that this means the funds buy once the stock is added to a FTSE index. The slide does not say which index, when it will be added, or whether it already has been."
-    },
-    {
       "slide": 5,
-      "line": "Small here means holding shares with a total face value of up to ₹2 lakh.",
-      "why": "\"Face value\" is not explained, so a newcomer may take it to mean the market value of the shares and misread who counts as a small investor."
+      "line": "Small here means up to ₹2 lakh of face value.",
+      "why": "The slide explains face value but never gives this share's face value, so I can't tell how many shares or how much money at market price still counts as a small investor."
     }
   ],
-  "repeats": [
-    {
-      "slides": [
-        1,
-        3
-      ],
-      "figure": "33%",
-      "why": "Slide 1 already said the shares are down 33% since listing in June, and slide 3 gives the same fall again."
-    }
-  ],
+  "repeats": [],
   "desk": {
     "rule": "I checked figures and dates hardest: slide 3 misdates the 33% fall, and slide 6's 30% conflicts with the close.",
+    "slide3": "A large silver aluminium coil fills the picture band above the headline, text and follow footer, with every line reading in full.",
     "figures": [
       {
         "slide": 1,
@@ -44,12 +31,6 @@
         "ok": true
       },
       {
-        "slide": 2,
-        "figure": "$320 million",
-        "fact": "F05",
-        "ok": true
-      },
-      {
         "slide": 5,
         "figure": "11.3%",
         "fact": "F09",
@@ -57,13 +38,7 @@
       },
       {
         "slide": 5,
-        "figure": "Nearly 20 lakh",
-        "fact": "F09",
-        "ok": true
-      },
-      {
-        "slide": 5,
-        "figure": "end of September",
+        "figure": "20 lakh",
         "fact": "F09",
         "ok": true
       },
@@ -72,80 +47,23 @@
         "figure": "₹2 lakh",
         "fact": "F09",
         "ok": true
-      },
-      {
-        "slide": 3,
-        "figure": "4.19%",
-        "fact": "F02",
-        "ok": true
-      },
-      {
-        "slide": 3,
-        "figure": "18 December",
-        "fact": "F02",
-        "ok": true
-      },
-      {
-        "slide": 3,
-        "figure": "33%",
-        "fact": "F01",
-        "ok": true
-      },
-      {
-        "slide": 3,
-        "figure": "2026",
-        "fact": "F01",
-        "ok": true
-      },
-      {
-        "slide": 3,
-        "figure": "four",
-        "fact": "F01",
-        "ok": true
-      },
-      {
-        "slide": 3,
-        "figure": "15 June 2026",
-        "fact": "F01",
-        "ok": true
       }
     ],
     "fixes": [],
     "clearer": [
       {
-        "slide": 2,
-        "set": {
-          "body": [
-            {
-              "name": "Buyers",
-              "value": "Funds copying the FTSE list"
-            },
-            {
-              "name": "Trigger",
-              "value": "Stock joining FTSE indices"
-            }
-          ]
-        }
-      },
-      {
         "slide": 5,
         "set": {
           "body": [
-            "Small here means holding shares with a total face value of up to ₹2 lakh. Face value is a share's fixed base amount, separate from market price."
+            "Small here means up to ₹2 lakh of face value, a fixed amount per share.",
+            "The same shares can have a different value at market price."
           ]
-        }
-      },
-      {
-        "slide": 3,
-        "set": {
-          "dek": "Shareholders saw the stock drop 4.19% on Friday, 18 December. Its 2026 fall now stands at 33%."
         }
       }
     ],
-    "slide3": "A large silver aluminium coil fills the picture band above the headline, text and follow footer, with every line reading in full.",
     "voice": "PASS",
     "verdict": "PASS",
-    "why": "Slide 3's figures, dates and company names match the pack, with no hype, advice or named source."
+    "why": "Slide 5 matches F09, and the rewritten face value explanation settles the last review's concern."
   },
   "freshness": {
     "elements": [
@@ -166,16 +84,16 @@
   },
   "recheck": {
     "slides": [
-      3
+      5
     ],
-    "first": "2d41ff284b9ab11e"
+    "first": "083c01de1f43e62b"
   },
   "files": {
     "01.mp4": "f3985310fb99227febb13c2ac236ee6e15aed191dac7d451d634bd3d6d201bbb",
-    "02.png": "70a9b6a5ed02e26748915552b3bbf4f6cf242e2d1c67942e592c7358bd74f1d1",
-    "03.png": "d4eb7fc4ed9758d4e19f042c89e3f59f4e65b4e24574458b70ce84ef6c0c6860",
+    "02.png": "ec6b95376f0edbb8b02acf95d34db3d5fbd17c1770abad640aae665673a972cb",
+    "03.png": "0408b8408482f3f570d584d388ba27e02dba45f5c5bb883d41150df6a2354002",
     "04.png": "7b0c56d1df0fdbf6fc3b43e913673b362166f10999544fc876eae71b397e0a01",
-    "05.png": "c51f43efcc5adae25278329aea7a1ec381f0346441edaca0fc4f8f7235d2477e",
+    "05.png": "4b8d2f18edb648201760efdbf646c5b314c89821f41fa96d5b207f64121aa600",
     "06.png": "660ae74b25c270a729bc7f2a7213b55c6f01f3c1f18e527743ed51cad548ded0",
     "07.png": "3aac29ae974636de7319108443c83869df3361a055a5f0981162880382e3aa04",
     "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"
