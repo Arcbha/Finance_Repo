@@ -17,7 +17,7 @@ concurrency:
   group: learnings-check          # its own group: it never holds or cancels a build
   cancel-in-progress: false
 env:
-  NOTICE_PR: '0'
+  NOTICE_PR: '680'
 jobs:
   look:
     runs-on: ubuntu-24.04
