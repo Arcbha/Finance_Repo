@@ -2,12 +2,11 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 2,
-  "ADAPTED": 1,
   "CLOSED": 4,
   "DEFERRED": 5,
   "IMPLEMENTED": 4,
   "REVIEWED": 8,
-  "SUBMITTED": 2,
+  "SUBMITTED": 3,
   "VERIFIED": 2,
   "WITHDRAWN": 1
  },
@@ -1157,7 +1156,7 @@
    "title": "The likeness check compares posts with a list that stopped growing",
    "area": "engine/carousel.py",
    "priority": "P1",
-   "status": "ADAPTED",
+   "status": "SUBMITTED",
    "owner": "account-1",
    "decision": "ADAPTED",
    "reason": "Root causes 1 and 2 confirmed and fixed with two more found: a picture band read as a streak, and old merges into elements whose shape the phrase never names (E-336, PR 685). Recommendation 1 not taken: the measured overlap stays a gate; elements naming only the slide grammar's fixed structure no longer rest instead. Recommendation 2 adapted: shape links kept but limited to elements recent posts used. Recommendation 3 taken: every pass writes the list, backfilled with nine posts.",
@@ -1167,11 +1166,12 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T18:28:06+00:00",
-   "updated_at": "2026-12-25T18:59:25+00:00",
-   "revision": 1,
-   "key": "6383ff644e723a6a",
+   "updated_at": "2026-12-25T19:26:15+00:00",
+   "revision": 2,
+   "key": "42b29f0639663780",
    "files": {
     "benchmarks": [
+     "benchmarks/A2-20261225-the-likeness-check-compares-posts-with-a-list-that-stopped-g/resting_new_rule.py",
      "benchmarks/A2-20261225-the-likeness-check-compares-posts-with-a-list-that-stopped-g/resting_refusals.py"
     ]
    },
@@ -1190,6 +1190,11 @@
      "status": "ADAPTED",
      "at": "2026-12-25T18:59:25+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-25T19:26:15+00:00",
+     "by": "account-2"
     }
    ]
   },
