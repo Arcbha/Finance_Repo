@@ -126,10 +126,12 @@ def main():
             if top is None:
                 continue
             wm, wm_bg, score = best_ink(top, pool)
-            sw, sw_bg, _ = best_ink(foot, pool) if foot is not None else (wm, wm_bg, 0)
+            sw, sw_bg, seen = best_ink(foot, pool) if foot is not None else (wm, wm_bg, 0)
+            if n == 1 and foot is not None and seen < 3:           # no ink reads on a busy foot, and a box there is refused (E-092): the
+                s["swipe"] = False                                # picture goes without the cue (E-399)
             s["chromeColors"] = {"wm": wm, "brand": wm, "swipe": sw, "wmBg": wm_bg, "swipeBg": sw_bg}
             s.pop("chromeInk", None)
-            done.append(f"slide {n}: chrome ink {wm} on the header band ({score:.1f}:1), footer {sw}")
+            done.append(f"slide {n}: chrome ink {wm} on the header band ({score:.1f}:1), footer {sw if s.get('swipe') is not False else 'left off: no ink reads on the picture there'}")
 
     for gate in [g for g in bad if g.startswith(LAYOUT_GATES + FOLLOW_GATES)]:
         nums = slides_in(bad[gate]) or ([3] if gate.startswith(FOLLOW_GATES) else [])
