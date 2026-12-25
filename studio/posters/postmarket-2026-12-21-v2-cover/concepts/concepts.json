@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The leap over the sagging ribbon",
+   "idea": "One dancer leaps high while the broad ribbon in her hand sags to the floor. The ribbon is the Nifty slipping below its open; the leap is Belrise.",
+   "beats": "Read the claim, see the leap, follow the ribbon down to the floor, then read the dek for the two facts.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/postmarket-2026-12-21-v2-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/postmarket-2026-12-21-v2-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The spring on the sagging cushion",
+   "idea": "A tall steel coil spring stands at full stretch on a cushion that sags under it. The cushion is the soft market; the spring is Belrise's jump.",
+   "beats": "Read the claim, see the spring at full stretch, notice the cushion giving way beneath it, then read the dek.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/postmarket-2026-12-21-v2-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/postmarket-2026-12-21-v2-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "The dancer shows both halves of the news in one picture: the ribbon sags while she leaps. It also answers the editor's own note on the dancer bookmark, and a broad waving ribbon is a movement that films well."
+}
