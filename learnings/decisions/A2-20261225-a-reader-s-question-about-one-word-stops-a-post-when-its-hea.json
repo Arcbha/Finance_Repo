@@ -21,6 +21,15 @@
    "key": "9acdccba8b3da0f7",
    "reason": "Solved another way: the review's own line is kept and gets back what a yield is. The reserve patch is not needed",
    "finding_commit": "3534ed12764eb37212500ad8020143ec9fefbb50"
+  },
+  {
+   "at": "2026-12-25T20:51:37+00:00",
+   "status": "IMPLEMENTED",
+   "key": "9acdccba8b3da0f7",
+   "reason": "Solved another way: the review's own line is kept and gets back what a yield is. The reserve patch is not needed",
+   "finding_commit": "fb21f497c18490c8d8c990aa2b7e36f9d5a029b6",
+   "pr": "691",
+   "commit": "d327d53d"
   }
  ]
 }
