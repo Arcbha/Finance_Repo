@@ -1,25 +1,27 @@
 {
   "step": "review",
-  "status": "failed",
-  "problems": [
-    "copy: slide 4: reader: “India's 2036 government bond” — The slide never says what 2036 refers to, so I had to guess it is the year the loan is repaid. [repair refused: paragraph repair must preserve nonempty lines]",
-    "copy: slide 4: desk: Add that oil and US bond yields rose, and explain what 2036 means. [repair refused: paragraph repair must preserve nonempty lines]"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 34.3,
+      "seconds": 33.2,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/audit.txt": "deedef6d20d5f7f82ec75b7d3ad49a67cf807318f172924456bc8ad9ba9d0f83"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/audit.txt": "26d24f529fb29c9efd0126f0ceea8f91f9f2fa9631235326aaddacaec270936d"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/desk.md": "024a35a26d358750e21d9fb4c8ab6567afbc8eb3bb536b107fb2436c8e7c72b0",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/cold-read.json": "e83e413eb94e1beb313cd834b161b7fdb78008f12082888d90a169ba37c09508"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/desk.md": "e96edeb733f83e807dfa300087e4d131e39c67152ebd5073d5c6003bd67dbc99",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/cold-read.json": "af06d13996ef9476e0951c49bc90383fe30acf439721abc671511953df2303b1"
   },
-  "at": "2026-12-25T18:22:13+00:00",
-  "req": "build-20261225-232021-postmarket-2026-12-16-v2",
-  "attempt": "51827734401.1"
+  "at": "2026-12-25T21:12:35+00:00",
+  "req": "build-20261226-015107-postmarket-2026-12-16-v2",
+  "attempt": "51847900590.1",
+  "needs_repair": [
+    "slide 4: ‘Indian bondholders lose value as 2036 bond yield rises’ — The next line says the yield is the return, so I could not see why a higher return makes h",
+    "slide 4: ‘Oil and US bond yields rebounded, ending recent bond gains.’ — I had to guess why dearer oil or higher US yields would hurt Indian government bonds.",
+    "reader score 3 < 4"
+  ]
 }

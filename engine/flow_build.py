@@ -226,7 +226,7 @@ def bands(pack, filing, look):
     if 0 < now["in"].get("other", 0) < SMALL:      # "Sales & other income": one inflow
         now["in"]["sales"] += now["in"].pop("other")
         folded.append("other income")
-    if min(now["out"].get("wear", 0), now["out"].get("interest", 0)) < SMALL and look == "A":      # one band unless both can be drawn (E-390)
+    if min(now["out"].get("wear", 0), now["out"].get("interest", 0)) < SMALL and look == "A":      # one band unless both can be drawn (E-410)
         now["out"]["wear"] = now["out"].get("wear", 0) + now["out"].pop("interest", 0)
     last = "interest" if "interest" in now["out"] else "wear"
     for k in ("tax", "oneoff"):

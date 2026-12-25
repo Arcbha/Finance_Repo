@@ -1,35 +1,24 @@
 {
- "at": "2026-12-25T20:01:01+00:00",
- "req": "build-20261226-002828-postmarket-2026-12-16-v2",
- "attempt": "51839524020.1",
- "asked": true,
+ "at": "2026-12-25T21:12:02+00:00",
+ "req": "build-20261226-015107-postmarket-2026-12-16-v2",
+ "attempt": "51847900590.1",
+ "asked": false,
  "stages": {
   "review": {
    "status": "done",
+   "second": true,
+   "open": 2,
    "fixed": [
-    "slide 4: copy rewritten in the review's own words"
+    "slide 4: dek rewritten in the review's own words"
    ],
-   "left": [
-    {
-     "owner": "copy",
-     "slide": 4,
-     "what": "reader: “India's 2036 government bond” — The slide never says what 2036 refers to, so I had to guess it is the year the loan is repaid. [repair refused: paragraph repair must preserve nonempty lines]",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 4,
-     "what": "desk: Add that oil and US bond yields rose, and explain what 2036 means. [repair refused: paragraph repair must preserve nonempty lines]",
-     "drop": []
-    }
-   ],
-   "asked": true,
-   "retry": false,
+   "left": [],
+   "asked": false,
+   "retry": true,
    "seen": {
     "01.mp4": "7dadcc98e3bf583033054e3b541314acbb2623cace71383bc0290e316426b23c",
     "02.png": "bc7a5ffb5cffab159d0d7138a81db3106ba544099ee8f5795d832dfc05b6276b",
     "03.png": "e48ccaa1867e5779898031498d06153a85fa8e4bcb00043bf0635752c63fa3f1",
-    "04.png": "c757a48728b8c0696b26d39865dfb679c1c03f368f8c3bf6cf8e5e6320fce9d3",
+    "04.png": "4d6041a84a63560678bba48580c4dc8f29edb8732ba71afba42dccd8dbbde21e",
     "05.png": "62cc9dea694f333dbb58fffa95713c24a1862cb5ea0bb19716ee63bbe3f4fae7",
     "06.png": "02d7eebf114efe36f3fbe770813f65d35b40ef3de1815c8b812bcd9d5b806bb8",
     "07.png": "55c7945f2d33e1c99ddc74cfa190540cd94a9171db905899e5316df24e93a6ec",

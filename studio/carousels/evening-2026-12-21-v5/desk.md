@@ -12,3 +12,25 @@ Why: Figures match, but certificates and repo terms are unexplained, and slides 
 Cold read: FAIL — 13 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 4 fixes
+
+## Final · combined review (2026-12-25T21:01:02+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 53f4e7f6bba0d913
+
+
+Why: Slide 3 matches fact F04, and the other slides' printed figures match their confirmed facts.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-25T21:02:20+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 5ebce8f73a01adf2
+
+
+Why: Slide 3 matches F04, prints no unsupported figure, and settles the last review's unclear wording.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix

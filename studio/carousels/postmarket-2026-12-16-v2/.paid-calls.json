@@ -613,39 +613,10 @@
  "recheck-30597b0ef1702a69aa25": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T18:21:40+00:00",
   "req": "build-20261225-232021-postmarket-2026-12-16-v2",
-  "attempt": "51827734401.1",
-  "reply": {
-   "model": "sonnet",
-   "results": [
-    "{\"what\":\"On 16 December, the yield on India's government bond due in 2036 rose about 0.02 percentage points to 7.2115%, which means its price fell.\",\"why\":\"The slides give no cause for the rise in yield; slide 4 only explains that yields rise when bond prices fall.\",\"soWhat\":\"If I already own this bond, or possibly a bond fund holding it, my investment is now worth slightly less.\",\"confusions\":[{\"slide\":4,\"line\":\"India's 2036 government bond\",\"why\":\"The slide never says what 2036 refers to, so I had to guess it is the year the loan is repaid.\"}],\"repeats\":[],\"score\":4}",
-    "{\"desk\":{\"figures\":[{\"slide\":4,\"figure\":\"2036\",\"fact\":\"F11\",\"ok\":true},{\"slide\":4,\"figure\":\"16 December\",\"fact\":\"F11\",\"ok\":true},{\"slide\":4,\"figure\":\"0.02 percentage points\",\"fact\":\"F11\",\"ok\":true},{\"slide\":4,\"figure\":\"7.2115%\",\"fact\":\"F11\",\"ok\":true}],\"fixes\":[{\"slide\":4,\"change\":\"Add that oil and US bond yields rose, and explain what 2036 means.\",\"set\":{\"dek\":\"A bond is a loan; this one is repaid in 2036. Yields rise when prices fall.\",\"body\":[\"Oil and US bond yields rebounded, ending recent bond gains. The yield rose about 0.02 percentage points to 7.2115% on 16 December.\"]}}],\"clearer\":[],\"slide3\":\"\",\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Slide 4 still omits the oil and US yield rise the last review asked for.\"}}"
-   ],
-   "usage": [
-    {
-     "attempts": [
-      {
-       "tokens": {
-        "input": 4,
-        "output": 2840,
-        "cache_read": 0,
-        "cache_write": 8082,
-        "total": 10926
-       },
-       "turns": 2,
-       "requests": 2,
-       "session_pct": 1.0,
-       "minutes": 0.3,
-       "account": "main",
-       "outcome": "ok"
-      }
-     ],
-     "num_turns": 2
-    }
-   ]
-  }
+  "attempt": "51827734401.1"
  },
  "repair-round-da300ed2cad22b05cb20": {
   "step": "repair-round",
@@ -710,5 +681,50 @@
     }
    }
   ]
+ },
+ "recheck-03059e6dc59144a02b83": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-25T21:10:23+00:00",
+  "req": "build-20261226-015107-postmarket-2026-12-16-v2",
+  "attempt": "51847900590.1"
+ },
+ "recheck-60b8604367f40ef3fbad": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T21:12:03+00:00",
+  "req": "build-20261226-015107-postmarket-2026-12-16-v2",
+  "attempt": "51847900590.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"The yield on India's government bond maturing in 2036 rose about 0.02 percentage points to 7.2115% on 16 December, ending recent bond gains.\",\"why\":\"The slide says oil prices and US bond yields rebounded, though it does not explain how either pushes up the Indian yield.\",\"soWhat\":\"If I hold this bond, or possibly a bond fund that owns it, my holding is probably worth a little less, even though the slide calls the yield the return.\",\"confusions\":[{\"slide\":4,\"line\":\"Indian bondholders lose value as 2036 bond yield rises\",\"why\":\"The next line says the yield is the return, so I could not see why a higher return makes holders lose value. The slide never says that bond prices fall when yields rise, and that only appears on slide 8.\"},{\"slide\":4,\"line\":\"Oil and US bond yields rebounded, ending recent bond gains.\",\"why\":\"I had to guess why dearer oil or higher US yields would hurt Indian government bonds.\"}],\"repeats\":[],\"score\":3}",
+    "{\"desk\":{\"figures\":[{\"slide\":4,\"figure\":\"2036\",\"fact\":\"F11\",\"ok\":true},{\"slide\":4,\"figure\":\"0.02 percentage points\",\"fact\":\"F11\",\"ok\":true},{\"slide\":4,\"figure\":\"7.2115%\",\"fact\":\"F11\",\"ok\":true},{\"slide\":4,\"figure\":\"16 December\",\"fact\":\"F11\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":4,\"set\":{\"dek\":\"This 2036 bond is a loan to India's government. Its price falls when yields rise.\",\"body\":[\"Oil and US bond yields rebounded, cooling demand and ending recent bond gains. The yield rose about 0.02 percentage points to 7.2115% on 16 December.\"]}}],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures and date match F11; the clearer wording explains why rising yields hurt bondholders.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2425,
+        "cache_read": 0,
+        "cache_write": 8202,
+        "total": 10631
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
  }
 }

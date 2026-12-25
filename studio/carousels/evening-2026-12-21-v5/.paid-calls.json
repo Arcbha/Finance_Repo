@@ -391,5 +391,50 @@
     }
    ]
   }
+ },
+ "recheck-adf437fc168442404125": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-25T21:00:29+00:00",
+  "req": "build-20261226-015106-evening-2026-12-21-v5",
+  "attempt": "51846799610.1"
+ },
+ "recheck-3e2fcf34436bee523df0": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T21:01:55+00:00",
+  "req": "build-20261226-015106-evening-2026-12-21-v5",
+  "attempt": "51846799610.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"The RBI held one-on-one talks with treasurers at mostly state-run banks about how they would raise money to replace deposits coming due.\", \"why\": \"Banks are more than ₹3 trillion short of cash, with large certificates of deposit maturing, strong credit growth, tax outflows and subdued government spending.\", \"soWhat\": \"As an investor or depositor, I should watch how banks find replacement cash and on what RBI loan terms, though the slides do not spell out any effect on my deposit rates or bank shares.\", \"confusions\": [{\"slide\": 3, \"line\": \"Worries included many deposits coming due.\", \"why\": \"I had to guess whether these 'deposits' are the certificates of deposit on slide 2 or ordinary customer deposits, and whose worry it was, the RBI's or the banks'.\"}], \"repeats\": [{\"slides\": [3, 8], \"figure\": \"Follow The Rupee Magazine\", \"why\": \"The follow request on slide 3 comes again on slide 8 with much the same promise of news on how banks get cash.\"}], \"score\": 4}",
+    "{\"desk\":{\"figures\":[],\"fixes\":[],\"clearer\":[{\"slide\":3,\"set\":{\"body\":[\"These one-on-one talks with bank treasurers covered scarce cash. One worry: many bank certificates of deposit coming due.\"]}}],\"slide3\":\"A moustached man in glasses looks toward a bank branch below the headline and text, above the follow line, and every line reads in full.\",\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 3 matches F04, prints no unsupported figure, and settles the last review's unclear wording.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1915,
+        "cache_read": 0,
+        "cache_write": 7733,
+        "total": 9652
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.2,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
  }
 }

@@ -1,6 +1,8 @@
 {
  "counts": {
-  "full": 1
+  "full": 1,
+  "repair": 1,
+  "changed": 2
  },
  "decisions": [
   {
@@ -10,6 +12,43 @@
    "action": "full",
    "why": "first review of this post",
    "slides": []
+  },
+  {
+   "at": "2026-12-25T20:59:28+00:00",
+   "req": "build-20261226-015106-evening-2026-12-21-v5",
+   "attempt": "51846799610.1",
+   "action": "repair",
+   "why": "slides 3 changed, but 6 finding(s) of the last look are still open",
+   "slides": [
+    3
+   ]
+  },
+  {
+   "at": "2026-12-25T21:00:28+00:00",
+   "req": "build-20261226-015106-evening-2026-12-21-v5",
+   "attempt": "51846799610.1",
+   "action": "changed",
+   "why": "slides 2, 3, 4, 5, 6, 7 changed since the last look; 2, 4, 5, 6, 7 in its own words",
+   "slides": [
+    3
+   ],
+   "own": [
+    2,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "at": "2026-12-25T21:01:54+00:00",
+   "req": "build-20261226-015106-evening-2026-12-21-v5",
+   "attempt": "51846799610.1",
+   "action": "changed",
+   "why": "slides 3 changed since the last look",
+   "slides": [
+    3
+   ]
   }
  ],
  "looks": [
@@ -62,6 +101,48 @@
      "what": "desk: Stop repeating the 14-day and 28-day terms already printed on slide 4. [say it without 14, 28: another slide already prints it]"
     }
    ]
+  },
+  {
+   "at": "2026-12-25T21:01:02+00:00",
+   "req": "build-20261226-015106-evening-2026-12-21-v5",
+   "attempt": "51846799610.1",
+   "action": "changed",
+   "slides": [
+    3
+   ],
+   "engine": "b169ab87c721",
+   "files": {
+    "01.mp4": "babd3a1b85e98acb11aa0ac2c112ff0e813759543831c5f7cf8aa9f87cc2da04",
+    "02.png": "a9ff5093a967e953cbb15beea951acdec6064387082f217abf5b1276af8996c2",
+    "03.png": "f15a62691fe26e7932be72b2e681bcb646d302f381225dbd499212e6c274798a",
+    "04.png": "25c9ee5a1372461bb0996ccdf2eb64a8aca7b8ff69c59a6717ef3ce6b662c9bd",
+    "05.png": "7f4f64f4d753442f6a43c9e964069c937e54373b958dffe1d17aa8093b84ff17",
+    "06.png": "54ec55af695e79a494997b8abaee37122cbfadf93452e4b4edbda2c5f9950ebf",
+    "07.png": "18992c24012403b4666067df403955f997f55f5dfa036154da3875a72412a52a",
+    "08.png": "3b9c45b2a3b94a2d2d0adf7c4955b7f7d5663741f02db9cbbfd801a5194a54d0"
+   },
+   "blocking": []
+  },
+  {
+   "at": "2026-12-25T21:02:20+00:00",
+   "req": "build-20261226-015106-evening-2026-12-21-v5",
+   "attempt": "51846799610.1",
+   "action": "changed",
+   "slides": [
+    3
+   ],
+   "engine": "b169ab87c721",
+   "files": {
+    "01.mp4": "babd3a1b85e98acb11aa0ac2c112ff0e813759543831c5f7cf8aa9f87cc2da04",
+    "02.png": "a9ff5093a967e953cbb15beea951acdec6064387082f217abf5b1276af8996c2",
+    "03.png": "eb62d849f2ccc31cd33874d99d85a3bd3ca093ab2a852504b65df16333cc08e7",
+    "04.png": "25c9ee5a1372461bb0996ccdf2eb64a8aca7b8ff69c59a6717ef3ce6b662c9bd",
+    "05.png": "7f4f64f4d753442f6a43c9e964069c937e54373b958dffe1d17aa8093b84ff17",
+    "06.png": "54ec55af695e79a494997b8abaee37122cbfadf93452e4b4edbda2c5f9950ebf",
+    "07.png": "18992c24012403b4666067df403955f997f55f5dfa036154da3875a72412a52a",
+    "08.png": "3b9c45b2a3b94a2d2d0adf7c4955b7f7d5663741f02db9cbbfd801a5194a54d0"
+   },
+   "blocking": []
   }
  ],
  "rounds": [
@@ -112,6 +193,52 @@
     "05.png": "32dc6b8b33dfd13b7c6c2eb354e3ca1bc121c8412aad50404caf2972d3dc7b2d",
     "06.png": "e6a48fd10468cf7e643fdcf37b2db8845b464581f7797cb07e4ce150a61cd69d",
     "07.png": "28104b1ebf5b0fc9047a04dc6317b2c5783dbace5c175e6d48851ceec9a12a7d",
+    "08.png": "3b9c45b2a3b94a2d2d0adf7c4955b7f7d5663741f02db9cbbfd801a5194a54d0"
+   }
+  },
+  {
+   "at": "2026-12-25T21:00:27+00:00",
+   "req": "build-20261226-015106-evening-2026-12-21-v5",
+   "attempt": "51846799610.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: heading, dek, rows rewritten in the review's own words",
+    "slide 4: heading, dek, bullets rewritten in the review's own words",
+    "slide 5: copy rewritten in the review's own words",
+    "slide 6: dek rewritten in the review's own words",
+    "slide 7: dek, copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "babd3a1b85e98acb11aa0ac2c112ff0e813759543831c5f7cf8aa9f87cc2da04",
+    "02.png": "a9ff5093a967e953cbb15beea951acdec6064387082f217abf5b1276af8996c2",
+    "03.png": "f15a62691fe26e7932be72b2e681bcb646d302f381225dbd499212e6c274798a",
+    "04.png": "25c9ee5a1372461bb0996ccdf2eb64a8aca7b8ff69c59a6717ef3ce6b662c9bd",
+    "05.png": "7f4f64f4d753442f6a43c9e964069c937e54373b958dffe1d17aa8093b84ff17",
+    "06.png": "54ec55af695e79a494997b8abaee37122cbfadf93452e4b4edbda2c5f9950ebf",
+    "07.png": "18992c24012403b4666067df403955f997f55f5dfa036154da3875a72412a52a",
+    "08.png": "3b9c45b2a3b94a2d2d0adf7c4955b7f7d5663741f02db9cbbfd801a5194a54d0"
+   }
+  },
+  {
+   "at": "2026-12-25T21:01:54+00:00",
+   "req": "build-20261226-015106-evening-2026-12-21-v5",
+   "attempt": "51846799610.1",
+   "stage": "review",
+   "fixed": [
+    "slide 3: copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "babd3a1b85e98acb11aa0ac2c112ff0e813759543831c5f7cf8aa9f87cc2da04",
+    "02.png": "a9ff5093a967e953cbb15beea951acdec6064387082f217abf5b1276af8996c2",
+    "03.png": "eb62d849f2ccc31cd33874d99d85a3bd3ca093ab2a852504b65df16333cc08e7",
+    "04.png": "25c9ee5a1372461bb0996ccdf2eb64a8aca7b8ff69c59a6717ef3ce6b662c9bd",
+    "05.png": "7f4f64f4d753442f6a43c9e964069c937e54373b958dffe1d17aa8093b84ff17",
+    "06.png": "54ec55af695e79a494997b8abaee37122cbfadf93452e4b4edbda2c5f9950ebf",
+    "07.png": "18992c24012403b4666067df403955f997f55f5dfa036154da3875a72412a52a",
     "08.png": "3b9c45b2a3b94a2d2d0adf7c4955b7f7d5663741f02db9cbbfd801a5194a54d0"
    }
   }

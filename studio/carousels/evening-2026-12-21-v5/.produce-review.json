@@ -1,39 +1,25 @@
 {
   "step": "review",
-  "status": "failed",
-  "problems": [
-    "engine: the repair was taken back, it opened: ✗ Script rulebook",
-    "copy: slide 2: reader: “Certificates / maturing / Dec 21–Mar 31” — The headline says 'bank deposits' and the table says 'Certificates'. It never says these are certificates of deposit or what they are.",
-    "copy: slide 2: reader: “Paying / bank treasuries” — The table row reads like a fragment. I had to work out that it means bank treasury teams are the ones repaying, and 'treasury' is not explained.",
-    "copy: slide 4: reader: “RBI lends nearly 5 trillion rupees” — It does not say when or over what period. It is also larger than the 3 trillion shortfall, and the slides do not explain how the two fit together.",
-    "copy: slide 4: reader: “The loan terms explain why banks are asking for more time.” — No earlier slide said banks were asking for more time, so this is a jump.",
-    "copy: slide 4: reader: “Repo loans ran 14 and 28 days.” — 'Repo' is never explained.",
-    "copy: slide 5: reader: “Past VRR operations ran 14 and 28 days.” — 'VRR' is never expanded or explained. I had to guess it is the same as the repo loans on slide 4.",
-    "copy: slide 7: reader: “RBI plans to favour loans of varying lengths” — It is unclear what these loans are favoured over, or whether this means the two- to three-month loans that banks want.",
-    "copy: slide 7: reader: “bulk deposits come due” — 'Bulk deposits' is a new term. I cannot tell if these are the 'certificates' on slide 2.",
-    "copy: slide 7: reader: “VRRs of varying maturities will take priority over other tools as deposits mature.” — 'VRRs' is unexplained and the 'other tools' are never named.",
-    "copy: slide 5: 14 and 28 days is told twice (slides [4, 5]): remove it here and say something new from the slide's facts",
-    "copy: slide 4: two- or three-month is told twice (slides [4, 5]): remove it here and say something new from the slide's facts",
-    "copy: slide 6: Tax outflows is told twice (slides [4, 6]): remove it here and say something new from the slide's facts",
-    "copy: slide 2: desk: Name certificates of deposit, explain them, and turn the fragment row into a clear one.",
-    "copy: slide 4: desk: Add the two-week period, explain repo and VRR, and remove points repeated on slides 5 and 6.",
-    "copy: slide 5: desk: Stop repeating the 14-day and 28-day terms already printed on slide 4. [say it without 14, 28: another slide already prints it]"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 59.9,
+      "seconds": 26.0,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/audit.txt": "307dd8972df00b2f36b1e836995cb76b178d5f29fe9c2ff7eb0769b68186739c"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/audit.txt": "1a590fbcb22ed68d3faac4526a4be502a2edeab85bdbe6f88de81c23a9190031"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/desk.md": "9dff984aacb8f8ed99ee356bf4b3970d19a735cfe5e28d5d92c20cf9ff5d3e26",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/cold-read.json": "c13a8e9729c2edb6462b424fba5f3a70cae13fdfc2e4878882038f8db55b08bc"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/desk.md": "c563d8df3f566f518c97bdd64388492e8bfc95d479507f76123ee755e2965676",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/cold-read.json": "fc134384517477127ccbf4d9f0817428cb4bb99119d67a8573b5f367ef8d524a"
   },
-  "at": "2026-12-25T19:51:31+00:00",
-  "req": "build-20261226-002827-evening-2026-12-21-v5",
-  "attempt": "51837410829.1"
+  "at": "2026-12-25T21:02:20+00:00",
+  "req": "build-20261226-015106-evening-2026-12-21-v5",
+  "attempt": "51846799610.1",
+  "needs_repair": [
+    "slide 3: ‘Worries included many deposits coming due.’ — I had to guess whether these 'deposits' are the certificates of deposit on slide 2 or ordi"
+  ]
 }

@@ -1,0 +1,21 @@
+{
+  "step": "certify",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 51.5,
+      "rc": 0
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/cold-read.json": "af06d13996ef9476e0951c49bc90383fe30acf439721abc671511953df2303b1"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/audit.txt": "64ffe8d87f9d719deb9c94e25453fd8853c0398bc275c72756c2c7f028f99e1e"
+  },
+  "at": "2026-12-25T21:13:29+00:00",
+  "req": "build-20261226-015107-postmarket-2026-12-16-v2",
+  "attempt": "51847900590.1"
+}

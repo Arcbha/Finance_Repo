@@ -47,3 +47,25 @@ Why: Slide 4 still omits the oil and US yield rise the last review asked for.
 Cold read: FAIL — 1 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 2 fixes
+
+## Final · combined review (2026-12-25T21:10:52+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: b1d77d028d981ede
+
+
+Why: Figures and cause match F11, earlier requests are settled, and the clearer dek only helps newcomers.
+Cold read: FAIL — 3 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-25T21:12:34+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: dd4e86157b0f493e
+
+
+Why: Figures and date match F11; the clearer wording explains why rising yields hurt bondholders.
+Cold read: FAIL — 3 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix

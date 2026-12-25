@@ -18,7 +18,7 @@
 HOOK: Banks run over ₹3 trillion short of cash
 LOCK-IN (proof): Next comes how the RBI checked banks’ plans to replace that funding.
 BODY 1 — slides 4 — insight: RBI loans can cover a cash gap without replacing the deposit funding that is coming due.
-REHOOK 1: Next comes how the RBI checked banks’ plans to replace that funding.
+REHOOK 1: Banks have asked the RBI for more of them.
 BODY 2 — slides 5, 6 — insight: Banks want longer loans, but even a historically large cash gap doesn’t make those loans a certainty.
 CLOSING: Bank funding teams will watch how long the RBI lends as bulk deposits come due.
 CTA: Follow The Rupee Magazine to see how banks replace deposits.
