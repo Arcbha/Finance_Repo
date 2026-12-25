@@ -2435,3 +2435,8 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Symptom: five cover calls on 24 Dec took 22,648–24,171 tokens each against the 20,000 target, with phase 22_lean_opus (smaller sheets, medium effort) on.
 - Cause: about 12.2K input (prompt and sheets, written to cache) and 10.5–11.9K output, of which the answer itself is about 3,500 (13,300–14,500 characters): about 7,000 tokens of thinking that medium effort did not cut.
 - Rule: phase 23_low_effort_opus runs the lean cover call at low effort, per post, on the validation posts first; it needs 22_lean_opus. Measure the first paid call; keep it only if the cover passes its own checks first time. Tests: test_lean_creative.
+## E-304 · 2026-12-25 · The review refused a post over a date the repair moved, a percentage its own prices denied, and today's calendar
+- Symptom: midday-2026-12-19-v2 failed its second review. "Down 33% in 2026, after listing on 15 June" had become "On 15 June 2026, shareholders were down 33%"; "around 30% below ₹538" stood beside a close of ₹349.80, which is 35% below; and a meeting on 22 December had "already passed" for a post of 19 December.
+- Cause: the figure check read number, unit and direction but never the day; the fact check compared a figure with the article, never with the company's own prices; only the desk's half of the review was told the edition's day.
+- Rule: a move counted from a day is never told as a move of that day. A distance from a high or low that is more than 3 points off the company's own close loses its percentage and keeps its prices. The blind reader reads on the post's day.
+- Check: engine/test_fig_meaning.py, engine/test_trial_facts.py, engine/test_edition_clock.py.

@@ -159,5 +159,81 @@
     }
    }
   ]
+ },
+ "review-c9ea790dc23ecd86e01f": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-25T04:10:05+00:00",
+  "req": "build-20261225-090243-postmarket-2026-12-21-v2",
+  "attempt": "51720763058.1"
+ },
+ "repair-round-95017c93dbae085be37d": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T04:11:00+00:00",
+  "req": "build-20261225-090243-postmarket-2026-12-21-v2",
+  "attempt": "51720763058.1",
+  "reply": [
+   {
+    "5": {
+     "set": {
+      "copy": [
+       "Belrise Industries closed up 15.6%, its biggest single-day gain since listing. It agreed to buy Spain's AE Group (Aercal), an aerostructures maker, for about ₹900 crore cash."
+      ]
+     },
+     "why": "Dropped the unverified defence and investor-reaction line, kept the aerostructures detail and marked the deal value as approximate."
+    }
+   },
+   {
+    "input_tokens": 435,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 86,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "review-39c3e875147dbc7f41bd": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T04:12:33+00:00",
+  "req": "build-20261225-090243-postmarket-2026-12-21-v2",
+  "attempt": "51720763058.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"On 21 December the Nifty, Sensex and especially Bank Nifty closed below their opening levels, while Belrise Industries jumped 15.6%, and there was separate news on Brent oil, November inflation, Patanjali Foods' buyback and gold.\", \"why\": \"The slides give no reason for the index fall, but say Belrise rose because investors welcomed its deal to buy a Spanish aerostructures maker and expand into aerospace and defence.\", \"soWhat\": \"As an Indian investor, I should note that bank stocks were weak, costlier oil could raise India's import bill, above-band inflation cuts what my savings can buy, and Patanjali shareholders must wait for revised buyback terms.\", \"confusions\": [{\"slide\": 7, \"line\": \"Higher interest rates can make zero-interest gold less attractive\", \"why\": \"A jump the earlier lines did not set up: no slide says interest rates are high or rising, so I had to guess that this is why gold is down about 15% this year.\"}], \"repeats\": [], \"score\": 4}",
+    "{\"freshness\":{\"elements\":[\"leaping dancer trailing a long wavy ribbon, centre of cover, flat illustration\",\"headline top-left above the dancer, two-line note at the foot\",\"photo band across the upper half above headline and body\",\"three stacked market data rows under hairline rules\",\"tanker head-on in a port channel behind a painted dancer\",\"dancer holding a vertical ribbon, cropped in the picture band\",\"centred headline and body under a grocery counter photo\",\"small centred portrait block above a name kicker\",\"numbered three-row list under hairline rules\",\"bulleted three-row list under hairline rules\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"The dancer and ribbon world looks clearly different from the recent posts.\"},\"desk\":{\"figures\":[],\"fixes\":[{\"slide\":1,\"change\":\"In the cover headline and note, name the company in full: Belrise Industries, replacing the short Belrise.\"},{\"slide\":5,\"change\":\"Replace the dek: the pack supports neither a defence expansion nor investors welcoming it.\",\"set\":{\"dek\":\"Belrise Industries investors now have an aircraft parts deal to follow.\"}},{\"slide\":3,\"change\":\"Redo or recrop the picture so the cut-off black shapes above the ribbon disappear, keeping dancer and tanker.\"}],\"clearer\":[{\"slide\":7,\"set\":{\"body\":[\"Gold is down about 15% this year\",\"It faces its worst year since 2013\",\"Generally, higher rates hurt gold, which pays zero interest\"]}}],\"slide3\":\"The dancer holds a ribbon before a tanker, above the oil text, which reads in full despite cropped shapes on top.\",\"rule\":\"I checked full listed names hardest; slides 5 and 6 meet it, while slide 1 shortens Belrise Industries.\",\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Figures and dates hold, but the cover name, slide 5's dek and slide 3's crop need fixing.\"},\"motion\":{\"review\":\"fail: the ribbon leaps into large broken curls over the headline, and the dancer's arm changes pose.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 4612,
+        "cache_read": 0,
+        "cache_write": 20913,
+        "total": 25529
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.5,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
  }
 }

@@ -310,6 +310,32 @@ def stated(text, source):
 TARGET = re.compile(r"\b(?:price target|target price|share target|target of (?:₹|Rs))|\bupside (?:potential|of)\b|\d%\s+upside", re.I)
 
 
+CLOSED = re.compile(r"(?i)\b(?:closed|ended|settled)\s+(?:at|on)\s+₹\s?(\d[\d,]*(?:\.\d+)?)")
+OFF_PEAK = re.compile(r"(?i)(?:\b(?:around|about|nearly|almost|roughly|over|more than)\s+)?(?P<pct>\d+(?:\.\d+)?)%\s+(?P<way>below|under|above|over)\s+"
+                      r"(?P<rest>(?:[\w'’-]+\s+){0,6}(?:high|peak|low)\s+of\s+₹\s?(?P<level>\d[\d,]*(?:\.\d+)?))")
+
+
+SUBJECT = re.compile(r"(?:[A-Z][\w&.'’-]*\s+)+")
+
+
+def own_prices(rows):
+    """a distance from a high or low that the same company's own close contradicts loses its percentage: "around 30% below their 52-week
+    high of ₹538" beside a close of ₹349.80, which is 35% below (test 52, E-304). The two prices stay"""
+    num = lambda x: float(x.replace(",", ""))  # noqa: E731
+    ok = [r for r in rows if r.get("status") == "OK"]
+    for r in ok:
+        m = OFF_PEAK.search(r.get("text") or "")
+        who = SUBJECT.match(r.get("text") or "")
+        near = [num(c) for o in ok if (o.get("text") or "").startswith(who[0]) for c in CLOSED.findall(o["text"])] if who else []
+        if not m or not near or not num(m["level"]):
+            continue
+        said = num(m["pct"]) * (-1 if m["way"].lower() in ("below", "under") else 1)
+        if all(abs((c / num(m["level"]) - 1) * 100 - said) > 3 for c in near):
+            text = r["text"][:m.start()] + f"{m['way']} {m['rest']}" + r["text"][m.end():]
+            r.update(text=text, figures=sorted("".join(x) for x in norm_figs(text)), dropped_figure=f"{m['pct']}%: its own close says otherwise")
+    return rows
+
+
 def check(facts, texts, single_source=False, dates=False):
     """each fact's figures against the fetched texts: sources that print every figure of the row. dates: a deep dive also stands on
     what comes next and when, so a fact with a date and no figure counts once a source prints it (rehearsal of 2026-12-23)"""
@@ -345,7 +371,7 @@ def check(facts, texts, single_source=False, dates=False):
             status, reason = "HOLD", "price_target"
         out.append({**f, "figures": sorted("".join(x) for x in figs), "verified_in": backing,
                     "cited": cited, "status": status, "reason": reason})
-    return out
+    return own_prices(out)
 
 
 def table(rows, texts_reg):

@@ -1,0 +1,107 @@
+{
+  "export": "3625802b45f1b3baa0120433ff27130fa6b29a59baa909b07939e512e21c156c",
+  "reader": "sonnet",
+  "at": "2026-12-25T04:13:11+00:00",
+  "what": "On 21 December the Nifty, Sensex and especially Bank Nifty closed below their opening levels, while Belrise Industries jumped 15.6%, and there was separate news on Brent oil, November inflation, Patanjali Foods' buyback and gold.",
+  "why": "The slides give no reason for the index fall, but say Belrise rose because investors welcomed its deal to buy a Spanish aerostructures maker and expand into aerospace and defence.",
+  "soWhat": "As an Indian investor, I should note that bank stocks were weak, costlier oil could raise India's import bill, above-band inflation cuts what my savings can buy, and Patanjali shareholders must wait for revised buyback terms.",
+  "confusions": [
+    {
+      "slide": 7,
+      "line": "Higher interest rates can make zero-interest gold less attractive",
+      "why": "A jump the earlier lines did not set up: no slide says interest rates are high or rising, so I had to guess that this is why gold is down about 15% this year."
+    }
+  ],
+  "repeats": [],
+  "score": 4,
+  "freshness": {
+    "elements": [
+      "leaping dancer trailing a long wavy ribbon, centre of cover, flat illustration",
+      "headline top-left above the dancer, two-line note at the foot",
+      "photo band across the upper half above headline and body",
+      "three stacked market data rows under hairline rules",
+      "tanker head-on in a port channel behind a painted dancer",
+      "dancer holding a vertical ribbon, cropped in the picture band",
+      "centred headline and body under a grocery counter photo",
+      "small centred portrait block above a name kicker",
+      "numbered three-row list under hairline rules",
+      "bulleted three-row list under hairline rules"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "The dancer and ribbon world looks clearly different from the recent posts."
+  },
+  "desk": {
+    "figures": [],
+    "fixes": [
+      {
+        "slide": 1,
+        "change": "In the cover headline and note, name the company in full: Belrise Industries, replacing the short Belrise."
+      },
+      {
+        "slide": 5,
+        "change": "Replace the dek: the pack supports neither a defence expansion nor investors welcoming it.",
+        "set": {
+          "dek": "Belrise Industries investors now have an aircraft parts deal to follow."
+        }
+      },
+      {
+        "slide": 3,
+        "change": "Redo or recrop the picture so the cut-off black shapes above the ribbon disappear, keeping dancer and tanker."
+      }
+    ],
+    "clearer": [
+      {
+        "slide": 7,
+        "set": {
+          "body": [
+            "Gold is down about 15% this year",
+            "It faces its worst year since 2013",
+            "Generally, higher rates hurt gold, which pays zero interest"
+          ]
+        }
+      }
+    ],
+    "slide3": "The dancer holds a ribbon before a tanker, above the oil text, which reads in full despite cropped shapes on top.",
+    "rule": "I checked full listed names hardest; slides 5 and 6 meet it, while slide 1 shortens Belrise Industries.",
+    "voice": "PASS",
+    "verdict": "FIX",
+    "why": "Figures and dates hold, but the cover name, slide 5's dek and slide 3's crop need fixing."
+  },
+  "motion": {
+    "review": "fail: the ribbon leaps into large broken curls over the headline, and the dancer's arm changes pose."
+  },
+  "files": {
+    "01.mp4": "96d403d36825c824065800b46867a809ceb6a068bb81c9aa9329fb71eaa5713e",
+    "02.png": "23826116542098c2c66b2deeaf9ca567657fdfb890b44c24e8fa6cefe738aafb",
+    "03.png": "632c8c84bab5e4d300fd36f04d9cd1c90ec39bae21ce5af7aa2b7bc7082a69ea",
+    "04.png": "079340a4659f1ac835b0d6a8100333738185ee00cb05b7275ff89db159f1e611",
+    "05.png": "3bd3674c017401ab7bba05bbe752775d29077d825ccd43be009b09ce99c177ab",
+    "06.png": "7835f82a57abb85630987dc7c1ad0e18c4bd7a07e49771d7839a0f98081e2ac8",
+    "07.png": "6bc19b906267a1784e1d09210cbbce1f564a9e4ab4fd00e0295985d4def51d25",
+    "08.png": "5b2b2b5d0cbd4827d114ea149934e5b832def4bff691e921fbb0948b7a54b2b6"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "6cf78bc30c3a4fb6",
+    "3": "3137597640fac7f8",
+    "4": "e5bc3beead24b2d7",
+    "5": "c465876e60d80bc4",
+    "6": "fe011817ca9af469",
+    "7": "38adf46d094ce38f",
+    "8": "ee688665f36a9495"
+  },
+  "facts": {
+    "F01": "765482af40fb3dd5",
+    "F02": "f43e0f25f72cff97",
+    "F03": "74a3b4102a3d0a08",
+    "F04": "8d0062d68c38dca6",
+    "F05": "c310c1f6b6fd666b",
+    "F06": "aca50f11806f5c3f",
+    "F07": "b4d3fb24360d6ef7",
+    "F09": "7b71b4fa8012908d",
+    "F10": "9e11416388515983",
+    "F91": "66aa6515d8c94cad"
+  },
+  "rules": 1
+}
