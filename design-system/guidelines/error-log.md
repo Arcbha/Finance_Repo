@@ -2710,6 +2710,14 @@ look A was all that was left.
 - Cause: the words step asked two of the dry run's word rules, not all of them; PROMISE read a pledge and a rate left alone as promises; only facts had their ranges put one way; SPEAKER stopped at "&"; and a replacement needed half the fact's words but none of its figures.
 - Rule: the words step gives every word refusal of the dry run (`slide_build.edition_faults`), except on a locked dek. A pledge is no promise. A range is read one way in facts, plan and slides. A replacement without the fact's own figure or date must hold three fifths of it: asking for the figure every time, as the patch did, lost three true facts on saved posts.
 - Check: engine/test_words_match_dry_run.py, test_range_as_written.py, test_speaker_with_ampersand.py, test_assurance.py, test_fact_own_day.py, cases R74 and R75. On every saved post no fact changes, and the only new refusals are three "For investors," openings the dry run refuses too.
+
+## E-327 · 2026-12-25 · The replay's first scorecard came from a machine without a build's tools
+
+- **Symptom:** GitHub's first scorecard said no post finishes offline and called many builds "stopped earlier" at the render: "OCR unavailable" on Follow visible, Date label and Follow accent. The same posts passed that step on a machine with the text reader.
+- **Cause:** `failure-replay.yml` installed ffmpeg only; a build also has tesseract and poppler. A gate that can't read a slide refuses it, and the replay took that for a finding on the post.
+- **Rule:** a replay runs with every tool a build has, or it gives no result; a scorecard made without them is not compared with.
+- **Check:** `replay_history.tools`; `engine/test_replay_history.py` compares the two workflows' packages.
+
 ## E-340 · 2026-12-25 · Finished lines that no later build would print, and code that broke its own rule
 - Symptom: gold loans (midday-2026-12-17-v2) ended with one reader question whose new line the review had written. It was refused by a rule fixed since, and every new request bought a whole new look instead. Vedanta (midday-2026-12-19-v2) had "33% since listing" put right by code as "For shareholders, the stock was down 33% this year.", which the render then refused.
 - Cause: `repair_round.take_up` only knew posts with a second round behind them. `claims.right_span` opened with the group, against `edition.FOR_GROUP`.
