@@ -2555,6 +2555,7 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: token_ledger.attempt() read dollars, minutes and commands per request (run_report.measure), and a request that went on after a limit has one receipt per attempt, so each attempt carried the request's whole spend. run_report.whole_post added the request's clock once per attempt too.
 - Rule: a request's dollars, minutes and commands stand once, on the attempt holding its pictures or clips (else its last); the others say `counted_in`. Receipts are never changed. Every attempt is labelled fresh, rework or continuation, and `waited` when it ended on a limit or provider wait. First-pass acceptance (steps passed on their first answer, of steps run) is read off each build and summed per post.
 - Check: engine/test_token_ledger.py (pays once, first pass).
+
 ## E-311 · 2026-12-25 · Look A three days running on the flow reel
 **Symptom.** flow-2026-12-23, -24 and -25 were all look A, against "never one look three days running" (FLOWVIZ §2).
 **Cause.** The code picked the company first and the look after. Adani Enterprises' staff band is under 3 % of sales, too thin for look B, so
@@ -2612,6 +2613,7 @@ look A was all that was left.
 - Cause: a capital letter at the start of a sentence made "Gold-loan" a company. A business a line leaves unnamed was taken for the company that opens the line. Only the fact's range was rewritten, never the plan's.
 - Rule: a hyphenated word with no capital after its hyphen names a kind of thing, never a company; no list of endings is kept. "A business that ..." may carry a figure when the slide's heading names the figure's owner. Ranges are written out on both sides. "From its listing price" counts as since the listing.
 - Check: engine/test_claims.py, engine/test_change_period.py, case R70. `python3 engine/edition_case.py run midday-2026-12-17-v2 --until plan` and the same for evening-2026-12-21-v2 pass.
+
 ## E-314 · 2026-12-25 · True facts held over the article's own year, weekday or the sentence next door
 - Symptom: a free check of the next validation story and of every fact held so far found more true sentences held: "in November 2026" where the article prints "in November", "on Tuesday, 22 Dec 2026" where it prints "On Tuesday", and Pernod Ricard's main news, because the next sentence says "without mentioning any further details".
 - Cause: each year had to be printed in the same sentence, and a "without" anywhere in a two-sentence passage counted as a denial of the whole passage.
