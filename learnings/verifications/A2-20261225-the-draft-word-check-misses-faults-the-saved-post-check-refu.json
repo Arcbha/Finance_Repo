@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-the-draft-word-check-misses-faults-the-saved-post-check-refu",
+ "history": [
+  {
+   "at": "2026-12-25T22:17:48+00:00",
+   "status": "VERIFIED",
+   "main_commit": "0c199afbc03753201effdd15d5ed7a250d6723b8",
+   "reason": "Run on 43d4b52c and 70e5b1b8 with equal results. Synthetic: the draft check catches 15 of 17 lines with one fault put in, 9 before; the two left are on the follow slide. Actual: on 640 saved slides the lines it newly refuses are the ones the saved-post check refuses too, mostly for style or length and not for truth, so the text itself is mostly true. No line refused before is let through. Extra writer calls on 11 saved sessions: none. Measured token saving: none.",
+   "after": 3
+  }
+ ]
+}

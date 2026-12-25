@@ -3,10 +3,10 @@
  "totals": {
   "CLOSED": 25,
   "DEFERRED": 6,
-  "IMPLEMENTED": 4,
+  "IMPLEMENTED": 3,
   "REVIEWED": 1,
   "SUBMITTED": 1,
-  "VERIFIED": 4,
+  "VERIFIED": 5,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -1755,8 +1755,8 @@
    "title": "The draft word check misses faults the saved-post check refuses",
    "area": "engine/slide_build.py",
    "priority": "P2",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ACCEPTED",
    "reason": "Taken as sent; in PR 693, not merged yet. 159 of 159 replay checks pass with it",
    "prs": [
@@ -1765,7 +1765,7 @@
    "outcome": "No paid build has used it yet",
    "related": "A1-20261225-one-word-check-for-drafts-plans-and-saved-posts",
    "submitted_at": "2026-12-25T19:48:41+00:00",
-   "updated_at": "2026-12-25T21:38:02+00:00",
+   "updated_at": "2026-12-25T22:17:48+00:00",
    "revision": 1,
    "key": "dbb417ea4508b761",
    "files": {
@@ -1800,6 +1800,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-25T21:38:02+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-25T22:17:48+00:00",
+     "by": "account-2"
     }
    ]
   },
