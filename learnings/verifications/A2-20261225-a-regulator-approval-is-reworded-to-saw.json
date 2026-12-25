@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-a-regulator-approval-is-reworded-to-saw",
+ "history": [
+  {
+   "at": "2026-12-25T18:29:01+00:00",
+   "status": "VERIFIED",
+   "main_commit": "7edba6253f783d3e2a90fbe41dfdc7672735ffb8",
+   "reason": "Engine at main 7edba625. Both regression tests of the finding pass; both failed before. Synthetic cases: a true approval by SEBI, RBI or CCI told as 'the regulator' or 'the central bank' keeps its verb; an approval that is only awaited, and one the article gives to shareholders, are refused, not reworded. Actual saved words: 86 slides of posts with saved articles, no line changed and no 'saw' added. No token saving measured or claimed. Limit outside this finding: a body named in the line is not checked, so 'SEBI approved the IPO' still passes when the article says SEBI will consider it. That was so before E-388; the patch in a-right-figure-with-one-wrong-word-beside-it-passes addresses 'approved' for 'consider'.",
+   "after": 3
+  }
+ ]
+}
