@@ -857,22 +857,22 @@
      "main": {
       "session_pct": 0.0,
       "weekly_pct": 0.0,
-      "minutes": 0.3
+      "minutes": 0.5
      }
     },
     "tokens": {
-     "input": 4,
-     "output": 2306,
+     "input": 8,
+     "output": 3521,
      "cache_read": 0,
-     "cache_write": 10620,
-     "total": 12930
+     "cache_write": 14297,
+     "total": 17826
     },
-    "minutes": 0.3,
+    "minutes": 0.5,
     "failovers": 0,
-    "finished": "2026-12-25T22:48:23+00:00",
+    "finished": "2026-12-25T23:54:15+00:00",
     "kind": "midday",
     "total_pct": 2.0,
-    "runs": 3
+    "runs": 4
    },
    "state": "ready",
    "issues": []

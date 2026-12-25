@@ -1,59 +1,59 @@
 {
- "id": "midday-2026-12-20-v3",
- "started": "2026-12-25T18:14:01Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-25T18:14:01Z",
-   "note": "/midday 2026-12-20"
-  },
-  {
-   "stage": "dead",
-   "at": "2026-12-25T19:15:29Z",
-   "note": "stale: dated 2026-12-20, more than 3 days old, left open at start"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-25T23:55:26Z",
-   "note": "controller"
-  }
- ],
- "command": "/midday 2026-12-20",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-25T23:55:26Z",
- "branch": "main",
- "where": "github",
- "dead_why": "stale: dated 2026-12-20, more than 3 days old, left open at start",
- "cost": {
-  "session_pct": 0.0,
-  "weekly_pct": 0.0,
-  "account": "main",
-  "accounts": [
-   "main"
+  "id": "midday-2026-12-20-v3",
+  "started": "2026-12-25T18:14:01Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-25T18:14:01Z",
+      "note": "/midday 2026-12-20"
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-25T19:15:29Z",
+      "note": "stale: dated 2026-12-20, more than 3 days old, left open at start"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-25T23:55:26Z",
+      "note": "controller"
+    }
   ],
-  "by_account": {
-   "main": {
+  "command": "/midday 2026-12-20",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-25T23:55:26Z",
+  "branch": "main",
+  "where": "github",
+  "dead_why": "stale: dated 2026-12-20, more than 3 days old, left open at start",
+  "cost": {
     "session_pct": 0.0,
     "weekly_pct": 0.0,
-    "minutes": 0.3
-   }
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.5
+      }
+    },
+    "tokens": {
+      "input": 8,
+      "output": 3521,
+      "cache_read": 0,
+      "cache_write": 14297,
+      "total": 17826
+    },
+    "minutes": 0.5,
+    "failovers": 0,
+    "finished": "2026-12-25T23:54:15+00:00",
+    "kind": "midday",
+    "total_pct": 2.0,
+    "runs": 4
   },
-  "tokens": {
-   "input": 4,
-   "output": 2306,
-   "cache_read": 0,
-   "cache_write": 10620,
-   "total": 12930
-  },
-  "minutes": 0.3,
-  "failovers": 0,
-  "finished": "2026-12-25T22:48:23+00:00",
-  "kind": "midday",
-  "total_pct": 2.0,
-  "runs": 3
- },
- "publish": "ready",
- "issues": []
+  "publish": "ready",
+  "issues": []
 }
