@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-free-cover-movement-no-longer-works-for-the-wing-cover",
+ "history": [
+  {
+   "at": "2026-12-25T19:26:18+00:00",
+   "status": "VERIFIED",
+   "main_commit": "43fa35e6ebcf50f20afae5ca4defc4586f92a210",
+   "reason": "Rerun on 23 actual saved covers from 16 December on. The wing cover of evening-2026-12-21-v3 moves again (peak 6.4%, as before PR 652; 5.6% and refused before the fix). No other cover changed: the balloon and both ribbons are still refused, Lupin still moves at 7.2%. The still and most-moved frames of the wing show no tear or gap. Limit, synthetic masks only: a limb leaving one side is no longer held when a strip of ground at least as tall reaches both sides (60 rows against 60; held at 60 against 40). No saved cover is affected. Measured saving: none claimed.",
+   "after": 3
+  }
+ ]
+}
