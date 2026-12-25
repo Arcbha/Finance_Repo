@@ -1,26 +1,26 @@
 {
   "step": "review",
-  "status": "done",
-  "problems": [],
+  "status": "failed",
+  "problems": [
+    "  slide 8 · repeat: Lupin Ltd will still serve Brazil through a local affiliate told on slides [1, 5, 8]: The point is told on slide 1 and again on slides 5 and 8, with nothing materially new.",
+    "slide 1: ‘Lupin Ltd agrees $40 million Brazil sale’ — \"Brazil sale\" does not say what is being sold, so I had to guess it was a Brazilian busine",
+    "slides [1, 5, 8]: Lupin Ltd will still serve Brazil through a local affiliate told twice"
+  ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 29.7,
+      "seconds": 33.2,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v2/audit.txt": "3242611d4793b7d146c8d28b479835169d5c65aa3563f6947df6a05d10cbd6d7"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v2/audit.txt": "1673103f69851e682b10b5feb736b4e1593469f6b110847878e8fd13623d33a8"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v2/desk.md": "64410efa88cb99dca0ef5f09232fe1c9af04442958ba6acd52d14aad2a0376b9",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v2/cold-read.json": "853c4aca0886d9df33d49c62bac4d423d41341ecdbdf046ae803caf0848571c6"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v2/desk.md": "11bcad9be11895bba8f07405dfa18eec7d8bf831440ae893ae36e6e5a0d2d5a8",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v2/cold-read.json": "2b0afc937e07eac8b16d8dac0da2f2321fb466374890acb024ad72e3582cfdb7"
   },
-  "at": "2026-12-25T10:27:12+00:00",
-  "req": "build-20261225-153333-midday-2026-12-20-v2",
-  "attempt": "51768391540.1",
-  "needs_repair": [
-    "slide 8: ‘Indian pharma investors can see what stays local.’ — I had to guess what 'what stays local' means, possibly the Brazil affiliate, and why that ",
-    "slide 2: ‘For Lupin Ltd shareholders, the buyer is Biolab Farma Generi’ — I could not tell why the buyer is described as being the buyer \"for Lupin Ltd shareholders"
-  ]
+  "at": "2026-12-25T11:23:26+00:00",
+  "req": "build-20261225-163741-midday-2026-12-20-v2",
+  "attempt": "51776331405.1"
 }
