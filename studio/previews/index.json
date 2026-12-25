@@ -775,9 +775,10 @@
    "audit": "FAIL",
    "slides": [
     {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v2/01.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v2/out/01.png"
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-20-v2/01.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/01.mp4"
     },
     {
      "type": "image",
@@ -816,7 +817,7 @@
     }
    ],
    "caption": "Lupin Ltd has agreed to sell a Brazilian business, but the price and the cash tell different stories.",
-   "rendered": "2026-12-25T10:26:42Z",
+   "rendered": "2026-12-25T11:22:53Z",
    "created": "2026-12-25T06:07:56Z",
    "postDate": "2026-12-20",
    "coverOptions": {
@@ -845,39 +846,42 @@
      }
     ]
    },
-   "state": "needs-repair",
-   "issues": [
-    "Refused: Sameness review",
-    "✗ Sameness review"
-   ],
    "cost": {
-    "session_pct": 2.0,
-    "weekly_pct": 1.0,
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
      "main"
     ],
     "by_account": {
      "main": {
-      "session_pct": 2.0,
-      "weekly_pct": 1.0,
-      "minutes": 1.2
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.4
      }
     },
     "tokens": {
-     "input": 12,
-     "output": 10987,
+     "input": 4,
+     "output": 2708,
      "cache_read": 0,
-     "cache_write": 34016,
-     "total": 45015
+     "cache_write": 7771,
+     "total": 10483
     },
-    "minutes": 1.2,
+    "minutes": 0.4,
     "failovers": 0,
-    "finished": "2026-12-25T10:27:06+00:00",
+    "finished": "2026-12-25T11:23:19+00:00",
     "kind": "midday",
-    "total_pct": 3.0,
-    "runs": 2
-   }
+    "total_pct": 4.0,
+    "runs": 3
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: cover motion",
+    "Pending review: visual freshness",
+    "slide 8 · repeat: Lupin Ltd will still serve Brazil through a local affiliate told on slides [1, 5, 8]: The point is told on slide 1 and again on slides 5 and 8, with nothing materially new.",
+    "slide 1: ‘Lupin Ltd agrees $40 million Brazil sale’ — \"Brazil sale\" does not say what is being sold, so I had to guess it was a Brazilian busine",
+    "slides [1, 5, 8]: Lupin Ltd will still serve Brazil through a local affiliate told twice"
+   ]
   },
   {
    "slug": "midday-2026-12-17-v2",

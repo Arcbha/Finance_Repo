@@ -32,3 +32,14 @@ Why: Figures, names and buyer match the pack; only the shareholder phrasing abou
 Cold read: FAIL — 2 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-25T11:23:26+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 98defb2b3ab76eb8
+
+
+Why: Slide 1's figures, date and company name match the pack, with no hype or advice.
+Cold read: FAIL — 2 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix

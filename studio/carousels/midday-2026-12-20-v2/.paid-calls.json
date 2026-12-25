@@ -524,15 +524,23 @@
  "recheck-07f900dcf99018279415": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T10:26:43+00:00",
   "req": "build-20261225-153333-midday-2026-12-20-v2",
-  "attempt": "51768391540.1",
+  "attempt": "51768391540.1"
+ },
+ "recheck-586cf8814cee4bba17e5": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T11:22:54+00:00",
+  "req": "build-20261225-163741-midday-2026-12-20-v2",
+  "attempt": "51776331405.1",
   "reply": {
    "model": "sonnet",
    "results": [
-    "{\"what\": \"Lupin agreed to sell Medquimica, its Brazilian drug subsidiary owned since 2015, to Biolab Farma Genericos for $40 million, paid partly upfront and the rest over two years.\", \"why\": \"The slides give no reason for the sale; they only set out the terms, the buyer, the approval needed and that Lupin will keep serving Brazil through a local affiliate.\", \"soWhat\": \"As an investor, I would expect Lupin to receive up to about $40 million in stages, subject to adjustments and Brazil's antitrust approval, while still keeping a presence in that market.\", \"confusions\": [{\"slide\": 2, \"line\": \"For Lupin Ltd shareholders, the buyer is Biolab Farma Genericos Ltda.\", \"why\": \"I could not tell why the buyer is described as being the buyer \\\"for Lupin Ltd shareholders\\\". It reads as if shareholders are involved in the purchase or there is a different buyer for someone else, and I had to guess it simply means Biolab is buying Medquimica.\"}], \"repeats\": [], \"score\": 4}",
-    "{\"desk\":{\"figures\":[{\"slide\":2,\"figure\":\"$40 million\",\"fact\":\"F01\",\"ok\":true},{\"slide\":2,\"figure\":\"2015\",\"fact\":\"F01\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":2,\"set\":{\"body\":[\"Lupin Ltd has owned its Brazilian arm, Medquimica, since 2015. Shareholders now have a buyer for it: Biolab Farma Genericos Ltda.\"]}}],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures, names and buyer match the pack; only the shareholder phrasing about the buyer could read more clearly.\"}}"
+    "{\"what\": \"Lupin Ltd has agreed to sell its Brazilian subsidiary, Medquimica, to Biolab Farma Genericos for $40 million, paid partly upfront and the rest over two years, subject to Brazil's competition approval.\", \"why\": \"The slides do not say why Lupin is selling; they only set out the terms, the buyer and the approval needed.\", \"soWhat\": \"As an Indian pharma investor, I should expect Lupin to give up Medquimica for staged payments while still serving Brazil through a local affiliate.\", \"confusions\": [{\"slide\": 1, \"line\": \"Lupin Ltd agrees $40 million Brazil sale\", \"why\": \"\\\"Brazil sale\\\" does not say what is being sold, so I had to guess it was a Brazilian business until slide 2 named the subsidiary.\"}], \"repeats\": [{\"slides\": [1, 5, 8], \"figure\": \"Lupin Ltd will still serve Brazil through a local affiliate\", \"why\": \"The point is told on slide 1 and again on slides 5 and 8, with nothing materially new.\"}], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":1,\"figure\":\"$40 million\",\"fact\":\"F01\",\"ok\":true},{\"slide\":1,\"figure\":\"two years\",\"fact\":\"F02\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":1,\"set\":{\"headline\":\"Lupin Ltd agrees $40 million Brazil unit sale\"}},{\"slide\":5,\"set\":{\"body\":[\"An affiliate is a linked company. Lupin Ltd will use one to serve Brazilian customers.\"]}},{\"slide\":8,\"set\":{\"dek\":\"Indian pharma investors can watch for clearance from Brazil's antitrust body. Lupin Ltd awaits that approval.\"}}],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 1's figures, date and company name match the pack, with no hype or advice.\"},\"motion\":{\"review\":\"pass: The lupin spires sway gently, most visibly the single left stem, while text and background stay still.\"}}"
    ],
    "usage": [
     {
@@ -540,15 +548,15 @@
       {
        "tokens": {
         "input": 4,
-        "output": 2850,
+        "output": 2708,
         "cache_read": 0,
-        "cache_write": 6741,
-        "total": 9595
+        "cache_write": 7771,
+        "total": 10483
        },
        "turns": 2,
        "requests": 2,
        "session_pct": 1.0,
-       "minutes": 0.3,
+       "minutes": 0.4,
        "account": "main",
        "outcome": "ok"
       }
