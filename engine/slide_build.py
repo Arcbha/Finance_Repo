@@ -90,7 +90,6 @@ def facts(slug):
         fact_pack.parse(slug)
     rows = json.loads(p.read_text()).get("facts", []) if p.exists() else []
     texts = fact_pack.source_texts(slug)
-    import clear_copy
     rows = [clear_copy.own_reason(dict(r), texts) for r in rows]
     pack = {r["id"]: r for r in fact_pack.plain_rows(rows) if r.get("id")}      # a pack saved before E-198 still says basis points
     return {**market_rows(slug, pack), **pack}
@@ -1057,6 +1056,11 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
             if shorten(spec, n, lambda n=n: check_all(spec, ours, pack, allowed).get(n)):       # only too long: code cuts it, no call
                 save(slug, spec)
                 todo.remove(n)
+        fails = {n: fails[n] for n in todo}
+        if todo and clear_copy.on(slug):            # the call is made anyway: what the reader would stumble on elsewhere goes with it (E-317)
+            for n, p in clear_copy.read(spec["slides"], pack, ours, slug).items():
+                fails[n] = [*fails.get(n, []), *p]
+            todo = sorted(fails)
         for n in todo:
             print(f"slide {n} is written again: {fails[n][0]}")
     if not todo:
