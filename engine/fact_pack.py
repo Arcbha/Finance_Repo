@@ -420,15 +420,35 @@ def same_days(text, part, at):
 TRADED = re.compile(r"(?i)\b(?:clos(?:e|ed|es|ing)|ended|settled|finished|opened|traded|rose|fell|gain(?:ed|s)|lost|slipped|jumped|dropped|declined|advanced|climbed|slid|surged|"
                     r"weakened|strengthened|appreciated|depreciated)\b")
 INDIAN = re.compile(r"\b(?i:rupee|nifty|sensex|bse|nse|dalal street)\b|₹|\bRs\b")
-MARKET = re.compile(r"(?i)\b(?:rupee|nifty|sensex|shares?|stocks?|scrip|index|indices|markets?|futures|gold|silver|brent|crude|nasdaq|dow|s&p 500|nikkei|kospi)\b|₹")
 TRADE_DAY = re.compile(r"\b(?:(?P<w>Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day(?:,? (?:(?P<d>\d{1,2}) (?P<m>" + MONTH + r")(?:,? (?P<y>20\d\d))?))?|(?P<d2>\d{1,2}) (?P<m2>" + MONTH
-                       + r")(?:,? (?P<y2>20\d\d))?)\b(?! (?:quarter|year|results?|high|low|peak|meeting|expiry|contract|(?:of )?(?:last|next) week))"
+                       + r")(?:,? (?P<y2>20\d\d))?)\b(?! (?:quarter|year|results?|high|low|peak|meeting|expiry|contract|(?:of )?(?:last|next) (?:week|year|month)))"
                        r"(?!['’]s (?!clos|session|trad|level|price|fall|rise|gain|loss|rally|sell|slide|drop|jump|high|low))")
 NOT_TRADED = re.compile(r"(?i)\b(?:will|would|could|may|to|is|are|was|were|be|remain\w*|stay\w*|kept) (?:be |remain |stay )?clos(?:e|ed)\b(?! (?:at|higher|lower|up|down|above|below))")
 OTHER_DAY = re.compile(r"(?i)(?:\blast|\bprevious|\bnext|\bcoming|\bquarter|\byear|\bmonths?|\bhalf|\bby|\buntil|\bsince|\bfrom|\bperiod)(?: (?:ended|ending|to|on|the week's?))*\s*$")
 _CUT = r"\b(?:after|before|while|but|whereas|ahead of|amid|as|and|against|following|when|with|for|which|who|whose)\b"
 CLAUSE = re.compile(rf"(?:{_CUT})?(?:(?!{_CUT})(?:[^.;\n]|\.(?=\d)))+", re.I)
 SPECIAL = re.compile(r"(?i)\bmuhurat|\bspecial (?:live )?(?:trading )?session|\bbudget day")
+
+
+# whose day it is: an exchange-traded thing, then its verb, then the day ("The rupee closed at 92.93 on Friday"), or the day first ("On Friday, the
+# rupee closed"). A day beside "said" or "gained approval" is the day of the news, whatever rose in it, and "₹" is no market (Account 2, E-366)
+LISTED = r"\b(?:rupee|nifty|sensex|shares?|stocks?|scrip|counter|ind(?:ex|ices)|dalal street|stock markets?|markets?)\b"
+OWN_FIGURE = r"(?:profits?|losses|revenues?|sales|income|earnings|margins?|collections?|exports?|imports?|deposits?|loans?|orders?|share of|market share|capitali[sz]ation)"
+TELLS = r"(?:sa(?:id|ys?)|told|announc\w+|inform\w+|report\w+|disclos\w+|approv\w+|clear(?:ed|ance)|sign(?:ed|s)|fil(?:ed|es)|launch\w*|agreed|acquir\w+|bought|sold|issued|allotted|decided|met)"
+_FREE = rf"(?:(?!\b(?:{OWN_FIGURE}|{TELLS})\b)[^,;:]|,(?=\d))"
+PRICED = re.compile(rf"(?i){LISTED}{_FREE}{{0,60}}?{TRADED.pattern.removeprefix('(?i)')}(?:(?!\b{TELLS}\b).)*$")
+PRICED_AFTER = re.compile(rf"(?i)^\W*{_FREE}{{0,40}}?{LISTED}{_FREE}{{0,60}}?{TRADED.pattern.removeprefix('(?i)')}")
+CARRIED = re.compile(rf"(?i)^\W*(?:and|but|while|before|after)?\W*(?:then |also |later )?{TRADED.pattern.removeprefix('(?i)')}(?:(?!\b{TELLS}\b).)*$")    # "The stock opened at …, and fell 2% on Friday"
+OPEN_WEEKENDS = re.compile(r"(?i)\b(?:futures|dubai|abu dhabi|uae|saudi|tadawul|riyadh|qatar|kuwait|gulf|israel\w*|tel aviv|egypt\w*|crypto\w*|bitcoin)\b")
+
+
+def dates_a_price(text, part, m):
+    """whether this day is the day an exchange traded at that price"""
+    said, before, after = part[0], part[0][:m.start()], part[0][m.end():]
+    if NOT_TRADED.search(said) or OPEN_WEEKENDS.search(said):
+        return False
+    return bool(PRICED.search(before) or re.fullmatch(r"(?i)\W*(?:\w+\W+)?(?:on |late |early )*", before) and PRICED_AFTER.search(after)
+                or CARRIED.search(before) and re.search(LISTED, text[:part.start()], re.I))
 
 
 def last_shut(source):
@@ -449,15 +469,13 @@ def session_day(text, source):
     shows which session was meant; what is wrong when it does not)"""
     import market_gate
     at = published(source)
-    if not at or SPECIAL.search(text):
+    if not at or SPECIAL.search(source):                 # Muhurat, a budget Sunday, a Saturday test session: the exchange did trade
         return text, ""
     printed, meant, out, end = days_in(source.split("\n", 2)[-1]), last_shut(source), "", 0
     for part in CLAUSE.finditer(text):
         said = part[0]                                    # one clause: "lifts on 29 December, after the stock gained 420%" dates no price
-        if not (TRADED.search(said) and MARKET.search(text)) or NOT_TRADED.search(said):
-            continue
         for m in TRADE_DAY.finditer(said):
-            if OTHER_DAY.search(said[:m.start()]):
+            if OTHER_DAY.search(said[:m.start()]) or not dates_a_price(text, part, m):
                 continue
             d, mon, y = m["d"] or m["d2"], m["m"] or m["m2"], m["y"] or m["y2"]
             ahead = False
@@ -472,6 +490,8 @@ def session_day(text, source):
             else:
                 want = next(i for i, w in enumerate(WEEK) if w.startswith(m["w"].lower()))
                 day, own = date.fromordinal(at.toordinal() - (at.weekday() - want) % 7), False
+            if not own and re.search(rf"(?i)\b(?:last|previous) {WEEK[day.weekday()]}\b|\b{WEEK[day.weekday()]} last week\b", source):
+                continue                                                      # the article itself says which Friday: the one before
             if not own and 4 <= (at - day).days <= 7:
                 # nobody writes "on Friday" on a Thursday for a day six days ago. The day after the article is what was typed: shut, so no close
                 after = date.fromordinal(day.toordinal() + 7)

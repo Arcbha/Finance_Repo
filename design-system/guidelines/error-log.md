@@ -2881,6 +2881,11 @@ a loss in crore against a loss per ₹100.
 - Rule: at the third failure code removes that sentence when at least eight words and a figure remain; else the writer replaces it as before (E-347).
 - Check: engine/test_repair_round.py.
 
+## E-366 · 2026-12-25 · A true announcement day moved to a trading day
+- Symptom: `fact_pack.session_day` (E-324) turned "said on Saturday that its quarterly profit rose 9% to ₹310 crore" into "said on Friday", and "gained approval on Sunday" into "on Friday", without a word. A close "last Friday" became Thursday's. No printed post had it. Found by Account 2.
+- Cause: any "rose" or "gained" beside a ₹ sign counted as a price, and any day in that clause as its session. The scan that had cleared the change skipped 342 of 481 saved files, because their date stands in another form.
+- Rule: a day is put on the trading calendar only when a listed share, an index or the rupee is what moved and the day belongs to that verb. The day of an announcement, an approval, a foreign weekend market or a special session stays. When the article says "last Friday", it is that Friday.
+- Check: engine/test_session_day.py (`test_the_day_of_the_news_is_never_moved`, `test_a_price_of_a_closed_day_is_still_put_right`, `test_last_friday_is_that_friday`). Over 22,021 sentences of 553 saved files the old rule touched 7, this one none.
 ## E-386 · 2026-12-25 · A true fact was dropped because its verb stood one clause earlier
 - Symptom: free case evening-2026-12-19-v2: "declined around 6% over the past week and 22% over the past month" did not back "declined 22% over the past month".
 - Rule: a second figure joined to the first without a verb of its own takes the first one's direction.
