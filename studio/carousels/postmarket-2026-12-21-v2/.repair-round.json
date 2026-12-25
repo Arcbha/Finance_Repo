@@ -1,37 +1,55 @@
 {
- "at": "2026-12-25T04:12:26+00:00",
- "req": "build-20261225-090243-postmarket-2026-12-21-v2",
- "attempt": "51720763058.1",
+ "at": "2026-12-25T04:57:47+00:00",
+ "req": "build-20261225-100500-postmarket-2026-12-21-v2",
+ "attempt": "51727412761.1",
  "asked": true,
  "stages": {
   "review": {
    "status": "done",
    "fixed": [
-    "slide 3: dek, copy rewritten in the review's own words",
-    "slide 4: copy rewritten in the review's own words",
-    "slide 5: copy rewritten in the review's own words",
-    "slide 6: dek, items rewritten in the review's own words",
-    "slide 7: dek, bullets rewritten in the review's own words",
-    "slide 5: copy rewritten",
-    "slide 1: a new take of the loop"
+    "slide 5: dek rewritten in the review's own words",
+    "slide 7: bullets rewritten in the review's own words"
    ],
-   "left": [],
+   "left": [
+    {
+     "owner": "copy",
+     "slide": 1,
+     "what": "desk: In the cover headline and note, name the company in full: Belrise Industries, replacing the short Belrise. [repair refused: the new dek does not fit where the old one stood: at most 2 line(s) of 39 characters, and ‘Belrise Industries had its best day since listing.’ has 50]",
+     "drop": []
+    },
+    {
+     "owner": "picture",
+     "slide": 3,
+     "what": "desk: Redo or recrop the picture so the cut-off black shapes above the ribbon disappear, keeping dancer and tanker. [no new picture: other findings are open]",
+     "drop": []
+    },
+    {
+     "owner": "animation",
+     "slide": 1,
+     "what": "cover loop: fail: the ribbon leaps into large broken curls over the headline, and the dancer's arm changes pose. [no new clip: other findings are open]",
+     "drop": []
+    },
+    {
+     "owner": "engine",
+     "slide": null,
+     "what": "still open: ✗ Cover motion reviewed",
+     "drop": []
+    }
+   ],
    "asked": true,
-   "retry": true,
+   "retry": false,
    "seen": {
-    "01.mp4": "6b9273d087919d257b24c7561163a9b2b9cf4df99937ea3f04c24e52a668fc74",
+    "01.mp4": "96d403d36825c824065800b46867a809ceb6a068bb81c9aa9329fb71eaa5713e",
     "02.png": "23826116542098c2c66b2deeaf9ca567657fdfb890b44c24e8fa6cefe738aafb",
-    "03.png": "9c704daa2c58b536b5429a96b19a036a5dfea0f95bcc724fe82c43dae638d1de",
-    "04.png": "97b4021de8bf279ac24a162eda3101370fb9554f61c3b3ba77ab23b56bfe3067",
-    "05.png": "a798483da111510485a70601a493c9ad800d81ddd2fabe989c636d034ad60221",
-    "06.png": "913b38499db1ba0e1b75f0fe0a029cf76c9e656ee7e9ea0b3552c888c7288955",
-    "07.png": "80b2a7ac9dc9222ab47a2709166d42fa3b6bfac2f58452ce941830ffd7dd9ddf",
+    "03.png": "632c8c84bab5e4d300fd36f04d9cd1c90ec39bae21ce5af7aa2b7bc7082a69ea",
+    "04.png": "079340a4659f1ac835b0d6a8100333738185ee00cb05b7275ff89db159f1e611",
+    "05.png": "3bd3674c017401ab7bba05bbe752775d29077d825ccd43be009b09ce99c177ab",
+    "06.png": "7835f82a57abb85630987dc7c1ad0e18c4bd7a07e49771d7839a0f98081e2ac8",
+    "07.png": "6bc19b906267a1784e1d09210cbbce1f564a9e4ab4fd00e0295985d4def51d25",
     "08.png": "5b2b2b5d0cbd4827d114ea149934e5b832def4bff691e921fbb0948b7a54b2b6"
    },
    "pictures": []
   }
  },
- "bought": [
-  "clip"
- ]
+ "bought": []
 }

@@ -726,6 +726,121 @@
  ],
  "carousels": [
   {
+   "slug": "postmarket-2026-12-21-v2",
+   "kind": "carousel",
+   "title": "Nifty slips, Belrise jumps by 15.6%.",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/postmarket-2026-12-21-v2/01.mp4",
+     "poster": "studio/previews/carousels/postmarket-2026-12-21-v2/01.jpg",
+     "full": "studio/carousels/postmarket-2026-12-21-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-21-v2/02.jpg",
+     "full": "studio/carousels/postmarket-2026-12-21-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-21-v2/03.jpg",
+     "full": "studio/carousels/postmarket-2026-12-21-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-21-v2/04.jpg",
+     "full": "studio/carousels/postmarket-2026-12-21-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-21-v2/05.jpg",
+     "full": "studio/carousels/postmarket-2026-12-21-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-21-v2/06.jpg",
+     "full": "studio/carousels/postmarket-2026-12-21-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-21-v2/07.jpg",
+     "full": "studio/carousels/postmarket-2026-12-21-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-21-v2/08.jpg",
+     "full": "studio/carousels/postmarket-2026-12-21-v2/out/08.png"
+    }
+   ],
+   "caption": "Banks fell hardest from the open, but one company’s shares had their best day since listing.",
+   "rendered": "2026-12-25T04:57:05Z",
+   "created": "2026-12-24T12:15:20Z",
+   "coverOptions": {
+    "poster": "postmarket-2026-12-21-v2-cover",
+    "chosen": "a",
+    "why": "The dancer shows both halves of the news in one picture: the ribbon sags while she leaps. It also answers the editor's own note on the dancer bookmark, and a broad waving ribbon is a movement that films well.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The leap over the sagging ribbon",
+      "idea": "One dancer leaps high while the broad ribbon in her hand sags to the floor. The ribbon is the Nifty slipping below its open; the leap is Belrise.",
+      "beats": "Read the claim, see the leap, follow the ribbon down to the floor, then read the dek for the two facts.",
+      "src": "studio/posters/postmarket-2026-12-21-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The spring on the sagging cushion",
+      "idea": "A tall steel coil spring stands at full stretch on a cushion that sags under it. The cushion is the soft market; the spring is Belrise's jump.",
+      "beats": "Read the claim, see the spring at full stretch, notice the cushion giving way beneath it, then read the dek.",
+      "src": "studio/posters/postmarket-2026-12-21-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 1.2
+     }
+    },
+    "tokens": {
+     "input": 8,
+     "output": 10870,
+     "cache_read": 0,
+     "cache_write": 42044,
+     "total": 52922
+    },
+    "minutes": 1.2,
+    "failovers": 0,
+    "finished": "2026-12-25T04:13:08+00:00",
+    "kind": "postmarket",
+    "total_pct": 3.0,
+    "runs": 2
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Refused: Cover motion reviewed",
+    "copy: slide 1: desk: In the cover headline and note, name the company in full: Belrise Industries, replacing the short Belrise. [repair refused: the new dek does not fit where the old one stood: at mo",
+    "picture: slide 3: desk: Redo or recrop the picture so the cut-off black shapes above the ribbon disappear, keeping dancer and tanker. [no new picture: other findings are open]",
+    "animation: slide 1: cover loop: fail: the ribbon leaps into large broken curls over the headline, and the dancer's arm changes pose. [no new clip: other findings are open]",
+    "engine: still open: ✗ Cover motion reviewed"
+   ]
+  },
+  {
    "slug": "midday-2026-12-19-v2",
    "kind": "carousel",
    "title": "Can index buying steady Vedanta Aluminium Metal?",
@@ -954,121 +1069,6 @@
     "slide 7 · reader: “In Q3 FY27, gold-loan lenders may grow lending against pledged gold more slowly.”: 'Q3 FY27' is not explained in months, and 'more slowly' has no earlier growth rate to compare with",
     "FLAG over-target: review 3.0 % > 2.0 %"
    ]
-  },
-  {
-   "slug": "postmarket-2026-12-21-v2",
-   "kind": "carousel",
-   "title": "Nifty slips, Belrise jumps by 15.6%.",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "video",
-     "src": "studio/previews/carousels/postmarket-2026-12-21-v2/01.mp4",
-     "poster": "studio/previews/carousels/postmarket-2026-12-21-v2/01.jpg",
-     "full": "studio/carousels/postmarket-2026-12-21-v2/out/01.mp4"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/postmarket-2026-12-21-v2/02.jpg",
-     "full": "studio/carousels/postmarket-2026-12-21-v2/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/postmarket-2026-12-21-v2/03.jpg",
-     "full": "studio/carousels/postmarket-2026-12-21-v2/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/postmarket-2026-12-21-v2/04.jpg",
-     "full": "studio/carousels/postmarket-2026-12-21-v2/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/postmarket-2026-12-21-v2/05.jpg",
-     "full": "studio/carousels/postmarket-2026-12-21-v2/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/postmarket-2026-12-21-v2/06.jpg",
-     "full": "studio/carousels/postmarket-2026-12-21-v2/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/postmarket-2026-12-21-v2/07.jpg",
-     "full": "studio/carousels/postmarket-2026-12-21-v2/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/postmarket-2026-12-21-v2/08.jpg",
-     "full": "studio/carousels/postmarket-2026-12-21-v2/out/08.png"
-    }
-   ],
-   "caption": "Banks fell hardest from the open, but one company’s shares had their best day since listing.",
-   "rendered": "2026-12-25T04:12:26Z",
-   "created": "2026-12-24T12:15:20Z",
-   "coverOptions": {
-    "poster": "postmarket-2026-12-21-v2-cover",
-    "chosen": "a",
-    "why": "The dancer shows both halves of the news in one picture: the ribbon sags while she leaps. It also answers the editor's own note on the dancer bookmark, and a broad waving ribbon is a movement that films well.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The leap over the sagging ribbon",
-      "idea": "One dancer leaps high while the broad ribbon in her hand sags to the floor. The ribbon is the Nifty slipping below its open; the leap is Belrise.",
-      "beats": "Read the claim, see the leap, follow the ribbon down to the floor, then read the dek for the two facts.",
-      "src": "studio/posters/postmarket-2026-12-21-v2-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The spring on the sagging cushion",
-      "idea": "A tall steel coil spring stands at full stretch on a cushion that sags under it. The cushion is the soft market; the spring is Belrise's jump.",
-      "beats": "Read the claim, see the spring at full stretch, notice the cushion giving way beneath it, then read the dek.",
-      "src": "studio/posters/postmarket-2026-12-21-v2-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: cover motion",
-    "Pending review: visual freshness",
-    "slide 3 · desk: Redo or recrop the picture so the cut-off black shapes above the ribbon disappear, keeping dancer and tanker.",
-    "slide 5 · desk: Replace the dek: the pack supports neither a defence expansion nor investors welcoming it.",
-    "slide 7 · reader: “Higher interest rates can make zero-interest gold less attractive”: A jump the earlier lines did not set up: no slide says interest rates are high or rising, so I had to guess that "
-   ],
-   "cost": {
-    "session_pct": 1.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 1.0,
-      "weekly_pct": 0.0,
-      "minutes": 1.2
-     }
-    },
-    "tokens": {
-     "input": 8,
-     "output": 10870,
-     "cache_read": 0,
-     "cache_write": 42044,
-     "total": 52922
-    },
-    "minutes": 1.2,
-    "failovers": 0,
-    "finished": "2026-12-25T04:13:08+00:00",
-    "kind": "postmarket",
-    "total_pct": 3.0,
-    "runs": 2
-   }
   },
   {
    "slug": "evening-2026-12-21-v3",

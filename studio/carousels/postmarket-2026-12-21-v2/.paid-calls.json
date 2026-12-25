@@ -171,33 +171,10 @@
  "repair-round-95017c93dbae085be37d": {
   "step": "repair-round",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T04:11:00+00:00",
   "req": "build-20261225-090243-postmarket-2026-12-21-v2",
-  "attempt": "51720763058.1",
-  "reply": [
-   {
-    "5": {
-     "set": {
-      "copy": [
-       "Belrise Industries closed up 15.6%, its biggest single-day gain since listing. It agreed to buy Spain's AE Group (Aercal), an aerostructures maker, for about ₹900 crore cash."
-      ]
-     },
-     "why": "Dropped the unverified defence and investor-reaction line, kept the aerostructures detail and marked the deal value as approximate."
-    }
-   },
-   {
-    "input_tokens": 435,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 384,
-    "output_tokens": 86,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51720763058.1"
  },
  "review-39c3e875147dbc7f41bd": {
   "step": "review",
@@ -235,5 +212,79 @@
     }
    ]
   }
+ },
+ "repair-round-235949c1460f8a3c7b88": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T04:56:07+00:00",
+  "req": "build-20261225-100500-postmarket-2026-12-21-v2",
+  "attempt": "51727412761.1",
+  "reply": [
+   {
+    "1": {
+     "set": {
+      "claim": [
+       "Nifty slips,",
+       "Belrise Industries",
+       "*jumps* by 15.6%."
+      ],
+      "dek": [
+       "Nifty lost 0.65% from open to close.",
+       "Belrise Industries had its best day since listing."
+      ]
+     },
+     "why": "Named the company in full in the headline and note while keeping the figures and the stressed word."
+    }
+   },
+   {
+    "input_tokens": 448,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 89,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "repair-round-again-9cfbfb7e40c429f7ccec": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T04:56:10+00:00",
+  "req": "build-20261225-100500-postmarket-2026-12-21-v2",
+  "attempt": "51727412761.1",
+  "reply": [
+   {
+    "1": {
+     "set": {
+      "claim": [
+       "Nifty slips,",
+       "Belrise *jumps*",
+       "by 15.6%."
+      ],
+      "dek": [
+       "Nifty lost 0.65% from open to close.",
+       "Belrise Industries had its best day since listing."
+      ]
+     },
+     "why": "The company is named in full in the dek, while the claim keeps its three short lines that fit the picture."
+    }
+   },
+   {
+    "input_tokens": 178,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 768,
+    "output_tokens": 93,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
  }
 }
