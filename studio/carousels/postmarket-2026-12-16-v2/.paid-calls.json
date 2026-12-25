@@ -376,70 +376,18 @@
  "slides-2c2b4044d7379e0a4bd6": {
   "step": "slides",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T15:43:40+00:00",
   "req": "build-20261225-210349-postmarket-2026-12-16-v2",
-  "attempt": "51808474853.1",
-  "reply": [
-   {
-    "4": {
-     "layout": "magazine-columns",
-     "kicker": "Bond yields rise",
-     "block": "para",
-     "copy": [
-      "The 6.94% 2036 bond yield closed at 7.2115% on 16 December 2026. Crude oil and US treasury yields (returns on US government bonds) rebounded.",
-      "That yield is about 0.02 percentage points higher than Tuesday's close, after a three-week low."
-     ],
-     "picture": {
-      "subject": "The Reserve Bank of India building in Mumbai, where government bonds are issued and traded",
-      "kind": "place",
-      "why": "Government bond prices and yields are set by trading in Indian government securities, and the RBI is where those bonds are issued; the building places the story in the real market behind the yield.",
-      "medium": "clean editorial photograph with a muted palette and one warm accent colour, 4:5 portrait crop"
-     },
-     "art": "Wide low-angle view of the Reserve Bank of India headquarters in Mumbai, a large stone building with columns under a clear late-afternoon sky, a few pedestrians and a passing rainbow-striped bus out of focus in the foreground, warm side light on the stone, the road and pavement as the ground, crisp editorial photograph, muted cool tones with one warm highlight, no text, no numbers, no logos",
-     "motif": "a single upward-tilted line on a dark chart grid, one warm accent colour"
-    }
-   },
-   {
-    "input_tokens": 780,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 1152,
-    "output_tokens": 425,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51808474853.1"
  },
  "slides-4a6a52c156fefd19fafa": {
   "step": "slides",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T15:43:47+00:00",
   "req": "build-20261225-210349-postmarket-2026-12-16-v2",
-  "attempt": "51808474853.1",
-  "reply": [
-   {
-    "4": {
-     "copy": [
-      "Yields rose as oil and US Treasury yields rebounded. Treasury yields are the return on US government bonds."
-     ]
-    }
-   },
-   {
-    "input_tokens": 631,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 640,
-    "output_tokens": 34,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51808474853.1"
  },
  "creative-501f74be472f4a042be0": {
   "step": "creative",
@@ -453,25 +401,121 @@
  "repair-round-68f9009ddc4c361d609f": {
   "step": "repair-round",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T15:52:17+00:00",
   "req": "build-20261225-210349-postmarket-2026-12-16-v2",
-  "attempt": "51808474853.1",
+  "attempt": "51808474853.1"
+ },
+ "repair-round-again-133e092cb496328a01a7": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "superseded",
+  "at": "2026-12-25T15:52:22+00:00",
+  "req": "build-20261225-210349-postmarket-2026-12-16-v2",
+  "attempt": "51808474853.1"
+ },
+ "slides-9587bc37b127f145b00d": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T16:35:38+00:00",
+  "req": "build-20261225-214904-postmarket-2026-12-16-v2",
+  "attempt": "51814983992.1",
   "reply": [
    {
-    "4": {
-     "set": {
-      "copy": [
-       "Yields rose as oil and US Treasury yields rebounded; a bond yield is the return on government or company loans."
-      ]
+    "3": {
+     "layout": "split-vertical",
+     "kicker": "US rate rise",
+     "heading": "Fed raises benchmark rate for US borrowers",
+     "dek": "The US central bank raised rates while inflation was still high and the economy kept growing.",
+     "block": "para",
+     "copy": [
+      "The Fed raised its rate by 0.25 percentage points on December 9.",
+      "The target range now sits at 4% to 4.25%.",
+      "Higher US rates can pull money from Indian markets."
+     ],
+     "picture": {
+      "subject": "The US Federal Reserve building in Washington",
+      "kind": "place",
+      "why": "The Fed sets the rate, and its building places the decision in the US capital.",
+      "medium": "photographic"
      },
-     "why": "Copy now explains what a bond yield is in plain words within 16 words."
+     "art": "The US Federal Reserve building in Washington, facade with columns seen from across the street, soft late-afternoon light, paved ground and flagpoles, no letters, numbers or logos",
+     "motif": "rate dial",
+     "answers": {
+      "what": "The US Federal Reserve raised its benchmark interest rate by 0.25 percentage points on December 9, taking the target range to 4% to 4.25%.",
+      "why": "The Fed raised rates as inflation stayed high while the economy kept expanding.",
+      "care": "US loans cost more, and higher US rates can draw money out of Indian markets, so Indian investors may see markets swing.",
+      "compared_with": "The target range before the rise, which is now 4% to 4.25%.",
+      "fact": "F01"
+     }
     }
    },
    {
-    "input_tokens": 612,
+    "input_tokens": 701,
     "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 384,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 301,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-e8603fdd335cd9b9e514": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T16:35:43+00:00",
+  "req": "build-20261225-214904-postmarket-2026-12-16-v2",
+  "attempt": "51814983992.1",
+  "reply": [
+   {
+    "3": {
+     "block": "para",
+     "copy": [
+      "The Fed raised its rate by 0.25 percentage points on December 9.",
+      "The target range is 4% to 4.25% for overnight US lending.",
+      "Higher US rates can pull money from Indian markets."
+     ]
+    }
+   },
+   {
+    "input_tokens": 640,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 61,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-b69d5117519a95c569a9": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T16:35:47+00:00",
+  "req": "build-20261225-214904-postmarket-2026-12-16-v2",
+  "attempt": "51814983992.1",
+  "reply": [
+   {
+    "3": {
+     "copy": [
+      "The Fed raised its rate by 0.25 percentage points on December 9.",
+      "The target range is now 4% to 4.25% of overnight US lending.",
+      "Higher US rates can pull money from Indian markets."
+     ]
+    }
+   },
+   {
+    "input_tokens": 411,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 896,
     "output_tokens": 60,
     "service_tier": "standard",
     "output_tokens_details": {
@@ -481,29 +525,117 @@
    }
   ]
  },
- "repair-round-again-133e092cb496328a01a7": {
-  "step": "repair-round-again",
+ "review-472f8bd948c94bfbb804": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T16:40:35+00:00",
+  "req": "build-20261225-214904-postmarket-2026-12-16-v2",
+  "attempt": "51814983992.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"On 16 December, the Nifty 50, Sensex and Bank Nifty closed below their opening levels, with Bank Nifty down the most at 0.79%, alongside separate updates on a US rate rise, bond yields, oil, a GAIL dividend and a Prasaditya ARC share sale filing.\",\"why\":\"The slides give no reason for the index falls, but they say bond yields rose as oil and US Treasury yields rebounded, and that oil rose after an unexpected drop in US oil stockpiles.\",\"soWhat\":\"My bond funds could lose value as yields rise, costlier oil could raise costs for Indian importers, and if I already hold GAIL shares for the 22 December record date I qualify for ₹5 a share.\",\"confusions\":[{\"slide\":2,\"line\":\"Indian retail investors finish below the open across three indices\",\"why\":\"Investors do not finish below an open, indices do. I had to guess that it means the three indices fell, and nothing on the slide shows how retail investors were affected.\"},{\"slide\":3,\"line\":\"The target range is now 4% to 4.25% of overnight US lending.\",\"why\":\"It reads as if 4% to 4.25% is a share of all overnight lending. I had to guess that it means the interest rate charged on overnight loans.\"},{\"slide\":4,\"line\":\"A bond yield is the return on a government bond (loans to a government or company).\",\"why\":\"The bracket says a government bond is a loan to a government or a company, so I could not tell whether it defines government bonds or bonds in general.\"},{\"slide\":4,\"line\":\"Yields rose as oil and US Treasury yields rebounded.\",\"why\":\"It does not say which yields rose first (presumably Indian government bond yields), by how much or when, or why oil would push them up.\"},{\"slide\":6,\"line\":\"Shares bought that day arrive late\",\"why\":\"It does not say what they are late for. I had to guess that shares bought on 22 December do not qualify for the dividend.\"},{\"slide\":7,\"line\":\"Prasaditya ARC files for its first public share sale\",\"why\":\"ARC is never expanded. The bullets describe buying and recovering bad loans but do not say that this is what ARC means.\"}],\"repeats\":[],\"score\":3}",
+    "{\"freshness\":{\"elements\":[\"glossy 3d render of a round safe sunk into a satin cushion\",\"two small cubes resting on a cushion beside the safe\",\"headline top-left over a full-bleed render, two-line note at the foot\",\"looping video cover with a soft object breathing\",\"photo band across the top over headline and copy (slides 2, 3, 4, 5)\",\"office floor of screens photo band\",\"headline over a three-row index table on a light ground\",\"rounded safe lid peeking over the foot of a columned-building photo\",\"columned stone building with a motion-blurred truck passing\",\"aerial oil storage tanks beside a docked tanker\",\"headline and numbered three-row list over a photo strip at the foot\",\"pipeline valves and gauges at sunset\",\"tall photo column on the right beside headline and bullet list\",\"desk lamp over stacked file trays in a dim office\",\"large text-only follow slide with logo lockup and takeaway line\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"Nothing is resting, and the safe-on-cushion cover and photographic slides look distinct from recent illustrated posts.\"},\"desk\":{\"figures\":[],\"fixes\":[{\"slide\":6,\"change\":\"Use the full company name, drop the doubled GAIL, and say who qualifies by December 22.\",\"set\":{\"headline\":\"GAIL (India) declares ₹5 dividend per share\",\"dek\":\"GAIL shareholders on record on December 22 qualify for this interim dividend.\",\"body\":[\"Interim dividend for FY27\",\"Shares bought before December 22 can qualify\",\"Shares bought on December 22 arrive too late to qualify\"]}},{\"slide\":4,\"change\":\"Fix the muddled bond definition; say which yield rose, when, how much and to what.\",\"set\":{\"dek\":\"A bond is a loan; its yield is the return. Yields rise when prices fall.\",\"body\":[\"On 16 December, India's 2036 government bond yield rose about 0.02 percentage points to 7.2115%. Rebounding oil and US government bond yields weighed on bonds.\"]}},{\"slide\":2,\"change\":\"Indices close below the open, investors do not; correct the headline.\",\"set\":{\"headline\":\"Indian retail investors see three indices close below the open\"}}],\"clearer\":[{\"slide\":3,\"set\":{\"body\":[\"The Fed raised its rate by 0.25 percentage points on December 9.\",\"The new target for overnight US lending rates is 4% to 4.25%.\"]}},{\"slide\":7,\"set\":{\"dek\":\"For IPO investors, ARC means asset reconstruction company. The sale may raise up to ₹500 crore.\"}}],\"slide3\":\"The safe's lid peeks up before a columned central bank, above clearly set words whose every line reads in full.\",\"rule\":\"I checked full company names hardest; slide 6 prints GAIL twice but never GAIL (India).\",\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Figures and dates hold, but slides 2, 4 and 6 need clearer, more exact wording.\"},\"motion\":{\"review\":\"pass: The cushion swells and settles around the safe, cubes riding gently, while the backdrop and text stay still.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 6287,
+        "cache_read": 0,
+        "cache_write": 25278,
+        "total": 31569
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.7,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "repair-round-0e93924e986449918df0": {
+  "step": "repair-round",
   "provider": "deepseek",
   "status": "answered",
-  "at": "2026-12-25T15:52:22+00:00",
-  "req": "build-20261225-210349-postmarket-2026-12-16-v2",
-  "attempt": "51808474853.1",
+  "at": "2026-12-25T16:41:35+00:00",
+  "req": "build-20261225-214904-postmarket-2026-12-16-v2",
+  "attempt": "51814983992.1",
   "reply": [
    {
-    "4": {
+    "3": {
      "set": {
       "copy": [
-       "Bond yields are the return on government or company loans. Yields rose as oil and US Treasury yields rebounded."
+       "The Fed raised its rate by 0.25 percentage points on December 9.",
+       "The target range is now 4% to 4.25% for overnight US loans."
       ]
      },
-     "why": "Explains bond yield in plain words within the copy limit and under the 50-word slide total."
+     "why": "Says the range is the interest rate for overnight loans, not a share of lending."
+    },
+    "4": {
+     "set": {
+      "dek": "The return on government bonds is what holders earn. When oil and US rates rebounded, Indian yields rose.",
+      "copy": [
+       "On 16 December, India's 2036 government bond yield rose about 0.02 percentage points to 7.2115%."
+      ]
+     },
+     "why": "Defines the return simply and says US bond returns and oil rebounded that day, lifting Indian government yields."
     }
    },
    {
-    "input_tokens": 177,
+    "input_tokens": 962,
     "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 896,
-    "output_tokens": 59,
+    "cache_read_input_tokens": 512,
+    "output_tokens": 169,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "repair-round-again-3d3be1e45961c72a9f4d": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T16:41:40+00:00",
+  "req": "build-20261225-214904-postmarket-2026-12-16-v2",
+  "attempt": "51814983992.1",
+  "reply": [
+   {
+    "3": {
+     "set": {
+      "copy": [
+       "The Fed raised its benchmark rate by 0.25 percentage points on December 9.",
+       "The target range is now 4% to 4.25% interest on overnight US loans."
+      ]
+     },
+     "why": "Names what the range is a rate for, without '% of', and keeps every figure and the raised direction."
+    },
+    "4": {
+     "set": {
+      "dek": "The return on a government bond is the interest it pays. On 16 December India's 2036 yield rose as oil and US government bond returns rebounded.",
+      "copy": [
+       "On 16 December, India's 2036 government bond yield rose about 0.02 percentage points to 7.2115%."
+      ]
+     },
+     "why": "Explains a bond in plain words in the same sentence, names the Indian yield that rose with date, size and level, and says what the US yields are."
+    }
+   },
+   {
+    "input_tokens": 971,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 768,
+    "output_tokens": 187,
     "service_tier": "standard",
     "output_tokens_details": {
      "thinking_tokens": 0,

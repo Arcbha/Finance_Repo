@@ -1,0 +1,27 @@
+{
+  "step": "review",
+  "status": "failed",
+  "problems": [
+    "copy: slide 3: reader: “The target range is now 4% to 4.25% of overnight US lending.” — It reads as if 4% to 4.25% is a share of all overnight lending. I had to guess that it means the interest rate charged on overnight loans. [repair refused: adds: % of what? 'The target range is now 4% to 4.25% inte' (name it with the word of: “17% of …”)]",
+    "copy: slide 4: reader: “A bond yield is the return on a government bond (loans to a government or company).” — The bracket says a government bond is a loan to a government or a company, so I could not tell whether it defines government bonds or bonds in general. [repair refused: adds: 'yields' unexplained ('Bond yields rise') — say on this slide what it does, in plain words; explain bond at first use, in the sentence that uses it, or write it in plain words]",
+    "copy: slide 4: reader: “Yields rose as oil and US Treasury yields rebounded.” — It does not say which yields rose first (presumably Indian government bond yields), by how much or when, or why oil would push them up. [repair refused: adds: 'yields' unexplained ('Bond yields rise') — say on this slide what it does, in plain words; explain bond at first use, in the sentence that uses it, or write it in plain words]",
+    "copy: slide 4: desk: Fix the muddled bond definition; say which yield rose, when, how much and to what. [repair refused: adds: 'yields' unexplained ('Bond yields rise') — say on this slide what it does, in plain words; explain bond at first use, in the sentence that uses it, or write it in plain words]"
+  ],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 63.1,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/audit.txt": "bc6e4e414f1cb8b7bc6b40daa56d4361c3b30667780dccd51b9ff3035ef02064"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/desk.md": "93ac22ff78771897989bbab26be4a5b4aaedadb17791f12175c063bf7c4cca36",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/cold-read.json": "eef15c7a04ef3d234851e0e6b31861df836441cb0ed92b52702d382b76337585"
+  },
+  "at": "2026-12-25T16:41:26+00:00",
+  "req": "build-20261225-214904-postmarket-2026-12-16-v2",
+  "attempt": "51814983992.1"
+}

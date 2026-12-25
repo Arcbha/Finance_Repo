@@ -1,0 +1,156 @@
+{
+  "export": "b3b1b03b56aebc873488d5bec52bd535cde70494320f8e74e6569053f7404041",
+  "reader": "sonnet",
+  "at": "2026-12-25T16:41:23+00:00",
+  "what": "On 16 December, the Nifty 50, Sensex and Bank Nifty closed below their opening levels, with Bank Nifty down the most at 0.79%, alongside separate updates on a US rate rise, bond yields, oil, a GAIL dividend and a Prasaditya ARC share sale filing.",
+  "why": "The slides give no reason for the index falls, but they say bond yields rose as oil and US Treasury yields rebounded, and that oil rose after an unexpected drop in US oil stockpiles.",
+  "soWhat": "My bond funds could lose value as yields rise, costlier oil could raise costs for Indian importers, and if I already hold GAIL shares for the 22 December record date I qualify for ₹5 a share.",
+  "confusions": [
+    {
+      "slide": 2,
+      "line": "Indian retail investors finish below the open across three indices",
+      "why": "Investors do not finish below an open, indices do. I had to guess that it means the three indices fell, and nothing on the slide shows how retail investors were affected."
+    },
+    {
+      "slide": 3,
+      "line": "The target range is now 4% to 4.25% of overnight US lending.",
+      "why": "It reads as if 4% to 4.25% is a share of all overnight lending. I had to guess that it means the interest rate charged on overnight loans."
+    },
+    {
+      "slide": 4,
+      "line": "A bond yield is the return on a government bond (loans to a government or company).",
+      "why": "The bracket says a government bond is a loan to a government or a company, so I could not tell whether it defines government bonds or bonds in general."
+    },
+    {
+      "slide": 4,
+      "line": "Yields rose as oil and US Treasury yields rebounded.",
+      "why": "It does not say which yields rose first (presumably Indian government bond yields), by how much or when, or why oil would push them up."
+    },
+    {
+      "slide": 6,
+      "line": "Shares bought that day arrive late",
+      "why": "It does not say what they are late for. I had to guess that shares bought on 22 December do not qualify for the dividend."
+    },
+    {
+      "slide": 7,
+      "line": "Prasaditya ARC files for its first public share sale",
+      "why": "ARC is never expanded. The bullets describe buying and recovering bad loans but do not say that this is what ARC means."
+    }
+  ],
+  "repeats": [],
+  "score": 3,
+  "freshness": {
+    "elements": [
+      "glossy 3d render of a round safe sunk into a satin cushion",
+      "two small cubes resting on a cushion beside the safe",
+      "headline top-left over a full-bleed render, two-line note at the foot",
+      "looping video cover with a soft object breathing",
+      "photo band across the top over headline and copy (slides 2, 3, 4, 5)",
+      "office floor of screens photo band",
+      "headline over a three-row index table on a light ground",
+      "rounded safe lid peeking over the foot of a columned-building photo",
+      "columned stone building with a motion-blurred truck passing",
+      "aerial oil storage tanks beside a docked tanker",
+      "headline and numbered three-row list over a photo strip at the foot",
+      "pipeline valves and gauges at sunset",
+      "tall photo column on the right beside headline and bullet list",
+      "desk lamp over stacked file trays in a dim office",
+      "large text-only follow slide with logo lockup and takeaway line"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "Nothing is resting, and the safe-on-cushion cover and photographic slides look distinct from recent illustrated posts."
+  },
+  "desk": {
+    "figures": [],
+    "fixes": [
+      {
+        "slide": 6,
+        "change": "Use the full company name, drop the doubled GAIL, and say who qualifies by December 22.",
+        "set": {
+          "headline": "GAIL (India) declares ₹5 dividend per share",
+          "dek": "GAIL shareholders on record on December 22 qualify for this interim dividend.",
+          "body": [
+            "Interim dividend for FY27",
+            "Shares bought before December 22 can qualify",
+            "Shares bought on December 22 arrive too late to qualify"
+          ]
+        }
+      },
+      {
+        "slide": 4,
+        "change": "Fix the muddled bond definition; say which yield rose, when, how much and to what.",
+        "set": {
+          "dek": "A bond is a loan; its yield is the return. Yields rise when prices fall.",
+          "body": [
+            "On 16 December, India's 2036 government bond yield rose about 0.02 percentage points to 7.2115%. Rebounding oil and US government bond yields weighed on bonds."
+          ]
+        }
+      },
+      {
+        "slide": 2,
+        "change": "Indices close below the open, investors do not; correct the headline.",
+        "set": {
+          "headline": "Indian retail investors see three indices close below the open"
+        }
+      }
+    ],
+    "clearer": [
+      {
+        "slide": 3,
+        "set": {
+          "body": [
+            "The Fed raised its rate by 0.25 percentage points on December 9.",
+            "The new target for overnight US lending rates is 4% to 4.25%."
+          ]
+        }
+      },
+      {
+        "slide": 7,
+        "set": {
+          "dek": "For IPO investors, ARC means asset reconstruction company. The sale may raise up to ₹500 crore."
+        }
+      }
+    ],
+    "slide3": "The safe's lid peeks up before a columned central bank, above clearly set words whose every line reads in full.",
+    "rule": "I checked full company names hardest; slide 6 prints GAIL twice but never GAIL (India).",
+    "voice": "PASS",
+    "verdict": "FIX",
+    "why": "Figures and dates hold, but slides 2, 4 and 6 need clearer, more exact wording."
+  },
+  "motion": {
+    "review": "pass: The cushion swells and settles around the safe, cubes riding gently, while the backdrop and text stay still."
+  },
+  "files": {
+    "01.mp4": "7dadcc98e3bf583033054e3b541314acbb2623cace71383bc0290e316426b23c",
+    "02.png": "d8e9f1d18530e84c9b34a896a3460ff50e19ca68b45a050a52d8fa86a19e9435",
+    "03.png": "43e553386de79ce1dbfb690481642bc89186c5db79d691f29d48fcd0157adbf0",
+    "04.png": "a064e7f775554596672c12b96463309d441aa0b3c89310d7840a3d3fd6e73d14",
+    "05.png": "62cc9dea694f333dbb58fffa95713c24a1862cb5ea0bb19716ee63bbe3f4fae7",
+    "06.png": "d2c2dc761d02007dabb53a1b0752bac8c90e37aee5b1e8ed003e7df4ec45c856",
+    "07.png": "68f87893bdda01584cb7eedbf70a80a9b4fda35d383c07e173888371b8151eb3",
+    "08.png": "025d15a3a6c40f0333bd99bea932c6c8ab0e4cf94846bdf86c4593ea3b4f08c6"
+  },
+  "looks": {
+    "1": "879923da020d1533",
+    "2": "9eeabe082be1bfb4",
+    "3": "978cc74280c03d3a",
+    "4": "4747116bc6a7dfd8",
+    "5": "d16aa97d69db1252",
+    "6": "9c438f288b980e1b",
+    "7": "1aeb8f17e0b981b1",
+    "8": "04491ebfd8c0389d"
+  },
+  "facts": {
+    "F01": "141b712676a3f062",
+    "F07": "7bd746d2e7ed9c25",
+    "F10": "03bc39d265d3ab33",
+    "F11": "67a86f8766147a61",
+    "F12": "576a1508d0ccec44",
+    "F13": "a078a52f4a839434",
+    "F14": "181f1ad5146b111a",
+    "F15": "ddddc63a172e9379",
+    "F91": "ff026c9f683decc7"
+  },
+  "rules": 1
+}

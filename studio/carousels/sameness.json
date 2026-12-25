@@ -46,7 +46,8 @@
     "seated wrestler beside arched window with clock dial",
     "clock dial on arch",
     "ornate clock tower header art",
-    "ornate clock tower illustration"
+    "ornate clock tower illustration",
+    "pipeline valves and gauges at sunset"
    ],
    "concepts": [
     "dial"
@@ -286,7 +287,10 @@
     "office tower and tree photo in an upper band",
     "headline and body above a photo filling the lower half",
     "photo band across the top over the headline",
-    "picture band across the top over headline, body and follow line"
+    "picture band across the top over headline, body and follow line",
+    "photo band across the top over headline and copy (slides 2, 3, 4, 5)",
+    "office floor of screens photo band",
+    "headline and numbered three-row list over a photo strip at the foot"
    ],
    "concepts": [
     "frame",
@@ -686,7 +690,8 @@
     "headline over a two-row list with hairline rules",
     "numbered three-row list with hairlines",
     "numbered three-row list under hairline rules",
-    "headline over a three-row ruled list on a light ground"
+    "headline over a three-row ruled list on a light ground",
+    "headline over a three-row index table on a light ground"
    ],
    "concepts": [
     "block",
@@ -1310,7 +1315,8 @@
     "headline top-left over art at the foot (cover)",
     "headline top-left over open backdrop above the art",
     "headline top-left over art with two-line note at the foot",
-    "headline top-left above the dancer, two-line note at the foot"
+    "headline top-left above the dancer, two-line note at the foot",
+    "headline top-left over a full-bleed render, two-line note at the foot"
    ],
    "concepts": [
     "art",
@@ -3533,7 +3539,8 @@
     "looping video cover over a miniature diorama",
     "looping video cover of water running down the gate",
     "looping video cover over a studio still life",
-    "looping video cover of an illustrated scene"
+    "looping video cover of an illustrated scene",
+    "looping video cover with a soft object breathing"
    ],
    "concepts": [
     "cover",
@@ -9716,7 +9723,8 @@
   "E1041": {
    "name": "text-only closing slide with logo lockup",
    "aliases": [
-    "text-only follow slide with logo lockup"
+    "text-only follow slide with logo lockup",
+    "large text-only follow slide with logo lockup and takeaway line"
    ],
    "concepts": [
     "clos",
@@ -9872,6 +9880,92 @@
     "gradient",
     "light",
     "text"
+   ]
+  },
+  "E1055": {
+   "name": "glossy 3d render of a round safe sunk into a satin cushion",
+   "aliases": [],
+   "concepts": [
+    "cushion",
+    "d",
+    "disc",
+    "glossy",
+    "render",
+    "safe",
+    "satin",
+    "sunk"
+   ]
+  },
+  "E1056": {
+   "name": "two small cubes resting on a cushion beside the safe",
+   "aliases": [],
+   "concepts": [
+    "cub",
+    "cushion",
+    "rest",
+    "safe"
+   ]
+  },
+  "E1057": {
+   "name": "rounded safe lid peeking over the foot of a columned-building photo",
+   "aliases": [],
+   "concepts": [
+    "columned-build",
+    "disc",
+    "foot",
+    "lid",
+    "peek",
+    "photo",
+    "safe"
+   ]
+  },
+  "E1058": {
+   "name": "columned stone building with a motion-blurred truck passing",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "build",
+    "motion-blurr",
+    "pass",
+    "stone",
+    "truck"
+   ]
+  },
+  "E1059": {
+   "name": "aerial oil storage tanks beside a docked tanker",
+   "aliases": [],
+   "concepts": [
+    "aerial",
+    "dock",
+    "oil",
+    "storage",
+    "tank",
+    "tanker"
+   ]
+  },
+  "E1060": {
+   "name": "tall photo column on the right beside headline and bullet list",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "bullet",
+    "headline",
+    "list",
+    "photo",
+    "tall"
+   ]
+  },
+  "E1061": {
+   "name": "desk lamp over stacked file trays in a dim office",
+   "aliases": [],
+   "concepts": [
+    "desk",
+    "dim",
+    "document",
+    "lamp",
+    "office",
+    "stack",
+    "tray"
    ]
   }
  },

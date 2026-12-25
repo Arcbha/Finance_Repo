@@ -26,6 +26,107 @@
     "07.png": "68f87893bdda01584cb7eedbf70a80a9b4fda35d383c07e173888371b8151eb3",
     "08.png": "025d15a3a6c40f0333bd99bea932c6c8ab0e4cf94846bdf86c4593ea3b4f08c6"
    }
+  },
+  {
+   "at": "2026-12-25T16:37:45+00:00",
+   "req": "build-20261225-214904-postmarket-2026-12-16-v2",
+   "attempt": "51814983992.1",
+   "stage": "render",
+   "fixed": [
+    "recomposed slides 3"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.png": "5236f1795d202adb5393db0d356e4d9c13fe2b317e92100edd94f12b0df1c32c",
+    "02.png": "d8e9f1d18530e84c9b34a896a3460ff50e19ca68b45a050a52d8fa86a19e9435",
+    "03.png": "43e553386de79ce1dbfb690481642bc89186c5db79d691f29d48fcd0157adbf0",
+    "04.png": "a064e7f775554596672c12b96463309d441aa0b3c89310d7840a3d3fd6e73d14",
+    "05.png": "62cc9dea694f333dbb58fffa95713c24a1862cb5ea0bb19716ee63bbe3f4fae7",
+    "06.png": "d2c2dc761d02007dabb53a1b0752bac8c90e37aee5b1e8ed003e7df4ec45c856",
+    "07.png": "68f87893bdda01584cb7eedbf70a80a9b4fda35d383c07e173888371b8151eb3",
+    "08.png": "025d15a3a6c40f0333bd99bea932c6c8ab0e4cf94846bdf86c4593ea3b4f08c6"
+   }
+  },
+  {
+   "at": "2026-12-25T16:42:34+00:00",
+   "req": "build-20261225-214904-postmarket-2026-12-16-v2",
+   "attempt": "51814983992.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: heading rewritten in the review's own words",
+    "slide 4: copy rewritten in the review's own words",
+    "slide 6: heading, dek, items rewritten in the review's own words",
+    "slide 7: dek rewritten in the review's own words"
+   ],
+   "open": [
+    {
+     "id": "s4-copy-desk",
+     "slide": 4,
+     "what": "desk: Fix the muddled bond definition; say which yield rose, when, how much and to what. [repair refused: adds: 'yields' unexplained ('Bond yields rise') — say on this slide what it does, in plain words; explain bond at first use, in the sentence that uses it, or write it in plain words]"
+    }
+   ],
+   "asked": true,
+   "files": {
+    "01.mp4": "7dadcc98e3bf583033054e3b541314acbb2623cace71383bc0290e316426b23c",
+    "02.png": "bc7a5ffb5cffab159d0d7138a81db3106ba544099ee8f5795d832dfc05b6276b",
+    "03.png": "43e553386de79ce1dbfb690481642bc89186c5db79d691f29d48fcd0157adbf0",
+    "04.png": "2c34a2948ab6fd75cf63ff8786057df92ac941a69b3a5ded6f00def61a58d8af",
+    "05.png": "62cc9dea694f333dbb58fffa95713c24a1862cb5ea0bb19716ee63bbe3f4fae7",
+    "06.png": "61bdb470ad5c0f2f86237cf27db73cf158660ba0732a8aedf7fa38105a1daacf",
+    "07.png": "55c7945f2d33e1c99ddc74cfa190540cd94a9171db905899e5316df24e93a6ec",
+    "08.png": "025d15a3a6c40f0333bd99bea932c6c8ab0e4cf94846bdf86c4593ea3b4f08c6"
+   }
+  }
+ ],
+ "counts": {
+  "full": 1
+ },
+ "decisions": [
+  {
+   "at": "2026-12-25T16:40:23+00:00",
+   "req": "build-20261225-214904-postmarket-2026-12-16-v2",
+   "attempt": "51814983992.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-25T16:41:26+00:00",
+   "req": "build-20261225-214904-postmarket-2026-12-16-v2",
+   "attempt": "51814983992.1",
+   "action": "full",
+   "slides": [],
+   "engine": "82a1d5146cb6",
+   "files": {
+    "01.mp4": "7dadcc98e3bf583033054e3b541314acbb2623cace71383bc0290e316426b23c",
+    "02.png": "d8e9f1d18530e84c9b34a896a3460ff50e19ca68b45a050a52d8fa86a19e9435",
+    "03.png": "43e553386de79ce1dbfb690481642bc89186c5db79d691f29d48fcd0157adbf0",
+    "04.png": "a064e7f775554596672c12b96463309d441aa0b3c89310d7840a3d3fd6e73d14",
+    "05.png": "62cc9dea694f333dbb58fffa95713c24a1862cb5ea0bb19716ee63bbe3f4fae7",
+    "06.png": "d2c2dc761d02007dabb53a1b0752bac8c90e37aee5b1e8ed003e7df4ec45c856",
+    "07.png": "68f87893bdda01584cb7eedbf70a80a9b4fda35d383c07e173888371b8151eb3",
+    "08.png": "025d15a3a6c40f0333bd99bea932c6c8ab0e4cf94846bdf86c4593ea3b4f08c6"
+   },
+   "blocking": [
+    {
+     "id": "s6-copy-desk",
+     "slide": 6,
+     "what": "desk: Use the full company name, drop the doubled GAIL, and say who qualifies by December 22."
+    },
+    {
+     "id": "s4-copy-desk",
+     "slide": 4,
+     "what": "desk: Fix the muddled bond definition; say which yield rose, when, how much and to what."
+    },
+    {
+     "id": "s2-copy-desk",
+     "slide": 2,
+     "what": "desk: Indices close below the open, investors do not; correct the headline."
+    }
+   ]
   }
  ]
 }

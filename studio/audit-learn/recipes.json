@@ -1279,74 +1279,6 @@
  ],
  "Jargon explained": [
   {
-   "post": "postmarket-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T19:01:30Z",
-   "changed": 56,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "EU"
-    },
-    {
-     "path": "acronyms[1]",
-     "from": null,
-     "to": "NSE"
-    },
-    {
-     "path": "acronyms[2]",
-     "from": null,
-     "to": "BSE"
-    },
-    {
-     "path": "acronyms[3]",
-     "from": null,
-     "to": "PSU"
-    },
-    {
-     "path": "acronyms[4]",
-     "from": null,
-     "to": "IT"
-    },
-    {
-     "path": "acronyms[5]",
-     "from": null,
-     "to": "US"
-    },
-    {
-     "path": "acronyms[6]",
-     "from": null,
-     "to": "FII"
-    },
-    {
-     "path": "acronyms[7]",
-     "from": null,
-     "to": "DII"
-    },
-    {
-     "path": "acronyms[8]",
-     "from": null,
-     "to": "GDP"
-    },
-    {
-     "path": "acronyms[9]",
-     "from": null,
-     "to": "UPI"
-    },
-    {
-     "path": "caption",
-     "from": "",
-     "to": "A stalled EU pact, and the Sensex fell 861 points for a second day.\n\nThe India–E"
-    },
-    {
-     "path": "leaderFace.none",
-     "from": null,
-     "to": "This post is an index wrap, not a company story: the only businesses named are T"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-18",
    "kind": "carousel",
    "at": "2026-12-19T03:46:01Z",
@@ -1525,6 +1457,54 @@
      "path": "slides[6].palette.accent",
      "from": "#8E1F7A",
      "to": "#0B6B4F"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-16-v2",
+   "kind": "carousel",
+   "at": "2026-12-25T16:36:57Z",
+   "changed": 8,
+   "changes": [
+    {
+     "path": "slides[2].art",
+     "from": "Close view of The plum bank safe: Stands clear of the cushion on a single raised",
+     "to": "The US Federal Reserve building in Washington, facade with columns seen from acr"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "Follow The Rupee Magazine to see where US rates go next.",
+     "to": "The Fed raised its rate by 0.25 percentage points on December 9."
+    },
+    {
+     "path": "slides[2].copy[1]",
+     "from": null,
+     "to": "The target range is now 4% to 4.25% of overnight US lending."
+    },
+    {
+     "path": "slides[2].layout",
+     "from": "quote-portrait",
+     "to": "split-vertical"
+    },
+    {
+     "path": "slides[2].motif",
+     "from": "marble columns",
+     "to": "rate dial"
+    },
+    {
+     "path": "slides[2].picture.medium",
+     "from": "photograph",
+     "to": "photographic"
+    },
+    {
+     "path": "slides[2].picture.subject",
+     "from": "The Federal Reserve building in Washington with its entrance columns",
+     "to": "The US Federal Reserve building in Washington"
+    },
+    {
+     "path": "slides[2].picture.why",
+     "from": "The rate decision came from the US central bank, whose building marks it.",
+     "to": "The Fed sets the rate, and its building places the decision in the US capital."
     }
    ]
   }
@@ -4728,74 +4708,6 @@
  ],
  "Follow accent": [
   {
-   "post": "premarket-2026-12-18",
-   "kind": "carousel",
-   "at": "2026-12-18T03:53:22Z",
-   "changed": 36,
-   "changes": [
-    {
-     "path": "slides[0].dek",
-     "from": "Chip stocks surged overnight. India's open points up.",
-     "to": "Micron's own outlook fell short after the close, even as chips ran."
-    },
-    {
-     "path": "slides[0].sub",
-     "from": "Wall Street's chip rally ran a second day, and GIFT Nifty points higher. Micron'",
-     "to": "Micron's outlook fell short after the close; the AI trade has two voices."
-    },
-    {
-     "path": "slides[1].picture.medium",
-     "from": null,
-     "to": "glossy 3D product render"
-    },
-    {
-     "path": "slides[1].rows[0].name",
-     "from": "GIFT Nifty 25,781 (early read)",
-     "to": "GIFT Nifty 25,781 vs previous close"
-    },
-    {
-     "path": "slides[1].rows[1].name",
-     "from": "Nasdaq 24,353.43",
-     "to": "Nasdaq 24,353.43, 17 Dec close"
-    },
-    {
-     "path": "slides[2].block",
-     "from": "para",
-     "to": "rows"
-    },
-    {
-     "path": "slides[2].follow3",
-     "from": null,
-     "to": "Follow The Rupee Magazine"
-    },
-    {
-     "path": "slides[2].followCarrier",
-     "from": null,
-     "to": "a glowing amber lamp-base ring under the glass, the follow line set around it"
-    },
-    {
-     "path": "slides[2].followPointer",
-     "from": null,
-     "to": "wax blobs rising up the glass toward the lamp cap, one small camera tab lit at t"
-    },
-    {
-     "path": "slides[2].followStyle",
-     "from": null,
-     "to": "lamp-ring"
-    },
-    {
-     "path": "slides[2].picture.medium",
-     "from": null,
-     "to": "glossy 3D product render"
-    },
-    {
-     "path": "slides[2].rows[0].change",
-     "from": null,
-     "to": "+11%"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-18",
    "kind": "carousel",
    "at": "2026-12-18T21:16:08Z",
@@ -4943,6 +4855,17 @@
    "post": "premarket-2026-12-22",
    "kind": "carousel",
    "at": "2026-12-22T16:09:10Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-16-v2",
+   "kind": "carousel",
+   "at": "2026-12-25T16:37:45Z",
    "changed": 0,
    "changes": [
     {

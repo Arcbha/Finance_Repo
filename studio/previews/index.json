@@ -775,9 +775,10 @@
    "audit": "FAIL",
    "slides": [
     {
-     "type": "image",
-     "src": "studio/previews/carousels/postmarket-2026-12-16-v2/01.jpg",
-     "full": "studio/carousels/postmarket-2026-12-16-v2/out/01.png"
+     "type": "video",
+     "src": "studio/previews/carousels/postmarket-2026-12-16-v2/01.mp4",
+     "poster": "studio/previews/carousels/postmarket-2026-12-16-v2/01.jpg",
+     "full": "studio/carousels/postmarket-2026-12-16-v2/out/01.mp4"
     },
     {
      "type": "image",
@@ -816,7 +817,7 @@
     }
    ],
    "caption": "Bank shares had the roughest session of the three benchmarks, but shares weren’t the only market that fell.",
-   "rendered": "2026-12-25T15:53:20Z",
+   "rendered": "2026-12-25T16:42:34Z",
    "created": "2026-12-25T15:14:26Z",
    "coverOptions": {
     "poster": "postmarket-2026-12-16-v2-cover",
@@ -844,17 +845,8 @@
      }
     ]
    },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: cover animation",
-    "Pending review: visual freshness",
-    "Refused: Jargon explained",
-    "Refused: Follow accent",
-    "copy: slide 4: Jargon explained · slide 4: 'bond yield' unexplained ('Bond yields rise') — say on this slide what it does, in plain words [repair refused: adds: slide 4: ‘Bond yields are the return on",
-    "layout: still open: ✗ Follow accent"
-   ],
    "cost": {
-    "session_pct": 2.0,
+    "session_pct": 1.0,
     "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
@@ -862,23 +854,33 @@
     ],
     "by_account": {
      "main": {
-      "session_pct": 2.0,
+      "session_pct": 1.0,
       "weekly_pct": 0.0,
-      "minutes": 1.4
+      "minutes": 0.7
      }
     },
     "tokens": {
-     "input": 2,
-     "output": 10253,
+     "input": 4,
+     "output": 6287,
      "cache_read": 0,
-     "cache_write": 12620,
-     "total": 22875
+     "cache_write": 25278,
+     "total": 31569
     },
-    "minutes": 1.4,
+    "minutes": 0.7,
     "failovers": 0,
-    "finished": "2026-12-25T15:45:30+00:00",
-    "kind": "postmarket"
-   }
+    "finished": "2026-12-25T16:41:20+00:00",
+    "kind": "postmarket",
+    "total_pct": 3.0,
+    "runs": 2
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "copy: slide 3: reader: “The target range is now 4% to 4.25% of overnight US lending.” — It reads as if 4% to 4.25% is a share of all overnight lending. I had to guess that it means the interest rate c",
+    "copy: slide 4: reader: “A bond yield is the return on a government bond (loans to a government or company).” — The bracket says a government bond is a loan to a government or a company, so I could not",
+    "copy: slide 4: reader: “Yields rose as oil and US Treasury yields rebounded.” — It does not say which yields rose first (presumably Indian government bond yields), by how much or when, or why oil woul",
+    "copy: slide 4: desk: Fix the muddled bond definition; say which yield rose, when, how much and to what. [repair refused: adds: 'yields' unexplained ('Bond yields rise') — say on this slide what it doe"
+   ]
   },
   {
    "slug": "midday-2026-12-19-v2",
