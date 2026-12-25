@@ -2413,6 +2413,11 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Rule: the cover keeps its headline and dek alone. "Follow accent" reads the lower half again at twice the size before it says the line is missing.
 - Check: engine/test_test7_fixes.py, engine/test_edition_plan.py.
 
+## E-290 · 2026-12-24 · A replay case could pass on a test that was gone
+- Symptom: case R53 passed although one of its two tests was not in the repository yet.
+- Cause: a listed test that could not be found was left out without a word, so a renamed or removed test only made its case weaker.
+- Rule: a test listed for a case has to exist. One that is missing fails the case and is named.
+- Check: engine/test_audit_cases.py.
 ## E-301 · 2026-12-24 · One bad cover line threw away the whole repair
 - Symptom: a free rehearsal of midday-2026-12-19-v2 with a failing review ended needs-repair. The new cover line split "Vedanta Aluminium"; the render refused it, and slide 5's new words and the new clip were put back with it.
 - Cause: a cover answer was checked for length, figures and meaning, but its company names only at the render, where a round that touched the cover goes back whole.

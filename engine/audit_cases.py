@@ -66,6 +66,9 @@ CASES = {
     "R48": "a parent company keeps its own name (“carved out of Vedanta”), and a table with no figures becomes a line of text",
     "R49": "a last plan with only taste and word-count findings goes on, and a broker's price target never reaches the plan",
     "R50": "a level in words is never turned round, a lender's margin is no share of sales, one cause is asked of one slide",
+    "R51": "two long deks and the lens a post was filed with are settled by code, without a second plan call",
+    "R52": "a claim a few pixels too wide is set smaller by code, never sent back to the cover call",
+    "R53": "a cover prints no body line, and a follow line the page read skips is looked for again at twice the size",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -122,6 +125,9 @@ KNOWN = {
     "R50": ["test_slide_answers.py::test_a_level_is_never_turned_round", "test_slide_answers.py::test_a_lenders_margin_is_no_share_of_sales",
             "test_slide_answers.py::test_a_cause_is_asked_of_one_slide_and_never_when_the_fact_says_it", "test_slide_answers.py::test_a_small_figure_of_the_cause_may_be_printed",
             "test_slide_answers.py::test_the_posts_own_subject_makes_no_two_lines_the_same"],
+    "R51": ["test_plan_first_answer.py::test_the_two_long_deks_of_test_50_are_settled_by_code", "test_edition_plan.py::test_the_lens_the_subject_was_filed_with_is_set_by_code"],
+    "R52": ["test_cover_build.py::CoverBuild::test_a_four_line_claim_pushes_the_dek_down", "test_cover_build.py::CoverBuild::test_a_fitted_option_is_kept_when_the_other_fails"],
+    "R53": ["test_edition_plan.py::test_the_plan_lands_on_the_carousel_as_the_audit_reads_it", "test_test7_fixes.py::test_a_follow_line_the_whole_page_read_skips_is_still_found"],
 }
 
 
@@ -153,14 +159,23 @@ def tests(engine=ENGINE):
             out[c] += [f"{f.name}::{n}" for n in names]
     for c, ids in KNOWN.items():
         for i in ids:
-            f, name = i.split("::", 1)
-            if i not in out[c] and (engine / f).is_file() and re.search(rf"def {name.split('::')[-1]}\(", (engine / f).read_text()):
+            if i not in out[c] and (engine == ENGINE or there(i, engine)):
                 out[c].append(i)
     return out
 
 
+def there(i, engine=ENGINE):
+    f, name = i.split("::", 1)
+    return (engine / f).is_file() and bool(re.search(rf"def {name.split('::')[-1]}\(", (engine / f).read_text()))
+
+
 def failed(ids, engine=ENGINE):
-    """{pytest id: why} for the tests that did not pass; one pytest run for all of them"""
+    """{pytest id: why} for the tests that did not pass; one pytest run for all of them. A listed test that
+    was renamed or removed fails its case: it was left out without a word, and the case passed on less (24 December)"""
+    gone = {i: "this test is not in the file any more" for i in ids if not there(i, engine)}
+    if gone:
+        rest = [i for i in ids if i not in gone]
+        return {**gone, **(failed(rest, engine) if rest else {})}
     r = subprocess.run([sys.executable, "-W", "ignore", "-m", "pytest", "-q", "-rfE", "-p", "no:cacheprovider", *ids], cwd=engine,
                        capture_output=True, text=True)
     bad = {}

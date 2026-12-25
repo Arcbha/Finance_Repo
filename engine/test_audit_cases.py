@@ -33,3 +33,9 @@ def test_an_uncovered_case_fails_the_run(monkeypatch, capsys):
     assert a.main() == 1
     out = capsys.readouterr().out
     assert "✗ R12" in out and "not covered yet" in out and "✗ R03" in out and f"{len(a.CASES) - 2} of {len(a.CASES)}" in out
+
+
+def test_a_listed_test_that_is_gone_fails_its_case(tmp_path):
+    (tmp_path / "test_x.py").write_text("def test_here():\n    pass\n")
+    bad = a.failed(["test_x.py::test_here", "test_x.py::test_renamed"], tmp_path)
+    assert list(bad) == ["test_x.py::test_renamed"]
