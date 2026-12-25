@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-a-plan-reported-by-one-unnamed-person-is-printed-as-somethin",
+ "history": [
+  {
+   "at": "2026-12-25T22:46:49+00:00",
+   "status": "VERIFIED",
+   "main_commit": "5d63fd31e7294c943502aea9e66c33fde83ae949",
+   "reason": "Actual saved inputs: 476 printed lines on 138 slides against their own facts. 'The RBI will favour these VRR loans' is refused now, because the source says 'RBI plans to'; no other line changes. My three tests pass on main. The saved post still prints the line until it is repaired. Whether to say that the plan is only reported stays open. Measured token saving: none.",
+   "after": 3
+  }
+ ]
+}
