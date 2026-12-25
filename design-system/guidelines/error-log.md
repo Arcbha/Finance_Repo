@@ -3111,6 +3111,12 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: the actor is compared too: a named actor whose source says plans, may, could or expects to, and never says will, is not told as certain, whatever the verb.
 - Check: engine/test_plan_told_as_sure.py.
 
+## E-418 · 2026-12-26 · "IPO" was read as a company's name cut short
+- Symptom: the plan of evening-2026-12-24-v2 (PhonePe before its IPO) was refused twice for "'IPO' alone, write 'IPO investors'" on five lines. Two Sol calls, 19,704 tokens, and nothing the planner could write would have passed.
+- Cause: the rule asked a post without listed companies for "the group it hits", so the planner put "IPO investors and retail investors …" under `companies`, where code takes every entry for a company name. The same rule asked a post about one unlisted company for two companies.
+- Rule: a group of people is moved to `deep.group` by code and is never a company name. A post about one company names that one; a sector post still names those its facts give.
+- Check: engine/test_group_is_no_company.py.
+
 ## E-402 · 2026-12-26 · The reader and the desk asked for opposite things
 - Symptom: on slide 4 of postmarket-2026-12-16-v2 the reader stopped at "Oil and US bond yields rebounded", code dropped the line, the desk asked for it back, and the next look began again: seven attempts. The review's "Its price falls when yields rise" was refused as no explanation of a yield, though the reader had asked for exactly that.
 - Rule: a point the desk once refused the slide for lacking is never dropped for failing the reader; the review's new wording of it is printed. A yield is explained by what it does to the price in the order "price falls when yields rise"; the bare "Yields rise when prices fall" is not enough.
