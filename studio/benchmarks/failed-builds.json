@@ -1040,6 +1040,86 @@
    "cause": "slide 4: ‘Pernod Ricard India applicants would buy the parent’s shares’ — At first read, \"the parent's shares\" sounded like shares in the French parent company. I h; slides [2, 4]: Parent is selling s",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261225-203925-postmarket-2026-12-16-v2",
+   "slug": "postmarket-2026-12-16-v2",
+   "at": "2026-12-25T20:47:20+05:30",
+   "stage": "slides",
+   "commit": "cada854c0494644ab16117f785b848ac6e25ce22",
+   "cause": "slide 4 as written: {\"kicker\": \"Bond prices slip\", \"heading\": \"Indian bondholders lose value as government bond prices fall\", \"dek\": \"A bond yield is the return on a government bond (loans to a govern",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261225-205335-midday-2026-12-19-v2",
+   "slug": "midday-2026-12-19-v2",
+   "at": "2026-12-25T21:08:51+05:30",
+   "stage": "review",
+   "commit": "4ba34af7d1307a37f6b10fc0c7cf742a64cb268f",
+   "cause": "slides [5, 5]: 11.3% told twice; reader score 3 < 4; desk: slide 5: Replace the broken body sentence, which lacks its figures, with a plain explanation of who counts as small.",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261225-210349-postmarket-2026-12-16-v2",
+   "slug": "postmarket-2026-12-16-v2",
+   "at": "2026-12-25T21:23:28+05:30",
+   "stage": "render",
+   "commit": "4ef66aa638d0d9f00a3b3087318811d260a0aa8d",
+   "cause": "lained · slide 4: 'bond yield' unexplained ('Bond yields rise') — say on this slide what it does, in plain words [repair refused: adds: slide 4: ‘Bond yields are the return on government or company loa’ is a standalone definition — explain bond yield by what it did in this s layout: still open: ✗ Follow accent ◌ Cover moves ✗ Jargon explained ✗ Follow accent ◌ Sameness review",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261225-210350-evening-2026-12-21-v5",
+   "slug": "evening-2026-12-21-v5",
+   "at": "2026-12-25T21:28:06+05:30",
+   "stage": "facts",
+   "commit": "30da6893ac14c5172dc16561207ad0bdc6b6efdc",
+   "cause": "fresh sources: 1 of 1 link(s) read; 5 fact(s): 4 OK · 0 HOLD · 1 dropped · 1 DeepSeek call (826 in, 581 out) → facts.json, facts.md; Fact pack drafted 5 rows but only 4 are printed in a fetched articl",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261225-214903-evening-2026-12-21-v5",
+   "slug": "evening-2026-12-21-v5",
+   "at": "2026-12-25T22:01:21+05:30",
+   "stage": "facts",
+   "commit": "cea3a29e35cea1ba019e11202a39c708ced8d58f",
+   "cause": "fresh sources: 1 of 1 link(s) read; 4 fact(s): 4 OK · 0 HOLD · 0 dropped · 1 DeepSeek call (186 in, 567 out) → facts.json, facts.md; Fact pack drafted 4 rows but only 4 are printed in a fetched articl",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261225-214904-postmarket-2026-12-16-v2",
+   "slug": "postmarket-2026-12-16-v2",
+   "at": "2026-12-25T22:12:40+05:30",
+   "stage": "review",
+   "commit": "761e622dab69121c349f1b03bf515e560d0a7d8e",
+   "cause": "sed: adds: 'yields' unexplained ('Bond yields rise') — say on this slide copy: slide 4: desk: Fix the muddled bond definition; say which yield rose, when, how much and to what. [repair refused: adds: 'yields' unexplained ('Bond yields rise') — say on this slide what it does, in plain words; explain bond at first use, in the sentence that uses it, or write it in plain wor ◌ Sameness review",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261225-223705-postmarket-2026-12-16-v2",
+   "slug": "postmarket-2026-12-16-v2",
+   "at": "2026-12-25T22:52:55+05:30",
+   "stage": "review",
+   "commit": "4d20d5122d3d90478a1d371844bf8e24bf69fdd4",
+   "cause": "slide 4: ‘Oil prices and US yields made bonds less attractive.’ — It does not say whether oil prices and US yields went up or down, so I had to guess that b; reader score 3 < 4; desk: slide 4: Say tha",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261225-223706-evening-2026-12-21-v5",
+   "slug": "evening-2026-12-21-v5",
+   "at": "2026-12-25T23:02:31+05:30",
+   "stage": "dry",
+   "commit": "288d26506e9f0b8a62bbbc765c77639c0140a2ef",
+   "cause": "✗ preflight (financial): slide 1: numbers outside fact ['₹3'] — fix the copy or the facts; nothing was rendered; dry run evening-2026-12-21-v5: 1 problem(s) before any picture is bought · 60 s · 0 bou",
+   "outage": false,
+   "testable": true
   }
  ]
 }
