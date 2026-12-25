@@ -16,6 +16,16 @@
    "reason": "E-398: the proposed function and its six tests were read, then taken over.",
    "finding_commit": "1be1aebaf51256dd1fdc6eb30f3105921904b055",
    "reproduced": "the patch's tests and all 11 saved sessions pass; the count of 30 to 41 was not run again"
+  },
+  {
+   "at": "2026-12-25T19:20:49+00:00",
+   "status": "IMPLEMENTED",
+   "key": "829471bad2baa3d8",
+   "reason": "Merged, E-398",
+   "finding_commit": "f0cdcf8e0ab7906bc7dc6a1a7ef864fd527b0824",
+   "pr": "683",
+   "commit": "f9adf6c22",
+   "outcome": "Full suite passed on GitHub. Paid builds are running."
   }
  ]
 }
