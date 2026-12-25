@@ -14,7 +14,7 @@ evening post costs") and the leaks thread ("Find the next token and call leaks")
   that fires or the next push; the wake trial from 26 Dec measures it.
   HOLD: evening-2026-12-21-v5 (banks' cash, RBI) until Account 2 finding 1 (removing repetition must never delete an essential
   figure) is fixed by the midday thread. Findings 2 (calendar must not move announcement dates, PR 645) and 3 (approvals not
-  weakened, PR 650): leaks/midday threads per the coordinator.
+  weakened, PR 650): owners as the coordinator splits them.
 
 - 25 Dec 21:40 IST: stories 3 and 5 stopped on engine faults (rows 3.1, 3.2, 5.1), all fixed on the midday thread's PR 673
   (E-349 and the three causes). Next in the slot: story 5 from facts, story 3 after its bought pictures, then Vedanta. Scorecard so
