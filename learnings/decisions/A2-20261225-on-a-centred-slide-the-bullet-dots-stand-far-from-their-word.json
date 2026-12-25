@@ -17,6 +17,16 @@
    "reproduced": "Saved slide 04.png: dots at the edge, words 228-276 px away; numbered lists 418-425 px in the measured test before the fix.",
    "overlap": "none",
    "pr": "694"
+  },
+  {
+   "at": "2026-12-25T20:39:22+00:00",
+   "status": "IMPLEMENTED",
+   "key": "305de9430f4c791d",
+   "reason": "merged",
+   "finding_commit": "e1688a6767c82893bd76aee05be497c0434beb93",
+   "pr": "694",
+   "commit": "4f4f59f7",
+   "outcome": "lists set from the left on centred slides; measured test"
   }
  ]
 }
