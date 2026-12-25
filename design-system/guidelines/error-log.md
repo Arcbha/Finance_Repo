@@ -3080,3 +3080,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: once palettes.json held the test posts (E-336), "Artwork 60/40" read 20% where the feed stood at 80%, and a free rehearsal of evening-2026-12-19-v2 was refused for a cover bought hours earlier.
 - Rule: the 60/40 share counts posts of the feed; posts whose build requests are marked as tests are left out. A live post without the editor's artwork counts as before.
 - Check: engine/test_artwork_share.py.
+
+## E-402 · 2026-12-26 · The reader and the desk asked for opposite things
+- Symptom: on slide 4 of postmarket-2026-12-16-v2 the reader stopped at "Oil and US bond yields rebounded", code dropped the line, the desk asked for it back, and the next look began again: seven attempts. The review's "Its price falls when yields rise" was refused as no explanation of a yield, though the reader had asked for exactly that.
+- Rule: a point the desk once refused the slide for lacking is never dropped for failing the reader; the review's new wording of it is printed. A yield is explained by what it does to the price in the order "price falls when yields rise"; the bare "Yields rise when prices fall" is not enough.
+- Check: engine/test_yield_told_by_price.py.
