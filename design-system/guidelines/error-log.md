@@ -3129,3 +3129,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: midday-2026-12-20-v3 stopped after its first look with four points open. "Client codes rose from 27 crore in September 2026" gave no end (code had cut "to 28 crore" because the headline prints it, and refused the review's full line for the same reason). The review's new headline for a slide that repeated the cover was refused for losing the cover's figure. "Text-only closing slide with logo lockup" failed the freshness half. The queue in an Indian story did not look Indian, since nothing in its order said so.
 - Rule: a "from X to Y" keeps both ends under a headline that gives Y. A headline the review calls repeated may drop its figure. The closing slide's house design is no likeness. (People in an Indian story: E-420.)
 - Check: engine/test_first_look_points.py.
+
+## E-406 · 2026-12-26 · The review's answer was cut, and a plan stood as a promise in a finished post
+- Symptom: slide 4 of postmarket-2026-12-16-v2 lost "Higher yields mean lower prices", the review's own answer to its reader, because putting a yield's meaning back made the line two words too long (Account 2). Slide 7 of evening-2026-12-21-v5 said "The RBI will favour these VRR loans" where the article says the RBI plans to.
+- Rule: a version of the review's line never leaves out one of its sentences. What a higher yield does to the price explains the yield. "Will" becomes the source's own "plans to" by code, also in a finished post as soon as a look is bought anyway.
+- Check: engine/test_structure_after_repair.py, test_yield_told_by_price.py, test_plan_told_as_sure.py.

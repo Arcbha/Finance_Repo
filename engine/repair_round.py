@@ -40,6 +40,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
+import claims  # noqa: E402
 import clear_copy  # noqa: E402
 import event_words  # noqa: E402
 import gift_nifty  # noqa: E402
@@ -1412,6 +1413,10 @@ def print_reviewer_words(d, spec, per_slide):
         if not why:
             notes[n] = "; ".join(x for x in (notes.get(n), note + " in the review's own words") if x)
             whole |= set() if rest else {n}
+    for n, s in enumerate(spec["slides"], 1) if notes else ():
+        if n > 1 and s.get("type") != "end" and (done := claims.planned(s, str(s.get("fact") or ""))):
+            notes[n] = "; ".join(x for x in (notes.get(n), *done) if x)
+            whole |= {n} if n not in per_slide else set()
     for n, s in enumerate(spec["slides"], 1) if notes else ():     # a look is bought anyway: code's old opening goes with it (E-404)
         m = re.match(r"What matters to ([^:]{3,60}): (?=\S)", str(s.get("dek") or ""))
         if m and (group_told(spec, n, m[1]) or group_named_here(s, s["dek"][m.end():], m[1])):
@@ -1478,11 +1483,11 @@ def on_follow_slide(s, dek):
     return " ".join(parts)
 
 
-UNEXPLAINED = re.compile(r"[‘'](\w+)[’'] unexplained|explain (\w+) at first use")
+UNEXPLAINED = re.compile(r"[‘'](\w+)[’'] unexplained|explain (?:[\w-]+ )?(\w+) at first use")
 
 
 def with_meaning(old, new, worse):
-    """the review's new line with the clause that explained the word it still uses → versions to try, the fullest first. "A bond is a loan;
+    """the review's new line with the clause that explained the word it still uses → versions to try. "A bond is a loan;
     this one is repaid in 2036. Yields rise when prices fall." answered the reader and lost "its yield is the return" on the way: it was
     refused, and so were two paid rewrites after it (postmarket-2026-12-16-v2, E-399)"""
     terms = {(a or b).lower().rstrip("s") for x in worse for a, b in UNEXPLAINED.findall(x)}
@@ -1499,7 +1504,7 @@ def with_meaning(old, new, worse):
             head = [*lines[:at - 1], before + "; " + clause[:1].lower() + clause[1:] + "."]
         else:
             head = [*lines[:at], clause[:1].upper() + clause[1:] + "."]
-        out += [" ".join([*head, *lines[at:]])] + ([" ".join(head)] if 0 < at < len(lines) else [])
+        out.append(" ".join([*head, *lines[at:]]))       # never without a sentence the review wrote: "Higher yields mean lower prices" was cut, and it was the answer (E-406)
     return out
 
 

@@ -20,7 +20,8 @@ def faults(dek):
     return [t for _, t in edition.unexplained(s) if "ield" in t] + editorial.jargon_issues([(1, "Markets fall"), (2, s[1]["heading"]), (2, dek), (3, "Follow")])
 
 
-@pytest.mark.parametrize("dek", ["This bond is a loan to India's government. Its price falls when yields rise.", "A bond is a loan. Bond prices fall when yields rise."])
+@pytest.mark.parametrize("dek", ["This bond is a loan to India's government. Its price falls when yields rise.", "A bond is a loan. Bond prices fall when yields rise.",
+                                 "This bond is a loan to India's government, repaid in 2036. Higher yields mean lower prices."])
 def test_what_a_yield_does_to_the_price_explains_it(dek):
     assert faults(dek) == []
 

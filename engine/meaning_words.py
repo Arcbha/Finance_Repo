@@ -109,6 +109,22 @@ def subject(text):
     return {w.lower() for w in re.findall(r"[A-Za-z]{4,}", text)} - GENERAL
 
 
+HEDGE = re.compile(r"(?i)^(?:could|may|might|(?:plans|proposes|aims|hopes|intends|seeks|wants) to)$")
+
+
+def as_planned(text, refs):
+    """the line with its source's own "plans to" where it says "will": "The RBI will favour these VRR loans" stood in a finished post while the
+    article says the RBI plans to (evening-2026-12-21-v5 slide 7, E-406). Only a hedge that fits in will's place, else the line as it is"""
+    text = str(text or "")
+    for _ in range(3):
+        hit = next((m for x in swapped(text, refs, slide=True, days=False) if (m := re.match(r"“([^”]*\bwill\b[^”]*)” where its source says “([^”]*)”$", x))), None)
+        hedge = re.search(UNSURE, hit[2], re.I) if hit else None
+        if not hedge or not HEDGE.match(hedge[0]) or hit[1] not in text:
+            break
+        text = text.replace(hit[1], re.sub(r"\bwill\b", hedge[0].lower(), hit[1], count=1), 1)
+    return text
+
+
 def swapped(text, refs, year=None, slide=False, head=False, table=(), whole=(), days=True):
     """slide: a line of a slide against the facts it cites, where a sentence that explains something may use any word: only a heading or a
     sentence with a figure is held to the facts' words. table: every fact of the post, whose months the slide may name. whole: the articles in full, for

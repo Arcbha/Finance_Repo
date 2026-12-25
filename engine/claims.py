@@ -246,6 +246,21 @@ def as_told(text, fact):
     return re.sub(rf"(?i)(?<!half )(?<!quarter of )\b(a|one|{'|'.join(SMALL)}) ({SIZE})\b", size, had), digits
 
 
+def planned(s, fact):
+    """a plan told as something that will happen, on any line of the slide → [what changed] (E-406)"""
+    import meaning_words
+    out = []
+    for box, k in [(s, k) for k in ("heading", "dek") if isinstance(s.get(k), str)] + [
+            (s[k], i) for k in ("copy", "bullets", "items") if isinstance(s.get(k), list) for i, x in enumerate(s[k]) if isinstance(x, str)]:
+        new = meaning_words.as_planned(box[k], [fact]) if fact else box[k]
+        if new != box[k]:
+            out.append(f"“{box[k]}” is a plan in its fact: “{new}”")
+            box[k] = new
+            if box is s and (s.get("lockedCopy") or {}).get(k):
+                s["lockedCopy"][k] = new
+    return out
+
+
 def set_right(s, pack):
     """the plan's own heading or dek carries the wrong distance and no words call may change those lines: code prints the one its two prices
     give and adds it to the slide's fact, where the render looks figures up → [what changed]"""
@@ -265,6 +280,7 @@ def set_right(s, pack):
                 s["fact"] += ("" if " · values " in s["fact"] else " · values") + " " + n
             else:
                 s["worked"] = sorted({*(s.get("worked") or []), n})
+    out += planned(s, fact)
     for k in ("copy", "bullets"):
         for i, x in enumerate(s[k] if isinstance(s.get(k), list) else []):
             if x and (new := right_span(x, every)) not in ("", x):
