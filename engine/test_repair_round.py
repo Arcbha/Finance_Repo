@@ -980,7 +980,7 @@ def test_every_field_gets_its_own_number_and_they_fit_together():
 def test_a_dek_refused_for_room_is_tried_again_after_the_body_got_shorter(monkeypatch):
     said = []
 
-    def one(spec, n, found, patch, pack, cover):
+    def one(spec, n, found, patch, pack, cover, theirs=False):
         said.append(*patch)
         return ("", "53 words on the slide (≤ 50)") if said == ["copy", "dek"] else (f"{said[-1]} rewritten", "")
     monkeypatch.setattr(rr, "one_answer", one)
@@ -1136,6 +1136,27 @@ def test_the_reviews_finished_words_are_printed_without_a_model(post, own, kind)
     got = rr.after_failure(SLUG, "review")
     assert got["retry"] and not got["left"] and not post.asked and post.composed == [[2]]
     assert words(post)[1]["copy"] == ["Each old share is a smaller part of the company now."]
+
+
+def test_finished_words_may_use_another_confirmed_fact(post, own):
+    """midday-2026-12-19-v2, test 52 (E-305): "It closed at ₹349.80 on 18 December" on a slide that cites the 52-week low"""
+    facts = json.loads((post.d / "facts.json").read_text())["facts"]
+    more = {"id": "F06", "text": "Capri Global shares closed at ₹349.80 on 18 December 2026.", "status": "OK"}
+    line = "Each old share is a smaller part of the company, and it closed at ₹349.80."
+    (post.d / "facts.json").write_text(json.dumps({"facts": [*facts, {**more, "status": "HOLD"}]}))
+    finished(post, body=[line])
+    rr.after_failure(SLUG, "review")
+    assert words(post)[1]["copy"] != [line] and post.asked            # an unconfirmed fact stays off the slide
+
+
+def test_finished_words_put_that_fact_on_the_slides_record(post, own):
+    facts = json.loads((post.d / "facts.json").read_text())["facts"]
+    more = {"id": "F06", "text": "Capri Global shares closed at ₹349.80 on 18 December 2026.", "status": "OK"}
+    line = "Each old share is a smaller part of the company, and it closed at ₹349.80."
+    (post.d / "facts.json").write_text(json.dumps({"facts": [*facts, more]}))
+    finished(post, body=[line])
+    got = rr.after_failure(SLUG, "review")
+    assert got["retry"] and not post.asked and words(post)[1]["copy"] == [line] and "`F06`" in words(post)[1]["fact"]
 
 
 def test_finished_words_that_break_a_rule_go_to_the_writer(post, own):

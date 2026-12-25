@@ -7,7 +7,7 @@ which files, pictures and facts it judged, and code picks the next step from tha
 
   reuse    nothing the last look judged has changed: its verdict and open findings stand                    no call
   repair   some slides changed, but findings of the last look are still open: they come first               no call
-  changed  the changed slides, and slides whose verified fact changed, are looked at (engine/recheck.py)    one short call
+  changed  the changed slides (one that prints the last look's own words is read as words), and slides whose verified fact changed, are looked at (engine/recheck.py)    one short call
   full     no usable review yet, another story or cover, other review rules, or most slides changed         one full call
   hold     a slide is back to a version a review refused, or three looks of this engine left as many
            findings as before: nobody is asked until the engine or the post changes                        no call
@@ -205,14 +205,34 @@ def stuck(state):
     return ""
 
 
+OWN = re.compile(r"slide (\d+): (?:(?:the follow line in its plain form|the follow slide prints the review's own line|"
+                 r"[a-z, ]+ rewritten in the review's own words)(?:; )?)+$")
+
+
+def own_words(d, changed):
+    """changed slides whose every change since the last look is a line that look wrote itself, still as the round drew them. They are read
+    as words, not looked at again: one wrong slide of midday-2026-12-19-v2 brought its reviewer's own clearer lines for five more, and
+    all six were paid for as a second full review (27,798 tokens, E-305)"""
+    rounds, now = read(state_file(d)).get("rounds") or [], {}
+    import repair_round
+    now = {int(k[:2]): (k, v) for k, v in repair_round.exported(d).items()}
+    drawn = (rounds[-1].get("files") or {}) if rounds else {}
+    said = {}
+    for x in fixed_since(d):
+        m = re.match(r"slide (\d+): ", x)
+        if m:
+            said.setdefault(int(m[1]), []).append(bool(OWN.match(x)))
+    return {n for n in changed if n > 1 and n in now and all(said.get(n) or [False]) and drawn.get(now[n][0]) == now[n][1]}
+
+
 def decide(slug):
-    """→ {"action", "why", "changed", "pictures", "old", "open"}"""
+    """→ {"action", "why", "changed", "own", "pictures", "old", "open"}; own: changed slides that print the last look's own words"""
     import cold_read
     d = ROOT / "studio/carousels" / slug
     old, state = read(d / "cold-read.json"), read(state_file(d))
 
-    def go(action, why, changed=(), pictures=(), open_=()):
-        return {"action": action, "why": why, "changed": sorted(changed), "pictures": sorted(pictures), "old": old, "open": list(open_)}
+    def go(action, why, changed=(), pictures=(), open_=(), own=()):
+        return {"action": action, "why": why, "changed": sorted(changed), "own": sorted(own), "pictures": sorted(pictures), "old": old, "open": list(open_)}
     if os.environ.get("RM_PAID_FRESH") == "1":
         return go("full", "the request asks for the review again")
     if not old.get("export"):
@@ -238,10 +258,15 @@ def decide(slug):
     held = refused_before(d, state, changed) or stuck(state)
     if held:
         return go("hold", held, changed, pictures)
-    if len(changed) > len(files_of(d, old)) // 2:
-        return go("full", f"most slides changed ({names})", changed, pictures)
     ids = moved_facts(d, old)
-    return go("changed", f"slides {names} changed since the last look" + (f"; facts {', '.join(ids)} are new" if ids else ""), changed, pictures)
+    own = own_words(d, changed - pictures - on_facts(read(d / "carousel.json"), ids))
+    refused = {f.get("slide") for f in ((state.get("looks") or [{}])[-1].get("blocking") or [])}
+    look = changed - own or changed & refused or changed                # somebody looks at the result, at what was wrong first
+    own -= look
+    if len(look) > len(files_of(d, old)) // 2:
+        return go("full", f"most slides changed ({names})", changed, pictures)
+    return go("changed", f"slides {names} changed since the last look" + (f"; {', '.join(map(str, sorted(own)))} in its own words" if own else "")
+              + (f"; facts {', '.join(ids)} are new" if ids else ""), look, pictures, own=own)
 
 
 # ---- the record
@@ -250,7 +275,8 @@ def note(slug, decision):
     """written before anything is asked"""
     d = ROOT / "studio/carousels" / slug
     state = read(state_file(d))
-    row = {**paid_calls.stamp(), "action": decision["action"], "why": decision["why"], "slides": decision["changed"]}
+    row = {**paid_calls.stamp(), "action": decision["action"], "why": decision["why"], "slides": decision["changed"],
+           **({"own": decision["own"]} if decision.get("own") else {})}
     counts = {**state.get("counts", {})}
     counts[row["action"]] = counts.get(row["action"], 0) + 1
     paid_calls.write_json(state_file(d), {**state, "counts": counts, "decisions": [*state.get("decisions", []), row][-KEEP:]})
