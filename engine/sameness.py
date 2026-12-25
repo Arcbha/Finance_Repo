@@ -335,6 +335,7 @@ def _desc(path):
 
 
 ECHO_POST, ECHO_PAIR = 0.75, 0.86      # calibrated 2026-11-30: copied-template posts 0.75–0.77, independent posts 0.60–0.74
+ECHO_ASK = ECHO_POST - 0.03            # from here the review must name what the two posts share ("Sameness review")
 
 
 def echo(slug):
@@ -352,6 +353,39 @@ def echo(slug):
             continue
         sims = sorted(((float(a @ b), fa.stem, fb.stem) for fa, a in mine for fb, b in theirs), reverse=True)
         out.append((o, round(sum(x[0] for x in sims[:3]) / 3, 3), sims[0]))
+    return out
+
+
+def asked(slug):
+    """[(other post, top-3 mean, my slide, its slide, pair similarity)] the review must answer: every post this one measures close to.
+    The reviewer is told these pairs and shown them (E-332): asked blind, it named nothing they share and the review failed after
+    it was paid for, in 21 audits of 7 real posts (Account 2, 25 Dec)"""
+    return [(o, m, b[1], b[2], round(b[0], 2)) for o, m, b in echo(slug) if m >= ECHO_ASK]
+
+
+def pair_sheet(slug, pairs, out):
+    """this post's slide beside the other post's measured slide, one row a pair, this post on the left → out, or None"""
+    from PIL import Image, ImageDraw
+    rows = []
+    for o, _, mine, theirs, _ in pairs:
+        a, b = CAR / slug / "out" / f"{mine}.png", CAR / o / "out" / f"{theirs}.png"
+        if a.is_file() and b.is_file():
+            rows.append([Image.open(f).convert("RGB") for f in (a, b)])
+    if not rows:
+        return None
+    w = 480
+    rows = [[im.resize((w, round(im.height * w / im.width))) for im in r] for r in rows]
+    h = [max(im.height for im in r) + 40 for r in rows]
+    sheet = Image.new("RGB", (2 * w + 30, sum(h)), "white")
+    draw, y = ImageDraw.Draw(sheet), 0
+    for (o, _, mine, theirs, sim), r, hh in zip(pairs, rows, h):
+        draw.text((10, y + 12), f"THIS POST slide {int(mine)}", fill="black")
+        draw.text((w + 30, y + 12), f"{o} slide {int(theirs)} (measured {sim})", fill="black")
+        for k, im in enumerate(r):
+            sheet.paste(im, (k * (w + 20) + 10, y + 36))
+        y += hh
+    out.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(out, quality=85)
     return out
 
 
@@ -388,7 +422,7 @@ def problems(slug):
         probs.append("resting elements used: " + "; ".join(f"{name(L, e)} ({', '.join(rest[e])})" for e in hit))
     # the measurement keeps the reviewer honest: a post that measures close to another must share a named element with it
     for o, m, b in ec:
-        if m >= ECHO_POST - 0.03 and els and not names_shared(L, slug, o):
+        if m >= ECHO_ASK and els and not names_shared(L, slug, o):
             probs.append(f"measured close to {o} (top-3 {m}) but the review names nothing they share — look again at slide {b[1]} vs {o} {b[2]}")
     rows.append(("Sameness review", not probs, "; ".join(probs) or f"PASS · {len(els)} elements, none resting ({len(rest)} resting)",
                  "the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back"))
