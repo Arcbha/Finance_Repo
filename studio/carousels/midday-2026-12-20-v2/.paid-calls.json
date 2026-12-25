@@ -524,15 +524,31 @@
  "recheck-07f900dcf99018279415": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T10:26:43+00:00",
   "req": "build-20261225-153333-midday-2026-12-20-v2",
-  "attempt": "51768391540.1",
+  "attempt": "51768391540.1"
+ },
+ "recheck-586cf8814cee4bba17e5": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-25T11:22:54+00:00",
+  "req": "build-20261225-163741-midday-2026-12-20-v2",
+  "attempt": "51776331405.1"
+ },
+ "recheck-755c7f329325592fedbb": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T11:55:46+00:00",
+  "req": "build-20261225-171242-midday-2026-12-20-v2",
+  "attempt": "51780459668.1",
   "reply": {
    "model": "sonnet",
    "results": [
-    "{\"what\": \"Lupin agreed to sell Medquimica, its Brazilian drug subsidiary owned since 2015, to Biolab Farma Genericos for $40 million, paid partly upfront and the rest over two years.\", \"why\": \"The slides give no reason for the sale; they only set out the terms, the buyer, the approval needed and that Lupin will keep serving Brazil through a local affiliate.\", \"soWhat\": \"As an investor, I would expect Lupin to receive up to about $40 million in stages, subject to adjustments and Brazil's antitrust approval, while still keeping a presence in that market.\", \"confusions\": [{\"slide\": 2, \"line\": \"For Lupin Ltd shareholders, the buyer is Biolab Farma Genericos Ltda.\", \"why\": \"I could not tell why the buyer is described as being the buyer \\\"for Lupin Ltd shareholders\\\". It reads as if shareholders are involved in the purchase or there is a different buyer for someone else, and I had to guess it simply means Biolab is buying Medquimica.\"}], \"repeats\": [], \"score\": 4}",
-    "{\"desk\":{\"figures\":[{\"slide\":2,\"figure\":\"$40 million\",\"fact\":\"F01\",\"ok\":true},{\"slide\":2,\"figure\":\"2015\",\"fact\":\"F01\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":2,\"set\":{\"body\":[\"Lupin Ltd has owned its Brazilian arm, Medquimica, since 2015. Shareholders now have a buyer for it: Biolab Farma Genericos Ltda.\"]}}],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures, names and buyer match the pack; only the shareholder phrasing about the buyer could read more clearly.\"}}"
+    "{\"what\": \"Lupin agreed to sell its Brazil unit for $40 million, with part paid upfront and the rest over two years.\",\n  \"why\": \"The slides give no reason for the sale; they only explain the payment terms, the buyer, the approval needed and that Lupin will still serve Brazil through an affiliate.\",\n  \"soWhat\": \"As an Indian pharma investor, I should expect the money in stages and watch for Brazil's antitrust body to clear the deal, while Lupin keeps a presence in that market.\",\n  \"confusions\": [],\n  \"repeats\": [{\"slides\": [1, 5, 8], \"figure\": \"Lupin will still serve Brazil through an affiliate\", \"why\": \"Slide 1 says it, slide 5 tells it again with little beyond a definition of affiliate, and slide 8's headline repeats it once more.\"}],\n  \"score\": 5}",
+    "{\"desk\": {\"figures\": [{\"slide\": 1, \"figure\": \"$40 million\", \"fact\": \"F01\", \"ok\": true}, {\"slide\": 1, \"figure\": \"two years\", \"fact\": \"F02\", \"ok\": true}, {\"slide\": 1, \"figure\": \"20 December\", \"fact\": \"F01\", \"ok\": true}], \"fixes\": [], \"clearer\": [{\"slide\": 8, \"set\": {\"headline\": \"Lupin Ltd awaits a decision from Brazil\"}}], \"voice\": \"PASS\", \"verdict\": \"PASS\", \"why\": \"Slide 1 matches the confirmed facts, and its new headline makes clear that a Brazil unit is being sold.\"}, \"motion\": {\"review\": \"pass: The lupin spires sway and swell slightly in the hands, while the text and background stay still.\"}}"
    ],
    "usage": [
     {
@@ -540,10 +556,10 @@
       {
        "tokens": {
         "input": 4,
-        "output": 2850,
+        "output": 2252,
         "cache_read": 0,
-        "cache_write": 6741,
-        "total": 9595
+        "cache_write": 7820,
+        "total": 10076
        },
        "turns": 2,
        "requests": 2,

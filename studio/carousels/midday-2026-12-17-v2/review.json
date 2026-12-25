@@ -1,16 +1,21 @@
 {
  "slug": "midday-2026-12-17-v2",
- "export": "062bcfc0c55f671a",
+ "export": "7f8aca24b4f735a4",
  "defects": [
   {
    "slide": 1,
    "area": "reader",
-   "what": "“rating to Neutral from Overweight.”: Slide 1 does not say what Neutral or Overweight means, so a newcomer has to guess that this is a downgrade in how the stock is expected to perform until slide 4 explains it."
+   "what": "“rating to Neutral”: At this point I did not know what Neutral or Overweight means for the stock; it is only explained on slide 4."
   },
   {
-   "slide": 7,
+   "slide": 3,
    "area": "reader",
-   "what": "“In Q3 FY27, gold-loan lenders may grow lending against pledged gold more slowly.”: 'Q3 FY27' is not explained in months, and 'more slowly' has no earlier growth rate to compare with the 3%."
+   "what": "“Gold rose today, helping Manappuram Finance borrowers”: The slide says their pledged gold is worth more, but not what they gain from that. I had to guess whether they can borrow more or are less likely to have their gold auctioned."
+  },
+  {
+   "slide": 3,
+   "area": "repeat",
+   "what": "helping Manappuram Finance borrowers / This helps gold borrowers told on slides [3, 3]: The line under the headline says again that borrowers are helped before adding anything new."
   }
  ]
 }

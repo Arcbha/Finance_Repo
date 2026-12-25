@@ -2,25 +2,25 @@
   "step": "review",
   "status": "failed",
   "problems": [
-    "  slide 7 · reader: “In Q3 FY27, gold-loan lenders may grow lending against pledged gold more slowly.”: 'Q3 FY27' is not explained in months, and 'more slowly' has no earlier growth rate to compare with the 3%.",
-    "slide 7: ‘In Q3 FY27, gold-loan lenders may grow lending against pledg’ — 'Q3 FY27' is not explained in months, and 'more slowly' has no earlier growth rate to comp",
-    "slide 1: ‘rating to Neutral from Overweight.’ — Slide 1 does not say what Neutral or Overweight means, so a newcomer has to guess that thi"
+    "slide 3: ‘Gold rose today, helping Manappuram Finance borrowers’ — The slide says their pledged gold is worth more, but not what they gain from that. I had t",
+    "slides [3, 3]: helping Manappuram Finance borrowers / This helps gold borrowers told twice",
+    "reader score 3 < 4"
   ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 31.1,
+      "seconds": 39.4,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/audit.txt": "e85316beea9648df8f5fe9bcf670ba6a51a6e492c3343b1eb5c0a7cd6b3b3e23"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/audit.txt": "1c1594a8987bb71df232c61b1d3644fc9fd6f38a13e11ada9119380e048df5fa"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/desk.md": "49005526fc54365602ac0edddb30b92f5c0c4fe5338df73cb6aa0cfe006470f0",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/cold-read.json": "760ad5687565365be38b1d93414663e86de449599e932ec54f6746ef8c6de827"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/desk.md": "de09cbd940bd99d8433e68a9ef0219634b14a6d1df551f85d86c444960bb9583",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/cold-read.json": "28c79905e4ba88795d824e28660d23945c2b2e846f68d91a40fee816a3f99ffc"
   },
-  "at": "2026-12-25T05:07:42+00:00",
-  "req": "build-20261225-100600-midday-2026-12-17-v2",
-  "attempt": "51728218984.1"
+  "at": "2026-12-25T12:03:03+00:00",
+  "req": "build-20261225-171342-midday-2026-12-17-v2",
+  "attempt": "51781225891.1"
 }

@@ -2657,6 +2657,7 @@ look A was all that was left.
 - Cause: a fact's day was only compared with its article, never with the trading calendar.
 - Rule: a price closes, opens or moves only on a day the market traded, and never after its article came out. Where the article's own time shows which session had just ended, code puts that day in. Otherwise the fact is held ("market_shut").
 - Check: engine/test_session_day.py, case R72. On every article saved in the studio the rule changes no true sentence.
+
 ## E-331 · 2026-12-25 · A validation story could start without its switches
 - Symptom: Account 2 found premarket-2026-12-28-v2 (V1 story 4) in none of the switch lists. engine/enrol.py copies settings only to a live date, never a -v2 copy, so the paid build would have run the old planner path.
 - Cause: being a validation story was a promise in the status file, not something the build checked. test_validation_set only checks the slugs already declared.
@@ -2681,6 +2682,12 @@ look A was all that was left.
 - Rule: "will still" and "will keep serving" are no promises. A group decides or reacts only when a sentence of the article says that group did (`claims.decided`). Code settles all three cases itself (`claims.settle`): the group "sees" the sale, a false "so" becomes two sentences, an unbacked promise goes. A redo does this before it asks anybody. A rehearsal of slide words replays the last paid answers, never hand-written ones.
 - Check: engine/test_assurance.py; the three saved answers of that run now pass after two rounds.
 
+## E-325 · 2026-12-25 · The failure replay reported repairs nobody had made
+- Symptom: two false results before any was published. The first full run printed PASS with all 84 replays broken by their own set-up. The second counted 22 of 96 old failures as cleared; 9 of those were days a picture provider was out, which the stand-in picture passed. 15 answers nobody had saved, or articles the replay could not read, were listed as another finding.
+- Cause: anything that no longer stopped counted as a repair, and anything that stopped counted as a finding, without asking whether the engine or the stand-in decided it.
+- Also: a third count, sent out before it was caught, gave builds without a saved answer another run's words: Lupin's fourth attempt read as cleared, and its post as finished.
+- Rule: a replay is `cleared` only when the engine passes the stage on that build's own files and its own model answers, taken or refused; a build whose answer was not saved is counted as `unsaved`. A provider's outage, an answer that was not saved and a finding about the real clip are counted apart, and a replay that breaks fails the run.
+- Check: engine/test_replay_history.py, case R73.
 ## E-319 · 2026-12-25 · A finished post stopped at its last check, on three things a free look could have shown
 - Symptom: Lupin's fifth run (midday-2026-12-20-v2) had desk PASS and reader 4, and failed at certify. "Sameness review" heard no shared element although the reviewer had written "photo in an upper band" four times. The bought cover clip was refused in every cut: the flowers reach up behind the dek's box, 23 % of the motion was under it. One reader question stood through three looks, because the review's own line for the last slide opened with "For Indian pharma investors:" and was refused for that opening alone.
 - Cause: `sameness.PLACES` knew "top" and "upper half" only. Free movement knew no flowers and moved what stands behind the words too. The who rule had no way to take a right line with a wrong opening. A redo of the loop judged the refused clip again, read the older review as a refusal, and asked for a new look before printing the lines the last one had written.
@@ -2693,3 +2700,13 @@ look A was all that was left.
 - Rule: a candidate whose only article is newer than the post's cutoff (`edition_clock.too_new` on its `newest`) is skipped before counting; a story with more outlets is still read but not counted. Late single-article stories are no reserves. Post-market validation posts read reserve stories (12_reserve_stories), so a short day gets one extra call or a clean stop at facts instead of repeated slides.
 - Check: engine/test_late_stories.py. On 18 Dec the first eight counted stories are all in time (was 5 of 8).
 - V1 story 3 moves to postmarket-2026-12-16-v2 (Archit 13:54 IST: "Use 16 December if 18 December lacks sufficient evidence"); 16 Dec has 25 of 25 candidates in time.
+## E-340 · 2026-12-25 · Finished lines that no later build would print, and code that broke its own rule
+- Symptom: gold loans (midday-2026-12-17-v2) ended with one reader question whose new line the review had written. It was refused by a rule fixed since, and every new request bought a whole new look instead. Vedanta (midday-2026-12-19-v2) had "33% since listing" put right by code as "For shareholders, the stock was down 33% this year.", which the render then refused.
+- Cause: `repair_round.take_up` only knew posts with a second round behind them. `claims.right_span` opened with the group, against `edition.FOR_GROUP`.
+- Rule: a post with any finished round is taken up from its saved look when the review's own lines settle what blocks; what has no line gets the request's one words call. A line code writes passes the same rules as a writer's.
+- Check: engine/test_repair_round.py (one round behind it), engine/test_change_period.py (who rule).
+
+## E-341 · 2026-12-25 · One word too many on the last slide took back three good repairs
+- Symptom: the free rehearsal of Lupin's seventh attempt: the review's new last line made 25 words on a slide of 24, and "Follow slide" took the lines for slides 5 and 8 back. Its headline for the cover waited for a model call.
+- Rule: on the follow slide whole sentences are kept while they fit. The review's own cover headline or dek is set by code in the seat of the old one, accent on the same word.
+- Check: engine/test_repair_round.py. `rehearse.py <slug> --redo` showed it before a cent was spent.
