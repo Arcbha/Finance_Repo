@@ -427,6 +427,7 @@ def problems(reply, slug):
         if missing:
             out.append(f"{o.get('id')}: cover figure(s) {', '.join(missing)} match no confirmed fact in notes.md — print only "
                        "figures from the confirmed facts above, as written there")
+        out += [f"{o.get('id')}: {x}" for x in cover_build.fact_words(o, slug)]
     out += edition_plan.cover_names(slug, reply)         # a company by its full name, before the pictures are bought
     out += cover_headlines(spec, slug)                   # who did what, held here and not first at the dry run (E-228)
     import leaders                                       # test 15 (2026-12-22): options failed on this after Opus had answered
@@ -724,7 +725,9 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
             issues = issues if slim and reply else [str(exc)]     # an unreadable patch leaves the answer and its problems standing
             seen.append(issues)
             continue
-        fixed = normalize(got) + edition_plan.cover_label(slug, got)
+        import cover_build
+        fixed = normalize(got) + edition_plan.cover_label(slug, got) \
+            + [f"{i}: “since listing” told as this year, as its fact does" for i in cover_build.right_spans(got.get("cover_spec"), slug)]
         if fixed and log_rows:
             log_rows[-1]["normalized"] = fixed
         found = problems(got, slug)

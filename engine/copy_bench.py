@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
+import edition_budget  # noqa: E402
 import post_budget  # noqa: E402
 import slide_build  # noqa: E402
 
@@ -101,6 +102,47 @@ def morning(date, tmp):
     print(counts)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{date}-morning.json").write_text(json.dumps(counts, indent=2) + "\n")
+
+
+WORDS_BRIEF = """You are a FRESH READER of an Instagram carousel by The Rupee Magazine, an Indian markets page, on {day}.
+You have never seen this story and you are new to investing. These are the only words on its slides, in order. The pictures are not made
+yet, so never mention pictures. A line with | is a table row. Slide 3 carries a follow line by house rule.
+
+{slides}
+
+Reply with ONLY this JSON object:
+{{"what": "what happened, in one sentence", "confusions": [{{"slide": 3, "line": "the exact words", "why": "what you could not follow: an unnamed
+'this', a term never explained by what it did, a metaphor you had to decode, a jump the previous line did not set up, a missing who, when or
+compared with what, a claim nothing on the slides supports"}}],
+"repeats": [{{"slides": [2, 7], "line": "the words", "why": "told twice, nothing new the second time"}}], "score": 1-5}}
+score: 5 = a newcomer follows every slide at first read; 4 = follows, one small bump; 3 or less = had to guess somewhere.
+Be strict and literal: if you had to guess what a line meant, it is a confusion. A line that is clear is not listed."""
+
+
+def words_read(trial, tmp):
+    """Archit's advisory trial (25 Dec 2026): the first reader's questions asked of the words alone, before artwork. Reads the fixture's
+    stories, changes no post, prints every answer as one JSON line; failed calls count. It stops before a call that could pass the budget"""
+    import flash_agent
+    budget, spent = min(0.05, float(trial["budget"])), 0.0
+    worst = 0.004
+    for run in range(int(trial["runs"])):
+        for slug, s in trial["stories"].items():
+            for think in (False, True):
+                if spent + worst > budget:
+                    print(f"STOP: ${spent:.4f} spent, the next call could pass ${budget}")
+                    return
+                slides = "\n".join(f"SLIDE {i}\n" + "\n".join(x) for i, x in enumerate(s["slides"], 1))
+                ask = [{"role": "user", "content": WORDS_BRIEF.format(day=s["day"], slides=slides)}]
+                usage, t0, row = tmp / f"words-{run}-{slug}-{think}.json", time.time(), {"story": slug, "run": run, "think": think}
+                try:
+                    r = with_relay("bench-words", usage, lambda: flash_agent.call(ask, "You answer with one JSON object.", 8000, draft_only=True, think=think))
+                    row["answer"] = "".join(b.get("text") or "" for b in r.get("content") or [])
+                except Exception as exc:  # noqa: BLE001 — a failed call is a result of the trial too
+                    row["error"] = f"{type(exc).__name__}: {exc}"[:300]
+                u = json.loads(usage.read_text()) if usage.exists() else {}
+                cost = edition_budget.cost(u) * post_budget.factor() if u.get("requests") else worst       # no record: counted at the worst seen
+                spent, worst = spent + cost, max(worst, cost)
+                print("WORDS " + json.dumps({**row, "seconds": round(time.time() - t0, 1), "usage": u, "usd": round(cost, 5), "total": round(spent, 5)}, ensure_ascii=False))
 
 
 def with_relay(b, usage, task):
@@ -195,6 +237,11 @@ def main():
     tmp = Path(os.environ.get("RUNNER_TEMP", "/tmp"))
     request = ROOT / "studio/budget/bench-request.json"
     opts = json.loads(request.read_text()) if request.exists() and os.environ.get("GITHUB_EVENT_NAME") == "push" else {}
+    if opts.get("words_read") is True:
+        before = balance()
+        words_read(json.loads((ROOT / "engine/fixtures/words-read-trial.json").read_text()), tmp)
+        print(f"balance before {before} · after {balance()}")
+        return
     hybrid = opts.get("hybrid") is True
     if hybrid:
         print("Hybrid replay using saved headings and deks. No new Claude call.")

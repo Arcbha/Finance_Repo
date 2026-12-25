@@ -289,21 +289,8 @@ def problems(n, s, prev, nxt, pack, allowed):
         src = " ".join(ec.fact_with_values(r.get("text") or "") for r in rows) + " " + (s.get("fact") or "")
         out += [x.split(": ", 1)[-1] + " — print each figure exactly as its fact does (currency sign, sign, %)"
                 for x in edition.copy_errors(2, {**s, "fact": src}) if "numbers outside fact" in x]
-    # what the figures say is judged against this slide's OWN cited rows only (2026-12-18 review: "Micron fell 5%" became
-    # "rose 5%" because another company rose elsewhere in the pack): sign, unit, currency, direction, whose figure it is
-    if rows:
-        import fig_meaning
-        refs = [r.get("text") or "" for r in rows] + [s.get("fact") or ""]
-        for f in ("kicker", "heading", "dek", "rows", "items", "bullets", "copy"):
-            v = s.get(f)
-            if not v:
-                continue
-            text = "\n".join(" ".join(str(x) for x in (i.values() if isinstance(i, dict) else [i])) for i in v) \
-                if isinstance(v, list) else str(v)
-            for why in fig_meaning.compare(text, refs):
-                out.append(f"{f}: {why}")
     out += turned(s, pack)
-    import claims                       # whose figure, a day's price called a close, a distance its two prices contradict (E-291)
+    import claims                       # what the figures say, judged against this slide's OWN cited rows only (E-291, E-320)
     out += claims.slide(s, rows, pack)
     if OUTLETS.search(json.dumps(public(s), ensure_ascii=False)):
         out.append("names a news outlet")
@@ -1106,6 +1093,8 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         used["output"] += int(u.get("output_tokens") or 0)
         merge(spec, ask_nums, answer)
         for n in ask_nums:
+            for x in claims.set_right(spec["slides"][n - 1], pack):         # the writer's own lines too (E-320)
+                print(f"slide {n}: put right by code: {x}")
             for x in heading_echo(spec["slides"][n - 1]):
                 print(f"slide {n}: heading figure dropped from the body by code: {x}")
         for x in event_words.apply(spec["slides"], slug, pack, ask_nums) if event_words.on(slug) else []:

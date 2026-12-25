@@ -33,6 +33,7 @@ import re
 import shutil
 import subprocess
 import sys
+import textwrap
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,6 +61,7 @@ def load(slug):
     spec = json.loads((d / "cover-spec.json").read_text())
     short_dek(spec)
     target_once(spec)
+    right_spans(spec, d.name)
     in_grid(spec)
     return d, spec, json.loads((d / "color.json").read_text())
 
@@ -116,6 +118,40 @@ def target_once(spec):
                 claim["lines"] = new.split("\n")
                 done.append(o.get("id"))
     return done
+
+
+def fact_rows(slug):
+    """the post's fact table as claims.py reads it, {} without one"""
+    import slide_build
+    s = post_slug(Path(slug).name)
+    return slide_build.facts(s) if (ROOT / "studio/carousels" / s / "facts.json").is_file() else {}
+
+
+def right_spans(spec, slug):
+    """"down 33% since listing in June" for a fact that counts it over the year: said as the fact does, before a second call or a picture
+    is paid for (E-320). → [option ids changed]"""
+    import claims
+    refs, done = [r.get("text") or "" for r in fact_rows(slug).values()], []
+    for o in (spec or {}).get("options") or [] if refs else []:
+        for b in (o.get("claim"), o.get("dek")):
+            lines = b.get("lines") if isinstance(b, dict) else None
+            if not isinstance(lines, list) or not all(isinstance(x, str) for x in lines):
+                continue
+            text = " ".join(lines)
+            if (new := claims.right_span(text, refs)) != text:
+                kept = [claims.LISTED.sub("this year", x) for x in lines]            # the line breaks stay when the words stood on one line
+                b["lines"] = kept if " ".join(kept) == new else textwrap.wrap(new, max(map(len, lines)))
+                done.append(o.get("id"))
+    return done
+
+
+def fact_words(o, slug):
+    """what claims.py says of an option's words against the facts of the figures they print: before a picture is bought, not at the render"""
+    import claims
+    pack = fact_rows(slug)
+    said = {k: " ".join(str(x) for x in (o.get(j) or {}).get("lines") or []).replace("*", "") for k, j in (("title", "claim"), ("dek", "dek"))}
+    rows = [pack[x] for x in dict.fromkeys(cite_figures(o, slug)[0].values()) if x in pack]
+    return claims.slide(said, rows, pack)
 
 
 def cover_words(o):
