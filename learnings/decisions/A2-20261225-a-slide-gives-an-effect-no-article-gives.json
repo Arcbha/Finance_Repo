@@ -7,6 +7,14 @@
    "key": "6d422c07865fe091",
    "reason": "Sent to the thread: Find the next token and call leaks",
    "finding_commit": "78324986c8f6dc93ef63a91607062e71aa5c366d"
+  },
+  {
+   "at": "2026-12-25T20:27:51+00:00",
+   "status": "DEFERRED",
+   "key": "6d422c07865fe091",
+   "reason": "One real case, and general knowledge has the same form; revisit when a second post shows it",
+   "finding_commit": "9890b2c779a4ad85882a33b318b582805af5bb69",
+   "revisit": "2027-01-02"
   }
  ]
 }

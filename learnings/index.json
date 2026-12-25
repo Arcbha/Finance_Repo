@@ -4,9 +4,9 @@
   "ACCEPTED": 4,
   "ADAPTED": 2,
   "CLOSED": 10,
-  "DEFERRED": 4,
+  "DEFERRED": 5,
   "IMPLEMENTED": 4,
-  "REVIEWED": 2,
+  "REVIEWED": 1,
   "SUBMITTED": 4,
   "VERIFIED": 6,
   "WITHDRAWN": 1
@@ -544,15 +544,15 @@
    "title": "A slide gives an effect no article gives",
    "area": "engine/claims.py",
    "priority": "P2",
-   "status": "REVIEWED",
+   "status": "DEFERRED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "DEFERRED",
+   "reason": "One real case, and general knowledge has the same form; revisit when a second post shows it",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T18:28:16+00:00",
-   "updated_at": "2026-12-25T19:11:28+00:00",
+   "updated_at": "2026-12-25T20:27:51+00:00",
    "revision": 1,
    "key": "6d422c07865fe091",
    "files": {
@@ -569,6 +569,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-25T19:11:28+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "DEFERRED",
+     "at": "2026-12-25T20:27:51+00:00",
      "by": "account-1"
     }
    ]
