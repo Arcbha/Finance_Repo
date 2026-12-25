@@ -1387,6 +1387,10 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
     # only too long: code cuts it, as in the first draft. "41 words on the slide (≤ 38)" bought two more requests (midday-2026-12-21-v2, E-214)
     if worse and all(slide_build.TOO_LONG.search(x) for x in worse) and slide_build.shorten(spec, n, lambda: worse_now() or lost_now()):
         worse = []
+    if not worse and printed(s) == printed(old):      # cut back to the very words that were there: nothing was repaired, and no look may be
+        # paid on it. Vedanta's two unclear lines were "rewritten" like that and looked at twice (midday-2026-12-19-v2, E-346)
+        spec["slides"][n - 1] = old
+        return "", f"the new words do not fit: the slide holds {slide_build.slide_word_limit(old)} words in all, and cut to that it says what it said before"
     lost = lost_now()
     kept = [f for f in found if f["drop"] and set(f["drop"]) & repair.numbers(printed(s))]
     # every fault at once: told only "40 words", the next answer still printed the figure that had to go (E-166)

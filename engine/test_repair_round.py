@@ -1566,3 +1566,21 @@ def test_new_cover_words_get_the_first_cut_of_the_clip_again(tmp_path, monkeypat
     monkeypatch.setattr(rr, "clip_is_paid", lambda p: True)
     assert rr.rebuild_cover("x", tmp_path, "c", True) == "" and ran[-1][:2] == ("poster.py", "loop")
     assert json.loads((tmp_path / "poster.json").read_text())["motion"] == {"action": "the cushion swells", "refusals": ["over the dek"]}
+
+
+def test_words_cut_back_to_the_old_ones_are_no_repair(post, own):
+    """the review's explanation was cut off again to fit, reported as rewritten, and two looks were paid on the same slide (E-346)"""
+    old = words(post)[1]["copy"]
+    finished(post, body=[old[0] + " " + " ".join(["It is explained here", *["in very many more words"] * 9, "than the slide holds."])])
+    got = rr.after_failure(SLUG, "review")
+    assert words(post)[1]["copy"] == old and not any(x.startswith("slide 2: copy rewritten in the review") for x in got["fixed"])
+    assert post.asked                                               # the writer is asked for words that fit instead
+
+
+def test_a_table_entry_in_words_can_be_said_more_clearly_and_a_figure_stays_the_facts():
+    """"Shares in index" stood through six looks: the clearer entry was dropped without a word (midday-2026-12-19-v2, E-346)"""
+    s = {"block": "rows", "rows": [{"name": "Trigger", "value": "Shares in index", "tone": "flat"}, {"name": "Gold", "value": "₹1,26,494"}]}
+    new = [{"name": "Trigger", "value": "Stock joining FTSE indices"}, {"name": "Gold price", "value": "higher"}]
+    clean, why = repair.check_patch(s, {"rows": new}, [])
+    assert not why and clean["rows"] == [{"name": "Trigger", "value": "Stock joining FTSE indices", "tone": "flat"}, {"name": "Gold price", "value": "₹1,26,494"}]
+    assert repair.check_patch(s, {"rows": [{"name": "Trigger", "value": "up 40% soon"}, new[1]]}, [])[0]["rows"][0]["value"] == "Shares in index"
