@@ -1,0 +1,24 @@
+{
+ "words-ee3e9dd152bd5d53ee8d": {
+  "step": "words",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T19:03:44+00:00",
+  "req": "build-20261226-002133-flow-2026-12-25-v4",
+  "attempt": "51832954319.1",
+  "reply": [
+   "{\"title\": [\"Nykaa keeps ₹8.73\", \"of every ₹100 as\", \"operating profit\"], \"about\": \"Nykaa takes in ₹100 of sales. It spends ₹54.04 on materials and goods, ₹29.91 on other running costs and ₹7.32 on staff. That leaves ₹8.73 as operating profit.\"}",
+   {
+    "input_tokens": 345,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 77,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ }
+}
