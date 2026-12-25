@@ -99,7 +99,7 @@ def facts(slug, note=""):
             got, why = flow_filing.second_source(pack) if pack else (None, "Screener's figures do not add up")
         except Exception as e:  # noqa: BLE001 — one company's page or filing failing moves to the next
             got, why = None, f"{type(e).__name__} {str(e)[:80]}"
-        if got and len(bands(pack, got, "A")["out"]) < 4:
+        if got and shown(bands(pack, got, "A")) < 4:
             got, why = None, "fewer than four confirmed bands"
         if got:
             out = {"by": "flow-build", "name": c["name"], "symbol": c["symbol"], "pack": pack, "filing": got}
@@ -109,6 +109,11 @@ def facts(slug, note=""):
         tried.append(f"{c['symbol']}: {why}")
         print(f"flow facts · {tried[-1]}")
     return keep(slug, {**spare, "tried": tried}) if spare else None     # a third A day beats a reel from the planner
+
+
+def shown(b):
+    """the bands that tell the story: every cost and the profit, or the loss, which is drawn on the way in"""
+    return len(b["out"]) + ("loss" in b["in"])
 
 
 def keep(slug, out):
@@ -152,6 +157,15 @@ def items(q):
 NAMES = {"goods": "Materials & goods", "running": "Other running costs", "staff": "Staff", "wear": "Depreciation & interest",
          "tax": "Tax", "profit": "Profit", "operating": "Operating profit", "oneoff": "One-offs & other items",
          "loss": "Loss", "taxcredit": "Tax credit", "other": "Other income", "sales": "Sales"}
+
+
+def band_name(k, b):
+    """the name a band carries everywhere; one that took in a line too thin to draw says so (E-377)"""
+    if k == "sales" and "other income" in b["folded"]:
+        return "Sales & other income"
+    if k == "wear" and set(b["folded"]) - {"other income"}:
+        return "Depreciation, interest, etc."
+    return NAMES[k]
 
 
 def split(q, look):
@@ -251,6 +265,8 @@ def own_title(name, point, b, width):
     """the code's own headline: always true, never fancy"""
     v = money({**b["in"], **b["out"]}[point], b)
     verb, where = SAY.get(point, ("", ""))
+    if point == "wear" and band_name(point, b) != NAMES[point]:
+        where = "on depreciation, interest, etc."
     text = f"{name} loses {v} for every ₹100 that comes in" if point == "loss" else f"{name} {verb} {v} of every ₹100 {where}"
     return wrap(text, width)
 
@@ -278,10 +294,12 @@ def plain_title(names, point, b, width):
 def takeaway(point, b):
     """the number that matters beside its year-ago figure (FLOWVIZ grammar); direction is computed, never written by a model"""
     v = {**b["in"], **b["out"]}[point]
-    name = NAMES[point]
+    name = band_name(point, b)
     if point == "loss":
-        return f"Loss: ₹{b['crore'][point]:,} crore in the quarter" + (
-            f", against {money(b['was'][point], b)} per ₹100 a year ago" if point in b["was"] else "")
+        was = b["was"].get(point)
+        return f"Loss: {money(v, b)} for every ₹100 in, " + (
+            f"or ₹{b['crore'][point]:,} crore" if was is None else "the same as a year ago" if v == was else
+            f"{'up' if v > was else 'down'} from {money(was, b)} a year ago")
     if point not in b["was"]:
         return f"{name}: {money(v, b)} of every ₹100, or ₹{b['crore'][point]:,} crore"
     was = b["was"][point]
@@ -320,7 +338,7 @@ def about_problems(text, b):
 
 
 def own_about(name, b, quarter):
-    parts = ", ".join(f"{money(v, b)} {NAMES[k].lower()}" for k, v in b["out"].items())
+    parts = ", ".join(f"{money(v, b)} {band_name(k, b).lower()}" for k, v in b["out"].items())
     return f"How every {base_words(b)} at {name} was used in the {quarter} quarter: {parts}."
 
 
@@ -341,9 +359,9 @@ def words(slug, f, b, point, ask=ask_words):
     v = {**b["in"], **b["out"]}[point]
     msg = (f"Company: {f['name']} (people say: {', '.join([name, *match])}). Quarter: {f['pack']['latest']}, {f['pack']['basis']}.\n"
            f"Every figure is per {base_words(b)}.\n" +
-           "\n".join(f"- {NAMES[k]}: {money(x, b)}" + (f" (a year ago {money(b['was'][k], b)})" if k in b["was"] else "")
+           "\n".join(f"- {band_name(k, b)}: {money(x, b)}" + (f" (a year ago {money(b['was'][k], b)})" if k in b["was"] else "")
                      for k, x in {**b["in"], **b["out"]}.items()) +
-           f"\nThe finding: {NAMES[point]}, {money(v, b)}. Plain version: \"{' '.join(own_title(name, point, b, 99))}\".\n"
+           f"\nThe finding: {band_name(point, b)}, {money(v, b)}. Plain version: \"{' '.join(own_title(name, point, b, 99))}\".\n"
            f"Line length: at most {width} characters.")
     calls, problems, data = [], [], {}
     try:
@@ -385,10 +403,9 @@ def spec_a(slug, f, b, point, w, scale):
     colour = {"loss": "yellow", "taxcredit": "yellow", "tax": "yellow", "profit": "green"}
     tone = lambda k: "red" if k == point and k not in ("loss", "profit") else colour.get(k, "blue")  # noqa: E731
     s = json.loads((flowviz.BASE / flowviz.LOOKS["A"]["template"]).read_text())
-    sales = "Sales & other income" if "other income" in b["folded"] else "Sales"
     nodes = []
     for k, v in b["in"].items():
-        name = sales if k == "sales" else NAMES[k]
+        name = band_name(k, b)
         big = v * scale >= 62
         label = [run(money(v, b), "valueL"), run(name, "nameL"), run(f"₹{b['crore'][k]:,} crore", "note")] if big else \
             [run(money(v, b), "value") + run(name, "name")]
@@ -399,10 +416,10 @@ def spec_a(slug, f, b, point, w, scale):
     for k, v in b["out"].items():
         if k == point or v * scale >= 62:
             hot = {"c": tone(k), "cp": "text"} if tone(k) == "red" else {}
-            label = [run(money(v, b), "valueXL", **hot, **({} if k == point else {"o": {"s": 25}})), run(NAMES[k], "nameXL"),
+            label = [run(money(v, b), "valueXL", **hot, **({} if k == point else {"o": {"s": 25}})), run(band_name(k, b), "nameXL"),
                      run(f"₹{b['crore'][k]:,} crore", "note")]
         else:
-            label = [run(money(v, b), "value") + run(NAMES[k], "name")]
+            label = [run(money(v, b), "value") + run(band_name(k, b), "name")]
         nodes.append({"id": k, "col": "R", "value": v, "color": tone(k), "label": label, **({"gapBefore": 17} if k == "profit" else {})})
     links = [{"from": k, "to": "hub", "value": v} for k, v in b["in"].items()] + \
             [{"from": "hub", "to": k, "value": v} for k, v in b["out"].items()]
@@ -424,7 +441,7 @@ def spec_b(slug, f, b, point, w, scale, start=46, end=664):
     ends = []
     for k, v in b["out"].items():
         ends.append({"id": k, "col": "B", "value": v, "color": tone[k],
-                     "label": [run(money(v, b), "bot"), *[run(x, "botName") for x in wrap(NAMES[k], 20)],
+                     "label": [run(money(v, b), "bot"), *[run(x, "botName") for x in wrap(band_name(k, b), 20)],
                                run(f"₹{b['crore'][k]:,} cr", "botNote")]})
     three = len(w["title"]) == 3
     head = [esc(x) for x in w["title"]]
@@ -529,11 +546,11 @@ def sources(f):
 
 def notes(slug, f, b, point):
     """the arithmetic behind every printed figure"""
-    rows = "\n".join(f"| {NAMES[k]} | {b['crore'][k]:,} | {money(v, b)} | {money(b['was'][k], b) if k in b['was'] else '—'} |"
+    rows = "\n".join(f"| {band_name(k, b)} | {b['crore'][k]:,} | {money(v, b)} | {money(b['was'][k], b) if k in b['was'] else '—'} |"
                      for k, v in {**b["in"], **b["out"]}.items())
     src = "\n".join(f"{n}. {x['name']}\n   {x['url']}\n   {x['figures']}" for n, x in enumerate(sources(f), 1))
     text = (f"# {slug} · {f['name']} · {f['pack']['latest']} quarter ({f['pack']['basis']})\n\nBuilt by engine/flow_build.py. Look {b['look']}; "
-            f"the point of the story: {NAMES[point].lower()}.\nEvery figure = ₹ crore ÷ {b['base']:,.2f} × 100. Other running costs = total "
+            f"the point of the story: {band_name(point, b).lower()}.\nEvery figure = ₹ crore ÷ {b['base']:,.2f} × 100. Other running costs = total "
             "expenses less the lines shown. Tax = profit before tax less profit for the period (all owners). Other income = profit before tax "
             "less (revenue − total expenses), so it holds a share in associates and one-offs too."
             + (f" Too thin to draw alone, added to its neighbour: {', '.join(b['folded'])}." if b["folded"] else "") +
@@ -581,7 +598,7 @@ def desk(slug, f, b, ask=desk_ask):
     d = folder(slug)
     pic = d / "stills/desk.jpg"
     Image.open(d / "stills/frame-0060.png").convert("RGB").save(pic, quality=88)
-    figs = "\n".join(f"- {NAMES[k]}: {money(v, b)} of ₹100 (₹{b['crore'][k]:,} crore)" + (f", a year ago {money(b['was'][k], b)}" if k in b["was"] else "")
+    figs = "\n".join(f"- {band_name(k, b)}: {money(v, b)} of ₹100 (₹{b['crore'][k]:,} crore)" + (f", a year ago {money(b['was'][k], b)}" if k in b["was"] else "")
                      for k, v in {**b["in"], **b["out"]}.items())
     messages = [{"text": f"{DESK}\n\nVERIFIED FIGURES · {f['name']} · {f['pack']['latest']} quarter · {f['pack']['basis']} · confirmed in the "
                          f"company's filing and on Screener\n{figs}", "images": [{"label": "The frame", "path": str(pic.relative_to(ROOT))}]}]

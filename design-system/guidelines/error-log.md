@@ -2819,6 +2819,13 @@ look A was all that was left.
 - Rule: a deep dive short of its facts takes back the good facts of its earlier draft, then the article's own sentences, each through every check. No call is paid for.
 - Check: engine/test_trial_facts.py (`test_a_deep_dive_one_fact_short_is_topped_up_without_a_call`).
 
+## E-377 · 2026-12-25 · A flow band's label left out what code had added to it
+**Symptom.** A free rehearsal of Vodafone Idea printed "Depreciation & interest ₹10,956 crore"; the filing says ₹10,856 crore. The bottom line set
+a loss in crore against a loss per ₹100.
+**Cause.** A line under ₹1 of ₹100 (tax ₹14 crore, one-offs ₹86 crore) is too thin to draw and joins its neighbour. Only notes.md said so.
+**Rule.** A band that took in another line says so in its own name, everywhere it is printed; a comparison keeps one unit.
+**Check.** `test_a_band_that_took_in_a_thin_line_says_so_wherever_it_is_named`, `test_a_loss_is_compared_in_one_unit` (engine/test_flow_build.py).
+
 ## E-375 · 2026-12-25 · "Told twice" took the only figure off the headline
 - Symptom: midday-2026-12-19-v2, slide 5. The body repeated the headline without its 11.3%. The writer was told to remove 11.3% and took it off the headline, and the next look asked how large the stake is.
 - Rule: a figure only the headline prints stays there, and the body says something else.
