@@ -457,8 +457,8 @@ def whole_names(spec):
             for b in brands:
                 if b.split()[0].lower() not in SHARED:       # "Vedanta Oil" and "the Belrise group" name something else
                     full = " ".join(b.split()[:2])        # "Belrise's margin" → "Belrise Industries' margin"
-                    v = re.sub(carousel.alone(b).pattern + r"(?!\s+(?:[A-Z]|(?:group|family|companies|promoters?)\b))(['’]s\b)?",
-                               lambda m, x=full: x + ((m[1][0] if x.endswith("s") else m[1]) if m[1] else ""), v)
+                    v = carousel.alone(b, r"(?!\s+(?:[A-Z]|(?:group|family|companies|promoters?)\b))(['’]s\b)?").sub(
+                        lambda m, x=full: x + ((m[1][0] if x.endswith("s") else m[1]) if m[1] else ""), v)
             return v
         return [whole(x) for x in v] if isinstance(v, list) else {k: whole(x) for k, x in v.items()} if isinstance(v, dict) else v
     for n, s in enumerate(spec["slides"][:-1], 1):

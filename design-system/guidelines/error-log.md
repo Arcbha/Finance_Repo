@@ -2481,6 +2481,18 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Rule: a gap is held against the same pair on another slide only.
 - Check: engine/test_spacing_one_slide.py, replay case R64.
 
+## E-297 · 2026-12-25 · The parent company's true name was refused
+- Symptom: midday-2026-12-19-v2 (test 55) refused the review's line "The demerger split Vedanta into four companies": write 'Vedanta Aluminium'. Written that way it would be false.
+- Cause: E-267 allowed the parent only right after or before a few set phrases ("carved out of Vedanta").
+- Rule: the short name is the parent when its sentence speaks of the split and prints no price or percentage. With a figure it stays refused, so nothing crosses between the two companies (E-295). One rule for the check and for the code that fills names up; the set phrases are gone.
+- Check: engine/test_parent_name.py, replay case R65.
+
+## E-298 · 2026-12-25 · A figure could change its quarter
+- Symptom: tried on purpose, a net profit of ₹120 crore of the second quarter of FY27 passed as the third quarter's, the December quarter's and FY26's, in the fact check and on a slide. "Q2FY27" written together lost a right fact instead.
+- Cause: quarters and years are taken off before figures are compared, so that "27" is no amount; nothing compared them afterwards.
+- Rule: claims.quarter reads the quarter beside the figure in any wording (Q2 FY27, second quarter, September 2026 quarter, July to September) and holds a fact or refuses a slide that gives the figure another one. A comparison with the year or quarter before is not judged.
+- Check: engine/test_quarters.py, replay case R66.
+
 ## E-305 · 2026-12-25 · One wrong slide cost a second full review
 - Symptom: Belrise needed five Sonnet looks (110,416 tokens), three of them full. The first review of midday-2026-12-19-v2 found one wrong slide, and the second look was again a full one (27,798 tokens), which then refused two slides the first had passed.
 - Cause: the review also writes clearer lines for slides that are not wrong; printing them changed most slides, and "most slides changed" bought a full review. Where such a line used a figure of another confirmed fact ("closed at ₹349.80 on 18 December") code refused it, and the writer model asked instead wrote the lines that were refused.
