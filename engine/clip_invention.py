@@ -108,6 +108,26 @@ def look(still_png, clip):
     return {"lettering": told, "new_colour": round(colour, 3), "new_drawing": round(drawn, 3), "invents": say}
 
 
+NUMBER = re.compile(r"\d[\d,.]{2,}")
+
+
+def picture_text(png):
+    """lettering a bought slide picture holds: words of four letters or more and figures of three digits or more, read with
+    confidence. The picture order asks for none; a picture meant to show a real document is the caller's to skip. None = no OCR here.
+    Account 2 (A2-20261225-bought-slide-pictures-can-hold-invented-words-and-prices): "NIFTY 50 22,478.65" in a post that said 25,660.25."""
+    if not shutil.which("tesseract"):
+        return None
+    import pytesseract
+    os.environ.setdefault("OMP_THREAD_LIMIT", "1")
+    rgb = cv2.cvtColor(cv2.imread(str(png)), cv2.COLOR_BGR2RGB)
+    d = pytesseract.image_to_data(cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY), config="--psm 11", output_type=pytesseract.Output.DICT)
+    got = [t.strip() for t, c in zip(d["text"], d["conf"])
+           if float(c) >= 60 and (len(LETTER.findall(t)) >= 4 and re.fullmatch(r"[\W_]*[^\W\d_]+[\W_]*", t.strip()) or NUMBER.search(t))]
+    # one short reading is texture as often as not ("Gate", "344"); two readings, a long word or a price-like figure is lettering
+    sure = len(got) >= 2 or any(len(LETTER.findall(t)) >= 6 or re.search(r"\d[,.]\d", t) for t in got)
+    return got if sure else []
+
+
 def of_poster(d):
     """the bought take of a poster folder judged against its picture, or None when there is no bought take"""
     d = Path(d)
