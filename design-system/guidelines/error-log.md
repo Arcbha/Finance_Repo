@@ -2430,3 +2430,8 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: a new cover line could hold no more characters than the longest old one, 16, although its block had room for 17 at that size.
 - Rule: a cover line may use the width its block has.
 - Check: engine/test_repair_round.py.
+
+## E-243 · 2026-12-25 · The Opus cover call stayed above 20K at medium effort
+- Symptom: five cover calls on 24 Dec took 22,648–24,171 tokens each against the 20,000 target, with phase 22_lean_opus (smaller sheets, medium effort) on.
+- Cause: about 12.2K input (prompt and sheets, written to cache) and 10.5–11.9K output, of which the answer itself is about 3,500 (13,300–14,500 characters): about 7,000 tokens of thinking that medium effort did not cut.
+- Rule: phase 23_low_effort_opus runs the lean cover call at low effort, per post, on the validation posts first; it needs 22_lean_opus. Measure the first paid call; keep it only if the cover passes its own checks first time. Tests: test_lean_creative.

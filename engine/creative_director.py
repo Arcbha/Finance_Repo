@@ -565,13 +565,18 @@ def lean(slug):
 LEAN_PHASE = "22_lean_opus"
 LEAN_PIXELS = 1_150_000      # a sheet above this is sent as a smaller copy (about 1,500 tokens each instead of up to 4,800)
 LEAN_EFFORT = "medium"       # claude --effort: the cover call spent ~7,000 of its 11,047 output tokens thinking (test 21)
+LOW_PHASE, LOW_EFFORT = "23_low_effort_opus", "low"
+# E-243: medium cut nothing measurable. Five cover calls of 24 Dec were 12,117-12,604 input + 10,529-11,920 output tokens, of which
+# the answer itself is about 3,300-3,600 (13,300-14,500 characters): about 7,000 thinking, so 22,600-24,200 a call against 20,000
 
 
 def lean_opus(slug):
     """plan step 8 (E-216): the Opus cover call with smaller sheets and a medium thinking effort, per post (model-routing
-    phase_slugs 22_lean_opus)"""
+    phase_slugs 22_lean_opus); with 23_low_effort_opus too, a low effort (E-243). → the effort, or "" when off"""
     import post_budget
-    return bool(slug) and post_budget.phase_on(LEAN_PHASE, slug)
+    if not slug or not post_budget.phase_on(LEAN_PHASE, slug):
+        return ""
+    return LOW_EFFORT if post_budget.phase_on(LOW_PHASE, slug) else LEAN_EFFORT
 
 
 def small_sheets(sheets, work):
@@ -637,7 +642,8 @@ def run_vision(text, sheets, env, detail, model="opus", inline=False, lean=False
                                                                     for s, p in zip(sheets, sent)]}], ensure_ascii=False))
             return studio_role.run_claude(folder, "creative-director", model, "(the message is in CLAUDE_RUN_STREAM)",
                                           {**env, "CLAUDE_RUN_STREAM": str(stream), **call_limits.call_env("creative", vision=True),
-                                           "CLAUDE_RUN_MAX_TURNS": "1", **({"CLAUDE_RUN_EFFORT": LEAN_EFFORT} if lean else {})},
+                                           "CLAUDE_RUN_MAX_TURNS": "1",
+                                           **({"CLAUDE_RUN_EFFORT": lean if isinstance(lean, str) else LEAN_EFFORT} if lean else {})},
                                           tools=[], budget=900, detail=detail)
     return studio_role.run_claude(folder, "creative-director", model, text,
                                   {**env, "CLAUDE_RUN_VISION": str(folder), **call_limits.call_env("creative", vision=True)},
