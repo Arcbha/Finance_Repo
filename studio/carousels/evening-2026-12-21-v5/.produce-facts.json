@@ -1,27 +1,23 @@
 {
   "step": "facts",
-  "status": "failed",
-  "problems": [
-    "fresh sources: 1 of 1 link(s) read",
-    "4 fact(s): 4 OK · 0 HOLD · 0 dropped · 1 DeepSeek call (186 in, 567 out) → facts.json, facts.md",
-    "Fact pack drafted 4 rows but only 4 are printed in a fetched article (used as printed, attributed to it) (studio/carousels/evening-2026-12-21-v5/facts.md). Run ONE facts stage of at most 10 calls that fills the gap from those articles and writes notes.md; then use the article's figure or a reserve story, never a longer search."
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "deepseek",
       "seconds": 4.7,
-      "rc": 3
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/subject.json": "c64fc46f9d4ec9020bb1e97b1b24a93671b753e9de48ac357050bb90a5f04667"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/subject.json": "f6510d6ec14ebca0b9a3834dec7c097b9921a9821900f3bd5c7beaa109aad9e9"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/facts.json": "f736eb3665b446084fe661f0c2f4f0b44a54cc608a69b1568d57e8ad75376212",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/notes.md": null,
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/subject.json": "c64fc46f9d4ec9020bb1e97b1b24a93671b753e9de48ac357050bb90a5f04667"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/facts.json": "8f794ffd8256f588035ba21c95d42d56471aad80e422b257dd364a066825905f",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/notes.md": "d8cf4172b444093a78fda01f45158aa24e2d96dd1e75399bbea99873b6e3b7a6",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/subject.json": "f6510d6ec14ebca0b9a3834dec7c097b9921a9821900f3bd5c7beaa109aad9e9"
   },
-  "at": "2026-12-25T16:31:12+00:00",
-  "req": "build-20261225-214903-evening-2026-12-21-v5",
-  "attempt": "51814308706.1"
+  "at": "2026-12-25T17:27:53+00:00",
+  "req": "build-20261225-223706-evening-2026-12-21-v5",
+  "attempt": "51821322588.1"
 }

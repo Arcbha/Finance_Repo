@@ -1,0 +1,148 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "A squeeze, not a crash: cash in the banking system is more than 3 trillion rupees short, so the ground stays light and calm while one hot colour marks what is missing.",
+  "news": "Evening 21 Dec: liquidity deficit above 3 trillion rupees, 6.7 trillion rupees of certificates of deposit coming due, RBI in one-on-one talks with lenders.",
+  "brand": "Editor bookmark 20261128-191440-shots-43 (flat, clean-outlined everyday character) for option a; 20261130-173110-shots-04 (one object on a flat colour field) for option c.",
+  "sector": "Tangerine is the empty pocket or purse, the place where cash should be. Sea teal is the RBI and the cash it lends.",
+  "moment": "Evening edition as soft lilac dusk light, without navy or black.",
+  "hook_word": "'short' and 'quizzes' sit in burnt persimmon on the pale fields, about 5:1 on lilac and higher on aqua."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0549",
+   "p0524"
+  ],
+  "how": "p0549: slate indigo 3D405B pushed to violet, then split into a pale lilac field and a deep violet ink; terracotta E07A5F brightened to tangerine F47B3C; its cream is dropped. p0524: teal 005F73 greened and darkened to 0B5D5A, rust BB3E03 deepened to 9A3412 for text."
+ },
+ "theme": "lilac-dusk-empty-pocket",
+ "accent": "#F47B3C",
+ "accent_text": "#9A3412",
+ "accent_hi": "#FF9A5C",
+ "counter": "#0B5D5A",
+ "counter_text": "#0B5D5A",
+ "counter_hi": "#1C8C87",
+ "gain": "#0B5D5A",
+ "loss": "#9A3412",
+ "ground": [
+  "#F6F4FD",
+  "#E9E4FA",
+  "#DDF1F1"
+ ],
+ "base": "#F6F4FD",
+ "type": "#1F1A3D",
+ "type_soft": "#4A4468",
+ "scrim": "rgba(246,244,253,0.92)",
+ "hairline": "rgba(31,26,61,0.16)",
+ "roles": {
+  "lilac": {
+   "hex": "#DCD5F7",
+   "role": "Cover a field: flat, empty dusk behind the banker; violet ink reads at about 12:1."
+  },
+  "aqua": {
+   "hex": "#CDEBEA",
+   "role": "Cover c field: seamless studio backdrop behind the purse."
+  },
+  "tangerine": {
+   "hex": "#F47B3C",
+   "role": "Object paint only: the turned-out pocket linings and the purse. Never small text."
+  },
+  "persimmon": {
+   "hex": "#9A3412",
+   "role": "Text for shortage and repayment figures, and the tension word."
+  },
+  "sea_teal": {
+   "hex": "#0B5D5A",
+   "role": "RBI lending as text or object paint: the 5 trillion rupees injected and the planned repos."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#1F1A3D",
+  "wordmark": "#1F1A3D",
+  "date": "#1F1A3D",
+  "note": "Violet ink chrome on every slide, with no box behind it. The cover's top band stays empty field."
+ },
+ "explainer": {
+  "ground": [
+   "#F6F4FD",
+   "#DDF1F1"
+  ],
+  "type": "#1F1A3D",
+  "type_soft": "#4A4468",
+  "accent_role": "9A3412 for shortage and money due",
+  "counter_role": "0B5D5A for cash the RBI lends",
+  "hairline": "rgba(31,26,61,0.16)"
+ },
+ "seedream": "Flat contemporary editorial illustration, clean even dark-violet outlines, simple rounded shapes, flat colour fills with very light paper grain, pale lilac #DCD5F7 plain background, deep violet suit, vivid tangerine #F47B3C accents, small sea-teal touches, soft even light, no text, no letters, no logos",
+ "seedream_c": "Real studio still-life photograph, seamless pale aqua #CDEBEA backdrop, one large tangerine leather object, soft daylight from the left, gentle shadow, crisp natural texture, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#DCD5F7",
+    "accent": "#F47B3C"
+   },
+   "note": "Cover a: lilac field, violet suit, tangerine pocket linings. Cover c: ground becomes aqua #CDEBEA with the tangerine purse."
+  },
+  "2": {
+   "palette": {
+    "ground": "#F6F4FD",
+    "accent": "#9A3412"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#E9E4FA",
+    "accent": "#F47B3C"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#DDF1F1",
+    "accent": "#0B5D5A"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#F6F4FD",
+    "accent": "#9A3412"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#E9E4FA",
+    "accent": "#9A3412"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#DDF1F1",
+    "accent": "#0B5D5A"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#F6F4FD",
+    "accent": "#0B5D5A"
+   }
+  }
+ },
+ "rhythm": "1 lilac field · 2 paper · 3 lilac · 4 aqua · 5 paper · 6 lilac · 7 aqua · 8 paper. Aqua appears where the RBI supplies cash.",
+ "rejected": "Pale yellow, blush pink, leaf green, dark teal and navy grounds, all used in the last posts; cream and brown seeds, barred by the house rules; royal blue and gold accents, which are resting.",
+ "approved": [
+  "#1F1A3D",
+  "#4A4468",
+  "#DCD5F7",
+  "#CDEBEA",
+  "#F6F4FD",
+  "#E9E4FA",
+  "#DDF1F1",
+  "#F47B3C",
+  "#FF9A5C",
+  "#9A3412",
+  "#0B5D5A",
+  "#1C8C87"
+ ],
+ "madeBy": "creative-director"
+}

@@ -1,0 +1,413 @@
+{
+  "slug": "evening-2026-12-21-v5",
+  "slides": [
+    {
+      "type": "cover",
+      "component": "HOOK",
+      "cite": "F04",
+      "who": "India’s banks",
+      "dek": "India’s banks need cash when bulk deposits come due.",
+      "picture": {
+        "subject": "Reserve Bank of India headquarters exterior",
+        "kind": "place",
+        "why": "Shows the institution holding the talks, with signage out of frame."
+      },
+      "title": "Why is the RBI asking banks about repayments?",
+      "sub": "India’s banks need cash when bulk deposits come due.",
+      "fact": "F04 | The RBI has held several one-on-one discussions with lenders, mainly state-run banks, over the past few days on tight liquidity conditions and plans to roll over maturing certificates of deposit. | Indian retail investors and bank customers | S01 | — | OK · values 01 04 1 4",
+      "layout": "full-bleed-caption",
+      "medium": "photo",
+      "palette": {
+        "ground": "#DCD5F7",
+        "accent": "#F47B3C"
+      },
+      "chromeColors": {
+        "wm": "#1F1A3D",
+        "brand": "#1F1A3D",
+        "swipe": "#1F1A3D",
+        "wmBg": "#DCD5F7",
+        "swipeBg": "#DCD5F7"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "LOCK-IN",
+      "cite": "F02",
+      "who": "India’s banks",
+      "dek": "India’s banks were short by more than 3 trillion rupees last week.",
+      "block": "para",
+      "copy": [
+        "Fast lending, tax payments and low government spending drained cash. The gap matches nearly three-year-old levels."
+      ],
+      "picture": {
+        "subject": "A bank counter with a teller and a queue of customers",
+        "kind": "place",
+        "why": "A bank branch shows where the cash shortage is felt.",
+        "medium": "editorial photograph with warm evening light"
+      },
+      "heading": "RBI faces a banking cash shortfall",
+      "fact": "F02 | India's banking-system liquidity deficit widened to more than 3 trillion rupees last week, reaching levels last seen nearly three years back. | Indian retail investors tracking bank funding costs | S01 | — | OK · values 01 02 1 2 3",
+      "slot": "data",
+      "kind": "number",
+      "openLine": "The shortage made lenders’ repayment plans worth a closer look.",
+      "pays": "It gives the scale of the cash pressure behind the talks.",
+      "artFact": "An Indian bank’s cash operations counter: Makes the cash shortage tangible without using charts or readable text.",
+      "layout": "stack-top-left",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "RBI faces a banking cash shortfall",
+        "dek": "India’s banks were short by more than 3 trillion rupees last week."
+      },
+      "blockFixed": true,
+      "kicker": "Cash shortfall",
+      "art": "A busy bank counter with a teller behind glass and a queue of customers, low warm evening light through windows, shot from a slight angle, grounded on a stone floor, natural colours. No readable text, no numbers, no names, no logos.",
+      "motif": "cash counting",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#F6F4FD",
+        "accent": "#9A3412"
+      },
+      "chromeColors": {
+        "wm": "#1F1A3D",
+        "brand": "#9A3412",
+        "swipe": "#1F1A3D",
+        "wmBg": "#F6F4FD",
+        "swipeBg": "#F6F4FD"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "REHOOK 1",
+      "cite": "F04",
+      "who": "state-run lenders",
+      "dek": "Mostly state-run lenders had to explain how they’d replace borrowing that was coming due.",
+      "block": "para",
+      "copy": [
+        "The central bank called the meetings because large bulk deposits mature before the financial year-end and could tighten cash further."
+      ],
+      "picture": {
+        "subject": "A meeting room with two bank officials across a table",
+        "kind": "place",
+        "why": "The talks happened between the central bank and state-run lenders.",
+        "medium": "editorial photograph with soft interior light"
+      },
+      "heading": "RBI holds separate talks with lenders",
+      "fact": "F04 | The RBI has held several one-on-one discussions with lenders, mainly state-run banks, over the past few days on tight liquidity conditions and plans to roll over maturing certificates of deposit. | Indian retail investors and bank customers | S01 | — | OK · values 01 04 1 4",
+      "slot": "signature-follow",
+      "follow": "Follow The Rupee Magazine to see how banks replace deposits.",
+      "line": "Follow The Rupee Magazine",
+      "kind": "sentence",
+      "openLine": "Replacing old borrowing and getting cash today are separate problems.",
+      "pays": "It identifies who was called in and what was discussed.",
+      "artFact": "Two water tanks connected by a pipe: Distinguishes getting cash now from replacing borrowing later, without labels.",
+      "textOn": "plate",
+      "layout": "centered-poster",
+      "medium": "3d",
+      "lockedCopy": {
+        "heading": "RBI holds separate talks with lenders",
+        "dek": "Mostly state-run lenders had to explain how they’d replace borrowing that was coming due."
+      },
+      "blockFixed": true,
+      "kicker": "RBI talks",
+      "art": "Two bank officials sitting across a polished wooden table in a quiet meeting room, papers and a glass of water between them, soft window light from the left, viewed from a low angle. No readable text, no numbers, no names, no logos.",
+      "motif": "handshake",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#E9E4FA",
+        "accent": "#F47B3C"
+      },
+      "chromeColors": {
+        "wm": "#1F1A3D",
+        "brand": "#1F1A3D",
+        "swipe": "#1F1A3D",
+        "wmBg": "#E9E4FA",
+        "swipeBg": "#E9E4FA"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 1",
+      "cite": "F03",
+      "who": "banks handling tax outflows",
+      "dek": "The short-term loans helped banks handling tax outflows, but the money had to be repaid.",
+      "block": "para",
+      "copy": [
+        "Over the past two weeks, the RBI put nearly 5 trillion rupees into banks through 14-day and 28-day variable-rate repo operations."
+      ],
+      "picture": {
+        "subject": "An RBI building entrance with a guard and a queue of people",
+        "kind": "place",
+        "why": "The central bank's short-term lending is the story.",
+        "medium": "editorial photograph with soft late-afternoon light"
+      },
+      "heading": "RBI lends cash to cover tax outflows",
+      "fact": "F03 | The RBI has injected nearly 5 trillion rupees through longer-term 14-day and 28-day variable-rate repo (VRR) operations over the past two weeks to help banks absorb tax-related outflows. | Indian retail investors and bank depositors | S01 | — | OK · values 01 03 1 14 28 3 5",
+      "kind": "steps",
+      "openLine": "Banks also owe cash when the deposits they borrowed through come due.",
+      "pays": "It explains how RBI lending addresses the immediate cash need.",
+      "artFact": "Cash bundles at an Indian bank’s operations desk: Shows the cash banks need to meet outflows, with currency text out of focus.",
+      "layout": "stack-bottom",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "RBI lends cash to cover tax outflows",
+        "dek": "The short-term loans helped banks handling tax outflows, but the money had to be repaid."
+      },
+      "blockFixed": true,
+      "kicker": "RBI lending",
+      "art": "The entrance of a large stone central bank building with a guard and a few people waiting outside, late-afternoon light, low angle, grounded on a paved walkway. No readable text, no numbers, no names, no logos.",
+      "motif": "cash counting",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#DDF1F1",
+        "accent": "#0B5D5A"
+      },
+      "chromeColors": {
+        "wm": "#1F1A3D",
+        "brand": "#0B5D5A",
+        "swipe": "#1F1A3D",
+        "wmBg": "#DDF1F1",
+        "swipeBg": "#DDF1F1"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F01",
+      "who": "holders of certificates of deposit",
+      "dek": "Banks repay holders of certificates of deposit when these fixed-term borrowings end.",
+      "block": "para",
+      "copy": [
+        "Certificates of deposit (fixed-term bank borrowings) worth rupees mature from December 21 to March 31, 2026, when cash usually tightens."
+      ],
+      "picture": {
+        "subject": "A bank vault door with stacks of deposit receipts",
+        "kind": "place",
+        "why": "Certificates of deposit are bank borrowings that end in repayment.",
+        "medium": "editorial photograph with cool light"
+      },
+      "heading": "Banks had 6.7 trillion rupees in certificates due",
+      "fact": "F01 | Certificates of deposit (CDs) worth 6.7 trillion rupees ($72.6 billion) are due to mature between December 21 and March 31, 2026, a period when cash conditions typically tighten. | Indian retail investors in banks and debt funds | S01 | — | OK · values 01 1 2026 21 31 6.7 72.6",
+      "kind": "data-art",
+      "openLine": "The stated March 31, 2026 end date has passed, so the total can’t establish what’s due next.",
+      "pays": "It explains the other repayment and flags why the stated total can’t date it.",
+      "artFact": "An Indian bank treasury desk with unreadable screens: Shows where the bank manages borrowing and repayment schedules.",
+      "layout": "split-vertical",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Banks had 6.7 trillion rupees in certificates due",
+        "dek": "Banks repay holders of certificates of deposit when these fixed-term borrowings end."
+      },
+      "blockFixed": true,
+      "kicker": "Certificates due",
+      "art": "A heavy bank vault door slightly open with stacks of paper receipts beside it, cool blue light from a ceiling lamp, shot from the side, grounded on a marble floor. No readable text, no numbers, no names, no logos.",
+      "motif": "calendar",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#F6F4FD",
+        "accent": "#9A3412"
+      },
+      "chromeColors": {
+        "wm": "#1F1A3D",
+        "brand": "#9A3412",
+        "swipe": "#1F1A3D",
+        "wmBg": "#F6F4FD",
+        "swipeBg": "#F6F4FD"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F02",
+      "who": "Indian banks",
+      "dek": "Indian banks last faced a shortage this severe nearly three years ago.",
+      "block": "para",
+      "copy": [
+        "Lenders are pulling more money out than they take in. Fast loans, tax payments and slow government spending widened the gap."
+      ],
+      "picture": {
+        "subject": "A bank's cash counter with a queue of customers",
+        "kind": "place",
+        "why": "The shortage is felt at the counter where banks lend.",
+        "medium": "editorial photograph with warm indoor light"
+      },
+      "heading": "RBI faces a cash gap last seen years ago",
+      "fact": "F02 | India's banking-system liquidity deficit widened to more than 3 trillion rupees last week, reaching levels last seen nearly three years back. | Indian retail investors tracking bank funding costs | S01 | — | OK · values 01 02 1 2 3",
+      "kind": "chart",
+      "pays": "It gives a historical benchmark for the cash strain without relying on the maturity calendar.",
+      "artFact": "An Indian money market dealing room: Shows the market where banks obtain short-term cash, with screens blurred.",
+      "layout": "split-horizontal",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "RBI faces a cash gap last seen years ago",
+        "dek": "Indian banks last faced a shortage this severe nearly three years ago."
+      },
+      "blockFixed": true,
+      "kicker": "Cash gap",
+      "art": "A bank cash counter seen from behind a queue of customers, teller handing over cash, warm indoor light, shallow depth of field, grounded on a tiled floor. No readable text, no numbers, no names, no logos.",
+      "motif": "cash counting",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#E9E4FA",
+        "accent": "#9A3412"
+      },
+      "chromeColors": {
+        "wm": "#1F1A3D",
+        "brand": "#9A3412",
+        "swipe": "#1F1A3D",
+        "wmBg": "#E9E4FA",
+        "swipeBg": "#E9E4FA"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "CLOSING",
+      "cite": "F05",
+      "who": "banks replacing bulk deposits",
+      "dek": "The reported plan would give banks replacing bulk deposits a choice of borrowing periods.",
+      "block": "para",
+      "copy": [
+        "Variable-rate repo operations lend cash for set periods."
+      ],
+      "picture": {
+        "subject": "A bank manager's desk with loan papers and a calendar",
+        "kind": "place",
+        "why": "The choice of borrowing periods is the story.",
+        "medium": "editorial photograph with soft daylight"
+      },
+      "heading": "RBI plans loans with different repayment dates",
+      "fact": "F05 | The RBI plans to prioritise VRRs of varying maturities over other tools to manage upcoming CD redemptions, a person familiar with the central bank's thinking said. | Indian retail investors in banks and debt funds | S01 | — | OK · values 01 05 1 5",
+      "kind": "photo",
+      "pays": "It connects the severity of the shortage to the reported choice of lending periods.",
+      "artFact": "Reserve Bank of India building entrance: Shows where the funding decision sits, without visible signage.",
+      "layout": "full-bleed-caption",
+      "medium": "engraving",
+      "lockedCopy": {
+        "heading": "RBI plans loans with different repayment dates",
+        "dek": "The reported plan would give banks replacing bulk deposits a choice of borrowing periods."
+      },
+      "blockFixed": true,
+      "kicker": "VRR plan",
+      "art": "A bank manager's desk with loan papers and a wall calendar showing blank squares, soft daylight from a window, viewed from above at an angle, grounded on a wooden desk. No readable text, no numbers, no names, no logos.",
+      "motif": "calendar",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#DDF1F1",
+        "accent": "#0B5D5A"
+      },
+      "chromeColors": {
+        "wm": "#1F1A3D",
+        "brand": "#0B5D5A",
+        "swipe": "#1F1A3D",
+        "wmBg": "#DDF1F1",
+        "swipeBg": "#DDF1F1"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "end",
+      "line": "Follow The Rupee Magazine to unpack bank funding costs.",
+      "component": "CTA",
+      "cite": "F05",
+      "who": "banks",
+      "dek": "Next, see how banks get cash when deposits come due.",
+      "picture": {
+        "subject": "An Indian bank branch counter",
+        "kind": "place",
+        "why": "Keeps the final slide grounded in bank deposits, with no readable signage."
+      },
+      "heading": "Follow The Rupee Magazine to unpack bank funding costs.",
+      "fact": "F05 | The RBI plans to prioritise VRRs of varying maturities over other tools to manage upcoming CD redemptions, a person familiar with the central bank's thinking said. | Indian retail investors in banks and debt funds | S01 | — | OK · values 01 05 1 5",
+      "follow": true,
+      "cta": "Next, see how banks get cash when deposits come due.",
+      "layout": "centered-poster",
+      "medium": "collage",
+      "palette": {
+        "ground": "#F6F4FD",
+        "accent": "#0B5D5A"
+      },
+      "chromeColors": {
+        "wm": "#1F1A3D",
+        "brand": "#0B5D5A",
+        "swipe": "#1F1A3D",
+        "wmBg": "#F6F4FD",
+        "swipeBg": "#F6F4FD"
+      },
+      "chromeBy": "engine-ground"
+    }
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      4
+    ],
+    "REHOOK 1": 3,
+    "BODY 2": [
+      5,
+      6
+    ],
+    "CLOSING": 7,
+    "CTA": 8
+  },
+  "postDate": "2026-12-21",
+  "edition": "explained",
+  "lens": "macro",
+  "shape": "zoom",
+  "shapeWhy": "The cover shows the repayment problem, then each slide zooms in on a separate part of the cash timeline.",
+  "insight": {
+    "slide": 3,
+    "line": "Replacing old borrowing and getting cash today are separate problems."
+  },
+  "screenshot": {
+    "slide": 5,
+    "why": "It shows the reported amount, explains what banks repay and flags why the date cannot be used for upcoming repayments."
+  },
+  "dinnerNumber": {
+    "slide": 2,
+    "text": "more than 3 trillion rupees",
+    "cite": "F02"
+  },
+  "rupeeMaths": {
+    "slide": 5,
+    "text": "Banks had 6.7 trillion rupees in certificates due",
+    "cite": "F01"
+  },
+  "practical": {
+    "companies": [],
+    "effectSlide": 7
+  },
+  "caption": "A bank can borrow cash today and still have deposits to repay tomorrow.",
+  "picks": [
+    {
+      "key": "F02",
+      "why": "The size and rarity of the cash shortfall put bank funding costs in focus."
+    },
+    {
+      "key": "F04",
+      "why": "The talks show how heavily the RBI is focusing on state-run banks’ repayment plans."
+    },
+    {
+      "key": "F03",
+      "why": "Recent RBI lending shows how banks got cash to handle tax outflows."
+    },
+    {
+      "key": "F01",
+      "why": "The repayment amount is large, but the stated dates don’t support a forward calendar."
+    },
+    {
+      "key": "F05",
+      "why": "The reported preference points to temporary RBI lending rather than other cash tools."
+    }
+  ],
+  "plannedBy": "editorial-coordinator",
+  "engineFields": true,
+  "acronyms": [
+    "VRR"
+  ]
+}

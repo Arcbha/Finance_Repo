@@ -1,15 +1,16 @@
 {
  "slug": "evening-2026-12-21-v5",
- "at": "2026-12-25T22:01:12",
+ "at": "2026-12-25T22:57:53",
  "facts": [
   {
    "id": "F01",
-   "text": "Certificates of deposit worth 6.7 trillion rupees ($72.6 billion) are due to mature between December 21 and March 31, a period when cash conditions typically tighten.",
-   "who": "Bank treasury officials, depositors, and borrowers tracking bank funding costs",
+   "text": "Certificates of deposit (CDs) worth 6.7 trillion rupees ($72.6 billion) are due to mature between December 21 and March 31, 2026, a period when cash conditions typically tighten.",
+   "who": "Indian retail investors in banks and debt funds",
    "sources": [
     "S01"
    ],
-   "why": "Depository data shows large volumes of CDs maturing before the financial year-end, when cash conditions typically tighten.",
+   "why": "Depository data showed large CD volumes maturing before the financial year-end.",
+   "compare": "6.7 trillion rupees of CDs maturing in that window",
    "figures": [
     "6.7trillion",
     "72.6billion"
@@ -26,7 +27,7 @@
   {
    "id": "F02",
    "text": "India's banking-system liquidity deficit widened to more than 3 trillion rupees last week, reaching levels last seen nearly three years back.",
-   "who": "Investors and analysts watching bank funding conditions",
+   "who": "Indian retail investors tracking bank funding costs",
    "sources": [
     "S01"
    ],
@@ -46,7 +47,7 @@
   {
    "id": "F03",
    "text": "The RBI has injected nearly 5 trillion rupees through longer-term 14-day and 28-day variable-rate repo (VRR) operations over the past two weeks to help banks absorb tax-related outflows.",
-   "who": "Banks dependent on RBI liquidity windows",
+   "who": "Indian retail investors and bank depositors",
    "sources": [
     "S01"
    ],
@@ -66,8 +67,26 @@
   },
   {
    "id": "F04",
-   "text": "India's central bank has consulted lenders on their refinancing plans amid concerns that large volumes of bulk deposits maturing before the financial year-end could strain banking system liquidity further, three treasury officials said on Monday.",
-   "who": "Bank treasurers and retail investors holding bank stocks",
+   "text": "The RBI has held several one-on-one discussions with lenders, mainly state-run banks, over the past few days on tight liquidity conditions and plans to roll over maturing certificates of deposit.",
+   "who": "Indian retail investors and bank customers",
+   "sources": [
+    "S01"
+   ],
+   "why": "Concerns that large volumes of bulk deposits maturing before the financial year-end could strain banking system liquidity further.",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  },
+  {
+   "id": "F05",
+   "text": "The RBI plans to prioritise VRRs of varying maturities over other tools to manage upcoming CD redemptions, a person familiar with the central bank's thinking said.",
+   "who": "Indian retail investors in banks and debt funds",
    "sources": [
     "S01"
    ],
@@ -86,7 +105,7 @@
   "input_tokens": 186,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 768,
-  "output_tokens": 567,
+  "output_tokens": 650,
   "service_tier": "standard",
   "output_tokens_details": {
    "thinking_tokens": 0,

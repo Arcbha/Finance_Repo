@@ -1,0 +1,27 @@
+{
+  "step": "dry",
+  "status": "failed",
+  "problems": [
+    "✗ preflight (financial): slide 1: numbers outside fact ['₹3'] — fix the copy or the facts; nothing was rendered",
+    "dry run evening-2026-12-21-v5: 1 problem(s) before any picture is bought · 60 s · 0 bought",
+    "stopped before any picture is bought: ✗ preflight (financial): slide 1: numbers outside fact ['₹3'] — fix the copy or the facts; nothing was rendered"
+  ],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 62.1,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/carousel.json": "b432ac5d7c39efc70b01fa0b5a140f7545ccff7875f0b6c1c538bd5970ed1924",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/evening-2026-12-21-v5-cover/cover-spec.json": "9911c9d822c1dfcbfa2be3be3ddeb00d1d6793bcd2caadbb656fc2004ac7f7b5",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/color.json": "75048a301d4df3c0297890a6a05fbed2e89885a828d942945a2a1239cba841e7"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/.dry-run.json": "cd71eff480fddd11566afc16f1d713559aa68e89a2a33b0f30475b3ba069b195"
+  },
+  "at": "2026-12-25T17:32:22+00:00",
+  "req": "build-20261225-223706-evening-2026-12-21-v5",
+  "attempt": "51821322588.1"
+}
