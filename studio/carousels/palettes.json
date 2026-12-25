@@ -1370,5 +1370,449 @@
    "ground": "#EAF0FB",
    "accent": "#1B44C2"
   }
+ ],
+ "evening-2026-12-17": [
+  {
+   "slide": 2,
+   "look": null,
+   "ground": "#E7F0EA",
+   "accent": "#A8401F"
+  },
+  {
+   "slide": 3,
+   "look": null,
+   "ground": "#F3E8F0",
+   "accent": "#A8401F"
+  },
+  {
+   "slide": 4,
+   "look": null,
+   "ground": "#FFFFFF",
+   "accent": "#6E1F74"
+  },
+  {
+   "slide": 5,
+   "look": null,
+   "ground": "#E7F0EA",
+   "accent": "#2C6B52"
+  },
+  {
+   "slide": 6,
+   "look": null,
+   "ground": "#FFFFFF",
+   "accent": "#2C6B52"
+  },
+  {
+   "slide": 7,
+   "look": null,
+   "ground": "#F3E8F0",
+   "accent": "#6E1F74"
+  },
+  {
+   "slide": 8,
+   "look": null,
+   "ground": "#E7F0EA",
+   "accent": "#A8401F"
+  }
+ ],
+ "premarket-2026-12-23": [
+  {
+   "slide": 1,
+   "look": null,
+   "ground": "#D9D0EE",
+   "accent": "#EF6248"
+  },
+  {
+   "slide": 2,
+   "look": null,
+   "ground": "#FAFAFD",
+   "accent": "#1F5F86"
+  },
+  {
+   "slide": 3,
+   "look": null,
+   "ground": "#DDEEF3",
+   "accent": "#A3254A"
+  },
+  {
+   "slide": 4,
+   "look": null,
+   "ground": "#F0EBF8",
+   "accent": "#A3254A"
+  },
+  {
+   "slide": 5,
+   "look": null,
+   "ground": "#FAFAFD",
+   "accent": "#1F5F86"
+  },
+  {
+   "slide": 6,
+   "look": null,
+   "ground": "#DDEEF3",
+   "accent": "#A3254A"
+  },
+  {
+   "slide": 7,
+   "look": null,
+   "ground": "#F0EBF8",
+   "accent": "#1F5F86"
+  },
+  {
+   "slide": 8,
+   "look": null,
+   "ground": "#FAFAFD",
+   "accent": "#A3254A"
+  }
+ ],
+ "premarket-2026-12-24": [
+  {
+   "slide": 1,
+   "look": null,
+   "ground": "#DCCFF7",
+   "accent": "#FF6B2C"
+  },
+  {
+   "slide": 2,
+   "look": null,
+   "ground": "#FBFAFE",
+   "accent": "#A02E00"
+  },
+  {
+   "slide": 3,
+   "look": null,
+   "ground": "#EDE6FB",
+   "accent": "#5B2BB0"
+  },
+  {
+   "slide": 4,
+   "look": null,
+   "ground": "#FBFAFE",
+   "accent": "#A02E00"
+  },
+  {
+   "slide": 5,
+   "look": null,
+   "ground": "#EDE6FB",
+   "accent": "#5B2BB0"
+  },
+  {
+   "slide": 6,
+   "look": null,
+   "ground": "#FBFAFE",
+   "accent": "#5B2BB0"
+  },
+  {
+   "slide": 7,
+   "look": null,
+   "ground": "#FBFAFE",
+   "accent": "#A02E00"
+  },
+  {
+   "slide": 8,
+   "look": null,
+   "ground": "#EDE6FB",
+   "accent": "#5B2BB0"
+  }
+ ],
+ "midday-2026-12-21-v2": [
+  {
+   "slide": 1,
+   "look": null,
+   "ground": "#C4E8F1",
+   "accent": "#F59A23"
+  },
+  {
+   "slide": 2,
+   "look": null,
+   "ground": "#FAFCFC",
+   "accent": "#8A1F5C"
+  },
+  {
+   "slide": 3,
+   "look": null,
+   "ground": "#DDF2F6",
+   "accent": "#F59A23"
+  },
+  {
+   "slide": 4,
+   "look": null,
+   "ground": "#EEF4C9",
+   "accent": "#8A1F5C"
+  },
+  {
+   "slide": 5,
+   "look": null,
+   "ground": "#FAFCFC",
+   "accent": "#F59A23"
+  },
+  {
+   "slide": 6,
+   "look": null,
+   "ground": "#EEF4C9",
+   "accent": "#0E6457"
+  },
+  {
+   "slide": 7,
+   "look": null,
+   "ground": "#DDF2F6",
+   "accent": "#A93A12"
+  },
+  {
+   "slide": 8,
+   "look": null,
+   "ground": "#FAFCFC",
+   "accent": "#8A1F5C"
+  }
+ ],
+ "evening-2026-12-21-v3": [
+  {
+   "slide": 1,
+   "look": null,
+   "ground": "#9ADFE6",
+   "accent": "#9A1750"
+  },
+  {
+   "slide": 2,
+   "look": null,
+   "ground": "#F7FAFC",
+   "accent": "#9A1750"
+  },
+  {
+   "slide": 3,
+   "look": null,
+   "ground": "#E2F5F6",
+   "accent": "#9A1750"
+  },
+  {
+   "slide": 4,
+   "look": null,
+   "ground": "#F1E8F7",
+   "accent": "#9A1750"
+  },
+  {
+   "slide": 5,
+   "look": null,
+   "ground": "#E2F5F6",
+   "accent": "#0B6B62"
+  },
+  {
+   "slide": 6,
+   "look": null,
+   "ground": "#F7FAFC",
+   "accent": "#9A1750"
+  },
+  {
+   "slide": 7,
+   "look": null,
+   "ground": "#F1E8F7",
+   "accent": "#9A1750"
+  },
+  {
+   "slide": 8,
+   "look": null,
+   "ground": "#E2F5F6",
+   "accent": "#9A1750"
+  }
+ ],
+ "midday-2026-12-20-v2": [
+  {
+   "slide": 1,
+   "look": null,
+   "ground": "#A9E3E0",
+   "accent": "#9B1560"
+  },
+  {
+   "slide": 2,
+   "look": null,
+   "ground": "#F7FBFC",
+   "accent": "#9B1560"
+  },
+  {
+   "slide": 3,
+   "look": null,
+   "ground": "#EEE8FB",
+   "accent": "#0B6B4F"
+  },
+  {
+   "slide": 4,
+   "look": null,
+   "ground": "#DDF4F2",
+   "accent": "#9B1560"
+  },
+  {
+   "slide": 5,
+   "look": null,
+   "ground": "#F7FBFC",
+   "accent": "#0B6B4F"
+  },
+  {
+   "slide": 6,
+   "look": null,
+   "ground": "#EEE8FB",
+   "accent": "#9B1560"
+  },
+  {
+   "slide": 7,
+   "look": null,
+   "ground": "#DDF4F2",
+   "accent": "#9B1560"
+  },
+  {
+   "slide": 8,
+   "look": null,
+   "ground": "#F7FBFC",
+   "accent": "#0B6B4F"
+  }
+ ],
+ "evening-2026-12-21-v4": [
+  {
+   "slide": 1,
+   "look": null,
+   "ground": "#DAD2F6",
+   "accent": "#F2982C"
+  },
+  {
+   "slide": 2,
+   "look": null,
+   "ground": "#FAF9FD",
+   "accent": "#8F3F00"
+  },
+  {
+   "slide": 3,
+   "look": null,
+   "ground": "#DAD2F6",
+   "accent": "#F2982C"
+  },
+  {
+   "slide": 4,
+   "look": null,
+   "ground": "#ECE7FA",
+   "accent": "#5B3A8C"
+  },
+  {
+   "slide": 5,
+   "look": null,
+   "ground": "#FAF9FD",
+   "accent": "#8F3F00"
+  },
+  {
+   "slide": 6,
+   "look": null,
+   "ground": "#ECE7FA",
+   "accent": "#5B3A8C"
+  },
+  {
+   "slide": 7,
+   "look": null,
+   "ground": "#FAF9FD",
+   "accent": "#8F3F00"
+  },
+  {
+   "slide": 8,
+   "look": null,
+   "ground": "#DAD2F6",
+   "accent": "#8F3F00"
+  }
+ ],
+ "midday-2026-12-17-v2": [
+  {
+   "slide": 1,
+   "look": null,
+   "ground": "#A9E3E6",
+   "accent": "#E0357F"
+  },
+  {
+   "slide": 2,
+   "look": null,
+   "ground": "#F7FBFC",
+   "accent": "#8A1F55"
+  },
+  {
+   "slide": 3,
+   "look": null,
+   "ground": "#D3F1F2",
+   "accent": "#14665F"
+  },
+  {
+   "slide": 4,
+   "look": null,
+   "ground": "#ECE6F7",
+   "accent": "#8A1F55"
+  },
+  {
+   "slide": 5,
+   "look": null,
+   "ground": "#F7FBFC",
+   "accent": "#8A1F55"
+  },
+  {
+   "slide": 6,
+   "look": null,
+   "ground": "#ECE6F7",
+   "accent": "#14665F"
+  },
+  {
+   "slide": 7,
+   "look": null,
+   "ground": "#D3F1F2",
+   "accent": "#8A1F55"
+  },
+  {
+   "slide": 8,
+   "look": null,
+   "ground": "#F7FBFC",
+   "accent": "#8A1F55"
+  }
+ ],
+ "midday-2026-12-19-v2": [
+  {
+   "slide": 1,
+   "look": null,
+   "ground": "#8FDCE4",
+   "accent": "#D4286A"
+  },
+  {
+   "slide": 2,
+   "look": null,
+   "ground": "#FAFBFD",
+   "accent": "#0B5F59"
+  },
+  {
+   "slide": 3,
+   "look": null,
+   "ground": "#CDEFF3",
+   "accent": "#8A0F45"
+  },
+  {
+   "slide": 4,
+   "look": null,
+   "ground": "#E9F8FA",
+   "accent": "#D4286A"
+  },
+  {
+   "slide": 5,
+   "look": null,
+   "ground": "#FAFBFD",
+   "accent": "#D4286A"
+  },
+  {
+   "slide": 6,
+   "look": null,
+   "ground": "#CDEFF3",
+   "accent": "#8A0F45"
+  },
+  {
+   "slide": 7,
+   "look": null,
+   "ground": "#E9F8FA",
+   "accent": "#D4286A"
+  },
+  {
+   "slide": 8,
+   "look": null,
+   "ground": "#FAFBFD",
+   "accent": "#8A0F45"
+  }
  ]
 }
