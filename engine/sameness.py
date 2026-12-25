@@ -271,6 +271,23 @@ def pictured(L, eid):
                for c in concepts(e.get("name", "")))
 
 
+HOUSE_END = re.compile(r"(?i)\b(?:logo|lock-?up|sign-?off|follow|closing (?:slide|card)|end (?:slide|card)|text[- ]only)\b")
+
+
+def house_end(fresh, spec):
+    """the review's freshness half without what it holds against the closing slide's house design: every post ends on the follow line and the
+    logo, in type alone. "text-only closing slide with logo lockup" failed a finished post (midday-2026-12-20-v3, E-405). A picture or
+    any other element on that slide still counts, and so does every hit on the slides before it"""
+    slides = (spec or {}).get("slides") or []
+    hits = fresh.get("resting_hits") or []
+    if not hits or not slides or slides[-1].get("type") != "end":
+        return fresh
+    left = [h for h in hits if not (isinstance(h, dict) and str(h.get("slide")) == str(len(slides)) and HOUSE_END.search(str(h.get("element") or "")))]
+    if len(left) == len(hits):
+        return fresh
+    return {**fresh, "resting_hits": left, **({} if left else {"verdict": "PASS", "why": "only the closing slide's house design was named"})}
+
+
 def resting(slug):
     """element id → [posts] for elements in ≥ REST_AT of the last WINDOW posts, plus the editor's flags (rest FLAG_REST posts)"""
     L = ledger()

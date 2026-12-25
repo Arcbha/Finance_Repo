@@ -16,17 +16,22 @@
       "stage": "done",
       "at": "2026-12-25T21:13:32Z",
       "note": "controller"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-25T22:27:54Z",
+      "note": "controller"
     }
   ],
   "command": "/postmarket 2026-12-16",
   "pipeline": "carousel",
   "status": "done",
   "stage": "done",
-  "updated": "2026-12-25T21:13:32Z",
+  "updated": "2026-12-25T22:27:54Z",
   "branch": "main",
   "where": "github",
   "cost": {
-    "session_pct": 2.0,
+    "session_pct": 1.0,
     "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
@@ -34,30 +39,28 @@
     ],
     "by_account": {
       "main": {
-        "session_pct": 2.0,
+        "session_pct": 1.0,
         "weekly_pct": 0.0,
-        "minutes": 0.6
+        "minutes": 0.4
       }
     },
     "tokens": {
       "input": 8,
-      "output": 4463,
+      "output": 3931,
       "cache_read": 0,
-      "cache_write": 16409,
-      "total": 20880
+      "cache_write": 16314,
+      "total": 20253
     },
-    "minutes": 0.6,
+    "minutes": 0.4,
     "failovers": 0,
-    "finished": "2026-12-25T21:12:23+00:00",
+    "finished": "2026-12-25T22:27:00+00:00",
     "kind": "postmarket",
-    "total_pct": 7.0,
-    "runs": 5
+    "total_pct": 8.0,
+    "runs": 6
   },
   "dead_why": "stale: dated 2026-12-16, more than 3 days old, left open at start",
   "publish": "needs-repair",
   "issues": [
-    "fresh reader: slide 4: ‘Indian bondholders lose value as 2036 bond yield rises’ — The next line says the yield is the return, so I could not see why a higher return makes h",
-    "fresh reader: slide 4: ‘Oil and US bond yields rebounded, ending recent bond gains.’ — I had to guess why dearer oil or higher US yields would hurt Indian government bonds.",
-    "fresh reader: reader score 3 < 4"
+    "fresh reader: slide 4: ‘Oil prices and US yields rebounded, cooling Indian bond dema’ — The slide does not say why higher oil prices or US yields reduce demand for Indian bonds, "
   ]
 }
