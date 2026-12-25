@@ -1,0 +1,33 @@
+diff --git a/engine/repair_round.py b/engine/repair_round.py
+index f9cc652..1178d86 100644
+--- a/engine/repair_round.py
++++ b/engine/repair_round.py
+@@ -1452,6 +1452,10 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
+             old, new = len(s.get(body) or []), len(patch[body]) if isinstance(patch[body], list) else 0
+             if new != old and not (body == "copy" and 0 < new <= max(old, 2)):
+                 return "", f"{body} must be a list of {old} entries"
++            # two sentences for a slide that prints one paragraph are that paragraph. Refused as "must preserve nonempty lines", the review's
++            # own finished words were dropped, and the writer asked instead broke the slide (midday-2026-12-19-v2, slide 5)
++            if theirs and body == "copy" and old == 1 and new == 2 and all(isinstance(x, str) and x.strip() for x in patch[body]):
++                patch = {**patch, body: [" ".join(x.strip() for x in patch[body])]}
+     drop = {x for f in found for x in f["drop"]}
+     more = named_facts(s, found + ([{"what": json.dumps(patch, ensure_ascii=False)}] if theirs and patch else []), pack)
+     sources = [pack[c].get("text") or "" for c in slide_build.cites(s) if c in pack] + [s.get("fact") or ""]
+diff --git a/engine/test_repair_round.py b/engine/test_repair_round.py
+index 37631b6..3a1cae5 100644
+--- a/engine/test_repair_round.py
++++ b/engine/test_repair_round.py
+@@ -1657,3 +1657,13 @@ def test_a_worn_sentence_goes_when_the_rest_still_stands():
+     assert not rr.without_worn(s, [{"what": worn[0]["what"]}])                                  # its first or second failure: explained
+     assert not rr.without_worn({"copy": [line]}, worn) and not rr.without_worn({"copy": ["Bonds fell that day. " + line]}, worn)
+     assert not rr.without_worn({"block": "rows", "rows": [{"name": "a"}]}, worn)
++
++
++def test_two_sentences_for_a_one_paragraph_slide_are_that_paragraph():
++    """the review of midday-2026-12-19-v2 answered slide 5 with two lines; refused, its finished words were dropped and a paid rewrite broke the slide"""
++    s = {"type": "clip", "heading": "Small shareholders held 21.9%", "dek": "They are the owners index funds do not count.", "block": "para",
++         "copy": ["Face value is each share's fixed base amount."], "fact": "Small shareholders held 21.9% in September.", "who": "shareholders"}
++    spec = {"slug": "x", "slides": [{"type": "cover"}, s, {"type": "end"}]}
++    note, why = rr.one_answer(spec, 2, [rr.finding("copy", "desk: replace the body", 2)],
++                              {"copy": ["Small here means a small holding.", "Face value is a fixed amount per share."]}, {}, None, theirs=True)
++    assert not why and spec["slides"][1]["copy"] == ["Small here means a small holding. Face value is a fixed amount per share."]
