@@ -143,18 +143,27 @@ def short(name):
     return re.sub(r"\s+(?:Company|Industries|Products|Limited|Ltd)$", "", re.sub(r"\s*\(.*?\)", "", name)).strip()
 
 
+BRAND = {"Eternal": "Zomato"}          # companies few people know by their own name
+
+
+def titled(name):
+    """the company in the chart's subtitle, with the brand people know it by"""
+    s = short(name)
+    return f"{s} ({BRAND[s]})" if s in BRAND else s
+
+
 def items(q):
     """one quarter's confirmed lines, ₹ crore; they add up to the money that came in, by construction"""
     goods = q.get("materials")
     running = q["total_expenses"] - q["staff"] - q["finance"] - q["depreciation"] - (goods or 0)
     # everything between revenue − expenses and profit before tax: other income, a share in associates, one-offs
     other = q["pbt"] - (q["revenue"] - q["total_expenses"])
-    return {"goods": goods, "running": running, "staff": q["staff"], "wear": q["depreciation"] + q["finance"],
+    return {"goods": goods, "running": running, "staff": q["staff"], "wear": q["depreciation"], "interest": q["finance"],
             "tax": q["pbt"] - q["net_profit"], "profit": q["net_profit"], "other": other,
             "operating": q["revenue"] - (q["total_expenses"] - q["finance"] - q["depreciation"])}
 
 
-NAMES = {"goods": "Materials & goods", "running": "Other running costs", "staff": "Staff", "wear": "Depreciation & interest",
+NAMES = {"goods": "Materials & goods", "running": "Other running costs", "staff": "Staff", "wear": "Depreciation & interest", "interest": "Interest",
          "tax": "Tax", "profit": "Profit", "operating": "Operating profit", "oneoff": "One-offs & other items",
          "loss": "Loss", "taxcredit": "Tax credit", "other": "Other income", "sales": "Sales"}
 
@@ -163,7 +172,12 @@ def band_name(k, b):
     """the name a band carries everywhere; one that took in a line too thin to draw says so (E-377)"""
     if k == "sales" and "other income" in b["folded"]:
         return "Sales & other income"
-    if k == "wear" and set(b["folded"]) - {"other income"}:
+    thin = set(b["folded"]) - {"other income"}
+    if k == "wear" and "interest" in b["out"]:
+        return "Depreciation"
+    if k == "interest" and thin:
+        return "Interest & other"
+    if k == "wear" and thin:
         return "Depreciation, interest, etc."
     return NAMES[k]
 
@@ -174,7 +188,7 @@ def split(q, look):
     if look == "B":
         out = {k: it[k] for k in ("goods", "running", "staff", "operating") if it[k]}
         return {"in": {"sales": q["revenue"]}, "out": out, "base": q["revenue"]}
-    ins, out = {"sales": q["revenue"]}, {k: it[k] for k in ("goods", "running", "staff", "wear") if it[k]}
+    ins, out = {"sales": q["revenue"]}, {k: it[k] for k in ("goods", "running", "staff", "wear", "interest") if it[k]}
     (ins if it["other"] >= 0 else out)["other" if it["other"] >= 0 else "oneoff"] = abs(it["other"])
     base = sum(ins.values())                       # what came in; a loss is drawn as an inflow beside it
     if it["tax"] >= 0:
@@ -212,16 +226,22 @@ def bands(pack, filing, look):
     if 0 < now["in"].get("other", 0) < SMALL:      # "Sales & other income": one inflow
         now["in"]["sales"] += now["in"].pop("other")
         folded.append("other income")
+    if min(now["out"].get("wear", 0), now["out"].get("interest", 0)) < SMALL and look == "A":      # one band unless both can be drawn (E-390)
+        now["out"]["wear"] = now["out"].get("wear", 0) + now["out"].pop("interest", 0)
+    last = "interest" if "interest" in now["out"] else "wear"
     for k in ("tax", "oneoff"):
         if 0 <= now["out"].get(k, SMALL) < SMALL:
-            now["out"]["wear"] = now["out"].get("wear", 0) + now["out"].pop(k)
+            now["out"][last] = now["out"].get(last, 0) + now["out"].pop(k)
             folded.append(NAMES[k].lower())
     ago = next((k for k in filing["quarters"] if k != latest), None)
-    was = per(split(filing["quarters"][ago], look)) if ago else {"in": {}, "out": {}}
+    then = split(filing["quarters"][ago], look) if ago else {"in": {}, "out": {}, "base": 1}
+    if ago and cur["base"] == cur["in"]["sales"]:  # this quarter's ₹100 is sales alone, so last year's is too
+        then["base"] = then["in"]["sales"]
+    was = per(then)
     inn, out, places = printed(now["in"], now["out"])
     crore = {k: round(v * cur["base"] / 100) for side in ("in", "out") for k, v in now[side].items()}
     return {"look": look, "in": inn, "out": out, "crore": crore, "places": places, "base": cur["base"], "folded": folded, "ago": ago,
-            "was": {k: round(v, places) for side in ("in", "out") for k, v in was[side].items() if k not in ("sales", "wear")}}
+            "was": {k: round(v, places) for side in ("in", "out") for k, v in was[side].items() if k not in ("sales", "wear", "interest")}}
 
 
 def money(v, b):
@@ -253,7 +273,8 @@ def choose_look(slug, b_ok):
 
 # ---------------------------------------------------------------- words
 SAY = {"goods": ("spends", "on materials and goods"), "running": ("spends", "on other running costs"), "staff": ("spends", "on staff"),
-       "wear": ("spends", "on depreciation and interest"), "tax": ("pays", "in tax"), "oneoff": ("spends", "on one-offs"),
+       "wear": ("spends", "on depreciation and interest"), "interest": ("spends", "on interest"),
+       "tax": ("pays", "in tax"), "oneoff": ("spends", "on one-offs"),
        "profit": ("keeps", "as profit"), "operating": ("keeps", "as operating profit")}
 
 
@@ -265,8 +286,8 @@ def own_title(name, point, b, width):
     """the code's own headline: always true, never fancy"""
     v = money({**b["in"], **b["out"]}[point], b)
     verb, where = SAY.get(point, ("", ""))
-    if point == "wear" and band_name(point, b) != NAMES[point]:
-        where = "on depreciation, interest, etc."
+    if point in ("wear", "interest") and band_name(point, b) != NAMES[point]:
+        where = "on " + band_name(point, b).lower()
     text = f"{name} loses {v} for every ₹100 that comes in" if point == "loss" else f"{name} {verb} {v} of every ₹100 {where}"
     return wrap(text, width)
 
@@ -427,7 +448,7 @@ def spec_a(slug, f, b, point, w, scale):
             [{"from": "hub", "to": k, "value": v} for k, v in b["out"].items()]
     s.update(scale=scale, nodes=nodes, links=links,
              title={"text": "\n".join(map(esc, w["title"])), "x": 44, "y": 204 if len(w["title"]) == 2 else 161},
-             subtitle={"text": esc(f"Where every ₹100 went · {short(f['name'])}, {f['pack']['basis']}, {f['pack']['latest']} quarter"),
+             subtitle={"text": esc(f"Where every ₹100 went · {titled(f['name'])}, {f['pack']['basis']}, {f['pack']['latest']} quarter"),
                        "x": 44, "y": 293},
              footer={"takeaway": takeaway(point, b), "source": esc(source_line(f)), "x": 44, "y": 1028})
     return s
@@ -456,7 +477,7 @@ def spec_b(slug, f, b, point, w, scale, start=46, end=664):
     s.update(scale=scale, nodes=[top, hub, *ends], columns=list(cols.values()),
              links=[{"from": "sales", "to": "hub", "value": 100}] + [{"from": "hub", "to": k, "value": v} for k, v in b["out"].items()],
              title={"text": "\n".join(head), "x": 44, "y": 150 if three else 190, "o": {"s": 48, "lh": 0.98}, "hlFrom": 58, "hlTo": 92},
-             subtitle={"text": esc(f"{short(f['name'])}, {f['pack']['basis']}, {f['pack']['latest']} quarter") +
+             subtitle={"text": esc(f"{titled(f['name'])}, {f['pack']['basis']}, {f['pack']['latest']} quarter") +
                        "\nOperating profit = before depreciation, interest and tax", "x": 44, "y": 306 if three else 300},
              footer={"takeaway": takeaway(point, b), "source": esc(source_line(f)), "x": 44, "y": 1032, "sourceDy": 33})
     return s

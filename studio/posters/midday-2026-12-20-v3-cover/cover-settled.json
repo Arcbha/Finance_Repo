@@ -1,0 +1,196 @@
+{
+ "options": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "Many hands, one cloth",
+   "idea": "A dense crowd of ordinary Indians holds one enormous tangerine cloth over their heads. The cloth is the market they share, and the crowd is the news: 14 crore registered investors.",
+   "beats": "The big claim reads first on empty aqua. The eye drops to the tangerine cloth, then to the many different faces and hands holding it up.",
+   "alt": "Illustration of a packed crowd of Indian men and women of different ages holding one huge tangerine cloth above their heads under a flat aqua sky.",
+   "art": {
+    "prompt": "Flat bold editorial illustration, vertical 4:5. The upper 62 percent of the frame is completely empty, flat, clear aqua sky with no clouds and no objects. In the lower 38 percent, a dense crowd of ordinary Indian people, men and women, mostly young adults with a few older people, seen from the chest up and facing us, all raise their hands to hold up one single enormous plain tangerine cloth. The cloth stretches across almost the full width just above their heads in one broad soft billow with a few large simple folds, its top edge staying below the empty sky area. Varied simplified expressive faces, varied hair, glasses, a turban, a headscarf, clothes in plum, deep green, white and dark aubergine. Thick confident dark contours, hard-edged colour blocks, light screenprint grain, even midday light, no gradients. Fictional people only, no text, no letters, no logos, no flags, no emblems.",
+    "ref": [
+     "studio/editor-assets/midday-2026-12-20-v3/taste-20261130-173110-shots-26-01.jpg"
+    ],
+    "size": "1280x1600",
+    "position": "50% 100%",
+    "shift": 12
+   },
+   "label": {
+    "text": "20 December · Midday",
+    "x": 60,
+    "y": 132,
+    "size": 28,
+    "w": 336,
+    "ink": "black"
+   },
+   "claim": {
+    "lines": [
+     "NSE *crosses*",
+     "14 crore",
+     "investors"
+    ],
+    "x": 60,
+    "y": 197,
+    "w": 920,
+    "size": 132,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "One crore people joined in eight months.",
+     "Each is registered to trade shares."
+    ],
+    "x": 60,
+    "y": 625,
+    "w": 920,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Flat, bold-contour editorial illustration with screenprint grain",
+     "kept": "The bookmark's packed crowd of simplified faces and its hard colour blocking",
+     "fresh": "The faces become one crowd doing one shared action, under a large empty aqua field, in a new palette"
+    },
+    "artwork": {
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
+     ],
+     "chose": null,
+     "why": "The closest fits are 20261130-173110-shots-26 (many faces) and 20261128-191440-shots-43 (commuters). Both fill the frame edge to edge, so the claim would sit on faces, and neither shows people sharing one thing. The first works better as taste.",
+     "taste": {
+      "from": "20261130-173110-shots-26",
+      "took": "The crowd of flat, bold, simplified faces and the hard colour blocks; not its yellow ground or its layout"
+     }
+    }
+   },
+   "motion": {
+    "action": "The huge tangerine cloth slowly swells upward in the crowd's raised hands and settles back into its soft folds, in one smooth, steady, repeating breath.",
+    "still": "The aqua sky, all the text fields and the people's faces stay still; the cloth stays below the words."
+   },
+   "echo": {
+    "element": "The huge tangerine cloth and the crowd holding it",
+    "s3": "Seen from the side, a young woman at the middle pulls the cloth taut between older and younger holders."
+   }
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "The register fills up",
+   "idea": "A thick investor register lies open, its pages tiled with passport-style portraits. One large page is lifting, so the book reads as a list of people that keeps growing.",
+   "beats": "The claim reads first on the clear backdrop. Then comes the open register, then the surprise that every entry on its pages is a person.",
+   "alt": "Studio photograph of a thick open register with a tangerine cover, its pages covered in rows of small passport-style portraits and one large page curling upward.",
+   "art": {
+    "prompt": "Real studio still-life photograph, vertical 4:5. The upper 50 percent of the frame is an empty seamless pale aqua backdrop. In the lower half, one very thick oversized open register book with a tangerine cloth cover lies on a pale aqua surface, seen from the front and slightly above, filling almost the full width. Its white pages are tiled with neat rows of small passport-style portrait photographs of many different fictional Indian adults, mostly young, on plain plum, green and white backgrounds. One large right-hand page is lifted in a graceful curve, staying within the lower half of the frame. Soft even daylight, crisp paper texture, gentle contact shadow, sharp focus. Fictional people only, no text, no letters, no numbers, no logos, no stamps.",
+    "ref": [],
+    "size": "1280x1600",
+    "position": "50% 100%",
+    "shift": 24
+   },
+   "label": {
+    "text": "20 December · Midday",
+    "x": 60,
+    "y": 132,
+    "size": 28,
+    "w": 336
+   },
+   "claim": {
+    "lines": [
+     "NSE *crosses*",
+     "14 crore investors"
+    ],
+    "x": 60,
+    "y": 197,
+    "w": 920,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "One crore people joined in eight months.",
+     "The base is 3.5 times its end-FY21 size."
+    ],
+    "x": 60,
+    "y": 421,
+    "w": 920,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Studio still-life photograph",
+     "kept": "One bold object on a clean, single-colour backdrop",
+     "fresh": "A register whose entries are faces, so the count is shown as people"
+    },
+    "artwork": {
+     "offered": [
+      "20261130-173110-shots-26",
+      "20261128-191440-shots-43",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-27"
+     ],
+     "chose": null,
+     "why": "This is the photographic option. The offered pictures nearest to the subject are illustrations or abstract patterns, and none shows a register or a count of people.",
+     "taste": {
+      "from": "20261130-173110-shots-04",
+      "took": "A single object shown large on one flat, bright colour"
+     }
+    }
+   },
+   "motion": {
+    "action": "The one large lifted page of the register slowly rises a little higher and sinks back in its curve, in a smooth, steady, repeating wave.",
+    "still": "The backdrop, the text fields, the book's cover and all the other pages stay still."
+   },
+   "echo": {
+    "element": "The open register with the tangerine cover",
+    "s3": "Stands upright, opened at its exact middle page, where one large portrait of a young adult looks out."
+   }
+  }
+ ],
+ "chosen": "a",
+ "why": "Option a shows the news at a glance: a great many people holding one thing together. It has the larger claim, a clear empty field for the type and one big, simple cloth movement. Option c is a sound literal backup, but its small portraits are harder to read on a phone and riskier to render cleanly."
+}

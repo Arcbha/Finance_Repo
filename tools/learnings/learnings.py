@@ -38,7 +38,7 @@ FROM = {                                                        # status: the st
     **{j: ("SUBMITTED", "REVIEWED", "REOPENED", *JUDGED) for j in JUDGED},
     "IMPLEMENTED": ("ACCEPTED", "ADAPTED", "IMPLEMENTED"),       # again: a later measured outcome
     "VERIFIED": ("IMPLEMENTED",),
-    "CLOSED": ("VERIFIED", "REJECTED"),
+    "CLOSED": ("VERIFIED", "REJECTED", "ACCEPTED"),              # ACCEPTED: advice with nothing to build, closed by Account 1 only
     "REOPENED": ("IMPLEMENTED", "VERIFIED", "CLOSED"),
 }
 A1_STATUS, A2_STATUS = ("REVIEWED", *JUDGED, "IMPLEMENTED", "CLOSED"), ("VERIFIED", "REOPENED")
@@ -526,7 +526,8 @@ def check(repo, who="account-1", now=None):
             settle += bool(settled(top, fid, now))
             why = needs_look(top, fid, who, now) if ID.fullmatch(fid) and len(fid) <= MAX_ID else None
             if why:
-                look.append({"id": fid, "key": key_of(top, fid), "why": why, "since": events(top, fid)[-1]["at"]})
+                look.append({"id": fid, "key": key_of(top, fid), "why": why, "priority": parse((top / "findings" / f"{fid}.md").read_text(encoding="utf-8"))[0].get("severity"),
+                             "since": events(top, fid)[-1]["at"]})
         except (Refused, ValueError, KeyError, IndexError, TypeError):
             pass                                    # listed under problems
     for tid in findings(top, "assignments") if who == "account-2" else ():

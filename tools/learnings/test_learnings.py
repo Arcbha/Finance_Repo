@@ -69,7 +69,7 @@ def test_round_trip_only_new_or_changed_needs_a_look(branch):
     patch = branch / "fix.patch"
     patch.write_text("--- a\n+++ b\n")
     fid, key = L.submit(draft(branch), {"patches": [patch]})
-    assert L.check(fresh(branch)) == {"look": [{"id": fid, "key": key, "why": "new", "since": L.events(fresh(branch) / "learnings", fid)[0]["at"]}], "settle": 0, "problems": []}
+    assert L.check(fresh(branch)) == {"look": [{"id": fid, "key": key, "why": "new", "priority": "P1", "since": L.events(fresh(branch) / "learnings", fid)[0]["at"]}], "settle": 0, "problems": []}
     L.decide(fid, key, "ACCEPTED", "reproduced", pr="700")
     repo = fresh(branch)
     assert L.check(repo) == {"look": [], "settle": 0, "problems": []}
@@ -155,6 +155,14 @@ def test_steps_cannot_be_skipped(branch):
               lambda: L.verify(fid, "REOPENED", "aaaaaaa", "all of it looks bad now")):
         with pytest.raises(L.Refused):
             f()
+
+
+def test_accepted_advice_with_nothing_to_build_can_be_closed(branch):
+    fid, key = L.submit(draft(branch))
+    L.decide(fid, key, "ACCEPTED", "agreed, nothing to build")
+    assert L.tidy() == []
+    L.decide(fid, key, "CLOSED", "no change to the code needed")
+    assert L.status(fresh(branch) / "learnings", fid) == "CLOSED"
 
 
 def test_a_handled_finding_is_neither_edited_nor_reported_again(branch):
@@ -252,6 +260,16 @@ def test_the_notice_is_sent_once_and_quotes_nothing():
     assert notify.comment(c, set(text.split())) == ""
     c["look"][0]["key"] = "k2"
     assert "k2" in notify.comment(c, set(text.split()))
+
+
+def test_notices_are_gathered_for_three_hours_unless_urgent():
+    now = dt.datetime(2026, 12, 26, 12, tzinfo=dt.timezone.utc)
+    ago = lambda **k: now - dt.timedelta(**k)
+    row = {"id": "A2-20261225-x", "key": "k1", "why": "new", "since": "t", "priority": "P1"}
+    say = lambda last, seen=(), problems=(), **k: bool(notify.comment({"look": [{**row, **k}], "problems": list(problems)}, set(seen), last, now))
+    assert say(None) and say(ago(hours=3)) and not say(ago(hours=1))
+    assert say(ago(hours=1), priority="P0") and say(ago(hours=1), problems=[{"path": "a", "why": "b"}])
+    assert not say(ago(hours=1), seen=["A2-20261225-x@k1@new@t"], priority="P0")
 
 
 def test_no_workflow_starts_on_a_learnings_commit():

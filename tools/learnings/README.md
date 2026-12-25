@@ -25,7 +25,7 @@ Findings are named `A2-…`, assignments `A1-…`. Account 1 alone changes produ
 | ACCEPTED, ADAPTED, DEFERRED, REJECTED | Account 1, `decide` | a reason |
 | IMPLEMENTED | Account 1, `decide` | the merged pull request |
 | VERIFIED | Account 2, `verify --result pass` | the commit of main it was checked on, and what was seen |
-| CLOSED | the check, by rule | VERIFIED, or REJECTED for a week without new evidence |
+| CLOSED | the check, by rule, or Account 1 | VERIFIED, or REJECTED for a week without new evidence. Account 1 closes accepted advice that needs no change to the code |
 | REOPENED | Account 2, `verify --result fail` or `reopen` | new evidence, from a commit of main not judged before |
 | WITHDRAWN | Account 2, `withdraw` | |
 
@@ -91,8 +91,8 @@ once as a stranger would. A key that did get out must be replaced at once; delet
 
 ## Account 1: when a finding arrives
 
-`learnings-check.yml` compares the branch with the decisions, with no model, and comments on the learnings pull request once per new
-version of a finding. Only that wakes a session.
+`learnings-check.yml` compares the branch with the decisions, with no model, and comments on pull request 680 once per new
+version of a finding: at most every three hours, at once for a P0 or a safety problem. Only that wakes a session.
 
 1. `python3 tools/learnings/learnings.py check`, then `show <ID>` for each one listed. After an earlier decision `show` prints only what changed.
    Never read the other findings.

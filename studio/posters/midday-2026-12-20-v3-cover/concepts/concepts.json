@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "Many hands, one cloth",
+   "idea": "A dense crowd of ordinary Indians holds one enormous tangerine cloth over their heads. The cloth is the market they share, and the crowd is the news: 14 crore registered investors.",
+   "beats": "The big claim reads first on empty aqua. The eye drops to the tangerine cloth, then to the many different faces and hands holding it up.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-20-v3-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-20-v3-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The register fills up",
+   "idea": "A thick investor register lies open, its pages tiled with passport-style portraits. One large page is lifting, so the book reads as a list of people that keeps growing.",
+   "beats": "The claim reads first on the clear backdrop. Then comes the open register, then the surprise that every entry on its pages is a person.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-20-v3-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-20-v3-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "Option a shows the news at a glance: a great many people holding one thing together. It has the larger claim, a clear empty field for the type and one big, simple cloth movement. Option c is a sound literal backup, but its small portraits are harder to read on a phone and riskier to render cleanly."
+}

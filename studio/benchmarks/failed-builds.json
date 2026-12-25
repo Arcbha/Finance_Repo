@@ -1120,6 +1120,26 @@
    "cause": "✗ preflight (financial): slide 1: numbers outside fact ['₹3'] — fix the copy or the facts; nothing was rendered; dry run evening-2026-12-21-v5: 1 problem(s) before any picture is bought · 60 s · 0 bou",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261225-232020-midday-2026-12-20-v3",
+   "slug": "midday-2026-12-20-v3",
+   "at": "2026-12-25T23:45:38+05:30",
+   "stage": "plan",
+   "commit": "0e16b1492dd8b5cbacde0189d63ef95aa5b3dda0",
+   "cause": "FAIL coordinator midday-2026-12-20-v3: 2 call(s), 2 problem(s) left — fix these lines only:; ✗ slide 2: numbers not in fact `F01`: ['8'] — print only numbers that fact holds; ✗ house style: deep: a se",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261225-232021-postmarket-2026-12-16-v2",
+   "slug": "postmarket-2026-12-16-v2",
+   "at": "2026-12-25T23:52:23+05:30",
+   "stage": "review",
+   "commit": "529e2bedc1d5a1365b5791f42021f06eb68a72ef",
+   "cause": "slide 4 · desk: Add that oil and US bond yields rose, and explain what 2036 means.; slide 4: ‘India's 2036 government bond’ — The slide never says what 2036 refers to, so I had to guess it is the ye",
+   "outage": false,
+   "testable": true
   }
  ]
 }
