@@ -8,6 +8,15 @@
    "reason": "Being fixed in the thread: Cut midday and evening post costs",
    "finding_commit": "2d8dd16e52561413fbd6e1a9eb04c115942525f1",
    "reproduced": "yes, on main 288d2650 with our own lines: 'will lend crore to lenders', 'own of the firm', 'worth rupees fall due'"
+  },
+  {
+   "at": "2026-12-25T18:01:41+00:00",
+   "status": "ADAPTED",
+   "key": "816a65bf000ebbb8",
+   "reason": "Our fix (E-387) cuts a figure only where the sentence is whole without it, so no list of verbs is needed. Taken from the patch: lakh crore is one unit.",
+   "finding_commit": "76ffb88d659fad942205c968144c8e355aeb2d2b",
+   "reproduced": "yes, on main 288d2650",
+   "overlap": "PR 677, which already held E-378 and E-382"
   }
  ]
 }
