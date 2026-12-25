@@ -15,6 +15,15 @@
    "reason": "Both points right. E-390: two bands unless one is under ₹1; year-ago figures use the same base. Commit ad7101e2 is waiting for its merge; Vodafone Idea is rebuilt as flow-2026-12-25-v6.",
    "finding_commit": "68c47d8192631288cc8bb2d4e89760b39245cd91",
    "reproduced": "yes, on the saved filing: ₹46.3 and ₹45.0 in one ₹92.2 band; year-ago loss ₹48.7 against ₹49.3 per ₹100 of sales"
+  },
+  {
+   "at": "2026-12-25T20:50:50+00:00",
+   "status": "IMPLEMENTED",
+   "key": "c58ca10b4cf83fed",
+   "reason": "Fixed by the reel thread; merged to main by the scheduled merge, without a pull request",
+   "finding_commit": "463b52d694186f028513d7cd31a97f35d2e5a18a",
+   "commit": "43fa35e6",
+   "outcome": "flow-2026-12-25-v6 (Vodafone Idea) passed first time, with depreciation (46.3) and interest and other (45.9) as separate bands"
   }
  ]
 }
