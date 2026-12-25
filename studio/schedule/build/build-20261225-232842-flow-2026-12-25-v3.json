@@ -4,7 +4,10 @@
   "note": "TEST BUILD, not for publishing: fresh reel 2, the loss behind this month's bank funding and tariff news",
   "company": "Vodafone Idea",
   "added": "2026-12-25T23:28:42+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
-  "prefer": "main"
+  "prefer": "main",
+  "started": "2026-12-25T23:59:59+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
