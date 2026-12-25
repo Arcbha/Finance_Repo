@@ -1,7 +1,8 @@
 {
  "counts": {
   "full": 2,
-  "reuse": 1
+  "reuse": 1,
+  "changed": 4
  },
  "decisions": [
   {
@@ -34,6 +35,56 @@
    "action": "reuse",
    "why": "nothing changed since the review of 2026-12-25T03:57",
    "slides": []
+  },
+  {
+   "at": "2026-12-25T13:16:28+00:00",
+   "req": "build-20261225-183827-midday-2026-12-19-v2",
+   "attempt": "51790037617.1",
+   "action": "changed",
+   "why": "slides 1, 2, 3, 4, 5, 6, 7 changed since the last look; 4, 6, 7 in its own words",
+   "slides": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "own": [
+    4,
+    6,
+    7
+   ]
+  },
+  {
+   "at": "2026-12-25T13:18:02+00:00",
+   "req": "build-20261225-183827-midday-2026-12-19-v2",
+   "attempt": "51790037617.1",
+   "action": "changed",
+   "why": "slides 3, 5 changed since the last look",
+   "slides": [
+    3,
+    5
+   ]
+  },
+  {
+   "at": "2026-12-25T13:19:33+00:00",
+   "req": "build-20261225-183827-midday-2026-12-19-v2",
+   "attempt": "51790037617.1",
+   "action": "changed",
+   "why": "slides 3, 5 changed since the last look",
+   "slides": [
+    3,
+    5
+   ]
+  },
+  {
+   "at": "2026-12-25T13:21:06+00:00",
+   "req": "build-20261225-183827-midday-2026-12-19-v2",
+   "attempt": "51790037617.1",
+   "action": "changed",
+   "why": "slides 3 changed since the last look",
+   "slides": [
+    3
+   ]
   }
  ],
  "looks": [
@@ -113,6 +164,106 @@
      "what": "desk: 30% has no confirmed fact: remove it"
     }
    ]
+  },
+  {
+   "at": "2026-12-25T13:17:04+00:00",
+   "req": "build-20261225-183827-midday-2026-12-19-v2",
+   "attempt": "51790037617.1",
+   "action": "changed",
+   "slides": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "engine": "e0d3cad3fac8",
+   "files": {
+    "01.mp4": "f3985310fb99227febb13c2ac236ee6e15aed191dac7d451d634bd3d6d201bbb",
+    "02.png": "70a9b6a5ed02e26748915552b3bbf4f6cf242e2d1c67942e592c7358bd74f1d1",
+    "03.png": "55b78fb181446eac9d32f3508cffbcb3ba5b808762d67c1c05e59f6080829164",
+    "04.png": "7b0c56d1df0fdbf6fc3b43e913673b362166f10999544fc876eae71b397e0a01",
+    "05.png": "50dc1e303da0d807d80737a70f4409bca6d9aa4acffa2fd9ceb309f3010ce203",
+    "06.png": "660ae74b25c270a729bc7f2a7213b55c6f01f3c1f18e527743ed51cad548ded0",
+    "07.png": "3aac29ae974636de7319108443c83869df3361a055a5f0981162880382e3aa04",
+    "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"
+   },
+   "blocking": [
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: Name Vedanta Limited in full, replace 'that June day' with the listing date, and date the fall to 2026."
+    },
+    {
+     "id": "s5-copy-desk",
+     "slide": 5,
+     "what": "desk: Remove the misleading company-capital explanation; an investor's limit is unrelated to how many shares a company may issue."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T13:18:31+00:00",
+   "req": "build-20261225-183827-midday-2026-12-19-v2",
+   "attempt": "51790037617.1",
+   "action": "changed",
+   "slides": [
+    3,
+    5
+   ],
+   "engine": "e0d3cad3fac8",
+   "files": {
+    "01.mp4": "f3985310fb99227febb13c2ac236ee6e15aed191dac7d451d634bd3d6d201bbb",
+    "02.png": "70a9b6a5ed02e26748915552b3bbf4f6cf242e2d1c67942e592c7358bd74f1d1",
+    "03.png": "7543efda0b541be569f43dbf034a4b203ef84a3e34b2c4048f9e0c70b3e9c35f",
+    "04.png": "7b0c56d1df0fdbf6fc3b43e913673b362166f10999544fc876eae71b397e0a01",
+    "05.png": "510da736031ea7b7727edebb5ad955eb156233de209ef89962cf886bdfa33c8b",
+    "06.png": "660ae74b25c270a729bc7f2a7213b55c6f01f3c1f18e527743ed51cad548ded0",
+    "07.png": "3aac29ae974636de7319108443c83869df3361a055a5f0981162880382e3aa04",
+    "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"
+   },
+   "blocking": []
+  },
+  {
+   "at": "2026-12-25T13:20:04+00:00",
+   "req": "build-20261225-183827-midday-2026-12-19-v2",
+   "attempt": "51790037617.1",
+   "action": "changed",
+   "slides": [
+    3,
+    5
+   ],
+   "engine": "e0d3cad3fac8",
+   "files": {
+    "01.mp4": "f3985310fb99227febb13c2ac236ee6e15aed191dac7d451d634bd3d6d201bbb",
+    "02.png": "70a9b6a5ed02e26748915552b3bbf4f6cf242e2d1c67942e592c7358bd74f1d1",
+    "03.png": "11a39dd0ae13c75178862e9f1c1c95281ede484e1fbaab06a338ff86530adcce",
+    "04.png": "7b0c56d1df0fdbf6fc3b43e913673b362166f10999544fc876eae71b397e0a01",
+    "05.png": "c51f43efcc5adae25278329aea7a1ec381f0346441edaca0fc4f8f7235d2477e",
+    "06.png": "660ae74b25c270a729bc7f2a7213b55c6f01f3c1f18e527743ed51cad548ded0",
+    "07.png": "3aac29ae974636de7319108443c83869df3361a055a5f0981162880382e3aa04",
+    "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"
+   },
+   "blocking": []
+  },
+  {
+   "at": "2026-12-25T13:21:31+00:00",
+   "req": "build-20261225-183827-midday-2026-12-19-v2",
+   "attempt": "51790037617.1",
+   "action": "changed",
+   "slides": [
+    3
+   ],
+   "engine": "e0d3cad3fac8",
+   "files": {
+    "01.mp4": "f3985310fb99227febb13c2ac236ee6e15aed191dac7d451d634bd3d6d201bbb",
+    "02.png": "70a9b6a5ed02e26748915552b3bbf4f6cf242e2d1c67942e592c7358bd74f1d1",
+    "03.png": "aceac033d624904a3c9dcd775cabb30179ae73d533e5e384b0e715ca97bb7260",
+    "04.png": "7b0c56d1df0fdbf6fc3b43e913673b362166f10999544fc876eae71b397e0a01",
+    "05.png": "c51f43efcc5adae25278329aea7a1ec381f0346441edaca0fc4f8f7235d2477e",
+    "06.png": "660ae74b25c270a729bc7f2a7213b55c6f01f3c1f18e527743ed51cad548ded0",
+    "07.png": "3aac29ae974636de7319108443c83869df3361a055a5f0981162880382e3aa04",
+    "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"
+   },
+   "blocking": []
   }
  ],
  "rounds": [
@@ -173,6 +324,75 @@
     "03.png": "911c6121f8cca6908e4f113af055a74f1ed71bd0aa0aba632a5557d504a617ff",
     "04.png": "7b0c56d1df0fdbf6fc3b43e913673b362166f10999544fc876eae71b397e0a01",
     "05.png": "550ae769cbea452975510364e0104d166b94831c53c15ed17c21f608b64fcf06",
+    "06.png": "660ae74b25c270a729bc7f2a7213b55c6f01f3c1f18e527743ed51cad548ded0",
+    "07.png": "3aac29ae974636de7319108443c83869df3361a055a5f0981162880382e3aa04",
+    "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"
+   }
+  },
+  {
+   "at": "2026-12-25T13:18:01+00:00",
+   "req": "build-20261225-183827-midday-2026-12-19-v2",
+   "attempt": "51790037617.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: rows rewritten in the review's own words",
+    "slide 3: dek, copy rewritten in the review's own words",
+    "slide 5: copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "f3985310fb99227febb13c2ac236ee6e15aed191dac7d451d634bd3d6d201bbb",
+    "02.png": "70a9b6a5ed02e26748915552b3bbf4f6cf242e2d1c67942e592c7358bd74f1d1",
+    "03.png": "7543efda0b541be569f43dbf034a4b203ef84a3e34b2c4048f9e0c70b3e9c35f",
+    "04.png": "7b0c56d1df0fdbf6fc3b43e913673b362166f10999544fc876eae71b397e0a01",
+    "05.png": "510da736031ea7b7727edebb5ad955eb156233de209ef89962cf886bdfa33c8b",
+    "06.png": "660ae74b25c270a729bc7f2a7213b55c6f01f3c1f18e527743ed51cad548ded0",
+    "07.png": "3aac29ae974636de7319108443c83869df3361a055a5f0981162880382e3aa04",
+    "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"
+   }
+  },
+  {
+   "at": "2026-12-25T13:19:33+00:00",
+   "req": "build-20261225-183827-midday-2026-12-19-v2",
+   "attempt": "51790037617.1",
+   "stage": "review",
+   "fixed": [
+    "slide 3: the follow line in its plain form; dek rewritten in the review's own words",
+    "slide 2: rows rewritten in the review's own words",
+    "slide 5: copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "f3985310fb99227febb13c2ac236ee6e15aed191dac7d451d634bd3d6d201bbb",
+    "02.png": "70a9b6a5ed02e26748915552b3bbf4f6cf242e2d1c67942e592c7358bd74f1d1",
+    "03.png": "11a39dd0ae13c75178862e9f1c1c95281ede484e1fbaab06a338ff86530adcce",
+    "04.png": "7b0c56d1df0fdbf6fc3b43e913673b362166f10999544fc876eae71b397e0a01",
+    "05.png": "c51f43efcc5adae25278329aea7a1ec381f0346441edaca0fc4f8f7235d2477e",
+    "06.png": "660ae74b25c270a729bc7f2a7213b55c6f01f3c1f18e527743ed51cad548ded0",
+    "07.png": "3aac29ae974636de7319108443c83869df3361a055a5f0981162880382e3aa04",
+    "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"
+   }
+  },
+  {
+   "at": "2026-12-25T13:21:06+00:00",
+   "req": "build-20261225-183827-midday-2026-12-19-v2",
+   "attempt": "51790037617.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: rows rewritten in the review's own words",
+    "slide 3: dek rewritten in the review's own words",
+    "slide 5: copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "f3985310fb99227febb13c2ac236ee6e15aed191dac7d451d634bd3d6d201bbb",
+    "02.png": "70a9b6a5ed02e26748915552b3bbf4f6cf242e2d1c67942e592c7358bd74f1d1",
+    "03.png": "aceac033d624904a3c9dcd775cabb30179ae73d533e5e384b0e715ca97bb7260",
+    "04.png": "7b0c56d1df0fdbf6fc3b43e913673b362166f10999544fc876eae71b397e0a01",
+    "05.png": "c51f43efcc5adae25278329aea7a1ec381f0346441edaca0fc4f8f7235d2477e",
     "06.png": "660ae74b25c270a729bc7f2a7213b55c6f01f3c1f18e527743ed51cad548ded0",
     "07.png": "3aac29ae974636de7319108443c83869df3361a055a5f0981162880382e3aa04",
     "08.png": "8a6c7682f9f84443a2e7099e523051989e01da47abf9c8e8b50243fa8be83de7"

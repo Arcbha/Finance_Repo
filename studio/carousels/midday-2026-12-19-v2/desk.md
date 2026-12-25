@@ -38,3 +38,49 @@ Why: Slide 3 reads as a 33% fall on listing day, and slide 6's percentage confli
 Cold read: FAIL — 12 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 4 fixes
+
+## Final · combined review (2026-12-25T13:17:03+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 30e81bbc9fe63de4
+
+- Fix slide 3: Name Vedanta Limited in full, replace 'that June day' with the listing date, and date the fall to 2026.
+- Fix slide 5: Remove the misleading company-capital explanation; an investor's limit is unrelated to how many shares a company may issue.
+
+Why: Slide 3 has an undated 'that June day' and a shortened company name, and slide 5's definition misleads.
+Cold read: FAIL — 5 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 3 fixes
+
+## Final · combined review (2026-12-25T13:18:31+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: eeaf5181b30f5338
+
+
+Why: Figures, dates and names match the pack, and the last review's requests are settled.
+Cold read: FAIL — 4 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-25T13:20:04+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 3da9c8f4193d08c4
+
+
+Why: Figures and dates on slides 3 and 5 match the pack; the two additions only help newcomers.
+Cold read: FAIL — 2 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-25T13:21:31+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: c8ecfb04fecfcbb9
+
+
+Why: Slide 3's figures, dates and names match the pack, with no hype, advice or source named.
+Cold read: FAIL — 3 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
