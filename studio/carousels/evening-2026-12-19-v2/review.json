@@ -1,0 +1,36 @@
+{
+ "slug": "evening-2026-12-19-v2",
+ "export": "554229547bae3409",
+ "defects": [
+  {
+   "slide": 4,
+   "area": "repeat",
+   "what": "BSE and NSE through the stock market told on slides [4, 4]: The body repeats the headline's point about buying through stock exchanges, adding only the exchange names."
+  },
+  {
+   "slide": 6,
+   "area": "reader",
+   "what": "“On 18 December, shareholders’ shares fell 0.51% vs the previous close of ₹313.”: \"Shareholders’ shares\" is odd wording, and I had to guess it simply means the Patanjali Foods share price."
+  },
+  {
+   "slide": 6,
+   "area": "reader",
+   "what": "“The company cited volatility and a share price decline for the hold.”: \"The hold\" can read as holding shares, so I had to link it back to slide 1 to see it means the buyback pause. It also sits right after a small 0.51% fall, which may or may not be the decline meant."
+  },
+  {
+   "slide": 6,
+   "area": "repeat",
+   "what": "previous close of ₹313 told on slides [6, 6]: \"Measured against Thursday’s close\" says again that the fall is against the previous close."
+  },
+  {
+   "slide": 7,
+   "area": "reader",
+   "what": "“Patanjali Foods had to spend at least ₹723.75 crore”: \"Had to\" does not say under which rule or commitment, or whether this still applies now that the buyback is paused."
+  },
+  {
+   "slide": 7,
+   "area": "reader",
+   "what": "“At least ₹386 crore, or 40%, was due in the first half of the buyback period.”: It does not say what the 40% is of: the ₹965-crore maximum or the ₹723.75-crore minimum."
+  }
+ ]
+}

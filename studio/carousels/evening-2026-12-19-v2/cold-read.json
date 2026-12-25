@@ -1,0 +1,230 @@
+{
+  "export": "554229547bae3409849bc81c7fb0dd2eaf0c20441c8b7ea12474ce6a0d7cd610",
+  "reader": "sonnet",
+  "at": "2026-12-25T20:22:40+00:00",
+  "what": "Patanjali Foods put its planned buyback of up to ₹965 crore on hold and says it will revisit the terms.",
+  "why": "The company cited market volatility and a fall in its share price.",
+  "soWhat": "As a shareholder I can't count on this buyback, at up to ₹400 a share, for now, and should wait for revised terms.",
+  "score": 3,
+  "confusions": [
+    {
+      "slide": 6,
+      "line": "On 18 December, shareholders’ shares fell 0.51% vs the previous close of ₹313.",
+      "why": "\"Shareholders’ shares\" is odd wording, and I had to guess it simply means the Patanjali Foods share price."
+    },
+    {
+      "slide": 6,
+      "line": "The company cited volatility and a share price decline for the hold.",
+      "why": "\"The hold\" can read as holding shares, so I had to link it back to slide 1 to see it means the buyback pause. It also sits right after a small 0.51% fall, which may or may not be the decline meant."
+    },
+    {
+      "slide": 7,
+      "line": "Patanjali Foods had to spend at least ₹723.75 crore",
+      "why": "\"Had to\" does not say under which rule or commitment, or whether this still applies now that the buyback is paused."
+    },
+    {
+      "slide": 7,
+      "line": "At least ₹386 crore, or 40%, was due in the first half of the buyback period.",
+      "why": "It does not say what the 40% is of: the ₹965-crore maximum or the ₹723.75-crore minimum."
+    }
+  ],
+  "repeats": [
+    {
+      "slides": [
+        4,
+        4
+      ],
+      "figure": "BSE and NSE through the stock market",
+      "why": "The body repeats the headline's point about buying through stock exchanges, adding only the exchange names."
+    },
+    {
+      "slides": [
+        6,
+        6
+      ],
+      "figure": "previous close of ₹313",
+      "why": "\"Measured against Thursday’s close\" says again that the fall is against the previous close."
+    }
+  ],
+  "desk": {
+    "rule": "I checked facts hardest, and slide 6's 'weakness' blurred the confirmed reasons: volatility and a share price decline.",
+    "slide3": "A close crop of the cover's orange bag, now open, separates the share count text from the fully readable follow footer.",
+    "figures": [
+      {
+        "slide": 4,
+        "figure": "₹400 a share",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "₹311.40",
+        "fact": "F06",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "18 December (Friday)",
+        "fact": "F06",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "0.51%",
+        "fact": "F06",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "₹313",
+        "fact": "F06",
+        "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "₹723.75 crore",
+        "fact": "F05",
+        "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "75%",
+        "fact": "F05",
+        "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "₹386 crore",
+        "fact": "F05",
+        "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "40%",
+        "fact": "F05",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "₹965-crore",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "2.41 crore shares",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "2.22%",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "15 December",
+        "fact": "F03",
+        "ok": true
+      }
+    ],
+    "fixes": [],
+    "clearer": [
+      {
+        "slide": 4,
+        "set": {
+          "body": [
+            "In practice, the company would purchase shares on BSE and NSE like other buyers."
+          ]
+        }
+      },
+      {
+        "slide": 6,
+        "set": {
+          "dek": "For shareholders, Friday, 18 December brought a 0.51% fall from Thursday’s ₹313 close.",
+          "body": [
+            "The drop compares closing prices on the National Stock Exchange.",
+            "Patanjali Foods paused its plan to buy back shares, citing volatility and a share price decline."
+          ]
+        }
+      },
+      {
+        "slide": 7,
+        "set": {
+          "headline": "Patanjali Foods’ proposal required spending at least ₹723.75 crore",
+          "dek": "For shareholders: that was 75% of the proposed maximum buyback size.",
+          "body": [
+            "At least ₹386 crore, 40% of that maximum, was due in the buyback’s first half."
+          ]
+        }
+      }
+    ],
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Figures and dates match the pack; the remaining issues are wording clarity, covered under clearer."
+  },
+  "freshness": {
+    "elements": [
+      "large cloth tote bag hanging from a wall hook",
+      "three small seated people on a bench looking up at a giant object",
+      "painted illustration cover with headline top-left and side text column",
+      "looping video cover of a swelling bag",
+      "centred rectangular portrait photo above a name caption and headline",
+      "tight crop of the cover's bag as a middle picture band",
+      "headline and body over a full-width photo band at the foot",
+      "trading floor with rows of lit monitors",
+      "food factory worker loading a tray into an oven",
+      "photo band across the top over the headline",
+      "monitor with candlestick chart beside a glass of tea",
+      "still life of blank flour sacks, tins and grain bowls",
+      "large light-ground picture block paired with bold headline and detail text"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "The hanging bag, waiting bench and photo bands read as a distinct post beside recent ones."
+  },
+  "recheck": {
+    "slides": [
+      4,
+      6,
+      7
+    ],
+    "own": [
+      2,
+      3,
+      5,
+      8
+    ],
+    "first": "771cbe02d0551df2"
+  },
+  "files": {
+    "01.mp4": "15cd72e09c699f9ee0e03f6cb1f137db53cf4f58ad3ce3f0b81a4e69f13a7d88",
+    "02.png": "a2084669c4f063c8ad9a0d5b82c4599112f593da95028a1a941c6de05141a8fb",
+    "03.png": "5e5d236b2b6e9d34d73b85bfc1e848e7c1f90e40f5093387a38c692e3aad6869",
+    "04.png": "7a9dbc6eb899623c8179a5bef60287ef39246f149ded74685aa9a530bfd7323c",
+    "05.png": "df4aaf813c3d99a38fdfab30fb0fa8e73834f359a837f2048e6c72e1f4c9e3bd",
+    "06.png": "22c4d812832ddda30b1698937897112908cfb606db0b986748353dba927afd73",
+    "07.png": "1d0d4501bc55ba0a0a011250794072a21a699045eaee70eec4f8d1b273028827",
+    "08.png": "99a6f481662c356054169f66a79d3bd860e67db92d5887cd178d49812681e7f7"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "8d2a33f9068e8ca4",
+    "3": "b9924ef45598ca75",
+    "4": "8ca0b385fb2521a5",
+    "5": "2fead77074d83485",
+    "6": "ba61c49e14edcf19",
+    "7": "e7bcca84f9aade83",
+    "8": "33aac4605239155a"
+  },
+  "facts": {
+    "F01": "cdeb93a359eabda6",
+    "F02": "aadd5f735037903c",
+    "F03": "bd00a8785b386883",
+    "F05": "8dfdf9b73f7ba7e1",
+    "F06": "441e3262d2fb6fec",
+    "F09": "0572551d918e34ef"
+  },
+  "rules": 1
+}

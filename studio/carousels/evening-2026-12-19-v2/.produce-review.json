@@ -1,0 +1,26 @@
+{
+  "step": "review",
+  "status": "failed",
+  "problems": [
+    "slides [4, 4]: BSE and NSE through the stock market told twice",
+    "slides [6, 6]: previous close of ₹313 told twice",
+    "reader score 3 < 4"
+  ],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 39.8,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-19-v2/audit.txt": "e1ef94ed5f54fcf734cec8c7be3969407b1405cf357e0925add9784e2c5c7408"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-19-v2/desk.md": "951e1a8e5400aa44656290f37b37e7f724cf4a14b65ca65f488b02de3801fa48",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-19-v2/cold-read.json": "982b81bb381ef68159de72c867f2ee2a6a1a6fee4c19bf3550c16f6f0ada0fba"
+  },
+  "at": "2026-12-25T20:22:43+00:00",
+  "req": "build-20261226-002829-evening-2026-12-19-v2",
+  "attempt": "51840667590.1"
+}

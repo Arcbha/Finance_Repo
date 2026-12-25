@@ -125,8 +125,13 @@ def stem(w):
     return w
 
 
+# a band that names WHERE a picture sits ("a top picture band", "photo band above the headline") is a zone of the slide grammar, not a
+# streak or ribbon in the picture: placed() and the composition echo measure zones (E-336)
+ZONE = re.compile(r"\b((?:(?:top|upper|middle|lower|bottom|foot|full-width|wide)[- ](?:(?:picture|photo|image)[- ])?)|(?:picture|photo|image)[- ])(?:bands?|strips?)\b")
+
+
 def concepts(phrase):
-    ws = re.findall(r"[a-z][a-z\-]*", phrase.lower())
+    ws = re.findall(r"[a-z][a-z\-]*", ZONE.sub(r"\1zone", phrase.lower()))
     out = set()
     for w in ws:
         if w in STOP:
@@ -162,6 +167,7 @@ def ledger():
         L = {"version": 2, "elements": {}, "posts": {k: {"phrases": v.get("elements", [])} for k, v in L.get("posts", {}).items()}}
         for slug, v in L["posts"].items():
             v["elements"] = [match(L, ph, create=True)[0] for ph in v["phrases"]]
+    unzone(L)                                                 # E-336: idempotent, about 3 s the first time, then nothing to move
     return L
 
 
@@ -171,6 +177,9 @@ def match(L, phrase, create=False, force_new=False):
     best, score = None, 0.0
     if not force_new:
         for eid, e in L["elements"].items():
+            shape = anchor(e["name"])
+            if shape and shape not in c:                    # an element is its defining shape: a phrase that never names it is not it (E-336)
+                continue
             for alias in [e["name"]] + e.get("aliases", []):
                 ca = concepts(alias)
                 shared = sum(WEIGHT(x) for x in c & ca)
@@ -190,6 +199,29 @@ def match(L, phrase, create=False, force_new=False):
     return eid, "new element"
 
 
+def unzone(L):
+    """E-336, once: phrases merged into an element whose defining shape they never name (a picture band read as a streak, then a tanker
+    and a fuel nozzle merged into "speed streaks" through those aliases) are taken out and matched anew, all taken out first so they
+    can't merge back through each other; every post that recorded them follows. → the moves"""
+    out = []
+    for eid, e in L["elements"].items():
+        shape = anchor(e["name"])
+        if shape:
+            gone = [a for a in e.get("aliases", []) if shape not in concepts(a)]
+            e["aliases"] = [a for a in e.get("aliases", []) if a not in gone]
+            out += [(a, eid) for a in gone]
+    moves = []
+    for al, eid in out:
+        new, _ = match(L, al, create=True)
+        moves.append((al, eid, new))
+        e = L["elements"][eid]
+        for v in L["posts"].values():
+            if al in (v.get("phrases") or []) and eid in v.get("elements", []):
+                still = any(ph != al and ph in [e["name"], *e.get("aliases", [])] for ph in v["phrases"])
+                v["elements"] = list(dict.fromkeys([x for x in v["elements"] if x != eid or still] + [new]))
+    return moves
+
+
 def save(L):
     LEDGER.write_text(json.dumps(L, indent=1, ensure_ascii=False) + "\n")
 
@@ -198,15 +230,54 @@ def key(e):
     return re.sub(r"\s+", " ", e.strip().lower().rstrip("."))
 
 
+def own(L, p):
+    """the elements a post's own phrases were matched to (the name or an alias holds the phrase); a post with no phrases keeps its list"""
+    v = L["posts"].get(p, {})
+    said = set(v.get("phrases") or [])
+    if not said:
+        return list(v.get("elements", []))
+    return [e for e in v.get("elements", []) if said & {L["elements"].get(e, {}).get("name"), *L["elements"].get(e, {}).get("aliases", [])}]
+
+
+def window_ids(L, posts):
+    """the elements the given posts really used: their own, plus a shared-shape link only to an element another of them used itself.
+    E-336: the link used to reach every element in the ledger with the same defining shape, so ten phrases became about seventy
+    elements and one word ("band") made a post rest on shapes nobody had shown for weeks."""
+    mine = {p: own(L, p) for p in posts}
+    used = {e for ids in mine.values() for e in ids}
+
+    def named(p, e):                          # a saved link counts only where one of the post's own phrases names that shape
+        shape = anchor(L["elements"].get(e, {}).get("name", ""))
+        return bool(shape) and any(shape in concepts(ph) for ph in L["posts"].get(p, {}).get("phrases") or [])
+    return {p: list(dict.fromkeys(mine[p] + [e for e in L["posts"].get(p, {}).get("elements", []) if e in used and named(p, e)]))
+            for p in posts}
+
+
+# the slide grammar (E-101, FIRM since 14 Dec) puts every slide's words and picture in fixed zones and every cover moves: an element that
+# names only those (headline, dek, body, text card, picture band, video cover) is the house structure, not a look. Layout repeats are
+# judged by the gates "Layout rotation" and "Composition echo"; the element ledger rests what is IN the pictures (E-336)
+LAYOUT = set("headline headlines dek body text copy card cards zone rows row wordmark title kicker caption captions cover video loop looping "
+             "above below beneath over under across centred centered stacked block blocks paragraph list numbered bullets bullet line lines "
+             "serif sans type plain pale dark light ground grounds slide-number number numbers art stack content top-left top-right "
+             "bottom-left bottom-right".split())
+
+
+def pictured(L, eid):
+    e = L["elements"].get(eid, {})
+    plain = LAYOUT | GENERIC | SOFT | STOP
+    return any(c not in plain and not all(w in plain or stem(w) in plain or w.isdigit() for w in c.split("-"))
+               for c in concepts(e.get("name", "")))
+
+
 def resting(slug):
     """element id → [posts] for elements in ≥ REST_AT of the last WINDOW posts, plus the editor's flags (rest FLAG_REST posts)"""
     L = ledger()
     seen = {}
     rec = recent(slug, max(WINDOW, FLAG_REST))
-    for p in rec[-WINDOW:]:
-        for e in L["posts"].get(p, {}).get("elements", []):
+    for p, ids in window_ids(L, rec[-WINDOW:]).items():
+        for e in ids:
             seen.setdefault(e, []).append(p)
-    out = {e: ps for e, ps in seen.items() if len(set(ps)) >= REST_AT}
+    out = {e: ps for e, ps in seen.items() if len(set(ps)) >= REST_AT and pictured(L, e)}
     for eid, e in L["elements"].items():
         fl = e.get("flagged")
         if fl and (fl["after"] not in rec or len(rec) - rec.index(fl["after"]) <= FLAG_REST):
@@ -299,11 +370,12 @@ def record(slug, elements):
     """phrases → canonical elements; prints the mapping so the reviewer can correct a wrong merge with a trailing "!" (force new)"""
     L = ledger()
     ids, phrases = [], []
+    near = {e for v in window_ids(L, recent(slug, WINDOW)).values() for e in v}   # a shared shape links only to what recent posts used (E-336)
     for ph in [x.strip() for x in re.split(r"[;\n]", elements) if x.strip()]:
         force = ph.endswith("!")
         ph = key(ph.rstrip("!"))
         eid, how = match(L, ph, create=True, force_new=force)
-        also = [] if force else [k for k, e in L["elements"].items() if k != eid and anchor(e["name"]) and anchor(e["name"]) in concepts(ph)]
+        also = [] if force else [k for k, e in L["elements"].items() if k != eid and k in near and anchor(e["name"]) and anchor(e["name"]) in concepts(ph)]
         print(f"  · {ph}  →  {eid} ({how})" + (f"  + also {', '.join(f'{k} “{name(L, k)}”' for k in also)} (shares its defining shape)" if also else ""))
         for k in [eid] + also:
             if k not in ids:
@@ -404,8 +476,8 @@ def problems(slug):
                  f"measured, no words: body slides' composition vs the last {WINDOW} posts — top-3 mean < {ECHO_POST}, no pair ≥ {ECHO_PAIR} (rotate layout and medium)"))
     L = ledger()
     rv = CAR / slug / "sameness.md"
-    els = L["posts"].get(slug, {}).get("elements", [])
     rest = resting(slug)
+    els = window_ids(L, [slug] + [p for p in recent(slug, WINDOW)])[slug] if slug in L["posts"] else []
     hit = [e for e in els if e in rest]
     verdict = re.search(r"^Verdict:\s*(PASS|FAIL)", rv.read_text(), re.M) if rv.exists() else None
     stale = rv.exists() and (CAR / slug / "contact.jpg").exists() and rv.stat().st_mtime < (CAR / slug / "contact.jpg").stat().st_mtime - 60

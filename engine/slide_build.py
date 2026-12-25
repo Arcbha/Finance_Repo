@@ -1035,6 +1035,28 @@ def clean_art(art):
     return head.rstrip(". ") + ". No readable text, no numbers, no names, no logos."
 
 
+def lettering(slug, n, path):
+    """read a bought slide picture for words and figures nobody ordered ("NIFTY 50 22,478.65" in a post that said 25,660.25); print it and
+    keep it in the post's picture-text.json for the review and the report. Account 2's finding, adapted (E-338)."""
+    try:
+        import clip_invention
+        got = clip_invention.picture_text(ROOT / path)
+    except Exception as e:  # noqa: BLE001 — a report never costs the picture
+        got = [f"not read: {type(e).__name__}"]
+    if got is None:
+        return None
+    f = folder(slug) / "picture-text.json"
+    try:
+        book = json.loads(f.read_text()) if f.is_file() else {}
+    except ValueError:
+        book = {}
+    book[str(n)] = {"picture": str(path), "words": got}
+    f.write_text(json.dumps(book, indent=1, ensure_ascii=False) + "\n")
+    if got:
+        print(f"· slide {n}: the picture holds lettering nobody ordered: {', '.join(got[:8])} · report only")
+    return got
+
+
 def asks_for_text(art):
     """a prompt that names figures, prices or stock names to be shown, whatever its last sentence forbids"""
     return bool(PRINTS.search(str(art or "")) or re.search(r"(?i)\bglowing numbers\b", str(art or "")))
@@ -1361,6 +1383,8 @@ def art(slug, nums=None):
                 image_trial.record(folder(slug), n, "reused" if result.get("reused") else "generated", path, result.get("usage"))
             made += 1
             save(slug, spec)
+            if not asks_for_text(s["art"]):          # lettering the order never asked for: reported, never a stop yet (E-338)
+                lettering(slug, n, path)
             if not result.get("reused"):            # a picture found on disk is no purchase
                 import step_result as sr
                 bought.append(sr.call("seedream", f"slide {n}", model=str(result.get("model") or "seedream")))

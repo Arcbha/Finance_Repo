@@ -293,7 +293,9 @@
     "headline and numbered three-row list over a photo strip at the foot",
     "follow line under a picture band",
     "stone colonnade facade photo band across the top",
-    "small round seal centred at the foot"
+    "small round seal centred at the foot",
+    "tight crop of the cover's bag as a middle picture band",
+    "headline and body over a full-width photo band at the foot"
    ],
    "concepts": [
     "frame",
@@ -2249,7 +2251,8 @@
     "centred portrait photo with a name label above the headline",
     "small centred portrait with a name kicker under it (slide 5)",
     "centred cut-out portrait above a named kicker",
-    "small centred portrait block above a name kicker"
+    "small centred portrait block above a name kicker",
+    "centred rectangular portrait photo above a name caption and headline"
    ],
    "concepts": [
     "brimm",
@@ -3545,7 +3548,8 @@
     "looping video cover over a studio still life",
     "looping video cover of an illustrated scene",
     "looping video cover with a soft object breathing",
-    "looping video cover of a painted figure on a flat ground"
+    "looping video cover of a painted figure on a flat ground",
+    "looping video cover of a swelling bag"
    ],
    "concepts": [
     "cover",
@@ -5310,7 +5314,9 @@
   },
   "E622": {
    "name": "art column along one side beside text",
-   "aliases": [],
+   "aliases": [
+    "painted illustration cover with headline top-left and side text column"
+   ],
    "concepts": [
     "art",
     "bars",
@@ -7643,7 +7649,9 @@
   },
   "E880": {
    "name": "empty it-park office floor with rows of dark desks and one lit monitor (slide 3)",
-   "aliases": [],
+   "aliases": [
+    "trading floor with rows of lit monitors"
+   ],
    "concepts": [
     "dark",
     "desk",
@@ -10052,6 +10060,82 @@
     "photo",
     "queue"
    ]
+  },
+  "E1068": {
+   "name": "large cloth tote bag hanging from a wall hook",
+   "aliases": [],
+   "concepts": [
+    "bag",
+    "cloth",
+    "hang",
+    "hook",
+    "tote",
+    "wall"
+   ]
+  },
+  "E1069": {
+   "name": "three small seated people on a bench looking up at a giant object",
+   "aliases": [],
+   "concepts": [
+    "bench",
+    "figure",
+    "giant",
+    "look",
+    "object",
+    "seat",
+    "up"
+   ]
+  },
+  "E1070": {
+   "name": "food factory worker loading a tray into an oven",
+   "aliases": [],
+   "concepts": [
+    "factory",
+    "food",
+    "load",
+    "oven",
+    "tray",
+    "worker"
+   ]
+  },
+  "E1071": {
+   "name": "monitor with candlestick chart beside a glass of tea",
+   "aliases": [],
+   "concepts": [
+    "candlestick",
+    "chart",
+    "glas",
+    "monitor",
+    "tea"
+   ]
+  },
+  "E1072": {
+   "name": "still life of blank flour sacks, tins and grain bowls",
+   "aliases": [],
+   "concepts": [
+    "blank",
+    "bowl",
+    "flour",
+    "grain",
+    "life",
+    "sack",
+    "still",
+    "tins"
+   ]
+  },
+  "E1073": {
+   "name": "large light-ground picture block paired with bold headline and detail text",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "bold",
+    "detail",
+    "headline",
+    "light-ground",
+    "pair",
+    "photo",
+    "text"
+   ]
   }
  },
  "posts": {
@@ -12433,6 +12517,129 @@
     "tall photo column on the right beside headline and bullet list",
     "desk lamp over stacked file trays in a dim office",
     "large text-only follow slide with logo lockup and takeaway line"
+   ]
+  },
+  "evening-2026-12-19-v2": {
+   "elements": [
+    "E1068",
+    "E1069",
+    "E622",
+    "E433",
+    "E249",
+    "E018",
+    "E095",
+    "E096",
+    "E106",
+    "E107",
+    "E113",
+    "E118",
+    "E251",
+    "E308",
+    "E317",
+    "E482",
+    "E633",
+    "E634",
+    "E635",
+    "E636",
+    "E637",
+    "E638",
+    "E639",
+    "E640",
+    "E647",
+    "E750",
+    "E759",
+    "E761",
+    "E783",
+    "E785",
+    "E792",
+    "E806",
+    "E812",
+    "E814",
+    "E922",
+    "E924",
+    "E925",
+    "E927",
+    "E005",
+    "E087",
+    "E090",
+    "E117",
+    "E149",
+    "E159",
+    "E165",
+    "E172",
+    "E319",
+    "E320",
+    "E343",
+    "E358",
+    "E411",
+    "E416",
+    "E418",
+    "E456",
+    "E484",
+    "E486",
+    "E487",
+    "E504",
+    "E505",
+    "E506",
+    "E520",
+    "E537",
+    "E541",
+    "E547",
+    "E557",
+    "E558",
+    "E563",
+    "E566",
+    "E567",
+    "E568",
+    "E582",
+    "E583",
+    "E611",
+    "E619",
+    "E654",
+    "E655",
+    "E719",
+    "E721",
+    "E748",
+    "E758",
+    "E760",
+    "E766",
+    "E770",
+    "E782",
+    "E789",
+    "E796",
+    "E837",
+    "E838",
+    "E839",
+    "E840",
+    "E849",
+    "E851",
+    "E856",
+    "E932",
+    "E939",
+    "E941",
+    "E944",
+    "E951",
+    "E953",
+    "E880",
+    "E1070",
+    "E1071",
+    "E1072",
+    "E1073"
+   ],
+   "phrases": [
+    "large cloth tote bag hanging from a wall hook",
+    "three small seated people on a bench looking up at a giant object",
+    "painted illustration cover with headline top-left and side text column",
+    "looping video cover of a swelling bag",
+    "centred rectangular portrait photo above a name caption and headline",
+    "tight crop of the cover's bag as a middle picture band",
+    "headline and body over a full-width photo band at the foot",
+    "trading floor with rows of lit monitors",
+    "food factory worker loading a tray into an oven",
+    "photo band across the top over the headline",
+    "monitor with candlestick chart beside a glass of tea",
+    "still life of blank flour sacks, tins and grain bowls",
+    "large light-ground picture block paired with bold headline and detail text"
    ]
   }
  }
