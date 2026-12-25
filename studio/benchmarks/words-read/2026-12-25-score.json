@@ -1,0 +1,550 @@
+{
+ "rule": "A remark matches when it names the same gap in the same line. Matched by one Claude session by reading, not checked by a second reader.",
+ "key": {
+  "evening-2026-12-21-v3": {
+   "1": "s2 asks what the cash buys",
+   "2": "s3 step-down",
+   "3": "s3 CAPZA",
+   "4": "s3 follow line on orders",
+   "5": "s4 European customers",
+   "6": "s6 profit share",
+   "7": "s6 on paper, no source for estimate",
+   "8": "s6 margin year or kind",
+   "9": "s7 approvals",
+   "10": "s8 its",
+   "11": "s2,4 cash twice",
+   "12": "s3,4 UK company twice",
+   "13": "s4 unconfirmed customers claim",
+   "14": "s5 unconfirmed reason for rise"
+  },
+  "postmarket-2026-12-21-v2": {
+   "1": "s3 shipping disruption",
+   "2": "s4 import bill and inflation not linked",
+   "3": "s6 Regulation 15",
+   "4": "s7 dollar's climb",
+   "5": "s7 pays no interest"
+  },
+  "midday-2026-12-17-v2": {
+   "1": "s2 no forecaster",
+   "2": "s2 cushion",
+   "3": "s2 JPMorgan covers",
+   "4": "s3 reprieve after forecast fall",
+   "5": "s4 buffer, top up",
+   "6": "s4 Neutral, Overweight",
+   "7": "s5 1.5% of what",
+   "8": "s5 auction",
+   "9": "s5 0.27 from what",
+   "10": "s6 asset quality",
+   "11": "s7 3% no earlier rate",
+   "12": "s7 lending more of the gold's value",
+   "13": "s2 credit JPMorgan, drop metaphor",
+   "14": "s3 tone down reprieve"
+  },
+  "midday-2026-12-19-v2": {
+   "1": "s2 a rule, not a vote",
+   "2": "s2 which FTSE index, when",
+   "3": "s3 Friday no date",
+   "4": "s4 trading window date, reason",
+   "5": "s5 authorised share capital",
+   "6": "s6 October low",
+   "7": "s4 forced comparison"
+  }
+ },
+ "runs": [
+  {
+   "story": "evening-2026-12-21-v3",
+   "run": 0,
+   "think": false,
+   "remarks": 9,
+   "matched_remarks": 3,
+   "found": [
+    2,
+    3,
+    7,
+    14
+   ],
+   "match": {
+    "1": [
+     2,
+     3
+    ],
+    "4": [
+     14
+    ],
+    "5": [
+     7
+    ]
+   }
+  },
+  {
+   "story": "evening-2026-12-21-v3",
+   "run": 0,
+   "think": true,
+   "remarks": 11,
+   "matched_remarks": 7,
+   "found": [
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    12,
+    13
+   ],
+   "match": {
+    "1": [
+     2,
+     3
+    ],
+    "2": [
+     5,
+     13
+    ],
+    "3": [
+     6
+    ],
+    "4": [
+     7
+    ],
+    "6": [
+     8
+    ],
+    "7": [
+     9
+    ],
+    "10": [
+     12
+    ]
+   }
+  },
+  {
+   "story": "postmarket-2026-12-21-v2",
+   "run": 0,
+   "think": false,
+   "remarks": 7,
+   "matched_remarks": 5,
+   "found": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "match": {
+    "1": [
+     1
+    ],
+    "2": [
+     2
+    ],
+    "3": [
+     3
+    ],
+    "5": [
+     4
+    ],
+    "6": [
+     5
+    ]
+   }
+  },
+  {
+   "story": "postmarket-2026-12-21-v2",
+   "run": 0,
+   "think": true,
+   "remarks": 11,
+   "matched_remarks": 1,
+   "found": [
+    3
+   ],
+   "match": {
+    "7": [
+     3
+    ]
+   }
+  },
+  {
+   "story": "midday-2026-12-17-v2",
+   "run": 0,
+   "think": false,
+   "remarks": 13,
+   "matched_remarks": 6,
+   "found": [
+    2,
+    5,
+    6,
+    7,
+    9,
+    12,
+    13
+   ],
+   "match": {
+    "1": [
+     2,
+     13
+    ],
+    "4": [
+     5
+    ],
+    "5": [
+     6
+    ],
+    "6": [
+     7
+    ],
+    "7": [
+     9
+    ],
+    "10": [
+     12
+    ]
+   }
+  },
+  {
+   "story": "midday-2026-12-17-v2",
+   "run": 0,
+   "think": true,
+   "remarks": 17,
+   "matched_remarks": 9,
+   "found": [
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13
+   ],
+   "match": {
+    "1": [
+     2,
+     13
+    ],
+    "2": [
+     3
+    ],
+    "5": [
+     5
+    ],
+    "6": [
+     6
+    ],
+    "7": [
+     7
+    ],
+    "9": [
+     8
+    ],
+    "13": [
+     10
+    ],
+    "14": [
+     11
+    ],
+    "15": [
+     12
+    ]
+   }
+  },
+  {
+   "story": "midday-2026-12-19-v2",
+   "run": 0,
+   "think": false,
+   "remarks": 11,
+   "matched_remarks": 6,
+   "found": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "match": {
+    "2": [
+     1
+    ],
+    "3": [
+     2
+    ],
+    "5": [
+     4
+    ],
+    "6": [
+     7
+    ],
+    "7": [
+     5
+    ],
+    "9": [
+     6
+    ]
+   }
+  },
+  {
+   "story": "midday-2026-12-19-v2",
+   "run": 0,
+   "think": true,
+   "remarks": 8,
+   "matched_remarks": 2,
+   "found": [
+    1,
+    5
+   ],
+   "match": {
+    "2": [
+     1
+    ],
+    "5": [
+     5
+    ]
+   }
+  },
+  {
+   "story": "evening-2026-12-21-v3",
+   "run": 1,
+   "think": false,
+   "remarks": 7,
+   "matched_remarks": 3,
+   "found": [
+    2,
+    3,
+    9,
+    12
+   ],
+   "match": {
+    "2": [
+     2,
+     3
+    ],
+    "4": [
+     9
+    ],
+    "6": [
+     12
+    ]
+   }
+  },
+  {
+   "story": "evening-2026-12-21-v3",
+   "run": 1,
+   "think": true,
+   "remarks": 13,
+   "matched_remarks": 7,
+   "found": [
+    2,
+    3,
+    6,
+    7,
+    8,
+    9,
+    14
+   ],
+   "match": {
+    "1": [
+     2,
+     3
+    ],
+    "4": [
+     14
+    ],
+    "5": [
+     6
+    ],
+    "6": [
+     7
+    ],
+    "8": [
+     8
+    ],
+    "9": [
+     7
+    ],
+    "10": [
+     9
+    ]
+   }
+  },
+  {
+   "story": "postmarket-2026-12-21-v2",
+   "run": 1,
+   "think": false,
+   "remarks": 6,
+   "matched_remarks": 3,
+   "found": [
+    1,
+    3,
+    5
+   ],
+   "match": {
+    "1": [
+     1
+    ],
+    "2": [
+     3
+    ],
+    "4": [
+     5
+    ]
+   }
+  },
+  {
+   "story": "postmarket-2026-12-21-v2",
+   "run": 1,
+   "think": true,
+   "remarks": 13,
+   "matched_remarks": 3,
+   "found": [
+    3,
+    4,
+    5
+   ],
+   "match": {
+    "9": [
+     3
+    ],
+    "10": [
+     4
+    ],
+    "12": [
+     5
+    ]
+   }
+  },
+  {
+   "story": "midday-2026-12-17-v2",
+   "run": 1,
+   "think": false,
+   "remarks": 14,
+   "matched_remarks": 7,
+   "found": [
+    2,
+    5,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13
+   ],
+   "match": {
+    "1": [
+     2,
+     13
+    ],
+    "5": [
+     5
+    ],
+    "6": [
+     7
+    ],
+    "7": [
+     8
+    ],
+    "8": [
+     9
+    ],
+    "10": [
+     11
+    ],
+    "11": [
+     12
+    ]
+   }
+  },
+  {
+   "story": "midday-2026-12-17-v2",
+   "run": 1,
+   "think": true,
+   "remarks": 13,
+   "matched_remarks": 9,
+   "found": [
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13
+   ],
+   "match": {
+    "1": [
+     2,
+     13
+    ],
+    "2": [
+     3
+    ],
+    "5": [
+     6
+    ],
+    "6": [
+     5
+    ],
+    "7": [
+     7
+    ],
+    "8": [
+     9
+    ],
+    "9": [
+     8
+    ],
+    "11": [
+     10
+    ],
+    "12": [
+     12
+    ]
+   }
+  },
+  {
+   "story": "midday-2026-12-19-v2",
+   "run": 1,
+   "think": false,
+   "remarks": 12,
+   "matched_remarks": 5,
+   "found": [
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "match": {
+    "1": [
+     2
+    ],
+    "5": [
+     4
+    ],
+    "6": [
+     7
+    ],
+    "7": [
+     5
+    ],
+    "9": [
+     6
+    ]
+   }
+  },
+  {
+   "story": "midday-2026-12-19-v2",
+   "run": 1,
+   "think": true,
+   "remarks": 0,
+   "matched_remarks": 0,
+   "found": [],
+   "match": {}
+  }
+ ]
+}
