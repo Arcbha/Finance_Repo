@@ -183,7 +183,7 @@ def group_named(who, slide):
 def copy_errors(n, slide):
     errors = grammar.dek_problems(n, slide, None)
     who = norm(slide.get("who", ""))
-    if n > 1 and not group_named(who, slide):
+    if n > 1 and not slide.get("whoTold") and not group_named(who, slide):
         errors.append(f"slide {n}: name the affected group (who) in the headline, dek or copy")
     if n > 1 and FOR_GROUP.search(slide.get("dek", "") or ""):
         errors.append(f"slide {n}: the group goes inside the sentence as its subject or object ('Bond investors lost …'), "

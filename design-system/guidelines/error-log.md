@@ -3095,3 +3095,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2026-12-25-v2 stopped after three calls on one dek of 18 words where 16 are allowed: "For FY26, the company's profit as a share of sales …", on a slide whose table prints FY26.
 - Rule: a dek that is only too long loses an opening date by code when the slide prints that date elsewhere.
 - Check: engine/test_dek_opening.py.
+
+## E-404 · 2026-12-26 · Code bent the review's own sentence and the reader stopped at the result
+- Symptom: Patanjali's second attempt (evening-2026-12-19-v2) ended at reader 5 with the desk still asking for one dek: "What matters to shareholders: Friday, 18 December brought a 0.51% fall …". The review had written "For shareholders, Friday, 18 December brought …"; the rest was code's, made to satisfy the rule that every slide names its affected group. Three slides of the post opened with it.
+- Rule: when the group is named on the slide or on another slide of the post, an opening "For <group>," simply goes. A slide repaired in the review's words need not name the group again (`whoTold`). First drafts still must.
+- Check: engine/test_for_group.py.
