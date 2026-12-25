@@ -68,6 +68,11 @@ SAYS = re.compile(r"\b[A-Z][\w&.-]*(?: (?:& )?[A-Z][\w&.-]*)* (?=(?:says?|said|e
 OF_IT = re.compile(r"(?i)^\W*(?:its|their)\b")
 
 
+# "Belrise Industries is buying a business that sold €25.74 million a year": the figure is the business's, which the line leaves unnamed. The heading has to name it (E-322)
+DESCRIBED = r"(?i)\b(?:an?|another|the)\s+(?:[\w'’-]+\s+){0,4}?(?:business|company|firm|maker|group|unit|arm|lender|bank|supplier|producer|developer|operator|rival|target|subsidiary)\s+" \
+            r"(?:that|which|whose|with|earning|making|selling|worth)\b[^,;]*?"
+
+
 def owner(text, refs, pack_texts, subject=""):
     """text: one field of a slide, a line per row or sentence. refs: the slide's own facts. subject: the slide's heading, whose company a line
     without a name speaks of. A figure is refused when the fact gives it to a name the line does not speak of, and the line's own name
@@ -85,12 +90,16 @@ def owner(text, refs, pack_texts, subject=""):
         if not mine or f["unit"] == "" and not f["cur"]:              # a bare number ("364-day bills") has no owner to mix up
             continue
         found, fine = [], False
+        described = re.search(DESCRIBED + re.escape(f["num"]), f["clause"].replace(",", ""))
         me = runs(subject) if mine is about else runs(f["clause"])
         for named, figures in facts:
             for r in figures:
                 if r["unit"] != f["unit"] or not fig_meaning.same_number(r["num"], f["num"]):
                     continue
                 theirs = own(r["names"]) & known
+                if described and theirs & about and not mine & theirs:
+                    fine = True
+                    continue
                 rival = any(mine & r2["names"] and r2["unit"] == r["unit"] and r2["num"] != r["num"] and not theirs & r2["names"] for r2 in figures)
                 if len(me) == 1 and len(it := runs(r["clause"])) == 1 and mine & theirs and not same_company(me[0], it[0], loose=True) \
                         and any(me[0] in x and it[0] in x for x in together):
@@ -462,7 +471,7 @@ def right_quarter(rows, texts):
 
 # ------------------------------------------------------------------ over which time a change ran
 SPANS = {
-    "since listing": re.compile(r"(?i)\bsince (?:(?:its|the|their) )?(?:(?:stock |market |trading )?(?:listing|debut|ipo)\b|it (?:listed|debuted))|\b(?:bought|buying|invested|got in) (?:in |at |on )?(?:the |its )?(?:listing|ipo|debut)\b"),
+    "since listing": re.compile(r"(?i)\bsince (?:(?:its|the|their) )?(?:(?:stock |market |trading )?(?:listing|debut|ipo)\b|it (?:listed|debuted))|\b(?:from|below|above|over|under|than|against|on) (?:its|the|their) (?:listing|debut)(?:[- ]day)? price\b|\b(?:bought|buying|invested|got in) (?:in |at |on )?(?:the |its )?(?:listing|ipo|debut)\b"),
     "this year": re.compile(r"(?i)\byear[- ]to[- ]date\b|\bytd\b|\bthis year\b|\bso far in 20\d\d\b|\bsince (?:january|(?:the )?(?:start|beginning) of (?:the year|20\d\d))\b"),
     "from a year earlier": re.compile(r"(?i)\byear[- ](?:on|over)[- ]year\b|\byoy\b|\b(?:from|than|over|against|compared (?:with|to)) (?:a|the same (?:period|quarter|month)(?: of)?(?: the)?(?: a)?|last|the previous) year(?:[- ](?:ago|earlier|before))?\b"),
     "this week": re.compile(r"(?i)\b(?:this|for the|in the|over the|last|past) week\b|\bweekly\b"),
@@ -470,7 +479,7 @@ SPANS = {
 }
 RECORD = re.compile(r"(?i)\b(?:best|worst|biggest|largest|highest|lowest|first|sharpest|steepest|strongest|weakest|most|longest)\b")      # "best day since listing" dates the record
 DATED = r"\b(?: (?:in|on) (?:\d{1,2} )?" + MON + r"(?: \d{1,2}\b,?)?(?: 20\d\d)?)?"
-LISTED = re.compile(r"(?i)\bsince (?:(?:its|the|their) )?(?:(?:stock |market |trading )?(?:listing|debut|ipo)|it (?:listed|debuted))" + DATED)
+LISTED = re.compile(r"(?i)\bsince (?:(?:its|the|their) )?(?:(?:stock |market |trading )?(?:listing|debut|ipo)|it (?:listed|debuted))" + DATED + r"|\bfrom (?:its|the|their) (?:listing|debut)(?:[- ]day)? price\b")   # "33% below its debut price" is left to the writer
 
 BUYERS = re.compile(rf"(?i)(?:\bon \d{{1,2}} {MON}(?: 20\d\d)?, )?\b(shareholders|investors|holders) who bought (?:in |at |on )?(?:the |its )?(?:listing|ipo|debut){DATED} (are|were) (down|up) (\d[\d.]*%)")
 

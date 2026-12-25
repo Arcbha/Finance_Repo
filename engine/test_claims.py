@@ -119,3 +119,35 @@ def test_a_figure_code_worked_out_passes_the_plan_check(tmp_path, monkeypatch):
     assert claims.set_right(s, table) and "35%" in s["dek"] and not said()
     s["dek"] = s["dek"].replace("35%", "41%")                      # a figure nobody worked out is still refused
     assert said()
+
+
+FED = "Traders see an 83% chance of a US rate rise at the Federal Reserve's January meeting."
+SALES = "AE Group revenue increased to €31.27 million in 2025 from €25.74 million in 2024."
+
+
+def test_a_kind_of_business_is_no_company():
+    """the saved gold-loan plan stopped after two Sol calls: "Gold-loan" opened a sentence and was read as the company the 83% belonged to"""
+    pack = [FED, "Gold-loan lenders saw loans grow 3%.", "State-run banks fell 2%.", "Rate-sensitive shares fell 1%."]
+    for who in ("Gold-loan lenders", "State-run banks", "Rate-sensitive shares"):
+        assert not claims.owner(f"{who} face an 83% chance of a rate rise there.", [FED], pack, f"{who} wait"), who
+    ipo = ["INDO-MIM shares rose 12%.", "Hewlett-Packard shares rose 7%."]            # a company's hyphen has a capital after it
+    assert claims.owner("Hewlett-Packard rose 12%.", [ipo[0]], ipo)
+
+
+def test_a_business_the_line_leaves_unnamed_keeps_its_figure():
+    pack = [SALES, "Belrise Industries reported revenue of €90.5 million in 2025.", "Belrise Industries agreed to acquire AE Group."]
+    said = lambda t, head: claims.owner(t, [SALES], pack, head)  # noqa: E731
+    line = "Belrise Industries is buying a business that sold €25.74 million a year."
+    assert not said(line, "Belrise Industries gets AE Group")
+    assert said(line, "Belrise Industries hits a record")                             # nobody on the slide says whose figure it is
+    assert said("Belrise Industries sold €25.74 million a year.", "Belrise Industries gets AE Group")
+
+
+def test_a_range_reads_the_same_in_the_plan_and_in_its_fact():
+    import editorial_coordinator as ec
+    notes = "| F02 | Gold-loan demand grew 15% to 20% in the September quarter. | borrowers | S01 | — | OK |\n"
+    s = {"n": 2, "cite": "F02", "block": "para", "who": "borrowers", "heading": "Gold-loan demand grows", "dek": "Borrowers took 15-20% more in the September quarter."}
+    said = lambda: [p for p in ec.validate({"slides": [{"n": 1, "heading": "x"}, s, {"n": 3, "heading": "y"}]}, 3, notes) if "numbers not in fact" in p]  # noqa: E731
+    assert not said()
+    s["dek"] = s["dek"].replace("15-20%", "15-25%")
+    assert said()

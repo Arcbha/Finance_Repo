@@ -19,7 +19,8 @@ def found(dek, *facts):
 
 def test_a_change_over_the_year_is_not_one_since_the_listing():
     for dek in ("Shares are down 33% since listing in June.", "Shareholders who bought at listing on 15 June 2026 are down 33%.",
-                "The stock has lost 33% since its market debut.", "The stock fell 33% this week."):
+                "The stock has lost 33% since its market debut.", "Shares are down 33% from its listing price.",
+                "The stock is 33% below its debut price.", "The stock fell 33% this week."):
         assert any("its fact counts it this year" in x for x in found(dek)), dek
     assert any("from a year earlier" in x for x in found("Profit rose 86.72% this week.", "Honasa Consumer's profit was up 86.72% year-on-year."))
 

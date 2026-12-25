@@ -37,6 +37,7 @@ import early_checks  # noqa: E402
 import edition_clock  # noqa: E402
 import clear_copy  # noqa: E402  (first drafts a newcomer can follow; its switch is off unless the post is listed)
 import event_words  # noqa: E402
+import fig_meaning  # noqa: E402
 import paid_calls  # noqa: E402
 import call_limits  # noqa: E402  (PR 4: the plan step's call cap and fallback rule)
 import edition_plan  # noqa: E402  (what a deep dive or post-market plan carries beyond this one; nothing for other editions)
@@ -750,12 +751,13 @@ def validate(plan, n, notes, slug="", skeleton=None):
                 out.append(f"slide {k}: {f} is missing")
         if SPELLED.search(printed(s)):
             out.append(f"slide {k}: write figures as digits (\"{SPELLED.search(printed(s))[0]}\"), so they can be checked")
-        figs = nums(INDEX_NAME.sub(r"\1", printed(s)))           # "Nifty 50" names an index, it is no figure
+        shown = fig_meaning.ranges(printed(s))                     # code writes a fact's "15-20%" as "15% to 20%"; the plan's is read alike (E-322)
+        figs = nums(INDEX_NAME.sub(r"\1", shown))           # "Nifty 50" names an index, it is no figure
         st = status.get(cite, "confirmed")
         if st != "confirmed" and figs:
             out.append(f"slide {k}: fact `{cite}` is {st} in the notes — say what happened, print none of its figures "
                        f"({', '.join(sorted(figs))})")
-        extra = nums(printed(s)) - nums(fact_text(notes, cite)) - nums(" ".join(s.get("worked") or []))      # claims.set_right() worked it out
+        extra = nums(shown) - nums(fig_meaning.ranges(fact_text(notes, cite))) - nums(" ".join(s.get("worked") or []))      # claims.set_right() worked it out
         if extra:
             out.append(f"slide {k}: numbers not in fact `{cite}`: {sorted(extra)} — print only numbers that fact holds")
         else:                       # the engine's own copy checks, exactly as the audit runs them (who, dek length, headline, advice)

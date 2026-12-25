@@ -110,9 +110,15 @@ def each_its_own(text):
     return PAIR.sub(r"\1 \3\4, while \2 \3\5", text)
 
 
+# "Gold-loan lenders", "State-run banks", "Rate-sensitive shares" open a sentence: a kind of thing with a capital letter, never a company.
+# A company's hyphen has a capital after it (INDO-MIM, Hewlett-Packard). Four lines on every gold-loan lender were refused (E-322)
+KIND = re.compile(r"\b[A-Z][a-z]+(?:-[a-z]+)+\b")
+
+
 def names(clause):
     # "Tuesday's" is a day, not an owner, and "AI" owns no figure: "Nvidia was one of the biggest drags, with shares of the
     # artificial intelligence (AI) chipmaker falling 5.3%" is Nvidia's fall (2026-12-23: the lead story's fact was dropped)
+    clause = KIND.sub(" ", clause)
     clause = re.sub(r"^\W*(?!Italy\b|Lilly\b)[A-Z][a-z]+ly(?=\W*$|,)", "", clause)                 # "Financially, the company's revenue …"
     return {w.strip(".'’") for w in NAME.findall(clause) if re.sub(r"['’]s$", "", w.strip(".'’")) not in NOT_NAME | {"AI", "Re"} | MEASURES
             and not PERIOD_NAME.fullmatch(re.sub(r"['’]s$", "", w.strip(".'’")))}

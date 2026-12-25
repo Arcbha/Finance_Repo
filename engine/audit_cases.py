@@ -85,6 +85,7 @@ CASES = {
     "R67": "a change is told over the period its fact gives, on slides and cover, and the sign-off reads it as the writing stage does",
     "R68": "a true sentence is not held over the article's own date, and the approval a sale waits for stays a fact",
     "R69": "a figure code worked out from two prices is not refused by the plan check",
+    "R70": "a kind of business, an unnamed business and a range are read for what they are, so a true plan passes",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -171,6 +172,8 @@ KNOWN = {
     "R68": ["test_fact_own_day.py::test_the_day_may_stand_anywhere_in_the_sentence", "test_fact_own_day.py::test_a_sale_of_a_subsidiary_keeps_the_approval_it_still_needs",
             "test_fact_own_day.py::test_any_other_day_still_has_to_be_in_the_article", "test_fact_own_day.py::test_the_day_never_makes_an_untrue_sentence_true"],
     "R69": ["test_claims.py::test_a_figure_code_worked_out_passes_the_plan_check"],
+    "R70": ["test_claims.py::test_a_kind_of_business_is_no_company", "test_claims.py::test_a_business_the_line_leaves_unnamed_keeps_its_figure",
+            "test_claims.py::test_a_range_reads_the_same_in_the_plan_and_in_its_fact"],
 }
 
 

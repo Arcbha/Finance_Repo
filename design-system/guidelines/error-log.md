@@ -2606,3 +2606,9 @@ look A was all that was left.
 - Cause: a slide of a plan has no fact line yet, so the worked-out figure was noted nowhere.
 - Rule: code notes the figure on the slide ("worked"); the plan check and the slide's fact accept it. A reply cannot bring its own. When "since listing" becomes "this year", the slide's label and its named group change with it.
 - Check: engine/test_claims.py, engine/test_change_period.py, case R69. R68 covers the Lupin stops (E-312, E-313).
+
+## E-322 · 2026-12-25 · A true plan refused because a group was read as a company
+- Symptom: two saved plans that used to pass stopped at the plan after PR 617: "Gold-loan lenders face an 83% chance of a rate rise" and "Belrise Industries is buying a business that sold €25.74 million". Each would cost two Sol calls. A plan with "15-20%" was refused against a fact code had written as "15% to 20%". Found by Account 2 (patch 13).
+- Cause: a capital letter at the start of a sentence made "Gold-loan" a company. A business a line leaves unnamed was taken for the company that opens the line. Only the fact's range was rewritten, never the plan's.
+- Rule: a hyphenated word with no capital after its hyphen names a kind of thing, never a company; no list of endings is kept. "A business that ..." may carry a figure when the slide's heading names the figure's owner. Ranges are written out on both sides. "From its listing price" counts as since the listing.
+- Check: engine/test_claims.py, engine/test_change_period.py, case R70. `python3 engine/edition_case.py run midday-2026-12-17-v2 --until plan` and the same for evening-2026-12-21-v2 pass.
