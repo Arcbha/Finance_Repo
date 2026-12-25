@@ -213,3 +213,26 @@ def test_the_saved_receipts_and_the_ledger_agree_on_every_picture_and_clip():
         if a["usd"] and abs(a["usd"]["pictures"] + a["usd"]["video"] - billed(runs[key])) > 0.0002:
             wrong.append((key, a["usd"], billed(runs[key])))
     assert not wrong
+
+
+# ---- reels on their own benchmark (Archit 2026-12-25 23:11; E-335: a finished flow reel read as needs-repair) ----
+
+def test_a_flow_reel_is_judged_by_its_own_audit(root):
+    slug = "flow-2026-12-25"
+    (root / "studio/jobs").mkdir(parents=True, exist_ok=True)
+    (root / "studio/jobs" / f"{slug}.json").write_text(json.dumps({"status": "done"}))
+    d = root / "studio/flowviz" / slug
+    d.mkdir(parents=True)
+    (d / "audit.txt").write_text("PASS · flowviz · look A\n")
+    assert post_cost.outcome(slug) == "publishable"
+    (d / "audit.txt").write_text("FAIL · loop\n")
+    assert post_cost.outcome(slug) == "needs-repair"
+
+
+def test_reels_never_join_the_carousel_price_or_streak(root):
+    from datetime import datetime, timezone
+    got = tl.overview(root, now=datetime(2026, 12, 24, 6, tzinfo=timezone.utc))
+    assert not any(p["slug"].startswith("flow-") for p in got["posts"])
+    assert set(got["reels"]) == {"price", "posts"} and got["reels"]["price"]["posts"] == len(got["reels"]["posts"])
+    empty = tl.reel_bench(set(), root, {})
+    assert empty["price"]["posts"] == 0 and empty["price"]["per_finished"] is None

@@ -157,6 +157,14 @@ def test_steps_cannot_be_skipped(branch):
             f()
 
 
+def test_accepted_advice_with_nothing_to_build_can_be_closed(branch):
+    fid, key = L.submit(draft(branch))
+    L.decide(fid, key, "ACCEPTED", "agreed, nothing to build")
+    assert L.tidy() == []
+    L.decide(fid, key, "CLOSED", "no change to the code needed")
+    assert L.status(fresh(branch) / "learnings", fid) == "CLOSED"
+
+
 def test_a_handled_finding_is_neither_edited_nor_reported_again(branch):
     fid, key = life(branch)
     with pytest.raises(L.Refused, match="reopen"):
