@@ -1,4 +1,4 @@
-"""E-415: a live post is held against the posts readers saw; unpublished tests never fill its likeness, palette, font or cover window."""
+"""E-415: a live post is held against the posts made for the feed; unpublished tests never fill its likeness, palette, font or cover window."""
 import json
 
 import pytest
@@ -49,3 +49,10 @@ def test_an_older_live_version_stays_when_a_test_redoes_it(studio):
     reg = json.loads(carousel.PALETTE_REG.read_text())
     carousel.PALETTE_REG.write_text(json.dumps({**reg, LIVE[-1] + "-v2": []}))
     assert sameness.recent("premarket-2026-12-28", 1) == [LIVE[-1]]
+
+
+def test_a_live_post_that_was_held_back_still_counts(studio):
+    """premarket-2026-12-24 was built for its date by a live request and never published"""
+    (studio / "build-held.json").write_text(json.dumps({"slug": "premarket-2026-12-24", "why": "The 7:00 post again from the dry run"}))
+    carousel.PALETTE_REG.write_text(json.dumps({**json.loads(carousel.PALETTE_REG.read_text()), "premarket-2026-12-24": []}))
+    assert sameness.recent("premarket-2026-12-28", 5) == [*LIVE[-4:], "premarket-2026-12-24"]

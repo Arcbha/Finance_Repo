@@ -389,8 +389,9 @@ def unpublished_tests():
 
 def before(slug, reg):
     """the posts of a rotation list that `slug` must differ from, oldest first. A post for the feed is held against the feed: five
-    unpublished tests had filled the likeness window, so the next live post would have been compared with nothing a reader ever saw
-    (E-415). A test is held against every post, as before"""
+    unpublished tests had filled the likeness window, so the next live post would have been compared with tests alone (E-415). The feed is
+    every post not marked as a test: one built for its live date and then held back still counts, since nothing records what was
+    published and the stricter reading costs nothing. A test is held against every post, as before"""
     tests = unpublished_tests()
     return [k for k in reg if not same_post(k, slug) and (slug in tests or k not in tests)]
 
