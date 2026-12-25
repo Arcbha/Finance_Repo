@@ -1,12 +1,12 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 2,
+  "ACCEPTED": 3,
   "CLOSED": 10,
   "DEFERRED": 4,
   "IMPLEMENTED": 3,
   "REVIEWED": 5,
-  "SUBMITTED": 8,
+  "SUBMITTED": 7,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -1207,15 +1207,15 @@
    "title": "The failure replay stops finished posts on picture names it made up",
    "area": "engine/replay_history.py",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "ACCEPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ACCEPTED",
+   "reason": "Taken as sent",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T19:10:19+00:00",
-   "updated_at": "2026-12-25T19:23:44+00:00",
+   "updated_at": "2026-12-25T19:59:25+00:00",
    "revision": 2,
    "key": "0703a1da4c03e6de",
    "files": {
@@ -1238,9 +1238,9 @@
      "by": "account-1"
     },
     {
-     "status": "SUBMITTED",
-     "at": "2026-12-25T19:23:44+00:00",
-     "by": "account-2"
+     "status": "ACCEPTED",
+     "at": "2026-12-25T19:59:25+00:00",
+     "by": "account-1"
     }
    ]
   },
