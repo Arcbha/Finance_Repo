@@ -14,10 +14,10 @@
 
 ## Structure
 
-HOOK: What changes in Brazil for Lupin Ltd?
+HOOK: Lupin Ltd agrees $40 million Brazil sale
 LOCK-IN (contrast): The agreed price is $40 million on a cash-free, debt-free basis.
 BODY 1 — slides 4, 5 — insight: The cash comes in stages, while the company keeps a way to serve Brazil.
-REHOOK 1: The price tag leaves out when the money comes in.
+REHOOK 1: After the divestment, Lupin's Brazilian market presence continues through that local company.
 BODY 2 — slides 6 — insight: The direct buyer belongs to a larger group; the buyer and its owner are distinct.
 CLOSING: In the week starting 21 December, the next sign of progress is Brazilian competition approval.
 CTA: Follow The Rupee Magazine as we track drugmakers' deals.

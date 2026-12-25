@@ -768,6 +768,118 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-20-v2",
+   "kind": "carousel",
+   "title": "Lupin Ltd agrees $40 million Brazil sale",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/01.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/02.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/03.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/04.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/05.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/06.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/07.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/08.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/08.png"
+    }
+   ],
+   "caption": "Lupin Ltd has agreed to sell a Brazilian business, but the price and the cash tell different stories.",
+   "rendered": "2026-12-25T10:26:42Z",
+   "created": "2026-12-25T06:07:56Z",
+   "postDate": "2026-12-20",
+   "coverOptions": {
+    "poster": "midday-2026-12-20-v2-cover",
+    "chosen": "a",
+    "why": "Option a tells both halves of the news in one gesture: the bunch is sold and one stem stays. The flower belongs to the company's name, and the wide sway should read on a phone. Option c is clear and tactile, but it shows only the separation.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The lupin handover",
+      "idea": "Lupin is also the name of a flower. One hand passes a big bunch of lupins to another and keeps a single stem: the Brazilian subsidiary is sold, a local affiliate stays.",
+      "beats": "Read the sale and the price, see the bunch change hands, then notice the one stem held back.",
+      "src": "studio/posters/midday-2026-12-20-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The capsule comes apart",
+      "idea": "A real studio photograph: two hands draw apart one oversized capsule, half green and half yellow. A medicine business is being separated from its parent.",
+      "beats": "See the giant capsule opening between two people, then read who is selling and for how much.",
+      "src": "studio/posters/midday-2026-12-20-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Refused: Sameness review",
+    "✗ Sameness review"
+   ],
+   "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 2.0,
+      "weekly_pct": 1.0,
+      "minutes": 1.2
+     }
+    },
+    "tokens": {
+     "input": 12,
+     "output": 10987,
+     "cache_read": 0,
+     "cache_write": 34016,
+     "total": 45015
+    },
+    "minutes": 1.2,
+    "failovers": 0,
+    "finished": "2026-12-25T10:27:06+00:00",
+    "kind": "midday",
+    "total_pct": 3.0,
+    "runs": 2
+   }
+  },
+  {
    "slug": "midday-2026-12-17-v2",
    "kind": "carousel",
    "title": "JPMorgan cuts Manappuram Finance to Neutral",

@@ -1,26 +1,22 @@
 {
   "step": "slides",
-  "status": "failed",
-  "problems": [
-    "slide 5 as written: {\"kicker\": \"Brazil after the sale\", \"heading\": \"Lupin Ltd keeps an affiliate in Brazil\", \"dek\": \"Brazilian customers will still be served through a separate local company after the transaction.\", \"copy\": [\"Brazilian customers will still be served through a separate local company after the sale.\"]}",
-    "3 DeepSeek call(s), 3275 in / 381 out → carousel.json",
-    "STILL FAILING (repair.py / a fix stage takes these): slide 5: “Brazilian customers will still be served through a separate local company after ” promises more than the article: say only what the fact says"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "deepseek",
-      "seconds": 31.6,
-      "rc": 3
+      "seconds": 0.8,
+      "rc": 0
     }
   ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v2/facts.json": "4f01751fe6389401921c735667a12b72ec14b6337aa44b1efeb1acae1ac15b0c",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v2/carousel.json": "f03aa936cfe639f0f63a9786df32600a6091833e878c073636f35c1feeba6765"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v2/carousel.json": "d475f97ed99a6d74b491a869a48519ca6822c5dbbc4c41c4d4e91e2a5b1ec2c4"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v2/carousel.json": "f03aa936cfe639f0f63a9786df32600a6091833e878c073636f35c1feeba6765"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v2/carousel.json": "d475f97ed99a6d74b491a869a48519ca6822c5dbbc4c41c4d4e91e2a5b1ec2c4"
   },
-  "at": "2026-12-25T09:44:36+00:00",
-  "req": "build-20261225-150142-midday-2026-12-20-v2",
-  "attempt": "51764475299.1"
+  "at": "2026-12-25T10:14:58+00:00",
+  "req": "build-20261225-153333-midday-2026-12-20-v2",
+  "attempt": "51768391540.1"
 }

@@ -399,5 +399,163 @@
     }
    }
   ]
+ },
+ "review-ebc83e251cea4033d3d3": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T10:23:24+00:00",
+  "req": "build-20261225-153333-midday-2026-12-20-v2",
+  "attempt": "51768391540.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Lupin Ltd agreed to sell its Brazilian drug-making subsidiary, Medquimica, to Biolab Farma Genericos for $40 million, with part paid upfront and the rest over two years, subject to Brazil's antitrust approval.\", \"why\": \"The slides do not say why Lupin is selling.\", \"soWhat\": \"As a Lupin shareholder I shouldn't expect the full $40 million in cash at the start, the price can still change, the sale needs clearance, and Lupin will still serve Brazil through a local affiliate.\", \"confusions\": [{\"slide\": 2, \"line\": \"on a cash-free, debt-free basis\", \"why\": \"The term is never explained, so I don't know what it does to the money Lupin actually receives.\"}, {\"slide\": 2, \"line\": \"a sale of its Brazilian arm to Biolab Farma Genericos Ltda, a business held since 2015.\", \"why\": \"I had to guess whether 'a business held since 2015' means the Brazilian arm or Biolab. 'Shareholders in Lupin Ltd see a sale' is also an odd phrase to decode.\"}, {\"slide\": 3, \"line\": \"The Brazilian subsidiary brings shareholders exposure to pharmacy shelves and hospital supplies.\", \"why\": \"It says the subsidiary 'brings' exposure although it is being sold, so I couldn't tell whether shareholders keep or lose this.\"}, {\"slide\": 3, \"line\": \"Follow The Rupee Magazine to trace where sale money goes.\", \"why\": \"No slide says anything about how the sale money will be used, so this jumps to a question that was never set up.\"}, {\"slide\": 4, \"line\": \"Working capital can adjust the price.\", \"why\": \"'Working capital' is not explained, and I can't tell how it would move the price up or down.\"}, {\"slide\": 4, \"line\": \"Net debt can adjust it too.\", \"why\": \"'Net debt' is not explained, and the direction of the adjustment is not given.\"}, {\"slide\": 6, \"line\": \"Biolab Farma Genericos Ltda is the direct buyer\", \"why\": \"'Direct' suggests there is also an indirect buyer, and I had to infer that this means its owner, Biolab & Co.\"}, {\"slide\": 8, \"line\": \"Indian pharma investors can see what stays local.\", \"why\": \"I had to guess what 'what stays local' means, possibly the Brazil affiliate, and why that matters to Indian investors.\"}], \"repeats\": [{\"slides\": [1, 5], \"figure\": \"local affiliate in Brazil\", \"why\": \"The cover already says Lupin will serve Brazil through a local affiliate, and slide 5 restates it in its headline, subhead and body without adding a real new fact.\"}, {\"slides\": [1, 4], \"figure\": \"part upfront, rest over two years\", \"why\": \"The payment timing is told again. Slide 4 adds the price adjustments, but the timing itself is not new.\"}], \"score\": 3}",
+    "{\"freshness\":{\"elements\":[\"two hands passing a flower bouquet, flat illustration, lower half of cover\",\"date kicker above a three-line headline, upper left of cover\",\"white text box laid over the cover art\",\"cleanroom production line photo in an upper band above headline\",\"painted lupin spikes over a blurred pharmacy shelf strip\",\"headline over a three-row ruled list on a light ground\",\"ledger sheet photo strip at the foot\",\"pharmacy counter handover photo in an upper band\",\"headline and body above a factory yard photo at the foot\",\"office tower and tree photo in an upper band\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"Nothing is resting, and the lupin bouquet world reads clearly apart from the recent posts.\"},\"desk\":{\"figures\":[],\"fixes\":[{\"slide\":3,\"change\":\"The dek says the subsidiary brings shareholders exposure, but it is being sold. Replace the dek.\",\"set\":{\"dek\":\"Lupin Ltd shareholders are parting with a business that makes pharmacy and hospital products.\"}}],\"clearer\":[{\"slide\":2,\"set\":{\"dek\":\"The $40 million price assumes the business is handed over without its cash or debt.\",\"body\":[\"Lupin Ltd has owned its Brazilian arm, Medquimica, since 2015. Shareholders now see it go to Biolab Farma Genericos Ltda.\"]}},{\"slide\":4,\"set\":{\"dek\":\"Shareholders see part paid first, with the rest in instalments over the next two years.\",\"body\":[\"Part of the price is paid upfront.\",\"Working capital, money for daily operations, can adjust the price.\",\"Net debt, borrowings minus cash, can adjust it too.\"]}},{\"slide\":5,\"set\":{\"dek\":\"Lupin Ltd is selling Medquimica, and Brazilian customers will have a dedicated affiliate serving them.\",\"body\":[\"After the divestment, Lupin's Brazilian market presence continues through that local company.\"]}},{\"slide\":6,\"set\":{\"headline\":\"Biolab Farma Genericos Ltda is the buyer\"}},{\"slide\":8,\"set\":{\"dek\":\"For Indian pharma investors: Lupin Ltd keeps serving Brazil through a local affiliate.\"}}],\"slide3\":\"Painted lupin spikes before blurred pharmacy shelves repeat the cover's flowers above the words, and every line reads in full.\",\"rule\":\"I checked clarity hardest, and slide 3's dek broke it by suggesting shareholders gain exposure from a business being sold.\",\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Figures and dates match the pack, but slide 3 misleads about what shareholders keep.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 5166,
+        "cache_read": 0,
+        "cache_write": 20339,
+        "total": 25509
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.6,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "repair-round-4ff769aaf2ade1d203be": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T10:24:14+00:00",
+  "req": "build-20261225-153333-midday-2026-12-20-v2",
+  "attempt": "51768391540.1",
+  "reply": [
+   {
+    "2": {
+     "set": {
+      "dek": "The agreed price is $40 million. So no cash or debt carries over with the business.",
+      "copy": [
+       "Lupin Ltd has owned its Brazilian arm, Medquimica, since 2015. It now sells Medquimica to Biolab Farma Genericos Ltda."
+      ]
+     },
+     "why": "Explains the cash-free, debt-free basis and makes clear the unit sold is Lupin's arm."
+    },
+    "8": {
+     "set": {
+      "dek": "Lupin will still serve the Brazilian market through a dedicated local affiliate."
+     },
+     "why": "States plainly what stays in Brazil instead of the vague 'what stays local'."
+    }
+   },
+   {
+    "input_tokens": 833,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 148,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "repair-round-again-30c2b8701cd0cf7cf343": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T10:24:20+00:00",
+  "req": "build-20261225-153333-midday-2026-12-20-v2",
+  "attempt": "51768391540.1",
+  "reply": [
+   {
+    "2": {
+     "set": {
+      "dek": "The agreed price is $40 million. On a cash-free, debt-free basis, neither cash nor debt moves with the business.",
+      "copy": [
+       "Lupin Ltd has owned its Brazilian arm, Medquimica, since 2015. Shareholders in Lupin Ltd see that arm go to Biolab Farma Genericos Ltda."
+      ]
+     },
+     "why": "Explains the basis and names the group selling, with who kept."
+    },
+    "8": {
+     "set": {
+      "dek": "Indian pharma investors should note Lupin will still serve the Brazilian market through a dedicated local affiliate."
+     },
+     "why": "Names the who and explains what stays, in plain words."
+    }
+   },
+   {
+    "input_tokens": 727,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 768,
+    "output_tokens": 142,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "recheck-7b2b02da1b56693b71e0": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-25T10:25:16+00:00",
+  "req": "build-20261225-153333-midday-2026-12-20-v2",
+  "attempt": "51768391540.1"
+ },
+ "recheck-07f900dcf99018279415": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T10:26:43+00:00",
+  "req": "build-20261225-153333-midday-2026-12-20-v2",
+  "attempt": "51768391540.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Lupin agreed to sell Medquimica, its Brazilian drug subsidiary owned since 2015, to Biolab Farma Genericos for $40 million, paid partly upfront and the rest over two years.\", \"why\": \"The slides give no reason for the sale; they only set out the terms, the buyer, the approval needed and that Lupin will keep serving Brazil through a local affiliate.\", \"soWhat\": \"As an investor, I would expect Lupin to receive up to about $40 million in stages, subject to adjustments and Brazil's antitrust approval, while still keeping a presence in that market.\", \"confusions\": [{\"slide\": 2, \"line\": \"For Lupin Ltd shareholders, the buyer is Biolab Farma Genericos Ltda.\", \"why\": \"I could not tell why the buyer is described as being the buyer \\\"for Lupin Ltd shareholders\\\". It reads as if shareholders are involved in the purchase or there is a different buyer for someone else, and I had to guess it simply means Biolab is buying Medquimica.\"}], \"repeats\": [], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":2,\"figure\":\"$40 million\",\"fact\":\"F01\",\"ok\":true},{\"slide\":2,\"figure\":\"2015\",\"fact\":\"F01\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":2,\"set\":{\"body\":[\"Lupin Ltd has owned its Brazilian arm, Medquimica, since 2015. Shareholders now have a buyer for it: Biolab Farma Genericos Ltda.\"]}}],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures, names and buyer match the pack; only the shareholder phrasing about the buyer could read more clearly.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2850,
+        "cache_read": 0,
+        "cache_write": 6741,
+        "total": 9595
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
  }
 }

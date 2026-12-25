@@ -1,0 +1,23 @@
+{
+  "step": "certify",
+  "status": "failed",
+  "problems": [
+    "✗ Sameness review"
+  ],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 39.6,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v2/cold-read.json": "853c4aca0886d9df33d49c62bac4d423d41341ecdbdf046ae803caf0848571c6"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v2/audit.txt": "1b4f8b8ce27e1142749f7d3376a11fdd78c732317fbed0c7c77b49df4b5d8711"
+  },
+  "at": "2026-12-25T10:27:54+00:00",
+  "req": "build-20261225-153333-midday-2026-12-20-v2",
+  "attempt": "51768391540.1"
+}
