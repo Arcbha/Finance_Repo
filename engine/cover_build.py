@@ -29,6 +29,7 @@ art and renders the options. No DeepSeek call at all.
 import argparse
 import html
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -531,6 +532,12 @@ def preflight(spec, color, slug=None, fit=False):
                     for k in blocks:
                         b_ = (opt or {}).get(k["kind"]) or {}
                         size = int(b_.get("size") or (28 if k["kind"] == "label" else 44))
+                        need = math.ceil(k["widest"]) + 4
+                        if opt is not None and not b_.get("w") and k["widest"] > k["inner"] - 1 and int(b_.get("x", 0)) + need <= W - SIDE:
+                            b_["w"] = need          # no width was asked for: our estimate was short, and a smaller size only shrank it too (E-380)
+                            opt[k["kind"]] = b_
+                            fitted.append(f"{oid} {k['kind']} width {k['inner']:.0f}→{need} px")
+                            k["inner"] = need
                         scale = min(1.0, k["inner"] / k["widest"]) if k["widest"] > k["inner"] + 1 else 1.0
                         if k["kind"] == "claim":
                             scale = min(scale, H * CLAIM_SHARE / max(1, k["nlines"] * size, k["h"]))      # as it sets: line height and plate too

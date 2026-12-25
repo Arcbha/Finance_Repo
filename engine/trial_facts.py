@@ -49,8 +49,8 @@ def run(slug: str, fresh: bool = False, urls: list | None = None, brief: str = "
     if reserve:
         import reserve_stories
         rows, count, enough = reserve_stories.fill(slug, rows, article)
-    if more and article and sum(r.get("status") == "OK" for r in rows) < need:
-        rows = fact_pack.top_up(slug, rows, before, need)
+    if more and article and sum(r.get("status") == "OK" for r in rows) <= need:      # one more than the least: five facts for six slides told two of them twice (E-384)
+        rows = fact_pack.top_up(slug, rows, before, need + 1)
     ok = [r for r in rows if r.get("status") == "OK"]
     rule = "printed in a fetched article (used as printed, attributed to it)" if article else "confirmed by two sources"
     if reserve and not enough:

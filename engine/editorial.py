@@ -264,6 +264,26 @@ EXPLAINS = re.compile(r":|\bis\b|\bare\b|\bmeans\b|\(|\s—\s|\bso\b|, which\b",
 DOES = r"(?:\w+ly )?(?:bar|stop|prevent|keep|block|ban|let|allow|make|mean|measure|show|track|count|compare|protect|limit|force|give|guarantee)s?\b"
 
 
+THING = r"(?:prices?|yields?|rates?)"
+CAUSE = re.compile(rf"(?i)^(?P<who>[^.;:?]*?\b{THING}(?: and [^.;:?]{{0,40}}?\b{THING})?) (?:have |has |had |also |may |could |can |will )*"
+                   r"(?:made?|makes|weighed|weigh|hurts?|pushed|push|pulled|dragged|drag|hit|lifted|lift|helped|boosted|squeezed?|raised?)\b")
+WAY = re.compile(r"(?i)\b(?:high(?:er)?|low(?:er)?|ris\w+|rose|fall\w*|fell|drop\w*|rebound\w*|costl\w+|cheap\w*|dear\w*|climb\w*|soar\w*|soft\w*|firm\w*|"
+                 r"eas\w+|surg\w*|weak\w*|strong\w*|up|down|gain\w*|jump\w*|spik\w*|elevated|steady|volatile|mov\w+|chang\w+|swing\w*|declin\w*|"
+                 r"sl[iu]\w+|increas\w*|decreas\w*|hik\w*|cut\w*|steep\w*|record|costs?|rally\w*|recover\w*)\b")
+
+
+def cause_issues(lines):
+    """[(slide, line)] → a price, yield or rate given as the cause without saying which way it went: "Oil prices and US yields made bonds
+    less attractive" cost a post its second look (postmarket-2026-12-16-v2, E-379)"""
+    out = []
+    for n, line in lines:
+        for x in re.split(r"(?<=[.!?;])\s+", str(line).replace("*", "")):
+            m = CAUSE.match(x)
+            if m and not WAY.search(m["who"]):
+                out.append(f"slide {n}: ‘{x[:60]}’ gives a cause without its direction: say whether {m['who'].strip()[:40]} rose or fell")
+    return out
+
+
 def jargon_issues(copy_by):
     """copy_by: [(slide no., line)] in reading order. A trade word is explained in the sentence that first uses it, or by a later
     sentence of the same slide that says what it does ("Lock-ins on $103 billion of shares end" · "A lock-in bars early investors

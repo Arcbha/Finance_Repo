@@ -385,6 +385,27 @@ def without_own_day(text, source):
     return AS_OF.sub(lambda m: ("" if m[1] else m[5]) if own(m) else m[0], text)
 
 
+FULL_DAY = re.compile(rf"\b(?:(\d{{1,2}}) ({'|'.join(MONTHS)})[a-z]*|({'|'.join(MONTHS)})[a-z]* (\d{{1,2}}))(,? )(20\d\d)\b", re.I)
+COMING = re.compile(r"(?i)\b(?:due|will|would|plans?|expected|scheduled|matur\w+|until|till|by|expires?|to be|between)\b")
+
+
+def without_wrong_year(text, source):
+    """a day still to come keeps no year the article does not print when that year would put it in the past: "due to mature between
+    December 21 and March 31", written on 21 December 2026, came back as "March 31, 2026" (E-383)"""
+    at = published(source)
+    if not at or not COMING.search(text or ""):
+        return text
+
+    def fix(m):
+        try:
+            when = date(int(m[6]), MONTHS.index((m[2] or m[3])[:3].lower()) + 1, int(m[1] or m[4]))
+        except ValueError:
+            return m[0]
+        printed = any((f[1] or f[4], (f[2] or f[3])[:3].lower(), f[6]) == (m[1] or m[4], (m[2] or m[3])[:3].lower(), m[6]) for f in FULL_DAY.finditer(source))
+        return m[0] if printed or (at - when).days < 60 else m[0][:m.start(5) - m.start()]
+    return FULL_DAY.sub(fix, text)
+
+
 def same_days(text, part, at):
     """every day and year the fact names stands in this passage: printed there, as the weekday it was in the week up to the article (a "Friday" in
     a Sunday article is the 18th, never the 25th), or, for a
@@ -648,6 +669,8 @@ def check(facts, texts, single_source=False, dates=False):
         # "agreed on 20 December 2026" when the article only came out that day: a deal keeps no date its article does not give (E-316)
         if claims.DEAL.search(f["text"] or "") and (home := next((texts[s] for s in f.get("sources") or [] if s in texts), "")):
             f["text"] = without_own_day(f["text"], home)
+        if home := next((texts[s] for s in f.get("sources") or [] if s in texts), ""):
+            f["text"] = without_wrong_year(f["text"], home)
         figs = norm_figs(f.get("text", ""))
         # a source backs the row only if it says the same thing: sign, unit, currency, direction and whose figure it is
         # (2026-12-18 review: "+5%" was accepted when both sources printed "−5%")

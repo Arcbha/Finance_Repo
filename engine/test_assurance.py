@@ -158,3 +158,62 @@ def test_what_a_reader_keeps_in_mind_is_no_promise():
             "The buyback keeps the focus on cash.", "Owners keep the buyback price in view.")
     assert not any("promises more" in x for line in fine for x in found(line, article))
     assert any("promises more" in x for x in found("Shareholders keep their dividend in full.", article))
+
+
+def test_the_readers_own_group_is_named_by_its_noun():
+    """six slides each had to print "Indian retail investors" in full (midday-2026-12-20-v3, E-377)"""
+    who = edition.norm("Indian retail investors")
+    on = lambda text, w=who: edition.group_named(w, {"heading": text, "dek": ""})  # noqa: E731
+    assert on("NSE added 1 crore investors") and on("An investor can open two accounts")
+    assert not on("Foreign investors sold shares") and not on("Big institutional investors sold") and not on("The market fell")
+    assert on("Foreign investors sold while small investors bought")
+    assert not on("Exporters gained", edition.norm("Indian importers")) and on("Importers pay more", edition.norm("Indian importers"))
+    assert not on("Investors sold", edition.norm("Vedanta Aluminium investors")) and not on("Investors sold", edition.norm("bond investors"))
+
+
+def test_a_mark_that_was_crossed_is_not_cut_out_of_its_sentence():
+    """"registered with NSE crossed as of December 17." was left when the heading's figure went (E-378)"""
+    import slide_build
+    s = {"heading": "The accounts passed 28 crore", "dek": "One investor, two accounts.", "copy": ["The accounts registered with NSE crossed 28 crore as of December 17."]}
+    slide_build.heading_echo(s)
+    assert "crossed as of" not in s["copy"][0]
+    fell = {"heading": "Gold falls 4% to $3,700", "dek": "", "copy": ["Spot gold fell 4% on Tuesday as the dollar rose."]}
+    slide_build.heading_echo(fell)
+    assert fell["copy"] == ["Spot gold fell on Tuesday as the dollar rose."]
+
+
+def test_a_cause_says_which_way_it_went():
+    import editorial
+    bad = lambda x: bool(editorial.cause_issues([(4, x)]))  # noqa: E731
+    assert bad("On 16 December the yield rose. Oil prices and US yields made bonds less attractive.")
+    assert bad("Interest rates hurt home buyers.")
+    assert not bad("Costlier oil and higher US yields made these bonds less attractive.")
+    assert not bad("Rebounding oil prices and US yields weighed on bonds.")
+    assert not bad("The Fed raised interest rates by 0.25 points.")
+    assert not bad("Their interest rates help show how much it could save.")
+
+
+def test_a_sum_in_words_is_the_same_sum_with_the_sign():
+    slide = lambda fact: {"title": "Banks run over ₹3 trillion short", "dek": "Cash is tight.", "fact": fact, "who": "banks"}  # noqa: E731
+    bad = lambda s: [x for x in edition.copy_errors(1, s) if "outside fact" in x]  # noqa: E731
+    assert not bad(slide("the deficit widened to more than 3 trillion rupees last week"))
+    assert not bad(slide("the deficit widened to Rs 3 trillion"))
+    assert bad(slide("the deficit widened to $3 trillion")) and bad(slide("the deficit widened to 4 trillion rupees"))
+
+
+def test_a_sum_leaves_with_its_currency_or_not_at_all():
+    import slide_build
+    line = "Certificates worth 6.7 trillion rupees mature before the year ends."
+    s = {"heading": "Banks had 6.7 trillion rupees due", "dek": "", "copy": [line]}
+    slide_build.heading_echo(s)
+    assert "worth rupees" not in s["copy"][0]
+
+
+def test_a_coming_day_takes_no_year_already_gone():
+    import fact_pack
+    page = "# Banks\n2026-12-21T14:40:15+05:30\n\nCertificates worth 6.7 trillion rupees are due to mature between December 21 and March 31, a tight period."
+    fix = lambda x, p=page: fact_pack.without_wrong_year(x, p)  # noqa: E731
+    assert fix("Certificates are due to mature between December 21 and March 31, 2026, a tight period.") == "Certificates are due to mature between December 21 and March 31, a tight period."
+    assert fix("Results are due on 24 December 2026.") == "Results are due on 24 December 2026."
+    assert fix("The bill due on 31 March 2026 was paid.", page + " It fell due on 31 March 2026.") == "The bill due on 31 March 2026 was paid."
+    assert fix("Shares rose on 5 February 2026.") == "Shares rose on 5 February 2026."

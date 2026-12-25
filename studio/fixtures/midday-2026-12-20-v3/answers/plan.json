@@ -1,0 +1,210 @@
+{
+ "slides": [
+  {
+   "n": 1,
+   "component": "HOOK",
+   "cite": "F01",
+   "who": "Indian retail investors",
+   "heading": "NSE now counts 14 crore investors",
+   "dek": "One person counts once, however many accounts they hold.",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a long queue ticket roll",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   }
+  },
+  {
+   "n": 2,
+   "component": "LOCK-IN",
+   "cite": "F02",
+   "who": "Indian retail investors",
+   "heading": "NSE added 1 crore investors in eight months",
+   "dek": "Each investor is one person. How many accounts do they hold?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a turnstile at a station gate",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "number",
+   "pays": "how fast it grows",
+   "openLine": "How many accounts do they hold?"
+  },
+  {
+   "n": 3,
+   "component": "BODY 1",
+   "cite": "F03",
+   "who": "Indian retail investors",
+   "heading": "The accounts passed 28 crore, twice the investors",
+   "dek": "An investor can open accounts with several brokers. Where do these investors live?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "two identical key rings side by side",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "quote",
+   "pays": "people against accounts",
+   "openLine": "Where do these investors live?"
+  },
+  {
+   "n": 4,
+   "component": "REHOOK 1",
+   "cite": "F04",
+   "who": "Indian retail investors",
+   "heading": "Maharashtra leads with 2.1 crore investors",
+   "dek": "Uttar Pradesh has 1.7 crore and Gujarat 1.2 crore. How old is the typical investor?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "three stacks of blank cards of different heights",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "chart",
+   "pays": "where they live",
+   "openLine": "How old is the typical investor?"
+  },
+  {
+   "n": 5,
+   "component": "BODY 2",
+   "cite": "F05",
+   "who": "Indian retail investors",
+   "heading": "The middle investor is now 33 years old",
+   "dek": "Investors were older before: the middle age was 38. Who else is joining?",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a backpack hung on an office chair",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "versus",
+   "pays": "who they are",
+   "openLine": "Who else is joining?"
+  },
+  {
+   "n": 6,
+   "component": "BODY 3",
+   "cite": "F06",
+   "who": "Indian retail investors",
+   "heading": "Women are now 25.2% of individual investors",
+   "dek": "That is about one investor in four.",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a handbag beside a notebook on a table",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "photo",
+   "pays": "who is joining"
+  },
+  {
+   "n": 7,
+   "component": "CLOSING",
+   "cite": "F07",
+   "who": "Indian retail investors",
+   "heading": "Phones now carry 21.9% of share trading",
+   "dek": "Investors used phones for only 8.6% of it in FY19.",
+   "block": "para",
+   "copy": [],
+   "picture": {
+    "subject": "a mobile phone lying on a wooden table",
+    "kind": "product",
+    "why": "the literal thing this slide is about"
+   },
+   "kind": "sentence",
+   "pays": "how they trade"
+  },
+  {
+   "n": 8,
+   "component": "CTA",
+   "dek": "Follow The Rupee Magazine to learn who is joining India's share market."
+  }
+ ],
+ "structure": {
+  "HOOK": "NSE now counts 14 crore investors",
+  "LOCK-IN": {
+   "type": "contrast",
+   "text": "NSE added 1 crore investors in eight months"
+  },
+  "BODY 1": {
+   "slides": [
+    3
+   ],
+   "insight": "Accounts are not people: there are two accounts for each investor"
+  },
+  "REHOOK 1": "Maharashtra leads with 2.1 crore investors",
+  "BODY 2": {
+   "slides": [
+    5,
+    6
+   ],
+   "insight": "The typical investor is getting younger"
+  },
+  "CLOSING": "Phones now carry 21.9% of share trading",
+  "CTA": "See who joins the market next"
+ },
+ "picks": [
+  {
+   "key": "F01",
+   "why": "explains the story"
+  },
+  {
+   "key": "F02",
+   "why": "explains the story"
+  },
+  {
+   "key": "F03",
+   "why": "explains the story"
+  },
+  {
+   "key": "F04",
+   "why": "explains the story"
+  },
+  {
+   "key": "F05",
+   "why": "explains the story"
+  },
+  {
+   "key": "F06",
+   "why": "explains the story"
+  }
+ ],
+ "caption": "India has 14 crore registered investors. The accounts are twice as many.",
+ "follow": {
+  "slide3": "Follow The Rupee Magazine to see past the big count",
+  "last": "See who joins the market next"
+ },
+ "deep": {
+  "lens": "macro",
+  "shape": "zoom",
+  "shapeWhy": "from the count to the person",
+  "companies": [],
+  "effect": {
+   "slide": 3,
+   "text": "The accounts passed 28 crore, twice the investors"
+  },
+  "insight": {
+   "line": "Accounts are not people: there are two accounts for each investor",
+   "slide": 3
+  },
+  "dinnerNumber": {
+   "text": "14 crore",
+   "slide": 1
+  },
+  "rupeeMaths": {
+   "text": "The accounts passed 28 crore, twice the investors",
+   "slide": 3
+  },
+  "screenshot": {
+   "slide": 4,
+   "why": "the ranking of states"
+  }
+ }
+}

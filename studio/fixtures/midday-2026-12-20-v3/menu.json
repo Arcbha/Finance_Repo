@@ -1,0 +1,89 @@
+{
+ "date": "2026-12-20",
+ "edition": "midday",
+ "status": "building",
+ "made": "2026-12-20T12:21:00+05:30",
+ "decide_by": "2026-12-20T12:30:00+05:30",
+ "by": "scheduler",
+ "note": "Sunday 20 Dec 2026, NSE closed. Every price is the last close: Fri 18 Dec for single stocks, week to 18 Dec for indices and flows; the clock is the week ahead (Mon 21 - Thu 24 Dec, holiday Fri 25 Dec; Winter Session 21-30 Dec, seven sitting days). No intraday Sunday move is claimed. No choice by 12:30 IST -> scheduler builds top (c1). Evidence for every figure: news/deepdive/2026-12-20/notes.md. One explicit same-day repeat (c3, 19 Dec evening menu c2, not chosen); no candidate was substituted.",
+ "excluded": [
+  {
+   "subject": "Vedanta Aluminium index entry",
+   "why": "19 Dec midday chosen subject"
+  },
+  {
+   "subject": "Essar Ports Dadri multimodal hub",
+   "why": "19 Dec evening chosen subject, same weekend"
+  },
+  {
+   "subject": "RBI MPC minutes",
+   "why": "18 Dec evening deep dive (last 7 days)"
+  },
+  {
+   "subject": "Kotak's IndusInd stake",
+   "why": "18 Dec midday deep dive (last 7 days)"
+  },
+  {
+   "subject": "Foreign money moves from old India to industrials",
+   "why": "18 Dec evening menu c2; same story as the foreign-investor sector rotation copy, and a macro lens already covers today's flows (c5)"
+  },
+  {
+   "subject": "Trade deals of 15-17 Dec, natural diamonds, Fed/rupee, gold-loan lenders",
+   "why": "14-17 Dec deep dives (last 7 days)"
+  },
+  {
+   "subject": "India's foodgrain output loss (SBI Research, 38 mn tonnes)",
+   "why": "strong event but no listed-company or price anchor in the source; kept as reserve if a company lead fails verification"
+  },
+  {
+   "subject": "POWERGRID data-centre bet; An IndiGo co-founder / Adani airline; US farm tariff quotas",
+   "why": "19 Dec evening menu c5, c3, c4 (not chosen, still the same weekend's leads)"
+  },
+  {
+   "subject": "Japan's rate hike / yen at 161; Battery Smart Rs 1,650 crore raise; the pay panel's bill",
+   "why": "19 Dec midday menu c3, c4, c1"
+  },
+  {
+   "subject": "HDFC Securities 'stocks to buy', penny stocks, hotel 'tactical plays', Maharashtra bank cyber fraud, Christmas market holiday note",
+   "why": "tip lists / single-outlet news / calendar note - not deep-dive subjects"
+  }
+ ],
+ "top": "c5",
+ "candidates": [
+  {
+   "id": "c5",
+   "rank": 5,
+   "lens": "macro",
+   "subject": "NSE unique registered investors crossed 14 crore on 17 Dec (28 crore accounts) while FIIs bought Rs 13,941 crore in the week and the Nifty still fell 0.8%",
+   "title": "NSE investor base tops 14 crore on 17 Dec",
+   "why_today": "The exchange's Saturday release (19 Dec) put the unique investor base at 14 crore on 17 Dec and registered accounts above 28 crore; the same week's settled data showed FIIs net buyers of Rs 13,941 crore across all five sessions and domestic institutions net sellers, with the Nifty closing the week 0.8% lower at 25,728 - the divergence is the story before a four-day week.",
+   "angle": "A record investor base is not demand on the day: the exchange's own count says who is registered, while the flow table says who bought. The post sets the 1 crore added in eight months against Rs 10,393 crore of FII cash buying (plus ~Rs 5,200 crore IPO/QIP) and a falling index - and explains what the week ahead (Winter Session, eight IPO closings and listings) does to both.",
+   "not_a_repeat": "Recent flow/macro deep dives were the Fed and the rupee (15-17 Dec) and the 18 Dec evening menu's foreign-rotation piece; the exchange's investor-base number has not been used in 7 days of deep dives, and this pairs it with the settled weekly flows rather than a sector rotation.",
+   "figures": [
+    "NSE unique registered investors 14 crore on 17 Dec 2026 (+1 crore in eight months from 13 crore in April); registered accounts (client codes) above 28 crore, vs 27 crore in September (exchange release via ET 19 Dec 14:22)",
+    "FIIs net bought Rs 13,941 crore in the week to 18 Dec on settled data (net buyers all five sessions); provisional cash market Rs 10,393 crore plus ~Rs 5,200 crore via IPOs/QIPs; DIIs net sellers ~Rs 890 crore (provisional) (ET 19 Dec 13:57 citing NSDL/exchange settled figures and an exchange flow table)",
+    "Nifty 25,728 (-0.8%) and Sensex 83,654 (-1.1%) for the week to 18 Dec (ET 19 Dec 13:57; NSE close 18 Dec)"
+   ],
+   "sources": [
+    {
+     "outlet": "ET, 'NSE investor base crosses 14 crore, adds 1 crore in 8 months; registered accounts top 28 crore' (19 Dec 14:22 IST)",
+     "url": "https://economictimes.indiatimes.com/markets/stocks/news/nse-investor-base-crosses-14-crore-adds-1-crore-in-8-months-registered-accounts-top-28-crore/articleshow/136872411.cms"
+    },
+    {
+     "outlet": "ET, 'FIIs pump Rs 13,941 crore into equities: Will Christmas cheer keep the buying momentum alive?' (19 Dec 13:57 IST; settled Rs 13,941 cr, provisional Rs 10,393 cr cash + ~Rs 5,200 cr IPO/QIP, DIIs -Rs 890 cr, Nifty 25,728, Sensex 83,654)",
+     "url": "https://economictimes.indiatimes.com/markets/stocks/news/fiis-pump-rs-13941-crore-into-equities-will-christmas-cheer-keep-the-buying-momentum-alive/articleshow/136872163.cms"
+    },
+    {
+     "outlet": "NSDL FPI data (primary, week to 18 Dec) / NSE settlement data - page not machine-readable today",
+     "url": "https://www.fpi.nsdl.co.in/"
+    },
+    {
+     "outlet": "Evidence notes: news/deepdive/2026-12-20/notes.md",
+     "url": "news/deepdive/2026-12-20/notes.md"
+    }
+   ]
+  }
+ ],
+ "chosen": "c5",
+ "chosen_at": "2026-12-20T12:32:50+05:30"
+}
