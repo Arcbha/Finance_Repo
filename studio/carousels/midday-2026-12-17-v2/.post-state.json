@@ -1,7 +1,8 @@
 {
  "counts": {
   "full": 3,
-  "reuse": 1
+  "reuse": 2,
+  "changed": 1
  },
  "decisions": [
   {
@@ -49,6 +50,30 @@
     4,
     5,
     7
+   ]
+  },
+  {
+   "at": "2026-12-25T05:05:21+00:00",
+   "req": "build-20261225-100600-midday-2026-12-17-v2",
+   "attempt": "51728218984.1",
+   "action": "reuse",
+   "why": "nothing changed since the review of 2026-12-25T04:22",
+   "slides": []
+  },
+  {
+   "at": "2026-12-25T05:07:11+00:00",
+   "req": "build-20261225-100600-midday-2026-12-17-v2",
+   "attempt": "51728218984.1",
+   "action": "changed",
+   "why": "slides 1, 2, 3, 4, 5 changed since the last look; 2, 3, 4, 5 in its own words",
+   "slides": [
+    1
+   ],
+   "own": [
+    2,
+    3,
+    4,
+    5
    ]
   }
  ],
@@ -182,6 +207,27 @@
      "what": "desk: State the period and comparison, and remove the ambiguous phrase 'this fall'."
     }
    ]
+  },
+  {
+   "at": "2026-12-25T05:07:42+00:00",
+   "req": "build-20261225-100600-midday-2026-12-17-v2",
+   "attempt": "51728218984.1",
+   "action": "changed",
+   "slides": [
+    1
+   ],
+   "engine": "5c907ad22f33",
+   "files": {
+    "01.mp4": "46b4a4c6ba626b4adf150e422503d5b1dd26cf1129de2a0f7e9f92e7474a9a17",
+    "02.png": "9fc1fcba800a332a8050cffcb139d17c8cf94696f62d181d57435562a1c75ccc",
+    "03.png": "9d45f92310269321761411a19427ddcf8568e4c0879e03f93f942177ad616989",
+    "04.png": "13e36539a9a26a23dd594465beabb0b76564a5a15a215d868406ff12df893d6a",
+    "05.png": "57a0a82f8d3a5c8afdc554a947f9e4e6c73276f6c814195c25773a482cec4fa9",
+    "06.png": "856c69963d094902863ffa700ddc30ab8d1b36ed50039e910d5a4d115e9132ce",
+    "07.png": "3b4a151eb167658a7bbbb7319fc0cf82e53b69ddd5e3da245f269ba1a66e776e",
+    "08.png": "a626a23629ef3de13cded98771080d58b052ea4a422c550889e0da3241cc10cb"
+   },
+   "blocking": []
   }
  ],
  "rounds": [
@@ -235,6 +281,31 @@
     "03.png": "d951b94c6046afbd7cfbcab7441af6e10dd2c26dad5ac9354ceba2f96bf92a86",
     "04.png": "22c8c3ae2ef7089c9eae046d0fd0432bbf484f55bf364716e7d0e0e8299913c6",
     "05.png": "26294d3eaf120c97249b73bd7a7585f299a6106a4cbdf098dae636ceb4e35608",
+    "06.png": "856c69963d094902863ffa700ddc30ab8d1b36ed50039e910d5a4d115e9132ce",
+    "07.png": "3b4a151eb167658a7bbbb7319fc0cf82e53b69ddd5e3da245f269ba1a66e776e",
+    "08.png": "a626a23629ef3de13cded98771080d58b052ea4a422c550889e0da3241cc10cb"
+   }
+  },
+  {
+   "at": "2026-12-25T05:07:11+00:00",
+   "req": "build-20261225-100600-midday-2026-12-17-v2",
+   "attempt": "51728218984.1",
+   "stage": "review",
+   "fixed": [
+    "slide 3: the follow line in its plain form; heading, dek, copy rewritten in the review's own words",
+    "slide 2: heading, dek, bullets rewritten in the review's own words",
+    "slide 4: dek rewritten in the review's own words",
+    "slide 5: heading, dek, bullets rewritten in the review's own words",
+    "slide 1: cover claim: “Manappuram Finance lends against gold whose price moves” → “JPMorgan cuts Manappuram Finance to Neutral”; dek: “The gold-loan lender faces slower expected growth, which matters to its shareholders.” → “JPMorgan lowered Manappuram Finance's rating to Neutral from Overweight.”"
+   ],
+   "open": [],
+   "asked": true,
+   "files": {
+    "01.mp4": "46b4a4c6ba626b4adf150e422503d5b1dd26cf1129de2a0f7e9f92e7474a9a17",
+    "02.png": "9fc1fcba800a332a8050cffcb139d17c8cf94696f62d181d57435562a1c75ccc",
+    "03.png": "9d45f92310269321761411a19427ddcf8568e4c0879e03f93f942177ad616989",
+    "04.png": "13e36539a9a26a23dd594465beabb0b76564a5a15a215d868406ff12df893d6a",
+    "05.png": "57a0a82f8d3a5c8afdc554a947f9e4e6c73276f6c814195c25773a482cec4fa9",
     "06.png": "856c69963d094902863ffa700ddc30ab8d1b36ed50039e910d5a4d115e9132ce",
     "07.png": "3b4a151eb167658a7bbbb7319fc0cf82e53b69ddd5e3da245f269ba1a66e776e",
     "08.png": "a626a23629ef3de13cded98771080d58b052ea4a422c550889e0da3241cc10cb"

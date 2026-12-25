@@ -2,25 +2,25 @@
   "step": "review",
   "status": "failed",
   "problems": [
-    "  slide 5 · repeat: auction of pledged gold told on slides [4, 5]: Slide 5 explains again that unpaid loans can lead to the gold being auctioned.",
     "  slide 7 · reader: “In Q3 FY27, gold-loan lenders may grow lending against pledged gold more slowly.”: 'Q3 FY27' is not explained in months, and 'more slowly' has no earlier growth rate to compare with the 3%.",
-    "FLAG over-target: review 3.0 % > 2.0 %"
+    "slide 7: ‘In Q3 FY27, gold-loan lenders may grow lending against pledg’ — 'Q3 FY27' is not explained in months, and 'more slowly' has no earlier growth rate to comp",
+    "slide 1: ‘rating to Neutral from Overweight.’ — Slide 1 does not say what Neutral or Overweight means, so a newcomer has to guess that thi"
   ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 61.1,
+      "seconds": 31.1,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/audit.txt": "913935e7537a9f6fff139a2b28821ba452048ad2d039f7e96fba220a4a6b7adb"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/audit.txt": "e85316beea9648df8f5fe9bcf670ba6a51a6e492c3343b1eb5c0a7cd6b3b3e23"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/desk.md": "b5fd52a1445c445e7e5d13530c9c5079ef55eda449311770447963d75dce1c6f",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/cold-read.json": "74e60b7438415d761e70d1d3bf4197522a9daae39cbef80237c0027376d569d0"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/desk.md": "49005526fc54365602ac0edddb30b92f5c0c4fe5338df73cb6aa0cfe006470f0",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/cold-read.json": "760ad5687565365be38b1d93414663e86de449599e932ec54f6746ef8c6de827"
   },
-  "at": "2026-12-25T04:22:49+00:00",
-  "req": "build-20261225-091716-midday-2026-12-17-v2",
-  "attempt": "51722751676.1"
+  "at": "2026-12-25T05:07:42+00:00",
+  "req": "build-20261225-100600-midday-2026-12-17-v2",
+  "attempt": "51728218984.1"
 }

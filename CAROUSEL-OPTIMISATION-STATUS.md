@@ -2,7 +2,7 @@
 
 Plan: Archit's Account 1 brief (25 Dec 09:32 IST), on top of the Carousel Optimisation Plan (24 Dec). This file is the one backlog
 and the handoff. One editor: the "Optimise Sol, Sonnet and Opus usage" thread (primary); the midday thread ("Cut midday and
-evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-25 10:10 IST.
+evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-25 10:25 IST.
 
 ## Handoff (read first)
 
@@ -22,10 +22,28 @@ evening post costs") and the leaks thread ("Find the next token and call leaks")
 | B2 | P0 | midday thread (R2, R3) | Repeated Sonnet reviews; a words-only repair costs a full second review; no loop on the same failure and inputs | repair_round, recheck, post_state | Belrise 5 looks / 110,416; gold loans and Vedanta about 27K per second review | Belrise replay: one review + rechecks; same failure + inputs stops | merged (PR 614, E-304–E-306) | measure on tests 55–57: Belrise's looks 2–3 were full because the reviewer's own rewording counted as changed slides; Vedanta's second look would have been slides 3 and 6, not 8 (estimate) |
 | B3 | P1 | this thread | Opus cover call over 20K | creative_director | 5 calls 24 Dec: 22,648–24,171 (12.1–12.6K in, 10.5–11.9K out, answer ≈ 3.5K, ≈ 7K thinking); medium effort cut nothing | next validation post's cover call ≤ 20K with the cover passing its checks first time | merged (PR 615, E-243, phase 23_low_effort_opus) | measure on the first fresh post |
 | FE-1 | P0 | leaks thread | Financial and editorial integrity (entity, period, unit, derived %, conditions) | claims.py (new), fact_pack, slide_build, editorial_coordinator, edition, repair, preflight | Belrise never states the approvals its article names; Vedanta slide 6 prints 30 % where its prices give 35 %; AE Group's margin put on Belrise; a 10:36 AM price called a close | test_claims.py, replay R56–R59, no false alarm on saved posts | PR 617 (E-291), PR 610 merged | package findings on claims, figures and copy go to the leaks thread |
-| B5 | P0 | this thread | Five-post validation window | model-routing validation | none finished yet | 5 fresh certified posts in a row, averages in targets | not started | declare window (commit, switches, stories) once B2 and B3 merge |
+| B5 | P0 | this thread | Five-post validation window | model-routing validation | none finished yet | 5 fresh certified posts in a row, averages in targets | declared (V1 below), slugs in the lists | queue story 1 after PR 621 and tests 41, 55–57 |
 | B6 | P1 | this thread | Account 2's package: decision table | — | not received | every finding accept/adapt/resolved/defer/reject with reason and test | waiting | integrate when the coordinator relays it |
 | B8 | P1 | this thread | Cover headline that tells no event | creative_director | gold loans: 3 Sonnet reviews refused "Manappuram Finance lends against a moving gold price" | test_cover_headline; 5 of 69 saved cover titles flagged, each a state or mood | PR 618 (E-244) | merge; first cover call shows no extra correction |
+| FE-2 | P0 | leaks thread | GIFT Nifty previous close stale | gift_nifty | previousClose 25,488.00 in every Groww reading 23 Dec 02:44 – 24 Dec 07:50 | a stale previous close is refused or re-taken; 24 Dec slide 2 % re-checked | sent 25 Dec 10:15 | leaks thread |
 | B7 | P2 | this thread | Step rows miss calls the receipts count | run_report, token_ledger | midday-2026-12-21-v2: receipts 662,840 vs step rows 542,875 (DeepSeek facts/slides not in rows; 3 Sonnet runs short by 23K, 13K, 17K) | receipts stay the source; rows only place tokens by stage | open | low: receipts are complete |
+
+## Validation window V1 (brief §5) — declared, not open yet
+
+- Opens with the first queued story below, after PR 621 (E-307) is merged and tests 41, 55–57 have run. The commit and the
+  switch set are written here when it opens; no engine change during the window except a fix for a stop inside it, which is
+  logged here and counts the failed attempt.
+- Switches: every list in `validation.lists` of studio/model-routing.json (premarket 19, edition 13, incl. 23_low_effort_opus).
+- Stories, in order (fresh: no build of these slugs before; unpublished):
+  1. midday-2026-12-20-v2 · Lupin sells Medquimica ($40M, Brazil approval pending) · seeded by the midday thread
+  2. evening-2026-12-21-v4 · Pernod Ricard India files IPO papers · seeded by the midday thread
+  3. postmarket-2026-12-18-v2 · the 18 Dec session from saved candidates · seeded by the midday thread
+  4. premarket-2026-12-28-v2 · test copy of Monday's 07:00 story with that morning's GIFT Nifty reading (no past day has a sound
+     reading: 21 Dec has no previous close, 10–16 Dec have no source link, and Groww's previous close stayed 25,488.00 from
+     23 Dec 02:44 to 24 Dec 07:50, FE-2)
+  5. one more story, chosen when 1–3 have run
+- Counting: every failed attempt, retry, correction, fallback and restart in the window; tokens over certified posts (undefined
+  with none); cache reads once; provider waits apart; needs-repair, blocked or incomplete = not passed; failed stories stay listed.
 
 ## Token reconciliation (25 Dec, studio/post-tokens.json against receipts)
 
