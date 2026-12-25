@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-the-flow-reel-joins-two-large-costs-into-one-band-called-etc",
+ "history": [
+  {
+   "at": "2026-12-25T20:55:02+00:00",
+   "status": "VERIFIED",
+   "main_commit": "f5f737c16dd9085ad2aa51a7ebe40de6f91b5210",
+   "reason": "Actual live build flow-2026-12-25-v6, 26 December 02:13 IST. Depreciation (46.3) and 'Interest & other' (45.9) are two bands, and all bands add up to 150.3. Recomputed from the filing: interest alone is 45.0. The year-ago loss is now 49.3, per 100 of sales in both years, and the frame was looked at. Measured token saving: none.",
+   "after": 3
+  }
+ ]
+}
