@@ -146,7 +146,7 @@ FOR_GROUP = re.compile(r"(?:^|[.!?;]\s+)For (?:its |their |the |all |every )?(?:
 def group_named(who, slide):
     """all the group's words stand on the slide, apart or together: "Belrise Industries agrees to pay" · "Shareholders could see the
     bill change" (test 34, E-227)"""
-    said = norm(" ".join([slide.get("heading", ""), slide.get("dek", ""), *grammar.words_of(slide.get("copy", []))]))
+    said = norm(" ".join([slide.get("heading", ""), slide.get("dek", ""), *grammar.words_of([slide.get(k) for k in ("copy", "items", "bullets", "rows")])]))
     return bool(who) and all(re.search(r"(?<!\w)" + re.escape(w) + r"(?!\w)", said) for w in who.split())
 
 

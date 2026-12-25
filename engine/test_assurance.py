@@ -1,0 +1,100 @@
+"""what a slide's words may not claim beyond the article, and what the words step checks before the cover call is paid (E-316, E-317)"""
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import claims  # noqa: E402
+import clear_copy  # noqa: E402
+import edition  # noqa: E402
+
+LUPIN = ("# Lupin sells Brazilian arm\n2026-12-20\n\nLupin has agreed to sell its Brazilian subsidiary to Biolab Farma, a wholly owned subsidiary of Biolab & Co. "
+         "Lupin and Biolab plan to collaborate to ensure continued access to select Lupin medicines in Brazil.")
+BANK = ("# Lender pauses fee rise\n2026-12-20\n\nThe bank said existing borrowers will keep their current interest rate until March. "
+        "The bank may keep its branch network unchanged next year. Deposits fell because savers moved money into mutual funds.")
+
+
+def found(line, article):
+    return claims.stronger({"block": "para", "copy": [line]}, [article])
+
+
+@pytest.mark.parametrize("line, article", [
+    ("Brazilian customers keep their supply.", LUPIN),
+    ("Access to Lupin medicines in Brazil is guaranteed.", LUPIN),
+    ("The branch network stays unchanged next year.", BANK),
+    ("Depositors' money is always safe.", BANK),
+])
+def test_a_promise_the_article_does_not_make_is_refused(line, article):
+    assert any("promises more" in x for x in found(line, article))
+
+
+@pytest.mark.parametrize("line, article", [
+    ("Lupin and Biolab plan to ensure continued access to select medicines in Brazil.", LUPIN),
+    ("Existing borrowers keep their current interest rate until March.", BANK),
+    ("Watch whether the bank keeps its branches.", BANK),
+    ("The bank may keep its branch network unchanged next year.", BANK),
+])
+def test_what_the_article_says_may_be_said(line, article):
+    assert not found(line, article)
+
+
+def test_so_needs_a_cause_the_article_gives():
+    assert any("cause" in x for x in found("The buyer is a wholly owned subsidiary of Biolab & Co, so Lupin agreed to sell its Brazilian subsidiary.", LUPIN))
+    assert not found("Savers moved money into mutual funds, so deposits fell.", BANK)
+    assert not found("Existing borrowers keep their current interest rate until March, so your monthly payment needs no new budget.", BANK)
+
+
+def test_a_why_is_the_articles_reason_and_not_the_fact_again():
+    page = ("# Prices and oil\n2026-12-21\n\nRetail inflation accelerated to 6.17% in November. Vegetables cost far more than a year ago. The index covers food and fuel. "
+            "Elevated oil prices renewed concerns over the import bill on Monday.")
+    row = {"id": "F01", "text": "Retail inflation accelerated to 6.17% in November", "status": "OK", "verified_in": ["S01"]}
+    r = clear_copy.carry([{**row, "why": "Elevated oil prices renewed concerns over the import bill"}], {"S01": page})[0]
+    assert "why" not in r and "oil prices" in r["background"]
+    r = clear_copy.carry([{**row, "why": "Retail inflation accelerated in November"}], {"S01": page})[0]
+    assert "why" not in r and "background" not in r
+    near = page.replace("Vegetables cost far more", "It rose because vegetables cost far more")
+    r = clear_copy.carry([{**row, "why": "vegetables cost far more than a year ago"}], {"S01": near})[0]
+    assert r["why"].startswith("vegetables")
+
+
+def test_the_group_may_be_named_in_a_list_as_well():
+    who = edition.norm("gold borrowers")
+    assert not edition.group_named(who, {"heading": "Loans slow", "dek": "Banks lend less.", "copy": ["Prices fell."]})
+    assert edition.group_named(who, {"heading": "Loans slow", "dek": "Banks lend less.", "bullets": ["Gold borrowers get smaller loans"]})
+    assert edition.group_named(who, {"heading": "Loans slow", "dek": "Banks lend less.", "copy": ["Gold borrowers get smaller loans"]})
+
+
+def test_a_deal_keeps_no_date_its_article_does_not_give():
+    import fact_pack
+    page = "# Lupin sells Brazilian arm\n2026-12-20T11:51:16+05:30\n\nLupin has agreed to sell its Brazilian subsidiary to Biolab Farma for $40 million."
+    ask = lambda text, page=page: fact_pack.check([{"id": "F01", "text": text, "sources": ["S01"]}], {"S01": page}, True, True)[0]  # noqa: E731
+    r = ask("Lupin agreed to sell its Brazilian subsidiary to Biolab Farma for $40 million (announced 20 December 2026).")
+    assert r["status"] == "OK" and r["text"] == "Lupin agreed to sell its Brazilian subsidiary to Biolab Farma for $40 million."
+    r = ask("Lupin agreed on 20 December 2026 to sell its Brazilian subsidiary to Biolab Farma for $40 million.")
+    assert r["status"] == "OK" and "December" not in r["text"]
+    told = page + " The deal was signed on 20 December."
+    assert "20 December 2026" in ask("Lupin agreed on 20 December 2026 to sell its Brazilian subsidiary to Biolab Farma for $40 million.", told)["text"]
+    price = "# Lupin shares\n2026-12-21T16:00:00+05:30\n\nLupin shares closed at ₹2,100 on Monday."
+    assert "21 December 2026" in ask("Lupin shares closed at ₹2,100 on 21 December 2026.", price)["text"]
+
+
+def test_the_words_step_asks_what_the_dry_run_would_refuse():
+    import inspect
+
+    import slide_build
+    code = inspect.getsource(slide_build.check_all)
+    assert "group_named" in code and "claims.stronger" in code and "advice or certainty" in code
+
+
+def test_the_reviewer_is_not_told_a_nearby_line_is_the_cause(monkeypatch):
+    import cold_read
+    import fact_pack
+    page = ("# Prices and oil\n2026-12-21\n\nRetail inflation accelerated to 6.17% in November. Vegetables cost far more than a year ago. The index covers food and fuel. "
+            "Elevated oil prices renewed concerns over the import bill on Monday.")
+    row = {"id": "F01", "text": "Retail inflation accelerated to 6.17% in November", "status": "OK", "verified_in": ["S01"],
+           "why": "Elevated oil prices renewed concerns over the import bill"}
+    monkeypatch.setattr(clear_copy, "on", lambda slug: True)
+    monkeypatch.setattr(clear_copy, "pack_rows", lambda slug: [row])
+    monkeypatch.setattr(fact_pack, "source_texts", lambda slug: {"S01": page})
+    assert [x.strip().split(":")[0] for x in cold_read.desk_context("x")["F01"]] == ["background"]

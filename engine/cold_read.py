@@ -175,7 +175,9 @@ def desk_context(slug):
     import clear_copy
     if not clear_copy.on(slug):
         return {}
-    return {r["id"]: [f"  {k}: {v}" for k, v in clear_copy.context(r).items()]
+    import fact_pack
+    texts = fact_pack.source_texts(slug)               # a pack saved before E-316 may still hold a why its article never gives
+    return {r["id"]: [f"  {k}: {v}" for k, v in clear_copy.context(clear_copy.own_reason(dict(r), texts)).items()]
             for r in clear_copy.pack_rows(slug) if r.get("id")}
 
 
@@ -191,7 +193,8 @@ def desk_pack(slug):
     lines = [f"# Desk pack — {slug}", *reviewer_words.pack_head(slug), "", "## Confirmed facts (only these may print a figure)"]
     around = desk_context(slug)
     if any(around.values()):
-        lines.append("A why, background or compare line under a fact is verified in the fact's own article: a slide may say it, its figures are not printed.")
+        lines.append("A background or compare line under a fact stands in the fact's own article: a slide may say it, its figures are not printed. A why was found near the fact: "
+                     "check that it can be this fact's cause (right period, right company) before you accept a slide that says so.")
     flat = {k: " ".join(str(v).split()) for k, v in idx.items()}
     for k in idx:
         if status.get(k, "confirmed") == "confirmed":

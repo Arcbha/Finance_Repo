@@ -52,6 +52,9 @@ When a fact has no why, never invent one.
 PLAN_RULES = """- A fact's CONTEXT line (why, background, compare) is verified: the dek says the why or what it changes for the reader, never the
   headline again. Where a fact has no why, do not suggest one.
 - When a slide starts an unrelated story, its headline names the new company or body and what it did, so it reads alone.
+- Your headings and deks are printed as they stand; no later step may change them. So in them: no figure of speech ("a thinner cushion",
+  "a reprieve", "on paper"), and after the cover no question. A forecast names who made it. A share or a rise names what it is a share of and, when its fact gives it, the level
+  before it. A company, event or cause appears only if this slide or an earlier one has introduced it; so does the follow line's subject.
 - No two slides share a headline or dek idea; the closing names what to watch and why it matters, not the earlier headlines.
 """
 
@@ -130,10 +133,43 @@ def said(line, source):
     return False
 
 
+# a passage that gives a reason, not only two facts side by side
+REASON = re.compile(r"(?i)\b(?:because|due to|owing to|driv\w*|led by|trigger\w*|amid|as|after|follow\w*|on account of|thanks to|help\w*|boost\w*|weigh\w*|so that|"
+                    r"in order to|aim\w*|under|result\w*|caus\w*|reflect\w*|concerns?|fears?|hopes?|cheer\w*|fuel\w*|prompt\w*|drag\w*|pressur\w*|lift\w*|spark\w*|"
+                    r"on the back of|attribut\w*|cit(?:ed|es|ing)|blam\w*|reasons?|why|since|ahead of|support\w*|spur\w*|with|investors (?:sold|bought|dumped))\b")
+
+
+def gives_reason(line, fact, source):
+    """the article gives `line` as the reason for this fact: the passage that says it also speaks of the fact and joins the two. November's
+    inflation was put down to December's oil prices because both stood in one article (E-316)"""
+    import fact_pack
+    want, own, sents = content(line), content(fact), fact_pack.sentences(source)
+    if not sents or not own:
+        return False
+    i = max(range(len(sents)), key=lambda k: len(want & content(" ".join(sents[k:k + 2]))))
+    return bool(REASON.search(" ".join(sents[i:i + 2]))) and len(own & content(" ".join(sents[max(0, i - 1):i + 2]))) >= 0.15 * len(own)
+
+
+def own_reason(r, texts):
+    """the row keeps its why only as the article gives it: a why that says the fact again goes, one the article does not give as the
+    reason is background. Packs saved before E-316 pass here again when the slide words are written"""
+    ids = [s for s in dict.fromkeys([*(r.get("verified_in") or []), *(r.get("cited") or r.get("sources") or [])]) if s in texts]
+    why = r.get("why")
+    if not why or not ids:
+        return r
+    if len(content(why) - content(r.get("text"))) < 0.35 * len(content(why)):
+        r.pop("why")
+    elif not any(gives_reason(why, r["text"], texts[s]) for s in ids if said(why, texts[s])):
+        r.pop("why")
+        r["background"] = f"{r['background'].rstrip(' .')}; {why}" if r.get("background") else why
+    return r
+
+
 def carry(rows, texts):
     """keep each row's why / background / compare only when an article it cites says so, and never one that repeats the fact. A
     comparison that brings a new figure joins the fact's own text once an article backs the two together, so the plan and the slide
-    may print it; a new figure anywhere else would be refused on the slide, so that line goes"""
+    may print it; a new figure anywhere else would be refused on the slide, so that line goes. A why the article does not give as the
+    reason is kept as background, and one that only says the fact again goes"""
     import fact_pack
     import fig_meaning
     for r in rows:
@@ -153,6 +189,7 @@ def carry(rows, texts):
                 r[k] = line
             else:
                 r.pop(k, None)
+        own_reason(r, texts)
     return rows
 
 

@@ -94,7 +94,7 @@ def attempt(key, receipt, root):
     run = key.rsplit(":", 1)[0]
     slug = run_report.post_of(run, receipt, root)
     rows = run_report.stage_rows(root, slug, run)
-    mine = [r for r in run_report.jsonl(root / "studio/carousels" / str(slug) / "steps.jsonl") if r.get("run") == run]
+    mine = run_report.rows_of(root, slug, key)                      # this attempt's own, never the whole request's (Archit 2026-12-25)
     book, unknown = tokens_of(receipt)
     out = {"run": key, "at": receipt.get("at"), "slug": slug, "status": receipt.get("status"),
            "path": "controller" if rows else "planner" if book else "none", "test": post_cost.is_test(key), "phase": receipt.get("phase") or "not recorded",
@@ -102,8 +102,8 @@ def attempt(key, receipt, root):
            "models": book, "tokens": sum(r["tokens"] for r in book.values()), "stages": {}, "repair_tokens": repairs(mine), "reviews": reviews(mine), "commands": None,
            "usd": {}, "stopped": "", "began": "", "minutes": None, "reused": [], "unknown": unknown}
     try:
-        full = run_report.report(run, root)
-        got = run_report.measure(run, root, full)
+        full = run_report.report(key, root)
+        got = run_report.measure(key, root, full)
     except (OSError, ValueError, KeyError, TypeError) as e:
         out["unknown"].append(f"stages not read ({type(e).__name__})")
         return out
@@ -166,29 +166,16 @@ def sums(rows):
             "unread": sum(bool(a["unknown"]) for a in rows)}
 
 
-def once_per_request(rows, runs):
-    """a build request that went on after a limit or a provider wait has one receipt per attempt, but its dollars, minutes and commands
-    are read for the whole request (run_report.measure): they were counted on every attempt. The gold-loans request
-    build-20261224-221946 counted its $0.2028 six times (Account 2, 25 Dec; E-247). They now stand once, on the attempt whose receipt
-    holds the pictures or clips (else the request's last attempt); the others are continuations with none. Receipts are not changed.
-    Each attempt also gets its kind: fresh, rework (a later request on saved work) or continuation (the same request again), and
-    `waited` when it ended waiting for a limit or a provider."""
-    groups = {}
+def label(rows):
+    """each attempt's request and kind: fresh, rework (a later request on saved work) or continuation (the same request again), and `waited`
+    when it ended waiting for a limit or a provider (E-247). Every attempt is measured from its own receipt and rows, so its dollars,
+    reviews and minutes are its own: nothing is set to zero, and two tries that both bought something both count."""
+    seen = set()
     for a in rows:
-        groups.setdefault(a["run"].rsplit(":", 1)[0], []).append(a)
-    for req, mine in groups.items():
-        bought = [a for a in mine if any(str(m.get("model")) in MEDIA for m in (runs.get(a["run"]) or {}).get("measurements") or [])]
-        keep = (bought or mine)[-1]
-        for i, a in enumerate(mine):
-            a["request"] = req
-            a["kind"] = "continuation" if i else "fresh" if a.get("start") == "fresh" else "rework"
-            a["waited"] = str(a.get("status")) in ("limited", "waiting")
-            if a is not keep:
-                a["usd"] = {k: 0 for k in a.get("usd") or {}}
-                a["minutes"] = 0 if a.get("minutes") is not None else None
-                a["commands"] = 0 if a.get("commands") is not None else None
-                a["first_pass"] = [0, 0]
-                a["counted_in"] = keep["run"]
+        a["request"] = a["run"].rsplit(":", 1)[0]
+        a["kind"] = "continuation" if a["request"] in seen else "fresh" if a.get("start") == "fresh" else "rework"
+        a["waited"] = str(a.get("status")) in ("limited", "waiting")
+        seen.add(a["request"])
 
 
 def post(slug, root=HERE, runs=None):
@@ -201,7 +188,7 @@ def post(slug, root=HERE, runs=None):
         rows = [a for a in rows if a["slug"] == slug]
     for a in rows:
         a["start"] = start_of(a)
-    once_per_request(rows, runs)
+    label(rows)
     first = max((i for i, a in enumerate(rows) if a["start"] == "fresh"), default=0)
     seen = {a["run"].rsplit(":", 1)[0] for a in rows}
     lost = [x["run"] for x in post_cost.unmetered(slug, [a["run"] for a in rows])
@@ -262,8 +249,7 @@ def streak(posts):
 
 def slim(got):
     """what the dashboard needs: small enough to load on a phone"""
-    keep = ("run", "at", "status", "start", "kind", "waited", "first_pass", "stopped", "tokens", "stages", "repair_tokens", "reviews", "minutes", "engine", "unknown",
-            "counted_in")
+    keep = ("run", "at", "status", "start", "kind", "waited", "first_pass", "stopped", "tokens", "stages", "repair_tokens", "reviews", "minutes", "engine", "unknown")
     for p in got["posts"]:
         p["attempts"] = [{**{k: a.get(k) for k in keep if a.get(k) not in (None, "", [], {})}, "usd": a["usd"].get("total")} for a in p["attempts"]]
     return got
