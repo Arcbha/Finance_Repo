@@ -15,6 +15,13 @@
    "key": "f08f56dded833479",
    "reason": "Assigned to Account 2 to build; judged when the answer arrives",
    "finding_commit": "af9339a92b46b6ee765c2882f797bf9ac3b58477"
+  },
+  {
+   "at": "2026-12-25T19:59:51+00:00",
+   "status": "REVIEWED",
+   "key": "6c95edd619434123",
+   "reason": "Sent to the thread: Find the next token and call leaks",
+   "finding_commit": "f5a5c2016b60d3f21920229931a967a95f159ecc"
   }
  ]
 }
