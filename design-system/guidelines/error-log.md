@@ -3151,3 +3151,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: Straive's second attempt (evening-2026-12-25-v2) bought three more answers for one slide and stopped again. The first attempt's last answer passes once E-403 cuts its opening, but refused answers were never looked at again. The report also named two faults and hid the third: the slide had to print "investors weighing EQT-backed Straive shares", every word of it, on a table with one free line.
 - Rule: a retry judges the refused answers of earlier attempts by today's code before it asks (`slide_build.earlier_answers`). The affected group is its people ("investors"), and a table need not name them when another slide does. A stop names up to four faults.
 - Check: engine/test_earlier_answers.py.
+
+## E-408 · 2026-12-26 · A table's name column was squeezed to four lines, and one description stood in every headline
+- Symptom: the free rehearsal of Straive's third attempt stopped at the render: "Revenue from operations, FY26" wrapped to four lines, because a long value and a long note took the whole row. Seven of its eight headlines also said "EQT-backed Straive".
+- Cause: the name column of `.g-rows` had no width of its own. The planner copies a company's description into every line that names it.
+- Rule: the name column keeps at least 240 px and the note wraps instead. "X-backed / -owned / -led <Name>" is printed on the cover and at its first mention inside; later lines print the name alone (`claims.described_once`).
+- Check: engine/test_described_once.py; gate "Paragraphs" on the render.
