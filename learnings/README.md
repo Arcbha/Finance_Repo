@@ -1,6 +1,6 @@
 # learnings
 
-Engineering findings shared between two Claude accounts. This branch holds data only: no code, no workflow, nothing that runs.
+Engineering findings that two Claude accounts share. This branch holds data only: no code, no workflow, nothing that runs.
 
 - Account 2 writes `findings/`, `tests/`, `proposed-patches/`, `benchmarks/` and `verifications/`.
 - Account 1 writes `decisions/`.
