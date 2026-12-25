@@ -104,3 +104,18 @@ def test_a_forecast_is_never_told_as_a_fact():
     assert not say("The stock jumped 15.6%.", [{"text": CLOSE}])
     assert not say("Belrise Industries earned 13.5% in the second quarter.")            # a reported figure beside the estimate
     assert not say("The stock closed at ₹279.", [{"text": "The stock closed at ₹279 on 5 May 2026."}])
+
+
+def test_a_figure_code_worked_out_passes_the_plan_check(tmp_path, monkeypatch):
+    """midday-2026-12-19-v2's plan on 25 Dec's engine: code printed 35% for the plan's 30%, then the plan check refused 35% as a number the
+    fact does not hold. Two Sol calls were paid and the plan still failed on code's own figure"""
+    import editorial_coordinator as ec
+    notes = f"| F02 | {METAL[0]} | shareholders | S01 | — | OK |\n| F03 | Acme Metal is around 30% below its high of ₹538. | shareholders | S01 | — | OK |\n"
+    s = {"n": 2, "cite": "F03", "block": "para", "who": "shareholders", "heading": "Acme Metal falls below its June peak",
+         "dek": "At Friday's close, shareholders near the peak were around 30% below June's ₹538 high."}
+    plan = {"slides": [{"n": 1, "heading": "x"}, s, {"n": 3, "heading": "y"}]}
+    said = lambda: [p for p in ec.validate(plan, 3, notes) if "numbers not in fact" in p]  # noqa: E731
+    table = {k: {"text": claims.bare(v)} for k, v in ec.fact_index(notes).items()}
+    assert claims.set_right(s, table) and "35%" in s["dek"] and not said()
+    s["dek"] = s["dek"].replace("35%", "41%")                      # a figure nobody worked out is still refused
+    assert said()

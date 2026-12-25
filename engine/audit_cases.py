@@ -83,6 +83,8 @@ CASES = {
     "R65": "a parent company keeps its own name beside the split, and no figure crosses to the company split off",
     "R66": "a figure keeps its quarter and year from the article to the slide",
     "R67": "a change is told over the period its fact gives, on slides and cover, and the sign-off reads it as the writing stage does",
+    "R68": "a true sentence is not held over the article's own date, and the approval a sale waits for stays a fact",
+    "R69": "a figure code worked out from two prices is not refused by the plan check",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -166,6 +168,9 @@ KNOWN = {
             "test_quarters.py::test_what_is_not_judged"],
     "R67": ["test_change_period.py::test_a_change_over_the_year_is_not_one_since_the_listing", "test_change_period.py::test_the_same_period_in_other_words_passes",
             "test_change_period.py::test_the_cover_is_put_right_before_a_picture_is_bought", "test_change_period.py::test_the_sign_off_judges_what_the_writing_stage_judges"],
+    "R68": ["test_fact_own_day.py::test_the_day_may_stand_anywhere_in_the_sentence", "test_fact_own_day.py::test_a_sale_of_a_subsidiary_keeps_the_approval_it_still_needs",
+            "test_fact_own_day.py::test_any_other_day_still_has_to_be_in_the_article", "test_fact_own_day.py::test_the_day_never_makes_an_untrue_sentence_true"],
+    "R69": ["test_claims.py::test_a_figure_code_worked_out_passes_the_plan_check"],
 }
 
 

@@ -2600,3 +2600,9 @@ look A was all that was left.
 - Cause: E-312 took the article's own day off only at the end of a sentence, and the fact prompt itself asks for a date on every fact. "Sells its Brazilian arm" was not read as a deal, so the approval it still needs was not kept either.
 - Rule: the article's own day is taken off wherever it stands as a reporting date. The prompt says not to add it. The sale of a subsidiary, arm, unit, division or stake is a deal, and keeps the approval it still needs.
 - Check: engine/test_fact_own_day.py; both saved answers of story 1 now give 5 and 6 usable facts.
+
+## E-321 · 2026-12-25 · The plan check refused the figure code had just put right
+- Symptom: on the plan of midday-2026-12-19-v2 code printed "35% below June's ₹538 high" for the plan's 30%, and the plan check then answered "numbers not in fact F03: 35%". Two Sol calls would be paid and the plan would still fail. Found by Account 2 (patch 10) and reproduced on the saved plan.
+- Cause: a slide of a plan has no fact line yet, so the worked-out figure was noted nowhere.
+- Rule: code notes the figure on the slide ("worked"); the plan check and the slide's fact accept it. A reply cannot bring its own. When "since listing" becomes "this year", the slide's label and its named group change with it.
+- Check: engine/test_claims.py, engine/test_change_period.py, case R69. R68 covers the Lupin stops (E-312, E-313).

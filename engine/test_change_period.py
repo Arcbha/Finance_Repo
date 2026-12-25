@@ -42,6 +42,11 @@ def test_code_says_the_facts_period_and_nothing_else():
         assert claims.right_span(text, [YTD]) == text
     s = {"heading": "Vedanta Aluminium Metal falls", "dek": "Shares are down 33% since listing.", "lockedCopy": {"dek": "Shares are down 33% since listing."}}
     assert claims.set_right(s, {"F01": ROW}) and s["dek"] == s["lockedCopy"]["dek"] == "Shares are down 33% this year."
+    # the plan of 24 December: the group it names and its label said the same, and the group was then missing from the dek
+    s = {"heading": "Vedanta Aluminium Metal slips", "kicker": "Since Listing", "who": "shareholders who bought at listing",
+         "dek": "On Friday, shareholders who bought at listing on 15 June 2026 were down 33%."}
+    assert claims.set_right(s, {"F01": ROW}) and (s["kicker"], s["who"]) == ("This year", "shareholders")
+    assert s["dek"] == "On Friday, for shareholders, the stock was down 33% this year."
     s = {"heading": "Vedanta Aluminium Metal falls", "bullets": ["Shares are down 33% since listing.", {"text": "x"}, "Listed on 15 June."]}
     assert claims.set_right(s, {"F01": ROW}) and s["bullets"] == ["Shares are down 33% this year.", {"text": "x"}, "Listed on 15 June."]
 

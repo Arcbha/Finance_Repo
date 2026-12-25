@@ -237,7 +237,11 @@ def set_right(s, pack):
                 s["lockedCopy"][k] = s[k]
             if s.get("fact") and right not in s["fact"]:
                 s["fact"] += ("" if " · values " in s["fact"] else " · values") + " " + right
+            elif not s.get("fact"):                    # a plan's slide has no fact line yet: the plan check and merge() read it here
+                s["worked"] = sorted({*(s.get("worked") or []), right})
             out.append(f"{part} is {right} by its own two prices")
+    if any("now says this year" in x for x in out):                    # the slide's label and its named group told the listing too
+        s.update({k: v for k, v in (("kicker", LISTED.sub("This year", str(s.get("kicker") or ""))), ("who", WHO_BOUGHT.sub(r"\1", str(s.get("who") or "")))) if v})
     return out
 
 
@@ -469,6 +473,8 @@ DATED = r"\b(?: (?:in|on) (?:\d{1,2} )?" + MON + r"(?: \d{1,2}\b,?)?(?: 20\d\d)?
 LISTED = re.compile(r"(?i)\bsince (?:(?:its|the|their) )?(?:(?:stock |market |trading )?(?:listing|debut|ipo)|it (?:listed|debuted))" + DATED)
 
 BUYERS = re.compile(rf"(?i)(?:\bon \d{{1,2}} {MON}(?: 20\d\d)?, )?\b(shareholders|investors|holders) who bought (?:in |at |on )?(?:the |its )?(?:listing|ipo|debut){DATED} (are|were) (down|up) (\d[\d.]*%)")
+
+WHO_BOUGHT = re.compile(r"(?i)\b(shareholders|investors|holders) who bought (?:in |at |on )?(?:the |its )?(?:listing|ipo|debut)\b.*")
 
 
 def spans(text):
