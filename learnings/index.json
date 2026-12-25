@@ -5,7 +5,7 @@
   "DEFERRED": 1,
   "IMPLEMENTED": 1,
   "REVIEWED": 2,
-  "SUBMITTED": 6
+  "SUBMITTED": 7
  },
  "findings": [
   {
@@ -70,6 +70,38 @@
     {
      "status": "SUBMITTED",
      "at": "2026-12-25T18:27:58+00:00",
+     "by": "account-2"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261225-a-promise-that-begins-with-will-still-passes",
+   "title": "A promise that begins with will still passes",
+   "area": "engine/claims.py",
+   "priority": "P2",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-25T18:28:11+00:00",
+   "updated_at": "2026-12-25T18:28:11+00:00",
+   "revision": 1,
+   "key": "5ed1afc2b8299f50",
+   "files": {
+    "tests": [
+     "tests/A2-20261225-a-promise-that-begins-with-will-still-passes/test_a2_still_promises.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261225-a-promise-that-begins-with-will-still-passes/will-still.diff"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-25T18:28:11+00:00",
      "by": "account-2"
     }
    ]

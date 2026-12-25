@@ -1,0 +1,13 @@
+diff --git a/engine/claims.py b/engine/claims.py
+index 5def09a2..6c07d110 100644
+--- a/engine/claims.py
++++ b/engine/claims.py
+@@ -382,7 +382,7 @@ def forecast(s, rows):
+ 
+ # ------------------------------------------------------------------ which quarter a figure is of
+ PROMISE = re.compile(r"(?i)\b(?:keeps?(?! (?:\w+ing|less|more|fewer)\b)|retains?|(?:stays?|remains?) (?:safe|secure|protected|available|the same|unchanged|unaffected)|continues? to (?:get|receive|have)|"
+-                     r"will (?:not lose|keep(?! \w+ing\b)|always)|won['’]t (?:lose|change|be)|no (?:change|impact|disruption|effect|risk)|unaffected|unchanged|safe|secured?|protect(?:s|ed)|"
++                     r"will (?:not lose|keep(?! \w+ing\b)|always|still (?:get|receive|have|pay|buy|be (?:able|sold|available)))|won['’]t (?:lose|change|be)|no (?:change|impact|disruption|effect|risk)|unaffected|unchanged|safe|secured?|protect(?:s|ed)|"
+                      r"guarantee[ds]?|ensures?|assure[ds]?|always|never|without (?:any )?(?:risk|loss|disruption))\b")
+ OPEN = re.compile(r"(?i)^\W*(?:watch|see|next|ask|check|track|if|will|can|does|do|is|are)\b|\bwhether\b|\?")
+ KEPT = re.compile(PROMISE.pattern + r"|(?i:\bcontinu\w*|\bmaintain\w*|\bcommit\w*|\bkept\b|\bheld\b|\bleft\b|\bretained\b)")
