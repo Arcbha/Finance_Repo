@@ -1,0 +1,60 @@
+{
+ "slug": "flow-2026-12-25-v2",
+ "subject": "Asian Paints",
+ "symbol": "ASIANPAINT",
+ "basis": "consolidated",
+ "unit": "₹ crore",
+ "source": {
+  "name": "Screener.in · ASIANPAINT · quarterly results (consolidated)",
+  "url": "https://www.screener.in/company/ASIANPAINT/consolidated/#quarters"
+ },
+ "quarters": {
+  "Sep 2026": {
+   "revenue": 9977.0,
+   "expenses": 8419.0,
+   "expense_lines": {
+    "Material Cost": 6013.0,
+    "Employee Cost": 776.0,
+    "Other Expenses": 1631.0
+   },
+   "operating_profit": 1557.0,
+   "other_income": 290.0,
+   "interest": 55.0,
+   "depreciation": 314.0,
+   "pbt": 1478.0,
+   "net_profit": 1085.0,
+   "per_100": {
+    "expenses": 84.4,
+    "Material Cost": 60.3,
+    "Employee Cost": 7.8,
+    "Other Expenses": 16.3,
+    "operating_profit": 15.6,
+    "net_profit": 10.9
+   }
+  },
+  "Sep 2025": {
+   "revenue": 8531.0,
+   "expenses": 7028.0,
+   "expense_lines": {
+    "Material Cost": 4846.0,
+    "Employee Cost": 686.0,
+    "Other Expenses": 1495.0
+   },
+   "operating_profit": 1503.0,
+   "other_income": 237.0,
+   "interest": 44.0,
+   "depreciation": 305.0,
+   "pbt": 1392.0,
+   "net_profit": 1018.0,
+   "per_100": {
+    "expenses": 82.4,
+    "Material Cost": 56.8,
+    "Employee Cost": 8.0,
+    "Other Expenses": 17.5,
+    "operating_profit": 17.6,
+    "net_profit": 11.9
+   }
+  }
+ },
+ "latest": "Sep 2026"
+}
