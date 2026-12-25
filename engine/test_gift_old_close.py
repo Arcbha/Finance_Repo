@@ -1,6 +1,7 @@
 """E-294: a move is never printed from a previous close that is not the last one."""
 import json
 
+import carousel
 import editorial
 import gift_nifty
 
@@ -39,9 +40,10 @@ def test_slide_two_prints_the_level_alone(tmp_path, monkeypatch):
     slides = [{"type": "cover"}, {"cite": "F01", "copy": [], "fact": "F01 | Gold fell."}, {}, {"type": "end"}]
     assert gift_nifty.apply(PRE, slides)
     s = slides[1]
-    assert s["copy"] == ["GIFT Nifty (overnight Nifty futures) was at 25,472.50 at 7:50 AM IST."]
+    assert s["copy"] == ["GIFT Nifty (overnight Nifty futures) was at 25,472.50 at 7:50 am IST."]
     assert "25,488" not in s["fact"] + (d / "notes.md").read_text() and "0.06" not in s["fact"] + (d / "notes.md").read_text()
     assert editorial.market_issues(PRE, s, s["copy"]) == []
+    assert not carousel.allcaps(s["copy"][0])
     assert editorial.market_issues(PRE, s, ["GIFT Nifty was flat."])
     was = json.dumps(slides)
     gift_nifty.apply(PRE, slides)

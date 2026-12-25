@@ -100,6 +100,7 @@ def test_a_forecast_is_never_told_as_a_fact():
     say = lambda t, r=rows: claims.forecast({"heading": "AE Group's margin", "copy": [t]}, r)  # noqa: E731
     assert "estimated" in say("It stands above 30%.")[0]
     assert not say("It is estimated above 30%.") and not say("It could be above 30%.")
+    assert not say("The US central bank wants 2%.", [{"text": "US inflation was 3.8%, well above the Fed's target of 2%."}])
     assert not say("The stock jumped 15.6%.", [{"text": CLOSE}])
     assert not say("Belrise Industries earned 13.5% in the second quarter.")            # a reported figure beside the estimate
     assert not say("The stock closed at ₹279.", [{"text": "The stock closed at ₹279 on 5 May 2026."}])

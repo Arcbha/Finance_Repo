@@ -174,9 +174,9 @@ def fmt(x):
 
 
 def clock(r):
-    """" at 7:50 AM IST" on its own day's post, or "" """
+    """" at 7:50 am IST", or nothing. Small letters: AM is no acronym of the type-case check"""
     at = moment(r)
-    return f" at {at.hour % 12 or 12}:{at:%M} {'AM' if at.hour < 12 else 'PM'} IST" if at else ""
+    return f" at {at.hour % 12 or 12}:{at:%M} {'am' if at.hour < 12 else 'pm'} IST" if at else ""
 
 
 def fact_text(r):

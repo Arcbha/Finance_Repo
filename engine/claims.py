@@ -263,7 +263,7 @@ def field_text(v):
 FORECAST = re.compile(r"(?i)\b(?:expect\w*|estimat\w*|forecast\w*|project(?:s|ed|ions?)|predict\w*|could|may(?! \d)|might|likely|target\w*|aims?|guidance|proposed|proposes)\b")
 HEDGE = re.compile(r"(?i)\b(?:expect\w*|estimat\w*|est\.|forecast\w*|project(?:s|ed|ions?)|predict\w*|could|may(?! \d)|might|would|will|likely|target\w*|aims?|aiming|goal|guid(?:ance|es|ed)|"
                    r"seen|sees|plans?|planned|propos\w+|if|set to|to (?:buy|raise|invest|spend|acquire|sell|build)|up to|as much as|bets?|odds|chance|probability|pric(?:es|ing) in|awaits?|outlook|agree[sd]?|"
-                   r"potential\w*|can|due|schedul\w*)\b")
+                   r"potential\w*|can|due|schedul\w*|wants?)\b")
 
 
 def forecast(s, rows):
