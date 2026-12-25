@@ -3045,3 +3045,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: the writer's first answer for evening-2026-12-21-v5 was clear and 20 words too long; told the limit alone, it came back with 18 words of 46, without "variable-rate repo (VRR)", "two weeks" and "certificates of deposit". Code then took the table's only amount. The first paid review (27,211 tokens) asked for all of it. Both found by Account 2.
 - Rule: a correction for length names what must stay (spelled-out abbreviations, lengths of time, the line that says what a trade word is) and a lower bound. A table never loses its last amount to code, a plan's table of words alone becomes a sentence, and a length of time is told on one slide.
 - Check: engine/test_must_stay.py, engine/test_tables_and_spans.py.
+
+## E-401 · 2026-12-26 · Unpublished test posts pushed the artwork share below 60%
+- Symptom: once palettes.json held the test posts (E-336), "Artwork 60/40" read 20% where the feed stood at 80%, and a free rehearsal of evening-2026-12-19-v2 was refused for a cover bought hours earlier.
+- Rule: the 60/40 share counts posts of the feed; posts whose build requests are marked as tests are left out. A live post without the editor's artwork counts as before.
+- Check: engine/test_artwork_share.py.
