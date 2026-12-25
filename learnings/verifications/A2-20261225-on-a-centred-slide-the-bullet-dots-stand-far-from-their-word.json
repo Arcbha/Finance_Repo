@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-on-a-centred-slide-the-bullet-dots-stand-far-from-their-word",
+ "history": [
+  {
+   "at": "2026-12-25T20:43:35+00:00",
+   "status": "VERIFIED",
+   "main_commit": "4f4f59f7b433cb578d1a6598679790aa4569286d",
+   "reason": "The merged rule is the one sent. The actual saved slide 4 of evening-2026-12-21-v5 was composed again on this commit: every line starts beside its dot at one edge, and the heading and dek stay centred. No token claim.",
+   "after": 3
+  }
+ ]
+}

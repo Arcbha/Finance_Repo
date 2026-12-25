@@ -5,8 +5,9 @@
   "ADAPTED": 2,
   "CLOSED": 16,
   "DEFERRED": 6,
-  "IMPLEMENTED": 5,
+  "IMPLEMENTED": 4,
   "REVIEWED": 3,
+  "VERIFIED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -1200,8 +1201,8 @@
    "title": "On a centred slide the bullet dots stand far from their words",
    "area": "engine/compose.py",
    "priority": "P2",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ACCEPTED",
    "reason": "Same one-line rule, written here, with a test that measures the gap in Chromium instead of reading the CSS text.",
    "prs": [
@@ -1210,7 +1211,7 @@
    "outcome": "lists set from the left on centred slides; measured test",
    "related": null,
    "submitted_at": "2026-12-25T20:01:04+00:00",
-   "updated_at": "2026-12-25T20:39:22+00:00",
+   "updated_at": "2026-12-25T20:43:35+00:00",
    "revision": 1,
    "key": "305de9430f4c791d",
    "files": {
@@ -1241,6 +1242,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-25T20:39:22+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-25T20:43:35+00:00",
+     "by": "account-2"
     }
    ]
   },
@@ -1838,78 +1844,6 @@
      "by": "account-1"
     }
    ]
-  }
- ],
- "assignments": [
-  {
-   "id": "A1-20261225-company-owner-check-from-one-list-of-entities-per-article",
-   "title": "Company-owner check from one list of entities per article",
-   "area": "engine/fig_meaning.py",
-   "priority": "P1",
-   "status": "DELIVERED",
-   "owner": "account-1",
-   "finding": "A2-20261225-the-figure-check-takes-a-nearby-capitalised-word-as-the-owne",
-   "assigned_at": "2026-12-25T18:13:22+00:00"
-  },
-  {
-   "id": "A1-20261225-inventory-of-dead-switches-and-tools-only-scripts",
-   "title": "Inventory of dead switches and tools-only scripts",
-   "area": "studio/model-routing.json",
-   "priority": "P3",
-   "status": "DELIVERED",
-   "owner": "account-1",
-   "finding": "A2-20261225-six-settings-and-two-scripts-that-nothing-in-the-engine-uses",
-   "assigned_at": "2026-12-25T18:16:44+00:00"
-  },
-  {
-   "id": "A1-20261225-name-invented-text-or-scenery-in-a-bought-cover-clip",
-   "title": "Name invented text or scenery in a bought cover clip",
-   "area": "engine/poster.py",
-   "priority": "P1",
-   "status": "DELIVERED",
-   "owner": "account-1",
-   "finding": "A2-20261225-a-bought-cover-clip-can-invent-lettering-and-scenery-that-no",
-   "assigned_at": "2026-12-25T18:16:34+00:00"
-  },
-  {
-   "id": "A1-20261225-one-word-check-for-drafts-plans-and-saved-posts",
-   "title": "One word check for drafts, plans and saved posts",
-   "area": "engine/copy_contract.py",
-   "priority": "P2",
-   "status": "DELIVERED",
-   "owner": "account-1",
-   "finding": "A2-20261225-the-draft-word-check-misses-faults-the-saved-post-check-refu",
-   "assigned_at": "2026-12-25T18:16:42+00:00"
-  },
-  {
-   "id": "A1-20261225-read-the-first-days-of-the-wake-trial",
-   "title": "Read the first days of the wake trial",
-   "area": "tools/wake-trial/trial_report.py",
-   "priority": "P2",
-   "status": "ASSIGNED",
-   "owner": "account-2",
-   "finding": null,
-   "assigned_at": "2026-12-25T18:16:47+00:00"
-  },
-  {
-   "id": "A1-20261225-rehearse-later-stages-for-a-post-that-was-never-rendered",
-   "title": "Rehearse later stages for a post that was never rendered",
-   "area": "engine/rehearse.py",
-   "priority": "P1",
-   "status": "DELIVERED",
-   "owner": "account-1",
-   "finding": "A2-20261225-a-post-that-was-never-rendered-can-be-rehearsed-to-the-end",
-   "assigned_at": "2026-12-25T18:16:36+00:00"
-  },
-  {
-   "id": "A1-20261225-step-rows-miss-model-calls-that-the-receipts-count",
-   "title": "Step rows miss model calls that the receipts count",
-   "area": "engine/run_report.py",
-   "priority": "P2",
-   "status": "DELIVERED",
-   "owner": "account-1",
-   "finding": "A2-20261225-deepseek-calls-the-receipts-count-have-no-step-row-or-a-row",
-   "assigned_at": "2026-12-25T18:16:39+00:00"
   }
  ]
 }
