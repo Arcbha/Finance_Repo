@@ -5,7 +5,7 @@
   "DEFERRED": 1,
   "IMPLEMENTED": 1,
   "REVIEWED": 2,
-  "SUBMITTED": 4
+  "SUBMITTED": 5
  },
  "findings": [
   {
@@ -351,6 +351,35 @@
      "status": "DEFERRED",
      "at": "2026-12-25T18:13:25+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261225-the-likeness-check-compares-posts-with-a-list-that-stopped-g",
+   "title": "The likeness check compares posts with a list that stopped growing",
+   "area": "engine/carousel.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-25T18:28:06+00:00",
+   "updated_at": "2026-12-25T18:28:06+00:00",
+   "revision": 1,
+   "key": "6383ff644e723a6a",
+   "files": {
+    "benchmarks": [
+     "benchmarks/A2-20261225-the-likeness-check-compares-posts-with-a-list-that-stopped-g/resting_refusals.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-25T18:28:06+00:00",
+     "by": "account-2"
     }
    ]
   }
