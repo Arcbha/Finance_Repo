@@ -5,8 +5,8 @@
   "CLOSED": 10,
   "DEFERRED": 4,
   "IMPLEMENTED": 7,
-  "REVIEWED": 6,
-  "SUBMITTED": 2,
+  "REVIEWED": 7,
+  "SUBMITTED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -694,7 +694,7 @@
    "title": "Bought slide pictures can hold invented words and prices",
    "area": "engine/carousel.py",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -702,7 +702,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T19:48:44+00:00",
-   "updated_at": "2026-12-25T19:48:44+00:00",
+   "updated_at": "2026-12-25T20:00:04+00:00",
    "revision": 1,
    "key": "43a1d859c7079157",
    "files": {
@@ -716,6 +716,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T19:48:44+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-25T20:00:04+00:00",
+     "by": "account-1"
     }
    ]
   },
