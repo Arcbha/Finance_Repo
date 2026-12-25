@@ -1010,6 +1010,16 @@
    "cause": "slide 3: ‘Gold rose today, helping Manappuram Finance borrowers’ — The slide says their pledged gold is worth more, but not what they gain from that. I had t; slides [3, 3]: helping Manappuram Finance",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261225-181658-evening-2026-12-21-v4",
+   "slug": "evening-2026-12-21-v4",
+   "at": "2026-12-25T18:21:35+05:30",
+   "stage": "facts",
+   "commit": "ea587a74ac2ed66f89ef0ce8c75a9c82e55b9b2b",
+   "cause": "fresh sources: 2 of 2 link(s) read; 6 fact(s): 4 OK · 1 HOLD · 1 dropped · 1 DeepSeek call (1725 in, 814 out) → facts.json, facts.md; Fact pack drafted 6 rows but only 4 are printed in a fetched artic",
+   "outage": false,
+   "testable": true
   }
  ]
 }

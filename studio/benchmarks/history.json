@@ -1,23 +1,28 @@
 {
  "about": "Every carousel build since 22 December 2026 whose record in studio/schedule/build says failed or dead (a provider was out), replayed free on the engine of this commit",
- "engine": "b0b03c767",
- "at": "2026-12-25T12:53:23Z",
+ "engine": "297419b04",
+ "at": "2026-12-25T13:11:08Z",
  "full": true,
+ "tools": [
+  "ffmpeg",
+  "tesseract",
+  "pdftotext"
+ ],
  "original": {
   "cleared": 16,
   "earlier": 41,
-  "open": 4,
+  "open": 5,
   "other": 9,
   "review": 0,
   "outage": 9,
   "unsaved": 9,
   "untested": 13
  },
- "builds_failed": 101,
- "builds_fair": 79,
+ "builds_failed": 102,
+ "builds_fair": 80,
  "completed_builds": 0,
  "completed_posts": [],
- "posts": 13,
+ "posts": 14,
  "broken": [],
  "worse": [],
  "better": [],
@@ -26,7 +31,8 @@
   "render": 4,
   "slides": 3,
   "dry": 4,
-  "copy": 1
+  "copy": 1,
+  "facts": 1
  },
  "builds": [
   {
@@ -113,7 +119,7 @@
    "stopped_at": "facts",
    "passed": [],
    "lines": [
-    "fresh sources: 1 of 11 link(s) read",
+    "fresh sources: 1 of 7 link(s) read",
     "Fact pack could not draft (fewer than two sources fetched — run `fact_pack.py sources` first); run one capped facts stage."
    ],
    "seconds": 40
@@ -132,7 +138,7 @@
    "lines": [
     "the plan answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 58
+   "seconds": 51
   },
   {
    "slug": "premarket-2026-12-22",
@@ -151,7 +157,7 @@
    "lines": [
     "✗ cover-spec.json:"
    ],
-   "seconds": 58
+   "seconds": 50
   },
   {
    "slug": "premarket-2026-12-22",
@@ -167,7 +173,7 @@
    "lines": [
     "the slides answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 49
+   "seconds": 51
   },
   {
    "slug": "premarket-2026-12-22",
@@ -183,7 +189,7 @@
    "lines": [
     "✗ cover-spec.json:"
    ],
-   "seconds": 51
+   "seconds": 49
   },
   {
    "slug": "premarket-2026-12-22",
@@ -199,7 +205,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 1: dek 3 sentences / 14 words (≤ 2 / ≤ 26) | Headline + dek: slide 1: dek 3 sentences / 14 words (≤ 2 / ≤ 26) — fix these words in carousel.json / notes.md (python3 engine/preflight.py premarket-2026-12-22 lists them), t"
    ],
-   "seconds": 67
+   "seconds": 62
   },
   {
    "slug": "premarket-2026-12-22",
@@ -218,7 +224,7 @@
     "✗ Follow accent · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want \"Follow The Rupee Magazine\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, n",
     "✗ Business face · Vedanta: leaderFace {person, slide, photo (file in the post's assets/), source URL} — or a list / {people: [...]} for several faces — missing · want the story names a famous business with public-facing leaders (studio/leaders.json): show a re"
    ],
-   "seconds": 144
+   "seconds": 110
   },
   {
    "slug": "premarket-2026-12-22",
@@ -234,7 +240,7 @@
    "lines": [
     "✗ slide 7: ‘Chip shares across Asia’ belongs to another slide's story — say something about this slide's own fact"
    ],
-   "seconds": 68
+   "seconds": 46
   },
   {
    "slug": "premarket-2026-12-23-v9",
@@ -286,7 +292,7 @@
     "4 picture(s) made",
     "slide 3: no picture while its words fail — 'No bill yet, so nothing changes today.' says what did not happen: say what did"
    ],
-   "seconds": 88
+   "seconds": 68
   },
   {
    "slug": "premarket-2026-12-23-v9",
@@ -311,7 +317,7 @@
     "4 picture(s) made",
     "slide 3: no picture while its words fail — 'No bill yet, so nothing changes today.' says what did not happen: say what did"
    ],
-   "seconds": 69
+   "seconds": 74
   },
   {
    "slug": "premarket-2026-12-23",
@@ -366,7 +372,7 @@
     "✗ slide 6: 343.75 appears in both ‘Vedanta Aluminium shares closed at ₹343.75’ and ‘The stock ended Tuesday at ₹343.75, down 0.3’ · 0.39 % appears in both ‘Vedanta Aluminium shareholders saw a fall of’ and ‘The stock ended Tuesday at ₹343.75, down 0.3’",
     "✗ slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
    ],
-   "seconds": 46
+   "seconds": 41
   },
   {
    "slug": "premarket-2026-12-22",
@@ -382,7 +388,7 @@
    "lines": [
     "✗ slide 7: ‘Chip shares across Asia’ belongs to another slide's story — say something about this slide's own fact"
    ],
-   "seconds": 61
+   "seconds": 41
   },
   {
    "slug": "premarket-2026-12-23",
@@ -417,7 +423,7 @@
    "lines": [
     "✗ slide 7: ‘Chip shares across Asia’ belongs to another slide's story — say something about this slide's own fact"
    ],
-   "seconds": 44
+   "seconds": 39
   },
   {
    "slug": "premarket-2026-12-23",
@@ -433,7 +439,7 @@
    "lines": [
     "the slides answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 44
+   "seconds": 42
   },
   {
    "slug": "premarket-2026-12-23-v9",
@@ -453,7 +459,7 @@
     "✗ Date label · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want pre-market posts show '<D Month> · Open', post-market '<D Month> · Close', on the cover (editor 2026-11-27)",
     "✗ Follow accent · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want \"Follow The Rupee Magazine\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, n"
    ],
-   "seconds": 125
+   "seconds": 116
   },
   {
    "slug": "premarket-2026-12-23",
@@ -469,7 +475,7 @@
    "lines": [
     "the slides answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 37
+   "seconds": 38
   },
   {
    "slug": "premarket-2026-12-23-v9",
@@ -487,7 +493,7 @@
     "✗ Date label · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want pre-market posts show '<D Month> · Open', post-market '<D Month> · Close', on the cover (editor 2026-11-27)",
     "✗ Follow accent · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want \"Follow The Rupee Magazine\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, n"
    ],
-   "seconds": 123
+   "seconds": 99
   },
   {
    "slug": "premarket-2026-12-23",
@@ -507,7 +513,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 7: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For Indian retail investors, — fix these words in carousel.json / notes.md (python3 engine/preflight"
    ],
-   "seconds": 112
+   "seconds": 88
   },
   {
    "slug": "premarket-2026-12-23",
@@ -523,7 +529,7 @@
    "lines": [
     "✗ slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
    ],
-   "seconds": 41
+   "seconds": 39
   },
   {
    "slug": "premarket-2026-12-23-v9",
@@ -541,7 +547,7 @@
     "✗ Date label · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want pre-market posts show '<D Month> · Open', post-market '<D Month> · Close', on the cover (editor 2026-11-27)",
     "✗ Follow accent · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want \"Follow The Rupee Magazine\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, n"
    ],
-   "seconds": 96
+   "seconds": 95
   },
   {
    "slug": "premarket-2026-12-23",
@@ -570,7 +576,7 @@
     "✗ slide 6: “The buyback price is higher than today's close, which is the figure owners keep ” promises more than the article: say only what the fact says",
     "✗ slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
    ],
-   "seconds": 45
+   "seconds": 40
   },
   {
    "slug": "premarket-2026-12-23-v9",
@@ -587,7 +593,7 @@
     "✗ slide 2: 349.60 appears in both ‘Nasdaq Composite falls 349.60 points’ and ‘Drop in points 349.60’",
     "✗ slide 3: 'p/e' unexplained ('Listed defence average P/E') — say on this slide what it does, in plain words"
    ],
-   "seconds": 42
+   "seconds": 39
   },
   {
    "slug": "premarket-2026-12-23",
@@ -632,7 +638,7 @@
    "lines": [
     "✗ slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
    ],
-   "seconds": 44
+   "seconds": 42
   },
   {
    "slug": "premarket-2026-12-23",
@@ -648,7 +654,7 @@
    "lines": [
     "✗ slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
    ],
-   "seconds": 42
+   "seconds": 41
   },
   {
    "slug": "midday-2026-12-21-v2",
@@ -682,7 +688,7 @@
    "lines": [
     "✗ slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
    ],
-   "seconds": 41
+   "seconds": 38
   },
   {
    "slug": "premarket-2026-12-18-v2",
@@ -702,7 +708,7 @@
     "✗ a: cover figure(s) 3.8%, 2% match no confirmed fact in notes.md — print only figures from the confirmed facts above, as written there",
     "✗ c: cover figure(s) 3.8%, 3.9%, 2% match no confirmed fact in notes.md — print only figures from the confirmed facts above, as written there"
    ],
-   "seconds": 51
+   "seconds": 46
   },
   {
    "slug": "premarket-2026-12-23",
@@ -718,7 +724,7 @@
    "lines": [
     "✗ slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
    ],
-   "seconds": 42
+   "seconds": 41
   },
   {
    "slug": "midday-2026-12-21-v2",
@@ -734,7 +740,7 @@
    "lines": [
     "the slides answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 38
+   "seconds": 39
   },
   {
    "slug": "premarket-2026-12-23",
@@ -755,7 +761,7 @@
     "✗ Date label · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want pre-market posts show '<D Month> · Open', post-market '<D Month> · Close', on the cover (editor 2026-11-27)",
     "✗ Follow accent · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want \"Follow The Rupee Magazine\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, n"
    ],
-   "seconds": 209
+   "seconds": 160
   },
   {
    "slug": "premarket-2026-12-18-v2",
@@ -778,7 +784,7 @@
     "2 DeepSeek call(s), 2 in / 2 out → carousel.json",
     "STILL FAILING (repair.py / a fix stage takes these): slide 5: layout split-horizontal repeats the next slide's"
    ],
-   "seconds": 45
+   "seconds": 44
   },
   {
    "slug": "premarket-2026-12-23",
@@ -794,7 +800,7 @@
    "lines": [
     "✗ slide 3: 8 % appears in both ‘Advanced Micro Devices falls 8% in chip sell’ and ‘Indian investors tracking US tech stocks saw’"
    ],
-   "seconds": 42
+   "seconds": 40
   },
   {
    "slug": "midday-2026-12-21-v2",
@@ -810,7 +816,7 @@
    "lines": [
     "the slides answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 38
+   "seconds": 39
   },
   {
    "slug": "premarket-2026-12-23",
@@ -826,7 +832,7 @@
    "lines": [
     "✗ slide 3: 8 % appears in both ‘Advanced Micro Devices falls 8% in chip sell’ and ‘Indian investors tracking US tech stocks saw’"
    ],
-   "seconds": 43
+   "seconds": 39
   },
   {
    "slug": "premarket-2026-12-18-v2",
@@ -844,7 +850,7 @@
     "✗ Date label · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract",
     "✗ Follow accent · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract"
    ],
-   "seconds": 246
+   "seconds": 180
   },
   {
    "slug": "premarket-2026-12-23",
@@ -872,7 +878,7 @@
    "lines": [
     "the plan answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 38
+   "seconds": 37
   },
   {
    "slug": "midday-2026-12-21-v2",
@@ -891,7 +897,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 4: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For NSE investors, | Edition copy: slide 5: the group goes inside the sentence as its subject or obj"
    ],
-   "seconds": 83
+   "seconds": 67
   },
   {
    "slug": "premarket-2026-12-18-v2",
@@ -912,7 +918,7 @@
     "✗ Date label · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want pre-market posts show '<D Month> · Open', post-market '<D Month> · Close', on the cover (editor 2026-11-27)",
     "✗ Follow accent · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want \"Follow The Rupee Magazine\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, n"
    ],
-   "seconds": 204
+   "seconds": 148
   },
   {
    "slug": "midday-2026-12-21-v2",
@@ -931,7 +937,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 4: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For NSE investors, | Edition copy: slide 5: the group goes inside the sentence as its subject or obj"
    ],
-   "seconds": 66
+   "seconds": 61
   },
   {
    "slug": "premarket-2026-12-18-v2",
@@ -952,7 +958,7 @@
     "✗ Date label · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want pre-market posts show '<D Month> · Open', post-market '<D Month> · Close', on the cover (editor 2026-11-27)",
     "✗ Follow accent · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want \"Follow The Rupee Magazine\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, n"
    ],
-   "seconds": 157
+   "seconds": 152
   },
   {
    "slug": "midday-2026-12-21-v2",
@@ -971,7 +977,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 4: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For NSE investors, | Edition copy: slide 5: the group goes inside the sentence as its subject or obj"
    ],
-   "seconds": 82
+   "seconds": 66
   },
   {
    "slug": "midday-2026-12-21-v2",
@@ -990,7 +996,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 4: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For NSE investors, | Edition copy: slide 5: the group goes inside the sentence as its subject or obj"
    ],
-   "seconds": 79
+   "seconds": 65
   },
   {
    "slug": "midday-2026-12-21-v2",
@@ -1009,7 +1015,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 4: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For NSE investors, | Edition copy: slide 5: the group goes inside the sentence as its subject or obj"
    ],
-   "seconds": 68
+   "seconds": 61
   },
   {
    "slug": "premarket-2026-12-24",
@@ -1026,7 +1032,7 @@
     "✗ preflight (copy): Edition copy: slide 2: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For Indian investors tracking global growth, | Edition copy: slide 4: the group goes inside the sent",
     "stopped before any picture is bought: ✗ preflight (copy): Edition copy: slide 2: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For Indian investors tracking global growth, | Edition copy: s"
    ],
-   "seconds": 104
+   "seconds": 101
   },
   {
    "slug": "premarket-2026-12-24",
@@ -1045,7 +1051,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 2: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For Indian investors tracking global growth, | Edition copy: slide 3: the group goes inside the sent"
    ],
-   "seconds": 80
+   "seconds": 64
   },
   {
    "slug": "premarket-2026-12-24",
@@ -1064,7 +1070,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 2: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For Indian investors tracking global growth, | Edition copy: slide 3: the group goes inside the sent"
    ],
-   "seconds": 82
+   "seconds": 69
   },
   {
    "slug": "premarket-2026-12-24",
@@ -1080,7 +1086,7 @@
    "lines": [
     "✗ slide 2: the paragraph runs to 4 lines, more than its three lines hold: say it in at most 160 characters"
    ],
-   "seconds": 41
+   "seconds": 40
   },
   {
    "slug": "midday-2026-12-21-v2",
@@ -1099,7 +1105,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 4: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For NSE investors, | Edition copy: slide 6: the group goes inside the sentence as its subject or obj"
    ],
-   "seconds": 67
+   "seconds": 66
   },
   {
    "slug": "premarket-2026-12-17-v2",
@@ -1120,9 +1126,9 @@
     "slide 4 as written: {\"kicker\": \"Patanjali buyback plan\", \"heading\": \"Patanjali Foods approves buyback of up to ₹965 crore\", \"dek\": \"For Patanjali Foods shareholders, the plan means the company would buy its own shares.\", \"copy\": [\"The board approved the buybac",
     "1 DeepSeek call(s), 1 in / 1 out → carousel.json",
     "STILL FAILING (repair.py / a fix stage takes these): slide 4: ₹400 is in the closing slide's headline: leave it out of this slide's body and keep the rest of the line",
-    "slides: the deepseek reply saved at 2026-12-25T12:41:05+00:00 is reused, no call"
+    "slides: the deepseek reply saved at 2026-12-25T13:01:36+00:00 is reused, no call"
    ],
-   "seconds": 50
+   "seconds": 43
   },
   {
    "slug": "premarket-2026-12-17-v2",
@@ -1138,7 +1144,7 @@
    "lines": [
     "✗ slide 4: ₹400 is in the closing slide's headline: leave it out of this slide's body and keep the rest of the line"
    ],
-   "seconds": 45
+   "seconds": 41
   },
   {
    "slug": "evening-2026-12-21-v3",
@@ -1160,7 +1166,7 @@
     "2 DeepSeek call(s), 2 in / 2 out → carousel.json",
     "STILL FAILING (repair.py / a fix stage takes these): slide 5: no art prompt · ‘EBITDA means profit before interest, tax and depreciati’ is a standalone definition — explain ebitda by what it did in this story, or write the plain words instead"
    ],
-   "seconds": 44
+   "seconds": 41
   },
   {
    "slug": "premarket-2026-12-17-v2",
@@ -1177,7 +1183,7 @@
     "✗ preflight (copy): Edition copy: slide 3: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For Indian chip stock investors, | Edition copy: slide 4: the group goes inside the sentence as its ",
     "stopped before any picture is bought: ✗ preflight (copy): Edition copy: slide 3: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For Indian chip stock investors, | Edition copy: slide 4: the "
    ],
-   "seconds": 99
+   "seconds": 95
   },
   {
    "slug": "evening-2026-12-21-v3",
@@ -1197,7 +1203,7 @@
     "✗ a: cover figure(s) 3.8%, 2% match no confirmed fact in notes.md — print only figures from the confirmed facts above, as written there",
     "✗ c: cover figure(s) 3.8%, 3.9%, 2% match no confirmed fact in notes.md — print only figures from the confirmed facts above, as written there"
    ],
-   "seconds": 53
+   "seconds": 44
   },
   {
    "slug": "evening-2026-12-21-v3",
@@ -1217,7 +1223,7 @@
     "✗ a: cover figure(s) 3.8%, 2% match no confirmed fact in notes.md — print only figures from the confirmed facts above, as written there",
     "✗ c: cover figure(s) 3.8%, 3.9%, 2% match no confirmed fact in notes.md — print only figures from the confirmed facts above, as written there"
    ],
-   "seconds": 51
+   "seconds": 46
   },
   {
    "slug": "evening-2026-12-21-v3",
@@ -1236,7 +1242,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 2: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For shareholders, | Edition copy: slide 5: the group goes inside the sentence as its subject or obje"
    ],
-   "seconds": 61
+   "seconds": 56
   },
   {
    "slug": "premarket-2026-12-17-v2",
@@ -1254,7 +1260,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 3: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For Indian chip stock investors, | Edition copy: slide 4: the group goes inside the sentence as its "
    ],
-   "seconds": 80
+   "seconds": 78
   },
   {
    "slug": "premarket-2026-12-17-v2",
@@ -1272,7 +1278,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 3: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For Indian chip stock investors, | Edition copy: slide 4: the group goes inside the sentence as its "
    ],
-   "seconds": 93
+   "seconds": 76
   },
   {
    "slug": "evening-2026-12-21-v3",
@@ -1288,7 +1294,7 @@
    "lines": [
     "✗ slide 6: 51 words on the slide (≤ 50)"
    ],
-   "seconds": 43
+   "seconds": 39
   },
   {
    "slug": "evening-2026-12-21-v3",
@@ -1307,7 +1313,7 @@
    "lines": [
     "✗ preflight (copy): Edition copy: slide 2: the group goes inside the sentence as its subject or object ('Bond investors lost …'), never as an opening 'For …,': For shareholders, | Edition copy: slide 3: the group goes inside the sentence as its subject or obje"
    ],
-   "seconds": 57
+   "seconds": 53
   },
   {
    "slug": "premarket-2026-12-24-v2",
@@ -1330,7 +1336,7 @@
     "✗ Date label · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract",
     "✗ Follow accent · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract"
    ],
-   "seconds": 247
+   "seconds": 244
   },
   {
    "slug": "premarket-2026-12-24-v2",
@@ -1352,7 +1358,7 @@
     "✗ Date label · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want pre-market posts show '<D Month> · Open', post-market '<D Month> · Close', on the cover (editor 2026-11-27)",
     "✗ Follow accent · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want \"Follow The Rupee Magazine\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, n"
    ],
-   "seconds": 242
+   "seconds": 188
   },
   {
    "slug": "postmarket-2026-12-21-v2",
@@ -1372,7 +1378,7 @@
    "lines": [
     "✗ preflight (financial): slide 5: says more than its fact: copy: “By 10:36 am it was 1.45% lower at ₹306.90.” gives 1.45% to another name than its fact does (“2026 (compare: The stock traded 1.45% lower at ₹306.90 at 10:36 AM).”); slide 5: says more than its f"
    ],
-   "seconds": 110
+   "seconds": 91
   },
   {
    "slug": "postmarket-2026-12-21-v2",
@@ -1398,7 +1404,7 @@
     "4 picture(s) made",
     "slide 4: no picture while its words fail — “November inflation reached of prices measured a year earlier” breaks off at “reached of”: a figure is missing, write the sentence whole"
    ],
-   "seconds": 76
+   "seconds": 71
   },
   {
    "slug": "postmarket-2026-12-21-v2",
@@ -1424,7 +1430,7 @@
     "4 picture(s) made",
     "slide 4: no picture while its words fail — “November inflation reached of prices measured a year earlier” breaks off at “reached of”: a figure is missing, write the sentence whole"
    ],
-   "seconds": 71
+   "seconds": 68
   },
   {
    "slug": "midday-2026-12-17-v2",
@@ -1440,7 +1446,7 @@
    "lines": [
     "the plan answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 43
+   "seconds": 38
   },
   {
    "slug": "postmarket-2026-12-21-v2",
@@ -1462,7 +1468,7 @@
     "✗ Date label · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want pre-market posts show '<D Month> · Open', post-market '<D Month> · Close', on the cover (editor 2026-11-27)",
     "✗ Follow accent · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want \"Follow The Rupee Magazine\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, n"
    ],
-   "seconds": 237
+   "seconds": 169
   },
   {
    "slug": "midday-2026-12-17-v2",
@@ -1480,7 +1486,7 @@
    "lines": [
     "the plan answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 42
+   "seconds": 38
   },
   {
    "slug": "midday-2026-12-19-v2",
@@ -1506,7 +1512,7 @@
     "slide 3: no picture while its words fail — dek: “shareholders who bought at listing on 15 June 2026 were down 33%.” counts 33% since listing; its fact counts it this year",
     "slide 6: no picture while its words fail — dek: “30% below June’s ₹538 high”: a close of ₹349.80 against ₹538 is 35% below: print about 35%, or the two prices alone"
    ],
-   "seconds": 72
+   "seconds": 70
   },
   {
    "slug": "midday-2026-12-17-v2",
@@ -1524,7 +1530,7 @@
    "lines": [
     "the slides answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 45
+   "seconds": 41
   },
   {
    "slug": "midday-2026-12-17-v2",
@@ -1540,7 +1546,7 @@
    "lines": [
     "the creative answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 42
+   "seconds": 40
   },
   {
    "slug": "midday-2026-12-17-v2",
@@ -1560,7 +1566,7 @@
     "✗ Follow visible · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract (a gate that can't be verified fails) · want \"Follow The Rupee Magazine\" (\"Rupee Mechanics\" on posts before 2026-11-30) readable on the rendered follow",
     "✗ Follow accent · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want \"Follow The Rupee Magazine\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, n"
    ],
-   "seconds": 109
+   "seconds": 100
   },
   {
    "slug": "midday-2026-12-19-v2",
@@ -1577,7 +1583,7 @@
     "✗ slide 3: dek: says the 33% move happened on 15 June; the source counts it from the start on that day until later · dek: “shareholders who bought at listing were down 33%.” counts 33% since listing; its fact counts it this year",
     "✗ slide 6: dek: “30% below June’s ₹538 high”: a close of ₹349.80 against ₹538 is 35% below: print about 35%, or the two prices alone"
    ],
-   "seconds": 39
+   "seconds": 40
   },
   {
    "slug": "postmarket-2026-12-21-v2",
@@ -1598,7 +1604,7 @@
     "✗ Date label · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want pre-market posts show '<D Month> · Open', post-market '<D Month> · Close', on the cover (editor 2026-11-27)",
     "✗ Follow accent · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want \"Follow The Rupee Magazine\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, n"
    ],
-   "seconds": 133
+   "seconds": 106
   },
   {
    "slug": "midday-2026-12-17-v2",
@@ -1618,7 +1624,7 @@
     "✗ Follow visible · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract (a gate that can't be verified fails) · want \"Follow The Rupee Magazine\" (\"Rupee Mechanics\" on posts before 2026-11-30) readable on the rendered follow",
     "✗ Follow accent · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want \"Follow The Rupee Magazine\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, n"
    ],
-   "seconds": 141
+   "seconds": 103
   },
   {
    "slug": "premarket-2026-12-24-v2",
@@ -1640,7 +1646,7 @@
     "✗ Date label · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want pre-market posts show '<D Month> · Open', post-market '<D Month> · Close', on the cover (editor 2026-11-27)",
     "✗ Follow accent · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want \"Follow The Rupee Magazine\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, n"
    ],
-   "seconds": 142
+   "seconds": 129
   },
   {
    "slug": "midday-2026-12-19-v2",
@@ -1656,7 +1662,7 @@
    "lines": [
     "✗ slide 3: dek: says the 33% move happened on 15 June; the source counts it from the start on that day until later · dek: “shareholders who bought at listing were down 33%.” counts 33% since listing; its fact counts it this year"
    ],
-   "seconds": 41
+   "seconds": 42
   },
   {
    "slug": "postmarket-2026-12-21-v2",
@@ -1677,7 +1683,7 @@
     "✗ Date label · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want pre-market posts show '<D Month> · Open', post-market '<D Month> · Close', on the cover (editor 2026-11-27)",
     "✗ Follow accent · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want \"Follow The Rupee Magazine\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, n"
    ],
-   "seconds": 134
+   "seconds": 105
   },
   {
    "slug": "midday-2026-12-17-v2",
@@ -1697,7 +1703,7 @@
     "✗ Follow visible · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract (a gate that can't be verified fails) · want \"Follow The Rupee Magazine\" (\"Rupee Mechanics\" on posts before 2026-11-30) readable on the rendered follow",
     "✗ Follow accent · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want \"Follow The Rupee Magazine\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, n"
    ],
-   "seconds": 136
+   "seconds": 103
   },
   {
    "slug": "midday-2026-12-20-v2",
@@ -1733,7 +1739,7 @@
    "lines": [
     "the plan answer of that build was not saved, so nothing can stand in for it"
    ],
-   "seconds": 37
+   "seconds": 36
   },
   {
    "slug": "midday-2026-12-20-v2",
@@ -1750,7 +1756,7 @@
     "✗ preflight (copy): Edition copy: slide 2: name the affected group (who) in the headline, dek or copy — fix these words in carousel.json / notes.md (python3 engine/preflight.py midday-2026-12-20-v2 lists them), then render; nothing was rendered",
     "stopped before any picture is bought: ✗ preflight (copy): Edition copy: slide 2: name the affected group (who) in the headline, dek or copy — fix these words in carousel.json / notes.md (python3 engine/preflight.py midday-2026-12-20-v2 lists them), then render"
    ],
-   "seconds": 118
+   "seconds": 98
   },
   {
    "slug": "midday-2026-12-20-v2",
@@ -1776,7 +1782,7 @@
     "✗ Follow visible · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract (a gate that can't be verified fails) · want \"Follow The Rupee Magazine\" (\"Rupee Mechanics\" on posts before 2026-11-30) readable on the rendered follow",
     "✗ Follow accent · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want \"Follow The Rupee Magazine\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, n"
    ],
-   "seconds": 401
+   "seconds": 296
   },
   {
    "slug": "midday-2026-12-20-v2",
@@ -1796,7 +1802,7 @@
     "✗ Follow visible · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract (a gate that can't be verified fails) · want \"Follow The Rupee Magazine\" (\"Rupee Mechanics\" on posts before 2026-11-30) readable on the rendered follow",
     "✗ Follow accent · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want \"Follow The Rupee Magazine\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, n"
    ],
-   "seconds": 103
+   "seconds": 94
   },
   {
    "slug": "midday-2026-12-20-v2",
@@ -1816,7 +1822,7 @@
     "✗ Follow visible · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract (a gate that can't be verified fails) · want \"Follow The Rupee Magazine\" (\"Rupee Mechanics\" on posts before 2026-11-30) readable on the rendered follow",
     "✗ Follow accent · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want \"Follow The Rupee Magazine\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, n"
    ],
-   "seconds": 96
+   "seconds": 94
   },
   {
    "slug": "midday-2026-12-20-v2",
@@ -1836,7 +1842,7 @@
     "✗ Follow visible · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract (a gate that can't be verified fails) · want \"Follow The Rupee Magazine\" (\"Rupee Mechanics\" on posts before 2026-11-30) readable on the rendered follow",
     "✗ Follow accent · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want \"Follow The Rupee Magazine\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, n"
    ],
-   "seconds": 116
+   "seconds": 94
   },
   {
    "slug": "midday-2026-12-17-v2",
@@ -1856,7 +1862,27 @@
     "✗ Follow visible · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract (a gate that can't be verified fails) · want \"Follow The Rupee Magazine\" (\"Rupee Mechanics\" on posts before 2026-11-30) readable on the rendered follow",
     "✗ Follow accent · OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract · want \"Follow The Rupee Magazine\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, n"
    ],
-   "seconds": 123
+   "seconds": 96
+  },
+  {
+   "slug": "evening-2026-12-21-v4",
+   "at": "2026-12-25T18:21:35+05:30",
+   "stage": "facts",
+   "outage": false,
+   "cause": "fresh sources: 2 of 2 link(s) read; 6 fact(s): 4 OK · 1 HOLD · 1 dropped · 1 DeepSeek call (1725 in, 814 out) → facts.json, facts.md; Fact pack drafted 6 rows but only 4 are printed in a fetched artic",
+   "id": "build-20261225-181658-evening-2026-12-21-v4",
+   "original": "open",
+   "completed": false,
+   "stopped_at": "facts",
+   "passed": [],
+   "lines": [
+    "2 source(s) in studio/carousels/evening-2026-12-21-v4/sources (0 refused)",
+    "fresh sources: 2 of 2 link(s) read",
+    "6 fact(s): 4 OK · 1 HOLD · 1 dropped · 1 DeepSeek call (1725 in, 814 out) → facts.json, facts.md",
+    "Fact pack drafted 6 rows but only 4 are printed in a fetched article (used as printed, attributed to it) (studio/carousels/evening-2026-12-21-v4/facts.md). Run ONE facts stage of at most 10 calls that fills the gap from those articles and writes notes.md; then",
+    "facts: the deepseek reply saved at 2026-12-25T12:51:19+00:00 is reused, no call"
+   ],
+   "seconds": 37
   }
  ]
 }
