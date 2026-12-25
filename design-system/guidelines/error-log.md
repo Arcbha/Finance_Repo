@@ -2947,3 +2947,8 @@ a loss in crore against a loss per ₹100.
 - Symptom: Account 2's finding: the wing cover of evening-2026-12-21-v3 had free movement before PR 652 and none after it, so the next such cover would buy a clip.
 - Rule: a strip that reaches both sides of the picture is ground and holds nothing; a subject that runs out on one side is held there.
 - Check: test_soft_motion.py, test_a_strip_of_ground_at_the_side_holds_nothing and test_the_saved_wing_cover_moves_without_a_bought_clip.
+
+## E-398 · 2026-12-26 · Saved slides never got the free word repairs
+- Symptom: Account 2's finding on 69 saved failed builds: slides a newer rule refuses stopped the copy or picture stage, or were paid for again, for words code mends in a new answer.
+- Rule: one function, slide_build.put_right, runs the same repairs on refused saved slides at the copy check, the retry and the picture stage. A slide that passes is never touched, and a repair that opens a new finding is taken back.
+- Check: engine/test_saved_words.py.
