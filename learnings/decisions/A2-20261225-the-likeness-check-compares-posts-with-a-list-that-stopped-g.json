@@ -24,6 +24,16 @@
    "key": "42b29f0639663780",
    "reason": "Sent to the thread: Optimise Sol, Sonnet and Opus usage",
    "finding_commit": "c3a948963b1e96d6d2d72d20aa3ce3c3e916c2c8"
+  },
+  {
+   "at": "2026-12-25T20:03:04+00:00",
+   "status": "ACCEPTED",
+   "key": "42b29f0639663780",
+   "reason": "Revision 2's rule taken in PR 685: in window_ids a saved link counts only where one of the post's own phrases names that shape; test added (a real repeated look still rests).",
+   "finding_commit": "a206effb5c3db30e6678b8484de87a863a7e2387",
+   "reproduced": "Rolling check on our list (9 passed posts since 17 Dec): 0 of 9 refused before and after; your 5 of 11 not reproduced on this population, likely a different post list. With the four posts added to the old list: 0 of 14.",
+   "overlap": "none",
+   "pr": "685"
   }
  ]
 }
