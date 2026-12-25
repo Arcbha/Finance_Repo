@@ -238,6 +238,28 @@ def conflict(f, cands, strict=False):
     return ""
 
 
+DAY = r"(?:\d{1,2}(?:st|nd|rd|th)?\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2})\b"
+START = re.compile(r"\b(?:after|since|from)\b(?:\s+[\w'’]+){0,4}\s+(" + DAY + ")", re.I)
+ON_DAY = re.compile(r"((?:[\w'’]+\s+){0,4})\bon\s+(" + DAY + ")", re.I)
+FROM_DAY = re.compile(r"\b(?:after|since|from|list\w*|debut\w*|bought|buy|buying)\b", re.I)
+
+
+def moved_day(new_text, ref_texts):
+    """a move counted from a day is no move of that day: "down 33% in 2026, after listing on 15 June" came back from the repair as
+    "On 15 June 2026, shareholders were down 33%" (test 52, E-304)"""
+    def key(day):
+        return int(re.search(r"\d+", day)[0]), re.search(r"[A-Za-z]{3,}", re.sub(r"\d+(?:st|nd|rd|th)?", " ", day))[0][:3].lower()
+    lines = lambda t: re.split(r"(?<=[.!?])\s+|\n", str(t or ""))  # noqa: E731
+    moves = lambda t: {f["num"] for f in read(t) if f["unit"] == "%"}  # noqa: E731
+    starts = [(key(d), moves(x)) for t in ref_texts for x in lines(t) for d in START.findall(x)]
+    for x in lines(new_text):
+        for before, day in ON_DAY.findall(x):
+            hit = set() if FROM_DAY.search(before) else {n for k, nums in starts if k == key(day) for n in nums & moves(x)}
+            if hit:
+                return f"says the {sorted(hit)[0]}% move happened on {day}; the source counts it from the start on that day until later"
+    return ""
+
+
 def compare(new_text, ref_texts, skip=None):
     """problems a new text makes with figures the references state (numbers the references never print are not judged here)"""
     refs = [r for t in ref_texts for r in read(t, skip)]
@@ -246,7 +268,8 @@ def compare(new_text, ref_texts, skip=None):
         why = conflict(f, match(f, refs))
         if why and why not in out:
             out.append(why)
-    return out
+    why = moved_day(new_text, ref_texts)
+    return out + [why] if why else out
 
 
 def short_forms(source_text):

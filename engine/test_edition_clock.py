@@ -101,3 +101,13 @@ def test_yesterdays_close_is_not_todays(post):
     post("evening-2026-12-21")
     ck.context("evening-2026-12-21")
     assert ck.wording("evening-2026-12-21", "Belrise closed at a record today.") == []
+
+
+def test_the_blind_reader_reads_on_the_posts_own_day(monkeypatch):
+    """test 52 (E-304): a meeting on 22 December had "already passed" for a post of 19 December"""
+    import cold_read
+    import recheck
+    import reviewer_words
+    monkeypatch.setattr(reviewer_words, "on", lambda slug: True)
+    for prompt in (cold_read.BRIEF, recheck.READ):
+        assert "came out on 2026-12-19 and you read it that day" in reviewer_words.reader(prompt, "midday-2026-12-19-v2")
