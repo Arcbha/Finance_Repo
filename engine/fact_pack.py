@@ -319,8 +319,9 @@ SUBJECT = re.compile(r"(?:[A-Z][\w&.'’-]*\s+)+")
 
 
 def own_prices(rows):
-    """a distance from a high or low that the same company's own close contradicts loses its percentage: "around 30% below their 52-week
-    high of ₹538" beside a close of ₹349.80, which is 35% below (test 52, E-304). The two prices stay"""
+    """a distance from a high or low that the same company's own close contradicts gets the percentage of its two prices: "around 30% below
+    their 52-week high of ₹538" beside a close of ₹349.80 is "about 35% below" (test 52, E-304, E-291). With two different closes, or the
+    wrong way round, the percentage goes and the prices stay"""
     num = lambda x: float(x.replace(",", ""))  # noqa: E731
     ok = [r for r in rows if r.get("status") == "OK"]
     for r in ok:
@@ -331,7 +332,9 @@ def own_prices(rows):
             continue
         said = num(m["pct"]) * (-1 if m["way"].lower() in ("below", "under") else 1)
         if all(abs((c / num(m["level"]) - 1) * 100 - said) > 3 for c in near):
-            text = r["text"][:m.start()] + f"{m['way']} {m['rest']}" + r["text"][m.end():]
+            gap = (near[-1] / num(m["level"]) - 1) * 100          # worked out from the two prices; the wrong way round there is nothing to print
+            right = f"about {abs(gap):.0f}% " if len(set(near)) == 1 and gap * said > 0 and abs(gap) >= 1 else ""
+            text = r["text"][:m.start()] + f"{right}{m['way']} {m['rest']}" + r["text"][m.end():]
             r.update(text=text, figures=sorted("".join(x) for x in norm_figs(text)), dropped_figure=f"{m['pct']}%: its own close says otherwise")
     return rows
 
@@ -428,6 +431,8 @@ def draft(slug, brief="", quotes=None, single_source=False, least=2):
     rows = check(numbered(data.get("facts")), {k: texts[k] for k in ids}, single_source, dates=least == 1 or slug.startswith("postmarket-"))
     if clear:
         clear_copy.carry(rows, texts)
+    import claims
+    claims.keep_condition(rows, {k: texts[k] for k in ids}, deep=least == 1)
     plain_rows(rows)
     paid_calls.settle(folder(slug), [key], bool(data.get("facts")))
     d = folder(slug)
@@ -486,6 +491,8 @@ def supplement(slug, links, rows, single_source):
     extra = check([{**f, "id": f"F{top + i:02d}"} for i, f in enumerate((f for f in got if isinstance(f, dict)), 1)], new, single_source)
     if clear:
         clear_copy.carry(extra, new)
+    import claims
+    claims.keep_condition(extra, new, deep=False)
     plain_rows(extra)
     rows = [*rows, *extra]
     pack = json.loads((d / "facts.json").read_text())

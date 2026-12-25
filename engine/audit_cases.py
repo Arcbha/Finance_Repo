@@ -69,6 +69,12 @@ CASES = {
     "R51": "two long deks and the lens a post was filed with are settled by code, without a second plan call",
     "R52": "a claim a few pixels too wide is set smaller by code, never sent back to the cover call",
     "R53": "a cover prints no body line, and a follow line the page read skips is looked for again at twice the size",
+    "R54": "one bad cover line is refused by itself and the other repairs stand; a cover line may use the width its block has",
+    "R55": "an empty provider balance is waited for until the top-up, and the finished work is kept",
+    "R56": "a right number under the wrong company is refused; who only estimates a figure does not own it",
+    "R57": "a price of the trading day is never a close, also with a second date beside it",
+    "R58": "a distance from a high is worked out from its two prices (₹349.80 is 35% below ₹538)",
+    "R59": "what a deal still needs is kept in the source's words, never invented, and told on a slide",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -128,6 +134,12 @@ KNOWN = {
     "R51": ["test_plan_first_answer.py::test_the_two_long_deks_of_test_50_are_settled_by_code", "test_edition_plan.py::test_the_lens_the_subject_was_filed_with_is_set_by_code"],
     "R52": ["test_cover_build.py::CoverBuild::test_a_four_line_claim_pushes_the_dek_down", "test_cover_build.py::CoverBuild::test_a_fitted_option_is_kept_when_the_other_fails"],
     "R53": ["test_edition_plan.py::test_the_plan_lands_on_the_carousel_as_the_audit_reads_it", "test_test7_fixes.py::test_a_follow_line_the_whole_page_read_skips_is_still_found"],
+    "R54": ["test_repair_round.py::test_a_cover_line_that_cuts_a_company_name_costs_only_itself", "test_repair_round.py::test_a_cover_line_may_use_the_width_its_block_has"],
+    "R55": ["test_provider_wait.py::test_an_empty_balance_waits_for_the_top_up"],
+    "R56": ["test_claims.py::test_a_right_number_under_the_wrong_company", "test_claims.py::test_who_only_estimates_a_figure_does_not_own_it"],
+    "R57": ["test_claims.py::test_a_second_date_does_not_hide_a_price_of_the_day"],
+    "R58": ["test_claims.py::test_a_distance_is_worked_out_from_its_two_prices", "test_claims.py::test_the_plans_own_line_is_put_right_by_code", "test_trial_facts.py::test_a_distance_from_the_peak_agrees_with_the_companys_own_close"],
+    "R59": ["test_claims.py::test_a_deals_condition_is_kept_in_the_sources_words", "test_claims.py::test_a_slide_says_what_the_deal_still_needs"],
 }
 
 

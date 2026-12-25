@@ -110,7 +110,8 @@ def meaning_problem(s, clean, sources):
     for field, value in clean.items():
         new = value if isinstance(value, str) else "\n".join(
             " ".join(str(x) for x in (i.values() if isinstance(i, dict) else [i])) for i in value)
-        why = fig_meaning.compare(new, refs)
+        import claims
+        why = fig_meaning.compare(new, refs) or claims.not_close(new, refs) or claims.owner(new, refs, refs, str(s.get("heading") or ""))
         if why:
             return f"field {field}: {why[0]}"
         old = s.get(field, "")

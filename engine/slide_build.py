@@ -301,6 +301,8 @@ def problems(n, s, prev, nxt, pack, allowed):
             for why in fig_meaning.compare(text, refs):
                 out.append(f"{f}: {why}")
     out += turned(s, pack)
+    import claims                       # whose figure, a day's price called a close, a distance its two prices contradict (E-291)
+    out += claims.slide(s, rows, pack)
     if OUTLETS.search(json.dumps(public(s), ensure_ascii=False)):
         out.append("names a news outlet")
     return out
@@ -1050,6 +1052,10 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
             s["blockFixed"] = True                  # the planner's fixed block (post-market 6 and 7) survives the model
         if rows_or_line(s, pack):
             print(f"slide {n}: its fact has no figures left for a table, so the body is a line of text")
+    import claims
+    for n in todo:
+        for x in claims.set_right(spec["slides"][n - 1], pack):
+            print(f"slide {n}: put right by code: {x}")
     calls, used, keys = 0, {"input": 0, "output": 0}, []
     unchanged, start = set(), {n: json.loads(json.dumps(spec["slides"][n - 1])) for n in todo}
     clear, unclear, said = clear_copy.on(slug), {}, {}
@@ -1124,6 +1130,9 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
             else:
                 print(f"slide {n}: the plan's own line is used, the rewrites kept failing")
                 fails = again
+    if not fails:
+        if n := claims.add_condition(spec, pack, lambda n: not check_all(spec, todo, pack, allowed)):
+            print(f"slide {n}: what the deal still needs is added in the source's words")
     for n, ps in sorted(unclear.items()):
         print(f"· slide {n} could be clearer (not blocking): {' · '.join(ps[:3])}")
     if said:
