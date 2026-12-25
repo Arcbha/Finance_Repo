@@ -487,6 +487,11 @@ def finish(rid, outcome):
                     fh.write("\n" + text + "\n")
     except Exception as exc:  # noqa: BLE001 — a report never fails a post
         print(f"· token ledger not saved: {type(exc).__name__}: {exc}")
+    try:                        # Archit 2026-12-25: the same receipts by day, for RM Inbox's Learning & Improvement (engine/learning_board.py)
+        import learning_board
+        learning_board.save(ROOT)
+    except Exception as exc:  # noqa: BLE001 — a report never fails a post
+        print(f"· learning board not saved: {type(exc).__name__}: {exc}")
     wj(p, r)
     sync_schedule(r)
     print(f"{r['status']}: {r.get('verdict') or r.get('error', '')}")

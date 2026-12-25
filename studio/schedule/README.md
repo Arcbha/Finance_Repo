@@ -95,6 +95,15 @@ does the same from the chat.
 post, failed attempts included: DeepSeek 25,000 · Sol 25,000 · Opus 20,000 · Sonnet 40,000 · all 110,000. Every receipt also says which
 engine version, commit and switches made it (`engine`, `commit`, `phases`).
 
+## Learning & Improvement (Archit, 2026-12-25)
+
+RM Inbox → Studio → Analytics → Learning & Improvement shows today, yesterday, seven days (with the seven before) and lifetime. No model is asked and nothing is scheduled:
+- `studio/learning-board.json` · `engine/learning_board.py save`, written by `build_now.finish`: one row per IST day (posts, first tries, tokens, dollars,
+  reviews, repeats); every key is explained at the top of that file. Usage records began on 4 December 2026, so lifetime starts there. `learning_board.py day [date]` prints one day.
+- `learnings/index.json` on the `learnings` branch (format: that branch's README): the page reads it directly and never writes it. Its texts are the other
+  account's: shown as plain text only, pull requests linked by number only, areas starting with `handoff-test` left out.
+- `studio/benchmarks/history.json` (recovered failures) and `studio/dev-usage.json` (our own sessions; a day has a figure only where two readings enclose it).
+
 ## Seedream artwork and usage
 
 Manual requests, schedules, Pre-market, Post-market, Midday, Evening, Daily News, and chat fixes share the `build-now` queue.
