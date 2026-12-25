@@ -1,31 +1,33 @@
 {
  "slug": "evening-2026-12-21-v4",
- "at": "2026-12-25T18:21:26",
+ "at": "2026-12-25T19:00:31",
  "facts": [
   {
    "id": "F01",
-   "text": "Pernod Ricard India, the Indian subsidiary of French spirits major Pernod Ricard, has filed its draft IPO papers confidentially with Sebi, as well as stock exchanges BSE and NSE, for a proposed mainboard initial public offering, according to a newspaper advertisement published by the company.",
-   "who": "Indian retail investors tracking new listings",
+   "text": "The Indian subsidiary of French spirits major Pernod Ricard, known for its Absolut Vodka, Jameson whiskey and other popular alcohol brands, has filed its draft IPO papers confidentially with market regulator Sebi, according to a newspaper advertisement published by the company.",
+   "who": "Indian retail investors tracking the first big foreign spirits listing on Dalal Street",
    "sources": [
     "S01"
    ],
-   "background": "Pernod Ricard India is the local arm of French spirits group Pernod Ricard and makes Absolut Vodka and Jameson whiskey.",
    "figures": [],
-   "verified_in": [],
+   "verified_in": [
+    "S01"
+   ],
    "cited": [
     "S01"
    ],
-   "status": "HOLD",
-   "reason": "no_checkable_figure"
+   "status": "OK",
+   "reason": "own_words",
+   "asked": "Pernod Ricard India, the Indian subsidiary of French spirits major Pernod Ricard and maker of Absolut Vodka, Jameson whiskey and other brands, filed its draft IPO papers confidentially with Sebi on 21 December 2026, according to the company's newspaper advertisement."
   },
   {
    "id": "F02",
-   "text": "Pernod Ricard's India unit might raise as much as $1 billion entirely through an offer for sale by the French parent, according to a report published last week.",
-   "who": "Investors weighing the size of the Pernod Ricard India IPO",
+   "text": "Pernod Ricard India's proposed mainboard IPO, for which it filed draft papers with Sebi, BSE and NSE, could raise as much as $1 billion entirely through an offer for sale by the French parent, a report said ahead of the filing.",
+   "who": "Retail investors weighing how much of the issue is fresh money",
    "sources": [
     "S01"
    ],
-   "background": "An offer for sale means selling shareholders, not the company, receive the IPO proceeds.",
+   "background": "In an offer for sale, the selling shareholder sells shares; in an IPO with only an OFS, all proceeds go to the seller",
    "figures": [
     "1billion"
    ],
@@ -40,15 +42,18 @@
   },
   {
    "id": "F03",
-   "text": "Pernod Ricard has operated in India for more than 30 years and employs more than 1,300 people.",
-   "who": "Investors assessing the scale of Pernod Ricard's Indian business",
+   "text": "Pernod Ricard has operated in India for more than 30 years, employs more than 1,300 people, sells 32 brands and runs a production network of 20 sites, according to its website.",
+   "who": "Indian investors judging the scale of the business",
    "sources": [
     "S01"
    ],
-   "background": "Pernod Ricard is a French spirits major whose Indian unit sells whisky, vodka and premium international spirits.",
+   "background": "Pernod Ricard is the French spirits major whose brands include Royal Stag, Blenders Pride, Chivas Regal, Jameson and Absolut; Pernod Ricard has built a sizeable presence across whisky, vodka and premium spirits in India",
+   "compare": "Its India presence spans more than 30 years",
    "figures": [
     "1300",
-    "30"
+    "20",
+    "30",
+    "32"
    ],
    "verified_in": [
     "S01"
@@ -61,33 +66,12 @@
   },
   {
    "id": "F04",
-   "text": "Pernod Ricard in India sells 32 brands, including Royal Stag, Blenders Pride, Imperial Blue, 100 Pipers, Chivas Regal, Jameson and Absolut, and has a production network comprising 20 sites, according to its website.",
-   "who": "Investors reviewing the company's brand portfolio and manufacturing footprint",
-   "sources": [
-    "S01"
-   ],
-   "background": "Pernod Ricard India is the Indian subsidiary of French spirits major Pernod Ricard, known for Absolut Vodka.",
-   "figures": [
-    "100",
-    "20",
-    "32"
-   ],
-   "verified_in": [],
-   "cited": [
-    "S01"
-   ],
-   "status": "DROPPED",
-   "reason": "no_match"
-  },
-  {
-   "id": "F05",
-   "text": "Carlsberg India, a 100% subsidiary of Denmark's Carlsberg Group, is in the middle of an IPO that closes on 21 December 2026 and entirely comprises an offer for sale through which promoter South Asian Breweries will sell up to 8.64 crore equity shares, with the price band fixed at ₹404-425 per share.",
-   "who": "Investors comparing Pernod Ricard India's listing with a peer alcohol IPO",
+   "text": "Carlsberg India's IPO, entirely an offer for sale in which promoter South Asian Breweries will sell up to 8.64 crore equity shares, closed on 21 December 2026 at a price band of ₹404-425 per share.",
+   "who": "Retail investors comparing Pernod Ricard India with a fellow foreign spirits IPO",
    "sources": [
     "S01"
    ],
    "figures": [
-    "100%",
     "404",
     "425",
     "8.64cr"
@@ -102,13 +86,12 @@
    "reason": "article"
   },
   {
-   "id": "F06",
-   "text": "Three mainboard and three SME initial public offerings are scheduled to open in the week of 21 December 2026, collectively seeking to raise ₹4,089 crore, after seven mainboard and six SME IPOs raised a combined ₹8,600 crore last week.",
-   "who": "Investors tracking primary market supply around the Pernod Ricard India filing",
+   "id": "F05",
+   "text": "Three mainboard and three SME IPOs are scheduled to open this week, collectively seeking to raise ₹4,089 crore, after seven mainboard and six SME IPOs last week raised ₹8,600 crore.",
+   "who": "Retail investors tracking the primary market calendar",
    "sources": [
     "S01"
    ],
-   "compare": "The prior week, when Rs 8,600 crore was raised across 13 IPOs.",
    "figures": [
     "4089cr",
     "8600cr"
@@ -124,10 +107,10 @@
   }
  ],
  "usage": {
-  "input_tokens": 1725,
+  "input_tokens": 189,
   "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 128,
-  "output_tokens": 814,
+  "cache_read_input_tokens": 1664,
+  "output_tokens": 816,
   "service_tier": "standard",
   "output_tokens_details": {
    "thinking_tokens": 0,

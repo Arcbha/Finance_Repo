@@ -1,0 +1,149 @@
+{
+  "export": "84ae14cc555da177ce6a79a5908e14aca207c167846f53bb883dccec47dfacda",
+  "reader": "sonnet",
+  "at": "2026-12-25T13:46:25+00:00",
+  "what": "Pernod Ricard India has confidentially filed draft papers for an IPO in which its French parent would sell shares it already owns, reportedly raising up to $1 billion.",
+  "why": "The slides give no motive for the sale; they explain that it is an offer for sale, so existing shares pass from the parent to successful applicants and the money goes to the parent, not the Indian business.",
+  "soWhat": "If I apply and get an allotment, I would own existing Pernod Ricard India shares bought from the parent, but the filing is still at draft stage and there are no bidding dates yet.",
+  "score": 4,
+  "confusions": [
+    {
+      "slide": 4,
+      "line": "Pernod Ricard India applicants would buy the parent’s shares",
+      "why": "At first read, \"the parent's shares\" sounded like shares in the French parent company. I had to read the body and recall the earlier slides to see that it means Pernod Ricard India shares owned by the parent."
+    }
+  ],
+  "repeats": [
+    {
+      "slides": [
+        2,
+        4
+      ],
+      "figure": "Parent is selling shares it already owns (offer for sale)",
+      "why": "Slide 2 already says the parent is selling existing shares in an offer for sale. Slide 4 mostly restates this, adding only that ownership passes to successful applicants, which is what a sale implies."
+    }
+  ],
+  "desk": {
+    "rule": "I checked figures and dates hardest; slides 1, 2, 4, 6 and 7 match the confirmed facts.",
+    "slide3": "The cover's tumbler, held in one hand, sits above the text, and every line reads in full.",
+    "figures": [
+      {
+        "slide": 2,
+        "figure": "$1 billion",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "20",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "30 years",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "1,300",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "32",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "21 December 2026",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "₹404-425",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "₹4,089 crore",
+        "fact": "F05",
+        "ok": true
+      }
+    ],
+    "fixes": [
+      {
+        "slide": 4,
+        "change": "Name whose shares are sold, since \"parent's shares\" reads as French parent stock. Shift the body to what applicants gain.",
+        "set": {
+          "headline": "Applicants would buy Pernod Ricard India shares from its parent",
+          "dek": "The parent company owns these shares in the Indian business today.",
+          "body": [
+            "An IPO allotment would make successful applicants part-owners of that Indian business."
+          ]
+        }
+      }
+    ],
+    "clearer": [],
+    "voice": "PASS",
+    "verdict": "FIX",
+    "why": "Slide 4's headline can be read as offering shares in the French parent company."
+  },
+  "freshness": {
+    "elements": [
+      "painted hands cradling a faceted amber tumbler on the cover",
+      "small empty shot glass at the cover's lower right",
+      "pale rectangle over the picture behind the cover dek",
+      "headline and body above a photo filling the lower half",
+      "photo band across the top over the headline",
+      "picture band across the top over headline, body and follow line",
+      "stacked cartons in a warehouse",
+      "bottling line receding diagonally",
+      "steel tanks beside an open factory shed",
+      "glass office towers at dusk",
+      "soft light gradient behind the closing text"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "No element is resting, and the painted tumbler world reads clearly apart from recent posts."
+  },
+  "recheck": {
+    "slides": [
+      4
+    ],
+    "first": "a58cf81c162d05f1"
+  },
+  "files": {
+    "01.png": "72da0572c751e6420597fb0583a38599361d0ec56c5f7d737aa7c59a8b437692",
+    "02.png": "247f11e37fb117eade62cb87cc7086090e874c7012282e7853ac0131914a867c",
+    "03.png": "40f40c5c5cc4a728f38466f07efcbd96361911f1ed4621505661b52d55721085",
+    "04.png": "880ca3014b030906ab62683b503418b2117206e9e2ea59f3b32978bc95eb58c2",
+    "05.png": "ded925b6bc84082fc9132001b62422a88111648ee233f25623365cae00212592",
+    "06.png": "4ec3490de4e5c20c380943dc7e49b3ac7eacd8f486d55504ae83475a04f8331c",
+    "07.png": "cc09b707f2c7dc54f1c6d86f98352596f81780c5641a7d665497e870f9e2c619",
+    "08.png": "72ec23cd8c9b4ef26eb9d0fb504535ba41c1b7bcc94ea09c489bc218e261a586"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "f55333d74a06bca1",
+    "3": "c27e87d3787ce072",
+    "4": "2393643328d00547",
+    "5": "3ab7bc0d3c5172ea",
+    "6": "c0450148fd579538",
+    "7": "2b5810d863d02012",
+    "8": "27a2de12379c8fec"
+  },
+  "facts": {
+    "F01": "1706cd245d14d2e1",
+    "F02": "3bcfd62c9501c777",
+    "F03": "2b19b61c1aa7e825",
+    "F04": "fe17cee7a0230583",
+    "F05": "1df140a497dc66f0"
+  },
+  "rules": 1
+}

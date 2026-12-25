@@ -1,0 +1,26 @@
+{
+  "step": "loop",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "seedance",
+      "seconds": 56.2,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v4/carousel.json": "8e0900a04896225e72fe0da86a9066e448953ce005414e2868845e32790646bf"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/evening-2026-12-21-v4-cover/loop.mp4": "c4263f55eb117d597834a460307cef6f4801a3f9a5966716c20f24253359ef0e",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v4/audit.txt": "3be59ccac5645ea8028809b8795e9164cdc7047ad8f1d01488f5f669cbe8331c",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v4/carousel.json": "8e0900a04896225e72fe0da86a9066e448953ce005414e2868845e32790646bf"
+  },
+  "at": "2026-12-25T13:41:44+00:00",
+  "req": "build-20261225-185553-evening-2026-12-21-v4",
+  "attempt": "51792205448.1",
+  "needs_repair": [
+    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the words sit over the moving part"
+  ]
+}

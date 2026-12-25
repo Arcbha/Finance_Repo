@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The full glass and the empty one",
+   "idea": "Two violet-sleeved hands hold an enormous tumbler of amber spirit. A tiny empty glass stands beside it. The seller holds the whole pour and the Indian business gets none.",
+   "beats": "Read the filing, see the giant full glass, then notice the small empty one.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-21-v4-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2026-12-21-v4-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "Under the silk",
+   "idea": "A tall bottle stands hidden under amber silk. Its shape is obvious but its details are covered, like draft papers filed confidentially.",
+   "beats": "Read the claim down to 'confidentially', then meet the covered bottle that acts the word out.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-21-v4-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2026-12-21-v4-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "Option a tells the most useful part of the story in one look: the seller holds the full glass and the business has the empty one. Option c explains only the confidential filing. Both claims state the filing rather than repeat the planner's question, because the house rule asks for what happened; the dek answers the question with the reported figure."
+}

@@ -1,0 +1,152 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "No price move to paint: this is a filing. The mood is a calm, curious evening, so the field is light and one warm object carries the heat.",
+  "news": "Pernod Ricard India has filed draft IPO papers confidentially. The sale could raise up to $1 billion, all through an offer for sale by the French parent.",
+  "brand": "The editor's whisky-glass bookmark (20261128-191440-shots-23): one amber drink as the only warm thing on a flat field.",
+  "sector": "Amber is the spirit itself, used as object paint. Copper is the same hue darkened until it reads as text.",
+  "moment": "Evening edition shown as clear lilac dusk light, not a dark ground.",
+  "hook_word": "'files' in copper on lilac, about 5:1; the rest of the claim in plum ink."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0462",
+   "p0549"
+  ],
+  "how": "p0462: amber FAB95B pushed deeper and more orange to F2982C for the drink; its navy turned towards plum for the ink. p0549: slate violet 3D405B lifted to the pale lilac field DAD2F6; its coral warmed to EE7B5A for cuffs only. No seed is copied whole."
+ },
+ "theme": "lilac-dusk-amber-pour",
+ "accent": "#F2982C",
+ "accent_text": "#8F3F00",
+ "accent_hi": "#F2982C",
+ "counter": "#5B3A8C",
+ "counter_text": "#5B3A8C",
+ "counter_hi": "#7A58B0",
+ "gain": "#0A6350",
+ "loss": "#A5203A",
+ "ground": [
+  "#FAF9FD",
+  "#ECE7FA",
+  "#DAD2F6"
+ ],
+ "base": "#FAF9FD",
+ "type": "#221B3D",
+ "type_soft": "#4E4768",
+ "scrim": "rgba(250,249,253,0.92)",
+ "hairline": "rgba(34,27,61,0.16)",
+ "roles": {
+  "lilac": {
+   "hex": "#DAD2F6",
+   "role": "Cover field and the deepest inside ground; plum ink sits on it."
+  },
+  "lilac_mist": {
+   "hex": "#ECE7FA",
+   "role": "Quiet inside ground between paper slides."
+  },
+  "amber": {
+   "hex": "#F2982C",
+   "role": "OBJECT paint only: the drink, the silk, a bar or a marker. Never small text."
+  },
+  "copper": {
+   "hex": "#8F3F00",
+   "role": "Emphasis word and key figures as text."
+  },
+  "grape": {
+   "hex": "#5B3A8C",
+   "role": "The French parent: sleeves, seller labels, the counter voice."
+  },
+  "coral": {
+   "hex": "#EE7B5A",
+   "role": "Cuffs and tiny object details in the art only."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#221B3D",
+  "wordmark": "#221B3D",
+  "date": "#221B3D",
+  "note": "Plum ink chrome on every slide, with no box behind it."
+ },
+ "explainer": {
+  "ground": [
+   "#FAF9FD",
+   "#ECE7FA"
+  ],
+  "type": "#221B3D",
+  "type_soft": "#4E4768",
+  "accent_role": "8F3F00 for key figures and the money",
+  "counter_role": "5B3A8C for the seller, the French parent",
+  "hairline": "rgba(34,27,61,0.16)"
+ },
+ "seedream": "Contemporary editorial gouache illustration, large simple shapes, soft dry-brush grain, crisp edges, flat pale lilac background #DAD2F6, glowing amber #F2982C liquid as the only strong warm colour, deep violet sleeves, small coral cuffs, no text, no letters, no logos",
+ "seedream_c": "Real studio still-life photograph, seamless pale lilac backdrop #DAD2F6, soft directional daylight, glossy amber-orange silk #F2982C, fine fabric detail, gentle shadow, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#DAD2F6",
+    "accent": "#F2982C"
+   },
+   "note": "Both covers share the lilac field, amber object and plum type."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FAF9FD",
+    "accent": "#8F3F00"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#DAD2F6",
+    "accent": "#F2982C"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#ECE7FA",
+    "accent": "#5B3A8C"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FAF9FD",
+    "accent": "#8F3F00"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#ECE7FA",
+    "accent": "#5B3A8C"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#FAF9FD",
+    "accent": "#8F3F00"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#DAD2F6",
+    "accent": "#8F3F00"
+   }
+  }
+ },
+ "rhythm": "1 lilac · 2 paper · 3 lilac · 4 mist · 5 paper · 6 mist · 7 paper · 8 lilac",
+ "rejected": "Butter yellow, peach, pink, mint, dark teal and navy grounds rest after the recent posts. Whisky-brown and tan grounds are the obvious choice for spirits and break the no-earth rule. Crimson stays out of the accent and is kept for losses.",
+ "approved": [
+  "#221B3D",
+  "#4E4768",
+  "#FAF9FD",
+  "#ECE7FA",
+  "#DAD2F6",
+  "#F2982C",
+  "#8F3F00",
+  "#5B3A8C",
+  "#7A58B0",
+  "#EE7B5A",
+  "#0A6350",
+  "#A5203A"
+ ],
+ "madeBy": "creative-director"
+}
