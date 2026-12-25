@@ -3180,3 +3180,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: Straive's third attempt (evening-2026-12-25-v2). The reader did not know EBITDA; the desk wrote "EBITDA is profit before interest, tax and asset wear costs." and the check refused it as a standalone definition. The new words under each figure were dropped without a word.
 - Rule: a definition the review itself writes, because its reader asked, is kept on the slide's `explains` and passes; a writer's own is refused as before. Words under a figure may change as long as no figure in them is lost; the figure stays the fact's. Before the first render "X-backed Name" is shortened on every slide, not only the refused ones.
 - Check: engine/test_review_own_words.py.
+
+## E-434 · 2026-12-26 · A company's ending lost its capitals
+- Symptom: Straive's slide 4 printed "Starnmeer bv", and the reader took it for a typo.
+- Rule: two capitals after a capitalised name in the post's own facts ("Starnmeer BV") stay as they are (`preflight.notes_acronyms`).
+- Check: engine/test_described_once.py.

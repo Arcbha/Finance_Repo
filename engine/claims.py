@@ -323,7 +323,7 @@ def described_once(spec, todo=None):
 
     def told(text, n):
         def drop(m):
-            pair = (m[1], m[2])
+            pair = (m[1], re.sub(r"[’']s?$", "", m[2]))              # "EQT-backed Straive's growth" is the same company
             if n == 1 or pair not in met:
                 if n > 1:
                     met.add(pair)

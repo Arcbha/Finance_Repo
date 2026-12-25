@@ -20,6 +20,19 @@ def test_later_slides_print_the_name_alone():
     assert claims.described_once(s) == []
 
 
+def test_a_possessive_is_the_same_company():
+    s = post({"title": "x"}, {"heading": "EQT-backed Straive files"}, {"dek": "Investors judging EQT-backed Straive's growth wait."})
+    claims.described_once(s)
+    assert s["slides"][2]["dek"] == "Investors judging Straive's growth wait."
+
+
+def test_a_company_ending_keeps_its_capitals():
+    import preflight
+    notes = "| F02 | In the IPO, SPI Global Content Holding and Starnmeer BV will sell shares worth ₹949 crore. | x |"
+    assert "BV" in preflight.notes_acronyms(notes)
+    assert preflight._decap("Starnmeer BV sells NOW", preflight.notes_acronyms(notes)) == "Starnmeer BV sells now"
+
+
 def test_a_backer_is_not_backed_by_itself():
     s = post({"title": "x"}, {"copy": ["EQT-backed EQT affiliates sell the stock."]})
     claims.described_once(s)

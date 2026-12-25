@@ -107,7 +107,8 @@ def notes_acronyms(notes):
     said = [(ln.strip().strip("|").split("|") + [""])[1] for ln in rows]        # the fact itself, in its own sentence: "US PCE inflation"
     return sorted({w for ln in rows for w in re.findall(r"\(([A-Z]{3,6})\)", ln)}            # was printed "US pce prices" (E-202)
                   | {w for t in said if re.search(r"[a-z]{3}", t) and len(re.findall(r"\b[A-Z]{3,}\b", t)) <= 3 for w in re.findall(r"\b[A-Z]{3,5}\b", t)}
-                  | {w for t in said if re.search(r"[a-z]{3}", t) for w in re.findall(r"\b[A-Z]{2}\b(?= [A-Z][a-z])", t)})       # "AE Group" was printed "Ae Group" (E-227)
+                  | {w for t in said if re.search(r"[a-z]{3}", t) for w in re.findall(r"\b[A-Z]{2}\b(?= [A-Z][a-z])", t)}        # "AE Group" was printed "Ae Group" (E-227)
+                  | {w for t in said if re.search(r"[a-z]{3}", t) for w in re.findall(r"\b[A-Z][a-z]{2,} ([A-Z]{2})\b", t)})       # "Starnmeer BV" was printed "Starnmeer bv" (E-434)
 
 
 def notes_names(notes):
