@@ -24,6 +24,13 @@
    "pr": "688",
    "commit": "af40b05d",
    "outcome": "Altered facts accepted 219 before, 132 after, of 911; altered slide lines 262 and 144, of 603. True lines refused: 0 of 324 facts, 0 of 883 slide fields, 1 of 342 in older posts"
+  },
+  {
+   "at": "2026-12-25T20:27:58+00:00",
+   "status": "CLOSED",
+   "key": "9e31c6f06edeec14",
+   "reason": "independently verified",
+   "finding_commit": "80dc2edb553e67166a5a3e494685e53526c7420a"
   }
  ]
 }

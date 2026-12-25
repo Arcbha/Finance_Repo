@@ -3,11 +3,10 @@
  "totals": {
   "ACCEPTED": 4,
   "ADAPTED": 2,
-  "CLOSED": 10,
+  "CLOSED": 16,
   "DEFERRED": 6,
   "IMPLEMENTED": 4,
   "SUBMITTED": 4,
-  "VERIFIED": 6,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -273,8 +272,8 @@
    "title": "A promise that begins with will still passes",
    "area": "engine/claims.py",
    "priority": "P2",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Taken as sent",
    "prs": [
@@ -283,7 +282,7 @@
    "outcome": "Merged in PR 688",
    "related": null,
    "submitted_at": "2026-12-25T18:28:11+00:00",
-   "updated_at": "2026-12-25T20:21:04+00:00",
+   "updated_at": "2026-12-25T20:27:58+00:00",
    "revision": 1,
    "key": "5ed1afc2b8299f50",
    "files": {
@@ -319,6 +318,11 @@
      "status": "VERIFIED",
      "at": "2026-12-25T20:21:04+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-25T20:27:58+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -480,8 +484,8 @@
    "title": "A right figure with one wrong word beside it passes",
    "area": "engine/fact_pack.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "On saved drafts the first version refused five true lines, such as whether the board approves, or the top lender of a share that is down; corrected and tested",
    "prs": [
@@ -490,7 +494,7 @@
    "outcome": "Altered facts accepted 219 before, 132 after, of 911; altered slide lines 262 and 144, of 603. True lines refused: 0 of 324 facts, 0 of 883 slide fields, 1 of 342 in older posts",
    "related": null,
    "submitted_at": "2026-12-25T18:28:03+00:00",
-   "updated_at": "2026-12-25T20:24:31+00:00",
+   "updated_at": "2026-12-25T20:27:58+00:00",
    "revision": 1,
    "key": "9e31c6f06edeec14",
    "files": {
@@ -535,6 +539,11 @@
      "status": "VERIFIED",
      "at": "2026-12-25T20:24:31+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-25T20:27:58+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -625,8 +634,8 @@
    "title": "A weekday is changed while its date stays",
    "area": "engine/fact_pack.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Taken as sent",
    "prs": [
@@ -635,7 +644,7 @@
    "outcome": "Merged in PR 688",
    "related": "A2-20261225-a-correct-weekday-or-date-is-changed-to-another-trading-day",
    "submitted_at": "2026-12-25T19:03:10+00:00",
-   "updated_at": "2026-12-25T20:20:43+00:00",
+   "updated_at": "2026-12-25T20:27:58+00:00",
    "revision": 1,
    "key": "9939d95e761830ef",
    "files": {
@@ -671,6 +680,11 @@
      "status": "VERIFIED",
      "at": "2026-12-25T20:20:43+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-25T20:27:58+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -1043,8 +1057,8 @@
    "title": "Merging PR 683 and PR 688 together undoes part of PR 683, and a refused plan is bought again",
    "area": "engine/editorial_coordinator.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Taken as recommended, with added tests for a second and a reused answer",
    "prs": [
@@ -1053,7 +1067,7 @@
    "outcome": "Merged in PR 688; paid-build result not measured yet",
    "related": null,
    "submitted_at": "2026-12-25T19:09:50+00:00",
-   "updated_at": "2026-12-25T20:20:49+00:00",
+   "updated_at": "2026-12-25T20:27:58+00:00",
    "revision": 1,
    "key": "dd4ed8ef64a8d44b",
    "files": {
@@ -1101,6 +1115,11 @@
      "status": "VERIFIED",
      "at": "2026-12-25T20:20:49+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-25T20:27:58+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -1109,8 +1128,8 @@
    "title": "Most second planner calls fix faults that code or the slide words call can settle",
    "area": "engine/editorial_coordinator.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Three of its parts were already made; the body and trade-word parts are taken over",
    "prs": [
@@ -1119,7 +1138,7 @@
    "outcome": "Merged in PR 688; paid-build result not measured yet",
    "related": null,
    "submitted_at": "2026-12-25T18:28:01+00:00",
-   "updated_at": "2026-12-25T20:24:28+00:00",
+   "updated_at": "2026-12-25T20:27:58+00:00",
    "revision": 1,
    "key": "4fe7d5fe7c09ecba",
    "files": {
@@ -1158,6 +1177,11 @@
      "status": "VERIFIED",
      "at": "2026-12-25T20:24:28+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-25T20:27:58+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -1676,8 +1700,8 @@
    "title": "The planner is asked to name listed companies its facts do not name",
    "area": "engine/edition_plan.py",
    "priority": "P2",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Taken in part: the prompt and the note ask only for companies a fact names, and for the group hit when there are none. The rule still counts fewer than two companies as a note",
    "prs": [
@@ -1686,7 +1710,7 @@
    "outcome": "Merged in PR 688, in part",
    "related": null,
    "submitted_at": "2026-12-25T19:04:33+00:00",
-   "updated_at": "2026-12-25T20:20:46+00:00",
+   "updated_at": "2026-12-25T20:27:58+00:00",
    "revision": 1,
    "key": "a9ca771da7851ace",
    "files": {
@@ -1719,6 +1743,11 @@
      "status": "VERIFIED",
      "at": "2026-12-25T20:20:46+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-25T20:27:58+00:00",
+     "by": "account-1"
     }
    ]
   },
