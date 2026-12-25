@@ -5,8 +5,8 @@
   "ADAPTED": 4,
   "CLOSED": 4,
   "DEFERRED": 3,
-  "REVIEWED": 8,
-  "SUBMITTED": 6,
+  "REVIEWED": 9,
+  "SUBMITTED": 5,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -376,7 +376,7 @@
    "title": "A slide gives an effect no article gives",
    "area": "engine/claims.py",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -384,7 +384,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T18:28:16+00:00",
-   "updated_at": "2026-12-25T18:28:16+00:00",
+   "updated_at": "2026-12-25T19:11:28+00:00",
    "revision": 1,
    "key": "6d422c07865fe091",
    "files": {
@@ -397,6 +397,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T18:28:16+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-25T19:11:28+00:00",
+     "by": "account-1"
     }
    ]
   },
