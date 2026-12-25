@@ -2447,6 +2447,12 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: a fact without a figure was held back, so the plan never saw the condition. A figure whose owner did not match any name in its fact was let through. A second date with a close in the same fact switched off the check on prices of the day.
 - Rule: engine/claims.py reads each slide against its facts for owner, kind of price, distance and condition. A deal's condition is kept in the source's own sentence, and code adds its short form when no slide says it. Code works a distance out from its two prices. The plan, the slide words, the repairs, the render and the sign-off read the same checks. Nothing is added that the source does not say.
 - Check: engine/test_claims.py, replay cases R56 to R59; `python3 engine/claims.py <slug>` reads a saved post free.
+## E-292 · 2026-12-25 · An estimate could be printed as a fact
+- Symptom: tried on purpose, "AE Group's margin stands above 30%" passed, although the source says "estimated".
+- Cause: the figure, its unit and its owner were checked; the word that made it an estimate was not.
+- Rule: when the clause that carries a figure says estimate, target, could or the like, the slide that prints the figure says so somewhere in its own words.
+- Check: engine/test_claims.py, replay case R60.
+
 ## E-305 · 2026-12-25 · One wrong slide cost a second full review
 - Symptom: Belrise needed five Sonnet looks (110,416 tokens), three of them full. The first review of midday-2026-12-19-v2 found one wrong slide, and the second look was again a full one (27,798 tokens), which then refused two slides the first had passed.
 - Cause: the review also writes clearer lines for slides that are not wrong; printing them changed most slides, and "most slides changed" bought a full review. Where such a line used a figure of another confirmed fact ("closed at ₹349.80 on 18 December") code refused it, and the writer model asked instead wrote the lines that were refused.

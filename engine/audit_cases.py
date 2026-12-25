@@ -75,6 +75,7 @@ CASES = {
     "R57": "a price of the trading day is never a close, also with a second date beside it",
     "R58": "a distance from a high is worked out from its two prices (₹349.80 is 35% below ₹538)",
     "R59": "what a deal still needs is kept in the source's words, never invented, and told on a slide",
+    "R60": "an estimate, a target or a could is never printed as if it had happened",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -140,6 +141,7 @@ KNOWN = {
     "R57": ["test_claims.py::test_a_second_date_does_not_hide_a_price_of_the_day"],
     "R58": ["test_claims.py::test_a_distance_is_worked_out_from_its_two_prices", "test_claims.py::test_the_plans_own_line_is_put_right_by_code", "test_trial_facts.py::test_a_distance_from_the_peak_agrees_with_the_companys_own_close"],
     "R59": ["test_claims.py::test_a_deals_condition_is_kept_in_the_sources_words", "test_claims.py::test_a_slide_says_what_the_deal_still_needs"],
+    "R60": ["test_claims.py::test_a_forecast_is_never_told_as_a_fact"],
 }
 
 

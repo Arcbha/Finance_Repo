@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """engine/claims.py — whose figure it is, what kind of price it is, what it works out to, and what a deal still needs (Archit's brief of
-25 December 2026, "financial and editorial integrity"; E-291). fig_meaning.py reads one figure in its clause; these four read a slide
+25 December 2026, "financial and editorial integrity"; E-291). fig_meaning.py reads one figure in its clause; these read a slide
 against the facts it stands on. No AI.
 
   owner      a right number under the wrong company: "Belrise Industries' margin is above 30%" when the fact gives that to AE Group
   not_close  a price of the trading day called a close, also when the same fact names a second day's close, which used to hide it
   distance   "around 30% below its ₹538 high" beside a close of ₹349.80: 35%, worked out here from the two prices
+  forecast   an estimate, a target or a "could" printed as if it had happened
   condition  what a deal still needs ("subject to regulatory approvals, including …"), kept in the source's words and told on a slide
 
   python3 engine/claims.py <slug> [...]     what the checks say about a saved post
@@ -258,6 +259,28 @@ def field_text(v):
     return "\n".join(" ".join(str(x) for x in (i.values() if isinstance(i, dict) else [i]) if x) for i in v) if isinstance(v, list) else str(v or "")
 
 
+# ------------------------------------------------------------------ a forecast stays a forecast
+FORECAST = re.compile(r"(?i)\b(?:expect\w*|estimat\w*|forecast\w*|project(?:s|ed|ions?)|predict\w*|could|may(?! \d)|might|likely|target\w*|aims?|guidance|proposed|proposes)\b")
+HEDGE = re.compile(r"(?i)\b(?:expect\w*|estimat\w*|est\.|forecast\w*|project(?:s|ed|ions?)|predict\w*|could|may(?! \d)|might|would|will|likely|target\w*|aims?|aiming|goal|guid(?:ance|es|ed)|"
+                   r"seen|sees|plans?|planned|propos\w+|if|set to|to (?:buy|raise|invest|spend|acquire|sell|build)|up to|as much as|bets?|odds|chance|probability|pric(?:es|ing) in|awaits?|outlook|agree[sd]?|"
+                   r"potential\w*|can|due|schedul\w*)\b")
+
+
+def forecast(s, rows):
+    """"AE Group's margin is above 30%" for "is estimated above 30%": the slide prints the figure of an estimate, a target or a "could" and no
+    word on it says so"""
+    from fact_pack import NOT_FIGURES
+    told = "\n".join(field_text(s.get(k)) for k in ("title", "heading", "dek", "rows", "items", "bullets", "copy"))
+    if HEDGE.search(told):
+        return []
+    said = {(f["num"], f["unit"]) for f in fig_meaning.read(told, NOT_FIGURES)}
+    for r in rows:
+        for f in fig_meaning.read(bare(r.get("text")), NOT_FIGURES):
+            if (word := FORECAST.search(f["clause"])) and (f["num"], f["unit"]) in said:
+                return [f"prints {f['num']}{f['unit']} as a fact; its source says “{word[0]}” (“{f['clause'][:80]}”): keep that word"]
+    return []
+
+
 def slide(s, rows, pack, fields=("kicker", "title", "heading", "dek", "rows", "items", "bullets", "copy")):
     """[problem] of one slide against the facts it cites (rows) and the whole table (pack)"""
     if not rows:
@@ -266,7 +289,7 @@ def slide(s, rows, pack, fields=("kicker", "title", "heading", "dek", "rows", "i
     for k in fields:
         if text := field_text(s.get(k)):
             out += [f"{k}: {x}" for x in owner(text, refs, every, head) + not_close(text, refs) + [why for _, why, bad in distance(text, every, head) if bad]]
-    return out
+    return out + forecast(s, rows)
 
 
 def against(slug, spec):
