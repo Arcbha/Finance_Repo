@@ -1,0 +1,13 @@
+{
+ "finding": "A2-20261225-a-correct-weekday-or-date-is-changed-to-another-trading-day",
+ "history": [
+  {
+   "at": "2026-12-25T17:59:50+00:00",
+   "status": "REVIEWED",
+   "key": "120e39a6d133264e",
+   "reason": "Being fixed in the thread: Find the next token and call leaks",
+   "finding_commit": "993272b447cf7738ae15e4deda02ebf8cad58a76",
+   "reproduced": "yes, on main 288d2650 with our own lines: 'said on Saturday that profit rose' becomes Friday; 'gained approval on Sunday' becomes Friday"
+  }
+ ]
+}
