@@ -34,6 +34,7 @@ DEEDS = [(W(x), W(y)) for x, y in (
 UNSURE = r"(?:could|may|might|(?:likely|expected|estimated|predicted|projected|forecast|proposed|planned|set|aiming|hoping|seeking|considering|plans?|proposes?|aims?|hopes?|intends?|seeks?|wants?) to)"
 WILL = re.compile(r"(?i)\bwill (?:now |also |soon |then |likely )?(?!not\b)(?:be )?([a-z]{3,})")
 
+ACTS = re.compile(r"\b(?:The )?([A-Z][\w&.’'-]*(?: [A-Z][\w&.’'-]*)*) will (?!not\b|(?:need|have) to\b)[a-z]{3,}")
 NOT_YET = re.compile(r"(?i)\b(?:whether|if|until|unless|once|when|before|after)\b[^.!?;]*$")          # "whether the board approves" tells no deed
 OTHERS = re.compile(r"(?i)\b(?:higher|lower)(?=\s+(?!than\b|by\b|at\b|on\b|in\b|as\b|for\b|after\b|from\b|and\b|to\b)[a-z])")     # "bets on higher US rates" says nothing of gold
 
@@ -133,6 +134,11 @@ def swapped(text, refs, year=None, slide=False, head=False, table=(), whole=(), 
         verb, all_told = re.escape(m[1][:-2] if m[1].endswith("ed") else m[1]), "\n".join([told, *whole])
         n = re.search(rf"(?i)\b{UNSURE} (?:be )?{verb}\w*", all_told)
         if n and not re.search(rf"(?i)\bwill (?:\w+ )?(?:be )?{verb}", all_told):
+            out.append(f"“{m[0]}” where its source says “{n[0]}”")
+    # the same actor and another verb: "The RBI will favour these loans" for "the RBI plans to prioritise" (evening-2026-12-21-v5, E-417)
+    all_told = "\n".join([told, *whole])
+    for m in ACTS.finditer(text) if not out and not re.search(r"(?i)\bwill\b", all_told) else ():
+        if (n := re.search(rf"\b{re.escape(m[1])}(?: Ltd| Limited)? {UNSURE}", all_told)) and not NOT_YET.search(text[:m.start()]):
             out.append(f"“{m[0]}” where its source says “{n[0]}”")
     if (known := months(told)) and (odd := [m[0] for m in MONTH.finditer(text if slide else DATE.sub(' ', text)) if month(m[0]) not in known | months("\n".join(table))]):
         out.append(f"“{odd[0]}” is a month its source does not name")
