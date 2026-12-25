@@ -1,0 +1,95 @@
+{
+ "by": "flow-build",
+ "name": "Asian Paints",
+ "symbol": "ASIANPAINT",
+ "pack": {
+  "symbol": "ASIANPAINT",
+  "basis": "consolidated",
+  "unit": "₹ crore",
+  "source": {
+   "name": "Screener.in · ASIANPAINT · quarterly results (consolidated)",
+   "url": "https://www.screener.in/company/ASIANPAINT/consolidated/#quarters"
+  },
+  "quarters": {
+   "Sep 2026": {
+    "revenue": 9977.0,
+    "expenses": 8419.0,
+    "expense_lines": {
+     "Material Cost": 6013.0,
+     "Employee Cost": 776.0,
+     "Other Expenses": 1631.0
+    },
+    "operating_profit": 1557.0,
+    "other_income": 290.0,
+    "interest": 55.0,
+    "depreciation": 314.0,
+    "pbt": 1478.0,
+    "net_profit": 1085.0,
+    "per_100": {
+     "expenses": 84.4,
+     "Material Cost": 60.3,
+     "Employee Cost": 7.8,
+     "Other Expenses": 16.3,
+     "operating_profit": 15.6,
+     "net_profit": 10.9
+    }
+   },
+   "Sep 2025": {
+    "revenue": 8531.0,
+    "expenses": 7028.0,
+    "expense_lines": {
+     "Material Cost": 4846.0,
+     "Employee Cost": 686.0,
+     "Other Expenses": 1495.0
+    },
+    "operating_profit": 1503.0,
+    "other_income": 237.0,
+    "interest": 44.0,
+    "depreciation": 305.0,
+    "pbt": 1392.0,
+    "net_profit": 1018.0,
+    "per_100": {
+     "expenses": 82.4,
+     "Material Cost": 56.8,
+     "Employee Cost": 8.0,
+     "Other Expenses": 17.5,
+     "operating_profit": 17.6,
+     "net_profit": 11.9
+    }
+   }
+  },
+  "latest": "Sep 2026"
+ },
+ "filing": {
+  "unit": "crore",
+  "page": 12,
+  "column": 1,
+  "quarters": {
+   "Sep 2026": {
+    "revenue": 9976.51,
+    "staff": 775.64,
+    "depreciation": 313.67,
+    "pbt": 1477.78,
+    "net_profit": 1085.35,
+    "finance": 55.4,
+    "total_expenses": 8788.51,
+    "other_income": null,
+    "materials": 6013.29
+   },
+   "Sep 2025": {
+    "revenue": 8531.27,
+    "staff": 686.22,
+    "depreciation": 304.93,
+    "pbt": 1391.52,
+    "net_profit": 1018.23,
+    "finance": 43.87,
+    "total_expenses": 7376.69,
+    "other_income": null,
+    "materials": 4846.34
+   }
+  },
+  "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/a27ed780-8c39-4533-a783-817445f5f11d.pdf",
+  "read": "text"
+ },
+ "tried": []
+}

@@ -400,18 +400,39 @@ CROWD = r"(?:share|stock|unit|bond|policy)?holders|investors|customers|lenders|b
 DECIDED = re.compile(rf"(?i)\b(?P<who>{CROWD})\b(?:\s+(?:in|of|at)(?:\s+[A-Z][\w&.-]*){{1,5}})?(?:\s+(?:have|has|had|also|now|already|will|are|is|were|was))*\s+"
                      r"(?P<did>back(?:s|ed|ing)?|approv(?:e|es|ed|ing)|support(?:s|ed|ing)?|endors(?:e|es|ed|ing)|vot(?:e|es|ed|ing)|agree(?:s|d|ing)?|accept(?:s|ed|ing)?|"
                      r"welcom(?:e|es|ed|ing)|cheer(?:s|ed|ing)?|reject(?:s|ed|ing)?|oppos(?:e|es|ed|ing)|demand(?:s|ed|ing)?)\b")
-SAME_DEED = (("back", "appro", "suppo", "endor", "vote", "votin", "agree", "accep"), ("welco", "cheer"), ("rejec", "oppos"), ("deman",))
+REACTED = re.compile(r"(?i)^(?:back|support|welcom|cheer|demand)")                            # a mood; every other deed is a decision with a record
+SAME_DEED = ((("back", "approv", "support", "endors", "vot", "agree", "accept"),
+              r"back(?:s|ed|ing)?\b|approv|support|endors|vot(?:e|ing)|agree|accept|nod\b|clear(?:s|ed|ance)|go-ahead|green[- ]?(?:light|signal|lit)|consent|sanction|permi(?:ssion|tted)|passed\b"),
+             (("welcom", "cheer"), r"welcom|cheer"), (("reject", "oppos"), r"reject|oppos|turned down|refus|voted against|den(?:y|ied)|block"), (("demand",), r"demand|asked for"))
+# a slide says "regulators" where the article names one, and "shareholders" where it says members or investors
+SAME_GROUP = {"regulator": r"regulator|\bsebi\b|\brbi\b|reserve bank|central bank|\bcci\b|competition (?:commission|authority)|\bcade\b|\birdai\b|\bfda\b|\bnclt\b|tribunal|ministry|"
+                           r"government|authorit(?:y|ies)|stock exchanges?|\bcourt|commission\b|watchdog",
+              "shareholder": r"(?:share|stock)holder|investor|\bmembers\b|unitholder", "stockholder": r"(?:share|stock)holder|investor", "investor": r"investor|(?:share|stock|unit)holder",
+              "lender": r"lender|\bbanks?\b|creditor", "employee": r"employee|worker|staff|union", "worker": r"employee|worker|staff|union"}
+STILL_OPEN = re.compile(r"(?i)\b(?:subject to|pending|await\w*|needs?|requir\w+|seek\w*|sought|yet to|appl(?:y|ied|ication)|conditional|if|unless|until|would|may|could|will|expect\w*|to be|must)\b")
+OPEN_LINE = re.compile(r"(?i)\b(?:will|would|may|could|if|must|yet|once|until|needs?|subject to|pending)\b")
 
 
 def decided(line, source):
-    """the group a line lets decide or react, when no sentence of the article says that group did"""
+    """the group a line lets decide or react, when no sentence of the article says that group did. An approval the article gives in other
+    words ("SEBI's nod", "cleared by the Competition Commission") stands; one that is only awaited is no approval (PR 650's check turned
+    "Regulators approved the sale" into "Regulators saw the sale"; Archit 25 Dec 23:23 IST, E-388)"""
     m = DECIDED.search(line)
     if not m:
         return ""
     who, did = m["who"].lower().rstrip("s"), m["did"].lower()
-    deeds = next((d for d in SAME_DEED if any(did.startswith(x) for x in d)), (did[:5],))
-    said = any(who in x.lower() and any(re.search(rf"(?i)\b{d}", x) for d in deeds) for x in source)
+    deeds = next((d for keys, d in SAME_DEED if any(did.startswith(k) for k in keys)), re.escape(did[:5]))
+    group = SAME_GROUP.get(who) or re.escape(who)
+    done = not REACTED.match(did) and not OPEN_LINE.search(line)
+    said = any(re.search(rf"(?i){group}", x) and (d := re.search(rf"(?i)\b(?:{deeds})", x)) and not (done and awaited(x, d)) for x in source)
     return "" if said else m["who"]
+
+
+def awaited(sentence, deed):
+    """the clause of this deed says it is still to come: "subject to approval by the regulator", never "approved the plan, which needs …\""""
+    start = max(sentence.rfind(c, 0, deed.start()) for c in ",;:") + 1
+    ends = [k for k in (sentence.find(c, deed.end()) for c in ",;:") if k > 0]
+    return bool(STILL_OPEN.search(sentence[start:deed.end()]) or re.match(r"(?i)[^,;:]{0,30}\b(?:is |are )?(?:pending|awaited|required|needed)\b", sentence[deed.end():min(ends, default=len(sentence))]))
 
 
 def stronger(s, articles):
@@ -427,7 +448,7 @@ def stronger(s, articles):
     near = lambda words, group: max(group, key=lambda x: len(words & clear_copy.content(x)), default="")  # noqa: E731
     out = []
     for line in (x for text in clear_copy.body(s) for x in fact_pack.sentences(str(text).replace("*", ""))):
-        if who := decided(line, source):
+        if who := decided(line, [*source, *fact_pack.sentences(bare(s.get("fact")))]):
             out.append(f"“{line[:80]}” lets {who.lower()} decide or react, and the article says nothing of it: name them as the people it affects")
         if OPEN.search(line) or clear_copy.is_gift(line):
             continue
@@ -456,11 +477,12 @@ def settle(s, articles, fact=""):
     """what `stronger` refuses, put right without a call: the sentence goes when the body still says something, a false "so" becomes two
     sentences, and a body of one such sentence gives way to its fact → [what was done]"""
     import fact_pack
-    done, source = [], [x for a in articles for x in fact_pack.sentences(a)]
+    done, source = [], [x for a in [*articles, bare(s.get("fact")), fact] for x in fact_pack.sentences(str(a or ""))]
 
-    def seen(x):                        # "Shareholders in Lupin back a sale" → "see a sale": true whoever decided
+    def seen(x):                        # "Shareholders in Lupin back a sale" → "see a sale": true whoever decided. An approval, a vote or a
+        # refusal is never reworded: unbacked, its whole sentence goes below (E-388)
         m = DECIDED.search(x) if isinstance(x, str) and decided(x, source) else None
-        if not m or not re.match(r"\s+(?:an?|the|its|their|this)\b", x[m.end("did"):]) or m["did"].lower().endswith("ing"):
+        if not m or not REACTED.match(m["did"]) or not re.match(r"\s+(?:an?|the|its|their|this)\b", x[m.end("did"):]) or m["did"].lower().endswith("ing"):
             return x
         done.append(f"“{x[:60]}” lets {m['who'].lower()} decide, so they see it instead")
         return x[:m.start("did")] + ("saw" if m["did"].lower().endswith("ed") else "see") + x[m.end("did"):]

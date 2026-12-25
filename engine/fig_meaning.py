@@ -221,11 +221,21 @@ def direction(sign, clause, unit=""):
     return "+" if up and not down else "-" if down and not up else None
 
 
+# "declined around 6% over the past week and 22% over the past month": the second figure has the first one's verb (E-386)
+SAME_VERB = re.compile(r"\W*(?:and\s+)?(?:(?:by|around|about|nearly|almost|approximately|roughly|over|another|a further)\s+){0,2}\d[\d,.]*\s?(?:%|bps\b|points?\b)"
+                       r"(?!.*\b(?:is|was|were|are|has|have|had|of|to|from)\b)", re.I)
+
+
 def read(text, skip=None, carry=False):
     """[{num, unit, cur, dir, names, clause}] for every figure of the text (skip: a regex of non-figures, e.g. dates)"""
-    out = []
+    out, moved = [], ""
     for c, who in named_clauses(each_its_own(ranges(RUPEE.sub("₹", str(text or "")))), carry):
         cc = skip.sub(" ", c) if skip else c
+        verb = UP.search(cc) or DOWN.search(cc) or NEG.search(cc)
+        if not verb and moved and SAME_VERB.match(cc):
+            cc = f"{moved} {cc}"
+        both = UP.search(cc) and DOWN.search(cc)
+        moved = "" if c.rstrip()[-1:] in ".!?;" or both or NEG.search(cc) else (verb[0] if verb and re.search(r"\d", cc) else moved if SAME_VERB.match(c) else "")
         for sign, cur, num, unit in FIG.findall(cc):
             n = num.replace(",", "").rstrip(".")
             u = (unit or "").lower()

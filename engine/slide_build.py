@@ -922,6 +922,27 @@ BROKEN = re.compile(r"(?i)\b(?:fell|rose|lost|gained|dropped|climbed|slid|shed|j
                     r"\b(?:reached|hit|topped|crossed|exceeded|surpassed)\s+(?:as of|on|in|by|at|last|this)\b|\b(?:accelerated|eased|cooled|slowed|closed|ended)\s+of\b")
 
 
+MOVED = r"(?:rose|rises?|fell|falls?|climb(?:ed|s)?|drop(?:ped|s)?|declined?|slid|slipped|slumped|sank|jump(?:ed|s)?|surged|soared|rall(?:ied|ies)|advanced|gained|eased|dipped|plunged|tumbled|rebounded|recovered|retreated|weakened|strengthened)"
+STANDS_WITHOUT = re.compile(rf"(?i)\b{MOVED}(?: (?:further|again|back|slightly|sharply|together|only))?$")      # "fell 4% on Tuesday" → "fell on Tuesday"
+OWNER_WORD = re.compile(r"(?i)\b(?:the|its|their|his|her|this|that|a|an)$")                                  # "the ₹341 crore order" → "the order"
+LEVEL_WORD = re.compile(r"(?i)\b(?:reached|hit|touched)$")                                                  # the sentence is finished below
+
+
+def may_go(before, gone, after):
+    """a figure leaves a sentence only from a place where the sentence is whole without it; anywhere else it is essential there, and the
+    writer words the line again (Archit 25 Dec 23:23 IST, after "Certificates of deposit worth rupees mature", E-387)"""
+    before, after = before.rstrip(), after.lstrip()
+    if re.match(r"\s*or\b", gone) or re.search(r"(?i)\b(?:sits?|is|are|was|were|trades?|traded|stands?|closed)$", before) and re.match(r"(?:below|above)\b", after):
+        return True                                                             # "97.35 points or 0.38%" · "sit 7% below their issue price"
+    if re.match(r"\s*to\b", gone) and re.search(rf"(?i)\b{MOVED} (?:by )?[₹$]?\d[^,;]*$", before):          # "rose 1.3% to $3,706" keeps its move
+        return True
+    if STANDS_WITHOUT.search(before):
+        return not re.match(r"(?i)(?:[a-z]*rupees|dollars|times|shares|of (?!its|their|the)|to\b(?! (?:its|their|the|a)\b)|more|less|higher|lower|and\b|or\b)", after)
+    if OWNER_WORD.search(before):
+        return bool(re.match(r"[a-z][a-z-]{2,}", after)) and not re.match(r"(?:rupees|dollars|and|or|for|from|per|was|were|is|are)\b", after)
+    return bool(LEVEL_WORD.search(before) and re.match(r"(?:of [^,.;\d]*)?,? ?(?:above|below)\b", after))
+
+
 def heading_echo(s):
     """a body line that repeats the heading's or dek's figure loses that figure (test 21, third try, 2026-12-24: five DeepSeek rounds
     wrote "to $3,706.70 per ounce" under the heading "Spot gold climbs to $3,706.70 per ounce" and the slides stage stopped, E-182).
@@ -941,7 +962,7 @@ def heading_echo(s):
         if re.search(r"%\s+vs\s+(?:open|previous close)", text, re.I):         # the market line the audit reads, as editorial.copy_issues
             kept.append(line)
             continue
-        new = text
+        new, whole = text, True
         for m in reversed(list(re.finditer(r"(?<![\w.])([+-]?\d(?:,?\d)*(?:\.\d+)?)", text.replace("−", "-")))):
             unit = re.match(r"\s*(?:%|per cent|points?\b|crore\b|lakh\b|bps\b)?", text[m.end():], re.I)
             if not any(k in top for k in editorial.figures(text[m.start():m.end() + unit.end()])):      # "Nifty 50 fell 97.35": 50 stays
@@ -950,12 +971,14 @@ def heading_echo(s):
             head = re.search(r"(?:\s+(?:to|at|of|by|or|near|around|about))?\s*(?:US\$|\$|₹|Rs\.?\s?)?$", text[:m.start()], re.I)
             start, end = head.start(), m.end() + (tail.end() if tail else 0)
             rest = text[end:]
+            kept_whole = False
             if (of := OF_VALUE.match(rest)) and "%" in text[m.end():end]:         # "fell 8% of its value on Tuesday" → "fell on Tuesday"
                 end += of.end()
             elif two := re.match(r"\s*(?:,|\(|or|and)\s+(?=(?:US\$|\$|₹)?\d)", rest):      # "97.35 points or 0.38%" → "0.38%"
-                end += two.end()
+                end, kept_whole = end + two.end(), True
             elif (aside := re.search(r",\s*$", text[:start])) and (clause := re.match(r"(?:\s+[\w'’-]+){0,4}(?=[,.;])", rest)):
-                start, end = aside.start(), end + clause.end()                    # ", 20% of equity," → ","
+                start, end, kept_whole = aside.start(), end + clause.end(), True  # ", 20% of equity," → ","
+            whole = whole and (kept_whole or may_go(new[:start], new[start:end], new[end:]))
             new = new[:start] + (" " if new[end:end + 1].isalnum() or new[end:end + 1] in "₹$" else "") + new[end:]
         new = re.sub(r"\s+([,.;:])", r"\1", re.sub(r"\s{2,}", " ", new)).strip()
         if new != text:                                        # "reached 6.17% of …, above the band" → "was above the band" (E-254)
@@ -965,6 +988,10 @@ def heading_echo(s):
         # "6.7 trillion rupees" loses its rupees as well: "certificates worth rupees mature" was printed (E-382)
         if new != text and (BROKEN.search(new) and not BROKEN.search(text) or len(BARE_MONEY.findall(new)) > len(BARE_MONEY.findall(text))):   # "AMD fell of its value": the writer rewords it instead (E-214)
             new = text
+        # not a safe place: the line goes when it says nothing more and another line stays, else it is left for the writer (E-387)
+        if new != text and not whole and (len(new.split()) >= 5 or any(editorial.figures(re.sub(r"\b(Nifty|Sensex|S&P) \d+\b", r"\1", new)))):
+            new = text
+        new = re.sub(r"\b([Aa])n? (?=([a-z]))", lambda m: f"{m[1]}{'n' if m[2] in 'aeio' else ''} ", new) if new != text else new
         if new != text:
             out.append(f"{text[:60]} → {new[:60]}")
         kept.append(new if new == text or len(new.split()) >= 5 else None)
