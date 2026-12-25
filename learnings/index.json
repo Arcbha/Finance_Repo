@@ -5,8 +5,8 @@
   "CLOSED": 10,
   "DEFERRED": 4,
   "IMPLEMENTED": 7,
-  "REVIEWED": 4,
-  "SUBMITTED": 4,
+  "REVIEWED": 5,
+  "SUBMITTED": 3,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -1383,7 +1383,7 @@
    "title": "The GIFT Nifty sentence does not say why it is on the slide",
    "area": "engine/gift_nifty.py",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -1391,7 +1391,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T19:48:47+00:00",
-   "updated_at": "2026-12-25T19:48:47+00:00",
+   "updated_at": "2026-12-25T19:59:58+00:00",
    "revision": 1,
    "key": "73a8f939f0cc1655",
    "files": {},
@@ -1400,6 +1400,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T19:48:47+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-25T19:59:58+00:00",
+     "by": "account-1"
     }
    ]
   },
