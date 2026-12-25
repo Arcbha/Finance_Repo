@@ -5,10 +5,10 @@
   "ADAPTED": 2,
   "CLOSED": 16,
   "DEFERRED": 6,
-  "IMPLEMENTED": 4,
+  "IMPLEMENTED": 3,
   "REVIEWED": 2,
   "SUBMITTED": 2,
-  "VERIFIED": 1,
+  "VERIFIED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -1504,8 +1504,8 @@
    "title": "The failure replay stops finished posts on picture names it made up",
    "area": "engine/replay_history.py",
    "priority": "P2",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ACCEPTED",
    "reason": "Taken as sent",
    "prs": [
@@ -1514,7 +1514,7 @@
    "outcome": "Merged in PR 688; new scorecard to come",
    "related": null,
    "submitted_at": "2026-12-25T19:10:19+00:00",
-   "updated_at": "2026-12-25T19:59:28+00:00",
+   "updated_at": "2026-12-25T20:48:54+00:00",
    "revision": 2,
    "key": "0703a1da4c03e6de",
    "files": {
@@ -1545,6 +1545,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-25T19:59:28+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-25T20:48:54+00:00",
+     "by": "account-2"
     }
    ]
   },

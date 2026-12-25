@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-the-failure-replay-stops-finished-posts-on-picture-names-it",
+ "history": [
+  {
+   "at": "2026-12-25T20:48:54+00:00",
+   "status": "VERIFIED",
+   "main_commit": "259bf3c8acab15b712270a2a60a80828dfab4244",
+   "reason": "Offline replay of the finding's 11 builds on this commit: 10 run to done, the same as with the patch before the merge. The eleventh, 24 Dec 221946, stops at copy because a newer rule refuses a saved line on slide 3. Slides, pictures and saved reviews are actual; the passing review is a stand-in. Nine of the 10 stay 'review', so their findings remain open, and 153333 was already 'cleared'. The count of cleared builds does not rise. Measured token saving: none.",
+   "after": 3
+  }
+ ]
+}
