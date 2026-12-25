@@ -100,3 +100,27 @@ def test_the_dashboard_file_is_small(root):
     got = tl.slim(tl.overview(root, now=datetime(2026, 12, 24, 6, tzinfo=timezone.utc)))
     assert [p["slug"] for p in got["posts"]] == [MIDDAY, CHIPS] and got["price"]["controller tests"]["tokens"] == 854_587
     assert len(json.dumps(got)) < 20_000
+
+
+def test_a_request_that_went_on_after_a_limit_pays_once(root):
+    """E-247: build-20261224-221946 (gold loans) went on five times after a limit; its $0.2028 was counted on all six attempts."""
+    before = tl.post(MIDDAY, root)
+    p, book = ledger(root)
+    last = max(before["attempts"], key=lambda a: a["usd"].get("total") or 0)["run"]     # the build that bought the pictures ($0.24)
+    assert before["lifetime"]["usd"] > 0.2
+    for n in (2, 3):
+        book["runs"][last.rsplit(":", 1)[0] + f":{n}"] = {**book["runs"][last], "status": "limited" if n == 2 else "failed"}
+    p.write_text(json.dumps(book))
+    after = tl.post(MIDDAY, root)
+    assert after["lifetime"]["usd"] == before["lifetime"]["usd"]
+    mine = [a for a in after["attempts"] if a["request"] == last.rsplit(":", 1)[0]]
+    assert [a["kind"] for a in mine][1:] == ["continuation", "continuation"]
+    assert [a["waited"] for a in mine][1:] == [True, False]
+    assert sum(1 for a in mine if "counted_in" not in a) == 1
+    assert after["lifetime"]["kinds"]["continuation"] == before["lifetime"]["kinds"]["continuation"] + 2
+
+
+def test_first_pass_acceptance_is_read_off_each_build(root):
+    t = tl.post(MIDDAY, root)["lifetime"]
+    assert t["first_pass"][1] >= t["first_pass"][0] >= 0
+    assert t["first_pass_rate"] is None or 0 <= t["first_pass_rate"] <= 1
