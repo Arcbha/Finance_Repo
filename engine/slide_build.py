@@ -1262,6 +1262,45 @@ def put_right(slug, spec, nums, pack, allowed):
     return list(dict.fromkeys(out))
 
 
+def earlier_answers(slug, spec, todo, free_repairs, unclear):
+    """answers an earlier attempt bought and refused are judged again by today's code, before anything is asked → [slides they fill].
+    Straive's dek was two words over; the fix for it was merged, and the next attempt paid three new answers that failed otherwise
+    (evening-2026-12-25-v2 slide 5, E-407). An attempt's corrections build on its first answer, so they are put on in their order"""
+    try:
+        rows = [r for r in json.loads((folder(slug) / ".paid-calls.json").read_text()).values() if r.get("step") == "slides"]
+    except (OSError, ValueError, AttributeError):
+        return []
+    tries = {}
+    for r in sorted(rows, key=lambda r: str(r.get("at"))):
+        reply = r.get("refused_reply")            # an accepted answer was printed already: asked for again, it is to change
+        reply = reply[0] if isinstance(reply, list) and reply else reply
+        if isinstance(reply, dict):
+            tries.setdefault(str(r.get("req")), []).append(reply)
+    got = []
+    for n in todo:
+        s = spec["slides"][n - 1]
+        base, spare = json.loads(json.dumps(s)), None          # spare: passes, and could be clearer, which stops no first draft either
+        for replies in reversed(list(tries.values())):
+            for reply in replies:
+                mine = reply.get(str(n))
+                about = str(((mine or {}).get("answers") or {}).get("fact") or "") if isinstance(mine, dict) else ""
+                if not isinstance(mine, dict) or about and base.get("cite") and base["cite"] not in about:       # written for another fact
+                    continue
+                merge(spec, [n], {str(n): json.loads(json.dumps(mine))})
+                if n not in free_repairs([n]):
+                    if not unclear(n):
+                        got.append(n)
+                        break
+                    spare = spare or json.loads(json.dumps(spec["slides"][n - 1]))
+            if n in got:
+                break
+            spec["slides"][n - 1] = json.loads(json.dumps(base))
+        if n not in got and spare:
+            spec["slides"][n - 1] = spare
+            got.append(n)
+    return got
+
+
 def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
     spec = load(slug)
     coordinated = prepared(spec)
@@ -1309,6 +1348,49 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         for n in todo:
             context_figures(spec["slides"][n - 1], pack)
         pack = clear_copy.told_once(spec["slides"], pack)
+    import repair_round
+
+    def free_repairs(ask_nums):
+        """what code settles in new answers, before anything is judged → {slide: what still fails}"""
+        for n in ask_nums:
+            for x in claims.set_right(spec["slides"][n - 1], pack):         # the writer's own lines too (E-320)
+                print(f"slide {n}: put right by code: {x}")
+            told = next((pack[c]["text"] for c in cites(spec["slides"][n - 1]) if c in pack), "")
+            for x in claims.settle(spec["slides"][n - 1], articles, told):
+                print(f"slide {n}: put right by code: {x}")
+            for x in heading_echo(spec["slides"][n - 1]):
+                print(f"slide {n}: heading figure dropped from the body by code: {x}")
+        for x in event_words.apply(spec["slides"], slug, pack, ask_nums) if event_words.on(slug) else []:
+            print(f"wording put right by code: {x}")
+        plain_terms(slug, spec, pack, allowed)
+        with_gift(slug, spec)
+        import settle_words                         # what names its own remedy costs no request (E-231)
+        for x in settle_words.polish(spec, todo, lambda n: check_all(spec, todo, pack, allowed).get(n, []),
+                                     lambda n: [*check_all(spec, todo, pack, allowed).get(n, []),
+                                                *(clear_copy.read(spec["slides"], pack, [n], slug).get(n, []) if clear else [])]):
+            print(f"wording put right by code: {x}")
+        fails = check_all(spec, todo, pack, allowed)
+        for n in fails:                             # a table under a locked headline has one line left for the group and for all else; another slide names it (E-407)
+            s = spec["slides"][n - 1]
+            if s.get("block") == "rows" and any("name the affected group" in x for x in fails[n]) and repair_round.group_told(spec, n, s.get("who") or ""):
+                s["whoTold"] = True
+        fails = check_all(spec, todo, pack, allowed)
+        for n in [n for n, p in fails.items() if all(TOO_LONG.search(x) for x in p)]:
+            if shorten(spec, n, lambda n=n: check_all(spec, todo, pack, allowed).get(n)):
+                fails = check_all(spec, todo, pack, allowed)
+        return fails
+
+    if not ask_fn and fails is None:
+        for n in earlier_answers(slug, spec, todo, free_repairs, lambda n: clear and clear_copy.read(spec["slides"], pack, [n], slug).get(n)):
+            print(f"slide {n}: an answer an earlier attempt paid for passes today's checks, so nothing is asked")
+            todo = [k for k in todo if k != n]
+        if not todo:
+            for n in start:
+                spec["slides"][n - 1].pop("reword", None)
+            save(slug, spec)
+            log_row(slug, "slide-build", 0, used, "ok", f"{len(start)} slide(s) from earlier answers")
+            print("0 DeepSeek call(s) → carousel.json")
+            return 0
     # unclear: clear_copy's lines; they steer one fix round, never fail the stage
     for rnd in range(1 + MAX_ROUNDS):
         ask_nums = todo if fails is None else sorted((set(fails) | (set(unclear) if rnd == 1 else set())) - unchanged)
@@ -1328,27 +1410,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         used["input"] += int(u.get("input_tokens") or 0)
         used["output"] += int(u.get("output_tokens") or 0)
         merge(spec, ask_nums, answer)
-        for n in ask_nums:
-            for x in claims.set_right(spec["slides"][n - 1], pack):         # the writer's own lines too (E-320)
-                print(f"slide {n}: put right by code: {x}")
-            told = next((pack[c]["text"] for c in cites(spec["slides"][n - 1]) if c in pack), "")
-            for x in claims.settle(spec["slides"][n - 1], articles, told):
-                print(f"slide {n}: put right by code: {x}")
-            for x in heading_echo(spec["slides"][n - 1]):
-                print(f"slide {n}: heading figure dropped from the body by code: {x}")
-        for x in event_words.apply(spec["slides"], slug, pack, ask_nums) if event_words.on(slug) else []:
-            print(f"wording put right by code: {x}")
-        plain_terms(slug, spec, pack, allowed)
-        with_gift(slug, spec)
-        import settle_words                         # what names its own remedy costs no request (E-231)
-        for x in settle_words.polish(spec, todo, lambda n: check_all(spec, todo, pack, allowed).get(n, []),
-                                     lambda n: [*check_all(spec, todo, pack, allowed).get(n, []),
-                                                *(clear_copy.read(spec["slides"], pack, [n], slug).get(n, []) if clear else [])]):
-            print(f"wording put right by code: {x}")
-        was, fails = fails or {}, check_all(spec, todo, pack, allowed)
-        for n in [n for n, p in fails.items() if all(TOO_LONG.search(x) for x in p)]:
-            if shorten(spec, n, lambda n=n: check_all(spec, todo, pack, allowed).get(n)):
-                fails = check_all(spec, todo, pack, allowed)
+        was, fails = fails or {}, free_repairs(ask_nums)
         if clear:
             kept, bad = clear_copy.answers(answer, ask_nums, spec)
             found = clear_copy.read(spec["slides"], pack, todo, slug)
@@ -1399,7 +1461,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         save(slug, spec)
     paid_calls.settle(folder(slug), keys, not fails)
     status = "ok" if not fails else "left"
-    notes = "; ".join(f"slide {n}: {' · '.join(p[:2])}" for n, p in sorted((fails or {}).items()))
+    notes = "; ".join(f"slide {n}: {' · '.join(p[:4])}" for n, p in sorted((fails or {}).items()))
     log_row(slug, "slide-build", calls, used, status, notes or f"{len(todo)} slide(s) written")
     print(f"{calls} DeepSeek call(s), {used['input']} in / {used['output']} out → carousel.json"
           + (f"\nSTILL FAILING (repair.py / a fix stage takes these): {notes}" if fails else ""))
