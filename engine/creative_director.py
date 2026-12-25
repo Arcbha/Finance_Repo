@@ -45,7 +45,9 @@ RULES = """House rules for the cover (COVER-PLAYBOOK, condensed; the engine chec
   it may sit in a Seedream art.ref as inspiration, mode "own", coverTest.artwork.taste says what it lent). Never both.
 - The cover drives the story: its overall picture gives the context of the news (literal, a charged metaphor, or a mix).
 - Claim: ≤ 9 words, one tension word marked *like this*, and it names a company, an index or a figure a reader can check
-  ("Sensex sinks for a *third* day", never a mood like "Three falls. Now the open."). Dek: ≤ 26 words in at most 2 sentences of ≤ 16 words, a child could
+  ("Sensex sinks for a *third* day", never a mood like "Three falls. Now the open."), and it says what happened: the move,
+  call, deal or figure of a cited fact ("JPMorgan *cuts* Manappuram", never a standing state like "Manappuram lends against
+  gold"). Dek: ≤ 26 words in at most 2 sentences of ≤ 16 words, a child could
   repeat it. Every line a plain string.
 - Type ladder (the audit's gate): label 28 px, dek 44 px, claim 96 px or ONE hero size ≥ 118 px — no other sizes. Stacked
   blocks keep ≥ 32 px between them (label → claim → dek). Inks reach ≥ 4.5:1 on the ground (≥ 3:1 at 96 px and above).
@@ -369,7 +371,32 @@ def cover_headlines(spec, slug):
         own = text(o.get("label")) + text(o.get("dek"))
         out += [f"{o.get('id')}: " + why.replace("slide 1: the headline", "the cover headline", 1)
                 for why in editorial.headline_issues([(1, head)], own + [head] + lines, comps)]
+        if head.strip() and not says_what_changed(head):
+            out.append(f"{o.get('id')}: the cover headline \"{head.replace('*', '')}\" says no event: name what happened in a cited "
+                       "fact (a rise, fall, cut, call, deal or its figure), e.g. \"JPMorgan *cuts* Manappuram\", never a standing state "
+                       "like \"Manappuram lends against gold\" (E-244)")
     return out
+
+
+CHANGE = re.compile(
+    r"\b(?:cut|downgrade|upgrade|raise|rise|rose|risen|fall|fell|fallen|drop|slip|slide|slid|sink|sank|sunk|jump|surge|soar|plunge|"
+    r"tumble|crash|rally|rallie|gain|lose|lost|beat|miss|hit|hike|slash|trim|warn|buy|bought|sell|sold|sell-?off|win|won|list|merge|"
+    r"acquire|exit|quit|resign|approve|ban|block|delay|double|halve|add|shed|recover|rebound|bounce|climb|dip|ease|widen|narrow|"
+    r"record|overtake|launch|sign|crack|brake|lift|stall|sag|spring|sprang|sprung|jolt|swing|swung|grow|grew|shrink|shrank|unlock|"
+    r"split|stead(?:y|ie)|deal|ipo|merger|default|probe|penalty|stake|dividend|buyback|tariff|downturn|slump|spike|peak|low|high|"
+    r"upgrade|selloff|outflow|inflow|tumult|freeze|halt|pause|scrap|revive|expand|shrinkage|plummet|skid|dive|leap|rebound|"
+    r"expect|forecast|predict|guide|target|rate|inflation|clear|build|built|bid|fast|slow|cheap|dear|rescue|save|bail|enter|leave|join|open|close|shut|return)"
+    r"(?:s|es|d|ed|ing|ped|ping|ted|ting|red|ring|ged|ging|n|er|est)?\b", re.I)
+NUMBER = re.compile(r"\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth|half|twice|"
+                    r"triple|quarter|hundred|thousand|lakh|crore|million|billion)\b", re.I)
+
+
+def says_what_changed(head):
+    """a cover claim tells an event: a figure, or a word for a move, a call or a deal. Test 57 (gold loans): all three Sonnet reviews
+    refused "Manappuram Finance lends against a moving gold price", though the facts held the event (JPMorgan cut the stock to
+    Neutral), E-244"""
+    t = head.replace("*", "")
+    return bool(NUMBER.search(t) or CHANGE.search(t))
 
 
 def problems(reply, slug):
@@ -565,13 +592,18 @@ def lean(slug):
 LEAN_PHASE = "22_lean_opus"
 LEAN_PIXELS = 1_150_000      # a sheet above this is sent as a smaller copy (about 1,500 tokens each instead of up to 4,800)
 LEAN_EFFORT = "medium"       # claude --effort: the cover call spent ~7,000 of its 11,047 output tokens thinking (test 21)
+LOW_PHASE, LOW_EFFORT = "23_low_effort_opus", "low"
+# E-243: medium cut nothing measurable. Five cover calls of 24 Dec were 12,117-12,604 input + 10,529-11,920 output tokens, of which
+# the answer itself is about 3,300-3,600 (13,300-14,500 characters): about 7,000 thinking, so 22,600-24,200 a call against 20,000
 
 
 def lean_opus(slug):
     """plan step 8 (E-216): the Opus cover call with smaller sheets and a medium thinking effort, per post (model-routing
-    phase_slugs 22_lean_opus)"""
+    phase_slugs 22_lean_opus); with 23_low_effort_opus too, a low effort (E-243). → the effort, or "" when off"""
     import post_budget
-    return bool(slug) and post_budget.phase_on(LEAN_PHASE, slug)
+    if not slug or not post_budget.phase_on(LEAN_PHASE, slug):
+        return ""
+    return LOW_EFFORT if post_budget.phase_on(LOW_PHASE, slug) else LEAN_EFFORT
 
 
 def small_sheets(sheets, work):
@@ -637,7 +669,8 @@ def run_vision(text, sheets, env, detail, model="opus", inline=False, lean=False
                                                                     for s, p in zip(sheets, sent)]}], ensure_ascii=False))
             return studio_role.run_claude(folder, "creative-director", model, "(the message is in CLAUDE_RUN_STREAM)",
                                           {**env, "CLAUDE_RUN_STREAM": str(stream), **call_limits.call_env("creative", vision=True),
-                                           "CLAUDE_RUN_MAX_TURNS": "1", **({"CLAUDE_RUN_EFFORT": LEAN_EFFORT} if lean else {})},
+                                           "CLAUDE_RUN_MAX_TURNS": "1",
+                                           **({"CLAUDE_RUN_EFFORT": lean if isinstance(lean, str) else LEAN_EFFORT} if lean else {})},
                                           tools=[], budget=900, detail=detail)
     return studio_role.run_claude(folder, "creative-director", model, text,
                                   {**env, "CLAUDE_RUN_VISION": str(folder), **call_limits.call_env("creative", vision=True)},

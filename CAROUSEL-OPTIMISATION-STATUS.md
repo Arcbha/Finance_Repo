@@ -1,7 +1,38 @@
 # Carousel optimisation: status
 
-Master plan: Archit's Carousel Optimisation Plan (2026-12-24). This file is how the work resumes after a restart. One editor: the
-"Optimise Sol, Sonnet and Opus usage" thread. Other threads send it their entries. Last update: 2026-12-24 19:25 IST.
+Plan: Archit's Account 1 brief (25 Dec 09:32 IST), on top of the Carousel Optimisation Plan (24 Dec). This file is the one backlog
+and the handoff. One editor: the "Optimise Sol, Sonnet and Opus usage" thread (primary); the midday thread ("Cut midday and
+evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-25 10:10 IST.
+
+## Handoff (read first)
+
+- Main at adbb4432 (25 Dec 09:28 IST). Seedream works again since about 09:03 IST (BytePlus topped up).
+- Queue: postmarket-2026-12-21-v2 running (test 53, midday thread); midday-2026-12-17-v2 pending (test 54, midday thread);
+  premarket-2026-12-24-v2 from options (test 41 again, request build-20261225-093402).
+- Verified: no post has finished on the validation set. midday-2026-12-21-v2 is the only clean finish (662,840 tokens, 11 builds).
+- Open: B2 short second looks merged (PR 614), unmeasured; FE-1 integrity checks PR 617; B8 cover event check PR 618; B5 validation window not declared.
+- Queue after test 41: tests 55 (Vedanta Aluminium), 56 (post-market), 57 (gold loans), midday thread.
+- Next command after any build: `python3 engine/run_report.py <build> --card` and `python3 engine/token_ledger.py <slug>`.
+
+## Backlog (one tracker; claim before starting)
+
+| ID | Pri | Owner | Item | Modules | Evidence | Acceptance test | Status | Next action |
+|---|---|---|---|---|---|---|---|---|
+| B1 | P0 | midday thread (R1) | Recovery after a provider outage | provider_ready, produce | Seedream 403 24 Dec, 5 waits then dead (test 41) | E-302: empty balance retried every 3 h for 5 days, saved work kept | merged | measure on next outage |
+| B2 | P0 | midday thread (R2, R3) | Repeated Sonnet reviews; a words-only repair costs a full second review; no loop on the same failure and inputs | repair_round, recheck, post_state | Belrise 5 looks / 110,416; gold loans and Vedanta about 27K per second review | Belrise replay: one review + rechecks; same failure + inputs stops | merged (PR 614, E-304–E-306) | measure on tests 55–57: Belrise's looks 2–3 were full because the reviewer's own rewording counted as changed slides; Vedanta's second look would have been slides 3 and 6, not 8 (estimate) |
+| B3 | P1 | this thread | Opus cover call over 20K | creative_director | 5 calls 24 Dec: 22,648–24,171 (12.1–12.6K in, 10.5–11.9K out, answer ≈ 3.5K, ≈ 7K thinking); medium effort cut nothing | next validation post's cover call ≤ 20K with the cover passing its checks first time | merged (PR 615, E-243, phase 23_low_effort_opus) | measure on the first fresh post |
+| FE-1 | P0 | leaks thread | Financial and editorial integrity (entity, period, unit, derived %, conditions) | claims.py (new), fact_pack, slide_build, editorial_coordinator, edition, repair, preflight | Belrise never states the approvals its article names; Vedanta slide 6 prints 30 % where its prices give 35 %; AE Group's margin put on Belrise; a 10:36 AM price called a close | test_claims.py, replay R56–R59, no false alarm on saved posts | PR 617 (E-291), PR 610 merged | package findings on claims, figures and copy go to the leaks thread |
+| B5 | P0 | this thread | Five-post validation window | model-routing validation | none finished yet | 5 fresh certified posts in a row, averages in targets | not started | declare window (commit, switches, stories) once B2 and B3 merge |
+| B6 | P1 | this thread | Account 2's package: decision table | — | not received | every finding accept/adapt/resolved/defer/reject with reason and test | waiting | integrate when the coordinator relays it |
+| B8 | P1 | this thread | Cover headline that tells no event | creative_director | gold loans: 3 Sonnet reviews refused "Manappuram Finance lends against a moving gold price" | test_cover_headline; 5 of 69 saved cover titles flagged, each a state or mood | PR 618 (E-244) | merge; first cover call shows no extra correction |
+| B7 | P2 | this thread | Step rows miss calls the receipts count | run_report, token_ledger | midday-2026-12-21-v2: receipts 662,840 vs step rows 542,875 (DeepSeek facts/slides not in rows; 3 Sonnet runs short by 23K, 13K, 17K) | receipts stay the source; rows only place tokens by stage | open | low: receipts are complete |
+
+## Token reconciliation (25 Dec, studio/post-tokens.json against receipts)
+
+- 45 posts, 0 duplicate receipt ids, every attempt's stage split sums to its total, each model's new input + cache read + cache write + output equals its total (cache reads counted once, thinking inside output once).
+- midday-2026-12-21-v2, 662,840: DeepSeek 72,802 (21 requests), Sol 158,218 (8), Opus 27,433 (1), Sonnet 404,387 (24 requests: cache write 223,118, cache read 133,020, output 48,177). Six whole reviews and six rechecks. Of the 11 builds, 4 fresh starts cost 169,693; 7 resumes 493,147, of which Sonnet 404,387.
+- 87 attempts (planner era, before 24 Dec) carry an unknown: an agent steering the build or a call nobody metered. Those totals are floors.
+- Legacy planner posts average 132M tokens per finished post (6 of 33 finished); controller tests 14.8M per finished post (1 of 11). Not comparable with the targets.
 
 ## Targets (per finished carousel, all attempts, repairs and restarts counted)
 

@@ -124,6 +124,23 @@ def test_lean_opus_sends_small_sheets_and_a_medium_effort(monkeypatch, tmp_path)
     assert seen["env"]["CLAUDE_RUN_EFFORT"] == "medium"
     cd.run_vision("b", [str(small)], {}, {}, inline=True)
     assert "CLAUDE_RUN_EFFORT" not in seen["env"]                         # off: the call is unchanged
+    cd.run_vision("b", [str(small)], {}, {}, inline=True, lean="low")
+    assert seen["env"]["CLAUDE_RUN_EFFORT"] == "low"                      # E-243: 23_low_effort_opus
+
+
+def test_low_effort_needs_the_lean_call_too(monkeypatch):
+    """E-243: 23_low_effort_opus lowers the effort of the lean cover call only; without 22_lean_opus the call is unchanged"""
+    import post_budget
+    on = set()
+    monkeypatch.setattr(post_budget, "phase_on", lambda phase, slug: phase in on)
+    assert cd.lean_opus("x") == ""
+    on.add(cd.LOW_PHASE)
+    assert cd.lean_opus("x") == ""
+    on.add(cd.LEAN_PHASE)
+    assert cd.lean_opus("x") == "low"
+    on.discard(cd.LOW_PHASE)
+    assert cd.lean_opus("x") == "medium"
+    assert cd.lean_opus("") == ""
 
 
 def test_lean_opus_is_on_for_test_21_only():
