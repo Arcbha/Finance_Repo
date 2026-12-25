@@ -1,9 +1,41 @@
 {
  "schema": 1,
  "totals": {
-  "SUBMITTED": 1
+  "SUBMITTED": 2
  },
  "findings": [
+  {
+   "id": "A2-20261225-a-repeated-figure-is-cut-from-sentences-that-need-it",
+   "title": "A repeated figure is cut from sentences that need it",
+   "area": "engine/slide_build.py",
+   "priority": "P0",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-25T17:58:28+00:00",
+   "updated_at": "2026-12-25T17:58:28+00:00",
+   "revision": 1,
+   "key": "816a65bf000ebbb8",
+   "files": {
+    "tests": [
+     "tests/A2-20261225-a-repeated-figure-is-cut-from-sentences-that-need-it/test_a2_figure_removal.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261225-a-repeated-figure-is-cut-from-sentences-that-need-it/1-figure-removal.diff"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-25T17:58:28+00:00",
+     "by": "account-2"
+    }
+   ]
+  },
   {
    "id": "A2-20261225-handoff-test-one-please-ignore",
    "title": "Handoff test one, please ignore",
