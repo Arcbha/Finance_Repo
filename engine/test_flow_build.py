@@ -341,3 +341,21 @@ def test_a_test_build_names_its_company_and_its_label_is_never_a_subject(monkeyp
     assert fb.request_note() == "Asian Paints"
     fb.wj(req, {"note": "do Titan"})
     assert fb.request_note() == "do Titan"
+
+
+def test_a_band_that_took_in_a_thin_line_says_so_wherever_it_is_named():
+    """Vodafone Idea, Sep 2026: "Depreciation & interest ₹10,956 crore" held ₹100 crore of tax and one-offs; the filing says ₹10,856"""
+    q = {"revenue": 11884.0, "staff": 608.0, "depreciation": 5505.0, "finance": 5351.0, "total_expenses": 17759.0, "pbt": -5961.0,
+         "net_profit": -5975.0, "materials": None}
+    b = fb.bands({"latest": "Sep 2026"}, {"quarters": {"Sep 2026": q}}, "A")
+    assert b["crore"]["wear"] == 10956 and fb.band_name("wear", b) == "Depreciation, interest, etc."
+    assert "depreciation, interest, etc." in fb.own_about("Vodafone Idea", b, "Sep 2026")
+    assert fb.shown(b) == 4                                              # three costs and the loss
+    plain = fb.bands(PACK, reel()["filing"], "A")
+    assert fb.band_name("wear", plain) == "Depreciation & interest" or plain["folded"]
+
+
+def test_a_loss_is_compared_in_one_unit():
+    b = {"in": {"loss": 50.3}, "out": {}, "was": {"loss": 48.7}, "crore": {"loss": 5975}, "places": 1, "folded": [], "look": "A"}
+    assert fb.takeaway("loss", b) == "Loss: ₹50.3 for every ₹100 in, up from ₹48.7 a year ago"
+    assert fb.takeaway("loss", {**b, "was": {}}) == "Loss: ₹50.3 for every ₹100 in, or ₹5,975 crore"

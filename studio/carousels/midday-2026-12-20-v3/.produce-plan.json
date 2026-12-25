@@ -1,0 +1,26 @@
+{
+  "step": "plan",
+  "status": "failed",
+  "problems": [
+    "FAIL coordinator midday-2026-12-20-v3: 2 call(s), 2 problem(s) left — fix these lines only:",
+    "✗ slide 2: numbers not in fact `F01`: ['8'] — print only numbers that fact holds",
+    "✗ house style: deep: a sector or macro post names 2-4 listed companies it hits and prints the effect on their profit"
+  ],
+  "calls": [
+    {
+      "model": "sol",
+      "seconds": 74.6,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v3/facts.json": "23c4ea723296a5147bb8b2355ce33f9d4aad408c90cebaa9043ef0b6ea02d3ba"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v3/carousel.json": null,
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v3/notes.md": "3c9681aadceb7b5f3bf5c42c5ad36828255211469cf9fc1b160217a025e01495"
+  },
+  "at": "2026-12-25T18:15:29+00:00",
+  "req": "build-20261225-232020-midday-2026-12-20-v3",
+  "attempt": "51826349050.1"
+}

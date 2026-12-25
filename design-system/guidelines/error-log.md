@@ -2819,6 +2819,13 @@ look A was all that was left.
 - Rule: a deep dive short of its facts takes back the good facts of its earlier draft, then the article's own sentences, each through every check. No call is paid for.
 - Check: engine/test_trial_facts.py (`test_a_deep_dive_one_fact_short_is_topped_up_without_a_call`).
 
+## E-377 · 2026-12-25 · A flow band's label left out what code had added to it
+**Symptom.** A free rehearsal of Vodafone Idea printed "Depreciation & interest ₹10,956 crore"; the filing says ₹10,856 crore. The bottom line set
+a loss in crore against a loss per ₹100.
+**Cause.** A line under ₹1 of ₹100 (tax ₹14 crore, one-offs ₹86 crore) is too thin to draw and joins its neighbour. Only notes.md said so.
+**Rule.** A band that took in another line says so in its own name, everywhere it is printed; a comparison keeps one unit.
+**Check.** `test_a_band_that_took_in_a_thin_line_says_so_wherever_it_is_named`, `test_a_loss_is_compared_in_one_unit` (engine/test_flow_build.py).
+
 ## E-375 · 2026-12-25 · "Told twice" took the only figure off the headline
 - Symptom: midday-2026-12-19-v2, slide 5. The body repeated the headline without its 11.3%. The writer was told to remove 11.3% and took it off the headline, and the next look asked how large the stake is.
 - Rule: a figure only the headline prints stays there, and the body says something else.
@@ -2879,3 +2886,19 @@ look A was all that was left.
 - Cause: any "rose" or "gained" beside a ₹ sign counted as a price, and any day in that clause as its session. The scan that had cleared the change skipped 342 of 481 saved files, because their date stands in another form.
 - Rule: a day is put on the trading calendar only when a listed share, an index or the rupee is what moved and the day belongs to that verb. The day of an announcement, an approval, a foreign weekend market or a special session stays. When the article says "last Friday", it is that Friday.
 - Check: engine/test_session_day.py (`test_the_day_of_the_news_is_never_moved`, `test_a_price_of_a_closed_day_is_still_put_right`, `test_last_friday_is_that_friday`). Over 22,021 sentences of 553 saved files the old rule touched 7, this one none.
+## E-386 · 2026-12-25 · A true fact was dropped because its verb stood one clause earlier
+- Symptom: free case evening-2026-12-19-v2: "declined around 6% over the past week and 22% over the past month" did not back "declined 22% over the past month".
+- Rule: a second figure joined to the first without a verb of its own takes the first one's direction.
+- Check: engine/test_assurance.py.
+
+## E-387 · 2026-12-25 · Removing a repeated figure deleted one the sentence needed
+- Symptom: evening-2026-12-21-v5: "Certificates of deposit worth rupees mature". Account 2's finding 1; Archit held the story until it was fixed.
+- Cause: code cut any figure the heading prints and a list of known broken endings tried to catch the damage.
+- Rule: turned round. A repeated figure leaves a sentence only from a place where the sentence is whole without it ("fell 4% on Tuesday", "the ₹341 crore order", one of two ways to say a move). Anywhere else the line stays and the writer words it again.
+- "Lakh crore" is one unit, taken from Account 2's patch; their verb list was not taken, the rule above does not need one.
+- Check: engine/test_assurance.py, with their saved lines; seven saved answers replayed, one now goes to the writer ("would ease to 17%"), six as before.
+
+## E-388 · 2026-12-25 · A true approval could be reworded into "saw"
+- Symptom: Account 2's finding 3 on PR 650: "Regulators approved the purchase" became "Regulators saw the purchase" where the article says the Competition Commission cleared it. The other way round, "subject to approval by the regulator" backed a finished approval.
+- Rule: an approval in the article's other words, or by the body it names, stands. One that is only awaited is none. Code never rewords an approval, a vote or a refusal: unbacked, the whole sentence goes.
+- Check: engine/test_assurance.py.

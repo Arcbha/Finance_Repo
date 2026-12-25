@@ -217,3 +217,88 @@ def test_a_coming_day_takes_no_year_already_gone():
     assert fix("Results are due on 24 December 2026.") == "Results are due on 24 December 2026."
     assert fix("The bill due on 31 March 2026 was paid.", page + " It fell due on 31 March 2026.") == "The bill due on 31 March 2026 was paid."
     assert fix("Shares rose on 5 February 2026.") == "Shares rose on 5 February 2026."
+
+
+def test_the_second_figure_has_the_first_ones_verb():
+    """a true "declined 22% over the past month" was dropped from Patanjali's facts (evening-2026-12-19-v2, E-386)"""
+    import fig_meaning
+    way = lambda x: [f["dir"] for f in fig_meaning.read(x) if f["unit"] == "%"]  # noqa: E731
+    assert way("The stock declined around 6% over the past week and 22% over the past month.") == ["-", "-"]
+    assert way("Shares rose 6% in a week, and 22% in a month.") == ["+", "+"]
+    assert way("Shares fell 6%. About 22% over the month was the average.") == ["-", None]
+    assert way("Shares fell 6%, and 22% of holders sold.") == ["-", None]
+    assert way("Shares rose 6% but fell 22% in a month.") == ["+", "-"]
+    assert way("Shares did not fall 6% in a week and 22% in a month.") == [None, None]
+
+
+def test_repetition_never_takes_a_figure_its_sentence_needs():
+    """Archit 25 Dec 23:23 IST: removing a repeated figure must not delete an essential one (E-387)"""
+    import slide_build
+    def body(line, heading):
+        s = {"heading": heading, "dek": "", "copy": [line]}
+        slide_build.heading_echo(s)
+        return s["copy"][0]
+    for line, heading in (("Certificates of deposit worth 6.7 trillion rupees mature from December 21.", "Banks had 6.7 trillion rupees due"),
+                          ("The RBI lent banks nearly 5 trillion rupees over the past two weeks.", "RBI lends 5 trillion rupees"),
+                          ("Small investors together held 11.3% of the company in September.", "Small investors own 11.3%"),
+                          ("The company must spend at least 75% of the full sum.", "Patanjali Foods must spend 75%"),
+                          ("The shares fell more than 5% in the morning session.", "Acme falls 5%"),
+                          ("The duty would ease to 17% after both sides sign.", "US duty may fall to 17%"),
+                          ("A lender may give up to 85% of the gold's value.", "Loans of 85% are back"),
+                          ("The yield moved from 6.85% to 6.91% over the week.", "Yield at 6.85%"),
+                          ("The bank set aside 40 crore rupees for bad loans.", "₹40 crore set aside for bad loans")):
+        assert body(line, heading) == line, line
+    assert body("Spot gold fell 4% on Tuesday as the dollar rose.", "Gold falls 4%") == "Spot gold fell on Tuesday as the dollar rose."
+    assert body("The ₹341.5 crore order is due in 16 months.", "Voltamp gets ₹341.5 crore order") == "The order is due in 16 months."
+    assert body("An 8% rise in fuel prices hurt airlines this week.", "Fuel rises 8%") == "A rise in fuel prices hurt airlines this week."
+
+
+NOD = ("# Deal cleared\n2026-12-21\n\nThe Competition Commission of India cleared Acme's purchase of Beta Steel on Monday. The scheme got the nod of 96% of members at a meeting. "
+       "The listing of the new unit is subject to approval by the Reserve Bank of India.")
+
+
+def test_a_true_approval_is_never_weakened_or_reworded():
+    """"Regulators approved the purchase" came out as "Regulators saw the purchase" where the article names the regulator (E-388)"""
+    for line in ("Regulators approved the purchase of Beta Steel.", "Shareholders approved the scheme with 96% of votes.", "Regulators have approved the purchase."):
+        s = {"block": "para", "copy": [line + " Acme makes steel."]}
+        assert not any("decide or react" in x for x in found(line, NOD)), line
+        claims.settle(s, [NOD])
+        assert s["copy"][0].startswith(line)
+    own = {"block": "para", "copy": ["Customers approved the new tariff."], "fact": "`F02` | Customers approved the new tariff in a vote | users | S01"}
+    claims.settle(own, ["# Tariff\n2026-12-21\n\nThe tariff was put to users on Monday."])
+    assert own["copy"] == ["Customers approved the new tariff."]
+
+
+def test_an_approval_that_is_only_awaited_is_none():
+    only = NOD.split("The scheme")[0].replace("cleared Acme's purchase of Beta Steel on Monday", "is reviewing the purchase") + "The purchase is subject to approval by the regulator."
+    assert any("decide or react" in x for x in found("Regulators approved the purchase of Beta Steel.", only))
+    s = {"block": "para", "copy": ["Acme will buy Beta Steel. Regulators approved the purchase of Beta Steel."]}
+    claims.settle(s, [only])
+    assert "saw" not in s["copy"][0] and "approved" not in s["copy"][0]
+    assert not any("decide or react" in x for x in found("Regulators will approve or refuse the purchase.", only))
+
+
+def test_lakh_crore_is_one_unit_and_account_twos_lines_keep_their_figures():
+    """finding A2-20261225-a-repeated-figure-is-cut-from-sentences-that-need-it, the saved Vedanta line among them (E-387)"""
+    import slide_build
+    def body(heading, line, dek=""):
+        s = {"heading": heading, "dek": dek, "block": "para", "copy": [line]}
+        slide_build.heading_echo(s)
+        return s["copy"][0]
+    for h, x in (("Small investors held 11.3% of Vedanta Aluminium Metal", "Nearly 20 lakh small investors together held 11.3% of Vedanta Aluminium Metal."),
+                 ("Banks bid for the ₹1 lakh crore", "The RBI will inject ₹1 lakh crore into the banking system."),
+                 ("Tax take rises to ₹1.9 lakh crore", "The government collected ₹1.9 lakh crore in GST during November alone."),
+                 ("Sale raises $1.5 billion", "The parent takes $1.5 billion from the sale of its shares.")):
+        assert body(h, x, "Nearly 20 lakh small holders shared that stake.") == x
+    assert body("Market cap hits ₹6.68 lakh crore", "NSE's market value has climbed to ₹6.68 lakh crore this week alone.") == "NSE's market value has climbed this week alone."
+    assert body("Banks need ₹3.06 lakh crore", "Banks were short of ₹3.06 lakh crore on Thursday as taxes were paid.") == "Banks were short on Thursday as taxes were paid."
+
+
+@pytest.mark.parametrize("line", ["The regulator approved the ₹720 crore IPO.", "The market regulator has approved the IPO, so shares can be sold."])
+def test_the_regulator_is_the_body_the_article_names(line):
+    """finding A2-20261225-a-regulator-approval-is-reworded-to-saw (E-388)"""
+    s = {"block": "para", "copy": [line], "fact": ""}
+    claims.settle(s, ["# X\n2026-12-20T10:00:00+05:30\n\nSEBI approved the ₹720 crore IPO of Acme Gold on Thursday. CCI cleared the merger."])
+    assert "saw" not in s["copy"][0] and "approved" in s["copy"][0]
+    s = {"block": "para", "copy": ["The market regulator has approved the merger."], "fact": ""}
+    assert claims.stronger(s, ["# X\n2026-12-20T10:00:00+05:30\n\nThe two banks want to merge."])
