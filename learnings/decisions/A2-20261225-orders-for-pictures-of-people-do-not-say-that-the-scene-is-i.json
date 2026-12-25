@@ -15,6 +15,14 @@
    "reason": "Own wording of the rule (E-420): the place line is added when an order has people and names no place, unless the order or the slide's words name another country. It goes in when the words are written, so no bought picture changes",
    "finding_commit": "05aa1d36c9d4d7f87d401c251203811edaa64cf2",
    "reproduced": "21 of 39 December picture orders with people named no place; fewer than the finding's 21 of 30 once foreign stories are taken out"
+  },
+  {
+   "at": "2026-12-25T22:16:32+00:00",
+   "status": "ADAPTED",
+   "key": "baeed3c30f46a9b3",
+   "reason": "Own wording of the rule (E-420): the place line is added when an order has people and names no place, unless the order or the slide's words name another country. It goes in when the words are written, so no bought picture changes",
+   "finding_commit": "6865ee1d68fd33385a600259bada6f9c82d00610",
+   "reproduced": "21 of 39 December picture orders with people named no place; fewer than the finding's 21 of 30 once foreign stories are taken out"
   }
  ]
 }
