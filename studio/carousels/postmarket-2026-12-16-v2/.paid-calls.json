@@ -589,66 +589,18 @@
  "repair-round-b102b2c3f2eac24940d6": {
   "step": "repair-round",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T17:20:53+00:00",
   "req": "build-20261225-223705-postmarket-2026-12-16-v2",
-  "attempt": "51820274081.1",
-  "reply": [
-   {
-    "4": {
-     "set": {
-      "heading": "India's 2036 bond yield rises to 7.2115%",
-      "copy": [
-       "On 16 December, India's 2036 government bond yield rose about 0.02 percentage points to 7.2115%."
-      ]
-     },
-     "why": "Drops the unexplained oil and US yield line, keeping the figure and the fact that prices fell."
-    }
-   },
-   {
-    "input_tokens": 567,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 512,
-    "output_tokens": 82,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51820274081.1"
  },
  "repair-round-again-fdffd49201d5a57ad803": {
   "step": "repair-round-again",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T17:20:57+00:00",
   "req": "build-20261225-223705-postmarket-2026-12-16-v2",
-  "attempt": "51820274081.1",
-  "reply": [
-   {
-    "4": {
-     "set": {
-      "heading": "Indian bondholders see value fall as India's 2036 bond yield rises",
-      "copy": [
-       "On 16 December, India's 2036 government bond yield rose about 0.02 percentage points to 7.2115%. Oil prices and US yields made bonds less attractive."
-      ]
-     },
-     "why": "Adds Indian bondholders to heading and replaces the confusing explanation with one everyday sentence."
-    }
-   },
-   {
-    "input_tokens": 239,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 1024,
-    "output_tokens": 88,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51820274081.1"
  },
  "recheck-ed0c5051b299eaa6f7b1": {
   "step": "recheck",
@@ -694,5 +646,69 @@
     }
    ]
   }
+ },
+ "repair-round-da300ed2cad22b05cb20": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T19:58:45+00:00",
+  "req": "build-20261226-002828-postmarket-2026-12-16-v2",
+  "attempt": "51839524020.1",
+  "reply": [
+   {
+    "4": {
+     "set": {
+      "copy": [
+       "Oil and US bond yields rose, ending recent bond gains. The yield rose about 0.02 percentage points to 7.2115% on 16 December.",
+       "The 2036 government bond is India's benchmark: the year is when the loan is repaid."
+      ]
+     },
+     "why": "Adds that oil and US bond yields rose and explains 2036, within the copy word limit."
+    }
+   },
+   {
+    "input_tokens": 519,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 512,
+    "output_tokens": 96,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "repair-round-again-fbf564f8c8f105b2d9eb": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T19:58:49+00:00",
+  "req": "build-20261226-002828-postmarket-2026-12-16-v2",
+  "attempt": "51839524020.1",
+  "reply": [
+   {
+    "4": {
+     "set": {
+      "copy": [
+       "Oil and US bond yields rose, ending recent bond gains. The yield rose about 0.02 percentage points to 7.2115% on 16 December.",
+       "The 2036 bond is India's benchmark; 2036 is the year the loan is repaid."
+      ]
+     },
+     "why": "Says oil and US bond yields rose and explains 2036; 27 words, within limits."
+    }
+   },
+   {
+    "input_tokens": 366,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 768,
+    "output_tokens": 92,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
  }
 }

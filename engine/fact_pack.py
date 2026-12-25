@@ -420,7 +420,7 @@ def same_days(text, part, at):
 TRADED = re.compile(r"(?i)\b(?:clos(?:e|ed|es|ing)|ended|settled|finished|opened|traded|rose|fell|gain(?:ed|s)|lost|slipped|jumped|dropped|declined|advanced|climbed|slid|surged|"
                     r"weakened|strengthened|appreciated|depreciated)\b")
 INDIAN = re.compile(r"\b(?i:rupee|nifty|sensex|bse|nse|dalal street)\b|₹|\bRs\b")
-TRADE_DAY = re.compile(r"\b(?:(?P<w>Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day(?:,? (?:(?P<d>\d{1,2}) (?P<m>" + MONTH + r")(?:,? (?P<y>20\d\d))?))?|(?P<d2>\d{1,2}) (?P<m2>" + MONTH
+TRADE_DAY = re.compile(r"\b(?:(?P<w>Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day(?:,? (?:(?P<d>\d{1,2}) (?P<m>" + MONTH + r")(?:,? (?P<y>20\d\d))?|(?P<m3>" + MONTH + r") (?P<d3>\d{1,2})(?!\d)(?:,? (?P<y3>20\d\d))?))?|(?P<d2>\d{1,2}) (?P<m2>" + MONTH
                        + r")(?:,? (?P<y2>20\d\d))?)\b(?! (?:quarter|year|results?|high|low|peak|meeting|expiry|contract|(?:of )?(?:last|next) (?:week|year|month)))"
                        r"(?!['’]s (?!clos|session|trad|level|price|fall|rise|gain|loss|rally|sell|slide|drop|jump|high|low))")
 NOT_TRADED = re.compile(r"(?i)\b(?:will|would|could|may|to|is|are|was|were|be|remain\w*|stay\w*|kept) (?:be |remain |stay )?clos(?:e|ed)\b(?! (?:at|higher|lower|up|down|above|below))")
@@ -477,7 +477,7 @@ def session_day(text, source):
         for m in TRADE_DAY.finditer(said):
             if OTHER_DAY.search(said[:m.start()]) or not dates_a_price(text, part, m):
                 continue
-            d, mon, y = m["d"] or m["d2"], m["m"] or m["m2"], m["y"] or m["y2"]
+            d, mon, y = (m[k] or m[k + "2"] or m[k + "3"] for k in "dmy")            # "Friday, December 25" is one day: its weekday alone was changed
             ahead = False
             if d:
                 try:
@@ -510,7 +510,8 @@ def session_day(text, source):
                 return text, f"a price on {name}: the market did not trade that day, or the article came out before it"
             right = WEEK[meant.weekday()].capitalize() if m["w"] else ""
             if d:
-                right += (", " if right else "") + f"{meant.day} {MONTH_NAMES[meant.month - 1]}" + (f" {meant.year}" if y else "")
+                named = f"{MONTH_NAMES[meant.month - 1]} {meant.day}" if m["m3"] else f"{meant.day} {MONTH_NAMES[meant.month - 1]}"
+                right += (", " if right else "") + named + (f"{',' if m['m3'] else ''} {meant.year}" if y else "")
             out += text[end:part.start() + m.start()] + right
             end = part.start() + m.end()
     return out + text[end:], ""
@@ -749,6 +750,12 @@ def check(facts, texts, single_source=False, dates=False):
             if isinstance(r.get(k), str) and (x := session_day(r[k], src[0])) != (r[k], ""):
                 r.pop(k) if x[1] else r.update({k: x[0]})
     import claims
+    import meaning_words
+    for r in out:                       # every figure right, one word wrong: "net profit" for "revenue", "will" for "could"
+        src = [texts[s] for s in dict.fromkeys([*r["verified_in"], *r["cited"]]) if s in texts]
+        told = [x for t in src for x in meaning_words.near(r["text"], t)] if r["status"] == "OK" else []
+        if told and (wrong := meaning_words.swapped(r["text"], told, whole=src, days="asked" not in r)):
+            r.update(status="HOLD", reason="word_not_in_source", note=wrong[0])
     return own_prices(claims.right_quarter(out, texts))
 
 

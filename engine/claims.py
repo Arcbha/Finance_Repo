@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
 import fig_meaning  # noqa: E402
+import meaning_words  # noqa: E402
 
 # words of a company's name that name no company on their own
 COMMON = set("group industries finance financial bank limited ltd india indian holding holdings investment investments motor motors metal metals steel power "
@@ -422,7 +423,7 @@ def forecast(s, rows):
 
 # ------------------------------------------------------------------ which quarter a figure is of
 PROMISE = re.compile(r"(?i)\b(?:keeps?(?! (?:\w+ing|less|more|fewer)\b)|retains?|(?:stays?|remains?) (?:safe|secure|protected|available|the same|unchanged|unaffected)|continues? to (?:get|receive|have)|"
-                     r"will (?:not lose|keep(?! \w+ing\b)|always)|won['’]t (?:lose|change|be)|no (?:change|impact|disruption|effect|risk)|unaffected|unchanged|safe|secured?|protect(?:s|ed)|"
+                     r"will (?:not lose|keep(?! \w+ing\b)|always|still (?:get|receive|have|pay|buy|be (?:able|sold|available)))|won['’]t (?:lose|change|be)|no (?:change|impact|disruption|effect|risk)|unaffected|unchanged|safe|secured?|protect(?:s|ed)|"
                      r"guarantee[ds]?|ensures?|assure[ds]?|always|never|without (?:any )?(?:risk|loss|disruption))\b")
 OPEN = re.compile(r"(?i)^\W*(?:watch|see|next|ask|check|track|if|will|can|does|do|is|are)\b|\bwhether\b|\?")
 KEPT = re.compile(PROMISE.pattern + r"|(?i:\bcontinu\w*|\bmaintain\w*|\bcommit\w*|\bkept\b|\bheld\b|\bleft\b|\bretained\b)")
@@ -702,7 +703,15 @@ def slide(s, rows, pack, fields=("kicker", "title", "heading", "dek", "rows", "i
     for k in fields:
         if text := field_text(s.get(k)):
             out += [f"{k}: {x}" for x in fig_meaning.compare(text, refs) + owner(text, refs, every, head) + not_close(text, refs) + quarter(text, refs) + span(text, refs) + [why for _, why, bad in distance(text, every, head) if bad]]
+            told = refs + [str(r.get(x) or "") for r in rows for x in ("why", "background", "compare")]
+            out += [f"{k}: {x}" for x in meaning_words.swapped(text, told, edition_year(pack), slide=True, head=k in ("heading", "rows"), table=every)]
     return out + forecast(s, rows)
+
+
+def edition_year(pack):
+    """the year most of the post's facts speak of: a date on a slide seldom prints its own"""
+    years = re.findall(r"\b20\d\d\b", " ".join(str(r.get("text") or "") for r in pack.values()))
+    return int(max(years, key=years.count)) if years else None
 
 
 NOT_AS_FACT = "says more than its fact"            # preflight.financial knows these lines by it: no sign-off passes over one

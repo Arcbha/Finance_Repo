@@ -1293,3 +1293,5 @@
 {"at": "2026-12-25T19:50:25Z", "kind": "carousel", "slug": "evening-2026-12-21-v5", "run": 2, "verdict": "FAIL", "spec": "67aee27b84d9", "fails": []}
 {"at": "2026-12-25T19:52:31Z", "kind": "carousel", "slug": "evening-2026-12-21-v5", "run": 3, "verdict": "FAIL", "spec": "c4e0437c2c20", "fails": [{"gate": "Script rulebook", "got": "rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “Banks have asked the RBI for more of them.”", "want": "studio/SCRIPT-RULEBOOK.md structure"}]}
 {"at": "2026-12-25T19:53:30Z", "kind": "carousel", "slug": "evening-2026-12-21-v5", "run": 4, "verdict": "FAIL", "spec": "52001f069ddf", "fails": []}
+{"at": "2026-12-25T20:00:00Z", "kind": "carousel", "slug": "postmarket-2026-12-16-v2", "run": 11, "verdict": "FAIL", "spec": "0586fef46414", "fails": []}
+{"at": "2026-12-25T20:01:01Z", "kind": "carousel", "slug": "postmarket-2026-12-16-v2", "run": 12, "verdict": "FAIL", "spec": "0586fef46414", "fails": []}

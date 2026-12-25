@@ -2,9 +2,8 @@
   "step": "review",
   "status": "failed",
   "problems": [
-    "  slide 4 · desk: Add that oil and US bond yields rose, and explain what 2036 means.",
-    "slide 4: ‘India's 2036 government bond’ — The slide never says what 2036 refers to, so I had to guess it is the year the loan is rep",
-    "desk: slide 4: Add that oil and US bond yields rose, and explain what 2036 means."
+    "copy: slide 4: reader: “India's 2036 government bond” — The slide never says what 2036 refers to, so I had to guess it is the year the loan is repaid. [repair refused: paragraph repair must preserve nonempty lines]",
+    "copy: slide 4: desk: Add that oil and US bond yields rose, and explain what 2036 means. [repair refused: paragraph repair must preserve nonempty lines]"
   ],
   "calls": [
     {
@@ -14,7 +13,7 @@
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/audit.txt": "de0039ee01fd8ec52ef54ff808853c88e161fdef09fb01def998f3da97c76b59"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/audit.txt": "deedef6d20d5f7f82ec75b7d3ad49a67cf807318f172924456bc8ad9ba9d0f83"
   },
   "outputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/desk.md": "024a35a26d358750e21d9fb4c8ab6567afbc8eb3bb536b107fb2436c8e7c72b0",
