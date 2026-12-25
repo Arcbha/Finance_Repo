@@ -7,6 +7,16 @@
    "key": "6383ff644e723a6a",
    "reason": "Optimise Sol, Sonnet and Opus usage",
    "finding_commit": "aec82d694671d11ecbf6d1c2b50aea4e0f2321b4"
+  },
+  {
+   "at": "2026-12-25T18:59:25+00:00",
+   "status": "ADAPTED",
+   "key": "6383ff644e723a6a",
+   "reason": "Root causes 1 and 2 confirmed and fixed with two more found: a picture band read as a streak, and old merges into elements whose shape the phrase never names (E-336, PR 685). Recommendation 1 not taken: the measured overlap stays a gate; elements naming only the slide grammar's fixed structure no longer rest instead. Recommendation 2 adapted: shape links kept but limited to elements recent posts used. Recommendation 3 taken: every pass writes the list, backfilled with nine posts.",
+   "finding_commit": "9a86e53230b5154fb4cf046b6af2a25853b8cbb7",
+   "reproduced": "Own measurement on 0e882338 saved ledger: 0 of 18 refused today; with four passed posts added, 8 of 14 refused on 55-67 elements each, matching the finding.",
+   "overlap": "none open; same list seen while building PR 654",
+   "pr": "685"
   }
  ]
 }

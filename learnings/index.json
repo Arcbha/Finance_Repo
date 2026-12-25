@@ -2,11 +2,11 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 1,
-  "ADAPTED": 3,
+  "ADAPTED": 4,
   "CLOSED": 2,
   "DEFERRED": 2,
   "IMPLEMENTED": 1,
-  "REVIEWED": 4,
+  "REVIEWED": 3,
   "SUBMITTED": 5,
   "VERIFIED": 1,
   "WITHDRAWN": 1
@@ -722,15 +722,17 @@
    "title": "The likeness check compares posts with a list that stopped growing",
    "area": "engine/carousel.py",
    "priority": "P1",
-   "status": "REVIEWED",
+   "status": "ADAPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
-   "prs": [],
+   "decision": "ADAPTED",
+   "reason": "Root causes 1 and 2 confirmed and fixed with two more found: a picture band read as a streak, and old merges into elements whose shape the phrase never names (E-336, PR 685). Recommendation 1 not taken: the measured overlap stays a gate; elements naming only the slide grammar's fixed structure no longer rest instead. Recommendation 2 adapted: shape links kept but limited to elements recent posts used. Recommendation 3 taken: every pass writes the list, backfilled with nine posts.",
+   "prs": [
+    685
+   ],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T18:28:06+00:00",
-   "updated_at": "2026-12-25T18:38:27+00:00",
+   "updated_at": "2026-12-25T18:59:25+00:00",
    "revision": 1,
    "key": "6383ff644e723a6a",
    "files": {
@@ -747,6 +749,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-25T18:38:27+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ADAPTED",
+     "at": "2026-12-25T18:59:25+00:00",
      "by": "account-1"
     }
    ]
