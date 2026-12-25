@@ -112,7 +112,8 @@ def frames(img, how, mask, hold, amp, size=None, count=FRAMES):
 
 
 def make(plate, action, out):
-    """write the loop of the plate → {"action": what it shows, "seconds": …} or {"why": why this cover needs a bought clip}"""
+    """write the loop of the plate → {"action": what it shows, "seconds": …} or {"why": why this cover needs a bought clip}.
+    out None: only say whether it can be made"""
     import cv2
     import numpy as np
     import poster
@@ -135,6 +136,8 @@ def make(plate, action, out):
     band = poster.loop_band_slide(grey)
     if poster.loop_alive(grey) < 0.9 or poster.loop_is_push_in(grey) or band[0] >= 0.35:
         return {"why": f"the {word}'s movement does not read as its own"}
+    if out is None:
+        return {"action": word}
     h, w = img.shape[:2]
     out.parent.mkdir(parents=True, exist_ok=True)
     with subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-",
@@ -148,3 +151,13 @@ def make(plate, action, out):
     does = "ripples softly along its folds" if how == "cloth" else "sways and swells gently from its foot"
     return {"action": f"The {word} {does} where it stands, in one steady repeating breath; everything else stays still.",
             "seconds": FRAMES / FPS, "bend": amp, "peak": round(peak, 3)}
+
+
+def possible(pdir, action):
+    """can code move this cover's subject at all? About two seconds, nothing written. Without a saved plate only the action's words can
+    tell (test 56, 2026-12-25: a ribbon was promised a free loop code could not make, and the repair round was spent on it, E-311)"""
+    from pathlib import Path
+    plate = Path(pdir) / "loop-plate.png"
+    if not kind(action)[0]:
+        return False
+    return not plate.is_file() or bool(make(plate, action, None).get("action"))

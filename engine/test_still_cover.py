@@ -171,3 +171,20 @@ def test_a_free_loop_asked_for_never_films(tmp_path, monkeypatch):
     monkeypatch.setattr(soft_motion, "make", lambda *a: {"why": "too small"})
     with pytest.raises(SystemExit, match="no free loop"):
         poster.free_clip(tmp_path, "a-cover", {"action": "The wing flexes", "loop": poster.LOOP_MODES[0] if not isinstance(poster.LOOP_MODES, dict) else next(iter(poster.LOOP_MODES)), "free": True}, "p", tmp_path / "s")
+
+
+def test_no_free_loop_is_promised_that_code_cannot_make(cover, monkeypatch):
+    """test 56's ribbon had to bend too far to be seen: the still cover stands at once, no repair round is spent on it (E-311)"""
+    import cv2
+    import numpy as np
+    import soft_motion
+    monkeypatch.setattr(soft_motion, "on", lambda slug: True)
+    (cover.p / "loop.json").write_text(json.dumps({"engine": "seedance", "model": "seedance-1-0", "cuts_left": []}))
+    set_motion(cover, action="The broad ribbon slowly swells and sinks.", refusals=["it curls"], review="fail: it covers the headline")
+    speck = np.full((1350, 1080, 3), 200, "uint8")
+    cv2.circle(speck, (540, 700), 40, (40, 20, 160), -1)                       # far too small to be seen moving
+    cv2.imwrite(str(cover.p / "loop-plate.png"), speck)
+    assert soft_motion.kind("The broad ribbon slowly swells and sinks.")[0] == "cloth"
+    assert not still_cover.free_left(cover.p) and still_cover.spent(cover.p)
+    monkeypatch.setattr(soft_motion, "make", lambda plate, action, out: {"action": "ribbon"})
+    assert still_cover.free_left(cover.p) and not still_cover.spent(cover.p)   # one that can be made still comes first
