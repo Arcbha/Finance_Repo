@@ -1,0 +1,25 @@
+--- a/engine/autofix.py
++++ b/engine/autofix.py
+@@ -24,6 +24,7 @@
+ ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT / "engine"))
+ import compose  # noqa: E402
++import slide_fields  # noqa: E402
+ 
+ LAYOUT_GATES = ("Spacing", "Paragraphs", "Text on clear ground", "Picture sandwich", "Header band", "Whitespace", "Text fits its box",
+                 "Safe area")
+@@ -126,7 +127,13 @@
+             if top is None:
+                 continue
+             wm, wm_bg, score = best_ink(top, pool)
+-            sw, sw_bg, _ = best_ink(foot, pool) if foot is not None else (wm, wm_bg, 0)
++            if n == 1:                          # the cover's footer is one word at the right: the rest of the row says nothing about it
++                x0, y0, x1, y1 = slide_fields.REGIONS["swipe"]
++                foot = band_pixels(d, n, (x0, y0, x1, y1))
++            sw, sw_bg, sw_score = best_ink(foot, pool) if foot is not None else (wm, wm_bg, 0)
++            if n == 1 and foot is not None and sw_score < 3 and "Swipe" in bad[gate]:
++                s["swipe"] = False              # no approved ink reads here, and a plate or scrim is banned (E-092): the cover does without the word
++                done.append(f"slide 1: no approved ink reads behind Swipe (best {sw_score:.1f}:1), the cover does without it")
+             s["chromeColors"] = {"wm": wm, "brand": wm, "swipe": sw, "wmBg": wm_bg, "swipeBg": sw_bg}
+             s.pop("chromeInk", None)
+             done.append(f"slide {n}: chrome ink {wm} on the header band ({score:.1f}:1), footer {sw}")
