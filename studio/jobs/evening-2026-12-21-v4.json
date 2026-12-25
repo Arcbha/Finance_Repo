@@ -1,50 +1,59 @@
 {
-  "id": "evening-2026-12-21-v4",
-  "started": "2026-12-25T12:51:16Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-25T12:51:16Z",
-      "note": "/evening 2026-12-21"
-    },
-    {
-      "stage": "dead",
-      "at": "2026-12-25T13:12:21Z",
-      "note": "stale: dated 2026-12-21, more than 3 days old, left open at start"
-    }
+ "id": "evening-2026-12-21-v4",
+ "started": "2026-12-25T12:51:16Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-25T12:51:16Z",
+   "note": "/evening 2026-12-21"
+  },
+  {
+   "stage": "dead",
+   "at": "2026-12-25T13:12:21Z",
+   "note": "stale: dated 2026-12-21, more than 3 days old, left open at start"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-25T14:48:56Z",
+   "note": "controller"
+  }
+ ],
+ "command": "/evening 2026-12-21",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-25T14:48:56Z",
+ "branch": "main",
+ "where": "github",
+ "dead_why": "stale: dated 2026-12-21, more than 3 days old, left open at start",
+ "cost": {
+  "session_pct": 3.0,
+  "weekly_pct": 0.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/evening 2026-12-21",
-  "pipeline": "carousel",
-  "status": "dead",
-  "stage": "start",
-  "updated": "2026-12-25T13:12:21Z",
-  "branch": "main",
-  "where": "github",
-  "dead_why": "stale: dated 2026-12-21, more than 3 days old, left open at start",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 3.0,
     "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 3.0,
-        "weekly_pct": 0.0,
-        "minutes": 2.6
-      }
-    },
-    "tokens": {
-      "input": 14,
-      "output": 19482,
-      "cache_read": 0,
-      "cache_write": 47223,
-      "total": 66719
-    },
-    "minutes": 2.6,
-    "failovers": 0,
-    "finished": "2026-12-25T13:46:23+00:00",
-    "kind": "evening"
-  }
+    "minutes": 2.6
+   }
+  },
+  "tokens": {
+   "input": 14,
+   "output": 19482,
+   "cache_read": 0,
+   "cache_write": 47223,
+   "total": 66719
+  },
+  "minutes": 2.6,
+  "failovers": 0,
+  "finished": "2026-12-25T13:46:23+00:00",
+  "kind": "evening"
+ },
+ "publish": "needs-repair",
+ "issues": [
+  "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the words sit over the moving part"
+ ]
 }

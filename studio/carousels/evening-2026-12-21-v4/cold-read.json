@@ -1,28 +1,13 @@
 {
-  "export": "84ae14cc555da177ce6a79a5908e14aca207c167846f53bb883dccec47dfacda",
+  "export": "f99133cd11329a8c29b4c61f0a712167fa1d7e65d61595398a0eee4dcaf149a8",
   "reader": "sonnet",
-  "at": "2026-12-25T13:46:25+00:00",
-  "what": "Pernod Ricard India has confidentially filed draft papers for an IPO in which its French parent would sell shares it already owns, reportedly raising up to $1 billion.",
-  "why": "The slides give no motive for the sale; they explain that it is an offer for sale, so existing shares pass from the parent to successful applicants and the money goes to the parent, not the Indian business.",
-  "soWhat": "If I apply and get an allotment, I would own existing Pernod Ricard India shares bought from the parent, but the filing is still at draft stage and there are no bidding dates yet.",
-  "score": 4,
-  "confusions": [
-    {
-      "slide": 4,
-      "line": "Pernod Ricard India applicants would buy the parent’s shares",
-      "why": "At first read, \"the parent's shares\" sounded like shares in the French parent company. I had to read the body and recall the earlier slides to see that it means Pernod Ricard India shares owned by the parent."
-    }
-  ],
-  "repeats": [
-    {
-      "slides": [
-        2,
-        4
-      ],
-      "figure": "Parent is selling shares it already owns (offer for sale)",
-      "why": "Slide 2 already says the parent is selling existing shares in an offer for sale. Slide 4 mostly restates this, adding only that ownership passes to successful applicants, which is what a sale implies."
-    }
-  ],
+  "at": "2026-12-25T14:48:02+00:00",
+  "what": "Pernod Ricard India has confidentially filed draft papers for an IPO in which its French parent would sell shares it already owns, reportedly to collect up to $1 billion.",
+  "why": "The slides give no reason for the sale beyond showing that it is an offer for sale, so the money would go to the French parent and none to the Indian business.",
+  "soWhat": "If I apply and get an allotment I would own part of Pernod Ricard India, but I can't apply yet because the bidding dates are still awaited.",
+  "score": 5,
+  "confusions": [],
+  "repeats": [],
   "desk": {
     "rule": "I checked figures and dates hardest; slides 1, 2, 4, 6 and 7 match the confirmed facts.",
     "slide3": "The cover's tumbler, held in one hand, sits above the text, and every line reads in full.",
@@ -76,23 +61,11 @@
         "ok": true
       }
     ],
-    "fixes": [
-      {
-        "slide": 4,
-        "change": "Name whose shares are sold, since \"parent's shares\" reads as French parent stock. Shift the body to what applicants gain.",
-        "set": {
-          "headline": "Applicants would buy Pernod Ricard India shares from its parent",
-          "dek": "The parent company owns these shares in the Indian business today.",
-          "body": [
-            "An IPO allotment would make successful applicants part-owners of that Indian business."
-          ]
-        }
-      }
-    ],
+    "fixes": [],
     "clearer": [],
     "voice": "PASS",
-    "verdict": "FIX",
-    "why": "Slide 4's headline can be read as offering shares in the French parent company."
+    "verdict": "PASS",
+    "why": "Slide 4 prints no figures, its brand claims match pack background, and it no longer repeats the share-sale point."
   },
   "freshness": {
     "elements": [
@@ -116,13 +89,13 @@
     "slides": [
       4
     ],
-    "first": "a58cf81c162d05f1"
+    "first": "7d6781f840932542"
   },
   "files": {
     "01.png": "72da0572c751e6420597fb0583a38599361d0ec56c5f7d737aa7c59a8b437692",
     "02.png": "247f11e37fb117eade62cb87cc7086090e874c7012282e7853ac0131914a867c",
     "03.png": "40f40c5c5cc4a728f38466f07efcbd96361911f1ed4621505661b52d55721085",
-    "04.png": "880ca3014b030906ab62683b503418b2117206e9e2ea59f3b32978bc95eb58c2",
+    "04.png": "b4782ae40c3edd6030ad8655d127265c02496dccca95e8b3f1f4d5a012a9804b",
     "05.png": "ded925b6bc84082fc9132001b62422a88111648ee233f25623365cae00212592",
     "06.png": "4ec3490de4e5c20c380943dc7e49b3ac7eacd8f486d55504ae83475a04f8331c",
     "07.png": "cc09b707f2c7dc54f1c6d86f98352596f81780c5641a7d665497e870f9e2c619",

@@ -768,6 +768,115 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-21-v4",
+   "kind": "carousel",
+   "title": "Pernod Ricard India files for its IPO",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v4/01.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v4/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v4/02.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v4/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v4/03.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v4/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v4/04.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v4/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v4/05.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v4/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v4/06.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v4/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v4/07.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v4/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v4/08.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v4/out/08.png"
+    }
+   ],
+   "caption": "Pernod Ricard India could see its shares go on sale without getting any of the money.",
+   "rendered": "2026-12-25T14:47:46Z",
+   "created": "2026-12-25T12:51:16Z",
+   "postDate": "2026-12-21",
+   "coverOptions": {
+    "poster": "evening-2026-12-21-v4-cover",
+    "chosen": "a",
+    "why": "Option a tells the most useful part of the story in one look: the seller holds the full glass and the business has the empty one. Option c explains only the confidential filing. Both claims state the filing rather than repeat the planner's question, because the house rule asks for what happened; the dek answers the question with the reported figure.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The full glass and the empty one",
+      "idea": "Two violet-sleeved hands hold an enormous tumbler of amber spirit. A tiny empty glass stands beside it. The seller holds the whole pour and the Indian business gets none.",
+      "beats": "Read the filing, see the giant full glass, then notice the small empty one.",
+      "src": "studio/posters/evening-2026-12-21-v4-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Under the silk",
+      "idea": "A tall bottle stands hidden under amber silk. Its shape is obvious but its details are covered, like draft papers filed confidentially.",
+      "beats": "Read the claim down to 'confidentially', then meet the covered bottle that acts the word out.",
+      "src": "studio/posters/evening-2026-12-21-v4-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 3.0,
+      "weekly_pct": 0.0,
+      "minutes": 2.6
+     }
+    },
+    "tokens": {
+     "input": 14,
+     "output": 19482,
+     "cache_read": 0,
+     "cache_write": 47223,
+     "total": 66719
+    },
+    "minutes": 2.6,
+    "failovers": 0,
+    "finished": "2026-12-25T13:46:23+00:00",
+    "kind": "evening"
+   },
+   "state": "needs-repair",
+   "issues": [
+    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the words sit over the moving part"
+   ]
+  },
+  {
    "slug": "midday-2026-12-19-v2",
    "kind": "carousel",
    "title": "Can index buying steady Vedanta Aluminium Metal?",
@@ -989,118 +1098,6 @@
    },
    "state": "ready",
    "issues": []
-  },
-  {
-   "slug": "evening-2026-12-21-v4",
-   "kind": "carousel",
-   "title": "Pernod Ricard India files for its IPO",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v4/01.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v4/out/01.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v4/02.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v4/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v4/03.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v4/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v4/04.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v4/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v4/05.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v4/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v4/06.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v4/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v4/07.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v4/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v4/08.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v4/out/08.png"
-    }
-   ],
-   "caption": "Pernod Ricard India could see its shares go on sale without getting any of the money.",
-   "rendered": "2026-12-25T13:46:06Z",
-   "created": "2026-12-25T12:51:16Z",
-   "postDate": "2026-12-21",
-   "coverOptions": {
-    "poster": "evening-2026-12-21-v4-cover",
-    "chosen": "a",
-    "why": "Option a tells the most useful part of the story in one look: the seller holds the full glass and the business has the empty one. Option c explains only the confidential filing. Both claims state the filing rather than repeat the planner's question, because the house rule asks for what happened; the dek answers the question with the reported figure.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The full glass and the empty one",
-      "idea": "Two violet-sleeved hands hold an enormous tumbler of amber spirit. A tiny empty glass stands beside it. The seller holds the whole pour and the Indian business gets none.",
-      "beats": "Read the filing, see the giant full glass, then notice the small empty one.",
-      "src": "studio/posters/evening-2026-12-21-v4-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "Under the silk",
-      "idea": "A tall bottle stands hidden under amber silk. Its shape is obvious but its details are covered, like draft papers filed confidentially.",
-      "beats": "Read the claim down to 'confidentially', then meet the covered bottle that acts the word out.",
-      "src": "studio/posters/evening-2026-12-21-v4-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: visual freshness",
-    "slide 4: ‘Pernod Ricard India applicants would buy the parent’s shares’ — At first read, \"the parent's shares\" sounded like shares in the French parent company. I h",
-    "slides [2, 4]: Parent is selling shares it already owns (offer for sale) told twice",
-    "desk: slide 4: Name whose shares are sold, since \"parent's shares\" reads as French parent stock. Shift the body to what applicants gain."
-   ],
-   "cost": {
-    "session_pct": 3.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 3.0,
-      "weekly_pct": 0.0,
-      "minutes": 2.6
-     }
-    },
-    "tokens": {
-     "input": 14,
-     "output": 19482,
-     "cache_read": 0,
-     "cache_write": 47223,
-     "total": 66719
-    },
-    "minutes": 2.6,
-    "failovers": 0,
-    "finished": "2026-12-25T13:46:23+00:00",
-    "kind": "evening"
-   }
   },
   {
    "slug": "midday-2026-12-20-v2",

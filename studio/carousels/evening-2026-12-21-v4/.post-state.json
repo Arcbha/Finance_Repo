@@ -71,11 +71,74 @@
     "07.png": "cc09b707f2c7dc54f1c6d86f98352596f81780c5641a7d665497e870f9e2c619",
     "08.png": "72ec23cd8c9b4ef26eb9d0fb504535ba41c1b7bcc94ea09c489bc218e261a586"
    }
+  },
+  {
+   "at": "2026-12-25T14:44:48+00:00",
+   "req": "build-20261225-200451-evening-2026-12-21-v4",
+   "attempt": "51800624205.1",
+   "stage": "review",
+   "fixed": [
+    "slide 4: heading, dek, copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.png": "72da0572c751e6420597fb0583a38599361d0ec56c5f7d737aa7c59a8b437692",
+    "02.png": "247f11e37fb117eade62cb87cc7086090e874c7012282e7853ac0131914a867c",
+    "03.png": "40f40c5c5cc4a728f38466f07efcbd96361911f1ed4621505661b52d55721085",
+    "04.png": "359ee752d2be0fef96147cd2b5cfd6a0d0e331fc9b236820083af37a4b452fea",
+    "05.png": "ded925b6bc84082fc9132001b62422a88111648ee233f25623365cae00212592",
+    "06.png": "4ec3490de4e5c20c380943dc7e49b3ac7eacd8f486d55504ae83475a04f8331c",
+    "07.png": "cc09b707f2c7dc54f1c6d86f98352596f81780c5641a7d665497e870f9e2c619",
+    "08.png": "72ec23cd8c9b4ef26eb9d0fb504535ba41c1b7bcc94ea09c489bc218e261a586"
+   }
+  },
+  {
+   "at": "2026-12-25T14:46:21+00:00",
+   "req": "build-20261225-200451-evening-2026-12-21-v4",
+   "attempt": "51800624205.1",
+   "stage": "review",
+   "fixed": [
+    "slide 4: dek, copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.png": "72da0572c751e6420597fb0583a38599361d0ec56c5f7d737aa7c59a8b437692",
+    "02.png": "247f11e37fb117eade62cb87cc7086090e874c7012282e7853ac0131914a867c",
+    "03.png": "40f40c5c5cc4a728f38466f07efcbd96361911f1ed4621505661b52d55721085",
+    "04.png": "6387a7c01675c0d748864531a3c2cfe83e6a7c42fc9f7ab60c286f01703c5f26",
+    "05.png": "ded925b6bc84082fc9132001b62422a88111648ee233f25623365cae00212592",
+    "06.png": "4ec3490de4e5c20c380943dc7e49b3ac7eacd8f486d55504ae83475a04f8331c",
+    "07.png": "cc09b707f2c7dc54f1c6d86f98352596f81780c5641a7d665497e870f9e2c619",
+    "08.png": "72ec23cd8c9b4ef26eb9d0fb504535ba41c1b7bcc94ea09c489bc218e261a586"
+   }
+  },
+  {
+   "at": "2026-12-25T14:47:46+00:00",
+   "req": "build-20261225-200451-evening-2026-12-21-v4",
+   "attempt": "51800624205.1",
+   "stage": "review",
+   "fixed": [
+    "slide 4: heading, copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.png": "72da0572c751e6420597fb0583a38599361d0ec56c5f7d737aa7c59a8b437692",
+    "02.png": "247f11e37fb117eade62cb87cc7086090e874c7012282e7853ac0131914a867c",
+    "03.png": "40f40c5c5cc4a728f38466f07efcbd96361911f1ed4621505661b52d55721085",
+    "04.png": "b4782ae40c3edd6030ad8655d127265c02496dccca95e8b3f1f4d5a012a9804b",
+    "05.png": "ded925b6bc84082fc9132001b62422a88111648ee233f25623365cae00212592",
+    "06.png": "4ec3490de4e5c20c380943dc7e49b3ac7eacd8f486d55504ae83475a04f8331c",
+    "07.png": "cc09b707f2c7dc54f1c6d86f98352596f81780c5641a7d665497e870f9e2c619",
+    "08.png": "72ec23cd8c9b4ef26eb9d0fb504535ba41c1b7bcc94ea09c489bc218e261a586"
+   }
   }
  ],
  "counts": {
   "full": 1,
-  "changed": 2
+  "changed": 5
  },
  "decisions": [
   {
@@ -107,6 +170,36 @@
    "at": "2026-12-25T13:46:06+00:00",
    "req": "build-20261225-185553-evening-2026-12-21-v4",
    "attempt": "51792205448.1",
+   "action": "changed",
+   "why": "slides 4 changed since the last look",
+   "slides": [
+    4
+   ]
+  },
+  {
+   "at": "2026-12-25T14:44:48+00:00",
+   "req": "build-20261225-200451-evening-2026-12-21-v4",
+   "attempt": "51800624205.1",
+   "action": "changed",
+   "why": "slides 4 changed since the last look",
+   "slides": [
+    4
+   ]
+  },
+  {
+   "at": "2026-12-25T14:46:21+00:00",
+   "req": "build-20261225-200451-evening-2026-12-21-v4",
+   "attempt": "51800624205.1",
+   "action": "changed",
+   "why": "slides 4 changed since the last look",
+   "slides": [
+    4
+   ]
+  },
+  {
+   "at": "2026-12-25T14:47:47+00:00",
+   "req": "build-20261225-200451-evening-2026-12-21-v4",
+   "attempt": "51800624205.1",
    "action": "changed",
    "why": "slides 4 changed since the last look",
    "slides": [
@@ -208,6 +301,86 @@
      "what": "desk: Name whose shares are sold, since \"parent's shares\" reads as French parent stock. Shift the body to what applicants gain."
     }
    ]
+  },
+  {
+   "at": "2026-12-25T14:45:19+00:00",
+   "req": "build-20261225-200451-evening-2026-12-21-v4",
+   "attempt": "51800624205.1",
+   "action": "changed",
+   "slides": [
+    4
+   ],
+   "engine": "40bc8dae9a69",
+   "files": {
+    "01.png": "72da0572c751e6420597fb0583a38599361d0ec56c5f7d737aa7c59a8b437692",
+    "02.png": "247f11e37fb117eade62cb87cc7086090e874c7012282e7853ac0131914a867c",
+    "03.png": "40f40c5c5cc4a728f38466f07efcbd96361911f1ed4621505661b52d55721085",
+    "04.png": "359ee752d2be0fef96147cd2b5cfd6a0d0e331fc9b236820083af37a4b452fea",
+    "05.png": "ded925b6bc84082fc9132001b62422a88111648ee233f25623365cae00212592",
+    "06.png": "4ec3490de4e5c20c380943dc7e49b3ac7eacd8f486d55504ae83475a04f8331c",
+    "07.png": "cc09b707f2c7dc54f1c6d86f98352596f81780c5641a7d665497e870f9e2c619",
+    "08.png": "72ec23cd8c9b4ef26eb9d0fb504535ba41c1b7bcc94ea09c489bc218e261a586"
+   },
+   "blocking": [
+    {
+     "id": "s4-copy-repeat",
+     "slide": 4,
+     "what": "shares it already owns is told twice (slides [2, 4]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s4-copy-desk",
+     "slide": 4,
+     "what": "desk: Replace the dek, which repeats slide 2's point about owned shares; name the parent and its brands. Name the company in the body."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T14:46:45+00:00",
+   "req": "build-20261225-200451-evening-2026-12-21-v4",
+   "attempt": "51800624205.1",
+   "action": "changed",
+   "slides": [
+    4
+   ],
+   "engine": "40bc8dae9a69",
+   "files": {
+    "01.png": "72da0572c751e6420597fb0583a38599361d0ec56c5f7d737aa7c59a8b437692",
+    "02.png": "247f11e37fb117eade62cb87cc7086090e874c7012282e7853ac0131914a867c",
+    "03.png": "40f40c5c5cc4a728f38466f07efcbd96361911f1ed4621505661b52d55721085",
+    "04.png": "6387a7c01675c0d748864531a3c2cfe83e6a7c42fc9f7ab60c286f01703c5f26",
+    "05.png": "ded925b6bc84082fc9132001b62422a88111648ee233f25623365cae00212592",
+    "06.png": "4ec3490de4e5c20c380943dc7e49b3ac7eacd8f486d55504ae83475a04f8331c",
+    "07.png": "cc09b707f2c7dc54f1c6d86f98352596f81780c5641a7d665497e870f9e2c619",
+    "08.png": "72ec23cd8c9b4ef26eb9d0fb504535ba41c1b7bcc94ea09c489bc218e261a586"
+   },
+   "blocking": [
+    {
+     "id": "s4-copy-repeat",
+     "slide": 4,
+     "what": "French parent selling its existing shares is told twice (slides [1, 2, 4]): remove it here and say something new from the slide's facts"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T14:48:07+00:00",
+   "req": "build-20261225-200451-evening-2026-12-21-v4",
+   "attempt": "51800624205.1",
+   "action": "changed",
+   "slides": [
+    4
+   ],
+   "engine": "40bc8dae9a69",
+   "files": {
+    "01.png": "72da0572c751e6420597fb0583a38599361d0ec56c5f7d737aa7c59a8b437692",
+    "02.png": "247f11e37fb117eade62cb87cc7086090e874c7012282e7853ac0131914a867c",
+    "03.png": "40f40c5c5cc4a728f38466f07efcbd96361911f1ed4621505661b52d55721085",
+    "04.png": "b4782ae40c3edd6030ad8655d127265c02496dccca95e8b3f1f4d5a012a9804b",
+    "05.png": "ded925b6bc84082fc9132001b62422a88111648ee233f25623365cae00212592",
+    "06.png": "4ec3490de4e5c20c380943dc7e49b3ac7eacd8f486d55504ae83475a04f8331c",
+    "07.png": "cc09b707f2c7dc54f1c6d86f98352596f81780c5641a7d665497e870f9e2c619",
+    "08.png": "72ec23cd8c9b4ef26eb9d0fb504535ba41c1b7bcc94ea09c489bc218e261a586"
+   },
+   "blocking": []
   }
  ]
 }

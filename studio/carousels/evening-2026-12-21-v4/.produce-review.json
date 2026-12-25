@@ -1,26 +1,22 @@
 {
   "step": "review",
-  "status": "failed",
-  "problems": [
-    "slide 4: ‘Pernod Ricard India applicants would buy the parent’s shares’ — At first read, \"the parent's shares\" sounded like shares in the French parent company. I h",
-    "slides [2, 4]: Parent is selling shares it already owns (offer for sale) told twice",
-    "desk: slide 4: Name whose shares are sold, since \"parent's shares\" reads as French parent stock. Shift the body to what applicants gain."
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 23.4,
-      "rc": 1
+      "seconds": 20.2,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v4/audit.txt": "c37843c64259666d2d2f1c02e6de3cd74e3a033553f50159280490f9842d44c0"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v4/audit.txt": "be769932f549b5a4dc69bf2bfbe843859002bb095755258ff56c8edf2bb148ae"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v4/desk.md": "3ec6e527b33fbcdcb6b93174461a354778fcfafdf0e03654341074218ef04183",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v4/cold-read.json": "696318cfb6948466251119702042981300128f659f27e03a45405881e5b571f0"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v4/desk.md": "da52cb25ffdf32a2c1780d0c1e490405fe5f48d96390d66d9159e86e85370700",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v4/cold-read.json": "7fad479e5754e78a58f93b6e82f79cb1bc2dc6dd9e30bc755bab69bf58e487aa"
   },
-  "at": "2026-12-25T13:46:29+00:00",
-  "req": "build-20261225-185553-evening-2026-12-21-v4",
-  "attempt": "51792205448.1"
+  "at": "2026-12-25T14:48:07+00:00",
+  "req": "build-20261225-200451-evening-2026-12-21-v4",
+  "attempt": "51800624205.1"
 }

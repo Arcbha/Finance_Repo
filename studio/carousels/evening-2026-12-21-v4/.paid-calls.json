@@ -410,15 +410,39 @@
  "recheck-aec1ae08c84b0d8fffcc": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T13:46:07+00:00",
   "req": "build-20261225-185553-evening-2026-12-21-v4",
-  "attempt": "51792205448.1",
+  "attempt": "51792205448.1"
+ },
+ "recheck-0ada0aede69de0d35544": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-25T14:44:50+00:00",
+  "req": "build-20261225-200451-evening-2026-12-21-v4",
+  "attempt": "51800624205.1"
+ },
+ "recheck-030a15c5cf536e935cb8": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-25T14:46:22+00:00",
+  "req": "build-20261225-200451-evening-2026-12-21-v4",
+  "attempt": "51800624205.1"
+ },
+ "recheck-8a7ddfa56c891b85babd": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T14:47:47+00:00",
+  "req": "build-20261225-200451-evening-2026-12-21-v4",
+  "attempt": "51800624205.1",
   "reply": {
    "model": "sonnet",
    "results": [
-    "{\"what\": \"Pernod Ricard India has confidentially filed draft papers for an IPO in which its French parent would sell shares it already owns, reportedly raising up to $1 billion.\", \"why\": \"The slides give no motive for the sale; they explain that it is an offer for sale, so existing shares pass from the parent to successful applicants and the money goes to the parent, not the Indian business.\", \"soWhat\": \"If I apply and get an allotment, I would own existing Pernod Ricard India shares bought from the parent, but the filing is still at draft stage and there are no bidding dates yet.\", \"confusions\": [{\"slide\": 4, \"line\": \"Pernod Ricard India applicants would buy the parent’s shares\", \"why\": \"At first read, \\\"the parent's shares\\\" sounded like shares in the French parent company. I had to read the body and recall the earlier slides to see that it means Pernod Ricard India shares owned by the parent.\"}], \"repeats\": [{\"slides\": [2, 4], \"figure\": \"Parent is selling shares it already owns (offer for sale)\", \"why\": \"Slide 2 already says the parent is selling existing shares in an offer for sale. Slide 4 mostly restates this, adding only that ownership passes to successful applicants, which is what a sale implies.\"}], \"score\": 4}",
-    "{\"desk\":{\"figures\":[],\"fixes\":[{\"slide\":4,\"change\":\"Name whose shares are sold, since \\\"parent's shares\\\" reads as French parent stock. Shift the body to what applicants gain.\",\"set\":{\"headline\":\"Applicants would buy Pernod Ricard India shares from its parent\",\"dek\":\"The parent company owns these shares in the Indian business today.\",\"body\":[\"An IPO allotment would make successful applicants part-owners of that Indian business.\"]}}],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Slide 4's headline can be read as offering shares in the French parent company.\"}}"
+    "{\"what\":\"Pernod Ricard India has confidentially filed draft papers for an IPO in which its French parent would sell shares it already owns, reportedly to collect up to $1 billion.\",\"why\":\"The slides give no reason for the sale beyond showing that it is an offer for sale, so the money would go to the French parent and none to the Indian business.\",\"soWhat\":\"If I apply and get an allotment I would own part of Pernod Ricard India, but I can't apply yet because the bidding dates are still awaited.\",\"confusions\":[],\"repeats\":[],\"score\":5}",
+    "{\"desk\":{\"figures\":[],\"fixes\":[],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 4 prints no figures, its brand claims match pack background, and it no longer repeats the share-sale point.\"}}"
    ],
    "usage": [
     {
@@ -426,10 +450,10 @@
       {
        "tokens": {
         "input": 4,
-        "output": 1865,
+        "output": 1086,
         "cache_read": 0,
-        "cache_write": 6658,
-        "total": 8527
+        "cache_write": 6417,
+        "total": 7507
        },
        "turns": 2,
        "requests": 2,
