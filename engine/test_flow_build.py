@@ -151,6 +151,28 @@ def test_looks_take_turns(monkeypatch, tmp_path):
     assert fb.choose_look("flow-2026-12-24", True) == "B" and fb.choose_look("flow-2026-12-24", False) == "A"
 
 
+def test_a_third_day_of_look_a_goes_to_a_company_look_b_fits(monkeypatch, tmp_path):
+    """flow-2026-12-25 was the third look A in a row: Adani Enterprises' staff band is too thin for look B"""
+    monkeypatch.setattr(fb, "ROOT", tmp_path)
+    monkeypatch.setattr(fb.flow_filing, "known", lambda: {"THIN", "FULL"})
+    monkeypatch.setattr(fb.flow_facts, "choose", lambda *a: [{"symbol": "THIN", "name": "Thin"}, {"symbol": "FULL", "name": "Full"}])
+    full = reel()["filing"]
+    q = full["quarters"][PACK["latest"]]
+    thin = {**full, "quarters": {**full["quarters"], PACK["latest"]: {**q, "staff": 0.01 * q["revenue"]}}}
+    monkeypatch.setattr(fb.flow_facts, "pack", lambda s: {**PACK, "symbol": s})
+    monkeypatch.setattr(fb.flow_filing, "second_source", lambda p: (thin if p["symbol"] == "THIN" else full, ""))
+    ledger = tmp_path / "studio/flowviz/topics.json"
+    ledger.parent.mkdir(parents=True)
+
+    def picked(slug, *looks):
+        fb.wj(ledger, {"posts": [{"slug": f"p{i}", "look": x} for i, x in enumerate(looks)]})
+        return fb.facts(slug)["symbol"]
+    assert picked("flow-2099-01-01-v1", "B", "A") == "THIN"            # a second A day is fine
+    assert picked("flow-2099-01-02-v1", "A", "A") == "FULL"
+    monkeypatch.setattr(fb.flow_filing, "second_source", lambda p: (thin, ""))
+    assert picked("flow-2099-01-03-v1", "A", "A") == "THIN"            # none fits B: still a reel, never the planner
+
+
 # ---- the whole run, with the model calls and the video stood in for
 SLUG = "flow-2099-01-01-v1"
 
