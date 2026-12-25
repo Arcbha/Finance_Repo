@@ -7,6 +7,7 @@ against the facts it stands on. No AI.
   not_close  a price of the trading day called a close, also when the same fact names a second day's close, which used to hide it
   distance   "around 30% below its ₹538 high" beside a close of ₹349.80: 35%, worked out here from the two prices
   forecast   an estimate, a target or a "could" printed as if it had happened
+  quarter    a figure of the second quarter told as the third's, or as another year's
   condition  what a deal still needs ("subject to regulatory approvals, including …"), kept in the source's words and told on a slide
 
   python3 engine/claims.py <slug> [...]     what the checks say about a saved post
@@ -355,6 +356,95 @@ def forecast(s, rows):
     return []
 
 
+# ------------------------------------------------------------------ which quarter a figure is of
+ORDER = {"first": 1, "second": 2, "third": 3, "fourth": 4, "last": 4, "1st": 1, "2nd": 2, "3rd": 3, "4th": 4}
+MONTH = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
+MON = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*"
+FY = r"(?:fy|financial year|fiscal year|fiscal)[ ’']?(?:20)?(\d\d)(?:[-–/](?:20)?(\d\d))?\b"
+QUARTERS = re.compile(
+    rf"(?i)\b(?:(?P<code>[qh][1-4])|(?P<word>first|second|third|fourth|1st|2nd|3rd|4th)[- ](?P<unit>quarter|half)\b)(?:[ ,-]*(?:of |in )?(?:the )?(?:{FY}|(?P<cal>20\d\d)\b(?![-–/])))?"
+    rf"|\b(?P<from>{MON}) ?(?:[-–]|to) ?(?P<to>{MON}) (?P<y1>20\d\d )?(?:quarter|period)\b(?: of (?P<y1b>20\d\d))?"
+    rf"|\b(?P<mon>{MON}) (?P<y2>20\d\d )?quarter\b(?: of (?P<y2b>20\d\d))?"
+    rf"|\bquarter (?:that )?end(?:ed|ing) (?:on |in )?(?:\d{{1,2}} )?(?P<end>{MON})(?: \d{{1,2}}\b,?)?(?: (?P<y3>20\d\d))?")
+OTHER_TIME = re.compile(r"(?i)\b(?:year ago|year earlier|a year before|last year|previous year|previous financial year|year-ago|previous quarter|quarter ago|quarter earlier|preceding quarter|sequential\w*|quarter-on-quarter|same (?:quarter|period))\b")
+
+
+BASE = re.compile(r"(?i)\b(?:from|than|over|against|versus|vs\.?|since|compared (?:with|to))\s+(?:the\s+|its\s+)?$")          # "10% from September quarter levels"
+
+
+def quarters(text):
+    """[(part, {(end month, year or None)})]: "Q2 FY27", "the second quarter", "the September 2026 quarter" and "July to September 2026
+    quarter" as one thing. India's financial year ends in March; a quarter "of 2026", or one with no year, may be the calendar's"""
+    out = []
+    for m in QUARTERS.finditer(str(text or "")):
+        if BASE.search(text[:m.start()]):                # what the figure is measured from, not when it was reached
+            continue
+        if m["code"] or m["word"]:
+            n = int(m["code"][1]) if m["code"] else ORDER[m["word"].lower()]
+            half = (m["code"] or m["unit"])[0].lower() == "h"
+            if half and n > 2:
+                continue
+            fy = next((int(g) for g in (m[5], m[4]) if g), None)            # FY2026-27 is FY27
+            step = 6 if half else 3
+            month = (step * n + 2) % 12 + 1
+            ends = {(month, 2000 + fy - (month > 3))} if fy is not None else {(step * n, int(m["cal"]))} if m["cal"] else {(month, None), (step * n, None)}
+            out.append((("H" if half else "Q") + str(n), ends))
+        else:
+            mon, year = m["to"] or m["mon"] or m["end"], m["y1"] or m["y1b"] or m["y2"] or m["y2b"] or m["y3"]
+            if mon.lower() in ("may", "march") and mon[0].islower():
+                continue
+            out.append(("", {(MONTH[mon[:3].lower()], int(year) if year else None)}))
+    return out
+
+
+def one_quarter(a, b):
+    """can the two be the same quarter? By their number when both have one, else by the month it ends in; a year counts when both give it"""
+    years = lambda p: {y for _, y in p[1] if y}  # noqa: E731
+    apart = years(a) and years(b) and not years(a) & years(b)
+    if a[0] and b[0]:
+        return a[0] == b[0] and not apart
+    return a[0][:1] != "H" and b[0][:1] != "H" and not apart and bool({m for m, _ in a[1]} & {m for m, _ in b[1]})
+
+
+def quarter(text, refs):
+    """a figure told for another quarter than its source gives it: "₹120 crore in the third quarter" for the second. Quarters and years
+    were taken off before figures were compared, so any quarter passed (E-298). The figure's own clause speaks first, then its sentence
+    when that names one quarter; a clause on the year or quarter before is not judged"""
+    from fact_pack import NOT_FIGURES
+
+    def told(t):
+        for sent in SENTENCES.split(t):
+            whole = quarters(sent)
+            for f in fig_meaning.read(sent, NOT_FIGURES):
+                if f["unit"] or f["cur"]:
+                    before = OTHER_TIME.search(f["clause"]) and f["unit"] != "%"
+                    yield f, None if before else quarters(f["clause"]) or (whole if len(whole) == 1 else [])
+
+    theirs = [x for t in refs for x in told(bare(t))]
+    known = [q for t in refs for q in quarters(bare(t))]
+    out = []
+    for f, mine in told(str(text or "")):
+        if not mine or len(mine) != 1:
+            continue
+        same = [q for r, q in theirs if r["unit"] == f["unit"] and fig_meaning.same_number(r["num"], f["num"])]
+        # the source's own quarter for this figure, or, where its sentence names none, any quarter it speaks of
+        if None in same:
+            continue
+        fits = known if any(not q for q in same) else [x for q in same for x in q]
+        if same and fits and not any(one_quarter(mine[0], x) for x in fits):
+            out.append(f"“{f['clause'][:80]}” gives {f['cur']}{f['num']}{f['unit']} to another quarter than its fact does")
+    return out
+
+
+def right_quarter(rows, texts):
+    """a fact whose figure no source of it gives for that quarter is held"""
+    for r in rows:
+        told = [texts[x] for x in dict.fromkeys([*(r.get("verified_in") or []), *(r.get("cited") or [])]) if x in texts]
+        if r.get("status") == "OK" and told and quarters(r.get("text")) and quarter(r["text"], told):
+            r.update(status="HOLD", reason="quarter_not_in_source")
+    return rows
+
+
 def slide(s, rows, pack, fields=("kicker", "title", "heading", "dek", "rows", "items", "bullets", "copy")):
     """[problem] of one slide against the facts it cites (rows) and the whole table (pack)"""
     if not rows:
@@ -362,7 +452,7 @@ def slide(s, rows, pack, fields=("kicker", "title", "heading", "dek", "rows", "i
     refs, every, head, out = [r.get("text") or "" for r in rows] + [str(s.get("fact") or "")], [r.get("text") or "" for r in pack.values()], str(s.get("heading") or ""), []
     for k in fields:
         if text := field_text(s.get(k)):
-            out += [f"{k}: {x}" for x in owner(text, refs, every, head) + not_close(text, refs) + [why for _, why, bad in distance(text, every, head) if bad]]
+            out += [f"{k}: {x}" for x in owner(text, refs, every, head) + not_close(text, refs) + quarter(text, refs) + [why for _, why, bad in distance(text, every, head) if bad]]
     return out + forecast(s, rows)
 
 

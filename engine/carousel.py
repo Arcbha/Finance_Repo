@@ -61,18 +61,36 @@ def slide_word_limit(s):
 LEGAL = re.compile(r"\s+(?:Ltd\.?|Limited|Pvt\.?|Private|\(India\)|India Ltd\.?)$", re.I)
 
 
-def alone(brand):
-    """a pattern for the first word of a company name of ≥ 2 words standing without the second ("Belrise manufacturing margin")"""
-    first, rest = brand.split()[:2]
-    # as the name is written, or in capitals: "drivers rent the battery" is a battery, not Battery Smart (E-168)
-    # "Belrise UK Holdings" is another company with its own full name, not Belrise Industries cut short (test 34, E-225)
-    other = r"(?!(?:\s+[A-Z][\w&]*){0,3}\s+(?:Holdings?|Group|Ltd|Limited|Inc|LLC|LLP|Plc|PLC|GmbH|Pvt|Private)\b)"
-    # "carved out of Vedanta, which split into four" is the parent, a company of its own: code made it "carved out of Vedanta Aluminium"
-    # and the slide said something false (test 48, E-267)
-    parent = "".join(rf"(?<!{x} )" for x in ("carved out of", "demerged from", "split from", "spun off from", "spun out of", "separated from",
-                                             "hived off from", "parent", "parent company"))
-    split = r"(?!(?:['’]s)?,? (?:which |that )?(?:demerge|split|spin-?off|break-?up|restructuring))"
-    return re.compile(rf"\b{parent}(?:{re.escape(first)}|{re.escape(first.upper())})\b{split}(?!['’]?s?\s+(?i:{re.escape(rest)})\b){other}")
+SPLIT = re.compile(r"(?i)\b(?:demerg\w+|split\w*|spin-?offs?|spun|carved|hived|separated|break-?up|restructuring|parent)\b")
+MOVES = re.compile(r"[₹$€£%]|\bper ?cent\b", re.I)
+SENTENCE_END = re.compile(r"(?<=[.!?;])\s+|\n")
+
+
+class alone:
+    """the first word of a company name of ≥ 2 words standing without the second ("Belrise manufacturing margin"), used like a compiled
+    pattern. A parent is a company of its own: "the demerger split Vedanta into four companies" is not Vedanta Aluminium cut short, and
+    code that filled it up told something false (E-267, E-297). It is meant beside a word for the split when the sentence prints no price
+    or percentage; "after the split Vedanta fell 4%" is still asked whose 4% it is"""
+
+    def __init__(self, brand, tail=""):
+        first, rest = brand.split()[:2]
+        # as the name is written, or in capitals: "drivers rent the battery" is a battery, not Battery Smart (E-168)
+        # "Belrise UK Holdings" is another company with its own full name, not Belrise Industries cut short (test 34, E-225)
+        other = r"(?!(?:\s+[A-Z][\w&]*){0,3}\s+(?:Holdings?|Group|Ltd|Limited|Inc|LLC|LLP|Plc|PLC|GmbH|Pvt|Private)\b)"
+        self.name = re.compile(rf"\b(?:{re.escape(first)}|{re.escape(first.upper())})\b(?!['’]?s?\s+(?i:{re.escape(rest)})\b){other}{tail}")
+
+    def finditer(self, text):
+        for m in self.name.finditer(text):
+            start = max((x.end() for x in SENTENCE_END.finditer(text, 0, m.start() + 1) if x.end() <= m.start()), default=0)
+            sent = text[start:min((x.start() for x in SENTENCE_END.finditer(text, m.end())), default=len(text))]
+            if not SPLIT.search(sent) or MOVES.search(sent):
+                yield m
+
+    def sub(self, new, text):
+        out, at = "", 0
+        for m in self.finditer(text):
+            out, at = out + text[at:m.start()] + new(m), m.end()
+        return out + text[at:]
 
 
 def short_names(companies, copy_by, caption):
