@@ -4,8 +4,7 @@
   "CLOSED": 25,
   "DEFERRED": 6,
   "IMPLEMENTED": 6,
-  "REVIEWED": 2,
-  "SUBMITTED": 1,
+  "REVIEWED": 3,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -1481,7 +1480,7 @@
    "title": "Orders for pictures of people do not say that the scene is in India",
    "area": "engine/slide_build.py (clean_art)",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -1489,7 +1488,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T22:03:45+00:00",
-   "updated_at": "2026-12-25T22:03:45+00:00",
+   "updated_at": "2026-12-25T22:05:05+00:00",
    "revision": 1,
    "key": "baeed3c30f46a9b3",
    "files": {},
@@ -1498,6 +1497,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T22:03:45+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-25T22:05:05+00:00",
+     "by": "account-1"
     }
    ]
   },
