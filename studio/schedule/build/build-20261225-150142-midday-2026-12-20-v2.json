@@ -1,12 +1,15 @@
 {
- "slug": "midday-2026-12-20-v2",
- "kind": "midday",
- "note": "Editor's story link: https://www.livemint.com/news/india/lupin-sells-brazilian-arm-medquimica-for-40-million-heres-what-changes-11797745950491.html",
- "added": "2026-12-25T15:01:42+05:30",
- "status": "pending",
- "by": "chat",
- "controller_test": true,
- "controller_redo": "slides",
- "controller_keep": "creative",
- "why": "VALIDATION V1 story 1 of 5, attempt 4 (fresh past-day midday post, unpublished): from the slide words, cover plan kept, after E-316/E-317 (affected group named, no promise or cause the article does not give, reviewer checks causes). Attempts 1-3 failed: facts, facts, dry run; 54,318 tokens. Every later stage rehearsed offline: 12 of 12 passed."
+  "slug": "midday-2026-12-20-v2",
+  "kind": "midday",
+  "note": "Editor's story link: https://www.livemint.com/news/india/lupin-sells-brazilian-arm-medquimica-for-40-million-heres-what-changes-11797745950491.html",
+  "added": "2026-12-25T15:01:42+05:30",
+  "status": "running",
+  "by": "chat",
+  "controller_test": true,
+  "controller_redo": "slides",
+  "controller_keep": "creative",
+  "why": "VALIDATION V1 story 1 of 5, attempt 4 (fresh past-day midday post, unpublished): from the slide words, cover plan kept, after E-316/E-317 (affected group named, no promise or cause the article does not give, reviewer checks causes). Attempts 1-3 failed: facts, facts, dry run; 54,318 tokens. Every later stage rehearsed offline: 12 of 12 passed.",
+  "started": "2026-12-25T15:12:49+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
