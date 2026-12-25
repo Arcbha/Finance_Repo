@@ -1,10 +1,13 @@
 {
- "slug": "evening-2026-12-19-v2",
- "kind": "evening",
- "note": "Editor's story link: https://economictimes.indiatimes.com/markets/stocks/news/patanjali-foods-hits-pause-on-rs-965-crore-buyback-amid-share-price-volatility-board-to-rework-terms/articleshow/136870916.cms",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-26T00:28:29+05:30",
- "status": "pending",
- "why": "RESERVE weekend test 2, attempt 1: Patanjali Foods pauses its buyback, a fresh story. Rehearsed free from facts to done as a saved case (studio/fixtures)."
+  "slug": "evening-2026-12-19-v2",
+  "kind": "evening",
+  "note": "Editor's story link: https://economictimes.indiatimes.com/markets/stocks/news/patanjali-foods-hits-pause-on-rs-965-crore-buyback-amid-share-price-volatility-board-to-rework-terms/articleshow/136870916.cms",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-26T00:28:29+05:30",
+  "status": "running",
+  "why": "RESERVE weekend test 2, attempt 1: Patanjali Foods pauses its buyback, a fresh story. Rehearsed free from facts to done as a saved case (studio/fixtures).",
+  "started": "2026-12-26T01:37:17+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
