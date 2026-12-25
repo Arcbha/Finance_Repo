@@ -3,8 +3,11 @@
   "kind": "evening",
   "note": "Editor's story link: https://economictimes.indiatimes.com/markets/ipos/fpos/absolut-vodka-maker-pernod-ricard-india-confidentially-files-ipo-papers-with-sebi/articleshow/136914500.cms",
   "added": "2026-12-25T20:04:51+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
   "controller_test": true,
-  "why": "VALIDATION V1 story 2 of 5, attempt 3 (fresh past-day evening post, unpublished): nothing made again; the review's open line for slide 4 is printed by code (E-344) and slide 4 gets one look. Attempt 2 reached review (desk PASS on figures, reader 4). 102,457 tokens and $0.197 so far. This exact request was rehearsed free: rehearse.py --redo PASS, picture sources ok, 0 paid."
+  "why": "VALIDATION V1 story 2 of 5, attempt 3 (fresh past-day evening post, unpublished): nothing made again; the review's open line for slide 4 is printed by code (E-344) and slide 4 gets one look. Attempt 2 reached review (desk PASS on figures, reader 4). 102,457 tokens and $0.197 so far. This exact request was rehearsed free: rehearse.py --redo PASS, picture sources ok, 0 paid.",
+  "started": "2026-12-25T20:09:12+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
