@@ -14,6 +14,16 @@
    "key": "0703a1da4c03e6de",
    "reason": "Taken as sent",
    "finding_commit": "615ead887aba0cdb418a8213ac0338daf5bcac54"
+  },
+  {
+   "at": "2026-12-25T19:59:28+00:00",
+   "status": "IMPLEMENTED",
+   "key": "0703a1da4c03e6de",
+   "reason": "Taken as sent",
+   "finding_commit": "549ecd1d9766161d980df7a6bd606f58566bd904",
+   "pr": "688",
+   "commit": "af40b05d",
+   "outcome": "Merged in PR 688; new scorecard to come"
   }
  ]
 }
