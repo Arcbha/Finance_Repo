@@ -1,10 +1,11 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 4,
+  "ACCEPTED": 3,
   "ADAPTED": 1,
   "CLOSED": 25,
   "DEFERRED": 6,
+  "IMPLEMENTED": 1,
   "REVIEWED": 1,
   "WITHDRAWN": 1
  },
@@ -254,15 +255,17 @@
    "title": "A post that was never rendered can be rehearsed to the end",
    "area": "engine/rehearse.py",
    "priority": "P1",
-   "status": "ACCEPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ACCEPTED",
    "reason": "Under test in the thread that owns rehearse.py; not merged yet",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    693
+   ],
+   "outcome": "No paid build has used it yet",
    "related": "A1-20261225-rehearse-later-stages-for-a-post-that-was-never-rendered",
    "submitted_at": "2026-12-25T19:10:17+00:00",
-   "updated_at": "2026-12-25T19:59:46+00:00",
+   "updated_at": "2026-12-25T21:37:55+00:00",
    "revision": 1,
    "key": "47121bd7585c7ee7",
    "files": {
@@ -287,6 +290,11 @@
     {
      "status": "ACCEPTED",
      "at": "2026-12-25T19:59:46+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-25T21:37:55+00:00",
      "by": "account-1"
     }
    ]

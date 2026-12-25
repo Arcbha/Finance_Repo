@@ -14,6 +14,16 @@
    "key": "47121bd7585c7ee7",
    "reason": "Under test in the thread that owns rehearse.py; not merged yet",
    "finding_commit": "0053134308379cd42aa0f902cbf06305ae772d5a"
+  },
+  {
+   "at": "2026-12-25T21:37:55+00:00",
+   "status": "IMPLEMENTED",
+   "key": "47121bd7585c7ee7",
+   "reason": "Taken as sent; error entries E-410 to E-413",
+   "finding_commit": "5370f4f09891089f8b6335c433fda101b832b446",
+   "pr": "693",
+   "commit": "7cf5e92c",
+   "outcome": "No paid build has used it yet"
   }
  ]
 }
