@@ -23,3 +23,26 @@ Why: Figures and dates match the pack; the remaining issues are wording clarity,
 Cold read: FAIL — 7 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-25T21:47:36+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 90d471162a9e870a
+
+
+Why: Figures and dates match the pack, and the earlier review points are settled.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-25T21:49:04+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 7fc7cd70a29c7d6a
+
+- Fix slide 6: Replace the unclear dek, which still reads exactly as the last review flagged it.
+
+Why: Figures and dates are correct, but the dek flagged as unclear last review is unchanged.
+Cold read: PASS
+Voice: PASS
+Verdict: 1 fix

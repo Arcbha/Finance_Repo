@@ -768,6 +768,121 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-19-v2",
+   "kind": "carousel",
+   "title": "Patanjali Foods pauses its ₹965-crore buyback",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2026-12-19-v2/01.mp4",
+     "poster": "studio/previews/carousels/evening-2026-12-19-v2/01.jpg",
+     "full": "studio/carousels/evening-2026-12-19-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-19-v2/02.jpg",
+     "full": "studio/carousels/evening-2026-12-19-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-19-v2/03.jpg",
+     "full": "studio/carousels/evening-2026-12-19-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-19-v2/04.jpg",
+     "full": "studio/carousels/evening-2026-12-19-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-19-v2/05.jpg",
+     "full": "studio/carousels/evening-2026-12-19-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-19-v2/06.jpg",
+     "full": "studio/carousels/evening-2026-12-19-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-19-v2/07.jpg",
+     "full": "studio/carousels/evening-2026-12-19-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-19-v2/08.jpg",
+     "full": "studio/carousels/evening-2026-12-19-v2/out/08.png"
+    }
+   ],
+   "caption": "The Patanjali Foods buyback had a spending limit, but that didn’t mean the company would spend it all.",
+   "rendered": "2026-12-25T21:48:36Z",
+   "created": "2026-12-25T20:08:24Z",
+   "postDate": "2026-12-19",
+   "coverOptions": {
+    "poster": "evening-2026-12-19-v2-cover",
+    "chosen": "a",
+    "why": "Option a tells the whole story in one look: shopping for shares, the large size, the pause and the people waiting. Option c shows the closed budget well but leaves the shareholders out.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The shopping bag on the hook",
+      "idea": "A buyback is a company going shopping for its own shares. Here the enormous shopping bag has been hung up on a hook, and small shareholders sit below it, waiting.",
+      "beats": "Read the pause and its size in the claim, see the giant bag hung up unused, then find the tiny people waiting on the bench.",
+      "src": "studio/posters/evening-2026-12-19-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The purse tied shut",
+      "idea": "The buyback budget is a swollen cloth purse on a steel kitchen scale. It has been measured, but a tied ribbon keeps it closed.",
+      "beats": "See the fat purse on the scale, notice the knot holding it shut, then read who paused what and how large it was.",
+      "src": "studio/posters/evening-2026-12-19-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.5
+     }
+    },
+    "tokens": {
+     "input": 8,
+     "output": 4147,
+     "cache_read": 0,
+     "cache_write": 15716,
+     "total": 19871
+    },
+    "minutes": 0.5,
+    "failovers": 0,
+    "finished": "2026-12-25T21:48:53+00:00",
+    "kind": "evening",
+    "total_pct": 4.0,
+    "runs": 2
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "1 finding(s), by slide → studio/carousels/evening-2026-12-19-v2/review.json",
+    "slide 6 · desk: Replace the unclear dek, which still reads exactly as the last review flagged it.",
+    "desk: slide 6: Replace the unclear dek, which still reads exactly as the last review flagged it."
+   ]
+  },
+  {
    "slug": "postmarket-2026-12-16-v2",
    "kind": "carousel",
    "title": "Bank Nifty drops furthest: 0.79%",
@@ -1103,119 +1218,6 @@
     "Refused: Artwork 60/40",
     "art or engine: Artwork 60/40 · artwork share 30% of the last 10 posts (want ≥ 60%): this post takes a bookmark picture (74 unused; schedule.py art taste/auto/choose → art use)"
    ]
-  },
-  {
-   "slug": "evening-2026-12-19-v2",
-   "kind": "carousel",
-   "title": "Patanjali Foods pauses its ₹965-crore buyback",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "video",
-     "src": "studio/previews/carousels/evening-2026-12-19-v2/01.mp4",
-     "poster": "studio/previews/carousels/evening-2026-12-19-v2/01.jpg",
-     "full": "studio/carousels/evening-2026-12-19-v2/out/01.mp4"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-19-v2/02.jpg",
-     "full": "studio/carousels/evening-2026-12-19-v2/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-19-v2/03.jpg",
-     "full": "studio/carousels/evening-2026-12-19-v2/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-19-v2/04.jpg",
-     "full": "studio/carousels/evening-2026-12-19-v2/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-19-v2/05.jpg",
-     "full": "studio/carousels/evening-2026-12-19-v2/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-19-v2/06.jpg",
-     "full": "studio/carousels/evening-2026-12-19-v2/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-19-v2/07.jpg",
-     "full": "studio/carousels/evening-2026-12-19-v2/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-19-v2/08.jpg",
-     "full": "studio/carousels/evening-2026-12-19-v2/out/08.png"
-    }
-   ],
-   "caption": "The Patanjali Foods buyback had a spending limit, but that didn’t mean the company would spend it all.",
-   "rendered": "2026-12-25T20:22:03Z",
-   "created": "2026-12-25T20:08:24Z",
-   "postDate": "2026-12-19",
-   "coverOptions": {
-    "poster": "evening-2026-12-19-v2-cover",
-    "chosen": "a",
-    "why": "Option a tells the whole story in one look: shopping for shares, the large size, the pause and the people waiting. Option c shows the closed budget well but leaves the shareholders out.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The shopping bag on the hook",
-      "idea": "A buyback is a company going shopping for its own shares. Here the enormous shopping bag has been hung up on a hook, and small shareholders sit below it, waiting.",
-      "beats": "Read the pause and its size in the claim, see the giant bag hung up unused, then find the tiny people waiting on the bench.",
-      "src": "studio/posters/evening-2026-12-19-v2-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The purse tied shut",
-      "idea": "The buyback budget is a swollen cloth purse on a steel kitchen scale. It has been measured, but a tied ribbon keeps it closed.",
-      "beats": "See the fat purse on the scale, notice the knot holding it shut, then read who paused what and how large it was.",
-      "src": "studio/posters/evening-2026-12-19-v2-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: visual freshness",
-    "slides [4, 4]: BSE and NSE through the stock market told twice",
-    "slides [6, 6]: previous close of ₹313 told twice",
-    "reader score 3 < 4"
-   ],
-   "cost": {
-    "session_pct": 4.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 4.0,
-      "weekly_pct": 0.0,
-      "minutes": 2.7
-     }
-    },
-    "tokens": {
-     "input": 10,
-     "output": 21117,
-     "cache_read": 0,
-     "cache_write": 46993,
-     "total": 68120
-    },
-    "minutes": 2.7,
-    "failovers": 0,
-    "finished": "2026-12-25T20:22:37+00:00",
-    "kind": "evening"
-   }
   },
   {
    "slug": "midday-2026-12-19-v2",

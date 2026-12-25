@@ -23,7 +23,7 @@
 HOOK: Patanjali Foods pauses its ₹965-crore buyback
 LOCK-IN (contrast): Its shareholders had a proposed spending limit, not a promise of spending.
 BODY 1 — slides 4 — insight: An open-market price cap limits what the company can pay; it does not fix what a seller receives.
-REHOOK 1: Patanjali Foods intended to buy on BSE and NSE through the stock market.
+REHOOK 1: Patanjali Foods planned to buy through stock exchanges
 BODY 2 — slides 5, 6 — insight: The proposal excluded certain owners, and Friday’s traded price was separate from the company’s proposed terms.
 CLOSING: Revised terms will tell shareholders how much cash the company could spend and on what conditions.
 CTA: Follow The Rupee Magazine to decode revised buyback terms.

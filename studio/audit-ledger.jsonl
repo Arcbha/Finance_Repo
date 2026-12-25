@@ -1309,3 +1309,5 @@
 {"at": "2026-12-25T21:10:17Z", "kind": "carousel", "slug": "postmarket-2026-12-16-v2", "run": 13, "verdict": "FAIL", "spec": "73e0c8ad5fb8", "fails": []}
 {"at": "2026-12-25T21:11:58Z", "kind": "carousel", "slug": "postmarket-2026-12-16-v2", "run": 14, "verdict": "FAIL", "spec": "689f1a5cfd7c", "fails": []}
 {"at": "2026-12-25T21:13:28Z", "kind": "carousel", "slug": "postmarket-2026-12-16-v2", "run": 15, "verdict": "PASS", "spec": "689f1a5cfd7c", "fails": []}
+{"at": "2026-12-25T21:46:58Z", "kind": "carousel", "slug": "evening-2026-12-19-v2", "run": 4, "verdict": "FAIL", "spec": "b39f697c852c", "fails": []}
+{"at": "2026-12-25T21:48:33Z", "kind": "carousel", "slug": "evening-2026-12-19-v2", "run": 5, "verdict": "FAIL", "spec": "345d28cb18cd", "fails": []}
