@@ -6,6 +6,9 @@ name: learnings-check
 on:
   schedule:
     - cron: '41 */3 * * *'
+  push:                           # a change to the tool itself is tried at once
+    branches: [main]
+    paths: ['tools/learnings/**', '.github/workflows/learnings-check.yml']
   workflow_run:
     workflows: [schedule, build-now]
     types: [completed]
