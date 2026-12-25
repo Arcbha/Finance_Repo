@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-a-right-figure-with-one-wrong-word-beside-it-passes",
+ "history": [
+  {
+   "at": "2026-12-25T18:40:10+00:00",
+   "status": "REVIEWED",
+   "key": "9e31c6f06edeec14",
+   "reason": "Sent to the thread: Find the next token and call leaks",
+   "finding_commit": "7c5a657b3b579a51bc17fe130aae0f70676d0092"
+  }
+ ]
+}
