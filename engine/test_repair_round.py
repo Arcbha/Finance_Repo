@@ -1396,3 +1396,13 @@ def test_a_follow_line_nobody_follows_becomes_the_plain_one():
     assert not rr.plain_follow(s, [rr.finding("copy", "reader: “Belrise signs” — who?", 3)], "evening-2026-12-21-v3")
     assert rr.plain_follow(s, [f], "evening-2026-12-21-v3") and s["follow"] == "Follow The Rupee Magazine"
     assert not rr.plain_follow(s, [f], "evening-2026-12-21-v3")
+
+
+def test_a_cover_line_may_use_the_width_its_block_has():
+    """test 51's review (E-303): the clear line was one character over the old one's and refused; the block had room for it"""
+    o = {"claim": {"lines": ["Manappuram", "Finance lends", "against a *moving*", "gold price"], "w": 960, "size": 96}}
+    new = {"claim": ["Manappuram", "Finance lends", "against *gold*", "whose price moves"]}
+    assert rr.cover_patch({"fact": ""}, o, new, [])[0] == new
+    assert "17 characters" in rr.cover_patch({"fact": ""}, o, {"claim": ["Manappuram", "Finance lends", "against *gold*", "whose price keeps moving"]}, [])[1]
+    o["claim"].pop("w")
+    assert "16 characters" in rr.cover_patch({"fact": ""}, o, new, [])[1]

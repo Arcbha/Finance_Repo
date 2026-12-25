@@ -2424,3 +2424,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: an empty balance was waited for like a busy server: about five hours, then the stage failed.
 - Rule: an empty balance is tried again every three hours, for five days. A refused try costs nothing.
 - Check: engine/test_provider_wait.py.
+
+## E-303 · 2026-12-25 · The repair refused the clear cover line for one character
+- Symptom: the first paid review of midday-2026-12-17-v2 asked for a plainer cover. "Against gold whose price moves" was refused, "against gold that moves" went on the cover, and the second review refused that.
+- Cause: a new cover line could hold no more characters than the longest old one, 16, although its block had room for 17 at that size.
+- Rule: a cover line may use the width its block has.
+- Check: engine/test_repair_round.py.
