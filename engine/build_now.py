@@ -128,7 +128,7 @@ def same_ask(p, r, others):
     """the earlier request that already asks for exactly this (the page's button pressed twice), or None. Asked again AFTER the
     first one finished is a new ask; a first one that failed leaves this one to run."""
     for q, e in others:
-        if q == p or q.name >= p.name or e.get("status") in ("failed", "dead"):
+        if q == p or q.name >= p.name or e.get("status") in ("failed", "dead", "thin"):    # a set-aside story leaves a new ask to run
             continue
         if any(e.get(k) != v for k, v in r.items() if k not in VOLATILE) or any(e.get(k) and not r.get(k) for k in CHANGES_THE_ASK):
             continue
@@ -176,6 +176,36 @@ def waiting():
     return [p for _, p in sorted(out, key=lambda x: (x[0], x[1].name))]
 
 
+FIGURE = re.compile(r"(?i)(?:₹|rs\.?|\$|usd|inr)\s?\d|\d[\d,.]*\s?(?:%|per ?cent|crore|cr\b|lakh|billion|million|bn\b|trillion|bps|basis points)")
+
+
+def thin_story(r):
+    """a test build sent with a story link whose page gives too little to build on: the reason, else "". Read free before the run
+    starts, so it never becomes an attempt (midday-2026-12-25-v6: the Mint page gave 65 words and no figure; the build spent its
+    attempt to stop at facts, E-421). Only fresh controller tests whose story was never read; a page that can't be fetched runs as
+    before, and live posts are never held here."""
+    if not r.get("controller_test") or r.get("attempts") or r.get("status", "pending") not in ("pending", "queued"):
+        return ""
+    slug = r.get("slug", "")
+    if (ROOT / "news/inbox" / slug / "article.md").is_file() or (ROOT / "studio/carousels" / slug / "facts.json").is_file():
+        return ""
+    try:
+        sys.path.insert(0, str(ROOT / "engine"))
+        import article
+        url = article.link_of(r.get("note") or "")
+        if not url:
+            return ""
+        d, _ = article.read(url)
+    except Exception:  # noqa: BLE001 — a page we can't read is the build's to judge, as before
+        return ""
+    text = " ".join(d.get("paragraphs") or [])
+    if d.get("words", 0) < article.MIN_WORDS:
+        return f"its page gives {d.get('words', 0)} words of story (fewer than {article.MIN_WORDS})"
+    if not FIGURE.search(text):
+        return f"its page ({d.get('words', 0)} words) holds no money or percentage figure"
+    return ""
+
+
 STUDIO_PROVIDER = "studio"   # the only provider (editor 2026-12-04): Sol coordinates, Opus does poster-artist + colorist, DeepSeek builds
 
 
@@ -215,6 +245,15 @@ def cover_checkpoint(slug):
 
 def prepare():
     pend = waiting()
+    while pend:                 # a thin test story is set aside before it costs an attempt, and the next one runs (E-421)
+        r = json.loads(pend[0].read_text())
+        why = thin_story(r)
+        if not why:
+            break
+        r.update(status="thin", thin_why=why, ended=now())
+        wj(pend[0], r)
+        print(f"THIN {pend[0].stem}: {why} — set aside before any model call; choose another story", file=sys.stderr)
+        pend = pend[1:]
     if not pend:
         print("nothing pending"); sys.exit(0)
     p = pend[0]
