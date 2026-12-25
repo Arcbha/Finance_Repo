@@ -265,6 +265,12 @@ def decide(slug):
     own -= look
     if len(look) > len(files_of(d, old)) // 2:
         return go("full", f"most slides changed ({names})", changed, pictures)
+    if not str((old.get("desk") or {}).get("slide3") or "").strip() and {"01", "03"} <= {Path(f).stem for f in files_of(d, old)}:
+        # the record at the end needs one sentence on slide 3's picture. A look that lost it (test 57) is asked for it here: without it a
+        # post the desk had passed, with two reader remarks left, stopped as failed (E-309)
+        slides = read(d / "carousel.json").get("slides") or []
+        if len(slides) > 2 and slides[2].get("type") != "end":
+            look, own = look | {3}, own - {3}
     return go("changed", f"slides {names} changed since the last look" + (f"; {', '.join(map(str, sorted(own)))} in its own words" if own else "")
               + (f"; facts {', '.join(ids)} are new" if ids else ""), look, pictures, own=own)
 
