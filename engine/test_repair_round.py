@@ -1480,3 +1480,43 @@ def test_a_period_in_plain_months_is_no_lost_figure():
     assert repair.lost_figures(old, "Lenders may grow 3% more slowly in July to September.") == {"27"}     # another quarter
     assert repair.lost_figures(old, "Lenders may grow more slowly in October to December.") == {"3"}
     assert repair.lost_figures("H2 FY27 costs are 27% higher", "Costs are higher in October to March") == {"27"}
+
+
+def test_a_post_with_one_round_behind_it_is_taken_up_too_and_the_rest_gets_one_words_call(post, own, monkeypatch):
+    """gold loans: the last line was written, refused by a rule fixed since, and no later request printed it (E-340)"""
+    finished(post, body=["Each old share is a smaller part of the company now."])
+    rr.after_failure(SLUG, "review")
+    finished(post, body=["Each old share is a smaller part of the firm now."])
+    rec = json.loads((post.d / "cold-read.json").read_text())
+    rec["confusions"] = [*(rec.get("confusions") or []), {"slide": 3, "line": words(post)[2]["dek"], "why": "the term is not explained"}]
+    (post.d / "cold-read.json").write_text(json.dumps({**rec, "recheck": {"slides": [2]}}))
+    monkeypatch.setenv("REQ", "build-2")
+    before = len(post.asked)
+    post.answer = {"3": {"set": {"dek": "For Capri shareholders, the price of each new share was ₹220."}}}
+    assert rr.take_up(post.d)
+    got = rr.after_failure(SLUG, "review")
+    assert got["retry"] and words(post)[1]["copy"] == ["Each old share is a smaller part of the firm now."]
+    assert len(post.asked) == before + 1
+
+
+def test_the_follow_slide_takes_whole_sentences_that_fit():
+    """25 words on a slide of 24 took the round's other repairs back too (midday-2026-12-20-v2, E-341)"""
+    end = {"type": "end", "line": "Follow The Rupee Magazine as we track drugmakers' deals."}
+    said = "Indian pharma investors can watch for clearance from Brazil's antitrust body. Lupin Ltd awaits that approval."
+    assert rr.on_follow_slide(end, said) == "Indian pharma investors can watch for clearance from Brazil's antitrust body."
+    assert rr.on_follow_slide(end, "Bond buyers can watch the next auction. It is near.") == "Bond buyers can watch the next auction. It is near."
+    long = "One sentence that is far too long for the slide stays as it is because cutting it in the middle would print half a thought to readers."
+    assert rr.on_follow_slide(end, long) == long
+
+
+@pytest.mark.parametrize("headline, lines", [
+    ("Lupin Ltd agrees $40 million Brazil unit sale", ["Lupin Ltd agrees", "$40 million", "Brazil unit *sale*"]),
+    ("Lupin Ltd agrees to leave Brazil", None),                                       # the accent word is gone: the words call decides
+    ("Lupin Ltd agrees a sale of its whole Brazilian medicines manufacturing and distribution subsidiary there", None),       # no room
+])
+def test_the_reviews_own_headline_is_set_in_the_covers_seat(tmp_path, headline, lines):
+    (tmp_path / "cold-read.json").write_text(json.dumps({"desk": {"clearer": [{"slide": 1, "set": {"headline": headline}}]}}))
+    o = {"claim": {"lines": ["Lupin Ltd agrees", "$40 million", "Brazil *sale*"], "x": 60, "y": 222, "w": 960, "size": 96},
+         "dek": {"lines": ["Part is paid upfront."], "x": 60, "y": 546, "w": 960, "size": 44}}
+    got = rr.cover_own_words(tmp_path, o)
+    assert (" ".join(got["claim"]) == " ".join(lines)) if lines else got == {}

@@ -1225,3 +1225,6 @@
 {"at": "2026-12-25T11:20:41Z", "kind": "loop", "slug": "midday-2026-12-20-v2-cover", "run": 2, "verdict": "PASS", "spec": "33fe2e960fb8", "fails": []}
 {"at": "2026-12-25T11:21:41Z", "kind": "carousel", "slug": "midday-2026-12-20-v2", "run": 6, "verdict": "FAIL", "spec": "5124cf19145a", "fails": []}
 {"at": "2026-12-25T11:22:50Z", "kind": "carousel", "slug": "midday-2026-12-20-v2", "run": 7, "verdict": "FAIL", "spec": "eca9c1308b62", "fails": []}
+{"at": "2026-12-25T11:54:07Z", "kind": "poster", "slug": "midday-2026-12-20-v2-cover", "run": 2, "verdict": "PASS", "spec": "7772d757a00f", "fails": []}
+{"at": "2026-12-25T11:54:51Z", "kind": "loop", "slug": "midday-2026-12-20-v2-cover", "run": 3, "verdict": "PASS", "spec": "3656532f342c", "fails": []}
+{"at": "2026-12-25T11:55:42Z", "kind": "carousel", "slug": "midday-2026-12-20-v2", "run": 8, "verdict": "FAIL", "spec": "2dd5f82462bf", "fails": []}

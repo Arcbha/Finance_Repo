@@ -32,21 +32,21 @@
       "main": {
         "session_pct": 1.0,
         "weekly_pct": 0.0,
-        "minutes": 0.4
+        "minutes": 0.3
       }
     },
     "tokens": {
       "input": 4,
-      "output": 2708,
+      "output": 2252,
       "cache_read": 0,
-      "cache_write": 7771,
-      "total": 10483
+      "cache_write": 7820,
+      "total": 10076
     },
-    "minutes": 0.4,
+    "minutes": 0.3,
     "failovers": 0,
-    "finished": "2026-12-25T11:23:19+00:00",
+    "finished": "2026-12-25T11:56:05+00:00",
     "kind": "midday",
-    "total_pct": 4.0,
-    "runs": 3
+    "total_pct": 5.0,
+    "runs": 4
   }
 }

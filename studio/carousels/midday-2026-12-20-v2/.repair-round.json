@@ -1,29 +1,30 @@
 {
- "at": "2026-12-25T11:22:53+00:00",
- "req": "build-20261225-163741-midday-2026-12-20-v2",
- "attempt": "51776331405.1",
- "asked": true,
+ "at": "2026-12-25T11:55:45+00:00",
+ "req": "build-20261225-171242-midday-2026-12-20-v2",
+ "attempt": "51780459668.1",
+ "asked": false,
  "stages": {
   "review": {
    "status": "done",
    "second": true,
    "open": 2,
    "fixed": [
-    "slide 2: copy rewritten in the review's own words",
-    "slide 8: dek rewritten in the review's own words"
+    "slide 5: copy rewritten in the review's own words",
+    "slide 8: dek rewritten in the review's own words",
+    "slide 1: cover claim: “Lupin Ltd agrees $40 million Brazil sale” → “Lupin Ltd agrees $40 million Brazil unit sale”"
    ],
    "left": [],
    "asked": false,
    "retry": true,
    "seen": {
     "01.mp4": "53b66de985a360dd8fe9a2f8babdf506615f6cd7d1bb962e9f207be3e863b85b",
-    "02.png": "0f3c6c24f81e1e2b8dda6229c26f4f375c8bf8f5af53990b11586e98da8b42fc",
+    "02.png": "b19da8cc022f27ffca855d4b987a90d06dc2171a98ec88e1075a7545668e840f",
     "03.png": "d58d04fce80b178a8e31794b96e990d7b4ba363a85e8e3174055fe7463a5911d",
     "04.png": "fd508485658a12f80d88f9fbfa2936cd1e50735c0e9ae6f0436414d8e46f9e5c",
     "05.png": "6ccfbfa41f6c0d2eb53b725d372ce40f7776a679ae89ee9bae9a9ea7cc347bac",
     "06.png": "cdb6cbbd3ecd7d61616d5acf57b575942e8a608444ecaad25e0a4b6383d08606",
     "07.png": "8770b1759e07adc3c32ec630f44b0881bece782eebe5f86178fca4901698c438",
-    "08.png": "e14b6f3f0bdc2e7de6f76c65e176a0a39000652d448255b7f90354186e5f06f1"
+    "08.png": "dd19ceeae224fb892bb8dad910f030029e996343eeb3324c1895b29c7b6a6eb6"
    },
    "pictures": []
   }
