@@ -4,9 +4,9 @@
   "ACCEPTED": 1,
   "ADAPTED": 4,
   "CLOSED": 2,
-  "DEFERRED": 3,
+  "DEFERRED": 4,
   "IMPLEMENTED": 1,
-  "REVIEWED": 5,
+  "REVIEWED": 4,
   "SUBMITTED": 2,
   "VERIFIED": 1,
   "WITHDRAWN": 1
@@ -623,15 +623,15 @@
    "title": "Six settings and two scripts that nothing in the engine uses",
    "area": "studio/model-routing.json",
    "priority": "P3",
-   "status": "REVIEWED",
+   "status": "DEFERRED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "DEFERRED",
+   "reason": "Deferred until the validation window V1 ends: the switches live in model-routing.json beside the validation lists that tonight's builds read, and S1 (one profile per edition) will remove phase lists then anyway. Before deletion we check RM Inbox reads none of the six names, as the finding asks.",
    "prs": [],
    "outcome": null,
    "related": "A1-20261225-inventory-of-dead-switches-and-tools-only-scripts",
    "submitted_at": "2026-12-25T18:53:05+00:00",
-   "updated_at": "2026-12-25T19:00:38+00:00",
+   "updated_at": "2026-12-25T19:00:51+00:00",
    "revision": 1,
    "key": "8a193b52f09080bd",
    "files": {
@@ -655,6 +655,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-25T19:00:38+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "DEFERRED",
+     "at": "2026-12-25T19:00:51+00:00",
      "by": "account-1"
     }
    ]

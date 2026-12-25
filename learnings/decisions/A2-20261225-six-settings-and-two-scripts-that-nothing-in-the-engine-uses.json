@@ -7,6 +7,15 @@
    "key": "8a193b52f09080bd",
    "reason": "Sent to the thread: Optimise Sol, Sonnet and Opus usage",
    "finding_commit": "7e556fea13130e8fa619668688e2a5f5d9e8bd9a"
+  },
+  {
+   "at": "2026-12-25T19:00:51+00:00",
+   "status": "DEFERRED",
+   "key": "8a193b52f09080bd",
+   "reason": "Deferred until the validation window V1 ends: the switches live in model-routing.json beside the validation lists that tonight's builds read, and S1 (one profile per edition) will remove phase lists then anyway. Before deletion we check RM Inbox reads none of the six names, as the finding asks.",
+   "finding_commit": "2cbecdd00e1bce1b6b49d296b7f7bdde5d5d4fe4",
+   "overlap": "backlog S1 and S5",
+   "revisit": "2026-12-28"
   }
  ]
 }
