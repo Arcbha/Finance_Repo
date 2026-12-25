@@ -2733,3 +2733,8 @@ look A was all that was left.
 - Symptom: Lupin's seventh attempt. The look at slide 1 got the other slides as words, the follow slide's `heading` among them, which prints nowhere. It was read as a third telling of the Brazil affiliate. Gold loans stopped the same evening on "For gold borrowers, …" in the review's own line, and its cover kept "Overweight" after a words call that was only told the reader did not know it.
 - Rule: a look gets the follow slide as printed (`line`, `cta`); what stands in its hidden heading alone is no repeat, and the review's headline for it is not set. Any group the review opens with goes inside the sentence. A term the reader did not know goes to the writer with the glossary's plain words.
 - Check: engine/test_never_shown.py, engine/test_for_group.py.
+
+## E-343 · 2026-12-25 · Clearer cover words were written, then taken back because the picture had moved 12 px
+- Symptom: gold loans (midday-2026-12-17-v2) finished needs-repair on "rating to Neutral". The writer had answered "no longer expecting it to beat its peers", and the cover was rebuilt with it. The builder found the new words needed 96 px of room, not 108, and moved the picture. The bought clip no longer matched its frame, so the cover went back to the old words.
+- Rule: a cover rebuilt with new words keeps its picture where the finished page has it, as long as every line still stands on calm ground there. Only then is another place tried.
+- Check: engine/test_cover_build.py (`test_new_words_leave_the_picture_where_its_clip_was_filmed`).

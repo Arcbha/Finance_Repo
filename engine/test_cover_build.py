@@ -65,6 +65,34 @@ class CoverBuild(unittest.TestCase):
         self.assertIn("scaleY(-1)", html)                                # the sky above goes on in its own pixels
         self.assertIn(f'top:{o["art"]["shift"]}px', html)
 
+    def test_new_words_leave_the_picture_where_its_clip_was_filmed(self):
+        """shorter words would do with less room: the picture stays, so the bought clip still fits it (midday-2026-12-17-v2, E-343)"""
+        import copy
+        import tempfile
+        from pathlib import Path
+        first, im = self.balloon(554)
+        plain = copy.deepcopy(first)
+        cover_build.settle(first, im, COLOR)
+        was = first["art"]["shift"]
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            self.assertEqual(cover_build.standing(d, "x.png"), 0)
+            (d / "poster.html").write_text(cover_build.page(first, COLOR, "x.png", "t"))
+            self.assertEqual((cover_build.standing(d, "x.png"), cover_build.standing(d, "another.png")), (was, 0))
+        shorter = copy.deepcopy(plain)
+        shorter["dek"].update(lines=["Nifty closed down 0.38%."])
+        free = copy.deepcopy(shorter)
+        cover_build.settle(free, im, COLOR)
+        self.assertLess(free["art"].get("shift") or 0, was)               # what moved the picture away from its clip
+        shorter["art"] = {**(shorter.get("art") or {}), "shift": was}
+        cover_build.settle(shorter, im, COLOR)
+        self.assertEqual(shorter["art"]["shift"], was)
+        self.assertFalse(any(shorter[k].get("plate") for k in ("label", "claim", "dek")))
+        longer = copy.deepcopy(plain)                                     # words that no longer clear it there still find their place
+        longer["art"] = {**(longer.get("art") or {}), "shift": 12}
+        cover_build.settle(longer, im, COLOR)
+        self.assertEqual(longer["art"]["shift"], was)
+
     def test_a_subject_that_fills_the_frame_keeps_the_plate(self):
         o, im = self.balloon(250)
         was = [o[k]["y"] for k in ("label", "claim", "dek")]
