@@ -53,7 +53,7 @@ does not lower confidence. No token saving is claimed for any patch.
 
 | ID | Finding | Decision | Evidence / test | PR | Remaining risk |
 |---|---|---|---|---|---|
-| B1 / Patch 06 | PR 617 puts another company's % on a true line (Vedanta vs Vedanta Aluminium Metal); "more than 30%" rewritten | accept the fault: reproduced on cc52b007 (12% → "about 33%", set_right writes it into the heading); fix owned by the leaks thread, which found it general (any shared word: Tata Motors / Tata Motors Passenger Vehicles) | own_prices.py, test_own_prices_owner | leaks thread PR, pending | builds held until merged |
+| B1 / Patch 06 | PR 617 puts another company's % on a true line (Vedanta vs Vedanta Aluminium Metal); "more than 30%" rewritten | ADAPT (leaks thread): fault reproduced on cc52b007; the patch still let a short form match (fails 10 of 11 cases: Tata Motors / Tata Motors Passenger Vehicles, HDFC Life / HDFC Bank, Reliance Industries / Reliance Power) and kept two rules; replaced by one function for claims.py and fact_pack.py, whole names only, unclear = unchanged, "more than N%" true when more, and the figure-owner check closed | R63, 3 of the patch's 4 tests (the 4th, a short form corrected from another company's price, refused on purpose) | 620 (E-295) | builds held until merged; 624 merges after it |
 | A1 / 01 | audit says two sources for one-article facts | accept | test_source_count | 624 | low |
 | A2 / 02 | close beside a second date unchecked | accept | test_close_second_date | 624 | low |
 | A3 / 03 | figure under the wrong company (fact vs article) | accept; complements PR 617 (slide vs fact) | test_owner_holes; altered facts 343 → 142 of 1,209 | 624 | may hold a true fact; watch HOLD/DROPPED in 3 builds |
