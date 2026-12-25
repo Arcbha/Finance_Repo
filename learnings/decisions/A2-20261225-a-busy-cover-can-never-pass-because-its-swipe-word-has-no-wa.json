@@ -7,6 +7,15 @@
    "key": "e44454ef83b78c0f",
    "reason": "Sent to the thread: Cut midday and evening post costs",
    "finding_commit": "dae4d6fb2a7efd061eefccb28eefb9050bb89d3f"
+  },
+  {
+   "at": "2026-12-25T20:25:27+00:00",
+   "status": "ADAPTED",
+   "key": "e44454ef83b78c0f",
+   "reason": "Same cause found and fixed independently before the finding arrived: when the best approved ink on the cover's foot reads below 3:1, swipe is set false, in autofix.py and slide_fields.py (E-399).",
+   "finding_commit": "6d86740808101f8c7cf939bfed2eab079b36cbca",
+   "reproduced": "yes",
+   "pr": "691"
   }
  ]
 }
