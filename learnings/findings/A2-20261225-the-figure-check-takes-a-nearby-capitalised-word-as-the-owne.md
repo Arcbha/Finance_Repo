@@ -4,40 +4,53 @@ title: The figure check takes a nearby capitalised word as the owner
 area: engine/fig_meaning.py
 severity: P1
 category: reliability and financial accuracy
-main_commit: 288d2650
+main_commit: e9aec78e
 status: open
 created: 2026-12-25T18:04:38+00:00
-updated: 2026-12-25T18:06:07+00:00
-revision: 2
+updated: 2026-12-25T19:01:42+00:00
+revision: 3
+related: A1-20261225-company-owner-check-from-one-list-of-entities-per-article
 ---
+Revision 3, with a tested patch. Answers the assignment A1-20261225-company-owner-check-from-one-list-of-entities-per-article.
+
 ## Problem
-`fig_meaning` decides whose figure it is from nearby capitalised words. This fails in both directions: true facts are dropped, and some facts given to the wrong owner pass.
+`fig_meaning` decides whose figure it is from nearby capitalised words. True facts are dropped, and some facts given to the wrong owner pass.
 
-- **Affected posts (true facts refused):** evening-2026-12-21-v3 F03; midday-2026-12-19-v2 F08; postmarket-2026-12-16-v2 F07, F08, F09, F19, F20, F21; premarket-2026-12-18-v2 F10; premarket-2026-12-24 F11, F14; others are listed by the benchmark.
-- **Affected modules:** `fig_meaning.names`, `named_clauses`, `match`; `fact_pack.check`.
+- **Affected posts (true facts refused):** postmarket-2026-12-16-v2 F08, F09, F19, F20, F21; midday-2026-12-19-v2 F08; evening-2026-12-21-v3 F03; premarket-2026-12-18-v2 F10; premarket-2026-12-24-v2 F02; premarket-2026-12-24 F11, F14; premarket-2026-12-23-v9 F07, F08 (a different check, see Risks).
+- **Affected modules:** `fig_meaning.backs`, `fact_pack.check`.
 ## Evidence
-**Actual saved inputs.** 191 saved facts in 16 posts were rechecked against their own saved articles. 13 are refused although one cited article prints every figure in them.
+**Inputs.** Actual saved facts and articles of 16 posts. The wrong owners are synthetic: the opening name of an accepted fact is replaced by another name from its own articles. I have seen no wrong owner in a saved post.
 
-| Fact | Word taken as the owner |
-|---|---|
-| Indian Railways freight loading (F07) | "April-November" |
-| Shukra Medtech (F19) | "Further" |
-| Bajaj Healthcare profit after tax (F21) | "Profit" |
+| On main e9aec78e | Before | After |
+|---|---|---|
+| True facts refused though one article prints every figure | 13 of 191 | 10 of 191 |
+| Wrong owners accepted, cases used while writing | 18 of 88 | 5 of 91 |
+| Wrong owners accepted, cases kept aside | 167 of 865 | 83 of 865 |
 
-**Altered inputs (synthetic change to actual facts).** The opening name of accepted facts was replaced by another name from the same article. 18 of 88 altered facts were still accepted. 4 of those are the same owner or neutral ("Reserve Bank" for "RBI"), so 14 are wrong. Examples: Honasa Consumer's ₹73.24 crore profit accepted for "The Derma Co"; Belrise's ₹900 crore purchase accepted for "Gaurav Sharma". I have not seen a wrong owner in a saved post.
+Three of the 5 name the same owner ("Anil Agarwal-led" for Vedanta Aluminium). Some of the 865 are harmless or odd swaps, so read them as a comparison, not an error rate.
 ## Root cause
-A capital letter is treated as a name. The check has no list of the entities in the article, and it does not know which one is the subject of the clause.
+1. **A plain bug, worth merging alone.** `subject_near` looks for `fig[2]`, the currency sign, where the number is `fig[3]`. For most facts it searches for nothing and always agrees. Changing that one index takes the 18 to 13 and refuses no true fact.
+2. A capital letter is read as a name: "Profit after tax", "Further, the board".
+3. One shared word is enough. India, Sebi or a partner lets a figure through under another name.
 ## Reproduction
-From the repository root run `python3 true_facts_refused.py` and `python3 altered_owner.py` (both in the benchmarks folder). No paid call.
+From the repository root: `python3 true_facts_refused.py`, `python3 altered_owner.py`, `python3 altered_owner_unseen.py`. The regression test is `test_a2_figure_owner.py`; copy it to `engine/`. No paid call.
 ## Recommendation
-Build one list of entities per article once (companies, indices, countries, regulators, with their short names), and use it for owner matching. A word outside the list can neither own a figure nor clear one. If a clause names no entity, use the article's subject. Accept a change only if both benchmarks improve or hold.
+Apply `4-figure-owner.diff`. The class `Entities` reads each article once:
 
-**Do not just add words to the ignore list.** I tried this with 4,045 ordinary words taken from the saved articles. It recovered 2 true facts and let 14 new altered ones through, so I do not propose it and attach no patch.
+- A capital counts as a name only where the sentence is already running, or where no article of the post writes the word small.
+- A sentence that prints the fact's first figure must be about whoever the fact opens with. "The company" and "its" go back to the names just before, or to the one the article is mostly about.
+- "HDFC Bank" is not "HDFC Life". "Vedanta" still matches "Vedanta Aluminium".
+- An article that prints the figure nowhere readable falls back to today's answer.
+
+It replaces `subject_near`. No ignore list was extended. It has one short list of places, whose names do not count as the owner when the fact names anyone else.
 ## Expected improvement
-Target: refusals from 13 of 191 to 5 or fewer, and wrong owners from 14 of 88 to 5 or fewer. These are targets, not measurements. Fewer dropped facts should also mean fewer stops for "not enough facts"; token saving not measured.
+**Measured offline:** the table above. **Not measured:** tokens, and how often a live story stops for a fact refused this way.
 ## Risks
-A company missing from the list would be refused, so an unknown name must fall back to today's behaviour. Subsidiaries and parents need separate entries.
+- **Two acceptance points are not met.** The target of 5 true facts refused is missed: 10 remain. And 5 of the 865 unseen altered facts pass that were refused before: a period for Honasa (twice), its brand Mamaearth, and two central banks for "Swiss". They are listed in `ownership_results.json`.
+- Of the 10 left, 2 are held by the check for facts without figures, and evening-2026-12-21-v3 F03 may be right to refuse: the article gives the figure to the unit, the fact to its parent.
+- In a very short article a person named just before "the company" can still pass as the owner.
+- I tuned on the first two rows, so trust the third row most.
 ## Offline test results
-Benchmarks run on the PR 677 branch (head 1597635d). The refusal count is the same 13 on main 288d2650. No fix tested successfully yet.
+13 new cases. Six fail on main and all pass with the patch. True facts newly refused: none. Full engine suite on e9aec78e: 1,754 passed, 3 skipped, 1 failed. The one failure, `test_cover_spacing_catches_overlap`, comes from linked folders in my copy and is there without the patch.
 ## Related
-E-220, E-236, E-237, E-262, E-322, E-370.
+E-220, E-236, E-237, E-262, E-322, E-370. Works beside "A right figure with one wrong word beside it passes"; both change `fact_pack.check` in different places.

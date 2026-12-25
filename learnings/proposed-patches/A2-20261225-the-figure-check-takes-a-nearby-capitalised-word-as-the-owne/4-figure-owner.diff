@@ -1,0 +1,171 @@
+diff -ru a/engine/fact_pack.py b/engine/fact_pack.py
+--- a/engine/fact_pack.py	2026-12-25 18:52:54.016045951 +0000
++++ b/engine/fact_pack.py	2026-12-25 18:52:54.018414667 +0000
+@@ -674,7 +674,7 @@
+         figs = norm_figs(f.get("text", ""))
+         # a source backs the row only if it says the same thing: sign, unit, currency, direction and whose figure it is
+         # (2026-12-18 review: "+5%" was accepted when both sources printed "−5%")
+-        backing = [sid for sid, t in texts.items() if figs and fig_meaning.backs(f.get("text", ""), t, NOT_FIGURES)]
++        backing = [sid for sid, t in texts.items() if figs and fig_meaning.backs(f.get("text", ""), t, NOT_FIGURES, texts.values())]
+         cited = list(dict.fromkeys(s for s in f.get("sources") or [] if s in texts))
+         backing = [sid for sid in backing if not swapped(f.get("text", ""), texts[sid])]       # right price, wrong seller
+         # one article often gives the figure and another the day ("announced on Friday"): any source the row cites may carry the date
+diff -ru a/engine/fig_meaning.py b/engine/fig_meaning.py
+--- a/engine/fig_meaning.py	2026-12-25 18:52:54.015882205 +0000
++++ b/engine/fig_meaning.py	2026-12-25 18:52:54.018167185 +0000
+@@ -8,6 +8,8 @@
+ says the same thing), slide_build (only the slide's cited facts) and repair.meaning_problem.
+ """
+ import re
++from collections import Counter
++from functools import lru_cache
+ 
+ FIG = re.compile(r"([+\-−–]?)\s?([₹$€£]?)\s?(\d[\d,]*(?:\.\d+)?)\s?(%|bps|cr\b|crore|lakh|bn\b|billion|mn\b|million|x\b|pts|points|"
+                  r"tn\b|trillion)?", re.I)
+@@ -355,25 +357,113 @@
+            {m[1] for m in re.finditer(rf"\b{BROKER} (?:the )?([A-Z][\w&-]+)", source_text)}
+ 
+ 
++PERIOD_MONTHS = "January February March April May June July August September October November December".split()
++WORDS = re.compile(r"(?<![\w-])(?!(?:the|and|but|while|that|which|with|from|its|has|have|was|were|after|this|also|for)\b)[a-z]{3,}")
++REFERS = re.compile(r"(?i)\b(?:it|its|they|their|the (?:company|firm|group|bank|lender|brokerage|strategists|analysts|stock|railways?|board)(?:['’]s)?)\b")
+ SUBJECT = re.compile(r"(?:The |In [\w ,-]+, |For [\w ]+, )?((?:[A-Z][\w&.’'-]*\s?)+)")
+ NEAR = 600                      # letters of the source on each side of the figure
+ 
+ 
+-def subject_near(fact_text, source_text, skip=None):
+-    """whom the fact opens with is named in the article's title or near the fact's first figure. A name the two share further along
+-    ("AMD … its Nvidia rival") let a figure pass under another company's name"""
+-    who = SUBJECT.match(fact_text)
+-    who = canon(names(who[1].strip() + " x"), who[1]) if who else set()
+-    fig = FIG.search(skip.sub(" ", fact_text) if skip else fact_text)
+-    if not who or not fig:
+-        return True
+-    title = source_text.split("\n", 1)[0] if source_text.startswith("# ") else ""
+-    at = [m.start() for m in re.finditer(r"(?<![\d.])" + re.escape(fig[2].rstrip(".")), source_text)]
+-    places = (f"{title} x {source_text[max(0, k - NEAR):k + NEAR]}" for k in at)
+-    return not at or any(who & canon(names(x), x) for x in places)
++# ---- the entities of one article, read once and used for every figure's owner ----
++CAPITAL = re.compile(r"(?<![\w&.'’-])[A-Z][a-z]{2,}(?![\w&])")
++MONTHS_RUN = re.compile(rf"\b(?:{'|'.join(PERIOD_MONTHS)})\s?[-–]\s?(?:{'|'.join(PERIOD_MONTHS)})\b")
++PLACES = {"india", "china", "japan", "switzerland", "russia", "europe", "us", "asia", "asian", "global"}
++
++
++class Entities:
++    """who one article names, read once from the article itself: a capital counts as a name where a sentence is already running, or where
++    no article of the post writes the word small ("Further, the board …", "Profit after tax …" name nobody). `articles`: the post's other
++    articles, as evidence only"""
++
++    def __init__(self, source_text, articles=()):
++        self.small = set(re.findall(r"(?<![\w-])[a-z]{3,}(?![\w-])", "\n".join([source_text, *map(str, articles)])))
++        self.running = {m[1] for m in re.finditer(r"(?<=[a-z,] )([A-Z][a-z]{2,})(?![\w&])", source_text)}
++        self.text = self.plain(source_text)
++        m = re.match(r"# (\w{3,})\b", self.text)
++        self.matter = m[1].lower() if m and m[1].lower() in self.small and m[1] not in self.running else ""
++        self.sentences = self.owners()
++
++    def plain(self, text):
++        """the text with small letters where a capital names nobody"""
++        text = MONTHS_RUN.sub(lambda m: m[0].lower(), text)
++        return CAPITAL.sub(lambda m: m[0].lower() if m[0] not in self.running and m[0].lower() in self.small
++                           and not re.match(r"['’]?s? [A-Z]", text[m.end():]) else m[0], text)
++
++    def owners(self):
++        """[(sentence, its own names, whom it may go on about)]. A sentence that names nobody, or says "the company" or "its", goes on about
++        the ones just named or the one the article is mostly about ("… followed the company's announcement that it had agreed to buy …")"""
++        rows = [(x, canon(names(VENUE.sub("", x)), x)) for x in SENTENCE.split(self.text) if x.strip()]
++        seen = Counter(n for _, own in rows for n in own - PLACES - VENUES)
++        most = max(seen.values(), default=0)
++        about = {n for n, k in seen.items() if k >= max(3, .6 * most)} | (rows[0][1] if self.text.startswith("# ") else set())
++        self.common = about | {self.matter}
++        main = {n for n in rows[0][1] if seen[n] >= .6 * most} if self.text.startswith("# ") else set()
++        # "Queries sent to the ministry …": a word that only ever opens a sentence, once, may be no name at all
++        sure = {n for n, k in seen.items() if k > 1} | canon(self.running) | canon({w for m in re.finditer(r"(?:[A-Z][\w&.-]+ )+[A-Z][\w&.-]+", self.text) for w in names(m[0])})
++        out = []
++        for k, (sent, own) in enumerate(rows):
++            back = not own - PLACES or REFERS.search(sent)
++            last = next((n & sure for _, n in reversed(rows[:k]) if n & sure), set())
++            near, room = set(about), NEAR
++            for x, n in reversed(rows[:k]):
++                near, room = near | n, room - len(x)
++                if room < 0:
++                    break
++            out.append((sent, own, near - VENUES if back else set(), last or main if not own - PLACES else set()))
++        return out
++
++    def subject(self, fact_text):
++        """the names a fact opens with; a place counts only when it is all there is"""
++        m = SUBJECT.match(fact_text)
++        who = canon(names(m[1].strip() + " x"), m[1]) if m else set()
++        return who - PLACES or who
++
++    def about(self, who, row):
++        return bool(who & (row[1] | row[2])) and not self.sister(who, row) or self.printed(who & self.common, row[0])
++
++    def sister(self, who, row):
++        """another company of the same house: "HDFC Bank" is no "HDFC Life", though "Vedanta" may be short for "Vedanta Aluminium"."""
++        shared, left = who & row[1], who - row[1] - row[2]
++        runs = [canon(names(m[0])) for m in re.finditer(r"[A-Z][\w&.-]+(?: [A-Z][\w&.-]+)+", row[0])]
++        runs = [r for r in runs if r & shared]
++        return bool(shared and left and runs) and all(r - who for r in runs) and not any(re.search(rf"\b{re.escape(w)}(?!\w| [A-Z])", row[0], re.I) for w in shared)
++
++    @staticmethod
++    def printed(who, sent):
++        """the sentence has the name in small letters: "the railways", or gold"""
++        return any(re.search(rf"(?i)(?<![\w-]){re.escape(w)}s?(?![\w-])", sent) for w in who)
++
++    def other_matter(self, clause, fact_text):
++        """the article is about a thing with a small letter ("gold"), the clause names it and the fact does not: under a name carried from
++        an earlier sentence, "gold has declined 14%" is not Kitco's fall"""
++        return bool(self.matter) and not names(clause) and self.printed({self.matter}, clause) and not self.printed({self.matter}, fact_text)
++
++    def printing(self, num):
++        """the sentences that print this number"""
++        return [r for r in self.sentences if any(same_number(x[3].replace(",", "").rstrip("."), num) for x in FIG.finditer(ranges(RUPEE.sub("₹", r[0]))))]
++
++    def owns(self, who, fact_text, skip=None):
++        """a sentence that prints the fact's first figure is about whoever the fact opens with. A shared country, regulator or partner
++        further along let a figure pass under another company's name"""
++        figs = read(fact_text, skip)
++        at = self.printing(figs[0]["num"]) if who and figs else []
++        return not at or any(self.about(who, r) for r in at)
++
++    def told_of(self, who, f, refs, fact_text):
++        """the article's figures that say f in a clause naming nobody, inside a sentence about the fact's own subject: "The EBITDA margin
++        expanded to 18.2%" is Bajaj Healthcare's, "Kedia … for ₹38.5 crore" is Kedia's although the fact names the seller beside it"""
++        first = lambda c: next(iter(WORDS.findall(c.lower())), "")  # noqa: E731    "gold has declined 14%" under Kitco's name: another subject
++        rows = [r[0] for r in self.printing(f["num"]) if who & r[3] & self.common or self.printed(who & self.common, r[0])]
++        return [r for r in refs if who and same_number(r["num"], f["num"]) and same_measure(f["clause"], r["clause"])
++                and not canon(names(VENUE.sub("", r["clause"]))) - PLACES and first(r["clause"]) in fact_text.lower() and any(r["clause"] in x for x in map(lambda x: ranges(RUPEE.sub("₹", x)), rows))]
++
++
++@lru_cache(maxsize=64)
++def entities(source_text, articles=()):
++    return Entities(source_text, articles)
+ 
+ 
+-def backs(fact_text, source_text, skip=None):
++def backs(fact_text, source_text, skip=None, articles=()):
+     """a source backs a fact when it prints every figure of the fact saying the same thing (sign, unit, currency, direction),
+     and names whoever the fact's figure belongs to"""
+     fact_text, source_text = str(fact_text or ""), str(source_text or "")
+@@ -382,13 +472,15 @@
+             fact_text, source_text = fact_text.replace(name, short), source_text.replace(name, short)
+     for who in tellers(source_text):
+         fact_text = re.sub(rf"\b{re.escape(who)}(?: [A-Z&][\w&-]*)* (?:says|said|estimates|estimated|expects|notes|noted) (?:that )?", "", fact_text)
+-    source_text = lower_openers(source_text, source_text)
+-    figs = read(lower_openers(fact_text, source_text), skip)
++    known = entities(lower_openers(source_text, source_text), tuple(map(str, articles)))
++    source_text, fact_text = known.text, known.plain(lower_openers(fact_text, source_text))
++    figs, who = read(fact_text, skip), known.subject(fact_text)
+     if not figs:
+         return False
+     refs = read(source_text, skip, carry=True)
+     for f in figs:
+-        cands = match(f, refs, strict=True)
++        # "Kedia acquired 9.79 lakh shares in Bajaj Healthcare for ₹38.5 crore": the sum is the fact's own subject's too
++        cands = [r for r in match(f, refs, strict=True) if not known.other_matter(r["clause"], fact_text)] or known.told_of(who, f, refs, fact_text)
+         if not cands or conflict(f, cands, strict=True):
+             return False
+-    return subject_near(lower_openers(fact_text, source_text), source_text, skip)
++    return known.owns(who, fact_text, skip)

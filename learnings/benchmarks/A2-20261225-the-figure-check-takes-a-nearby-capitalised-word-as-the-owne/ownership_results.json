@@ -1,25 +1,38 @@
 {
- "inputs": "actual saved facts and articles, 16 posts",
- "saved_facts": 191,
- "accepted_before": 165,
- "refused_though_one_cited_article_prints_every_figure": 13,
- "altered_owner": {
-  "inputs": "actual facts with the opening name replaced (synthetic alteration)",
-  "altered": 88,
-  "accepted": 18,
-  "same_owner_or_neutral": 4,
-  "wrong_owner_accepted": 14
+ "commit": "e9aec78e",
+ "true_saved_facts": 191,
+ "refused_though_an_article_prints_every_figure": {
+  "before": 13,
+  "after": 10,
+  "newly_refused": [],
+  "recovered": [
+   "postmarket-2026-12-16-v2 F19",
+   "postmarket-2026-12-16-v2 F20",
+   "postmarket-2026-12-16-v2 F21"
+  ]
  },
- "rejected_experiment": {
-  "change": "lower-case sentence openers that the saved articles also write in small letters",
-  "accepted_true_facts": [
-   165,
-   167
-  ],
-  "one_word_swaps_accepted": [
-   "224 of 403",
-   "236 of 407"
-  ],
-  "verdict": "not proposed: 2 true facts gained, 14 new false acceptances"
+ "altered_owner_used_while_writing": {
+  "before": "18 of 88",
+  "after": "5 of 91",
+  "left": [
+   "midday-2026-12-19-v2 F01 FTSE Russell for Vedanta Aluminium Metal",
+   "premarket-2026-12-17-v2 F11 The Derma Co for Honasa Consumer",
+   "three times 'Anil Agarwal-led' for Vedanta Aluminium, the same owner"
+  ]
+ },
+ "altered_owner_unseen": {
+  "before": "167 of 865",
+  "after": "83 of 865",
+  "newly_accepted": [
+   "premarket-2026-12-17-v2 F10 July-September",
+   "premarket-2026-12-17-v2 F11 July-September",
+   "premarket-2026-12-17-v2 F11 Mamaearth",
+   "premarket-2026-12-18-v2 F13 European Central Bank",
+   "premarket-2026-12-18-v2 F13 Reserve Bank"
+  ]
+ },
+ "currency_index_bug_alone": {
+  "altered": "18 to 13 of 88",
+  "true_facts_newly_refused": 0
  }
 }
