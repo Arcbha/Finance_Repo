@@ -990,6 +990,26 @@
    "cause": "slide 8 · repeat: Lupin Ltd will still serve Brazil through a local affiliate told on slides [1, 5, 8]: The point is told on slide 1 and again on slides 5 and 8, with nothing materially new.; slide",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261225-171242-midday-2026-12-20-v2",
+   "slug": "midday-2026-12-20-v2",
+   "at": "2026-12-25T17:26:23+05:30",
+   "stage": "review",
+   "commit": "bbfae0c7b1b7e1b4a5f321965379a94815251aba",
+   "cause": "1 finding(s), by slide → studio/carousels/midday-2026-12-20-v2/review.json; slide 8 · repeat: Lupin will still serve Brazil through an affiliate told on slides [1, 5, 8]: Slide 1 says it, slide 5 te",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261225-171342-midday-2026-12-17-v2",
+   "slug": "midday-2026-12-17-v2",
+   "at": "2026-12-25T17:33:14+05:30",
+   "stage": "review",
+   "commit": "cd7f02fa0c7958e06a78ef13f3cebec5ec4a6d0b",
+   "cause": "slide 3: ‘Gold rose today, helping Manappuram Finance borrowers’ — The slide says their pledged gold is worth more, but not what they gain from that. I had t; slides [3, 3]: helping Manappuram Finance",
+   "outage": false,
+   "testable": true
   }
  ]
 }
