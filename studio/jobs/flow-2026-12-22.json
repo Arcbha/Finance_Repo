@@ -1,31 +1,37 @@
 {
- "id": "flow-2026-12-22",
- "started": "2026-12-22T05:37:55Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-22T05:37:55Z",
-   "note": "/flowviz 2026-12-22"
-  },
-  {
-   "stage": "topic",
-   "at": "2026-12-22T05:38:27Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-22T05:43:23Z",
-   "note": "Facts worker reached 150-call emergency stop without saving verified figures or notes.md; two-source verification incomplete."
-  }
- ],
- "command": "/flowviz 2026-12-22",
- "pipeline": "reel",
- "status": "blocked",
- "stage": "topic",
- "next": "topic",
- "updated": "2026-12-22T05:43:23Z",
- "branch": "main",
- "where": "github",
- "agent": "flash",
- "progress": "",
- "blocked": "Facts worker reached 150-call emergency stop without saving verified figures or notes.md; two-source verification incomplete."
+  "id": "flow-2026-12-22",
+  "started": "2026-12-22T05:37:55Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-22T05:37:55Z",
+      "note": "/flowviz 2026-12-22"
+    },
+    {
+      "stage": "topic",
+      "at": "2026-12-22T05:38:27Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-22T05:43:23Z",
+      "note": "Facts worker reached 150-call emergency stop without saving verified figures or notes.md; two-source verification incomplete."
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-25T01:32:57Z",
+      "note": "stale: dated 2026-12-22, more than 3 days old, left blocked at topic (Facts worker reached 150-call emergency stop without saving verified figures or notes.md; two-source verification incomplete.)"
+    }
+  ],
+  "command": "/flowviz 2026-12-22",
+  "pipeline": "reel",
+  "status": "dead",
+  "stage": "topic",
+  "next": "topic",
+  "updated": "2026-12-25T01:32:57Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "flash",
+  "progress": "",
+  "blocked": "Facts worker reached 150-call emergency stop without saving verified figures or notes.md; two-source verification incomplete.",
+  "dead_why": "stale: dated 2026-12-22, more than 3 days old, left blocked at topic (Facts worker reached 150-call emergency stop without saving verified figures or notes.md; two-source verification incomplete.)"
 }
