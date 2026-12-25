@@ -8,6 +8,13 @@
    "reason": "Sent to the thread: Find the next token and call leaks",
    "finding_commit": "c7726e4ee79a2614a67ad9177b8152aaecaf8e95",
    "overlap": "that thread's next pull request is about these calls"
+  },
+  {
+   "at": "2026-12-25T19:59:30+00:00",
+   "status": "ADAPTED",
+   "key": "4fe7d5fe7c09ecba",
+   "reason": "Three of its parts were already made; the body and trade-word parts are taken over",
+   "finding_commit": "b8a536cf4f71eb3a9db4ca1025471f9dfa8726d4"
   }
  ]
 }
