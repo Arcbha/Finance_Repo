@@ -1,0 +1,24 @@
+{
+  "step": "render",
+  "status": "failed",
+  "problems": [
+    "copy: slide 4: Jargon explained · slide 4: 'bond yield' unexplained ('Bond yields rise') — say on this slide what it does, in plain words [repair refused: adds: slide 4: ‘Bond yields are the return on government or company loa’ is a standalone definition — explain bond yield by what it did in this story, or write the plain words instead]",
+    "layout: still open: ✗ Follow accent"
+  ],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 65.6,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/carousel.json": "0e1639225c37677936129266f05c755c6d6a66f4160e158fe4498a58a8566f5e"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-16-v2/audit.txt": "d8f4897df548436b30389e2547f1eae1d6e64a1d9875e524ef734b868f1c88a3"
+  },
+  "at": "2026-12-25T15:52:12+00:00",
+  "req": "build-20261225-210349-postmarket-2026-12-16-v2",
+  "attempt": "51808474853.1"
+}
