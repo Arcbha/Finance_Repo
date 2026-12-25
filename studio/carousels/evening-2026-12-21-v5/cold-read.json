@@ -1,84 +1,96 @@
 {
-  "export": "0a173f03fe989daed0093355ac4d499eb5bfd0a9165390b5ad66dab599e8fe05",
+  "export": "5ebce8f73a01adf28251b77cc7d743e5fb8da902d9ae0e61bd0a400ddc899a40",
   "reader": "sonnet",
-  "at": "2026-12-25T19:51:27+00:00",
-  "what": "Indian banks are short of cash by more than ₹3 trillion, and the RBI has been asking lenders, mostly state-run ones, how they will replace ₹6.7 trillion of deposits coming due between 21 December and 31 March.",
-  "why": "The slides blame strong credit growth, recent tax outflows and subdued government spending for leaving banks with less cash.",
-  "soWhat": "I am guessing that the RBI will keep lending to banks, possibly for longer periods, so they can repay these deposits, but the slides do not say what this means for my deposit rates, loans or investments.",
+  "at": "2026-12-25T21:02:13+00:00",
+  "what": "The RBI held one-on-one talks with treasurers at mostly state-run banks about how they would raise money to replace deposits coming due.",
+  "why": "Banks are more than ₹3 trillion short of cash, with large certificates of deposit maturing, strong credit growth, tax outflows and subdued government spending.",
+  "soWhat": "As an investor or depositor, I should watch how banks find replacement cash and on what RBI loan terms, though the slides do not spell out any effect on my deposit rates or bank shares.",
+  "score": 4,
   "confusions": [
     {
-      "slide": 2,
-      "line": "Certificates / maturing / Dec 21–Mar 31",
-      "why": "The headline says 'bank deposits' and the table says 'Certificates'. It never says these are certificates of deposit or what they are."
-    },
-    {
-      "slide": 2,
-      "line": "Paying / bank treasuries",
-      "why": "The table row reads like a fragment. I had to work out that it means bank treasury teams are the ones repaying, and 'treasury' is not explained."
-    },
-    {
-      "slide": 4,
-      "line": "RBI lends nearly 5 trillion rupees",
-      "why": "It does not say when or over what period. It is also larger than the 3 trillion shortfall, and the slides do not explain how the two fit together."
-    },
-    {
-      "slide": 4,
-      "line": "The loan terms explain why banks are asking for more time.",
-      "why": "No earlier slide said banks were asking for more time, so this is a jump."
-    },
-    {
-      "slide": 4,
-      "line": "Repo loans ran 14 and 28 days.",
-      "why": "'Repo' is never explained."
-    },
-    {
-      "slide": 5,
-      "line": "Past VRR operations ran 14 and 28 days.",
-      "why": "'VRR' is never expanded or explained. I had to guess it is the same as the repo loans on slide 4."
-    },
-    {
-      "slide": 7,
-      "line": "RBI plans to favour loans of varying lengths",
-      "why": "It is unclear what these loans are favoured over, or whether this means the two- to three-month loans that banks want."
-    },
-    {
-      "slide": 7,
-      "line": "bulk deposits come due",
-      "why": "'Bulk deposits' is a new term. I cannot tell if these are the 'certificates' on slide 2."
-    },
-    {
-      "slide": 7,
-      "line": "VRRs of varying maturities will take priority over other tools as deposits mature.",
-      "why": "'VRRs' is unexplained and the 'other tools' are never named."
+      "slide": 3,
+      "line": "Worries included many deposits coming due.",
+      "why": "I had to guess whether these 'deposits' are the certificates of deposit on slide 2 or ordinary customer deposits, and whose worry it was, the RBI's or the banks'."
     }
   ],
   "repeats": [
     {
       "slides": [
-        4,
-        5
+        3,
+        8
       ],
-      "figure": "14 and 28 days",
-      "why": "The same loan lengths are told twice with nothing new the second time."
-    },
-    {
-      "slides": [
-        4,
-        5
-      ],
-      "figure": "two- or three-month",
-      "why": "Slide 4 says banks want this term, and slide 5 largely repeats it as banks expecting it."
-    },
-    {
-      "slides": [
-        4,
-        6
-      ],
-      "figure": "Tax outflows",
-      "why": "Tax outflows are given as a cause twice on slide 4 and again on slide 6."
+      "figure": "Follow The Rupee Magazine",
+      "why": "The follow request on slide 3 comes again on slide 8 with much the same promise of news on how banks get cash."
     }
   ],
-  "score": 3,
+  "desk": {
+    "rule": "I checked repeated figures hardest; 14 and 28 days appear on both slides 4 and 5.",
+    "figures": [
+      {
+        "slide": 2,
+        "figure": "6.7 trillion rupees",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "Dec 21–Mar 31",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "nearly 5 trillion rupees",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "two weeks",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "14 and 28 days",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "two- to three-month",
+        "fact": "F05",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "3 trillion rupees",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "nearly three years",
+        "fact": "F02",
+        "ok": true
+      }
+    ],
+    "fixes": [],
+    "clearer": [
+      {
+        "slide": 3,
+        "set": {
+          "body": [
+            "These one-on-one talks with bank treasurers covered scarce cash. One worry: many bank certificates of deposit coming due."
+          ]
+        }
+      }
+    ],
+    "slide3": "A moustached man in glasses looks toward a bank branch below the headline and text, above the follow line, and every line reads in full.",
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Slide 3 matches F04, prints no unsupported figure, and settles the last review's unclear wording."
+  },
   "freshness": {
     "elements": [
       "painted man pulling out huge empty pockets like wings, centred under the cover headline",
@@ -101,85 +113,20 @@
     "verdict": "PASS",
     "why": "The empty-pockets cover and photo-led inner slides read as a new post; only common layouts recur."
   },
-  "desk": {
-    "figures": [],
-    "fixes": [
-      {
-        "slide": 2,
-        "change": "Name certificates of deposit, explain them, and turn the fragment row into a clear one.",
-        "set": {
-          "headline": "Bank deposit certificates worth 6.7 trillion rupees come due",
-          "dek": "Bank treasury teams, which manage money, must repay these certificates of deposit. Banks sell them to raise funds.",
-          "body": [
-            {
-              "name": "Certificates of deposit",
-              "value": "maturing",
-              "change": "Dec 21–Mar 31"
-            },
-            {
-              "name": "Repaid by",
-              "value": "banks"
-            }
-          ]
-        }
-      },
-      {
-        "slide": 4,
-        "change": "Add the two-week period, explain repo and VRR, and remove points repeated on slides 5 and 6.",
-        "set": {
-          "headline": "RBI lends nearly 5 trillion rupees in two weeks",
-          "dek": "This temporary cash helped banks facing tax outflows.",
-          "body": [
-            "In a repo, banks pledge securities to borrow cash from the RBI.",
-            "These variable-rate repo (VRR) loans ran 14 and 28 days.",
-            "Banks have asked the RBI for more of them."
-          ]
-        }
-      },
-      {
-        "slide": 5,
-        "change": "Stop repeating the 14-day and 28-day terms already printed on slide 4.",
-        "set": {
-          "body": [
-            "Some banks expect this longer-term cash from the RBI in the coming weeks."
-          ]
-        }
-      }
+  "recheck": {
+    "slides": [
+      3
     ],
-    "clearer": [
-      {
-        "slide": 6,
-        "set": {
-          "dek": "Last week’s gap between cash needed and cash available was the widest in nearly three years."
-        }
-      },
-      {
-        "slide": 7,
-        "set": {
-          "dek": "Bank funding teams will watch these loan terms as certificates of deposit come due.",
-          "body": [
-            "The RBI will favour these VRR loans over its other cash tools."
-          ]
-        }
-      }
-    ],
-    "slide3": "The cover's man, now in profile outside a bank, supports the lender talks; all lines read in full.",
-    "rule": "I checked repeated figures hardest; 14 and 28 days appear on both slides 4 and 5.",
-    "voice": "PASS",
-    "verdict": "FIX",
-    "why": "Figures match, but certificates and repo terms are unexplained, and slides 4 and 5 repeat each other."
-  },
-  "motion": {
-    "review": "pass: The orange pocket cloth ripples gently along its folds while the headline and background stay still."
+    "first": "53f4e7f6bba0d913"
   },
   "files": {
     "01.mp4": "babd3a1b85e98acb11aa0ac2c112ff0e813759543831c5f7cf8aa9f87cc2da04",
-    "02.png": "167d4cbfc901838880ab4682648766fa10716570998d67bd0e74692be561f36f",
-    "03.png": "65233bd59b0103b57f0f568ddb3bcf34c6ea0192a49190e4857595aa90650304",
-    "04.png": "110fbb5604467f29ff5392da78d117cb8baf19d9e18cf15d3747520151ad65de",
-    "05.png": "32dc6b8b33dfd13b7c6c2eb354e3ca1bc121c8412aad50404caf2972d3dc7b2d",
-    "06.png": "e6a48fd10468cf7e643fdcf37b2db8845b464581f7797cb07e4ce150a61cd69d",
-    "07.png": "28104b1ebf5b0fc9047a04dc6317b2c5783dbace5c175e6d48851ceec9a12a7d",
+    "02.png": "a9ff5093a967e953cbb15beea951acdec6064387082f217abf5b1276af8996c2",
+    "03.png": "eb62d849f2ccc31cd33874d99d85a3bd3ca093ab2a852504b65df16333cc08e7",
+    "04.png": "25c9ee5a1372461bb0996ccdf2eb64a8aca7b8ff69c59a6717ef3ce6b662c9bd",
+    "05.png": "7f4f64f4d753442f6a43c9e964069c937e54373b958dffe1d17aa8093b84ff17",
+    "06.png": "54ec55af695e79a494997b8abaee37122cbfadf93452e4b4edbda2c5f9950ebf",
+    "07.png": "18992c24012403b4666067df403955f997f55f5dfa036154da3875a72412a52a",
     "08.png": "3b9c45b2a3b94a2d2d0adf7c4955b7f7d5663741f02db9cbbfd801a5194a54d0"
   },
   "looks": {

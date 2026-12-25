@@ -1,20 +1,20 @@
 # Freshness · evening-2026-12-21-v5
 
-Compared with the last post: **evening-2026-12-16**. Written by engine/carousel.py on every render.
+Compared with the last post: **midday-2026-12-19-v2**. Written by engine/carousel.py on every render.
 
 ## Post vs last post
 | | last post | this post | fresh? |
 |---|---|---|---|
 | Headline face | — | — | ✗ same |
 | Body face | — | — | = fixed by the editor (roster.fixed.body) |
-| Slide 1 | — | `None` #DCD5F7 / #F47B3C | ✓ |
-| Slide 2 | `None` #EAF0FB / #B0142F | `None` #F6F4FD / #9A3412 | ✓ ground ΔE 4 · accent ΔE 22 |
-| Slide 3 | `None` #FDE6EA / #1B44C2 | `None` #E9E4FA / #F47B3C | ✓ ground ΔE 11 · accent ΔE 127 |
-| Slide 4 | `None` #EAF0FB / #B0142F | `None` #DDF1F1 / #0B5D5A | ✓ ground ΔE 8 · accent ΔE 89 |
-| Slide 5 | `None` #FDE6EA / #B0142F | `None` #F6F4FD / #9A3412 | ✓ ground ΔE 9 · accent ΔE 22 |
-| Slide 6 | `None` #EAF0FB / #1B44C2 | `None` #E9E4FA / #9A3412 | ✓ ground ΔE 8 · accent ΔE 111 |
-| Slide 7 | `None` #FDE6EA / #B0142F | `None` #DDF1F1 / #0B5D5A | ✓ ground ΔE 15 · accent ΔE 89 |
-| Slide 8 | `None` #EAF0FB / #1B44C2 | `None` #F6F4FD / #0B5D5A | ✓ ground ΔE 4 · accent ΔE 87 |
+| Slide 1 | `None` #8FDCE4 / #D4286A | `None` #DCD5F7 / #F47B3C | ✓ ground ΔE 31 · accent ΔE 57 |
+| Slide 2 | `None` #FAFBFD / #0B5F59 | `None` #F6F4FD / #9A3412 | ✓ ground ΔE 4 · accent ΔE 79 |
+| Slide 3 | `None` #CDEFF3 / #8A0F45 | `None` #E9E4FA / #F47B3C | ✓ ground ΔE 17 · accent ΔE 63 |
+| Slide 4 | `None` #E9F8FA / #D4286A | `None` #DDF1F1 / #0B5D5A | ✓ ground ΔE 3 · accent ΔE 92 |
+| Slide 5 | `None` #FAFBFD / #D4286A | `None` #F6F4FD / #9A3412 | ✓ ground ΔE 4 · accent ΔE 46 |
+| Slide 6 | `None` #CDEFF3 / #8A0F45 | `None` #E9E4FA / #9A3412 | ✓ ground ΔE 17 · accent ΔE 42 |
+| Slide 7 | `None` #E9F8FA / #D4286A | `None` #DDF1F1 / #0B5D5A | ✓ ground ΔE 3 · accent ΔE 92 |
+| Slide 8 | `None` #FAFBFD / #8A0F45 | `None` #F6F4FD / #0B5D5A | ✓ ground ΔE 4 · accent ΔE 75 |
 
 ## Slide to slide (the swipe must change ground, medium or scale)
 | swipe | from | to | ground ΔE | accent ΔE |
