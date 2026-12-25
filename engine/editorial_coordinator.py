@@ -821,11 +821,11 @@ def validate(plan, n, notes, slug="", skeleton=None):
         for f in ("heading", "dek"):
             if not str(s.get(f) or "").strip():
                 out.append(f"slide {k}: {f} is missing")
+        if dates := own_week(slug, printed(s)):                    # code vouches for the post's own week, on the slide and in every later check
+            s["worked"] = sorted({*(s.get("worked") or []), *dates})
         if SPELLED.search(printed(s)):
             out.append(f"slide {k}: write figures as digits (\"{SPELLED.search(printed(s))[0]}\"), so they can be checked")
         shown = fig_meaning.ranges(printed(s))                     # code writes a fact's "15-20%" as "15% to 20%"; the plan's is read alike (E-322)
-        if dates := own_week(slug, printed(s)):                    # code vouches for the post's own week, on the slide and in every later check
-            s["worked"] = sorted({*(s.get("worked") or []), *dates})
         figs = nums(INDEX_NAME.sub(r"\1", shown))           # "Nifty 50" names an index, it is no figure
         st = status.get(cite, "confirmed")
         if st != "confirmed" and figs:
