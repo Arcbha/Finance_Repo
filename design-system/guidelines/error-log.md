@@ -2926,13 +2926,13 @@ a loss in crore against a loss per ₹100.
 - Rule: a second figure joined to the first without a verb of its own takes the first one's direction.
 - Check: engine/test_assurance.py.
 
-## E-410 · 2026-12-26 · Two of the largest costs shared one band called "etc."
+## E-430 · 2026-12-26 · Two of the largest costs shared one band called "etc."
 **Symptom.** Vodafone Idea's reel drew one ₹92 band, "Depreciation, interest, etc.", and hid that interest alone takes ₹45 of every ₹100. Found by Account 2.
 **Cause.** The two lines were added before the size of each was looked at. Also, last year's loss was per ₹100 of sales and other income while this year's was per ₹100 of sales.
 **Rule.** Depreciation and interest are two bands unless one is under ₹1 of ₹100; a year-ago figure is per ₹100 of the same thing as this quarter's.
 **Check.** `test_a_band_that_took_in_a_thin_line_says_so_wherever_it_is_named`, `test_last_years_loss_is_per_100_of_the_same_thing` (engine/test_flow_build.py).
 
-## E-411 · 2026-12-26 · A stray space in a filing's text layer refused a true company
+## E-431 · 2026-12-26 · A stray space in a filing's text layer refused a true company
 **Symptom.** Nykaa's own September 2026 filing was refused: "revenue matches but not total_expenses".
 **Cause.** Its text layer prints "TOT AL EXPENSES", and "61 .63" for 61.63, which also shifts every later column.
 **Rule.** The reader mends a split "total" and a figure split before its decimals; the figure must still equal Screener's, so nothing is loosened.
