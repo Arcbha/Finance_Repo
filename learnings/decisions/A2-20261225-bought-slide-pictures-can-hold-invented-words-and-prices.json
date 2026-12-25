@@ -17,6 +17,16 @@
    "reproduced": "419 saved pictures on main: 10 flagged, 9 real lettering (your 8 plus midday-2026-12-18 slide 3), 1 texture (premarket-2026-12-09 slide 5m).",
    "overlap": "same module as the clip check (PR 690)",
    "pr": "690"
+  },
+  {
+   "at": "2026-12-25T20:23:54+00:00",
+   "status": "IMPLEMENTED",
+   "key": "43a1d859c7079157",
+   "reason": "merged",
+   "finding_commit": "94ba72268a51c3a526c2e66560eb5482476c2b40",
+   "pr": "690",
+   "commit": "3f9151a7",
+   "outcome": "report line and picture-text.json"
   }
  ]
 }
