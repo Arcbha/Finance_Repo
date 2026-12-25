@@ -7,6 +7,15 @@
    "key": "545f610a83e29a7f",
    "reason": "Sent to the thread: Optimise Sol, Sonnet and Opus usage",
    "finding_commit": "558f7c2c9b3817afc09bb9cb03281aa9133b56ba"
+  },
+  {
+   "at": "2026-12-25T19:00:48+00:00",
+   "status": "DEFERRED",
+   "key": "545f610a83e29a7f",
+   "reason": "Accepted in substance; integration deferred to a quiet window. The patch touches fact_pack, slide_build and repair_round, which two threads are changing tonight for the overnight builds (E-38x), and it saves no tokens: totals and the morning report come from receipts, which are complete. Revisit 27 Dec: write our own step_result.deepseek_call from it and check 'deepseek n = n' on the first paid build.",
+   "finding_commit": "97bbbdd13c5af8d8f4a93ab4fd6e7073456dbc6b",
+   "overlap": "fact_pack/slide_build/repair_round under active change (PRs 683 and later)",
+   "revisit": "2026-12-27"
   }
  ]
 }
