@@ -66,6 +66,8 @@ VENUE = re.compile(r"\b(?:on|at) (?:the )?(?:NSE|BSE)\b(?!['’]s)|\bUS dollars?
 
 
 VENUES = {"bse", "nse", "exchange"}
+EXAMPLES = re.compile(r"\W*(?:including|such as|like|among them)\s+[A-Z0-9]")
+BARE = re.compile(r"\W*(?:and\s+|or\s+)?(?:[A-Z0-9][\w&'’.-]*)(?:\s+(?:[A-Z0-9][\w&'’.-]*|of|de|&))*\W*$")
 IT = re.compile(r"\W*(?:(?:that|and|but|which|while)\s+)*(?:it|they)\b", re.I)
 
 
@@ -79,9 +81,18 @@ def named_clauses(text, carry=False):
         # a sentence that names nobody ("On February 19, the lock-in for 48.79 crore shares expires") goes on about the last one named
         nobody = carry and not names(VENUE.sub("", sent))
         last = said = (before - VENUES or topic) if carry and (nobody or SAME.match(sent)) else set()
-        first = set()
+        first, held = set(), None
         for c in clauses(sent):
             own = canon(names(VENUE.sub("", c)), c)
+            # "Pernod Ricard sells 32 brands, including Royal Stag, …, Jameson and Absolut, and has … 20 sites": the brands of an
+            # example list own nothing after it, so the 20 sites stay Pernod's and the source's same figure backs it (E-334)
+            if held is None and EXAMPLES.match(c):
+                held = last
+            elif held is not None and not BARE.match(c):
+                last, held = held, None
+            if held is not None:
+                out.append((c, own or held))
+                continue
             first = first or own
             # "Aditya Infotech, the company behind CP Plus, stands out with a 552% gain": the aside does not take the figure over
             n = own | said or (last | first if carry else last)
