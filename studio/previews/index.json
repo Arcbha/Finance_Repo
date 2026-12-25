@@ -768,6 +768,119 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-19-v2",
+   "kind": "carousel",
+   "title": "Can index buying steady Vedanta Aluminium Metal?",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-19-v2/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-19-v2/01.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v2/02.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v2/03.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v2/04.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v2/05.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v2/06.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v2/07.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v2/08.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v2/out/08.png"
+    }
+   ],
+   "caption": "Funds could buy Vedanta Aluminium Metal without taking a view on the business.",
+   "rendered": "2026-12-25T14:11:32Z",
+   "created": "2026-12-24T14:43:05Z",
+   "postDate": "2026-12-19",
+   "coverOptions": {
+    "poster": "midday-2026-12-19-v2-cover",
+    "chosen": "a",
+    "why": "Option a asks the planner's question in one picture: a person trying to stay steady on aluminium. It has a human figure, a large and simple ribbon movement, and a clear field for the full company name. Option c has the sharper pun, but it is colder and depends on the reader noticing the ruler.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The balancing act",
+      "idea": "A performer balances on one foot on top of a huge aluminium coil, holding its loose end as a long silver ribbon. The metal is the stock, the wobble is the question: can index buying steady it?",
+      "beats": "Read the question, see the lone figure on the round coil, then follow the silver ribbon and feel that the balance could go either way.",
+      "src": "studio/posters/midday-2026-12-19-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Propped by the rule",
+      "idea": "A sagging sheet of aluminium is held up by one oversized ruler. Index funds buy because a rule tells them to, so the prop is literally a rule.",
+      "beats": "See the metal sag, notice that a ruler is holding it, then read the $320 million line underneath.",
+      "src": "studio/posters/midday-2026-12-19-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.6
+     }
+    },
+    "tokens": {
+     "input": 8,
+     "output": 5039,
+     "cache_read": 0,
+     "cache_write": 15650,
+     "total": 20697
+    },
+    "minutes": 0.6,
+    "failovers": 0,
+    "finished": "2026-12-25T14:11:56+00:00",
+    "kind": "midday",
+    "total_pct": 4.0,
+    "runs": 4
+   },
+   "state": "needs-repair",
+   "issues": [
+    "fresh reader: slide 2: ‘Trigger Shares in index’ — I had to guess that this means the funds buy once the stock is added to a FTSE index. The ",
+    "fresh reader: slide 5: ‘Small here means holding shares with a total face value of u’ — \"Face value\" is not explained, so a newcomer may take it to mean the market value of the s"
+   ]
+  },
+  {
    "slug": "midday-2026-12-17-v2",
    "kind": "carousel",
    "title": "JPMorgan cuts rating on Manappuram Finance to Neutral",
@@ -988,120 +1101,6 @@
     "finished": "2026-12-25T13:46:23+00:00",
     "kind": "evening"
    }
-  },
-  {
-   "slug": "midday-2026-12-19-v2",
-   "kind": "carousel",
-   "title": "Can index buying steady Vedanta Aluminium Metal?",
-   "theme": "",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "video",
-     "src": "studio/previews/carousels/midday-2026-12-19-v2/01.mp4",
-     "poster": "studio/previews/carousels/midday-2026-12-19-v2/01.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v2/out/01.mp4"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v2/02.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v2/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v2/03.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v2/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v2/04.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v2/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v2/05.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v2/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v2/06.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v2/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v2/07.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v2/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v2/08.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v2/out/08.png"
-    }
-   ],
-   "caption": "Funds could buy Vedanta Aluminium Metal without taking a view on the business.",
-   "rendered": "2026-12-25T13:21:06Z",
-   "created": "2026-12-24T14:43:05Z",
-   "postDate": "2026-12-19",
-   "coverOptions": {
-    "poster": "midday-2026-12-19-v2-cover",
-    "chosen": "a",
-    "why": "Option a asks the planner's question in one picture: a person trying to stay steady on aluminium. It has a human figure, a large and simple ribbon movement, and a clear field for the full company name. Option c has the sharper pun, but it is colder and depends on the reader noticing the ruler.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The balancing act",
-      "idea": "A performer balances on one foot on top of a huge aluminium coil, holding its loose end as a long silver ribbon. The metal is the stock, the wobble is the question: can index buying steady it?",
-      "beats": "Read the question, see the lone figure on the round coil, then follow the silver ribbon and feel that the balance could go either way.",
-      "src": "studio/posters/midday-2026-12-19-v2-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "Propped by the rule",
-      "idea": "A sagging sheet of aluminium is held up by one oversized ruler. Index funds buy because a rule tells them to, so the prop is literally a rule.",
-      "beats": "See the metal sag, notice that a ruler is holding it, then read the $320 million line underneath.",
-      "src": "studio/posters/midday-2026-12-19-v2-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 1.0,
-    "weekly_pct": 0.0,
-    "account": "B",
-    "accounts": [
-     "B"
-    ],
-    "by_account": {
-     "B": {
-      "session_pct": 1.0,
-      "weekly_pct": 0.0,
-      "minutes": 1.3
-     }
-    },
-    "tokens": {
-     "input": 16,
-     "output": 12171,
-     "cache_read": 0,
-     "cache_write": 39725,
-     "total": 51912
-    },
-    "minutes": 1.3,
-    "failovers": 0,
-    "finished": "2026-12-25T13:21:25+00:00",
-    "kind": "midday",
-    "total_pct": 4.0,
-    "runs": 3
-   },
-   "state": "needs-repair",
-   "issues": [
-    "fresh reader: slide 2: ‘Trigger Shares in index’ — I had to guess that this means the funds buy once the stock is added to a FTSE index. The ",
-    "fresh reader: slide 5: ‘Small here means holding shares with a total face value of u’ — \"Face value\" is not explained, so a newcomer may take it to mean the market value of the s",
-    "fresh reader: slide 3: ‘Shareholders have seen the stock fall 33% in 2026.’ — The stock only began trading in June 2026, so I had to guess what the fall \"in 2026\" is me"
-   ]
   },
   {
    "slug": "midday-2026-12-20-v2",

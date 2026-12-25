@@ -84,3 +84,25 @@ Why: Slide 3's figures, dates and names match the pack, with no hype, advice or 
 Cold read: FAIL — 3 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-25T14:10:38+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 2d41ff284b9ab11e
+
+
+Why: Slide 3's figures and dates match the pack, and the earlier unclear 33% line is now settled.
+Cold read: FAIL — 2 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-25T14:12:01+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 68f89322f1d463e2
+
+
+Why: Slide 3's figures, dates and company names match the pack, with no hype, advice or named source.
+Cold read: FAIL — 2 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix

@@ -316,15 +316,31 @@
  "recheck-a4142a3e16a6aa7ef070": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T13:21:07+00:00",
   "req": "build-20261225-183827-midday-2026-12-19-v2",
-  "attempt": "51790037617.1",
+  "attempt": "51790037617.1"
+ },
+ "recheck-31e0656547ef5e423ef6": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-25T14:10:12+00:00",
+  "req": "build-20261225-192033-midday-2026-12-19-v2",
+  "attempt": "51796824558.1"
+ },
+ "recheck-4a6258ec45000e6b6bf0": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T14:11:33+00:00",
+  "req": "build-20261225-192033-midday-2026-12-19-v2",
+  "attempt": "51796824558.1",
   "reply": {
    "model": "sonnet",
    "results": [
-    "{\"what\": \"Vedanta Aluminium Metal, which was carved out of Vedanta Limited and began trading on 15 June 2026, has seen its shares fall 33%, including a 4.19% drop on 18 December.\", \"why\": \"The slides do not say why the shares fell; they only show the fall alongside possible index-fund buying and an upcoming board meeting on a buyback.\", \"soWhat\": \"If I hold the stock I have likely seen its value drop, and possible index-fund buying or a buyback are things to watch, though neither is shown to guarantee a recovery.\", \"confusions\": [{\"slide\": 3, \"line\": \"Shareholders have seen the stock fall 33% in 2026.\", \"why\": \"The stock only began trading in June 2026, so I had to guess what the fall \\\"in 2026\\\" is measured from; slide 1's \\\"since listing\\\" suggests it is from the debut.\"}], \"repeats\": [{\"slides\": [1, 3], \"figure\": \"33%\", \"why\": \"Slide 1 already says shares are down 33% since listing, and slide 3 gives the same fall again.\"}, {\"slides\": [1, 3], \"figure\": \"June listing\", \"why\": \"Slide 1 already says the company listed in June; slide 3 adds only the exact date.\"}], \"score\": 4}",
-    "{\"desk\":{\"figures\":[{\"slide\":3,\"figure\":\"33% in 2026\",\"fact\":\"F01\",\"ok\":true},{\"slide\":3,\"figure\":\"4.19% on 18 December\",\"fact\":\"F02\",\"ok\":true},{\"slide\":3,\"figure\":\"four companies\",\"fact\":\"F01\",\"ok\":true},{\"slide\":3,\"figure\":\"15 June 2026\",\"fact\":\"F01\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":3,\"set\":{\"dek\":\"Shareholders have seen the stock fall 33% in 2026, the year it listed. It lost 4.19% of its value on 18 December.\"}}],\"slide3\":\"A rolled aluminium sheet in a bay sits above the headline, text and follow footer, all fully readable.\",\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 3's figures, dates and names match the pack, with no hype, advice or source named.\"}}"
+    "{\"what\": \"Vedanta Aluminium Metal shares fell 4.19% on 18 December, leaving them down 33% in 2026, the year they began trading after being carved out of Vedanta Limited.\", \"why\": \"Slide 3 and the other slides give no reason for the fall; they only explain that the company was separated from Vedanta Limited and listed on 15 June 2026.\", \"soWhat\": \"If I held the shares I would be sitting on a weaker stock, and I would watch for possible index-fund buying and the board's buyback decision on 22 December.\", \"confusions\": [], \"repeats\": [{\"slides\": [1, 3], \"figure\": \"33%\", \"why\": \"Slide 1 already said the shares are down 33% since listing in June, and slide 3 gives the same fall again.\"}], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":3,\"figure\":\"4.19%\",\"fact\":\"F02\",\"ok\":true},{\"slide\":3,\"figure\":\"18 December\",\"fact\":\"F02\",\"ok\":true},{\"slide\":3,\"figure\":\"33%\",\"fact\":\"F01\",\"ok\":true},{\"slide\":3,\"figure\":\"2026\",\"fact\":\"F01\",\"ok\":true},{\"slide\":3,\"figure\":\"four\",\"fact\":\"F01\",\"ok\":true},{\"slide\":3,\"figure\":\"15 June 2026\",\"fact\":\"F01\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":3,\"set\":{\"dek\":\"Shareholders saw the stock drop 4.19% on Friday, 18 December. Its 2026 fall now stands at 33%.\"}}],\"slide3\":\"A large silver aluminium coil fills the picture band above the headline, text and follow footer, with every line reading in full.\",\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 3's figures, dates and company names match the pack, with no hype, advice or named source.\"}}"
    ],
    "usage": [
     {
@@ -332,16 +348,16 @@
       {
        "tokens": {
         "input": 4,
-        "output": 2301,
+        "output": 2643,
         "cache_read": 0,
-        "cache_write": 7968,
-        "total": 10273
+        "cache_write": 7821,
+        "total": 10468
        },
        "turns": 2,
        "requests": 2,
        "session_pct": 0.0,
        "minutes": 0.3,
-       "account": "B",
+       "account": "main",
        "outcome": "ok"
       }
      ],
