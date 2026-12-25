@@ -1,10 +1,13 @@
 {
- "slug": "evening-2026-12-19-v2",
- "kind": "evening",
- "note": "Editor's story link: https://economictimes.indiatimes.com/markets/stocks/news/patanjali-foods-hits-pause-on-rs-965-crore-buyback-amid-share-price-volatility-board-to-rework-terms/articleshow/136870916.cms",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-26T03:26:04+05:30",
- "status": "pending",
- "why": "RESERVE weekend test 2, attempt 3: the desk's one remaining line is printed as the review wrote it, code's opening is gone from three slides (E-404). One short look."
+  "slug": "evening-2026-12-19-v2",
+  "kind": "evening",
+  "note": "Editor's story link: https://economictimes.indiatimes.com/markets/stocks/news/patanjali-foods-hits-pause-on-rs-965-crore-buyback-amid-share-price-volatility-board-to-rework-terms/articleshow/136870916.cms",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-26T03:26:04+05:30",
+  "status": "running",
+  "why": "RESERVE weekend test 2, attempt 3: the desk's one remaining line is printed as the review wrote it, code's opening is gone from three slides (E-404). One short look.",
+  "started": "2026-12-26T04:09:05+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
