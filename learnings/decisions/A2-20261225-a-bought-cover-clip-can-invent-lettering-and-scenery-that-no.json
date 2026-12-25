@@ -17,6 +17,16 @@
    "reproduced": "35 saved takes on main: Pernod named for lettering (workLiro!, worrLiro!) and 29% new colour; 34 clean, nearest 5.4%.",
    "overlap": "none",
    "pr": "690"
+  },
+  {
+   "at": "2026-12-25T20:23:51+00:00",
+   "status": "IMPLEMENTED",
+   "key": "4282053fd72da8d5",
+   "reason": "merged",
+   "finding_commit": "c2677487e86f7f1a1165c93b1ae75e547e4e5395",
+   "pr": "690",
+   "commit": "3f9151a7",
+   "outcome": "report line and loop.json invents"
   }
  ]
 }
