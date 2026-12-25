@@ -32,5 +32,6 @@ On for every reel since 2026-12-23 (test flow-2026-12-23-v3): code makes the ree
 - No company confirmed → the planner runs the reel as before. Look C and an editor's note about anything but a listed company stay with the planner.
 - **Filing links:** `studio/flowviz/filings.json`, by quarter and symbol. A wrong link only fails the check. When a new quarter is out (late January, May, July, October) add its links, then `python3 engine/flow_filing.py probe`; companies without a link come last.
 - The cost total and so the operating profit must agree too: where Screener counts a one-off among the costs and the filing does not (Trent, Nestlé, Britannia in the September 2026 quarter), the company is skipped.
+- After two look A days a company look B fits is taken first; if none fits, look A runs again.
 - A live reel that stops at any step goes to the planner.
 - Test: a `-vN` slug never enters topics.json and stops instead of going to the planner.

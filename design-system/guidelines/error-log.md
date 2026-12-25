@@ -2542,6 +2542,13 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: token_ledger.attempt() read dollars, minutes and commands per request (run_report.measure), and a request that went on after a limit has one receipt per attempt, so each attempt carried the request's whole spend. run_report.whole_post added the request's clock once per attempt too.
 - Rule: a request's dollars, minutes and commands stand once, on the attempt holding its pictures or clips (else its last); the others say `counted_in`. Receipts are never changed. Every attempt is labelled fresh, rework or continuation, and `waited` when it ended on a limit or provider wait. First-pass acceptance (steps passed on their first answer, of steps run) is read off each build and summed per post.
 - Check: engine/test_token_ledger.py (pays once, first pass).
+## E-311 · 2026-12-25 · Look A three days running on the flow reel
+**Symptom.** flow-2026-12-23, -24 and -25 were all look A, against "never one look three days running" (FLOWVIZ §2).
+**Cause.** The code picked the company first and the look after. Adani Enterprises' staff band is under 3 % of sales, too thin for look B, so
+look A was all that was left.
+**Rule.** After two look A days the pick passes over companies look B does not fit; if none fits, look A runs again.
+**Check.** `test_a_third_day_of_look_a_goes_to_a_company_look_b_fits` (engine/test_flow_build.py).
+
 ## E-309 · 2026-12-25 · Two right corrections refused, and a passed post stopped for a lost sentence
 - Symptom: post-market (test 56) kept "Belrise" on its cover because "Belrise Industries had its best day since listing." had 50 characters where the old line had 39; its picture and clip then waited, since a finding was open. Gold loans (test 54) kept "Q3 FY27" because "October to December" lost the figure 27.
   Gold loans (test 57) then passed the desk with nothing blocking and still ended as failed: the short second look had dropped the sentence on slide 3's picture that the final record needs.

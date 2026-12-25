@@ -89,7 +89,8 @@ def facts(slug, note=""):
     if saved.get("filing"):
         return saved
     today = date.fromisoformat(SLUG.fullmatch(slug).group(1))
-    tried = []
+    tried, spare = [], None
+    turn = b_turn(slug)
     # in choose()'s order, companies whose filing link is saved first
     known = flow_filing.known()
     for c in sorted(flow_facts.choose(today, note), key=lambda c: c["symbol"] not in known)[:TRIES]:
@@ -101,14 +102,34 @@ def facts(slug, note=""):
         if got and len(bands(pack, got, "A")["out"]) < 4:
             got, why = None, "fewer than four confirmed bands"
         if got:
-            d.mkdir(parents=True, exist_ok=True)
-            out = {"by": "flow-build", "name": c["name"], "symbol": c["symbol"], "pack": pack, "filing": got, "tried": tried}
-            wj(d / "facts-pack.json", {"slug": slug, "subject": c["name"], **pack})
-            wj(d / "filing.json", out)
-            return out
+            out = {"by": "flow-build", "name": c["name"], "symbol": c["symbol"], "pack": pack, "filing": got}
+            if not turn or fits_b(out):
+                return keep(slug, {**out, "tried": tried})
+            spare, why = spare or out, "look A would run a third day and look B does not fit this company"
         tried.append(f"{c['symbol']}: {why}")
         print(f"flow facts · {tried[-1]}")
-    return None
+    return keep(slug, {**spare, "tried": tried}) if spare else None     # a third A day beats a reel from the planner
+
+
+def keep(slug, out):
+    d = folder(slug)
+    d.mkdir(parents=True, exist_ok=True)
+    wj(d / "facts-pack.json", {"slug": slug, "subject": out["name"], **out["pack"]})
+    wj(d / "filing.json", out)
+    return out
+
+
+def b_turn(slug):
+    """the last two reels were both look A, so a third is due another look (FLOWVIZ §2: never one look three days running)"""
+    posts = [p for p in rj(ROOT / "studio/flowviz/topics.json").get("posts", []) if p["slug"] != slug]
+    return [p.get("look") for p in posts[-2:]] == ["A", "A"]
+
+
+def fits_b(f):
+    """look B needs four bands, each wide enough to read"""
+    q = f["filing"]["quarters"][f["pack"]["latest"]]
+    out = split(q, "B")["out"]
+    return len(out) == 4 and min(out.values()) > 0.03 * q["revenue"]
 
 
 # ---------------------------------------------------------------- figures → bands
@@ -581,9 +602,7 @@ def desk(slug, f, b, ask=desk_ask):
 
 # ---------------------------------------------------------------- the run
 def figures(slug, f):
-    trial = split(f["filing"]["quarters"][f["pack"]["latest"]], "B")["out"]
-    b_ok = len(trial) == 4 and min(trial.values()) > 0.03 * f["filing"]["quarters"][f["pack"]["latest"]]["revenue"]
-    look = rj(folder(slug) / "flow.json").get("look") if rj(folder(slug) / "flow.json").get("by") == "flow-build" else choose_look(slug, b_ok)
+    look = rj(folder(slug) / "flow.json").get("look") if rj(folder(slug) / "flow.json").get("by") == "flow-build" else choose_look(slug, fits_b(f))
     b = bands(f["pack"], f["filing"], look)
     return b, finding(b)
 
