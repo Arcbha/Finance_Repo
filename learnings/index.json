@@ -1,11 +1,11 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 1,
+  "ACCEPTED": 2,
   "ADAPTED": 4,
   "CLOSED": 4,
   "DEFERRED": 5,
-  "REVIEWED": 13,
+  "REVIEWED": 12,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -1020,15 +1020,15 @@
    "title": "The flow reel joins two large costs into one band called etc",
    "area": "engine/flow_build.py",
    "priority": "P3",
-   "status": "REVIEWED",
+   "status": "ACCEPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ACCEPTED",
+   "reason": "Both points right. E-390: two bands unless one is under ₹1; year-ago figures use the same base. Commit ad7101e2 is waiting for its merge; Vodafone Idea is rebuilt as flow-2026-12-25-v6.",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T19:05:34+00:00",
-   "updated_at": "2026-12-25T19:11:33+00:00",
+   "updated_at": "2026-12-25T19:13:35+00:00",
    "revision": 1,
    "key": "c58ca10b4cf83fed",
    "files": {},
@@ -1041,6 +1041,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-25T19:11:33+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ACCEPTED",
+     "at": "2026-12-25T19:13:35+00:00",
      "by": "account-1"
     }
    ]
