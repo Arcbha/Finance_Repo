@@ -359,3 +359,19 @@ def test_a_loss_is_compared_in_one_unit():
     b = {"in": {"loss": 50.3}, "out": {}, "was": {"loss": 48.7}, "crore": {"loss": 5975}, "places": 1, "folded": [], "look": "A"}
     assert fb.takeaway("loss", b) == "Loss: ₹50.3 for every ₹100 in, up from ₹48.7 a year ago"
     assert fb.takeaway("loss", {**b, "was": {}}) == "Loss: ₹50.3 for every ₹100 in, or ₹5,975 crore"
+
+
+def test_every_caption_sentence_states_a_figure():
+    """flow-2026-12-25-v2's caption ended "This covers the money that comes in and goes out for the company." """
+    b = fb.bands(PACK, reel()["filing"], "A")
+    good = fb.own_about("Tata Consumer", b, "Sep 2026")
+    assert not fb.about_problems(good, b)
+    assert "no figure backs" in fb.about_problems(good + " This covers the money that comes in.", b)[0]
+
+
+def test_a_poor_text_layer_still_reads():
+    """Nykaa, Sep 2026: "TOT AL EXPENSES" hid the total and "61 .63" shifted the year-ago column"""
+    import re
+    line = next(x for x in FILING.splitlines() if re.search("total expenses", x, re.I))
+    bent = FILING.replace(line, re.sub("total expenses", "TOT AL EXPENSES", re.sub(r"\.(\d\d)", r" .\1", line), flags=re.I))
+    assert bent != FILING and confirmed(bent)[0] == confirmed()[0]

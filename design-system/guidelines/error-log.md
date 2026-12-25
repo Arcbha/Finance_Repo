@@ -2891,6 +2891,12 @@ a loss in crore against a loss per ₹100.
 - Rule: a second figure joined to the first without a verb of its own takes the first one's direction.
 - Check: engine/test_assurance.py.
 
+## E-389 · 2026-12-26 · A stray space in a filing's text layer refused a true company
+**Symptom.** Nykaa's own September 2026 filing was refused: "revenue matches but not total_expenses".
+**Cause.** Its text layer prints "TOT AL EXPENSES", and "61 .63" for 61.63, which also shifts every later column.
+**Rule.** The reader mends a split "total" and a figure split before its decimals; the figure must still equal Screener's, so nothing is loosened.
+**Check.** `test_a_poor_text_layer_still_reads` (engine/test_flow_build.py). Captions: `test_every_caption_sentence_states_a_figure`.
+
 ## E-387 · 2026-12-25 · Removing a repeated figure deleted one the sentence needed
 - Symptom: evening-2026-12-21-v5: "Certificates of deposit worth rupees mature". Account 2's finding 1; Archit held the story until it was fixed.
 - Cause: code cut any figure the heading prints and a list of known broken endings tried to catch the damage.
