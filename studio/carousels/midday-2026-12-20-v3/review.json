@@ -1,62 +1,21 @@
 {
  "slug": "midday-2026-12-20-v3",
- "export": "7384d00fe4a95565",
+ "export": "b85bf4e02f4359bc",
  "defects": [
   {
-   "slide": 2,
-   "area": "desk",
-   "what": "Replace the repeated cover news with the regional split, and give the exchange's full name."
-  },
-  {
-   "slide": 3,
-   "area": "reader",
-   "what": "“The middle age was 38 years in FY20. Now 37.6% of registered investors are below 30, as of October 2026.”: It gives the old median age and then switches to the share of investors under 30, so the two cannot be compared. 'Middle age' also reads like the life stage, and FY20 is not explained."
-  },
-  {
-   "slide": 3,
-   "area": "reader",
-   "what": "“Follow The Rupee Magazine to understand who owns listed shares.”: A sign-off appears in the middle of the story and raises ownership, which nothing before it had set up, so I wondered if the carousel had ended."
-  },
-  {
-   "slide": 4,
-   "area": "reader",
-   "what": "“Total client codes (each broker's investor account) rose from 27 crore in September 2026, so one person can hold several.”: The sentence says what the figure rose from but not what it rose to, so I had to take that from the headline. 'So one person can hold several' does not follow from the rise."
-  },
-  {
-   "slide": 5,
-   "area": "reader",
-   "what": "“In rupees: add up what all the shares held by holders of NSE-listed shares are worth.”: The wording is circular ('shares held by holders of ... shares'), and I had to reread it to see that it means the total value of all listed shares."
-  },
-  {
-   "slide": 5,
-   "area": "reader",
-   "what": "“NSE-listed shares reach ₹508.3 lakh crore in value”: The story jumps from investor numbers and accounts to market value without saying how they are connected."
-  },
-  {
-   "slide": 5,
-   "area": "desk",
-   "what": "Remove the circular wording and connect market value to the investor story."
-  },
-  {
    "slide": 6,
    "area": "reader",
-   "what": "“Registrations grew at a compound annual growth rate of 24.3% since end-FY21.”: 'Compound annual growth rate' and 'end-FY21' are not explained for a newcomer."
+   "what": "“The latest milestone is part of a years-long increase in people registering with NSE.”: Slide 6 does not name the milestone, and after slides 4 and 5 on 28 crore accounts and market value, I had to guess it meant the 14 crore investors from slide 1."
   },
   {
    "slide": 6,
    "area": "desk",
-   "what": "Replace the queue picture with one showing recognisably Indian people registering in an Indian setting."
+   "what": "six to eight months does not match a confirmed fact (named: none)"
   },
   {
-   "slide": 8,
-   "area": "reader",
-   "what": "“NSE investors can see how mutual funds fit into the ownership count.”: I could not tell whether this promises a future post, points back to slide 7 or refers to something investors can check themselves."
-  },
-  {
-   "slide": 8,
-   "area": "freshness",
-   "what": "text-only closing slide with logo lockup",
-   "fix": "Close on the cover's crowd folding the orange cloth, with the words above."
+   "slide": 6,
+   "area": "desk",
+   "what": "Remove the background-only 'six to eight months' figure, and replace the unnamed 'latest milestone' dek."
   }
  ]
 }

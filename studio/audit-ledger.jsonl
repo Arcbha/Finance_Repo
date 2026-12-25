@@ -1320,3 +1320,4 @@
 {"at": "2026-12-25T22:27:51Z", "kind": "carousel", "slug": "postmarket-2026-12-16-v2", "run": 18, "verdict": "PASS", "spec": "8de2cbc28fb6", "fails": []}
 {"at": "2026-12-25T22:41:14Z", "kind": "carousel", "slug": "evening-2026-12-19-v2", "run": 6, "verdict": "FAIL", "spec": "77c8f1a0a5c0", "fails": []}
 {"at": "2026-12-25T22:42:34Z", "kind": "carousel", "slug": "evening-2026-12-19-v2", "run": 7, "verdict": "PASS", "spec": "77c8f1a0a5c0", "fails": []}
+{"at": "2026-12-25T22:47:55Z", "kind": "carousel", "slug": "midday-2026-12-20-v3", "run": 10, "verdict": "FAIL", "spec": "7ab719a8eeee", "fails": []}
