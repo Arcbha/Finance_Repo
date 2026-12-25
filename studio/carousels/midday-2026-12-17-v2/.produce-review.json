@@ -1,0 +1,26 @@
+{
+  "step": "review",
+  "status": "failed",
+  "problems": [
+    "  slide 5 · reader: “Bad-loan costs could climb to 1.5%”: It does not say 1.5% of what, so I cannot tell how large the cost is.",
+    "  slide 7 · reader: “Watch whether gold-loan lenders can grow without giving bigger loans for the same gold.”: Nothing earlier said that lenders have been giving bigger loans for the same gold, or why that matters for growth.",
+    "  slide 7 · reader: “Loan balances could grow 3% versus the previous quarter”: The next line calls this slower growth, but no earlier growth figure is given to compare it with."
+  ],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 70.5,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/audit.txt": "4902baf91873df2fbc75b8c752d3885c4730ea69e315c8fc6ffea15ee34641ae"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/desk.md": "fde134a07124ea838779e0dddd58819ae8868abcc27d4d46a34c9c95fad3edc8",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/cold-read.json": "c0b966daa9dbadb8ea0185a60a90c9242f0bf79c3418a8d5724ef6675b9559ea"
+  },
+  "at": "2026-12-25T03:43:37+00:00",
+  "req": "build-20261224-221946-midday-2026-12-17-v2",
+  "attempt": "51716934344.1"
+}

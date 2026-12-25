@@ -726,6 +726,122 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-17-v2",
+   "kind": "carousel",
+   "title": "Manappuram Finance lends against gold that moves",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-17-v2/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-17-v2/01.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v2/02.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v2/03.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v2/04.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v2/05.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v2/06.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v2/07.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v2/08.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v2/out/08.png"
+    }
+   ],
+   "caption": "Gold can bounce today and still leave gold-loan lenders with less room to recover their money.",
+   "rendered": "2026-12-25T03:42:26Z",
+   "created": "2026-12-24T13:32:08Z",
+   "postDate": "2026-12-17",
+   "coverOptions": {
+    "poster": "midday-2026-12-17-v2-cover",
+    "chosen": "c",
+    "why": "It shows the business at a glance: jewellery pledged, with a soft margin underneath. The same cushion explains slide 2's thinner buffer and slide 3's reprieve, its movement is one large simple swell, and the top of the frame is free for the claim.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The gold ribbon dance",
+      "idea": "A lender dances with a wide gold ribbon that will not hold still. She has loan money in one hand and the moving gold price in the other.",
+      "beats": "Read the company name, land on 'moving', then follow the gold ribbon down to the dancer keeping her balance.",
+      "src": "studio/posters/midday-2026-12-17-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Gold on a soft cushion",
+      "idea": "One oversized gold earring, the pledged jewellery, sits on a velvet cushion that keeps rising and sinking. The cushion is the lender's safety margin, and it moves with the gold price.",
+      "beats": "Read the company name, land on 'moving', then see the heavy gold pressing into the cushion that has to hold it.",
+      "src": "studio/posters/midday-2026-12-17-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: cover motion",
+    "Pending review: visual freshness",
+    "slide 5 · reader: “Bad-loan costs could climb to 1.5%”: It does not say 1.5% of what, so I cannot tell how large the cost is.",
+    "slide 7 · reader: “Watch whether gold-loan lenders can grow without giving bigger loans for the same gold.”: Nothing earlier said that lenders have been giving bigger loans for the same gold, or why t",
+    "slide 7 · reader: “Loan balances could grow 3% versus the previous quarter”: The next line calls this slower growth, but no earlier growth figure is given to compare it with."
+   ],
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 1.6
+     }
+    },
+    "tokens": {
+     "input": 8,
+     "output": 14198,
+     "cache_read": 0,
+     "cache_write": 42280,
+     "total": 56486
+    },
+    "minutes": 1.6,
+    "failovers": 0,
+    "finished": "2026-12-25T03:43:28+00:00",
+    "kind": "midday",
+    "total_pct": 4.0,
+    "runs": 3
+   }
+  },
+  {
    "slug": "evening-2026-12-21-v3",
    "kind": "carousel",
    "title": "Belrise Industries looks beyond car parts",
@@ -1883,112 +1999,6 @@
     "kind": "revise",
     "total_pct": 32.0,
     "runs": 2
-   }
-  },
-  {
-   "slug": "midday-2026-12-17",
-   "kind": "carousel",
-   "title": "When gold falls, the loan book shakes",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-17/01.jpg",
-     "full": "studio/carousels/midday-2026-12-17/out/01.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-17/02.jpg",
-     "full": "studio/carousels/midday-2026-12-17/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-17/03.jpg",
-     "full": "studio/carousels/midday-2026-12-17/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-17/04.jpg",
-     "full": "studio/carousels/midday-2026-12-17/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-17/05.jpg",
-     "full": "studio/carousels/midday-2026-12-17/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-17/06.jpg",
-     "full": "studio/carousels/midday-2026-12-17/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-17/07.jpg",
-     "full": "studio/carousels/midday-2026-12-17/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-17/08.jpg",
-     "full": "studio/carousels/midday-2026-12-17/out/08.png"
-    }
-   ],
-   "caption": "Gold is the cushion under every gold loan. When it falls, the lender's book feels it.\nRBI caps a gold loan at 85%, 80% or 75% of the gold's value, by loan size, and the cap holds every day.\nFor education, not advice.",
-   "rendered": "2026-12-17T18:21:35Z",
-   "created": "2026-12-17T07:09:21Z",
-   "coverOptions": {
-    "poster": "midday-2026-12-17-cover",
-    "chosen": "a",
-    "why": "Studio pick a: built on the editor's painted art, recent picks were a; c kept as the editor's alternative.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The gold river",
-      "idea": null,
-      "beats": "gold river level dropped under two moored boats; three notches on the stone pier; headline in ink over the gofun top",
-      "src": "studio/posters/midday-2026-12-17-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The gold cushion",
-      "idea": null,
-      "beats": "gold-foil cushion half deflated under an iron safe tilting into it; a small vermilion valve cap hangs open; headline over the empty upper backdrop",
-      "src": "studio/posters/midday-2026-12-17-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 56.0,
-    "weekly_pct": 2.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 56.0,
-      "weekly_pct": 2.0,
-      "minutes": 58.0
-     }
-    },
-    "tokens": {
-     "input": 368,
-     "output": 143916,
-     "cache_read": 21335441,
-     "cache_write": 907082,
-     "total": 22386807
-    },
-    "minutes": 58.0,
-    "failovers": 0,
-    "finished": "2026-12-17T18:25:33+00:00",
-    "kind": "resume",
-    "total_pct": 97.0,
-    "runs": 3
    }
   },
   {

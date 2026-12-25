@@ -1,0 +1,38 @@
+{
+ "at": "2026-12-25T03:42:26+00:00",
+ "req": "build-20261224-221946-midday-2026-12-17-v2",
+ "attempt": "51716934344.1",
+ "asked": true,
+ "stages": {
+  "review": {
+   "status": "done",
+   "fixed": [
+    "slide 2: dek, bullets rewritten in the review's own words",
+    "slide 3: heading, dek, copy rewritten in the review's own words",
+    "slide 4: dek, copy rewritten in the review's own words",
+    "slide 5: heading, dek, bullets rewritten in the review's own words",
+    "slide 6: copy rewritten in the review's own words",
+    "slide 7: copy rewritten in the review's own words",
+    "slide 1: cover claim: “Manappuram Finance lends against a moving gold price” → “Manappuram Finance lends against gold that moves”",
+    "slide 1: a new take of the loop"
+   ],
+   "left": [],
+   "asked": true,
+   "retry": true,
+   "seen": {
+    "01.mp4": "49cc8051bf4f8d43d14014db4b85c1895bbb55da4bef8d24ce2d07ce940737fb",
+    "02.png": "d498f5af814d16ab3ce09fbae3df5b17d09e1fadda74ef2753b66bd279e137fa",
+    "03.png": "cfcabcd824ff763166a37e5fa81d13cfcdbedfb89be9d7b7989a0ee79b0ee392",
+    "04.png": "8dc354897b8bada0e4ac847bc7bc994ce1bd3409d342f568feaab3f3c831114a",
+    "05.png": "183476273f910463afdc8d166d6ae59df4acb445cc09822ff79534ede29f18c5",
+    "06.png": "cb55b569e75f8f7a966d43a0f8da5b1b0090cc1b2d524096087d1a69da0c1e9c",
+    "07.png": "6e257857a6fb333e55b06661f70c432fc0a1b1fe97eaf7749f9e044c41a03395",
+    "08.png": "a626a23629ef3de13cded98771080d58b052ea4a422c550889e0da3241cc10cb"
+   },
+   "pictures": []
+  }
+ },
+ "bought": [
+  "clip"
+ ]
+}
