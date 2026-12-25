@@ -1,0 +1,12 @@
+{
+ "slug": "evening-2026-12-21-v5",
+ "kind": "evening",
+ "note": "Editor's story link: https://www.livemint.com/news/rbi-discusses-liquidity-strain-ahead-of-heavy-bulk-deposit-maturities-bankers-say-11797843991032.html",
+ "by": "chat",
+ "controller_test": true,
+ "added": "2026-12-25T23:28:59+05:30",
+ "status": "pending",
+ "controller_redo": "facts",
+ "controller_keep": "creative",
+ "why": "VALIDATION V1 story 5 of 5, attempt 4: held by Archit until repetition no longer deletes an essential figure; that fix (E-387) merges with this request. A sixth fact by code (E-384); the sum with the rupee sign passes (E-381). The paid cover call is kept."
+}
