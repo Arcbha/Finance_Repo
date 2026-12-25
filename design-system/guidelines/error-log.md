@@ -2614,6 +2614,11 @@ look A was all that was left.
 - Rule: a hyphenated word with no capital after its hyphen names a kind of thing, never a company; no list of endings is kept. "A business that ..." may carry a figure when the slide's heading names the figure's owner. Ranges are written out on both sides. "From its listing price" counts as since the listing.
 - Check: engine/test_claims.py, engine/test_change_period.py, case R70. `python3 engine/edition_case.py run midday-2026-12-17-v2 --until plan` and the same for evening-2026-12-21-v2 pass.
 
+## E-248 · 2026-12-25 · The planner never heard the rules its fixed lines are judged by
+- Symptom: of the 35 lines the fresh reader quoted as unclear in the four first reviews of 24-25 Dec (Belrise, post-market, gold loans, Vedanta), 24 were the plan's own headings and deks ("a thinner cushion", "a reprieve", no forecaster, 3% growth with no earlier rate, "Friday" with no date). Account 2, FIRST-PASS.md.
+- Cause: no later step may change a planned heading or dek, but "no figure of speech", "who made the forecast" and "of what, from what" were told only to the slide-words call; the session rule asked for "Friday's close" with no date.
+- Rule: the plan call hears those rules (clear_copy.PLAN_RULES); a slide naming the last session's weekday gives its date once, only when a fact gives that date (else the figure check refuses the date; Account 2's review); four glossary terms added. Account 2 patch 11, unchanged. Unproven until a fresh paid post's first review.
+- Check: engine/test_clear_copy.py (planner hears the rules).
 ## E-314 · 2026-12-25 · True facts held over the article's own year, weekday or the sentence next door
 - Symptom: a free check of the next validation story and of every fact held so far found more true sentences held: "in November 2026" where the article prints "in November", "on Tuesday, 22 Dec 2026" where it prints "On Tuesday", and Pernod Ricard's main news, because the next sentence says "without mentioning any further details".
 - Cause: each year had to be printed in the same sentence, and a "without" anywhere in a two-sentence passage counted as a denial of the whole passage.
