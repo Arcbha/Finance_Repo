@@ -2,9 +2,19 @@
 
 Plan: Archit's Account 1 brief (25 Dec 09:32 IST), on top of the Carousel Optimisation Plan (24 Dec). This file is the one backlog
 and the handoff. One editor: the "Optimise Sol, Sonnet and Opus usage" thread (primary); the midday thread ("Cut midday and
-evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-25 21:40 IST.
+evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-26 00:05 IST.
 
 ## Handoff (read first)
+
+- 25 Dec 23:40 IST: NEW BRIEF (Archit 23:11): continuous production loop through 26 Dec, reels back in scope, targets five
+  certified carousels and two reels. Rolling queue of 18 stories below (10 fresh from 24–25 Dec, 8 past reserves), all declared.
+  Continuation by code only (Archit 23:23: no recurring Claude chat): each build-now run starts the next waiting request itself
+  (45 of 49 runs on 25 Dec), every automerge re-checks the queue, plus schedule.yml :17 and build-now :11/:41 timers (GitHub fired
+  6 of 24 and 4 of 48 on 25 Dec) and the RM kick tasks. Gap: a request parked at a limit at a quiet hour waits for the next timer
+  that fires or the next push; the wake trial from 26 Dec measures it.
+  HOLD: evening-2026-12-21-v5 (banks' cash, RBI) until Account 2 finding 1 (removing repetition must never delete an essential
+  figure) is fixed by the midday thread. Findings 2 (calendar must not move announcement dates, PR 645) and 3 (approvals not
+  weakened, PR 650): owners as the coordinator splits them.
 
 - 25 Dec 21:40 IST: stories 3 and 5 stopped on engine faults (rows 3.1, 3.2, 5.1), all fixed on the midday thread's PR 673
   (E-349 and the three causes). Next in the slot: story 5 from facts, story 3 after its bought pictures, then Vedanta. Scorecard so
@@ -81,9 +91,15 @@ evening post costs") and the leaks thread ("Find the next token and call leaks")
 | 2.1 | evening-2026-12-21-v4 (Pernod Ricard India IPO papers) | build-20261225-181658 | main ff529032 (PRs 654, 655, 657) | failed at facts: 4 of 6 usable; the 20 sites after a brand list were read as Absolut's, and the filing sentence refused for the word "advertisement" | 2,539 DeepSeek | PR 663 (E-334): on the saved draft 6 of 6 |
 | 2.2 | evening-2026-12-21-v4 from facts | build-20261225-185553 | PR 663 | first pass through facts, plan, slides, creative, pictures (2 options + 6, $0.15) and render; desk PASS on figures, reader 4; clip refused (25% of the motion under words, want ≤ 15%); after one repair the review still failed slide 4: "the parent's shares" read as the French parent's stock, and slide 4 repeats slide 2's offer for sale | 99,918 (102,457 over 2.1–2.2; Sonnet 45,031, Opus 21,688, Sol 19,937; $0.197) | midday thread E-343 (cover words keep the bought clip), E-344 (one words call for open reader lines); attempt 3 after a free rehearsal |
 | 2.3 | evening-2026-12-21-v4, nothing made again; slide 4's open line printed by code, one look | build-20261225-200451 | E-344 (rehearsed --redo: PASS, 0 paid) | done, reader 5, every word check passed; **needs-repair**: both cuts of the one bought cover clip were refused, so the cover is a still (Archit's 23 Dec rule). The take was right to be refused: Seedance invented a meadow, sky and made-up lettering behind the headline, which showed as 25% of the motion under the words | 24,942 Sonnet (127,399 over 2.1–2.3; $0.197) | gap noted: no check names invented text or scenery in a take; only motion-under-words caught it. A held-still-under-words cut was tried offline and dropped: it would have let that take through |
-| 3.1 | postmarket-2026-12-16-v2 (the 16 Dec session) | build-20261225-203925 | main 64ac… before E-348 | stopped at slide 4's words: the word check counted "yields" as a second unexplained term right after the slide explained "a bond yield"; the dek was locked, so no rewrite could clear it | 41,819 (Sol 18,245; $0.005) | midday thread E-348 |
+| 3.1 | postmarket-2026-12-16-v2 (the 16 Dec session) | build-20261225-203925 | engine 40bc8dae (after PRs 663–668, before E-348) | stopped at slide 4's words: the word check counted "yields" as a second unexplained term right after the slide explained "a bond yield"; the dek was locked, so no rewrite could clear it | 41,819 (Sol 18,245; $0.005) | midday thread E-348 |
 | 3.2 | postmarket-2026-12-16-v2 from slides | build-20261225-210349 | PR 672 (E-347, E-348) | through creative and pictures (2 options + 6, $0.16); stopped at the final check: it judged the post by 16 Dec's rules (no headline/subheading check, no fresh reader asked), and slide 3 printed its follow line twice instead of its story | 28,725 (70,544 over 3.1–3.2; Opus 22,875; $0.164) | midday thread, PR 673 |
+| 3.3 | postmarket-2026-12-16-v2 | build-20261225-214904 | engine 82a1d514 | through render and cover video; stopped at review: the word checks refused the reviewer's own wording on slide 4 | 40,000 (Sonnet 31,569; $0.046) | midday thread E-373–375 |
+| 3.4 | postmarket-2026-12-16-v2 | build-20261225-223705 | engine 4ae66b6e | stopped at review: the reader could not tell why oil and US yields weighed on bonds, nor slide 6's share purchase | 28,841 (Sonnet 26,329) | midday thread |
+| 3.5 | postmarket-2026-12-16-v2 | build-20261225-232021 | engine d82adc43 | stopped at review again on the same reader point (direction of oil and yields not stated) | 10,926 Sonnet; post so far 5 attempts, 150,311 tokens, $0.209: over the 110,000 target | midday thread E-389, E-390 (PR 683) |
 | 5.1 | evening-2026-12-21-v5 (banks' cash shortage before bulk-deposit maturities, Mint) | build-20261225-210350 | PR 672 | stopped at facts: the article's "(VRR)" was read as a company, so the RBI's ₹5 trillion fact was dropped | 1,535 DeepSeek | midday thread, PR 673 |
+| 5.2 | evening-2026-12-21-v5 | build-20261225-214903 | engine 82a1d514 | facts 4 of 5: the new draft dropped a fact | 1,521 DeepSeek | midday thread |
+| 5.3 | evening-2026-12-21-v5 | build-20261225-223706 | engine 4ae66b6e | through facts, plan, slides, copy, creative and layout; stopped at the free dry run (financial preflight on slide 1's number), before any purchase | 47,500 (Sol 18,814; Opus 21,036; $0.001) | midday thread; attempt 4 queued with E-387 (Account 2 finding 1) |
+| R1.1 | midday-2026-12-20-v3 (NSE 14 crore investors, reserve 1) | build-20261225-232020 | engine d82adc43 | stopped at plan: 2 lines still refused after the correction | 24,172 (Sol 20,161) | midday thread |
 
 Story 1 has used 5 attempts, so the 1.5-attempt average is already missed for V1. Merged during the window, each with free replay
 and full suite: 634 (leaks), 637 (midday), 640 (publish hold, E-246 class: premarket-2026-12-24 and every -vN of it stay unpublished),
@@ -91,6 +107,52 @@ and full suite: 634 (leaks), 637 (midday), 640 (publish hold, E-246 class: prema
 trial, 26 Dec – 1 Jan, ends 2 Jan). PR 646 (E-331): a test build of an edition not declared in `validation`, or missing any list,
 refuses to start before anything is bought; story 4 (premarket-2026-12-28-v2) was in no list and is now declared with story
 premarket-2026-12-17-v2's 20 lists. The words-only trial (leaks thread, $0.05 cap) is outside V1.
+
+## Assigned to Account 2 (learnings branch; nobody here works on these while ASSIGNED unless critical, then `cancel` first)
+
+Read with `python3 tools/learnings/learnings.py show <ID>`. Answers come back as findings `--related <ID>`; we review, integrate and merge.
+
+| ID (A1-20261225-…) | Problem | Area | Reviewer here |
+|---|---|---|---|
+| company-owner-check-from-one-list-of-entities-per-article | owner check from one entity list per article | fig_meaning | leaks thread |
+| name-invented-text-or-scenery-in-a-bought-cover-clip | a free check naming invented lettering or scenery in a bought clip (saved Pernod take) | poster.py | this thread |
+| rehearse-later-stages-for-a-post-that-was-never-rendered | rehearse --redo on a post with no exports | rehearse.py | leaks thread |
+| step-rows-miss-model-calls-that-the-receipts-count | backlog B7 | run_report | this thread |
+| one-word-check-for-drafts-plans-and-saved-posts | backlog S4, replay comparison first | copy_contract | leaks thread |
+| inventory-of-dead-switches-and-tools-only-scripts | backlog S5 | model-routing.json | this thread |
+| read-the-first-days-of-the-wake-trial | timer reliability and worst-case wait, from 27 Dec | tools/wake-trial | this thread |
+
+## Rolling story queue (Archit 25 Dec 23:11 IST: at least ten eligible; fresh first, then untested past stories with their own dates)
+
+Owner of the queue and order: "Optimise Sol, Sonnet and Opus usage". Carousels are built by "Cut midday and evening post costs",
+reels by "Cut flow reel AI calls" (it may take any fresh story below for a reel; say which). All unpublished. Fresh stories come
+from `news/morning/2026-12-25/candidates.json` (ET + Mint since the 24 Dec close, gathered 23:17 IST). Each slug is declared in
+`validation` (gate passes). A build after its day is a replay: it stands at the edition's post time (midday 12:30, evening 19:30),
+and every article below came out before that. Take the next line whose state is "ready"; mark it when you queue it.
+
+| # | Slug | Story (outlet, published IST) | Link | State |
+|---|---|---|---|---|
+| Q1 | evening-2026-12-25-v2 | EQT-backed Straive files DRHP for a ₹3,000 crore IPO, all offer for sale (Mint + ET, 25 Dec 18:50) | https://www.livemint.com/companies/news/eqtbacked-straive-files-drhp-for-rs-3-000-crore-ipo-entire-issue-to-be-ofs-check-details-11798201224079.html | ready |
+| Q2 | midday-2026-12-25-v2 | SEBI proposes wider automatic trading curbs to prevent insider trading (ET, 24 Dec 20:38) | https://economictimes.indiatimes.com/markets/stocks/news/sebi-proposes-wider-automatic-trading-curbs-to-prevent-insider-trading/articleshow/137020097.cms | ready |
+| Q3 | midday-2026-12-25-v6 | FMCG makers face a testing 2027: rising costs, cautious consumers (Mint, 25 Dec 08:00) | https://www.livemint.com/industry/rising-costs-cautious-consumers-fmcg-makers-face-a-testing-2027-11797746785222.html | ready |
+| Q4 | evening-2026-12-24-v2 | How IPO-bound PhonePe became profitable in H1 FY27 (Mint, 24 Dec 15:09) | https://www.livemint.com/market/ipo/how-ipo-bound-phonepe-become-a-profitable-fintech-firm-in-h-1fy27-check-expected-timeline-issue-size-dividend-policy-11798103459881.html | ready |
+| Q5 | midday-2026-12-25-v5 | Customs duty relief for wind turbine components in SEZs (Mint, 25 Dec 06:00) | https://www.livemint.com/industry/energy/wind-turbine-components-sez-customs-duty-relief-budget-11798090977053.html | ready |
+| Q6 | midday-2026-12-25-v3 | SEBI says it may oust Sundaram-Clayton's company secretary (Mint, 24 Dec 20:40) | https://www.livemint.com/companies/firing-line-sebi-says-it-may-oust-sundaram-clayton-company-secretary-11798118847210.html | ready |
+| Q7 | evening-2026-12-24-v3 | Index funds have their worst year in seven (Mint, 24 Dec 13:29) | https://www.livemint.com/market/stock-market-news/india-index-funds-outflows-2026-weak-equity-market-returns-11798092859730.html | ready |
+| Q8 | evening-2026-12-25-v3 | Inside the C2C SEBI corruption case (Mint explainer, 25 Dec 16:23) | https://www.livemint.com/market/mint-explainer-inside-the-c2c-sebi-corruption-case-11798187475192.html | ready |
+| Q9 | midday-2026-12-24-v3 | Scripbox Wealth Managers files IPO papers confidentially (ET, 24 Dec 11:57) | https://economictimes.indiatimes.com/markets/ipos/fpos/bengaluru-based-scripbox-wealth-managers-confidentially-files-ipo-papers-with-sebi/articleshow/137004458.cms | ready |
+| Q10 | midday-2026-12-25-v4 | Baanganga Gold gets SEBI's nod for a ₹720 crore IPO (ET, 24 Dec 19:11) | https://economictimes.indiatimes.com/markets/ipos/fpos/baanganga-gold-gets-sebi-nod-for-rs-720-crore-ipo-check-issue-details-business-model-financials/articleshow/137017856.cms | ready |
+| R1 | midday-2026-12-20-v3 | NSE passes 14 crore investors (past, Account 2 reserve 1) | https://economictimes.indiatimes.com/markets/stocks/news/nse-investor-base-crosses-14-crore-adds-1-crore-in-8-months-registered-accounts-top-28-crore/articleshow/136872411.cms | being prepared by the midday thread |
+| R2 | evening-2026-12-19-v2 | Patanjali Foods pauses its ₹965 crore buyback (past) | https://economictimes.indiatimes.com/markets/stocks/news/patanjali-foods-hits-pause-on-rs-965-crore-buyback-amid-share-price-volatility-board-to-rework-terms/articleshow/136870916.cms | ready |
+| R3 | postmarket-2026-12-17-v2 | The 17 Dec session (past, saved candidates) | — | ready |
+| R4 | midday-2026-12-19-v3 | The Eighth Pay Commission's cost (past) | https://economictimes.indiatimes.com/news/economy/policy/eighth-pay-commission-may-raise-government-salary-pension-bill-by-up-to-1-of-gdp-morgan-stanley/articleshow/136868833.cms | ready |
+| R5 | evening-2026-12-18-v2 | NSE and BSE shares after fee changes (past) | https://www.livemint.com/market/stock-market-news/nse-vs-bse-which-exchange-stock-to-buy-after-sharp-rally-brokerage-upgrades-and-fee-changes-experts-decode-target-11797580673602.html | ready (price targets stay out) |
+| R6 | midday-2026-12-24-v2 | Bosch bonus and share split (past) | https://www.livemint.com/market/stock-market-news/bosch-shares-crash-6-after-bonus-shares-stock-split-record-date-opportunity-to-buy-or-wait-for-more-correction-11798085332663.html | ready |
+| R7 | midday-2026-12-17-v3 | Siemens rises for a fourth day (past) | https://www.livemint.com/market/stock-market-news/siemens-share-price-extends-rally-for-fourth-session-gains-12-whats-driving-the-stock-key-levels-to-watch-targets-11797487261690.html | ready |
+| R8 | postmarket-2026-12-24-v2 | The 24 Dec session, thin day (past) | — | ready |
+
+Order: Q1–Q10, then R1–R8; it alternates IPO, regulation, sector and fund stories so neighbours differ. V1 stories 3 and 5 finish
+first. A blocked story moves to the end with its cause; the next one goes ahead.
 
 ## Account 2 package (25 Dec 10:25 IST): decisions
 

@@ -1,11 +1,11 @@
 FAIL — 1 gate(s) · 0 refused, 1 pending review
-carousel postmarket-2026-12-16-v2 · 8 slides · colour lilac-studio-orchid-weight · 2026-12-25 17:22 UTC
+carousel postmarket-2026-12-16-v2 · 8 slides · colour lilac-studio-orchid-weight · 2026-12-25 18:21 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the postmarket format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the follow slide · end + follow · want the last slide is the solo follow slide (`end` + `follow`); the closing slide is second-last
 ✓ Cover headline · 5 words · want ≤ 9
-✓ Words per slide · words/limit per slide 1:20/38 2:0/50 3:24/50 4:24/50 5:19/50 6:0/50 7:0/38 8:24/38 · want ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
+✓ Words per slide · words/limit per slide 1:20/38 2:0/50 3:24/50 4:15/50 5:19/50 6:0/50 7:0/38 8:24/38 · want ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
 ✓ One hero per slide · ok · want ≤ 1 hero figure
 ✓ Text fits its box · no overflow · want no clipped text
 ✓ Safe area · all inside 72 px margins · want text inside 72 px sides
@@ -79,7 +79,7 @@ carousel postmarket-2026-12-16-v2 · 8 slides · colour lilac-studio-orchid-weig
 ✓ No SVG illustration · 8 slide source(s) scanned · no drawn figures · want pictures are pixels — the editor's art upscaled (engine/upscale.py), photos, archive prints, 3D, shaders; code draws only furniture (≤ 24 shapes, ≤ 40 canvas calls) and charts on `medium: chart` slides (editor 2026-12-01, BAD-VISUAL-VOCABULARY V-06)
 ✓ Caption · hook: Bank shares had the roughest session of the three benchmarks, but shares weren’t the only market that fell. · want carousel.json caption: first sentence ≤ 125 chars that makes the reader want the next line (tension, the number, you), then the story in plain lines, the save/share nudge, the one-line disclaimer; never sources, image/art credits, licence notes, paths or links (editor 2026-12-13)
 ✓ Fresh build · no slide pages · want page structure overlap ≤ 0.4 with each of the last 6 posts: write this post's slide pages from scratch, never from another post's build (E-077)
-◦ Composition echo · looks like evening-2026-12-11 (top-3 0.788, slide 03 ≈ its 06 0.81) · taste signal — fix it or say in notes.md why the post is better without it · measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
+◦ Composition echo · looks like evening-2026-12-11 (top-3 0.782, slide 03 ≈ its 06 0.81) · taste signal — fix it or say in notes.md why the post is better without it · measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
 ◌ Sameness review · no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record) · pending end stage — do it once every ✗ gate passes, not before · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 ✓ No sound · video slides carry a silent track only · want no music or sound in a carousel: the editor adds music in Instagram (editor 2026-11-29); video slides keep a SILENT track so the share sheet accepts them
 ✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop

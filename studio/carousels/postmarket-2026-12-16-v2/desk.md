@@ -35,3 +35,15 @@ Why: Slide 4's figures match, but its cause line omits that oil prices and US yi
 Cold read: FAIL — 2 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 2 fixes
+
+## Final · combined review (2026-12-25T18:22:12+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 194706a16dd8177b
+
+- Fix slide 4: Add that oil and US bond yields rose, and explain what 2036 means.
+
+Why: Slide 4 still omits the oil and US yield rise the last review asked for.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 2 fixes
