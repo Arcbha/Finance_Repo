@@ -1133,6 +1133,24 @@ def contact(out_dir, files, dest):
 # "In the 3rd slide same repeat palette is used … also the same font is being used like last time." Reels had palette
 # novelty (color_check.py, T17 "a new ground every reel") but carousels had no palette check and fonts had no ledger.
 PALETTE_REG = ROOT / "studio/carousels/palettes.json"     # slug → [{"slide": n, "look", "ground", "accent"}]
+
+
+def remember(slug, spec, slides):
+    """rotation memory (palettes, motifs, fonts) for a post that passes its gates. E-336: it was written only by a full render that
+    passed, and a controller post passes later, at certify (`--audit`), so the list stopped at evening-2026-12-16 and no newer post
+    was ever compared with another."""
+    preg = json.loads(PALETTE_REG.read_text()) if PALETTE_REG.exists() else {}
+    preg.pop(slug, None)
+    preg[slug] = [{"slide": n, "look": s.get("look"), **{k: s["palette"][k] for k in ("ground", "accent") if k in s["palette"]}}
+                  for n, s in enumerate(slides, 1) if isinstance(s.get("palette"), dict)]
+    PALETTE_REG.write_text(json.dumps(preg, indent=1, ensure_ascii=False) + "\n")
+    if slug not in GRANDFATHERED_1130:      # the motif ledger: next posts' round-design budget reads it (E-076)
+        import motif
+        motif.record(slug, slides, MOTIF_MEAS.get(slug))
+    freg = json.loads(FONT_REG.read_text()) if FONT_REG.exists() else {}
+    freg.pop(slug, None)
+    freg[slug] = {**(spec.get("fonts") or {}), "at": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
+    FONT_REG.write_text(json.dumps(freg, indent=1, ensure_ascii=False) + "\n")
 FONT_REG = ROOT / "studio/type/used.json"                 # slug → {"head", "body", "at"}
 
 
@@ -3316,6 +3334,8 @@ def main():
             lp.parent.mkdir(parents=True, exist_ok=True)
             lp.write_text(json.dumps(dict(sorted(led.items(), key=lambda kv: str(kv[1].get("postDate")))), indent=1, ensure_ascii=False) + "\n")
         sync_index_audit(a.slug, ok)              # the app's PASS/FAIL tag follows the latest audit, even on --audit / --no-preview runs
+        if ok:                                    # rotation memory: every pass, the full render's and the certifying --audit's alike (E-336)
+            remember(a.slug, spec, slides)
         fr = freshness(a.slug, d, spec, slides)
         print(f"· freshness → {fr.relative_to(ROOT)}")
         print(txt.rstrip())
@@ -3326,19 +3346,6 @@ def main():
                     reg[s["look"]] = a.slug
             if reg:
                 WILD_REG.write_text(json.dumps(dict(sorted(reg.items())), indent=1, ensure_ascii=False) + "\n")
-            if ok:                                   # rotation memory is written only for a post that passes its gates
-                preg = json.loads(PALETTE_REG.read_text()) if PALETTE_REG.exists() else {}
-                preg.pop(a.slug, None)
-                preg[a.slug] = [{"slide": n, "look": s.get("look"), **{k: s["palette"][k] for k in ("ground", "accent") if k in s["palette"]}}
-                                for n, s in enumerate(slides, 1) if isinstance(s.get("palette"), dict)]
-                PALETTE_REG.write_text(json.dumps(preg, indent=1, ensure_ascii=False) + "\n")
-                if a.slug not in GRANDFATHERED_1130:  # the motif ledger: next posts' round-design budget reads it (E-076)
-                    import motif
-                    motif.record(a.slug, slides, MOTIF_MEAS.get(a.slug))
-                freg = json.loads(FONT_REG.read_text()) if FONT_REG.exists() else {}
-                freg.pop(a.slug, None)
-                freg[a.slug] = {**(spec.get("fonts") or {}), "at": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
-                FONT_REG.write_text(json.dumps(freg, indent=1, ensure_ascii=False) + "\n")
             print(f"✓ {len(files)} slides → {out.relative_to(ROOT)}/ · contact.jpg")
             if not a.no_preview:
                 preview(a.slug, d, spec, files, ok)

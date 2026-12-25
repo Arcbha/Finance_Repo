@@ -2,6 +2,48 @@
  "version": 1,
  "reels": [
   {
+   "slug": "flow-2026-12-25-v5",
+   "title": "Eternal keeps ₹3.12 of every ₹100 in sales as operating profit",
+   "angle": "For every ₹100 of sales, Eternal spends ₹60.49 on materials and goods and ₹31.64 on other running costs. Staff costs are ₹4.75 per ₹100 of sales. Operating profit comes to ₹3.12 per ₹100 of sales.",
+   "theme": "flowviz",
+   "captions": "none",
+   "moves": 0,
+   "duration": 6.25,
+   "timing": "loop",
+   "audit": "PASS",
+   "critic": "—",
+   "mp4": "studio/previews/flow-2026-12-25-v5.mp4",
+   "poster": "studio/previews/flow-2026-12-25-v5.jpg",
+   "mb": 0.4,
+   "rendered": "2026-12-25T20:31:01Z",
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.1
+     }
+    },
+    "tokens": {
+     "input": 2,
+     "output": 409,
+     "cache_read": 0,
+     "cache_write": 3830,
+     "total": 4241
+    },
+    "minutes": 0.1,
+    "failovers": 0,
+    "finished": "2026-12-25T20:29:00+00:00",
+    "kind": "flowviz"
+   }
+  },
+  {
    "slug": "flow-2026-12-25-v4",
    "title": "Nykaa keeps ₹8.73 of every ₹100 as operating profit",
    "angle": "Nykaa takes in ₹100 of sales. It spends ₹54.04 on materials and goods, ₹29.91 on other running costs and ₹7.32 on staff. That leaves ₹8.73 as operating profit.",
@@ -767,6 +809,119 @@
   }
  ],
  "carousels": [
+  {
+   "slug": "evening-2026-12-19-v2",
+   "kind": "carousel",
+   "title": "Patanjali Foods pauses its ₹965-crore buyback",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2026-12-19-v2/01.mp4",
+     "poster": "studio/previews/carousels/evening-2026-12-19-v2/01.jpg",
+     "full": "studio/carousels/evening-2026-12-19-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-19-v2/02.jpg",
+     "full": "studio/carousels/evening-2026-12-19-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-19-v2/03.jpg",
+     "full": "studio/carousels/evening-2026-12-19-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-19-v2/04.jpg",
+     "full": "studio/carousels/evening-2026-12-19-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-19-v2/05.jpg",
+     "full": "studio/carousels/evening-2026-12-19-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-19-v2/06.jpg",
+     "full": "studio/carousels/evening-2026-12-19-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-19-v2/07.jpg",
+     "full": "studio/carousels/evening-2026-12-19-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-19-v2/08.jpg",
+     "full": "studio/carousels/evening-2026-12-19-v2/out/08.png"
+    }
+   ],
+   "caption": "The Patanjali Foods buyback had a spending limit, but that didn’t mean the company would spend it all.",
+   "rendered": "2026-12-25T20:22:03Z",
+   "created": "2026-12-25T20:08:24Z",
+   "postDate": "2026-12-19",
+   "coverOptions": {
+    "poster": "evening-2026-12-19-v2-cover",
+    "chosen": "a",
+    "why": "Option a tells the whole story in one look: shopping for shares, the large size, the pause and the people waiting. Option c shows the closed budget well but leaves the shareholders out.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The shopping bag on the hook",
+      "idea": "A buyback is a company going shopping for its own shares. Here the enormous shopping bag has been hung up on a hook, and small shareholders sit below it, waiting.",
+      "beats": "Read the pause and its size in the claim, see the giant bag hung up unused, then find the tiny people waiting on the bench.",
+      "src": "studio/posters/evening-2026-12-19-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The purse tied shut",
+      "idea": "The buyback budget is a swollen cloth purse on a steel kitchen scale. It has been measured, but a tied ribbon keeps it closed.",
+      "beats": "See the fat purse on the scale, notice the knot holding it shut, then read who paused what and how large it was.",
+      "src": "studio/posters/evening-2026-12-19-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "slides [4, 4]: BSE and NSE through the stock market told twice",
+    "slides [6, 6]: previous close of ₹313 told twice",
+    "reader score 3 < 4"
+   ],
+   "cost": {
+    "session_pct": 4.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 4.0,
+      "weekly_pct": 0.0,
+      "minutes": 2.7
+     }
+    },
+    "tokens": {
+     "input": 10,
+     "output": 21117,
+     "cache_read": 0,
+     "cache_write": 46993,
+     "total": 68120
+    },
+    "minutes": 2.7,
+    "failovers": 0,
+    "finished": "2026-12-25T20:22:37+00:00",
+    "kind": "evening"
+   }
+  },
   {
    "slug": "postmarket-2026-12-16-v2",
    "kind": "carousel",
@@ -2059,110 +2214,6 @@
     "failovers": 0,
     "finished": "2026-12-21T02:24:21+00:00",
     "kind": "premarket"
-   }
-  },
-  {
-   "slug": "evening-2026-12-19",
-   "kind": "carousel",
-   "title": "Essar Ports wins its first inland hub at Dadri",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-19/01.jpg",
-     "full": "studio/carousels/evening-2026-12-19/out/01.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-19/02.jpg",
-     "full": "studio/carousels/evening-2026-12-19/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-19/03.jpg",
-     "full": "studio/carousels/evening-2026-12-19/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-19/04.jpg",
-     "full": "studio/carousels/evening-2026-12-19/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-19/05.jpg",
-     "full": "studio/carousels/evening-2026-12-19/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-19/06.jpg",
-     "full": "studio/carousels/evening-2026-12-19/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-19/07.jpg",
-     "full": "studio/carousels/evening-2026-12-19/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-19/08.jpg",
-     "full": "studio/carousels/evening-2026-12-19/out/08.png"
-    }
-   ],
-   "caption": "A company that only ever ran ports just won its first hub far from any sea.",
-   "rendered": "2026-12-19T18:10:24Z",
-   "created": "2026-12-19T17:36:13Z",
-   "coverOptions": {
-    "poster": "evening-2026-12-19-cover",
-    "chosen": "a",
-    "why": "Studio pick (editor authorised the studio selection for this post): the cover is on the editor's art (§11), and the laughing seaman carrying a box over crossing rails reads 'port company goes inland' in under 3 seconds.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The seaman walks inland",
-      "idea": "The editor's laughing yellow-oilskin seaman, gulls riding on him, carries a yellow forty-foot container on his shoulder across an inland plain where two brick-red freight rails cross behind his boots: a port business, far from the sea, at its first inland hub.",
-      "beats": "fish → yellow container on the shoulder; sea → inland plain with two crossing freight rails; the gulls came along; Fraunces 800 claim with 'first inland' in #9E2F22",
-      "src": "studio/posters/evening-2026-12-19-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "A ship in the mustard field",
-      "idea": "Documentary-photo surreal: a weathered cargo ship stands dry in a flowering mustard field on the north Indian plain, freight rails crossing in front of its bow, a parked goods train; no water anywhere.",
-      "beats": "wild: a ship with no water in a mustard field, rails at its bow; photographic, not drawn; Tanker condensed claim",
-      "src": "studio/posters/evening-2026-12-19-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 22.0,
-    "weekly_pct": 2.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 22.0,
-      "weekly_pct": 2.0,
-      "minutes": 8.7
-     }
-    },
-    "tokens": {
-     "input": 104,
-     "output": 57446,
-     "cache_read": 5253083,
-     "cache_write": 228175,
-     "total": 5538808
-    },
-    "minutes": 8.7,
-    "failovers": 0,
-    "finished": "2026-12-19T18:20:41+00:00",
-    "kind": "evening"
    }
   },
   {

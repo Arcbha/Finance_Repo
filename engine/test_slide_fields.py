@@ -22,9 +22,14 @@ class Fill(unittest.TestCase):
     def setUp(self):
         self.old = sf.prev_cover_layout
         sf.prev_cover_layout = lambda slug: "centered-poster"
+        # the rotation memory grows with every post (E-336): the cover check reads an empty one, not the live list
+        self.reg, self.tmp = carousel.PALETTE_REG, tempfile.TemporaryDirectory()
+        carousel.PALETTE_REG = Path(self.tmp.name) / "palettes.json"
 
     def tearDown(self):
         sf.prev_cover_layout = self.old
+        carousel.PALETTE_REG = self.reg
+        self.tmp.cleanup()
 
     def test_layouts_pass_rotation_and_keep_what_is_set(self):
         slides = post(["leader", "place", "metaphor", "market", "place", "metaphor"],

@@ -1,0 +1,150 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Patanjali Foods closed at ₹311.40 on 18 December, down 0.51% on the day and about 44% lower so far in 2026. The mood is a wait, not a crash, so the field is calm and only the falls turn raspberry.",
+  "news": "The proposed ₹965-crore buyback is on hold and its terms will be revisited.",
+  "brand": "Editor bookmark 20261128-191440-shots-10 lends its storybook drawing, fine contour lines and quiet human scale. Its earthy colours are left behind.",
+  "sector": "Packaged foods and grocery shopping: tangerine is the shopping bag, used as object paint only.",
+  "moment": "Evening edition, shown as clear, cool, even light. No dusk gradient and no dark ground.",
+  "hook_word": "'pauses' in raspberry on aqua, about 5.3:1; the rest of the claim in plum ink, about 11:1."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0583",
+   "p0464"
+  ],
+  "how": "p0583: the aqua is deepened and greyed to A9E6E8 for the cover field, and its pink is pushed to lilac for the alternate cover and inner slides. p0464: the salmon orange is warmed to F7894A for the bag. Plum ink, raspberry and deep teal are added for legible type."
+ },
+ "theme": "aqua-wait-tangerine-bag",
+ "accent": "#F7894A",
+ "accent_text": "#A3195B",
+ "accent_hi": "#D6337F",
+ "counter": "#0B6B62",
+ "counter_text": "#0B6B62",
+ "counter_hi": "#12897D",
+ "gain": "#0B6B62",
+ "loss": "#A3195B",
+ "ground": [
+  "#F7FCFC",
+  "#D9F3F3",
+  "#F1E6F5"
+ ],
+ "base": "#F7FCFC",
+ "type": "#2A1B3D",
+ "type_soft": "#574A6B",
+ "scrim": "rgba(247,252,252,0.92)",
+ "hairline": "rgba(42,27,61,0.16)",
+ "roles": {
+  "aqua": {
+   "hex": "#A9E6E8",
+   "role": "Cover a field: the flat, empty wall behind the bag. Plum ink reads at about 11:1."
+  },
+  "lilac": {
+   "hex": "#DCCBF0",
+   "role": "Cover c field: the seamless studio backdrop. Plum ink reads at about 10:1."
+  },
+  "tangerine": {
+   "hex": "#F7894A",
+   "role": "Object paint only: the shopping bag, the purse and small echoes of them. Never text."
+  },
+  "raspberry": {
+   "hex": "#A3195B",
+   "role": "The tension word and every fall as text (0.51% on the day, about 44% in 2026)."
+  },
+  "teal": {
+   "hex": "#0B6B62",
+   "role": "Plan figures and rules as text: the ceiling, the maximum price and the minimum spend."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#2A1B3D",
+  "wordmark": "#2A1B3D",
+  "date": "#2A1B3D",
+  "note": "Plum ink chrome on every slide, with no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#F7FCFC",
+   "#D9F3F3"
+  ],
+  "type": "#2A1B3D",
+  "type_soft": "#574A6B",
+  "accent_role": "A3195B for falls and the pause",
+  "counter_role": "0B6B62 for plan figures and rules",
+  "hairline": "rgba(42,27,61,0.16)"
+ },
+ "seedream": "Contemporary storybook editorial illustration, fine plum contour lines, flat gouache colour with light paper grain, clear aqua field, one tangerine hero object, small lilac and raspberry accents, even cool light, generous empty space, no text, no letters, no logos",
+ "seedream_c": "Real studio still-life photograph, seamless lilac backdrop, one large tangerine fabric object, polished steel, soft directional light, crisp cloth texture, clean contact shadow, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#A9E6E8",
+    "accent": "#F7894A"
+   },
+   "note": "Cover a: aqua field, tangerine bag, plum type. Cover c: lilac DCCBF0 field, tangerine purse, plum type."
+  },
+  "2": {
+   "palette": {
+    "ground": "#F7FCFC",
+    "accent": "#0B6B62"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#D9F3F3",
+    "accent": "#F7894A"
+   },
+   "note": "The bag returns, open and seen from above."
+  },
+  "4": {
+   "palette": {
+    "ground": "#F1E6F5",
+    "accent": "#0B6B62"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#F7FCFC",
+    "accent": "#A3195B"
+   },
+   "note": "Real leader photo in natural colour."
+  },
+  "6": {
+   "palette": {
+    "ground": "#F1E6F5",
+    "accent": "#A3195B"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#D9F3F3",
+    "accent": "#0B6B62"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#F7FCFC",
+    "accent": "#A3195B"
+   }
+  }
+ },
+ "rhythm": "1 aqua · 2 paper · 3 pale aqua · 4 lilac · 5 paper · 6 lilac · 7 pale aqua · 8 paper",
+ "rejected": "Cream and yellow with red (11 December evening), navy and pale blue (11 December midday), mint and leaf green (10 December), dark teal (9 December), and cobalt with peach and pink (16 December) all rest. Saffron as a field was refused as too obvious for this company.",
+ "approved": [
+  "#2A1B3D",
+  "#574A6B",
+  "#A9E6E8",
+  "#DCCBF0",
+  "#F7894A",
+  "#A3195B",
+  "#D6337F",
+  "#0B6B62",
+  "#12897D",
+  "#F7FCFC",
+  "#D9F3F3",
+  "#F1E6F5"
+ ],
+ "madeBy": "creative-director"
+}

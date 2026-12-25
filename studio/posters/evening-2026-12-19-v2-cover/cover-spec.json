@@ -1,0 +1,233 @@
+{
+  "options": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The shopping bag on the hook",
+      "idea": "A buyback is a company going shopping for its own shares. Here the enormous shopping bag has been hung up on a hook, and small shareholders sit below it, waiting.",
+      "beats": "Read the pause and its size in the claim, see the giant bag hung up unused, then find the tiny people waiting on the bench.",
+      "alt": "Illustration of a huge tangerine cloth shopping bag hanging from a wall hook while three small people wait on a bench below, against a plain aqua wall.",
+      "art": {
+        "prompt": "Contemporary storybook editorial illustration, vertical 4:5, fine plum contour lines, flat gouache colour with subtle paper grain. A plain, flat, empty aqua wall fills the whole frame. In the lower right, one enormous tangerine cloth shopping bag hangs by its two handles from a single sturdy steel wall hook. The hook sits just below 40 percent of the frame height; the bag fills the right half from there down to about 83 percent of the height, with deep soft folds and a few plain cream paper sheets peeking from its top. At the bottom left, in the lowest quarter, three small anonymous Indian adults in lilac, plum and raspberry everyday clothes sit patiently on a simple long bench, looking up at the bag, tiny beside it. The entire top 40 percent of the frame is completely empty flat aqua. The left side between 40 and 65 percent of the height is also completely empty flat aqua. Even cool light, calm and gently funny. No text, no letters, no numbers, no logos, no watermark",
+        "ref": [
+          "studio/editor-assets/evening-2026-12-19-v2/taste-20261128-191440-shots-10-01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 50%"
+      },
+      "label": {
+        "text": "19 December · Evening",
+        "x": 60,
+        "y": 150,
+        "size": 28,
+        "w": 352
+      },
+      "claim": {
+        "lines": [
+          "Patanjali Foods",
+          "*pauses* its",
+          "₹965-crore buyback"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 960,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "The foods maker",
+          "planned to buy",
+          "back its shares.",
+          "Shareholders",
+          "now have to wait."
+        ],
+        "x": 60,
+        "y": 560,
+        "w": 400,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Storybook editorial illustration in gouache with fine contour lines",
+          "kept": "The drawn line, soft human scale and quiet patience of the bookmark",
+          "fresh": "A new scene, a giant bag on a hook, and a clear aqua and tangerine palette instead of earth tones"
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-22",
+            "20261130-173110-shots-24",
+            "20261130-173110-shots-25",
+            "20261130-173110-shots-26",
+            "20261130-173110-shots-27"
+          ],
+          "chose": null,
+          "why": "None of the offered pictures shows a purchase put on hold. Using one as the base would decorate the news instead of telling it, so the closest drawing language guides a new picture.",
+          "taste": {
+            "from": "20261128-191440-shots-10",
+            "took": "Storybook figure drawing, fine contour lines, matte colour and an unhurried mood"
+          }
+        }
+      },
+      "motion": {
+        "action": "The large tangerine cloth bag slowly swells along its folds and settles back where it hangs, in one steady repeating breath.",
+        "still": "The hook, the bench, the people, the aqua wall and all text fields stay still."
+      },
+      "echo": {
+        "element": "The giant tangerine shopping bag",
+        "s3": "Lies open on a table, seen from above, with one thin bundle of blank share papers inside."
+      }
+    },
+    {
+      "id": "c",
+      "kind": "wild",
+      "title": "The purse tied shut",
+      "idea": "The buyback budget is a swollen cloth purse on a steel kitchen scale. It has been measured, but a tied ribbon keeps it closed.",
+      "beats": "See the fat purse on the scale, notice the knot holding it shut, then read who paused what and how large it was.",
+      "alt": "Studio photograph of a large tangerine fabric purse tied shut with a raspberry ribbon, sitting on a steel kitchen scale against a lilac backdrop.",
+      "art": {
+        "prompt": "Real studio still-life photograph, vertical 4:5, seamless plain lilac backdrop and surface. In the upper half of the frame, between 11 and 53 percent of the height and centred, one very large plump tangerine cotton drawstring purse sits on the wide flat pan of a low polished steel kitchen scale with a blank unmarked face. The purse is full and rounded, its neck tied firmly shut with a broad raspberry ribbon in a neat knot. Crisp woven cloth texture, deep soft folds, soft directional light from the left, clean short contact shadow. The entire lower 45 percent of the frame is completely empty smooth lilac. No people, no coins, no text, no letters, no numbers, no logos, no watermark",
+        "ref": [],
+        "size": "1280x1600",
+        "position": "50% 50%"
+      },
+      "label": {
+        "text": "19 December · Evening",
+        "x": 60,
+        "y": 752,
+        "size": 28,
+        "w": 352
+      },
+      "claim": {
+        "lines": [
+          "Patanjali Foods",
+          "*pauses* its",
+          "₹965-crore buyback"
+        ],
+        "x": 60,
+        "y": 822,
+        "w": 960,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "It planned to buy back its own shares.",
+          "Its shareholders now have to wait."
+        ],
+        "x": 60,
+        "y": 1146,
+        "w": 900,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Studio still-life photograph",
+          "kept": "One bold everyday object on a flat, saturated field",
+          "fresh": "A tied purse on a kitchen scale, in lilac and tangerine, with the type below the picture"
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-22",
+            "20261130-173110-shots-24",
+            "20261130-173110-shots-25",
+            "20261130-173110-shots-26",
+            "20261130-173110-shots-27"
+          ],
+          "chose": null,
+          "why": "The wild option needs a photographed object that says a budget is closed for now, and no offered picture shows that.",
+          "taste": {
+            "from": "20261130-173110-shots-04",
+            "took": "A single everyday object given full attention on a flat, bright colour field"
+          }
+        }
+      },
+      "motion": {
+        "action": "The plump tangerine purse slowly swells and settles in place on the scale, its folds opening and softening in one steady repeating breath.",
+        "still": "The scale, the knot, the lilac ground and all text fields stay still."
+      },
+      "echo": {
+        "element": "The tangerine drawstring purse",
+        "s3": "Stands untied, seen from the side, as a hand lifts one thin bundle of blank share papers beside it."
+      }
+    }
+  ],
+  "chosen": "a",
+  "why": "Option a tells the whole story in one look: shopping for shares, the large size, the pause and the people waiting. Option c shows the closed budget well but leaves the shareholders out."
+}

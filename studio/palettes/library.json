@@ -3776,6 +3776,10 @@
     {
      "slug": "evening-2026-12-16",
      "date": "2026-12-16"
+    },
+    {
+     "slug": "evening-2026-12-19-v2",
+     "date": "2026-12-19"
     }
    ],
    "source": {
@@ -7376,7 +7380,12 @@
     "Coolors: Trending"
    ],
    "likes": "15.8K",
-   "used_by": [],
+   "used_by": [
+    {
+     "slug": "evening-2026-12-19-v2",
+     "date": "2026-12-19"
+    }
+   ],
    "source": {
     "name": "Coolors",
     "page": "Trending",

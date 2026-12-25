@@ -1,0 +1,357 @@
+{
+ "id": "flow-2026-12-25-v5",
+ "about": "For every ₹100 of sales, Eternal spends ₹60.49 on materials and goods and ₹31.64 on other running costs. Staff costs are ₹4.75 per ₹100 of sales. Operating profit comes to ₹3.12 per ₹100 of sales.",
+ "theme": "lora",
+ "grammar": "split",
+ "orientation": "v",
+ "fps": 30,
+ "seconds": 6.25,
+ "scale": 2.59,
+ "palette": {
+  "bg": "#fbf7f1",
+  "ink": "#1a1716",
+  "marker": "#f7d353",
+  "green": {
+   "bar": "#23926d",
+   "band": "#bbddd2",
+   "dash": "#5f9c88",
+   "text": "#23926d"
+  },
+  "red": {
+   "bar": "#d04537",
+   "band": "#efc2bf",
+   "dash": "#c27b78",
+   "text": "#d04537"
+  },
+  "blue": {
+   "bar": "#3e75d4",
+   "band": "#c3d3f0",
+   "dash": "#6f8dc7"
+  },
+  "blue2": {
+   "bar": "#b0c5eb",
+   "band": "#d1def4",
+   "dash": "#8fa6d2"
+  },
+  "yellow": {
+   "bar": "#f1c83f",
+   "band": "#fae9bc",
+   "dash": "#d2b255"
+  },
+  "dark": {
+   "bar": "#454545",
+   "band": "#c9c9c9",
+   "dash": "#8a8a8a"
+  },
+  "lgrey": {
+   "bar": "#c3bfb7",
+   "band": "#e2ddda",
+   "dash": "#aaa59f"
+  }
+ },
+ "styles": {
+  "subtitle": {
+   "f": "FV Inter",
+   "w": 400,
+   "s": 13.5,
+   "i": 0
+  },
+  "takeaway": {
+   "f": "FV Inter",
+   "w": 800,
+   "s": 20
+  },
+  "source": {
+   "f": "FV Inter",
+   "w": 500,
+   "s": 10.1,
+   "i": 0
+  },
+  "top": {
+   "f": "FV Inter",
+   "w": 700,
+   "s": 30,
+   "lh": 1.1
+  },
+  "topNote": {
+   "f": "FV Inter",
+   "w": 500,
+   "s": 13.1,
+   "lh": 1.3
+  },
+  "bot": {
+   "f": "FV Inter",
+   "w": 700,
+   "s": 25.3,
+   "lh": 1.1
+  },
+  "botName": {
+   "f": "FV Inter",
+   "w": 600,
+   "s": 13.5,
+   "lh": 1.25
+  },
+  "botNote": {
+   "f": "FV Inter",
+   "w": 400,
+   "s": 11.2,
+   "lh": 1.25
+  },
+  "brandA": {
+   "f": "FV Inter",
+   "w": 700,
+   "s": 9
+  },
+  "brandL": {
+   "f": "FV Lora",
+   "w": 700
+  }
+ },
+ "title": {
+  "text": "Eternal keeps **__₹3.12__**\nof every ₹100 in sales\nas operating profit",
+  "x": 44,
+  "y": 150,
+  "o": {
+   "s": 48.0,
+   "lh": 0.98
+  },
+  "hlFrom": 58,
+  "hlTo": 92
+ },
+ "subtitle": {
+  "text": "Eternal (Zomato), consolidated, Sep 2026 quarter\nOperating profit = before depreciation, interest and tax",
+  "x": 44,
+  "y": 306
+ },
+ "columns": [
+  {
+   "id": "T",
+   "pos": 432,
+   "thick": 8,
+   "align": "start",
+   "start": 170,
+   "gap": 20,
+   "labelSide": "above",
+   "labelGapX": 8
+  },
+  {
+   "id": "M",
+   "pos": 532,
+   "thick": 8,
+   "align": "start",
+   "start": 170
+  },
+  {
+   "id": "B",
+   "pos": 850,
+   "thick": 8,
+   "align": "justify",
+   "start": 62,
+   "end": 636,
+   "labelSide": "below",
+   "labelGapX": 4
+  }
+ ],
+ "nodes": [
+  {
+   "id": "sales",
+   "col": "T",
+   "value": 100,
+   "color": "dark",
+   "label": [
+    [
+     {
+      "t": "₹100",
+      "s": "top"
+     }
+    ],
+    [
+     {
+      "t": "of sales, Sep 2026 quarter",
+      "s": "topNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "hub",
+   "col": "M",
+   "value": 100,
+   "hub": true,
+   "segmented": "in"
+  },
+  {
+   "id": "goods",
+   "col": "B",
+   "value": 60.49,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹60.49",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "Materials &amp; goods",
+      "s": "botName"
+     }
+    ],
+    [
+     {
+      "t": "₹14,602 cr",
+      "s": "botNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "running",
+   "col": "B",
+   "value": 31.64,
+   "color": "yellow",
+   "label": [
+    [
+     {
+      "t": "₹31.64",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "Other running costs",
+      "s": "botName"
+     }
+    ],
+    [
+     {
+      "t": "₹7,638 cr",
+      "s": "botNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "staff",
+   "col": "B",
+   "value": 4.75,
+   "color": "blue2",
+   "label": [
+    [
+     {
+      "t": "₹4.75",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "Staff",
+      "s": "botName"
+     }
+    ],
+    [
+     {
+      "t": "₹1,146 cr",
+      "s": "botNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "operating",
+   "col": "B",
+   "value": 3.12,
+   "color": "red",
+   "label": [
+    [
+     {
+      "t": "₹3.12",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "Operating profit",
+      "s": "botName"
+     }
+    ],
+    [
+     {
+      "t": "₹752 cr",
+      "s": "botNote"
+     }
+    ]
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "sales",
+   "to": "hub",
+   "value": 100
+  },
+  {
+   "from": "hub",
+   "to": "goods",
+   "value": 60.49
+  },
+  {
+   "from": "hub",
+   "to": "running",
+   "value": 31.64
+  },
+  {
+   "from": "hub",
+   "to": "staff",
+   "value": 4.75
+  },
+  {
+   "from": "hub",
+   "to": "operating",
+   "value": 3.12
+  }
+ ],
+ "particles": {
+  "speed": 45,
+  "len": 11,
+  "thick": 2.4,
+  "density": 1.4
+ },
+ "paperOpacity": 0.85,
+ "footer": {
+  "takeaway": "Operating profit: ₹3.12 of every ₹100,\nup from ₹1.76 a year ago",
+  "source": "Source: Eternal consolidated results, Sep 2026 quarter · Screener.in · per ₹100, rounded",
+  "x": 44,
+  "y": 1010,
+  "sourceDy": 54
+ },
+ "brand": {
+  "x": 580,
+  "y": 1034,
+  "r": 16,
+  "letter": "R",
+  "lines": [
+   "The Rupee",
+   "Magazine"
+  ]
+ },
+ "look": "B",
+ "topic": {
+  "subject": "Eternal (Zomato, Blinkit)",
+  "side": "company"
+ },
+ "by": "flow-build",
+ "sources": [
+  {
+   "name": "Eternal (Zomato, Blinkit) · consolidated financial results, Sep 2026 quarter (company filing, page 11)",
+   "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/a0daf632-ab45-41ef-bbc5-bfc655056cbb.pdf",
+   "figures": "₹ crore. Sep 2026: revenue 24,138.00, staff 1,146.00, depreciation 625.00, pbt 323.00, net profit 125.00, finance 155.00, total expenses 24,166.00, other income 351.00, materials 14,602.00 | Sep 2025: revenue 13,590.00, staff 865.00, depreciation 376.00, pbt 129.00, net profit 65.00, finance 86.00, total expenses 13,813.00, other income 352.00, materials 7,742.00"
+  },
+  {
+   "name": "Screener.in · ETERNAL · quarterly results (consolidated)",
+   "url": "https://www.screener.in/company/ETERNAL/consolidated/#quarters",
+   "figures": "₹ crore. Sep 2026: revenue 24,138, expenses 23,386, operating profit 752, other income 351, interest 155, depreciation 625, pbt 323, net profit 125, Material Cost 14,602, Employee Cost 1,146, Other Expenses 7,638 | Sep 2025: revenue 13,590, expenses 13,351, operating profit 239, other income 352, interest 86, depreciation 376, pbt 129, net profit 65, Material Cost 7,742, Employee Cost 865, Other Expenses 4,744"
+  }
+ ]
+}
