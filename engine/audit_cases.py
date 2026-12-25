@@ -79,6 +79,7 @@ CASES = {
     "R61": "a cover that prints one figure twice is put right or stopped before its pictures are bought",
     "R62": "GIFT Nifty's move is never printed from a previous close that is not the last one",
     "R63": "a name inside a longer one is another company: its price never corrects or carries the other's figure",
+    "R64": "the gaps inside one slide are not called a drift between slides",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -154,6 +155,8 @@ KNOWN = {
             "test_one_company.py::test_the_line_speaks_for_itself_before_its_heading",
             "test_one_company.py::test_more_than_is_true_when_it_is_more",
             "test_one_company.py::test_a_figure_does_not_pass_to_the_company_with_the_shorter_name"],
+    "R64": ["test_spacing_one_slide.py::test_one_slide_with_two_gaps_is_no_drift",
+            "test_spacing_one_slide.py::test_two_slides_that_differ_still_are"],
 }
 
 

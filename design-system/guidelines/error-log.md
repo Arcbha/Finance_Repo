@@ -2475,6 +2475,12 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Rule: a price belongs to one company by its whole name; only Limited, Industries and the like may be left out. The line speaks for itself before its heading. Two names, or an unclear one: nothing is changed. The fact check uses the same function as the slides.
 - Check: engine/test_one_company.py, replay case R63.
 
+## E-296 · 2026-12-25 · One slide was compared with itself
+- Symptom: the free dry run of premarket-2026-12-24-v2 failed "Spacing": tag→body gaps differ across the annotated-object slides. Only slide 3 has that layout; its dek stands 56 px over the rows and its rows 77 px over the follow line.
+- Cause: the check counted gaps, not slides. A paid build would have gone into a repair round for it.
+- Rule: a gap is held against the same pair on another slide only.
+- Check: engine/test_spacing_one_slide.py, replay case R64.
+
 ## E-305 · 2026-12-25 · One wrong slide cost a second full review
 - Symptom: Belrise needed five Sonnet looks (110,416 tokens), three of them full. The first review of midday-2026-12-19-v2 found one wrong slide, and the second look was again a full one (27,798 tokens), which then refused two slides the first had passed.
 - Cause: the review also writes clearer lines for slides that are not wrong; printing them changed most slides, and "most slides changed" bought a full review. Where such a line used a figure of another confirmed fact ("closed at ₹349.80 on 18 December") code refused it, and the writer model asked instead wrote the lines that were refused.
