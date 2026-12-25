@@ -628,6 +628,14 @@ def hold_facts(s1, slug):
         return []
     cited, _ = cite_figures({"claim": {"lines": [s1.get("title") or ""]}, "dek": {"lines": [s1.get("dek") or ""]}}, slug)
     held, added = str(s1.get("fact") or ""), []
+    # a year is no figure of the cover, but the financial check reads it as one: "An IPO could follow in early 2027" stopped PhonePe's
+    # post although a confirmed fact dates the listing (evening-2026-12-24-v2, E-435)
+    notes = ec.numbered((d / "notes.md").read_text())
+    status = ec.fact_status(notes)
+    for year in dict.fromkeys(re.findall(r"(?<![\d.,₹$])20[2-4]\d(?![\d,.]*\d|%)", f"{s1.get('title') or ''} {s1.get('dek') or ''}")):
+        if year not in held:
+            cited.update({year: k for k, line in list(ec.fact_index(notes).items())[::-1]
+                          if status.get(k, "confirmed") == "confirmed" and re.search(rf"(?<!\d){year}(?!\d)", line)})
     for fid in dict.fromkeys(cited.values()):
         line = ec.fact_line(d, fid)
         if line and line not in held:

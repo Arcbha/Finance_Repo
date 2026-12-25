@@ -316,12 +316,33 @@ DESCRIBED_BY = re.compile(r"(?<![\w-])(?<!\b[Aa] )(?<!\b[Aa]n )(?<!\b[Tt]he )([A
 STUTTER = re.compile(r"\b([A-Z][\w&]+)-(?:backed|owned|led|controlled|promoted) (?=\1\b)")
 
 
+ROUNDABOUT = re.compile(r"\b([A-Z][\w&]+)[’']s ((?:[a-z]+ )?(?:business|company|firm|platform)) (?=[a-z])")
+
+
+def not_roundabout(slides):
+    """"PhonePe’s fintech business" stood in seven headlines for PhonePe itself (evening-2026-12-24-v2, E-435). A phrase in three or more
+    lines that no fact of the post uses is the company's name; one that a fact uses ("Reliance’s retail business") is a part of it and
+    stays → {phrase as printed: name}"""
+    facts = " ".join(str(s.get("fact") or "") for s in slides if isinstance(s, dict)).replace("’", "'").lower()
+    said = [m for s in slides if isinstance(s, dict) for k in ("heading", "title", "dek") for m in ROUNDABOUT.finditer(str(s.get(k) or ""))]
+    count = {}
+    for m in said:
+        count.setdefault((m[1], m[2]), []).append(m)
+    return {pair for pair, ms in count.items() if len(ms) >= 3 and facts.strip() and f"{pair[0]}'s {pair[1]}".lower() not in facts
+            and pair[1] not in facts}
+
+
 def described_once(spec, todo=None):
     """"EQT-backed Straive" stood in every headline and most deks of one post, although the name alone is enough once a slide has said who
     backs it (E-408): the cover and the first inner slide keep the description, later slides print the name → [what changed]"""
     slides, met, out = spec.get("slides") or [], set(), []
 
+    roundabout = not_roundabout(slides)
+
     def told(text, n):
+        if n > 1:
+            text = ROUNDABOUT.sub(lambda m: m[1] + " " if (m[1], m[2]) in roundabout else m[0], text)
+
         def drop(m):
             pair = (m[1], re.sub(r"[’']s?$", "", m[2]))              # "EQT-backed Straive's growth" is the same company
             if n == 1 or pair not in met:
