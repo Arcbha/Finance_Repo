@@ -1,0 +1,11 @@
+{
+  "slug": "postmarket-2026-12-16-v2",
+  "kind": "postmarket",
+  "note": "",
+  "added": "2026-12-25T21:03:49+05:30",
+  "status": "pending",
+  "by": "chat",
+  "controller_test": true,
+  "controller_redo": "slides",
+  "why": "VALIDATION V1 story 3 of 5, attempt 2 (fresh past-day post-market post, unpublished): from slides after E-348 (a bond yield explained on the slide explains 'yields'). Attempt 1 stopped at slide 4's words, 41,819 tokens, $0.005. The saved words pass copy_contract except slide 4's not-yet-written art prompt; the later stages can't be rehearsed before slides exist."
+}
