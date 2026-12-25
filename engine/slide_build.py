@@ -383,7 +383,7 @@ def check_all(spec, nums, pack, allowed):
     lines = [(n, str(w).replace("*", "")) for n, s in enumerate(sl, 1) if s.get("type") != "end"
              for w in grammar.words_of([s.get(k) for k in ("kicker", "heading", "dek", "rows", "items", "bullets", "copy", "line")])]
     names = [c for c in (spec.get("practical") or {}).get("companies") or [] if len(c.split()) > 1]
-    found = editorial.writing_issues(spec) + editorial.jargon_issues(lines) + [x for c in names for x in carousel.short_names([c], lines, "")]
+    found = editorial.writing_issues(spec) + editorial.jargon_issues(lines) + editorial.cause_issues(lines) + [x for c in names for x in carousel.short_names([c], lines, "")]
     found += [f"slide {n}: {why}" for n, x in lines for why in edition_clock.wording(spec.get("slug"), x)]
     for x in found:
         x = blame(x, sl)
@@ -912,11 +912,14 @@ def cleaned(v):
 UNIT_AFTER = r"(?:\s*(?:%|per cent|points?|crore|lakh|bps|billion|million|trillion|bn|mn|cr))?(?:\s+(?:per|a|an)\s+(?:ounce|barrel|share|dollar|unit|tonne|kg|gram))?"
 
 
+BARE_MONEY = re.compile(r"(?i)(?<!\d)(?<!lakh)(?<!crore)(?<!million)(?<!billion)(?<!trillion)\s(?:rupees|dollars)\b")
 OF_VALUE = re.compile(r"\s+of (?:its|their|the)(?: \w+){0,2} (?:value|price)\b", re.I)          # what of_what() adds behind the %
 BROKEN = re.compile(r"(?i)\b(?:fell|rose|lost|gained|dropped|climbed|slid|shed|jumped|is|was|were|at|to|by|near|around|about|up|down|and|or|than|from|"
                     r"below|above|with|the|an?)(?:\s+(?:of|or|and|to(?=[,.;])|per)\b|\s*[,.;]|\s*$)|,\s+(?:of|or|and to|per)\b|\bof\s*[,.;]|\bof (?:of|on|in|at|to)\b|\bfrom to\b"
                     # "November inflation reached of prices measured a year earlier": a verb left without its figure (test 43, E-254)
-                    r"|\b(?:reached|hit|hits|touched|topped|crossed|exceeded|totalled|totaled|equals|equalled|cost|costs|paid|pays|raised|worth)(?:\s+(?:of|above|below|for|or|per|from)\b|\s*[,.;]|\s*$)|\b(?:accelerated|eased|cooled|slowed|closed|ended)\s+of\b")
+                    r"|\b(?:reached|hit|hits|touched|topped|crossed|exceeded|totalled|totaled|equals|equalled|cost|costs|paid|pays|raised|worth)(?:\s+(?:of|above|below|for|or|per|from)\b|\s*[,.;]|\s*$)|"
+                    # "accounts registered with NSE crossed as of December 17": the mark that was crossed is gone (E-378)
+                    r"\b(?:reached|hit|topped|crossed|exceeded|surpassed)\s+(?:as of|on|in|by|at|last|this)\b|\b(?:accelerated|eased|cooled|slowed|closed|ended)\s+of\b")
 
 
 def heading_echo(s):
@@ -959,7 +962,8 @@ def heading_echo(s):
             new = re.sub(r"\b(?:reached|hit|touched)(?: of [^,.;\d]*)?,? (?=(?:above|below)\b)", "was ", new)
             # "inflation rose 6.17% from a year earlier" is its rate; "inflation rose from a year earlier" is another claim (test 46, E-256)
             new = re.sub(r"(?i)\b(inflation) (?:rose|climbed|increased|accelerated|gained|was up|advanced) (?:from|over|compared with) (?:a|the) year (?:earlier|ago|before),? (?=(?:above|below)\b)", r"\1 was ", new)
-        if new != text and BROKEN.search(new) and not BROKEN.search(text):      # "AMD fell of its value": the writer rewords it instead (E-214)
+        # "6.7 trillion rupees" loses its rupees as well: "certificates worth rupees mature" was printed (E-382)
+        if new != text and (BROKEN.search(new) and not BROKEN.search(text) or len(BARE_MONEY.findall(new)) > len(BARE_MONEY.findall(text))):   # "AMD fell of its value": the writer rewords it instead (E-214)
             new = text
         if new != text:
             out.append(f"{text[:60]} → {new[:60]}")

@@ -44,6 +44,12 @@ No hype, invented causes, advice, internal notes, source names, palette or art i
 NUMBER = re.compile(r"[+−-]?₹?\d+(?:,\d+)*(?:\.\d+)?%?")
 
 
+def in_rupees(text):
+    """"3 trillion rupees" and "Rs 3 trillion" are "₹3 trillion": a cover was refused for writing the fact's own sum with the sign (E-381)"""
+    text = re.sub(r"\bRs\.?\s*(?=\d)", "₹", str(text))
+    return re.sub(r"(?i)(?<![₹$€\d.,])(\d[\d,]*(?:\.\d+)?(?:\s+(?:lakh|crore|million|billion|trillion))*)\s+rupees?\b", r"₹\1", text)
+
+
 def same_number(x):
     """a figure without its leading zeros: the notes write the GIFT Nifty time as "06:33", the cover said "6:33 am" and the
     financial check stopped test 21's fourth try on '6' (2026-12-24, E-187); "08 Dec" and "8 Dec" are one date"""
@@ -143,10 +149,17 @@ FOR_GROUP = re.compile(r"(?:^|[.!?;]\s+)For (?:its |their |the |all |every )?(?:
                        r"people|families|households|workers|employees|users|exporters|importers|companies|banks|funds)\b[^,.;:]{0,30}[,:]")
 
 
+HOME = {"indian", "india's", "retail", "small", "individual", "ordinary", "everyday"}       # what every reader of ours is: said once, not on six slides
+OTHERS = r"(?:foreign|overseas|global|institutional|big|large|us|american|chinese|professional|anchor)"
+
+
 def group_named(who, slide):
     """all the group's words stand on the slide, apart or together: "Belrise Industries agrees to pay" · "Shareholders could see the
-    bill change" (test 34, E-227)"""
+    bill change" (test 34, E-227). "Indian retail investors" are named by "investors" or "investor", never by "foreign investors" (E-377)"""
     said = norm(" ".join([slide.get("heading", ""), slide.get("dek", ""), *grammar.words_of([slide.get(k) for k in ("copy", "items", "bullets", "rows")])]))
+    core = [w for w in who.split() if w not in HOME]
+    if len(core) == 1 and len(who.split()) > 1 and core[0].endswith("s"):
+        return bool(re.search(rf"(?<!\w)(?<!-){re.escape(core[0][:-1])}s?(?!\w)", re.sub(rf"\b{OTHERS}(?: \w+)? {re.escape(core[0][:-1])}s?\b", " ", said)))
     return bool(who) and all(re.search(r"(?<!\w)" + re.escape(w) + r"(?!\w)", said) for w in who.split())
 
 
@@ -174,8 +187,8 @@ def copy_errors(n, slide):
     ):
         errors.append(f"slide {n}: remove advice or certainty")
     from editorial_coordinator import INDEX_NAME            # "Nifty 50" names an index, it is no figure (as slide_build reads it)
-    extra = ({same_number(x) for x in NUMBER.findall(INDEX_NAME.sub(r"\1", text))}
-             - {same_number(x) for x in NUMBER.findall(slide["fact"])})
+    extra = ({same_number(x) for x in NUMBER.findall(INDEX_NAME.sub(r"\1", in_rupees(text)))}
+             - {same_number(x) for x in NUMBER.findall(in_rupees(slide["fact"]))})
     if extra:
         errors.append(f"slide {n}: numbers outside fact {sorted(extra)}")
     return errors

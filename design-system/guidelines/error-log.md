@@ -2828,3 +2828,48 @@ look A was all that was left.
 - Symptom: `rehearse.py postmarket-2026-12-16-v2 --redo` asked for a full review and stopped there. The last look had seen the slides before the repair round, and only today's slides were signed again for this machine, so the saved look matched nothing.
 - Rule: every set of slides a record names is signed again.
 - Check: engine/test_rehearse_redo.py. The same rehearsal now repairs slides 3 and 4 with the saved wording, asks for one short look and ends at done.
+
+## E-377 · 2026-12-25 · Every slide had to print "Indian retail investors" in full
+- Symptom: free case midday-2026-12-20-v3. Slides about investors were refused because the group's every word had to stand on each slide.
+- Rule: words that describe all our readers (Indian, retail, small) may be left out; the noun names the group. "Foreign investors" does not.
+- Check: engine/test_assurance.py.
+
+## E-378 · 2026-12-25 · A repeated figure was cut out of a sentence that needed it
+- Symptom: "The accounts registered with NSE crossed as of December 17."
+- Rule: crossed, reached, hit, topped, exceeded or surpassed followed by a date or place has lost its figure; the line goes back to be reworded.
+- Check: engine/test_assurance.py.
+
+## E-379 · 2026-12-25 · A cause without its direction cost a second look
+- Symptom: postmarket-2026-12-16-v2, attempt 4: the repair wrote "Oil prices and US yields made bonds less attractive" and the reader could not tell which way they moved.
+- Rule: a price, yield or rate named as a cause says whether it rose or fell, before a slide or a repair is accepted.
+- Check: engine/test_assurance.py; no other line in the saved posts is caught.
+
+## E-380 · 2026-12-25 · A date label two pixels too wide would have stopped a paid cover call
+- Symptom: free case midday-2026-12-20-v3: "20 December" sets 184 px wide, our estimate gave the label 182. Smaller type made the estimate smaller too, so no size could fit.
+- Rule: a cover line with no width of its own gets the width the browser measures, when the cover has room for it.
+- Check: engine/test_cover_build.py.
+
+## E-381 · 2026-12-25 · A cover was refused for writing "3 trillion rupees" as ₹3 trillion
+- Symptom: evening-2026-12-21-v5 stopped at the free check after the cover call.
+- Rule: a sum with the sign and the same sum in words are one figure; another currency is not.
+- Check: engine/test_assurance.py.
+
+## E-382 · 2026-12-25 · "Certificates worth rupees mature"
+- Symptom: the same post: a sum the heading had printed was cut from the body and its currency stayed.
+- Rule: a sum leaves with its currency; else the line goes back to be reworded.
+- Check: engine/test_assurance.py.
+
+## E-383 · 2026-12-25 · A coming date got a year that is already gone
+- Symptom: the article says "between December 21 and March 31"; the facts call wrote "March 31, 2026".
+- Rule: a coming day keeps no year the article does not print when that year puts it more than 60 days before the article.
+- Check: engine/test_assurance.py.
+
+## E-384 · 2026-12-25 · Five facts for six slides told one fact twice
+- Symptom: the same post: slides 2 and 6 both told the cash shortfall and its three causes.
+- Rule: a deep dive with only the least number of facts gets one more from its article by code, without a call. The least stays five.
+- Check: engine/test_trial_facts.py.
+
+## E-385 · 2026-12-25 · A sentence that failed three times was worded a fourth time
+- Symptom: postmarket-2026-12-16-v2 slide 4: the reason for the bond move failed in three wordings, each after a paid look, beside a sentence that told the fact.
+- Rule: at the third failure code removes that sentence when at least eight words and a figure remain; else the writer replaces it as before (E-347).
+- Check: engine/test_repair_round.py.

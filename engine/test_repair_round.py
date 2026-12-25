@@ -1646,3 +1646,14 @@ def test_a_figure_only_the_headline_prints_stays_there(post, own):
     (post.d / "carousel.json").write_text(json.dumps(spec, ensure_ascii=False))
     look()
     assert any(x["drop"] == ["11.3"] for x in rr.review_findings(post.d, spec) if x["slide"] == 2)
+
+
+def test_a_worn_sentence_goes_when_the_rest_still_stands():
+    """code takes it out, no model writes a fourth wording (postmarket-2026-12-16-v2, E-385)"""
+    line = "Oil prices and US yields made bonds less attractive."
+    s = {"copy": ["On 16 December, India's bond yield rose about 0.02 points to 7.2115%. " + line]}
+    worn = [{"what": f"reader: “{line}” — which way? [3 versions of this line failed.]", "worn": True}]
+    assert rr.without_worn(s, worn) == ["On 16 December, India's bond yield rose about 0.02 points to 7.2115%."]
+    assert not rr.without_worn(s, [{"what": worn[0]["what"]}])                                  # its first or second failure: explained
+    assert not rr.without_worn({"copy": [line]}, worn) and not rr.without_worn({"copy": ["Bonds fell that day. " + line]}, worn)
+    assert not rr.without_worn({"block": "rows", "rows": [{"name": "a"}]}, worn)

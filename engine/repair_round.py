@@ -878,6 +878,7 @@ def writing(spec, n):
     lines = [x for v in printed(spec["slides"][n - 1]).values() for x in (v if isinstance(v, list) else [v]) if isinstance(x, str)]
     # a figure told twice on one slide: read by the render's audit, or by the paid reader after it (slide 3, run 14 of premarket-2026-12-23)
     out.update({f"copy {x}": x for x in editorial.copy_issues([x for x in lines if not x.startswith("GIFT Nifty")])})
+    out.update({f"cause {x}": x for x in editorial.cause_issues([(n, x) for x in lines])})
     import slide_build
     over = slide_build.long_paragraph(spec["slides"][n - 1])
     if over:
@@ -1317,6 +1318,22 @@ def plain_follow(s, found, slug):
     return True
 
 
+def without_worn(s, found):
+    """the body without the one sentence that failed three times, when the rest still tells the slide's fact with a figure; [] otherwise.
+    "Oil prices and US yields made bonds less attractive" stood beside a finished sentence, and each new wording of it raised the next
+    question and the next paid look (postmarket-2026-12-16-v2, E-385)"""
+    body = s.get("copy")
+    if BODY.get(s.get("block"), "copy") != "copy" or not isinstance(body, list):
+        return []
+    gone = [repair.flat(f["what"].split("”")[0].removeprefix("reader: “")) for f in found if f.get("worn")]
+    parts = [re.split(r"(?<=[.!?])\s+", str(x)) for x in body]
+    left = [[y for y in p if repair.flat(y) not in gone] for p in parts]
+    out = [" ".join(p) for p in left if p]
+    if left == parts or not out or len(" ".join(out).split()) < 8 or not repair.numbers(" ".join(out)):
+        return []
+    return out
+
+
 def print_reviewer_words(d, spec, per_slide):
     """the review's finished words go on the slide by code, through every check a model's answer passes → ({slide: note}, slides all
     settled). Test 26 (midday-2026-12-21-v2) had them quoted in the request to DeepSeek, and got back "On 21 Dec 2026, stockholders can
@@ -1329,7 +1346,9 @@ def print_reviewer_words(d, spec, per_slide):
             per_slide[n] = [f for f in found if not f.get("follow")]
             if not per_slide[n]:
                 whole.add(n)
-    for n, patch in sorted(finished_words(d, spec).items()):
+    given = finished_words(d, spec)
+    short = {n: body for n, found in per_slide.items() if n > 1 for body in [without_worn(spec["slides"][n - 1], found)] if body}
+    for n, patch in sorted({**{n: {} for n in short}, **given}.items()):
         s = spec["slides"][n - 1]
         late = [k for k in FOLLOW if s.get("type") == "end" and s.get(FOLLOW[k]) and patch.get(k) == s.get(k) != s[FOLLOW[k]]]
         if late:                                                           # set before this fix, never printed
@@ -1339,6 +1358,7 @@ def print_reviewer_words(d, spec, per_slide):
         # the review's next explanation of a line that keeps failing would be the next question: the writer replaces it (E-347)
         given_up = any(f.get("worn") for f in per_slide.get(n, []))
         patch = {k: v for k, v in patch.items() if v != s.get(k) and not (given_up and k == BODY.get(s.get("block"), "copy"))}
+        patch.update({BODY.get(s.get("block"), "copy"): short[n]} if n in short else {})
         if not patch:
             continue
         after = {**printed(s), **patch}

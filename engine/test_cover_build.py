@@ -191,6 +191,13 @@ class CoverBuild(unittest.TestCase):
         self.assertIn("Phase 4 is off", r.stderr)
 
 
+    def test_a_label_without_a_width_gets_the_one_it_needs(self):
+        """"20 December" needs 184 px and our estimate gave 182: smaller type only made the estimate smaller (E-380)"""
+        spec = {"options": [{"id": "a", "kind": "same-art", "title": "t", "label": {"text": "20 December", "x": 60, "y": 760, "size": 28},
+                             "claim": {"lines": ["NSE now counts"], "x": 60, "y": 828, "w": 960, "size": 96}}]}
+        self.assertEqual(cover_build.preflight(spec, COLOR, fit=True), [])
+        self.assertEqual(spec["options"][0]["label"]["size"], 28)
+
     def test_preflight_fits_a_wrapping_dek_by_code(self):
         """premarket-2026-12-22 test 6: a 2-line dek in a 700 px block wrapped "a / cheaper / global"; the fit pass sizes it down
         so every given line sets on one line, and the check then passes (no model call)."""
