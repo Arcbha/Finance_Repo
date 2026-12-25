@@ -6,7 +6,8 @@
   "CLOSED": 16,
   "DEFERRED": 6,
   "IMPLEMENTED": 4,
-  "SUBMITTED": 4,
+  "REVIEWED": 1,
+  "SUBMITTED": 3,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -331,7 +332,7 @@
    "title": "A reader's question about one word stops a post when its headline is locked and the slide is full",
    "area": "engine/repair_round.py",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -339,7 +340,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T20:20:40+00:00",
-   "updated_at": "2026-12-25T20:20:40+00:00",
+   "updated_at": "2026-12-25T20:28:12+00:00",
    "revision": 1,
    "key": "0494435215429b15",
    "files": {},
@@ -348,6 +349,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T20:20:40+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-25T20:28:12+00:00",
+     "by": "account-1"
     }
    ]
   },
