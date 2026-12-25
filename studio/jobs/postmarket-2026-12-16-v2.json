@@ -1,66 +1,66 @@
 {
- "id": "postmarket-2026-12-16-v2",
- "started": "2026-12-25T15:14:26Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-25T15:14:26Z",
-   "note": "/postmarket 2026-12-16"
-  },
-  {
-   "stage": "dead",
-   "at": "2026-12-25T16:54:11Z",
-   "note": "stale: dated 2026-12-16, more than 3 days old, left open at start"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-25T21:13:32Z",
-   "note": "controller"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-25T22:27:54Z",
-   "note": "controller"
-  }
- ],
- "command": "/postmarket 2026-12-16",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-25T22:27:54Z",
- "branch": "main",
- "where": "github",
- "cost": {
-  "session_pct": 2.0,
-  "weekly_pct": 0.0,
-  "account": "main",
-  "accounts": [
-   "main"
+  "id": "postmarket-2026-12-16-v2",
+  "started": "2026-12-25T15:14:26Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-25T15:14:26Z",
+      "note": "/postmarket 2026-12-16"
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-25T16:54:11Z",
+      "note": "stale: dated 2026-12-16, more than 3 days old, left open at start"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-25T21:13:32Z",
+      "note": "controller"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-25T22:27:54Z",
+      "note": "controller"
+    }
   ],
-  "by_account": {
-   "main": {
-    "session_pct": 2.0,
+  "command": "/postmarket 2026-12-16",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-25T22:27:54Z",
+  "branch": "main",
+  "where": "github",
+  "cost": {
+    "session_pct": 1.0,
     "weekly_pct": 0.0,
-    "minutes": 0.6
-   }
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 1.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.4
+      }
+    },
+    "tokens": {
+      "input": 8,
+      "output": 3931,
+      "cache_read": 0,
+      "cache_write": 16314,
+      "total": 20253
+    },
+    "minutes": 0.4,
+    "failovers": 0,
+    "finished": "2026-12-25T22:27:00+00:00",
+    "kind": "postmarket",
+    "total_pct": 8.0,
+    "runs": 6
   },
-  "tokens": {
-   "input": 8,
-   "output": 4463,
-   "cache_read": 0,
-   "cache_write": 16409,
-   "total": 20880
-  },
-  "minutes": 0.6,
-  "failovers": 0,
-  "finished": "2026-12-25T21:12:23+00:00",
-  "kind": "postmarket",
-  "total_pct": 7.0,
-  "runs": 5
- },
- "dead_why": "stale: dated 2026-12-16, more than 3 days old, left open at start",
- "publish": "needs-repair",
- "issues": [
-  "fresh reader: slide 4: ‘Oil prices and US yields rebounded, cooling Indian bond dema’ — The slide does not say why higher oil prices or US yields reduce demand for Indian bonds, "
- ]
+  "dead_why": "stale: dated 2026-12-16, more than 3 days old, left open at start",
+  "publish": "needs-repair",
+  "issues": [
+    "fresh reader: slide 4: ‘Oil prices and US yields rebounded, cooling Indian bond dema’ — The slide does not say why higher oil prices or US yields reduce demand for Indian bonds, "
+  ]
 }
