@@ -1,5 +1,5 @@
 PASS
-carousel midday-2026-12-19-v2 · 8 slides · colour aqua-raspberry-balancing-act · 2026-12-25 13:22 UTC
+carousel midday-2026-12-19-v2 · 8 slides · colour aqua-raspberry-balancing-act · 2026-12-25 14:12 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the midday format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
@@ -91,7 +91,7 @@ carousel midday-2026-12-19-v2 · 8 slides · colour aqua-raspberry-balancing-act
 ✓ Business face · Vedanta: Anil Agarwal · slide 2 · want the story names a famous business with public-facing leaders (studio/leaders.json): show a real leader's photo (cover or a slide, from the story's context, any web source, upscaled) — or `leaderFace.none` with a real reason. Never a stand-in scene (cows, a garden keeper) for a story whose leaders are the face (editor 2026-12-11)
 ✓ Caption · hook: Funds could buy Vedanta Aluminium Metal without taking a view on the business. · want carousel.json caption: first sentence ≤ 125 chars that makes the reader want the next line (tension, the number, you), then the story in plain lines, the save/share nudge, the one-line disclaimer; never sources, image/art credits, licence notes, paths or links (editor 2026-12-13)
 ✓ Fresh build · no slide pages · want page structure overlap ≤ 0.4 with each of the last 6 posts: write this post's slide pages from scratch, never from another post's build (E-077)
-◦ Composition echo · looks like evening-2026-12-11 (top-3 0.757, slide 05 ≈ its 06 0.78) · taste signal — fix it or say in notes.md why the post is better without it · measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
+◦ Composition echo · looks like evening-2026-12-11 (top-3 0.756, slide 05 ≈ its 06 0.78) · taste signal — fix it or say in notes.md why the post is better without it · measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
 ✓ Sameness review · PASS · 98 elements, none resting (0 resting) · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 ✓ No sound · video slides carry a silent track only · want no music or sound in a carousel: the editor adds music in Instagram (editor 2026-11-29); video slides keep a SILENT track so the share sheet accepts them
 ✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop

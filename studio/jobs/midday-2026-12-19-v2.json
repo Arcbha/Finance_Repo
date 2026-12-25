@@ -1,63 +1,67 @@
 {
-  "id": "midday-2026-12-19-v2",
-  "started": "2026-12-24T14:43:05Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-24T14:43:05Z",
-      "note": "/midday 2026-12-19"
-    },
-    {
-      "stage": "dead",
-      "at": "2026-12-24T16:52:52Z",
-      "note": "stale: dated 2026-12-19, more than 3 days old, left open at start"
-    },
-    {
-      "stage": "done",
-      "at": "2026-12-25T13:22:18Z",
-      "note": "controller"
-    }
+ "id": "midday-2026-12-19-v2",
+ "started": "2026-12-24T14:43:05Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-24T14:43:05Z",
+   "note": "/midday 2026-12-19"
+  },
+  {
+   "stage": "dead",
+   "at": "2026-12-24T16:52:52Z",
+   "note": "stale: dated 2026-12-19, more than 3 days old, left open at start"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-25T13:22:18Z",
+   "note": "controller"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-25T14:12:41Z",
+   "note": "controller"
+  }
+ ],
+ "command": "/midday 2026-12-19",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-25T14:12:41Z",
+ "branch": "main",
+ "where": "github",
+ "cost": {
+  "session_pct": 1.0,
+  "weekly_pct": 0.0,
+  "account": "B",
+  "accounts": [
+   "B"
   ],
-  "command": "/midday 2026-12-19",
-  "pipeline": "carousel",
-  "status": "done",
-  "stage": "done",
-  "updated": "2026-12-25T13:22:18Z",
-  "branch": "main",
-  "where": "github",
-  "cost": {
+  "by_account": {
+   "B": {
     "session_pct": 1.0,
     "weekly_pct": 0.0,
-    "account": "B",
-    "accounts": [
-      "B"
-    ],
-    "by_account": {
-      "B": {
-        "session_pct": 1.0,
-        "weekly_pct": 0.0,
-        "minutes": 1.3
-      }
-    },
-    "tokens": {
-      "input": 16,
-      "output": 12171,
-      "cache_read": 0,
-      "cache_write": 39725,
-      "total": 51912
-    },
-    "minutes": 1.3,
-    "failovers": 0,
-    "finished": "2026-12-25T13:21:25+00:00",
-    "kind": "midday",
-    "total_pct": 4.0,
-    "runs": 3
+    "minutes": 1.3
+   }
   },
-  "dead_why": "stale: dated 2026-12-19, more than 3 days old, left open at start",
-  "publish": "needs-repair",
-  "issues": [
-    "fresh reader: slide 2: ‘Trigger Shares in index’ — I had to guess that this means the funds buy once the stock is added to a FTSE index. The ",
-    "fresh reader: slide 5: ‘Small here means holding shares with a total face value of u’ — \"Face value\" is not explained, so a newcomer may take it to mean the market value of the s",
-    "fresh reader: slide 3: ‘Shareholders have seen the stock fall 33% in 2026.’ — The stock only began trading in June 2026, so I had to guess what the fall \"in 2026\" is me"
-  ]
+  "tokens": {
+   "input": 16,
+   "output": 12171,
+   "cache_read": 0,
+   "cache_write": 39725,
+   "total": 51912
+  },
+  "minutes": 1.3,
+  "failovers": 0,
+  "finished": "2026-12-25T13:21:25+00:00",
+  "kind": "midday",
+  "total_pct": 4.0,
+  "runs": 3
+ },
+ "dead_why": "stale: dated 2026-12-19, more than 3 days old, left open at start",
+ "publish": "needs-repair",
+ "issues": [
+  "fresh reader: slide 2: ‘Trigger Shares in index’ — I had to guess that this means the funds buy once the stock is added to a FTSE index. The ",
+  "fresh reader: slide 5: ‘Small here means holding shares with a total face value of u’ — \"Face value\" is not explained, so a newcomer may take it to mean the market value of the s"
+ ]
 }

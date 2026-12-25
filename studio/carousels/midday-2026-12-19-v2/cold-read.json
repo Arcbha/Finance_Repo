@@ -1,10 +1,10 @@
 {
-  "export": "c8ecfb04fecfcbb91c15c7325545ef79a16e9a3a88dcad9ec4a6d045533fedea",
+  "export": "68f89322f1d463e2fd5d3889072b521eabb93ba243cea58609c3813936046c46",
   "reader": "sonnet",
-  "at": "2026-12-25T13:21:28+00:00",
-  "what": "Vedanta Aluminium Metal, which was carved out of Vedanta Limited and began trading on 15 June 2026, has seen its shares fall 33%, including a 4.19% drop on 18 December.",
-  "why": "The slides do not say why the shares fell; they only show the fall alongside possible index-fund buying and an upcoming board meeting on a buyback.",
-  "soWhat": "If I hold the stock I have likely seen its value drop, and possible index-fund buying or a buyback are things to watch, though neither is shown to guarantee a recovery.",
+  "at": "2026-12-25T14:11:58+00:00",
+  "what": "Vedanta Aluminium Metal shares fell 4.19% on 18 December, leaving them down 33% in 2026, the year they began trading after being carved out of Vedanta Limited.",
+  "why": "Slide 3 and the other slides give no reason for the fall; they only explain that the company was separated from Vedanta Limited and listed on 15 June 2026.",
+  "soWhat": "If I held the shares I would be sitting on a weaker stock, and I would watch for possible index-fund buying and the board's buyback decision on 22 December.",
   "score": 4,
   "confusions": [
     {
@@ -16,11 +16,6 @@
       "slide": 5,
       "line": "Small here means holding shares with a total face value of up to ₹2 lakh.",
       "why": "\"Face value\" is not explained, so a newcomer may take it to mean the market value of the shares and misread who counts as a small investor."
-    },
-    {
-      "slide": 3,
-      "line": "Shareholders have seen the stock fall 33% in 2026.",
-      "why": "The stock only began trading in June 2026, so I had to guess what the fall \"in 2026\" is measured from; slide 1's \"since listing\" suggests it is from the debut."
     }
   ],
   "repeats": [
@@ -30,15 +25,7 @@
         3
       ],
       "figure": "33%",
-      "why": "Slide 1 already says shares are down 33% since listing, and slide 3 gives the same fall again."
-    },
-    {
-      "slides": [
-        1,
-        3
-      ],
-      "figure": "June listing",
-      "why": "Slide 1 already says the company listed in June; slide 3 adds only the exact date."
+      "why": "Slide 1 already said the shares are down 33% since listing in June, and slide 3 gives the same fall again."
     }
   ],
   "desk": {
@@ -88,19 +75,31 @@
       },
       {
         "slide": 3,
-        "figure": "33% in 2026",
-        "fact": "F01",
-        "ok": true
-      },
-      {
-        "slide": 3,
-        "figure": "4.19% on 18 December",
+        "figure": "4.19%",
         "fact": "F02",
         "ok": true
       },
       {
         "slide": 3,
-        "figure": "four companies",
+        "figure": "18 December",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "33%",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "2026",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "four",
         "fact": "F01",
         "ok": true
       },
@@ -139,14 +138,14 @@
       {
         "slide": 3,
         "set": {
-          "dek": "Shareholders have seen the stock fall 33% in 2026, the year it listed. It lost 4.19% of its value on 18 December."
+          "dek": "Shareholders saw the stock drop 4.19% on Friday, 18 December. Its 2026 fall now stands at 33%."
         }
       }
     ],
-    "slide3": "A rolled aluminium sheet in a bay sits above the headline, text and follow footer, all fully readable.",
+    "slide3": "A large silver aluminium coil fills the picture band above the headline, text and follow footer, with every line reading in full.",
     "voice": "PASS",
     "verdict": "PASS",
-    "why": "Slide 3's figures, dates and names match the pack, with no hype, advice or source named."
+    "why": "Slide 3's figures, dates and company names match the pack, with no hype, advice or named source."
   },
   "freshness": {
     "elements": [
@@ -169,12 +168,12 @@
     "slides": [
       3
     ],
-    "first": "3da9c8f4193d08c4"
+    "first": "2d41ff284b9ab11e"
   },
   "files": {
     "01.mp4": "f3985310fb99227febb13c2ac236ee6e15aed191dac7d451d634bd3d6d201bbb",
     "02.png": "70a9b6a5ed02e26748915552b3bbf4f6cf242e2d1c67942e592c7358bd74f1d1",
-    "03.png": "aceac033d624904a3c9dcd775cabb30179ae73d533e5e384b0e715ca97bb7260",
+    "03.png": "d4eb7fc4ed9758d4e19f042c89e3f59f4e65b4e24574458b70ce84ef6c0c6860",
     "04.png": "7b0c56d1df0fdbf6fc3b43e913673b362166f10999544fc876eae71b397e0a01",
     "05.png": "c51f43efcc5adae25278329aea7a1ec381f0346441edaca0fc4f8f7235d2477e",
     "06.png": "660ae74b25c270a729bc7f2a7213b55c6f01f3c1f18e527743ed51cad548ded0",

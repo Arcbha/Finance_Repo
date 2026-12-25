@@ -5,23 +5,22 @@
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 25.1,
+      "seconds": 29.0,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/audit.txt": "2a02d825bc89c9e3c7d12f341e3234d879dcc67f24f21c4291ad9b4abc5f1dae"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/audit.txt": "25edc69d2c04c5a490d6d524602dd6e5394baa7bbbcdc0b9ffa6c222d434bcc0"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/desk.md": "47d324edfca4bf88942b18a4bcee485b1b09e11f756b3d8f73fbed2ed4718ab3",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/cold-read.json": "e799467f9ab2ba8411fba62c819a1f19a45a880e0efdbd4b8844b1db6c5fa09d"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/desk.md": "42453959fdb315b51d49fb9e0e9185abc7b2a8fd56e1381a6edfc5fdda36ba07",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v2/cold-read.json": "fe9788bb342b6068de8bdd656c2cc3c058727077ec833c2d985a08d03cb25114"
   },
-  "at": "2026-12-25T13:21:31+00:00",
-  "req": "build-20261225-183827-midday-2026-12-19-v2",
-  "attempt": "51790037617.1",
+  "at": "2026-12-25T14:12:01+00:00",
+  "req": "build-20261225-192033-midday-2026-12-19-v2",
+  "attempt": "51796824558.1",
   "needs_repair": [
     "slide 2: ‘Trigger Shares in index’ — I had to guess that this means the funds buy once the stock is added to a FTSE index. The ",
-    "slide 5: ‘Small here means holding shares with a total face value of u’ — \"Face value\" is not explained, so a newcomer may take it to mean the market value of the s",
-    "slide 3: ‘Shareholders have seen the stock fall 33% in 2026.’ — The stock only began trading in June 2026, so I had to guess what the fall \"in 2026\" is me"
+    "slide 5: ‘Small here means holding shares with a total face value of u’ — \"Face value\" is not explained, so a newcomer may take it to mean the market value of the s"
   ]
 }
