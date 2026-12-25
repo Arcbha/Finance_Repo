@@ -7,6 +7,13 @@
    "key": "5ed1afc2b8299f50",
    "reason": "Sent to the thread: Find the next token and call leaks",
    "finding_commit": "8d67e74b571820800fbbefae172d6146bd3a1e89"
+  },
+  {
+   "at": "2026-12-25T19:59:20+00:00",
+   "status": "ACCEPTED",
+   "key": "5ed1afc2b8299f50",
+   "reason": "Taken as sent",
+   "finding_commit": "bb2c53f0d56f6a2033748787b72e956c4eb6cc51"
   }
  ]
 }
