@@ -102,6 +102,20 @@ trial, 26 Dec – 1 Jan, ends 2 Jan). PR 646 (E-331): a test build of an edition
 refuses to start before anything is bought; story 4 (premarket-2026-12-28-v2) was in no list and is now declared with story
 premarket-2026-12-17-v2's 20 lists. The words-only trial (leaks thread, $0.05 cap) is outside V1.
 
+## Assigned to Account 2 (learnings branch; nobody here works on these while ASSIGNED unless critical, then `cancel` first)
+
+Read with `python3 tools/learnings/learnings.py show <ID>`. Answers come back as findings `--related <ID>`; we review, integrate and merge.
+
+| ID (A1-20261225-…) | Problem | Area | Reviewer here |
+|---|---|---|---|
+| company-owner-check-from-one-list-of-entities-per-article | owner check from one entity list per article | fig_meaning | leaks thread |
+| name-invented-text-or-scenery-in-a-bought-cover-clip | a free check naming invented lettering or scenery in a bought clip (saved Pernod take) | poster.py | this thread |
+| rehearse-later-stages-for-a-post-that-was-never-rendered | rehearse --redo on a post with no exports | rehearse.py | leaks thread |
+| step-rows-miss-model-calls-that-the-receipts-count | backlog B7 | run_report | this thread |
+| one-word-check-for-drafts-plans-and-saved-posts | backlog S4, replay comparison first | copy_contract | leaks thread |
+| inventory-of-dead-switches-and-tools-only-scripts | backlog S5 | model-routing.json | this thread |
+| read-the-first-days-of-the-wake-trial | timer reliability and worst-case wait, from 27 Dec | tools/wake-trial | this thread |
+
 ## Rolling story queue (Archit 25 Dec 23:11 IST: at least ten eligible; fresh first, then untested past stories with their own dates)
 
 Owner of the queue and order: "Optimise Sol, Sonnet and Opus usage". Carousels are built by "Cut midday and evening post costs",
