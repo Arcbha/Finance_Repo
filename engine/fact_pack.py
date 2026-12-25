@@ -61,7 +61,7 @@ NOT_FIGURES = re.compile(r"\b(?:FY\s?)?20\d{2}[-–/]\d{2}\b(?!\s?(?:%|crore|cr\
                          r"\b\d{1,2}\s?(?:st|nd|rd|th)?\s?" + MONTH + r"\b|"
                          r"\b" + MONTH + r"\s\d{1,2}\b|\b(?:19|20)\d{2}\b|"
                          r"(?:S&P|Nifty|Sensex|FTSE|Nikkei|Russell|Midcap|Smallcap)\s?(?:50|100|150|200|225|250|500|2000)\b(?![,.]\d)|\b\d{1,2}[:.]\d{2}\s?(?:IST|am|pm|ET|GMT)\b|"
-                         r"\bQ[1-4]\b|\bFY\s?\d{2,4}\b|\b\d+(?:st|nd|rd|th)\b", re.I)
+                         r"\b(?:Q[1-4]|H[12]|9M)\s?FY\s?\d{2,4}(?:[-–/]\d{2})?\b|\bQ[1-4]\b|\bFY\s?\d{2,4}\b|\b\d+(?:st|nd|rd|th)\b", re.I)
 
 
 def norm_figs(text):
@@ -341,7 +341,9 @@ def dated_as(text, source):
         if not want <= have:
             return False
     if years:
-        have = fiscal_years(source)
+        import claims
+        # "the quarter ended 30 September 2026" is of FY27 (E-298)
+        have = fiscal_years(source) | {(y + (m > 3)) % 100 for _, ends in claims.quarters(source) for m, y in ends if y}
         if at:
             have.add((at.year + (at.month > 3)) % 100)
         return years <= have
@@ -438,7 +440,8 @@ def check(facts, texts, single_source=False, dates=False):
             status, reason = "HOLD", "price_target"
         out.append({**f, "figures": sorted("".join(x) for x in figs), "verified_in": backing,
                     "cited": cited, "status": status, "reason": reason})
-    return own_prices(out)
+    import claims
+    return own_prices(claims.right_quarter(out, texts))
 
 
 def table(rows, texts_reg):

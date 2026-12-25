@@ -1,0 +1,13 @@
+{
+  "slug": "midday-2026-12-20-v2",
+  "kind": "midday",
+  "note": "Editor's story link: https://www.livemint.com/news/india/lupin-sells-brazilian-arm-medquimica-for-40-million-heres-what-changes-11797745950491.html",
+  "added": "2026-12-25T11:33:14+05:30",
+  "status": "running",
+  "by": "chat",
+  "controller_test": true,
+  "why": "VALIDATION V1 story 1 of 5 (fresh past-day midday post, unpublished): Lupin sells Medquimica. Main a0e82a21 with PRs 620, 624, 626-630; every validation switch on; studio takes the cover pick; counted against Archit's targets (tokens, attempts, spend, first-pass acceptance, plan calls).",
+  "started": "2026-12-25T11:36:26+05:30",
+  "attempts": 1,
+  "provider": "studio"
+}

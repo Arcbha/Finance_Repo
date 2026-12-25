@@ -1,0 +1,361 @@
+{
+ "id": "flow-2026-12-25",
+ "about": "This flow chart follows every ₹100 that comes into Adani Enterprises. Sales bring in ₹97.9 and other income ₹2.1. The biggest outgoing is ₹63.3 for materials and goods, and what is left over as profit is ₹3.2.",
+ "theme": "times",
+ "grammar": "breakdown",
+ "orientation": "h",
+ "fps": 30,
+ "seconds": 11.5,
+ "scale": 5.4,
+ "palette": {
+  "bg": "#f8f1ea",
+  "ink": "#1d1b19",
+  "hub": "#41413e",
+  "marker": "#f6d35a",
+  "green": {
+   "bar": "#2a9871",
+   "band": "#b7d8cc",
+   "dash": "#5e9d8a"
+  },
+  "red": {
+   "bar": "#d3473a",
+   "band": "#efbfbb",
+   "dash": "#ba6c70",
+   "text": "#c8302b"
+  },
+  "blue": {
+   "bar": "#3c72d1",
+   "band": "#cad2ec",
+   "dash": "#7a8ec2"
+  },
+  "yellow": {
+   "bar": "#efc23d",
+   "band": "#f2dca5",
+   "dash": "#cfb45c"
+  }
+ },
+ "title": {
+  "text": "Adani Enterprises spends\n₹63.3 of every ₹100\non materials and goods",
+  "x": 44,
+  "y": 161,
+  "o": {
+   "s": 40.3
+  }
+ },
+ "subtitle": {
+  "text": "Where every ₹100 went · Adani Enterprises, consolidated, Sep 2026 quarter",
+  "x": 44,
+  "y": 293
+ },
+ "columns": [
+  {
+   "id": "L",
+   "pos": 74,
+   "thick": 9,
+   "align": "center",
+   "center": 653.5,
+   "gap": 23,
+   "labelSide": "right",
+   "labelGapX": 10
+  },
+  {
+   "id": "M",
+   "pos": 274,
+   "thick": 8,
+   "align": "center",
+   "center": 653.5
+  },
+  {
+   "id": "R",
+   "pos": 463,
+   "thick": 8,
+   "align": "center",
+   "center": 633.5,
+   "gap": 9,
+   "labelMin": 38,
+   "labelSide": "right",
+   "labelGapX": 10
+  }
+ ],
+ "nodes": [
+  {
+   "id": "sales",
+   "col": "L",
+   "value": 97.9,
+   "color": "green",
+   "label": [
+    [
+     {
+      "t": "₹97.9",
+      "s": "valueL"
+     }
+    ],
+    [
+     {
+      "t": "Sales",
+      "s": "nameL"
+     }
+    ],
+    [
+     {
+      "t": "₹37,216 crore",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "other",
+   "col": "L",
+   "value": 2.1,
+   "color": "green",
+   "label": [
+    [
+     {
+      "t": "₹2.1",
+      "s": "value"
+     },
+     {
+      "t": "Other income",
+      "s": "name"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "hub",
+   "col": "M",
+   "value": 100.0,
+   "hub": true,
+   "labelSide": "above",
+   "labelGap": 7,
+   "label": [
+    [
+     {
+      "t": "₹100",
+      "s": "hub"
+     }
+    ],
+    [
+     {
+      "t": "came in",
+      "s": "hubNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "goods",
+   "col": "R",
+   "value": 63.3,
+   "color": "red",
+   "label": [
+    [
+     {
+      "t": "₹63.3",
+      "s": "valueXL",
+      "c": "red",
+      "cp": "text"
+     }
+    ],
+    [
+     {
+      "t": "Materials &amp; goods",
+      "s": "nameXL"
+     }
+    ],
+    [
+     {
+      "t": "₹24,077 crore",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "running",
+   "col": "R",
+   "value": 17.2,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹17.2",
+      "s": "valueXL",
+      "o": {
+       "s": 25
+      }
+     }
+    ],
+    [
+     {
+      "t": "Other running costs",
+      "s": "nameXL"
+     }
+    ],
+    [
+     {
+      "t": "₹6,532 crore",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "staff",
+   "col": "R",
+   "value": 2.9,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹2.9",
+      "s": "value"
+     },
+     {
+      "t": "Staff",
+      "s": "name"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "wear",
+   "col": "R",
+   "value": 11.3,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹11.3",
+      "s": "value"
+     },
+     {
+      "t": "Depreciation &amp; interest",
+      "s": "name"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "tax",
+   "col": "R",
+   "value": 2.1,
+   "color": "yellow",
+   "label": [
+    [
+     {
+      "t": "₹2.1",
+      "s": "value"
+     },
+     {
+      "t": "Tax",
+      "s": "name"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "profit",
+   "col": "R",
+   "value": 3.2,
+   "color": "green",
+   "label": [
+    [
+     {
+      "t": "₹3.2",
+      "s": "value"
+     },
+     {
+      "t": "Profit",
+      "s": "name"
+     }
+    ]
+   ],
+   "gapBefore": 17
+  }
+ ],
+ "links": [
+  {
+   "from": "sales",
+   "to": "hub",
+   "value": 97.9
+  },
+  {
+   "from": "other",
+   "to": "hub",
+   "value": 2.1
+  },
+  {
+   "from": "hub",
+   "to": "goods",
+   "value": 63.3
+  },
+  {
+   "from": "hub",
+   "to": "running",
+   "value": 17.2
+  },
+  {
+   "from": "hub",
+   "to": "staff",
+   "value": 2.9
+  },
+  {
+   "from": "hub",
+   "to": "wear",
+   "value": 11.3
+  },
+  {
+   "from": "hub",
+   "to": "tax",
+   "value": 2.1
+  },
+  {
+   "from": "hub",
+   "to": "profit",
+   "value": 3.2
+  }
+ ],
+ "particles": {
+  "speed": 32,
+  "len": 11,
+  "thick": 2.5,
+  "density": 1.8
+ },
+ "paperOpacity": 0.85,
+ "footer": {
+  "takeaway": "Materials & goods: ₹63.3 of every ₹100, or ₹24,077 crore",
+  "source": "Source: Adani Enterprises consolidated results, Sep 2026 quarter · Screener.in · per ₹100, rounded",
+  "x": 44,
+  "y": 1028
+ },
+ "brand": {
+  "x": 580,
+  "y": 1034,
+  "r": 16,
+  "letter": "R",
+  "lines": [
+   "The Rupee",
+   "Magazine"
+  ]
+ },
+ "look": "A",
+ "topic": {
+  "subject": "Adani Enterprises",
+  "side": "company"
+ },
+ "by": "flow-build",
+ "sources": [
+  {
+   "name": "Adani Enterprises · consolidated financial results, Sep 2026 quarter (company filing, page 8)",
+   "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/6bae5601-0b61-4304-9d0a-b849f2aa7b17.pdf",
+   "figures": "₹ crore. Sep 2026: revenue 37,215.62, staff 1,098.04, depreciation 2,017.60, pbt 2,002.02, net profit 1,220.99, finance 2,296.42, total expenses 36,021.09, other income 807.49, materials 24,076.93"
+  },
+  {
+   "name": "Screener.in · ADANIENT · quarterly results (consolidated)",
+   "url": "https://www.screener.in/company/ADANIENT/consolidated/#quarters",
+   "figures": "₹ crore. Sep 2026: revenue 37,216, expenses 31,707, operating profit 5,509, other income 807, interest 2,296, depreciation 2,018, pbt 2,002, net profit 1,221, Material Cost 24,077, Employee Cost 1,098, Other Expenses 6,532 | Sep 2025: revenue 21,249, expenses 17,942, operating profit 3,307, other income 4,179, interest 1,711, depreciation 1,377, pbt 4,398, net profit 3,414, Material Cost 10,136, Employee Cost 898, Other Expenses 6,909"
+  }
+ ]
+}

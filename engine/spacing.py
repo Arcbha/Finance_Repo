@@ -207,7 +207,7 @@ def problems(res):
                 # consistency is kept within one layout (editor 2026-11-30: layouts rotate, only the type is fixed)
                 pairs.setdefault((r.get("layout", ""), g["pair"]), []).append((r["slide"], g["gap"]))
     for (lay, pair), v in pairs.items():
-        if pair in HIERARCHY and len(v) >= (2 if lay else 3):
+        if pair in HIERARCHY and len(v) >= (2 if lay else 3) and len({n for n, _ in v}) > 1:      # one slide's own two gaps are not a drift (E-296)
             med = statistics.median(x for _, x in v)
             off = [f"{s}:{x}" for s, x in v if abs(x - med) > CONSIST]
             if off:
