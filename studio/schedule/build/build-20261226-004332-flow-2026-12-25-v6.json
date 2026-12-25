@@ -4,7 +4,10 @@
   "note": "TEST BUILD, not for publishing: redo of v3 with interest as its own band (E-390)",
   "company": "Vodafone Idea",
   "added": "2026-12-26T00:43:32+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
-  "prefer": "main"
+  "prefer": "main",
+  "started": "2026-12-26T02:04:57+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
