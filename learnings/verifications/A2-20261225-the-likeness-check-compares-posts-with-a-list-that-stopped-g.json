@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-the-likeness-check-compares-posts-with-a-list-that-stopped-g",
+ "history": [
+  {
+   "at": "2026-12-25T20:54:33+00:00",
+   "status": "VERIFIED",
+   "main_commit": "4f4f59f7b433cb578d1a6598679790aa4569286d",
+   "reason": "Counted offline on the actual saved ledger. Each post against the five before it: 2 of 12 refused, against 6 of 11 before the fix. With 1, 2, 3 and 4 more posts in the window: 0, 3, 2 and 2 of 10. The four wrong refusals from old saved links are gone. Two remain, evening-2026-12-19-v2 and postmarket-2026-12-21-v2: a small named portrait is linked to painted faces, close to the house rule that asks for real leaders. Not yet seen: a live post adding itself to the list. Measured token saving: none.",
+   "after": 5
+  }
+ ]
+}
