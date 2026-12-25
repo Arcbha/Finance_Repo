@@ -2808,3 +2808,18 @@ look A was all that was left.
 - Symptom: postmarket-2026-12-16-v2, slide 3. The writer gave the follow line as the slide's body, and code printed it again below.
 - Rule: a follow line in the body is taken out by code, the empty body goes back to the writer, and the request says who prints the line.
 - Check: engine/test_slide_build.py (`test_the_follow_line_is_never_the_body_of_slide_3`).
+
+## E-373 · 2026-12-25 · The review's clear wording refused by our own word checks
+- Symptom: postmarket-2026-12-16-v2, slide 4. "A bond is a loan; its yield is the return. Yields rise when prices fall." was refused because the label says "Bond yields rise" and the check wanted the whole term in the explaining sentence. On slide 3 "The new target for overnight US lending rates is 4% to 4.25%" was refused with "% of what?".
+- Rule: "its yield is the return" explains a bond yield. The level of a lending, policy or deposit rate needs no "of what".
+- Check: engine/test_edition_plan.py (last two tests).
+
+## E-374 · 2026-12-25 · A deep dive stopped one fact short of five, twice
+- Symptom: evening-2026-12-21-v5. The first draft had five good facts and lost one to E-370. The second draft had only four, although the article prints more.
+- Rule: a deep dive short of its facts takes back the good facts of its earlier draft, then the article's own sentences, each through every check. No call is paid for.
+- Check: engine/test_trial_facts.py (`test_a_deep_dive_one_fact_short_is_topped_up_without_a_call`).
+
+## E-375 · 2026-12-25 · "Told twice" took the only figure off the headline
+- Symptom: midday-2026-12-19-v2, slide 5. The body repeated the headline without its 11.3%. The writer was told to remove 11.3% and took it off the headline, and the next look asked how large the stake is.
+- Rule: a figure only the headline prints stays there, and the body says something else.
+- Check: engine/test_repair_round.py (`test_a_figure_only_the_headline_prints_stays_there`).

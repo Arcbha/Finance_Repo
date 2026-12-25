@@ -312,3 +312,19 @@ def test_a_post_planned_now_is_judged_by_the_rules_of_now():
     assert carousel.writing_rules(slug, now) and cold_read.applies(slug, now)
     assert not carousel.writing_rules("postmarket-2026-12-16", then) and not cold_read.applies("postmarket-2026-12-16", then)
     assert grammar.post_date(slug, now) == "2026-12-16" and grammar.rules_date("premarket-2026-12-24", now) == "2026-12-24"
+
+
+def test_the_reviews_own_short_explanation_of_a_yield_is_accepted():
+    """"A bond is a loan; its yield is the return. Yields rise when prices fall." was refused under the label "Bond yields rise" (E-373)"""
+    import editorial
+    said = lambda *x: [i for i in editorial.jargon_issues([(4, line) for line in x] + [(8, "Follow for more")]) if i.startswith("slide 4")]  # noqa: E731
+    assert not said("Bond yields rise", "A bond is a loan; its yield is the return. Yields rise when prices fall.")
+    assert said("Bond yields rise", "A bond is a loan; its yield is the highest since May. Yields rise when prices fall.")
+    assert said("Bond yields rise", "A bond is a loan. Yields rise when prices fall.")
+
+
+def test_a_lending_rate_needs_no_of_what():
+    import carousel
+    of = lambda t: [x for x in carousel.english_problems({"type": "clip", "slot": "signature-follow"}, [t]) if "of what" in x]  # noqa: E731
+    assert not of("The new target for overnight US lending rates is 4% to 4.25%.")
+    assert of("The new target for the bank was 4% to 4.25%.")

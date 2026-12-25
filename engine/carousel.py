@@ -1438,7 +1438,7 @@ def english_problems(s, texts):
         name_list = re.fullmatch(r"[A-Z][\w'’-]*(?: [A-Z][\w'’-]*)*(?:, (?:and )?[A-Z][\w'’-]*(?: [A-Z][\w'’-]*)*)+", t)   # a table label listing names (E-050)
         if n >= 5 and not name_list and not re.search(r"[.!?…]['’”)]?$", t):
             bad.append(f"not a full sentence: '{t[:40]}'")
-        if "%" in t and n >= 3 and not re.fullmatch(r"[₹$]?[\d.,]+%?(?: to [₹$]?[\d.,]+%?)?", t) and not re.search(r"\bof\b|\bper\b|\bshare\b|\bmargin\b|\b(?:inflation|yields?|interest rate|repo rate)\b", t, re.I) \
+        if "%" in t and n >= 3 and not re.fullmatch(r"[₹$]?[\d.,]+%?(?: to [₹$]?[\d.,]+%?)?", t) and not re.search(r"\bof\b|\bper\b|\bshare\b|\bmargin\b|\b(?:inflation|yields?|(?:interest|repo|lending|policy|deposit|benchmark) rates?)\b", t, re.I) \
                 and not MOVED.search(t):   # a bare figure ("99% to 90%") is a hero, not a sentence
             bad.append(f"% of what? '{t[:40]}'")
         for pat, why in VAGUE.items():

@@ -113,3 +113,27 @@ def test_the_headlines_own_news_is_a_stated_fact():
     assert not fact_pack.stated("Pernod Ricard India has not filed draft IPO papers with Sebi", art)
     assert fact_pack.stated("Medquimica has been part of the Lupin Group since 2015", art)
     assert not fact_pack.stated("Medquimica has been part of the Lupin Group since 2016", art)
+
+
+def test_a_deep_dive_one_fact_short_is_topped_up_without_a_call(tmp_path, monkeypatch):
+    """evening-2026-12-21-v5: the second draft had four facts, the first had a fifth good one, and the post stopped twice (E-374)"""
+    import json
+    import fact_pack
+    d = tmp_path / "studio/carousels/evening-2099-01-05"
+    d.mkdir(parents=True)
+    monkeypatch.setattr(fact_pack, "folder", lambda s: d)
+    story = ("# Acme Steel opens a plant in Odisha\n2099-01-05T09:00:00+05:30\n\nAcme Steel opened its second plant in Odisha with room for 400 workers. "
+             "The Odisha government gave Acme Steel land near Paradip port for the project last spring season. "
+             "It will hire more people. Banks led by Canara lent Acme Steel ₹900 crore for the project's machines. We think you should buy.")
+    monkeypatch.setattr(fact_pack, "source_texts", lambda s: {"S01": story})
+    (d / "facts.json").write_text(json.dumps({"facts": []}))
+    (d / "sources.json").write_text(json.dumps([{"id": "S01", "url": "https://a.example/1"}]))
+    first = {"id": "F01", "text": "Acme Steel opened its second plant in Odisha with room for 400 workers.", "status": "OK", "cited": ["S01"], "verified_in": ["S01"]}
+    lost = {"id": "F03", "text": "Banks led by Canara lent Acme Steel ₹900 crore for the project's machines.", "status": "OK", "cited": ["S01"], "verified_in": ["S01"]}
+    wrong = {"id": "F04", "text": "Banks led by Canara lent Acme Steel ₹700 crore for buses in Kerala.", "status": "OK", "cited": ["S01"], "verified_in": ["S01"]}
+    got = fact_pack.top_up("evening-2099-01-05", [first], [first, wrong, lost], 3)
+    said = [r["text"] for r in got if r["status"] == "OK"]
+    assert len(said) == 3 and lost["text"] in said and wrong["text"] not in said and any("Paradip" in x for x in said)
+    assert not any("you should" in x or x.startswith("It ") for x in said) and len({r["id"] for r in got}) == 3
+    assert fact_pack.top_up("evening-2099-01-05", got, [], 3) == got
+    assert sum(r["status"] == "OK" for r in fact_pack.top_up("evening-2099-01-05", got, [], 9)) < 9          # an article with no more to say stays short

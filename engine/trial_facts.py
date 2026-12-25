@@ -39,6 +39,7 @@ def run(slug: str, fresh: bool = False, urls: list | None = None, brief: str = "
     else:
         fact_pack.sources(slug, urls)
     article = post_budget.phase_on("article_figures", slug)
+    before = fact_pack.saved_rows(slug) if more else []
     try:
         rows = fact_pack.draft(slug, single_source=article, **more) if article else fact_pack.draft(slug, **more)
     except SystemExit as exc:                 # fewer than two sources fetched
@@ -48,6 +49,8 @@ def run(slug: str, fresh: bool = False, urls: list | None = None, brief: str = "
     if reserve:
         import reserve_stories
         rows, count, enough = reserve_stories.fill(slug, rows, article)
+    if more and article and sum(r.get("status") == "OK" for r in rows) < need:
+        rows = fact_pack.top_up(slug, rows, before, need)
     ok = [r for r in rows if r.get("status") == "OK"]
     rule = "printed in a fetched article (used as printed, attributed to it)" if article else "confirmed by two sources"
     if reserve and not enough:
