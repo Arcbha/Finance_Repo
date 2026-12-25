@@ -3,27 +3,27 @@
   "step": "facts",
   "provider": "deepseek",
   "status": "answered",
-  "at": "2026-12-25T15:57:53+00:00",
-  "req": "build-20261225-210350-evening-2026-12-21-v5",
-  "attempt": "51810276942.1",
+  "at": "2026-12-25T16:31:08+00:00",
+  "req": "build-20261225-214903-evening-2026-12-21-v5",
+  "attempt": "51814308706.1",
   "reply": {
-   "id": "20a6a942-6dab-42c8-8023-30272c22b5d7",
+   "id": "2d1dd7f1-763b-455d-822b-0db44f26f124",
    "type": "message",
    "role": "assistant",
    "model": "deepseek-flash",
    "content": [
     {
      "type": "text",
-     "text": "{\"facts\": [{\"id\": \"F01\", \"text\": \"Certificates of deposit worth 6.7 trillion rupees ($72.6 billion) are due to mature between December 21 and March 31.\", \"who\": \"Bank treasuries and retail depositors tracking bank funding costs\", \"sources\": [\"S01\"], \"why\": \"Heavy bulk deposit maturities fall in a period when cash conditions typically tighten.\", \"background\": \"Certificates of deposit are short-term bank funding instruments redeemed on a fixed maturity date.\", \"compare\": \"Maturities due over the December-to-March window.\"}, {\"id\": \"F02\", \"text\": \"India's banking-system liquidity deficit widened to more than 3 trillion rupees last week, reaching levels last seen nearly three years back.\", \"who\": \"Banks, borrowers and investors watching system cash\", \"sources\": [\"S01\"], \"why\": \"Robust credit growth plus recent tax outflows and subdued government spending drained cash.\", \"background\": \"A liquidity deficit means banks collectively borrow overnight funds from the central bank.\", \"compare\": \"Levels last seen nearly three years back.\"}, {\"id\": \"F03\", \"text\": \"The RBI has injected nearly 5 trillion rupees through longer-term 14-day and 28-day variable-rate repo operations over the past two weeks.\", \"who\": \"Bank treasuries managing year-end funding\", \"sources\": [\"S01\"], \"why\": \"The RBI acted to help banks absorb tax-related outflows.\", \"background\": \"A variable-rate repo is a central bank tool that lends funds to banks at a market-set rate.\", \"compare\": \"Injections made over the past two weeks.\"}, {\"id\": \"F04\", \"text\": \"The RBI plans to prioritise variable-rate repo operations of varying maturities over other tools to manage upcoming CD redemptions.\", \"who\": \"Bank treasuries planning their refinancing\", \"sources\": [\"S01\"], \"why\": \"The central bank chose VRRs as its main tool to manage maturing CDs.\", \"background\": \"The RBI is India's central bank and sets banking-system liquidity policy.\", \"compare\": \"Earlier reliance on other liquidity tools.\"}, {\"id\": \"F05\", \"text\": \"The RBI has held several one-on-one discussions with lenders, mainly state-run banks, over the past few days on tight liquidity conditions and plans to roll over maturing certificates of deposit.\", \"who\": \"Treasury officials at state-run banks\", \"sources\": [\"S01\"], \"why\": \"The central bank acted amid concerns that maturing bulk deposits could strain liquidity.\", \"background\": \"Rolling over means replacing a maturing deposit with fresh funding from depositors.\", \"compare\": \"Discussions over the past few days.\"}]}"
+     "text": "{\n  \"facts\": [\n    {\n      \"id\": \"F01\",\n      \"text\": \"Certificates of deposit worth 6.7 trillion rupees ($72.6 billion) are due to mature between December 21 and March 31, a period when cash conditions typically tighten.\",\n      \"who\": \"Bank treasury officials, depositors, and borrowers tracking bank funding costs\",\n      \"sources\": [\"S01\"],\n      \"why\": \"Depository data shows large volumes of CDs maturing before the financial year-end, when cash conditions typically tighten.\",\n      \"background\": \"Certificates of deposit are short-term debt instruments issued by banks to raise bulk deposits from institutions and corporates.\",\n      \"compare\": \"Certificates of deposit due to mature between December 21 and March 31\"\n    },\n    {\n      \"id\": \"F02\",\n      \"text\": \"India's banking-system liquidity deficit widened to more than 3 trillion rupees last week, reaching levels last seen nearly three years back.\",\n      \"who\": \"Investors and analysts watching bank funding conditions\",\n      \"sources\": [\"S01\"],\n      \"why\": \"Robust credit growth, recent tax outflows and subdued government spending added to liquidity pressures.\",\n      \"background\": \"Liquidity deficit is the shortfall between cash demanded by banks and cash supplied by the Reserve Bank of India.\",\n      \"compare\": \"Levels last seen nearly three years back\"\n    },\n    {\n      \"id\": \"F03\",\n      \"text\": \"The RBI has injected nearly 5 trillion rupees through longer-term 14-day and 28-day variable-rate repo (VRR) operations over the past two weeks to help banks absorb tax-related outflows.\",\n      \"who\": \"Banks dependent on RBI liquidity windows\",\n      \"sources\": [\"S01\"],\n      \"why\": \"The RBI injected funds to help banks absorb tax-related outflows.\",\n      \"background\": \"Variable-rate repo operations are the RBI's lending windows through which banks borrow cash against government securities.\",\n      \"compare\": \"Over the past two weeks\"\n    },\n    {\n      \"id\": \"F04\",\n      \"text\": \"India's central bank has consulted lenders on their refinancing plans amid concerns that large volumes of bulk deposits maturing before the financial year-end could strain banking system liquidity further, three treasury officials said on Monday.\",\n      \"who\": \"Bank treasurers and retail investors holding bank stocks\",\n      \"sources\": [\"S01\"],\n      \"why\": \"Large volumes of bulk deposits maturing before the financial year-end could strain liquidity further.\",\n      \"background\": \"The RBI is India's central bank; it consults lenders on how they will refinance maturing deposits.\",\n      \"compare\": \"\"\n    }\n  ]\n}"
     }
    ],
    "stop_reason": "end_turn",
    "stop_sequence": null,
    "usage": {
-    "input_tokens": 826,
+    "input_tokens": 186,
     "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 128,
-    "output_tokens": 581,
+    "cache_read_input_tokens": 768,
+    "output_tokens": 567,
     "service_tier": "standard",
     "output_tokens_details": {
      "thinking_tokens": 0,
