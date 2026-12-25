@@ -14,3 +14,16 @@
 | F08 | PhonePe plans to raise nearly $ 1 billion at an expected post-money valuation between $ 12 billion and $15 billion. | IPO investors | S01 | — | OK |
 
 - S01 — https://www.livemint.com/market/ipo/how-ipo-bound-phonepe-become-a-profitable-fintech-firm-in-h-1fy27-check-expected-timeline-issue-size-dividend-policy-11798103459881.html
+
+## Structure
+
+HOOK: Did PhonePe’s fintech business turn a profit?
+LOCK-IN (contrast): Its shareholders went from a net loss to a net profit.
+BODY 1 — slides 2 — insight: The company reported a net profit where it had reported a loss a year earlier.
+REHOOK 1: Sales alone don’t tell you what remained after direct costs.
+BODY 2 — slides 4, 5 — insight: Money left after direct costs and money paid for existing shares go to different places.
+REHOOK 2: The filing shows which results buyers can read.
+BODY 3 — slides 6 — insight: The revised IPO paperwork includes the half-year results, but the filing isn’t a listing date.
+CLOSING: You’ll know when trading can start once a listing date is confirmed.
+CTA: Follow The Rupee Magazine to see where IPO money goes.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
