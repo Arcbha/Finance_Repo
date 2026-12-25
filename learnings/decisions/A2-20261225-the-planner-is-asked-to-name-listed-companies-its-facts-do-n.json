@@ -7,6 +7,13 @@
    "key": "a9ca771da7851ace",
    "reason": "Sent to the thread: Find the next token and call leaks",
    "finding_commit": "d8bf0abe2f900b6294c1f7ab7114d0495df7f306"
+  },
+  {
+   "at": "2026-12-25T19:59:41+00:00",
+   "status": "ADAPTED",
+   "key": "a9ca771da7851ace",
+   "reason": "Taken in part: the prompt and the note ask only for companies a fact names, and for the group hit when there are none. The rule still counts fewer than two companies as a note",
+   "finding_commit": "e57e9644d7a3103133ae590bf2e04c7e7f5dce04"
   }
  ]
 }
