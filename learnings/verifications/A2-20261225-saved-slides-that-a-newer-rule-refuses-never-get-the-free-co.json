@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-saved-slides-that-a-newer-rule-refuses-never-get-the-free-co",
+ "history": [
+  {
+   "at": "2026-12-25T19:32:06+00:00",
+   "status": "VERIFIED",
+   "main_commit": "43fa35e6ebcf50f20afae5ca4defc4586f92a210",
+   "reason": "Actual saved slide words, offline, this commit with the repair on and off. On the 69 builds of the finding: refused slides 58 to 36, passing sets 30 to 41, the same as measured before the merge. On all 75 builds now allowed: 59 to 37 and 35 to 46. No slide is newly refused and no passing set now fails. The six newer builds gain nothing. Not covered: whole-post replays on this commit, and live builds. Measured saving in tokens: none claimed.",
+   "after": 3
+  }
+ ]
+}

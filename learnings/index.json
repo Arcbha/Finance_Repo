@@ -4,10 +4,9 @@
   "ACCEPTED": 2,
   "CLOSED": 7,
   "DEFERRED": 5,
-  "IMPLEMENTED": 1,
   "REVIEWED": 8,
   "SUBMITTED": 3,
-  "VERIFIED": 2,
+  "VERIFIED": 3,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -898,8 +897,8 @@
    "title": "Saved slides that a newer rule refuses never get the free code repairs",
    "area": "engine/slide_build.py",
    "priority": "P1",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ACCEPTED",
    "reason": "E-398: the proposed function and its six tests were read, then taken over.",
    "prs": [
@@ -908,7 +907,7 @@
    "outcome": "Full suite passed on GitHub. Paid builds are running.",
    "related": null,
    "submitted_at": "2026-12-25T18:52:59+00:00",
-   "updated_at": "2026-12-25T19:20:49+00:00",
+   "updated_at": "2026-12-25T19:32:06+00:00",
    "revision": 1,
    "key": "829471bad2baa3d8",
    "files": {
@@ -943,6 +942,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-25T19:20:49+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-25T19:32:06+00:00",
+     "by": "account-2"
     }
    ]
   },
