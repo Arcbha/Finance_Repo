@@ -43,16 +43,8 @@
    ],
    "sources": [
     {
-     "outlet": "Livemint (fetchable HTML; headline 'What went wrong? Stock down 42% in 2026 YTD')",
-     "url": "https://www.livemint.com/market/stock-market-news/patanjali-foods-buyback-shock-rs-965-crore-share-repurchase-put-on-hold-what-went-wrong-stock-down-42-in-2026-ytd-11797676832844.html"
-    },
-    {
-     "outlet": "The Hindu BusinessLine (12:03 IST, 19 Dec)",
-     "url": "https://www.thehindubusinessline.com/markets/patanjali-foods-to-revisit-terms-of-965-cr-worth-share-buyback-plan-due-to-fall-in-share-price/article71834263.ece"
-    },
-    {
-     "outlet": "BSE/NSE exchange filing 18 Dec 'no further action' (primary; needs careful fetch - bseindia.com does not render for engine/article.py)",
-     "url": "https://www.bseindia.com/"
+     "outlet": "ET",
+     "url": "https://economictimes.indiatimes.com/markets/stocks/news/patanjali-foods-hits-pause-on-rs-965-crore-buyback-amid-share-price-volatility-board-to-rework-terms/articleshow/136870916.cms"
     }
    ],
    "risk": "The YTD-return figure differs by outlet (Mint 42% vs 44%) - use the verified filing/price numbers, two sources each."
