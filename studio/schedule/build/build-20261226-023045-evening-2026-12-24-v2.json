@@ -1,10 +1,13 @@
 {
- "slug": "evening-2026-12-24-v2",
- "kind": "evening",
- "note": "Editor's story link: https://www.livemint.com/market/ipo/how-ipo-bound-phonepe-become-a-profitable-fintech-firm-in-h-1fy27-check-expected-timeline-issue-size-dividend-policy-11798103459881.html",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-26T02:30:45+05:30",
- "status": "pending",
- "why": "RESERVE weekend test 6, attempt 1: Q4 of the rolling queue, PhonePe before its IPO."
+  "slug": "evening-2026-12-24-v2",
+  "kind": "evening",
+  "note": "Editor's story link: https://www.livemint.com/market/ipo/how-ipo-bound-phonepe-become-a-profitable-fintech-firm-in-h-1fy27-check-expected-timeline-issue-size-dividend-policy-11798103459881.html",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-26T02:30:45+05:30",
+  "status": "running",
+  "why": "RESERVE weekend test 6, attempt 1: Q4 of the rolling queue, PhonePe before its IPO.",
+  "started": "2026-12-26T03:45:01+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
