@@ -17,6 +17,13 @@
    "reproduced": "Own measurement on 0e882338 saved ledger: 0 of 18 refused today; with four passed posts added, 8 of 14 refused on 55-67 elements each, matching the finding.",
    "overlap": "none open; same list seen while building PR 654",
    "pr": "685"
+  },
+  {
+   "at": "2026-12-25T20:00:07+00:00",
+   "status": "REVIEWED",
+   "key": "42b29f0639663780",
+   "reason": "Sent to the thread: Optimise Sol, Sonnet and Opus usage",
+   "finding_commit": "c3a948963b1e96d6d2d72d20aa3ce3c3e916c2c8"
   }
  ]
 }
