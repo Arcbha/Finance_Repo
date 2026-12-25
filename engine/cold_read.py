@@ -603,6 +603,16 @@ def introduces(s, phrase):
     return bool(p) and not re.search(r"\d", p) and text.count(p) == 1 and bool(re.search(rf", (?:an?|the) {re.escape(p)}\b", text))
 
 
+def never_shown(s, told):
+    """the follow slide prints its `line` and `cta`, never its heading: a look told the heading as words found it a third telling, and a
+    finished post stopped (midday-2026-12-20-v2, E-342). True when what is said to repeat stands in that heading alone"""
+    if s.get("type") != "end" or not s.get("line"):
+        return False
+    of = lambda *x: set(re.findall(r"[a-z]{4,}|\d[\d.,]*", " ".join(map(str, x)).lower()))  # noqa: E731
+    idea, shown, hidden = of(told), of(s["line"], s.get("cta") or ""), of(s.get("heading") or "")
+    return bool(idea) and len(idea & shown) < len(idea) / 3 and len(idea & hidden) > len(idea & shown)
+
+
 def told_twice(rec, d=None):
     """the reader's repeats, without the two follow calls: the house puts one on slide 3 and one on the last slide of every post
     (engine/CAROUSEL.md § Slide 3), and the repair was asked to remove the one on slide 3 (premarket-2026-12-23, E-164). Nor the cover
@@ -615,7 +625,8 @@ def told_twice(rec, d=None):
         slides = json.loads((Path(d) / "carousel.json").read_text()).get("slides") or []
 
     def telling(r):                                 # without the slides that only introduce the company by it (test 39, E-236)
-        at = [x for x in r.get("slides") or [] if not (isinstance(x, int) and 1 < x <= len(slides) and introduces(slides[x - 1], r.get("figure")))]
+        at = [x for x in r.get("slides") or [] if not (isinstance(x, int) and 1 < x <= len(slides)
+                                                       and (introduces(slides[x - 1], r.get("figure")) or never_shown(slides[x - 1], r.get("figure"))))]
         return r if len(at) == len(r.get("slides") or []) else {**r, "slides": at}
     kept = [t for r in rec.get("repeats") or [] for t in [telling(r)] if t is r or len(t["slides"]) > 1]
     return [r for r in kept if not preview(r) and not re.match(r"\W*follow\b[^\d]*$", str(r.get("figure") or ""), re.I)]

@@ -110,7 +110,9 @@ def words(slug, skip):
             cover = repair_round.cover_of(d, spec)
             said = [repair_round.said(v) for v in repair_round.cover_lines(cover["option"]).values()] if cover else [s.get("title")]
         else:
-            said = [json.dumps(v, ensure_ascii=False) if not isinstance(v, str) else v for v in repair_round.printed(s).values()]
+            # the follow slide prints `line` and `cta`: its heading, which nobody sees, was read as a third telling (E-342)
+            shown = [s["line"], s.get("cta")] if s.get("type") == "end" and s.get("line") else repair_round.printed(s).values()
+            said = [json.dumps(v, ensure_ascii=False) if not isinstance(v, str) else v for v in shown]
             said += [s.get(k) for k in ("followLine", "follow3")]
         out.append(f"Slide {n}: " + " | ".join(str(x) for x in said if x))
     return "\n".join(out) or "(none)"

@@ -2720,3 +2720,8 @@ look A was all that was left.
 - Symptom: the free rehearsal of Lupin's seventh attempt: the review's new last line made 25 words on a slide of 24, and "Follow slide" took the lines for slides 5 and 8 back. Its headline for the cover waited for a model call.
 - Rule: on the follow slide whole sentences are kept while they fit. The review's own cover headline or dek is set by code in the seat of the old one, accent on the same word.
 - Check: engine/test_repair_round.py. `rehearse.py <slug> --redo` showed it before a cent was spent.
+
+## E-342 · 2026-12-25 · A post with reader 5 and desk PASS stopped on a headline nobody sees
+- Symptom: Lupin's seventh attempt. The look at slide 1 got the other slides as words, the follow slide's `heading` among them, which prints nowhere. It was read as a third telling of the Brazil affiliate. Gold loans stopped the same evening on "For gold borrowers, …" in the review's own line, and its cover kept "Overweight" after a words call that was only told the reader did not know it.
+- Rule: a look gets the follow slide as printed (`line`, `cta`); what stands in its hidden heading alone is no repeat, and the review's headline for it is not set. Any group the review opens with goes inside the sentence. A term the reader did not know goes to the writer with the glossary's plain words.
+- Check: engine/test_never_shown.py, engine/test_for_group.py.
