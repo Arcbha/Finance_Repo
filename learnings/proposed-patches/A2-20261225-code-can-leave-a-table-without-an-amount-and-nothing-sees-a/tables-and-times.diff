@@ -1,0 +1,198 @@
+diff --git a/engine/clear_copy.py b/engine/clear_copy.py
+index f938736b..3cac7fc0 100644
+--- a/engine/clear_copy.py
++++ b/engine/clear_copy.py
+@@ -351,8 +351,11 @@ def told_once(slides, pack):
+     """two facts can carry one cause ("weak gold prices weigh on growth, NIM and asset quality"; "… on loan growth"): the first slide that
+     tells it keeps it. Offered to both, the second was asked for a new line twice and turned it round (test 50, E-259) → the pack"""
+     pack, seen = dict(pack), []
++    told = {k: c for s in slides[1:-1] for c in cited(s) for k in spans((pack.get(c) or {}).get("text"))}
+     for s in slides[1:-1]:
+         for c in cited(s):
++            if any(told.get(k, c) != c for k in spans((pack.get(c) or {}).get("compare"))):      # another slide's fact gives that length of time
++                pack[c] = {k: v for k, v in pack[c].items() if k != "compare"}
+             why = (pack.get(c) or {}).get("why")
+             has = topic(TELLS.sub(" ", why or ""))
+             if why and any(c != k and len(has & w) >= max(4, 0.5 * min(len(has), len(w))) for k, w in seen):
+@@ -362,6 +365,38 @@ def told_once(slides, pack):
+     return pack
+ 
+ 
++COUNT = {w: str(i) for i, w in enumerate("one two three four five six seven eight nine ten eleven twelve".split(), 1)}
++SPAN = re.compile(rf"(?i)\b(\d+|{'|'.join(COUNT)})(?:(?:-?(?:day|week|month|year)s?)?(?:-? (?:to|or|and) |[-–])(\d+|{'|'.join(COUNT)}))?[- ](day|week|month|year)s?\b(?![- ](?:high|low|old)\b)")
++
++
++def spans(text):
++    """the lengths of time a text gives → {(("14", "28"), "day"): "14 and 28 days"}. "10-year" names a bond, so a lone N-year is none"""
++    out = {}
++    for m in SPAN.finditer(str(text or "")):
++        ns = tuple(COUNT.get(x.lower(), x) for x in m.groups()[:2] if x)
++        if len(ns) > 1 or not re.search(r"(?i)-year$", m[0]):
++            out[ns, m[3].lower()] = m[0]
++    return out
++
++
++def spans_twice(slides, pack):
++    """a length of time told on two story slides: the slide whose own fact does not give it, else the later one, leaves it out. The figure
++    rules skip small counts, and the first reader of evening-2026-12-21-v5 raised "14 and 28 days" and "two- or three-month" on slides 4 and 5"""
++    seen, out = {}, {}
++    for n, s in enumerate(slides[1:], 2):
++        for k, say in spans(" . ".join(lines(s))).items():
++            seen.setdefault(k, []).append((n, say))
++    for k, at in seen.items():
++        if len(at) < 2:
++            continue
++        own = [n for n, _ in at if any(k in spans((pack.get(c) or {}).get("text")) for c in cited(slides[n - 1]))]
++        home = (own or [at[0][0]])[0]
++        for n, say in at:
++            if n != home:
++                out.setdefault(n, []).append(f"“{say}” is told on slide {home} too: leave it there and tell this slide's own fact")
++    return out
++
++
+ def one(n, s, pack):
+     """one slide on its own: period of a % move, the cause and comparison its fact offers, its label"""
+     out, text = [], " ".join(lines(s))
+@@ -406,7 +441,7 @@ def read(slides, pack=None, nums=None, slug=""):
+     """everything the checks find on the story slides → {n: [problem]}; the last slide is the follow slide"""
+     pack, last = pack or {}, len(slides)
+     out = {}
+-    for found in (repeats(slides[:-1]), unexplained(slides[:-1])):
++    for found in (repeats(slides[:-1]), unexplained(slides[:-1]), spans_twice(slides[:-1], pack)):
+         for n, p in found.items():
+             out.setdefault(n, []).extend(p)
+     import event_words                             # wording of a buyback date, a close, a cost …; code has put right what it can by now
+diff --git a/engine/slide_build.py b/engine/slide_build.py
+index cb92e184..b77855af 100644
+--- a/engine/slide_build.py
++++ b/engine/slide_build.py
+@@ -168,6 +168,9 @@ def prepared(spec):
+     return True
+ 
+ 
++DATE = re.compile(r"(?i)\b(?:\d{1,2} )?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?: \d{1,2}\b)?(?:,? 20\d\d)?")
++
++
+ def rows_or_line(s, pack):
+     """a table the plan asked for when the fact's figures already stand in the locked heading and dek has nothing left to print: the
+     writer filled it with "Index trackers · large estimated" (test 48, E-267). One line of text then. → True when changed"""
+@@ -178,8 +181,10 @@ def rows_or_line(s, pack):
+     top = " ".join(str(x) for x in s["lockedCopy"].values()).replace("*", "")
+     if not facts or len(set(editorial.figures(facts)) - set(editorial.figures(top))) >= 2:
+         return False
+-    if len([r for r in s.get("rows") or [] if isinstance(r, dict) and r.get("name") and r.get("value")]) >= 2:
+-        return False                            # the plan wrote its own table: it stands in when the writer's keeps failing (E-260)
++    own = [r for r in s.get("rows") or [] if isinstance(r, dict) and r.get("name") and r.get("value")]
++    if len(own) >= 2 and any(re.search(r"\d", re.sub(DATE, "", str(r["value"]))) for r in own):
++        return False                            # the plan wrote its own table: it stands in when the writer's keeps failing (E-260). One of
++                                                # words and dates alone ("Payment: Cash") confused the reader in all three posts that had it
+     s["block"] = "para"
+     s.pop("rows", None)
+     return True
+@@ -950,6 +955,16 @@ def may_go(before, gone, after):
+     return bool(LEVEL_WORD.search(before) and re.match(r"(?:of [^,.;\d]*)?,? ?(?:above|below)\b", after))
+ 
+ 
++def other_figure(value, top):
++    """"6.7 trillion rupees ($72.6 billion)" under a heading that says 6.7 trillion → "$72.6 billion"; "" when the value has no such second figure"""
++    import editorial
++    m = re.fullmatch(r"([^()]+?) \(([^()]*\d[^()]*)\)", value.strip())
++    if not m:
++        return ""
++    a, b = (set(editorial.figures(x)) for x in m.groups())
++    return m[2] if a & top and b and not b & top else ""
++
++
+ def heading_echo(s):
+     """a body line that repeats the heading's or dek's figure loses that figure (test 21, third try, 2026-12-24: five DeepSeek rounds
+     wrote "to $3,706.70 per ounce" under the heading "Spot gold climbs to $3,706.70 per ounce" and the slides stage stopped, E-182).
+@@ -959,7 +974,15 @@ def heading_echo(s):
+     out, kept = [], []
+     rows = s.get("rows") if s.get("block") == "rows" and isinstance(s.get("rows"), list) else []
+     for r in [r for r in rows if isinstance(r, dict) and not r.get("change") and top & set(editorial.figures(str(r.get("value") or "")))]:
+-        if len(s["rows"]) > 2 and len(str(r.get("name") or "").split()) + len(str(r["value"]).split()) >= 4:       # "Drop in points · 349.60"
++        # a row with another figure keeps that one, and the last amount of a table and a step of a scale ("Up to ₹2.5 lakh · 85%") never go: "6.7 trillion rupees ($72.6 billion)" left
++        # with its row, and "Certificates · maturing" and "Paying · bank treasuries" were printed alone (evening-2026-12-21-v5)
++        if left := other_figure(str(r["value"]), top):
++            out.append(f"row “{r.get('name')} {r['value']}” → {left}")
++            r["value"] = left
++            continue
++        rest = [x for x in s["rows"] if x is not r and isinstance(x, dict)]
++        if any(re.search(r"\d", str(x.get("value") or "")) for x in rest) and not re.search(r"\d", str(r.get("name") or "")) and \
++                len(s["rows"]) > 2 and len(str(r.get("name") or "").split()) + len(str(r["value"]).split()) >= 4:       # "Drop in points · 349.60"
+             s["rows"] = [x for x in s["rows"] if x is not r]
+             out.append(f"row “{r.get('name')} {r['value']}”")
+     if not top or not isinstance(s.get("copy"), list):
+diff --git a/engine/test_plan_first_answer.py b/engine/test_plan_first_answer.py
+index 74530965..bcfc1791 100644
+--- a/engine/test_plan_first_answer.py
++++ b/engine/test_plan_first_answer.py
+@@ -128,7 +128,9 @@ def test_no_table_without_figures():
+     assert slide_build.rows_or_line(one, pack) and one["block"] == "para"
+     assert not slide_build.rows_or_line(two, pack) and two["block"] == "rows"
+     own = {**one, "block": "rows", "rows": [{"name": "Buyers", "value": "Funds copying FTSE indices"}, {"name": "Trigger", "value": "Shares added to index"}]}
+-    assert not slide_build.rows_or_line(own, pack) and own["rows"]             # the plan's own table can still stand in
++    assert slide_build.rows_or_line(own, pack) and own["block"] == "para"        # printed, this table confused the reader of midday-2026-12-19-v2
++    own = {**one, "block": "rows", "rows": [{"name": "Buyers", "value": "Funds copying FTSE indices"}, {"name": "June high", "value": "₹538"}]}
++    assert not slide_build.rows_or_line(own, pack) and own["rows"]             # the plan's own table with a figure can still stand in
+ 
+ 
+ def test_a_price_target_never_reaches_the_plan():
+diff --git a/engine/test_tables_and_spans.py b/engine/test_tables_and_spans.py
+new file mode 100644
+index 00000000..168ce6ae
+--- /dev/null
++++ b/engine/test_tables_and_spans.py
+@@ -0,0 +1,52 @@
++"""Two points of the first paid review of evening-2026-12-21-v5 (saved lines): a table whose only amount code took out, and one length of
++time told on two slides."""
++import clear_copy
++import slide_build
++
++HEAD = {"heading": "Bank deposits worth 6.7 trillion rupees come due", "dek": "That’s money bank treasury teams must repay."}
++
++
++def table(*rows, **top):
++    return {**(top or HEAD), "block": "rows", "rows": [dict(zip(("name", "value", "change"), r)) for r in rows]}
++
++
++def values(s):
++    slide_build.heading_echo(s)
++    return [r["value"] for r in s["rows"]]
++
++
++def test_the_other_figure_of_a_row_stays():
++    s = table(("Certificates", "maturing", "Dec 21–Mar 31"), ("Total", "6.7 trillion rupees ($72.6 billion)"), ("Paying", "bank treasuries"))
++    assert values(s) == ["maturing", "$72.6 billion", "bank treasuries"]
++
++
++def test_the_last_amount_of_a_table_never_goes():
++    s = table(("Certificates", "maturing"), ("Total amount due", "6.7 trillion rupees"), ("Paying", "bank treasuries"))
++    assert "6.7 trillion rupees" in values(s)
++
++
++def test_a_step_of_a_scale_never_goes():
++    s = table(("Up to ₹2.5 lakh", "85%"), ("₹2.5–5 lakh", "80%"), ("Above ₹5 lakh", "75%"), heading="RBI caps gold loans at 85%, 80% or 75% of gold's value.")
++    assert values(s) == ["85%", "80%", "75%"]
++
++
++def test_a_repeated_row_beside_another_amount_still_goes():
++    s = table(("Nasdaq close", "24,667.68", "down 1.40%"), ("Drop in points", "349.60"), ("Session date", "22 Dec 2026"), heading="Nasdaq Composite falls 349.60 points")
++    assert values(s) == ["24,667.68", "22 Dec 2026"]
++
++
++def test_a_plan_table_of_words_and_dates_becomes_a_sentence():
++    pack = {"F01": {"text": "Certificates of deposit (CDs) worth 6.7 trillion rupees ($72.6 billion) are due to mature between December 21 and March 31."}}
++    s = {**table(("Repayment window", "December 21 to March 31"), ("Deposits due", "Certificates of deposit")), "cite": "F01", "lockedCopy": HEAD}
++    assert slide_build.rows_or_line(s, pack) and s["block"] == "para" and "rows" not in s
++
++
++def test_a_length_of_time_has_one_home():
++    pack = {"F03": {"text": "The RBI injected cash through 14-day and 28-day operations over the past two weeks."},
++            "F05": {"text": "Some banks expect two- to three-month cash.", "compare": "the 14-day and 28-day operations already used"}}
++    slides = [{"type": "cover"}, {"cite": "F03", "block": "bullets", "heading": "RBI lends", "bullets": ["Repo loans ran 14 and 28 days.", "Banks want two- or three-month cash."]},
++              {"cite": "F05", "heading": "Some banks expect two- to three-month loans", "block": "para", "copy": ["Past operations ran 14 and 28 days."]}, {"type": "end"}]
++    found = clear_copy.spans_twice(slides[:-1], pack)
++    assert "two- or three-month" in str(found[2]) and "14 and 28 days" in str(found[3]) and len(found[2]) == len(found[3]) == 1
++    assert "compare" not in clear_copy.told_once(slides, pack)["F05"]
++    assert not clear_copy.spans("The 10-year yield rose, and shares hit a 52-week high.")
