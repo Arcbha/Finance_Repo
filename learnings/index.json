@@ -6,8 +6,8 @@
   "CLOSED": 16,
   "DEFERRED": 6,
   "IMPLEMENTED": 4,
-  "REVIEWED": 1,
-  "SUBMITTED": 3,
+  "REVIEWED": 2,
+  "SUBMITTED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -824,7 +824,7 @@
    "title": "Code can leave a table without an amount, and nothing sees a length of time told twice",
    "area": "engine/slide_build.py",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -832,7 +832,7 @@
    "outcome": null,
    "related": "A2-20261225-the-length-correction-strips-the-explanations-that-the-first",
    "submitted_at": "2026-12-25T20:17:29+00:00",
-   "updated_at": "2026-12-25T20:17:29+00:00",
+   "updated_at": "2026-12-25T20:28:15+00:00",
    "revision": 1,
    "key": "75ce332f6974edc9",
    "files": {
@@ -850,6 +850,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T20:17:29+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-25T20:28:15+00:00",
+     "by": "account-1"
     }
    ]
   },
