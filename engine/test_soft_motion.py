@@ -137,3 +137,22 @@ def test_flowers_may_sway_and_an_arm_that_leaves_the_picture_is_held_there():
     mask[200:220, :100] = 1
     held = soft_motion.from_edge(mask)
     assert held[:, 0].max() == 0 and held[0, soft_motion.W // 2] == 1
+
+
+def test_a_strip_of_ground_at_the_side_holds_nothing():
+    """the wing cover, passed by a real review, stood still since a strip of its horizon counted as an arm (E-397)"""
+    import numpy as np
+    import soft_motion
+    wing = np.zeros((soft_motion.H, soft_motion.W), np.uint8)
+    wing[180:290, 40:230] = 1
+    wing[272:290, :] = 1
+    assert soft_motion.from_edge(wing).min() == 1
+    wing[200:270, 230:] = 1                                                 # the subject itself runs out of the picture
+    assert soft_motion.from_edge(wing)[:, -1].max() == 0
+
+
+def test_the_saved_wing_cover_moves_without_a_bought_clip():
+    import json
+    import soft_motion
+    d = soft_motion.Path(__file__).resolve().parents[1] / "studio/posters/evening-2026-12-21-v3-cover"
+    assert soft_motion.possible(d, json.loads((d / "poster.json").read_text())["motion"]["action"])

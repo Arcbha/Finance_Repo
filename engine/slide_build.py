@@ -925,6 +925,10 @@ BROKEN = re.compile(r"(?i)\b(?:fell|rose|lost|gained|dropped|climbed|slid|shed|j
 MOVED = r"(?:rose|rises?|fell|falls?|climb(?:ed|s)?|drop(?:ped|s)?|declined?|slid|slipped|slumped|sank|jump(?:ed|s)?|surged|soared|rall(?:ied|ies)|advanced|gained|eased|dipped|plunged|tumbled|rebounded|recovered|retreated|weakened|strengthened)"
 STANDS_WITHOUT = re.compile(rf"(?i)\b{MOVED}(?: (?:further|again|back|slightly|sharply|together|only))?$|\bshort(?: of)?$")      # "fell 4% on Tuesday" → "fell on Tuesday"
 OWNER_WORD = re.compile(r"(?i)\b(?:the|its|their|his|her|this|that|a|an)$")                                  # "the ₹341 crore order" → "the order"
+# the thing a leading figure only sizes. A verb there makes the figure the subject: "The 8% covers homes only" lost it (E-389)
+SIZED = re.compile(r"(?i)(?:[a-z-]+(?<!s)(?<!ed) )?(?:order|contract|deal|rise|fall|drop|gain|jump|climb|decline|increase|decrease|cut|hike|surge|slide|slump|rally|loss|profit|stake|issue|offer|"
+                   r"sale|purchase|buyback|loan|debt|fine|penalty|tax|duty|tariff|levy|fee|plan|project|investment|fund|bid|payment|dividend|premium|discount|rate|limit|cap|target|"
+                   r"share|shortfall|deficit|surplus|gap|plant|programme|acquisition|takeover|bond|move|swing|return|yield)s?\b(?! (?:the|its|their|a|an)\b)")
 LEVEL_WORD = re.compile(r"(?i)\b(?:reached|hit|touched)$")                                                  # the sentence is finished below
 
 
@@ -936,10 +940,13 @@ def may_go(before, gone, after):
         return True                                                             # "97.35 points or 0.38%" · "sit 7% below their issue price"
     if re.match(r"\s*to\b", gone) and re.search(rf"(?i)\b{MOVED} (?:by )?[₹$]?\d[^,;]*$", before):          # "rose 1.3% to $3,706" keeps its move
         return True
+    # "ended up 15.6% at ₹279 on Monday": the move says it all, the price beside it only repeats the heading (E-392)
+    if re.match(r"\s*at\b", gone) and re.search(rf"(?i)\b(?:up|down|higher|lower|{MOVED})(?: by)? \d[\d.]*%$", before):
+        return bool(re.match(r"(?:[,.;]|$|(?:on|in|after|as|and|from|when|while)\b)", after))
     if STANDS_WITHOUT.search(before):
         return not re.match(r"(?i)(?:[a-z]*rupees|dollars|times|shares|of (?!its|their|the)|to\b(?! (?:its|their|the|a)\b)|more|less|higher|lower|and\b|or\b)", after)
     if OWNER_WORD.search(before):
-        return bool(re.match(r"[a-z][a-z-]{2,}", after)) and not re.match(r"(?:rupees|dollars|and|or|for|from|per|was|were|is|are)\b", after)
+        return bool(SIZED.match(after))
     return bool(LEVEL_WORD.search(before) and re.match(r"(?:of [^,.;\d]*)?,? ?(?:above|below)\b", after))
 
 
@@ -1091,6 +1098,52 @@ def log_row(slug, stage, calls, usage, status, notes):
         f.write(json.dumps(row) + "\n")
 
 
+def put_right(slug, spec, nums, pack, allowed):
+    """slides already in the post that today's checks refuse get the free repairs a fresh answer gets (plan(), below) → what changed.
+    Those repairs ran on the writer's new answer alone: the copy stage stopped a post over words this code mends, and a retry paid for the
+    slide again. A slide that passes is never touched, and a repair stays only when it opens nothing new"""
+    import claims
+    import fact_pack
+    import settle_words
+    articles, out = list(fact_pack.source_texts(slug).values()), []
+    look = lambda: check_all(spec, nums, pack, allowed)  # noqa: E731
+    bad = look()
+    if not bad:
+        return out
+
+    def attempt(step):
+        nonlocal bad
+        had = json.dumps(spec["slides"], ensure_ascii=False)
+        did = step()
+        if json.dumps(spec["slides"], ensure_ascii=False) == had:
+            return
+        for n, was in enumerate(json.loads(had), 1):            # a step that reads the whole post may only change the slides that are refused
+            if n not in bad and spec["slides"][n - 1] != was:
+                spec["slides"][n - 1] = was
+        now = look()
+        if any(settle_words.opened(bad.get(n, []), p) for n, p in now.items()):
+            spec["slides"] = json.loads(had)
+            return
+        bad = now
+        out.extend(did)
+
+    named = lambda n, lines: [x if str(x).startswith("slide ") else f"slide {n}: {x}" for x in lines]  # noqa: E731
+    attempt(lambda: plain_terms(slug, spec, pack, allowed))
+    for n in sorted(bad):
+        told = next((pack[c]["text"] for c in cites(spec["slides"][n - 1]) if c in pack), "")
+        for step in (lambda n=n: claims.set_right(spec["slides"][n - 1], pack), lambda n=n, t=told: claims.settle(spec["slides"][n - 1], articles, t),
+                     lambda n=n: heading_echo(spec["slides"][n - 1]),
+                     lambda n=n: settle_words.polish(spec, [n], lambda k: look().get(k, []), lambda k: look().get(k, []))):
+            if n in bad:
+                attempt(lambda n=n, step=step: named(n, step()))
+        if n in bad and all(TOO_LONG.search(x) for x in bad[n]):
+            was = visible_words(spec["slides"][n - 1])
+            if shorten(spec, n, lambda n=n: look().get(n)):
+                out.append(f"slide {n}: {was} words cut to {visible_words(spec['slides'][n - 1])}")
+                bad = look()
+    return list(dict.fromkeys(out))
+
+
 def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
     spec = load(slug)
     coordinated = prepared(spec)
@@ -1104,17 +1157,11 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
     if not todo:            # words written under older checks: the redo finds them finished and the copy stage refuses them, for ever (E-135)
         ours = [n for n in open_slides(spec, nums, overwrite=True)
                 if spec["slides"][n - 1].get("builtBy") == "slide_build"]          # merge keeps the planner's locked heading and dek
-        for n in ours:                                  # what code can put right costs no call (E-318)
-            told = next((pack[c]["text"] for c in cites(spec["slides"][n - 1]) if c in pack), "")
-            if mended := claims.settle(spec["slides"][n - 1], articles, told):
-                print("\n".join(f"slide {n}: put right by code: {x}" for x in mended))
-                save(slug, spec)
+        if done := put_right(slug, spec, ours, pack, allowed):          # what code can put right costs no call (E-318)
+            print("\n".join(f"put right by code: {x}" for x in done))
+            save(slug, spec)
         fails = check_all(spec, ours, pack, allowed)
         todo = sorted(fails)
-        for n in [n for n in todo if all(TOO_LONG.search(x) for x in fails[n])]:
-            if shorten(spec, n, lambda n=n: check_all(spec, ours, pack, allowed).get(n)):       # only too long: code cuts it, no call
-                save(slug, spec)
-                todo.remove(n)
         fails = {n: fails[n] for n in todo}
         if todo and clear_copy.on(slug):            # the call is made anyway: what the reader would stumble on elsewhere goes with it (E-317)
             for n, p in clear_copy.read(spec["slides"], pack, ours, slug).items():
@@ -1243,6 +1290,9 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         # headline's figure, E-219) can refuse a slide finished earlier, and the copy stage then stopped the build (test 33, E-224)
         spec = load(slug)
         done = [n for n in open_slides(spec, None, overwrite=True) if n not in todo and spec["slides"][n - 1].get("builtBy") == "slide_build"]
+        if mended := put_right(slug, spec, done, pack, allowed):
+            print("\n".join(f"put right by code: {x}" for x in mended))
+            save(slug, spec)
         stale = sorted(check_all(spec, done, pack, allowed))
         if stale:
             print(f"slide(s) {', '.join(map(str, stale))} written before are refused now: written again")
@@ -1257,6 +1307,10 @@ def art(slug, nums=None):
     N = len(spec["slides"])
     made, missed, refused, bought = 0, [], [], []
     pack, allowed = facts(slug), layouts()
+    open_ = [n for n, s in enumerate(spec["slides"], 1) if n < N and s.get("art") and not s.get("seedreamAssets") and compose.composable(s, n, N)]
+    if done := put_right(slug, spec, open_, pack, allowed):          # a resumed post starts here: no picture was made while its words failed
+        print("\n".join(f"put right by code: {x}" for x in done))
+        save(slug, spec)
     for n, s in enumerate(spec["slides"], 1):
         if (nums and n not in nums) or not compose.composable(s, n, N) or s.get("seedreamAssets") or not s.get("art"):
             continue
@@ -1357,7 +1411,11 @@ def main():
         N = len(spec["slides"])
         todo = [n for n in (nums or range(1, N + 1)) if compose.composable(spec["slides"][n - 1], n, N)
                 and spec["slides"][n - 1].get("type") != "end"]
-        bad = check_all(spec, todo, facts(a.slug), layouts())
+        pack, allowed = facts(a.slug), layouts()
+        if done := put_right(a.slug, spec, todo, pack, allowed):         # words saved under older checks
+            print("\n".join(f"put right by code: {x}" for x in done))
+            save(a.slug, spec)
+        bad = check_all(spec, todo, pack, allowed)
         for n, p in sorted(bad.items()):
             print(f"✗ slide {n}: " + " · ".join(p))
         print(f"{len(todo) - len(bad)}/{len(todo)} slide(s) valid")
