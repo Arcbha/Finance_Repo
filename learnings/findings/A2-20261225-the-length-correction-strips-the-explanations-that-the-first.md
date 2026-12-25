@@ -7,8 +7,8 @@ category: repeated expenditure and editorial quality
 main_commit: 7d4a8fda
 status: open
 created: 2026-12-25T20:01:06+00:00
-updated: 2026-12-25T20:01:06+00:00
-revision: 1
+updated: 2026-12-25T20:17:32+00:00
+revision: 2
 ---
 ## Problem
 The slide writer's first answer is often clear but a little too long. The correction asks for fewer words, and the answer comes back much shorter than needed, without the names, periods and explanations. Every free check then passes. The paid review refuses the slides for what the first answer had said.
@@ -31,6 +31,8 @@ Slide 2 lost its last sense to code: the corrected table had a "Total, 6.7 trill
 
 The free check did see "VRR is an abbreviation nobody explains" on slide 5 of the final words. It is advice, so the pictures and the review were bought.
 
+The planner lost the period first. Its first heading for slide 4 was "RBI lends nearly ₹5 trillion over two weeks"; its second answer changed that to "RBI lends nearly 5 trillion rupees". The first writer answer put the period back, and the correction took it out again.
+
 Over all saved answers: 16 builds had a correction that changed 47 slides. 16 of the 47 bodies were cut by a third or more. Five slides, in two builds, lost a spelled-out abbreviation or their only stated period (`second_round_losses.py`).
 ## Root cause
 The correction names the limit and not what must stay. The second answer is judged alone, never against the first. And an unexplained abbreviation is only advice at the one point where it is cheap to fix.
@@ -46,6 +48,6 @@ Run `python3 second_round_losses.py` from the repository root. For the case: rea
 ## Risks
 A stop for every unknown abbreviation could cost another writer call. On 68 saved December posts, my search found only two abbreviations that the post's own facts spell out and the slides never do, so it should be rare. The search is rough and may miss some.
 ## Offline test results
-Search and replay only. No patch. The rows in point 4 are being measured separately.
+Search and replay only. No patch. Point 4 has its own finding with a tested patch.
 ## Related
 E-153, E-182, E-317. A2-20261225-the-draft-word-check-misses-faults-the-saved-post-check-refu reads the same drafts for other rules.
