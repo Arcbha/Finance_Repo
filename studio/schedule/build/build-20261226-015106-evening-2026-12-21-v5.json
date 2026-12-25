@@ -1,10 +1,13 @@
 {
- "slug": "evening-2026-12-21-v5",
- "kind": "evening",
- "note": "Editor's story link: https://www.livemint.com/news/rbi-discusses-liquidity-strain-ahead-of-heavy-bulk-deposit-maturities-bankers-say-11797843991032.html",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-26T01:51:06+05:30",
- "status": "pending",
- "why": "VALIDATION V1 story 5 of 5, attempt 6: the review's own words for five slides are kept, the script map follows them (E-399). One short look."
+  "slug": "evening-2026-12-21-v5",
+  "kind": "evening",
+  "note": "Editor's story link: https://www.livemint.com/news/rbi-discusses-liquidity-strain-ahead-of-heavy-bulk-deposit-maturities-bankers-say-11797843991032.html",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-26T01:51:06+05:30",
+  "status": "running",
+  "why": "VALIDATION V1 story 5 of 5, attempt 6: the review's own words for five slides are kept, the script map follows them (E-399). One short look.",
+  "started": "2026-12-26T02:28:13+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
