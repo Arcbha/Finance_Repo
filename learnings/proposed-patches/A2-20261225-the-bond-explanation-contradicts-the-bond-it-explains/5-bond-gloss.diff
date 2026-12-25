@@ -1,0 +1,28 @@
+--- a/engine/edition.py	2026-12-25 18:03:27.887907441 +0000
++++ b/engine/edition.py	2026-12-25 18:03:27.889473559 +0000
+@@ -69,6 +69,16 @@
+ AFTER = r"(?=[.,;:]|$| (?:and|or|at|in|on|by|to|is|are|was|were|will|may|could|has|have|as|from|after|before|for|this|next|last)\b)"
+ 
+ 
++def plain_for(term, before):
++    """"government bonds (loans to a government or company)" contradicts itself: the bracket names the borrower the line names"""
++    if PLAIN[term].startswith("loans to"):
++        if re.search(r"\b(?:government|sovereign|treasury|state)\s*$", before, re.IGNORECASE):
++            return "loans to the government"
++        if re.search(r"\b(?:corporate|company)\s*$", before, re.IGNORECASE):
++            return "loans to companies"
++    return PLAIN[term]
++
++
+ def unexplained(slides):
+     """(slide, term) for every TERMS word whose first slide leaves it unexplained"""
+     out, seen = [], set()
+@@ -106,7 +116,7 @@
+                 if not hit or term.startswith(r"\b(?:bps") and hit[0].lower() in ("bp", "basis point"):
+                     continue
+                 before = set(bad(n)) if bad else set()
+-                box[key] = f"{was[:hit.end()]} ({PLAIN[term]}){was[hit.end():]}"
++                box[key] = f"{was[:hit.end()]} ({plain_for(term, was[:hit.start()])}){was[hit.end():]}"
+                 if bad and set(bad(n)) - before:
+                     box[key] = was
+                     continue

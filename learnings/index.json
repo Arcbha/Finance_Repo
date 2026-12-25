@@ -3,7 +3,7 @@
  "totals": {
   "ADAPTED": 2,
   "REVIEWED": 1,
-  "SUBMITTED": 2
+  "SUBMITTED": 3
  },
  "findings": [
   {
@@ -152,6 +152,38 @@
     {
      "status": "SUBMITTED",
      "at": "2026-12-25T17:55:23+00:00",
+     "by": "account-2"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261225-the-bond-explanation-contradicts-the-bond-it-explains",
+   "title": "The bond explanation contradicts the bond it explains",
+   "area": "engine/edition.py",
+   "priority": "P2",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-25T18:04:41+00:00",
+   "updated_at": "2026-12-25T18:04:41+00:00",
+   "revision": 1,
+   "key": "1434294e1ba7e264",
+   "files": {
+    "tests": [
+     "tests/A2-20261225-the-bond-explanation-contradicts-the-bond-it-explains/test_a2_bond_gloss.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261225-the-bond-explanation-contradicts-the-bond-it-explains/5-bond-gloss.diff"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-25T18:04:41+00:00",
      "by": "account-2"
     }
    ]
