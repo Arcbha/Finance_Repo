@@ -2,9 +2,13 @@
 
 Plan: Archit's Account 1 brief (25 Dec 09:32 IST), on top of the Carousel Optimisation Plan (24 Dec). This file is the one backlog
 and the handoff. One editor: the "Optimise Sol, Sonnet and Opus usage" thread (primary); the midday thread ("Cut midday and
-evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-25 20:40 IST.
+evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-25 21:40 IST.
 
 ## Handoff (read first)
+
+- 25 Dec 21:40 IST: stories 3 and 5 stopped on engine faults (rows 3.1, 3.2, 5.1), all fixed on the midday thread's PR 673
+  (E-349 and the three causes). Next in the slot: story 5 from facts, story 3 after its bought pictures, then Vedanta. Scorecard so
+  far: 1 of 5 V1 stories finished clean (Lupin), 1 needs-repair (Pernod), 3 open.
 
 - 25 Dec 20:40 IST: story 2 (Pernod) ended needs-repair (still cover; reader 5), 127,399 tokens, $0.197, 3 attempts: not counted as
   passed. Story 3 (postmarket-2026-12-16-v2) queued 20:39. NSE 2027 holidays in (PR 667). Failure replay's first valid scorecard
@@ -77,6 +81,9 @@ evening post costs") and the leaks thread ("Find the next token and call leaks")
 | 2.1 | evening-2026-12-21-v4 (Pernod Ricard India IPO papers) | build-20261225-181658 | main ff529032 (PRs 654, 655, 657) | failed at facts: 4 of 6 usable; the 20 sites after a brand list were read as Absolut's, and the filing sentence refused for the word "advertisement" | 2,539 DeepSeek | PR 663 (E-334): on the saved draft 6 of 6 |
 | 2.2 | evening-2026-12-21-v4 from facts | build-20261225-185553 | PR 663 | first pass through facts, plan, slides, creative, pictures (2 options + 6, $0.15) and render; desk PASS on figures, reader 4; clip refused (25% of the motion under words, want ≤ 15%); after one repair the review still failed slide 4: "the parent's shares" read as the French parent's stock, and slide 4 repeats slide 2's offer for sale | 99,918 (102,457 over 2.1–2.2; Sonnet 45,031, Opus 21,688, Sol 19,937; $0.197) | midday thread E-343 (cover words keep the bought clip), E-344 (one words call for open reader lines); attempt 3 after a free rehearsal |
 | 2.3 | evening-2026-12-21-v4, nothing made again; slide 4's open line printed by code, one look | build-20261225-200451 | E-344 (rehearsed --redo: PASS, 0 paid) | done, reader 5, every word check passed; **needs-repair**: both cuts of the one bought cover clip were refused, so the cover is a still (Archit's 23 Dec rule). The take was right to be refused: Seedance invented a meadow, sky and made-up lettering behind the headline, which showed as 25% of the motion under the words | 24,942 Sonnet (127,399 over 2.1–2.3; $0.197) | gap noted: no check names invented text or scenery in a take; only motion-under-words caught it. A held-still-under-words cut was tried offline and dropped: it would have let that take through |
+| 3.1 | postmarket-2026-12-16-v2 (the 16 Dec session) | build-20261225-203925 | main 64ac… before E-348 | stopped at slide 4's words: the word check counted "yields" as a second unexplained term right after the slide explained "a bond yield"; the dek was locked, so no rewrite could clear it | 41,819 (Sol 18,245; $0.005) | midday thread E-348 |
+| 3.2 | postmarket-2026-12-16-v2 from slides | build-20261225-210349 | PR 672 (E-347, E-348) | through creative and pictures (2 options + 6, $0.16); stopped at the final check: it judged the post by 16 Dec's rules (no headline/subheading check, no fresh reader asked), and slide 3 printed its follow line twice instead of its story | 28,725 (70,544 over 3.1–3.2; Opus 22,875; $0.164) | midday thread, PR 673 |
+| 5.1 | evening-2026-12-21-v5 (banks' cash shortage before bulk-deposit maturities, Mint) | build-20261225-210350 | PR 672 | stopped at facts: the article's "(VRR)" was read as a company, so the RBI's ₹5 trillion fact was dropped | 1,535 DeepSeek | midday thread, PR 673 |
 
 Story 1 has used 5 attempts, so the 1.5-attempt average is already missed for V1. Merged during the window, each with free replay
 and full suite: 634 (leaks), 637 (midday), 640 (publish hold, E-246 class: premarket-2026-12-24 and every -vN of it stay unpublished),
