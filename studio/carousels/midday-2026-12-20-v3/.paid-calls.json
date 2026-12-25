@@ -382,5 +382,42 @@
     }
    }
   ]
+ },
+ "recheck-a37a3089eea9308a27e7": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T22:48:05+00:00",
+  "req": "build-20261226-034521-midday-2026-12-20-v3",
+  "attempt": "51859167402.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"NSE, India's stock exchange, crossed 14 crore registered investors, about 3.5 times the number at the end of FY21.\",\"why\":\"The slides give no clear cause; they say only that more people are joining the share market, alongside growth in the market's value.\",\"soWhat\":\"Far more Indians are now registered to trade shares, so I would be one of a fast-growing group, though the slides give no specific action for me to take.\",\"confusions\":[{\"slide\":6,\"line\":\"The latest milestone is part of a years-long increase in people registering with NSE.\",\"why\":\"Slide 6 does not name the milestone, and after slides 4 and 5 on 28 crore accounts and market value, I had to guess it meant the 14 crore investors from slide 1.\"}],\"repeats\":[],\"score\":4}",
+    "{\"desk\":{\"figures\":[{\"slide\":6,\"figure\":\"3.5 times\",\"fact\":\"F03\",\"ok\":true},{\"slide\":6,\"figure\":\"end-FY21\",\"fact\":\"F03\",\"ok\":true},{\"slide\":6,\"figure\":\"24.3%\",\"fact\":\"F03\",\"ok\":true},{\"slide\":6,\"figure\":\"six to eight months\",\"fact\":\"none\",\"ok\":false}],\"fixes\":[{\"slide\":6,\"change\":\"Remove the background-only 'six to eight months' figure, and replace the unnamed 'latest milestone' dek.\",\"set\":{\"dek\":\"The count of people registering with NSE, each counted once, has climbed for years.\",\"body\":[\"Registrations grew 24.3% a year, compounded, since financial year FY21 ended. Each year's growth built on the last.\"]}}],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Slide 6 prints a background-only figure and mentions a milestone it never names.\"},\"freshness\":{\"elements\":[\"picture band along the foot of the slide under text\",\"queue of people at an outdoor registration table\",\"open canopy on poles over seated clerks\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"The new queue scene shows no resting element.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2306,
+        "cache_read": 0,
+        "cache_write": 10620,
+        "total": 12930
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
  }
 }

@@ -2,9 +2,20 @@
 
 Plan: Archit's Account 1 brief (25 Dec 09:32 IST), on top of the Carousel Optimisation Plan (24 Dec). This file is the one backlog
 and the handoff. One editor: the "Optimise Sol, Sonnet and Opus usage" thread (primary); the midday thread ("Cut midday and
-evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-26 00:05 IST.
+evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-26 04:10 IST.
 
 ## Handoff (read first)
+
+- 26 Dec 04:10 IST: SCORE SO FAR (tools/report/overnight_table.py, from the build records). Clean carousels: 2 (Lupin, gold
+  loans). Needs-repair, not counted: Pernod; banks' cash evening-2026-12-21-v5 (6 attempts, 129,024 tokens, $0.170, one reader
+  question open); 16 Dec postmarket-2026-12-16-v2 (8 attempts, 193,797, $0.210). Fresh reels: 5 publishable from 6 builds
+  (flow-2026-12-25-v2 to v6, 4,576 to 4,934 tokens each, $0, no Sol/Opus, nothing bought). Fresh carousels: Q1 Straive at
+  attempt 2; Q2 SEBI curbs parked at a limit; Q3 FMCG (midday-2026-12-25-v6) stopped at facts, its Mint page gives 65 words
+  and no figure (764 tokens); Q4 PhonePe stopped at plan (21,682). Account 2: 5 findings implemented here tonight (PRs 685,
+  690, 694, 704; the flow-reel one on main). PR 685's palettes backfill pushed test posts into the artwork share and the live
+  feed: fixed by E-401 (PR 695) and E-415 (PR 702). Recovery card 03:33 IST (engine 3e2331d7c): 121 failed builds of 19 posts,
+  27 cleared, 7 of 19 posts finish offline by latest attempt (part of the rise is the stand-in reviewer's corrected picture
+  names). Error blocks: midday E-400–409, leaks E-410–419, mine E-420–429, reel E-430–439.
 
 - 25 Dec 23:40 IST: NEW BRIEF (Archit 23:11): continuous production loop through 26 Dec, reels back in scope, targets five
   certified carousels and two reels. Rolling queue of 18 stories below (10 fresh from 24–25 Dec, 8 past reserves), all declared.

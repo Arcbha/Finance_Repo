@@ -12,3 +12,16 @@ Why: Figures and dates hold, but slide 2 repeats the cover, slide 5 is circular,
 Cold read: FAIL — 8 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 4 fixes
+
+## Final · combined review (2026-12-25T22:48:33+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: b85bf4e02f4359bc
+
+- Fix slide 6: Remove the background-only 'six to eight months' figure, and replace the unnamed 'latest milestone' dek.
+- Fix slide 6: six to eight months has no confirmed fact — cite one or remove it
+
+Why: Slide 6 prints a background-only figure and mentions a milestone it never names.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 3 fixes

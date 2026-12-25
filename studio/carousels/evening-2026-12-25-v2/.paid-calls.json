@@ -340,5 +340,132 @@
     }
    }
   ]
+ },
+ "slides-07d475f7ce51a949505e": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-25T22:32:35+00:00",
+  "req": "build-20261226-025756-evening-2026-12-25-v2",
+  "attempt": "51857481679.1",
+  "refused_reply": [
+   {
+    "5": {
+     "layout": "cards-grid",
+     "kicker": "Two Profit Margins",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "Reported EBITDA margin, FY26",
+       "value": "23.09%"
+      },
+      {
+       "name": "Adjusted EBITDA margin, FY26",
+       "value": "25.11%"
+      }
+     ],
+     "picture": {
+      "subject": "A data analytics team at work in a Straive office, screens showing charts",
+      "kind": "place",
+      "why": "Shows the data-services business whose profit margin the slide compares",
+      "medium": "Muted editorial illustration in deep navy and warm amber, soft paper grain"
+     },
+     "art": "Wide interior of a data analytics office at dusk, three analysts at desks with large monitors showing abstract bar and line charts, servers glowing in the background, cool blue window light against warm desk lamps, shallow depth of field, editorial illustration, muted navy and amber, paper grain, no text or logos on any screen",
+     "motif": "Glowing terminal screens and paper ledgers over deep navy, amber accents, flat editorial illustration, soft grain",
+     "answers": {
+      "what": "Straive's EBITDA margin was 23.09% in FY26 and its adjusted EBITDA margin was 25.11%.",
+      "why": null,
+      "care": "Investors weighing EQT-backed Straive shares can see the gap before the listing.",
+      "compared_with": "The two margin measures are compared with each other; the adjusted figure sits above the reported one.",
+      "fact": "F04"
+     }
+    }
+   },
+   {
+    "input_tokens": 808,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 327,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-9b517cf6c16f4923f4ee": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-25T22:32:40+00:00",
+  "req": "build-20261226-025756-evening-2026-12-25-v2",
+  "attempt": "51857481679.1",
+  "refused_reply": [
+   {
+    "5": {
+     "dek": "Margin is profit as a share of sales. Both measures show how much of Straive's sales stay after running costs.",
+     "rows": [
+      {
+       "name": "Profit margin before interest, tax and depreciation, FY26",
+       "value": "23.09%"
+      },
+      {
+       "name": "Same profit margin, adjusted, FY26",
+       "value": "25.11%"
+      }
+     ]
+    }
+   },
+   {
+    "input_tokens": 475,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 896,
+    "output_tokens": 86,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-20c27bd6e2072580bbca": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-25T22:32:43+00:00",
+  "req": "build-20261226-025756-evening-2026-12-25-v2",
+  "attempt": "51857481679.1",
+  "refused_reply": [
+   {
+    "5": {
+     "kicker": "Straive's two margins",
+     "heading": "EQT-backed Straive reports a higher adjusted profit margin",
+     "dek": "Its margin, the profit left as a share of sales, was 25.11% once adjusted, against 23.09% as reported.",
+     "rows": [
+      {
+       "name": "Profit margin before interest, tax and depreciation, FY26",
+       "value": "23.09%"
+      },
+      {
+       "name": "Same margin, adjusted, FY26",
+       "value": "25.11%"
+      }
+     ]
+    }
+   },
+   {
+    "input_tokens": 529,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 896,
+    "output_tokens": 118,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
  }
 }

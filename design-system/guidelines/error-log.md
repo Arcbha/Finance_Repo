@@ -2780,6 +2780,12 @@ look A was all that was left.
 - Rule: `engine/clip_invention.py` compares the take as bought (assets/seedance/loop.mp4) with loop-plate.png, both without our words: colours the picture has nowhere, drawing where it was empty, and five-letter words read alike in the same place in two frames. The loop prints it and saves it in loop.json `invents`; it reports and stops nothing until measured on new takes. From Account 2's finding A2-20261225-a-bought-cover-clip-can-invent-lettering-and-scenery-that-no, written anew (frames picked by ffmpeg: OpenCV's seek and upscale lost the lettering).
 - Check: engine/test_clip_invention.py. On the 35 saved takes: Pernod named for both, 34 clean (nearest: 5.4 % new colour against 8 %).
 
+## E-421 · 2026-12-26 · A test story whose page was too thin spent an attempt to stop at facts
+- Symptom: midday-2026-12-25-v6 (queue Q3, consumer goods in 2027) ran and stopped at facts: its Mint page gave 65 words and no figure. One attempt and five minutes of the build slot spent on a story nobody could build.
+- Cause: a queued story's page was first read inside the build, so a thin page was found only after the attempt had begun.
+- Rule: build_now.prepare reads the page of a fresh controller test that was never read (free, no model) and sets it aside as "thin" when it gives fewer words than article.MIN_WORDS or no money or percentage figure; the next waiting request runs. A thin record is neither failed nor dead, so it is no attempt and no replay case; the same story sent again is not held behind it. Live posts, resumes and pages that can't be fetched run as before.
+- Check: engine/test_thin_story.py.
+
 ## E-420 · 2026-12-26 · Picture orders with people named no country, and the review refused a queue that didn't look Indian
 - Symptom (Account 2 finding A2-20261225-orders-for-pictures-of-people-do-not-say-that-the-scene-is-i, reproduced): midday-2026-12-20-v3 slide 6 was refused because its queue didn't look Indian. In December's saved posts, 21 of 39 picture orders with people named no place and no other country.
 - Cause: the words call writes the order from the slide's fact; nothing set the place when the fact itself was Indian.
