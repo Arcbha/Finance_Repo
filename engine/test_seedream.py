@@ -40,6 +40,20 @@ class SeedreamTest(unittest.TestCase):
                                    "usage": {"generated_images": 1, "input_images": len(body.get("image", [])),
                                              "output_tokens": 8000}}).encode())
 
+    def test_a_recorded_leader_photo_is_no_generated_picture_and_any_other_file_still_is_refused(self):
+        post = self.root / "studio/carousels/smoke"
+        (post / "assets").mkdir(parents=True)
+        for name in ("leader-anil-agarwal.jpg", "leader-nobody-known.jpg", "smelter.jpg"):
+            (post / "assets" / name).write_bytes(self.image())
+        spec = post / "carousel.json"
+        name = lambda x: f"studio/carousels/smoke/assets/{x}"  # noqa: E731
+        spec.write_text(json.dumps({"slides": [], "leaderFace": {"photo": "assets/leader-anil-agarwal.jpg"}}))
+        self.assertTrue(seedream.leader_photo(self.root, name("leader-anil-agarwal.jpg"), post, spec))
+        for other in ("leader-nobody-known.jpg", "smelter.jpg", "leader-mukesh-ambani.jpg"):
+            self.assertFalse(seedream.leader_photo(self.root, name(other), post, spec), other)
+        spec.write_text(json.dumps({"slides": []}))                 # not recorded by engine/leaders.py: refused as before
+        self.assertFalse(seedream.leader_photo(self.root, name("leader-anil-agarwal.jpg"), post, spec))
+
     def test_socket_provenance_and_usage(self):
         source = self.root / "studio/editor-assets/smoke/art.png"
         source.parent.mkdir(parents=True)

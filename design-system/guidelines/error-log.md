@@ -2741,6 +2741,15 @@ look A was all that was left.
 - Rule: a look gets the follow slide as printed (`line`, `cta`); what stands in its hidden heading alone is no repeat, and the review's headline for it is not set. Any group the review opens with goes inside the sentence. A term the reader did not know goes to the writer with the glossary's plain words.
 - Check: engine/test_never_shown.py, engine/test_for_group.py.
 
+## E-343 · 2026-12-25 · Clearer cover words were written, then taken back because the picture had moved 12 px
+- Symptom: gold loans (midday-2026-12-17-v2) finished needs-repair on "rating to Neutral". The writer had answered "no longer expecting it to beat its peers", and the cover was rebuilt with it. The builder found the new words needed 96 px of room, not 108, and moved the picture. The bought clip no longer matched its frame, so the cover went back to the old words.
+- Rule: a cover rebuilt with new words keeps its picture where the finished page has it, as long as every line still stands on calm ground there. Only then is another place tried.
+- Check: engine/test_cover_build.py (`test_new_words_leave_the_picture_where_its_clip_was_filmed`).
+
+## E-344 · 2026-12-25 · A finished post was failed for showing its leader, and open lines nobody could reopen
+- Symptom: Vedanta (midday-2026-12-19-v2) passed certify and done, then the build failed on "Use a verified Seedream source": slide 2 holds a real photo of its leader, as the house rule asks. The free rehearsal ended at `done` and never ran that check. Gold loans, finished as needs-repair, could not go on either: the review had written no line for its open finding, so a new request asked nobody and stopped at certify.
+- Rule: a photo saved by engine/leaders.py and recorded in `leaderFace` is a verified source. A new request on a finished post asks for its open lines in one words call, once for the same lines and the same engine. A rehearsal of a request runs the picture source check too. "Face value" is in the glossary.
+- Check: engine/test_seedream.py, engine/test_repair_round.py, engine/rehearse.py (`picture sources`).
 ## E-334 · 2026-12-25 · A true fact lost its figure to the last brand of a list, and the company's own advertisement read as a page advert
 - Symptom: V1 story 2 (evening-2026-12-21-v4, Pernod Ricard India) stopped at facts with 4 of 6 usable. "sells 32 brands, including Royal Stag, …, Jameson and Absolut, and has a production network comprising 20 sites" was dropped (no match), though the article prints it word for word; the main fact ("filed its draft IPO papers confidentially … according to a newspaper advertisement") was held with no sentence of the article to stand on.
 - Cause: in the fact, the clause after the list took the list's last name (Absolut) as the owner of "20 sites", while the article gave them to Pernod, so the strict owner check refused it. And the "can't stand alone" filter refused any sentence with "advert…", meant for the page's "Advertisement" label, so both article sentences that say the filing were out.

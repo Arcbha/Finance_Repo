@@ -219,12 +219,14 @@ def refit(lines, count, width):
     return best
 
 
-FACE = {"claim": (800, -.03, 1), "dek": (500, 0, .9)}      # weight, letter-spacing (cover_build.page), and how far code may shrink the size
+# weight, letter-spacing (cover_build.page), and the smallest size code may set: gate "Type ladder" holds a dek at 44, give or take 2. A dek set at
+# 41 px read well and took the whole repair back (midday-2026-12-17-v2, E-343)
+FACE = {"claim": (800, -.03, 999), "dek": (500, 0, 42)}
 
 
 def seat(block, k, lines):
     """the block that prints these words on as many lines as it has now, measured in the cover's own font: over the frame's whole width,
-    and a dek up to a tenth smaller. → {"lines", "w", "size"}, or None when they do not fit. Counting letters refused "Belrise Industries
+    and a dek down to 42 px. → {"lines", "w", "size"}, or None when they do not fit. Counting letters refused "Belrise Industries
     had its best day since listing." in a cover with room for it (test 56, E-309)"""
     from compose import text_px
     from cover_build import W
@@ -240,7 +242,7 @@ def seat(block, k, lines):
     ways = [t for t in ways if not any(re.search(r"\d$", x) for x in t[:-1])]
     whole = [t for t in ways if all(re.search(r"[.!?,;:]$", x) for x in t)]        # each line a phrase of its own reads best
     for some in (whole, ways):
-        for at in range(int(size), int(-(-size * least // 1)) - 1, -1):
+        for at in range(int(size), min(int(size), least) - 1, -1):
             best = min(some, key=lambda t: max(px(x, at) for x in t), default=None)
             if best and (need := max(px(x, at) for x in best)) <= wide:
                 return {"lines": best, "w": max(int(w), min(int(wide), int(need) + 8)), "size": at}
@@ -1746,6 +1748,12 @@ def same_exports(d, last):
     return bool(now) and recheck.combined_hash(now) == last.get("export")
 
 
+REWRITES = ("repair_round.py", "cover_build.py", "slide_build.py", "clear_copy.py")      # what decides whether new words are written and stay
+
+
+ASKED = ".open-lines-asked.json"
+
+
 def take_up(d):
     """a new build request on a post whose last look at these very exports wrote out all that is still open: that answer is used, not a
     whole new review bought (50k tokens, with other findings and another round) → its findings, or []. Also after a first round only: gold
@@ -1761,7 +1769,20 @@ def take_up(d):
     if second_due(d):
         return [f["what"] for f in review_findings(d, read(d / "carousel.json"))]
     paid_calls.write_json(state_file(d), got)
-    return []
+    # no line written for it, but only words are open: the request's one words call may settle them, about 500 tokens. Once for the same
+    # findings and the same engine: gold loans' clearer cover was written, taken back by a fault fixed since, and nothing asked again (E-344)
+    found = review_findings(d, read(d / "carousel.json")) or [] if same_exports(d, last) else []
+    if not found or any(f["owner"] != "copy" for f in found):
+        return []
+    import hashlib
+    basis = hashlib.sha256(json.dumps([sorted(f["what"] for f in found), *((ROOT / "engine" / n).read_text() for n in REWRITES)]).encode()).hexdigest()
+    if read(d / ASKED).get("basis") == basis:
+        print("review: the same open lines and the same engine as last time: no words call is asked again")
+        return []
+    paid_calls.write_json(d / ASKED, {**paid_calls.stamp(), "basis": basis})
+    paid_calls.write_json(state_file(d), {**paid_calls.stamp(), "asked": False, "bought": [],
+                                          "stages": {}})         # a round of its own
+    return [f["what"] for f in found]
 
 
 def named_slides(d, rows):

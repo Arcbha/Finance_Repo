@@ -296,11 +296,25 @@ def lowered(page, k):
     return out
 
 
+def standing(d, shown):
+    """how far down this very picture stands on the page already built (px), or 0"""
+    try:
+        tag = next(x for x in re.findall(r"<img[^>]*>", (d / "poster.html").read_text()) if 'id="art"' in x and f'src="/{shown}"' in x)
+        return int(re.search(r'style="top:(\d+)px', tag)[1])
+    except (OSError, StopIteration, TypeError):
+        return 0
+
+
 def make_room(o, page):
     """words that run onto the subject move off it before a plate is laid over the picture. premarket-2026-12-23: the painter set the
     balloon a little higher than briefed, so the dek and its white box hid its top, and the cover animation was bought and refused
     ("the words sit over the moving part"). First the block moves up to the frame's edge, then the picture moves down where its top is
-    plain. Nothing changes unless every block ends on calm ground. → (the page as it will show, note or None)"""
+    plain. Nothing changes unless every block ends on calm ground. Where the picture stands on the finished page (art.shift, from
+    standing()) comes first: the bought clip was filmed from that very frame, and new words that would do with 12 px less moved it, so the
+    clip no longer matched and the clearer words were taken back (midday-2026-12-17-v2, E-343). → (the page as it will show, note or None)"""
+    held = int((o.get("art") or {}).get("shift") or 0)
+    if held:
+        o["art"] = {k: v for k, v in o["art"].items() if k != "shift"}       # settled again below
     blocks = [k for k in ("label", "claim", "dek") if (o.get(k) or {}).get("lines") or (o.get(k) or {}).get("text")]
 
     def lines(k, y):
@@ -314,7 +328,7 @@ def make_room(o, page):
         rows.append(("dek", {**rows[-1][1], "y": rows[-1][1]["y"] + AIR}))
         return any(g[2] > BUSY or g[3] > EDGES for g in (ground_under(pg, b, k) for k, b in rows))
     now = {k: o[k].get("y", 0) for k in blocks}
-    if blocks != ["label", "claim", "dek"] or not now["label"] < now["claim"] < now["dek"] or not busy(now, page):
+    if blocks != ["label", "claim", "dek"] or not now["label"] < now["claim"] < now["dek"] or not (held or busy(now, page)):
         return page, None
     ends = lambda k, y: y + box({**o[k], "y": y}, k)[3]  # noqa: E731
     up = {"label": BAND + 8}
@@ -322,7 +336,7 @@ def make_room(o, page):
     up["dek"] = min(now["dek"], ends("claim", up["claim"]) + LIFT_GAPS[1])
     if now["label"] < up["label"]:
         return page, None
-    for k in range(0, SHIFT + 1, SHIFT_STEP):
+    for k in ([held] if held else []) + [k for k in range(0, SHIFT + 1, SHIFT_STEP) if k != held]:
         pg = lowered(page, k) if k else page
         if busy(up, pg):
             continue
@@ -993,6 +1007,8 @@ def finish(slug, pick=None):
     src = next((c.get("seedreamAsset") or c.get("artworkReference") for c in json.loads(cj.read_text())["concepts"] if c["id"] == pick), None) if cj.exists() else None
     src = src or picture(slug, o)
     shown = sharpen(src, slug=post_slug(d.name))      # the page shows the upscaled copy; provenance keeps the bought file
+    if down := standing(d, shown):
+        o["art"] = {**(o.get("art") or {}), "shift": down}
     notes = settle(o, placed(ROOT / shown, (o.get("art") or {}).get("position", "50% 50%")), color)
     (d / "poster.html").write_text(page(o, color, shown, " ".join(o["claim"]["lines"]).replace("*", "")))
     pj = d / "poster.json"
