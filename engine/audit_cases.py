@@ -78,6 +78,7 @@ CASES = {
     "R60": "an estimate, a target or a could is never printed as if it had happened",
     "R61": "a cover that prints one figure twice is put right or stopped before its pictures are bought",
     "R62": "GIFT Nifty's move is never printed from a previous close that is not the last one",
+    "R63": "a name inside a longer one is another company: its price never corrects or carries the other's figure",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -149,6 +150,10 @@ KNOWN = {
             "test_cover_figure_once.py::test_the_dry_run_stops_on_words_no_picture_changes"],
     "R62": ["test_gift_old_close.py::test_the_same_close_over_a_later_close_is_an_old_one",
             "test_gift_old_close.py::test_slide_two_prints_the_level_alone"],
+    "R63": ["test_one_company.py::test_another_companys_close_changes_nothing",
+            "test_one_company.py::test_the_line_speaks_for_itself_before_its_heading",
+            "test_one_company.py::test_more_than_is_true_when_it_is_more",
+            "test_one_company.py::test_a_figure_does_not_pass_to_the_company_with_the_shorter_name"],
 }
 
 

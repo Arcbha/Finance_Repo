@@ -2469,6 +2469,12 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Rule: a previous close that an earlier reading already had before the last close is an old one. The slide then prints the level and its time, no move.
 - Check: engine/test_gift_old_close.py, replay case R62.
 
+## E-295 · 2026-12-25 · A true percentage was replaced with another company's
+- Symptom: reported by Account 2 (B1) and reproduced: with only Vedanta Aluminium Metal's close of ₹349.80 in the facts, "Vedanta shares are 12% below their 52-week high of ₹526" became 33%, in the facts and in a locked heading. A true "more than 30% below" became 35%. No saved post had it.
+- Cause: PR 617 took any shared word for the same company, and read "more than 30%" as 30%. A figure could also pass from Vedanta Aluminium Metal to Vedanta.
+- Rule: a price belongs to one company by its whole name; only Limited, Industries and the like may be left out. The line speaks for itself before its heading. Two names, or an unclear one: nothing is changed. The fact check uses the same function as the slides.
+- Check: engine/test_one_company.py, replay case R63.
+
 ## E-305 · 2026-12-25 · One wrong slide cost a second full review
 - Symptom: Belrise needed five Sonnet looks (110,416 tokens), three of them full. The first review of midday-2026-12-19-v2 found one wrong slide, and the second look was again a full one (27,798 tokens), which then refused two slides the first had passed.
 - Cause: the review also writes clearer lines for slides that are not wrong; printing them changed most slides, and "most slides changed" bought a full review. Where such a line used a figure of another confirmed fact ("closed at ₹349.80 on 18 December") code refused it, and the writer model asked instead wrote the lines that were refused.
