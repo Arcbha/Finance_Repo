@@ -1,11 +1,11 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 3,
+  "ACCEPTED": 2,
   "ADAPTED": 2,
   "CLOSED": 4,
   "DEFERRED": 5,
-  "IMPLEMENTED": 3,
+  "IMPLEMENTED": 4,
   "REVIEWED": 10,
   "WITHDRAWN": 1
  },
@@ -1161,15 +1161,17 @@
    "title": "The reviewer's finished words are thrown away when they come as two lines for a one-paragraph slide",
    "area": "engine/repair_round.py",
    "priority": "P2",
-   "status": "ACCEPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ACCEPTED",
    "reason": "E-393: the reviewer's two sentences become one paragraph; the writer keeps the strict count. A related case is fixed as E-394.",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    683
+   ],
+   "outcome": "Full suite passed on GitHub. Paid builds are running.",
    "related": null,
    "submitted_at": "2026-12-25T18:28:08+00:00",
-   "updated_at": "2026-12-25T18:59:08+00:00",
+   "updated_at": "2026-12-25T19:20:44+00:00",
    "revision": 1,
    "key": "3e89d3b97c07ede6",
    "files": {
@@ -1191,6 +1193,11 @@
     {
      "status": "ACCEPTED",
      "at": "2026-12-25T18:59:08+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-25T19:20:44+00:00",
      "by": "account-1"
     }
    ]
