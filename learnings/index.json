@@ -6,7 +6,7 @@
   "CLOSED": 2,
   "DEFERRED": 3,
   "REVIEWED": 4,
-  "SUBMITTED": 5,
+  "SUBMITTED": 6,
   "VERIFIED": 2,
   "WITHDRAWN": 1
  },
@@ -864,6 +864,35 @@
      "status": "ADAPTED",
      "at": "2026-12-25T18:59:25+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261225-the-planner-is-asked-to-name-listed-companies-its-facts-do-n",
+   "title": "The planner is asked to name listed companies its facts do not name",
+   "area": "engine/edition_plan.py",
+   "priority": "P2",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-25T19:04:33+00:00",
+   "updated_at": "2026-12-25T19:04:33+00:00",
+   "revision": 1,
+   "key": "a9ca771da7851ace",
+   "files": {
+    "benchmarks": [
+     "benchmarks/A2-20261225-the-planner-is-asked-to-name-listed-companies-its-facts-do-n/companies_asked.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-25T19:04:33+00:00",
+     "by": "account-2"
     }
    ]
   },
