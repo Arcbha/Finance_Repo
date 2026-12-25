@@ -1,0 +1,334 @@
+{
+ "id": "flow-2026-12-25-v6",
+ "about": "For every ₹100 of sales, other running costs take ₹53 and staff takes ₹5.1. Depreciation takes ₹46.3 and interest and other costs take ₹45.9. The loss is ₹50.3 for every ₹100 that comes in, against ₹49.3 a year ago.",
+ "theme": "times",
+ "grammar": "breakdown",
+ "orientation": "h",
+ "fps": 30,
+ "seconds": 11.5,
+ "scale": 3.593,
+ "palette": {
+  "bg": "#f8f1ea",
+  "ink": "#1d1b19",
+  "hub": "#41413e",
+  "marker": "#f6d35a",
+  "green": {
+   "bar": "#2a9871",
+   "band": "#b7d8cc",
+   "dash": "#5e9d8a"
+  },
+  "red": {
+   "bar": "#d3473a",
+   "band": "#efbfbb",
+   "dash": "#ba6c70",
+   "text": "#c8302b"
+  },
+  "blue": {
+   "bar": "#3c72d1",
+   "band": "#cad2ec",
+   "dash": "#7a8ec2"
+  },
+  "yellow": {
+   "bar": "#efc23d",
+   "band": "#f2dca5",
+   "dash": "#cfb45c"
+  }
+ },
+ "title": {
+  "text": "Vodafone Idea loses ₹50.3\nfor every ₹100 that comes in",
+  "x": 44,
+  "y": 204,
+  "o": {
+   "s": 40.3
+  }
+ },
+ "subtitle": {
+  "text": "Where every ₹100 went · Vodafone Idea, consolidated, Sep 2026 quarter",
+  "x": 44,
+  "y": 293
+ },
+ "columns": [
+  {
+   "id": "L",
+   "pos": 74,
+   "thick": 9,
+   "align": "center",
+   "center": 653.5,
+   "gap": 23,
+   "labelSide": "right",
+   "labelGapX": 10
+  },
+  {
+   "id": "M",
+   "pos": 274,
+   "thick": 8,
+   "align": "center",
+   "center": 653.5
+  },
+  {
+   "id": "R",
+   "pos": 463,
+   "thick": 8,
+   "align": "center",
+   "center": 633.5,
+   "gap": 9,
+   "labelMin": 38,
+   "labelSide": "right",
+   "labelGapX": 10
+  }
+ ],
+ "nodes": [
+  {
+   "id": "sales",
+   "col": "L",
+   "value": 100.0,
+   "color": "green",
+   "label": [
+    [
+     {
+      "t": "₹100",
+      "s": "valueL"
+     }
+    ],
+    [
+     {
+      "t": "Sales",
+      "s": "nameL"
+     }
+    ],
+    [
+     {
+      "t": "₹11,884 crore",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "loss",
+   "col": "L",
+   "value": 50.3,
+   "color": "yellow",
+   "label": [
+    [
+     {
+      "t": "₹50.3",
+      "s": "valueL"
+     }
+    ],
+    [
+     {
+      "t": "Loss",
+      "s": "nameL"
+     }
+    ],
+    [
+     {
+      "t": "₹5,975 crore",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "hub",
+   "col": "M",
+   "value": 150.3,
+   "hub": true,
+   "labelSide": "above",
+   "labelGap": 7,
+   "label": [
+    [
+     {
+      "t": "₹150.3",
+      "s": "hub"
+     }
+    ],
+    [
+     {
+      "t": "spent for every ₹100 in",
+      "s": "hubNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "running",
+   "col": "R",
+   "value": 53.0,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹53",
+      "s": "valueXL",
+      "o": {
+       "s": 25
+      }
+     }
+    ],
+    [
+     {
+      "t": "Other running costs",
+      "s": "nameXL"
+     }
+    ],
+    [
+     {
+      "t": "₹6,295 crore",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "staff",
+   "col": "R",
+   "value": 5.1,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹5.1",
+      "s": "value"
+     },
+     {
+      "t": "Staff",
+      "s": "name"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "wear",
+   "col": "R",
+   "value": 46.3,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹46.3",
+      "s": "valueXL",
+      "o": {
+       "s": 25
+      }
+     }
+    ],
+    [
+     {
+      "t": "Depreciation",
+      "s": "nameXL"
+     }
+    ],
+    [
+     {
+      "t": "₹5,505 crore",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "interest",
+   "col": "R",
+   "value": 45.9,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹45.9",
+      "s": "valueXL",
+      "o": {
+       "s": 25
+      }
+     }
+    ],
+    [
+     {
+      "t": "Interest &amp; other",
+      "s": "nameXL"
+     }
+    ],
+    [
+     {
+      "t": "₹5,451 crore",
+      "s": "note"
+     }
+    ]
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "sales",
+   "to": "hub",
+   "value": 100.0
+  },
+  {
+   "from": "loss",
+   "to": "hub",
+   "value": 50.3
+  },
+  {
+   "from": "hub",
+   "to": "running",
+   "value": 53.0
+  },
+  {
+   "from": "hub",
+   "to": "staff",
+   "value": 5.1
+  },
+  {
+   "from": "hub",
+   "to": "wear",
+   "value": 46.3
+  },
+  {
+   "from": "hub",
+   "to": "interest",
+   "value": 45.9
+  }
+ ],
+ "particles": {
+  "speed": 32,
+  "len": 11,
+  "thick": 2.5,
+  "density": 1.8
+ },
+ "paperOpacity": 0.85,
+ "footer": {
+  "takeaway": "Loss: ₹50.3 for every ₹100 in, up from ₹49.3 a year ago",
+  "source": "Source: Vodafone Idea consolidated results, Sep 2026 quarter · Screener.in · per ₹100, rounded",
+  "x": 44,
+  "y": 1028
+ },
+ "brand": {
+  "x": 580,
+  "y": 1034,
+  "r": 16,
+  "letter": "R",
+  "lines": [
+   "The Rupee",
+   "Magazine"
+  ]
+ },
+ "look": "A",
+ "topic": {
+  "subject": "Vodafone Idea",
+  "side": "company"
+ },
+ "by": "flow-build",
+ "sources": [
+  {
+   "name": "Vodafone Idea · consolidated financial results, Sep 2026 quarter (company filing, page 5)",
+   "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/d95882d2-bd35-4059-acb3-56d68126144a.pdf",
+   "figures": "₹ crore. Sep 2026: revenue 11,884.00, staff 608.00, depreciation 5,505.00, pbt -5,961.00, net profit -5,975.00, finance 5,351.00, total expenses 17,759.00 | Sep 2025: revenue 11,195.00, staff 607.00, depreciation 5,568.00, pbt -5,527.00, net profit -5,524.00, finance 4,784.00, total expenses 16,862.00, materials 0.00"
+  },
+  {
+   "name": "Screener.in · IDEA · quarterly results (consolidated)",
+   "url": "https://www.screener.in/company/IDEA/consolidated/#quarters",
+   "figures": "₹ crore. Sep 2026: revenue 11,884, expenses 6,903, operating profit 4,981, other income -86, interest 5,351, depreciation 5,505, pbt -5,961, net profit -5,975, Material Cost 33, Employee Cost 608, Other Expenses 6,262 | Sep 2025: revenue 11,195, expenses 6,511, operating profit 4,684, other income 140, interest 4,784, depreciation 5,567, pbt -5,527, net profit -5,524, Material Cost 1, Employee Cost 607, Other Expenses 5,903"
+  }
+ ]
+}

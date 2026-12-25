@@ -1,0 +1,24 @@
+{
+ "words-7167df2d963885d81aae": {
+  "step": "words",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T20:38:43+00:00",
+  "req": "build-20261226-004332-flow-2026-12-25-v6",
+  "attempt": "51843926894.1",
+  "reply": [
+   "{\"title\": [\"Vodafone Idea loses ₹50.3\", \"for every ₹100 that comes in\"], \"about\": \"For every ₹100 of sales, other running costs take ₹53 and staff takes ₹5.1. Depreciation takes ₹46.3 and interest and other costs take ₹45.9. The loss is ₹50.3 for every ₹100 that comes in, against ₹49.3 a year ago.\"}",
+   {
+    "input_tokens": 343,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 92,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ }
+}
