@@ -6,7 +6,7 @@ studio/model-routing.json validation.slugs and be in every list validation.lists
 the missing lists. A live (unmarked) build is never stopped here.
 
     python3 engine/validation_gate.py <slug> [request.json]       # request defaults to studio/schedule/build/$REQ.json
-    python3 engine/validation_gate.py --add <slug>                 # declare a new validation story: name + every list of its kind
+    python3 engine/validation_gate.py --add <slug> [--like <slug>]  # declare a new validation story: name + every list of its kind
 """
 import json
 import os
@@ -57,7 +57,7 @@ def check(slug, request, routing):
                    "(studio/model-routing.json), then press Retry. Nothing was bought.")
 
 
-def add(slug, text):
+def add(slug, text, like=None):
     """declare slug a validation story with the same switches as a declared story of its kind: wherever that story stands in a list
     (validation.slugs and every switch list), slug goes beside it. Text-wise, like engine/enrol.py, so the file keeps its layout.
     → the new text; ValueError when no declared story of its kind has every switch to copy"""
@@ -65,7 +65,7 @@ def add(slug, text):
     if not missing(slug, routing):
         return text
     kind = kind_of(slug)
-    for model in (routing.get("validation") or {}).get("slugs", {}).get(kind) or []:
+    for model in [like] if like else (routing.get("validation") or {}).get("slugs", {}).get(kind) or []:
         if model != slug and not missing(model, routing):
             new = re.sub(rf'"{re.escape(model)}"(?=\s*[,\]])', f'"{slug}", "{model}"', text)
             if not missing(slug, json.loads(new)):
@@ -77,7 +77,7 @@ def main():
     if sys.argv[1:2] == ["--add"]:
         path = ROOT / "studio/model-routing.json"
         old = path.read_text()
-        new = add(sys.argv[2], old)
+        new = add(sys.argv[2], old, sys.argv[sys.argv.index("--like") + 1] if "--like" in sys.argv else None)
         path.write_text(new)
         print(f"{sys.argv[2]}: " + ("declared, with every validation switch" if new != old else "already declared, every switch on"))
         return
