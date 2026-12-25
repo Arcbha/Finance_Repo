@@ -1328,3 +1328,6 @@
 {"at": "2026-12-25T23:34:36Z", "kind": "loop", "slug": "evening-2026-12-25-v2-cover", "run": 1, "verdict": "PASS", "spec": "28611e51a4e6", "fails": []}
 {"at": "2026-12-25T23:35:18Z", "kind": "carousel", "slug": "evening-2026-12-25-v2", "run": 2, "verdict": "FAIL", "spec": "b0b87bdcd084", "fails": []}
 {"at": "2026-12-25T23:37:33Z", "kind": "carousel", "slug": "evening-2026-12-25-v2", "run": 3, "verdict": "FAIL", "spec": "32282f21ec5b", "fails": [{"gate": "Cover motion reviewed", "got": "fail: the frames look identical at phone size, so no tree sway or swell is visible.", "want": "the reviewer looked at loop-strip.jpg at phone size and wrote poster.json motion.review \"pass: <what moves>\" — the named action reads, no hole, no half-object left behind, no moving ground (E-090)"}]}
+{"at": "2026-12-25T23:52:12Z", "kind": "carousel", "slug": "midday-2026-12-20-v3", "run": 11, "verdict": "FAIL", "spec": "342895ee6158", "fails": []}
+{"at": "2026-12-25T23:53:55Z", "kind": "carousel", "slug": "midday-2026-12-20-v3", "run": 12, "verdict": "FAIL", "spec": "f28baa6a62f0", "fails": []}
+{"at": "2026-12-25T23:55:23Z", "kind": "carousel", "slug": "midday-2026-12-20-v3", "run": 13, "verdict": "PASS", "spec": "f28baa6a62f0", "fails": []}

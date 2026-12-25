@@ -25,3 +25,25 @@ Why: Slide 6 prints a background-only figure and mentions a milestone it never n
 Cold read: FAIL — 1 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 3 fixes
+
+## Final · combined review (2026-12-25T23:52:50+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: b8d0ce40e5f753b5
+
+
+Why: Slide 6 matches F03, and both earlier requests are settled.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-25T23:54:29+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 66af884dc432c376
+
+
+Why: Slide 6 matches F03, and the rewrite now clearly dates the end of FY21 to March 2021.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS

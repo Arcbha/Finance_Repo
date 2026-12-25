@@ -1,18 +1,12 @@
 {
-  "export": "b85bf4e02f4359bce57983add44e3c0a27c2b56e418e4e17771cb5f9497c1ae6",
+  "export": "66af884dc432c3764da4289cf613ef800b16756dc2d00b802b0e563d03216fc2",
   "reader": "sonnet",
-  "at": "2026-12-25T22:48:26+00:00",
-  "what": "NSE, India's stock exchange, crossed 14 crore registered investors, about 3.5 times the number at the end of FY21.",
-  "why": "The slides give no clear cause; they say only that more people are joining the share market, alongside growth in the market's value.",
-  "soWhat": "Far more Indians are now registered to trade shares, so I would be one of a fast-growing group, though the slides give no specific action for me to take.",
-  "score": 4,
-  "confusions": [
-    {
-      "slide": 6,
-      "line": "The latest milestone is part of a years-long increase in people registering with NSE.",
-      "why": "Slide 6 does not name the milestone, and after slides 4 and 5 on 28 crore accounts and market value, I had to guess it meant the 14 crore investors from slide 1."
-    }
-  ],
+  "at": "2026-12-25T23:54:19+00:00",
+  "what": "The number of unique people registered with NSE has grown to 3.5 times what it was in March 2021, when FY21 ended, which works out to 24.3% compounded growth a year.",
+  "why": "The slides do not give a cause for the rise; slide 6 only shows that it built up through compounding growth year after year, while slide 2 quotes the exchange saying more people are joining the share market.",
+  "soWhat": "Far more people like me are now registered to trade shares than a few years ago, so taking part in the market has become much more common.",
+  "score": 5,
+  "confusions": [],
   "repeats": [],
   "desk": {
     "rule": "Full listed names were checked hardest; slides 1 to 8 never spell out National Stock Exchange of India.",
@@ -26,39 +20,22 @@
       },
       {
         "slide": 6,
-        "figure": "end-FY21",
+        "figure": "24.3% a year",
         "fact": "F03",
         "ok": true
       },
       {
         "slide": 6,
-        "figure": "24.3%",
+        "figure": "March 2021 (end of FY21)",
         "fact": "F03",
         "ok": true
-      },
-      {
-        "slide": 6,
-        "figure": "six to eight months",
-        "fact": "none",
-        "ok": false
       }
     ],
-    "fixes": [
-      {
-        "slide": 6,
-        "change": "Remove the background-only 'six to eight months' figure, and replace the unnamed 'latest milestone' dek.",
-        "set": {
-          "dek": "The count of people registering with NSE, each counted once, has climbed for years.",
-          "body": [
-            "Registrations grew 24.3% a year, compounded, since financial year FY21 ended. Each year's growth built on the last."
-          ]
-        }
-      }
-    ],
+    "fixes": [],
     "clearer": [],
     "voice": "PASS",
-    "verdict": "FIX",
-    "why": "Slide 6 prints a background-only figure and mentions a milestone it never names."
+    "verdict": "PASS",
+    "why": "Slide 6 matches F03, and the rewrite now clearly dates the end of FY21 to March 2021."
   },
   "freshness": {
     "elements": [
@@ -81,14 +58,7 @@
     "slides": [
       6
     ],
-    "own": [
-      2,
-      3,
-      4,
-      5,
-      8
-    ],
-    "first": "7384d00fe4a95565"
+    "first": "b8d0ce40e5f753b5"
   },
   "files": {
     "01.mp4": "5a9d8628762dc6a24229529907ca09db16a2c4d05ac6fd16f9e1012b9e765b11",
@@ -96,7 +66,7 @@
     "03.png": "bd6a74d292260a26c644582ef06e3c8e2db2cc1146f5fa9fd419fc40c86029d5",
     "04.png": "4b3d3943dff2382310527e184557ade60b0ea7e0fbac183a26e414f1451cbe87",
     "05.png": "58706d09fa5a39a458fe2aace69c4e0c570c94a13e32bc16ca1083000fdf8f03",
-    "06.png": "1b74e212670e3e6849d0b879e650ad4bc7fbc4cd0bf25f7e0f77224a5fe72a47",
+    "06.png": "83b07119d684f16545a0d8fabdcd116c3927fbb98149a1f6c3e77af8517a9ca9",
     "07.png": "06136ccf2361b4ec41ff9b25ab75fde648ade513efc6b1c6f5b389cd1129bba6",
     "08.png": "ab42ccd3f8e466547f4837d619f2af9519d904700dc205de4303a6d3740788fe"
   },
