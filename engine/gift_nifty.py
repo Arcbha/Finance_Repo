@@ -100,6 +100,43 @@ def stale(r, now=None):
     return ""
 
 
+def moment(r):
+    """the reading's time stamp as an IST datetime, or None"""
+    import morning
+    for f in ("%d-%b-%Y %H:%M", "%d-%b-%Y %H:%M:%S"):
+        try:
+            return datetime.strptime(str(r.get("at") or "").strip(), f).replace(tzinfo=morning.IST)
+        except ValueError:
+            continue
+    return None
+
+
+def old_close(r):
+    """why its previous close is not the last one, or "". A previous close changes with every session's close; the same one in a reading
+    taken before the last close is an old one. Groww gave 25,488.00 in every reading from 22 December 19:49 to 24 December 10:02, over
+    the close of 23 December, and the 24 December post printed -0.06% from it (E-294)"""
+    import morning
+    from datetime import timedelta
+    at = moment(r)
+    if not at or not r.get("previousClose"):
+        return ""
+    last = next(c for c in (morning.last_close(at.date() + timedelta(days=1)), morning.last_close(at.date())) if c <= at)
+    for f in sorted((ROOT / "studio/carousels").glob("premarket-*/gift-nifty.json")):
+        try:
+            o = json.loads(f.read_text())
+            then = moment(o)
+            if then and then < last and num(o.get("previousClose") or o.get("oldClose")) == num(r["previousClose"]):
+                return f"its previous close {r['previousClose']} was already the previous close at {o['at']}, before the last close"
+        except (OSError, ValueError, ArithmeticError, AttributeError):
+            continue
+    return ""
+
+
+def without_close(r):
+    """the reading with its value alone: no move is worked out from a close that is not the last one"""
+    return {**{k: v for k, v in r.items() if k not in ("previousClose", "change", "pct")}, "oldClose": r["previousClose"]}
+
+
 def fetch(timeout=15):
     """(reading, None) or (None, why): NSE's feed first, then Groww's page; a stale reading is no reading"""
     r, why = fetch_nse(timeout)
@@ -136,14 +173,25 @@ def fmt(x):
     return f"{int(whole):,}.{frac}"
 
 
+def clock(r):
+    """" at 7:50 am IST", or nothing. Small letters: AM is no acronym of the type-case check"""
+    at = moment(r)
+    return f" at {at.hour % 12 or 12}:{at:%M} {'am' if at.hour < 12 else 'pm'} IST" if at else ""
+
+
 def fact_text(r):
     when = f" at {r['at']} IST" if r.get("at") else ""
+    if not r.get("previousClose"):
+        return (f"GIFT Nifty was at {fmt(r['value'])}{when}{f' ({clock(r)[4:]})' if clock(r) else ''} "
+                f"(NSE IX contract, from {r.get('source', 'NSE')} market data; no confirmed previous close)")
     return (f"GIFT Nifty was at {fmt(r['value'])}{when}, {r['pct']} vs previous close of {fmt(r['previousClose'])} "
             f"(NSE IX contract, from {r.get('source', 'NSE')} market data)")
 
 
 def slide_line(r):
     """the slide-2 sentence editorial.market_issues reads: name, value and "<±x.xx%> vs previous close" together"""
+    if not r.get("previousClose"):
+        return f"GIFT Nifty (overnight Nifty futures) was at {fmt(r['value'])}{clock(r)}."
     # "… of <close>": the audit's Plain English asks "% of what?" of a % with no "of" (test 7 of premarket-2026-12-22)
     # what it is, in the same line (test 18's reader: "GIFT Nifty is never explained")
     # in few words: the longer wording made slide 2 a 4-line paragraph (gate "Paragraphs": 3), rehearsed 2026-12-23
@@ -167,7 +215,7 @@ FULL = 186          # what three lines can hold at most: a repair may try it, th
 def whose_close(line):
     """the sentence saying whose previous close it prints. Beside a cover with Nifty's own close, two readers had to guess
     (run 12 of premarket-2026-12-23, E-179). "vs previous close" stays as the audit reads it"""
-    return line if "(overnight Nifty futures)" not in line or line.endswith((" in futures.", " for these futures.")) \
+    return line if "vs previous close" not in line or "(overnight Nifty futures)" not in line or line.endswith((" in futures.", " for these futures.")) \
         else line.rstrip(".") + " for these futures."
 
 
@@ -195,6 +243,7 @@ def printed(slug):
 
 def add_to_notes(slug, r):
     """`F90` as a row of the notes table (cited like any fact) + the reading in gift-nifty.json"""
+    r = lasting(slug, r)
     d = ROOT / "studio/carousels" / slug
     (d / "gift-nifty.json").write_text(json.dumps({**r, "key": KEY, "url": API if r.get("source") == "NSE" else GROWW}, indent=2) + "\n")
     p = d / "notes.md"
@@ -209,6 +258,14 @@ def add_to_notes(slug, r):
         lines.insert(at + 1, row)
         notes = "".join(lines)
     p.write_text(notes)
+
+
+def lasting(slug, r):
+    """the reading as it may be printed: without its move when the close under it is an old one. A rendered slide 2 keeps what it prints"""
+    why = "" if printed(slug) else old_close(r)
+    if why:
+        print(f"GIFT Nifty: only the level is printed, {why}")
+    return without_close(r) if why else r
 
 
 def keep(slug):
@@ -239,8 +296,12 @@ def apply(slug, slides):
     r = reading(slug)
     if not slug.startswith("premarket-") or not r or len(slides) < 3:
         return False
+    if (now := lasting(slug, r)) != r:               # a saved reading from before the check: its file and its row in notes.md too
+        add_to_notes(slug, r)
+        r = reading(slug) or now
     s = slides[1]
-    s["marketMoves"] = {"GIFT Nifty": {"cite": KEY, "previousClose": r["previousClose"], "value": r["value"]}}
+    s["marketMoves"] = {"GIFT Nifty": {"cite": KEY, "value": r["value"], **({"previousClose": r["previousClose"]} if r.get("previousClose")
+                                                                            else {"levelOnly": True})}}
     copy = [c for c in (s.get("copy") or []) if "GIFT Nifty" not in str(c)]
     line = fitting_line(r, copy) if s.get("block", "para") == "para" else slide_line(r)
     # a sentence with this same reading stays: worded again here, the page would no longer print what carousel.json says
@@ -249,8 +310,8 @@ def apply(slug, slides):
     # the reading is re-taken on every run: an older GIFT segment is replaced, never kept (test 16, 2026-12-22: the line said
     # +0.33% from the 01:23 reading while the fact still held the 00:46 one at +0.28% → "numbers outside fact" at render)
     base = re.sub(r"\s*·?\s*`" + KEY + r"`\s*\|.*$", "", str(s.get("fact") or ""), flags=re.S)
-    s["fact"] = (base + f" · `{KEY}` | {fact_text(r)} · values {r['value']} {r['previousClose']} "
-                 f"{r['pct']} {fmt(r['value'])} {fmt(r['previousClose'])}").strip(" ·")
+    close = f" {r['previousClose']} {r['pct']} {fmt(r['previousClose'])}" if r.get("previousClose") else ""
+    s["fact"] = (base + f" · `{KEY}` | {fact_text(r)} · values {r['value']} {fmt(r['value'])}{close}").strip(" ·")
     return True
 
 
@@ -270,7 +331,9 @@ def notes(slug):
         return 1
     else:
         add_to_notes(slug, r)
-        print(f"GIFT Nifty {r['value']} ({r['pct']} vs previous close {r['previousClose']}) → notes.md `{KEY}`")
+        r = reading(slug) or r
+        move = f" ({r['pct']} vs previous close {r['previousClose']})" if r.get("previousClose") else ""
+        print(f"GIFT Nifty {r['value']}{move} → notes.md `{KEY}`")
         return 0
     add_to_notes(slug, old)
     print(f"GIFT Nifty: the reading of {old.get('at')} stays; {why}")

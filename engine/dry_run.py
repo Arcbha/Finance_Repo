@@ -59,6 +59,11 @@ def unbought(sb, slug):
     p.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
 
 
+# a cover refused for its words is refused with any picture: test 41's dry run read "2 % appears in both" on 24 December, called itself
+# "not finished", and two pictures were bought for the same stop the next morning (E-293)
+WORDS = re.compile(r"appears in both|replace the metaphor|remove the detached Fed")
+
+
 def open_lines(audit):
     """the ✗ rows no picture can change, without their "want" half"""
     rows = [ln[2:] for ln in audit.splitlines() if ln.startswith("✗ ")]
@@ -95,7 +100,9 @@ def run(slug, keep=None, edit=None):
             cmd[0] = sys.executable if cmd[0] == "python3" else cmd[0]
             r = subprocess.run(cmd, cwd=sb, env=env, capture_output=True, text=True)
             if r.returncode and st.name != "render":
-                return 2, [f"{st.name}: {x}" for x in rehearse.lines_of(sb, slug, st.name, r.stdout + r.stderr)[-4:]], time.time() - t0
+                said = rehearse.lines_of(sb, slug, st.name, r.stdout + r.stderr)[-4:]
+                STOPS.extend(x for x in said if WORDS.search(x))
+                return (1 if STOPS else 2), [f"{st.name}: {x}" for x in said], time.time() - t0
         audit = sb / "studio/carousels" / slug / "audit.txt"
         if not audit.is_file():
             said = rehearse.lines_of(sb, slug, "render", r.stdout + r.stderr)[-6:]
