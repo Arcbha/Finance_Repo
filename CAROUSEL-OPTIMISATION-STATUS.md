@@ -2,9 +2,14 @@
 
 Plan: Archit's Account 1 brief (25 Dec 09:32 IST), on top of the Carousel Optimisation Plan (24 Dec). This file is the one backlog
 and the handoff. One editor: the "Optimise Sol, Sonnet and Opus usage" thread (primary); the midday thread ("Cut midday and
-evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-25 21:40 IST.
+evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-25 23:40 IST.
 
 ## Handoff (read first)
+
+- 25 Dec 23:40 IST: NEW BRIEF (Archit 23:11): continuous production loop through 26 Dec, reels back in scope, targets five
+  certified carousels and two reels. Rolling queue of 18 stories below (10 fresh from 24–25 Dec, 8 past reserves), all declared.
+  Continuation: chat turns resume by themselves; GitHub's :11/:41 retry timer fired only 3 times on 25 Dec, so this thread checks
+  hourly overnight for parked or pending requests.
 
 - 25 Dec 21:40 IST: stories 3 and 5 stopped on engine faults (rows 3.1, 3.2, 5.1), all fixed on the midday thread's PR 673
   (E-349 and the three causes). Next in the slot: story 5 from facts, story 3 after its bought pictures, then Vedanta. Scorecard so
@@ -91,6 +96,38 @@ and full suite: 634 (leaks), 637 (midday), 640 (publish hold, E-246 class: prema
 trial, 26 Dec – 1 Jan, ends 2 Jan). PR 646 (E-331): a test build of an edition not declared in `validation`, or missing any list,
 refuses to start before anything is bought; story 4 (premarket-2026-12-28-v2) was in no list and is now declared with story
 premarket-2026-12-17-v2's 20 lists. The words-only trial (leaks thread, $0.05 cap) is outside V1.
+
+## Rolling story queue (Archit 25 Dec 23:11 IST: at least ten eligible; fresh first, then untested past stories with their own dates)
+
+Owner of the queue and order: "Optimise Sol, Sonnet and Opus usage". Carousels are built by "Cut midday and evening post costs",
+reels by "Cut flow reel AI calls" (it may take any fresh story below for a reel; say which). All unpublished. Fresh stories come
+from `news/morning/2026-12-25/candidates.json` (ET + Mint since the 24 Dec close, gathered 23:17 IST). Each slug is declared in
+`validation` (gate passes). A build after its day is a replay: it stands at the edition's post time (midday 12:30, evening 19:30),
+and every article below came out before that. Take the next line whose state is "ready"; mark it when you queue it.
+
+| # | Slug | Story (outlet, published IST) | Link | State |
+|---|---|---|---|---|
+| Q1 | evening-2026-12-25-v2 | EQT-backed Straive files DRHP for a ₹3,000 crore IPO, all offer for sale (Mint + ET, 25 Dec 18:50) | https://www.livemint.com/companies/news/eqtbacked-straive-files-drhp-for-rs-3-000-crore-ipo-entire-issue-to-be-ofs-check-details-11798201224079.html | ready |
+| Q2 | midday-2026-12-25-v2 | SEBI proposes wider automatic trading curbs to prevent insider trading (ET, 24 Dec 20:38) | https://economictimes.indiatimes.com/markets/stocks/news/sebi-proposes-wider-automatic-trading-curbs-to-prevent-insider-trading/articleshow/137020097.cms | ready |
+| Q3 | midday-2026-12-25-v6 | FMCG makers face a testing 2027: rising costs, cautious consumers (Mint, 25 Dec 08:00) | https://www.livemint.com/industry/rising-costs-cautious-consumers-fmcg-makers-face-a-testing-2027-11797746785222.html | ready |
+| Q4 | evening-2026-12-24-v2 | How IPO-bound PhonePe became profitable in H1 FY27 (Mint, 24 Dec 15:09) | https://www.livemint.com/market/ipo/how-ipo-bound-phonepe-become-a-profitable-fintech-firm-in-h-1fy27-check-expected-timeline-issue-size-dividend-policy-11798103459881.html | ready |
+| Q5 | midday-2026-12-25-v5 | Customs duty relief for wind turbine components in SEZs (Mint, 25 Dec 06:00) | https://www.livemint.com/industry/energy/wind-turbine-components-sez-customs-duty-relief-budget-11798090977053.html | ready |
+| Q6 | midday-2026-12-25-v3 | SEBI says it may oust Sundaram-Clayton's company secretary (Mint, 24 Dec 20:40) | https://www.livemint.com/companies/firing-line-sebi-says-it-may-oust-sundaram-clayton-company-secretary-11798118847210.html | ready |
+| Q7 | evening-2026-12-24-v3 | Index funds have their worst year in seven (Mint, 24 Dec 13:29) | https://www.livemint.com/market/stock-market-news/india-index-funds-outflows-2026-weak-equity-market-returns-11798092859730.html | ready |
+| Q8 | evening-2026-12-25-v3 | Inside the C2C SEBI corruption case (Mint explainer, 25 Dec 16:23) | https://www.livemint.com/market/mint-explainer-inside-the-c2c-sebi-corruption-case-11798187475192.html | ready |
+| Q9 | midday-2026-12-24-v3 | Scripbox Wealth Managers files IPO papers confidentially (ET, 24 Dec 11:57) | https://economictimes.indiatimes.com/markets/ipos/fpos/bengaluru-based-scripbox-wealth-managers-confidentially-files-ipo-papers-with-sebi/articleshow/137004458.cms | ready |
+| Q10 | midday-2026-12-25-v4 | Baanganga Gold gets SEBI's nod for a ₹720 crore IPO (ET, 24 Dec 19:11) | https://economictimes.indiatimes.com/markets/ipos/fpos/baanganga-gold-gets-sebi-nod-for-rs-720-crore-ipo-check-issue-details-business-model-financials/articleshow/137017856.cms | ready |
+| R1 | midday-2026-12-20-v3 | NSE passes 14 crore investors (past, Account 2 reserve 1) | https://economictimes.indiatimes.com/markets/stocks/news/nse-investor-base-crosses-14-crore-adds-1-crore-in-8-months-registered-accounts-top-28-crore/articleshow/136872411.cms | being prepared by the midday thread |
+| R2 | evening-2026-12-19-v2 | Patanjali Foods pauses its ₹965 crore buyback (past) | https://economictimes.indiatimes.com/markets/stocks/news/patanjali-foods-hits-pause-on-rs-965-crore-buyback-amid-share-price-volatility-board-to-rework-terms/articleshow/136870916.cms | ready |
+| R3 | postmarket-2026-12-17-v2 | The 17 Dec session (past, saved candidates) | — | ready |
+| R4 | midday-2026-12-19-v3 | The Eighth Pay Commission's cost (past) | https://economictimes.indiatimes.com/news/economy/policy/eighth-pay-commission-may-raise-government-salary-pension-bill-by-up-to-1-of-gdp-morgan-stanley/articleshow/136868833.cms | ready |
+| R5 | evening-2026-12-18-v2 | NSE and BSE shares after fee changes (past) | https://www.livemint.com/market/stock-market-news/nse-vs-bse-which-exchange-stock-to-buy-after-sharp-rally-brokerage-upgrades-and-fee-changes-experts-decode-target-11797580673602.html | ready (price targets stay out) |
+| R6 | midday-2026-12-24-v2 | Bosch bonus and share split (past) | https://www.livemint.com/market/stock-market-news/bosch-shares-crash-6-after-bonus-shares-stock-split-record-date-opportunity-to-buy-or-wait-for-more-correction-11798085332663.html | ready |
+| R7 | midday-2026-12-17-v3 | Siemens rises for a fourth day (past) | https://www.livemint.com/market/stock-market-news/siemens-share-price-extends-rally-for-fourth-session-gains-12-whats-driving-the-stock-key-levels-to-watch-targets-11797487261690.html | ready |
+| R8 | postmarket-2026-12-24-v2 | The 24 Dec session, thin day (past) | — | ready |
+
+Order: Q1–Q10, then R1–R8; it alternates IPO, regulation, sector and fund stories so neighbours differ. V1 stories 3 and 5 finish
+first. A blocked story moves to the end with its cause; the next one goes ahead.
 
 ## Account 2 package (25 Dec 10:25 IST): decisions
 
