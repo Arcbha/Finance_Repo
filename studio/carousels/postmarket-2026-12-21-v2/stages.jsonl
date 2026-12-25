@@ -2,3 +2,5 @@
 {"at": "2026-12-24T12:58:48Z", "stage": "slide-build", "agent": "engine+deepseek", "calls": 3, "input": 4653, "output": 2503, "status": "ok", "notes": "5 slide(s) written"}
 {"at": "2026-12-24T14:05:49Z", "stage": "slide-build", "agent": "engine+deepseek", "calls": 1, "input": 966, "output": 47, "status": "ok", "notes": "1 slide(s) written"}
 {"at": "2026-12-25T04:11:04Z", "stage": "repair-round", "agent": "engine+deepseek", "calls": 1, "input": 435, "output": 86, "status": "ok", "notes": "slide 5: copy rewritten"}
+{"at": "2026-12-25T04:56:10Z", "stage": "repair-round", "agent": "engine+deepseek", "calls": 1, "input": 448, "output": 89, "status": "left", "notes": "slide 1: the new claim does not fit where the old one stood: at most 3 line(s) of 14 characters, and \u2018Belrise Industries\u2019 has 18"}
+{"at": "2026-12-25T04:56:13Z", "stage": "repair-round-again", "agent": "engine+deepseek", "calls": 1, "input": 178, "output": 93, "status": "left", "notes": "slide 1: the new dek does not fit where the old one stood: at most 2 line(s) of 39 characters, and \u2018Belrise Industries had its best day since listing.\u2019 has 50"}
