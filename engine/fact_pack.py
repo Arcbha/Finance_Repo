@@ -341,7 +341,9 @@ def dated_as(text, source):
         if not want <= have:
             return False
     if years:
-        have = fiscal_years(source)
+        import claims
+        # "the quarter ended 30 September 2026" is of FY27 (E-298)
+        have = fiscal_years(source) | {(y + (m > 3)) % 100 for _, ends in claims.quarters(source) for m, y in ends if y}
         if at:
             have.add((at.year + (at.month > 3)) % 100)
         return years <= have
