@@ -77,11 +77,41 @@ def plan_prompt(root, slug):
 def find(root, name):
     post_cost.ROOT = root
     runs = post_cost.receipts()
+    if ":" in name and name in runs:                    # one named attempt, not the request's newest
+        return name.rsplit(":", 1)[0], runs[name]
     keys = [k for k, r in runs.items() if k.rsplit(":", 1)[0] == name or r.get("slug") == name]
     if keys:
         key = max(keys, key=lambda k: (str(runs[k].get("at", "")), k))
         return key.rsplit(":", 1)[0], runs[key]
     return name, {}
+
+
+def window(root, name):
+    """(after, until) of one named attempt. A parked request retries under its own name (":1", ":2" …) and every attempt's rows carry
+    only the request's name, so the receipts' times tell them apart. A bare request name = all of it."""
+    post_cost.ROOT = root
+    runs, base = post_cost.receipts(), name.rsplit(":", 1)[0]
+    if ":" not in name or name not in runs:
+        return None, None
+    ends = sorted((clock(r["at"]), k) for k, r in runs.items() if k.rsplit(":", 1)[0] == base and r.get("at"))
+    i = next((i for i, (_, k) in enumerate(ends) if k == name), None)
+    if i is None:
+        return None, None
+    return ends[i - 1][0] if i else None, ends[i][0] if i + 1 < len(ends) else None
+
+
+def inside(at, span):
+    """does this moment belong to the attempt? A row with no time counts only for a request that never retried"""
+    after, until = span
+    if after is None and until is None:
+        return True
+    return bool(at) and (after is None or clock(at) > after) and (until is None or clock(at) <= until)
+
+
+def rows_of(root, slug, name):
+    """the step rows one build wrote; name = a request, or one attempt of it"""
+    run, span = name.rsplit(":", 1)[0], window(root, name)
+    return [r for r in jsonl(root / "studio/carousels" / str(slug) / "steps.jsonl") if r.get("run") == run and inside(r.get("at"), span)]
 
 
 def post_of(run, receipt, root):
@@ -96,13 +126,14 @@ def report(name, root=HERE):
     req = post_cost.rj(root / "studio/schedule/build" / f"{run}.json", {})
     slug = post_of(run, receipt, root) or name
     d = root / "studio/carousels" / slug
-    steps = [r for r in jsonl(d / "steps.jsonl") if r.get("run") == run]
+    span, steps = window(root, name), rows_of(root, slug, name)
     out = {s: {"status": "", "seconds": None, "models": {}} for s in STAGES}
 
     def cell(stage, model):
         return out.setdefault(stage, {"status": "", "seconds": None, "models": {}})["models"].setdefault(model, blank(model))
 
-    before = req.get("started")                          # the first stage's clock includes GitHub installing the tools
+    began = span[0].isoformat() if span[0] else req.get("added" if span[1] else "started")      # `started` is the last attempt's
+    before = began                                       # the first stage's clock includes GitHub installing the tools
     for r in steps:
         if r["step"].startswith("controller:"):
             s = out.setdefault(r["step"].split(":", 1)[1], {"status": "", "seconds": None, "models": {}})
@@ -120,13 +151,13 @@ def report(name, root=HERE):
             else:
                 codex_unread += 1
         elif model == "deepseek":
-            deepseek(cell, m, d, run, req.get("started"), receipt.get("at"))
+            deepseek(cell, m, d, run, began, receipt.get("at"), span)
         else:
             stage = {"slide": "art", "cover": "options"}.get(role) if model == "seedream" else ROLES.get(role)
             take(cell(stage or f"other: {role or model}", model), m)
             metered.add((stage, model))
 
-    paid = [c for c in post_cost.rj(d / ".paid-calls.json", {}).values() if c.get("req") == run]
+    paid = [c for c in post_cost.rj(d / ".paid-calls.json", {}).values() if c.get("req") == run and inside(c.get("at"), span)]
     made = {}                                          # calls the step rows know: (stage, model) → count
     for r in steps:
         if not r["step"].startswith("controller:"):
@@ -155,7 +186,7 @@ def report(name, root=HERE):
             row["commands"] = 0                        # the plan call runs without tools
     return {"run": run, "slug": slug, "status": receipt.get("status") or req.get("status"), "stages": out,
             "codex_session_pct": codex_pct, "codex_unread": codex_unread, "receipt": bool(receipt),
-            "reconciled": reconcile(run, root)}
+            "reconciled": reconcile(name if name.startswith(f"{run}:") else run, root)}
 
 
 def reconcile(name, root=HERE):
@@ -163,7 +194,8 @@ def reconcile(name, root=HERE):
     run, receipt = find(root, name)
     slug = post_of(run, receipt, root)
     d = root / "studio/carousels" / slug
-    began = post_cost.rj(root / "studio/schedule/build" / f"{run}.json", {}).get("started")
+    span, req = window(root, name), post_cost.rj(root / "studio/schedule/build" / f"{run}.json", {})
+    began = span[0].isoformat() if span[0] else req.get("added" if span[1] else "started")
     metered, logged = {}, {}
 
     def count(book, key, n=1):
@@ -174,18 +206,17 @@ def reconcile(name, root=HERE):
         for s in (m.get("per_stage") or []) if m.get("model") == "deepseek" else []:
             count(logged, "deepseek", int(s.get("requests_attempted") or s.get("turns") or 0))
     probed = False                                             # the start-up check asks DeepSeek one ~40-token question
-    for r in jsonl(d / "steps.jsonl"):
-        if r.get("run") == run:
-            probed = probed or r.get("step") == "controller:readiness"
-            for c in r.get("calls") or []:
-                if c.get("usd") == 0:                      # a picture found on disk: nothing was asked
-                    continue
-                model = str(c.get("model") or c.get("provider") or "?").replace("claude-", "")
-                count(logged, next((x for x in ("seedream", "seedance") if x in model), model))
+    for r in rows_of(root, slug, name if name.startswith(f"{run}:") else run):
+        probed = probed or r.get("step") == "controller:readiness"
+        for c in r.get("calls") or []:
+            if c.get("usd") == 0:                      # a picture found on disk: nothing was asked
+                continue
+            model = str(c.get("model") or c.get("provider") or "?").replace("claude-", "")
+            count(logged, next((x for x in ("seedream", "seedance") if x in model), model))
     count(logged, "deepseek", sum(1 for c in post_cost.rj(d / ".paid-calls.json", {}).values()
-                                  if c.get("req") == run and c.get("provider") == "deepseek" and str(c.get("step")).startswith("facts")))
+                                  if c.get("req") == run and inside(c.get("at"), span) and c.get("provider") == "deepseek" and str(c.get("step")).startswith("facts")))
     for r in jsonl(d / "stages.jsonl"):
-        if r.get("stage") == "slide-build" and began and receipt.get("at") and clock(began) <= clock(r["at"]) <= clock(receipt["at"]):
+        if r.get("stage") == "slide-build" and r.get("at") and began and receipt.get("at") and clock(began) <= clock(r["at"]) <= clock(receipt["at"]):
             count(logged, "deepseek", int(r.get("calls") or 0))
     out = []
     for k in sorted({k for b in (metered, logged) for k, v in b.items() if v}):
@@ -198,7 +229,7 @@ def reconcile(name, root=HERE):
     return " · ".join(out)
 
 
-def deepseek(cell, m, d, run, start, end):
+def deepseek(cell, m, d, run, start, end, span=(None, None)):
     """the receipt has one DeepSeek row for the whole run: tool-using workers are read off per_stage, facts off its kept reply,
     the slide words off stages.jsonl. What is left goes to the stage whose own record is missing."""
     import edition_budget
@@ -223,7 +254,7 @@ def deepseek(cell, m, d, run, start, end):
                  1, int(s.get("tools") or 0))
     known = set()
     for c in post_cost.rj(d / ".paid-calls.json", {}).values():
-        if c.get("req") == run and c.get("provider") == "deepseek" and str(c.get("step")).startswith("facts"):
+        if c.get("req") == run and inside(c.get("at"), span) and c.get("provider") == "deepseek" and str(c.get("step")).startswith("facts"):
             u = c["reply"].get("usage") if isinstance(c.get("reply"), dict) else None
             if u:
                 known.add("facts")
@@ -231,12 +262,12 @@ def deepseek(cell, m, d, run, start, end):
                                "cached": int(u.get("cache_read_input_tokens") or 0), "output": int(u.get("output_tokens") or 0)}, 1)
     if start and end and "facts" not in known:           # facts' reply was dropped by a later run: the slide rows tell the two apart
         for r in jsonl(d / "stages.jsonl"):
-            if r.get("stage") == "slide-build" and clock(start) <= clock(r["at"]) <= clock(end):
+            if r.get("stage") == "slide-build" and r.get("at") and clock(start) <= clock(r["at"]) <= clock(end):
                 give("slides", {"requests": int(r.get("calls") or 0), "input": int(r.get("input") or 0), "cached": 0,
                                 "output": int(r.get("output") or 0)}, int(r.get("calls") or 0))
                 known.add("slides")
     for r in jsonl(d / "stages.jsonl") if start and end else ():      # a repair's own calls, never the slide words' (2026-12-24)
-        if str(r.get("stage", "")).startswith("repair-round") and clock(start) <= clock(r["at"]) <= clock(end):
+        if str(r.get("stage", "")).startswith("repair-round") and r.get("at") and clock(start) <= clock(r["at"]) <= clock(end):
             give("repair", {"requests": int(r.get("calls") or 0), "input": int(r.get("input") or 0), "cached": 0,
                             "output": int(r.get("output") or 0)}, int(r.get("calls") or 0))
             known.add("repair")
@@ -303,8 +334,8 @@ CARD = (("DeepSeek calls", "deepseek_calls", 5), ("DeepSeek tokens", "deepseek_t
 def stage_rows(root, slug, run):
     """{stage: [its result each time it ran in this build]} off the controller's own rows"""
     out = {}
-    for r in jsonl(root / "studio/carousels" / str(slug) / "steps.jsonl"):
-        if r.get("run") == run and str(r.get("step", "")).startswith("controller:"):
+    for r in rows_of(root, slug, run):
+        if str(r.get("step", "")).startswith("controller:"):
             out.setdefault(r["step"].split(":", 1)[1], []).append(r.get("status") or "")
     return out
 
@@ -357,11 +388,12 @@ def measure(run, root=HERE, got=None):
     """one build as the card's figures; None = nobody recorded it"""
     got = got or report(run, root)
     req = post_cost.rj(root / "studio/schedule/build" / f"{got['run']}.json", {})
-    rows = stage_rows(root, got["slug"], got["run"])
+    name = run if run.startswith(f"{got['run']}:") else got["run"]
+    rows = stage_rows(root, got["slug"], name)
     pairs = [(n, r) for n, s in got["stages"].items() for r in s["models"].values()]
     models = [r for _, r in pairs]
     spent = {n for n, r in pairs if r["model"] not in PICTURES or r["usd"] != 0}
-    dark = steered(find(root, got["run"])[1], rows)
+    dark = steered(find(root, name)[1], stage_rows(root, got["slug"], got["run"]))
     seen = got["receipt"]
     pick = lambda f: [r for r in models if f(r)]  # noqa: E731
     deep, sol = pick(lambda r: r["model"] == "deepseek"), pick(lambda r: r["model"] == "sol")
@@ -369,7 +401,7 @@ def measure(run, root=HERE, got=None):
     n = lambda rs, k: sum(r[k] or 0 for r in rs)  # noqa: E731
     tok = lambda rs: total_or_none(None if r["standing"] == "not recorded" else r["input"] + r["cached"] + r["output"] for r in rs)  # noqa: E731
     minutes = None
-    if req.get("started") and req.get("finished"):
+    if req.get("started") and req.get("finished") and window(root, name)[1] is None:      # the request keeps only its last attempt's end
         minutes = round((clock(req["finished"]) - clock(req["started"])).total_seconds() / 60, 1)
     use = {"deepseek_calls": n(deep, "requests"), "deepseek_tokens": tok(deep), "sol_calls": n(sol, "calls") or (None if dark else 0),
            "opus_calls": n([r for r in claude if r["model"] == "opus"], "calls"),

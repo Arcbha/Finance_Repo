@@ -109,14 +109,14 @@ def test_a_request_that_went_on_after_a_limit_pays_once(root):
     last = max(before["attempts"], key=lambda a: a["usd"].get("total") or 0)["run"]     # the build that bought the pictures ($0.24)
     assert before["lifetime"]["usd"] > 0.2
     for n in (2, 3):
-        book["runs"][last.rsplit(":", 1)[0] + f":{n}"] = {**book["runs"][last], "status": "limited" if n == 2 else "failed"}
+        book["runs"][last.rsplit(":", 1)[0] + f":{n}"] = {**book["runs"][last], "at": f"2026-12-24T0{n + 3}:59:00+05:30", "measurements": [],
+                                                           "status": "limited" if n == 2 else "failed"}      # as saved: a wait bought nothing
     p.write_text(json.dumps(book))
     after = tl.post(MIDDAY, root)
     assert after["lifetime"]["usd"] == before["lifetime"]["usd"]
     mine = [a for a in after["attempts"] if a["request"] == last.rsplit(":", 1)[0]]
     assert [a["kind"] for a in mine][1:] == ["continuation", "continuation"]
     assert [a["waited"] for a in mine][1:] == [True, False]
-    assert sum(1 for a in mine if "counted_in" not in a) == 1
     assert after["lifetime"]["kinds"]["continuation"] == before["lifetime"]["kinds"]["continuation"] + 2
 
 
@@ -124,3 +124,92 @@ def test_first_pass_acceptance_is_read_off_each_build(root):
     t = tl.post(MIDDAY, root)["lifetime"]
     assert t["first_pass"][1] >= t["first_pass"][0] >= 0
     assert t["first_pass_rate"] is None or 0 <= t["first_pass_rate"] <= 1
+
+
+# ---- a parked request retries under its own name (Archit 2026-12-25: $1.22 on the gold-loan post, $0.21 really spent) ----
+
+RUN = "build-20261224-221946-midday-2026-12-17-v2"
+PIC = {"model": "seedream", "role": "cover", "tokens": 8000, "images": 1, "currency": "USD"}
+
+
+def retried(root, spends, slug="midday-2026-12-17-v2"):
+    """one request, one receipt per attempt; spends[i] = the picture dollars attempt i+1 paid itself"""
+    d = root / "studio/carousels" / slug
+    d.mkdir(parents=True, exist_ok=True)
+    (root / "studio/schedule/build").mkdir(parents=True, exist_ok=True)
+    (root / "studio/schedule/build" / f"{RUN}.json").write_text(json.dumps(
+        {"slug": slug, "status": "failed", "added": "2026-12-24T22:00:00+05:30", "started": f"2026-12-24T22:{len(spends)}0:00+05:30",
+         "finished": f"2026-12-24T22:{len(spends)}9:00+05:30"}))
+    rows, book = [], {}
+    for i, usd in enumerate(spends, 1):
+        def row(sec, step, status="done", calls=()):
+            clock = 30 + i * 10
+            rows.append({"at": f"2026-12-24T{16 + clock // 60}:{clock % 60:02d}:{sec:02d}Z", "run": RUN, "step": step, "status": status, "calls": list(calls)})
+        row(5, "controller:readiness")
+        if i == 1:
+            row(10, "controller:facts")
+        if usd:
+            row(20, "cover-options", calls=[{"model": "seedream", "usd": usd, "rc": 0}])
+            row(21, "controller:options")
+            row(30, "review", "failed", [{"model": "claude-sonnet", "role": "cold-reader", "tokens": 1000, "rc": 0},
+                                         {"model": "deepseek", "purpose": "repair", "tokens": 70, "rc": 0}])
+            row(31, "controller:review", "failed")
+        book[f"{RUN}:{i}"] = {"at": f"2026-12-24T22:{i}9:00+05:30", "slug": slug, "status": "limited" if i < len(spends) else "failed",
+                              "measurements": [{**PIC, "spend": usd}, {"model": "sonnet", "role": "cold-reader", "tokens": 1000}] if usd else []}
+    (d / "steps.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    p, had = ledger(root)
+    had["runs"].update(book)
+    p.write_text(json.dumps(had))
+    return slug
+
+
+@pytest.mark.parametrize("spends", [(0, 0, 0, 0, 0.2), (0.2, 0, 0), (0.05, 0, 0.1), (0.2, 0.2), (0.2,)])
+def test_each_attempt_shows_only_its_own_spend(root, spends):
+    """incremental, never the request's running total: two equal purchases are both kept, one purchase is never repeated"""
+    got = tl.post(retried(root, spends), root)
+    assert [a["usd"]["total"] for a in got["attempts"]] == list(spends)
+    paid = sum(bool(x) for x in spends)
+    assert got["lifetime"]["usd"] == pytest.approx(sum(spends))
+    assert got["lifetime"]["reviews"] == [paid, 0] and got["lifetime"]["repair_tokens"] == 70 * paid
+    assert [bool(a["stages"].get("review")) for a in got["attempts"]] == [bool(x) for x in spends]
+
+
+def test_a_retry_is_not_another_fresh_start(root):
+    """the retries read the first attempt's facts row: "since its last fresh start" then lost every token before the last retry"""
+    slug = retried(root, (0.1, 0, 0.1))
+    p, book = ledger(root)
+    book["runs"][f"{RUN}:1"]["measurements"].append({"model": "deepseek", "tokens": 500, "requests": 1, "detail": {"input": 500}})
+    p.write_text(json.dumps(book))
+    (root / "studio/carousels" / slug / ".paid-calls.json").write_text(json.dumps({"a": {
+        "step": "facts", "provider": "deepseek", "req": RUN, "at": "2026-12-24T16:40:08+00:00", "reply": {"usage": {"input_tokens": 500}}}}))
+    got = tl.post(slug, root)
+    assert [a["start"] for a in got["attempts"]] == ["fresh", "resume", "resume"]
+    assert got["since_fresh"]["tokens"] == got["lifetime"]["tokens"] == 2500
+
+
+def test_the_card_counts_one_clock_for_one_request(root):
+    slug = retried(root, (0, 0, 0.1))
+    assert tl.run_report.whole_post(slug, root)["use"]["minutes"] == 9.0
+
+
+def test_a_stage_row_without_a_time_does_not_hide_the_dollars(root):
+    """the 18 and 21 December posts read "stages not read (KeyError)" and their spend left the total"""
+    slug = retried(root, (0.1,))
+    p, book = ledger(root)
+    book["runs"][f"{RUN}:1"]["measurements"].append({"model": "deepseek", "tokens": 10, "requests": 1, "detail": {"input": 10}})
+    p.write_text(json.dumps(book))
+    (root / "studio/carousels" / slug / "stages.jsonl").write_text(json.dumps({"stage": "slide-build", "calls": 1}) + "\n")
+    a = tl.post(slug, root)["attempts"][0]
+    assert not a["unknown"] and a["usd"]["total"] == pytest.approx(0.1, abs=0.001)
+
+
+def test_the_saved_receipts_and_the_ledger_agree_on_every_picture_and_clip():
+    """conservation over the project's real receipts: whatever the providers billed appears once, on one attempt"""
+    runs = post_cost.receipts()
+    billed = lambda r: sum(float(m.get("spend") or 0) for m in r.get("measurements") or [] if m.get("model") in tl.MEDIA)  # noqa: E731
+    wrong = []
+    for key in (k for k, r in runs.items() if k.rsplit(":", 1)[0] + ":2" in runs):
+        a = tl.attempt(key, runs[key], tl.HERE)
+        if a["usd"] and abs(a["usd"]["pictures"] + a["usd"]["video"] - billed(runs[key])) > 0.0002:
+            wrong.append((key, a["usd"], billed(runs[key])))
+    assert not wrong
