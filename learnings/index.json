@@ -5,7 +5,7 @@
   "DEFERRED": 6,
   "IMPLEMENTED": 2,
   "REVIEWED": 1,
-  "SUBMITTED": 1,
+  "SUBMITTED": 2,
   "VERIFIED": 6,
   "WITHDRAWN": 1
  },
@@ -2281,6 +2281,35 @@
      "status": "CLOSED",
      "at": "2026-12-25T21:11:19+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261225-true-facts-about-a-sebi-rule-are-dropped-since-the-owner-of",
+   "title": "True facts about a SEBI rule are dropped since the owner of a figure is read from one article's names",
+   "area": "engine/fig_meaning.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-25T22:20:05+00:00",
+   "updated_at": "2026-12-25T22:20:05+00:00",
+   "revision": 1,
+   "key": "826d244ff652dd9d",
+   "files": {
+    "patches": [
+     "proposed-patches/A2-20261225-true-facts-about-a-sebi-rule-are-dropped-since-the-owner-of/regulator-owner.patch"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-25T22:20:05+00:00",
+     "by": "account-2"
     }
    ]
   }

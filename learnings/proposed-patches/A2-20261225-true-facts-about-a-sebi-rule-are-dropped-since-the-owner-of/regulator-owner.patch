@@ -1,0 +1,58 @@
+diff --git a/engine/fig_meaning.py b/engine/fig_meaning.py
+index bc561ef..1c0efe3 100644
+--- a/engine/fig_meaning.py
++++ b/engine/fig_meaning.py
+@@ -379,6 +379,10 @@ MONTHS_RUN = re.compile(rf"\b(?:{'|'.join(PERIOD_MONTHS)})\s?[-–]\s?(?:{'|'.jo
+ PLACES = {"india", "china", "japan", "switzerland", "russia", "europe", "us", "asia", "asian", "global"}
+ 
+ 
++# "As per the ANI report, the minimum number … is increased": who passes the news on is not whom it is about
++AS_TOLD = re.compile(rf"\b(?:[Aa]s per|[Aa]ccording to|[Cc]iting) (?:the |an? )?[A-Z][\w&-]+ {TELLS}\b")
++
++
+ class Entities:
+     """who one article names, read once from the article itself: a capital counts as a name where a sentence is already running, or where
+     no article of the post writes the word small ("Further, the board …", "Profit after tax …" name nobody). `articles`: the post's other
+@@ -387,6 +391,9 @@ class Entities:
+     def __init__(self, source_text, articles=()):
+         self.small = set(re.findall(r"(?<![\w-])[a-z]{3,}(?![\w-])", "\n".join([source_text, *map(str, articles)])))
+         self.running = {m[1] for m in re.finditer(r"(?<=[a-z,] )([A-Z][a-z]{2,})(?![\w&])", source_text)}
++        # "a preferential issue is over ₹100 crore" beside "(IPO)" and "(QIP)": letters for common words name nobody here either, so the
++        # sentence goes on about Sebi, who made the rule
++        self.letters = {y for t in (source_text, *map(str, articles)) for x in plain_short_forms(t) for y in (x.lower(), x.lower() + "s")}
+         self.text = self.plain(source_text)
+         m = re.match(r"# (\w{3,})\b", self.text)
+         self.matter = m[1].lower() if m and m[1].lower() in self.small and m[1] not in self.running else ""
+@@ -401,7 +408,7 @@ class Entities:
+     def owners(self):
+         """[(sentence, its own names, whom it may go on about)]. A sentence that names nobody, or says "the company" or "its", goes on about
+         the ones just named or the one the article is mostly about ("… followed the company's announcement that it had agreed to buy …")"""
+-        rows = [(x, canon(names(VENUE.sub("", x)), x)) for x in SENTENCE.split(self.text) if x.strip()]
++        rows = [(x, canon(names(AS_TOLD.sub("", VENUE.sub("", x))), x) - self.letters) for x in SENTENCE.split(self.text) if x.strip()]
+         seen = Counter(n for _, own in rows for n in own - PLACES - VENUES)
+         most = max(seen.values(), default=0)
+         about = {n for n, k in seen.items() if k >= max(3, .6 * most)} | (rows[0][1] if self.text.startswith("# ") else set())
+diff --git a/engine/test_owner_holes.py b/engine/test_owner_holes.py
+index 5412ea3..0906443 100644
+--- a/engine/test_owner_holes.py
++++ b/engine/test_owner_holes.py
+@@ -28,3 +28,19 @@ def test_a_name_shared_further_along_does_not_carry_the_figure():
+     src = "# Honasa stake sale\n\nPeak XV Partners and Sequoia Capital are likely to sell a 9.9% stake in Honasa Consumer."
+     assert backs("Peak XV Partners and Sequoia Capital are likely to sell a 9.9% stake in Honasa Consumer.", src)
+     assert not backs("Nasdaq and Sequoia Capital are likely to sell a 9.9% stake in Honasa Consumer.", src)
++
++
++SEBI = ("# SEBI resets SME IPO rules\n\nSEBI has approved a proposal to tighten norms on issue proceeds. It has mandated appointment of a monitoring agency (MA) "
++        "for all issuances. Currently, MAs are only appointed when a fund raise via an initial public offering (IPO), qualified institutional placement (QIP) "
++        "or a preferential issue is over ₹100 crore. "
++        "As per the ANI report, the minimum number of allottees in an SME IPO is increased from 200 to 500.")
++OTHER = "Shares of small and medium enterprise (SME) firms rose."                        # another article of the post spells it out
++
++
++def test_letters_for_common_words_do_not_take_a_rule_from_the_regulator():
++    """premarket-2026-12-22 and premarket-2026-12-23-v9: "IPO", "SME" and the agency that passed it on stood as the owners of SEBI's own limits"""
++    told = lambda fact: fig_meaning.backs(fact, SEBI, fact_pack.NOT_FIGURES, (SEBI, OTHER))  # noqa: E731
++    assert told("SEBI mandated a monitoring agency for all issuances; previously, they were required only for IPOs, QIPs or preferential issues over ₹100 crore.")
++    assert told("SEBI raised the minimum number of allottees in an SME IPO from 200 to 500.")
++    assert not told("SEBI raised the minimum number of allottees in an SME IPO from 200 to 600.")
++    assert not told("Honasa raised the minimum number of allottees in an SME IPO from 200 to 500.")
