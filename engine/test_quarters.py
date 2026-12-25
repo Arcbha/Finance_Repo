@@ -32,6 +32,8 @@ def test_what_is_not_judged():
         assert not claims.quarter(fine, [BELRISE]), fine
     loss = "PhonePe reported a net profit of ₹201 crore in H1FY27, compared with a ₹1,684 crore loss in the same period of the previous financial year."
     assert not claims.quarter("PhonePe lost ₹1,684 crore in H1FY26.", [loss]) and claims.quarter("PhonePe earned ₹201 crore in H1FY26.", [loss])
+    gold = "JPMorgan estimates gold prices could decline around 10% quarter-on-quarter during the December quarter."
+    assert not claims.quarter("Gold could fall around 10% from September quarter levels", [gold]) and claims.quarter("Gold could fall 10% in the March quarter", [gold])
     us = "The US economy grew 4.3% in the third quarter of 2026, matching expectations."
     assert not claims.quarter("US growth was 4.3% in the September quarter.", [us]) and claims.quarter("US growth was 4.3% in the second quarter.", [us])
 

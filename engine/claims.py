@@ -369,11 +369,16 @@ QUARTERS = re.compile(
 OTHER_TIME = re.compile(r"(?i)\b(?:year ago|year earlier|a year before|last year|previous year|previous financial year|year-ago|previous quarter|quarter ago|quarter earlier|preceding quarter|sequential\w*|quarter-on-quarter|same (?:quarter|period))\b")
 
 
+BASE = re.compile(r"(?i)\b(?:from|than|over|against|versus|vs\.?|since|compared (?:with|to))\s+(?:the\s+|its\s+)?$")          # "10% from September quarter levels"
+
+
 def quarters(text):
     """[(part, {(end month, year or None)})]: "Q2 FY27", "the second quarter", "the September 2026 quarter" and "July to September 2026
     quarter" as one thing. India's financial year ends in March; a quarter "of 2026", or one with no year, may be the calendar's"""
     out = []
     for m in QUARTERS.finditer(str(text or "")):
+        if BASE.search(text[:m.start()]):                # what the figure is measured from, not when it was reached
+            continue
         if m["code"] or m["word"]:
             n = int(m["code"][1]) if m["code"] else ORDER[m["word"].lower()]
             half = (m["code"] or m["unit"])[0].lower() == "h"
