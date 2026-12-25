@@ -61,8 +61,10 @@ def test_two_closes_give_no_new_percentage():
 
 def test_a_figure_does_not_pass_to_the_company_with_the_shorter_name():
     profit = "Vedanta Aluminium Metal reported a profit of ₹5,120 crore in the second quarter."
-    pack = [profit, "Vedanta split into four companies in June."]
+    pack = [profit, "Vedanta Aluminium Metal listed in June, after Vedanta's demerger."]
     assert claims.owner("Vedanta earned a profit of ₹5,120 crore.", [profit], pack)
     assert not claims.owner("Vedanta Aluminium Metal earned a profit of ₹5,120 crore.", [profit], pack)
     assert not claims.owner("Vedanta Aluminium earned a profit of ₹5,120 crore.", [profit], pack)
     assert not claims.owner("It earned a profit of ₹5,120 crore.", [profit], pack, "Vedanta Aluminium Metal posts a profit")
+    fact = "Patanjali Foods allocated ₹965 crore for the buyback."
+    assert not claims.owner("Patanjali allocated ₹965 crore.", [fact], [fact, "Patanjali fixed 24 December as the record date."])       # a short form

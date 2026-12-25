@@ -75,7 +75,7 @@ def owner(text, refs, pack_texts, subject=""):
     everything = "\n".join(pack_texts)
     plain = lambda t: fig_meaning.lower_openers(SAYS.sub("", bare(t)), everything)  # noqa: E731
     facts = [(own(fig_meaning.canon(fig_meaning.names(plain(t)), plain(t))), fig_meaning.read(plain(t), NOT_FIGURES)) for t in refs]
-    companies = list(dict.fromkeys(n for t in pack_texts for n in runs(plain(t))))
+    together = [runs(x) for t in pack_texts for x in SENTENCES.split(plain(t))]
     known = own({n for t in pack_texts for r in fig_meaning.read(plain(t), NOT_FIGURES) for n in r["names"]})
     about = own(fig_meaning.canon(fig_meaning.names(subject), subject)) & known
     out = []
@@ -91,8 +91,10 @@ def owner(text, refs, pack_texts, subject=""):
                     continue
                 theirs = own(r["names"]) & known
                 rival = any(mine & r2["names"] and r2["unit"] == r["unit"] and r2["num"] != r["num"] and not theirs & r2["names"] for r2 in figures)
-                if len(me) == 1 and len(it := runs(r["clause"])) == 1 and me[0] in companies and mine & theirs and not same_company(me[0], it[0], loose=True):
-                    found.append(r["clause"][:70])                       # Vedanta Aluminium Metal's figure told as Vedanta's
+                if len(me) == 1 and len(it := runs(r["clause"])) == 1 and mine & theirs and not same_company(me[0], it[0], loose=True) \
+                        and any(me[0] in x and it[0] in x for x in together):
+                    # Vedanta Aluminium Metal's figure told as Vedanta's: a fact that names both shows two companies, not a short form
+                    found.append(r["clause"][:70])
                 elif not theirs or mine & theirs or mine & named and not rival:
                     fine = True
                 else:
