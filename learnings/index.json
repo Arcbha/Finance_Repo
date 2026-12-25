@@ -4,8 +4,8 @@
   "ADAPTED": 1,
   "DEFERRED": 1,
   "IMPLEMENTED": 1,
-  "REVIEWED": 2,
-  "SUBMITTED": 10,
+  "REVIEWED": 3,
+  "SUBMITTED": 9,
   "VERIFIED": 1,
   "WITHDRAWN": 1
  },
@@ -64,7 +64,7 @@
    "title": "A figure the fact spells out cannot pass the plan in words or in digits",
    "area": "engine/editorial_coordinator.py",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -72,7 +72,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T18:27:58+00:00",
-   "updated_at": "2026-12-25T18:27:58+00:00",
+   "updated_at": "2026-12-25T18:40:03+00:00",
    "revision": 1,
    "key": "2a07f9a107923141",
    "files": {
@@ -85,6 +85,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T18:27:58+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-25T18:40:03+00:00",
+     "by": "account-1"
     }
    ]
   },
