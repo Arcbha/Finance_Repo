@@ -15,6 +15,16 @@
    "key": "4fe7d5fe7c09ecba",
    "reason": "Three of its parts were already made; the body and trade-word parts are taken over",
    "finding_commit": "b8a536cf4f71eb3a9db4ca1025471f9dfa8726d4"
+  },
+  {
+   "at": "2026-12-25T19:59:33+00:00",
+   "status": "IMPLEMENTED",
+   "key": "4fe7d5fe7c09ecba",
+   "reason": "Three of its parts were already made; the body and trade-word parts are taken over",
+   "finding_commit": "1767b89d9d95c2b66b32ade433c1eb290b9b3815",
+   "pr": "688",
+   "commit": "af40b05d",
+   "outcome": "Merged in PR 688; paid-build result not measured yet"
   }
  ]
 }

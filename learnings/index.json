@@ -2,10 +2,9 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 2,
-  "ADAPTED": 1,
   "CLOSED": 10,
   "DEFERRED": 4,
-  "IMPLEMENTED": 4,
+  "IMPLEMENTED": 5,
   "REVIEWED": 4,
   "SUBMITTED": 7,
   "WITHDRAWN": 1
@@ -964,15 +963,17 @@
    "title": "Most second planner calls fix faults that code or the slide words call can settle",
    "area": "engine/editorial_coordinator.py",
    "priority": "P1",
-   "status": "ADAPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ADAPTED",
    "reason": "Three of its parts were already made; the body and trade-word parts are taken over",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    688
+   ],
+   "outcome": "Merged in PR 688; paid-build result not measured yet",
    "related": null,
    "submitted_at": "2026-12-25T18:28:01+00:00",
-   "updated_at": "2026-12-25T19:59:30+00:00",
+   "updated_at": "2026-12-25T19:59:33+00:00",
    "revision": 1,
    "key": "4fe7d5fe7c09ecba",
    "files": {
@@ -1000,6 +1001,11 @@
     {
      "status": "ADAPTED",
      "at": "2026-12-25T19:59:30+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-25T19:59:33+00:00",
      "by": "account-1"
     }
    ]
