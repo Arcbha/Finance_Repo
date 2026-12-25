@@ -5,7 +5,7 @@
   "DEFERRED": 1,
   "IMPLEMENTED": 1,
   "REVIEWED": 2,
-  "SUBMITTED": 2
+  "SUBMITTED": 3
  },
  "findings": [
   {
@@ -201,6 +201,41 @@
     {
      "status": "SUBMITTED",
      "at": "2026-12-25T17:55:23+00:00",
+     "by": "account-2"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261225-most-second-planner-calls-fix-faults-that-code-or-the-slide",
+   "title": "Most second planner calls fix faults that code or the slide words call can settle",
+   "area": "engine/editorial_coordinator.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-25T18:28:01+00:00",
+   "updated_at": "2026-12-25T18:28:01+00:00",
+   "revision": 1,
+   "key": "4fe7d5fe7c09ecba",
+   "files": {
+    "patches": [
+     "proposed-patches/A2-20261225-most-second-planner-calls-fix-faults-that-code-or-the-slide/plan-first.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261225-most-second-planner-calls-fix-faults-that-code-or-the-slide/after.txt",
+     "benchmarks/A2-20261225-most-second-planner-calls-fix-faults-that-code-or-the-slide/before.txt",
+     "benchmarks/A2-20261225-most-second-planner-calls-fix-faults-that-code-or-the-slide/replay_plan.py",
+     "benchmarks/A2-20261225-most-second-planner-calls-fix-faults-that-code-or-the-slide/words_after.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-25T18:28:01+00:00",
      "by": "account-2"
     }
    ]

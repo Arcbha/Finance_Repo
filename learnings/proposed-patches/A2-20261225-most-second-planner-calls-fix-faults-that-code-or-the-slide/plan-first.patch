@@ -1,0 +1,215 @@
+diff --git a/engine/editorial_coordinator.py b/engine/editorial_coordinator.py
+index d4f7572..20f4588 100644
+--- a/engine/editorial_coordinator.py
++++ b/engine/editorial_coordinator.py
+@@ -357,6 +357,56 @@ REWORD = ((re.compile(r"a dek sentence of \d+ words|dek \d+ sentences / \d+ word
+           (re.compile(r"[‘“](?P<said>[^’”]{12,})[’”] is a standalone definition"), ""))
+ 
+ 
++BODY_FIELDS = ("rows", "items", "bullets", "copy")
++NOTES = ("house style: ", "clarity: ")
++EMPTY_BODY = re.compile(r"slide \d+: \w+ with \d+ items")
++
++
++def settle_first(plan, problems, n, notes, slug, skeleton):
++    """the first plan's faults that code can settle without choosing a story or a figure → (plan, problems). Each bought a second Sol call
++    on the saved plans of 23 to 25 December: a company with no NSE symbol filed as a stock story; a slide with no body block; a fault that
++    stands in the body alone, which the slide words call writes anew from the same fact under the same rules. A change is kept only when
++    it closes a fault and opens none."""
++    import codex_lean
++    import post_budget
++    if not problems or not codex_lean.on(slug) or not post_budget.phase_on("2_slide_build", slug):
++        return plan, problems
++
++    def attempt(change, unless=lambda p: False):
++        nonlocal plan, problems
++        trial = json.loads(json.dumps(plan))
++        if change(trial) is False:
++            return False
++        now = [p for p in validate(trial, n, notes, slug, skeleton) if not unless(p)]
++        blocking = [p for p in now if not p.startswith(NOTES)]          # a taste note never counts for or against a change
++        fresh = set(blocking) - set(problems)                           # a line's wording hidden behind the fault may show now: the words call's
++        if len(blocking) - len(fresh) >= sum(not p.startswith(NOTES) for p in problems) or not all(any(pat.search(p) for pat, _ in REWORD) for p in fresh):
++            return False
++        plan, problems = trial, now
++        return True
++
++    for k in sorted({int(m[1]) for p in problems if (m := re.match(r"slide (\d+): ", p)) and 1 < int(m[1]) < n}):
++        at = next((i for i, x in enumerate(plan["slides"]) if x.get("n") == k), None)
++        if at is None:
++            continue
++        mine = [p for p in problems if p.startswith(f"slide {k}: ")]
++
++        def one_paragraph(p):
++            p["slides"][at]["block"] = "para"
++
++        def body_to_the_words_call(p):
++            return any([p["slides"][at].pop(f, None) for f in BODY_FIELDS])
++
++        if any("block must be one of" in p for p in mine) and attempt(one_paragraph):
++            print(f"· slide {k}: no body block named, one paragraph")
++        mine = [p for p in problems if p.startswith(f"slide {k}: ")]
++        if mine and attempt(body_to_the_words_call, lambda p: p.startswith(f"slide {k}: ") and bool(EMPTY_BODY.match(p))):
++            print(f"· slide {k}: its body goes to the slide words call, no second plan call: {mine[0][:120]}")
++    if any("no NSE symbol is known" in p for p in problems) and attempt(lambda p: p["deep"].update(lens="sector")):
++        print("· deep: no NSE symbol is known, so the lens is sector")
++    return plan, problems
++
++
+ def left_to_words(plan, problems, slug, n):
+     """the first plan's faults, when every one is wording the slide words call can put right → {slide: {field: [why]}}, else None. In 18 of 19
+     saved builds the first plan bought a second Sol call, 7,400 to 9,700 tokens on 24 December, often for one dek (E-310). A wrong fact, story,
+@@ -382,10 +432,28 @@ def left_to_words(plan, problems, slug, n):
+     return out
+ 
+ 
++EXPLAIN = re.compile(r"\bexplain .+ at first use")
++
++
++def terms_to_words(plan, slug, n):
++    """a trade word no line explains ("A bond yield is the return on a government bond"): the slide words call writes that dek again. Found
++    only after the plan was merged, it bought a second Sol call on postmarket-2026-12-16-v2 (7,251 tokens)"""
++    import codex_lean
++    import edition
++    import post_budget
++    if not codex_lean.on(slug) or not post_budget.phase_on("2_slide_build", slug) or not edition.applies(slug, {}):
++        return
++    for k, term in edition.unexplained(plan["slides"][:n - 1]):
++        s = plan["slides"][k - 1]
++        if k > 1 and s.get("dek") and s.get("cite"):
++            s.setdefault("reword", {}).setdefault("dek", []).append(f"explain {term} at first use, in the sentence that uses it, or write it in plain words")
++            print(f"· slide {k}: {term} is left to the slide words call to explain, no second plan call")
++
++
+ def still_open(slides, problems):
+     """the preflight reads the merged plan again: what it says of a line the words call is about to write is no new fault"""
+     left = {k: s["reword"] for k, s in enumerate(slides, 1) if s.get("reword")}
+-    return [p for p in problems if not ((m := re.search(r"\bslide (\d+): ", p)) and int(m[1]) in left and any(pat.search(p) for pat, _ in REWORD))]
++    return [p for p in problems if not ((m := re.search(r"\bslide (\d+): ", p)) and int(m[1]) in left and (EXPLAIN.search(p) or any(pat.search(p) for pat, _ in REWORD)))]
+ 
+ 
+ def write_digits(plan, notes):
+@@ -792,7 +860,8 @@ def validate(plan, n, notes, slug="", skeleton=None):
+         if st != "confirmed" and figs:
+             out.append(f"slide {k}: fact `{cite}` is {st} in the notes — say what happened, print none of its figures "
+                        f"({', '.join(sorted(figs))})")
+-        extra = nums(shown) - nums(fig_meaning.ranges(in_digits(fact_text(notes, cite)))) - nums(" ".join(s.get("worked") or []))      # claims.set_right() worked it out
++        told = fig_meaning.ranges(in_digits(fact_text(notes, cite)))
++        extra = nums(shown) - nums(told) - nums(edition.in_rupees(told)) - nums(" ".join(s.get("worked") or []))      # claims.set_right() worked it out
+         if extra:
+             out.append(f"slide {k}: numbers not in fact `{cite}`: {sorted(extra)} — print only numbers that fact holds")
+         else:                       # the engine's own copy checks, exactly as the audit runs them (who, dek length, headline, advice)
+@@ -1227,6 +1296,8 @@ def plan_post(slug, *, write=True, context="production", replies=None):
+                 print(f"· put right by code: slide {x.get('n')}: {why}")
+         problems = validate(plan, n, notes, slug, spec.get("slides"))
+         plan, problems = local_repairs(plan, problems, n, notes, slug, spec.get("slides"))
++        if calls == 1:
++            plan, problems = settle_first(plan, problems, n, notes, slug, spec.get("slides"))
+         previous = plan
+         if problems and all(x.startswith("clarity: ") for x in problems):     # a repeated line rides along with a repair the plan
+             for x in problems:                                                 # needs anyway; it never buys a planner call alone
+@@ -1252,6 +1323,8 @@ def plan_post(slug, *, write=True, context="production", replies=None):
+             continue
+         if not write:
+             break
++        if calls == 1:
++            terms_to_words(plan, slug, n)
+         merge(slug, plan, d)
+         for line in preflight.fix(slug):
+             print(f"· preflight fixed {line}")
+@@ -1259,7 +1332,7 @@ def plan_post(slug, *, write=True, context="production", replies=None):
+         every = [f"{g}: {p}" for g, v in found.items() for p in v]
+         LEFT[:] = [p for p in every if BUILDER.search(p)]
+         problems = [p for p in every if not BUILDER.search(p)]
+-        if words:
++        if calls == 1:
+             problems = still_open(plan["slides"], problems)
+         if not problems:
+             break
+diff --git a/engine/test_plan_first_faults.py b/engine/test_plan_first_faults.py
+new file mode 100644
+index 0000000..1fb522c
+--- /dev/null
++++ b/engine/test_plan_first_faults.py
+@@ -0,0 +1,81 @@
++"""The first plan's faults code can settle buy no second planner call. The plans below are cut from saved answers of 25 December. Nothing paid."""
++import json
++
++import pytest
++
++import codex_lean
++import editorial_coordinator as ec
++import post_budget
++
++FACTS = {"F02": "| F02 | The liquidity deficit widened to more than 3 trillion rupees last week. | Investors | S01 | — | OK |",
++         "F04": "| F04 | Carlsberg India's IPO closed on 21 December 2026 at a price band of ₹404-425 per share. | Investors | S01 | — | OK |"}
++
++
++@pytest.fixture(autouse=True)
++def lean(monkeypatch):
++    monkeypatch.setattr(codex_lean, "on", lambda slug: True)
++    monkeypatch.setattr(post_budget, "phase_on", lambda phase, slug: True)
++
++
++def plan(**over):
++    return {"slides": [{"n": 1, "heading": "h", "dek": "d"},
++                       {"n": 2, "cite": "F02", "heading": "RBI faces a shortfall", "dek": "Banks were short by more than ₹3 trillion last week.",
++                        "block": "para", "copy": ["One line."], **over}, {"n": 3, "dek": "end"}],
++            "deep": {"lens": "macro", "dinnerNumber": {"text": "₹3 trillion", "slide": 2}}}
++
++
++def checks(monkeypatch, rule):
++    monkeypatch.setattr(ec, "validate", lambda p, n, notes, slug, skeleton: rule(p))
++    return lambda p: ec.settle_first(p, rule(p), 3, "", "x", None)
++
++
++def block(p):
++    return ["slide 2: block must be one of rows, para"] * (not p["slides"][1].get("block"))
++
++
++def test_a_fault_in_the_body_alone_goes_to_the_slide_words_call(monkeypatch):
++    rule = lambda p: ["slide 2: numbers not in fact `F04`: ['₹425']"] if p["slides"][1].get("copy") else ["slide 2: a dek sentence of 17 words (≤ 16)", "house style: deep: rupeeMaths"]
++    p, left = checks(monkeypatch, rule)(plan(cite="F04", copy=["At the top a share was offered at ₹425."]))
++    assert "copy" not in p["slides"][1] and left[0].startswith("slide 2: a dek sentence")
++    assert ec.left_to_words(p, left[:1], "x", 3) == {2: {"dek": ["a dek sentence of 17 words (≤ 16)"]}}
++
++
++def test_a_change_that_opens_another_fault_is_taken_back(monkeypatch):
++    rule = lambda p: ["slide 2: numbers not in fact `F04`: ['₹425']"] if p["slides"][1].get("copy") else ["slide 2: F04 is already slide 3's fact"]
++    before = plan(cite="F04")
++    p, left = checks(monkeypatch, rule)(before)
++    assert p == before and left == rule(before)
++
++
++def test_a_missing_block_is_a_paragraph_and_an_unlisted_company_is_a_sector_story(monkeypatch):
++    def rule(p):
++        return ["slide 2: block must be one of rows, para"] * (not p["slides"][1].get("block")) + \
++            ["deep: no NSE symbol is known for this subject, so lens is sector or macro"] * (p["deep"]["lens"] == "stock")
++    was = plan()
++    was["slides"][1].pop("block")
++    was["deep"]["lens"] = "stock"
++    p, left = checks(monkeypatch, rule)(was)
++    assert not left and p["slides"][1]["block"] == "para" and p["deep"]["lens"] == "sector"
++
++
++def test_nothing_changes_where_the_words_call_is_off(monkeypatch):
++    monkeypatch.setattr(post_budget, "phase_on", lambda phase, slug: phase != "2_slide_build")
++    before = plan(block="")
++    assert checks(monkeypatch, block)(before) == (before, block(before))
++
++
++def test_a_rupee_sum_is_the_fact_s_whichever_way_it_is_written():
++    import edition
++    told = ec.nums(FACTS["F02"]) | ec.nums(edition.in_rupees(FACTS["F02"]))
++    assert not ec.nums("short by more than ₹3 trillion") - told and ec.nums("short by ₹4 trillion") - told
++
++
++def test_a_term_to_explain_opens_that_dek_and_only_that_dek(monkeypatch):
++    p = plan(dek="A bond yield is the return on a government bond.")
++    ec.terms_to_words(p, "postmarket-2026-12-16-v2", 3)
++    assert list(p["slides"][1]["reword"]) == ["dek"] and "explain bond at first use" in p["slides"][1]["reword"]["dek"][0]
++    said = [f"Edition copy: slide {k}: explain bond at first use" for k in (1, 2)] + ["Edition copy: slide 2: another story"]
++    assert ec.still_open(p["slides"], said) == [said[0], said[2]]
++    q = plan(dek="A bond is a loan to a government.")
++    ec.terms_to_words(q, "postmarket-2026-12-16-v2", 3)
++    assert "reword" not in q["slides"][1]
