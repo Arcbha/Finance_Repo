@@ -1073,6 +1073,13 @@ def cmd_loop(slug, seconds=4.0, fps=25, free_ok=True):
     clear = under <= TYPE_OVER_MOTION and not crossed
     honest = not (new and (window or sliding))
     ok = ok0 and moves and not push_in and progresses and honest and aligned and seamless and lively and clear
+    invents = None
+    if not free:                                 # what the bought take shows that the picture never had: reported, never a stop (E-337)
+        try:
+            import clip_invention
+            invents = (clip_invention.of_poster(d) or {}).get("invents")
+        except Exception as e:  # noqa: BLE001 — a report never costs the loop
+            invents = [f"not read: {type(e).__name__}"]
     (d / "loop.json").write_text(json.dumps({
         "engine": m["engine"], "model": m.get("model_used"), "action": m.get("action"), "peak": round(peak, 3), "mean": round(mean, 3), "frames": n,
         "seconds": seconds, "retrace_ratio": round(retrace, 3), "rect_window": round(rect_fill, 3),
@@ -1080,11 +1087,13 @@ def cmd_loop(slug, seconds=4.0, fps=25, free_ok=True):
         "clip_delta0": None if delta0 is None else round(delta0, 1), "loop": m.get("loop", "cycle"),
         "seam": None if seam is None else round(seam, 2), "alive": round(alive, 3), "type_over_motion": round(under, 3),
         "ghost": stats.get("ghost"), "cross": stats.get("cross"), "line": stats.get("line"), "crossed": crossed, "cut": stats.get("cut"), "cuts_left": stats.get("cuts_left") or [],
-        "unit_seconds": round(n / fps, 2), "ok": ok}) + "\n")
+        "unit_seconds": round(n / fps, 2), "invents": invents, "ok": ok}) + "\n")
     import audit_learn
     audit_learn.after_audit("loop", slug)
     print(f"{'✓' if ok0 else '✗'} {out.relative_to(ROOT)} · {m.get('model_used') or m['engine']} · {n} frames · {seconds:.1f} s · frame 0 vs poster.png Δ {diff:.1f}"
           + ("" if ok0 else " — the loop must open on the finished poster"))
+    if invents is not None:
+        print("· the bought take invents " + ("; ".join(invents) if invents else "nothing the picture lacks (lettering, scenery)") + " · report only")
     if delta0 is not None:
         print(f"{'✓' if aligned else '✗'} {'the free loop' if free else 'Seedance clip'} matches the plate · Δ {delta0:.1f}"
               + ("" if aligned else " — the take reframed or restyled the picture: re-brief (camera locked, style kept) or fall back"))
