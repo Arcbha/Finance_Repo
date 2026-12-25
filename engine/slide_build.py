@@ -140,7 +140,7 @@ def prepared(spec):
         if s.get("type") == "statement" and not s.get("text") and s.get("compose") is not False:
             s["type"] = "clip"
             s.pop("text", None)
-        s["lockedCopy"] = {k: s[k] for k in ("heading", "dek") if s.get(k)}
+        s["lockedCopy"] = {k: s[k] for k in ("heading", "dek") if s.get(k) and k not in (s.get("reword") or {})}      # E-310: the plan left it open
         if s.get("block") in BLOCKS:
             s["blockFixed"] = True
     return True
@@ -174,7 +174,7 @@ def open_slides(spec, nums=None, overwrite=False):
         if not compose.composable(s, n, N) or s.get("type") == "end":
             continue
         unfinished = spec.get("plannedBy") == "editorial-coordinator" and (
-            missing_body(s) or not s.get("layout") or not (s.get("art") or s.get("seedreamAssets")))
+            missing_body(s) or bool(s.get("reword")) or not s.get("layout") or not (s.get("art") or s.get("seedreamAssets")))
         if s.get("heading") and not overwrite and not unfinished:
             continue
         out.append(n)
@@ -630,6 +630,8 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
             target = max(0, remaining - 4)
             row["body_target"] = target
             row["max_words_each_including_figures"] = {str(count): target // count for count in (3, 4, 5)}
+            if s.get("reword"):
+                row["write_this_line_again"] = {k: {"now": s.get(k), "wrong": why} for k, why in s["reword"].items()}
             if told := on_top(s):
                 row["heading_and_dek_print_these_never_in_this_body"] = told
             if told := told_elsewhere(spec, n):
@@ -657,7 +659,9 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
     from editorial_trial import voice_hints
     import edition_clock
     when = edition_clock.line(slug)
-    return (f"{voice_hints()}\nFor keep_verbatim fields, omit heading and dek in your reply. They are locked. Body only: stay below body_target. Count ALL cells including changes. Never repeat the heading or dek. Use a short para for tight space unless the role requires a list. Keep every required story. No numeric prefixes on numbered items.\n"
+    again = ("One exception: a line under write_this_line_again comes back too, new, from the slide's own fact, with what is wrong put right. "
+             if any(sl[n - 1].get("reword") for n in nums) else "")
+    return (f"{voice_hints()}\nFor keep_verbatim fields, omit heading and dek in your reply. They are locked. {again}Body only: stay below body_target. Count ALL cells including changes. Never repeat the heading or dek. Use a short para for tight space unless the role requires a list. Keep every required story. No numeric prefixes on numbered items.\n"
             f"{clear_copy.words_text(spec, nums, pack) if clear else ''}"
             f"{event_words.rules(slug, [x for n in nums for x in event_words.facts_of(spec['slides'][n - 1], pack, False)]) if event_words.on(slug) else ''}"
             f"Post: {spec.get('title') or spec.get('slug')} ({spec.get('kind')}, {spec.get('date')}).\n{when and when + chr(10)}"
@@ -1137,6 +1141,9 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         print(f"· slide {n} could be clearer (not blocking): {' · '.join(ps[:3])}")
     if said:
         (folder(slug) / "copy-answers.json").write_text(json.dumps({"slug": slug, "answers": said, "left": unclear}, indent=1, ensure_ascii=False) + "\n")
+    for n in todo:
+        if n not in fails:
+            spec["slides"][n - 1].pop("reword", None)
     if coordinated and fails:           # the finished slides stay; only the open ones are written again (they were all thrown away, E-153)
         for n in fails:
             print(f"slide {n} as written: {json.dumps(public(spec['slides'][n - 1]), ensure_ascii=False)[:600]}")

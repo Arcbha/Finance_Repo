@@ -2495,3 +2495,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Rule: a cover line is measured in the cover's font over the frame's width, a dek may shrink by a tenth. A full name the desk spells out is written by code when the facts hold it and no other company there starts with that word. A quarter or half year told in its own months is not a lost figure; other months are.
 - A slide that only prints the review's words keeps the sentence on its picture; a look that has lost it is asked for it with the next one.
 - Check: engine/test_repair_round.py, engine/test_post_state.py.
+
+## E-310 · 2026-12-25 · Every plan bought a second Sol call, often for one line
+- Symptom: 18 of 19 saved builds paid the planner twice, 7,400 to 9,700 tokens for each second call on 24 December.
+- Cause: any fault in the first plan went back to Sol, also a dek of 18 words, a dek that repeats its headline or a definition glued to it. The slide words call writes those slides next anyway, but found the headline and dek locked.
+- Rule: when every fault is the wording of a headline or dek on slides 2 to the last but one, the line is left open with its fault named, and the slide words call writes it under the same checks. A wrong fact, story, picture plan, closing line or cover line still goes to the planner.
+- Check: engine/test_plan_wording.py. Replay of six saved first answers from 24 December: three need no second call, one of them already by earlier fixes.
