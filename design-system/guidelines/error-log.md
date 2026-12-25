@@ -2487,3 +2487,11 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: the desk also marks the figure in the old line as wrong, and every marked figure had to leave the slide, whatever the desk's new line said.
 - Rule: a figure stays when the desk's new line keeps it and the fact it names is confirmed and holds it. Without either, it still goes.
 - Check: engine/test_repair_round.py.
+
+## E-309 · 2026-12-25 · Two right corrections refused, and a passed post stopped for a lost sentence
+- Symptom: post-market (test 56) kept "Belrise" on its cover because "Belrise Industries had its best day since listing." had 50 characters where the old line had 39; its picture and clip then waited, since a finding was open. Gold loans (test 54) kept "Q3 FY27" because "October to December" lost the figure 27.
+  Gold loans (test 57) then passed the desk with nothing blocking and still ended as failed: the short second look had dropped the sentence on slide 3's picture that the final record needs.
+- Cause: a cover line was judged by counting letters, not by its width; the figure check read a period code as an amount.
+- Rule: a cover line is measured in the cover's font over the frame's width, a dek may shrink by a tenth. A full name the desk spells out is written by code when the facts hold it and no other company there starts with that word. A quarter or half year told in its own months is not a lost figure; other months are.
+- A slide that only prints the review's words keeps the sentence on its picture; a look that has lost it is asked for it with the next one.
+- Check: engine/test_repair_round.py, engine/test_post_state.py.
