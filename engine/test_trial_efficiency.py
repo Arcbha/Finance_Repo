@@ -63,7 +63,7 @@ def test_planning_reuse_is_exact_and_revalidated(tmp_path, monkeypatch):
         assert record.call_args.args[1].status == "skipped"
         assert buy.call_count == 1
         for f in ("notes.md", "carousel.json"):
-            (d / f).write_text("changed")
+            (d / f).write_text('{"title": "changed"}')
             assert ec.production_plan(slug) == ([], 1)
         prompt.return_value = "new rules"
         assert ec.production_plan(slug) == ([], 1)

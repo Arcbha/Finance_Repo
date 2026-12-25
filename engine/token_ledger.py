@@ -127,6 +127,7 @@ def attempt(key, receipt, root):
         out["unknown"].append("the agent that steered this build")
     out["repair_tokens"] = max(out["repair_tokens"], sum(out["stages"].get("repair", {}).values()))      # the step rows keep no cache reads
     use = got["use"]
+    out["first_pass"] = list(got.get("first_pass") or [0, 0])     # steps that passed on their first answer, of the steps run (E-247)
     out.update(stopped=got["stopped"], began=got["began"], minutes=use["minutes"], commands=use["commands"],
                reused=[s for s, w in got["stages"].items() if w == "reused"],
                usd={"pictures": use["pictures_usd"], "video": use["video_usd"], "total": use["usd"]})
@@ -154,10 +155,40 @@ def sums(rows):
                 stages.setdefault(s, {})[m] = stages.setdefault(s, {}).get(m, 0) + n
     usd = [a["usd"].get("total") for a in rows if a["usd"].get("total") is not None]
     cmds = [a["commands"] for a in rows]
-    return {"attempts": len(rows), "tokens": sum(a["tokens"] for a in rows), "models": models, "stages": stages,
+    fp = [sum((a.get("first_pass") or [0, 0])[i] for a in rows) for i in (0, 1)]
+    kinds = {k: sum(a.get("kind") == k for a in rows) for k in ("fresh", "rework", "continuation")}
+    kinds["wait"] = sum(bool(a.get("waited")) for a in rows)
+    return {"attempts": len(rows), "requests": kinds["fresh"] + kinds["rework"] + sum(a.get("kind") is None for a in rows), "kinds": kinds,
+            "first_pass": fp, "first_pass_rate": round(fp[0] / fp[1], 3) if fp[1] else None,
+            "tokens": sum(a["tokens"] for a in rows), "models": models, "stages": stages,
             "repair_tokens": sum(a["repair_tokens"] for a in rows), "reviews": [sum(a["reviews"][i] for a in rows) for i in (0, 1)], "usd": round(sum(usd), 4),
             "commands": sum(c for c in cmds if c), "commands_unread": sum(c is None for c in cmds),
             "unread": sum(bool(a["unknown"]) for a in rows)}
+
+
+def once_per_request(rows, runs):
+    """a build request that went on after a limit or a provider wait has one receipt per attempt, but its dollars, minutes and commands
+    are read for the whole request (run_report.measure): they were counted on every attempt. The gold-loans request
+    build-20261224-221946 counted its $0.2028 six times (Account 2, 25 Dec; E-247). They now stand once, on the attempt whose receipt
+    holds the pictures or clips (else the request's last attempt); the others are continuations with none. Receipts are not changed.
+    Each attempt also gets its kind: fresh, rework (a later request on saved work) or continuation (the same request again), and
+    `waited` when it ended waiting for a limit or a provider."""
+    groups = {}
+    for a in rows:
+        groups.setdefault(a["run"].rsplit(":", 1)[0], []).append(a)
+    for req, mine in groups.items():
+        bought = [a for a in mine if any(str(m.get("model")) in MEDIA for m in (runs.get(a["run"]) or {}).get("measurements") or [])]
+        keep = (bought or mine)[-1]
+        for i, a in enumerate(mine):
+            a["request"] = req
+            a["kind"] = "continuation" if i else "fresh" if a.get("start") == "fresh" else "rework"
+            a["waited"] = str(a.get("status")) in ("limited", "waiting")
+            if a is not keep:
+                a["usd"] = {k: 0 for k in a.get("usd") or {}}
+                a["minutes"] = 0 if a.get("minutes") is not None else None
+                a["commands"] = 0 if a.get("commands") is not None else None
+                a["first_pass"] = [0, 0]
+                a["counted_in"] = keep["run"]
 
 
 def post(slug, root=HERE, runs=None):
@@ -170,6 +201,7 @@ def post(slug, root=HERE, runs=None):
         rows = [a for a in rows if a["slug"] == slug]
     for a in rows:
         a["start"] = start_of(a)
+    once_per_request(rows, runs)
     first = max((i for i, a in enumerate(rows) if a["start"] == "fresh"), default=0)
     seen = {a["run"].rsplit(":", 1)[0] for a in rows}
     lost = [x["run"] for x in post_cost.unmetered(slug, [a["run"] for a in rows])
@@ -230,9 +262,10 @@ def streak(posts):
 
 def slim(got):
     """what the dashboard needs: small enough to load on a phone"""
-    keep = ("run", "at", "status", "start", "stopped", "tokens", "stages", "repair_tokens", "reviews", "minutes", "engine", "unknown")
+    keep = ("run", "at", "status", "start", "kind", "waited", "first_pass", "stopped", "tokens", "stages", "repair_tokens", "reviews", "minutes", "engine", "unknown",
+            "counted_in")
     for p in got["posts"]:
-        p["attempts"] = [{**{k: a[k] for k in keep if a[k] not in (None, "", [], {})}, "usd": a["usd"].get("total")} for a in p["attempts"]]
+        p["attempts"] = [{**{k: a.get(k) for k in keep if a.get(k) not in (None, "", [], {})}, "usd": a["usd"].get("total")} for a in p["attempts"]]
     return got
 
 
@@ -243,7 +276,12 @@ def save(root=HERE):
 
 
 def table(t, title):
-    out = [f"{title}: {t['attempts']} attempt(s) · {t['tokens']:,} model tokens · ${t['usd']:.3f}", "",
+    k = t.get("kinds") or {}
+    fp = t.get("first_pass") or [0, 0]
+    out = [f"{title}: {t['attempts']} attempt(s) · {t['tokens']:,} model tokens · ${t['usd']:.3f}",
+           f"Builds: {k.get('fresh', 0)} fresh · {k.get('rework', 0)} rework · {k.get('continuation', 0)} continuation(s) of the same request · "
+           f"{k.get('wait', 0)} ended waiting for a limit or provider · first-pass acceptance {fp[0]} of {fp[1]} steps"
+           + (f" ({t['first_pass_rate']:.0%})" if t.get("first_pass_rate") is not None else ""), "",
            "| Model | Tokens | Target | New input | Cache write | Cache read | Output | Requests |", "|---|---|---|---|---|---|---|---|"]
     for m in sorted({*t["models"], *(k for k in TARGET if k != "total")}):
         r = t["models"].get(m) or dict.fromkeys(("tokens", "requests", *KINDS), 0)
@@ -263,7 +301,7 @@ def lines(got):
            "| Attempt | Engine | Start | Ended | Tokens | DeepSeek | Sol | Opus | Sonnet | $ |", "|---|---|---|---|---|---|---|---|---|---|"]
     for a in got["attempts"]:
         n = lambda m: f"{a['models'].get(m, {}).get('tokens', 0):,}"  # noqa: E731,B023
-        out.append(f"| {a['run']} | {a['engine'] or '?'} | {a['start']}{' test' if a['test'] else ''}, {a['path']} | {a['status']}"
+        out.append(f"| {a['run']} | {a['engine'] or '?'} | {a.get('kind') or a['start']}{' test' if a['test'] else ''}, {a['path']} | {a['status']}"
                    f"{' at ' + a['stopped'] if a['stopped'] else ''} | {a['tokens']:,}{' +?' if a['unknown'] else ''} | {n('deepseek')} | {n('sol')} | "
                    f"{n('opus')} | {n('sonnet')} | {a['usd'].get('total') if a['usd'].get('total') is not None else '?'} |")
     out += ["", *table(got["lifetime"], "Whole post")]

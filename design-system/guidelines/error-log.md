@@ -2524,6 +2524,10 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Rule: "per cent" is %. "It" is the company before it. A fact without a figure may be found with the headline's words, and its years must stand in the same passage.
 - Check: engine/test_fig_meaning.py, engine/test_trial_facts.py.
 
+## E-245 · 2026-12-25 · Account 2's package, patches 01–05 (facts and audit receipts)
+- Symptom (reproduced on main by the package's own tests, offline): the audit said "two named sources" of facts resting on one article (A1); an index close beside a second date went unchecked (A2, S&P 500 7,174.92 intraday for 7,196.60 on 18-v2); a figure passed under another company's name (A3: 343 of 1,209 altered facts accepted, 142 with the patch); a wrong day or financial year passed (A4: 27 of 37 and 9 of 10, then 6 and 1); a cut-off facts answer stopped every retry (A5).
+- Cause: the source columns read by position with a `who` column first; every date in a sentence taken for the close; a name shared anywhere in the article carried a figure; dates stripped before figures were compared; the whole answer parsed or nothing.
+- Rule: carousel.named_sources, second_source reads the close's own clause, fig_meaning.subject_near (title or 600 letters around the figure), fact_pack.dated_as (HOLD date_not_in_source), fact_pack.facts_in keeps whole facts. Tests: test_source_count, test_close_second_date, test_owner_holes, test_fact_dates, test_facts_in. Watch HOLD and DROPPED counts in the first three builds (03 and 04 are stricter).
 ## E-246 · 2026-12-25 · A failed enrolment let a daily post fall to the old planner path
 - Symptom (from reading the code, Account 2's simplification audit S2; never seen live): studio_run.sh turned any enrol.py error into a warning; the post was then missing from controller.trial_slugs and the old planner path (over 100M tokens a finished post) ran.
 - Rule: enrol.py exits 2 for a carousel edition it could not enrol; studio_run.sh retries once and then stops the build with the reason (Retry after the routing file is fixed). Other slugs keep the warning. Tests: test_early_checks (enrol exit codes, the shell stop before the market gate).
@@ -2533,6 +2537,11 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Rule: a figure stays when the desk's new line keeps it and the fact it names is confirmed and holds it. Without either, it still goes.
 - Check: engine/test_repair_round.py.
 
+## E-247 · 2026-12-25 · One build request's spend counted on every continuation
+- Symptom: the gold-loans test (build-20261224-221946, midday-2026-12-17-v2) showed $1.22 in studio/post-tokens.json; its receipts hold $0.2026 once. Account 2 found the $0.2028 six times. Across 45 posts the ledger said $25.62 where it should say $23.62 (7 posts).
+- Cause: token_ledger.attempt() read dollars, minutes and commands per request (run_report.measure), and a request that went on after a limit has one receipt per attempt, so each attempt carried the request's whole spend. run_report.whole_post added the request's clock once per attempt too.
+- Rule: a request's dollars, minutes and commands stand once, on the attempt holding its pictures or clips (else its last); the others say `counted_in`. Receipts are never changed. Every attempt is labelled fresh, rework or continuation, and `waited` when it ended on a limit or provider wait. First-pass acceptance (steps passed on their first answer, of steps run) is read off each build and summed per post.
+- Check: engine/test_token_ledger.py (pays once, first pass).
 ## E-309 · 2026-12-25 · Two right corrections refused, and a passed post stopped for a lost sentence
 - Symptom: post-market (test 56) kept "Belrise" on its cover because "Belrise Industries had its best day since listing." had 50 characters where the old line had 39; its picture and clip then waited, since a finding was open. Gold loans (test 54) kept "Q3 FY27" because "October to December" lost the figure 27.
   Gold loans (test 57) then passed the desk with nothing blocking and still ended as failed: the short second look had dropped the sentence on slide 3's picture that the final record needs.
@@ -2540,3 +2549,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Rule: a cover line is measured in the cover's font over the frame's width, a dek may shrink by a tenth. A full name the desk spells out is written by code when the facts hold it and no other company there starts with that word. A quarter or half year told in its own months is not a lost figure; other months are.
 - A slide that only prints the review's words keeps the sentence on its picture; a look that has lost it is asked for it with the next one.
 - Check: engine/test_repair_round.py, engine/test_post_state.py.
+
+## E-310 · 2026-12-25 · Every plan bought a second Sol call, often for one line
+- Symptom: 18 of 19 saved builds paid the planner twice, 7,400 to 9,700 tokens for each second call on 24 December.
+- Cause: any fault in the first plan went back to Sol, also a dek of 18 words, a dek that repeats its headline or a definition glued to it. The slide words call writes those slides next anyway, but found the headline and dek locked.
+- Rule: when every fault is the wording of a headline or dek on slides 2 to the last but one, the line is left open with its fault named, and the slide words call writes it under the same checks. A wrong fact, story, picture plan, closing line or cover line still goes to the planner.
+- Check: engine/test_plan_wording.py. Replay of six saved first answers from 24 December: three need no second call, one of them already by earlier fixes.
