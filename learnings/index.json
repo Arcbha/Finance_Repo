@@ -1,12 +1,12 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 3,
+  "ACCEPTED": 4,
   "ADAPTED": 1,
   "CLOSED": 18,
   "DEFERRED": 6,
   "IMPLEMENTED": 7,
-  "REVIEWED": 2,
+  "REVIEWED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -849,15 +849,15 @@
    "title": "Code can leave a table without an amount, and nothing sees a length of time told twice",
    "area": "engine/slide_build.py",
    "priority": "P2",
-   "status": "REVIEWED",
+   "status": "ACCEPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ACCEPTED",
+   "reason": "The patch was read and applied unchanged",
    "prs": [],
    "outcome": null,
    "related": "A2-20261225-the-length-correction-strips-the-explanations-that-the-first",
    "submitted_at": "2026-12-25T20:17:29+00:00",
-   "updated_at": "2026-12-25T20:28:15+00:00",
+   "updated_at": "2026-12-25T20:51:46+00:00",
    "revision": 1,
    "key": "75ce332f6974edc9",
    "files": {
@@ -879,6 +879,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-25T20:28:15+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ACCEPTED",
+     "at": "2026-12-25T20:51:46+00:00",
      "by": "account-1"
     }
    ]
