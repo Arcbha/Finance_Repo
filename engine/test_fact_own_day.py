@@ -178,3 +178,24 @@ def test_a_rumour_a_denial_or_a_refusal_is_no_approval(line):
     head = "# Cement merger news\n2026-12-20T11:51:16+05:30\n\n"
     assert not fact_pack.stated(fact, head + line + ".")
     assert fact_pack.stated(fact, head + fact + ".")
+
+
+def test_a_replacement_keeps_the_facts_own_date():
+    """"Banks must repay the money to the RBI on 18 January 2027" became the article's sentence on what a repo auction is, with no date in it"""
+    import fact_pack
+    source = ("# RBI to inject cash\n2026-12-20T20:50:52+05:30\n\nThe funds will remain available to banks for 28 days, with repayment due on January 18, 2027, "
+              "according to the RBI. A Variable Rate Repo (VRR) auction is a mechanism through which the RBI lends money to banks for a specified period "
+              "to meet their short-term cash requirements.\n")
+    got = fact_pack.check([{"id": "F01", "text": "Banks must repay the money to the RBI on 18 January 2027", "sources": ["S01"]}], {"S01": source},
+                          single_source=True, dates=True)[0]
+    assert "mechanism" not in got["text"]
+
+
+def test_a_close_sentence_may_still_stand_in_without_the_date():
+    """three true facts of saved posts were lost when every replacement had to carry the fact's date or its "tier-1" """
+    import fact_pack
+    line = ("The markets regulator will examine whether fund managers who bought shares of Sagar Defence Engineering in the unlisted market complied with "
+            "mutual fund regulations, following media reports flagging potential conflicts of interest.")
+    fact = ("Sebi will examine whether fund managers who bought Sagar Defence Engineering unlisted shares complied with mutual fund regulations, "
+            "as stated at its board meeting on 22 Dec 2026.")
+    assert fact_pack.own_words(fact, "# Sebi looks at funds\n2026-12-22\n\n" + line, []) == line
