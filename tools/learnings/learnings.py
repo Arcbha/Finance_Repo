@@ -38,7 +38,7 @@ FROM = {                                                        # status: the st
     **{j: ("SUBMITTED", "REVIEWED", "REOPENED", *JUDGED) for j in JUDGED},
     "IMPLEMENTED": ("ACCEPTED", "ADAPTED", "IMPLEMENTED"),       # again: a later measured outcome
     "VERIFIED": ("IMPLEMENTED",),
-    "CLOSED": ("VERIFIED", "REJECTED", "ACCEPTED"),              # ACCEPTED: advice with nothing to build, closed by Account 1 only
+    "CLOSED": ("VERIFIED", "REJECTED", "ACCEPTED", "CLOSED"),    # ACCEPTED: advice with nothing to build. CLOSED again: a later measured outcome
     "REOPENED": ("IMPLEMENTED", "VERIFIED", "CLOSED"),
 }
 A1_STATUS, A2_STATUS = ("REVIEWED", *JUDGED, "IMPLEMENTED", "CLOSED"), ("VERIFIED", "REOPENED")
@@ -484,6 +484,8 @@ def decide(fid, key, new, reason, **more):
             last = events(top, fid)[-1]
             if new == "REVIEWED" == last["status"] and not needs_look(top, fid):
                 raise Refused(f"{fid} is already being looked at: {last['reason']}")
+            if new == "CLOSED" == last["status"] and not more.get("outcome"):
+                raise Refused(f"{fid} is closed already; only a measured --outcome is added to it")
         return add(top, "decisions", fid, new, key=key, reason=reason, finding_commit=git(top, "log", "-1", "--format=%H").stdout.strip(), **more)
     return write("account-1", change, f"{new} {fid}")
 

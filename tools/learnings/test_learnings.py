@@ -156,6 +156,10 @@ def test_the_whole_life_of_a_finding_and_a_regression(branch):
     assert L.check(fresh(branch))["settle"] == 1 and L.tidy() == [fid] and L.tidy() == []
     row = json.loads((fresh(branch) / "learnings/index.json").read_text())["findings"][0]
     assert [e["status"] for e in row["events"]] == ["SUBMITTED", "REVIEWED", "ACCEPTED", "IMPLEMENTED", "VERIFIED", "CLOSED"]
+    with pytest.raises(L.Refused, match="closed already"):
+        L.decide(fid, key, "CLOSED", "said again")
+    L.decide(fid, key, "CLOSED", "first paid build", outcome="one payment, post finished")
+    assert L.status(fresh(branch) / "learnings", fid) == "CLOSED" and not L.check(fresh(branch))["look"] and L.tidy() == []
     assert (row["status"], row["owner"], row["decision"], row["prs"], row["priority"]) == ("CLOSED", None, "ACCEPTED", [701], "P1")
     with pytest.raises(L.Refused, match="not judged before"):
         L.verify(fid, "REOPENED", "aaaaaaa", "it pays twice again in build 90")
