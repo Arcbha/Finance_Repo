@@ -285,6 +285,7 @@ DATE = re.compile(r"\b(?:(\d{1,2})(?:st|nd|rd|th)?\s+(Jan|Feb|Mar|Apr|May|Jun|Ju
 
 WEEK = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 MONTHS = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
+MONTH_NAMES = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
 NUMERIC_DATE = re.compile(r"\b(\d{1,2})[/.-](\d{1,2})[/.-](?:20)?\d{2}\b|\b20\d{2}-(\d{2})-(\d{2})\b")
 WEEKDAY = re.compile(r"\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?:day|sday|nesday|rsday|urday)?,?\s+(?:(\d{1,2})(?:st|nd|rd|th)?\s+(" + MONTH + r")|(" + MONTH
                      + r")\s+(\d{1,2})),?(?:\s+(20\d{2}))?\b", re.I)
@@ -385,6 +386,85 @@ def same_days(text, part, at):
         have = have | {(d.day, MONTHS[d.month - 1]) for k in range(-6, 1) for d in [date.fromordinal(at.toordinal() + k)] if WEEK[d.weekday()] in low}
     years = set(re.findall(r"\b(?:19|20)\d\d\b", text)) - set(re.findall(r"\b(?:19|20)\d\d\b", part)) - ({str(at.year)} if at else set())
     return days_in(text) <= have and not years
+
+
+TRADED = re.compile(r"(?i)\b(?:clos(?:e|ed|es|ing)|ended|settled|finished|opened|traded|rose|fell|gain(?:ed|s)|lost|slipped|jumped|dropped|declined|advanced|climbed|slid|surged|"
+                    r"weakened|strengthened|appreciated|depreciated)\b")
+INDIAN = re.compile(r"\b(?i:rupee|nifty|sensex|bse|nse|dalal street)\b|₹|\bRs\b")
+MARKET = re.compile(r"(?i)\b(?:rupee|nifty|sensex|shares?|stocks?|scrip|index|indices|markets?|futures|gold|silver|brent|crude|nasdaq|dow|s&p 500|nikkei|kospi)\b|₹")
+TRADE_DAY = re.compile(r"\b(?:(?P<w>Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day(?:,? (?:(?P<d>\d{1,2}) (?P<m>" + MONTH + r")(?:,? (?P<y>20\d\d))?))?|(?P<d2>\d{1,2}) (?P<m2>" + MONTH
+                       + r")(?:,? (?P<y2>20\d\d))?)\b(?! (?:quarter|year|results?|high|low|peak|meeting|expiry|contract|(?:of )?(?:last|next) week))"
+                       r"(?!['’]s (?!clos|session|trad|level|price|fall|rise|gain|loss|rally|sell|slide|drop|jump|high|low))")
+NOT_TRADED = re.compile(r"(?i)\b(?:will|would|could|may|to|is|are|was|were|be|remain\w*|stay\w*|kept) (?:be |remain |stay )?clos(?:e|ed)\b(?! (?:at|higher|lower|up|down|above|below))")
+OTHER_DAY = re.compile(r"(?i)(?:\blast|\bprevious|\bnext|\bcoming|\bquarter|\byear|\bmonths?|\bhalf|\bby|\buntil|\bsince|\bfrom|\bperiod)(?: (?:ended|ending|to|on|the week's?))*\s*$")
+_CUT = r"\b(?:after|before|while|but|whereas|ahead of|amid|as|and|against|following|when|with|for|which|who|whose)\b"
+CLAUSE = re.compile(rf"(?:{_CUT})?(?:(?!{_CUT})(?:[^.;\n]|\.(?=\d)))+", re.I)
+SPECIAL = re.compile(r"(?i)\bmuhurat|\bspecial (?:live )?(?:trading )?session|\bbudget day")
+
+
+def last_shut(source):
+    """the last session that was over when the article came out, by the trading calendar; None while a session ran or without a time"""
+    import market_gate
+    m = re.match(r"(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})", source.partition("\n")[2]) if source.startswith("# ") else None
+    if not m:
+        return None
+    day, minute = date.fromisoformat(m[1]), int(m[2]) * 60 + int(m[3])
+    if market_gate.market_day(day) and minute >= 15 * 60 + 30:
+        return day
+    return market_gate.previous_market_day(day) if not market_gate.market_day(day) or minute < 9 * 60 + 15 else None
+
+
+def session_day(text, source):
+    """a price can only close, open or move on a day the market traded. "The rupee closed at 92.93 on Friday", printed on Thursday 24 December
+    before a Friday holiday, passed because the article says so (Account 2, E-324) → (the text, with the day put right where the calendar
+    shows which session was meant; what is wrong when it does not)"""
+    import market_gate
+    at = published(source)
+    if not at or SPECIAL.search(text):
+        return text, ""
+    printed, meant, out, end = days_in(source.split("\n", 2)[-1]), last_shut(source), "", 0
+    for part in CLAUSE.finditer(text):
+        said = part[0]                                    # one clause: "lifts on 29 December, after the stock gained 420%" dates no price
+        if not (TRADED.search(said) and MARKET.search(text)) or NOT_TRADED.search(said):
+            continue
+        for m in TRADE_DAY.finditer(said):
+            if OTHER_DAY.search(said[:m.start()]):
+                continue
+            d, mon, y = m["d"] or m["d2"], m["m"] or m["m2"], m["y"] or m["y2"]
+            ahead = False
+            if d:
+                try:
+                    day = date(int(y or at.year), MONTHS.index(mon[:3].lower()) + 1, int(d))
+                except ValueError:
+                    continue
+                if not y and (day - at).days > 180:
+                    day = day.replace(year=day.year - 1)
+                own = (day.day, MONTHS[day.month - 1]) in printed          # the article prints that very date
+            else:
+                want = next(i for i, w in enumerate(WEEK) if w.startswith(m["w"].lower()))
+                day, own = date.fromordinal(at.toordinal() - (at.weekday() - want) % 7), False
+            if not own and 4 <= (at - day).days <= 7:
+                # nobody writes "on Friday" on a Thursday for a day six days ago. The day after the article is what was typed: shut, so no close
+                after = date.fromordinal(day.toordinal() + 7)
+                ahead = (after - at).days <= 1
+                if not ahead:
+                    continue
+                shut = True
+                clear = not market_gate.market_day(after)
+            else:
+                shut = day > at or day.weekday() > 4 or bool(INDIAN.search(said)) and not market_gate.market_day(day)
+                clear = not own
+            if not shut:
+                continue
+            name = f"{(m['w'] + 'day ') if m['w'] else ''}{f'{d} {mon}' if d else ''}".strip()
+            if not (clear and meant and (at - meant).days <= 4):
+                return text, f"a price on {name}: the market did not trade that day, or the article came out before it"
+            right = WEEK[meant.weekday()].capitalize() if m["w"] else ""
+            if d:
+                right += (", " if right else "") + f"{meant.day} {MONTH_NAMES[meant.month - 1]}" + (f" {meant.year}" if y else "")
+            out += text[end:part.start() + m.start()] + right
+            end = part.start() + m.end()
+    return out + text[end:], ""
 
 
 MAYBE = re.compile(r"\b(?:may|might|could|would|likely|possibl[ey]|expect\w*|estimat\w*|plan(?:s|ned|ning)?|propos\w+|reportedly|allege\w*|if|consider\w*|discuss\w*|"
@@ -596,6 +676,18 @@ def check(facts, texts, single_source=False, dates=False):
             r.update(asked=r["text"], text=got[0], figures=sorted("".join(x) for x in norm_figs(got[0])), verified_in=[got[1]], status="OK", reason="own_words")
             for k in ("why", "background", "compare"):         # they explained the wording that is gone
                 r.pop(k, None)
+    for r in out:
+        src = [texts[s] for s in dict.fromkeys([*r["verified_in"], *r["cited"]]) if s in texts]
+        if r["status"] != "OK" or not src:
+            continue
+        read = [session_day(r["text"], s) for s in src]
+        if all(why for _, why in read):                    # no source of the row was written when that day had been traded
+            r.update(status="HOLD", reason="market_shut", note=read[0][1])
+        elif r["text"] not in (told := [x for x, why in read if not why]):
+            r.update(asked=r.get("asked", r["text"]), text=told[0])
+        for k in ("why", "background", "compare"):
+            if isinstance(r.get(k), str) and (x := session_day(r[k], src[0])) != (r[k], ""):
+                r.pop(k) if x[1] else r.update({k: x[0]})
     import claims
     return own_prices(claims.right_quarter(out, texts))
 

@@ -86,6 +86,8 @@ CASES = {
     "R68": "a true sentence is not held over the article's own date, and the approval a sale waits for stays a fact",
     "R69": "a figure code worked out from two prices is not refused by the plan check",
     "R70": "a kind of business, an unnamed business and a range are read for what they are, so a true plan passes",
+    "R71": "code's record-date wording keeps the company and the affected group of the sentence it replaces",
+    "R72": "a price on a day the market was shut is put on the session that was meant, or held",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -174,6 +176,10 @@ KNOWN = {
     "R69": ["test_claims.py::test_a_figure_code_worked_out_passes_the_plan_check"],
     "R70": ["test_claims.py::test_a_kind_of_business_is_no_company", "test_claims.py::test_a_business_the_line_leaves_unnamed_keeps_its_figure",
             "test_claims.py::test_a_range_reads_the_same_in_the_plan_and_in_its_fact"],
+    "R71": ["test_event_words.py::test_the_record_date_wording_keeps_its_subject", "test_event_words.py::test_the_record_date_wording_keeps_the_affected_group",
+            "test_event_words.py::test_an_oil_companys_own_rise_is_no_guess"],
+    "R72": ["test_session_day.py::test_a_close_on_a_holiday_gets_the_session_that_was_meant", "test_session_day.py::test_a_day_the_calendar_cannot_settle_is_held",
+            "test_session_day.py::test_the_fact_table_prints_the_right_day", "test_session_day.py::test_a_true_day_and_any_other_date_stay"],
 }
 
 

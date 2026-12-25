@@ -81,3 +81,43 @@ def test_a_repair_answer_is_put_right_before_it_is_judged(monkeypatch):
     note, why = rr.one_answer(spec, 2, [rr.finding("copy", "the line says nothing new", 2)], {"copy": ["The offer price is higher than today's close."]},
                               {"F1": {"text": "The offer price is above the close.", "status": "OK"}}, None)
     assert not why and spec["slides"][1]["copy"] == ["The offer price is higher than Tuesday's close."]
+
+
+RECORD = ["Indian Oil set 30 December as the record date for its dividend"]
+
+
+def test_the_record_date_wording_keeps_its_subject():
+    """"Indian Oil shareholders must hold by 30 December" was printed as "Indian Oil the record date is 30 December" (E-323)"""
+    import event_words
+    said = lambda x: event_words.fix(x, "premarket-2026-12-28", RECORD)  # noqa: E731
+    for old, new in (
+        ("To get ₹3, Indian Oil shareholders must hold the share by 30 December.", "To get ₹3, the record date for Indian Oil shareholders is 30 December."),
+        ("Shareholders of Indian Oil must hold the shares by 30 December to get the dividend.", "The record date for shareholders of Indian Oil to get the dividend is 30 December."),
+        ("HDFC Bank's investors should buy the stock by 30 December, analysts say.", "The record date for HDFC Bank's investors is 30 December, analysts say."),
+        ("You must hold Indian Oil shares by 30 December.", "The record date for Indian Oil shares is 30 December."),
+        ("So shareholders need to hold the stock by 30 December.", "So the record date is 30 December."),
+        ("All eligible shareholders must hold by 30 December.", "The record date is 30 December."),
+    ):
+        assert said(old) == new
+    # a clause code can't read whole stays as it is, and the writer is told
+    for x in ("Investors who want the dividend must own the shares by 30 December.", "The company says holders must own it by 30 December.",
+              "Shareholders must hold by 30 December and wait."):
+        assert said(x) == x and event_words.check([x], "premarket-2026-12-28", RECORD)
+
+
+def test_the_record_date_wording_keeps_the_affected_group():
+    """code's own correction took the group off the slide, and the plan was sent back for it (Account 2, rehearsal of 28 December)"""
+    import event_words
+    pack = {"F01": {"text": "Vedanta Aluminium Metal will buy back shares, with a record date of 29 December"}}
+    for k, v in (("dek", "Vedanta Aluminium Metal shareholders must hold by 29 December."), ("copy", ["Shareholders must hold by 29 December."])):
+        s = {"who": "Vedanta Aluminium Metal shareholders", "heading": "Vedanta Aluminium Metal will spend ₹3,400 crore", "cite": "F01", k: v}
+        event_words.apply([s], "premarket-2026-12-28", pack)
+        assert "The record date for Vedanta Aluminium Metal shareholders is 29 December." in (s[k] if k == "dek" else s[k][0])
+
+
+def test_an_oil_companys_own_rise_is_no_guess():
+    import event_words
+    said = lambda x: event_words.fix(x, "premarket-2026-12-28", [])  # noqa: E731
+    for x in ("Indian Oil raises pump prices.", "Oil India cuts costs."):
+        assert said(x) == x and not event_words.check([x], "premarket-2026-12-28", [])
+    assert said("Costly Brent crude hits margins.") == "Costly Brent crude could hit margins."

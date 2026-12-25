@@ -481,7 +481,7 @@ RECORD = re.compile(r"(?i)\b(?:best|worst|biggest|largest|highest|lowest|first|s
 DATED = r"\b(?: (?:in|on) (?:\d{1,2} )?" + MON + r"(?: \d{1,2}\b,?)?(?: 20\d\d)?)?"
 LISTED = re.compile(r"(?i)\bsince (?:(?:its|the|their) )?(?:(?:stock |market |trading )?(?:listing|debut|ipo)|it (?:listed|debuted))" + DATED + r"|\bfrom (?:its|the|their) (?:listing|debut)(?:[- ]day)? price\b")   # "33% below its debut price" is left to the writer
 
-BUYERS = re.compile(rf"(?i)(?:\bon \d{{1,2}} {MON}(?: 20\d\d)?, )?\b(shareholders|investors|holders) who bought (?:in |at |on )?(?:the |its )?(?:listing|ipo|debut){DATED} (are|were) (down|up) (\d[\d.]*%)")
+BUYERS = re.compile(rf"(?i)(?:\bon \d{{1,2}} {MON}(?: 20\d\d)?, )?((?-i:(?:[A-Z][\w&.'’-]* )*))\b(shareholders|investors|holders) who bought (?:in |at |on )?(?:the |its )?(?:listing|ipo|debut){DATED} (are|were) (down|up) (\d[\d.]*%)")
 
 WHO_BOUGHT = re.compile(r"(?i)\b(shareholders|investors|holders) who bought (?:in |at |on )?(?:the |its )?(?:listing|ipo|debut)\b.*")
 
@@ -513,7 +513,8 @@ def right_span(text, refs):
     buyers a loss no fact gives them: "For shareholders, the stock was down 33% this year"."""
     def buyers(m):
         first = "For" if not text[:m.start()].strip() or text[:m.start()].rstrip()[-1] in ".!?" else "for"
-        return f"{first} {m[1].lower()}, the stock {'is' if m[2].lower() == 'are' else 'was'} {m[3].lower()} {m[4]} this year"
+        whose = f"{m[1]}{m[2].lower()}" if m[1] else m[2].lower()       # "Vedanta shareholders who bought …" keeps its company (E-323)
+        return f"{first} {whose}, the stock {'is' if m[3].lower() == 'are' else 'was'} {m[4].lower()} {m[5]} this year"
     text = text if isinstance(text, str) else ""
     new = BUYERS.sub(buyers, LISTED.sub("this year", text))
     wrong = lambda x: span(x, refs) or fig_meaning.moved_day(x, refs)  # noqa: E731
