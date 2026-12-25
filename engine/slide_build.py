@@ -168,6 +168,9 @@ def prepared(spec):
     return True
 
 
+DATE = re.compile(r"(?i)\b(?:\d{1,2} )?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?: \d{1,2}\b)?(?:,? 20\d\d)?")
+
+
 def rows_or_line(s, pack):
     """a table the plan asked for when the fact's figures already stand in the locked heading and dek has nothing left to print: the
     writer filled it with "Index trackers · large estimated" (test 48, E-267). One line of text then. → True when changed"""
@@ -178,8 +181,10 @@ def rows_or_line(s, pack):
     top = " ".join(str(x) for x in s["lockedCopy"].values()).replace("*", "")
     if not facts or len(set(editorial.figures(facts)) - set(editorial.figures(top))) >= 2:
         return False
-    if len([r for r in s.get("rows") or [] if isinstance(r, dict) and r.get("name") and r.get("value")]) >= 2:
-        return False                            # the plan wrote its own table: it stands in when the writer's keeps failing (E-260)
+    own = [r for r in s.get("rows") or [] if isinstance(r, dict) and r.get("name") and r.get("value")]
+    if len(own) >= 2 and any(re.search(r"\d", re.sub(DATE, "", str(r["value"]))) for r in own):
+        return False                            # the plan wrote its own table: it stands in when the writer's keeps failing (E-260). One of
+                                                # words and dates alone ("Payment: Cash") confused the reader in all three posts that had it
     s["block"] = "para"
     s.pop("rows", None)
     return True
@@ -668,6 +673,10 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
                 row["trim_at_least"] = max(row["trim_at_least"], body_words(s) - BODY_WORDS + 2 if body_words(s) > BODY_WORDS else 0)
             if s.get("lockedCopy"):
                 row["body_target"] = max(0, row["remaining_body_words"] - 4)
+            if (keep := must_stay(s)) and any(TOO_LONG.search(x) for x in fails.get(n) or []):
+                row["must_stay_in_the_body"] = keep
+                if (top := row.get("body_target") or 0) >= 12:
+                    row["body_words_at_least"] = top * 2 // 3
         want.append(row)
     used = {c for n in nums for c in cites(sl[n - 1])}
     clear = clear_copy.on(slug)
@@ -691,6 +700,28 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
             "Return the JSON object now.")
 
 
+KEEP = ("A slide with must_stay_in_the_body was right and only too long. Shorten the sentences around those words: every one of them comes back, "
+        "with its explanation, and the body keeps at least body_words_at_least words. A body cut down to fragments is a fault too.\n")
+
+
+def must_stay(s):
+    """what a reader needs of a body that is only too long: its spelled-out abbreviations, its lengths of time and the line that says what a
+    trade word is. Told the limit alone, the writer cut 46 words to 18 and "variable-rate repo (VRR)", "over the past two weeks" and
+    "certificates of deposit" went: the first paid review asked for all three (evening-2026-12-21-v5, E-400)"""
+    import editorial
+    key = {"bullets": "bullets", "numbered": "items", "rows": "rows"}.get(s.get("block"), "copy")
+    lines = [x if isinstance(x, str) else " ".join(str(v) for v in x.values() if isinstance(v, str)) for x in s.get(key) or [] if isinstance(x, (str, dict))]
+    text = " . ".join(lines)
+    out = [m[0].strip() for m in re.finditer(r"(?:\b[\w-]+ ){1,4}\([A-Z][A-Za-z]{1,5}\)", text)]
+    out += [say for say in clear_copy.spans(text).values()]
+    terms = json.loads((ROOT / "studio/glossary.json").read_text())["terms"]
+    for line in (x for l in lines for x in re.split(r"(?<=[.!?])\s+", l)):
+        if any(re.search(rf"(?i)\b{re.escape(t)}s? (?:(?:is|are|means?) (?!\S*\d)|{editorial.DOES})", line) for t in terms) or \
+                len(line.split()) >= 6 and re.match(r"(?:An? )?[\w-]+(?: [\w-]+){0,2} (?:is|are|means) (?:an? |money |what )(?!\S*\d)", line):
+            out.append(f"the meaning told in “{line}”")
+    return list(dict.fromkeys(out))[:5]
+
+
 def fix_request(spec, nums, table, want, slug, clear):
     """a correction asks for the wrong words alone. The first request went out again whole, and the picture, its prompt, the layout and
     five answers came back for every slide: the corrections of premarket-2026-12-24 took 9,300 of its 15,300 tokens (E-214)"""
@@ -701,6 +732,7 @@ def fix_request(spec, nums, table, want, slug, clear):
             "`bullets`, `items` or `rows`, always the whole body), and `kicker`, `heading` or `dek` when a fix names it. Leave out every other field "
             "and any `answers`: they stay as they are.\nWhat stands in keep_verbatim is locked. The figures and lines of heading and dek never come "
             "back in the body. Count every word of the body: stay at or below body_target.\n"
+            f"{KEEP if any('must_stay_in_the_body' in r for r in want) else ''}"
             f"{terms}{event_words.rules(slug, [x for n in nums for x in event_words.facts_of(spec['slides'][n - 1], {}, False)]) if event_words.on(slug) else ''}"
             f"{when and when + chr(10)}Fact table:\n{json.dumps(table, ensure_ascii=False, indent=0)}\n\n"
             f"Slides to fix:\n{json.dumps(want, ensure_ascii=False, indent=0)}\n\nVisual brief: unchanged.\n"
@@ -950,6 +982,16 @@ def may_go(before, gone, after):
     return bool(LEVEL_WORD.search(before) and re.match(r"(?:of [^,.;\d]*)?,? ?(?:above|below)\b", after))
 
 
+def other_figure(value, top):
+    """"6.7 trillion rupees ($72.6 billion)" under a heading that says 6.7 trillion → "$72.6 billion"; "" when the value has no such second figure"""
+    import editorial
+    m = re.fullmatch(r"([^()]+?) \(([^()]*\d[^()]*)\)", value.strip())
+    if not m:
+        return ""
+    a, b = (set(editorial.figures(x)) for x in m.groups())
+    return m[2] if a & top and b and not b & top else ""
+
+
 def heading_echo(s):
     """a body line that repeats the heading's or dek's figure loses that figure (test 21, third try, 2026-12-24: five DeepSeek rounds
     wrote "to $3,706.70 per ounce" under the heading "Spot gold climbs to $3,706.70 per ounce" and the slides stage stopped, E-182).
@@ -959,7 +1001,15 @@ def heading_echo(s):
     out, kept = [], []
     rows = s.get("rows") if s.get("block") == "rows" and isinstance(s.get("rows"), list) else []
     for r in [r for r in rows if isinstance(r, dict) and not r.get("change") and top & set(editorial.figures(str(r.get("value") or "")))]:
-        if len(s["rows"]) > 2 and len(str(r.get("name") or "").split()) + len(str(r["value"]).split()) >= 4:       # "Drop in points · 349.60"
+        # a row with another figure keeps that one, and the last amount of a table and a step of a scale ("Up to ₹2.5 lakh · 85%") never go: "6.7 trillion rupees ($72.6 billion)" left
+        # with its row, and "Certificates · maturing" and "Paying · bank treasuries" were printed alone (evening-2026-12-21-v5)
+        if left := other_figure(str(r["value"]), top):
+            out.append(f"row “{r.get('name')} {r['value']}” → {left}")
+            r["value"] = left
+            continue
+        rest = [x for x in s["rows"] if x is not r and isinstance(x, dict)]
+        if any(re.search(r"\d", str(x.get("value") or "")) for x in rest) and not re.search(r"\d", str(r.get("name") or "")) and \
+                len(s["rows"]) > 2 and len(str(r.get("name") or "").split()) + len(str(r["value"]).split()) >= 4:       # "Drop in points · 349.60"
             s["rows"] = [x for x in s["rows"] if x is not r]
             out.append(f"row “{r.get('name')} {r['value']}”")
     if not top or not isinstance(s.get("copy"), list):

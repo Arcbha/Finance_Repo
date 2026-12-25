@@ -351,8 +351,11 @@ def told_once(slides, pack):
     """two facts can carry one cause ("weak gold prices weigh on growth, NIM and asset quality"; "… on loan growth"): the first slide that
     tells it keeps it. Offered to both, the second was asked for a new line twice and turned it round (test 50, E-259) → the pack"""
     pack, seen = dict(pack), []
+    told = {k: c for s in slides[1:-1] for c in cited(s) for k in spans((pack.get(c) or {}).get("text"))}
     for s in slides[1:-1]:
         for c in cited(s):
+            if any(told.get(k, c) != c for k in spans((pack.get(c) or {}).get("compare"))):      # another slide's fact gives that length of time
+                pack[c] = {k: v for k, v in pack[c].items() if k != "compare"}
             why = (pack.get(c) or {}).get("why")
             has = topic(TELLS.sub(" ", why or ""))
             if why and any(c != k and len(has & w) >= max(4, 0.5 * min(len(has), len(w))) for k, w in seen):
@@ -360,6 +363,38 @@ def told_once(slides, pack):
             elif why:
                 seen.append((c, has))
     return pack
+
+
+COUNT = {w: str(i) for i, w in enumerate("one two three four five six seven eight nine ten eleven twelve".split(), 1)}
+SPAN = re.compile(rf"(?i)\b(\d+|{'|'.join(COUNT)})(?:(?:-?(?:day|week|month|year)s?)?(?:-? (?:to|or|and) |[-–])(\d+|{'|'.join(COUNT)}))?[- ](day|week|month|year)s?\b(?![- ](?:high|low|old)\b)")
+
+
+def spans(text):
+    """the lengths of time a text gives → {(("14", "28"), "day"): "14 and 28 days"}. "10-year" names a bond, so a lone N-year is none"""
+    out = {}
+    for m in SPAN.finditer(str(text or "")):
+        ns = tuple(COUNT.get(x.lower(), x) for x in m.groups()[:2] if x)
+        if len(ns) > 1 or not re.search(r"(?i)-year$", m[0]):
+            out[ns, m[3].lower()] = m[0]
+    return out
+
+
+def spans_twice(slides, pack):
+    """a length of time told on two story slides: the slide whose own fact does not give it, else the later one, leaves it out. The figure
+    rules skip small counts, and the first reader of evening-2026-12-21-v5 raised "14 and 28 days" and "two- or three-month" on slides 4 and 5"""
+    seen, out = {}, {}
+    for n, s in enumerate(slides[1:], 2):
+        for k, say in spans(" . ".join(lines(s))).items():
+            seen.setdefault(k, []).append((n, say))
+    for k, at in seen.items():
+        if len(at) < 2:
+            continue
+        own = [n for n, _ in at if any(k in spans((pack.get(c) or {}).get("text")) for c in cited(slides[n - 1]))]
+        home = (own or [at[0][0]])[0]
+        for n, say in at:
+            if n != home:
+                out.setdefault(n, []).append(f"“{say}” is told on slide {home} too: leave it there and tell this slide's own fact")
+    return out
 
 
 def one(n, s, pack):
@@ -406,7 +441,7 @@ def read(slides, pack=None, nums=None, slug=""):
     """everything the checks find on the story slides → {n: [problem]}; the last slide is the follow slide"""
     pack, last = pack or {}, len(slides)
     out = {}
-    for found in (repeats(slides[:-1]), unexplained(slides[:-1])):
+    for found in (repeats(slides[:-1]), unexplained(slides[:-1]), spans_twice(slides[:-1], pack)):
         for n, p in found.items():
             out.setdefault(n, []).extend(p)
     import event_words                             # wording of a buyback date, a close, a cost …; code has put right what it can by now
