@@ -23,7 +23,7 @@ Findings are named `A2-…`, assignments `A1-…`. Account 1 alone changes produ
 | SUBMITTED | Account 2, `submit` (again when a finding not yet implemented gets new evidence) | all fields and sections |
 | REVIEWED | Account 1, `decide` | the thread that has it; lapses after 24 hours |
 | ACCEPTED, ADAPTED, DEFERRED, REJECTED | Account 1, `decide` | a reason |
-| IMPLEMENTED | Account 1, `decide` | the merged pull request |
+| IMPLEMENTED | Account 1, `decide` | the merged pull request, or a commit on main when a scheduled merge had none |
 | VERIFIED | Account 2, `verify --result pass` | the commit of main it was checked on, and what was seen |
 | CLOSED | the check, by rule, or Account 1 | VERIFIED, or REJECTED for a week without new evidence. Account 1 closes accepted advice that needs no change to the code |
 | REOPENED | Account 2, `verify --result fail` or `reopen` | new evidence, from a commit of main not judged before |
