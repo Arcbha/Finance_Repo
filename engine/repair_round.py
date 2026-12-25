@@ -709,7 +709,7 @@ def review_findings(d, spec, export=""):
                                                    and str(desk.get("voice", "")).upper().startswith("PASS")):
             out.append(finding("plan", f"desk: no PASS and no fix named: {desk.get('why', '')}"))
     out += [finding("facts", g) for g in cold_read.money_gate(Path(d).name)]
-    return out
+    return replaced_not_explained(d, spec, out)
 
 
 # ---- the fixes
@@ -971,7 +971,7 @@ def request(spec, per_slide, pack, cover=None, again=None):
     rows = []
     for n, found in sorted(per_slide.items()):
         s = spec["slides"][n - 1]
-        what = [in_plain_words(f["what"]) for f in found]
+        what = [f["what"] if f.get("worn") else in_plain_words(f["what"]) for f in found]
         if n > 1:
             what = desk_settled(what, s, found, pack)
         else:
@@ -1200,6 +1200,54 @@ def desk_settled(what, s, found, pack):
     return out
 
 
+WORN = 3                                     # versions of one slide's line the reader could not follow: after them it is replaced
+
+
+def worn(d):
+    """{slide: the lines of it the reader failed, each once}, from the post's own record. Vedanta's slide 5
+    defined "small investor" in seven ways, each raising the next question, over eleven looks (midday-2026-12-19-v2, E-347)"""
+    try:
+        rows = [json.loads(x) for x in (Path(d) / "steps.jsonl").read_text().splitlines() if x.strip()]
+    except (OSError, ValueError):
+        return {}
+    seen = {}
+    for r in rows:
+        for p in (r.get("problems") or []) if r.get("step") == "review" else []:
+            if m := re.match(r"slide (\d+): ‘([^’]+)", str(p)):
+                lines = seen.setdefault(int(m[1]), [])
+                if m[2].strip() not in lines:
+                    lines.append(m[2].strip())
+    return {n: lines for n, lines in seen.items() if n > 1}
+
+
+def versions(line, lines):
+    """the failed lines that say what this one says: two words of substance or figures in common, this one among them"""
+    of = lambda x: set(re.findall(r"[a-z]{4,}|\d[\d.,]*\d|\d", str(x).lower())) - {"that", "this", "with", "from", "their", "which", "have", "share", "shares"}  # noqa: E731
+    return [x for x in lines if len(of(x) & of(line)) >= 2]
+
+
+def replaced_not_explained(d, spec, found):
+    """a finding on a line that keeps failing asks for another point instead of another explanation, and its figure may go with it"""
+    old = worn(d)
+    for f in found:
+        n = f["slide"]
+        if n not in old or f["owner"] != "copy" or not f["what"].startswith("reader: “"):
+            continue
+        s = spec["slides"][n - 1]
+        line = f["what"][len("reader: “"):].split("”")[0]
+        body = json.dumps(s.get(BODY.get(s.get("block"), "copy")) or "", ensure_ascii=False)
+        if repair.flat(line) not in repair.flat(body):
+            continue                                # the headline and the dek carry the slide: only a body line gives way
+        failed = versions(line, old[n])
+        if len(failed) < WORN:
+            continue
+        f["what"] = (f"{f['what']} [{len(failed)} versions of this line failed. Do not explain it again: leave out its term and its definition, "
+                     "and give the body one other point of this slide's facts in everyday words]")
+        f["drop"] = sorted({*f["drop"], *(repair.numbers(line) - repair.numbers([s.get("heading"), s.get("dek")]))})
+        f["worn"] = True
+    return found
+
+
 def finished_words(d, spec):
     """the finished words the review itself wrote → {slide: patch}: desk fixes first, then its help for the reader's confusions"""
     desk = read(Path(d) / "cold-read.json").get("desk")
@@ -1272,7 +1320,9 @@ def print_reviewer_words(d, spec, per_slide):
             follow_fields(s, late)
             notes[n] = "the follow slide prints the review's own line"
             whole.add(n)
-        patch = {k: v for k, v in patch.items() if v != s.get(k)}
+        # the review's next explanation of a line that keeps failing would be the next question: the writer replaces it (E-347)
+        given_up = any(f.get("worn") for f in per_slide.get(n, []))
+        patch = {k: v for k, v in patch.items() if v != s.get(k) and not (given_up and k == BODY.get(s.get("block"), "copy"))}
         if not patch:
             continue
         after = {**printed(s), **patch}

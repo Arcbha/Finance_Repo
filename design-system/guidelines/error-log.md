@@ -2772,3 +2772,8 @@ look A was all that was left.
 - Symptom: Vedanta (midday-2026-12-19-v2) finished needs-repair although the review had written both open lines. The table entry "Stock joining FTSE indices" was dropped, because a repair could change a row's name only. The explanation of face value made slide 5 one word too long, and code cut exactly that sentence off again. Both counted as fixed; two looks (about 20,700 tokens) judged the same words.
 - Rule: a repair that leaves the printed words as they were is refused and goes to the writer with the reason. A table entry without a figure may be reworded; one with a figure stays the fact's.
 - Check: engine/test_repair_round.py (`test_words_cut_back_to_the_old_ones_are_no_repair`, `test_a_table_entry_in_words_can_be_said_more_clearly_and_a_figure_stays_the_facts`).
+
+## E-347 · 2026-12-25 · Seven definitions of one word, eleven looks
+- Symptom: Vedanta's slide 5 (midday-2026-12-19-v2) defined "small investor" by authorised share capital, then share capital, then face value. Every definition used a term the reader did not know, and every look asked for the next one.
+- Rule: when three versions of a body line have failed the reader, the writer is asked for another point of the slide's facts in everyday words, without the term, its definition or its figure. The review's next explanation of it is not printed.
+- Check: engine/test_repair_round.py (`test_a_line_that_failed_three_times_is_replaced_and_not_explained_again`).

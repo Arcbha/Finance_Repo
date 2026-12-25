@@ -1584,3 +1584,21 @@ def test_a_table_entry_in_words_can_be_said_more_clearly_and_a_figure_stays_the_
     clean, why = repair.check_patch(s, {"rows": new}, [])
     assert not why and clean["rows"] == [{"name": "Trigger", "value": "Stock joining FTSE indices", "tone": "flat"}, {"name": "Gold price", "value": "₹1,26,494"}]
     assert repair.check_patch(s, {"rows": [{"name": "Trigger", "value": "up 40% soon"}, new[1]]}, [])[0]["rows"][0]["value"] == "Shares in index"
+
+
+def test_a_line_that_failed_three_times_is_replaced_and_not_explained_again(post, own):
+    """seven definitions of "small investor", eleven looks (midday-2026-12-19-v2, E-347)"""
+    line = words(post)[1]["copy"][0]                                # "Your slice of the company gets smaller."
+    log = lambda *said: (post.d / "steps.jsonl").write_text("".join(json.dumps(  # noqa: E731
+        {"step": "review", "problems": [f"slide 2: ‘{x}’ — what does it mean?"]}, ensure_ascii=False) + "\n" for x in said))
+    asked = lambda: next(f for f in rr.review_findings(post.d, json.loads((post.d / "carousel.json").read_text())) if f["slide"] == 2)  # noqa: E731
+    rec = lambda: read(post, score=3, confusions=[{"slide": 2, "line": line, "why": "what slice?"}],  # noqa: E731
+                       desk={"verdict": "PASS", "fixes": [], "figures": [], "clearer": [{"slide": 2, "set": {"body": ["Your slice is your share of the company."]}}]})
+    rec()
+    log(line, "Trading opened on Monday.", "The board met in the city.", line)       # other lines of the slide, and the same look twice
+    assert not asked().get("worn")
+    log("Your slice is a part of the company.", "Each slice of the company shrinks.", line)
+    assert asked()["worn"] and "leave out its term" in asked()["what"]
+    post.answer = {"2": {"set": {"copy": ["The money goes to the company."]}}}
+    rr.after_failure(SLUG, "review")
+    assert post.asked and words(post)[1]["copy"] != ["Your slice is your share of the company."]       # not the next explanation
