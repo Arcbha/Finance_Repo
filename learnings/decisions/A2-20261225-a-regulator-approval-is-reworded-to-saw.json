@@ -1,0 +1,13 @@
+{
+ "finding": "A2-20261225-a-regulator-approval-is-reworded-to-saw",
+ "history": [
+  {
+   "at": "2026-12-25T17:59:38+00:00",
+   "status": "REVIEWED",
+   "key": "5d48a92511d79791",
+   "reason": "Being fixed in the thread: Cut midday and evening post costs",
+   "finding_commit": "65202e5a58887da8c86d6ad27a356392a466c57a",
+   "reproduced": "yes, on main 288d2650 with our own lines: 'The regulator saw the share sale', 'has saw the share sale'"
+  }
+ ]
+}

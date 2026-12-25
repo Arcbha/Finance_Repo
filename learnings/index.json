@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "totals": {
-  "REVIEWED": 1,
-  "SUBMITTED": 3
+  "REVIEWED": 2,
+  "SUBMITTED": 2
  },
  "findings": [
   {
@@ -42,7 +42,7 @@
    "title": "A regulator approval is reworded to saw",
    "area": "engine/claims.py",
    "priority": "P0",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -50,7 +50,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T17:58:35+00:00",
-   "updated_at": "2026-12-25T17:58:35+00:00",
+   "updated_at": "2026-12-25T17:59:38+00:00",
    "revision": 1,
    "key": "5d48a92511d79791",
    "files": {
@@ -66,6 +66,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T17:58:35+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-25T17:59:38+00:00",
+     "by": "account-1"
     }
    ]
   },
