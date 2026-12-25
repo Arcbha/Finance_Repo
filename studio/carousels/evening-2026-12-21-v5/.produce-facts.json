@@ -1,0 +1,27 @@
+{
+  "step": "facts",
+  "status": "failed",
+  "problems": [
+    "fresh sources: 1 of 1 link(s) read",
+    "5 fact(s): 4 OK · 0 HOLD · 1 dropped · 1 DeepSeek call (826 in, 581 out) → facts.json, facts.md",
+    "Fact pack drafted 5 rows but only 4 are printed in a fetched article (used as printed, attributed to it) (studio/carousels/evening-2026-12-21-v5/facts.md). Run ONE facts stage of at most 10 calls that fills the gap from those articles and writes notes.md; then use the article's figure or a reserve story, never a longer search."
+  ],
+  "calls": [
+    {
+      "model": "deepseek",
+      "seconds": 4.9,
+      "rc": 3
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/subject.json": "c64fc46f9d4ec9020bb1e97b1b24a93671b753e9de48ac357050bb90a5f04667"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/facts.json": "cd5e8b7752f2215386dbb3693e0359da157d6299c1a17631fa08fd8a9c131470",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/notes.md": null,
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/subject.json": "c64fc46f9d4ec9020bb1e97b1b24a93671b753e9de48ac357050bb90a5f04667"
+  },
+  "at": "2026-12-25T15:57:58+00:00",
+  "req": "build-20261225-210350-evening-2026-12-21-v5",
+  "attempt": "51810276942.1"
+}

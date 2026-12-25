@@ -1,0 +1,113 @@
+{
+ "slug": "evening-2026-12-21-v5",
+ "at": "2026-12-25T21:27:58",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "Certificates of deposit worth 6.7 trillion rupees ($72.6 billion) are due to mature between December 21 and March 31.",
+   "who": "Bank treasuries and retail depositors tracking bank funding costs",
+   "sources": [
+    "S01"
+   ],
+   "why": "Heavy bulk deposit maturities fall in a period when cash conditions typically tighten.",
+   "compare": "Maturities due over the December-to-March window.",
+   "figures": [
+    "6.7",
+    "72.6billion"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "India's banking-system liquidity deficit widened to more than 3 trillion rupees last week, reaching levels last seen nearly three years back.",
+   "who": "Banks, borrowers and investors watching system cash",
+   "sources": [
+    "S01"
+   ],
+   "why": "Robust credit growth plus recent tax outflows and subdued government spending drained cash.",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  },
+  {
+   "id": "F03",
+   "text": "The RBI has injected nearly 5 trillion rupees through longer-term 14-day and 28-day variable-rate repo operations over the past two weeks.",
+   "who": "Bank treasuries managing year-end funding",
+   "sources": [
+    "S01"
+   ],
+   "why": "The RBI acted to help banks absorb tax-related outflows.",
+   "compare": "Injections made over the past two weeks.",
+   "figures": [
+    "14",
+    "28"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F04",
+   "text": "The RBI plans to prioritise VRRs of varying maturities over other tools to manage upcoming CD redemptions, a person familiar with the central bank's thinking said.",
+   "who": "Bank treasuries planning their refinancing",
+   "sources": [
+    "S01"
+   ],
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "own_words",
+   "asked": "The RBI plans to prioritise variable-rate repo operations of varying maturities over other tools to manage upcoming CD redemptions."
+  },
+  {
+   "id": "F05",
+   "text": "The RBI has held several one-on-one discussions with lenders, mainly state-run banks, over the past few days on tight liquidity conditions and plans to roll over maturing certificates of deposit.",
+   "who": "Treasury officials at state-run banks",
+   "sources": [
+    "S01"
+   ],
+   "why": "The central bank acted amid concerns that maturing bulk deposits could strain liquidity.",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  }
+ ],
+ "usage": {
+  "input_tokens": 826,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 581,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}
