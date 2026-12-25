@@ -2633,6 +2633,7 @@ look A was all that was left.
 - Symptom: November's inflation was put down to December's oil prices; Lupin's sale got "Lupin agreed to divest its Brazilian arm" as its own reason, and a slide then wrote "The buyer is a subsidiary, so Lupin agreed to divest". A deal also carried the article's own day as the day it was agreed.
 - Cause: a why was kept once the article held its words anywhere. Nobody asked whether the article gives it as the reason for this fact.
 - Rule: a why stays only when its passage speaks of the fact and joins the two (`clear_copy.gives_reason`). Otherwise it is background, and a why that says the fact again goes. Saved packs pass the same check when the words are written. A deal keeps no date its article does not print.
+- The final review was told every why is verified (E-306). It now hears that a why was found near the fact and has to be able to be its cause.
 - Check: engine/test_assurance.py. On the saved posts 21 whys changed place or went.
 
 ## E-317 · 2026-12-25 · Lupin's third run paid for the cover call before its words were checked

@@ -85,3 +85,16 @@ def test_the_words_step_asks_what_the_dry_run_would_refuse():
     import slide_build
     code = inspect.getsource(slide_build.check_all)
     assert "group_named" in code and "claims.stronger" in code and "advice or certainty" in code
+
+
+def test_the_reviewer_is_not_told_a_nearby_line_is_the_cause(monkeypatch):
+    import cold_read
+    import fact_pack
+    page = ("# Prices and oil\n2026-12-21\n\nRetail inflation accelerated to 6.17% in November. Vegetables cost far more than a year ago. The index covers food and fuel. "
+            "Elevated oil prices renewed concerns over the import bill on Monday.")
+    row = {"id": "F01", "text": "Retail inflation accelerated to 6.17% in November", "status": "OK", "verified_in": ["S01"],
+           "why": "Elevated oil prices renewed concerns over the import bill"}
+    monkeypatch.setattr(clear_copy, "on", lambda slug: True)
+    monkeypatch.setattr(clear_copy, "pack_rows", lambda slug: [row])
+    monkeypatch.setattr(fact_pack, "source_texts", lambda slug: {"S01": page})
+    assert [x.strip().split(":")[0] for x in cold_read.desk_context("x")["F01"]] == ["background"]
