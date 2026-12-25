@@ -14,6 +14,16 @@
    "key": "5ed1afc2b8299f50",
    "reason": "Taken as sent",
    "finding_commit": "bb2c53f0d56f6a2033748787b72e956c4eb6cc51"
+  },
+  {
+   "at": "2026-12-25T19:59:22+00:00",
+   "status": "IMPLEMENTED",
+   "key": "5ed1afc2b8299f50",
+   "reason": "Taken as sent",
+   "finding_commit": "56be45f96249edb16c0ca7e16dce7e3e39b88380",
+   "pr": "688",
+   "commit": "af40b05d",
+   "outcome": "Merged in PR 688"
   }
  ]
 }
