@@ -2587,3 +2587,10 @@ look A was all that was left.
 - Cause: each year had to be printed in the same sentence, and a "without" anywhere in a two-sentence passage counted as a denial of the whole passage.
 - Rule: the article's own year and a weekday within a week of it count as printed. Yes or no is read in the sentence that holds most of the fact. A day the article never prints is taken out of the fact, so it does not reach the slide either ("filed on 21 December" when the article does not say when).
 - Check: engine/test_fact_own_day.py. Over all saved posts eight held facts pass now, each read against its article, and none that passed is held.
+
+## E-315 · 2026-12-25 · The fact check judged wording, not support
+- Symptom: E-312, E-313 and E-314 each freed one form of words, and the next one would have stopped a paid build again (Archit, 25 December: fix it structurally).
+- Cause: a fact without a figure had to resemble a sentence of the article. One that did not was held, whether the article supported it or not. The same test let a wrong company through when enough other words matched.
+- Rule: such a fact passes as written only when one passage holds four in five of its words, every name in the same order, every day and year, the same yes or no, and is as certain as the fact. Otherwise the article's own nearest sentence takes its place, if it holds at least half of the fact and one of its names, stands on its own, names no outlet and is not told by another fact. Without such a sentence the fact stays held.
+- So a wording costs no fact, and a false claim is replaced by what the article says.
+- Check: engine/test_fact_own_day.py, with six false claims (who did what, another company, year, day, the opposite, surer than the article).

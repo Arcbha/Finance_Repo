@@ -386,27 +386,96 @@ def same_days(text, part, at):
     return days_in(text) <= have and not years
 
 
+MAYBE = re.compile(r"\b(?:may|might|could|would|likely|possibl[ey]|expect\w*|estimat\w*|plan(?:s|ned|ning)?|propos\w+|reportedly|allege\w*|if|consider\w*|discuss\w*|"
+                   r"explor\w*|set to|prepar\w+|seek\w*|subject to|pending|aim\w*|potential\w*)\b", re.I)
+NAMES = re.compile(r"\b[A-Z][A-Za-z&-]{2,}")
+NOT_NAMES = {"The", "This", "That", "These", "Those", "After", "Before", "Following", "Not", "All", "For", "And", "But", "Its", "Their", "Last", "Next", "Both", "Each", "Most",
+             "With", "From", "Over", "Under", "Chairman", "Shares", "Company", "How", "What", "Why", "When", "Who", "Chief", "Ltd", "Limited"}
+
+
+def content(text):
+    return set(re.findall(r"[a-z]{4,}", DATE.sub(" ", text).lower())) - set(WEEK)
+
+
+def names(text):
+    return [w for w in dict.fromkeys(NAMES.findall(DATE.sub(" ", text))) if w not in NOT_NAMES and w.lower() not in WEEK]
+
+
+def sentences(source):
+    return [x.strip() for x in re.split(r"(?<!\bRs\.)(?<!\bNo\.)(?<!\bvs\.)(?<!\bDr\.)(?<!\bMr\.)(?<!\bMs\.)(?<!\bU\.S\.)(?<!\bLtd\.)(?<!\bInc\.)(?<!\bCo\.)(?<=[.!?])\s+|\n+", source) if x.strip()]
+
+
+SPEAKER = re.compile(r"^((?:[A-Z][\w&.-]*\s+){1,4})(?:said|says|noted|notes|believes|expects|sees)\b")
+
+
+def same_order(who, passage, title):
+    """every name of the fact is in the passage (or the headline), in the fact's order: "Biolab sells to Lupin" is not "Lupin sells to Biolab" """
+    low, k = passage.lower(), 0
+    for w in (x.lower() for x in who):
+        if w not in low:
+            if w not in title.lower():
+                return False
+            continue
+        k = low.find(w, k) + len(w)
+        if k < len(w):
+            return False
+    return True
+
+
+def unsure(sentence, want):
+    """the sentence hedges what the fact says ("might raise as much as"), not something else in it ("… as traders expect a rate rise")"""
+    return any(MAYBE.search(c) and len(want & content(c)) >= 0.5 * max(1, len(content(MAYBE.sub(" ", c)))) for c in re.split(r"[,;:—]| as | and | but ", sentence))
+
+
 def stated(text, source):
     """a fact without a figure ("not all of these shares will come for sale, promoters hold a sizable portion"): one passage of the
-    source, two sentences at most, holds four in five of its words, names its days and says yes or no, up or down, as it does (E-186)"""
-    at = published(source)
-    said = lambda t: set(re.findall(r"[a-z]{4,}", t.lower()))  # noqa: E731
+    source, two sentences at most, holds four in five of its words and every name and day in it, is as sure as it is, and says yes or no, up
+    or down, as it does (E-186). What only fails on its wording is not lost: own_words() puts the article's sentence in its place"""
+    at, title = published(source), source.split("\n", 1)[0] if source.startswith("# ") else ""
     way = lambda t: tuple(bool(r.search(re.sub(r"\w-up\b", "", t))) for r in (fig_meaning.NEG, fig_meaning.UP, fig_meaning.DOWN))  # noqa: E731
     # the company the article is about is not named again in every sentence: "Shipments are likely to return to normal …" (E-220)
-    about = said(" ".join(re.findall(r"\b[A-Z][\w&-]+", source.split("\n", 1)[0]))) if source.startswith("# ") else set()
-    full, parts = said(DATE.sub(" ", text)) - set(WEEK), re.split(r"(?<=[.!?])\s+|\n+", source)
+    about = content(" ".join(re.findall(r"\b[A-Z][\w&-]+", title)))
+    # "Nuvama said …": who is speaking is often named a few sentences earlier, so the article only has to name them
+    speaker = [w for w in names(m[1]) if w in source] if (m := SPEAKER.match(text)) else []
+    full, parts, who = content(text), sentences(source), [w for w in names(text) if w not in speaker]
     # the headline's own news ("Pernod Ricard India has confidentially filed draft IPO papers") is all company and headline words: with
     # those taken off too little was left to look for, and the post lost its main fact (E-307). It is then looked for with them
-    wants = [w for w in (full - about, full) if len(w) >= 6]
-    for want in wants:
+    for want in [w for w in (full - about, full) if len(w) >= 6]:
         for i, part in enumerate(parts):
             # yes or no is read in the sentence that holds most of the fact: "without mentioning any further details" in the next one
             # denied that Pernod Ricard India had filed its papers (E-314)
-            for p, near in ((part, part), (" ".join(parts[i:i + 2]), max(parts[i:i + 2], key=lambda x: len(want & said(x))))):
-                if len(want & said(p)) >= 0.8 * len(want) and way(text)[0] == way(near)[0] and way(text)[1:] in (way(p)[1:], way(near)[1:]) \
-                        and same_days(text, p, at):
+            for p, near in ((part, part), (" ".join(parts[i:i + 2]), max(parts[i:i + 2], key=lambda x: len(want & content(x))))):
+                if (len(want & content(p)) >= 0.8 * len(want) and way(text)[0] == way(near)[0] and way(text)[1:] in (way(p)[1:], way(near)[1:])
+                        and same_order(who, p, title) and (MAYBE.search(text) or not unsure(near, want)) and same_days(text, p, at)):
                     return True
     return False
+
+
+# a sentence of the article that can't stand alone on a slide or in a fact table
+ALONE = re.compile(r"(?i)^(?:it|its|they|their|he|she|his|her|this|that|these|those|such|and|but|also|however|meanwhile|here|there|if so|the (?:company|firm|group|stock|move|development|deal|former|latter)s?)\b|"
+                   r"\b(?:I|we|our|us|you|your|my)\b|\b(?:today|yesterday|tomorrow|tonight|(?:last|this|next) (?:week|month|quarter|year)|earlier|so far|(?:mon|tues|wednes|thurs|fri|satur|sun)day)\b|"
+                   r"\b(?:read|click|subscribe|disclaimer|advert\w*|recommendations?|investors? should|should (?:you|investors))\b|\?|"
+                   r"\b(?:Economic Times|ET|Mint|Livemint|Moneycontrol|Reuters|Bloomberg|CNBC|PTI|Business Standard)\b(?! Emerging)")
+GLUED = re.compile(r"[a-z]{3,}[.”\"]?(?:The|It|In|This|What|How|Also|On|For|Is|Are|Last)\b|[.!?][”\"]?[A-Z]")
+
+
+def own_words(text, source, used):
+    """the article's own sentence about the same thing, for a fact the article does not say in these words: the sentence that holds most of
+    it, at least half, and one of its names. It stands on its own, names a company or person, and no other fact of the table already
+    tells it (that would put one fact on two slides). "" when there is none: the fact stays held. Every sentence of an article is
+    supported by it, so a wording never stops a post again, and a false claim is replaced by what the article says (E-315)"""
+    want, who = content(text), {w.lower() for w in names(text)}
+    best = (0, "")
+    for x in sentences(source)[2 if source.startswith("# ") else 0:]:
+        x = re.sub(r"^(?:[A-Z]{4,}[A-Z ,]*: |(?:However|Meanwhile|Also|But|And|Separately),? )", "", x)      # a dateline, a link to the line before
+        x = x[:1].upper() + x[1:]
+        mine = content(x)
+        if not 7 <= len(x.split()) <= 45 or not names(x[1:]) or x.count("“") != x.count("”") or x.count('"') % 2 or not x.endswith((".", "”", '"')):
+            continue
+        if ALONE.search(x) or GLUED.search(x) or not who & {w.lower() for w in names(x)} or any(len(mine & content(u)) >= 0.6 * min(len(mine), len(content(u)) or 1) for u in used):
+            continue
+        best = max(best, (len(want & mine) / max(1, len(want)), x))
+    return best[1] if best[0] >= 0.5 else ""
 
 
 # a broker's price target or the upside it implies never goes on a slide (desk-editor rule "Safe", SEBI): test 49's plan built three slides
@@ -475,6 +544,15 @@ def check(facts, texts, single_source=False, dates=False):
             status, reason = "HOLD", "price_target"
         out.append({**f, "figures": sorted("".join(x) for x in figs), "verified_in": backing,
                     "cited": cited, "status": status, "reason": reason})
+    for r in out if dates else []:
+        if r["reason"] != "no_checkable_figure":
+            continue
+        used = [x["text"] for x in out if x["status"] == "OK"]
+        got = next(((x, sid) for sid in r["cited"] if (x := own_words(r["text"], texts[sid], used)) and not TARGET.search(x)), None)
+        if got:
+            r.update(asked=r["text"], text=got[0], figures=sorted("".join(x) for x in norm_figs(got[0])), verified_in=[got[1]], status="OK", reason="own_words")
+            for k in ("why", "background", "compare"):         # they explained the wording that is gone
+                r.pop(k, None)
     import claims
     return own_prices(claims.right_quarter(out, texts))
 

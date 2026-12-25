@@ -14,9 +14,15 @@ What does Medquimica do? Medquimica has been part of the Lupin Group since 2015.
 STAYS = "Following the divestment, Lupin will continue to serve the Brazilian market through a dedicated local affiliate"
 
 
+def row(text, page=PAGE, *more):
+    rows = [{"id": f"F{n:02d}", "text": t, "sources": ["S01"]} for n, t in enumerate((text, *more), 1)]
+    return fact_pack.check(rows, {"S01": page}, single_source=True, dates=True)[0]
+
+
 def status(text, page=PAGE):
-    row = fact_pack.check([{"id": "F01", "text": text, "sources": ["S01"]}], {"S01": page}, single_source=True, dates=True)[0]
-    return row["status"], row["text"]
+    """HOLD also when the claim gave way to the article's own sentence: the claim itself did not get through"""
+    r = row(text, page)
+    return ("HOLD" if r["reason"] == "own_words" else r["status"]), r["text"]
 
 
 def test_the_articles_own_day_does_not_hold_a_true_sentence():
@@ -70,3 +76,55 @@ def test_any_other_day_still_has_to_be_in_the_article():
 def test_the_day_never_makes_an_untrue_sentence_true():
     assert status("Following the divestment, Lupin will no longer serve the Brazilian market, as of 20 December 2026.")[0] == "HOLD"
     assert status("Lupin will build a second factory in Brazil with a dedicated local partner, as of 20 December 2026.")[0] == "HOLD"
+
+
+# E-315: a fact without a figure is judged by whether the article supports it, not by its wording
+DEAL = """# Lupin sells Brazilian arm Medquimica to Biolab
+2026-12-20T11:51:16+05:30
+
+Lupin has agreed to sell its Brazilian subsidiary Medquimica to Biolab Farma Genericos. Medquimica has been part of the Lupin Group since 2015.
+
+The buyer might raise fresh debt from Brazilian lenders to pay for the purchase, Biolab executives told analysts. Meanwhile, Cipla sells its own respiratory medicines in Brazil through several regional distributors.
+"""
+FALSE = [
+    "Biolab Farma Genericos has agreed to sell its Brazilian subsidiary Medquimica to Lupin.",                  # who did what
+    "Lupin has agreed to sell its Brazilian subsidiary Medquimica to Cipla.",                                  # another company
+    "Medquimica has been part of the Lupin Group since 2005.",                                                 # another year
+    "Lupin has not agreed to sell its Brazilian subsidiary Medquimica to Biolab Farma Genericos.",             # the opposite
+    "The buyer will raise fresh debt from Brazilian lenders to pay for the purchase, Biolab executives told analysts.",      # surer than the article
+    "Lupin has agreed to sell its Brazilian subsidiary Medquimica to Biolab Farma Genericos on 14 January 2027.",      # another day
+]
+
+
+def test_a_false_claim_never_gets_through_and_gives_way_to_the_articles_sentence():
+    for claim in FALSE:
+        r = row(claim, DEAL)
+        assert r["text"] != claim or r["status"] == "HOLD", claim
+        assert r["reason"] in ("own_words", "no_checkable_figure"), claim
+        assert r["status"] == "HOLD" or r["text"] in DEAL, claim
+
+
+def test_a_loose_wording_costs_no_fact():
+    r = row("Medicines made by Cipla for respiratory illness reach patients in Brazil through a network of regional distributors.", DEAL)
+    assert (r["status"], r["reason"]) == ("OK", "own_words")
+    assert r["text"] == "Cipla sells its own respiratory medicines in Brazil through several regional distributors." and r["asked"].startswith("Medicines")
+
+
+def test_nothing_the_article_does_not_speak_of_is_filled_in():
+    r = row("Sun Pharma will open a research centre for cancer drugs in Hyderabad with government support.", DEAL)
+    assert r["status"] == "HOLD" and r["text"].startswith("Sun Pharma")
+
+
+def test_the_articles_sentence_is_used_once():
+    told = "Medquimica has been part of the Lupin Group since 2015."
+    r = row("Medquimica became a member company inside the Lupin Group back in 2015 after a purchase.", DEAL, told)
+    assert r["status"] == "HOLD"
+
+
+def test_a_sentence_that_cannot_stand_alone_is_not_used():
+    page = "# News\n2026-12-20T10:00:00+05:30\n\n" + " ".join((
+        "It will build the Pune plant with money from its own reserves and bank loans.",
+        "Should you buy Lupin after it builds the Pune plant with bank loans?",
+        "Lupin said yesterday it will build the Pune plant with bank loans and reserves.",
+        "Lupin will build the Pune plant with bank loans, ET reported on Friday."))
+    assert row("Lupin plans on constructing the Pune plant using bank loans plus reserves.", page)["status"] == "HOLD"
