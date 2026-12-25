@@ -2,9 +2,10 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 3,
-  "ADAPTED": 5,
+  "ADAPTED": 4,
   "CLOSED": 4,
   "DEFERRED": 5,
+  "IMPLEMENTED": 1,
   "REVIEWED": 10,
   "WITHDRAWN": 1
  },
@@ -286,17 +287,18 @@
    "title": "A repeated figure is cut from sentences that need it",
    "area": "engine/slide_build.py",
    "priority": "P0",
-   "status": "ADAPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ADAPTED",
    "reason": "E-387 is merged in PR 677 and covers the first version of this finding. Revision 2 shows one case left: a figure after The that is the subject of the sentence.",
    "prs": [
-    677
+    677,
+    683
    ],
-   "outcome": null,
+   "outcome": "On 493 saved slides 13 still change and none loses its subject. Full suite passed on GitHub. Paid builds are running.",
    "related": null,
    "submitted_at": "2026-12-25T17:58:28+00:00",
-   "updated_at": "2026-12-25T18:12:59+00:00",
+   "updated_at": "2026-12-25T19:20:36+00:00",
    "revision": 2,
    "key": "8a52b5e3e3f61006",
    "files": {
@@ -330,6 +332,11 @@
     {
      "status": "ADAPTED",
      "at": "2026-12-25T18:12:59+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-25T19:20:36+00:00",
      "by": "account-1"
     }
    ]

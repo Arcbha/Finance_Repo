@@ -26,6 +26,16 @@
    "finding_commit": "414bb1bcecf296aed83af2887c3b1b39065ec7ea",
    "reproduced": "yes, on main 60c51628 with our own line: 'The 8% covers homes only' prints 'The covers homes only'",
    "pr": "677"
+  },
+  {
+   "at": "2026-12-25T19:20:36+00:00",
+   "status": "IMPLEMENTED",
+   "key": "8a52b5e3e3f61006",
+   "reason": "Merged, E-387 and E-389",
+   "finding_commit": "cf52e06a6a457f8b4e909e474aa045053d9fbafe",
+   "pr": "683",
+   "commit": "f9adf6c22",
+   "outcome": "On 493 saved slides 13 still change and none loses its subject. Full suite passed on GitHub. Paid builds are running."
   }
  ]
 }
