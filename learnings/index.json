@@ -437,10 +437,10 @@
    "prs": [
     691
    ],
-   "outcome": null,
+   "outcome": "postmarket-2026-12-16-v2 finished clean: reader 4, no question open, 205,752 tokens in 9 attempts",
    "related": null,
    "submitted_at": "2026-12-25T20:20:40+00:00",
-   "updated_at": "2026-12-25T21:00:55+00:00",
+   "updated_at": "2026-12-25T23:33:47+00:00",
    "revision": 2,
    "key": "9acdccba8b3da0f7",
    "files": {
@@ -482,6 +482,11 @@
     {
      "status": "CLOSED",
      "at": "2026-12-25T21:00:55+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-25T23:33:47+00:00",
      "by": "account-1"
     }
    ]

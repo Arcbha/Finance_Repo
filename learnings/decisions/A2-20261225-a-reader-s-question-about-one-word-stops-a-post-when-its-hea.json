@@ -37,6 +37,14 @@
    "key": "9acdccba8b3da0f7",
    "reason": "independently verified",
    "finding_commit": "3daa9354b7d235be95bb95ff8caa9ddcd0496013"
+  },
+  {
+   "at": "2026-12-25T23:33:47+00:00",
+   "status": "CLOSED",
+   "key": "9acdccba8b3da0f7",
+   "reason": "Paid build finished",
+   "finding_commit": "07919d071af5bdc1135db8a317780851e1f400a7",
+   "outcome": "postmarket-2026-12-16-v2 finished clean: reader 4, no question open, 205,752 tokens in 9 attempts"
   }
  ]
 }
