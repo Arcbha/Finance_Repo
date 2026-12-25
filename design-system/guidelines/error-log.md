@@ -2823,3 +2823,8 @@ look A was all that was left.
 - Symptom: midday-2026-12-19-v2, slide 5. The body repeated the headline without its 11.3%. The writer was told to remove 11.3% and took it off the headline, and the next look asked how large the stake is.
 - Rule: a figure only the headline prints stays there, and the body says something else.
 - Check: engine/test_repair_round.py (`test_a_figure_only_the_headline_prints_stays_there`).
+
+## E-376 · 2026-12-25 · The free rehearsal bought a whole review the real build does not
+- Symptom: `rehearse.py postmarket-2026-12-16-v2 --redo` asked for a full review and stopped there. The last look had seen the slides before the repair round, and only today's slides were signed again for this machine, so the saved look matched nothing.
+- Rule: every set of slides a record names is signed again.
+- Check: engine/test_rehearse_redo.py. The same rehearsal now repairs slides 3 and 4 with the saved wording, asks for one short look and ends at done.
