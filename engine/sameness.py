@@ -135,7 +135,9 @@ def concepts(phrase):
     return out
 
 
-PLACES = {"top": r"top|upper[- ]half", "foot": r"foot|bottom|lower[- ]half"}
+# "photo in an upper band" is the top too (midday-2026-12-20-v2, E-319)
+PART = r"[- ](?:(?:picture|photo|image)[- ])?(?:half|third|part|band|strip|area|portion|section)"
+PLACES = {"top": rf"top|upper{PART}", "foot": rf"foot|bottom|lower{PART}"}
 
 
 def placed(phrase):

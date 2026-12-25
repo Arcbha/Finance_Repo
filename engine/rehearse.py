@@ -23,6 +23,8 @@ bought, pushed or published. A stage that fails is reported and worked round, so
       --until <stage>        stop after this stage
       --from <stage>         start there on the saved work, as a resume does (`--from render`: the pages the last build set are
                              kept, as on GitHub; from `copy` the art stage sets them again and hides an old page — test 20, E-160)
+      --redo [stages]        the next build request itself (produce.py run, --redo=stages) on the saved verdicts and rounds: what it
+                             takes up, repairs and asks for
       --keep <dir>           leave the scratch copy there to look at (else it is removed)
       --json <file>          the report as data
 
@@ -31,6 +33,7 @@ Any edition: the slug only needs carousel.json with written slide words, notes.m
 """
 import argparse
 import base64
+import hashlib
 import itertools
 import json
 import math
@@ -199,13 +202,21 @@ def relabel(spec, color, plan, slug, leader, post):
     return {"color": color, "cover_spec": spec, "strategy": plan}
 
 
-def review_answer(slug, passing, reader_only=False):
-    n = itertools.count(1)
+def seen_before(sb, slug):
+    """what the real reviewer called this post's pictures, [] before its first look: the likeness gate then judges the saved words, not
+    a stand-in's made-up names, which it always refused (midday-2026-12-20-v2, E-319)"""
+    try:
+        return json.loads((sb / "studio/carousels/sameness.json").read_text())["posts"][slug]["phrases"]
+    except (OSError, ValueError, KeyError):
+        return []
+
+
+def review_answer(slug, passing, reader_only=False, phrases=()):
     base = {"what": "Chip shares fell overnight and the fall reached Asian markets before India opened.",
             "why": "New limits on selling chips abroad made investors expect lower sales for chip makers.",
             "soWhat": "Indian technology shares may open under pressure, so watch the first hour of trading.",
             "confusions": [], "repeats": [], "score": 9}
-    later = {"freshness": {"elements": [f"rehearsal stand-in picture {next(n)} of {slug}" for _ in range(6)], "resting_hits": [],
+    later = {"freshness": {"elements": list(phrases) or [f"rehearsal stand-in picture {n} of {slug}" for n in range(1, 7)], "resting_hits": [],
                            "verdict": "PASS", "why": "Stand-in review: no element was seen before."},
              "desk": {"figures": [], "fixes": [], "voice": "PASS", "verdict": "PASS", "why": "Stand-in review: every figure is cited.",
                       "slide3": "Stand-in review: one object fills the picture beside the words, and every line reads at phone size.",
@@ -291,7 +302,6 @@ class Studio:
 
     def kept_clip(self, ask):
         """the post's own clip when seedance.py would hand it back unpaid (same plate, same prompt), else {} (E-311)"""
-        import hashlib
         import seedance
         out = self.sb / "studio/posters" / str(ask.get("poster")) / "assets/seedance" / (ask.get("name", "loop") + ".mp4")
         said, plate = (ask.get("action"), ask.get("still") or "", ask.get("avoid") or ""), self.sb / str(ask.get("plate"))
@@ -427,7 +437,7 @@ def work_round(sb, slug, stage, answer):
             a.write_text(re.sub(r"^FAIL", "PASS", t))
 
 
-def run(slug, new=False, review="pass", fault=None, until=None, keep=None, start=FROM):
+def run(slug, new=False, review="pass", fault=None, until=None, keep=None, start=FROM, redo=None):
     os.environ.update(REQ="rehearsal", GITHUB_RUN_ID="1", GITHUB_RUN_ATTEMPT="1")       # a build of its own: no half-sent request of the last one
     sb = scratch(slug, keep, photo=fault != "photo")
     studio = None
@@ -436,11 +446,11 @@ def run(slug, new=False, review="pass", fault=None, until=None, keep=None, start
         source = slug
         report["slug"] = slug = fresh(sb, slug) if new else slug
         on_controller(sb, slug)
-        for name in ("cold-read.json", ".post-state.json", ".repair-round.json"):       # the last real build's looks: here the reviewer is asked
+        for name in () if redo is not None else ("cold-read.json", ".post-state.json", ".repair-round.json"):   # the last real build's looks: here the reviewer is asked
             (sb / "studio/carousels" / slug / name).unlink(missing_ok=True)
         sys.path.insert(0, str(sb / "engine"))
         answer = creative_answer(sb, slug, leader=fault != "leader", source=source)
-        studio = Studio(sb, slug, answer, review_answer(slug, review != "fail", reader_only=review == "reader"),
+        studio = Studio(sb, slug, answer, review_answer(slug, review != "fail", reader_only=review == "reader", phrases=seen_before(sb, slug)),
                         fail_images=fault == "image", dull=fault == "clip")
         import produce                                                   # the scratch copy's own stages
         if not Path(produce.__file__).is_relative_to(sb):
@@ -449,6 +459,8 @@ def run(slug, new=False, review="pass", fault=None, until=None, keep=None, start
         r = subprocess.run([sys.executable, "engine/jobs.py", "start", slug, "rehearsal", "--pipeline", "carousel"], cwd=sb, env=env, capture_output=True, text=True)
         if not (sb / f"studio/jobs/{slug}.json").is_file():
             print("no job record: " + (r.stderr or r.stdout).strip()[-200:])
+        if redo is not None:
+            return request(sb, slug, redo, studio, env, report)
         stages = produce.stages_for(slug)
         for st in stages[[s.name for s in stages].index(start):]:
             if st.name == "review" and review == "repair":
@@ -526,6 +538,44 @@ def run(slug, new=False, review="pass", fault=None, until=None, keep=None, start
             shutil.rmtree(sb.parent, ignore_errors=True)
 
 
+def same_machine(sb, slug, env):
+    """this container's fonts and browser give every slide other bytes than GitHub's, so the saved look seemed to be of other slides:
+    the post is rendered once as it stands and the saved records take these files' hashes in place of GitHub's"""
+    import recheck
+    d = sb / "studio/carousels" / slug
+    now = lambda: {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((d / "out").glob("*.png"))}  # noqa: E731
+    old = now()
+    subprocess.run([sys.executable, "engine/carousel.py", slug], cwd=sb, env=env, capture_output=True)
+    new = now()
+    if not old or old.keys() != new.keys():
+        return
+    swap = {**{old[k]: new[k] for k in old}, recheck.combined_hash(old): recheck.combined_hash(new)}
+    for f in (d / x for x in ("cold-read.json", ".post-state.json", ".repair-round.json")):
+        if f.is_file():
+            said, was = f.read_text(), f.stat()
+            for a, b in swap.items():
+                said = said.replace(a, b)
+            f.write_text(said)
+            os.utime(f, (was.st_atime, was.st_mtime))
+
+
+def request(sb, slug, redo, studio, env, report):
+    """the next build request as GitHub runs it: produce.py itself with the post's saved verdicts, rounds and receipts. The stage by stage
+    rehearsal asks for a whole new review, so it never showed what a resume would take up, repair or pay for (E-319)"""
+    same_machine(sb, slug, env)
+    t0 = time.time()
+    cmd = [sys.executable, "engine/produce.py", "run", slug, *([f"--redo={redo}"] if redo else [])]
+    r = subprocess.run(cmd, cwd=sb, capture_output=True, text=True, env={**env, "PATH": f"{Path(sys.executable).parent}:{env.get('PATH', '')}"})
+    asked = [c[0] for c in studio.calls]
+    print("\n".join(x[:420] for x in r.stdout.splitlines()[-60:]) + r.stderr[-1500:])
+    report["stages"].append({"stage": "request", "ok": r.returncode == 0, "rc": r.returncode, "seconds": round(time.time() - t0),
+                             "asked": {a: asked.count(a) for a in dict.fromkeys(asked)}})
+    print("asked: " + (", ".join(f"{n}× {a}" for a, n in report["stages"][-1]["asked"].items()) or "nobody"))
+    report["paid_pictures"] = studio.bought()
+    report["ok"] = r.returncode == 0
+    return report
+
+
 READER = ("import sys; sys.path.insert(0, 'engine'); import reader_accept as ra; got = ra.accept(sys.argv[1]); "
           "r, b = ra.check(sys.argv[1]); print('\\n'.join(got or ['blocks: ' + x for x in b])); sys.exit(0 if got else 1)")
 STILL = ("import sys; sys.path.insert(0, 'engine'); import repair_round as rr, still_cover as sc; s = sys.argv[1]; d = rr.folder(s); "
@@ -593,10 +643,11 @@ def main():
     ap.add_argument("--fault", choices=("leader", "photo", "image", "clip"))
     ap.add_argument("--until")
     ap.add_argument("--from", dest="start", default=FROM)
+    ap.add_argument("--redo", nargs="?", const="")
     ap.add_argument("--keep")
     ap.add_argument("--json")
     a = ap.parse_args()
-    rep = run(a.slug, a.fresh, a.review, a.fault, a.until, a.keep, a.start)
+    rep = run(a.slug, a.fresh, a.review, a.fault, a.until, a.keep, a.start, a.redo)
     if a.json:
         Path(a.json).write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n")
     bad = [s["stage"] for s in rep["stages"] if not s["ok"]]

@@ -84,7 +84,56 @@ def test_a_bought_clip_is_never_replaced_and_a_refused_loop_gets_a_real_take(tmp
     assert poster.free_clip(tmp_path, "a-cover", m, sent, sent) is None
 
 
+def test_a_take_refused_in_every_cut_is_not_judged_again(tmp_path, monkeypatch):
+    import still_cover
+    monkeypatch.setattr(soft_motion, "on", lambda slug: True)
+    monkeypatch.setattr(soft_motion, "possible", lambda *a: True)
+    judged = {"engine": "seedance", "model": seedance.FAST}
+    for more, free in (({"ok": False, "cuts_left": [1]}, False), ({"ok": True, "cuts_left": []}, False), ({"ok": False, "cuts_left": []}, True)):
+        (tmp_path / "poster.json").write_text(json.dumps({"motion": {"action": BALLOON}}))
+        (tmp_path / "loop.json").write_text(json.dumps({**judged, **more}))
+        assert still_cover.free_first(tmp_path) is free and bool(still_cover.motion(tmp_path).get("free")) is free
+    monkeypatch.setattr(soft_motion, "possible", lambda *a: False)               # nothing code can move: the loop stage goes on as before
+    (tmp_path / "poster.json").write_text(json.dumps({"motion": {"action": BALLOON}}))
+    assert still_cover.free_first(tmp_path) is False
+
+
 def test_the_short_take_asks_for_half_the_frames_and_one_cycle():
     assert seedance.payload(seedance.FAST, "p", "uri", seedance.SHORT)["frames"] == 49 and seedance.payload(seedance.FAST, "p", "uri")["frames"] == 97
     short = seedance.video_prompt(BALLOON, short=True)
     assert "one full cycle in two seconds" in short and "two full cycles" not in short
+
+
+def covered(tmp_path, box):
+    """the balloon's real cover with a words box laid over part of it"""
+    plate = cv2.imread(str(COVERS / "balloon-plate.jpg"))
+    full = plate.copy()
+    full[box] = 255
+    cv2.imwrite(str(tmp_path / "plate.png"), plate)
+    cv2.imwrite(str(tmp_path / "poster.png"), full)
+    return plate
+
+
+def test_the_part_behind_the_words_stays_still(tmp_path):
+    """the lupins of midday-2026-12-20-v2 reached up behind the dek's box: every cut of the bought clip moved them there (E-319)"""
+    box = (slice(0, 250), slice(None))
+    plate = covered(tmp_path, box)
+    out = tmp_path / "loop.mp4"
+    made = soft_motion.make(tmp_path / "plate.png", BALLOON, out)
+    assert made.get("action"), made
+    clip, got = cv2.VideoCapture(str(out)), []
+    while (frame := clip.read())[0]:
+        got.append(frame[1].astype(int))
+    moved = np.stack([np.abs(f - got[0]).max(2) for f in got[::8]]).sum(0)
+    assert got[0].shape[:2] == plate.shape[:2] and moved[box].sum() <= 0.03 * moved.sum()
+
+
+def test_flowers_may_sway_and_an_arm_that_leaves_the_picture_is_held_there():
+    assert soft_motion.kind("The large bunch of violet lupin spires sways slowly left and right.")[0] == "sway"
+    assert soft_motion.kind("The flowers fall from the hand.")[0] is None
+    mask = np.zeros((soft_motion.H, soft_motion.W), "uint8")
+    mask[150:250, 80:200] = 1
+    assert soft_motion.from_edge(mask).min() == 1
+    mask[200:220, :100] = 1
+    held = soft_motion.from_edge(mask)
+    assert held[:, 0].max() == 0 and held[0, soft_motion.W // 2] == 1

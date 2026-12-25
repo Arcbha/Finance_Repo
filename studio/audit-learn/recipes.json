@@ -3393,74 +3393,6 @@
  ],
  "Sameness review": [
   {
-   "post": "postmarket-2026-12-18",
-   "kind": "carousel",
-   "at": "2026-12-19T01:09:20Z",
-   "changed": 18,
-   "changes": [
-    {
-     "path": "slides[1].heading",
-     "from": "Indian stock investors: Nifty 50, Sensex, Nifty Bank rose Friday",
-     "to": "Indian stock investors: Nifty 50 and Nifty Bank rose Friday"
-    },
-    {
-     "path": "slides[1].marketMoves.Sensex.cite",
-     "from": "n50cl",
-     "to": null
-    },
-    {
-     "path": "slides[1].marketMoves.Sensex.open",
-     "from": "83825.4",
-     "to": null
-    },
-    {
-     "path": "slides[1].marketMoves.Sensex.value",
-     "from": "83912.12",
-     "to": null
-    },
-    {
-     "path": "slides[1].rows[1].name",
-     "from": "Sensex index",
-     "to": "Nifty Bank index"
-    },
-    {
-     "path": "slides[1].rows[1].note",
-     "from": "BSE close, 18 December",
-     "to": "+0.52% vs previous close"
-    },
-    {
-     "path": "slides[1].rows[1].value",
-     "from": "83,912.12",
-     "to": "63,909.60"
-    },
-    {
-     "path": "slides[1].rows[2].name",
-     "from": "Nifty Bank index",
-     "to": "India VIX"
-    },
-    {
-     "path": "slides[1].rows[2].note",
-     "from": "+0.52% vs previous close",
-     "to": "−5.44% vs previous close"
-    },
-    {
-     "path": "slides[1].rows[2].value",
-     "from": "63,909.60",
-     "to": "13.39"
-    },
-    {
-     "path": "slides[1].rows[3].name",
-     "from": "India VIX",
-     "to": null
-    },
-    {
-     "path": "slides[1].rows[3].note",
-     "from": "−5.44% vs previous close",
-     "to": null
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-21",
    "kind": "carousel",
    "at": "2026-12-21T02:29:06Z",
@@ -3585,6 +3517,24 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-20-v2",
+   "kind": "carousel",
+   "at": "2026-12-25T11:21:41Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "editorOverrides.stillCover",
+     "from": "both cover clips were refused: still cover, needs-repair (decision card 2026-12-",
+     "to": null
+    },
+    {
+     "path": "slides[0].clip.src",
+     "from": null,
+     "to": "studio/posters/midday-2026-12-20-v2-cover/loop.mp4"
     }
    ]
   }
@@ -7157,6 +7107,19 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-20-v2-cover",
+   "kind": "loop",
+   "at": "2026-12-25T11:20:41Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "motion.free",
+     "from": null,
+     "to": "True"
     }
    ]
   }
