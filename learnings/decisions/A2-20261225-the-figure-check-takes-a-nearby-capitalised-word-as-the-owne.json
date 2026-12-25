@@ -30,6 +30,16 @@
    "reason": "As sent it newly refused two true facts of midday-2026-12-20-v3, because in an article about NSE itself the exchange was treated as a venue only; corrected with two tests, in PR 693, not merged yet",
    "finding_commit": "7608d4ca06d5b777261d24d5dd094fb5d1c4dc2d",
    "reproduced": "Wrong owners accepted 189 before, 87 after, of 911 on newer posts; 22 of 93 and 5 of 98 on the first set. Over 234 saved facts nothing newly refused, five true ones come back"
+  },
+  {
+   "at": "2026-12-25T21:38:05+00:00",
+   "status": "IMPLEMENTED",
+   "key": "6c95edd619434123",
+   "reason": "Taken with one correction for an article about NSE itself, with two tests",
+   "finding_commit": "e525f10be576a771acb0e6b88c47862ee432bf53",
+   "pr": "693",
+   "commit": "7cf5e92c",
+   "outcome": "Wrong owners accepted 189 before, 87 after, of 911; over 234 saved facts nothing newly refused and five true ones come back"
   }
  ]
 }

@@ -2,10 +2,9 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 1,
-  "ADAPTED": 1,
   "CLOSED": 25,
   "DEFERRED": 6,
-  "IMPLEMENTED": 3,
+  "IMPLEMENTED": 4,
   "REVIEWED": 1,
   "WITHDRAWN": 1
  },
@@ -1676,15 +1675,17 @@
    "title": "The figure check takes a nearby capitalised word as the owner",
    "area": "engine/fig_meaning.py",
    "priority": "P1",
-   "status": "ADAPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ADAPTED",
    "reason": "As sent it newly refused two true facts of midday-2026-12-20-v3, because in an article about NSE itself the exchange was treated as a venue only; corrected with two tests, in PR 693, not merged yet",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    693
+   ],
+   "outcome": "Wrong owners accepted 189 before, 87 after, of 911; over 234 saved facts nothing newly refused and five true ones come back",
    "related": "A1-20261225-company-owner-check-from-one-list-of-entities-per-article",
    "submitted_at": "2026-12-25T18:04:38+00:00",
-   "updated_at": "2026-12-25T20:27:48+00:00",
+   "updated_at": "2026-12-25T21:38:05+00:00",
    "revision": 4,
    "key": "6c95edd619434123",
    "files": {
@@ -1725,6 +1726,11 @@
     {
      "status": "ADAPTED",
      "at": "2026-12-25T20:27:48+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-25T21:38:05+00:00",
      "by": "account-1"
     }
    ]
