@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-code-turns-the-reviewer-s-line-back-into-the-opening-the-rea",
+ "history": [
+  {
+   "at": "2026-12-25T22:17:42+00:00",
+   "status": "VERIFIED",
+   "main_commit": "0c199afbc03753201effdd15d5ed7a250d6723b8",
+   "reason": "Replay with the actual saved slide and the actual saved desk answer of evening-2026-12-19-v2: slide 6 now prints 'The stock slipped 0.51% on Friday, 18 December, from Thursday's 313 rupee close.' and the old opening also goes from slides 2 and 7; all three pass the copy rules. Better than my patch, because no writer call is needed. Not proven: that the reader accepts it. The reader had asked how the fall relates to the paused buyback, and the new line does not say so; slide 7 now opens with 'That was'. Attempt 3 of this post will show it. Measured token saving: none yet.",
+   "after": 3
+  }
+ ]
+}
