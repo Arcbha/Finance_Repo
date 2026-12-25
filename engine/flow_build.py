@@ -656,8 +656,11 @@ def build(slug, note=""):
 
 
 def request_note():
+    """what the request asks for: its note; a test's note is a label, so a test names its company in `company`"""
     rid = os.environ.get("REQ", "")
-    return (rj(ROOT / "studio/schedule/build" / f"{rid}.json").get("note") or "")[:400] if rid else ""
+    req = rj(ROOT / "studio/schedule/build" / f"{rid}.json") if rid else {}
+    note = str(req.get("note") or "")[:400]
+    return str(req.get("company") or "") if note.upper().startswith("TEST BUILD") else note
 
 
 def handles(slug):
@@ -675,7 +678,7 @@ def main(argv):
         return 2
     note = request_note()
     try:
-        code, line = build(slug, "" if note.upper().startswith("TEST BUILD") else note)
+        code, line = build(slug, note)
     except Stop as e:
         code, line = 1, str(e)
     except Wait as e:
