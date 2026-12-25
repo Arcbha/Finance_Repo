@@ -1,0 +1,22 @@
+--- a/engine/editorial_coordinator.py
++++ b/engine/editorial_coordinator.py
+@@ -1344,8 +1344,7 @@
+             continue
+         if not write:
+             break
+-        if calls == 1:
+-            terms_to_words(plan, slug, n)
++        terms_to_words(plan, slug, n)
+         merge(slug, plan, d)
+         for line in preflight.fix(slug):
+             print(f"· preflight fixed {line}")
+@@ -1353,8 +1352,7 @@
+         every = [f"{g}: {p}" for g, v in found.items() for p in v]
+         LEFT[:] = [p for p in every if BUILDER.search(p)]
+         problems = [p for p in every if not BUILDER.search(p)]
+-        if calls == 1:
+-            problems = still_open(plan["slides"], problems)
++        problems = still_open(plan["slides"], problems)           # nothing left to the words call: nothing changes
+         if not problems:
+             break
+     if keys:
