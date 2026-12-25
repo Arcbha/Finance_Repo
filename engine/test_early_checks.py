@@ -236,3 +236,21 @@ def test_the_stopped_chat_scan_reads_job_files_in_one_batch_and_fails_loudly(tmp
     with pytest.raises(SystemExit) as e:
         jobs.main()
     assert e.value.code == 3 and "QUEUED" not in capsys.readouterr().out
+
+
+def test_kick_goes_on_and_says_so_when_the_branch_scan_fails(tmp_path):
+    """E-330 with Account 2's DEFECT-stopped-chats: under set -euo pipefail an autoqueue exit 3 must not stop the RM kick before the
+    due runs are pushed, and the kick's last line (the RM kick's reply) says no stopped chat was checked"""
+    import os
+    import subprocess
+    script = (ROOT / "engine/kick.sh").read_text()
+    start = script.index('scan=""')
+    line = script[start:script.index("\n", script.index("autoqueue", start))]
+    (tmp_path / "engine").mkdir()
+    (tmp_path / "engine/jobs.py").write_text("import sys; print('::error::scan failed', file=sys.stderr); sys.exit(3)\n")
+    (tmp_path / "run.sh").write_text("set -euo pipefail\n" + line + '\necho "KICK nothing due${scan} c=$c"\n')
+    r = subprocess.run(["bash", "run.sh"], cwd=tmp_path, capture_output=True, text=True, env={"PATH": os.environ["PATH"]})
+    assert r.returncode == 0 and r.stdout.strip().endswith("stopped chats NOT checked (branch scan failed) c=0"), r
+    (tmp_path / "engine/jobs.py").write_text("print('QUEUED 2')\n")
+    r = subprocess.run(["bash", "run.sh"], cwd=tmp_path, capture_output=True, text=True, env={"PATH": os.environ["PATH"]})
+    assert r.stdout.strip() == "KICK nothing due c=2"

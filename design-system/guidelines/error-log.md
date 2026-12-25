@@ -2629,6 +2629,8 @@ look A was all that was left.
 - Cause: jobs.py fetched every claude/* branch's whole tree at depth 1 (over 4 min for 217 branches), was cut off at 25 s, then read the refs it had and reported nothing to restart; reading them was one `git show` per job per branch (~30,000 processes).
 - Rule: the scan fetches the branch tips' commits (tree:0), then in one request the root trees of branches touched in the last 7 days (no blobs), then in one request their job files, and reads them through one `cat-file --batch`: about 8 s in all. autoqueue never prints "QUEUED 0" on a list it could not read: a fetch that fails or passes 150 s exits 3 with an ::error:: line.
 - Check: engine/test_early_checks.py (batch read, loud failure).
+- The RM kick (engine/kick.sh, set -euo pipefail) goes on with the due runs when the scan fails, and its last line, the kick's reply, ends "✗ stopped chats NOT checked" (Account 2's DEFECT-stopped-chats: the kick hid the message). Check: test_kick_goes_on_and_says_so_when_the_branch_scan_fails.
+
 ## E-314 · 2026-12-25 · True facts held over the article's own year, weekday or the sentence next door
 - Symptom: a free check of the next validation story and of every fact held so far found more true sentences held: "in November 2026" where the article prints "in November", "on Tuesday, 22 Dec 2026" where it prints "On Tuesday", and Pernod Ricard's main news, because the next sentence says "without mentioning any further details".
 - Cause: each year had to be printed in the same sentence, and a "without" anywhere in a two-sentence passage counted as a denial of the whole passage.
