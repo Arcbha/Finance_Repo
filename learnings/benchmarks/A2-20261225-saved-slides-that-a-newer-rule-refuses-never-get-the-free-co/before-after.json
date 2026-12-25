@@ -1,0 +1,1216 @@
+{
+ "about": "Actual saved slide words of every failed build in failed-builds.json that stopped at or after the copy stage. `slide_build.py check` before and after the patch, then the whole post by replay_history.py where the check changed its result",
+ "engine": {
+  "words": "6894ddc7",
+  "posts": "6894ddc7; the picture-stage repair was added for build-20261224-200152 only"
+ },
+ "saved_slide_sets": 69,
+ "pass_before": 30,
+ "pass_after": 41,
+ "newly_refused": [],
+ "whole_post": {
+  "build-20261225-090143-midday-2026-12-19-v2": {
+   "before": {
+    "original": "earlier",
+    "completed": false,
+    "stopped_at": "copy",
+    "passed": []
+   },
+   "after": {
+    "original": "earlier",
+    "completed": false,
+    "stopped_at": "render",
+    "passed": [
+     "copy",
+     "dry"
+    ]
+   }
+  },
+  "build-20261224-070248-premarket-2026-12-24": {
+   "before": {
+    "original": "open",
+    "completed": false,
+    "stopped_at": "dry",
+    "passed": []
+   },
+   "after": {
+    "original": "open",
+    "completed": false,
+    "stopped_at": "dry",
+    "passed": []
+   }
+  },
+  "build-20261224-200152-midday-2026-12-19-v2": {
+   "before": {
+    "original": "outage",
+    "completed": false,
+    "stopped_at": "art",
+    "passed": [
+     "options",
+     "pick"
+    ]
+   },
+   "after": {
+    "original": "outage",
+    "completed": true,
+    "stopped_at": "",
+    "passed": [
+     "options",
+     "pick",
+     "art",
+     "render",
+     "loop",
+     "review",
+     "certify",
+     "done"
+    ]
+   }
+  },
+  "build-20261223-184100-premarket-2026-12-23-v9": {
+   "before": {
+    "original": "cleared",
+    "completed": false,
+    "stopped_at": "loop",
+    "passed": [
+     "art",
+     "render"
+    ]
+   },
+   "after": {
+    "original": "cleared",
+    "completed": false,
+    "stopped_at": "loop",
+    "passed": [
+     "art",
+     "render"
+    ]
+   }
+  },
+  "build-20261223-215142-premarket-2026-12-23-v9": {
+   "before": {
+    "original": "earlier",
+    "completed": false,
+    "stopped_at": "copy",
+    "passed": []
+   },
+   "after": {
+    "original": "untested",
+    "completed": false,
+    "stopped_at": "loop",
+    "passed": [
+     "copy",
+     "dry",
+     "render"
+    ]
+   }
+  },
+  "build-20261224-025147-premarket-2026-12-23": {
+   "before": {
+    "original": "earlier",
+    "completed": false,
+    "stopped_at": "copy",
+    "passed": []
+   },
+   "after": {
+    "original": "review",
+    "completed": false,
+    "stopped_at": "review",
+    "passed": [
+     "copy",
+     "dry",
+     "render",
+     "loop"
+    ]
+   }
+  },
+  "build-20261224-031716-premarket-2026-12-23": {
+   "before": {
+    "original": "earlier",
+    "completed": false,
+    "stopped_at": "copy",
+    "passed": []
+   },
+   "after": {
+    "original": "review",
+    "completed": false,
+    "stopped_at": "review",
+    "passed": [
+     "copy",
+     "dry",
+     "render",
+     "loop"
+    ]
+   }
+  },
+  "build-20261223-210430-premarket-2026-12-23-v9": {
+   "before": {
+    "original": "cleared",
+    "completed": false,
+    "stopped_at": "loop",
+    "passed": [
+     "render"
+    ]
+   },
+   "after": {
+    "original": "cleared",
+    "completed": false,
+    "stopped_at": "loop",
+    "passed": [
+     "render"
+    ]
+   }
+  },
+  "build-20261224-032647-premarket-2026-12-18-v2": {
+   "before": {
+    "original": "cleared",
+    "completed": true,
+    "stopped_at": "",
+    "passed": [
+     "dry",
+     "options",
+     "pick",
+     "art",
+     "render",
+     "loop",
+     "review",
+     "certify",
+     "done"
+    ]
+   },
+   "after": {
+    "original": "cleared",
+    "completed": true,
+    "stopped_at": "",
+    "passed": [
+     "dry",
+     "options",
+     "pick",
+     "art",
+     "render",
+     "loop",
+     "review",
+     "certify",
+     "done"
+    ]
+   }
+  },
+  "build-20261223-190343-premarket-2026-12-23-v9": {
+   "before": {
+    "original": "cleared",
+    "completed": false,
+    "stopped_at": "loop",
+    "passed": [
+     "render"
+    ]
+   },
+   "after": {
+    "original": "cleared",
+    "completed": false,
+    "stopped_at": "loop",
+    "passed": [
+     "render"
+    ]
+   }
+  },
+  "build-20261225-094500-midday-2026-12-19-v2": {
+   "before": {
+    "original": "earlier",
+    "completed": false,
+    "stopped_at": "copy",
+    "passed": []
+   },
+   "after": {
+    "original": "earlier",
+    "completed": false,
+    "stopped_at": "render",
+    "passed": [
+     "copy",
+     "dry"
+    ]
+   }
+  }
+ },
+ "builds": [
+  {
+   "build": "build-20261222-232637-premarket-2026-12-22",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [
+    {
+     "slide": 2,
+     "field": "copy",
+     "before": [
+      "Chip stocks sold off worldwide as export rules to China tightened.",
+      "Check how your screen shows the open today.",
+      "Indian IT investors watch US tech for cues.",
+      "GIFT Nifty was at 25,538.50, +0.20% vs previous close of 25,488.00."
+     ],
+     "after": [
+      "Check how your screen shows the open today.",
+      "Indian IT investors watch US tech for cues.",
+      "GIFT Nifty was at 25,538.50, +0.20% vs previous close of 25,488.00."
+     ]
+    }
+   ],
+   "left": [
+    "slide 7: $91 is already on slide 3: this slide looks ahead, so say what to watch and why, without that figure"
+   ]
+  },
+  {
+   "build": "build-20261223-003553-premarket-2026-12-22",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [],
+   "left": [
+    "slide 7: ‘Chip shares across Asia’ belongs to another slide's story — say something about this slide's own fact · ‘US tariff proposal’ belongs to another slide's story — say something about this slide's own fact"
+   ]
+  },
+  {
+   "build": "build-20261223-012130-premarket-2026-12-22",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [],
+   "left": [
+    "slide 7: ‘Chip shares across Asia’ belongs to another slide's story — say something about this slide's own fact · ‘US tariff proposal’ belongs to another slide's story — say something about this slide's own fact"
+   ]
+  },
+  {
+   "build": "build-20261223-020351-premarket-2026-12-22",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [],
+   "left": [
+    "slide 7: ‘Chip shares across Asia’ belongs to another slide's story — say something about this slide's own fact · ‘US tariff proposal’ belongs to another slide's story — say something about this slide's own fact"
+   ]
+  },
+  {
+   "build": "build-20261223-021256-premarket-2026-12-22",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [],
+   "left": [
+    "slide 7: ‘Chip shares across Asia’ belongs to another slide's story — say something about this slide's own fact"
+   ]
+  },
+  {
+   "build": "build-20261223-022928-premarket-2026-12-23-v9",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [],
+   "left": [
+    "slide 3: 'No bill yet, so nothing changes today.' says what did not happen: say what did · % of what? 'A US proposal could add 17% duty on good' (name it with the word of: “17% of …”) · 17 % appears in both ‘Around 53% of India's exports to America cou’ and ",
+    "slide 5: 8 crore appears in both ‘Vedanta Aluminium approves buyback of up to ’ and ‘Up to 8 crore shares of Re 1 face value were’"
+   ]
+  },
+  {
+   "build": "build-20261223-054153-premarket-2026-12-23-v9",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [],
+   "left": [
+    "slide 3: 'No bill yet, so nothing changes today.' says what did not happen: say what did · % of what? 'A US proposal could add 17% duty on good' (name it with the word of: “17% of …”) · 17 % appears in both ‘Around 53% of India's exports to America cou’ and ",
+    "slide 5: 8 crore appears in both ‘Vedanta Aluminium approves buyback of up to ’ and ‘Up to 8 crore shares of Re 1 face value were’"
+   ]
+  },
+  {
+   "build": "build-20261223-060446-premarket-2026-12-23-v9",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [],
+   "left": [
+    "slide 3: 'No bill yet, so nothing changes today.' says what did not happen: say what did · % of what? 'A US proposal could add 17% duty on good' (name it with the word of: “17% of …”) · 17 % appears in both ‘Around 53% of India's exports to America cou’ and ",
+    "slide 5: 8 crore appears in both ‘Vedanta Aluminium approves buyback of up to ’ and ‘Up to 8 crore shares of Re 1 face value were’"
+   ]
+  },
+  {
+   "build": "build-20261223-160637-premarket-2026-12-23",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [
+    {
+     "slide": 3,
+     "field": "copy",
+     "before": [
+      "Chip stocks fell as a group yesterday, and AMD dropped 8% of its own price on the day. That shows the whole chip group is nervous right now."
+     ],
+     "after": [
+      "Chip stocks fell as a group yesterday, and AMD dropped on the day. That shows the whole chip group is nervous right now."
+     ]
+    }
+   ],
+   "left": [
+    "slide 5: 3400 crore appears in both ‘The board approved purchases worth ₹3,400 cr’ and ‘The board cleared spending up to ₹3,400 cror’ · 425  appears in both ‘Vedanta Aluminium shareholders see ₹425 per ’ and ‘The board cleared spending up to ₹3,400 cror’",
+    "slide 6: 343.75  appears in both ‘Vedanta Aluminium shares closed at ₹343.75’ and ‘The stock ended Tuesday at ₹343.75, down 0.3’ · 0.39 % appears in both ‘Vedanta Aluminium shareholders saw a fall of’ and ‘The stock ended Tuesday at ₹343.75, down 0.3’",
+    "slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
+   ]
+  },
+  {
+   "build": "build-20261223-162832-premarket-2026-12-22",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [],
+   "left": [
+    "slide 7: ‘Chip shares across Asia’ belongs to another slide's story — say something about this slide's own fact"
+   ]
+  },
+  {
+   "build": "build-20261223-163320-premarket-2026-12-23",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [
+    {
+     "slide": 3,
+     "field": "copy",
+     "before": [
+      "Chip stocks fell as a group yesterday, and AMD dropped 8% of its own price on the day. That shows the whole chip group is nervous right now."
+     ],
+     "after": [
+      "Chip stocks fell as a group yesterday, and AMD dropped on the day. That shows the whole chip group is nervous right now."
+     ]
+    }
+   ],
+   "left": [
+    "slide 5: 3400 crore appears in both ‘The board approved purchases worth ₹3,400 cr’ and ‘The board cleared spending up to ₹3,400 cror’ · 425  appears in both ‘Vedanta Aluminium shareholders see ₹425 per ’ and ‘The board cleared spending up to ₹3,400 cror’",
+    "slide 6: 343.75  appears in both ‘Vedanta Aluminium shares closed at ₹343.75’ and ‘The stock ended Tuesday at ₹343.75, down 0.3’ · 0.39 % appears in both ‘Vedanta Aluminium shareholders saw a fall of’ and ‘The stock ended Tuesday at ₹343.75, down 0.3’",
+    "slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
+   ]
+  },
+  {
+   "build": "build-20261223-182353-premarket-2026-12-22",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [],
+   "left": [
+    "slide 7: ‘Chip shares across Asia’ belongs to another slide's story — say something about this slide's own fact"
+   ]
+  },
+  {
+   "build": "build-20261223-184100-premarket-2026-12-23-v9",
+   "passed_before": false,
+   "passed_after": true,
+   "changed": [
+    {
+     "slide": 2,
+     "field": "rows",
+     "before": [
+      {
+       "name": "Nasdaq close",
+       "value": "24,667.68",
+       "change": "down 1.40%"
+      },
+      {
+       "name": "Drop in points",
+       "value": "349.60",
+       "change": null
+      },
+      {
+       "name": "Session date",
+       "value": "22 Dec 2026",
+       "change": null
+      }
+     ],
+     "after": [
+      {
+       "name": "Nasdaq close",
+       "value": "24,667.68",
+       "change": "down 1.40%"
+      },
+      {
+       "name": "Session date",
+       "value": "22 Dec 2026",
+       "change": null
+      }
+     ]
+    },
+    {
+     "slide": 3,
+     "field": "rows",
+     "before": [
+      {
+       "name": "Sagar Defence price-to-earnings",
+       "value": "246 times",
+       "change": "at upper band"
+      },
+      {
+       "name": "Listed defence average P/E",
+       "value": "128 times",
+       "change": null
+      },
+      {
+       "name": "Premium over peers",
+       "value": "around two times",
+       "change": null
+      }
+     ],
+     "after": [
+      {
+       "name": "Sagar Defence price-to-earnings",
+       "value": "246 times",
+       "change": "at upper band"
+      },
+      {
+       "name": "Listed defence average price-to-earnings",
+       "value": "128 times",
+       "change": null
+      },
+      {
+       "name": "Premium over peers",
+       "value": "around two times",
+       "change": null
+      }
+     ]
+    }
+   ],
+   "left": []
+  },
+  {
+   "build": "build-20261223-190343-premarket-2026-12-23-v9",
+   "passed_before": false,
+   "passed_after": true,
+   "changed": [
+    {
+     "slide": 2,
+     "field": "rows",
+     "before": [
+      {
+       "name": "Nasdaq close",
+       "value": "24,667.68",
+       "change": "down 1.40%"
+      },
+      {
+       "name": "Drop in points",
+       "value": "349.60",
+       "change": null
+      },
+      {
+       "name": "Session date",
+       "value": "22 Dec 2026",
+       "change": null
+      }
+     ],
+     "after": [
+      {
+       "name": "Nasdaq close",
+       "value": "24,667.68",
+       "change": "down 1.40%"
+      },
+      {
+       "name": "Session date",
+       "value": "22 Dec 2026",
+       "change": null
+      }
+     ]
+    },
+    {
+     "slide": 3,
+     "field": "rows",
+     "before": [
+      {
+       "name": "Sagar Defence price-to-earnings",
+       "value": "246 times",
+       "change": "at upper band"
+      },
+      {
+       "name": "Listed defence average P/E",
+       "value": "128 times",
+       "change": null
+      },
+      {
+       "name": "Premium over peers",
+       "value": "around two times",
+       "change": null
+      }
+     ],
+     "after": [
+      {
+       "name": "Sagar Defence price-to-earnings",
+       "value": "246 times",
+       "change": "at upper band"
+      },
+      {
+       "name": "Listed defence average price-to-earnings",
+       "value": "128 times",
+       "change": null
+      },
+      {
+       "name": "Premium over peers",
+       "value": "around two times",
+       "change": null
+      }
+     ]
+    }
+   ],
+   "left": []
+  },
+  {
+   "build": "build-20261223-192103-premarket-2026-12-23",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [],
+   "left": [
+    "slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
+   ]
+  },
+  {
+   "build": "build-20261223-205432-premarket-2026-12-23",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [],
+   "left": [
+    "slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
+   ]
+  },
+  {
+   "build": "build-20261223-210430-premarket-2026-12-23-v9",
+   "passed_before": false,
+   "passed_after": true,
+   "changed": [
+    {
+     "slide": 2,
+     "field": "rows",
+     "before": [
+      {
+       "name": "Nasdaq close",
+       "value": "24,667.68",
+       "change": "down 1.40%"
+      },
+      {
+       "name": "Drop in points",
+       "value": "349.60",
+       "change": null
+      },
+      {
+       "name": "Session date",
+       "value": "22 Dec 2026",
+       "change": null
+      }
+     ],
+     "after": [
+      {
+       "name": "Nasdaq close",
+       "value": "24,667.68",
+       "change": "down 1.40%"
+      },
+      {
+       "name": "Session date",
+       "value": "22 Dec 2026",
+       "change": null
+      }
+     ]
+    },
+    {
+     "slide": 3,
+     "field": "rows",
+     "before": [
+      {
+       "name": "Sagar Defence price-to-earnings",
+       "value": "246 times",
+       "change": "at upper band"
+      },
+      {
+       "name": "Listed defence average P/E",
+       "value": "128 times",
+       "change": null
+      },
+      {
+       "name": "Premium over peers",
+       "value": "around two times",
+       "change": null
+      }
+     ],
+     "after": [
+      {
+       "name": "Sagar Defence price-to-earnings",
+       "value": "246 times",
+       "change": "at upper band"
+      },
+      {
+       "name": "Listed defence average price-to-earnings",
+       "value": "128 times",
+       "change": null
+      },
+      {
+       "name": "Premium over peers",
+       "value": "around two times",
+       "change": null
+      }
+     ]
+    }
+   ],
+   "left": []
+  },
+  {
+   "build": "build-20261223-214407-premarket-2026-12-23",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [],
+   "left": [
+    "slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
+   ]
+  },
+  {
+   "build": "build-20261223-215142-premarket-2026-12-23-v9",
+   "passed_before": false,
+   "passed_after": true,
+   "changed": [
+    {
+     "slide": 2,
+     "field": "rows",
+     "before": [
+      {
+       "name": "Nasdaq close",
+       "value": "24,667.68",
+       "change": "down 1.40%"
+      },
+      {
+       "name": "Drop in points",
+       "value": "349.60",
+       "change": null
+      },
+      {
+       "name": "Session date",
+       "value": "22 Dec 2026",
+       "change": null
+      }
+     ],
+     "after": [
+      {
+       "name": "Nasdaq close",
+       "value": "24,667.68",
+       "change": "down 1.40%"
+      },
+      {
+       "name": "Session date",
+       "value": "22 Dec 2026",
+       "change": null
+      }
+     ]
+    },
+    {
+     "slide": 3,
+     "field": "rows",
+     "before": [
+      {
+       "name": "Sagar Defence price-to-earnings",
+       "value": "246 times",
+       "change": "at upper band"
+      },
+      {
+       "name": "Listed defence average P/E",
+       "value": "128 times",
+       "change": null
+      },
+      {
+       "name": "Premium over peers",
+       "value": "around two times",
+       "change": null
+      }
+     ],
+     "after": [
+      {
+       "name": "Sagar Defence price-to-earnings",
+       "value": "246 times",
+       "change": "at upper band"
+      },
+      {
+       "name": "Listed defence average price-to-earnings",
+       "value": "128 times",
+       "change": null
+      },
+      {
+       "name": "Premium over peers",
+       "value": "around two times",
+       "change": null
+      }
+     ]
+    }
+   ],
+   "left": []
+  },
+  {
+   "build": "build-20261223-221322-premarket-2026-12-23",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [],
+   "left": [
+    "slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
+   ]
+  },
+  {
+   "build": "build-20261223-223649-premarket-2026-12-23",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [],
+   "left": [
+    "slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
+   ]
+  },
+  {
+   "build": "build-20261223-225722-premarket-2026-12-23",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [],
+   "left": [
+    "slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
+   ]
+  },
+  {
+   "build": "build-20261223-233102-premarket-2026-12-23",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [],
+   "left": [
+    "slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
+   ]
+  },
+  {
+   "build": "build-20261224-015256-premarket-2026-12-23",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [],
+   "left": [
+    "slide 7: $91 is already on slide 2: this slide looks ahead, so say what to watch and why, without that figure"
+   ]
+  },
+  {
+   "build": "build-20261224-022204-premarket-2026-12-23",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261224-025147-premarket-2026-12-23",
+   "passed_before": false,
+   "passed_after": true,
+   "changed": [
+    {
+     "slide": 3,
+     "field": "dek",
+     "before": "Indian investors tracking US tech stocks saw AMD fall 8% on Tuesday as chips sold off.",
+     "after": "Indian investors tracking US tech stocks saw AMD fall on Tuesday as chips sold off."
+    }
+   ],
+   "left": []
+  },
+  {
+   "build": "build-20261224-031716-premarket-2026-12-23",
+   "passed_before": false,
+   "passed_after": true,
+   "changed": [
+    {
+     "slide": 3,
+     "field": "dek",
+     "before": "Indian investors tracking US tech stocks saw AMD fall 8% on Tuesday as chips sold off.",
+     "after": "Indian investors tracking US tech stocks saw AMD fall on Tuesday as chips sold off."
+    }
+   ],
+   "left": []
+  },
+  {
+   "build": "build-20261224-032647-premarket-2026-12-18-v2",
+   "passed_before": false,
+   "passed_after": true,
+   "changed": [
+    {
+     "slide": 6,
+     "field": "copy",
+     "before": [
+      "GETCO (Gujarat Energy Transmission Corporation) awarded the letter of intent (a formal offer to supply) for power transformers. Voltamp will execute the order within 16 months from the commencement date."
+     ],
+     "after": [
+      "GETCO awarded the letter of intent (a formal offer to supply) for power transformers. Voltamp will execute the order within 16 months from the commencement date."
+     ]
+    }
+   ],
+   "left": []
+  },
+  {
+   "build": "build-20261224-035822-midday-2026-12-21-v2",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261224-042835-premarket-2026-12-18-v2",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261224-044801-midday-2026-12-21-v2",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261224-045630-premarket-2026-12-18-v2",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261224-051058-midday-2026-12-21-v2",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261224-052555-midday-2026-12-21-v2",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261224-054807-midday-2026-12-21-v2",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261224-070248-premarket-2026-12-24",
+   "passed_before": false,
+   "passed_after": true,
+   "changed": [
+    {
+     "slide": 7,
+     "field": "copy",
+     "before": [
+      "Hotter inflation left 85% odds of a January hike of at least 25 basis points."
+     ],
+     "after": [
+      "Hotter inflation left 85% odds of a January hike of at least 0.25 percentage points."
+     ]
+    }
+   ],
+   "left": []
+  },
+  {
+   "build": "build-20261224-075112-premarket-2026-12-24",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261224-081622-premarket-2026-12-24",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261224-085351-premarket-2026-12-24",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [],
+   "left": [
+    "slide 2: the paragraph runs to 4 lines, more than its three lines hold: say it in at most 160 characters"
+   ]
+  },
+  {
+   "build": "build-20261224-092252-midday-2026-12-21-v2",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261224-114120-premarket-2026-12-17-v2",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [],
+   "left": [
+    "slide 4: ₹400 is in the closing slide's headline: leave it out of this slide's body and keep the rest of the line"
+   ]
+  },
+  {
+   "build": "build-20261224-122152-premarket-2026-12-17-v2",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261224-130508-evening-2026-12-21-v3",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261224-130556-premarket-2026-12-17-v2",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261224-134056-premarket-2026-12-17-v2",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261224-140025-evening-2026-12-21-v3",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [],
+   "left": [
+    "slide 6: 51 words on the slide (≤ 50)"
+   ]
+  },
+  {
+   "build": "build-20261224-145810-evening-2026-12-21-v3",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261224-164805-premarket-2026-12-24-v2",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261224-173915-postmarket-2026-12-21-v2",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261224-180840-postmarket-2026-12-21-v2",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [],
+   "left": [
+    "slide 4: “November inflation reached of prices measured a year earlier” breaks off at “reached of”: a figure is missing, write the sentence whole"
+   ]
+  },
+  {
+   "build": "build-20261224-183947-postmarket-2026-12-21-v2",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [],
+   "left": [
+    "slide 4: “November inflation reached of prices measured a year earlier” breaks off at “reached of”: a figure is missing, write the sentence whole"
+   ]
+  },
+  {
+   "build": "build-20261224-192455-postmarket-2026-12-21-v2",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261224-200152-midday-2026-12-19-v2",
+   "passed_before": false,
+   "passed_after": true,
+   "changed": [
+    {
+     "slide": 3,
+     "field": "kicker",
+     "before": "Since Listing",
+     "after": "This year"
+    },
+    {
+     "slide": 3,
+     "field": "dek",
+     "before": "On Friday, shareholders who bought at listing on 15 June 2026 were down 33%.",
+     "after": "On Friday, the stock was down 33% this year for shareholders."
+    },
+    {
+     "slide": 6,
+     "field": "dek",
+     "before": "At Friday’s close, shareholders who bought near the peak were around 30% below June’s ₹538 high.",
+     "after": "At Friday’s close, shareholders who bought near the peak were around 35% below June’s ₹538 high."
+    }
+   ],
+   "left": []
+  },
+  {
+   "build": "build-20261224-211246-midday-2026-12-17-v2",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [],
+   "left": [
+    "slide 6: a net interest margin is what a lender earns on loans minus what it pays, never a share of sales",
+    "slide 7: “High gold prices”: the facts say “weak gold prices”"
+   ]
+  },
+  {
+   "build": "build-20261224-221946-midday-2026-12-17-v2",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [],
+   "left": [
+    "slide 3: ‘Manappuram Finance gets a gold-price lift’ gives a cause without its direction: say whether Manappuram Finance gets a gold-price rose or fell"
+   ]
+  },
+  {
+   "build": "build-20261225-090143-midday-2026-12-19-v2",
+   "passed_before": false,
+   "passed_after": true,
+   "changed": [
+    {
+     "slide": 3,
+     "field": "kicker",
+     "before": "Since Listing",
+     "after": "This year"
+    },
+    {
+     "slide": 3,
+     "field": "dek",
+     "before": "On 15 June 2026, shareholders who bought at listing were down 33%.",
+     "after": "The stock was down 33% this year for shareholders."
+    },
+    {
+     "slide": 6,
+     "field": "dek",
+     "before": "At Friday’s close, shareholders who bought near the peak were around 30% below June’s ₹538 high.",
+     "after": "At Friday’s close, shareholders who bought near the peak were around 35% below June’s ₹538 high."
+    }
+   ],
+   "left": []
+  },
+  {
+   "build": "build-20261225-090243-postmarket-2026-12-21-v2",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261225-091716-midday-2026-12-17-v2",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261225-093402-premarket-2026-12-24-v2",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261225-094500-midday-2026-12-19-v2",
+   "passed_before": false,
+   "passed_after": true,
+   "changed": [
+    {
+     "slide": 3,
+     "field": "kicker",
+     "before": "Since Listing",
+     "after": "This year"
+    },
+    {
+     "slide": 3,
+     "field": "dek",
+     "before": "On 15 June 2026, shareholders who bought at listing were down 33%.",
+     "after": "The stock was down 33% this year for shareholders."
+    }
+   ],
+   "left": []
+  },
+  {
+   "build": "build-20261225-100500-postmarket-2026-12-21-v2",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261225-100600-midday-2026-12-17-v2",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261225-121401-midday-2026-12-20-v2",
+   "passed_before": false,
+   "passed_after": false,
+   "changed": [
+    {
+     "slide": 5,
+     "field": "copy",
+     "before": [
+      "After the divestment, Lupin will continue to serve the Brazilian market through a dedicated local affiliate. Brazilian customers keep their supply."
+     ],
+     "after": [
+      "After the divestment, Lupin will continue to serve the Brazilian market through a dedicated local affiliate."
+     ]
+    },
+    {
+     "slide": 6,
+     "field": "copy",
+     "before": [
+      "The buyer is a wholly owned subsidiary of Biolab & Co, so Lupin agreed to divest its Brazilian arm to Biolab Farma Genericos Ltda."
+     ],
+     "after": [
+      "The buyer is a wholly owned subsidiary of Biolab & Co. Lupin agreed to divest its Brazilian arm to Biolab Farma Genericos Ltda."
+     ]
+    }
+   ],
+   "left": [
+    "slide 2: name the affected group (shareholders) in a sentence of the body, as the people it affects (they decided nothing unless the fact says so): the heading and dek leave it out"
+   ]
+  },
+  {
+   "build": "build-20261225-153333-midday-2026-12-20-v2",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261225-163741-midday-2026-12-20-v2",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261225-171242-midday-2026-12-20-v2",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261225-171342-midday-2026-12-17-v2",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261225-183827-midday-2026-12-19-v2",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  },
+  {
+   "build": "build-20261225-185553-evening-2026-12-21-v4",
+   "passed_before": true,
+   "passed_after": true,
+   "changed": [],
+   "left": []
+  }
+ ]
+}
