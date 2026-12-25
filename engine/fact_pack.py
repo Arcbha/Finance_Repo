@@ -377,17 +377,22 @@ def without_own_day(text, source):
 
 
 def same_days(text, part, at):
-    """every day and year the fact names stands in this passage: printed there, as the weekday it was within a week of the article, or, for a
+    """every day and year the fact names stands in this passage: printed there, as the weekday it was in the week up to the article (a "Friday" in
+    a Sunday article is the 18th, never the 25th), or, for a
     year, the article's own ("November 2026" for "November", "Tuesday, 22 Dec 2026" for "On Tuesday", E-314)"""
     low, have = part.lower(), days_in(part)
     if at:
-        have = have | {(d.day, MONTHS[d.month - 1]) for k in range(-7, 8) for d in [date.fromordinal(at.toordinal() + k)] if WEEK[d.weekday()] in low}
+        have = have | {(d.day, MONTHS[d.month - 1]) for k in range(-6, 1) for d in [date.fromordinal(at.toordinal() + k)] if WEEK[d.weekday()] in low}
     years = set(re.findall(r"\b(?:19|20)\d\d\b", text)) - set(re.findall(r"\b(?:19|20)\d\d\b", part)) - ({str(at.year)} if at else set())
     return days_in(text) <= have and not years
 
 
 MAYBE = re.compile(r"\b(?:may|might|could|would|likely|possibl[ey]|expect\w*|estimat\w*|plan(?:s|ned|ning)?|propos\w+|reportedly|allege\w*|if|consider\w*|discuss\w*|"
-                   r"explor\w*|set to|prepar\w+|seek\w*|subject to|pending|aim\w*|potential\w*)\b", re.I)
+                   r"explor\w*|set to|prepar\w+|seek\w*|subject to|pending|aim\w*|potential\w*|den(?:y|ies|ied)|unconfirmed|rumou?r\w*|speculat\w+|claim(?:s|ed)?|"
+                   r"(?:media |news )?reports? (?:that|said|say|suggest\w*)|(?:sources|people) (?:say|said|familiar|close to|aware)|according to sources)\b", re.I)
+OPPOSITES = [(re.compile(rf"(?i)\b(?:{a})\b"), re.compile(rf"(?i)\b(?:{b})\b")) for a, b in (
+    (r"approv(?:e|es|ed)|clear(?:s|ed)|accept(?:s|ed)?", r"reject(?:s|ed)?|refus(?:e|es|ed)|block(?:s|ed)?|turn(?:s|ed) down"),
+    (r"confirm(?:s|ed)?", r"den(?:y|ies|ied)"), (r"start(?:s|ed)?|resum(?:e|es|ed)|launch(?:es|ed)?", r"halt(?:s|ed)?|suspend(?:s|ed)?|cancel(?:s|led)?|withdr[ae]w[sn]?"))]
 NAMES = re.compile(r"\b[A-Z][A-Za-z&-]{2,}")
 NOT_NAMES = {"The", "This", "That", "These", "Those", "After", "Before", "Following", "Not", "All", "For", "And", "But", "Its", "Their", "Last", "Next", "Both", "Each", "Most",
              "With", "From", "Over", "Under", "Chairman", "Shares", "Company", "How", "What", "Why", "When", "Who", "Chief", "Ltd", "Limited"}
@@ -422,6 +427,42 @@ def same_order(who, passage, title):
     return True
 
 
+def opposite(text, sentence):
+    """"approved" against an article that says "rejected", and the other way round"""
+    return any(x.search(text) and not y.search(text) and y.search(sentence) and not x.search(sentence) for a, b in OPPOSITES for x, y in ((a, b), (b, a)))
+
+
+GIVES, TAKES = r"sell(?:s|ing)?|sold|divest(?:s|ed|ing)?", r"buy(?:s|ing)?|bought|acquir(?:e|es|ed|ing)|purchas(?:e|es|ed|ing)"
+RUN = r"((?:[A-Z][\w&.-]*\s)*[A-Z][\w&-]+)"
+
+
+def roles(text):
+    """{name: "gives" or "takes"} in a sale: "Lupin sells … to Biolab", "sold to Biolab by Lupin" and "Biolab buys … from Lupin" are one deal"""
+    out = {}
+    for clause in re.split(r"[;:]|\s(?:while|after|but|as)\s", text):
+        m = re.search(rf"\b(?:(?P<g>{GIVES})|(?P<t>{TAKES}))\b", clause)
+        if not m:
+            continue
+        me, them, other = ("gives", "takes", "to") if m["g"] else ("takes", "gives", "from")
+        by = re.search(rf"\bby (?:the )?{RUN}", clause[m.end():])
+        far = re.search(rf"\b{other} (?:the )?{RUN}", clause[m.end():])
+        before = re.findall(rf"\b{RUN}(?!['’\w])", clause[:m.start()])
+        passive = re.search(r"\b(?:is|are|was|were|be|been|being)\s+(?:\w+ly )?$", clause[:m.start()])
+        me_is = by[1] if by else before[-1] if before and not passive else ""
+        for run, role in ((me_is, me), (far[1] if far else "", them)):
+            for w in names(run):
+                out[w.lower()] = role
+    return out
+
+
+def swapped(text, source):
+    """the fact turns buyer and seller round: the article's sentences about that deal give each side the other part"""
+    mine = roles(text)
+    seen = [{w: r == mine[w] for w, r in roles(x).items() if w in mine} for x in sentences(source)] if len(mine) > 1 else []
+    seen = [x for x in seen if len(x) > 1]
+    return bool(seen) and not any(all(x.values()) for x in seen) and any(not any(x.values()) for x in seen)
+
+
 def unsure(sentence, want):
     """the sentence hedges what the fact says ("might raise as much as"), not something else in it ("… as traders expect a rate rise")"""
     return any(MAYBE.search(c) and len(want & content(c)) >= 0.5 * max(1, len(content(MAYBE.sub(" ", c)))) for c in re.split(r"[,;:—]| as | and | but ", sentence))
@@ -446,7 +487,8 @@ def stated(text, source):
             # denied that Pernod Ricard India had filed its papers (E-314)
             for p, near in ((part, part), (" ".join(parts[i:i + 2]), max(parts[i:i + 2], key=lambda x: len(want & content(x))))):
                 if (len(want & content(p)) >= 0.8 * len(want) and way(text)[0] == way(near)[0] and way(text)[1:] in (way(p)[1:], way(near)[1:])
-                        and same_order(who, p, title) and (MAYBE.search(text) or not unsure(near, want)) and same_days(text, p, at)):
+                        and same_order(who, p, title) and (MAYBE.search(text) or not unsure(near, want)) and same_days(text, p, at)
+                        and not opposite(text, near) and not swapped(text, source)):
                     return True
     return False
 
@@ -514,6 +556,7 @@ def check(facts, texts, single_source=False, dates=False):
         # (2026-12-18 review: "+5%" was accepted when both sources printed "−5%")
         backing = [sid for sid, t in texts.items() if figs and fig_meaning.backs(f.get("text", ""), t, NOT_FIGURES)]
         cited = list(dict.fromkeys(s for s in f.get("sources") or [] if s in texts))
+        backing = [sid for sid in backing if not swapped(f.get("text", ""), texts[sid])]       # right price, wrong seller
         # one article often gives the figure and another the day ("announced on Friday"): any source the row cites may carry the date
         undated = bool(backing) and not any(dated_as(f.get("text", ""), texts[sid]) for sid in dict.fromkeys([*backing, *cited]))
         backing = [] if undated else backing

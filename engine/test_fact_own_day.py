@@ -144,3 +144,37 @@ def test_a_pre_market_draft_uses_the_same_rule(tmp_path, monkeypatch):
         with pytest.raises(SystemExit):
             fact_pack.draft("premarket-2026-12-28", quotes=[], single_source=article)
         assert seen["dates"] is want
+
+
+SOLD = ("# Lupin sells Brazilian arm to Biolab\n2026-12-20T11:51:16+05:30\n\nLupin has agreed to sell its Brazilian subsidiary Medquimica to Biolab for $40 million. "
+        "The shareholders were told on Friday that the board approved the disposal of the Brazilian subsidiary Medquimica.")
+
+
+def test_a_weekday_is_the_one_before_the_article_never_the_next():
+    said = "The Lupin board told shareholders on Friday, {} December 2026 that it approved the disposal of the Brazilian subsidiary Medquimica"
+    assert fact_pack.same_days(said.format(18), SOLD.split("\n\n")[1], fact_pack.published(SOLD))
+    assert not fact_pack.same_days(said.format(25), SOLD.split("\n\n")[1], fact_pack.published(SOLD))
+
+
+@pytest.mark.parametrize("text, wrong", [
+    ("Lupin agreed to sell Medquimica to Biolab for $40 million", False),
+    ("Medquimica was sold to Biolab by Lupin for $40 million", False),
+    ("Biolab agreed to buy Medquimica from Lupin for $40 million", False),
+    ("Biolab agreed to sell Medquimica to Lupin for $40 million", True),
+    ("Medquimica was sold by Biolab to Lupin for $40 million", True),
+    ("Lupin agreed to acquire Medquimica from Biolab for $40 million", True),
+])
+def test_buyer_and_seller_never_change_places(text, wrong):
+    assert fact_pack.swapped(text, SOLD) is wrong
+    row = fact_pack.check([{"id": "F01", "text": text, "sources": ["S01"]}], {"S01": SOLD}, True, True)[0]
+    assert (row["status"] != "OK") is wrong, row
+
+
+@pytest.mark.parametrize("line", ["Sources claim the regulator approved the merger of the two listed cement companies",
+                                  "The company denied that the regulator approved the merger of the two listed cement companies",
+                                  "The regulator rejected the merger of the two listed cement companies"])
+def test_a_rumour_a_denial_or_a_refusal_is_no_approval(line):
+    fact = "The regulator approved the merger of the two listed cement companies"
+    head = "# Cement merger news\n2026-12-20T11:51:16+05:30\n\n"
+    assert not fact_pack.stated(fact, head + line + ".")
+    assert fact_pack.stated(fact, head + fact + ".")
