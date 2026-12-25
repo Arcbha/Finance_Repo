@@ -3,11 +3,10 @@
  "totals": {
   "ACCEPTED": 1,
   "ADAPTED": 4,
-  "CLOSED": 2,
+  "CLOSED": 4,
   "DEFERRED": 3,
   "REVIEWED": 4,
   "SUBMITTED": 10,
-  "VERIFIED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -52,8 +51,8 @@
    "title": "A correct weekday or date is changed to another trading day",
    "area": "engine/fact_pack.py",
    "priority": "P0",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "The patch adds exceptions to a rule that was too wide. Ours turns it round: a day is checked only when a listed share, an index or the rupee moved and the day belongs to that verb.",
    "prs": [
@@ -62,7 +61,7 @@
    "outcome": "8 submitted cases and 21 of our own pass. Over 22,021 sentences of 553 saved files the old rule touched 7, the new one none. Full suite: 1,723 passed, 3 skipped.",
    "related": null,
    "submitted_at": "2026-12-25T17:58:31+00:00",
-   "updated_at": "2026-12-25T19:03:06+00:00",
+   "updated_at": "2026-12-25T19:10:30+00:00",
    "revision": 1,
    "key": "120e39a6d133264e",
    "files": {
@@ -98,6 +97,11 @@
      "status": "VERIFIED",
      "at": "2026-12-25T19:03:06+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-25T19:10:30+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -214,8 +218,8 @@
    "title": "A regulator approval is reworded to saw",
    "area": "engine/claims.py",
    "priority": "P0",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Our fix (E-388) matches a regulator to the body the article names, and code never rewords an approval, vote or refusal. An approval that is only awaited no longer backs a finished one.",
    "prs": [
@@ -224,7 +228,7 @@
    "outcome": "Full suite passed. No paid build on it yet.",
    "related": null,
    "submitted_at": "2026-12-25T17:58:35+00:00",
-   "updated_at": "2026-12-25T18:29:01+00:00",
+   "updated_at": "2026-12-25T19:10:30+00:00",
    "revision": 1,
    "key": "5d48a92511d79791",
    "files": {
@@ -260,6 +264,11 @@
      "status": "VERIFIED",
      "at": "2026-12-25T18:29:01+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-25T19:10:30+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -1067,6 +1076,78 @@
      "by": "account-1"
     }
    ]
+  }
+ ],
+ "assignments": [
+  {
+   "id": "A1-20261225-company-owner-check-from-one-list-of-entities-per-article",
+   "title": "Company-owner check from one list of entities per article",
+   "area": "engine/fig_meaning.py",
+   "priority": "P1",
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261225-the-figure-check-takes-a-nearby-capitalised-word-as-the-owne",
+   "assigned_at": "2026-12-25T18:13:22+00:00"
+  },
+  {
+   "id": "A1-20261225-inventory-of-dead-switches-and-tools-only-scripts",
+   "title": "Inventory of dead switches and tools-only scripts",
+   "area": "studio/model-routing.json",
+   "priority": "P3",
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261225-six-settings-and-two-scripts-that-nothing-in-the-engine-uses",
+   "assigned_at": "2026-12-25T18:16:44+00:00"
+  },
+  {
+   "id": "A1-20261225-name-invented-text-or-scenery-in-a-bought-cover-clip",
+   "title": "Name invented text or scenery in a bought cover clip",
+   "area": "engine/poster.py",
+   "priority": "P1",
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261225-a-bought-cover-clip-can-invent-lettering-and-scenery-that-no",
+   "assigned_at": "2026-12-25T18:16:34+00:00"
+  },
+  {
+   "id": "A1-20261225-one-word-check-for-drafts-plans-and-saved-posts",
+   "title": "One word check for drafts, plans and saved posts",
+   "area": "engine/copy_contract.py",
+   "priority": "P2",
+   "status": "ASSIGNED",
+   "owner": "account-2",
+   "finding": null,
+   "assigned_at": "2026-12-25T18:16:42+00:00"
+  },
+  {
+   "id": "A1-20261225-read-the-first-days-of-the-wake-trial",
+   "title": "Read the first days of the wake trial",
+   "area": "tools/wake-trial/trial_report.py",
+   "priority": "P2",
+   "status": "ASSIGNED",
+   "owner": "account-2",
+   "finding": null,
+   "assigned_at": "2026-12-25T18:16:47+00:00"
+  },
+  {
+   "id": "A1-20261225-rehearse-later-stages-for-a-post-that-was-never-rendered",
+   "title": "Rehearse later stages for a post that was never rendered",
+   "area": "engine/rehearse.py",
+   "priority": "P1",
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261225-a-post-that-was-never-rendered-can-be-rehearsed-to-the-end",
+   "assigned_at": "2026-12-25T18:16:36+00:00"
+  },
+  {
+   "id": "A1-20261225-step-rows-miss-model-calls-that-the-receipts-count",
+   "title": "Step rows miss model calls that the receipts count",
+   "area": "engine/run_report.py",
+   "priority": "P2",
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261225-deepseek-calls-the-receipts-count-have-no-step-row-or-a-row",
+   "assigned_at": "2026-12-25T18:16:39+00:00"
   }
  ]
 }

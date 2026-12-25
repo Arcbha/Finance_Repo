@@ -27,6 +27,13 @@
    "pr": "682",
    "commit": "c7e3bbcf0",
    "outcome": "8 submitted cases and 21 of our own pass. Over 22,021 sentences of 553 saved files the old rule touched 7, the new one none. Full suite: 1,723 passed, 3 skipped."
+  },
+  {
+   "at": "2026-12-25T19:10:30+00:00",
+   "status": "CLOSED",
+   "key": "120e39a6d133264e",
+   "reason": "independently verified",
+   "finding_commit": "94e580942793b98e32266d4b2b862b26a676c03f"
   }
  ]
 }
