@@ -1,26 +1,22 @@
 {
   "step": "plan",
-  "status": "failed",
-  "problems": [
-    "✗ slide 8: 'IPO' alone — write 'IPO investors' ('Follow The Rupee Magazine to see where I')",
-    "✗ caption: 'IPO' alone — write 'IPO investors' ('A fintech can turn a profit without gett')",
-    "✗ house style: deep: a sector or macro post names the listed companies its facts name (2-4, none from general knowledge; with none, the group it hits) and prints the effect a fact states"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "sol",
-      "seconds": 76.9,
-      "rc": 1
+      "seconds": 2.1,
+      "rc": 0
     }
   ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/facts.json": "5d6f2a93bc294166a3a572ee4b03917a83a58b711653263789e83dd671e40f29"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/carousel.json": null,
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/notes.md": "ab8e4610462d23053ff1cd1a1b6142c25abbad3a8c8fc172676c7b56b1d3abab"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/carousel.json": "974b6193bc5c2709dbe7e64e93a00a9a88cb738e1f666809f123167013c2b75c",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/notes.md": "254d38b94663982efaf45cc878d723058259671c5da9b80da0d67159b52bc480"
   },
-  "at": "2026-12-25T22:17:48+00:00",
-  "req": "build-20261226-023045-evening-2026-12-24-v2",
-  "attempt": "51855504763.1"
+  "at": "2026-12-25T23:43:38+00:00",
+  "req": "build-20261226-042504-evening-2026-12-24-v2",
+  "attempt": "51865357285.1"
 }
