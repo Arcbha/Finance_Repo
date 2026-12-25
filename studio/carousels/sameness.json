@@ -283,7 +283,10 @@
     "ledger sheet photo strip at the foot",
     "pharmacy counter handover photo in an upper band",
     "headline and body above a factory yard photo at the foot",
-    "office tower and tree photo in an upper band"
+    "office tower and tree photo in an upper band",
+    "headline and body above a photo filling the lower half",
+    "photo band across the top over the headline",
+    "picture band across the top over headline, body and follow line"
    ],
    "concepts": [
     "frame",
@@ -361,7 +364,8 @@
     "harbour crane on a quay",
     "early-morning financial district skyline",
     "rooftop skyline with water tanks and two lit windows along the foot of the cover",
-    "apartment rooftops with water tanks and lit windows along the cover foot"
+    "apartment rooftops with water tanks and lit windows along the cover foot",
+    "glass office towers at dusk"
    ],
    "concepts": [
     "bars",
@@ -9794,6 +9798,81 @@
     "spik",
     "strip"
    ]
+  },
+  "E1048": {
+   "name": "painted hands cradling a faceted amber tumbler on the cover",
+   "aliases": [],
+   "concepts": [
+    "amber",
+    "cover",
+    "cradl",
+    "facet",
+    "hand",
+    "paint",
+    "tumbler"
+   ]
+  },
+  "E1049": {
+   "name": "small empty shot glass at the cover's lower right",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "empty",
+    "glas",
+    "s",
+    "shot"
+   ]
+  },
+  "E1050": {
+   "name": "pale rectangle over the picture behind the cover dek",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "dek",
+    "pale",
+    "photo",
+    "rectangle"
+   ]
+  },
+  "E1051": {
+   "name": "stacked cartons in a warehouse",
+   "aliases": [],
+   "concepts": [
+    "carton",
+    "stack",
+    "warehouse"
+   ]
+  },
+  "E1052": {
+   "name": "bottling line receding diagonally",
+   "aliases": [],
+   "concepts": [
+    "bottl",
+    "diagonally",
+    "line",
+    "reced"
+   ]
+  },
+  "E1053": {
+   "name": "steel tanks beside an open factory shed",
+   "aliases": [],
+   "concepts": [
+    "factory",
+    "open",
+    "shed",
+    "steel",
+    "tank"
+   ]
+  },
+  "E1054": {
+   "name": "soft light gradient behind the closing text",
+   "aliases": [],
+   "concepts": [
+    "clos",
+    "gradient",
+    "light",
+    "text"
+   ]
   }
  },
  "posts": {
@@ -11984,6 +12063,101 @@
     "man checking his phone photo band",
     "stacked metal rods photo band",
     "text-only follow slide with logo lockup"
+   ]
+  },
+  "evening-2026-12-21-v4": {
+   "elements": [
+    "E1048",
+    "E1049",
+    "E1050",
+    "E005",
+    "E087",
+    "E090",
+    "E117",
+    "E149",
+    "E159",
+    "E165",
+    "E172",
+    "E319",
+    "E320",
+    "E343",
+    "E358",
+    "E411",
+    "E416",
+    "E418",
+    "E456",
+    "E484",
+    "E486",
+    "E487",
+    "E504",
+    "E505",
+    "E506",
+    "E520",
+    "E537",
+    "E541",
+    "E547",
+    "E557",
+    "E558",
+    "E563",
+    "E566",
+    "E567",
+    "E568",
+    "E582",
+    "E583",
+    "E611",
+    "E619",
+    "E654",
+    "E655",
+    "E719",
+    "E721",
+    "E748",
+    "E758",
+    "E760",
+    "E766",
+    "E770",
+    "E782",
+    "E789",
+    "E796",
+    "E837",
+    "E838",
+    "E839",
+    "E840",
+    "E849",
+    "E851",
+    "E856",
+    "E932",
+    "E939",
+    "E941",
+    "E944",
+    "E951",
+    "E953",
+    "E1051",
+    "E1052",
+    "E1053",
+    "E008",
+    "E002",
+    "E162",
+    "E269",
+    "E271",
+    "E300",
+    "E301",
+    "E512",
+    "E518",
+    "E981",
+    "E1054"
+   ],
+   "phrases": [
+    "painted hands cradling a faceted amber tumbler on the cover",
+    "small empty shot glass at the cover's lower right",
+    "pale rectangle over the picture behind the cover dek",
+    "headline and body above a photo filling the lower half",
+    "photo band across the top over the headline",
+    "picture band across the top over headline, body and follow line",
+    "stacked cartons in a warehouse",
+    "bottling line receding diagonally",
+    "steel tanks beside an open factory shed",
+    "glass office towers at dusk",
+    "soft light gradient behind the closing text"
    ]
   }
  }

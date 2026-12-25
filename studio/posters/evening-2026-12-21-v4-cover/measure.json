@@ -1,0 +1,181 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "21 December · Evening",
+   "px": 28,
+   "l": 60,
+   "r": 408,
+   "t": 150,
+   "b": 184,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.214,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Pernod Ricard",
+   "px": 96,
+   "l": 60,
+   "r": 760,
+   "t": 222,
+   "b": 318,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "India files",
+   "px": 96,
+   "l": 60,
+   "r": 760,
+   "t": 318,
+   "b": 414,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "for its IPO",
+   "px": 96,
+   "l": 60,
+   "r": 760,
+   "t": 414,
+   "b": 510,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Its French parent could collect up to",
+   "px": 44,
+   "l": 60,
+   "r": 960,
+   "t": 548,
+   "b": 601,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "$1 billion, a report says. The Indian",
+   "px": 44,
+   "l": 60,
+   "r": 960,
+   "t": 601,
+   "b": 654,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "business would get none.",
+   "px": 44,
+   "l": 60,
+   "r": 960,
+   "t": 654,
+   "b": 707,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 60,
+   "r": 687.5625,
+   "t": 212,
+   "b": 328,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 60,
+   "r": 295.734375,
+   "t": 308,
+   "b": 424,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 295.734375,
+   "r": 488.34375,
+   "t": 308,
+   "b": 424,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 60,
+   "r": 488.328125,
+   "t": 404,
+   "b": 520,
+   "family": "Inter",
+   "bridge": 4.5
+  }
+ ],
+ "readerIssues": []
+}

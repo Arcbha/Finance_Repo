@@ -1,0 +1,23 @@
+# Desk pack — evening-2026-12-21-v4
+Edition day: 2026-12-21. Judge every date as of that day.
+
+## Confirmed facts (only these may print a figure)
+A background or compare line under a fact stands in the fact's own article: a slide may say it, its figures are not printed. A why was found near the fact: check that it can be this fact's cause (right period, right company) before you accept a slide that says so.
+- F01: | F01 | The Indian subsidiary of French spirits major Pernod Ricard, known for its Absolut Vodka, Jameson whiskey and other popular alcohol brands, has filed its draft IPO papers confidentially with market regulator Sebi, according to a newspaper advertisement
+- F02: | F02 | Pernod Ricard India's proposed mainboard IPO, for which it filed draft papers with Sebi, BSE and NSE, could raise as much as $1 billion entirely through an offer for sale by the French parent, a report said ahead of the filing. | Retail investors weigh
+  background: In an offer for sale, the selling shareholder sells shares; in an IPO with only an OFS, all proceeds go to the seller
+- F03: | F03 | Pernod Ricard has operated in India for more than 30 years, employs more than 1,300 people, sells 32 brands and runs a production network of 20 sites, according to its website. | Indian investors judging the scale of the business | S01 | — | OK |
+  background: Pernod Ricard is the French spirits major whose brands include Royal Stag, Blenders Pride, Chivas Regal, Jameson and Absolut; Pernod Ricard has built a sizeable presence across whisky, vodka and premium spirits in India
+  compare: Its India presence spans more than 30 years
+- F04: | F04 | Carlsberg India's IPO, entirely an offer for sale in which promoter South Asian Breweries will sell up to 8.64 crore equity shares, closed on 21 December 2026 at a price band of ₹404-425 per share. | Retail investors comparing Pernod Ricard India with 
+- F05: | F05 | Three mainboard and three SME IPOs are scheduled to open this week, collectively seeking to raise ₹4,089 crore, after seven mainboard and six SME IPOs last week raised ₹8,600 crore. | Retail investors tracking the primary market calendar | S01 | — | OK
+
+## Planned words, slide by slide
+1. Pernod Ricard India files for its IPO | Its French parent could collect up to $1 billion, a report says. The Indian business would get none. | Its French parent could collect up to $1 billion, a report says. The Indian business would get none. | who: prospective shareholders  [cites F01]
+2. Pernod Ricard India’s IPO could raise $1 billion, report says | Its French parent could collect up to $1 billion by selling shares it already owns. | body: ["The report came before the company filed its draft IPO papers. Selling existing shares this way is called an offer for sale."] | who: Its French parent  [cites F02]  [47 of at most 50 words]
+3. Pernod Ricard India files draft papers confidentially | Prospective shareholders can see the IPO is still at an early, draft stage. | body: ["The confidential filing went to the market regulator. A newspaper advertisement by the company, known for Absolut Vodka and Jameson whiskey, publicised it."] | who: Prospective shareholders  [cites F01]  [43 of at most 50 words]
+4. Pernod Ricard India applicants would buy the parent’s shares | These shares already exist, and the parent company owns them today. | body: ["An IPO allotment would pass ownership from that seller to successful applicants."] | who: The parent company  [cites F02]  [32 of at most 50 words]
+5. Pernod Ricard India runs 20 production sites | Prospective shareholders can size up a business selling whisky, vodka and premium spirits. | body: ["The company has operated in India for more than 30 years, employs more than 1,300 people and sells 32 brands."] | who: prospective shareholders  [cites F03]  [40 of at most 50 words]
+6. Carlsberg India closes its offer-for-sale IPO | Carlsberg India applicants could bid for existing shares, the same structure Pernod Ricard India proposes. | body: ["The offer closed on 21 December 2026 at a price band of ₹404-425 per share."] | who: Carlsberg India applicants  [cites F04]  [36 of at most 50 words]
+7. Pernod Ricard India’s IPO bidding dates are still awaited | A dated offer schedule would tell prospective shareholders when they can apply. | body: ["Three mainboard and three SME IPOs open this week, together seeking to raise ₹4,089 crore."] | who: prospective shareholders  [cites F05]  [36 of at most 38 words]
+8. Pernod Ricard India puts the seller in focus | Upcoming IPO explainers show prospective shareholders where the money goes. | who: prospective shareholders  [cites F02]

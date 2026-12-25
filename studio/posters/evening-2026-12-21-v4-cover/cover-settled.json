@@ -1,0 +1,167 @@
+{
+ "options": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The full glass and the empty one",
+   "idea": "Two violet-sleeved hands hold an enormous tumbler of amber spirit. A tiny empty glass stands beside it. The seller holds the whole pour and the Indian business gets none.",
+   "beats": "Read the filing, see the giant full glass, then notice the small empty one.",
+   "alt": "Illustration of two hands holding a giant tumbler of amber spirit beside a tiny empty glass on a pale lilac background.",
+   "art": {
+    "prompt": "Contemporary editorial gouache illustration with large simple shapes, soft dry-brush grain and crisp edges. Vertical 4:5 composition. The upper 55 percent of the picture is completely empty, flat, even pale lilac. In the lower 42 percent, one enormous wide low crystal tumbler, nearly full of glowing amber-orange liquid, is held firmly by two large hands coming in from the left and right edges, deep violet coat sleeves with small coral cuffs, five natural fingers on each hand. The tumbler is slightly tilted so the amber surface makes one broad slanting wave. In front at the lower right stands one tiny empty clear glass, clean and dry, clearly separate from the tumbler. Soft violet shadow beneath. No face, no bottle, no label, no text, no letters, no logos.",
+    "ref": [],
+    "size": "1280x1600",
+    "position": "50% 100%"
+   },
+   "label": {
+    "text": "21 December · Evening",
+    "x": 60,
+    "y": 150,
+    "size": 28
+   },
+   "claim": {
+    "lines": [
+     "Pernod Ricard",
+     "India *files*",
+     "for its IPO"
+    ],
+    "x": 60,
+    "y": 222,
+    "w": 700,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "Its French parent could collect up to",
+     "$1 billion, a report says. The Indian",
+     "business would get none."
+    ],
+    "x": 60,
+    "y": 548,
+    "w": 900,
+    "size": 44,
+    "ink": "type",
+    "plate": "base"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Editorial gouache illustration with dry-brush grain",
+     "kept": "The bookmark's single amber drink glowing on one flat field",
+     "fresh": "Lilac instead of terracotta, a giant scale, two holding hands and a tiny empty glass that tells the offer-for-sale story"
+    },
+    "artwork": {
+     "offered": [
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-34",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-25"
+     ],
+     "chose": null,
+     "why": "None of the offered pictures shows a drink, a seller or a share sale. Using one as the base would need the words to explain the picture, so this is a new picture in the taste sheet's language.",
+     "taste": {
+      "from": "20261128-191440-shots-23",
+      "took": "One glass of amber spirit as the only warm object on a plain field, with painterly grain"
+     }
+    }
+   },
+   "motion": {
+    "action": "The two hands slowly tilt the giant tumbler a little to the left and back to the right, and the amber liquid rolls inside it in one broad, smooth, steady repeating wave.",
+    "still": "The lilac field, all the text and the tiny empty glass stay completely still."
+   },
+   "echo": {
+    "element": "The giant amber tumbler and the violet-sleeved hands",
+    "s3": "One hand lays a violet cloth over the tumbler, hiding the amber: the papers are filed, but confidentially."
+   }
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "Under the silk",
+   "idea": "A tall bottle stands hidden under amber silk. Its shape is obvious but its details are covered, like draft papers filed confidentially.",
+   "beats": "Read the claim down to 'confidentially', then meet the covered bottle that acts the word out.",
+   "alt": "Studio photograph of a tall bottle shape draped in amber silk against a pale lilac backdrop.",
+   "art": {
+    "prompt": "Real studio still-life photograph, vertical 4:5. Seamless, even pale lilac backdrop with soft directional daylight. In the lower right of the frame, one large bottle stands completely covered by a flowing sheet of glossy amber-orange silk, the bottle's neck and shoulders clearly readable through the cloth, wide folds spreading at its foot. The covered bottle fills the area from the middle of the frame to the right edge and only the lower half of the height. The entire upper half and the entire left half are empty, smooth lilac backdrop. Gentle violet shadow, crisp fabric texture. No people, no label, no text, no letters, no logos.",
+    "ref": [],
+    "size": "1280x1600",
+    "position": "100% 100%"
+   },
+   "label": {
+    "text": "21 December · Evening",
+    "x": 60,
+    "y": 150,
+    "size": 28,
+    "ink": "black"
+   },
+   "claim": {
+    "lines": [
+     "Pernod Ricard",
+     "India files",
+     "for IPO",
+     "*confidentially*"
+    ],
+    "x": 60,
+    "y": 222,
+    "w": 740,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text",
+    "plate": "base"
+   },
+   "dek": {
+    "lines": [
+     "The sale could raise",
+     "up to $1 billion, a",
+     "report says. All of",
+     "it would go to the",
+     "French parent."
+    ],
+    "x": 60,
+    "y": 760,
+    "w": 470,
+    "size": 44,
+    "ink": "type",
+    "plate": "base"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Studio still-life photograph",
+     "kept": "One cloth object, plainly lit, against a quiet backdrop",
+     "fresh": "The cloth hides a bottle, so the fabric itself carries the confidential filing"
+    },
+    "artwork": {
+     "offered": [
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-34",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-25"
+     ],
+     "chose": null,
+     "why": "The wild option needs a real photographed object that acts out secrecy, and no offered picture does that.",
+     "taste": {
+      "from": "20261128-191440-shots-49",
+      "took": "The calm of a single photographed fabric object with room around it"
+     }
+    }
+   },
+   "motion": {
+    "action": "The wide amber silk slowly swells outward around the standing bottle and settles back against it, in one smooth, steady repeating breath, with light sliding along the folds.",
+    "still": "The bottle, the lilac backdrop and all the text stay completely still."
+   },
+   "echo": {
+    "element": "The bottle under amber silk",
+    "s3": "Seen from above, the silk is gathered and tied tightly with a violet cord: filed, but still closed to view."
+   }
+  }
+ ],
+ "chosen": "a",
+ "why": "Option a tells the most useful part of the story in one look: the seller holds the full glass and the business has the empty one. Option c explains only the confidential filing. Both claims state the filing rather than repeat the planner's question, because the house rule asks for what happened; the dek answers the question with the reported figure."
+}

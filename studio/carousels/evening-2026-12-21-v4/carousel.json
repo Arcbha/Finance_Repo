@@ -1,0 +1,471 @@
+{
+  "slug": "evening-2026-12-21-v4",
+  "slides": [
+    {
+      "type": "cover",
+      "component": "HOOK",
+      "cite": "F01",
+      "who": "prospective shareholders",
+      "dek": "Its French parent could collect up to $1 billion, a report says. The Indian business would get none.",
+      "picture": {
+        "subject": "An Absolut Vodka bottle turned away from the camera",
+        "kind": "product",
+        "why": "Connects the company with its familiar product without showing a readable label."
+      },
+      "title": "Pernod Ricard India files for its IPO",
+      "sub": "Its French parent could collect up to $1 billion, a report says. The Indian business would get none.",
+      "fact": "F01 | The Indian subsidiary of French spirits major Pernod Ricard, known for its Absolut Vodka, Jameson whiskey and other popular alcohol brands, has filed its draft IPO papers confidentially with market regulator Sebi, according to a newspaper advertisement published by the company. | Indian retail investors tracking the first big foreign spirits listing on Dalal Street | S01 | — | OK · values 01 1 · F02 | Pernod Ricard India's proposed mainboard IPO, for which it filed draft papers with Sebi, BSE and NSE, could raise as much as $1 billion entirely through an offer for sale by the French parent, a report said ahead of the filing. | Retail investors weighing how much of the issue is fresh money | S01 | — | OK · values 01 02 1 2",
+      "layout": "full-bleed-caption",
+      "medium": "photo",
+      "palette": {
+        "ground": "#DAD2F6",
+        "accent": "#F2982C"
+      },
+      "poster": "evening-2026-12-21-v4-cover",
+      "chromeColors": {
+        "wm": "#221B3D",
+        "brand": "#221B3D",
+        "swipe": "#000000",
+        "wmBg": "#ECE7FA",
+        "swipeBg": "#DAD2F6"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "LOCK-IN",
+      "cite": "F02",
+      "who": "Its French parent",
+      "dek": "Its French parent could collect up to $1 billion by selling shares it already owns.",
+      "block": "para",
+      "copy": [
+        "The report came before the company filed its draft IPO papers. Selling existing shares this way is called an offer for sale."
+      ],
+      "picture": {
+        "subject": "Pernod Ricard India staff beside stacked spirit cartons at a warehouse",
+        "kind": "place",
+        "why": "Shows the Indian business whose shares are the subject",
+        "medium": "colour photo"
+      },
+      "heading": "Pernod Ricard India’s IPO could raise $1 billion, report says",
+      "fact": "F02 | Pernod Ricard India's proposed mainboard IPO, for which it filed draft papers with Sebi, BSE and NSE, could raise as much as $1 billion entirely through an offer for sale by the French parent, a report said ahead of the filing. | Retail investors weighing how much of the issue is fresh money | S01 | — | OK · values 01 02 1 2",
+      "slot": "data",
+      "kind": "number",
+      "openLine": "The company’s latest step is about paperwork, not payment.",
+      "pays": "Gives the reported upper estimate and identifies who could receive the money.",
+      "artFact": "Spirits bottles on a Pernod Ricard India production line: Shows the Indian operation that would receive none of the sale money.",
+      "layout": "stack-top-left",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Pernod Ricard India’s IPO could raise $1 billion, report says",
+        "dek": "Its French parent could collect up to $1 billion by selling shares it already owns."
+      },
+      "blockFixed": true,
+      "kicker": "Sale estimate",
+      "art": "Spirit warehouse in India, neatly stacked cartons without labels, staff at a loading bay, daylight, dust-free concrete floor. No readable text, no numbers, no names, no logos.",
+      "motif": "cartons and bottles",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FAF9FD",
+        "accent": "#8F3F00"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-21-v4/assets/seedream/evening-2026-12-21-v4-s2.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-21-v4/build/slide-2.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#221B3D",
+        "brand": "#8F3F00",
+        "swipe": "#4E4768",
+        "wmBg": "#FAF9FD",
+        "swipeBg": "#FAF9FD"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "REHOOK 1",
+      "cite": "F01",
+      "who": "Prospective shareholders",
+      "dek": "Prospective shareholders can see the IPO is still at an early, draft stage.",
+      "block": "para",
+      "copy": [
+        "The confidential filing went to the market regulator. A newspaper advertisement by the company, known for Absolut Vodka and Jameson whiskey, publicised it."
+      ],
+      "picture": {
+        "subject": "Premium spirits bottles on a back-bar shelf",
+        "kind": "product",
+        "why": "The filing concerns Pernod Ricard's Indian spirits business",
+        "medium": "colour photo"
+      },
+      "heading": "Pernod Ricard India files draft papers confidentially",
+      "fact": "F01 | The Indian subsidiary of French spirits major Pernod Ricard, known for its Absolut Vodka, Jameson whiskey and other popular alcohol brands, has filed its draft IPO papers confidentially with market regulator Sebi, according to a newspaper advertisement published by the company. | Indian retail investors tracking the first big foreign spirits listing on Dalal Street | S01 | — | OK · values 01 1",
+      "slot": "signature-follow",
+      "follow": "Follow The Rupee Magazine to unpack IPO filings.",
+      "line": "Follow The Rupee Magazine",
+      "kind": "photo",
+      "openLine": "The draft is private, but the proposed way of selling shares has been reported.",
+      "pays": "Names the step the company has actually taken.",
+      "artFact": "A closed file folder beside an unlabelled spirits bottle: Makes the private draft tangible without showing readable paperwork.",
+      "textOn": "plate",
+      "layout": "full-bleed-caption",
+      "medium": "3d",
+      "lockedCopy": {
+        "heading": "Pernod Ricard India files draft papers confidentially",
+        "dek": "Prospective shareholders can see the IPO is still at an early, draft stage."
+      },
+      "blockFixed": true,
+      "kicker": "Draft filing",
+      "art": "Close view of The giant amber tumbler and the violet-sleeved hands: One hand lays a violet cloth over the tumbler, hiding the amber: the papers are filed, but confidentially. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: Back-bar shelf of unlabelled spirit bottles, warm overhead light, dark wood, tilted lens, shallow focus. No readable text, no numbers, no names, no logos. No text, no letters, no logos.",
+      "motif": "cartons and bottles",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#DAD2F6",
+        "accent": "#F2982C"
+      },
+      "coverEcho": {
+        "element": "The giant amber tumbler and the violet-sleeved hands",
+        "cover": "Illustration of two hands holding a giant tumbler of amber spirit beside a tiny empty glass on a pale lilac background",
+        "s3": "One hand lays a violet cloth over the tumbler, hiding the amber: the papers are filed, but confidentially",
+        "context": "Pernod Ricard India files draft papers confidentially"
+      },
+      "followCarrier": "The giant amber tumbler and the violet-sleeved hands: One hand lays a violet cloth over the tumbler, hiding the amber: the papers are filed, but confidentially",
+      "artRefs": [
+        "studio/posters/evening-2026-12-21-v4-cover/assets/seedream/option-a.png"
+      ],
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-21-v4/assets/seedream/evening-2026-12-21-v4-s3.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-21-v4/build/slide-3.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#221B3D",
+        "brand": "#8F3F00",
+        "swipe": "#4E4768",
+        "wmBg": "#DAD2F6",
+        "swipeBg": "#DAD2F6"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 1",
+      "cite": "F02",
+      "who": "The parent company",
+      "dek": "These shares already exist, and the parent company owns them today.",
+      "block": "para",
+      "copy": [
+        "An IPO allotment would pass ownership from that seller to successful applicants."
+      ],
+      "picture": {
+        "subject": "Bottling line filling spirits bottles",
+        "kind": "place",
+        "why": "The existing shares belong to the business behind these bottles",
+        "medium": "colour photo"
+      },
+      "heading": "Pernod Ricard India applicants would buy the parent’s shares",
+      "fact": "F02 | Pernod Ricard India's proposed mainboard IPO, for which it filed draft papers with Sebi, BSE and NSE, could raise as much as $1 billion entirely through an offer for sale by the French parent, a report said ahead of the filing. | Retail investors weighing how much of the issue is fresh money | S01 | — | OK · values 01 02 1 2",
+      "kind": "steps",
+      "openLine": "The proposed sale would not fund the business that makes the drinks.",
+      "pays": "Explains how existing shares change hands without funding the operating company.",
+      "artFact": "A bottling machine at a Pernod Ricard India spirits plant: Shows the operating business, distinct from the owner selling shares.",
+      "layout": "diagonal",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Pernod Ricard India applicants would buy the parent’s shares",
+        "dek": "These shares already exist, and the parent company owns them today."
+      },
+      "blockFixed": true,
+      "kicker": "Offer for sale",
+      "items": [
+        "Existing shares: owned by the parent company.",
+        "Offer for sale: existing owners sell their shares.",
+        "Proceeds: the seller receives them."
+      ],
+      "art": "Spirits bottling line, empty clear bottles moving on a conveyor, stainless steel, cool light, factory floor. No readable text, no numbers, no names, no logos.",
+      "motif": "cartons and bottles",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#ECE7FA",
+        "accent": "#5B3A8C"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-21-v4/assets/seedream/evening-2026-12-21-v4-s4.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-21-v4/build/slide-4.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#221B3D",
+        "brand": "#5B3A8C",
+        "swipe": "#4E4768",
+        "wmBg": "#ECE7FA",
+        "swipeBg": "#ECE7FA"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F03",
+      "who": "prospective shareholders",
+      "dek": "Prospective shareholders can size up a business selling whisky, vodka and premium spirits.",
+      "block": "para",
+      "copy": [
+        "The company has operated in India for more than 30 years, employs more than 1,300 people and sells 32 brands."
+      ],
+      "picture": {
+        "subject": "Distillery production site with steel tanks and a bottling hall in India",
+        "kind": "place",
+        "why": "Shows one of the 20 production sites the company runs",
+        "medium": "colour photo"
+      },
+      "heading": "Pernod Ricard India runs 20 production sites",
+      "fact": "F03 | Pernod Ricard has operated in India for more than 30 years, employs more than 1,300 people, sells 32 brands and runs a production network of 20 sites, according to its website. | Indian investors judging the scale of the business | S01 | — | OK · values 01 03 1 1,300 20 3 30 32",
+      "kind": "data-art",
+      "openLine": "A recent seller-only IPO shows what a published price range looks like.",
+      "pays": "Shows what the operating business includes even though the sale would not fund it.",
+      "artFact": "Production equipment at a Pernod Ricard India spirits facility: Shows the physical business behind the brands without implying where every site is.",
+      "layout": "full-bleed-caption",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Pernod Ricard India runs 20 production sites",
+        "dek": "Prospective shareholders can size up a business selling whisky, vodka and premium spirits."
+      },
+      "blockFixed": true,
+      "kicker": "India footprint",
+      "art": "Indian distillery yard, steel fermentation tanks beside a low bottling hall, workers in white coats, late-afternoon sun, concrete ground. No readable text, no numbers, no names, no logos.",
+      "motif": "cartons and bottles",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FAF9FD",
+        "accent": "#8F3F00"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-21-v4/assets/seedream/evening-2026-12-21-v4-s5.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-21-v4/build/slide-5.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#221B3D",
+        "brand": "#8F3F00",
+        "swipe": "#4E4768",
+        "wmBg": "#FAF9FD",
+        "swipeBg": "#FAF9FD"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F04",
+      "who": "Carlsberg India applicants",
+      "dek": "Carlsberg India applicants could bid for existing shares, the same structure Pernod Ricard India proposes.",
+      "block": "para",
+      "copy": [
+        "The offer closed on 21 December 2026 at a price band of ₹404-425 per share."
+      ],
+      "picture": {
+        "subject": "Carlsberg India beer bottles on a bottling line",
+        "kind": "product",
+        "why": "Shows the beer business whose existing shares were on offer",
+        "medium": "colour photo"
+      },
+      "heading": "Carlsberg India closes its offer-for-sale IPO",
+      "fact": "F04 | Carlsberg India's IPO, entirely an offer for sale in which promoter South Asian Breweries will sell up to 8.64 crore equity shares, closed on 21 December 2026 at a price band of ₹404-425 per share. | Retail investors comparing Pernod Ricard India with a fellow foreign spirits IPO | S01 | — | OK · values -425 01 04 1 2026 21 4 425 8.64 ₹404 −425",
+      "kind": "versus",
+      "pays": "Shows a completed bidding window and a disclosed price from a comparable sale.",
+      "artFact": "Beer bottles moving along a Carlsberg India brewery line: Identifies the peer through its product without readable labels.",
+      "layout": "stack-top-left",
+      "medium": "engraving",
+      "lockedCopy": {
+        "heading": "Carlsberg India closes its offer-for-sale IPO",
+        "dek": "Carlsberg India applicants could bid for existing shares, the same structure Pernod Ricard India proposes."
+      },
+      "blockFixed": true,
+      "kicker": "Carlsberg India IPO",
+      "art": "Green beer bottles moving along a bottling conveyor, condensation on glass, bright factory light, no labels. No readable text, no numbers, no names, no logos.",
+      "motif": "cartons and bottles",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#ECE7FA",
+        "accent": "#5B3A8C"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-21-v4/assets/seedream/evening-2026-12-21-v4-s6.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-21-v4/build/slide-6.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#221B3D",
+        "brand": "#5B3A8C",
+        "swipe": "#4E4768",
+        "wmBg": "#ECE7FA",
+        "swipeBg": "#ECE7FA"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "CLOSING",
+      "cite": "F05",
+      "who": "prospective shareholders",
+      "dek": "A dated offer schedule would tell prospective shareholders when they can apply.",
+      "block": "para",
+      "copy": [
+        "Three mainboard and three SME IPOs open this week, together seeking to raise ₹4,089 crore."
+      ],
+      "picture": {
+        "subject": "Three tall office towers with markets floor lights at dusk",
+        "kind": "place",
+        "why": "Shows the mainboard exchange where listings are scheduled",
+        "medium": "colour photo"
+      },
+      "heading": "Pernod Ricard India’s IPO bidding dates are still awaited",
+      "fact": "F05 | Three mainboard and three SME IPOs are scheduled to open this week, collectively seeking to raise ₹4,089 crore, after seven mainboard and six SME IPOs last week raised ₹8,600 crore. | Retail investors tracking the primary market calendar | S01 | — | OK · values 01 05 1 5 ₹4,089 ₹8,600",
+      "kind": "sentence",
+      "pays": "Distinguishes a peer’s completed bidding window from the dates readers still need.",
+      "artFact": "A stock exchange trading floor with screens out of focus: Places the proposed sale in the market without showing invented dates or readable text.",
+      "layout": "split-horizontal",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Pernod Ricard India’s IPO bidding dates are still awaited",
+        "dek": "A dated offer schedule would tell prospective shareholders when they can apply."
+      },
+      "blockFixed": true,
+      "kicker": "Week ahead",
+      "art": "Tall glass office towers at dusk, warm interior lights, wet plaza, low wide angle, sky turning deep blue. No readable text, no numbers, no names, no logos.",
+      "motif": "cartons and bottles",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FAF9FD",
+        "accent": "#8F3F00"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-21-v4/assets/seedream/evening-2026-12-21-v4-s7.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-21-v4/build/slide-7.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#221B3D",
+        "brand": "#8F3F00",
+        "swipe": "#4E4768",
+        "wmBg": "#FAF9FD",
+        "swipeBg": "#FAF9FD"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "end",
+      "line": "Follow The Rupee Magazine to decode who gets the IPO money.",
+      "component": "CTA",
+      "cite": "F02",
+      "who": "prospective shareholders",
+      "dek": "Upcoming IPO explainers show prospective shareholders where the money goes.",
+      "picture": {
+        "subject": "Unlabelled spirits bottles on the Pernod Ricard India bottling line",
+        "kind": "literal",
+        "why": "Keeps the follow slide tied to the business in the story."
+      },
+      "heading": "Pernod Ricard India puts the seller in focus",
+      "fact": "F02 | Pernod Ricard India's proposed mainboard IPO, for which it filed draft papers with Sebi, BSE and NSE, could raise as much as $1 billion entirely through an offer for sale by the French parent, a report said ahead of the filing. | Retail investors weighing how much of the issue is fresh money | S01 | — | OK · values 01 02 1 2",
+      "follow": true,
+      "cta": "Upcoming IPO explainers show prospective shareholders where the money goes.",
+      "layout": "centered-poster",
+      "medium": "collage",
+      "palette": {
+        "ground": "#DAD2F6",
+        "accent": "#8F3F00"
+      },
+      "src": "studio/carousels/evening-2026-12-21-v4/build/slide-8.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#221B3D",
+        "brand": "#8F3F00",
+        "swipe": "#221B3D",
+        "wmBg": "#DAD2F6",
+        "swipeBg": "#DAD2F6"
+      },
+      "chromeBy": "engine-pixels"
+    }
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      4
+    ],
+    "REHOOK 1": 3,
+    "BODY 2": [
+      5,
+      6
+    ],
+    "CLOSING": 7,
+    "CTA": 8
+  },
+  "postDate": "2026-12-21",
+  "edition": "explained",
+  "lens": "sector",
+  "shape": "zoom",
+  "shapeWhy": "The cover shows the proposed sale, then each slide zooms into the money, filing, business or bidding timetable.",
+  "insight": {
+    "line": "Its French parent could collect up to $1 billion, but the Indian business would get none.",
+    "slide": 2
+  },
+  "screenshot": {
+    "slide": 2,
+    "why": "It names the company, gives the reported upper estimate and says who would get the money."
+  },
+  "dinnerNumber": {
+    "text": "up to $1 billion",
+    "slide": 2,
+    "cite": "F02"
+  },
+  "rupeeMaths": {
+    "text": "The price band was ₹404-425 per share.",
+    "slide": 6,
+    "cite": "F04"
+  },
+  "practical": {
+    "companies": [
+      "Pernod Ricard India",
+      "Carlsberg India"
+    ],
+    "effectSlide": 4
+  },
+  "caption": "Pernod Ricard India could see its shares go on sale without getting any of the money.",
+  "picks": [
+    {
+      "key": "F02",
+      "why": "The reported sale size matters, but the Indian business would get none of the proceeds."
+    },
+    {
+      "key": "F01",
+      "why": "The confidential filing tells you where the proposed share sale stands."
+    },
+    {
+      "key": "F03",
+      "why": "The production network shows how much of the business sits behind the familiar brands."
+    },
+    {
+      "key": "F04",
+      "why": "Another seller-only IPO shows what a disclosed price band looks like."
+    },
+    {
+      "key": "F05",
+      "why": "This week’s IPO calendar separates scheduled offers from the filing you’re reading about."
+    }
+  ],
+  "plannedBy": "editorial-coordinator",
+  "engineFields": true,
+  "acronyms": [
+    "SME"
+  ],
+  "artShelf": {
+    "bookmark": "none",
+    "why": "None of the offered pictures shows a drink, a seller or a share sale. Using one as the base would need the words to explain the picture, so this is a new picture in the taste sheet's language."
+  },
+  "editorOverrides": {
+    "stillCover": "both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the words sit over the moving part"
+  }
+}

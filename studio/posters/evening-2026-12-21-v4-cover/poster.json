@@ -1,0 +1,62 @@
+{
+ "slug": "evening-2026-12-21-v4-cover",
+ "title": "",
+ "story": "evening-2026-12-21-v4",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "carousel": "evening-2026-12-21-v4",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "created": "2026-12-21",
+ "references": [],
+ "concepts": [],
+ "moves": [],
+ "newMove": "",
+ "fonts": {
+  "display": "Inter",
+  "body": "Inter"
+ },
+ "layers": [],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "$1",
+   "cite": "notes.md F02"
+  }
+ ],
+ "coverTest": {
+  "mode": "own",
+  "language": {
+   "medium": "Editorial gouache illustration with dry-brush grain",
+   "kept": "The bookmark's single amber drink glowing on one flat field",
+   "fresh": "Lilac instead of terracotta, a giant scale, two holding hands and a tiny empty glass that tells the offer-for-sale story"
+  },
+  "artwork": {
+   "offered": [
+    "20261128-191440-shots-10",
+    "20261128-191440-shots-22",
+    "20261128-191440-shots-34",
+    "20261130-173110-shots-04",
+    "20261130-173110-shots-13",
+    "20261130-173110-shots-25"
+   ],
+   "chose": null,
+   "why": "None of the offered pictures shows a drink, a seller or a share sale. Using one as the base would need the words to explain the picture, so this is a new picture in the taste sheet's language.",
+   "taste": {
+    "from": "20261128-191440-shots-23",
+    "took": "One glass of amber spirit as the only warm object on a plain field, with painterly grain"
+   }
+  },
+  "base": "studio/posters/evening-2026-12-21-v4-cover/assets/seedream/option-a-x2160.png"
+ },
+ "motion": {
+  "engine": "seedance",
+  "action": "The two hands slowly tilt the giant tumbler a little to the left and back to the right, and the amber liquid rolls inside it in one broad, smooth, steady repeating wave.",
+  "still": "The lilac field, all the text and the tiny empty glass stay completely still."
+ },
+ "seedreamAsset": "studio/posters/evening-2026-12-21-v4-cover/assets/seedream/option-a.png",
+ "chosenOption": "a"
+}

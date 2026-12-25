@@ -768,6 +768,118 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-21-v4",
+   "kind": "carousel",
+   "title": "Pernod Ricard India files for its IPO",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v4/01.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v4/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v4/02.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v4/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v4/03.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v4/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v4/04.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v4/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v4/05.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v4/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v4/06.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v4/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v4/07.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v4/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v4/08.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v4/out/08.png"
+    }
+   ],
+   "caption": "Pernod Ricard India could see its shares go on sale without getting any of the money.",
+   "rendered": "2026-12-25T13:46:06Z",
+   "created": "2026-12-25T12:51:16Z",
+   "postDate": "2026-12-21",
+   "coverOptions": {
+    "poster": "evening-2026-12-21-v4-cover",
+    "chosen": "a",
+    "why": "Option a tells the most useful part of the story in one look: the seller holds the full glass and the business has the empty one. Option c explains only the confidential filing. Both claims state the filing rather than repeat the planner's question, because the house rule asks for what happened; the dek answers the question with the reported figure.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The full glass and the empty one",
+      "idea": "Two violet-sleeved hands hold an enormous tumbler of amber spirit. A tiny empty glass stands beside it. The seller holds the whole pour and the Indian business gets none.",
+      "beats": "Read the filing, see the giant full glass, then notice the small empty one.",
+      "src": "studio/posters/evening-2026-12-21-v4-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Under the silk",
+      "idea": "A tall bottle stands hidden under amber silk. Its shape is obvious but its details are covered, like draft papers filed confidentially.",
+      "beats": "Read the claim down to 'confidentially', then meet the covered bottle that acts the word out.",
+      "src": "studio/posters/evening-2026-12-21-v4-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "slide 4: ‘Pernod Ricard India applicants would buy the parent’s shares’ — At first read, \"the parent's shares\" sounded like shares in the French parent company. I h",
+    "slides [2, 4]: Parent is selling shares it already owns (offer for sale) told twice",
+    "desk: slide 4: Name whose shares are sold, since \"parent's shares\" reads as French parent stock. Shift the body to what applicants gain."
+   ],
+   "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 3.0,
+      "weekly_pct": 0.0,
+      "minutes": 2.6
+     }
+    },
+    "tokens": {
+     "input": 14,
+     "output": 19482,
+     "cache_read": 0,
+     "cache_write": 47223,
+     "total": 66719
+    },
+    "minutes": 2.6,
+    "failovers": 0,
+    "finished": "2026-12-25T13:46:23+00:00",
+    "kind": "evening"
+   }
+  },
+  {
    "slug": "midday-2026-12-19-v2",
    "kind": "carousel",
    "title": "Can index buying steady Vedanta Aluminium Metal?",
@@ -1216,124 +1328,6 @@
     "picture: slide 3: desk: Redo or recrop the picture so the cut-off black shapes above the ribbon disappear, keeping dancer and tanker. [no new picture: other findings are open]",
     "animation: slide 1: cover loop: fail: the ribbon leaps into large broken curls over the headline, and the dancer's arm changes pose. [no new clip: other findings are open]",
     "engine: still open: ✗ Cover motion reviewed"
-   ]
-  },
-  {
-   "slug": "evening-2026-12-21-v3",
-   "kind": "carousel",
-   "title": "Belrise Industries looks beyond car parts",
-   "theme": "",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "video",
-     "src": "studio/previews/carousels/evening-2026-12-21-v3/01.mp4",
-     "poster": "studio/previews/carousels/evening-2026-12-21-v3/01.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v3/out/01.mp4"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v3/02.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v3/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v3/03.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v3/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v3/04.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v3/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v3/05.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v3/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v3/06.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v3/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v3/07.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v3/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v3/08.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v3/out/08.png"
-    }
-   ],
-   "caption": "Belrise Industries knows car parts, but what could Spanish aircraft panels add to the business?",
-   "rendered": "2026-12-24T09:42:31Z",
-   "created": "2026-12-24T06:32:42Z",
-   "postDate": "2026-12-21",
-   "coverOptions": {
-    "poster": "evening-2026-12-21-v3-cover",
-    "chosen": "a",
-    "why": "The winged hatchback reads faster at phone size: car plus aircraft wing, with no explanation needed. It leaves a clean field for the words, gives the loop one large, simple movement and offers slide 3 a clear next pose. Option c is a sound alternative, but the aircraft inside the rim is smaller and takes a second look.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The hatchback with a wing",
-      "idea": "An ordinary raspberry hatchback has grown one full-size aircraft wing. A car parts maker is moving into aircraft, told in one object.",
-      "beats": "See a familiar car, notice the huge aircraft wing on its side, read that Belrise Industries looks beyond car parts.",
-      "src": "studio/posters/evening-2026-12-21-v3-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "Through the rim",
-      "idea": "Two gloved hands hold up a bare car wheel rim like a porthole, and an aircraft nose appears through it. The company literally looks beyond a car part.",
-      "beats": "See a metal car rim, look through its open centre, find an aircraft, read the claim.",
-      "src": "studio/posters/evening-2026-12-21-v3-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 1.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 1.0,
-      "weekly_pct": 0.0,
-      "minutes": 1.0
-     }
-    },
-    "tokens": {
-     "input": 8,
-     "output": 9221,
-     "cache_read": 0,
-     "cache_write": 21143,
-     "total": 30372
-    },
-    "minutes": 1.0,
-    "failovers": 0,
-    "finished": "2026-12-24T09:43:07+00:00",
-    "kind": "evening",
-    "total_pct": 4.0,
-    "runs": 3
-   },
-   "state": "needs-repair",
-   "issues": [
-    "fresh reader: slide 2: ‘Can change under the agreement’ — It does not say what could change the price, in which direction or by how much.",
-    "fresh reader: slide 2: ‘For shareholders, this money would buy AE Group, a Spanish a’ — I could not tell why this is specific to shareholders, or whether it is their money being ",
-    "fresh reader: slide 3: ‘For its shareholders: a holding company is one that owns ano’ — A definition is framed as something for shareholders, and 'its' could mean Belrise, Audeli",
-    "fresh reader: slide 3: ‘wholly owned through other group companies’ — I had to guess that this means Belrise owns all of the UK company indirectly.",
-    "fresh reader: slide 6: ‘For shareholders, an estimate and one quarter's figure may d’ — I had to guess that this is a warning that the two margins may not be directly comparable.",
-    "fresh reader: slide 6: ‘Belrise Industries manufacturing profit margin, second quart’ — It does not say whether this is an EBITDA margin like AE Group's, or which year's second q",
-    "fresh reader: reader score 3 < 4"
    ]
   },
   {
