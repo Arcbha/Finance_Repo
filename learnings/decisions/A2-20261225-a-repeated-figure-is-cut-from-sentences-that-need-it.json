@@ -17,6 +17,15 @@
    "finding_commit": "76ffb88d659fad942205c968144c8e355aeb2d2b",
    "reproduced": "yes, on main 288d2650",
    "overlap": "PR 677, which already held E-378 and E-382"
+  },
+  {
+   "at": "2026-12-25T18:12:59+00:00",
+   "status": "ADAPTED",
+   "key": "8a52b5e3e3f61006",
+   "reason": "E-387 is merged in PR 677 and covers the first version of this finding. Revision 2 shows one case left: a figure after The that is the subject of the sentence.",
+   "finding_commit": "414bb1bcecf296aed83af2887c3b1b39065ec7ea",
+   "reproduced": "yes, on main 60c51628 with our own line: 'The 8% covers homes only' prints 'The covers homes only'",
+   "pr": "677"
   }
  ]
 }
