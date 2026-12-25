@@ -1,4 +1,5 @@
 """E-337: a free check names what a bought cover clip invents (lettering, scenery), on the saved takes. Report only."""
+import shutil
 from pathlib import Path
 
 import clip_invention as ci
@@ -11,7 +12,11 @@ need = pytest.mark.skipif(not (POSTERS / "evening-2026-12-21-v4-cover/assets/see
 @need
 def test_the_invented_meadow_and_lettering_are_named():
     got = ci.of_poster(POSTERS / "evening-2026-12-21-v4-cover")
-    assert got["lettering"] and got["new_colour"] >= ci.NEW_COLOUR and len(got["invents"]) == 2
+    assert got["new_colour"] >= ci.NEW_COLOUR and len(got["invents"]) == 2
+    if shutil.which("tesseract"):                       # the engine check's machine has no OCR; build-now installs it
+        assert got["lettering"]
+    else:
+        assert got["lettering"] is None and "not read" in got["invents"][0]
 
 
 @need
@@ -20,7 +25,8 @@ def test_the_nearest_honest_takes_stay_clean(cover):
     """the coloured light that was asked for, and a stamp sheet that grew: the closest of the 34 honest takes"""
     if not (POSTERS / cover / "assets/seedance/loop.mp4").is_file():
         pytest.skip("saved take not here")
-    assert ci.of_poster(POSTERS / cover)["invents"] == []
+    got = ci.of_poster(POSTERS / cover)
+    assert [x for x in got["invents"] if "not read" not in x] == []
 
 
 def test_a_poster_with_no_bought_take_is_not_judged(tmp_path):

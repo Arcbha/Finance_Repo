@@ -15,6 +15,7 @@ and 14 %. It misses scenery in the picture's own colours, short words and letter
 """
 import os
 import re
+import shutil
 import subprocess
 import sys
 from difflib import SequenceMatcher
@@ -100,8 +101,8 @@ def look(still_png, clip):
     still = cv2.resize(cv2.cvtColor(cv2.imread(str(still_png)), cv2.COLOR_BGR2RGB), (1080, 1350), interpolation=cv2.INTER_AREA)
     shots = frames(clip)
     colour, drawn = scenery(still, shots)
-    told = lettering(still, shots)
-    say = [f"lettering the picture never had: {', '.join(told)}"] if told else []
+    told = lettering(still, shots) if shutil.which("tesseract") else None      # no OCR on this machine: lettering unread, said so
+    say = [f"lettering the picture never had: {', '.join(told)}"] if told else ["lettering not read (no tesseract here)"] if told is None else []
     if colour >= NEW_COLOUR or drawn >= NEW_DRAWING:
         say.append(f"scenery the picture never had: {colour:.0%} of the frame in new colours, {drawn:.0%} newly drawn on")
     return {"lettering": told, "new_colour": round(colour, 3), "new_drawing": round(drawn, 3), "invents": say}
