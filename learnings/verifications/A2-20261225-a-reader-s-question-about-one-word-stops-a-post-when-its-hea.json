@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-a-reader-s-question-about-one-word-stops-a-post-when-its-hea",
+ "history": [
+  {
+   "at": "2026-12-25T20:55:05+00:00",
+   "status": "VERIFIED",
+   "main_commit": "4f4f59f7b433cb578d1a6598679790aa4569286d",
+   "reason": "Replay of the actual saved slide 4 of postmarket-2026-12-16-v2: the reviewer's dek and body are both printed, with the lost clause put back, and the slide has no open finding. This rests on E-399, not on the reserve patch. Not proven: that the next paid review accepts it.",
+   "after": 4
+  }
+ ]
+}
