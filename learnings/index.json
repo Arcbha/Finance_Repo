@@ -2,10 +2,10 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 3,
-  "ADAPTED": 4,
+  "ADAPTED": 3,
   "CLOSED": 4,
   "DEFERRED": 5,
-  "IMPLEMENTED": 1,
+  "IMPLEMENTED": 2,
   "REVIEWED": 10,
   "WITHDRAWN": 1
  },
@@ -910,15 +910,17 @@
    "title": "The bond explanation contradicts the bond it explains",
    "area": "engine/edition.py",
    "priority": "P2",
-   "status": "ADAPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ADAPTED",
    "reason": "E-390: the bracket follows the bond's own name, so government bonds are loans to a government and corporate bonds loans to a company.",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    683
+   ],
+   "outcome": "Full suite passed on GitHub. Paid builds are running.",
    "related": null,
    "submitted_at": "2026-12-25T18:04:41+00:00",
-   "updated_at": "2026-12-25T18:59:04+00:00",
+   "updated_at": "2026-12-25T19:20:39+00:00",
    "revision": 1,
    "key": "1434294e1ba7e264",
    "files": {
@@ -943,6 +945,11 @@
     {
      "status": "ADAPTED",
      "at": "2026-12-25T18:59:04+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-25T19:20:39+00:00",
      "by": "account-1"
     }
    ]

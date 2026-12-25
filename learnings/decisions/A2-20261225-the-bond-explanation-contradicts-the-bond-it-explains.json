@@ -15,6 +15,16 @@
    "reason": "E-390: the bracket follows the bond's own name, so government bonds are loans to a government and corporate bonds loans to a company.",
    "finding_commit": "c55bb6fe5b2f7899d041cb7a84ab508ea2c9597a",
    "reproduced": "yes"
+  },
+  {
+   "at": "2026-12-25T19:20:39+00:00",
+   "status": "IMPLEMENTED",
+   "key": "1434294e1ba7e264",
+   "reason": "Merged, E-390",
+   "finding_commit": "9ff75f747ce979590d56f0636ebf1ed007aac63a",
+   "pr": "683",
+   "commit": "f9adf6c22",
+   "outcome": "Full suite passed on GitHub. Paid builds are running."
   }
  ]
 }
