@@ -2481,3 +2481,7 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: a fact without a figure was compared after taking off the headline's own words, which left the headline's news too short to look for; "90 per cent" was read as a bare 90; "it might raise $1 billion … by the French parent" was given to "French". A year in such a fact was never compared.
 - Rule: "per cent" is %. "It" is the company before it. A fact without a figure may be found with the headline's words, and its years must stand in the same passage.
 - Check: engine/test_fig_meaning.py, engine/test_trial_facts.py.
+
+## E-246 · 2026-12-25 · A failed enrolment let a daily post fall to the old planner path
+- Symptom (from reading the code, Account 2's simplification audit S2; never seen live): studio_run.sh turned any enrol.py error into a warning; the post was then missing from controller.trial_slugs and the old planner path (over 100M tokens a finished post) ran.
+- Rule: enrol.py exits 2 for a carousel edition it could not enrol; studio_run.sh retries once and then stops the build with the reason (Retry after the routing file is fixed). Other slugs keep the warning. Tests: test_early_checks (enrol exit codes, the shell stop before the market gate).
