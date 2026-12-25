@@ -89,6 +89,7 @@ def fetch(timeout=15):
     import os, time
     r = json.loads(os.environ["CRASH_GIFT"])
     now = num(r["value"]) + time.time_ns() % 9
+    r.setdefault("previousClose", r.get("oldClose"))
     return {**parse({"giftnifty": {"LASTPRICE": now, "DAYCHANGE": now - num(r["previousClose"])}}),
             "at": r["at"], "source": r["source"]}, None
 '''

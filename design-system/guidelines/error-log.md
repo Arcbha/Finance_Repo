@@ -2457,6 +2457,18 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Rule: when the clause that carries a figure says estimate, target, could or the like, the slide that prints the figure says so somewhere in its own words.
 - Check: engine/test_claims.py, replay case R60.
 
+## E-293 · 2026-12-25 · The free dry run saw the stop, and the pictures were bought anyway
+- Symptom: premarket-2026-12-24-v2 stopped at the cover options: "2 % appears in both ‘far above 2%’ and ‘The US central bank wants 2%’", after two pictures ($0.048).
+- Cause: the figure check on the cover ran only on the drawn page. The dry run of 24 December had the same line, but any stop before the render counted as "not finished".
+- Rule: the cover's words are read with the same check when the cover call answers and before any purchase. When the dek gives the target's figure, the claim says "target". The dry run stops on a cover refused for its words.
+- Check: engine/test_cover_figure_once.py, replay case R61.
+
+## E-294 · 2026-12-25 · GIFT Nifty's move was worked out from an old close
+- Symptom: the 24 December pre-market post printed GIFT Nifty -0.06% vs a previous close of 25,488.00. Groww gave that same previous close from 22 December 19:49 to 24 December 10:02, over the close of 23 December.
+- Cause: the reading's time and its arithmetic were checked, never whether the close under it was the last one.
+- Rule: a previous close that an earlier reading already had before the last close is an old one. The slide then prints the level and its time, no move.
+- Check: engine/test_gift_old_close.py, replay case R62.
+
 ## E-305 · 2026-12-25 · One wrong slide cost a second full review
 - Symptom: Belrise needed five Sonnet looks (110,416 tokens), three of them full. The first review of midday-2026-12-19-v2 found one wrong slide, and the second look was again a full one (27,798 tokens), which then refused two slides the first had passed.
 - Cause: the review also writes clearer lines for slides that are not wrong; printing them changed most slides, and "most slides changed" bought a full review. Where such a line used a figure of another confirmed fact ("closed at ₹349.80 on 18 December") code refused it, and the writer model asked instead wrote the lines that were refused.

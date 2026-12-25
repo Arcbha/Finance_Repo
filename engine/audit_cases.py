@@ -76,6 +76,8 @@ CASES = {
     "R58": "a distance from a high is worked out from its two prices (₹349.80 is 35% below ₹538)",
     "R59": "what a deal still needs is kept in the source's words, never invented, and told on a slide",
     "R60": "an estimate, a target or a could is never printed as if it had happened",
+    "R61": "a cover that prints one figure twice is put right or stopped before its pictures are bought",
+    "R62": "GIFT Nifty's move is never printed from a previous close that is not the last one",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -142,6 +144,11 @@ KNOWN = {
     "R58": ["test_claims.py::test_a_distance_is_worked_out_from_its_two_prices", "test_claims.py::test_the_plans_own_line_is_put_right_by_code", "test_trial_facts.py::test_a_distance_from_the_peak_agrees_with_the_companys_own_close"],
     "R59": ["test_claims.py::test_a_deals_condition_is_kept_in_the_sources_words", "test_claims.py::test_a_slide_says_what_the_deal_still_needs"],
     "R60": ["test_claims.py::test_a_forecast_is_never_told_as_a_fact"],
+    "R61": ["test_cover_figure_once.py::test_the_target_is_named_and_its_figure_told_once",
+            "test_cover_figure_once.py::test_another_figure_is_left_alone_and_a_repeat_is_named",
+            "test_cover_figure_once.py::test_the_dry_run_stops_on_words_no_picture_changes"],
+    "R62": ["test_gift_old_close.py::test_the_same_close_over_a_later_close_is_an_old_one",
+            "test_gift_old_close.py::test_slide_two_prints_the_level_alone"],
 }
 
 
