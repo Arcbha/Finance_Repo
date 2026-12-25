@@ -1,0 +1,11 @@
+| key | fact (as it goes on screen) | who | source 1 | source 2 | status |
+|---|---|---|---|---|---|
+| F01 | Pernod Ricard India, the Indian subsidiary of French spirits major Pernod Ricard, has filed its draft IPO papers confidentially with Sebi, as well as stock exchanges BSE and NSE, for a proposed mainboard initial public offering, according to a newspaper advertisement published by the company. | Indian retail investors tracking new listings | S01 | — | HOLD |
+| F02 | Pernod Ricard's India unit might raise as much as $1 billion entirely through an offer for sale by the French parent, according to a report published last week. | Investors weighing the size of the Pernod Ricard India IPO | S01 | — | OK |
+| F03 | Pernod Ricard has operated in India for more than 30 years and employs more than 1,300 people. | Investors assessing the scale of Pernod Ricard's Indian business | S01 | — | OK |
+| F04 | Pernod Ricard in India sells 32 brands, including Royal Stag, Blenders Pride, Imperial Blue, 100 Pipers, Chivas Regal, Jameson and Absolut, and has a production network comprising 20 sites, according to its website. | Investors reviewing the company's brand portfolio and manufacturing footprint | S01 | — | DROPPED |
+| F05 | Carlsberg India, a 100% subsidiary of Denmark's Carlsberg Group, is in the middle of an IPO that closes on 21 December 2026 and entirely comprises an offer for sale through which promoter South Asian Breweries will sell up to 8.64 crore equity shares, with the price band fixed at ₹404-425 per share. | Investors comparing Pernod Ricard India's listing with a peer alcohol IPO | S01 | — | OK |
+| F06 | Three mainboard and three SME initial public offerings are scheduled to open in the week of 21 December 2026, collectively seeking to raise ₹4,089 crore, after seven mainboard and six SME IPOs raised a combined ₹8,600 crore last week. | Investors tracking primary market supply around the Pernod Ricard India filing | S01 | — | OK |
+
+- S01 — https://economictimes.indiatimes.com/markets/ipos/fpos/absolut-vodka-maker-pernod-ricard-india-confidentially-files-ipo-papers-with-sebi/articleshow/136914500.cms
+- S02 — https://www.livemint.com/market/battery-smart-ipo-ev-battery-swapping-network-files-drhp-with-sebi-for-1-650-crore-public-offering-11797835031390.html

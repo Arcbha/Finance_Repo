@@ -339,7 +339,7 @@ def whole_messages(slug, both):
     first = swap(early_checks.reader(BRIEF, slug), (", in order (Read each file):\n{files}\nDo not open any other file, search the web or run commands. Judge",
                          ", attached above in order under their slide numbers. Judge")).replace("{{", "{").replace("}}", "}")
     out = [{"text": first, "images": [{"label": f"Slide {int(f.stem)}", "path": str(f.relative_to(ROOT))} for f in frames(d)]}]
-    part = fresh_part(slug, rebuild=True) if both else None
+    part = fresh_part(slug, rebuild=True, inline=True) if both else None
     if not part:
         return out
     key = ("Add one more key to the same JSON object:", "Key of this answer's JSON object:")
@@ -355,6 +355,9 @@ def whole_messages(slug, both):
                   'figure in code, so list in "figures" ONLY the ones you judge wrong, "ok": false, or leave the list empty;'),
                  ('"fact": "F01 or none", "ok": true', '"fact": "F01 or none", "ok": false'), key).replace("{{", "{").replace("}}", "}")
     pictures = [{"label": "Recent posts", "path": str(attached(recent, d / "cold-read", 1680).relative_to(ROOT))}]
+    pairs = d / "cold-read" / "measured-pairs.jpg"
+    if "Measured pairs" in text and pairs.is_file():
+        pictures.append({"label": "Measured pairs", "path": str(pairs.relative_to(ROOT))})
     keys = ["freshness", "desk"]
     mp = motion_part(slug)
     if mp:
@@ -456,7 +459,27 @@ def save_defects(slug, data, gates=()):
     return found
 
 
-def fresh_part(slug, rebuild=False):
+ECHO = """
+Code measured this post's composition, with no words, close to posts you will see on the recent sheet: {pairs}. {where}
+For each pair, name as one of your elements what the two slides share, in plain words that fit both (a layout or a picture's place
+counts: "photo band across the top over the headline"). If that element is in the resting list, it is a resting hit."""
+
+
+def echo_part(slug, inline=False):
+    """the measured pairs the freshness half must answer, and their side-by-side sheet (free, engine/sameness.py) → (text, sheet) or ("", None)"""
+    sys.path.insert(0, str(ROOT / "engine"))
+    import sameness
+    pairs = sameness.asked(slug)[:3]
+    if not pairs:
+        return "", None
+    sheet = sameness.pair_sheet(slug, pairs, folder(slug) / "cold-read" / "measured-pairs.jpg")
+    said = "; ".join(f"this post's slide {int(a)} against {o} slide {int(b)} (measured {s})" for o, _, a, b, s in pairs)
+    where = ('The sheet "Measured pairs" above shows each pair, this post on the left.' if inline else
+             f"You may also Read {sheet.relative_to(ROOT)}: each pair side by side, this post on the left.") if sheet else ""
+    return ECHO.format(pairs=said, where=where), sheet
+
+
+def fresh_part(slug, rebuild=False, inline=False):
     sys.path.insert(0, str(ROOT / "engine"))
     import sameness
     d = ROOT / "studio/carousels" / slug
@@ -470,9 +493,11 @@ def fresh_part(slug, rebuild=False):
     for p in sameness.recent(slug, 10):
         ids += [e for e in L["posts"].get(p, {}).get("elements", []) if e not in ids]
     rest = sameness.resting(slug)
-    return FRESH.format(recent=(d / "recent.jpg").relative_to(ROOT),
+    part = FRESH.format(recent=(d / "recent.jpg").relative_to(ROOT),
                         vocab="; ".join(sameness.name(L, e) for e in ids[:80]) or "(none yet)",
                         rest="; ".join(sameness.name(L, e) for e in rest) or "(none)")
+    asked, _ = echo_part(slug, inline)
+    return part.replace("\nAdd one more key to the same JSON object:", asked + "\nAdd one more key to the same JSON object:", 1) if asked else part
 
 
 def save_fresh(slug, fr, reader):
@@ -578,6 +603,16 @@ def introduces(s, phrase):
     return bool(p) and not re.search(r"\d", p) and text.count(p) == 1 and bool(re.search(rf", (?:an?|the) {re.escape(p)}\b", text))
 
 
+def never_shown(s, told):
+    """the follow slide prints its `line` and `cta`, never its heading: a look told the heading as words found it a third telling, and a
+    finished post stopped (midday-2026-12-20-v2, E-342). True when what is said to repeat stands in that heading alone"""
+    if s.get("type") != "end" or not s.get("line"):
+        return False
+    of = lambda *x: set(re.findall(r"[a-z]{4,}|\d[\d.,]*", " ".join(map(str, x)).lower()))  # noqa: E731
+    idea, shown, hidden = of(told), of(s["line"], s.get("cta") or ""), of(s.get("heading") or "")
+    return bool(idea) and len(idea & shown) < len(idea) / 3 and len(idea & hidden) > len(idea & shown)
+
+
 def told_twice(rec, d=None):
     """the reader's repeats, without the two follow calls: the house puts one on slide 3 and one on the last slide of every post
     (engine/CAROUSEL.md § Slide 3), and the repair was asked to remove the one on slide 3 (premarket-2026-12-23, E-164). Nor the cover
@@ -590,7 +625,8 @@ def told_twice(rec, d=None):
         slides = json.loads((Path(d) / "carousel.json").read_text()).get("slides") or []
 
     def telling(r):                                 # without the slides that only introduce the company by it (test 39, E-236)
-        at = [x for x in r.get("slides") or [] if not (isinstance(x, int) and 1 < x <= len(slides) and introduces(slides[x - 1], r.get("figure")))]
+        at = [x for x in r.get("slides") or [] if not (isinstance(x, int) and 1 < x <= len(slides)
+                                                       and (introduces(slides[x - 1], r.get("figure")) or never_shown(slides[x - 1], r.get("figure"))))]
         return r if len(at) == len(r.get("slides") or []) else {**r, "slides": at}
     kept = [t for r in rec.get("repeats") or [] for t in [telling(r)] if t is r or len(t["slides"]) > 1]
     return [r for r in kept if not preview(r) and not re.match(r"\W*follow\b[^\d]*$", str(r.get("figure") or ""), re.I)]

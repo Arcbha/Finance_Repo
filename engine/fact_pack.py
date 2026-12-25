@@ -117,9 +117,15 @@ def candidate_urls(slug, n):
     f = ROOT / "news/morning" / (m.group(1) if m else "") / name
     if not f.is_file():
         return []
-    urls = []
-    for c in (json.loads(f.read_text()).get("candidates") or [])[:n]:
-        urls += c.get("links") or []
+    urls, counted = [], 0
+    for c in json.loads(f.read_text()).get("candidates") or []:
+        if counted >= n:
+            break
+        links, late = c.get("links") or [], edition_clock.too_new(slug, c.get("newest"))
+        if late and len(links) <= 1:
+            continue                                      # E-333: its one article came out after the cutoff; it would be refused
+        urls += links
+        counted += not late                               # a later outlet of a story still leaves its earlier one to read
     if m and m.group(1) < datetime.now(IST).date().isoformat():
         # an earlier day's post (test 21): a live blog read now carries that day's session and the days after it (E-167)
         urls = [u for u in urls if not LIVE.search(u)]
