@@ -1,0 +1,70 @@
+{
+ "at": "2026-12-25T23:37:35+00:00",
+ "req": "build-20261226-041617-evening-2026-12-25-v2",
+ "attempt": "51863675376.1",
+ "asked": true,
+ "stages": {
+  "review": {
+   "status": "done",
+   "fixed": [
+    "slide 2: dek, copy rewritten in the review's own words",
+    "slide 3: copy rewritten in the review's own words",
+    "slide 4: copy rewritten in the review's own words",
+    "slide 6: dek rewritten in the review's own words",
+    "slide 7: dek, copy rewritten in the review's own words"
+   ],
+   "left": [
+    {
+     "owner": "copy",
+     "slide": 5,
+     "what": "reader: “Straive reports a higher adjusted profit margin” — 'Adjusted' is never explained, so I don't know what was added or removed. 'Higher' also sounds like growth over time until the text below shows it means higher than the reported figure. [repair refused: adds: 'ebitda' unexplained ('Straive reports a higher adjusted EBITDA') — say on this slide what it does, in plain words; slide 5: ‘EBITDA is profit before interest, tax, depreciation and’ is a standalone definition — explain ebitda by what it did in this story, or write the plain words instead]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 5,
+     "what": "reader: “above reported FY26” — This is a broken phrase next to 25.11%. I had to guess that it means higher than the reported FY26 margin. [repair refused: adds: 'ebitda' unexplained ('Straive reports a higher adjusted EBITDA') — say on this slide what it does, in plain words; slide 5: ‘EBITDA is profit before interest, tax, depreciation and’ is a standalone definition — explain ebitda by what it did in this story, or write the plain words instead]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 5,
+     "what": "reader: “23.09% profit as a share of sales” — It does not say which profit is measured, such as operating profit or net profit. [repair refused: adds: 'ebitda' unexplained ('Straive reports a higher adjusted EBITDA') — say on this slide what it does, in plain words; slide 5: ‘EBITDA is profit before interest, tax, depreciation and’ is a standalone definition — explain ebitda by what it did in this story, or write the plain words instead]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 5,
+     "what": "desk: Explain EBITDA and repair the broken row labels. [repair refused: adds: 'ebitda' unexplained ('Straive reports a higher adjusted EBITDA') — say on this slide what it does, in plain words; slide 5: ‘EBITDA is profit before interest, tax, depreciation and’ is a standalone definition — explain ebitda by what it did in this story, or write the plain words instead]",
+     "drop": []
+    },
+    {
+     "owner": "animation",
+     "slide": 1,
+     "what": "cover loop: fail: the frames look identical at phone size, so no tree sway or swell is visible. [no new clip: other findings are open]",
+     "drop": []
+    },
+    {
+     "owner": "engine",
+     "slide": null,
+     "what": "still open: ✗ Cover motion reviewed",
+     "drop": []
+    }
+   ],
+   "asked": true,
+   "retry": false,
+   "seen": {
+    "01.mp4": "45515b2b817d133a929d1db4f8b49ec719f6ae80f59a95baaafad70a5bbf5376",
+    "02.png": "62a4a3f89c50df70681f1bc00085cf58aef5a9f28e975f464a3b673b956159e8",
+    "03.png": "7968b73b0456017b14c1c787f0be4de493658ef6353c62cf0c74e1b405839073",
+    "04.png": "d27a0fa07d43f1ffae65733e4e5f346906ff4bf9ffb4e8f702ada8ee67542af3",
+    "05.png": "23ca14c9c170ca6de0f59279cd38fc572ce5724117f0879342d2a3cab2f7a12c",
+    "06.png": "cd0b0ae865b6ab95ceed380ccb0ac69683c4b28da07d98eb9b63290bcbdbba54",
+    "07.png": "e715d3ffebd972461eb0427dcaf34bc453392b1527680ddfac2175acba9245cf",
+    "08.png": "f96a9b6d34a62d970f4f0f115d6546faac58f341f508aedfb5926d9664e617a3"
+   },
+   "pictures": []
+  }
+ },
+ "bought": []
+}

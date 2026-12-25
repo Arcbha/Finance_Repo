@@ -118,7 +118,8 @@
     "painted performer waving a long metal ribbon atop a rolled coil, cover",
     "leaping dancer trailing a long ribbon over a flat oval shadow on the cover",
     "leaping dancer trailing a long wavy ribbon, centre of cover, flat illustration",
-    "dancer holding a vertical ribbon, cropped in the picture band"
+    "dancer holding a vertical ribbon, cropped in the picture band",
+    "photo or art band across the top under the wordmark, headline and text below"
    ],
    "concepts": [
     "frame",
@@ -641,7 +642,9 @@
     "open ledger book at the foot",
     "open ledger book photo at the foot with a hand turning a page (slide 2)",
     "centred headline and body with round badge under the picture, slide 3",
-    "dusk office tower photo band at the foot, slide 5"
+    "dusk office tower photo band at the foot, slide 5",
+    "text block on top with a photo band along the foot",
+    "lamp-lit trading room with curved desk of screens"
    ],
    "concepts": [
     "block",
@@ -7142,7 +7145,9 @@
   },
   "E836": {
    "name": "bold cover headline over art",
-   "aliases": [],
+   "aliases": [
+    "headline on a pale plate over painted art, cover"
+   ],
    "concepts": [
     "art",
     "bold",
@@ -7582,7 +7587,8 @@
   "E880": {
    "name": "empty it-park office floor with rows of dark desks and one lit monitor (slide 3)",
    "aliases": [
-    "trading floor with rows of lit monitors"
+    "trading floor with rows of lit monitors",
+    "office floor of back-turned workers at monitor rows"
    ],
    "concepts": [
     "dark",
@@ -10050,7 +10056,8 @@
   "E1071": {
    "name": "monitor with candlestick chart beside a glass of tea",
    "aliases": [
-    "candlestick chart monitor in the top band"
+    "candlestick chart monitor in the top band",
+    "twin monitors with bar and candlestick charts"
    ],
    "concepts": [
     "candlestick",
@@ -10745,6 +10752,78 @@
     "open",
     "pol",
     "seat"
+   ]
+  },
+  "E1124": {
+   "name": "painted mango tree rising from an old desktop computer, cover centre",
+   "aliases": [],
+   "concepts": [
+    "centre",
+    "computer",
+    "cover",
+    "desktop",
+    "mango",
+    "old",
+    "paint",
+    "ris",
+    "tree"
+   ]
+  },
+  "E1125": {
+   "name": "two elderly painted figures holding mango baskets, flanking the computer",
+   "aliases": [],
+   "concepts": [
+    "basket",
+    "computer",
+    "elderly",
+    "figure",
+    "flank",
+    "hold",
+    "mango",
+    "paint"
+   ]
+  },
+  "E1126": {
+   "name": "suited hands picking mangoes from the tree",
+   "aliases": [],
+   "concepts": [
+    "hand",
+    "mango",
+    "pick",
+    "suit",
+    "tree"
+   ]
+  },
+  "E1127": {
+   "name": "ruled figure rows under the text",
+   "aliases": [],
+   "concepts": [
+    "figure",
+    "rows",
+    "rul",
+    "text"
+   ]
+  },
+  "E1128": {
+   "name": "glass office entrance among shrubs",
+   "aliases": [],
+   "concepts": [
+    "among",
+    "entrance",
+    "glas",
+    "office",
+    "shrub"
+   ]
+  },
+  "E1129": {
+   "name": "two silhouettes pointing at a giant data wall",
+   "aliases": [],
+   "concepts": [
+    "data",
+    "giant",
+    "point",
+    "silhouett",
+    "wall"
    ]
   }
  },

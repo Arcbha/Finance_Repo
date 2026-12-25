@@ -467,5 +467,115 @@
     }
    }
   ]
+ },
+ "creative-3ace763dbc1261bc1055": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2026-12-25T23:26:28+00:00",
+  "req": "build-20261226-041617-evening-2026-12-25-v2",
+  "attempt": "51863675376.1",
+  "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"No price move: a draft IPO filing. The mood is a clear, bright harvest, neither a rally nor a fall.\",\"news\":\"Straive filed a draft with Sebi for a ₹3,000 crore IPO that is entirely an offer for sale; the money goes to the selling shareholders.\",\"brand\":\"Editor bookmark 20261128-191440-shots-10 (a figure in a garden, fine contours, soft textured colour) lends the harvest language.\",\"sector\":\"Data and AI services: pale grey-blue computer hardware, kept quiet so the fruit or honey carries the money.\",\"moment\":\"Evening edition without dusk: clear sky blue, since lilac, teal, mint and pink filled the recent posts.\",\"hook_word\":\"'pay' in deep leaf green, about 6:1 on the sky field and 6.6:1 on pistachio.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0459\",\"p0525\",\"p0456\"],\"how\":\"p0459: the sky blue is paled to BFE3FA for cover a. p0456: the leaf green is yellowed and lightened to pistachio D6EDB5, and deepened to 0C5A36 for text. p0525: the amber is pushed to mango F7A823 and the navy is softened to ink 12213F. Its red and orange stay out.\"},\"theme\":\"sky-mango-harvest\",\"accent\":\"#F7A823\",\"accent_text\":\"#0C5A36\",\"accent_hi\":\"#16794A\",\"counter\":\"#1F5FBF\",\"counter_text\":\"#1F5FBF\",\"counter_hi\":\"#1F5FBF\",\"gain\":\"#0C5A36\",\"loss\":\"#B3261E\",\"ground\":[\"#F8FBFF\",\"#E3F1FC\",\"#EDF6D9\"],\"base\":\"#F8FBFF\",\"type\":\"#12213F\",\"type_soft\":\"#43506B\",\"scrim\":\"rgba(248,251,255,0.92)\",\"hairline\":\"rgba(18,33,63,0.16)\",\"roles\":{\"sky\":{\"hex\":\"#BFE3FA\",\"role\":\"cover a FIELD: the flat sky behind label and claim\"},\"pistachio\":{\"hex\":\"#D6EDB5\",\"role\":\"cover a lower field behind the dek; the full studio ground of cover c\"},\"mango\":{\"hex\":\"#F7A823\",\"role\":\"OBJECT paint only: the fruit or honey that stands for the sale money; never small text\"},\"leaf\":{\"hex\":\"#0C5A36\",\"role\":\"the tension word, rises and key figures as text\"},\"cobalt\":{\"hex\":\"#1F5FBF\",\"role\":\"second data series and comparison figures on pale grounds\"},\"brick\":{\"hex\":\"#B3261E\",\"role\":\"reserved for a fall or a loss; not used as decoration\"}},\"chromeColors\":{\"swipe\":\"#12213F\",\"wordmark\":\"#12213F\",\"date\":\"#12213F\",\"note\":\"Ink chrome on every slide, with no box behind Swipe.\"},\"explainer\":{\"ground\":[\"#F8FBFF\",\"#E3F1FC\",\"#EDF6D9\"],\"type\":\"#12213F\",\"type_soft\":\"#43506B\",\"accent_role\":\"0C5A36 for key figures and rises; F7A823 only as object paint or chart fill\",\"counter_role\":\"1F5FBF for the comparison series\",\"hairline\":\"rgba(18,33,63,0.16)\"},\"seedream\":\"contemporary storybook editorial illustration, fine dark-navy ink contours, flat colour with soft grainy gouache texture, clear sky blue and pistachio fields, mango-orange fruit, deep green leaves, even daylight, large calm empty areas, no text, no letters, no logos\",\"seedream_c\":\"real studio still-life photograph, seamless pistachio-green backdrop, soft daylight from the left, crisp detail, pale grey-blue metal and glowing amber honey, one gentle contact shadow, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=2:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#BFE3FA\",\"accent\":\"#F7A823\"},\"note\":\"cover a: sky above, pistachio field below, mango fruit, ink type. cover c: pistachio D6EDB5 throughout, amber honey, ink type.\"},\"2\":{\"palette\":{\"ground\":\"#F8FBFF\",\"accent\":\"#0C5A36\"}},\"3\":{\"palette\":{\"ground\":\"#EDF6D9\",\"accent\":\"#0C5A36\"}},\"4\":{\"palette\":{\"ground\":\"#E3F1FC\",\"accent\":\"#0C5A36\"}},\"5\":{\"palette\":{\"ground\":\"#F8FBFF\",\"accent\":\"#1F5FBF\"}},\"6\":{\"palette\":{\"ground\":\"#EDF6D9\",\"accent\":\"#0C5A36\"}},\"7\":{\"palette\":{\"ground\":\"#E3F1FC\",\"accent\":\"#1F5FBF\"}},\"8\":{\"palette\":{\"ground\":\"#F8FBFF\",\"accent\":\"#0C5A36\"}}},\"rhythm\":\"1 sky · 2 paper · 3 pistachio · 4 pale sky · 5 paper · 6 pistachio · 7 pale sky · 8 paper\",\"rejected\":\"Lilac, teal, mint and pink grounds and magenta or burnt-orange accents (all on the recent sheet); cream, tan and brown (house rule); a dark evening navy ground (too heavy for a filing story).\",\"approved\":[\"#12213F\",\"#43506B\",\"#BFE3FA\",\"#D6EDB5\",\"#F7A823\",\"#0C5A36\",\"#16794A\",\"#1F5FBF\",\"#B3261E\",\"#F8FBFF\",\"#E3F1FC\",\"#EDF6D9\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The owners take the harvest\",\"idea\":\"A mango tree grows out of a chunky desktop computer, the data and AI firm. Two owners stand beside it with full baskets, while the computer keeps no fruit.\",\"beats\":\"1 the claim says who is paid; 2 the heavy tree and two full baskets show the payout; 3 the bare computer at the root shows the firm gets nothing; 4 the dek confirms it.\",\"alt\":\"Illustration of a mango tree growing from an old desktop computer, with two people holding baskets full of mangoes on either side.\",\"art\":{\"prompt\":\"Contemporary storybook editorial illustration, vertical 4:5. One broad, leafy mango tree grows out of the top of a chunky pale grey-blue desktop computer with a blank dark screen. The computer stands on a flat pistachio-green field. On the left an older woman in a cobalt blue sari and on the right an older man in a white shirt and navy waistcoat, both invented characters, each hold a large woven basket piled high with ripe orange mangoes. No fruit lies on or near the computer. The whole group sits in the middle band of the picture, between 41 percent and 78 percent of the height, centred, with the wide tree crown spanning about two thirds of the width. The top 40 percent is completely empty flat pale sky blue, no clouds. The bottom 20 percent is completely empty flat pistachio green, no grass detail. Fine dark-navy ink contours, flat colour with soft grainy gouache texture, deep green leaves, even daylight. No text, no letters, no logos.\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-10/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"25 December · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"EQT-backed Straive\",\"files ₹3,000 crore\",\"IPO to *pay* owners\"],\"x\":60,\"y\":222,\"w\":960,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Its current owners would sell their shares.\",\"The data and AI firm gets no new money.\"],\"x\":60,\"y\":1116,\"w\":960,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"storybook editorial illustration with ink contours and gouache grain\",\"kept\":\"the garden setting, fine contours and soft textured colour of the bookmark\",\"fresh\":\"a fruit tree rooted in a computer, two owners with the harvest, and a sky and pistachio field split\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"No offered picture shows owners being paid while the company gets nothing, and the closest garden scene fills its frame, leaving no calm area for the claim.\",\"taste\":{\"from\":\"20261128-191440-shots-10\",\"took\":\"the garden mood, fine contour line and soft textured colour\"}}},\"motion\":{\"action\":\"The broad crown of the mango tree sways gently from its trunk where it stands and returns, in one steady repeating breath.\",\"still\":\"The sky field with the label and claim, the pistachio field with the dek, the computer, both owners and their baskets stay still.\"},\"echo\":{\"element\":\"the mango tree growing out of the computer\",\"s3\":\"Seen close from below, four suited arms pick its mangoes and share them among many small bowls.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"Honey for two jars\",\"idea\":\"A server cabinet works like a beehive: thick honey runs out of it into two jars, one larger than the other, for the two selling shareholders. The machine keeps none.\",\"beats\":\"1 the claim runs down the left; 2 the tall honey flow leads the eye down the right; 3 two unequal jars show two sellers paid; 4 the dek says the company gets no new money.\",\"alt\":\"Studio photograph of a pale server cabinet with thick golden honey flowing down its front into one large and one smaller glass jar.\",\"art\":{\"prompt\":\"Real studio still-life photograph, vertical 4:5, seamless flat pistachio-green backdrop and floor. On the right side stands one tall, slim pale grey-blue computer server cabinet, occupying the area from 66 percent to 98 percent of the width and from 13 percent to 80 percent of the height. One broad, thick, glossy sheet of amber honey flows from its top opening down almost the full width of its front and into two open clear glass jars standing close together at its foot, one large jar and one about half its size, both nearly full of glowing honey. The jars sit in the lower right, between 52 percent and 98 percent of the width, below 72 percent of the height. The entire left 63 percent of the picture above 70 percent of the height is empty plain backdrop. Soft daylight from the left, crisp detail, one gentle contact shadow. No people, no bees, no text, no letters, no logos.\",\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"25 December · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"EQT-backed\",\"Straive files\",\"IPO to *pay*\",\"its owners\"],\"x\":60,\"y\":222,\"w\":680,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Owners would sell shares\",\"worth up to ₹3,000 crore.\",\"The company would get\",\"no new money.\"],\"x\":60,\"y\":648,\"w\":600,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"real studio still-life photograph\",\"kept\":\"the taste sheet's single bold object on a plain colour field\",\"fresh\":\"a server cabinet as a beehive, with honey as the sale money and two unequal jars as the two sellers\"},\"artwork\":{\"offered\":[\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\"],\"chose\":null,\"why\":\"These have clear single subjects, but none shows money leaving a technology firm for its owners.\",\"taste\":{\"from\":\"20261130-173110-shots-04\",\"took\":\"one glossy, instantly readable object on a flat bright ground\"}}},\"motion\":{\"action\":\"The broad sheet of amber honey pours steadily down the front of the server cabinet and into the jars in a smooth, continuous, repeating flow.\",\"still\":\"The pistachio ground, the text column, the cabinet and both jars stay still.\"},\"echo\":{\"element\":\"the server cabinet and its honey\",\"s3\":\"Seen from above, four gloved hands ladle the cabinet's honey into many small cups.\"}}],\"chosen\":\"a\",\"why\":\"The tree answers 'who gets paid' at a glance: two owners hold the fruit and the computer has none. It has human figures, a clear link to the AI firm and one large, safe movement. Option c is the bolder object, but honey from a server needs a second look.\"},\"strategy\":\"## Idea\\nThe IPO is a harvest. The firm grew the tree, and the owners who are selling take the fruit.\\n\\n## Why this picture tells the news\\n- The computer is the data and AI firm; the mangoes are the sale money.\\n- Two people with baskets stand for the two selling shareholders, SPI Global Content Holding and Starnmeer BV. They are invented figures, not portraits.\\n- The computer has no fruit because the IPO has no fresh issue of shares.\\n- The claim uses 'files' because this is a draft; the dek uses 'would' because the sale has not happened.\\n\\n## Palette story\\n- Clear sky blue and pistachio give the page a rest from lilac, teal, mint and pink.\\n- Mango is paint for the money only. Leaf green marks the tension word and key figures.\\n- Cobalt marks comparisons. Brick stays reserved for falls.\\n\\n## Layout\\nThe claim sits on open sky, the harvest fills the middle and the dek closes on the green field. This breaks the recent run of stacked text above a bottom picture.\\n\\n## The series\\n- Slide 2: two baskets of different sizes, for up to ₹2,051 crore and ₹949 crore. Together they make the ₹3,000 crore offer.\\n- Slide 3: the tree returns from below. Four suited arms share its fruit among small bowls, for the four lead managers.\\n- Slide 4: a plain money path from buyers to selling shareholders, with the company outside it.\\n- Slide 5: two bars, 23.09% EBITDA margin and 25.11% adjusted, both FY26. Label it a comparison of measures, not a rise over time.\\n- Slide 6: FY26 revenue of ₹3,482.79 crore, up 20.34%, in leaf green.\\n- Slide 7: one split bar: Americas 66.99%, Europe 28.36%, other geographies 4.65%.\\n- Slide 8: quiet paper ground, one mango as the sign-off and the follow line.\\n\\n## Guardrails\\n- Mango never sets small text.\\n- The tree returns only on slide 3; later slides carry its colours, not its picture.\"}"
+ },
+ "review-6435abfec2188b6d047a": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T23:35:38+00:00",
+  "req": "build-20261226-041617-evening-2026-12-25-v2",
+  "attempt": "51863675376.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Straive, a data and AI company backed by EQT, has filed for a ₹3,000 crore IPO made up entirely of existing shareholders selling their shares, and it still awaits Sebi clearance.\",\n\"why\": \"The slides say the IPO is meant to pay the current owners, who are selling shares, but they don't explain why the owners want to sell now.\",\n\"soWhat\": \"If I buy shares, my money goes to the selling shareholders and not into the company, and I should note that Straive gets about two-thirds of its revenue from the Americas.\",\n\"confusions\": [\n{\"slide\": 2, \"line\": \"The sale still needs someone to handle who gets shares.\", \"why\": \"I had to guess that this means allotment of shares to applicants. 'Someone' is unnamed, and the line does not follow from the one about who gets the money.\"},\n{\"slide\": 2, \"line\": \"Existing owners EQT-backed EQT affiliates sell the stock\", \"why\": \"The wording is garbled. I could not tell whether the sellers are EQT itself, its affiliates or some other EQT-backed owners.\"},\n{\"slide\": 3, \"line\": \"Four firms are the book-running lead managers\", \"why\": \"The four firms are not named, and 'book-running' is never explained.\"},\n{\"slide\": 4, \"line\": \"SPI Global Content Holding sells up to ₹2,051 crore and Starnmeer bv up to ₹949 crore.\", \"why\": \"Neither seller is introduced or linked to EQT. 'Starnmeer bv up to' reads like a typo or a missing word.\"},\n{\"slide\": 5, \"line\": \"Straive reports a higher adjusted profit margin\", \"why\": \"'Adjusted' is never explained, so I don't know what was added or removed. 'Higher' also sounds like growth over time until the text below shows it means higher than the reported figure.\"},\n{\"slide\": 5, \"line\": \"above reported FY26\", \"why\": \"This is a broken phrase next to 25.11%. I had to guess that it means higher than the reported FY26 margin.\"},\n{\"slide\": 5, \"line\": \"23.09% profit as a share of sales\", \"why\": \"It does not say which profit is measured, such as operating profit or net profit.\"},\n{\"slide\": 6, \"line\": \"The previous year gives investors judging EQT-backed Straive's growth a base for comparison.\", \"why\": \"I could not tell what point this makes, and no previous-year revenue figure is shown.\"},\n{\"slide\": 6, \"line\": \"grows sales as it focuses on AI\", \"why\": \"Nothing on the slide shows what the AI focus is or how it relates to the sales growth.\"},\n{\"slide\": 7, \"line\": \"That concentration matters to investors tracking EQT-backed Straive.\", \"why\": \"It does not say why it matters or what risk it creates.\"}\n],\n\"repeats\": [\n{\"slides\": [1, 2, 4], \"figure\": \"Sale money goes to existing shareholders, not the company\", \"why\": \"The same point is told three times. Only slide 4 adds something new, the sellers' names and amounts.\"},\n{\"slides\": [3, 3], \"figure\": \"Lead managers decide which applicants get shares\", \"why\": \"The same slide says it twice. The second time only adds that there are four firms.\"}\n],\n\"score\": 2}",
+    "{\"freshness\":{\"elements\":[\"painted mango tree rising from an old desktop computer, cover centre\",\"two elderly painted figures holding mango baskets, flanking the computer\",\"headline on a pale plate over painted art, cover\",\"suited hands picking mangoes from the tree\",\"photo or art band across the top under the wordmark, headline and text below\",\"text block on top with a photo band along the foot\",\"ruled figure rows under the text\",\"glass office entrance among shrubs\",\"office floor of back-turned workers at monitor rows\",\"twin monitors with bar and candlestick charts\",\"two silhouettes pointing at a giant data wall\",\"lamp-lit trading room with curved desk of screens\",\"text-only closing slide with logo lockup\"],\"resting_hits\":[{\"slide\":8,\"element\":\"text-only closing slide with logo lockup\",\"instead\":\"Close on the mango baskets being handed over, with the follow line beside them.\"}],\"verdict\":\"FAIL\",\"why\":\"Slide 8 uses the resting text-only closing layout with logo lockup.\"},\"desk\":{\"figures\":[],\"fixes\":[{\"slide\":2,\"change\":\"Replace the garbled seller line and explain offer for sale and Sebi in plain words.\",\"set\":{\"dek\":\"An offer for sale means existing shareholders sell shares they own. They get the money, up to ₹3,000 crore.\",\"body\":[\"Straive filed draft papers with Sebi, India's market regulator, and awaits clearance.\"]}},{\"slide\":3,\"change\":\"Name the four lead managers by their full names.\",\"set\":{\"body\":[\"Axis Capital, BofA Securities India, Goldman Sachs (India) Securities and IIFL Capital Services run the offer.\"]}},{\"slide\":5,\"change\":\"Explain EBITDA and repair the broken row labels.\",\"set\":{\"dek\":\"EBITDA is profit before interest, tax and asset wear costs. Investors weighing Straive shares see it higher after adjustments.\",\"body\":[{\"name\":\"Reported\",\"value\":\"23.09%\",\"change\":\"EBITDA margin, FY26\"},{\"name\":\"Adjusted\",\"value\":\"25.11%\",\"change\":\"EBITDA margin, FY26\"}]}}],\"clearer\":[{\"slide\":4,\"set\":{\"body\":[\"EQT-backed SPI Global Content Holding sells up to ₹2,051 crore. EQT-backed Starnmeer BV sells up to ₹949 crore.\"]}},{\"slide\":6,\"set\":{\"dek\":\"Straive has focused on AI since EQT bought it in 2021. Investors judging EQT-backed Straive's growth can compare FY26 with the year before.\"}},{\"slide\":7,\"set\":{\"dek\":\"For investors tracking EQT-backed Straive, trouble in the Americas could hit most sales.\",\"body\":[\"In the six months to 30 September, revenue was 66.99% Americas, 28.36% Europe, 4.65% others.\"]}}],\"slide3\":\"Suited hands pick mangoes from the cover's tree above the headline, text and follow footer, and every line reads in full.\",\"rule\":\"I checked full company names hardest; slide 3 falls short by leaving all four lead managers unnamed.\",\"voice\":\"FAIL\",\"verdict\":\"FIX\",\"why\":\"Slide 2 has a garbled line, slide 3 omits the managers, and slide 5 has broken labels.\"},\"motion\":{\"review\":\"fail: the frames look identical at phone size, so no tree sway or swell is visible.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 7431,
+        "cache_read": 0,
+        "cache_write": 25296,
+        "total": 32731
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.8,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "repair-round-7ad83a3ca47b2d92845c": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T23:36:41+00:00",
+  "req": "build-20261226-041617-evening-2026-12-25-v2",
+  "attempt": "51863675376.1",
+  "reply": [
+   {},
+   {
+    "input_tokens": 618,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 144,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "repair-round-again-5fd1ace85a105ba88e37": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T23:36:46+00:00",
+  "req": "build-20261226-041617-evening-2026-12-25-v2",
+  "attempt": "51863675376.1",
+  "reply": [
+   {
+    "5": {
+     "set": {
+      "heading": "Straive reports a higher adjusted EBITDA margin",
+      "dek": "EBITDA is profit before interest, tax, depreciation and amortisation. Adjusted EBITDA margin was higher than the reported one.",
+      "rows": [
+       {
+        "name": "Reported EBITDA margin",
+        "value": "23.09%",
+        "change": "EBITDA as a share of sales"
+       },
+       {
+        "name": "Adjusted EBITDA margin",
+        "value": "25.11%",
+        "change": "above the reported figure"
+       }
+      ]
+     },
+     "why": "Explains EBITDA and margin in plain words, fixes the broken row labels, and keeps both figures with their direction."
+    }
+   },
+   {
+    "input_tokens": 250,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 768,
+    "output_tokens": 123,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
  }
 }

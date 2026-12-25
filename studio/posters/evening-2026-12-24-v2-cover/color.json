@@ -1,0 +1,152 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "A half-year loss becomes a profit: a bright, surfacing mood with fresh air above and deep water below.",
+  "news": "PhonePe reports a ₹201 crore net profit in H1FY27, against a ₹1,684 crore loss in the same period a year earlier. Revenue is up 24.9% to ₹4,889 crore.",
+  "brand": "Editor bookmark 20261128-191440-shots-10: hand-drawn storybook picture with warm light and soft print grain.",
+  "sector": "Fintech without the usual purple: coral is the company as object paint, cobalt is the water it rises from.",
+  "moment": "Evening edition kept in clear daylight, because the last posts already used lilac, teal and aqua.",
+  "hook_word": "'swings' in deep green on pistachio, about 6:1; the rest of the claim in navy ink, about 12.9:1."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0468",
+   "p0469"
+  ],
+  "how": "p0468: the pale lime is pushed to a fuller pistachio for the cover field, the peach becomes a soft apricot, and the pink is heated to a coral used only as object paint; its mint is dropped. p0469: the navy is softened into the type ink and lifted to cobalt for the water; its pinks are dropped."
+ },
+ "theme": "pistachio-sky-coral-surfacing",
+ "accent": "#F4735E",
+ "accent_text": "#14603A",
+ "accent_hi": "#1F7A4C",
+ "counter": "#2456C5",
+ "counter_text": "#1D469F",
+ "counter_hi": "#2456C5",
+ "gain": "#14603A",
+ "loss": "#A8282F",
+ "ground": [
+  "#FAFCF7",
+  "#EDF6D2",
+  "#FFE3D8"
+ ],
+ "base": "#FAFCF7",
+ "type": "#0B1F4B",
+ "type_soft": "#42506F",
+ "scrim": "rgba(250,252,247,0.92)",
+ "hairline": "rgba(11,31,75,0.16)",
+ "roles": {
+  "pistachio": {
+   "hex": "#DDEFA8",
+   "role": "Cover a field: the open sky behind the type."
+  },
+  "apricot": {
+   "hex": "#FFC9B5",
+   "role": "Cover c field: the plain studio backdrop."
+  },
+  "coral": {
+   "hex": "#F4735E",
+   "role": "Object paint only: the whale on cover a, the liquid on cover c. Never small text."
+  },
+  "cobalt": {
+   "hex": "#2456C5",
+   "role": "Object paint: the sea on cover a and the echo on slide 3."
+  },
+  "green": {
+   "hex": "#14603A",
+   "role": "Profit and growth as text: ₹201 crore, 24.9%, and the tension word."
+  },
+  "brick": {
+   "hex": "#A8282F",
+   "role": "The earlier ₹1,684 crore loss as text, nowhere else."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#0B1F4B",
+  "wordmark": "#0B1F4B",
+  "date": "#0B1F4B",
+  "note": "Navy ink chrome on every slide, with no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#FAFCF7",
+   "#EDF6D2"
+  ],
+  "type": "#0B1F4B",
+  "type_soft": "#42506F",
+  "accent_role": "14603A for profit and growth",
+  "counter_role": "A8282F for the earlier loss",
+  "hairline": "rgba(11,31,75,0.16)"
+ },
+ "seedream": "Hand-drawn storybook illustration, confident dark navy contour lines, flat gouache colour with soft print grain, clear daylight, limited palette of pistachio, coral, cobalt and white, large simple shapes, generous empty space, no text, no letters, no logos",
+ "seedream_c": "Real studio photograph, plain seamless soft apricot backdrop, crisp daylight from the left, gentle shadow, coral and navy accents, natural skin texture, generous empty space, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#DDEFA8",
+    "accent": "#F4735E"
+   },
+   "note": "Cover a: pistachio sky, coral whale, cobalt sea, navy type. Cover c: apricot ground #FFC9B5 with coral liquid."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FAFCF7",
+    "accent": "#14603A"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#EDF6D2",
+    "accent": "#14603A"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#FFE3D8",
+    "accent": "#14603A"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FAFCF7",
+    "accent": "#1D469F"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#EDF6D2",
+    "accent": "#1D469F"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#FFE3D8",
+    "accent": "#1D469F"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#EDF6D2",
+    "accent": "#14603A"
+   }
+  }
+ },
+ "rhythm": "1 pistachio · 2 paper · 3 pale lime · 4 pale apricot · 5 paper · 6 pale lime · 7 pale apricot · 8 pale lime",
+ "rejected": "Lilac, teal and aqua grounds and magenta or burnt-orange accents rest after the recent posts. Purple is too close to the company's own branding. Cream and tan are house-banned.",
+ "approved": [
+  "#0B1F4B",
+  "#42506F",
+  "#DDEFA8",
+  "#FFC9B5",
+  "#F4735E",
+  "#2456C5",
+  "#14603A",
+  "#1D469F",
+  "#A8282F",
+  "#FAFCF7",
+  "#EDF6D2",
+  "#FFE3D8"
+ ],
+ "madeBy": "creative-director"
+}

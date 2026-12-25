@@ -1,0 +1,29 @@
+{
+  "step": "review",
+  "status": "failed",
+  "problems": [
+    "copy: slide 5: reader: “Straive reports a higher adjusted profit margin” — 'Adjusted' is never explained, so I don't know what was added or removed. 'Higher' also sounds like growth over time until the text below shows it means higher than the reported figure. [repair refused: adds: 'ebitda' unexplained ('Straive reports a higher adjusted EBITDA') — say on this slide what it does, in plain words; slide 5: ‘EBITDA is profit before interest, tax, depreciation and’ is a standalone definition — explain ebitda by what it did in this story, or write the plain words instead]",
+    "copy: slide 5: reader: “above reported FY26” — This is a broken phrase next to 25.11%. I had to guess that it means higher than the reported FY26 margin. [repair refused: adds: 'ebitda' unexplained ('Straive reports a higher adjusted EBITDA') — say on this slide what it does, in plain words; slide 5: ‘EBITDA is profit before interest, tax, depreciation and’ is a standalone definition — explain ebitda by what it did in this story, or write the plain words instead]",
+    "copy: slide 5: reader: “23.09% profit as a share of sales” — It does not say which profit is measured, such as operating profit or net profit. [repair refused: adds: 'ebitda' unexplained ('Straive reports a higher adjusted EBITDA') — say on this slide what it does, in plain words; slide 5: ‘EBITDA is profit before interest, tax, depreciation and’ is a standalone definition — explain ebitda by what it did in this story, or write the plain words instead]",
+    "copy: slide 5: desk: Explain EBITDA and repair the broken row labels. [repair refused: adds: 'ebitda' unexplained ('Straive reports a higher adjusted EBITDA') — say on this slide what it does, in plain words; slide 5: ‘EBITDA is profit before interest, tax, depreciation and’ is a standalone definition — explain ebitda by what it did in this story, or write the plain words instead]",
+    "animation: slide 1: cover loop: fail: the frames look identical at phone size, so no tree sway or swell is visible. [no new clip: other findings are open]",
+    "engine: still open: ✗ Cover motion reviewed"
+  ],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 73.8,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-25-v2/audit.txt": "4992f02c3303c31ac94a7e230ced594b22da48be497292baeacbccf5624b60c0"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-25-v2/desk.md": "cde331043054e7f667e3f72100426579521395d847a7c917767cd16594add7a3",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-25-v2/cold-read.json": "2d121a293971d582f70841f8106068c2d92f020832863393ff658c3fb25c13e4"
+  },
+  "at": "2026-12-25T23:36:37+00:00",
+  "req": "build-20261226-041617-evening-2026-12-25-v2",
+  "attempt": "51863675376.1"
+}
