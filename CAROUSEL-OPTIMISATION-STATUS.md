@@ -28,9 +28,9 @@ evening post costs") and the leaks thread ("Find the next token and call leaks")
 | B9 | P0 | this thread | Spend counted on every continuation of one request (Archit item 4) | token_ledger, run_report | gold loans build-20261224-221946: $0.2028 × 6 = $1.22 shown, receipts $0.2026 once | test_token_ledger pays-once (fails on old main); 45 posts $25.62 → $23.62, tokens unchanged | merged (PR 628, E-247) | none |
 | B10 | P0 | this thread | Attempt kinds and first-pass acceptance as a KPI (items 5, 7) | token_ledger, rm-inbox app.js | none shown before | post-tokens.json kinds + first_pass; RM Inbox Tokens box | merged (PR 628, rm-inbox 93) | report first-pass per post in V1 |
 
-## Validation window V1 (brief §5) — declared, not open yet
+## Validation window V1 (brief §5) — OPEN 25 Dec 11:33 IST
 
-- Opens with the first queued story below, after PR 621 (E-307) is merged and tests 41, 55–57 have run. The commit and the
+- Opened at main a0e82a21 (PRs 620, 624, 626, 627, 628, 629, 630 in) with story 1, request build-20261225-113314-midday-2026-12-20-v2. Was to open with the first queued story below, after PR 621 (E-307) is merged and tests 41, 55–57 have run. The commit and the
   switch set are written here when it opens; no engine change during the window except a fix for a stop inside it, which is
   logged here and counts the failed attempt.
 - Switches: every list in `validation.lists` of studio/model-routing.json (premarket 19, edition 13, incl. 23_low_effort_opus).
