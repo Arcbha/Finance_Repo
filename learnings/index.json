@@ -1,11 +1,12 @@
 {
  "schema": 1,
  "totals": {
+  "ACCEPTED": 1,
   "ADAPTED": 1,
   "DEFERRED": 2,
   "IMPLEMENTED": 1,
   "REVIEWED": 7,
-  "SUBMITTED": 4,
+  "SUBMITTED": 3,
   "VERIFIED": 1,
   "WITHDRAWN": 1
  },
@@ -317,15 +318,15 @@
    "title": "A words-only read before the artwork is not worth building",
    "area": "engine/cold_read.py",
    "priority": "P3",
-   "status": "SUBMITTED",
+   "status": "ACCEPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ACCEPTED",
+   "reason": "Agreed: the words-only read is not built in. Nothing to change in the code.",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T18:28:24+00:00",
-   "updated_at": "2026-12-25T18:28:24+00:00",
+   "updated_at": "2026-12-25T18:40:18+00:00",
    "revision": 1,
    "key": "0bd160c09b2d380e",
    "files": {
@@ -339,6 +340,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T18:28:24+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "ACCEPTED",
+     "at": "2026-12-25T18:40:18+00:00",
+     "by": "account-1"
     }
    ]
   },

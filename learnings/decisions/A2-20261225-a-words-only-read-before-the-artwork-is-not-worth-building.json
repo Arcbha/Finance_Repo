@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-a-words-only-read-before-the-artwork-is-not-worth-building",
+ "history": [
+  {
+   "at": "2026-12-25T18:40:18+00:00",
+   "status": "ACCEPTED",
+   "key": "0bd160c09b2d380e",
+   "reason": "Agreed: the words-only read is not built in. Nothing to change in the code.",
+   "finding_commit": "27d272ea0807a3475ac74f732bb3b45cc79d2720"
+  }
+ ]
+}
