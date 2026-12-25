@@ -348,11 +348,21 @@ def test_a_band_that_took_in_a_thin_line_says_so_wherever_it_is_named():
     q = {"revenue": 11884.0, "staff": 608.0, "depreciation": 5505.0, "finance": 5351.0, "total_expenses": 17759.0, "pbt": -5961.0,
          "net_profit": -5975.0, "materials": None}
     b = fb.bands({"latest": "Sep 2026"}, {"quarters": {"Sep 2026": q}}, "A")
-    assert b["crore"]["wear"] == 10956 and fb.band_name("wear", b) == "Depreciation, interest, etc."
-    assert "depreciation, interest, etc." in fb.own_about("Vodafone Idea", b, "Sep 2026")
-    assert fb.shown(b) == 4                                              # three costs and the loss
-    plain = fb.bands(PACK, reel()["filing"], "A")
-    assert fb.band_name("wear", plain) == "Depreciation & interest" or plain["folded"]
+    assert (b["crore"]["wear"], b["crore"]["interest"]) == (5505, 5451)
+    assert (fb.band_name("wear", b), fb.band_name("interest", b)) == ("Depreciation", "Interest & other")
+    assert "interest & other" in fb.own_about("Vodafone Idea", b, "Sep 2026").lower()
+    assert fb.shown(b) == 5                                              # four costs and the loss
+    thin = fb.bands({"latest": "Sep 2026"}, {"quarters": {"Sep 2026": {**q, "finance": 50.0, "total_expenses": 12458.0, "pbt": -660.0,
+                                                                       "net_profit": -674.0}}}, "A")
+    assert "interest" not in thin["out"] and fb.band_name("wear", thin) == "Depreciation, interest, etc."
+
+
+def test_last_years_loss_is_per_100_of_the_same_thing():
+    """Vodafone Idea: other income was negative this quarter, so ₹100 is sales alone; last year's loss is per ₹100 of sales too (E-390)"""
+    q = {"revenue": 100.0, "staff": 20.0, "depreciation": 40.0, "finance": 40.0, "total_expenses": 150.0, "pbt": -52.0,
+         "net_profit": -52.0, "materials": None}
+    b = fb.bands({"latest": "Sep 2026"}, {"quarters": {"Sep 2026": q, "Sep 2025": {**q, "pbt": -30.0, "net_profit": -30.0}}}, "A")
+    assert b["was"]["loss"] == 30
 
 
 def test_a_loss_is_compared_in_one_unit():
