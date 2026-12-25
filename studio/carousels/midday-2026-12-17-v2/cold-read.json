@@ -1,76 +1,83 @@
 {
-  "export": "4bf4905cbe113a4f97b45ae9acc5d07bf72ad7f33867306fd8f6bc878a40c3eb",
+  "export": "062bcfc0c55f671aeb15d8abf78b5067c38a1835ff25daafd1d795c985477d8f",
   "reader": "sonnet",
-  "at": "2026-12-25T04:22:45+00:00",
-  "what": "JPMorgan downgraded Manappuram Finance, a gold-loan lender, from Overweight to Neutral, and gold-loan shares have fallen this quarter even though gold rose 1.7% on 17 December.",
-  "why": "The slides say weaker gold prices, pressured by a stronger US dollar, inflation worries and expected US rate rises, could slow loan growth, squeeze lending margins and hurt repayments.",
-  "soWhat": "If I own Manappuram or other gold-loan shares, I should watch gold prices, because a fall could mean slower growth, more bad loans and lower profit.",
+  "at": "2026-12-25T05:07:39+00:00",
+  "what": "JPMorgan lowered its rating on Manappuram Finance, a company that appears to lend against gold, from Overweight to Neutral.",
+  "why": "JPMorgan sees slower growth for the company, with weaker gold prices expected to hurt gold lenders' loan growth, lending margins and repayments.",
+  "soWhat": "As an investor, I should expect JPMorgan to see Manappuram only matching its peers rather than beating them, and watch gold prices and loan growth if I hold gold-loan stocks.",
+  "score": 4,
   "confusions": [
-    {
-      "slide": 1,
-      "line": "Manappuram Finance lends against gold whose price moves",
-      "why": "The headline does not say what happened. I had to guess that a moving gold price is a risk to the lender."
-    },
-    {
-      "slide": 2,
-      "line": "Gold could fall around 10% from September quarter levels",
-      "why": "It is not clear over what period the fall happens, or whether 'September quarter levels' means the average or the closing price."
-    },
-    {
-      "slide": 2,
-      "line": "JPMorgan's estimate is for this fall.",
-      "why": "'This fall' can be read as the price drop or as the autumn season. The source of the 10% forecast is also only clear after rereading."
-    },
-    {
-      "slide": 3,
-      "line": "Gold rose today for Manappuram Finance borrowers",
-      "why": "It reads as if gold rose only for these borrowers. It also follows a slide about gold falling, with nothing to connect the two."
-    },
-    {
-      "slide": 3,
-      "line": "Follow The Rupee Magazine to see what backs gold loans",
-      "why": "It looks like an ending in the middle of the story. The slides have already said that pledged gold backs these loans."
-    },
-    {
-      "slide": 4,
-      "line": "Cheaper gold covers less of a loan, so borrowers may repay part or face auction.",
-      "why": "It jumps from a shareholder rating to borrower repayment, just after a slide saying gold rose. I had to work out that 'auction' means the pledged gold is sold."
-    },
-    {
-      "slide": 5,
-      "line": "Bad-loan costs could climb to 1.5% of loans",
-      "why": "It does not say who made this estimate. 'Bad-loan costs' as a share of loans is also not explained."
-    },
-    {
-      "slide": 5,
-      "line": "The rise would be 0.27 percentage points over the first half.",
-      "why": "I had to decode that this compares the second half of FY27 with the first half. It could also be read as a rise happening during the first half."
-    },
     {
       "slide": 7,
       "line": "In Q3 FY27, gold-loan lenders may grow lending against pledged gold more slowly.",
       "why": "'Q3 FY27' is not explained in months, and 'more slowly' has no earlier growth rate to compare with the 3%."
-    }
-  ],
-  "repeats": [
-    {
-      "slides": [
-        4,
-        5
-      ],
-      "figure": "auction of pledged gold",
-      "why": "Slide 5 explains again that unpaid loans can lead to the gold being auctioned."
     },
     {
-      "slides": [
-        3,
-        8
-      ],
-      "figure": "Follow The Rupee Magazine",
-      "why": "The follow request appears twice, and the first one interrupts the story."
+      "slide": 1,
+      "line": "rating to Neutral from Overweight.",
+      "why": "Slide 1 does not say what Neutral or Overweight means, so a newcomer has to guess that this is a downgrade in how the stock is expected to perform until slide 4 explains it."
     }
   ],
-  "score": 3,
+  "repeats": [],
+  "desk": {
+    "rule": "I checked the cover payoff hardest; slide 1 omits the downgrade that slide 4 reveals.",
+    "figures": [
+      {
+        "slide": 1,
+        "figure": "17 December",
+        "fact": "F07",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "around 10%",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "1.7%",
+        "fact": "F05",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "₹1,26,494 per 10 grams",
+        "fact": "F05",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "17 December 2026",
+        "fact": "F05",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "1.5%",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "0.27 percentage points",
+        "fact": "F03",
+        "ok": true
+      }
+    ],
+    "fixes": [],
+    "clearer": [
+      {
+        "slide": 7,
+        "set": {
+          "dek": "JPMorgan sees gold-loan lenders' growth slowing in October to December."
+        }
+      }
+    ],
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "The cover names the rating change accurately, and the checked figures and periods match the confirmed facts."
+  },
   "freshness": {
     "elements": [
       "gold jhumka earring upright on a plump velvet cushion, cover foot",
@@ -87,79 +94,27 @@
     "verdict": "PASS",
     "why": "The cushioned earring and photo-led bands read clearly differently from the recent illustrated and text-card posts."
   },
-  "desk": {
-    "figures": [],
-    "fixes": [
-      {
-        "slide": 1,
-        "change": "Name the change on the cover: JPMorgan lowered Manappuram Finance's rating from Overweight to Neutral."
-      },
-      {
-        "slide": 3,
-        "change": "Reword so gold does not seem to rise only for Manappuram borrowers, and link to the forecast fall.",
-        "set": {
-          "headline": "Gold rose today, helping Manappuram Finance borrowers",
-          "dek": "This helps gold borrowers, though JPMorgan still expects weaker prices. Their pledged gold is worth more today.",
-          "body": [
-            "Gold rose 1.7% to ₹1,26,494 per 10 grams on 17 December 2026. This price is from MCX, India's Multi Commodity Exchange."
-          ]
-        }
-      },
-      {
-        "slide": 2,
-        "change": "State the period and comparison, and remove the ambiguous phrase 'this fall'.",
-        "set": {
-          "headline": "Gold could fall around 10% this December quarter",
-          "dek": "JPMorgan sees October–December gold prices below July–September levels. Gold-loan lenders' pledged gold could cover less.",
-          "body": [
-            "A stronger US dollar presses on gold.",
-            "Inflation worries and expected US rate rises weigh too.",
-            "The forecast is for Indian gold prices."
-          ]
-        }
-      }
-    ],
-    "clearer": [
-      {
-        "slide": 4,
-        "set": {
-          "dek": "This lower view matters to its shareholders. JPMorgan now sees weaker growth prospects for the company."
-        }
-      },
-      {
-        "slide": 5,
-        "set": {
-          "headline": "JPMorgan sees bad-loan costs at 1.5%",
-          "dek": "Gold-loan lenders could lose more to unpaid loans between October and March.",
-          "body": [
-            "Bad-loan cost is the share of loans lost to non-payment.",
-            "Lenders can auction pledged gold when borrowers fail to repay.",
-            "That is 0.27 percentage points above April to September."
-          ]
-        }
-      },
-      {
-        "slide": 7,
-        "set": {
-          "dek": "JPMorgan sees gold-loan lenders' growth slowing in October to December."
-        }
-      }
-    ],
-    "slide3": "The cover's earring and cushion return in a tighter crop, barely re-posed, above fully readable text and footer.",
-    "rule": "I checked the cover payoff hardest; slide 1 omits the downgrade that slide 4 reveals.",
-    "voice": "PASS",
-    "verdict": "FIX",
-    "why": "The cover hides the news, and slides 2 and 3 can confuse a first-time investor."
-  },
   "motion": {
-    "review": "pass: The cushion swells and sinks with the earring riding it; the earring's tip briefly reaches the dek text."
+    "review": "pass: The cushion gently swells and sinks with the earring riding it; text stays still, though the earring nearly touches the dek at peak."
+  },
+  "recheck": {
+    "slides": [
+      1
+    ],
+    "own": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "first": "4bf4905cbe113a4f"
   },
   "files": {
-    "01.mp4": "02b70022263864de6d05368fbdc5b4a8a7914b431aea8d09da90c14ce81ccd3d",
-    "02.png": "3c65830b7e381ffd2f9832eac45175b87d86722db7a36e355f1a203f6249cc56",
-    "03.png": "d951b94c6046afbd7cfbcab7441af6e10dd2c26dad5ac9354ceba2f96bf92a86",
-    "04.png": "22c8c3ae2ef7089c9eae046d0fd0432bbf484f55bf364716e7d0e0e8299913c6",
-    "05.png": "26294d3eaf120c97249b73bd7a7585f299a6106a4cbdf098dae636ceb4e35608",
+    "01.mp4": "46b4a4c6ba626b4adf150e422503d5b1dd26cf1129de2a0f7e9f92e7474a9a17",
+    "02.png": "9fc1fcba800a332a8050cffcb139d17c8cf94696f62d181d57435562a1c75ccc",
+    "03.png": "9d45f92310269321761411a19427ddcf8568e4c0879e03f93f942177ad616989",
+    "04.png": "13e36539a9a26a23dd594465beabb0b76564a5a15a215d868406ff12df893d6a",
+    "05.png": "57a0a82f8d3a5c8afdc554a947f9e4e6c73276f6c814195c25773a482cec4fa9",
     "06.png": "856c69963d094902863ffa700ddc30ab8d1b36ed50039e910d5a4d115e9132ce",
     "07.png": "3b4a151eb167658a7bbbb7319fc0cf82e53b69ddd5e3da245f269ba1a66e776e",
     "08.png": "a626a23629ef3de13cded98771080d58b052ea4a422c550889e0da3241cc10cb"

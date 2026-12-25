@@ -1,66 +1,11 @@
 {
  "slug": "midday-2026-12-17-v2",
- "export": "4bf4905cbe113a4f",
+ "export": "062bcfc0c55f671a",
  "defects": [
   {
    "slide": 1,
    "area": "reader",
-   "what": "“Manappuram Finance lends against gold whose price moves”: The headline does not say what happened. I had to guess that a moving gold price is a risk to the lender."
-  },
-  {
-   "slide": 1,
-   "area": "desk",
-   "what": "Name the change on the cover: JPMorgan lowered Manappuram Finance's rating from Overweight to Neutral."
-  },
-  {
-   "slide": 2,
-   "area": "reader",
-   "what": "“Gold could fall around 10% from September quarter levels”: It is not clear over what period the fall happens, or whether 'September quarter levels' means the average or the closing price."
-  },
-  {
-   "slide": 2,
-   "area": "reader",
-   "what": "“JPMorgan's estimate is for this fall.”: 'This fall' can be read as the price drop or as the autumn season. The source of the 10% forecast is also only clear after rereading."
-  },
-  {
-   "slide": 2,
-   "area": "desk",
-   "what": "State the period and comparison, and remove the ambiguous phrase 'this fall'."
-  },
-  {
-   "slide": 3,
-   "area": "reader",
-   "what": "“Gold rose today for Manappuram Finance borrowers”: It reads as if gold rose only for these borrowers. It also follows a slide about gold falling, with nothing to connect the two."
-  },
-  {
-   "slide": 3,
-   "area": "reader",
-   "what": "“Follow The Rupee Magazine to see what backs gold loans”: It looks like an ending in the middle of the story. The slides have already said that pledged gold backs these loans."
-  },
-  {
-   "slide": 3,
-   "area": "desk",
-   "what": "Reword so gold does not seem to rise only for Manappuram borrowers, and link to the forecast fall."
-  },
-  {
-   "slide": 4,
-   "area": "reader",
-   "what": "“Cheaper gold covers less of a loan, so borrowers may repay part or face auction.”: It jumps from a shareholder rating to borrower repayment, just after a slide saying gold rose. I had to work out that 'auction' means the pledged gold is sold."
-  },
-  {
-   "slide": 5,
-   "area": "reader",
-   "what": "“Bad-loan costs could climb to 1.5% of loans”: It does not say who made this estimate. 'Bad-loan costs' as a share of loans is also not explained."
-  },
-  {
-   "slide": 5,
-   "area": "reader",
-   "what": "“The rise would be 0.27 percentage points over the first half.”: I had to decode that this compares the second half of FY27 with the first half. It could also be read as a rise happening during the first half."
-  },
-  {
-   "slide": 5,
-   "area": "repeat",
-   "what": "auction of pledged gold told on slides [4, 5]: Slide 5 explains again that unpaid loans can lead to the gold being auctioned."
+   "what": "“rating to Neutral from Overweight.”: Slide 1 does not say what Neutral or Overweight means, so a newcomer has to guess that this is a downgrade in how the stock is expected to perform until slide 4 explains it."
   },
   {
    "slide": 7,

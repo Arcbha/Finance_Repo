@@ -2485,3 +2485,8 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 ## E-246 · 2026-12-25 · A failed enrolment let a daily post fall to the old planner path
 - Symptom (from reading the code, Account 2's simplification audit S2; never seen live): studio_run.sh turned any enrol.py error into a warning; the post was then missing from controller.trial_slugs and the old planner path (over 100M tokens a finished post) ran.
 - Rule: enrol.py exits 2 for a carousel edition it could not enrol; studio_run.sh retries once and then stops the build with the reason (Retry after the routing file is fixed). Other slugs keep the warning. Tests: test_early_checks (enrol exit codes, the shell stop before the market gate).
+## E-308 · 2026-12-25 · The desk's own corrected line was refused for the figure it corrected
+- Symptom: Vedanta Aluminium (test 55) stopped on slide 3 alone. The desk had rewritten "On 15 June 2026 … were down 33%" as "Shareholders who bought at listing on 15 June 2026 are down 33%", and its line was refused with "the figure is still there: 33".
+- Cause: the desk also marks the figure in the old line as wrong, and every marked figure had to leave the slide, whatever the desk's new line said.
+- Rule: a figure stays when the desk's new line keeps it and the fact it names is confirmed and holds it. Without either, it still goes.
+- Check: engine/test_repair_round.py.

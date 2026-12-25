@@ -21,7 +21,7 @@
   "branch": "main",
   "where": "github",
   "cost": {
-    "session_pct": 3.0,
+    "session_pct": 0.0,
     "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
@@ -29,24 +29,24 @@
     ],
     "by_account": {
       "main": {
-        "session_pct": 3.0,
+        "session_pct": 0.0,
         "weekly_pct": 0.0,
-        "minutes": 0.7
+        "minutes": 0.3
       }
     },
     "tokens": {
       "input": 4,
-      "output": 5861,
+      "output": 2609,
       "cache_read": 0,
-      "cache_write": 21186,
-      "total": 27051
+      "cache_write": 8291,
+      "total": 10904
     },
-    "minutes": 0.7,
+    "minutes": 0.3,
     "failovers": 0,
-    "finished": "2026-12-25T04:22:41+00:00",
+    "finished": "2026-12-25T05:07:35+00:00",
     "kind": "midday",
     "total_pct": 7.0,
-    "runs": 4
+    "runs": 5
   },
   "dead_why": "stale: dated 2026-12-17, more than 3 days old, left open at start"
 }
