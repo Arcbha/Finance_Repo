@@ -14,6 +14,14 @@
    "key": "cc274c043585da93",
    "reason": "Right. No version of the review's line may leave out one of its sentences, and the two-word term is read. Not taken: the cut of the body, which could drop a cause the desk asked for (E-402). Instead 'Higher yields mean lower prices' counts as the yield's meaning, so nothing is put back and nothing runs over.",
    "finding_commit": "5cfd1d9fd87e2ecde82ba5cb68577bedae94adb3"
+  },
+  {
+   "at": "2026-12-25T23:33:43+00:00",
+   "status": "IMPLEMENTED",
+   "key": "cc274c043585da93",
+   "reason": "PR 711 (E-406): no version of the review's line leaves out one of its sentences; tests in test_structure_after_repair.py. 16 December then finished with the review's own words.",
+   "finding_commit": "6fe76d27c698c4f73c83cfd25adebc0b84b8bdd2",
+   "pr": "711"
   }
  ]
 }
