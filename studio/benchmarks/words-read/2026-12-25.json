@@ -1,0 +1,306 @@
+[
+ {
+  "story": "evening-2026-12-21-v3",
+  "run": 0,
+  "think": false,
+  "answer": "{\"what\": \"Belrise Industries agreed to pay €90.82 million in cash through its UK subsidiary to buy 100% of Audeline Investments, which owns Spanish aircraft structures maker AE Group, and its shares jumped 15.6% on the news.\", \"confusions\": [{\"slide\": 3, \"line\": \"Belrise UK Holdings, a wholly owned step-down subsidiary, signed the share purchase agreement with CAPZA.\", \"why\": \"CAPZA is named with no explanation of who or what it is, and 'step-down subsidiary' is a term never explained; I had to guess it means an indirect subsidiary.\"}, {\"slide\": 3, \"line\": \"That brings aircraft manufacturing into view for its shareholders.\", \"why\": \"A vague metaphor — I had to guess it means the company would now be involved in aircraft manufacturing.\"}, {\"slide\": 2, \"line\": \"Final price | Can change under the agreement\", \"why\": \"This table row says nothing concrete; it repeats that the price may be adjusted without saying what the adjustments depend on or compared with what.\"}, {\"slide\": 5, \"line\": \"after shareholders welcomed the aerospace and defence expansion\", \"why\": \"The slides offer no support for why the stock rose; the claim that shareholders welcomed it is asserted, not shown.\"}, {\"slide\": 6, \"line\": \"AE Group estimated EBITDA margin | Above 30%\", \"why\": \"'Estimated' by whom, and compared with what? The comparison with Belrise's 13.5% is implied by the heading but the period or basis for AE Group is never given.\"}, {\"slide\": 8, \"line\": \"Follow The Rupee Magazine for the next aircraft deal update.\", \"why\": \"This asks for a follow, but no follow line was given on this slide by the house rule, so it appeared from nowhere relative to the stated format.\"}], \"repeats\": [{\"slides\": [2, 4], \"line\": \"The deal is subject to contractual price adjustments.\", \"why\": \"Slide 2 already says the final price can change under the agreement; slide 4 adds no new detail.\"}, {\"slides\": [3, 8], \"line\": \"Follow The Rupee Magazine for the next aircraft deal update.\", \"why\": \"A follow ask already appeared on slide 3; this one tells me nothing new about the deal.\"}, {\"slides\": [3, 7], \"line\": \"Regulatory approvals are the next hurdle for shareholders.\", \"why\": \"Slide 3 established the deal is a signed agreement still to complete; slide 7 repeats that approvals are pending without new specifics.\"}], \"score\": 3}",
+  "seconds": 4.7,
+  "usage": {
+   "requests": 1,
+   "input": 788,
+   "output": 562,
+   "cache_read": 0,
+   "cache_write": 0,
+   "model": "deepseek-flash",
+   "budget_tier": "normal",
+   "est_usd": 0.0003
+  },
+  "usd": 0.00033,
+  "total": 0.00033
+ },
+ {
+  "story": "evening-2026-12-21-v3",
+  "run": 0,
+  "think": true,
+  "answer": "{\"what\":\"Belrise Industries agreed to buy 100% of Audeline Investments, owner of Spanish aircraft-structures maker AE Group, for €90.82 million in cash through a UK subsidiary, and its shares closed up 15.6% at ₹279.\",\"confusions\":[{\"slide\":3,\"line\":\"Belrise UK Holdings, a wholly owned step-down subsidiary, signed the share purchase agreement with CAPZA.\",\"why\":\"'step-down subsidiary' is never explained, and CAPZA is named without saying whether it is the seller or another party; I had to guess.\"},{\"slide\":4,\"line\":\"The 18 December 2026 deal could give its shareholders exposure to European customers alongside Indian manufacturing.\",\"why\":\"'European customers' are not identified or supported by the earlier slides; I could not tell who they are or why the deal gives exposure to them.\"},{\"slide\":6,\"line\":\"AE Group’s estimated profit share is higher\",\"why\":\"'profit share' is never defined, and the table below reports an EBITDA margin rather than a profit share; I had to guess they meant the same thing.\"},{\"slide\":6,\"line\":\"AE Group keeps more of its sales as profit on paper.\",\"why\":\"'on paper' is a metaphor I had to decode, and EBITDA is not simply sales kept as profit.\"},{\"slide\":6,\"line\":\"Its shareholders cannot assume the gap will lift group profitability.\",\"why\":\"'Its' could mean AE Group's shareholders or Belrise's shareholders, and 'the gap' and 'group profitability' are not clearly tied to a named company.\"},{\"slide\":6,\"line\":\"Belrise Industries manufacturing profit margin | 13.5% | Second quarter\",\"why\":\"'manufacturing profit margin' is not defined, 'Second quarter' has no year, and it is not clear that this is comparable with AE Group's estimated EBITDA margin.\"},{\"slide\":7,\"line\":\"Regulatory approvals are the next hurdle for shareholders.\",\"why\":\"The regulators, the approvals needed and who must grant them are not named.\"},{\"slide\":7,\"line\":\"Belrise Industries aims for aerospace and defence to make over 10% of manufacturing revenue in 12 to 18 months.\",\"why\":\"The starting point for '12 to 18 months' is missing, and the 'manufacturing revenue' base is not defined.\"}],\"repeats\":[{\"slides\":[2,4],\"line\":\"subject to adjustment / The deal is subject to contractual price adjustments.\",\"why\":\"The price-adjustment caveat is told again with no new detail.\"},{\"slides\":[3,4],\"line\":\"Belrise Industries signs through its UK subsidiary / Belrise Industries will pay the cash through its UK subsidiary.\",\"why\":\"The UK-subsidiary route is repeated; the second line adds little beyond 'cash'.\"},{\"slides\":[5,5],\"line\":\"Belrise Industries posts its biggest daily gain since listing / That is the biggest single-day gain since Belrise Industries listed.\",\"why\":\"The same record-gain point is stated twice on the slide with nothing new.\"}],\"score\":2}",
+  "seconds": 27.6,
+  "usage": {
+   "requests": 1,
+   "input": 813,
+   "output": 3944,
+   "cache_read": 0,
+   "cache_write": 0,
+   "model": "deepseek-flash",
+   "budget_tier": "normal",
+   "est_usd": 0.0013
+  },
+  "usd": 0.00137,
+  "total": 0.0017
+ },
+ {
+  "story": "postmarket-2026-12-21-v2",
+  "run": 0,
+  "think": false,
+  "answer": "{\"what\": \"On 21 December 2026 Indian shares slipped as bank stocks led losses from the open, with Bank Nifty down 1.39% versus its opening level, while Brent crude rose to $90.54, November inflation came in at 6.17% above the RBI's band, Belrise Industries closed up 15.6% after a ₹900 crore acquisition, Patanjali Foods paused its ₹965 crore buyback, and spot gold edged up to $3,662.08 an ounce.\", \"confusions\": [{\"slide\": 3, \"line\": \"Brent is the world oil price, and disruptions to shipping matter to Indian importers.\", \"why\": \"It says shipping disruptions matter but never says where the disruption is happening or what caused it, so the link to the day's news is missing.\"}, {\"slide\": 4, \"line\": \"November inflation was above the RBI's 2%-6% band for a second month as costly oil strained the import bill.\", \"why\": \"'A second month' compares with the previous month, which the slides never gave, and the jump from expensive oil to higher retail prices is asserted without the step in between.\"}, {\"slide\": 6, \"line\": \"Regulation 15 forced the halt after the price drop.\", \"why\": \"I do not know what Regulation 15 is or whose rule it is, and it never says how large the price fall was or when it happened.\"}, {\"slide\": 6, \"line\": \"A sharp share-price fall helped bring the plan to a halt, leaving Patanjali Foods shareholders waiting.\", \"why\": \"Nobody says whether the shareholders are waiting for the buyback or for their money, and the next lines only partly fill that in.\"}, {\"slide\": 7, \"line\": \"Gold investors are watching US inflation data after the dollar's climb slowed.\", \"why\": \"The dollar's climb is mentioned here for the first time, so I could not tell what it was or how it relates to gold.\"}, {\"slide\": 7, \"line\": \"Gold itself pays no interest\", \"why\": \"It is a fact dropped in with no explanation of why it matters for the price of gold.\"}], \"repeats\": [{\"slides\": [8, 8], \"line\": \"Follow The Rupee Magazine for what moves shares next.\", \"why\": \"The same follow line appears twice on Slide 8 with nothing new between them.\"}], \"score\": 2}",
+  "seconds": 4.3,
+  "usage": {
+   "requests": 1,
+   "input": 811,
+   "output": 523,
+   "cache_read": 0,
+   "cache_write": 0,
+   "model": "deepseek-flash",
+   "budget_tier": "normal",
+   "est_usd": 0.0003
+  },
+  "usd": 0.00033,
+  "total": 0.00203
+ },
+ {
+  "story": "postmarket-2026-12-21-v2",
+  "run": 0,
+  "think": true,
+  "answer": "{\"what\": \"Indian shares fell from the open led by Bank Nifty, while Brent crude rose, November inflation exceeded the RBI's 2%-6% band, Belrise jumped after an aerospace deal, Patanjali Foods paused its buyback, and gold rose.\", \"confusions\": [{\"slide\": 1, \"line\": \"The bank index lost more ground from the open than the two broader benchmarks.\", \"why\": \"The bank index and the two broader benchmarks are not named here; I had to wait for slide 2 to guess they are Bank Nifty, Nifty 50 and Sensex.\"}, {\"slide\": 2, \"line\": \"Nifty 50 | 25,562.55 | -0.65% vs open\", \"why\": \"Nifty 50, Sensex and Bank Nifty are named only as table rows; the slide never explains what these indexes represent.\"}, {\"slide\": 3, \"line\": \"Brent climbs to $90.54 a barrel\", \"why\": \"No prior price or time is given, so I do not know what it climbed from or compared with.\"}, {\"slide\": 4, \"line\": \"November inflation hits 6.17%, above the RBI’s band\", \"why\": \"RBI is not spelled out or explained; I had to guess it is the body that sets the inflation band.\"}, {\"slide\": 5, \"line\": \"Belrise listing-day gain\", \"why\": \"It is unclear whether this happened on the listing day or later, and no date is given.\"}, {\"slide\": 6, \"line\": \"Patanjali Foods pauses its ₹965 crore buyback\", \"why\": \"A buyback is never explained, so I do not know what plan was paused or what shareholders are waiting for.\"}, {\"slide\": 6, \"line\": \"Regulation 15 forced the halt after the price drop.\", \"why\": \"Regulation 15 is not explained, and the slide does not say who enforces it or what the rule requires.\"}, {\"slide\": 7, \"line\": \"Spot gold rises to $3,662.08 an ounce\", \"why\": \"Spot gold is not explained; I do not know how it differs from other gold prices.\"}, {\"slide\": 7, \"line\": \"Gold investors are watching US inflation data after the dollar’s climb slowed.\", \"why\": \"The dollar’s climb slowed compared with what period or level is not given.\"}], \"repeats\": [{\"slides\": [6, 6], \"line\": \"Sudden volatility and a share-price decline triggered the pause.\", \"why\": \"Slide 6 already said a sharp share-price fall helped bring the plan to a halt; this gives the same cause again with no new explanation.\"}, {\"slides\": [8, 8], \"line\": \"Follow The Rupee Magazine for what moves shares next.\", \"why\": \"This exact follow line appears twice on slide 8.\"}], \"score\": 3}",
+  "seconds": 29.5,
+  "usage": {
+   "requests": 1,
+   "input": 836,
+   "output": 6774,
+   "cache_read": 0,
+   "cache_write": 0,
+   "model": "deepseek-flash",
+   "budget_tier": "normal",
+   "est_usd": 0.0022
+  },
+  "usd": 0.00224,
+  "total": 0.00427
+ },
+ {
+  "story": "midday-2026-12-17-v2",
+  "run": 0,
+  "think": false,
+  "answer": "{\"what\": \"JPMorgan downgraded Manappuram Finance to Neutral from Overweight and warned that lower gold prices, slower expected loan growth and rising loan loss costs will hurt shareholders, even as gold rebounded 1.7% on 17 December 2026.\", \"confusions\": [{\"slide\": 2, \"line\": \"Gold-loan lenders could have a thinner cushion behind their loans in the December quarter.\", \"why\": \"'Cushion' is a metaphor I had to decode; the slide never says what the cushion is (the gold backing a loan? the equity buffer?) or why it gets thinner.\"}, {\"slide\": 3, \"line\": \"A rebound buys gold borrowers some breathing room.\", \"why\": \"I had to guess what 'breathing room' means here and whose borrowing is meant; nothing explains what a borrower actually gets to do differently.\"}, {\"slide\": 3, \"line\": \"The lender’s shareholders still face the weaker quarterly outlook.\", \"why\": \"'Still' jumps back to the outlook on slide 2 without restating it, and 'weaker' is not compared with anything on this slide.\"}, {\"slide\": 4, \"line\": \"A smaller buffer can leave borrowers topping up or facing an auction.\", \"why\": \"'Buffer' and 'topping up' are never explained; I had to guess that borrowers repay part of the loan when gold falls, and why a smaller buffer causes that.\"}, {\"slide\": 4, \"line\": \"JPMorgan cut Manappuram Finance to Neutral from Overweight, its earlier rating, citing slower growth prospects.\", \"why\": \"'Neutral' and 'Overweight' are rating words never explained; I cannot tell how much worse Neutral is, or compared with whose view.\"}, {\"slide\": 5, \"line\": \"Loan loss costs could climb to 1.5%\", \"why\": \"Of what base? Loan book, total assets, or a percentage of something else? The named '1.5%' has no explained denominator.\"}, {\"slide\": 5, \"line\": \"The rise would be 0.27 percentage points.\", \"why\": \"The 0.27 rise is never attached to the 1.5%; I had to guess it means 1.5% is 0.27 points higher than the earlier figure, and I do not know the starting figure or period.\"}, {\"slide\": 6, \"line\": \"Gold-loan shares fall 7% to 17% this quarter\", \"why\": \"Missing who or which shares; I had to assume the range covers a set of gold-loan lenders without being told how many or which.\"}, {\"slide\": 6, \"line\": \"Unlike investors in gold-loan stocks, Nifty investors gained about 16% since the quarter began.\", \"why\": \"'Since the quarter began' gives a period for the Nifty but the 7% to 17% fall is only called 'this quarter', so the two numbers are not clearly on the same clock.\"}, {\"slide\": 7, \"line\": \"Watch whether gold-loan lenders can keep growing without lending more of the gold's value.\", \"why\": \"I had to guess this means raising the loan-to-value ratio, which is never named or explained on any slide.\"}], \"repeats\": [{\"slides\": [2, 7], \"line\": \"slower growth\", \"why\": \"Slide 2 already says gold-loan growth is expected to slow; slide 7's 'could grow 3% versus the previous quarter' restates slower growth without adding why it slows.\"}, {\"slides\": [1, 4], \"line\": \"Slower expected growth matters to its shareholders\", \"why\": \"Slide 1 opens with the same point and slide 4 repeats it almost word for word before naming JPMorgan's reason, which adds nothing new to the idea.\"}, {\"slides\": [4, 5], \"line\": \"A smaller buffer / loan loss costs could climb\", \"why\": \"Both say loan quality gets worse as gold falls, without the second slide adding what the first did not already establish.\"}], \"score\": 2}",
+  "seconds": 7.2,
+  "usage": {
+   "requests": 1,
+   "input": 824,
+   "output": 883,
+   "cache_read": 0,
+   "cache_write": 0,
+   "model": "deepseek-flash",
+   "budget_tier": "normal",
+   "est_usd": 0.0004
+  },
+  "usd": 0.00044,
+  "total": 0.00471
+ },
+ {
+  "story": "midday-2026-12-17-v2",
+  "run": 0,
+  "think": true,
+  "answer": "{\n  \"what\": \"JPMorgan downgraded Manappuram Finance to Neutral from Overweight and warned of weaker gold prices, slower gold-loan growth and rising loan-loss costs, while gold rebounded 1.7% on 17 December 2026.\",\n  \"confusions\": [\n    {\n      \"slide\": 2,\n      \"line\": \"Gold-loan lenders could have a thinner cushion behind their loans in the December quarter.\",\n      \"why\": \"\\\"thinner cushion behind their loans\\\" is a metaphor; a newcomer cannot tell whether it means collateral value, capital, or loan-loss reserves.\"\n    },\n    {\n      \"slide\": 2,\n      \"line\": \"JPMorgan covers India's gold-loan lenders.\",\n      \"why\": \"\\\"covers\\\" is unexplained; it could mean lends to, advises, or writes research on them, and JPMorgan's role is not stated.\"\n    },\n    {\n      \"slide\": 3,\n      \"line\": \"A rebound buys gold borrowers some breathing room.\",\n      \"why\": \"\\\"buys ... breathing room\\\" is a metaphor; the exact relief and why the rebound gives it are not stated.\"\n    },\n    {\n      \"slide\": 3,\n      \"line\": \"The lender’s shareholders still face the weaker quarterly outlook.\",\n      \"why\": \"\\\"weaker\\\" has no stated comparison: weaker than what, which quarter, or which earlier outlook?\"\n    },\n    {\n      \"slide\": 4,\n      \"line\": \"A smaller buffer can leave borrowers topping up or facing an auction.\",\n      \"why\": \"\\\"smaller buffer\\\" and \\\"topping up\\\" are not defined; top up what—the loan, the collateral, or a payment—and whose auction?\"\n    },\n    {\n      \"slide\": 4,\n      \"line\": \"JPMorgan cut Manappuram Finance to Neutral from Overweight, its earlier rating, citing slower growth prospects.\",\n      \"why\": \"Neutral and Overweight are rating terms never explained, so a newcomer cannot tell what the downgrade means or how large it is.\"\n    },\n    {\n      \"slide\": 5,\n      \"line\": \"Loan loss costs could climb to 1.5%\",\n      \"why\": \"1.5% of what—loan book, revenue, or profit—and over what period is not stated.\"\n    },\n    {\n      \"slide\": 5,\n      \"line\": \"In FY27, gold-loan lenders could face higher costs in the second half than the first.\",\n      \"why\": \"FY27 and its two halves are not defined, so the timing is unclear to a newcomer.\"\n    },\n    {\n      \"slide\": 5,\n      \"line\": \"An auction can cover the debt.\",\n      \"why\": \"Which auction, of what asset, and who runs it is not stated; \\\"cover\\\" is also left unexplained.\"\n    },\n    {\n      \"slide\": 5,\n      \"line\": \"Any shortfall can eat into profit.\",\n      \"why\": \"\\\"shortfall\\\" of what is not specified, and \\\"eat into\\\" is a metaphor for reducing profit.\"\n    },\n    {\n      \"slide\": 6,\n      \"line\": \"Gold-loan shares fall 7% to 17% this quarter\",\n      \"why\": \"Which shares are in that range and the starting point or date for the fall are not stated.\"\n    },\n    {\n      \"slide\": 6,\n      \"line\": \"Unlike investors in gold-loan stocks, Nifty investors gained about 16% since the quarter began.\",\n      \"why\": \"Nifty is not explained as a stock-market index, so a newcomer may not know what these investors own.\"\n    },\n    {\n      \"slide\": 6,\n      \"line\": \"JPMorgan points to weak gold prices hitting growth, NIM (net interest margin, what lenders earn on loans minus what they pay), and asset quality.\",\n      \"why\": \"NIM is explained, but \\\"asset quality\\\" is jargon never explained, and \\\"hitting\\\" does not say whether it improves or worsens.\"\n    },\n    {\n      \"slide\": 7,\n      \"line\": \"In Q3 FY27, gold-loan lenders may see slower growth in lending against pledged gold.\",\n      \"why\": \"Q3 FY27 is not defined, and \\\"slower growth\\\" has no stated comparison.\"\n    },\n    {\n      \"slide\": 7,\n      \"line\": \"Watch whether gold-loan lenders can keep growing without lending more of the gold's value.\",\n      \"why\": \"\\\"lending more of the gold's value\\\" is unexplained; a newcomer cannot tell it means a higher loan-to-value ratio.\"\n    },\n    {\n      \"slide\": 8,\n      \"line\": \"Manappuram Finance links jewellery to borrowing\",\n      \"why\": \"\\\"links jewellery to borrowing\\\" is vague; it does not directly say the jewellery is pledged as collateral.\"\n    }\n  ],\n  \"repeats\": [\n    {\n      \"slides\": [1, 4],\n      \"line\": \"Slower expected growth matters to its shareholders.\",\n      \"why\": \"Slide 1 already said slower expected growth matters to shareholders; slide 4 repeats the same point without adding new information.\"\n    }\n  ],\n  \"score\": 2\n}",
+  "seconds": 38.3,
+  "usage": {
+   "requests": 1,
+   "input": 849,
+   "output": 5512,
+   "cache_read": 0,
+   "cache_write": 0,
+   "model": "deepseek-flash",
+   "budget_tier": "normal",
+   "est_usd": 0.0018
+  },
+  "usd": 0.00186,
+  "total": 0.00657
+ },
+ {
+  "story": "midday-2026-12-19-v2",
+  "run": 0,
+  "think": false,
+  "answer": "{\"what\": \"Vedanta Aluminium Metal, a June 2026 spin-off from Vedanta whose shares are down about a third since listing, could get roughly $320 million of estimated buying from FTSE index trackers while insiders are barred from trading and the board meets on 22 December to consider a buyback.\", \"confusions\": [{\"slide\": 1, \"line\": \"Funds tracking a revised index could bring fresh demand for the aluminium producer’s shareholders.\", \"why\": \"The line literally says demand is for the shareholders; I think it means demand for the company's shares, which would help those who hold them, but that is a guess about what 'demand for shareholders' means.\"}, {\"slide\": 2, \"line\": \"The buying comes with a rule, not a vote of confidence.\", \"why\": \"Never explained: what rule, and how does a rule differ from confidence here? I can guess it means funds must buy because the stock joined an index, not because they like it, but the slide never states that rule.\"}, {\"slide\": 2, \"line\": \"Shares added to index\", \"why\": \"Does not say which index or when the shares were added; the only mention of an index is the vague 'revised index' on slide 1.\"}, {\"slide\": 3, \"line\": \"down 33%\", \"why\": \"Compared with what is unstated explicitly: the listing price. I inferred it from the Friday close versus the June listing price, not from the words.\"}, {\"slide\": 4, \"line\": \"Vedanta Aluminium Metal closes its trading window\", \"why\": \"No when is given — from what date the window closes or until when — so 'closes' has no date attached.\"}, {\"slide\": 4, \"line\": \"Unlike index funds following their index, designated insiders must sit out while the window is shut.\", \"why\": \"The contrast with index funds following their index is never set up; the index funds were described as buying due to a rule, not as being exempt from a trading window, so I cannot see how the two things are parallel.\"}, {\"slide\": 5, \"line\": \"Small holders are counted as those with authorised share capital up to ₹2 lakh.\", \"why\": \"The term 'authorised share capital' is never explained and I could not tell whether it means the value of shares an investor holds or a company's authorised capital; I had to guess it's the value of shares held.\"}, {\"slide\": 6, \"line\": \"At Friday’s close, shareholders who bought near the peak were around 30% below June’s ₹538 high.\", \"why\": \"The comparison is unclear: 30% below the high is a statement about the share price, not about shareholders, and the slide does not give the Friday closing price that would let me check it.\"}, {\"slide\": 6, \"line\": \"At the October low, one share cost ₹334.20.\", \"why\": \"No October date or year is named and no Friday price is given, so I cannot tell how 'the October low' relates to the 30% and 33% numbers elsewhere.\"}, {\"slide\": 8, \"line\": \"Shareholders will get a breakdown of what the board decides.\", \"why\": \"How and when shareholders will get it is unstated, and it repeats the promise already implied by slide 7's 'consider the proposal' without adding a date or channel.\"}], \"repeats\": [{\"slides\": [3, 4], \"line\": \"index funds\", \"why\": \"Index funds are contrasted with insiders on slide 4 and then explained on slide 3's follow line, which adds no new fact about them beyond what slide 2 said.\"}], \"score\": 3}",
+  "seconds": 6.5,
+  "usage": {
+   "requests": 1,
+   "input": 751,
+   "output": 807,
+   "cache_read": 0,
+   "cache_write": 0,
+   "model": "deepseek-flash",
+   "budget_tier": "normal",
+   "est_usd": 0.0004
+  },
+  "usd": 0.0004,
+  "total": 0.00697
+ },
+ {
+  "story": "midday-2026-12-19-v2",
+  "run": 0,
+  "think": true,
+  "answer": "{\n  \"what\": \"Vedanta Aluminium Metal, listed in June 2026 after splitting from Vedanta, is down sharply from its listing and June peak; FTSE-linked index funds could bring about $320 million of demand, its insider trading window is closed, retail holds 11.3%, and its board will consider a buyback on 22 December.\",\n  \"confusions\": [\n    {\n      \"slide\": 1,\n      \"line\": \"Funds tracking a revised index could bring fresh demand for the aluminium producer’s shareholders.\",\n      \"why\": \"“Demand for … shareholders” is unclear: funds buy shares, not shareholders, and the “revised index” is not named here.\"\n    },\n    {\n      \"slide\": 2,\n      \"line\": \"The buying comes with a rule, not a vote of confidence.\",\n      \"why\": \"“A rule, not a vote of confidence” is a metaphor; you have to infer that index funds buy mechanically after index inclusion rather than because they are bullish.\"\n    },\n    {\n      \"slide\": 3,\n      \"line\": \"The stock was carved out of Vedanta, which split into four companies, and began trading that June day.\",\n      \"why\": \"“Carved out” is jargon for a spin-off or demerger; a newcomer has to decode it.\"\n    },\n    {\n      \"slide\": 4,\n      \"line\": \"Vedanta Aluminium Metal closes its trading window\",\n      \"why\": \"“Trading window” is not explained before it is used; you have to infer it is a period when designated insiders may or may not trade.\"\n    },\n    {\n      \"slide\": 5,\n      \"line\": \"Small holders are counted as those with authorised share capital up to ₹2 lakh.\",\n      \"why\": \"“Authorised share capital” sounds like a company-level term, not a measure of a small investor’s holding; the threshold is unclear.\"\n    },\n    {\n      \"slide\": 6,\n      \"line\": \"At Friday’s close, shareholders who bought near the peak were around 30% below June’s ₹538 high.\",\n      \"why\": \"Shareholders cannot literally be “30% below” a price; it is unclear whether the share price or their investment value is down 30%, and “Friday” is not dated here.\"\n    }\n  ],\n  \"repeats\": [\n    {\n      \"slides\": [7, 8],\n      \"line\": \"Vedanta Aluminium Metal board has a decision ahead\",\n      \"why\": \"Slide 7 already says the board meets on 22 December to consider a buyback and that shareholders will learn the outcome; slide 8 repeats the same pending buyback decision mainly as a teaser.\"\n    },\n    {\n      \"slides\": [4, 4],\n      \"line\": \"Designated persons are insiders barred from trading during closed windows.\",\n      \"why\": \"This restates the previous sentence that designated insiders must sit out while the window is shut; it adds no new information.\"\n    }\n  ],\n  \"score\": 3\n}",
+  "seconds": 56.9,
+  "usage": {
+   "requests": 1,
+   "input": 776,
+   "output": 7901,
+   "cache_read": 0,
+   "cache_write": 0,
+   "model": "deepseek-flash",
+   "budget_tier": "normal",
+   "est_usd": 0.0025
+  },
+  "usd": 0.00257,
+  "total": 0.00954
+ },
+ {
+  "story": "evening-2026-12-21-v3",
+  "run": 1,
+  "think": false,
+  "answer": "{\"what\": \"Belrise Industries agreed to buy Audeline Investments — whose Spanish unit AE Group makes aircraft structures — for about €90.82 million in cash through its UK subsidiary, and its shares rose 15.6% to ₹279 on 21 December 2026, the biggest one-day gain since listing.\", \"confusions\": [{\"slide\": 3, \"line\": \"That brings aircraft manufacturing into view for its shareholders.\", \"why\": \"'in view' is loose wording; I could not tell whether Belrise now owns aircraft manufacturing outright or only gains exposure to it through the acquired company.\"}, {\"slide\": 3, \"line\": \"Belrise UK Holdings, a wholly owned step-down subsidiary, signed the share purchase agreement with CAPZA.\", \"why\": \"'step-down subsidiary' is never explained, and CAPZA appears from nowhere — no mention of who or what the seller CAPZA is.\"}, {\"slide\": 6, \"line\": \"Its shareholders cannot assume the gap will lift group profitability.\", \"why\": \"'the gap' refers back to the comparison between two very differently defined margins (AE's estimated EBITDA margin vs Belrise's manufacturing profit margin) and does not say why the higher margin would not flow through to group profit.\"}, {\"slide\": 7, \"line\": \"Belrise Industries aims for aerospace and defence to make over 10% of manufacturing revenue in 12 to 18 months.\", \"why\": \"No starting point is given, so I cannot judge whether 10% is a big jump; nor does it say whose approval or what kind of approval is the 'next hurdle'.\"}], \"repeats\": [{\"slides\": [2, 4], \"line\": \"The deal is subject to contractual price adjustments.\", \"why\": \"'subject to adjustment' on slide 2 and 'subject to contractual price adjustments' on slide 4 say the same thing with no new detail.\"}, {\"slides\": [3, 4], \"line\": \"Belrise Industries will pay the cash through its UK subsidiary.\", \"why\": \"Slide 3 already said the purchase is signed through Belrise UK Holdings; the UK-subsidiary payment route is stated twice.\"}, {\"slides\": [7, 8], \"line\": \"Follow The Rupee Magazine for the next aircraft deal update.\", \"why\": \"The call to follow on slide 8 repeats the follow prompt on slide 7 and the follow line on slide 3 without adding anything new.\"}], \"score\": 3}",
+  "seconds": 3.0,
+  "usage": {
+   "requests": 1,
+   "input": 148,
+   "output": 521,
+   "cache_read": 640,
+   "cache_write": 0,
+   "model": "deepseek-flash",
+   "budget_tier": "normal",
+   "est_usd": 0.0002
+  },
+  "usd": 0.0002,
+  "total": 0.00974
+ },
+ {
+  "story": "evening-2026-12-21-v3",
+  "run": 1,
+  "think": true,
+  "answer": "{\"what\": \"Belrise Industries agreed on 18 December 2026 to buy 100% of Audeline Investments, which owns Spanish aircraft structures maker AE Group, through its UK subsidiary for €90.82 million cash subject to adjustment; its shares then rose 15.6% to ₹279 on 21 December 2026, and it targets aerospace and defence above 10% of manufacturing revenue in 12 to 18 months pending regulatory approvals.\", \"confusions\": [{\"slide\": 3, \"line\": \"Belrise UK Holdings, a wholly owned step-down subsidiary, signed the share purchase agreement with CAPZA.\", \"why\": \"step-down subsidiary is never explained, and CAPZA is named without saying whether it is the seller, adviser or another counterparty.\"}, {\"slide\": 3, \"line\": \"That brings aircraft manufacturing into view for its shareholders.\", \"why\": \"That and into view are vague: it is unclear whether Belrise will manufacture aircraft parts itself or only gain exposure through AE Group.\"}, {\"slide\": 4, \"line\": \"The 18 December 2026 deal could give its shareholders exposure to European customers alongside Indian manufacturing.\", \"why\": \"exposure to European customers is finance jargon, and alongside Indian manufacturing does not say what Belrise will actually own or sell.\"}, {\"slide\": 5, \"line\": \"Shares closed at ₹279 on 21 December 2026 after shareholders welcomed the aerospace and defence expansion.\", \"why\": \"The slide shows a share-price rise but does not show that shareholders welcomed it; the cause is asserted, not supported.\"}, {\"slide\": 6, \"line\": \"AE Group’s estimated profit share is higher\", \"why\": \"profit share is not defined and does not clearly mean the same thing as EBITDA margin or sales kept as profit.\"}, {\"slide\": 6, \"line\": \"AE Group keeps more of its sales as profit on paper.\", \"why\": \"on paper is a metaphor, and EBITDA is not the same as profit after depreciation, interest and tax.\"}, {\"slide\": 6, \"line\": \"Its shareholders cannot assume the gap will lift group profitability.\", \"why\": \"Its could mean AE Group’s or Belrise’s shareholders; the gap is not named; group profitability is undefined.\"}, {\"slide\": 6, \"line\": \"Belrise Industries manufacturing profit margin | 13.5% | Second quarter\", \"why\": \"manufacturing profit margin is not defined, Second quarter has no year, and it is not clear this is comparable with AE Group’s estimated EBITDA margin.\"}, {\"slide\": 6, \"line\": \"AE Group estimated EBITDA margin | Above 30%\", \"why\": \"estimated by whom and for what period is not stated, so the comparison with 13.5% is hard to judge.\"}, {\"slide\": 7, \"line\": \"Regulatory approvals are the next hurdle for shareholders.\", \"why\": \"Which regulators or countries must approve, and why this is a hurdle for shareholders rather than for the deal, is not said.\"}, {\"slide\": 7, \"line\": \"Belrise Industries aims for aerospace and defence to make over 10% of manufacturing revenue in 12 to 18 months.\", \"why\": \"12 to 18 months from when is missing, and manufacturing revenue is not specified as Belrise’s, AE Group’s or a segment.\"}], \"repeats\": [{\"slides\": [2, 4], \"line\": \"subject to adjustment / subject to contractual price adjustments\", \"why\": \"The price-adjustment caveat is told again with no added mechanism, amount or timing.\"}, {\"slides\": [7, 8], \"line\": \"Regulatory approvals are the next hurdle for shareholders. / The next approval update matters to its shareholders.\", \"why\": \"Both say the next approval update matters, with no new detail.\"}], \"score\": 2}",
+  "seconds": 25.3,
+  "usage": {
+   "requests": 1,
+   "input": 173,
+   "output": 6207,
+   "cache_read": 640,
+   "cache_write": 0,
+   "model": "deepseek-flash",
+   "budget_tier": "normal",
+   "est_usd": 0.0019
+  },
+  "usd": 0.00195,
+  "total": 0.01169
+ },
+ {
+  "story": "postmarket-2026-12-21-v2",
+  "run": 1,
+  "think": false,
+  "answer": "{\"what\": \"Indian bank shares fell more than the broader market, oil rose to $90.54 a barrel, November inflation came in at 6.17% above the RBI's band, Belrise Industries jumped 15.6% on an aerospace acquisition, Patanjali Foods paused its buyback, and gold edged up to $3,662.08 an ounce.\", \"confusions\": [{\"slide\": 3, \"line\": \"Brent is the world oil price, and disruptions to shipping matter to Indian importers.\", \"why\": \"'disruptions to shipping' is dropped in with no explanation of what is being disrupted or why it would raise the price.\"}, {\"slide\": 6, \"line\": \"Regulation 15 forced the halt after the price drop.\", \"why\": \"'Regulation 15' is a term never explained — I don't know what rule it is or what it requires, so 'forced the halt' is unclear.\"}, {\"slide\": 6, \"line\": \"The board reviews revised terms on 4 January 2027.\", \"why\": \"Unnamed who: which board, and revised terms of what (the buyback?) is left to guess.\"}, {\"slide\": 7, \"line\": \"Gold itself pays no interest\", \"why\": \"This is a bare claim with nothing before it setting up why interest matters to gold holders.\"}], \"repeats\": [{\"slides\": [7, 8], \"line\": \"Watch how the dollar responds\", \"why\": \"Slide 7 already says gold investors are watching US inflation data and the dollar's climb; the next-step preview says the same thing again.\"}, {\"slides\": [3, 8], \"line\": \"Follow The Rupee Magazine\", \"why\": \"The follow instruction appears on slide 3 and twice more on slide 8, adding no new information.\"}], \"score\": 3}",
+  "seconds": 2.3,
+  "usage": {
+   "requests": 1,
+   "input": 171,
+   "output": 400,
+   "cache_read": 640,
+   "cache_write": 0,
+   "model": "deepseek-flash",
+   "budget_tier": "normal",
+   "est_usd": 0.0002
+  },
+  "usd": 0.00017,
+  "total": 0.01186
+ },
+ {
+  "story": "postmarket-2026-12-21-v2",
+  "run": 1,
+  "think": true,
+  "answer": "{\n  \"what\": \"Indian shares fell from the open with Bank Nifty down 1.39%, while Brent rose to $90.54, November inflation reached 6.17%, Belrise jumped on an aerospace deal, Patanjali paused its buyback, and gold rose to $3,662.08 an ounce.\",\n  \"confusions\": [\n    {\n      \"slide\": 1,\n      \"line\": \"The bank index lost more ground from the open than the two broader benchmarks.\",\n      \"why\": \"The bank index and the two broader benchmarks are not named on this slide, so a new reader has to wait or guess which indexes are meant.\"\n    },\n    {\n      \"slide\": 3,\n      \"line\": \"Brent is the world oil price, and disruptions to shipping matter to Indian importers.\",\n      \"why\": \"It calls Brent 'the world oil price' without saying it is a benchmark, and it does not explain why shipping disruptions matter to importers.\"\n    },\n    {\n      \"slide\": 4,\n      \"line\": \"November inflation hits 6.17%, above the RBI’s band\",\n      \"why\": \"RBI is an unexplained acronym, and the band is not defined until the next line.\"\n    },\n    {\n      \"slide\": 5,\n      \"line\": \"Belrise listing-day gain\",\n      \"why\": \"This says listing-day gain, but the next lines say 'since listing', so the timing is unclear.\"\n    },\n    {\n      \"slide\": 5,\n      \"line\": \"Belrise Industries closed up 15.6%, its biggest single-day gain since listing\",\n      \"why\": \"This conflicts with the headline 'listing-day gain' and does not make clear whether this happened on listing day or later.\"\n    },\n    {\n      \"slide\": 5,\n      \"line\": \"Spanish aerostructures maker AE Group (Aercal)\",\n      \"why\": \"Aerostructures is a technical term that is never explained.\"\n    },\n    {\n      \"slide\": 6,\n      \"line\": \"Patanjali Foods pauses its ₹965 crore buyback\",\n      \"why\": \"Buyback is never explained, so a new investor cannot tell what the company was going to do.\"\n    },\n    {\n      \"slide\": 6,\n      \"line\": \"Sudden volatility and a share-price decline triggered the pause.\",\n      \"why\": \"Volatility is not explained, and the difference between volatility and the share-price decline is unclear.\"\n    },\n    {\n      \"slide\": 6,\n      \"line\": \"Regulation 15 forced the halt after the price drop.\",\n      \"why\": \"Regulation 15 is not identified or explained, so the reader cannot tell which rule did this.\"\n    },\n    {\n      \"slide\": 7,\n      \"line\": \"Gold investors are watching US inflation data after the dollar’s climb slowed.\",\n      \"why\": \"The dollar's climb was not mentioned before, and the slide does not explain why US inflation or the dollar matters to gold.\"\n    },\n    {\n      \"slide\": 7,\n      \"line\": \"Spot gold rises to $3,662.08 an ounce\",\n      \"why\": \"Spot gold is a market term that is not explained.\"\n    },\n    {\n      \"slide\": 7,\n      \"line\": \"Gold itself pays no interest\",\n      \"why\": \"This appears with no setup and its relevance to gold prices or investors is not explained.\"\n    }\n  ],\n  \"repeats\": [\n    {\n      \"slides\": [8, 8],\n      \"line\": \"Follow The Rupee Magazine for what moves shares next.\",\n      \"why\": \"Appears twice on slide 8 with nothing new the second time.\"\n    }\n  ],\n  \"score\": 2\n}",
+  "seconds": 41.2,
+  "usage": {
+   "requests": 1,
+   "input": 196,
+   "output": 6075,
+   "cache_read": 640,
+   "cache_write": 0,
+   "model": "deepseek-flash",
+   "budget_tier": "normal",
+   "est_usd": 0.0019
+  },
+  "usd": 0.00191,
+  "total": 0.01377
+ },
+ {
+  "story": "midday-2026-12-17-v2",
+  "run": 1,
+  "think": false,
+  "answer": "{\"what\": \"JPMorgan downgraded Manappuram Finance to Neutral and warned that a falling gold price could slow gold-loan growth, thin the cushion behind loans, and raise loan loss costs, even as gold rebounded 1.7% on 17 December 2026.\", \"confusions\": [{\"slide\": 2, \"line\": \"Gold-loan lenders could have a thinner cushion behind their loans in the December quarter.\", \"why\": \"'cushion behind their loans' is a metaphor I had to decode; nothing here says what the cushion is (the gold backing the loan, or the lender's capital against losses).\"}, {\"slide\": 3, \"line\": \"A rebound buys gold borrowers some breathing room.\", \"why\": \"'breathing room' is a metaphor not explained; I had to guess it means borrowers are less likely to be asked to top up or to lose their gold.\"}, {\"slide\": 3, \"line\": \"The lender’s shareholders still face the weaker quarterly outlook.\", \"why\": \"'still' and 'weaker quarterly outlook' are not set up on this slide — weaker than what, and the outlook was only about the December quarter on slide 2, while this slide is about today's rebound.\"}, {\"slide\": 3, \"line\": \"Follow The Rupee Magazine to see what backs gold loans\", \"why\": \"The line promises to explain what backs gold loans, but this slide does not say; it is a jump the previous line did not set up.\"}, {\"slide\": 4, \"line\": \"A smaller buffer can leave borrowers topping up or facing an auction.\", \"why\": \"'smaller buffer' is not defined, 'topping up' is unexplained, and 'auction' (of the pledged gold?) is never said; I had to guess at all three.\"}, {\"slide\": 5, \"line\": \"Loan loss costs could climb to 1.5%\", \"why\": \"1.5% of what — loans, revenue, profit? No base is given, and 'loan loss costs' is never explained in plain words.\"}, {\"slide\": 5, \"line\": \"An auction can cover the debt.\", \"why\": \"A jump: nothing on this slide introduced an auction, and it is unclear whether this is about the lender's cost or the borrower's shortfall.\"}, {\"slide\": 5, \"line\": \"The rise would be 0.27 percentage points.\", \"why\": \"Compared with what? The previous line gave 1.5% with no earlier figure, so 'the rise' has no starting point to subtract from.\"}, {\"slide\": 6, \"line\": \"Unlike investors in gold-loan stocks, Nifty investors gained about 16% since the quarter began.\", \"why\": \"'Nifty investors' is unexplained for a newcomer, and the 7% to 17% fall and the 16% gain are not stated over the same exact dates, so the comparison is fuzzy.\"}, {\"slide\": 7, \"line\": \"Loan balances could grow 3% versus the previous quarter\", \"why\": \"'3%' is easily read as 3% versus the previous quarter when the meaning may be quarter-on-quarter growth; the comparison base and whether it is for one year or the quarter are unclear.\"}, {\"slide\": 7, \"line\": \"Watch whether gold-loan lenders can keep growing without lending more of the gold's value.\", \"why\": \"'lending more of the gold's value' is an unexplained technical idea I had to guess at (loan-to-value); the slide never defines it.\"}], \"repeats\": [{\"slides\": [2, 4], \"line\": \"Slower expected growth matters to its shareholders.\", \"why\": \"Slide 1 already says 'slower expected growth, which matters to its shareholders', and slide 4 says it again with no new information.\"}, {\"slides\": [4, 8], \"line\": \"what a falling price does to lenders\", \"why\": \"Slide 4's 'smaller buffer can leave borrowers topping up or facing an auction' and slide 8's 'what a falling price does to lenders' cover the same ground without adding a new fact.\"}, {\"slides\": [3, 8], \"line\": \"Follow The Rupee Magazine\", \"why\": \"A follow line appears on both slide 3 (house rule) and slide 8; the slide 8 follow line repeats the same call to action.\"}], \"score\": 3}",
+  "seconds": 7.6,
+  "usage": {
+   "requests": 1,
+   "input": 184,
+   "output": 951,
+   "cache_read": 640,
+   "cache_write": 0,
+   "model": "deepseek-flash",
+   "budget_tier": "normal",
+   "est_usd": 0.0003
+  },
+  "usd": 0.00034,
+  "total": 0.01411
+ },
+ {
+  "story": "midday-2026-12-17-v2",
+  "run": 1,
+  "think": true,
+  "answer": "{\"what\":\"JPMorgan downgraded Manappuram Finance from Overweight to Neutral on slower growth prospects, while the carousel warns that falling gold prices could thin the collateral buffer behind gold loans and raise loan-loss costs, even though gold rebounded 1.7% on 17 December 2026.\",\"confusions\":[{\"slide\":2,\"line\":\"Gold-loan lenders could have a thinner cushion behind their loans in the December quarter.\",\"why\":\"thinner cushion behind their loans is a metaphor; I had to guess it means the collateral value backing the loans, and the slide does not explain how a gold price fall thins it.\"},{\"slide\":2,\"line\":\"JPMorgan covers India's gold-loan lenders.\",\"why\":\"covers is analyst jargon never explained by what it does; I cannot tell whether JPMorgan reports on them, recommends them, or lends to them.\"},{\"slide\":3,\"line\":\"A rebound buys gold borrowers some breathing room.\",\"why\":\"buys breathing room is a metaphor, and the slide does not explain how a higher gold price helps borrowers; I had to guess it means more time before topping up or an auction.\"},{\"slide\":3,\"line\":\"On the MCX (Multi Commodity Exchange, where Indian gold prices are set), gold rose 1.7% to ₹1,26,494 per 10 grams on 17 December 2026.\",\"why\":\"rose 1.7% compared with what is not stated; the starting price or prior period is missing.\"},{\"slide\":4,\"line\":\"JPMorgan cut Manappuram Finance to Neutral from Overweight, its earlier rating, citing slower growth prospects.\",\"why\":\"Neutral and Overweight are ratings never explained; I do not know whether Overweight means buy, or what the downgrade actually tells an investor.\"},{\"slide\":4,\"line\":\"A smaller buffer can leave borrowers topping up or facing an auction.\",\"why\":\"topping up is unexplained, and an auction does not say what is auctioned or who runs it; this follows buffer with no definition.\"},{\"slide\":5,\"line\":\"Loan loss costs could climb to 1.5%\",\"why\":\"loan loss costs is never explained, and 1.5% has no stated base: of loans, of revenue, or per year?\"},{\"slide\":5,\"line\":\"The rise would be 0.27 percentage points.\",\"why\":\"rise in what, from what starting level, and over what period is missing; I cannot attach it to the 1.5% line without guessing.\"},{\"slide\":5,\"line\":\"An auction can cover the debt.\",\"why\":\"which auction and which debt are not set up here; I had to guess it means selling the pledged gold to repay the loan.\"},{\"slide\":6,\"line\":\"Unlike investors in gold-loan stocks, Nifty investors gained about 16% since the quarter began.\",\"why\":\"Nifty is not explained; I do not know if it is an index, a fund, or a group of stocks.\"},{\"slide\":6,\"line\":\"JPMorgan points to weak gold prices hitting growth, NIM (net interest margin, what lenders earn on loans minus what they pay), and asset quality.\",\"why\":\"asset quality is never explained, and hitting growth, NIM, and asset quality leaves unclear whether weak gold prices hurt all three and how.\"},{\"slide\":7,\"line\":\"Watch whether gold-loan lenders can keep growing without lending more of the gold's value.\",\"why\":\"lending more of the gold's value is unclear jargon; I had to guess it means a higher loan-to-value ratio, which is not explained.\"}],\"repeats\":[{\"slides\":[1,4],\"line\":\"Slower expected growth matters to its shareholders.\",\"why\":\"Slide 1 already says the gold-loan lender faces slower expected growth that matters to shareholders; slide 4 repeats the point without explaining why it matters.\"}],\"score\":2}",
+  "seconds": 46.5,
+  "usage": {
+   "requests": 1,
+   "input": 209,
+   "output": 6783,
+   "cache_read": 640,
+   "cache_write": 0,
+   "model": "deepseek-flash",
+   "budget_tier": "normal",
+   "est_usd": 0.0021
+  },
+  "usd": 0.00213,
+  "total": 0.01624
+ },
+ {
+  "story": "midday-2026-12-19-v2",
+  "run": 1,
+  "think": false,
+  "answer": "{\"what\": \"Vedanta Aluminium Metal's shares could get about $320 million of demand from FTSE index trackers, its insiders cannot trade while the window is shut, retail holds 11.3%, the stock is well below its June peak, and the board meets on 22 December to consider a buyback.\", \"confusions\": [{\"slide\": 2, \"line\": \"Funds tracking a revised index could bring fresh demand for the aluminium producer's shareholders.\", \"why\": \"the slide never says which index was revised or what the revision changed, and '$320 million' is not tied to any share count or date.\"}, {\"slide\": 2, \"line\": \"Buyers | Funds copying FTSE indices\", \"why\": \"the table row gives the buyer, but it is unclear whether 'FTSE trackers' means funds already holding it or newly adding, and what 'Shares added to index' triggers in practice.\"}, {\"slide\": 3, \"line\": \"Shareholders who bought at listing on 15 June 2026 were down 33%.\", \"why\": \"down 33% compared with what — the listing price? no listing price is given.\"}, {\"slide\": 3, \"line\": \"The stock was carved out of Vedanta, which split into four companies, and began trading that June day.\", \"why\": \"an unnamed 'that June day' and a demerger is never explained; a newcomer cannot tell what shareholders actually received.\"}, {\"slide\": 4, \"line\": \"Vedanta Aluminium Metal closes its trading window\", \"why\": \"no dates are given for when the window opens or closes, and the slide does not say who ordered it.\"}, {\"slide\": 4, \"line\": \"Unlike index funds following their index, designated insiders must sit out while the window is shut.\", \"why\": \"it is not explained why insiders' restriction is being contrasted with index funds at all; the connection to the earlier slides is a jump.\"}, {\"slide\": 5, \"line\": \"Small holders are counted as those with authorised share capital up to ₹2 lakh.\", \"why\": \"'authorised share capital' is a term never explained and does not clearly describe a shareholder's holding.\"}, {\"slide\": 6, \"line\": \"At Friday’s close, shareholders who bought near the peak were around 30% below June’s ₹538 high.\", \"why\": \"which Friday is not given, and 'below' is unclear — do they mean the price is 30% below the high, or these shareholders are down 30%?\"}, {\"slide\": 6, \"line\": \"At the October low, one share cost ₹334.20.\", \"why\": \"the year of the October low is never stated, and nothing says whether that low has been matched since.\"}, {\"slide\": 7, \"line\": \"Shareholders will learn whether the board approves a buyback, where the company buys its own shares.\", \"why\": \"no reason is given for why a buyback is being considered or what it would mean for the price.\"}], \"repeats\": [{\"slides\": [1, 2], \"line\": \"Funds tracking a revised index could bring fresh demand / Vedanta Aluminium Metal could draw $320 million\", \"why\": \"the same index-fund demand point is made twice, the second time with a number.\"}, {\"slides\": [6, 3], \"line\": \"down 33% / around 30% below June's ₹538 high\", \"why\": \"both slides say buyers since listing were about a third down; the second adds the peak price but no new event.\"}], \"score\": 2}",
+  "seconds": 6.0,
+  "usage": {
+   "requests": 1,
+   "input": 239,
+   "output": 780,
+   "cache_read": 512,
+   "cache_write": 0,
+   "model": "deepseek-flash",
+   "budget_tier": "normal",
+   "est_usd": 0.0003
+  },
+  "usd": 0.0003,
+  "total": 0.01654
+ },
+ {
+  "story": "midday-2026-12-19-v2",
+  "run": 1,
+  "think": true,
+  "answer": "",
+  "seconds": 60.1,
+  "usage": {
+   "requests": 1,
+   "input": 136,
+   "output": 8000,
+   "cache_read": 640,
+   "cache_write": 0,
+   "model": "deepseek-flash",
+   "budget_tier": "normal",
+   "est_usd": 0.0024
+  },
+  "usd": 0.00249,
+  "total": 0.01902
+ }
+]
