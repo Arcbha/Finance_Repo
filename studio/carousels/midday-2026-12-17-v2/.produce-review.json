@@ -5,21 +5,18 @@
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 20.8,
-      "rc": 1
+      "seconds": 21.6,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/audit.txt": "52fcbc942cfdd4bb373c0efeb196a9802366e3ff4911ff77bd63c6bc83fbf5a1"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/audit.txt": "6047a42dc704064bb0da3c0feb265a2dbbd93567f2cb255d4bd3471d9b60cc9e"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/desk.md": "50e7db4fdb3282b76bcaf752b253d940de2de676f923e27d2a75f5502f0ad901",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/cold-read.json": "4f1edaad553d8456f9f134053089139215ae00babaf7e0b7a8833cd6fea9533a"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/desk.md": "29566cceef55d91e2bb9b240595abb6bf94cc131252545524f633f0c6f788c04",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v2/cold-read.json": "bce01a5cf7ea1eb4ad33781bb30d50503b399678a34a4801a63e7db9f3dc30ce"
   },
-  "at": "2026-12-25T13:04:52+00:00",
-  "req": "build-20261225-180827-midday-2026-12-17-v2",
-  "attempt": "51788618121.1",
-  "needs_repair": [
-    "slide 1: ‘rating to Neutral’ — At this point I did not know what Neutral or Overweight means for the stock; it is only ex"
-  ]
+  "at": "2026-12-25T14:03:49+00:00",
+  "req": "build-20261225-191933-midday-2026-12-17-v2",
+  "attempt": "51795932817.1"
 }

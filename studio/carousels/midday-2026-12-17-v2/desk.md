@@ -110,3 +110,14 @@ Why: The rewritten dek settles the unclear auction line, and the figures and dat
 Cold read: FAIL — 1 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-25T14:03:49+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 8c72f1c598f76c1d
+
+
+Why: The date, company name and downgrade match F07, and the dek now explains what Neutral means.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS

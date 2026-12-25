@@ -16,7 +16,7 @@
 
 ## Structure
 
-HOOK: JPMorgan cuts Manappuram Finance rating to Neutral
+HOOK: JPMorgan cuts rating on Manappuram Finance to Neutral
 LOCK-IN (contrast): Gold could fall around 10% in the December quarter versus the September quarter.
 BODY 1 — slides 4 — insight: The loan balance doesn't fall with the gold price, so the lender's buffer shrinks.
 REHOOK 1: JPMorgan moved Manappuram Finance from Overweight (likely to beat peers) to Neutral (likely to match them), citing slower growth prospects.

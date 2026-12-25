@@ -22,7 +22,7 @@ A background or compare line under a fact stands in the fact's own article: a sl
   compare: its earlier Overweight rating
 
 ## Planned words, slide by slide
-1. JPMorgan cuts Manappuram Finance rating to Neutral | JPMorgan lowered Manappuram Finance's rating, a downgrade from Overweight. | JPMorgan lowered Manappuram Finance's rating, a downgrade from Overweight. | who: its shareholders  [cites F07]
+1. JPMorgan cuts rating on Manappuram Finance to Neutral | JPMorgan no longer expects Manappuram Finance to beat its peers. | JPMorgan no longer expects Manappuram Finance to beat its peers. | who: its shareholders  [cites F07]
 2. Gold could fall around 10% this December quarter | JPMorgan sees October–December gold prices below July–September levels. Gold-loan lenders' pledged gold could cover less. | body: ["A stronger US dollar presses on gold.", "Inflation worries and expected US rate rises weigh too.", "The forecast is for Indian gold prices."] | who: Gold-loan lenders  [cites F01]  [48 of at most 50 words]
 3. Gold rose today, helping Manappuram Finance borrowers | Gold borrowers' pledged gold now covers more of their loans, lowering the risk of auction. JPMorgan still expects weaker prices. | body: ["Gold rose 1.7% to ₹1,26,494 per 10 grams on 17 December 2026. This price is from MCX, India's Multi Commodity Exchange."] | who: gold borrowers  [cites F05]  [48 of at most 50 words]
 4. Manappuram Finance gets a lower rating | This lower view matters to its shareholders. JPMorgan now sees weaker growth prospects for the company. | body: ["JPMorgan moved Manappuram Finance from Overweight (likely to beat peers) to Neutral (likely to match them), citing slower growth prospects."] | who: its shareholders  [cites F07]  [43 of at most 50 words]
