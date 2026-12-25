@@ -145,8 +145,10 @@ def corroborate(rows, quotes):
         for i, q in enumerate(quotes, 1):
             key = fig_meaning.canon({q["name"]}, q["name"])
             date = datetime.fromisoformat(q["date"])
-            days = {(int(d), m[:3].lower()) for d, m in DAY.findall(text)}
-            years = set(re.findall(r"\b(?:19|20)\d{2}\b", text))
+            # "closed at 7196.60 on Thu 17 Dec 2026, its best day since 23 Nov.": the close's date is its own clause's, not the 23rd
+            when = (CLOSE.match(text) or [text])[0]
+            days = {(int(d), m[:3].lower()) for d, m in DAY.findall(when)}
+            years = set(re.findall(r"\b(?:19|20)\d{2}\b", when))
             if days != {(date.day, f"{date:%b}".lower())} or (years and years != {str(date.year)}):
                 continue                                   # the fact is about another session
             if NOT_CLOSE.search(text) or re.search(r"\b(?:Nasdaq[ -]?100|Nifty (?:IT|Bank|Auto|Midcap|Next)|Bank Nifty|YTD|year.on.year|weekly|month.to.date)\b", text, re.I):

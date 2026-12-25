@@ -100,7 +100,7 @@ def named_clauses(text, carry=False):
 
 
 # a period is no owner: "FY27" stood in for the company, so one company's FY27 figure backed another's and a right one was refused (E-237)
-PERIOD_NAME = re.compile(r"(?:Q[1-4])?FY\s?\d{2,4}(?:[-–/]\d{2})?|[QH][1-4]")
+PERIOD_NAME = re.compile(r"(?:[QH][1-4]|9M)?FY\s?\d{2,4}(?:[-–/]\d{2})?|[QH][1-4]")
 # "the S&P 500 and Nasdaq Composite advanced 1.2% and 1.5%, respectively": read as 1.2% for the Nasdaq (premarket-2026-12-17-v2, E-237)
 WHO = r"((?:[A-Z][\w&.'’-]*)(?: (?:[A-Z][\w&.'’-]*|\d+))*)"
 PAIR = re.compile(WHO + r" and (?:the )?" + WHO + r" ((?:(?!and\b)[a-z]+ ){1,4})([+−–-]?[₹$€£]?\d[\d,.]*\s?(?:%|[a-z]+)?) and ([+−–-]?[₹$€£]?\d[\d,.]*\s?(?:%|[a-z]+)?),? respectively")
@@ -114,7 +114,7 @@ def names(clause):
     # "Tuesday's" is a day, not an owner, and "AI" owns no figure: "Nvidia was one of the biggest drags, with shares of the
     # artificial intelligence (AI) chipmaker falling 5.3%" is Nvidia's fall (2026-12-23: the lead story's fact was dropped)
     clause = re.sub(r"^\W*(?!Italy\b|Lilly\b)[A-Z][a-z]+ly(?=\W*$|,)", "", clause)                 # "Financially, the company's revenue …"
-    return {w.strip(".'’") for w in NAME.findall(clause) if re.sub(r"['’]s$", "", w.strip(".'’")) not in NOT_NAME | {"AI"} | MEASURES
+    return {w.strip(".'’") for w in NAME.findall(clause) if re.sub(r"['’]s$", "", w.strip(".'’")) not in NOT_NAME | {"AI", "Re"} | MEASURES
             and not PERIOD_NAME.fullmatch(re.sub(r"['’]s$", "", w.strip(".'’")))}
 
 
@@ -291,7 +291,7 @@ def short_forms(source_text):
     return out
 
 
-OPENS = re.compile(r"(?:(?<=[.!?;] )|^)([A-Z][\w-]*)(?! [A-Z])\b", re.M)
+OPENS = re.compile(r"(?:(?<=[.!?;] )|^)([A-Z][\w-]*)(?![\w&]| [A-Z])\b", re.M)          # "S&P" is a name, no small "s"
 
 
 def lower_openers(fact_text, source_text):
@@ -313,6 +313,24 @@ def tellers(source_text):
            {m[1] for m in re.finditer(rf"\b{BROKER} (?:the )?([A-Z][\w&-]+)", source_text)}
 
 
+SUBJECT = re.compile(r"(?:The |In [\w ,-]+, |For [\w ]+, )?((?:[A-Z][\w&.’'-]*\s?)+)")
+NEAR = 600                      # letters of the source on each side of the figure
+
+
+def subject_near(fact_text, source_text, skip=None):
+    """whom the fact opens with is named in the article's title or near the fact's first figure. A name the two share further along
+    ("AMD … its Nvidia rival") let a figure pass under another company's name"""
+    who = SUBJECT.match(fact_text)
+    who = canon(names(who[1].strip() + " x"), who[1]) if who else set()
+    fig = FIG.search(skip.sub(" ", fact_text) if skip else fact_text)
+    if not who or not fig:
+        return True
+    title = source_text.split("\n", 1)[0] if source_text.startswith("# ") else ""
+    at = [m.start() for m in re.finditer(r"(?<![\d.])" + re.escape(fig[2].rstrip(".")), source_text)]
+    places = (f"{title} x {source_text[max(0, k - NEAR):k + NEAR]}" for k in at)
+    return not at or any(who & canon(names(x), x) for x in places)
+
+
 def backs(fact_text, source_text, skip=None):
     """a source backs a fact when it prints every figure of the fact saying the same thing (sign, unit, currency, direction),
     and names whoever the fact's figure belongs to"""
@@ -331,4 +349,4 @@ def backs(fact_text, source_text, skip=None):
         cands = match(f, refs, strict=True)
         if not cands or conflict(f, cands, strict=True):
             return False
-    return True
+    return subject_near(lower_openers(fact_text, source_text), source_text, skip)

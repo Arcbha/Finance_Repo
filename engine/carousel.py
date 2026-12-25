@@ -1932,6 +1932,17 @@ def end_stage_pending(name, seen):
     return any(str(seen).startswith(m) for m in marks) and all(p.startswith(ok_parts) for p in parts)
 
 
+def named_sources(row, notes):
+    """a fact row's two source cells, and whether it rests on one article as printed (editor 2026-12-22). The fact pack's table has a `who`
+    column before its sources: read by position, `who` was the first source, so a fact with one article passed as "two named sources". The engine's own
+    market rows (GIFT Nifty, the session's closes) have the exchange as their one source"""
+    at = 3 if re.search(r"^\|[^\n]*\|\s*who\s*\|\s*source 1\s*\|\s*source 2\s*\|", notes, re.M | re.I) else 2
+    cells = [c.strip() for c in row.strip().strip("|").split("|")]
+    srcs = cells[at:at + 2] if len(cells) >= at + 2 else []
+    one = at == 3 and len(srcs) == 2 and bool(re.fullmatch(r"[SM]\d+|(?:\w+ )?market data|exchange session data.*", srcs[0])) and srcs[1] in ("-", "—", "") and cells[-1].upper().startswith("OK")
+    return srcs, one
+
+
 def audit(slug, d, spec, slides, theme, meas):
     T = THEMES[theme]
     rows, fails = [], 0
@@ -2375,6 +2386,7 @@ def audit(slug, d, spec, slides, theme, meas):
         # (evening-2026-11-29: a land-sale gain went on screen as a duty gain on the strength of 'sahi.com (via search)')
         notes_all = (d / "notes.md").read_text(errors="ignore") if (d / "notes.md").exists() else ""
         rows_ = {m.group(1): m.group(0) for m in re.finditer(r"^\|\s*(F\d+)\s*\|.*$", notes_all, re.M)}
+        single = []                                 # one article, used as printed (editor 2026-12-22, fact_pack.check "article")
         cited = sorted({f for s_ in slides for f in re.findall(r"\bF\d+\b", str(s_.get("cite", "")) + " " + json.dumps(s_.get("coverTest", {})))}, key=lambda x: int(x[1:]))
         market_refs = {ref for slide in slides for ref in re.findall(r"\bF\d+\b", json.dumps(slide.get("marketMoves", {})))}
         cited = sorted(set(cited) | market_refs)
@@ -2386,11 +2398,15 @@ def audit(slug, d, spec, slides, theme, meas):
                 if f in market_refs:
                     src_bad.append(f"{f}: missing market baseline or value citation in notes.md")
                 continue
-            cells = [c.strip() for c in r.strip().strip("|").split("|")]
-            srcs = cells[2:4] if len(cells) >= 4 else []
+            srcs, one = named_sources(r, notes_all)
+            if one:
+                single.append(f)
+                continue
             if len(srcs) < 2 or any(not c or c in ("-", "—") or weak.search(c) for c in srcs):
                 src_bad.append(f"{f}: '{' | '.join(srcs)[:70]}'")
-        check("Two real sources", not src_bad, "; ".join(src_bad[:4]) or f"{len(cited)} cited facts, each with two named sources",
+        check("Two real sources", not src_bad, "; ".join(src_bad[:4]) or
+              f"{len(cited)} cited facts: {len(cited) - len(single)} with two named sources"
+              + (f", {len(single)} from one article as printed or exchange data ({', '.join(single)})" if single else ""),
               "every notes.md fact a slide cites has two named sources (outlet/URL), never 'via search', 'consistent with', 'logic of'; a one-time item names WHAT it was in both (E-066)")
         # jargon explained the first time it appears (studio/glossary.json, SCRIPT-RULEBOOK §12)
         from editorial import jargon_issues
