@@ -6,8 +6,7 @@
   "CLOSED": 18,
   "DEFERRED": 6,
   "IMPLEMENTED": 4,
-  "REVIEWED": 3,
-  "SUBMITTED": 1,
+  "REVIEWED": 4,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -1077,7 +1076,7 @@
    "title": "Making the reader group the subject gives lines that are not true of it",
    "area": "engine/slide_build.py, planner prompt",
    "priority": "P3",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -1085,7 +1084,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T20:43:37+00:00",
-   "updated_at": "2026-12-25T20:43:37+00:00",
+   "updated_at": "2026-12-25T20:51:07+00:00",
    "revision": 1,
    "key": "2ecd66078ae18dcc",
    "files": {},
@@ -1094,6 +1093,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T20:43:37+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-25T20:51:07+00:00",
+     "by": "account-1"
     }
    ]
   },
