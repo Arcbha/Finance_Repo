@@ -2555,3 +2555,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: any fault in the first plan went back to Sol, also a dek of 18 words, a dek that repeats its headline or a definition glued to it. The slide words call writes those slides next anyway, but found the headline and dek locked.
 - Rule: when every fault is the wording of a headline or dek on slides 2 to the last but one, the line is left open with its fault named, and the slide words call writes it under the same checks. A wrong fact, story, picture plan, closing line or cover line still goes to the planner.
 - Check: engine/test_plan_wording.py. Replay of six saved first answers from 24 December: three need no second call, one of them already by earlier fixes.
+
+## E-320 · 2026-12-25 · A fall "since listing" that its fact counts over the year
+- Symptom: Vedanta Aluminium's cover (midday-2026-12-19-v2) said "Shares are down 33% since listing in June"; the article says 33% in 2026, and from the first close (₹495.90) to ₹349.80 it is 29.5%. The reviewer's own correction repeated the mistake. Slide 3 also dated the fall to the listing day, and the saved post still passed the figure check.
+- Cause: no check read the period a change is counted over. The checks on direction, unit and day ran while slide words were written, and not on the cover, at the render or at the sign-off.
+- Rule: a % keeps the period its fact gives (year to date, since listing, year on year, week, month). "Since listing" for a year-to-date fact is put right by code on slides and cover; anything else goes back to the writer. One function (claims.slide) now judges figures at the plan, the slide words, the cover, the render and the sign-off, and --force does not pass over it.
+- Check: engine/test_change_period.py, case R67. All 13 saved posts with a fact table and all 24 saved cover options: only this post is refused.

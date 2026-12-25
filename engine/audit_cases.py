@@ -82,6 +82,7 @@ CASES = {
     "R64": "the gaps inside one slide are not called a drift between slides",
     "R65": "a parent company keeps its own name beside the split, and no figure crosses to the company split off",
     "R66": "a figure keeps its quarter and year from the article to the slide",
+    "R67": "a change is told over the period its fact gives, on slides and cover, and the sign-off reads it as the writing stage does",
 }
 KNOWN = {
     "R08": ["test_fresh_post.py::test_a_house_acronym_goes_back_to_capitals_on_the_slide"],
@@ -163,6 +164,8 @@ KNOWN = {
             "test_parent_name.py::test_no_figure_crosses_between_the_two"],
     "R66": ["test_quarters.py::test_a_right_quarter_in_any_wording", "test_quarters.py::test_a_wrong_quarter_or_year_is_held",
             "test_quarters.py::test_what_is_not_judged"],
+    "R67": ["test_change_period.py::test_a_change_over_the_year_is_not_one_since_the_listing", "test_change_period.py::test_the_same_period_in_other_words_passes",
+            "test_change_period.py::test_the_cover_is_put_right_before_a_picture_is_bought", "test_change_period.py::test_the_sign_off_judges_what_the_writing_stage_judges"],
 }
 
 
