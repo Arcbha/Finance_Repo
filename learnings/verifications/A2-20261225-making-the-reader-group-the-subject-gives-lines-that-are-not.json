@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-making-the-reader-group-the-subject-gives-lines-that-are-not",
+ "history": [
+  {
+   "at": "2026-12-25T22:17:45+00:00",
+   "status": "VERIFIED",
+   "main_commit": "0c199afbc03753201effdd15d5ed7a250d6723b8",
+   "reason": "Tried on the five lines the reader stopped at. Refused: 'Shareholders' shares fell', 'Indian retail investors finish below the open', and any 'For investors, ...' opening. 'Its shareholders had a proposed spending limit' still passes, as Account 1 says. True lines 'Investors sold 300 crore rupees of shares' and 'Shareholders lost 0.51%' pass. Partly solved. The replay by the other thread shows one saved draft now needs one more writer call for its line on shareholders' shares. Measured token saving: none.",
+   "after": 3
+  }
+ ]
+}

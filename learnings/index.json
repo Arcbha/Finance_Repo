@@ -3,10 +3,10 @@
  "totals": {
   "CLOSED": 25,
   "DEFERRED": 6,
-  "IMPLEMENTED": 5,
+  "IMPLEMENTED": 4,
   "REVIEWED": 1,
   "SUBMITTED": 1,
-  "VERIFIED": 3,
+  "VERIFIED": 4,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -1301,8 +1301,8 @@
    "title": "Making the reader group the subject gives lines that are not true of it",
    "area": "engine/slide_build.py, planner prompt",
    "priority": "P3",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ACCEPTED",
    "reason": "The two shapes named are refused in plan, slide words and sign-off (E-414). The odd For phrase, who had the spending limit, and founders and unlocks are not covered",
    "prs": [
@@ -1311,7 +1311,7 @@
    "outcome": "On 725 saved slides it refuses one, the faulty line itself. No paid build has used it yet",
    "related": null,
    "submitted_at": "2026-12-25T20:43:37+00:00",
-   "updated_at": "2026-12-25T21:55:22+00:00",
+   "updated_at": "2026-12-25T22:17:45+00:00",
    "revision": 1,
    "key": "2ecd66078ae18dcc",
    "files": {},
@@ -1335,6 +1335,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-25T21:55:22+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-25T22:17:45+00:00",
+     "by": "account-2"
     }
    ]
   },
