@@ -2774,6 +2774,18 @@ look A was all that was left.
 - Rule: each pipeline's verdict is read from its own folder (post_cost.AUDITS). Reels have their own benchmark in the ledger (`reels`: attempts, tokens by model, dollars, price of a finished reel) and never join the carousel price, streak or 110,000 target.
 - Check: engine/test_token_ledger.py (a flow reel judged by its own audit; reels never in the carousel figures).
 
+## E-337 · 2026-12-25 · A bought cover clip invented lettering and a meadow, and no check named it
+- Symptom: Pernod's cover take (evening-2026-12-21-v4) showed a meadow, a sky and lettering ("worrLiro!") the picture never had. Both loop cuts were refused on motion grounds, so the right take was refused for the wrong reason; a take whose motion passed would have been accepted.
+- Cause: the motion checks measure how much moves and where; nothing compared what is in the take with what is in the picture it was bought for.
+- Rule: `engine/clip_invention.py` compares the take as bought (assets/seedance/loop.mp4) with loop-plate.png, both without our words: colours the picture has nowhere, drawing where it was empty, and five-letter words read alike in the same place in two frames. The loop prints it and saves it in loop.json `invents`; it reports and stops nothing until measured on new takes. From Account 2's finding A2-20261225-a-bought-cover-clip-can-invent-lettering-and-scenery-that-no, written anew (frames picked by ffmpeg: OpenCV's seek and upscale lost the lettering).
+- Check: engine/test_clip_invention.py. On the 35 saved takes: Pernod named for both, 34 clean (nearest: 5.4 % new colour against 8 %).
+
+## E-338 · 2026-12-25 · Bought slide pictures held invented words and share prices
+- Symptom (Account 2 finding A2-20261225-bought-slide-pictures-can-hold-invented-words-and-prices, reproduced): premarket-2026-12-18-v2 slide 4's picture showed "NIFTY 50" and share prices in a post that said 25,660.25; premarket-2026-12-24 slides 2 and 7 "BUILD A STRONGER TOMORROW" and "FEDERAL BANAL BANK"; premarket-2026-12-22 slide 3 a headline. The paid review caught some, not all.
+- Cause: the picture order asks for no text; nothing read the picture that came back.
+- Rule: `slide_build.lettering` reads each bought slide picture (not one whose order asks for text) with `clip_invention.picture_text`: two readings, a word of six letters or more, or a price-like figure. Printed and kept in the post's picture-text.json; report only until measured on new pictures, then the planned step is one replacement before render.
+- Check: engine/test_clip_invention.py. On 419 saved pictures: 10 flagged, 9 hold real lettering (all 8 Account 2 named, plus midday-2026-12-18 slide 3), 1 false alarm on texture.
+
 ## E-345 · 2026-12-25 · The earring rose over a word of the finished cover
 - Symptom: gold loans (midday-2026-12-17-v2) passed every check, reader 5, and its video showed the earring behind "to" for a moment. The poster kept `motion.cut` 1, chosen after the review refused cut 0 under the old words. Under the new words cut 0 clears every word and passes all motion checks; it was never tried.
 - Rule: a cover rebuilt with new words measures the cuts of its clip from the first again.
