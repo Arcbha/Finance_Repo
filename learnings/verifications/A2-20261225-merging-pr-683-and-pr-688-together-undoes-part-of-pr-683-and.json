@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-merging-pr-683-and-pr-688-together-undoes-part-of-pr-683-and",
+ "history": [
+  {
+   "at": "2026-12-25T20:20:49+00:00",
+   "status": "VERIFIED",
+   "main_commit": "af40b05dcc14face6d37695b18146204f2373cd1",
+   "reason": "Neither 'calls == 1' condition is left. Replay of actual saved planner answers on e21313e6 merged with d17e0411, whose engine is this commit's: 9 of 19 first plans pass alone and 13 of 19 builds pass, the counts expected with the patch. Actual build: evening-2026-12-21-v5 passed its plan on 26 December at 01:10 IST with no planner call (on 43fa35e6's engine, before PR 688).",
+   "after": 3
+  }
+ ]
+}
