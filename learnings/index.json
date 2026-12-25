@@ -5,8 +5,8 @@
   "CLOSED": 10,
   "DEFERRED": 4,
   "IMPLEMENTED": 7,
-  "REVIEWED": 3,
-  "SUBMITTED": 5,
+  "REVIEWED": 4,
+  "SUBMITTED": 4,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -1205,7 +1205,7 @@
    "title": "The draft word check misses faults the saved-post check refuses",
    "area": "engine/slide_build.py",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -1213,7 +1213,7 @@
    "outcome": null,
    "related": "A1-20261225-one-word-check-for-drafts-plans-and-saved-posts",
    "submitted_at": "2026-12-25T19:48:41+00:00",
-   "updated_at": "2026-12-25T19:48:41+00:00",
+   "updated_at": "2026-12-25T19:59:55+00:00",
    "revision": 1,
    "key": "dbb417ea4508b761",
    "files": {
@@ -1233,6 +1233,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T19:48:41+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-25T19:59:55+00:00",
+     "by": "account-1"
     }
    ]
   },

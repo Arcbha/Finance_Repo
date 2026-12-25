@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-the-draft-word-check-misses-faults-the-saved-post-check-refu",
+ "history": [
+  {
+   "at": "2026-12-25T19:59:55+00:00",
+   "status": "REVIEWED",
+   "key": "dbb417ea4508b761",
+   "reason": "Sent to the thread: Find the next token and call leaks",
+   "finding_commit": "aa3f66b590bbe5abf8f2f45286e171b8c5e9c295"
+  }
+ ]
+}
