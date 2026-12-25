@@ -2,11 +2,11 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 3,
-  "ADAPTED": 1,
+  "ADAPTED": 2,
   "CLOSED": 18,
   "DEFERRED": 6,
   "IMPLEMENTED": 6,
-  "REVIEWED": 3,
+  "REVIEWED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -1721,15 +1721,15 @@
    "title": "The length correction strips the explanations that the first draft had",
    "area": "engine/slide_build.py",
    "priority": "P1",
-   "status": "REVIEWED",
+   "status": "ADAPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ADAPTED",
+   "reason": "The correction now names what must stay and a lower bound; an unexplained abbreviation does not stop the words stage",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T20:01:06+00:00",
-   "updated_at": "2026-12-25T20:28:17+00:00",
+   "updated_at": "2026-12-25T20:51:40+00:00",
    "revision": 2,
    "key": "3dfc819da29eee72",
    "files": {
@@ -1747,6 +1747,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-25T20:28:17+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ADAPTED",
+     "at": "2026-12-25T20:51:40+00:00",
      "by": "account-1"
     }
    ]

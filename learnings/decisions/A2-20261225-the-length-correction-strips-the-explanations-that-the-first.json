@@ -7,6 +7,13 @@
    "key": "3dfc819da29eee72",
    "reason": "Sent to the thread: Cut midday and evening post costs",
    "finding_commit": "f595041d155af1c23b3eadc044364fc0c4e002b4"
+  },
+  {
+   "at": "2026-12-25T20:51:40+00:00",
+   "status": "ADAPTED",
+   "key": "3dfc819da29eee72",
+   "reason": "The correction now names what must stay and a lower bound; an unexplained abbreviation does not stop the words stage",
+   "finding_commit": "070d804c116beef0e06ade7d2a298936781583bc"
   }
  ]
 }
