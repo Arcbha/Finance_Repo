@@ -1,0 +1,17 @@
+{
+  "fetched": 7,
+  "independent": 7,
+  "OK": 0,
+  "HOLD": 11,
+  "DROPPED": 3,
+  "usage": {
+    "requests": 1,
+    "input": 3419,
+    "output": 1078,
+    "cache_read": 0,
+    "cache_write": 0,
+    "model": "deepseek-flash",
+    "budget_tier": "normal",
+    "est_usd": 0.001
+  }
+}
