@@ -23,10 +23,10 @@
 
 ## Structure
 
-HOOK: Who gets paid in the EQT-backed Straive IPO?
+HOOK: EQT-backed Straive files ₹3,000 crore IPO to pay owners
 LOCK-IN (contrast): If the full ₹3,000 crore offer sells, existing shareholders get the sale money.
 BODY 1 — slides 4 — insight: A public listing can change who owns the shares without raising money for the business.
-REHOOK 1: Getting shares and funding the business are separate things.
+REHOOK 1: EQT-backed SPI Global Content Holding sells up to ₹2,051 crore.
 BODY 2 — slides 5, 6 — insight: Compare reported and adjusted profitability, then ask how much the business grew independently of the offer.
 CLOSING: In the next update, the regional sales split can show whether that dependence has eased.
 CTA: Follow The Rupee Magazine for the next IPO cash breakdown.

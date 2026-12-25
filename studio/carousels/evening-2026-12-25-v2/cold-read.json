@@ -1,0 +1,211 @@
+{
+  "export": "ab4e425d3816e941e099ff4fa8fdcb38e51d33849744eb99a4796701488e193f",
+  "reader": "sonnet",
+  "at": "2026-12-25T23:36:30+00:00",
+  "what": "Straive, a data and AI company backed by EQT, has filed for a ₹3,000 crore IPO made up entirely of existing shareholders selling their shares, and it still awaits Sebi clearance.",
+  "why": "The slides say the IPO is meant to pay the current owners, who are selling shares, but they don't explain why the owners want to sell now.",
+  "soWhat": "If I buy shares, my money goes to the selling shareholders and not into the company, and I should note that Straive gets about two-thirds of its revenue from the Americas.",
+  "confusions": [
+    {
+      "slide": 2,
+      "line": "The sale still needs someone to handle who gets shares.",
+      "why": "I had to guess that this means allotment of shares to applicants. 'Someone' is unnamed, and the line does not follow from the one about who gets the money."
+    },
+    {
+      "slide": 2,
+      "line": "Existing owners EQT-backed EQT affiliates sell the stock",
+      "why": "The wording is garbled. I could not tell whether the sellers are EQT itself, its affiliates or some other EQT-backed owners."
+    },
+    {
+      "slide": 3,
+      "line": "Four firms are the book-running lead managers",
+      "why": "The four firms are not named, and 'book-running' is never explained."
+    },
+    {
+      "slide": 4,
+      "line": "SPI Global Content Holding sells up to ₹2,051 crore and Starnmeer bv up to ₹949 crore.",
+      "why": "Neither seller is introduced or linked to EQT. 'Starnmeer bv up to' reads like a typo or a missing word."
+    },
+    {
+      "slide": 5,
+      "line": "Straive reports a higher adjusted profit margin",
+      "why": "'Adjusted' is never explained, so I don't know what was added or removed. 'Higher' also sounds like growth over time until the text below shows it means higher than the reported figure."
+    },
+    {
+      "slide": 5,
+      "line": "above reported FY26",
+      "why": "This is a broken phrase next to 25.11%. I had to guess that it means higher than the reported FY26 margin."
+    },
+    {
+      "slide": 5,
+      "line": "23.09% profit as a share of sales",
+      "why": "It does not say which profit is measured, such as operating profit or net profit."
+    },
+    {
+      "slide": 6,
+      "line": "The previous year gives investors judging EQT-backed Straive's growth a base for comparison.",
+      "why": "I could not tell what point this makes, and no previous-year revenue figure is shown."
+    },
+    {
+      "slide": 6,
+      "line": "grows sales as it focuses on AI",
+      "why": "Nothing on the slide shows what the AI focus is or how it relates to the sales growth."
+    },
+    {
+      "slide": 7,
+      "line": "That concentration matters to investors tracking EQT-backed Straive.",
+      "why": "It does not say why it matters or what risk it creates."
+    }
+  ],
+  "repeats": [
+    {
+      "slides": [
+        1,
+        2,
+        4
+      ],
+      "figure": "Sale money goes to existing shareholders, not the company",
+      "why": "The same point is told three times. Only slide 4 adds something new, the sellers' names and amounts."
+    },
+    {
+      "slides": [
+        3,
+        3
+      ],
+      "figure": "Lead managers decide which applicants get shares",
+      "why": "The same slide says it twice. The second time only adds that there are four firms."
+    }
+  ],
+  "score": 2,
+  "freshness": {
+    "elements": [
+      "painted mango tree rising from an old desktop computer, cover centre",
+      "two elderly painted figures holding mango baskets, flanking the computer",
+      "headline on a pale plate over painted art, cover",
+      "suited hands picking mangoes from the tree",
+      "photo or art band across the top under the wordmark, headline and text below",
+      "text block on top with a photo band along the foot",
+      "ruled figure rows under the text",
+      "glass office entrance among shrubs",
+      "office floor of back-turned workers at monitor rows",
+      "twin monitors with bar and candlestick charts",
+      "two silhouettes pointing at a giant data wall",
+      "lamp-lit trading room with curved desk of screens",
+      "text-only closing slide with logo lockup"
+    ],
+    "resting_hits": [
+      {
+        "slide": 8,
+        "element": "text-only closing slide with logo lockup",
+        "instead": "Close on the mango baskets being handed over, with the follow line beside them."
+      }
+    ],
+    "verdict": "FAIL",
+    "why": "Slide 8 uses the resting text-only closing layout with logo lockup."
+  },
+  "desk": {
+    "figures": [],
+    "fixes": [
+      {
+        "slide": 2,
+        "change": "Replace the garbled seller line and explain offer for sale and Sebi in plain words.",
+        "set": {
+          "dek": "An offer for sale means existing shareholders sell shares they own. They get the money, up to ₹3,000 crore.",
+          "body": [
+            "Straive filed draft papers with Sebi, India's market regulator, and awaits clearance."
+          ]
+        }
+      },
+      {
+        "slide": 3,
+        "change": "Name the four lead managers by their full names.",
+        "set": {
+          "body": [
+            "Axis Capital, BofA Securities India, Goldman Sachs (India) Securities and IIFL Capital Services run the offer."
+          ]
+        }
+      },
+      {
+        "slide": 5,
+        "change": "Explain EBITDA and repair the broken row labels.",
+        "set": {
+          "dek": "EBITDA is profit before interest, tax and asset wear costs. Investors weighing Straive shares see it higher after adjustments.",
+          "body": [
+            {
+              "name": "Reported",
+              "value": "23.09%",
+              "change": "EBITDA margin, FY26"
+            },
+            {
+              "name": "Adjusted",
+              "value": "25.11%",
+              "change": "EBITDA margin, FY26"
+            }
+          ]
+        }
+      }
+    ],
+    "clearer": [
+      {
+        "slide": 4,
+        "set": {
+          "body": [
+            "EQT-backed SPI Global Content Holding sells up to ₹2,051 crore. EQT-backed Starnmeer BV sells up to ₹949 crore."
+          ]
+        }
+      },
+      {
+        "slide": 6,
+        "set": {
+          "dek": "Straive has focused on AI since EQT bought it in 2021. Investors judging EQT-backed Straive's growth can compare FY26 with the year before."
+        }
+      },
+      {
+        "slide": 7,
+        "set": {
+          "dek": "For investors tracking EQT-backed Straive, trouble in the Americas could hit most sales.",
+          "body": [
+            "In the six months to 30 September, revenue was 66.99% Americas, 28.36% Europe, 4.65% others."
+          ]
+        }
+      }
+    ],
+    "slide3": "Suited hands pick mangoes from the cover's tree above the headline, text and follow footer, and every line reads in full.",
+    "rule": "I checked full company names hardest; slide 3 falls short by leaving all four lead managers unnamed.",
+    "voice": "FAIL",
+    "verdict": "FIX",
+    "why": "Slide 2 has a garbled line, slide 3 omits the managers, and slide 5 has broken labels."
+  },
+  "motion": {
+    "review": "fail: the frames look identical at phone size, so no tree sway or swell is visible."
+  },
+  "files": {
+    "01.mp4": "45515b2b817d133a929d1db4f8b49ec719f6ae80f59a95baaafad70a5bbf5376",
+    "02.png": "62a4a3f89c50df70681f1bc00085cf58aef5a9f28e975f464a3b673b956159e8",
+    "03.png": "7968b73b0456017b14c1c787f0be4de493658ef6353c62cf0c74e1b405839073",
+    "04.png": "d27a0fa07d43f1ffae65733e4e5f346906ff4bf9ffb4e8f702ada8ee67542af3",
+    "05.png": "23ca14c9c170ca6de0f59279cd38fc572ce5724117f0879342d2a3cab2f7a12c",
+    "06.png": "cd0b0ae865b6ab95ceed380ccb0ac69683c4b28da07d98eb9b63290bcbdbba54",
+    "07.png": "e715d3ffebd972461eb0427dcaf34bc453392b1527680ddfac2175acba9245cf",
+    "08.png": "f96a9b6d34a62d970f4f0f115d6546faac58f341f508aedfb5926d9664e617a3"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "ae87234ac1165e3b",
+    "3": "f3c06fff5a2825d0",
+    "4": "bd8392bd40d62bed",
+    "5": "3569f3b3b263a4fa",
+    "6": "e7d31320b1dd7e2e",
+    "7": "4ffab16e9e0435a1",
+    "8": "923e1043ad9cab7b"
+  },
+  "facts": {
+    "F01": "9891c4e53e461913",
+    "F02": "2de7f04601925cf4",
+    "F03": "67ca679410829415",
+    "F04": "c64b8af666030eb2",
+    "F06": "ab85c3d5e4d45901",
+    "F13": "90d5cc3b5ae681e3"
+  },
+  "rules": 1
+}

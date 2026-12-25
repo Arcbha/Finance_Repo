@@ -1,26 +1,22 @@
 {
   "step": "slides",
-  "status": "failed",
-  "problems": [
-    "slide 5 as written: {\"kicker\": \"Straive's two margins\", \"heading\": \"EQT-backed Straive reports a higher adjusted profit margin\", \"dek\": \"Its profit margin, the profit left as a share of sales, was 25.11% once adjusted, against 23.09% as reported.\", \"rows\": [{\"name\": \"Profit margin before interest, tax and depreciation, FY26\", \"value\": \"23.09%\"}, {\"name\": \"Same profit margin, adjusted, FY26\", \"value\": \"25.11%\"}]}",
-    "3 DeepSeek call(s), 1812 in / 531 out → carousel.json",
-    "STILL FAILING (repair.py / a fix stage takes these): slide 5: dek 1 sentence(s) / 19 words (≤ 2 / ≤ 26, ≤ 16 a sentence) · 23.09 % appears in both ‘Its profit margin, the profit left as a shar’ and ‘Profit margin before interest, tax and depre’"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "deepseek",
-      "seconds": 12.7,
-      "rc": 3
+      "seconds": 4.9,
+      "rc": 0
     }
   ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-25-v2/facts.json": "98560283dcb55cfa095031bd5eca7312766d1215cb60bd4f8428711a31584a8e",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-25-v2/carousel.json": "eb3adc9af41dcf29b1dbc1bbb55bc691f9a32193949458c17cd191312fdb6477"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-25-v2/carousel.json": "4dc112a7204f3e907a04e1e452d7c6fb16f1886d2787ba3b8e6caaec1c111890"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-25-v2/carousel.json": "eb3adc9af41dcf29b1dbc1bbb55bc691f9a32193949458c17cd191312fdb6477"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-25-v2/carousel.json": "4dc112a7204f3e907a04e1e452d7c6fb16f1886d2787ba3b8e6caaec1c111890"
   },
-  "at": "2026-12-25T22:32:47+00:00",
-  "req": "build-20261226-025756-evening-2026-12-25-v2",
-  "attempt": "51857481679.1"
+  "at": "2026-12-25T23:26:20+00:00",
+  "req": "build-20261226-041617-evening-2026-12-25-v2",
+  "attempt": "51863675376.1"
 }

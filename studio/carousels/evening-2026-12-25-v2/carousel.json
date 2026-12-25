@@ -6,24 +6,40 @@
       "component": "HOOK",
       "cite": "F01",
       "who": "existing owners",
-      "dek": "The data analytics and AI services firm filed a draft. Existing owners could sell shares.",
+      "dek": "Its current owners would sell their shares. The data and AI firm gets no new money.",
       "picture": {
         "subject": "A data analyst working at a Straive workstation",
         "kind": "literal",
         "why": "Shows the business behind the offer, with the monitor out of focus."
       },
-      "title": "Who gets paid in the EQT-backed Straive IPO?",
-      "sub": "The data analytics and AI services firm filed a draft. Existing owners could sell shares.",
+      "title": "EQT-backed Straive files ₹3,000 crore IPO to pay owners",
+      "sub": "Its current owners would sell their shares. The data and AI firm gets no new money.",
       "fact": "F01 | Straive has filed a draft red herring prospectus with Sebi for a ₹3,000 crore IPO that is entirely an offer for sale, with no fresh issue of shares. | Indian retail investors weighing a subscription to the Straive IPO | S01 | S02 | OK · values 01 02 1 2 ₹3,000",
       "layout": "centered-poster",
-      "medium": "photo"
+      "medium": "photo",
+      "palette": {
+        "ground": "#BFE3FA",
+        "accent": "#F7A823"
+      },
+      "poster": "evening-2026-12-25-v2-cover",
+      "chromeColors": {
+        "wm": "#12213F",
+        "brand": "#12213F",
+        "swipe": "#12213F",
+        "wmBg": "#BFE3FA",
+        "swipeBg": "#D6EDB5"
+      },
+      "chromeBy": "engine-pixels",
+      "clip": {
+        "src": "studio/posters/evening-2026-12-25-v2-cover/loop.mp4"
+      }
     },
     {
       "type": "clip",
       "component": "LOCK-IN",
       "cite": "F01",
       "who": "existing shareholders",
-      "dek": "If the full ₹3,000 crore offer sells, existing shareholders get the sale money. The sale still needs someone to handle who gets shares.",
+      "dek": "An offer for sale means existing shareholders sell shares they own. They get the money, up to ₹3,000 crore.",
       "block": "para",
       "picture": {
         "subject": "A Mumbai office tower where Straive staff work, glass exterior in daylight",
@@ -42,16 +58,33 @@
       "medium": "photo",
       "lockedCopy": {
         "heading": "EQT-backed Straive proposes an offer for sale",
-        "dek": "If the full ₹3,000 crore offer sells, existing shareholders get the sale money. The sale still needs someone to handle who gets shares."
+        "dek": "An offer for sale means existing shareholders sell shares they own. They get the money, up to ₹3,000 crore."
       },
       "blockFixed": true,
       "kicker": "Straive offer for sale",
       "copy": [
-        "Existing owners EQT-backed EQT affiliates sell the stock; the filing still awaits Sebi clearance."
+        "Straive filed draft papers with Sebi, India's market regulator, and awaits clearance."
       ],
       "art": "Mumbai office tower of a data analytics company, glass facade, street-level view, morning daylight, ground of pavement and trees, no signs with words. No readable text, no numbers, no names, no logos.",
       "motif": "office tower",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#F8FBFF",
+        "accent": "#0C5A36"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-25-v2/assets/seedream/evening-2026-12-25-v2-s2.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-25-v2/build/slide-2.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#12213F",
+        "brand": "#0C5A36",
+        "swipe": "#43506B",
+        "wmBg": "#F8FBFF",
+        "swipeBg": "#F8FBFF"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -61,7 +94,7 @@
       "dek": "Lead managers handle which people applying for EQT-backed Straive shares get them.",
       "block": "para",
       "copy": [
-        "Four firms are the book-running lead managers, handling which applicants get shares."
+        "Axis Capital, BofA Securities India, Goldman Sachs (India) Securities and IIFL Capital Services run the offer."
       ],
       "picture": {
         "subject": "Mumbai stock exchange building with brokers' offices around it",
@@ -87,9 +120,36 @@
       },
       "blockFixed": true,
       "kicker": "Lead managers named",
-      "art": "Mumbai financial district exchange building exterior, brokers' offices nearby, late afternoon light, ground of busy sidewalk, no readable signs or logos. No readable text, no numbers, no names, no logos.",
+      "art": "Close view of the mango tree growing out of the computer: Seen close from below, four suited arms pick its mangoes and share them among many small bowls. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: Mumbai financial district exchange building exterior, brokers' offices nearby, late afternoon light, ground of busy sidewalk, no readable signs or logos. No readable text, no numbers, no names, no logos. No text, no letters, no logos.",
       "motif": "exchange district",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#EDF6D9",
+        "accent": "#0C5A36"
+      },
+      "coverEcho": {
+        "element": "the mango tree growing out of the computer",
+        "cover": "Illustration of a mango tree growing from an old desktop computer, with two people holding baskets full of mangoes on either side",
+        "s3": "Seen close from below, four suited arms pick its mangoes and share them among many small bowls",
+        "context": "EQT-backed Straive has managers for its listing"
+      },
+      "followCarrier": "the mango tree growing out of the computer: Seen close from below, four suited arms pick its mangoes and share them among many small bowls",
+      "artRefs": [
+        "studio/posters/evening-2026-12-25-v2-cover/assets/seedream/option-a.png"
+      ],
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-25-v2/assets/seedream/evening-2026-12-25-v2-s3.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-25-v2/build/slide-3.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#12213F",
+        "brand": "#0C5A36",
+        "swipe": "#43506B",
+        "wmBg": "#EDF6D9",
+        "swipeBg": "#EDF6D9"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -99,7 +159,7 @@
       "dek": "Successful buyers of EQT-backed Straive shares pay the selling shareholders, not the company. The company gets no fresh funding from the sale.",
       "block": "para",
       "copy": [
-        "SPI Global Content Holding sells up to ₹2,051 crore and Starnmeer BV up to ₹949 crore."
+        "EQT-backed SPI Global Content Holding sells up to ₹2,051 crore. EQT-backed Starnmeer bv sells up to ₹949 crore."
       ],
       "picture": {
         "subject": "Straive's data analytics office floor where analysts work on screens",
@@ -123,60 +183,91 @@
       "kicker": "Selling shareholders",
       "art": "Data analytics company office floor, analysts at desks with screens showing charts, glass partitions, soft indoor light, ground of carpeted floor. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
       "motif": "trading floor",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#E3F1FC",
+        "accent": "#0C5A36"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-25-v2/assets/seedream/evening-2026-12-25-v2-s4.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-25-v2/build/slide-4.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#12213F",
+        "brand": "#0C5A36",
+        "swipe": "#43506B",
+        "wmBg": "#E3F1FC",
+        "swipeBg": "#E3F1FC"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
-      "reword": {
-        "dek": [
-          "‘Margin means profit as a share of sales.’ is a standalone definition — explain margin by what it did in this story, or write the plain words instead"
-        ]
-      },
       "component": "BODY 2",
       "cite": "F04",
-      "who": "investors weighing EQT-backed Straive shares",
-      "dek": "Margin means profit as a share of sales. Investors weighing EQT-backed Straive shares can compare both measures with the wider industry.",
+      "who": "investors weighing Straive shares",
+      "dek": "The company's profit as a share of sales was higher on an adjusted basis than reported.",
       "block": "rows",
       "rows": [
         {
-          "name": "Reported EBITDA margin",
+          "name": "Reported",
           "value": "23.09%",
-          "change": "FY26"
+          "change": "profit as a share of sales"
         },
         {
-          "name": "Adjusted EBITDA margin",
+          "name": "Adjusted",
           "value": "25.11%",
-          "change": "FY26"
-        },
-        {
-          "name": "EBITDA",
-          "value": "Profit before interest, tax and depreciation"
+          "change": "above reported FY26"
         }
       ],
       "picture": {
-        "subject": "Straive staff delivering analytics services at their desks",
-        "kind": "literal",
-        "why": "Shows the operations whose profitability is being measured, without readable screens."
+        "subject": "Straive analysts reviewing financial charts on office monitors",
+        "kind": "place",
+        "why": "The two margin figures come from the company's own accounts, and the office is where they are measured.",
+        "medium": "editorial photograph, soft screen glow"
       },
-      "heading": "EQT-backed Straive reports a higher adjusted profit margin",
+      "heading": "Straive reports a higher adjusted profit margin",
       "fact": "F04 | Straive's EBITDA margin stood at 23.09% in FY26, while its adjusted EBITDA margin was 25.11%. | Investors comparing Straive's profitability with peers | S02 | S03 | OK · values 02 03 04 2 23.09% 25.11% 26 3 4",
       "kind": "versus",
-      "openLine": "Investors weighing EQT-backed Straive shares can compare both measures with the wider industry.",
+      "openLine": "Investors weighing Straive shares can compare both measures with the wider industry.",
       "pays": "Shows the gap between reported and adjusted profitability.",
       "artFact": "Straive staff delivering analytics services at their desks: Shows the operations whose profitability is being measured, without readable screens.",
       "layout": "stack-bottom",
       "medium": "photo",
       "lockedCopy": {
-        "heading": "EQT-backed Straive reports a higher adjusted profit margin"
+        "heading": "Straive reports a higher adjusted profit margin"
       },
-      "blockFixed": true
+      "blockFixed": true,
+      "kicker": "Two margin measures",
+      "art": "Two office monitors showing rising and falling bar charts and line graphs, analyst hands at keyboard, dim room with screen glow, ground of desk. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "motif": "monitored charts",
+      "builtBy": "slide_build",
+      "whoTold": true,
+      "palette": {
+        "ground": "#F8FBFF",
+        "accent": "#1F5FBF"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-25-v2/assets/seedream/evening-2026-12-25-v2-s5.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-25-v2/build/slide-5.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#12213F",
+        "brand": "#1F5FBF",
+        "swipe": "#12213F",
+        "wmBg": "#F8FBFF",
+        "swipeBg": "#F8FBFF"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
       "component": "BODY 2",
       "cite": "F03",
       "who": "investors judging EQT-backed Straive’s growth",
-      "dek": "The previous year gives investors judging EQT-backed Straive’s growth a base for comparison.",
+      "dek": "Straive has focused on AI since EQT bought it in 2021. Investors judging EQT-backed Straive's growth can compare FY26 with the year before.",
       "block": "rows",
       "rows": [
         {
@@ -196,24 +287,42 @@
       "kind": "chart",
       "pays": "Adds the sales growth behind the profitability comparison.",
       "artFact": "A Straive analyst working on an AI project: Connects the sales evidence with the company's shift towards AI, without visible text.",
-      "layout": "split-vertical",
+      "layout": "stack-top-left",
       "medium": "photo",
       "lockedCopy": {
         "heading": "EQT-backed Straive grows sales as it focuses on AI",
-        "dek": "The previous year gives investors judging EQT-backed Straive’s growth a base for comparison."
+        "dek": "Straive has focused on AI since EQT bought it in 2021. Investors judging EQT-backed Straive's growth can compare FY26 with the year before."
       },
       "blockFixed": true,
       "kicker": "Sales over FY26",
       "art": "AI operations studio, wide wall screen with abstract data flows, two analysts standing and pointing, cool blue light, ground of dark toiled floor. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
       "motif": "data flows",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#EDF6D9",
+        "accent": "#0C5A36"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-25-v2/assets/seedream/evening-2026-12-25-v2-s6.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-25-v2/build/slide-6.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#12213F",
+        "brand": "#0C5A36",
+        "swipe": "#43506B",
+        "wmBg": "#EDF6D9",
+        "swipeBg": "#EDF6D9"
+      },
+      "chromeBy": "engine-pixels",
+      "whoTold": true
     },
     {
       "type": "clip",
       "component": "CLOSING",
       "cite": "F06",
       "who": "investors tracking EQT-backed Straive",
-      "dek": "The Americas led sales in the six months ended 30 September. That concentration matters to investors tracking EQT-backed Straive.",
+      "dek": "Trouble in the Americas could hit most sales.",
       "block": "para",
       "picture": {
         "subject": "A global client call from Straive's Mumbai operations room",
@@ -226,20 +335,38 @@
       "kind": "sentence",
       "pays": "Shows where the sales come from and what could change in the next update.",
       "artFact": "The Americas on an unlabelled globe: Shows the region on which the sales mix depends, without readable place names.",
-      "layout": "full-bleed-caption",
+      "layout": "diagonal",
       "medium": "engraving",
       "lockedCopy": {
         "heading": "EQT-backed Straive relies most on the Americas",
-        "dek": "The Americas led sales in the six months ended 30 September. That concentration matters to investors tracking EQT-backed Straive."
+        "dek": "Trouble in the Americas could hit most sales."
       },
       "blockFixed": true,
       "kicker": "Where revenue comes from",
       "copy": [
-        "The Americas brought 66.99% of revenue, Europe 28.36%, other regions 4.65%."
+        "In the six months to 30 September, revenue was 66.99% Americas, 28.36% Europe, 4.65% others."
       ],
       "art": "Operations room with wall map of world time zones, analysts on headsets at desks, evening light through blinds, ground of wooden floor. No readable text, no numbers, no names, no logos.",
       "motif": "world map",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#E3F1FC",
+        "accent": "#1F5FBF"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-25-v2/assets/seedream/evening-2026-12-25-v2-s7.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-25-v2/build/slide-7.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#12213F",
+        "brand": "#1F5FBF",
+        "swipe": "#43506B",
+        "wmBg": "#E3F1FC",
+        "swipeBg": "#E3F1FC"
+      },
+      "chromeBy": "engine-pixels",
+      "whoTold": true
     },
     {
       "type": "end",
@@ -258,7 +385,21 @@
       "follow": true,
       "cta": "Readers following EQT-backed Straive get another look at who gets paid in an IPO.",
       "layout": "centered-poster",
-      "medium": "collage"
+      "medium": "collage",
+      "palette": {
+        "ground": "#F8FBFF",
+        "accent": "#0C5A36"
+      },
+      "src": "studio/carousels/evening-2026-12-25-v2/build/slide-8.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#12213F",
+        "brand": "#0C5A36",
+        "swipe": "#12213F",
+        "wmBg": "#F8FBFF",
+        "swipeBg": "#F8FBFF"
+      },
+      "chromeBy": "engine-pixels"
     }
   ],
   "structure": {
@@ -335,5 +476,9 @@
     "IIFL",
     "SG",
     "SPI"
-  ]
+  ],
+  "artShelf": {
+    "bookmark": "none",
+    "why": "No offered picture shows owners being paid while the company gets nothing, and the closest garden scene fills its frame, leaving no calm area for the claim."
+  }
 }

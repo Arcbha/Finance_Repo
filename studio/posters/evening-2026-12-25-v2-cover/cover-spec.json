@@ -1,0 +1,196 @@
+{
+  "options": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The owners take the harvest",
+      "idea": "A mango tree grows out of a chunky desktop computer, the data and AI firm. Two owners stand beside it with full baskets, while the computer keeps no fruit.",
+      "beats": "1 the claim says who is paid; 2 the heavy tree and two full baskets show the payout; 3 the bare computer at the root shows the firm gets nothing; 4 the dek confirms it.",
+      "alt": "Illustration of a mango tree growing from an old desktop computer, with two people holding baskets full of mangoes on either side.",
+      "art": {
+        "prompt": "Contemporary storybook editorial illustration, vertical 4:5. One broad, leafy mango tree grows out of the top of a chunky pale grey-blue desktop computer with a blank dark screen. The computer stands on a flat pistachio-green field. On the left an older woman in a cobalt blue sari and on the right an older man in a white shirt and navy waistcoat, both invented characters, each hold a large woven basket piled high with ripe orange mangoes. No fruit lies on or near the computer. The whole group sits in the middle band of the picture, between 41 percent and 78 percent of the height, centred, with the wide tree crown spanning about two thirds of the width. The top 40 percent is completely empty flat pale sky blue, no clouds. The bottom 20 percent is completely empty flat pistachio green, no grass detail. Fine dark-navy ink contours, flat colour with soft grainy gouache texture, deep green leaves, even daylight. No text, no letters, no logos.",
+        "ref": [
+          "studio/editor-assets/evening-2026-12-25-v2/taste-20261128-191440-shots-10-01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 50%"
+      },
+      "label": {
+        "text": "25 December · Evening",
+        "x": 60,
+        "y": 150,
+        "size": 28,
+        "w": 352
+      },
+      "claim": {
+        "lines": [
+          "EQT-backed Straive",
+          "files ₹3,000 crore",
+          "IPO to *pay* owners"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 960,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "Its current owners would sell their shares.",
+          "The data and AI firm gets no new money."
+        ],
+        "x": 60,
+        "y": 1116,
+        "w": 960,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "storybook editorial illustration with ink contours and gouache grain",
+          "kept": "the garden setting, fine contours and soft textured colour of the bookmark",
+          "fresh": "a fruit tree rooted in a computer, two owners with the harvest, and a sky and pistachio field split"
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-22",
+            "20261130-173110-shots-24",
+            "20261130-173110-shots-25",
+            "20261130-173110-shots-26",
+            "20261130-173110-shots-27"
+          ],
+          "chose": null,
+          "why": "No offered picture shows owners being paid while the company gets nothing, and the closest garden scene fills its frame, leaving no calm area for the claim.",
+          "taste": {
+            "from": "20261128-191440-shots-10",
+            "took": "the garden mood, fine contour line and soft textured colour"
+          }
+        }
+      },
+      "motion": {
+        "action": "The broad crown of the mango tree sways gently from its trunk where it stands and returns, in one steady repeating breath.",
+        "still": "The sky field with the label and claim, the pistachio field with the dek, the computer, both owners and their baskets stay still."
+      },
+      "echo": {
+        "element": "the mango tree growing out of the computer",
+        "s3": "Seen close from below, four suited arms pick its mangoes and share them among many small bowls."
+      }
+    },
+    {
+      "id": "c",
+      "kind": "wild",
+      "title": "Honey for two jars",
+      "idea": "A server cabinet works like a beehive: thick honey runs out of it into two jars, one larger than the other, for the two selling shareholders. The machine keeps none.",
+      "beats": "1 the claim runs down the left; 2 the tall honey flow leads the eye down the right; 3 two unequal jars show two sellers paid; 4 the dek says the company gets no new money.",
+      "alt": "Studio photograph of a pale server cabinet with thick golden honey flowing down its front into one large and one smaller glass jar.",
+      "art": {
+        "prompt": "Real studio still-life photograph, vertical 4:5, seamless flat pistachio-green backdrop and floor. On the right side stands one tall, slim pale grey-blue computer server cabinet, occupying the area from 66 percent to 98 percent of the width and from 13 percent to 80 percent of the height. One broad, thick, glossy sheet of amber honey flows from its top opening down almost the full width of its front and into two open clear glass jars standing close together at its foot, one large jar and one about half its size, both nearly full of glowing honey. The jars sit in the lower right, between 52 percent and 98 percent of the width, below 72 percent of the height. The entire left 63 percent of the picture above 70 percent of the height is empty plain backdrop. Soft daylight from the left, crisp detail, one gentle contact shadow. No people, no bees, no text, no letters, no logos.",
+        "size": "1280x1600",
+        "position": "50% 50%"
+      },
+      "label": {
+        "text": "25 December · Evening",
+        "x": 60,
+        "y": 150,
+        "size": 28,
+        "w": 352
+      },
+      "claim": {
+        "lines": [
+          "EQT-backed",
+          "Straive files",
+          "IPO to *pay*",
+          "its owners"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 680,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "Owners would sell shares",
+          "worth up to ₹3,000 crore.",
+          "The company would get",
+          "no new money."
+        ],
+        "x": 60,
+        "y": 648,
+        "w": 600,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "real studio still-life photograph",
+          "kept": "the taste sheet's single bold object on a plain colour field",
+          "fresh": "a server cabinet as a beehive, with honey as the sale money and two unequal jars as the two sellers"
+        },
+        "artwork": {
+          "offered": [
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13"
+          ],
+          "chose": null,
+          "why": "These have clear single subjects, but none shows money leaving a technology firm for its owners.",
+          "taste": {
+            "from": "20261130-173110-shots-04",
+            "took": "one glossy, instantly readable object on a flat bright ground"
+          }
+        }
+      },
+      "motion": {
+        "action": "The broad sheet of amber honey pours steadily down the front of the server cabinet and into the jars in a smooth, continuous, repeating flow.",
+        "still": "The pistachio ground, the text column, the cabinet and both jars stay still."
+      },
+      "echo": {
+        "element": "the server cabinet and its honey",
+        "s3": "Seen from above, four gloved hands ladle the cabinet's honey into many small cups."
+      }
+    }
+  ],
+  "chosen": "a",
+  "why": "The tree answers 'who gets paid' at a glance: two owners hold the fruit and the computer has none. It has human figures, a clear link to the AI firm and one large, safe movement. Option c is the bolder object, but honey from a server needs a second look."
+}

@@ -1,0 +1,105 @@
+{
+ "counts": {
+  "full": 1
+ },
+ "decisions": [
+  {
+   "at": "2026-12-25T23:35:23+00:00",
+   "req": "build-20261226-041617-evening-2026-12-25-v2",
+   "attempt": "51863675376.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-25T23:36:37+00:00",
+   "req": "build-20261226-041617-evening-2026-12-25-v2",
+   "attempt": "51863675376.1",
+   "action": "full",
+   "slides": [],
+   "engine": "9114cc53d611",
+   "files": {
+    "01.mp4": "45515b2b817d133a929d1db4f8b49ec719f6ae80f59a95baaafad70a5bbf5376",
+    "02.png": "62a4a3f89c50df70681f1bc00085cf58aef5a9f28e975f464a3b673b956159e8",
+    "03.png": "7968b73b0456017b14c1c787f0be4de493658ef6353c62cf0c74e1b405839073",
+    "04.png": "d27a0fa07d43f1ffae65733e4e5f346906ff4bf9ffb4e8f702ada8ee67542af3",
+    "05.png": "23ca14c9c170ca6de0f59279cd38fc572ce5724117f0879342d2a3cab2f7a12c",
+    "06.png": "cd0b0ae865b6ab95ceed380ccb0ac69683c4b28da07d98eb9b63290bcbdbba54",
+    "07.png": "e715d3ffebd972461eb0427dcaf34bc453392b1527680ddfac2175acba9245cf",
+    "08.png": "f96a9b6d34a62d970f4f0f115d6546faac58f341f508aedfb5926d9664e617a3"
+   },
+   "blocking": [
+    {
+     "id": "s4-copy-repeat",
+     "slide": 4,
+     "what": "Sale money goes to existing shareholders, not the company is told twice (slides [1, 2, 4]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s3-copy-repeat",
+     "slide": 3,
+     "what": "Lead managers decide which applicants get shares is told twice (slides [3, 3]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s2-copy-desk",
+     "slide": 2,
+     "what": "desk: Replace the garbled seller line and explain offer for sale and Sebi in plain words."
+    },
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: Name the four lead managers by their full names."
+    },
+    {
+     "id": "s5-copy-desk",
+     "slide": 5,
+     "what": "desk: Explain EBITDA and repair the broken row labels."
+    },
+    {
+     "id": "s1-animation-cover-loop",
+     "slide": 1,
+     "what": "cover loop: fail: the frames look identical at phone size, so no tree sway or swell is visible."
+    }
+   ]
+  }
+ ],
+ "rounds": [
+  {
+   "at": "2026-12-25T23:37:35+00:00",
+   "req": "build-20261226-041617-evening-2026-12-25-v2",
+   "attempt": "51863675376.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: dek, copy rewritten in the review's own words",
+    "slide 3: copy rewritten in the review's own words",
+    "slide 4: copy rewritten in the review's own words",
+    "slide 6: dek rewritten in the review's own words",
+    "slide 7: dek, copy rewritten in the review's own words"
+   ],
+   "open": [
+    {
+     "id": "s5-copy-desk",
+     "slide": 5,
+     "what": "desk: Explain EBITDA and repair the broken row labels. [repair refused: adds: 'ebitda' unexplained ('Straive reports a higher adjusted EBITDA') — say on this slide what it does, in plain words; slide 5: ‘EBITDA is profit before interest, tax, depreciation and’ is a standalone definition — explain eb"
+    },
+    {
+     "id": "s1-animation-cover-loop",
+     "slide": 1,
+     "what": "cover loop: fail: the frames look identical at phone size, so no tree sway or swell is visible. [no new clip: other findings are open]"
+    }
+   ],
+   "asked": true,
+   "files": {
+    "01.mp4": "45515b2b817d133a929d1db4f8b49ec719f6ae80f59a95baaafad70a5bbf5376",
+    "02.png": "383685ebc3408d69f25c4b13c60ed88d51480fa6eb86904d793a734f709019fd",
+    "03.png": "dd1e3297d127434ccef67465fefb06f0496b627b24cd64f4da66bddab53f9c8f",
+    "04.png": "9d4cb3829c3bba236f5766154bdfccd4d56b6320d806356b1bbfaae2ddac34a6",
+    "05.png": "23ca14c9c170ca6de0f59279cd38fc572ce5724117f0879342d2a3cab2f7a12c",
+    "06.png": "56f8efc213e893c784513446753e4eede1f1ccd50fd087b6bc62ee704105822e",
+    "07.png": "6dadcccc7b43ae30c1f214ec27613a0974c7fa9e1c86a16e54e7c9f6cdb65891",
+    "08.png": "f96a9b6d34a62d970f4f0f115d6546faac58f341f508aedfb5926d9664e617a3"
+   }
+  }
+ ]
+}

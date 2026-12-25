@@ -1,0 +1,154 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "No price move: a draft IPO filing. The mood is a clear, bright harvest, neither a rally nor a fall.",
+  "news": "Straive filed a draft with Sebi for a ₹3,000 crore IPO that is entirely an offer for sale; the money goes to the selling shareholders.",
+  "brand": "Editor bookmark 20261128-191440-shots-10 (a figure in a garden, fine contours, soft textured colour) lends the harvest language.",
+  "sector": "Data and AI services: pale grey-blue computer hardware, kept quiet so the fruit or honey carries the money.",
+  "moment": "Evening edition without dusk: clear sky blue, since lilac, teal, mint and pink filled the recent posts.",
+  "hook_word": "'pay' in deep leaf green, about 6:1 on the sky field and 6.6:1 on pistachio."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0459",
+   "p0525",
+   "p0456"
+  ],
+  "how": "p0459: the sky blue is paled to BFE3FA for cover a. p0456: the leaf green is yellowed and lightened to pistachio D6EDB5, and deepened to 0C5A36 for text. p0525: the amber is pushed to mango F7A823 and the navy is softened to ink 12213F. Its red and orange stay out."
+ },
+ "theme": "sky-mango-harvest",
+ "accent": "#F7A823",
+ "accent_text": "#0C5A36",
+ "accent_hi": "#16794A",
+ "counter": "#1F5FBF",
+ "counter_text": "#1F5FBF",
+ "counter_hi": "#1F5FBF",
+ "gain": "#0C5A36",
+ "loss": "#B3261E",
+ "ground": [
+  "#F8FBFF",
+  "#E3F1FC",
+  "#EDF6D9"
+ ],
+ "base": "#F8FBFF",
+ "type": "#12213F",
+ "type_soft": "#43506B",
+ "scrim": "rgba(248,251,255,0.92)",
+ "hairline": "rgba(18,33,63,0.16)",
+ "roles": {
+  "sky": {
+   "hex": "#BFE3FA",
+   "role": "cover a FIELD: the flat sky behind label and claim"
+  },
+  "pistachio": {
+   "hex": "#D6EDB5",
+   "role": "cover a lower field behind the dek; the full studio ground of cover c"
+  },
+  "mango": {
+   "hex": "#F7A823",
+   "role": "OBJECT paint only: the fruit or honey that stands for the sale money; never small text"
+  },
+  "leaf": {
+   "hex": "#0C5A36",
+   "role": "the tension word, rises and key figures as text"
+  },
+  "cobalt": {
+   "hex": "#1F5FBF",
+   "role": "second data series and comparison figures on pale grounds"
+  },
+  "brick": {
+   "hex": "#B3261E",
+   "role": "reserved for a fall or a loss; not used as decoration"
+  }
+ },
+ "chromeColors": {
+  "swipe": "#12213F",
+  "wordmark": "#12213F",
+  "date": "#12213F",
+  "note": "Ink chrome on every slide, with no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#F8FBFF",
+   "#E3F1FC",
+   "#EDF6D9"
+  ],
+  "type": "#12213F",
+  "type_soft": "#43506B",
+  "accent_role": "0C5A36 for key figures and rises; F7A823 only as object paint or chart fill",
+  "counter_role": "1F5FBF for the comparison series",
+  "hairline": "rgba(18,33,63,0.16)"
+ },
+ "seedream": "contemporary storybook editorial illustration, fine dark-navy ink contours, flat colour with soft grainy gouache texture, clear sky blue and pistachio fields, mango-orange fruit, deep green leaves, even daylight, large calm empty areas, no text, no letters, no logos",
+ "seedream_c": "real studio still-life photograph, seamless pistachio-green backdrop, soft daylight from the left, crisp detail, pale grey-blue metal and glowing amber honey, one gentle contact shadow, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=2:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#BFE3FA",
+    "accent": "#F7A823"
+   },
+   "note": "cover a: sky above, pistachio field below, mango fruit, ink type. cover c: pistachio D6EDB5 throughout, amber honey, ink type."
+  },
+  "2": {
+   "palette": {
+    "ground": "#F8FBFF",
+    "accent": "#0C5A36"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#EDF6D9",
+    "accent": "#0C5A36"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#E3F1FC",
+    "accent": "#0C5A36"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#F8FBFF",
+    "accent": "#1F5FBF"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#EDF6D9",
+    "accent": "#0C5A36"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#E3F1FC",
+    "accent": "#1F5FBF"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#F8FBFF",
+    "accent": "#0C5A36"
+   }
+  }
+ },
+ "rhythm": "1 sky · 2 paper · 3 pistachio · 4 pale sky · 5 paper · 6 pistachio · 7 pale sky · 8 paper",
+ "rejected": "Lilac, teal, mint and pink grounds and magenta or burnt-orange accents (all on the recent sheet); cream, tan and brown (house rule); a dark evening navy ground (too heavy for a filing story).",
+ "approved": [
+  "#12213F",
+  "#43506B",
+  "#BFE3FA",
+  "#D6EDB5",
+  "#F7A823",
+  "#0C5A36",
+  "#16794A",
+  "#1F5FBF",
+  "#B3261E",
+  "#F8FBFF",
+  "#E3F1FC",
+  "#EDF6D9"
+ ],
+ "madeBy": "creative-director"
+}
