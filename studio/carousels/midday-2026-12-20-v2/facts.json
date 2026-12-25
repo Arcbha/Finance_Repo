@@ -1,0 +1,107 @@
+{
+ "slug": "midday-2026-12-20-v2",
+ "at": "2026-12-25T11:38:04",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "Lupin Ltd has agreed to sell its Brazilian subsidiary Medquimica Industria Farmaceutica Ltda to Biolab Farma Genericos Ltda, a wholly owned subsidiary of Biolab & Co, for $40 million, as reported on 20 December 2026.",
+   "who": "Lupin shareholders and Indian retail investors tracking the pharma major's Brazil exit",
+   "sources": [
+    "S01"
+   ],
+   "why": "Lupin agreed to divest its Brazilian arm to Biolab Farma Genericos.",
+   "background": "Lupin is an Indian pharma company; Medquimica has been part of the Lupin Group since 2015.",
+   "figures": [
+    "40million"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "The $40 million consideration for Medquimica is on a cash-free and debt-free basis, and is payable partly upfront with the balance in tranches over the next two years, Lupin said in an exchange filing as of 20 December 2026.",
+   "who": "Lupin shareholders assessing the cash inflow",
+   "sources": [
+    "S01"
+   ],
+   "background": "Medquimica is Lupin's Brazilian subsidiary being sold to Biolab Farma Genericos.",
+   "figures": [
+    "40million"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "The sale involves Lupin subsidiaries Nanomi B V and Lupin Atlantis Holdings S A and is subject to customary conditions, including approval by Brazil's Administrative Council for Economic Defense (CADE), as of 20 December 2026.",
+   "who": "Lupin shareholders tracking deal completion risk",
+   "sources": [
+    "S01"
+   ],
+   "why": "The deal is subject to customary conditions, including CADE approval.",
+   "background": "CADE is Brazil's competition regulator; the sale involves Nanomi B V and Lupin Atlantis Holdings S A.",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F04",
+   "text": "Medquimica has been part of the Lupin Group since 2015; its portfolio spans over-the-counter medicines, branded generics, hospital products, generics and dietary supplements, as of 20 December 2026.",
+   "who": "Investors assessing what Lupin is giving up in Brazil",
+   "sources": [
+    "S01"
+   ],
+   "background": "Medquimica is Lupin's Brazilian subsidiary being sold to Biolab Farma Genericos.",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F05",
+   "text": "Following the divestment, Lupin will continue to serve the Brazilian market through a dedicated local affiliate, as of 20 December 2026.",
+   "who": "Lupin shareholders concerned about its Brazil presence",
+   "sources": [
+    "S01"
+   ],
+   "why": "Lupin chose to keep a dedicated local affiliate in Brazil.",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  }
+ ],
+ "usage": {
+  "input_tokens": 1099,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 657,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}
