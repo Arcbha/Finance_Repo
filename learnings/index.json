@@ -485,10 +485,10 @@
     677,
     683
    ],
-   "outcome": "On 493 saved slides 13 still change and none loses its subject. Full suite passed on GitHub. Paid builds are running.",
+   "outcome": "evening-2026-12-21-v5 finished on attempt 6 (26 December, 02:33 IST): desk PASS, reader 4, 129,024 tokens over all attempts, $0.17. Every figure of the story stands on its slides",
    "related": null,
    "submitted_at": "2026-12-25T17:58:28+00:00",
-   "updated_at": "2026-12-25T19:27:05+00:00",
+   "updated_at": "2026-12-25T21:11:16+00:00",
    "revision": 2,
    "key": "8a52b5e3e3f61006",
    "files": {
@@ -537,6 +537,11 @@
     {
      "status": "CLOSED",
      "at": "2026-12-25T19:27:05+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-25T21:11:16+00:00",
      "by": "account-1"
     }
    ]
@@ -2014,6 +2019,78 @@
      "by": "account-1"
     }
    ]
+  }
+ ],
+ "assignments": [
+  {
+   "id": "A1-20261225-company-owner-check-from-one-list-of-entities-per-article",
+   "title": "Company-owner check from one list of entities per article",
+   "area": "engine/fig_meaning.py",
+   "priority": "P1",
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261225-the-figure-check-takes-a-nearby-capitalised-word-as-the-owne",
+   "assigned_at": "2026-12-25T18:13:22+00:00"
+  },
+  {
+   "id": "A1-20261225-inventory-of-dead-switches-and-tools-only-scripts",
+   "title": "Inventory of dead switches and tools-only scripts",
+   "area": "studio/model-routing.json",
+   "priority": "P3",
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261225-six-settings-and-two-scripts-that-nothing-in-the-engine-uses",
+   "assigned_at": "2026-12-25T18:16:44+00:00"
+  },
+  {
+   "id": "A1-20261225-name-invented-text-or-scenery-in-a-bought-cover-clip",
+   "title": "Name invented text or scenery in a bought cover clip",
+   "area": "engine/poster.py",
+   "priority": "P1",
+   "status": "DONE",
+   "owner": null,
+   "finding": "A2-20261225-a-bought-cover-clip-can-invent-lettering-and-scenery-that-no",
+   "assigned_at": "2026-12-25T18:16:34+00:00"
+  },
+  {
+   "id": "A1-20261225-one-word-check-for-drafts-plans-and-saved-posts",
+   "title": "One word check for drafts, plans and saved posts",
+   "area": "engine/copy_contract.py",
+   "priority": "P2",
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261225-the-draft-word-check-misses-faults-the-saved-post-check-refu",
+   "assigned_at": "2026-12-25T18:16:42+00:00"
+  },
+  {
+   "id": "A1-20261225-read-the-first-days-of-the-wake-trial",
+   "title": "Read the first days of the wake trial",
+   "area": "tools/wake-trial/trial_report.py",
+   "priority": "P2",
+   "status": "ASSIGNED",
+   "owner": "account-2",
+   "finding": null,
+   "assigned_at": "2026-12-25T18:16:47+00:00"
+  },
+  {
+   "id": "A1-20261225-rehearse-later-stages-for-a-post-that-was-never-rendered",
+   "title": "Rehearse later stages for a post that was never rendered",
+   "area": "engine/rehearse.py",
+   "priority": "P1",
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261225-a-post-that-was-never-rendered-can-be-rehearsed-to-the-end",
+   "assigned_at": "2026-12-25T18:16:36+00:00"
+  },
+  {
+   "id": "A1-20261225-step-rows-miss-model-calls-that-the-receipts-count",
+   "title": "Step rows miss model calls that the receipts count",
+   "area": "engine/run_report.py",
+   "priority": "P2",
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261225-deepseek-calls-the-receipts-count-have-no-step-row-or-a-row",
+   "assigned_at": "2026-12-25T18:16:39+00:00"
   }
  ]
 }

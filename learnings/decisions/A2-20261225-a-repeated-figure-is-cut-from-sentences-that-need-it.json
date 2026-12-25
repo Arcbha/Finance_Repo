@@ -43,6 +43,14 @@
    "key": "8a52b5e3e3f61006",
    "reason": "independently verified",
    "finding_commit": "15c866f6c532fcdab302b392b75d9d98b94bfc8a"
+  },
+  {
+   "at": "2026-12-25T21:11:16+00:00",
+   "status": "CLOSED",
+   "key": "8a52b5e3e3f61006",
+   "reason": "First finished paid build with the fix",
+   "finding_commit": "c47b5ded263526811b4298d187f9736097d9b366",
+   "outcome": "evening-2026-12-21-v5 finished on attempt 6 (26 December, 02:33 IST): desk PASS, reader 4, 129,024 tokens over all attempts, $0.17. Every figure of the story stands on its slides"
   }
  ]
 }
