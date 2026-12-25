@@ -4,7 +4,10 @@
   "note": "TEST BUILD, not for publishing: fresh reel 1, costs against price rises",
   "company": "Asian Paints",
   "added": "2026-12-25T23:15:35+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "chat",
-  "prefer": "main"
+  "prefer": "main",
+  "started": "2026-12-25T23:27:00+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
