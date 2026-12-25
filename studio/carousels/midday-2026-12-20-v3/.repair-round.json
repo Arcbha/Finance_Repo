@@ -1,35 +1,31 @@
 {
- "at": "2026-12-25T22:47:57+00:00",
- "req": "build-20261226-034521-midday-2026-12-20-v3",
- "attempt": "51859167402.1",
+ "at": "2026-12-25T23:53:59+00:00",
+ "req": "build-20261226-042505-midday-2026-12-20-v3",
+ "attempt": "51866373932.1",
  "asked": false,
  "stages": {
   "review": {
    "status": "done",
+   "second": true,
+   "open": 1,
    "fixed": [
-    "slide 2: heading rewritten in the review's own words",
-    "slide 4: copy rewritten in the review's own words",
-    "slide 6: a new picture"
+    "slide 6: copy rewritten in the review's own words"
    ],
    "left": [],
    "asked": false,
    "retry": true,
    "seen": {
     "01.mp4": "5a9d8628762dc6a24229529907ca09db16a2c4d05ac6fd16f9e1012b9e765b11",
-    "02.png": "a8c568507c1dcbcaf1625fc29e3907c1fd23146b30d4a3cbbbfc23b0e2b53180",
+    "02.png": "dbae959983f86ac637fc2e4c0268930eddeffe9d710c224d3b55843f75508812",
     "03.png": "bd6a74d292260a26c644582ef06e3c8e2db2cc1146f5fa9fd419fc40c86029d5",
-    "04.png": "6b663bf699db6e96914defef2151552b698e007ba442d0f47bd10ad4fcf00004",
+    "04.png": "4b3d3943dff2382310527e184557ade60b0ea7e0fbac183a26e414f1451cbe87",
     "05.png": "58706d09fa5a39a458fe2aace69c4e0c570c94a13e32bc16ca1083000fdf8f03",
-    "06.png": "2fa40128d62cce4199c3d11b3561e6cf7f3a6d82566253a432e77a79390f093e",
+    "06.png": "09975cdfa6f184af19553ca4d9805aacb8494011e8fa2351ab800693e00e7806",
     "07.png": "06136ccf2361b4ec41ff9b25ab75fde648ade513efc6b1c6f5b389cd1129bba6",
     "08.png": "ab42ccd3f8e466547f4837d619f2af9519d904700dc205de4303a6d3740788fe"
    },
-   "pictures": [
-    6
-   ]
+   "pictures": []
   }
  },
- "bought": [
-  "picture-6"
- ]
+ "bought": []
 }

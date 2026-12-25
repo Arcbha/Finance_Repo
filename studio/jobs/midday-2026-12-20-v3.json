@@ -11,13 +11,18 @@
       "stage": "dead",
       "at": "2026-12-25T19:15:29Z",
       "note": "stale: dated 2026-12-20, more than 3 days old, left open at start"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-25T23:55:26Z",
+      "note": "controller"
     }
   ],
   "command": "/midday 2026-12-20",
   "pipeline": "carousel",
-  "status": "dead",
-  "stage": "start",
-  "updated": "2026-12-25T19:15:29Z",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-25T23:55:26Z",
   "branch": "main",
   "where": "github",
   "dead_why": "stale: dated 2026-12-20, more than 3 days old, left open at start",
@@ -32,21 +37,23 @@
       "main": {
         "session_pct": 0.0,
         "weekly_pct": 0.0,
-        "minutes": 0.3
+        "minutes": 0.5
       }
     },
     "tokens": {
-      "input": 4,
-      "output": 2306,
+      "input": 8,
+      "output": 3521,
       "cache_read": 0,
-      "cache_write": 10620,
-      "total": 12930
+      "cache_write": 14297,
+      "total": 17826
     },
-    "minutes": 0.3,
+    "minutes": 0.5,
     "failovers": 0,
-    "finished": "2026-12-25T22:48:23+00:00",
+    "finished": "2026-12-25T23:54:15+00:00",
     "kind": "midday",
     "total_pct": 2.0,
-    "runs": 3
-  }
+    "runs": 4
+  },
+  "publish": "ready",
+  "issues": []
 }

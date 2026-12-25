@@ -1,21 +1,5 @@
 {
  "slug": "midday-2026-12-20-v3",
- "export": "b85bf4e02f4359bc",
- "defects": [
-  {
-   "slide": 6,
-   "area": "reader",
-   "what": "“The latest milestone is part of a years-long increase in people registering with NSE.”: Slide 6 does not name the milestone, and after slides 4 and 5 on 28 crore accounts and market value, I had to guess it meant the 14 crore investors from slide 1."
-  },
-  {
-   "slide": 6,
-   "area": "desk",
-   "what": "six to eight months does not match a confirmed fact (named: none)"
-  },
-  {
-   "slide": 6,
-   "area": "desk",
-   "what": "Remove the background-only 'six to eight months' figure, and replace the unnamed 'latest milestone' dek."
-  }
- ]
+ "export": "66af884dc432c376",
+ "defects": []
 }

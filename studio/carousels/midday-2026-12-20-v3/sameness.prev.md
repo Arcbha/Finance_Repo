@@ -11,11 +11,12 @@ Elements:
 - centred headline and body with round badge under the picture, slide 3
 - candid photo of people at everyday tasks on body slides
 - dusk office tower photo band at the foot, slide 5
-- text-only closing slide with logo lockup
+- queue of people at an outdoor registration table
+- open canopy on poles over seated clerks
 
 Resting hits:
-- slide 8: text-only closing slide with logo lockup → Close on the cover's crowd folding the orange cloth, with the words above.
+- none
 
-Why: Slide 8 repeats the resting text-only closing slide with logo lockup.
+Why: The new queue scene shows no resting element.
 
-Verdict: FAIL
+Verdict: PASS

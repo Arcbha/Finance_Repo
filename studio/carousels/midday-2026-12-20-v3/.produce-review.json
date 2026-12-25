@@ -1,26 +1,22 @@
 {
   "step": "review",
-  "status": "failed",
-  "problems": [
-    "slide 6: ‘The latest milestone is part of a years-long increase in peo’ — Slide 6 does not name the milestone, and after slides 4 and 5 on 28 crore accounts and mar",
-    "desk: slide 6: Remove the background-only 'six to eight months' figure, and replace the unnamed 'latest milestone' dek.",
-    "desk: slide 6: six to eight months has no confirmed fact — cite one or remove it"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 35.9,
-      "rc": 1
+      "seconds": 29.9,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v3/audit.txt": "4a64db2ae0c451894e3a452fb82105236a96811b416b1a55d9cbc304416b5c8d"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v3/audit.txt": "9a0d59678b0fecced45f9175bccc6a3f2af7fb31a31d6a4d587922876840db0e"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v3/desk.md": "e36994f63d91beda6741ed093ca4f11fcdf0e73c28d4d6f7d97b956e90d9a6ff",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v3/cold-read.json": "a9d5084c3ae631bb5d611d25f33a378e36ee98e5c0a05d0c64efc4a4c8c943b7"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v3/desk.md": "a069f78828f414b9c01d6972f384f775bad0ab807d6e501def921941e85b652d",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-20-v3/cold-read.json": "c270f3c84fd804d1a9965b985adc64c988aa5a290771c00b5c86476dd367eaf3"
   },
-  "at": "2026-12-25T22:48:33+00:00",
-  "req": "build-20261226-034521-midday-2026-12-20-v3",
-  "attempt": "51859167402.1"
+  "at": "2026-12-25T23:54:29+00:00",
+  "req": "build-20261226-042505-midday-2026-12-20-v3",
+  "attempt": "51866373932.1"
 }

@@ -386,11 +386,11 @@
  "recheck-a37a3089eea9308a27e7": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T22:48:05+00:00",
   "req": "build-20261226-034521-midday-2026-12-20-v3",
   "attempt": "51859167402.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\":\"NSE, India's stock exchange, crossed 14 crore registered investors, about 3.5 times the number at the end of FY21.\",\"why\":\"The slides give no clear cause; they say only that more people are joining the share market, alongside growth in the market's value.\",\"soWhat\":\"Far more Indians are now registered to trade shares, so I would be one of a fast-growing group, though the slides give no specific action for me to take.\",\"confusions\":[{\"slide\":6,\"line\":\"The latest milestone is part of a years-long increase in people registering with NSE.\",\"why\":\"Slide 6 does not name the milestone, and after slides 4 and 5 on 28 crore accounts and market value, I had to guess it meant the 14 crore investors from slide 1.\"}],\"repeats\":[],\"score\":4}",
@@ -411,6 +411,80 @@
        "requests": 2,
        "session_pct": 0.0,
        "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-185375a102b9ac05d700": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-25T23:52:18+00:00",
+  "req": "build-20261226-042505-midday-2026-12-20-v3",
+  "attempt": "51866373932.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"The number of unique people registered with NSE has grown to about 3.5 times what it was at the end of FY21, or 24.3% a year compounded, as the total passed 14 crore.\",\"why\":\"The slides give no clear cause, only saying that more people are joining the share market and that this came alongside growth in the market's value.\",\"soWhat\":\"Many more Indians like me now take part in the share market, and individuals hold about a fifth of the value of NSE-listed shares.\",\"confusions\":[{\"slide\":6,\"line\":\"since financial year FY21 ended\",\"why\":\"The slide does not say when FY21 ended, so I had to work out or guess that it means March 2021 and how many years the growth covers.\"}],\"repeats\":[],\"score\":4}",
+    "{\"desk\":{\"figures\":[{\"slide\":6,\"figure\":\"3.5 times\",\"fact\":\"F03\",\"ok\":true},{\"slide\":6,\"figure\":\"end-FY21\",\"fact\":\"F03\",\"ok\":true},{\"slide\":6,\"figure\":\"24.3% a year\",\"fact\":\"F03\",\"ok\":true},{\"slide\":6,\"figure\":\"FY21\",\"fact\":\"F03\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":6,\"set\":{\"body\":[\"Registrations grew 24.3% a year, compounded, since March 2021, when financial year FY21 ended. Each year's growth built on the last.\"]}}],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 6 matches F03, and both earlier requests are settled.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2051,
+        "cache_read": 0,
+        "cache_write": 7203,
+        "total": 9258
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-530ff4237f5690fa8be6": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T23:54:01+00:00",
+  "req": "build-20261226-042505-midday-2026-12-20-v3",
+  "attempt": "51866373932.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"The number of unique people registered with NSE has grown to 3.5 times what it was in March 2021, when FY21 ended, which works out to 24.3% compounded growth a year.\", \"why\": \"The slides do not give a cause for the rise; slide 6 only shows that it built up through compounding growth year after year, while slide 2 quotes the exchange saying more people are joining the share market.\", \"soWhat\": \"Far more people like me are now registered to trade shares than a few years ago, so taking part in the market has become much more common.\", \"confusions\": [], \"repeats\": [], \"score\": 5}",
+    "{\"desk\": {\"figures\": [{\"slide\": 6, \"figure\": \"3.5 times\", \"fact\": \"F03\", \"ok\": true}, {\"slide\": 6, \"figure\": \"24.3% a year\", \"fact\": \"F03\", \"ok\": true}, {\"slide\": 6, \"figure\": \"March 2021 (end of FY21)\", \"fact\": \"F03\", \"ok\": true}], \"fixes\": [], \"clearer\": [], \"slide3\": \"\", \"voice\": \"PASS\", \"verdict\": \"PASS\", \"why\": \"Slide 6 matches F03, and the rewrite now clearly dates the end of FY21 to March 2021.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1470,
+        "cache_read": 0,
+        "cache_write": 7094,
+        "total": 8568
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.2,
        "account": "main",
        "outcome": "ok"
       }

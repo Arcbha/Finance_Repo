@@ -768,6 +768,116 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-20-v3",
+   "kind": "carousel",
+   "title": "NSE crosses 14 crore investors",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-20-v3/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-20-v3/01.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v3/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v3/02.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v3/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v3/03.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v3/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v3/04.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v3/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v3/05.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v3/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v3/06.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v3/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v3/07.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v3/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v3/08.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v3/out/08.png"
+    }
+   ],
+   "caption": "The number of people who register to trade and the number of accounts they open tell different stories.",
+   "rendered": "2026-12-25T23:53:59Z",
+   "created": "2026-12-25T18:14:01Z",
+   "postDate": "2026-12-20",
+   "coverOptions": {
+    "poster": "midday-2026-12-20-v3-cover",
+    "chosen": "a",
+    "why": "Option a shows the news at a glance: a great many people holding one thing together. It has the larger claim, a clear empty field for the type and one big, simple cloth movement. Option c is a sound literal backup, but its small portraits are harder to read on a phone and riskier to render cleanly.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Many hands, one cloth",
+      "idea": "A dense crowd of ordinary Indians holds one enormous tangerine cloth over their heads. The cloth is the market they share, and the crowd is the news: 14 crore registered investors.",
+      "beats": "The big claim reads first on empty aqua. The eye drops to the tangerine cloth, then to the many different faces and hands holding it up.",
+      "src": "studio/posters/midday-2026-12-20-v3-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The register fills up",
+      "idea": "A thick investor register lies open, its pages tiled with passport-style portraits. One large page is lifting, so the book reads as a list of people that keeps growing.",
+      "beats": "The claim reads first on the clear backdrop. Then comes the open register, then the surprise that every entry on its pages is a person.",
+      "src": "studio/posters/midday-2026-12-20-v3-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.5
+     }
+    },
+    "tokens": {
+     "input": 8,
+     "output": 3521,
+     "cache_read": 0,
+     "cache_write": 14297,
+     "total": 17826
+    },
+    "minutes": 0.5,
+    "failovers": 0,
+    "finished": "2026-12-25T23:54:15+00:00",
+    "kind": "midday",
+    "total_pct": 2.0,
+    "runs": 4
+   },
+   "state": "ready",
+   "issues": []
+  },
+  {
    "slug": "evening-2026-12-25-v2",
    "kind": "carousel",
    "title": "EQT-backed Straive files ₹3,000 crore IPO to pay owners",
@@ -1004,121 +1114,6 @@
    },
    "state": "ready",
    "issues": []
-  },
-  {
-   "slug": "midday-2026-12-20-v3",
-   "kind": "carousel",
-   "title": "NSE crosses 14 crore investors",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "video",
-     "src": "studio/previews/carousels/midday-2026-12-20-v3/01.mp4",
-     "poster": "studio/previews/carousels/midday-2026-12-20-v3/01.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v3/out/01.mp4"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v3/02.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v3/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v3/03.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v3/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v3/04.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v3/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v3/05.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v3/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v3/06.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v3/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v3/07.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v3/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-20-v3/08.jpg",
-     "full": "studio/carousels/midday-2026-12-20-v3/out/08.png"
-    }
-   ],
-   "caption": "The number of people who register to trade and the number of accounts they open tell different stories.",
-   "rendered": "2026-12-25T22:47:57Z",
-   "created": "2026-12-25T18:14:01Z",
-   "postDate": "2026-12-20",
-   "coverOptions": {
-    "poster": "midday-2026-12-20-v3-cover",
-    "chosen": "a",
-    "why": "Option a shows the news at a glance: a great many people holding one thing together. It has the larger claim, a clear empty field for the type and one big, simple cloth movement. Option c is a sound literal backup, but its small portraits are harder to read on a phone and riskier to render cleanly.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "Many hands, one cloth",
-      "idea": "A dense crowd of ordinary Indians holds one enormous tangerine cloth over their heads. The cloth is the market they share, and the crowd is the news: 14 crore registered investors.",
-      "beats": "The big claim reads first on empty aqua. The eye drops to the tangerine cloth, then to the many different faces and hands holding it up.",
-      "src": "studio/posters/midday-2026-12-20-v3-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The register fills up",
-      "idea": "A thick investor register lies open, its pages tiled with passport-style portraits. One large page is lifting, so the book reads as a list of people that keeps growing.",
-      "beats": "The claim reads first on the clear backdrop. Then comes the open register, then the surprise that every entry on its pages is a person.",
-      "src": "studio/posters/midday-2026-12-20-v3-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 0.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 0.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.3
-     }
-    },
-    "tokens": {
-     "input": 4,
-     "output": 2306,
-     "cache_read": 0,
-     "cache_write": 10620,
-     "total": 12930
-    },
-    "minutes": 0.3,
-    "failovers": 0,
-    "finished": "2026-12-25T22:48:23+00:00",
-    "kind": "midday",
-    "total_pct": 2.0,
-    "runs": 3
-   },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: visual freshness",
-    "slide 6: ‘The latest milestone is part of a years-long increase in peo’ — Slide 6 does not name the milestone, and after slides 4 and 5 on 28 crore accounts and mar",
-    "desk: slide 6: Remove the background-only 'six to eight months' figure, and replace the unnamed 'latest milestone' dek.",
-    "desk: slide 6: six to eight months has no confirmed fact — cite one or remove it"
-   ]
   },
   {
    "slug": "evening-2026-12-19-v2",
