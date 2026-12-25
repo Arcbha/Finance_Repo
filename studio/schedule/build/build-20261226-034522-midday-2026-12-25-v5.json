@@ -5,9 +5,346 @@
   "by": "chat",
   "controller_test": true,
   "added": "2026-12-26T03:45:22+05:30",
-  "status": "running",
+  "status": "failed",
   "why": "FRESH weekend story, wind turbine customs duty, attempt 1. First paid test of the plan and words after E-400 to E-405.",
   "started": "2026-12-26T04:21:24+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "readiness done market done selection done facts failed fresh sources: 1 of 1 link(s) read; 1 fact(s): 1 OK · 0 HOLD · 0 dropped · 1 DeepSeek call (590 in, 122 out) → facts.json, facts.md; Fact pack drafted 1 rows but only 1 are printed in a fetched articl",
+  "finished": "2026-12-26T04:25:24+05:30",
+  "cost_note": [
+    "This run: 1 DeepSeek request(s) · 840 tokens · about $0.000",
+    "Whole post, every run so far — midday-2026-12-25-v5: DeepSeek $0.000 of $0.20 · tier normal"
+  ],
+  "card": {
+    "build": {
+      "run": "build-20261226-034522-midday-2026-12-25-v5",
+      "slug": "midday-2026-12-25-v5",
+      "status": "failed",
+      "stopped": "facts",
+      "stages": {
+        "readiness": "fresh",
+        "market": "fresh",
+        "selection": "fresh",
+        "facts": "failed",
+        "plan": "not reached",
+        "slides": "not reached",
+        "copy": "not reached",
+        "creative": "not reached",
+        "layout": "not reached",
+        "options": "not reached",
+        "pick": "not reached",
+        "art": "not reached",
+        "render": "not reached",
+        "loop": "not reached",
+        "review": "not reached",
+        "certify": "not reached",
+        "done": "not reached"
+      },
+      "began": "selection",
+      "reach": 3,
+      "first_pass": [
+        1,
+        2
+      ],
+      "use": {
+        "deepseek_calls": 1,
+        "deepseek_tokens": 840,
+        "sol_calls": 0,
+        "opus_calls": 0,
+        "review_calls": 0,
+        "claude_pct": 0,
+        "codex_pct": 0,
+        "commands": 0,
+        "pictures": 0,
+        "pictures_usd": 0,
+        "clips": 0,
+        "video_usd": 0,
+        "usd": 0.0002,
+        "minutes": 4.0
+      },
+      "floor": [],
+      "per": {
+        "selection": {
+          "tokens": 0,
+          "usd": 0
+        },
+        "facts": {
+          "tokens": 840,
+          "usd": 0.0002
+        }
+      }
+    },
+    "previous": {
+      "run": "build-20261226-023044-midday-2026-12-25-v6",
+      "slug": "midday-2026-12-25-v6",
+      "status": "failed",
+      "stopped": "facts",
+      "stages": {
+        "readiness": "fresh",
+        "market": "fresh",
+        "selection": "fresh",
+        "facts": "failed",
+        "plan": "not reached",
+        "slides": "not reached",
+        "copy": "not reached",
+        "creative": "not reached",
+        "layout": "not reached",
+        "options": "not reached",
+        "pick": "not reached",
+        "art": "not reached",
+        "render": "not reached",
+        "loop": "not reached",
+        "review": "not reached",
+        "certify": "not reached",
+        "done": "not reached"
+      },
+      "began": "selection",
+      "reach": 3,
+      "first_pass": [
+        1,
+        2
+      ],
+      "use": {
+        "deepseek_calls": 1,
+        "deepseek_tokens": 764,
+        "sol_calls": 0,
+        "opus_calls": 0,
+        "review_calls": 0,
+        "claude_pct": 0,
+        "codex_pct": 0,
+        "commands": 0,
+        "pictures": 0,
+        "pictures_usd": 0,
+        "clips": 0,
+        "video_usd": 0,
+        "usd": 0.0001,
+        "minutes": 5.0
+      },
+      "floor": [],
+      "per": {
+        "selection": {
+          "tokens": 0,
+          "usd": 0
+        },
+        "facts": {
+          "tokens": 0,
+          "usd": 0
+        }
+      }
+    },
+    "post": {
+      "attempts": 3,
+      "tests": 2,
+      "finished": false,
+      "outcome": "",
+      "slugs": [
+        "midday-2026-12-25-v5",
+        "midday-2026-12-25-v6"
+      ],
+      "use": {
+        "deepseek_calls": 2,
+        "deepseek_tokens": 1604,
+        "sol_calls": 0,
+        "opus_calls": 0,
+        "review_calls": 0,
+        "claude_pct": 0.0,
+        "codex_pct": 0.0,
+        "commands": 0,
+        "pictures": 0,
+        "pictures_usd": 0.0,
+        "clips": 0,
+        "video_usd": 0.0,
+        "usd": 0.0,
+        "minutes": 9.1
+      },
+      "unknown": [
+        "1 whole build(s) whose usage"
+      ],
+      "floor": [
+        "deepseek_calls",
+        "deepseek_tokens",
+        "sol_calls",
+        "opus_calls",
+        "review_calls",
+        "claude_pct",
+        "codex_pct",
+        "commands",
+        "pictures",
+        "pictures_usd",
+        "clips",
+        "video_usd",
+        "usd",
+        "minutes"
+      ]
+    },
+    "verdict": "Inconclusive",
+    "why": "got equally far, no paid step ran in both, so cost can't be compared",
+    "per_finished": {
+      "days": 7,
+      "finished": 0,
+      "needs_repair": 7,
+      "started": 16,
+      "usd": {
+        "finished": 0,
+        "unfinished": 3.768,
+        "tests": 3.838
+      },
+      "usd_per_finished": null,
+      "claude_pct_per_finished": null
+    },
+    "targets": {
+      "deepseek_calls": 5,
+      "deepseek_tokens": 50000,
+      "sol_calls": 2,
+      "opus_calls": 2,
+      "review_calls": 1,
+      "claude_pct": 5,
+      "codex_pct": 3,
+      "commands": 0,
+      "pictures": 7,
+      "pictures_usd": 0.14,
+      "clips": 1,
+      "video_usd": 0.045,
+      "usd": 0.2,
+      "minutes": 15
+    }
+  },
+  "scorecard": {
+    "slug": "midday-2026-12-25-v5",
+    "run": "build-20261226-034522-midday-2026-12-25-v5",
+    "steps": 4,
+    "first_pass": 3,
+    "first_steps": 4,
+    "retries": 0,
+    "fallbacks": 0,
+    "flags": [],
+    "providers": {
+      "deepseek": {
+        "calls": 1,
+        "tokens": 840,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 0
+      }
+    },
+    "call_seconds": 0,
+    "audit": "—",
+    "cold_read": null,
+    "desk": "—",
+    "usd": 0.0,
+    "consumption": {
+      "measured": {
+        "deepseek tokens": 840
+      },
+      "estimated": {},
+      "unavailable": [
+        "codex session % (1 reading(s))"
+      ]
+    },
+    "requests": "deepseek 1 = 1"
+  },
+  "post_total": {
+    "runs": 2,
+    "test_runs": 2,
+    "finished": false,
+    "phases": {
+      "first-build": 2
+    },
+    "unmetered_runs": 1,
+    "providers": {
+      "deepseek": {
+        "requests": 2,
+        "tokens": 1604
+      },
+      "codex": {
+        "not_read": 2
+      }
+    },
+    "over_target": []
+  },
+  "tokens": {
+    "lifetime": {
+      "attempts": 1,
+      "requests": 1,
+      "kinds": {
+        "fresh": 1,
+        "rework": 0,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        1,
+        2
+      ],
+      "first_pass_rate": 0.5,
+      "tokens": 840,
+      "models": {
+        "deepseek": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 840,
+          "input": 590,
+          "cache_read": 128,
+          "cache_write": 0,
+          "output": 122
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 840
+        }
+      },
+      "repair_tokens": 0,
+      "reviews": [
+        0,
+        0
+      ],
+      "usd": 0.0002,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 0
+    },
+    "since_fresh": {
+      "attempts": 1,
+      "requests": 1,
+      "kinds": {
+        "fresh": 1,
+        "rework": 0,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        1,
+        2
+      ],
+      "first_pass_rate": 0.5,
+      "tokens": 840,
+      "models": {
+        "deepseek": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 840,
+          "input": 590,
+          "cache_read": 128,
+          "cache_write": 0,
+          "output": 122
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 840
+        }
+      },
+      "repair_tokens": 0,
+      "reviews": [
+        0,
+        0
+      ],
+      "usd": 0.0002,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 0
+    }
+  }
 }

@@ -1,0 +1,35 @@
+{
+ "facts-5d05616ae791d848bbaf": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-25T22:55:12+00:00",
+  "req": "build-20261226-034522-midday-2026-12-25-v5",
+  "attempt": "51859835373.1",
+  "reply": {
+   "id": "c0fb1d0d-81d8-4ed8-b862-785c53a037a7",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"facts\": [{\"id\": \"F01\", \"text\": \"The government is expected to consider customs duty relief in the upcoming budget for wind power components procured from manufacturers in India's special economic zones, two people with knowledge of the matter said.\", \"who\": \"Wind power developers and SEZ-based component manufacturers\", \"sources\": [\"S01\"], \"why\": \"to make SEZ-made parts more competitive than components imported from China\", \"background\": \"Special economic zones are duty-free enclaves; relief would cover wind power components bought from makers there.\", \"compare\": \"\"}]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 590,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 122,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ }
+}
