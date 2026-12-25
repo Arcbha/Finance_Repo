@@ -5,7 +5,7 @@
   "DEFERRED": 1,
   "IMPLEMENTED": 1,
   "REVIEWED": 2,
-  "SUBMITTED": 3
+  "SUBMITTED": 4
  },
  "findings": [
   {
@@ -173,6 +173,47 @@
      "status": "ADAPTED",
      "at": "2026-12-25T18:12:59+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261225-a-right-figure-with-one-wrong-word-beside-it-passes",
+   "title": "A right figure with one wrong word beside it passes",
+   "area": "engine/fact_pack.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-25T18:28:03+00:00",
+   "updated_at": "2026-12-25T18:28:03+00:00",
+   "revision": 1,
+   "key": "9e31c6f06edeec14",
+   "files": {
+    "tests": [
+     "tests/A2-20261225-a-right-figure-with-one-wrong-word-beside-it-passes/test_a2_meaning_words.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261225-a-right-figure-with-one-wrong-word-beside-it-passes/right-figure-wrong-word.diff"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261225-a-right-figure-with-one-wrong-word-beside-it-passes/changed_facts.py",
+     "benchmarks/A2-20261225-a-right-figure-with-one-wrong-word-beside-it-passes/changed_slides.py",
+     "benchmarks/A2-20261225-a-right-figure-with-one-wrong-word-beside-it-passes/mutate.py",
+     "benchmarks/A2-20261225-a-right-figure-with-one-wrong-word-beside-it-passes/results.md",
+     "benchmarks/A2-20261225-a-right-figure-with-one-wrong-word-beside-it-passes/table.py",
+     "benchmarks/A2-20261225-a-right-figure-with-one-wrong-word-beside-it-passes/true_lines.py",
+     "benchmarks/A2-20261225-a-right-figure-with-one-wrong-word-beside-it-passes/true_lines_older_posts.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-25T18:28:03+00:00",
+     "by": "account-2"
     }
    ]
   },
