@@ -8,7 +8,7 @@ failure recovery benchmark"). It is the `history` part of engine/carousel_replay
     python3 engine/replay_history.py one <build id> [--fast] [--keep <dir>]                  one build, with what stopped it
 
 A build is kept as the commit GitHub saved it in, never as a copy: its articles, facts, market readings and model answers are in the
-repository's own history. engine/fixtures/replay/history.json names the commit, the stage it stopped at and its first words.
+repository's own history. studio/benchmarks/failed-builds.json names the commit, the stage it stopped at and its first words.
 
 Two figures, never added together:
   original    the stage the build stopped at, on the saved files with the saved model answers
@@ -44,7 +44,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
-INDEX = ROOT / "engine/fixtures/replay/history.json"
+INDEX = ROOT / "studio/benchmarks/failed-builds.json"
 SCORE = ROOT / "studio/benchmarks/history.json"
 BUILDS = ROOT / "studio/schedule/build"
 SINCE = "20261222"                                      # the first day a build ran on the controller
@@ -235,7 +235,7 @@ def judge(row, failed, lines):
         return "review"
     if NAMES.index(failed) < NAMES.index(row["stage"]):
         return "earlier"
-    return "open" if any(same(x, row["cause"]) for x in lines) else "other"
+    return "open" if any(same(x, row["cause"]) for x in lines if " as written: " not in x) else "other"      # a slide printed in both is no finding
 
 
 @contextmanager

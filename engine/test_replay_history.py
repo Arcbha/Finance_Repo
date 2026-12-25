@@ -16,6 +16,8 @@ def test_each_result_of_a_replay():
     assert rh.judge(ROW, "copy", said) == "earlier"                  # refused before that stage: nothing more is bought for it
     assert rh.judge(ROW, "dry", said) == "open"
     assert rh.judge(ROW, "dry", ["✗ slide 5: 42 words on the slide"]) == "other"
+    echo = 'slide 3 as written: {"kicker": "Overnight futures", "heading": "GIFT Nifty moves above"}'
+    assert rh.judge({**ROW, "cause": echo}, "dry", [echo, "slide 3: 42 words on the slide"]) == "other"
     assert rh.judge({**ROW, "stage": "review"}, "review", ["reader score 3"]) == "review"
 
 
@@ -80,6 +82,12 @@ def test_a_fast_run_keeps_the_last_full_runs_word_on_the_whole_post():
 def test_a_replay_that_broke_is_no_result():
     """the first full run printed PASS with 84 of 84 replays broken by their own set-up"""
     assert card("untested", False, broken=True)["broken"] == [ROW["id"]]
+
+
+def test_the_list_is_no_saved_session():
+    """in fixtures/replay the list was read as a session, and the free replay stopped with KeyError: 'slug' on every run"""
+    import carousel_replay
+    assert all("slug" in json.loads(f.read_text()) for f in carousel_replay.SAVED.glob("*.json") if f.name != "faults.json")
 
 
 def test_the_list_holds_pointers_only():
