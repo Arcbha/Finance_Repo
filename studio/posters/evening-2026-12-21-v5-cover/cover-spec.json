@@ -1,162 +1,164 @@
 {
- "options": [
-  {
-   "id": "a",
-   "kind": "same-art",
-   "title": "The turned-out pockets",
-   "idea": "A well-dressed banker pulls both trouser pockets inside out and finds them empty. It is the plainest picture of being short of cash, and it sets up the RBI's question about repayment.",
-   "beats": "Read the shortage, see the bright empty pockets, then learn that the RBI wants to know how the banks will repay.",
-   "alt": "Illustration of a worried banker in a violet suit holding out two huge, empty tangerine pocket linings against a plain lilac background.",
-   "art": {
-    "prompt": "Flat contemporary editorial illustration with clean even dark-violet outlines, simple rounded shapes and flat colour fills with very light paper grain. One stout middle-aged Indian banker, a fictional everyman with a neat moustache and round glasses, wears a deep violet suit and a small sea-teal tie. He faces us and looks down in worry as he pulls both trouser pockets completely inside out. The two empty pocket linings are comically oversized, wide soft sails of vivid tangerine cloth, stretching out to the left and right and together filling most of the picture's width. The figure is cropped at the knees by the bottom edge. The top of his head sits just below the middle of the frame, so the whole figure stays in the lower half. The entire upper half is plain, empty, flat pale lilac with nothing in it. No coins, no banknotes, no furniture, no other people. No text, no letters, no logos.",
-    "ref": [
-     "studio/artwork/bm-20261128-191440-shots-43/01.jpg"
-    ],
-    "size": "1280x1600",
-    "position": "50% 100%"
-   },
-   "label": {
-    "text": "21 December · Evening",
-    "x": 60,
-    "y": 150,
-    "size": 28
-   },
-   "claim": {
-    "lines": [
-     "Banks run over",
-     "₹3 trillion *short*",
-     "of cash"
-    ],
-    "x": 60,
-    "y": 222,
-    "w": 940,
-    "size": 96,
-    "ink": "type",
-    "emph": "accent_text"
-   },
-   "dek": {
-    "lines": [
-     "The RBI is asking how they will",
-     "repay big deposits coming due."
-    ],
-    "x": 60,
-    "y": 546,
-    "w": 940,
-    "size": 44,
-    "ink": "type"
-   },
-   "coverTest": {
-    "mode": "own",
-    "language": {
-     "medium": "Flat outlined editorial character illustration",
-     "kept": "The bookmark's everyday character, even outlines and calm flat fills",
-     "fresh": "A new banker, a new gesture, oversized tangerine pockets and a lilac field left empty for the words"
+  "options": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The turned-out pockets",
+      "idea": "A well-dressed banker pulls both trouser pockets inside out and finds them empty. It is the plainest picture of being short of cash, and it sets up the RBI's question about repayment.",
+      "beats": "Read the shortage, see the bright empty pockets, then learn that the RBI wants to know how the banks will repay.",
+      "alt": "Illustration of a worried banker in a violet suit holding out two huge, empty tangerine pocket linings against a plain lilac background.",
+      "art": {
+        "prompt": "Flat contemporary editorial illustration with clean even dark-violet outlines, simple rounded shapes and flat colour fills with very light paper grain. One stout middle-aged Indian banker, a fictional everyman with a neat moustache and round glasses, wears a deep violet suit and a small sea-teal tie. He faces us and looks down in worry as he pulls both trouser pockets completely inside out. The two empty pocket linings are comically oversized, wide soft sails of vivid tangerine cloth, stretching out to the left and right and together filling most of the picture's width. The figure is cropped at the knees by the bottom edge. The top of his head sits just below the middle of the frame, so the whole figure stays in the lower half. The entire upper half is plain, empty, flat pale lilac with nothing in it. No coins, no banknotes, no furniture, no other people. No text, no letters, no logos.",
+        "ref": [
+          "studio/editor-assets/evening-2026-12-21-v5/taste-20261128-191440-shots-43-01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 100%"
+      },
+      "label": {
+        "text": "21 December · Evening",
+        "x": 60,
+        "y": 150,
+        "size": 28,
+        "w": 352
+      },
+      "claim": {
+        "lines": [
+          "Banks run over",
+          "₹3 trillion *short*",
+          "of cash"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 940,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "The RBI is asking how they will",
+          "repay big deposits coming due."
+        ],
+        "x": 60,
+        "y": 546,
+        "w": 940,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Flat outlined editorial character illustration",
+          "kept": "The bookmark's everyday character, even outlines and calm flat fills",
+          "fresh": "A new banker, a new gesture, oversized tangerine pockets and a lilac field left empty for the words"
+        },
+        "artwork": {
+          "offered": [
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-13"
+          ],
+          "chose": null,
+          "why": "No offered picture shows a bank short of cash. The closest, the lone cloud in 20261130-173110-shots-03, could suggest scarce liquidity, but it needs explaining and leaves little clear sky for the claim.",
+          "taste": {
+            "from": "20261128-191440-shots-43",
+            "took": "Clean outlined figure drawing, flat colour and the humour of an ordinary person in an ordinary moment"
+          }
+        }
+      },
+      "motion": {
+        "action": "The two huge tangerine pocket linings slowly swell and settle where the banker holds them, like cloth in a light breeze, in one steady repeating cycle.",
+        "still": "The banker's face, body and feet, the lilac ground and all text fields stay still."
+      },
+      "echo": {
+        "element": "The banker with the tangerine pocket linings",
+        "s3": "He sits side-on at a table, one empty pocket hanging out, explaining himself to an RBI official."
+      }
     },
-    "artwork": {
-     "offered": [
-      "20261128-191440-shots-14",
-      "20261128-191440-shots-43",
-      "20261128-191440-shots-47",
-      "20261130-173110-shots-03",
-      "20261130-173110-shots-04",
-      "20261130-173110-shots-13"
-     ],
-     "chose": null,
-     "why": "No offered picture shows a bank short of cash. The closest, the lone cloud in 20261130-173110-shots-03, could suggest scarce liquidity, but it needs explaining and leaves little clear sky for the claim.",
-     "taste": {
-      "from": "20261128-191440-shots-43",
-      "took": "Clean outlined figure drawing, flat colour and the humour of an ordinary person in an ordinary moment"
-     }
+    {
+      "id": "c",
+      "kind": "wild",
+      "title": "The purse with nothing in it",
+      "idea": "Two hands hold a giant purse wide open towards us, and it is empty. The photograph asks the RBI's question without a word: where will the repayment come from?",
+      "beats": "Read who is asking and how much is due, look into the empty purse, then learn why the timing hurts.",
+      "alt": "Studio photograph of two hands holding a very large tangerine leather purse open to show its empty inside, against a pale aqua backdrop.",
+      "art": {
+        "prompt": "Real studio still-life photograph. Two adult Indian hands in deep violet suit cuffs enter from the lower left and lower right edges and hold one enormous, soft tangerine leather clasp purse wide open, tilted towards the camera so we look straight into its completely empty, smooth sea-teal fabric lining. The purse is oversized and fills most of the width of the lower half of the frame. Fine leather grain, a plain brushed metal frame, soft daylight from the left, a gentle shadow. The entire upper half is a plain, empty, seamless pale aqua backdrop with nothing in it. No coins, no banknotes, no faces, no table props. No text, no letters, no logos.",
+        "ref": [
+          "studio/editor-assets/evening-2026-12-21-v5/taste-20261130-173110-shots-04-01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 100%"
+      },
+      "label": {
+        "text": "21 December · Evening",
+        "x": 60,
+        "y": 150,
+        "size": 28,
+        "w": 352
+      },
+      "claim": {
+        "lines": [
+          "RBI *quizzes*",
+          "banks on ₹6.7",
+          "trillion due"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 940,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "Big deposits are ending just as",
+          "banks run short of cash."
+        ],
+        "x": 60,
+        "y": 546,
+        "w": 940,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Studio still-life photograph",
+          "kept": "One familiar object, shown large on a single flat colour field",
+          "fresh": "An empty purse held open by two hands, in tangerine and sea teal on aqua"
+        },
+        "artwork": {
+          "offered": [
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-13"
+          ],
+          "chose": null,
+          "why": "The wild option needs a real object that shows missing cash, and none of the offered pictures contains one.",
+          "taste": {
+            "from": "20261130-173110-shots-04",
+            "took": "A single everyday object, oversized and isolated on a clean colour field"
+          }
+        }
+      },
+      "motion": {
+        "action": "The two hands slowly tilt the big open purse a little to the left and back to the right, light sliding over the leather, in one steady repeating cycle.",
+        "still": "The aqua backdrop and all text fields stay still."
+      },
+      "echo": {
+        "element": "The tangerine purse",
+        "s3": "The purse stands open on a table between a banker's hands and an official's hands during a private talk."
+      }
     }
-   },
-   "motion": {
-    "action": "The two huge tangerine pocket linings slowly swell and settle where the banker holds them, like cloth in a light breeze, in one steady repeating cycle.",
-    "still": "The banker's face, body and feet, the lilac ground and all text fields stay still."
-   },
-   "echo": {
-    "element": "The banker with the tangerine pocket linings",
-    "s3": "He sits side-on at a table, one empty pocket hanging out, explaining himself to an RBI official."
-   }
-  },
-  {
-   "id": "c",
-   "kind": "wild",
-   "title": "The purse with nothing in it",
-   "idea": "Two hands hold a giant purse wide open towards us, and it is empty. The photograph asks the RBI's question without a word: where will the repayment come from?",
-   "beats": "Read who is asking and how much is due, look into the empty purse, then learn why the timing hurts.",
-   "alt": "Studio photograph of two hands holding a very large tangerine leather purse open to show its empty inside, against a pale aqua backdrop.",
-   "art": {
-    "prompt": "Real studio still-life photograph. Two adult Indian hands in deep violet suit cuffs enter from the lower left and lower right edges and hold one enormous, soft tangerine leather clasp purse wide open, tilted towards the camera so we look straight into its completely empty, smooth sea-teal fabric lining. The purse is oversized and fills most of the width of the lower half of the frame. Fine leather grain, a plain brushed metal frame, soft daylight from the left, a gentle shadow. The entire upper half is a plain, empty, seamless pale aqua backdrop with nothing in it. No coins, no banknotes, no faces, no table props. No text, no letters, no logos.",
-    "ref": [
-     "studio/artwork/bm-20261130-173110-shots-04/01.jpg"
-    ],
-    "size": "1280x1600",
-    "position": "50% 100%"
-   },
-   "label": {
-    "text": "21 December · Evening",
-    "x": 60,
-    "y": 150,
-    "size": 28
-   },
-   "claim": {
-    "lines": [
-     "RBI *quizzes*",
-     "banks on ₹6.7",
-     "trillion due"
-    ],
-    "x": 60,
-    "y": 222,
-    "w": 940,
-    "size": 96,
-    "ink": "type",
-    "emph": "accent_text"
-   },
-   "dek": {
-    "lines": [
-     "Big deposits are ending just as",
-     "banks run short of cash."
-    ],
-    "x": 60,
-    "y": 546,
-    "w": 940,
-    "size": 44,
-    "ink": "type"
-   },
-   "coverTest": {
-    "mode": "own",
-    "language": {
-     "medium": "Studio still-life photograph",
-     "kept": "One familiar object, shown large on a single flat colour field",
-     "fresh": "An empty purse held open by two hands, in tangerine and sea teal on aqua"
-    },
-    "artwork": {
-     "offered": [
-      "20261128-191440-shots-14",
-      "20261128-191440-shots-43",
-      "20261128-191440-shots-47",
-      "20261130-173110-shots-03",
-      "20261130-173110-shots-04",
-      "20261130-173110-shots-13"
-     ],
-     "chose": null,
-     "why": "The wild option needs a real object that shows missing cash, and none of the offered pictures contains one.",
-     "taste": {
-      "from": "20261130-173110-shots-04",
-      "took": "A single everyday object, oversized and isolated on a clean colour field"
-     }
-    }
-   },
-   "motion": {
-    "action": "The two hands slowly tilt the big open purse a little to the left and back to the right, light sliding over the leather, in one steady repeating cycle.",
-    "still": "The aqua backdrop and all text fields stay still."
-   },
-   "echo": {
-    "element": "The tangerine purse",
-    "s3": "The purse stands open on a table between a banker's hands and an official's hands during a private talk."
-   }
-  }
- ],
- "chosen": "a",
- "why": "Turned-out pockets say 'short of cash' at phone size, before the claim is read. The banker can also act out slide 3, where lenders explain themselves to the RBI, and the pocket cloth gives a large, simple movement clear of the words."
+  ],
+  "chosen": "a",
+  "why": "Turned-out pockets say 'short of cash' at phone size, before the claim is read. The banker can also act out slide 3, where lenders explain themselves to the RBI, and the pocket cloth gives a large, simple movement clear of the words."
 }

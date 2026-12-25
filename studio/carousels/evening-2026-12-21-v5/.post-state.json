@@ -1,0 +1,119 @@
+{
+ "counts": {
+  "full": 1
+ },
+ "decisions": [
+  {
+   "at": "2026-12-25T19:50:32+00:00",
+   "req": "build-20261226-002827-evening-2026-12-21-v5",
+   "attempt": "51837410829.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-25T19:51:31+00:00",
+   "req": "build-20261226-002827-evening-2026-12-21-v5",
+   "attempt": "51837410829.1",
+   "action": "full",
+   "slides": [],
+   "engine": "edc1521faa56",
+   "files": {
+    "01.mp4": "babd3a1b85e98acb11aa0ac2c112ff0e813759543831c5f7cf8aa9f87cc2da04",
+    "02.png": "167d4cbfc901838880ab4682648766fa10716570998d67bd0e74692be561f36f",
+    "03.png": "65233bd59b0103b57f0f568ddb3bcf34c6ea0192a49190e4857595aa90650304",
+    "04.png": "110fbb5604467f29ff5392da78d117cb8baf19d9e18cf15d3747520151ad65de",
+    "05.png": "32dc6b8b33dfd13b7c6c2eb354e3ca1bc121c8412aad50404caf2972d3dc7b2d",
+    "06.png": "e6a48fd10468cf7e643fdcf37b2db8845b464581f7797cb07e4ce150a61cd69d",
+    "07.png": "28104b1ebf5b0fc9047a04dc6317b2c5783dbace5c175e6d48851ceec9a12a7d",
+    "08.png": "3b9c45b2a3b94a2d2d0adf7c4955b7f7d5663741f02db9cbbfd801a5194a54d0"
+   },
+   "blocking": [
+    {
+     "id": "s5-copy-repeat",
+     "slide": 5,
+     "what": "14 and 28 days is told twice (slides [4, 5]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s4-copy-repeat",
+     "slide": 4,
+     "what": "two- or three-month is told twice (slides [4, 5]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s6-copy-repeat",
+     "slide": 6,
+     "what": "Tax outflows is told twice (slides [4, 6]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s2-copy-desk",
+     "slide": 2,
+     "what": "desk: Name certificates of deposit, explain them, and turn the fragment row into a clear one."
+    },
+    {
+     "id": "s4-copy-desk",
+     "slide": 4,
+     "what": "desk: Add the two-week period, explain repo and VRR, and remove points repeated on slides 5 and 6."
+    },
+    {
+     "id": "s5-copy-desk",
+     "slide": 5,
+     "what": "desk: Stop repeating the 14-day and 28-day terms already printed on slide 4. [say it without 14, 28: another slide already prints it]"
+    }
+   ]
+  }
+ ],
+ "rounds": [
+  {
+   "at": "2026-12-25T19:53:33+00:00",
+   "req": "build-20261226-002827-evening-2026-12-21-v5",
+   "attempt": "51837410829.1",
+   "stage": "review",
+   "fixed": [],
+   "open": [
+    {
+     "id": "s5-copy-repeat",
+     "slide": 5,
+     "what": "14 and 28 days is told twice (slides [4, 5]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s4-copy-repeat",
+     "slide": 4,
+     "what": "two- or three-month is told twice (slides [4, 5]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s6-copy-repeat",
+     "slide": 6,
+     "what": "Tax outflows is told twice (slides [4, 6]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s2-copy-desk",
+     "slide": 2,
+     "what": "desk: Name certificates of deposit, explain them, and turn the fragment row into a clear one."
+    },
+    {
+     "id": "s4-copy-desk",
+     "slide": 4,
+     "what": "desk: Add the two-week period, explain repo and VRR, and remove points repeated on slides 5 and 6."
+    },
+    {
+     "id": "s5-copy-desk",
+     "slide": 5,
+     "what": "desk: Stop repeating the 14-day and 28-day terms already printed on slide 4. [say it without 14, 28: another slide already prints it]"
+    }
+   ],
+   "asked": false,
+   "files": {
+    "01.mp4": "babd3a1b85e98acb11aa0ac2c112ff0e813759543831c5f7cf8aa9f87cc2da04",
+    "02.png": "167d4cbfc901838880ab4682648766fa10716570998d67bd0e74692be561f36f",
+    "03.png": "f15a62691fe26e7932be72b2e681bcb646d302f381225dbd499212e6c274798a",
+    "04.png": "110fbb5604467f29ff5392da78d117cb8baf19d9e18cf15d3747520151ad65de",
+    "05.png": "32dc6b8b33dfd13b7c6c2eb354e3ca1bc121c8412aad50404caf2972d3dc7b2d",
+    "06.png": "e6a48fd10468cf7e643fdcf37b2db8845b464581f7797cb07e4ce150a61cd69d",
+    "07.png": "28104b1ebf5b0fc9047a04dc6317b2c5783dbace5c175e6d48851ceec9a12a7d",
+    "08.png": "3b9c45b2a3b94a2d2d0adf7c4955b7f7d5663741f02db9cbbfd801a5194a54d0"
+   }
+  }
+ ]
+}

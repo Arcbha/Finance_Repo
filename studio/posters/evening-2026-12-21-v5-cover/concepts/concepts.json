@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The turned-out pockets",
+   "idea": "A well-dressed banker pulls both trouser pockets inside out and finds them empty. It is the plainest picture of being short of cash, and it sets up the RBI's question about repayment.",
+   "beats": "Read the shortage, see the bright empty pockets, then learn that the RBI wants to know how the banks will repay.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-21-v5-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2026-12-21-v5-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The purse with nothing in it",
+   "idea": "Two hands hold a giant purse wide open towards us, and it is empty. The photograph asks the RBI's question without a word: where will the repayment come from?",
+   "beats": "Read who is asking and how much is due, look into the empty purse, then learn why the timing hurts.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-21-v5-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2026-12-21-v5-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "Turned-out pockets say 'short of cash' at phone size, before the claim is read. The banker can also act out slide 3, where lenders explain themselves to the RBI, and the pocket cloth gives a large, simple movement clear of the words."
+}

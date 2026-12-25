@@ -768,6 +768,129 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-21-v5",
+   "kind": "carousel",
+   "title": "Banks run over ₹3 trillion short of cash",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2026-12-21-v5/01.mp4",
+     "poster": "studio/previews/carousels/evening-2026-12-21-v5/01.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v5/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v5/02.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v5/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v5/03.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v5/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v5/04.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v5/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v5/05.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v5/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v5/06.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v5/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v5/07.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v5/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v5/08.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v5/out/08.png"
+    }
+   ],
+   "caption": "When bulk deposits come due, where do banks get the money to repay them?",
+   "rendered": "2026-12-25T19:53:33Z",
+   "created": "2026-12-25T15:57:50Z",
+   "postDate": "2026-12-21",
+   "coverOptions": {
+    "poster": "evening-2026-12-21-v5-cover",
+    "chosen": "a",
+    "why": "Turned-out pockets say 'short of cash' at phone size, before the claim is read. The banker can also act out slide 3, where lenders explain themselves to the RBI, and the pocket cloth gives a large, simple movement clear of the words.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The turned-out pockets",
+      "idea": "A well-dressed banker pulls both trouser pockets inside out and finds them empty. It is the plainest picture of being short of cash, and it sets up the RBI's question about repayment.",
+      "beats": "Read the shortage, see the bright empty pockets, then learn that the RBI wants to know how the banks will repay.",
+      "src": "studio/posters/evening-2026-12-21-v5-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The purse with nothing in it",
+      "idea": "Two hands hold a giant purse wide open towards us, and it is empty. The photograph asks the RBI's question without a word: where will the repayment come from?",
+      "beats": "Read who is asking and how much is due, look into the empty purse, then learn why the timing hurts.",
+      "src": "studio/posters/evening-2026-12-21-v5-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "engine: the repair was taken back, it opened: ✗ Script rulebook",
+    "copy: slide 2: reader: “Certificates / maturing / Dec 21–Mar 31” — The headline says 'bank deposits' and the table says 'Certificates'. It never says these are certificates of deposit or what they are",
+    "copy: slide 2: reader: “Paying / bank treasuries” — The table row reads like a fragment. I had to work out that it means bank treasury teams are the ones repaying, and 'treasury' is not explained.",
+    "copy: slide 4: reader: “RBI lends nearly 5 trillion rupees” — It does not say when or over what period. It is also larger than the 3 trillion shortfall, and the slides do not explain how the two fit t",
+    "copy: slide 4: reader: “The loan terms explain why banks are asking for more time.” — No earlier slide said banks were asking for more time, so this is a jump.",
+    "copy: slide 4: reader: “Repo loans ran 14 and 28 days.” — 'Repo' is never explained.",
+    "copy: slide 5: reader: “Past VRR operations ran 14 and 28 days.” — 'VRR' is never expanded or explained. I had to guess it is the same as the repo loans on slide 4.",
+    "copy: slide 7: reader: “RBI plans to favour loans of varying lengths” — It is unclear what these loans are favoured over, or whether this means the two- to three-month loans that banks want.",
+    "copy: slide 7: reader: “bulk deposits come due” — 'Bulk deposits' is a new term. I cannot tell if these are the 'certificates' on slide 2.",
+    "copy: slide 7: reader: “VRRs of varying maturities will take priority over other tools as deposits mature.” — 'VRRs' is unexplained and the 'other tools' are never named.",
+    "copy: slide 5: 14 and 28 days is told twice (slides [4, 5]): remove it here and say something new from the slide's facts"
+   ],
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.6
+     }
+    },
+    "tokens": {
+     "input": 4,
+     "output": 4904,
+     "cache_read": 0,
+     "cache_write": 22303,
+     "total": 27211
+    },
+    "minutes": 0.6,
+    "failovers": 0,
+    "finished": "2026-12-25T19:51:24+00:00",
+    "kind": "evening",
+    "total_pct": 2.0,
+    "runs": 2
+   }
+  },
+  {
    "slug": "midday-2026-12-20-v3",
    "kind": "carousel",
    "title": "NSE crosses 14 crore investors",
@@ -1216,117 +1339,6 @@
    },
    "state": "ready",
    "issues": []
-  },
-  {
-   "slug": "evening-2026-12-21-v4",
-   "kind": "carousel",
-   "title": "Pernod Ricard India files for its IPO",
-   "theme": "",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v4/01.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v4/out/01.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v4/02.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v4/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v4/03.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v4/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v4/04.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v4/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v4/05.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v4/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v4/06.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v4/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v4/07.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v4/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v4/08.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v4/out/08.png"
-    }
-   ],
-   "caption": "Pernod Ricard India could see its shares go on sale without getting any of the money.",
-   "rendered": "2026-12-25T14:47:46Z",
-   "created": "2026-12-25T12:51:16Z",
-   "postDate": "2026-12-21",
-   "coverOptions": {
-    "poster": "evening-2026-12-21-v4-cover",
-    "chosen": "a",
-    "why": "Option a tells the most useful part of the story in one look: the seller holds the full glass and the business has the empty one. Option c explains only the confidential filing. Both claims state the filing rather than repeat the planner's question, because the house rule asks for what happened; the dek answers the question with the reported figure.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The full glass and the empty one",
-      "idea": "Two violet-sleeved hands hold an enormous tumbler of amber spirit. A tiny empty glass stands beside it. The seller holds the whole pour and the Indian business gets none.",
-      "beats": "Read the filing, see the giant full glass, then notice the small empty one.",
-      "src": "studio/posters/evening-2026-12-21-v4-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "Under the silk",
-      "idea": "A tall bottle stands hidden under amber silk. Its shape is obvious but its details are covered, like draft papers filed confidentially.",
-      "beats": "Read the claim down to 'confidentially', then meet the covered bottle that acts the word out.",
-      "src": "studio/posters/evening-2026-12-21-v4-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 1.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 1.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.7
-     }
-    },
-    "tokens": {
-     "input": 12,
-     "output": 5331,
-     "cache_read": 0,
-     "cache_write": 19599,
-     "total": 24942
-    },
-    "minutes": 0.7,
-    "failovers": 0,
-    "finished": "2026-12-25T14:48:00+00:00",
-    "kind": "evening",
-    "total_pct": 4.0,
-    "runs": 2
-   },
-   "state": "needs-repair",
-   "issues": [
-    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the words sit over the moving part"
-   ]
   },
   {
    "slug": "postmarket-2026-12-21-v2",
