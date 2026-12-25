@@ -2,16 +2,14 @@
 
 Plan: Archit's Account 1 brief (25 Dec 09:32 IST), on top of the Carousel Optimisation Plan (24 Dec). This file is the one backlog
 and the handoff. One editor: the "Optimise Sol, Sonnet and Opus usage" thread (primary); the midday thread ("Cut midday and
-evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-25 10:25 IST.
+evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-25 11:10 IST.
 
 ## Handoff (read first)
 
-- Main at adbb4432 (25 Dec 09:28 IST). Seedream works again since about 09:03 IST (BytePlus topped up).
-- Queue: postmarket-2026-12-21-v2 running (test 53, midday thread); midday-2026-12-17-v2 pending (test 54, midday thread);
-  premarket-2026-12-24-v2 from options (test 41 again, request build-20261225-093402).
-- Verified: no post has finished on the validation set. midday-2026-12-21-v2 is the only clean finish (662,840 tokens, 11 builds).
-- Open: B2 short second looks merged (PR 614), unmeasured; FE-1 integrity checks PR 617; B8 cover event check PR 618; B5 validation window not declared.
-- Queue after test 41: tests 55 (Vedanta Aluminium), 56 (post-market), 57 (gold loans), midday thread.
+- 25 Dec ~11:10 IST: main has PRs 620 (one-company %), 624 (Account 2 01–05), 626 (enrol stop), 627 (cover name, quarters), 628 (spend once).
+- Archit's 10:47 list: 1–3 with the leaks and midday threads (629 open: Vedanta parent name, quarters); 4, 5, 7 done (PR 628, rm-inbox 93).
+- Ledger now: a request's $ once (`counted_in` on the rest); attempts `fresh|rework|continuation` + `waited`; `first_pass` per attempt and post.
+- Before V1: PR 629 (leaks), PR 630 plan repeat (midday, E-310). Then test 41 from options, then V1 story 1. Count plan calls per post in V1.
 - Next command after any build: `python3 engine/run_report.py <build> --card` and `python3 engine/token_ledger.py <slug>`.
 
 ## Backlog (one tracker; claim before starting)
@@ -27,6 +25,8 @@ evening post costs") and the leaks thread ("Find the next token and call leaks")
 | B8 | P1 | this thread | Cover headline that tells no event | creative_director | gold loans: 3 Sonnet reviews refused "Manappuram Finance lends against a moving gold price" | test_cover_headline; 5 of 69 saved cover titles flagged, each a state or mood | PR 618 (E-244) | merge; first cover call shows no extra correction |
 | FE-2 | P0 | leaks thread | GIFT Nifty previous close stale | gift_nifty | previousClose 25,488.00 in every Groww reading 23 Dec 02:44 – 24 Dec 07:50 | a stale previous close is refused or re-taken; 24 Dec slide 2 % re-checked | sent 25 Dec 10:15 | leaks thread |
 | B7 | P2 | this thread | Step rows miss calls the receipts count | run_report, token_ledger | midday-2026-12-21-v2: receipts 662,840 vs step rows 542,875 (DeepSeek facts/slides not in rows; 3 Sonnet runs short by 23K, 13K, 17K) | receipts stay the source; rows only place tokens by stage | open | low: receipts are complete |
+| B9 | P0 | this thread | Spend counted on every continuation of one request (Archit item 4) | token_ledger, run_report | gold loans build-20261224-221946: $0.2028 × 6 = $1.22 shown, receipts $0.2026 once | test_token_ledger pays-once (fails on old main); 45 posts $25.62 → $23.62, tokens unchanged | merged (PR 628, E-247) | none |
+| B10 | P0 | this thread | Attempt kinds and first-pass acceptance as a KPI (items 5, 7) | token_ledger, rm-inbox app.js | none shown before | post-tokens.json kinds + first_pass; RM Inbox Tokens box | merged (PR 628, rm-inbox 93) | report first-pass per post in V1 |
 
 ## Validation window V1 (brief §5) — declared, not open yet
 
