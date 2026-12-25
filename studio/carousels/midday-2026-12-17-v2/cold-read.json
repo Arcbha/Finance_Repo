@@ -1,10 +1,10 @@
 {
-  "export": "8c72f1c598f76c1d232da5e2a1cbabb090ae2cde5b8b1091d66b166944d3764a",
+  "export": "d150731786dfa7051d3a7df80cc91739b0a194ee18db93d545805d3cb6a7d2c0",
   "reader": "sonnet",
-  "at": "2026-12-25T14:03:45+00:00",
-  "what": "JPMorgan lowered its rating on Manappuram Finance to Neutral, so it now expects the company to do about as well as its peers rather than beat them.",
-  "why": "JPMorgan sees slower growth prospects for the company, against a backdrop of expected weaker gold prices that could hurt gold lenders' growth, margins and repayments.",
-  "soWhat": "As an investor, I should be more cautious about expecting Manappuram Finance to outperform, and watch whether gold prices weaken and gold lenders can keep growing their loans.",
+  "at": "2026-12-25T14:56:28+00:00",
+  "what": "JPMorgan downgraded Manappuram Finance to Neutral, so it now expects the company to perform about in line with its peers instead of beating them.",
+  "why": "The slides say JPMorgan sees slower growth for the company, against a backdrop of expected weaker gold prices that could hurt gold lenders' growth, margins and repayments.",
+  "soWhat": "If I own or am considering Manappuram or other gold-loan shares, I should expect less upside and watch gold prices, loan growth and bad-loan costs.",
   "score": 5,
   "confusions": [],
   "repeats": [],
@@ -53,7 +53,7 @@
     "clearer": [],
     "voice": "PASS",
     "verdict": "PASS",
-    "why": "The date, company name and downgrade match F07, and the dek now explains what Neutral means."
+    "why": "Slide 1 matches F07, the date fits the edition, and the picture suits a gold-loan lender."
   },
   "freshness": {
     "elements": [
@@ -71,17 +71,14 @@
     "verdict": "PASS",
     "why": "The cushioned earring and photo-led bands read clearly differently from the recent illustrated and text-card posts."
   },
-  "motion": {
-    "review": "pass: The magenta cushion gently swells and settles, carrying the gold earring up and down, while text and backdrop stay still."
-  },
   "recheck": {
     "slides": [
       1
     ],
-    "first": "7dbe244be509990f"
+    "first": "8c72f1c598f76c1d"
   },
   "files": {
-    "01.mp4": "9f37df9c0544d21e22d9a59b9552ece873cce5d4a2fb7049799a5589e9dc3356",
+    "01.mp4": "3d6a41207fa3c3f72728648c8c4e83494fb9f8e7e039feedb5b52a8d344bed97",
     "02.png": "9fc1fcba800a332a8050cffcb139d17c8cf94696f62d181d57435562a1c75ccc",
     "03.png": "a224919d76647790e575d041b49e2ad0a1893d820c36cfc00f5bc1746178779e",
     "04.png": "13e36539a9a26a23dd594465beabb0b76564a5a15a215d868406ff12df893d6a",

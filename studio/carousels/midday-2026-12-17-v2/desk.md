@@ -121,3 +121,14 @@ Why: The date, company name and downgrade match F07, and the dek now explains wh
 Cold read: PASS
 Voice: PASS
 Verdict: PASS
+
+## Final · combined review (2026-12-25T14:56:32+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: d150731786dfa705
+
+
+Why: Slide 1 matches F07, the date fits the edition, and the picture suits a gold-loan lender.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS

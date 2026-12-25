@@ -603,15 +603,23 @@
  "recheck-37c8fa865a3fe1625ead": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T14:03:28+00:00",
   "req": "build-20261225-191933-midday-2026-12-17-v2",
-  "attempt": "51795932817.1",
+  "attempt": "51795932817.1"
+ },
+ "recheck-9ead46c01b12b6c29b58": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-25T14:56:13+00:00",
+  "req": "build-20261225-200026-midday-2026-12-17-v2",
+  "attempt": "51802288869.1",
   "reply": {
    "model": "sonnet",
    "results": [
-    "{\"what\": \"JPMorgan lowered its rating on Manappuram Finance to Neutral, so it now expects the company to do about as well as its peers rather than beat them.\", \"why\": \"JPMorgan sees slower growth prospects for the company, against a backdrop of expected weaker gold prices that could hurt gold lenders' growth, margins and repayments.\", \"soWhat\": \"As an investor, I should be more cautious about expecting Manappuram Finance to outperform, and watch whether gold prices weaken and gold lenders can keep growing their loans.\", \"confusions\": [], \"repeats\": [], \"score\": 5}",
-    "{\"desk\": {\"figures\": [], \"fixes\": [], \"clearer\": [], \"voice\": \"PASS\", \"verdict\": \"PASS\", \"why\": \"The date, company name and downgrade match F07, and the dek now explains what Neutral means.\"}, \"motion\": {\"review\": \"pass: The magenta cushion gently swells and settles, carrying the gold earring up and down, while text and backdrop stay still.\"}}"
+    "{\"what\": \"JPMorgan downgraded Manappuram Finance to Neutral, so it now expects the company to perform about in line with its peers instead of beating them.\", \"why\": \"The slides say JPMorgan sees slower growth for the company, against a backdrop of expected weaker gold prices that could hurt gold lenders' growth, margins and repayments.\", \"soWhat\": \"If I own or am considering Manappuram or other gold-loan shares, I should expect less upside and watch gold prices, loan growth and bad-loan costs.\", \"confusions\": [], \"repeats\": [], \"score\": 5}",
+    "{\"desk\": {\"figures\": [], \"fixes\": [], \"clearer\": [], \"slide3\": \"\", \"voice\": \"PASS\", \"verdict\": \"PASS\", \"why\": \"Slide 1 matches F07, the date fits the edition, and the picture suits a gold-loan lender.\"}}"
    ],
    "usage": [
     {
@@ -619,14 +627,14 @@
       {
        "tokens": {
         "input": 4,
-        "output": 1272,
+        "output": 1073,
         "cache_read": 0,
-        "cache_write": 7895,
-        "total": 9171
+        "cache_write": 6777,
+        "total": 7854
        },
        "turns": 2,
        "requests": 2,
-       "session_pct": 0.0,
+       "session_pct": 1.0,
        "minutes": 0.2,
        "account": "main",
        "outcome": "ok"

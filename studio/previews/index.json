@@ -768,6 +768,116 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-17-v2",
+   "kind": "carousel",
+   "title": "JPMorgan cuts rating on Manappuram Finance to Neutral",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-17-v2/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-17-v2/01.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v2/02.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v2/03.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v2/04.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v2/05.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v2/06.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v2/07.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v2/08.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v2/out/08.png"
+    }
+   ],
+   "caption": "Gold can bounce today and still leave gold-loan lenders with less room to recover their money.",
+   "rendered": "2026-12-25T14:56:09Z",
+   "created": "2026-12-24T13:32:08Z",
+   "postDate": "2026-12-17",
+   "coverOptions": {
+    "poster": "midday-2026-12-17-v2-cover",
+    "chosen": "c",
+    "why": "It shows the business at a glance: jewellery pledged, with a soft margin underneath. The same cushion explains slide 2's thinner buffer and slide 3's reprieve, its movement is one large simple swell, and the top of the frame is free for the claim.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The gold ribbon dance",
+      "idea": "A lender dances with a wide gold ribbon that will not hold still. She has loan money in one hand and the moving gold price in the other.",
+      "beats": "Read the company name, land on 'moving', then follow the gold ribbon down to the dancer keeping her balance.",
+      "src": "studio/posters/midday-2026-12-17-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Gold on a soft cushion",
+      "idea": "One oversized gold earring, the pledged jewellery, sits on a velvet cushion that keeps rising and sinking. The cushion is the lender's safety margin, and it moves with the gold price.",
+      "beats": "Read the company name, land on 'moving', then see the heavy gold pressing into the cushion that has to hold it.",
+      "src": "studio/posters/midday-2026-12-17-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.2
+     }
+    },
+    "tokens": {
+     "input": 4,
+     "output": 1272,
+     "cache_read": 0,
+     "cache_write": 7895,
+     "total": 9171
+    },
+    "minutes": 0.2,
+    "failovers": 0,
+    "finished": "2026-12-25T14:03:42+00:00",
+    "kind": "midday",
+    "total_pct": 8.0,
+    "runs": 8
+   },
+   "state": "ready",
+   "issues": []
+  },
+  {
    "slug": "evening-2026-12-21-v4",
    "kind": "carousel",
    "title": "Pernod Ricard India files for its IPO",
@@ -990,116 +1100,6 @@
     "fresh reader: slide 2: ‘Trigger Shares in index’ — I had to guess that this means the funds buy once the stock is added to a FTSE index. The ",
     "fresh reader: slide 5: ‘Small here means holding shares with a total face value of u’ — \"Face value\" is not explained, so a newcomer may take it to mean the market value of the s"
    ]
-  },
-  {
-   "slug": "midday-2026-12-17-v2",
-   "kind": "carousel",
-   "title": "JPMorgan cuts rating on Manappuram Finance to Neutral",
-   "theme": "",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "video",
-     "src": "studio/previews/carousels/midday-2026-12-17-v2/01.mp4",
-     "poster": "studio/previews/carousels/midday-2026-12-17-v2/01.jpg",
-     "full": "studio/carousels/midday-2026-12-17-v2/out/01.mp4"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-17-v2/02.jpg",
-     "full": "studio/carousels/midday-2026-12-17-v2/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-17-v2/03.jpg",
-     "full": "studio/carousels/midday-2026-12-17-v2/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-17-v2/04.jpg",
-     "full": "studio/carousels/midday-2026-12-17-v2/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-17-v2/05.jpg",
-     "full": "studio/carousels/midday-2026-12-17-v2/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-17-v2/06.jpg",
-     "full": "studio/carousels/midday-2026-12-17-v2/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-17-v2/07.jpg",
-     "full": "studio/carousels/midday-2026-12-17-v2/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-17-v2/08.jpg",
-     "full": "studio/carousels/midday-2026-12-17-v2/out/08.png"
-    }
-   ],
-   "caption": "Gold can bounce today and still leave gold-loan lenders with less room to recover their money.",
-   "rendered": "2026-12-25T14:03:27Z",
-   "created": "2026-12-24T13:32:08Z",
-   "postDate": "2026-12-17",
-   "coverOptions": {
-    "poster": "midday-2026-12-17-v2-cover",
-    "chosen": "c",
-    "why": "It shows the business at a glance: jewellery pledged, with a soft margin underneath. The same cushion explains slide 2's thinner buffer and slide 3's reprieve, its movement is one large simple swell, and the top of the frame is free for the claim.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The gold ribbon dance",
-      "idea": "A lender dances with a wide gold ribbon that will not hold still. She has loan money in one hand and the moving gold price in the other.",
-      "beats": "Read the company name, land on 'moving', then follow the gold ribbon down to the dancer keeping her balance.",
-      "src": "studio/posters/midday-2026-12-17-v2-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "Gold on a soft cushion",
-      "idea": "One oversized gold earring, the pledged jewellery, sits on a velvet cushion that keeps rising and sinking. The cushion is the lender's safety margin, and it moves with the gold price.",
-      "beats": "Read the company name, land on 'moving', then see the heavy gold pressing into the cushion that has to hold it.",
-      "src": "studio/posters/midday-2026-12-17-v2-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 0.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 0.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.2
-     }
-    },
-    "tokens": {
-     "input": 4,
-     "output": 1272,
-     "cache_read": 0,
-     "cache_write": 7895,
-     "total": 9171
-    },
-    "minutes": 0.2,
-    "failovers": 0,
-    "finished": "2026-12-25T14:03:42+00:00",
-    "kind": "midday",
-    "total_pct": 8.0,
-    "runs": 8
-   },
-   "state": "ready",
-   "issues": []
   },
   {
    "slug": "midday-2026-12-20-v2",
