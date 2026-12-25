@@ -6,7 +6,7 @@
   "DEFERRED": 4,
   "IMPLEMENTED": 7,
   "REVIEWED": 8,
-  "SUBMITTED": 1,
+  "SUBMITTED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -1447,6 +1447,36 @@
      "status": "REVIEWED",
      "at": "2026-12-25T19:59:58+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261225-the-length-correction-strips-the-explanations-that-the-first",
+   "title": "The length correction strips the explanations that the first draft had",
+   "area": "engine/slide_build.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-25T20:01:06+00:00",
+   "updated_at": "2026-12-25T20:01:06+00:00",
+   "revision": 1,
+   "key": "fac8ec19df648286",
+   "files": {
+    "benchmarks": [
+     "benchmarks/A2-20261225-the-length-correction-strips-the-explanations-that-the-first/second_round_losses.py",
+     "benchmarks/A2-20261225-the-length-correction-strips-the-explanations-that-the-first/unspelled_letters.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-25T20:01:06+00:00",
+     "by": "account-2"
     }
    ]
   },
