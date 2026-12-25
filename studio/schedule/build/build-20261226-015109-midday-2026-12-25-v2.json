@@ -5,9 +5,13 @@
   "by": "chat",
   "controller_test": true,
   "added": "2026-12-26T01:51:09+05:30",
-  "status": "running",
+  "status": "limited",
   "why": "RESERVE weekend test 4, attempt 1: Q2 of the rolling queue, SEBI's wider trading curbs.",
   "started": "2026-12-26T02:57:59+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "setup_failed": 1,
+  "retry_at": "2026-12-26T03:10:35+05:30",
+  "error": "The build machine's set-up failed before the studio started. Nothing was bought. Retry after 03:10 IST.",
+  "finished": "2026-12-26T03:10:35+05:30"
 }
