@@ -1,0 +1,553 @@
+diff --git a/engine/fact_pack.py b/engine/fact_pack.py
+index 11706bf..3c89295 100644
+--- a/engine/fact_pack.py
++++ b/engine/fact_pack.py
+@@ -823,9 +823,12 @@ def draft(slug, brief="", quotes=None, single_source=False, least=2):
+             brief += f"\n{q['name']} close {q['close']} on {q['date']}"
+     when = edition_clock.line(slug)
+     msg = (f"Edition: {slug}. {when and when + ' '}{brief}{clear_copy.FACT_RULES if clear else ''}\n\n{body}\n\nReturn the JSON object now.")
++    import step_result
+     import paid_calls                       # a crash between the answer and notes.md replays the saved answer
+-    r, key, _ = paid_calls.ask(folder(slug), "facts", "deepseek", [SYSTEM, msg], lambda: flash_agent.call(
++    r, key, reused = paid_calls.ask(folder(slug), "facts", "deepseek", [SYSTEM, msg], lambda: flash_agent.call(
+         [{"role": "user", "content": msg}], SYSTEM, max_tokens=6000, draft_only=True, think=False))
++    if not reused:
++        step_result.deepseek_call(slug, "facts", r.get("usage"))
+     text = json.dumps({"facts": facts_in("".join(b.get("text", "") for b in r.get("content") or [] if b.get("type") == "text"))}, ensure_ascii=False)
+     m = re.search(r"\{.*\}", text, re.S)
+     data = json.loads(m.group(0)) if m else {}
+@@ -901,6 +904,7 @@ def supplement(slug, links, rows, single_source):
+     earlier row changes. → all rows (unchanged when nothing could be read)"""
+     import flash_agent
+     import paid_calls
++    import step_result
+     d = folder(slug)
+     reg_f = d / "sources.json"
+     before = json.loads(reg_f.read_text())
+@@ -918,8 +922,10 @@ def supplement(slug, links, rows, single_source):
+     msg = (f"Edition: {slug}. These stories are already covered, do not repeat them: {known or 'none'}. Give one or two facts for each "
+            "article below, each a different story." + (clear_copy.FACT_RULES if clear else "") + "\n\n" + "\n\n".join(f"=== {k} ===\n{cut(t)}" for k, t in new.items())
+            + "\n\nReturn the JSON object now.")
+-    r, key, _ = paid_calls.ask(d, "facts-reserve", "deepseek", [SYSTEM, msg], lambda: flash_agent.call(
++    r, key, reused = paid_calls.ask(d, "facts-reserve", "deepseek", [SYSTEM, msg], lambda: flash_agent.call(
+         [{"role": "user", "content": msg}], SYSTEM, max_tokens=3000, draft_only=True, think=False))
++    if not reused:
++        step_result.deepseek_call(slug, "facts-reserve", r.get("usage"))
+     got = facts_in("".join(b.get("text", "") for b in r.get("content") or [] if b.get("type") == "text"))
+     paid_calls.settle(d, [key], bool(got))
+     top = max([int(re.sub(r"\D", "", x["id"]) or 0) for x in rows], default=0)
+diff --git a/engine/planner_studio_run.sh b/engine/planner_studio_run.sh
+index fc27888..14d4a2c 100644
+--- a/engine/planner_studio_run.sh
++++ b/engine/planner_studio_run.sh
+@@ -122,6 +122,7 @@ for _ in 1 2 3 4 5; do
+   sleep 2
+ done
+ [ -n "$ok" ] || unavailable "DeepSeek Flash did not answer (HTTP ${code:-none})"
++[ "$workers" = claude ] || [ -z "${SLUG:-}" ] || python3 engine/step_result.py start-up "$SLUG" "$tmp/preflight.json" || true
+ 
+ fi
+ 
+diff --git a/engine/repair_round.py b/engine/repair_round.py
+index f9cc652..b899fc3 100644
+--- a/engine/repair_round.py
++++ b/engine/repair_round.py
+@@ -1035,13 +1035,8 @@ def send(message):
+ 
+ def book(d, name, usage):
+     """the call in the post's step ledger: test 18's was billed and in no stage record"""
+-    import step_result as sr
+-    n_in, n_out = (int(usage.get(k) or 0) for k in ("input_tokens", "output_tokens"))
+-    try:
+-        sr.record(Path(d).name, sr.StepResult(name, "done", purpose="repair", calls=[
+-            sr.call("deepseek", name, purpose="repair", tokens=n_in + n_out or None, detail={"input": n_in, "output": n_out})]))
+-    except (OSError, ValueError) as exc:
+-        print(f"(step row not written: {exc})", file=sys.stderr)
++    import step_result
++    step_result.deepseek_call(Path(d).name, name, usage, purpose="repair")
+ 
+ 
+ TOO_LONG = re.compile(r"\d+ words (?:on the slide|exceed)|the headline names nothing a reader can check")
+diff --git a/engine/run_report.py b/engine/run_report.py
+index d564aef..ec8bd0b 100644
+--- a/engine/run_report.py
++++ b/engine/run_report.py
+@@ -151,7 +151,7 @@ def report(name, root=HERE):
+             else:
+                 codex_unread += 1
+         elif model == "deepseek":
+-            deepseek(cell, m, d, run, began, receipt.get("at"), span)
++            deepseek(cell, m, d, run, began, receipt.get("at"), span, booked(root, slug, name))
+         else:
+             stage = {"slide": "art", "cover": "options"}.get(role) if model == "seedream" else ROLES.get(role)
+             take(cell(stage or f"other: {role or model}", model), m)
+@@ -213,11 +213,28 @@ def reconcile(name, root=HERE):
+                 continue
+             model = str(c.get("model") or c.get("provider") or "?").replace("claude-", "")
+             count(logged, next((x for x in ("seedream", "seedance") if x in model), model))
++    mine = booked(root, slug, name if name.startswith(f"{run}:") else run)
++    if mine:                                           # its rows hold every DeepSeek request: nothing to add
++        return compared(metered, logged, probed and "start-up" not in {s for s, _ in mine})
+     count(logged, "deepseek", sum(1 for c in post_cost.rj(d / ".paid-calls.json", {}).values()
+                                   if c.get("req") == run and inside(c.get("at"), span) and c.get("provider") == "deepseek" and str(c.get("step")).startswith("facts")))
+     for r in jsonl(d / "stages.jsonl"):
+         if r.get("stage") == "slide-build" and r.get("at") and began and receipt.get("at") and clock(began) <= clock(r["at"]) <= clock(receipt["at"]):
+             count(logged, "deepseek", int(r.get("calls") or 0))
++    return compared(metered, logged, probed)
++
++
++DEEPSEEK_STEPS = {"facts": "facts", "slides": "slides", "repair": "repair", "start": "readiness"}      # step name up to its first "-"
++
++
++def booked(root, slug, name):
++    """[(step, call)] of the DeepSeek requests this build wrote with everything the provider counted (step_result.deepseek_call). [] for
++    a build from before: its facts, slide words and cached input are pieced together from the saved answers and stages.jsonl"""
++    return [(r["step"], c) for r in rows_of(root, slug, name) for c in r.get("calls") or []
++            if c.get("provider") == "deepseek" and "cache_read" in (c.get("detail") or {})]
++
++
++def compared(metered, logged, probed):
+     out = []
+     for k in sorted({k for b in (metered, logged) for k, v in b.items() if v}):
+         a, b = metered.get(k, 0), logged.get(k, 0)
+@@ -229,7 +246,7 @@ def reconcile(name, root=HERE):
+     return " · ".join(out)
+ 
+ 
+-def deepseek(cell, m, d, run, start, end, span=(None, None)):
++def deepseek(cell, m, d, run, start, end, span=(None, None), rows=()):
+     """the receipt has one DeepSeek row for the whole run: tool-using workers are read off per_stage, facts off its kept reply,
+     the slide words off stages.jsonl. What is left goes to the stage whose own record is missing."""
+     import edition_budget
+@@ -252,6 +269,14 @@ def deepseek(cell, m, d, run, start, end, span=(None, None)):
+             give(f"worker: {s.get('stage') or '?'}", {"requests": int(s.get("requests_attempted") or s.get("turns") or 0),
+                  "input": int(s.get("input") or 0), "cached": int(s.get("cache_read") or 0), "output": int(s.get("output") or 0)},
+                  1, int(s.get("tools") or 0))
++    if rows:                                           # every request has its own row: nothing to work out
++        for step, c in rows:
++            u = c["detail"]
++            give(DEEPSEEK_STEPS.get(step.split("-")[0], step), {"requests": int(c.get("requests") or 1), "cached": int(u.get("cache_read") or 0),
++                 "input": int(u.get("input") or 0) + int(u.get("cache_write") or 0), "output": int(u.get("output") or 0)}, 1)
++        if any(left.values()):
++            give("no step row", dict(left), left["requests"])
++        return
+     known = set()
+     for c in post_cost.rj(d / ".paid-calls.json", {}).values():
+         if c.get("req") == run and inside(c.get("at"), span) and c.get("provider") == "deepseek" and str(c.get("step")).startswith("facts"):
+diff --git a/engine/slide_build.py b/engine/slide_build.py
+index af3833e..9206aa1 100644
+--- a/engine/slide_build.py
++++ b/engine/slide_build.py
+@@ -35,6 +35,7 @@ import event_words  # noqa: E402
+ import early_checks  # noqa: E402
+ import paid_calls  # noqa: E402
+ import post_budget  # noqa: E402
++import step_result  # noqa: E402
+ 
+ BLOCKS = ("rows", "numbered", "bullets", "para")
+ FIELDS = ("layout", "kicker", "heading", "dek", "block", "rows", "items", "bullets", "copy", "picture", "art", "motif")
+@@ -1159,6 +1160,8 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
+         else:
+             (answer, u), key, reused = paid_calls.ask(folder(slug), "slides", "deepseek", [SYSTEM, msg], lambda: list(ask(msg)))
+             keys.append(key)
++            if not reused:
++                step_result.deepseek_call(slug, "slides-again" if rnd else "slides", u)
+         calls, u = (calls, {}) if reused else (calls + 1, u)
+         used["input"] += int(u.get("input_tokens") or 0)
+         used["output"] += int(u.get("output_tokens") or 0)
+diff --git a/engine/step_gaps.py b/engine/step_gaps.py
+new file mode 100644
+index 0000000..a50ab5f
+--- /dev/null
++++ b/engine/step_gaps.py
+@@ -0,0 +1,203 @@
++#!/usr/bin/env python3
++"""engine/step_gaps.py <build run id | slug> [--root DIR] [--json] — what the providers metered against the step rows, token by token:
++every receipt measurement with no matching row in steps.jsonl, and why (A1-20261225, "step rows miss model calls that the receipts count").
++
++A slug = every build of that post. Receipts stay the only source for totals and dollars; nothing here is added to them. No model is asked.
++A gap whose reason starts with "unexplained" is the one to look at: every other reason names a call that is known and where it was seen.
++"""
++import json
++import re
++import sys
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(HERE / "engine"))
++import post_cost  # noqa: E402
++import run_report  # noqa: E402
++
++MEDIA = ("seedream", "seedance", "codex-account")
++KINDS = ("requests", "input", "cached", "output")
++SAID = re.compile(r"1 DeepSeek call \((\d+) in, (\d+) out\)")                 # fact_pack.py's own line, kept when the stage failed
++
++
++def usage_of(call, left):
++    """a DeepSeek step-row call as {requests, input, cached, output}. A row with only a total (the flow chart's words) takes it from what
++    is left, kind by kind: the sum is right, the split is the receipt's to tell"""
++    d = call.get("detail") or {}
++    if not d and call.get("tokens"):
++        got, n = {"requests": int(call.get("requests") or 1)}, int(call["tokens"])
++        for k in ("cached", "output", "input"):
++            got[k] = min(n, left[k])
++            n -= got[k]
++        return {**got, "input": got["input"] + n}
++    return {"requests": int(call.get("requests") or 1), "input": int(d.get("input") or 0) + int(d.get("cache_write") or 0),
++            "cached": int(d.get("cache_read") or 0), "output": int(d.get("output") or 0)}
++
++
++def paired(metered, rows):
++    """Claude and Codex: one measurement is one call. → [(measurement, reason)] for those no row matches by its tokens"""
++    left, out = list(rows), []
++    for m in metered:
++        same = next((c for c in left if c.get("tokens") == m["tokens"]), None)
++        if same is not None:
++            left.remove(same)
++        else:
++            out.append(m)
++    said = []
++    for m in out:
++        blank = next((c for c in left if not c.get("tokens")), None)
++        if blank is not None:
++            left.remove(blank)
++            said.append((m, f"its {blank.get('role') or 'step'} row was written without tokens"))
++        elif m.get("role") == "planner":
++            said.append((m, "an agent steered this build: its own session writes no step row"))
++        else:
++            said.append((m, "unexplained: no step row for this call"))
++    return said
++
++
++def workers(m, rows, saved, stages, ran, broke, errors):
++    """DeepSeek: the receipt has one measurement for the whole build. What its rows hold is taken off, then every other record that names
++    a call, then what those records leave out. → [(tokens, requests, reason)]"""
++    d = m.get("detail") or {}
++    left = {"requests": int(m.get("requests") or 0), "input": int(d.get("input") or 0) + int(d.get("cache_write") or 0),
++            "cached": int(d.get("cache_read") or 0), "output": int(d.get("output") or 0)}
++    out, seen, loose = [], set(), False          # loose: a record without the cached input was used, so cached input is left over
++
++    def off(got):
++        """take a record off what is left; False when the receipt has no room for it (it belongs to another build)"""
++        if any(got[k] > left[k] for k in KINDS):
++            return False
++        for k in KINDS:
++            left[k] -= got[k]
++        return True
++
++    def name(got, reason):
++        if off(got):
++            out.append((got["input"] + got["cached"] + got["output"], got["requests"], reason))
++            return True
++        return False
++    whole = [x for x in rows if not x[1].get("detail")]
++    for step, c in [x for x in rows if x[1].get("detail")]:
++        if off(usage_of(c, left)):
++            seen.add(step.split("-")[0])
++            loose = loose or "cache_read" not in c["detail"]
++    for s in m.get("per_stage") or []:
++        if isinstance(s, dict):
++            name({"requests": int(s.get("requests_attempted") or s.get("turns") or 0), "input": int(s.get("input") or 0),
++                  "cached": int(s.get("cache_read") or 0), "output": int(s.get("output") or 0)},
++                 f"worker stage {s.get('stage') or '?'}: kept in the receipt and stages.jsonl, no step row")
++    for step, c in whole:                        # after the records that know their split
++        if off(usage_of(c, left)):
++            seen.add(step.split("-")[0])
++    for c in saved:
++        step = str(c.get("step"))
++        reply = c.get("reply") or c.get("refused_reply")
++        u = reply.get("usage") if isinstance(reply, dict) else None
++        if u and step.startswith("facts") and "facts" not in seen and name(
++                {"requests": 1, "input": int(u.get("input_tokens") or 0) + int(u.get("cache_creation_input_tokens") or 0),
++                 "cached": int(u.get("cache_read_input_tokens") or 0), "output": int(u.get("output_tokens") or 0)},
++                f"{step}: the stage wrote no step row (seen in its saved answer)"):
++            seen.add("facts-saved")
++    if "slides" not in seen:
++        for r in stages:
++            if r.get("stage") == "slide-build" and int(r.get("calls") or 0) and name(
++                    {"requests": int(r["calls"]), "input": int(r.get("input") or 0), "cached": 0, "output": int(r.get("output") or 0)},
++                    "slide words: the stage wrote no step row (seen in stages.jsonl)"):
++                loose = True
++    if not {"facts", "facts-saved"} & seen:
++        for e in errors:
++            if (x := SAID.search(e)) and name({"requests": 1, "input": int(x[1]), "cached": 0, "output": int(x[2])},
++                                              "facts: the stage failed and wrote no step row (seen in its error line)"):
++                loose = True
++                seen.add("facts-saved")
++    new = left["input"] + left["output"]
++    if left["requests"] == 1 and ("readiness" in ran or not ran) and "start" not in seen and 0 < new <= 60 and (loose or not left["cached"]):
++        name({**left, "cached": 0}, "the start-up question, asked before the first stage")
++    if left["cached"] and loose and not (left["requests"] or left["input"] or left["output"]):
++        name(dict(left), "cached input of the calls above and of the repairs, which those records leave out")
++    if left["requests"] in (1, 2) and "facts" in ran and not {"facts", "facts-saved"} & seen:
++        name(dict(left), "facts: no step row and its saved answer was replaced by a later build"
++             + (", with the start-up question" if left["requests"] == 2 else "") + (", and cached input of the other calls" if loose and left["cached"] else ""))
++    if left["requests"] and "slides" in broke and "slides" not in seen:
++        name(dict(left), "slide words: the stage crashed before it wrote any record")
++    if any(left.values()):
++        name(dict(left), "unexplained: no record names this call")
++    return out
++
++
++def gaps(key, receipt, root=HERE):
++    """one build → {run, slug, receipt tokens, tokens in step rows, gaps: [{model, tokens, requests, reason}]}"""
++    run = key.rsplit(":", 1)[0]
++    slug = run_report.post_of(run, receipt, root)
++    d, span = root / "studio/carousels" / slug, run_report.window(root, key)
++    if (root / "studio/flowviz" / slug).is_dir():                       # the daily flow chart keeps its rows in its own folder
++        d = root / "studio/flowviz" / slug
++    rows = [r for r in run_report.jsonl(d / "steps.jsonl") if r.get("run") == run and run_report.inside(r.get("at"), span)]
++    calls = [(r["step"], c) for r in rows for c in r.get("calls") or [] if not str(r["step"]).startswith("controller:")]
++    model = lambda c: "deepseek" if c.get("provider") == "deepseek" else str(c.get("model") or c.get("provider") or "?").replace("claude-", "")  # noqa: E731
++    req = post_cost.rj(root / "studio/schedule/build" / f"{run}.json", {})
++    began = span[0].isoformat() if span[0] else req.get("added" if span[1] else "started")
++    clock = run_report.clock
++    stages = [r for r in run_report.jsonl(d / "stages.jsonl") if r.get("at") and began and receipt.get("at")
++              and clock(began) <= clock(r["at"]) <= clock(receipt["at"])]
++    saved = [c for c in post_cost.rj(d / ".paid-calls.json", {}).values()
++             if c.get("req") == run and c.get("provider") == "deepseek" and run_report.inside(c.get("at"), span)]
++    ran = {r["step"].split(":", 1)[1] for r in rows if str(r["step"]).startswith("controller:")}
++    broke = {r["step"].split(":", 1)[1] for r in rows if str(r["step"]).startswith("controller:") and r.get("status") == "failed"}
++    errors = [" ".join([str(r.get("error") or ""), *map(str, r.get("problems") or [])]) for r in rows if r["step"] == "controller:facts"]
++    found, by, total = [], {}, 0
++    for m in receipt.get("measurements") or []:
++        name = str(m.get("model"))
++        if name in MEDIA or (m.get("tokens") is None and not m.get("requests")):
++            continue
++        if m.get("tokens") is None:
++            found.append({"model": name, "tokens": None, "requests": m.get("requests"), "reason": "the provider's own reading is missing"})
++            continue
++        total += int(m["tokens"])
++        if name == "deepseek":
++            found += [{"model": name, "tokens": t, "requests": n, "reason": why} for t, n, why in
++                      workers(m, [(s, c) for s, c in calls if model(c) == name], saved, stages, ran, broke, errors)]
++        else:
++            by.setdefault(name, []).append(m)
++    for name, ms in by.items():
++        found += [{"model": name, "tokens": m["tokens"], "requests": 1, "reason": why}
++                  for m, why in paired(ms, [c for _, c in calls if model(c) == name])]
++    missing = sum(g["tokens"] or 0 for g in found)
++    return {"run": key, "slug": slug, "at": receipt.get("at"), "receipt": total, "in_rows": total - missing, "gaps": found,
++            "unexplained": sum(g["tokens"] or 0 for g in found if g["reason"].startswith("unexplained"))}
++
++
++def every(name, root=HERE):
++    """the builds a name stands for: one attempt, one request's attempts, or every build of a post"""
++    post_cost.ROOT = root
++    runs = post_cost.receipts()
++    keys = [k for k, r in runs.items() if name in (k, k.rsplit(":", 1)[0]) or run_report.post_of(k.rsplit(":", 1)[0], r, root) == name]
++    return [gaps(k, runs[k], root) for k in sorted(keys, key=lambda k: str(runs[k].get("at", "")))]
++
++
++def lines(got):
++    out = []
++    for g in got:
++        out.append(f"{g['run']}: receipt {g['receipt']:,} · in step rows {g['in_rows']:,} · missing {g['receipt'] - g['in_rows']:,}")
++        out += [f"  {x['model']} {'?' if x['tokens'] is None else format(x['tokens'], ',')} ({x['requests']} request(s)): {x['reason']}" for x in g["gaps"]]
++    total, held, odd = (sum(g[k] for g in got) for k in ("receipt", "in_rows", "unexplained"))
++    return out + [f"{len(got)} build(s): receipt {total:,} · in step rows {held:,} · missing {total - held:,}, of which unexplained {odd:,}"]
++
++
++def main(argv):
++    args, root = [a for a in argv[1:] if a != "--json"], HERE
++    if "--root" in args:
++        i = args.index("--root")
++        root = Path(args[i + 1]).resolve()
++        del args[i:i + 2]
++    if len(args) != 1:
++        sys.exit(__doc__)
++    got = every(args[0], root)
++    if not got:
++        sys.exit(f"no receipt for {args[0]}")
++    print(json.dumps(got, indent=1) if "--json" in argv else "\n".join(lines(got)))
++
++
++if __name__ == "__main__":
++    main(sys.argv)
+diff --git a/engine/step_result.py b/engine/step_result.py
+index b4b19e6..820f13e 100644
+--- a/engine/step_result.py
++++ b/engine/step_result.py
+@@ -107,6 +107,20 @@ def call(provider, role, *, model="", purpose="production", tokens=None, session
+     return row
+ 
+ 
++def deepseek_call(slug, step, usage, purpose="production"):
++    """one answered DeepSeek request, in the post's own rows with everything the provider counted. Facts, slide words and the start-up
++    question wrote none and a repair's left the cached input out: on 25 Dec 2026 the rows held 18,112 of the 118,504 tokens paid for.
++    Call it only for an answer that came now, never for a saved one. A row that can't be written never stops the build."""
++    usage = usage if isinstance(usage, dict) else {}
++    d = {k: int(usage.get(f) or 0) for k, f in (("input", "input_tokens"), ("cache_read", "cache_read_input_tokens"),
++                                                ("cache_write", "cache_creation_input_tokens"), ("output", "output_tokens"))}
++    try:
++        return record(slug, StepResult(step, "done", purpose=purpose, calls=[
++            call("deepseek", step, purpose=purpose, tokens=sum(d.values()) or None, detail=d, requests=1)]))
++    except (OSError, ValueError) as exc:
++        print(f"(step row not written: {exc})", file=sys.stderr)
++
++
+ def claude_calls(log_rows, role, purpose="production"):
+     """creative_director / editorial_coordinator log rows → call rows (tokens and session % from claude_cost attempts)"""
+     out = []
+@@ -315,6 +329,12 @@ def scorecard_lines(slug, run=None):
+ 
+ 
+ if __name__ == "__main__":
++    if len(sys.argv) == 4 and sys.argv[1] == "start-up":       # planner_studio_run.sh: DeepSeek's reply to the start-up question
++        try:
++            deepseek_call(sys.argv[2], "start-up", json.loads(Path(sys.argv[3]).read_text()).get("usage"))
++        except (OSError, ValueError, AttributeError) as exc:
++            print(f"(start-up row not written: {exc})", file=sys.stderr)
++        sys.exit(0)
+     if len(sys.argv) != 2:
+         sys.exit(__doc__)
+     print("\n".join(report(sys.argv[1]) + [""] + scorecard_lines(sys.argv[1])))
+diff --git a/engine/test_slide_build.py b/engine/test_slide_build.py
+index 4d0d516..d29d7ac 100644
+--- a/engine/test_slide_build.py
++++ b/engine/test_slide_build.py
+@@ -117,14 +117,15 @@ class SlideBuild(unittest.TestCase):
+                         "3": good(3, "split-vertical", "Micron fell 12% after the close.")}, {"input_tokens": 10}
+             return {"3": good(3, "split-vertical", "Micron fell about 8% after the close on 17 Dec.")}, {"output_tokens": 5}
+ 
+-        orig = slide_build.ask
+-        slide_build.ask = fake
++        orig, book, booked = slide_build.ask, slide_build.step_result.deepseek_call, []
++        slide_build.ask, slide_build.step_result.deepseek_call = fake, lambda slug, step, usage: booked.append((step, usage))
+         try:
+             code = slide_build.plan(SLUG)
+         finally:
+-            slide_build.ask = orig
++            slide_build.ask, slide_build.step_result.deepseek_call = orig, book
+         self.assertEqual(code, 0)
+         self.assertEqual(asked, [[2, 3], [3]])
++        self.assertEqual(booked, [("slides", {"input_tokens": 10}), ("slides-again", {"output_tokens": 5})])     # one step row per request
+         spec = json.loads((self.d / "carousel.json").read_text())
+         self.assertEqual(spec["slides"][2]["heading"], "Micron fell about 8% after the close on 17 Dec.")
+         self.assertEqual(spec["slides"][0], self.spec["slides"][0])          # the cover is never touched
+diff --git a/engine/test_step_gaps.py b/engine/test_step_gaps.py
+new file mode 100644
+index 0000000..ae4a3d7
+--- /dev/null
++++ b/engine/test_step_gaps.py
+@@ -0,0 +1,120 @@
++"""Every DeepSeek request a build paid for has its own step row, nothing is counted twice, and what older builds missed is named."""
++import json
++import sys
++from pathlib import Path
++
++import pytest
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++import post_cost  # noqa: E402
++import run_report  # noqa: E402
++import step_gaps  # noqa: E402
++import step_result  # noqa: E402
++import token_ledger  # noqa: E402
++
++RUN, SLUG = "build-1-premarket-2099-01-04", "premarket-2099-01-04"
++FACTS = {"input_tokens": 50, "cache_read_input_tokens": 700, "output_tokens": 20}
++WORDS = {"input_tokens": 250, "cache_read_input_tokens": 100, "output_tokens": 80}
++FIX = {"input_tokens": 30, "cache_read_input_tokens": 60, "output_tokens": 10}
++HELLO = {"input_tokens": 31, "output_tokens": 8}
++
++
++@pytest.fixture
++def post(tmp_path, monkeypatch):
++    monkeypatch.setattr(post_cost, "ROOT", post_cost.ROOT)
++    monkeypatch.setattr(step_result, "ROOT", tmp_path)
++    monkeypatch.setenv("REQ", RUN)
++    d = tmp_path / "studio/carousels" / SLUG
++    d.mkdir(parents=True)
++    (tmp_path / "studio/schedule/build").mkdir(parents=True)
++    (tmp_path / "studio/schedule/build" / f"{RUN}.json").write_text(json.dumps({"slug": SLUG, "started": "2000-01-04T01:00:00+00:00"}))
++    used = [FACTS, WORDS, FIX, HELLO]
++    n = lambda k: sum(u.get(k, 0) for u in used)  # noqa: E731
++    detail = {"input": n("input_tokens"), "cache_read": n("cache_read_input_tokens"), "cache_write": 0, "output": n("output_tokens")}
++    (tmp_path / "studio/carousel-usage.json").write_text(json.dumps({"runs": {f"{RUN}:1": {
++        "slug": SLUG, "status": "failed", "at": "2099-01-04T01:10:00+00:00", "measurements": [
++            {"model": "deepseek", "requests": 4, "tokens": sum(detail.values()), "spend": 0.0, "detail": detail, "per_stage": []}]}}}))
++    (d / "steps.jsonl").write_text("".join(json.dumps({"at": "2099-01-04T01:01:00Z", "run": RUN, "step": f"controller:{s}", "status": "done"}) + "\n"
++                                           for s in ("readiness", "facts", "slides")))
++    (d / "stages.jsonl").write_text("".join(json.dumps({"at": "2099-01-04T01:03:00Z", "stage": s, "calls": 1, "input": u["input_tokens"],
++                                                        "output": u["output_tokens"]}) + "\n" for s, u in (("slide-build", WORDS), ("repair-round", FIX))))
++    (d / ".paid-calls.json").write_text(json.dumps({"a": {"step": "facts", "provider": "deepseek", "req": RUN, "at": "2099-01-04T01:01:00Z",
++                                                          "status": "answered", "reply": {"usage": FACTS}}}))
++    return tmp_path
++
++
++def write_all():
++    for step, u in (("start-up", HELLO), ("facts", FACTS), ("slides", WORDS)):
++        step_result.deepseek_call(SLUG, step, u)
++    step_result.deepseek_call(SLUG, "repair-round", FIX, purpose="repair")
++
++
++def test_with_every_row_written_nothing_is_missing_and_nothing_counts_twice(post):
++    write_all()
++    g, = step_gaps.every(SLUG, post)
++    assert g["gaps"] == [] and g["receipt"] == g["in_rows"] == 1339
++    assert run_report.reconcile(RUN, post) == "deepseek 4 = 4"               # the saved answer and stages.jsonl are not added on top
++    st = run_report.report(RUN, post)["stages"]
++    got = {s: sum(st[s]["models"]["deepseek"][k] for k in ("input", "cached", "output")) for s in ("readiness", "facts", "slides", "repair")}
++    assert got == {"readiness": 39, "facts": 770, "slides": 430, "repair": 100} and "no step row" not in st
++    a = token_ledger.attempt(f"{RUN}:1", post_cost.receipts()[f"{RUN}:1"], post)
++    assert a["tokens"] == 1339 == sum(n for by in a["stages"].values() for n in by.values()) and a["repair_tokens"] == 100
++
++
++def test_an_older_build_names_every_missing_token(post):
++    g, = step_gaps.every(RUN, post)
++    why = {x["reason"].split(":")[0].split(",")[0]: x["tokens"] for x in g["gaps"]}
++    assert g["in_rows"] == 0 and sum(why.values()) == 1339
++    assert why["facts"] == 770 and why["slide words"] == 330
++
++
++def test_a_call_nobody_recorded_is_called_unexplained(post):
++    f = post / "studio/carousel-usage.json"
++    d = json.loads(f.read_text())
++    d["runs"][f"{RUN}:1"]["measurements"].append({"model": "sonnet", "role": "editorial-review", "tokens": 500})
++    f.write_text(json.dumps(d))
++    write_all()
++    g, = step_gaps.every(SLUG, post)
++    assert g["unexplained"] == 500 and "of which unexplained 500" in step_gaps.lines([g])[-1]
++
++
++def test_a_lost_row_is_not_taken_for_the_start_up_question(post):
++    for step, u in (("start-up", HELLO), ("facts", FACTS), ("slides", WORDS)):
++        step_result.deepseek_call(SLUG, step, u)
++    assert run_report.reconcile(RUN, post) == "deepseek 4 metered, 3 in stage records ✗"
++
++
++def test_the_fact_call_writes_a_row_once_and_none_for_its_saved_answer(post, monkeypatch):
++    """the real draft() with only the provider replaced: the second run finds the saved answer and pays nothing"""
++    import fact_pack
++    import flash_agent
++    d = post / "studio/carousels" / SLUG
++    (d / ".paid-calls.json").unlink()
++    asked = []
++    monkeypatch.setattr(fact_pack, "folder", lambda slug: d)
++    monkeypatch.setattr(fact_pack, "source_texts", lambda slug: {"S01": "Nifty closed at 25,465.20.", "S02": "Nifty closed at 25,465.20 on Friday."})
++    monkeypatch.setattr(fact_pack, "check", lambda *a, **k: sys.exit("read"))
++    monkeypatch.setattr(flash_agent, "call", lambda *a, **k: asked.append(1) or {"content": [{"type": "text", "text": '{"facts": []}'}], "usage": FACTS})
++    for _ in range(2):
++        with pytest.raises(SystemExit):
++            fact_pack.draft(SLUG, quotes=[])
++    rows = [r for r in step_result.rows(SLUG) if r["step"] == "facts"]
++    assert len(asked) == len(rows) == 1 and rows[0]["calls"][0]["tokens"] == 770
++
++
++def test_the_start_up_reply_is_read_off_its_file_and_a_bad_one_stops_nothing(post, monkeypatch):
++    monkeypatch.setattr(sys, "argv", ["step_result.py", "start-up", SLUG, "x"])
++    step_result.deepseek_call(SLUG, "start-up", None)
++    assert step_result.rows(SLUG)[-1]["calls"][0].get("tokens") is None
++    sh = (Path(step_result.__file__).parent / "planner_studio_run.sh").read_text()
++    assert 'step_result.py start-up "$SLUG" "$tmp/preflight.json" || true' in sh
++
++
++def test_the_fixture_post_has_no_unexplained_token():
++    root = Path(__file__).parent / "fixtures/tokens"
++    before = post_cost.ROOT
++    try:
++        got = step_gaps.every("midday-2026-12-21-v2", root)
++    finally:
++        post_cost.ROOT = before
++    assert sum(g["receipt"] - g["in_rows"] for g in got) == 119_965 and not any(g["unexplained"] for g in got)

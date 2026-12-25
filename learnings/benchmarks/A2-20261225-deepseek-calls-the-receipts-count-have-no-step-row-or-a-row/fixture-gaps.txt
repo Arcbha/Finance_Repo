@@ -1,0 +1,22 @@
+build-20261223-232421-midday-2026-12-21-v2:1: receipt 3,027 · in step rows 0 · missing 3,027
+  deepseek 3,027 (1 request(s)): facts: no step row and its saved answer was replaced by a later build
+build-20261224-021233-midday-2026-12-21-v2:1: receipt 60,342 · in step rows 40,243 · missing 20,099
+  deepseek 10,830 (4 request(s)): slide words: the stage wrote no step row (seen in stages.jsonl)
+  deepseek 9,269 (1 request(s)): facts: no step row and its saved answer was replaced by a later build, and cached input of the other calls
+build-20261224-030637-midday-2026-12-21-v2:1: receipt 63,924 · in step rows 40,323 · missing 23,601
+  deepseek 12,404 (5 request(s)): slide words: the stage wrote no step row (seen in stages.jsonl)
+  deepseek 11,197 (1 request(s)): facts: no step row and its saved answer was replaced by a later build, and cached input of the other calls
+build-20261224-033546-midday-2026-12-21-v2:1: receipt 42,400 · in step rows 37,903 · missing 4,497
+  deepseek 4,497 (1 request(s)): facts: the stage wrote no step row (seen in its saved answer)
+build-20261224-035822-midday-2026-12-21-v2:1: receipt 185,989 · in step rows 171,667 · missing 14,322
+  deepseek 9,330 (3 request(s)): slide words: the stage wrote no step row (seen in stages.jsonl)
+  deepseek 4,992 (0 request(s)): cached input of the calls above and of the repairs, which those records leave out
+build-20261224-044801-midday-2026-12-21-v2:1: receipt 51,262 · in step rows 49,982 · missing 1,280
+  deepseek 1,280 (0 request(s)): cached input of the calls above and of the repairs, which those records leave out
+build-20261224-051058-midday-2026-12-21-v2:1: receipt 123,509 · in step rows 100,522 · missing 22,987
+  sonnet 22,987 (1 request(s)): its cold-reader+recheck row was written without tokens
+build-20261224-052555-midday-2026-12-21-v2:1: receipt 13,017 · in step rows 0 · missing 13,017
+  sonnet 13,017 (1 request(s)): its cold-reader+recheck row was written without tokens
+build-20261224-054807-midday-2026-12-21-v2:1: receipt 67,276 · in step rows 50,141 · missing 17,135
+  sonnet 17,135 (1 request(s)): its cold-reader+recheck row was written without tokens
+9 build(s): receipt 610,746 · in step rows 490,781 · missing 119,965, of which unexplained 0

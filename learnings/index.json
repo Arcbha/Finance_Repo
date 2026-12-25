@@ -6,7 +6,7 @@
   "DEFERRED": 2,
   "IMPLEMENTED": 1,
   "REVIEWED": 7,
-  "SUBMITTED": 3,
+  "SUBMITTED": 4,
   "VERIFIED": 1,
   "WITHDRAWN": 1
  },
@@ -350,6 +350,42 @@
      "status": "CLOSED",
      "at": "2026-12-25T18:40:27+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261225-deepseek-calls-the-receipts-count-have-no-step-row-or-a-row",
+   "title": "DeepSeek calls the receipts count have no step row, or a row without the cached input",
+   "area": "engine/run_report.py",
+   "priority": "P2",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": "A1-20261225-step-rows-miss-model-calls-that-the-receipts-count",
+   "submitted_at": "2026-12-25T18:53:02+00:00",
+   "updated_at": "2026-12-25T18:53:02+00:00",
+   "revision": 1,
+   "key": "545f610a83e29a7f",
+   "files": {
+    "patches": [
+     "proposed-patches/A2-20261225-deepseek-calls-the-receipts-count-have-no-step-row-or-a-row/step-rows.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261225-deepseek-calls-the-receipts-count-have-no-step-row-or-a-row/all_gaps.py",
+     "benchmarks/A2-20261225-deepseek-calls-the-receipts-count-have-no-step-row-or-a-row/fixture-gaps.txt",
+     "benchmarks/A2-20261225-deepseek-calls-the-receipts-count-have-no-step-row-or-a-row/gaps-22-to-25-dec.txt",
+     "benchmarks/A2-20261225-deepseek-calls-the-receipts-count-have-no-step-row-or-a-row/replay-13-builds.txt",
+     "benchmarks/A2-20261225-deepseek-calls-the-receipts-count-have-no-step-row-or-a-row/replay_rows.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-25T18:53:02+00:00",
+     "by": "account-2"
     }
    ]
   },

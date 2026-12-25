@@ -1,0 +1,63 @@
+2026-12-22 [18, 11223924, 33422, 11191]
+    3529377 deepseek worker stage fac
+    1992492 deepseek worker stage cov
+    1443154 deepseek worker stage edi
+    662367 deepseek worker stage cop
+    629227 deepseek worker stage sli
+    612587 deepseek worker stage fre
+    587873 deepseek worker stage art
+    481858 deepseek worker stage lay
+    268394 opus its creative-director row was written without tokens
+    189033 deepseek worker stage aud
+    186852 deepseek worker stage pre
+    154236 deepseek worker stage chr
+    153259 deepseek worker stage top
+    140538 deepseek worker stage col
+    52502 sonnet its coordinator row was written without tokens
+    32054 deepseek facts: no step row and its saved answer was replaced by a later build, and cached input of the other calls
+    29094 deepseek slide words: the stage wrote no step row (seen in stages.jsonl)
+    16877 sol its coordinator row was written without tokens
+    11191 deepseek unexplained: no record names this call
+    6400 deepseek cached input of the calls above and of the repairs, which those records leave out
+    6267 deepseek facts: no step row and its saved answer was replaced by a later build
+    3690 deepseek worker stage rep
+    868 deepseek facts: the stage failed and wrote no step row (seen in its error line)
+    312 deepseek the start-up question, asked before the first stage
+2026-12-23 [33, 11439159, 719957, 13017]
+    7690556 sol an agent steered this build: its own session writes no step row
+    1020226 deepseek worker stage bui
+    651951 deepseek worker stage cov
+    562389 deepseek worker stage des
+    384145 deepseek worker stage cre
+    132046 deepseek worker stage con
+    83381 deepseek worker stage flo
+    58385 opus its creative-director row was written without tokens
+    48667 deepseek slide words: the stage wrote no step row (seen in stages.jsonl)
+    28491 deepseek worker stage top
+    20224 deepseek cached input of the calls above and of the repairs, which those records leave out
+    17493 deepseek facts: the stage wrote no step row (seen in its saved answer)
+    13017 deepseek unexplained: no record names this call
+    4463 deepseek facts-reserve: the stage wrote no step row (seen in its saved answer)
+    3027 deepseek facts: the stage failed and wrote no step row (seen in its error line)
+    741 deepseek the start-up question, asked before the first stage
+2026-12-24 [66, 6106367, 1602530, 0]
+    2721237 sol an agent steered this build: its own session writes no step row
+    913030 deepseek worker stage cha
+    224916 deepseek worker stage des
+    181648 sonnet its cold-reader+recheck row was written without tokens
+    168358 deepseek worker stage con
+    125749 deepseek slide words: the stage wrote no step row (seen in stages.jsonl)
+    59520 deepseek cached input of the calls above and of the repairs, which those records leave out
+    44773 deepseek facts: the stage wrote no step row (seen in its saved answer)
+    39930 deepseek facts: no step row and its saved answer was replaced by a later build, and cached input of the other calls
+    10121 deepseek facts-reserve: the stage wrote no step row (seen in its saved answer)
+    8319 deepseek facts: no step row and its saved answer was replaced by a later build
+    5768 deepseek slide words: the stage crashed before it wrote any record
+    468 deepseek the start-up question, asked before the first stage
+2026-12-25 [47, 886654, 786184, 0]
+    36004 deepseek slide words: the stage wrote no step row (seen in stages.jsonl)
+    35968 deepseek cached input of the calls above and of the repairs, which those records leave out
+    15738 deepseek facts: the stage wrote no step row (seen in its saved answer)
+    7275 deepseek facts: the stage failed and wrote no step row (seen in its error line)
+    5407 deepseek facts-reserve: the stage wrote no step row (seen in its saved answer)
+    78 deepseek the start-up question, asked before the first stage
