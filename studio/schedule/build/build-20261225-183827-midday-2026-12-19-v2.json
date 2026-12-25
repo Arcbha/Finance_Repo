@@ -1,12 +1,15 @@
 {
- "slug": "midday-2026-12-19-v2",
- "kind": "midday",
- "note": "",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-25T18:38:27+05:30",
- "status": "pending",
- "controller_redo": "slides,pick",
- "controller_keep": "creative",
- "why": "Validation, Vedanta Aluminium (unpublished): the false 33% since listing is now said as this year. Rehearsed free on main with PRs 654 to 658: reaches done, reuses its bought clip and pictures."
+  "slug": "midday-2026-12-19-v2",
+  "kind": "midday",
+  "note": "",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-25T18:38:27+05:30",
+  "status": "running",
+  "controller_redo": "slides,pick",
+  "controller_keep": "creative",
+  "why": "Validation, Vedanta Aluminium (unpublished): the false 33% since listing is now said as this year. Rehearsed free on main with PRs 654 to 658: reaches done, reuses its bought clip and pictures.",
+  "started": "2026-12-25T18:41:52+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
