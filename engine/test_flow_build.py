@@ -328,3 +328,16 @@ def test_the_real_chart_fits(look, q, monkeypatch):
         assert "page" in (d / "flow.json").read_text() and len(s["sources"]) == 2
     finally:
         shutil.rmtree(d, ignore_errors=True)
+
+
+def test_a_test_build_names_its_company_and_its_label_is_never_a_subject(monkeypatch, tmp_path):
+    monkeypatch.setattr(fb, "ROOT", tmp_path)
+    monkeypatch.setenv("REQ", "r")
+    (tmp_path / "studio/schedule/build").mkdir(parents=True)
+    req = tmp_path / "studio/schedule/build/r.json"
+    fb.wj(req, {"note": "TEST BUILD, not for publishing: after the Adani reel"})
+    assert fb.request_note() == ""
+    fb.wj(req, {"note": "TEST BUILD, not for publishing", "company": "Asian Paints"})
+    assert fb.request_note() == "Asian Paints"
+    fb.wj(req, {"note": "do Titan"})
+    assert fb.request_note() == "do Titan"
