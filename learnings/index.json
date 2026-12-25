@@ -6,7 +6,7 @@
   "CLOSED": 2,
   "DEFERRED": 3,
   "REVIEWED": 4,
-  "SUBMITTED": 3,
+  "SUBMITTED": 4,
   "VERIFIED": 2,
   "WITHDRAWN": 1
  },
@@ -319,6 +319,38 @@
     {
      "status": "SUBMITTED",
      "at": "2026-12-25T18:28:16+00:00",
+     "by": "account-2"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261225-a-weekday-is-changed-while-its-date-stays",
+   "title": "A weekday is changed while its date stays",
+   "area": "engine/fact_pack.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": "A2-20261225-a-correct-weekday-or-date-is-changed-to-another-trading-day",
+   "submitted_at": "2026-12-25T19:03:10+00:00",
+   "updated_at": "2026-12-25T19:03:10+00:00",
+   "revision": 1,
+   "key": "9939d95e761830ef",
+   "files": {
+    "tests": [
+     "tests/A2-20261225-a-weekday-is-changed-while-its-date-stays/test_a2_month_first_day.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261225-a-weekday-is-changed-while-its-date-stays/6-month-first-day.diff"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-25T19:03:10+00:00",
      "by": "account-2"
     }
    ]
