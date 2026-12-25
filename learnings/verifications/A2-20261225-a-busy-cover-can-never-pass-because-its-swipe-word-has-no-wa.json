@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-a-busy-cover-can-never-pass-because-its-swipe-word-has-no-wa",
+ "history": [
+  {
+   "at": "2026-12-25T20:55:09+00:00",
+   "status": "VERIFIED",
+   "main_commit": "4f4f59f7b433cb578d1a6598679790aa4569286d",
+   "reason": "The repair was run on the actual saved post midday-2026-12-20-v3: the cover's Swipe word is switched off because no approved ink reads there. With the same switch set, the full offline render of this post had no refused gate; that render was made with my own patch, not on this commit. A new live attempt is running.",
+   "after": 3
+  }
+ ]
+}

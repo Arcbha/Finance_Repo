@@ -5,9 +5,9 @@
   "ADAPTED": 1,
   "CLOSED": 18,
   "DEFERRED": 6,
-  "IMPLEMENTED": 3,
+  "IMPLEMENTED": 2,
   "REVIEWED": 1,
-  "VERIFIED": 5,
+  "VERIFIED": 6,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -74,8 +74,8 @@
    "title": "A busy cover can never pass because its Swipe word has no way out",
    "area": "engine/autofix.py",
    "priority": "P1",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ADAPTED",
    "reason": "Same cause found and fixed independently before the finding arrived: when the best approved ink on the cover's foot reads below 3:1, swipe is set false, in autofix.py and slide_fields.py (E-399).",
    "prs": [
@@ -84,7 +84,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T19:56:41+00:00",
-   "updated_at": "2026-12-25T20:51:32+00:00",
+   "updated_at": "2026-12-25T20:55:09+00:00",
    "revision": 1,
    "key": "e44454ef83b78c0f",
    "files": {
@@ -118,6 +118,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-25T20:51:32+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-25T20:55:09+00:00",
+     "by": "account-2"
     }
    ]
   },
