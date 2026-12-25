@@ -143,6 +143,15 @@ def short(name):
     return re.sub(r"\s+(?:Company|Industries|Products|Limited|Ltd)$", "", re.sub(r"\s*\(.*?\)", "", name)).strip()
 
 
+BRAND = {"Eternal": "Zomato"}          # companies few people know by their own name
+
+
+def titled(name):
+    """the company in the chart's subtitle, with the brand people know it by"""
+    s = short(name)
+    return f"{s} ({BRAND[s]})" if s in BRAND else s
+
+
 def items(q):
     """one quarter's confirmed lines, ₹ crore; they add up to the money that came in, by construction"""
     goods = q.get("materials")
@@ -427,7 +436,7 @@ def spec_a(slug, f, b, point, w, scale):
             [{"from": "hub", "to": k, "value": v} for k, v in b["out"].items()]
     s.update(scale=scale, nodes=nodes, links=links,
              title={"text": "\n".join(map(esc, w["title"])), "x": 44, "y": 204 if len(w["title"]) == 2 else 161},
-             subtitle={"text": esc(f"Where every ₹100 went · {short(f['name'])}, {f['pack']['basis']}, {f['pack']['latest']} quarter"),
+             subtitle={"text": esc(f"Where every ₹100 went · {titled(f['name'])}, {f['pack']['basis']}, {f['pack']['latest']} quarter"),
                        "x": 44, "y": 293},
              footer={"takeaway": takeaway(point, b), "source": esc(source_line(f)), "x": 44, "y": 1028})
     return s
@@ -456,7 +465,7 @@ def spec_b(slug, f, b, point, w, scale, start=46, end=664):
     s.update(scale=scale, nodes=[top, hub, *ends], columns=list(cols.values()),
              links=[{"from": "sales", "to": "hub", "value": 100}] + [{"from": "hub", "to": k, "value": v} for k, v in b["out"].items()],
              title={"text": "\n".join(head), "x": 44, "y": 150 if three else 190, "o": {"s": 48, "lh": 0.98}, "hlFrom": 58, "hlTo": 92},
-             subtitle={"text": esc(f"{short(f['name'])}, {f['pack']['basis']}, {f['pack']['latest']} quarter") +
+             subtitle={"text": esc(f"{titled(f['name'])}, {f['pack']['basis']}, {f['pack']['latest']} quarter") +
                        "\nOperating profit = before depreciation, interest and tax", "x": 44, "y": 306 if three else 300},
              footer={"takeaway": takeaway(point, b), "source": esc(source_line(f)), "x": 44, "y": 1032, "sourceDy": 33})
     return s

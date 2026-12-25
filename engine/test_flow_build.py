@@ -375,3 +375,14 @@ def test_a_poor_text_layer_still_reads():
     line = next(x for x in FILING.splitlines() if re.search("total expenses", x, re.I))
     bent = FILING.replace(line, re.sub("total expenses", "TOT AL EXPENSES", re.sub(r"\.(\d\d)", r" .\1", line), flags=re.I))
     assert bent != FILING and confirmed(bent)[0] == confirmed()[0]
+
+
+def test_a_misread_thousands_comma_is_read_as_one():
+    """Eternal, Sep 2026: its scanned page reads "1.146" for 1,146; two decimals stay decimals"""
+    import flow_filing
+    assert flow_filing.numbers("  1.146 1,068 865 (1.053) 61.63 0.140") == [1146, 1068, 865, -1053, 61.63, 0.14]
+
+
+def test_a_little_known_name_keeps_its_brand_in_the_subtitle():
+    import flow_build
+    assert flow_build.titled("Eternal (Zomato, Blinkit)") == "Eternal (Zomato)" and flow_build.titled("Nykaa (FSN E-Commerce)") == "Nykaa"

@@ -2895,7 +2895,8 @@ a loss in crore against a loss per ₹100.
 **Symptom.** Nykaa's own September 2026 filing was refused: "revenue matches but not total_expenses".
 **Cause.** Its text layer prints "TOT AL EXPENSES", and "61 .63" for 61.63, which also shifts every later column.
 **Rule.** The reader mends a split "total" and a figure split before its decimals; the figure must still equal Screener's, so nothing is loosened.
-**Check.** `test_a_poor_text_layer_still_reads` (engine/test_flow_build.py). Captions: `test_every_caption_sentence_states_a_figure`.
+**Also.** Eternal's scanned page reads "1.146" for 1,146 and hid the staff cost: three digits after a point are thousands, since results print two decimals.
+**Check.** `test_a_poor_text_layer_still_reads`, `test_a_misread_thousands_comma_is_read_as_one` (engine/test_flow_build.py). Captions: `test_every_caption_sentence_states_a_figure`.
 
 ## E-387 · 2026-12-25 · Removing a repeated figure deleted one the sentence needed
 - Symptom: evening-2026-12-21-v5: "Certificates of deposit worth rupees mature". Account 2's finding 1; Archit held the story until it was fixed.
