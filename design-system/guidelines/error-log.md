@@ -3101,3 +3101,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: the desk was given the reader's old question with the quoted line, and not told that the answer stood beside it. The reply of the look before was thrown away, so nobody could tell what it had asked for.
 - Rule: the desk is told when a quoted line stands on purpose. A fix whose only ground is that a line the reader once asked about is unchanged does not count when the reader of the same look follows the slide. What the desk itself asked for, a figure without its fact and any other ground still count. A replaced look keeps its reply (`earlier_reply`).
 - Check: engine/test_answered_beside.py.
+## E-415 · 2026-12-26 · The next live post would have been compared only with unpublished tests
+- Symptom: since the likeness list holds the unpublished test posts (E-336), the last five posts for premarket-2026-12-28 were all tests. Every post made for the feed had dropped out, so repeating their looks would have passed, while a likeness to an unpublished test would have been refused.
+- Cause: every rotation window (likeness, palette, headline font, cover layout) read the whole list. E-401 had put this right for the artwork share alone.
+- Rule: `carousel.before` is the one place that says which posts come before a post. A live post is held against the feed, meaning every post not marked as a test (`unpublished_tests`, the definition of E-401), also one held back after it was built for its live date, such as premarket-2026-12-24; a test is held against every post, as before.
+- Check: engine/test_live_window.py.

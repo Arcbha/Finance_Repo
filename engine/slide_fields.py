@@ -113,7 +113,7 @@ def medium_of(s):
 def prev_cover_layout(slug):
     import carousel
     reg = json.loads(carousel.PALETTE_REG.read_text()) if carousel.PALETTE_REG.exists() else {}
-    prev = [k for k in reg if not carousel.same_post(k, slug)][-1:]
+    prev = carousel.before(slug, reg)[-1:]
     if prev:
         pj = ROOT / "studio/carousels" / prev[0] / "carousel.json"
         if pj.is_file():
