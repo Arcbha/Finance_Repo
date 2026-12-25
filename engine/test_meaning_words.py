@@ -97,3 +97,17 @@ def test_a_level_a_share_is_above_says_nothing_of_its_move():
     for text in ("The top lender's shares closed at ₹412.", "The share still trades above ₹400 at ₹412.", "It closed at ₹412, after rising over the past three weeks."):
         assert not [x for x in meaning_words.swapped(text, ["The share closed down 2% at ₹412, lower than its rivals, after it had risen for three weeks."], 2026, slide=True)], text
     assert meaning_words.swapped("Inflation of 6.17% is below the limit.", ["Inflation was 6.17%, above the limit."], 2026, slide=True)
+
+
+def test_growth_may_itself_be_lower():
+    """the replay of midday-2026-12-17-v2 (24 December): "lower" was refused because the fact speaks of growth"""
+    fact = "JPMorgan expects gold loan growth to moderate to 3% in Q3 FY27 from 10% in the first half."
+    assert not meaning_words.swapped("Gold loan growth could be lower at 3%", [fact], 2026, slide=True, head=True)
+    assert meaning_words.swapped("Gold loans fell 3%", ["Gold loans grew 3% in November."], 2026, slide=True, head=True)
+
+
+def test_a_sum_with_a_hyphen_keeps_its_unit():
+    """evening-2026-12-19-v2: "₹965-crore share buyback" was read as ₹965"""
+    fact = "Patanjali Foods has put its proposed ₹965-crore share buyback on hold."
+    assert not meaning_words.swapped("Patanjali Foods set a ₹965 crore ceiling", [fact], 2026, slide=True, head=True)
+    assert meaning_words.swapped("Patanjali Foods set a ₹965 lakh ceiling", [fact], 2026, slide=True, head=True)

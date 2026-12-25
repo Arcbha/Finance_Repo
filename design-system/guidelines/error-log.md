@@ -3045,21 +3045,27 @@ a loss in crore against a loss per ₹100.
 - Also: the failure replay gave its stand-in review made-up picture names and read the same saved review twice, so finished builds counted as unfinished. It now uses the names the real review saved, and a stand-in's pass is never a cleared review.
 - Check: engine/test_month_first_day.py, engine/test_replay_history.py (`test_the_second_look_is_not_the_first_one_handed_back`).
 
-## E-400 · 2026-12-26 · A figure's owner was whichever capitalised word stood near
+## E-410 · 2026-12-26 · A figure's owner was whichever capitalised word stood near
 - Symptom: of 911 true facts given a wrong owner, 189 passed; true facts were dropped because "Profit after tax" or "Further, the board" read as a name.
 - Cause: the search for the owner looked for the currency sign instead of the number, a capital letter was a name, and one shared word was enough. Found by Account 2.
 - Rule: the names of one article are read once, from where its sentences are already running. "The company" and "the exchange" go back to the one just named or the one the article is about, also when that is NSE itself. After: 87 of 911 pass, no fact of 234 saved ones is newly refused, five true ones come back.
 - Also: letters an article gives to common words ("non-banking financial companies (NBFCs)") name nobody in the fact either.
 - Check: engine/test_figure_owner.py, engine/test_fig_meaning.py (`test_letters_the_article_gives_to_common_words_own_no_figure_in_the_fact_either`).
 
-## E-401 · 2026-12-26 · The draft was read with fewer rules than the finished post
+## E-411 · 2026-12-26 · The draft was read with fewer rules than the finished post
 - Symptom: a line passed the slide words call and was refused at the render, after its picture was bought. The free run of the banks' cash story reached the render with 26 words on slide 4 (≤ 25).
 - Cause: two readers, two lists of rules. Found by Account 2.
 - Rule: the slide words call reads the saved-post check. A fault wholly in the plan's locked heading or dek stays the plan's. Of 17 replay faults the draft check now catches 15 instead of 9.
 - Check: engine/test_one_word_check.py.
 
-## E-402 · 2026-12-26 · A post without pictures could not be rehearsed
+## E-412 · 2026-12-26 · A post without pictures could not be rehearsed
 - Symptom: `rehearse.py <slug> --redo <stage>` ended with "no exports in out/" on every post stopped before its first render.
 - Cause: the rehearsal carried over the look of pictures that were not there, and nobody answered the writers. Found by Account 2.
 - Rule: no pictures, nothing to carry over; the writers answer with the post's own last saved replies, and a kind that was never saved is named as the rehearsal's limit.
 - Check: engine/test_rehearse_redo.py.
+
+## E-413 · 2026-12-26 · The new wrong-word check refused two true lines
+- Symptom: "a ₹965 crore ceiling" was refused because the fact prints "₹965-crore", and "lower" because the fact speaks of growth. The failure replay marked one old build worse for the second; no paid build had stopped on either.
+- Cause: a hyphen hid the unit, and "growth" counted as a rise.
+- Rule: a unit may follow a hyphen; growth has no direction of its own.
+- Check: engine/test_meaning_words.py (`test_a_sum_with_a_hyphen_keeps_its_unit`, `test_growth_may_itself_be_lower`).

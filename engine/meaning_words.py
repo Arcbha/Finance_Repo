@@ -10,8 +10,9 @@ import datetime
 import re
 
 W = lambda x: re.compile(rf"(?i)\b(?:{x})\b")  # noqa: E731
+# "growth" is no direction: growth itself may be lower ("lower growth of 3%")
 PAIRS = [(W(x), W(y)) for x, y in (
-    (r"rose|risen|ris(?:es|ing)|gain(?:s|ed|ing)?|jump(?:s|ed)?|climb(?:s|ed|ing)?|surg(?:e|es|ed|ing)|up(?! to)|advanc(?:e|es|ed|ing)|rall(?:y|ies|ied|ying)|increas\w+|grew|grow(?:s|n|th|ing)?|rise|higher",
+    (r"rose|risen|ris(?:es|ing)|gain(?:s|ed|ing)?|jump(?:s|ed)?|climb(?:s|ed|ing)?|surg(?:e|es|ed|ing)|up(?! to)|advanc(?:e|es|ed|ing)|rall(?:y|ies|ied|ying)|increas\w+|grew|grow(?:s|n|ing)?|rise|higher",
      r"fell|fall(?:s|en|ing)?|los(?:t|es?|ing|ses)|drop(?:s|ped|ping)?|declin\w+|slid(?:e|es)?|slip(?:s|ped)?|slump\w*|plung\w+|down|decreas\w+|tumbl\w+|sank|shed|dip(?:s|ped)?|minus|lower"),
     (r"accelerat\w+|quicken\w*|sped up", r"slow(?:s|ed|er|ing)?|cool(?:s|ed|ing)?|eas(?:es|ed|ing)|moderat\w+"),
     (r"wid(?:er|en(?:s|ed|ing)?)|grew|deepen\w*|increas\w+|worsen\w*", r"narrow(?:s|ed|er|ing)?|shr[aiu]nk\w*|eas(?:ed|ing)"),
@@ -50,7 +51,7 @@ WORD = {w: i for i, w in enumerate("zero one two three four five six seven eight
 WORD.update({w: i for i, w in enumerate("first second third fourth fifth sixth seventh eighth ninth tenth".split(), 1)})
 WORD.update({f"{n}{e}": n for n in range(1, 32) for e in ("st", "nd", "rd", "th")})
 COUNT = re.compile(r"(?i)\b(" + "|".join(WORD) + r"|\d{1,2})[- ]((?:straight|consecutive|successive|running|annual|weekly|monthly) )?(?:losing |winning |trading |falling |rising )?(session|day|week|month|quarter|year)s?\b(?! of (?:20|FY))(?!-end)")
-MONEY = re.compile(r"(?i)(₹|\$|€|£|Rs\.? ?|US\$)? ?(\d[\d,]*(?:\.\d+)?)(?:\s?(lakh crore|crore|cr|lakh|trillion|tn|billion|bn|million|mn|m|percentage points?|basis points?|bps|per cent|%)(?![a-z]))?(?: (rupees|dollars|euros))?")
+MONEY = re.compile(r"(?i)(₹|\$|€|£|Rs\.? ?|US\$)? ?(\d[\d,]*(?:\.\d+)?)(?:[\s-]?(lakh crore|crore|cr|lakh|trillion|tn|billion|bn|million|mn|m|percentage points?|basis points?|bps|per cent|%)(?![a-z]))?(?: (rupees|dollars|euros))?")
 SAME_UNIT = {"cr": "crore", "bn": "billion", "mn": "million", "m": "million", "tn": "trillion", "per cent": "%", "bps": "basis points", "basis point": "basis points", "percentage point": "percentage points"}
 VALUES = re.compile(r" · values .*")          # the bare numbers a plan keeps beside its fact have no unit
 PLUS = re.compile(r"\+(?=[₹$€£]?\d)")
