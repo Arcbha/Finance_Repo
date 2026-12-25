@@ -16,6 +16,15 @@
    "finding_commit": "6d86740808101f8c7cf939bfed2eab079b36cbca",
    "reproduced": "yes",
    "pr": "691"
+  },
+  {
+   "at": "2026-12-25T20:51:32+00:00",
+   "status": "IMPLEMENTED",
+   "key": "e44454ef83b78c0f",
+   "reason": "A cover foot below 3:1 in every approved ink goes without the cue",
+   "finding_commit": "e7600b0ca486c4495bba579a7e8476d93c6a4bb0",
+   "pr": "691",
+   "commit": "d327d53d"
   }
  ]
 }
