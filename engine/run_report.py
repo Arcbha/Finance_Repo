@@ -452,7 +452,7 @@ def whole_post(slug, root=HERE):
     t, none = got["total"], post_cost.empty()
     part = lambda k: t.get(k, none)  # noqa: E731
     missing = max(0, got["steps"].get("codex", [0, 0])[0] - part("sol")["calls"])
-    minutes, dark, unread, receipts = 0.0, 0, 0, post_cost.receipts()
+    minutes, dark, unread, receipts, timed = 0.0, 0, 0, post_cost.receipts(), set()
     for x in got["runs"]:
         run = x["run"].rsplit(":", 1)[0]
         blind = steered(receipts.get(x["run"], {}), stage_rows(root, post_of(run, x, root), run))
@@ -460,7 +460,8 @@ def whole_post(slug, root=HERE):
         if x["usage"].get("codex", none)["not_read"] and (blind or x["usage"].get("sol", none)["calls"]):    # no Sol, nothing to read
             unread += 1
         r = post_cost.rj(root / "studio/schedule/build" / f"{run}.json", {})
-        if r.get("started") and r.get("finished"):
+        if r.get("started") and r.get("finished") and run not in timed:     # one request's clock once, however many attempts (E-247)
+            timed.add(run)
             minutes += (clock(r["finished"]) - clock(r["started"])).total_seconds() / 60
     use = {"deepseek_calls": part("deepseek")["requests"], "deepseek_tokens": part("deepseek")["tokens"], "sol_calls": part("sol")["calls"] + missing,
            "opus_calls": part("opus")["calls"], "review_calls": part("review")["calls"], "claude_pct": round(part("claude")["session_pct"], 1),

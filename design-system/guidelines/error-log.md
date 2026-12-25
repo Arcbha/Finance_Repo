@@ -2487,3 +2487,9 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: the desk also marks the figure in the old line as wrong, and every marked figure had to leave the slide, whatever the desk's new line said.
 - Rule: a figure stays when the desk's new line keeps it and the fact it names is confirmed and holds it. Without either, it still goes.
 - Check: engine/test_repair_round.py.
+
+## E-247 · 2026-12-25 · One build request's spend counted on every continuation
+- Symptom: the gold-loans test (build-20261224-221946, midday-2026-12-17-v2) showed $1.22 in studio/post-tokens.json; its receipts hold $0.2026 once. Account 2 found the $0.2028 six times. Across 45 posts the ledger said $25.62 where it should say $23.62 (7 posts).
+- Cause: token_ledger.attempt() read dollars, minutes and commands per request (run_report.measure), and a request that went on after a limit has one receipt per attempt, so each attempt carried the request's whole spend. run_report.whole_post added the request's clock once per attempt too.
+- Rule: a request's dollars, minutes and commands stand once, on the attempt holding its pictures or clips (else its last); the others say `counted_in`. Receipts are never changed. Every attempt is labelled fresh, rework or continuation, and `waited` when it ended on a limit or provider wait. First-pass acceptance (steps passed on their first answer, of steps run) is read off each build and summed per post.
+- Check: engine/test_token_ledger.py (pays once, first pass).
