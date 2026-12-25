@@ -1,11 +1,12 @@
 {
  "schema": 1,
  "totals": {
+  "ACCEPTED": 1,
   "ADAPTED": 3,
   "CLOSED": 2,
   "DEFERRED": 2,
   "IMPLEMENTED": 1,
-  "REVIEWED": 5,
+  "REVIEWED": 4,
   "SUBMITTED": 5,
   "VERIFIED": 1,
   "WITHDRAWN": 1
@@ -755,15 +756,15 @@
    "title": "The reviewer's finished words are thrown away when they come as two lines for a one-paragraph slide",
    "area": "engine/repair_round.py",
    "priority": "P2",
-   "status": "REVIEWED",
+   "status": "ACCEPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ACCEPTED",
+   "reason": "E-393: the reviewer's two sentences become one paragraph; the writer keeps the strict count. A related case is fixed as E-394.",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T18:28:08+00:00",
-   "updated_at": "2026-12-25T18:40:06+00:00",
+   "updated_at": "2026-12-25T18:59:08+00:00",
    "revision": 1,
    "key": "3e89d3b97c07ede6",
    "files": {
@@ -780,6 +781,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-25T18:40:06+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ACCEPTED",
+     "at": "2026-12-25T18:59:08+00:00",
      "by": "account-1"
     }
    ]

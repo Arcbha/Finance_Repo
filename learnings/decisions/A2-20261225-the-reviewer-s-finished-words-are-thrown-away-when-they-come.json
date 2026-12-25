@@ -7,6 +7,14 @@
    "key": "3e89d3b97c07ede6",
    "reason": "Sent to the thread: Cut midday and evening post costs",
    "finding_commit": "b213b79bdfcc291cee1981929e60b2c0b10c02b0"
+  },
+  {
+   "at": "2026-12-25T18:59:08+00:00",
+   "status": "ACCEPTED",
+   "key": "3e89d3b97c07ede6",
+   "reason": "E-393: the reviewer's two sentences become one paragraph; the writer keeps the strict count. A related case is fixed as E-394.",
+   "finding_commit": "ca36ce247ba4650ee98ae56886304781a382991b",
+   "reproduced": "yes"
   }
  ]
 }
