@@ -227,7 +227,7 @@ def ground_budget_problems(slug, slides):
     if len(dark) > DARK_MAX:
         probs.append(f"{len(dark)} dark grounds on slides {dark}")
     reg = json.loads(PALETTE_REG.read_text()) if PALETTE_REG.exists() else {}
-    prev = [k for k in reg if not same_post(k, slug)][-1:]
+    prev = before(slug, reg)[-1:]
     if prev and 1 in fam and fam[1]["dark"]:
         pc = next((e["ground"] for e in reg[prev[0]] if e["slide"] == 1), None)
         if pc and ground_family(pc)["dark"]:
@@ -364,18 +364,36 @@ def art_used_by():
     return out
 
 
+TESTS_READ = {}
+
+
 def unpublished_tests():
     """the posts whose build requests are marked as tests: nobody publishes them"""
     import validation_gate
+    at = ROOT / "studio/schedule/build"
+    key = (str(at), at.stat().st_mtime_ns) if at.is_dir() else None
+    if key in TESTS_READ:                             # the likeness gate asks a dozen times a render
+        return TESTS_READ[key]
     out = set()
-    for f in (ROOT / "studio/schedule/build").glob("*.json"):
+    for f in at.glob("*.json"):
         try:
             r = json.loads(f.read_text())
         except ValueError:
             continue
         if isinstance(r, dict) and r.get("slug") and validation_gate.is_test(r):
             out.add(r["slug"])
+    TESTS_READ.clear()
+    TESTS_READ[key] = out
     return out
+
+
+def before(slug, reg):
+    """the posts of a rotation list that `slug` must differ from, oldest first. A post for the feed is held against the feed: five
+    unpublished tests had filled the likeness window, so the next live post would have been compared with tests alone (E-415). The feed is
+    every post not marked as a test: one built for its live date and then held back still counts, since nothing records what was
+    published and the stricter reading costs nothing. A test is held against every post, as before"""
+    tests = unpublished_tests()
+    return [k for k in reg if not same_post(k, slug) and (slug in tests or k not in tests)]
 
 
 def artwork_share(slug, slides):
@@ -468,7 +486,7 @@ def layout_problems(slug, slides):
     if nb:
         probs.append("neighbours share a layout: slides " + ", ".join(nb))
     reg = json.loads(PALETTE_REG.read_text()) if PALETTE_REG.exists() else {}
-    prev = [k for k in reg if not same_post(k, slug)][-1:]
+    prev = before(slug, reg)[-1:]
     if prev and slides and slides[0].get("layout"):
         pj = ROOT / "studio/carousels" / prev[0] / "carousel.json"
         if pj.exists():
@@ -1219,7 +1237,7 @@ def same_post(a, b):
 def palette_history(slug, n_posts=5, n_reels=5):
     """the slides of the last n carousels (palettes.json) + the last n reels' color.json (ground, accent)"""
     reg = json.loads(PALETTE_REG.read_text()) if PALETTE_REG.exists() else {}
-    hist = [(f"{k} slide {e['slide']}", e["ground"], e.get("accent") or e["ground"]) for k in [k for k in reg if not same_post(k, slug)][-n_posts:] for e in reg[k]]
+    hist = [(f"{k} slide {e['slide']}", e["ground"], e.get("accent") or e["ground"]) for k in before(slug, reg)[-n_posts:] for e in reg[k]]
     reels = sorted((ROOT / "studio/reels").glob("*/color.json"), key=lambda q: q.stat().st_mtime)[-n_reels:]
     for c in reels:
         try:
@@ -1233,7 +1251,7 @@ def palette_history(slug, n_posts=5, n_reels=5):
 
 def font_history(slug, n_posts=6, n_reels=5):
     reg = json.loads(FONT_REG.read_text()) if FONT_REG.exists() else {}
-    used = [(k, v.get("head","")) for k, v in [kv for kv in reg.items() if not same_post(kv[0], slug)][-n_posts:]]
+    used = [(k, v.get("head","")) for k, v in [(k, reg[k]) for k in before(slug, reg)][-n_posts:]]
     reels = sorted((p for p in (ROOT / "studio/reels").iterdir() if (p / "shots").is_dir()), key=lambda q: q.stat().st_mtime)[-n_reels:]
     for r in reels:
         if r.name.startswith(slug.split("-")[0]) and "carousel" in r.name:
@@ -1249,7 +1267,7 @@ def freshness(slug, d, spec, slides):
     this post vs the last post (fonts, palettes, looks, meme) and each slide vs the one before it (ground/accent ΔE, look)."""
     preg = json.loads(PALETTE_REG.read_text()) if PALETTE_REG.exists() else {}
     freg = json.loads(FONT_REG.read_text()) if FONT_REG.exists() else {}
-    prev = [k for k in preg if k != slug][-1:] or [None]
+    prev = before(slug, preg)[-1:] or [None]
     last = prev[0]
     lf = freg.get(last, {}) if last else {}
     f = spec.get("fonts") or {}

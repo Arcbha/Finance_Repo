@@ -159,6 +159,8 @@ def settle(d, keys, ok):
                 if not ok and r.get("provider") in ("deepseek", "sol", "claude-opus"):   # under another name: never replayed as an answer, but carousel_replay.py
                     r["refused_reply"] = said                       # can learn from it (the refused words of tests 33 and 34 were lost, E-223;
                     # test 45's refused plan too, E-264)
+                elif r["step"] in ("review", "recheck") and said is not None:
+                    r["earlier_reply"] = said       # a look a later one replaced: what the desk had asked for could not be told (E-416)
         write_json(ledger(d), rows)
 
 
