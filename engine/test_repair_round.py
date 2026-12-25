@@ -1480,3 +1480,20 @@ def test_a_period_in_plain_months_is_no_lost_figure():
     assert repair.lost_figures(old, "Lenders may grow 3% more slowly in July to September.") == {"27"}     # another quarter
     assert repair.lost_figures(old, "Lenders may grow more slowly in October to December.") == {"3"}
     assert repair.lost_figures("H2 FY27 costs are 27% higher", "Costs are higher in October to March") == {"27"}
+
+
+def test_a_post_with_one_round_behind_it_is_taken_up_too_and_the_rest_gets_one_words_call(post, own, monkeypatch):
+    """gold loans: the last line was written, refused by a rule fixed since, and no later request printed it (E-340)"""
+    finished(post, body=["Each old share is a smaller part of the company now."])
+    rr.after_failure(SLUG, "review")
+    finished(post, body=["Each old share is a smaller part of the firm now."])
+    rec = json.loads((post.d / "cold-read.json").read_text())
+    rec["confusions"] = [*(rec.get("confusions") or []), {"slide": 3, "line": words(post)[2]["dek"], "why": "the term is not explained"}]
+    (post.d / "cold-read.json").write_text(json.dumps({**rec, "recheck": {"slides": [2]}}))
+    monkeypatch.setenv("REQ", "build-2")
+    before = len(post.asked)
+    post.answer = {"3": {"set": {"dek": "For Capri shareholders, the price of each new share was ₹220."}}}
+    assert rr.take_up(post.d)
+    got = rr.after_failure(SLUG, "review")
+    assert got["retry"] and words(post)[1]["copy"] == ["Each old share is a smaller part of the firm now."]
+    assert len(post.asked) == before + 1

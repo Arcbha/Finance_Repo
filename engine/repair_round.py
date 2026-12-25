@@ -1552,8 +1552,9 @@ def after_failure(slug, stage, d=None):
         fixed.append("slide 1: a still cover, no loop of it passed")
         clip = []
     if second:
-        left += [f for fs in (*per_slide.values(), *pictures.values(), clip) for f in fs]
-        per_slide, pictures, clip = {}, {}, []
+        # nothing is bought here; what the review wrote no line for still gets the request's one words call, when it has not been used
+        left += [f for fs in (*pictures.values(), clip) for f in fs]
+        pictures, clip = {}, []
     if per_slide and current(d).get("asked"):
         left += [f for fs in per_slide.values() for f in fs]
     elif per_slide:
@@ -1686,14 +1687,15 @@ def same_exports(d, last):
 
 def take_up(d):
     """a new build request on a post whose last look at these very exports wrote out all that is still open: that answer is used, not a
-    whole new review bought (50k tokens, with other findings and another round) → its findings, or []"""
+    whole new review bought (50k tokens, with other findings and another round) → its findings, or []. Also after a first round only: gold
+    loans (midday-2026-12-17-v2) had its last line written and refused by a rule fixed since, and no request would print it (E-340)"""
     d = Path(d)
     got = read(state_file(d))
     row = (got.get("stages") or {}).get("review") or {}
     last = read(d / "cold-read.json")
-    if current(d).get("stages") or not (reviewer_words.on(d.name) and row.get("second")) or not (last.get("recheck") or same_exports(d, last)):
+    if current(d).get("stages") or not (reviewer_words.on(d.name) and (row.get("second") or row.get("retry"))) or not (last.get("recheck") or same_exports(d, last)):
         return []
-    paid_calls.write_json(state_file(d), {**paid_calls.stamp(), "asked": True, "bought": [],
+    paid_calls.write_json(state_file(d), {**paid_calls.stamp(), "asked": False, "bought": [],
                                           "stages": {"review": {k: v for k, v in row.items() if k != "open"}}})        # its own first go
     if second_due(d):
         return [f["what"] for f in review_findings(d, read(d / "carousel.json"))]

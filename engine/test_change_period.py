@@ -38,7 +38,7 @@ def test_the_same_period_in_other_words_passes():
 def test_code_says_the_facts_period_and_nothing_else():
     assert claims.right_span("Shares are down 33% since listing in June.", [YTD]) == "Shares are down 33% this year."
     for was in ("On 15 June 2026, shareholders who bought at listing were down 33%.", "Shareholders who bought at listing on 15 June 2026 were down 33%."):
-        assert claims.right_span(was, [YTD]) == "For shareholders, the stock was down 33% this year."
+        assert claims.right_span(was, [YTD]) == "The stock was down 33% this year for shareholders."
     for text in ("Shares are down 33% this year.", "Shares rose 12% since listing in June."):         # no fact gives the 12%
         assert claims.right_span(text, [YTD]) == text
     s = {"heading": "Vedanta Aluminium Metal falls", "dek": "Shares are down 33% since listing.", "lockedCopy": {"dek": "Shares are down 33% since listing."}}
@@ -47,7 +47,7 @@ def test_code_says_the_facts_period_and_nothing_else():
     s = {"heading": "Vedanta Aluminium Metal slips", "kicker": "Since Listing", "who": "shareholders who bought at listing",
          "dek": "On Friday, shareholders who bought at listing on 15 June 2026 were down 33%."}
     assert claims.set_right(s, {"F01": ROW}) and (s["kicker"], s["who"]) == ("This year", "shareholders")
-    assert s["dek"] == "On Friday, for shareholders, the stock was down 33% this year."
+    assert s["dek"] == "On Friday, the stock was down 33% this year for shareholders."
     s = {"heading": "Vedanta Aluminium Metal falls", "bullets": ["Shares are down 33% since listing.", {"text": "x"}, "Listed on 15 June."]}
     assert claims.set_right(s, {"F01": ROW}) and s["bullets"] == ["Shares are down 33% this year.", {"text": "x"}, "Listed on 15 June."]
 
@@ -92,4 +92,13 @@ def test_a_reviewers_line_is_held_to_the_same_period():
 
 def test_the_buyers_company_stays_in_the_sentence():
     said = claims.right_span("Vedanta Aluminium shareholders who bought at listing are down 33%.", [YTD])
-    assert said == "For Vedanta Aluminium shareholders, the stock is down 33% this year."
+    assert said == "The stock is down 33% this year for Vedanta Aluminium shareholders."
+
+
+def test_the_line_put_right_passes_the_who_rule():
+    """code wrote "For shareholders, …", which the render then refused (midday-2026-12-19-v2, E-340)"""
+    import edition
+    s = {"heading": "Vedanta Aluminium Metal slips", "who": "shareholders who bought at listing", "fact": f"F01 | {YTD}",
+         "dek": "On 15 June 2026, shareholders who bought at listing were down 33%."}
+    claims.set_right(s, {"F01": ROW})
+    assert not [e for e in edition.copy_errors(3, s) if "group" in e]
