@@ -925,6 +925,10 @@ BROKEN = re.compile(r"(?i)\b(?:fell|rose|lost|gained|dropped|climbed|slid|shed|j
 MOVED = r"(?:rose|rises?|fell|falls?|climb(?:ed|s)?|drop(?:ped|s)?|declined?|slid|slipped|slumped|sank|jump(?:ed|s)?|surged|soared|rall(?:ied|ies)|advanced|gained|eased|dipped|plunged|tumbled|rebounded|recovered|retreated|weakened|strengthened)"
 STANDS_WITHOUT = re.compile(rf"(?i)\b{MOVED}(?: (?:further|again|back|slightly|sharply|together|only))?$|\bshort(?: of)?$")      # "fell 4% on Tuesday" → "fell on Tuesday"
 OWNER_WORD = re.compile(r"(?i)\b(?:the|its|their|his|her|this|that|a|an)$")                                  # "the ₹341 crore order" → "the order"
+# the thing a leading figure only sizes. A verb there makes the figure the subject: "The 8% covers homes only" lost it (E-389)
+SIZED = re.compile(r"(?i)(?:[a-z-]+(?<!s)(?<!ed) )?(?:order|contract|deal|rise|fall|drop|gain|jump|climb|decline|increase|decrease|cut|hike|surge|slide|slump|rally|loss|profit|stake|issue|offer|"
+                   r"sale|purchase|buyback|loan|debt|fine|penalty|tax|duty|tariff|levy|fee|plan|project|investment|fund|bid|payment|dividend|premium|discount|rate|limit|cap|target|"
+                   r"share|shortfall|deficit|surplus|gap|plant|programme|acquisition|takeover|bond|move|swing|return|yield)s?\b(?! (?:the|its|their|a|an)\b)")
 LEVEL_WORD = re.compile(r"(?i)\b(?:reached|hit|touched)$")                                                  # the sentence is finished below
 
 
@@ -939,7 +943,7 @@ def may_go(before, gone, after):
     if STANDS_WITHOUT.search(before):
         return not re.match(r"(?i)(?:[a-z]*rupees|dollars|times|shares|of (?!its|their|the)|to\b(?! (?:its|their|the|a)\b)|more|less|higher|lower|and\b|or\b)", after)
     if OWNER_WORD.search(before):
-        return bool(re.match(r"[a-z][a-z-]{2,}", after)) and not re.match(r"(?:rupees|dollars|and|or|for|from|per|was|were|is|are)\b", after)
+        return bool(SIZED.match(after))
     return bool(LEVEL_WORD.search(before) and re.match(r"(?:of [^,.;\d]*)?,? ?(?:above|below)\b", after))
 
 

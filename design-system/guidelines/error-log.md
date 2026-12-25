@@ -2897,3 +2897,13 @@ a loss in crore against a loss per ₹100.
 - Symptom: Account 2's finding 3 on PR 650: "Regulators approved the purchase" became "Regulators saw the purchase" where the article says the Competition Commission cleared it. The other way round, "subject to approval by the regulator" backed a finished approval.
 - Rule: an approval in the article's other words, or by the body it names, stands. One that is only awaited is none. Code never rewords an approval, a vote or a refusal: unbacked, the whole sentence goes.
 - Check: engine/test_assurance.py.
+
+## E-389 · 2026-12-25 · A figure that is its sentence's subject was still cut
+- Symptom: Account 2 on 493 saved slides after E-387: under "Tax take is 27%", "The 27% counts all of the tax" became "The counts all of the tax".
+- Rule: behind "the", "this" or "its" a repeated figure goes only when a thing it sizes follows ("the 8% rise", "the ₹341 crore order"). Before a verb it is the subject and stays.
+- Check: engine/test_assurance.py, test_a_figure_that_is_the_subject_stays.
+
+## E-390 · 2026-12-25 · "Government bonds (loans to a government or company)"
+- Symptom: the bracket code adds contradicted the words before it, on postmarket-2026-12-16-v2 slide 4.
+- Rule: a bond named by its borrower is explained by that borrower only.
+- Check: engine/test_assurance.py, test_a_bond_is_explained_by_its_own_borrower.
