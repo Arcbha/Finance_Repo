@@ -312,7 +312,7 @@ def set_right(s, pack):
 
 
 # ------------------------------------------------------------------ who stands behind a company, told once
-DESCRIBED = re.compile(r"(?<![\w-])(?<!\b[Aa] )(?<!\b[Aa]n )(?<!\b[Tt]he )([A-Z][\w&.’']*(?: [A-Z][\w&.’']*)?-(?:backed|owned|led|controlled|promoted|based|headquartered|listed)) (?=([A-Z][\w&’']+))")
+DESCRIBED_BY = re.compile(r"(?<![\w-])(?<!\b[Aa] )(?<!\b[Aa]n )(?<!\b[Tt]he )([A-Z][\w&.’']*(?: [A-Z][\w&.’']*)?-(?:backed|owned|led|controlled|promoted|based|headquartered|listed)) (?=([A-Z][\w&’']+))")
 STUTTER = re.compile(r"\b([A-Z][\w&]+)-(?:backed|owned|led|controlled|promoted) (?=\1\b)")
 
 
@@ -329,7 +329,7 @@ def described_once(spec, todo=None):
                     met.add(pair)
                 return m[0]
             return ""
-        return DESCRIBED.sub(drop, STUTTER.sub("", text))
+        return DESCRIBED_BY.sub(drop, STUTTER.sub("", text))
 
     for n, s in enumerate(slides, 1):
         if not isinstance(s, dict):
@@ -345,7 +345,7 @@ def described_once(spec, todo=None):
             if box is s and (s.get("lockedCopy") or {}).get(k):
                 s["lockedCopy"][k] = new
         if len(out) > before:                           # the plan's own notes on the slide name the same people as the lines it prints
-            s.update({k: DESCRIBED.sub("", s[k]) for k in ("who", "openLine") if isinstance(s.get(k), str)
+            s.update({k: DESCRIBED_BY.sub("", s[k]) for k in ("who", "openLine") if isinstance(s.get(k), str)
                       and s[k] not in " ".join(str(s.get(f) or "") for f in ("heading", "dek", "copy"))})
     return out
 

@@ -3157,3 +3157,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: the name column of `.g-rows` had no width of its own. The planner copies a company's description into every line that names it.
 - Rule: the name column keeps at least 240 px and the note wraps instead. "X-backed / -owned / -led <Name>" is printed on the cover and at its first mention inside; later lines print the name alone (`claims.described_once`).
 - Check: engine/test_described_once.py; gate "Paragraphs" on the render.
+
+## E-409 · 2026-12-26 · A refused figure stopped the build although the desk's own new lines removed it
+- Symptom: the free rehearsal of 14 crore investors (midday-2026-12-20-v3) stopped at "six to eight months has no confirmed fact: remove it", while the same answer gave slide 6 new lines without it.
+- Cause: a figure in words has no digits, so the copy repair could not find it and the finding went to the facts, where nothing can be done about it.
+- Rule: a refused figure that stands on the slide and is gone once the desk's own lines are printed is settled by them (`repair_round.gone_with_its_fix`). Without such a fix it blocks as before.
+- Check: engine/test_figure_gone_with_its_fix.py.
