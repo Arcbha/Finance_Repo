@@ -1,0 +1,26 @@
+{
+  "step": "slides",
+  "status": "failed",
+  "problems": [
+    "slide 5 as written: {\"kicker\": \"Two margin measures\", \"heading\": \"EQT-backed Straive reports a higher adjusted profit margin\", \"dek\": \"For FY26, the company's profit as a share of sales was higher on an adjusted basis than reported.\", \"rows\": [{\"name\": \"Reported\", \"value\": \"23.09%\", \"change\": \"profit as a share of sales\"}, {\"name\": \"Adjusted\", \"value\": \"25.11%\", \"change\": \"above reported FY26\"}]}",
+    "3 DeepSeek call(s), 5848 in / 2438 out → carousel.json",
+    "STILL FAILING (repair.py / a fix stage takes these): slide 5: dek 1 sentence(s) / 18 words (≤ 2 / ≤ 26, ≤ 16 a sentence) · a dek sentence of 18 words (≤ 16: a child reads it in one breath)"
+  ],
+  "calls": [
+    {
+      "model": "deepseek",
+      "seconds": 64.1,
+      "rc": 3
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-25-v2/facts.json": "98560283dcb55cfa095031bd5eca7312766d1215cb60bd4f8428711a31584a8e",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-25-v2/carousel.json": "eb3adc9af41dcf29b1dbc1bbb55bc691f9a32193949458c17cd191312fdb6477"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-25-v2/carousel.json": "eb3adc9af41dcf29b1dbc1bbb55bc691f9a32193949458c17cd191312fdb6477"
+  },
+  "at": "2026-12-25T21:21:46+00:00",
+  "req": "build-20261226-015108-evening-2026-12-25-v2",
+  "attempt": "51848903388.1"
+}

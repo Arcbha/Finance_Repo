@@ -1,0 +1,326 @@
+{
+ "slug": "evening-2026-12-25-v2",
+ "at": "2026-12-26T02:49:07",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "Straive has filed a draft red herring prospectus with Sebi for a ₹3,000 crore IPO that is entirely an offer for sale, with no fresh issue of shares.",
+   "who": "Indian retail investors weighing a subscription to the Straive IPO",
+   "sources": [
+    "S01",
+    "S02",
+    "S03"
+   ],
+   "why": "The IPO is an offer for sale by existing EQT-backed shareholders",
+   "background": "Straive is an EQT-backed data analytics and AI services company; the IPO has no fresh issue.",
+   "compare": "The full ₹3,000 crore issue is an OFS, not fresh capital",
+   "figures": [
+    "3000cr"
+   ],
+   "verified_in": [
+    "S01",
+    "S02",
+    "S03"
+   ],
+   "cited": [
+    "S01",
+    "S02",
+    "S03"
+   ],
+   "status": "OK",
+   "reason": "corroborated"
+  },
+  {
+   "id": "F02",
+   "text": "In the Straive IPO, SPI Global Content Holding and Starnmeer BV will sell shares worth up to ₹2,051 crore and ₹949 crore, respectively.",
+   "who": "Retail investors tracking who is exiting Straive",
+   "sources": [
+    "S01"
+   ],
+   "background": "The selling shareholders are two EQT-backed entities; the company receives no proceeds; EQT-backed shareholders are offloading their entire stake on offer",
+   "figures": [
+    "2051cr",
+    "949cr"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "Straive reported revenue from operations of ₹3,482.79 crore in FY26, up 20.34% (compare: 20.34% growth over the previous year's revenue).",
+   "who": "Investors assessing Straive's growth before the listing",
+   "sources": [
+    "S01",
+    "S02",
+    "S03"
+   ],
+   "why": "Its AI-focused repositioning since EQT's 2021 acquisition drove the growth",
+   "background": "Straive is an EQT-backed AI operationalisation services provider headquartered in Mumbai.",
+   "compare": "20.34% growth over the previous year's revenue",
+   "figures": [
+    "20.34%",
+    "3482.79cr"
+   ],
+   "verified_in": [
+    "S02",
+    "S03"
+   ],
+   "cited": [
+    "S01",
+    "S02",
+    "S03"
+   ],
+   "status": "OK",
+   "reason": "corroborated"
+  },
+  {
+   "id": "F04",
+   "text": "Straive's EBITDA margin stood at 23.09% in FY26, while its adjusted EBITDA margin was 25.11%.",
+   "who": "Investors comparing Straive's profitability with peers",
+   "sources": [
+    "S02",
+    "S03"
+   ],
+   "background": "Straive is an EQT-backed data, analytics and AI services provider preparing to list.",
+   "compare": "Adjusted EBITDA margin is above the reported EBITDA margin",
+   "figures": [
+    "23.09%",
+    "25.11%"
+   ],
+   "verified_in": [
+    "S02",
+    "S03"
+   ],
+   "cited": [
+    "S02",
+    "S03"
+   ],
+   "status": "OK",
+   "reason": "corroborated"
+  },
+  {
+   "id": "F05",
+   "text": "Straive serves clients across 37 countries, including several Fortune 500 companies, and operates in 10 countries.",
+   "who": "Investors judging Straive's scale and geographic diversification",
+   "sources": [
+    "S01",
+    "S02",
+    "S03"
+   ],
+   "background": "Straive is an EQT-backed enterprise AI and data services provider based in Mumbai.",
+   "figures": [
+    "10",
+    "37",
+    "500"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01",
+    "S02",
+    "S03"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F06",
+   "text": "For the six months ended September 30, 2026, the Americas accounted for 66.99% of Straive's revenue, Europe 28.36% and other geographies 4.65%.",
+   "who": "Investors assessing Straive's revenue concentration by geography",
+   "sources": [
+    "S02",
+    "S03"
+   ],
+   "background": "Straive is a Mumbai-headquartered AI and data services provider with global clients.",
+   "figures": [
+    "28.36%",
+    "4.65%",
+    "66.99%"
+   ],
+   "verified_in": [
+    "S02",
+    "S03"
+   ],
+   "cited": [
+    "S02",
+    "S03"
+   ],
+   "status": "OK",
+   "reason": "corroborated"
+  },
+  {
+   "id": "F07",
+   "text": "The global AI operationalisation services market was estimated at $516.25 billion in FY26 and is projected to reach $1.30 trillion by FY31, at a 20.36% CAGR, according to an Everest Group report cited in Straive's DRHP.",
+   "who": "Retail investors sizing the opportunity behind Straive's listing",
+   "sources": [
+    "S01",
+    "S02",
+    "S03"
+   ],
+   "background": "The Everest Group report is cited in Straive's filing with Sebi for its IPO.",
+   "compare": "$516.25 billion in FY26 against a projected $1.30 trillion by FY31",
+   "figures": [
+    "1.30trillion",
+    "20.36%",
+    "516.25billion"
+   ],
+   "verified_in": [
+    "S01",
+    "S02",
+    "S03"
+   ],
+   "cited": [
+    "S01",
+    "S02",
+    "S03"
+   ],
+   "status": "OK",
+   "reason": "corroborated"
+  },
+  {
+   "id": "F08",
+   "text": "Straive's AI-First Industry Group revenue rose from ₹732.19 crore in FY24 to ₹1,396.73 crore in FY26, a CAGR of 38.12%.",
+   "who": "Investors tracking Straive's fastest-growing business segment",
+   "sources": [
+    "S03"
+   ],
+   "why": "The group covers AI-first industries such as healthcare and financial services",
+   "background": "Straive is an EQT-backed AI operationalisation services provider preparing an IPO.",
+   "figures": [
+    "1396.73cr",
+    "38.12%",
+    "732.19cr"
+   ],
+   "verified_in": [
+    "S03"
+   ],
+   "cited": [
+    "S03"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F09",
+   "text": "Straive's AI-Powered Industry Group revenue grew from ₹1,515.88 crore in FY24 to ₹1,832.97 crore in FY26, a CAGR of 9.96%.",
+   "who": "Investors comparing Straive's segment growth rates",
+   "sources": [
+    "S03"
+   ],
+   "background": "Straive is an EQT-backed AI operationalisation services provider preparing an IPO; The segment, including education and research, provides a recurring revenue base",
+   "figures": [
+    "1515.88cr",
+    "1832.97cr",
+    "9.96%"
+   ],
+   "verified_in": [
+    "S03"
+   ],
+   "cited": [
+    "S03"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F10",
+   "text": "Straive's AI-First Industry Group reported net revenue retention of 115.51% in FY26, compared with 112.93% in FY25.",
+   "who": "Investors assessing the strength of Straive's existing client base",
+   "sources": [
+    "S03"
+   ],
+   "background": "Straive is an EQT-backed AI operationalisation services provider preparing an IPO.",
+   "figures": [
+    "112.93%",
+    "115.51%"
+   ],
+   "verified_in": [
+    "S03"
+   ],
+   "cited": [
+    "S03"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F11",
+   "text": "Since EQT's acquisition, the company has expanded its capabilities through acquisitions, including Gramener, SG Analytics and NextGen Invent, strengthening its presence in data science, analytics, research and healthcare-focused AI services.",
+   "who": "Investors tracking how Straive built its AI capabilities",
+   "sources": [
+    "S02",
+    "S03"
+   ],
+   "figures": [],
+   "verified_in": [
+    "S02"
+   ],
+   "cited": [
+    "S02",
+    "S03"
+   ],
+   "status": "OK",
+   "reason": "own_words",
+   "asked": "Straive has acquired Gramener, SG Analytics and NextGen Invent since EQT acquired it in 2021."
+  },
+  {
+   "id": "F12",
+   "text": "EQT Partners acquired Straive, then known as SPi Global, from Swiss private equity firm Partners Group in 2021 at a valuation of $800 million to $1 billion.",
+   "who": "Investors tracking Straive's ownership history and valuation",
+   "sources": [
+    "S02"
+   ],
+   "why": "EQT bought the company from Partners Group in 2021",
+   "background": "Straive was earlier known as SPi Global and was owned by Partners Group.",
+   "figures": [
+    "1billion",
+    "800million"
+   ],
+   "verified_in": [
+    "S02"
+   ],
+   "cited": [
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F13",
+   "text": "Axis Capital, BofA Securities India, Goldman Sachs (India) Securities and IIFL Capital Services are the book-running lead managers to Straive's IPO.",
+   "who": "Retail investors checking who is managing the offer",
+   "sources": [
+    "S01",
+    "S02"
+   ],
+   "background": "Book-running lead managers handle the IPO's allotment and listing process.",
+   "figures": [],
+   "verified_in": [
+    "S01",
+    "S02"
+   ],
+   "cited": [
+    "S01",
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  }
+ ],
+ "usage": {
+  "input_tokens": 3748,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 1773,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}
