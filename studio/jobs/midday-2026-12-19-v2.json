@@ -1,78 +1,78 @@
 {
- "id": "midday-2026-12-19-v2",
- "started": "2026-12-24T14:43:05Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-24T14:43:05Z",
-   "note": "/midday 2026-12-19"
-  },
-  {
-   "stage": "dead",
-   "at": "2026-12-24T16:52:52Z",
-   "note": "stale: dated 2026-12-19, more than 3 days old, left open at start"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-25T13:22:18Z",
-   "note": "controller"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-25T14:12:41Z",
-   "note": "controller"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-25T15:05:43Z",
-   "note": "controller"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-25T16:49:56Z",
-   "note": "controller"
-  }
- ],
- "command": "/midday 2026-12-19",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-25T16:49:56Z",
- "branch": "main",
- "where": "github",
- "cost": {
-  "session_pct": 0.0,
-  "weekly_pct": 0.0,
-  "account": "main",
-  "accounts": [
-   "main"
+  "id": "midday-2026-12-19-v2",
+  "started": "2026-12-24T14:43:05Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-24T14:43:05Z",
+      "note": "/midday 2026-12-19"
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-24T16:52:52Z",
+      "note": "stale: dated 2026-12-19, more than 3 days old, left open at start"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-25T13:22:18Z",
+      "note": "controller"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-25T14:12:41Z",
+      "note": "controller"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-25T15:05:43Z",
+      "note": "controller"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-25T16:49:56Z",
+      "note": "controller"
+    }
   ],
-  "by_account": {
-   "main": {
-    "session_pct": 0.0,
-    "weekly_pct": 0.0,
-    "minutes": 0.2
-   }
+  "command": "/midday 2026-12-19",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-25T16:49:56Z",
+  "branch": "main",
+  "where": "github",
+  "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 1.0,
+        "weekly_pct": 1.0,
+        "minutes": 0.4
+      }
+    },
+    "tokens": {
+      "input": 8,
+      "output": 3870,
+      "cache_read": 0,
+      "cache_write": 13983,
+      "total": 17861
+    },
+    "minutes": 0.4,
+    "failovers": 0,
+    "finished": "2026-12-25T16:49:09+00:00",
+    "kind": "midday",
+    "total_pct": 5.0,
+    "runs": 7
   },
-  "tokens": {
-   "input": 4,
-   "output": 1668,
-   "cache_read": 0,
-   "cache_write": 6861,
-   "total": 8533
-  },
-  "minutes": 0.2,
-  "failovers": 0,
-  "finished": "2026-12-25T15:38:34+00:00",
-  "kind": "midday",
-  "total_pct": 4.0,
-  "runs": 6
- },
- "dead_why": "stale: dated 2026-12-19, more than 3 days old, left open at start",
- "publish": "needs-repair",
- "issues": [
-  "fresh reader: slide 5: ‘Small here means owning up to ₹2 lakh of the company's share’ — I could not tell whether ₹2 lakh means the market value of the shares, the amount paid for",
-  "fresh reader: slide 5: ‘Nearly 20 lakh small retail shareholders held this together ’ — 'Held this together' is awkward. I had to reread it to work out that 'this' means the 11.3",
-  "fresh reader: reader score 3 < 4"
- ]
+  "dead_why": "stale: dated 2026-12-19, more than 3 days old, left open at start",
+  "publish": "needs-repair",
+  "issues": [
+    "fresh reader: slide 5: ‘Small here means owning up to ₹2 lakh of the company's share’ — I could not tell whether ₹2 lakh means the market value of the shares, the amount paid for",
+    "fresh reader: slide 5: ‘Nearly 20 lakh small retail shareholders held this together ’ — 'Held this together' is awkward. I had to reread it to work out that 'this' means the 11.3",
+    "fresh reader: reader score 3 < 4"
+  ]
 }
