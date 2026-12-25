@@ -199,3 +199,19 @@ def test_studio_run_stops_after_two_failed_enrolments(tmp_path):
     (tmp_path / "engine/enrol.py").write_text("import sys; sys.exit(1)\n")
     r = subprocess.run(["bash", "run.sh"], cwd=tmp_path, capture_output=True, text=True, env={"SLUG": "flow-2099-01-05", "PATH": os.environ["PATH"]})
     assert r.returncode == 0 and "REACHED" in r.stdout
+
+
+def test_a_held_post_never_reads_ready(tmp_path, monkeypatch):
+    """Archit 2026-12-25: premarket-2026-12-24 stays unpublished (GIFT Nifty error); a later done must not mark it ready"""
+    import json
+    import jobs
+    (tmp_path / "studio/previews").mkdir(parents=True)
+    (tmp_path / "studio/previews/index.json").write_text(json.dumps({"carousels": [{"slug": "premarket-2026-12-24"}, {"slug": "other"}]}))
+    (tmp_path / "studio/publish-hold.json").write_text(json.dumps({"posts": {"premarket-2026-12-24": "GIFT Nifty error"}}))
+    monkeypatch.setattr(jobs, "ROOT", tmp_path)
+    jobs.publish_state("premarket-2026-12-24", "ready")
+    jobs.publish_state("other", "ready")
+    got = {e["slug"]: e for e in json.loads((tmp_path / "studio/previews/index.json").read_text())["carousels"]}
+    assert got["premarket-2026-12-24"]["state"] == "needs-repair" and got["premarket-2026-12-24"]["issues"][0] == "DO NOT PUBLISH: GIFT Nifty error"
+    assert got["other"]["state"] == "ready"
+    assert jobs.held("premarket-2026-12-24-v3") == "GIFT Nifty error" and jobs.held("premarket-2026-12-24") and not jobs.held("premarket-2026-12-23")
