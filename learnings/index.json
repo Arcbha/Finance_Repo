@@ -5,8 +5,8 @@
   "ADAPTED": 4,
   "CLOSED": 4,
   "DEFERRED": 3,
-  "REVIEWED": 7,
-  "SUBMITTED": 7,
+  "REVIEWED": 8,
+  "SUBMITTED": 6,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -1029,7 +1029,7 @@
    "title": "The planner is asked to name listed companies its facts do not name",
    "area": "engine/edition_plan.py",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -1037,7 +1037,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T19:04:33+00:00",
-   "updated_at": "2026-12-25T19:04:33+00:00",
+   "updated_at": "2026-12-25T19:11:25+00:00",
    "revision": 1,
    "key": "a9ca771da7851ace",
    "files": {
@@ -1050,6 +1050,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-25T19:04:33+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-25T19:11:25+00:00",
+     "by": "account-1"
     }
    ]
   },
