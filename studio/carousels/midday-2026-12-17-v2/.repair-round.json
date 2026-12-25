@@ -1,31 +1,36 @@
 {
- "at": "2026-12-25T04:21:48+00:00",
- "req": "build-20261225-091716-midday-2026-12-17-v2",
- "attempt": "51722751676.1",
+ "at": "2026-12-25T05:07:11+00:00",
+ "req": "build-20261225-100600-midday-2026-12-17-v2",
+ "attempt": "51728218984.1",
  "asked": true,
  "stages": {
   "review": {
    "status": "done",
    "fixed": [
-    "slide 2: dek rewritten in the review's own words",
-    "slide 3: heading, dek rewritten in the review's own words",
+    "slide 3: the follow line in its plain form; heading, dek, copy rewritten in the review's own words",
+    "slide 2: heading, dek, bullets rewritten in the review's own words",
     "slide 4: dek rewritten in the review's own words",
-    "slide 5: heading rewritten in the review's own words",
-    "slide 7: dek, copy rewritten in the review's own words",
-    "slide 1: cover claim: “Manappuram Finance lends against gold that moves” → “Manappuram Finance lends against gold whose price moves”",
-    "slide 2: bullets rewritten"
+    "slide 5: heading, dek, bullets rewritten in the review's own words",
+    "slide 1: cover claim: “Manappuram Finance lends against gold whose price moves” → “JPMorgan cuts Manappuram Finance to Neutral”; dek: “The gold-loan lender faces slower expected growth, which matters to its shareholders.” → “JPMorgan lowered Manappuram Finance's rating to Neutral from Overweight.”"
    ],
-   "left": [],
+   "left": [
+    {
+     "owner": "copy",
+     "slide": 7,
+     "what": "reader: “In Q3 FY27, gold-loan lenders may grow lending against pledged gold more slowly.” — 'Q3 FY27' is not explained in months, and 'more slowly' has no earlier growth rate to compare with the 3%. [repair refused: field 'dek' lost a figure]",
+     "drop": []
+    }
+   ],
    "asked": true,
    "retry": true,
    "seen": {
-    "01.mp4": "9e7f4340b8aa54543fbc4ae5194f84bfaae8aba5435a5daa9b0ae1f161693e1d",
-    "02.png": "103b693f7186643ceda95d4b1a85f4c97cac65afcb8bb344190e37009d59a6c2",
-    "03.png": "9d8ce3f142ea26951b44b7e293b899f2d42950255fc52b65f3bdb49bdb9dfcd0",
-    "04.png": "f5a921b45b500ae4bae97fc3b75ead405acc2189291fbafb6035a542ea246969",
-    "05.png": "e896e7766a3e10fb835d071cb59d82260eb49e41151cafb07c711804428acbbb",
+    "01.mp4": "02b70022263864de6d05368fbdc5b4a8a7914b431aea8d09da90c14ce81ccd3d",
+    "02.png": "3c65830b7e381ffd2f9832eac45175b87d86722db7a36e355f1a203f6249cc56",
+    "03.png": "d951b94c6046afbd7cfbcab7441af6e10dd2c26dad5ac9354ceba2f96bf92a86",
+    "04.png": "22c8c3ae2ef7089c9eae046d0fd0432bbf484f55bf364716e7d0e0e8299913c6",
+    "05.png": "26294d3eaf120c97249b73bd7a7585f299a6106a4cbdf098dae636ceb4e35608",
     "06.png": "856c69963d094902863ffa700ddc30ab8d1b36ed50039e910d5a4d115e9132ce",
-    "07.png": "242b11fcca66eedfd19c9ad300bcc8cd81b135bfa179c156ca4243e59d7f2a6c",
+    "07.png": "3b4a151eb167658a7bbbb7319fc0cf82e53b69ddd5e3da245f269ba1a66e776e",
     "08.png": "a626a23629ef3de13cded98771080d58b052ea4a422c550889e0da3241cc10cb"
    },
    "pictures": []

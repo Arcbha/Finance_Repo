@@ -2451,6 +2451,30 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Cause: a fact without a figure was held back, so the plan never saw the condition. A figure whose owner did not match any name in its fact was let through. A second date with a close in the same fact switched off the check on prices of the day.
 - Rule: engine/claims.py reads each slide against its facts for owner, kind of price, distance and condition. A deal's condition is kept in the source's own sentence, and code adds its short form when no slide says it. Code works a distance out from its two prices. The plan, the slide words, the repairs, the render and the sign-off read the same checks. Nothing is added that the source does not say.
 - Check: engine/test_claims.py, replay cases R56 to R59; `python3 engine/claims.py <slug>` reads a saved post free.
+## E-292 · 2026-12-25 · An estimate could be printed as a fact
+- Symptom: tried on purpose, "AE Group's margin stands above 30%" passed, although the source says "estimated".
+- Cause: the figure, its unit and its owner were checked; the word that made it an estimate was not.
+- Rule: when the clause that carries a figure says estimate, target, could or the like, the slide that prints the figure says so somewhere in its own words.
+- Check: engine/test_claims.py, replay case R60.
+
+## E-293 · 2026-12-25 · The free dry run saw the stop, and the pictures were bought anyway
+- Symptom: premarket-2026-12-24-v2 stopped at the cover options: "2 % appears in both ‘far above 2%’ and ‘The US central bank wants 2%’", after two pictures ($0.048).
+- Cause: the figure check on the cover ran only on the drawn page. The dry run of 24 December had the same line, but any stop before the render counted as "not finished".
+- Rule: the cover's words are read with the same check when the cover call answers and before any purchase. When the dek gives the target's figure, the claim says "target". The dry run stops on a cover refused for its words.
+- Check: engine/test_cover_figure_once.py, replay case R61.
+
+## E-294 · 2026-12-25 · GIFT Nifty's move was worked out from an old close
+- Symptom: the 24 December pre-market post printed GIFT Nifty -0.06% vs a previous close of 25,488.00. Groww gave that same previous close from 22 December 19:49 to 24 December 10:02, over the close of 23 December.
+- Cause: the reading's time and its arithmetic were checked, never whether the close under it was the last one.
+- Rule: a previous close that an earlier reading already had before the last close is an old one. The slide then prints the level and its time, no move.
+- Check: engine/test_gift_old_close.py, replay case R62.
+
+## E-295 · 2026-12-25 · A true percentage was replaced with another company's
+- Symptom: reported by Account 2 (B1) and reproduced: with only Vedanta Aluminium Metal's close of ₹349.80 in the facts, "Vedanta shares are 12% below their 52-week high of ₹526" became 33%, in the facts and in a locked heading. A true "more than 30% below" became 35%. No saved post had it.
+- Cause: PR 617 took any shared word for the same company, and read "more than 30%" as 30%. A figure could also pass from Vedanta Aluminium Metal to Vedanta.
+- Rule: a price belongs to one company by its whole name; only Limited, Industries and the like may be left out. The line speaks for itself before its heading. Two names, or an unclear one: nothing is changed. The fact check uses the same function as the slides.
+- Check: engine/test_one_company.py, replay case R63.
+
 ## E-305 · 2026-12-25 · One wrong slide cost a second full review
 - Symptom: Belrise needed five Sonnet looks (110,416 tokens), three of them full. The first review of midday-2026-12-19-v2 found one wrong slide, and the second look was again a full one (27,798 tokens), which then refused two slides the first had passed.
 - Cause: the review also writes clearer lines for slides that are not wrong; printing them changed most slides, and "most slides changed" bought a full review. Where such a line used a figure of another confirmed fact ("closed at ₹349.80 on 18 December") code refused it, and the writer model asked instead wrote the lines that were refused.
@@ -2486,3 +2510,19 @@ stumbled over "previous close of 25,488.00 in futures" in the line under it.
 - Symptom (reproduced on main by the package's own tests, offline): the audit said "two named sources" of facts resting on one article (A1); an index close beside a second date went unchecked (A2, S&P 500 7,174.92 intraday for 7,196.60 on 18-v2); a figure passed under another company's name (A3: 343 of 1,209 altered facts accepted, 142 with the patch); a wrong day or financial year passed (A4: 27 of 37 and 9 of 10, then 6 and 1); a cut-off facts answer stopped every retry (A5).
 - Cause: the source columns read by position with a `who` column first; every date in a sentence taken for the close; a name shared anywhere in the article carried a figure; dates stripped before figures were compared; the whole answer parsed or nothing.
 - Rule: carousel.named_sources, second_source reads the close's own clause, fig_meaning.subject_near (title or 600 letters around the figure), fact_pack.dated_as (HOLD date_not_in_source), fact_pack.facts_in keeps whole facts. Tests: test_source_count, test_close_second_date, test_owner_holes, test_fact_dates, test_facts_in. Watch HOLD and DROPPED counts in the first three builds (03 and 04 are stricter).
+## E-246 · 2026-12-25 · A failed enrolment let a daily post fall to the old planner path
+- Symptom (from reading the code, Account 2's simplification audit S2; never seen live): studio_run.sh turned any enrol.py error into a warning; the post was then missing from controller.trial_slugs and the old planner path (over 100M tokens a finished post) ran.
+- Rule: enrol.py exits 2 for a carousel edition it could not enrol; studio_run.sh retries once and then stops the build with the reason (Retry after the routing file is fixed). Other slugs keep the warning. Tests: test_early_checks (enrol exit codes, the shell stop before the market gate).
+## E-308 · 2026-12-25 · The desk's own corrected line was refused for the figure it corrected
+- Symptom: Vedanta Aluminium (test 55) stopped on slide 3 alone. The desk had rewritten "On 15 June 2026 … were down 33%" as "Shareholders who bought at listing on 15 June 2026 are down 33%", and its line was refused with "the figure is still there: 33".
+- Cause: the desk also marks the figure in the old line as wrong, and every marked figure had to leave the slide, whatever the desk's new line said.
+- Rule: a figure stays when the desk's new line keeps it and the fact it names is confirmed and holds it. Without either, it still goes.
+- Check: engine/test_repair_round.py.
+
+## E-309 · 2026-12-25 · Two right corrections refused, and a passed post stopped for a lost sentence
+- Symptom: post-market (test 56) kept "Belrise" on its cover because "Belrise Industries had its best day since listing." had 50 characters where the old line had 39; its picture and clip then waited, since a finding was open. Gold loans (test 54) kept "Q3 FY27" because "October to December" lost the figure 27.
+  Gold loans (test 57) then passed the desk with nothing blocking and still ended as failed: the short second look had dropped the sentence on slide 3's picture that the final record needs.
+- Cause: a cover line was judged by counting letters, not by its width; the figure check read a period code as an amount.
+- Rule: a cover line is measured in the cover's font over the frame's width, a dek may shrink by a tenth. A full name the desk spells out is written by code when the facts hold it and no other company there starts with that word. A quarter or half year told in its own months is not a lost figure; other months are.
+- A slide that only prints the review's words keeps the sentence on its picture; a look that has lost it is asked for it with the next one.
+- Check: engine/test_repair_round.py, engine/test_post_state.py.

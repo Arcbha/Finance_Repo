@@ -10,7 +10,15 @@
 set -uo pipefail
 # 2026-12-23: a date nobody added to the switch lists ran the old planner path; it takes the last post's settings instead. Every run
 # of the post does this again, so the change is never saved to main (build-now.yml, Save to main)
-python3 engine/enrol.py "${SLUG:-none}" || echo "::warning::engine/enrol.py failed: the switch lists are used as they are"
+# S2 (25 Dec): a carousel edition that could not be enrolled (exit 2) is retried once and then stopped, never left to the old planner
+# path; anything else goes on with the lists as they are
+erc=0; python3 engine/enrol.py "${SLUG:-none}" || erc=$?
+if [ "$erc" -eq 2 ]; then sleep "${ENROL_RETRY_S:-5}"; erc=0; python3 engine/enrol.py "${SLUG:-none}" || erc=$?; fi
+if [ "$erc" -eq 2 ]; then
+  echo "::error::engine/enrol.py failed twice for ${SLUG:-none}: stopped rather than run the old planner path. Fix studio/model-routing.json and press Retry"
+  exit 1
+fi
+[ "$erc" -eq 0 ] || echo "::warning::engine/enrol.py failed: the switch lists are used as they are"
 # P0-B (2026-12-21): market data before any model — exit 75 parks the request until the next rung (16:00/16:30/17:30/19:00 IST
 # for post-market), exit 1 blocks it; zero model calls either way (engine/market_gate.py)
 # 2026-12-22: the 06:45 readiness cron fired at 13:00 IST (GitHub delayed it 6 h), after the post — the report is also written here,

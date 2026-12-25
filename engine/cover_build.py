@@ -59,6 +59,7 @@ def load(slug):
     d = folder(slug)
     spec = json.loads((d / "cover-spec.json").read_text())
     short_dek(spec)
+    target_once(spec)
     in_grid(spec)
     return d, spec, json.loads((d / "color.json").read_text())
 
@@ -99,13 +100,34 @@ def short_dek(spec):
     return done
 
 
+def target_once(spec):
+    """"still far above 2%" over "The US central bank wants 2%." prints one figure twice, and the render refuses that. The dek says
+    whose figure it is, so the claim says "above target". Test 41 (premarket-2026-12-24-v2) stopped on it with both pictures bought
+    (E-293). → [option ids changed]"""
+    done = []
+    for o in (spec or {}).get("options") or []:
+        claim, dek = o.get("claim"), o.get("dek")
+        if not all(isinstance(b, dict) and isinstance(b.get("lines"), list) and all(isinstance(x, str) for x in b["lines"]) for b in (claim, dek)):
+            continue
+        for m in re.finditer(r"\b(?:wants|target of|targets|goal of|aims for)\s+(\d+(?:\.\d+)?\s?%)", " ".join(dek["lines"]).replace("*", "")):
+            text = "\n".join(claim["lines"])
+            new = re.sub(rf"(?i)\b(above|below|over|under)(\s+\*?){re.escape(m[1])}(?=\W|$)", r"\1\2target", text)
+            if new != text:
+                claim["lines"] = new.split("\n")
+                done.append(o.get("id"))
+    return done
+
+
 def cover_words(o):
     """what the carousel's own copy gates will say of this option once finish() makes its words slide 1's (the financial check on
     figures is cite_figures): found before a picture is bought"""
     import edition
+    import editorial
     said = lambda b: " ".join(str(x) for x in (b or {}).get("lines") or []).replace("*", "").strip()  # noqa: E731
     claim, dek = said(o.get("claim")), said(o.get("dek"))
-    return [x.replace("slide 1: ", "") for x in edition.copy_errors(1, {"title": claim, "dek": dek, "fact": ""}) if "numbers outside" not in x]
+    lines = [str(x) for k in ("label", "claim", "dek") for b in [o.get(k) or {}] for x in b.get("lines") or [b.get("text")] if x]
+    return [x.replace("slide 1: ", "") for x in edition.copy_errors(1, {"title": claim, "dek": dek, "fact": ""}) if "numbers outside" not in x] \
+        + editorial.copy_issues(lines)                  # line by line, as poster.py reads the drawn cover (E-293)
 
 
 def ink(color, name):

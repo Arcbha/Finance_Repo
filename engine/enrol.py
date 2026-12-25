@@ -32,11 +32,21 @@ def enrolled(text, slug):
     return (new, model) if slug in json.loads(new)["controller"]["trial_slugs"] else (text, "")
 
 
+MUST = ("premarket", "midday", "postmarket", "evening")      # carousel editions: their fallback is the old planner path (S2)
+
+
 def main(argv):
+    """exit 2 when a carousel edition's post could not be enrolled: studio_run.sh retries once and then stops the build, because the
+    fallback is the old planner path, over 100M tokens a finished post (Account 2's simplification audit, S2, 25 Dec)"""
     if not argv or argv[0].startswith("-"):
         sys.exit(__doc__)
     f = ROOT / "studio/model-routing.json"
-    new, model = enrolled(f.read_text(), argv[0])
+    try:
+        new, model = enrolled(f.read_text(), argv[0])
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        m = DAY.fullmatch(argv[0])
+        print(f"{argv[0]}: not enrolled ({type(exc).__name__}: {exc})", file=sys.stderr)
+        sys.exit(2 if m and m[1] in MUST else 1)
     if not model:
         print(f"{argv[0]}: its settings stay as they are")
         return

@@ -10,14 +10,15 @@ import recheck
 import repair_round as rr
 
 SLUG = "premarket-2099-01-05"
+SEEN = "A ledger lies open above the words and every line reads in full."          # every full review says it of slide 3
 FIRST = {"what": "Capri Global raised money from big investors", "why": "it wanted more funds for its lending", "score": 3,
          "soWhat": "your share of the company is a little smaller now",
          "confusions": [{"slide": 2, "line": "It got smaller.", "why": "what did?"}], "repeats": [],
-         "desk": {"verdict": "FIX", "voice": "PASS", "fixes": [{"slide": 2, "change": "say what got smaller"}],
+         "desk": {"verdict": "FIX", "voice": "PASS", "slide3": SEEN, "fixes": [{"slide": 2, "change": "say what got smaller"}],
                   "figures": [{"slide": 2, "figure": "₹10", "fact": "none", "ok": False}, {"slide": 3, "figure": "₹220", "fact": "F05", "ok": True}]},
          "freshness": {"verdict": "PASS", "elements": ["coin stack", "ledger"], "resting_hits": []}, "motion": {"review": "pass: pages turn"}}
 GOOD = {**FIRST, "score": 5, "confusions": [], "freshness": {"verdict": "PASS", "elements": ["share register"], "resting_hits": []},
-        "desk": {"verdict": "PASS", "voice": "PASS", "fixes": [], "figures": [{"slide": 2, "figure": "₹3,500 crore", "fact": "F05", "ok": True}]}}
+        "desk": {"verdict": "PASS", "voice": "PASS", "slide3": SEEN, "fixes": [], "figures": [{"slide": 2, "figure": "₹3,500 crore", "fact": "F05", "ok": True}]}}
 
 
 @pytest.fixture

@@ -219,6 +219,56 @@ def refit(lines, count, width):
     return best
 
 
+FACE = {"claim": (800, -.03, 1), "dek": (500, 0, .9)}      # weight, letter-spacing (cover_build.page), and how far code may shrink the size
+
+
+def seat(block, k, lines):
+    """the block that prints these words on as many lines as it has now, measured in the cover's own font: over the frame's whole width,
+    and a dek up to a tenth smaller. → {"lines", "w", "size"}, or None when they do not fit. Counting letters refused "Belrise Industries
+    had its best day since listing." in a cover with room for it (test 56, E-309)"""
+    from compose import text_px
+    from cover_build import W
+    x, w, size = block.get("x"), block.get("w"), block.get("size")
+    if not all(isinstance(v, (int, float)) for v in (x, w, size)):
+        return None
+    ws, count, wide = " ".join(lines).split(), len(block["lines"]), W - 2 * x
+    weight, spacing, least = FACE[k]
+    px = lambda t, at: text_px(t.replace("*", ""), at, weight, spacing) * 1.01  # noqa: E731
+    if any(t.count("*") % 2 for t in ws) or not px("x", size):
+        return None
+    ways = [[" ".join(ws[a:b]) for a, b in zip((0, *c), (*c, len(ws)))] for n in range(count) for c in itertools.combinations(range(1, len(ws)), n)]
+    ways = [t for t in ways if not any(re.search(r"\d$", x) for x in t[:-1])]
+    whole = [t for t in ways if all(re.search(r"[.!?,;:]$", x) for x in t)]        # each line a phrase of its own reads best
+    for some in (whole, ways):
+        for at in range(int(size), int(-(-size * least // 1)) - 1, -1):
+            best = min(some, key=lambda t: max(px(x, at) for x in t), default=None)
+            if best and (need := max(px(x, at) for x in best)) <= wide:
+                return {"lines": best, "w": max(int(w), min(int(wide), int(need) + 8)), "size": at}
+    return None
+
+
+def cover_full_name(o, found, pack):
+    """"name the company in full: Belrise Industries, replacing the short Belrise": the exact words are given, so code writes them in the
+    cover's claim and dek → {field: lines}. Only a name the facts hold, and never where two companies in the facts start with that word:
+    "Vedanta" may be Vedanta Limited or Vedanta Aluminium"""
+    from carousel import alone
+    facts, out = " ".join(str(r.get("text") or "") for r in pack.values()), {}
+    names = lambda first: {m[1] for m in re.finditer(rf"\b{re.escape(first)}\s+([A-Z][\w&]+)", facts)}  # noqa: E731
+    for f in found:
+        if not re.search(r"(?i)\b(?:in full|full (?:company )?name)\b", f["what"]):
+            continue
+        for m in re.finditer(r"\b([A-Z][\w&]+) ([A-Z][\w&]+)\b", f["what"]):
+            if names(m[1]) != {m[2]} or not re.search(rf"\b{re.escape(m[1])}\b(?! {re.escape(m[2])})", f["what"]):
+                continue
+            for k, lines in cover_lines(o).items():
+                old = out.get(k, lines)
+                text = " ".join(old)
+                new = alone(m[0]).sub(lambda hit: hit[0].replace(m[1], m[0], 1), text)
+                if new != text and (block := seat(o[k], k, [new])):
+                    out[k] = block["lines"]
+    return out
+
+
 def cover_patch(s1, o, patch, sources, companies=()):
     """→ (claim / dek lines to print, why refused): shape first, then the same figure and meaning checks as any slide"""
     now = cover_lines(o)
@@ -230,6 +280,8 @@ def cover_patch(s1, o, patch, sources, companies=()):
         if len(v) > len(now[k]) or line_max(v) > room(o[k]):
             # the 7:00 post of 24 December: a dek two characters too wide on its second line, with room on its first, was refused twice
             laid = refit(v, len(now[k]), room(o[k])) if k == "dek" else None
+            if not laid and (block := seat(o[k], k, v)):
+                laid = block["lines"]
             if not laid:
                 long = max((x.replace("*", "") for x in v), key=len)
                 return None, f"the new {k} does not fit where the old one stood: at most {len(now[k])} line(s) of {room(o[k])} " \
@@ -559,6 +611,7 @@ def review_findings(d, spec, export=""):
     export: the exports the review saw, when a round has changed some of them since (carry_on)"""
     import cold_read
     import post_state
+    import slide_build
     rec = read(Path(d) / "cold-read.json")
     if not export:
         rec = post_state.standing(d, rec)               # what it said about slides changed since is for the next look
@@ -599,9 +652,15 @@ def review_findings(d, spec, export=""):
         change = own_words(change, twice) if twice else change
         note = f" [say it without {', '.join(sorted(twice))}: another slide already prints it]" if twice else ""
         out += [finding(who, f"desk: {order}{note if who != 'picture' else ''}", n) for who, order in desk_orders(d, spec, n, change)]
+    pack = slide_build.facts(Path(d).name) if desk.get("figures") else {}
     for f in desk.get("figures") or []:
         if isinstance(f, dict) and (not f.get("ok") or str(f.get("fact", "none")).strip().lower() in ("", "none")):
             fig, n = repair.numbers(str(f.get("figure", ""))), f.get("slide")
+            fact = str((pack.get(str(f.get("fact"))) or {}).get("text") or "")
+            if fig and fig <= repair.numbers(fact) and any(fig <= repair.numbers(x["set"]) for x in desk.get("fixes") or [] if x.get("slide") == n and x.get("set")):
+                # the desk kept a confirmed figure in its own new line: it was the old line that told it wrongly. "are down 33%" in the desk's
+                # words was refused for the 33% it had marked under them (test 55, E-308). Its fix above stands as this slide's finding
+                continue
             ok = n != 1 and words_owner(d, spec, n) == "copy" and editable(slide(n), fig)
             out.append(finding("copy" if ok else "facts", f"desk: {f.get('figure')} has no confirmed fact: remove it", n, fig if ok else ()))
     fresh = rec.get("freshness") if isinstance(rec.get("freshness"), dict) else {}
@@ -1207,7 +1266,8 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
         if why:
             return "", why
         for k, v in clean.items():
-            cover["option"][k]["lines"] = v
+            block = cover["option"][k]
+            block.update((seat(block, k, v) if line_max(v) > room(block) else None) or {"lines": v})
         return "cover " + "; ".join(f"{k}: “{said(now[k])}” → “{said(v)}”" for k, v in clean.items()), ""
     if isinstance(patch, dict):
         body, kept = BODY.get(s.get("block")), code_line(s)
@@ -1250,7 +1310,7 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
             add_fact(s, fid, text)
     if "copy" in clean:
         slide_build.heading_echo(s)
-    lost_now = lambda: repair.numbers(printed(old)) - repair.numbers(printed(s)) - drop  # noqa: E731
+    lost_now = lambda: repair.lost_figures(printed(old), printed(s)) - drop  # noqa: E731
     worse_now = lambda: [x for k, x in sorted({**complaints(spec, n, pack), **writing(spec, n)}.items()) if k not in before]  # noqa: E731
     worse = worse_now()
     # only too long: code cuts it, as in the first draft. "41 words on the slide (≤ 38)" bought two more requests (midday-2026-12-21-v2, E-214)
@@ -1401,6 +1461,7 @@ def carry_on(slug, d):
 
 def after_failure(slug, stage, d=None):
     """→ {"retry": run the failed stage again, "fixed": [...], "left": [{owner, slide, what}], "asked": a model was called}"""
+    import slide_build
     d = Path(d or folder(slug))
     cj = d / "carousel.json"
     row = current(d).get("stages", {}).get(stage)
@@ -1455,11 +1516,22 @@ def after_failure(slug, stage, d=None):
             left.append(f)
         elif f["owner"] == "copy" and (f["slide"] not in notes or still_wrong(spec, f["slide"], f)):
             per_slide.setdefault(f["slide"], []).append(f)
+    cover_done = []                                # what code settled on the cover: open again if the cover has to go back
     if stage == "review" and reviewer_words.on(slug):
         notes, whole = print_reviewer_words(d, spec, per_slide)
         changed |= set(notes)
         fixed += [f"slide {n}: {w}" for n, w in notes.items()]
         per_slide = {n: f for n, f in per_slide.items() if n not in whole}
+        if cover and 1 in per_slide and (named := cover_full_name(cover["option"], per_slide[1], slide_build.facts(slug))):
+            note, why = one_answer(spec, 1, per_slide[1], named, slide_build.facts(slug), cover)
+            print("slide 1: the full company name " + (f"refused ({why})" if why else "written by code"))
+            if not why:
+                changed.add(1)
+                fixed.append(f"slide 1: {note}")
+                cover_done = [f for f in per_slide[1] if re.search(r"(?i)\b(?:in full|full (?:company )?name)\b", f["what"])]
+                per_slide[1] = [f for f in per_slide[1] if f not in cover_done]
+                if not per_slide[1]:
+                    del per_slide[1]
     refused_clip = "; ".join(re.sub(r"^(cover loop|desk): (fail: ?)?", "", f["what"], flags=re.I) for f in clip[-1:])
     no_cut = stage == "review" and still_cover.filmed(pdir) and still_cover.next_cut(pdir) is None
     if clip and not (stage == "review" and still_cover.free_left(pdir)) and (no_cut or still_cover.refusals(pdir, refused_clip)) and still_cover.settle(spec, pdir, refused_clip):
@@ -1520,7 +1592,7 @@ def after_failure(slug, stage, d=None):
             saved.back()
             cj.write_text(after_slides)
             fixed = [x for x in fixed if not x.startswith("slide 1: ")]
-            left += [{**f, "what": f"{f['what']} [cover put back: {why}]"} for f in (per_slide[1] if recover else []) + clip]
+            left += [{**f, "what": f"{f['what']} [cover put back: {why}]"} for f in (cover_done + per_slide.get(1, []) if recover else []) + clip]
         elif clip:
             fixed.append("slide 1: a new take of the loop")
     retired = False
