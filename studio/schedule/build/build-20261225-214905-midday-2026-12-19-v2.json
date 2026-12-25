@@ -1,10 +1,13 @@
 {
- "slug": "midday-2026-12-19-v2",
- "kind": "midday",
- "note": "",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-25T21:49:05+05:30",
- "status": "pending",
- "why": "Vedanta: slide 5's broken sentence is refused by code and the writer is asked what the headline means for the reader (E-349). One small words call and one look."
+  "slug": "midday-2026-12-19-v2",
+  "kind": "midday",
+  "note": "",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-25T21:49:05+05:30",
+  "status": "running",
+  "why": "Vedanta: slide 5's broken sentence is refused by code and the writer is asked what the headline means for the reader (E-349). One small words call and one look.",
+  "started": "2026-12-25T22:15:55+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
