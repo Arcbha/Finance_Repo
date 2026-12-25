@@ -227,7 +227,8 @@ def problems(slug, spec, notes, measured=None):
         errors.append("mark at least one body story with fact and cite")
     if charts > 1:
         errors.append("choose one comparison")
-    return errors
+    import claims
+    return errors + claims.against(slug, spec)
 
 
 def draft(slug, spec, notes):

@@ -99,7 +99,7 @@ def test_a_distance_from_the_peak_agrees_with_the_companys_own_close():
     peak = "Acme Metal shares are around 30% below their 52-week high of ₹538, recorded in June 2026."
     row = lambda t: {"text": t, "status": "OK", "figures": []}  # noqa: E731
     out = fact_pack.own_prices([row("Acme Metal shares closed at ₹349.80 on Friday."), row(peak)])[1]
-    assert out["text"] == "Acme Metal shares are below their 52-week high of ₹538, recorded in June 2026."
-    assert "30%" not in out["figures"] and "538" in " ".join(out["figures"])
+    assert out["text"] == "Acme Metal shares are about 35% below their 52-week high of ₹538, recorded in June 2026."       # worked out from the two prices (E-291)
+    assert "35%" in out["figures"] and "30%" not in out["figures"] and "538" in " ".join(out["figures"])
     assert fact_pack.own_prices([row("Acme Metal shares closed at ₹376.60 on Friday."), row(peak)])[1]["text"] == peak
     assert fact_pack.own_prices([row("Other Metal shares closed at ₹349.80 on Friday."), row(peak)])[1]["text"] == peak

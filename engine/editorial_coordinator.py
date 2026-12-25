@@ -824,6 +824,11 @@ def validate(plan, n, notes, slug="", skeleton=None):
     except ImportError:
         pass
     out += contradictions(plan, notes)
+    import claims
+    table = {k: {"id": k, "text": claims.bare(v)} for k, v in fact_index(notes).items()}
+    for x in slides[:-1]:
+        found = claims.slide(x, [table[x["cite"]]] if isinstance(x.get("cite"), str) and x["cite"] in table else [], table)
+        out += [f"slide {x['n']}: {p}" for p in found if not any(p[-40:] in o for o in out)]
     if copy_rules_on(slug):
         out += told_twice(plan)
     if clear_copy.on(slug):
@@ -1133,6 +1138,11 @@ def plan_post(slug, *, write=True, context="production", replies=None):
         if event_words.on(slug):
             for x in event_words.apply(plan.get("slides") or [], slug, fact_index(notes)):
                 print(f"· wording put right by code: {x}")
+        import claims
+        table = {k: {"text": claims.bare(v)} for k, v in fact_index(notes).items()}
+        for x in (plan.get("slides") or [])[:-1]:
+            for why in claims.set_right(x, table) if isinstance(x, dict) else []:
+                print(f"· put right by code: slide {x.get('n')}: {why}")
         problems = validate(plan, n, notes, slug, spec.get("slides"))
         plan, problems = local_repairs(plan, problems, n, notes, slug, spec.get("slides"))
         previous = plan
