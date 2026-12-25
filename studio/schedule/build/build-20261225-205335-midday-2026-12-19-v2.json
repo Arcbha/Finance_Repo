@@ -1,10 +1,13 @@
 {
- "slug": "midday-2026-12-19-v2",
- "kind": "midday",
- "note": "",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-25T20:53:35+05:30",
- "status": "pending",
- "why": "One open line on slide 5, explained in several versions that each failed the reader. E-347 asks for another point of the slide's facts instead. One small words call and one look. Rehearsed free."
+  "slug": "midday-2026-12-19-v2",
+  "kind": "midday",
+  "note": "",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-25T20:53:35+05:30",
+  "status": "running",
+  "why": "One open line on slide 5, explained in several versions that each failed the reader. E-347 asks for another point of the slide's facts instead. One small words call and one look. Rehearsed free.",
+  "started": "2026-12-25T21:05:42+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
