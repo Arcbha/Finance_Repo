@@ -2755,3 +2755,8 @@ look A was all that was left.
 - Cause: in the fact, the clause after the list took the list's last name (Absolut) as the owner of "20 sites", while the article gave them to Pernod, so the strict owner check refused it. And the "can't stand alone" filter refused any sentence with "advert…", meant for the page's "Advertisement" label, so both article sentences that say the filing were out.
 - Rule: an example list ("including", "such as", "like", "among them" followed by bare names) owns no figure after it; the owner before the list comes back at the first clause that is not a bare name. "advert…" marks page furniture only when no lower-case word stands right before it ("a newspaper advertisement" is article text).
 - Check: engine/test_example_list_owner.py (owner after a list, a changed count still refused, the advertisement sentence taken by own_words).
+
+## E-345 · 2026-12-25 · The earring rose over a word of the finished cover
+- Symptom: gold loans (midday-2026-12-17-v2) passed every check, reader 5, and its video showed the earring behind "to" for a moment. The poster kept `motion.cut` 1, chosen after the review refused cut 0 under the old words. Under the new words cut 0 clears every word and passes all motion checks; it was never tried.
+- Rule: a cover rebuilt with new words measures the cuts of its clip from the first again.
+- Check: engine/test_repair_round.py (`test_new_cover_words_get_the_first_cut_of_the_clip_again`).

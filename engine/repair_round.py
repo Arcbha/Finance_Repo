@@ -368,7 +368,9 @@ def run_engine(*argv):
 
 def rebuild_cover(slug, pdir, pick, looped, refused=""):
     """the page and still with the new words, then the saved clip under them → "" or why not. refused: the clip goes too (new_take)"""
-    motion = {k: v for k, v in (read(pdir / "poster.json").get("motion") or {}).items() if k not in ("review", "model_used")}
+    # which cut the review refused was said of the old words: the cuts are measured again on the new ones, the one that clears them first.
+    # Kept, it skipped that cut, and gold loans' earring rose over a word of the new dek (midday-2026-12-17-v2, E-345)
+    motion = {k: v for k, v in (read(pdir / "poster.json").get("motion") or {}).items() if k not in ("review", "model_used", "cut")}
     why = run_engine("cover_build.py", "finish", slug, pick)
     if why or not looped:
         return why

@@ -1556,3 +1556,13 @@ def test_a_dek_is_never_set_off_the_type_ladder():
         got = rr.seat(dek, "dek", [said])
         assert got and " ".join(got["lines"]) == said and not cover_quality.ladder("c", {"dek": {**dek, **got}})
         assert rr.seat({**dek, **got}, "dek", [said])["size"] >= 42
+
+
+def test_new_cover_words_get_the_first_cut_of_the_clip_again(tmp_path, monkeypatch):
+    """the second cut was chosen for the old words; over the new ones it let the earring cover a word the first cut clears (E-345)"""
+    (tmp_path / "poster.json").write_text(json.dumps({"motion": {"action": "the cushion swells", "cut": 1, "review": "pass", "refusals": ["over the dek"]}}))
+    ran = []
+    monkeypatch.setattr(rr, "run_engine", lambda *a: ran.append(a) or "")
+    monkeypatch.setattr(rr, "clip_is_paid", lambda p: True)
+    assert rr.rebuild_cover("x", tmp_path, "c", True) == "" and ran[-1][:2] == ("poster.py", "loop")
+    assert json.loads((tmp_path / "poster.json").read_text())["motion"] == {"action": "the cushion swells", "refusals": ["over the dek"]}
