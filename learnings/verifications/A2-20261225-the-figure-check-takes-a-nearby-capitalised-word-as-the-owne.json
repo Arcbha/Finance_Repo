@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-the-figure-check-takes-a-nearby-capitalised-word-as-the-owne",
+ "history": [
+  {
+   "at": "2026-12-25T22:13:34+00:00",
+   "status": "VERIFIED",
+   "main_commit": "43d4b52cbb00e183591b25e3b10973c5e1c7c5c7",
+   "reason": "Reduced, not solved. Main 43d4b52c against main 4f4f59f7 on the same actual saved articles and facts; the wrong facts are synthetic, made by swapping in another name from the same article. Full names swapped: 18 of 88 accepted before, 5 of 91 after. Rarer and single-word names, never looked at while the fix was written: 166 of 865 accepted before, 84 after, so about one in ten still passes. True side, 191 saved facts: facts wrongly dropped fall from 22 to 19, three true ones come back (Shukra Medtech dividend, Bajaj Healthcare stake, Bajaj Healthcare margin), and none is newly refused. Most of the 5 left are another way of naming the same group. A reader of the facts is still needed for ownership. Measured token saving: none.",
+   "after": 5
+  }
+ ]
+}
