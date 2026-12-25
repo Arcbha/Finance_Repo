@@ -78,7 +78,7 @@ def checkpoint(d, name, inputs, outputs, action, free=False):
     result = action()
     if result.status == "waiting":
         waits += 1
-        if waits > len(provider_ready.WAITS_MIN):
+        if not provider_ready.waits_left(waits, " ".join(result.problems)):
             result.status = "failed"
             result.problems.append(f"the provider was still out after {waits - 1} waits")
         else:
