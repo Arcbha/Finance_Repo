@@ -215,3 +215,24 @@ def test_a_held_post_never_reads_ready(tmp_path, monkeypatch):
     assert got["premarket-2026-12-24"]["state"] == "needs-repair" and got["premarket-2026-12-24"]["issues"][0] == "DO NOT PUBLISH: GIFT Nifty error"
     assert got["other"]["state"] == "ready"
     assert jobs.held("premarket-2026-12-24-v3") == "GIFT Nifty error" and jobs.held("premarket-2026-12-24") and not jobs.held("premarket-2026-12-23")
+def test_the_stopped_chat_scan_reads_job_files_in_one_batch_and_fails_loudly(tmp_path, monkeypatch, capsys):
+    """25 Dec 2026 (Account 2): the restart of stopped chats timed out at 25 s and printed "QUEUED 0"; one `git show` per job per
+    branch was ~30,000 processes. Files are read through one cat-file --batch, and autoqueue exits 3 when the scan can't finish."""
+    import subprocess
+    import sys
+    import jobs
+    g = tmp_path / "g"
+    subprocess.run(["git", "init", "-q", str(g)], check=True)
+    (g / "a.json").write_text('{"id": "x"}')
+    subprocess.run(["git", "-C", str(g), "add", "a.json"], check=True)
+    oid = subprocess.run(["git", "-C", str(g), "hash-object", "a.json"], capture_output=True, text=True).stdout.strip()
+    monkeypatch.setattr(jobs, "ROOT", g)
+    assert jobs.read_blobs(g / ".git", [oid, "0" * 40]) == {oid: '{"id": "x"}'}
+
+    def boom(fetch=True, strict=False):
+        raise jobs.FetchFailed("git fetch of the claude/* branches took > 150 s")
+    monkeypatch.setattr(jobs, "all_jobs", boom)
+    monkeypatch.setattr(sys, "argv", ["jobs.py", "autoqueue"])
+    with pytest.raises(SystemExit) as e:
+        jobs.main()
+    assert e.value.code == 3 and "QUEUED" not in capsys.readouterr().out

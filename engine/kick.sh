@@ -20,7 +20,7 @@ n=$(sed -n 's/^QUEUED //p' <<<"$out")
 python3 engine/schedule.py missed || true
 # chat runs that stopped (usage limit, closed chat) → a build-now "continue" request each (editor 2026-11-28)
 python3 engine/jobs.py reap 2>/dev/null || true   # stale dated jobs (> 3 days) die: never retried (E-115)
-c=$(python3 engine/jobs.py autoqueue 2>/dev/null | tee /dev/stderr | sed -n 's/^QUEUED //p')
+c=$(python3 engine/jobs.py autoqueue | tee /dev/stderr | sed -n 's/^QUEUED //p')
 n=$(( ${n:-0} + ${c:-0} ))
 # requests parked at a usage limit whose reset has passed, or pending ones whose start was lost: nudge the oldest so the
 # commit below lands on main and automerge starts build-now (smart switching, editor 2026-11-27)

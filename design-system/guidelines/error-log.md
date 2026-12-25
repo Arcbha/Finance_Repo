@@ -2624,6 +2624,11 @@ look A was all that was left.
 - Cause: E-247 moved the request's whole spend to one attempt and zeroed the rest, instead of measuring each attempt by itself; run_report read rows by request name only.
 - Rule: every attempt is measured from its own receipt and the step rows between the previous attempt's receipt and its own (run_report.window/rows_of). Nothing is zeroed. Media dollars equal the receipts' on every retried request (conservation test). Account 2 patch 09.
 - Check: engine/test_token_ledger.py (each attempt its own spend, retry not fresh, one clock, timeless row, receipts conservation).
+## E-330 · 2026-12-25 · Stopped chats were never restarted: the scan gave up and said "none"
+- Symptom: after today's usage limit, the hourly restart of stopped chats printed "QUEUED 0" while chat jobs sat open (Account 2, scheduling/DEFECT-stopped-chats).
+- Cause: jobs.py fetched every claude/* branch's whole tree at depth 1 (over 4 min for 217 branches), was cut off at 25 s, then read the refs it had and reported nothing to restart; reading them was one `git show` per job per branch (~30,000 processes).
+- Rule: the scan fetches the branch tips' commits (tree:0), then in one request the root trees of branches touched in the last 7 days (no blobs), then in one request their job files, and reads them through one `cat-file --batch`: about 8 s in all. autoqueue never prints "QUEUED 0" on a list it could not read: a fetch that fails or passes 150 s exits 3 with an ::error:: line.
+- Check: engine/test_early_checks.py (batch read, loud failure).
 ## E-314 · 2026-12-25 · True facts held over the article's own year, weekday or the sentence next door
 - Symptom: a free check of the next validation story and of every fact held so far found more true sentences held: "in November 2026" where the article prints "in November", "on Tuesday, 22 Dec 2026" where it prints "On Tuesday", and Pernod Ricard's main news, because the next sentence says "without mentioning any further details".
 - Cause: each year had to be printed in the same sentence, and a "without" anywhere in a two-sentence passage counted as a denial of the whole passage.
