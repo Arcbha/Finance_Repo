@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The payout pour",
+   "idea": "A giant fuel nozzle pours a broad golden payout into one shareholder's brass pot. The oil company pays, and only the person already in place collects.",
+   "beats": "Read the claim, follow the nozzle in from the right edge, fall with the gold into the pot, then land on the dek beside it: be in place by 30 December.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-26-v2-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-26-v2-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The barrier comes down",
+   "idea": "A railway boom barrier closes in front of an oil tank wagon. The cutoff becomes a physical gate, and one picture joins the oil company to the railway companies in the post.",
+   "beats": "See the striped boom across the frame, spot the oil wagon behind it, then read the claim and the date below.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-26-v2-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-26-v2-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "Option a answers the reader's question at a glance: the oil company pays, and the person already in place collects. It has a human face, one large simple movement and a pot that can return on slide 3. Option c shows the deadline well but says less about the money."
+}

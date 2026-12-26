@@ -1,0 +1,4 @@
+{"at": "2026-12-26T05:42:45Z", "stage": "slide-build", "agent": "engine+deepseek", "calls": 2, "input": 3605, "output": 2328, "status": "ok", "notes": "6 slide(s) written"}
+{"at": "2026-12-26T05:53:53Z", "stage": "repair-round", "agent": "engine+deepseek", "calls": 1, "input": 1156, "output": 364, "status": "left", "notes": "slide 4: adds: 54 words on the slide (\u2264 50); slide 6: empty answer; slide 8: new figure(s) ['28'] not in the slide or its fact"}
+{"at": "2026-12-26T05:53:58Z", "stage": "repair-round-again", "agent": "engine+deepseek", "calls": 1, "input": 1118, "output": 251, "status": "left", "notes": "slide 6: rows rewritten; slide 8: heading, dek rewritten; slide 4: adds: 60 words on the slide (\u2264 50)"}
+{"at": "2026-12-26T05:54:01Z", "stage": "repair-round-short", "agent": "engine+deepseek", "calls": 1, "input": 748, "output": 99, "status": "left", "notes": "slide 4: adds: 55 words on the slide (\u2264 50)"}

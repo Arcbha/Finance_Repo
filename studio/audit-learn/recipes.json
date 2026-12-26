@@ -1568,39 +1568,6 @@
  ],
  "Follow slide": [
   {
-   "post": "midday-2026-12-17",
-   "kind": "carousel",
-   "at": "2026-12-17T18:11:12Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "slides[3].items[0]",
-     "from": "Gold worth ₹100 backs a ₹75 loan: the loan is 75% of the gold (illustration).",
-     "to": "Gold worth ₹100 backs a ₹75 loan (illustration)."
-    },
-    {
-     "path": "slides[3].items[2]",
-     "from": "The loan is now 83% of the gold's value, above the 75% cap.",
-     "to": "The loan is now 83% of the gold's value, above its cap."
-    },
-    {
-     "path": "slides[4].dek",
-     "from": "A gold fall leaves each loan with less backing against its cap.",
-     "to": "A gold fall leaves each loan lenders hold with less backing against the cap."
-    },
-    {
-     "path": "slides[6].copy[0]",
-     "from": "Each gold loan rests on the gold pledged for it.",
-     "to": "Each loan lenders hold rests on the gold pledged for it."
-    },
-    {
-     "path": "slides[7].line",
-     "from": "Gold is the collateral behind every gold loan.",
-     "to": "Gold is the collateral behind each loan. Watch its price."
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-18",
    "kind": "carousel",
    "at": "2026-12-19T00:48:25Z",
@@ -1814,6 +1781,74 @@
      "path": "slides[7].line",
      "from": "Follow The Rupee Magazine for 2027 unlock dates.",
      "to": "Follow The Rupee Magazine — dates first, rumours never."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-26-v2",
+   "kind": "carousel",
+   "at": "2026-12-26T05:55:24Z",
+   "changed": 16,
+   "changes": [
+    {
+     "path": "slides[1].dek",
+     "from": "The oil and gas company announced ₹3 per share. Only its shareholders on the rec",
+     "to": "The oil and gas company announced ₹3 per share. Only its shareholders who qualif"
+    },
+    {
+     "path": "slides[1].lockedCopy.dek",
+     "from": "The oil and gas company announced ₹3 per share. Only its shareholders on the rec",
+     "to": "The oil and gas company announced ₹3 per share. Only its shareholders who qualif"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "The FY27 payout needs shares in your account by the record date, Thursday, 31 De",
+     "to": "The payout is for FY27, and the record date is Thursday, 31 December 2026."
+    },
+    {
+     "path": "slides[3].chromeColors.swipe",
+     "from": "#1B1A40",
+     "to": "#4E4A6B"
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": "That BSE close on Thursday was 0.48% higher than the previous close.",
+     "to": "That was up 0.48% from its previous close on BSE on Thursday, 24 December 2026."
+    },
+    {
+     "path": "slides[4].dek",
+     "from": "Indian Oil Corporation share buyers saw it close at ₹146.70 per share on 24 Dece",
+     "to": "Indian Oil Corporation share buyers had a market price of ₹146.70 per share at T"
+    },
+    {
+     "path": "slides[4].lockedCopy.dek",
+     "from": "Indian Oil Corporation share buyers saw it close at ₹146.70 per share on 24 Dece",
+     "to": "Indian Oil Corporation share buyers had a market price of ₹146.70 per share at T"
+    },
+    {
+     "path": "slides[5].dek",
+     "from": "Owners of Rail Vikas shares have seen the price fall. The dividend is separate.",
+     "to": "The dividend is separate from the price loss for owners of Rail Vikas shares."
+    },
+    {
+     "path": "slides[5].lockedCopy.dek",
+     "from": "Owners of Rail Vikas shares have seen the price fall. The dividend is separate.",
+     "to": "The dividend is separate from the price loss for owners of Rail Vikas shares."
+    },
+    {
+     "path": "slides[5].rows[0].change",
+     "from": "this is a fall, not a rise",
+     "to": "down over two weeks"
+    },
+    {
+     "path": "slides[5].rows[0].name",
+     "from": "Rise in the price over two weeks",
+     "to": "Two-week decline"
+    },
+    {
+     "path": "slides[6].dek",
+     "from": "The railway caterer's board meets on 28 December to consider a FY27 dividend.",
+     "to": "The railway caterer's board meets on 28 December for a FY27 payout."
     }
    ]
   }
@@ -6745,17 +6780,6 @@
  ],
  "Follow visible": [
   {
-   "post": "evening-2026-12-19",
-   "kind": "carousel",
-   "at": "2026-12-19T18:10:24Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-21",
    "kind": "carousel",
    "at": "2026-12-21T02:17:55Z",
@@ -6967,6 +6991,74 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-26-v2",
+   "kind": "carousel",
+   "at": "2026-12-26T05:55:24Z",
+   "changed": 16,
+   "changes": [
+    {
+     "path": "slides[1].dek",
+     "from": "The oil and gas company announced ₹3 per share. Only its shareholders on the rec",
+     "to": "The oil and gas company announced ₹3 per share. Only its shareholders who qualif"
+    },
+    {
+     "path": "slides[1].lockedCopy.dek",
+     "from": "The oil and gas company announced ₹3 per share. Only its shareholders on the rec",
+     "to": "The oil and gas company announced ₹3 per share. Only its shareholders who qualif"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "The FY27 payout needs shares in your account by the record date, Thursday, 31 De",
+     "to": "The payout is for FY27, and the record date is Thursday, 31 December 2026."
+    },
+    {
+     "path": "slides[3].chromeColors.swipe",
+     "from": "#1B1A40",
+     "to": "#4E4A6B"
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": "That BSE close on Thursday was 0.48% higher than the previous close.",
+     "to": "That was up 0.48% from its previous close on BSE on Thursday, 24 December 2026."
+    },
+    {
+     "path": "slides[4].dek",
+     "from": "Indian Oil Corporation share buyers saw it close at ₹146.70 per share on 24 Dece",
+     "to": "Indian Oil Corporation share buyers had a market price of ₹146.70 per share at T"
+    },
+    {
+     "path": "slides[4].lockedCopy.dek",
+     "from": "Indian Oil Corporation share buyers saw it close at ₹146.70 per share on 24 Dece",
+     "to": "Indian Oil Corporation share buyers had a market price of ₹146.70 per share at T"
+    },
+    {
+     "path": "slides[5].dek",
+     "from": "Owners of Rail Vikas shares have seen the price fall. The dividend is separate.",
+     "to": "The dividend is separate from the price loss for owners of Rail Vikas shares."
+    },
+    {
+     "path": "slides[5].lockedCopy.dek",
+     "from": "Owners of Rail Vikas shares have seen the price fall. The dividend is separate.",
+     "to": "The dividend is separate from the price loss for owners of Rail Vikas shares."
+    },
+    {
+     "path": "slides[5].rows[0].change",
+     "from": "this is a fall, not a rise",
+     "to": "down over two weeks"
+    },
+    {
+     "path": "slides[5].rows[0].name",
+     "from": "Rise in the price over two weeks",
+     "to": "Two-week decline"
+    },
+    {
+     "path": "slides[6].dek",
+     "from": "The railway caterer's board meets on 28 December to consider a FY27 dividend.",
+     "to": "The railway caterer's board meets on 28 December for a FY27 payout."
     }
    ]
   }
