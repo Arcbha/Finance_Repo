@@ -1,28 +1,26 @@
 {
   "step": "review",
-  "status": "waiting",
+  "status": "failed",
   "problems": [
-    "Review: changed · slides 1, 3, 7 changed since the last look",
-    "Second review: slide(s) 1, 3, 7 only; the first review stands for the rest",
-    "The fresh reader could not run: Both Claude accounts are unavailable for sonnet."
+    "copy: slide 7: reader: “RBI plans to favour loans of varying lengths” — Slide 4 says VRR means variable-rate repo, so it is the rate that varies. I had to guess whether 'varying lengths' means these same VRR loans or a new kind of longer or mixed-term loan. [repair refused: adds: 41 words on the slide (≤ 38)]",
+    "copy: slide 7: reader: “Bank funding teams will watch these loan terms as certificates of deposit come due.” — No particular loan terms have been stated before 'these' on this slide, so I had to guess whether it means the length of the loans, the rate or other conditions. [repair refused: adds: 41 words on the slide (≤ 38)]",
+    "copy: slide 7: desk: Attribute the plan to a person familiar, and say plainly that these repo loans vary in duration. [repair refused: adds: 41 words on the slide (≤ 38)]"
   ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 6.0,
-      "rc": 3
+      "seconds": 39.4,
+      "rc": 1
     }
   ],
-  "retry_at": "2026-12-26T09:32:00+00:00",
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/audit.txt": "ef942b98b50af094b98a43e057a10e611f42f94acf01f1121d44427cf4c585f3"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/audit.txt": "a50ea565358252072374defb23c4be322342f70d9332345826fea092b001010a"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/desk.md": "c563d8df3f566f518c97bdd64388492e8bfc95d479507f76123ee755e2965676",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/cold-read.json": "fc134384517477127ccbf4d9f0817428cb4bb99119d67a8573b5f367ef8d524a"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/desk.md": "013bfb66a18ab7ba30f6591cf85377915d811a2357b0ebafd87bd50e16775653",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/cold-read.json": "39fc81b6b26fae4f695748109b3992d7ad9ed679da1d028cc56db95fd1e4be76"
   },
-  "at": "2026-12-26T09:20:23+00:00",
+  "at": "2026-12-26T10:17:27+00:00",
   "req": "build-20261226-123001-evening-2026-12-21-v5",
-  "attempt": "51926614140.1",
-  "waits": 1
+  "attempt": "51932970220.1"
 }

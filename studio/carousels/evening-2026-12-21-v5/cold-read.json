@@ -1,28 +1,24 @@
 {
-  "export": "5ebce8f73a01adf28251b77cc7d743e5fb8da902d9ae0e61bd0a400ddc899a40",
+  "export": "021b50f9066fe2e9d733ea99a628b89f6edd0c790c114c647f5240bc782598b2",
   "reader": "sonnet",
-  "at": "2026-12-25T21:02:13+00:00",
-  "what": "The RBI held one-on-one talks with treasurers at mostly state-run banks about how they would raise money to replace deposits coming due.",
-  "why": "Banks are more than ₹3 trillion short of cash, with large certificates of deposit maturing, strong credit growth, tax outflows and subdued government spending.",
-  "soWhat": "As an investor or depositor, I should watch how banks find replacement cash and on what RBI loan terms, though the slides do not spell out any effect on my deposit rates or bank shares.",
-  "score": 4,
+  "at": "2026-12-26T10:17:19+00:00",
+  "what": "Indian banks are more than ₹3 trillion short of cash, and the RBI has been asking lenders, mostly state-run ones, how they will replace certificates of deposit that are coming due.",
+  "why": "Strong credit growth, tax outflows and subdued government spending drained cash just as ₹6.7 trillion of bank deposit certificates are due to mature between 21 December and 31 March.",
+  "soWhat": "As an investor, I should watch how banks find replacement money and how much the RBI lends them, though the slides don't say what this means for my deposits, bank shares or returns.",
+  "score": 3,
   "confusions": [
     {
-      "slide": 3,
-      "line": "Worries included many deposits coming due.",
-      "why": "I had to guess whether these 'deposits' are the certificates of deposit on slide 2 or ordinary customer deposits, and whose worry it was, the RBI's or the banks'."
-    }
-  ],
-  "repeats": [
+      "slide": 7,
+      "line": "RBI plans to favour loans of varying lengths",
+      "why": "Slide 4 says VRR means variable-rate repo, so it is the rate that varies. I had to guess whether 'varying lengths' means these same VRR loans or a new kind of longer or mixed-term loan."
+    },
     {
-      "slides": [
-        3,
-        8
-      ],
-      "figure": "Follow The Rupee Magazine",
-      "why": "The follow request on slide 3 comes again on slide 8 with much the same promise of news on how banks get cash."
+      "slide": 7,
+      "line": "Bank funding teams will watch these loan terms as certificates of deposit come due.",
+      "why": "No particular loan terms have been stated before 'these' on this slide, so I had to guess whether it means the length of the loans, the rate or other conditions."
     }
   ],
+  "repeats": [],
   "desk": {
     "rule": "I checked repeated figures hardest; 14 and 28 days appear on both slides 4 and 5.",
     "figures": [
@@ -73,23 +69,32 @@
         "figure": "nearly three years",
         "fact": "F02",
         "ok": true
+      },
+      {
+        "slide": 1,
+        "figure": "over ₹3 trillion",
+        "fact": "F02",
+        "ok": true
       }
     ],
-    "fixes": [],
-    "clearer": [
+    "fixes": [
       {
-        "slide": 3,
+        "slide": 7,
+        "change": "Attribute the plan to a person familiar, and say plainly that these repo loans vary in duration.",
         "set": {
+          "headline": "RBI to favour repo loans of different durations",
+          "dek": "Bank funding teams have certificates of deposit coming due.",
           "body": [
-            "These one-on-one talks with bank treasurers covered scarce cash. One worry: many bank certificates of deposit coming due."
+            "A person familiar with RBI thinking says it will prioritise these over other cash tools."
           ]
         }
       }
     ],
-    "slide3": "A moustached man in glasses looks toward a bank branch below the headline and text, above the follow line, and every line reads in full.",
+    "slide3": "The cover's man, now in profile, watches a bank branch counter, with headline and text above, follow line below, all fully readable.",
     "voice": "PASS",
-    "verdict": "PASS",
-    "why": "Slide 3 matches F04, prints no unsupported figure, and settles the last review's unclear wording."
+    "verdict": "FIX",
+    "why": "Slide 7 states a single person's account as a settled RBI plan, and its loan wording confused the blind reader.",
+    "clearer": []
   },
   "freshness": {
     "elements": [
@@ -113,20 +118,25 @@
     "verdict": "PASS",
     "why": "The empty-pockets cover and photo-led inner slides read as a new post; only common layouts recur."
   },
+  "motion": {
+    "review": "pass: The orange pocket cloth ripples gently along its folds while the man, text and background appear to stay still."
+  },
   "recheck": {
     "slides": [
-      3
+      1,
+      3,
+      7
     ],
-    "first": "53f4e7f6bba0d913"
+    "first": "5ebce8f73a01adf2"
   },
   "files": {
-    "01.mp4": "babd3a1b85e98acb11aa0ac2c112ff0e813759543831c5f7cf8aa9f87cc2da04",
+    "01.mp4": "a1dfc4d19ab8a50fae8861fdb6efaab89d6979311e6e860af8ec5390e8c4cff4",
     "02.png": "a9ff5093a967e953cbb15beea951acdec6064387082f217abf5b1276af8996c2",
-    "03.png": "eb62d849f2ccc31cd33874d99d85a3bd3ca093ab2a852504b65df16333cc08e7",
+    "03.png": "b042dfcdccf8d4b4bd63657c06ba34576a2ea17b50e57d45f2abb8d91163a698",
     "04.png": "25c9ee5a1372461bb0996ccdf2eb64a8aca7b8ff69c59a6717ef3ce6b662c9bd",
     "05.png": "7f4f64f4d753442f6a43c9e964069c937e54373b958dffe1d17aa8093b84ff17",
     "06.png": "54ec55af695e79a494997b8abaee37122cbfadf93452e4b4edbda2c5f9950ebf",
-    "07.png": "18992c24012403b4666067df403955f997f55f5dfa036154da3875a72412a52a",
+    "07.png": "e2ea5dbe3fd837e46468c798ed10abce503b6c14fbff459e6dac36486a6d3064",
     "08.png": "3b9c45b2a3b94a2d2d0adf7c4955b7f7d5663741f02db9cbbfd801a5194a54d0"
   },
   "looks": {
