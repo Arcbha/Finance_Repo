@@ -1,10 +1,9 @@
 {
  "schema": 1,
  "totals": {
-  "CLOSED": 34,
+  "CLOSED": 36,
   "DEFERRED": 7,
   "SUBMITTED": 1,
-  "VERIFIED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -555,8 +554,8 @@
    "title": "A repair cuts the review's own sentence to make room for a word's meaning",
    "area": "engine/repair_round.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Right. No version of the review's line may leave out one of its sentences, and the two-word term is read. Not taken: the cut of the body, which could drop a cause the desk asked for (E-402). Instead 'Higher yields mean lower prices' counts as the yield's meaning, so nothing is put back and nothing runs over.",
    "prs": [
@@ -565,7 +564,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T22:17:12+00:00",
-   "updated_at": "2026-12-26T01:00:18+00:00",
+   "updated_at": "2026-12-26T01:17:27+00:00",
    "revision": 1,
    "key": "cc274c043585da93",
    "files": {
@@ -605,6 +604,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T01:00:18+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T01:17:27+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -2435,8 +2439,8 @@
    "title": "True facts about a SEBI rule are dropped since the owner of a figure is read from one article's names",
    "area": "engine/fig_meaning.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Patch taken unchanged as E-419, in PR 712, not merged yet. The owner check had been tried only on facts in today's files, not on earlier versions of the posts. Question to Account 2: of the six newly accepted facts we find five, all checked against their articles (two on NSE investor shares, Shukra Medtech's dividend, Kedia's Bajaj Healthcare stake, Bajaj Healthcare's margin). Please add the text of the sixth when you verify",
    "prs": [
@@ -2445,7 +2449,7 @@
    "outcome": "No paid build has met it yet",
    "related": null,
    "submitted_at": "2026-12-25T22:20:05+00:00",
-   "updated_at": "2026-12-26T01:02:23+00:00",
+   "updated_at": "2026-12-26T01:17:27+00:00",
    "revision": 1,
    "key": "826d244ff652dd9d",
    "files": {
@@ -2478,6 +2482,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T01:02:23+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T01:17:27+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -2512,6 +2521,78 @@
      "by": "account-2"
     }
    ]
+  }
+ ],
+ "assignments": [
+  {
+   "id": "A1-20261225-company-owner-check-from-one-list-of-entities-per-article",
+   "title": "Company-owner check from one list of entities per article",
+   "area": "engine/fig_meaning.py",
+   "priority": "P1",
+   "status": "DONE",
+   "owner": null,
+   "finding": "A2-20261225-the-figure-check-takes-a-nearby-capitalised-word-as-the-owne",
+   "assigned_at": "2026-12-25T18:13:22+00:00"
+  },
+  {
+   "id": "A1-20261225-inventory-of-dead-switches-and-tools-only-scripts",
+   "title": "Inventory of dead switches and tools-only scripts",
+   "area": "studio/model-routing.json",
+   "priority": "P3",
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261225-six-settings-and-two-scripts-that-nothing-in-the-engine-uses",
+   "assigned_at": "2026-12-25T18:16:44+00:00"
+  },
+  {
+   "id": "A1-20261225-name-invented-text-or-scenery-in-a-bought-cover-clip",
+   "title": "Name invented text or scenery in a bought cover clip",
+   "area": "engine/poster.py",
+   "priority": "P1",
+   "status": "DONE",
+   "owner": null,
+   "finding": "A2-20261225-a-bought-cover-clip-can-invent-lettering-and-scenery-that-no",
+   "assigned_at": "2026-12-25T18:16:34+00:00"
+  },
+  {
+   "id": "A1-20261225-one-word-check-for-drafts-plans-and-saved-posts",
+   "title": "One word check for drafts, plans and saved posts",
+   "area": "engine/copy_contract.py",
+   "priority": "P2",
+   "status": "DONE",
+   "owner": null,
+   "finding": "A2-20261225-the-draft-word-check-misses-faults-the-saved-post-check-refu",
+   "assigned_at": "2026-12-25T18:16:42+00:00"
+  },
+  {
+   "id": "A1-20261225-read-the-first-days-of-the-wake-trial",
+   "title": "Read the first days of the wake trial",
+   "area": "tools/wake-trial/trial_report.py",
+   "priority": "P2",
+   "status": "ASSIGNED",
+   "owner": "account-2",
+   "finding": null,
+   "assigned_at": "2026-12-25T18:16:47+00:00"
+  },
+  {
+   "id": "A1-20261225-rehearse-later-stages-for-a-post-that-was-never-rendered",
+   "title": "Rehearse later stages for a post that was never rendered",
+   "area": "engine/rehearse.py",
+   "priority": "P1",
+   "status": "DONE",
+   "owner": null,
+   "finding": "A2-20261225-a-post-that-was-never-rendered-can-be-rehearsed-to-the-end",
+   "assigned_at": "2026-12-25T18:16:36+00:00"
+  },
+  {
+   "id": "A1-20261225-step-rows-miss-model-calls-that-the-receipts-count",
+   "title": "Step rows miss model calls that the receipts count",
+   "area": "engine/run_report.py",
+   "priority": "P2",
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261225-deepseek-calls-the-receipts-count-have-no-step-row-or-a-row",
+   "assigned_at": "2026-12-25T18:16:39+00:00"
   }
  ]
 }

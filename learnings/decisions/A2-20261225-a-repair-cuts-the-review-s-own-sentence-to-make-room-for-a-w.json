@@ -22,6 +22,13 @@
    "reason": "PR 711 (E-406): no version of the review's line leaves out one of its sentences; tests in test_structure_after_repair.py. 16 December then finished with the review's own words.",
    "finding_commit": "6fe76d27c698c4f73c83cfd25adebc0b84b8bdd2",
    "pr": "711"
+  },
+  {
+   "at": "2026-12-26T01:17:27+00:00",
+   "status": "CLOSED",
+   "key": "cc274c043585da93",
+   "reason": "independently verified",
+   "finding_commit": "04f60d987c91767a5c73ee96224b2078e0fac784"
   }
  ]
 }
