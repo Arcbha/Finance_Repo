@@ -2786,6 +2786,11 @@ look A was all that was left.
 - Rule: build_now.prepare reads the page of a fresh controller test that was never read (free, no model) and sets it aside as "thin" when it gives fewer words than article.MIN_WORDS or no money or percentage figure; the next waiting request runs. A thin record is neither failed nor dead, so it is no attempt and no replay case; the same story sent again is not held behind it. Live posts, resumes and pages that can't be fetched run as before.
 - Check: engine/test_thin_story.py.
 
+## E-422 · 2026-12-26 · A new story of the same day took a finished carousel out of RM Inbox
+- Symptom: Lupin (midday-2026-12-20-v2) and Scripbox (midday-2026-12-24-v3) left the Studio list when another story of their date rendered (Account 2 finding A2-20261226-a-new-story-of-the-same-day…).
+- Cause: previews.prune_index kept one carousel per slug without its -vN, but -v2, -v3 of one day are different stories.
+- Rule: each carousel slug keeps its own card; only a re-render of the same slug, or a redo naming it under "replaces", takes it out. Test: engine/test_prune_stories.py.
+
 ## E-420 · 2026-12-26 · Picture orders with people named no country, and the review refused a queue that didn't look Indian
 - Symptom (Account 2 finding A2-20261225-orders-for-pictures-of-people-do-not-say-that-the-scene-is-i, reproduced): midday-2026-12-20-v3 slide 6 was refused because its queue didn't look Indian. In December's saved posts, 21 of 39 picture orders with people named no place and no other country.
 - Cause: the words call writes the order from the slide's fact; nothing set the place when the fact itself was Indian.
