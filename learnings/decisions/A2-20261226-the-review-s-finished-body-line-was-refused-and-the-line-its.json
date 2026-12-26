@@ -8,6 +8,15 @@
    "reason": "Taken with one correction: 'that level' only when one percentage stands above it; merging as PR 795",
    "finding_commit": "c0c219d56e735c7f574cb991297c39c07e0ada5b",
    "reproduced": "yes"
+  },
+  {
+   "at": "2026-12-26T21:40:31+00:00",
+   "status": "IMPLEMENTED",
+   "key": "45bc994db98253be",
+   "reason": "Merged in PR 795",
+   "finding_commit": "b78916f7a642350dac752dfbd0d9bffe55fd9b84",
+   "pr": "795",
+   "outcome": "Offline tests only; no paid build has used it yet"
   }
  ]
 }
