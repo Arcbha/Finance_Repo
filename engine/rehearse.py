@@ -265,7 +265,7 @@ import json, sameness
 L, slug = sameness.ledger(), sys.argv[1]
 rest = sameness.resting(slug)
 free = lambda o: [sameness.name(L, e) for e in L["posts"].get(o, {}).get("elements", []) if e not in rest]
-print(json.dumps([x[0] for o, *_ in sameness.asked(slug)[:3] for x in [free(o)] if x]))"""
+print(json.dumps([x[0] for o, *_ in sameness.asked(slug) for x in [free(o)] if x]))"""
 
 
 def shared_names(sb, slug):

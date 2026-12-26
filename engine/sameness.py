@@ -473,7 +473,7 @@ def asked(slug):
     """[(other post, top-3 mean, my slide, its slide, pair similarity)] the review must answer: every post this one measures close to.
     The reviewer is told these pairs and shown them (E-332): asked blind, it named nothing they share and the review failed after
     it was paid for, in 21 audits of 7 real posts (Account 2, 25 Dec)"""
-    return [(o, m, b[1], b[2], round(b[0], 2)) for o, m, b in echo(slug) if m >= ECHO_ASK]
+    return [(o, m, b[1], b[2], round(b[0], 2)) for o, m, b in sorted(echo(slug), key=lambda x: -x[1]) if m >= ECHO_ASK]      # the closest first
 
 
 def pair_sheet(slug, pairs, out):

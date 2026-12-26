@@ -3887,3 +3887,11 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: the render stage sets the pages again only when the page builder changed or code itself fixed a line. A correction by a person or another thread was invisible to it.
 - Rule: a slide's picture carries a record of the page it was taken of (build/.set.json). When carousel.json would make another page now, the render stage runs, whatever the request names, and the slide is set again, free; slides nobody touched keep the picture their review passed. The review's findings on it then belong to words that are gone. Posts set before this record behave as before.
 - Check: engine/test_reworded_slides.py.
+
+## E-576 · 2026-12-26 · The review was told three close posts while the rule asked about up to five
+
+- Symptom: evening-2026-12-21-v5 measured close to four posts. The fourth, its closest, was never named to the reviewer, and the rule then refused the answer for it. The Sebi rehearsal (midday-2026-12-25-v2, five close posts) stops the same way.
+- Cause: the question was cut to the first three posts, in no order.
+- Rule: every close post is named, the closest first. The sheet shows the closest three pairs; the others stand in the sheet of the last posts.
+- Cost: about 25 words for each extra post, no larger picture.
+- Check: engine/test_measured_pairs.py.
