@@ -7,6 +7,15 @@
    "key": "2de901cbdedd757b",
    "reason": "Sent to the thread: Find the next token and call leaks v2",
    "finding_commit": "bcc3ba4e593e4bd2da12aa8d3736f31251785388"
+  },
+  {
+   "at": "2026-12-26T10:42:04+00:00",
+   "status": "ADAPTED",
+   "key": "2de901cbdedd757b",
+   "reason": "Reproduced; our own version in PR 766",
+   "finding_commit": "d5b4f67119e2606be6b76d83cf6364b3e0e480f9",
+   "reproduced": "as tests on the finding's own lines",
+   "overlap": "extends E-522"
   }
  ]
 }
