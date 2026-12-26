@@ -120,3 +120,15 @@ Why: The cover's figures are correct, but readers cannot tell which period the p
 Cold read: FAIL — 1 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 2 fixes
+
+## Final · combined review (2026-12-26T11:39:11+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: f21e7308a3bddf3e
+
+- Fix slide 1: 24 December · Evening has no confirmed fact — cite one or remove it
+
+Why: Slide 1's figures and period match F01, and the loss comparison makes the swing clear.
+Cold read: PASS
+Voice: PASS
+Verdict: 1 fix

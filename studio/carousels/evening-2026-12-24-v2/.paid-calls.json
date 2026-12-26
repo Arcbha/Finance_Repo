@@ -685,11 +685,11 @@
  "recheck-89d8e2aca1155f75e347": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T09:47:04+00:00",
   "req": "build-20261226-130500-evening-2026-12-24-v2",
   "attempt": "51929395819.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\": \"PhonePe made a net profit of ₹201 crore in April–September 2026, after losing ₹1,684 crore in the same months a year earlier, and it could list in early 2027.\", \"why\": \"The slides show revenue up 24.9% to ₹4,889 crore and sales minus direct costs up from ₹2,828 crore to ₹3,781 crore, but they don't fully explain how the loss turned into a profit.\", \"soWhat\": \"I may be able to trade PhonePe shares after a listing in early 2027, but the IPO is an offer for sale, so the money goes to the selling shareholders and not to the company.\", \"confusions\": [{\"slide\": 1, \"line\": \"PhonePe swings to a ₹201 crore net profit\", \"why\": \"The cover does not say which period the profit covers, so I could not tell if it was a quarter, half-year or full year until slide 2.\"}], \"repeats\": [], \"score\": 4}",
@@ -782,5 +782,42 @@
     }
    }
   ]
+ },
+ "recheck-3233bc45b81f82089489": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T11:38:44+00:00",
+  "req": "build-20261226-162802-evening-2026-12-24-v2",
+  "attempt": "51941340296.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"PhonePe made a ₹201 crore net profit in April–September 2026, after losing ₹1,684 crore in the same months a year earlier.\",\"why\":\"The slides don't state a direct cause, but they show revenue up 24.9% to ₹4,889 crore and more money left after direct costs (₹3,781 crore against ₹2,828 crore).\",\"soWhat\":\"PhonePe may list in early 2027 and I could then trade its shares, but the IPO money would go to the existing shareholders who are selling, not to the company.\",\"confusions\":[],\"repeats\":[],\"score\":5}",
+    "{\"desk\":{\"figures\":[{\"slide\":1,\"figure\":\"₹201 crore net profit\",\"fact\":\"F01\",\"ok\":true},{\"slide\":1,\"figure\":\"₹1,684 crore loss\",\"fact\":\"F01\",\"ok\":true},{\"slide\":1,\"figure\":\"April–September, a year earlier\",\"fact\":\"F01\",\"ok\":true},{\"slide\":1,\"figure\":\"24 December · Evening\",\"fact\":\"none\",\"ok\":true}],\"fixes\":[],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 1's figures and period match F01, and the loss comparison makes the swing clear.\"},\"motion\":{\"review\":\"pass: Both hands tilt the phone back and forth, the coral liquid shifts with it, and backdrop and text stay still.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1535,
+        "cache_read": 0,
+        "cache_write": 7927,
+        "total": 9466
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.2,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
  }
 }
