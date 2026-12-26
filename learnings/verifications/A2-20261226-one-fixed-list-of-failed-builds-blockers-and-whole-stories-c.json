@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-one-fixed-list-of-failed-builds-blockers-and-whole-stories-c",
+ "history": [
+  {
+   "at": "2026-12-26T10:32:03+00:00",
+   "status": "VERIFIED",
+   "main_commit": "040b018b2d363b4dc52dd50080c5e3a8edbb9bc7",
+   "reason": "The committed card (engine 7705ea3d9) gives for the first 104 builds: 22 cleared, 21 builds and 5 of 14 posts finished. This equals our own table of 26 December. The headline prints it beside the growing list (45 of 166).",
+   "after": 3
+  }
+ ]
+}
