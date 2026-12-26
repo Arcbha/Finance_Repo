@@ -100,14 +100,17 @@ SYN = {   # word → concept (the first word of each group)
 }
 GENERIC = {"chart", "document", "figure", "bars", "frame", "grid", "corner", "foot", "dashed", "photo"}
 SOFT = {"disc", "horizon", "dashed"}                                          # shape words that describe, not define
-WEIGHT = lambda c: 0.3 if c in GENERIC else 0.8 if c in SOFT else 1.5 if c in SYN else 0.4   # a shared specific shape decides
+WEIGHT = lambda c: 0.3 if c in GENERIC else 0.8 if c in SOFT or c == "time" else 1.5 if c in SYN else 0.4   # a shared specific shape decides
 
 
 def anchor(phrase):
-    """an element's defining concept: the first specific shape word in its name (sun, coin, dial, glow, skyline, portrait…)"""
-    for w in re.findall(r"[a-z][a-z\-]*", phrase.lower()):
+    """an element's defining concept: the first specific shape word in its name (sun, coin, dial, glow, skyline, portrait…). A time of
+    day defines a name only when it opens it ("night starfield ground"); "empty fuel station forecourt at dusk" is a fuel station. It had
+    taken in "office tower at dusk", and a bank's finished post was stopped for a fuel station it never showed (midday-2026-12-26-v7, E-549)"""
+    words = [w for w in re.findall(r"[a-z][a-z\-]*", phrase.lower()) if w not in STOP]
+    for i, w in enumerate(words):
         c = W2C.get(w) or W2C.get(stem(w))
-        if c and c not in GENERIC and c not in SOFT:
+        if c and c not in GENERIC and c not in SOFT and (c != "time" or i == 0):
             return c
     return None
 W2C = {w: c for c, ws in SYN.items() for w in ws}
