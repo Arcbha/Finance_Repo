@@ -5,7 +5,7 @@
   "DEFERRED": 10,
   "REJECTED": 3,
   "REVIEWED": 5,
-  "SUBMITTED": 7,
+  "SUBMITTED": 8,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -6074,6 +6074,38 @@
      "status": "REVIEWED",
      "at": "2026-12-26T15:04:17+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-words-corrected-by-hand-in-a-saved-post-are-not-drawn-and-th",
+   "title": "Words corrected by hand in a saved post are not drawn, and the review's old words then replace them",
+   "area": "engine/compose.py, engine/produce.py, engine/produce_end.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T16:42:47+00:00",
+   "updated_at": "2026-12-26T16:42:47+00:00",
+   "revision": 1,
+   "key": "d1ee0ef829075b36",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-words-corrected-by-hand-in-a-saved-post-are-not-drawn-and-th/test_reworded_slides.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-words-corrected-by-hand-in-a-saved-post-are-not-drawn-and-th/corrected-words-are-drawn.patch"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T16:42:47+00:00",
+     "by": "account-2"
     }
    ]
   }

@@ -1,0 +1,198 @@
+diff --git a/design-system/guidelines/error-log.md b/design-system/guidelines/error-log.md
+index 3238a5c4..92aa0b4d 100644
+--- a/design-system/guidelines/error-log.md
++++ b/design-system/guidelines/error-log.md
+@@ -3863,3 +3863,10 @@ A figure told twice inside one slide but printed once stays there once (evening-
+ - Rule: a road barrier named first in the action lifts from the cover's own pixels. Code finds the striped bar and the end its post holds, turns it straight, covers what is above and closes the strip below. Refused when only a part of the bar is found, the post's end is unclear, or the bar would rise behind the words; then a clip is bought as before.
+ - Measured on the saved cover, in rehearsal: poster.py passes it, peak 7.7 %, mean 4.6 %, 0 % of the words covered. Of three saved barrier covers it lifts this one and refuses two, which keep their bought clip.
+ - Check: engine/test_barrier_boom.py.
++
++## E-575 · 2026-12-26 · Words corrected in a saved post were not drawn, and the review's old words replaced them
++
++- Symptom: slides 2 and 6 of midday-2026-12-25-v2 were corrected by hand after its review. In rehearsal the next request took the slide pictures from before the correction, saw "nothing changed" there, let the old findings stand and printed the review's own old words over the corrected ones. evening-2026-12-24-v4 slide 7 the same.
++- Cause: the render stage sets the pages again only when the page builder changed or code itself fixed a line. A correction by a person or another thread was invisible to it.
++- Rule: a slide's picture carries a record of the page it was taken of (build/.set.json). When carousel.json would make another page now, the render stage runs, whatever the request names, and the slide is set again, free; slides nobody touched keep the picture their review passed. The review's findings on it then belong to words that are gone. Posts set before this record behave as before.
++- Check: engine/test_reworded_slides.py.
+diff --git a/engine/compose.py b/engine/compose.py
+index 25a9ae09..4ca7045d 100644
+--- a/engine/compose.py
++++ b/engine/compose.py
+@@ -510,6 +510,26 @@ def builder():
+ 
+ 
+ STAMP = "build/.builder"
++SET = "build/.set.json"        # {slide: hash of the page its picture was taken of}
++
++
++def pages(spec, d):
++    """{slide: hash of its page as this carousel.json makes it now}"""
++    import hashlib
++    S = spec.get("slides") or []
++    return {str(n): hashlib.sha256(page(spec, Path(d), [n]).encode()).hexdigest()[:16] for n in range(1, len(S) + 1) if composable(S[n - 1], n, len(S))}
++
++
++def reworded(d):
++    """slides whose words or picture changed in carousel.json after their picture was taken, by a person or another thread. The render stage took the
++    old picture again, so the review's old findings still stood and its old words went over the corrected ones (evening-2026-12-24-v4,
++    midday-2026-12-25-v2, E-575). [] for a post set before this record existed"""
++    try:
++        was = json.loads((Path(d) / SET).read_text())
++        now = pages(json.loads((Path(d) / "carousel.json").read_text()), d)
++    except (OSError, ValueError, KeyError, SystemExit):      # a picture that is missing is the art stage's to report
++        return []
++    return [int(n) for n in now if was.get(n) != now[n]]
+ 
+ 
+ def stale(d):
+@@ -554,6 +574,10 @@ def main():
+             changed = True
+     if changed:
+         cj.write_text(json.dumps(spec, indent=1, ensure_ascii=False) + "\n")
++    now = pages(spec, d)
++    was = json.loads((d / SET).read_text()) if (d / SET).is_file() else {}
++    if nums == all_nums or was:                # a partial run on an old post cannot vouch for the slides it did not set
++        (d / SET).write_text(json.dumps({n: now[n] if int(n) in nums else was.get(n) for n in now}) + "\n")
+     if nums == all_nums:                       # every page set by this builder; a partial run leaves the older stamp
+         (d / STAMP).write_text(builder() + "\n")
+     print(f"rendered {len(files)} slide(s) → build/slide-<n>.png")
+diff --git a/engine/produce.py b/engine/produce.py
+index ebd3dbe4..a1598fbb 100644
+--- a/engine/produce.py
++++ b/engine/produce.py
+@@ -514,6 +514,15 @@ def unrepaired(slug, st, d, r):
+     return r
+ 
+ 
++def reworded(d):
++    """a slide's words were corrected in carousel.json after its picture was taken: the render stage sets it again, whatever the request names (E-575)"""
++    try:
++        import compose
++        return compose.reworded(d)
++    except (Exception, SystemExit):  # noqa: BLE001 — a help, never a stop: without it the stage is reused as before
++        return []
++
++
+ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=None):
+     """the stages in order; stops at the first stage that does not finish (blocked, failed or parked). Paid art only after the
+     layout stage passed in this run or an earlier one. repair: the round after a failed render, loop or review (repair_round;
+@@ -563,7 +572,8 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=Non
+             kept = StepResult(st.name, "failed", left)
+         if carried:                                       # the last request's leftovers go straight to the round (E-201)
+             kept = StepResult(st.name, "failed", carried)
+-        r = kept or run_stage(slug, st, runner, d, reuse=(not upstream_ran or st.name in keep) and not always and st.name not in redo,
++        r = kept or run_stage(slug, st, runner, d, reuse=(not upstream_ran or st.name in keep) and not always and st.name not in redo
++                              and not (st.name == "render" and reworded(d)),
+                               fresh=st.name in redo, on_dispatch=lambda: outdate(d, later, st.name))
+         out.append(r)
+         if r.status == "blocked" and repair is repair_round and st.name in ("render", "loop", "review") and not upstream_ran:
+diff --git a/engine/produce_end.py b/engine/produce_end.py
+index da4014ee..8d3c397e 100644
+--- a/engine/produce_end.py
++++ b/engine/produce_end.py
+@@ -78,8 +78,11 @@ def words_on_slides(slug):
+     fixed = preflight.fix(slug)
+     # pages an older page builder set are set again too: a resume from render kept them, and a fix in compose.py never reached
+     # them (test 20, 2026-12-23: "None" in empty row cells still printed after E-154) (E-160)
+-    if (any(not x.startswith("notes.md") for x in fixed) or compose.stale(folder(slug))) and (folder(slug) / "build/slides.html").is_file():
+-        r = subprocess.run([sys.executable, str(ROOT / "engine/compose.py"), slug], cwd=ROOT, capture_output=True, text=True)
++    every = any(not x.startswith("notes.md") for x in fixed) or compose.stale(folder(slug))
++    some = [] if every else compose.reworded(folder(slug))                  # only these: a slide nobody touched keeps the picture its review passed
++    if (every or some) and (folder(slug) / "build/slides.html").is_file():
++        part = ["--slides", ",".join(map(str, some))] if some else []
++        r = subprocess.run([sys.executable, str(ROOT / "engine/compose.py"), slug, *part], cwd=ROOT, capture_output=True, text=True)
+         if r.returncode:
+             return [f"compose: {ln}" for ln in (r.stdout + r.stderr).strip().splitlines()[-3:]]
+     print("\n".join(f"· preflight fixed {x}" for x in fixed))
+diff --git a/engine/test_reworded_slides.py b/engine/test_reworded_slides.py
+new file mode 100644
+index 00000000..4c69a514
+--- /dev/null
++++ b/engine/test_reworded_slides.py
+@@ -0,0 +1,87 @@
++"""words corrected in a saved post are set on the slide before anything else is judged (E-575)"""
++import json
++import shutil
++from pathlib import Path
++
++import pytest
++
++import compose
++import produce
++
++ROOT = Path(__file__).resolve().parents[1]
++SLUG = "evening-2026-12-24-v4"
++
++
++@pytest.fixture
++def post(tmp_path):
++    src = ROOT / "studio/carousels" / SLUG
++    d = tmp_path / SLUG
++    (d / "build").mkdir(parents=True)
++    for f in ("carousel.json", "color.json", "build/slides.html"):
++        shutil.copy(src / f, d / f)
++    (d / compose.STAMP).write_text(compose.builder())
++    return d
++
++
++def reword(d, n, dek):
++    spec = json.loads((d / "carousel.json").read_text())
++    spec["slides"][n - 1]["dek"] = dek
++    (d / "carousel.json").write_text(json.dumps(spec))
++
++
++def test_a_line_corrected_after_the_picture_was_taken_is_set_again(post):
++    assert not compose.stale(post) and produce.reworded(post) == []            # an old post has no record: as before
++    (post / compose.SET).write_text(json.dumps(compose.pages(json.loads((post / "carousel.json").read_text()), post)))
++    assert not compose.stale(post) and produce.reworded(post) == []
++    reword(post, 7, "Indian companies buying dollars later can fix the price now.")
++    assert produce.reworded(post) == [7] and not compose.stale(post)
++
++
++def test_only_the_corrected_slide_is_drawn_again(post, monkeypatch):
++    """a slide nobody touched keeps the very picture its review passed, so the next look is a short one"""
++    import produce_end
++    (post / compose.SET).write_text(json.dumps(compose.pages(json.loads((post / "carousel.json").read_text()), post)))
++    monkeypatch.setattr(produce_end, "folder", lambda slug: post)
++    monkeypatch.setattr("preflight.fix", lambda slug: [])
++    ran = []
++    monkeypatch.setattr(produce_end.subprocess, "run", lambda a, **k: ran.append(a) or type("R", (), {"returncode": 0, "stdout": "", "stderr": ""}))
++    assert produce_end.words_on_slides(SLUG) == [] and not ran
++    reword(post, 7, "Indian companies buying dollars later can fix the price now.")
++    assert produce_end.words_on_slides(SLUG) == [] and ran[0][-3:] == [SLUG, "--slides", "7"]
++
++
++def test_a_finished_render_is_not_reused_over_corrected_words(post, monkeypatch):
++    (post / compose.SET).write_text(json.dumps(compose.pages(json.loads((post / "carousel.json").read_text()), post)))
++    asked = {}
++
++    def stage(slug, st, runner=None, d=None, reuse=False, **k):
++        asked[st.name] = reuse
++        return produce.StepResult(st.name, "skipped" if reuse else "done")
++    monkeypatch.setattr(produce, "run_stage", stage)
++    monkeypatch.setattr(produce, "new_pick", lambda d: None)
++    produce.run(SLUG, runner=lambda a: None, d=post, stop_after="render")
++    assert asked["render"] is True
++    reword(post, 7, "Indian companies buying dollars later can fix the price now.")
++    produce.run(SLUG, runner=lambda a: None, d=post, stop_after="render")
++    assert asked["render"] is False and asked["art"] is True                   # nothing is bought for it
++
++
++def test_setting_one_slide_vouches_for_that_slide_only(post, monkeypatch):
++    spec = json.loads((post / "carousel.json").read_text())
++    for x in spec["slides"]:
++        x.pop("seedreamAssets", None)
++    (post / "carousel.json").write_text(json.dumps(spec))
++    monkeypatch.setattr(compose, "ROOT", post.parents[0])
++    (post.parents[0] / "engine").symlink_to(ROOT / "engine")
++    car = post.parents[0] / "studio/carousels"
++    car.mkdir(parents=True)
++    shutil.move(str(post), str(car / SLUG))
++    d = car / SLUG
++    was = compose.pages(spec, d)
++    (d / compose.SET).write_text(json.dumps({**was, "3": "old"}))
++    reword(d, 7, "Indian companies buying dollars later can fix the price now.")
++    monkeypatch.setattr(compose, "render", lambda d, nums, spec=None: {n: d / f"build/slide-{n}.png" for n in nums})
++    monkeypatch.setattr(compose, "chrome_colors", lambda s, n, c: s.get("chromeColors"))
++    monkeypatch.setattr("sys.argv", ["compose.py", SLUG, "--slides", "7"])
++    compose.main()
++    assert compose.reworded(d) == [3]
