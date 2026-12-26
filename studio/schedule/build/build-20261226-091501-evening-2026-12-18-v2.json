@@ -5,6 +5,9 @@
   "by": "chat",
   "controller_test": true,
   "added": "2026-12-26T09:15:01+05:30",
-  "status": "pending",
-  "why": "Reserve R5, attempt 1: NSE and BSE after the fee changes, with its original date."
+  "status": "running",
+  "why": "Reserve R5, attempt 1: NSE and BSE after the fee changes, with its original date.",
+  "started": "2026-12-26T10:25:30+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
