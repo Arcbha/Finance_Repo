@@ -342,6 +342,17 @@ def words_crossed(b, page):
     return ""
 
 
+def smaller_past(o, page):
+    """the headline up to 16 px smaller when that ends a word before what runs behind it"""
+    size = int(o["claim"].get("size") or 96)
+    if crossed := words_crossed(o["claim"], page):
+        for less in range(size - 4, max(80, size - 16) - 1, -4):
+            if not words_crossed({**o["claim"], "size": less}, page):
+                o["claim"]["size"] = less
+                print(f"{o.get('id')} claim: something runs behind “{crossed}” → {less} px")
+                return
+
+
 def make_room(o, page):
     """words that run onto the subject move off it before a plate is laid over the picture. premarket-2026-12-23: the painter set the
     balloon a little higher than briefed, so the dek and its white box hid its top, and the cover animation was bought and refused
@@ -368,7 +379,10 @@ def make_room(o, page):
         rows.append(("dek", {**rows[-1][1], "y": rows[-1][1]["y"] + AIR}))
         return any(g[2] > BUSY or g[3] > EDGES for g in (ground_under(pg, b, k) for k, b in rows))
     now = {k: o[k].get("y", 0) for k in blocks}
-    if blocks != ["label", "claim", "dek"] or not now["label"] < now["claim"] < now["dek"] or not (held or busy(now, page)):
+    if blocks != ["label", "claim", "dek"] or not now["label"] < now["claim"] < now["dek"]:
+        return page, None
+    if not (held or busy(now, page)):
+        smaller_past(o, page)
         return page, None
     ends = lambda k, y: y + box({**o[k], "y": y}, k)[3]  # noqa: E731
     up = {"label": BAND + 8}
@@ -382,13 +396,7 @@ def make_room(o, page):
             continue
         for b in blocks:
             o[b]["y"] = up[b]
-        size = int(o["claim"].get("size") or 96)
-        if crossed := words_crossed(o["claim"], pg):
-            for less in range(size - 4, max(80, size - 16) - 1, -4):        # a little smaller, the word ends before it
-                if not words_crossed({**o["claim"], "size": less}, pg):
-                    o["claim"]["size"] = less
-                    print(f"{o.get('id')} claim: something runs behind “{crossed}” → {less} px")
-                    break
+        smaller_past(o, pg)
         if k:
             o["art"] = {**(o.get("art") or {}), "shift": k}
         return pg, f"{o.get('id')}: the words ran onto the subject → moved up" + (f", the picture {k} px down" if k else "")

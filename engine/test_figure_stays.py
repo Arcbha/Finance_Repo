@@ -122,10 +122,11 @@ def test_slide_three_never_gets_the_strip_layout():
 
 def test_a_chain_behind_one_word_makes_the_headline_a_little_smaller():
     """midday-2026-12-25-v4: the jhumka's chain ran through "Gold" (E-481)"""
-    page = cover(lambda d: [d.rectangle((735, 0, 765, 520), fill=(120, 60, 10)), d.ellipse((400, 500, 1040, 1200), fill=(200, 150, 40)),
+    page = cover(lambda d: [d.rectangle((740, 0, 765, 520), fill=(190, 140, 60)), d.ellipse((400, 500, 1040, 1200), fill=(200, 150, 40)),
                             d.rectangle((420, 640, 1000, 700), fill=(20, 20, 20))])
     o = option()
     o["claim"].update(size=96, lines=["Baanganga Gold", "files an IPO"])
+    o["dek"]["lines"] = ["Buyers wait."]
     cb.make_room(o, page)
     assert 80 <= o["claim"]["size"] < 96 and not cb.words_crossed(o["claim"], page)
     plain = option()

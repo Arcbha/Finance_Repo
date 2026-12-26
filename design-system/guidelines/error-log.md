@@ -3315,5 +3315,5 @@ A figure told twice inside one slide but printed once stays there once (evening-
 
 ## E-481 · 2026-12-26 · A chain behind one word of the cover headline
 - Symptom: with its boxes gone, midday-2026-12-25-v4 had the jhumka's chain running through "Gold": measured over the whole line, a thin thing is lost.
-- Rule: every headline word is measured alone; when something runs behind one, the headline is set up to 16 px smaller if that clears it (`cover_build.words_crossed`).
+- Rule: every headline word is measured alone; when something runs behind one, the headline is set up to 16 px smaller if that clears it (`cover_build.smaller_past`).
 - Check: engine/test_figure_stays.py.
