@@ -3484,3 +3484,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: the desk, which holds the facts, says in the same review whether the reader had the line right, whether the facts hold something the line needs, and whether the question is minor (`reviewer_words.QUESTION`). Only then one question may stay (`cold_read.minor_question`), and it is shown on the job as `reader_question`. Code can only refuse: a figure, a company, a cause, two readings, the cover, a second question or a repeat blocks as before. A review from before this rule stays blocked.
 - None of the three passes by it. Two really missed something the facts hold (the buyback's 66 working days; which deposits were due), so their lines now say it.
 - Check: engine/test_minor_question.py.
+
+## E-504 · 2026-12-26 · One word too many on the cover's line bought a second plan
+- Symptom: midday-2026-12-24-v2 and premarket-2026-12-24-v2 each paid a second Sol call (7,400 to 9,700 tokens) with one fault open: slide 1's line had 18 words where 16 are allowed. The printed cover line is written by the cover call, not taken from the plan. midday-2026-12-26-v2 went back for a legal name told four times.
+- Rule: code splits that line at its own turn or points the cover call with slide 2's first sentence (`editorial_coordinator.cover_dek`), and leaves "Limited" on the first mention only (`legal_once`). Each is kept only when it closes a fault and opens none.
+- Measured on every saved plan answer: of the nine recent stories that stopped at the plan on their first attempt, all but the thin gold one (midday-2026-12-26-v3) pass today's checks.
+- Check: engine/test_cover_pointer.py.
