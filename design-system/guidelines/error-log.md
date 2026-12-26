@@ -3903,3 +3903,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: a row of our own fact pack is not lowered by its own words; a note outside those rows still lowers it. Import duty, customs duty, duty-free and free trade agreement get plain words. The comparison's own figure on the slide counts.
 - Measured on saved posts: no other of 36 fact packs changes, and three slides are no longer sent back for a comparison they print. No paid build has shown it.
 - Check: engine/test_trade_deal_words.py.
+
+## E-559 · 2026-12-26 · Two words over the limit stopped a post after three calls
+- Symptom: evening-2026-12-26-v2 slide 7 had 40 words of 38. Three calls did not bring it under, and code found nothing to cut: one body sentence with the figure, and a planned second line.
+- Cause: `slide_build.shorten` could take a date off the front of the second line, not a side clause ("After December's gold price fall, …").
+- Rule: when nothing else fits, the second line's opening side clause goes, if it holds no figure and no limiting word and at least seven words are left. Every other check must still pass.
+- Check: engine/test_side_clause.py.

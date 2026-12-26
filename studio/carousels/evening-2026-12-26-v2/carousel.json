@@ -61,7 +61,7 @@
       "dek": "Gold loan borrowers could get more time to pay. The changes are still proposals.",
       "block": "para",
       "copy": [
-        "Borrowers could also repay over a longer period."
+        "Lenders could also hold less capital and get temporary relief from bad-loan rules."
       ],
       "picture": {
         "subject": "A borrower at a gold loan counter",
@@ -100,7 +100,7 @@
       "dek": "If pledged gold no longer covers the loan, the lender can sell the jewellery.",
       "block": "para",
       "copy": [
-        "Lenders want borrowers to add payments instead of a sale."
+        "Lenders want room to take extra payments from the borrower instead."
       ],
       "picture": {
         "subject": "Pledged gold jewellery in a lender’s locker",
@@ -201,7 +201,7 @@
       "cite": "F06",
       "who": "Gold loan borrowers",
       "whoTold": true,
-      "dek": "After December’s gold price fall, watch whether slower gold lending pulls down retail credit growth.",
+      "dek": "Watch whether slower gold lending pulls down retail credit growth.",
       "block": "para",
       "picture": {
         "subject": "A gold loan counter inside a retail bank",
@@ -217,9 +217,12 @@
       "medium": "engraving",
       "lockedCopy": {
         "heading": "RBI weighs relief as retail credit faces slower growth",
-        "dek": "After December’s gold price fall, watch whether slower gold lending pulls down retail credit growth."
+        "dek": "Watch whether slower gold lending pulls down retail credit growth."
       },
-      "blockFixed": true
+      "blockFixed": true,
+      "copy": [
+        "Jefferies sees gold loan growth slowing, cutting retail credit growth by 2.5 percentage points or more."
+      ]
     },
     {
       "type": "end",
