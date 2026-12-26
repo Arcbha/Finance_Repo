@@ -15,6 +15,15 @@
    "reason": "Reliance, Bharti Airtel, Varun Beverages and Pidilite added with our own stricter code; Titan left out for its two unusual items",
    "finding_commit": "8fb3539d26c94492bc704c7274f8672bba8f77cf",
    "reproduced": "The four filings read here against Screener; 20 listed companies unchanged"
+  },
+  {
+   "at": "2026-12-26T10:55:44+00:00",
+   "status": "IMPLEMENTED",
+   "key": "8182722414a817c4",
+   "reason": "Merged with our own stricter code; Titan left out",
+   "finding_commit": "78d0eb5ded4087a3710107e09f62f4eeb4a5fa85",
+   "pr": "764",
+   "commit": "bb96dd6f97e37be2ec7f320abd03e3ddffaf8cce"
   }
  ]
 }

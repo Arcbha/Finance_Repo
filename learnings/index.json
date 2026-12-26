@@ -2,10 +2,10 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 1,
-  "ADAPTED": 3,
+  "ADAPTED": 2,
   "CLOSED": 57,
   "DEFERRED": 9,
-  "IMPLEMENTED": 4,
+  "IMPLEMENTED": 5,
   "REVIEWED": 7,
   "SUBMITTED": 3,
   "WITHDRAWN": 1
@@ -3452,15 +3452,17 @@
    "title": "Five more reel companies hold once the filing reader follows their tables",
    "area": "engine/flow_filing.py, studio/flowviz/filings.json",
    "priority": "P2",
-   "status": "ADAPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ADAPTED",
    "reason": "Reliance, Bharti Airtel, Varun Beverages and Pidilite added with our own stricter code; Titan left out for its two unusual items",
-   "prs": [],
+   "prs": [
+    764
+   ],
    "outcome": null,
    "related": "A1-20261226-find-results-filings-for-eleven-more-reel-companies",
    "submitted_at": "2026-12-26T08:21:28+00:00",
-   "updated_at": "2026-12-26T10:20:43+00:00",
+   "updated_at": "2026-12-26T10:55:44+00:00",
    "revision": 1,
    "key": "8182722414a817c4",
    "files": {
@@ -3485,6 +3487,11 @@
     {
      "status": "ADAPTED",
      "at": "2026-12-26T10:20:43+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T10:55:44+00:00",
      "by": "account-1"
     }
    ]
