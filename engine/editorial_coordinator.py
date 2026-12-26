@@ -330,6 +330,8 @@ def price_headlines(plan, notes):
 
 
 LONG_DEK = re.compile(r"slide (\d+): a dek sentence of \d+ words")
+# the cover call writes the cover's headline and is held to this same rule there (creative_director.cover_headlines): the plan's only points it
+COVER_NOTE = re.compile(r"slide 1: (?:a dek sentence of \d+ words|the headline names nothing a reader can check)")
 JOINT = re.compile(r"(?:, (?:but|and|while|so)| while) (?=(?:the|a|an|their|its|his|her|they|it|[A-Z])\b)")
 
 
@@ -385,6 +387,32 @@ def cover_dek(plan, problems, again):
             print(f"· slide 1: its line was too long, a shorter one points the cover call: {t}")
             return plan, now
     cover["dek"] = was
+    return plan, problems
+
+
+LONG_END = re.compile(r"follow\.last .*: \d+ words \(≤ 24")
+TO_SEE = re.compile(r"\bto (?:see|learn|know|understand|find out) (?=(?:how|what|where|which|who|why|when)\b)")
+NEW_READERS = re.compile(r"^New (?=(?:[\w-]+ ){0,2}(?:readers|investors|buyers|applicants|traders)\b)")
+
+
+def shorter_end(plan, problems, again):
+    """the last slide a word over: "to see how earnings change" becomes "for how earnings change", then "New IPO readers" "IPO readers". One word
+    sent two plans back to Sol (midday-2026-12-17-v3, midday-2026-12-26-v6)"""
+    trial = json.loads(json.dumps(plan))
+    end, follow = trial["slides"][-1], trial["follow"]
+    for key, rx, by in (("last", TO_SEE, "for "), ("dek", NEW_READERS, "")):
+        box = follow if key == "last" else end
+        was = str(box.get(key) or "")
+        if (line := rx.sub(by, was, count=1)) == was:
+            continue
+        line = line[:1].upper() + line[1:]
+        if key == "last" and end.get("heading") == was:
+            end["heading"] = line
+        box[key] = line
+        now = again(trial)
+        if len(now) < len(problems) and set(now) <= set(problems):
+            print(f"· the last slide was a word or two over: {follow['last']} {end.get('dek') or ''}")
+            return trial, now
     return plan, problems
 
 
@@ -526,7 +554,7 @@ def left_to_words(plan, problems, slug, n):
         return None
     out = {}
     for x in problems:
-        if x.startswith(("clarity: ", "house style: ", "slide 1: ")) and (x[0] != "s" or LONG_DEK.match(x)) or plan.get("deep") and edition_plan.left_to_words(plan, x):
+        if x.startswith(("clarity: ", "house style: ", "slide 1: ")) and (x[0] != "s" or COVER_NOTE.match(x)) or plan.get("deep") and edition_plan.left_to_words(plan, x):
             continue                                        # a taste note, or a rule on the body that call writes and is held to
         m = re.match(r"slide (\d+): ", x)
         k = int(m[1]) if m else 0
@@ -546,7 +574,7 @@ def still_open(slides, problems):
     import slide_build
     left = {k: s["reword"] for k, s in enumerate(slides, 1) if s.get("reword")}
     new = {k for k, r in left.items() if slide_build.retold(r)}             # written whole from another fact
-    return [p for p in problems if not ((m := re.search(r"\bslide (\d+): ", p)) and (m[1] == "1" and LONG_DEK.match(p[m.start():]) or int(m[1]) in new or int(m[1]) in left and (EXPLAIN.search(p) or any(pat.search(p) for pat, _ in REWORD))))]
+    return [p for p in problems if not ((m := re.search(r"\bslide (\d+): ", p)) and (m[1] == "1" and COVER_NOTE.match(p[m.start():]) or int(m[1]) in new or int(m[1]) in left and (EXPLAIN.search(p) or any(pat.search(p) for pat, _ in REWORD))))]
 
 
 PREVIOUS_CLOSE = re.compile(r"(?i)(\d%) (below|above) (?:its|the|their) previous close\b")
@@ -586,6 +614,8 @@ def local_repairs(plan, problems, n, notes, slug, skeleton):
         if len(now) < len(problems) and set(now) <= set(problems):
             print(f"· the last slide's line no longer repeats slide 3's: {trial['follow']['last']}")
             plan, problems = trial, now
+    if any(LONG_END.search(p) for p in problems):
+        plan, problems = shorter_end(plan, problems, lambda p: validate(p, n, notes, slug, skeleton))
     unused = [m[1] for p in problems for m in [re.match(r"picks: (.+) picked but on no slide", p)] if m]
     if unused and len(problems) == 1:
         drop = {k.strip() for k in unused[0].split(",")}
@@ -854,12 +884,17 @@ def same_label(a, b):
 
 def bound(low, lab):
     """the figures the fact ties to a label: the label, at most two words (a verb: "rose", "fell by"), then the figure"""
-    return [m[1].lstrip("+−-") for m in re.finditer(r"\b" + re.escape(lab.rstrip("s")) + r"s?" + TIGHT, low)]
+    # "the previous record of ₹1.76 lakh crore" is not this year's record: "a record ₹1.93" was refused for it (midday-2026-12-26-v6)
+    old = lab.rstrip("s") in ("record", "high", "low", "peak")
+    return [m[1].lstrip("+−-") for m in re.finditer(r"\b" + re.escape(lab.rstrip("s")) + r"s?" + TIGHT, low)
+            if not (old and (re.search(r"\b(?:previous|earlier|prior|last|old) $", low[:m.start()]) or re.search(r"\byears?\b", m[0])))]
 
 
 def bound_elsewhere(low, lab, bare):
     """another label the fact ties this figure to ("revenue fell 33%" when the slide says "profit −33%")"""
     for m in re.finditer(r"\b([a-z][a-z&'-]{2,})" + TIGHT, low):
+        if re.search(r"\bplus\b", m[0]):                   # "0.2% of GDP plus 0.3% from arrears": what follows owns it (midday-2026-12-19-v3)
+            continue
         if not same_label(m[1], lab) and m[1] not in STOP | UNIT and not LABEL_SKIP.match(m[1]) and m[2].lstrip("+−-") == bare:
             return m[1]
     return None

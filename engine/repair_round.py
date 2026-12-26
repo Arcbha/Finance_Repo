@@ -44,11 +44,13 @@ import claims  # noqa: E402
 import clear_copy  # noqa: E402
 import event_words  # noqa: E402
 import gift_nifty  # noqa: E402
+import meaning_words  # noqa: E402
 import next_day  # noqa: E402
 import paid_calls  # noqa: E402
 import repair  # noqa: E402
 import reviewer_words  # noqa: E402
 import sameness  # noqa: E402
+import settle_words  # noqa: E402
 import still_cover  # noqa: E402
 
 STAGES = ("render", "loop", "review")
@@ -296,8 +298,42 @@ def cover_own_words(d, o):
     return out
 
 
-def cover_patch(s1, o, patch, sources, companies=()):
-    """→ (claim / dek lines to print, why refused): shape first, then the same figure and meaning checks as any slide"""
+MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+MONTHS_OF = re.compile(rf"\b(?:{MONTHS})(?:\s?(?:–|-|to|and)\s?(?:{MONTHS}))? 20\d\d\b")
+
+
+def periods(s, others):
+    """the months the slides on the cover's own fact print for it: "April–September 2026"."""
+    import slide_build
+    mine = set(slide_build.cites(s))
+    return {m[0] for x in others if mine & set(slide_build.cites(x)) for m in MONTHS_OF.finditer(json.dumps(printed(x), ensure_ascii=False))}
+
+
+def with_values(fact, texts):
+    new = [x for x in sorted(repair.numbers(texts)) if x not in str(fact or "").split()]
+    return f"{fact}{'' if ' · values ' in str(fact) else ' · values'} {' '.join(new)}" if fact and new else fact
+
+
+def shorter_dek(o, lines, told):
+    """a cover dek with more in it than its seat holds: what the claim prints already goes, then its last thoughts, never what is new in it.
+    Asked for the months of the profit, both answers gave them beside the old loss and the old IPO date, 125 letters for a seat of 72, and a
+    finished post ended needs-repair (evening-2026-12-24-v2). told: the figures the other slides print; a thought with another one stays"""
+    was, claim, text = said(o["dek"]["lines"]), said(o["claim"]["lines"]), said(lines)
+    for fig in re.findall(r"[₹$€£][\d,.]*\d(?: (?:lakh crore|crore|lakh|million|billion))?", claim):
+        text = re.sub(rf"\b(The|Its|This|That) {re.escape(fig)} (?=[a-z])", r"\1 ", text)
+    parts = [x[0].upper() + x[1:].rstrip(".") + "." for t in re.split(r"(?<=[.!?])\s+", text) for x in re.split(r"(?:,|;) (?:and|but) (?=(?:an?|the|its?|this|that) )", t) if x.strip()]
+    new = [bool(repair.numbers(x) - repair.numbers(was)) for x in parts]
+    ways = [w for n in range(len(parts), 0, -1) for w in itertools.combinations(range(len(parts)), n)]
+    for w in ways if any(new) else ():
+        out = [x for x, m in enumerate(parts) if x not in w]
+        if not any(new[x] or repair.numbers(parts[x]) - set(told) for x in out) and (block := seat(o["dek"], "dek", [" ".join(parts[x] for x in w)])):
+            return block["lines"]
+    return None
+
+
+def cover_patch(s1, o, patch, sources, companies=(), others=()):
+    """→ (claim / dek lines to print, why refused): shape first, then the same figure and meaning checks as any slide. others: the post's
+    other slides; a period they print may go on the cover, and a figure they print may leave its dek"""
     now = cover_lines(o)
     if not isinstance(patch, dict) or not patch or set(patch) - set(now):
         return None, "empty answer" if not patch else "changed something other than the claim and the dek"
@@ -309,14 +345,21 @@ def cover_patch(s1, o, patch, sources, companies=()):
             laid = refit(v, len(now[k]), room(o[k])) if k == "dek" else None
             if not laid and (block := seat(o[k], k, v)):
                 laid = block["lines"]
+            if not laid and k == "dek" and others and "claim" in now:
+                laid = shorter_dek(o, v, {x for y in others for x in repair.numbers(printed(y))})
             if not laid:
                 long = max((x.replace("*", "") for x in v), key=len)
                 return None, f"the new {k} does not fit where the old one stood: at most {len(now[k])} line(s) of {room(o[k])} " \
                              f"characters, and ‘{long}’ has {len(long)}"
             patch = {**patch, k: laid}
             v = laid
-        if repair.numbers(now[k]) != repair.numbers(v):
+        gone, came = repair.numbers(now[k]) - repair.numbers(v), repair.numbers(v) - repair.numbers(now[k])
+        dated = [x for x in periods(s1, others) if x in said(v)] if k == "dek" else []
+        if came - repair.numbers(dated) or gone and not (dated and came and gone <= {x for y in others for x in repair.numbers(printed(y))}):
             return None, f"the {k}'s figures changed"
+        if dated:                                   # on the slide's record, as slide 2 has it (slide_build.context_figures)
+            sources = [*sources, *dated]
+            s1 = {**s1, "fact": with_values(s1.get("fact"), dated)}
     name = {"claim": "heading", "dek": "dek"}
     old = {name[k]: said(v) for k, v in now.items()}
     new = {name[k]: said(v) for k, v in {**now, **patch}.items()}
@@ -1601,7 +1644,6 @@ def group_inside(dek, who, spec=None, n=0):
 FOLLOW_WORDS = 24                                  # carousel.follow_problems: one line and the follow
 
 
-MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
 
 
 def on_follow_slide(s, dek):
@@ -1654,9 +1696,11 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
         now = cover_lines(cover["option"])
         patch = {k: v for k, v in patch.items() if v != now.get(k)} if isinstance(patch, dict) else None
         clean, why = cover_patch(s, cover["option"], patch, [x for x in fact_rows(s, pack) + [s.get("fact")] if x],
-                                 (spec.get("practical") or {}).get("companies") or [])
+                                 (spec.get("practical") or {}).get("companies") or [], spec["slides"][1:-1])
         if why:
             return "", why
+        if dated := [x for x in periods(s, spec["slides"][1:-1]) if x in said(clean.get("dek") or [])]:
+            s["fact"] = with_values(s.get("fact"), dated)
         for k, v in clean.items():
             block = cover["option"][k]
             block.update((seat(block, k, v) if line_max(v) > room(block) else None) or {"lines": v})
@@ -1681,9 +1725,16 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
         # "fell 8%" without "of what" is code's to finish, as in the first draft: slide 3 lost three answers to it (E-166)
         patch = {k: slide_build.of_what(v) if k == "dek" else [slide_build.of_what(x) for x in v] if k == body and isinstance(v, list) else v
                  for k, v in patch.items()}
+        # the desk's "says it will prioritise these" was refused where the article says "plans to prioritise", and three paid answers after it were
+        # two words too long: the article's own word goes in, as code already does in a first draft (evening-2026-12-21-v5 slide 7)
+        own = [pack[c].get("text") or "" for c in slide_build.cites(s) if c in pack] + [s.get("fact") or ""]
+        patch = {k: meaning_words.as_planned(v, own) if isinstance(v, str) else [meaning_words.as_planned(x, own) if isinstance(x, str) else x for x in v]
+                 if isinstance(v, list) else v for k, v in patch.items()}
         # two of the three misleading sentences of premarket-2026-12-23 (a record date as a deadline to hold, "today's close") came from here
         patch = {k: event_words.fix_value(v, spec.get("slug"), event_words.facts_of(s, pack)) for k, v in patch.items()} \
             if event_words.on(spec.get("slug")) else patch
+        if body in ("bullets", "items") and isinstance(patch.get(body), list):
+            patch = {**patch, body: [settle_words.dated(x, patch.get("heading") or s.get("heading")) for x in patch[body]]}
         patch = {k: v for k, v in patch.items() if v != s.get(k)}
         if set(patch) - {"heading", "dek", body}:
             return "", "changed a field that is not printed"

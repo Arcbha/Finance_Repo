@@ -47,6 +47,8 @@ NUMBER = re.compile(r"[+−-]?₹?\d+(?:,\d+)*(?:\.\d+)?%?")
 def in_rupees(text):
     """"3 trillion rupees" and "Rs 3 trillion" are "₹3 trillion": a cover was refused for writing the fact's own sum with the sign (E-381)"""
     text = re.sub(r"\bRs\.?\s*(?=\d)", "₹", str(text))
+    # "closes at 92.93 per dollar" and "₹92.93 per dollar" are one rate: a slide's sign sent a plan back to Sol (evening-2026-12-24-v4)
+    text = re.sub(r"(?i)(?<![₹$€\d.,])(\d{2,3}\.\d+)(?= (?:per|to the|to a|against the) (?:US )?dollar\b)", r"₹\1", text)
     return re.sub(r"(?i)(?<![₹$€\d.,])(\d[\d,]*(?:\.\d+)?(?:\s+(?:lakh|crore|million|billion|trillion))*)\s+rupees?\b", r"₹\1", text)
 
 

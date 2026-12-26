@@ -142,6 +142,19 @@ def clip_seen(pdir):
     return hashlib.sha256((pdir / "loop-strip.jpg").read_bytes()).hexdigest()[:16]
 
 
+def motion_passed(pdir, motion=None):
+    """the reviewer passed this very clip. The pass of an earlier cut says nothing of the one shown now: PhonePe's cover was set again, its
+    old pass stood, and nobody was asked about the clip (evening-2026-12-24-v2). Records from before `reviewed` was kept still count"""
+    if motion is None:
+        try:
+            motion = json.loads((Path(pdir) / "poster.json").read_text()).get("motion") or {}
+        except (OSError, ValueError):
+            return False
+    strip = Path(pdir) / "loop-strip.jpg"
+    return str(motion.get("review") or "").lower().startswith("pass") and \
+        (not motion.get("reviewed") or not strip.is_file() or motion["reviewed"] == clip_seen(pdir))
+
+
 def standing_motion(slug, data):
     """a clip that passed is not judged anew while it is the same clip: test 30 of midday-2026-12-21-v2 failed one that had passed three
     times, and a second clip would have been bought (E-200)"""
@@ -666,6 +679,8 @@ IN_DOUBT = re.compile(r"(?i)\bwhether\b|\bwhose\b|\beither\b|\bwhich (?:one|of|c
                       r"\btwo (?:ways|meanings|different)\b|\bwrong|mislead|misread|contradict|inaccura|mismatch|does(?: not|n[’']t) (?:match|add up|follow)|"
                       r"\b(?:do|did)(?: not|n[’']t) (?:know|understand)\b|\bno idea\b|\b(?:could|can)(?: ?not|n[’']t)\b|\bcompan(?:y|ies)[’']? names?\b|\bunexplained\b|\b(?:not|never|nor|isn[’']t|aren[’']t) (?:\w+ )?(?:explained|expanded|named|given|introduced|said|told)\b|"
                       r"\b(?:does not|doesn[’']t|never) (?:say|name|explain)|\bneither\b|\b(?:sound(?:s|ed)?|reads?) (?:as if|like)\b|\b(?:could|might|may) (?:sound|read|seem)\b|"
+                      r"\bcan[’']?t\b|\bcannot\b|\bdiffer|\bnot the same\b|\b(?:sum|total)\b|\bleaves? (?:out|me)\b|\black(?:s|ing)?\b|\bambiguous|\boverstat|\bsuggests? (?:that )?every|\bpromises more\b|\bcertain\b|"
+                      r"\bguess (?:who|if|the (?:year|date|amount|price|size|period))\b|\bto compare\b|\bcalled a\b|\b(?:rise|gain|profit)\b.*\b(?:fall|fell|loss)\b|\b(?:fall|fell|loss)\b.*\b(?:rise|rose|gain|profit)\b|\btwo reads\b|\bassumed\b|"
                       r"\bno \w+(?: \w+){0,3} (?:is|are|was|says?|gives?|explains?|shows?)\b|\bunclear\b|\bclash|\bjumps?\b|\bnothing (?:about|to)\b|₹|%|\$|(?<!slide )(?<!slides )\b\d")
 
 

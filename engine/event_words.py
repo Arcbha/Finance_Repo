@@ -41,6 +41,8 @@ NAMED = r"[A-Z][\w&.'’-]*(?: (?:&|and|of|[A-Z][\w&.'’-]*))*"
 WHO = re.compile(rf"(?P<lead>(?:{OPENER} )*)(?P<who>(?:(?:[Aa]ll|[Ee]xisting|[Ee]ligible|[Rr]etail|[Tt]he|[Cc]urrent) )*(?:(?!{GROUP}\b)(?P<name>{NAMED}) )?{GROUP}(?: (?:of|in) (?P<of>{NAMED}))?)?\s*")
 TO_GET = re.compile(r" (?:to (?:get|receive|earn|qualify|claim|be eligible)|for the)\b[^.;,]*")
 BUY_BY = re.compile(rf"(?i)\bbuy(?:ing)?\b[^.;]*? (?:by|on|before|until|till) (?P<date>{DATE})")
+# a day with its month, or a month alone; "may" and "march" are words, so the capital counts
+DATED = re.compile(rf"\b(?:(?P<day>\d{{1,2}})(?:st|nd|rd|th)? (?P<mon>{MONTH})|(?P<mon2>{MONTH})(?: (?P<day2>\d{{1,2}})(?![\d%]|[.,]\d))?)\b(?!-)(?:,? (?P<year>20\d\d)\b)?")
 TODAYS = re.compile(r"(?i)(?<!before )(?<!until )(?<!after )(?<!till )(?<!watch )(?<!into )(?<!for )(?<!by )(?<!at )\btoday[’']s (clos(?:e|ing (?:price|level)))\b")
 CLOSED_TODAY = re.compile(r"\b((?:closed|ended|settled|finished)\b(?:(?! (?:on|yesterday)\b)[^.;,?]){0,40}?) today\b")
 EVENTS = (
@@ -115,10 +117,40 @@ def costs_known(facts):
                for f in facts)
 
 
+def with_year(text, slug, facts):
+    """a day or month of an earlier year keeps its year. "Shares hit their December low" and "on 24 December" stood for 24 December 2025 on a
+    post of 26 December 2026, two slides after that week's close of 24 December (midday-2026-12-26-v7): read without the year, the lowest
+    price of the year was this week's. Only a date whose day has come round again since is touched, and only when no newer fact shares it"""
+    post = re.match(r"\w+-(\d{4})-(\d{2})-(\d{2})", str(slug))
+    if not post:
+        return text
+    post, told = date(*map(int, post.groups())), {}
+    for f in map(str, facts):
+        for m in DATED.finditer(f):
+            mon = (m["mon"] or m["mon2"])[:3]
+            told.setdefault(mon, set()).add((int(m["day"] or m["day2"] or 0), int(m["year"] or 0)))
+    out, at, done = "", 0, set()
+    for m in DATED.finditer(text):
+        mon, day = (m["mon"] or m["mon2"])[:3], int(m["day"] or m["day2"] or 0)
+        if m["year"]:
+            done.add(mon)                                               # the line gives the year once already
+            continue
+        same = {(d, y) for d, y in told.get(mon, ()) if not day or not d or d == day}
+        if mon in done or not same or len({y for _, y in same}) != 1 or re.match(rf"\s*(?:to|and|[-–])\s*(?:\d|{MONTH}\b)", text[m.end():]) or re.search(rf"(?:\b\d{{1,2}}|\b{MONTH})(?: \d{{1,2}})?\s*(?:\bto|\band|[-–])\s*$", text[:m.start()]):
+            continue                                                    # a span is the writer's
+        d, y = max(same)
+        if not y or (post - date(y, "JanFebMarAprMayJunJulAugSepOctNovDec".index(mon) // 3 + 1, min(d or 28, 28))).days < 350:
+            continue
+        out, at = out + text[at:m.end()] + f"{',' if m['day2'] else ''} {y}", m.end()
+        done.add(mon)
+    return out + text[at:]
+
+
 def fix(text, slug, facts):
-    """the three wordings code can settle; anything else comes back as it was"""
+    """the wordings code can settle; anything else comes back as it was"""
     if not isinstance(text, str) or not text:
         return text
+    text = with_year(text, slug, facts)
     day = last_session(slug)
     if day:
         text = TODAYS.sub(lambda m: f"{day}'s {m[1]}", text)
@@ -233,6 +265,9 @@ def apply(slides, slug, pack, nums=None):
                 s[k] = new
                 if k in (s.get("lockedCopy") or {}):
                     s["lockedCopy"][k] = new
+        if isinstance(s.get("kicker"), str) and (new := with_year(s["kicker"], slug, facts)) != s["kicker"]:       # "December low" over that slide
+            done.append(f"slide {n}: “{s['kicker']}” → “{new}”")
+            s["kicker"] = new
     return done
 
 

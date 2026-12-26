@@ -106,3 +106,9 @@ UP, DOWN = "India's benchmark bond yield ended at 7.2115%, about 0.02 percentage
 ])
 def test_a_bond_price_goes_against_its_yield(line, fact, right):
     assert (not meaning_words.swapped(line, [fact], slide=True, head=True)) is right
+
+
+def test_an_amount_and_its_share_stay_in_one_clause():
+    fact = "February gold futures on the Multi Commodity Exchange jumped ₹1,997, or 1.61%, to ₹1,26,400 per 10 grams."
+    assert cc.opposite("February gold fell 1.61% to ₹1,26,400 per 10 grams.", [fact])
+    assert not cc.opposite("February gold rose 1.61% to ₹1,26,400 per 10 grams.", [fact])

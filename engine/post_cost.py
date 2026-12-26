@@ -7,7 +7,7 @@ pictures, steps.jsonl counts calls. ChatGPT's audit of PR 433 asked for the whol
 recovery. This reads the committed receipts (studio/model-usage/*.json and studio/carousel-usage.json, the same run counted once),
 the post's own step rows, and the build requests that left no receipt.
 
-One post = its slug, a -vN rebuild, the post it `replaces`, and its deep-dive menu (menu-<slug>).
+One post = its slug, a rebuild of the same story (engine/story.py), the post it `replaces`, and its deep-dive menu (menu-<slug>).
 Test builds are totalled apart from production. Finished = the job is done and the engine's audit is a PASS.
 A call whose usage nobody read is listed as "not read", never as zero. The targets are for the report only: nothing stops a run
 (Archit 2026-12-21: track spend, no ceilings).
@@ -16,6 +16,9 @@ import json
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import story  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
@@ -57,8 +60,19 @@ def _receipts():
     return {k: r for k, r in out.items() if isinstance(r, dict)}
 
 
+def built(run, receipt):
+    """the name a build worked on. The receipt drops the number (-v3), its request keeps it: 172 builds were filed under the day's first story"""
+    return rj(ROOT / "studio/schedule/build" / f"{run.rsplit(':', 1)[0]}.json", {}).get("slug") or receipt.get("slug") or ""
+
+
+def mine(slug):
+    """→ a test: is this name the post, a rebuild of it, the post it replaces, or its menu?"""
+    menu = lambda s: re.sub(r"^menu-", "", str(s or ""))  # noqa: E731
+    return lambda s: bool(s) and story.same(menu(s), slug, ROOT)
+
+
 def family(slug):
-    """→ a test: does this slug belong to the post?"""
+    """→ a test: does this slug belong to the post's day and edition? (every story of it, for the ledger that splits them)"""
     base = re.sub(r"-v\d+$", "", slug)
     old = rj(ROOT / "studio/carousels" / slug / "carousel.json", {}).get("replaces") or []
     names = {base, *([old] if isinstance(old, str) else old)}
@@ -172,25 +186,29 @@ def within(at, since, until):
 
 def per_finished(month=None, since="", until=""):
     """every carousel with a receipt (in a month, or between two times): its production spend, and whether it ended as a post"""
-    all_, books = receipts(), {}
+    all_, books, names, best = receipts(), {}, {}, {}
     for k, r in all_.items():
-        slug = re.sub(r"-v\d+$", "", re.sub(r"^menu-", "", str(r.get("slug") or "")))
+        slug = re.sub(r"^menu-", "", built(k, r))
         if not slug or not (ROOT / "studio/carousels" / slug).is_dir() or (month and not str(r.get("at", "")).startswith(month)) \
                 or ((since or until) and not within(r.get("at"), since, until)):
             continue
+        slug = names.setdefault(slug, story.story(slug, ROOT))
         b = books.setdefault(slug, {"slug": slug, "production": [], "test": []})
         b["test" if is_test(k) else "production"].append(one_run(r))
-    rows = [{"slug": s, "finished": finished(s), "outcome": outcome(s), "runs": len(b["production"]), "test_runs": len(b["test"]),
+    for n, s in names.items():                     # a story is finished when any of its builds is
+        best[s] = max(best.get(s, ""), outcome(n), key=("", "needs-repair", "publishable").index)
+    rows = [{"slug": s, "finished": best[s] == "publishable", "outcome": best[s], "runs": len(b["production"]), "test_runs": len(b["test"]),
              "production": total(b["production"]), "test": total(b["test"])} for s, b in sorted(books.items())]
     done = [r for r in rows if r["finished"]]
+    made = [r for r in done if r["runs"]]           # a post only test builds made has no production price to share
     spent = {"finished": sum(dollars(r["production"]) for r in done),
              "unfinished": sum(dollars(r["production"]) for r in rows if not r["finished"]),
              "tests": sum(dollars(r["test"]) for r in rows)}
     production = spent["finished"] + spent["unfinished"]
     claude = sum(r["production"].get("claude", empty())["session_pct"] for r in rows)
     return {"posts": rows, "finished": len(done), "needs_repair": sum(r["outcome"] == "needs-repair" for r in rows), "started": len(rows), "usd": {k: round(v, 3) for k, v in spent.items()},
-            "usd_per_finished": round(production / len(done), 3) if done else None,        # failed posts' spend is part of the price
-            "claude_pct_per_finished": round(claude / len(done), 1) if done else None}
+            "usd_per_finished": round(production / len(made), 3) if made else None,        # failed posts' spend is part of the price
+            "claude_pct_per_finished": round(claude / len(made), 1) if made else None}
 
 
 def finished_lines(got):
@@ -222,11 +240,11 @@ def total(books):
 
 def unmetered(slug, seen):
     """build requests of this post that ended without a receipt: their usage is unknown, not zero"""
-    mine = family(slug)
+    ours = mine(slug)
     out = []
     for f in sorted((ROOT / "studio/schedule/build").glob("*.json")):
         r = rj(f, {})
-        if mine(r.get("slug")) and r.get("status") not in ("queued", "running", None) and r.get("started") \
+        if ours(r.get("slug")) and r.get("status") not in ("queued", "running", None) and r.get("started") \
                 and not any(k.rsplit(":", 1)[0] == f.stem for k in seen):
             out.append({"run": f.stem, "status": r.get("status"), "at": r.get("started")})
     return out
@@ -250,8 +268,8 @@ def step_calls(slug):
 
 
 def cost(slug):
-    mine = family(slug)
-    runs = sorted(((k, r) for k, r in receipts().items() if mine(r.get("slug"))), key=lambda kv: str(kv[1].get("at", "")))
+    ours = mine(slug)
+    runs = sorted(((k, r) for k, r in receipts().items() if ours(built(k, r))), key=lambda kv: str(kv[1].get("at", "")))
     rows = [{"run": k, "at": r.get("at"), "test": is_test(k), "slug": r.get("slug"), "kind": r.get("kind"), "phase": r.get("phase") or "not recorded",
              "status": r.get("status"), "usage": one_run(r)} for k, r in runs]
     tot = total(x["usage"] for x in rows)

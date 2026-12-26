@@ -137,10 +137,9 @@ def record(slug, slides, measured):
 
 
 def previous(slug, n=2):
-    """the last n OTHER posts (a -v2 rebuild never compares with its own drafts)"""
-    import re
-    base = lambda x: re.sub(r"-v\d+$", "", str(x))
-    return [p for p in ledger().get("posts", []) if base(p["slug"]) != base(slug)][-n:]
+    """the last n OTHER posts (a rebuild never compares with its own drafts)"""
+    import story
+    return [p for p in ledger().get("posts", []) if not story.same(p["slug"], slug, ROOT)][-n:]
 
 
 def problems(slug, slides, measured):

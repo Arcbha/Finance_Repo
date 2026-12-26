@@ -92,6 +92,16 @@ def weekdays(text, year=None):
     return out
 
 
+def last_open(m, year=None):
+    """the weekday of the last session before a date: a move of Thursday 17 December is told against Wednesday's close, a base the reader needs and
+    the article leaves out. Market holidays count (midday-2026-12-17-v3 went back to Sol for it)"""
+    from morning import last_close
+    try:
+        return DAYS[last_close(datetime.date(int(m[5] or year), month(m[2] or m[3]), int(m[1] or m[4]))).weekday()]
+    except (TypeError, ValueError):
+        return ""
+
+
 def counts(text):
     return [(int(WORD.get(m[1].lower(), m[1])), m[3].lower(), m[0]) for m in COUNT.finditer(text)]
 
@@ -193,6 +203,7 @@ def swapped(text, refs, year=None, slide=False, head=False, table=(), whole=(), 
     named = {m[1] for m in DAY.finditer(every)} | {d for _, d in weekdays(every, year) if d}
     if slide:                                                     # "before Thursday's open", told of Wednesday's close: the next day needs no source
         named |= {DAYS[(DAYS.index(d) + (3 if d == "Friday" else 1)) % 7] for d in named}
+        named |= {before for x, d in weekdays(told, year) if d and (before := last_open(x, year)) and re.search(rf"(?i)\b(?:vs|versus|against|from|above|below|over|than) {before}'s clos(?:e|ing)\b", text)}
     for m, d in weekdays(text, year):
         said = re.search(r"\b(" + "|".join(DAYS) + r"),? (?:the |on )?$", text[:m.start()])
         # "Friday, January 1" in a December article is next year's: its own fact prints that very day (midday-2026-12-26-v2, E-492)
