@@ -7,7 +7,7 @@
   "DEFERRED": 9,
   "REOPENED": 1,
   "REVIEWED": 9,
-  "SUBMITTED": 3,
+  "SUBMITTED": 4,
   "VERIFIED": 4,
   "WITHDRAWN": 1
  },
@@ -4025,6 +4025,41 @@
      "status": "CLOSED",
      "at": "2026-12-26T10:10:52+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-right-corrections-were-thrown-away-after-a-review-and-the-at",
+   "title": "Right corrections were thrown away after a review, and the attempt ended",
+   "area": "engine/repair_round.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": "A2-20261226-two-checks-refused-every-repair-of-one-slide-and-siemens-end",
+   "submitted_at": "2026-12-26T11:18:02+00:00",
+   "updated_at": "2026-12-26T11:18:02+00:00",
+   "revision": 1,
+   "key": "f7e8622aa788e7b1",
+   "files": {
+    "patches": [
+     "proposed-patches/A2-20261226-right-corrections-were-thrown-away-after-a-review-and-the-at/desk-words-kept.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-right-corrections-were-thrown-away-after-a-review-and-the-at/list_refused.py",
+     "benchmarks/A2-20261226-right-corrections-were-thrown-away-after-a-review-and-the-at/replay_refused.py",
+     "benchmarks/A2-20261226-right-corrections-were-thrown-away-after-a-review-and-the-at/tried_line_asked_before.py",
+     "benchmarks/A2-20261226-right-corrections-were-thrown-away-after-a-review-and-the-at/tried_unintroduced_nouns.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T11:18:02+00:00",
+     "by": "account-2"
     }
    ]
   },

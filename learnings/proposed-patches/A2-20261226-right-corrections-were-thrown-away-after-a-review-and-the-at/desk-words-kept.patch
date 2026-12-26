@@ -1,0 +1,170 @@
+diff --git a/engine/repair_round.py b/engine/repair_round.py
+index c2d6f76f..d629cb95 100644
+--- a/engine/repair_round.py
++++ b/engine/repair_round.py
+@@ -44,6 +44,7 @@ import claims  # noqa: E402
+ import clear_copy  # noqa: E402
+ import event_words  # noqa: E402
+ import gift_nifty  # noqa: E402
++import meaning_words  # noqa: E402
+ import next_day  # noqa: E402
+ import paid_calls  # noqa: E402
+ import repair  # noqa: E402
+@@ -296,8 +297,42 @@ def cover_own_words(d, o):
+     return out
+ 
+ 
+-def cover_patch(s1, o, patch, sources, companies=()):
+-    """→ (claim / dek lines to print, why refused): shape first, then the same figure and meaning checks as any slide"""
++MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
++MONTHS_OF = re.compile(rf"\b(?:{MONTHS})(?:\s?(?:–|-|to|and)\s?(?:{MONTHS}))? 20\d\d\b")
++
++
++def periods(s, others):
++    """the months the slides on the cover's own fact print for it: "April–September 2026"."""
++    import slide_build
++    mine = set(slide_build.cites(s))
++    return {m[0] for x in others if mine & set(slide_build.cites(x)) for m in MONTHS_OF.finditer(json.dumps(printed(x), ensure_ascii=False))}
++
++
++def with_values(fact, texts):
++    new = [x for x in sorted(repair.numbers(texts)) if x not in str(fact or "").split()]
++    return f"{fact}{'' if ' · values ' in str(fact) else ' · values'} {' '.join(new)}" if fact and new else fact
++
++
++def shorter_dek(o, lines, told):
++    """a cover dek with more in it than its seat holds: what the claim prints already goes, then its last thoughts, never what is new in it.
++    Asked for the months of the profit, both answers gave them beside the old loss and the old IPO date, 125 letters for a seat of 72, and a
++    finished post ended needs-repair (evening-2026-12-24-v2). told: the figures the other slides print; a thought with another one stays"""
++    was, claim, text = said(o["dek"]["lines"]), said(o["claim"]["lines"]), said(lines)
++    for fig in re.findall(r"[₹$€£][\d,.]*\d(?: (?:lakh crore|crore|lakh|million|billion))?", claim):
++        text = re.sub(rf"\b(The|Its|This|That) {re.escape(fig)} (?=[a-z])", r"\1 ", text)
++    parts = [x[0].upper() + x[1:].rstrip(".") + "." for t in re.split(r"(?<=[.!?])\s+", text) for x in re.split(r"(?:,|;) (?:and|but) (?=(?:an?|the|its?|this|that) )", t) if x.strip()]
++    new = [bool(repair.numbers(x) - repair.numbers(was)) for x in parts]
++    ways = [w for n in range(len(parts), 0, -1) for w in itertools.combinations(range(len(parts)), n)]
++    for w in ways if any(new) else ():
++        out = [x for x, m in enumerate(parts) if x not in w]
++        if not any(new[x] or repair.numbers(parts[x]) - set(told) for x in out) and (block := seat(o["dek"], "dek", [" ".join(parts[x] for x in w)])):
++            return block["lines"]
++    return None
++
++
++def cover_patch(s1, o, patch, sources, companies=(), others=()):
++    """→ (claim / dek lines to print, why refused): shape first, then the same figure and meaning checks as any slide. others: the post's
++    other slides; a period they print may go on the cover, and a figure they print may leave its dek"""
+     now = cover_lines(o)
+     if not isinstance(patch, dict) or not patch or set(patch) - set(now):
+         return None, "empty answer" if not patch else "changed something other than the claim and the dek"
+@@ -309,14 +344,21 @@ def cover_patch(s1, o, patch, sources, companies=()):
+             laid = refit(v, len(now[k]), room(o[k])) if k == "dek" else None
+             if not laid and (block := seat(o[k], k, v)):
+                 laid = block["lines"]
++            if not laid and k == "dek" and others and "claim" in now:
++                laid = shorter_dek(o, v, {x for y in others for x in repair.numbers(printed(y))})
+             if not laid:
+                 long = max((x.replace("*", "") for x in v), key=len)
+                 return None, f"the new {k} does not fit where the old one stood: at most {len(now[k])} line(s) of {room(o[k])} " \
+                              f"characters, and ‘{long}’ has {len(long)}"
+             patch = {**patch, k: laid}
+             v = laid
+-        if repair.numbers(now[k]) != repair.numbers(v):
++        gone, came = repair.numbers(now[k]) - repair.numbers(v), repair.numbers(v) - repair.numbers(now[k])
++        dated = [x for x in periods(s1, others) if x in said(v)] if k == "dek" else []
++        if came - repair.numbers(dated) or gone and not (dated and came and gone <= {x for y in others for x in repair.numbers(printed(y))}):
+             return None, f"the {k}'s figures changed"
++        if dated:                                   # on the slide's record, as slide 2 has it (slide_build.context_figures)
++            sources = [*sources, *dated]
++            s1 = {**s1, "fact": with_values(s1.get("fact"), dated)}
+     name = {"claim": "heading", "dek": "dek"}
+     old = {name[k]: said(v) for k, v in now.items()}
+     new = {name[k]: said(v) for k, v in {**now, **patch}.items()}
+@@ -1601,7 +1643,6 @@ def group_inside(dek, who, spec=None, n=0):
+ FOLLOW_WORDS = 24                                  # carousel.follow_problems: one line and the follow
+ 
+ 
+-MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+ 
+ 
+ def on_follow_slide(s, dek):
+@@ -1654,9 +1695,11 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
+         now = cover_lines(cover["option"])
+         patch = {k: v for k, v in patch.items() if v != now.get(k)} if isinstance(patch, dict) else None
+         clean, why = cover_patch(s, cover["option"], patch, [x for x in fact_rows(s, pack) + [s.get("fact")] if x],
+-                                 (spec.get("practical") or {}).get("companies") or [])
++                                 (spec.get("practical") or {}).get("companies") or [], spec["slides"][1:-1])
+         if why:
+             return "", why
++        if dated := [x for x in periods(s, spec["slides"][1:-1]) if x in said(clean.get("dek") or [])]:
++            s["fact"] = with_values(s.get("fact"), dated)
+         for k, v in clean.items():
+             block = cover["option"][k]
+             block.update((seat(block, k, v) if line_max(v) > room(block) else None) or {"lines": v})
+@@ -1681,6 +1724,11 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
+         # "fell 8%" without "of what" is code's to finish, as in the first draft: slide 3 lost three answers to it (E-166)
+         patch = {k: slide_build.of_what(v) if k == "dek" else [slide_build.of_what(x) for x in v] if k == body and isinstance(v, list) else v
+                  for k, v in patch.items()}
++        # the desk's "says it will prioritise these" was refused where the article says "plans to prioritise", and three paid answers after it were
++        # two words too long: the article's own word goes in, as code already does in a first draft (evening-2026-12-21-v5 slide 7)
++        own = [pack[c].get("text") or "" for c in slide_build.cites(s) if c in pack] + [s.get("fact") or ""]
++        patch = {k: meaning_words.as_planned(v, own) if isinstance(v, str) else [meaning_words.as_planned(x, own) if isinstance(x, str) else x for x in v]
++                 if isinstance(v, list) else v for k, v in patch.items()}
+         # two of the three misleading sentences of premarket-2026-12-23 (a record date as a deadline to hold, "today's close") came from here
+         patch = {k: event_words.fix_value(v, spec.get("slug"), event_words.facts_of(s, pack)) for k, v in patch.items()} \
+             if event_words.on(spec.get("slug")) else patch
+diff --git a/engine/test_repair_round.py b/engine/test_repair_round.py
+index 50d070db..9791a5e7 100644
+--- a/engine/test_repair_round.py
++++ b/engine/test_repair_round.py
+@@ -1686,3 +1686,52 @@ def test_the_desks_own_telling_of_the_move_is_no_next_definition(post, own):
+     assert not worn()
+     look("FIX", "A slice is your part of the company.")                      # a definition again, without the slide's figure
+     assert worn()
++
++
++def test_the_reviews_will_becomes_the_articles_plans_to():
++    """"says it will prioritise these" was refused where the source says "plans to", and three paid answers after it were two words too long
++    (evening-2026-12-21-v5, slide 7). A promise no word of the source replaces stays refused"""
++    fact = "The RBI plans to prioritise VRRs of varying maturities over other tools to manage upcoming CD redemptions, a person familiar with the central bank's thinking said."
++    s = {"type": "clip", "heading": "RBI to favour repo loans of different durations", "dek": "Bank funding teams have certificates of deposit coming due.", "block": "para",
++         "copy": ["The RBI plans to favour these loans over its other cash tools."], "fact": fact, "who": "bank funding teams"}
++    said = {"copy": ["A person familiar with RBI thinking says it will prioritise these over other cash tools."]}
++    spec = {"slug": "x", "slides": [{"type": "cover"}, s, {"type": "end"}]}
++    note, why = rr.one_answer(spec, 2, [rr.finding("copy", "desk: replace the body", 2)], said, {}, None, theirs=True)
++    assert not why and spec["slides"][1]["copy"] == ["A person familiar with RBI thinking says it plans to prioritise these over other cash tools."]
++
++
++def phonepe():
++    o = {"claim": {"lines": ["PhonePe *swings*", "to a ₹201 crore", "net profit"], "x": 60, "w": 800, "size": 96},
++         "dek": {"lines": ["It lost ₹1,684 crore a year earlier.", "An IPO could follow in early 2027."], "x": 60, "w": 800, "size": 44}}
++    fact = "F01 | PhonePe reported a ₹201 crore net profit in H1FY27 (compare: A loss of ₹1,684 crore a year earlier). | S01 · values 27 ₹1,684 ₹201 · F07 | PhonePe's IPO is likely in early 2027. · values 2027"
++    slides = [{"type": "cover", "fact": fact, "cite": "F01"},
++              {"type": "clip", "cite": "F01", "block": "rows", "heading": "PhonePe reverses its loss", "rows": [{"name": "Period covered", "value": "April–September 2026"}, {"name": "Loss", "value": "₹1,684 crore"}]},
++              {"type": "clip", "cite": "F07", "block": "para", "heading": "PhonePe could list in early 2027", "copy": ["It may list by February 2027."]}, {"type": "end"}]
++    return o, {"slug": "x", "slides": slides}
++
++
++def test_a_cover_takes_the_months_the_review_asks_for():
++    """the review asked which months the profit covers. No answer could pass: a new figure was refused in a cover dek, and both answers kept
++    the old loss and the old IPO date beside the months, too long for their seat (evening-2026-12-24-v2 ended needs-repair)"""
++    o, spec = phonepe()
++    answer = {"dek": ["The ₹201 crore profit covers April–September 2026.", "It lost ₹1,684 crore a year earlier, and an IPO could follow in early 2027."]}
++    note, why = rr.one_answer(spec, 1, [rr.finding("copy", "desk: say the profit covers April–September 2026", 1)], answer, {}, {"option": o})
++    assert not why and rr.said(o["dek"]["lines"]) == "The profit covers April–September 2026. It lost ₹1,684 crore a year earlier."
++    assert spec["slides"][0]["fact"].endswith(" 2026")                                         # the render reads the figures there
++
++
++@pytest.mark.parametrize("dek", [["The profit covers April–September 2025.", "It lost ₹1,684 crore a year earlier."],            # months no slide prints
++                                 ["The profit covers April–September 2026.", "It lost ₹1,900 crore a year earlier."],            # a figure no fact has
++                                 ["It lost money a year earlier.", "An IPO could follow in early 2027."]])                       # a figure gone, nothing dated
++def test_a_covers_other_figures_stay_locked(dek):
++    o, spec = phonepe()
++    before = json.dumps(o)
++    assert rr.one_answer(spec, 1, [rr.finding("copy", "desk: say which months", 1)], {"dek": dek}, {}, {"option": o})[1] and json.dumps(o) == before
++
++
++def test_a_figure_only_the_cover_tells_is_not_cut_to_make_room():
++    o, spec = phonepe()
++    spec["slides"][2] = {"type": "clip", "cite": "F07", "block": "para", "heading": "PhonePe could list soon", "copy": ["It may list."]}        # 2027 stands nowhere else
++    answer = {"dek": ["The ₹201 crore profit covers April–September 2026.", "It lost ₹1,684 crore a year earlier, and an IPO could follow in early 2027."]}
++    assert not rr.one_answer(spec, 1, [rr.finding("copy", "desk: say which months", 1)], answer, {}, {"option": o})[1]
++    assert rr.said(o["dek"]["lines"]) == "The profit covers April–September 2026. An IPO could follow in early 2027."            # slide 2 has the loss
