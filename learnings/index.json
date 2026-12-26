@@ -6,7 +6,7 @@
   "DEFERRED": 6,
   "IMPLEMENTED": 2,
   "REVIEWED": 1,
-  "SUBMITTED": 12,
+  "SUBMITTED": 13,
   "VERIFIED": 2,
   "WITHDRAWN": 1
  },
@@ -3260,6 +3260,42 @@
      "status": "ADAPTED",
      "at": "2026-12-26T07:29:33+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-serious-reader-questions-in-new-words-get-past-the-code-s-ha",
+   "title": "Serious reader questions in new words get past the code's half of the minor-question rule",
+   "area": "engine/cold_read.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": "A2-20261226-what-the-minor-reader-question-rule-saves-and-the-check-it-m",
+   "submitted_at": "2026-12-26T08:22:34+00:00",
+   "updated_at": "2026-12-26T08:22:34+00:00",
+   "revision": 1,
+   "key": "49c17d9a89fe184a",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-serious-reader-questions-in-new-words-get-past-the-code-s-ha/labelled_questions.json"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-serious-reader-questions-in-new-words-get-past-the-code-s-ha/reader-doubt-words.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-serious-reader-questions-in-new-words-get-past-the-code-s-ha/merged_rule.py",
+     "benchmarks/A2-20261226-serious-reader-questions-in-new-words-get-past-the-code-s-ha/other_words.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T08:22:34+00:00",
+     "by": "account-2"
     }
    ]
   },

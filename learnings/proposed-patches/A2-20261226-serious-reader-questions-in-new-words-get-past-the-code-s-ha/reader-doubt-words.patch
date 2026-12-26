@@ -1,0 +1,13 @@
+diff --git a/engine/cold_read.py b/engine/cold_read.py
+index 2825766d..e776819d 100644
+--- a/engine/cold_read.py
++++ b/engine/cold_read.py
+@@ -655,6 +655,8 @@ IN_DOUBT = re.compile(r"(?i)\bwhether\b|\bwhose\b|\beither\b|\bwhich (?:one|of|c
+                       r"\btwo (?:ways|meanings|different)\b|\bwrong|mislead|misread|contradict|inaccura|mismatch|does(?: not|n[’']t) (?:match|add up|follow)|"
+                       r"\b(?:do|did)(?: not|n[’']t) (?:know|understand)\b|\bno idea\b|\b(?:could|can)(?: ?not|n[’']t)\b|\bcompan(?:y|ies)[’']? names?\b|\bunexplained\b|\b(?:not|never|nor|isn[’']t|aren[’']t) (?:\w+ )?(?:explained|expanded|named|given|introduced|said|told)\b|"
+                       r"\b(?:does not|doesn[’']t|never) (?:say|name|explain)|\bneither\b|\b(?:sound(?:s|ed)?|reads?) (?:as if|like)\b|\b(?:could|might|may) (?:sound|read|seem)\b|"
++                      r"\bcan[’']?t\b|\bcannot\b|\bdiffer|\bnot the same\b|\b(?:sum|total)\b|\bleaves? (?:out|me)\b|\black(?:s|ing)?\b|\bambiguous|\boverstat|\bsuggests? (?:that )?every|\bpromises more\b|\bcertain\b|"
++                      r"\bguess (?:who|if|the (?:year|date|amount|price|size|period))\b|\bto compare\b|\bcalled a\b|\b(?:rise|gain|profit)\b.*\b(?:fall|fell|loss)\b|\b(?:fall|fell|loss)\b.*\b(?:rise|rose|gain|profit)\b|\btwo reads\b|\bassumed\b|"
+                       r"\bno \w+(?: \w+){0,3} (?:is|are|was|says?|gives?|explains?|shows?)\b|\bunclear\b|\bclash|\bjumps?\b|\bnothing (?:about|to)\b|₹|%|\$|(?<!slide )(?<!slides )\b\d")
+ 
+ 
