@@ -1672,6 +1672,16 @@
    "testable": true
   },
   {
+   "id": "build-20261226-123001-evening-2026-12-21-v5",
+   "slug": "evening-2026-12-21-v5",
+   "at": "2026-12-26T15:48:36+05:30",
+   "stage": "review",
+   "commit": "b6562a8bad92740515d628dbca71005941bfd4cb",
+   "cause": "icates of deposit come due.” — No particular loan terms have been stated before 'these' on this slide, so I had to guess whether it means the length of the loans, the rate or other conditions. [repair refused: adds: 41 w copy: slide 7: desk: Attribute the plan to a person familiar, and say plainly that these repo loans vary in duration. [repair refused: adds: 41 words on the slide (≤ 38)]",
+   "outage": false,
+   "testable": true
+  },
+  {
    "id": "build-20261226-124500-postmarket-2026-12-17-v2",
    "slug": "postmarket-2026-12-17-v2",
    "at": "2026-12-26T15:08:43+05:30",
@@ -1688,6 +1698,16 @@
    "stage": "review",
    "commit": "624df12ba97b9f7f7e65912e9684f7581e3ff790",
    "cause": "efused: the new dek does not fit where the old one stood: at most 2 line(s) of 36 charac copy: slide 1: desk: In the dek, say the ₹201 crore profit covers April–September 2026. Keep the loss comparison and IPO timing. [repair refused: the new dek does not fit where the old one stood: at most 2 line(s) of 36 characters, and ‘It lost ₹1,684 crore a year earlier, and an IPO may follow in e",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-162002-midday-2026-12-26-v5",
+   "slug": "midday-2026-12-26-v5",
+   "at": "2026-12-26T16:41:26+05:30",
+   "stage": "creative",
+   "commit": "1069b4184dc641619bfc81f817b6885167295a8b",
+   "cause": "✗ a: dek — 1 line(s) wrap in the browser: shorten the line, give it width or a smaller size; creative repair rejected: 2 new problem(s) — a: Type ladder — 40px 'Three companies open IPO'; a: Type ladd",
    "outage": false,
    "testable": true
   }
