@@ -1,14 +1,15 @@
 {
  "slug": "midday-2026-12-26-v6",
- "at": "2026-12-26T14:24:51",
+ "at": "2026-12-26T16:58:06",
  "facts": [
   {
    "id": "F01",
-   "text": "Jakson Powergen, known for manufacturing diesel generator sets, has filed draft papers with the Securities and Exchange Board of India (SEBI) for an initial public offering (IPO) through the confidential route.",
-   "who": "Retail investors tracking upcoming main board IPOs",
+   "text": "Jakson Powergen filed a pre-filed draft red herring prospectus with Sebi and the stock exchanges for its proposed main-board IPO through the confidential route.",
+   "who": "Indian retail investors tracking new main-board IPOs",
    "sources": [
     "S01"
    ],
+   "background": "Jakson Powergen makes diesel generator sets and is a subsidiary of Jakson Group.",
    "figures": [],
    "verified_in": [
     "S01"
@@ -17,16 +18,16 @@
     "S01"
    ],
    "status": "OK",
-   "reason": "own_words",
-   "asked": "Jakson Powergen has filed a pre-filed draft red herring prospectus with Sebi and the stock exchanges for a main board IPO through the confidential route, a filing announced in a public notice on Friday."
+   "reason": "stated"
   },
   {
    "id": "F02",
-   "text": "Jakson Powergen did not disclose the proposed IPO's issue size, structure or other details.",
-   "who": "Investors gauging the size of the upcoming issue",
+   "text": "Jakson Powergen did not disclose the issue size, structure or other details of its proposed IPO.",
+   "who": "Indian retail investors assessing the IPO's terms",
    "sources": [
     "S01"
    ],
+   "background": "Jakson Powergen is a Noida-based subsidiary of Jakson Group.",
    "figures": [],
    "verified_in": [
     "S01"
@@ -39,30 +40,12 @@
   },
   {
    "id": "F03",
-   "text": "Jakson Powergen's diesel generator portfolio, powered by Cummins engines, ranges from 5 kVA to 3,750 kVA and complies with CPCB IV+ emission standards.",
-   "who": "Investors assessing Jakson Powergen's product range and compliance",
+   "text": "The confidential route lets issuers submit draft offer documents to Sebi for review without immediately making them publicly available, before filing an updated draft red herring prospectus.",
+   "who": "Indian retail investors following confidential IPO filings",
    "sources": [
     "S01"
    ],
-   "background": "Jakson Powergen also offers rooftop solar, battery energy storage, hybrid energy, microgrids and defence power solutions.",
-   "figures": [
-    "3750"
-   ],
-   "verified_in": [],
-   "cited": [
-    "S01"
-   ],
-   "status": "DROPPED",
-   "reason": "no_match"
-  },
-  {
-   "id": "F04",
-   "text": "Jakson Powergen operates advanced manufacturing facilities at Kalsar, Gujarat, and Phaltan, Maharashtra, backed by a pan-India dealer and service network.",
-   "who": "Investors assessing Jakson Powergen's manufacturing footprint",
-   "sources": [
-    "S01"
-   ],
-   "background": "Jakson Powergen is a Noida-based subsidiary of Jakson Group that sells distributed energy and power generation solutions.",
+   "background": "Issuers use this route to get Sebi feedback on draft IPO documents before public disclosure.",
    "figures": [],
    "verified_in": [
     "S01"
@@ -74,14 +57,66 @@
    "reason": "stated"
   },
   {
-   "id": "F05",
-   "text": "IPO fundraising in India has reached ₹1.93 lakh crore this calendar year, nearly 10% higher than the previous record of ₹1.76 lakh crore in 2025, marking a third consecutive record year after ₹1.6 lakh crore in 2024.",
-   "who": "Retail investors tracking primary market activity",
+   "id": "F04",
+   "text": "Jakson Powergen's diesel generator portfolio, powered by Cummins engines, ranges from 5 kVA to 3,750 kVA and complies with CPCB IV+ emission standards.",
+   "who": "Indian retail investors assessing Jakson Powergen's product range",
    "sources": [
     "S01"
    ],
+   "background": "Jakson Powergen is a Noida-based manufacturer of diesel generator sets.",
    "figures": [
-    "1.6lakh",
+    "3750"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F05",
+   "text": "Jakson Powergen's portfolio covers diesel generator sets, rooftop solar systems, battery energy storage systems, hybrid energy solutions, microgrids and specialised power solutions for the defence sector.",
+   "who": "Indian retail investors assessing Jakson Powergen's business",
+   "sources": [
+    "S01"
+   ],
+   "background": "Jakson Powergen is a subsidiary of Jakson Group offering distributed energy solutions.",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F06",
+   "text": "Jakson Powergen operates manufacturing facilities at Kalsar, Gujarat, and Phaltan, Maharashtra, supported by a pan-India dealer and service network.",
+   "who": "Indian retail investors assessing Jakson Powergen's operations",
+   "sources": [
+    "S01"
+   ],
+   "background": "Jakson Powergen is a Noida-based diesel generator manufacturer.",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F07",
+   "text": "IPO fundraising of ₹1.93 lakh crore this calendar year is nearly 10% higher than the previous record of ₹1.76 lakh crore in 2025.",
+   "who": "Indian retail investors tracking primary market activity",
+   "sources": [
+    "S01"
+   ],
+   "background": "Calendar 2026 IPO fundraising in India's primary market.",
+   "figures": [
     "1.76lakh",
     "1.93lakh",
     "10%"
@@ -96,48 +131,32 @@
    "reason": "article"
   },
   {
-   "text": "Through this mechanism, companies can receive regulatory feedback on their proposed IPO documents before filing an updated draft red herring prospectus for public disclosure.",
+   "id": "F08",
+   "text": "This would mark the third consecutive year of record IPO fundraising for India, following ₹1.6 lakh crore in 2024 and ₹1.76 lakh crore in 2025.",
+   "who": "Indian retail investors tracking primary market activity",
    "sources": [
     "S01"
    ],
-   "own_sentence": true,
-   "id": "F06",
-   "figures": [],
-   "verified_in": [
-    "S01"
-   ],
-   "cited": [
-    "S01"
-   ],
-   "status": "OK",
-   "reason": "stated"
-  },
-  {
-   "text": "Under the OFS, promoter Navratanmal Jeetmal Ganna will sell shares worth up to ₹120 crore, while Jinesh Navratanmal Ganna will offload shares worth up to ₹60 crore.",
-   "sources": [
-    "S02"
-   ],
-   "own_sentence": true,
-   "id": "F07",
+   "background": "Calendar 2026 would be India's third straight record IPO fundraising year.",
    "figures": [
-    "120cr",
-    "60cr"
+    "1.6lakh",
+    "1.76lakh"
    ],
    "verified_in": [
-    "S02"
+    "S01"
    ],
    "cited": [
-    "S02"
+    "S01"
    ],
    "status": "OK",
    "reason": "article"
   }
  ],
  "usage": {
-  "input_tokens": 4240,
+  "input_tokens": 256,
   "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 128,
-  "output_tokens": 583,
+  "cache_read_input_tokens": 896,
+  "output_tokens": 818,
   "service_tier": "standard",
   "output_tokens_details": {
    "thinking_tokens": 0,
