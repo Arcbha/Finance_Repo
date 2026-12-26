@@ -2,10 +2,10 @@
  "schema": 1,
  "totals": {
   "CLOSED": 61,
-  "DEFERRED": 9,
+  "DEFERRED": 10,
   "IMPLEMENTED": 5,
   "REJECTED": 1,
-  "REVIEWED": 7,
+  "REVIEWED": 6,
   "VERIFIED": 13,
   "WITHDRAWN": 1
  },
@@ -4910,15 +4910,15 @@
    "title": "The recheck sends every fact and slide though one slide changed",
    "area": "engine/recheck.py",
    "priority": "P2",
-   "status": "REVIEWED",
+   "status": "DEFERRED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "DEFERRED",
+   "reason": "About 1,200 calculated tokens a look, and a left-out fact that contradicts the slide in words alone would not reach the desk (the Transline cover is that kind). Accuracy comes first.",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T12:03:24+00:00",
-   "updated_at": "2026-12-26T12:15:11+00:00",
+   "updated_at": "2026-12-26T12:15:46+00:00",
    "revision": 1,
    "key": "6e17a38e7445058a",
    "files": {
@@ -4944,6 +4944,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-26T12:15:11+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "DEFERRED",
+     "at": "2026-12-26T12:15:46+00:00",
      "by": "account-1"
     }
    ]

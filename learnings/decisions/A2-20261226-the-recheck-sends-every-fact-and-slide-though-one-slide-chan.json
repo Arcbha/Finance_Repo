@@ -7,6 +7,14 @@
    "key": "6e17a38e7445058a",
    "reason": "Sent to the thread: Cut midday and evening post costs v2. Patch read. Open point: a left-out fact that contradicts the changed slide in words, with no shared figure, would not be seen",
    "finding_commit": "bb4bcc4ee5b9ff1d9bfe7f1ac17b5db8765e5939"
+  },
+  {
+   "at": "2026-12-26T12:15:46+00:00",
+   "status": "DEFERRED",
+   "key": "6e17a38e7445058a",
+   "reason": "About 1,200 calculated tokens a look, and a left-out fact that contradicts the slide in words alone would not reach the desk (the Transline cover is that kind). Accuracy comes first.",
+   "finding_commit": "fce2cd4e1ef44ef50911068cfb803666d43c6c57",
+   "revisit": "When every fact stays in the look and only the unchanged slides are left out, with a measured saving."
   }
  ]
 }
