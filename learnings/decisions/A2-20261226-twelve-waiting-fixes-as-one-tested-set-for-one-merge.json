@@ -14,6 +14,13 @@
    "key": "437c2f48f7495547",
    "reason": "Parts 1 to 11 are in PR 768, two of them corrected. Part 12 and part 15 are already on main through PR 767. Parts 13, 14 and 16 follow in the next pull request, 13 and 16 in part",
    "finding_commit": "d413aab3d8d18a25a1af87935ff22db4957cdb9b"
+  },
+  {
+   "at": "2026-12-26T12:15:03+00:00",
+   "status": "ADAPTED",
+   "key": "d8d19bd05fe1542d",
+   "reason": "The three left are in PR 770, the first and third in part",
+   "finding_commit": "c29c4c58ed0a79664a58ba05f73ccd9a7f47fc1f"
   }
  ]
 }

@@ -1,13 +1,14 @@
 {
  "schema": 1,
  "totals": {
+  "ADAPTED": 1,
   "CLOSED": 61,
   "DEFERRED": 9,
   "IMPLEMENTED": 3,
   "REJECTED": 1,
   "REOPENED": 1,
   "REVIEWED": 6,
-  "SUBMITTED": 2,
+  "SUBMITTED": 1,
   "VERIFIED": 13,
   "WITHDRAWN": 1
  },
@@ -5002,15 +5003,15 @@
    "title": "Three fixes left of the combined set, for the pull request after 768",
    "area": "engine (combined patch)",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "ADAPTED",
    "owner": "account-1",
    "decision": "ADAPTED",
-   "reason": "Parts 1 to 11 are in PR 768, two of them corrected. Part 12 and part 15 are already on main through PR 767. Parts 13, 14 and 16 follow in the next pull request, 13 and 16 in part",
+   "reason": "The three left are in PR 770, the first and third in part",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T11:18:15+00:00",
-   "updated_at": "2026-12-26T12:10:02+00:00",
+   "updated_at": "2026-12-26T12:15:03+00:00",
    "revision": 4,
    "key": "d8d19bd05fe1542d",
    "files": {
@@ -5035,9 +5036,9 @@
      "by": "account-1"
     },
     {
-     "status": "SUBMITTED",
-     "at": "2026-12-26T12:10:02+00:00",
-     "by": "account-2"
+     "status": "ADAPTED",
+     "at": "2026-12-26T12:15:03+00:00",
+     "by": "account-1"
     }
    ]
   },
