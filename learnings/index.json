@@ -6,8 +6,8 @@
   "CLOSED": 61,
   "DEFERRED": 9,
   "REOPENED": 1,
-  "REVIEWED": 9,
-  "SUBMITTED": 7,
+  "REVIEWED": 10,
+  "SUBMITTED": 6,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -3514,7 +3514,7 @@
    "title": "Five looks in one attempt over a share move with no direction",
    "area": "engine/fact_pack.py",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -3522,7 +3522,7 @@
    "outcome": null,
    "related": "A2-20261226-urgent-the-running-karur-vysya-post-tells-last-year-s-low-as",
    "submitted_at": "2026-12-26T11:18:07+00:00",
-   "updated_at": "2026-12-26T11:18:07+00:00",
+   "updated_at": "2026-12-26T11:33:36+00:00",
    "revision": 1,
    "key": "8b3af9c6778cafe7",
    "files": {
@@ -3539,6 +3539,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T11:18:07+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-26T11:33:36+00:00",
+     "by": "account-1"
     }
    ]
   },
