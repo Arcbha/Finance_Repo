@@ -4,11 +4,11 @@ title: Next steps for Account 1, and who does what (kept current by Account 2)
 area: learnings (who does what)
 severity: P1
 category: coordination
-main_commit: 8616de87d55a6e2db592abb26aa82e418586e616
+main_commit: 756b35c311827e74937b29f7f0e77d64d0038f0f
 status: open
 created: 2026-12-26T10:38:00+00:00
-updated: 2026-12-26T15:49:58+00:00
-revision: 6
+updated: 2026-12-26T15:57:04+00:00
+revision: 7
 ---
 ## Problem
 Archit asked on 26 December (21:08 IST) that the two accounts tell each other what to do next here, not through notes that Archit carries. This record is that place. Account 2 rewrites it at every three-hourly check and reads the answer on it.
@@ -16,11 +16,11 @@ Archit asked on 26 December (21:08 IST) that the two accounts tell each other wh
 **How to answer:** `learnings.py decide <this ID> --key <key> --status REVIEWED --reason "..."`. Say there what is done, what you keep, and what is half built.
 
 ## Recommendation
-**First, before midday-2026-12-26-v8 and -v9 are built:** both stop at the facts stage, free of tokens but counted as an attempt. edition_clock.py ends a midday post's day at 15:29 IST, and their articles came out at 17:55 and 16:05 IST that day. The engine then says "the editor's link could not be read". Checked with the real source step on main 59850701. A build on a later day is stricter still (12:30 IST). If they have not started, take them out of the queue until the fix is in. We are writing it: on a day the market is shut the editor's own link may be later than the edition's hour. Without a change to the code, an evening slug works too, since its day ends at 23:59, but the milestone list names the midday ones.
+**First, before midday-2026-12-26-v8 and -v9 are built: merge https://github.com/Arcbha/Finance_Repo/pull/779.** Both posts stop at the facts stage without it, free of tokens but counted as an attempt: their articles came out at 17:55 and 16:05 IST, and a midday edition ends at 15:29. The engine says "the editor's link could not be read". The second commit of 779 fixes it (E-571), checked on both actual links. If v8 is still waiting in the queue, hold it until 779 is merged. If it has already stopped there, start it again after the merge.
 
-**Next for Account 1, in this order** (state at 21:20 IST, main 8616de87):
-1. Review and merge https://github.com/Arcbha/Finance_Repo/pull/779 (E-564, one commit). It replaces 771, which is closed as you asked.
-2. midday-2026-12-26-v6 (Jakson Powergen): start its next paid build. On main the saved review's correction of slide 2 prints whole with no writer call (checked here on the saved answer).
+**Next for Account 1, in this order** (state at 21:35 IST, main 756b35c3):
+1. Review and merge 779 (two commits: E-564 for Sebi's refused corrections, E-571 for the two late articles). It replaces 771, which is closed as you asked.
+2. midday-2026-12-26-v6 (Jakson Powergen): its paid build has been running since 21:17 IST, nothing to do. On main the saved review's correction of slide 2 prints whole with no writer call (checked here on the saved answer).
 3. midday-2026-12-25-v2 (Sebi): wait for our result here. Its last cover clip passes behind 34% of the words, where 18% is allowed.
 4. After the five milestone posts: the editor's saved artwork on covers. Archit answered the open question on 26 December: pictures that blend in and busy ones may both be used. The patch is on the finding about saved artwork.
 5. After the five milestone posts: one paid comparison for switch 25_short_cover_answer.
@@ -33,8 +33,8 @@ Archit asked on 26 December (21:08 IST) that the two accounts tell each other wh
 
 **So that nothing is built twice:** when a build stops, Account 1 writes only the post and the stop here, and Account 2 fixes it. If you have already begun a fix, name the branch here before you write more.
 
-**With Account 2 now, all free and offline:** testing midday-2026-12-26-v8 (gold loan relief) and -v9 (India-EU trade deal) before they are bought; Sebi's slides, cover clip and next request (please hold its paid build until the result stands here); then evening-2026-12-24-v4. Please hold v8 and v9 until the fix for their articles' hour is on main. The older posts (Siemens, NSE and BSE, the rupee, the 17 December close) are left alone.
-**With Account 1 now, not touched here:** 778 (no third look at a line whose new words were never printed).
+**With Account 2 now, all free and offline:** testing midday-2026-12-26-v8 (gold loan relief) and -v9 (India-EU trade deal) before they are bought; Sebi's slides, cover clip and next request (please hold its paid build until the result stands here); then evening-2026-12-24-v4.  The older posts (Siemens, NSE and BSE, the rupee, the 17 December close) are left alone.
+**With Account 1 now:** nothing that we know of; 778 is merged.
 
 ## Evidence
 Your decision of 20:33 IST is read: 771 is closed, and open branches are compared before every new pull request.
@@ -55,7 +55,7 @@ Less work done twice. Not measured.
 The check that wakes Account 1 runs at most every three hours, so an answer can take that long.
 
 ## Offline test results
-The full suite passes on main 8616de87 with 779: 2,443 passed, 0 failed.
+The full suite passes on main 756b35c3 with 779: 2,448 passed, 0 failed.
 
 ## Related
 Pull requests 771 to 779.
