@@ -61,6 +61,7 @@ def load(slug):
     d = folder(slug)
     spec = json.loads((d / "cover-spec.json").read_text())
     short_dek(spec)
+    only_what_happened(spec)
     target_once(spec)
     right_spans(spec, d.name)
     in_grid(spec)
@@ -101,6 +102,45 @@ def short_dek(spec):
             o["dek"]["lines"] = (text[:i] + ";" + text[i + 1:]).split("\n")
             done.append(o.get("id"))
     return done
+
+
+def only_what_happened(spec):
+    """a dek sentence that tells what did not happen is left out when the rest of the dek stands alone: "Cheaper crude did not stop the
+    slip." was refused by the render (gate "Say what happened") after both covers and six slide pictures, and the repair had no words for it
+    (evening-2026-12-24-v4, E-490). → [option ids changed]"""
+    from carousel import NEG
+    done = []
+    for o in (spec or {}).get("options") or []:
+        lines = (o.get("dek") or {}).get("lines") if isinstance(o.get("dek"), dict) else None
+        if not isinstance(lines, list) or not all(isinstance(x, str) for x in lines) or not NEG.search(" ".join(lines)):
+            continue
+        said = re.split(r"(?<=[.!?])\s+", " ".join(lines).strip())
+        keep = [x for x in said if not NEG.search(x)]
+        if not keep or len(" ".join(keep).split()) < 5 or keep[0] != said[0]:         # what follows may lean on the sentence before it
+            continue
+        n = len(" ".join(keep))
+        out, at = [], 0
+        for line in lines:                                                          # the lines keep their breaks
+            if at >= n:
+                break
+            out.append(line[:n - at])
+            at += len(line) + 1
+        if " ".join(out).strip() != " ".join(keep):
+            out = keep
+        o["dek"]["lines"] = out
+        done.append(o.get("id"))
+    return done
+
+
+def told_negatives(o):
+    """the option's headline or dek still says what did not happen: asked again before a picture is bought, not at the render"""
+    from carousel import NEG
+    out = []
+    for k in ("claim", "dek"):
+        text = " ".join(str(x) for x in (o.get(k) or {}).get("lines") or []).replace("*", "")
+        if NEG.search(text):
+            out.append(f"{o.get('id')}: the cover {'headline' if k == 'claim' else 'dek'} \"{text}\" says what did not happen: say what happened, from a cited fact")
+    return out
 
 
 def target_once(spec):

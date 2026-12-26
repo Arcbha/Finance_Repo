@@ -313,6 +313,7 @@ def normalize(reply):
     import cover_build
     done += [f"{i}: a text box kept inside the profile grid" for i in cover_build.in_grid((reply or {}).get("cover_spec"))]
     done += [f"{i}: dek's last two sentences joined" for i in cover_build.short_dek((reply or {}).get("cover_spec"))]
+    done += [f"{i}: the dek's sentence about what did not happen left out" for i in cover_build.only_what_happened((reply or {}).get("cover_spec"))]
     done += [f"{i}: the target's figure told once, in the dek" for i in cover_build.target_once((reply or {}).get("cover_spec"))]
     editor = re.compile(r"^studio/(artwork|editor-assets)/")
     for o in ((reply or {}).get("cover_spec") or {}).get("options") or []:
@@ -445,6 +446,7 @@ def problems(reply, slug):
             out.append(f"{o.get('id')}: cover figure(s) {', '.join(missing)} match no confirmed fact in notes.md — print only "
                        "figures from the confirmed facts above, as written there")
         out += [f"{o.get('id')}: {x}" for x in cover_build.fact_words(o, slug)]
+        out += cover_build.told_negatives(o)
     out += edition_plan.cover_names(slug, reply)         # a company by its full name, before the pictures are bought
     out += cover_headlines(spec, slug)                   # who did what, held here and not first at the dry run (E-228)
     import leaders                                       # test 15 (2026-12-22): options failed on this after Opus had answered

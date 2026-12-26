@@ -236,3 +236,17 @@ def test_the_end_of_one_line_over_dark_art_gets_a_plate():
         cb.settle(o, page, color)
         return o["dek"]
     assert dek(112).get("plate") and not dek(200).get("plate")
+
+
+def test_a_dek_sentence_about_what_did_not_happen_is_left_out():
+    """refused by the render after eight pictures (evening-2026-12-24-v4, E-490)"""
+    import cover_build as cb
+    o = {"id": "c", "claim": {"lines": ["Why did the", "rupee close", "0.1% *lower*?"]},
+         "dek": {"lines": ["Traders point to companies", "buying dollars for", "royalties and dividends.", "Cheaper crude did not", "stop the slip."]}}
+    assert cb.only_what_happened({"options": [o]}) == ["c"] and cb.told_negatives(o) == []
+    assert o["dek"]["lines"] == ["Traders point to companies", "buying dollars for", "royalties and dividends."]
+    o["dek"]["lines"] = ["Traders point to dollar", "buying. Cheaper crude did not stop it."]
+    assert cb.only_what_happened({"options": [o]}) == ["c"] and o["dek"]["lines"] == ["Traders point to dollar", "buying."]
+    for dek in (["Crude did not help.", "It fell for a second day this week."], ["The board did not meet."]):       # nothing left that stands alone
+        o["dek"]["lines"] = list(dek)
+        assert cb.only_what_happened({"options": [o]}) == [] and len(cb.told_negatives(o)) == 1

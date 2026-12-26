@@ -3358,3 +3358,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2026-12-24-v4 stopped at its cover options: on the option nobody had picked, "Cheaper crude did not" ended on a grey coin. The layout had measured the five lines as one block on blue sky and found them readable; the pixel gate measures small tiles.
 - Rule: small type on a cover is measured line by line, each at its own width (`cover_build.settle`). On 46 saved options this changes one block, the one that failed. A cover whose clip was filmed stays as it is.
 - Check: engine/test_figure_stays.py.
+
+## E-490 · 2026-12-26 · A cover line about what did not happen was refused only at the render
+- Symptom: the rehearsal of evening-2026-12-24-v4 bought both covers and six slide pictures (stand-ins), then failed gate "Say what happened" on the dek's "Cheaper crude did not stop the slip." The repair had no words for it.
+- Rule: a dek's last sentence that tells what did not happen is left out by code when the rest stands alone (`cover_build.only_what_happened`); any other such headline or dek goes back in the creative call's own correction, before a picture is bought (`told_negatives`).
+- Check: engine/test_figure_stays.py.
