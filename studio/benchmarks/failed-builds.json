@@ -1410,6 +1410,36 @@
    "cause": "slide 7 as written: {\"kicker\": \"Forward premiums\", \"heading\": \"The one-year dollar booking rate dipped below 4%\", \"dek\": \"Indian companies booking dollars faced a lower extra cost to fix a future exch",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-065022-midday-2026-12-24-v3",
+   "slug": "midday-2026-12-24-v3",
+   "at": "2026-12-26T08:10:32+05:30",
+   "stage": "review",
+   "commit": "f8ffc80777e40cb1f6645e32f0475036c2481868",
+   "cause": "✓ 9 elements recorded for midday-2026-12-24-v3 (a wrong merge: re-record that phrase with a trailing ! to keep it separate); 0 finding(s), by slide → studio/carousels/midday-2026-12-24-v3/review.json",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-065023-postmarket-2026-12-17-v2",
+   "slug": "postmarket-2026-12-17-v2",
+   "at": "2026-12-26T08:19:54+05:30",
+   "stage": "plan",
+   "commit": "00297d1f974d3d19788f92d118c93b4f5c87eb1a",
+   "cause": "FAIL coordinator postmarket-2026-12-17-v2: 2 call(s), 2 problem(s) left — fix these lines only:; ✗ slide 4: \"rupee 92.41\" — fact `F03` gives rupee 28 and 92.41 to paise; a figure keeps its owner; ✗ sl",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-072105-midday-2026-12-19-v3",
+   "slug": "midday-2026-12-19-v3",
+   "at": "2026-12-26T08:28:05+05:30",
+   "stage": "review",
+   "commit": "a4f48c2eef039d05e804bb0d60b16e1406dfcbc6",
+   "cause": "slide 3 · desk: Reframe the picture so the clerk's whole head shows; the top edge currently cuts off his forehead.; slides [2, 3]: Panel will recommend pay and pensions told twice; desk: slide 3: Re",
+   "outage": false,
+   "testable": true
   }
  ]
 }
