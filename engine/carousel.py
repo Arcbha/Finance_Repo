@@ -1403,13 +1403,12 @@ def cover_loop_clip(s):
 def video_motion(path, seconds=4.0):
     """(peak, mean) share of the frame that moves in the first seconds of a video slide — engine/poster.py loop_motion"""
     import numpy as np
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-t", str(seconds), "-i", str(path), "-vf", "scale=216:270,format=gray", "-f", "rawvideo", "-"],
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-t", str(seconds), "-i", str(path), "-vf", "scale=216:270,format=rgb24", "-f", "rawvideo", "-"],
                          capture_output=True).stdout
     if not raw:
         return None
-    F = np.frombuffer(raw, np.uint8).reshape(-1, 270, 216).astype(float)
-    a = (np.abs(F - F[0]) > 24).mean(axis=(1, 2))
-    return float(a.max()), float(a.mean())
+    from poster import loop_motion                             # one measure for the loop and the slide, in colour (E-500)
+    return loop_motion(np.frombuffer(raw, np.uint8).reshape(-1, 270, 216, 3))
 
 
 def depth_of(path):
@@ -1489,7 +1488,7 @@ MOVED = re.compile(r"\b(?:rose|rises?|risen|fell|falls?|fallen|gained|gains?|los
                    r"tumbled|tumbles?|eased|eases?|advanced|advances?|increased|increases?|decreased|decreases?|up|down)\s+"
                    r"(?:by\s+|about\s+|nearly\s+|almost\s+|over\s+|around\s+|more than\s+|as much as\s+|up to\s+)?"
                    r"(?:[₹$]?\d[\d.,]*(?:\s+points?)?(?:,?\s+or\s+|\s*\())?"          # "gained 58.08 points, or 0.24%" is the same move (test 41)
-                   r"[+−-]?\d[\d.,]*\s?%|%\s+(?:lower|higher)\b|%\s+(?:from|above|below|vs\.?|versus)\s+(?:its|the|their|previous)\b[^.]*\bclose\b", re.I)
+                   r"[+−-]?\d[\d.,]*\s?%|%\s+(?:lower|higher)\b|%\s+(?:from|above|below|vs\.?|versus)\s+(?:its\b|the\b|their\b|previous\b|\w+day['’]s\b)[^.]*\bclose\b", re.I)
 
 
 def english_problems(s, texts):

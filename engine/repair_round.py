@@ -698,8 +698,13 @@ def review_findings(d, spec, export=""):
             continue
         if not fig:                             # the review's own new line takes the idea off one of them: that slide is the one (E-235)
             at.sort(key=lambda n: not leaves_out(slide(n), given.get(n), told))
-        alone = at and fig and {x for x in r.get("slides") or []} == {at[0]} and len(re.findall(
-            r"(?<![\d.,])" + re.escape(max(fig, key=len)) + r"(?![\d]|[.,]\d)", json.dumps(printed(slide(at[0])), ensure_ascii=False).replace(",", ""))) == 1
+        here = {x for x in r.get("slides") or []}
+        if fig and not at and len(here) == 1 and (n := next(iter(here))) and isinstance(n, int) and n > 1 and words_owner(d, spec, n) == "copy" \
+                and slide(n).get("type") != "end":
+            at = [n]                            # a table's figure is locked, but the words beside it that say it again are not (E-499)
+        alone = at and fig and here == {at[0]} and all(len(re.findall(
+            r"(?<![\d.,])" + re.escape(x) + r"(?![\d]|[.,]\d)", json.dumps(printed(slide(at[0])), ensure_ascii=False).replace(",", ""))) == 1
+            for x in (fig if slide(at[0]).get("rows") else [max(fig, key=len)]))
         if alone and fig & repair.numbers(slide(at[0]).get("heading")):
             # the headline alone prints it: the body tells the same idea without it. Asked to remove it, the writer took the stake itself off
             # the slide, and the next look asked how large it is (midday-2026-12-19-v2, E-375)
@@ -1345,6 +1350,18 @@ def replaced_not_explained(d, spec, found):
     return found
 
 
+def as_row(x):
+    """a table row the review wrote out as text, {"name": …, "value": …}: two of its answers were refused with "a row lost its name", and
+    the round stopped on the lines they had put right (midday-2026-12-26-v2, E-499)"""
+    if isinstance(x, str) and x.strip().startswith("{"):
+        try:
+            got = json.loads(x)
+        except ValueError:
+            return x
+        return got if isinstance(got, dict) else x
+    return x
+
+
 def finished_words(d, spec):
     """the finished words the review itself wrote → {slide: patch}: desk fixes first, then its help for the reader's confusions"""
     desk = read(Path(d) / "cold-read.json").get("desk")
@@ -1365,6 +1382,8 @@ def finished_words(d, spec):
         patch = {{"headline": "heading", "body": body}.get(k, k): v for k, v in given.items() if k in ("headline", "heading", "dek", "body") and v}
         if body in patch and isinstance(patch[body], str):
             patch[body] = [patch[body]]
+        if body == "rows" and isinstance(patch.get(body), list):
+            patch[body] = [as_row(x) for x in patch[body]]
         if s.get("type") == "end" and "rupee magazine" not in str(patch.get("heading") or "").lower():
             patch.pop("heading", None)              # the follow slide's headline is the follow line: another headline would take it off (E-342)
         if patch:
@@ -1582,10 +1601,16 @@ def group_inside(dek, who, spec=None, n=0):
 FOLLOW_WORDS = 24                                  # carousel.follow_problems: one line and the follow
 
 
+MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+
+
 def on_follow_slide(s, dek):
     """whole sentences only, as many as the follow slide holds beside its follow line: one word over cost the round its other repairs too
     (midday-2026-12-20-v2, E-341)"""
     from carousel import words
+    # the follow slide prints no figure: "the 28 December meeting" cost midday-2026-12-26-v2 the whole round (E-499)
+    dek = re.sub(rf"\b([Oo])n \d{{1,2}} ({MONTHS})\b(?: \d{{4}})?", lambda m: ("I" if m[1] == "O" else "i") + "n " + m[2], dek)
+    dek = re.sub(rf"\b\d{{1,2}} ({MONTHS})\b(?: \d{{4}})?", r"\1", dek)
     parts = re.split(r"(?<=[.!?])(?!\s+[a-z])\s+", dek.strip())
     while len(parts) > 1 and words(f"{s.get('line', '')} {' '.join(parts)}") > FOLLOW_WORDS:
         parts.pop()
@@ -1623,6 +1648,8 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
     writer model asked instead got the slide refused again (test 52, E-305)"""
     import slide_build
     s, who = spec["slides"][n - 1], ""
+    if theirs and n > 1 and s.get("fact"):          # "the 28 December meeting" stands in the verified background of the slide's own fact (E-499)
+        slide_build.context_figures(s, pack)
     if n == 1:
         now = cover_lines(cover["option"])
         patch = {k: v for k, v in patch.items() if v != now.get(k)} if isinstance(patch, dict) else None

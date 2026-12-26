@@ -3444,3 +3444,37 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2026-12-24-v2 ended needs-repair on one line. The desk had asked for shareholders to be named, the line became "Shareholders can see lending services brought in 18.45% …", and the reader asked why shareholders are looking on.
 - Rule: the sentence stands without its onlookers when another slide names the group (`claims.onlookers`), when slide words are written and before a look that is bought anyway.
 - Check: engine/test_figure_stays.py.
+
+## E-497 · 2026-12-26 · The video model wrote garbled letters behind a cover headline
+- Symptom: evening-2026-12-24-v4's bought cover clip drew red and grey nonsense lettering on the empty sky, right behind the headline. The free reading named it (E-337) but only as a report; the clip was refused by luck, because the letters counted as "the subject passes behind the words".
+- Rule: marks a take draws on empty ground under the words, joined to nothing the picture shows, are covered with the picture's own ground in the take's own shade (`poster.stray_marks`), so a paid clip is saved. Lettering that stays in a clip stops it. A moving subject, or a ground that only drifts in shade, is never touched.
+- Measured: of the 42 saved takes of 26 December the reading named two, both real.
+- Check: engine/test_clip_invention.py.
+
+## E-498 · 2026-12-26 · "Dollar booking rate": a made-up name for the forward premium
+- Symptom: evening-2026-12-24-v4 scored 3 of 5. The plan called the forward premium "the one-year dollar booking rate"; the repair moved the coinage about, and the second look asked again.
+- Rule: the writers' glossary holds the forward premium and its usual coinages with one plain meaning (`studio/glossary.json`, first_draft). The plan and the words call get it when a fact uses the term, a repair gets it when the reader quotes the coinage, and a slide that leaves it unexplained is refused before the render.
+- Check: `clear_copy.unexplained`, engine/test_figure_stays.py.
+
+## E-499 · 2026-12-26 · The review's table rows were refused because they came as text
+- Symptom: midday-2026-12-26-v2 stopped after its first look with three small faults open, though the review had written the answer to every one. Two answers were table rows written as text, `{"name": …, "value": …}`, and refused with "a row lost its name"; the third named the 28 December meeting, which stands in the verified background of the slide's own fact, and was refused as a new figure.
+- Rule: a row written as text is read as a row (`repair_round.as_row`), and the figures of a fact's verified background are open to the review's own words, as they are to the first draft.
+- The follow slide prints no figure, so a day the review names there becomes its month (`repair_round.on_follow_slide`); the free rehearsal found this one.
+- Measured: the saved review of that post now settles all seven slides with no writer call.
+- Check: engine/test_figure_stays.py.
+
+## E-500 · 2026-12-26 · Colour that moves over a colour as light as itself read as "too small"
+- Symptom: midday-2026-12-26-v2's clip shows gold pouring from a tilting nozzle on a pink ground, plain to see on a phone, and was refused at 5.4 % where 6 % is wanted. The floor was measured in grey, where gold and that pink are nearly the same.
+- Rule: the size of the motion is measured in colour, at the same floor (`poster.loop_motion`). A change in lightness alone reads exactly as before.
+- Measured on every saved loop near the floor: this one goes to 8.4 %; the ones known to be invisible, and the two other refused ones, stay under 6 %.
+- Check: engine/test_clip_invention.py.
+
+## E-501 · 2026-12-26 · A bought clip threw the figure up through the headline, and the spring could have been pressed for free
+- Symptom: midday-2026-12-24-v2's action was "the spring slowly presses down a little and rises back". The bought take did the opposite: it shot up behind the headline within six frames, 42 % of one line, and no cut of it passes.
+- Rule: a spring, coil or cushion that is pressed is moved by code like cloth and flowers are (`soft_motion`, kind "press"): down on its foot and back, with what sits on it, never up. What stands beside or hangs over it is held still.
+- Check: engine/test_soft_motion.py.
+
+## E-502 · 2026-12-26 · "over 9% below Wednesday's ₹3,270 close" was asked "% of what?"
+- Symptom: the desk's own line for slide 6 of midday-2026-12-24-v2 was refused, though it names the close it compares with; the rule knew only "its", "the", "their" and "previous". The round ended on that one line.
+- Rule: a named day's close is a base (`carousel.MOVED`).
+- Check: engine/test_soft_motion.py.

@@ -318,3 +318,37 @@ def test_a_group_no_other_slide_names_keeps_its_place():
     import claims
     spec = {"slides": [{"type": "cover"}, {"type": "clip", "who": "shareholders", "dek": "Shareholders can see profit rose 5%.", "copy": []}, {"type": "end"}]}
     assert claims.onlookers(spec) == {} and spec["slides"][1]["dek"].startswith("Shareholders")
+
+
+def test_the_forward_premium_and_its_coinages_have_one_plain_meaning():
+    """"The one-year dollar booking rate dipped below 4%" was asked about twice (evening-2026-12-24-v4, E-498)"""
+    import clear_copy
+    import repair_round
+    asked = repair_round.in_plain_words("reader: “The one-year dollar booking rate dipped below 4%”: 'Dollar booking rate' is jargon")
+    assert "price of dollars bought later" in asked
+    told = lambda dek: clear_copy.unexplained([{"type": "cover"}, {"type": "clip", "heading": "Dollar cover got cheaper", "dek": dek}])
+    assert told("Indian companies booking dollars paid less.")
+    assert not told("The forward premium, the extra cost of fixing today the price of dollars bought later, dipped below 4%.")
+
+
+def test_a_table_row_the_review_wrote_as_text_is_a_row(tmp_path):
+    """the review's rows came as '{"name": …}' text and were refused with "a row lost its name" (midday-2026-12-26-v2, E-499)"""
+    import json
+    import repair
+    import repair_round
+    slide = {"type": "clip", "block": "rows", "rows": [{"name": "Share face value", "value": "₹2 per share", "change": "a 100% payout"}]}
+    row = {"name": "Share face value", "value": "₹2 per share", "change": "100% of face value"}
+    (tmp_path / "cold-read.json").write_text(json.dumps({"desk": {"fixes": [{"slide": 2, "set": {"body": [json.dumps(row)]}}]}}))
+    got = repair_round.finished_words(tmp_path, {"slug": "x", "slides": [{"type": "cover"}, slide, {"type": "end"}]})
+    assert got == {2: {"rows": [row]}}
+    clean, why = repair.check_patch(slide, got[2], [])
+    assert not why and clean["rows"][0]["change"] == "100% of face value"
+    assert repair_round.as_row("{not a row") == "{not a row" and repair_round.as_row("A plain line.") == "A plain line."
+
+
+def test_the_follow_slide_names_the_month_not_the_day():
+    import repair_round
+    s = {"line": "Follow The Rupee Magazine for the next dividend decision."}
+    assert repair_round.on_follow_slide(s, "Owners can watch the 28 December meeting.") == "Owners can watch the December meeting."
+    assert repair_round.on_follow_slide(s, "The board meets on 28 December 2026.") == "The board meets in December."
+    assert repair_round.on_follow_slide(s, "Owners still await a decision.") == "Owners still await a decision."
