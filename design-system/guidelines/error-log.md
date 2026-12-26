@@ -2784,6 +2784,7 @@ look A was all that was left.
 - Symptom: Bosch "rebounds to ₹3,000, still down over 6%" refused as an unconfirmed "₹3,000,"; Scripbox "privately files to go public" refused as telling no event. About 9,000 tokens each (Account 2 finding A2-20261226-two-false-refusals…).
 - Cause: cover_build.FIG and poster.NUM let a figure end in a comma; creative_director.CHANGE had no filing, agreeing, appointing or reversing.
 - Rule: a figure ends in a digit in both files (kept equal by test); EVENT_VERB holds verb forms only. Test: engine/test_cover_false_refusals.py.
+- Follow-up (26 Dec, Account 2 finding A2-20261226-main-s-test-for-a-file…): PR 757 of the same hour had put the bare noun "file" into CHANGE, so "keeps a file on every loan" told an event and the test failed on main. Taken out; the verb forms stay in EVENT_VERB. A story verb goes in EVENT_VERB when its noun is ordinary.
 
 ## E-421 · 2026-12-26 · A test story whose page was too thin spent an attempt to stop at facts
 - Symptom: midday-2026-12-25-v6 (queue Q3, consumer goods in 2027) ran and stopped at facts: its Mint page gave 65 words and no figure. One attempt and five minutes of the build slot spent on a story nobody could build.
