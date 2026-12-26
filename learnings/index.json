@@ -1,10 +1,10 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 3,
+  "ACCEPTED": 2,
   "CLOSED": 79,
   "DEFERRED": 11,
-  "IMPLEMENTED": 2,
+  "IMPLEMENTED": 3,
   "REJECTED": 3,
   "REVIEWED": 6,
   "WITHDRAWN": 1
@@ -4678,15 +4678,17 @@
    "title": "Right sentences the paid review wrote were refused by checks that misread them",
    "area": "engine/repair_round.py",
    "priority": "P2",
-   "status": "ACCEPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ACCEPTED",
    "reason": "In PR 773 (E-548)",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    773
+   ],
+   "outcome": "Merged; all engine tests pass. No paid build has run with it yet",
    "related": null,
    "submitted_at": "2026-12-26T13:23:39+00:00",
-   "updated_at": "2026-12-26T15:04:04+00:00",
+   "updated_at": "2026-12-26T15:17:07+00:00",
    "revision": 1,
    "key": "5f08ee12e26668d7",
    "files": {
@@ -4711,6 +4713,11 @@
     {
      "status": "ACCEPTED",
      "at": "2026-12-26T15:04:04+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T15:17:07+00:00",
      "by": "account-1"
     }
    ]
