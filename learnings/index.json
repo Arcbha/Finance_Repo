@@ -4,8 +4,7 @@
   "ADAPTED": 2,
   "CLOSED": 48,
   "DEFERRED": 6,
-  "REVIEWED": 15,
-  "SUBMITTED": 1,
+  "REVIEWED": 16,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -3102,7 +3101,7 @@
    "title": "Main's test for \"a file is no event\" fails since two fixes met",
    "area": "engine/creative_director.py",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -3110,7 +3109,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T08:21:41+00:00",
-   "updated_at": "2026-12-26T08:21:41+00:00",
+   "updated_at": "2026-12-26T09:37:21+00:00",
    "revision": 1,
    "key": "206d7688826c3484",
    "files": {
@@ -3123,6 +3122,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T08:21:41+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-26T09:37:21+00:00",
+     "by": "account-1"
     }
    ]
   },

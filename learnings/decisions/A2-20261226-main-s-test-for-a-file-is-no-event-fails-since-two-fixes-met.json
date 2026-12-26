@@ -1,0 +1,13 @@
+{
+ "finding": "A2-20261226-main-s-test-for-a-file-is-no-event-fails-since-two-fixes-met",
+ "history": [
+  {
+   "at": "2026-12-26T09:37:21+00:00",
+   "status": "REVIEWED",
+   "key": "206d7688826c3484",
+   "reason": "Sent to the thread: Share learnings between both accounts v2",
+   "finding_commit": "4d051da5342aadc03981d7b5236ddb60d9e3d341",
+   "reproduced": "Yes, on main 310f9a3a: test_filing_is_an_event fails; passes once 'file' leaves CHANGE"
+  }
+ ]
+}
