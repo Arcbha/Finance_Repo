@@ -5,7 +5,10 @@
   "by": "chat",
   "controller_test": true,
   "added": "2026-12-26T19:19:02+05:30",
-  "status": "pending",
+  "status": "running",
   "why": "Milestone V2, attempt 4: every review had passed; the cover moves from its own pixels now, no clip bought (E-552), and the follow line is its own. Rehearsed free. Unpublished test; every attempt counts.",
-  "controller_redo": "loop"
+  "controller_redo": "loop",
+  "started": "2026-12-26T19:31:53+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
