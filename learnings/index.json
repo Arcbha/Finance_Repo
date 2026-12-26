@@ -1,11 +1,11 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 2,
+  "ACCEPTED": 1,
   "ADAPTED": 3,
   "CLOSED": 61,
   "DEFERRED": 9,
-  "IMPLEMENTED": 10,
+  "IMPLEMENTED": 11,
   "REJECTED": 1,
   "REVIEWED": 9,
   "WITHDRAWN": 1
@@ -2920,15 +2920,17 @@
    "title": "A finished carousel never says why its story happened, though its own fact does",
    "area": "engine/clear_copy.py (read)",
    "priority": "P1",
-   "status": "ACCEPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ACCEPTED",
    "reason": "E-533",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    768
+   ],
+   "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured",
    "related": null,
    "submitted_at": "2026-12-26T10:20:28+00:00",
-   "updated_at": "2026-12-26T12:02:15+00:00",
+   "updated_at": "2026-12-26T12:02:19+00:00",
    "revision": 1,
    "key": "10369404983a9df7",
    "files": {
@@ -2957,6 +2959,11 @@
     {
      "status": "ACCEPTED",
      "at": "2026-12-26T12:02:15+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T12:02:19+00:00",
      "by": "account-1"
     }
    ]
