@@ -1,14 +1,13 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 7,
+  "ACCEPTED": 8,
   "ADAPTED": 3,
   "CLOSED": 61,
   "DEFERRED": 9,
   "IMPLEMENTED": 2,
   "REJECTED": 1,
   "REVIEWED": 11,
-  "SUBMITTED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -3363,15 +3362,15 @@
    "title": "A repair two words too long repeats what the headline already says",
    "area": "engine/slide_build.py (shorten)",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "ACCEPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ACCEPTED",
+   "reason": "Reproduced: 26 of 89 saved repair answers accepted without it and 28 with it, only that slide changes",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T11:36:23+00:00",
-   "updated_at": "2026-12-26T11:36:23+00:00",
+   "updated_at": "2026-12-26T11:55:17+00:00",
    "revision": 1,
    "key": "72139789b1618494",
    "files": {
@@ -3388,6 +3387,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T11:36:23+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "ACCEPTED",
+     "at": "2026-12-26T11:55:17+00:00",
+     "by": "account-1"
     }
    ]
   },
