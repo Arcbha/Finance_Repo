@@ -645,7 +645,7 @@ def preflight(spec, color, slug=None, fit=False):
     return out
 
 
-FIG = re.compile(r"[+−-]?[₹$€]\s?\d[\d,]*(?:\.\d+)?\s?(?:Cr|cr|crore|lakh|bn|B|M|k|T)?|[+−-]?\d[\d,]*(?:\.\d+)?\s?%|\d+[\d,]*\.\d+")
+FIG = re.compile(r"[+−-]?[₹$€]\s?\d(?:[\d,]*\d)?(?:\.\d+)?\s?(?:Cr|cr|crore|lakh|bn|B|M|k|T)?|[+−-]?\d(?:[\d,]*\d)?(?:\.\d+)?\s?%|\d+[\d,]*\.\d+")
 # the figures poster.py's "Figures cited" gate reads (poster.NUM); kept in step by test_dead_runs
 
 
@@ -669,7 +669,7 @@ def cite_figures(o, slug):
     facts = {k: v for k, v in idx.items() if status.get(k, "confirmed") == "confirmed"}
     cited, missing = {}, []
     for fig in cover_figures(o):
-        core = re.search(r"\d[\d,]*(?:\.\d+)?", fig).group(0)
+        core = re.search(r"\d(?:[\d,]*\d)?(?:\.\d+)?", fig).group(0)
         # a percentage is only backed by a percentage: "8%" once took "8 crore shares" as its fact (rehearsal 2026-12-23)
         unit = r"\s?(?:%|per ?cent)" if "%" in fig else r"(?![\d,]|\.\d|\s?%)"
         pat = re.compile(r"(?<![\d.,])" + re.escape(core) + unit)

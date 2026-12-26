@@ -405,6 +405,8 @@ CHANGE = re.compile(
     r"upgrade|selloff|outflow|inflow|tumult|freeze|halt|pause|scrap|revive|expand|shrinkage|plummet|skid|dive|leap|rebound|"
     r"expect|forecast|predict|guide|target|rate|inflation|clear|build|built|bid|fast|slow|cheap|dear|rescue|save|bail|enter|leave|join|open|close|shut|return)"
     r"(?:s|es|d|ed|ing|ped|ping|ted|ting|red|ring|ged|ging|n|er|est)?\b", re.I)
+EVENT_VERB = re.compile(r"\b(?:files|filed|filing|goes public|go(?:es|ing)? public|agree[sd]?|agreeing|appoint(?:s|ed|ing)?|"
+                        r"revers(?:e|es|ed|ing)|names? (?:a |its )?new)\b", re.I)   # E-423: verb forms only, so "keeps a file" tells no event
 NUMBER = re.compile(r"\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth|half|twice|"
                     r"triple|quarter|hundred|thousand|lakh|crore|million|billion)\b", re.I)
 
@@ -414,7 +416,7 @@ def says_what_changed(head):
     refused "Manappuram Finance lends against a moving gold price", though the facts held the event (JPMorgan cut the stock to
     Neutral), E-244"""
     t = head.replace("*", "")
-    return bool(NUMBER.search(t) or CHANGE.search(t))
+    return bool(NUMBER.search(t) or CHANGE.search(t) or EVENT_VERB.search(t))
 
 
 def problems(reply, slug):
