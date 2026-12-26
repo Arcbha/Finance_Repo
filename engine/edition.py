@@ -238,8 +238,9 @@ def copy_errors(n, slide):
     ):
         errors.append(f"slide {n}: remove advice or certainty")
     from editorial_coordinator import INDEX_NAME            # "Nifty 50" names an index, it is no figure (as slide_build reads it)
-    extra = ({same_number(x) for x in NUMBER.findall(INDEX_NAME.sub(r"\1", in_rupees(text)))}
-             - {same_number(x) for x in NUMBER.findall(in_rupees(slide["fact"]))})
+    import fig_meaning                                      # "10–20%" is 10% and 20%, as the plan's own check reads it (E-439)
+    extra = ({same_number(x) for x in NUMBER.findall(INDEX_NAME.sub(r"\1", in_rupees(fig_meaning.ranges(text))))}
+             - {same_number(x) for x in NUMBER.findall(in_rupees(fig_meaning.ranges(slide["fact"])))})
     if extra:
         errors.append(f"slide {n}: numbers outside fact {sorted(extra)}")
     return errors

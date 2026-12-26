@@ -22,3 +22,11 @@ def test_the_directors_choice_stands_otherwise(tmp_path):
 
 def test_nothing_settled_yet(tmp_path):
     assert produce_end.clear_choice(tmp_path, "a") == "a"
+
+
+def test_a_range_on_the_cover_is_read_as_both_its_ends():
+    import edition
+    slide = {"title": "Morgan Stanley sees central pay bill up 10–20%", "fact": "The bill could rise by 10% to 20%."}
+    assert not [x for x in edition.copy_errors(1, slide) if "numbers outside" in x]
+    assert [x for x in edition.copy_errors(1, {**slide, "fact": "The bill could rise by up to 20%."}) if "numbers outside" in x]
+    assert [x for x in edition.copy_errors(1, {**slide, "title": "Pay bill up 15–20%"}) if "numbers outside" in x]
