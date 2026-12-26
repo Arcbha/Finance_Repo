@@ -3977,7 +3977,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: `repair_round.untouched` compared slide 1 of carousel.json, which gets the cover's words only when the cover is drawn again.
 - Rule: a cover answer is compared with the cover's own option (`words_now`).
 - Check: engine/test_repair_round.py.
-## E-588 · 2026-12-27 · One build bought four looks at the same slide, each with a new question
+
+## E-591 · 2026-12-27 · One build bought four looks at the same slide, each with a new question
 - Symptom: evening-2026-12-24-v4 stopped at slide 7 again after four paid looks in one build (38,086 tokens).
 - Cause: after the second look, `second_due` allowed another one whenever the count of open points fell. Look two left three findings, look three one, so the fourth was bought. The count is no progress when each look asks something new about the same slide.
 - Rule: a slide that two looks of one build have blocked gets a third only when the second scored 4 or 5 and left one point; no slide gets a fourth. The words the review wrote stay saved, and the next request prints them first. A look at another slide goes ahead as before.

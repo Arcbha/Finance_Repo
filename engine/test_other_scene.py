@@ -40,7 +40,7 @@ def test_a_double_order_saved_earlier_is_cleaned(s):
     assert "under wrapping" not in ask(s)[0] and "bell" not in ask(s)[0].lower()
 
 
-@pytest.mark.parametrize("new", ["None", "", "A brass exchange bell in a trading hall"])
+@pytest.mark.parametrize("new", ["None", "", "N/A", "something else", "A different picture", "A brass exchange bell in a trading hall"])
 def test_the_same_scene_is_not_bought_again(s, new):
     before = json.dumps(s)
     art, why = ask(s, new)

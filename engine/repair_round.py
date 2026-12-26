@@ -516,6 +516,7 @@ def other_subject(s, refused):
 
 
 INSTEAD = re.compile(r"do not show (?P<old>.+?); show (?P<new>.+?)\.?(?=; (?:desk|reader|seen in recent posts)\b|$)", re.S)
+NO_SCENE = re.compile(r"(?i)(?:none|n/?a|nothing|tbd|-+|(?:something|anything) (?:else|new|different|fresh)|(?:a |an )?(?:other|another|different|new|fresh)(?: (?:scene|picture|image|subject|one))?)?")
 LOOK = re.compile(r"(?i)\b(?:photo(?:graph\w*|-illustration)?|illustration|editorial|documentary|natural light|daylight|film grain|palette)\b")
 
 
@@ -530,8 +531,9 @@ def other_scene(slug, s, refused):
     if not named:
         return "", ""
     old, new = named[-1]["old"].strip(), " ".join(named[-1]["new"].split()).strip(" .")
-    if not new or new.lower() == "none" or isinstance(s.get("coverEcho"), dict) and s["coverEcho"].get("s3"):
-        return "", "" if new and new.lower() != "none" else f"no other scene was named, and “{old}” is not bought again"
+    unnamed = NO_SCENE.fullmatch(new)
+    if unnamed or isinstance(s.get("coverEcho"), dict) and s["coverEcho"].get("s3"):
+        return "", "" if not unnamed else f"no other scene was named, and “{old}” is not bought again"
     gone = [*(s.get("refusedScenes") or []), *(m["old"].strip() for m in named)]
     ledger = sameness.ledger()
     seen = {sameness.match(ledger, x)[0] for x in gone} - {None} | set(sameness.resting(slug))
@@ -2321,7 +2323,7 @@ def second_due(d):
     nothing). Again only while each look leaves fewer findings than the one before: test 28 of midday-2026-12-21-v2 ended at score 5,
     desk PASS, with one repeated point open and its new sentence written (E-194). And a slide that two looks of this build have blocked gets a
     third only when a passing score left one point: of 14 saved builds with a third look, three of the five like that were finished by it, and one
-    of the nine others; no fourth look finished any. The rupee story paid for four on slide 7, each with a new question (E-588)"""
+    of the nine others; no fourth look finished any. The rupee story paid for four on slide 7, each with a new question (E-591)"""
     row = current(d).get("stages", {}).get("review") or {}
     if not reviewer_words.on(Path(d).name) or not (row.get("status") == "done" and row.get("retry")):
         return False

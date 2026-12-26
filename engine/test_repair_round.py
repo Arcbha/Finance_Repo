@@ -324,6 +324,13 @@ def test_a_cover_line_the_desk_asked_to_replace_counts_as_replaced(cover):
     assert words(cover)[0]["dek"] == "Old owners hold less of it."
 
 
+def test_a_cover_line_nobody_replaced_is_still_open(cover):
+    read(cover, desk={"verdict": "FIX", "fixes": [{"slide": 1, "change": "Replace the dek with a plain one."}]})
+    cover.answer = {"1": {"set": {"claim": ["Capri *raises*", "₹3,500 crore"]}}}
+    got = rr.after_failure(SLUG, "review")
+    assert not got["retry"] and "refused" in got["left"][0]["what"]
+
+
 @pytest.mark.parametrize("patch", [
     {"claim": ["Capri Global *raises*", "₹4,500 crore"]}, {"claim": ["Capri Global *raises*", "new money"]},      # figures stay
     {"dek": ["Old owners of the lender now hold a smaller part."]}, {"dek": ["Old owners of the lender", "now hold less of it."]},   # it must fit
@@ -1210,7 +1217,7 @@ def test_a_look_with_fewer_findings_gets_its_words_printed_too(post, own):
 
 
 def test_a_slide_two_looks_have_blocked_gets_a_third_only_for_one_point_at_a_passing_score(post, own):
-    """the rupee story paid for four looks at slide 7 in one build, each with a new question (E-588)"""
+    """the rupee story paid for four looks at slide 7 in one build, each with a new question (E-591)"""
     lines = [["Each old share is a smaller part of the company now."], ["Each old share is a smaller part of the firm now."], ["Every old share is a smaller part of the firm now."]]
     finished(post, body=lines[0])
     assert rr.after_failure(SLUG, "review")["retry"]
