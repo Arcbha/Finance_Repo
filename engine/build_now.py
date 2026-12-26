@@ -532,6 +532,13 @@ def finish(rid, outcome):
         learning_board.save(ROOT)
     except Exception as exc:  # noqa: BLE001 — a report never fails a post
         print(f"· learning board not saved: {type(exc).__name__}: {exc}")
+    try:                        # Archit 2026-12-26: the five-post milestone's scorecard for Studio Analytics (tools/report/milestone.py)
+        sys.path.insert(0, str(ROOT / "tools/report"))
+        import milestone
+        if "pytest" not in sys.modules:     # a test's finish() never rewrites the real scorecard
+            milestone.save()
+    except Exception as exc:  # noqa: BLE001 — a report never fails a post
+        print(f"· milestone not saved: {type(exc).__name__}: {exc}")
     wj(p, r)
     sync_schedule(r)
     print(f"{r['status']}: {r.get('verdict') or r.get('error', '')}")
