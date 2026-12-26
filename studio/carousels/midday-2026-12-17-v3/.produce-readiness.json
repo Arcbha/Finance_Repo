@@ -1,0 +1,19 @@
+{
+  "step": "readiness",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 0.2,
+      "rc": 0
+    }
+  ],
+  "inputs": {},
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/readiness/midday-2026-12-17-v3.json": "f6b3533c1f47de3513aa059d903c7443379144a74f383b7f3074f974367af112"
+  },
+  "at": "2026-12-26T05:03:47+00:00",
+  "req": "build-20261226-091502-midday-2026-12-17-v3",
+  "attempt": "51899884349.1"
+}
