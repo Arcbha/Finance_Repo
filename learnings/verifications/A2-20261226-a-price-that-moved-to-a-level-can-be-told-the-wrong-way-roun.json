@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-a-price-that-moved-to-a-level-can-be-told-the-wrong-way-roun",
+ "history": [
+  {
+   "at": "2026-12-26T11:16:58+00:00",
+   "status": "REOPENED",
+   "main_commit": "ad6eb8c49cc41298870f62f57aa59d4c780345df",
+   "reason": "Half of it holds: 'drops to 3,706.70 dollars' and 'rises to 92.41' are now refused. The finding's second example still passes: 'February gold fell 1.61% to 1,26,400' against a fact that says it jumped 1,997 rupees, or 1.61%. The comma before 'or 1.61%' cuts the share from its verb. One line in clause_check.ways closes it; it is part 11 of the combined set.",
+   "after": 3
+  }
+ ]
+}
