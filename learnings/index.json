@@ -1,11 +1,12 @@
 {
  "schema": 1,
  "totals": {
+  "ACCEPTED": 1,
   "CLOSED": 92,
   "DEFERRED": 10,
   "REJECTED": 3,
   "REVIEWED": 5,
-  "SUBMITTED": 3,
+  "SUBMITTED": 2,
   "WITHDRAWN": 3
  },
  "findings": [
@@ -4011,15 +4012,15 @@
    "title": "A word's meaning is moved to the slide that uses it first, before anything is drawn (answers the assignment on late terms)",
    "area": "engine/clear_copy.py, engine/slide_build.py, studio/glossary.json",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "ACCEPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ACCEPTED",
+   "reason": "Read and tested; merging as PR 795",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T20:03:08+00:00",
-   "updated_at": "2026-12-26T20:03:24+00:00",
+   "updated_at": "2026-12-26T21:16:31+00:00",
    "revision": 2,
    "key": "da15d330dd2d2edd",
    "files": {
@@ -4035,6 +4036,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T20:03:08+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "ACCEPTED",
+     "at": "2026-12-26T21:16:31+00:00",
+     "by": "account-1"
     }
    ]
   },

@@ -1,0 +1,13 @@
+{
+ "finding": "A2-20261226-a-word-s-meaning-is-moved-to-the-slide-that-uses-it-first-be",
+ "history": [
+  {
+   "at": "2026-12-26T21:16:31+00:00",
+   "status": "ACCEPTED",
+   "key": "da15d330dd2d2edd",
+   "reason": "Read and tested; merging as PR 795",
+   "finding_commit": "ce8e2aed01a0707f18e63b7066a19d997d006298",
+   "reproduced": "yes"
+  }
+ ]
+}
