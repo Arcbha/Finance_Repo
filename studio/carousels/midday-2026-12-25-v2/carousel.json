@@ -1,454 +1,458 @@
 {
- "slug": "midday-2026-12-25-v2",
- "slides": [
-  {
-   "type": "cover",
-   "component": "HOOK",
-   "cite": "F01",
-   "who": "employees covered by trading restrictions",
-   "dek": "Some staff and close relatives would pause trades in their company’s shares. The draft covers all unpublished price-sensitive news.",
-   "picture": {
-    "subject": "A listed company’s office",
-    "kind": "place",
-    "why": "Places the story at the businesses whose shares are affected."
-   },
-   "title": "Sebi seeks wider trading freeze for company staff",
-   "sub": "Some staff and close relatives would pause trades in their company’s shares. The draft covers all unpublished price-sensitive news.",
-   "fact": "F01 | Sebi proposed extending the automated freezing of PANs of designated persons and their immediate relatives at the securities level during trading window closures to cover all unpublished price sensitive information (UPSI) events, on Thursday 24 December 2026. | Listed-company compliance teams, designated persons and their immediate relatives | S01 | — | OK · values 01 1 2026 24",
-   "layout": "centered-poster",
-   "medium": "photo",
-   "palette": {
-    "ground": "#FFD84A",
-    "accent": "#55259A"
-   },
-   "poster": "midday-2026-12-25-v2-cover",
-   "chromeColors": {
-    "wm": "#000000",
-    "brand": "#000000",
-    "swipe": "#000000",
-    "wmBg": "#FFD84A",
-    "swipeBg": "#FFD84A"
-   },
-   "chromeBy": "engine-pixels"
-  },
-  {
-   "type": "clip",
-   "component": "LOCK-IN",
-   "cite": "F04",
-   "who": "listed companies outside benchmark indices",
-   "dek": "The biggest listed companies outside benchmark indices would start on July 1, 2027. What matters is which events would trigger the block.",
-   "block": "para",
-   "picture": {
-    "subject": "A stock exchange trading hall with index screens above the floor",
-    "kind": "market",
-    "why": "Benchmark constituents are the current test group for the rules; the trading hall is where the distinction between those companies and the rest plays out.",
-    "medium": "photographic"
-   },
-   "heading": "Sebi proposes a start date for 1,000 companies",
-   "fact": "F04 | The top 1,000 listed companies, excluding benchmark constituents, will come under the extended framework from July 1, 2027, Sebi proposed on 24 December 2026. | Top 1,000 listed companies outside the benchmarks | S01 | — | OK · values 01 04 1 1,000 2026 2027 24 4",
-   "slot": "data",
-   "kind": "number",
-   "openLine": "What matters is which events would trigger the block.",
-   "pays": "Shows the scale of the proposed rollout beyond benchmark members.",
-   "artFact": "Office towers housing listed companies: Shows the businesses in the proposed rollout without suggesting any named company is included.",
-   "layout": "statement",
-   "medium": "photo",
-   "lockedCopy": {
-    "heading": "Sebi proposes a start date for 1,000 companies",
-    "dek": "The biggest listed companies outside benchmark indices would start on July 1, 2027. What matters is which events would trigger the block."
-   },
-   "blockFixed": true,
-   "copy": [
-    "Sebi proposed a phased rollout of the extended framework after index constituents, from July 1, 2027."
-   ],
-   "art": "A modern Indian stock exchange trading hall seen from above, rows of brokers' desks in dim blue light, large illuminated index display boards on the wall, cool ambient light, wide angle, realistic photograph. No readable text, no numbers, no names, no logos.",
-   "motif": "trading window glass",
-   "builtBy": "slide_build",
-   "palette": {
-    "ground": "#FBFCFD",
-    "accent": "#1F4FA3"
-   },
-   "seedreamAssets": [
-    "studio/carousels/midday-2026-12-25-v2/assets/seedream/midday-2026-12-25-v2-s2.png"
-   ],
-   "src": "studio/carousels/midday-2026-12-25-v2/build/slide-2.png",
-   "frame": 0,
-   "chromeColors": {
-    "wm": "#17182B",
-    "brand": "#1F4FA3",
-    "swipe": "#0B6B4F",
-    "wmBg": "#FBFCFD",
-    "swipeBg": "#FBFCFD"
-   },
-   "chromeBy": "engine-pixels"
-  },
-  {
-   "type": "clip",
-   "component": "REHOOK 1",
-   "cite": "F01",
-   "who": "designated staff and their immediate relatives",
-   "whoTold": true,
-   "dek": "Staff and their relatives would pause trading for any unpublished price-sensitive information.",
-   "block": "para",
-   "copy": [
-    "Sebi wants to stop insider trading, and today the freeze covers only closures for declaring financial results."
-   ],
-   "picture": {
-    "subject": "A broker's desk screen showing an order-entry window",
-    "kind": "market",
-    "why": "The proposal is about stopping trades during a pause; the order screen is where a blocked trade would have gone.",
-    "medium": "photographic"
-   },
-   "heading": "Sebi proposes restrictions beyond financial results",
-   "fact": "F01 | Sebi proposed extending the automated freezing of PANs of designated persons and their immediate relatives at the securities level during trading window closures to cover all unpublished price sensitive information (UPSI) events, on Thursday 24 December 2026. | Listed-company compliance teams, designated persons and their immediate relatives | S01 | — | OK · values 01 1 2026 24",
-   "slot": "signature-follow",
-   "follow": "Follow The Rupee Magazine for how trading pauses work.",
-   "line": "Follow The Rupee Magazine",
-   "kind": "sentence",
-   "openLine": "The next detail is where the block stops.",
-   "pays": "Explains that financial results would no longer be the only trigger.",
-   "artFact": "A trading gate shaped like the edge of a company share: Makes a temporary block on trading tangible without displaying text.",
-   "textOn": "plate",
-   "layout": "inset-zoom",
-   "medium": "3d",
-   "lockedCopy": {
-    "heading": "Sebi proposes restrictions beyond financial results"
-   },
-   "blockFixed": true,
-   "art": "Close view of The scooter family and the violet striped barrier: Off the parked scooter, the family sits beside the closed barrier sharing a tiffin, settled in for a longer wait. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: Close view of a trader's desk monitor in an office, an order-entry interface with blurred glowing fields, a hand resting near the keyboard, warm desk lamp light against a dark room, photorealistic. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings. No text, no letters, no logos.",
-   "motif": "trading window glass",
-   "builtBy": "slide_build",
-   "palette": {
-    "ground": "#FFF7B8",
-    "accent": "#55259A"
-   },
-   "coverEcho": {
-    "element": "The scooter family and the violet striped barrier",
-    "cover": "Illustration of an Indian office worker with spouse and child on a blue scooter, waiting behind a giant violet and white striped barrier on a yellow background",
-    "s3": "Off the parked scooter, the family sits beside the closed barrier sharing a tiffin, settled in for a longer wait",
-    "context": "Sebi proposes restrictions beyond financial results"
-   },
-   "followCarrier": "The scooter family and the violet striped barrier: Off the parked scooter, the family sits beside the closed barrier sharing a tiffin, settled in for a longer wait",
-   "artRefs": [
-    "studio/posters/midday-2026-12-25-v2-cover/assets/seedream/option-a.png"
-   ],
-   "seedreamAssets": [
-    "studio/carousels/midday-2026-12-25-v2/assets/seedream/midday-2026-12-25-v2-s3.png"
-   ],
-   "src": "studio/carousels/midday-2026-12-25-v2/build/slide-3.png",
-   "frame": 0,
-   "chromeColors": {
-    "wm": "#17182B",
-    "brand": "#55259A",
-    "swipe": "#17182B",
-    "wmBg": "#FFF7B8",
-    "swipeBg": "#FFF7B8"
-   },
-   "chromeBy": "engine-pixels"
-  },
-  {
-   "type": "clip",
-   "component": "BODY 1",
-   "cite": "F01",
-   "who": "people whose PAN is flagged",
-   "whoTold": true,
-   "dek": "During the pause, people whose PAN is flagged cannot trade that company’s shares.",
-   "block": "bullets",
-   "picture": {
-    "subject": "A brokerage trading terminal being locked out mid-order",
-    "kind": "market",
-    "why": "Shows the moment a flagged account's order is refused, which is the concrete effect of the proposal.",
-    "medium": "photographic"
-   },
-   "bullets": [
-    "A PAN is flagged when a trading window pauses.",
-    "Sebi wants to block insider trading linked to UPSI events.",
-    "Only that company's shares are frozen; others stay open."
-   ],
-   "heading": "Sebi’s proposal blocks trades in the affected security",
-   "fact": "F01 | Sebi proposed extending the automated freezing of PANs of designated persons and their immediate relatives at the securities level during trading window closures to cover all unpublished price sensitive information (UPSI) events, on Thursday 24 December 2026. | Listed-company compliance teams, designated persons and their immediate relatives | S01 | — | OK · values 01 1 2026 24",
-   "kind": "steps",
-   "openLine": "New listings get a separate start rule.",
-   "pays": "Shows that the automatic block is tied to a security rather than the whole account.",
-   "artFact": "A broker’s trading workstation with an unreadable screen: Shows where the restriction takes effect.",
-   "layout": "diagonal",
-   "medium": "chart",
-   "lockedCopy": {
-    "heading": "Sebi’s proposal blocks trades in the affected security",
-    "dek": "During the pause, people whose PAN is flagged cannot trade that company’s shares."
-   },
-   "blockFixed": true,
-   "art": "Over-the-shoulder view of a trader at a desk, a monitor showing a red refusal message on an order window, fingers on the keyboard, cold blue office light, shallow depth of field, photorealistic. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
-   "motif": "trading window glass",
-   "builtBy": "slide_build",
-   "palette": {
-    "ground": "#E9EDF2",
-    "accent": "#55259A"
-   },
-   "seedreamAssets": [
-    "studio/carousels/midday-2026-12-25-v2/assets/seedream/midday-2026-12-25-v2-s4.png"
-   ],
-   "src": "studio/carousels/midday-2026-12-25-v2/build/slide-4.png",
-   "frame": 0,
-   "chromeColors": {
-    "wm": "#17182B",
-    "brand": "#55259A",
-    "swipe": "#7C4DDB",
-    "wmBg": "#E9EDF2",
-    "swipeBg": "#E9EDF2"
-   },
-   "chromeBy": "engine-pixels"
-  },
-  {
-   "type": "clip",
-   "component": "BODY 2",
-   "cite": "F07",
-   "who": "companies listing after the circular",
-   "whoTold": true,
-   "dek": "Firms listing after the circular would start on the second quarter's first day after they list.",
-   "block": "para",
-   "copy": [
-    "For a company that lists after the circular is issued, the clock runs from its listing quarter."
-   ],
-   "picture": {
-    "subject": "A company listing ceremony on an exchange platform with a bell",
-    "kind": "place",
-    "why": "A new listing is the starting point the slide describes; the exchange platform is where that happens.",
-    "medium": "photographic"
-   },
-   "heading": "Sebi ties new listings to their listing quarter",
-   "fact": "F07 | Companies getting listed after the issuance of the circular will be covered from the first day of the second quarter following their listing quarter, Sebi proposed. | Companies planning to list after the circular is issued | S01 | — | OK · values 01 07 1 7",
-   "kind": "answer",
-   "openLine": "The next batch of already-listed companies would start on a fixed date.",
-   "pays": "Explains how a new listing gets its own proposed start date.",
-   "artFact": "A stock exchange listing bell: Shows the event that starts the clock.",
-   "layout": "timeline-rail",
-   "medium": "photo",
-   "lockedCopy": {
-    "heading": "Sebi ties new listings to their listing quarter"
-   },
-   "blockFixed": true,
-   "art": "A group of executives on a stock exchange podium at a listing ceremony, a hand on a brass bell, bright stage lights, blurred banners behind, photorealistic. No readable text, no numbers, no names, no logos.",
-   "motif": "trading window glass",
-   "builtBy": "slide_build",
-   "palette": {
-    "ground": "#FBFCFD",
-    "accent": "#1F4FA3"
-   },
-   "seedreamAssets": [
-    "studio/carousels/midday-2026-12-25-v2/assets/seedream/midday-2026-12-25-v2-s5.png"
-   ],
-   "src": "studio/carousels/midday-2026-12-25-v2/build/slide-5.png",
-   "frame": 0,
-   "chromeColors": {
-    "wm": "#17182B",
-    "brand": "#1F4FA3",
-    "swipe": "#17182B",
-    "wmBg": "#FBFCFD",
-    "swipeBg": "#FBFCFD"
-   },
-   "chromeBy": "engine-pixels"
-  },
-  {
-   "type": "clip",
-   "component": "BODY 2",
-   "cite": "F05",
-   "who": "companies in the next batch",
-   "whoTold": true,
-   "dek": "The wider trading restrictions would take effect later for companies in the next batch.",
-   "block": "para",
-   "picture": {
-    "subject": "Two groups of listed company office towers at dusk",
-    "kind": "place",
-    "why": "Shows the later batch as a second set of real companies, not an abstract group.",
-    "medium": "photographic"
-   },
-   "heading": "Sebi proposes October 1, 2027 for the next batch",
-   "fact": "F05 | The next 1,000 companies will be covered by the extended framework from October 1, 2027, Sebi proposed on 24 December 2026. | The next 1,000 listed companies in the rollout | S01 | — | OK · values 01 05 1 1,000 2026 2027 24 5",
-   "kind": "chart",
-   "pays": "Gives the proposed fixed date for the following batch.",
-   "artFact": "A stock exchange trading floor: Keeps the rollout grounded in the market where the trade limits apply.",
-   "layout": "split-vertical",
-   "medium": "chart",
-   "lockedCopy": {
-    "heading": "Sebi proposes October 1, 2027 for the next batch",
-    "dek": "The wider trading restrictions would take effect later for companies in the next batch."
-   },
-   "blockFixed": true,
-   "copy": [
-    "Companies in the next batch join from October 1, 2027, spreading the regulator's wider net in steps."
-   ],
-   "art": "An aerial dusk view of two clusters of modern corporate office towers in an Indian business district, warm window lights, hazy sky, realistic photograph. No readable text, no numbers, no names, no logos.",
-   "motif": "trading window glass",
-   "builtBy": "slide_build",
-   "palette": {
-    "ground": "#FFF7B8",
-    "accent": "#1F4FA3"
-   },
-   "seedreamAssets": [
-    "studio/carousels/midday-2026-12-25-v2/assets/seedream/midday-2026-12-25-v2-s6.png"
-   ],
-   "src": "studio/carousels/midday-2026-12-25-v2/build/slide-6.png",
-   "frame": 0,
-   "chromeColors": {
-    "wm": "#17182B",
-    "brand": "#1F4FA3",
-    "swipe": "#17182B",
-    "wmBg": "#FFF7B8",
-    "swipeBg": "#FFF7B8"
-   },
-   "chromeBy": "engine-pixels"
-  },
-  {
-   "type": "clip",
-   "component": "CLOSING",
-   "cite": "F08",
-   "who": "investors and listed companies",
-   "whoTold": true,
-   "dek": "The draft is still open for feedback from investors and listed companies.",
-   "block": "para",
-   "copy": [
-    "Send your view on the draft circular before the deadline; proposals apply after Sebi finalises them."
-   ],
-   "picture": {
-    "subject": "The regulator's office building entrance in Mumbai",
-    "kind": "place",
-    "why": "The comment window is a step at the regulator; its building is where the proposals are finalised.",
-    "medium": "photographic"
-   },
-   "heading": "Sebi seeks comments by January 14, 2027",
-   "fact": "F08 | Sebi has sought public comments on the proposals and the draft circular by January 14, 2027. | Investors, listed companies and market participants | S01 | — | OK · values 01 08 1 14 2027 8",
-   "kind": "document",
-   "pays": "Separates the feedback deadline from the proposed dates when restrictions would start.",
-   "artFact": "The exterior of Sebi’s office without visible signage: Shows the regulator behind the consultation without reproducing a page.",
-   "layout": "stack-top-left",
-   "medium": "photo",
-   "lockedCopy": {
-    "heading": "Sebi seeks comments by January 14, 2027",
-    "dek": "The draft is still open for feedback from investors and listed companies."
-   },
-   "blockFixed": true,
-   "art": "Exterior of a modern government-style office building in Mumbai at midday, glass facade, a security gate and flagpole in the foreground, clear sky, realistic photograph. No readable text, no numbers, no names, no logos.",
-   "motif": "trading window glass",
-   "builtBy": "slide_build",
-   "palette": {
-    "ground": "#E9EDF2",
-    "accent": "#55259A"
-   },
-   "seedreamAssets": [
-    "studio/carousels/midday-2026-12-25-v2/assets/seedream/midday-2026-12-25-v2-s7.png"
-   ],
-   "src": "studio/carousels/midday-2026-12-25-v2/build/slide-7.png",
-   "frame": 0,
-   "chromeColors": {
-    "wm": "#17182B",
-    "brand": "#55259A",
-    "swipe": "#17182B",
-    "wmBg": "#E9EDF2",
-    "swipeBg": "#E9EDF2"
-   },
-   "chromeBy": "engine-pixels"
-  },
-  {
-   "type": "end",
-   "line": "Follow The Rupee Magazine for what changes in the final trading rules.",
-   "component": "CTA",
-   "cite": "F08",
-   "who": "readers tracking the draft",
-   "whoTold": true,
-   "dek": "Readers tracking the draft still have to wait for confirmed rules.",
-   "picture": {
-    "subject": "A stock exchange building without visible signage",
-    "kind": "place",
-    "why": "Connects the rule update to the market it would affect."
-   },
-   "heading": "Sebi’s draft remains open for feedback",
-   "fact": "F08 | Sebi has sought public comments on the proposals and the draft circular by January 14, 2027. | Investors, listed companies and market participants | S01 | — | OK · values 01 08 1 14 2027 8",
-   "follow": true,
-   "cta": "Readers tracking the draft still have to wait for confirmed rules.",
-   "layout": "centered-poster",
-   "medium": "collage",
-   "palette": {
-    "ground": "#FFD84A",
-    "accent": "#55259A"
-   },
-   "src": "studio/carousels/midday-2026-12-25-v2/build/slide-8.png",
-   "frame": 0,
-   "chromeColors": {
-    "wm": "#17182B",
-    "brand": "#55259A",
-    "swipe": "#17182B",
-    "wmBg": "#FFD84A",
-    "swipeBg": "#FFD84A"
-   },
-   "chromeBy": "engine-pixels"
-  }
- ],
- "structure": {
-  "HOOK": 1,
-  "LOCK-IN": 2,
-  "BODY 1": [
-   4
+  "slug": "midday-2026-12-25-v2",
+  "slides": [
+    {
+      "type": "cover",
+      "component": "HOOK",
+      "cite": "F01",
+      "who": "employees covered by trading restrictions",
+      "dek": "Some staff and close relatives would pause trades in their company’s shares. The draft covers all unpublished price-sensitive news.",
+      "picture": {
+        "subject": "A listed company’s office",
+        "kind": "place",
+        "why": "Places the story at the businesses whose shares are affected."
+      },
+      "title": "Sebi seeks wider trading freeze for company staff",
+      "sub": "Some staff and close relatives would pause trades in their company’s shares. The draft covers all unpublished price-sensitive news.",
+      "fact": "F01 | Sebi proposed extending the automated freezing of PANs of designated persons and their immediate relatives at the securities level during trading window closures to cover all unpublished price sensitive information (UPSI) events, on Thursday 24 December 2026. | Listed-company compliance teams, designated persons and their immediate relatives | S01 | — | OK · values 01 1 2026 24",
+      "layout": "centered-poster",
+      "medium": "photo",
+      "palette": {
+        "ground": "#FFD84A",
+        "accent": "#55259A"
+      },
+      "poster": "midday-2026-12-25-v2-cover",
+      "chromeColors": {
+        "wm": "#000000",
+        "brand": "#000000",
+        "swipe": "#000000",
+        "wmBg": "#FFD84A",
+        "swipeBg": "#FFD84A"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "LOCK-IN",
+      "cite": "F04",
+      "who": "listed companies outside benchmark indices",
+      "dek": "Sebi proposed on 24 December 2026 that listed companies outside benchmark indices join the extended framework. Which events would trigger the block?",
+      "block": "para",
+      "picture": {
+        "subject": "A stock exchange trading hall with index screens above the floor",
+        "kind": "market",
+        "why": "Benchmark constituents are the current test group for the rules; the trading hall is where the distinction between those companies and the rest plays out.",
+        "medium": "photographic"
+      },
+      "heading": "Sebi sets start date for 1,000 listed companies",
+      "fact": "F04 | The top 1,000 listed companies, excluding benchmark constituents, will come under the extended framework from July 1, 2027, Sebi proposed on 24 December 2026. | Top 1,000 listed companies outside the benchmarks | S01 | — | OK · values 01 04 1 1,000 2026 2027 24 4",
+      "slot": "data",
+      "kind": "number",
+      "openLine": "What matters is which events would trigger the block.",
+      "pays": "Shows the scale of the proposed rollout beyond benchmark members.",
+      "artFact": "Office towers housing listed companies: Shows the businesses in the proposed rollout without suggesting any named company is included.",
+      "layout": "statement",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Sebi sets start date for 1,000 listed companies",
+        "dek": "Sebi proposed on 24 December 2026 that listed companies outside benchmark indices join the extended framework. Which events would trigger the block?"
+      },
+      "blockFixed": true,
+      "copy": [
+        "The extended framework freezes PANs at the securities level during trading window closures for UPSI events."
+      ],
+      "art": "A modern Indian stock exchange trading hall seen from above, rows of brokers' desks in dim blue light, large illuminated index display boards on the wall, cool ambient light, wide angle, realistic photograph. No readable text, no numbers, no names, no logos.",
+      "motif": "trading window glass",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FBFCFD",
+        "accent": "#1F4FA3"
+      },
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-25-v2/assets/seedream/midday-2026-12-25-v2-s2.png"
+      ],
+      "src": "studio/carousels/midday-2026-12-25-v2/build/slide-2.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#17182B",
+        "brand": "#1F4FA3",
+        "swipe": "#4A4C63",
+        "wmBg": "#FBFCFD",
+        "swipeBg": "#FBFCFD"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "REHOOK 1",
+      "cite": "F01",
+      "who": "designated staff and their immediate relatives",
+      "whoTold": true,
+      "dek": "Staff and their relatives would pause trading for any unpublished price-sensitive information.",
+      "block": "para",
+      "copy": [
+        "Today the pause applies only around financial results. Sebi wants to stop insider trading."
+      ],
+      "picture": {
+        "subject": "A broker's desk screen showing an order-entry window",
+        "kind": "market",
+        "why": "The proposal is about stopping trades during a pause; the order screen is where a blocked trade would have gone.",
+        "medium": "photographic"
+      },
+      "heading": "Sebi proposes restrictions beyond financial results",
+      "fact": "F01 | Sebi proposed extending the automated freezing of PANs of designated persons and their immediate relatives at the securities level during trading window closures to cover all unpublished price sensitive information (UPSI) events, on Thursday 24 December 2026. | Listed-company compliance teams, designated persons and their immediate relatives | S01 | — | OK · values 01 1 2026 24",
+      "slot": "signature-follow",
+      "follow": "Follow The Rupee Magazine for how trading pauses work.",
+      "line": "Follow The Rupee Magazine",
+      "kind": "sentence",
+      "openLine": "The next detail is where the block stops.",
+      "pays": "Explains that financial results would no longer be the only trigger.",
+      "artFact": "A trading gate shaped like the edge of a company share: Makes a temporary block on trading tangible without displaying text.",
+      "textOn": "plate",
+      "layout": "inset-zoom",
+      "medium": "3d",
+      "lockedCopy": {
+        "heading": "Sebi proposes restrictions beyond financial results"
+      },
+      "blockFixed": true,
+      "art": "Close view of The scooter family and the violet striped barrier: Off the parked scooter, the family sits beside the closed barrier sharing a tiffin, settled in for a longer wait. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: Close view of a trader's desk monitor in an office, an order-entry interface with blurred glowing fields, a hand resting near the keyboard, warm desk lamp light against a dark room, photorealistic. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings. No text, no letters, no logos.",
+      "motif": "trading window glass",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FFF7B8",
+        "accent": "#55259A"
+      },
+      "coverEcho": {
+        "element": "The scooter family and the violet striped barrier",
+        "cover": "Illustration of an Indian office worker with spouse and child on a blue scooter, waiting behind a giant violet and white striped barrier on a yellow background",
+        "s3": "Off the parked scooter, the family sits beside the closed barrier sharing a tiffin, settled in for a longer wait",
+        "context": "Sebi proposes restrictions beyond financial results"
+      },
+      "followCarrier": "The scooter family and the violet striped barrier: Off the parked scooter, the family sits beside the closed barrier sharing a tiffin, settled in for a longer wait",
+      "artRefs": [
+        "studio/posters/midday-2026-12-25-v2-cover/assets/seedream/option-a.png"
+      ],
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-25-v2/assets/seedream/midday-2026-12-25-v2-s3.png"
+      ],
+      "src": "studio/carousels/midday-2026-12-25-v2/build/slide-3.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#17182B",
+        "brand": "#55259A",
+        "swipe": "#4A4C63",
+        "wmBg": "#FFF7B8",
+        "swipeBg": "#FFF7B8"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 1",
+      "cite": "F01",
+      "who": "people whose PAN is flagged",
+      "whoTold": true,
+      "dek": "During the pause, covered staff and relatives cannot trade that company’s shares.",
+      "block": "bullets",
+      "picture": {
+        "subject": "A brokerage trading terminal being locked out mid-order",
+        "kind": "market",
+        "why": "Shows the moment a flagged account's order is refused, which is the concrete effect of the proposal.",
+        "medium": "photographic"
+      },
+      "bullets": [
+        "The block works through PAN, their tax identity number.",
+        "It targets trading on unpublished price-sensitive information, or UPSI.",
+        "Only that company's shares are frozen; others stay open."
+      ],
+      "heading": "Sebi’s proposal blocks trades in the affected security",
+      "fact": "F01 | Sebi proposed extending the automated freezing of PANs of designated persons and their immediate relatives at the securities level during trading window closures to cover all unpublished price sensitive information (UPSI) events, on Thursday 24 December 2026. | Listed-company compliance teams, designated persons and their immediate relatives | S01 | — | OK · values 01 1 2026 24",
+      "kind": "steps",
+      "openLine": "New listings get a separate start rule.",
+      "pays": "Shows that the automatic block is tied to a security rather than the whole account.",
+      "artFact": "A broker’s trading workstation with an unreadable screen: Shows where the restriction takes effect.",
+      "layout": "diagonal",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Sebi’s proposal blocks trades in the affected security",
+        "dek": "During the pause, covered staff and relatives cannot trade that company’s shares."
+      },
+      "blockFixed": true,
+      "art": "Over-the-shoulder view of a trader at a desk, a monitor showing a red refusal message on an order window, fingers on the keyboard, cold blue office light, shallow depth of field, photorealistic. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
+      "motif": "trading window glass",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#E9EDF2",
+        "accent": "#55259A"
+      },
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-25-v2/assets/seedream/midday-2026-12-25-v2-s4.png"
+      ],
+      "src": "studio/carousels/midday-2026-12-25-v2/build/slide-4.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#17182B",
+        "brand": "#55259A",
+        "swipe": "#4A4C63",
+        "wmBg": "#E9EDF2",
+        "swipeBg": "#E9EDF2"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F07",
+      "who": "companies listing after the circular",
+      "whoTold": true,
+      "dek": "This covers companies listing after Sebi issues its circular, the formal rule notice.",
+      "block": "para",
+      "copy": [
+        "Their pauses begin on the first day of the second quarter after the listing quarter."
+      ],
+      "picture": {
+        "subject": "A company listing ceremony on an exchange platform with a bell",
+        "kind": "place",
+        "why": "A new listing is the starting point the slide describes; the exchange platform is where that happens.",
+        "medium": "photographic"
+      },
+      "heading": "Sebi ties new listings to their listing quarter",
+      "fact": "F07 | Companies getting listed after the issuance of the circular will be covered from the first day of the second quarter following their listing quarter, Sebi proposed. | Companies planning to list after the circular is issued | S01 | — | OK · values 01 07 1 7",
+      "kind": "answer",
+      "openLine": "The next batch of already-listed companies would start on a fixed date.",
+      "pays": "Explains how a new listing gets its own proposed start date.",
+      "artFact": "A stock exchange listing bell: Shows the event that starts the clock.",
+      "layout": "timeline-rail",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Sebi ties new listings to their listing quarter"
+      },
+      "blockFixed": true,
+      "art": "A group of executives on a stock exchange podium at a listing ceremony, a hand on a brass bell, bright stage lights, blurred banners behind, photorealistic. No readable text, no numbers, no names, no logos.",
+      "motif": "trading window glass",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FBFCFD",
+        "accent": "#1F4FA3"
+      },
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-25-v2/assets/seedream/midday-2026-12-25-v2-s5.png"
+      ],
+      "src": "studio/carousels/midday-2026-12-25-v2/build/slide-5.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#17182B",
+        "brand": "#1F4FA3",
+        "swipe": "#4A4C63",
+        "wmBg": "#FBFCFD",
+        "swipeBg": "#FBFCFD"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F05",
+      "who": "companies in the next batch",
+      "whoTold": true,
+      "dek": "The wider trading restrictions would take effect later for companies in the next batch.",
+      "block": "para",
+      "picture": {
+        "subject": "Two groups of listed company office towers at dusk",
+        "kind": "place",
+        "why": "Shows the later batch as a second set of real companies, not an abstract group.",
+        "medium": "photographic"
+      },
+      "heading": "Sebi proposes October 1, 2027 for the next batch",
+      "fact": "F05 | The next 1,000 companies will be covered by the extended framework from October 1, 2027, Sebi proposed on 24 December 2026. | The next 1,000 listed companies in the rollout | S01 | — | OK · values 01 05 1 1,000 2026 2027 24 5",
+      "kind": "chart",
+      "pays": "Gives the proposed fixed date for the following batch.",
+      "artFact": "A stock exchange trading floor: Keeps the rollout grounded in the market where the trade limits apply.",
+      "layout": "split-vertical",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Sebi proposes October 1, 2027 for the next batch",
+        "dek": "The wider trading restrictions would take effect later for companies in the next batch."
+      },
+      "blockFixed": true,
+      "copy": [
+        "Companies in the next batch join from October 1, 2027, spreading the regulator's wider net in steps."
+      ],
+      "art": "An aerial dusk view of two clusters of modern corporate office towers in an Indian business district, warm window lights, hazy sky, realistic photograph. No readable text, no numbers, no names, no logos.",
+      "motif": "trading window glass",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FFF7B8",
+        "accent": "#1F4FA3"
+      },
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-25-v2/assets/seedream/midday-2026-12-25-v2-s6.png"
+      ],
+      "src": "studio/carousels/midday-2026-12-25-v2/build/slide-6.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#17182B",
+        "brand": "#1F4FA3",
+        "swipe": "#4A4C63",
+        "wmBg": "#FFF7B8",
+        "swipeBg": "#FFF7B8"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "CLOSING",
+      "cite": "F08",
+      "who": "investors and listed companies",
+      "whoTold": true,
+      "dek": "The draft is still open for feedback from investors and listed companies.",
+      "block": "para",
+      "copy": [
+        "Send your view on the draft circular before the deadline; proposals apply after Sebi finalises them."
+      ],
+      "picture": {
+        "subject": "The regulator's office building entrance in Mumbai",
+        "kind": "place",
+        "why": "The comment window is a step at the regulator; its building is where the proposals are finalised.",
+        "medium": "photographic"
+      },
+      "heading": "Sebi seeks comments by January 14, 2027",
+      "fact": "F08 | Sebi has sought public comments on the proposals and the draft circular by January 14, 2027. | Investors, listed companies and market participants | S01 | — | OK · values 01 08 1 14 2027 8",
+      "kind": "document",
+      "pays": "Separates the feedback deadline from the proposed dates when restrictions would start.",
+      "artFact": "The exterior of Sebi’s office without visible signage: Shows the regulator behind the consultation without reproducing a page.",
+      "layout": "stack-top-left",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Sebi seeks comments by January 14, 2027",
+        "dek": "The draft is still open for feedback from investors and listed companies."
+      },
+      "blockFixed": true,
+      "art": "Exterior of a modern government-style office building in Mumbai at midday, glass facade, a security gate and flagpole in the foreground, clear sky, realistic photograph. No readable text, no numbers, no names, no logos.",
+      "motif": "trading window glass",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#E9EDF2",
+        "accent": "#55259A"
+      },
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-25-v2/assets/seedream/midday-2026-12-25-v2-s7.png"
+      ],
+      "src": "studio/carousels/midday-2026-12-25-v2/build/slide-7.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#17182B",
+        "brand": "#55259A",
+        "swipe": "#4A4C63",
+        "wmBg": "#E9EDF2",
+        "swipeBg": "#E9EDF2"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "end",
+      "line": "Follow The Rupee Magazine for what changes in the final trading rules.",
+      "component": "CTA",
+      "cite": "F08",
+      "who": "readers tracking the draft",
+      "whoTold": true,
+      "dek": "Readers tracking the draft still have to wait for confirmed rules.",
+      "picture": {
+        "subject": "A stock exchange building without visible signage",
+        "kind": "place",
+        "why": "Connects the rule update to the market it would affect."
+      },
+      "heading": "Sebi’s draft remains open for feedback",
+      "fact": "F08 | Sebi has sought public comments on the proposals and the draft circular by January 14, 2027. | Investors, listed companies and market participants | S01 | — | OK · values 01 08 1 14 2027 8",
+      "follow": true,
+      "cta": "Readers tracking the draft still have to wait for confirmed rules.",
+      "layout": "centered-poster",
+      "medium": "collage",
+      "palette": {
+        "ground": "#FFD84A",
+        "accent": "#55259A"
+      },
+      "src": "studio/carousels/midday-2026-12-25-v2/build/slide-8.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#17182B",
+        "brand": "#55259A",
+        "swipe": "#4A4C63",
+        "wmBg": "#FFD84A",
+        "swipeBg": "#FFD84A"
+      },
+      "chromeBy": "engine-pixels"
+    }
   ],
-  "REHOOK 1": 3,
-  "BODY 2": [
-   5,
-   6
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      4
+    ],
+    "REHOOK 1": 3,
+    "BODY 2": [
+      5,
+      6
+    ],
+    "CLOSING": 7,
+    "CTA": 8
+  },
+  "postDate": "2026-12-25",
+  "edition": "explained",
+  "lens": "macro",
+  "shape": "case-file",
+  "shapeWhy": "The cover asks which trades stop; the clues separate the trigger, the affected security and the start date.",
+  "insight": {
+    "line": "Designated staff and their immediate relatives would wait through trading pauses tied to any unpublished price-sensitive information.",
+    "slide": 3
+  },
+  "screenshot": {
+    "slide": 4,
+    "why": "It explains who is blocked, what PAN means and why the freeze does not cover every share."
+  },
+  "dinnerNumber": {
+    "text": "1,000 companies",
+    "slide": 2,
+    "cite": "F04"
+  },
+  "practical": {
+    "companies": []
+  },
+  "caption": "A pause on trading one company’s shares doesn’t have to stop every trade you make.",
+  "picks": [
+    {
+      "key": "F04",
+      "why": "Shows how many companies outside the benchmarks enter the first phase after index members."
+    },
+    {
+      "key": "F01",
+      "why": "Explains which people and trades the proposed restrictions would cover."
+    },
+    {
+      "key": "F07",
+      "why": "Shows why the start date for a newly listed company depends on its listing quarter."
+    },
+    {
+      "key": "F05",
+      "why": "Gives the proposed start date for the next batch of companies."
+    },
+    {
+      "key": "F08",
+      "why": "Gives the deadline for feedback while the rules are still a draft."
+    }
   ],
-  "CLOSING": 7,
-  "CTA": 8
- },
- "postDate": "2026-12-25",
- "edition": "explained",
- "lens": "macro",
- "shape": "case-file",
- "shapeWhy": "The cover asks which trades stop; the clues separate the trigger, the affected security and the start date.",
- "insight": {
-  "line": "Designated staff and their immediate relatives would wait through trading pauses tied to any unpublished price-sensitive information.",
-  "slide": 3
- },
- "screenshot": {
-  "slide": 4,
-  "why": "It explains who is blocked, what PAN means and why the freeze does not cover every share."
- },
- "dinnerNumber": {
-  "text": "1,000 companies",
-  "slide": 2,
-  "cite": "F04"
- },
- "practical": {
-  "companies": []
- },
- "caption": "A pause on trading one company’s shares doesn’t have to stop every trade you make.",
- "picks": [
-  {
-   "key": "F04",
-   "why": "Shows how many companies outside the benchmarks enter the first phase after index members."
+  "plannedBy": "editorial-coordinator",
+  "engineFields": true,
+  "acronyms": [
+    "PAN",
+    "UPSI"
+  ],
+  "artShelf": {
+    "bookmark": "none",
+    "why": "No offered picture clearly shows people being stopped or made to wait, so using one as the base would hide the news. The commuter picture lends its drawing style instead."
   },
-  {
-   "key": "F01",
-   "why": "Explains which people and trades the proposed restrictions would cover."
-  },
-  {
-   "key": "F07",
-   "why": "Shows why the start date for a newly listed company depends on its listing quarter."
-  },
-  {
-   "key": "F05",
-   "why": "Gives the proposed start date for the next batch of companies."
-  },
-  {
-   "key": "F08",
-   "why": "Gives the deadline for feedback while the rules are still a draft."
+  "editorOverrides": {
+    "stillCover": "both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves"
   }
- ],
- "plannedBy": "editorial-coordinator",
- "engineFields": true,
- "acronyms": [
-  "UPSI"
- ],
- "artShelf": {
-  "bookmark": "none",
-  "why": "No offered picture clearly shows people being stopped or made to wait, so using one as the base would hide the news. The commuter picture lends its drawing style instead."
- }
 }

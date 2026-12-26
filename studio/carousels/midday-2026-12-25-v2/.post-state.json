@@ -20,6 +20,141 @@
     "07.png": "95352fdb6c65e8082803d782917d876235842e5793b0d276eecdedfbfe0e6077",
     "08.png": "322912c399e3f552f3ed5cce263bb28a96f57e53a64664256bdff5cc25f9e0a6"
    }
+  },
+  {
+   "at": "2026-12-26T13:08:43+00:00",
+   "req": "build-20261226-173006-midday-2026-12-25-v2",
+   "attempt": "51951209724.1",
+   "stage": "loop",
+   "fixed": [],
+   "open": [
+    {
+     "id": "s1-animation-other",
+     "slide": 1,
+     "what": "the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves [cover put back: no other cut of the bought clip passes the checks, and it is not filmed again]"
+    }
+   ],
+   "asked": false,
+   "files": {
+    "01.png": "66d6b60e4dfd08acc8a34c1e903c2f13dd28ccbd127fa27439cea8472f4f482b",
+    "02.png": "472e83c5f0f3d6535a38e4a256dea2ce235ea5d9a01628375f1e6d4b9e2a8006",
+    "03.png": "44162e64125e0a19234af7ea99de1533679ce8a2c6cdc449a479ef761819f2a4",
+    "04.png": "9f664ffcd90d1c12b455dd5d997f0ca57d34a7d8fbccdc359d72e1588857321b",
+    "05.png": "069b601e21145ce6ef169ecc7d2f6f0beaa8693efb5c94b9c923ca0a24e4002a",
+    "06.png": "713810c676326285eed7c20ef2c2138d0af8bc0f30aa1e63f9edd18ef6fe936a",
+    "07.png": "95352fdb6c65e8082803d782917d876235842e5793b0d276eecdedfbfe0e6077",
+    "08.png": "322912c399e3f552f3ed5cce263bb28a96f57e53a64664256bdff5cc25f9e0a6"
+   }
+  },
+  {
+   "at": "2026-12-26T13:11:10+00:00",
+   "req": "build-20261226-173006-midday-2026-12-25-v2",
+   "attempt": "51951209724.1",
+   "stage": "review",
+   "fixed": [
+    "slide 3: copy rewritten in the review's own words",
+    "slide 4: dek, bullets rewritten in the review's own words",
+    "slide 5: dek, copy rewritten in the review's own words",
+    "slide 2: heading, dek, copy rewritten"
+   ],
+   "open": [
+    {
+     "id": "s6-copy-repeat",
+     "slide": 6,
+     "what": "October 1, 2027 is told twice (slides [6, 6]): remove it here and say something new from the slide's facts [repair refused: the figure is still there: 1, 2027]"
+    },
+    {
+     "id": "s6-copy-desk",
+     "slide": 6,
+     "what": "desk: Replace the dusk glass towers with a painted queue of company doors, the second group waiting behind a rope. [repair refused: the figure is still there: 1, 2027]"
+    },
+    {
+     "id": "s6-picture-seen-in-recent-posts",
+     "slide": 6,
+     "what": "seen in recent posts: do not show glass office towers at dusk; show A painted queue of company nameplate doors, with the second group waiting behind a low rope. [no new picture: other findings are open]"
+    }
+   ],
+   "asked": true,
+   "files": {
+    "01.png": "66d6b60e4dfd08acc8a34c1e903c2f13dd28ccbd127fa27439cea8472f4f482b",
+    "02.png": "f440f06787d902d3f76b3bbed556e22fb0a1b436fd5280b86deb2b5f4cd99e60",
+    "03.png": "3ecbc26098334a5459e8762e54547aec91638808ab69ebaae95c9fc701c66165",
+    "04.png": "142a8565e50cfcf6bb2605c84e76cac46f82c6aa5d7cbd536867a478213e6e0a",
+    "05.png": "ff1b48483eddb56059d950222f4ac4fc503c54ccfa91c558fe800b65aacedb55",
+    "06.png": "713810c676326285eed7c20ef2c2138d0af8bc0f30aa1e63f9edd18ef6fe936a",
+    "07.png": "95352fdb6c65e8082803d782917d876235842e5793b0d276eecdedfbfe0e6077",
+    "08.png": "322912c399e3f552f3ed5cce263bb28a96f57e53a64664256bdff5cc25f9e0a6"
+   }
+  }
+ ],
+ "counts": {
+  "full": 1
+ },
+ "decisions": [
+  {
+   "at": "2026-12-26T13:09:23+00:00",
+   "req": "build-20261226-173006-midday-2026-12-25-v2",
+   "attempt": "51951209724.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-26T13:10:12+00:00",
+   "req": "build-20261226-173006-midday-2026-12-25-v2",
+   "attempt": "51951209724.1",
+   "action": "full",
+   "slides": [],
+   "engine": "6c19681940e7",
+   "files": {
+    "01.png": "66d6b60e4dfd08acc8a34c1e903c2f13dd28ccbd127fa27439cea8472f4f482b",
+    "02.png": "472e83c5f0f3d6535a38e4a256dea2ce235ea5d9a01628375f1e6d4b9e2a8006",
+    "03.png": "44162e64125e0a19234af7ea99de1533679ce8a2c6cdc449a479ef761819f2a4",
+    "04.png": "9f664ffcd90d1c12b455dd5d997f0ca57d34a7d8fbccdc359d72e1588857321b",
+    "05.png": "069b601e21145ce6ef169ecc7d2f6f0beaa8693efb5c94b9c923ca0a24e4002a",
+    "06.png": "713810c676326285eed7c20ef2c2138d0af8bc0f30aa1e63f9edd18ef6fe936a",
+    "07.png": "95352fdb6c65e8082803d782917d876235842e5793b0d276eecdedfbfe0e6077",
+    "08.png": "322912c399e3f552f3ed5cce263bb28a96f57e53a64664256bdff5cc25f9e0a6"
+   },
+   "blocking": [
+    {
+     "id": "s2-copy-repeat",
+     "slide": 2,
+     "what": "July 1, 2027 is told twice (slides [2, 2]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s5-copy-repeat",
+     "slide": 5,
+     "what": "listing quarter is told twice (slides [5, 5]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s6-copy-repeat",
+     "slide": 6,
+     "what": "October 1, 2027 is told twice (slides [6, 6]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s6-copy-desk",
+     "slide": 6,
+     "what": "desk: Replace the dusk glass towers with a painted queue of company doors, the second group waiting behind a rope."
+    },
+    {
+     "id": "s5-copy-desk",
+     "slide": 5,
+     "what": "desk: Replace the foreign-looking bell ceremony and flags with an Indian company's listing-day bell scene, without foreign flags."
+    },
+    {
+     "id": "s2-copy-desk",
+     "slide": 2,
+     "what": "desk: Say which companies are meant and what starts, in plain words."
+    },
+    {
+     "id": "s6-picture-seen-in-recent-posts",
+     "slide": 6,
+     "what": "seen in recent posts: do not show glass office towers at dusk; show A painted queue of company nameplate doors, with the second group waiting behind a low rope."
+    }
+   ]
   }
  ]
 }

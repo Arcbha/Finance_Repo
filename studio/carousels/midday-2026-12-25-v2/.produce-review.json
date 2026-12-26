@@ -1,0 +1,28 @@
+{
+  "step": "review",
+  "status": "failed",
+  "problems": [
+    "copy: slide 6: reader: “Sebi proposes October 1, 2027 for the next batch” — The slides never say which companies are in the 'next batch', and the previous slide was about new listings. [repair refused: the figure is still there: 1, 2027]",
+    "copy: slide 6: reader: “spreading the regulator's wider net in steps” — 'Wider net' is a metaphor I had to decode. [repair refused: the figure is still there: 1, 2027]",
+    "copy: slide 6: October 1, 2027 is told twice (slides [6, 6]): remove it here and say something new from the slide's facts [repair refused: the figure is still there: 1, 2027]",
+    "copy: slide 6: desk: Replace the dusk glass towers with a painted queue of company doors, the second group waiting behind a rope. [repair refused: the figure is still there: 1, 2027]",
+    "picture: slide 6: seen in recent posts: do not show glass office towers at dusk; show A painted queue of company nameplate doors, with the second group waiting behind a low rope. [no new picture: other findings are open]"
+  ],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 49.9,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v2/audit.txt": "7a316800a2928767ea9fc46339a738d1e907ae6e1fd506024608a1296c373565"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v2/desk.md": "f6bdcb69c188a28b157ee821b9e3e138c5ebbebc20704d370c1dedbb57cf4554",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v2/cold-read.json": "bbd03aa23b71a4029e6225074428523fd3487aa20273152492b3567756c4b0ab"
+  },
+  "at": "2026-12-26T13:10:13+00:00",
+  "req": "build-20261226-173006-midday-2026-12-25-v2",
+  "attempt": "51951209724.1"
+}
