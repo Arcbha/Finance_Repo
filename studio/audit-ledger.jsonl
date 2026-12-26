@@ -1352,3 +1352,8 @@
 {"at": "2026-12-26T01:30:20Z", "kind": "carousel", "slug": "midday-2026-12-19-v3", "run": 8, "verdict": "FAIL", "spec": "77d2b79927cd", "fails": [{"gate": "Follow accent", "got": "slide 3: \"Follow The Rupee Magazine\" is in the body colour (ink (31, 107, 69) vs body (40, 79, 71), ΔE 24 < 25) — set it in the post's contrasting accent", "want": "\"Follow The Rupee Magazine\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27)"}]}
 {"at": "2026-12-26T01:31:14Z", "kind": "carousel", "slug": "midday-2026-12-19-v3", "run": 9, "verdict": "FAIL", "spec": "042804be4d6c", "fails": []}
 {"at": "2026-12-26T01:32:00Z", "kind": "carousel", "slug": "midday-2026-12-19-v3", "run": 10, "verdict": "FAIL", "spec": "042804be4d6c", "fails": []}
+{"at": "2026-12-26T01:42:25Z", "kind": "poster", "slug": "midday-2026-12-25-v4-cover", "run": 1, "verdict": "PASS", "spec": "23d26d8d2b63", "fails": []}
+{"at": "2026-12-26T01:45:49Z", "kind": "carousel", "slug": "midday-2026-12-25-v4", "run": 1, "verdict": "FAIL", "spec": "d86c67a06389", "fails": []}
+{"at": "2026-12-26T01:46:34Z", "kind": "loop", "slug": "midday-2026-12-25-v4-cover", "run": 1, "verdict": "FAIL", "spec": "23d26d8d2b63", "fails": [{"gate": "Loop type clear", "got": "type over motion 0.352", "want": ""}]}
+{"at": "2026-12-26T01:47:23Z", "kind": "carousel", "slug": "midday-2026-12-25-v4", "run": 2, "verdict": "FAIL", "spec": "0dac36680906", "fails": []}
+{"at": "2026-12-26T01:49:34Z", "kind": "carousel", "slug": "midday-2026-12-25-v4", "run": 3, "verdict": "FAIL", "spec": "3289ee06783d", "fails": []}

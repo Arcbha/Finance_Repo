@@ -1,0 +1,24 @@
+# Desk pack — midday-2026-12-25-v4
+Edition day: 2026-12-25. Judge every date as of that day.
+
+## Confirmed facts (only these may print a figure)
+A background or compare line under a fact stands in the fact's own article: a slide may say it, its figures are not printed. A why was found near the fact: check that it can be this fact's cause (right period, right company) before you accept a slide that says so.
+- F01: | F01 | Baanganga Gold & Diamond Ltd has received final observations from Sebi for its proposed ₹720 crore IPO, as reported on 24 December 2026. | Retail investors tracking upcoming mainboard IPOs | S01 | — | OK |
+  background: Baanganga Gold & Diamond is a Mumbai-based jewellery manufacturer; final observations are Sebi's go-ahead for an IPO; Sebi issued final observations, clearing the IPO to proceed
+- F02: | F02 | Baanganga Gold & Diamond's proposed IPO comprises a fresh issue of equity shares up to ₹540 crore and an offer for sale of shares worth up to ₹180 crore. | Retail investors assessing the IPO structure | S01 | — | OK |
+  background: Fresh issue proceeds go to the company; offer-for-sale proceeds go to selling shareholders
+- F03: | F03 | Under the offer for sale, promoter Navratanmal Jeetmal Ganna will sell shares worth up to ₹120 crore and Jinesh Navratanmal Ganna will offload shares worth up to ₹60 crore. | Retail investors checking promoter stake sale | S01 | — | OK |
+- F06: | F06 | Baanganga Gold & Diamond's EBITDA increased to ₹165.76 crore in FY26 from ₹62.72 crore in the previous financial year. | Retail investors studying the company's financials | S01 | — | OK |
+- F08: | F08 | The CareEdge Report estimates Baanganga Gold & Diamond's market share at around 1.9% in India's gold jewellery manufacturing wholesale market in FY26. | Retail investors assessing the company's position in the sector | S01 | — | OK |
+- F09: | F09 | Baanganga Gold & Diamond had a cash conversion cycle of 33 days, compared with a peer average of 60 days, per the CareEdge Report. | Retail investors comparing working capital efficiency | S01 | — | OK |
+- F10: | F10 | As of March 31, 2026, Baanganga Gold & Diamond operated three manufacturing facilities in Mumbai with a combined installed capacity of 7,500 kg per annum and actual production of 3,629.42 kg, a capacity utilisation of 48.39%. | Retail investors assessi
+
+## Planned words, slide by slide
+1. Sebi clears Baanganga Gold & Diamond’s ₹720 crore IPO | IPO buyers could get a chance to own shares in the Mumbai jewellery maker. | IPO buyers could get a chance to own shares in the Mumbai jewellery maker. | who: IPO buyers  [cites F01]
+2. Baanganga Gold & Diamond’s ₹720 crore IPO awaits a price | IPO buyers will learn the price range, called the price band, later. | body: ["Sebi has sent its final observations, which is its go-ahead for the IPO.", "The Mumbai jewellery maker can now move ahead with the share sale."] | who: IPO buyers  [cites F01]  [46 of at most 50 words]
+3. Baanganga Gold & Diamond names its IPO sellers | The selling shareholders can receive up to the amounts below. The sellers get paid only for the shares they sell. | body: [{"name": "Navratanmal Jeetmal Ganna", "value": "up to ₹120 crore"}, {"name": "Jinesh Navratanmal Ganna", "value": "up to ₹60 crore"}] | who: selling shareholders  [cites F03]  [41 of at most 50 words]
+4. Baanganga Gold & Diamond gets money only from new shares | Shareholders selling existing shares keep that sale money. | body: [{"name": "Fresh issue", "value": "up to ₹540 crore", "change": "Goes to the company"}, {"name": "Offer for sale", "value": "up to ₹180 crore", "change": "Goes to selling holders"}] | who: shareholders selling existing shares  [cites F02]  [38 of at most 50 words]
+5. Baanganga Gold & Diamond recovers cash faster than peers | A shorter cycle means cash returns to the business sooner. | body: ["Its cash conversion cycle, from paying for stock to collecting cash, was 33 days. Peers averaged 60 days, according to the CareEdge industry report."] | who: its shareholders  [cites F09]  [42 of at most 50 words]
+6. Baanganga Gold & Diamond’s operating profit rose in FY26 | EBITDA shows its shareholders profit before interest, tax and asset wear-and-tear costs. | body: ["Baanganga Gold & Diamond's EBITDA increased to ₹165.76 crore in FY26 from ₹62.72 crore in the previous financial year."] | who: its shareholders  [cites F06]  [38 of at most 50 words]
+7. Baanganga Gold & Diamond uses 48.39% of installed capacity | This shows how much plant room was used in FY26. | body: ["Its three Mumbai plants made 3,629.42 kg, against yearly capacity of 7,500 kg."] | who: its shareholders  [cites F10]  [31 of at most 38 words]
+8. Baanganga Gold & Diamond’s IPO has two kinds of shares | IPO buyers can learn who gets paid when they buy shares. | who: IPO buyers  [cites F02]

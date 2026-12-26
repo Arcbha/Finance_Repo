@@ -1,0 +1,147 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "No market move here. An IPO gets Sebi's go-ahead, so the mood is bright, open and expectant, with no red or green day colour on the cover.",
+  "news": "Baanganga Gold & Diamond has Sebi's final observations for a proposed ₹720 crore IPO: up to ₹540 crore of new shares and up to ₹180 crore sold by existing holders.",
+  "brand": "Editor bookmark 20261130-173110-shots-13 (an open hand with flowers, clean contour, flat colour, a wide empty ground) lends the drawing manner.",
+  "sector": "Gold is the product, so yellow gold is object paint only and never text. Emerald is the gemstone and carries the words.",
+  "moment": "Midday: clear, high daylight blue with no dusk and no shadowy shop interior.",
+  "hook_word": "'clears' sits in emerald on the sky field at about 5.2:1; the ink claim is about 10:1."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0008",
+   "p0015"
+  ],
+  "how": "p0008: sky 8ECAE6 lifted to A9D8F0 for the cover field and D6ECF8 for inner slides; amber FFB703 turned to a jeweller's gold F5B70A; navy 023047 greyed to ink 0E2433. p0015: leaf green 386641 cooled and deepened to emerald 0B5D3B; its red BC4749 darkened to garnet A3243B. The orange, cream and lime were left out."
+ },
+ "theme": "midday-sky-gold-emerald",
+ "accent": "#F5B70A",
+ "accent_text": "#0B5D3B",
+ "accent_hi": "#FFD34D",
+ "counter": "#A3243B",
+ "counter_text": "#A3243B",
+ "counter_hi": "#C93A52",
+ "gain": "#0B5D3B",
+ "loss": "#A3243B",
+ "ground": [
+  "#F8FBFD",
+  "#D6ECF8",
+  "#FFF1A8"
+ ],
+ "base": "#F8FBFD",
+ "type": "#0E2433",
+ "type_soft": "#35505F",
+ "scrim": "rgba(248,251,253,0.92)",
+ "hairline": "rgba(14,36,51,0.16)",
+ "roles": {
+  "sky": {
+   "hex": "#A9D8F0",
+   "role": "Cover a FIELD and the sky in cover c; ink about 10:1, emerald about 5.2:1"
+  },
+  "gold": {
+   "hex": "#F5B70A",
+   "role": "OBJECT paint only: the jhumka, the bangle, chart bars for Baanganga Gold & Diamond; never text"
+  },
+  "emerald": {
+   "hex": "#0B5D3B",
+   "role": "The tension word, key figures, and the enamel quarter of the bangle"
+  },
+  "garnet": {
+   "hex": "#A3243B",
+   "role": "Small second voice: the woman's blouse, the peer or prior-year mark in a comparison"
+  },
+  "lemon": {
+   "hex": "#FFF1A8",
+   "role": "Clear lemon ground for slides 3 and 6; a true yellow, never cream"
+  }
+ },
+ "chromeColors": {
+  "swipe": "#0E2433",
+  "wordmark": "#0E2433",
+  "date": "#0E2433",
+  "note": "Ink chrome on every slide, with no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#F8FBFD",
+   "#D6ECF8"
+  ],
+  "type": "#0E2433",
+  "type_soft": "#35505F",
+  "accent_role": "0B5D3B for key figures and rises",
+  "counter_role": "A3243B for falls and the comparison mark",
+  "hairline": "rgba(14,36,51,0.16)"
+ },
+ "seedream": "Hand-painted gouache editorial illustration, clean confident dark-blue contour lines, flat colour with light dry-brush grain, wide empty powder-blue ground, warm yellow gold, emerald and garnet accents, bright midday light, no text, no letters, no logos",
+ "seedream_c": "Real large-format landscape photograph, bright midday light, powder-blue sky, smooth white salt flat, polished yellow gold and emerald enamel, crisp detail, natural soft shadow, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#A9D8F0",
+    "accent": "#F5B70A"
+   },
+   "note": "Cover a: flat sky field, gold jhumka, ink type, emerald tension word. Cover c: sky above, white salt below, ink type on the salt."
+  },
+  "2": {
+   "palette": {
+    "ground": "#F8FBFD",
+    "accent": "#0B5D3B"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#FFF1A8",
+    "accent": "#0B5D3B"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#D6ECF8",
+    "accent": "#0B5D3B"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#F8FBFD",
+    "accent": "#0B5D3B"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#FFF1A8",
+    "accent": "#0B5D3B"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#D6ECF8",
+    "accent": "#0B5D3B"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#F8FBFD",
+    "accent": "#0B5D3B"
+   }
+  }
+ },
+ "rhythm": "1 sky · 2 paper · 3 lemon · 4 pale sky · 5 paper · 6 lemon · 7 pale sky · 8 paper",
+ "rejected": "Teal, lilac and leaf-green cover fields, magenta and rust accents, and orange cloth all rest after the last five posts. Cream, tan and black velvet, the usual jewellery-shop colours, are barred as earth or noir grounds.",
+ "approved": [
+  "#0E2433",
+  "#35505F",
+  "#A9D8F0",
+  "#D6ECF8",
+  "#F8FBFD",
+  "#FFF1A8",
+  "#F5B70A",
+  "#FFD34D",
+  "#0B5D3B",
+  "#A3243B",
+  "#C93A52"
+ ],
+ "madeBy": "creative-director"
+}

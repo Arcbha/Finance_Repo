@@ -542,7 +542,9 @@
     "follow line under a picture band",
     "headline and body over a full-width photo band at the foot",
     "picture band across the top under the wordmark",
-    "photo band across the top under the wordmark, headline and body below"
+    "photo band across the top under the wordmark, headline and body below",
+    "headline and body at top over a photo band near the foot",
+    "headline, grey dek and body text stacked beneath a picture band"
    ],
    "concepts": [
     "block",
@@ -4708,7 +4710,8 @@
     "kicker line above a two-line headline in the upper left of the cover",
     "date kicker above a three-line headline, upper left of cover",
     "kicker date line above a three-line headline, upper left",
-    "date kicker above a three-line headline in the upper left"
+    "date kicker above a three-line headline in the upper left",
+    "date kicker line above the cover headline"
    ],
    "concepts": [
     "above",
@@ -7155,7 +7158,8 @@
   "E836": {
    "name": "bold cover headline over art",
    "aliases": [
-    "headline on a pale plate over painted art, cover"
+    "headline on a pale plate over painted art, cover",
+    "headline and dek on pale text plates over the cover painting"
    ],
    "concepts": [
     "art",
@@ -11055,6 +11059,84 @@
     "look",
     "showroom"
    ]
+  },
+  "E1147": {
+   "name": "oversized painted gold crown hanging from a chain on the cover",
+   "aliases": [],
+   "concepts": [
+    "chain",
+    "cover",
+    "crown",
+    "gold",
+    "hang",
+    "oversiz",
+    "paint"
+   ]
+  },
+  "E1148": {
+   "name": "woman in profile reaching up with open palms, foot of cover",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "figure",
+    "foot",
+    "open",
+    "palm",
+    "profile",
+    "reach",
+    "up"
+   ]
+  },
+  "E1149": {
+   "name": "painted crown held between two hands in a top band",
+   "aliases": [],
+   "concepts": [
+    "between",
+    "crown",
+    "hand",
+    "held",
+    "paint",
+    "zone"
+   ]
+  },
+  "E1150": {
+   "name": "ruled rows pairing names or labels with large amounts",
+   "aliases": [],
+   "concepts": [
+    "amount",
+    "label",
+    "nam",
+    "pair",
+    "rows",
+    "rul"
+   ]
+  },
+  "E1151": {
+   "name": "photographic jewellery-making world of hands, storeroom, molten pour and workshop aisle",
+   "aliases": [],
+   "concepts": [
+    "aisle",
+    "hand",
+    "jewellery-mak",
+    "molten",
+    "photographic",
+    "pour",
+    "storeroom",
+    "workshop",
+    "world"
+   ]
+  },
+  "E1152": {
+   "name": "painted crown held between two hands in a top band",
+   "aliases": [],
+   "concepts": [
+    "between",
+    "crown",
+    "hand",
+    "held",
+    "paint",
+    "zone"
+   ]
   }
  },
  "posts": {
@@ -13522,6 +13604,30 @@
     "rural family seated among grain sacks",
     "family looking at appliances in a showroom",
     "long empty boardroom table with leather chairs"
+   ]
+  },
+  "midday-2026-12-25-v4": {
+   "elements": [
+    "E1147",
+    "E1148",
+    "E836",
+    "E573",
+    "E039",
+    "E1152",
+    "E1150",
+    "E1151"
+   ],
+   "phrases": [
+    "oversized painted gold crown hanging from a chain on the cover",
+    "woman in profile reaching up with open palms, foot of cover",
+    "headline and dek on pale text plates over the cover painting",
+    "date kicker line above the cover headline",
+    "headline and body at top over a photo band near the foot",
+    "painted crown held between two hands in a top band",
+    "ruled rows pairing names or labels with large amounts",
+    "photo band across the top over the headline",
+    "headline, grey dek and body text stacked beneath a picture band",
+    "photographic jewellery-making world of hands, storeroom, molten pour and workshop aisle"
    ]
   }
  }

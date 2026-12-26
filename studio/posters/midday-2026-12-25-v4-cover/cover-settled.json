@@ -1,0 +1,238 @@
+{
+ "options": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The earring within reach",
+   "idea": "A gold jhumka as big as a temple bell hangs in a clear midday sky. A woman below raises her open palm towards it. The jewellery names the business, and the gap between hand and gold is the chance to own a part of it.",
+   "beats": "1. The giant gold jhumka stops the thumb. 2. The claim gives Sebi, the company and ₹720 crore. 3. The raised palm says 'could own', not 'owns'.",
+   "alt": "Illustration of a woman raising her open palm beneath a giant gold jhumka earring hanging against a powder-blue sky.",
+   "art": {
+    "prompt": "Hand-painted gouache editorial illustration, vertical 4:5 poster. One enormous ornate Indian gold jhumka earring, a bell-shaped dome with engraved petals, a few emerald stones and a solid scalloped rim, hangs on the right side from a single thin gold chain that runs straight up out of the top edge near the right. The dome is huge, filling the right half of the picture from the middle down to near the bottom. In the lower left corner a young Indian woman with a dark braid and a garnet-red blouse, seen from the chest up in profile, looks up at it and stretches one open palm to the right, just beneath the rim, not touching it. Clean confident dark-blue contour lines, flat colour with light dry-brush grain, warm yellow gold, bright midday light. The background is one flat, even powder-blue field, completely empty across the whole upper half and the left middle. No shop, no crowd, no cloth, no text, no letters, no logos.",
+    "ref": [
+     "studio/editor-assets/midday-2026-12-25-v4/taste-20261130-173110-shots-13-01.jpg"
+    ],
+    "size": "1280x1600",
+    "position": "50% 100%"
+   },
+   "label": {
+    "text": "25 December · Midday",
+    "x": 60,
+    "y": 150,
+    "size": 28,
+    "w": 336,
+    "ink": "black"
+   },
+   "claim": {
+    "lines": [
+     "Sebi *clears*",
+     "Baanganga Gold",
+     "& Diamond’s",
+     "₹720 crore IPO"
+    ],
+    "x": 60,
+    "y": 222,
+    "w": 966,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "IPO buyers could get a",
+     "chance to own shares in",
+     "the Mumbai jewellery",
+     "maker."
+    ],
+    "x": 60,
+    "y": 650,
+    "w": 520,
+    "size": 44,
+    "ink": "type",
+    "plate": "base"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Gouache editorial illustration with clean contour lines",
+     "kept": "The bookmark's open hand, simple contour, flat colour and generous empty ground",
+     "fresh": "A monumental gold jhumka, a woman reaching up, and a powder-blue field in place of peach"
+    },
+    "artwork": {
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
+     ],
+     "chose": null,
+     "why": "None of the offered pictures reads as a gold jeweller or a share sale, and several carry their own lettering. Using one as the base would hide the news, so the closest in feeling lends its manner only.",
+     "taste": {
+      "from": "20261130-173110-shots-13",
+      "took": "The open offering hand, the clean contour line, flat colour and the wide quiet ground"
+     }
+    }
+   },
+   "motion": {
+    "action": "The giant gold jhumka sways gently from its chain where it hangs, a little to the left and back to the right, in one slow, steady repeating swing.",
+    "still": "The woman, her raised palm, the flat blue ground and all the text fields stay still."
+   },
+   "echo": {
+    "element": "The giant gold jhumka",
+    "s3": "Lowered onto a counter, it is passed by two pairs of hands to a waiting buyer: owners selling."
+   }
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "The bangle gate",
+   "idea": "A gold bangle the size of a building stands on a white salt flat like a gateway. Three quarters are plain gold and one quarter is emerald enamel, matching up to ₹540 crore of new shares and up to ₹180 crore from existing holders.",
+   "beats": "1. A bangle as a monument. 2. One quarter is a different colour, which raises a question. 3. The claim gives the go-ahead and the figure; slides 2 to 4 explain the split.",
+   "alt": "Photograph-style scene of a building-sized gold bangle, one quarter of it emerald enamel, standing upright on a white salt flat under a blue sky.",
+   "art": {
+    "prompt": "Real large-format landscape photograph, vertical 4:5. A single colossal polished yellow-gold Indian bangle, as tall as a building, stands upright like a round gateway on a vast smooth white salt flat, seen nearly front-on, centred in the upper half of the picture with its full circle visible and clear space above it. Exactly one quarter of the ring, the upper right arc, is glossy emerald-green enamel; the other three quarters are plain engraved gold. Clear powder-blue sky, bright midday light, short soft shadow at its foot, low horizon line just above the middle of the picture. The entire lower half is smooth, even, empty, bright white salt with no cracks, no objects and no reflections. No people, no cloth, no text, no letters, no logos.",
+    "ref": [],
+    "size": "1280x1600",
+    "position": "50% 50%"
+   },
+   "label": {
+    "text": "25 December · Midday",
+    "x": 60,
+    "y": 640,
+    "size": 28,
+    "w": 336,
+    "plate": "base"
+   },
+   "claim": {
+    "lines": [
+     "Baanganga Gold",
+     "& Diamond *wins*",
+     "₹720 crore IPO",
+     "go-ahead"
+    ],
+    "x": 60,
+    "y": 712,
+    "w": 740,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text",
+    "plate": "base"
+   },
+   "dek": {
+    "lines": [
+     "IPO buyers could get a chance to own shares",
+     "in the Mumbai jewellery maker."
+    ],
+    "x": 60,
+    "y": 1136,
+    "w": 960,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Surreal large-format landscape photograph",
+     "kept": "One huge, calm object alone in an open landscape",
+     "fresh": "A bangle as architecture, with its enamel quarter carrying the real split of the issue"
+    },
+    "artwork": {
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
+     ],
+     "chose": null,
+     "why": "The wild option needs a picture that holds the 3:1 split of the issue, and no offered artwork does.",
+     "taste": {
+      "from": "20261130-173110-shots-03",
+      "took": "A single oversized form resting in a wide, quiet landscape under daylight"
+     }
+    }
+   },
+   "motion": {
+    "action": "A broad band of sunlight travels slowly around the polished face of the giant bangle and returns to where it began, in one smooth repeating cycle.",
+    "still": "The bangle itself, the horizon, the white salt and all the text fields stay still."
+   },
+   "echo": {
+    "element": "The gold bangle with one emerald quarter",
+    "s3": "Lying open on the salt, its emerald quarter lifted clear: the part existing owners are selling."
+   }
+  }
+ ],
+ "chosen": "a",
+ "why": "Option a says jewellery and 'a chance to own' at phone size, with a human in the frame and one large, simple swing to film. Option c explains the split better, but its meaning only lands after slide 2, and its exact quarter is harder for an image model to get right. Both claims replace the planner's question with what happened, because the house rule asks for the event and a checkable figure."
+}

@@ -1,0 +1,150 @@
+{
+ "rounds": [
+  {
+   "at": "2026-12-26T01:46:36+00:00",
+   "req": "build-20261226-061915-midday-2026-12-25-v4",
+   "attempt": "51878018852.1",
+   "stage": "loop",
+   "fixed": [],
+   "open": [
+    {
+     "id": "s1-animation-other",
+     "slide": 1,
+     "what": "the words sit over the moving part [cover put back: no other cut of the bought clip passes the checks, and it is not filmed again]"
+    }
+   ],
+   "asked": false,
+   "files": {
+    "01.png": "2a639107da3dcbf94c3d1d259d6f110658a084515315a791fa6a76f0ca52c8e2",
+    "02.png": "09990bd32230b0c56e9edcb7f3bdce1ec593a052179e4ea1a4fe64958db0b0da",
+    "03.png": "1267a25bdb1b486dbe392cabddf706a5e54bd7bffc4ad48bfb94f550f5dcc545",
+    "04.png": "c282f9c74adf7cfc1dd96ada01f54a687695a60006524d0a4c1acba770333cbc",
+    "05.png": "46e05c7827b18e3d1008c2b6e739ef2cacfb256b49429d2536422a34294f45f8",
+    "06.png": "f07d4204c376694a86d81e53246211a2a6b15f90976f3a8f4d0fbe0e54cb4306",
+    "07.png": "f3ac32990c32ce88d450e1254c98a75d069520383834c5d604787bb870c26ff7",
+    "08.png": "58537b95feb1e0cda5197368fd083e3a95d018d7d0eea9a7f3e12ac854e2ab42"
+   }
+  },
+  {
+   "at": "2026-12-26T01:49:35+00:00",
+   "req": "build-20261226-061915-midday-2026-12-25-v4",
+   "attempt": "51878018852.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: heading, dek, copy rewritten in the review's own words",
+    "slide 4: heading, dek rewritten in the review's own words",
+    "slide 5: dek, copy rewritten in the review's own words",
+    "slide 6: heading, dek rewritten in the review's own words",
+    "slide 7: dek, copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.png": "2a639107da3dcbf94c3d1d259d6f110658a084515315a791fa6a76f0ca52c8e2",
+    "02.png": "5ad6371df4fa3ab74f2f92e311f312f23586beded7693000ab5cd10bf063fa6a",
+    "03.png": "1267a25bdb1b486dbe392cabddf706a5e54bd7bffc4ad48bfb94f550f5dcc545",
+    "04.png": "4337ae67e2ff4591d5ffd2a7f31c155ed79c74522894473825f14e5b531e69a4",
+    "05.png": "595e4cc350b0e208920c3f89b37a63e28e94698333bc946470430a102c710f0b",
+    "06.png": "11198c116a395bd5ac517a22436c736c00f50e722b06339529b504d5e9d9f675",
+    "07.png": "6e89d1a5a31007fdba061a6cf74dc31994997fc3008680e87d682d52ade80d64",
+    "08.png": "58537b95feb1e0cda5197368fd083e3a95d018d7d0eea9a7f3e12ac854e2ab42"
+   }
+  }
+ ],
+ "counts": {
+  "full": 1,
+  "changed": 1
+ },
+ "decisions": [
+  {
+   "at": "2026-12-26T01:47:23+00:00",
+   "req": "build-20261226-061915-midday-2026-12-25-v4",
+   "attempt": "51878018852.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  },
+  {
+   "at": "2026-12-26T01:49:35+00:00",
+   "req": "build-20261226-061915-midday-2026-12-25-v4",
+   "attempt": "51878018852.1",
+   "action": "changed",
+   "why": "slides 2, 4, 5, 6, 7 changed since the last look; 6, 7 in its own words",
+   "slides": [
+    2,
+    4,
+    5
+   ],
+   "own": [
+    6,
+    7
+   ]
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-26T01:48:40+00:00",
+   "req": "build-20261226-061915-midday-2026-12-25-v4",
+   "attempt": "51878018852.1",
+   "action": "full",
+   "slides": [],
+   "engine": "3fabe317bfaf",
+   "files": {
+    "01.png": "2a639107da3dcbf94c3d1d259d6f110658a084515315a791fa6a76f0ca52c8e2",
+    "02.png": "09990bd32230b0c56e9edcb7f3bdce1ec593a052179e4ea1a4fe64958db0b0da",
+    "03.png": "1267a25bdb1b486dbe392cabddf706a5e54bd7bffc4ad48bfb94f550f5dcc545",
+    "04.png": "c282f9c74adf7cfc1dd96ada01f54a687695a60006524d0a4c1acba770333cbc",
+    "05.png": "46e05c7827b18e3d1008c2b6e739ef2cacfb256b49429d2536422a34294f45f8",
+    "06.png": "f07d4204c376694a86d81e53246211a2a6b15f90976f3a8f4d0fbe0e54cb4306",
+    "07.png": "f3ac32990c32ce88d450e1254c98a75d069520383834c5d604787bb870c26ff7",
+    "08.png": "58537b95feb1e0cda5197368fd083e3a95d018d7d0eea9a7f3e12ac854e2ab42"
+   },
+   "blocking": [
+    {
+     "id": "s2-copy-desk",
+     "slide": 2,
+     "what": "desk: Replace the misleading dek, explain final observations and price band, and stop retelling the cover."
+    },
+    {
+     "id": "s5-copy-desk",
+     "slide": 5,
+     "what": "desk: Use the full company name, drop 'Shareholders see speed', and explain the cash conversion cycle."
+    },
+    {
+     "id": "s4-copy-desk",
+     "slide": 4,
+     "what": "desk: Simplify the headline and remove the day-to-day operations line, which the visible confirmed facts do not support."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-26T01:50:15+00:00",
+   "req": "build-20261226-061915-midday-2026-12-25-v4",
+   "attempt": "51878018852.1",
+   "action": "changed",
+   "slides": [
+    2,
+    4,
+    5
+   ],
+   "engine": "3fabe317bfaf",
+   "files": {
+    "01.png": "2a639107da3dcbf94c3d1d259d6f110658a084515315a791fa6a76f0ca52c8e2",
+    "02.png": "5ad6371df4fa3ab74f2f92e311f312f23586beded7693000ab5cd10bf063fa6a",
+    "03.png": "1267a25bdb1b486dbe392cabddf706a5e54bd7bffc4ad48bfb94f550f5dcc545",
+    "04.png": "4337ae67e2ff4591d5ffd2a7f31c155ed79c74522894473825f14e5b531e69a4",
+    "05.png": "595e4cc350b0e208920c3f89b37a63e28e94698333bc946470430a102c710f0b",
+    "06.png": "11198c116a395bd5ac517a22436c736c00f50e722b06339529b504d5e9d9f675",
+    "07.png": "6e89d1a5a31007fdba061a6cf74dc31994997fc3008680e87d682d52ade80d64",
+    "08.png": "58537b95feb1e0cda5197368fd083e3a95d018d7d0eea9a7f3e12ac854e2ab42"
+   },
+   "blocking": [
+    {
+     "id": "s0-plan-repeat",
+     "slide": null,
+     "what": "up to ₹180 crore is told twice (slides [3, 4]): remove it here and say something new from the slide's facts"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The earring within reach",
+   "idea": "A gold jhumka as big as a temple bell hangs in a clear midday sky. A woman below raises her open palm towards it. The jewellery names the business, and the gap between hand and gold is the chance to own a part of it.",
+   "beats": "1. The giant gold jhumka stops the thumb. 2. The claim gives Sebi, the company and ₹720 crore. 3. The raised palm says 'could own', not 'owns'.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-25-v4-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-25-v4-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The bangle gate",
+   "idea": "A gold bangle the size of a building stands on a white salt flat like a gateway. Three quarters are plain gold and one quarter is emerald enamel, matching up to ₹540 crore of new shares and up to ₹180 crore from existing holders.",
+   "beats": "1. A bangle as a monument. 2. One quarter is a different colour, which raises a question. 3. The claim gives the go-ahead and the figure; slides 2 to 4 explain the split.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-25-v4-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-25-v4-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "Option a says jewellery and 'a chance to own' at phone size, with a human in the frame and one large, simple swing to film. Option c explains the split better, but its meaning only lands after slide 2, and its exact quarter is harder for an image model to get right. Both claims replace the planner's question with what happened, because the house rule asks for the event and a checkable figure."
+}

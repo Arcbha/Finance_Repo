@@ -16,7 +16,7 @@
 
 ## Structure
 
-HOOK: How much could Baanganga Gold & Diamond’s IPO raise?
+HOOK: Sebi clears Baanganga Gold & Diamond’s ₹720 crore IPO
 LOCK-IN (contrast): Sebi’s go-ahead lets the offer proceed without telling IPO buyers what they’ll pay per share.
 BODY 1 — slides 4 — insight: Buying newly issued shares funds the manufacturer; buying existing shares pays the sellers instead.
 REHOOK 1: The sellers get paid only for the shares they sell.

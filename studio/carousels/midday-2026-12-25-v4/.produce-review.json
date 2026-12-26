@@ -1,0 +1,26 @@
+{
+  "step": "review",
+  "status": "failed",
+  "problems": [
+    "  slide 5 · reader: “Its cash conversion cycle, from paying for stock to collecting cash, was 33 days.”: No year or period is given, so I had to guess whether this is FY26 or some earlier time.",
+    "slide 5: ‘Its cash conversion cycle, from paying for stock to collecti’ — No year or period is given, so I had to guess whether this is FY26 or some earlier time.",
+    "slides [3, 4]: up to ₹180 crore told twice"
+  ],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 40.7,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v4/audit.txt": "8e31381b8323e9f1886103dbe321a14538ec4c07981d69fad37ea39079a186a5"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v4/desk.md": "092a752a96a837910bc50eecc675440fac1163b6d28a720fe50896f7ac2106b5",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v4/cold-read.json": "c40f4951a0edc8ed90d818301d7822bd0203690bb3a94babb3508807964547aa"
+  },
+  "at": "2026-12-26T01:50:15+00:00",
+  "req": "build-20261226-061915-midday-2026-12-25-v4",
+  "attempt": "51878018852.1"
+}

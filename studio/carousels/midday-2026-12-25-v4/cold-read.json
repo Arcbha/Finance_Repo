@@ -1,0 +1,158 @@
+{
+  "export": "309d068f84622eb35f7aa79e0d5b2297198dc7c34132a604592beb493ae6ae29",
+  "reader": "sonnet",
+  "at": "2026-12-26T01:50:05+00:00",
+  "what": "Sebi has cleared Mumbai jewellery maker Baanganga Gold & Diamond's IPO of up to ₹720 crore, made up of up to ₹540 crore of new shares and up to ₹180 crore sold by existing shareholders, with the price band still to come.",
+  "why": "The slides don't say why the company is raising money; they only explain that Sebi's final observations let the share sale move ahead.",
+  "soWhat": "I may be able to buy shares once the price band is announced, knowing that only the new-share money goes to the company and that it reported collecting cash faster than its peers.",
+  "score": 4,
+  "confusions": [
+    {
+      "slide": 5,
+      "line": "Its cash conversion cycle, from paying for stock to collecting cash, was 33 days.",
+      "why": "No year or period is given, so I had to guess whether this is FY26 or some earlier time."
+    }
+  ],
+  "repeats": [
+    {
+      "slides": [
+        1,
+        2
+      ],
+      "figure": "₹720 crore",
+      "why": "Slide 1 already gives the IPO size and Sebi's clearance. Slide 2 tells both again, adding only that the price band comes later."
+    },
+    {
+      "slides": [
+        3,
+        4
+      ],
+      "figure": "up to ₹180 crore",
+      "why": "Slide 3 already shows the sellers' amounts (₹120 crore plus ₹60 crore) and says they are paid for the shares they sell. Slide 4 repeats that point, though the contrast with the fresh issue is new."
+    }
+  ],
+  "desk": {
+    "rule": "Full listed names were checked hardest; slide 5's dek shortens the company to 'Baanganga Gold'.",
+    "slide3": "Two hands hold the painted gold crown in a top band, with every line below reading in full.",
+    "figures": [
+      {
+        "slide": 2,
+        "figure": "₹720 crore",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "up to ₹540 crore",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "up to ₹180 crore",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "33 days",
+        "fact": "F09",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "60 days",
+        "fact": "F09",
+        "ok": true
+      }
+    ],
+    "fixes": [],
+    "clearer": [
+      {
+        "slide": 2,
+        "set": {
+          "body": [
+            "The price band will show what each share costs.",
+            "Sebi's final observations, its go-ahead, let the Mumbai jewellery maker proceed with the sale."
+          ]
+        }
+      },
+      {
+        "slide": 4,
+        "set": {
+          "dek": "Shareholders selling existing shares keep their sale money, while new-share money reaches the company."
+        }
+      },
+      {
+        "slide": 5,
+        "set": {
+          "body": [
+            "Its shareholders can track the cash conversion cycle, from paying for stock to collecting cash.",
+            "The CareEdge industry report puts it at 33 days, against a 60-day peer average."
+          ]
+        }
+      }
+    ],
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Figures and names on slides 2, 4 and 5 match confirmed facts, and earlier review points are settled."
+  },
+  "freshness": {
+    "elements": [
+      "oversized painted gold crown hanging from a chain on the cover",
+      "woman in profile reaching up with open palms, foot of cover",
+      "headline and dek on pale text plates over the cover painting",
+      "date kicker line above the cover headline",
+      "headline and body at top over a photo band near the foot",
+      "painted crown held between two hands in a top band",
+      "ruled rows pairing names or labels with large amounts",
+      "photo band across the top over the headline",
+      "headline, grey dek and body text stacked beneath a picture band",
+      "photographic jewellery-making world of hands, storeroom, molten pour and workshop aisle"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "The house layout recurs, but the painted gold crown and jewellery-making pictures make this post distinct."
+  },
+  "recheck": {
+    "slides": [
+      2,
+      4,
+      5
+    ],
+    "own": [
+      6,
+      7
+    ],
+    "first": "224caded10b023d1"
+  },
+  "files": {
+    "01.png": "2a639107da3dcbf94c3d1d259d6f110658a084515315a791fa6a76f0ca52c8e2",
+    "02.png": "5ad6371df4fa3ab74f2f92e311f312f23586beded7693000ab5cd10bf063fa6a",
+    "03.png": "1267a25bdb1b486dbe392cabddf706a5e54bd7bffc4ad48bfb94f550f5dcc545",
+    "04.png": "4337ae67e2ff4591d5ffd2a7f31c155ed79c74522894473825f14e5b531e69a4",
+    "05.png": "595e4cc350b0e208920c3f89b37a63e28e94698333bc946470430a102c710f0b",
+    "06.png": "11198c116a395bd5ac517a22436c736c00f50e722b06339529b504d5e9d9f675",
+    "07.png": "6e89d1a5a31007fdba061a6cf74dc31994997fc3008680e87d682d52ade80d64",
+    "08.png": "58537b95feb1e0cda5197368fd083e3a95d018d7d0eea9a7f3e12ac854e2ab42"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "3d1b71a0901fe329",
+    "3": "1cc4566ce1cea0b3",
+    "4": "e4214f90fa8a73ca",
+    "5": "60c7117c9c2f6238",
+    "6": "aa640277f793a8a5",
+    "7": "092864e4e9b0cb6a",
+    "8": "401b8adfb7c184fe"
+  },
+  "facts": {
+    "F01": "67914eabc9412259",
+    "F02": "858ee6578a603e70",
+    "F03": "4453ccbffd3da54d",
+    "F06": "0399d98a9be93ff1",
+    "F09": "bf797d5ab9924250",
+    "F10": "e9147b4d51fd086a"
+  },
+  "rules": 1
+}
