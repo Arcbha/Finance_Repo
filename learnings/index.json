@@ -2,10 +2,10 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 1,
-  "ADAPTED": 5,
+  "ADAPTED": 4,
   "CLOSED": 57,
   "DEFERRED": 9,
-  "IMPLEMENTED": 2,
+  "IMPLEMENTED": 3,
   "REVIEWED": 7,
   "SUBMITTED": 3,
   "WITHDRAWN": 1
@@ -3199,15 +3199,17 @@
    "title": "A price that moved \"to\" a level can be told the wrong way round",
    "area": "engine/clause_check.py (ways)",
    "priority": "P0",
-   "status": "ADAPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ADAPTED",
    "reason": "Reproduced; our own version in PR 766",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    766
+   ],
+   "outcome": "Offline only",
    "related": null,
    "submitted_at": "2026-12-26T10:31:17+00:00",
-   "updated_at": "2026-12-26T10:41:59+00:00",
+   "updated_at": "2026-12-26T10:54:55+00:00",
    "revision": 1,
    "key": "2d54dfa0585f9f66",
    "files": {
@@ -3232,6 +3234,11 @@
     {
      "status": "ADAPTED",
      "at": "2026-12-26T10:41:59+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T10:54:55+00:00",
      "by": "account-1"
     }
    ]

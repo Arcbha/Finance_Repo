@@ -16,6 +16,16 @@
    "finding_commit": "507817c1b3f0326a656edb1b17dcf317c506e1ba",
    "reproduced": "as tests on the finding's own lines",
    "overlap": "extends E-522"
+  },
+  {
+   "at": "2026-12-26T10:54:55+00:00",
+   "status": "IMPLEMENTED",
+   "key": "2d54dfa0585f9f66",
+   "reason": "Merged in our own version",
+   "finding_commit": "6a240b29283229caa9fdefe7540c0f97cba7be07",
+   "pr": "766",
+   "commit": "c831bb7b1f655ee72dfba99d393924616850ad5c",
+   "outcome": "Offline only"
   }
  ]
 }
