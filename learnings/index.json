@@ -1,12 +1,11 @@
 {
  "schema": 1,
  "totals": {
-  "CLOSED": 91,
+  "CLOSED": 92,
   "DEFERRED": 10,
   "REJECTED": 3,
   "REVIEWED": 5,
   "SUBMITTED": 3,
-  "VERIFIED": 1,
   "WITHDRAWN": 3
  },
  "findings": [
@@ -2659,8 +2658,8 @@
    "title": "A bought clip lifts a floating thing out of the water, and a stray piece in a bought picture cannot be painted out",
    "area": "engine/soft_motion.py, engine/still_cover.py, engine/seedream.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Taken with one correction: a balloon that floats stays cloth, and what floats down, up or away is not on water. Bangle loop and cleaned pictures looked at here; merging as PR 791",
    "prs": [
@@ -2669,7 +2668,7 @@
    "outcome": "Free loop and cleaned pictures looked at here; no paid review has seen them yet",
    "related": null,
    "submitted_at": "2026-12-26T19:41:04+00:00",
-   "updated_at": "2026-12-26T20:04:23+00:00",
+   "updated_at": "2026-12-26T20:07:46+00:00",
    "revision": 1,
    "key": "7484b8cdfd144004",
    "files": {
@@ -2701,6 +2700,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T20:04:23+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T20:07:46+00:00",
+     "by": "account-1"
     }
    ]
   },
