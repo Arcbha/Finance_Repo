@@ -315,6 +315,15 @@ def test_cover_and_slide_words_share_the_one_call(cover):
     assert json.loads((cover.p / "poster.json").read_text())["motion"] == {"action": "pages turn", "still": "the desk"}
 
 
+def test_a_cover_line_the_desk_asked_to_replace_counts_as_replaced(cover):
+    # gold loans, 27 December: the desk's own new line was set three times and refused three times as "still has the old words" (E-588)
+    read(cover, desk={"verdict": "FIX", "voice": "PASS", "figures": [], "fixes": [{"slide": 1, "change": 'Replace the dek with: "Old owners hold less of it."'}]})
+    cover.answer = {"1": {"set": {"dek": ["Old owners hold less of it."]}}}
+    got = rr.after_failure(SLUG, "review")
+    assert got["retry"] and not got["left"] and len(cover.asked) <= 1
+    assert words(cover)[0]["dek"] == "Old owners hold less of it."
+
+
 @pytest.mark.parametrize("patch", [
     {"claim": ["Capri Global *raises*", "₹4,500 crore"]}, {"claim": ["Capri Global *raises*", "new money"]},      # figures stay
     {"dek": ["Old owners of the lender now hold a smaller part."]}, {"dek": ["Old owners of the lender", "now hold less of it."]},   # it must fit

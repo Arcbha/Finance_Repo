@@ -3971,3 +3971,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: `repair_round.cover_patch` compares faults with their figures blanked out, and handed that blanked text to the second try. The third, short try knew "too many words on the slide" but not "a long dek sentence".
 - Rule: a refusal is told with its real figures, and a sentence that is too long gets the short try as well.
 - Check: engine/test_repair_round.py.
+
+## E-588 · 2026-12-27 · A repaired cover line was called "still the old words"
+- Symptom: evening-2026-12-26-v2: the desk asked to replace the cover's second line. All three answers set the desk's own new line, all three were refused as "the dek still has the old words", and the finished post ended needs-repair with the new line already on its cover.
+- Cause: `repair_round.untouched` compared slide 1 of carousel.json, which gets the cover's words only when the cover is drawn again.
+- Rule: a cover answer is compared with the cover's own option (`words_now`).
+- Check: engine/test_repair_round.py.
