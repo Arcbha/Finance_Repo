@@ -1,11 +1,14 @@
 {
- "slug": "midday-2026-12-24-v3",
- "kind": "midday",
- "note": "Editor's story link: https://economictimes.indiatimes.com/markets/ipos/fpos/bengaluru-based-scripbox-wealth-managers-confidentially-files-ipo-papers-with-sebi/articleshow/137004458.cms",
- "by": "chat",
- "controller_test": true,
- "controller_redo": "loop",
- "added": "2026-12-26T08:26:10+05:30",
- "status": "pending",
- "why": "Only the cover clip was open: its brief said 'lemon field' and the clip drew lemons (E-484); the wrong 'seen before' match is gone (E-485). Rehearsed PASS."
+  "slug": "midday-2026-12-24-v3",
+  "kind": "midday",
+  "note": "Editor's story link: https://economictimes.indiatimes.com/markets/ipos/fpos/bengaluru-based-scripbox-wealth-managers-confidentially-files-ipo-papers-with-sebi/articleshow/137004458.cms",
+  "by": "chat",
+  "controller_test": true,
+  "controller_redo": "loop",
+  "added": "2026-12-26T08:26:10+05:30",
+  "status": "running",
+  "why": "Only the cover clip was open: its brief said 'lemon field' and the clip drew lemons (E-484); the wrong 'seen before' match is gone (E-485). Rehearsed PASS.",
+  "started": "2026-12-26T08:56:31+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
