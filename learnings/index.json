@@ -5,8 +5,8 @@
   "ADAPTED": 6,
   "CLOSED": 51,
   "DEFERRED": 6,
-  "REVIEWED": 9,
-  "SUBMITTED": 4,
+  "REVIEWED": 10,
+  "SUBMITTED": 3,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2647,7 +2647,7 @@
    "title": "A cover call that broke in the role server ended the build as an unreadable answer",
    "area": "engine/studio_role.py (handle, call_role_server)",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -2655,7 +2655,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T10:07:23+00:00",
-   "updated_at": "2026-12-26T10:07:23+00:00",
+   "updated_at": "2026-12-26T10:12:51+00:00",
    "revision": 1,
    "key": "cf11d28aa61e837a",
    "files": {
@@ -2668,6 +2668,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T10:07:23+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-26T10:12:51+00:00",
+     "by": "account-1"
     }
    ]
   },

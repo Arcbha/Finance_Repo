@@ -1,0 +1,13 @@
+{
+ "finding": "A2-20261226-a-cover-call-that-broke-in-the-role-server-ended-the-build-a",
+ "history": [
+  {
+   "at": "2026-12-26T10:12:51+00:00",
+   "status": "REVIEWED",
+   "key": "cf11d28aa61e837a",
+   "reason": "Sent to the thread: Cut midday and evening post costs v2",
+   "finding_commit": "ebc95df8c415bf65e6ea9c45132842279b35b311",
+   "overlap": "PR 763 (E-509) already answers with an error and its retry time"
+  }
+ ]
+}
