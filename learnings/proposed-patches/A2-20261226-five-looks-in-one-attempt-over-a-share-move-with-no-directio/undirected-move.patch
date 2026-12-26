@@ -1,0 +1,53 @@
+diff --git a/engine/fact_pack.py b/engine/fact_pack.py
+index ffbbbbf8..b4ec0299 100644
+--- a/engine/fact_pack.py
++++ b/engine/fact_pack.py
+@@ -531,6 +531,18 @@ NOT_NAMES = {"The", "This", "That", "These", "Those", "After", "Before", "Follow
+              "With", "From", "Over", "Under", "Chairman", "Shares", "Company", "How", "What", "Why", "When", "Who", "Chief", "Ltd", "Limited"}
+ 
+ 
++UNDIRECTED = re.compile(r"(?i)\b(closed|ended|settled|finished|opened|traded|trading)( the (?:day|session|week))? (?:(?:by|about|around|nearly|over) )?"
++                        r"\d[\d.]*(?:%| per ?cent) (?=(?:at|to|on)\b)")
++WAY = re.compile(r"(?i)\b(?:up|down|higher|lower|rose|ris\w+|fell|fall\w*|gain\w*|loss\w*|lost|losing|jump\w*|slid\w*|slip\w*|drop\w*|declin\w*|surg\w*"
++                 r"|climb\w*|rall\w*|above|below|premium|discount|green|red|plus|minus|advanc\w*|shed|tumbl\w*|plung\w*)\b|[+−-]\s?\d")
++
++
++def without_blind_move(text):
++    """"shares closed 0.61% at ₹308.40" goes on as "shares closed at ₹308.40": the article left out up or down, so no rewording can tell
++    the reader which. midday-2026-12-26-v7 bought five looks in one attempt with that question open in each"""
++    return text if WAY.search(text or "") else UNDIRECTED.sub(lambda m: f"{m[1]}{m[2] or ''} ", text or "")
++
++
+ def content(text):
+     return set(re.findall(r"[a-z]{4,}", DATE.sub(" ", text).lower())) - set(WEEK)
+ 
+@@ -694,7 +706,7 @@ def check(facts, texts, single_source=False, dates=False):
+     texts = independent_sources(texts)
+     out = []
+     for f in facts:
+-        f = {**f, "text": fig_meaning.rupees(f.get("text"))}
++        f = {**f, "text": without_blind_move(fig_meaning.rupees(f.get("text")))}
+         # "agreed on 20 December 2026" when the article only came out that day: a deal keeps no date its article does not give (E-316)
+         if claims.DEAL.search(f["text"] or "") and (home := next((texts[s] for s in f.get("sources") or [] if s in texts), "")):
+             f["text"] = without_own_day(f["text"], home)
+diff --git a/engine/test_assurance.py b/engine/test_assurance.py
+index ebfa3ed9..949bbb66 100644
+--- a/engine/test_assurance.py
++++ b/engine/test_assurance.py
+@@ -357,3 +357,16 @@ def test_a_price_beside_its_move_may_go():
+     assert body("The stock ended up 15.6% at ₹279 on Monday, its biggest gain since listing.") == "The stock ended up 15.6% on Monday, its biggest gain since listing."
+     for line in ("The company sold new shares at ₹279 to large funds.", "Each holder was paid at ₹279 a share in cash."):
+         assert body(line) == line
++
++
++def test_a_move_without_its_direction_stays_off_the_slides():
++    """"shares closed 0.61% at ₹308.40", as the article printed it, left a question no rewording could answer (midday-2026-12-26-v7)"""
++    import fact_pack
++    page = "# Bank\n2026-12-26T14:40:15+05:30\n\nBank shares closed 0.61% at ₹308.40 per share on NSE on Thursday, December 24. Shares of the rival ended 2% at ₹90."
++    ask = lambda text: fact_pack.check([{"id": "F01", "text": text, "sources": ["S01"]}], {"S01": page}, True, True)[0]  # noqa: E731
++    row = ask("Bank shares closed 0.61% at ₹308.40 per share on NSE on Thursday, December 24.")
++    assert (row["text"], row["status"]) == ("Bank shares closed at ₹308.40 per share on NSE on Thursday, December 24.", "OK")
++    for x in ("Shares closed 0.61% lower at ₹308.40.", "Shares fell and closed 0.61% at ₹308.40.", "Shares ended the day up 2% at ₹90.",
++              "The stake ended at 12% on Friday.", "The bond traded at 7% on Friday.", "Shares closed −0.61% at ₹308.40."):
++        assert fact_pack.without_blind_move(x) == x
++    assert fact_pack.without_blind_move("Shares ended the week about 2 per cent at ₹90.") == "Shares ended the week at ₹90."

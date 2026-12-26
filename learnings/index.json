@@ -7,7 +7,7 @@
   "DEFERRED": 9,
   "REOPENED": 1,
   "REVIEWED": 9,
-  "SUBMITTED": 4,
+  "SUBMITTED": 5,
   "VERIFIED": 4,
   "WITHDRAWN": 1
  },
@@ -3496,6 +3496,39 @@
     {
      "status": "SUBMITTED",
      "at": "2026-12-26T10:57:48+00:00",
+     "by": "account-2"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-five-looks-in-one-attempt-over-a-share-move-with-no-directio",
+   "title": "Five looks in one attempt over a share move with no direction",
+   "area": "engine/fact_pack.py",
+   "priority": "P2",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": "A2-20261226-urgent-the-running-karur-vysya-post-tells-last-year-s-low-as",
+   "submitted_at": "2026-12-26T11:18:07+00:00",
+   "updated_at": "2026-12-26T11:18:07+00:00",
+   "revision": 1,
+   "key": "8b3af9c6778cafe7",
+   "files": {
+    "patches": [
+     "proposed-patches/A2-20261226-five-looks-in-one-attempt-over-a-share-move-with-no-directio/undirected-move.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-five-looks-in-one-attempt-over-a-share-move-with-no-directio/scan_moves.py",
+     "benchmarks/A2-20261226-five-looks-in-one-attempt-over-a-share-move-with-no-directio/stuck_slides.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T11:18:07+00:00",
      "by": "account-2"
     }
    ]
