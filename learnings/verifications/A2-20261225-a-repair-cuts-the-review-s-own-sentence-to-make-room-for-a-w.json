@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-a-repair-cuts-the-review-s-own-sentence-to-make-room-for-a-w",
+ "history": [
+  {
+   "at": "2026-12-26T01:00:18+00:00",
+   "status": "VERIFIED",
+   "main_commit": "022ffb361ad9d0d7a4825b69d554ba8741696df6",
+   "reason": "Actual saved slide 4 of postmarket-2026-12-16-v2 as it stood before the bad repair, given the review's line again: the slide now prints both sentences ('... repaid in 2036. Higher yields mean lower prices.'), keeps its whole body with oil and US yields, and has no open copy fault. So the risk I added to the record does not appear. Live outcome: the post passed its next paid look on 26 December 04:51 IST (11,955 tokens) and is ready, after 9 attempts and about 168,000 tokens in its ledger. Saving per case is an estimate, about one look of 10,000 tokens.",
+   "after": 3
+  }
+ ]
+}
