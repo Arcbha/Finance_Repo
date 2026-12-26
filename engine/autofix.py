@@ -111,6 +111,22 @@ def best_ink(pixels, pool):
     return best, near, score
 
 
+def lower_cover(slug):
+    """the cover's page built again with its picture below the wordmark, when that is what fails and there is room. E-519 does
+    it where a cover is first set; a post whose cover stood already went straight to the render and stopped there (midday-2026-12-25-v2)
+    → was it moved?"""
+    import cover_build
+    d = ROOT / "studio/posters" / f"{slug}-cover"
+    if not ((d / "cover-spec.json").is_file() and (d / "poster.json").is_file() and (d / "poster.html").is_file()):
+        return False
+    pick = json.loads((d / "poster.json").read_text()).get("chosenOption")
+    was = (d / "poster.html").read_text()
+    if not pick or not cover_build.can_lower(slug, pick):
+        return False
+    r = subprocess.run([sys.executable, str(ROOT / "engine/cover_build.py"), "finish", slug, pick, "--force"], cwd=ROOT, capture_output=True, text=True)
+    return r.returncode == 0 and (d / "poster.html").read_text() != was
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("slug")
@@ -141,6 +157,12 @@ def main():
             if top is None:
                 continue
             wm, wm_bg, score = best_ink(top, pool)
+            if n == 1 and lower_cover(a.slug):                       # no ink reads on a head: the picture goes down, the ink is chosen on it
+                done.append("slide 1: the picture stood under the wordmark, moved down")
+                S[:] = json.loads(cj.read_text())["slides"]
+                s = S[0]
+                top, foot = around(d, n, REGIONS["wm"]), around(d, n, REGIONS["swipe"])
+                wm, wm_bg, score = best_ink(top, pool)
             sw, sw_bg, seen = best_ink(foot, pool) if foot is not None else (wm, wm_bg, 0)
             if n == 1 and foot is not None and seen < 3.2:           # no ink reads on a busy foot, and a box there is refused (E-092): the
                 s["swipe"] = False                                # picture goes without the cue (E-399)

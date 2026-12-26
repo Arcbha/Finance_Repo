@@ -3794,3 +3794,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: the check held every post against every other one, whoever wrote first.
 - Rule: the later writer yields. A post keeps the lines it already holds against posts planned after its own plan. A line written now is held against everybody, and so is a post without a plan row.
 - Check: engine/test_plan_false_refusals.py. Of 34 saved posts with a plan row, only this one changes from refused to free. midday-2026-12-26-v5 still needs a fresh last line.
+
+## E-555 · 2026-12-26 · A cover that was already set kept its picture under the wordmark
+- Symptom: midday-2026-12-25-v2 still stopped at the render on "Header contrast (pixels)" for slide 1 after E-519.
+- Cause: E-519 moves the picture only where a cover is first set. For a cover already set, autofix.py only chose another ink, and none reads on a dark head.
+- Rule: for that failure on slide 1, code sets the chosen cover again with E-519's own rule when it would move the picture, then chooses the ink. A cover filmed as it is, or already lower, stays.
+- Check: engine/test_lower_set_cover.py.
