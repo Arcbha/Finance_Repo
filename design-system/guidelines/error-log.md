@@ -3211,3 +3211,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: PhonePe's second attempt (evening-2026-12-24-v2) stopped before its pictures: "numbers outside fact ['2027']", although a confirmed fact dates the listing to early 2027. Six headlines said "PhonePe's fintech business" for PhonePe.
 - Rule: a year in the cover's words brings the confirmed fact that holds it (`cover_build.hold_facts`); a year no fact holds stays an error. "X's … business" in three or more lines, used by no fact, is X (`claims.not_roundabout`); a real part of a company stays.
 - Check: engine/test_described_once.py.
+
+## E-436 · 2026-12-26 · A line gave the company's revenue to its shareholders
+- Symptom: PhonePe's draft slide 3 said "Its shareholders got ₹4,889 crore in reported revenue". Nobody was paid it; the line had to name its readers. Found in a free rehearsal, before any review.
+- Rule: "<owners> got ₹X in revenue / sales / profit" becomes "The company reported ₹X in …" by code (`claims.companys_own`). Dividends, buyback and sale money stay with the people who get them.
+- Check: engine/test_companys_own.py.
