@@ -1,10 +1,13 @@
 {
- "slug": "midday-2026-12-24-v2",
- "kind": "midday",
- "note": "Editor's story link: https://www.livemint.com/market/stock-market-news/bosch-shares-crash-6-after-bonus-shares-stock-split-record-date-opportunity-to-buy-or-wait-for-more-correction-11798085332663.html",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-26T08:26:13+05:30",
- "status": "pending",
- "why": "Reserve R6, past story with its own date: Bosch bonus and split. First attempt."
+  "slug": "midday-2026-12-24-v2",
+  "kind": "midday",
+  "note": "Editor's story link: https://www.livemint.com/market/stock-market-news/bosch-shares-crash-6-after-bonus-shares-stock-split-record-date-opportunity-to-buy-or-wait-for-more-correction-11798085332663.html",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-26T08:26:13+05:30",
+  "status": "running",
+  "why": "Reserve R6, past story with its own date: Bosch bonus and split. First attempt.",
+  "started": "2026-12-26T09:29:52+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
