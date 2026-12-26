@@ -1850,6 +1850,36 @@
    "cause": "slide 1: ‘EU pledges steadier access’ — The headline does not say access to what or for whom, or steadier than what; I had to gues; slide 2: ‘Indian IT and professional services firms get a promise of",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261227-013642-evening-2026-12-24-v4",
+   "slug": "evening-2026-12-24-v4",
+   "at": "2026-12-27T01:57:02+05:30",
+   "stage": "review",
+   "commit": "913329599de0c2de37057f9c1bab3c376c91df49",
+   "cause": "1 finding(s), by slide → studio/carousels/evening-2026-12-24-v4/review.json; slide 7 · repeat: paying extra told on slides [7, 7]: \"They pay extra over the current rate.\" says again what \"can fix th",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261227-013643-midday-2026-12-25-v2",
+   "slug": "midday-2026-12-25-v2",
+   "at": "2026-12-27T02:08:54+05:30",
+   "stage": "review",
+   "commit": "9ae48b937c1942080c814b9bcfc18f6b90f5ede7",
+   "cause": "rt quarter needs a reread. Print the set words. picture: slide 5: seen in recent posts: do not show hanging exchange bell in a trading hall; show A new company nameplate being unwrapped beside an office entrance. picture: slide 7: seen in recent posts: do not show pale modern institutional building facade in a top band; show Close view of hands sealing a marked-up draft into a large envelope.",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261227-024323-evening-2026-12-26-v2",
+   "slug": "evening-2026-12-26-v2",
+   "at": "2026-12-27T03:02:39+05:30",
+   "stage": "review",
+   "commit": "a0fee2d65231070077d096c495f22c9687f701fc",
+   "cause": "t confused with slide 2's 61% gold loan book growth. [repair refused: adds: slide #: a dek sentence of # words (≤ #: a child reads it in one breath)] copy: slide 1: desk: Dek: state plainly that gold prices have fallen, and that the relief under discussion covers gold loan lenders and borrowers. [repair refused: adds: slide #: a dek sentence of # words (≤ #: a child reads it in one breath)]",
+   "outage": false,
+   "testable": true
   }
  ]
 }
