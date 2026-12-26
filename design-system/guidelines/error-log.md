@@ -2780,6 +2780,11 @@ look A was all that was left.
 - Rule: `engine/clip_invention.py` compares the take as bought (assets/seedance/loop.mp4) with loop-plate.png, both without our words: colours the picture has nowhere, drawing where it was empty, and five-letter words read alike in the same place in two frames. The loop prints it and saves it in loop.json `invents`; it reports and stops nothing until measured on new takes. From Account 2's finding A2-20261225-a-bought-cover-clip-can-invent-lettering-and-scenery-that-no, written anew (frames picked by ffmpeg: OpenCV's seek and upscale lost the lettering).
 - Check: engine/test_clip_invention.py. On the 35 saved takes: Pernod named for both, 34 clean (nearest: 5.4 % new colour against 8 %).
 
+## E-423 · 2026-12-26 · Two false refusals bought a second Opus cover request
+- Symptom: Bosch "rebounds to ₹3,000, still down over 6%" refused as an unconfirmed "₹3,000,"; Scripbox "privately files to go public" refused as telling no event. About 9,000 tokens each (Account 2 finding A2-20261226-two-false-refusals…).
+- Cause: cover_build.FIG and poster.NUM let a figure end in a comma; creative_director.CHANGE had no filing, agreeing, appointing or reversing.
+- Rule: a figure ends in a digit in both files (kept equal by test); EVENT_VERB holds verb forms only. Test: engine/test_cover_false_refusals.py.
+
 ## E-421 · 2026-12-26 · A test story whose page was too thin spent an attempt to stop at facts
 - Symptom: midday-2026-12-25-v6 (queue Q3, consumer goods in 2027) ran and stopped at facts: its Mint page gave 65 words and no figure. One attempt and five minutes of the build slot spent on a story nobody could build.
 - Cause: a queued story's page was first read inside the build, so a thin page was found only after the attempt had begun.

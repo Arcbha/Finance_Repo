@@ -1181,7 +1181,7 @@ def cmd_loop(slug, seconds=4.0, fps=25, free_ok=True):
 
 
 # ---------------------------------------------------------------- audit
-NUM = re.compile(r"[+−-]?[₹$€]\s?\d[\d,]*(?:\.\d+)?\s?(?:Cr|cr|crore|lakh|bn|B|M|k|T)?|[+−-]?\d[\d,]*(?:\.\d+)?\s?%|\d+[\d,]*\.\d+")
+NUM = re.compile(r"[+−-]?[₹$€]\s?\d(?:[\d,]*\d)?(?:\.\d+)?\s?(?:Cr|cr|crore|lakh|bn|B|M|k|T)?|[+−-]?\d(?:[\d,]*\d)?(?:\.\d+)?\s?%|\d+[\d,]*\.\d+")
 
 
 def registry():
