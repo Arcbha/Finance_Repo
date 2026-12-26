@@ -3931,3 +3931,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: a bought slide picture is known by its hash alone, so the house rule for marks and stray objects (clean a copy, keep the original) had no way through.
 - Rule: a cleaned picture is a verified source when its record says what was painted out and the picture as it was bought stands beside it as `<name>-bought.png`. Without either it is refused as before. A picture is cleaned before its loop is made, never after.
 - Check: engine/test_retouched_picture.py.
+## E-579 · 2026-12-27 · A rehearsal stopped on a finding that a hand edit had answered
+- Symptom: evening-2026-12-26-v3, slides 1, 2 and 6 rewritten after the review. The free rehearsal saw only slide 1 as changed and stopped on slide 6's old finding.
+- Cause: `rehearse.same_machine` renders the post once to give the saved look this container's file hashes. It rendered the edited slides, so they counted as the ones the look had seen.
+- Rule: that render uses the files as they stood at the last saved look; the edits come back before the first stage.
+- Check: engine/test_rehearse_redo.py.

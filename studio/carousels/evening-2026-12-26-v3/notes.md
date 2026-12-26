@@ -15,7 +15,7 @@
 
 ## Structure
 
-HOOK: EU pledges steadier access across 144 service subsectors
+HOOK: EU pledges steadier access for Indian service firms
 LOCK-IN (contrast): Indian IT and professional services firms get a promise of more predictable access.
 BODY 1 — slides 3, 4 — insight: Signing sets out the terms; it does not remove import taxes straight away.
 REHOOK 1: This starts once the agreement takes effect.

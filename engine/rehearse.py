@@ -627,9 +627,21 @@ def file_sets(x):
     return [y for v in x for y in file_sets(v)] if isinstance(x, list) else []
 
 
+def edited_since(sb, slug):
+    """(the commit of the post's last saved look, the files of the post and its cover that hand edits changed after it), or (None, [])"""
+    d, cover = f"studio/carousels/{slug}", f"studio/posters/{slug}-cover"
+    look = git("log", "-1", "--format=%H", "--", f"{d}/cold-read.json", cwd=sb).stdout.strip()
+    if not look:
+        return None, []
+    got = git("diff", "--name-only", "--diff-filter=M", look, "HEAD", "--", d, cover, cwd=sb).stdout.split()
+    return look, [x for x in got if not Path(x).name.startswith(".")]
+
+
 def same_machine(sb, slug, env):
     """this container's fonts and browser give every slide other bytes than GitHub's, so the saved look seemed to be of other slides:
-    the post is rendered once as it stands and the saved records take these files' hashes in place of GitHub's"""
+    the post is rendered once as the look saw it and the saved records take these files' hashes in place of GitHub's. Rendered with later
+    hand edits in it, an edited slide counted as the one the look had seen: "changed" never reached it, and its answered finding stopped the
+    rehearsal where the real build goes on (evening-2026-12-26-v3, E-579)"""
     import recheck
     d = sb / "studio/carousels" / slug
     import cold_read
@@ -637,8 +649,13 @@ def same_machine(sb, slug, env):
         return
     now = lambda: {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in cold_read.exports(d)}  # noqa: E731
     old = now()
+    look, edited = edited_since(sb, slug)
+    if edited:
+        git("checkout", look, "--", *edited, cwd=sb)
     subprocess.run([sys.executable, "engine/carousel.py", slug], cwd=sb, env=env, capture_output=True)
     new = now()
+    if edited:
+        git("checkout", "HEAD", "--", *edited, cwd=sb)
     if not old or old.keys() != new.keys():
         return
     records = [d / x for x in ("cold-read.json", ".post-state.json", ".repair-round.json")]
