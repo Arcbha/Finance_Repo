@@ -3299,6 +3299,11 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: a cover refused only for contrast on a lent picture is drawn again on others, at most three times.
 - Check: engine/test_dry_run_picture.py.
 
+## E-527 · 2026-12-26 · The recovery figure rose because the list grew
+- Symptom: "21 of 104" became "43 of 156" in a day; on the first 104 builds alone it went from 21 to 22. Found by Account 2.
+- Rule: the card also gives the figures of those first 104 builds, the same ones every time.
+- Check: engine/test_replay_history.py.
+
 ## E-402 · 2026-12-26 · The reader and the desk asked for opposite things
 - Symptom: on slide 4 of postmarket-2026-12-16-v2 the reader stopped at "Oil and US bond yields rebounded", code dropped the line, the desk asked for it back, and the next look began again: seven attempts. The review's "Its price falls when yields rise" was refused as no explanation of a yield, though the reader had asked for exactly that.
 - Rule: a point the desk once refused the slide for lacking is never dropped for failing the reader; the review's new wording of it is printed. A yield is explained by what it does to the price in the order "price falls when yields rise"; the bare "Yields rise when prices fall" is not enough.
