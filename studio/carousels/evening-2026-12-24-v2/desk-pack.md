@@ -10,7 +10,7 @@ A background or compare line under a fact stands in the fact's own article: a sl
   background: PhonePe is an IPO-bound Indian fintech firm; H1FY27 is April-September 2026.
 - F03: | F03 | PhonePe's gross margin rose to ₹3,781 crore in H1FY27 from ₹2,828 crore. | Investors analysing PhonePe's profitability | S01 | — | OK |
   background: PhonePe is an IPO-bound Indian fintech firm; H1FY27 is April-September 2026; The share of lending services nearly doubled
-- F04: | F04 | PhonePe's share of lending services nearly doubled to 18.45% in H1FY27 from 9.49%. | Investors assessing PhonePe's business mix | S01 | — | OK |
+- F04: | F04 | Lending services' share of PhonePe's revenue nearly doubled to 18.45% in H1FY27 from 9.49%. | Investors assessing PhonePe's business mix | S01 | — | OK |
   background: PhonePe is an IPO-bound Indian fintech firm; H1FY27 is April-September 2026.
 - F05: | F05 | PhonePe filed an addendum-cum-corrigendum to its existing UDRHP-I on December 8, 2026, including revised financial information. | IPO investors | S01 | — | OK |
   why: The company included its September 2026 half-year results.

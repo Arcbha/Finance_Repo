@@ -1,4 +1,5 @@
 """a repair keeps both halves of a comparison and the sentence an "it" leans on (E-457); a cover picture stands clear of its words (E-458)"""
+import json
 import sys
 from pathlib import Path
 
@@ -106,3 +107,14 @@ def test_a_question_no_wording_can_answer_replaces_the_line_at_once(tmp_path, mo
     monkeypatch.setattr(rr, "fact_rows", lambda s, pack: [s["fact"]])
     assert "Do not explain it again" in asked(LENDING)[0]["what"]
     assert "Do not explain" not in asked("Lending services' share of revenue nearly doubled to 18.45% from 9.49%.")[0]["what"]
+
+
+def test_slide_three_never_gets_the_strip_layout():
+    """the cover's object comes back whole there (evening-2026-12-24-v2, E-460)"""
+    import slide_fields
+    slides = [{"type": "cover", "layout": "full-bleed-caption"}] + [{"block": "para", "picture": {"kind": "literal"}} for _ in range(6)] + [{"type": "end"}]
+    for first in ("stack-top-left", "split-vertical", "inset-zoom", "stack-bottom"):
+        made = json.loads(json.dumps(slides))
+        made[1]["layout"] = first
+        slide_fields.fill_layouts("midday-2099-01-05", made)
+        assert made[2]["layout"] not in ("statement", first)
