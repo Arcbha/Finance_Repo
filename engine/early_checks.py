@@ -81,13 +81,15 @@ def words(slides, slug=""):
 
 
 HOUSE = ("House design, never a repeat or a confusion: the follow line on slide 3 and on the last slide, and a cover that previews "
-         "one story's figure. The slides between are separate stories of one morning, so a new story needs no link to the one before.")
+         "what one inner slide tells. A follow line whose own words made no sense to you still counts.")
+ROUNDUP = " The slides between are separate stories of one morning, so a new story needs no link to the one before."
 
 
 def reader(text, slug):
-    """the fresh reader's brief, told what the house rules ask for: three of five paid reviews reported them as faults"""
+    """the fresh reader's brief, told what the house rules ask for: three of five paid reviews reported them as faults, and then 12 of 23,
+    because midday and evening posts and every second look were never told (E-469)"""
     line = "\nBe strict and literal:"
-    return text.replace(line, "\n" + HOUSE + line, 1) if roundup(slug) else text
+    return text.replace(line, "\n" + HOUSE + (ROUNDUP if roundup(slug) else "") + line, 1) if on(slug) else text
 
 
 def plan_text(notes, slug=""):

@@ -97,7 +97,8 @@ Rules (the engine checks every one; a failure costs a repair call):
 - Every slide's words together (heading + dek + body) fit its cap: 50 on slides 2 and 3 and on a BODY slide, 38 on any other. With 3-5 items, keep
   each item short (≤ 7 words) and the dek one sentence.
 - Capitals only for real acronyms (NSE, RBI, FTSE…). No emoji, no exclamation marks.
-- Both follow lines are this post's own words (never "Follow X for such insights"); they name what the reader gets next. The last
+- Both follow lines are this post's own words (never "Follow X for such insights"); they name what the reader gets next. Slide 3's names
+  only things slides 1-3 have told: "for how aircraft orders become sales" before any order was mentioned lost the reader. The last
   slide prints follow.last and that slide's own dek (one sentence, no figures), ≤ 24 words together: one of them says "Follow The
   Rupee Magazine", and they share a real word with the story slides.
 - Picks: the 4-5 notes keys a trader/investor needs today, balanced across the format; drop what is stale or single-source.
