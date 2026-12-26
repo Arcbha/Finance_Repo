@@ -1440,6 +1440,66 @@
    "cause": "slide 3 · desk: Reframe the picture so the clerk's whole head shows; the top edge currently cuts off his forehead.; slides [2, 3]: Panel will recommend pay and pensions told twice; desk: slide 3: Re",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-080242-midday-2026-12-25-v4",
+   "slug": "midday-2026-12-25-v4",
+   "at": "2026-12-26T08:38:03+05:30",
+   "stage": "review",
+   "commit": "e3d0acb73d1de415da4d437e5f9064dff991966c",
+   "cause": "Review: repair · slides 1, 2, 5 changed, but 1 finding(s) of the last look are still open; up to ₹180 crore is told twice (slides [3, 4]): remove it here and say something new from the slide's facts repair failed left: plan: up to ₹180 crore is told twice (slides [3, 4]): remove it here and say something new from the slide's facts",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-080243-evening-2026-12-24-v2",
+   "slug": "evening-2026-12-24-v2",
+   "at": "2026-12-26T08:52:43+05:30",
+   "stage": "review",
+   "commit": "e9e4d6ef8df85f83cb3cc4af49c43e2fc7121bf9",
+   "cause": "slide 3: ‘[Picture: close-up of a hand holding a phone filled with a r’ — The large phone in the picture shows no app, payment or text, only a red shape that looks ; desk: slide 3: Name shareholders i",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-082611-evening-2026-12-24-v4",
+   "slug": "evening-2026-12-24-v4",
+   "at": "2026-12-26T09:12:02+05:30",
+   "stage": "options",
+   "commit": "8da4919b40f857a8ae3ecabfe61f14f7e5bea7d1",
+   "cause": "c claim: art under the words (spread 0.13, edges 0.014) → base plate; COVER OPTIONS FAILED: poster.py concepts exit 1; ✗ cover option c · local contrast below 4.5:1 on ‘Cheaper crude did not’ — move",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-082612-midday-2026-12-26-v2",
+   "slug": "midday-2026-12-26-v2",
+   "at": "2026-12-26T09:25:43+05:30",
+   "stage": "plan",
+   "commit": "89ac1db88bdf9f5fc0d677232d05098732630af7",
+   "cause": "✗ slide 4: 'Indian' alone — write 'Indian Railway' ('Indian Oil Corporation closes at ₹146.70'); ✗ slide 4: 'Indian' alone — write 'Indian Railway' ('Indian Oil Corporation buyers paid that '); FLAG r",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-082613-midday-2026-12-24-v2",
+   "slug": "midday-2026-12-24-v2",
+   "at": "2026-12-26T09:32:33+05:30",
+   "stage": "plan",
+   "commit": "89bb182bec3888a3047a7ce625036878909bf65b",
+   "cause": "slide 6: its body is left to the slide words call, no second plan call: slide 6: numbers not in fact `F01`: ['23'] — print only numbers that fact holds; FAIL coordinator midday-2026-12-24-v2: 2 call",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-082614-midday-2026-12-26-v3",
+   "slug": "midday-2026-12-26-v3",
+   "at": "2026-12-26T09:39:21+05:30",
+   "stage": "plan",
+   "commit": "dd5453502e10a5bb5acec0452725f7114101810c",
+   "cause": "FAIL coordinator midday-2026-12-26-v3: 2 call(s), 2 problem(s) left — fix these lines only:; ✗ clarity: slide 5: “Gold funds track the metal without physical delivery” says slide 4 again (“Gold funds",
+   "outage": false,
+   "testable": true
   }
  ]
 }
