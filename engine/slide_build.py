@@ -1330,6 +1330,41 @@ def earlier_answers(slug, spec, todo, free_repairs, unclear):
     return got
 
 
+NO_SIZE = re.compile(r"(?i)\b(?:19|20)\d\d(?:-\d\d)?\b|\bFY\s?\d\d(?:-\d\d)?\b|\b[QH]\d\b|\b\d{1,2} (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b"
+                     r"|\b(?:jan|feb|mar|apr|may|june?|july?|aug|sept?|oct|nov|dec)[a-z]* \d{1,2}\b")
+
+
+def sized(text):
+    """the text prints a figure that is no date and no period"""
+    return bool(re.search(r"\d", NO_SIZE.sub("", str(text or ""))))
+
+
+def size_from_fact(spec, n, pack, faults):
+    """"Cash cycle is shorter than peers'" and "profit rose sharply", with 33 against 60 days and ₹62.72 to ₹165.76 crore confirmed in the
+    facts the slides cite: the writer left every figure out and the reader is told nothing (midday-2026-12-25-v4, E-451). The fact's own
+    sentence goes into the body, where the slide has no worse fault with it. → True when it does"""
+    s = spec["slides"][n - 1]
+    key = {"para": "copy", "bullets": "bullets"}.get(s.get("block"))
+    lines = s.get(key) if key else None
+    if not isinstance(lines, list) or any(sized(x) for x in (s.get("heading"), s.get("dek"), *lines)):
+        return False
+    others = " ".join(json.dumps([x.get(k) for k in ("title", "sub", "heading", "dek", "rows", "items", "bullets", "copy")], ensure_ascii=False)
+                      for i, x in enumerate(spec["slides"], 1) if i != n)
+    before = len(faults(n))
+    for c in cites(s):
+        told = re.sub(r"\s*\((?:compare|against|note)[^)]*\)|,? as reported on [^.,]+", "", str((pack.get(c) or {}).get("text") or "")).strip()
+        figures = re.findall(r"₹?\d[\d,]*(?:\.\d+)?(?:%| ?[a-z]+)?", NO_SIZE.sub("", told))        # with its unit: 60 days is not ₹60 crore
+        if (pack.get(c) or {}).get("status", "OK") != "OK" or not figures or any(re.search(rf"(?<![\d.,₹]){re.escape(f)}(?![\d]|[.,]\d)", others) for f in figures):
+            continue                                        # each figure is told once in a post
+        told = told.rstrip(".") + "."
+        for new in ([told, *lines], [told, *lines[:1]], [told]) if key == "copy" else ([told, *lines], [told, *lines[1:]]):
+            s[key] = new
+            if len(faults(n)) <= before:
+                return True
+        s[key] = lines
+    return False
+
+
 def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
     spec = load(slug)
     coordinated = prepared(spec)
@@ -1417,6 +1452,10 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         for n in [n for n, p in fails.items() if all(TOO_LONG.search(x) for x in p)]:
             if shorten(spec, n, lambda n=n: check_all(spec, todo, pack, allowed).get(n)):
                 fails = check_all(spec, todo, pack, allowed)
+        faults = lambda n: [*check_all(spec, [n], pack, allowed).get(n, []), *(clear_copy.read(spec["slides"], pack, [n], slug).get(n, []) if clear else [])]  # noqa: E731
+        for n in ask_nums:
+            if n not in fails and size_from_fact(spec, n, pack, faults):
+                print(f"slide {n}: put right by code: it told no size, so its fact's own sentence is printed")
         return fails
 
     if not ask_fn and fails is None:
