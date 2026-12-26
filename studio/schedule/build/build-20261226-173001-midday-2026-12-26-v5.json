@@ -1,10 +1,13 @@
 {
- "slug": "midday-2026-12-26-v5",
- "kind": "midday",
- "note": "Editor's story link: https://economictimes.indiatimes.com/markets/ipos/fpos/ipo-calendar-3-public-issues-worth-rs-1015-crore-to-open-for-subscription-next-week/articleshow/137053746.cms",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-26T17:30:01+05:30",
- "status": "pending",
- "why": "Milestone V2. Attempt 3: the paid cover answer passes now (E-530), so nothing is asked again; the cover says who sells and slide 6 gives both amounts. Unpublished test; every attempt counts."
+  "slug": "midday-2026-12-26-v5",
+  "kind": "midday",
+  "note": "Editor's story link: https://economictimes.indiatimes.com/markets/ipos/fpos/ipo-calendar-3-public-issues-worth-rs-1015-crore-to-open-for-subscription-next-week/articleshow/137053746.cms",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-26T17:30:01+05:30",
+  "status": "running",
+  "why": "Milestone V2. Attempt 3: the paid cover answer passes now (E-530), so nothing is asked again; the cover says who sells and slide 6 gives both amounts. Unpublished test; every attempt counts.",
+  "started": "2026-12-26T17:29:33+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
