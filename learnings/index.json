@@ -3,10 +3,9 @@
  "totals": {
   "CLOSED": 61,
   "DEFERRED": 10,
-  "IMPLEMENTED": 1,
   "REJECTED": 1,
   "REVIEWED": 6,
-  "VERIFIED": 17,
+  "VERIFIED": 18,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -5040,8 +5039,8 @@
    "title": "Three fixes left of the combined set, for the pull request after 768",
    "area": "engine (combined patch)",
    "priority": "P1",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ADAPTED",
    "reason": "The three left are in PR 770, the first and third in part",
    "prs": [
@@ -5050,7 +5049,7 @@
    "outcome": "Merged; all engine tests pass. No paid build has run with it yet",
    "related": null,
    "submitted_at": "2026-12-26T11:18:15+00:00",
-   "updated_at": "2026-12-26T12:15:07+00:00",
+   "updated_at": "2026-12-26T12:23:46+00:00",
    "revision": 4,
    "key": "d8d19bd05fe1542d",
    "files": {
@@ -5083,6 +5082,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-26T12:15:07+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-26T12:23:46+00:00",
+     "by": "account-2"
     }
    ]
   },
