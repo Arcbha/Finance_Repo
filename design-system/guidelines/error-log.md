@@ -3774,6 +3774,19 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: midday-2026-12-26-v6 slide 7: "higher than the previous record of ₹1.76 lakh crore in 2025" was one word over and repeated slide 6; three paid answers, none accepted.
 - Rule: a figure the check names as told on another slide leaves "the previous record of …", where the sentence is whole without it. It stays everywhere else, and every check runs again.
 - Check: engine/test_told_and_kept.py (`slide_build.drop_told`).
+
+## E-555 · 2026-12-26 · The review's corrected table was thrown away, and three more looks were paid for the same two cells
+- Symptom: midday-2026-12-26-v6 slide 2 kept "Cummins · Power source" and "5 kVA to the top rating" through four looks (29,057 tokens for the last three), although the first one gave the right cells.
+- Cause: `repair.check_patch` took a table value over only when neither side held a figure, and could not take a label away. It dropped both without a word and reported "rows rewritten"; the dek beside them was then refused for a lost figure.
+- Rule: a table value may be said in full when it keeps every figure it had and each new one stands on the slide or in its fact. A label without a figure on one row alone goes when the new row has none.
+- Also: a Roman numeral is no shouted word (`carousel.CAPS_OK`); `preflight._decap` printed "CPCB iv+" and the review asked for it three times.
+- Check: engine/test_table_repair.py. On the saved answer, the first correction now passes whole.
+
+## E-556 · 2026-12-26 · A tarpaulin pulled tight had no free motion
+- Symptom: the same post bought a clip that slid as one piece, and would have ended with a still cover.
+- Cause: a tight sheet shows too little ripple, and code tried nothing else.
+- Rule: cloth that hangs over a thing and shows no ripple swells from the ground instead; flags and curtains do not.
+- Check: engine/test_table_repair.py.
 ## E-547 · 2026-12-26 · The review's own sentence was refused for "capped", and a second look was bought on half a correction
 - Symptom: evening-2026-12-18-v2, slide 3. The review wrote a new second line and a new body. The second line was printed; "That capped nine straight trading sessions of gains" was refused with "capped what: the quantity or the price?". The old body the reader had asked about stayed, and the next look (11,182 tokens) asked about it again.
 - Cause: the plain-words check reads every "capped" as a limit.
