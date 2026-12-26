@@ -71,7 +71,9 @@ def test_every_pass_writes_the_rotation_memory():
 
 def test_lupin_is_not_refused_once_the_passed_posts_join_the_list(monkeypatch):
     """Account 2's case: with the four posts that passed added to a copy of the list, midday-2026-12-20-v2 rests on nothing"""
-    reg = json.loads(S.PALETTE_REG.read_text())
+    # the list as it stood for that post: each new build joins the live one, and two later posts with office towers at dusk failed this
+    # test on main without any change of code (26 December, E-554)
+    reg = {k: v for k, v in json.loads(S.PALETTE_REG.read_text()).items() if re.sub(r"\D", "", k)[:8] <= "20261220"}
     for p in ("midday-2026-12-21-v2", "premarket-2026-12-23", "premarket-2026-12-24", "evening-2026-12-21-v3"):
         reg[p] = []
     tmp = Path(tempfile.mkdtemp()) / "palettes.json"
