@@ -3800,3 +3800,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: E-519 moves the picture only where a cover is first set. For a cover already set, autofix.py only chose another ink, and none reads on a dark head.
 - Rule: for that failure on slide 1, code sets the chosen cover again with E-519's own rule when it would move the picture, then chooses the ink. A cover filmed as it is, or already lower, stays.
 - Check: engine/test_lower_set_cover.py.
+
+## E-556 · 2026-12-26 · A paid answer was refused for an amount that another slide tells
+- Symptom: midday-2026-12-26-v6 bought three answers for slide 7 and stopped. The third failed because its line named "the previous record of ₹1.76 lakh crore in 2025", which slide 6 tells.
+- Rule: where a line still names what the amount is (record, high, low, peak), code takes out an amount that another slide tells. Kept only when it closes a fault and opens none; never in a locked line, never for a total.
+- Check: engine/test_named_only.py.
