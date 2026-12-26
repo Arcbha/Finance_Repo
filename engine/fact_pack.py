@@ -100,16 +100,28 @@ def plain_points(text):
     return GLOSS.sub("", POINTS.sub(one, text))
 
 
+# "The company stock closed 0.61% at ₹308.40": the article left out which way it went
+NO_WAY = re.compile(r"(?i)\b(closed|ended|settled|finished|traded|(?:was|were|is|are) trading)\s+\d+(?:\.\d+)?\s?(?:%|per ?cent)\s+(?=at\s)")
+
+
+def known_moves(text):
+    """a move whose direction the source never gives is no figure for a reader. "closed 0.61% at ₹308.40" stood as a confirmed fact, no
+    wording of it could pass, and the review was paid four times for it (midday-2026-12-26-v7, E-517) → the price stays, the move goes"""
+    import fig_meaning
+    whole = lambda m: re.split(r"(?<=[.!?;])\s", m.string[:m.end()])[-1] + re.split(r"(?<=[.!?;])\s", m.string[m.end():])[0]  # noqa: E731
+    return NO_WAY.sub(lambda m: m[0] if fig_meaning.direction("", whole(m), "%") else m[1] + " ", text)
+
+
 def plain_rows(rows):
     """after check(): the article is searched for its own "25 basis points" first. "Rs 574" of a comparison joined later is ₹574 too:
     slide 7 of midday-2026-12-21-v2 was refused twice for printing its own fact's price (E-214)"""
     import fig_meaning
     for r in rows:
-        if isinstance(r.get("text"), str) and (new := plain_points(fig_meaning.ranges(fig_meaning.rupees(r["text"])))) != r["text"]:
+        if isinstance(r.get("text"), str) and (new := known_moves(plain_points(fig_meaning.ranges(fig_meaning.rupees(r["text"]))))) != r["text"]:
             r.update(text=new, figures=sorted("".join(x) for x in norm_figs(new)))
         for k in ("why", "background", "compare"):
             if r.get(k):
-                r[k] = plain_points(r[k])
+                r[k] = known_moves(plain_points(r[k])) if isinstance(r[k], str) else r[k]
     return rows
 
 
@@ -914,7 +926,7 @@ def top_up(slug, rows, before, need):
         fid = f"F{max([int(re.sub(r'[^0-9]', '', r['id']) or 0) for r in rows], default=0) + 1:02d}"
         got = check([{**f, "text": period_months.bare(f["text"]), "id": fid, "sources": f.get("cited") or f.get("sources") or []}], texts, True, dates=True)[0]
         if got["status"] == "OK":
-            rows = [*rows, *period_months.note([got], texts)]
+            rows = [*rows, *period_months.note(plain_rows([got]), texts)]
             print(f"{fid} added without a call: {got['text'][:90]}")
     d = folder(slug)
     pack = json.loads((d / "facts.json").read_text())

@@ -152,7 +152,7 @@ def proper_nouns(lines):
             words = re.findall(r"[A-Za-z][\w&'’.-]*", sent)
             for w in words[1:]:
                 if w[0].isupper() and w.lower() not in STARTERS:
-                    names.add(w.strip(".’'"))
+                    names.add(re.sub(r"['’]s$", "", w.strip(".’'")))
     return names
 
 
@@ -165,7 +165,7 @@ def has_anchor(headline, names, companies=()):
         return True
     # "India-US" is two names; read whole it was none (plan of premarket-2026-12-23-v9, a paid correction, E-171)
     for w in [p for t in re.findall(r"[A-Za-z][\w&'’.-]*", h) for p in (t, *t.split("-")[bool("-" not in t):])]:
-        w = w.strip(".’'")
+        w = re.sub(r"['’]s$", "", w.strip(".’'"))         # "Sebi’s proposal …" names Sebi: read whole it stopped a post with its art bought (E-518)
         if (len(w) >= 2 and w.isupper() and w not in ANCHOR_STOP) or (w in names and w.lower() not in STARTERS):
             return True
     return False

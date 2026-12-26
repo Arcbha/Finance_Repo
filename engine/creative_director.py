@@ -700,11 +700,45 @@ def run_vision(text, sheets, env, detail, model="opus", inline=False, lean=False
                                   tools=["Read"], budget=900, detail=detail)
 
 
+def refused_yet_fine(slug):
+    """a saved answer an earlier attempt refused and today's checks accept, for the same story: nothing is asked. Opus's whole cover for
+    midday-2026-12-26-v5 (22,756 tokens) was refused for one dek line a few px too wide, which code now sets again (E-530). An answer
+    older than the newest plan or slide words belongs to another telling; a creative redo asks afresh → (reply, key) or (None, None)"""
+    import os
+    import cover_build
+    import paid_calls
+    d = ROOT / "studio/carousels" / slug
+    rows = paid_calls.load(d)
+    told = max((r.get("at") or "" for r in rows.values() if r.get("step") in ("facts", "plan", "slides")), default="")
+    if os.environ.get("RM_PAID_FRESH") == "1":
+        return None, None
+    for key, r in sorted(rows.items(), key=lambda x: x[1].get("at") or "", reverse=True):
+        if r.get("step") != "creative" or r.get("status") != "rejected" or not r.get("refused_reply") or (r.get("at") or "") <= told:
+            continue
+        try:
+            got = extract(r["refused_reply"])
+            normalize(got), edition_plan.cover_label(slug, got), cover_build.right_spans(got.get("cover_spec"), slug)
+            if len((got.get("cover_spec") or {}).get("options") or []) == 2 and got.get("color") and not problems(got, slug):
+                return got, key
+        except (ValueError, KeyError, TypeError, AttributeError):       # a repair's fragment is no whole answer
+            continue
+    return None, None
+
+
 def direct(slug, *, write=True, replies=None, context="production", local_env=None):
     """→ (reply, problems, calls, log_rows). replies: recorded answers replayed instead of calls (tests, the regression set)."""
     import call_limits
     if context == "production" and replies is None:
         sheets_ready(slug, ROOT / "studio/carousels" / slug)
+        if write:
+            import paid_calls
+            got, key = refused_yet_fine(slug)
+            if got:
+                paid_calls.restore(ROOT / "studio/carousels" / slug, key)
+                save(slug, got)
+                paid_calls.settle(ROOT / "studio/carousels" / slug, [key], True)
+                print("creative: the saved answer passes today's checks: nothing is asked")
+                return got, [], 0, []
     text, sheets = brief(slug)
     guard = call_limits.Guard(slug, "creative")      # PR 4: one call + at most one text-only repair, enforced here
     slim = lean(slug)
