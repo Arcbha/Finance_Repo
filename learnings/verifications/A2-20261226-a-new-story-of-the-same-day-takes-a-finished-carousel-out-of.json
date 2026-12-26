@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-a-new-story-of-the-same-day-takes-a-finished-carousel-out-of",
+ "history": [
+  {
+   "at": "2026-12-26T07:22:06+00:00",
+   "status": "VERIFIED",
+   "main_commit": "6f0d9e75d21a83ac2a1213dfb39dbdadece2862b",
+   "reason": "On main 6f0d9e75 with the actual saved list (81 carousels): Lupin, Scripbox and PhonePe are listed; adding another story for 24 December midday, 20 December midday or 24 December evening removes none of them (before the fix it removed them). Left open, as assigned separately: carousel.same_post, sameness.base, motif.previous, post_cost.family.",
+   "after": 3
+  }
+ ]
+}

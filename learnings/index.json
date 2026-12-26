@@ -5,9 +5,10 @@
   "ADAPTED": 1,
   "CLOSED": 42,
   "DEFERRED": 6,
-  "IMPLEMENTED": 2,
+  "IMPLEMENTED": 1,
   "REVIEWED": 1,
   "SUBMITTED": 4,
+  "VERIFIED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2610,8 +2611,8 @@
    "title": "A new story of the same day takes a finished carousel out of RM Inbox",
    "area": "engine/previews.py (prune_index)",
    "priority": "P1",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ADAPTED",
    "reason": "Fixed our own way in PR 751 (E-422): each carousel slug keeps its own card, and only a render of the same slug or a redo that names the post it replaces takes one out. The other four places are a separate assignment",
    "prs": [
@@ -2620,7 +2621,7 @@
    "outcome": "Lupin and Scripbox are back in RM Inbox, both ready with the audit passed",
    "related": null,
    "submitted_at": "2026-12-26T06:59:13+00:00",
-   "updated_at": "2026-12-26T07:19:30+00:00",
+   "updated_at": "2026-12-26T07:22:06+00:00",
    "revision": 1,
    "key": "c57581a4fc75efed",
    "files": {
@@ -2651,6 +2652,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-26T07:19:30+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-26T07:22:06+00:00",
+     "by": "account-2"
     }
    ]
   },
