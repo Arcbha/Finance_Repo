@@ -1610,6 +1610,56 @@
    "cause": "slide 7: ‘Indian companies booking dollars lock a future exchange rate’ — \"Booking dollars\" is unexplained jargon. The line does not say what the cost is or how its; reader score 3 < 4; desk: slide 7:",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-121500-evening-2026-12-24-v5",
+   "slug": "evening-2026-12-24-v5",
+   "at": "2026-12-26T14:05:31+05:30",
+   "stage": "facts",
+   "commit": "f9741ac7aa656867b730cb0631909547ee542c17",
+   "cause": "1 source(s) in studio/carousels/evening-2026-12-24-v5/sources (0 refused); fresh sources: 1 of 1 link(s) read; Fact pack could not draft (the fetched page gives 27 words of story (fewer than 120): not",
+   "outage": false,
+   "testable": false
+  },
+  {
+   "id": "build-20261226-121501-midday-2026-12-26-v4",
+   "slug": "midday-2026-12-26-v4",
+   "at": "2026-12-26T14:10:08+05:30",
+   "stage": "facts",
+   "commit": "cd4b916f6e67f7a6b8a7ed4058da586cfa8feab1",
+   "cause": "1 source(s) in studio/carousels/midday-2026-12-26-v4/sources (0 refused); fresh sources: 1 of 1 link(s) read; Fact pack could not draft (the fetched page gives 65 words of story (fewer than 120): noth",
+   "outage": false,
+   "testable": false
+  },
+  {
+   "id": "build-20261226-121600-midday-2026-12-26-v5",
+   "slug": "midday-2026-12-26-v5",
+   "at": "2026-12-26T14:17:08+05:30",
+   "stage": "slides",
+   "commit": "91f572a2d11c96c8a41ac0be113d6aa5ee8999e2",
+   "cause": "slide 5 as written: {\"kicker\": \"Shriram Food Industry offer\", \"heading\": \"Shriram Food Industry keeps most of its IPO proceeds\", \"dek\": \"Shriram Food Industry gets over 80% of the money raised in its",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-121601-midday-2026-12-26-v6",
+   "slug": "midday-2026-12-26-v6",
+   "at": "2026-12-26T14:26:30+05:30",
+   "stage": "plan",
+   "commit": "f3f5db9e382921ee4d1d689831af14666fedc2f0",
+   "cause": "✗ slide 7: F06 is already slide 4's fact, and F07 has no slide: tell one of those; ✗ house style: deep: rupeeMaths text must be printed word for word on the slide it names, with ₹; FLAG regression: pl",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-121602-midday-2026-12-26-v7",
+   "slug": "midday-2026-12-26-v7",
+   "at": "2026-12-26T14:34:07+05:30",
+   "stage": "creative",
+   "commit": "9358340692fd439ec3879847afd48fdbbe2de70d",
+   "cause": "File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py\", line 356, in raw_decode; raise JSONDecodeError(\"Expecting value\", s, err.value) from None; json.decoder.JSONDecodeE",
+   "outage": false,
+   "testable": true
   }
  ]
 }
