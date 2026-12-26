@@ -1,7 +1,7 @@
-From 62e8542038905f33972c8346aee7f1b4b8c59205 Mon Sep 17 00:00:00 2001
+From e89a2fa380a7db254c92af255ad9e01934ec1c7b Mon Sep 17 00:00:00 2001
 From: account-2 <account-2@users.noreply.github.com>
 Date: Sat, 26 Dec 2026 11:17:26 +0000
-Subject: [PATCH 01/16] plan-false-refusals
+Subject: [PATCH 01/14] plan-false-refusals
 
 ---
  engine/edition.py                  |  2 +
@@ -25,7 +25,7 @@ index 8fa37cb1..aec8ae40 100644
  
  
 diff --git a/engine/editorial_coordinator.py b/engine/editorial_coordinator.py
-index de679e37..4af25a1a 100644
+index 63b9d018..29cd9c54 100644
 --- a/engine/editorial_coordinator.py
 +++ b/engine/editorial_coordinator.py
 @@ -330,6 +330,8 @@ def price_headlines(plan, notes):
@@ -37,7 +37,7 @@ index de679e37..4af25a1a 100644
  JOINT = re.compile(r"(?:, (?:but|and|while|so)| while) (?=(?:the|a|an|their|its|his|her|they|it|[A-Z])\b)")
  
  
-@@ -524,7 +526,7 @@ def left_to_words(plan, problems, slug, n):
+@@ -526,7 +528,7 @@ def left_to_words(plan, problems, slug, n):
          return None
      out = {}
      for x in problems:
@@ -46,7 +46,7 @@ index de679e37..4af25a1a 100644
              continue                                        # a taste note, or a rule on the body that call writes and is held to
          m = re.match(r"slide (\d+): ", x)
          k = int(m[1]) if m else 0
-@@ -544,7 +546,7 @@ def still_open(slides, problems):
+@@ -546,7 +548,7 @@ def still_open(slides, problems):
      import slide_build
      left = {k: s["reword"] for k, s in enumerate(slides, 1) if s.get("reword")}
      new = {k for k, r in left.items() if slide_build.retold(r)}             # written whole from another fact
@@ -55,7 +55,7 @@ index de679e37..4af25a1a 100644
  
  
  PREVIOUS_CLOSE = re.compile(r"(?i)(\d%) (below|above) (?:its|the|their) previous close\b")
-@@ -852,12 +854,17 @@ def same_label(a, b):
+@@ -854,12 +856,17 @@ def same_label(a, b):
  
  def bound(low, lab):
      """the figures the fact ties to a label: the label, at most two words (a verb: "rose", "fell by"), then the figure"""
@@ -215,10 +215,10 @@ index 00000000..22b432b1
 2.43.0
 
 
-From 09bef785c87a5ed8cd9af80e700fcecc2dc1a742 Mon Sep 17 00:00:00 2001
+From 6ec8ff5f6188fff5d6ab6de14bb5619645463fdc Mon Sep 17 00:00:00 2001
 From: account-2 <account-2@users.noreply.github.com>
 Date: Sat, 26 Dec 2026 11:17:26 +0000
-Subject: [PATCH 02/16] last-slide-word-over
+Subject: [PATCH 02/14] last-slide-word-over
 
 ---
  engine/editorial_coordinator.py     | 28 ++++++++++++++++
@@ -228,7 +228,7 @@ Subject: [PATCH 02/16] last-slide-word-over
  create mode 100644 engine/test_last_slide_word_over.py
 
 diff --git a/engine/editorial_coordinator.py b/engine/editorial_coordinator.py
-index 4af25a1a..bfcceec7 100644
+index 29cd9c54..f7504cf0 100644
 --- a/engine/editorial_coordinator.py
 +++ b/engine/editorial_coordinator.py
 @@ -390,6 +390,32 @@ def cover_dek(plan, problems, again):
@@ -264,7 +264,7 @@ index 4af25a1a..bfcceec7 100644
  LEGAL_TWICE = re.compile(r"^'(.+?)' \d+× — the legal name once at most")
  
  
-@@ -586,6 +612,8 @@ def local_repairs(plan, problems, n, notes, slug, skeleton):
+@@ -588,6 +614,8 @@ def local_repairs(plan, problems, n, notes, slug, skeleton):
          if len(now) < len(problems) and set(now) <= set(problems):
              print(f"· the last slide's line no longer repeats slide 3's: {trial['follow']['last']}")
              plan, problems = trial, now
@@ -363,10 +363,10 @@ index 00000000..e3a5f45c
 2.43.0
 
 
-From b1acba4c2a6d0fa4d504a949d21589ed6e04ed45 Mon Sep 17 00:00:00 2001
+From 72bb8691f108f71c7957be8f2edefef14278e5bf Mon Sep 17 00:00:00 2001
 From: account-2 <account-2@users.noreply.github.com>
 Date: Sat, 26 Dec 2026 11:17:27 +0000
-Subject: [PATCH 03/16] reason-lost
+Subject: [PATCH 03/14] reason-lost
 
 ---
  engine/clear_copy.py          | 21 ++++++++++++++++++++-
@@ -446,10 +446,10 @@ index 00000000..231f9da9
 2.43.0
 
 
-From 63fe7e25f2beac3da0aa28dea0d6525d5140d656 Mon Sep 17 00:00:00 2001
+From 522697458091f91e95c843a5caeabb650f340603 Mon Sep 17 00:00:00 2001
 From: account-2 <account-2@users.noreply.github.com>
 Date: Sat, 26 Dec 2026 11:17:27 +0000
-Subject: [PATCH 04/16] plural-capitals
+Subject: [PATCH 04/14] plural-capitals
 
 ---
  engine/preflight.py               |  2 +-
@@ -494,10 +494,10 @@ index 00000000..355fc56b
 2.43.0
 
 
-From 0299ffb9314e60601c652d6a35e09c7bc76650b1 Mon Sep 17 00:00:00 2001
+From 45047b193530167e1446447e74fe54d98a918c35 Mon Sep 17 00:00:00 2001
 From: account-2 <account-2@users.noreply.github.com>
 Date: Sat, 26 Dec 2026 11:17:27 +0000
-Subject: [PATCH 05/16] clip-only-look
+Subject: [PATCH 05/14] clip-only-look
 
 ---
  engine/carousel.py       |   3 ++
@@ -525,7 +525,7 @@ index f8497552..1d43087a 100644
                    review or "no motion.review",
                    "the reviewer looked at loop-strip.jpg at phone size and wrote poster.json motion.review \"pass: <what moves>\" — "
 diff --git a/engine/cold_read.py b/engine/cold_read.py
-index 99950ab3..0630fa41 100644
+index 694e57e3..9056a18e 100644
 --- a/engine/cold_read.py
 +++ b/engine/cold_read.py
 @@ -142,6 +142,19 @@ def clip_seen(pdir):
@@ -909,10 +909,10 @@ index 00000000..8cfcab4d
 2.43.0
 
 
-From 3279879e1d2acc38ab61746836b33df5a869333e Mon Sep 17 00:00:00 2001
+From c2ac70cf6cefc9ffc954040d895ede4ac35957ed Mon Sep 17 00:00:00 2001
 From: account-2 <account-2@users.noreply.github.com>
 Date: Sat, 26 Dec 2026 11:17:27 +0000
-Subject: [PATCH 06/16] siemens-repairs
+Subject: [PATCH 06/14] siemens-repairs
 
 ---
  engine/claims.py                 |  4 ++++
@@ -937,7 +937,7 @@ index 2950e735..468b1aa5 100644
                      fine = True
                      continue
 diff --git a/engine/repair_round.py b/engine/repair_round.py
-index c2d6f76f..64a988a4 100644
+index 0fd6fa74..6e425fcf 100644
 --- a/engine/repair_round.py
 +++ b/engine/repair_round.py
 @@ -49,6 +49,7 @@ import paid_calls  # noqa: E402
@@ -1016,20 +1016,20 @@ index 57214d97..c3a01313 100644
 2.43.0
 
 
-From 69e169e3b680b55128b615c3d86c29c1f3792a24 Mon Sep 17 00:00:00 2001
+From c208d988cd2cdc51f65f21027940f2725c69b598 Mon Sep 17 00:00:00 2001
 From: account-2 <account-2@users.noreply.github.com>
 Date: Sat, 26 Dec 2026 11:17:27 +0000
-Subject: [PATCH 07/16] reader-doubt-words
+Subject: [PATCH 07/14] reader-doubt-words
 
 ---
  engine/cold_read.py | 2 ++
  1 file changed, 2 insertions(+)
 
 diff --git a/engine/cold_read.py b/engine/cold_read.py
-index 0630fa41..05e33590 100644
+index 9056a18e..58203b04 100644
 --- a/engine/cold_read.py
 +++ b/engine/cold_read.py
-@@ -668,6 +668,8 @@ IN_DOUBT = re.compile(r"(?i)\bwhether\b|\bwhose\b|\beither\b|\bwhich (?:one|of|c
+@@ -679,6 +679,8 @@ IN_DOUBT = re.compile(r"(?i)\bwhether\b|\bwhose\b|\beither\b|\bwhich (?:one|of|c
                        r"\btwo (?:ways|meanings|different)\b|\bwrong|mislead|misread|contradict|inaccura|mismatch|does(?: not|n[’']t) (?:match|add up|follow)|"
                        r"\b(?:do|did)(?: not|n[’']t) (?:know|understand)\b|\bno idea\b|\b(?:could|can)(?: ?not|n[’']t)\b|\bcompan(?:y|ies)[’']? names?\b|\bunexplained\b|\b(?:not|never|nor|isn[’']t|aren[’']t) (?:\w+ )?(?:explained|expanded|named|given|introduced|said|told)\b|"
                        r"\b(?:does not|doesn[’']t|never) (?:say|name|explain)|\bneither\b|\b(?:sound(?:s|ed)?|reads?) (?:as if|like)\b|\b(?:could|might|may) (?:sound|read|seem)\b|"
@@ -1042,10 +1042,10 @@ index 0630fa41..05e33590 100644
 2.43.0
 
 
-From afe08ba2cf7d5a6a39f9f51fa86a37d9b79cf16f Mon Sep 17 00:00:00 2001
+From f137289aa8a1245fc9dadecb21e914dc71825c96 Mon Sep 17 00:00:00 2001
 From: account-2 <account-2@users.noreply.github.com>
 Date: Sat, 26 Dec 2026 11:17:28 +0000
-Subject: [PATCH 08/16] same-story
+Subject: [PATCH 08/14] same-story
 
 ---
  engine/carousel.py   |  37 +++------------
@@ -1518,10 +1518,10 @@ index 00000000..67cb0a53
 2.43.0
 
 
-From 8cf44a29dda56f7f93ad238046a027f599a0b7d6 Mon Sep 17 00:00:00 2001
+From 2813d22dd6951a17fbea641d774bb407f63ccaab Mon Sep 17 00:00:00 2001
 From: account-2 <account-2@users.noreply.github.com>
 Date: Sat, 26 Dec 2026 11:17:28 +0000
-Subject: [PATCH 09/16] old-year-kept
+Subject: [PATCH 09/14] old-year-kept
 
 ---
  engine/event_words.py      | 37 ++++++++++++++++++++++++++++++++++++-
@@ -1624,10 +1624,10 @@ index 308e2b0d..5716485e 100644
 2.43.0
 
 
-From df022d891e2b24c4b0adf322ed2dd0242f08bc1c Mon Sep 17 00:00:00 2001
+From 94942cf4324770168528b83d313d030c8bdfb3bc Mon Sep 17 00:00:00 2001
 From: account-2 <account-2@users.noreply.github.com>
 Date: Sat, 26 Dec 2026 11:17:28 +0000
-Subject: [PATCH 10/16] desk-words-kept
+Subject: [PATCH 10/14] desk-words-kept
 
 ---
  engine/repair_round.py      | 58 +++++++++++++++++++++++++++++++++----
@@ -1635,7 +1635,7 @@ Subject: [PATCH 10/16] desk-words-kept
  2 files changed, 102 insertions(+), 5 deletions(-)
 
 diff --git a/engine/repair_round.py b/engine/repair_round.py
-index 64a988a4..b7efdac7 100644
+index 6e425fcf..043ab0a1 100644
 --- a/engine/repair_round.py
 +++ b/engine/repair_round.py
 @@ -44,6 +44,7 @@ import claims  # noqa: E402
@@ -1808,10 +1808,10 @@ index 50d070db..9791a5e7 100644
 2.43.0
 
 
-From 4ee8b0149adbed992ab0f68e179ef0a42267e139 Mon Sep 17 00:00:00 2001
+From 1f68449473d00f0d5d48c9c9d424a1ea0b95055a Mon Sep 17 00:00:00 2001
 From: account-2 <account-2@users.noreply.github.com>
 Date: Sat, 26 Dec 2026 11:17:28 +0000
-Subject: [PATCH 11/16] share-in-its-clause
+Subject: [PATCH 11/14] share-in-its-clause
 
 ---
  engine/clause_check.py      | 5 ++++-
@@ -1855,111 +1855,23 @@ index 55b73658..97057dd7 100644
 2.43.0
 
 
-From f27bbc00811340b58fb876cb495aa4f23c7ac72b Mon Sep 17 00:00:00 2001
-From: account-2 <account-2@users.noreply.github.com>
-Date: Sat, 26 Dec 2026 11:17:28 +0000
-Subject: [PATCH 12/16] undirected-move
-
----
- engine/fact_pack.py      | 14 +++++++++++++-
- engine/test_assurance.py | 13 +++++++++++++
- 2 files changed, 26 insertions(+), 1 deletion(-)
-
-diff --git a/engine/fact_pack.py b/engine/fact_pack.py
-index ffbbbbf8..b4ec0299 100644
---- a/engine/fact_pack.py
-+++ b/engine/fact_pack.py
-@@ -531,6 +531,18 @@ NOT_NAMES = {"The", "This", "That", "These", "Those", "After", "Before", "Follow
-              "With", "From", "Over", "Under", "Chairman", "Shares", "Company", "How", "What", "Why", "When", "Who", "Chief", "Ltd", "Limited"}
- 
- 
-+UNDIRECTED = re.compile(r"(?i)\b(closed|ended|settled|finished|opened|traded|trading)( the (?:day|session|week))? (?:(?:by|about|around|nearly|over) )?"
-+                        r"\d[\d.]*(?:%| per ?cent) (?=(?:at|to|on)\b)")
-+WAY = re.compile(r"(?i)\b(?:up|down|higher|lower|rose|ris\w+|fell|fall\w*|gain\w*|loss\w*|lost|losing|jump\w*|slid\w*|slip\w*|drop\w*|declin\w*|surg\w*"
-+                 r"|climb\w*|rall\w*|above|below|premium|discount|green|red|plus|minus|advanc\w*|shed|tumbl\w*|plung\w*)\b|[+−-]\s?\d")
-+
-+
-+def without_blind_move(text):
-+    """"shares closed 0.61% at ₹308.40" goes on as "shares closed at ₹308.40": the article left out up or down, so no rewording can tell
-+    the reader which. midday-2026-12-26-v7 bought five looks in one attempt with that question open in each"""
-+    return text if WAY.search(text or "") else UNDIRECTED.sub(lambda m: f"{m[1]}{m[2] or ''} ", text or "")
-+
-+
- def content(text):
-     return set(re.findall(r"[a-z]{4,}", DATE.sub(" ", text).lower())) - set(WEEK)
- 
-@@ -694,7 +706,7 @@ def check(facts, texts, single_source=False, dates=False):
-     texts = independent_sources(texts)
-     out = []
-     for f in facts:
--        f = {**f, "text": fig_meaning.rupees(f.get("text"))}
-+        f = {**f, "text": without_blind_move(fig_meaning.rupees(f.get("text")))}
-         # "agreed on 20 December 2026" when the article only came out that day: a deal keeps no date its article does not give (E-316)
-         if claims.DEAL.search(f["text"] or "") and (home := next((texts[s] for s in f.get("sources") or [] if s in texts), "")):
-             f["text"] = without_own_day(f["text"], home)
-diff --git a/engine/test_assurance.py b/engine/test_assurance.py
-index ebfa3ed9..949bbb66 100644
---- a/engine/test_assurance.py
-+++ b/engine/test_assurance.py
-@@ -357,3 +357,16 @@ def test_a_price_beside_its_move_may_go():
-     assert body("The stock ended up 15.6% at ₹279 on Monday, its biggest gain since listing.") == "The stock ended up 15.6% on Monday, its biggest gain since listing."
-     for line in ("The company sold new shares at ₹279 to large funds.", "Each holder was paid at ₹279 a share in cash."):
-         assert body(line) == line
-+
-+
-+def test_a_move_without_its_direction_stays_off_the_slides():
-+    """"shares closed 0.61% at ₹308.40", as the article printed it, left a question no rewording could answer (midday-2026-12-26-v7)"""
-+    import fact_pack
-+    page = "# Bank\n2026-12-26T14:40:15+05:30\n\nBank shares closed 0.61% at ₹308.40 per share on NSE on Thursday, December 24. Shares of the rival ended 2% at ₹90."
-+    ask = lambda text: fact_pack.check([{"id": "F01", "text": text, "sources": ["S01"]}], {"S01": page}, True, True)[0]  # noqa: E731
-+    row = ask("Bank shares closed 0.61% at ₹308.40 per share on NSE on Thursday, December 24.")
-+    assert (row["text"], row["status"]) == ("Bank shares closed at ₹308.40 per share on NSE on Thursday, December 24.", "OK")
-+    for x in ("Shares closed 0.61% lower at ₹308.40.", "Shares fell and closed 0.61% at ₹308.40.", "Shares ended the day up 2% at ₹90.",
-+              "The stake ended at 12% on Friday.", "The bond traded at 7% on Friday.", "Shares closed −0.61% at ₹308.40."):
-+        assert fact_pack.without_blind_move(x) == x
-+    assert fact_pack.without_blind_move("Shares ended the week about 2 per cent at ₹90.") == "Shares ended the week at ₹90."
--- 
-2.43.0
-
-
-From a9fdf391eb614f6c66a3031623bec10d1d41afdc Mon Sep 17 00:00:00 2001
+From 4d599ab0251a204cf815490a70936cd45778228b Mon Sep 17 00:00:00 2001
 From: account-2 <account-2@users.noreply.github.com>
 Date: Sat, 26 Dec 2026 11:18:53 +0000
-Subject: [PATCH 13/16] name-first-headline
+Subject: [PATCH 12/14] name-first-headline
 
 ---
- engine/editorial.py           | 13 +++++++++++--
+ engine/editorial.py           |  4 ++++
  engine/test_named_headline.py | 28 ++++++++++++++++++++++++++++
- 2 files changed, 39 insertions(+), 2 deletions(-)
+ 2 files changed, 32 insertions(+)
  create mode 100644 engine/test_named_headline.py
 
 diff --git a/engine/editorial.py b/engine/editorial.py
-index 9ad3a143..0ff5bb32 100644
+index e2c170c8..2b041817 100644
 --- a/engine/editorial.py
 +++ b/engine/editorial.py
-@@ -152,10 +152,15 @@ def proper_nouns(lines):
-             words = re.findall(r"[A-Za-z][\w&'’.-]*", sent)
-             for w in words[1:]:
-                 if w[0].isupper() and w.lower() not in STARTERS:
--                    names.add(w.strip(".’'"))
-+                    names.add(_bare(w))
-     return names
- 
- 
-+def _bare(word):
-+    """a name without its possessive: "PhonePe’s" is PhonePe"""
-+    return re.sub(r"['’]s$", "", word.strip(".’'"))
-+
-+
- def has_anchor(headline, names, companies=()):
-     """a headline holds a fact a reader can check: a figure, a named company/index/place, or an acronym (US, RBI, GDP)"""
-     h = " ".join(str(headline).replace("*", "").split())
-@@ -165,9 +170,13 @@ def has_anchor(headline, names, companies=()):
-         return True
-     # "India-US" is two names; read whole it was none (plan of premarket-2026-12-23-v9, a paid correction, E-171)
-     for w in [p for t in re.findall(r"[A-Za-z][\w&'’.-]*", h) for p in (t, *t.split("-")[bool("-" not in t):])]:
--        w = w.strip(".’'")
-+        w = _bare(w)
+@@ -168,6 +168,10 @@ def has_anchor(headline, names, companies=()):
+         w = re.sub(r"['’]s$", "", w.strip(".’'"))         # "Sebi’s proposal …" names Sebi: read whole it stopped a post with its art bought (E-518)
          if (len(w) >= 2 and w.isupper() and w not in ANCHOR_STOP) or (w in names and w.lower() not in STARTERS):
              return True
 +        # a capital inside a word is a name wherever it stands: "PhonePe’s fintech business reverses its net loss" was refused
@@ -2007,10 +1919,10 @@ index 00000000..119a512b
 2.43.0
 
 
-From d33d7176c03302350e0c9d8ab74a7817c4f963ba Mon Sep 17 00:00:00 2001
+From c49b05acf6d62f6d5155d456b0b6710b0b0b437c Mon Sep 17 00:00:00 2001
 From: account-2 <account-2@users.noreply.github.com>
 Date: Sat, 26 Dec 2026 11:21:05 +0000
-Subject: [PATCH 14/16] shorten-what-the-headline-says
+Subject: [PATCH 13/14] shorten-what-the-headline-says
 
 ---
  engine/slide_build.py         | 12 +++++++++++
@@ -2097,70 +2009,10 @@ index 00000000..16903295
 2.43.0
 
 
-From 42599915cf508eb53a1d8e9c8d9ecdfb26872355 Mon Sep 17 00:00:00 2001
+From 4a44ed42e13b57e43e92a6fc527637a1e4481565 Mon Sep 17 00:00:00 2001
 From: account-2 <account-2@users.noreply.github.com>
 Date: Sat, 26 Dec 2026 11:31:57 +0000
-Subject: [PATCH 15/16] cover-dek-one-line-more
-
----
- engine/cover_build.py      | 12 ++++++++++++
- engine/test_cover_build.py | 12 ++++++++++++
- 2 files changed, 24 insertions(+)
-
-diff --git a/engine/cover_build.py b/engine/cover_build.py
-index 00b29231..3888290f 100644
---- a/engine/cover_build.py
-+++ b/engine/cover_build.py
-@@ -958,6 +958,18 @@ def fit_type(spec, color, slug, check):
-     if freed and not preflight(trial, color, slug, fit=True) and not check(trial):
-         spec["options"] = trial["options"]
-         return []
-+    # a dek a few px wider than the free width, at the one size the ladder allows: the same words on one line more. midday-2026-12-26-v5
-+    # bought a second creative call for this (9,314 tokens), was told "a smaller size", got it, and stopped on the ladder
-+    trial, again = json.loads(json.dumps(spec)), []
-+    for o in trial["options"]:
-+        dek = o.get("dek") or {}
-+        if any(b.startswith(f"{o.get('id')}: dek ") for b in bad) and (lines := broken(dek.get("lines") or [], len(dek.get("lines") or []) + 1)):
-+            again.append(f"· {o['id']} dek set again: {len(dek['lines'])} lines → {len(lines)}")
-+            dek["lines"] = lines
-+    if again and not preflight(trial, color, slug) and not check(trial):
-+        spec["options"] = trial["options"]
-+        print("\n".join(again))
-+        return []
-     trial = json.loads(json.dumps(spec))
-     for i, o in enumerate(trial["options"]):
-         if not any(b.startswith(f"{o.get('id')}: claim") for b in bad) or not (o.get("claim") or {}).get("lines"):
-diff --git a/engine/test_cover_build.py b/engine/test_cover_build.py
-index 79dddc3c..bfaa0909 100644
---- a/engine/test_cover_build.py
-+++ b/engine/test_cover_build.py
-@@ -289,6 +289,18 @@ class CoverBuild(unittest.TestCase):
-         self.assertEqual(cover_build.fit_type(spec, COLOR, None, full), [])
-         self.assertTrue(spec["options"][0]["dek"]["size"] == 44 and spec["options"][0]["dek"]["w"] > 470)
- 
-+    def test_a_dek_too_wide_at_the_only_size_allowed_takes_one_line_more(self):
-+        """midday-2026-12-26-v5: two lines a few px wider than the free width; 40 px was off the ladder, so the post stopped"""
-+        spec = {"options": [option("a", "same-art")]}
-+        said = ["Three companies will open IPOs on December 28.", "Over half of the money goes to current owners."]
-+        spec["options"][0]["dek"].update(lines=said, w=966, size=44, x=60, y=700)
-+        if not cover_build.preflight(json.loads(json.dumps(spec)), COLOR):
-+            self.skipTest("no browser here")
-+        only = lambda s: [f"{o['id']}: the ladder says 44" for o in s["options"] if o["dek"]["size"] != 44]  # noqa: E731
-+        self.assertEqual(cover_build.fit_type(spec, COLOR, None, only), [])
-+        dek = spec["options"][0]["dek"]
-+        self.assertEqual((len(dek["lines"]), " ".join(dek["lines"])), (3, " ".join(said)))
-+
-     def test_a_comma_after_a_figure_is_no_part_of_it(self):
-         """E-520: "regains ₹3,000," was refused as a figure no fact holds"""
-         self.assertEqual(cover_build.cover_figures({"claim": {"lines": ["Bosch regains ₹3,000,", "still *down* over 6%"]}}), ["₹3,000", "6%"])
--- 
-2.43.0
-
-
-From 611635cc11669769cadd4c854b9450285663e56a Mon Sep 17 00:00:00 2001
-From: account-2 <account-2@users.noreply.github.com>
-Date: Sat, 26 Dec 2026 11:31:57 +0000
-Subject: [PATCH 16/16] review-sends-twice
+Subject: [PATCH 14/14] review-sends-twice
 
 ---
  engine/cold_read.py         |  2 +-
@@ -2170,10 +2022,10 @@ Subject: [PATCH 16/16] review-sends-twice
  4 files changed, 21 insertions(+), 4 deletions(-)
 
 diff --git a/engine/cold_read.py b/engine/cold_read.py
-index 05e33590..e1460282 100644
+index 58203b04..eef4be40 100644
 --- a/engine/cold_read.py
 +++ b/engine/cold_read.py
-@@ -507,7 +507,7 @@ def fresh_part(slug, rebuild=False, inline=False):
+@@ -518,7 +518,7 @@ def fresh_part(slug, rebuild=False, inline=False):
          ids += [e for e in L["posts"].get(p, {}).get("elements", []) if e not in ids]
      rest = sameness.resting(slug)
      part = FRESH.format(recent=(d / "recent.jpg").relative_to(ROOT),

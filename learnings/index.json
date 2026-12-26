@@ -2,12 +2,13 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 1,
-  "ADAPTED": 3,
+  "ADAPTED": 2,
   "CLOSED": 61,
   "DEFERRED": 9,
   "IMPLEMENTED": 14,
   "REJECTED": 1,
   "REVIEWED": 6,
+  "SUBMITTED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -4879,10 +4880,10 @@
   },
   {
    "id": "A2-20261226-twelve-waiting-fixes-as-one-tested-set-for-one-merge",
-   "title": "Sixteen waiting fixes as one tested set for one merge",
+   "title": "Fourteen waiting fixes as one tested set for one merge",
    "area": "engine (combined patch)",
    "priority": "P0",
-   "status": "ADAPTED",
+   "status": "SUBMITTED",
    "owner": "account-1",
    "decision": "ADAPTED",
    "reason": "Parts 1 to 11 are in PR 768, two of them corrected. Part 12 and part 15 are already on main through PR 767. Parts 13, 14 and 16 follow in the next pull request, 13 and 16 in part",
@@ -4890,9 +4891,9 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T11:18:15+00:00",
-   "updated_at": "2026-12-26T11:54:42+00:00",
-   "revision": 2,
-   "key": "437c2f48f7495547",
+   "updated_at": "2026-12-26T12:03:20+00:00",
+   "revision": 3,
+   "key": "b08764ad00bca18d",
    "files": {
     "patches": [
      "proposed-patches/A2-20261226-twelve-waiting-fixes-as-one-tested-set-for-one-merge/combined-set.patch"
@@ -4913,6 +4914,11 @@
      "status": "ADAPTED",
      "at": "2026-12-26T11:54:42+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T12:03:20+00:00",
+     "by": "account-2"
     }
    ]
   },
