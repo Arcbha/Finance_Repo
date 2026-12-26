@@ -1,0 +1,18 @@
+{
+ "id": "midday-2026-12-24-v4",
+ "started": "2026-12-26T01:17:29Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-26T01:17:29Z",
+   "note": "/midday 2026-12-24"
+  }
+ ],
+ "command": "/midday 2026-12-24",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "start",
+ "updated": "2026-12-26T01:17:29Z",
+ "branch": "main",
+ "where": "github"
+}
