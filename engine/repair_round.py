@@ -150,12 +150,30 @@ CLIP = re.compile(r"\b(loop|clip|animation|take|motion)\b", re.I)       # on sli
 ORDER = re.compile(r"(?<=[.!?;])\s+(?=[A-Z])|(?<=[.!?]['\"’”])\s+(?=[A-Z])")
 
 
+SWAP = re.compile(r"(?i)^(?:please )?(?:replace|swap|change) (?:the |an? )?(?P<old>[^.;:“”\"]{4,90}?) (?:with|for|to) (?P<new>[^.;:“”\"]{8,})\.?$")
+
+
+def seen_not_read(s, change):
+    """"Replace the dusk glass towers with a painted queue of company doors": no word says picture, but what goes stands in the slide's picture
+    and not in its lines. Sent to the writer, it bought two answers about towers nobody had written and the picture stayed; on slide 5 the
+    order to take foreign flags off was struck off as done when the words changed (midday-2026-12-25-v2)"""
+    m = SWAP.match(change.strip())
+    if not m or REPLACE.match(change):
+        return False
+    stems = lambda t: {re.sub(r"(?:ies|s)$", "", w) for w in re.findall(r"[a-z]{4,}", str(t).lower())}  # noqa: E731
+    brief = s.get("picture") if isinstance(s.get("picture"), dict) else {}
+    old, shown = stems(m["old"]), stems(f"{s.get('art')} {brief.get('subject')}")
+    return bool(old & shown - stems(json.dumps(printed(s), ensure_ascii=False))) and not old & stems(json.dumps(printed(s), ensure_ascii=False))
+
+
 def desk_orders(d, spec, n, change):
     """one desk fix → [(owner, order)]. "Regenerate the picture … Replace the body with: '…'" is a picture and a rewrite; read as one, the
     word "body" made it nobody's, and the 7:00 post of 24 December stopped with garbled lettering code could have replaced (E-201)"""
     if n == 1 and CLIP.search(change) and spec["slides"][0].get("clip"):
         return [("animation", change)]
     owner = words_owner(d, spec, n)
+    if owner == "copy" and own_picture(d, spec, n) and seen_not_read(spec["slides"][n - 1], change):
+        return [("picture", change)]
     parts = [x for x in ORDER.split(change) if x.strip()]
     draw = [x for x in parts if REDRAW.search(x)]
     if owner == "copy" and not draw and REPLACE.match(change):        # "Change the dek to match the picture": words, whatever they must match
@@ -694,6 +712,44 @@ def editable(s, figure):
     return bool(figure) and figure <= repair.numbers(text)
 
 
+DATE = re.compile(r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}(?:, 20\d\d)?(?!\d)"
+                  r"|(?<!\d)\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December)(?: 20\d\d)?")
+
+
+def figure_keys(told):
+    """what a repeat names, each to be counted on its own: a date whole, never its "1" and its year → ["October 1, 2027"]"""
+    dates = DATE.findall(told)
+    return dates + [x for x in repair.NUM.findall(DATE.sub(" ", told))]
+
+
+def times_told(s, key):
+    """how often the slide prints it; a date with or without its year"""
+    text = json.dumps(printed(s), ensure_ascii=False)
+    if DATE.fullmatch(key):
+        return len(re.findall(rf"(?<!\d){re.escape(re.sub(r',? 20[0-9][0-9]$', '', key))}(?!\d)", text))
+    return len(re.findall(rf"(?<![\d.,]){re.escape(key)}(?!\d|[.,]\d)", text))
+
+
+def told_once(s, patch, found):
+    """the new words with the heading's date and count said once: "pauses start on October 1, 2027" under that date → "start on that date"; "the top
+    1,000 listed companies" under "1,000 companies" → "the top listed companies\""""
+    keys = [k for f in found for k in f.get("once") or []]
+    head = str(patch.get("heading") or s.get("heading") or "")
+    body = BODY.get(s.get("block"), "copy")
+
+    def fix(x):
+        if not isinstance(x, str):
+            return x
+        for k in keys:
+            day = re.escape(re.sub(r",? 20\d\d$", "", k))
+            if DATE.fullmatch(k) and re.search(rf"(?<!\d){day}(?!\d)", head):
+                x = re.sub(rf"\b(on|from|by|after|until) {day}(?:,? 20\d\d)?(?!\d)", r"\1 that date", x)
+        for m in re.finditer(r"(?<![\d.,₹$€£])(\d[\d,]*) ([a-z]{4,})\b", head):
+            x = re.sub(rf"\b((?:the|these|those)(?: top)?) {re.escape(m[1])} (?=(?:[a-z]+ )?{m[2]}\b)", r"\1 ", x)
+        return x
+    return {k: ([fix(x) for x in v] if isinstance(v, list) else fix(v)) if k in ("dek", body) else v for k, v in patch.items()}
+
+
 def leaves_out(s, patch, told):
     """the slide says this idea now and would not with the new words"""
     words = set(re.findall(r"[a-z]{2,}", told.lower())) - {"of", "the", "an", "and", "in", "to", "for", "is", "its", "by", "on", "at", "with"}
@@ -742,6 +798,12 @@ def review_findings(d, spec, export=""):
         if not fig:                             # the review's own new line takes the idea off one of them: that slide is the one (E-235)
             at.sort(key=lambda n: not leaves_out(slide(n), given.get(n), told))
         here = {x for x in r.get("slides") or []}
+        if len(here) == 1 and at and (twice := [k for k in figure_keys(told) if times_told(slide(at[0]), k) > 1]):
+            # both tellings stand on this one slide: one of them stays. Ordered to take the date off altogether, code refused the desk's own finished
+            # words on two slides, and the writer took the start date off a slide about a start date (midday-2026-12-25-v2)
+            out.append({**finding("copy", f"{told} is told twice on this slide: say it once and use the other line for something new from the slide's facts", at[0]),
+                        "once": twice})
+            continue
         if fig and not at and len(here) == 1 and (n := next(iter(here))) and isinstance(n, int) and n > 1 and words_owner(d, spec, n) == "copy" \
                 and slide(n).get("type") != "end":
             at = [n]                            # a table's figure is locked, but the words beside it that say it again are not (E-499)
@@ -976,6 +1038,8 @@ def opened(s, found):
     """locked fields this round may change: named or quoted by a finding, or holding a figure it asks to remove"""
     drop = {x for f in found for x in f["drop"]}
     out = repair.unlocked(s, [f["what"] for f in found]) | {k for k in s.get("lockedCopy") or {} if drop & repair.numbers(s.get(k) or "")}
+    if any(times_told({"heading": s.get("heading"), "dek": s.get("dek")}, k) > 1 for f in found for k in f.get("once") or []):
+        out |= {"dek"} & set(s.get("lockedCopy") or {})                       # headline and dek both tell it: the dek is the one to give way
     return out | ({"dek"} & set(s.get("lockedCopy") or {}) if asked_lines(s, found)[1] > 0 else set())
 
 
@@ -1743,6 +1807,7 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
             if event_words.on(spec.get("slug")) else patch
         if body in ("bullets", "items") and isinstance(patch.get(body), list):
             patch = {**patch, body: [settle_words.dated(x, patch.get("heading") or s.get("heading")) for x in patch[body]]}
+        patch = told_once(s, patch, found) if theirs or any(f.get("once") for f in found) else patch
         patch = {k: v for k, v in patch.items() if v != s.get(k)}
         if set(patch) - {"heading", "dek", body}:
             return "", "changed a field that is not printed"
@@ -1802,9 +1867,11 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
         return "", f"the new words do not fit: the slide holds {slide_build.slide_word_limit(old)} words in all, and cut to that it says what it said before"
     lost = lost_now()
     kept = [f for f in found if f["drop"] and set(f["drop"]) & repair.numbers(printed(s))]
+    again = [k for f in found for k in f.get("once") or [] if times_told(s, k) > 1]
     # every fault at once: told only "40 words", the next answer still printed the figure that had to go (E-166)
     why = "; ".join([f"lost figure(s) {sorted(lost)[:3]}"] * bool(lost) + ["adds: " + "; ".join(worse)[:400]] * bool(worse)
-                    + [f"the figure is still there: {', '.join(sorted({x for f in kept for x in f['drop']}))}"] * bool(kept))
+                    + [f"the figure is still there: {', '.join(sorted({x for f in kept for x in f['drop']}))}"] * bool(kept)
+                    + [f"still told twice on this slide: {', '.join(again)}"] * bool(again))
     if why:
         spec["slides"][n - 1] = old
         return "", why + (f" — the group is “{s.get('who')}”, in these words" if "affected group" in why else "")
