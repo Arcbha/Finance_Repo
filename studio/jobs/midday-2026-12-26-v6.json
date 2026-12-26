@@ -1,54 +1,54 @@
 {
- "id": "midday-2026-12-26-v6",
- "started": "2026-12-26T08:54:41Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-26T08:54:41Z",
-   "note": "/midday 2026-12-26"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-26T17:04:43Z",
-   "note": "controller"
-  }
- ],
- "command": "/midday 2026-12-26",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-26T17:04:43Z",
- "branch": "main",
- "where": "github",
- "cost": {
-  "session_pct": 0.0,
-  "weekly_pct": 1.0,
-  "account": "main",
-  "accounts": [
-   "main"
+  "id": "midday-2026-12-26-v6",
+  "started": "2026-12-26T08:54:41Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-26T08:54:41Z",
+      "note": "/midday 2026-12-26"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-26T17:04:43Z",
+      "note": "controller"
+    }
   ],
-  "by_account": {
-   "main": {
+  "command": "/midday 2026-12-26",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-26T17:04:43Z",
+  "branch": "main",
+  "where": "github",
+  "cost": {
     "session_pct": 0.0,
-    "weekly_pct": 1.0,
-    "minutes": 0.3
-   }
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.2
+      }
+    },
+    "tokens": {
+      "input": 4,
+      "output": 1300,
+      "cache_read": 0,
+      "cache_write": 7623,
+      "total": 8927
+    },
+    "minutes": 0.2,
+    "failovers": 0,
+    "finished": "2026-12-26T17:03:47+00:00",
+    "kind": "midday",
+    "total_pct": 3.0,
+    "runs": 3
   },
-  "tokens": {
-   "input": 4,
-   "output": 2484,
-   "cache_read": 0,
-   "cache_write": 7804,
-   "total": 10292
-  },
-  "minutes": 0.3,
-  "failovers": 0,
-  "finished": "2026-12-26T15:57:19+00:00",
-  "kind": "midday",
-  "total_pct": 3.0,
-  "runs": 2
- },
- "publish": "ready",
- "issues": [],
- "reader_question": ""
+  "publish": "ready",
+  "issues": [],
+  "reader_question": ""
 }
