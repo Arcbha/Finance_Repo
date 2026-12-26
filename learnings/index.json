@@ -6,6 +6,7 @@
   "DEFERRED": 6,
   "IMPLEMENTED": 2,
   "REVIEWED": 2,
+  "SUBMITTED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2774,6 +2775,36 @@
    ]
   },
   {
+   "id": "A2-20261226-cover-words-that-need-a-box-are-already-caught-on-current-ma",
+   "title": "Cover words that need a box are already caught on current main; the last four clip stops had other causes",
+   "area": "engine/cover_build.py, engine/produce_end.py, engine/poster.py",
+   "priority": "P2",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": "A1-20261226-flag-cover-words-that-need-a-box-before-the-clip-is-bought",
+   "submitted_at": "2026-12-26T07:20:04+00:00",
+   "updated_at": "2026-12-26T07:20:04+00:00",
+   "revision": 1,
+   "key": "c34a6a0b97404e47",
+   "files": {
+    "benchmarks": [
+     "benchmarks/A2-20261226-cover-words-that-need-a-box-are-already-caught-on-current-ma/boxed_covers.py",
+     "benchmarks/A2-20261226-cover-words-that-need-a-box-are-already-caught-on-current-ma/loop_stops.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T07:20:04+00:00",
+     "by": "account-2"
+    }
+   ]
+  },
+  {
    "id": "A2-20261226-one-undrawn-screen-tile-can-stop-a-good-cover-after-its-pict",
    "title": "One undrawn screen tile can stop a good cover after its pictures are paid for",
    "area": "engine/poster.py (shoot), engine/editorial.py (inspect_cover)",
@@ -3151,9 +3182,9 @@
    "title": "Flag cover words that need a box before the clip is bought",
    "area": "engine/poster.py, engine/compose.py",
    "priority": "P1",
-   "status": "ASSIGNED",
-   "owner": "account-2",
-   "finding": null,
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261226-cover-words-that-need-a-box-are-already-caught-on-current-ma",
    "assigned_at": "2026-12-26T06:55:09+00:00"
   },
   {
