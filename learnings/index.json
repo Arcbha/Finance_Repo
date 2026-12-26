@@ -5,10 +5,9 @@
   "ADAPTED": 1,
   "CLOSED": 51,
   "DEFERRED": 9,
-  "IMPLEMENTED": 1,
   "REVIEWED": 8,
   "SUBMITTED": 5,
-  "VERIFIED": 5,
+  "VERIFIED": 6,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -4036,8 +4035,8 @@
    "title": "The free check before pictures are bought gives up on its own stand-in picture",
    "area": "engine/dry_run.py",
    "priority": "P1",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ADAPTED",
    "reason": "Own version: up to three more lent pictures when only contrast refuses the cover options",
    "prs": [
@@ -4046,7 +4045,7 @@
    "outcome": "Offline only; no paid build measured yet",
    "related": "A1-20261226-catch-paid-stops-with-a-free-check-before-anything-is-bought",
    "submitted_at": "2026-12-26T07:43:54+00:00",
-   "updated_at": "2026-12-26T10:19:05+00:00",
+   "updated_at": "2026-12-26T10:32:10+00:00",
    "revision": 2,
    "key": "72f6dd4b2a24355f",
    "files": {
@@ -4080,6 +4079,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-26T10:19:05+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-26T10:32:10+00:00",
+     "by": "account-2"
     }
    ]
   },
@@ -4466,8 +4470,8 @@
    "title": "Catch paid stops with a free check before anything is bought",
    "area": "engine/rehearse.py, engine/dry_run.py, engine/produce.py",
    "priority": "P1",
-   "status": "DELIVERED",
-   "owner": "account-1",
+   "status": "DONE",
+   "owner": null,
    "finding": "A2-20261226-the-dry-run-gives-up-on-a-cover-contrast-refusal-and-then-sa",
    "assigned_at": "2026-12-26T06:55:46+00:00"
   },
