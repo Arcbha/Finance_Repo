@@ -5,9 +5,9 @@ area: engine/cold_read.py, engine/repair_round.py
 severity: P0
 category: failed-build
 main_commit: f5b3f0ea3190800ebf8973cb7b40cd87f8249426
-status: open
+status: withdrawn
 created: 2026-12-26T16:20:17+00:00
-updated: 2026-12-26T16:20:17+00:00
+updated: 2026-12-26T17:01:48+00:00
 revision: 1
 ---
 ## Problem

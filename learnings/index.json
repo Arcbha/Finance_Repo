@@ -5,8 +5,8 @@
   "DEFERRED": 9,
   "REJECTED": 3,
   "REVIEWED": 5,
-  "SUBMITTED": 9,
-  "WITHDRAWN": 2
+  "SUBMITTED": 8,
+  "WITHDRAWN": 3
  },
  "findings": [
   {
@@ -2907,17 +2907,17 @@
    "title": "A cover's date label stops a post that the desk has passed, when the review lists the date alone",
    "area": "engine/cold_read.py, engine/repair_round.py",
    "priority": "P0",
-   "status": "SUBMITTED",
-   "owner": "account-1",
+   "status": "WITHDRAWN",
+   "owner": null,
    "decision": null,
    "reason": null,
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T16:20:17+00:00",
-   "updated_at": "2026-12-26T16:20:17+00:00",
+   "updated_at": "2026-12-26T17:01:48+00:00",
    "revision": 1,
-   "key": "ddc5aab559fa173f",
+   "key": "6c6f39d0edc8e5e8",
    "files": {
     "patches": [
      "proposed-patches/A2-20261226-a-cover-s-date-label-stops-a-post-that-the-desk-has-passed-w/label.patch"
@@ -2927,6 +2927,11 @@
     {
      "status": "SUBMITTED",
      "at": "2026-12-26T16:20:17+00:00",
+     "by": "account-2"
+    },
+    {
+     "status": "WITHDRAWN",
+     "at": "2026-12-26T17:01:48+00:00",
      "by": "account-2"
     }
    ]
