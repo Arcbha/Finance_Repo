@@ -6,7 +6,7 @@
   "DEFERRED": 6,
   "IMPLEMENTED": 3,
   "REVIEWED": 14,
-  "SUBMITTED": 1,
+  "SUBMITTED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -3062,6 +3062,38 @@
    ]
   },
   {
+   "id": "A2-20261226-covers-turn-the-saved-artwork-down-because-most-of-it-leaves",
+   "title": "Covers turn the saved artwork down because most of it leaves no room for words",
+   "area": "engine/creative_director.py, engine/cover_build.py, engine/cover_ready.py (new)",
+   "priority": "P2",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": "A1-20261226-offer-the-editor-s-saved-artwork-to-covers-built-by-the-cont",
+   "submitted_at": "2026-12-26T10:01:56+00:00",
+   "updated_at": "2026-12-26T10:01:56+00:00",
+   "revision": 1,
+   "key": "4f62790f546f2d31",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-covers-turn-the-saved-artwork-down-because-most-of-it-leaves/test_cover_ready.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-covers-turn-the-saved-artwork-down-because-most-of-it-leaves/saved-art.patch"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T10:01:56+00:00",
+     "by": "account-2"
+    }
+   ]
+  },
+  {
    "id": "A2-20261226-five-more-reel-companies-hold-once-the-filing-reader-follows",
    "title": "Five more reel companies hold once the filing reader follows their tables",
    "area": "engine/flow_filing.py, studio/flowviz/filings.json",
@@ -4062,9 +4094,9 @@
    "title": "Offer the editor's saved artwork to covers built by the controller",
    "area": "engine/schedule.py, engine/poster.py, the controller's cover call",
    "priority": "P2",
-   "status": "ASSIGNED",
-   "owner": "account-2",
-   "finding": null,
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261226-covers-turn-the-saved-artwork-down-because-most-of-it-leaves",
    "assigned_at": "2026-12-26T06:55:23+00:00"
   },
   {

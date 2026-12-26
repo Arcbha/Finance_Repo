@@ -1,0 +1,992 @@
+diff --git a/engine/cover_build.py b/engine/cover_build.py
+index c792df5f4..134dc39c8 100644
+--- a/engine/cover_build.py
++++ b/engine/cover_build.py
+@@ -252,6 +252,8 @@ def problems(spec, color, kind_of_post=""):
+         if art.get("prompt") and re.search(r"\b(text|letters|words|logo|headline|caption)\b(?! *(?:free|less))", art["prompt"], re.I) \
+                 and not re.search(r"\bno (text|letters|words|logos?)\b", art["prompt"], re.I):
+             out.append(f"{oid}: the picture must carry no letters — say \"no text, no letters, no logos\" in the prompt")
++        if art.get("ground") and not (art.get("src") and ink(color, art["ground"])):
++            out.append(f"{oid}: art.ground is a color.json token under an editor picture (art.src)")
+         claim, dek, label = o.get("claim") or {}, o.get("dek") or {}, o.get("label") or {}
+         if not claim.get("lines"):
+             out.append(f"{oid}: no claim lines")
+@@ -306,6 +308,64 @@ def placed(img_path, position="50% 50%"):
+     return im.crop((left, top, left + W, top + H))
+ 
+ 
++STANDS = (560, 740)         # px: how tall a picture on a flat ground is at the foot of the cover; the words have what is above it
++PLAIN = 6                   # 0-255: a picture whose rim varies less than this ends in one colour, and the ground takes that colour
++
++
++def words_end(o):
++    """where the words over a picture on a flat ground end: as planned when that leaves the picture its height, else label, claim and dek
++    stacked from the top (make_room's own places)"""
++    dek = o.get("dek") or {}
++    planned = box(dek, "dek")[1] + box(dek, "dek")[3] if dek.get("lines") and dek.get("y") else H
++    if planned <= H - STANDS[0] - AIR - LIFT_GAPS[0]:
++        return planned
++    y = BAND + 8
++    for kind, gap in (("label", LIFT_GAPS[0]), ("claim", LIFT_GAPS[1]), ("dek", 0)):
++        if (o.get(kind) or {}).get("lines") or (o.get(kind) or {}).get("text"):
++            y += box(o[kind], kind)[3] + gap
++    return y
++
++
++def grounded(src, o, color):
++    """art.ground = a color.json token: the editor's picture at the foot of the cover on that flat colour, the words above it. For a
++    picture with no calm part of its own (31 of 74 saved ones, most of them wide): cut to 4:5 it lost half of itself and still had no
++    room for a claim, so every cover turned it down. A picture that ends in one plain colour is shown whole and its ground goes on in
++    that colour, with no seam. Made once as pixels, so the page, the loop and the gates see one 4:5 picture."""
++    from PIL import Image, ImageStat
++    hexed = ink(color, (o.get("art") or {}).get("ground") or "")
++    if not hexed or not (ROOT / src).is_file():
++        return src
++    p = ROOT / src
++    with Image.open(p) as im:
++        im = im.convert("RGB")
++    k = 2 if min(im.size) >= 1000 else 1
++    e = max(2, min(im.size) // 60)
++    rim = Image.new("RGB", (im.width, 4 * e))
++    for n, part in enumerate(((0, e, im.width, 2 * e), (0, im.height - 2 * e, im.width, im.height - e))):
++        rim.paste(im.crop(part), (0, n * e))
++    for n, x in enumerate((e, im.width - 2 * e)):
++        rim.paste(im.crop((x, 0, x + e, im.height)).resize((im.width, e)), (0, (n + 2) * e))
++    stat = ImageStat.Stat(rim)
++    plain = max(stat.stddev) < PLAIN
++    ground = tuple(round(v) for v in stat.mean) if plain else tuple(int(hexed[i:i + 2], 16) for i in (1, 3, 5))
++    tall = max(STANDS[0], min(STANDS[1], round(W * im.height / im.width), H - words_end(o) - AIR - LIFT_GAPS[0])) * k
++    out = p.with_name(f"{p.stem}-on-{'%02x%02x%02x' % ground}-{tall}.png")
++    if not out.is_file():
++        s = (min if plain else max)(W * k / im.width, tall / im.height)
++        im = im.crop((e, e, im.width - e, im.height - e)) if plain else im      # a screenshot's hairline border would show as a frame
++        im = im.resize((round(im.width * s), round(im.height * s)) if plain else (max(W * k, round(im.width * s)), max(tall, round(im.height * s))),
++                       Image.LANCZOS)
++        px, py = (float(v.rstrip("%")) / 100 for v in ((o["art"].get("position") or "50% 50%").split() + ["50%"])[:2])
++        page_ = Image.new("RGB", (W * k, H * k), ground)
++        if plain:
++            page_.paste(im, ((W * k - im.width) // 2, H * k - tall + (tall - im.height) // 2))
++        else:
++            left, top = round((im.width - W * k) * px), round((im.height - tall) * py)
++            page_.paste(im.crop((left, top, left + W * k, top + tall)), (0, H * k - tall))
++        page_.save(out)
++    return out.relative_to(ROOT).as_posix()
++
++
+ def ground_under(page, b, kind):
+     """(dark, light, spread, edges) under a text box: 5th / 95th luminance percentile, the std, and the share of pixels on a
+     hard edge — a thin antenna or outline crossing the words is art under text even when the box is mostly flat paper"""
+@@ -568,7 +628,7 @@ def preflight(spec, color, slug=None, fit=False):
+         pages = {}
+         for o in json.loads(json.dumps(spec.get("options") or [])):
+             src = (o.get("art") or {}).get("src")
+-            src = src if src and (ROOT / src).is_file() else stand_in
++            src = grounded(src, o, color) if src and (ROOT / src).is_file() else stand_in
+             if src != stand_in:
+                 settle(o, placed(ROOT / src, (o.get("art") or {}).get("position", "50% 50%")), color)
+             (tmp / f"{o.get('id', 'x')}.html").write_text(page(o, color, src, "preflight"))
+@@ -1082,8 +1142,9 @@ def options(slug):
+     concepts, notes = [], []
+     for o in spec["options"]:
+         src = picture(slug, o)
+-        notes += settle(o, placed(ROOT / src, (o.get("art") or {}).get("position", "50% 50%")), color)
+-        (cd / f"{o['id']}.html").write_text(page(o, color, src, " ".join(o["claim"]["lines"]).replace("*", "")))
++        shown = grounded(src, o, color)
++        notes += settle(o, placed(ROOT / shown, (o.get("art") or {}).get("position", "50% 50%")), color)
++        (cd / f"{o['id']}.html").write_text(page(o, color, shown, " ".join(o["claim"]["lines"]).replace("*", "")))
+         concepts.append({"id": o["id"], "kind": o["kind"], "from": "art" if o["kind"] == "same-art" else "story",
+                          "title": o.get("title", ""), "idea": o.get("idea", ""), "beats": o.get("beats", ""),
+                          "html": f"{o['id']}.html", **provenance(slug, src), "builtBy": "cover_build"})
+@@ -1125,7 +1186,7 @@ def finish(slug, pick=None):
+     cj = d / "concepts/concepts.json"
+     src = next((c.get("seedreamAsset") or c.get("artworkReference") for c in json.loads(cj.read_text())["concepts"] if c["id"] == pick), None) if cj.exists() else None
+     src = src or picture(slug, o)
+-    shown = sharpen(src, slug=post_slug(d.name))      # the page shows the upscaled copy; provenance keeps the bought file
++    shown = grounded(sharpen(src, slug=post_slug(d.name)), o, color)      # the page shows the upscaled copy; provenance keeps the bought file
+     if down := standing(d, shown):
+         o["art"] = {**(o.get("art") or {}), "shift": down}
+     elif filmed_as_is(d, shown):
+diff --git a/engine/cover_ready.py b/engine/cover_ready.py
+new file mode 100644
+index 000000000..400db2e32
+--- /dev/null
++++ b/engine/cover_ready.py
+@@ -0,0 +1,163 @@
++#!/usr/bin/env python3
++"""engine/cover_ready.py — which of the editor's saved pictures can carry a cover, and how, measured by code before the cover call.
++
++The controller's cover call was offered the 40 OLDEST unused pictures by path alone, beside a sheet that shows each about 76 px wide.
++Of 29 covers two took one, the same picture both times; the rest said the picture fills the frame (no calm ground for the words) or is
++a page full of someone else's lettering. Both can be measured for nothing:
++  lettering   words of 3+ letters tesseract reads in the picture; more than LETTERED = a page or a poster: taste only
++  calm        where a cover's words stand without a plate, by cover_build's own test (ground_under: BUSY and EDGES)
++  on ground   no calm part, but no lettering: whole at the foot of the cover, on a flat approved colour (cover_build.grounded)
++
++  python3 engine/cover_ready.py            measure what is new (kept in studio/artwork/cover-ready.json by the picture's hash), print it
++"""
++import hashlib
++import json
++import re
++import subprocess
++import sys
++import tempfile
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / "engine"))
++KEPT = ROOT / "studio/artwork/cover-ready.json"
++VERSION = 1
++MOST, COLS = 16, 4   # pictures offered to one cover, and columns on their sheet
++LETTERED = 1        # words read in the picture: above this it is a page or a poster, not a picture for our words
++ZONES = {"top": (60, 140, 960, 420), "bottom": (60, 810, 960, 420), "top left": (60, 140, 560, 560), "top right": (460, 140, 560, 560),
++         "bottom left": (60, 690, 560, 560), "bottom right": (460, 690, 560, 560)}
++SMALL = 150         # px on the short side: less than this is a crumb of a page, not a picture
++FLAT = 0.02         # a frame quieter than this from edge to edge is a plain colour: no picture at all
++
++
++def lettering(path):
++    """→ the number of words of 3+ letters in the picture, or None when tesseract cannot say. A small picture is read at 2,000 px: a
++    menu line or a maker's name in a screenshot is 8 px tall as saved"""
++    from PIL import Image
++    try:
++        with Image.open(path) as im, tempfile.TemporaryDirectory() as t:
++            im = im.convert("RGB")
++            if (k := 2000 / max(im.size)) > 1:
++                im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
++            im.save(Path(t) / "read.png")
++            r = subprocess.run(["tesseract", str(Path(t) / "read.png"), "-", "--psm", "11", "tsv"], capture_output=True, text=True, timeout=60)
++    except (OSError, subprocess.TimeoutExpired):
++        return None
++    if r.returncode:
++        return None
++    rows = [x.split("\t") for x in r.stdout.splitlines()[1:]]
++    return sum(1 for x in rows if len(x) == 12 and float(x[10]) >= 80 and sum(c.isalpha() for c in x[11]) >= 3)
++
++
++def calm(path):
++    """→ [zone at position]: where 420-560 px of cover words stand on calm ground, one position a zone;
++    None for a plain colour from edge to edge, which is no picture"""
++    import cover_build as cb
++    from PIL import Image
++    with Image.open(path) as im:
++        w, h = im.size
++    spots = ("50% 0%", "50% 100%", "50% 50%") if w * cb.H < h * cb.W else ("0% 50%", "100% 50%", "50% 50%")
++    out = {}
++    for at in spots:
++        page = cb.placed(path, at)
++        if cb.ground_under(page, {"x": 0, "y": 0, "w": cb.W, "lines": ["x"], "size": cb.H}, "claim")[2] < FLAT:
++            return None
++        for zone, (x, y, zw, zh) in ZONES.items():
++            if zone in out:
++                continue
++            spread, edges = cb.ground_under(page, {"x": x, "y": y, "w": zw, "lines": ["x"], "size": zh}, "claim")[2:]
++            if spread <= cb.BUSY and edges <= cb.EDGES:
++                out[zone] = at
++    return [f"{z} at {at}" for z, at in out.items()]
++
++
++def measure(path):
++    from PIL import Image
++    with Image.open(path) as im:
++        if min(im.size) < SMALL:
++            return {"words": 0, "use": None, "calm": []}
++    words = lettering(path)
++    if words is None or words > LETTERED:
++        return {"words": words, "use": None, "calm": []}
++    spots = calm(path)
++    return {"words": words, "use": None if spots is None else "calm" if spots else "ground", "calm": spots or []}
++
++
++def shelf(pictures, keep=True):
++    """[{id, src, note, file}] → the ones a cover can use, each with `use` (calm | ground) and `calm` (where the words go)"""
++    try:
++        kept = json.loads(KEPT.read_text())
++        kept = kept["pictures"] if kept.get("version") == VERSION else {}
++    except (OSError, ValueError, KeyError):
++        kept = {}
++    out, new = [], False
++    for p in pictures:
++        try:
++            key = hashlib.sha256(Path(p["file"]).read_bytes()).hexdigest()[:16]
++            if key not in kept:
++                row = {"id": p["id"], **measure(p["file"])}
++                if row["words"] is None:                 # no tesseract here: not measured, so not kept and not offered
++                    continue
++                kept[key], new = row, True
++        except Exception:                                # noqa: BLE001 — a picture that cannot be read is only not offered
++            continue
++        if kept[key]["use"]:
++            out.append({**p, "use": kept[key]["use"], "calm": kept[key]["calm"]})
++    if new and keep:
++        KEPT.parent.mkdir(parents=True, exist_ok=True)
++        KEPT.write_text(json.dumps({"version": VERSION, "pictures": kept}, indent=1, sort_keys=True) + "\n")
++    return out
++
++
++def offer(slug, story="", most=MOST):
++    """the pictures this cover is offered: a note that shares a word with the story first, then in an order that differs from post to
++    post, so the whole shelf comes round; at most half of them on a flat ground"""
++    said = {w for w in re.findall(r"[a-z]{5,}", story.lower())}
++    def rank(p):
++        near = len(said & set(re.findall(r"[a-z]{5,}", (p["note"] or "").lower())))
++        return (-near, hashlib.sha256(f"{slug}{p['id']}".encode()).hexdigest())
++    rows = sorted(shelf(unused()), key=rank)
++    whole = [p for p in rows if p["use"] == "calm"]
++    flat = [p for p in rows if p["use"] == "ground"]
++    n = max(most // 2, most - len(whole))
++    return whole[:most - min(n, len(flat))] + flat[:n]
++
++
++def line(p):
++    where = "words " + ", ".join(p["calm"][:2]) if p["use"] == "calm" else "on a ground"
++    return f"- {p['src']} · {where}" + (f" · note: {p['note'][:160]}" if p["note"] else "")
++
++
++def sheet(rows, to):
++    """the offered pictures, whole and large enough to judge (about 1,000 tokens), each under its id"""
++    from PIL import Image, ImageDraw
++    if not rows:
++        return None
++    tw, th, g = 232, 200, 6
++    out = Image.new("RGB", (COLS * (tw + g) + g, -(-len(rows) // COLS) * (th + 20 + g) + g), (246, 246, 246))
++    dr = ImageDraw.Draw(out)
++    for k, p in enumerate(rows):
++        x, y = g + (k % COLS) * (tw + g), g + (k // COLS) * (th + 20 + g)
++        with Image.open(p["file"]) as im:
++            im = im.convert("RGB")
++            im.thumbnail((tw, th))
++            out.paste(im, (x + (tw - im.width) // 2, y + (th - im.height) // 2))
++        dr.text((x + 2, y + th + 3), p["id"], fill=(30, 30, 30), font_size=13)
++    out.save(to, quality=85)
++    return to
++
++
++def unused():
++    import schedule
++    taken = schedule._taken()
++    return [{"id": b["id"], "note": b.get("note") or "", "src": f"studio/artwork/bm-{b['id']}/{b['_imgs'][0]}", "file": b["_dir"] / b["_imgs"][0]}
++            for b in schedule._bookmarks() if b["id"] not in taken and b["_imgs"]]
++
++
++if __name__ == "__main__":
++    have = unused()
++    rows = shelf(have)
++    for r in rows:
++        print(f"{r['id']}: {r['use']} {', '.join(r['calm'])}".rstrip())
++    print(f"{len(have)} unused pictures · {sum(r['use'] == 'calm' for r in rows)} carry a cover's words as they are · "
++          f"{sum(r['use'] == 'ground' for r in rows)} on a flat ground · {len(have) - len(rows)} taste only (lettering or no picture)")
+diff --git a/engine/creative_director.py b/engine/creative_director.py
+index ed3bb0558..7d049052e 100644
+--- a/engine/creative_director.py
++++ b/engine/creative_director.py
+@@ -26,9 +26,10 @@ from pathlib import Path
+ ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT / "engine"))
+ 
++import cover_ready  # noqa: E402
+ import edition_plan  # noqa: E402
+ 
+-SHEETS = ("taste-sheet.jpg", "recent.jpg", "palette-seeds.jpg")
++SHEETS = ("taste-sheet.jpg", "cover-offer.jpg", "recent.jpg", "palette-seeds.jpg")
+ HEX = re.compile(r"#[0-9A-Fa-f]{6}\b")
+ COLOR_KEYS = ("theme", "signals", "seeds", "accent", "accent_text", "counter", "counter_text", "gain", "loss", "ground", "base",
+               "type", "type_soft", "scrim", "hairline", "roles", "chromeColors", "seedream", "seedream_c", "grade_vf", "slides",
+@@ -43,6 +44,8 @@ RULES = """House rules for the cover (COVER-PLAYBOOK, condensed; the engine chec
+   3D, collage, engraving). Pictures are pixels: never an SVG or code-drawn figure, face, prop or scene.
+ - An editor picture is either the BASE (coverTest.artwork.chose = it = art.src; mode keep|reimagine) or only TASTE (chose null,
+   it may sit in a Seedream art.ref as inspiration, mode "own", coverTest.artwork.taste says what it lent). Never both.
++- A saved picture need not show the company or the product: a charged metaphor for what happened is enough, and it is the editor's own
++  taste. Look for that link first; chose null only when none of the offered ones can carry the news. Never one with lettering in it.
+ - The cover drives the story: its overall picture gives the context of the news (literal, a charged metaphor, or a mix).
+ - Claim: ≤ 9 words, one tension word marked *like this*, and it names a company, an index or a figure a reader can check
+   ("Sensex sinks for a *third* day", never a mood like "Three falls. Now the open."), and it says what happened: the move,
+@@ -148,6 +151,14 @@ def offered_art(slug):
+     return out
+ 
+ 
++def cover_offer(slug, d, story):
++    """the saved pictures this cover can really use (engine/cover_ready.py) and their sheet; none → no sheet, no old one left"""
++    arts, to = cover_ready.offer(slug, story), d / "cover-offer.jpg"
++    to.unlink(missing_ok=True)
++    cover_ready.sheet(arts, to)
++    return arts
++
++
+ def shape(value, longest=60):
+     """an example shown for its shape only: long strings are cut, lists keep three items"""
+     if isinstance(value, dict):
+@@ -199,18 +210,19 @@ def brief(slug):
+     seeds = json.loads((d / "palette-seeds.json").read_text()).get("seeds", []) if (d / "palette-seeds.json").is_file() else []
+     fresh = (d / "fresh-brief.md").read_text()[:2500] if (d / "fresh-brief.md").is_file() else ""
+     m = re.match(r"(premarket|postmarket|midday|evening)-(\d{4}-\d{2}-\d{2})", slug)
++    arts = cover_offer(slug, d, " ".join(story))
+     sheets = [str(d / s) for s in SHEETS if (d / s).is_file()]
+     facts = confirmed_facts(notes)
+     leader = spec.get("leaderFace")
+     slim = lean(slug)
+-    arts = offered_art(slug)[:40]
+     return "\n".join([
+         "You are the poster-artist and the colorist of The Rupee Magazine (Instagram carousels on Indian markets, 4:5, 1080×1350).",
+         "Make this post's palette and its two cover options as DATA. The engine buys the pictures, sets the type and renders.",
+         "",
+         ("FIRST look at the sheets above, each under its file name: " + ", ".join(Path(s).name for s in sheets) + "." if slim else
+-         "FIRST, in ONE turn, Read these sheets together (three Read calls in the same reply): " + ", ".join(sheets) + "."),
++         "FIRST, in ONE turn, Read these sheets together (one reply): " + ", ".join(sheets) + "."),
+         "  taste-sheet.jpg = the editor's taste (every bookmark picture; ≥ 60 % of posts take one as the cover's base),",
++        "  cover-offer.jpg = the saved pictures a cover can use today, whole,",
+         "  recent.jpg = the last posts (what rests), palette-seeds.jpg = today's palette library (ids on the swatches).",
+         "THEN answer with ONE JSON object and nothing else: no prose before or after, no code fence, keys exactly color,",
+         "cover_spec and strategy at the top level. No other tool, no second look.",
+@@ -225,9 +237,10 @@ def brief(slug):
+         "VERIFIED FACTS (only these may appear as figures):",
+         *[fact_line(k, v)[:240] if slim else f"- {k}: {v[:220]}" for k, v in list(facts.items())[:30]],
+         "",
+-        "EDITOR ARTWORK OFFERED (unused; option a may take one as art.src, by its path):",
+-        *(["(a picture's id is its folder name without bm-)", *[f"- {a['src']}" + (f" · note: {a['note']}" if a["note"] else "") for a in arts]]
+-          if slim and arts else [f"- {a['id']} · {a['src']} · note: {a['note'] or '—'}" for a in arts] or ["- none"]),
++        "EDITOR ARTWORK OFFERED (cover-offer.jpg, unused; option a may take one as art.src, by its path; its id is the folder name",
++        "without bm-). \"words top at 50% 0%\" = with that art.position the claim and dek stand on calm ground there. \"on a ground\" =",
++        "add art.ground (a color.json token): the engine stands the picture whole at the foot on that flat colour, words y 132-590:",
++        *([cover_ready.line(a) for a in arts] or ["- none"]),
+         "",
+         "PALETTE SEEDS (id: hexes):",
+         *[f"- {s['id']}: {' '.join(s['hex'])}" for s in seeds[:24]],
+@@ -241,13 +254,13 @@ def brief(slug):
+         "ANSWER SHAPE:",
+         '{"color": <color.json: every key of the example below, chosen_by "colorist", seeds {"used": [ids], "how": "…"}>,',
+         ' "cover_spec": {"options": [{"id": "a", "kind": "same-art", "title": "…", "idea": "…", "beats": "…", "alt": "…",',
+-        '     "art": {"src": "<an offered artwork path>", "position": "50% 0%"}',
++        '     "art": {"src": "<an offered artwork path>", "position": "50% 0%", "ground": "<token, only for \\"on a ground\\">"}',
+         '        or {"prompt": "…", "ref": ["<artwork path>"], "size": "1280x1600", "position": "50% 50%"},',
+         '     "label": {"text": "…", "x": 60, "y": 150, "size": 28},',
+         '     "claim": {"lines": ["…"], "x": 60, "y": 222, "w": 600, "size": 96, "ink": "type", "emph": "accent_text"},',
+         '     "dek": {"lines": ["…"], "x": 60, "y": 980, "w": 520, "size": 44, "ink": "type"},',
+         '     "coverTest": {"mode": "keep|reimagine|own", "language": {"medium": "…", "kept": "…", "fresh": "…"},',
+-        '       "artwork": {"offered": [<offered ids>], "chose": "<art.src path or null>", "why": "…",',
++        '       "artwork": {"chose": "<art.src path or null>", "why": "…",',
+         '                   "taste": {"from": "<taste-sheet picture id>", "took": "<what you took from it>"}}},',
+         '     "motion": {"action": "<the cover loop: one sentence naming what physically moves in THIS picture and how, in a',
+         '                steady repeating cycle>", "still": "<what stays still: the text fields, the ground>"},',
+@@ -317,6 +330,9 @@ def normalize(reply):
+     done += [f"{i}: the target's figure told once, in the dek" for i in cover_build.target_once((reply or {}).get("cover_spec"))]
+     editor = re.compile(r"^studio/(artwork|editor-assets)/")
+     for o in ((reply or {}).get("cover_spec") or {}).get("options") or []:
++        said = (o.get("coverTest") or {}).get("artwork") if isinstance(o.get("coverTest"), dict) else None
++        if isinstance(said, dict):                       # what was offered is ours to record: 40 ids typed back twice were ~2,200 characters
++            said.setdefault("offered", "cover-offer.jpg")
+         src = (o.get("art") or {}).get("src")
+         if not (src and editor.match(str(src))):
+             continue
+diff --git a/engine/test_cover_ready.py b/engine/test_cover_ready.py
+new file mode 100644
+index 000000000..0af70d503
+--- /dev/null
++++ b/engine/test_cover_ready.py
+@@ -0,0 +1,111 @@
++"""engine/cover_ready.py + cover_build.grounded — the editor's saved pictures offered to a controller cover: measured, not listed by age"""
++import sys
++from pathlib import Path
++
++import pytest
++from PIL import Image, ImageDraw
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / "engine"))
++import cover_build  # noqa: E402
++import cover_ready  # noqa: E402
++import creative_director  # noqa: E402
++
++COLOR = {"base": "#EDEDE9", "ground": ["#EDEDE9"], "type": "#17191E", "type_soft": "#55595F", "loss": "#A8231A", "plate": "#F7F7F4"}
++
++
++def busy(size):
++    im = Image.new("RGB", size, "#204080")
++    d = ImageDraw.Draw(im)
++    for x in range(0, size[0], 24):
++        for y in range(0, size[1], 24):
++            if (x + y) // 24 % 2:
++                d.rectangle((x, y, x + 24, y + 24), fill="#F0C040")
++    return im
++
++
++@pytest.fixture
++def pictures(tmp_path, monkeypatch):
++    monkeypatch.setattr(cover_ready, "KEPT", tmp_path / "ready.json")
++    monkeypatch.setattr(cover_ready, "lettering", lambda p: 9 if "page" in str(p) else 0)
++    calm = Image.new("RGB", (800, 1000), "#CFE0F0")
++    ImageDraw.Draw(calm).ellipse((250, 560, 550, 960), fill="#A03020")
++    made = {"calm": calm, "busy": busy((960, 720)), "page": calm.rotate(180), "plain": Image.new("RGB", (800, 1000), "#80A050"),
++            "crumb": busy((90, 60))}
++    for n, im in made.items():
++        im.save(tmp_path / f"{n}.png")
++    return [{"id": n, "note": "a bridge over water" if n == "busy" else "", "src": f"studio/artwork/bm-{n}/01.jpg", "file": tmp_path / f"{n}.png"}
++            for n in made]
++
++
++def test_each_picture_is_offered_for_what_it_can_carry(pictures):
++    rows = {r["id"]: r for r in cover_ready.shelf(pictures)}
++    assert set(rows) == {"calm", "busy"}                 # a page of lettering, a plain colour and a crumb are taste only
++    assert rows["calm"]["use"] == "calm" and any(z.startswith("top") for z in rows["calm"]["calm"])
++    assert rows["busy"]["use"] == "ground"
++
++
++def test_a_picture_is_measured_once(pictures, monkeypatch):
++    first = cover_ready.shelf(pictures)
++    monkeypatch.setattr(cover_ready, "measure", lambda p: pytest.fail("measured again"))
++    assert [r["id"] for r in cover_ready.shelf(pictures)] == [r["id"] for r in first]
++
++
++def test_without_tesseract_nothing_is_offered_and_nothing_is_kept(pictures, monkeypatch):
++    monkeypatch.setattr(cover_ready, "lettering", lambda p: None)
++    assert cover_ready.shelf([p for p in pictures if p["id"] != "crumb"]) == [] and not cover_ready.KEPT.exists()
++
++
++def test_the_offer_is_short_differs_by_post_and_puts_a_fitting_note_first(monkeypatch):
++    many = [{"id": f"p{i}", "note": "the bridge opens" if i == 29 else "", "src": f"s{i}", "use": "ground" if i % 3 else "calm", "calm": []} for i in range(40)]
++    monkeypatch.setattr(cover_ready, "unused", lambda: many)
++    monkeypatch.setattr(cover_ready, "shelf", lambda p: p)
++    a, b = cover_ready.offer("midday-2026-12-24"), cover_ready.offer("evening-2026-12-24")
++    assert len(a) == len(b) == cover_ready.MOST and [x["id"] for x in a] != [x["id"] for x in b]
++    assert "p29" in [x["id"] for x in cover_ready.offer("midday-2026-12-24", "A new bridge for Mumbai")]
++
++
++def test_a_wide_picture_stands_whole_under_the_words(tmp_path, monkeypatch):
++    monkeypatch.setattr(cover_build, "ROOT", tmp_path)
++    busy((960, 640)).save(tmp_path / "wide.png")
++    o = {"id": "a", "art": {"src": "wide.png", "ground": "base"}, "label": {"text": "2 January", "x": 60, "y": 150, "size": 28},
++         "claim": {"lines": ["Chips surged.", "Nifty may *rise*."], "x": 60, "y": 222, "w": 700, "size": 96, "emph": "loss"},
++         "dek": {"lines": ["Micron's outlook fell short."], "x": 60, "y": 1100, "w": 800, "size": 44}}
++    shown = cover_build.grounded("wide.png", o, COLOR)
++    im = Image.open(tmp_path / shown).convert("RGB")
++    assert im.size == (1080, 1350) and im.getpixel((500, 300)) == (0xED, 0xED, 0xE9) and im.getpixel((500, 1000)) != (0xED, 0xED, 0xE9)
++    cover_build.settle(o, cover_build.placed(tmp_path / shown), COLOR)
++    assert not any(o[k].get("plate") for k in ("label", "claim", "dek")) and o["dek"]["y"] < 610       # above the picture, no white box
++    assert cover_build.grounded("wide.png", {"art": {"src": "wide.png"}}, COLOR) == "wide.png"          # no ground asked: as before
++
++
++def test_a_ground_needs_a_token_and_an_editor_picture():
++    def bad(art):
++        o = {"id": "a", "kind": "same-art", "art": art, "claim": {"lines": ["Nifty *rises*"], "x": 60, "y": 222, "size": 96}}
++        return " ".join(cover_build.problems({"options": [o]}, COLOR))
++    assert "art.ground" in bad({"src": "x.png", "ground": "#ABCDEF"}) and "art.ground" in bad({"prompt": "a lamp, no text", "ground": "base"})
++    assert "art.ground" not in bad({"src": "x.png", "ground": "base"})
++
++
++def test_the_brief_offers_them_with_their_sheet_and_the_answer_need_not_list_them(monkeypatch, tmp_path):
++    rows = [{"id": "p1", "note": "", "src": "studio/artwork/bm-p1/01.jpg", "use": "calm", "calm": ["top at 50% 0%"], "file": tmp_path / "p.png"},
++            {"id": "p2", "note": "n", "src": "studio/artwork/bm-p2/01.jpg", "use": "ground", "calm": [], "file": tmp_path / "p.png"}]
++    busy((300, 200)).save(tmp_path / "p.png")
++    monkeypatch.setattr(cover_ready, "offer", lambda slug, story: rows)
++    assert creative_director.cover_offer("x", tmp_path, "") == rows and (tmp_path / "cover-offer.jpg").is_file()
++    assert cover_ready.line(rows[0]).endswith("· words top at 50% 0%") and "on a ground · note: n" in cover_ready.line(rows[1])
++    monkeypatch.setattr(cover_ready, "offer", lambda slug, story: [])
++    creative_director.cover_offer("x", tmp_path, "")
++    assert not (tmp_path / "cover-offer.jpg").exists()   # never an older build's sheet
++
++
++def test_a_picture_that_ends_in_one_colour_is_shown_whole_with_no_seam(tmp_path, monkeypatch):
++    monkeypatch.setattr(cover_build, "ROOT", tmp_path)
++    im = Image.new("RGB", (900, 700), "#F8F4F0")
++    ImageDraw.Draw(im).rectangle((300, 40, 600, 660), fill="#C02040")
++    im.save(tmp_path / "dancer.png")
++    o = {"art": {"src": "dancer.png", "ground": "base"}, "claim": {"lines": ["A", "B", "C"], "size": 96}, "dek": {"lines": ["d", "e"], "size": 44}}
++    got = Image.open(tmp_path / cover_build.grounded("dancer.png", o, COLOR)).convert("RGB")
++    assert got.getpixel((20, 100)) == got.getpixel((20, 1000)) == (0xF8, 0xF4, 0xF0)                    # the ground is the picture's own
++    red = [y for y in range(1350) if got.getpixel((540, y))[0] == 0xC0]
++    assert red and red[0] > cover_build.words_end(o) + cover_build.AIR and red[-1] < 1349               # whole, clear of the words
+diff --git a/studio/artwork/cover-ready.json b/studio/artwork/cover-ready.json
+new file mode 100644
+index 000000000..68c76c94c
+--- /dev/null
++++ b/studio/artwork/cover-ready.json
+@@ -0,0 +1,490 @@
++{
++ "pictures": {
++  "039776f234c23f6d": {
++   "calm": [],
++   "id": "20261130-173110-shots-27",
++   "use": "ground",
++   "words": 0
++  },
++  "06425254335f3c06": {
++   "calm": [],
++   "id": "20261128-191440-shots-26",
++   "use": "ground",
++   "words": 1
++  },
++  "06a3fb4628201f10": {
++   "calm": [],
++   "id": "20261128-191440-shots-09",
++   "use": "ground",
++   "words": 0
++  },
++  "100563284d23fc61": {
++   "calm": [],
++   "id": "20261128-191440-shots-03",
++   "use": "ground",
++   "words": 0
++  },
++  "131c17755acb22d1": {
++   "calm": [],
++   "id": "20261207-172447-shots-31",
++   "use": null,
++   "words": 23
++  },
++  "14c9fab7224f98b2": {
++   "calm": [],
++   "id": "20261207-172447-shots-26",
++   "use": null,
++   "words": 34
++  },
++  "1525db6f4239649f": {
++   "calm": [],
++   "id": "20261126-214040-shots",
++   "use": null,
++   "words": 23
++  },
++  "15f17a2120f70b0e": {
++   "calm": [],
++   "id": "20261207-172447-shots-16",
++   "use": null,
++   "words": 15
++  },
++  "16b060f30831868d": {
++   "calm": [
++    "bottom at 0% 50%",
++    "bottom right at 0% 50%",
++    "top right at 100% 50%",
++    "bottom left at 100% 50%"
++   ],
++   "id": "20261130-173110-shots-39",
++   "use": "calm",
++   "words": 1
++  },
++  "1bb70e1aaa4d5d8e": {
++   "calm": [],
++   "id": "20261207-172447-shots-02",
++   "use": null,
++   "words": 15
++  },
++  "1d8c30c2624c3289": {
++   "calm": [
++    "top right at 100% 50%"
++   ],
++   "id": "20261130-173110-shots-31",
++   "use": "calm",
++   "words": 0
++  },
++  "203ea49dbb48b308": {
++   "calm": [],
++   "id": "20261207-172447-shots-10",
++   "use": null,
++   "words": 10
++  },
++  "2111fe158e0c3d26": {
++   "calm": [],
++   "id": "20261207-172447-shots-05",
++   "use": null,
++   "words": 3
++  },
++  "2239be13ba8e7a0d": {
++   "calm": [],
++   "id": "20261130-173110-shots-11",
++   "use": null,
++   "words": 3
++  },
++  "23846e4195410860": {
++   "calm": [],
++   "id": "20261128-191440-shots-05",
++   "use": "ground",
++   "words": 1
++  },
++  "268675059b519b5e": {
++   "calm": [],
++   "id": "20261130-173110-shots-08",
++   "use": "ground",
++   "words": 0
++  },
++  "29d0660d6d6386a1": {
++   "calm": [
++    "bottom right at 0% 50%",
++    "top at 100% 50%",
++    "bottom at 100% 50%",
++    "top right at 100% 50%",
++    "bottom left at 100% 50%"
++   ],
++   "id": "20261130-173110-shots-42",
++   "use": "calm",
++   "words": 1
++  },
++  "30cbbef7eeb60b3f": {
++   "calm": [],
++   "id": "20261207-172447-shots-23",
++   "use": null,
++   "words": 19
++  },
++  "32fce83b73b7ccda": {
++   "calm": [],
++   "id": "20261130-173110-shots-04",
++   "use": "ground",
++   "words": 0
++  },
++  "364be02f2679911f": {
++   "calm": [],
++   "id": "20261130-173110-shots-16",
++   "use": null,
++   "words": 3
++  },
++  "4079490487e6ae09": {
++   "calm": [],
++   "id": "20261207-172447-shots-27",
++   "use": null,
++   "words": 36
++  },
++  "460e41c4a251ebcb": {
++   "calm": [],
++   "id": "20261207-172447-shots-04",
++   "use": null,
++   "words": 21
++  },
++  "50a54b4a8a27c6ac": {
++   "calm": [],
++   "id": "20261128-191440-shots-11",
++   "use": "ground",
++   "words": 0
++  },
++  "513252038801c8c6": {
++   "calm": [
++    "top at 100% 50%",
++    "top left at 100% 50%",
++    "top right at 50% 50%"
++   ],
++   "id": "20261130-173110-shots-43",
++   "use": "calm",
++   "words": 0
++  },
++  "5172ab73c71f71f1": {
++   "calm": [],
++   "id": "20261130-173110-shots-05",
++   "use": "ground",
++   "words": 0
++  },
++  "519b365dbdb2d182": {
++   "calm": [],
++   "id": "20261128-191440-shots-42",
++   "use": "ground",
++   "words": 0
++  },
++  "51cd4f3a9f342cba": {
++   "calm": [],
++   "id": "20261207-172447-shots-03",
++   "use": null,
++   "words": 17
++  },
++  "5ac622b4f94504c3": {
++   "calm": [],
++   "id": "20261130-173110-shots-35",
++   "use": "ground",
++   "words": 0
++  },
++  "61c531771de65019": {
++   "calm": [],
++   "id": "20261207-172447-shots-17",
++   "use": null,
++   "words": 16
++  },
++  "659216726917c803": {
++   "calm": [],
++   "id": "20261130-173110-shots-37",
++   "use": "ground",
++   "words": 0
++  },
++  "6bde78dfca3212ac": {
++   "calm": [],
++   "id": "20261128-191440-shots-47",
++   "use": "ground",
++   "words": 0
++  },
++  "6c31d594ff416bbb": {
++   "calm": [],
++   "id": "20261207-172447-shots-07",
++   "use": null,
++   "words": 8
++  },
++  "70cb1a30529c105a": {
++   "calm": [],
++   "id": "20261130-173110-shots-07",
++   "use": "ground",
++   "words": 0
++  },
++  "71cc69e294175869": {
++   "calm": [],
++   "id": "20261130-173110-shots-22",
++   "use": null,
++   "words": 28
++  },
++  "7ab89625a6a59be1": {
++   "calm": [],
++   "id": "20261130-173110-shots-28",
++   "use": "ground",
++   "words": 0
++  },
++  "7ba6802dbf23254a": {
++   "calm": [],
++   "id": "20261207-172447-shots-13",
++   "use": null,
++   "words": 9
++  },
++  "7ca068b56e086a56": {
++   "calm": [
++    "bottom left at 0% 50%",
++    "bottom at 100% 50%",
++    "bottom right at 100% 50%"
++   ],
++   "id": "20261128-191440-shots-27",
++   "use": "calm",
++   "words": 0
++  },
++  "7cf5d42ab3ec6894": {
++   "calm": [
++    "top at 50% 0%",
++    "top left at 50% 0%",
++    "top right at 50% 0%",
++    "bottom left at 50% 0%",
++    "bottom at 50% 100%",
++    "bottom right at 50% 100%"
++   ],
++   "id": "20261207-172447-shots-21",
++   "use": "calm",
++   "words": 0
++  },
++  "807ddde768ca9f1c": {
++   "calm": [],
++   "id": "20261128-191440-shots-29",
++   "use": "ground",
++   "words": 0
++  },
++  "8094110433f31a64": {
++   "calm": [],
++   "id": "20261207-172447-shots-15",
++   "use": null,
++   "words": 12
++  },
++  "82ffc5a1565430f7": {
++   "calm": [],
++   "id": "20261130-173110-shots-38",
++   "use": "ground",
++   "words": 0
++  },
++  "848d995036573309": {
++   "calm": [],
++   "id": "20261130-173110-shots-13",
++   "use": "ground",
++   "words": 0
++  },
++  "84aa4ea565d987d9": {
++   "calm": [],
++   "id": "20261128-191440-shots-38",
++   "use": "ground",
++   "words": 0
++  },
++  "8afa4c39712d0d3a": {
++   "calm": [],
++   "id": "20261128-191440-shots-33",
++   "use": "ground",
++   "words": 0
++  },
++  "8c920e18ba3c2abf": {
++   "calm": [],
++   "id": "20261128-191440-shots-43",
++   "use": "ground",
++   "words": 0
++  },
++  "90ab98397922d959": {
++   "calm": [],
++   "id": "20261207-172447-shots-09",
++   "use": null,
++   "words": 19
++  },
++  "9fc821046a523f4f": {
++   "calm": [],
++   "id": "20261207-172447-shots-01",
++   "use": null,
++   "words": 12
++  },
++  "a239239fa6ab7ffc": {
++   "calm": [],
++   "id": "20261128-191440-shots-10",
++   "use": "ground",
++   "words": 0
++  },
++  "a40836201140903f": {
++   "calm": [],
++   "id": "20261207-172447-shots-19",
++   "use": null,
++   "words": 7
++  },
++  "acf130e9cb4bd054": {
++   "calm": [
++    "top at 0% 50%",
++    "top left at 100% 50%",
++    "top right at 100% 50%"
++   ],
++   "id": "20261130-173110-shots-03",
++   "use": "calm",
++   "words": 0
++  },
++  "afbe23c4625a4f35": {
++   "calm": [],
++   "id": "20261130-173110-shots-29",
++   "use": "ground",
++   "words": 0
++  },
++  "b740dc072e09b1fa": {
++   "calm": [],
++   "id": "20261130-173110-shots-26",
++   "use": "ground",
++   "words": 0
++  },
++  "bc003378e6be14c6": {
++   "calm": [],
++   "id": "20261207-172447-shots-06",
++   "use": null,
++   "words": 17
++  },
++  "bfc7a7a4fd80b1d2": {
++   "calm": [],
++   "id": "20261207-172447-shots-11",
++   "use": null,
++   "words": 3
++  },
++  "c465dbfce2f433c8": {
++   "calm": [],
++   "id": "20261130-173110-shots-18",
++   "use": null,
++   "words": 0
++  },
++  "c546b9234f7e5a5c": {
++   "calm": [],
++   "id": "20261207-172447-shots-08",
++   "use": null,
++   "words": 15
++  },
++  "d07ec8cdd6701b18": {
++   "calm": [],
++   "id": "20261130-173110-shots-06",
++   "use": "ground",
++   "words": 0
++  },
++  "d0d9ca01641ef60e": {
++   "calm": [
++    "bottom at 100% 50%",
++    "bottom right at 100% 50%"
++   ],
++   "id": "20261130-173110-shots-25",
++   "use": "calm",
++   "words": 0
++  },
++  "d6cb2be85a7cc42a": {
++   "calm": [],
++   "id": "20261207-172447-shots-20",
++   "use": null,
++   "words": 12
++  },
++  "d703ae5faca6a642": {
++   "calm": [],
++   "id": "20261128-191440-shots-21",
++   "use": "ground",
++   "words": 0
++  },
++  "d94e6559ceac90c8": {
++   "calm": [],
++   "id": "20261130-173110-shots-40",
++   "use": null,
++   "words": 5
++  },
++  "dce1fe3a0d5329fb": {
++   "calm": [],
++   "id": "20261128-191440-shots-22",
++   "use": null,
++   "words": 2
++  },
++  "e1ce36a8703063c1": {
++   "calm": [],
++   "id": "20261130-173110-shots-10",
++   "use": null,
++   "words": 3
++  },
++  "e21c65e3952a46ad": {
++   "calm": [],
++   "id": "20261128-191440-shots-14",
++   "use": "ground",
++   "words": 0
++  },
++  "e2586352ce2cb7ec": {
++   "calm": [
++    "bottom right at 0% 50%"
++   ],
++   "id": "20261130-173110-shots-33",
++   "use": "calm",
++   "words": 0
++  },
++  "e6aea0a4b24a690a": {
++   "calm": [],
++   "id": "20261128-191440-shots-31",
++   "use": "ground",
++   "words": 0
++  },
++  "e6b686988b2a3ccd": {
++   "calm": [],
++   "id": "20261207-172447-shots-25",
++   "use": null,
++   "words": 34
++  },
++  "e6bbb62770a3f99f": {
++   "calm": [],
++   "id": "20261128-191440-shots-17",
++   "use": null,
++   "words": 7
++  },
++  "eb3212e9c1d460d5": {
++   "calm": [],
++   "id": "20261130-173110-shots-12",
++   "use": "ground",
++   "words": 0
++  },
++  "f0459f74c569049a": {
++   "calm": [],
++   "id": "20261130-173110-shots-17",
++   "use": "ground",
++   "words": 0
++  },
++  "f411a2cce092082a": {
++   "calm": [],
++   "id": "20261130-173110-shots-01",
++   "use": null,
++   "words": 2
++  },
++  "f65f82ba1864354d": {
++   "calm": [],
++   "id": "20261130-173110-shots-24",
++   "use": "ground",
++   "words": 0
++  },
++  "fbb9f6f346902c1e": {
++   "calm": [],
++   "id": "20261130-173110-shots-14",
++   "use": null,
++   "words": 2
++  },
++  "fe3a2fb32b2611df": {
++   "calm": [
++    "top right at 0% 50%",
++    "bottom right at 0% 50%",
++    "top left at 100% 50%"
++   ],
++   "id": "20261128-191440-shots-34",
++   "use": "calm",
++   "words": 0
++  }
++ },
++ "version": 1
++}
