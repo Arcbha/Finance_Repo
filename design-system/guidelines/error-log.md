@@ -3916,3 +3916,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: a slide refused twice for its length alone, under a locked dek that leaves the body under 18 words, has its dek asked for again in the last correction, at the length that leaves 18. The next attempt starts that way when the last answers saved for the slide were refused for length. The body is offered the room the shorter dek gives. The heading stays, and any other fault leaves the dek locked. No request is added.
 - Measured: on the saved post, one request for one slide, and a dek written by hand for the test passes. No paid answer has shown it.
 - Check: engine/test_closing_dek_room.py.
+
+## E-579 · 2026-12-27 · A rehearsal stopped on a finding that a hand edit had answered
+- Symptom: evening-2026-12-26-v3, slides 1, 2 and 6 rewritten after the review. The free rehearsal saw only slide 1 as changed and stopped on slide 6's old finding.
+- Cause: `rehearse.same_machine` renders the post once to give the saved look this container's file hashes. It rendered the edited slides, so they counted as the ones the look had seen.
+- Rule: that render uses the files as they stood at the last saved look; the edits come back before the first stage.
+- Check: engine/test_rehearse_redo.py.
