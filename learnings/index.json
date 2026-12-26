@@ -6,8 +6,8 @@
   "CLOSED": 43,
   "DEFERRED": 6,
   "IMPLEMENTED": 1,
-  "REVIEWED": 1,
-  "SUBMITTED": 4,
+  "REVIEWED": 2,
+  "SUBMITTED": 3,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2575,7 +2575,7 @@
    "title": "A list of two points passes every free check and stops the post at the render, after the pictures are bought",
    "area": "engine/slide_build.py, engine/dry_run.py",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -2583,7 +2583,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T07:21:45+00:00",
-   "updated_at": "2026-12-26T07:21:45+00:00",
+   "updated_at": "2026-12-26T07:25:16+00:00",
    "revision": 1,
    "key": "6dd892cd109ef6e5",
    "files": {
@@ -2602,6 +2602,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T07:21:45+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-26T07:25:16+00:00",
+     "by": "account-1"
     }
    ]
   },
