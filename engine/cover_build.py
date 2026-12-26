@@ -284,7 +284,8 @@ def ground_under(page, b, kind):
 
 
 LIFT_GAPS = (32, 32)        # label → claim, claim → dek when the words move up (engine/spacing.py SCALE: 28 each, plus rounding)
-SHIFT, SHIFT_STEP = 108, 12  # a picture moves down at most 8 % of the frame
+SHIFT, SHIFT_STEP = 300, 12  # a picture moves down at most 22 % of the frame, and past CONTINUES only where its top goes on unbroken
+CONTINUES, SEAM = 108, 0.12  # the strip that is always taken; the largest step in light, per 54 px column, that still reads as one ground
 AIR = 40                    # calm ground kept under the last line: a subject that sways in the loop must not reach the words
 
 
@@ -295,6 +296,16 @@ def lowered(page, k):
     out.paste(page.crop((0, 0, W, H - k)), (0, k))
     out.paste(ImageOps.flip(page.crop((0, 0, W, k))), (0, 0))
     return out
+
+
+def goes_on(page, k):
+    """may the picture stand k px down: does the strip it is filled with (its own top, mirrored) read as more of the same ground? A plain
+    sky or a chain that hangs from the edge does; a cloth's peak or a spring would show a second time, cut off, at the top of the cover"""
+    if k <= CONTINUES:
+        return True
+    strip = page.crop((0, 0, W, k)).convert("L").resize((W // 54, max(1, k // 12)))
+    px = strip.load()
+    return all(abs(px[x, y] - px[x, 0]) <= SEAM * 255 for x in range(strip.width) for y in range(strip.height))
 
 
 def standing(d, shown):
@@ -312,7 +323,8 @@ def make_room(o, page):
     ("the words sit over the moving part"). First the block moves up to the frame's edge, then the picture moves down where its top is
     plain. Nothing changes unless every block ends on calm ground. Where the picture stands on the finished page (art.shift, from
     standing()) comes first: the bought clip was filmed from that very frame, and new words that would do with 12 px less moved it, so the
-    clip no longer matched and the clearer words were taken back (midday-2026-12-17-v2, E-343). → (the page as it will show, note or None)"""
+    clip no longer matched and the clearer words were taken back (midday-2026-12-17-v2, E-343). With 108 px at most, 10 of 14 boxed covers
+    of 17-25 December kept their boxes, and 3 of 4 clips filmed under a box were refused (E-458). → (the page as it will show, note or None)"""
     held = int((o.get("art") or {}).get("shift") or 0)
     if held:
         o["art"] = {k: v for k, v in o["art"].items() if k != "shift"}       # settled again below
@@ -339,7 +351,7 @@ def make_room(o, page):
         return page, None
     for k in ([held] if held else []) + [k for k in range(0, SHIFT + 1, SHIFT_STEP) if k != held]:
         pg = lowered(page, k) if k else page
-        if busy(up, pg):
+        if busy(up, pg) or not (k == held or goes_on(page, k)):
             continue
         for b in blocks:
             o[b]["y"] = up[b]

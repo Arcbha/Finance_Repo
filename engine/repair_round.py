@@ -1282,6 +1282,15 @@ def desk_tells_it(d, s, n, line):
     return False
 
 
+def half_of_comparison(s, line):
+    """the line's figure and another one printed in the body are two halves of what the slide's own fact compares. "Its cash conversion cycle
+    … was 33 days." was asked to give way for good, the desk's whole sentence (33 days against 60) was refused because 33 stood in it, and
+    slide 5 was left with its peers' 60 days alone (midday-2026-12-25-v4, E-457)"""
+    fact, here = repair.numbers(str(s.get("fact") or "")), repair.numbers(line)
+    beside = repair.numbers(s.get(BODY.get(s.get("block"), "copy")) or "") - here
+    return bool(here & fact and beside & fact)
+
+
 def replaced_not_explained(d, spec, found):
     """a finding on a line that keeps failing asks for another point instead of another explanation, and its figure may go with it"""
     import slide_build
@@ -1298,7 +1307,7 @@ def replaced_not_explained(d, spec, found):
         # the line itself, or the explanation the review now proposes: after a broken sentence it wrote the eighth definition (E-349)
         again = [line, *(x for x in written.get(n, {}).get(BODY.get(s.get("block"), "copy")) or [] if isinstance(x, str))]
         failed = max((versions(x, old[n]) for x in again), key=len)
-        if len(failed) < WORN or desk_tells_it(d, s, n, line):
+        if len(failed) < WORN or desk_tells_it(d, s, n, line) or half_of_comparison(s, line):
             continue
         alone = len(fact_rows(s, slide_build.facts(Path(d).name))) < 2
         f["what"] = (f"{f['what']} [{len(failed)} versions of this line failed. Do not explain it again: leave out its term and its definition, "
@@ -1379,6 +1388,10 @@ def without_worn(s, found):
     left = [[y for y in p if repair.flat(y) not in gone] for p in parts]
     out = [" ".join(p) for p in left if p]
     if left == parts or not out or len(" ".join(out).split()) < 8 or not repair.numbers(" ".join(out)):
+        return []
+    # a figure told nowhere else on the slide stays: "Its cash conversion cycle … was 33 days." went, and slide 5 kept its peers' 60 days
+    # alone under "recovers cash faster than peers" (midday-2026-12-25-v4, E-457)
+    if repair.numbers(printed(s)) - repair.numbers({**printed(s), "copy": out}):
         return []
     return out
 

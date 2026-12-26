@@ -3292,3 +3292,13 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: after midday-2026-12-19-v3 got a new slide 3 picture, "Follow accent" measured the follow line at ΔE 23 from the body text. The blue wordmark and the follow line's own second row had been counted as body text, and all repaired slides went back.
 - Rule: neither counts as body text (`carousel.follow_accent`); and with a new picture in the round, too, one slide's fault costs that slide's repair only (`repair_round`).
 - Check: engine/test_test7_fixes.py, engine/test_repair_round.py.
+
+## E-457 · 2026-12-26 · A repair kept the peers' 60 days and dropped the company's own 33
+- Symptom: midday-2026-12-25-v4 slide 5 compares 33 days with its peers' 60. The reader asked twice which year the 33 days belong to, so the line was told to give way for good; the desk's finished sentence with both figures was refused because 33 stood in it. Cut to length, that sentence also became "puts it at 33 days" with nothing for "it" to mean.
+- Rule: a figure the slide's own fact compares with another printed one never gives way (`repair_round.half_of_comparison`, `without_worn`), and code never cuts the sentence that the next one's "it" or "them" leans on (`slide_build.leans_back`).
+- Check: engine/test_figure_stays.py.
+
+## E-458 · 2026-12-26 · Cover words in a white box over the picture, and their clips refused
+- Symptom: 14 cover options of 17-25 December had their words in a box over the subject; 3 of 4 clips filmed under such a box were refused, 1 of 14 without. The picture could move down 108 px at most, and most needed 120 to 300.
+- Rule: a picture moves down up to 300 px, past 108 only where its own top, mirrored above it, goes on unbroken (`cover_build.goes_on`). Eight of the 14 lose their box; a cloth's peak and a spring, which would show twice, stay as they were.
+- Check: engine/test_figure_stays.py.
