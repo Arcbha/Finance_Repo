@@ -1,0 +1,13 @@
+{
+ "finding": "A2-20261226-the-company-name-check-orders-the-wrong-company-when-two-nam",
+ "history": [
+  {
+   "at": "2026-12-26T04:17:34+00:00",
+   "status": "REVIEWED",
+   "key": "3afbda345fdae609",
+   "reason": "Sent to the thread: Find the next token and call leaks",
+   "finding_commit": "ad089f3dee1902a84e31d97101eed424046e5e8d",
+   "reproduced": "Yes, on current main, with both examples of the finding"
+  }
+ ]
+}
