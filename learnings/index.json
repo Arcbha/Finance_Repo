@@ -3,8 +3,8 @@
  "totals": {
   "CLOSED": 37,
   "DEFERRED": 7,
-  "REVIEWED": 2,
-  "SUBMITTED": 2,
+  "REVIEWED": 3,
+  "SUBMITTED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2555,7 +2555,7 @@
    "title": "A page heading glued to a sentence fills the fact count and pays for a plan that cannot pass",
    "area": "engine/fact_pack.py (GLUED, top_up)",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -2563,7 +2563,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T04:12:06+00:00",
-   "updated_at": "2026-12-26T04:12:06+00:00",
+   "updated_at": "2026-12-26T04:17:39+00:00",
    "revision": 1,
    "key": "93f4b74163fb1692",
    "files": {
@@ -2579,6 +2579,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T04:12:06+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-26T04:17:39+00:00",
+     "by": "account-1"
     }
    ]
   },

@@ -1,0 +1,13 @@
+{
+ "finding": "A2-20261226-a-page-heading-glued-to-a-sentence-fills-the-fact-count-and",
+ "history": [
+  {
+   "at": "2026-12-26T04:17:39+00:00",
+   "status": "REVIEWED",
+   "key": "93f4b74163fb1692",
+   "reason": "Sent to the thread: Find the next token and call leaks",
+   "finding_commit": "cd75d283ef8f5c42ca73ec8d792035efbdad8873",
+   "reproduced": "Yes, on current main"
+  }
+ ]
+}
