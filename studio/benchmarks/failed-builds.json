@@ -1710,6 +1710,26 @@
    "cause": "✗ a: dek — 1 line(s) wrap in the browser: shorten the line, give it width or a smaller size; creative repair rejected: 2 new problem(s) — a: Type ladder — 40px 'Three companies open IPO'; a: Type ladd",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-162801-midday-2026-12-26-v6",
+   "slug": "midday-2026-12-26-v6",
+   "at": "2026-12-26T16:59:28+05:30",
+   "stage": "plan",
+   "commit": "4fa4db691c4fbb7ddf0ea2452063c1f3d5b06ea6",
+   "cause": "✗ slide 7: numbers not in fact `F07`: ['2026'] — print only numbers that fact holds; ✗ house style: deep: a sector or macro post names the listed companies its facts name (up to 4, none from general k",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-162802-evening-2026-12-24-v2",
+   "slug": "evening-2026-12-24-v2",
+   "at": "2026-12-26T17:09:20+05:30",
+   "stage": "review",
+   "commit": "be5d575fd23f4467045ee92c94dbcfd43fefda43",
+   "cause": "✓ 23 elements recorded for evening-2026-12-24-v2 (a wrong merge: re-record that phrase with a trailing ! to keep it separate); 0 finding(s), by slide → studio/carousels/evening-2026-12-24-v2/review.js repair failed left: facts: slide 1: desk: 24 December · Evening has no confirmed fact: remove it",
+   "outage": false,
+   "testable": true
   }
  ]
 }
