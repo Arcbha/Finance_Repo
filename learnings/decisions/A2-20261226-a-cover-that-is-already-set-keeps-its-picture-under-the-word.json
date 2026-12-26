@@ -7,6 +7,15 @@
    "key": "77e254b0eadfcbe9",
    "reason": "In PR 773 (E-562), corrected: mended slides were lost when the slides were read again",
    "finding_commit": "f2ddd2042e0aee605be8770f8a5148d5c3690be6"
+  },
+  {
+   "at": "2026-12-26T15:16:58+00:00",
+   "status": "IMPLEMENTED",
+   "key": "77e254b0eadfcbe9",
+   "reason": "E-562, corrected",
+   "finding_commit": "d029ac2e3cc93148f594d2b402a13084834cb282",
+   "pr": "773",
+   "outcome": "Merged; all engine tests pass. No paid build has run with it yet"
   }
  ]
 }
