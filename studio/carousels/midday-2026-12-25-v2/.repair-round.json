@@ -1,8 +1,8 @@
 {
- "at": "2026-12-26T13:08:43+00:00",
+ "at": "2026-12-26T13:10:18+00:00",
  "req": "build-20261226-173006-midday-2026-12-25-v2",
  "attempt": "51951209724.1",
- "asked": false,
+ "asked": true,
  "stages": {
   "loop": {
    "status": "done",
@@ -29,6 +29,12 @@
    },
    "pictures": [],
    "clips_refused": "the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves"
+  },
+  "review": {
+   "status": "running",
+   "at": "2026-12-26T13:10:18+00:00",
+   "req": "build-20261226-173006-midday-2026-12-25-v2",
+   "attempt": "51951209724.1"
   }
  },
  "bought": [

@@ -1,0 +1,164 @@
+{
+ "at": "2026-12-26T13:10:15+00:00",
+ "req": "build-20261226-173006-midday-2026-12-25-v2",
+ "attempt": "51951209724.1",
+ "stage": "review",
+ "files": {
+  ".produce-layout.json": "0.json",
+  ".produce-options.json": "1.json",
+  "audit.txt": "2.txt",
+  "carousel.json": "3.json",
+  "cold-read.json": "4.json",
+  "desk.md": "5.md",
+  "notes.md": "6.md",
+  "sameness.md": "7.md",
+  "../../posters/midday-2026-12-25-v2-cover/assets/seedance/loop.mp4": "8.mp4",
+  "../../posters/midday-2026-12-25-v2-cover/assets/seedance/loop.seedance.json": "9.json",
+  "../../posters/midday-2026-12-25-v2-cover/audit.txt": "10.txt",
+  "../../posters/midday-2026-12-25-v2-cover/color.json": "11.json",
+  "../../posters/midday-2026-12-25-v2-cover/cover-image-trial.jsonl": "12.jsonl",
+  "../../posters/midday-2026-12-25-v2-cover/cover-settled.json": "13.json",
+  "../../posters/midday-2026-12-25-v2-cover/cover-spec.json": "14.json",
+  "../../posters/midday-2026-12-25-v2-cover/loop-plate-sd.png": "15.png",
+  "../../posters/midday-2026-12-25-v2-cover/loop-plate.png": "16.png",
+  "../../posters/midday-2026-12-25-v2-cover/loop-strip.jpg": "17.jpg",
+  "../../posters/midday-2026-12-25-v2-cover/loop.json": "18.json",
+  "../../posters/midday-2026-12-25-v2-cover/loop.mp4": "19.mp4",
+  "../../posters/midday-2026-12-25-v2-cover/measure.json": "20.json",
+  "../../posters/midday-2026-12-25-v2-cover/poster.html": "21.html",
+  "../../posters/midday-2026-12-25-v2-cover/poster.jpg": "22.jpg",
+  "../../posters/midday-2026-12-25-v2-cover/poster.json": "23.json",
+  "../../posters/midday-2026-12-25-v2-cover/poster.png": "24.png"
+ },
+ "found": [
+  {
+   "owner": "copy",
+   "slide": 2,
+   "what": "reader: “Sebi proposes a start date for 1,000 companies” — The slide does not say what starts, and the body never clearly says which companies make up the 1,000.",
+   "drop": []
+  },
+  {
+   "owner": "copy",
+   "slide": 2,
+   "what": "reader: “The biggest listed companies outside benchmark indices would start on July 1, 2027.” — 'Benchmark indices' is not explained, and I had to guess which companies these are and what they would start.",
+   "drop": []
+  },
+  {
+   "owner": "copy",
+   "slide": 2,
+   "what": "reader: “What matters is which events would trigger the block.” — 'The block' has not been introduced on this slide, and the events are not named here.",
+   "drop": []
+  },
+  {
+   "owner": "copy",
+   "slide": 2,
+   "what": "reader: “Sebi proposed a phased rollout of the extended framework after index constituents, from July 1, 2027.” — 'Extended framework' and 'index constituents' are unexplained jargon, and no earlier line says when index companies start.",
+   "drop": []
+  },
+  {
+   "owner": "copy",
+   "slide": 3,
+   "what": "reader: “today the freeze covers only closures for declaring financial results” — 'Closures' is never explained. I had to guess it means periods when trading is shut before results.",
+   "drop": []
+  },
+  {
+   "owner": "copy",
+   "slide": 4,
+   "what": "reader: “A PAN is flagged when a trading window pauses.” — It does not say whose PAN is flagged or who flags it, and 'trading window' is never explained.",
+   "drop": []
+  },
+  {
+   "owner": "copy",
+   "slide": 4,
+   "what": "reader: “Sebi wants to block insider trading linked to UPSI events.” — 'UPSI' is never expanded or explained.",
+   "drop": []
+  },
+  {
+   "owner": "copy",
+   "slide": 5,
+   "what": "reader: “Firms listing after the circular would start on the second quarter's first day after they list.” — The wording is tangled. I had to guess that it means the first day of the second quarter after listing, and 'the circular' has not been introduced yet.",
+   "drop": []
+  },
+  {
+   "owner": "copy",
+   "slide": 5,
+   "what": "reader: “the clock runs from its listing quarter” — 'The clock' is a metaphor I had to decode, and it does not say what it is counting down to.",
+   "drop": []
+  },
+  {
+   "owner": "copy",
+   "slide": 6,
+   "what": "reader: “Sebi proposes October 1, 2027 for the next batch” — The slides never say which companies are in the 'next batch', and the previous slide was about new listings.",
+   "drop": []
+  },
+  {
+   "owner": "copy",
+   "slide": 6,
+   "what": "reader: “spreading the regulator's wider net in steps” — 'Wider net' is a metaphor I had to decode.",
+   "drop": []
+  },
+  {
+   "owner": "copy",
+   "slide": 2,
+   "what": "July 1, 2027 is told twice (slides [2, 2]): remove it here and say something new from the slide's facts",
+   "drop": [
+    "1",
+    "2027"
+   ]
+  },
+  {
+   "owner": "copy",
+   "slide": 5,
+   "what": "listing quarter is told twice (slides [5, 5]): remove it here and say something new from the slide's facts",
+   "drop": []
+  },
+  {
+   "owner": "copy",
+   "slide": 6,
+   "what": "October 1, 2027 is told twice (slides [6, 6]): remove it here and say something new from the slide's facts",
+   "drop": [
+    "1",
+    "2027"
+   ]
+  },
+  {
+   "owner": "copy",
+   "slide": 6,
+   "what": "desk: Replace the dusk glass towers with a painted queue of company doors, the second group waiting behind a rope.",
+   "drop": []
+  },
+  {
+   "owner": "copy",
+   "slide": 5,
+   "what": "desk: Replace the foreign-looking bell ceremony and flags with an Indian company's listing-day bell scene, without foreign flags.",
+   "drop": []
+  },
+  {
+   "owner": "copy",
+   "slide": 2,
+   "what": "desk: Say which companies are meant and what starts, in plain words.",
+   "drop": []
+  },
+  {
+   "owner": "picture",
+   "slide": 6,
+   "what": "seen in recent posts: do not show glass office towers at dusk; show A painted queue of company nameplate doors, with the second group waiting behind a low rope.",
+   "drop": []
+  }
+ ],
+ "open_rows": [],
+ "seen": {
+  "01.png": "66d6b60e4dfd08acc8a34c1e903c2f13dd28ccbd127fa27439cea8472f4f482b",
+  "02.png": "472e83c5f0f3d6535a38e4a256dea2ce235ea5d9a01628375f1e6d4b9e2a8006",
+  "03.png": "44162e64125e0a19234af7ea99de1533679ce8a2c6cdc449a479ef761819f2a4",
+  "04.png": "9f664ffcd90d1c12b455dd5d997f0ca57d34a7d8fbccdc359d72e1588857321b",
+  "05.png": "069b601e21145ce6ef169ecc7d2f6f0beaa8693efb5c94b9c923ca0a24e4002a",
+  "06.png": "713810c676326285eed7c20ef2c2138d0af8bc0f30aa1e63f9edd18ef6fe936a",
+  "07.png": "95352fdb6c65e8082803d782917d876235842e5793b0d276eecdedfbfe0e6077",
+  "08.png": "322912c399e3f552f3ed5cce263bb28a96f57e53a64664256bdff5cc25f9e0a6"
+ },
+ "asked": false,
+ "bought": [
+  "clip"
+ ]
+}

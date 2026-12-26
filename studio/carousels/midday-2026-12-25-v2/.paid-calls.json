@@ -300,5 +300,47 @@
     }
    ]
   }
+ },
+ "repair-round-6f18db88d9f7c6d65711": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T13:10:18+00:00",
+  "req": "build-20261226-173006-midday-2026-12-25-v2",
+  "attempt": "51951209724.1",
+  "reply": [
+   {
+    "2": {
+     "set": {
+      "heading": "Sebi sets start date for 1,000 listed companies",
+      "dek": "Sebi proposed on 24 December 2026 that listed companies outside benchmark indices join the extended framework. Which events would trigger the block?",
+      "copy": [
+       "The extended framework freezes PANs at the securities level during trading window closures for UPSI events."
+      ]
+     },
+     "why": "Says what starts, who is covered, and what the block is about; the date and figure now appear once, and the heading keeps the company name."
+    },
+    "6": {
+     "set": {
+      "heading": "Sebi sets October 1 for next 1,000 companies",
+      "copy": [
+       "The extended framework freezes PANs at the securities level during trading window closures for UPSI events."
+      ]
+     },
+     "why": "Names the next batch and drops the repeated date and the metaphor."
+    }
+   },
+   {
+    "input_tokens": 1142,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 175,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
  }
 }
