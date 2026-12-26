@@ -8,7 +8,7 @@ which files, pictures and facts it judged, and code picks the next step from tha
   reuse    nothing the last look judged has changed: its verdict and open findings stand                    no call
   repair   some slides changed, but findings of the last look are still open: they come first               no call
   changed  the changed slides (one that prints the last look's own words is read as words), and slides whose verified fact changed, are looked at (engine/recheck.py)    one short call
-  full     no usable review yet, another story or cover, other review rules, or most slides changed         one full call
+  full     no usable review yet, another story, another cover on a story not passed, other rules, or most slides changed       one full call
   hold     a slide is back to a version a review refused, or three looks of this engine left as many
            findings as before: nobody is asked until the engine or the post changes                        no call
 
@@ -249,7 +249,9 @@ def decide(slug):
     changed, pictures = got
     if not changed:
         return go("reuse", f"nothing changed since the review of {str(old.get('at'))[:16]}")
-    if old.get("looks") and 1 in pictures:
+    desk = old.get("desk") if isinstance(old.get("desk"), dict) else {}
+    settled = desk.get("verdict") == "PASS" and int(old.get("score") or 0) >= 4 and not blockers(d)
+    if old.get("looks") and 1 in pictures and not settled:           # a story read and passed is not read again for its new cover (30,378 tokens, E-455)
         return go("full", "another cover was chosen", changed, pictures)
     names = ", ".join(map(str, sorted(changed)))
     open_ = blockers(d) or []
