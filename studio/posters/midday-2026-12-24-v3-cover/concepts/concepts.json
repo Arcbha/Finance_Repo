@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The folder she can't open",
+   "idea": "An investor holds a huge folder tied shut with a ribbon and peers over its top edge. The filing exists, but she cannot read it yet.",
+   "beats": "Read the claim, meet her curious eyes, then see the ribbon holding the folder shut.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-24-v3-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-24-v3-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "Behind the fluted glass",
+   "idea": "A person holds a cobalt folder behind fluted glass. You can tell the document is there, but the glass keeps you from reading it.",
+   "beats": "Read the claim, spot the blue folder through the glass, then learn from the dek why it is blurred.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-24-v3-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-24-v3-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "Option a tells the news fastest on a phone: one curious face and one folder that is clearly tied shut. It has a large quiet field for the claim, a simple two-handed movement and a natural second scene for slide 3. Option c is striking, but its blurred folder takes longer to read."
+}

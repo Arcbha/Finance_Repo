@@ -1,18 +1,44 @@
 {
- "id": "midday-2026-12-24-v3",
- "started": "2026-12-26T02:24:13Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-26T02:24:13Z",
-   "note": "/midday 2026-12-24"
+  "id": "midday-2026-12-24-v3",
+  "started": "2026-12-26T02:24:13Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-26T02:24:13Z",
+      "note": "/midday 2026-12-24"
+    }
+  ],
+  "command": "/midday 2026-12-24",
+  "pipeline": "carousel",
+  "status": "open",
+  "stage": "start",
+  "updated": "2026-12-26T02:24:13Z",
+  "branch": "main",
+  "where": "github",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 2.0,
+        "weekly_pct": 1.0,
+        "minutes": 2.5
+      }
+    },
+    "tokens": {
+      "input": 16,
+      "output": 18881,
+      "cache_read": 649,
+      "cache_write": 59696,
+      "total": 79242
+    },
+    "minutes": 2.5,
+    "failovers": 0,
+    "finished": "2026-12-26T02:40:09+00:00",
+    "kind": "midday"
   }
- ],
- "command": "/midday 2026-12-24",
- "pipeline": "carousel",
- "status": "open",
- "stage": "start",
- "updated": "2026-12-26T02:24:13Z",
- "branch": "main",
- "where": "github"
 }

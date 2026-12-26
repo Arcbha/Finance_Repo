@@ -1,0 +1,194 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "24 December · Midday",
+   "px": 28,
+   "l": 60,
+   "r": 396,
+   "t": 132,
+   "b": 166,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.214,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Scripbox Wealth",
+   "px": 96,
+   "l": 60,
+   "r": 1020,
+   "t": 197,
+   "b": 293,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Managers files IPO",
+   "px": 96,
+   "l": 60,
+   "r": 1020,
+   "t": 293,
+   "b": 389,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "papers privately",
+   "px": 96,
+   "l": 60,
+   "r": 1020,
+   "t": 389,
+   "b": 485,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Investors cannot read its draft yet.",
+   "px": 44,
+   "l": 60,
+   "r": 960,
+   "t": 517,
+   "b": 570,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "The Bengaluru firm helps clients",
+   "px": 44,
+   "l": 60,
+   "r": 960,
+   "t": 570,
+   "b": 623,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "invest online.",
+   "px": 44,
+   "l": 60,
+   "r": 960,
+   "t": 623,
+   "b": 676,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "option-a-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 60,
+   "r": 798.8125,
+   "t": 187,
+   "b": 303,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 60,
+   "r": 899.171875,
+   "t": 283,
+   "b": 399,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 60,
+   "r": 392.84375,
+   "t": 379,
+   "b": 495,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 392.84375,
+   "r": 789.9375,
+   "t": 379,
+   "b": 495,
+   "family": "Inter",
+   "bridge": 4.5
+  }
+ ],
+ "readerIssues": []
+}

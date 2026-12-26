@@ -1,0 +1,235 @@
+{
+ "options": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The folder she can't open",
+   "idea": "An investor holds a huge folder tied shut with a ribbon and peers over its top edge. The filing exists, but she cannot read it yet.",
+   "beats": "Read the claim, meet her curious eyes, then see the ribbon holding the folder shut.",
+   "alt": "Illustration of a woman peering over a very large closed cobalt blue folder tied with a red ribbon, on a lemon yellow background.",
+   "art": {
+    "prompt": "Contemporary editorial illustration, clean confident dark navy ink outlines, flat colour fills, light paper grain. A young Indian woman with a short black bob and round glasses, seen from the front from the chest up, holds one enormous closed cobalt blue document folder upright in both hands. The folder covers her mouth and chest, and her curious wide eyes peer over its top edge. A broad tomato red ribbon is tied around the folder in one large flat bow, keeping it firmly shut. The folder cover is completely blank. The woman and folder fill the lower 43 percent of the frame, centred, cropped by the bottom edge; the top of her hair stays below the upper 56 percent. The whole upper 56 percent is empty, flat, clear lemon yellow with nothing in it. Bright midday light, simple large shapes, no other objects, no text, no letters, no logos",
+    "ref": [
+     "studio/editor-assets/midday-2026-12-24-v3/taste-20261128-191440-shots-43-01.jpg"
+    ],
+    "size": "1280x1600",
+    "position": "50% 100%",
+    "shift": 96
+   },
+   "label": {
+    "text": "24 December · Midday",
+    "x": 60,
+    "y": 132,
+    "size": 28,
+    "w": 336
+   },
+   "claim": {
+    "lines": [
+     "Scripbox Wealth",
+     "Managers files IPO",
+     "papers *privately*"
+    ],
+    "x": 60,
+    "y": 197,
+    "w": 960,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "Investors cannot read its draft yet.",
+     "The Bengaluru firm helps clients",
+     "invest online."
+    ],
+    "x": 60,
+    "y": 517,
+    "w": 900,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Flat editorial illustration with clean ink line",
+     "kept": "The absorbed reader, even outlines and sunny flat colour of the bookmark",
+     "fresh": "The reading matter is oversized and tied shut, on an empty lemon field that leaves room for the type"
+    },
+    "artwork": {
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
+     ],
+     "chose": null,
+     "why": "No offered picture shows a document that is present but closed to the reader. The nearest, the seated reader in shots-43, shows open reading in a busy scene with no quiet field for the claim, so it lends its language only.",
+     "taste": {
+      "from": "20261128-191440-shots-43",
+      "took": "The absorbed reader as the subject, the clean ink outline and the flat, sunny colour"
+     }
+    }
+   },
+   "motion": {
+    "action": "Her two hands slowly tilt the big closed folder a few degrees to one side and back, and the ribbon bow leans with it, in one steady repeating cycle.",
+    "still": "The lemon field, all the text, and her head and shoulders stay still; the folder stays shut."
+   },
+   "echo": {
+    "element": "The woman and her ribbon-tied cobalt folder",
+    "s3": "The folder lies flat on a desk, still tied; she leans over it with a magnifying glass."
+   }
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "Behind the fluted glass",
+   "idea": "A person holds a cobalt folder behind fluted glass. You can tell the document is there, but the glass keeps you from reading it.",
+   "beats": "Read the claim, spot the blue folder through the glass, then learn from the dek why it is blurred.",
+   "alt": "Photograph of a blurred figure holding a cobalt blue folder behind lemon-lit fluted glass.",
+   "art": {
+    "prompt": "Real studio photograph, front view of a full-frame wall of vertical fluted glass, softly backlit in clear pale lemon yellow. Behind the glass, in the middle band of the frame, an anonymous person in a dark navy jacket is seen from head to waist, blurred and sliced into vertical strips by the ridges, face unrecognisable, holding one large closed cobalt blue folder flat against the chest. The figure sits between 43 and 79 percent of the frame height and fades softly into the yellow glow below the waist. The upper 40 percent and the lowest 20 percent are smooth, even, pale lemon light with very faint ridges and no objects. Crisp glass, clean commercial lighting, bright midday feel, no text, no letters, no logos",
+    "ref": [],
+    "size": "1280x1600",
+    "position": "50% 50%"
+   },
+   "label": {
+    "text": "24 December · Midday",
+    "x": 60,
+    "y": 150,
+    "size": 28,
+    "w": 336
+   },
+   "claim": {
+    "lines": [
+     "Scripbox Wealth",
+     "Managers files a",
+     "*private* IPO draft"
+    ],
+    "x": 60,
+    "y": 222,
+    "w": 960,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text",
+    "plate": "base"
+   },
+   "dek": {
+    "lines": [
+     "Investors cannot read its draft yet.",
+     "The Bengaluru firm helps clients",
+     "invest online."
+    ],
+    "x": 60,
+    "y": 1090,
+    "w": 900,
+    "size": 44,
+    "ink": "type",
+    "plate": "base"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Studio photograph through fluted glass",
+     "kept": "The figure broken into vertical slices, from the taste sheet",
+     "fresh": "Bright lemon backlight instead of a dark mood, with one cobalt folder as the only strong colour"
+    },
+    "artwork": {
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
+     ],
+     "chose": null,
+     "why": "The wild option needs a photographic way to show a document that is visible but unreadable, and none of the offered pictures does that.",
+     "taste": {
+      "from": "20261128-191440-shots-37",
+      "took": "The silhouette sliced into vertical bands"
+     }
+    }
+   },
+   "motion": {
+    "action": "A broad band of soft light travels slowly across the glass ridges over the figure and back again, in one steady repeating cycle.",
+    "still": "The figure, the folder, the pale areas behind the words and all the text stay still."
+   },
+   "echo": {
+    "element": "The blurred figure with the cobalt folder behind fluted glass",
+    "s3": "Side view: the figure passes the closed folder across a desk, still blurred behind the glass."
+   }
+  }
+ ],
+ "chosen": "a",
+ "why": "Option a tells the news fastest on a phone: one curious face and one folder that is clearly tied shut. It has a large quiet field for the claim, a simple two-handed movement and a natural second scene for slide 3. Option c is striking, but its blurred folder takes longer to read."
+}
