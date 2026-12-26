@@ -8,6 +8,14 @@
    "reason": "Sent to the thread: Cut midday and evening post costs v2",
    "finding_commit": "ebc95df8c415bf65e6ea9c45132842279b35b311",
    "overlap": "PR 763 (E-509) already answers with an error and its retry time"
+  },
+  {
+   "at": "2026-12-26T10:39:12+00:00",
+   "status": "ADAPTED",
+   "key": "cf11d28aa61e837a",
+   "reason": "Own fix, E-509: one RoleFailure class, and the server always answers; a call left as sent does not block another run (paid_calls.dead)",
+   "finding_commit": "f8649bdb84411f84eea44981b3c7e8f90fc60c14",
+   "reproduced": "yes, from the run's log"
   }
  ]
 }
