@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-serious-reader-questions-in-new-words-get-past-the-code-s-ha",
+ "history": [
+  {
+   "at": "2026-12-26T12:09:50+00:00",
+   "status": "VERIFIED",
+   "main_commit": "39064728826f7e48fae7db5dff5478a8976106a8",
+   "reason": "engine/test_reader_doubt.py and the full suite pass. Offline on this main; no paid build has run with it yet.",
+   "after": 3
+  }
+ ]
+}
