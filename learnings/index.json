@@ -5,12 +5,12 @@
   "ADAPTED": 2,
   "CLOSED": 61,
   "DEFERRED": 9,
-  "IMPLEMENTED": 8,
+  "IMPLEMENTED": 7,
   "REJECTED": 1,
   "REOPENED": 1,
   "REVIEWED": 6,
   "SUBMITTED": 2,
-  "VERIFIED": 5,
+  "VERIFIED": 6,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -3662,8 +3662,8 @@
    "title": "Five first plans went back to Sol for faults that were none, and closing lines are compared with the wrong posts",
    "area": "engine/follow.py, engine/editorial_coordinator.py, engine/edition.py",
    "priority": "P1",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ACCEPTED",
    "reason": "In PR 768 (E-531)",
    "prs": [
@@ -3672,7 +3672,7 @@
    "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured",
    "related": null,
    "submitted_at": "2026-12-26T10:57:48+00:00",
-   "updated_at": "2026-12-26T12:01:45+00:00",
+   "updated_at": "2026-12-26T12:09:30+00:00",
    "revision": 1,
    "key": "d95773d0bb4ff8b0",
    "files": {
@@ -3698,6 +3698,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-26T12:01:45+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-26T12:09:30+00:00",
+     "by": "account-2"
     }
    ]
   },

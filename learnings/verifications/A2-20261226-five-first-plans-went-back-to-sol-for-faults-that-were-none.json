@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-five-first-plans-went-back-to-sol-for-faults-that-were-none",
+ "history": [
+  {
+   "at": "2026-12-26T12:09:30+00:00",
+   "status": "VERIFIED",
+   "main_commit": "39064728826f7e48fae7db5dff5478a8976106a8",
+   "reason": "Actual saved first plans replayed: 28 of 33 need no second call, 22 before. Offline on this main; no paid build has run with it yet.",
+   "after": 2
+  }
+ ]
+}
