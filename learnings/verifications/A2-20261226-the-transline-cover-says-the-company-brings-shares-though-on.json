@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-the-transline-cover-says-the-company-brings-shares-though-on",
+ "history": [
+  {
+   "at": "2026-12-26T12:03:34+00:00",
+   "status": "REOPENED",
+   "main_commit": "18df50db201430841fa4fb27e3beb88b2398494e",
+   "reason": "Two of three lines are right in the saved post: the cover says its existing owners are selling, and slide 6 gives both amounts. Slide 7 still says 'Plan your bid before December 30', while bids are taken on December 30 too: 'by December 30'.",
+   "after": 4
+  }
+ ]
+}
