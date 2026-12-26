@@ -4,8 +4,8 @@
   "ADAPTED": 2,
   "CLOSED": 48,
   "DEFERRED": 6,
-  "REVIEWED": 6,
-  "SUBMITTED": 10,
+  "REVIEWED": 7,
+  "SUBMITTED": 9,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -3121,7 +3121,7 @@
    "title": "One fixed list of failed builds, blockers and whole stories counted apart",
    "area": "studio/benchmarks/history.json",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -3129,7 +3129,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T08:21:59+00:00",
-   "updated_at": "2026-12-26T08:21:59+00:00",
+   "updated_at": "2026-12-26T09:36:50+00:00",
    "revision": 1,
    "key": "61c926178dbccdf0",
    "files": {
@@ -3143,6 +3143,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T08:21:59+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-26T09:36:50+00:00",
+     "by": "account-1"
     }
    ]
   },

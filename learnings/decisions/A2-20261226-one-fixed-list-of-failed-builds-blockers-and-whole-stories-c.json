@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-one-fixed-list-of-failed-builds-blockers-and-whole-stories-c",
+ "history": [
+  {
+   "at": "2026-12-26T09:36:50+00:00",
+   "status": "REVIEWED",
+   "key": "61c926178dbccdf0",
+   "reason": "Sent to the thread: Find the next token and call leaks v2",
+   "finding_commit": "046775742e0f9f95744a4913b4094829c0c9eee3"
+  }
+ ]
+}
