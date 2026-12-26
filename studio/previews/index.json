@@ -1260,7 +1260,7 @@
    "kind": "carousel",
    "title": "Patanjali Foods pauses its ₹965-crore buyback",
    "theme": "",
-   "audit": "FAIL",
+   "audit": "PASS",
    "slides": [
     {
      "type": "video",
@@ -1359,7 +1359,9 @@
     "kind": "evening",
     "total_pct": 5.0,
     "runs": 3
-   }
+   },
+   "state": "ready",
+   "issues": []
   },
   {
    "slug": "midday-2026-12-24-v2",

@@ -371,11 +371,11 @@
  "recheck-924b087dfa103e44ab7c": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-25T22:41:19+00:00",
   "req": "build-20261226-032604-evening-2026-12-19-v2",
   "attempt": "51858420342.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\":\"Patanjali Foods put its planned share buyback of up to ₹965 crore on hold and will revisit the terms.\",\"why\":\"The slides do not say why it was paused; they only say the company will revisit the terms.\",\"soWhat\":\"As a shareholder, I can't count on selling into the buyback (at up to ₹400 a share) for now, and should wait for the revised terms.\",\"confusions\":[{\"slide\":7,\"line\":\"At least ₹386 crore, 40% of that maximum, was due in the buyback’s first half.\",\"why\":\"I had to guess that \\\"first half\\\" means the first half of the buyback's running period, since no slide says how long the buyback was to run.\"}],\"repeats\":[],\"score\":4}",
@@ -408,10 +408,38 @@
  "recheck-ed27ac95c5a07e3ec7e9": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "failed",
-  "at": "2026-12-26T09:12:29+00:00",
+  "status": "answered",
+  "at": "2026-12-26T10:10:28+00:00",
   "req": "build-20261226-123000-evening-2026-12-19-v2",
-  "attempt": "51925658473.1",
-  "error": "Refused"
+  "attempt": "51932308818.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Patanjali Foods put on hold its plan to buy back up to ₹965 crore of its own shares from public shareholders through the stock exchanges.\", \"why\": \"The slides say only that the company will revisit the buyback's terms, and give no reason for doing so.\", \"soWhat\": \"As a shareholder, I can't count on the buyback for now and have to wait for revised terms before knowing whether or how it will go ahead.\", \"confusions\": [], \"repeats\": [], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":1,\"figure\":\"₹965-crore\",\"fact\":\"F01\",\"ok\":true},{\"slide\":7,\"figure\":\"₹723.75 crore\",\"fact\":\"F05\",\"ok\":true},{\"slide\":7,\"figure\":\"75%\",\"fact\":\"F05\",\"ok\":true},{\"slide\":7,\"figure\":\"₹386 crore\",\"fact\":\"F05\",\"ok\":true},{\"slide\":7,\"figure\":\"40%\",\"fact\":\"F05\",\"ok\":true},{\"slide\":7,\"figure\":\"66 working days\",\"fact\":\"F05\",\"ok\":true}],\"fixes\":[],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures match confirmed facts, and slide 7 now states the first half of 66 working days.\"},\"motion\":{\"review\":\"pass: The orange bag swells wider and settles back on its hook, while text, bench, people and wall stay still.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1842,
+        "cache_read": 0,
+        "cache_write": 9417,
+        "total": 11263
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
  }
 }

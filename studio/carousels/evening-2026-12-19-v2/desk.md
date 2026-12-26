@@ -57,3 +57,14 @@ Why: Figures match the pack, and both flagged dek openings are gone from slides 
 Cold read: FAIL — 1 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-26T10:10:59+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 233c52eacbee4558
+
+
+Why: Figures match confirmed facts, and slide 7 now states the first half of 66 working days.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS
