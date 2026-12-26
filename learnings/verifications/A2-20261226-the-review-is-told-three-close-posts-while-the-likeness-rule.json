@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-the-review-is-told-three-close-posts-while-the-likeness-rule",
+ "history": [
+  {
+   "at": "2026-12-26T17:59:16+00:00",
+   "status": "VERIFIED",
+   "main_commit": "fb03269af7144ae59ef7cbd8c67fcc13d46d1cd2",
+   "reason": "Suite on main bd9d956a: 2,476 passed, 0 failed; this fix's tests pass again on fb03269af7144ae59ef7cbd8c67fcc13d46d1cd2. Free rehearsal of the actual saved Sebi post, which has five close posts, gets past the review on bd9d956a; the review is a stand-in.",
+   "after": 3
+  }
+ ]
+}

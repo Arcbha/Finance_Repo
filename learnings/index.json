@@ -3,11 +3,11 @@
  "totals": {
   "CLOSED": 84,
   "DEFERRED": 10,
-  "IMPLEMENTED": 3,
+  "IMPLEMENTED": 2,
   "REJECTED": 3,
   "REVIEWED": 5,
   "SUBMITTED": 2,
-  "VERIFIED": 3,
+  "VERIFIED": 4,
   "WITHDRAWN": 3
  },
  "findings": [
@@ -5699,8 +5699,8 @@
    "title": "The review is told three close posts while the likeness rule asks about up to five",
    "area": "engine/cold_read.py, engine/sameness.py, engine/rehearse.py",
    "priority": "P2",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ACCEPTED",
    "reason": "All pairs are named, as asked",
    "prs": [
@@ -5709,7 +5709,7 @@
    "outcome": "Offline tests only; no paid build has used it yet",
    "related": null,
    "submitted_at": "2026-12-26T13:23:16+00:00",
-   "updated_at": "2026-12-26T17:14:57+00:00",
+   "updated_at": "2026-12-26T17:59:16+00:00",
    "revision": 2,
    "key": "bf5b0383952b14cc",
    "files": {
@@ -5740,6 +5740,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-26T17:14:57+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-26T17:59:16+00:00",
+     "by": "account-2"
     }
    ]
   },
