@@ -324,6 +324,13 @@ def test_a_cover_line_the_desk_asked_to_replace_counts_as_replaced(cover):
     assert words(cover)[0]["dek"] == "Old owners hold less of it."
 
 
+def test_a_cover_line_nobody_replaced_is_still_open(cover):
+    read(cover, desk={"verdict": "FIX", "fixes": [{"slide": 1, "change": "Replace the dek with a plain one."}]})
+    cover.answer = {"1": {"set": {"claim": ["Capri *raises*", "₹3,500 crore"]}}}
+    got = rr.after_failure(SLUG, "review")
+    assert not got["retry"] and "refused" in got["left"][0]["what"]
+
+
 @pytest.mark.parametrize("patch", [
     {"claim": ["Capri Global *raises*", "₹4,500 crore"]}, {"claim": ["Capri Global *raises*", "new money"]},      # figures stay
     {"dek": ["Old owners of the lender now hold a smaller part."]}, {"dek": ["Old owners of the lender", "now hold less of it."]},   # it must fit
@@ -470,7 +477,7 @@ def test_only_the_refused_picture_is_bought_again(studio):
     got = rr.after_failure(SLUG, "review")
     assert got["retry"] and not studio.asked and studio.composed == [[2]]
     (n, brief), = studio.bought
-    assert n == 2 and brief.startswith("a ledger") and "do not show coin stack" in brief and "a share register" in brief
+    assert n == 2 and brief.startswith("A share register. ") and "a ledger" not in brief and "coin stack" not in brief      # E-589
     assert words(studio)[1]["seedreamAssets"][0].endswith("s2-new1.png") and words(studio)[2]["seedreamAssets"][0].endswith("s3.png")
     assert rr.current(studio.d)["stages"]["review"]["pictures"] == [2]
 
@@ -1133,10 +1140,10 @@ def own(monkeypatch):
     monkeypatch.setattr(reviewer_words, "on", lambda slug: True)
 
 
-def finished(post, kind="fixes", **words_):
+def finished(post, kind="fixes", score=3, **words_):
     entry = {"slide": 2, "change": "say it in these words", "set": words_}
     d = {"verdict": "FIX" if kind == "fixes" else "PASS", "voice": "PASS", "fixes": [], "figures": [], kind: [entry]}
-    read(post, score=3, confusions=[{"slide": 2, "line": "Your slice", "why": "what slice?"}], desk=d)
+    read(post, score=score, confusions=[{"slide": 2, "line": "Your slice", "why": "what slice?"}], desk=d)
 
 
 @pytest.mark.parametrize("kind", ["fixes", "clearer"])
@@ -1178,7 +1185,7 @@ def test_finished_words_that_break_a_rule_go_to_the_writer(post, own):
 def test_a_second_review_with_finished_words_gets_one_more_round_by_code(post, own):
     finished(post, body=["Each old share is a smaller part of the company now."])
     assert rr.after_failure(SLUG, "review")["retry"]
-    finished(post, body=["Each old share is a smaller part of the firm now."])
+    finished(post, body=["Each old share is a smaller part of the firm now."], score=4)
     assert rr.second_due(post.d)
     got = rr.after_failure(SLUG, "review")
     assert got["retry"] and not post.asked and words(post)[1]["copy"] == ["Each old share is a smaller part of the firm now."]
@@ -1198,7 +1205,7 @@ def one_repeat(post, **kw):
 def two_rounds(post):
     finished(post, body=["Each old share is a smaller part of the company now."])
     rr.after_failure(SLUG, "review")
-    finished(post, body=["Each old share is a smaller part of the firm now."])
+    finished(post, body=["Each old share is a smaller part of the firm now."], score=4)
     rr.after_failure(SLUG, "review")
 
 
@@ -1207,6 +1214,39 @@ def test_a_look_with_fewer_findings_gets_its_words_printed_too(post, own):
     one_repeat(post)
     assert rr.second_due(post.d) and rr.after_failure(SLUG, "review")["retry"] and not post.asked
     assert words(post)[2]["copy"] == ["Every old share is a smaller part of the firm now."]
+
+
+def test_a_slide_two_looks_have_blocked_gets_a_third_only_for_one_point_at_a_passing_score(post, own):
+    """the rupee story paid for four looks at slide 7 in one build, each with a new question (E-591)"""
+    lines = [["Each old share is a smaller part of the company now."], ["Each old share is a smaller part of the firm now."], ["Every old share is a smaller part of the firm now."]]
+    finished(post, body=lines[0])
+    assert rr.after_failure(SLUG, "review")["retry"]
+    finished(post, body=lines[1])                                       # score 3 again, on the same slide
+    assert not rr.second_due(post.d)
+    got = rr.after_failure(SLUG, "review")
+    assert not got["retry"] and not post.asked and words(post)[1]["copy"] == lines[0]
+
+
+def test_a_fourth_look_at_one_slide_is_never_bought(post, own):
+    two_rounds(post)
+    one_repeat(post)                                                    # another slide than the one blocked twice: it goes ahead
+    assert rr.second_due(post.d)
+    rec = json.loads((post.d / "cold-read.json").read_text())
+    rec["repeats"][0]["slides"], rec["desk"]["clearer"][0]["slide"] = [2, 2], 2
+    (post.d / "cold-read.json").write_text(json.dumps(rec))
+    assert not rr.second_due(post.d)
+
+
+def test_a_new_request_gives_the_blocked_slide_its_own_first_go(post, own, monkeypatch):
+    finished(post, body=["Each old share is a smaller part of the company now."])
+    rr.after_failure(SLUG, "review")
+    finished(post, body=["Each old share is a smaller part of the firm now."])
+    assert not rr.after_failure(SLUG, "review")["retry"]
+    monkeypatch.setenv("REQ", "build-2")
+    rec = json.loads((post.d / "cold-read.json").read_text())
+    (post.d / "cold-read.json").write_text(json.dumps({**rec, "recheck": {"slides": [2]}}))
+    assert rr.take_up(post.d) and rr.after_failure(SLUG, "review")["retry"] and not post.asked
+    assert words(post)[1]["copy"] == ["Each old share is a smaller part of the firm now."]
 
 
 def test_a_new_request_takes_up_the_saved_look_instead_of_buying_a_review(post, own, monkeypatch):
