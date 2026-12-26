@@ -1,0 +1,273 @@
+diff --git a/engine/fact_pack.py b/engine/fact_pack.py
+index 23dc5ff9..5a26ecff 100644
+--- a/engine/fact_pack.py
++++ b/engine/fact_pack.py
+@@ -33,6 +33,7 @@ sys.path.insert(0, str(ROOT / "engine"))
+ import clear_copy  # noqa: E402
+ import edition_clock  # noqa: E402
+ import fig_meaning  # noqa: E402
++import period_words  # noqa: E402
+ 
+ FIG = re.compile(r"([+\-−–]?)\s?([₹$]?)\s?(\d[\d,]*(?:\.\d+)?)\s?(%|bps|cr\b|crore|lakh|bn\b|billion|mn\b|million|pts|points|tn\b|trillion)?", re.I)
+ SOURCE_PARA_CHARS = 2600      # per source: its number-bearing paragraphs, so the one call stays small
+@@ -859,6 +860,7 @@ def draft(slug, brief="", quotes=None, single_source=False, least=2):
+     import claims
+     claims.keep_condition(rows, {k: texts[k] for k in ids}, deep=least == 1)
+     plain_rows(rows)
++    period_words.note(rows, texts)
+     paid_calls.settle(folder(slug), [key], bool(data.get("facts")))
+     d = folder(slug)
+     reg = json.loads((d / "sources.json").read_text())
+@@ -903,9 +905,9 @@ def top_up(slug, rows, before, need):
+         if len(mine) < 5 or any(len(mine & content(r["text"])) >= 0.5 * min(len(mine), len(content(r["text"])) or 1) for r in ok()):
+             continue
+         fid = f"F{max([int(re.sub(r'[^0-9]', '', r['id']) or 0) for r in rows], default=0) + 1:02d}"
+-        got = check([{**f, "id": fid, "sources": f.get("cited") or f.get("sources") or []}], texts, True, dates=True)[0]
++        got = check([{**f, "text": period_words.bare(f["text"]), "id": fid, "sources": f.get("cited") or f.get("sources") or []}], texts, True, dates=True)[0]
+         if got["status"] == "OK":
+-            rows = [*rows, got]
++            rows = [*rows, *period_words.note([got], texts)]
+             print(f"{fid} added without a call: {got['text'][:90]}")
+     d = folder(slug)
+     pack = json.loads((d / "facts.json").read_text())
+@@ -953,6 +955,7 @@ def supplement(slug, links, rows, single_source):
+     import claims
+     claims.keep_condition(extra, new, deep=False)
+     plain_rows(extra)
++    period_words.note(extra, new)
+     rows = [*rows, *extra]
+     pack = json.loads((d / "facts.json").read_text())
+     pack.update(facts=rows, usage_reserve=r.get("usage"))
+diff --git a/engine/period_words.py b/engine/period_words.py
+new file mode 100644
+index 00000000..06a0ede4
+--- /dev/null
++++ b/engine/period_words.py
+@@ -0,0 +1,128 @@
++#!/usr/bin/env python3
++"""A financial period in months a newcomer can read: "H1FY27" is April to September 2026.
++
++India's financial year runs from April to March, but a company may use another one (some arms of foreign groups close in September or
++December), and its "Q4" is then not January to March. So the months are settled once, when the facts are checked, against the articles
++each fact cites, and written behind the code in the fact itself: "in H1FY27 (April to September 2026)". Everyone downstream reads the
++same months, every figure check finds them in the fact, and a slide that still prints the code gets the fact's months by code."""
++import json
++import re
++
++MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
++ORDER = MONTHS.split("|")
++SPAN = {"Q1": ("April", "June"), "Q2": ("July", "September"), "Q3": ("October", "December"), "Q4": ("January", "March"),
++        "H1": ("April", "September"), "H2": ("October", "March")}
++FY = r"FY[ -]?(?:20)?(\d\d)(?:[-–/](?:20)?(\d\d))?\b"
++CODE = re.compile(rf"\b(?:([QH][1-4])[ -]?)?{FY}")
++TOLD = rf"(?:(?:{MONTHS})(?: 20\d\d)? to (?:{MONTHS}) 20\d\d|year to March 20\d\d)"
++NOTED = re.compile(rf"\b(?:([QH][1-4])[ -]?)?{FY} \(({TOLD})\)")
++# "in FY26" and the label ", FY26": before a noun ("FY26 profit", "an FY27 dividend") there is no room for "the year to March 2026"
++WHOLE = re.compile(rf"(?P<lead>\b(?:in|for|during|over) (?:the )?(?:financial year )?|, (?:financial year )?){FY}(?=[.,;:)]|$| (?:from|and|against|compared|versus|vs)\b)")
++OF_THE_YEAR = re.compile(rf"(?i)(?:\b(?:quarter|half|months)(?: of)?|\b(?:{MONTHS})) $")          # "the second half of FY27", "April-November FY27": a part of it
++YEAR_END = re.compile(rf"(?i)\b(?:financial |fiscal )?year (?:that )?(?:ended|ending|ends|to) (?:on |in )?(?:the )?(?:\d{{1,2}}(?:st|nd|rd|th)? )?({MONTHS})\b")
++PART_END = re.compile(rf"(?i)\b(quarter|half(?:-year)?|six months) (?:that )?(?:ended|ending|to) (?:on |in )?(?:\d{{1,2}} )?({MONTHS})(?: \d{{1,2}})?,? (20\d\d)"
++                      rf"|\b({MONTHS}) (20\d\d) (half-year|half|quarter)\b")
++# whose year ends in March whatever the article prints: the state's accounts, the exchange's count of investors, lenders the RBI supervises
++BY_RULE = re.compile(r"\bNBFCs?\b|\bGDP\b|(?i:\bfiscal deficit\b|\bgold[- ]loan (?:lenders|companies)\b|\bregistered investors?\b|\bgovernment(?:'s|’s)? borrowing\b)")
++ABROAD = re.compile(r"\b(?:US|U\.S\.|American?|UK|Britain|British|Japan\w*|China|Chinese|Euro\w*|German\w*|Pakistan\w*|Bangladesh\w*|Washington|Federal)\b")      # the US year ends in September
++
++
++def end(part, a, b):
++    """(year, month index) a code ends in when the year runs April to March: Q3 FY27 → (2026, 11)"""
++    month, year = SPAN[part][1] if part else "March", 2000 + int(b or a)
++    return year if month == "March" else year - 1, ORDER.index(month)
++
++
++def to_march(part, when, fact, articles):
++    """do the articles behind this fact say that the year of the code ends in March? No evidence, no months"""
++    told = "\n".join([fact, *articles])
++    closes = {m[1].capitalize() for m in YEAR_END.finditer(told)}
++    if closes:
++        return closes == {"March"}
++    if BY_RULE.search(fact) and not ABROAD.search(fact):
++        return True
++    ends = [((m[1] or m[6]).lower()[0] == "q", int(m[3] or m[5]), ORDER.index((m[2] or m[4]).capitalize())) for m in PART_END.finditer(told)]
++    if not part:                                   # half-year accounts to September follow a year that closed in March
++        return any(not q for q, _, _ in ends) and all(month == 8 for q, _, month in ends if not q)
++    # the newest period the articles date is the newest one they code, and it is this one
++    dated = [(y, month) for q, y, month in ends if q == (part[0] == "Q")]
++    coded = [end(m[1], m[2], m[3]) for m in CODE.finditer(told) if m[1] in SPAN and m[1][0] == part[0]]
++    return bool(dated) and max(dated) == max(coded, default=None) == when
++
++
++def words(part, when):
++    """("H1", (2026, 8)) → "April to September 2026"; a whole year → "year to March 2026" """
++    year, month = when
++    if not part:
++        return f"year to March {year}"
++    return f"{SPAN[part][0]}{f' {year - 1}' if part == 'H2' else ''} to {ORDER[month]} {year}"
++
++
++def bare(text):
++    """the fact as it stood before its months were written behind the code"""
++    return NOTED.sub(lambda m: m[0][:m[0].rindex(" (")], str(text or ""))
++
++
++def note(rows, texts):
++    """the months behind each code of a checked fact, once a fact → the same rows"""
++    for r in rows:
++        text, seen = str(r.get("text") or ""), set()
++        if r.get("status") != "OK" or NOTED.search(text):
++            continue
++        articles = [texts[x] for x in dict.fromkeys([*(r.get("verified_in") or []), *(r.get("cited") or [])]) if x in texts]
++
++        def months(m):
++            if m[1] and m[1] not in SPAN or (key := (m[1], m[3] or m[2])) in seen or OF_THE_YEAR.search(text[:m.start()]):
++                return m[0]
++            when = end(m[1], m[2], m[3])
++            if not to_march(m[1], when, text, articles):
++                return m[0]
++            seen.add(key)
++            return f"{m[0]} ({words(m[1], when)})"
++
++        r["text"] = CODE.sub(months, text)
++    return rows
++
++
++def told(text, fact):
++    """a slide's line with the months its fact gives: "PhonePe net profit, H1FY27" → "PhonePe net profit, April to September 2026" """
++    known = {(m[1], m[3] or m[2]): m[4] for m in NOTED.finditer(str(fact or ""))}
++    if not known:
++        return text
++
++    def part(m):
++        return known.get((m[1], m[3] or m[2]), m[0]) if m[1] else m[0]
++
++    def whole(m):
++        if not (say := known.get((None, m[3] or m[2]))):
++            return m[0]
++        return (", " if m["lead"].startswith(",") else f"{m['lead'].split()[0]} the ") + say
++
++    return WHOLE.sub(whole, CODE.sub(part, bare(text)))
++
++
++def apply(spec, nums, check):
++    """the slides' own lines, one at a time; a line whose months open a finding (no room for them), or stand on the slide already, keeps its
++    code. Headlines are the planner's and stay. check(n) → slide n's findings → [what changed]"""
++    from settle_words import opened
++    out = []
++    for n in nums:
++        s = spec["slides"][n - 1]
++        if not NOTED.search(str(s.get("fact") or "")):
++            continue
++        before = check(n)
++        boxes = [(s, "dek"), *((s[k], i) for k in ("copy", "bullets", "items") if isinstance(s.get(k), list) for i in range(len(s[k]))),
++                 *((r, k) for r in s.get("rows") or [] if isinstance(r, dict) for k in ("name", "change"))]
++        for box, key in boxes:
++            was = box.get(key) if isinstance(box, dict) else box[key]
++            if not isinstance(was, str) or (new := told(was, s["fact"])) == was:
++                continue
++            box[key] = new
++            slide = json.dumps([s.get(k) for k in ("heading", "dek", "copy", "bullets", "items")], ensure_ascii=False)
++            if opened(before, check(n)) or any(slide.count(x) > 1 for x in re.findall(TOLD, new)):
++                box[key] = was
++                continue
++            if key == "dek" and (s.get("lockedCopy") or {}).get("dek") == was:
++                s["lockedCopy"]["dek"] = new
++            out.append(f"slide {n}: its period in months, “{new[:80]}”")
++    return out
+diff --git a/engine/slide_build.py b/engine/slide_build.py
+index 8473d1bc..2b46b2a9 100644
+--- a/engine/slide_build.py
++++ b/engine/slide_build.py
+@@ -34,6 +34,7 @@ import clear_copy  # noqa: E402
+ import event_words  # noqa: E402
+ import early_checks  # noqa: E402
+ import paid_calls  # noqa: E402
++import period_words  # noqa: E402
+ import post_budget  # noqa: E402
+ 
+ BLOCKS = ("rows", "numbered", "bullets", "para")
+@@ -1398,6 +1399,7 @@ def size_from_fact(spec, n, pack, faults):
+     before = len(faults(n))
+     for c in cites(s):
+         told = re.sub(r"\s*\((?:compare|against|note)[^)]*\)|,? as reported on [^.,]+", "", str((pack.get(c) or {}).get("text") or "")).strip()
++        told = period_words.told(told, told)
+         figures = re.findall(r"₹?\d[\d,]*(?:\.\d+)?(?:%| ?[a-z]+)?", NO_SIZE.sub("", told))        # with its unit: 60 days is not ₹60 crore
+         if (pack.get(c) or {}).get("status", "OK") != "OK" or not figures or any(re.search(rf"(?<![\d.,₹]){re.escape(f)}(?![\d]|[.,]\d)", others) for f in figures):
+             continue                                        # each figure is told once in a post
+@@ -1496,6 +1498,9 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
+         for n in todo:                              # a list too short takes what the plan had for it (E-505)
+             if 1 < n <= len(spec["slides"]) - 2 and list_count(spec["slides"][n - 1]) and fill_list(spec["slides"][n - 1], start[n], lambda n=n: check_all(spec, todo, pack, allowed).get(n)):
+                 print(f"slide {n}: put right by code: its list was short, the plan's own line completes it")
++        for x in period_words.apply(spec, todo, lambda n: [*check_all(spec, todo, pack, allowed).get(n, []),
++                                                           *(clear_copy.read(spec["slides"], pack, [n], slug).get(n, []) if clear else [])]):
++            print(f"wording put right by code: {x}")
+         fails = check_all(spec, todo, pack, allowed)
+         for n in fails:                             # a table under a locked headline has one line left for the group and for all else; another slide names it (E-407)
+             s = spec["slides"][n - 1]
+diff --git a/engine/test_period_words.py b/engine/test_period_words.py
+new file mode 100644
+index 00000000..3da6617b
+--- /dev/null
++++ b/engine/test_period_words.py
+@@ -0,0 +1,63 @@
++"""a financial period told in months, only where the article shows that the company's year ends in March"""
++import json
++
++import period_words as pw
++
++FACT = "PhonePe reported a net profit of ₹201 crore in H1FY27, against a loss a year earlier."
++
++
++def noted(text, article="", **row):
++    return pw.note([{"id": "F01", "status": "OK", "text": text, "cited": ["S01"], **row}], {"S01": article, "S02": "The financial year ended March 31, 2026."})[0]["text"]
++
++
++def test_the_article_dates_the_code():
++    assert "in H1FY27 (April to September 2026), against" in noted(FACT, "PhonePe had included its September 2026 half-year results.")
++    assert "in FY26 (year to March 2026)." in noted("Sales rose 20% in FY26.", "The accounts cover the six months ended September 30, 2026.")
++    assert "Q3 FY27 (October to December 2026)" in noted("Profit rose 4% in Q3 FY27.", "For the quarter ended December 31, 2026 profit rose 4%. Q3 FY27 was strong.")
++    assert "H2 FY27 (October 2026 to March 2027)" in noted("Sales may rise 4% in H2 FY27.", "The financial year ends on 31 March.")
++    assert "Q4 FY26 (January to March 2026)" in noted("Loans of NBFCs grew 3% in Q4 FY26.")
++
++
++def test_a_company_with_another_year_keeps_its_code():
++    """an Indian arm of a foreign group closes in September: its fourth quarter is July to September"""
++    same = lambda t, a: noted(t, a) == t  # noqa: E731
++    assert same("Profit rose 4% in Q4 FY26.", "For the quarter ended September 30, 2026 profit rose 4%. Q4 FY26 was strong.")
++    assert same("Profit rose 4% in Q4 FY26.", "The company's financial year ended September 30, 2026.")
++    assert same("Sales rose 4% in FY26.", "The financial year ended December 31, 2026.")
++    assert same("The US fiscal deficit reached 6% of GDP in FY26.", "")
++    assert same(FACT, "It made a profit.")                                              # nothing in the article says it
++    assert noted(FACT, "It made a profit.", cited=["S01"]) == FACT                      # another article of the post is no evidence
++
++
++def test_a_part_of_a_year_and_a_held_fact_stay():
++    for t in ("Costs of NBFCs rise to 1.5% in the second half of FY27.", "NBFCs lent 4% more in April-November FY27."):
++        assert noted(t) == t
++    assert noted("NBFCs grew 3% in Q3 FY27.", status="HOLD") == "NBFCs grew 3% in Q3 FY27."
++
++
++def test_a_fact_is_noted_once_and_can_be_laid_bare():
++    once = noted("NBFCs grew 3% in FY26, after 5% in FY25 and before FY26 closed.")
++    assert once.count("(year to March 2026)") == 1 and noted(once) == once
++    assert pw.bare(once) == "NBFCs grew 3% in FY26, after 5% in FY25 and before FY26 closed."
++
++
++def slide(**x):
++    return {"slides": [{"fact": "F01 | " + noted("NBFCs grew 3% in FY26 and 2% in H1FY27."), "heading": "Loans grew in FY26", **x}]}
++
++
++def test_the_slide_takes_the_months_of_its_fact():
++    spec = slide(dek="Loans grew 3% in FY26.", rows=[{"name": "Growth, H1FY27", "value": "2%"}], lockedCopy={"dek": "Loans grew 3% in FY26."})
++    assert len(pw.apply(spec, [1], lambda n: [])) == 2
++    s = spec["slides"][0]
++    assert s["dek"] == s["lockedCopy"]["dek"] == "Loans grew 3% in the year to March 2026."
++    assert s["rows"][0]["name"] == "Growth, April to September 2026" and s["heading"] == "Loans grew in FY26"
++
++
++def test_no_room_or_told_already_keeps_the_code():
++    spec = slide(copy=["Loans grew 3% in FY26."])
++    long = lambda n: ["27 words on the slide (≤ 25)"] if "year to March" in json.dumps(spec) .split('"heading"')[1] else []  # noqa: E731
++    assert pw.apply(spec, [1], long) == [] and spec["slides"][0]["copy"] == ["Loans grew 3% in FY26."]
++    spec = slide(dek="NBFCs grew in April to September 2026.", copy=["The 2% came in H1FY27."])
++    assert pw.apply(spec, [1], lambda n: []) == []
++    for t in ("FY26 profit rose.", "It set an FY26 dividend."):                          # before a noun there is no room
++        assert pw.told(t, slide()["slides"][0]["fact"]) == t
