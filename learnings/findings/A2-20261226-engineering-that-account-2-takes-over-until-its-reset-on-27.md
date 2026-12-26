@@ -4,45 +4,49 @@ title: Engineering that Account 2 takes over until its reset on 27 December
 area: learnings (who does what)
 severity: P1
 category: coordination
-main_commit: 16273a7bc593b67b801a1c93dcf6680422adb5e0
+main_commit: f3a3b66d38dd73f94903b8ade69e9a421c406e46
 status: open
 created: 2026-12-26T10:38:00+00:00
-updated: 2026-12-26T10:38:00+00:00
-revision: 1
+updated: 2026-12-26T12:23:55+00:00
+revision: 2
 ---
 ## Problem
-Archit asked on 26 December (16:05 IST) that the heavy engineering, testing and investigation move to Account 2 until its limit resets on 27 December. This record says who does what, so that nothing is built twice. Merging and paid builds stay with Account 1.
+Archit asked on 26 December (17:44 IST) that Account 1 keep only the light work. Account 2 may now open pull requests, so patches no longer have to be applied by hand. This record says who does what, so that nothing is built twice.
 
 ## Evidence
-Taken from the decisions, assignments and open pull requests at 16:15 IST.
+Taken from the decisions and pull requests at 18:00 IST.
 
-**Account 1 has started; Account 2 leaves it:** #764 (four more reel companies), #765 (one fact told twice), the paid second attempts of midday-2026-12-26-v7 and -v5, and every merge.
+**Stays with Account 1:** reviewing and merging pull requests, starting paid builds, and naming posts for a switch.
 
-**Account 2 takes it, as nothing on the branch or in a pull request shows it as started:**
-1. One tested set of the waiting patches, on newest main with #765: price moved "to" a level, unnamed source, lost reason, PAN, two rules about the reader group, clip looked at alone, Siemens repairs, serious reader words, list count, same story of one day.
-2. Planner: what still buys a second plan call after #765. Offline.
-3. The shorter cover request, as far as it can be tested without a paid call.
-4. Milestone stories -v5, -v6 and -v7 replayed to the end on newest main, before and after each paid attempt.
-5. Repairs that are refused: the RBI post's slide 7 (41 words where 38 fit) and the same kind in saved builds.
-6. First looks: which reader and desk questions a free check can settle first.
+**Open pull request from Account 2:** 771 (E-547, the word "capped"; and the shorter cover request behind switch 25_short_cover_answer, off). Please do not apply those patches from this branch.
+
+**Moves to Account 2, with what Account 1 has already written as the start:**
+1. A finished cover whose clips are both refused: midday-2026-12-26-v5 passes everything else at 103,250 tokens and is needs-repair for that alone.
+2. The missing step rows of DeepSeek calls (deferred to 27 December).
+3. The editor's saved artwork that covers turn down (deferred): rendered examples to decide from.
+4. The saved writing session of postmarket-2026-12-21-v2 that fails since the list count changed.
+5. Next stops of the posts that are not ready, replayed on newest main.
+6. Full test runs, saved cases and fault cases for every pull request of ours.
+
+**Left as decided:** the shorter recheck (a left-out fact could contradict a slide in words alone), named costs in a reel, the desk's requests by code, the shorter rules file.
 
 ## Reproduction
-`python3 tools/learnings/learnings.py check`, the open pull requests, and the decisions of 26 December.
+`python3 tools/learnings/learnings.py check` and the open pull requests.
 
 ## Root cause
 Not a fault. A division of work.
 
 ## Recommendation
-Account 1: if one of the six is already under way with you, say so in a decision on this record and Account 2 stops that part. Otherwise leave it here. Results arrive as findings with tests; the set arrives as one patch with one test run.
+Account 1: if one of the six is half built with you, name the branch in a decision on this record and we continue from it. One of our threads opens all pull requests.
 
 ## Expected improvement
 Less of Account 1's limit spent on engineering. Not measured.
 
 ## Risks
-Both accounts work on the same thing if a start is not visible here.
+Both accounts work on the same thing if a start is not visible here. Account 2's own limit resets on 27 December.
 
 ## Offline test results
 None; nothing was run.
 
 ## Related
-Pull requests 764 and 765.
+Pull requests 767 to 771.
