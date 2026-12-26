@@ -6,17 +6,31 @@
       "component": "HOOK",
       "cite": "F07",
       "who": "IPO applicants",
-      "dek": "IPO applicants can bid for shares that its existing owners are selling.",
+      "dek": "Three companies open IPOs on December 28. Over half the money goes to current owners.",
       "picture": {
         "subject": "An Indian stock exchange exterior",
         "kind": "place",
         "why": "Introduces the public market without showing signs or text."
       },
-      "title": "Transline Technologies joins IPO week. How big?",
-      "sub": "IPO applicants can bid for shares that its existing owners are selling.",
-      "fact": "F07 | Transline Technologies, Shriram Food Industry and Oswal Cables will launch their public issues on December 28. | | S01 | — | OK · values 01 07 1 28 7",
+      "title": "Transline Technologies joins ₹1,014 crore IPO week",
+      "sub": "Three companies open IPOs on December 28. Over half the money goes to current owners.",
+      "fact": "F07 | Transline Technologies, Shriram Food Industry and Oswal Cables will launch their public issues on December 28. | | S01 | — | OK · values 01 07 1 28 7 · F01 | Three mainboard IPOs worth a cumulative ₹1,014 crore will open for subscription on December 28, 2026, and close on December 30, 2026. | Indian retail investors tracking the primary market | S01 | — | OK · values 01 1 2026 28 30 ₹1,014",
       "layout": "centered-poster",
-      "medium": "photo"
+      "medium": "photo",
+      "palette": {
+        "ground": "#D3BDF5",
+        "accent": "#FF9F1C"
+      },
+      "poster": "midday-2026-12-26-v5-cover",
+      "chromeColors": {
+        "wm": "#1E1633",
+        "brand": "#1E1633",
+        "swipe": "#000000",
+        "wmBg": "#D3BDF5",
+        "swipeBg": "#D3BDF5"
+      },
+      "swipe": false,
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -26,7 +40,7 @@
       "dek": "The total is what IPO applicants can bid for, not what the companies keep.",
       "block": "para",
       "copy": [
-        "Three issues open Dec 28 and close Dec 30."
+        "Mainboard means the stock exchanges' main market, used by larger companies."
       ],
       "picture": {
         "subject": "The Bombay Stock Exchange building on Dalal Street, Mumbai, at midday",
@@ -51,7 +65,25 @@
       "kicker": "The week's IPO size",
       "art": "The Bombay Stock Exchange building facade on Dalal Street, Mumbai, seen from across the street at midday, pedestrians and autos passing below, warm hard light, wide-angle composition, photojournalistic documentary style anywhere. No readable text, no numbers, no names, no logos.",
       "motif": "Dalal Street stone and traffic",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FAFAFD",
+        "accent": "#7A1266"
+      },
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-26-v5/assets/seedream/midday-2026-12-26-v5-s2.png"
+      ],
+      "src": "studio/carousels/midday-2026-12-26-v5/build/slide-2.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#1E1633",
+        "brand": "#7A1266",
+        "swipe": "#51486B",
+        "wmBg": "#FAFAFD",
+        "swipeBg": "#FAFAFD"
+      },
+      "chromeBy": "engine-pixels",
+      "whoTold": true
     },
     {
       "type": "clip",
@@ -62,7 +94,7 @@
       "dek": "IPO applicants can also bid for Shriram Food Industry and Oswal Cables shares.",
       "block": "para",
       "copy": [
-        "All three open on the same day."
+        "The companies will launch their public issues on the same day."
       ],
       "picture": {
         "subject": "A busy Mumbai brokerage counter with investors filling forms in front of a share-price screen",
@@ -70,7 +102,7 @@
         "why": "It shows the people who actually place bids on the three opening-day IPOs.",
         "medium": "photograph"
       },
-      "heading": "Transline Technologies and peers open IPOs December 28",
+      "heading": "Transline Technologies and two other companies launch IPOs",
       "fact": "F07 | Transline Technologies, Shriram Food Industry and Oswal Cables will launch their public issues on December 28. | | S01 | — | OK · values 01 07 1 28 7",
       "slot": "signature-follow",
       "follow": "Follow The Rupee Magazine for who gets paid in IPOs.",
@@ -83,14 +115,41 @@
       "layout": "full-bleed-caption",
       "medium": "chart",
       "lockedCopy": {
-        "heading": "Transline Technologies and peers open IPOs December 28",
+        "heading": "Transline Technologies and two other companies launch IPOs",
         "dek": "IPO applicants can also bid for Shriram Food Industry and Oswal Cables shares."
       },
       "blockFixed": true,
       "kicker": "Three names, one date",
-      "art": "Interior of a Mumbai share brokerage, applicants at the counter writing out forms, a glowing blue stock-price screen behind them, midday indoor light, candid documentary composition on the screen or the forms. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "art": "Close view of The tangerine and white striped awning: Seen from the side, it is cranked open by the seller, with two neighbouring stalls opening alongside. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: Interior of a Mumbai share brokerage, applicants at the counter writing out forms, a glowing blue stock-price screen behind them, midday indoor light, candid documentary composition on the screen or the forms. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos. No text, no letters, no logos.",
       "motif": "brokerage counter queues",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#F0E9FC",
+        "accent": "#FF9F1C"
+      },
+      "coverEcho": {
+        "element": "The tangerine and white striped awning",
+        "cover": "Painted illustration of a market stall under a huge tangerine and white striped awning, with a seller behind three large wrapped parcels on a teal counter, against a lilac background",
+        "s3": "Seen from the side, it is cranked open by the seller, with two neighbouring stalls opening alongside",
+        "context": "Transline Technologies and peers open IPOs December 28"
+      },
+      "followCarrier": "The tangerine and white striped awning: Seen from the side, it is cranked open by the seller, with two neighbouring stalls opening alongside",
+      "artRefs": [
+        "studio/posters/midday-2026-12-26-v5-cover/assets/seedream/option-a.png"
+      ],
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-26-v5/assets/seedream/midday-2026-12-26-v5-s3.png"
+      ],
+      "src": "studio/carousels/midday-2026-12-26-v5/build/slide-3.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#1E1633",
+        "brand": "#7A1266",
+        "swipe": "#51486B",
+        "wmBg": "#F0E9FC",
+        "swipeBg": "#F0E9FC"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -132,7 +191,24 @@
       "kicker": "Transline Technologies offer",
       "art": "A data-centre aisle of server racks and network switches, an engineer in a blue shirt checking a rack, cool blue overhead lighting, symmetrical one-point perspective on the equipment. No readable text, no numbers, no names, no logos.",
       "motif": "server-rack blue glow",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#DDF5F2",
+        "accent": "#7A1266"
+      },
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-26-v5/assets/seedream/midday-2026-12-26-v5-s4.png"
+      ],
+      "src": "studio/carousels/midday-2026-12-26-v5/build/slide-4.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#1E1633",
+        "brand": "#7A1266",
+        "swipe": "#1E1633",
+        "wmBg": "#DDF5F2",
+        "swipeBg": "#DDF5F2"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -140,7 +216,7 @@
       "cite": "F04",
       "who": "Shriram Food Industry",
       "whoTold": true,
-      "dek": "Shriram Food Industry gets over 80% of the money raised in its offer. The week's split differs.",
+      "dek": "Shriram Food Industry gets over 80% of the money raised in its offer. All three together send over half to existing owners.",
       "block": "para",
       "picture": {
         "subject": "A food-processing plant floor with stainless-steel mixing tanks and workers in hairnets",
@@ -158,7 +234,7 @@
       "medium": "photo",
       "lockedCopy": {
         "heading": "Shriram Food Industry keeps most of its IPO proceeds",
-        "dek": "Shriram Food Industry gets over 80% of the money raised in its offer. The week's split differs."
+        "dek": "Shriram Food Industry gets over 80% of the money raised in its offer. All three together send over half to existing owners."
       },
       "blockFixed": true,
       "kicker": "Shriram Food Industry offer",
@@ -167,7 +243,24 @@
       ],
       "art": "Inside a food-processing plant, large stainless-steel mixing tanks in a row, two workers in hairnets and white coats checking a line, clean bright industrial light, wide interior shot, no readable labels or logos. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
       "motif": "steel tanks and clean floors",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FAFAFD",
+        "accent": "#0E6B5A"
+      },
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-26-v5/assets/seedream/midday-2026-12-26-v5-s5.png"
+      ],
+      "src": "studio/carousels/midday-2026-12-26-v5/build/slide-5.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#1E1633",
+        "brand": "#0E6B5A",
+        "swipe": "#51486B",
+        "wmBg": "#FAFAFD",
+        "swipeBg": "#FAFAFD"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -210,7 +303,24 @@
       "kicker": "Who gets the IPO cash",
       "art": "A cable factory floor, large copper wire spools on wooden reels beside a wire-extrusion machine, an operator's gloved hands guiding cable, warm side light through factory windows, no readable labels or logos. No readable text, no numbers, no names, no logos.",
       "motif": "copper wire coils",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#F0E9FC",
+        "accent": "#7A1266"
+      },
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-26-v5/assets/seedream/midday-2026-12-26-v5-s6.png"
+      ],
+      "src": "studio/carousels/midday-2026-12-26-v5/build/slide-6.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#1E1633",
+        "brand": "#7A1266",
+        "swipe": "#1E1633",
+        "wmBg": "#F0E9FC",
+        "swipeBg": "#F0E9FC"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -218,10 +328,10 @@
       "cite": "F06",
       "who": "IPO applicants",
       "whoTold": true,
-      "dek": "IPO applicants have until the deadline to bid; exchange trading comes later if the listings proceed.",
+      "dek": "IPO applicants can bid until then. Exchange trading comes later, if the listings proceed.",
       "block": "para",
       "copy": [
-        "Plan your bid by December 30."
+        "The three companies plan to list their shares on both the BSE and NSE."
       ],
       "picture": {
         "subject": "A trading terminal with share prices on screen and a clock on the wall of an Indian brokerage",
@@ -229,7 +339,7 @@
         "why": "The deadline is about bids; the terminal is where applicants track them before the close.",
         "medium": "photograph"
       },
-      "heading": "IPO subscriptions close December 30",
+      "heading": "All three IPOs close on December 30",
       "fact": "F06 | All three IPOs will close for subscription on December 30, and the companies plan to list their shares on both the BSE and NSE. | Indian retail investors ahead of listing | S01 | — | OK · values 01 06 1 30 6",
       "kind": "document",
       "pays": "Separates the last day to apply from the planned start of exchange trading.",
@@ -237,14 +347,31 @@
       "layout": "split-horizontal",
       "medium": "chart",
       "lockedCopy": {
-        "heading": "IPO subscriptions close December 30",
-        "dek": "IPO applicants have until the deadline to bid; exchange trading comes later if the listings proceed."
+        "heading": "All three IPOs close on December 30",
+        "dek": "IPO applicants can bid until then. Exchange trading comes later, if the listings proceed."
       },
       "blockFixed": true,
       "kicker": "Closing date for bids",
       "art": "A dim Indian brokerage desk with a trading terminal glowing with share-price charts, a round wall clock above showing early afternoon, a cup of chai beside the keyboard on the screen. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
       "motif": "market screen clock",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#DDF5F2",
+        "accent": "#0E6B5A"
+      },
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-26-v5/assets/seedream/midday-2026-12-26-v5-s7.png"
+      ],
+      "src": "studio/carousels/midday-2026-12-26-v5/build/slide-7.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#1E1633",
+        "brand": "#0E6B5A",
+        "swipe": "#51486B",
+        "wmBg": "#DDF5F2",
+        "swipeBg": "#DDF5F2"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "end",
@@ -264,7 +391,21 @@
       "follow": true,
       "cta": "IPO applicants can see who gets paid when shares are sold.",
       "layout": "centered-poster",
-      "medium": "collage"
+      "medium": "collage",
+      "palette": {
+        "ground": "#F0E9FC",
+        "accent": "#7A1266"
+      },
+      "src": "studio/carousels/midday-2026-12-26-v5/build/slide-8.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#1E1633",
+        "brand": "#7A1266",
+        "swipe": "#1E1633",
+        "wmBg": "#F0E9FC",
+        "swipeBg": "#F0E9FC"
+      },
+      "chromeBy": "engine-pixels"
     }
   ],
   "structure": {
@@ -339,5 +480,12 @@
     }
   ],
   "plannedBy": "editorial-coordinator",
-  "engineFields": true
+  "engineFields": true,
+  "artShelf": {
+    "bookmark": "none",
+    "why": "No offered picture shows an offer opening or owners selling. The fairground is nearest in spirit but too busy to hold the headline, so it serves as taste only."
+  },
+  "editorOverrides": {
+    "stillCover": "both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves"
+  }
 }

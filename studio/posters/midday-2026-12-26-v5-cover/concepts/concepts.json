@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The stall opens",
+   "idea": "IPO week as a fairground stall: one huge awning is out, and the owner stands behind three wrapped parcels, ready to sell to the public.",
+   "beats": "Read the company and the ₹1,014 crore, drop to the giant awning, then find the seller and the three parcels: three offers, with owners selling.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-26-v5-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-26-v5-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "Under the cloth",
+   "idea": "A real photograph of an unveiling: a hand lifts a heavy tangerine cloth to show three steel trunks, the week's three offers about to open.",
+   "beats": "Read the company and its ₹429.07 crore, meet the wall of orange cloth, then see the hand and the three trunks waiting underneath.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-26-v5-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-26-v5-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "The stall explains an IPO at a glance: owners put something on sale and the public can come and buy. It also shows who is selling, which is the story's turn, and its awning gives the loop one large, simple movement."
+}
