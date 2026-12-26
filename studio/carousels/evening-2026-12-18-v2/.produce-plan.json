@@ -1,0 +1,26 @@
+{
+  "step": "plan",
+  "status": "failed",
+  "problems": [
+    "· slide 7: its body is left to the slide words call, no second plan call: slide 7: 43 words on the slide (≤ 38) — shorten the dek or the items",
+    "FAIL coordinator evening-2026-12-18-v2: 2 call(s), 1 problem(s) left — fix these lines only:",
+    "✗ slide 3: fact `F01` gives about 18 — keep the approximation (~ or about) in the words"
+  ],
+  "calls": [
+    {
+      "model": "sol",
+      "seconds": 86.3,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-18-v2/facts.json": "f4b33c73594cbb3f379a4da6f301ab3d82c84805ef49d4f9b426d2c89d6f9389"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-18-v2/carousel.json": null,
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-18-v2/notes.md": "9ebe634a1511f5c00744507b248bc948179135c4ce16cf4eb1ac3f78dfbd406f"
+  },
+  "at": "2026-12-26T04:58:16+00:00",
+  "req": "build-20261226-091501-evening-2026-12-18-v2",
+  "attempt": "51898992350.1"
+}

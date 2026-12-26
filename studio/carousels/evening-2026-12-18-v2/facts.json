@@ -1,0 +1,183 @@
+{
+ "slug": "evening-2026-12-18-v2",
+ "at": "2026-12-26T10:26:48",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "NSE shares hit a record high of ₹2,749 on 18 December 2026, extending a winning streak to nine sessions and gains of over 18% during the period.",
+   "who": "Retail investors tracking exchange stocks",
+   "sources": [
+    "S01"
+   ],
+   "background": "National Stock Exchange, India's largest exchange, listed on 24 September 2026; Strong market sentiment and company-specific triggers",
+   "figures": [
+    "18%",
+    "2749"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "NSE shares closed at ₹2,701.80 on 18 December 2026, up 3.37%, on trading volume of 7.07 million shares.",
+   "who": "Retail investors tracking exchange stocks",
+   "sources": [
+    "S01"
+   ],
+   "why": "Strong bullish momentum and sustained buying interest",
+   "background": "National Stock Exchange, India's largest exchange.",
+   "figures": [
+    "2701.80",
+    "3.37%",
+    "7.07million"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F03",
+   "text": "NSE's market capitalisation climbed to ₹6.68 lakh crore, placing it among India's 10 most valuable companies.",
+   "who": "Retail investors assessing NSE valuation",
+   "sources": [
+    "S01"
+   ],
+   "background": "National Stock Exchange, India's largest exchange; Sharp rally in the stock",
+   "figures": [
+    "10",
+    "6.68lakh"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F04",
+   "text": "BSE shares closed at ₹4,257.70 on 18 December 2026, up 7.71%, with trading volume of 9.64 million shares.",
+   "who": "Retail investors tracking exchange stocks",
+   "sources": [
+    "S01"
+   ],
+   "why": "BSE revised transaction charges, including a hike in index options fees",
+   "background": "Bombay Stock Exchange announced transaction charge revisions effective 1 January 2027.",
+   "figures": [
+    "4257.70",
+    "7.71%",
+    "9.64million"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F05",
+   "text": "BSE revised its transaction charges effective 1 January 2027: a 9.2% increase in index options charges and a 20% reduction in equity cash segment fees.",
+   "who": "Retail investors trading on BSE",
+   "sources": [
+    "S01"
+   ],
+   "why": "BSE revised charges to bring pricing closer to NSE",
+   "background": "Charges apply to index options and equity cash segments on the exchange.",
+   "figures": [
+    "20%",
+    "9.2%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F06",
+   "text": "BSE's normal cash market charge will fall to ₹300 per crore of turnover from ₹375, compared with NSE's ₹307.",
+   "who": "Retail investors trading on BSE and NSE",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "300",
+    "307",
+    "375"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F07",
+   "text": "BSE's index options charge on Sensex and Bankex contracts will rise to ₹3,550 per crore of premium from ₹3,250, broadly matching NSE's ₹3,553.",
+   "who": "Retail investors trading index options",
+   "sources": [
+    "S01"
+   ],
+   "background": "Charges on Sensex and Bankex options premium turnover.",
+   "figures": [
+    "3250",
+    "3550",
+    "3553"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "text": "Both stocks have benefited from strong trading activity, rising retail participation and optimism over India's capital markets.",
+   "sources": [
+    "S01"
+   ],
+   "own_sentence": true,
+   "id": "F08",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  }
+ ],
+ "usage": {
+  "input_tokens": 2687,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 859,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}
