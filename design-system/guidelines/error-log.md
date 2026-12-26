@@ -3176,6 +3176,12 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: a stop before any model on a story that is too thin counts as "stopped earlier and free", never as cleared.
 - Check: engine/test_replay_of_its_day.py (`test_a_thin_story_stopped_free_is_no_open_fault`).
 
+## E-449 · 2026-12-26 · The rupee's level was given to "paise"
+- Symptom: postmarket-2026-12-17-v2 stopped at the plan after two Sol calls. Its headline "Rupee falls to 92.41 per US dollar" and a line "rupee 92.41" were true; the check said the fact gives 92.41 to "paise".
+- Cause: "the rupee fell 28 paise to 92.41" was read as a label "paise" with its own figure. A measure is no owner.
+- Rule: a unit (paise, points, crore, per cent…) never owns a figure (`editorial_coordinator.UNIT`). A figure moved from one real label to another is still refused.
+- Check: engine/test_unit_no_owner.py.
+
 ## E-402 · 2026-12-26 · The reader and the desk asked for opposite things
 - Symptom: on slide 4 of postmarket-2026-12-16-v2 the reader stopped at "Oil and US bond yields rebounded", code dropped the line, the desk asked for it back, and the next look began again: seven attempts. The review's "Its price falls when yields rise" was refused as no explanation of a yield, though the reader had asked for exactly that.
 - Rule: a point the desk once refused the slide for lacking is never dropped for failing the reader; the review's new wording of it is printed. A yield is explained by what it does to the price in the order "price falls when yields rise"; the bare "Yields rise when prices fall" is not enough.
