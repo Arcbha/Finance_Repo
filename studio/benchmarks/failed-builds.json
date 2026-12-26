@@ -1260,6 +1260,36 @@
    "cause": "slide 5 as written: {\"kicker\": \"Straive's two margins\", \"heading\": \"EQT-backed Straive reports a higher adjusted profit margin\", \"dek\": \"Its profit margin, the profit left as a share of sales, was 25.",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-034521-midday-2026-12-20-v3",
+   "slug": "midday-2026-12-20-v3",
+   "at": "2026-12-26T04:18:38+05:30",
+   "stage": "review",
+   "commit": "4265c5fca78d3881cf175fb42063eedad0d9b2d2",
+   "cause": "slide 6: ‘The latest milestone is part of a years-long increase in peo’ — Slide 6 does not name the milestone, and after slides 4 and 5 on 28 crore accounts and mar; desk: slide 6: Remove the backgrou",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-034522-midday-2026-12-25-v5",
+   "slug": "midday-2026-12-25-v5",
+   "at": "2026-12-26T04:25:24+05:30",
+   "stage": "facts",
+   "commit": "a0b01dbe7d77305313b30d1d6949ebec7d57a57c",
+   "cause": "fresh sources: 1 of 1 link(s) read; 1 fact(s): 1 OK · 0 HOLD · 0 dropped · 1 DeepSeek call (590 in, 122 out) → facts.json, facts.md; Fact pack drafted 1 rows but only 1 are printed in a fetched articl",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-034523-midday-2026-12-25-v3",
+   "slug": "midday-2026-12-25-v3",
+   "at": "2026-12-26T04:35:29+05:30",
+   "stage": "slides",
+   "commit": "0fb4f765952be11de416b08447165ea2b0ecc97d",
+   "cause": "slide 7 as written: {\"kicker\": \"Family dispute\", \"heading\": \"Sundaram-Clayton Ltd faces a separate family dispute\", \"dek\": \"Lakshmi Venu seeks an equal share of family assets, a separate issue for its",
+   "outage": false,
+   "testable": true
   }
  ]
 }
