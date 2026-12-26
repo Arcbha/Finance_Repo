@@ -5,9 +5,10 @@
   "ADAPTED": 1,
   "CLOSED": 51,
   "DEFERRED": 9,
-  "IMPLEMENTED": 6,
+  "IMPLEMENTED": 5,
   "REVIEWED": 8,
   "SUBMITTED": 5,
+  "VERIFIED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2526,8 +2527,8 @@
    "title": "A bond-price line is judged as if it were about the yield",
    "area": "engine/meaning_words.py",
    "priority": "P2",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ADAPTED",
    "reason": "Own version: bond price and yield directions are compared the other way round, with its own message",
    "prs": [
@@ -2536,7 +2537,7 @@
    "outcome": "Offline only; no paid build measured yet",
    "related": null,
    "submitted_at": "2026-12-26T08:21:50+00:00",
-   "updated_at": "2026-12-26T10:19:00+00:00",
+   "updated_at": "2026-12-26T10:31:53+00:00",
    "revision": 1,
    "key": "81f2ffa8c37c1214",
    "files": {
@@ -2564,6 +2565,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-26T10:19:00+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-26T10:31:53+00:00",
+     "by": "account-2"
     }
    ]
   },

@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-a-bond-price-line-is-judged-as-if-it-were-about-the-yield",
+ "history": [
+  {
+   "at": "2026-12-26T10:31:53+00:00",
+   "status": "VERIFIED",
+   "main_commit": "040b018b2d363b4dc52dd50080c5e3a8edbb9bc7",
+   "reason": "Read on main 040b018b2d363b4dc52dd50080c5e3a8edbb9bc7 with five lines against an actual kind of yield fact (synthetic): 'Bondholders lose value as bond prices fall' and 'Bond prices fell' pass, 'Bond prices rise' and 'Bond yields fall' are refused, 'Bond yields rise' passes. Related tests pass.",
+   "after": 3
+  }
+ ]
+}
