@@ -810,6 +810,114 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-24-v2",
+   "kind": "carousel",
+   "title": "Bosch Limited regains ₹3,000 but still down over 6%",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-24-v2/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-24-v2/01.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v2/02.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v2/03.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v2/04.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v2/05.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v2/06.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v2/07.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v2/08.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v2/out/08.png"
+    }
+   ],
+   "caption": "Bosch Limited shares fell during trading, even as eligible holders ended up with more shares.",
+   "rendered": "2026-12-26T08:28:33Z",
+   "created": "2026-12-26T04:01:01Z",
+   "postDate": "2026-12-24",
+   "coverOptions": {
+    "poster": "midday-2026-12-24-v2-cover",
+    "chosen": "a",
+    "why": "The spring says auto parts and rebound in one object, and the ledge above the rider shows the loss that remains. Its slow press and rise is also a large, simple movement that stays clear of the words.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The half-risen spring",
+      "idea": "A mechanic rides a giant car suspension spring that has bounced back only part of the way. The high ledge beside her is the previous close, and she is still below it.",
+      "beats": "The spring says auto parts and rebound at once; the ledge above her head shows the loss that remains; the claim gives the figures.",
+      "src": "studio/posters/midday-2026-12-24-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Halfway out of the dip",
+      "idea": "A small vermilion car has climbed partway out of a deep, smooth hollow in the floor. It has recovered ground, but it is still below the rim where it began.",
+      "beats": "The hollow is the morning fall; the raised nose is the rebound; the rim still above the car is the remaining loss.",
+      "src": "studio/posters/midday-2026-12-24-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 2.0,
+      "weekly_pct": 0.0,
+      "minutes": 2.3
+     }
+    },
+    "tokens": {
+     "input": 8,
+     "output": 17222,
+     "cache_read": 649,
+     "cache_write": 43377,
+     "total": 61256
+    },
+    "minutes": 2.3,
+    "failovers": 0,
+    "finished": "2026-12-26T06:18:13+00:00",
+    "kind": "midday"
+   },
+   "state": "ready",
+   "issues": []
+  },
+  {
    "slug": "midday-2026-12-26-v2",
    "kind": "carousel",
    "title": "Indian Oil Corporation sets ₹3 dividend cutoff",
@@ -1480,120 +1588,6 @@
     "failovers": 0,
     "finished": "2026-12-26T06:47:25+00:00",
     "kind": "postmarket"
-   }
-  },
-  {
-   "slug": "midday-2026-12-24-v2",
-   "kind": "carousel",
-   "title": "Bosch Limited regains ₹3,000 but still down over 6%",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-24-v2/01.jpg",
-     "full": "studio/carousels/midday-2026-12-24-v2/out/01.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-24-v2/02.jpg",
-     "full": "studio/carousels/midday-2026-12-24-v2/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-24-v2/03.jpg",
-     "full": "studio/carousels/midday-2026-12-24-v2/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-24-v2/04.jpg",
-     "full": "studio/carousels/midday-2026-12-24-v2/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-24-v2/05.jpg",
-     "full": "studio/carousels/midday-2026-12-24-v2/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-24-v2/06.jpg",
-     "full": "studio/carousels/midday-2026-12-24-v2/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-24-v2/07.jpg",
-     "full": "studio/carousels/midday-2026-12-24-v2/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-24-v2/08.jpg",
-     "full": "studio/carousels/midday-2026-12-24-v2/out/08.png"
-    }
-   ],
-   "caption": "Bosch Limited shares fell during trading, even as eligible holders ended up with more shares.",
-   "rendered": "2026-12-26T06:19:33Z",
-   "created": "2026-12-26T04:01:01Z",
-   "postDate": "2026-12-24",
-   "coverOptions": {
-    "poster": "midday-2026-12-24-v2-cover",
-    "chosen": "a",
-    "why": "The spring says auto parts and rebound in one object, and the ledge above the rider shows the loss that remains. Its slow press and rise is also a large, simple movement that stays clear of the words.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The half-risen spring",
-      "idea": "A mechanic rides a giant car suspension spring that has bounced back only part of the way. The high ledge beside her is the previous close, and she is still below it.",
-      "beats": "The spring says auto parts and rebound at once; the ledge above her head shows the loss that remains; the claim gives the figures.",
-      "src": "studio/posters/midday-2026-12-24-v2-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "Halfway out of the dip",
-      "idea": "A small vermilion car has climbed partway out of a deep, smooth hollow in the floor. It has recovered ground, but it is still below the rim where it began.",
-      "beats": "The hollow is the morning fall; the raised nose is the rebound; the rim still above the car is the remaining loss.",
-      "src": "studio/posters/midday-2026-12-24-v2-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: visual freshness",
-    "copy: slide 6: reader: “Bosch Limited shares open lower at ₹3,075” — No previous close is shown, so I had to guess what it was lower than. With one share becoming 20, I also could not tell whether thi",
-    "copy: slide 6: reader: “Sellers of Bosch Limited shares faced an intraday low of ₹2,955 per share.” — 'Sellers faced a low' is an unclear way to say the price fell to ₹2,955 during the day. [repair re",
-    "copy: slide 6: reader: “Profit-booking after the bonus and split record date” — 'Profit-booking' is never explained as holders selling to lock in gains. [repair refused: paragraph repair must preserve",
-    "copy: slide 6: record date is told twice (slides [3, 6]): remove it here and say something new from the slide's facts [repair refused: paragraph repair must preserve nonempty lines]",
-    "copy: slide 6: desk: State the fall plainly, show the previous close, and explain profit-booking. [repair refused: paragraph repair must preserve nonempty lines]"
-   ],
-   "cost": {
-    "session_pct": 2.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 2.0,
-      "weekly_pct": 0.0,
-      "minutes": 2.3
-     }
-    },
-    "tokens": {
-     "input": 8,
-     "output": 17222,
-     "cache_read": 649,
-     "cache_write": 43377,
-     "total": 61256
-    },
-    "minutes": 2.3,
-    "failovers": 0,
-    "finished": "2026-12-26T06:18:13+00:00",
-    "kind": "midday"
    }
   },
   {

@@ -1,28 +1,22 @@
 {
   "step": "review",
-  "status": "failed",
-  "problems": [
-    "copy: slide 6: reader: “Bosch Limited shares open lower at ₹3,075” — No previous close is shown, so I had to guess what it was lower than. With one share becoming 20, I also could not tell whether this price was before or after the adjustment. [repair refused: paragraph repair must preserve nonempty lines]",
-    "copy: slide 6: reader: “Sellers of Bosch Limited shares faced an intraday low of ₹2,955 per share.” — 'Sellers faced a low' is an unclear way to say the price fell to ₹2,955 during the day. [repair refused: paragraph repair must preserve nonempty lines]",
-    "copy: slide 6: reader: “Profit-booking after the bonus and split record date” — 'Profit-booking' is never explained as holders selling to lock in gains. [repair refused: paragraph repair must preserve nonempty lines]",
-    "copy: slide 6: record date is told twice (slides [3, 6]): remove it here and say something new from the slide's facts [repair refused: paragraph repair must preserve nonempty lines]",
-    "copy: slide 6: desk: State the fall plainly, show the previous close, and explain profit-booking. [repair refused: paragraph repair must preserve nonempty lines]"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 87.3,
-      "rc": 1
+      "seconds": 37.7,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v2/audit.txt": "b9fb39aff0eb245b712aed1b41c5d59f9895fb511d7c936281c14d412e2d53d0"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v2/audit.txt": "e9eb5c1c601c4a8cb2b120cb5a7636f611b5525b4656b11da1a6f0bb7f800270"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v2/desk.md": "b566beb75e63e4830a9fa11ad083158ea28d5f8ba7ab3c9d38497186d23f89bd",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v2/cold-read.json": "d8a6fc34c476f38bc31f5c4ed774fc82781557bf540ce3252a22cefcf4d9c9c8"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v2/desk.md": "568faec1628bd97ffc66e4f56d010b5742ef55805da9f4307a4e08c2a119558e",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v2/cold-read.json": "1c6ffdc19cce8620a0449c217d1af693a587d801ba31e0726a89a91110c4c7d8"
   },
-  "at": "2026-12-26T06:18:27+00:00",
-  "req": "build-20261226-094003-midday-2026-12-24-v2",
-  "attempt": "51905849967.1"
+  "at": "2026-12-26T08:29:11+00:00",
+  "req": "build-20261226-115602-midday-2026-12-24-v2",
+  "attempt": "51921047455.1"
 }

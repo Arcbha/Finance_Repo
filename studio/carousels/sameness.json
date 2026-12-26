@@ -11746,6 +11746,18 @@
     "point",
     "screen"
    ]
+  },
+  "E1199": {
+   "name": "logistics plant with parked trucks in a foot band, slide 2",
+   "aliases": [],
+   "concepts": [
+    "foot",
+    "logistic",
+    "park",
+    "plant",
+    "truck",
+    "zone"
+   ]
   }
  },
  "posts": {
@@ -14376,6 +14388,30 @@
     "headline and table over a photo band at the foot",
     "rail tracks under a signal gantry",
     "steel food trolley on a station platform"
+   ]
+  },
+  "midday-2026-12-24-v2": {
+   "elements": [
+    "E1183",
+    "E122",
+    "E039",
+    "E1199",
+    "E1185",
+    "E1186",
+    "E041",
+    "E1179"
+   ],
+   "phrases": [
+    "blue coil spring with a climbing woman beside a red ledge, lower half of cover",
+    "headline top-left over art at the foot",
+    "picture band along the foot of the slide under text",
+    "logistics plant with parked trucks in a foot band, slide 2",
+    "blue coil spring lying inside an open red cabinet, slide 3",
+    "picture band across the top under the wordmark",
+    "printing press feeding a stack of share certificates, slide 4",
+    "robot arm assembly line in a picture band, slide 5",
+    "trading floor with a wall of chart screens, slide 6",
+    "bank of monitors on a desk before a night skyline, slide 7"
    ]
   }
  }

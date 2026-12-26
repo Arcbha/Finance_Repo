@@ -5,22 +5,19 @@
   "calls": [
     {
       "model": "seedance",
-      "seconds": 51.7,
-      "rc": 1
+      "seconds": 127.1,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v2/carousel.json": "f96332d130acb4cff76455383a328530b44323eb667902d98ae8706a13314095"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v2/carousel.json": "2e1a482042e4684059a52f242a6598dac0c0c04a412c171e934ba57d66944031"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-24-v2-cover/loop.mp4": "47eff0399805eb10b9a37168d73aaeb4a0420503455e6c07bae8031aa7b15bc9",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v2/audit.txt": "8036892c6c7c0af5c709070f26d050c1aeed22a3f2f3284dc812f1162f2e8fce",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v2/carousel.json": "f96332d130acb4cff76455383a328530b44323eb667902d98ae8706a13314095"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-24-v2-cover/loop.mp4": "360a768b86f9b43ae68f3ccf6c3d73e7477992da6cfd4d07d78f8e17612196c5",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v2/audit.txt": "64da87c18f069aa22a292455b3c77d6f8e8c3bb0001d647971e1c585eea2ce6e",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v2/carousel.json": "2e1a482042e4684059a52f242a6598dac0c0c04a412c171e934ba57d66944031"
   },
-  "at": "2026-12-26T06:16:07+00:00",
-  "req": "build-20261226-094003-midday-2026-12-24-v2",
-  "attempt": "51905849967.1",
-  "needs_repair": [
-    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the action stopped for part of the clip; the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves"
-  ]
+  "at": "2026-12-26T08:27:22+00:00",
+  "req": "build-20261226-115602-midday-2026-12-24-v2",
+  "attempt": "51921047455.1"
 }

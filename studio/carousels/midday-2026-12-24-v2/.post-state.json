@@ -61,10 +61,33 @@
     "07.png": "f378b8f04cfe0fd14672d5ddc0b1c449e258e9fc6482edadc5aabe60ff81db75",
     "08.png": "48fec4af5a24c0316db5bea43286398a91eca46b2aea1219d796f0d2866c8092"
    }
+  },
+  {
+   "at": "2026-12-26T08:28:33+00:00",
+   "req": "build-20261226-115602-midday-2026-12-24-v2",
+   "attempt": "51921047455.1",
+   "stage": "review",
+   "fixed": [
+    "slide 6: copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "9fd7e29361bfda6815f03b8340580afd9323a186e6a379f1e5cfa9240be6f805",
+    "02.png": "c4cdbf93d226f78753c5ad8d10d3196c7f2a822141e06565f923e0ce4b987a6a",
+    "03.png": "32f7acc79640af48beeca9df9b2e5b489408c216a3f347f8d0a8ad8015570e1a",
+    "04.png": "d7117457b7be4ffbbf02a126d4915ca90eb54e9fe85df4c15c12e697027ba5f3",
+    "05.png": "8416cd7095f2b8056ce58ac0bc917e0650a835f6d8ccdc4957f8a0a4b75b8d9f",
+    "06.png": "ca05a3247deaba01c9263d86e67c3bb1925006808dcab5609d93ce27cf74838e",
+    "07.png": "f378b8f04cfe0fd14672d5ddc0b1c449e258e9fc6482edadc5aabe60ff81db75",
+    "08.png": "48fec4af5a24c0316db5bea43286398a91eca46b2aea1219d796f0d2866c8092"
+   }
   }
  ],
  "counts": {
-  "full": 1
+  "full": 1,
+  "repair": 1,
+  "changed": 1
  },
  "decisions": [
   {
@@ -74,6 +97,40 @@
    "action": "full",
    "why": "first review of this post",
    "slides": []
+  },
+  {
+   "at": "2026-12-26T08:27:25+00:00",
+   "req": "build-20261226-115602-midday-2026-12-24-v2",
+   "attempt": "51921047455.1",
+   "action": "repair",
+   "why": "slides 1, 2, 3, 5, 6, 7, 8 changed, but 1 finding(s) of the last look are still open",
+   "slides": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "at": "2026-12-26T08:28:33+00:00",
+   "req": "build-20261226-115602-midday-2026-12-24-v2",
+   "attempt": "51921047455.1",
+   "action": "changed",
+   "why": "slides 1, 2, 3, 5, 6, 7, 8 changed since the last look; 2, 3, 5, 6, 7, 8 in its own words",
+   "slides": [
+    1
+   ],
+   "own": [
+    2,
+    3,
+    5,
+    6,
+    7,
+    8
+   ]
   }
  ],
  "looks": [
@@ -116,6 +173,27 @@
      "what": "desk: Remove the buying instruction, which reads like advice; the bonus ratio moves to slide 5."
     }
    ]
+  },
+  {
+   "at": "2026-12-26T08:29:11+00:00",
+   "req": "build-20261226-115602-midday-2026-12-24-v2",
+   "attempt": "51921047455.1",
+   "action": "changed",
+   "slides": [
+    1
+   ],
+   "engine": "3a6599f3b680",
+   "files": {
+    "01.mp4": "9fd7e29361bfda6815f03b8340580afd9323a186e6a379f1e5cfa9240be6f805",
+    "02.png": "c4cdbf93d226f78753c5ad8d10d3196c7f2a822141e06565f923e0ce4b987a6a",
+    "03.png": "32f7acc79640af48beeca9df9b2e5b489408c216a3f347f8d0a8ad8015570e1a",
+    "04.png": "d7117457b7be4ffbbf02a126d4915ca90eb54e9fe85df4c15c12e697027ba5f3",
+    "05.png": "8416cd7095f2b8056ce58ac0bc917e0650a835f6d8ccdc4957f8a0a4b75b8d9f",
+    "06.png": "ca05a3247deaba01c9263d86e67c3bb1925006808dcab5609d93ce27cf74838e",
+    "07.png": "f378b8f04cfe0fd14672d5ddc0b1c449e258e9fc6482edadc5aabe60ff81db75",
+    "08.png": "48fec4af5a24c0316db5bea43286398a91eca46b2aea1219d796f0d2866c8092"
+   },
+   "blocking": []
   }
  ]
 }

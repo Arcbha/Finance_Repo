@@ -404,5 +404,42 @@
     }
    }
   ]
+ },
+ "recheck-4c610ad697b803c5d020": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T08:28:35+00:00",
+  "req": "build-20261226-115602-midday-2026-12-24-v2",
+  "attempt": "51921047455.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Bosch Limited's shares fell over 9% during 24 December, then recovered above ₹3,000 by midday, but were still slightly more than 6% below the previous close.\", \"why\": \"Holders sold to lock in gains after a rally, and buyers then stepped in at the lower prices because they saw value there.\", \"soWhat\": \"As an investor, I should read the drop as profit-taking after a rally, and know that buying now does not get me the bonus shares that earlier eligible holders received.\", \"confusions\": [], \"repeats\": [], \"score\": 5}",
+    "{\"desk\":{\"figures\":[{\"slide\":1,\"figure\":\"24 December\",\"fact\":\"F02\",\"ok\":true},{\"slide\":1,\"figure\":\"₹3,000\",\"fact\":\"F02\",\"ok\":true},{\"slide\":1,\"figure\":\"over 6%\",\"fact\":\"F02\",\"ok\":true},{\"slide\":1,\"figure\":\"over 9%\",\"fact\":\"F01\",\"ok\":true}],\"fixes\":[],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 1's figures, date and company name match the pack, with no advice, hype or source named.\"},\"motion\":{\"review\":\"pass: The spring and rider dip and rise gently in place, while the ledge, text and background stay still.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1998,
+        "cache_read": 0,
+        "cache_write": 7804,
+        "total": 9806
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
  }
 }
