@@ -3317,3 +3317,18 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2026-12-24-v4 slide 7. "The one-year implied yield, the extra cost of fixing a future dollar rate, fell" was refused as an unexplained yield, and "crossed below that level" as a sentence with a lost figure; the rounds ended two words over the limit and the post stopped.
 - Rule: a term told in its own words right beside it is explained (`edition.TOLD_BESIDE`, never "the highest since June"), and "that level" is a figure's stand-in (`slide_build.LOST_FIGURE`).
 - Check: engine/test_figure_stays.py.
+
+## E-483 · 2026-12-26 · A cover line 36 px too low bought a second creative call
+- Symptom: rehearsal of evening-2026-12-24-v4: a three-line dek ended below the safe frame, and the whole creative answer (about 20,000 Opus tokens) was asked for again.
+- Rule: code moves the words up together by what sticks out, gaps kept, when the top has the room (`cover_build.lifted`).
+- Check: engine/test_figure_stays.py.
+
+## E-484 · 2026-12-26 · A clip grew lemons over the headline
+- Symptom: midday-2026-12-24-v3 was otherwise finished at the first attempt (reader 5, desk PASS). Its motion brief said "The lemon field … stay still" of a plain yellow ground, and the video model drew lemons with lettering on them; the clip was refused.
+- Rule: in a new cover's motion brief, a flat ground named after a colour that is also a thing becomes "plain background" (`creative_director.plain_ground`). Saved briefs stay, because a bought clip is matched by its prompt.
+- Check: engine/test_figure_stays.py.
+
+## E-485 · 2026-12-26 · "Skyline of bars" stopped a post that shows no bars
+- Symptom: midday-2026-12-24-v3 had reader 5, desk PASS and a freshness PASS, and the engine's own ledger refused it: "skyline of bars along the foot" had taken in office towers, a tree-lined street and "empty boardroom with city window".
+- Rule: a phrase is a skyline only when that is what it is about, and a drawn skyline of bars is never a photo of buildings (`sameness.is_of`); old phrases are moved out once (`unzone`). Tower photos have their own element, so a true repeat still rests.
+- Check: engine/test_figure_stays.py.

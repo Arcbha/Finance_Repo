@@ -129,3 +129,43 @@ def test_a_term_told_beside_itself_is_explained_and_that_level_is_no_lost_figure
     lost = slide_build.LOST_FIGURE.search
     assert not lost("The rate crossed below that level on 24 December 2026.")
     assert lost("The rate crossed below on 24 December.") and lost("Oil crossed above the week") and lost("Shares fell to of their value")
+
+
+def test_words_that_run_out_at_the_bottom_move_up_together():
+    """36 px too low would have bought a second creative call (evening-2026-12-24-v4, E-483)"""
+    o = {"id": "c", "label": {"x": 60, "y": 780, "size": 28, "text": "24 December"}, "claim": {"x": 60, "y": 830, "size": 96, "lines": ["Rupee", "slips", "again"]},
+         "dek": {"x": 60, "y": 1136, "size": 44, "w": 900, "lines": ["one", "two", "three"]}}
+    up = cb.lifted(o)
+    assert cb.box(up["dek"], "dek")[1] + cb.box(up["dek"], "dek")[3] == cb.H - cb.FOOT - 6
+    assert {o[k]["y"] - up[k]["y"] for k in ("label", "claim", "dek")} == {42}                # the gaps stay
+    far = {**o, "label": {**o["label"], "y": 140}, "claim": {**o["claim"], "y": 200}}
+    assert cb.lifted(far)["claim"]["y"] == 200 and cb.lifted(far)["dek"]["y"] == 1094         # a block far above stays
+    fine = {**o, "dek": {**o["dek"], "y": 1000}}
+    assert cb.lifted(fine) == fine
+
+
+def test_a_ground_is_never_named_after_a_thing():
+    """"The lemon field stays still": the clip grew lemons over the headline (midday-2026-12-24-v3, E-484)"""
+    import creative_director as cd
+    for was, now in (("The lemon field, all the text, and her head stay still", "The plain background, all the text, and her head stay still"),
+                     ("the turmeric field and the lower text band", "the plain background and the lower text band"),
+                     ("the flat pale blue field", "the plain background"), ("the sea-blue backdrop", "the plain background")):
+        assert cd.plain_ground(was) == now
+    for real in ("Two oranges roll on the table", "the wheat field sways", "the brick wall stays", "waves cross the sea", "the green phone tilts"):
+        assert cd.plain_ground(real) == real
+
+
+def test_a_drawn_skyline_of_bars_is_no_photo_of_a_street():
+    """one merged name stopped a finished post (midday-2026-12-24-v3, E-485); the same look twice is still one element"""
+    import sameness
+    bars = "skyline of bars along the foot"
+    L = {"elements": {"E008": {"name": bars, "aliases": ["glass office towers at dusk", "bar skyline along the foot"], "concepts": []},
+                      "E041": {"name": "top-left headline stack over body", "aliases": ["glass office building photo above the headline"], "concepts": []}},
+         "posts": {"a": {"phrases": ["glass office towers at dusk"], "elements": ["E008"]}, "b": {"phrases": ["bar skyline along the foot"], "elements": ["E008"]}}}
+    sameness.unzone(L)
+    towers = L["posts"]["a"]["elements"][0]
+    assert towers not in ("E008", "E041") and L["posts"]["b"]["elements"] == ["E008"]
+    assert sameness.match(L, "skyline of rising bars along the foot")[0] == "E008"
+    assert sameness.match(L, "tall glass office towers at dusk")[0] == towers
+    assert sameness.match(L, "tree-lined road beside glass office towers")[0] != "E008"
+    assert sameness.unzone(L) == []

@@ -173,14 +173,31 @@ def ledger():
     return L
 
 
+BESIDE = re.compile(r"(?i)\b(?:with|beside|behind|before|near|against|through|outside|at the end of)\b")
+DRAWN = re.compile(r"(?i)\b(?:bars?|columns?|chart|graph)\b")
+
+
+def is_of(name, phrase):
+    """does the phrase name the element's defining shape? A skyline only when the phrase is about one, and a drawn skyline of bars is no
+    photo of a street: "skyline of bars along the foot" had taken in "empty boardroom with city window photo", "glass office towers at dusk"
+    and "tree-lined road beside glass office towers", and a finished post was stopped for it (midday-2026-12-24-v3, E-485)"""
+    shape = anchor(name)
+    if not shape or shape not in concepts(phrase):
+        return not shape
+    if shape != "skyline":
+        return True
+    return shape in concepts(BESIDE.split(phrase)[0]) and bool(DRAWN.search(name)) == bool(DRAWN.search(phrase))
+
+
 def match(L, phrase, create=False, force_new=False):
     """→ (element id, how) — the existing element whose concepts overlap most (Jaccard ≥ MERGE_AT), else a new one"""
     c = concepts(phrase)
     best, score = None, 0.0
     if not force_new:
         for eid, e in L["elements"].items():
-            shape = anchor(e["name"])
-            if shape and shape not in c:                    # an element is its defining shape: a phrase that never names it is not it (E-336)
+            if anchor(phrase) == "skyline" and anchor(e["name"]) != "skyline" and not shows(e["name"]):
+                continue                                    # a tower photo is no headline layout, whatever an old alias of it says
+            if not is_of(e["name"], phrase):                # an element is its defining shape: a phrase that never names it is not it (E-336)
                 continue
             for alias in [e["name"]] + e.get("aliases", []):
                 ca = concepts(alias)
@@ -209,7 +226,7 @@ def unzone(L):
     for eid, e in L["elements"].items():
         shape = anchor(e["name"])
         if shape:
-            gone = [a for a in e.get("aliases", []) if shape not in concepts(a)]
+            gone = [a for a in e.get("aliases", []) if not is_of(e["name"], a)]
             e["aliases"] = [a for a in e.get("aliases", []) if a not in gone]
             out += [(a, eid) for a in gone]
     moves = []
@@ -264,11 +281,13 @@ LAYOUT = set("headline headlines dek body text copy card cards zone rows row wor
              "bottom-left bottom-right".split())
 
 
-def pictured(L, eid):
-    e = L["elements"].get(eid, {})
+def shows(phrase):
     plain = LAYOUT | GENERIC | SOFT | STOP
-    return any(c not in plain and not all(w in plain or stem(w) in plain or w.isdigit() for w in c.split("-"))
-               for c in concepts(e.get("name", "")))
+    return any(c not in plain and not all(w in plain or stem(w) in plain or w.isdigit() for w in c.split("-")) for c in concepts(phrase))
+
+
+def pictured(L, eid):
+    return shows(L["elements"].get(eid, {}).get("name", ""))
 
 
 HOUSE_END = re.compile(r"(?i)\b(?:logo|lock-?up|sign-?off|follow|closing (?:slide|card)|end (?:slide|card)|text[- ]only)\b")
