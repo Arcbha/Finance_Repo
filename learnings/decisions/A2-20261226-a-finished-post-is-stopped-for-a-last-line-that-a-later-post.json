@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-a-finished-post-is-stopped-for-a-last-line-that-a-later-post",
+ "history": [
+  {
+   "at": "2026-12-26T15:03:46+00:00",
+   "status": "ACCEPTED",
+   "key": "6328bbdfb33c42d4",
+   "reason": "In PR 773 (E-561). Both posts already have fresh lines by hand, so no saved post changes today",
+   "finding_commit": "e662dba9c65ff4f2cbc37a5ad986ed853723b6db"
+  }
+ ]
+}
