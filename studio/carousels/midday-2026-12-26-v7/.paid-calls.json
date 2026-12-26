@@ -451,11 +451,11 @@
  "recheck-a6e99e43a88ddb9571cc": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T10:57:22+00:00",
   "req": "build-20261226-162001-midday-2026-12-26-v7",
   "attempt": "51934885135.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\": \"Karur Vysya Bank briefly stopped mobile banking on its DLite app and then restored it, and its shares closed at ₹308.40 on Thursday, 24 December.\", \"why\": \"The slides say the pause was over suspicious internet addresses, at a time of rising concern about AI-driven cyberattacks.\", \"soWhat\": \"As an investor, I learn that the share price sits between its 52-week low of ₹247.62 and high of ₹397.85, but the slides do not say whether the app pause affected it.\", \"confusions\": [{\"slide\": 2, \"line\": \"Thursday’s close differed by 0.61% from the previous session’s close.\", \"why\": \"It does not say whether the share price rose or fell, so I cannot tell if this was good or bad for shareholders.\"}, {\"slide\": 2, \"line\": \"What matters to its shareholders:\", \"why\": \"Coming right after a cover about an app pause, I had to guess why a 0.61% price move is what matters and whether it has anything to do with the pause.\"}], \"repeats\": [], \"score\": 3}",
@@ -476,6 +476,80 @@
        "requests": 2,
        "session_pct": 0.0,
        "minutes": 0.2,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-0206997e135868bf585e": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-26T12:37:01+00:00",
+  "req": "build-20261226-173003-midday-2026-12-26-v7",
+  "attempt": "51947666337.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"Karur Vysya Bank briefly paused its DLite mobile banking app and then restored access, with its shares having last closed at ₹308.40 on Thursday, before the bank spoke about the app on Saturday.\",\"why\":\"The bank paused services over suspicious internet (IP) addresses, at a time of rising concern about AI-driven cyberattacks.\",\"soWhat\":\"As an investor, I would watch Monday's trading, the first chance for the share price to react, while knowing that app access has already returned.\",\"confusions\":[{\"slide\":2,\"line\":\"the last one before the bank spoke about the app on Saturday\",\"why\":\"\\\"Spoke about the app\\\" does not say what the bank said, so I had to guess that it meant announcing the pause and restoration.\"}],\"repeats\":[],\"score\":4}",
+    "{\"desk\":{\"figures\":[{\"slide\":2,\"figure\":\"₹308.40\",\"fact\":\"F04\",\"ok\":true},{\"slide\":2,\"figure\":\"₹29,809.19 crore\",\"fact\":\"F04\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":2,\"set\":{\"dek\":\"That was Thursday’s close, the last before Saturday’s news about the mobile app pause.\"}}],\"question\":{\"slide\":2,\"understood\":true,\"missing\":\"none\",\"kind\":\"minor\"},\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Both figures match F04, dates fit the edition day, and both earlier unclear lines are gone.\"},\"motion\":{\"review\":\"pass: The striped barrier swings up on its hinge and returns level, higher than planned, while everything else stays still.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2357,
+        "cache_read": 0,
+        "cache_write": 7424,
+        "total": 9785
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-35b07f235726f2f0d049": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T12:38:23+00:00",
+  "req": "build-20261226-173003-midday-2026-12-26-v7",
+  "attempt": "51947666337.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Karur Vysya Bank briefly paused its DLite mobile banking app and then restored it, and its shares had last closed at ₹308.40 on Thursday, before the news.\", \"why\": \"The slides say services were paused over suspicious internet addresses, at a time of rising concern about AI-driven cyberattacks.\", \"soWhat\": \"As an investor, I would not see any market reaction to the news until trading resumes on Monday, and ₹308.40 is the price to compare it with.\", \"confusions\": [], \"repeats\": [], \"score\": 5}",
+    "{\"desk\":{\"figures\":[{\"slide\":2,\"figure\":\"₹308.40\",\"fact\":\"F04\",\"ok\":true},{\"slide\":2,\"figure\":\"₹29,809.19 crore\",\"fact\":\"F04\",\"ok\":true}],\"fixes\":[],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures and dates match the pack, and the rewritten dek clearly places Thursday's close before Saturday's news.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1172,
+        "cache_read": 0,
+        "cache_write": 6472,
+        "total": 7648
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.1,
        "account": "main",
        "outcome": "ok"
       }

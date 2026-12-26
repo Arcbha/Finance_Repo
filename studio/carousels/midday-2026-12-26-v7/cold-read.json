@@ -1,23 +1,12 @@
 {
-  "export": "377f337e6d1b81d7dfbf990f39dbbafbe0dfe9d05b0baa97544cbbcf62cb6931",
+  "export": "e624bcf01c2915f921c1693bdd7783be34750d01a4a747ee1b0318f2f7b20c1a",
   "reader": "sonnet",
-  "at": "2026-12-26T10:57:41+00:00",
-  "what": "Karur Vysya Bank briefly stopped mobile banking on its DLite app and then restored it, and its shares closed at ₹308.40 on Thursday, 24 December.",
-  "why": "The slides say the pause was over suspicious internet addresses, at a time of rising concern about AI-driven cyberattacks.",
-  "soWhat": "As an investor, I learn that the share price sits between its 52-week low of ₹247.62 and high of ₹397.85, but the slides do not say whether the app pause affected it.",
-  "score": 3,
-  "confusions": [
-    {
-      "slide": 2,
-      "line": "Thursday’s close differed by 0.61% from the previous session’s close.",
-      "why": "It does not say whether the share price rose or fell, so I cannot tell if this was good or bad for shareholders."
-    },
-    {
-      "slide": 2,
-      "line": "What matters to its shareholders:",
-      "why": "Coming right after a cover about an app pause, I had to guess why a 0.61% price move is what matters and whether it has anything to do with the pause."
-    }
-  ],
+  "at": "2026-12-26T12:38:38+00:00",
+  "what": "Karur Vysya Bank briefly paused its DLite mobile banking app and then restored it, and its shares had last closed at ₹308.40 on Thursday, before the news.",
+  "why": "The slides say services were paused over suspicious internet addresses, at a time of rising concern about AI-driven cyberattacks.",
+  "soWhat": "As an investor, I would not see any market reaction to the news until trading resumes on Monday, and ₹308.40 is the price to compare it with.",
+  "score": 5,
+  "confusions": [],
   "repeats": [],
   "desk": {
     "rule": "Dates were checked hardest, and slide 5 broke the rule by showing a 2025 low without its year.",
@@ -31,35 +20,16 @@
       },
       {
         "slide": 2,
-        "figure": "0.61%",
-        "fact": "F04",
-        "ok": true
-      },
-      {
-        "slide": 2,
-        "figure": "Thursday, 24 December",
-        "fact": "F04",
-        "ok": true
-      },
-      {
-        "slide": 2,
         "figure": "₹29,809.19 crore",
         "fact": "F04",
         "ok": true
       }
     ],
     "fixes": [],
-    "clearer": [
-      {
-        "slide": 2,
-        "set": {
-          "dek": "For its shareholders, Thursday’s closing price was 0.61% away from the previous session’s close."
-        }
-      }
-    ],
+    "clearer": [],
     "voice": "PASS",
     "verdict": "PASS",
-    "why": "Slide 2's figures and date match F04, which gives no direction for the 0.61% move."
+    "why": "Figures and dates match the pack, and the rewritten dek clearly places Thursday's close before Saturday's news."
   },
   "freshness": {
     "elements": [
@@ -84,11 +54,11 @@
     "slides": [
       2
     ],
-    "first": "bce73a5211a53bb2"
+    "first": "598348aa359385f4"
   },
   "files": {
     "01.mp4": "87e92f6620837538de7aa6c505e6888f22b9ebe771d483d2117cdbc136e2a0a3",
-    "02.png": "138b226a1424298ed40e3cc5181a20d4595ed4976983550171c6c134d9333324",
+    "02.png": "77cfe8da87b696b750e1447fce95149dbad60a798e3e2583c5aaef095ef114a9",
     "03.png": "5391f52a9ed5c2c0b674af0c5ff2c46274c61d750b80050af9612297a0108bd3",
     "04.png": "8d30bb5e47fa7b8cc6171a8a3661f8dfc6fbc38c1cf8132cb85ab6d0340f2019",
     "05.png": "df97baf875f8be2afe3ec6fae995bd544908d633a324ff0db85ce20531a57d43",
@@ -108,11 +78,12 @@
   },
   "facts": {
     "F01": "82d9ceaa185de3d3",
-    "F04": "ccea350e1df2ccb1",
+    "F04": "2f941d394d5d10e8",
     "F05": "c6b96e3b056361b8",
     "F06": "0bb089295f088168",
     "F08": "c0d8f690f33efeff",
     "F09": "d646d7acc22345c0"
   },
+  "cover": "f3b2f9d4a0e27632",
   "rules": 1
 }

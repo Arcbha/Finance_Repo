@@ -39,7 +39,7 @@
       "component": "LOCK-IN",
       "cite": "F04",
       "who": "its shareholders",
-      "dek": "That was Thursday’s close, the last one before the bank spoke about the app on Saturday.",
+      "dek": "That was Thursday’s close, the last before Saturday’s news about the mobile app pause.",
       "block": "para",
       "copy": [
         "Its shareholders get the next price on Monday, when trading resumes.",
@@ -62,7 +62,7 @@
       "medium": "chart",
       "lockedCopy": {
         "heading": "Karur Vysya Bank shares closed at ₹308.40",
-        "dek": "That was Thursday’s close, the last one before the bank spoke about the app on Saturday."
+        "dek": "That was Thursday’s close, the last before Saturday’s news about the mobile app pause."
       },
       "blockFixed": true,
       "kicker": "Share price close",
@@ -148,7 +148,7 @@
       "chromeColors": {
         "wm": "#1B1436",
         "brand": "#0A5256",
-        "swipe": "#1B1436",
+        "swipe": "#4E4668",
         "wmBg": "#E6DCFA",
         "swipeBg": "#E6DCFA"
       },
@@ -306,7 +306,7 @@
       "chromeColors": {
         "wm": "#1B1436",
         "brand": "#0A5256",
-        "swipe": "#000000",
+        "swipe": "#4E4668",
         "wmBg": "#E6DCFA",
         "swipeBg": "#E6DCFA"
       },

@@ -58,3 +58,25 @@ Why: Slide 2's figures and date match F04, which gives no direction for the 0.61
 Cold read: FAIL — 3 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-26T12:37:27+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 598348aa359385f4
+
+
+Why: Both figures match F04, dates fit the edition day, and both earlier unclear lines are gone.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-26T12:38:40+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: e624bcf01c2915f9
+
+
+Why: Figures and dates match the pack, and the rewritten dek clearly places Thursday's close before Saturday's news.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS

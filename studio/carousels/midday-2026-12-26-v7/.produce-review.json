@@ -1,27 +1,26 @@
 {
   "step": "review",
-  "status": "done",
-  "problems": [],
+  "status": "failed",
+  "problems": [
+    "✓ 12 elements recorded for midday-2026-12-26-v7 (a wrong merge: re-record that phrase with a trailing ! to keep it separate)",
+    "0 finding(s), by slide → studio/carousels/midday-2026-12-26-v7/review.json",
+    "resting elements used: empty fuel station forecourt at dusk (midday-2026-12-26-v2, midday-2026-12-24-v2)"
+  ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 34.2,
+      "seconds": 19.1,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v7/audit.txt": "e9fa5ebf9e19a5b7f590a2300aded56fb85f922efec43d8d9a5be94a3fa1d10a"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v7/audit.txt": "bc4f0256bde7d6a9e7e48617988682212f0141f6b20fe11fb72b4d0413f2f06e"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v7/desk.md": "f90836a7ae06eaf2ead26fe64e483d0dbe7abbc9c36aedeec15e951b7f7d1c7d",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v7/cold-read.json": "461b7b05de71c578d1345854b6f84169081b6f0742f19dc348bcfbd5aab98bcf"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v7/desk.md": "438d8ce4361dcd7c3e115727079b2a4ff26668fb9fe5fcd92d76c25f8fa4bbba",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v7/cold-read.json": "797734324f9098653e9abbe54dbf945d6febfdb723482d8e71b391194df3a602"
   },
-  "at": "2026-12-26T10:57:55+00:00",
-  "req": "build-20261226-162001-midday-2026-12-26-v7",
-  "attempt": "51934885135.1",
-  "needs_repair": [
-    "slide 2: ‘Thursday’s close differed by 0.61% from the previous session’ — It does not say whether the share price rose or fell, so I cannot tell if this was good or",
-    "slide 2: ‘What matters to its shareholders:’ — Coming right after a cover about an app pause, I had to guess why a 0.61% price move is wh",
-    "reader score 3 < 4"
-  ]
+  "at": "2026-12-26T12:38:40+00:00",
+  "req": "build-20261226-173003-midday-2026-12-26-v7",
+  "attempt": "51947666337.1"
 }
