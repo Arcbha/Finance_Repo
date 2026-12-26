@@ -197,14 +197,33 @@ def job_of(k):
         return {}
 
 
-def history(slug, n=WINDOW):
+def planned(slug):
+    """when the post's plan, which writes its follow lines, was last made ("" when no step row says)"""
+    try:
+        rows = [json.loads(x) for x in (CAROUSELS / slug / "steps.jsonl").read_text().splitlines() if '"controller:plan"' in x]
+    except (OSError, ValueError):
+        return ""
+    return max((str(r.get("at") or "") for r in rows if r.get("status") == "done"), default="")
+
+
+def wrote_later(slug, mine):
+    """the posts whose lines were written after this post's own: the later writer yields. A finished post was stopped at its tenth build because
+    a post planned nine hours later had said the same (evening-2026-12-24-v2, E-554). Only for the lines the post already holds: a new line
+    is held against everybody"""
+    own = planned(slug)
+    if not own or follow_texts(spec_of(slug)) != mine:
+        return set()
+    return {p.name for p in CAROUSELS.iterdir() if p.is_dir() and planned(p.name) > own}
+
+
+def history(slug, n=WINDOW, skip=()):
     """the follow lines of the last n OTHER posts (newest first): carousel.json files + the used.json ledger. A post without a postDate took its
     file's time, and a fresh checkout stamps every file with today: November's posts filled the fifteen places, a plan was refused for echoing one
     (premarket-2026-12-24-v2) and midday-2026-12-26-v5 repeated the day before's line unseen"""
     rows, ledger = {}, used()
     for cj in CAROUSELS.glob("*/carousel.json"):
         k = cj.parent.name
-        if post_id(k) == post_id(slug):
+        if post_id(k) == post_id(slug) or k in skip:
             continue
         try:
             sp = json.loads(cj.read_text())
@@ -220,7 +239,7 @@ def history(slug, n=WINDOW):
             day = sp.get("postDate") or named and "-".join(named.groups()) or str((ledger.get(k) or {}).get("at") or job.get("started") or mt.date())[:10]
             rows[k] = (str(day) + mt.strftime("T%H:%M:%S"), t)
     for k, v in ledger.items():
-        if post_id(k) == post_id(slug):
+        if post_id(k) == post_id(slug) or k in skip:
             continue
         t = {x: v[x] for x in ("head", "sub", "s3") if v.get(x)}
         if t:
@@ -238,7 +257,7 @@ def novelty(slug, spec=None):
     if (mine.get("head") or mine.get("sub")) and follow_phrase(slug).lower() not in (mine.get("head", "") + " " + mine.get("sub", "")).lower():
         probs.append(f"no \"{follow_phrase(slug)}\" in the follow slide")
     # each line must differ from the last WINDOW posts, from the library (inspiration, never copied) and from each other
-    others = [(f"{k} {w}", t) for k, _, ts in history(slug) for w, t in ts.items()]
+    others = [(f"{k} {w}", t) for k, _, ts in history(slug, skip=wrote_later(slug, mine)) for w, t in ts.items()]
     others += [(f"library `{l['id']}` {w}", l[w]) for l in lib()["lines"] for w in ("head", "sub")]
     for w, text in mine.items():
         if w == "s3" and not _content(_core(text)):

@@ -21,6 +21,8 @@ BALLOON = "The slack coral balloon cloth slowly swells with the breeze and sinks
     ("The balloon lifts off the grass and drifts back in a steady cycle.", None),
     ("The curtain falls over the counter and rises again in a cycle.", None),
     ("A thin smoke curls from the exhaust while the flag hangs still.", None),
+    ("The giant striped awning swells gently upward with the breeze and settles back where it hangs.", "awning"),
+    ("The umbrella flies up from the counter.", None),
 ])
 def test_only_a_soft_thing_that_stays_put_is_moved_for_free(action, how):
     assert soft_motion.kind(action)[0] == how
@@ -176,6 +178,29 @@ def test_a_spring_is_pressed_down_and_the_ledge_beside_it_stands(tmp_path):
         fs.append(f[1].astype(np.float32))
     far = np.abs(fs[len(fs) // 2] - fs[0]).mean(2) > 24
     assert far[600:1250, 200:600].mean() > .1 and not far[:, 830:].any() and not far[:560].any()
+
+
+def test_an_awning_billows_and_the_seller_under_it_keeps_his_face(tmp_path):
+    """midday-2026-12-26-v5 passed everything but its bought clip, whose awning rose through the headline: code did not know the word
+    (E-553). What hangs under the cloth is covered a little by its hem, never bent"""
+    plate = COVERS / "awning-plate.jpg"
+    img, out = cv2.imread(str(plate)), tmp_path / "loop.mp4"
+    cloth = soft_motion.roof(img, soft_motion.subject(img))
+    assert cloth[415:470, 60:480].mean() > .8 and cloth[562:].max() == 0 and cloth[:395].max() == 0      # the stripes; no face, parcel or sky
+    made = soft_motion.make(plate, "The giant striped awning swells gently upward with the breeze and settles back where it hangs.", out)
+    assert made.get("returns") and "awning" in made["action"]
+    clip, got = cv2.VideoCapture(str(out)), []
+    while (frame := clip.read())[0]:
+        got.append(frame[1].astype(int))
+    small = [cv2.cvtColor(cv2.resize(f.astype("uint8"), (216, 270), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY) for f in got]
+    peak, mean = poster.loop_motion(small)
+    assert peak >= poster.LOOP_PEAK and mean >= poster.LOOP_MEAN and poster.loop_alive(small) >= poster.LOOP_ALIVE
+    moved = np.stack([np.abs(f - got[0]).max(2) for f in got[::8]]).max(0)
+    assert np.percentile(moved[575:], 99) <= 12 and np.percentile(moved[:390], 99) <= 12                 # the seller, his goods and the words' space
+    mask = (cv2.resize(cloth.astype(np.float32), (soft_motion.W, soft_motion.H), interpolation=cv2.INTER_AREA) > .5).astype("uint8")
+    for t in range(12):
+        dx, dy = soft_motion.bend("awning", mask, np.ones(mask.shape, np.float32), t / 12, soft_motion.STEPS["awning"][-1])
+        assert np.gradient(dx, axis=1).max() < 1.05 and dy.min() >= 0       # no stripe folds over the next; the hem never uncovers what it hid
 
 
 def test_a_fall_below_a_named_days_close_says_of_what():

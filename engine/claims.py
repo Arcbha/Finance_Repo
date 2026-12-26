@@ -75,6 +75,11 @@ DESCRIBED = r"(?i)\b(?:an?|another|the)\s+(?:[\w'’-]+\s+){0,4}?(?:business|com
             r"(?:that|which|whose|with|earning|making|selling|worth)\b[^,;]*?"
 
 
+# a sum of several, told of a group the line counts itself: "three … IPOs open this week, together seeking ₹4,089 crore" stood under a heading that
+# names one company and was refused as that company's (evening-2026-12-21-v4 slide 7)
+COUNTED = re.compile(r"(?i)\b(?:two|three|four|five|six|seven|eight|nine|ten|\d+)\b[^.;]{0,60}?\b(?:ipos|issues|companies|banks|funds|deals|bonds)\b[^.;]*\b(?:together|combined|collectively|in all|in total)\b")
+
+
 def owner(text, refs, pack_texts, subject=""):
     """text: one field of a slide, a line per row or sentence. refs: the slide's own facts. subject: the slide's heading, whose company a line
     without a name speaks of. A figure is refused when the fact gives it to a name the line does not speak of, and the line's own name
@@ -91,6 +96,9 @@ def owner(text, refs, pack_texts, subject=""):
         mine = about if about and OF_IT.match(f["clause"]) else own(f["names"]) & known or about
         if not mine or f["unit"] == "" and not f["cur"]:              # a bare number ("364-day bills") has no owner to mix up
             continue
+        if mine is about and COUNTED.search(next((x for x in SENTENCES.split(text) if f["clause"][:40] in x), "")) and any(
+                COUNTED.search(t) and any(r["unit"] == f["unit"] and fig_meaning.same_number(r["num"], f["num"]) for r in fig_meaning.read(plain(t), NOT_FIGURES)) for t in refs):
+            continue                         # "Three large-company and three small-business IPOs …, together seeking ₹4,089 crore": the IPOs' own sum
         found, fine = [], False
         described = re.search(DESCRIBED + re.escape(f["num"]), f["clause"].replace(",", ""))
         me = runs(subject) if mine is about else runs(f["clause"])

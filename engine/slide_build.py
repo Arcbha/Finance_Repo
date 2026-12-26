@@ -1325,6 +1325,39 @@ def log_row(slug, stage, calls, usage, status, notes):
         f.write(json.dumps(row) + "\n")
 
 
+SAID_THERE = re.compile(r"already (?:said )?on slide \d+")
+AMOUNT = r"(?:Rs\.? ?|[₹$€£])[\d,.]*\d(?: (?:lakh crore|crore|lakh|trillion|billion|million))?"
+MARKS = r"(?:record|high|low|peak)"                # never a total: "raised a total of ₹500 crore" says nothing without the amount
+BY_NAME = (re.compile(rf"\b((?:the|its|their|[a-z]+['’]s) (?:[a-z-]+ )?{MARKS}) of ({AMOUNT})(?! (?:to|and|or|from)\b)"), re.compile(rf"\b(?P<the>the|its|their) ({AMOUNT}) (?P<mark>{MARKS})\b"))
+
+
+def named_only(spec, n, check):
+    """a figure another slide tells already, where this one still names what it is: "the previous record of ₹1.76 lakh crore in 2025" becomes "the
+    previous record in 2025". Three paid answers in a row for the last story slide of midday-2026-12-26-v6 were refused, the third for that
+    amount alone: it also made the line too long. Kept only when it closes a fault and opens none → the new line or ''"""
+    s, bad = spec["slides"][n - 1], check()
+    if not any(SAID_THERE.search(p) for p in bad):
+        return ""
+    figures = {m[1] for p in bad if SAID_THERE.search(p) for m in [re.search(r"([\d,.]*\d)(?: \w+)* (?:is )?already", p)] if m}
+    locked = s.get("lockedCopy") or {}
+
+    def bare(x):
+        for rx in BY_NAME:
+            x = rx.sub(lambda m: m[0] if not any(re.search(rf"(?<![\d.,]){re.escape(f)}(?!\d|[.,]\d)", m[0]) for f in figures)
+                       else f"{m['the']} {m['mark']}" if "the" in m.groupdict() else m[1], x)
+        return x
+    had = {k: s[k] for k in ("dek", "copy") if s.get(k) and k not in locked}
+    for k, v in had.items():
+        s[k] = bare(v) if isinstance(v, str) else [bare(x) if isinstance(x, str) else x for x in v]
+    if all(s[k] == v for k, v in had.items()):
+        return ""
+    now = check()
+    if len(now) < len(bad) and not [p for p in now if p not in bad and not TOO_LONG.search(p)]:
+        return next(s[k] if isinstance(s[k], str) else " ".join(map(str, s[k])) for k, v in had.items() if s[k] != v)
+    s.update(had)
+    return ""
+
+
 def put_right(slug, spec, nums, pack, allowed):
     """slides already in the post that today's checks refuse get the free repairs a fresh answer gets (plan(), below) → what changed.
     Those repairs ran on the writer's new answer alone: the copy stage stopped a post over words this code mends, and a retry paid for the
@@ -1541,6 +1574,10 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
             if s.get("block") == "rows" and any("name the affected group" in x for x in fails[n]) and repair_round.group_told(spec, n, s.get("who") or ""):
                 s["whoTold"] = True
         fails = check_all(spec, todo, pack, allowed)
+        for n in list(fails):
+            if line := named_only(spec, n, lambda n=n: check_all(spec, todo, pack, allowed).get(n, [])):
+                print(f"slide {n}: put right by code: a figure another slide tells is named only: {line}")
+                fails = check_all(spec, todo, pack, allowed)
         for n in [n for n, p in fails.items() if only_long(p)]:
             if shorten(spec, n, lambda n=n: check_all(spec, todo, pack, allowed).get(n)):
                 fails = check_all(spec, todo, pack, allowed)

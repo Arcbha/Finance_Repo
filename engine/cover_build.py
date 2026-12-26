@@ -1197,6 +1197,22 @@ def reference_for(src):
         return ""
 
 
+def held_still(o, was):
+    """the clip's "what stays still", with the space of the words named. The clip model gets the picture without its words, and its order
+    never said that this space must stay empty: 10 of 29 first clips from 20 to 26 December moved behind the words, and each of those
+    posts stopped there (E-552). A clip already bought keeps the order it was bought with (seedance.bought), so it is never bought twice"""
+    said = str((o.get("motion") or {}).get("still") or "").strip()
+    if was.get("still") is not None and was.get("action") == o["motion"]["action"]:
+        return was["still"]
+    rows = [box(o[k], k) for k in ("label", "claim", "dek") if isinstance(o.get(k), dict)]
+    if not rows:
+        return said
+    where = "at the top of the picture" if max(y + h for _, y, _, h in rows) <= .62 * H else \
+        "at the bottom of the picture" if min(y for _, y, _, _ in rows) >= .5 * H else "around the moving subject"
+    empty = f"The empty area {where} stays empty from the first second to the last: nothing rises, leans, swings or grows into it"
+    return f"{said.rstrip('.')}. {empty}" if said else empty
+
+
 def finish(slug, pick=None):
     d, spec, color = load(slug)
     # A direct finish can buy artwork without going through options().
@@ -1231,6 +1247,7 @@ def finish(slug, pick=None):
         told = {"avoid": was["avoid"]} if was.get("avoid") and was.get("action") == o["motion"]["action"] else {}
         told.update({"refusals": was["refusals"]} if was.get("refusals") else {})      # clips refused so far: never a third (E-202)
         p["motion"] = {"engine": "seedance", **{k: v for k, v in o["motion"].items() if k in ("action", "still", "loop")}, **told}
+        p["motion"]["still"] = held_still(o, was)
     cited, _ = cite_figures(o, slug)
     if cited:                                             # gate "Figures cited": the cover's figures point at notes.md facts
         keep = [f for f in p.get("facts") or [] if f.get("text") not in cited]
@@ -1282,6 +1299,16 @@ def finish(slug, pick=None):
     if r.returncode:
         print(f"COVER RENDER FAILED: poster.py render exit {r.returncode} — see {d.relative_to(ROOT)}/audit.txt")
     return r.returncode
+
+
+def can_lower(slug, pick):
+    """would the picture on the finished cover go down for the wordmark (free_wordmark, E-519)? Nothing is written or bought"""
+    d, spec, color = load(slug)
+    o = next((json.loads(json.dumps(x)) for x in spec["options"] if x["id"] == pick), None)
+    m = re.search(r'<img[^>]*id="art"[^>]*src="/([^"]+)"', (d / "poster.html").read_text())
+    if not o or not m or not (ROOT / m[1]).is_file() or filmed_as_is(d, m[1]) or standing(d, m[1]):
+        return False
+    return any("under the wordmark" in x for x in settle(o, placed(ROOT / m[1], (o.get("art") or {}).get("position", "50% 50%")), color))
 
 
 def main():
