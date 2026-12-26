@@ -1387,6 +1387,11 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
             print("\n".join(f"put right by code: {x}" for x in done))
             save(slug, spec)
         fails = check_all(spec, ours, pack, allowed)
+        told = [] if drawn else [n for n in range(2, len(spec["slides"])) if n not in fails and size_from_fact(spec, n, pack, lambda n: [
+            *check_all(spec, [n], pack, allowed).get(n, []), *(clear_copy.read(spec["slides"], pack, [n], slug).get(n, []) if clear_copy.on(slug) else [])])]
+        if told:
+            print(f"slide(s) {', '.join(map(str, told))}: put right by code: no size was told, so the fact's own sentence is printed")
+            save(slug, spec)
         todo = sorted(fails)
         fails = {n: fails[n] for n in todo}
         if todo and clear_copy.on(slug):            # the call is made anyway: what the reader would stumble on elsewhere goes with it (E-317)
@@ -1453,7 +1458,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
             if shorten(spec, n, lambda n=n: check_all(spec, todo, pack, allowed).get(n)):
                 fails = check_all(spec, todo, pack, allowed)
         faults = lambda n: [*check_all(spec, [n], pack, allowed).get(n, []), *(clear_copy.read(spec["slides"], pack, [n], slug).get(n, []) if clear else [])]  # noqa: E731
-        for n in ask_nums:
+        for n in ask_nums if drawn else range(2, len(spec["slides"])):          # nothing drawn yet: free on every slide
             if n not in fails and size_from_fact(spec, n, pack, faults):
                 print(f"slide {n}: put right by code: it told no size, so its fact's own sentence is printed")
         return fails
