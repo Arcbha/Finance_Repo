@@ -1,0 +1,22 @@
+{
+ "slug": "evening-2026-12-18-v2",
+ "id": "editor-link",
+ "editor": true,
+ "lens": "",
+ "subject": "NSE vs BSE: Which exchange stock to buy after sharp rally, brokerage upgrades and fee changes? Experts decode, target",
+ "title": "",
+ "angle": "",
+ "why_today": "",
+ "figures": [],
+ "urls": [
+  "https://www.livemint.com/market/stock-market-news/nse-vs-bse-which-exchange-stock-to-buy-after-sharp-rally-brokerage-upgrades-and-fee-changes-experts-decode-target-11797580673602.html"
+ ],
+ "note": "Desk-editor pass: c4 (Maharashtra Oil Extractions IPO) DROPPED — its ET URL 404s (not fetchable) and the Sebi source was an unverified guess; its subject is also already a post-market 2026-12-18 pick. Verified by reading each page (engine/article.py): c1 Mint readable (914 words) — 4 Dec 50 bps, 5 of 6, Nagesh Kumar 25 bps, Ram Singh neutral stance, 25 bps in Oct to 5.5%, 75 bps, October CPI 6.09% all present; November 6.17% is NOT in this Mint piece — keep as earlier print only. c2 ET readable (661 words) — 8.73%/7.18%, 172 bn rupees mid-June to mid-Sept (NSDL data), Nykaa 15.6% from 12.4%, aerospace ten +147% vs Nifty -1.5%, software & staples -1.5 pp each all present. c3 Mint readable (1,280 words) — +9.2% options, -20% cash to Rs 300 from Rs 375 vs NSE Rs 307, effective 1 Jan 2027, NSE record Rs 2,749 and nine sessions/18%, Rs 6.68 lakh cr, RSI 65.29 vs 90.37 present; FIXED: the file had NSE and BSE closes swapped — NSE closed Rs 2,701.80 (+3.37%) and BSE closed Rs 4,257.70 (+7.71%), not Rs 2,701.80 (+3.37%) for BSE. Second fetchable outlet: none for c1-c3 (rbi.org.in, bseindia.com, primeinfobase/NSDL do not render) — every on-screen figure must carry its attribution and the writer needs a PDF/screenshot; c2 is the weakest on this count and should go only if the planner finds a readable second outlet before 19:30. SEBI-safe: c3 drops all target/RSI-as-signal framing; no buy/sell language. Order kept: c1 macro, c3 stock, c2 sector.\nEditor's story link: https://www.livemint.com/market/stock-market-news/nse-vs-bse-which-exchange-stock-to-buy-after-sharp-rally-brokerage-upgrades-and-fee-changes-experts-decode-target-11797580673602.html",
+ "ticker": "",
+ "reserve": [],
+ "session": {
+  "session": "2026-12-18",
+  "market_open": false,
+  "closed_day": false
+ }
+}
