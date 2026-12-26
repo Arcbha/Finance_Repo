@@ -24,26 +24,26 @@
       },
       "claim": {
         "lines": [
-          "Gold loan",
-          "growth *falls*",
+          "Gold loan growth",
+          "*falls* from 101%",
           "to about 67%"
         ],
         "x": 60,
         "y": 222,
         "w": 960,
-        "size": 120,
+        "size": 112,
         "ink": "type",
         "emph": "accent_text"
       },
       "dek": {
         "lines": [
-          "RBI is weighing relief, as",
-          "cheaper gold can cover less",
-          "of what borrowers owe."
+          "It slowed between March and October. RBI",
+          "is weighing relief, as cheaper gold can",
+          "cover less of what borrowers owe."
         ],
         "x": 60,
         "y": 1080,
-        "w": 720,
+        "w": 880,
         "size": 44,
         "ink": "type"
       },
