@@ -35,3 +35,17 @@ def test_the_review_names_the_pairs_and_shows_them(tmp_path, monkeypatch):
     assert "You may also Read studio/carousels/p/cold-read/measured-pairs.jpg" in files and got == sheet
     monkeypatch.setattr(sameness, "asked", lambda s: [])
     assert cold_read.echo_part("p") == ("", None)
+
+
+def test_every_close_post_is_named_and_the_closest_three_are_shown(tmp_path, monkeypatch):
+    """evening-2026-12-21-v5 measures close to four posts; the fourth, its closest (0.809), was left out of the question and then asked for by the rule"""
+    four = [("midday-2026-12-25-v4", 0.785, (0.79, "06", "03")), ("midday-2026-12-26-v2", 0.796, (0.8, "06", "04")),
+            ("midday-2026-12-24-v2", 0.791, (0.8, "06", "03")), ("evening-2026-12-19-v2", 0.809, (0.83, "05", "04"))]
+    shown = []
+    monkeypatch.setattr(cold_read, "folder", lambda s: tmp_path / s)
+    monkeypatch.setattr(sameness, "ECHO_ASK", 0.78)
+    monkeypatch.setattr(sameness, "echo", lambda s: four)
+    monkeypatch.setattr(sameness, "pair_sheet", lambda s, p, out: shown.extend(x[0] for x in p) or out)
+    said, _ = cold_read.echo_part("p", inline=True)
+    assert all(o in said for o, *_ in four) and "slide 5 against evening-2026-12-19-v2 slide 4" in said
+    assert shown == ["evening-2026-12-19-v2", "midday-2026-12-26-v2", "midday-2026-12-24-v2"] and "the closest three pairs" in said

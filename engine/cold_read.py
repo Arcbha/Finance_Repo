@@ -514,13 +514,16 @@ def echo_part(slug, inline=False):
     """the measured pairs the freshness half must answer, and their side-by-side sheet (free, engine/sameness.py) → (text, sheet) or ("", None)"""
     sys.path.insert(0, str(ROOT / "engine"))
     import sameness
-    pairs = sameness.asked(slug)[:3]
+    pairs = sameness.asked(slug)      # all are named: a fourth close post the reviewer never heard of failed the review (E-576). The sheet shows the closest three
     if not pairs:
         return "", None
-    sheet = sameness.pair_sheet(slug, pairs, folder(slug) / "cold-read" / "measured-pairs.jpg")
+    sheet = sameness.pair_sheet(slug, pairs[:3], folder(slug) / "cold-read" / "measured-pairs.jpg")
     said = "; ".join(f"this post's slide {int(a)} against {o} slide {int(b)} (measured {s})" for o, _, a, b, s in pairs)
-    where = ('The sheet "Measured pairs" above shows each pair, this post on the left.' if inline else
-             f"You may also Read {sheet.relative_to(ROOT)}: each pair side by side, this post on the left.") if sheet else ""
+    each = "each pair" if len(pairs) <= 3 else "the closest three pairs"
+    where = (f'The sheet "Measured pairs" above shows {each}, this post on the left.' if inline else
+             f"You may also Read {sheet.relative_to(ROOT)}: {each} side by side, this post on the left.") if sheet else ""
+    if sheet and len(pairs) > 3:
+        where += " The other posts stand in the sheet of the last posts."
     return ECHO.format(pairs=said, where=where), sheet
 
 
