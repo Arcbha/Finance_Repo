@@ -18,17 +18,21 @@
   {
    "stage": "facts",
    "at": "2026-12-26T10:25:28Z"
+  },
+  {
+   "stage": "chart",
+   "at": "2026-12-26T10:25:30Z"
   }
  ],
  "command": "/flowviz 2026-12-26",
  "pipeline": "reel",
  "status": "open",
- "stage": "facts",
- "updated": "2026-12-26T10:25:28Z",
+ "stage": "chart",
+ "updated": "2026-12-26T10:25:30Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
- "progress": "1/4",
+ "progress": "2/4",
  "cost": {
   "weekly_pct": 0.0,
   "account": "B",
