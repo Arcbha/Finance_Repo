@@ -1,10 +1,13 @@
 {
- "slug": "midday-2026-12-25-v4",
- "kind": "midday",
- "note": "Editor's story link: https://economictimes.indiatimes.com/markets/ipos/fpos/baanganga-gold-gets-sebi-nod-for-rs-720-crore-ipo-check-issue-details-business-model-financials/articleshow/137017856.cms",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-26T04:33:17+05:30",
- "status": "pending",
- "why": "Weekend production, attempt 1: Q10, Baanganga Gold's IPO nod."
+  "slug": "midday-2026-12-25-v4",
+  "kind": "midday",
+  "note": "Editor's story link: https://economictimes.indiatimes.com/markets/ipos/fpos/baanganga-gold-gets-sebi-nod-for-rs-720-crore-ipo-check-issue-details-business-model-financials/articleshow/137017856.cms",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-26T04:33:17+05:30",
+  "status": "running",
+  "why": "Weekend production, attempt 1: Q10, Baanganga Gold's IPO nod.",
+  "started": "2026-12-26T05:55:38+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
