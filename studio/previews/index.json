@@ -810,6 +810,232 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-25-v2",
+   "kind": "carousel",
+   "title": "Sebi seeks wider trading freeze for company staff",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-25-v2/01.jpg",
+     "full": "studio/carousels/midday-2026-12-25-v2/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-25-v2/02.jpg",
+     "full": "studio/carousels/midday-2026-12-25-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-25-v2/03.jpg",
+     "full": "studio/carousels/midday-2026-12-25-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-25-v2/04.jpg",
+     "full": "studio/carousels/midday-2026-12-25-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-25-v2/05.jpg",
+     "full": "studio/carousels/midday-2026-12-25-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-25-v2/06.jpg",
+     "full": "studio/carousels/midday-2026-12-25-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-25-v2/07.jpg",
+     "full": "studio/carousels/midday-2026-12-25-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-25-v2/08.jpg",
+     "full": "studio/carousels/midday-2026-12-25-v2/out/08.png"
+    }
+   ],
+   "caption": "A pause on trading one company’s shares doesn’t have to stop every trade you make.",
+   "rendered": "2026-12-26T13:11:10Z",
+   "created": "2026-12-26T09:55:06Z",
+   "postDate": "2026-12-25",
+   "coverOptions": {
+    "poster": "midday-2026-12-25-v2-cover",
+    "chosen": "a",
+    "why": "The barrier says 'blocked' at a glance, and the family adds the detail that relatives are covered too. The boom is one large object with one simple movement. Option c is cleaner, but it relies on readers knowing the phrase 'trading window'.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The family at the barrier",
+      "idea": "An office worker, spouse and child sit on one scooter, stopped by a huge lowered barrier. The proposal covers designated persons and their immediate relatives, so the whole family waits together.",
+      "beats": "First the giant violet boom, then the family stuck behind it, then the word 'freeze'.",
+      "src": "studio/posters/midday-2026-12-25-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The trading window is shut",
+      "idea": "Companies call the no-trade period a 'trading window closure'. A real window with heavy violet shutters makes that phrase literal.",
+      "beats": "First the yellow wall, then the big violet shutters, then the word 'block'.",
+      "src": "studio/posters/midday-2026-12-25-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.6
+     }
+    },
+    "tokens": {
+     "input": 4,
+     "output": 5543,
+     "cache_read": 0,
+     "cache_write": 22182,
+     "total": 27729
+    },
+    "minutes": 0.6,
+    "failovers": 0,
+    "finished": "2026-12-26T13:10:08+00:00",
+    "kind": "midday",
+    "total_pct": 3.0,
+    "runs": 2
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "copy: slide 6: reader: “Sebi proposes October 1, 2027 for the next batch” — The slides never say which companies are in the 'next batch', and the previous slide was about new listings. [repair refused",
+    "copy: slide 6: reader: “spreading the regulator's wider net in steps” — 'Wider net' is a metaphor I had to decode. [repair refused: the figure is still there: 1, 2027]",
+    "copy: slide 6: October 1, 2027 is told twice (slides [6, 6]): remove it here and say something new from the slide's facts [repair refused: the figure is still there: 1, 2027]",
+    "copy: slide 6: desk: Replace the dusk glass towers with a painted queue of company doors, the second group waiting behind a rope. [repair refused: the figure is still there: 1, 2027]",
+    "picture: slide 6: seen in recent posts: do not show glass office towers at dusk; show A painted queue of company nameplate doors, with the second group waiting behind a low rope. [no new picture: othe"
+   ]
+  },
+  {
+   "slug": "evening-2026-12-21-v5",
+   "kind": "carousel",
+   "title": "Banks run over ₹3 trillion short of cash",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2026-12-21-v5/01.mp4",
+     "poster": "studio/previews/carousels/evening-2026-12-21-v5/01.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v5/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v5/02.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v5/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v5/03.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v5/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v5/04.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v5/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v5/05.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v5/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v5/06.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v5/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v5/07.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v5/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v5/08.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v5/out/08.png"
+    }
+   ],
+   "caption": "When bulk deposits come due, where do banks get the money to repay them?",
+   "rendered": "2026-12-26T12:58:23Z",
+   "created": "2026-12-25T15:57:50Z",
+   "postDate": "2026-12-21",
+   "coverOptions": {
+    "poster": "evening-2026-12-21-v5-cover",
+    "chosen": "a",
+    "why": "Turned-out pockets say 'short of cash' at phone size, before the claim is read. The banker can also act out slide 3, where lenders explain themselves to the RBI, and the pocket cloth gives a large, simple movement clear of the words.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The turned-out pockets",
+      "idea": "A well-dressed banker pulls both trouser pockets inside out and finds them empty. It is the plainest picture of being short of cash, and it sets up the RBI's question about repayment.",
+      "beats": "Read the shortage, see the bright empty pockets, then learn that the RBI wants to know how the banks will repay.",
+      "src": "studio/posters/evening-2026-12-21-v5-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The purse with nothing in it",
+      "idea": "Two hands hold a giant purse wide open towards us, and it is empty. The photograph asks the RBI's question without a word: where will the repayment come from?",
+      "beats": "Read who is asking and how much is due, look into the empty purse, then learn why the timing hurts.",
+      "src": "studio/posters/evening-2026-12-21-v5-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.6
+     }
+    },
+    "tokens": {
+     "input": 8,
+     "output": 4124,
+     "cache_read": 0,
+     "cache_write": 17223,
+     "total": 21355
+    },
+    "minutes": 0.6,
+    "failovers": 0,
+    "finished": "2026-12-26T12:58:39+00:00",
+    "kind": "evening",
+    "total_pct": 4.0,
+    "runs": 5
+   },
+   "state": "ready",
+   "issues": []
+  },
+  {
    "slug": "midday-2026-12-26-v7",
    "kind": "carousel",
    "title": "Why did Karur Vysya Bank pause its app?",
@@ -1257,235 +1483,6 @@
     "Refused: Follow slide",
     "✗ Follow slide"
    ]
-  },
-  {
-   "slug": "evening-2026-12-21-v5",
-   "kind": "carousel",
-   "title": "Banks run over ₹3 trillion short of cash",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "video",
-     "src": "studio/previews/carousels/evening-2026-12-21-v5/01.mp4",
-     "poster": "studio/previews/carousels/evening-2026-12-21-v5/01.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v5/out/01.mp4"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v5/02.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v5/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v5/03.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v5/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v5/04.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v5/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v5/05.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v5/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v5/06.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v5/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v5/07.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v5/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v5/08.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v5/out/08.png"
-    }
-   ],
-   "caption": "When bulk deposits come due, where do banks get the money to repay them?",
-   "rendered": "2026-12-26T10:18:28Z",
-   "created": "2026-12-25T15:57:50Z",
-   "postDate": "2026-12-21",
-   "coverOptions": {
-    "poster": "evening-2026-12-21-v5-cover",
-    "chosen": "a",
-    "why": "Turned-out pockets say 'short of cash' at phone size, before the claim is read. The banker can also act out slide 3, where lenders explain themselves to the RBI, and the pocket cloth gives a large, simple movement clear of the words.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The turned-out pockets",
-      "idea": "A well-dressed banker pulls both trouser pockets inside out and finds them empty. It is the plainest picture of being short of cash, and it sets up the RBI's question about repayment.",
-      "beats": "Read the shortage, see the bright empty pockets, then learn that the RBI wants to know how the banks will repay.",
-      "src": "studio/posters/evening-2026-12-21-v5-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The purse with nothing in it",
-      "idea": "Two hands hold a giant purse wide open towards us, and it is empty. The photograph asks the RBI's question without a word: where will the repayment come from?",
-      "beats": "Read who is asking and how much is due, look into the empty purse, then learn why the timing hurts.",
-      "src": "studio/posters/evening-2026-12-21-v5-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 1.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 1.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.4
-     }
-    },
-    "tokens": {
-     "input": 4,
-     "output": 2841,
-     "cache_read": 0,
-     "cache_write": 11439,
-     "total": 14284
-    },
-    "minutes": 0.4,
-    "failovers": 0,
-    "finished": "2026-12-26T10:17:16+00:00",
-    "kind": "evening",
-    "total_pct": 3.0,
-    "runs": 4
-   },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: visual freshness",
-    "copy: slide 7: reader: “RBI plans to favour loans of varying lengths” — Slide 4 says VRR means variable-rate repo, so it is the rate that varies. I had to guess whether 'varying lengths' means these s",
-    "copy: slide 7: reader: “Bank funding teams will watch these loan terms as certificates of deposit come due.” — No particular loan terms have been stated before 'these' on this slide, so I had to guess",
-    "copy: slide 7: desk: Attribute the plan to a person familiar, and say plainly that these repo loans vary in duration. [repair refused: adds: 41 words on the slide (≤ 38)]"
-   ]
-  },
-  {
-   "slug": "midday-2026-12-25-v2",
-   "kind": "carousel",
-   "title": "Sebi seeks wider trading freeze for company staff",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-25-v2/01.jpg",
-     "full": "studio/carousels/midday-2026-12-25-v2/out/01.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-25-v2/02.jpg",
-     "full": "studio/carousels/midday-2026-12-25-v2/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-25-v2/03.jpg",
-     "full": "studio/carousels/midday-2026-12-25-v2/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-25-v2/04.jpg",
-     "full": "studio/carousels/midday-2026-12-25-v2/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-25-v2/05.jpg",
-     "full": "studio/carousels/midday-2026-12-25-v2/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-25-v2/06.jpg",
-     "full": "studio/carousels/midday-2026-12-25-v2/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-25-v2/07.jpg",
-     "full": "studio/carousels/midday-2026-12-25-v2/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-25-v2/08.jpg",
-     "full": "studio/carousels/midday-2026-12-25-v2/out/08.png"
-    }
-   ],
-   "caption": "A pause on trading one company’s shares doesn’t have to stop every trade you make.",
-   "rendered": "2026-12-26T10:05:40Z",
-   "created": "2026-12-26T09:55:06Z",
-   "postDate": "2026-12-25",
-   "coverOptions": {
-    "poster": "midday-2026-12-25-v2-cover",
-    "chosen": "a",
-    "why": "The barrier says 'blocked' at a glance, and the family adds the detail that relatives are covered too. The boom is one large object with one simple movement. Option c is cleaner, but it relies on readers knowing the phrase 'trading window'.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The family at the barrier",
-      "idea": "An office worker, spouse and child sit on one scooter, stopped by a huge lowered barrier. The proposal covers designated persons and their immediate relatives, so the whole family waits together.",
-      "beats": "First the giant violet boom, then the family stuck behind it, then the word 'freeze'.",
-      "src": "studio/posters/midday-2026-12-25-v2-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The trading window is shut",
-      "idea": "Companies call the no-trade period a 'trading window closure'. A real window with heavy violet shutters makes that phrase literal.",
-      "beats": "First the yellow wall, then the big violet shutters, then the word 'block'.",
-      "src": "studio/posters/midday-2026-12-25-v2-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: cover animation",
-    "Pending review: visual freshness",
-    "Refused: Header contrast (pixels)",
-    "Refused: Writing: named, one home, no gloss",
-    "art or engine: Writing: named, one home, no gloss · slide 4: the headline names nothing a reader can check — say who did what, with the name or the number (‘Sebi’s proposal blocks trades in the affect",
-    "layout: still open: ✗ Header contrast (pixels)"
-   ],
-   "cost": {
-    "session_pct": 2.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 2.0,
-      "weekly_pct": 0.0,
-      "minutes": 1.4
-     }
-    },
-    "tokens": {
-     "input": 2,
-     "output": 9603,
-     "cache_read": 0,
-     "cache_write": 12015,
-     "total": 21620
-    },
-    "minutes": 1.4,
-    "failovers": 0,
-    "finished": "2026-12-26T09:58:14+00:00",
-    "kind": "midday"
-   }
   },
   {
    "slug": "postmarket-2026-12-17-v2",

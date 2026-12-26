@@ -1,44 +1,25 @@
 {
- "at": "2026-12-26T10:18:28+00:00",
- "req": "build-20261226-123001-evening-2026-12-21-v5",
- "attempt": "51932970220.1",
- "asked": true,
+ "at": "2026-12-26T12:58:23+00:00",
+ "req": "build-20261226-173005-evening-2026-12-21-v5",
+ "attempt": "51949880612.1",
+ "asked": false,
  "stages": {
   "review": {
    "status": "done",
    "fixed": [
-    "slide 7: heading rewritten; dek rewritten in the review's own words"
+    "slide 7: dek, copy rewritten in the review's own words"
    ],
-   "left": [
-    {
-     "owner": "copy",
-     "slide": 7,
-     "what": "reader: “RBI plans to favour loans of varying lengths” — Slide 4 says VRR means variable-rate repo, so it is the rate that varies. I had to guess whether 'varying lengths' means these same VRR loans or a new kind of longer or mixed-term loan. [repair refused: adds: 41 words on the slide (≤ 38)]",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 7,
-     "what": "reader: “Bank funding teams will watch these loan terms as certificates of deposit come due.” — No particular loan terms have been stated before 'these' on this slide, so I had to guess whether it means the length of the loans, the rate or other conditions. [repair refused: adds: 41 words on the slide (≤ 38)]",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 7,
-     "what": "desk: Attribute the plan to a person familiar, and say plainly that these repo loans vary in duration. [repair refused: adds: 41 words on the slide (≤ 38)]",
-     "drop": []
-    }
-   ],
-   "asked": true,
-   "retry": false,
+   "left": [],
+   "asked": false,
+   "retry": true,
    "seen": {
     "01.mp4": "a1dfc4d19ab8a50fae8861fdb6efaab89d6979311e6e860af8ec5390e8c4cff4",
     "02.png": "a9ff5093a967e953cbb15beea951acdec6064387082f217abf5b1276af8996c2",
-    "03.png": "b042dfcdccf8d4b4bd63657c06ba34576a2ea17b50e57d45f2abb8d91163a698",
+    "03.png": "0695f837b298b0d0b4213f9f6f9001a2ad381d819075fd9aee8f3080c242e922",
     "04.png": "25c9ee5a1372461bb0996ccdf2eb64a8aca7b8ff69c59a6717ef3ce6b662c9bd",
     "05.png": "7f4f64f4d753442f6a43c9e964069c937e54373b958dffe1d17aa8093b84ff17",
     "06.png": "54ec55af695e79a494997b8abaee37122cbfadf93452e4b4edbda2c5f9950ebf",
-    "07.png": "e2ea5dbe3fd837e46468c798ed10abce503b6c14fbff459e6dac36486a6d3064",
+    "07.png": "029e8957bb45015019bc374384d680d113b2a0ca83492191e3c2b8f895a06977",
     "08.png": "3b9c45b2a3b94a2d2d0adf7c4955b7f7d5663741f02db9cbbfd801a5194a54d0"
    },
    "pictures": []

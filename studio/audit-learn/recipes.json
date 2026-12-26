@@ -2793,74 +2793,6 @@
  ],
  "Header contrast (pixels)": [
   {
-   "post": "evening-2026-12-19",
-   "kind": "carousel",
-   "at": "2026-12-19T18:26:46Z",
-   "changed": 15,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "JNPA"
-    },
-    {
-     "path": "acronyms[1]",
-     "from": null,
-     "to": "TEU"
-    },
-    {
-     "path": "acronyms[2]",
-     "from": null,
-     "to": "DMIC"
-    },
-    {
-     "path": "acronyms[3]",
-     "from": null,
-     "to": "IITGNL"
-    },
-    {
-     "path": "slides[0].dek",
-     "from": "Dmic iitgnl awarded Essar Ports its first inland hub — 769 acres at Dadri, Great",
-     "to": "DMIC IITGNL gave Essar Ports its first inland hub: 769 acres at Dadri. Investmen"
-    },
-    {
-     "path": "slides[0].sub",
-     "from": "Dmic iitgnl awarded Essar Ports its first inland hub — 769 acres at Dadri, Great",
-     "to": "DMIC IITGNL gave Essar Ports its first inland hub: 769 acres at Dadri. Investmen"
-    },
-    {
-     "path": "slides[0].title",
-     "from": "Essar Ports won the Dadri hub contract",
-     "to": "Essar Ports wins its first inland hub at Dadri"
-    },
-    {
-     "path": "slides[1].dek",
-     "from": "Essar Group Chief Executive Prashant Ruia, pictured: the hub links the jnpa, Mun",
-     "to": "Pictured: Prashant Ruia, Essar Group chief executive. The hub links JNPA, Mundra"
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": null,
-     "to": "Follow The Rupee Magazine"
-    },
-    {
-     "path": "slides[4].dek",
-     "from": "A teu is one 20-foot container, so 1.44 million teu a year is 1.44 million boxes",
-     "to": "A teu is one twenty-foot box. The hub handles 1.44 million teu a year, plus 7.8 "
-    },
-    {
-     "path": "slides[5].dek",
-     "from": "Essar Ports plans 5.5 million sq ft of warehouses and 0.5 million sq ft of cold ",
-     "to": "Essar Ports plans 5.5 million sq ft of warehouses. Cold storage is 0.5 million s"
-    },
-    {
-     "path": "slides[7].copy[0]",
-     "from": "Follow The Rupee Magazine for the next inland logistics deal.",
-     "to": null
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-21",
    "kind": "carousel",
    "at": "2026-12-21T02:12:51Z",
@@ -3004,6 +2936,74 @@
      "path": "slides[0].chromeColors.wmBg",
      "from": "#DDEFA8",
      "to": "#FFC9B5"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-25-v2",
+   "kind": "carousel",
+   "at": "2026-12-26T13:07:41Z",
+   "changed": 12,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": "UPSI",
+     "to": "PAN"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "UPSI"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": "#0B6B4F",
+     "to": "#4A4C63"
+    },
+    {
+     "path": "slides[2].chromeColors.swipe",
+     "from": "#17182B",
+     "to": "#4A4C63"
+    },
+    {
+     "path": "slides[3].bullets[0]",
+     "from": "A pan is flagged when a trading window pauses.",
+     "to": "A PAN is flagged when a trading window pauses."
+    },
+    {
+     "path": "slides[3].chromeColors.swipe",
+     "from": "#7C4DDB",
+     "to": "#4A4C63"
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "During the pause, people whose pan is flagged cannot trade that company’s shares",
+     "to": "During the pause, people whose PAN is flagged cannot trade that company’s shares"
+    },
+    {
+     "path": "slides[3].lockedCopy.dek",
+     "from": "During the pause, people whose pan is flagged cannot trade that company’s shares",
+     "to": "During the pause, people whose PAN is flagged cannot trade that company’s shares"
+    },
+    {
+     "path": "slides[4].chromeColors.swipe",
+     "from": "#17182B",
+     "to": "#4A4C63"
+    },
+    {
+     "path": "slides[5].chromeColors.swipe",
+     "from": "#17182B",
+     "to": "#4A4C63"
+    },
+    {
+     "path": "slides[6].chromeColors.swipe",
+     "from": "#17182B",
+     "to": "#4A4C63"
+    },
+    {
+     "path": "slides[7].chromeColors.swipe",
+     "from": "#17182B",
+     "to": "#4A4C63"
     }
    ]
   }
@@ -11215,29 +11215,6 @@
  ],
  "Writing": [
   {
-   "post": "premarket-2026-12-18",
-   "kind": "carousel",
-   "at": "2026-12-18T04:01:49Z",
-   "changed": 3,
-   "changes": [
-    {
-     "path": "slides[2].fact",
-     "from": "Nvidia +11% on 17 Dec; Philadelphia semis +7% on 17 Dec (chip index), a second d",
-     "to": "Nvidia +11% on 17 Dec (Mint; ET at least 8.5%); Philadelphia semis index rose ag"
-    },
-    {
-     "path": "slides[2].rows[1].name",
-     "from": "Philadelphia semis, 17 Dec",
-     "to": "Philadelphia semis index, second day"
-    },
-    {
-     "path": "slides[2].rows[1].value",
-     "from": "+7%",
-     "to": "Up again"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-18",
    "kind": "carousel",
    "at": "2026-12-19T01:11:45Z",
@@ -11396,6 +11373,74 @@
      "path": "slides[6].lockedCopy.heading",
      "from": "Rising crude can lift company costs",
      "to": "Brent above $91 lifts fuel costs"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-25-v2",
+   "kind": "carousel",
+   "at": "2026-12-26T13:07:41Z",
+   "changed": 12,
+   "changes": [
+    {
+     "path": "acronyms[0]",
+     "from": "UPSI",
+     "to": "PAN"
+    },
+    {
+     "path": "acronyms[1]",
+     "from": null,
+     "to": "UPSI"
+    },
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": "#0B6B4F",
+     "to": "#4A4C63"
+    },
+    {
+     "path": "slides[2].chromeColors.swipe",
+     "from": "#17182B",
+     "to": "#4A4C63"
+    },
+    {
+     "path": "slides[3].bullets[0]",
+     "from": "A pan is flagged when a trading window pauses.",
+     "to": "A PAN is flagged when a trading window pauses."
+    },
+    {
+     "path": "slides[3].chromeColors.swipe",
+     "from": "#7C4DDB",
+     "to": "#4A4C63"
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "During the pause, people whose pan is flagged cannot trade that company’s shares",
+     "to": "During the pause, people whose PAN is flagged cannot trade that company’s shares"
+    },
+    {
+     "path": "slides[3].lockedCopy.dek",
+     "from": "During the pause, people whose pan is flagged cannot trade that company’s shares",
+     "to": "During the pause, people whose PAN is flagged cannot trade that company’s shares"
+    },
+    {
+     "path": "slides[4].chromeColors.swipe",
+     "from": "#17182B",
+     "to": "#4A4C63"
+    },
+    {
+     "path": "slides[5].chromeColors.swipe",
+     "from": "#17182B",
+     "to": "#4A4C63"
+    },
+    {
+     "path": "slides[6].chromeColors.swipe",
+     "from": "#17182B",
+     "to": "#4A4C63"
+    },
+    {
+     "path": "slides[7].chromeColors.swipe",
+     "from": "#17182B",
+     "to": "#4A4C63"
     }
    ]
   }

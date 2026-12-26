@@ -564,7 +564,10 @@
     "picture band across the top under the wordmark, over headline and text",
     "centred headline over a numbered list",
     "photo band along the foot under text",
-    "photo band across the top over the headline, slides 3 to 7"
+    "photo band across the top over the headline, slides 3 to 7",
+    "headline and text over a foot photo band of packed trading-desk rows, slide 2",
+    "headline over a three-row list with a foot photo band, slide 4",
+    "photo band across the top over headline and two text blocks, slides 5 and 6"
    ],
    "concepts": [
     "block",
@@ -11964,6 +11967,82 @@
    ]
   },
   "E1216": {
+   "name": "stone colonnade facade photo band across the top",
+   "aliases": [],
+   "concepts": [
+    "colonnade",
+    "facade",
+    "photo",
+    "stone",
+    "zone"
+   ]
+  },
+  "E1217": {
+   "name": "stone colonnade facade photo band across the top",
+   "aliases": [],
+   "concepts": [
+    "colonnade",
+    "facade",
+    "photo",
+    "stone",
+    "zone"
+   ]
+  },
+  "E1218": {
+   "name": "painted family on a scooter halted at a striped boom barrier, cover",
+   "aliases": [
+    "painted family sharing a snack tin under a striped boom barrier before trading screens, slide 3"
+   ],
+   "concepts": [
+    "barrier",
+    "boom",
+    "cover",
+    "family",
+    "halt",
+    "paint",
+    "scooter",
+    "strip"
+   ]
+  },
+  "E1219": {
+   "name": "man facing monitors with a red cross box, slide 4",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "cros",
+    "fac",
+    "figure",
+    "monitor",
+    "red"
+   ]
+  },
+  "E1220": {
+   "name": "suited men around a brass listing bell before hanging flags, slide 5",
+   "aliases": [],
+   "concepts": [
+    "around",
+    "before",
+    "bell",
+    "bras",
+    "flag",
+    "hang",
+    "list",
+    "men",
+    "suit"
+   ]
+  },
+  "E1221": {
+   "name": "government building with a flag in a foot band, slide 7",
+   "aliases": [],
+   "concepts": [
+    "build",
+    "flag",
+    "foot",
+    "government",
+    "zone"
+   ]
+  },
+  "E1222": {
    "name": "long smelter shed with lit windows at night",
    "aliases": [],
    "concepts": [
@@ -11975,7 +12054,7 @@
     "time"
    ]
   },
-  "E1217": {
+  "E1223": {
    "name": "logistics plant with parked trucks in a foot band, slide 2",
    "aliases": [],
    "concepts": [
@@ -14587,7 +14666,7 @@
     "E1183",
     "E122",
     "E039",
-    "E1217",
+    "E1223",
     "E1185",
     "E1186",
     "E041"
@@ -14692,6 +14771,42 @@
     "writing hand at a frosted teller window, slide 5",
     "glowing line chart on a desk monitor, slide 6",
     "shuttered bank frontage with waiting people, slide 7"
+   ]
+  },
+  "evening-2026-12-21-v5": {
+   "elements": [
+    "E1062",
+    "E122",
+    "E433",
+    "E1063",
+    "E1064",
+    "E1065",
+    "E039",
+    "E1217",
+    "E756",
+    "E041",
+    "E1066",
+    "E1067",
+    "E1112",
+    "E1166",
+    "E603"
+   ],
+   "phrases": [
+    "painted man pulling out huge empty pockets like wings, centred under the cover headline",
+    "headline top-left over art at the foot",
+    "looping video cover of a painted figure on a flat ground",
+    "two label-and-value rows between thin rules above a photo",
+    "period clerks' office photo with desk lamp across the lower half",
+    "painted man's head in profile before a bank branch front",
+    "follow line under a picture band",
+    "stone colonnade facade photo band across the top",
+    "centred headline over three ruled bullet rows",
+    "small round seal centred at the foot",
+    "hands counting notes and writing, photo across the foot",
+    "photo band across the top over the headline",
+    "crowded bank counter queue photo",
+    "empty boardroom with city window photo across the upper half",
+    "large follow headline over a seal and signature row"
    ]
   }
  }
