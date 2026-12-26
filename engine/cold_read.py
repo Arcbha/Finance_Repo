@@ -142,6 +142,19 @@ def clip_seen(pdir):
     return hashlib.sha256((pdir / "loop-strip.jpg").read_bytes()).hexdigest()[:16]
 
 
+def motion_passed(pdir, motion=None):
+    """the reviewer passed this very clip. The pass of an earlier cut says nothing of the one shown now: PhonePe's cover was set again, its
+    old pass stood, and nobody was asked about the clip (evening-2026-12-24-v2). Records from before `reviewed` was kept still count"""
+    if motion is None:
+        try:
+            motion = json.loads((Path(pdir) / "poster.json").read_text()).get("motion") or {}
+        except (OSError, ValueError):
+            return False
+    strip = Path(pdir) / "loop-strip.jpg"
+    return str(motion.get("review") or "").lower().startswith("pass") and \
+        (not motion.get("reviewed") or not strip.is_file() or motion["reviewed"] == clip_seen(pdir))
+
+
 def standing_motion(slug, data):
     """a clip that passed is not judged anew while it is the same clip: test 30 of midday-2026-12-21-v2 failed one that had passed three
     times, and a second clip would have been bought (E-200)"""

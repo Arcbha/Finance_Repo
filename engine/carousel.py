@@ -2347,6 +2347,9 @@ def audit(slug, d, spec, slides, theme, meas):
                   f"slide {(lj.get('band_slide') or {}).get('score', '—')}",
                   "`poster.py loop` passed with a named physical action (poster.json motion.action), no cut-out window and no band "
                   "of the picture sliding as one piece — Seedance first, code only for separate cut-outs (E-090, SHAPES §5)")
+            import cold_read
+            if review.lower().startswith("pass") and not cold_read.motion_passed(pdir, mo):
+                review = "no motion.review of this clip: the pass was given to an earlier cut"
             check("Cover motion reviewed", review.lower().startswith("pass") and len(review.split()) >= 5,
                   review or "no motion.review",
                   "the reviewer looked at loop-strip.jpg at phone size and wrote poster.json motion.review \"pass: <what moves>\" — "

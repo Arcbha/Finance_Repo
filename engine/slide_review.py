@@ -39,7 +39,7 @@ def from_review(directory):
         import cold_read
         got = cold_read.motion_part(directory.name)
         kept = str((json.loads((got[0] / "poster.json").read_text()).get("motion") or {}).get("review") or "") if got else ""
-        motion = {"review": kept} if kept.lower().startswith("pass") else motion
+        motion = {"review": kept} if got and cold_read.motion_passed(got[0]) else motion
     said = {"readerTakeaway": " ".join(str(review.get(k) or "") for k in ("what", "soWhat")).strip(),
             "rulesApplied": desk.get("rule"), "slide3Visual": desk.get("slide3"), "motion1": motion.get("review")}
     out = {k: said.get(k) or v for k, v in template(directory).items()}

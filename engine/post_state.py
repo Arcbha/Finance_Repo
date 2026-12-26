@@ -8,6 +8,7 @@ which files, pictures and facts it judged, and code picks the next step from tha
   reuse    nothing the last look judged has changed: its verdict and open findings stand                    no call
   repair   some slides changed, but findings of the last look are still open: they come first               no call
   changed  the changed slides (one that prints the last look's own words is read as words), and slides whose verified fact changed, are looked at (engine/recheck.py)    one short call
+           the cover's clip set again under words and a picture that passed: the clip alone is looked at, the words are not opened again
   full     no usable review yet, another story, another cover on a story not passed, other rules, or most slides changed       one full call
   hold     a slide is back to a version a review refused, or three looks of this engine left as many
            findings as before: nobody is asked until the engine or the post changes                        no call
@@ -73,6 +74,20 @@ def looks_of(d, spec):
     return out
 
 
+def cover_id(d, spec):
+    """the cover's words, layout and picture as its spec has them, or "" when the engine did not build it"""
+    import repair_round
+    cover = repair_round.cover_of(d, spec)
+    return sha(cover["option"]) if cover else ""
+
+
+def clip_unseen(slug):
+    """slide 1 plays a clip whose own look is still to come"""
+    import cold_read
+    got = cold_read.motion_part(slug)
+    return bool(got) and not cold_read.motion_passed(got[0])
+
+
 def basis(d):
     """saved with every review: the files it saw, the pictures in them, the verified facts under them, the rules it judged by"""
     import repair_round
@@ -80,7 +95,7 @@ def basis(d):
     spec = read(d / "carousel.json")
     known, used = fact_texts(d), set().union(*(cites(s) for s in spec.get("slides") or [] if isinstance(s, dict)), set())
     return {"files": repair_round.exported(d), "looks": looks_of(d, spec), "facts": {k: known[k] for k in sorted(used) if k in known},
-            "rules": RULES}
+            "cover": cover_id(d, spec), "rules": RULES}
 
 
 def files_of(d, rec):
@@ -226,13 +241,14 @@ def own_words(d, changed):
 
 
 def decide(slug):
-    """→ {"action", "why", "changed", "own", "pictures", "old", "open"}; own: changed slides that print the last look's own words"""
+    """→ {"action", "why", "changed", "own", "pictures", "old", "open", "clip"}; own: changed slides that print the last look's own words;
+    clip: only the cover's clip is new, and only the clip is looked at"""
     import cold_read
     d = ROOT / "studio/carousels" / slug
     old, state = read(d / "cold-read.json"), read(state_file(d))
 
-    def go(action, why, changed=(), pictures=(), open_=(), own=()):
-        return {"action": action, "why": why, "changed": sorted(changed), "own": sorted(own), "pictures": sorted(pictures), "old": old, "open": list(open_)}
+    def go(action, why, changed=(), pictures=(), open_=(), own=(), clip=False):
+        return {"clip": clip, "action": action, "why": why, "changed": sorted(changed), "own": sorted(own), "pictures": sorted(pictures), "old": old, "open": list(open_)}
     if os.environ.get("RM_PAID_FRESH") == "1":
         return go("full", "the request asks for the review again")
     if not old.get("export"):
@@ -247,6 +263,8 @@ def decide(slug):
     if got is None:
         return go("full", "the last review cannot be matched to these slides")
     changed, pictures = got
+    if not changed and clip_unseen(slug):
+        return go("changed", "the cover's clip has had no look of its own", {1}, clip=True)
     if not changed:
         return go("reuse", f"nothing changed since the review of {str(old.get('at'))[:16]}")
     desk = old.get("desk") if isinstance(old.get("desk"), dict) else {}
@@ -261,6 +279,10 @@ def decide(slug):
     if held:
         return go("hold", held, changed, pictures)
     ids = moved_facts(d, old)
+    spec = read(d / "carousel.json")
+    if changed == {1} and settled and not pictures and 1 not in on_facts(spec, ids) and old.get("cover") and old["cover"] == cover_id(d, spec) \
+            and clip_unseen(slug):
+        return go("changed", "only the cover's clip was set again; its words and picture passed", {1}, clip=True)
     own = own_words(d, changed - pictures - on_facts(read(d / "carousel.json"), ids))
     refused = {f.get("slide") for f in ((state.get("looks") or [{}])[-1].get("blocking") or [])}
     look = changed - own or changed & refused or changed                # somebody looks at the result, at what was wrong first

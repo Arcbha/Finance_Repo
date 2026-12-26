@@ -62,6 +62,8 @@ def motion_blockers(slug):
         review = str((json.loads((got[0] / "poster.json").read_text()).get("motion") or {}).get("review") or "")
     except (OSError, ValueError):
         review = ""
+    if review.lower().startswith("pass") and not cold_read.motion_passed(got[0]):
+        return ["cover loop review is of an earlier cut"]
     return [] if review.lower().startswith("pass") else [f"cover loop review is not PASS ({review[:80] or 'none'})"]
 
 

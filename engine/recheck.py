@@ -55,6 +55,9 @@ Verdict FAIL when a new picture shows a resting element.
 Key: "freshness": {{"elements": ["…"], "resting_hits": [{{"slide": 4, "element": "…", "instead": "one fresh angle"}}],
 "verdict": "PASS or FAIL", "why": "one sentence"}}"""
 
+CLIP = """The cover of an Instagram carousel was read and passed. Since then only its moving clip was set again: the words and the picture are the
+ones that passed. {seen}Judge the clip alone, and that every printed word stays whole and clear of what moves. Never judge what the words say."""
+
 DESK = """
 
 The DESK FINAL{pack}. You are the desk editor who knows the story. Judge {these} against the pack:
@@ -87,7 +90,7 @@ def number(name):
 def due(slug):
     """→ {"changed": [slides], "pictures": [slides], "old": the last review} when only the changes need a look (engine/post_state.py)"""
     got = post_state.decide(slug)
-    return {k: got[k] for k in ("changed", "own", "pictures", "old")} if got["action"] == "changed" else None
+    return {k: got[k] for k in ("changed", "own", "pictures", "old", "clip")} if got["action"] == "changed" else None
 
 
 def combined_hash(files):
@@ -174,6 +177,9 @@ def since(slug, job):
     d = ROOT / "studio/carousels" / slug
     row = repair_round.current(d).get("stages", {}).get("review") or {}
     done = "; ".join(post_state.fixed_since(d) or [str(x) for x in row.get("fixed") or []])[:900]
+    if not done and 1 in job["changed"] and 1 not in job["pictures"] and job["old"].get("cover") and \
+            job["old"]["cover"] == post_state.cover_id(d, load(d / "carousel.json")):       # no round changed it: the clip was set again (E-506)
+        done = "slide 1's clip, under the same words"
     return f"- changed since that review: {done}. It saw and passed the rest of these slides, " \
         f"{'the other pictures' if job['pictures'] else 'their pictures'} included: open that again only for a wrong figure, date or name, or for a line that misleads;\n" \
         if done else ""
@@ -229,10 +235,30 @@ def parts(slug, job, attached):
 
 
 def motion_open(slug):
-    """the loop has no passing look yet: it was refused, or set again under new words"""
-    got = cold_read.motion_part(slug)
-    review = str((load(got[0] / "poster.json").get("motion") or {}).get("review") or "") if got else "pass"
-    return not review.lower().startswith("pass")
+    """the loop has no passing look yet: it was refused, or set again since"""
+    return post_state.clip_unseen(slug)
+
+
+def clip_parts(slug, attached):
+    """the one short question when only the cover's clip is new: its strip and one frame at reading size, no story, no facts"""
+    d = ROOT / "studio/carousels" / slug
+    strip, frame = d / "cold-read/loop-strip.jpg", next(f for f in cold_read.frames(d) if int(f.stem) == 1)
+    text = cold_read.motion_part(slug)[1].split("PART 4 — the ", 1)[1].replace(" Add one more key to the same JSON object:", "\nReply with ONLY one JSON object:")
+    text = text.replace('"motion": {', '{"motion": {', 1) + "}"
+    if attached:
+        import small_review
+        if small_review.on(slug):
+            frame = small_review.small(frame, d / "cold-read", small_review.SLIDE_W)
+        text = text.replace(f"Read {strip.relative_to(ROOT)}:", '"Cover loop", attached, shows')
+    seen = '"Slide 1", attached, is one frame of it. ' if attached else f"Read {frame.relative_to(ROOT)}: one frame of it. "
+    return ((CLIP.format(seen=seen) + "\n\n" + text[0].upper() + text[1:], [("Slide 1", frame), ("Cover loop", strip)]),)
+
+
+def with_clip(old, new):
+    """the review as it stands, with the look at the clip"""
+    left = {"export", "reader", "at", "files", "looks", "facts", "rules", "cover"}
+    return {**{k: v for k, v in old.items() if k not in left}, "motion": new["motion"],
+            "recheck": {"slides": [1], "clip": True, "first": str(old.get("export"))[:16]}}
 
 
 def merged(old, new, job):
@@ -274,17 +300,17 @@ def ask(slug, job):
     import studio_role
     inline = getattr(cold_read, "inline", None)              # the pictures in the message, when that switch is in this engine and on
     attached = bool(inline and inline(slug))
-    turns = parts(slug, job, attached)
+    turns = clip_parts(slug, attached) if job.get("clip") else parts(slug, job, attached)
     files = [p for _, shown in turns for _, p in shown]
     if attached:
         body = {"messages": [{"text": t, "images": [{"label": a, "path": str(p.relative_to(ROOT))} for a, p in shown]} for t, shown in turns]}
         import small_review
-        if small_review.on(slug):
+        if small_review.on(slug) and not job.get("clip"):
             body["messages"] = small_review.shrink(body["messages"], ROOT / "studio/carousels" / slug / "cold-read")
         files = [ROOT / im["path"] for m in body["messages"] for im in m["images"]]
         brief = json.dumps(body, ensure_ascii=False)
     else:
-        brief = turns[0][0] + "\n\nWhat follows is only for AFTER that reading, which stays as you wrote it." + turns[1][0]
+        brief = turns[0][0] if job.get("clip") else turns[0][0] + "\n\nWhat follows is only for AFTER that reading, which stays as you wrote it." + turns[1][0]
 
     def send():
         got = studio_role.call_role_server("cold-reader", brief)
@@ -294,7 +320,13 @@ def ask(slug, job):
     return paid_calls.ask(ROOT / "studio/carousels" / slug, "recheck", "claude-sonnet", brief, send, files)
 
 
-def answer(reply):
+def answer(reply, clip=False):
+    if clip:
+        from json_mend import mend
+        got = mend((reply.get("results") or [reply.get("result", "")])[-1]) or {}
+        if not (isinstance(got.get("motion"), dict) and str(got["motion"].get("review") or "").strip()):
+            raise ValueError("the reviewer said nothing of the clip")
+        return {"motion": got["motion"]}
     if isinstance(reply.get("results"), list):               # one answer a message: the later one never rewrites the reading
         return cold_read.merge(reply["results"])
     return cold_read.parse(reply.get("result", ""))
@@ -319,7 +351,8 @@ def run(slug, job):
         return 4
     if not os.environ.get("RM_STUDIO_ROLE_SOCKET"):
         return cold_read.run(slug)
-    print(f"Second review: slide(s) {', '.join(map(str, job['changed']))} only; the first review stands for the rest")
+    print("Second review: the cover's clip only; the first review stands for every word" if job.get("clip") else
+          f"Second review: slide(s) {', '.join(map(str, job['changed']))} only; the first review stands for the rest")
     try:
         reply, key, reused = ask(slug, job)
     except RuntimeError as exc:                              # the provider said no, or this request already left in this run
@@ -327,14 +360,14 @@ def run(slug, job):
         note(slug, "failed", {}, isinstance(exc, paid_calls.Unresolved), error=str(exc))
         return 3
     try:
-        new = answer(reply)
+        new = answer(reply, bool(job.get("clip")))
     except ValueError:
         paid_calls.settle(d, [key], False)                   # unreadable: it may be asked again
         raise
-    paid_calls.settle(d, [key], bool(new.get("desk")))
-    for x in answered_beside(job["old"], new, job["changed"]):
+    paid_calls.settle(d, [key], bool(new.get("desk") or job.get("clip")))
+    for x in [] if job.get("clip") else answered_beside(job["old"], new, job["changed"]):
         print(x)
-    data, reader = merged(job["old"], new, job), reply.get("model", "claude")
+    data, reader = with_clip(job["old"], new) if job.get("clip") else merged(job["old"], new, job), reply.get("model", "claude")
     cold_read.standing_motion(slug, data)
     bad = judge(slug, data, reader, cold_read.save(slug, data, reader))
     note(slug, "failed" if bad else "done", reply, reused, problems=bad, outputs=[f"studio/carousels/{slug}/cold-read.json"])
