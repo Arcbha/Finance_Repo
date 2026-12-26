@@ -1,0 +1,61 @@
+diff --git a/engine/clear_copy.py b/engine/clear_copy.py
+index 3773a8d..4174ac2 100644
+--- a/engine/clear_copy.py
++++ b/engine/clear_copy.py
+@@ -407,6 +407,18 @@ def spans_twice(slides, pack):
+             for n, x in spans_elsewhere(slides, pack).items()}
+ 
+ 
++# a fact that rests on people nobody names, and the words by which a slide passes that on
++UNNAMED = re.compile(r"(?i)\b(?:(?:an?|one|two|three|four|five|several|some|multiple) (?:[\w-]+ ){0,2})?(?:person|people|sources?|officials?|bankers?|traders?|executives?) "
++                     r"(?:familiar with|aware of|close to|with (?:direct )?knowledge of|said|told|who (?:asked|declined|requested))\b")
++PASSED_ON = re.compile(r"(?i)\b(?:person|people|sources?|officials?|bankers?|traders?|executives?) (?:familiar|aware|close|with|say|said|told)|\b(?:reportedly|reports?|reported|according to|said to|is told|are told)\b")
++
++
++def unnamed(told, text):
++    """evening-2026-12-21-v5 slide 7: "The RBI plans to favour these VRR loans" is what one unnamed person said → [advice]"""
++    m = next((m for t in told if (m := UNNAMED.search(t))), None)
++    return [f"told as settled, but its fact is what “{m[0]}” says: pass that on in the line"] if m and not PASSED_ON.search(text) else []
++
++
+ def one(n, s, pack):
+     """one slide on its own: period of a % move, the cause and comparison its fact offers, its label"""
+     out, text = [], " ".join(lines(s))
+@@ -436,6 +448,7 @@ def one(n, s, pack):
+     import clause_check
+     told = [str(r.get(k) or "") for r in rows for k in ("text", *CONTEXT)]
+     out += clause_check.unbacked(plain, told) + clause_check.baseless(ls, told)
++    out += unnamed([str(r.get("text") or "") for r in rows], plain)
+     import settle_words
+     for r in s.get("rows") or [] if s.get("block") == "rows" else []:
+         if isinstance(r, dict) and settle_words.VAGUE.search(str(r.get("value") or "")):
+diff --git a/engine/test_a2_unnamed_source.py b/engine/test_a2_unnamed_source.py
+new file mode 100644
+index 0000000..256c4dc
+--- /dev/null
++++ b/engine/test_a2_unnamed_source.py
+@@ -0,0 +1,24 @@
++"""a fact that rests on unnamed people is passed on as their word (evening-2026-12-21-v5). Actual fact and slide words."""
++import sys
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++import clear_copy
++
++FACT = "The RBI plans to prioritise VRRs of varying maturities over other tools to manage upcoming CD redemptions, a person familiar with the central bank's thinking said."
++
++
++def said(body, fact=FACT):
++    s = {"heading": "RBI to favour repo loans of different durations", "dek": "Bank funding teams have certificates of deposit coming due.", "block": "para", "copy": [body], "cite": "F06"}
++    return [x for x in clear_copy.one(7, s, {"F06": {"id": "F06", "text": fact, "status": "OK"}}) if "told as settled" in x]
++
++
++def test_one_unnamed_person_is_not_told_as_settled():
++    assert "a person familiar with" in said("The RBI plans to favour these VRR loans over its other cash tools.")[0]
++
++
++def test_a_line_that_passes_it_on_and_a_named_source_stay_silent():
++    assert not said("A person familiar with the RBI’s thinking said it plans to use these loans first.")
++    assert not said("The RBI reportedly plans to favour these VRR loans.")
++    assert not said("The RBI plans to favour these VRR loans.", "The RBI plans to prioritise VRRs, Governor Sanjay Malhotra said.")
++    assert not said("Traders point to companies buying dollars.", "The rupee closed at 92.93 per dollar, down 0.1% from its previous close.")
