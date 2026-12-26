@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 1,
+  "ACCEPTED": 2,
   "ADAPTED": 1,
   "CLOSED": 79,
   "DEFERRED": 10,
   "REJECTED": 3,
   "REVIEWED": 5,
-  "SUBMITTED": 5,
+  "SUBMITTED": 4,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -4660,15 +4660,15 @@
    "title": "Right sentences the paid review wrote were refused by checks that misread them",
    "area": "engine/repair_round.py",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "ACCEPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ACCEPTED",
+   "reason": "In PR 773 (E-548)",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T13:23:39+00:00",
-   "updated_at": "2026-12-26T13:23:39+00:00",
+   "updated_at": "2026-12-26T15:04:04+00:00",
    "revision": 1,
    "key": "5f08ee12e26668d7",
    "files": {
@@ -4689,6 +4689,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T13:23:39+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "ACCEPTED",
+     "at": "2026-12-26T15:04:04+00:00",
+     "by": "account-1"
     }
    ]
   },
