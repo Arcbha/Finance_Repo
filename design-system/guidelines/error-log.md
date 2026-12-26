@@ -3774,3 +3774,10 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: midday-2026-12-26-v6 slide 7: "higher than the previous record of ₹1.76 lakh crore in 2025" was one word over and repeated slide 6; three paid answers, none accepted.
 - Rule: a figure the check names as told on another slide leaves "the previous record of …", where the sentence is whole without it. It stays everywhere else, and every check runs again.
 - Check: engine/test_told_and_kept.py (`slide_build.drop_told`).
+
+## E-570 · 2026-12-26 · Three looks were bought at a line the review had already written anew
+- Symptom: midday-2026-12-26-v6 (Jakson): each of three looks quoted "Cummins Power source". Each review wrote the table without that cell, and the engine printed the old one (29,057 Sonnet tokens).
+- Cause: the repair kept a table cell the new words left out (its own fix, in `repair.check_patch`). Nothing checked, before the next look, that the words a look had written were on the slide.
+- Rule: when two looks running could not follow a line, and it is still printed though the last one wrote that field without it, no further look is bought: the review stops free and names the line. Asked once is not enough, other words on the slide often answer it.
+- Measured on 42 saved looks whose slides are kept: it holds one, Jakson's last, and none that passed. Holding after the first question would have held four, two of which passed.
+- Check: engine/test_never_printed.py (`post_state.never_printed`).
