@@ -3603,6 +3603,12 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Left out of its patch: the same stop in the facts stage. It would reach the live midday and evening posts, and the margin is one statement (three refused, four and five finished).
 - Check: engine/test_thin_story.py.
 
+## E-540 · 2026-12-26 · Four well-known companies' results tables could not be read for the daily flow reel
+- Symptom: Reliance, Bharti Airtel, Varun Beverages and Pidilite never held, so the reel's company list ended in the first half of January.
+- Cause: excise duty printed inside both sales and costs (Screener takes it out of both); a sum of costs with no label; a total misread by one digit in the text layer. Found by Account 2 (A2-20261226-five-more-reel-companies-hold-once-the-filing-reader-follows), written again here.
+- Rule: every figure still has to equal Screener's. A total put together from the cost lines counts only when each line was read once and total income less that sum, with the share of associates, is the printed profit before tax. A reel on sales after excise duty says so in its source line. Goods read in one year only are never compared.
+- Left out: Titan. Its quarter holds a ₹671 crore fair-value gain and a ₹490 crore customs benefit, which a viewer would read as normal profit.
+- Check: engine/test_flow_tables.py.
 ## E-509 · 2026-12-26 · A usage limit was reported as "JSONDecodeError" and counted as a crash
 - Symptom: midday-2026-12-26-v7 stopped at its cover call with "Expecting value: line 1 column 1". Nothing had been answered: both Claude accounts were at their limit, and the post should have parked until the reset.
 - Cause: the role server runs `studio_role.py` as a script, and `creative_director` imports it a second time. The failure raised in that second copy is not the class the server catches, so its thread died and the build read an empty line.
@@ -3631,6 +3637,12 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: the dek's first sentence may not name only companies the headline does not (`cover_build.split_story`, read with the facts check before a picture is bought). On all saved covers it refuses this one alone.
 - Check: engine/test_split_story.py.
 
+## E-541 · 2026-12-26 · A reel said "profit fell" and hid the one-off charge that did it
+- Symptom: the IRCTC test reel (flow-2026-12-26-v2) passed every gate and the desk with "₹19.8 of every ₹100, down from ₹29.8". A ₹116 crore provision took ₹8.7 of those ₹10. The chart netted it against other income as "₹2.7 one-offs & other items". The figures also came from the standalone table under the word "consolidated" (₹1 crore apart). Never published.
+- Cause: one-offs were only a remainder, and the reader took the first table within its tolerance.
+- Rule: a one-off, or an unusual share of associates, of 5 % of the profit before tax or more moves the reel to look B, whose operating profit comes before it; a company look B does not fit is skipped. Last year's profit with such a one-off is not compared. A page headed as the other statement is never read.
+- Checked back: the published reels of 23 to 26 December compare operating profit or name a cost, so none is affected.
+- Check: engine/test_flow_tables.py.
 ## E-515 · 2026-12-26 · A fact told on two slides bought a second plan
 - Symptom: 8 of 33 saved first plans paid a second planner call (9,036 to 16,714 tokens) because one fact stood on two slides while another had none. Found and measured by Account 2 (A2-20261226-a-plan-that-uses-one-fact-twice-is-settled-by-code-and-the-s); this version is our own.
 - Rule: the later slide takes the untold confirmed fact nearest to what it said, and the slide words call writes its headline and dek from it (`editorial_coordinator.own_facts`). Only when nothing else is left for the planner, and never with a fact on hold. The old lines are refused if they come back.

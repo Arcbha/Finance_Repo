@@ -1,5 +1,5 @@
 {
- "about": "Exchange links to each company's results filing, by quarter and NSE symbol (engine/flow_filing.py reads the figures from them; a wrong link only fails the check). bseindia.com links were read and hold (2026-12-23); nseindia.com ones were found by search and are not yet read. Read and left out, because Screener's costs hold a one-off the filing shows apart: Trent, Nestlé India, Britannia. New quarter: add its links and run `python3 engine/flow_filing.py probe`.",
+ "about": "Exchange links to each company's results filing, by quarter and NSE symbol (engine/flow_filing.py reads the figures from them; a wrong link only fails the check). bseindia.com links were read and hold (2026-12-23); nseindia.com ones were found by search and are not yet read. Read and left out, because Screener's costs hold a one-off the filing shows apart: Trent, Nestlé India, Britannia. New quarter: add its links and run `python3 engine/flow_filing.py probe`. 26 Dec: titancompany.in's filing holds a ₹671 crore fair-value gain and a ₹490 crore customs benefit, so Titan is left out; pidilite.com and varunbeverages.com links are the companies' own copies of what they sent the exchanges.",
  "quarters": {
   "Sep 2026": {
    "ADANIENT": [
@@ -64,6 +64,18 @@
    ],
    "INDIGO": [
     "https://www.bseindia.com/xml-data/corpfiling/AttachHis/6898d04a-23b0-45d7-a70e-0645f44dafc9.pdf"
+   ],
+   "RELIANCE": [
+    "https://www.bseindia.com/xml-data/corpfiling/AttachHis/880087f6-7ecc-40a9-8cac-de48d4616b25.pdf"
+   ],
+   "BHARTIARTL": [
+    "https://nsearchives.nseindia.com/corporate/BHARTIARTL_05112026162023_FR.pdf"
+   ],
+   "VBL": [
+    "https://www.varunbeverages.com/wp-content/uploads/2026/10/1.-Outcome.pdf"
+   ],
+   "PIDILITIND": [
+    "https://www.pidilite.com/content/dam/pidilitecorporatewebsite/financial/quarterly-reports/fy-2026-27/q2/pil-resuts.pdf"
    ]
   }
  }
