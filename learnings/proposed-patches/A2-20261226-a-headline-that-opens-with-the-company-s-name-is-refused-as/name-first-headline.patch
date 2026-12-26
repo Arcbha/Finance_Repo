@@ -1,0 +1,36 @@
+diff --git a/engine/editorial.py b/engine/editorial.py
+index 9ad3a1436..0ff5bb327 100644
+--- a/engine/editorial.py
++++ b/engine/editorial.py
+@@ -152,10 +152,15 @@ def proper_nouns(lines):
+             words = re.findall(r"[A-Za-z][\w&'’.-]*", sent)
+             for w in words[1:]:
+                 if w[0].isupper() and w.lower() not in STARTERS:
+-                    names.add(w.strip(".’'"))
++                    names.add(_bare(w))
+     return names
+ 
+ 
++def _bare(word):
++    """a name without its possessive: "PhonePe’s" is PhonePe"""
++    return re.sub(r"['’]s$", "", word.strip(".’'"))
++
++
+ def has_anchor(headline, names, companies=()):
+     """a headline holds a fact a reader can check: a figure, a named company/index/place, or an acronym (US, RBI, GDP)"""
+     h = " ".join(str(headline).replace("*", "").split())
+@@ -165,9 +170,13 @@ def has_anchor(headline, names, companies=()):
+         return True
+     # "India-US" is two names; read whole it was none (plan of premarket-2026-12-23-v9, a paid correction, E-171)
+     for w in [p for t in re.findall(r"[A-Za-z][\w&'’.-]*", h) for p in (t, *t.split("-")[bool("-" not in t):])]:
+-        w = w.strip(".’'")
++        w = _bare(w)
+         if (len(w) >= 2 and w.isupper() and w not in ANCHOR_STOP) or (w in names and w.lower() not in STARTERS):
+             return True
++        # a capital inside a word is a name wherever it stands: "PhonePe’s fintech business reverses its net loss" was refused
++        # as naming nothing, because PhonePe opened the headline (cover call of evening-2026-12-24-v2)
++        if re.search(r"[a-z][A-Z]", w):
++            return True
+     return False
+ 
+ 

@@ -6,6 +6,7 @@
   "CLOSED": 61,
   "DEFERRED": 9,
   "REVIEWED": 10,
+  "SUBMITTED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2914,6 +2915,41 @@
      "status": "REVIEWED",
      "at": "2026-12-26T10:21:28+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-a-headline-that-opens-with-the-company-s-name-is-refused-as",
+   "title": "A headline that opens with the company's name is refused as naming nothing",
+   "area": "engine/editorial.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T11:36:19+00:00",
+   "updated_at": "2026-12-26T11:36:19+00:00",
+   "revision": 1,
+   "key": "a3f65c58aea676e1",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-a-headline-that-opens-with-the-company-s-name-is-refused-as/test_named_headline.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-a-headline-that-opens-with-the-company-s-name-is-refused-as/name-first-headline.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-a-headline-that-opens-with-the-company-s-name-is-refused-as/saved_headlines.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T11:36:19+00:00",
+     "by": "account-2"
     }
    ]
   },
