@@ -1343,7 +1343,8 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
     if not todo:            # words written under older checks: the redo finds them finished and the copy stage refuses them, for ever (E-135)
         ours = [n for n in open_slides(spec, nums, overwrite=True)
                 if spec["slides"][n - 1].get("builtBy") == "slide_build"]          # merge keeps the planner's locked heading and dek
-        named = [] if any((folder(slug) / "out").glob("*.png")) else claims.described_once(spec)       # nothing drawn yet: free (E-435)
+        drawn = any((folder(slug) / "out").glob("*.png"))              # nothing drawn yet: free on every slide (E-435, E-436)
+        named = [] if drawn else claims.described_once(spec) + [x for s in spec["slides"][1:] for x in claims.companys_own(s)]
         if done := named + (put_right(slug, spec, ours, pack, allowed) or []):          # what code can put right costs no call (E-318)
             print("\n".join(f"put right by code: {x}" for x in done))
             save(slug, spec)
