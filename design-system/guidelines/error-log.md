@@ -3309,6 +3309,16 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: the card also gives the figures of those first 104 builds, the same ones every time.
 - Check: engine/test_replay_history.py.
 
+## E-528 · 2026-12-26 · "Rupee rises to 92.41" passed beside a rupee that fell to it
+- Symptom: `clause_check.opposite` (E-522) skipped every direction word before "to", so a price told by its new level was never held. No saved post had it wrong. Found by Account 2.
+- Rule: only "up to", "down to", "higher to" and "lower to" are no direction.
+- Check: engine/test_clause_check.py.
+
+## E-529 · 2026-12-26 · One unnamed person's word was told as a settled plan
+- Symptom: evening-2026-12-21-v5 slide 7: "The RBI plans to favour these VRR loans", which "a person familiar with the central bank's thinking said". The desk asked for the attribution on the latest look only. Found by Account 2.
+- Rule: a slide whose fact rests on unnamed people says so, or "reportedly". Advice while the words are written, asked once.
+- Check: engine/test_clause_check.py.
+
 ## E-402 · 2026-12-26 · The reader and the desk asked for opposite things
 - Symptom: on slide 4 of postmarket-2026-12-16-v2 the reader stopped at "Oil and US bond yields rebounded", code dropped the line, the desk asked for it back, and the next look began again: seven attempts. The review's "Its price falls when yields rise" was refused as no explanation of a yield, though the reader had asked for exactly that.
 - Rule: a point the desk once refused the slide for lacking is never dropped for failing the reader; the review's new wording of it is printed. A yield is explained by what it does to the price in the order "price falls when yields rise"; the bare "Yields rise when prices fall" is not enough.

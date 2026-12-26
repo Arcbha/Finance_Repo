@@ -4,6 +4,7 @@ so a fact that says "fell" of the price and "rally" of its reason let both "rose
     opposite(text, refs)   the line goes up where its fact, at the same figure, goes down: refused
     promised(text, refs)   "will" beside a figure its fact only expects: refused
     unbacked(text, refs)   "will" no fact says of the same thing: advice
+    unnamed(text, refs)    the word of people nobody names, told as settled: advice
     baseless(lines, refs)  a move whose base the fact gives and the slide leaves out: advice, asked once, stops nothing
     cover_base(slides, refs)  the same for the cover's own move, which a later slide has to answer
 
@@ -15,7 +16,8 @@ from meaning_words import MINUS, PLUS, UNSURE, VALUES, money
 NUM = r"\d[\d,]*(?:\.\d+)?"
 UP = r"rose|risen|rises?|rising|gain(?:s|ed|ing)?|jump(?:s|ed|ing)?|climb(?:s|ed|ing)?|surg(?:es?|ed|ing)|advanc(?:es?|ed|ing)|rall(?:ies|ied)|increas(?:es?|ed|ing)|grew|grows?|grown|soar(?:s|ed)?|up|higher|above"
 DOWN = r"fell|falls?|fallen|falling|los(?:t|es?|ing)|drop(?:s|ped|ping)?|declin(?:es?|ed|ing)|slid(?:es?)?|slip(?:s|ped)?|slump(?:s|ed)?|plung(?:es?|ed)|decreas(?:es?|ed|ing)|tumbl(?:es?|ed)|sank|sinks?|shed|dip(?:s|ped)?|down|lower|below|(?:downside gap|gap[- ]down)|loss(?:es)?(?= of)"
-WAY = {"up": re.compile(rf"(?i)(?<![\w-])(?:{UP})(?![\w-])(?! to\b)"), "down": re.compile(rf"(?i)(?<![\w-])(?:{DOWN})(?![\w-])(?! to\b)")}
+STEADY = r"(?!(?<=up) to\b|(?<=down) to\b|(?<=higher) to\b|(?<=lower) to\b)"          # "up to 1%" is a limit; "rises to 92.41" goes up (E-528)
+WAY = {k: re.compile(rf"(?i)(?<![\w-])(?:{x})(?![\w-]){STEADY}") for k, x in (("up", UP), ("down", DOWN))}
 SENTENCE = re.compile(r"(?<=[.!?;])\s+|\n")
 CLAUSE = re.compile(r",\s(?!\d{3})|\s(?:and|but|while|whereas|after|before|as|when|because|though|although|despite|versus|vs\.?|amid|against|compared with)\s", re.I)
 NOT_SAID = re.compile(r"(?i)\b(?:not|no|never|without|whether|if|unless|cannot|usually)\b|n't\b|\?")
@@ -102,6 +104,17 @@ def unbacked(text, refs):
         if m and "?" not in sent and not ASKED.search(sent[:m.start()]) and not READ.match(m[0]) and not any(len(subject(sent) & subject(s)) >= 2 for s in told):
             return [f"“{m[0]}” is told as certain and its fact does not say so: say could, may or is expected to"]
     return []
+
+
+UNNAMED = re.compile(r"(?i)\b(?:(?:an?|one|two|three|four|several|some|many) )?(?:[a-z]+ )?(?:(?:person|people|sources?|officials?|bankers?|executives?) (?:familiar with|aware of|close to|with (?:direct )?knowledge of)"
+                     r"|(?:people|sources|officials|bankers|executives) (?:said|told|who (?:asked|declined))|(?:an?|one) (?:person|source|official|banker|executive) (?:said|told|who (?:asked|declined)))\b")
+ATTRIBUTED = re.compile(r"(?i)\b(?:reported(?:ly)?|reports?|according to|said to|(?:person|people|sources?|officials?|bankers?|executives?)\b[^.;]{0,60}?\b(?:says?|said|told))\b")
+
+
+def unnamed(text, refs):
+    """what people nobody names have said, told as settled (E-529): advice"""
+    m = next((m for r in refs if (m := UNNAMED.search(plain(r)))), None)
+    return [f"told as settled, while its fact rests on “{m[0].strip()}”: say that it is reported, or who said it"] if m and not ATTRIBUTED.search(plain(text)) else []
 
 
 # the base in a fact's own words, and which span it measures: a weekly comparison is no base for a daily move

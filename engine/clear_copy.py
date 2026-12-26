@@ -435,7 +435,7 @@ def one(n, s, pack):
         out.append(f"kicker “{k}” belongs to another story: name this slide's own")
     import clause_check
     told = [str(r.get(k) or "") for r in rows for k in ("text", *CONTEXT)]
-    out += clause_check.unbacked(plain, told) + clause_check.baseless(ls, told)
+    out += clause_check.unbacked(plain, told) + clause_check.baseless(ls, told) + clause_check.unnamed(plain, [str(r.get("text") or "") for r in rows])
     import settle_words
     for r in s.get("rows") or [] if s.get("block") == "rows" else []:
         if isinstance(r, dict) and settle_words.VAGUE.search(str(r.get("value") or "")):
