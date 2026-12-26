@@ -21,6 +21,15 @@
    "key": "cc6c4db35d1aa976",
    "reason": "E-535, corrected so that a refused cut on unchanged slides is not paid for twice",
    "finding_commit": "622291781070f36a345ba49e983c1cb9ee839b25"
+  },
+  {
+   "at": "2026-12-26T12:02:27+00:00",
+   "status": "IMPLEMENTED",
+   "key": "cc6c4db35d1aa976",
+   "reason": "E-535, corrected so that a refused cut on unchanged slides is not paid for twice",
+   "finding_commit": "363a9014ad1aa05f94314f74bb42c83d8e64c5fa",
+   "pr": "768",
+   "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured"
   }
  ]
 }
