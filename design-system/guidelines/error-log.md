@@ -3936,3 +3936,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: `rehearse.same_machine` renders the post once to give the saved look this container's file hashes. It rendered the edited slides, so they counted as the ones the look had seen.
 - Rule: that render uses the files as they stood at the last saved look; the edits come back before the first stage.
 - Check: engine/test_rehearse_redo.py.
+
+## E-585 · 2026-12-27 · A free cover movement that had passed was thrown away with the next redo
+- Symptom: evening-2026-12-26-v2, cover words changed after the review passed the bangle's free loop. The free rehearsal of "render,loop" put the refused bought clip back and ended with a still cover.
+- Cause: `still_cover.forget` clears the old state when a new loop is asked for. It kept the free loop only when refusals were noted, and a passed loop has none.
+- Rule: a cover on its free loop stays on it, as long as code can still move the subject.
+- Check: engine/test_afloat.py.
