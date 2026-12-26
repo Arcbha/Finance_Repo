@@ -16,6 +16,13 @@
    "finding_commit": "97bbbdd13c5af8d8f4a93ab4fd6e7073456dbc6b",
    "overlap": "fact_pack/slide_build/repair_round under active change (PRs 683 and later)",
    "revisit": "2026-12-27"
+  },
+  {
+   "at": "2026-12-26T15:04:21+00:00",
+   "status": "REVIEWED",
+   "key": "fe61f430c04bfd05",
+   "reason": "Sent to the thread: Optimise Sol, Sonnet and Opus usage",
+   "finding_commit": "6a77850a58c9dbaf7d9cc0045f74c52825c0cdf9"
   }
  ]
 }
