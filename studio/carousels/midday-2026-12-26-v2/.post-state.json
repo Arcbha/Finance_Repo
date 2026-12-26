@@ -54,10 +54,39 @@
     "07.png": "3bf1f88ff389750dec29eca3e630becbc43230f21f4c0b707ca0036864f91444",
     "08.png": "464274df5e50620cea8f14156b0645d9d5b62d2454d5c489e0791676b65067a8"
    }
+  },
+  {
+   "at": "2026-12-26T08:18:31+00:00",
+   "req": "build-20261226-115601-midday-2026-12-26-v2",
+   "attempt": "51920039943.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: dek rewritten in the review's own words",
+    "slide 3: copy rewritten in the review's own words",
+    "slide 4: rows rewritten in the review's own words",
+    "slide 5: dek, copy rewritten in the review's own words",
+    "slide 6: dek, rows rewritten in the review's own words",
+    "slide 7: dek rewritten in the review's own words",
+    "slide 8: dek rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "48e75e2d2d2ad6878596ab8ff5bc4f1bb6ce213a7eeb945e1126a6687d1287f0",
+    "02.png": "39444f1b5be9a81f58ecf285e8b602dab002de4e14bd85b92b9446d8019c55bd",
+    "03.png": "e9b1c4e006f4582b6cfb82932b56305276da81b5bd816725530bb6be7a6e16b7",
+    "04.png": "fb9c03baf0d3df59e0802b4b980272944c2ee8f8d04cc13af3d5f85f8ae54774",
+    "05.png": "3d9dbad745e79449e576f279cd8d661f25c8d970d7187616c24f8119232d1b65",
+    "06.png": "b9a5f25967ec3d860322d020eb938e192f464e681fa6ead1fa97415ddee8449a",
+    "07.png": "81bcb5fe565f58ee0b495c3f778f10fbf8de09e838b412afd730d673e573d054",
+    "08.png": "1f7ffd0426f6fd74870f57d2528a49d2dbbe61d293bde814c238daba10254eb9"
+   }
   }
  ],
  "counts": {
-  "full": 1
+  "full": 1,
+  "repair": 1,
+  "changed": 1
  },
  "decisions": [
   {
@@ -67,6 +96,35 @@
    "action": "full",
    "why": "first review of this post",
    "slides": []
+  },
+  {
+   "at": "2026-12-26T08:17:19+00:00",
+   "req": "build-20261226-115601-midday-2026-12-26-v2",
+   "attempt": "51920039943.1",
+   "action": "repair",
+   "why": "slides 1 changed, but 3 finding(s) of the last look are still open",
+   "slides": [
+    1
+   ]
+  },
+  {
+   "at": "2026-12-26T08:18:31+00:00",
+   "req": "build-20261226-115601-midday-2026-12-26-v2",
+   "attempt": "51920039943.1",
+   "action": "changed",
+   "why": "slides 1, 2, 3, 4, 5, 6, 7, 8 changed since the last look; 2, 3, 4, 5, 6, 7, 8 in its own words",
+   "slides": [
+    1
+   ],
+   "own": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
   }
  ],
  "looks": [
@@ -104,6 +162,27 @@
      "what": "desk: Say the 100% is of face value, so nobody reads it as all profit."
     }
    ]
+  },
+  {
+   "at": "2026-12-26T08:19:17+00:00",
+   "req": "build-20261226-115601-midday-2026-12-26-v2",
+   "attempt": "51920039943.1",
+   "action": "changed",
+   "slides": [
+    1
+   ],
+   "engine": "3a6599f3b680",
+   "files": {
+    "01.mp4": "48e75e2d2d2ad6878596ab8ff5bc4f1bb6ce213a7eeb945e1126a6687d1287f0",
+    "02.png": "39444f1b5be9a81f58ecf285e8b602dab002de4e14bd85b92b9446d8019c55bd",
+    "03.png": "e9b1c4e006f4582b6cfb82932b56305276da81b5bd816725530bb6be7a6e16b7",
+    "04.png": "fb9c03baf0d3df59e0802b4b980272944c2ee8f8d04cc13af3d5f85f8ae54774",
+    "05.png": "3d9dbad745e79449e576f279cd8d661f25c8d970d7187616c24f8119232d1b65",
+    "06.png": "b9a5f25967ec3d860322d020eb938e192f464e681fa6ead1fa97415ddee8449a",
+    "07.png": "81bcb5fe565f58ee0b495c3f778f10fbf8de09e838b412afd730d673e573d054",
+    "08.png": "1f7ffd0426f6fd74870f57d2528a49d2dbbe61d293bde814c238daba10254eb9"
+   },
+   "blocking": []
   }
  ]
 }

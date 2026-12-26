@@ -1,44 +1,52 @@
 {
-  "id": "midday-2026-12-26-v2",
-  "started": "2026-12-26T03:53:58Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-26T03:53:58Z",
-      "note": "/midday 2026-12-26"
-    }
+ "id": "midday-2026-12-26-v2",
+ "started": "2026-12-26T03:53:58Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-26T03:53:58Z",
+   "note": "/midday 2026-12-26"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-26T08:20:19Z",
+   "note": "controller"
+  }
+ ],
+ "command": "/midday 2026-12-26",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-26T08:20:19Z",
+ "branch": "main",
+ "where": "github",
+ "cost": {
+  "session_pct": 2.0,
+  "weekly_pct": 0.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/midday 2026-12-26",
-  "pipeline": "carousel",
-  "status": "open",
-  "stage": "start",
-  "updated": "2026-12-26T03:53:58Z",
-  "branch": "main",
-  "where": "github",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 2.0,
     "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 2.0,
-        "weekly_pct": 0.0,
-        "minutes": 2.3
-      }
-    },
-    "tokens": {
-      "input": 8,
-      "output": 16903,
-      "cache_read": 649,
-      "cache_write": 44209,
-      "total": 61769
-    },
-    "minutes": 2.3,
-    "failovers": 0,
-    "finished": "2026-12-26T05:53:33+00:00",
-    "kind": "midday"
-  }
+    "minutes": 2.3
+   }
+  },
+  "tokens": {
+   "input": 8,
+   "output": 16903,
+   "cache_read": 649,
+   "cache_write": 44209,
+   "total": 61769
+  },
+  "minutes": 2.3,
+  "failovers": 0,
+  "finished": "2026-12-26T05:53:33+00:00",
+  "kind": "midday"
+ },
+ "publish": "ready",
+ "issues": [],
+ "reader_question": ""
 }

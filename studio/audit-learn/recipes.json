@@ -11183,6 +11183,24 @@
      "to": "The chairman slowly rocks his shoulders and head side to side without pause whil"
     }
    ]
+  },
+  {
+   "post": "midday-2026-12-26-v2-cover",
+   "kind": "loop",
+   "at": "2026-12-26T08:16:06Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "motion.cut",
+     "from": "2",
+     "to": null
+    },
+    {
+     "path": "motion.refusals[0]",
+     "from": "the action was too small to see on a phone",
+     "to": null
+    }
+   ]
   }
  ],
  "Writing": [

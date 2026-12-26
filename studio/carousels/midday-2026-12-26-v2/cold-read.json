@@ -1,66 +1,36 @@
 {
-  "export": "87c5e593e6986b146bcd66f611ecf198cdc5bf196ae241771dbe4401b66ca362",
+  "export": "6a694377078cf1ffd74ee43bed932b7917327f0cbcf06ac0ddbb733db1b770ef",
   "reader": "sonnet",
-  "at": "2026-12-26T05:53:36+00:00",
-  "what": "Indian Oil (₹3 a share, record date 30 December), Rail Vikas Nigam (Re 1, 31 December) and IRCON (₹2, 31 December) have set dividend record dates, and IRCTC's board meets on 28 December to decide on a dividend.",
-  "why": "The slides do not explain why these companies are paying or considering dividends; they only give the amounts, dates and recent share price moves.",
-  "soWhat": "To get one of these dividends I need the shares in my account by the record date, which means buying before that day, while remembering that share prices can fall regardless of the payout.",
-  "confusions": [
-    {
-      "slide": 2,
-      "line": "Only its shareholders who qualify get the cash.",
-      "why": "The slide does not say what makes a shareholder qualify, and 'record date' is named below without being tied to that rule. I had to connect it back to slide 1."
-    },
-    {
-      "slide": 3,
-      "line": "Rail Vikas share buyers can qualify for Re 1 per share",
-      "why": "It does not say how or by when a buyer qualifies. 'Record date' is given, but this slide never says whether buying on that day is enough."
-    },
-    {
-      "slide": 4,
-      "line": "Share face value ₹2 per share a 100% payout",
-      "why": "'Face value' is never explained, and '100% payout' does not say 100% of what. It could be read as the company paying out all its profit or returning the whole share price."
-    },
-    {
-      "slide": 5,
-      "line": "Indian Oil Corporation share buyers had a market price of ₹146.70 per share at Thursday's close.",
-      "why": "'Share buyers had a market price' is awkward, and I had to work out that it just means the shares closed at ₹146.70."
-    },
-    {
-      "slide": 5,
-      "line": "That was up 0.48% from its previous close on BSE on Thursday, 24 December 2026.",
-      "why": "It reads as if 24 December could be the date of the previous close rather than the date of the ₹146.70 close."
-    },
-    {
-      "slide": 6,
-      "line": "The dividend is separate from the price loss for owners of Rail Vikas shares.",
-      "why": "'The price loss' appears before any fall has been described in the body, and I had to guess why it is being set against the dividend."
-    },
-    {
-      "slide": 7,
-      "line": "The railway caterer's board meets on 28 December for a FY27 payout.",
-      "why": "'Meets for a payout' does not clearly say whether a payout is being considered or already agreed, and I needed the headline to read it. 'FY27' is not explained."
-    }
-  ],
-  "repeats": [
-    {
-      "slides": [
-        6,
-        6
-      ],
-      "figure": "2.34% and 46.89%",
-      "why": "The row labels 'Two-week decline' and 'One-year decline' are restated by 'down over two weeks' and 'down from a year earlier'."
-    },
-    {
-      "slides": [
-        7,
-        8
-      ],
-      "figure": "IRCTC dividend decision pending",
-      "why": "Slide 8 says again that the decision is still awaited, with nothing new."
-    }
-  ],
-  "score": 3,
+  "at": "2026-12-26T08:19:01+00:00",
+  "what": "Indian Oil Corporation has announced a ₹3 per share dividend, and the shares must be in your account by 30 December to get it.",
+  "why": "The slides give no reason for the payout itself; they only explain that the company set 30 December as the record date and pays those who are shareholders then.",
+  "soWhat": "If I want the ₹3 per share, I need to buy before 30 December so the shares are in my account by that day.",
+  "score": 5,
+  "confusions": [],
+  "repeats": [],
+  "desk": {
+    "rule": "I checked figure clarity hardest; slide 4's “100% payout” omits that it means 100% of face value.",
+    "slide3": "A woman tips the brass pot holding one coin beside railway tracks, above text that reads in full.",
+    "figures": [
+      {
+        "slide": 1,
+        "figure": "₹3",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 1,
+        "figure": "30 December",
+        "fact": "F01",
+        "ok": true
+      }
+    ],
+    "fixes": [],
+    "clearer": [],
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Slide 1 matches F01, and the other slides show no wrong figure, date, name or misleading line."
+  },
   "freshness": {
     "elements": [
       "headline top-left over art at the foot",
@@ -80,83 +50,33 @@
     "verdict": "PASS",
     "why": "The measured pairs share only the standard photo-band layout, and no resting element appears."
   },
-  "desk": {
-    "figures": [],
-    "fixes": [
-      {
-        "slide": 4,
-        "change": "Say the 100% is of face value, so nobody reads it as all profit.",
-        "set": {
-          "body": [
-            "{\"name\": \"Interim dividend\", \"value\": \"₹2 per share\"}",
-            "{\"name\": \"Share face value\", \"value\": \"₹2 per share\", \"change\": \"100% of face value\"}",
-            "{\"name\": \"Record date\", \"value\": \"Thursday, 31 December 2026\"}"
-          ]
-        }
-      }
+  "motion": {
+    "review": "pass: The golden stream pours into the pot; the nozzle also bobs slightly, briefly crowding “cutoff”, which stays readable."
+  },
+  "recheck": {
+    "slides": [
+      1
     ],
-    "clearer": [
-      {
-        "slide": 2,
-        "set": {
-          "dek": "The oil and gas company announced ₹3 per share. Only its shareholders on the record date get the cash."
-        }
-      },
-      {
-        "slide": 3,
-        "set": {
-          "body": [
-            "The FY27 payout needs shares in your account by the record date, Thursday, 31 December 2026."
-          ]
-        }
-      },
-      {
-        "slide": 5,
-        "set": {
-          "dek": "Indian Oil Corporation share buyers saw it close at ₹146.70 per share on 24 December.",
-          "body": [
-            "That BSE close on Thursday was 0.48% higher than the previous close."
-          ]
-        }
-      },
-      {
-        "slide": 6,
-        "set": {
-          "dek": "Owners of Rail Vikas shares have seen the price fall. The dividend is separate.",
-          "body": [
-            "{\"name\": \"Two-week decline\", \"value\": \"2.34%\", \"change\": \"share price fell\"}",
-            "{\"name\": \"One-year decline\", \"value\": \"46.89%\", \"change\": \"share price fell\"}"
-          ]
-        }
-      },
-      {
-        "slide": 7,
-        "set": {
-          "dek": "The railway caterer's board meets on 28 December to consider a FY27 dividend."
-        }
-      },
-      {
-        "slide": 8,
-        "set": {
-          "dek": "Owners of Indian Railway Catering and Tourism Corporation shares can watch the 28 December meeting."
-        }
-      }
+    "own": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
     ],
-    "slide3": "A woman tips the brass pot holding one coin beside railway tracks, above text that reads in full.",
-    "rule": "I checked figure clarity hardest; slide 4's “100% payout” omits that it means 100% of face value.",
-    "voice": "PASS",
-    "verdict": "FIX",
-    "why": "Figures and dates match the pack, but slide 4's payout label could mislead a first-time investor."
+    "first": "87c5e593e6986b14"
   },
   "files": {
-    "01.png": "6b1377483a6af1cb653ebd8c5b99166d34f8ca8ef1a53760a6e8c21367a2c06f",
-    "02.png": "c73d2fa3f61dda3a6845980d8f957f8901bdb134543a9ca988e75415230641fa",
-    "03.png": "c01f694f163ef639d7081c3ca3fd2b5986af8bff14555737d59e477bfe0de45a",
-    "04.png": "5c98aa712c588a28e403cc7bca6890d23c849f83c76959ecae8f0565fc8d9ae8",
-    "05.png": "7da5334706e436920f2f2cd38b21c89b43f89eac22bf8722c67e3fca2167738c",
-    "06.png": "a9ff7c62a57c5c9ceec1279846d1245bb8ed629d76af4d175346551b30158b1a",
-    "07.png": "3bf1f88ff389750dec29eca3e630becbc43230f21f4c0b707ca0036864f91444",
-    "08.png": "464274df5e50620cea8f14156b0645d9d5b62d2454d5c489e0791676b65067a8"
+    "01.mp4": "48e75e2d2d2ad6878596ab8ff5bc4f1bb6ce213a7eeb945e1126a6687d1287f0",
+    "02.png": "39444f1b5be9a81f58ecf285e8b602dab002de4e14bd85b92b9446d8019c55bd",
+    "03.png": "e9b1c4e006f4582b6cfb82932b56305276da81b5bd816725530bb6be7a6e16b7",
+    "04.png": "fb9c03baf0d3df59e0802b4b980272944c2ee8f8d04cc13af3d5f85f8ae54774",
+    "05.png": "3d9dbad745e79449e576f279cd8d661f25c8d970d7187616c24f8119232d1b65",
+    "06.png": "b9a5f25967ec3d860322d020eb938e192f464e681fa6ead1fa97415ddee8449a",
+    "07.png": "81bcb5fe565f58ee0b495c3f778f10fbf8de09e838b412afd730d673e573d054",
+    "08.png": "1f7ffd0426f6fd74870f57d2528a49d2dbbe61d293bde814c238daba10254eb9"
   },
   "looks": {
     "1": "ac8d8342bbb2362d",

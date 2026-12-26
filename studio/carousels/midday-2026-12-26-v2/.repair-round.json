@@ -1,110 +1,25 @@
 {
- "at": "2026-12-26T05:55:24+00:00",
- "req": "build-20261226-094002-midday-2026-12-26-v2",
- "attempt": "51903589133.1",
- "asked": true,
+ "at": "2026-12-26T08:18:31+00:00",
+ "req": "build-20261226-115601-midday-2026-12-26-v2",
+ "attempt": "51920039943.1",
+ "asked": false,
  "stages": {
-  "loop": {
-   "status": "done",
-   "fixed": [],
-   "left": [
-    {
-     "owner": "animation",
-     "slide": 1,
-     "what": "the action was too small to see on a phone [cover put back:   review studio/posters/midday-2026-12-26-v2-cover/loop-strip.jpg at phone size: is it the named action — \"The broad golden sheet pours steadily from the giant nozzle down into the brass pot in one sm]",
-     "drop": []
-    }
-   ],
-   "asked": false,
-   "retry": false,
-   "seen": {
-    "01.png": "6b1377483a6af1cb653ebd8c5b99166d34f8ca8ef1a53760a6e8c21367a2c06f",
-    "02.png": "c73d2fa3f61dda3a6845980d8f957f8901bdb134543a9ca988e75415230641fa",
-    "03.png": "c01f694f163ef639d7081c3ca3fd2b5986af8bff14555737d59e477bfe0de45a",
-    "04.png": "5c98aa712c588a28e403cc7bca6890d23c849f83c76959ecae8f0565fc8d9ae8",
-    "05.png": "7da5334706e436920f2f2cd38b21c89b43f89eac22bf8722c67e3fca2167738c",
-    "06.png": "a9ff7c62a57c5c9ceec1279846d1245bb8ed629d76af4d175346551b30158b1a",
-    "07.png": "3bf1f88ff389750dec29eca3e630becbc43230f21f4c0b707ca0036864f91444",
-    "08.png": "464274df5e50620cea8f14156b0645d9d5b62d2454d5c489e0791676b65067a8"
-   },
-   "pictures": [],
-   "clips_refused": "the action was too small to see on a phone"
-  },
   "review": {
    "status": "done",
-   "fixed": [],
-   "left": [
-    {
-     "owner": "engine",
-     "slide": null,
-     "what": "the repair was taken back, it opened: ✗ Follow visible; ✗ Follow slide",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 2,
-     "what": "reader: “Only its shareholders who qualify get the cash.” — The slide does not say what makes a shareholder qualify, and 'record date' is named below without being tied to that rule. I had to connect it back to slide 1.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 3,
-     "what": "reader: “Rail Vikas share buyers can qualify for Re 1 per share” — It does not say how or by when a buyer qualifies. 'Record date' is given, but this slide never says whether buying on that day is enough.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 4,
-     "what": "reader: “Share face value ₹2 per share a 100% payout” — 'Face value' is never explained, and '100% payout' does not say 100% of what. It could be read as the company paying out all its profit or returning the whole share price.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 5,
-     "what": "reader: “Indian Oil Corporation share buyers had a market price of ₹146.70 per share at Thursday's close.” — 'Share buyers had a market price' is awkward, and I had to work out that it just means the shares closed at ₹146.70.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 5,
-     "what": "reader: “That was up 0.48% from its previous close on BSE on Thursday, 24 December 2026.” — It reads as if 24 December could be the date of the previous close rather than the date of the ₹146.70 close.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 6,
-     "what": "reader: “The dividend is separate from the price loss for owners of Rail Vikas shares.” — 'The price loss' appears before any fall has been described in the body, and I had to guess why it is being set against the dividend.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 7,
-     "what": "reader: “The railway caterer's board meets on 28 December for a FY27 payout.” — 'Meets for a payout' does not clearly say whether a payout is being considered or already agreed, and I needed the headline to read it. 'FY27' is not explained.",
-     "drop": []
-    },
-    {
-     "owner": "plan",
-     "slide": null,
-     "what": "2.34% and 46.89% is told twice (slides [6, 6]): remove it here and say something new from the slide's facts",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 8,
-     "what": "the closing promises what slide 7 already told (IRCTC dividend decision pending): promise what the reader can look out for next, from the slide's facts, and keep The Rupee Magazine in the heading",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 4,
-     "what": "desk: Say the 100% is of face value, so nobody reads it as all profit.",
-     "drop": []
-    }
+   "fixed": [
+    "slide 2: dek rewritten in the review's own words",
+    "slide 3: copy rewritten in the review's own words",
+    "slide 4: rows rewritten in the review's own words",
+    "slide 5: dek, copy rewritten in the review's own words",
+    "slide 6: dek, rows rewritten in the review's own words",
+    "slide 7: dek rewritten in the review's own words",
+    "slide 8: dek rewritten in the review's own words"
    ],
-   "asked": true,
-   "retry": false,
+   "left": [],
+   "asked": false,
+   "retry": true,
    "seen": {
-    "01.png": "6b1377483a6af1cb653ebd8c5b99166d34f8ca8ef1a53760a6e8c21367a2c06f",
+    "01.mp4": "48e75e2d2d2ad6878596ab8ff5bc4f1bb6ce213a7eeb945e1126a6687d1287f0",
     "02.png": "c73d2fa3f61dda3a6845980d8f957f8901bdb134543a9ca988e75415230641fa",
     "03.png": "c01f694f163ef639d7081c3ca3fd2b5986af8bff14555737d59e477bfe0de45a",
     "04.png": "5c98aa712c588a28e403cc7bca6890d23c849f83c76959ecae8f0565fc8d9ae8",
@@ -116,7 +31,5 @@
    "pictures": []
   }
  },
- "bought": [
-  "clip"
- ]
+ "bought": []
 }
