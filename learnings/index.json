@@ -2,10 +2,9 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 7,
-  "ADAPTED": 1,
   "CLOSED": 61,
   "DEFERRED": 9,
-  "IMPLEMENTED": 1,
+  "IMPLEMENTED": 2,
   "REVIEWED": 8,
   "SUBMITTED": 8,
   "WITHDRAWN": 1
@@ -3171,15 +3170,17 @@
    "title": "A plan that uses one fact twice is settled by code and the slide words call",
    "area": "engine/editorial_coordinator.py, engine/slide_build.py",
    "priority": "P1",
-   "status": "ADAPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ADAPTED",
    "reason": "Own version in PR 765, E-515, without the date-in-one-line part",
-   "prs": [],
+   "prs": [
+    765
+   ],
    "outcome": null,
    "related": "A1-20261226-settle-a-plan-that-uses-one-fact-twice-and-leaves-another-ou",
    "submitted_at": "2026-12-26T08:53:56+00:00",
-   "updated_at": "2026-12-26T10:39:25+00:00",
+   "updated_at": "2026-12-26T11:44:01+00:00",
    "revision": 2,
    "key": "1c4814079c5dfd2b",
    "files": {
@@ -3214,6 +3215,11 @@
     {
      "status": "ADAPTED",
      "at": "2026-12-26T10:39:25+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T11:44:01+00:00",
      "by": "account-1"
     }
    ]

@@ -22,6 +22,15 @@
    "reason": "Own version in PR 765, E-515, without the date-in-one-line part",
    "finding_commit": "ab11dd0d492b928d3e8836f2607536934d46a7ef",
    "reproduced": "yes: 15 saved first plans pass, 11 before"
+  },
+  {
+   "at": "2026-12-26T11:44:01+00:00",
+   "status": "IMPLEMENTED",
+   "key": "1c4814079c5dfd2b",
+   "reason": "Settled by code (E-515); a first case showed two gaps, closed in PR 769 (E-550).",
+   "finding_commit": "f0c482d60f00803cf63ffeaa8ad3399b5d4a40dc",
+   "pr": "765",
+   "commit": "01be52a2dc2bd698b1085ca2710578374a129925"
   }
  ]
 }
