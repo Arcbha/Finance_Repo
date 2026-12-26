@@ -1,8 +1,8 @@
-# Readiness · premarket-2026-12-28 · 2026-12-26T00:26+05:30
+# Readiness · premarket-2026-12-28 · 2026-12-26T23:19+05:30
 
 **optimised trial** · model calls for this report: 0
 
-Deployed: `e9aec78` build-now: evening evening-2026-12-21-v5 (2026-12-26T00:17:13+05:30)
+Deployed: `af50442` build-now: running build-20261226-221103-evening-2026-12-26-v3 (2026-12-26T23:00:25+05:30)
 
 ## Deployed pieces
 - ✓ PR 4 · execution limits (Sol/Sonnet/Opus)
@@ -50,7 +50,7 @@ Deployed: `e9aec78` build-now: evening evening-2026-12-21-v5 (2026-12-26T00:17:1
 - provider missing → waiting-provider (no Sol/Claude coordinator)
 
 ## Providers
-- DeepSeek: key on · balance 6.42 USD · ok
+- DeepSeek: key on · balance 6.32 USD · ok
 - Claude tokens: configured in build-now
 - Codex: {"login": true}
 

@@ -1,0 +1,184 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "26 December · Evening",
+   "px": 28,
+   "l": 60,
+   "r": 412,
+   "t": 132,
+   "b": 166,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.214,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "EU pledges steadier",
+   "px": 96,
+   "l": 60,
+   "r": 1026,
+   "t": 197,
+   "b": 293,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "access across 144",
+   "px": 96,
+   "l": 60,
+   "r": 1026,
+   "t": 293,
+   "b": 389,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "service subsectors",
+   "px": 96,
+   "l": 60,
+   "r": 1026,
+   "t": 389,
+   "b": 485,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "The promise covers Indian IT firms.",
+   "px": 44,
+   "l": 60,
+   "r": 1026,
+   "t": 517,
+   "b": 570,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "The European Parliament must still agree.",
+   "px": 44,
+   "l": 60,
+   "r": 1026,
+   "t": 570,
+   "b": 623,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-c-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "option-c-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 60,
+   "r": 201.375,
+   "t": 187,
+   "b": 303,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 201.375,
+   "r": 562.21875,
+   "t": 187,
+   "b": 303,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 562.21875,
+   "r": 949.3125,
+   "t": 187,
+   "b": 303,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 60,
+   "r": 884.046875,
+   "t": 283,
+   "b": 399,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 60,
+   "r": 922.171875,
+   "t": 379,
+   "b": 495,
+   "family": "Inter",
+   "bridge": 4.5
+  }
+ ],
+ "readerIssues": []
+}

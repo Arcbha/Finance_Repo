@@ -1,0 +1,134 @@
+{
+ "slug": "evening-2026-12-26-v3",
+ "at": "2026-12-26T23:01:27",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "The India–European Union Free Trade Agreement was signed in Brussels on 16 December 2026, after nearly two decades of negotiations.",
+   "who": "Indian exporters and importers",
+   "sources": [
+    "S01"
+   ],
+   "background": "A free trade agreement between India and the European Union covering tariffs, services and standards.",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "dated"
+  },
+  {
+   "id": "F02",
+   "text": "Nearly $33 billion of exports in textiles, apparel, leather, footwear, marine products, and gems and jewellery will become duty-free once the India–EU FTA takes effect.",
+   "who": "Indian exporters in textiles, apparel, leather, footwear, marine products, gems and jewellery",
+   "sources": [
+    "S01"
+   ],
+   "background": "Tariff schedules under the India–EU free trade agreement.",
+   "figures": [
+    "33billion"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "The EU has agreed to provide Indian businesses more predictable access to 144 service subsectors, including IT, IT-enabled services and professional services.",
+   "who": "Indian IT and professional services firms",
+   "sources": [
+    "S01"
+   ],
+   "why": "The EU committed to open 144 service subsectors to Indian businesses.",
+   "background": "Services chapter of the India–EU free trade agreement.",
+   "figures": [
+    "144"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F04",
+   "text": "India has made similar commitments to the EU in 102 service subsectors under the agreement.",
+   "who": "EU services firms and Indian services buyers",
+   "sources": [
+    "S01"
+   ],
+   "background": "Services chapter of the India–EU free trade agreement.",
+   "figures": [
+    "102"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F05",
+   "text": "The EU has agreed to market access for Indian professionals working on specific contracts in 37 sectors and self-employed professionals in 17 sectors.",
+   "who": "Indian professionals and self-employed practitioners",
+   "sources": [
+    "S01"
+   ],
+   "background": "Mobility of professionals under the India–EU free trade agreement.",
+   "figures": [
+    "17",
+    "37"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F06",
+   "text": "The European Parliament must still give its consent to the India–EU FTA, with the European Commission aiming for provisional application around summer 2027.",
+   "who": "Indian exporters and businesses planning EU market access",
+   "sources": [
+    "S01"
+   ],
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  }
+ ],
+ "usage": {
+  "input_tokens": 1064,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 595,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}
