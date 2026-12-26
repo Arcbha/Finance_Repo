@@ -1,0 +1,71 @@
+diff --git a/design-system/guidelines/error-log.md b/design-system/guidelines/error-log.md
+index e2703eab..655e7cc5 100644
+--- a/design-system/guidelines/error-log.md
++++ b/design-system/guidelines/error-log.md
+@@ -3776,3 +3776,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
+ - Cause: a time of day counted as the thing a name is about, so every picture "at dusk" or "at night" was the same element.
+ - Rule: a time of day defines a name only when it opens it ("night starfield ground"). On its own it never merges two names. The rest on dawn and dusk worlds (E-077) stays.
+ - Check: engine/test_sameness_names.py. Of 73 recorded posts, 3 had a resting hit, all this one; none has now.
++
++## E-552 · 2026-12-26 · The order for a cover clip never named the words' space
++- Symptom: 10 of the 29 first cover clips from 20 to 26 December moved behind the words and were refused.
++- Cause: the clip model gets the picture without its words, and its order said only that "the text fields" stay still.
++- Rule: a new cover's order says which area stays empty. A clip already bought keeps its order, so none is bought twice. How many refusals this prevents is unknown until new clips are bought.
++- Check: engine/test_cover_build.py.
+diff --git a/engine/cover_build.py b/engine/cover_build.py
+index 322c1533..cb392946 100644
+--- a/engine/cover_build.py
++++ b/engine/cover_build.py
+@@ -1197,6 +1197,22 @@ def reference_for(src):
+         return ""
+ 
+ 
++def held_still(o, was):
++    """the clip's "what stays still", with the space of the words named. The clip model gets the picture without its words, and its order
++    never said that this space must stay empty: 10 of 29 first clips from 20 to 26 December moved behind the words, and each of those
++    posts stopped there (E-552). A clip already bought keeps the order it was bought with (seedance.bought), so it is never bought twice"""
++    said = str((o.get("motion") or {}).get("still") or "").strip()
++    if was.get("still") is not None and was.get("action") == o["motion"]["action"]:
++        return was["still"]
++    rows = [box(o[k], k) for k in ("label", "claim", "dek") if isinstance(o.get(k), dict)]
++    if not rows:
++        return said
++    where = "at the top of the picture" if max(y + h for _, y, _, h in rows) <= .62 * H else \
++        "at the bottom of the picture" if min(y for _, y, _, _ in rows) >= .5 * H else "around the moving subject"
++    empty = f"The empty area {where} stays empty from the first second to the last: nothing rises, leans, swings or grows into it"
++    return f"{said.rstrip('.')}. {empty}" if said else empty
++
++
+ def finish(slug, pick=None):
+     d, spec, color = load(slug)
+     # A direct finish can buy artwork without going through options().
+@@ -1231,6 +1247,7 @@ def finish(slug, pick=None):
+         told = {"avoid": was["avoid"]} if was.get("avoid") and was.get("action") == o["motion"]["action"] else {}
+         told.update({"refusals": was["refusals"]} if was.get("refusals") else {})      # clips refused so far: never a third (E-202)
+         p["motion"] = {"engine": "seedance", **{k: v for k, v in o["motion"].items() if k in ("action", "still", "loop")}, **told}
++        p["motion"]["still"] = held_still(o, was)
+     cited, _ = cite_figures(o, slug)
+     if cited:                                             # gate "Figures cited": the cover's figures point at notes.md facts
+         keep = [f for f in p.get("facts") or [] if f.get("text") not in cited]
+diff --git a/engine/test_cover_build.py b/engine/test_cover_build.py
+index 79dddc3c..8e76bfab 100644
+--- a/engine/test_cover_build.py
++++ b/engine/test_cover_build.py
+@@ -303,3 +303,17 @@ class CoverBuild(unittest.TestCase):
+ 
+ if __name__ == "__main__":
+     unittest.main()
++
++
++def test_the_clip_is_told_to_leave_the_words_space_empty_and_a_bought_one_keeps_its_order():
++    """10 of 29 first clips of 20-26 December moved behind the words: their order never named that space (E-552)"""
++    words = {"label": {"text": "26 December", "x": 60, "y": 130, "size": 28}, "claim": {"lines": ["Two", "lines"], "x": 60, "y": 200, "w": 700, "size": 96}}
++    o = {**words, "motion": {"action": "The beam tilts.", "still": "The hand stays still."}}
++    order = cover_build.held_still(o, {})
++    assert order.startswith("The hand stays still. The empty area at the top of the picture stays empty")
++    assert "at the bottom" in cover_build.held_still({**o, "label": None, "claim": {**words["claim"], "y": 900}}, {})
++    assert "around the moving" in cover_build.held_still({**o, "dek": {"lines": ["Below"], "x": 60, "y": 1100, "size": 44}}, {})
++    assert cover_build.held_still({"motion": {"action": "The beam tilts."}}, {}) == ""
++    assert cover_build.held_still(o, {"action": "The beam tilts.", "still": "The hand stays still."}) == "The hand stays still."       # bought before this rule
++    assert cover_build.held_still(o, {"action": "The beam tilts.", "still": order}) == order
++    assert cover_build.held_still(o, {"action": "The pans dip.", "still": "The hand stays still."}) == order

@@ -5,7 +5,7 @@
   "DEFERRED": 10,
   "REJECTED": 1,
   "REVIEWED": 4,
-  "SUBMITTED": 4,
+  "SUBMITTED": 5,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -5000,6 +5000,41 @@
      "status": "REVIEWED",
      "at": "2026-12-26T09:36:57+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-the-order-for-a-cover-clip-never-says-that-the-words-space-m",
+   "title": "The order for a cover clip never says that the words' space must stay empty",
+   "area": "engine/cover_build.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T13:23:00+00:00",
+   "updated_at": "2026-12-26T13:23:00+00:00",
+   "revision": 1,
+   "key": "ae7c0428330a2b6b",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-the-order-for-a-cover-clip-never-says-that-the-words-space-m/test_cover_build.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-the-order-for-a-cover-clip-never-says-that-the-words-space-m/words-space.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-the-order-for-a-cover-clip-never-says-that-the-words-space-m/survey.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T13:23:00+00:00",
+     "by": "account-2"
     }
    ]
   },
