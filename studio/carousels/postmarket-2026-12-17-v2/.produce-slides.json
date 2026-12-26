@@ -1,26 +1,22 @@
 {
   "step": "slides",
-  "status": "failed",
-  "problems": [
-    "slide 5 as written: {\"kicker\": \"Bond yield up\", \"heading\": \"India’s benchmark bond yield rises to 7.2355% in morning trade\", \"dek\": \"The yield (the return at the current price) on government bonds rose in morning trade. It climbed on dearer oil and inflation worries.\", \"copy\": [\"For bond investors, the yield rose above Wednesday's close.\"]}",
-    "3 DeepSeek call(s), 6268 in / 2173 out → carousel.json",
-    "STILL FAILING (repair.py / a fix stage takes these): slide 5: 'bond yield' unexplained ('Bond yield up') — say on this slide what it does, in plain words · explain bonds at first use, in the sentence that uses it, or write it in plain words"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "deepseek",
-      "seconds": 45.3,
-      "rc": 3
+      "seconds": 4.6,
+      "rc": 0
     }
   ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-17-v2/facts.json": "d8341452883447f7caf5d5418879613bdaa5ff94d28074ccf203ec8ad59d7ace",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-17-v2/carousel.json": "d24075fc59c448c1ea9b446cc03c4d56c1324dd9a3cf0f2cf0ce90126a355a78"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-17-v2/carousel.json": "d26285295a5190bd1e20287f0109f82bb7a53c738df27e469030e4fa22948855"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-17-v2/carousel.json": "d24075fc59c448c1ea9b446cc03c4d56c1324dd9a3cf0f2cf0ce90126a355a78"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-17-v2/carousel.json": "d26285295a5190bd1e20287f0109f82bb7a53c738df27e469030e4fa22948855"
   },
-  "at": "2026-12-26T04:34:08+00:00",
-  "req": "build-20261226-084903-postmarket-2026-12-17-v2",
-  "attempt": "51896750592.1"
+  "at": "2026-12-26T06:45:44+00:00",
+  "req": "build-20261226-103400-postmarket-2026-12-17-v2",
+  "attempt": "51910503572.1"
 }

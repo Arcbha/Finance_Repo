@@ -1,12 +1,12 @@
 {
  "slug": "postmarket-2026-12-17-v2",
  "kind": "postmarket",
- "at": "2026-12-26T10:03+05:30",
+ "at": "2026-12-26T12:15+05:30",
  "model_calls": 0,
  "commit": {
-  "sha": "538e14b4",
-  "subject": "build-now: running build-20261226-084903-postmarket-2026-12-17-v2",
-  "date": "2026-12-26T10:02:05+05:30"
+  "sha": "a9bbe6e5",
+  "subject": "build-now: running build-20261226-103400-postmarket-2026-12-17-v2",
+  "date": "2026-12-26T12:14:26+05:30"
  },
  "deployed": {
   "PR 4 · execution limits (Sol/Sonnet/Opus)": true,

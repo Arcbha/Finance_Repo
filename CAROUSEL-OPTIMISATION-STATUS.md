@@ -2,9 +2,19 @@
 
 Plan: Archit's Account 1 brief (25 Dec 09:32 IST), on top of the Carousel Optimisation Plan (24 Dec). This file is the one backlog
 and the handoff. One editor: the "Optimise Sol, Sonnet and Opus usage" thread (primary); the midday thread ("Cut midday and
-evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-26 09:30 IST.
+evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-26 12:30 IST.
 
 ## Handoff (read first)
+
+- 26 Dec 12:30 IST: NEW MILESTONE (Archit 12:22 IST): five consecutive fresh certified carousels, average 110K tokens or less,
+  at most 7 attempts across the five, average $0.20 or less, reader 4/5 or better, no repeat purchases; failed attempts count,
+  no cherry-picking, no reset after fixes; then towards 75K. Option A approved: one minor reader question passes only when the
+  desk confirms it was understood and the score is 4 or more (midday thread, E-503). Window FIXED before any build
+  (studio/benchmarks/milestone-v2.json): evening-2026-12-24-v5 (index fund outflows), midday-2026-12-26-v4 (daily goods
+  makers), then the next three fresh stories from the 26 Dec gather (PR 744); later fresh stories are appended in queue order;
+  a story that stops for good is a failure, never replaced. Scorecard: tools/report/milestone.py; build_now writes
+  studio/benchmarks/milestone.json after every build ("now" = latest certified run, "all" = every story since opening) for
+  Studio Analytics (PR 745). Account 2 assignments of 26 Dec in the table below.
 
 - 26 Dec 09:30 IST: SCORE (tools/report/overnight_table.py). Publishable carousels tonight: midday-2026-12-24-v3 (Q9 Scripbox,
   FRESH, 2 attempts, 110,025 tokens, $0.249), midday-2026-12-20-v3 (R1, 6 attempts, 118,354, $0.179), postmarket-2026-12-16-v2
@@ -131,6 +141,14 @@ refuses to start before anything is bought; story 4 (premarket-2026-12-28-v2) wa
 premarket-2026-12-17-v2's 20 lists. The words-only trial (leaks thread, $0.05 cap) is outside V1.
 
 ## Assigned to Account 2 (learnings branch; nobody here works on these while ASSIGNED unless critical, then `cancel` first)
+
+26 Dec (A1-20261226-…; reviewer in brackets). P1: catch-paid-stops-with-a-free-check-before-anything-is-bought (this thread) ·
+measure-which-paid-looks-the-new-rule-on-minor-questions-avo (this thread) · flag-cover-words-that-need-a-box-before-the-clip-is-bought
+(midday) · refuse-an-article-that-is-too-thin-before-any-model-call (midday; note E-421 and E-447 already cover test stories) ·
+catch-a-changed-direction-and-a-possibility-told-as-certain (leaks). P2: split-the-opus-cover-request-and-measure-a-smaller-one
+(this thread) · offer-the-editor-s-saved-artwork-to-covers-built-by-the-cont (midday) · find-a-price-or-a-move-told-without-its-base
+(leaks) · write-financial-periods-in-months-a-newcomer-can-read (leaks) · show-the-named-costs-inside-a-reel-s-other-running-costs,
+find-results-filings-for-eleven-more-reel-companies (reel).
 
 Read with `python3 tools/learnings/learnings.py show <ID>`. Answers come back as findings `--related <ID>`; we review, integrate and merge.
 
