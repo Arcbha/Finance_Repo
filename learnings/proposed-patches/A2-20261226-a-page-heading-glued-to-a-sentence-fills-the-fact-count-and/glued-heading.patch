@@ -1,0 +1,11 @@
+--- a/engine/fact_pack.py	2026-12-26 04:11:33.701722038 +0000
++++ b/engine/fact_pack.py	2026-12-26 04:11:33.706051032 +0000
+@@ -629,7 +629,7 @@
+                    r"\b(?:read|click|subscribe|disclaimer|recommendations?|investors? should|should (?:you|investors))\b|\?|"
+                    r"(?<![a-z] )\badvert\w*|"     # the page's "Advertisement", never "according to a newspaper advertisement by the company" (E-334)
+                    r"\b(?:Economic Times|ET|Mint|Livemint|Moneycontrol|Reuters|Bloomberg|CNBC|PTI|Business Standard)\b(?! Emerging)")
+-GLUED = re.compile(r"[a-z]{3,}[.”\"]?(?:The|It|In|This|What|How|Also|On|For|Is|Are|Last)\b|[.!?][”\"]?[A-Z]")
++GLUED = re.compile(r"\d%[A-Z][a-z]|[a-z]{3,}[.”\"]?(?:The|It|In|This|What|How|Also|On|For|Is|Are|Last)\b|[.!?][”\"]?[A-Z]")
+ 
+ 
+ def own_words(text, source, used):
