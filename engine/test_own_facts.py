@@ -1,4 +1,5 @@
 """E-515: a plan that tells one fact on two slides while another has none is settled without a second planner call"""
+import json
 import sys
 from pathlib import Path
 
@@ -129,3 +130,19 @@ def test_the_covers_date_label_needs_no_fact():
     rows = [{"slide": 1, "figure": "24 December · Evening", "fact": "none", "ok": False}, {"slide": 1, "figure": "24 December", "fact": "none", "ok": False}]
     assert cold_read.without_label({"figures": rows})["figures"] == rows[1:]
     assert cold_read.without_label(None) is None
+
+
+@pytest.mark.parametrize("figure, slide, dek, kept", [
+    ("26 December", 1, "Investors cannot read it yet.", False),               # midday-2026-12-26-v6: a desk PASS, and the post stopped
+    ("26 December 2026", 1, "Investors cannot read it yet.", False),
+    ("26 December", 1, "The issue opens on 26 December.", True),              # the cover's own words say it: that needs a fact
+    ("27 December", 1, "Investors cannot read it yet.", True),
+    ("26 December", 4, "Investors cannot read it yet.", True)])
+def test_the_labels_date_alone_needs_no_fact(figure, slide, dek, kept, tmp_path):
+    import cold_read
+    d = tmp_path / "midday-2026-12-26-v6"
+    d.mkdir()
+    (d / "carousel.json").write_text(json.dumps({"slides": [{"title": "Jakson files IPO papers privately", "dek": dek}]}))
+    row = {"slide": slide, "figure": figure, "fact": "none", "ok": True}
+    assert cold_read.without_label({"figures": [row]}, d)["figures"] == ([row] if kept else [])
+    assert cold_read.without_label({"figures": [row]})["figures"] == [row]

@@ -3839,3 +3839,11 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: the editor's own link may be later than the edition's hour when the market is shut that day or the edition stands after the close, and the article came out on the post's own day. A pre-market post and a midday post on a trading day stay as strict as before. Feeds, prices and closes keep the edition's hour. A stop gives the real reason.
 - Measured: both links are read, built on 26 or 27 December, with no model call. Whether the two posts pass the rest of the build is unknown.
 - Check: engine/test_edition_clock.py, engine/test_edition_flow.py.
+
+## E-572 · 2026-12-26 · The date label on a cover stopped a post that the desk had passed
+
+- Symptom: midday-2026-12-26-v6 (Jakson Powergen) came back with reader 4 of 5, desk PASS and one small reader question, whose new line the review had written. The build still stopped: "26 December has no confirmed fact".
+- Cause: code writes "26 December · Midday" on the cover. E-551 let that whole label pass. The review listed the date alone. A finding that nobody owns also kept the review's new line from being printed in the same build.
+- Rule: the post's own day on slide 1 needs no fact when the cover's own words do not say it. A date in the cover's headline or dek, another date, and a date on another slide still need one.
+- Measured: rehearsed on the saved build, the next request prints the new line and finishes with one short review. A stand-in gave that review's answer, so the real one is unknown.
+- Check: engine/test_own_facts.py.
