@@ -124,6 +124,14 @@ def briefs(slug):
     return out
 
 
+RETOLD = "another slide tells this fact, so this slide has a fact of its own now: write the line new from that one. The old line was "
+
+
+def retold(reword):
+    """the lines of a slide whose fact was another slide's, to be written new (editorial_coordinator.own_facts)"""
+    return [k for k, why in (reword or {}).items() if any(str(w).startswith(RETOLD) for w in why)]
+
+
 def cites(s):
     c = s.get("cite") or []
     return [c] if isinstance(c, str) else list(c)
@@ -348,6 +356,8 @@ def problems(n, s, prev, nxt, pack, allowed):
         out.append(pp)
     if not s.get("art") and not s.get("seedreamAssets"):
         out.append("no art prompt")
+    out += [f"the {k} still tells the fact another slide tells: write it new from this slide's own fact" for k in retold(s.get("reword"))
+            if any(str(w).endswith(f"“{s.get(k)}”") for w in s["reword"][k])]
     rows = [pack[c] for c in cites(s) if c in pack]
     missing = [c for c in cites(s) if c not in pack]
     if missing:
@@ -724,6 +734,8 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
                 row["heading_and_dek_print_these_never_in_this_body"] = told
             if told := told_elsewhere(spec, n):
                 row["another_slide_prints_these_never_in_this_body"] = told
+        elif retold(s.get("reword")):
+            row["write_new_from_this_slides_fact"] = retold(s["reword"])
         if fails:
             named = " ".join(fails.get(n) or [])
             looks = re.search(r"(?i)layout|picture|art prompt|metaphor", named)
@@ -751,8 +763,9 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
     from editorial_trial import voice_hints
     import edition_clock
     when = edition_clock.line(slug)
-    again = ("One exception: a line under write_this_line_again comes back too, new, from the slide's own fact, with what is wrong put right. "
-             if any(sl[n - 1].get("reword") for n in nums) else "")
+    again = (("Lines named under write_new_from_this_slides_fact come back too. " if any(retold(sl[n - 1].get("reword")) and not sl[n - 1].get("lockedCopy") for n in nums) else "")
+             + ("One exception: a line under write_this_line_again comes back too, new, from the slide's own fact, with what is wrong put right. "
+                if any(sl[n - 1].get("reword") and sl[n - 1].get("lockedCopy") for n in nums) else ""))
     return (f"{voice_hints()}\nFor keep_verbatim fields, omit heading and dek in your reply. They are locked. {again}Body only: stay below body_target. Count ALL cells including changes. Never repeat the heading or dek. Use a short para for tight space unless the role requires a list. Keep every required story. No numeric prefixes on numbered items.\n"
             f"{clear_copy.words_text(spec, nums, pack) if clear else ''}"
             f"{event_words.rules(slug, [x for n in nums for x in event_words.facts_of(spec['slides'][n - 1], pack, False)]) if event_words.on(slug) else ''}"

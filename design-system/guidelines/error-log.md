@@ -3620,3 +3620,10 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2026-12-18-v2 printed "National Stock Exchange of India hits record ₹2,749" over "BSE Limited will cut share trading fees". The reader could not join them, the repair could not rewrite it, and the post stopped at 110,446 tokens.
 - Rule: the dek's first sentence may not name only companies the headline does not (`cover_build.split_story`, read with the facts check before a picture is bought). On all saved covers it refuses this one alone.
 - Check: engine/test_split_story.py.
+
+## E-515 · 2026-12-26 · A fact told on two slides bought a second plan
+- Symptom: 8 of 33 saved first plans paid a second planner call (9,036 to 16,714 tokens) because one fact stood on two slides while another had none. Found and measured by Account 2 (A2-20261226-a-plan-that-uses-one-fact-twice-is-settled-by-code-and-the-s); this version is our own.
+- Rule: the later slide takes the untold confirmed fact nearest to what it said, and the slide words call writes its headline and dek from it (`editorial_coordinator.own_facts`). Only when nothing else is left for the planner, and never with a fact on hold. The old lines are refused if they come back.
+- Measured on every saved first plan: 15 need no second call, 11 before.
+- The request now tells the planner that the closing takes a fact of its own, as the check always asked.
+- Check: engine/test_own_facts.py.
