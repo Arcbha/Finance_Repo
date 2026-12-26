@@ -7,6 +7,15 @@
    "key": "61c926178dbccdf0",
    "reason": "Sent to the thread: Find the next token and call leaks v2",
    "finding_commit": "046775742e0f9f95744a4913b4094829c0c9eee3"
+  },
+  {
+   "at": "2026-12-26T10:06:16+00:00",
+   "status": "ADAPTED",
+   "key": "61c926178dbccdf0",
+   "reason": "The recovery card will carry the figures of the first 104 builds beside the headline",
+   "finding_commit": "8e60c6ce4ca6747cfe4da30b3431bfeccd94afd3",
+   "reproduced": "on engine 3a1038781: 22 cleared, 21 builds and 5 of 14 posts finish, against 45 of 161 in the headline",
+   "overlap": "none"
   }
  ]
 }

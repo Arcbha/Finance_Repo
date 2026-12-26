@@ -2,11 +2,11 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 1,
-  "ADAPTED": 5,
+  "ADAPTED": 6,
   "CLOSED": 48,
   "DEFERRED": 6,
   "IMPLEMENTED": 3,
-  "REVIEWED": 9,
+  "REVIEWED": 8,
   "SUBMITTED": 2,
   "WITHDRAWN": 1
  },
@@ -3203,15 +3203,15 @@
    "title": "One fixed list of failed builds, blockers and whole stories counted apart",
    "area": "studio/benchmarks/history.json",
    "priority": "P2",
-   "status": "REVIEWED",
+   "status": "ADAPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ADAPTED",
+   "reason": "The recovery card will carry the figures of the first 104 builds beside the headline",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T08:21:59+00:00",
-   "updated_at": "2026-12-26T09:36:50+00:00",
+   "updated_at": "2026-12-26T10:06:16+00:00",
    "revision": 1,
    "key": "61c926178dbccdf0",
    "files": {
@@ -3229,6 +3229,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-26T09:36:50+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ADAPTED",
+     "at": "2026-12-26T10:06:16+00:00",
      "by": "account-1"
     }
    ]
