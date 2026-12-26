@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-refuse-an-article-with-fewer-than-four-checkable-statements",
+ "history": [
+  {
+   "at": "2026-12-26T10:07:35+00:00",
+   "status": "VERIFIED",
+   "main_commit": "d90107383b02995d72b005fb41fec989b1f70558",
+   "reason": "On the actual saved sources, too_thin refuses midday-2026-12-26-v3 (3 checkable statements) and midday-2026-12-25-v5, v6, v7 (1 each), and lets midday-2026-12-26-v2, midday-2026-12-24-v2, evening-2026-12-24-v2 and midday-2026-12-26-v6 pass. Merged for test builds only, as the decision says. Live: two thin stories of 26 December (evening-2026-12-24-v5, midday-2026-12-26-v4) stopped at the facts with 0 tokens, by the older word count.",
+   "after": 3
+  }
+ ]
+}

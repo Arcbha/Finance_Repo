@@ -5,10 +5,9 @@
   "ADAPTED": 6,
   "CLOSED": 48,
   "DEFERRED": 6,
-  "IMPLEMENTED": 1,
   "REVIEWED": 8,
   "SUBMITTED": 5,
-  "VERIFIED": 2,
+  "VERIFIED": 3,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -3500,8 +3499,8 @@
    "title": "Refuse an article with fewer than four checkable statements before any model call",
    "area": "engine/article.py, engine/fact_pack.py, engine/build_now.py",
    "priority": "P1",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ADAPTED",
    "reason": "Taken in part as E-507, not merged yet: the free check before a test build. The stop in the facts stage is left out, because it would reach live posts and the margin is one statement (3 refused, 4 finished)",
    "prs": [
@@ -3510,7 +3509,7 @@
    "outcome": null,
    "related": "A1-20261226-refuse-an-article-that-is-too-thin-before-any-model-call",
    "submitted_at": "2026-12-26T07:20:08+00:00",
-   "updated_at": "2026-12-26T09:37:49+00:00",
+   "updated_at": "2026-12-26T10:07:35+00:00",
    "revision": 1,
    "key": "509d07856763a94d",
    "files": {
@@ -3541,6 +3540,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-26T09:37:49+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-26T10:07:35+00:00",
+     "by": "account-2"
     }
    ]
   },
@@ -4235,8 +4239,8 @@
    "title": "Refuse an article that is too thin before any model call",
    "area": "engine/article.py, engine/validation_gate.py",
    "priority": "P1",
-   "status": "DELIVERED",
-   "owner": "account-1",
+   "status": "DONE",
+   "owner": null,
    "finding": "A2-20261226-refuse-an-article-with-fewer-than-four-checkable-statements",
    "assigned_at": "2026-12-26T06:55:12+00:00"
   },
