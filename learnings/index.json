@@ -2,11 +2,10 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 7,
-  "ADAPTED": 2,
+  "ADAPTED": 3,
   "CLOSED": 61,
   "DEFERRED": 9,
   "REVIEWED": 10,
-  "SUBMITTED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -4612,15 +4611,15 @@
    "title": "Twelve waiting fixes as one tested set for one merge",
    "area": "engine (combined patch)",
    "priority": "P0",
-   "status": "SUBMITTED",
+   "status": "ADAPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ADAPTED",
+   "reason": "PR 768 takes eleven parts. Part 5 would have paid again for a refused cut on unchanged slides and was corrected; in part 8 publishing holds keep their wide rule; part 12 is left out (E-517)",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T11:18:15+00:00",
-   "updated_at": "2026-12-26T11:18:15+00:00",
+   "updated_at": "2026-12-26T11:34:04+00:00",
    "revision": 1,
    "key": "97cf94118ab1ab38",
    "files": {
@@ -4633,6 +4632,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T11:18:15+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "ADAPTED",
+     "at": "2026-12-26T11:34:04+00:00",
+     "by": "account-1"
     }
    ]
   },

@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-twelve-waiting-fixes-as-one-tested-set-for-one-merge",
+ "history": [
+  {
+   "at": "2026-12-26T11:34:04+00:00",
+   "status": "ADAPTED",
+   "key": "97cf94118ab1ab38",
+   "reason": "PR 768 takes eleven parts. Part 5 would have paid again for a refused cut on unchanged slides and was corrected; in part 8 publishing holds keep their wide rule; part 12 is left out (E-517)",
+   "finding_commit": "1466190d4c869893ea978f8be68abbe00b4981eb"
+  }
+ ]
+}
