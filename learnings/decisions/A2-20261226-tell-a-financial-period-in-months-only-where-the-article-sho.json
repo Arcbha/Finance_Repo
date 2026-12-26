@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-tell-a-financial-period-in-months-only-where-the-article-sho",
+ "history": [
+  {
+   "at": "2026-12-26T09:34:11+00:00",
+   "status": "REVIEWED",
+   "key": "b4af505950c53270",
+   "reason": "Find the next token and call leaks v2",
+   "finding_commit": "cf700d330fb55b4f68f5eaf84248c0b02904c1d7"
+  }
+ ]
+}
