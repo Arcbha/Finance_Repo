@@ -40,10 +40,13 @@ def figures(text):
     return {(n, unit) for n, unit, coin, _ in money(text) if unit or coin or n != int(n) or n >= 1000 and not 1990 <= n < 2100}
 
 
+OR_SHARE = re.compile(rf", or ({NUM}\s?%),?")          # "jumped ₹1,997, or 1.61%, to ₹1,26,400" is one clause
+
+
 def ways(text):
     """[(figures, way, word, clause)] of each clause with a figure that goes one way only"""
     out = []
-    for sent in SENTENCE.split(MINUS.sub("down ", PLUS.sub("up ", plain(text)))):
+    for sent in SENTENCE.split(MINUS.sub("down ", PLUS.sub("up ", OR_SHARE.sub(r" or \1", plain(text))))):
         for clause in CLAUSE.split(sent):
             hit = {w: rx.search(clause) for w, rx in WAY.items()}
             figs = figures(clause)
