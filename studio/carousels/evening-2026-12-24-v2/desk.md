@@ -47,3 +47,29 @@ Why: Figures match, but the requested uncropped phone picture is still cut off a
 Cold read: FAIL — 5 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 2 fixes
+
+## Final · combined review (2026-12-26T03:20:36+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 1b146cda5f111bc7
+
+- Fix slide 3: Remove the repeated April–September 2026, drop the vague 'earlier share' wording, and name shareholders.
+- Fix slide 3: Reframe the same phone smaller, showing both ends uncropped inside the photo band. Keep the liquid level and remove the drip.
+
+Why: Figures match, but April–September 2026 repeats slide 2 and the phone is still cropped.
+Cold read: FAIL — 3 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 3 fixes
+
+## Final · combined review (2026-12-26T03:22:35+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: f271bac53b7024e3
+
+- Fix slide 3: Name shareholders in the body line, as the last review asked.
+- Fix slide 3: Show the whole phone, smaller, with both ends inside the photo band. Fill it with level red liquid, without folds or drips.
+
+Why: Figures are correct, but shareholders are still unnamed and the phone is still cropped at both ends.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 3 fixes
