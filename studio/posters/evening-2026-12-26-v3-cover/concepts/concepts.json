@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The giant pass",
+   "idea": "An Indian professional wears an oversized blank work pass on a blue ribbon with yellow stars. The pass stands for access, which is what the EU promised beyond lower import taxes.",
+   "beats": "Read the claim, meet the professional, notice the huge pass, then read that consent is still pending.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-26-v3-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2026-12-26-v3-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The office in the container",
+   "idea": "A shipping container is the usual sign of goods trade. Its doors open on a working Indian office, so the thing being exported is a service.",
+   "beats": "See a cargo container, look inside, find an office and a professional at work, then read the 144 subsectors.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-26-v3-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2026-12-26-v3-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "c",
+ "why": "The container says trade at once and the office inside says services, so the picture answers 'beyond tax cuts' before the words do. It also leaves a clean upper field for the type and has one large part that can move. Option a is warmer, but a pass could be misread as a visa story."
+}

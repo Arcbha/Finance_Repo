@@ -1,0 +1,200 @@
+{
+ "options": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The giant pass",
+   "idea": "An Indian professional wears an oversized blank work pass on a blue ribbon with yellow stars. The pass stands for access, which is what the EU promised beyond lower import taxes.",
+   "beats": "Read the claim, meet the professional, notice the huge pass, then read that consent is still pending.",
+   "alt": "Illustration of an Indian woman in office clothes holding a laptop, with a giant blank pass hanging from a starry blue ribbon around her neck, on a pink background.",
+   "art": {
+    "prompt": "Clean contemporary editorial illustration with even dark navy outlines and flat colour, light paper grain. An Indian woman professional in her thirties, white shirt and navy trousers, dark hair in a low bun, calm confident look, a closed laptop under one arm. Around her neck hangs a very wide cobalt blue ribbon patterned with plain yellow five-pointed stars, holding one enormous blank white pass card as wide as her body, with a simple yellow border and an empty face. She stands in the right half of the frame, cropped at the knees by the bottom edge, her head beginning below the top 42 percent of the picture. The whole top 42 percent and the whole left half are plain, empty, flat soft pink. Bright even light, no other objects, no text, no letters, no logos",
+    "ref": [
+     "studio/editor-assets/evening-2026-12-26-v3/taste-20261128-191440-shots-43-01.jpg"
+    ],
+    "size": "1280x1600",
+    "position": "50% 100%",
+    "shift": 60
+   },
+   "label": {
+    "text": "26 December · Evening",
+    "x": 60,
+    "y": 132,
+    "size": 28,
+    "w": 352,
+    "ink": "black"
+   },
+   "claim": {
+    "lines": [
+     "EU *pledges* steadier",
+     "access across 144",
+     "service subsectors"
+    ],
+    "x": 60,
+    "y": 197,
+    "w": 966,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "The promise covers",
+     "Indian IT firms.",
+     "The European",
+     "Parliament must",
+     "still agree."
+    ],
+    "x": 60,
+    "y": 517,
+    "w": 430,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Flat editorial illustration with an even ink outline",
+     "kept": "The clean line, flat colour and everyday working people of the commuter bookmark",
+     "fresh": "One figure instead of a crowd, an oversized pass as the metaphor, and a plain pink field"
+    },
+    "artwork": {
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
+     ],
+     "chose": null,
+     "why": "None of the offered pictures shows services, access or a trade deal. The closest, the commuter scene, fills its frame and leaves no quiet area for the claim.",
+     "taste": {
+      "from": "20261128-191440-shots-43",
+      "took": "Even outlines, flat colour and an ordinary working person as the hero"
+     }
+    }
+   },
+   "motion": {
+    "action": "The giant pass sways gently on its blue ribbon where it hangs, a little to the left and back to the right, in one slow, steady repeating swing.",
+    "still": "The woman, the pink ground and all text fields stay still."
+   },
+   "echo": {
+    "element": "The professional with the giant pass",
+    "s3": "Seen from the side at a desk, she steadies the pass flat while two hands sign a paper beside it."
+   }
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "The office in the container",
+   "idea": "A shipping container is the usual sign of goods trade. Its doors open on a working Indian office, so the thing being exported is a service.",
+   "beats": "See a cargo container, look inside, find an office and a professional at work, then read the 144 subsectors.",
+   "alt": "Miniature studio set of a cobalt blue shipping container with yellow stars on its open door, showing an Indian professional working at a laptop in a small office inside, on a pink background.",
+   "art": {
+    "prompt": "Real studio photograph of a finely built miniature set. One large cobalt blue corrugated steel shipping container stands on a seamless soft pink floor against the same soft pink backdrop, seen from a slight three-quarter front angle, its two end doors open wide. Inside, instead of cargo, is a bright tidy small office: an Indian woman professional figurine in a white shirt and headset working at a laptop on a pale wooden desk, a star yellow desk lamp, a yellow chair, a steel tumbler of tea and a small marigold garland along the back wall. The outside of the open right door carries a simple ring of plain yellow five-pointed stars. The container is big, fills most of the picture's width and sits entirely in the lower 46 percent of the frame, with a small margin of floor below it. The whole upper 54 percent is plain, empty, even soft pink. Bright even softbox light, gentle contact shadow, crisp detail, blank laptop screen, no text, no letters, no logos",
+    "ref": [],
+    "size": "1280x1600",
+    "position": "50% 100%",
+    "shift": 84
+   },
+   "label": {
+    "text": "26 December · Evening",
+    "x": 60,
+    "y": 132,
+    "size": 28,
+    "w": 352,
+    "ink": "black"
+   },
+   "claim": {
+    "lines": [
+     "EU *pledges* steadier",
+     "access across 144",
+     "service subsectors"
+    ],
+    "x": 60,
+    "y": 197,
+    "w": 966,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "The promise covers Indian IT firms.",
+     "The European Parliament must still agree."
+    ],
+    "x": 60,
+    "y": 517,
+    "w": 966,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Studio photograph of a miniature set",
+     "kept": "One clear object on a flat pink field, as in the editor's hot dog bookmark",
+     "fresh": "A cargo container holding an office, a prop and a joke absent from the recent sheet"
+    },
+    "artwork": {
+     "offered": [
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261128-191440-shots-43"
+     ],
+     "chose": null,
+     "why": "The idea needs a container with an office inside, and no offered picture has one. The bookmark lends only its staging.",
+     "taste": {
+      "from": "20261130-173110-shots-04",
+      "took": "A single bold object, glossy and well lit, on plain pink"
+     }
+    }
+   },
+   "motion": {
+    "action": "The container's big starred right door swings a few degrees on its hinges and eases back to where it stood, in one slow, steady repeating movement.",
+    "still": "The container body, the office, the figure, the pink ground and all text fields stay still."
+   },
+   "echo": {
+    "element": "The cobalt container with yellow stars",
+    "s3": "Seen from above with its doors closed, its flat roof becomes the table where two hands sign the agreement."
+   }
+  }
+ ],
+ "chosen": "c",
+ "why": "The container says trade at once and the office inside says services, so the picture answers 'beyond tax cuts' before the words do. It also leaves a clean upper field for the type and has one large part that can move. Option a is warmer, but a pass could be misread as a visa story."
+}

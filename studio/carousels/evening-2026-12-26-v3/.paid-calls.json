@@ -1,0 +1,530 @@
+{
+ "facts-fa556dd557266d75410b": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T17:31:22+00:00",
+  "req": "build-20261226-221103-evening-2026-12-26-v3",
+  "attempt": "51982048137.1",
+  "reply": {
+   "id": "97173b6a-d048-4606-a64c-c7e631c83de5",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"facts\": [{\"id\": \"F01\", \"text\": \"The India–European Union Free Trade Agreement was signed in Brussels on 16 December 2026, after nearly two decades of negotiations.\", \"who\": \"Indian exporters and importers\", \"sources\": [\"S01\"], \"why\": \"India and the EU concluded nearly two decades of negotiations.\", \"background\": \"A free trade agreement between India and the European Union covering tariffs, services and standards.\", \"compare\": \"\"}, {\"id\": \"F02\", \"text\": \"Nearly $33 billion of exports in textiles, apparel, leather, footwear, marine products, and gems and jewellery will become duty-free once the India–EU FTA takes effect.\", \"who\": \"Indian exporters in textiles, apparel, leather, footwear, marine products, gems and jewellery\", \"sources\": [\"S01\"], \"why\": \"The EU agreed to eliminate duties on these Indian export categories.\", \"background\": \"Tariff schedules under the India–EU free trade agreement.\", \"compare\": \"\"}, {\"id\": \"F03\", \"text\": \"The EU has agreed to provide Indian businesses more predictable access to 144 service subsectors, including IT, IT-enabled services and professional services.\", \"who\": \"Indian IT and professional services firms\", \"sources\": [\"S01\"], \"why\": \"The EU committed to open 144 service subsectors to Indian businesses.\", \"background\": \"Services chapter of the India–EU free trade agreement.\", \"compare\": \"\"}, {\"id\": \"F04\", \"text\": \"India has made similar commitments to the EU in 102 service subsectors under the agreement.\", \"who\": \"EU services firms and Indian services buyers\", \"sources\": [\"S01\"], \"why\": \"India agreed to open 102 service subsectors to the EU.\", \"background\": \"Services chapter of the India–EU free trade agreement.\", \"compare\": \"\"}, {\"id\": \"F05\", \"text\": \"The EU has agreed to market access for Indian professionals working on specific contracts in 37 sectors and self-employed professionals in 17 sectors.\", \"who\": \"Indian professionals and self-employed practitioners\", \"sources\": [\"S01\"], \"why\": \"The EU committed to temporary entry for these Indian professionals.\", \"background\": \"Mobility of professionals under the India–EU free trade agreement.\", \"compare\": \"\"}, {\"id\": \"F06\", \"text\": \"The European Parliament must still give its consent to the India–EU FTA, with the European Commission aiming for provisional application around summer 2027.\", \"who\": \"Indian exporters and businesses planning EU market access\", \"sources\": [\"S01\"], \"why\": \"European Parliament consent is required before the EU can apply the deal.\", \"background\": \"Ratification and provisional application process for the India–EU free trade agreement.\", \"compare\": \"\"}]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 1064,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 595,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-159a4edfa20e1934fd6a": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-26T17:31:29+00:00",
+  "req": "build-20261226-221103-evening-2026-12-26-v3",
+  "attempt": "51982048137.1",
+  "reply": "{\n  \"picks\": [\n    {\"key\":\"F03\",\"why\":\"Shows how widely the EU agreed to make access more predictable for Indian service firms.\"},\n    {\"key\":\"F01\",\"why\":\"Separates the signing from the date businesses can actually use the terms.\"},\n    {\"key\":\"F02\",\"why\":\"Shows which Indian goods stand to lose their EU import tax.\"},\n    {\"key\":\"F05\",\"why\":\"Distinguishes access for contract work from access for self-employed professionals.\"},\n    {\"key\":\"F04\",\"why\":\"Shows the commitments go both ways, including access for EU service firms in India.\"},\n    {\"key\":\"F06\",\"why\":\"Identifies the pending approval and when the terms could start applying provisionally.\"}\n  ],\n  \"structure\": {\n    \"HOOK\":\"What did the EU offer beyond tax cuts?\",\n    \"LOCK-IN\":{\"type\":\"contrast\",\"text\":\"Indian IT and professional services firms get a promise of more predictable access.\"},\n    \"BODY 1\":{\"slides\":[3,4],\"insight\":\"Signing sets out the terms; it does not remove import taxes straight away.\"},\n    \"REHOOK 1\":\"The signature came before any tax cuts under the deal.\",\n    \"BODY 2\":{\"slides\":[5,6],\"insight\":\"Access covers how Indian professionals work abroad, and the commitments go both ways.\"},\n    \"CLOSING\":\"Watch for consent, which is still needed before the terms can apply.\",\n    \"CTA\":\"Follow The Rupee Magazine for when the trade terms start.\"\n  },\n  \"slides\": [\n    {\n      \"n\":1,\n      \"component\":\"HOOK\",\n      \"cite\":\"F03\",\n      \"who\":\"\",\n      \"heading\":\"What did the EU offer beyond tax cuts?\",\n      \"dek\":\"Selling services abroad is part of the story too.\",\n      \"picture\":{\"subject\":\"An Indian software services office\",\"kind\":\"place\",\"why\":\"Introduces the service side through a real workplace with no readable text.\"}\n    },\n    {\n      \"n\":2,\n      \"component\":\"LOCK-IN\",\n      \"cite\":\"F03\",\n      \"who\":\"Indian IT and professional services firms\",\n      \"heading\":\"EU makes commitments across 144 service subsectors\",\n      \"dek\":\"Indian IT and professional services firms get a promise of more predictable access.\",\n      \"block\":\"para\",\n      \"copy\":[\"The promise is part of a wider trade deal.\"],\n      \"picture\":{\"subject\":\"Software services staff at work with screens facing away\",\"kind\":\"literal\",\"why\":\"Shows one of the kinds of work covered.\"},\n      \"kind\":\"number\",\n      \"openLine\":\"The promise is part of a wider trade deal.\",\n      \"pays\":\"Quantifies the EU's offer on services.\"\n    },\n    {\n      \"n\":3,\n      \"component\":\"BODY 1\",\n      \"cite\":\"F01\",\n      \"who\":\"\",\n      \"heading\":\"India and EU sign on 16 December 2026\",\n      \"dek\":\"They signed the Free Trade Agreement in Brussels. It cuts import taxes between the two sides.\",\n      \"block\":\"para\",\n      \"copy\":[\"The signature came before any tax cuts under the deal.\"],\n      \"picture\":{\"subject\":\"Brussels skyline without signage\",\"kind\":\"place\",\"why\":\"Places the signing in the city where it happened.\"},\n      \"kind\":\"photo\",\n      \"openLine\":\"The signature came before any tax cuts under the deal.\",\n      \"pays\":\"Names the deal and pins down when it was signed.\"\n    },\n    {\n      \"n\":4,\n      \"component\":\"BODY 1\",\n      \"cite\":\"F02\",\n      \"who\":\"\",\n      \"heading\":\"Nearly $33 billion in exports qualify for duty-free entry\",\n      \"dek\":\"Duty-free means no import tax to pay. The change starts only once the terms take effect.\",\n      \"block\":\"bullets\",\n      \"items\":[\"Textiles and clothing\",\"Leather and footwear\",\"Marine products\",\"Gems and jewellery\"],\n      \"picture\":{\"subject\":\"Unmarked cartons of clothing and footwear at a freight terminal\",\"kind\":\"product\",\"why\":\"Shows goods covered by the import tax change.\"},\n      \"kind\":\"data-art\",\n      \"openLine\":\"The change starts only once the terms take effect.\",\n      \"pays\":\"Explains which exports get tax-free entry and when.\"\n    },\n    {\n      \"n\":5,\n      \"component\":\"BODY 2\",\n      \"cite\":\"F05\",\n      \"who\":\"\",\n      \"heading\":\"EU agrees access for contract work in 37 sectors\",\n      \"dek\":\"Indian professionals on specific contracts are covered, but self-employed work has a separate commitment.\",\n      \"block\":\"para\",\n      \"copy\":[\"The EU also agreed to access for self-employed Indian professionals in 17 sectors.\"],\n      \"picture\":{\"subject\":\"A professional working independently at a desk with no visible text\",\"kind\":\"literal\",\"why\":\"Makes the distinction between types of professional work concrete.\"},\n      \"kind\":\"sentence\",\n      \"openLine\":\"The EU also agreed to access for self-employed Indian professionals in 17 sectors.\",\n      \"pays\":\"Shows what the terms cover when people, rather than goods, cross borders.\"\n    },\n    {\n      \"n\":6,\n      \"component\":\"BODY 2\",\n      \"cite\":\"F04\",\n      \"who\":\"\",\n      \"heading\":\"India makes commitments in 102 service subsectors\",\n      \"dek\":\"The commitments run both ways: EU service firms are the ones getting access here.\",\n      \"picture\":{\"subject\":\"A contemporary office district in India with no visible signage\",\"kind\":\"place\",\"why\":\"Shows the destination market for the reciprocal commitments.\"},\n      \"kind\":\"map\",\n      \"pays\":\"Shows what India offered in the other direction.\"\n    },\n    {\n      \"n\":7,\n      \"component\":\"CLOSING\",\n      \"cite\":\"F06\",\n      \"who\":\"\",\n      \"heading\":\"European Commission aims for provisional use around summer 2027\",\n      \"dek\":\"The European Parliament has yet to agree.\",\n      \"block\":\"para\",\n      \"copy\":[\"Watch for consent, which is still needed before the terms can apply.\"],\n      \"picture\":{\"subject\":\"European Parliament chamber without readable signage\",\"kind\":\"literal\",\"why\":\"Shows the institution whose consent is still needed.\"},\n      \"kind\":\"steps\",\n      \"pays\":\"Distinguishes the proposed start window from the approval still needed.\"\n    },\n    {\n      \"n\":8,\n      \"component\":\"CTA\",\n      \"cite\":\"F06\",\n      \"who\":\"\",\n      \"heading\":\"The trade terms still need consent\",\n      \"dek\":\"You can see when the terms start applying to businesses.\",\n      \"picture\":{\"subject\":\"An unmarked cargo container being loaded at a port\",\"kind\":\"market\",\"why\":\"Returns to the businesses waiting to use the trade terms.\"}\n    }\n  ],\n  \"follow\":{\n    \"slide3\":\"Follow The Rupee Magazine for how the deal changes services trade.\",\n    \"last\":\"Follow The Rupee Magazine for when the trade terms start.\"\n  },\n  \"caption\":\"The trade deal is about more than what you pay to bring goods across a border.\",\n  \"deep\":{\n    \"lens\":\"macro\",\n    \"shape\":\"panorama\",\n    \"shapeWhy\":\"A continuous scene runs from a services office through Brussels and a freight terminal to the chamber where consent is pending.\",\n    \"companies\":[],\n    \"effect\":{\"slide\":4,\"text\":\"\"},\n    \"insight\":{\"line\":\"Indian IT and professional services firms get a promise of more predictable access.\",\"slide\":2},\n    \"dinnerNumber\":{\"text\":\"144 service subsectors\",\"slide\":2},\n    \"rupeeMaths\":{\"text\":\"\",\"slide\":4},\n    \"screenshot\":{\"slide\":5,\"why\":\"It identifies who gets access and distinguishes specific contracts from self-employed work.\"}\n  }\n}"
+ },
+ "slides-4d747e4db75720ef7417": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T17:32:21+00:00",
+  "req": "build-20261226-221103-evening-2026-12-26-v3",
+  "attempt": "51982048137.1",
+  "reply": [
+   {
+    "2": {
+     "layout": "split-horizontal",
+     "kicker": "Services promise",
+     "heading": "EU makes commitments across 144 service subsectors",
+     "dek": "Indian IT and professional services firms get a promise of more predictable access.",
+     "block": "para",
+     "copy": [
+      "The EU pledged this access to Indian businesses under the deal.",
+      "It covers IT, IT-enabled and professional services."
+     ],
+     "picture": {
+      "subject": "An open-plan IT office in India with analysts at their desks",
+      "kind": "place",
+      "why": "The people doing this work are the firms the commitments are about",
+      "medium": "clean editorial photo with light grain"
+     },
+     "art": "Open-plan IT office in India, rows of people at computers, cool daylight through tall windows, shot wide from the corner, natural light, pale concrete ground",
+     "motif": "thin amber line",
+     "answers": {
+      "what": "The EU committed to open 144 service subsectors to Indian businesses under the India–EU FTA",
+      "why": "The EU committed to open 144 service subsectors to Indian businesses",
+      "care": "Indian IT and professional services firms get a promise of more predictable access",
+      "compared_with": null,
+      "fact": "F03"
+     }
+    },
+    "3": {
+     "layout": "stack-bottom",
+     "kicker": "Brussels signing",
+     "heading": "India and EU sign on 16 December 2026",
+     "dek": "They signed the Free Trade Agreement in Brussels. It cuts import taxes between the two sides.",
+     "block": "para",
+     "copy": [
+      "Talks ran for nearly two decades.",
+      "A free trade agreement is a deal that cuts import taxes between two sides."
+     ],
+     "picture": {
+      "subject": "Signing hall in Brussels where the India–EU Free Trade Agreement was signed",
+      "kind": "place",
+      "why": "It is the place the deal was signed, the news itself",
+      "medium": "clean editorial photo with light grain"
+     },
+     "art": "Wide view of a formal signing hall in Brussels, rows of chairs and a long table, soft window light, low eye-level angle, pale stone floor",
+     "motif": "thin amber line",
+     "answers": {
+      "what": "India and the European Union signed their Free Trade Agreement in Brussels on 16 December 2026",
+      "why": "It followed nearly two decades of negotiations",
+      "care": "Indian investors should know the deal is now signed, with steps still ahead",
+      "compared_with": null,
+      "fact": "F01"
+     }
+    },
+    "4": {
+     "layout": "full-bleed-caption",
+     "kicker": "Exports in line",
+     "heading": "Nearly $33 billion in exports qualify for duty-free entry",
+     "dek": "Duty-free means no import tax to pay. The change starts only once the terms take effect.",
+     "block": "bullets",
+     "bullets": [
+      "Textiles, apparel and footwear exports are covered.",
+      "Leather, marine products, and gems and jewellery are covered.",
+      "The tax-free entry starts once the terms take effect."
+     ],
+     "picture": {
+      "subject": "A textile and footwear export warehouse packed with cartons",
+      "kind": "product",
+      "why": "The goods in the list are what become duty-free",
+      "medium": "clean editorial photo with light grain"
+     },
+     "art": "Export warehouse loaded with cartons of textiles and footwear, pallets along a loading bay door, warm morning light, wide low angle, concrete floor",
+     "motif": "thin amber line",
+     "answers": {
+      "what": "Nearly $33 billion of exports in textiles, apparel, leather, footwear, marine products, and gems and jewellery will become duty-free once the India–EU FTA takes effect",
+      "why": null,
+      "care": "Exporters in these goods will pay no import tax once the terms take effect",
+      "compared_with": null,
+      "fact": "F02"
+     }
+    },
+    "5": {
+     "layout": "annotated-object",
+     "kicker": "Work in Europe",
+     "heading": "EU agrees access for contract work in 37 sectors",
+     "dek": "Indian professionals on specific contracts are covered, but self-employed work has a separate commitment.",
+     "block": "para",
+     "copy": [
+      "The EU agreed to market access for Indian professionals on specific contracts in 37 sectors.",
+      "Self-employed professionals get access in 17 sectors."
+     ],
+     "picture": {
+      "subject": "Indian IT engineers working at desks in a modern office",
+      "kind": "leader",
+      "why": "These professionals are who the access commitments cover",
+      "medium": "clean editorial photo with light grain"
+     },
+     "art": "Indian engineers at desks with dual monitors in a modern office, close mid-shot, warm screen light on faces, pale wooden floor",
+     "motif": "thin amber line",
+     "answers": {
+      "what": "The EU agreed to market access for Indian professionals working on specific contracts in 37 sectors and self-employed professionals in 17 sectors",
+      "why": null,
+      "care": "Indian professionals on specific contracts in 37 sectors are covered; self-employed get a separate access promise",
+      "compared_with": null,
+      "fact": "F05"
+     }
+    },
+    "6": {
+     "layout": "split-vertical",
+     "kicker": "Both ways",
+     "heading": "India makes commitments in 102 service subsectors",
+     "dek": "The commitments run both ways: EU service firms are the ones getting access here.",
+     "block": "para",
+     "copy": [
+      "India has promised the EU access in 102 service subsectors.",
+      "The services part of the deal works in both directions."
+     ],
+     "picture": {
+      "subject": "A service-sector office in an Indian city with staff at workstations",
+      "kind": "place",
+      "why": "It is the Indian service sector that is making these commitments",
+      "medium": "clean editorial photo with light grain"
+     },
+     "art": "Service-sector office in an Indian city seen through glass, staff at workstations, cool daylight, vertical framing, polished floor",
+     "motif": "thin amber line",
+     "answers": {
+      "what": "India has made commitments to the EU in 102 service subsectors under the agreement",
+      "why": null,
+      "care": "EU service firms get access here, so Indian service businesses can expect more competition",
+      "compared_with": null,
+      "fact": "F04"
+     }
+    },
+    "7": {
+     "layout": "centered-poster",
+     "kicker": "Still to agree",
+     "heading": "European Commission aims for provisional use around summer 2027",
+     "dek": "The European Parliament has yet to agree.",
+     "block": "para",
+     "copy": [
+      "The European Parliament must still give its consent.",
+      "The Commission aims for provisional use around summer 2027."
+     ],
+     "picture": {
+      "subject": "The European Commission building in Brussels",
+      "kind": "place",
+      "why": "It is the body whose timeline sets when the deal is used",
+      "medium": "clean editorial photo with light grain"
+     },
+     "art": "European Commission building in Brussels, glass and steel facade, soft overcast light, wide low angle, pale paving in front",
+     "motif": "thin amber line",
+     "answers": {
+      "what": "The European Parliament must still consent to the India–EU FTA, with the European Commission aiming for provisional application around summer 2027",
+      "why": null,
+      "care": "The condition still to be met is the European Parliament's consent",
+      "compared_with": null,
+      "fact": "F06"
+     }
+    }
+   },
+   {
+    "input_tokens": 2023,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 1759,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-dc85e8e412b6f1b7a632": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T17:32:39+00:00",
+  "req": "build-20261226-221103-evening-2026-12-26-v3",
+  "attempt": "51982048137.1",
+  "reply": [
+   {
+    "3": {
+     "copy": [
+      "Negotiations ran for nearly two decades, so the agreement took a long time to reach."
+     ]
+    },
+    "4": {
+     "bullets": [
+      "Textiles, apparel and footwear exports are covered.",
+      "Leather, marine products, and gems and jewellery are covered."
+     ]
+    },
+    "5": {
+     "kicker": "Contract work access",
+     "copy": [
+      "Self-employed professionals get access in separate sectors."
+     ]
+    },
+    "6": {
+     "copy": [
+      "EU service firms can work in India, and Indian services reach EU markets."
+     ]
+    },
+    "7": {
+     "copy": [
+      "The Commission wants a head start: provisional use around summer 2027."
+     ]
+    }
+   },
+   {
+    "input_tokens": 2149,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 128,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "creative-8cdcaae1dcabea5fbfca": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2026-12-26T17:32:56+00:00",
+  "req": "build-20261226-221103-evening-2026-12-26-v3",
+  "attempt": "51982048137.1",
+  "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A signed deal that is not yet in force: open and bright, but not a victory lap. A clear pink field with one strong blue object.\",\"news\":\"India-EU FTA signed in Brussels on 16 December 2026; the EU commits on 144 service subsectors, India on 102; the European Parliament has yet to consent.\",\"brand\":\"Editor bookmark 20261130-173110-shots-04 (one glossy object on a flat pink field) sets the staging; 20261128-191440-shots-43 (commuters in clean line and flat colour) sets option a.\",\"sector\":\"Cobalt and star yellow stand for the European side, as object paint. Pink is the open field around it.\",\"moment\":\"Evening edition without dusk: even, bright studio light and no dark ground.\",\"hook_word\":\"'pledges' in cobalt on pink, about 5.9:1; the rest of the claim in navy ink.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0459\",\"p0007\"],\"how\":\"p0459: pink FE9EC7 lightened to FFC4D6 for the cover field, sky blue 44ACFF deepened to cobalt 1F3FB5, pale lemon F9F6C4 saturated to star yellow F6C933 for objects only. p0007: navy 1D3557 darkened to 14213F for ink.\"},\"theme\":\"pink-field-cobalt-container\",\"accent\":\"#1F3FB5\",\"accent_text\":\"#1F3FB5\",\"accent_hi\":\"#3E63E0\",\"counter\":\"#0B6B57\",\"counter_text\":\"#0B6B57\",\"counter_hi\":\"#0B6B57\",\"gain\":\"#0B6B57\",\"loss\":\"#A81C2B\",\"ground\":[\"#FAFBFD\",\"#FFE9F0\",\"#E6EEFA\"],\"base\":\"#FAFBFD\",\"type\":\"#14213F\",\"type_soft\":\"#47506A\",\"scrim\":\"rgba(250,251,253,0.92)\",\"hairline\":\"rgba(20,33,63,0.16)\",\"roles\":{\"pink\":{\"hex\":\"#FFC4D6\",\"role\":\"Cover field for both options; navy ink and cobalt emphasis sit directly on it.\"},\"cobalt\":{\"hex\":\"#1F3FB5\",\"role\":\"The container, the pass ribbon, the emphasised word and key figures.\"},\"star_yellow\":{\"hex\":\"#F6C933\",\"role\":\"OBJECT paint only: stars, lamp, chair. Never text.\"},\"green\":{\"hex\":\"#0B6B57\",\"role\":\"Duty-free and access gained, as text on pale grounds.\"},\"red\":{\"hex\":\"#A81C2B\",\"role\":\"Reserved for a loss or a refusal; this story has none, so it stays unused.\"}},\"chromeColors\":{\"swipe\":\"#14213F\",\"wordmark\":\"#14213F\",\"date\":\"#14213F\",\"note\":\"Navy chrome on every slide, with no box behind Swipe. The cover wordmark sits on plain pink.\"},\"explainer\":{\"ground\":[\"#FAFBFD\",\"#E6EEFA\"],\"type\":\"#14213F\",\"type_soft\":\"#47506A\",\"accent_role\":\"1F3FB5 for the EU's commitments and key figures\",\"counter_role\":\"0B6B57 for duty-free and access gained\",\"hairline\":\"rgba(20,33,63,0.16)\"},\"seedream\":\"Clean contemporary editorial illustration, even dark navy outlines, flat colour with very light paper grain, simple rounded shapes, bright even light, plain soft pink background, cobalt blue and star yellow as the only strong colours, no text, no letters, no logos\",\"seedream_c\":\"Real studio photograph of a finely built miniature set, plain seamless soft pink backdrop and floor, bright even softbox light, gentle contact shadow, crisp detail, cobalt blue painted metal with star yellow accents, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#FFC4D6\",\"accent\":\"#1F3FB5\"},\"note\":\"Both covers: plain pink field, cobalt object, navy ink.\"},\"2\":{\"palette\":{\"ground\":\"#FAFBFD\",\"accent\":\"#1F3FB5\"}},\"3\":{\"palette\":{\"ground\":\"#FFE9F0\",\"accent\":\"#1F3FB5\"}},\"4\":{\"palette\":{\"ground\":\"#E6EEFA\",\"accent\":\"#0B6B57\"}},\"5\":{\"palette\":{\"ground\":\"#FAFBFD\",\"accent\":\"#1F3FB5\"}},\"6\":{\"palette\":{\"ground\":\"#FFE9F0\",\"accent\":\"#0B6B57\"}},\"7\":{\"palette\":{\"ground\":\"#E6EEFA\",\"accent\":\"#1F3FB5\"}},\"8\":{\"palette\":{\"ground\":\"#FAFBFD\",\"accent\":\"#1F3FB5\"}}},\"rhythm\":\"1 pink · 2 paper · 3 blush · 4 mist blue · 5 paper · 6 blush · 7 mist blue · 8 paper\",\"rejected\":\"Yellow, peach, purple, indigo and lilac cover fields, all on the recent sheet; mint and lime interiors for the same reason; cream and tan as earth grounds; a full EU-blue field as too close to the recent indigo cover.\",\"approved\":[\"#14213F\",\"#47506A\",\"#FFC4D6\",\"#1F3FB5\",\"#3E63E0\",\"#F6C933\",\"#0B6B57\",\"#A81C2B\",\"#FAFBFD\",\"#FFE9F0\",\"#E6EEFA\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The giant pass\",\"idea\":\"An Indian professional wears an oversized blank work pass on a blue ribbon with yellow stars. The pass stands for access, which is what the EU promised beyond lower import taxes.\",\"beats\":\"Read the claim, meet the professional, notice the huge pass, then read that consent is still pending.\",\"alt\":\"Illustration of an Indian woman in office clothes holding a laptop, with a giant blank pass hanging from a starry blue ribbon around her neck, on a pink background.\",\"art\":{\"prompt\":\"Clean contemporary editorial illustration with even dark navy outlines and flat colour, light paper grain. An Indian woman professional in her thirties, white shirt and navy trousers, dark hair in a low bun, calm confident look, a closed laptop under one arm. Around her neck hangs a very wide cobalt blue ribbon patterned with plain yellow five-pointed stars, holding one enormous blank white pass card as wide as her body, with a simple yellow border and an empty face. She stands in the right half of the frame, cropped at the knees by the bottom edge, her head beginning below the top 42 percent of the picture. The whole top 42 percent and the whole left half are plain, empty, flat soft pink. Bright even light, no other objects, no text, no letters, no logos\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-43/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"26 December · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"EU *pledges* steadier\",\"access across 144\",\"service subsectors\"],\"x\":60,\"y\":222,\"w\":972,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"The promise covers\",\"Indian IT firms.\",\"The European\",\"Parliament must\",\"still agree.\"],\"x\":60,\"y\":940,\"w\":430,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Flat editorial illustration with an even ink outline\",\"kept\":\"The clean line, flat colour and everyday working people of the commuter bookmark\",\"fresh\":\"One figure instead of a crowd, an oversized pass as the metaphor, and a plain pink field\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"None of the offered pictures shows services, access or a trade deal. The closest, the commuter scene, fills its frame and leaves no quiet area for the claim.\",\"taste\":{\"from\":\"20261128-191440-shots-43\",\"took\":\"Even outlines, flat colour and an ordinary working person as the hero\"}}},\"motion\":{\"action\":\"The giant pass sways gently on its blue ribbon where it hangs, a little to the left and back to the right, in one slow, steady repeating swing.\",\"still\":\"The woman, the pink ground and all text fields stay still.\"},\"echo\":{\"element\":\"The professional with the giant pass\",\"s3\":\"Seen from the side at a desk, she steadies the pass flat while two hands sign a paper beside it.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"The office in the container\",\"idea\":\"A shipping container is the usual sign of goods trade. Its doors open on a working Indian office, so the thing being exported is a service.\",\"beats\":\"See a cargo container, look inside, find an office and a professional at work, then read the 144 subsectors.\",\"alt\":\"Miniature studio set of a cobalt blue shipping container with yellow stars on its open door, showing an Indian professional working at a laptop in a small office inside, on a pink background.\",\"art\":{\"prompt\":\"Real studio photograph of a finely built miniature set. One large cobalt blue corrugated steel shipping container stands on a seamless soft pink floor against the same soft pink backdrop, seen from a slight three-quarter front angle, its two end doors open wide. Inside, instead of cargo, is a bright tidy small office: an Indian woman professional figurine in a white shirt and headset working at a laptop on a pale wooden desk, a star yellow desk lamp, a yellow chair, a steel tumbler of tea and a small marigold garland along the back wall. The outside of the open right door carries a simple ring of plain yellow five-pointed stars. The container is big, fills most of the picture's width and sits entirely in the lower 46 percent of the frame, with a small margin of floor below it. The whole upper 54 percent is plain, empty, even soft pink. Bright even softbox light, gentle contact shadow, crisp detail, blank laptop screen, no text, no letters, no logos\",\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"26 December · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"EU *pledges* steadier\",\"access across 144\",\"service subsectors\"],\"x\":60,\"y\":222,\"w\":972,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"The promise covers Indian IT firms.\",\"The European Parliament must still agree.\"],\"x\":60,\"y\":546,\"w\":972,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Studio photograph of a miniature set\",\"kept\":\"One clear object on a flat pink field, as in the editor's hot dog bookmark\",\"fresh\":\"A cargo container holding an office, a prop and a joke absent from the recent sheet\"},\"artwork\":{\"offered\":[\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261128-191440-shots-43\"],\"chose\":null,\"why\":\"The idea needs a container with an office inside, and no offered picture has one. The bookmark lends only its staging.\",\"taste\":{\"from\":\"20261130-173110-shots-04\",\"took\":\"A single bold object, glossy and well lit, on plain pink\"}}},\"motion\":{\"action\":\"The container's big starred right door swings a few degrees on its hinges and eases back to where it stood, in one slow, steady repeating movement.\",\"still\":\"The container body, the office, the figure, the pink ground and all text fields stay still.\"},\"echo\":{\"element\":\"The cobalt container with yellow stars\",\"s3\":\"Seen from above with its doors closed, its flat roof becomes the table where two hands sign the agreement.\"}}],\"chosen\":\"c\",\"why\":\"The container says trade at once and the office inside says services, so the picture answers 'beyond tax cuts' before the words do. It also leaves a clean upper field for the type and has one large part that can move. Option a is warmer, but a pass could be misread as a visa story.\"},\"strategy\":\"## Idea\\nTrade news usually shows cargo. Here the cargo container opens and there is an office inside: **the export is a service**.\\n\\n## Why this picture tells the news\\n- The container gives the context: a trade deal.\\n- The professional at her laptop gives the angle: IT and professional services, part of the EU's 144 subsectors.\\n- The yellow stars on cobalt name the European side without a logo.\\n- The door moves only a little, which suits a deal that is signed but not yet in force.\\n\\n## Claim\\nThe planner's question becomes a checkable statement with the figure 144. 'Pledges' and 'steadier access' stay close to the fact: more predictable access, not a free pass. The dek says that the European Parliament must still agree.\\n\\n## Palette\\n- Pink cover field, because recent covers used yellow, peach, purple, indigo and lilac.\\n- Cobalt carries the emphasis and the EU side. Yellow is object paint only.\\n- Green marks duty-free and access gained. Red stays unused, since nothing in the story falls.\\n- Interiors run paper, blush and mist blue.\\n\\n## The series\\n- **2:** 144 in cobalt, with a real photo of Indian IT staff at work.\\n- **3:** the container returns from above, doors closed, its roof the signing table. Date and Brussels in the text.\\n- **4:** goods get their turn: textiles, footwear or jewellery in a real photo. Nearly $33 billion in green, with 'once the terms take effect' kept close to it.\\n- **5:** contract work, 37 sectors. If self-employed work is given a figure, it is 17 sectors, shown separately.\\n- **6:** the return direction: 102 subsectors opened by India, with a European firm's team in an Indian office.\\n- **7:** a parliament chamber in a real photo. Summer 2027 is an aim, not a fixed date.\\n- **8:** a quiet close in navy and cobalt on paper: consent is the next thing to watch.\\n\\n## Guardrails\\n- Never say the deal is already in force.\\n- Do not add 144 and 102 together, or 37 and 17.\\n- Use the container on slides 1 and 3 only.\"}"
+ },
+ "review-c8221580dbd0a2587e2c": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-26T17:43:49+00:00",
+  "req": "build-20261226-221103-evening-2026-12-26-v3",
+  "attempt": "51982048137.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"India and the EU signed a Free Trade Agreement in Brussels on 16 December 2026 that cuts import taxes and opens up services access both ways, though the European Parliament has yet to agree.\",\n\"why\": \"The slides give no clear reason for the deal, saying only that it cuts import taxes between the two sides and took nearly two decades of negotiations.\",\n\"soWhat\": \"Indian IT, professional services and goods exporters such as textiles, leather and jewellery could get easier or duty-free access to the EU once the terms take effect, possibly provisionally around summer 2027.\",\n\"confusions\": [\n{\"slide\": 2, \"line\": \"The EU pledged this access to Indian businesses under the deal.\", \"why\": \"'The deal' has not been introduced yet. The trade agreement is first named on slide 3.\"},\n{\"slide\": 4, \"line\": \"Nearly $33 billion in exports qualify for duty-free entry\", \"why\": \"It does not say whose exports or into which market. I had to guess it means Indian exports to the EU.\"},\n{\"slide\": 5, \"line\": \"Self-employed professionals get access in separate sectors.\", \"why\": \"It does not say which sectors or how many, or what 'separate' means compared with the 37.\"},\n{\"slide\": 7, \"line\": \"European Commission aims for provisional use around summer 2027\", \"why\": \"'Provisional use' is never explained. I had to guess it means applying the deal before final approval.\"},\n{\"slide\": 7, \"line\": \"The Commission wants a head start\", \"why\": \"'Head start' is a metaphor I had to decode. It does not say what gets ahead of what.\"}\n],\n\"repeats\": [\n{\"slides\": [4, 4], \"figure\": \"starts once the terms take effect\", \"why\": \"The subheading and the third bullet say the same thing.\"},\n{\"slides\": [5, 5], \"figure\": \"self-employed separate commitment\", \"why\": \"The body line repeats the end of the subheading without naming any sectors.\"},\n{\"slides\": [6, 6], \"figure\": \"EU service firms get access in India\", \"why\": \"The subheading and body line both say EU service firms get access.\"},\n{\"slides\": [7, 7], \"figure\": \"summer 2027\", \"why\": \"The body line repeats the headline's provisional use timing.\"}\n],\n\"score\": 3}",
+    "{\"freshness\":{\"elements\":[\"open shipping container holding a tiny office with a seated woman, lower half of cover\",\"star ring on a container door\",\"looping video cover over a photograph\",\"bold cover headline over art\",\"headline and body over a busy open-plan office photo at the foot\",\"two suited hands signing a paper on a container top, top band\",\"photo band across the top over the headline\",\"warehouse stacked with cartons and sacks, top band\",\"headline over a three-row bullet list with rules\",\"two men at desktop monitors, photo across the foot\",\"glass-walled office floor photo across the foot\",\"headline and body on a light ground over a foot photo\",\"modern glass office block with paved forecourt, top band\",\"follow slide with brand lockup and plain headline\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"The container-office motif is new, and the shared layouts carry no resting element.\"},\"desk\":{\"figures\":[],\"fixes\":[{\"slide\":3,\"change\":\"Put the headline in the past tense, since the signing was ten days ago.\",\"set\":{\"headline\":\"India and EU signed on 16 December 2026\"}},{\"slide\":4,\"change\":\"Name whose exports and which market, and remove the repeated start condition.\",\"set\":{\"headline\":\"Nearly $33 billion of Indian exports set for duty-free EU entry\",\"dek\":\"Duty-free means no import tax to pay.\",\"body\":[\"Textiles, apparel and footwear exports are covered.\",\"Leather, marine products, and gems and jewellery are covered.\",\"This starts once the agreement takes effect.\"]}},{\"slide\":5,\"change\":\"Give the self-employed sector count and remove the repeated line.\",\"set\":{\"dek\":\"The EU has agreed to market access for Indian professionals working on specific contracts.\",\"body\":[\"Self-employed Indian professionals get market access in 17 sectors.\"]}}],\"clearer\":[{\"slide\":2,\"set\":{\"body\":[\"The EU pledged this access to Indian businesses under its trade agreement with India.\",\"It covers IT, IT-enabled and professional services.\"]}},{\"slide\":6,\"set\":{\"dek\":\"The commitments run both ways. Here, India is making them to the EU.\",\"body\":[\"A subsector is a smaller branch within a wider service industry.\"]}},{\"slide\":7,\"set\":{\"body\":[\"Provisional application means using the agreement before every final approval is complete.\"]}}],\"slide3\":\"Two suited hands sign a paper on the cover's blue EU container, above fully readable headline, body and follow footer.\",\"rule\":\"I checked dates hardest, and slide 3's headline used present tense for a signing already past.\",\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Figures hold, but slide 3's tense, slide 4's missing market and slide 5's missing count need fixing.\"},\"motion\":{\"review\":\"pass: The container doors, mainly the starred right one, swing and ease back while the body, figure and ground stay still.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 4458,
+        "cache_read": 0,
+        "cache_write": 22699,
+        "total": 27161
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.5,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "review-7f6ee17ba51ad226bd1b": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T17:45:42+00:00",
+  "req": "build-20261226-221103-evening-2026-12-26-v3",
+  "attempt": "51982048137.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"India and the EU signed a Free Trade Agreement in Brussels on 16 December 2026 that cuts import taxes and includes promises to open up services trade, though the European Parliament has yet to agree to it.\", \"why\": \"The slides give no clear reason for the deal, saying only that it followed nearly two decades of negotiations and that it cuts import taxes between the two sides.\", \"soWhat\": \"Indian exporters of goods such as textiles and jewellery, and IT and professional services firms, could get easier access to the EU once the agreement takes effect, possibly provisionally around summer 2027.\", \"confusions\": [{\"slide\": 2, \"line\": \"Indian IT and professional services firms get a promise of more predictable access.\", \"why\": \"The slides never say what would become more predictable or what firms can do with this access that they could not do before, so I had to guess that it means fewer sudden rule changes when selling services in the EU.\"}, {\"slide\": 5, \"line\": \"The EU has agreed to market access for Indian professionals working on specific contracts.\", \"why\": \"\\\"Market access\\\" is not explained by what it lets these people do. I had to guess whether it means they can travel to the EU to work or only serve EU clients.\"}, {\"slide\": 6, \"line\": \"India makes commitments in 102 service subsectors\", \"why\": \"The slide explains \\\"subsector\\\" but not what India is committing to do, so I had to guess that it is opening these services to EU firms.\"}], \"repeats\": [], \"score\": 3}",
+    "{\"freshness\":{\"elements\":[\"open miniature shipping container holding a tiny office, lower half of cover\",\"figurine woman at a laptop under a desk lamp, inside the container\",\"ring of gold stars on a container wall\",\"looping video cover over a photograph\",\"bold cover headline over art\",\"headline and text over a busy open-plan office photo at foot\",\"two hands signing one sheet on a container top\",\"photo band across the top over the headline\",\"warehouse of cartons and sacks at sunset, top band\",\"headline over a three-row list block on a light ground\",\"two men sharing monitors in a dim office, foot photo\",\"headline and two text paragraphs over a foot photo\",\"glass-walled office floor with seated workers, slide 6\",\"modern glass office block with empty plaza, top band\",\"follow slide with brand lockup and plain headline\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"Layouts repeat house habits, but the container office and signing scene are new, and nothing resting returns.\"},\"desk\":{\"figures\":[],\"fixes\":[{\"slide\":3,\"change\":\"Say the tax cuts are still to come, since the agreement has not taken effect.\",\"set\":{\"dek\":\"They signed the Free Trade Agreement in Brussels. It will cut import taxes once it starts.\"}}],\"clearer\":[{\"slide\":2,\"set\":{\"dek\":\"Indian IT and professional services firms get a promise of steadier terms for planning EU business.\"}},{\"slide\":5,\"set\":{\"dek\":\"The EU has agreed to let Indian professionals offer services in its market under specific contracts.\"}},{\"slide\":6,\"set\":{\"dek\":\"The commitments run both ways. India promises EU businesses more predictable access to these services.\"}}],\"slide3\":\"Two hands sign a sheet on the cover's EU container above the words, and every line reads fully.\",\"rule\":\"I checked dates and status hardest; slide 3's present-tense tax cut overstated an agreement still awaiting consent.\",\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Figures match the facts, but slide 3 reads as though import taxes are already being cut.\"},\"motion\":{\"review\":\"pass: The container's right door visibly swings open and eases back, with slight left-door movement, while office and background hold.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 4323,
+        "cache_read": 0,
+        "cache_write": 22392,
+        "total": 26719
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.5,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "repair-round-a262194dd086453005e3": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T17:46:29+00:00",
+  "req": "build-20261226-221103-evening-2026-12-26-v3",
+  "attempt": "51982048137.1",
+  "reply": [
+   {
+    "2": {
+     "set": {
+      "dek": "Indian IT and professional services firms get access to 144 service subsectors with fewer sudden rule changes.",
+      "copy": [
+       "The EU pledged this under its trade agreement with India.",
+       "It covers IT, IT-enabled and professional services."
+      ]
+     },
+     "why": "Dek now explains what more predictable access means, in plain words naming the firms; copy stays within limits."
+    }
+   },
+   {
+    "input_tokens": 481,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 82,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "repair-round-again-e48d514251babbf5434a": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T17:46:34+00:00",
+  "req": "build-20261226-221103-evening-2026-12-26-v3",
+  "attempt": "51982048137.1",
+  "reply": [
+   {
+    "2": {
+     "set": {
+      "dek": "Indian IT and professional services firms get more predictable access to the EU market under trade rules.",
+      "copy": [
+       "The EU pledged this access under its trade agreement with India.",
+       "It covers IT, IT-enabled and professional services."
+      ]
+     },
+     "why": "Dek now says what becomes predictable (access to the EU market under trade rules) and stays within 16 words per sentence, 26 total, and avoids repeating 144."
+    }
+   },
+   {
+    "input_tokens": 302,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 768,
+    "output_tokens": 95,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "repair-round-short-4b569f3708955dd5da65": {
+  "step": "repair-round-short",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T17:46:41+00:00",
+  "req": "build-20261226-221103-evening-2026-12-26-v3",
+  "attempt": "51982048137.1",
+  "reply": [
+   {
+    "2": {
+     "set": {
+      "dek": "Indian IT and professional services firms can plan EU sales knowing the rules will change less often.",
+      "copy": [
+       "The EU pledged this access under its trade agreement with India.",
+       "It covers IT, IT-enabled and professional services."
+      ]
+     },
+     "why": "Explains what becomes predictable — fewer sudden rule changes — within dek limits, keeping the firms in the words."
+    }
+   },
+   {
+    "input_tokens": 475,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 512,
+    "output_tokens": 87,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "recheck-53995d0fc8c86378694c": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-26T17:47:48+00:00",
+  "req": "build-20261226-221103-evening-2026-12-26-v3",
+  "attempt": "51982048137.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"The EU promised more predictable access to its services market across 144 subsectors, which matters for Indian IT and professional services firms, under a trade agreement with India.\", \"why\": \"It is part of the India-EU Free Trade Agreement signed in Brussels, in which both sides make services commitments, though the European Parliament still has to agree.\", \"soWhat\": \"Indian IT and professional services companies could get steadier business access to Europe, but not yet, with provisional use aimed for around summer 2027.\", \"confusions\": [{\"slide\": 2, \"line\": \"It covers IT, IT-enabled and professional services.\", \"why\": \"I had to guess whether these are all that the 144 subsectors cover or only the parts that matter most to India, since 144 sounds far broader than these three.\"}], \"repeats\": [], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":2,\"figure\":\"144\",\"fact\":\"F03\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":2,\"set\":{\"body\":[\"The EU pledged this access under its trade agreement with India.\",\"IT, IT-enabled and professional services are among the areas covered.\"]}}],\"question\":{\"slide\":2,\"understood\":false,\"missing\":\"That IT, IT-enabled and professional services are only examples among the 144 subsectors.\",\"kind\":\"blocking\"},\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"The figure and facts match the pack; only the list of covered services needs clearer wording.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1970,
+        "cache_read": 0,
+        "cache_write": 6687,
+        "total": 8661
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-ae6487c8fd2e5b2bd21b": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T17:49:16+00:00",
+  "req": "build-20261226-221103-evening-2026-12-26-v3",
+  "attempt": "51982048137.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"Under its trade agreement with India, the EU has made commitments across 144 service subsectors, including IT, IT-enabled and professional services.\",\"why\":\"The two sides signed a Free Trade Agreement after nearly two decades of negotiations, and in it each promises the other more predictable access to services.\",\"soWhat\":\"Indian IT and professional services companies could get steadier access to the EU market, but the European Parliament must still agree, with provisional use targeted for around summer 2027.\",\"confusions\":[{\"slide\":2,\"line\":\"EU makes commitments across 144 service subsectors\",\"why\":\"\\\"Service subsectors\\\" is not explained here, so I had to guess that it means smaller branches of service industries until slide 6 defined it.\"}],\"repeats\":[],\"score\":4}",
+    "{\"desk\":{\"figures\":[{\"slide\":2,\"figure\":\"144\",\"fact\":\"F03\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":2,\"set\":{\"body\":[\"The EU pledged this access under its trade agreement with India.\",\"Subsectors are narrower service areas, including IT, IT-enabled and professional services.\"]}}],\"question\":{\"slide\":2,\"understood\":true,\"missing\":\"none\",\"kind\":\"minor\"},\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 2 matches F03, and the earlier unclear line about covered services is now settled.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2057,
+        "cache_read": 0,
+        "cache_write": 6486,
+        "total": 8547
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ }
+}

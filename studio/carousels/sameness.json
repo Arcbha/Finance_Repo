@@ -570,7 +570,13 @@
     "photo band across the top over headline and two text blocks, slides 5 and 6",
     "headline over a numbered three-step ruled list",
     "busy trading floor photo band across the top over the headline",
-    "headline and two text blocks over a foot photo band"
+    "headline and two text blocks over a foot photo band",
+    "headline and body over a busy open-plan office photo at the foot",
+    "glass-walled office floor photo across the foot",
+    "headline and body on a light ground over a foot photo",
+    "headline and text over a busy open-plan office photo at foot",
+    "headline and two text paragraphs over a foot photo",
+    "glass-walled office floor with seated workers, slide 6"
    ],
    "concepts": [
     "block",
@@ -685,7 +691,9 @@
     "trading desk with many monitors in a picture band along the foot",
     "equipment hall with transformer cabinets in a picture band along the foot",
     "trading hall with a wall of chart screens",
-    "exchange building street photo in a foot band, slide 2"
+    "exchange building street photo in a foot band, slide 2",
+    "two suited hands signing a paper on a container top, top band",
+    "two hands signing one sheet on a container top"
    ],
    "concepts": [
     "block",
@@ -6349,7 +6357,8 @@
     "bulleted three-row list under hairline rules",
     "centred headline over three ruled bullet rows",
     "three-bullet list between thin rules beside a picture",
-    "headline over a bulleted list with divider rules"
+    "headline over a bulleted list with divider rules",
+    "headline over a three-row bullet list with rules"
    ],
    "concepts": [
     "bullet",
@@ -9887,7 +9896,9 @@
   "E1051": {
    "name": "stacked cartons in a warehouse",
    "aliases": [
-    "warehouse forklift and stacked cartons"
+    "warehouse forklift and stacked cartons",
+    "warehouse stacked with cartons and sacks, top band",
+    "warehouse of cartons and sacks at sunset, top band"
    ],
    "concepts": [
     "carton",
@@ -12415,6 +12426,113 @@
     "foot",
     "text-l",
     "wall",
+    "zone"
+   ]
+  },
+  "E1251": {
+   "name": "open shipping container holding a tiny office with a seated woman, lower half of cover",
+   "aliases": [
+    "open miniature shipping container holding a tiny office, lower half of cover"
+   ],
+   "concepts": [
+    "container",
+    "cover",
+    "figure",
+    "hold",
+    "office",
+    "open",
+    "seat",
+    "shipp",
+    "tiny"
+   ]
+  },
+  "E1252": {
+   "name": "star ring on a container door",
+   "aliases": [
+    "ring of gold stars on a container wall"
+   ],
+   "concepts": [
+    "container",
+    "disc",
+    "door",
+    "star"
+   ]
+  },
+  "E1253": {
+   "name": "two men at desktop monitors, photo across the foot",
+   "aliases": [
+    "two men sharing monitors in a dim office, foot photo"
+   ],
+   "concepts": [
+    "desktop",
+    "foot",
+    "men",
+    "monitor",
+    "photo"
+   ]
+  },
+  "E1254": {
+   "name": "modern glass office block with paved forecourt, top band",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "forecourt",
+    "glas",
+    "modern",
+    "office",
+    "pav",
+    "zone"
+   ]
+  },
+  "E1255": {
+   "name": "figurine woman at a laptop under a desk lamp, inside the container",
+   "aliases": [],
+   "concepts": [
+    "container",
+    "desk",
+    "figure",
+    "figurine",
+    "inside",
+    "lamp",
+    "laptop"
+   ]
+  },
+  "E1256": {
+   "name": "modern glass office block with empty plaza, top band",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "empty",
+    "glas",
+    "modern",
+    "office",
+    "plaza",
+    "zone"
+   ]
+  },
+  "E1257": {
+   "name": "modern glass office block with empty plaza, top band",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "empty",
+    "glas",
+    "modern",
+    "office",
+    "plaza",
+    "zone"
+   ]
+  },
+  "E1258": {
+   "name": "modern glass office block with empty plaza, top band",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "empty",
+    "glas",
+    "modern",
+    "office",
+    "plaza",
     "zone"
    ]
   }
@@ -15185,6 +15303,38 @@
     "busy trading floor photo band across the top over the headline",
     "headline and two text blocks over a foot photo band",
     "brass exchange bell before blue chart screens in a foot band"
+   ]
+  },
+  "evening-2026-12-26-v3": {
+   "elements": [
+    "E1251",
+    "E1255",
+    "E1252",
+    "E433",
+    "E836",
+    "E039",
+    "E041",
+    "E1051",
+    "E1253",
+    "E1258",
+    "E603"
+   ],
+   "phrases": [
+    "open miniature shipping container holding a tiny office, lower half of cover",
+    "figurine woman at a laptop under a desk lamp, inside the container",
+    "ring of gold stars on a container wall",
+    "looping video cover over a photograph",
+    "bold cover headline over art",
+    "headline and text over a busy open-plan office photo at foot",
+    "two hands signing one sheet on a container top",
+    "photo band across the top over the headline",
+    "warehouse of cartons and sacks at sunset, top band",
+    "headline over a three-row list block on a light ground",
+    "two men sharing monitors in a dim office, foot photo",
+    "headline and two text paragraphs over a foot photo",
+    "glass-walled office floor with seated workers, slide 6",
+    "modern glass office block with empty plaza, top band",
+    "follow slide with brand lockup and plain headline"
    ]
   }
  }
