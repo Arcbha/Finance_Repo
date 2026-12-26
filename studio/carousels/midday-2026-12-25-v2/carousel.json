@@ -36,7 +36,7 @@
       "component": "LOCK-IN",
       "cite": "F04",
       "who": "listed companies outside benchmark indices",
-      "dek": "Those outside the benchmark indices would join on July 1, 2027.",
+      "dek": "They are the top listed companies outside the benchmark indices, the Nifty 50 and Sensex.",
       "block": "para",
       "picture": {
         "subject": "A stock exchange trading hall with index screens above the floor",
@@ -44,7 +44,7 @@
         "why": "Benchmark constituents are the current test group for the rules; the trading hall is where the distinction between those companies and the rest plays out.",
         "medium": "photographic"
       },
-      "heading": "Sebi sets start date for 1,000 listed companies",
+      "heading": "Sebi proposes July 1, 2027 for 1,000 companies",
       "fact": "F04 | The top 1,000 listed companies, excluding benchmark constituents, will come under the extended framework from July 1, 2027, Sebi proposed on 24 December 2026. | Top 1,000 listed companies outside the benchmarks | S01 | — | OK · values 01 04 1 1,000 2026 2027 24 4",
       "slot": "data",
       "kind": "number",
@@ -54,12 +54,12 @@
       "layout": "statement",
       "medium": "photo",
       "lockedCopy": {
-        "heading": "Sebi sets start date for 1,000 listed companies",
-        "dek": "Those outside the benchmark indices would join on July 1, 2027."
+        "heading": "Sebi proposes July 1, 2027 for 1,000 companies",
+        "dek": "They are the top listed companies outside the benchmark indices, the Nifty 50 and Sensex."
       },
       "blockFixed": true,
       "copy": [
-        "Their staff and close relatives would stop trading the company's shares until price-sensitive news is public."
+        "From that day, their staff and close relatives would face the wider trading freeze."
       ],
       "art": "A modern Indian stock exchange trading hall seen from above, rows of brokers' desks in dim blue light, large illuminated index display boards on the wall, cool ambient light, wide angle, realistic photograph. No readable text, no numbers, no names, no logos.",
       "motif": "trading window glass",
@@ -88,10 +88,10 @@
       "cite": "F01",
       "who": "designated staff and their immediate relatives",
       "whoTold": true,
-      "dek": "Staff and their relatives would pause trading for any unpublished price-sensitive information.",
+      "dek": "Mergers, dividends and changes in top management would also bring a trading pause.",
       "block": "para",
       "copy": [
-        "Today the pause applies only around financial results. Sebi wants to stop insider trading."
+        "Today staff and relatives are paused only around financial results. Sebi wants to stop insider trading, which is trading on secret company news."
       ],
       "picture": {
         "subject": "A broker's desk screen showing an order-entry window",
@@ -152,7 +152,7 @@
       "cite": "F01",
       "who": "people whose PAN is flagged",
       "whoTold": true,
-      "dek": "During the pause, covered staff and relatives cannot trade that company’s shares.",
+      "dek": "The block works through PAN, the tax number linked to a person’s trades.",
       "block": "bullets",
       "picture": {
         "subject": "A brokerage trading terminal being locked out mid-order",
@@ -161,11 +161,11 @@
         "medium": "photographic"
       },
       "bullets": [
-        "The block works through PAN, their tax identity number.",
-        "It targets trading on unpublished price-sensitive information, or UPSI.",
-        "Only that company's shares are frozen; others stay open."
+        "It stops staff trading on news the public does not have.",
+        "They and close relatives cannot trade the company’s shares meanwhile.",
+        "Shares of other companies stay open to them."
       ],
-      "heading": "Sebi’s proposal blocks trades in the affected security",
+      "heading": "Sebi’s proposal blocks trades in one company only",
       "fact": "F01 | Sebi proposed extending the automated freezing of PANs of designated persons and their immediate relatives at the securities level during trading window closures to cover all unpublished price sensitive information (UPSI) events, on Thursday 24 December 2026. | Listed-company compliance teams, designated persons and their immediate relatives | S01 | — | OK · values 01 1 2026 24",
       "kind": "steps",
       "openLine": "New listings get a separate start rule.",
@@ -174,8 +174,8 @@
       "layout": "diagonal",
       "medium": "chart",
       "lockedCopy": {
-        "heading": "Sebi’s proposal blocks trades in the affected security",
-        "dek": "During the pause, covered staff and relatives cannot trade that company’s shares."
+        "heading": "Sebi’s proposal blocks trades in one company only",
+        "dek": "The block works through PAN, the tax number linked to a person’s trades."
       },
       "blockFixed": true,
       "art": "Over-the-shoulder view of a trader at a desk, a monitor showing a red refusal message on an order window, fingers on the keyboard, cold blue office light, shallow depth of field, photorealistic. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
@@ -205,10 +205,10 @@
       "cite": "F07",
       "who": "companies listing after the circular",
       "whoTold": true,
-      "dek": "This covers companies listing after Sebi issues its circular, the formal rule notice.",
+      "dek": "This covers companies that list after Sebi issues its circular, the formal rule notice.",
       "block": "para",
       "copy": [
-        "Their pauses begin on the first day of the second quarter after the listing quarter."
+        "One full quarter would pass after the quarter they list in. The freeze would apply from the first day of the next quarter."
       ],
       "picture": {
         "subject": "A company listing ceremony on an exchange platform with a bell",
@@ -216,7 +216,7 @@
         "why": "A new listing is the starting point the slide describes; the exchange platform is where that happens.",
         "medium": "photographic"
       },
-      "heading": "Sebi ties new listings to their listing quarter",
+      "heading": "Sebi gives newly listed companies a later start",
       "fact": "F07 | Companies getting listed after the issuance of the circular will be covered from the first day of the second quarter following their listing quarter, Sebi proposed. | Companies planning to list after the circular is issued | S01 | — | OK · values 01 07 1 7",
       "kind": "answer",
       "openLine": "The next batch of already-listed companies would start on a fixed date.",
@@ -225,19 +225,16 @@
       "layout": "timeline-rail",
       "medium": "photo",
       "lockedCopy": {
-        "heading": "Sebi ties new listings to their listing quarter"
+        "heading": "Sebi gives newly listed companies a later start"
       },
       "blockFixed": true,
-      "art": "A group of executives on a stock exchange podium at a listing ceremony, a hand on a brass bell, bright stage lights, blurred banners behind, photorealistic. No readable text, no numbers, no names, no logos.",
+      "art": "An Indian company's listing day at a stock exchange: an Indian woman founder in a plain sari and an Indian man in an open-collar shirt press down together on one large brass bell on a wooden table, small team clapping behind them, a plain wall in the background, editorial photograph, natural light. No flags, no banners. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
       "motif": "trading window glass",
       "builtBy": "slide_build",
       "palette": {
         "ground": "#FBFCFD",
         "accent": "#1F4FA3"
       },
-      "seedreamAssets": [
-        "studio/carousels/midday-2026-12-25-v2/assets/seedream/midday-2026-12-25-v2-s5.png"
-      ],
       "src": "studio/carousels/midday-2026-12-25-v2/build/slide-5.png",
       "frame": 0,
       "chromeColors": {
@@ -255,15 +252,15 @@
       "cite": "F05",
       "who": "companies in the next batch",
       "whoTold": true,
-      "dek": "This group comes after the companies that join in July.",
+      "dek": "They rank just below the group that would start in July.",
       "block": "para",
       "picture": {
-        "subject": "Two groups of listed company office towers at dusk",
+        "subject": "Two groups of company staff at an office entrance, one going in and one waiting",
         "kind": "place",
-        "why": "Shows the later batch as a second set of real companies, not an abstract group.",
+        "why": "The first group is already going in and the second waits its turn, as the next 1,000 companies would.",
         "medium": "photographic"
       },
-      "heading": "Sebi proposes October 1, 2027 for the next batch",
+      "heading": "Sebi proposes October 1, 2027 for the next 1,000 companies",
       "fact": "F05 | The next 1,000 companies will be covered by the extended framework from October 1, 2027, Sebi proposed on 24 December 2026. | The next 1,000 listed companies in the rollout | S01 | — | OK · values 01 05 1 1,000 2026 2027 24 5",
       "kind": "chart",
       "pays": "Gives the proposed fixed date for the following batch.",
@@ -271,23 +268,20 @@
       "layout": "split-vertical",
       "medium": "chart",
       "lockedCopy": {
-        "heading": "Sebi proposes October 1, 2027 for the next batch",
-        "dek": "This group comes after the companies that join in July."
+        "heading": "Sebi proposes October 1, 2027 for the next 1,000 companies",
+        "dek": "They rank just below the group that would start in July."
       },
       "blockFixed": true,
       "copy": [
         "Their staff and close relatives would face the wider trading pause three months later."
       ],
-      "art": "An aerial dusk view of two clusters of modern corporate office towers in an Indian business district, warm window lights, hazy sky, realistic photograph. No readable text, no numbers, no names, no logos.",
+      "art": "Wide daylight view of the entrance steps of an Indian office building: one group of Indian office workers walks in through the open glass door, a second, separate group stands waiting in line behind a low rope in the foreground, editorial photograph, clear daylight. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
       "motif": "trading window glass",
       "builtBy": "slide_build",
       "palette": {
         "ground": "#FFF7B8",
         "accent": "#1F4FA3"
       },
-      "seedreamAssets": [
-        "studio/carousels/midday-2026-12-25-v2/assets/seedream/midday-2026-12-25-v2-s6.png"
-      ],
       "src": "studio/carousels/midday-2026-12-25-v2/build/slide-6.png",
       "frame": 0,
       "chromeColors": {
