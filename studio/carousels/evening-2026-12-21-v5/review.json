@@ -1,21 +1,5 @@
 {
  "slug": "evening-2026-12-21-v5",
- "export": "021b50f9066fe2e9",
- "defects": [
-  {
-   "slide": 7,
-   "area": "reader",
-   "what": "“RBI plans to favour loans of varying lengths”: Slide 4 says VRR means variable-rate repo, so it is the rate that varies. I had to guess whether 'varying lengths' means these same VRR loans or a new kind of longer or mixed-term loan."
-  },
-  {
-   "slide": 7,
-   "area": "reader",
-   "what": "“Bank funding teams will watch these loan terms as certificates of deposit come due.”: No particular loan terms have been stated before 'these' on this slide, so I had to guess whether it means the length of the loans, the rate or other conditions."
-  },
-  {
-   "slide": 7,
-   "area": "desk",
-   "what": "Attribute the plan to a person familiar, and say plainly that these repo loans vary in duration."
-  }
- ]
+ "export": "53500ca9cf97d029",
+ "defects": []
 }

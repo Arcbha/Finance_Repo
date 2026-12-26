@@ -11964,6 +11964,28 @@
     "machine",
     "wire"
    ]
+  },
+  "E1216": {
+   "name": "stone colonnade facade photo band across the top",
+   "aliases": [],
+   "concepts": [
+    "colonnade",
+    "facade",
+    "photo",
+    "stone",
+    "zone"
+   ]
+  },
+  "E1217": {
+   "name": "stone colonnade facade photo band across the top",
+   "aliases": [],
+   "concepts": [
+    "colonnade",
+    "facade",
+    "photo",
+    "stone",
+    "zone"
+   ]
   }
  },
  "posts": {
@@ -14435,9 +14457,8 @@
     "E041",
     "E1153",
     "E005",
-    "E1174",
     "E1199",
-    "E1202",
+    "E1210",
     "E1154",
     "E1139",
     "E1155",
@@ -14673,6 +14694,42 @@
     "writing hand at a frosted teller window, slide 5",
     "glowing line chart on a desk monitor, slide 6",
     "shuttered bank frontage with waiting people, slide 7"
+   ]
+  },
+  "evening-2026-12-21-v5": {
+   "elements": [
+    "E1062",
+    "E122",
+    "E433",
+    "E1063",
+    "E1064",
+    "E1065",
+    "E039",
+    "E1217",
+    "E756",
+    "E041",
+    "E1066",
+    "E1067",
+    "E1112",
+    "E1166",
+    "E603"
+   ],
+   "phrases": [
+    "painted man pulling out huge empty pockets like wings, centred under the cover headline",
+    "headline top-left over art at the foot",
+    "looping video cover of a painted figure on a flat ground",
+    "two label-and-value rows between thin rules above a photo",
+    "period clerks' office photo with desk lamp across the lower half",
+    "painted man's head in profile before a bank branch front",
+    "follow line under a picture band",
+    "stone colonnade facade photo band across the top",
+    "centred headline over three ruled bullet rows",
+    "small round seal centred at the foot",
+    "hands counting notes and writing, photo across the foot",
+    "photo band across the top over the headline",
+    "crowded bank counter queue photo",
+    "empty boardroom with city window photo across the upper half",
+    "large follow headline over a seal and signature row"
    ]
   }
  }

@@ -132,3 +132,14 @@ Why: Slide 1's figures and period match F01, and the loss comparison makes the s
 Cold read: PASS
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-26T12:46:15+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: f21e7308a3bddf3e
+
+
+Why: Slide 1's figures and period match F01, and the loss comparison makes the swing clear.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS

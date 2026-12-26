@@ -810,6 +810,116 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-21-v5",
+   "kind": "carousel",
+   "title": "Banks run over ₹3 trillion short of cash",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2026-12-21-v5/01.mp4",
+     "poster": "studio/previews/carousels/evening-2026-12-21-v5/01.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v5/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v5/02.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v5/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v5/03.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v5/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v5/04.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v5/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v5/05.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v5/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v5/06.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v5/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v5/07.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v5/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-21-v5/08.jpg",
+     "full": "studio/carousels/evening-2026-12-21-v5/out/08.png"
+    }
+   ],
+   "caption": "When bulk deposits come due, where do banks get the money to repay them?",
+   "rendered": "2026-12-26T12:58:23Z",
+   "created": "2026-12-25T15:57:50Z",
+   "postDate": "2026-12-21",
+   "coverOptions": {
+    "poster": "evening-2026-12-21-v5-cover",
+    "chosen": "a",
+    "why": "Turned-out pockets say 'short of cash' at phone size, before the claim is read. The banker can also act out slide 3, where lenders explain themselves to the RBI, and the pocket cloth gives a large, simple movement clear of the words.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The turned-out pockets",
+      "idea": "A well-dressed banker pulls both trouser pockets inside out and finds them empty. It is the plainest picture of being short of cash, and it sets up the RBI's question about repayment.",
+      "beats": "Read the shortage, see the bright empty pockets, then learn that the RBI wants to know how the banks will repay.",
+      "src": "studio/posters/evening-2026-12-21-v5-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The purse with nothing in it",
+      "idea": "Two hands hold a giant purse wide open towards us, and it is empty. The photograph asks the RBI's question without a word: where will the repayment come from?",
+      "beats": "Read who is asking and how much is due, look into the empty purse, then learn why the timing hurts.",
+      "src": "studio/posters/evening-2026-12-21-v5-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.6
+     }
+    },
+    "tokens": {
+     "input": 8,
+     "output": 4124,
+     "cache_read": 0,
+     "cache_write": 17223,
+     "total": 21355
+    },
+    "minutes": 0.6,
+    "failovers": 0,
+    "finished": "2026-12-26T12:58:39+00:00",
+    "kind": "evening",
+    "total_pct": 4.0,
+    "runs": 5
+   },
+   "state": "ready",
+   "issues": []
+  },
+  {
    "slug": "midday-2026-12-26-v7",
    "kind": "carousel",
    "title": "Why did Karur Vysya Bank pause its app?",
@@ -1254,124 +1364,8 @@
    },
    "state": "needs-repair",
    "issues": [
-    "Pending review: cover motion",
-    "Pending review: visual freshness",
-    "facts: slide 1: desk: 24 December · Evening has no confirmed fact: remove it"
-   ]
-  },
-  {
-   "slug": "evening-2026-12-21-v5",
-   "kind": "carousel",
-   "title": "Banks run over ₹3 trillion short of cash",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "video",
-     "src": "studio/previews/carousels/evening-2026-12-21-v5/01.mp4",
-     "poster": "studio/previews/carousels/evening-2026-12-21-v5/01.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v5/out/01.mp4"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v5/02.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v5/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v5/03.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v5/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v5/04.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v5/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v5/05.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v5/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v5/06.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v5/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v5/07.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v5/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-21-v5/08.jpg",
-     "full": "studio/carousels/evening-2026-12-21-v5/out/08.png"
-    }
-   ],
-   "caption": "When bulk deposits come due, where do banks get the money to repay them?",
-   "rendered": "2026-12-26T10:18:28Z",
-   "created": "2026-12-25T15:57:50Z",
-   "postDate": "2026-12-21",
-   "coverOptions": {
-    "poster": "evening-2026-12-21-v5-cover",
-    "chosen": "a",
-    "why": "Turned-out pockets say 'short of cash' at phone size, before the claim is read. The banker can also act out slide 3, where lenders explain themselves to the RBI, and the pocket cloth gives a large, simple movement clear of the words.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The turned-out pockets",
-      "idea": "A well-dressed banker pulls both trouser pockets inside out and finds them empty. It is the plainest picture of being short of cash, and it sets up the RBI's question about repayment.",
-      "beats": "Read the shortage, see the bright empty pockets, then learn that the RBI wants to know how the banks will repay.",
-      "src": "studio/posters/evening-2026-12-21-v5-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The purse with nothing in it",
-      "idea": "Two hands hold a giant purse wide open towards us, and it is empty. The photograph asks the RBI's question without a word: where will the repayment come from?",
-      "beats": "Read who is asking and how much is due, look into the empty purse, then learn why the timing hurts.",
-      "src": "studio/posters/evening-2026-12-21-v5-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 1.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 1.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.4
-     }
-    },
-    "tokens": {
-     "input": 4,
-     "output": 2841,
-     "cache_read": 0,
-     "cache_write": 11439,
-     "total": 14284
-    },
-    "minutes": 0.4,
-    "failovers": 0,
-    "finished": "2026-12-26T10:17:16+00:00",
-    "kind": "evening",
-    "total_pct": 3.0,
-    "runs": 4
-   },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: visual freshness",
-    "copy: slide 7: reader: “RBI plans to favour loans of varying lengths” — Slide 4 says VRR means variable-rate repo, so it is the rate that varies. I had to guess whether 'varying lengths' means these s",
-    "copy: slide 7: reader: “Bank funding teams will watch these loan terms as certificates of deposit come due.” — No particular loan terms have been stated before 'these' on this slide, so I had to guess",
-    "copy: slide 7: desk: Attribute the plan to a person familiar, and say plainly that these repo loans vary in duration. [repair refused: adds: 41 words on the slide (≤ 38)]"
+    "Refused: Follow slide",
+    "✗ Follow slide"
    ]
   },
   {
