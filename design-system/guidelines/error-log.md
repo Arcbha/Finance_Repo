@@ -3397,3 +3397,13 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: found on review by Account 2 and the learnings thread: "Tata Steel rose" in a post on Tata Motors was sent back with "write 'Tata Motors'", which would put the wrong company beside the move.
 - Rule: a first word followed by another name is another company (`carousel.alone`). "Tata rose", "Tata Shares" and "Tata Q3" are still sent back.
 - Check: engine/test_figure_stays.py.
+
+## E-495 · 2026-12-26 · A yield explained in brackets was "unexplained"
+- Symptom: postmarket-2026-12-17-v2 stopped at its slide words after three answers: "The yield (the return at the current price) on government bonds rose" under a kicker "Bond yield up". The check looked for "is" or "means", and then asked for "bonds" as well.
+- Rule: an explanation in brackets, or "yield, or return," beside the word counts on the same slide; brackets with a figure do not. "The yield (the return …) on government bonds" leaves no bond to explain (`editorial.jargon_issues`, `edition.unexplained`).
+- Check: engine/test_figure_stays.py.
+
+## E-496 · 2026-12-26 · "Shareholders can see …" in front of a plain fact
+- Symptom: evening-2026-12-24-v2 ended needs-repair on one line. The desk had asked for shareholders to be named, the line became "Shareholders can see lending services brought in 18.45% …", and the reader asked why shareholders are looking on.
+- Rule: the sentence stands without its onlookers when another slide names the group (`claims.onlookers`), when slide words are written and before a look that is bought anyway.
+- Check: engine/test_figure_stays.py.

@@ -94,6 +94,10 @@ def unexplained(slides):
             hit = re.search(term, public, re.IGNORECASE)
             if hit and term not in seen:
                 seen.add(term)
+                # "The yield (the return at the current price) on government bonds": what the bonds pay and who borrows stand in one breath, and a
+                # second bracket would not fit the sentence (postmarket-2026-12-17-v2, E-495)
+                if term == r"\bbonds?\b" and re.search(r"(?i)\byields? \([^)\d]*\breturn[^)\d]*\) on (?:\w+ )?(?:government|govt|sovereign) bonds?\b", public):
+                    continue
                 if not re.search(meaning, public, re.IGNORECASE) and not re.search(f"(?:{term}){TOLD_BESIDE}", public, re.IGNORECASE):
                     out.append((n, hit[0]))
     return out

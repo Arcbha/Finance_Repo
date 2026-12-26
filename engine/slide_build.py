@@ -1388,7 +1388,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         ours = [n for n in open_slides(spec, nums, overwrite=True)
                 if spec["slides"][n - 1].get("builtBy") == "slide_build"]          # merge keeps the planner's locked heading and dek
         drawn = any((folder(slug) / "out").glob("*.png"))              # nothing drawn yet: free on every slide (E-435, E-436)
-        named = [] if drawn else claims.described_once(spec) + claims.short_cells(spec) + [x for s in spec["slides"][1:] for x in claims.companys_own(s)]
+        named = [] if drawn else list(claims.onlookers(spec).values()) + claims.described_once(spec) + claims.short_cells(spec) + [x for s in spec["slides"][1:] for x in claims.companys_own(s)]
         if done := named + (put_right(slug, spec, ours, pack, allowed) or []):          # what code can put right costs no call (E-318)
             print("\n".join(f"put right by code: {x}" for x in done))
             save(slug, spec)
@@ -1419,7 +1419,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         if rows_or_line(s, pack):
             print(f"slide {n}: its fact has no figures left for a table, so the body is a line of text")
     drawn = any((folder(slug) / "out").glob("*.png"))          # before the first render every slide may still read better, not only the refused ones
-    for x in claims.described_once(spec, None if not drawn else todo):
+    for x in [*claims.onlookers(spec, None if not drawn else todo).values(), *claims.described_once(spec, None if not drawn else todo)]:
         print(f"put right by code: {x}")
     for n in todo:
         for x in claims.set_right(spec["slides"][n - 1], pack):
@@ -1435,7 +1435,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
 
     def free_repairs(ask_nums):
         """what code settles in new answers, before anything is judged → {slide: what still fails}"""
-        for x in [*claims.described_once(spec, None if not drawn else todo), *([] if drawn else claims.short_cells(spec))]:
+        for x in [*claims.onlookers(spec, None if not drawn else todo).values(), *claims.described_once(spec, None if not drawn else todo), *([] if drawn else claims.short_cells(spec))]:
             print(f"put right by code: {x}")
         for n in ask_nums:
             for x in claims.set_right(spec["slides"][n - 1], pack):         # the writer's own lines too (E-320)

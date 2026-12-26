@@ -1440,6 +1440,8 @@ def tidied(spec):
     for x in claims.described_once(spec, range(2, len(spec["slides"]))):
         n = int(re.match(r"slide (\d+)", x)[1])
         out[n] = "; ".join(y for y in (out.get(n), "who backs the company is told once") if y)
+    for n, x in claims.onlookers(spec).items():
+        out[n] = "; ".join(y for y in (out.get(n), x) if y)
     return out
 
 
@@ -1502,6 +1504,9 @@ def print_reviewer_words(d, spec, per_slide):
         if n > 1 and s.get("type") != "end" and (done := claims.planned(s, str(s.get("fact") or ""))):
             notes[n] = "; ".join(x for x in (notes.get(n), *done) if x)
             whole |= {n} if n not in per_slide else set()
+    for n, x in claims.onlookers(spec).items() if notes else ():
+        notes[n] = "; ".join(y for y in (notes.get(n), x) if y)
+        whole |= {n} if n not in per_slide else set()
     for n, s in enumerate(spec["slides"], 1) if notes else ():     # a look is bought anyway: code's old opening goes with it (E-404)
         m = re.match(r"What matters to ([^:]{3,60}): (?=\S)", str(s.get("dek") or ""))
         if m and (group_told(spec, n, m[1]) or group_named_here(s, s["dek"][m.end():], m[1])):

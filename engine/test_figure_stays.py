@@ -280,3 +280,35 @@ def test_another_company_of_the_same_house_is_no_short_name():
     assert not said("Tata Steel rose 2%") and not said("Shares of Tata Consumer Products fell")
     for line in ("Tata rose 2%", "Tata Shares fell 2%", "On Friday Tata Q3 sales fell", "Tata. Steel prices fell"):
         assert said(line), line
+
+
+def test_a_yield_told_in_brackets_is_explained():
+    """"The yield (the return at the current price) on government bonds rose" was refused three times (postmarket-2026-12-17-v2, E-495)"""
+    import edition
+    import editorial
+    head = "India's benchmark bond yield rises to 7.2355%"
+
+    def left(dek):
+        slide = {"type": "clip", "kicker": "Bond yield up", "heading": head, "dek": dek}
+        return editorial.jargon_issues([(5, "Bond yield up"), (5, head), (5, dek), (8, "Follow")]), [t.lower() for _, t in edition.unexplained([{}, slide])]
+    assert left("The yield (the return at the current price) on government bonds rose in morning trade.") == ([], [])
+    for dek in ("The yield (7.2355% on Thursday) on government bonds rose.", "The yield (the most since May 5) rose."):
+        said, terms = left(dek)
+        assert said and terms, dek
+    assert left("The yield, or return, ended Wednesday at 7.2115%.")[1] == ["bond"]            # nothing says who borrows: bonds stay to be told
+
+
+def test_a_sentence_stands_without_its_onlookers():
+    """"Shareholders can see lending services brought in 18.45% of that revenue": why do shareholders look on? (evening-2026-12-24-v2, E-496)"""
+    import claims
+    line = "Shareholders can see lending services brought in 18.45% of that revenue."
+
+    def after(dek, other="Its shareholders are selling existing shares."):
+        spec = {"slides": [{"type": "cover"}, {"type": "clip", "who": "shareholders", "dek": other}, {"type": "clip", "who": "shareholders", "dek": "", "copy": [dek]}, {"type": "end"}]}
+        claims.onlookers(spec)
+        return spec["slides"][2]["copy"][0], spec["slides"][2].get("whoTold")
+    assert after(line) == ("Lending services brought in 18.45% of that revenue.", True)
+    assert after(line, "It sells existing shares.") == (line, None)                         # nobody else names them: the group stays
+    for x in ("Shareholders saw the stock drop 4.19% on Friday.", "Shareholders can see a block deal, one large share sale agreed in advance.",
+              "Shareholders can sell once the lock-in is over."):
+        assert after(x)[0] == x

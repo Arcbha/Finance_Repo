@@ -341,6 +341,11 @@ def jargon_issues(copy_by):
                 if any(m == n and re.match(rf"(?:.*[;:,] (?:and )?(?:its|their) |\W*(?:an? |the )?(?:[a-z-]+ ){{0,2}}){re.escape(word)}s? (?:is|are|means?) (?!\S*\d)(?:the|a|an|what|how) (?!(?:high|low|great|large|small|bigg?|weak|strong|steep|fast|slow)(?:est|er)\b|best |worst |same |most |least )[^\d]+$", s) and len(s.split()) >= 6
                        for m, s in sents):
                     continue
+                # "The yield (the return at the current price) on government bonds rose": told in brackets beside the word, below a kicker that
+                # had it first. Refused three times, and the post stopped at its slide words (postmarket-2026-12-17-v2, E-495)
+                if any(m == n and re.search(rf"\b{re.escape(word)}s? (?:on [a-z ]{{3,24}} )?\((?:the|a|an|what|how|or) (?=[^)]{{8,}}\))[^)\d]+\)|\b{re.escape(word)}s?, or (?:the )?[a-z]{{4,}},", s)
+                       for m, s in sents):
+                    continue
                 out.append(f"slide {n}: '{term}' unexplained ('{sent[:40]}') — say on this slide what it does, in plain words")
     return out
 
