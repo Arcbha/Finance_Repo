@@ -9,6 +9,15 @@
    "finding_commit": "426ac5f40b81a20ff5ff9441c5800997b8d55407",
    "reproduced": "yes",
    "overlap": "PR 767 (E-518)"
+  },
+  {
+   "at": "2026-12-26T12:14:28+00:00",
+   "status": "IMPLEMENTED",
+   "key": "a3f65c58aea676e1",
+   "reason": "E-544",
+   "finding_commit": "dc5abfd5202d19a134e35372cb50e4cd51fa8776",
+   "pr": "770",
+   "outcome": "Merged; all engine tests pass. No paid build has run with it yet"
   }
  ]
 }
