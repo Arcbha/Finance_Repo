@@ -1,55 +1,58 @@
 {
-  "id": "midday-2026-12-19-v3",
-  "started": "2026-12-26T00:06:20Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-26T00:06:20Z",
-      "note": "/midday 2026-12-19"
-    },
-    {
-      "stage": "done",
-      "at": "2026-12-26T00:21:53Z",
-      "note": "controller"
-    }
+ "id": "midday-2026-12-19-v3",
+ "started": "2026-12-26T00:06:20Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-26T00:06:20Z",
+   "note": "/midday 2026-12-19"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-26T00:21:53Z",
+   "note": "controller"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-26T04:18:20Z",
+   "note": "controller"
+  }
+ ],
+ "command": "/midday 2026-12-19",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-26T04:18:20Z",
+ "branch": "main",
+ "where": "github",
+ "publish": "ready",
+ "issues": [],
+ "cost": {
+  "session_pct": 1.0,
+  "weekly_pct": 0.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/midday 2026-12-19",
-  "pipeline": "carousel",
-  "status": "done",
-  "stage": "done",
-  "updated": "2026-12-26T00:21:53Z",
-  "branch": "main",
-  "where": "github",
-  "publish": "needs-repair",
-  "issues": [
-    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the words sit over the moving part"
-  ],
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 1.0,
     "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 1.0,
-        "weekly_pct": 0.0,
-        "minutes": 0.4
-      }
-    },
-    "tokens": {
-      "input": 4,
-      "output": 3430,
-      "cache_read": 0,
-      "cache_write": 11756,
-      "total": 15190
-    },
-    "minutes": 0.4,
-    "failovers": 0,
-    "finished": "2026-12-26T02:57:42+00:00",
-    "kind": "midday",
-    "total_pct": 4.0,
-    "runs": 3
-  }
+    "minutes": 0.4
+   }
+  },
+  "tokens": {
+   "input": 4,
+   "output": 3430,
+   "cache_read": 0,
+   "cache_write": 11756,
+   "total": 15190
+  },
+  "minutes": 0.4,
+  "failovers": 0,
+  "finished": "2026-12-26T02:57:42+00:00",
+  "kind": "midday",
+  "total_pct": 4.0,
+  "runs": 3
+ }
 }

@@ -460,11 +460,11 @@
  "recheck-b76e1a98540b66cd9a3d": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T02:57:15+00:00",
   "req": "build-20261226-072105-midday-2026-12-19-v3",
   "attempt": "51886359684.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\":\"The Centre formally set up the Eighth Central Pay Commission panel on November 3, 2025, after announcing it in January 2025, and it will recommend new pay and pensions for central government staff and pensioners.\",\"why\":\"The slides present the panel as the government's way of revising central pay and pensions, but do not say why the revision is being made now.\",\"soWhat\":\"As an investor, I should expect a larger central government pay bill, possibly some earlier urban spending on vehicles and appliances from back pay, but no boost to overall growth according to Morgan Stanley.\",\"confusions\":[],\"repeats\":[{\"slides\":[2,3],\"figure\":\"Panel will recommend pay and pensions\",\"why\":\"Slide 2 already says the Eighth Pay Commission will recommend new pay and pensions for central government staff, and slide 3's subheading says it again.\"},{\"slides\":[3,8],\"figure\":\"Follow The Rupee Magazine\",\"why\":\"The same request to follow for pay commission news appears on slide 3 and again as the closing slide.\"}],\"score\":5}",
@@ -485,6 +485,80 @@
        "requests": 2,
        "session_pct": 1.0,
        "minutes": 0.4,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-1142d535644d22471bd5": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-26T04:15:43+00:00",
+  "req": "build-20261226-084901-midday-2026-12-19-v3",
+  "attempt": "51894776213.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"The Centre formally set up the Eighth Pay Commission on November 3, 2025, and Morgan Stanley estimates that the resulting pay and pension revision could raise the central pay bill by 10–20%.\",\"why\":\"The panel was set up to recommend new pay and pensions for central government staff, and the extra cost is driven largely by back pay for past months.\",\"soWhat\":\"Back pay could bring forward urban government households' purchases of vehicles and appliances, but Morgan Stanley expects no boost to overall growth, so I should not count on a broad consumption rally.\",\"confusions\":[{\"slide\":3,\"line\":\"The Union Cabinet approved its brief on October 28, 2025.\",\"why\":\"I had to guess that \\\"brief\\\" means the panel's terms of reference, or the list of what it has been asked to examine, and not a summary or a document it submitted.\"}],\"repeats\":[{\"slides\":[3,8],\"figure\":\"Follow The Rupee Magazine\",\"why\":\"The same request to follow for pay commission updates appears on slide 3 and again on the closing slide, with little new the second time.\"}],\"score\":4}",
+    "{\"desk\":{\"figures\":[{\"slide\":3,\"figure\":\"November 3, 2025\",\"fact\":\"F10\",\"ok\":true},{\"slide\":3,\"figure\":\"October 28, 2025\",\"fact\":\"F10\",\"ok\":true},{\"slide\":3,\"figure\":\"January 2025\",\"fact\":\"F10\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":3,\"set\":{\"dek\":\"Central government employees have a stake in its work. The Union Cabinet approved its list of tasks on October 28, 2025.\"}}],\"slide3\":\"Slide 3 shows a bespectacled clerk, whole head visible, reading papers in an office above the words, and every line reads in full.\",\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 3's dates match F10, the clerk's head now shows, and the repeated pay-and-pensions line is gone.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1784,
+        "cache_read": 0,
+        "cache_write": 8584,
+        "total": 10372
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 3.0,
+       "minutes": 0.2,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-351a303f7386a5dbdfbb": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T04:17:06+00:00",
+  "req": "build-20261226-084901-midday-2026-12-19-v3",
+  "attempt": "51894776213.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"The Centre formed the Eighth Central Pay Commission panel on November 3, 2025, after announcing it in January 2025 and approving its list of tasks on October 28, 2025, and Morgan Stanley now estimates its recommendations could raise the central pay and pension bill by 10–20%.\", \"why\": \"The commission is to recommend new pay and pensions for central government staff, and back pay for earlier months largely drives the extra cost.\", \"soWhat\": \"As an investor, I should not expect a boost to overall growth, though back pay could lead urban government households to buy vehicles or appliances sooner.\", \"confusions\": [], \"repeats\": [{\"slides\": [3, 8], \"figure\": \"Follow The Rupee Magazine\", \"why\": \"Slide 3 asks me to follow for pay commission dates and costs, and slide 8 asks again to follow for the next pay commission update.\"}], \"score\": 5}",
+    "{\"desk\":{\"figures\":[{\"slide\":3,\"figure\":\"November 3, 2025\",\"fact\":\"F10\",\"ok\":true},{\"slide\":3,\"figure\":\"October 28, 2025\",\"fact\":\"F10\",\"ok\":true},{\"slide\":3,\"figure\":\"January 2025\",\"fact\":\"F10\",\"ok\":true}],\"fixes\":[],\"clearer\":[],\"slide3\":\"A bespectacled man in a blue shirt reads papers in a busy government office, above fully readable words on green.\",\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 3's dates match F10, and “list of tasks” settles the earlier unclear wording.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1669,
+        "cache_read": 0,
+        "cache_write": 8458,
+        "total": 10131
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.2,
        "account": "main",
        "outcome": "ok"
       }

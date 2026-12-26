@@ -72,3 +72,37 @@ Why: Slide 3's facts and dates are correct, but its picture cuts off the clerk's
 Cold read: FAIL — 1 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 2 fixes
+
+## Final · combined review (2026-12-26T04:14:48+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: c2a6e1a3daeef96c
+
+- Fix slide 3: Reframe the picture so the clerk's whole head shows; the top edge currently cuts off his forehead.
+
+Why: Slide 3's facts and dates are correct, but its picture cuts off the clerk's head.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 2 fixes
+
+## Final · combined review (2026-12-26T04:16:11+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: d57ac0633d6c5f30
+
+
+Why: Slide 3's dates match F10, the clerk's head now shows, and the repeated pay-and-pensions line is gone.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-26T04:17:32+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: d2b3f076cd2dcc77
+
+
+Why: Slide 3's dates match F10, and “list of tasks” settles the earlier unclear wording.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS

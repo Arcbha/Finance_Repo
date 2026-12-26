@@ -1,45 +1,25 @@
 {
-  "export": "c2a6e1a3daeef96c9b6542a1116426397eb789a9a5477ec8dbcf148ee22a1b6e",
+  "export": "d2b3f076cd2dcc776116f05a8b1b6d0c61985f4a6cf802e8bba9086ae0f441ec",
   "reader": "sonnet",
-  "at": "2026-12-26T02:57:45+00:00",
-  "what": "The Centre formally set up the Eighth Central Pay Commission panel on November 3, 2025, after announcing it in January 2025, and it will recommend new pay and pensions for central government staff and pensioners.",
-  "why": "The slides present the panel as the government's way of revising central pay and pensions, but do not say why the revision is being made now.",
-  "soWhat": "As an investor, I should expect a larger central government pay bill, possibly some earlier urban spending on vehicles and appliances from back pay, but no boost to overall growth according to Morgan Stanley.",
+  "at": "2026-12-26T04:17:24+00:00",
+  "what": "The Centre formed the Eighth Central Pay Commission panel on November 3, 2025, after announcing it in January 2025 and approving its list of tasks on October 28, 2025, and Morgan Stanley now estimates its recommendations could raise the central pay and pension bill by 10–20%.",
+  "why": "The commission is to recommend new pay and pensions for central government staff, and back pay for earlier months largely drives the extra cost.",
+  "soWhat": "As an investor, I should not expect a boost to overall growth, though back pay could lead urban government households to buy vehicles or appliances sooner.",
   "score": 5,
   "confusions": [],
   "repeats": [
-    {
-      "slides": [
-        2,
-        3
-      ],
-      "figure": "Panel will recommend pay and pensions",
-      "why": "Slide 2 already says the Eighth Pay Commission will recommend new pay and pensions for central government staff, and slide 3's subheading says it again."
-    },
     {
       "slides": [
         3,
         8
       ],
       "figure": "Follow The Rupee Magazine",
-      "why": "The same request to follow for pay commission news appears on slide 3 and again as the closing slide."
+      "why": "Slide 3 asks me to follow for pay commission dates and costs, and slide 8 asks again to follow for the next pay commission update."
     }
   ],
   "desk": {
     "rule": "I checked slide 3's cover-character rule hardest, and its chair picture shows neither the clerk nor the payslip.",
     "figures": [
-      {
-        "slide": 3,
-        "figure": "November 3, 2025",
-        "fact": "F10",
-        "ok": true
-      },
-      {
-        "slide": 3,
-        "figure": "January 2025",
-        "fact": "F10",
-        "ok": true
-      },
       {
         "slide": 2,
         "figure": "1% of GDP",
@@ -75,26 +55,32 @@
         "figure": "nearly 50%",
         "fact": "F09",
         "ok": true
-      }
-    ],
-    "fixes": [
+      },
       {
         "slide": 3,
-        "change": "Reframe the picture so the clerk's whole head shows; the top edge currently cuts off his forehead."
-      }
-    ],
-    "clearer": [
+        "figure": "November 3, 2025",
+        "fact": "F10",
+        "ok": true
+      },
       {
         "slide": 3,
-        "set": {
-          "dek": "Central government employees have a stake in its work. The Union Cabinet approved its brief on October 28, 2025."
-        }
+        "figure": "October 28, 2025",
+        "fact": "F10",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "January 2025",
+        "fact": "F10",
+        "ok": true
       }
     ],
-    "slide3": "A clerk reads papers in a busy office above the text; all lines read fully, forehead cropped.",
+    "fixes": [],
+    "clearer": [],
+    "slide3": "A bespectacled man in a blue shirt reads papers in a busy government office, above fully readable words on green.",
     "voice": "PASS",
-    "verdict": "FIX",
-    "why": "Slide 3's facts and dates are correct, but its picture cuts off the clerk's head."
+    "verdict": "PASS",
+    "why": "Slide 3's dates match F10, and “list of tasks” settles the earlier unclear wording."
   },
   "freshness": {
     "elements": [
@@ -120,17 +106,12 @@
     "slides": [
       3
     ],
-    "own": [
-      2,
-      4,
-      5
-    ],
-    "first": "a83140665bb53620"
+    "first": "d57ac0633d6c5f30"
   },
   "files": {
     "01.mp4": "b0c023ebb4b87a9e629821d80c29b73a48ccf69f72f2b915b745a3da4c79ffc1",
     "02.png": "ce7e01cca17069a63a895899328a6ce76233e125c3fae99db071bfd5ce897c82",
-    "03.png": "158a8beb5768dc9b10d4f8a284ca195d0f0049b374963eb8fc68f1bbd3f20c1e",
+    "03.png": "2c569de7cfacf02139e2b1c07d3ffca80b61a09df42dc04b835b3200d9ccc863",
     "04.png": "63bc95e829acb95a4498587c65f966d696b90a5f921acf5cb520bfb1a13b3c21",
     "05.png": "5d23d7ebcd65bf3659fc977893f905a906c9d64f14d35d14cb7bd15aadbddb47",
     "06.png": "8b4ba80719f8668b8dcb6d37a5cd441ab2de3307bd8136f4a13814cd9bd5c11d",

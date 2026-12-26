@@ -92,7 +92,7 @@
       "component": "REHOOK 1",
       "cite": "F10",
       "who": "central government employees",
-      "dek": "Central government employees are waiting for the panel to recommend salary and pension rates.",
+      "dek": "Central government employees have a stake in its work. The Union Cabinet approved its list of tasks on October 28, 2025.",
       "block": "para",
       "copy": [
         "The government announced the Eighth Central Pay Commission in January 2025."
@@ -117,7 +117,7 @@
       "medium": "3d",
       "lockedCopy": {
         "heading": "Centre formed pay panel on November 3, 2025",
-        "dek": "Central government employees are waiting for the panel to recommend salary and pension rates."
+        "dek": "Central government employees have a stake in its work. The Union Cabinet approved its list of tasks on October 28, 2025."
       },
       "blockFixed": true,
       "kicker": "Panel Formed",
@@ -151,7 +151,8 @@
       "whoTold": true,
       "seedreamAssets": [
         "studio/carousels/midday-2026-12-19-v3/assets/seedream/midday-2026-12-19-v3-s3-327346.png"
-      ]
+      ],
+      "cutNudge": -30
     },
     {
       "type": "clip",

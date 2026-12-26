@@ -768,6 +768,116 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-19-v3",
+   "kind": "carousel",
+   "title": "Morgan Stanley sees central pay bill up 10–20%",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-19-v3/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-19-v3/01.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v3/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v3/02.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v3/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v3/03.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v3/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v3/04.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v3/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v3/05.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v3/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v3/06.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v3/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v3/07.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v3/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v3/08.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v3/out/08.png"
+    }
+   ],
+   "caption": "A government pay rise can bring car purchases forward without speeding up India’s economy.",
+   "rendered": "2026-12-26T04:17:05Z",
+   "created": "2026-12-26T00:06:20Z",
+   "postDate": "2026-12-19",
+   "coverOptions": {
+    "poster": "midday-2026-12-19-v3-cover",
+    "chosen": "c",
+    "why": "The towel-backed chair says Indian government job at a glance, and its raised seat acts out the forecast rise. It leaves clean space for the type, and the towel gives one large, simple movement. Option a is warmer but needs the reader to work out that the sheet is a payslip.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The long payslip",
+      "idea": "A central government clerk holds up a payslip far too big for him: the pay bill is growing.",
+      "beats": "Read the forecast, meet the clerk, notice the oversized payslip.",
+      "src": "studio/posters/midday-2026-12-19-v3-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The raised chair",
+      "idea": "The towel-backed chair of an Indian government office is cranked up absurdly high: the pay of the person who sits there may rise.",
+      "beats": "Read the forecast, recognise the office chair, see how high its seat has gone.",
+      "src": "studio/posters/midday-2026-12-19-v3-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.4
+     }
+    },
+    "tokens": {
+     "input": 4,
+     "output": 3430,
+     "cache_read": 0,
+     "cache_write": 11756,
+     "total": 15190
+    },
+    "minutes": 0.4,
+    "failovers": 0,
+    "finished": "2026-12-26T02:57:42+00:00",
+    "kind": "midday",
+    "total_pct": 4.0,
+    "runs": 3
+   },
+   "state": "ready",
+   "issues": []
+  },
+  {
    "slug": "midday-2026-12-24-v3",
    "kind": "carousel",
    "title": "Scripbox Wealth Managers files IPO papers privately",
@@ -1102,121 +1212,6 @@
     "Pending review: cover motion",
     "Pending review: visual freshness",
     "plan: up to ₹180 crore is told twice (slides [3, 4]): remove it here and say something new from the slide's facts"
-   ]
-  },
-  {
-   "slug": "midday-2026-12-19-v3",
-   "kind": "carousel",
-   "title": "Morgan Stanley sees central pay bill up 10–20%",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "video",
-     "src": "studio/previews/carousels/midday-2026-12-19-v3/01.mp4",
-     "poster": "studio/previews/carousels/midday-2026-12-19-v3/01.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v3/out/01.mp4"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v3/02.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v3/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v3/03.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v3/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v3/04.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v3/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v3/05.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v3/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v3/06.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v3/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v3/07.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v3/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v3/08.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v3/out/08.png"
-    }
-   ],
-   "caption": "A government pay rise can bring car purchases forward without speeding up India’s economy.",
-   "rendered": "2026-12-26T02:57:05Z",
-   "created": "2026-12-26T00:06:20Z",
-   "postDate": "2026-12-19",
-   "coverOptions": {
-    "poster": "midday-2026-12-19-v3-cover",
-    "chosen": "c",
-    "why": "The towel-backed chair says Indian government job at a glance, and its raised seat acts out the forecast rise. It leaves clean space for the type, and the towel gives one large, simple movement. Option a is warmer but needs the reader to work out that the sheet is a payslip.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The long payslip",
-      "idea": "A central government clerk holds up a payslip far too big for him: the pay bill is growing.",
-      "beats": "Read the forecast, meet the clerk, notice the oversized payslip.",
-      "src": "studio/posters/midday-2026-12-19-v3-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The raised chair",
-      "idea": "The towel-backed chair of an Indian government office is cranked up absurdly high: the pay of the person who sits there may rise.",
-      "beats": "Read the forecast, recognise the office chair, see how high its seat has gone.",
-      "src": "studio/posters/midday-2026-12-19-v3-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 1.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 1.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.4
-     }
-    },
-    "tokens": {
-     "input": 4,
-     "output": 3430,
-     "cache_read": 0,
-     "cache_write": 11756,
-     "total": 15190
-    },
-    "minutes": 0.4,
-    "failovers": 0,
-    "finished": "2026-12-26T02:57:42+00:00",
-    "kind": "midday",
-    "total_pct": 4.0,
-    "runs": 3
-   },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: visual freshness",
-    "slide 3 · desk: Reframe the picture so the clerk's whole head shows; the top edge currently cuts off his forehead.",
-    "slides [2, 3]: Panel will recommend pay and pensions told twice",
-    "desk: slide 3: Reframe the picture so the clerk's whole head shows; the top edge currently cuts off his forehead."
    ]
   },
   {

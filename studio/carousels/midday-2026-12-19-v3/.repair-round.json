@@ -1,36 +1,31 @@
 {
- "at": "2026-12-26T02:57:05+00:00",
- "req": "build-20261226-072105-midday-2026-12-19-v3",
- "attempt": "51886359684.1",
+ "at": "2026-12-26T04:17:05+00:00",
+ "req": "build-20261226-084901-midday-2026-12-19-v3",
+ "attempt": "51894776213.1",
  "asked": false,
  "stages": {
   "review": {
    "status": "done",
+   "second": true,
+   "open": 1,
    "fixed": [
-    "slide 2: copy rewritten in the review's own words",
-    "slide 4: heading, copy rewritten in the review's own words",
-    "slide 5: copy rewritten in the review's own words",
-    "slide 3: a new picture"
+    "slide 3: dek rewritten in the review's own words"
    ],
    "left": [],
    "asked": false,
    "retry": true,
    "seen": {
     "01.mp4": "b0c023ebb4b87a9e629821d80c29b73a48ccf69f72f2b915b745a3da4c79ffc1",
-    "02.png": "a724d607662d372d8ca5695f7ca0bf76266c8bd52f34698a14c8c5d583b60edd",
-    "03.png": "c4b2d37142ebd7914392c18ae2991a33414b7f9baf7b79cc4a48f9a749b1da26",
-    "04.png": "c12088e09b72ad8a84e8465a5aa36c947b1df207f2f1a2e8010438fa9ccb2144",
-    "05.png": "069eccdb0c80d70e8f81353b8d986831444fd81200e7ea5d54d3976cb861253c",
+    "02.png": "ce7e01cca17069a63a895899328a6ce76233e125c3fae99db071bfd5ce897c82",
+    "03.png": "c004b68036309376c7242a7c671a5d7a5d776ec6f4c9f03f2b9befb6dd4cab8e",
+    "04.png": "63bc95e829acb95a4498587c65f966d696b90a5f921acf5cb520bfb1a13b3c21",
+    "05.png": "5d23d7ebcd65bf3659fc977893f905a906c9d64f14d35d14cb7bd15aadbddb47",
     "06.png": "8b4ba80719f8668b8dcb6d37a5cd441ab2de3307bd8136f4a13814cd9bd5c11d",
     "07.png": "158e9407bb3cca17dd7baf519f3146bd6333a03f41284c795cd709b279a6ae34",
     "08.png": "7afcf21a1dec3fd0571c22068b90e0441797fd63a751c14da79616501c631904"
    },
-   "pictures": [
-    3
-   ]
+   "pictures": []
   }
  },
- "bought": [
-  "picture-3"
- ]
+ "bought": []
 }
