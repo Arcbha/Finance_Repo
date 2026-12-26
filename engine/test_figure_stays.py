@@ -142,3 +142,14 @@ def test_words_that_run_out_at_the_bottom_move_up_together():
     assert cb.lifted(far)["claim"]["y"] == 200 and cb.lifted(far)["dek"]["y"] == 1094         # a block far above stays
     fine = {**o, "dek": {**o["dek"], "y": 1000}}
     assert cb.lifted(fine) == fine
+
+
+def test_a_ground_is_never_named_after_a_thing():
+    """"The lemon field stays still": the clip grew lemons over the headline (midday-2026-12-24-v3, E-484)"""
+    import creative_director as cd
+    for was, now in (("The lemon field, all the text, and her head stay still", "The plain background, all the text, and her head stay still"),
+                     ("the turmeric field and the lower text band", "the plain background and the lower text band"),
+                     ("the flat pale blue field", "the plain background"), ("the sea-blue backdrop", "the plain background")):
+        assert cd.plain_ground(was) == now
+    for real in ("Two oranges roll on the table", "the wheat field sways", "the brick wall stays", "waves cross the sea", "the green phone tilts"):
+        assert cd.plain_ground(real) == real

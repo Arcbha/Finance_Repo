@@ -3322,3 +3322,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: rehearsal of evening-2026-12-24-v4: a three-line dek ended below the safe frame, and the whole creative answer (about 20,000 Opus tokens) was asked for again.
 - Rule: code moves the words up together by what sticks out, gaps kept, when the top has the room (`cover_build.lifted`).
 - Check: engine/test_figure_stays.py.
+
+## E-484 · 2026-12-26 · A clip grew lemons over the headline
+- Symptom: midday-2026-12-24-v3 was otherwise finished at the first attempt (reader 5, desk PASS). Its motion brief said "The lemon field … stay still" of a plain yellow ground, and the video model drew lemons with lettering on them; the clip was refused.
+- Rule: in a new cover's motion brief, a flat ground named after a colour that is also a thing becomes "plain background" (`creative_director.plain_ground`). Saved briefs stay, because a bought clip is matched by its prompt.
+- Check: engine/test_figure_stays.py.

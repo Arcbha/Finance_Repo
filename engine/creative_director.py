@@ -284,6 +284,20 @@ def seed_detail(color, line, seeds_file):
     return (" [" + "; ".join(out) + ": move all but two of these ≥ ΔE 6 away]") if out else ""
 
 
+# colours that are things too, and the flat grounds they are said of. "field" is a field to a video model, whatever stands before it
+GROUND = re.compile(r"(?i)\b(?:(?:pale|deep|soft|light|dark|flat|plain|empty|clear|bright|warm|cool) )*(?:(?:lemon|lime|orange|peach|apricot|mint|olive|plum|cherry|"
+                    r"salmon|coral|rose|lavender|lilac|mustard|sand|cream|butter|sky|sea|marigold|saffron|turmeric|pistachio|melon|tomato|chilli|slate|honey|"
+                    r"tangerine|mango|aubergine|berry|banana|sage|teal|sunflower|clay|terracotta|copper|leaf|moss|forest|ocean|blush|wine|chocolate|coffee|"
+                    r"caramel|cobalt|ink)(?:[- ](?:blue|green|yellow|red|pink|brown|grey|white))? (?:colou?red )?(?:field|ground|backdrop|background|paper|surface)"
+                    r"|(?:[a-z]+[- ])?(?:blue|green|yellow|red|pink|brown|gr[ae]y|white|black|purple) field)\b")
+
+
+def plain_ground(text):
+    """a cover's flat ground without the thing its colour is named after. "The lemon field stays still", and the clip grew lemons with
+    lettering on them across the headline (midday-2026-12-24-v3, E-484). Only for a new answer: a bought clip is known by its prompt"""
+    return GROUND.sub("plain background", text)
+
+
 def normalize(reply):
     """the fields the engine can settle itself, so no call is spent on them (C2 2026-12-19: 5 of 9 repairs were bookkeeping):
     an editor picture as art.src is the base → artwork.chose = it, mode keep unless the answer said reimagine. → [what changed]"""
@@ -293,6 +307,8 @@ def normalize(reply):
         if isinstance(ct, dict) and isinstance(ct.get("motion"), dict) and not o.get("motion"):
             o["motion"] = ct.pop("motion")              # the loop's motion belongs to the option, not its coverTest (C4)
             done.append(f"{o.get('id')}: motion moved out of coverTest")
+        if isinstance(o, dict) and isinstance(o.get("motion"), dict):
+            o["motion"] = {k: plain_ground(v) if k in ("action", "still") and isinstance(v, str) else v for k, v in o["motion"].items()}
     done += named_inks(reply)
     import cover_build
     done += [f"{i}: a text box kept inside the profile grid" for i in cover_build.in_grid((reply or {}).get("cover_spec"))]
