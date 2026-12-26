@@ -1212,6 +1212,16 @@
    "testable": true
   },
   {
+   "id": "build-20261226-015109-midday-2026-12-25-v2",
+   "slug": "midday-2026-12-25-v2",
+   "at": "2026-12-26T15:35:47+05:30",
+   "stage": "render",
+   "commit": "7705ea3d954391bceb2bb9ada6838b60827aa06f",
+   "cause": "failed left: art or engine: Writing: named, one home, no gloss · slide 4: the headline names nothing a reader can check — say who did what, with the name or the number (‘Sebi’s proposal blocks trades in the affected security’) layout: still open: ✗ Header contrast (pixels) ✗ Header contrast (pixels) ◌ Cover moves ✗ Writing: named, one home, no gloss ◌ Sameness review",
+   "outage": false,
+   "testable": true
+  },
+  {
    "id": "build-20261226-020930-evening-2026-12-19-v2",
    "slug": "evening-2026-12-19-v2",
    "at": "2026-12-26T03:19:14+05:30",
@@ -1658,6 +1668,26 @@
    "stage": "creative",
    "commit": "9358340692fd439ec3879847afd48fdbbe2de70d",
    "cause": "File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py\", line 356, in raw_decode; raise JSONDecodeError(\"Expecting value\", s, err.value) from None; json.decoder.JSONDecodeE",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-124500-postmarket-2026-12-17-v2",
+   "slug": "postmarket-2026-12-17-v2",
+   "at": "2026-12-26T15:08:43+05:30",
+   "stage": "certify",
+   "commit": "2cd79a1ee2131bd12dc0e906440b0e3e721d6279",
+   "cause": "✗ Sameness review",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-130500-evening-2026-12-24-v2",
+   "slug": "evening-2026-12-24-v2",
+   "at": "2026-12-26T15:17:54+05:30",
+   "stage": "review",
+   "commit": "624df12ba97b9f7f7e65912e9684f7581e3ff790",
+   "cause": "efused: the new dek does not fit where the old one stood: at most 2 line(s) of 36 charac copy: slide 1: desk: In the dek, say the ₹201 crore profit covers April–September 2026. Keep the loss comparison and IPO timing. [repair refused: the new dek does not fit where the old one stood: at most 2 line(s) of 36 characters, and ‘It lost ₹1,684 crore a year earlier, and an IPO may follow in e",
    "outage": false,
    "testable": true
   }
