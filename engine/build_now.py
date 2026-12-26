@@ -141,9 +141,25 @@ def same_ask(p, r, others):
     return None
 
 
-def waiting():
+KEEP_FREE, GRACE = 20, 10          # minutes: 9 in 10 development builds of 24-26 Dec 2026 took under 13, the longest 21
+
+
+def slot_near(t):
+    """the scheduled post due within KEEP_FREE minutes, or up to GRACE late and not queued yet. A build can't be stopped halfway without
+    losing work, so none is started just before one (E-511)"""
+    import schedule
+    for _, iid, r in schedule.due(t + timedelta(minutes=KEEP_FREE)):
+        at = r.get("run_at") or f"{r['date']}T{r['at']}:00"
+        at = datetime.fromisoformat(at)
+        at = at if at.tzinfo else at.replace(tzinfo=ZoneInfo(r.get("tz", "Asia/Kolkata")))
+        if at >= t - timedelta(minutes=GRACE):
+            return iid
+    return None
+
+
+def waiting(hold=True):
     """requests to run, oldest first; the scheduler's and the app's go before those a chat queued, so a day's post never waits
-    behind development builds (E-510). Within each: pending, then limited ones whose retry time has passed, then "running" ones whose
+    behind development builds (E-510); just before a scheduled post a chat's are held back (hold=False lists them too). Within each: pending, then limited ones whose retry time has passed, then "running" ones whose
     runner died (started > 3 h ago — the job's own limit is 150 min, so nothing can still be working on them).
     A request that must not run again (dead_reason) is marked dead instead."""
     out = []
@@ -174,6 +190,12 @@ def waiting():
             out.append((r.get("by") == "chat", 2, p))
         elif st in ("limited", "retry") and datetime.fromisoformat(r.get("retry_at") or now()) <= t:
             out.append((r.get("by") == "chat", 1, p))
+    near = slot_near(t) if hold and out else None
+    if near:
+        held = [x for x in out if x[0]]
+        out = [x for x in out if not x[0]]
+        if held:
+            print(f"{len(held)} development build(s) held: {near} is due", file=sys.stderr)
     return [p for *_, p in sorted(out, key=lambda x: (x[0], x[1], x[2].name))]
 
 
@@ -620,7 +642,7 @@ def live(rid):
         except Exception as exc:      # noqa: BLE001 — the live bar never fails on analytics
             runs[0]["measurements"] = []
             print(f"· live analytics skipped: {type(exc).__name__}")
-    out = {"updated": now(), "runs": runs, "queue": [p.stem for p in waiting()]}
+    out = {"updated": now(), "runs": runs, "queue": [p.stem for p in waiting(hold=False)]}
     (ROOT / "studio/live.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps(out)[:300])
 

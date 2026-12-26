@@ -366,6 +366,7 @@ def test_replanned_slide_keeps_its_picture_only_for_the_same_story(tmp_path, mon
 
 def queue(tmp_path, monkeypatch, *rows):
     monkeypatch.setattr(build_now, "Q", tmp_path)
+    monkeypatch.setattr(build_now, "slot_near", lambda t: None)       # whatever the clock says now
     t = datetime.now(build_now.IST)
     for i, r in enumerate(rows):
         (tmp_path / f"build-{i}.json").write_text(json.dumps({
@@ -381,6 +382,24 @@ def test_the_days_post_goes_before_development_builds(tmp_path, monkeypatch):
                      {"slug": "midday-2099-01-02", "by": "app", "status": "limited", "retry_at": past},
                      {"slug": "flow-2099-01-01", "kind": "flowviz", "by": "scheduler"})
     assert names() == ["build-3", "build-2", "build-0", "build-1"]
+
+
+def test_no_development_build_starts_just_before_a_scheduled_post(tmp_path, monkeypatch):
+    """E-511: a build can't be stopped halfway, so one started at 10:55 would delay the 11:00 reel"""
+    import schedule
+    at = lambda hhmm: datetime.fromisoformat(f"2099-01-01T{hhmm}:00+05:30")  # noqa: E731
+    monkeypatch.setattr(schedule, "recurring", lambda all_runs=False: [
+        {"id": "flowviz", "kind": "flowviz", "at": "11:00", "days": "mon,tue,wed,thu,fri,sat,sun", "late_after_min": 120}])
+    monkeypatch.setattr(schedule, "ITEMS", tmp_path / "items")
+    monkeypatch.setattr(schedule, "RUNS", tmp_path / "runs")
+    near = [build_now.slot_near(at(x)) for x in ("10:35", "10:45", "11:05", "11:15")]
+    assert near == [None, "2099-01-01-flowviz", "2099-01-01-flowviz", None]      # a slot that never queues frees the line again
+    (tmp_path / "runs").mkdir()
+    (tmp_path / "runs/2099-01-01-flowviz.json").write_text("{}")
+    assert build_now.slot_near(at("11:02")) is None                              # queued: it is first in line already
+    names, _ = queue(tmp_path, monkeypatch, {"by": "chat"}, {"by": "app", "slug": "midday-2099-01-02"})
+    monkeypatch.setattr(build_now, "slot_near", lambda t: "2099-01-01-flowviz")
+    assert names() == ["build-1"] and len(build_now.waiting(hold=False)) == 2
 
 
 def test_same_build_sent_twice_runs_once(tmp_path, monkeypatch):
