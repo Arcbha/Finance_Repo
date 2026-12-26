@@ -1,10 +1,9 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 1,
   "CLOSED": 84,
   "DEFERRED": 9,
-  "IMPLEMENTED": 5,
+  "IMPLEMENTED": 6,
   "REJECTED": 3,
   "REVIEWED": 5,
   "SUBMITTED": 2,
@@ -6195,15 +6194,17 @@
    "title": "Words corrected by hand in a saved post are not drawn, and the review's old words then replace them",
    "area": "engine/compose.py, engine/produce.py, engine/produce_end.py",
    "priority": "P1",
-   "status": "ACCEPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ACCEPTED",
    "reason": "Taken with the slides; Sebi slide 3 no longer names mergers and dividends, which the saved article does not mention",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    781
+   ],
+   "outcome": "Offline tests only; no paid build has used it yet",
    "related": null,
    "submitted_at": "2026-12-26T16:42:47+00:00",
-   "updated_at": "2026-12-26T17:15:12+00:00",
+   "updated_at": "2026-12-26T17:15:16+00:00",
    "revision": 1,
    "key": "d1ee0ef829075b36",
    "files": {
@@ -6223,6 +6224,11 @@
     {
      "status": "ACCEPTED",
      "at": "2026-12-26T17:15:12+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T17:15:16+00:00",
      "by": "account-1"
     }
    ]

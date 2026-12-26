@@ -8,6 +8,15 @@
    "reason": "Taken with the slides; Sebi slide 3 no longer names mergers and dividends, which the saved article does not mention",
    "finding_commit": "ce21e3f944696d08b84c1a78e618a0bbee50bfa2",
    "reproduced": "yes"
+  },
+  {
+   "at": "2026-12-26T17:15:16+00:00",
+   "status": "IMPLEMENTED",
+   "key": "d1ee0ef829075b36",
+   "reason": "Merged in PR 781",
+   "finding_commit": "6bd1e846671a4480d0f73e4192137e8296498323",
+   "pr": "781",
+   "outcome": "Offline tests only; no paid build has used it yet"
   }
  ]
 }
