@@ -531,6 +531,18 @@ NOT_NAMES = {"The", "This", "That", "These", "Those", "After", "Before", "Follow
              "With", "From", "Over", "Under", "Chairman", "Shares", "Company", "How", "What", "Why", "When", "Who", "Chief", "Ltd", "Limited"}
 
 
+UNDIRECTED = re.compile(r"(?i)\b(closed|ended|settled|finished|opened|traded|trading)( the (?:day|session|week))? (?:(?:by|about|around|nearly|over) )?"
+                        r"\d[\d.]*(?:%| per ?cent) (?=(?:at|to|on)\b)")
+WAY = re.compile(r"(?i)\b(?:up|down|higher|lower|rose|ris\w+|fell|fall\w*|gain\w*|loss\w*|lost|losing|jump\w*|slid\w*|slip\w*|drop\w*|declin\w*|surg\w*"
+                 r"|climb\w*|rall\w*|above|below|premium|discount|green|red|plus|minus|advanc\w*|shed|tumbl\w*|plung\w*)\b|[+−-]\s?\d")
+
+
+def without_blind_move(text):
+    """"shares closed 0.61% at ₹308.40" goes on as "shares closed at ₹308.40": the article left out up or down, so no rewording can tell
+    the reader which. midday-2026-12-26-v7 bought five looks in one attempt with that question open in each"""
+    return text if WAY.search(text or "") else UNDIRECTED.sub(lambda m: f"{m[1]}{m[2] or ''} ", text or "")
+
+
 def content(text):
     return set(re.findall(r"[a-z]{4,}", DATE.sub(" ", text).lower())) - set(WEEK)
 
@@ -694,7 +706,7 @@ def check(facts, texts, single_source=False, dates=False):
     texts = independent_sources(texts)
     out = []
     for f in facts:
-        f = {**f, "text": fig_meaning.rupees(f.get("text"))}
+        f = {**f, "text": without_blind_move(fig_meaning.rupees(f.get("text")))}
         # "agreed on 20 December 2026" when the article only came out that day: a deal keeps no date its article does not give (E-316)
         if claims.DEAL.search(f["text"] or "") and (home := next((texts[s] for s in f.get("sources") or [] if s in texts), "")):
             f["text"] = without_own_day(f["text"], home)
