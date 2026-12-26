@@ -1790,6 +1790,26 @@
    "cause": "slide 2: ‘builds diesel generators across power ratings’ — 'Across power ratings' names no range or number of ratings, so the headline reads as unfin; reader score 3 < 4; desk: slide 2: Remove stray '",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-210801-midday-2026-12-26-v6",
+   "slug": "midday-2026-12-26-v6",
+   "at": "2026-12-26T21:27:35+05:30",
+   "stage": "review",
+   "commit": "909d6059e3fc97d1465d7cf9aa18baa8d6454d40",
+   "cause": "slide 1 · reader: “Buyers cannot read it yet.”: Coming right after \"The generator maker\", \"Buyers\" could mean generator customers, so I had to infer that it means people who might buy the IPO shares",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-210802-midday-2026-12-26-v8",
+   "slug": "midday-2026-12-26-v8",
+   "at": "2026-12-26T21:40:28+05:30",
+   "stage": "facts",
+   "commit": "38f86f23ccfdb7eea256ba6f705a574a129d1800",
+   "cause": "0 source(s) in studio/carousels/midday-2026-12-26-v8/sources (1 refused); the editor's link could not be read",
+   "outage": false,
+   "testable": false
   }
  ]
 }
