@@ -1,11 +1,10 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 1,
   "ADAPTED": 1,
   "CLOSED": 44,
   "DEFERRED": 6,
-  "IMPLEMENTED": 1,
+  "IMPLEMENTED": 2,
   "REVIEWED": 4,
   "WITHDRAWN": 1
  },
@@ -3155,15 +3154,17 @@
    "title": "What the minor reader question rule saves, and the check it must not skip",
    "area": "engine/cold_read.py, engine/recheck.py, engine/repair_round.py",
    "priority": "P1",
-   "status": "ACCEPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ACCEPTED",
    "reason": "Right on both points, closed in PR 752, not merged yet. The desk is also asked for anything the line needs, whether or not the facts hold it. The veto by code refuses all 80 serious labelled questions; before, 19 could pass if the desk called them minor. 16 of 73 minor ones can still pass. The wording was tuned on these labels, so a fresh labelled set is the fair test when you verify",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    752
+   ],
+   "outcome": "Veto by code refuses all 80 serious labelled questions, 16 of 73 minor ones can still pass; a fresh labelled set is the fair test",
    "related": "A1-20261226-measure-which-paid-looks-the-new-rule-on-minor-questions-avo",
    "submitted_at": "2026-12-26T07:03:37+00:00",
-   "updated_at": "2026-12-26T07:15:18+00:00",
+   "updated_at": "2026-12-26T07:29:23+00:00",
    "revision": 1,
    "key": "39950d7e54f7e5d7",
    "files": {
@@ -3192,6 +3193,11 @@
     {
      "status": "ACCEPTED",
      "at": "2026-12-26T07:15:18+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T07:29:23+00:00",
      "by": "account-1"
     }
    ]

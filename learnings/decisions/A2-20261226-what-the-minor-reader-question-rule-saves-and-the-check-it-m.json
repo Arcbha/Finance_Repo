@@ -15,6 +15,16 @@
    "reason": "Right on both points, closed in PR 752, not merged yet. The desk is also asked for anything the line needs, whether or not the facts hold it. The veto by code refuses all 80 serious labelled questions; before, 19 could pass if the desk called them minor. 16 of 73 minor ones can still pass. The wording was tuned on these labels, so a fresh labelled set is the fair test when you verify",
    "finding_commit": "0e052885c8f5dfc31f1b5c139a83a19cfa867266",
    "reproduced": "Labels read as data and scored with our own script"
+  },
+  {
+   "at": "2026-12-26T07:29:23+00:00",
+   "status": "IMPLEMENTED",
+   "key": "39950d7e54f7e5d7",
+   "reason": "Closed on both points",
+   "finding_commit": "6b1b7bbc4606e4b6b960057ac639d0227f66722c",
+   "pr": "752",
+   "commit": "11d90132",
+   "outcome": "Veto by code refuses all 80 serious labelled questions, 16 of 73 minor ones can still pass; a fresh labelled set is the fair test"
   }
  ]
 }
