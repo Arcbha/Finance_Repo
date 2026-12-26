@@ -18,6 +18,14 @@
    "finding_commit": "0cab5085fd34dfcc9e1d374028cec6987d3fe91c",
    "reproduced": "Yes, independently: PR 763 at 24a53740 put F07 back; at ab6699e8 it does not",
    "overlap": "PR 763 (E-514)"
+  },
+  {
+   "at": "2026-12-26T10:39:04+00:00",
+   "status": "ADAPTED",
+   "key": "2fd32a01031f8753",
+   "reason": "Own fix, E-514: another article fills a gap only when a fact stands on it and the sentence names its headline's subject; saved rows are held to the same",
+   "finding_commit": "63411d76518692a1e7b7bdac33590a53ab7d91ae",
+   "reproduced": "yes, on midday-2026-12-26-v6's saved files"
   }
  ]
 }
