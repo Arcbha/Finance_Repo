@@ -4,7 +4,8 @@
   "ADAPTED": 1,
   "CLOSED": 42,
   "DEFERRED": 6,
-  "SUBMITTED": 2,
+  "REVIEWED": 1,
+  "SUBMITTED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2565,7 +2566,7 @@
    "title": "A new story of the same day takes a finished carousel out of RM Inbox",
    "area": "engine/previews.py (prune_index)",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -2573,7 +2574,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T06:59:13+00:00",
-   "updated_at": "2026-12-26T06:59:13+00:00",
+   "updated_at": "2026-12-26T07:07:42+00:00",
    "revision": 1,
    "key": "c57581a4fc75efed",
    "files": {
@@ -2589,6 +2590,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T06:59:13+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-26T07:07:42+00:00",
+     "by": "account-1"
     }
    ]
   },
