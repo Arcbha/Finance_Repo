@@ -1,0 +1,108 @@
+diff --git a/design-system/guidelines/error-log.md b/design-system/guidelines/error-log.md
+index dbc9ee3c..fb89ad90 100644
+--- a/design-system/guidelines/error-log.md
++++ b/design-system/guidelines/error-log.md
+@@ -3839,3 +3839,11 @@ A figure told twice inside one slide but printed once stays there once (evening-
+ - Rule: the editor's own link may be later than the edition's hour when the market is shut that day or the edition stands after the close, and the article came out on the post's own day. A pre-market post and a midday post on a trading day stay as strict as before. Feeds, prices and closes keep the edition's hour. A stop gives the real reason.
+ - Measured: both links are read, built on 26 or 27 December, with no model call. Whether the two posts pass the rest of the build is unknown.
+ - Check: engine/test_edition_clock.py, engine/test_edition_flow.py.
++
++## E-572 · 2026-12-26 · The date label on a cover stopped a post that the desk had passed
++
++- Symptom: midday-2026-12-26-v6 (Jakson Powergen) came back with reader 4 of 5, desk PASS and one small reader question, whose new line the review had written. The build still stopped: "26 December has no confirmed fact".
++- Cause: code writes "26 December · Midday" on the cover. E-551 let that whole label pass. The review listed the date alone. A finding that nobody owns also kept the review's new line from being printed in the same build.
++- Rule: the post's own day on slide 1 needs no fact when the cover's own words do not say it. A date in the cover's headline or dek, another date, and a date on another slide still need one.
++- Measured: rehearsed on the saved build, the next request prints the new line and finishes with one short review. A stand-in gave that review's answer, so the real one is unknown.
++- Check: engine/test_own_facts.py.
+diff --git a/engine/cold_read.py b/engine/cold_read.py
+index 58203b04..b16b7a42 100644
+--- a/engine/cold_read.py
++++ b/engine/cold_read.py
+@@ -266,19 +266,40 @@ def money_gate(slug):
+ LABEL = re.compile(r"\W*\d{1,2} [A-Z][a-z]+(?: 20\d\d)?\s*[·•|–-]\s*(?:Open|Close|Midday|Evening)\W*")
+ 
+ 
+-def without_label(desk):
++def label_day(d):
++    """the post's own day as its cover label prints it ("26 December"), or "": no edition's post, or the cover's own words say that date too"""
++    import edition_clock
++    day = edition_clock.parse(Path(d).name)[1]
++    try:
++        cover = json.loads((Path(d) / "carousel.json").read_text())["slides"][0]
++    except (OSError, ValueError, KeyError, IndexError):
++        return ""
++    if not day:
++        return ""
++    words = json.dumps([v for k, v in cover.items() if k not in ("fact", "picture")], ensure_ascii=False)
++    told = re.search(rf"\b(?:{day.day} {day:%B}|{day:%B} {day.day})\b", words)
++    return "" if told else f"{day.day} {day:%B}"
++
++
++def without_label(desk, d=None):
+     """the desk listed the cover's own date label ("24 December · Evening") among the figures and found no fact for it. Code writes that label,
+-    no fact holds it, and the post stopped with a reader at 5 of 5 (evening-2026-12-24-v2, E-551) → the desk's answer without that row"""
++    no fact holds it, and the post stopped with a reader at 5 of 5 (evening-2026-12-24-v2, E-551) → the desk's answer without that row. It also
++    writes the label's date alone: "26 December" stopped midday-2026-12-26-v6 after a desk PASS (E-572)"""
+     if not isinstance(desk, dict) or not isinstance(desk.get("figures"), list):
+         return desk
+-    return {**desk, "figures": [f for f in desk["figures"] if not (isinstance(f, dict) and LABEL.fullmatch(str(f.get("figure") or "")))]}
++    day = label_day(d) if d else ""
++
++    def label(f):
++        said = str(f.get("figure") or "").strip(" .") if isinstance(f, dict) else ""
++        return bool(LABEL.fullmatch(said)) or bool(day) and f.get("slide") == 1 and re.sub(r",? 20\d\d$", "", said) == day
++    return {**desk, "figures": [f for f in desk["figures"] if not (isinstance(f, dict) and label(f))]}
+ 
+ 
+ def save_desk(slug, desk, reader_bad, reader="claude", gates=()):
+     """the desk half of a combined reply → desk.md '## Final' in the form jobs.py done reads. PASS only when the desk passes AND
+     the fresh read passes (the desk never passes a post whose fresh read fails, E-105) AND every printed figure has a fact."""
+     d = ROOT / "studio/carousels" / slug
+-    desk = without_label(desk) if isinstance(desk, dict) else {}
++    desk = without_label(desk, d) if isinstance(desk, dict) else {}
+     fixes = [f for f in (desk.get("fixes") or []) if isinstance(f, dict)][:3]
+     unbacked = [f for f in (desk.get("figures") or []) if isinstance(f, dict)
+                 and (not f.get("ok") or str(f.get("fact", "none")).strip().lower() in ("", "none"))]
+diff --git a/engine/repair_round.py b/engine/repair_round.py
+index 034a2097..61b3dd4e 100644
+--- a/engine/repair_round.py
++++ b/engine/repair_round.py
+@@ -822,7 +822,7 @@ def review_findings(d, spec, export=""):
+             continue
+         out.append(finding("copy" if at else "plan", f"{r.get('figure')} is told twice (slides {r.get('slides')}): remove it here and "
+                            "say something new from the slide's facts", at[0] if at else None, fig if at else ()))
+-    desk = cold_read.without_label(rec.get("desk")) if isinstance(rec.get("desk"), dict) else {}
++    desk = cold_read.without_label(rec.get("desk"), d) if isinstance(rec.get("desk"), dict) else {}
+     for f in desk.get("fixes") or []:
+         n, change = f.get("slide"), str(f.get("change", ""))
+         # the desk's wording may print the very figure the reader wants told once: run 7 of premarket-2026-12-23 asked for "Brent
+diff --git a/engine/test_own_facts.py b/engine/test_own_facts.py
+index 24dd0e6a..cd066808 100644
+--- a/engine/test_own_facts.py
++++ b/engine/test_own_facts.py
+@@ -1,4 +1,5 @@
+ """E-515: a plan that tells one fact on two slides while another has none is settled without a second planner call"""
++import json
+ import sys
+ from pathlib import Path
+ 
+@@ -129,3 +130,19 @@ def test_the_covers_date_label_needs_no_fact():
+     rows = [{"slide": 1, "figure": "24 December · Evening", "fact": "none", "ok": False}, {"slide": 1, "figure": "24 December", "fact": "none", "ok": False}]
+     assert cold_read.without_label({"figures": rows})["figures"] == rows[1:]
+     assert cold_read.without_label(None) is None
++
++
++@pytest.mark.parametrize("figure, slide, dek, kept", [
++    ("26 December", 1, "Investors cannot read it yet.", False),               # midday-2026-12-26-v6: a desk PASS, and the post stopped
++    ("26 December 2026", 1, "Investors cannot read it yet.", False),
++    ("26 December", 1, "The issue opens on 26 December.", True),              # the cover's own words say it: that needs a fact
++    ("27 December", 1, "Investors cannot read it yet.", True),
++    ("26 December", 4, "Investors cannot read it yet.", True)])
++def test_the_labels_date_alone_needs_no_fact(figure, slide, dek, kept, tmp_path):
++    import cold_read
++    d = tmp_path / "midday-2026-12-26-v6"
++    d.mkdir()
++    (d / "carousel.json").write_text(json.dumps({"slides": [{"title": "Jakson files IPO papers privately", "dek": dek}]}))
++    row = {"slide": slide, "figure": figure, "fact": "none", "ok": True}
++    assert cold_read.without_label({"figures": [row]}, d)["figures"] == ([row] if kept else [])
++    assert cold_read.without_label({"figures": [row]})["figures"] == [row]

@@ -5,7 +5,7 @@
   "DEFERRED": 10,
   "REJECTED": 3,
   "REVIEWED": 5,
-  "SUBMITTED": 4,
+  "SUBMITTED": 5,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2867,6 +2867,35 @@
      "status": "REJECTED",
      "at": "2026-12-26T11:55:10+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-a-cover-s-date-label-stops-a-post-that-the-desk-has-passed-w",
+   "title": "A cover's date label stops a post that the desk has passed, when the review lists the date alone",
+   "area": "engine/cold_read.py, engine/repair_round.py",
+   "priority": "P0",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T16:20:17+00:00",
+   "updated_at": "2026-12-26T16:20:17+00:00",
+   "revision": 1,
+   "key": "ddc5aab559fa173f",
+   "files": {
+    "patches": [
+     "proposed-patches/A2-20261226-a-cover-s-date-label-stops-a-post-that-the-desk-has-passed-w/label.patch"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T16:20:17+00:00",
+     "by": "account-2"
     }
    ]
   },
