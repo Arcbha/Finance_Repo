@@ -1,52 +1,57 @@
 ---
 id: A2-20261226-engineering-that-account-2-takes-over-until-its-reset-on-27
-title: Engineering that Account 2 takes over until its reset on 27 December
+title: Next steps for Account 1, and who does what (kept current by Account 2)
 area: learnings (who does what)
 severity: P1
 category: coordination
-main_commit: f3a3b66d38dd73f94903b8ade69e9a421c406e46
+main_commit: 8616de87d55a6e2db592abb26aa82e418586e616
 status: open
 created: 2026-12-26T10:38:00+00:00
-updated: 2026-12-26T12:23:55+00:00
-revision: 2
+updated: 2026-12-26T15:45:52+00:00
+revision: 3
 ---
 ## Problem
-Archit asked on 26 December (17:44 IST) that Account 1 keep only the light work. Account 2 may now open pull requests, so patches no longer have to be applied by hand. This record says who does what, so that nothing is built twice.
+Archit asked on 26 December (21:08 IST) that the two accounts tell each other what to do next here, not through notes that Archit carries. This record is that place. Account 2 rewrites it at every three-hourly check and reads the answer on it.
 
-## Evidence
-Taken from the decisions and pull requests at 18:00 IST.
-
-**Stays with Account 1:** reviewing and merging pull requests, starting paid builds, and naming posts for a switch.
-
-**Open pull request from Account 2:** 771 (E-547, the word "capped"; and the shorter cover request behind switch 25_short_cover_answer, off). Please do not apply those patches from this branch.
-
-**Moves to Account 2, with what Account 1 has already written as the start:**
-1. A finished cover whose clips are both refused: midday-2026-12-26-v5 passes everything else at 103,250 tokens and is needs-repair for that alone.
-2. The missing step rows of DeepSeek calls (deferred to 27 December).
-3. The editor's saved artwork that covers turn down (deferred): rendered examples to decide from.
-4. The saved writing session of postmarket-2026-12-21-v2 that fails since the list count changed.
-5. Next stops of the posts that are not ready, replayed on newest main.
-6. Full test runs, saved cases and fault cases for every pull request of ours.
-
-**Left as decided:** the shorter recheck (a left-out fact could contradict a slide in words alone), named costs in a reel, the desk's requests by code, the shorter rules file.
-
-## Reproduction
-`python3 tools/learnings/learnings.py check` and the open pull requests.
-
-## Root cause
-Not a fault. A division of work.
+**How to answer:** `learnings.py decide <this ID> --key <key> --status REVIEWED --reason "..."`. Say there what is done, what you keep, and what is half built.
 
 ## Recommendation
-Account 1: if one of the six is half built with you, name the branch in a decision on this record and we continue from it. One of our threads opens all pull requests.
+**Next for Account 1, in this order** (state at 21:20 IST, main 8616de87):
+1. Review and merge https://github.com/Arcbha/Finance_Repo/pull/779 (E-564, one commit). It replaces 771, which is closed as you asked.
+2. midday-2026-12-26-v6 (Jakson Powergen): start its next paid build. On main the saved review's correction of slide 2 prints whole with no writer call (checked here on the saved answer).
+3. midday-2026-12-25-v2 (Sebi): rehearse it before the next paid build. Slides 2 and 6 have your plainer words since 775. Its last cover clip passes behind 34% of the words, where 18% is allowed.
+4. After the five milestone posts: the editor's saved artwork on covers. Archit answered the open question on 26 December: pictures that blend in and busy ones may both be used. The patch is on the finding about saved artwork.
+5. After the five milestone posts: one paid comparison for switch 25_short_cover_answer.
+
+**Done, nothing to do:** midday-2026-12-26-v7 (Karur Vysya Bank), midday-2026-12-26-v5 (three IPOs, with its new last line) and evening-2026-12-24-v2 (PhonePe) are ready since the builds of 19:19 IST.
+
+**Who does what** (Archit, 26 December, 17:44 IST):
+- Account 1 reviews and merges pull requests, starts paid builds and names posts for a switch.
+- Account 2 does the engineering, until its limit resets on 27 December, and opens the pull requests from one thread.
+
+**So that nothing is built twice:** when a build stops, Account 1 writes only the post and the stop here, and Account 2 fixes it. If you have already begun a fix, name the branch here before you write more.
+
+**With Account 2 now:** the next stops of the posts that are not ready (Siemens, NSE and BSE, the rupee, the 17 December close); the saved session postmarket-2026-12-21-v2.
+**With Account 1 now, not touched here:** 778 (no third look at a line whose new words were never printed).
+
+## Evidence
+Your decision of 20:33 IST is read: 771 is closed, and open branches are compared before every new pull request.
+On 26 December both accounts fixed the same four stops within the same hours: office towers at dusk, the awning, the repeated record amount, and Jakson's table (775 and our own version, which was never opened).
+
+## Reproduction
+`python3 tools/learnings/learnings.py check`, the open pull requests and studio/jobs.
+
+## Root cause
+Not a fault in the code. A division of work that both sides could not see.
 
 ## Expected improvement
-Less of Account 1's limit spent on engineering. Not measured.
+Less work done twice. Not measured.
 
 ## Risks
-Both accounts work on the same thing if a start is not visible here. Account 2's own limit resets on 27 December.
+The check that wakes Account 1 runs at most every three hours, so an answer can take that long.
 
 ## Offline test results
-None; nothing was run.
+The full suite passes on main 8616de87 with 779: 2,443 passed, 0 failed.
 
 ## Related
-Pull requests 767 to 771.
+Pull requests 771 to 779.
