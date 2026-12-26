@@ -1375,6 +1375,116 @@
    "issues": []
   },
   {
+   "slug": "midday-2026-12-24-v3",
+   "kind": "carousel",
+   "title": "Scripbox Wealth Managers files IPO papers privately",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-24-v3/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-24-v3/01.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v3/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v3/02.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v3/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v3/03.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v3/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v3/04.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v3/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v3/05.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v3/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v3/06.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v3/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v3/07.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v3/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v3/08.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v3/out/08.png"
+    }
+   ],
+   "caption": "Scripbox Wealth Managers has filed for a possible listing, but you can’t read the draft yet.",
+   "rendered": "2026-12-26T03:29:34Z",
+   "created": "2026-12-26T02:24:13Z",
+   "postDate": "2026-12-24",
+   "coverOptions": {
+    "poster": "midday-2026-12-24-v3-cover",
+    "chosen": "a",
+    "why": "Option a tells the news fastest on a phone: one curious face and one folder that is clearly tied shut. It has a large quiet field for the claim, a simple two-handed movement and a natural second scene for slide 3. Option c is striking, but its blurred folder takes longer to read.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The folder she can't open",
+      "idea": "An investor holds a huge folder tied shut with a ribbon and peers over its top edge. The filing exists, but she cannot read it yet.",
+      "beats": "Read the claim, meet her curious eyes, then see the ribbon holding the folder shut.",
+      "src": "studio/posters/midday-2026-12-24-v3-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Behind the fluted glass",
+      "idea": "A person holds a cobalt folder behind fluted glass. You can tell the document is there, but the glass keeps you from reading it.",
+      "beats": "Read the claim, spot the blue folder through the glass, then learn from the dek why it is blurred.",
+      "src": "studio/posters/midday-2026-12-24-v3-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.2
+     }
+    },
+    "tokens": {
+     "input": 4,
+     "output": 1199,
+     "cache_read": 0,
+     "cache_write": 7314,
+     "total": 8517
+    },
+    "minutes": 0.2,
+    "failovers": 0,
+    "finished": "2026-12-26T03:29:51+00:00",
+    "kind": "midday",
+    "total_pct": 2.0,
+    "runs": 2
+   },
+   "state": "ready",
+   "issues": []
+  },
+  {
    "slug": "midday-2026-12-25-v4",
    "kind": "carousel",
    "title": "Sebi clears Baanganga Gold’s ₹720 crore IPO",
@@ -2158,6 +2268,116 @@
     "kind": "midday",
     "total_pct": 9.0,
     "runs": 9
+   },
+   "state": "ready",
+   "issues": []
+  },
+  {
+   "slug": "midday-2026-12-20-v2",
+   "kind": "carousel",
+   "title": "Lupin Ltd agrees $40 million Brazil unit sale",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-20-v2/01.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/02.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/03.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/04.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/05.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/06.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/07.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/08.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/08.png"
+    }
+   ],
+   "caption": "Lupin Ltd has agreed to sell a Brazilian business, but the price and the cash tell different stories.",
+   "rendered": "2026-12-25T11:55:45Z",
+   "created": "2026-12-25T06:07:56Z",
+   "postDate": "2026-12-20",
+   "coverOptions": {
+    "poster": "midday-2026-12-20-v2-cover",
+    "chosen": "a",
+    "why": "Option a tells both halves of the news in one gesture: the bunch is sold and one stem stays. The flower belongs to the company's name, and the wide sway should read on a phone. Option c is clear and tactile, but it shows only the separation.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The lupin handover",
+      "idea": "Lupin is also the name of a flower. One hand passes a big bunch of lupins to another and keeps a single stem: the Brazilian subsidiary is sold, a local affiliate stays.",
+      "beats": "Read the sale and the price, see the bunch change hands, then notice the one stem held back.",
+      "src": "studio/posters/midday-2026-12-20-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The capsule comes apart",
+      "idea": "A real studio photograph: two hands draw apart one oversized capsule, half green and half yellow. A medicine business is being separated from its parent.",
+      "beats": "See the giant capsule opening between two people, then read who is selling and for how much.",
+      "src": "studio/posters/midday-2026-12-20-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.3
+     }
+    },
+    "tokens": {
+     "input": 4,
+     "output": 2252,
+     "cache_read": 0,
+     "cache_write": 7820,
+     "total": 10076
+    },
+    "minutes": 0.3,
+    "failovers": 0,
+    "finished": "2026-12-25T11:56:05+00:00",
+    "kind": "midday",
+    "total_pct": 5.0,
+    "runs": 4
    },
    "state": "ready",
    "issues": []
