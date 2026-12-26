@@ -5,7 +5,7 @@
   "DEFERRED": 10,
   "REJECTED": 1,
   "REVIEWED": 4,
-  "SUBMITTED": 7,
+  "SUBMITTED": 8,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -3332,6 +3332,38 @@
      "status": "CLOSED",
      "at": "2026-12-26T06:59:26+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-a-paid-answer-is-refused-for-a-figure-that-another-slide-tel",
+   "title": "A paid answer is refused for a figure that another slide tells already",
+   "area": "engine/slide_build.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T13:23:12+00:00",
+   "updated_at": "2026-12-26T13:23:12+00:00",
+   "revision": 1,
+   "key": "3728d2459b1ad2a8",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-a-paid-answer-is-refused-for-a-figure-that-another-slide-tel/test_named_only.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-a-paid-answer-is-refused-for-a-figure-that-another-slide-tel/named.patch"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T13:23:12+00:00",
+     "by": "account-2"
     }
    ]
   },
