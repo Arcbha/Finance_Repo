@@ -16,6 +16,16 @@
    "reason": "Both parts taken, in PR 732 (E-462), not merged yet. A sentence that tells readers what to buy, how much to own or for how long is now held like a price target",
    "finding_commit": "f4f593ea3d63c742a1779fe13e42e514ffd9991d",
    "reproduced": "Yes: 6 distinct faulty lines in the 3,809 saved sentences; 3 advice sentences held, all real advice"
+  },
+  {
+   "at": "2026-12-26T04:38:45+00:00",
+   "status": "IMPLEMENTED",
+   "key": "93f4b74163fb1692",
+   "reason": "Both parts taken (E-462, engine/test_glued_heading.py)",
+   "finding_commit": "fd11a866b27979b67adff398bf6bcf16a1dddee2",
+   "pr": "732",
+   "commit": "f9fc3d5b",
+   "outcome": "Measured on saved articles only; no paid build has met it yet"
   }
  ]
 }
