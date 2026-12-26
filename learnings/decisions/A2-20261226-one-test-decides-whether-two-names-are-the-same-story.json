@@ -7,6 +7,13 @@
    "key": "c919e95462bda281",
    "reason": "Sent to the thread: Optimise Sol, Sonnet and Opus usage",
    "finding_commit": "0850a78cdf8c7eed90f4cf8cd79bceca69cd5e88"
+  },
+  {
+   "at": "2026-12-26T09:39:31+00:00",
+   "status": "ACCEPTED",
+   "key": "c919e95462bda281",
+   "reason": "Real fault (E-422 fixed one of the places). Own fix to be written after the milestone builds' stops are fixed; check overlap with E-520 then.",
+   "finding_commit": "e483fd3b18ecd9e0471833515d538387d98f9e65"
   }
  ]
 }
