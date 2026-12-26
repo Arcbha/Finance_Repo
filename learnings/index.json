@@ -5,7 +5,7 @@
   "CLOSED": 42,
   "DEFERRED": 6,
   "REVIEWED": 1,
-  "SUBMITTED": 1,
+  "SUBMITTED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2818,6 +2818,39 @@
      "status": "CLOSED",
      "at": "2026-12-26T06:59:26+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-pr-748-leaves-two-second-plan-calls-it-could-settle-or-shrin",
+   "title": "PR 748 leaves two second plan calls it could settle or shrink",
+   "area": "engine/editorial_coordinator.py",
+   "priority": "P2",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T07:11:31+00:00",
+   "updated_at": "2026-12-26T07:11:31+00:00",
+   "revision": 1,
+   "key": "2ae2e3cb85503ab8",
+   "files": {
+    "patches": [
+     "proposed-patches/A2-20261226-pr-748-leaves-two-second-plan-calls-it-could-settle-or-shrin/plan-after-748.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-pr-748-leaves-two-second-plan-calls-it-could-settle-or-shrin/replay_plan.py",
+     "benchmarks/A2-20261226-pr-748-leaves-two-second-plan-calls-it-could-settle-or-shrin/second_after.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T07:11:31+00:00",
+     "by": "account-2"
     }
    ]
   },
