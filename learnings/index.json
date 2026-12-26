@@ -1,11 +1,11 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 2,
+  "ACCEPTED": 1,
   "ADAPTED": 3,
   "CLOSED": 61,
   "DEFERRED": 9,
-  "IMPLEMENTED": 13,
+  "IMPLEMENTED": 14,
   "REJECTED": 1,
   "REVIEWED": 6,
   "WITHDRAWN": 1
@@ -4337,15 +4337,17 @@
    "title": "Serious reader questions in new words get past the code's half of the minor-question rule",
    "area": "engine/cold_read.py",
    "priority": "P1",
-   "status": "ACCEPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ACCEPTED",
    "reason": "E-537",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    768
+   ],
+   "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured",
    "related": "A2-20261226-what-the-minor-reader-question-rule-saves-and-the-check-it-m",
    "submitted_at": "2026-12-26T08:22:34+00:00",
-   "updated_at": "2026-12-26T12:02:39+00:00",
+   "updated_at": "2026-12-26T12:02:44+00:00",
    "revision": 1,
    "key": "49c17d9a89fe184a",
    "files": {
@@ -4374,6 +4376,11 @@
     {
      "status": "ACCEPTED",
      "at": "2026-12-26T12:02:39+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T12:02:44+00:00",
      "by": "account-1"
     }
    ]
