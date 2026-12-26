@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-a-repair-two-words-too-long-repeats-what-the-headline-alread",
+ "history": [
+  {
+   "at": "2026-12-26T12:23:34+00:00",
+   "status": "VERIFIED",
+   "main_commit": "f3a3b66d38dd73f94903b8ade69e9a421c406e46",
+   "reason": "Actual saved repair answers replayed on main: 28 of 89 accepted, 26 before; both gains on slide 7 of evening-2026-12-21-v5.",
+   "after": 2
+  }
+ ]
+}
