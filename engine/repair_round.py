@@ -698,8 +698,13 @@ def review_findings(d, spec, export=""):
             continue
         if not fig:                             # the review's own new line takes the idea off one of them: that slide is the one (E-235)
             at.sort(key=lambda n: not leaves_out(slide(n), given.get(n), told))
-        alone = at and fig and {x for x in r.get("slides") or []} == {at[0]} and len(re.findall(
-            r"(?<![\d.,])" + re.escape(max(fig, key=len)) + r"(?![\d]|[.,]\d)", json.dumps(printed(slide(at[0])), ensure_ascii=False).replace(",", ""))) == 1
+        here = {x for x in r.get("slides") or []}
+        if fig and not at and len(here) == 1 and (n := next(iter(here))) and isinstance(n, int) and n > 1 and words_owner(d, spec, n) == "copy" \
+                and slide(n).get("type") != "end":
+            at = [n]                            # a table's figure is locked, but the words beside it that say it again are not (E-499)
+        alone = at and fig and here == {at[0]} and all(len(re.findall(
+            r"(?<![\d.,])" + re.escape(x) + r"(?![\d]|[.,]\d)", json.dumps(printed(slide(at[0])), ensure_ascii=False).replace(",", ""))) == 1
+            for x in (fig if slide(at[0]).get("rows") else [max(fig, key=len)]))
         if alone and fig & repair.numbers(slide(at[0]).get("heading")):
             # the headline alone prints it: the body tells the same idea without it. Asked to remove it, the writer took the stake itself off
             # the slide, and the next look asked how large it is (midday-2026-12-19-v2, E-375)

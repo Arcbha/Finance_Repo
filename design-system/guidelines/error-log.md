@@ -3462,3 +3462,13 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: the size of the motion is measured in colour, at the same floor (`poster.loop_motion`). A change in lightness alone reads exactly as before.
 - Measured on every saved loop near the floor: this one goes to 8.4 %; the ones known to be invisible, and the two other refused ones, stay under 6 %.
 - Check: engine/test_clip_invention.py.
+
+## E-501 · 2026-12-26 · A bought clip threw the figure up through the headline, and the spring could have been pressed for free
+- Symptom: midday-2026-12-24-v2's action was "the spring slowly presses down a little and rises back". The bought take did the opposite: it shot up behind the headline within six frames, 42 % of one line, and no cut of it passes.
+- Rule: a spring, coil or cushion that is pressed is moved by code like cloth and flowers are (`soft_motion`, kind "press"): down on its foot and back, with what sits on it, never up. What stands beside or hangs over it is held still.
+- Check: engine/test_soft_motion.py.
+
+## E-502 · 2026-12-26 · "over 9% below Wednesday's ₹3,270 close" was asked "% of what?"
+- Symptom: the desk's own line for slide 6 of midday-2026-12-24-v2 was refused, though it names the close it compares with; the rule knew only "its", "the", "their" and "previous". The round ended on that one line.
+- Rule: a named day's close is a base (`carousel.MOVED`).
+- Check: engine/test_soft_motion.py.

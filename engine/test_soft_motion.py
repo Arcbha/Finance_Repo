@@ -156,3 +156,31 @@ def test_the_saved_wing_cover_moves_without_a_bought_clip():
     import soft_motion
     d = soft_motion.Path(__file__).resolve().parents[1] / "studio/posters/evening-2026-12-21-v3-cover"
     assert soft_motion.possible(d, json.loads((d / "poster.json").read_text())["motion"]["action"])
+
+
+def test_a_spring_is_pressed_down_and_the_ledge_beside_it_stands(tmp_path):
+    """the bought clip threw the rider up through the headline (midday-2026-12-24-v2, E-501)"""
+    assert soft_motion.kind("The giant cobalt spring slowly presses down a little and rises back with the mechanic seated on it.")[0] == "press"
+    assert soft_motion.kind("In spring the river runs slowly to the sea.")[0] is None
+    img = np.full((1350, 1080, 3), (180, 140, 235), np.uint8)
+    for k in range(6):
+        cv2.ellipse(img, (400, 1220 - 90 * k), (190, 45), 0, 0, 360, (190, 80, 30), 34)
+    cv2.circle(img, (400, 690), 60, (40, 180, 240), -1)
+    img[640:1250, 800:] = (40, 50, 215)
+    cv2.imwrite(str(tmp_path / "loop-plate.png"), img)
+    out = tmp_path / "x.mp4"
+    got = soft_motion.make(tmp_path / "loop-plate.png", "The spring slowly presses down and rises back.", out)
+    assert got.get("action", "").startswith("The spring presses down"), got
+    cap, fs = cv2.VideoCapture(str(out)), []
+    while (f := cap.read())[0]:
+        fs.append(f[1].astype(np.float32))
+    far = np.abs(fs[len(fs) // 2] - fs[0]).mean(2) > 24
+    assert far[600:1250, 200:600].mean() > .1 and not far[:, 830:].any() and not far[:560].any()
+
+
+def test_a_fall_below_a_named_days_close_says_of_what():
+    import carousel
+    s = {"type": "clip", "component": "BODY 1"}
+    said = lambda t: [x for x in carousel.english_problems(s, [t]) if "of what" in x]
+    assert not said("That low was over 9% below Wednesday's ₹3,270 close.")
+    assert said("That low was over 9% below Wednesday.")
