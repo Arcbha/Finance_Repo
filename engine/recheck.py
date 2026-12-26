@@ -249,6 +249,8 @@ def merged(old, new, job):
     out["desk"] = {**seen, **now, "figures": kept(was.get("figures")) + list(now.get("figures") or []),
                    "fixes": kept(was.get("fixes")) + list(now.get("fixes") or []),
                    **({"clearer": kept(was.get("clearer")) + list(now.get("clearer") or [])} if now.get("clearer") or was.get("clearer") else {})} if now else {}
+    if out["desk"] and "question" not in out["desk"] and kept([was.get("question")]):          # the first look's word on a question that still stands (E-503)
+        out["desk"]["question"] = was["question"]
     was = old.get("freshness") if isinstance(old.get("freshness"), dict) else {}
     if job["pictures"]:
         now = new.get("freshness") if isinstance(new.get("freshness"), dict) else {}

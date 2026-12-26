@@ -3478,3 +3478,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: the desk's own line for slide 6 of midday-2026-12-24-v2 was refused, though it names the close it compares with; the rule knew only "its", "the", "their" and "previous". The round ended on that one line.
 - Rule: a named day's close is a base (`carousel.MOVED`).
 - Check: engine/test_soft_motion.py.
+
+## E-503 · 2026-12-26 · A post its reader followed stopped on one small question
+- Symptom: banks' cash, Patanjali and PhonePe (evening-2026-12-21-v5, evening-2026-12-19-v2, evening-2026-12-24-v2) each ended needs-repair at reader 4 of 5, desk PASS, with one question left. Archit, 2026-12-26: "Allow one minor reader question only when comprehension is confirmed and the reader score is at least 4/5. Financial inaccuracies, misleading claims, missing material context and genuine ambiguity remain blocking."
+- Rule: the desk, which holds the facts, says in the same review whether the reader had the line right, whether the facts hold something the line needs, and whether the question is minor (`reviewer_words.QUESTION`). Only then one question may stay (`cold_read.minor_question`), and it is shown on the job as `reader_question`. Code can only refuse: a figure, a company, a cause, two readings, the cover, a second question or a repeat blocks as before. A review from before this rule stays blocked.
+- None of the three passes by it. Two really missed something the facts hold (the buyback's 66 working days; which deposits were due), so their lines now say it.
+- Check: engine/test_minor_question.py.
