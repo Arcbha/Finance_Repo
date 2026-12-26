@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-words-corrected-by-hand-in-a-saved-post-are-not-drawn-and-th",
+ "history": [
+  {
+   "at": "2026-12-26T17:59:25+00:00",
+   "status": "VERIFIED",
+   "main_commit": "fb03269af7144ae59ef7cbd8c67fcc13d46d1cd2",
+   "reason": "Suite on main bd9d956a: 2,476 passed, 0 failed; this fix's tests pass again on fb03269af7144ae59ef7cbd8c67fcc13d46d1cd2. Free rehearsals of three actual saved posts with corrected words draw them again and keep them: Sebi and rupee (bd9d956a), India-EU (branch of pull request 785 on this main). Reviews are stand-ins.",
+   "after": 2
+  }
+ ]
+}
