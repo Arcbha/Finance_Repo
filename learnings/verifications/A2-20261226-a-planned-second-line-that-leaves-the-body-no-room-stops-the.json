@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-a-planned-second-line-that-leaves-the-body-no-room-stops-the",
+ "history": [
+  {
+   "at": "2026-12-26T19:41:00+00:00",
+   "status": "VERIFIED",
+   "main_commit": "2919ec7664287a9f10498075694455be19fe16f5",
+   "reason": "Offline: engine/test_closing_dek_room.py and the full suite pass on this main with pull request 790 on top (2,501 passed). The gold loan post got past its slide words at 23:40 IST and finished, but on a second line shortened by hand (E-559), so no paid build has yet used the request for a shorter line.",
+   "after": 2
+  }
+ ]
+}
