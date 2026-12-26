@@ -1345,6 +1345,18 @@ def replaced_not_explained(d, spec, found):
     return found
 
 
+def as_row(x):
+    """a table row the review wrote out as text, {"name": …, "value": …}: two of its answers were refused with "a row lost its name", and
+    the round stopped on the lines they had put right (midday-2026-12-26-v2, E-499)"""
+    if isinstance(x, str) and x.strip().startswith("{"):
+        try:
+            got = json.loads(x)
+        except ValueError:
+            return x
+        return got if isinstance(got, dict) else x
+    return x
+
+
 def finished_words(d, spec):
     """the finished words the review itself wrote → {slide: patch}: desk fixes first, then its help for the reader's confusions"""
     desk = read(Path(d) / "cold-read.json").get("desk")
@@ -1365,6 +1377,8 @@ def finished_words(d, spec):
         patch = {{"headline": "heading", "body": body}.get(k, k): v for k, v in given.items() if k in ("headline", "heading", "dek", "body") and v}
         if body in patch and isinstance(patch[body], str):
             patch[body] = [patch[body]]
+        if body == "rows" and isinstance(patch.get(body), list):
+            patch[body] = [as_row(x) for x in patch[body]]
         if s.get("type") == "end" and "rupee magazine" not in str(patch.get("heading") or "").lower():
             patch.pop("heading", None)              # the follow slide's headline is the follow line: another headline would take it off (E-342)
         if patch:
@@ -1623,6 +1637,8 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
     writer model asked instead got the slide refused again (test 52, E-305)"""
     import slide_build
     s, who = spec["slides"][n - 1], ""
+    if theirs and n > 1 and s.get("fact"):          # "the 28 December meeting" stands in the verified background of the slide's own fact (E-499)
+        slide_build.context_figures(s, pack)
     if n == 1:
         now = cover_lines(cover["option"])
         patch = {k: v for k, v in patch.items() if v != now.get(k)} if isinstance(patch, dict) else None

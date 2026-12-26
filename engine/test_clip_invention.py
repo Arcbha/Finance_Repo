@@ -108,3 +108,18 @@ def test_lettering_left_in_a_clip_stops_it():
     src = (Path(__file__).parent / "poster.py").read_text()
     i = src.index("lettered = [")
     assert "ok = ok and not lettered" in src[i:i + 400] and 'if not stats.get("stray")' in src[i:i + 200]
+
+
+def test_a_change_of_hue_is_motion_and_a_grey_change_reads_as_before():
+    """gold pouring over pink, equally light: 5.4 % in grey, 8.4 % in colour (E-500)"""
+    import numpy as np
+    import poster
+    pink, gold = (200, 95, 155), (215, 130, 20)
+    a = np.full((270, 216, 3), pink, float)
+    b = a.copy()
+    b[100:180, 50:110] = gold
+    grey = lambda x: x @ np.array([.299, .587, .114])
+    assert poster.loop_motion([grey(a), grey(b)])[0] == 0 and poster.loop_motion([a, b])[0] > 0.08
+    c, d = np.full((270, 216, 3), 100.0), np.full((270, 216, 3), 100.0)
+    d[:50] = 130
+    assert poster.loop_motion([c, d]) == poster.loop_motion([grey(c), grey(d)])

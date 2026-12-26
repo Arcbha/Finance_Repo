@@ -356,11 +356,14 @@ LOOP_SINCE = "2026-12-08"               # posters whose loop must pass the hones
 
 
 def loop_motion(frames):
-    """how much of the frame moves: (peak, mean) share of pixels that differ from frame 0 by > 24 levels (216×270 grey).
+    """how much of the frame moves: (peak, mean) share of pixels that differ from frame 0 by > 24 levels (216×270, grey or colour).
+    In colour a grey change reads as before, and gold pouring over pink, as light as itself, is seen too: 5.4 % in grey, 8.4 % in
+    colour, a paid clip refused as too small. The nine loops known to be invisible stay under the floor (midday-2026-12-26-v2, E-500).
     Measured 2026-12-01 on the 9 loops so far: 7 moved ≤ 4 % (invisible on a phone), the visible ones 10.7 % / 5.7 %."""
     import numpy as np
     F = np.asarray(frames, float)
-    a = (np.abs(F - F[0]) > 24).mean(axis=(1, 2))
+    d = np.abs(F - F[0])
+    a = ((d.mean(3) if d.ndim == 4 else d) > 24).mean(axis=(1, 2))
     return float(a.max()), float(a.mean())
 
 
@@ -851,7 +854,7 @@ def cut_passes(unit, full, plate, words, bare):
     import numpy as np
     typed, rows = np.abs(full - plate).max(2) > 10, word_lines(words)
     grey = [np.where(typed, full.mean(2), f.mean(2)) for f in unit]
-    peak, mean = loop_motion(grey)
+    peak, mean = loop_motion([np.where(typed[..., None], full, f) for f in unit])
     slide = loop_band_slide(grey)
     moved = sum(np.abs(f - plate).max(2) for f in unit)
     return (peak >= LOOP_PEAK and mean >= LOOP_MEAN and loop_alive(grey) >= LOOP_ALIVE and loop_rect_window(grey)[0] < 0.92
@@ -1083,7 +1086,7 @@ def cmd_loop(slug, seconds=4.0, fps=25, free_ok=True):
         diff = float(np.abs(a - b).mean())
         pngs = sorted(td.glob("f*.png"))
         grey = [np.asarray(Image.open(f).convert("L").resize((216, 270))) for f in pngs]
-        peak, mean = loop_motion(grey)
+        peak, mean = loop_motion([np.asarray(Image.open(f).convert("RGB").resize((216, 270))) for f in pngs])
         alive = loop_alive(grey)
         push_in = loop_is_push_in(grey)
         retrace = loop_retrace_ratio(grey)

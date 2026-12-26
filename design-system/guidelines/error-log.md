@@ -3437,3 +3437,15 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2026-12-24-v4 scored 3 of 5. The plan called the forward premium "the one-year dollar booking rate"; the repair moved the coinage about, and the second look asked again.
 - Rule: the writers' glossary holds the forward premium and its usual coinages with one plain meaning (`studio/glossary.json`, first_draft). The plan and the words call get it when a fact uses the term, a repair gets it when the reader quotes the coinage, and a slide that leaves it unexplained is refused before the render.
 - Check: `clear_copy.unexplained`, engine/test_figure_stays.py.
+
+## E-499 · 2026-12-26 · The review's table rows were refused because they came as text
+- Symptom: midday-2026-12-26-v2 stopped after its first look with three small faults open, though the review had written the answer to every one. Two answers were table rows written as text, `{"name": …, "value": …}`, and refused with "a row lost its name"; the third named the 28 December meeting, which stands in the verified background of the slide's own fact, and was refused as a new figure.
+- Rule: a row written as text is read as a row (`repair_round.as_row`), and the figures of a fact's verified background are open to the review's own words, as they are to the first draft.
+- Measured: the saved review of that post now settles all seven slides with no writer call.
+- Check: engine/test_figure_stays.py.
+
+## E-500 · 2026-12-26 · Colour that moves over a colour as light as itself read as "too small"
+- Symptom: midday-2026-12-26-v2's clip shows gold pouring from a tilting nozzle on a pink ground, plain to see on a phone, and was refused at 5.4 % where 6 % is wanted. The floor was measured in grey, where gold and that pink are nearly the same.
+- Rule: the size of the motion is measured in colour, at the same floor (`poster.loop_motion`). A change in lightness alone reads exactly as before.
+- Measured on every saved loop near the floor: this one goes to 8.4 %; the ones known to be invisible, and the two other refused ones, stay under 6 %.
+- Check: engine/test_clip_invention.py.
