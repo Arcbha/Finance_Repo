@@ -129,3 +129,7 @@ def test_the_covers_date_label_needs_no_fact():
     rows = [{"slide": 1, "figure": "24 December · Evening", "fact": "none", "ok": False}, {"slide": 1, "figure": "24 December", "fact": "none", "ok": False}]
     assert cold_read.without_label({"figures": rows})["figures"] == rows[1:]
     assert cold_read.without_label(None) is None
+    # E-558: the day alone, which the desk calls right; another day, another slide or a figure it calls wrong still needs a fact
+    day = {"slide": 1, "figure": "26 December", "fact": "none", "ok": True}
+    rows = [day, {**day, "slide": 2}, {**day, "figure": "24 December"}, {**day, "ok": False}]
+    assert cold_read.without_label({"figures": rows}, "midday-2026-12-26-v6")["figures"] == rows[1:]
