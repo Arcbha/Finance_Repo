@@ -89,7 +89,10 @@
  "motion": {
   "engine": "seedance",
   "action": "The giant striped awning swells gently upward with the breeze and settles back where it hangs, in one slow, steady repeating breath.",
-  "still": "The text fields, the plain background, the seller, the counter and the three parcels all stay still."
+  "still": "The text fields, the plain background, the seller, the counter and the three parcels all stay still.",
+  "free": true,
+  "review": "pass: The striped awning gently sways and swells while the man, parcels, text and background stay still.",
+  "reviewed": "3ef1abbfdc6fb94d"
  },
  "seedreamAsset": "studio/posters/midday-2026-12-26-v5-cover/assets/seedream/option-a.png",
  "chosenOption": "a"

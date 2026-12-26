@@ -1,10 +1,10 @@
 {
-  "export": "8344baa65528b884d671a1c5a0e7a3148bc8d5abb9cf1d4dbd5a28c1a3e4b76f",
+  "export": "b9205001602784fd4186bd8eaf181ea099c4603013e8749236d179153404c55f",
   "reader": "sonnet",
-  "at": "2026-12-26T12:15:09+00:00",
-  "what": "Three companies, including Transline Technologies, Shriram Food Industry and Oswal Cables, are opening mainboard IPOs worth ₹1,014 crore on December 28, with bidding closing on December 30.",
-  "why": "The slides do not say why the companies are launching now, only that the offers raise ₹420.79 crore for the companies through new shares and ₹593.71 crore for existing owners selling their shares.",
-  "soWhat": "I have until December 30 to bid, trading on BSE and NSE would come only later if the listings go ahead, and I should check whether my money goes to the company or to existing owners.",
+  "at": "2026-12-26T14:05:27+00:00",
+  "what": "Transline Technologies, Shriram Food Industry and Oswal Cables are opening IPOs on December 28 that together put ₹1,014 crore up for bids, with bidding closing on December 30.",
+  "why": "More than half the money goes to existing owners because ₹593.71 crore is for shares they already hold, including the whole of Transline's offer, while only ₹420.79 crore is new shares that fund the companies.",
+  "soWhat": "Before bidding, I should check how much of each IPO actually reaches the company, since in Transline's case none of my money would.",
   "score": 5,
   "confusions": [],
   "repeats": [],
@@ -47,13 +47,19 @@
         "figure": "December 30",
         "fact": "F06",
         "ok": true
+      },
+      {
+        "slide": 1,
+        "figure": "₹1,014 crore",
+        "fact": "F01",
+        "ok": true
       }
     ],
     "fixes": [],
     "clearer": [],
     "voice": "PASS",
     "verdict": "PASS",
-    "why": "Slide 7 matches F06, settles the last review's points, and its picture misleads nobody."
+    "why": "Slides 1 and 8 match the confirmed facts and dates, with no hype, advice or source name."
   },
   "freshness": {
     "elements": [
@@ -73,24 +79,25 @@
     "verdict": "PASS",
     "why": "The striped stall world is new, and the shared photo-band layout is not on the resting list."
   },
+  "motion": {
+    "review": "pass: The striped awning gently sways and swells while the man, parcels, text and background stay still."
+  },
   "recheck": {
     "slides": [
-      7
+      1,
+      8
     ],
-    "own": [
-      3
-    ],
-    "first": "43942a554a265c3b"
+    "first": "8344baa65528b884"
   },
   "files": {
-    "01.png": "bfe4ae49c71ce4fd752c499eef8e72ca3426a6ea45d425aacee2bf50a284a99e",
+    "01.mp4": "5922506fa6fb96ecdcabc8a893efebb1dbc5683fa04ca3ef83f95fe59ba6f0d2",
     "02.png": "f49e100a07c4a01f95d0919f027b3d01a6a196cec71369924946f2c9105843bf",
     "03.png": "efbfa63594dfd2d6af54d370cbee2f6c74f32bb55fea3a0cfe25a5028aeeb7fa",
     "04.png": "85348f6a7c51bda1e189a29e122e775f4d31ff7f2a2c1d3a894871f38fb5d7c7",
     "05.png": "6eef493fdcfca92882885413f49a2cb54230777aa3562b1c01622b805b97a066",
     "06.png": "c664a34a647222e0eff3c40cdecc435cd5f22d9d6c1f3b843885b656ac9f19b1",
     "07.png": "514780c7f23474158dc7a39a184672a5a0f822c46495d370b5df153a28c9c5da",
-    "08.png": "79f9b524f6eb62033429477a7343577117c5d2ebe4ced0e537ff5e607f40d568"
+    "08.png": "a85f6a192c00a76e3eb4bf31b9b5546965e519da2631082c61735985d950b1f0"
   },
   "looks": {
     "1": "ac8d8342bbb2362d",
@@ -110,5 +117,6 @@
     "F06": "1a3d78d7b65d3bca",
     "F07": "3ede440097b98a94"
   },
+  "cover": "50c3a3e5ee48a26e",
   "rules": 1
 }

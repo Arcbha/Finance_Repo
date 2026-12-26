@@ -30,7 +30,10 @@
         "swipeBg": "#D3BDF5"
       },
       "swipe": false,
-      "chromeBy": "engine-pixels"
+      "chromeBy": "engine-pixels",
+      "clip": {
+        "src": "studio/posters/midday-2026-12-26-v5-cover/loop.mp4"
+      }
     },
     {
       "type": "clip",
@@ -484,8 +487,5 @@
   "artShelf": {
     "bookmark": "none",
     "why": "No offered picture shows an offer opening or owners selling. The fairground is nearest in spirit but too busy to hold the headline, so it serves as taste only."
-  },
-  "editorOverrides": {
-    "stillCover": "both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves"
   }
 }

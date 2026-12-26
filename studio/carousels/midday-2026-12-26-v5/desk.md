@@ -33,3 +33,14 @@ Why: Slide 7 matches F06, settles the last review's points, and its picture misl
 Cold read: PASS
 Voice: PASS
 Verdict: PASS
+
+## Final · combined review (2026-12-26T14:05:29+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: b9205001602784fd
+
+
+Why: Slides 1 and 8 match the confirmed facts and dates, with no hype, advice or source name.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS

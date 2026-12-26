@@ -448,11 +448,11 @@
  "recheck-fb8a0136efe23ef6585a": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T12:14:56+00:00",
   "req": "build-20261226-173001-midday-2026-12-26-v5",
   "attempt": "51944108202.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\":\"Three companies, including Transline Technologies, Shriram Food Industry and Oswal Cables, are opening mainboard IPOs worth ₹1,014 crore on December 28, with bidding closing on December 30.\",\"why\":\"The slides do not say why the companies are launching now, only that the offers raise ₹420.79 crore for the companies through new shares and ₹593.71 crore for existing owners selling their shares.\",\"soWhat\":\"I have until December 30 to bid, trading on BSE and NSE would come only later if the listings go ahead, and I should check whether my money goes to the company or to existing owners.\",\"confusions\":[],\"repeats\":[],\"score\":5}",
@@ -473,6 +473,43 @@
        "requests": 2,
        "session_pct": 1.0,
        "minutes": 0.1,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-cd0d9b07ef58897a97cb": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T14:05:11+00:00",
+  "req": "build-20261226-191902-midday-2026-12-26-v5",
+  "attempt": "51957546168.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"Transline Technologies, Shriram Food Industry and Oswal Cables are opening IPOs on December 28 that together put ₹1,014 crore up for bids, with bidding closing on December 30.\",\"why\":\"More than half the money goes to existing owners because ₹593.71 crore is for shares they already hold, including the whole of Transline's offer, while only ₹420.79 crore is new shares that fund the companies.\",\"soWhat\":\"Before bidding, I should check how much of each IPO actually reaches the company, since in Transline's case none of my money would.\",\"confusions\":[],\"repeats\":[],\"score\":5}",
+    "{\"desk\":{\"figures\":[{\"slide\":1,\"figure\":\"₹1,014 crore\",\"fact\":\"F01\",\"ok\":true}],\"fixes\":[],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slides 1 and 8 match the confirmed facts and dates, with no hype, advice or source name.\"},\"motion\":{\"review\":\"pass: The striped awning gently sways and swells while the man, parcels, text and background stay still.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1308,
+        "cache_read": 0,
+        "cache_write": 8803,
+        "total": 10115
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.2,
        "account": "main",
        "outcome": "ok"
       }
