@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-five-more-reel-companies-hold-once-the-filing-reader-follows",
+ "history": [
+  {
+   "at": "2026-12-26T11:16:54+00:00",
+   "status": "VERIFIED",
+   "main_commit": "ad6eb8c49cc41298870f62f57aa59d4c780345df",
+   "reason": "Actual public filings, read again on main: RELIANCE page 10, BHARTIARTL page 2, VBL page 2 and PIDILITIND page 13 print holds. Titan left out on purpose. engine/test_flow_tables.py passes. No reel was built from them yet.",
+   "after": 3
+  }
+ ]
+}
