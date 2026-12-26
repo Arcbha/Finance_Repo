@@ -3804,3 +3804,10 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: E-519 moves the picture only where a cover is first set. For a cover already set, autofix.py only chose another ink, and none reads on a dark head.
 - Rule: for that failure on slide 1, code sets the chosen cover again with E-519's own rule when it would move the picture, then chooses the ink. A cover filmed as it is, or already lower, stays.
 - Check: engine/test_lower_set_cover.py.
+
+## E-563 · 2026-12-26 · DeepSeek's facts and slide words had no step row
+- Symptom: Account 2 counted 255,163 of 2,170,589 tokens of 26 December that receipts hold and step rows miss, all DeepSeek. Totals were right; the cost per stage was not.
+- Cause: the fact, reserve fact and slide words calls wrote no row, and a repair's row left out the cached input.
+- Rule: every answered DeepSeek request writes one row with all the provider counted (`step_result.deepseek_call`). A saved answer used again writes none, and a row that can't be written never stops a build. Receipts stay the source for totals.
+- To confirm on the next paid build: its report says "deepseek n = n".
+- Check: engine/test_step_gaps.py; free report: `python3 engine/step_gaps.py <build id or post>`.

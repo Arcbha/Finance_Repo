@@ -117,14 +117,15 @@ class SlideBuild(unittest.TestCase):
                         "3": good(3, "split-vertical", "Micron fell 12% after the close.")}, {"input_tokens": 10}
             return {"3": good(3, "split-vertical", "Micron fell about 8% after the close on 17 Dec.")}, {"output_tokens": 5}
 
-        orig = slide_build.ask
-        slide_build.ask = fake
+        orig, book, booked = slide_build.ask, slide_build.step_result.deepseek_call, []
+        slide_build.ask, slide_build.step_result.deepseek_call = fake, lambda slug, step, usage: booked.append((step, usage))
         try:
             code = slide_build.plan(SLUG)
         finally:
-            slide_build.ask = orig
+            slide_build.ask, slide_build.step_result.deepseek_call = orig, book
         self.assertEqual(code, 0)
         self.assertEqual(asked, [[2, 3], [3]])
+        self.assertEqual(booked, [("slides", {"input_tokens": 10}), ("slides-again", {"output_tokens": 5})])     # one step row per request
         spec = json.loads((self.d / "carousel.json").read_text())
         self.assertEqual(spec["slides"][2]["heading"], "Micron fell about 8% after the close on 17 Dec.")
         self.assertEqual(spec["slides"][0], self.spec["slides"][0])          # the cover is never touched

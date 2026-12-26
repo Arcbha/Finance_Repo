@@ -107,6 +107,20 @@ def call(provider, role, *, model="", purpose="production", tokens=None, session
     return row
 
 
+def deepseek_call(slug, step, usage, purpose="production"):
+    """one answered DeepSeek request, in the post's own rows with everything the provider counted. Facts, slide words and the start-up
+    question wrote none and a repair's left the cached input out: on 25 Dec 2026 the rows held 18,112 of the 118,504 tokens paid for.
+    Call it only for an answer that came now, never for a saved one. A row that can't be written never stops the build."""
+    usage = usage if isinstance(usage, dict) else {}
+    d = {k: int(usage.get(f) or 0) for k, f in (("input", "input_tokens"), ("cache_read", "cache_read_input_tokens"),
+                                                ("cache_write", "cache_creation_input_tokens"), ("output", "output_tokens"))}
+    try:
+        return record(slug, StepResult(step, "done", purpose=purpose, calls=[
+            call("deepseek", step, purpose=purpose, tokens=sum(d.values()) or None, detail=d, requests=1)]))
+    except (OSError, ValueError) as exc:
+        print(f"(step row not written: {exc})", file=sys.stderr)
+
+
 def claude_calls(log_rows, role, purpose="production"):
     """creative_director / editorial_coordinator log rows → call rows (tokens and session % from claude_cost attempts)"""
     out = []
@@ -315,6 +329,12 @@ def scorecard_lines(slug, run=None):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 4 and sys.argv[1] == "start-up":       # planner_studio_run.sh: DeepSeek's reply to the start-up question
+        try:
+            deepseek_call(sys.argv[2], "start-up", json.loads(Path(sys.argv[3]).read_text()).get("usage"))
+        except (OSError, ValueError, AttributeError) as exc:
+            print(f"(start-up row not written: {exc})", file=sys.stderr)
+        sys.exit(0)
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     print("\n".join(report(sys.argv[1]) + [""] + scorecard_lines(sys.argv[1])))

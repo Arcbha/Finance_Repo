@@ -151,7 +151,7 @@ def report(name, root=HERE):
             else:
                 codex_unread += 1
         elif model == "deepseek":
-            deepseek(cell, m, d, run, began, receipt.get("at"), span)
+            deepseek(cell, m, d, run, began, receipt.get("at"), span, booked(root, slug, name))
         else:
             stage = {"slide": "art", "cover": "options"}.get(role) if model == "seedream" else ROLES.get(role)
             take(cell(stage or f"other: {role or model}", model), m)
@@ -213,11 +213,28 @@ def reconcile(name, root=HERE):
                 continue
             model = str(c.get("model") or c.get("provider") or "?").replace("claude-", "")
             count(logged, next((x for x in ("seedream", "seedance") if x in model), model))
+    mine = booked(root, slug, name if name.startswith(f"{run}:") else run)
+    if mine:                                           # its rows hold every DeepSeek request: nothing to add
+        return compared(metered, logged, probed and "start-up" not in {s for s, _ in mine})
     count(logged, "deepseek", sum(1 for c in post_cost.rj(d / ".paid-calls.json", {}).values()
                                   if c.get("req") == run and inside(c.get("at"), span) and c.get("provider") == "deepseek" and str(c.get("step")).startswith("facts")))
     for r in jsonl(d / "stages.jsonl"):
         if r.get("stage") == "slide-build" and r.get("at") and began and receipt.get("at") and clock(began) <= clock(r["at"]) <= clock(receipt["at"]):
             count(logged, "deepseek", int(r.get("calls") or 0))
+    return compared(metered, logged, probed)
+
+
+DEEPSEEK_STEPS = {"facts": "facts", "slides": "slides", "repair": "repair", "start": "readiness"}      # step name up to its first "-"
+
+
+def booked(root, slug, name):
+    """[(step, call)] of the DeepSeek requests this build wrote with everything the provider counted (step_result.deepseek_call). [] for
+    a build from before: its facts, slide words and cached input are pieced together from the saved answers and stages.jsonl"""
+    return [(r["step"], c) for r in rows_of(root, slug, name) for c in r.get("calls") or []
+            if c.get("provider") == "deepseek" and "cache_read" in (c.get("detail") or {})]
+
+
+def compared(metered, logged, probed):
     out = []
     for k in sorted({k for b in (metered, logged) for k, v in b.items() if v}):
         a, b = metered.get(k, 0), logged.get(k, 0)
@@ -229,7 +246,7 @@ def reconcile(name, root=HERE):
     return " · ".join(out)
 
 
-def deepseek(cell, m, d, run, start, end, span=(None, None)):
+def deepseek(cell, m, d, run, start, end, span=(None, None), rows=()):
     """the receipt has one DeepSeek row for the whole run: tool-using workers are read off per_stage, facts off its kept reply,
     the slide words off stages.jsonl. What is left goes to the stage whose own record is missing."""
     import edition_budget
@@ -252,6 +269,14 @@ def deepseek(cell, m, d, run, start, end, span=(None, None)):
             give(f"worker: {s.get('stage') or '?'}", {"requests": int(s.get("requests_attempted") or s.get("turns") or 0),
                  "input": int(s.get("input") or 0), "cached": int(s.get("cache_read") or 0), "output": int(s.get("output") or 0)},
                  1, int(s.get("tools") or 0))
+    if rows:                                           # every request has its own row: nothing to work out
+        for step, c in rows:
+            u = c["detail"]
+            give(DEEPSEEK_STEPS.get(step.split("-")[0], step), {"requests": int(c.get("requests") or 1), "cached": int(u.get("cache_read") or 0),
+                 "input": int(u.get("input") or 0) + int(u.get("cache_write") or 0), "output": int(u.get("output") or 0)}, 1)
+        if any(left.values()):
+            give("no step row", dict(left), left["requests"])
+        return
     known = set()
     for c in post_cost.rj(d / ".paid-calls.json", {}).values():
         if c.get("req") == run and inside(c.get("at"), span) and c.get("provider") == "deepseek" and str(c.get("step")).startswith("facts"):
