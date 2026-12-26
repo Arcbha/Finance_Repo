@@ -357,6 +357,27 @@ def companys_own(s):
     return out
 
 
+CELL = re.compile(r"^(?:The company|It|[A-Z][\w&’'.-]*(?: [A-Z][\w&’'.-]*){0,3}) (?:made|reported|posted|had|recorded) (?:an? )?"
+                  r"((?:[a-z]+ ){0,2}(?:profit|loss|revenue|sales|income|turnover)) of ((?:₹|\$)?[\d.,]*\d(?: (?:lakh )?(?:crore|lakh|million|billion|trillion))?)\.?$")
+
+
+def short_cells(spec):
+    """a table cell holds a figure and what it is: "The company made a net profit of ₹201 crore." stood in one, squeezed its label onto four
+    lines and stopped the render (evening-2026-12-24-v2, E-438) → "₹201 crore net profit", and the post's notes that quote it follow
+    → [what changed]"""
+    out = []
+    for s in spec.get("slides") or []:
+        for r in s.get("rows") or [] if s.get("block") == "rows" else []:
+            m = CELL.match(r["value"].strip()) if isinstance(r, dict) and isinstance(r.get("value"), str) else None
+            if m:
+                old, r["value"] = r["value"], f"{m[2]} {m[1]}"
+                out.append(f"“{old}” is a sentence in a table cell: “{r['value']}”")
+                for k in ("dinnerNumber", "rupeeMaths"):
+                    if isinstance(spec.get(k), dict) and str(spec[k].get("text") or "").strip() == old.strip():
+                        spec[k]["text"] = r["value"]
+    return out
+
+
 def described_once(spec, todo=None):
     """"EQT-backed Straive" stood in every headline and most deks of one post, although the name alone is enough once a slide has said who
     backs it (E-408): the cover and the first inner slide keep the description, later slides print the name → [what changed]"""

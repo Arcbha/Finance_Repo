@@ -3221,3 +3221,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: 79 of 416 questions in the saved fresh-reader reviews stood on lines carrying "its shareholders" or the like. The playbook asks for one affected group per story; the code asked for it on every slide, and a deep dive is one story.
 - Rule: in a midday or evening post one slide names the group, with what changes for it (`edition.group_told_once`); the others tell what happened. None naming it still fails. Pre- and post-market posts, one story a slide, are unchanged.
 - Check: engine/test_group_told_once.py.
+
+## E-438 · 2026-12-26 · A whole sentence in a table cell
+- Symptom: PhonePe's slide 2 had "The company made a net profit of ₹201 crore." as a table value; its label was squeezed onto four lines and the "Paragraphs" gate stopped the render. Found in a free rehearsal.
+- Rule: code writes such a cell as figure and name, "₹201 crore net profit", and the post's own notes quoting the line follow (`claims.short_cells`). A sentence that says more than the figure stays.
+- Check: engine/test_short_cells.py.
