@@ -1,10 +1,10 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 4,
+  "ACCEPTED": 3,
   "CLOSED": 79,
   "DEFERRED": 11,
-  "IMPLEMENTED": 1,
+  "IMPLEMENTED": 2,
   "REJECTED": 3,
   "REVIEWED": 6,
   "WITHDRAWN": 1
@@ -3095,15 +3095,17 @@
    "title": "A finished post is stopped for a last line that a later post copied from it",
    "area": "engine/follow.py",
    "priority": "P1",
-   "status": "ACCEPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ACCEPTED",
    "reason": "In PR 773 (E-561). Both posts already have fresh lines by hand, so no saved post changes today",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    773
+   ],
+   "outcome": "Merged; all engine tests pass. No paid build has run with it yet",
    "related": null,
    "submitted_at": "2026-12-26T13:22:56+00:00",
-   "updated_at": "2026-12-26T15:03:46+00:00",
+   "updated_at": "2026-12-26T15:17:02+00:00",
    "revision": 1,
    "key": "6328bbdfb33c42d4",
    "files": {
@@ -3124,6 +3126,11 @@
     {
      "status": "ACCEPTED",
      "at": "2026-12-26T15:03:46+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T15:17:02+00:00",
      "by": "account-1"
     }
    ]

@@ -7,6 +7,15 @@
    "key": "6328bbdfb33c42d4",
    "reason": "In PR 773 (E-561). Both posts already have fresh lines by hand, so no saved post changes today",
    "finding_commit": "e662dba9c65ff4f2cbc37a5ad986ed853723b6db"
+  },
+  {
+   "at": "2026-12-26T15:17:02+00:00",
+   "status": "IMPLEMENTED",
+   "key": "6328bbdfb33c42d4",
+   "reason": "E-561",
+   "finding_commit": "311ebbf130170a2ed6bbba754ae11175e9555ca7",
+   "pr": "773",
+   "outcome": "Merged; all engine tests pass. No paid build has run with it yet"
   }
  ]
 }
