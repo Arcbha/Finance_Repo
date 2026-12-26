@@ -7,6 +7,13 @@
    "key": "554105bf13d2ee9a",
    "reason": "Sent to the thread: Optimise Sol, Sonnet and Opus usage",
    "finding_commit": "b5aecdc3f68241d0fddb06b03b05c73e3fcc34da"
+  },
+  {
+   "at": "2026-12-26T07:22:00+00:00",
+   "status": "ADAPTED",
+   "key": "554105bf13d2ee9a",
+   "reason": "Own fix in PR 754 (E-423), not merged yet: a figure ends in a digit in both files, kept equal by a test, and a new list holds verb forms only",
+   "finding_commit": "75b02408633e57ae060e205b9c01480f540a2b05"
   }
  ]
 }
