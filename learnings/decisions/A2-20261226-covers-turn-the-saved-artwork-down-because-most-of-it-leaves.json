@@ -7,6 +7,14 @@
    "key": "4f62790f546f2d31",
    "reason": "Sent to the thread: Optimise Sol, Sonnet and Opus usage",
    "finding_commit": "2290c65ea74a3bb442af00e144d9ffe248fe8eda"
+  },
+  {
+   "at": "2026-12-26T10:14:28+00:00",
+   "status": "DEFERRED",
+   "key": "4f62790f546f2d31",
+   "reason": "Not checked yet. It changes how covers look and the cover clip on a flat ground is untried, so decide it with the short cover request after the five milestone posts, from rendered examples.",
+   "finding_commit": "c9e65d575183d82ca300034b86e74fd54740c053",
+   "revisit": "after the milestone window's five posts are built"
   }
  ]
 }
