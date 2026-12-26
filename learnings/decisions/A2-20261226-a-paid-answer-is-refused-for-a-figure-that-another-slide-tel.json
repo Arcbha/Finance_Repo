@@ -1,0 +1,13 @@
+{
+ "finding": "A2-20261226-a-paid-answer-is-refused-for-a-figure-that-another-slide-tel",
+ "history": [
+  {
+   "at": "2026-12-26T15:03:50+00:00",
+   "status": "REJECTED",
+   "key": "3728d2459b1ad2a8",
+   "reason": "Real, but main has its own fix for the same slide (E-554, slide_build.drop_told)",
+   "finding_commit": "7195af1290495e9debc97c545ad646e368e00444",
+   "overlap": "PR 772 (E-554)"
+  }
+ ]
+}

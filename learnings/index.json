@@ -5,9 +5,9 @@
   "ADAPTED": 1,
   "CLOSED": 79,
   "DEFERRED": 10,
-  "REJECTED": 1,
+  "REJECTED": 2,
   "REVIEWED": 4,
-  "SUBMITTED": 8,
+  "SUBMITTED": 7,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -3359,15 +3359,15 @@
    "title": "A paid answer is refused for a figure that another slide tells already",
    "area": "engine/slide_build.py",
    "priority": "P1",
-   "status": "SUBMITTED",
-   "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "status": "REJECTED",
+   "owner": null,
+   "decision": "REJECTED",
+   "reason": "Real, but main has its own fix for the same slide (E-554, slide_build.drop_told)",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T13:23:12+00:00",
-   "updated_at": "2026-12-26T13:23:12+00:00",
+   "updated_at": "2026-12-26T15:03:50+00:00",
    "revision": 1,
    "key": "3728d2459b1ad2a8",
    "files": {
@@ -3383,6 +3383,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T13:23:12+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REJECTED",
+     "at": "2026-12-26T15:03:50+00:00",
+     "by": "account-1"
     }
    ]
   },
