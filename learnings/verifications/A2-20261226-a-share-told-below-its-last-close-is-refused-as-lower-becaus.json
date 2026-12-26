@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-a-share-told-below-its-last-close-is-refused-as-lower-becaus",
+ "history": [
+  {
+   "at": "2026-12-26T06:57:15+00:00",
+   "status": "VERIFIED",
+   "main_commit": "9a825cc6b956643a8a24ed41afca02265934c391",
+   "reason": "Actual: 771 lines of 29 saved posts, 8 refused by the old check, 5 by this main; the three freed lines are all Bosch slide 6 and all true. Its next build passed the plan. The three regression tests pass, opposites are still refused.",
+   "after": 3
+  }
+ ]
+}
