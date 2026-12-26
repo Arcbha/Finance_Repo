@@ -226,7 +226,7 @@ def thin_story(r):
         return f"its page gives {d.get('words', 0)} words of story (fewer than {article.MIN_WORDS})"
     if not FIGURE.search(text):
         return f"its page ({d.get('words', 0)} words) holds no money or percentage figure"
-    return ""
+    return article.too_thin("\n".join(d.get("paragraphs") or []))
 
 
 STUDIO_PROVIDER = "studio"   # the only provider (editor 2026-12-04): Sol coordinates, Opus does poster-artist + colorist, DeepSeek builds

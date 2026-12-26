@@ -3549,3 +3549,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: round the type the moving frame's own ground shows (`poster.laid_back`). Frame 0 is still the poster to the pixel.
 - Measured on 13 saved covers and looked at the four worst besides this one: only this one showed it.
 - Check: engine/test_clip_rim.py.
+
+## E-507 · 2026-12-26 · A page of advice passed the word count and paid for a plan
+- Symptom: midday-2026-12-26-v3 (gold down 30 %) had 480 words, three of them things to check, and stopped after its facts and two planner calls (21,744 tokens).
+- Rule: the free look before a test build counts the different checkable statements of the article (`article.checkable`): a new figure, something that happened, what somebody named said. Fewer than four, and the story is set aside with no model call. Written by Account 2 (A2-20261226-refuse-an-article-with-fewer-than-four-checkable-statements).
+- Left out of its patch: the same stop in the facts stage. It would reach the live midday and evening posts, and the margin is one statement (three refused, four and five finished).
+- Check: engine/test_thin_story.py.
