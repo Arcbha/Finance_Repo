@@ -440,11 +440,11 @@
  "recheck-821b0bb3a5288c90ffdf": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T10:16:49+00:00",
   "req": "build-20261226-123001-evening-2026-12-21-v5",
   "attempt": "51932970220.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\":\"Indian banks are more than ₹3 trillion short of cash, and the RBI has been asking lenders, mostly state-run ones, how they will replace certificates of deposit that are coming due.\",\"why\":\"Strong credit growth, tax outflows and subdued government spending drained cash just as ₹6.7 trillion of bank deposit certificates are due to mature between 21 December and 31 March.\",\"soWhat\":\"As an investor, I should watch how banks find replacement money and how much the RBI lends them, though the slides don't say what this means for my deposits, bank shares or returns.\",\"confusions\":[{\"slide\":7,\"line\":\"RBI plans to favour loans of varying lengths\",\"why\":\"Slide 4 says VRR means variable-rate repo, so it is the rate that varies. I had to guess whether 'varying lengths' means these same VRR loans or a new kind of longer or mixed-term loan.\"},{\"slide\":7,\"line\":\"Bank funding teams will watch these loan terms as certificates of deposit come due.\",\"why\":\"No particular loan terms have been stated before 'these' on this slide, so I had to guess whether it means the length of the loans, the rate or other conditions.\"}],\"repeats\":[],\"score\":3}",
@@ -566,5 +566,79 @@
     }
    }
   ]
+ },
+ "recheck-d49246161721a1f28a22": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-26T12:56:57+00:00",
+  "req": "build-20261226-173005-evening-2026-12-21-v5",
+  "attempt": "51949880612.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"With Indian banks running more than ₹3 trillion short of cash, the RBI is said to have met mostly state-run lenders one by one about replacing maturing certificates of deposit, and to favour repo loans to supply cash.\",\"why\":\"Strong credit growth, tax outflows and subdued government spending drained cash just as ₹6.7 trillion of certificates of deposit are coming due between December 21 and March 31.\",\"soWhat\":\"Bank funding is tight and the RBI is watching it, but the slides I saw and read don't say clearly what this changes for my deposits or investments.\",\"confusions\":[{\"slide\":7,\"line\":\"RBI said to favour repo loans of different durations\",\"why\":\"I couldn't tell what they differ from: the 14 and 28 day loans, the two to three month loans banks expect, or just a mix of terms.\"},{\"slide\":7,\"line\":\"over its other cash tools\",\"why\":\"The other tools are never named, so I had to guess what the RBI is choosing these loans over.\"}],\"repeats\":[{\"slides\":[2,7],\"figure\":\"certificates of deposit coming due\",\"why\":\"Slide 2 already says bank treasury teams must repay maturing certificates of deposit, and slide 7's subheading says it again with nothing new.\"}],\"score\":3}",
+    "{\"desk\":{\"figures\":[],\"fixes\":[],\"clearer\":[{\"slide\":7,\"set\":{\"dek\":\"The RBI plans to offer a mix of repayment periods.\",\"body\":[\"It prefers these VRR loans to other ways of adding cash, a person familiar said.\"]}}],\"slide3\":\"The cover's man, now in profile outside a bank, sits below the words, and every line reads fully.\",\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slides 3 and 7 match the pack, and the last review's requests are settled.\"},\"motion\":{\"review\":\"pass: The orange cloth ripples gently along its folds in place, while the man and background stay essentially still.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2844,
+        "cache_read": 0,
+        "cache_write": 10300,
+        "total": 13148
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.4,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-37082af47b91bb802ef3": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T12:58:25+00:00",
+  "req": "build-20261226-173005-evening-2026-12-21-v5",
+  "attempt": "51949880612.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Indian banks are more than ₹3 trillion short of cash, and the RBI has been asking lenders how they will replace large maturing certificates of deposit, while reportedly favouring repo loans of different lengths to supply cash.\",\n\"why\": \"Strong credit growth, tax outflows and subdued government spending squeezed cash just as ₹6.7 trillion of bank certificates of deposit come due between December 21 and March 31.\",\n\"soWhat\": \"Banks may lean on RBI loans and look for new money to repay these deposits, so as an investor I would watch bank funding costs and the RBI's next move, though the slides do not spell out the effect on me.\",\n\"confusions\": [],\n\"repeats\": [],\n\"score\": 5}",
+    "{\"desk\": {\"figures\": [], \"fixes\": [], \"clearer\": [], \"voice\": \"PASS\", \"verdict\": \"PASS\", \"why\": \"Slide 7 matches F06, prints no figures, keeps attribution and settles the last review's points.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1280,
+        "cache_read": 0,
+        "cache_write": 6923,
+        "total": 8207
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.2,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
  }
 }

@@ -46,3 +46,25 @@ Why: Slide 7 states a single person's account as a settled RBI plan, and its loa
 Cold read: FAIL — 3 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 2 fixes
+
+## Final · combined review (2026-12-26T12:57:26+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 8d6a4da9d7536200
+
+
+Why: Slides 3 and 7 match the pack, and the last review's requests are settled.
+Cold read: FAIL — 4 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-26T12:58:43+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 53500ca9cf97d029
+
+
+Why: Slide 7 matches F06, prints no figures, keeps attribution and settles the last review's points.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS

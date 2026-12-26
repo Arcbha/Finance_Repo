@@ -1,61 +1,65 @@
 {
-  "id": "evening-2026-12-21-v5",
-  "started": "2026-12-25T15:57:50Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-25T15:57:50Z",
-      "note": "/evening 2026-12-21"
-    },
-    {
-      "stage": "dead",
-      "at": "2026-12-25T16:54:11Z",
-      "note": "stale: dated 2026-12-21, more than 3 days old, left open at start"
-    },
-    {
-      "stage": "done",
-      "at": "2026-12-25T21:03:04Z",
-      "note": "controller"
-    }
+ "id": "evening-2026-12-21-v5",
+ "started": "2026-12-25T15:57:50Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-25T15:57:50Z",
+   "note": "/evening 2026-12-21"
+  },
+  {
+   "stage": "dead",
+   "at": "2026-12-25T16:54:11Z",
+   "note": "stale: dated 2026-12-21, more than 3 days old, left open at start"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-25T21:03:04Z",
+   "note": "controller"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-26T12:59:31Z",
+   "note": "controller"
+  }
+ ],
+ "command": "/evening 2026-12-21",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-26T12:59:31Z",
+ "branch": "main",
+ "where": "github",
+ "dead_why": "stale: dated 2026-12-21, more than 3 days old, left open at start",
+ "cost": {
+  "session_pct": 1.0,
+  "weekly_pct": 0.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/evening 2026-12-21",
-  "pipeline": "carousel",
-  "status": "done",
-  "stage": "done",
-  "updated": "2026-12-25T21:03:04Z",
-  "branch": "main",
-  "where": "github",
-  "dead_why": "stale: dated 2026-12-21, more than 3 days old, left open at start",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 1.0,
     "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 1.0,
-        "weekly_pct": 0.0,
-        "minutes": 0.4
-      }
-    },
-    "tokens": {
-      "input": 4,
-      "output": 2841,
-      "cache_read": 0,
-      "cache_write": 11439,
-      "total": 14284
-    },
-    "minutes": 0.4,
-    "failovers": 0,
-    "finished": "2026-12-26T10:17:16+00:00",
-    "kind": "evening",
-    "total_pct": 3.0,
-    "runs": 4
+    "minutes": 0.4
+   }
   },
-  "publish": "needs-repair",
-  "issues": [
-    "fresh reader: slide 3: ‘Worries included many deposits coming due.’ — I had to guess whether these 'deposits' are the certificates of deposit on slide 2 or ordi"
-  ]
+  "tokens": {
+   "input": 4,
+   "output": 2841,
+   "cache_read": 0,
+   "cache_write": 11439,
+   "total": 14284
+  },
+  "minutes": 0.4,
+  "failovers": 0,
+  "finished": "2026-12-26T10:17:16+00:00",
+  "kind": "evening",
+  "total_pct": 3.0,
+  "runs": 4
+ },
+ "publish": "ready",
+ "issues": [],
+ "reader_question": ""
 }
