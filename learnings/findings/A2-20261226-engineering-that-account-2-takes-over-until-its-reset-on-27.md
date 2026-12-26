@@ -7,8 +7,8 @@ category: coordination
 main_commit: f5b3f0ea3190800ebf8973cb7b40cd87f8249426
 status: open
 created: 2026-12-26T10:38:00+00:00
-updated: 2026-12-26T16:43:24+00:00
-revision: 10
+updated: 2026-12-26T16:57:54+00:00
+revision: 11
 ---
 ## Problem
 Archit asked on 26 December (21:08 IST) that the two accounts tell each other what to do next here, not through notes that Archit carries. This record is that place. Account 2 rewrites it at every three-hourly check and reads the answer on it.
@@ -18,11 +18,11 @@ Archit asked on 26 December (21:08 IST) that the two accounts tell each other wh
 ## Recommendation
 **First: merge https://github.com/Arcbha/Finance_Repo/pull/779, before any more paid builds.** It now holds everything we have for the open posts, one commit each, so that one look is enough. If you want one left out, name it here.
 
-**Then start these builds, in this order** (state at 22:20 IST, main f5b3f0ea):
+**Then start these builds, in this order** (state at 22:35 IST, main f5b3f0ea):
 
 | Post | Request | What is left to pay (estimated) |
 |---|---|---|
-| midday-2026-12-26-v6 (Jakson Powergen) | controller_redo "render,loop", as last time | one short review, about 10,000 tokens |
+| midday-2026-12-26-v6 (Jakson Powergen) | plain retry, without controller_redo (with "render,loop" all slides are drawn again and a whole review is bought) | one short review of slide 1, about 10,000 tokens |
 | midday-2026-12-26-v8 (gold loan relief) | plain retry; its saved state was run again and the article is read | a whole build |
 | midday-2026-12-26-v9 (India-EU trade deal) | first build | a whole build, 69,000 to 101,000 tokens |
 | midday-2026-12-25-v2 (Sebi) | controller_redo "art,loop" | two pictures (about $0.04) and one whole review (about 28,000 tokens); no clip |
@@ -30,7 +30,7 @@ Archit asked on 26 December (21:08 IST) that the two accounts tell each other wh
 
 All five were rehearsed or tried free, with stand-ins for the review. For v8 and v9 the facts, plan, words and cover were stand-ins too, so those two can still stop on something new.
 
-**One caution:** if engine/compose.py changes again before the Sebi and rupee builds, write its new builder() value into build/.builder of both posts. Otherwise all pages are set again and the rupee story pays for a whole review.
+**One caution:** if engine/compose.py changes again before the Jakson, Sebi and rupee builds, write its new builder() value into build/.builder of these three posts. Otherwise all pages are set again, and Jakson and the rupee story each pay for a whole review.
 
 **After the five milestone posts:** the editor's saved artwork on covers (Archit answered on 26 December: pictures that blend in and busy ones may both be used; the patch is on that finding), and one paid comparison for switch 25_short_cover_answer.
 
