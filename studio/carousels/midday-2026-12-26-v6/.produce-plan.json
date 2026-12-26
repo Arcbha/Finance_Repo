@@ -1,0 +1,26 @@
+{
+  "step": "plan",
+  "status": "failed",
+  "problems": [
+    "✗ slide 7: F06 is already slide 4's fact, and F07 has no slide: tell one of those",
+    "✗ house style: deep: rupeeMaths text must be printed word for word on the slide it names, with ₹",
+    "FLAG regression: plan 2 calls vs median 1 of 10 comparable editions · regression: plan 1 % vs median 0.5 % of 6 comparable editions"
+  ],
+  "calls": [
+    {
+      "model": "sol",
+      "seconds": 88.4,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v6/facts.json": "8d30c8ac2362a298c212ff1320d97c7491888ebf7f00136bf9b80bb32f35c2ee"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v6/carousel.json": null,
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v6/notes.md": "dee1f2ab746527e334b29de4e318fc7f9e173f612a9d37b572062abd4476cd07"
+  },
+  "at": "2026-12-26T08:56:21+00:00",
+  "req": "build-20261226-121601-midday-2026-12-26-v6",
+  "attempt": "51924099676.1"
+}
