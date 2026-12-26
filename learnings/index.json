@@ -1,12 +1,11 @@
 {
  "schema": 1,
  "totals": {
-  "CLOSED": 84,
+  "CLOSED": 90,
   "DEFERRED": 10,
   "REJECTED": 3,
   "REVIEWED": 5,
   "SUBMITTED": 2,
-  "VERIFIED": 6,
   "WITHDRAWN": 3
  },
  "findings": [
@@ -2605,8 +2604,8 @@
    "title": "A bought clip broke the cover's road barrier over the headline; code can lift the bar for nothing",
    "area": "engine/soft_motion.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Frames looked at here: the bar lifts straight and nothing else breaks",
    "prs": [
@@ -2615,7 +2614,7 @@
    "outcome": "Offline tests only; no paid build has used it yet",
    "related": null,
    "submitted_at": "2026-12-26T16:42:43+00:00",
-   "updated_at": "2026-12-26T17:59:04+00:00",
+   "updated_at": "2026-12-26T18:05:59+00:00",
    "revision": 1,
    "key": "c4de032068375b78",
    "files": {
@@ -2646,6 +2645,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T17:59:04+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T18:05:59+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -5345,8 +5349,8 @@
    "title": "The gold loan story (midday-2026-12-26-v8), tried for free: right facts, words and cover headlines our checks refuse",
    "area": "engine/creative_director.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Taken with three corrections: a denial must match what is denied and of whom; a promise behind 'not only' or 'no doubt' is still refused; 'What weighs on the Nifty' tells no event",
    "prs": [
@@ -5355,7 +5359,7 @@
    "outcome": "Offline tests only; no paid build has used it yet",
    "related": null,
    "submitted_at": "2026-12-26T16:20:22+00:00",
-   "updated_at": "2026-12-26T17:59:08+00:00",
+   "updated_at": "2026-12-26T18:05:59+00:00",
    "revision": 1,
    "key": "d86ad0faa0094875",
    "files": {
@@ -5396,6 +5400,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T17:59:08+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T18:05:59+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -5404,8 +5413,8 @@
    "title": "The India-EU trade deal story: a right date, a right explanation and a printed comparison were refused",
    "area": "engine/editorial_coordinator.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Read and tested as sent",
    "prs": [
@@ -5414,7 +5423,7 @@
    "outcome": "Offline tests only; no paid build has used it yet",
    "related": null,
    "submitted_at": "2026-12-26T16:42:52+00:00",
-   "updated_at": "2026-12-26T17:59:12+00:00",
+   "updated_at": "2026-12-26T18:05:59+00:00",
    "revision": 1,
    "key": "0746f52c7edf76c3",
    "files": {
@@ -5454,6 +5463,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T17:59:12+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T18:05:59+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -5698,8 +5712,8 @@
    "title": "The review is told three close posts while the likeness rule asks about up to five",
    "area": "engine/cold_read.py, engine/sameness.py, engine/rehearse.py",
    "priority": "P2",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "All pairs are named, as asked",
    "prs": [
@@ -5708,7 +5722,7 @@
    "outcome": "Offline tests only; no paid build has used it yet",
    "related": null,
    "submitted_at": "2026-12-26T13:23:16+00:00",
-   "updated_at": "2026-12-26T17:59:16+00:00",
+   "updated_at": "2026-12-26T18:05:59+00:00",
    "revision": 2,
    "key": "bf5b0383952b14cc",
    "files": {
@@ -5744,6 +5758,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T17:59:16+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T18:05:59+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -5752,8 +5771,8 @@
    "title": "The review's own finished words are refused, because a date told twice on one slide had to vanish",
    "area": "engine/repair_round.py, engine/clear_copy.py, engine/editorial.py, studio/glossary.json",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Taken with one correction: an approval stays the cause when the fact is a price move (steel duty)",
    "prs": [
@@ -5762,7 +5781,7 @@
    "outcome": "Offline tests only; no paid build has used it yet",
    "related": null,
    "submitted_at": "2026-12-26T15:45:56+00:00",
-   "updated_at": "2026-12-26T17:59:21+00:00",
+   "updated_at": "2026-12-26T18:05:59+00:00",
    "revision": 1,
    "key": "ce10e81432045386",
    "files": {
@@ -5797,6 +5816,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T17:59:21+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T18:05:59+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -6256,8 +6280,8 @@
    "title": "Words corrected by hand in a saved post are not drawn, and the review's old words then replace them",
    "area": "engine/compose.py, engine/produce.py, engine/produce_end.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Taken with the slides; Sebi slide 3 no longer names mergers and dividends, which the saved article does not mention",
    "prs": [
@@ -6266,7 +6290,7 @@
    "outcome": "Offline tests only; no paid build has used it yet",
    "related": null,
    "submitted_at": "2026-12-26T16:42:47+00:00",
-   "updated_at": "2026-12-26T17:59:25+00:00",
+   "updated_at": "2026-12-26T18:05:59+00:00",
    "revision": 1,
    "key": "d1ee0ef829075b36",
    "files": {
@@ -6297,6 +6321,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T17:59:25+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T18:05:59+00:00",
+     "by": "account-1"
     }
    ]
   }

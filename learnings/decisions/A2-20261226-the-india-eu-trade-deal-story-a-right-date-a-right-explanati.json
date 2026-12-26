@@ -17,6 +17,13 @@
    "finding_commit": "ce912fe41989174ce50714ce8c9f6489bc46b6c2",
    "pr": "781",
    "outcome": "Offline tests only; no paid build has used it yet"
+  },
+  {
+   "at": "2026-12-26T18:05:59+00:00",
+   "status": "CLOSED",
+   "key": "0746f52c7edf76c3",
+   "reason": "independently verified",
+   "finding_commit": "c93b2222ab5e74c726b60fbf22f2a7ee48a57f4b"
   }
  ]
 }
