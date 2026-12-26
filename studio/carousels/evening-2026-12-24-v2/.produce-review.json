@@ -2,24 +2,23 @@
   "step": "review",
   "status": "failed",
   "problems": [
-    "copy: slide 1: reader: “PhonePe swings to a ₹201 crore net profit” — The cover does not say which period the profit covers, so I could not tell if it was a quarter, half-year or full year until slide 2. [repair refused: the new dek does not fit where the old one stood: at most 2 line(s) of 36 characters, and ‘It lost ₹1,684 crore a year earlier, and an IPO may follow in early 2027.’ has 73]",
-    "copy: slide 1: desk: In the dek, say the ₹201 crore profit covers April–September 2026. Keep the loss comparison and IPO timing. [repair refused: the new dek does not fit where the old one stood: at most 2 line(s) of 36 characters, and ‘It lost ₹1,684 crore a year earlier, and an IPO may follow in early 2027.’ has 73]"
+    "facts: slide 1: desk: 24 December · Evening has no confirmed fact: remove it"
   ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 33.4,
+      "seconds": 28.1,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/audit.txt": "992204b35ec1338e9c1a6b80a5860ec14723a57389688e89bca0b61b56a83148"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/audit.txt": "cc1d7f0a7a17a3e34d6541a484bd5c6145108aa1fc2fc9d8e16af11b4bf8343d"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/desk.md": "9a03c059331ff4c8e74baf2511004dc9cf01ae66648d66500b1b0732cbea4719",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/cold-read.json": "e4cd7c18a8701e90029aa4e3b9f8423b32e475c2746e31c190c31783ca5500f2"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/desk.md": "546584eaa0e45ad71d702d7dbc1479b546174d7f8310fc2a5e79ecddc50614b3",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/cold-read.json": "c481e03d61476ce191d0b76bb081bd33716743612751d7bf407740cdc3b30a75"
   },
-  "at": "2026-12-26T09:47:36+00:00",
-  "req": "build-20261226-130500-evening-2026-12-24-v2",
-  "attempt": "51929395819.1"
+  "at": "2026-12-26T11:39:11+00:00",
+  "req": "build-20261226-162802-evening-2026-12-24-v2",
+  "attempt": "51941340296.1"
 }

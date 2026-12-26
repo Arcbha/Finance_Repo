@@ -1,18 +1,12 @@
 {
-  "export": "9f1c03ae652916f851516132296306c78cb3eb003720141690a0e2c5b43a4d4e",
+  "export": "f21e7308a3bddf3ebdd32161bc9101cdf32e9ad25bbb09c2b501ea1e8fdffacc",
   "reader": "sonnet",
-  "at": "2026-12-26T09:47:23+00:00",
-  "what": "PhonePe made a net profit of ₹201 crore in April–September 2026, after losing ₹1,684 crore in the same months a year earlier, and it could list in early 2027.",
-  "why": "The slides show revenue up 24.9% to ₹4,889 crore and sales minus direct costs up from ₹2,828 crore to ₹3,781 crore, but they don't fully explain how the loss turned into a profit.",
-  "soWhat": "I may be able to trade PhonePe shares after a listing in early 2027, but the IPO is an offer for sale, so the money goes to the selling shareholders and not to the company.",
-  "score": 4,
-  "confusions": [
-    {
-      "slide": 1,
-      "line": "PhonePe swings to a ₹201 crore net profit",
-      "why": "The cover does not say which period the profit covers, so I could not tell if it was a quarter, half-year or full year until slide 2."
-    }
-  ],
+  "at": "2026-12-26T11:39:01+00:00",
+  "what": "PhonePe made a ₹201 crore net profit in April–September 2026, after losing ₹1,684 crore in the same months a year earlier.",
+  "why": "The slides don't state a direct cause, but they show revenue up 24.9% to ₹4,889 crore and more money left after direct costs (₹3,781 crore against ₹2,828 crore).",
+  "soWhat": "PhonePe may list in early 2027 and I could then trade its shares, but the IPO money would go to the existing shareholders who are selling, not to the company.",
+  "score": 5,
+  "confusions": [],
   "repeats": [],
   "desk": {
     "rule": "Slide 3 breaks the cover-object rule: its tail fluke replaces the cover's hands and liquid-filled phone.",
@@ -80,39 +74,34 @@
       },
       {
         "slide": 1,
-        "figure": "₹201 crore",
+        "figure": "₹201 crore net profit",
         "fact": "F01",
         "ok": true
       },
       {
         "slide": 1,
-        "figure": "₹1,684 crore",
+        "figure": "₹1,684 crore loss",
         "fact": "F01",
         "ok": true
       },
       {
         "slide": 1,
-        "figure": "early 2027",
-        "fact": "F07",
+        "figure": "April–September, a year earlier",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 1,
+        "figure": "24 December · Evening",
+        "fact": "none",
         "ok": true
       }
     ],
-    "fixes": [
-      {
-        "slide": 1,
-        "change": "In the dek, say the ₹201 crore profit covers April–September 2026. Keep the loss comparison and IPO timing."
-      }
-    ],
+    "fixes": [],
     "clearer": [],
-    "question": {
-      "slide": 1,
-      "understood": true,
-      "missing": "The profit's period, April–September 2026, is absent from the cover.",
-      "kind": "blocking"
-    },
     "voice": "PASS",
-    "verdict": "FIX",
-    "why": "The cover's figures are correct, but readers cannot tell which period the profit covers."
+    "verdict": "PASS",
+    "why": "Slide 1's figures and period match F01, and the loss comparison makes the swing clear."
   },
   "freshness": {
     "elements": [
@@ -149,14 +138,17 @@
     "verdict": "PASS",
     "why": "The new picture shows neither resting element."
   },
+  "motion": {
+    "review": "pass: Both hands tilt the phone back and forth, the coral liquid shifts with it, and backdrop and text stay still."
+  },
   "recheck": {
     "slides": [
       1
     ],
-    "first": "c1133002c8b17868"
+    "first": "9f1c03ae652916f8"
   },
   "files": {
-    "01.mp4": "ccf996915326ebbbb9578d7bd35170ef7091abfd3d1f18bae5e2d5de199c6ec2",
+    "01.mp4": "ad3bc1cc65cc7af4185765b3e9f7b5dcc412f3b0a45e6bce598f29f206c0add6",
     "02.png": "9eabd9ff0873551b3ccb9d2c3d549e4909a676443d2c007d971dfcf571525d6a",
     "03.png": "4bff7fd8fe67306cb145b4459196c83065ec381d04cbf7cf64363c73aa2d5201",
     "04.png": "ac6d3baee8db985ef8b16036177ed7af016a62bc7a9787d5a89d4c4e4ea48354",
@@ -168,7 +160,7 @@
   "looks": {
     "1": "879923da020d1533",
     "2": "5b0aa7508ab8996e",
-    "3": "88f94d3fdd8688b3",
+    "3": "a98d75acc985e819",
     "4": "c9b875da9dbb3b6d",
     "5": "7dc1a51400caf534",
     "6": "ebe1f6d0f4f998a9",

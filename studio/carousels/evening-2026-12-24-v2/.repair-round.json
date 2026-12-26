@@ -1,30 +1,24 @@
 {
- "at": "2026-12-26T09:47:45+00:00",
- "req": "build-20261226-130500-evening-2026-12-24-v2",
- "attempt": "51929395819.1",
- "asked": true,
+ "at": "2026-12-26T11:39:14+00:00",
+ "req": "build-20261226-162802-evening-2026-12-24-v2",
+ "attempt": "51941340296.1",
+ "asked": false,
  "stages": {
   "review": {
    "status": "done",
    "fixed": [],
    "left": [
     {
-     "owner": "copy",
+     "owner": "facts",
      "slide": 1,
-     "what": "reader: “PhonePe swings to a ₹201 crore net profit” — The cover does not say which period the profit covers, so I could not tell if it was a quarter, half-year or full year until slide 2. [repair refused: the new dek does not fit where the old one stood: at most 2 line(s) of 36 characters, and ‘It lost ₹1,684 crore a year earlier, and an IPO may follow in early 2027.’ has 73]",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 1,
-     "what": "desk: In the dek, say the ₹201 crore profit covers April–September 2026. Keep the loss comparison and IPO timing. [repair refused: the new dek does not fit where the old one stood: at most 2 line(s) of 36 characters, and ‘It lost ₹1,684 crore a year earlier, and an IPO may follow in early 2027.’ has 73]",
+     "what": "desk: 24 December · Evening has no confirmed fact: remove it",
      "drop": []
     }
    ],
-   "asked": true,
+   "asked": false,
    "retry": false,
    "seen": {
-    "01.mp4": "ccf996915326ebbbb9578d7bd35170ef7091abfd3d1f18bae5e2d5de199c6ec2",
+    "01.mp4": "ad3bc1cc65cc7af4185765b3e9f7b5dcc412f3b0a45e6bce598f29f206c0add6",
     "02.png": "9eabd9ff0873551b3ccb9d2c3d549e4909a676443d2c007d971dfcf571525d6a",
     "03.png": "4bff7fd8fe67306cb145b4459196c83065ec381d04cbf7cf64363c73aa2d5201",
     "04.png": "ac6d3baee8db985ef8b16036177ed7af016a62bc7a9787d5a89d4c4e4ea48354",

@@ -6,14 +6,14 @@
       "component": "HOOK",
       "cite": "F07",
       "who": "IPO applicants",
-      "dek": "IPO applicants can bid for shares that the company is bringing to the public market.",
+      "dek": "IPO applicants can bid for shares that its existing owners are selling.",
       "picture": {
         "subject": "An Indian stock exchange exterior",
         "kind": "place",
         "why": "Introduces the public market without showing signs or text."
       },
       "title": "Transline Technologies joins IPO week. How big?",
-      "sub": "IPO applicants can bid for shares that the company is bringing to the public market.",
+      "sub": "IPO applicants can bid for shares that its existing owners are selling.",
       "fact": "F07 | Transline Technologies, Shriram Food Industry and Oswal Cables will launch their public issues on December 28. | | S01 | — | OK · values 01 07 1 28 7",
       "layout": "centered-poster",
       "medium": "photo"
@@ -98,7 +98,7 @@
       "cite": "F03",
       "who": "Transline Technologies bidders",
       "whoTold": true,
-      "dek": "Transline Technologies bidders use a price band, the lowest and highest price asked per share. Another offer sends money to the company.",
+      "dek": "Transline Technologies bidders use a price band, the lowest and highest price asked per share. The company gets none of the money.",
       "block": "rows",
       "rows": [
         {
@@ -119,14 +119,14 @@
       "heading": "Transline Technologies offers only shares from existing owners",
       "fact": "F03 | Transline Technologies' ₹429.07 crore IPO will open on December 28, 2026, with a price band of ₹252 to ₹265 per share. | Indian retail investors considering the Transline Technologies issue | S01 | — | OK · values 01 03 1 2026 28 3 ₹252 ₹265 ₹429.07",
       "kind": "steps",
-      "openLine": "Another offer sends money to the company.",
+      "openLine": "The company gets none of the money.",
       "pays": "Shows what a bid costs and who gets the proceeds in an owner-only sale.",
       "artFact": "A bidder using an IPO application screen: Shows the bid mechanism with the screen out of focus.",
       "layout": "split-horizontal",
       "medium": "photo",
       "lockedCopy": {
         "heading": "Transline Technologies offers only shares from existing owners",
-        "dek": "Transline Technologies bidders use a price band, the lowest and highest price asked per share. Another offer sends money to the company."
+        "dek": "Transline Technologies bidders use a price band, the lowest and highest price asked per share. The company gets none of the money."
       },
       "blockFixed": true,
       "kicker": "Transline Technologies offer",
@@ -175,7 +175,7 @@
       "cite": "F02",
       "who": "existing shareholders",
       "whoTold": true,
-      "dek": "The money due to existing shareholders exceeds the cash the businesses are set to raise.",
+      "dek": "The split covers all three offers: Transline Technologies, Shriram Food Industry and Oswal Cables.",
       "block": "rows",
       "rows": [
         {
@@ -185,7 +185,8 @@
         },
         {
           "name": "Shares already owned",
-          "value": "Goes to sellers"
+          "value": "₹593.71 crore",
+          "change": "Goes to sellers"
         }
       ],
       "picture": {
@@ -194,7 +195,7 @@
         "why": "Oswal Cables is one of the three issuers; the wire spools show what its business makes.",
         "medium": "photograph"
       },
-      "heading": "Existing owners are due ₹593.71 crore from IPO sales",
+      "heading": "Existing owners get more of the IPO money than the companies",
       "fact": "F02 | Of the upcoming week's total issue amount, ₹420.79 crore is fresh equity issuance and ₹593.71 crore is offers for sale by existing shareholders (compare: Fresh equity is about 41.5% of the week's total issue size). | Indian retail investors weighing fresh capital versus existing shareholder exits | S01 | — | OK · values 01 02 1 2 41.5% ₹420.79 ₹593.71",
       "kind": "chart",
       "pays": "Shows that the week's split favours selling owners, unlike the food company's offer.",
@@ -202,8 +203,8 @@
       "layout": "stack-bottom",
       "medium": "engraving",
       "lockedCopy": {
-        "heading": "Existing owners are due ₹593.71 crore from IPO sales",
-        "dek": "The money due to existing shareholders exceeds the cash the businesses are set to raise."
+        "heading": "Existing owners get more of the IPO money than the companies",
+        "dek": "The split covers all three offers: Transline Technologies, Shriram Food Industry and Oswal Cables."
       },
       "blockFixed": true,
       "kicker": "Who gets the IPO cash",

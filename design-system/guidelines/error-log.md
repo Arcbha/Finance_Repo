@@ -3703,3 +3703,27 @@ A figure told twice inside one slide but printed once stays there once (evening-
 
 ## E-543 · 2026-12-26 · "fell 1.61%" passed beside "jumped ₹1,997, or 1.61%,"
 - Cause: the comma cut the share from its verb (rest of E-528). Rule: ", or 1.61%," stays in its clause. (Account 2) Check: engine/test_clause_check.py.
+## E-517 · 2026-12-26 · A price move with no direction was a confirmed fact, and the review was paid four times for it
+- Symptom: midday-2026-12-26-v7 (Karur Vysya Bank) finished at reader 3 of 5. Slide 2 said the close "differed by 0.61%"; four rechecks in a row asked whether it rose or fell (34,900 Sonnet tokens).
+- Cause: the article itself prints "closed 0.61% at ₹308.40". The figure was in the source, so the fact passed, and no honest wording of it can.
+- Rule: a move whose direction the source never gives leaves the fact before anything is planned; the price stays. Among all saved facts only this row changes.
+- Check: engine/test_known_moves.py (`fact_pack.known_moves`).
+
+## E-518 · 2026-12-26 · "Sebi’s" was read as no name at all
+- Symptom: midday-2026-12-25-v2 stopped at the render with its pictures bought: "the headline names nothing a reader can check" about "Sebi’s proposal blocks trades in the affected security".
+- Cause: `editorial.has_anchor` compared the word with its possessive 's.
+- Rule: a possessive name is that name.
+- Check: engine/test_possessive_name.py.
+
+## E-519 · 2026-12-26 · A head stood under the wordmark and only the finished render said so
+- Symptom: the same post failed "Header contrast (pixels)" on its cover: a drawn head behind "The Rupee Magazine", no ink reads there.
+- Cause: the words' own ground is measured when a cover is set (E-091, E-343), the wordmark's was not.
+- Rule: when no approved ink reads under the wordmark, the picture goes down until one does, only as far as its top goes on unbroken and every line keeps calm ground. A picture whose clip has passed stays. Of the saved covers only this one moves.
+- Check: engine/test_free_wordmark.py (`cover_build.free_wordmark`).
+
+## E-530 · 2026-12-26 · One cover line a few pixels too wide cost a second Opus call and stopped the post
+- Symptom: midday-2026-12-26-v5 (three IPOs) stopped at the creative stage after 32,070 Opus tokens. A dek line did not fit its box, which was already as wide as the page. The repair shrank the type to 40 px and was refused, because the ladder says 44.
+- Cause: code could shrink the type or widen the box, but not break the same words elsewhere. The finding itself offered "a smaller size", which another check forbids. The refused answer was never looked at again.
+- Rule: a dek that does not fit keeps its words and size and is broken again, on one more line where there is room. A saved cover that was refused and passes today's checks is used, as long as the plan and slide words are not newer.
+- Measured on the saved answer: it passes now, with no call.
+- Check: engine/test_refused_cover.py.
