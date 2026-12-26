@@ -19,7 +19,7 @@
 HOOK: Why did the rupee close 0.1% lower?
 LOCK-IN (contrast): The rupee fell 0.7% against the dollar from a week earlier by Thursday’s close.
 BODY 1 — slides 4 — insight: Indian units can need dollars for payments to overseas owners regardless of where oil trades.
-REHOOK 1: Oil wasn’t the only reason companies needed dollars.
+REHOOK 1: Traders said such royalty and dividend payments partly explain heavier company dollar buying recently.
 BODY 2 — slides 5, 6 — insight: Cheaper oil and foreign buying of Indian shares can coexist with a weaker rupee.
 CLOSING: For Indian companies booking dollars, watch the extra cost of fixing an exchange rate today.
 CTA: Follow The Rupee Magazine for the next rupee move.

@@ -98,6 +98,10 @@
     {
      "slug": "midday-2026-12-19",
      "date": "2026-12-19"
+    },
+    {
+     "slug": "evening-2026-12-24-v4",
+     "date": "2026-12-24"
     }
    ],
    "last_trending": "2026-12-26",
@@ -3482,7 +3486,12 @@
     "Color Hunt: Popular · this year"
    ],
    "likes": "5655",
-   "used_by": [],
+   "used_by": [
+    {
+     "slug": "evening-2026-12-24-v4",
+     "date": "2026-12-24"
+    }
+   ],
    "source": {
     "name": "Color Hunt",
     "page": "Popular · this year",

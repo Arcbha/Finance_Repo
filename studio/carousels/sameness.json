@@ -148,7 +148,8 @@
     "round logo medallion under the body on slide 4",
     "open tray of gold coins, bars and bangles",
     "tray of gold coins, bangles and bars",
-    "photo band of gold coins, bars and chains in a tray"
+    "photo band of gold coins, bars and chains in a tray",
+    "hand-held two-pan balance with banknotes and coins, filling the lower half of the cover"
    ],
    "concepts": [
     "coin",
@@ -543,7 +544,13 @@
     "full-width photo band between text and follow line",
     "headline plus body text block on top with a photo band at the foot",
     "picture band along the foot of the slide under text",
-    "upright liquid-filled glass phone held in one hand"
+    "upright liquid-filled glass phone held in one hand",
+    "photo band of a teller counting notes across the top over the headline",
+    "short picture band of the hand-held balance over a trading desk, above centred text and logo badge",
+    "photo band of a factory floor across the top over the headline",
+    "tanker and port cranes photo band along the foot under text",
+    "trading floor photo band along the foot under text",
+    "photo band of a lit desk lamp and chart screens across the top over the headline"
    ],
    "concepts": [
     "block",
@@ -9436,7 +9443,8 @@
    "aliases": [
     "two-row data list with thin rules below the headline (slide 6)",
     "headline over two-row label and value list",
-    "two-row label and value list with thin rules"
+    "two-row label and value list with thin rules",
+    "single-row data list with label, rupee value and thin rules"
    ],
    "concepts": [
     "data",
@@ -13992,6 +14000,25 @@
     "upright phone-shaped glass tank filled with level red liquid, centred in the picture",
     "row of men looking down at phones along a counter",
     "young woman holding a phone behind a shop counter"
+   ]
+  },
+  "evening-2026-12-24-v4": {
+   "elements": [
+    "E006",
+    "E1025",
+    "E039",
+    "E1018"
+   ],
+   "phrases": [
+    "hand-held two-pan balance with banknotes and coins, filling the lower half of the cover",
+    "cover headline and dek stacked above a single large object on a plain ground",
+    "photo band of a teller counting notes across the top over the headline",
+    "short picture band of the hand-held balance over a trading desk, above centred text and logo badge",
+    "photo band of a factory floor across the top over the headline",
+    "tanker and port cranes photo band along the foot under text",
+    "single-row data list with label, rupee value and thin rules",
+    "trading floor photo band along the foot under text",
+    "photo band of a lit desk lamp and chart screens across the top over the headline"
    ]
   }
  }

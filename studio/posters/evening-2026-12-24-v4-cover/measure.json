@@ -1,0 +1,145 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "24 December · Evening",
+   "px": 28,
+   "l": 60,
+   "r": 412,
+   "t": 150,
+   "b": 184,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.214,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Why did the rupee",
+   "px": 96,
+   "l": 60,
+   "r": 1020,
+   "t": 222,
+   "b": 318,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "close 0.1% lower?",
+   "px": 96,
+   "l": 60,
+   "r": 1020,
+   "t": 318,
+   "b": 414,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Traders point to companies buying dollars",
+   "px": 44,
+   "l": 60,
+   "r": 1020,
+   "t": 454,
+   "b": 507,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "for royalties and dividends.",
+   "px": 44,
+   "l": 60,
+   "r": 1020,
+   "t": 507,
+   "b": 560,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 60,
+   "r": 877.046875,
+   "t": 212,
+   "b": 328,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 60,
+   "r": 555.328125,
+   "t": 308,
+   "b": 424,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 555.328125,
+   "r": 805.9375,
+   "t": 308,
+   "b": 424,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 805.9375,
+   "r": 859.0625,
+   "t": 308,
+   "b": 424,
+   "family": "Inter",
+   "bridge": null
+  }
+ ],
+ "readerIssues": []
+}

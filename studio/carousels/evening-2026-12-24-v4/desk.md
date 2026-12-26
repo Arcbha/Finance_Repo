@@ -1,0 +1,26 @@
+
+## Final · combined review (2026-12-26T05:28:37+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: a6c9829785b15e69
+
+- Fix slide 7: Correct the body: the fact says first time below 4% in over a month, not first drop.
+- Fix slide 3: Say the early gain reversed, so it does not contradict the lower close.
+- Fix slide 6: Replace the unexplained 'other way' with what the buying means.
+
+Why: Slide 7 misstates the fact, and slides 3 and 6 leave a first-time investor confused.
+Cold read: FAIL — 7 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 4 fixes
+
+## Final · combined review (2026-12-26T05:30:37+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 10be92ae1bc849b3
+
+- Fix slide 7: Explain booking as locking a future exchange rate, and the rate as its extra cost.
+
+Why: Figures and dates match, but slide 7 still leaves dollar booking unexplained for a newcomer.
+Cold read: FAIL — 3 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 2 fixes

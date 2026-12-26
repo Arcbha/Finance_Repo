@@ -1,0 +1,183 @@
+{
+  "export": "10be92ae1bc849b3e52a64872777b9bfffbd0ff9d9ce65231bea913303a1f580",
+  "reader": "sonnet",
+  "at": "2026-12-26T05:30:22+00:00",
+  "what": "The rupee gained 8 paise in early trade on Thursday, to 92.71 per dollar, but then reversed and closed 0.1% lower at 92.93.",
+  "why": "Companies bought dollars, partly to pay royalties and dividends to overseas parents, and a stronger dollar weighed on the rupee, outweighing the early help from cheaper crude.",
+  "soWhat": "A weaker rupee makes dollar payments costlier, while foreign funds buying ₹14.33 crore of shares on Wednesday was only a small inflow and the slides give no direct action for an investor.",
+  "score": 3,
+  "confusions": [
+    {
+      "slide": 7,
+      "line": "The one-year dollar booking rate dipped below 4%",
+      "why": "I don't know what a 'dollar booking rate' is. I had to guess it means the forward premium, and the slide does not say how it connects to the rupee's fall."
+    },
+    {
+      "slide": 7,
+      "line": "Indian companies booking dollars faced a lower yearly extra cost to fix a future rate.",
+      "why": "'Booking dollars' and 'extra cost to fix a future rate' are not explained. I had to guess it means paying a premium over today's price to lock in an exchange rate for later."
+    }
+  ],
+  "repeats": [
+    {
+      "slides": [
+        3,
+        8
+      ],
+      "figure": "Follow The Rupee Magazine",
+      "why": "Slide 3 asks readers to follow the page for what moves the rupee, and slide 8 makes the same request again with nothing new."
+    }
+  ],
+  "desk": {
+    "rule": "Figure accuracy was checked hardest: numbers match, but slide 7 misstates the 4% milestone as a first drop.",
+    "figures": [
+      {
+        "slide": 2,
+        "figure": "92.93",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "0.1%",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "8 paise",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "92.71",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "92.79",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "3.5%",
+        "fact": "F05",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "USD 90.65",
+        "fact": "F05",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "0.67%",
+        "fact": "F05",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "USD 90.04",
+        "fact": "F05",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "₹14.33 crore",
+        "fact": "F06",
+        "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "one-year",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "4%",
+        "fact": "F03",
+        "ok": true
+      }
+    ],
+    "fixes": [
+      {
+        "slide": 7,
+        "change": "Explain booking as locking a future exchange rate, and the rate as its extra cost.",
+        "set": {
+          "dek": "Indian companies booking dollars lock in a future exchange rate. They pay extra for that.",
+          "body": [
+            "Thursday marked the extra cost's first time below that level in over a month."
+          ]
+        }
+      }
+    ],
+    "clearer": [],
+    "slide3": "A drawn hand holds balance scales over a trading desk, above centred text and the follow footer, with every line fully readable.",
+    "voice": "PASS",
+    "verdict": "FIX",
+    "why": "Figures and dates match, but slide 7 still leaves dollar booking unexplained for a newcomer."
+  },
+  "freshness": {
+    "elements": [
+      "hand-held two-pan balance with banknotes and coins, filling the lower half of the cover",
+      "cover headline and dek stacked above a single large object on a plain ground",
+      "photo band of a teller counting notes across the top over the headline",
+      "short picture band of the hand-held balance over a trading desk, above centred text and logo badge",
+      "photo band of a factory floor across the top over the headline",
+      "tanker and port cranes photo band along the foot under text",
+      "single-row data list with label, rupee value and thin rules",
+      "trading floor photo band along the foot under text",
+      "photo band of a lit desk lamp and chart screens across the top over the headline"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "The balance cover is fresh, and slide 7's lamp with chart screens differs from the resting file-tray scene."
+  },
+  "recheck": {
+    "slides": [
+      3,
+      6,
+      7
+    ],
+    "own": [
+      2,
+      4,
+      5
+    ],
+    "first": "a6c9829785b15e69"
+  },
+  "files": {
+    "01.png": "79e14a19e389b214bb2c064f9105733f2caa245e0e77d25edd77044dbe72a0c6",
+    "02.png": "dd3777034c797003a905da4b5a58e6f1664abc37eea7cfa367f829e2c9fa306b",
+    "03.png": "b70df9d8d18f42ed59e8c04944f705ba5a9f3e9f1b53ea435cb3965fbd0b4a0e",
+    "04.png": "16ff39f9bb8510abfea83741548504071409ff9d01c5ae21c4d7e4bada0d4c14",
+    "05.png": "bf098be8ac197e2e491b2928fc14473626cbe2f282d5edc82f0a5115585c02f3",
+    "06.png": "86bd683a94e340abd796ca5bf72408a8faed483ea108bbca89b0bb6288b104fb",
+    "07.png": "8b9055dc1bcdd86fbea77c9f2a775f06e8a97a6adc36b39bf76a8c47d360ea72",
+    "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "b0c0b91e5b133edb",
+    "3": "7e39b74058d4bfe4",
+    "4": "f374cbd09dc8f79c",
+    "5": "37ae98d01609fe04",
+    "6": "f3b64bb73f84e2b6",
+    "7": "c6dc8e9a44bc7e7d",
+    "8": "996298967bc07905"
+  },
+  "facts": {
+    "F01": "301f233edc841475",
+    "F02": "2c64d708be7c105f",
+    "F03": "b129e315058c14f4",
+    "F04": "d78caa9d2b99ace4",
+    "F05": "5f8d1457727d343b",
+    "F06": "fc90b3d75efb6242"
+  },
+  "rules": 1
+}

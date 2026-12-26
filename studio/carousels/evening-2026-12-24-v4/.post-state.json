@@ -1,0 +1,152 @@
+{
+ "rounds": [
+  {
+   "at": "2026-12-26T05:25:55+00:00",
+   "req": "build-20261226-094001-evening-2026-12-24-v4",
+   "attempt": "51900655628.1",
+   "stage": "loop",
+   "fixed": [],
+   "open": [
+    {
+     "id": "s1-animation-other",
+     "slide": 1,
+     "what": "the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves [cover put back: no other cut of the bought clip passes the checks, and it is not filmed again]"
+    }
+   ],
+   "asked": false,
+   "files": {
+    "01.png": "79e14a19e389b214bb2c064f9105733f2caa245e0e77d25edd77044dbe72a0c6",
+    "02.png": "03f5b0a2fb1356e4bb9613a3d599a81fe5927856ddcbb5eb771a904fb721bcb9",
+    "03.png": "dd172f8e6b6f3da151d24f72538d67c337cb61d0e2cc88989c1c8e8ce4c72566",
+    "04.png": "00d24622da27cbd3b5a17e02bd0d0d6180473441c972278d38e8e19fca353b6f",
+    "05.png": "7170b7d28760dc762c6557e80de7d8f124beeffccb34d2adfa2c50ca09826466",
+    "06.png": "99a609651f8d925e875d5cd0b084bebe12f721ad452816cf2330e1b356fda586",
+    "07.png": "7bd5267692fb4839e8a29193b73b0c6b6a339991cda061748561bd10f74890b8",
+    "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
+   }
+  },
+  {
+   "at": "2026-12-26T05:29:50+00:00",
+   "req": "build-20261226-094001-evening-2026-12-24-v4",
+   "attempt": "51900655628.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: copy rewritten in the review's own words",
+    "slide 3: heading, dek rewritten in the review's own words",
+    "slide 4: dek, copy rewritten in the review's own words",
+    "slide 5: dek rewritten in the review's own words",
+    "slide 6: dek rewritten in the review's own words",
+    "slide 7: dek, copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.png": "79e14a19e389b214bb2c064f9105733f2caa245e0e77d25edd77044dbe72a0c6",
+    "02.png": "dd3777034c797003a905da4b5a58e6f1664abc37eea7cfa367f829e2c9fa306b",
+    "03.png": "b70df9d8d18f42ed59e8c04944f705ba5a9f3e9f1b53ea435cb3965fbd0b4a0e",
+    "04.png": "16ff39f9bb8510abfea83741548504071409ff9d01c5ae21c4d7e4bada0d4c14",
+    "05.png": "bf098be8ac197e2e491b2928fc14473626cbe2f282d5edc82f0a5115585c02f3",
+    "06.png": "86bd683a94e340abd796ca5bf72408a8faed483ea108bbca89b0bb6288b104fb",
+    "07.png": "8b9055dc1bcdd86fbea77c9f2a775f06e8a97a6adc36b39bf76a8c47d360ea72",
+    "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
+   }
+  }
+ ],
+ "counts": {
+  "full": 1,
+  "changed": 1
+ },
+ "decisions": [
+  {
+   "at": "2026-12-26T05:26:55+00:00",
+   "req": "build-20261226-094001-evening-2026-12-24-v4",
+   "attempt": "51900655628.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  },
+  {
+   "at": "2026-12-26T05:29:50+00:00",
+   "req": "build-20261226-094001-evening-2026-12-24-v4",
+   "attempt": "51900655628.1",
+   "action": "changed",
+   "why": "slides 2, 3, 4, 5, 6, 7 changed since the last look; 2, 4, 5 in its own words",
+   "slides": [
+    3,
+    6,
+    7
+   ],
+   "own": [
+    2,
+    4,
+    5
+   ]
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-26T05:28:37+00:00",
+   "req": "build-20261226-094001-evening-2026-12-24-v4",
+   "attempt": "51900655628.1",
+   "action": "full",
+   "slides": [],
+   "engine": "8b597692ac32",
+   "files": {
+    "01.png": "79e14a19e389b214bb2c064f9105733f2caa245e0e77d25edd77044dbe72a0c6",
+    "02.png": "03f5b0a2fb1356e4bb9613a3d599a81fe5927856ddcbb5eb771a904fb721bcb9",
+    "03.png": "dd172f8e6b6f3da151d24f72538d67c337cb61d0e2cc88989c1c8e8ce4c72566",
+    "04.png": "00d24622da27cbd3b5a17e02bd0d0d6180473441c972278d38e8e19fca353b6f",
+    "05.png": "7170b7d28760dc762c6557e80de7d8f124beeffccb34d2adfa2c50ca09826466",
+    "06.png": "99a609651f8d925e875d5cd0b084bebe12f721ad452816cf2330e1b356fda586",
+    "07.png": "7bd5267692fb4839e8a29193b73b0c6b6a339991cda061748561bd10f74890b8",
+    "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
+   },
+   "blocking": [
+    {
+     "id": "s7-copy-desk",
+     "slide": 7,
+     "what": "desk: Correct the body: the fact says first time below 4% in over a month, not first drop."
+    },
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: Say the early gain reversed, so it does not contradict the lower close."
+    },
+    {
+     "id": "s6-copy-desk",
+     "slide": 6,
+     "what": "desk: Replace the unexplained 'other way' with what the buying means."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-26T05:30:37+00:00",
+   "req": "build-20261226-094001-evening-2026-12-24-v4",
+   "attempt": "51900655628.1",
+   "action": "changed",
+   "slides": [
+    3,
+    6,
+    7
+   ],
+   "engine": "8b597692ac32",
+   "files": {
+    "01.png": "79e14a19e389b214bb2c064f9105733f2caa245e0e77d25edd77044dbe72a0c6",
+    "02.png": "dd3777034c797003a905da4b5a58e6f1664abc37eea7cfa367f829e2c9fa306b",
+    "03.png": "b70df9d8d18f42ed59e8c04944f705ba5a9f3e9f1b53ea435cb3965fbd0b4a0e",
+    "04.png": "16ff39f9bb8510abfea83741548504071409ff9d01c5ae21c4d7e4bada0d4c14",
+    "05.png": "bf098be8ac197e2e491b2928fc14473626cbe2f282d5edc82f0a5115585c02f3",
+    "06.png": "86bd683a94e340abd796ca5bf72408a8faed483ea108bbca89b0bb6288b104fb",
+    "07.png": "8b9055dc1bcdd86fbea77c9f2a775f06e8a97a6adc36b39bf76a8c47d360ea72",
+    "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
+   },
+   "blocking": [
+    {
+     "id": "s7-copy-desk",
+     "slide": 7,
+     "what": "desk: Explain booking as locking a future exchange rate, and the rate as its extra cost."
+    }
+   ]
+  }
+ ]
+}

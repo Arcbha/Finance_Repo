@@ -768,84 +768,90 @@
  ],
  "carousels": [
   {
-   "slug": "evening-2026-12-24-v2",
+   "slug": "evening-2026-12-24-v4",
    "kind": "carousel",
-   "title": "PhonePe swings to a ₹201 crore net profit",
+   "title": "Why did the rupee close 0.1% lower?",
    "theme": "",
-   "audit": "PASS",
+   "audit": "FAIL",
    "slides": [
     {
-     "type": "video",
-     "src": "studio/previews/carousels/evening-2026-12-24-v2/01.mp4",
-     "poster": "studio/previews/carousels/evening-2026-12-24-v2/01.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v2/out/01.mp4"
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v4/01.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v4/out/01.png"
     },
     {
      "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v2/02.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v2/out/02.png"
+     "src": "studio/previews/carousels/evening-2026-12-24-v4/02.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v4/out/02.png"
     },
     {
      "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v2/03.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v2/out/03.png"
+     "src": "studio/previews/carousels/evening-2026-12-24-v4/03.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v4/out/03.png"
     },
     {
      "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v2/04.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v2/out/04.png"
+     "src": "studio/previews/carousels/evening-2026-12-24-v4/04.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v4/out/04.png"
     },
     {
      "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v2/05.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v2/out/05.png"
+     "src": "studio/previews/carousels/evening-2026-12-24-v4/05.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v4/out/05.png"
     },
     {
      "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v2/06.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v2/out/06.png"
+     "src": "studio/previews/carousels/evening-2026-12-24-v4/06.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v4/out/06.png"
     },
     {
      "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v2/07.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v2/out/07.png"
+     "src": "studio/previews/carousels/evening-2026-12-24-v4/07.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v4/out/07.png"
     },
     {
      "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v2/08.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v2/out/08.png"
+     "src": "studio/previews/carousels/evening-2026-12-24-v4/08.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v4/out/08.png"
     }
    ],
-   "caption": "A fintech can turn a profit without getting fresh money from its IPO.",
-   "rendered": "2026-12-26T04:48:00Z",
-   "created": "2026-12-25T22:16:21Z",
+   "caption": "Oil got cheaper, but companies still needed dollars.",
+   "rendered": "2026-12-26T05:29:50Z",
+   "created": "2026-12-26T01:04:50Z",
    "postDate": "2026-12-24",
    "coverOptions": {
-    "poster": "evening-2026-12-24-v2-cover",
+    "poster": "evening-2026-12-24-v4-cover",
     "chosen": "a",
-    "why": "The whale explains the news without finance knowledge: it was under water and now it is above it. It is large enough to read on a phone, leaves a clean sky for the type, moves in one simple way, and gives slide 3 a natural second pose. Option c says payments more literally, but the liquid level takes longer to understand.",
+    "why": "The scale shows both sides of the exchange rate at once, dollars outweighing rupees, so the picture helps answer the question. The spring shows the fall but not its cause.",
     "editor_pick": null,
     "options": [
      {
       "id": "a",
       "kind": "same-art",
-      "title": "Back above water",
-      "idea": "A huge coral whale lifts its head out of a deep cobalt sea. Being under water is the loss; breaking the surface is the profit.",
-      "beats": "Read the claim in open sky, drop to the whale breaking the surface, then notice how much of it was below the waterline.",
-      "src": "studio/posters/evening-2026-12-24-v2-cover/concepts/a.jpg",
+      "title": "The dollar side weighs more",
+      "idea": "A hand holds up an Indian market balance. A bundle of blank green notes pulls one pan down, while a stack of silver coins rides high on the other: dollars are in demand, so it takes more rupees to match them.",
+      "beats": "Read the question, see the green notes outweigh the coins, then learn from the dek who is buying dollars.",
+      "src": "studio/posters/evening-2026-12-24-v4-cover/concepts/a.jpg",
       "slides": []
      },
      {
       "id": "c",
       "kind": "wild",
-      "title": "The level turns",
-      "idea": "Two hands tilt a smartphone whose screen holds coral liquid, so the level climbs from the low corner to the high one. The payments business is the phone; the changed level is the result.",
-      "beats": "See the phone and its steep coral level first, then read the claim directly beneath it, then the earlier loss.",
-      "src": "studio/posters/evening-2026-12-24-v2-cover/concepts/c.jpg",
+      "title": "The coin on a stretched spring",
+      "idea": "A heavy silver coin hangs low on a stretched note-green spring. The rupee has sagged under a steady pull, but the spring has not snapped: a small drop, shown as weight.",
+      "beats": "Read the question on the left, follow the spring down on the right, land on the big low coin.",
+      "src": "studio/posters/evening-2026-12-24-v4-cover/concepts/c.jpg",
       "slides": []
      }
     ]
    },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "slide 7: ‘Indian companies booking dollars faced a lower yearly extra ’ — 'Booking dollars' and 'extra cost to fix a future rate' are not explained. I had to guess",
+    "reader score 3 < 4",
+    "desk: slide 7: Explain booking as locking a future exchange rate, and the rate as its extra cost."
+   ],
    "cost": {
     "session_pct": 1.0,
     "weekly_pct": 0.0,
@@ -857,27 +863,23 @@
      "main": {
       "session_pct": 1.0,
       "weekly_pct": 0.0,
-      "minutes": 0.3
+      "minutes": 1.1
      }
     },
     "tokens": {
-     "input": 4,
-     "output": 2038,
+     "input": 8,
+     "output": 9634,
      "cache_read": 0,
-     "cache_write": 11285,
-     "total": 13327
+     "cache_write": 34109,
+     "total": 43751
     },
-    "minutes": 0.3,
+    "minutes": 1.1,
     "failovers": 0,
-    "finished": "2026-12-26T04:48:27+00:00",
+    "finished": "2026-12-26T05:30:19+00:00",
     "kind": "evening",
-    "total_pct": 6.0,
-    "runs": 5
-   },
-   "state": "needs-repair",
-   "issues": [
-    "fresh reader: slide 3: ‘Shareholders can see lending services brought in 18.45% of t’ — I had to guess why this is framed around what shareholders can see, and whether it means e"
-   ]
+    "total_pct": 2.0,
+    "runs": 2
+   }
   },
   {
    "slug": "midday-2026-12-19-v3",

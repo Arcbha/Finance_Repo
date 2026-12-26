@@ -1,0 +1,26 @@
+{
+  "step": "review",
+  "status": "failed",
+  "problems": [
+    "slide 7: ‘Indian companies booking dollars faced a lower yearly extra ’ — 'Booking dollars' and 'extra cost to fix a future rate' are not explained. I had to guess ",
+    "reader score 3 < 4",
+    "desk: slide 7: Explain booking as locking a future exchange rate, and the rate as its extra cost."
+  ],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 47.6,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v4/audit.txt": "43e484abfe4091c6e638ecfdcdabbc4eed07ffa2554ba88be927812ad63ac31c"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v4/desk.md": "23306fb665ba26eb6d99fc421bf920d6b70ed4621ed51b68db0128c4761f536d",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v4/cold-read.json": "a40ccf45dfd253109e7413ea71bd93bd3fac01c08d81879f07d5aa1f60353f9f"
+  },
+  "at": "2026-12-26T05:30:38+00:00",
+  "req": "build-20261226-094001-evening-2026-12-24-v4",
+  "attempt": "51900655628.1"
+}

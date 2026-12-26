@@ -1,16 +1,12 @@
 {
   "step": "options",
-  "status": "failed",
-  "problems": [
-    "· c claim: art under the words (spread 0.13, edges 0.014) → base plate",
-    "COVER OPTIONS FAILED: poster.py concepts exit 1",
-    "✗ cover option c · local contrast below 4.5:1 on ‘Cheaper crude did not’ — move the text off the artwork"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "seedream",
-      "seconds": 52.2,
-      "rc": 1
+      "seconds": 11.2,
+      "rc": 0
     }
   ],
   "inputs": {
@@ -18,9 +14,9 @@
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/evening-2026-12-24-v4-cover/cover-spec.json": "7aaad30df14ee7ad2b2845dc3bc2a79fa33509821107b4f4ddccec7b71745a97"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/evening-2026-12-24-v4-cover/concepts/concepts.json": "5a1f7d58041d9ada8bf89cedee584b678799d58f461d141f1a3d658cf0040dd3"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/evening-2026-12-24-v4-cover/concepts/concepts.json": "db7aad0f244521735afee52263ca3c55993128ec2d209726f890700d73dabb5c"
   },
-  "at": "2026-12-26T03:41:57+00:00",
-  "req": "build-20261226-082611-evening-2026-12-24-v4",
-  "attempt": "51891002337.1"
+  "at": "2026-12-26T05:20:40+00:00",
+  "req": "build-20261226-094001-evening-2026-12-24-v4",
+  "attempt": "51900655628.1"
 }

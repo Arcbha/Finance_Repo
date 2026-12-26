@@ -13,13 +13,12 @@
      "studio/editor-assets/evening-2026-12-24-v4/taste-20261130-173110-shots-13-01.jpg"
     ],
     "size": "1280x1600",
-    "position": "50% 50%",
-    "shift": 12
+    "position": "50% 50%"
    },
    "label": {
     "text": "24 December · Evening",
     "x": 60,
-    "y": 132,
+    "y": 150,
     "size": 28,
     "w": 352
    },
@@ -29,7 +28,7 @@
      "close 0.1% *lower*?"
     ],
     "x": 60,
-    "y": 197,
+    "y": 222,
     "w": 960,
     "size": 96,
     "ink": "type",
@@ -38,11 +37,10 @@
    "dek": {
     "lines": [
      "Traders point to companies buying dollars",
-     "for royalties and dividends. Cheaper crude",
-     "did not stop the slip."
+     "for royalties and dividends."
     ],
     "x": 60,
-    "y": 421,
+    "y": 454,
     "w": 960,
     "size": 44,
     "ink": "type"
@@ -118,9 +116,7 @@
     "lines": [
      "Traders point to companies",
      "buying dollars for",
-     "royalties and dividends.",
-     "Cheaper crude did not",
-     "stop the slip."
+     "royalties and dividends."
     ],
     "x": 60,
     "y": 616,
