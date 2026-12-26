@@ -118,3 +118,14 @@ def test_slide_three_never_gets_the_strip_layout():
         made[1]["layout"] = first
         slide_fields.fill_layouts("midday-2099-01-05", made)
         assert made[2]["layout"] not in ("statement", first)
+
+
+def test_a_term_told_beside_itself_is_explained_and_that_level_is_no_lost_figure():
+    """evening-2026-12-24-v4 slide 7 was refused six times on these two (E-482)"""
+    import edition
+    said = lambda t: edition.unexplained([{}, {"block": "para", "heading": "A", "dek": "B", "copy": [t]}])  # noqa: E731
+    assert said("The one-year implied yield, the extra cost of fixing a future dollar rate, fell on 24 December.") == []
+    assert said("The bond yield, the highest since the start of June, rose again.") and said("The bond yield fell on 24 December.")
+    lost = slide_build.LOST_FIGURE.search
+    assert not lost("The rate crossed below that level on 24 December 2026.")
+    assert lost("The rate crossed below on 24 December.") and lost("Oil crossed above the week") and lost("Shares fell to of their value")

@@ -3312,3 +3312,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2026-12-24-v2 bought a clear picture of the cover's filled phone for slide 3; its layout ("statement") shows a picture 300 px high, so readers saw a red pane with fingers behind it (reader 3, desk FIX), and an earlier picture had been refused there too.
 - Rule: slide 3, where the cover's object comes back whole, never gets "statement" (`slide_fields.fill_layouts`).
 - Check: engine/test_figure_stays.py.
+
+## E-482 · 2026-12-26 · Two false alarms stopped a slide six times
+- Symptom: evening-2026-12-24-v4 slide 7. "The one-year implied yield, the extra cost of fixing a future dollar rate, fell" was refused as an unexplained yield, and "crossed below that level" as a sentence with a lost figure; the rounds ended two words over the limit and the post stopped.
+- Rule: a term told in its own words right beside it is explained (`edition.TOLD_BESIDE`, never "the highest since June"), and "that level" is a figure's stand-in (`slide_build.LOST_FIGURE`).
+- Check: engine/test_figure_stays.py.

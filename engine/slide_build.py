@@ -249,7 +249,7 @@ def public(s):
 
 # a sentence whose figure is gone. One line of the 3,005 saved ones matched on 2026-12-24, the broken one (E-255)
 LOST_FIGURE = re.compile(r"(?i)\b(?:fell|rose|lost|gained|dropped|climbed|slid|shed|jumped|surged|reached|hit|hits|touched|crossed|topped|exceeded|totalled|"
-                         r"accelerated|eased|cooled|closed|ended)(?:\s+(?:to|at|by))?\s+(?:of|per)\b|\b(?:reached|touched|crossed|topped|exceeded)\s+(?:above|below)\b|"
+                         r"accelerated|eased|cooled|closed|ended)(?:\s+(?:to|at|by))?\s+(?:of|per)\b|\b(?:reached|touched|crossed|topped|exceeded)\s+(?:above|below)\b(?!\s+(?:that|this|the)\s+(?:level|mark|line|rate|figure|price)\b)|"
                          r"\b(?:to|at|by|from) of\b")
 
 
