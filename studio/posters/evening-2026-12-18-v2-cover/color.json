@@ -1,0 +1,155 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "NSE at a record ₹2,749 after nine winning sessions, up over 18%: a bright, lifted, dancing palette with no alarm colour on the cover.",
+  "news": "Evening 18 Dec 2026: NSE hits a record high; BSE cuts equity cash charges 20% and raises index options charges 9.2% from 1 January 2027.",
+  "brand": "Editor bookmark 20261128-191440-shots-42 (ribbon dancer, note about a portfolio dancing to the news): flat figures and sweeping ribbons on a clean field.",
+  "sector": "Two exchanges, two object paints: violet for NSE, tangerine for BSE. They identify the companies and never mean up or down.",
+  "moment": "Evening edition without dusk: flat, even studio light on petal pink.",
+  "hook_word": "'record' in violet on petal pink, about 5.4:1; claim in ink navy, about 10.9:1."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0469",
+   "p0003"
+  ],
+  "how": "p0469: the pink is softened to F8BFD6 for the cover field and the navy is greyed into ink 15193B. p0003: the lilac is cooled to D9CCF7 for cover c and thinned to ECE6FA for inner slides. Violet and tangerine are added as the two exchanges' paints."
+ },
+ "theme": "petal-pink-ribbon-duet",
+ "accent": "#8E4FE0",
+ "accent_text": "#6A1FB8",
+ "accent_hi": "#A66BF0",
+ "counter": "#FF6B35",
+ "counter_text": "#A83A10",
+ "counter_hi": "#FF8A5C",
+ "gain": "#0B6B57",
+ "loss": "#B3243C",
+ "ground": [
+  "#FBFAFD",
+  "#FCE6EF",
+  "#ECE6FA"
+ ],
+ "base": "#FBFAFD",
+ "type": "#15193B",
+ "type_soft": "#4A4E70",
+ "scrim": "rgba(251,250,253,0.92)",
+ "hairline": "rgba(21,25,59,0.16)",
+ "roles": {
+  "petal": {
+   "hex": "#F8BFD6",
+   "role": "Cover a FIELD, flat behind all type; ink about 10.9:1"
+  },
+  "lilac": {
+   "hex": "#D9CCF7",
+   "role": "Cover c FIELD, seamless studio backdrop; ink about 11:1"
+  },
+  "violet": {
+   "hex": "#8E4FE0",
+   "role": "OBJECT paint for NSE: jacket, turnstile, chart marks; use accent_text for words"
+  },
+  "tangerine": {
+   "hex": "#FF6B35",
+   "role": "OBJECT paint for BSE: jacket, turnstile, chart marks; use counter_text for words on paper, pale petal or pale lilac only"
+  },
+  "green": {
+   "hex": "#0B6B57",
+   "role": "Rises as text on inner slides only"
+  },
+  "crimson": {
+   "hex": "#B3243C",
+   "role": "Falls as text on inner slides only; a fee cut is not a loss, so keep it neutral"
+  }
+ },
+ "chromeColors": {
+  "swipe": "#15193B",
+  "wordmark": "#15193B",
+  "date": "#15193B",
+  "note": "Ink chrome on every slide, no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#FBFAFD",
+   "#ECE6FA"
+  ],
+  "type": "#15193B",
+  "type_soft": "#4A4E70",
+  "accent_role": "6A1FB8 for NSE figures",
+  "counter_role": "A83A10 for BSE figures",
+  "hairline": "rgba(21,25,59,0.16)"
+ },
+ "seedream": "Flat hand-inked editorial illustration, confident dark navy contour lines, clean flat colour fills with light paper grain, elongated dancing figures, sweeping ribbon curves, plain petal pink #F8BFD6 field, violet #8E4FE0 and tangerine #FF6B35 clothing, cream-white ribbon, no text, no letters, no logos",
+ "seedream_c": "Real studio product photograph, seamless pale lilac #D9CCF7 backdrop, soft even daylight, crisp gentle shadow, glossy violet and tangerine enamel, brushed steel, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#F8BFD6",
+    "accent": "#8E4FE0"
+   },
+   "note": "Cover a: petal field, violet and tangerine dancers, ink type. Cover c: lilac D9CCF7 field, same two paints."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FBFAFD",
+    "accent": "#FF6B35"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#ECE6FA",
+    "accent": "#8E4FE0"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#FCE6EF",
+    "accent": "#FF6B35"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FBFAFD",
+    "accent": "#FF6B35"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#ECE6FA",
+    "accent": "#8E4FE0"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#FCE6EF",
+    "accent": "#8E4FE0"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#FBFAFD",
+    "accent": "#8E4FE0"
+   }
+  }
+ },
+ "rhythm": "1 petal · 2 paper · 3 lilac · 4 pale petal · 5 paper · 6 lilac · 7 pale petal · 8 paper",
+ "rejected": "Peach, sky blue, olive green, yellow and turquoise covers rest because the recent sheet just used them. Gold rests after the jhumka. Cream, tan and espresso seeds are out by house rule.",
+ "approved": [
+  "#15193B",
+  "#4A4E70",
+  "#F8BFD6",
+  "#D9CCF7",
+  "#FBFAFD",
+  "#FCE6EF",
+  "#ECE6FA",
+  "#8E4FE0",
+  "#6A1FB8",
+  "#A66BF0",
+  "#FF6B35",
+  "#A83A10",
+  "#FF8A5C",
+  "#0B6B57",
+  "#B3243C"
+ ],
+ "madeBy": "creative-director"
+}

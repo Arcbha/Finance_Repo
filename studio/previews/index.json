@@ -810,6 +810,119 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-18-v2",
+   "kind": "carousel",
+   "title": "National Stock Exchange of India hits record ₹2,749",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2026-12-18-v2/01.mp4",
+     "poster": "studio/previews/carousels/evening-2026-12-18-v2/01.jpg",
+     "full": "studio/carousels/evening-2026-12-18-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-18-v2/02.jpg",
+     "full": "studio/carousels/evening-2026-12-18-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-18-v2/03.jpg",
+     "full": "studio/carousels/evening-2026-12-18-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-18-v2/04.jpg",
+     "full": "studio/carousels/evening-2026-12-18-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-18-v2/05.jpg",
+     "full": "studio/carousels/evening-2026-12-18-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-18-v2/06.jpg",
+     "full": "studio/carousels/evening-2026-12-18-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-18-v2/07.jpg",
+     "full": "studio/carousels/evening-2026-12-18-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-18-v2/08.jpg",
+     "full": "studio/carousels/evening-2026-12-18-v2/out/08.png"
+    }
+   ],
+   "caption": "BSE Limited is cutting the fee on share trades and raising the fee on options.",
+   "rendered": "2026-12-26T07:34:40Z",
+   "created": "2026-12-26T04:56:41Z",
+   "postDate": "2026-12-18",
+   "coverOptions": {
+    "poster": "evening-2026-12-18-v2-cover",
+    "chosen": "a",
+    "why": "The duet shows both exchanges and the busy trading that has helped them in one picture, and the higher leap carries the record. Its single large ribbon is also the safer movement to film. The turnstile explains the fee cut well but leaves the record to the dek.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The ribbon duet",
+      "idea": "Two trading-floor brokers dance with one broad ribbon of blank ticker tape. The ribbon is the busy trading that has helped both exchange stocks; the violet dancer, NSE, leaps higher because its shares hit the record.",
+      "beats": "Read the record, then see the violet dancer at the top of the leap, then follow the ribbon to the tangerine partner.",
+      "src": "studio/posters/evening-2026-12-18-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The turnstile",
+      "idea": "An exchange earns a fee when a trade passes through, like a gate that counts each entry. Two enamel turnstiles stand side by side: tangerine for BSE in front, violet for NSE behind.",
+      "beats": "Read the fee cut, then see the big tangerine gate turning, then notice the violet rival beside it.",
+      "src": "studio/posters/evening-2026-12-18-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "reader score 3 < 4",
+    "resting elements used: photo of a woman with a magnifying glass in a top picture band (midday-2026-12-24-v3, evening-2026-12-24-v2); painted crown held between two hands in a top band (midday-2026-12-",
+    "desk: slide 3: Introduce the run of daily gains in the dek, so the body's \"The run\" has a clear referent."
+   ],
+   "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 3.0,
+      "weekly_pct": 0.0,
+      "minutes": 2.8
+     }
+    },
+    "tokens": {
+     "input": 14,
+     "output": 22106,
+     "cache_read": 0,
+     "cache_write": 52875,
+     "total": 74995
+    },
+    "minutes": 2.8,
+    "failovers": 0,
+    "finished": "2026-12-26T07:35:08+00:00",
+    "kind": "evening"
+   }
+  },
+  {
    "slug": "evening-2026-12-24-v2",
    "kind": "carousel",
    "title": "PhonePe swings to a ₹201 crore net profit",

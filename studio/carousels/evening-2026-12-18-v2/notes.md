@@ -12,3 +12,14 @@
 | F08 | Both stocks have benefited from strong trading activity, rising retail participation and optimism over India's capital markets. |  | S01 | — | OK |
 
 - S01 — https://www.livemint.com/market/stock-market-news/nse-vs-bse-which-exchange-stock-to-buy-after-sharp-rally-brokerage-upgrades-and-fee-changes-experts-decode-target-11797580673602.html
+
+## Structure
+
+HOOK: National Stock Exchange of India hits record ₹2,749
+LOCK-IN (contrast): BSE Limited is cutting one trading fee and raising another.
+BODY 1 — slides 3 — insight: BSE Limited is changing fees while National Stock Exchange shares are already at a record.
+REHOOK 1: BSE Limited will undercut NSE on share trades
+BODY 2 — slides 5, 6 — insight: Options fees nearly match, but similar fees tell you little about what either exchange earns.
+CLOSING: After the January reset, compare share and options activity to see which fee matters more for revenue.
+CTA: Follow The Rupee Magazine to see where trading picks up.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
