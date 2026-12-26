@@ -2932,6 +2932,12 @@ a loss in crore against a loss per ₹100.
 - Rule: a second figure joined to the first without a verb of its own takes the first one's direction.
 - Check: engine/test_assurance.py.
 
+## E-511 · 2026-12-26 · A development build started just before a scheduled post still delays it
+**Symptom.** Live posts go first in the queue (E-510), but a build that is already running keeps the only runner: up to 21 minutes on 24-26 December.
+**Cause.** Nothing looked at the clock before starting a development build.
+**Rule.** A chat's build is not started in the 20 minutes before a scheduled post, nor until it is queued, at most 10 minutes after its time.
+**Check.** `test_no_development_build_starts_just_before_a_scheduled_post` (engine/test_failure_paths.py).
+
 ## E-510 · 2026-12-26 · The live 11:00 reel waited behind six test posts
 **Symptom.** At 11:15 the day's flow reel was still pending: one test carousel was running and six were ahead of it, about two hours of builds.
 **Cause.** The queue ran strictly oldest first and did not tell a live post from a development build.
