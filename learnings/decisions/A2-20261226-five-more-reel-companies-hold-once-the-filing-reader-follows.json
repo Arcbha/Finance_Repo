@@ -7,6 +7,14 @@
    "key": "8182722414a817c4",
    "reason": "Sent to the thread: Cut flow reel AI calls v2",
    "finding_commit": "36c74c2e1a0c221fa2ae1da0ef2d99a0e236e1cd"
+  },
+  {
+   "at": "2026-12-26T10:20:43+00:00",
+   "status": "ADAPTED",
+   "key": "8182722414a817c4",
+   "reason": "Reliance, Bharti Airtel, Varun Beverages and Pidilite added with our own stricter code; Titan left out for its two unusual items",
+   "finding_commit": "8fb3539d26c94492bc704c7274f8672bba8f77cf",
+   "reproduced": "The four filings read here against Screener; 20 listed companies unchanged"
   }
  ]
 }
