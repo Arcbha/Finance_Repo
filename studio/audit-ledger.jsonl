@@ -1444,3 +1444,10 @@
 {"at": "2026-12-26T09:18:42Z", "kind": "carousel", "slug": "evening-2026-12-21-v5", "run": 8, "verdict": "FAIL", "spec": "920798ad4bde", "fails": []}
 {"at": "2026-12-26T09:19:25Z", "kind": "loop", "slug": "evening-2026-12-21-v5-cover", "run": 2, "verdict": "PASS", "spec": "4efac5d8fd0d", "fails": []}
 {"at": "2026-12-26T09:20:11Z", "kind": "carousel", "slug": "evening-2026-12-21-v5", "run": 9, "verdict": "FAIL", "spec": "920798ad4bde", "fails": []}
+{"at": "2026-12-26T09:32:30Z", "kind": "carousel", "slug": "postmarket-2026-12-17-v2", "run": 3, "verdict": "FAIL", "spec": "4312177975a8", "fails": []}
+{"at": "2026-12-26T09:33:35Z", "kind": "loop", "slug": "postmarket-2026-12-17-v2-cover", "run": 1, "verdict": "PASS", "spec": "31f28e87faf3", "fails": []}
+{"at": "2026-12-26T09:34:32Z", "kind": "carousel", "slug": "postmarket-2026-12-17-v2", "run": 4, "verdict": "FAIL", "spec": "f7708f753678", "fails": []}
+{"at": "2026-12-26T09:36:55Z", "kind": "carousel", "slug": "postmarket-2026-12-17-v2", "run": 5, "verdict": "FAIL", "spec": "5a29d3eef362", "fails": []}
+{"at": "2026-12-26T09:38:33Z", "kind": "carousel", "slug": "postmarket-2026-12-17-v2", "run": 6, "verdict": "FAIL", "spec": "5a29d3eef362", "fails": [{"gate": "Sameness review", "got": "resting elements used: painted crown held between two hands in a top band (midday-2026-12-25-v4, evening-2026-12-24-v2); empty fuel station forecourt at dusk (midday-2026-12-26-v2, midday-2026-12-24-v2)", "want": "the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back"}]}
+{"at": "2026-12-26T09:45:48Z", "kind": "loop", "slug": "evening-2026-12-24-v2-cover", "run": 4, "verdict": "PASS", "spec": "8e0166bea97e", "fails": []}
+{"at": "2026-12-26T09:46:55Z", "kind": "carousel", "slug": "evening-2026-12-24-v2", "run": 16, "verdict": "FAIL", "spec": "337c4c4351cf", "fails": []}

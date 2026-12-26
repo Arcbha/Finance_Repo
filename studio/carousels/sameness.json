@@ -121,7 +121,8 @@
     "leaping dancer trailing a long wavy ribbon, centre of cover, flat illustration",
     "dancer holding a vertical ribbon, cropped in the picture band",
     "photo or art band across the top under the wordmark, headline and text below",
-    "headline and text block above a narrow painted band"
+    "headline and text block above a narrow painted band",
+    "glass jar of risen dough with a band, below the cover text"
    ],
    "concepts": [
     "frame",
@@ -556,7 +557,10 @@
     "photo band across the top over headline and two text blocks",
     "headline and table over a photo band at the foot",
     "robot arm assembly line in a picture band, slide 5",
-    "follow line under the picture band"
+    "follow line under the picture band",
+    "headline over a three-row index table",
+    "picture band across the top under the wordmark, over headline and text",
+    "centred headline over a numbered list"
    ],
    "concepts": [
     "block",
@@ -669,7 +673,8 @@
     "twin trading monitors photo band at the foot",
     "centred headline and text under a photo, round seal at the foot",
     "trading desk with many monitors in a picture band along the foot",
-    "equipment hall with transformer cabinets in a picture band along the foot"
+    "equipment hall with transformer cabinets in a picture band along the foot",
+    "trading hall with a wall of chart screens"
    ],
    "concepts": [
     "block",
@@ -6331,7 +6336,8 @@
     "headline, dek and ruled three-bullet list",
     "bulleted three-row list under hairline rules",
     "centred headline over three ruled bullet rows",
-    "three-bullet list between thin rules beside a picture"
+    "three-bullet list between thin rules beside a picture",
+    "headline over a bulleted list with divider rules"
    ],
    "concepts": [
     "bullet",
@@ -7116,7 +7122,8 @@
    "aliases": [
     "stacked gold bars block",
     "stacked gold bar pyramid beside a folded banknote",
-    "stacked gold bars beside a folded banknote (slide 5)"
+    "stacked gold bars beside a folded banknote (slide 5)",
+    "stacked gold bars close-up"
    ],
    "concepts": [
     "bars",
@@ -9867,7 +9874,9 @@
   },
   "E1051": {
    "name": "stacked cartons in a warehouse",
-   "aliases": [],
+   "aliases": [
+    "warehouse forklift and stacked cartons"
+   ],
    "concepts": [
     "carton",
     "stack",
@@ -11757,6 +11766,29 @@
     "plant",
     "truck",
     "zone"
+   ]
+  },
+  "E1200": {
+   "name": "dough jar and small oil barrel before a tanker at dusk",
+   "aliases": [],
+   "concepts": [
+    "barrel",
+    "before",
+    "dough",
+    "jar",
+    "oil",
+    "tanker",
+    "time"
+   ]
+  },
+  "E1201": {
+   "name": "white-coated workers along an assembly bench",
+   "aliases": [],
+   "concepts": [
+    "assembly",
+    "bench",
+    "white-coat",
+    "worker"
    ]
   }
  },
@@ -14265,8 +14297,8 @@
     "E041",
     "E1153",
     "E005",
-    "E1172",
     "E1174",
+    "E1199",
     "E1154",
     "E1139",
     "E1155",
@@ -14412,6 +14444,38 @@
     "robot arm assembly line in a picture band, slide 5",
     "trading floor with a wall of chart screens, slide 6",
     "bank of monitors on a desk before a night skyline, slide 7"
+   ]
+  },
+  "postmarket-2026-12-17-v2": {
+   "elements": [
+    "E1044",
+    "E005",
+    "E1174",
+    "E1199",
+    "E039",
+    "E041",
+    "E1200",
+    "E1179",
+    "E1051",
+    "E1037",
+    "E830",
+    "E1201",
+    "E756"
+   ],
+   "phrases": [
+    "headline and dek top-left over a studio still life",
+    "glass jar of risen dough with a band, below the cover text",
+    "headline over a three-row index table",
+    "picture band along the foot of the slide under text",
+    "trading hall with a wall of chart screens",
+    "picture band across the top under the wordmark, over headline and text",
+    "dough jar and small oil barrel before a tanker at dusk",
+    "warehouse forklift and stacked cartons",
+    "hands typing at a keyboard before market screens",
+    "stacked gold bars close-up",
+    "centred headline over a numbered list",
+    "white-coated workers along an assembly bench",
+    "headline over a bulleted list with divider rules"
    ]
   }
  }

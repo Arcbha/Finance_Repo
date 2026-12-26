@@ -1,15 +1,22 @@
 {
-  "export": "c1133002c8b178687ef91bfcfb54efa897d7f624f7e48e8b6e1734ee5f9096d4",
+  "export": "9f1c03ae652916f851516132296306c78cb3eb003720141690a0e2c5b43a4d4e",
   "reader": "sonnet",
-  "at": "2026-12-26T07:14:13+00:00",
-  "what": "PhonePe made a ₹201 crore net profit in April–September 2026 after a ₹1,684 crore loss a year earlier, with revenue up 24.9% to ₹4,889 crore, and it could list in early 2027.",
-  "why": "The slides show that revenue grew and that more was left after direct costs (₹3,781 crore against ₹2,828 crore), but they don't directly say what caused the swing to profit.",
-  "soWhat": "I may be able to trade PhonePe shares after a listing in early 2027, but the IPO money goes to the existing shareholders who are selling, not to the company.",
-  "score": 5,
-  "confusions": [],
+  "at": "2026-12-26T09:47:23+00:00",
+  "what": "PhonePe made a net profit of ₹201 crore in April–September 2026, after losing ₹1,684 crore in the same months a year earlier, and it could list in early 2027.",
+  "why": "The slides show revenue up 24.9% to ₹4,889 crore and sales minus direct costs up from ₹2,828 crore to ₹3,781 crore, but they don't fully explain how the loss turned into a profit.",
+  "soWhat": "I may be able to trade PhonePe shares after a listing in early 2027, but the IPO is an offer for sale, so the money goes to the selling shareholders and not to the company.",
+  "score": 4,
+  "confusions": [
+    {
+      "slide": 1,
+      "line": "PhonePe swings to a ₹201 crore net profit",
+      "why": "The cover does not say which period the profit covers, so I could not tell if it was a quarter, half-year or full year until slide 2."
+    }
+  ],
   "repeats": [],
   "desk": {
     "rule": "Slide 3 breaks the cover-object rule: its tail fluke replaces the cover's hands and liquid-filled phone.",
+    "slide3": "A giant phone holding red liquid stands between phone users and a shopkeeper, above clear text where every line reads in full.",
     "figures": [
       {
         "slide": 2,
@@ -70,14 +77,42 @@
         "figure": "April–September 2026",
         "fact": "F04",
         "ok": true
+      },
+      {
+        "slide": 1,
+        "figure": "₹201 crore",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 1,
+        "figure": "₹1,684 crore",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 1,
+        "figure": "early 2027",
+        "fact": "F07",
+        "ok": true
       }
     ],
-    "fixes": [],
+    "fixes": [
+      {
+        "slide": 1,
+        "change": "In the dek, say the ₹201 crore profit covers April–September 2026. Keep the loss comparison and IPO timing."
+      }
+    ],
     "clearer": [],
-    "slide3": "A giant phone holding red liquid stands between phone users and a shopkeeper, above clear text where every line reads in full.",
+    "question": {
+      "slide": 1,
+      "understood": true,
+      "missing": "The profit's period, April–September 2026, is absent from the cover.",
+      "kind": "blocking"
+    },
     "voice": "PASS",
-    "verdict": "PASS",
-    "why": "Slide 3's figures and period match the pack, and the unclear onlooker wording is gone."
+    "verdict": "FIX",
+    "why": "The cover's figures are correct, but readers cannot tell which period the profit covers."
   },
   "freshness": {
     "elements": [
@@ -116,12 +151,12 @@
   },
   "recheck": {
     "slides": [
-      3
+      1
     ],
-    "first": "412cb5655a6142ea"
+    "first": "c1133002c8b17868"
   },
   "files": {
-    "01.mp4": "d23bdcbf5b41e85224469469dc7103be45c953e0ef0b9a499705f2bca250664b",
+    "01.mp4": "ccf996915326ebbbb9578d7bd35170ef7091abfd3d1f18bae5e2d5de199c6ec2",
     "02.png": "9eabd9ff0873551b3ccb9d2c3d549e4909a676443d2c007d971dfcf571525d6a",
     "03.png": "4bff7fd8fe67306cb145b4459196c83065ec381d04cbf7cf64363c73aa2d5201",
     "04.png": "ac6d3baee8db985ef8b16036177ed7af016a62bc7a9787d5a89d4c4e4ea48354",
