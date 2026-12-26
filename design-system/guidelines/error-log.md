@@ -3931,3 +3931,15 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: a bought slide picture is known by its hash alone, so the house rule for marks and stray objects (clean a copy, keep the original) had no way through.
 - Rule: a cleaned picture is a verified source when its record says what was painted out and the picture as it was bought stands beside it as `<name>-bought.png`. Without either it is refused as before. A picture is cleaned before its loop is made, never after.
 - Check: engine/test_retouched_picture.py.
+
+## E-582 · The review's finished line was refused and the line its reader could not follow stayed · 2026-12-27
+- Symptom: evening-2026-12-24-v4 slide 7. The review wrote a new headline, dek and body; the first two were printed, the body was not, and the build stopped at the review on "next year (one year ahead) has no confirmed fact".
+- Cause: three. The body named the level its own headline prints ("fell below 4%" under "cost under 4% extra") and was refused for the figure. The old body was then left as settled, although it was the very line the reader had asked about. The refused figure was looked for with the review's own note in brackets and against the old headline, because the review calls that field "headline".
+- Rule: a crossed level that the headline or dek of the same answer prints is told as "that level". A field whose new words are refused is settled by its old line only when no finding names that line. A refused figure is read without the review's bracketed note, and against all the lines the review wrote.
+- Check: engine/test_that_level.py.
+
+## E-583 · A word was used on slide 2 and explained on slide 6 · 2026-12-27
+- Symptom: evening-2026-12-26-v3 finished with score 4 and one reader question: "service subsectors" stands on slide 2 and only slide 6 says what a subsector is. evening-2026-12-26-v2 met the same question about a lender's "capital".
+- Cause: the check for unexplained words knows the glossary's terms and abbreviations only, and never asked whether the post explains a word later. Once slide 2 explained it too, the reader named the repeat on slide 6.
+- Rule: a sentence that only says what a common word means belongs on the first body slide that uses the word. Code moves it there before anything is drawn; a sentence told elsewhere makes room, never a figure or a condition. A later slide with nothing else to say gets a new line in the writer's next round. Where it does not fit, the writer is asked. The cover may use the word.
+- Check: engine/test_meaning_first.py; clear_copy.late_meanings, meaning_first.
