@@ -1,0 +1,158 @@
+diff --git a/engine/edition_clock.py b/engine/edition_clock.py
+index 41909ab2..2ebcd45b 100644
+--- a/engine/edition_clock.py
++++ b/engine/edition_clock.py
+@@ -80,14 +80,14 @@ def moment(slug, now=None):
+     return min(now, datetime.fromisoformat(c["data_cutoff"])) if c else now
+ 
+ 
+-def too_new(slug, published):
++def too_new(slug, published, url=""):
+     """why an article may not be used, or "": it came out after the post's cutoff. A page without a date is let through, as before"""
+     c = saved(slug) or build(slug)
+     try:
+         when = datetime.fromisoformat(str(published or "").strip().replace("Z", "+00:00"))
+     except ValueError:
+         return ""
+-    if not c:
++    if not c or url and url == c.get("editors_link"):
+         return ""
+     end = datetime.fromisoformat(c["data_cutoff"])
+     when = when if when.tzinfo else when.replace(tzinfo=IST)
+@@ -96,6 +96,23 @@ def too_new(slug, published):
+     return f"published {when.astimezone(IST):%d %b %H:%M}, after this post's cutoff of {end:%d %b %H:%M} IST" if when > end else ""
+ 
+ 
++def editors_link(slug, url, published):
++    """→ why the editor's own link may not be used, or "". The link is the story, so a post on a shut market or after the close may stand on
++    an article that came out later the same day: the gold loan and India-EU stories (midday-2026-12-26-v8, -v9) came out on a Saturday at
++    17:55 and 16:05, and a midday edition's 15:29 refused both. Only this one link: feeds, prices and closes keep the edition's own hour,
++    and on a trading day a midday post still knows nothing of that day's close"""
++    c = context(slug)
++    late = too_new(slug, published, url)
++    if not late or c["market_state"] in ("pre_open", "open") or len(str(published).strip()) <= 10:
++        return late
++    when = datetime.fromisoformat(str(published).strip().replace("Z", "+00:00"))
++    when = (when if when.tzinfo else when.replace(tzinfo=IST)).astimezone(IST)
++    if when.date().isoformat() != c["publication_date"]:
++        return late
++    (folder(slug) / FILE).write_text(json.dumps({**c, "editors_link": url, "link_published": when.isoformat()}, indent=1) + "\n")
++    return ""
++
++
+ def day_text(iso):
+     d = date.fromisoformat(iso)
+     return f"{d:%A} {d.day} {d:%B %Y}"
+@@ -107,8 +124,9 @@ def line(slug):
+     if not c:
+         return ""
+     today = "" if c["last_session"] == c["publication_date"] else " Today has no close yet: call that close yesterday's or by its date, never today's."
++    own = f", except the editor's own article of {c['link_published'][11:16]} IST" if c.get("link_published") else ""
+     return (f"DATES: this post is for {day_text(c['publication_date'])}, {SAID[c['market_state']]}. "
+-            f"The last finished session is {day_text(c['last_session'])}.{today} Nothing after {c['data_cutoff'][11:16]} IST that day is known.")
++            f"The last finished session is {day_text(c['last_session'])}.{today} Nothing after {c['data_cutoff'][11:16]} IST that day is known{own}.")
+ 
+ 
+ TODAYS_CLOSE = re.compile(r"(?i)\btoday[’']s\s+(?:\w+\s+)?close\b|\bclosed\b[^.!?;]{0,60}\btoday\b|\btoday\b[^.!?;]{0,40}\bclosed\b")
+diff --git a/engine/edition_flow.py b/engine/edition_flow.py
+index 5791eac6..57ebd98b 100644
+--- a/engine/edition_flow.py
++++ b/engine/edition_flow.py
+@@ -391,11 +391,16 @@ def thin(slug, sub):
+     day = parse(slug)[1]
+     d = folder(slug)
+     if not sub["subject"]:                             # the editor's link: the article names the subject
+-        fact_pack.sources(slug, sub["urls"])
++        import edition_clock
++        try:
++            late = edition_clock.editors_link(slug, sub["urls"][0], fact_pack.read_once(d, sub["urls"][0])[0].get("published"))
++        except Exception as exc:                       # noqa: BLE001 — a page that cannot be read: sources() says so below
++            late = str(exc)[:200]
++        fact_pack.sources(slug, sub["urls"], fresh=True)
+         first = next((r for r in read(d / "sources.json") or [] if r.get("ok")), {})
+         sub["subject"] = first.get("headline") or ""
+         if not sub["subject"]:
+-            return "the editor's link could not be read"
++            return "the editor's link could not be used" + (f": {late}" if late else "")
+     urls = sub["urls"] + related(sub, day, sub["urls"])
+     note = trial_facts.run(slug, fresh=True, urls=urls, brief=brief(sub), need=MIN_FACTS)
+     if not note.startswith("FACTS DONE"):
+diff --git a/engine/fact_pack.py b/engine/fact_pack.py
+index 896c6573..670cfcb0 100644
+--- a/engine/fact_pack.py
++++ b/engine/fact_pack.py
+@@ -206,7 +206,7 @@ def sources(slug, urls, fresh=False):
+         except Exception as exc:                          # noqa: BLE001 — a refusing site is logged, the next source goes on
+             reg.append({"id": sid, "url": url, "ok": False, "why": str(exc)[:200]})
+             continue
+-        late = edition_clock.too_new(slug, data.get("published"))
++        late = edition_clock.too_new(slug, data.get("published"), url)
+         if late:
+             reg.append({"id": sid, "url": url, "ok": False, "why": late})
+             continue
+@@ -234,7 +234,7 @@ def refreshed(d, urls, have):
+             continue
+         try:
+             data, method = read_once(d, url)
+-            late = edition_clock.too_new(d.name, data.get("published"))
++            late = edition_clock.too_new(d.name, data.get("published"), url)
+             if late:                                      # an earlier copy of it is no better (E-170)
+                 saved.pop(url, None)
+                 raise OSError(late)
+diff --git a/engine/test_edition_clock.py b/engine/test_edition_clock.py
+index 50c0b75d..6e463d15 100644
+--- a/engine/test_edition_clock.py
++++ b/engine/test_edition_clock.py
+@@ -111,3 +111,23 @@ def test_the_blind_reader_reads_on_the_posts_own_day(monkeypatch):
+     monkeypatch.setattr(reviewer_words, "on", lambda slug: True)
+     for prompt in (cold_read.BRIEF, recheck.READ):
+         assert "came out on 2026-12-19 and you read it that day" in reviewer_words.reader(prompt, "midday-2026-12-19-v2")
++
++
++@pytest.mark.parametrize("slug,came,built,ok", [
++    ("midday-2026-12-26-v8", "2026-12-26T17:55:32", "2026-12-26T21:20:00", True),        # a Saturday: no session to run ahead of
++    ("midday-2026-12-26-v8", "2026-12-26T17:55:32", "2026-12-27T10:00:00", True),        # the retry of the next day
++    ("evening-2026-12-22", "2026-12-22T20:40:00", "2026-12-23T01:00:00", True),
++    ("midday-2026-12-26-v8", "2026-12-27T09:00:00", "2026-12-27T10:00:00", False),       # another day's news
++    ("midday-2026-12-22", "2026-12-22T17:55:00", "2026-12-22T21:00:00", False),          # the market was open at midday: it knows no close
++    ("premarket-2026-12-22", "2026-12-22T11:00:00", "2026-12-22T12:00:00", False),
++])
++def test_a_post_waits_for_the_editors_own_link(post, slug, came, built, ok):
++    d = post(slug)
++    first = ck.context(slug, at(built))
++    said = ck.editors_link(slug, "https://a.in/own", came + "+05:30")
++    now = json.loads((d / ck.FILE).read_text())
++    assert (said == "") is ok and (ok or "after this post's" in said)
++    assert bool(ck.too_new(slug, came + "+05:30", "https://a.in/own")) is not ok
++    assert ck.too_new(slug, came + "+05:30", "https://a.in/feed")                      # a story from the feed keeps the edition's hour
++    assert {k: now[k] for k in first} == first and ck.moment(slug, at(built)) == min(at(built), datetime.fromisoformat(first["data_cutoff"]))
++    assert ("except the editor's own article" in ck.line(slug)) is ok
+diff --git a/engine/test_edition_flow.py b/engine/test_edition_flow.py
+index 5887940a..854102cb 100644
+--- a/engine/test_edition_flow.py
++++ b/engine/test_edition_flow.py
+@@ -404,3 +404,24 @@ def test_a_joining_word_is_no_shared_subject(root):
+     f.write_text(json.dumps({"candidates": rows}))
+     sub = {"subject": "Rico Auto Industries: up 7%", "title": "Rico Auto up 7% while its profit was a loss"}
+     assert ef.related(sub, datetime(2026, 12, 16).date(), []) == ["https://a.example/2"]
++
++
++def test_a_late_link_of_the_editor_is_read_and_a_refused_one_says_why(root, packs, monkeypatch):
++    """midday-2026-12-26-v8: its one article came out after the edition's hour, and the build said it could not be read"""
++    import edition_clock
++    import fact_pack
++    import market_gate
++    slug = "midday-2026-12-26-v8"
++    for m in (fact_pack, market_gate):
++        monkeypatch.setattr(m, "ROOT", root)
++    monkeypatch.setattr(market_gate, "holidays", lambda: set())
++    came = ["2026-12-27T09:00:00+05:30"]
++    monkeypatch.setattr(fact_pack, "read_once", lambda d, url: ({"headline": "RBI weighs relief for gold loan lenders", "published": came[0],
++                                                               "domain": "a.in", "paragraphs": ["Gold fell 9%."], "words": 3}, "plain"))
++    ef.folder(slug).mkdir(parents=True, exist_ok=True)
++    edition_clock.context(slug, datetime.fromisoformat("2026-12-26T21:20:00+05:30"))
++    sub = {"subject": "", "urls": ["https://a.in/1"], "session": {}, "angle": "", "figures": [], "note": "", "lens": "", "title": "", "ticker": ""}
++    assert "after this post's cutoff" in ef.thin(slug, sub) and not packs.calls
++    came[0] = "2026-12-26T17:55:32+05:30"
++    packs.answers.append("FACTS DONE")
++    assert ef.thin(slug, sub) == "" and sub["subject"].startswith("RBI weighs relief")          # the refusal of the first attempt does not stay

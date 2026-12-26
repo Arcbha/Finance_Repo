@@ -5,7 +5,7 @@
   "DEFERRED": 10,
   "REJECTED": 3,
   "REVIEWED": 5,
-  "SUBMITTED": 3,
+  "SUBMITTED": 4,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -5124,6 +5124,38 @@
      "status": "CLOSED",
      "at": "2026-12-26T10:35:18+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-the-editor-s-own-link-is-refused-when-it-came-out-after-the",
+   "title": "The editor's own link is refused when it came out after the midday edition's hour",
+   "area": "engine/edition_clock.py",
+   "priority": "P0",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T15:57:20+00:00",
+   "updated_at": "2026-12-26T15:57:20+00:00",
+   "revision": 1,
+   "key": "b87a6635b180c834",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-the-editor-s-own-link-is-refused-when-it-came-out-after-the/read_late_links.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-the-editor-s-own-link-is-refused-when-it-came-out-after-the/late-editor-link.patch"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T15:57:20+00:00",
+     "by": "account-2"
     }
    ]
   },
