@@ -1,0 +1,137 @@
+{
+ "slug": "postmarket-2026-12-17-v2",
+ "at": "2026-12-26T08:18:38",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "On 17 December 2026, Brent crude futures rose nearly 6% over two days to $88.1 per barrel as fresh attacks on tankers in the Middle East heightened fears of disruptions to global oil supplies.",
+   "who": "Indian investors tracking crude oil and equity markets",
+   "sources": [
+    "S02"
+   ],
+   "figures": [
+    "6%",
+    "88.1"
+   ],
+   "verified_in": [
+    "S02"
+   ],
+   "cited": [
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "On 17 December 2026, India's benchmark 6.94% 2036 bond yield was at 7.2355% as of 0950 IST, after ending Wednesday at 7.2115%, as fresh Middle East tensions pushed up oil prices and stoked inflation concerns.",
+   "who": "Indian bond investors and traders",
+   "sources": [
+    "S04"
+   ],
+   "background": "Benchmark 6.94% 2036 bond yield; yields move inversely to prices.",
+   "figures": [
+    "0950",
+    "6.94%",
+    "7.2115%",
+    "7.2355%"
+   ],
+   "verified_in": [
+    "S04"
+   ],
+   "cited": [
+    "S04"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "On 17 December 2026, the rupee fell 28 paise to 92.41 against the US dollar in early trade, weighed down by an overnight surge in crude oil prices and a weak opening in domestic equity markets.",
+   "who": "Indian importers, exporters and forex traders",
+   "sources": [
+    "S07"
+   ],
+   "compare": "Previous close 92.13 on Wednesday.",
+   "figures": [
+    "28",
+    "92.41"
+   ],
+   "verified_in": [
+    "S07"
+   ],
+   "cited": [
+    "S07"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F04",
+   "text": "On 17 December 2026, February gold futures on the Multi Commodity Exchange jumped ₹1,997, or 1.61%, to ₹1,26,400 per 10 grams, recovering after a 2.16% slump in the previous session.",
+   "who": "Gold investors and commodity traders",
+   "sources": [
+    "S05"
+   ],
+   "why": "Recovery followed a sharp fall as a strengthening US dollar weighed on bullion.",
+   "figures": [
+    "1.61%",
+    "10",
+    "126400",
+    "1997",
+    "2.16%"
+   ],
+   "verified_in": [
+    "S05"
+   ],
+   "cited": [
+    "S05"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F05",
+   "text": "On 17 December 2026, Shukra MedTech shares rose 2.8% to ₹111.40 as investors reacted to the company's plan to consider a bonus issue and a dividend of ₹0.50 per equity share at its board meeting on 23 December 2026.",
+   "who": "Shukra MedTech shareholders and small-cap investors",
+   "sources": [
+    "S03"
+   ],
+   "background": "Shukra MedTech, formerly Shukra Pharmaceuticals, is a small-cap healthcare company; bonus issue and dividend need board and shareholder approval.",
+   "figures": [
+    "0.50",
+    "111.40",
+    "2.8%"
+   ],
+   "verified_in": [
+    "S03"
+   ],
+   "cited": [
+    "S03"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F91",
+   "text": "Nifty 50 closed at 25,660.25, +0.25% vs open of 25,596.20; Sensex closed at 83,586.55, +0.21% vs open of 83,407.57; Bank Nifty closed at 63,579.75, +0.61% vs open of 63,194.75 (on 17 Dec 2026)",
+   "who": "Indian retail investors",
+   "status": "OK",
+   "reason": "market_data",
+   "verified_in": [
+    "session.json"
+   ]
+  }
+ ],
+ "usage": {
+  "input_tokens": 3419,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 774,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}

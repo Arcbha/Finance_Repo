@@ -1,0 +1,22 @@
+{
+  "step": "facts",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "deepseek",
+      "seconds": 33.3,
+      "rc": 0
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/news/morning/2026-12-17/post-candidates.json": "0e30420f02a77e49ea3b3c7ad94b0039844b064a3ff0124261b46dc6c48f91fb"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-17-v2/facts.json": "d8341452883447f7caf5d5418879613bdaa5ff94d28074ccf203ec8ad59d7ace",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-17-v2/notes.md": "91d5ecc2cf09635e01c128d630665fc903d5b4f6ff884e8865de53b4c11a894d"
+  },
+  "at": "2026-12-26T02:48:38+00:00",
+  "req": "build-20261226-065023-postmarket-2026-12-17-v2",
+  "attempt": "51885396485.1"
+}
