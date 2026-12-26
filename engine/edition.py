@@ -225,8 +225,11 @@ def copy_errors(n, slide):
     if n > 1 and who and re.search(r"(?i)(?:^|[.;]\s*)" + re.escape(slide.get("who", "").strip()) + r"\s*:", slide.get("dek", "")):
         errors.append(f"slide {n}: work '{slide['who']}' into the sentence, never as a label '{slide['who']}:'")
     title = slide.get("title" if n == 1 else "heading", "")
-    if not norm(title) or len(title.split()) > (9 if n == 1 else 12):
+    room = 9 if n == 1 else 12
+    if not norm(title):
         errors.append(f"slide {n}: name the subject in a short headline")
+    elif len(title.split()) > room:                         # the bare "name the subject" bought a second plan call that kept its ten words (E-453)
+        errors.append(f"slide {n}: a headline of {len(title.split())} words (≤ {room}): name the subject in a short headline")
     if norm(title) == norm(slide.get("dek", "")):
         errors.append(f"slide {n}: dek repeats headline")
     text = " ".join([title, slide.get("dek", ""), *grammar.words_of(slide.get("copy", []))])

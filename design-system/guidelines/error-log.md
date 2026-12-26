@@ -3267,3 +3267,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: PhonePe's closing said "Follow … to see where IPO money goes" and slide 5 had told it. The reader noted the repeat, and slide 5, whose whole point it is, was asked to drop it.
 - Rule: when an idea is told on a story slide and on the closing, the closing is written again and looks ahead (`repair_round.review_findings`).
 - Check: engine/test_closing_repeats.py.
+
+## E-453 · 2026-12-26 · A cover headline one word too long stopped the plan
+- Symptom: evening-2026-12-24-v4 stopped after two plan calls (20,667 Sol tokens) on "name the subject in a short headline"; the headline had 10 words of 9, and the message never said so.
+- Rule: the message gives the count; code says a too long cover line shorter ("0.1% below its previous close" → "0.1% lower") or takes the plan's own hook, when no other check gets worse (`editorial_coordinator.local_repairs`).
+- Check: engine/test_cover_line_length.py.
