@@ -5,12 +5,12 @@
   "ADAPTED": 2,
   "CLOSED": 61,
   "DEFERRED": 9,
-  "IMPLEMENTED": 2,
+  "IMPLEMENTED": 1,
   "REJECTED": 1,
   "REOPENED": 1,
   "REVIEWED": 6,
   "SUBMITTED": 2,
-  "VERIFIED": 11,
+  "VERIFIED": 12,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -5027,8 +5027,8 @@
    "title": "Two checks refused every repair of one slide and Siemens ended needing repair",
    "area": "engine/repair_round.py, engine/claims.py, engine/settle_words.py",
    "priority": "P1",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ACCEPTED",
    "reason": "E-536",
    "prs": [
@@ -5037,7 +5037,7 @@
    "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured",
    "related": null,
    "submitted_at": "2026-12-26T08:29:54+00:00",
-   "updated_at": "2026-12-26T12:02:36+00:00",
+   "updated_at": "2026-12-26T12:09:53+00:00",
    "revision": 1,
    "key": "1d32447f16d91ee4",
    "files": {
@@ -5065,6 +5065,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-26T12:02:36+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-26T12:09:53+00:00",
+     "by": "account-2"
     }
    ]
   },
