@@ -1,0 +1,187 @@
+diff --git a/engine/flow_filing.py b/engine/flow_filing.py
+index 7bc5f0754..e70240fa4 100644
+--- a/engine/flow_filing.py
++++ b/engine/flow_filing.py
+@@ -17,6 +17,7 @@ Each results season (late January, May, July, October) filings.json needs the ne
+ financial results quarter ended <date>", add the links, run probe. Companies without one are skipped.
+ """
+ import html
++import itertools
+ import json
+ import os
+ import re
+@@ -48,8 +49,10 @@ ROWS = {
+     "finance": r"finance\s+costs?|interest\s+(?:and|expense|cost)",
+     "depreciation": r"depreciation",
+     "exchange": r"derivative|exchange\s+(?:difference|\(?gain|\(?loss)",
+-    "total_expenses": r"tot\s?al\s+(?:ex[po]enses?|expenditure)",
+-    "pbt": r"before\s+(?:tax|exceptional)",
++    "excise": r"excise\s+duty",
++    "other": r"^\W*(?:\w{1,3}[.)]\s*)?other\s+expen[sd]\w*",
++    "total_expenses": r"tot\s?al\s*(?:ex[po]enses?|expenditure)",
++    "pbt": r"before\s+(?:t[ae]x|exceptional)",
+     "tax": r"total\s+tax\s+expenses?|tax\s+expenses?",
+     "net_profit": r"(?:pro\w+|loss)[\W\w]{0,3}(?:loss\W+)?\s*(?:for\s+the\s+\w|after\s+tax)",
+ }
+@@ -127,6 +130,22 @@ def table(page, side="after"):
+     return rows
+ 
+ 
++def parts(page):
++    """what a table prints without a figure on the row's own line: the parts of the revenue under its heading (Titan), and the sum of the
++    operating costs, a line of figures with no words right above "Profit before depreciation" (Bharti Airtel)"""
++    out, lines = {}, [x for x in page.splitlines() if x.strip()]
++    for i, line in enumerate(lines):
++        m = re.search(ROWS["revenue"], line, re.I)
++        if m and len(numbers(re.sub(r"\(.*?\)", "", line[m.end():]))) < 2:
++            got = [numbers(re.sub(r"^[^\d(]*", "", x)) for x in itertools.takewhile(lambda x: re.match(r"\s*[-–•]\s*[A-Za-z]", x), lines[i + 1:i + 5])]
++            if len(got) >= 2 and len(got[0]) >= 2 and len({len(r) for r in got}) == 1:
++                out.setdefault("revenue", []).append([sum(c) for c in zip(*got)])
++        if re.match(r"\s*profit\s+before\s+depreciation", line, re.I) and i and not re.search(r"[A-Za-z]{2}", lines[i - 1]):
++            if len(got := numbers(lines[i - 1])) >= 2:
++                out.setdefault("operating", []).append(got)
++    return out
++
++
+ def near(a, b, tol):
+     return a is not None and b is not None and abs(a - b) <= tol
+ 
+@@ -150,7 +169,11 @@ def column(rows, scale, idx, q):
+                 sums = [a + v for a in sums for v in {0.0, *r}]
+         hit = [v for v in sums if near(v, want, max(1.5, 0.0005 * want))]
+         return round(hit[0], 2) if hit else None
+-    out = {"revenue": pick("revenue", q["revenue"])}
++    out, excise = {"revenue": pick("revenue", q["revenue"])}, 0.0
++    if out["revenue"] is None:                     # Screener takes the excise duty out of sales and out of costs, the filing prints it as a cost
++        net = [(v - e, e) for v in printed("revenue") for e in printed("excise") if e > 0 and near(v - e, q["revenue"], max(1.0, 0.0005 * q["revenue"]))]
++        if net:
++            out["revenue"], excise = round(net[0][0], 2), net[0][1]
+     if out["revenue"] is None:                     # only its parts are printed: total income − other income
+         whole = [t - o for t in printed("total_income") for o in printed("other_income") if near(t - o, q["revenue"], 1.0)]
+         if not whole:
+@@ -167,7 +190,18 @@ def column(rows, scale, idx, q):
+     if out["finance"] is None:
+         return None, "finance"
+     spent = q["expenses"] + interest + dep
+-    out["total_expenses"] = pick("total_expenses", spent, 2.0)
++    out["total_expenses"] = pick("total_expenses", spent + excise, 2.0)
++    if out["total_expenses"] is not None:
++        out["total_expenses"] = round(out["total_expenses"] - excise, 2)
++    elif not rows.get("total_expenses"):           # no such line: the operating costs, depreciation and finance costs it prints instead
++        whole = [v + out["depreciation"] + out["finance"] for v in printed("operating") if near(v, q["expenses"], 2.0)]
++        out["total_expenses"] = round(whole[0], 2) if whole else None
++    elif len({round(v) for v in printed("total_expenses")}) > 1 and lines.get("Material Cost"):
++        # the text layer and the scan read two different totals (3632.87 and 8592.87 for 3532.87): the cost lines it adds up are printed
++        # too, and every one of them has to be there and count
++        costs = ("materials", "purchases", "inventory", "staff", "finance", "depreciation", "other")
++        whole = [sum(c) for c in itertools.islice(itertools.product(*[dict.fromkeys(printed(k)) for k in costs]), 5000)]
++        out["total_expenses"] = next((round(v, 2) for v in whole if near(v, spent, 2.0)), None)
+     if out["total_expenses"] is None:              # e.g. Screener counts a one-off among the costs: the operating profits differ
+         return None, "total_expenses"
+     out["other_income"] = pick("other_income", q["other_income"]) if q.get("other_income") is not None else None
+@@ -176,6 +210,12 @@ def column(rows, scale, idx, q):
+     return out, ""
+ 
+ 
++def with_parts(rows, text):
++    for k, v in parts(text).items():
++        rows.setdefault(k, []).extend(v)
++    return rows
++
++
+ def confirm(pack, pages_):
+     """→ ({unit, page, quarters: {quarter: figures in ₹ crore}}, "") or (None, why). The latest quarter must hold; the year-ago
+     column is added when it holds too."""
+@@ -184,7 +224,7 @@ def confirm(pack, pages_):
+     others = [k for k in pack["quarters"] if k != latest]
+     singles = [(n, p) for n, p in enumerate(pages_)]
+     for n, text in singles + [(n, "\n".join(pages_[n:n + 2])) for n, _ in singles[:-1]]:      # a table may run on to the next page
+-        for rows in (table(text), table(text, "before"), table(text, "above")):
++        for rows in (with_parts(table(text), text), table(text, "before"), table(text, "above")):
+             for unit, scale in SCALES.items():
+                 for idx in range(max((len(r) for k in ("revenue", "total_income") for r in rows.get(k, [])), default=0)):
+                     got, miss = column(rows, scale, idx, q)
+diff --git a/engine/test_flow_layouts.py b/engine/test_flow_layouts.py
+new file mode 100644
+index 000000000..3aeb8a5a3
+--- /dev/null
++++ b/engine/test_flow_layouts.py
+@@ -0,0 +1,45 @@
++"""five results tables the filing reader could not follow (26 December): each figure still has to equal Screener's"""
++import sys
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++import flow_filing as ff  # noqa: E402
++
++
++def pack(**q):
++    base = {"revenue": 1000, "expenses": 700, "interest": 20, "depreciation": 50, "pbt": 260, "net_profit": 200, "other_income": 30,
++            "expense_lines": {"Employee Cost": 100}}
++    return {"latest": "Sep 2026", "quarters": {"Sep 2026": {**base, **q}}}
++
++
++TAIL = "Employee benefits expense  100.0  90.0\nFinance costs  20.0  19.0\nDepreciation expense  50.0  49.0\n{}Profit before tax  260.0  200.0\nProfit for the period  200.0  150.0\n"
++
++
++def test_revenue_as_two_parts_under_its_heading():
++    page = "Revenue from operations (refer note 4)\n - Sale of products  900.0  800.0\n - Other operating revenues  100.0  90.0\nOther income  30.0  9.0\n" + TAIL.format("Total expenses  770.0  700.0\n")
++    assert ff.confirm(pack(), [page])[0]["quarters"]["Sep 2026"]["revenue"] == 1000
++    assert ff.confirm(pack(revenue=1010), [page])[0] is None
++
++
++def test_excise_duty_leaves_sales_and_costs_alike():
++    page = "Revenue from operations  1,080.0  900.0\nOther income  30.0  9.0\nExcise duty  80.0  70.0\n" + TAIL.format("Total expenses  850.0  700.0\n")
++    got = ff.confirm(pack(), [page])[0]["quarters"]["Sep 2026"]
++    assert (got["revenue"], got["total_expenses"]) == (1000, 770)
++    assert ff.confirm(pack(), [page.replace("850.0", "870.0")])[0] is None                # the total has to hold too
++
++
++def test_operating_costs_without_a_label():
++    page = ("Revenue from operations  1,000.0  900.0\nOther income  30.0  9.0\nEmployee benefits expense  100.0  90.0\nOther expenses  600.0  500.0\n   700.0   590.0\n"
++            "Profit before depreciation, finance costs and tax  330.0  319.0\nDepreciation expenses  50.0  49.0\nFinance costs  20.0  19.0\nProfit before tax  260.0  200.0\nProfit for the period  200.0  150.0\n")
++    assert ff.confirm(pack(), [page])[0]["quarters"]["Sep 2026"]["total_expenses"] == 770
++    assert ff.confirm(pack(), [page.replace("   700.0", "   740.0")])[0] is None
++
++
++def test_two_readings_of_the_total_need_every_cost_line():
++    page = ("Revenue from operations  1,000.0  900.0\nOther income  30.0  9.0\nCost of materials consumed  300.0  300.0\nPurchases of stock-in-trade  110.0  90.0\n"
++            "Changes in inventories  (10.0)  5.0\n" + TAIL.format("g) Other expenses  200.0  180.0\nTotal expenses  870.0  700.0\n"))
++    q, scan = {"expense_lines": {"Employee Cost": 100, "Material Cost": 400}}, "\n\nTotalExpenses 8770.0 | 700.0\n"
++    assert ff.confirm(pack(**q), [page + scan])[0]["quarters"]["Sep 2026"]["total_expenses"] == 770
++    assert ff.confirm(pack(**q), [page])[0] is None                                                  # one clear total that differs refuses, as before
++    assert ff.confirm(pack(**q), [page.replace("  200.0  180.0", "  210.0  180.0") + scan])[0] is None
++    assert ff.confirm(pack(**q), [page.replace("Purchases of stock-in-trade", "Stock bought") + scan])[0] is None
+diff --git a/studio/flowviz/filings.json b/studio/flowviz/filings.json
+index c6620890a..c21bbec10 100644
+--- a/studio/flowviz/filings.json
++++ b/studio/flowviz/filings.json
+@@ -1,5 +1,5 @@
+ {
+- "about": "Exchange links to each company's results filing, by quarter and NSE symbol (engine/flow_filing.py reads the figures from them; a wrong link only fails the check). bseindia.com links were read and hold (2026-12-23); nseindia.com ones were found by search and are not yet read. Read and left out, because Screener's costs hold a one-off the filing shows apart: Trent, Nestlé India, Britannia. New quarter: add its links and run `python3 engine/flow_filing.py probe`.",
++ "about": "Exchange links to each company's results filing, by quarter and NSE symbol (engine/flow_filing.py reads the figures from them; a wrong link only fails the check). bseindia.com links were read and hold (2026-12-23); nseindia.com ones were found by search and are not yet read. Read and left out, because Screener's costs hold a one-off the filing shows apart: Trent, Nestlé India, Britannia. New quarter: add its links and run `python3 engine/flow_filing.py probe`. titancompany.in, varunbeverages.com and pidilite.com links are the companies' own copies of the letter they sent to the exchanges.",
+  "quarters": {
+   "Sep 2026": {
+    "ADANIENT": [
+@@ -64,6 +64,21 @@
+    ],
+    "INDIGO": [
+     "https://www.bseindia.com/xml-data/corpfiling/AttachHis/6898d04a-23b0-45d7-a70e-0645f44dafc9.pdf"
++   ],
++   "BHARTIARTL": [
++    "https://nsearchives.nseindia.com/corporate/BHARTIARTL_05112026162023_FR.pdf"
++   ],
++   "PIDILITIND": [
++    "https://www.pidilite.com/content/dam/pidilitecorporatewebsite/financial/quarterly-reports/fy-2026-27/q2/pil-resuts.pdf"
++   ],
++   "RELIANCE": [
++    "https://www.bseindia.com/xml-data/corpfiling/AttachHis/880087f6-7ecc-40a9-8cac-de48d4616b25.pdf"
++   ],
++   "TITAN": [
++    "https://www.titancompany.in/sites/default/files/2026-11/Q2FY27%20-%20Financial%20Results.pdf"
++   ],
++   "VBL": [
++    "https://www.varunbeverages.com/wp-content/uploads/2026/10/1.-Outcome.pdf"
+    ]
+   }
+  }
