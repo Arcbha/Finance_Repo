@@ -80,3 +80,14 @@ Why: Figures and dates match the pack, and the rewritten dek clearly places Thur
 Cold read: PASS
 Voice: PASS
 Verdict: PASS
+
+## Final · combined review (2026-12-26T13:55:04+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: e624bcf01c2915f9
+
+
+Why: Figures and dates match the pack, and the rewritten dek clearly places Thursday's close before Saturday's news.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS
