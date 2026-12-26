@@ -446,11 +446,26 @@ def still_open(slides, problems):
     return [p for p in problems if not ((m := re.search(r"\bslide (\d+): ", p)) and int(m[1]) in left and (EXPLAIN.search(p) or any(pat.search(p) for pat, _ in REWORD)))]
 
 
+PREVIOUS_CLOSE = re.compile(r"(?i)(\d%) (below|above) (?:its|the|their) previous close\b")
+
+
 def local_repairs(plan, problems, n, notes, slug, skeleton):
     """fixes that need no model call (GPT: repair only the invalid fields): a pick no slide cites is dropped when ≥ 3 picks
-    stay, and a price move takes the level its own fact prints. Every other word or figure goes back to the planner."""
+    stay, a price move takes the level its own fact prints, and a cover headline over its words is said shorter ("0.1% below its previous
+    close" → "0.1% lower"), or gives way to the plan's own hook (evening-2026-12-24-v4 stopped on one word, E-453). Every other word or figure goes back to the planner."""
     if any("names nothing a reader can check" in p for p in problems) and price_headlines(plan, notes):
         problems = validate(plan, n, notes, slug, skeleton)
+    if any(re.match(r"slide 1: a headline of \d+ words", p) for p in problems):      # E-453
+        trial = json.loads(json.dumps(plan))
+        cover = next((s for s in trial.get("slides") or [] if s.get("n") == 1), {})
+        shorter = PREVIOUS_CLOSE.sub(lambda m: f"{m[1]} {'lower' if m[2].lower() == 'below' else 'higher'}", str(cover.get("heading") or ""))
+        for line in dict.fromkeys([shorter, str((plan.get("structure") or {}).get("HOOK") or "").strip()]):
+            cover["heading"] = line
+            now = validate(trial, n, notes, slug, skeleton) if line else problems
+            if len(now) < len(problems) and set(now) <= set(problems):
+                print(f"· slide 1: the headline was too long, a shorter one takes its place: {line}")
+                plan, problems = trial, now
+                break
     if any(map(LONG_DEK.match, problems)):
         plan, problems = short_deks(plan, problems, lambda p: validate(p, n, notes, slug, skeleton))
     unused = [m[1] for p in problems for m in [re.match(r"picks: (.+) picked but on no slide", p)] if m]

@@ -669,6 +669,11 @@ def review_findings(d, spec, export=""):
         fig = repair.numbers(told) if len(re.findall(r"[A-Za-z]{2,}", told)) <= 3 else set()     # a repeated idea names dates too
         at = [n for n in sorted({x for x in r.get("slides") or [] if isinstance(x, int)}, reverse=True)
               if n > 1 and words_owner(d, spec, n) == "copy" and slide(n).get("type") != "end" and (not fig or editable(slide(n), fig))]
+        ends = [n for n in r.get("slides") or [] if isinstance(n, int) and slide(n).get("type") == "end" and words_owner(d, spec, n) == "copy"]
+        if ends and not fig and at:             # the closing promised "see where IPO money goes", and the slide that told it was asked to drop it (E-452)
+            out.append(finding("copy", f"the closing promises what slide {at[0]} already told ({told}): promise what the reader can look out for next, "
+                                       "from the slide's facts, and keep The Rupee Magazine in the heading", ends[0]))
+            continue
         if not fig:                             # the review's own new line takes the idea off one of them: that slide is the one (E-235)
             at.sort(key=lambda n: not leaves_out(slide(n), given.get(n), told))
         alone = at and fig and {x for x in r.get("slides") or []} == {at[0]} and len(re.findall(

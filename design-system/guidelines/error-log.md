@@ -3262,3 +3262,13 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: in midday-2026-12-25-v4 the writer said the cash cycle "is shorter than peers'" and profit "rose sharply"; the cited facts held 33 against 60 days and ₹62.72 to ₹165.76 crore. Found in a free rehearsal.
 - Rule: a paragraph or bullets slide with no figure (dates are none) gets its confirmed fact's own sentence, by code, when none of those figures stands elsewhere in the post and no check gets worse (`slide_build.size_from_fact`).
 - Check: engine/test_size_from_fact.py.
+
+## E-452 · 2026-12-26 · The repair took a story slide's main fact away because the closing repeated it
+- Symptom: PhonePe's closing said "Follow … to see where IPO money goes" and slide 5 had told it. The reader noted the repeat, and slide 5, whose whole point it is, was asked to drop it.
+- Rule: when an idea is told on a story slide and on the closing, the closing is written again and looks ahead (`repair_round.review_findings`).
+- Check: engine/test_closing_repeats.py.
+
+## E-453 · 2026-12-26 · A cover headline one word too long stopped the plan
+- Symptom: evening-2026-12-24-v4 stopped after two plan calls (20,667 Sol tokens) on "name the subject in a short headline"; the headline had 10 words of 9, and the message never said so.
+- Rule: the message gives the count; code says a too long cover line shorter ("0.1% below its previous close" → "0.1% lower") or takes the plan's own hook, when no other check gets worse (`editorial_coordinator.local_repairs`).
+- Check: engine/test_cover_line_length.py.
