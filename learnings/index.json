@@ -6,7 +6,7 @@
   "DEFERRED": 6,
   "IMPLEMENTED": 2,
   "REVIEWED": 1,
-  "SUBMITTED": 7,
+  "SUBMITTED": 8,
   "VERIFIED": 2,
   "WITHDRAWN": 1
  },
@@ -3411,6 +3411,37 @@
     {
      "status": "VERIFIED",
      "at": "2026-12-26T07:47:04+00:00",
+     "by": "account-2"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-what-the-five-overnight-carousels-cost-and-what-they-would-c",
+   "title": "What the five overnight carousels cost, and what they would cost today",
+   "area": "engine/produce.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T08:21:54+00:00",
+   "updated_at": "2026-12-26T08:21:54+00:00",
+   "revision": 1,
+   "key": "4293f1312f11e5e5",
+   "files": {
+    "benchmarks": [
+     "benchmarks/A2-20261226-what-the-five-overnight-carousels-cost-and-what-they-would-c/attempts.csv",
+     "benchmarks/A2-20261226-what-the-five-overnight-carousels-cost-and-what-they-would-c/builds.csv",
+     "benchmarks/A2-20261226-what-the-five-overnight-carousels-cost-and-what-they-would-c/replay_story.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T08:21:54+00:00",
      "by": "account-2"
     }
    ]
