@@ -3943,3 +3943,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: the check for unexplained words knows the glossary's terms and abbreviations only, and never asked whether the post explains a word later. Once slide 2 explained it too, the reader named the repeat on slide 6.
 - Rule: a sentence that only says what a common word means belongs on the first body slide that uses the word. Code moves it there before anything is drawn; a sentence told elsewhere makes room, never a figure or a condition. A later slide with nothing else to say gets a new line in the writer's next round. Where it does not fit, the writer is asked. The cover may use the word.
 - Check: engine/test_meaning_first.py; clear_copy.late_meanings, meaning_first.
+## E-579 · 2026-12-27 · A rehearsal stopped on a finding that a hand edit had answered
+- Symptom: evening-2026-12-26-v3, slides 1, 2 and 6 rewritten after the review. The free rehearsal saw only slide 1 as changed and stopped on slide 6's old finding.
+- Cause: `rehearse.same_machine` renders the post once to give the saved look this container's file hashes. It rendered the edited slides, so they counted as the ones the look had seen.
+- Rule: that render uses the files as they stood at the last saved look; the edits come back before the first stage.
+- Check: engine/test_rehearse_redo.py.

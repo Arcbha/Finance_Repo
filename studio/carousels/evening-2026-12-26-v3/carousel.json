@@ -5,14 +5,14 @@
       "type": "cover",
       "component": "HOOK",
       "cite": "F03",
-      "dek": "The promise covers Indian IT firms. The European Parliament must still agree.",
+      "dek": "The India-EU trade deal covers IT services. The European Parliament must still agree.",
       "picture": {
         "subject": "An Indian software services office",
         "kind": "place",
         "why": "Introduces the service side through a real workplace with no readable text."
       },
-      "title": "EU pledges steadier access across 144 service subsectors",
-      "sub": "The promise covers Indian IT firms. The European Parliament must still agree.",
+      "title": "EU pledges steadier access for Indian service firms",
+      "sub": "The India-EU trade deal covers IT services. The European Parliament must still agree.",
       "fact": "F03 | The EU has agreed to provide Indian businesses more predictable access to 144 service subsectors, including IT, IT-enabled services and professional services. | Indian IT and professional services firms | S01 | — | OK · values 01 03 1 144 3",
       "layout": "centered-poster",
       "medium": "photo",
@@ -38,11 +38,11 @@
       "component": "LOCK-IN",
       "cite": "F03",
       "who": "Indian IT and professional services firms",
-      "dek": "Indian IT and professional services firms get a promise of more predictable access.",
+      "dek": "Indian IT and professional services firms are promised more predictable access to EU markets.",
       "block": "para",
       "copy": [
-        "The EU pledged this access under its trade agreement with India.",
-        "Subsectors are narrower service areas, including IT, IT-enabled and professional services."
+        "These pledges are part of the EU’s trade agreement with India.",
+        "IT, IT-enabled and professional services are among them."
       ],
       "picture": {
         "subject": "An open-plan IT office in India with analysts at their desks",
@@ -50,7 +50,7 @@
         "why": "The people doing this work are the firms the commitments are about",
         "medium": "clean editorial photo with light grain"
       },
-      "heading": "EU makes commitments across 144 service subsectors",
+      "heading": "EU promises cover 144 areas of services",
       "fact": "F03 | The EU has agreed to provide Indian businesses more predictable access to 144 service subsectors, including IT, IT-enabled services and professional services. | Indian IT and professional services firms | S01 | — | OK · values 01 03 1 144 3",
       "slot": "data",
       "kind": "number",
@@ -60,8 +60,8 @@
       "layout": "stack-top-left",
       "medium": "photo",
       "lockedCopy": {
-        "heading": "EU makes commitments across 144 service subsectors",
-        "dek": "Indian IT and professional services firms get a promise of more predictable access."
+        "heading": "EU promises cover 144 areas of services",
+        "dek": "Indian IT and professional services firms are promised more predictable access to EU markets."
       },
       "blockFixed": true,
       "kicker": "Services promise",
@@ -264,7 +264,7 @@
       "cite": "F04",
       "who": "Indian IT and professional services firms",
       "whoTold": true,
-      "dek": "The commitments run both ways. India promises EU businesses more predictable access to these services.",
+      "dek": "The promises run both ways. EU businesses get more predictable access to India for these services.",
       "block": "para",
       "picture": {
         "subject": "A service-sector office in an Indian city with staff at workstations",
@@ -272,7 +272,7 @@
         "why": "It is the Indian service sector that is making these commitments",
         "medium": "clean editorial photo with light grain"
       },
-      "heading": "India makes commitments in 102 service subsectors",
+      "heading": "India makes promises in 102 areas of services",
       "fact": "F04 | India has made similar commitments to the EU in 102 service subsectors under the agreement. | EU services firms and Indian services buyers | S01 | — | OK · values 01 04 1 102 4",
       "kind": "map",
       "pays": "Shows what India offered in the other direction.",
@@ -280,13 +280,13 @@
       "layout": "stack-top-left",
       "medium": "engraving",
       "lockedCopy": {
-        "heading": "India makes commitments in 102 service subsectors",
-        "dek": "The commitments run both ways. India promises EU businesses more predictable access to these services."
+        "heading": "India makes promises in 102 areas of services",
+        "dek": "The promises run both ways. EU businesses get more predictable access to India for these services."
       },
       "blockFixed": true,
       "kicker": "Both ways",
       "copy": [
-        "A subsector is a smaller branch within a wider service industry."
+        "The EU side covers more areas than the Indian side."
       ],
       "art": "Service-sector office in an Indian city seen through glass, staff at workstations, cool daylight, vertical framing, polished floor. No readable text, no numbers, no names, no logos.",
       "motif": "thin amber line",
@@ -416,7 +416,7 @@
   "shape": "panorama",
   "shapeWhy": "A continuous scene runs from a services office through Brussels and a freight terminal to the chamber where consent is pending.",
   "insight": {
-    "line": "Indian IT and professional services firms get a promise of more predictable access.",
+    "line": "Indian IT and professional services firms are promised more predictable access to EU markets.",
     "slide": 2
   },
   "screenshot": {
@@ -424,7 +424,7 @@
     "why": "It identifies who gets access and distinguishes specific contracts from self-employed work."
   },
   "dinnerNumber": {
-    "text": "144 service subsectors",
+    "text": "144 areas of services",
     "slide": 2,
     "cite": "F03"
   },
