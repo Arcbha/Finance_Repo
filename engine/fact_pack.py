@@ -365,7 +365,7 @@ def dated(text, source):
     words = lambda t: set(re.findall(r"[a-z]{4,}", DATE.sub(" ", t).lower()))  # noqa: E731
     want, said = dates(text), words(text)
     return bool(want and said) and any(want <= dates(s) and len(said & words(s)) >= len(said) / 2
-                                       for s in re.split(r"(?<=[.!?])\s+|\n+", source))
+                                       for s in re.split(r"(?<=[.!?])(?!\s+[a-z])\s+|\n+", source))
 
 
 AS_OF = re.compile(r"(,?)\s+(?:as of|dated|(?:(?:as )?(?:reported|stated|announced|disclosed) )?on)\s+(?:[A-Z][a-z]+day,?\s+)?"
@@ -537,7 +537,7 @@ def names(text):
 
 
 def sentences(source):
-    return [x.strip() for x in re.split(r"(?<!\bRs\.)(?<!\bNo\.)(?<!\bvs\.)(?<!\bDr\.)(?<!\bMr\.)(?<!\bMs\.)(?<!\bU\.S\.)(?<!\bLtd\.)(?<!\bInc\.)(?<!\bCo\.)(?<=[.!?])\s+|\n+", source) if x.strip()]
+    return [x.strip() for x in re.split(r"(?<!\bRs\.)(?<!\bNo\.)(?<!\bvs\.)(?<!\bDr\.)(?<!\bMr\.)(?<!\bMs\.)(?<!\bU\.S\.)(?<!\bLtd\.)(?<!\bInc\.)(?<!\bCo\.)(?<!\bCorp\.)(?<!\bPvt\.)(?<!\bBros\.)(?<!\bMrs\.)(?<!\b[A-Z]\.)(?<=[.!?])(?!\s+[a-z])\s+|\n+", source) if x.strip()]
 
 
 SPEAKER = re.compile(r"^((?:[A-Z][\w&.-]*\s+(?:(?:&|and|of)\s+)?){1,5})(?:said|says|noted|notes|believes|expects|sees)\b")
@@ -641,6 +641,8 @@ def own_words(text, source, used):
     figures = set(re.findall(r"\d+(?:[.,]\d+)*", text))                  # a sentence without the fact's own figure or date has to hold more of it
     best = (0, "")
     for x in sentences(source)[2 if source.startswith("# ") else 0:]:
+        if x[:1].islower():       # the tail of a cut sentence has lost who did it: "paid Kishan's salary until March" (E-440)
+            continue
         x = re.sub(r"^(?:[A-Z]{4,}[A-Z ,]*: |(?:However|Meanwhile|Also|But|And|Separately),? )", "", x)      # a dateline, a link to the line before
         x = x[:1].upper() + x[1:]
         mine = content(x)
