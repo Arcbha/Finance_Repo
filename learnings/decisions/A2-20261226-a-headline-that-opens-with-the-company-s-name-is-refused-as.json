@@ -1,0 +1,14 @@
+{
+ "finding": "A2-20261226-a-headline-that-opens-with-the-company-s-name-is-refused-as",
+ "history": [
+  {
+   "at": "2026-12-26T11:55:14+00:00",
+   "status": "ADAPTED",
+   "key": "a3f65c58aea676e1",
+   "reason": "The possessive half is already on main. The other half, a capital inside a word such as PhonePe, is taken",
+   "finding_commit": "426ac5f40b81a20ff5ff9441c5800997b8d55407",
+   "reproduced": "yes",
+   "overlap": "PR 767 (E-518)"
+  }
+ ]
+}
