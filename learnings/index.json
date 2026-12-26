@@ -1,10 +1,11 @@
 {
  "schema": 1,
  "totals": {
+  "ACCEPTED": 1,
   "CLOSED": 37,
   "DEFERRED": 7,
   "IMPLEMENTED": 2,
-  "REVIEWED": 2,
+  "REVIEWED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2555,15 +2556,15 @@
    "title": "A page heading glued to a sentence fills the fact count and pays for a plan that cannot pass",
    "area": "engine/fact_pack.py (GLUED, top_up)",
    "priority": "P2",
-   "status": "REVIEWED",
+   "status": "ACCEPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ACCEPTED",
+   "reason": "Both parts taken, in PR 732 (E-462), not merged yet. A sentence that tells readers what to buy, how much to own or for how long is now held like a price target",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T04:12:06+00:00",
-   "updated_at": "2026-12-26T04:17:39+00:00",
+   "updated_at": "2026-12-26T04:25:43+00:00",
    "revision": 1,
    "key": "93f4b74163fb1692",
    "files": {
@@ -2583,6 +2584,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-26T04:17:39+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ACCEPTED",
+     "at": "2026-12-26T04:25:43+00:00",
      "by": "account-1"
     }
    ]

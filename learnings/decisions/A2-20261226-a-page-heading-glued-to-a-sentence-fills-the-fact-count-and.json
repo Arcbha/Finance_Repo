@@ -8,6 +8,14 @@
    "reason": "Sent to the thread: Find the next token and call leaks",
    "finding_commit": "cd75d283ef8f5c42ca73ec8d792035efbdad8873",
    "reproduced": "Yes, on current main"
+  },
+  {
+   "at": "2026-12-26T04:25:43+00:00",
+   "status": "ACCEPTED",
+   "key": "93f4b74163fb1692",
+   "reason": "Both parts taken, in PR 732 (E-462), not merged yet. A sentence that tells readers what to buy, how much to own or for how long is now held like a price target",
+   "finding_commit": "f4f593ea3d63c742a1779fe13e42e514ffd9991d",
+   "reproduced": "Yes: 6 distinct faulty lines in the 3,809 saved sentences; 3 advice sentences held, all real advice"
   }
  ]
 }
