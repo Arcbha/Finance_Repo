@@ -1820,6 +1820,16 @@
    "cause": "slide 7 as written: {\"kicker\": \"What to watch\", \"heading\": \"RBI weighs relief as retail credit faces slower growth\", \"dek\": \"After December’s gold price fall, watch whether slower gold lending pulls d",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-232449-evening-2026-12-24-v4",
+   "slug": "evening-2026-12-24-v4",
+   "at": "2026-12-27T00:09:08+05:30",
+   "stage": "review",
+   "commit": "91f36640164a1f7ea56decac46d0806470aea818",
+   "cause": "reader score 3 < 4; desk: slide 7: State the one-year period, and replace the unclear \"It\" and \"that level\" with named words.; desk: slide 7: next year (one year ahead) has no confirmed fact — cite on repair failed left: facts: slide 7: desk: next year (one year ahead) has no confirmed fact: remove it",
+   "outage": false,
+   "testable": true
   }
  ]
 }
